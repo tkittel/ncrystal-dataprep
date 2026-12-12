@@ -44,6 +44,7 @@ maintainer to get for us.
 ```
 ./devel/bin/ncdataprep setup           # create .venv/ with the Python packages and NCrystal (with ncrystal/patches/)
 ./devel/bin/ncdataprep setup --update  # same, with the latest NCrystal sources
+./devel/bin/ncdataprep tools           # install external tools (e.g. Quantum ESPRESSO) from conda-forge into build/tools/
 ./devel/bin/ncdataprep run [MAT..]     # quick rerun: write results/ of materials (all if none given)
 ./devel/bin/ncdataprep run --full MAT  # full rerun: also the slow scripts (downloads, phonons, ...)
 ./devel/bin/ncdataprep check           # check the repository (licence banners, layout, provenance, sizes, ruff)
@@ -125,6 +126,8 @@ parked = "..."                        # why work waits (no results needed then)
 - Every source file carries the licence banner, identical to the one used
   in the NCrystal repository (not data or configuration files).
 - Python: Python 3.11, linted by ruff (`ruff.toml`).
+- External tools come from conda-forge (pinned in `devel/reqs/tools.yml`),
+  not from system packages (see [tools.md](docs/tools.md)).
 - Never copy code into the repository from outside sources (books, other
   libraries, websites), nor base code on them.
 - Data from others is only kept under the terms in `checks.TERMS`, with

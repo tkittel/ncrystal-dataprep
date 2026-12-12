@@ -25,7 +25,7 @@
 import argparse
 import subprocess
 
-from . import checks, deliver, materials, ncsetup, paths
+from . import checks, deliver, materials, ncsetup, paths, tools
 
 def _sizes( mats ):
     # Size on disk of all git objects ever under each material folder.
@@ -50,6 +50,8 @@ def main():
                                           'packages and NCrystal' ) )
     s.add_argument( '--update', action = 'store_true',
                     help = 'fetch the NCrystal sources again' )
+    sub.add_parser( 'tools', help = ( 'install external tools (e.g. Quantum '
+                                      'ESPRESSO) from conda-forge' ) )
     s = sub.add_parser( 'run', help = ( 'run the quick scripts of materials '
                                         '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -67,6 +69,8 @@ def main():
     args = p.parse_args()
     if args.mode == 'setup':
         ncsetup.setup( update = args.update )
+    elif args.mode == 'tools':
+        tools.install()
     elif args.mode == 'run':
         for m in materials.load( args.materials ):
             m.run( full = args.full, scripts = args.script )

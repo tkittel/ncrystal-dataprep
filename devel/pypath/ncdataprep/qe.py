@@ -21,9 +21,8 @@
 
 
 """Phonons with Quantum ESPRESSO (DFPT). The programs (pw.x, ph.x, q2r.x,
-matdyn.x, mpirun) are taken from $NCDATAPREP_QEBIN, else the PATH. See
-docs/tools.md for installing them (the QE 6.7 of Ubuntu fails to read UPF
-v2 files)."""
+mpirun) are taken from $NCDATAPREP_QEBIN if set, else from the tools
+installed by "ncdataprep tools" (see docs/tools.md)."""
 
 import os
 import pathlib
@@ -39,26 +38,32 @@ BOHR = 0.529177210903 # Aa
 RY2EV = 13.605693122994
 
 def _exe( prog ):
-    d = os.environ.get( 'NCDATAPREP_QEBIN' )
-    p = str( pathlib.Path( d ) / prog ) if d else shutil.which( prog )
-    if not p or not pathlib.Path( p ).exists():
-        raise SystemExit( f'{prog} not found (see docs/tools.md)' )
-    return p
+    d = pathlib.Path( os.environ.get( 'NCDATAPREP_QEBIN', paths.tools_bin ) )
+    if not ( d / prog ).is_file():
+        raise SystemExit( f'{d / prog} not found (run "ncdataprep tools")' )
+    return str( d / prog )
 
 class Run:
     # A calculation in build/qe/<name>/ (git-ignored), with pseudopotentials
     # given as {element:(mass,path)}. Structure: cell vectors (rows, Aa) and
     # atoms [(element,x,y,z)] in fractional coordinates. Other parameters go
-    # into the &system namelist.
+    # into the &system namelist. Resumes an interrupted run: steps already
+    # done with the same input are skipped until one has to run, and ph.x
+    # continues where it stopped.
 
     def __init__( self, name, *, pseudos, cell, atoms, system = None, kpts,
                   nprocs = None ):
         self.dir = paths.build / 'qe' / name
-        if self.dir.exists():
+        if self.dir.exists() and any(
+                not ( self.dir / f'{el}.upf' ).is_file()
+                or ( self.dir / f'{el}.upf' ).read_bytes()
+                != pathlib.Path( p ).read_bytes()
+                for el, ( _, p ) in pseudos.items() ):
             shutil.rmtree( self.dir )
-        self.dir.mkdir( parents = True )
+        self.dir.mkdir( parents = True, exist_ok = True )
         for el, ( _, p ) in pseudos.items():
             shutil.copyfile( p, self.dir / f'{el}.upf' )
+        self._resume = True
         self.pseudos, self.atoms, self.kpts = pseudos, atoms, kpts
         self.cell = np.asarray( cell, dtype = float )
         self.system = system or {}
@@ -66,8 +71,18 @@ class Run:
         self.version = None
 
     def _exe( self, prog, inp, name ):
-        ( self.dir / f'{name}.in' ).write_text( inp )
-        cmd = [ _exe( prog ), '-in', f'{name}.in' ]
+        fin, fout = self.dir / f'{name}.in', self.dir / f'{name}.out'
+        same = self._resume and fin.is_file() and fin.read_text() == inp
+        done = same and fout.is_file() and 'JOB DONE' in fout.read_text()
+        if done:
+            return self._parse_version( fout.read_text() )
+        self._resume = False
+        fin.write_text( inp )
+        if same and prog == 'ph.x' and fout.is_file():
+            inp = inp.replace( '&inputph\n', '&inputph\n  recover = .true.\n' )
+            ( self.dir / f'{name}_recover.in' ).write_text( inp )
+            fin = self.dir / f'{name}_recover.in'
+        cmd = [ _exe( prog ), '-in', fin.name ]
         if self.nprocs > 1:
             cmd = [ _exe( 'mpirun' ), '--allow-run-as-root', '-np',
                     str( self.nprocs ), *cmd ]
@@ -75,7 +90,9 @@ class Run:
             subprocess.run( cmd, cwd = self.dir, stdout = fh, check = True,
                             stderr = subprocess.STDOUT,
                             env = dict( os.environ, OMP_NUM_THREADS = '1' ) )
-        out = ( self.dir / f'{name}.out' ).read_text()
+        return self._parse_version( fout.read_text() )
+
+    def _parse_version( self, out ):
         m = re.search( r'Program PWSCF v\.(\S+)', out )
         if m:
             self.version = m.group(1)

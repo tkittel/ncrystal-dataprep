@@ -1,0 +1,6 @@
+# External tools from conda-forge, installed by "ncdataprep tools" into
+# build/tools/ (see docs/tools.md). Prefer conda-forge over system packages.
+channels:
+  - conda-forge
+dependencies:
+  - qe=7.6=mpi_openmpi*
