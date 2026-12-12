@@ -1,0 +1,110 @@
+{
+ "subentry": "30206002",
+ "title": "The total cross section of aluminium for neutrons of energies from 0.003 eV to 0.009 eV",
+ "authors": [
+  "D.Bally",
+  "S.Todireanu",
+  "S.Ripeanu"
+ ],
+ "references": [
+  "(J,NSE,12,157,196202)",
+  "(R,IFA-FN-22,196103)",
+  "(J,RSI,31,640,196006)",
+  "(J,RSI,32,297,196103)"
+ ],
+ "data": {
+  "heads": [
+   "WVE-LN",
+   "DATA"
+  ],
+  "units": [
+   "ANGSTROM",
+   "B"
+  ],
+  "data": [
+   [
+    5.286,
+    5.2,
+    5.15,
+    5.14,
+    5.07,
+    4.98,
+    4.89,
+    4.81,
+    4.75,
+    4.73,
+    4.7,
+    4.67,
+    4.61,
+    4.58,
+    4.56,
+    4.53,
+    4.53,
+    4.5,
+    4.47,
+    4.42,
+    4.36,
+    4.3,
+    4.25,
+    4.19,
+    4.13,
+    4.11,
+    4.08,
+    4.05,
+    4.02,
+    3.99,
+    3.96,
+    3.94,
+    3.91,
+    3.85
+   ],
+   [
+    1.05,
+    1.16,
+    1.04,
+    1.18,
+    1.15,
+    1.04,
+    1.1,
+    1.09,
+    1.06,
+    1.08,
+    1.13,
+    1.35,
+    1.93,
+    1.98,
+    2.03,
+    2.1,
+    2.0,
+    2.22,
+    1.88,
+    1.84,
+    2.17,
+    1.9,
+    1.86,
+    1.85,
+    1.89,
+    1.82,
+    1.94,
+    1.95,
+    2.27,
+    2.3,
+    2.39,
+    2.01,
+    2.12,
+    2.29
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "For small angle scattering by runs with an additional collimator",
+  "detector": "BF3 filled type SNM-8 counter",
+  "err-analys": "No information given",
+  "facility": "Crystal spectrometer",
+  "method": "Neutron crystal spectrometer with a plane mica monocrystal. A mechanical monochromator before the crystal eliminated high-order reflections",
+  "part-det": "neutrons",
+  "sample": "Water quenched shot aluminium Impurities Fe,Cu,Mn,Si,Mg less 0.3%, Fe less 0.001%",
+  "status": "Data from priv com Bally 7/1968",
+  "comment": "Two data values at 4.53 Angstrom given by author"
+ }
+}

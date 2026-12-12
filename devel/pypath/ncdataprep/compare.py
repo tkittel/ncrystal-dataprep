@@ -65,13 +65,23 @@ def janaf( table ):
     return np.array( rows ).T
 
 def exfor( subentry ):
-    # Energies (eV), values and all columns of an EXFOR subentry in input/.
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / f'exfor_{subentry}.json' ).read_text() )['data']
+    # Energies (eV), values and all columns of an EXFOR subentry in input/
+    # (energies or wavelengths), with values of its common data (e.g. TEMP).
+    raw = json.loads( ( matutils.subdir( 'input' )
+                        / f'exfor_{subentry}.json' ).read_text() )
+    d = raw['data']
     cols = dict( zip( d['heads'], d['data'], strict = True ) )
     units = dict( zip( d['heads'], d['units'], strict = True ) )
-    f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
-    return np.asarray( cols['EN'] ) * f, np.asarray( cols['DATA'] ), cols
+    if 'EN' not in cols:
+        f = { 'ANGSTROM' : 1.0, 'NM' : 10.0 }[ units['WVE-LN'] ]
+        E = NC.wl2ekin( np.asarray( cols['WVE-LN'] ) * f )
+    else:
+        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
+        E = np.asarray( cols['EN'] ) * f
+    for c in raw.get( 'common', [] ):
+        for h, v in zip( c['heads'], c['data'], strict = True ):
+            cols.setdefault( h, v[0] )
+    return E, np.asarray( cols['DATA'] ), cols
 
 def total_xs( m, wl ):
     return m.scatter.xsect( wl = wl ) + m.absorption.xsect( wl = wl )

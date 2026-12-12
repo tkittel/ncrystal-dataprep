@@ -7,18 +7,10 @@ The state of the materials, and what awaits the maintainer.
 | Material | State | Notes |
 |---|---|---|
 | MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
-| Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated; heat capacity and VDOS validation data |
+| Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated; heat capacity and VDOS validation data, more EXFOR data in the validation plots |
 | MgF2_sg136_MagnesiumFlouride | delivered | c corrected (two digits swapped in the cited COD entry), uij from phonondb, VDOS kept |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
-
-## Follow-ups
-
-- Al_sg225: `ncdataprep exfor` finds total cross sections not yet compared:
-  Bally 1962 (30206002, 2.9-5.5 meV), Zhitarev 1981 (41323002, 0.19-0.48
-  meV), Malik 1970 (10501003), Steyerl 1972 at other temperatures
-  (21017002, 21017003). Check them, add the good ones to the plots and the
-  validation data.
 
 ## Awaiting the maintainer
 

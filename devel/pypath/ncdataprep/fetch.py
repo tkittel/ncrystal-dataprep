@@ -132,7 +132,8 @@ def janaf( prov, table, note = None ):
 
 def exfor( prov, subentries, note = None ):
     # Measured data from EXFOR (JSON version of the IAEA): the data table of
-    # each subentry, with its title and authors, in exfor_<subentry>.json.
+    # each subentry, with its title, authors, common data (e.g. TEMP) and
+    # free texts of its conditions, in exfor_<subentry>.json.
     # Only for comparisons here: ncrystal-datalib has the validation plots.
     entries = {}
     for s in subentries:
@@ -147,6 +148,20 @@ def exfor( prov, subentries, note = None ):
                 'references' : [ r.get('x4_code')
                                  for r in bib.get( 'references' ) or [] ],
                 'data' : d['data_tables'][s[5:]]['data'] }
+        tabs, conds = d['data_tables'], d.get( 'experimental_conditions' ) or {}
+        common = [ c for c in ( ( tabs.get( '001' ) or {} ).get( 'common' ),
+                                tabs[s[5:]].get( 'common' ) ) if c ]
+        if common:
+            out['common'] = common
+        txt = {}
+        for c in ( conds.get( '001' ), conds.get( s[5:] ) ):
+            for k, items in ( ( c or {} ).get( '0' ) or {} ).items():
+                for it in items or []:
+                    t = ' '.join( x.strip() for x in it.get( 'free_txt' )
+                                  or [] )
+                    txt[k] = f'{txt.get( k, "" )} {t}'.strip()
+        if txt:
+            out['conditions'] = txt
         prov.add( f'exfor_{s}.json', origin = f'EXFOR subentry {s}',
                   url = f'{_exfor_browse}json/{e[:3]}/{e}.json',
                   terms = 'CC-BY-4.0', doi = '10.1016/j.nds.2014.07.065',

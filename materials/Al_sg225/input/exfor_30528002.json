@@ -74,5 +74,30 @@
     0.08
    ]
   ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP"
+   ],
+   "units": [
+    "K"
+   ],
+   "data": [
+    [
+     297.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "exp-year": "",
+  "err-analys": "Standard deviation is given.",
+  "facility": "",
+  "inc-source": "VVR-S reactor.",
+  "method": "Transmission measurement. In order to remove coherent effects, the measurements were repeated several times after slight reorientation of the sample in the neutron beam.",
+  "monitor": "Absolute, transmission measurement.",
+  "status": "Numerical data from B.Grabcev as priv.comm.,79/11/26.",
+  "sample": "Single crystal at room temperature."
  }
 }
