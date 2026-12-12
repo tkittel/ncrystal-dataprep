@@ -1,0 +1,164 @@
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+"""Phonon analysis with phonopy: VDOS per element and per principal axis of
+the displacements of a site, displacements (uij), msd and mean energies."""
+
+import math
+
+import numpy as np
+
+MASS_D = 2.01410178
+THZ2EV = 4.135667696e-3
+_kB = 8.617333262e-5
+_hbar2_2amu = 1.054571817e-34**2 / ( 2 * 1.66053906660e-27 ) \
+    / 1.602176634e-19 * 1e20  # eV Aa^2
+_ij = ( ( 0, 0 ), ( 1, 1 ), ( 2, 2 ), ( 0, 1 ), ( 0, 2 ), ( 1, 2 ) )
+
+def load( path, masses = None ):
+    # A phonopy object, with masses replaced by symbol (e.g. {'H':MASS_D}).
+    import phonopy
+    ph = phonopy.load( path, log_level = 0 )
+    if masses:
+        ph.masses = [ masses.get( s, m ) for s, m
+                      in zip( ph.primitive.symbols, ph.primitive.masses,
+                              strict = True ) ]
+    return ph
+
+def mesh_numbers( ph, length = 80.0 ):
+    # Odd Gamma-centred mesh of about this length (Aa), so q and -q pair up.
+    rl = np.linalg.norm( np.linalg.inv( ph.primitive.cell ), axis = 0 )
+    return [ int( max( 1, round( length * x ) ) ) | 1 for x in rl ]
+
+def _smear( E, w, egrid, sigma ):
+    out = np.zeros_like( egrid )
+    Ef, wf = E.ravel(), w.ravel()
+    sel = Ef > 1e-6
+    Ef, wf = Ef[sel], wf[sel]
+    for i in range( 0, len( Ef ), 20000 ):
+        e, ww = Ef[i:i+20000], wf[i:i+20000]
+        out += ( ww[None,:] * np.exp( -0.5 * ( ( egrid[:,None] - e[None,:] )
+                                               / sigma )**2 ) ).sum( axis = 1 )
+    return out / ( sigma * math.sqrt( 2 * math.pi ) )
+
+def _normalised( egrid, y ):
+    return y / np.trapezoid( y, egrid )
+
+def _uvw_label( v ):
+    # E.g. "110" or "1-10" if v is close to a direction with small indices.
+    v = np.asarray( v ) / np.abs( v ).max()
+    for n in range( 1, 7 ):
+        r = np.round( v * n )
+        if np.abs( v * n - r ).max() < 0.02 * n:
+            if r[np.nonzero( r )[0][0]] < 0:
+                r = -r
+            return ''.join( str( int( x ) ) for x in r )
+    return None
+
+def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
+             length = 80.0, de = 0.0005, sigma_thz = 0.08 ):
+    # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
+    # fractional positions of the sites to analyse, which plus shift are
+    # positions in the unit cell of phonopy (same axes assumed). labels maps
+    # phonopy symbols to our labels (e.g. H to D).
+    # Returns a dict with mesh info, per-element msd and mean energy, and per
+    # site uij (CIF convention), principal axes (with msd from their VDOS as a
+    # check) and curves (normalised to 1/eV, on egrid in eV).
+    labels = labels or {}
+    mesh = mesh_numbers( ph, length )
+    ph.run_mesh( mesh, with_eigenvectors = True, is_mesh_symmetry = False,
+                 is_gamma_center = True )
+    f, ev = ph.mesh.frequencies, ph.mesh.eigenvectors
+    E = f * THZ2EV
+    nq = len( f )
+    emax = math.ceil( E.max() * 1.05 / 0.01 ) * 0.01
+    egrid = np.arange( 0.0, emax + 0.5 * de, de )
+    sigma = sigma_thz * THZ2EV
+    ph.run_thermal_displacement_matrices( temperatures = [ temperature ],
+                                          freq_min = 0.05 )
+    Ucart = ph.thermal_displacement_matrices.thermal_displacement_matrices[0]
+    prim, uc = ph.primitive, ph.unitcell
+    syms = [ labels.get( s, s ) for s in prim.symbols ]
+    kT = _kB * temperature
+    good = f > 0.05
+
+    def msd_along( k, v ):
+        w = np.abs( np.einsum( 'a,qab->qb', v, ev[:, 3*k:3*k+3, :] ) )**2
+        return w, float( _hbar2_2amu / ph.masses[k] * (
+            w[good] / nq / E[good] / np.tanh( E[good] / ( 2 * kT ) ) ).sum() )
+
+    res = { 'mesh' : [ int( x ) for x in mesh ], 'temperature' : temperature,
+            'n_imaginary' : int( ( f < -0.05 ).sum() ),
+            'min_frequency_THz' : float( f.min() ), 'elements' : {},
+            'sites' : {}, 'curves' : { 'egrid' : egrid } }
+    for el in dict.fromkeys( syms ):
+        ks = [ k for k, s in enumerate( syms ) if s == el ]
+        w = sum( ( np.abs( ev[:, 3*k:3*k+3, :] )**2 ).sum( axis = 1 )
+                 for k in ks )
+        g = _normalised( egrid, _smear( E, w, egrid, sigma ) )
+        res['curves'][el] = g
+        msd = np.mean( [ np.trace( Ucart[k] ) / 3 for k in ks ] )
+        res['elements'][el] = {
+            'msd' : float( msd ),
+            'mean_energy' : float( np.trapezoid( egrid * g, egrid ) ) }
+    A = uc.cell.T
+    Ainv = np.linalg.inv( A )
+    Ninv = np.diag( 1.0 / np.linalg.norm( Ainv, axis = 1 ) )
+    for lbl, pos in sites.items():
+        d = uc.scaled_positions - np.asarray( pos ) - np.asarray( shift )
+        d -= np.round( d )
+        j = int( np.argmin( np.linalg.norm( d, axis = 1 ) ) )
+        if np.linalg.norm( d[j] ) > 0.03:
+            raise SystemExit( f'no atom of phonopy at {pos} (closest: '
+                              f'{uc.scaled_positions[j]})' )
+        df = ( uc.positions[j] - prim.positions ) @ np.linalg.inv( prim.cell )
+        k = int( np.argmin( np.linalg.norm( df - np.round( df ), axis = 1 ) ) )
+        Uc = Ucart[k]
+        U = Ninv @ Ainv @ Uc @ Ainv.T @ Ninv
+        evals, V = np.linalg.eigh( Uc )
+        axes = []
+        for i in range( 3 ):
+            w, msd = msd_along( k, V[:, i] )
+            lat = np.linalg.solve( A, V[:, i] )
+            name = f'{lbl}[{_uvw_label( lat ) or i}]'
+            res['curves'][name] = _normalised( egrid,
+                                               _smear( E, w, egrid, sigma ) )
+            axes.append( { 'name' : name, 'direction' : ( lat / np.abs(
+                lat ).max() ).round( 4 ).tolist(), 'U' : float( evals[i] ),
+                           'U_from_vdos' : msd } )
+        res['sites'][lbl] = { 'position_phonopy' : uc.scaled_positions[j]
+                              .round( 5 ).tolist(),
+                              'uij' : [ float( U[a, b] ) for a, b in _ij ],
+                              'axes' : axes }
+    return res
+
+def write_curves( path, res, title ):
+    # Curves of analyse() as a text table (4 significant digits).
+    c = res['curves']
+    keys = [ k for k in c if k != 'egrid' ]
+    lines = [ f'# {title}, VDOS per element and per principal axis of the',
+              '# displacements of a site (each normalised to 1/eV).',
+              '# Columns: E(eV) ' + ' '.join( keys ) ]
+    for i, e in enumerate( c['egrid'] ):
+        lines.append( f'{e:.4f} ' + ' '.join( f'{c[k][i]:.4g}'
+                                              for k in keys ) )
+    path.write_text( '\n'.join( lines ) + '\n' )

@@ -11,7 +11,10 @@ select = [ "E", "W", "F", "I", "B", "UP", "C4", "SIM", "PIE", "RUF", "PERF",
 ignore = [
     # Limits on the complexity of functions, and "magic" values:
     "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR2004",
+    # Imports inside functions (to only import heavy modules when needed):
+    "PLC0415",
 ]
 
 [lint.isort]
 lines-after-imports = 1
+known-first-party = [ "ncdataprep" ]

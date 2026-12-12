@@ -27,9 +27,11 @@ its comments.
 ## Dynamics
 
 - **phonondb** of A. Togo (CC BY 4.0, PBEsol, phonopy): one dataset per
-  Materials Project entry in the NIMS Materials Data Repository,
-  `https://mdr.nims.go.jp/concern/datasets/w9505434j` (download a whole
-  entry from `https://mdr.nims.go.jp/download_all/<id>.zip`). Load
+  Materials Project entry in the NIMS Materials Data Repository, collected
+  at `https://mdr.nims.go.jp/collections/d7aab932-8512-4b9a-b93d-b61f6e5e7019`
+  (an entry: `https://mdr.nims.go.jp/concern/datasets/<id>`, all its files:
+  `https://mdr.nims.go.jp/download_all/<id>.zip`, and `fetch.phonondb`).
+  Load
   `phonopy_params.yaml.xz` with phonopy, set isotopic masses with
   `ph.masses` where needed (e.g. deuterium), and calculate partial DOS and
   thermal displacements (`thermal_displacements` gives a flat array:

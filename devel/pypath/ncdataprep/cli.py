@@ -55,6 +55,8 @@ def main():
     s.add_argument( 'materials', nargs = '*' )
     s.add_argument( '--full', action = 'store_true',
                     help = 'run the slow scripts first' )
+    s.add_argument( '--script', action = 'append',
+                    help = 'run only this script (can be repeated)' )
     sub.add_parser( 'check', help = 'check the repository contents' )
     s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
                                           '(all if none given)' ) )
@@ -64,7 +66,7 @@ def main():
         ncsetup.setup( update = args.update )
     elif args.mode == 'run':
         for m in materials.load( args.materials ):
-            m.run( full = args.full )
+            m.run( full = args.full, scripts = args.script )
     elif args.mode == 'check':
         checks.check()
     elif args.mode == 'sizes':

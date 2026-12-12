@@ -67,7 +67,8 @@ materials/<name>/
   scripts/        # all scripts (and fixups) used for this material
   input/          # files from others, unchanged, with input/provenance.json
   output/         # results of slow scripts (small enough to commit)
-  results/        # the final data files, and files for ncrystal-datalib
+  results/        # the final data files, files for ncrystal-datalib (in
+                  # datalib/), and plots for the README (in plots/)
 ```
 
 `material.toml`:
@@ -84,7 +85,12 @@ quick = [ "produce.py" ]              # write results/ from input/ and output/ o
   on every run. Slow scripts record the versions of what they used with
   `matutils.record_versions`.
 - Data files are written with NCrystal's `NCMATComposer`, through
-  `matutils.write_ncmat`.
+  `matutils.write_ncmat`. Plots with `ncdataprep.plots` (SVG, small and
+  reproducible).
+- Shared code for the scripts is in `devel/pypath/ncdataprep/`: `matutils`
+  (folders, versions, writing data files), `fetch` (inputs with
+  provenance), `phonons` (phonopy analysis: VDOS per element and per axis,
+  uij), `plots`. Grow it when the same need comes up for a second material.
 - `input/` holds files from others exactly as obtained, each listed in
   `input/provenance.json` with `origin`, `url` and `terms` (one of
   `checks.TERMS`), and optionally `doi`, `licence_stated_at`, `retrieved`,

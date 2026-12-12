@@ -45,9 +45,9 @@ class Material:
         self.quick = cfg.get( 'quick', [] )
         self.patchid = cfg.get( 'patchid' )
 
-    def run( self, *, full = False ):
-        # Runs the quick scripts (and before them the slow ones if full),
-        # with the .venv/ Python in the folder of the material.
+    def run( self, *, full = False, scripts = None ):
+        # Runs the quick scripts (and before them the slow ones if full), or
+        # the given scripts, with the .venv/ Python in the material folder.
         if not ncsetup.state():
             raise SystemExit( 'run "ncdataprep setup" first' )
         env = dict( os.environ )
@@ -55,7 +55,7 @@ class Material:
             [ str(paths.pypath) ]
             + ( [ env['PYTHONPATH'] ] if env.get('PYTHONPATH') else [] ) )
         env['NCDATAPREP_MATERIAL'] = self.name
-        for s in ( self.slow if full else [] ) + self.quick:
+        for s in scripts or ( self.slow if full else [] ) + self.quick:
             print( f'>>> {self.name}: {s}', flush = True )
             subprocess.run( [ str(paths.venv_python), '-B', f'scripts/{s}' ],
                             cwd = self.dir, env = env, check = True )
