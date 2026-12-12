@@ -24,7 +24,10 @@ of the standard data library are curated one by one. Read
 [docs/process.md](docs/process.md) before working on a material.
 [STATUS.md](STATUS.md) lists the state of each material, and
 [PAPERS_WANTED.md](PAPERS_WANTED.md) the publications we need the
-maintainer to get for us.
+maintainer to get for us. [FILE_NAMES.md](FILE_NAMES.md) lists misspelt
+data file names (renamed later, all at once), and
+[UPSTREAM_ERRORS.md](UPSTREAM_ERRORS.md) the mistakes found in COD and
+other sources (reported later, all at once).
 
 ## Layout and workflow
 

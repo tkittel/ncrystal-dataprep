@@ -102,8 +102,10 @@ was done and why.
 
 ## Defaults for decisions
 
-- Renaming a data file is allowed, but listed in STATUS.md for the
-  maintainer.
+- Never rename a data file: add misspelt names to
+  [FILE_NAMES.md](../FILE_NAMES.md).
+- Mistakes found in COD, AMCSD, Materials Project or other sources go into
+  [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md), with the evidence.
 - Papers we cannot get go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
   with what we need from them. Meanwhile, go on with what is possible.
 - Never read values off figures, unless there is no other way (then say so

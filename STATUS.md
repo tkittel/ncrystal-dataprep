@@ -22,7 +22,6 @@ The state of the materials, and what awaits the maintainer.
     factors of NCrystal's latticecells test use the uij of the sites
     (needed by every data file with uij).
 - MgF2: uij shapes from phonondb (used) or the X-ray uij of COD 9007534
-  (35-40% larger, less anisotropic). Rename the file to
-  `...MagnesiumFluoride` with an alias? Report the c typo to COD?
+  (35-40% larger, less anisotropic).
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.
