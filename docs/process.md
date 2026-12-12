@@ -1,0 +1,123 @@
+# Curating a material
+
+How a material is made or reviewed here. Each step leaves its traces in
+the folder of the material: scripts, inputs with provenance, outputs, and
+notes in its `README.md`. Nobody should have to redo the work to see what
+was done and why.
+
+## Roles
+
+- **Maintainer** (a human): decides, and checks in now and then. Anything
+  needing a decision is collected for the next check-in (and noted in
+  [STATUS.md](../STATUS.md)), while work goes on with other materials.
+- **Manager** (an AI agent): keeps the overview, writes the specification
+  for each material, reviews the work, keeps tooling and docs up to date,
+  and commits. For the campaign over the standard data library, the
+  maintainer gave a standing go-ahead for commits and pushes to this
+  repository, and to the branch `tk_dataprep_incoming` of ncrystal-datalib.
+  Patches to NCrystal, and to a lesser degree changes to the code of
+  ncrystal-datalib, must still be discussed with the maintainer before that
+  branch is declared ready for others.
+- **Worker** (an AI agent, one at a time): does one material, following
+  this file and the specification, and hands back a report (see below).
+  Never commits, and never changes tooling or docs outside the folder of
+  the material (proposes such changes in the report instead).
+
+## Steps
+
+1. **Start.** Create `materials/<name>/` with `material.toml` and a
+   `README.md` with the sections below. The file as it is in NCrystal is
+   in `build/ncrystal-src/data/` (`matutils.upstream_ncmat`).
+
+2. **Review the existing file.**
+   - Does it correspond to its references? Fetch the cited CIF files and
+     compare structure, cell, occupancies and composition (e.g. with
+     `NCrystal.cifutils.produce_validation_plot`, which reads the COD and
+     Materials Project addresses in the comments).
+   - Check the references themselves: the paper (title, authors, journal,
+     year, DOI) against the database entry, and the database entry against
+     the paper (e.g. its abstract). Database entries have typos.
+   - Header: is everything still true, are the addresses alive and
+     current, does it follow [ncmat_style.md](ncmat_style.md)?
+   - Density, and the phase and temperature range claimed.
+
+3. **Look for more and better data** ([sources.md](sources.md)): other
+   CIF files (better refinements, lower R factors, neutron rather than
+   X-ray for light atoms, measured at the relevant temperature), phonon
+   calculations and measurements, and measurements to validate against
+   (total cross sections in EXFOR, heat capacities, diffraction). Also
+   look at what ncrystal-datalib already has for the material.
+
+4. **Structure.**
+   - Choose the structure, and say why in the README. Keep the published
+     source unless it is shown to be wrong or clearly outdated.
+   - Atomic displacements: NCMAT v8 takes anisotropic `uij` for a site
+     (only their shape is used, scaled to the msd of the VDOS). Collect
+     them from the CIF or from phonons. Omit them when the site is close
+     to isotropic (`matutils.ANISO_THRESHOLD`, a deliberately easy to
+     change choice), with a comment in the file saying so.
+   - The `uij` belong to the site as listed: a different representative
+     position of the same Wyckoff orbit needs transformed `uij`. Check
+     with structure factors.
+   - `@ATOMSITES` rather than `@ATOMPOSITIONS`.
+   - Fixes to input files (typos, wrong fields) are made by scripts kept
+     in `scripts/`, and noted briefly in the header of the data file.
+
+5. **Dynamics (VDOS).** Reproduce and validate the VDOS curves, from as
+   many independent sources as practical: the publication it came from,
+   phonondb (phonopy), Materials Project, other calculations or
+   measurements, own DFT for small cells. Compare curves, msd and mean
+   phonon energies per element, and isotopic masses (e.g. deuterium).
+   - Keep the curves of the file unless shown wrong or clearly worse.
+   - For anisotropic sites, also derive the VDOS per principal axis of the
+     `uij` into `output/` (not used in the data files yet, as NCMAT has
+     no format for it: keep them ready for a quick rerun once it has).
+   - Large calculations (more than about an hour on 4 cores) are left for
+     later: note in STATUS.md what is needed.
+
+6. **Produce** the data file with `scripts/produce.py`, using
+   `NCMATComposer`, from `input/` and `output/` only. Missing composer
+   features are added as NCrystal patches (see [delivery.md](delivery.md)).
+   Compare with the file in NCrystal: the diff of the text, density,
+   cross sections (e.g. `nctool --plot` of both), Bragg edges.
+
+7. **Validation** for ncrystal-datalib: plot definitions and literature
+   data sets in `results/datalib/`, laid out as in that repository
+   ([delivery.md](delivery.md)).
+
+8. **README** of the material, sections: Summary (what changed and why,
+   in a few lines), Review of the existing file, Sources, Structure,
+   Dynamics, Validation, Open issues. Plots as SVG (small) or PNG.
+
+9. **Report** to the manager (worker) or maintainer (manager): what
+   changed, the diff of the data file, plots, decisions taken, decisions
+   needed, papers wanted, proposed changes to tooling or docs.
+
+## Defaults for decisions
+
+- Renaming a data file is allowed, but listed in STATUS.md for the
+  maintainer.
+- Papers we cannot get go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
+  with what we need from them. Meanwhile, go on with what is possible.
+- Never read values off figures, unless there is no other way (then say so
+  in the README, and in STATUS.md for the maintainer).
+
+## Review by the manager
+
+Before committing a material: rerun its scripts (`run --full` if
+practical), `check`, read the README, look at the plots and the diff of the
+data file, and verify a sample of the claims against the sources.
+
+## Lessons
+
+Things learned on earlier materials which apply more widely:
+
+- A COD entry can carry a wrong cell (e.g. digits swapped). Compare with
+  the abstract of the paper and with other entries of the same paper.
+- For deuterated materials, CIF files of the hydride work, with `[with
+  H->D]` after the address in the comments of the data file.
+- VDOS for deuterated materials: check that the curves end at the
+  frequencies expected for deuterium (about 1/sqrt(2) of hydrogen).
+- Per-axis VDOS: project the partial DOS of the phonons on the principal
+  axes of the `uij` of the site. Check that the msd per axis reproduces the
+  `uij` of phonopy, and that the off-diagonal parts are negligible.

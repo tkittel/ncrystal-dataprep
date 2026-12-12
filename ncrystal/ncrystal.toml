@@ -1,0 +1,5 @@
+# The NCrystal used to produce the data files: a git repository, and a
+# branch, tag or full commit ID. "ncdataprep setup" builds it with the
+# patches in patches/ applied.
+repo = "https://github.com/tkittel/ncrystal"
+ref = "tk_volatile"

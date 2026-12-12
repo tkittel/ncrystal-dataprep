@@ -1,0 +1,9 @@
+# Python packages for the scripts of the materials and the developer tool
+# (NCrystal itself is built from ncrystal/ncrystal.toml by "ncdataprep setup").
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+spglib>=2.5
+phonopy>=2.30
+mp-api>=0.45
+ruff>=0.8

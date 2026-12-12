@@ -1,0 +1,129 @@
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+"""Checks of the repository contents (no network or NCrystal needed)."""
+
+import json
+import re
+import subprocess
+
+from . import materials, paths
+
+# Terms under which files from others are kept in input/ (as in the
+# ncrystal-datalib repository). Adding to this is a deliberate decision.
+TERMS = { 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'MIT', 'Apache-2.0',
+          'publication-values', 'personal-communication' }
+_prov_fields = { 'origin', 'url', 'terms' }
+_prov_optional = { 'doi', 'licence_stated_at', 'retrieved', 'note' }
+_max_material_bytes = 10_000_000
+_banner = ( paths.repo / 'devel' / 'bin' / 'ncdataprep' ).read_text(
+).split('\n\n')[1]
+
+def _tracked():
+    out = subprocess.run( [ 'git', '-C', str(paths.repo), 'ls-files', '-co',
+                            '--exclude-standard' ], check = True,
+                          capture_output = True, text = True ).stdout
+    return [ paths.repo / f for f in out.splitlines()
+             if ( paths.repo / f ).is_file() ]
+
+def _check_banners( files, errors ):
+    for f in files:
+        if ( f.suffix == '.py' or f.parent.name == 'bin' ) \
+           and _banner not in f.read_text():
+            errors.append( f'missing licence banner: {f}' )
+
+def _check_marker( files, errors ):
+    word = re.compile( 'fix' + 'me', re.IGNORECASE )
+    for f in files:
+        if f.suffix in ( '.py', '.md', '.toml', '.txt', '.ncmat', '' ) \
+           and word.search( f.read_text( errors = 'replace' ) ):
+            errors.append( f'marker word in {f}' )
+
+def _check_provenance( m, errors ):
+    d = m.dir / 'input'
+    if not d.is_dir():
+        return
+    pf = d / 'provenance.json'
+    prov = json.loads( pf.read_text() ) if pf.exists() else {}
+    files = sorted( f.name for f in d.iterdir() if f.name != pf.name )
+    for f in files:
+        if f not in prov:
+            errors.append( f'{pf}: no entry for {f}' )
+    for f, e in prov.items():
+        if f not in files:
+            errors.append( f'{pf}: entry for missing file {f}' )
+        missing = _prov_fields - set(e)
+        unknown = set(e) - _prov_fields - _prov_optional
+        if missing or unknown:
+            errors.append( f'{pf}: {f}: missing fields {sorted(missing)}, '
+                           f'unknown fields {sorted(unknown)}' )
+        if e.get('terms') not in TERMS:
+            errors.append( f'{pf}: {f}: unknown terms {e.get("terms")}' )
+
+def _check_material( m, errors ):
+    allowed = set( materials.SUBDIRS ) | { 'material.toml', 'README.md' }
+    for f in m.dir.iterdir():
+        if f.name not in allowed:
+            errors.append( f'unexpected in {m.dir}: {f.name}' )
+    for s in m.slow + m.quick:
+        if not ( m.dir / 'scripts' / s ).is_file():
+            errors.append( f'{m.dir}: missing script {s}' )
+    for f in m.stdlib:
+        if not ( m.dir / 'results' / f ).is_file():
+            errors.append( f'{m.dir}: missing results/{f}' )
+    if not m.quick:
+        errors.append( f'{m.dir}: no quick scripts' )
+    _check_provenance( m, errors )
+    size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
+    if size > _max_material_bytes:
+        errors.append( f'{m.dir}: {size/1e6:.1f} MB (rough limit: '
+                       f'{_max_material_bytes/1e6:.0f} MB)' )
+
+def _ruff( errors ):
+    ruff = paths.venv / 'bin' / 'ruff'
+    if not ruff.exists():
+        errors.append( 'ruff not found (run "ncdataprep setup")' )
+        return
+    r = subprocess.run( [ str(ruff), 'check', '--quiet' ], check = False,
+                        cwd = paths.repo )
+    if r.returncode:
+        errors.append( 'ruff found problems' )
+
+def check():
+    errors = []
+    files = _tracked()
+    _check_banners( files, errors )
+    _check_marker( files, errors )
+    ids = {}
+    for m in materials.load():
+        _check_material( m, errors )
+        if m.patchid is not None:
+            if m.patchid in ids:
+                errors.append( f'patchid {m.patchid} of both {m.name} '
+                               f'and {ids[m.patchid]}' )
+            ids[m.patchid] = m.name
+    _ruff( errors )
+    for e in errors:
+        print( 'ERROR:', e )
+    if errors:
+        raise SystemExit( f'{len(errors)} problem(s) found' )
+    print( 'All checks passed' )

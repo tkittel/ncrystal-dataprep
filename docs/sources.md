@@ -1,0 +1,64 @@
+# Sources of data
+
+Where to look, and how to use what is found. Record every file used in
+`input/provenance.json` of the material (terms in `checks.TERMS`), and
+check the terms before keeping a file.
+
+## Crystal structures
+
+- **Crystallography Open Database** (COD, CC0):
+  `https://www.crystallography.net/cod/<id>.cif`. Search by elements with
+  `https://www.crystallography.net/cod/result?el1=Mg&el2=H&strictmin=2&strictmax=2&format=json`
+  (any number of `elN`, `strictmin/max` = number of elements). Entries
+  differ in quality: prefer neutron data for light atoms, low R factors,
+  the temperature of interest, and `uij` when present.
+- **Materials Project** (CC BY 4.0, DFT, so cells are typically 1-3% off):
+  `ncrystal_cif2ncmat mp-<id>` or the `mp-api` package. Needs
+  `MATERIALSPROJECT_USER_API_KEY` (32 characters).
+- **AMCSD** (American Mineralogist Crystal Structure Database): many
+  minerals, also in COD (look there first, as the terms are clear).
+- ICSD and other licensed databases: not usable here.
+- Publications: the original papers, for checking database entries.
+
+`NCrystal.cifutils.produce_validation_plot` compares the elastic cross
+sections of a data file with those of the CIF files whose addresses are in
+its comments.
+
+## Dynamics
+
+- **phonondb** of A. Togo (CC BY 4.0, PBEsol, phonopy): one dataset per
+  Materials Project entry in the NIMS Materials Data Repository,
+  `https://mdr.nims.go.jp/concern/datasets/w9505434j` (download a whole
+  entry from `https://mdr.nims.go.jp/download_all/<id>.zip`). Load
+  `phonopy_params.yaml.xz` with phonopy, set isotopic masses with
+  `ph.masses` where needed (e.g. deuterium), and calculate partial DOS and
+  thermal displacements (`thermal_displacements` gives a flat array:
+  reshape to (-1,3)).
+- **Materials Project** phonons (also via `mp-api`), for a second opinion.
+- Publications with phonon calculations or inelastic neutron scattering:
+  the source of most curves in the library. Their numbers are rarely
+  tabulated.
+- Own DFT (e.g. phonopy with a plane wave code): realistic for small cells
+  on 4 cores. Larger ones can be run on bigger machines by the maintainer:
+  prepare the inputs, note it in STATUS.md, and do those materials last.
+- **Euphonic** (spectra from force constants): to compare with inelastic
+  neutron scattering data.
+
+## Measurements to validate against
+
+- **EXFOR** (total cross sections): validation plots of ncrystal-datalib
+  take EXFOR subentry IDs (see `validation/README.md` there). Some sets are
+  good, others less so: look at all of them before choosing.
+- **Heat capacities**: collected for many materials, from several
+  sources, in K. Ramic et al., "NJOY+NCrystal: An open-source tool for
+  creating thermal neutron scattering libraries with mixed elastic
+  support", Nucl. Instrum. Methods A 1027 (2022) 166227,
+  https://doi.org/10.1016/j.nima.2021.166227. Also the original sources it
+  cites, and NIST-JANAF.
+- Mean squared displacements or `uij` from diffraction at several
+  temperatures (CIF files, papers).
+- Inelastic neutron scattering spectra (e.g. of the ISIS TOSCA database).
+- Data sets which are not in EXFOR go to the `3rdparty/literature/` of
+  ncrystal-datalib, with the publication, how the values were obtained,
+  and their terms. Numerical values from tables of a cited publication are
+  fine, values read off figures are not.

@@ -1,0 +1,71 @@
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+"""Command line interface of ncdataprep."""
+
+import argparse
+import subprocess
+
+from . import checks, materials, ncsetup, paths
+
+def _sizes( mats ):
+    # Size on disk of all git objects ever under each material folder.
+    for m in mats:
+        objs = subprocess.run(
+            [ 'git', '-C', str(paths.repo), 'rev-list', '--objects', '--all',
+              '--', f'materials/{m.name}' ], check = True,
+            capture_output = True, text = True ).stdout
+        ids = '\n'.join( e.split()[0] for e in objs.splitlines()
+                         if len( e.split() ) > 1 )
+        out = subprocess.run(
+            [ 'git', '-C', str(paths.repo), 'cat-file',
+              '--batch-check=%(objectsize:disk)' ], input = ids + '\n',
+            check = True, capture_output = True, text = True ).stdout
+        n = sum( int(x) for x in out.split() if x.isdigit() )
+        print( f'{n/1e6:8.2f} MB  {m.name}' )
+
+def main():
+    p = argparse.ArgumentParser( prog = 'ncdataprep' )
+    sub = p.add_subparsers( dest = 'mode', required = True )
+    s = sub.add_parser( 'setup', help = ( 'create .venv/ with the Python '
+                                          'packages and NCrystal' ) )
+    s.add_argument( '--update', action = 'store_true',
+                    help = 'fetch the NCrystal sources again' )
+    s = sub.add_parser( 'run', help = ( 'run the quick scripts of materials '
+                                        '(all if none given)' ) )
+    s.add_argument( 'materials', nargs = '*' )
+    s.add_argument( '--full', action = 'store_true',
+                    help = 'run the slow scripts first' )
+    sub.add_parser( 'check', help = 'check the repository contents' )
+    s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
+                                          '(all if none given)' ) )
+    s.add_argument( 'materials', nargs = '*' )
+    args = p.parse_args()
+    if args.mode == 'setup':
+        ncsetup.setup( update = args.update )
+    elif args.mode == 'run':
+        for m in materials.load( args.materials ):
+            m.run( full = args.full )
+    elif args.mode == 'check':
+        checks.check()
+    elif args.mode == 'sizes':
+        _sizes( materials.load( args.materials ) )
