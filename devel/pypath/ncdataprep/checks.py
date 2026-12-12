@@ -104,8 +104,8 @@ def _check_material( m, errors ):
     if m.unchanged and any( ( m.dir / 'results' / f ).exists()
                             for f in m.stdlib ):
         errors.append( f'{m.dir}: unchanged, but has a data file in results/' )
-    if m.patchid is not None and not ( m.changelog and m.nctest_reason ):
-        errors.append( f'{m.dir}: patchid needs changelog and nctest_reason' )
+    if m.patchid is not None and not m.changelog:
+        errors.append( f'{m.dir}: patchid needs changelog' )
     _check_provenance( m, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:

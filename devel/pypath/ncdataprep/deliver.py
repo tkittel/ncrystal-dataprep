@@ -71,16 +71,17 @@ def _material_patch( m, key ):
 
 def tests_patch( mats ):
     # refnc4d4.py exclusions and CHANGELOG input for all delivered files.
+    excl = [ m for m in mats if m.nctest_reason ]  # else physics unchanged
     t = ( paths.ncsrc / _refnc ).read_text()
     entries = ''.join( f"    '{f}':\n    '{m.nctest_reason}',\n"
-                       for m in mats for f in m.stdlib )
+                       for m in excl for f in m.stdlib )
     t, n = re.subn( r'(excluded_files = \{\n)', lambda x: x.group(1)
                     + entries, t, count = 1 )
     if n != 1:
         raise SystemExit( f'can not find excluded_files in {_refnc}' )
     log = ( paths.ncsrc / _refnclog ).read_text()
     nexcl = 0
-    for m in mats:
+    for m in excl:
         for f in m.stdlib:
             log, n = re.subn( rf'^{re.escape(f)}: identical.*$',
                               f'{f}: excluded ({m.nctest_reason})', log,

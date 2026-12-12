@@ -1,0 +1,1020 @@
+diff --git a/data/Al_sg225.ncmat b/data/Al_sg225.ncmat
+index a5d1e1e..a78460f 100644
+--- a/data/Al_sg225.ncmat
++++ b/data/Al_sg225.ncmat
+@@ -4,7 +4,7 @@ NCMAT v8
+ #
+ # Under usual conditions this phase exists from 0 to 933K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+ #    "Second edition. Interscience Publishers,
+ #     New York, Cubic closest packed, ccp, structure"
+@@ -14,9 +14,10 @@ NCMAT v8
+ #
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/9012428.html
+-#   https://www.crystallography.net/cod/9011602.html
+-#   https://www.crystallography.net/cod/9012002.html
++#    https://www.crystallography.net/cod/9012428.html
++#    https://www.crystallography.net/cod/9011602.html
++#    https://www.crystallography.net/cod/9012002.html
++#    https://www.materialsproject.org/materials/mp-134
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 1 of:
+@@ -25,6 +26,9 @@ NCMAT v8
+ #    A. Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5
+ #    https://doi.org/10.1016/j.scriptamat.2015.07.021
+ #
++# It agrees with a DFPT calculation made for NCrystal (Quantum ESPRESSO
++# 7.6, PBE): the mean squared displacement at 293K differs by 3%.
++#
+ @CELL
+   cubic 4.04958
+ @SPACEGROUP
+@@ -32,38 +36,38 @@ NCMAT v8
+ @ATOMSITES
+   Al 0 0 0
+ @DYNINFO
+-  element  Al
++  element Al
+   fraction 1
+-  type     vdos
+-  vdos_egrid .00485015 .0398222
++  type vdos
++  vdos_egrid 0.00485015 0.0398222
+   vdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557
+-    .0195536 .020725 .0218964 .0230678 .0242392 .0254106 .0265808 .027748
+-    .0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418
+-    .0395847 .0412955 .043043 .0447906 .0465382 .0482858 .0500848 .0519404
+-    .0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961
+-    .0711328 .0735696 .0760063 .0785759 .081366 .0841561 .0869462 .0897363
+-    .0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309
+-    .12308 .126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573
+-    .162305 .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494
+-    .211048 .217155 .223262 .229369 .236467 .243837 .251208 .258578 .266432
+-    .275333 .284233 .293133 .303592 .314275 .324959 .335642 .349394 .363213
+-    .377789 .396045 .414301 .439971 .471089 .514605 .610025 .707931 .696698
+-    .687436 .679569 .672862 .667612 .662494 .65946 .656426 .653391 .651511
+-    .649818 .648548 .648291 .648033 .648114 .648959 .649803 .650648 .652271
+-    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939
+-    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646
+-    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822
+-    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517
+-    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019
+-    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053
+-    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228
+-    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973
+-    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884
+-    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735
+-    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663
+-    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977
+-    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027
+-    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1
+-    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389
+-    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452
+-    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0
++     .0195536 .020725 .0218964 .0230678 .0242392 .0254106 .0265808 .027748
++     .0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418
++     .0395847 .0412955 .043043 .0447906 .0465382 .0482858 .0500848 .0519404
++     .0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961
++     .0711328 .0735696 .0760063 .0785759 .081366 .0841561 .0869462 .0897363
++     .0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309 .12308
++     .126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573 .162305
++     .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494 .211048 .217155
++     .223262 .229369 .236467 .243837 .251208 .258578 .266432 .275333 .284233
++     .293133 .303592 .314275 .324959 .335642 .349394 .363213 .377789 .396045
++     .414301 .439971 .471089 .514605 .610025 .707931 .696698 .687436 .679569
++     .672862 .667612 .662494 .65946 .656426 .653391 .651511 .649818 .648548
++     .648291 .648033 .648114 .648959 .649803 .650648 .652271 .654251 .656231
++     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084
++     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205
++     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273
++     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173
++     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408
++     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419
++     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412
++     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901
++     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379
++     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623
++     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347
++     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863
++     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995
++     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154
++     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583
++     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961
++     .0770796 .0135243 0
+diff --git a/tests/scripts/cfgstr.log b/tests/scripts/cfgstr.log
+index e5e3df6..c1320a9 100644
+--- a/tests/scripts/cfgstr.log
++++ b/tests/scripts/cfgstr.log
+@@ -708,14 +708,14 @@ Caught expected NCBadInput('Syntax error - invalid value "warm" provided for par
+ generateCfgStrDoc("print") output redirected OK
+ cfgstr: data_name='stdlib::Al_sg225.ncmat' textdata_name='Al_sg225.ncmat' pars=[] vdoslux=3
+ cfgstr+params: data_name='stdlib::Al_sg225.ncmat' textdata_name='Al_sg225.ncmat' pars=[['temp', 20.0], ['vdoslux', 5]] vdoslux=5
+-ncmat: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3426bytes, type=ncmat)' pars=[] vdoslux=3
+-ncmat+embedded: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3454bytes, type=ncmat)' pars=[['vdoslux', 1]] vdoslux=1
+-ncmat+embedded+params: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3454bytes, type=ncmat)' pars=[['temp', 50.0], ['vdoslux', 4]] vdoslux=4
++ncmat: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3622bytes, type=ncmat)' pars=[] vdoslux=3
++ncmat+embedded: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3650bytes, type=ncmat)' pars=[['vdoslux', 1]] vdoslux=1
++ncmat+embedded+params: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3650bytes, type=ncmat)' pars=[['temp', 50.0], ['vdoslux', 4]] vdoslux=4
+ TextData: data_name='<anonymous-ncmat-data>' textdata_name='Al_sg225.ncmat' pars=[['vdoslux', 2]] vdoslux=2
+ file path: data_name='<anonymous-ncmat-data>' textdata_name='tmp_cfgstr_weird #name&.ncmat' pars=[['temp', 30.0]] vdoslux=3
+ NCMATComposer: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 246bytes, type=ncmat)' pars=[['vdoslux', 6]] vdoslux=6
+-MaterialSource: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3454bytes, type=ncmat)' pars=[['temp', 10.0], ['vdoslux', 1]] vdoslux=1
+-MaterialSource+params: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3454bytes, type=ncmat)' pars=[['temp', 10.0], ['vdoslux', 5]] vdoslux=5
++MaterialSource: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3650bytes, type=ncmat)' pars=[['temp', 10.0], ['vdoslux', 1]] vdoslux=1
++MaterialSource+params: data_name='<anonymous-ncmat-data>' textdata_name='(anonymous TextData, 3650bytes, type=ncmat)' pars=[['temp', 10.0], ['vdoslux', 5]] vdoslux=5
+ multiphase vdoslux: 2
+ Caught expected NCBadInput('Could not determine unique value of parameter "vdoslux" on multiphase material (different values found in different phases).')
+ Caught expected NCBadInput('Can not decode cfg of a MaterialSource which is preloaded.')
+diff --git a/tests/scripts/n2endf_al.log b/tests/scripts/n2endf_al.log
+index e7367e2..a708de1 100644
+--- a/tests/scripts/n2endf_al.log
++++ b/tests/scripts/n2endf_al.log
+@@ -83,7 +83,7 @@ DUMPING endf dict begin
+               33 -> '                                                                  '
+               34 -> 'Under usual conditions this phase exists from 0 to 933K.          '
+               35 -> '                                                                  '
+-              36 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
++              36 -> 'Structure converted from:                                         '
+               37 -> '                                                                  '
+               38 -> '"Second edition. Interscience Publishers, New York, Cubic closest '
+               39 -> 'packed, ccp, structure" Wyckoff R W G (1963) Crystallography Open '
+@@ -96,15 +96,20 @@ DUMPING endf dict begin
+               46 -> 'https://www.crystallography.net/cod/9012428.html                  '
+               47 -> 'https://www.crystallography.net/cod/9011602.html                  '
+               48 -> 'https://www.crystallography.net/cod/9012002.html                  '
+-              49 -> '                                                                  '
+-              50 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
+-              51 -> 'digitizer software from Figure 1 of:                              '
+-              52 -> '                                                                  '
+-              53 -> '"First principles phonon calculations in materials science" A.    '
+-              54 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
+-              55 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
+-              56 -> '******************************************************************'
+-          'NWD' -> 61
++              49 -> 'https://www.materialsproject.org/materials/mp-134                 '
++              50 -> '                                                                  '
++              51 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
++              52 -> 'digitizer software from Figure 1 of:                              '
++              53 -> '                                                                  '
++              54 -> '"First principles phonon calculations in materials science" A.    '
++              55 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
++              56 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
++              57 -> '                                                                  '
++              58 -> 'It agrees with a DFPT calculation made for NCrystal (Quantum      '
++              59 -> 'ESPRESSO 7.6, PBE): the mean squared displacement at 293K differs '
++              60 -> 'by 3%.                                                            '
++              61 -> '******************************************************************'
++          'NWD' -> 66
+           'MFx' -> {1: 1}
+           'MTx' -> {1: 451}
+           'NCx' -> {1: 5}
+@@ -504,7 +509,7 @@ DUMPING endf dict begin
+               33 -> '                                                                  '
+               34 -> 'Under usual conditions this phase exists from 0 to 933K.          '
+               35 -> '                                                                  '
+-              36 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
++              36 -> 'Structure converted from:                                         '
+               37 -> '                                                                  '
+               38 -> '"Second edition. Interscience Publishers, New York, Cubic closest '
+               39 -> 'packed, ccp, structure" Wyckoff R W G (1963) Crystallography Open '
+@@ -517,15 +522,20 @@ DUMPING endf dict begin
+               46 -> 'https://www.crystallography.net/cod/9012428.html                  '
+               47 -> 'https://www.crystallography.net/cod/9011602.html                  '
+               48 -> 'https://www.crystallography.net/cod/9012002.html                  '
+-              49 -> '                                                                  '
+-              50 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
+-              51 -> 'digitizer software from Figure 1 of:                              '
+-              52 -> '                                                                  '
+-              53 -> '"First principles phonon calculations in materials science" A.    '
+-              54 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
+-              55 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
+-              56 -> '******************************************************************'
+-          'NWD' -> 61
++              49 -> 'https://www.materialsproject.org/materials/mp-134                 '
++              50 -> '                                                                  '
++              51 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
++              52 -> 'digitizer software from Figure 1 of:                              '
++              53 -> '                                                                  '
++              54 -> '"First principles phonon calculations in materials science" A.    '
++              55 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
++              56 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
++              57 -> '                                                                  '
++              58 -> 'It agrees with a DFPT calculation made for NCrystal (Quantum      '
++              59 -> 'ESPRESSO 7.6, PBE): the mean squared displacement at 293K differs '
++              60 -> 'by 3%.                                                            '
++              61 -> '******************************************************************'
++          'NWD' -> 66
+           'MFx' -> {1: 1}
+           'MTx' -> {1: 451}
+           'NCx' -> {1: 5}
+@@ -3151,7 +3161,7 @@ DUMPING endf dict begin
+               32 -> '                                                                  '
+               33 -> 'Under usual conditions this phase exists from 0 to 933K.          '
+               34 -> '                                                                  '
+-              35 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
++              35 -> 'Structure converted from:                                         '
+               36 -> '                                                                  '
+               37 -> '"Second edition. Interscience Publishers, New York, Cubic closest '
+               38 -> 'packed, ccp, structure" Wyckoff R W G (1963) Crystallography Open '
+@@ -3164,15 +3174,20 @@ DUMPING endf dict begin
+               45 -> 'https://www.crystallography.net/cod/9012428.html                  '
+               46 -> 'https://www.crystallography.net/cod/9011602.html                  '
+               47 -> 'https://www.crystallography.net/cod/9012002.html                  '
+-              48 -> '                                                                  '
+-              49 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
+-              50 -> 'digitizer software from Figure 1 of:                              '
+-              51 -> '                                                                  '
+-              52 -> '"First principles phonon calculations in materials science" A.    '
+-              53 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
+-              54 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
+-              55 -> '******************************************************************'
+-          'NWD' -> 60
++              48 -> 'https://www.materialsproject.org/materials/mp-134                 '
++              49 -> '                                                                  '
++              50 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
++              51 -> 'digitizer software from Figure 1 of:                              '
++              52 -> '                                                                  '
++              53 -> '"First principles phonon calculations in materials science" A.    '
++              54 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
++              55 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
++              56 -> '                                                                  '
++              57 -> 'It agrees with a DFPT calculation made for NCrystal (Quantum      '
++              58 -> 'ESPRESSO 7.6, PBE): the mean squared displacement at 293K differs '
++              59 -> 'by 3%.                                                            '
++              60 -> '******************************************************************'
++          'NWD' -> 65
+           'MFx' -> {1: 1}
+           'MTx' -> {1: 451}
+           'NCx' -> {1: 5}
+diff --git a/tests/scripts/n2endf_cliex.log b/tests/scripts/n2endf_cliex.log
+index a4a9312..d0646ca 100644
+--- a/tests/scripts/n2endf_cliex.log
++++ b/tests/scripts/n2endf_cliex.log
+@@ -72,7 +72,7 @@ DUMPING endf dict begin
+               32 -> '                                                                  '
+               33 -> 'Under usual conditions this phase exists from 0 to 933K.          '
+               34 -> '                                                                  '
+-              35 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
++              35 -> 'Structure converted from:                                         '
+               36 -> '                                                                  '
+               37 -> '"Second edition. Interscience Publishers, New York, Cubic closest '
+               38 -> 'packed, ccp, structure" Wyckoff R W G (1963) Crystallography Open '
+@@ -85,15 +85,20 @@ DUMPING endf dict begin
+               45 -> 'https://www.crystallography.net/cod/9012428.html                  '
+               46 -> 'https://www.crystallography.net/cod/9011602.html                  '
+               47 -> 'https://www.crystallography.net/cod/9012002.html                  '
+-              48 -> '                                                                  '
+-              49 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
+-              50 -> 'digitizer software from Figure 1 of:                              '
+-              51 -> '                                                                  '
+-              52 -> '"First principles phonon calculations in materials science" A.    '
+-              53 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
+-              54 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
+-              55 -> '******************************************************************'
+-          'NWD' -> 60
++              48 -> 'https://www.materialsproject.org/materials/mp-134                 '
++              49 -> '                                                                  '
++              50 -> 'The VDOS curve was extracted by T. Kittelmann using the engauge   '
++              51 -> 'digitizer software from Figure 1 of:                              '
++              52 -> '                                                                  '
++              53 -> '"First principles phonon calculations in materials science" A.    '
++              54 -> 'Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5             '
++              55 -> 'https://doi.org/10.1016/j.scriptamat.2015.07.021                  '
++              56 -> '                                                                  '
++              57 -> 'It agrees with a DFPT calculation made for NCrystal (Quantum      '
++              58 -> 'ESPRESSO 7.6, PBE): the mean squared displacement at 293K differs '
++              59 -> 'by 3%.                                                            '
++              60 -> '******************************************************************'
++          'NWD' -> 65
+           'MFx' -> {1: 1}
+           'MTx' -> {1: 451}
+           'NCx' -> {1: 5}
+diff --git a/tests/scripts/ncmat2cpp.log b/tests/scripts/ncmat2cpp.log
+index 83611b9..7d2940c 100644
+--- a/tests/scripts/ncmat2cpp.log
++++ b/tests/scripts/ncmat2cpp.log
+@@ -17,7 +17,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
+ CPP>      "#\n"
+ CPP>      "# Under usual conditions this phase exists from 0 to 933K.\n"
+ CPP>      "#\n"
+-CPP>      "# Structure converted with ncrystal_onlinedb2ncmat from:\n"
++CPP>      "# Structure converted from:\n"
+ CPP>      "#\n"
+ CPP>      "#    \"Second edition. Interscience Publishers,\n"
+ CPP>      "#     New York, Cubic closest packed, ccp, structure\"\n"
+@@ -27,27 +27,27 @@ CPP>      "#    https://www.crystallography.net/cod/9008460.html\n"
+ CPP>      "#\n"
+ CPP>      "# This crystal structure is also compatible with structure obtained from:\n"
+ CPP>      "#\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012428.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9011602.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012002.html\n"
+-CPP>      <<<SNIPPED 33 LINES, MD5=ba2fc342ff2b8f6583af501025ff81f7>>>
+-CPP>      "    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939\n"
+-CPP>      "    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n"
+-CPP>      "    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822\n"
+-CPP>      "    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n"
+-CPP>      "    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n"
+-CPP>      "    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n"
+-CPP>      "    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n"
+-CPP>      "    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973\n"
+-CPP>      "    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n"
+-CPP>      "    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735\n"
+-CPP>      "    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n"
+-CPP>      "    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977\n"
+-CPP>      "    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n"
+-CPP>      "    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1\n"
+-CPP>      "    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n"
+-CPP>      "    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452\n"
+-CPP>      "    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "#    https://www.crystallography.net/cod/9012428.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9011602.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9012002.html\n"
++CPP>      <<<SNIPPED 37 LINES, MD5=89a85fbfb21a4563e3848ccc3595c7c8>>>
++CPP>      "     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084\n"
++CPP>      "     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n"
++CPP>      "     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n"
++CPP>      "     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173\n"
++CPP>      "     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n"
++CPP>      "     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419\n"
++CPP>      "     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n"
++CPP>      "     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901\n"
++CPP>      "     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n"
++CPP>      "     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n"
++CPP>      "     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n"
++CPP>      "     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n"
++CPP>      "     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995\n"
++CPP>      "     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n"
++CPP>      "     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583\n"
++CPP>      "     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n"
++CPP>      "     .0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+@@ -65,24 +65,24 @@ CPP>{
+ CPP>  {
+ CPP>    // File Al_sg225.ncmat (compact form without comments)
+ CPP>    const char * textdata =
+-CPP>      "NCMAT v8\n@CELL\ncubic 4.04958\n@SPACEGROUP\n225\n@ATOMSITES\nAl 0 0 0\n@DYNINFO\nelement Al\nfraction 1\ntype vdos\nvdos_egrid .00485"
+-CPP>      "015 .0398222\nvdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557\n.0195536 .020725 .0218964 .0230678 .0242392 "
+-CPP>      ".0254106 .0265808 .027748\n.0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418\n.0395847 .0412955 .043043 .0447906 "
+-CPP>      ".0465382 .0482858 .0500848 .0519404\n.0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961\n.0711328 .0735696 .076006"
+-CPP>      "3 .0785759 .081366 .0841561 .0869462 .0897363\n.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309\n.12308 .126851 "
+-CPP>      ".130875 .135268 .139661 .144055 .148448 .152842 .157573\n.162305 .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494\n.21104"
+-CPP>      "8 .217155 .223262 .229369 .236467 .243837 .251208 .258578 .266432\n.275333 .284233 .293133 .303592 .314275 .324959 .335642 .349394 .36"
+-CPP>      "3213\n.377789 .396045 .414301 .439971 .471089 .514605 .610025 .707931 .696698\n.687436 .679569 .672862 .667612 .662494 .65946 .656426 "
+-CPP>      ".653391 .651511\n.649818 .648548 .648291 .648033 .648114 .648959 .649803 .650648 .652271\n.654251 .656231 .658385 .660883 .66338 .6668"
+-CPP>      "31 .670734 .674636 .678939\n.68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n.746472 .755309 .764205 .773"
+-CPP>      "061 .781132 .789068 .794645 .797985 .798822\n.798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n.561495 .548"
+-CPP>      "84 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n.46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n.37"
+-CPP>      "5124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n.373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .3"
+-CPP>      "68973\n.367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n.354458 .352031 .349604 .347178 .34379 .340173 .336555"
+-CPP>      " .332841 .327735\n.322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n.243349 .241651 .241493 .245625 .252347 .26"
+-CPP>      "0515 .272178 .288183 .308977\n.337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n.79657 .954686 .930006 .908781 "
+-CPP>      ".916995 .932774 .950737 .968525 .988039 1\n.979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n.509862 .484214 .4"
+-CPP>      "58806 .434668 .410583 .386357 .362131 .337836 .313452\n.289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "NCMAT v8\n@CELL\ncubic 4.04958\n@SPACEGROUP\n225\n@ATOMSITES\nAl 0 0 0\n@DYNINFO\nelement Al\nfraction 1\ntype vdos\nvdos_egrid 0.0048"
++CPP>      "5015 0.0398222\nvdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557\n.0195536 .020725 .0218964 .0230678 .024239"
++CPP>      "2 .0254106 .0265808 .027748\n.0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418\n.0395847 .0412955 .043043 .044790"
++CPP>      "6 .0465382 .0482858 .0500848 .0519404\n.0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961\n.0711328 .0735696 .0760"
++CPP>      "063 .0785759 .081366 .0841561 .0869462 .0897363\n.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309 .12308\n.12685"
++CPP>      "1 .130875 .135268 .139661 .144055 .148448 .152842 .157573 .162305\n.167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494 .2110"
++CPP>      "48 .217155\n.223262 .229369 .236467 .243837 .251208 .258578 .266432 .275333 .284233\n.293133 .303592 .314275 .324959 .335642 .349394 ."
++CPP>      "363213 .377789 .396045\n.414301 .439971 .471089 .514605 .610025 .707931 .696698 .687436 .679569\n.672862 .667612 .662494 .65946 .65642"
++CPP>      "6 .653391 .651511 .649818 .648548\n.648291 .648033 .648114 .648959 .649803 .650648 .652271 .654251 .656231\n.658385 .660883 .66338 .66"
++CPP>      "6831 .670734 .674636 .678939 .68327 .687962 .693084\n.698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n.7"
++CPP>      "73061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n.67965 .649939 .627278 .607527 .590861 .57517 .561495 .54"
++CPP>      "884 .537956 .527173\n.516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n.434216 .426025 .415941 .403984 .39053 .3"
++CPP>      "75124 .372167 .371561 .37199 .372419\n.372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n.370855 .370298 .369741 "
++CPP>      ".368973 .367973 .366974 .365974 .364975 .363901\n.362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n.340173 .3365"
++CPP>      "55 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n.287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n."
++CPP>      "260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n.508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781"
++CPP>      " .916995\n.932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n.631992 .596623 .565164 .537389 .509862 .484214 ."
++CPP>      "458806 .434668 .410583\n.386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n.0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+@@ -213,24 +213,24 @@ CPP>{
+ CPP>  {
+ CPP>    // File Al_sg225.ncmat (compact form without comments)
+ CPP>    const char * textdata =
+-CPP>      "NCMAT v8\n@CELL\ncubic 4.04958\n@SPACEGROUP\n225\n@ATOMSITES\nAl 0 0 0\n@DYNINFO\nelement Al\nfraction 1\ntype vdos\nvdos_egrid .00485"
+-CPP>      "015 .0398222\nvdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557\n.0195536 .020725 .0218964 .0230678 .0242392 "
+-CPP>      ".0254106 .0265808 .027748\n.0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418\n.0395847 .0412955 .043043 .0447906 "
+-CPP>      ".0465382 .0482858 .0500848 .0519404\n.0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961\n.0711328 .0735696 .076006"
+-CPP>      "3 .0785759 .081366 .0841561 .0869462 .0897363\n.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309\n.12308 .126851 "
+-CPP>      ".130875 .135268 .139661 .144055 .148448 .152842 .157573\n.162305 .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494\n.21104"
+-CPP>      "8 .217155 .223262 .229369 .236467 .243837 .251208 .258578 .266432\n.275333 .284233 .293133 .303592 .314275 .324959 .335642 .349394 .36"
+-CPP>      "3213\n.377789 .396045 .414301 .439971 .471089 .514605 .610025 .707931 .696698\n.687436 .679569 .672862 .667612 .662494 .65946 .656426 "
+-CPP>      ".653391 .651511\n.649818 .648548 .648291 .648033 .648114 .648959 .649803 .650648 .652271\n.654251 .656231 .658385 .660883 .66338 .6668"
+-CPP>      "31 .670734 .674636 .678939\n.68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n.746472 .755309 .764205 .773"
+-CPP>      "061 .781132 .789068 .794645 .797985 .798822\n.798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n.561495 .548"
+-CPP>      "84 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n.46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n.37"
+-CPP>      "5124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n.373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .3"
+-CPP>      "68973\n.367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n.354458 .352031 .349604 .347178 .34379 .340173 .336555"
+-CPP>      " .332841 .327735\n.322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n.243349 .241651 .241493 .245625 .252347 .26"
+-CPP>      "0515 .272178 .288183 .308977\n.337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n.79657 .954686 .930006 .908781 "
+-CPP>      ".916995 .932774 .950737 .968525 .988039 1\n.979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n.509862 .484214 .4"
+-CPP>      "58806 .434668 .410583 .386357 .362131 .337836 .313452\n.289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "NCMAT v8\n@CELL\ncubic 4.04958\n@SPACEGROUP\n225\n@ATOMSITES\nAl 0 0 0\n@DYNINFO\nelement Al\nfraction 1\ntype vdos\nvdos_egrid 0.0048"
++CPP>      "5015 0.0398222\nvdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557\n.0195536 .020725 .0218964 .0230678 .024239"
++CPP>      "2 .0254106 .0265808 .027748\n.0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418\n.0395847 .0412955 .043043 .044790"
++CPP>      "6 .0465382 .0482858 .0500848 .0519404\n.0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961\n.0711328 .0735696 .0760"
++CPP>      "063 .0785759 .081366 .0841561 .0869462 .0897363\n.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309 .12308\n.12685"
++CPP>      "1 .130875 .135268 .139661 .144055 .148448 .152842 .157573 .162305\n.167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494 .2110"
++CPP>      "48 .217155\n.223262 .229369 .236467 .243837 .251208 .258578 .266432 .275333 .284233\n.293133 .303592 .314275 .324959 .335642 .349394 ."
++CPP>      "363213 .377789 .396045\n.414301 .439971 .471089 .514605 .610025 .707931 .696698 .687436 .679569\n.672862 .667612 .662494 .65946 .65642"
++CPP>      "6 .653391 .651511 .649818 .648548\n.648291 .648033 .648114 .648959 .649803 .650648 .652271 .654251 .656231\n.658385 .660883 .66338 .66"
++CPP>      "6831 .670734 .674636 .678939 .68327 .687962 .693084\n.698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n.7"
++CPP>      "73061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n.67965 .649939 .627278 .607527 .590861 .57517 .561495 .54"
++CPP>      "884 .537956 .527173\n.516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n.434216 .426025 .415941 .403984 .39053 .3"
++CPP>      "75124 .372167 .371561 .37199 .372419\n.372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n.370855 .370298 .369741 "
++CPP>      ".368973 .367973 .366974 .365974 .364975 .363901\n.362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n.340173 .3365"
++CPP>      "55 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n.287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n."
++CPP>      "260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n.508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781"
++CPP>      " .916995\n.932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n.631992 .596623 .565164 .537389 .509862 .484214 ."
++CPP>      "458806 .434668 .410583\n.386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n.0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>  {
+@@ -301,7 +301,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
+ CPP>      "#\n"
+ CPP>      "# Under usual conditions this phase exists from 0 to 933K.\n"
+ CPP>      "#\n"
+-CPP>      "# Structure converted with ncrystal_onlinedb2ncmat from:\n"
++CPP>      "# Structure converted from:\n"
+ CPP>      "#\n"
+ CPP>      "#    \"Second edition. Interscience Publishers,\n"
+ CPP>      "#     New York, Cubic closest packed, ccp, structure\"\n"
+@@ -311,27 +311,27 @@ CPP>      "#    https://www.crystallography.net/cod/9008460.html\n"
+ CPP>      "#\n"
+ CPP>      "# This crystal structure is also compatible with structure obtained from:\n"
+ CPP>      "#\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012428.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9011602.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012002.html\n"
+-CPP>      <<<SNIPPED 33 LINES, MD5=ba2fc342ff2b8f6583af501025ff81f7>>>
+-CPP>      "    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939\n"
+-CPP>      "    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n"
+-CPP>      "    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822\n"
+-CPP>      "    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n"
+-CPP>      "    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n"
+-CPP>      "    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n"
+-CPP>      "    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n"
+-CPP>      "    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973\n"
+-CPP>      "    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n"
+-CPP>      "    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735\n"
+-CPP>      "    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n"
+-CPP>      "    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977\n"
+-CPP>      "    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n"
+-CPP>      "    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1\n"
+-CPP>      "    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n"
+-CPP>      "    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452\n"
+-CPP>      "    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "#    https://www.crystallography.net/cod/9012428.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9011602.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9012002.html\n"
++CPP>      <<<SNIPPED 37 LINES, MD5=89a85fbfb21a4563e3848ccc3595c7c8>>>
++CPP>      "     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084\n"
++CPP>      "     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n"
++CPP>      "     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n"
++CPP>      "     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173\n"
++CPP>      "     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n"
++CPP>      "     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419\n"
++CPP>      "     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n"
++CPP>      "     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901\n"
++CPP>      "     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n"
++CPP>      "     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n"
++CPP>      "     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n"
++CPP>      "     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n"
++CPP>      "     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995\n"
++CPP>      "     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n"
++CPP>      "     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583\n"
++CPP>      "     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n"
++CPP>      "     .0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+@@ -565,7 +565,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
+ CPP>      "#\n"
+ CPP>      "# Under usual conditions this phase exists from 0 to 933K.\n"
+ CPP>      "#\n"
+-CPP>      "# Structure converted with ncrystal_onlinedb2ncmat from:\n"
++CPP>      "# Structure converted from:\n"
+ CPP>      "#\n"
+ CPP>      "#    \"Second edition. Interscience Publishers,\n"
+ CPP>      "#     New York, Cubic closest packed, ccp, structure\"\n"
+@@ -575,27 +575,27 @@ CPP>      "#    https://www.crystallography.net/cod/9008460.html\n"
+ CPP>      "#\n"
+ CPP>      "# This crystal structure is also compatible with structure obtained from:\n"
+ CPP>      "#\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012428.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9011602.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012002.html\n"
+-CPP>      <<<SNIPPED 33 LINES, MD5=ba2fc342ff2b8f6583af501025ff81f7>>>
+-CPP>      "    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939\n"
+-CPP>      "    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n"
+-CPP>      "    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822\n"
+-CPP>      "    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n"
+-CPP>      "    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n"
+-CPP>      "    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n"
+-CPP>      "    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n"
+-CPP>      "    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973\n"
+-CPP>      "    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n"
+-CPP>      "    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735\n"
+-CPP>      "    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n"
+-CPP>      "    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977\n"
+-CPP>      "    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n"
+-CPP>      "    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1\n"
+-CPP>      "    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n"
+-CPP>      "    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452\n"
+-CPP>      "    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "#    https://www.crystallography.net/cod/9012428.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9011602.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9012002.html\n"
++CPP>      <<<SNIPPED 37 LINES, MD5=89a85fbfb21a4563e3848ccc3595c7c8>>>
++CPP>      "     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084\n"
++CPP>      "     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n"
++CPP>      "     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n"
++CPP>      "     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173\n"
++CPP>      "     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n"
++CPP>      "     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419\n"
++CPP>      "     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n"
++CPP>      "     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901\n"
++CPP>      "     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n"
++CPP>      "     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n"
++CPP>      "     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n"
++CPP>      "     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n"
++CPP>      "     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995\n"
++CPP>      "     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n"
++CPP>      "     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583\n"
++CPP>      "     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n"
++CPP>      "     .0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+@@ -620,7 +620,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
+ CPP>      "#\n"
+ CPP>      "# Under usual conditions this phase exists from 0 to 933K.\n"
+ CPP>      "#\n"
+-CPP>      "# Structure converted with ncrystal_onlinedb2ncmat from:\n"
++CPP>      "# Structure converted from:\n"
+ CPP>      "#\n"
+ CPP>      "#    \"Second edition. Interscience Publishers,\n"
+ CPP>      "#     New York, Cubic closest packed, ccp, structure\"\n"
+@@ -630,27 +630,27 @@ CPP>      "#    https://www.crystallography.net/cod/9008460.html\n"
+ CPP>      "#\n"
+ CPP>      "# This crystal structure is also compatible with structure obtained from:\n"
+ CPP>      "#\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012428.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9011602.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012002.html\n"
+-CPP>      <<<SNIPPED 33 LINES, MD5=ba2fc342ff2b8f6583af501025ff81f7>>>
+-CPP>      "    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939\n"
+-CPP>      "    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n"
+-CPP>      "    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822\n"
+-CPP>      "    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n"
+-CPP>      "    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n"
+-CPP>      "    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n"
+-CPP>      "    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n"
+-CPP>      "    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973\n"
+-CPP>      "    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n"
+-CPP>      "    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735\n"
+-CPP>      "    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n"
+-CPP>      "    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977\n"
+-CPP>      "    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n"
+-CPP>      "    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1\n"
+-CPP>      "    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n"
+-CPP>      "    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452\n"
+-CPP>      "    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "#    https://www.crystallography.net/cod/9012428.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9011602.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9012002.html\n"
++CPP>      <<<SNIPPED 37 LINES, MD5=89a85fbfb21a4563e3848ccc3595c7c8>>>
++CPP>      "     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084\n"
++CPP>      "     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n"
++CPP>      "     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n"
++CPP>      "     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173\n"
++CPP>      "     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n"
++CPP>      "     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419\n"
++CPP>      "     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n"
++CPP>      "     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901\n"
++CPP>      "     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n"
++CPP>      "     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n"
++CPP>      "     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n"
++CPP>      "     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n"
++CPP>      "     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995\n"
++CPP>      "     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n"
++CPP>      "     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583\n"
++CPP>      "     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n"
++CPP>      "     .0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+@@ -677,7 +677,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
+ CPP>      "#\n"
+ CPP>      "# Under usual conditions this phase exists from 0 to 933K.\n"
+ CPP>      "#\n"
+-CPP>      "# Structure converted with ncrystal_onlinedb2ncmat from:\n"
++CPP>      "# Structure converted from:\n"
+ CPP>      "#\n"
+ CPP>      "#    \"Second edition. Interscience Publishers,\n"
+ CPP>      "#     New York, Cubic closest packed, ccp, structure\"\n"
+@@ -687,27 +687,27 @@ CPP>      "#    https://www.crystallography.net/cod/9008460.html\n"
+ CPP>      "#\n"
+ CPP>      "# This crystal structure is also compatible with structure obtained from:\n"
+ CPP>      "#\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012428.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9011602.html\n"
+-CPP>      "#   https://www.crystallography.net/cod/9012002.html\n"
+-CPP>      <<<SNIPPED 33 LINES, MD5=ba2fc342ff2b8f6583af501025ff81f7>>>
+-CPP>      "    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939\n"
+-CPP>      "    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646\n"
+-CPP>      "    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822\n"
+-CPP>      "    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517\n"
+-CPP>      "    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019\n"
+-CPP>      "    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053\n"
+-CPP>      "    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228\n"
+-CPP>      "    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973\n"
+-CPP>      "    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884\n"
+-CPP>      "    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735\n"
+-CPP>      "    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663\n"
+-CPP>      "    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977\n"
+-CPP>      "    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027\n"
+-CPP>      "    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1\n"
+-CPP>      "    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389\n"
+-CPP>      "    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452\n"
+-CPP>      "    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0\n";
++CPP>      "#    https://www.crystallography.net/cod/9012428.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9011602.html\n"
++CPP>      "#    https://www.crystallography.net/cod/9012002.html\n"
++CPP>      <<<SNIPPED 37 LINES, MD5=89a85fbfb21a4563e3848ccc3595c7c8>>>
++CPP>      "     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084\n"
++CPP>      "     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205\n"
++CPP>      "     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273\n"
++CPP>      "     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173\n"
++CPP>      "     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408\n"
++CPP>      "     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419\n"
++CPP>      "     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412\n"
++CPP>      "     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901\n"
++CPP>      "     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379\n"
++CPP>      "     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623\n"
++CPP>      "     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347\n"
++CPP>      "     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863\n"
++CPP>      "     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995\n"
++CPP>      "     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154\n"
++CPP>      "     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583\n"
++CPP>      "     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961\n"
++CPP>      "     .0770796 .0135243 0\n";
+ CPP>    ::NCRYSTAL_NAMESPACE::registerInMemoryStaticFileData("Al_sg225.ncmat",textdata);
+ CPP>  }
+ CPP>}
+diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
+index cc492c9..8428f4a 100644
+--- a/tests/scripts/ncmat2hkl.log
++++ b/tests/scripts/ncmat2hkl.log
+@@ -73,7 +73,7 @@ STDOUT># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # Under usual conditions this phase exists from 0 to 933K.
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++STDOUT># orighdr : # Structure converted from:
+ STDOUT># orighdr : #
+ STDOUT># orighdr : #    "Second edition. Interscience Publishers,
+ STDOUT># orighdr : #     New York, Cubic closest packed, ccp, structure"
+@@ -83,9 +83,10 @@ STDOUT># orighdr : #    https://www.crystallography.net/cod/9008460.html
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9012428.html
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9011602.html
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9012002.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012428.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9011602.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012002.html
++STDOUT># orighdr : #    https://www.materialsproject.org/materials/mp-134
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ STDOUT># orighdr : # software from Figure 1 of:
+@@ -94,6 +95,9 @@ STDOUT># orighdr : #    "First principles phonon calculations in materials scien
+ STDOUT># orighdr : #    A. Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5
+ STDOUT># orighdr : #    https://doi.org/10.1016/j.scriptamat.2015.07.021
+ STDOUT># orighdr : #
++STDOUT># orighdr : # It agrees with a DFPT calculation made for NCrystal (Quantum ESPRESSO
++STDOUT># orighdr : # 7.6, PBE): the mean squared displacement at 293K differs by 3%.
++STDOUT># orighdr : #
+ STDOUT>#
+ STDOUT>#
+ STDOUT># ncrystal_embedded_cfg : NCRYSTALMATCFG[dcutoff=0.6]
+@@ -260,7 +264,7 @@ STDOUT># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # Under usual conditions this phase exists from 0 to 933K.
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++STDOUT># orighdr : # Structure converted from:
+ STDOUT># orighdr : #
+ STDOUT># orighdr : #    "Second edition. Interscience Publishers,
+ STDOUT># orighdr : #     New York, Cubic closest packed, ccp, structure"
+@@ -270,9 +274,10 @@ STDOUT># orighdr : #    https://www.crystallography.net/cod/9008460.html
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9012428.html
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9011602.html
+-STDOUT># orighdr : #   https://www.crystallography.net/cod/9012002.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012428.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9011602.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012002.html
++STDOUT># orighdr : #    https://www.materialsproject.org/materials/mp-134
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ STDOUT># orighdr : # software from Figure 1 of:
+@@ -281,6 +286,9 @@ STDOUT># orighdr : #    "First principles phonon calculations in materials scien
+ STDOUT># orighdr : #    A. Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5
+ STDOUT># orighdr : #    https://doi.org/10.1016/j.scriptamat.2015.07.021
+ STDOUT># orighdr : #
++STDOUT># orighdr : # It agrees with a DFPT calculation made for NCrystal (Quantum ESPRESSO
++STDOUT># orighdr : # 7.6, PBE): the mean squared displacement at 293K differs by 3%.
++STDOUT># orighdr : #
+ STDOUT>#
+ STDOUT>#
+ STDOUT># ncrystal_embedded_cfg : NCRYSTALMATCFG[dcutoff=0.6]
+@@ -341,11 +349,7 @@ STDOUT>   -2   0  -2  1      1.431742739      1.575735047
+ STDOUT>    2   0  -2  1      1.431742739      1.575735047
+ STDOUT>   -2   0   2  1      1.431742739      1.575735047
+ STDOUT>    2  -2   0  1      1.431742739      1.575735047
+-STDOUT>   -2   2   0  1      1.431742739      1.575735047
+-STDOUT>    0   2   2  1      1.431742739      1.575735047
+-STDOUT>    0  -2  -2  1      1.431742739      1.575735047
+-STDOUT>    0   2  -2  1      1.431742739      1.575735047
+-STDOUT>    <<<SNIPPED 301 LINES, MD5=d40bff262878ff251df2c73c0709e402>>>
++STDOUT>    <<<SNIPPED 305 LINES, MD5=5017ea7b0697c818783962b3eb05413a>>>
+ STDOUT>    2  -6   2  1     0.6104971554       0.67356405
+ STDOUT>   -2   6  -2  1     0.6104971554       0.67356405
+ STDOUT>    2  -6  -2  1     0.6104971554       0.67356405
+@@ -4242,7 +4246,7 @@ OUTFILE># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+ OUTFILE># orighdr : #
+ OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 933K.
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++OUTFILE># orighdr : # Structure converted from:
+ OUTFILE># orighdr : #
+ OUTFILE># orighdr : #    "Second edition. Interscience Publishers,
+ OUTFILE># orighdr : #     New York, Cubic closest packed, ccp, structure"
+@@ -4252,12 +4256,12 @@ OUTFILE># orighdr : #    https://www.crystallography.net/cod/9008460.html
+ OUTFILE># orighdr : #
+ OUTFILE># orighdr : # This crystal structure is also compatible with structure obtained from:
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : #   https://www.crystallography.net/cod/9012428.html
+-OUTFILE># orighdr : #   https://www.crystallography.net/cod/9011602.html
+-OUTFILE># orighdr : #   https://www.crystallography.net/cod/9012002.html
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9012428.html
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9011602.html
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9012002.html
++OUTFILE># orighdr : #    https://www.materialsproject.org/materials/mp-134
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+-OUTFILE><<<SNIPPED 355 LINES, MD5=60d2296ab10d66c265ab7d61934d06ec>>>
++OUTFILE><<<SNIPPED 359 LINES, MD5=1f80324009aae6e7d5d8ae94604bec64>>>
+ OUTFILE>    6  -2   2  1     0.6104971554       0.67356405
+ OUTFILE>   -6   2  -2  1     0.6104971554       0.67356405
+ OUTFILE>    6  -2  -2  1     0.6104971554       0.67356405
+diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
+index 0a743ee..f0929c3 100644
+--- a/tests/scripts/ncmat2hkl2.log
++++ b/tests/scripts/ncmat2hkl2.log
+@@ -122,7 +122,7 @@ Space group setting preserved by laz: 225
+ # orighdr : #
+ # orighdr : # Under usual conditions this phase exists from 0 to 933K.
+ # orighdr : #
+-# orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++# orighdr : # Structure converted from:
+ # orighdr : #
+ # orighdr : #    "Second edition. Interscience Publishers,
+ # orighdr : #     New York, Cubic closest packed, ccp, structure"
+@@ -132,9 +132,10 @@ Space group setting preserved by laz: 225
+ # orighdr : #
+ # orighdr : # This crystal structure is also compatible with structure obtained from:
+ # orighdr : #
+-# orighdr : #   https://www.crystallography.net/cod/9012428.html
+-# orighdr : #   https://www.crystallography.net/cod/9011602.html
+-# orighdr : #   https://www.crystallography.net/cod/9012002.html
++# orighdr : #    https://www.crystallography.net/cod/9012428.html
++# orighdr : #    https://www.crystallography.net/cod/9011602.html
++# orighdr : #    https://www.crystallography.net/cod/9012002.html
++# orighdr : #    https://www.materialsproject.org/materials/mp-134
+ # orighdr : #
+ # orighdr : # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # orighdr : # software from Figure 1 of:
+@@ -143,6 +144,9 @@ Space group setting preserved by laz: 225
+ # orighdr : #    A. Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5
+ # orighdr : #    https://doi.org/10.1016/j.scriptamat.2015.07.021
+ # orighdr : #
++# orighdr : # It agrees with a DFPT calculation made for NCrystal (Quantum ESPRESSO
++# orighdr : # 7.6, PBE): the mean squared displacement at 293K differs by 3%.
++# orighdr : #
+ #
+ #
+ # ncrystal_embedded_cfg : NCRYSTALMATCFG[dcutoff=0.6]
+diff --git a/tests/scripts/ncmatmisc.log b/tests/scripts/ncmatmisc.log
+index 7c419d7..3fca8e1 100644
+--- a/tests/scripts/ncmatmisc.log
++++ b/tests/scripts/ncmatmisc.log
+@@ -64,7 +64,7 @@ NCMAT v8
+ #
+ # Under usual conditions this phase exists from 0 to 933K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+ #    "Second edition. Interscience Publishers,
+ #     New York, Cubic closest packed, ccp, structure"
+@@ -74,9 +74,10 @@ NCMAT v8
+ #
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/9012428.html
+-#   https://www.crystallography.net/cod/9011602.html
+-#   https://www.crystallography.net/cod/9012002.html
++#    https://www.crystallography.net/cod/9012428.html
++#    https://www.crystallography.net/cod/9011602.html
++#    https://www.crystallography.net/cod/9012002.html
++#    https://www.materialsproject.org/materials/mp-134
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 1 of:
+@@ -85,6 +86,9 @@ NCMAT v8
+ #    A. Togo and I. Tanaka, Scripta Materialia 108 (2015) 1-5
+ #    https://doi.org/10.1016/j.scriptamat.2015.07.021
+ #
++# It agrees with a DFPT calculation made for NCrystal (Quantum ESPRESSO
++# 7.6, PBE): the mean squared displacement at 293K differs by 3%.
++#
+ @CELL
+   cubic 4.04958
+ @SPACEGROUP
+@@ -92,41 +96,41 @@ NCMAT v8
+ @ATOMSITES
+   Al 0 0 0
+ @DYNINFO
+-  element  Al
++  element Al
+   fraction 1
+-  type     vdos
+-  vdos_egrid .00485015 .0398222
++  type vdos
++  vdos_egrid 0.00485015 0.0398222
+   vdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557
+-    .0195536 .020725 .0218964 .0230678 .0242392 .0254106 .0265808 .027748
+-    .0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418
+-    .0395847 .0412955 .043043 .0447906 .0465382 .0482858 .0500848 .0519404
+-    .0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961
+-    .0711328 .0735696 .0760063 .0785759 .081366 .0841561 .0869462 .0897363
+-    .0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309
+-    .12308 .126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573
+-    .162305 .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494
+-    .211048 .217155 .223262 .229369 .236467 .243837 .251208 .258578 .266432
+-    .275333 .284233 .293133 .303592 .314275 .324959 .335642 .349394 .363213
+-    .377789 .396045 .414301 .439971 .471089 .514605 .610025 .707931 .696698
+-    .687436 .679569 .672862 .667612 .662494 .65946 .656426 .653391 .651511
+-    .649818 .648548 .648291 .648033 .648114 .648959 .649803 .650648 .652271
+-    .654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939
+-    .68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646
+-    .746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822
+-    .798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517
+-    .561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019
+-    .46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053
+-    .375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228
+-    .373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973
+-    .367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884
+-    .354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735
+-    .322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663
+-    .243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977
+-    .337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027
+-    .79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1
+-    .979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389
+-    .509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452
+-    .289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0
++     .0195536 .020725 .0218964 .0230678 .0242392 .0254106 .0265808 .027748
++     .0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418
++     .0395847 .0412955 .043043 .0447906 .0465382 .0482858 .0500848 .0519404
++     .0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961
++     .0711328 .0735696 .0760063 .0785759 .081366 .0841561 .0869462 .0897363
++     .0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309 .12308
++     .126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573 .162305
++     .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494 .211048 .217155
++     .223262 .229369 .236467 .243837 .251208 .258578 .266432 .275333 .284233
++     .293133 .303592 .314275 .324959 .335642 .349394 .363213 .377789 .396045
++     .414301 .439971 .471089 .514605 .610025 .707931 .696698 .687436 .679569
++     .672862 .667612 .662494 .65946 .656426 .653391 .651511 .649818 .648548
++     .648291 .648033 .648114 .648959 .649803 .650648 .652271 .654251 .656231
++     .658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084
++     .698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205
++     .773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273
++     .67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173
++     .516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408
++     .434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419
++     .372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412
++     .370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901
++     .362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379
++     .340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623
++     .287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347
++     .260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863
++     .508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995
++     .932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154
++     .631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583
++     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961
++     .0770796 .0135243 0
+ ---------------------------------------- packed ----------------------------------------
+ NCMAT v8
+ @CELL
+@@ -139,38 +143,38 @@ Al 0 0 0
+ element Al
+ fraction 1
+ type vdos
+-vdos_egrid .00485015 .0398222
++vdos_egrid 0.00485015 0.0398222
+ vdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557
+ .0195536 .020725 .0218964 .0230678 .0242392 .0254106 .0265808 .027748
+ .0289152 .0300825 .0312497 .032417 .0338129 .0352559 .0366988 .0381418
+ .0395847 .0412955 .043043 .0447906 .0465382 .0482858 .0500848 .0519404
+ .0537959 .0556515 .057507 .0593626 .0613858 .0638226 .0662593 .0686961
+ .0711328 .0735696 .0760063 .0785759 .081366 .0841561 .0869462 .0897363
+-.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309
+-.12308 .126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573
+-.162305 .167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494
+-.211048 .217155 .223262 .229369 .236467 .243837 .251208 .258578 .266432
+-.275333 .284233 .293133 .303592 .314275 .324959 .335642 .349394 .363213
+-.377789 .396045 .414301 .439971 .471089 .514605 .610025 .707931 .696698
+-.687436 .679569 .672862 .667612 .662494 .65946 .656426 .653391 .651511
+-.649818 .648548 .648291 .648033 .648114 .648959 .649803 .650648 .652271
+-.654251 .656231 .658385 .660883 .66338 .666831 .670734 .674636 .678939
+-.68327 .687962 .693084 .698207 .703766 .710271 .716775 .72328 .73082 .738646
+-.746472 .755309 .764205 .773061 .781132 .789068 .794645 .797985 .798822
+-.798529 .79508 .774768 .71273 .67965 .649939 .627278 .607527 .590861 .57517
+-.561495 .54884 .537956 .527173 .516685 .506197 .496343 .487181 .478019
+-.46898 .460042 .451104 .442408 .434216 .426025 .415941 .403984 .39053
+-.375124 .372167 .371561 .37199 .372419 .372847 .373079 .373154 .373228
+-.373214 .372782 .372351 .37192 .371412 .370855 .370298 .369741 .368973
+-.367973 .366974 .365974 .364975 .363901 .362208 .360515 .358822 .356884
+-.354458 .352031 .349604 .347178 .34379 .340173 .336555 .332841 .327735
+-.322629 .317522 .311459 .304041 .296623 .287643 .278031 .260712 .247663
+-.243349 .241651 .241493 .245625 .252347 .260515 .272178 .288183 .308977
+-.337849 .366583 .394604 .428828 .466863 .508577 .555451 .617322 .679027
+-.79657 .954686 .930006 .908781 .916995 .932774 .950737 .968525 .988039 1
+-.979429 .895711 .774741 .718589 .672154 .631992 .596623 .565164 .537389
+-.509862 .484214 .458806 .434668 .410583 .386357 .362131 .337836 .313452
+-.289068 .261524 .233749 .20274 .16795 .125961 .0770796 .0135243 0
++.0925265 .0954792 .0987494 .10202 .10529 .10856 .11183 .115538 .119309 .12308
++.126851 .130875 .135268 .139661 .144055 .148448 .152842 .157573 .162305
++.167036 .171767 .176499 .18201 .187579 .193147 .198833 .20494 .211048 .217155
++.223262 .229369 .236467 .243837 .251208 .258578 .266432 .275333 .284233
++.293133 .303592 .314275 .324959 .335642 .349394 .363213 .377789 .396045
++.414301 .439971 .471089 .514605 .610025 .707931 .696698 .687436 .679569
++.672862 .667612 .662494 .65946 .656426 .653391 .651511 .649818 .648548
++.648291 .648033 .648114 .648959 .649803 .650648 .652271 .654251 .656231
++.658385 .660883 .66338 .666831 .670734 .674636 .678939 .68327 .687962 .693084
++.698207 .703766 .710271 .716775 .72328 .73082 .738646 .746472 .755309 .764205
++.773061 .781132 .789068 .794645 .797985 .798822 .798529 .79508 .774768 .71273
++.67965 .649939 .627278 .607527 .590861 .57517 .561495 .54884 .537956 .527173
++.516685 .506197 .496343 .487181 .478019 .46898 .460042 .451104 .442408
++.434216 .426025 .415941 .403984 .39053 .375124 .372167 .371561 .37199 .372419
++.372847 .373079 .373154 .373228 .373214 .372782 .372351 .37192 .371412
++.370855 .370298 .369741 .368973 .367973 .366974 .365974 .364975 .363901
++.362208 .360515 .358822 .356884 .354458 .352031 .349604 .347178 .34379
++.340173 .336555 .332841 .327735 .322629 .317522 .311459 .304041 .296623
++.287643 .278031 .260712 .247663 .243349 .241651 .241493 .245625 .252347
++.260515 .272178 .288183 .308977 .337849 .366583 .394604 .428828 .466863
++.508577 .555451 .617322 .679027 .79657 .954686 .930006 .908781 .916995
++.932774 .950737 .968525 .988039 1 .979429 .895711 .774741 .718589 .672154
++.631992 .596623 .565164 .537389 .509862 .484214 .458806 .434668 .410583
++.386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961
++.0770796 .0135243 0
+ ---------------------------------------- orig ----------------------------------------
+ NCMAT v8
+ #
+diff --git a/tests/scripts/textdatashadow.log b/tests/scripts/textdatashadow.log
+index 327d04e..2f124ad 100644
+--- a/tests/scripts/textdatashadow.log
++++ b/tests/scripts/textdatashadow.log
+@@ -1,12 +1,12 @@
+ ==> createTextData("Al_sg225.ncmat"):
+-    3426 bytes
++    3622 bytes
+ ==> createTextData("Al_sg225.ncmat"):
+ NCrystal WARNING: Reading "Al_sg225.ncmat" from "virtual" which shadows a "stdlib" entry. Use explicit "stdlib::Al_sg225.ncmat" to access the shadowed entry.
+     20 bytes
+ ==> createTextData("Al_sg225.ncmat"):
+     20 bytes
+ ==> createTextData("stdlib::Al_sg225.ncmat"):
+-    3426 bytes
++    3622 bytes
+ ==> createTextData("virtual::Al_sg225.ncmat"):
+     20 bytes
+ ==> createTextData("Al_sg225.ncmat"):

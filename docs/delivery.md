@@ -57,8 +57,9 @@ fixing first. Results of a material are only redone when its inputs (or
 those of an earlier one) change.
 
 `material.toml` of a delivered material has `patchid`, `changelog` (one
-entry for the CHANGELOG of NCrystal) and `nctest_reason` (for
-`refnc4d4.py`, e.g. "uij added for release 5.0.0"). Then:
+entry for the CHANGELOG of NCrystal) and, if the physics of the file
+changes (not just its comments), `nctest_reason` (for `refnc4d4.py`, e.g.
+"uij added for release 5.0.0"). Then:
 
 ```
 ./devel/bin/ncdataprep nctest                     # then read the log changes
