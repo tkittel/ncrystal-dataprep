@@ -1,9 +1,12 @@
 # Proposal: VDOS comparison plots
 
 From ncrystal-dataprep. A new kind of validation plot: the VDOS curves of
-a data file against other curves for the same material, e.g. from a DFT
-calculation made in ncrystal-dataprep, or the curve of an earlier version
-of the file.
+a data file against curves from other sources for the same material, e.g.
+an independent DFT calculation made in ncrystal-dataprep, or published
+curves (calculated or measured). It shows end users how the curves of the
+file compare with alternatives, as the cross section plots do with
+measurements. (Comparisons with earlier versions of NCrystal files are not
+for the website.)
 
 ## Data
 
@@ -17,9 +20,8 @@ of the file.
 
 The curves calculated in ncrystal-dataprep are our own work (like the data
 files), so they are not 3rdparty data. Suggested home:
-`validation/vdos/<name>.json`. When a data file gets a new VDOS, the
-curve of the previous version will come here too (label e.g. "NCrystal
-4.x"), so the change can be seen.
+`validation/vdos/<name>.json`. Published curves would instead be
+literature entries in `3rdparty/literature/`.
 
 ## Plot
 

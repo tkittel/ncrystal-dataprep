@@ -22,8 +22,9 @@ details in this repository (name the material folder).
 - **Updated data files** of the standard library: as NCrystal patches in
   `wasm/patches/` there (see its `README.md`), one per material, named
   `09NNNN-<name>.patch`, with `NNNN` the `patchid` of the material
-  (assigned in order of delivery, never reused). Each changes only the
-  data files of that material, so the patches are independent.
+  (assigned in order of delivery, never reused). Each changes the data
+  files of that material and the reference logs of the NCrystal tests they
+  affect (see below), and applies on top of those with lower numbers.
 - **Changes to NCrystal tools** needed here (e.g. features of
   `NCMATComposer`): the patches in `ncrystal/patches/` of this repository,
   named `08NN00-<topic>.patch`, copied over unchanged (so they come before
@@ -33,25 +34,34 @@ details in this repository (name the material folder).
   in NCrystal's `tests/scripts/refnc4d4.py` (with a reason), and get a
   CHANGELOG entry (in `docs/changes_for_changelog_stdlib.txt`). Both go in
   one last patch, `099900-stdlib-tests.patch`, made again on every
-  delivery, so that the per-material patches stay independent.
+  delivery.
 
 Every material delivers its `results/datalib/`, also when its data file
 is `unchanged`. `proposals/` here holds the proposals for new kinds of
 data, delivered as `docs/dataprep_proposals/` (with their data from the
 materials in `docs/dataprep_proposals/data/`).
 
-Changed data files change the reference logs of many NCrystal tests
-(Al_sg225 alone is used by about 50). That is expected: the standard
-library is adopted into NCrystal in one go, once all of it is done, and
-the logs are updated then. The per-material patches keep the diffs
-reviewable. So when verifying, tests failing only because of changed data
-are fine (note them for that adoption), but anything else is not.
+Changed data files change the reference logs of NCrystal tests (Al_sg225
+alone is used by about 50). The standard library is adopted into NCrystal
+in one go, once all of it is done, but each material patch carries the
+reference log updates its data files cause, so that it is complete and its
+diffs can be reviewed on their own. `ncdataprep nctest` makes them: in a
+worktree of NCrystal (`build/nctest/`) it applies our tool patches and the
+tests patch, then the data files of each delivered material in order of
+`patchid`, runs all tests, and copies the output of each test whose log
+differs over its reference log. The result (data and logs, as a diff on
+top of the earlier materials) goes to `results/nctest/` of the material.
+Read the log changes and understand them before a material is delivered:
+they must follow from the data change. Tests failing in other ways need
+fixing first. Results of a material are only redone when its inputs (or
+those of an earlier one) change.
 
 `material.toml` of a delivered material has `patchid`, `changelog` (one
 entry for the CHANGELOG of NCrystal) and `nctest_reason` (for
 `refnc4d4.py`, e.g. "uij added for release 5.0.0"). Then:
 
 ```
+./devel/bin/ncdataprep nctest                     # then read the log changes
 git -C <datalib> checkout tk_dataprep_incoming   # rebased onto its main
 ./devel/bin/ncdataprep deliver <datalib>
 ```
@@ -60,10 +70,9 @@ writes all patches and the files of `results/datalib/` into the checkout.
 Before committing there, apply all patches in `wasm/patches/` to a clean
 checkout of the NCrystal in `ncrystal/ncrystal.toml` and run its checks and
 tests (`ncdevtool check` and `ncdevtool sb -t`, see the `AGENTS.md` of
-NCrystal; on GCC 13 the build of `tk_volatile` needs
-`CC=clang CXX=clang++`). Tests failing for other reasons than changed
-data (see above) need more changes in the patches. Commit per material, with messages for the agent of
-ncrystal-datalib.
+NCrystal; on GCC 13 the build of `tk_volatile` needs `CC=clang
+CXX=clang++`). All tests must pass. Commit per
+material, with messages for the agent of ncrystal-datalib.
 
 Before the branch is declared ready for the agents of ncrystal-datalib
 and NCrystal, the maintainer must have discussed every NCrystal patch on

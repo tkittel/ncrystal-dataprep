@@ -47,16 +47,29 @@ def _diff_with( changes ):
     finally:
         _git( 'checkout', '--', *changes )
 
-def _material_patch( m ):
+def delivered():
+    # Materials with a data file patch, in order of patchid.
+    return sorted( ( m for m in materials.load() if m.patchid is not None ),
+                   key = lambda m: m.patchid )
+
+def _material_patch( m, key ):
+    # Data files and reference log updates, from "ncdataprep nctest".
+    from . import nctest
+    r = nctest.stored( m )
+    if not r or r['key'] != key:
+        raise SystemExit( f'{m.name}: NCrystal test results missing or out of'
+                          ' date (run "ncdataprep nctest")' )
+    if r['failures']:
+        raise SystemExit( f'{m.name}: NCrystal tests fail: '
+                          + ' '.join( r['failures'] ) )
     desc = [ f'Standard data library: {m.name} (from ncrystal-dataprep)', '',
              *textwrap.wrap( m.changelog, 76 ), '',
-             f'Made in the folder materials/{m.name} of ncrystal-dataprep.',
-             '', '' ]
-    diff = _diff_with( { f'data/{f}' : ( m.dir / 'results' / f ).read_text()
-                         for f in m.stdlib } )
-    return '\n'.join( desc ) + diff
+             f'Made in the folder materials/{m.name} of ncrystal-dataprep,',
+             'with the reference logs of the tests it changes. Apply after',
+             'the patches with lower numbers.', '', '' ]
+    return '\n'.join( desc ) + r['patch']
 
-def _tests_patch( mats ):
+def tests_patch( mats ):
     # refnc4d4.py exclusions and CHANGELOG input for all delivered files.
     t = ( paths.ncsrc / _refnc ).read_text()
     entries = ''.join( f"    '{f}':\n    '{m.nctest_reason}',\n"
@@ -83,8 +96,7 @@ def _tests_patch( mats ):
                                    subsequent_indent = '  ' ) for m in mats ]
     desc = [ 'Standard data library: test and CHANGELOG updates for the '
              'changed files', '',
-             'Made again on every delivery of ncrystal-dataprep, so that '
-             'the patches of', 'the individual files are independent.',
+             'Made again on every delivery of ncrystal-dataprep.',
              '', '' ]
     ( paths.ncsrc / _changelog ).write_text( '\n'.join( cl ) + '\n' )
     try:
@@ -110,11 +122,13 @@ def deliver( datalib ):
         p.unlink()
     for p in ncsetup.patch_files():
         shutil.copyfile( p, pdir / p.name )
+    from . import nctest
     allmats = materials.load()
-    mats = [ m for m in allmats if m.patchid is not None ]
+    mats = delivered()
+    keys = nctest.current_keys()
     for m in mats:
         ( pdir / f'09{m.patchid:04d}-{m.name}.patch' ).write_text(
-            _material_patch( m ) )
+            _material_patch( m, keys[m.name] ) )
     trees = [ ( m.dir / 'results' / 'datalib', datalib ) for m in allmats ]
     trees.append( ( paths.repo / 'proposals',
                     datalib / 'docs' / 'dataprep_proposals' ) )
@@ -126,5 +140,5 @@ def deliver( datalib ):
                 shutil.copyfile( f, dst )
     if mats:
         ( pdir / '099900-stdlib-tests.patch' ).write_text(
-            _tests_patch( mats ) )
+            tests_patch( mats ) )
     print( f'Delivered {len(mats)} data file patch(es) to {datalib}' )
