@@ -54,6 +54,9 @@ NCMAT v8
   - where the `uij` come from (CIF or phonons), and that only their shape
     is used;
   - anything a user needs to know to use the file well.
+- Describe the file as it is, never its history ("the earlier version of
+  this file ..."): to explain why an obvious source is not used, state what
+  that source has. History goes in the CHANGELOG entry.
 - Addresses with `https://`. Check they work.
 - Lines of at most 80 characters.
 
