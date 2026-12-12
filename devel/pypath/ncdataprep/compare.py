@@ -76,28 +76,40 @@ def exfor( subentry ):
 def total_xs( m, wl ):
     return m.scatter.xsect( wl = wl ) + m.absorption.xsect( wl = wl )
 
-def plot_cv( files, table, tmax, name = 'heatcapacity.svg' ):
+def cv_file( f, T ):
+    # Harmonic Cv per mol of atoms of a data file (VDOS of each element,
+    # weighted by its fraction), at temperatures T.
+    info = NC.createInfo( str( f ) )
+    curves = [ ( d.fraction, full_vdos( f, d.atomData.displayLabel() ) )
+               for d in info.dyninfos ]
+    return np.array( [ sum( w * cv( E, g, t ) for w, ( E, g ) in curves )
+                       for t in T ] )
+
+def plot_cv( files, table, tmax, natoms = 1, name = 'heatcapacity.svg' ):
     # Cv of the VDOS of data files (list of (label,path)) against Cp of a
-    # NIST-JANAF table, for single element materials.
+    # NIST-JANAF table, per mol of atoms (natoms: atoms per formula unit of
+    # the table). Returns Cv/Cp-1 per file at the temperatures of the table.
     plt = plots.plt()
     T = np.linspace( 5, tmax, 400 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     Tj, cpj = janaf( table )
+    cpj = cpj / natoms
+    out = {}
     for lbl, f in files:
-        E, g = full_vdos( f )
-        c = np.array( [ cv( E, g, t ) for t in T ] )
+        c = cv_file( f, T )
+        out[lbl] = cv_file( f, Tj ) / cpj - 1
         axs[0].plot( T, c, lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( Tj, np.interp( Tj, T, c ) / cpj - 1, 'o-', ms = 3,
-                     lw = 1, label = lbl )
+        axs[1].plot( Tj, out[lbl], 'o-', ms = 3, lw = 1, label = lbl )
     axs[0].plot( Tj, cpj, 'ko', ms = 3, label = 'Cp, NIST-JANAF' )
-    axs[0].set_ylabel( 'Heat capacity [J/(K mol)]' )
+    axs[0].set_ylabel( 'Heat capacity [J/(K mol atoms)]' )
     axs[0].legend( frameon = False, fontsize = 8 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
     axs[1].set_ylabel( 'Cv / Cp(JANAF) - 1' )
     axs[1].set_xlabel( 'Temperature [K]' )
     axs[1].legend( frameon = False, fontsize = 8 )
     plots.save( fig, name )
+    return Tj, out
 
 def _fmt_json( obj, indent = '' ):
     # JSON as in ncrystal-datalib: one line per key, lists of numbers or
@@ -121,15 +133,21 @@ def _proposal_data( topic, name, obj ):
     ( d / f'{name}.json' ).write_text( _fmt_json( obj ) + '\n' )
     print( f'Wrote {d / name}.json' )
 
-def export_janaf( table ):
-    # Cp of the crystal from a NIST-JANAF table, with its provenance, for
+def export_janaf( table, natoms = 1, formula = None ):
+    # Cp of the crystal from a NIST-JANAF table, per mol of atoms (natoms:
+    # atoms per formula unit of the table), with its provenance, for
     # proposals/heat_capacity.md.
     prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
                          ).read_text() )[ f'janaf_{table}.txt' ]
     T, cp = janaf( table )
+    extra = {}
+    if natoms != 1:
+        extra['note'] = ( f'Cp of crystalline {formula} per mol of atoms (the '
+                          f'values of the table, per mol of {formula}, '
+                          f'divided by {natoms})' )
     _proposal_data( 'heat_capacity', table, {
-        'id' : table, **prov, 'temperature_K' : T.tolist(),
-        'cp_J_per_mol_K' : cp.tolist() } )
+        'id' : table, **prov, **extra, 'temperature_K' : T.tolist(),
+        'cp_J_per_mol_K' : [ round( x / natoms, 4 ) for x in cp ] } )
 
 def export_vdos( stdlib, curves ):
     # VDOS curves to compare with those of a stdlib file, for

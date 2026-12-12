@@ -35,7 +35,8 @@ def main():
                                         'cell of MgH2, used before' ) )
     fetch.cod_cif( p, 4124639, note = 'MgH2, Ellinger et al. 1955' )
     fetch.mp_cif( p, 23710, note = 'MgH2, DFT' )
-    fetch.phonondb( p, 23710, 'w9505434j', note = 'MgH2' )
+    fetch.phonondb( p, 23710, '2cb18663-55e1-413f-8819-63887550d29f',
+                    note = 'MgH2' )
     p.write()
 
 if __name__ == '__main__':

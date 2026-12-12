@@ -81,21 +81,20 @@ def mp_cif( prov, mpid, note = None ):
                                     'about/terms' ),
               **( { 'note' : note } if note else {} ) ).write_text( text )
 
-def phonondb( prov, mpid, dataset, note = None ):
+def phonondb( prov, mpid, uuid, note = None ):
     # The phonopy_params.yaml.xz of an entry of the phonondb of A. Togo
-    # (dataset: the ID of the entry in the NIMS Materials Data Repository).
+    # (uuid: the ID of the entry in the NIMS Materials Data Repository).
     fn = f'phonondb_mp-{mpid}_phonopy_params.yaml.xz'
-    zipurl = f'{_mdr}download_all/{dataset}.zip'
-    with zipfile.ZipFile( io.BytesIO( download( zipurl ) ) ) as z:
+    url = f'{_mdr}datasets/{uuid}'
+    with zipfile.ZipFile( io.BytesIO( download( f'{url}.zip' ) ) ) as z:
         names = [ n for n in z.namelist()
                   if n.endswith( 'phonopy_params.yaml.xz' ) ]
         if len( names ) != 1:
-            raise SystemExit( f'unexpected contents of {zipurl}: {names}' )
+            raise SystemExit( f'unexpected contents of {url}.zip: {names}' )
         data = z.read( names[0] )
     prov.add( fn, origin = ( f'phonondb (A. Togo, PBEsol), entry of '
                              f'Materials Project mp-{mpid}' ),
-              url = f'{_mdr}concern/datasets/{dataset}', terms = 'CC-BY-4.0',
-              licence_stated_at = f'{_mdr}concern/datasets/{dataset}',
+              url = url, terms = 'CC-BY-4.0', licence_stated_at = url,
               **( { 'note' : note } if note else {} ) ).write_bytes( data )
 
 def upstream_ncmat( prov, filename ):

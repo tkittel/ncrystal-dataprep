@@ -26,29 +26,7 @@
 # structures compared, the phonons of phonondb, the heat capacity from the
 # NIST-JANAF tables, and total cross sections from EXFOR.
 
-import io
-import zipfile
-
 from ncdataprep import fetch
-
-_mdr = 'https://mdr.nims.go.jp/datasets/'
-
-def phonondb( p, mpid, uuid, note = None ):
-    # As fetch.phonondb, for the current addresses of the NIMS Materials
-    # Data Repository (datasets/<uuid>, the old ones only redirect).
-    zipurl = f'{_mdr}{uuid}.zip'
-    with zipfile.ZipFile( io.BytesIO( fetch.download( zipurl ) ) ) as z:
-        names = [ n for n in z.namelist()
-                  if n.endswith( 'phonopy_params.yaml.xz' ) ]
-        if len( names ) != 1:
-            raise SystemExit( f'unexpected contents of {zipurl}: {names}' )
-        data = z.read( names[0] )
-    p.add( f'phonondb_mp-{mpid}_phonopy_params.yaml.xz',
-           origin = ( f'phonondb (A. Togo, PBEsol), entry of Materials '
-                      f'Project mp-{mpid}' ),
-           url = f'{_mdr}{uuid}', terms = 'CC-BY-4.0',
-           licence_stated_at = f'{_mdr}{uuid}',
-           **( { 'note' : note } if note else {} ) ).write_bytes( data )
 
 def main():
     p = fetch.Provenance()
@@ -60,7 +38,7 @@ def main():
     fetch.cod_cif( p, 1526229, note = 'Haines et al. 2001, high pressure '
                    'study' )
     fetch.mp_cif( p, 1249, note = 'DFT' )
-    phonondb( p, 1249, '1c3552f6-be5d-42a4-a73d-ee485ca5ddc5' )
+    fetch.phonondb( p, 1249, '1c3552f6-be5d-42a4-a73d-ee485ca5ddc5' )
     fetch.janaf( p, 'F-072', note = ( 'Cp of crystalline MgF2, per mol of '
                                       'MgF2' ) )
     fetch.exfor( p, [ '21660023', '21660011' ], note = ( 'Koester et al. '

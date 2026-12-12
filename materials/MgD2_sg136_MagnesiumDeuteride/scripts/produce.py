@@ -82,9 +82,10 @@ References:
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, with the mass of D instead of H, from the PBEsol phonon
-calculation of mp-23710 in the phonondb of A. Togo
-(https://mdr.nims.go.jp/concern/datasets/w9505434j). Only the shapes are
-used, the magnitudes of the displacements follow from the VDOS curves.
+calculation of mp-23710 in the phonondb of A. Togo:
+  https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f
+Only the shapes are used, the magnitudes of the displacements follow from
+the VDOS curves.
 """
 
 def uij( site ):

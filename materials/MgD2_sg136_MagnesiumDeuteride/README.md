@@ -118,4 +118,4 @@ EXFOR and the literature).
   alpha-MgD2 under high pressure by neutron powder diffraction", Z.
   Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126
 - A. Togo, phonondb, mp-23710,
-  https://mdr.nims.go.jp/concern/datasets/w9505434j
+  https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f

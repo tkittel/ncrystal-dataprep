@@ -29,10 +29,9 @@ its comments.
 - **phonondb** of A. Togo (CC BY 4.0, PBEsol, phonopy): one dataset per
   Materials Project entry in the NIMS Materials Data Repository, collected
   at `https://mdr.nims.go.jp/collections/d7aab932-8512-4b9a-b93d-b61f6e5e7019`
-  (an entry: `https://mdr.nims.go.jp/concern/datasets/<id>`, all its files:
-  `https://mdr.nims.go.jp/download_all/<id>.zip`, and `fetch.phonondb`).
-  Load
-  `phonopy_params.yaml.xz` with phonopy, set isotopic masses with
+  (an entry: `https://mdr.nims.go.jp/datasets/<uuid>`, all its files:
+  `https://mdr.nims.go.jp/datasets/<uuid>.zip`, and `fetch.phonondb`; older
+  addresses with short IDs redirect to these). Load `phonopy_params.yaml.xz` with phonopy, set isotopic masses with
   `ph.masses` where needed (e.g. deuterium), and calculate partial DOS and
   thermal displacements (`thermal_displacements` gives a flat array:
   reshape to (-1,3)).

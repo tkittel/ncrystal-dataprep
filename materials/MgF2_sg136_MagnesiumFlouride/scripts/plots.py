@@ -257,37 +257,11 @@ def plot_msd( plt ):
     axs[0].legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'msd.svg' )
 
-def cv_formula( f, T ):
-    # Harmonic Cv per mol of atoms of a data file (VDOS per element).
-    curves = { el : compare.full_vdos( f, el ) for el in fractions }
-    return np.array( [ sum( w * compare.cv( *curves[el], t )
-                            for el, w in fractions.items() ) for t in T ] )
-
-def plot_cv( plt ):
-    # As compare.plot_cv, for a compound (JANAF per mol of MgF2, here per mol
-    # of atoms).
-    T = np.linspace( 5, 1536, 400 )
-    Tj, cpj = compare.janaf( janaf_table )
-    cpj = cpj / 3
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
-                             layout = 'constrained' )
-    for lbl, f in files()[1:]:
-        c = cv_formula( f, T )
-        axs[0].plot( T, c, lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( Tj, np.interp( Tj, T, c ) / cpj - 1, 'o-', ms = 3,
-                     lw = 1, label = lbl )
-    axs[0].plot( Tj, cpj, 'ko', ms = 3, label = 'Cp, NIST-JANAF' )
-    axs[0].set_ylabel( 'Heat capacity [J/(K mol atoms)]' )
-    axs[0].legend( frameon = False, fontsize = 8 )
-    axs[1].axhline( 0, color = 'k', lw = 0.5 )
-    axs[1].set_ylabel( 'Cv / Cp(JANAF) - 1' )
-    axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].legend( frameon = False, fontsize = 8 )
-    plots.save( fig, 'heatcapacity.svg' )
-    for lbl, f in files()[1:]:
+def plot_cv():
+    _, dev = compare.plot_cv( files()[1:], janaf_table, 1536, natoms = 3 )
+    for lbl, d in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15K:',
-               ' '.join( f'{x:+.3f}' for x in
-                         ( cv_formula( f, Tj[:3] ) / cpj[:3] - 1 ) ) )
+               ' '.join( f'{x:+.3f}' for x in d[:3] ) )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
@@ -356,15 +330,7 @@ note = "powder"
 
 def export():
     # Validation data for ncrystal-datalib (proposals/ of this repository).
-    prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
-                         ).read_text() )[ f'janaf_{janaf_table}.txt' ]
-    T, cp = compare.janaf( janaf_table )
-    compare._proposal_data( 'heat_capacity', janaf_table, {
-        'id' : janaf_table, **prov,
-        'note' : ( 'Cp of crystalline MgF2 per mol of atoms (the values of '
-                   'the table, per mol of MgF2, divided by 3)' ),
-        'temperature_K' : T.tolist(),
-        'cp_J_per_mol_K' : [ round( x / 3, 4 ) for x in cp ] } )
+    compare.export_janaf( janaf_table, natoms = 3, formula = 'MgF2' )
     E, ph = read_curves()
     d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
     d.mkdir( parents = True, exist_ok = True )
@@ -399,7 +365,7 @@ def main():
     plot_vdos( plt )
     plot_vdos_axes( plt )
     plot_msd( plt )
-    plot_cv( plt )
+    plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
     export()
