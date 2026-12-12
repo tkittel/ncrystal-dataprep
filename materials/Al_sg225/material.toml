@@ -1,0 +1,7 @@
+stdlib = [ "Al_sg225.ncmat" ]
+slow = [ "fetch.py", "dft.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 2
+changelog = """Al_sg225.ncmat: VDOS now calculated with DFPT (Quantum ESPRESSO) \
+instead of being digitised from a figure. msd at room temperature +3%."""
+nctest_reason = "VDOS recalculated for release 5.0.0"
