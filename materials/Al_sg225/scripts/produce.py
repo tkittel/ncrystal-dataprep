@@ -22,8 +22,9 @@
 ################################################################################
 
 
-# Writes Al_sg225.ncmat: structure of Wyckoff (1963, COD 9008460), and the
-# VDOS of own DFPT calculation (scripts/dft.py).
+# Writes output/Al_sg225.ncmat, with the VDOS of own DFPT calculation
+# (scripts/dft.py), to compare with the stdlib file (which is kept, as the
+# two agree, see README.md).
 
 import json
 
@@ -75,7 +76,7 @@ def main():
     egrid, dens = phonons.ncmat_vdos( matutils.subdir( 'output' )
                                       / 'vdos_qe.txt' )
     c.set_dyninfo_vdos( 'Al', egrid, dens )
-    matutils.write_ncmat( c, fn )
+    matutils.write_ncmat( c, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

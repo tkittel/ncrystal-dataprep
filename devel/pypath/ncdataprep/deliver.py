@@ -97,8 +97,10 @@ def _tests_patch( mats ):
         ( paths.ncsrc / _changelog ).unlink()
 
 def deliver( datalib ):
-    # Writes our NCrystal patches (removing earlier ones) and the files for
-    # ncrystal-datalib of all materials with a patchid into its checkout.
+    # Writes our NCrystal patches (removing earlier ones), a patch per
+    # material with a patchid, the files in results/datalib/ of all
+    # materials, and proposals/ (as docs/dataprep_proposals/) into a
+    # checkout of ncrystal-datalib.
     datalib = pathlib.Path( datalib )
     pdir = datalib / 'wasm' / 'patches'
     if not pdir.is_dir() or not ncsetup.state():
@@ -108,17 +110,21 @@ def deliver( datalib ):
         p.unlink()
     for p in ncsetup.patch_files():
         shutil.copyfile( p, pdir / p.name )
-    mats = [ m for m in materials.load() if m.patchid is not None ]
+    allmats = materials.load()
+    mats = [ m for m in allmats if m.patchid is not None ]
     for m in mats:
         ( pdir / f'09{m.patchid:04d}-{m.name}.patch' ).write_text(
             _material_patch( m ) )
-        src = m.dir / 'results' / 'datalib'
+    trees = [ ( m.dir / 'results' / 'datalib', datalib ) for m in allmats ]
+    trees.append( ( paths.repo / 'proposals',
+                    datalib / 'docs' / 'dataprep_proposals' ) )
+    for src, dstdir in trees:
         for f in ( src.rglob( '*' ) if src.is_dir() else [] ):
             if f.is_file():
-                dst = datalib / f.relative_to( src )
+                dst = dstdir / f.relative_to( src )
                 dst.parent.mkdir( parents = True, exist_ok = True )
                 shutil.copyfile( f, dst )
     if mats:
         ( pdir / '099900-stdlib-tests.patch' ).write_text(
             _tests_patch( mats ) )
-    print( f'Delivered {len(mats)} material(s) to {datalib}' )
+    print( f'Delivered {len(mats)} data file patch(es) to {datalib}' )

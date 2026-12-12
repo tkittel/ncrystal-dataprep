@@ -38,7 +38,7 @@ class Material:
         cfg = tomllib.loads( ( self.dir / 'material.toml' ).read_text() )
         unknown = set(cfg) - { 'stdlib', 'slow', 'quick', 'patchid',
                                'changelog', 'nctest_reason', 'parked',
-                               'old_versions' }
+                               'old_versions', 'unchanged' }
         if unknown:
             raise SystemExit( f'{self.dir}/material.toml: unknown keys '
                               + ', '.join( sorted(unknown) ) )
@@ -52,6 +52,8 @@ class Material:
         self.parked = cfg.get( 'parked' )
         # Why output/ was made with older versions on purpose:
         self.old_versions = cfg.get( 'old_versions' )
+        # Why the data file stays as it is (validation data is still made):
+        self.unchanged = cfg.get( 'unchanged' )
 
     def run( self, *, full = False, scripts = None ):
         # Runs the quick scripts (and before them the slow ones if full), or

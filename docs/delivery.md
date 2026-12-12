@@ -35,6 +35,18 @@ details in this repository (name the material folder).
   one last patch, `099900-stdlib-tests.patch`, made again on every
   delivery, so that the per-material patches stay independent.
 
+Every material delivers its `results/datalib/`, also when its data file
+is `unchanged`. `proposals/` here holds the proposals for new kinds of
+data, delivered as `docs/dataprep_proposals/` (with their data from the
+materials in `docs/dataprep_proposals/data/`).
+
+Changed data files change the reference logs of many NCrystal tests
+(Al_sg225 alone is used by about 50). That is expected: the standard
+library is adopted into NCrystal in one go, once all of it is done, and
+the logs are updated then. The per-material patches keep the diffs
+reviewable. So when verifying, tests failing only because of changed data
+are fine (note them for that adoption), but anything else is not.
+
 `material.toml` of a delivered material has `patchid`, `changelog` (one
 entry for the CHANGELOG of NCrystal) and `nctest_reason` (for
 `refnc4d4.py`, e.g. "uij added for release 5.0.0"). Then:
@@ -49,8 +61,8 @@ Before committing there, apply all patches in `wasm/patches/` to a clean
 checkout of the NCrystal in `ncrystal/ncrystal.toml` and run its checks and
 tests (`ncdevtool check` and `ncdevtool sb -t`, see the `AGENTS.md` of
 NCrystal; on GCC 13 the build of `tk_volatile` needs
-`CC=clang CXX=clang++`). Tests which still fail need more changes in the
-patches. Commit per material, with messages for the agent of
+`CC=clang CXX=clang++`). Tests failing for other reasons than changed
+data (see above) need more changes in the patches. Commit per material, with messages for the agent of
 ncrystal-datalib.
 
 Before the branch is declared ready for the agents of ncrystal-datalib

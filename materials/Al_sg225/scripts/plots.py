@@ -26,6 +26,8 @@
 # against NIST-JANAF, and total cross sections below the Bragg cut-off
 # against EXFOR data.
 
+import json
+
 import NCrystal as NC
 import numpy as np
 
@@ -34,9 +36,9 @@ from ncdataprep import compare, matutils, plots
 fn = 'Al_sg225.ncmat'
 
 def files():
-    return ( ( 'old file (digitised, Togo and Tanaka 2015)',
+    return ( ( 'stdlib file (digitised, Togo and Tanaka 2015)',
                matutils.subdir( 'input' ) / fn ),
-             ( 'new file (own DFPT)', matutils.subdir( 'results' ) / fn ) )
+             ( 'own DFPT', matutils.subdir( 'output' ) / fn ) )
 
 def plot_vdos( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
@@ -106,6 +108,17 @@ def main():
     compare.plot_cv( files(), 'Al-001', 933 )
     plot_xs_cold( plt )
     plot_xs( plt )
+    compare.export_janaf( 'Al-001' )
+    E, g = np.loadtxt( matutils.subdir( 'output' ) / 'vdos_qe.txt',
+                       usecols = ( 0, 1 ), unpack = True )
+    dft = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                      .read_text() )['dft']
+    q = 'x'.join( map( str, dft['qgrid'] ) )
+    compare.export_vdos( fn, [ {
+        'label' : 'DFPT (PBE), ncrystal-dataprep', 'element' : 'Al',
+        'origin' : 'Calculated in ncrystal-dataprep (materials/Al_sg225):'
+        f' {dft["code"]}, PBE, SG15 pseudopotential, {q} q-grid, phonopy',
+        'energy_eV' : E, 'density' : g } ] )
     for lbl, f in files():
         m = NC.createInfo( f'{f};temp=293.15K' ).atominfos[0]
         print( f'{lbl}: msd at 293.15K = {m.msd:.5f} Aa^2,'

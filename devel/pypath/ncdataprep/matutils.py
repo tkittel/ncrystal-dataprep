@@ -96,11 +96,12 @@ def record_versions( outdir, extra = None, tools = False ):
     f.write_text( json.dumps( v, indent = 1, sort_keys = True ) + '\n' )
     return f
 
-def write_ncmat( composer, filename ):
-    # Writes a data file to results/, after checking that NCrystal loads it.
+def write_ncmat( composer, filename, where = 'results' ):
+    # Writes a data file to results/ (or output/ for one only used for
+    # comparisons), after checking that NCrystal loads it.
     text = composer.create_ncmat()
     NC.directMultiCreate( text )
-    f = subdir( 'results', create = True ) / filename
+    f = subdir( where, create = True ) / filename
     f.write_text( text )
     print( 'Wrote', f.relative_to( paths.repo ) )
     return f

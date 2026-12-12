@@ -87,7 +87,7 @@ def _check_material( m, errors ):
     for s in m.slow + m.quick:
         if not ( m.dir / 'scripts' / s ).is_file():
             errors.append( f'{m.dir}: missing script {s}' )
-    for f in ( [] if m.parked else m.stdlib ):
+    for f in ( [] if m.parked or m.unchanged else m.stdlib ):
         if not ( m.dir / 'results' / f ).is_file():
             errors.append( f'{m.dir}: missing results/{f}' )
     if not m.quick and not m.parked:
@@ -98,8 +98,12 @@ def _check_material( m, errors ):
         if old and not m.old_versions:
             errors.append( f'{f}: made with older versions ({old}), but'
                            ' material.toml has no old_versions reason' )
-    if m.parked and m.patchid is not None:
-        errors.append( f'{m.dir}: parked, but has a patchid' )
+    for k in ( 'parked', 'unchanged' ):
+        if getattr( m, k ) and m.patchid is not None:
+            errors.append( f'{m.dir}: {k}, but has a patchid' )
+    if m.unchanged and any( ( m.dir / 'results' / f ).exists()
+                            for f in m.stdlib ):
+        errors.append( f'{m.dir}: unchanged, but has a data file in results/' )
     if m.patchid is not None and not ( m.changelog and m.nctest_reason ):
         errors.append( f'{m.dir}: patchid needs changelog and nctest_reason' )
     _check_provenance( m, errors )

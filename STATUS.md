@@ -7,7 +7,7 @@ The state of the materials, and what awaits the maintainer.
 | Material | State | Notes |
 |---|---|---|
 | MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
-| Al_sg225 | awaiting decision | VDOS from own DFPT (msd +3%). Al is used by 53 NCrystal tests, incl. NCrystal.test(): replace, or keep the old curve? |
+| Al_sg225 | delivered (validation only) | data file kept: own DFPT VDOS agrees (msd +3%); heat capacity and VDOS data delivered |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -20,3 +20,5 @@ The state of the materials, and what awaits the maintainer.
   - `080200-test-latticecells-uij.patch`: the independent structure
     factors of NCrystal's latticecells test use the uij of the sites
     (needed by every data file with uij).
+- Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
+  and VDOS comparison plots.

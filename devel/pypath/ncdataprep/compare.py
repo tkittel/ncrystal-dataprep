@@ -98,3 +98,48 @@ def plot_cv( files, table, tmax, name = 'heatcapacity.svg' ):
     axs[1].set_xlabel( 'Temperature [K]' )
     axs[1].legend( frameon = False, fontsize = 8 )
     plots.save( fig, name )
+
+def _fmt_json( obj, indent = '' ):
+    # JSON as in ncrystal-datalib: one line per key, lists of numbers or
+    # texts on one line.
+    sub = indent + ' '
+    if isinstance( obj, dict ) and obj:
+        return '{\n' + ',\n'.join( f'{sub}{json.dumps(k)}: {_fmt_json(v,sub)}'
+                                    for k, v in obj.items() ) + f'\n{indent}}}'
+    if isinstance( obj, list ) and any( isinstance( e, ( dict, list ) )
+                                        for e in obj ):
+        return '[\n' + ',\n'.join( sub + _fmt_json( e, sub )
+                                    for e in obj ) + f'\n{indent}]'
+    return json.dumps( obj, ensure_ascii = False )
+
+def _proposal_data( topic, name, obj ):
+    # Writes data for a proposal in proposals/ (delivered to ncrystal-datalib
+    # as docs/dataprep_proposals/data/<topic>/<name>.json).
+    d = matutils.subdir( 'results' ) / 'datalib' / 'docs' / \
+        'dataprep_proposals' / 'data' / topic
+    d.mkdir( parents = True, exist_ok = True )
+    ( d / f'{name}.json' ).write_text( _fmt_json( obj ) + '\n' )
+    print( f'Wrote {d / name}.json' )
+
+def export_janaf( table ):
+    # Cp of the crystal from a NIST-JANAF table, with its provenance, for
+    # proposals/heat_capacity.md.
+    prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
+                         ).read_text() )[ f'janaf_{table}.txt' ]
+    T, cp = janaf( table )
+    _proposal_data( 'heat_capacity', table, {
+        'id' : table, **prov, 'temperature_K' : T.tolist(),
+        'cp_J_per_mol_K' : cp.tolist() } )
+
+def export_vdos( stdlib, curves ):
+    # VDOS curves to compare with those of a stdlib file, for
+    # proposals/vdos_comparison.md. curves: dicts with label, element,
+    # origin, energy_eV and density (normalised here, 4 digits).
+    out = []
+    for c in curves:
+        E, g = np.asarray( c['energy_eV'] ), np.asarray( c['density'] )
+        g = g / np.trapezoid( g, E )
+        out.append( { **c, 'energy_eV' : [ float( f'{x:.6g}' ) for x in E ],
+                      'density' : [ float( f'{x:.4g}' ) for x in g ] } )
+    _proposal_data( 'vdos', stdlib.removesuffix( '.ncmat' ),
+                    { 'stdlib' : stdlib, 'curves' : out } )

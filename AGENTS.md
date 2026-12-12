@@ -86,6 +86,7 @@ changelog = "..."
 nctest_reason = "..."
 parked = "..."                        # why work waits (no results needed then)
 old_versions = "..."                  # why output/ was made with older versions on purpose
+unchanged = "..."                     # why the data file is kept as it is (no patchid then)
 ```
 
 - Scripts run with the `.venv/` Python, in the folder of the material,

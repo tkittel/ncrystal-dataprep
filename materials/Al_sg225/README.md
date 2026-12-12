@@ -2,14 +2,17 @@
 
 ## Summary
 
-- **VDOS replaced**: the old curve was digitised from a figure (Togo and
-  Tanaka 2015). The new one is calculated here (`scripts/dft.py`) with
-  DFPT in Quantum ESPRESSO, so it is reproducible and has no digitising
-  errors. The two agree closely: msd at 293K changes from 0.00981 to
-  0.01011 Aa^2 (+3%), Debye temperature from 412 to 406K.
-- Structure unchanged (Wyckoff 1963, COD 9008460, a=4.04958 Aa). mp-134
-  added to the "also compatible" list (a=4.0389 Aa, -0.3%).
+- **Data file unchanged.** A new VDOS calculated here (`scripts/dft.py`,
+  DFPT in Quantum ESPRESSO) agrees closely with the curve of the file,
+  which was digitised from a figure (Togo and Tanaka 2015): msd at 293K
+  0.01011 instead of 0.00981 Aa^2 (+3%), Debye temperature 406 instead of
+  412K. Both give the same heat capacities and cross sections. As Al is
+  used by many NCrystal tests, the file is kept to avoid churn, and the
+  new curve is validation data (`output/Al_sg225.ncmat` is the file it
+  would have given).
 - No uij: the site is cubic (m-3m), so displacements are isotropic.
+- Delivered: heat capacities (NIST-JANAF) and the DFPT VDOS, for the
+  proposals in `proposals/`.
 
 ## Structure
 
@@ -55,5 +58,5 @@ those of the model near 2 and 4 Aa, as expected from texture:
 
 ![Cross sections](results/plots/xs.svg)
 
-The old and new files give the same cross sections within the line width
+The stdlib file and the DFPT one give the same cross sections within the line width
 in all of these.
