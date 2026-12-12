@@ -34,7 +34,8 @@ _index = paths.build / 'exfor_index.json'
 # Processes indexed (incident neutrons):
 _procs = ( 'N,TOT', 'N,EL', 'N,SCT', 'N,THS', 'N,INL', 'N,NON', 'N,ABS' )
 _efac = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MICRO-EV' : 1e-6, 'KEV' : 1e3,
-          'MEV' : 1e6 }
+          'MEV' : 1e6, 'GEV' : 1e9 }
+_wlfac = { 'ANGSTROM' : 1.0, 'NM' : 10.0 }
 
 def _git( *a ):
     subprocess.run( [ 'git', *a ], check = True )
@@ -61,17 +62,32 @@ def _texts( conds ):
                 out[k] = f'{out.get( k, "" )} {t}'.strip()
     return out
 
-def _erange( table ):
-    # Number of points and energy range (eV) of a data table, if known.
-    d = ( table or {} ).get( 'data' ) or {}
+def _energies( d ):
+    # Energies (eV) in a data block (heads, units, data), or None.
     heads, units = d.get( 'heads' ) or [], d.get( 'units' ) or []
     for i, h in enumerate( heads ):
-        if h.startswith( 'EN' ) and units[i] in _efac:
-            v = [ x for x in d['data'][i] if isinstance( x, ( int, float ) ) ]
-            if v:
-                f = _efac[ units[i] ]
-                return len( v ), min( v ) * f, max( v ) * f
+        u = units[i]
+        v = [ x for x in d['data'][i] if isinstance( x, ( int, float ) ) ]
+        if not v:
+            continue
+        if h in ( 'EN', 'EN-MIN', 'EN-MAX', 'EN-MEAN', 'EN-DUMMY' ) \
+           and u in _efac:
+            return [ x * _efac[u] for x in v ]
+        if h.startswith( 'WVE-LN' ) and u in _wlfac and min( v ) > 0:
+            return [ 0.0818042 / ( x * _wlfac[u] )**2 for x in v ]
+        if h == 'MOM' and u in ( 'GEV/C', 'MEV/C' ):
+            return [ 1e9 if u == 'GEV/C' else 1e6 ]
+    return None
+
+def _erange( table, common ):
+    # Number of points and energy range (eV) of a data table, from its own
+    # columns or the common data of the subentry or entry, if known.
+    d = ( table or {} ).get( 'data' ) or {}
     n = len( d['data'][0] ) if d.get( 'data' ) else 0
+    for blk in ( d, ( table or {} ).get( 'common' ) or {}, common or {} ):
+        e = _energies( blk ) if blk.get( 'data' ) else None
+        if e:
+            return n, min( e ), max( e )
     return n, None, None
 
 def _build_index():
@@ -98,7 +114,9 @@ def _build_index():
             if not procs & set( _procs ):
                 continue
             own = _texts( conds.get( sub ) )
-            n, e0, e1 = _erange( ( d.get( 'data_tables' ) or {} ).get( sub ) )
+            tabs = d.get( 'data_tables' ) or {}
+            n, e0, e1 = _erange( tabs.get( sub ),
+                                 ( tabs.get( '001' ) or {} ).get( 'common' ) )
             recs.append( {
                 'subentry' : d['entry'] + sub, 'reaction' : ' '.join( codes ),
                 'targets' : sorted( targets ), 'processes' : sorted( procs ),
