@@ -87,11 +87,13 @@ def _check_material( m, errors ):
     for s in m.slow + m.quick:
         if not ( m.dir / 'scripts' / s ).is_file():
             errors.append( f'{m.dir}: missing script {s}' )
-    for f in m.stdlib:
+    for f in ( [] if m.parked else m.stdlib ):
         if not ( m.dir / 'results' / f ).is_file():
             errors.append( f'{m.dir}: missing results/{f}' )
-    if not m.quick:
+    if not m.quick and not m.parked:
         errors.append( f'{m.dir}: no quick scripts' )
+    if m.parked and m.patchid is not None:
+        errors.append( f'{m.dir}: parked, but has a patchid' )
     if m.patchid is not None and not ( m.changelog and m.nctest_reason ):
         errors.append( f'{m.dir}: patchid needs changelog and nctest_reason' )
     _check_provenance( m, errors )

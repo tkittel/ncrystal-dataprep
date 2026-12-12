@@ -37,7 +37,7 @@ class Material:
         self.dir = paths.materials / name
         cfg = tomllib.loads( ( self.dir / 'material.toml' ).read_text() )
         unknown = set(cfg) - { 'stdlib', 'slow', 'quick', 'patchid',
-                               'changelog', 'nctest_reason' }
+                               'changelog', 'nctest_reason', 'parked' }
         if unknown:
             raise SystemExit( f'{self.dir}/material.toml: unknown keys '
                               + ', '.join( sorted(unknown) ) )
@@ -47,6 +47,8 @@ class Material:
         self.patchid = cfg.get( 'patchid' )
         self.changelog = cfg.get( 'changelog' )
         self.nctest_reason = cfg.get( 'nctest_reason' )
+        # Why work on the material waits (it then needs no results yet):
+        self.parked = cfg.get( 'parked' )
 
     def run( self, *, full = False, scripts = None ):
         # Runs the quick scripts (and before them the slow ones if full), or

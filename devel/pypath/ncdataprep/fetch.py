@@ -34,6 +34,8 @@ from . import matutils
 _cod = 'https://www.crystallography.net/cod/'
 _mp = 'https://www.materialsproject.org/materials/'
 _mdr = 'https://mdr.nims.go.jp/'
+_exfor = 'https://raw.githubusercontent.com/IAEA-NDS/exfor_json/main/'
+_exfor_browse = 'https://github.com/IAEA-NDS/exfor_json/blob/main/'
 
 class Provenance:
     # Collects the entries of input/provenance.json while fetching.
@@ -105,3 +107,50 @@ def upstream_ncmat( prov, filename ):
                              'changes made here' ),
         url = 'https://github.com/mctools/ncrystal', terms = 'Apache-2.0',
         licence_stated_at = 'https://github.com/mctools/ncrystal' ) )
+
+def sg15( prov, element, version = '1.2' ):
+    # SG15 ONCV norm-conserving PBE pseudopotential (Schlipf and Gygi, Comput.
+    # Phys. Commun. 196 (2015) 36), for own DFT calculations.
+    fn = f'{element}_ONCV_PBE-{version}.upf'
+    url = f'http://www.quantum-simulation.org/potentials/sg15_oncv/upf/{fn}'
+    prov.add( fn, origin = 'SG15 ONCV pseudopotentials', url = url,
+              terms = 'CC-BY-SA-4.0', doi = '10.1016/j.cpc.2015.05.011',
+              licence_stated_at = ( 'http://www.quantum-simulation.org/'
+                                    'potentials/sg15_oncv/' )
+             ).write_bytes( download( url ) )
+    return prov.d / fn
+
+def janaf( prov, table, note = None ):
+    # A table of NIST-JANAF Thermochemical Tables (e.g. 'Al-001'), with Cp
+    # in J/(K mol) in the second column.
+    fn = f'janaf_{table}.txt'
+    url = f'https://janaf.nist.gov/tables/{table}.txt'
+    prov.add( fn, origin = 'NIST-JANAF Thermochemical Tables (1998)',
+              url = url, terms = 'publication-values',
+              doi = '10.18434/T42S31',
+              **( { 'note' : note } if note else {} )
+             ).write_bytes( download( url ) )
+
+def exfor( prov, subentries, note = None ):
+    # Measured data from EXFOR (JSON version of the IAEA): the data table of
+    # each subentry, with its title and authors, in exfor_<subentry>.json.
+    # Only for comparisons here: ncrystal-datalib has the validation plots.
+    entries = {}
+    for s in subentries:
+        e = s[:5]
+        if e not in entries:
+            entries[e] = json.loads( download(
+                f'{_exfor}json/{e[:3]}/{e}.json' ) )
+        d = entries[e]
+        bib = d['bib_record']
+        out = { 'subentry' : s, 'title' : bib['title'],
+                'authors' : [ a['name'] for a in bib['authors'] ],
+                'references' : [ r.get('x4_code')
+                                 for r in bib.get( 'references' ) or [] ],
+                'data' : d['data_tables'][s[5:]]['data'] }
+        prov.add( f'exfor_{s}.json', origin = f'EXFOR subentry {s}',
+                  url = f'{_exfor_browse}json/{e[:3]}/{e}.json',
+                  terms = 'CC-BY-4.0', doi = '10.1016/j.nds.2014.07.065',
+                  licence_stated_at = _exfor_browse,
+                  **( { 'note' : note } if note else {} ) ).write_text(
+                      json.dumps( out, indent = 1 ) + '\n' )

@@ -162,3 +162,14 @@ def write_curves( path, res, title ):
         lines.append( f'{e:.4f} ' + ' '.join( f'{c[k][i]:.4g}'
                                               for k in keys ) )
     path.write_text( '\n'.join( lines ) + '\n' )
+
+def ncmat_vdos( path, column = 1, emin = 0.002 ):
+    # A curve of write_curves() for a data file: from emin (NCrystal
+    # extrapolates as E^2 below), to the last non-zero point, with 5
+    # significant digits. Returns egrid (emin,emax) and density.
+    E, g = np.loadtxt( path, usecols = ( 0, column ), unpack = True )
+    sel = emin - 1e-9 <= E
+    E, g = E[sel], g[sel]
+    n = np.nonzero( g > 1e-6 * g.max() )[0].max() + 1
+    return ( float( E[0] ), float( E[n-1] ) ), [
+        float( f'{x:.5g}' ) for x in g[:n] / g.max() ]

@@ -33,7 +33,8 @@ maintainer to get for us.
 - `docs/`: how materials are made: [process.md](docs/process.md) (the
   steps of curating a material), [ncmat_style.md](docs/ncmat_style.md)
   (how the data files look), [sources.md](docs/sources.md) (where to find
-  data, and how to use it), [delivery.md](docs/delivery.md) (getting the
+  data, and how to use it), [tools.md](docs/tools.md) (external tools
+  such as Quantum ESPRESSO), [delivery.md](docs/delivery.md) (getting the
   results into NCrystal and ncrystal-datalib).
 - `devel/`: the developer tool `ncdataprep` and the Python module
   `ncdataprep` used by it and by the scripts of the materials.
@@ -81,6 +82,7 @@ quick = [ "produce.py" ]              # write results/ from input/ and output/ o
 patchid = 1                           # for delivery (see docs/delivery.md), with:
 changelog = "..."
 nctest_reason = "..."
+parked = "..."                        # why work waits (no results needed then)
 ```
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
