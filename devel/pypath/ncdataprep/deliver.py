@@ -31,6 +31,7 @@ import textwrap
 from . import materials, ncsetup, paths
 
 _refnc = 'tests/scripts/refnc4d4.py'
+_refnclog = 'tests/scripts/refnc4d4.log'
 _changelog = 'docs/changes_for_changelog_stdlib.txt'
 
 def _git( *args, cwd = paths.ncsrc ):
@@ -64,6 +65,19 @@ def _tests_patch( mats ):
                     + entries, t, count = 1 )
     if n != 1:
         raise SystemExit( f'can not find excluded_files in {_refnc}' )
+    log = ( paths.ncsrc / _refnclog ).read_text()
+    nexcl = 0
+    for m in mats:
+        for f in m.stdlib:
+            log, n = re.subn( rf'^{re.escape(f)}: identical.*$',
+                              f'{f}: excluded ({m.nctest_reason})', log,
+                              flags = re.MULTILINE )
+            nexcl += n
+    log, n = re.subn( r'^All (\d+) compared files identical\.$', lambda x:
+                      f'All {int(x.group(1))-nexcl} compared files identical.',
+                      log, flags = re.MULTILINE )
+    if n != 1:
+        raise SystemExit( f'unexpected contents of {_refnclog}' )
     cl = [ 'Changes to the standard data library, made in ncrystal-dataprep:',
            '' ] + [ textwrap.fill( m.changelog, 78, initial_indent = '- ',
                                    subsequent_indent = '  ' ) for m in mats ]
@@ -75,7 +89,7 @@ def _tests_patch( mats ):
     ( paths.ncsrc / _changelog ).write_text( '\n'.join( cl ) + '\n' )
     try:
         _git( 'add', '-N', _changelog )
-        return '\n'.join( desc ) + _diff_with( { _refnc : t,
+        return '\n'.join( desc ) + _diff_with( { _refnc : t, _refnclog : log,
                                                  _changelog : '\n'.join( cl )
                                                  + '\n' } )
     finally:
