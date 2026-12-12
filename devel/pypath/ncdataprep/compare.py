@@ -70,7 +70,7 @@ def exfor( subentry ):
                       / f'exfor_{subentry}.json' ).read_text() )['data']
     cols = dict( zip( d['heads'], d['data'], strict = True ) )
     units = dict( zip( d['heads'], d['units'], strict = True ) )
-    f = { 'EV' : 1.0, 'MEV' : 1e-3 }[ units['EN'] ]
+    f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
     return np.asarray( cols['EN'] ) * f, np.asarray( cols['DATA'] ), cols
 
 def total_xs( m, wl ):

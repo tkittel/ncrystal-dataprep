@@ -75,14 +75,16 @@ def _uvw_label( v ):
     return None
 
 def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
-             length = 80.0, de = 0.0005, sigma_thz = 0.08 ):
+             length = 80.0, de = 0.0005, sigma_thz = 0.08, dos_qmax = 3e6 ):
     # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
     # fractional positions of the sites to analyse, which plus shift are
     # positions in the unit cell of phonopy (same axes assumed). labels maps
     # phonopy symbols to our labels (e.g. H to D).
     # Returns a dict with mesh info, per-element msd and mean energy, and per
     # site uij (CIF convention), principal axes (with msd from their VDOS as a
-    # check) and curves (normalised to 1/eV, on egrid in eV).
+    # check) and curves (normalised to 1/eV, on egrid in eV). Element curves
+    # use a denser symmetry-reduced mesh (up to dos_qmax q-points times atoms),
+    # as the low energy part matters for the msd.
     labels = labels or {}
     mesh = mesh_numbers( ph, length )
     ph.run_mesh( mesh, with_eigenvectors = True, is_mesh_symmetry = False,
@@ -106,15 +108,27 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
         return w, float( _hbar2_2amu / ph.masses[k] * (
             w[good] / nq / E[good] / np.tanh( E[good] / ( 2 * kT ) ) ).sum() )
 
-    res = { 'mesh' : [ int( x ) for x in mesh ], 'temperature' : temperature,
+    nat = len( syms )
+    dl = length * ( dos_qmax / nat / np.prod( mesh ) )**( 1 / 3 )
+    ph.run_mesh( mesh_numbers( ph, max( length, dl ) ),
+                 with_eigenvectors = True, is_mesh_symmetry = True,
+                 is_gamma_center = True )
+    Ed = ph.mesh.frequencies * THZ2EV
+    evd, qw = ph.mesh.eigenvectors, ph.mesh.weights
+    # smearing scaled with the q spacing, but not below half a bin:
+    sigd = max( 0.5 * de, sigma * mesh[0] / ph.mesh.mesh_numbers[0] )
+
+    res = { 'mesh' : [ int( x ) for x in mesh ],
+            'dos_mesh' : [ int( x ) for x in ph.mesh.mesh_numbers ],
+            'temperature' : temperature,
             'n_imaginary' : int( ( f < -0.05 ).sum() ),
             'min_frequency_THz' : float( f.min() ), 'elements' : {},
             'sites' : {}, 'curves' : { 'egrid' : egrid } }
     for el in dict.fromkeys( syms ):
         ks = [ k for k, s in enumerate( syms ) if s == el ]
-        w = sum( ( np.abs( ev[:, 3*k:3*k+3, :] )**2 ).sum( axis = 1 )
-                 for k in ks )
-        g = _normalised( egrid, _smear( E, w, egrid, sigma ) )
+        w = qw[:, None] * sum( ( np.abs( evd[:, 3*k:3*k+3, :] )**2 )
+                               .sum( axis = 1 ) for k in ks )
+        g = _normalised( egrid, _smear( Ed, w, egrid, sigd ) )
         res['curves'][el] = g
         msd = np.mean( [ np.trace( Ucart[k] ) / 3 for k in ks ] )
         res['elements'][el] = {
