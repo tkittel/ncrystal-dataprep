@@ -1,0 +1,141 @@
+diff --git a/data/K_sg229.ncmat b/data/K_sg229.ncmat
+index d46bb25..e3ced26 100644
+--- a/data/K_sg229.ncmat
++++ b/data/K_sg229.ncmat
+@@ -1,55 +1,69 @@
+ NCMAT v8
+ #
+-# Potassium (K, cubic, SG-229 / Im-3m)
++# Potassium (K, bcc, cubic, SG-229 / Im-3m)
+ #
+-# Under usual conditions this phase exists from 0 to 330K.
++# Under usual conditions this phase exists from 0 to 337K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Second edition. Interscience Publishers, New York,
+-#     Sample at T = 78 K  Body centered cubic, bcc, structure"
+-#    Wyckoff, R. W. G. (1963)
+-#    Crystallography Open Database entry 9008540
+-#    https://www.crystallography.net/cod/9008540.html
++#    "Compression and polymorphism of potassium to 400 kbar"
++#    Liu, L. [Journal of Physics and Chemistry of Solids 47, 1986]
++#    DOI: https://dx.doi.org/10.1016/0022-3697(86)90073-9
++#    Crystallography Open Database entry 9011970
++#    https://www.crystallography.net/cod/9011970.html
++#
++# That entry has a=5.328Aa at zero pressure and room temperature, in
++# agreement with the a=5.3298Aa at 298K adopted in [1]. NCrystal does not
++# model thermal expansion: at 78K the cell is 1.5% smaller (a=5.247Aa,
++# Barrett 1956, entry 9011007 below).
+ #
+ # This crystal structure is also compatible with structure obtained from:
+ #
+ #    https://www.crystallography.net/cod/9011007.html
+-#    https://www.crystallography.net/cod/9011970.html
+-#    https://materialsproject.org/materials/mp-58
++#    https://www.materialsproject.org/materials/mp-58
++#
++# The VDOS curve was taken from:
++#
++#    Landolt-Boernstein - Group III Condensed Matter, Volume 13A (1981)
++#    Metals: Phonon States of Elements. Electron States and Fermi Surfaces
++#    of Alloys. Editors: K.-H. Hellwege, J. L. Olsen
++#    DOI: https://dx.doi.org/10.1007/b19988
++#
++# It reproduces the measured heat capacities and entropies of [1] at low
++# temperatures. Their entropies show that at room temperature the phonon
++# energies are about 11% lower (anharmonicity and thermal expansion), and
++# the mean squared displacement about 24% larger than from this curve.
+ #
+-# VDOS curve was taken from:
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+ #
+-#   Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#   Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#   States of Elements. Electron States and Fermi Surfaces of Alloys
+-#   Editors: K.-H. Hellwege, J. L. Olsen
+-#   ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#   DOI: 10.1007/b19988
++# Reference:
++#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
++#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
++#       (1994) 385, https://doi.org/10.1063/1.555945
+ #
+ @CELL
+-  cubic 5.247
++  cubic 5.328
+ @SPACEGROUP
+   229
+ @ATOMSITES
+   K 0 0 0
+ @DYNINFO
+-  element  K
++  element K
+   fraction 1
+-  type     vdos
+-  vdos_egrid .0006464 .00998329
++  type vdos
++  vdos_egrid 0.0006464 0.00998329
+   vdos_density .00432642 .00573373 .00707023 .00957669 .0125834 .0153963
+-    .0182025 .0210202 .0241069 .027865 .0315045 .0351739 .0405996 .0453368
+-    .0500914 .0555908 .0619319 .0680619 .0768355 .0840553 .0937659 .104609
+-    .123521 .163715 .169315 .174916 .180038 .185769 .192784 .19939 .206113
+-    .211465 .219012 .225955 .23353 .240952 .248623 .258541 .266893 .273939
+-    .28408 .292923 .304065 .315271 .326539 .337783 .351577 .364825 .379621
+-    .396505 .412007 .345455 .320669 .306538 .294773 .28552 .278317 .272749
+-    .268956 .266692 .263835 .262607 .262832 .2618 .263554 .264789 .266761
+-    .270057 .272455 .274372 .279559 .285922 .292888 .301092 .311413 .322397
+-    .336275 .357661 .387556 .42123 .428725 .422165 .416456 .409817 .403673
+-    .397692 .393503 .388624 .385016 .379511 .375738 .370871 .367263 .36244
+-    .357652 .352356 .346352 .339016 .334232 .331759 .329548 .327349 .328174
+-    .328196 .329869 .331622 .334306 .338723 .345291 .352968 .363905 .380559
+-    .400637 .426996 .470681 .52175 .637614 .66645 .711234 .822816 1 .732258
+-    .607836 .514916 .449658 .382555 .324967 .267942 .184365 .0345542 0
++     .0182025 .0210202 .0241069 .027865 .0315045 .0351739 .0405996 .0453368
++     .0500914 .0555908 .0619319 .0680619 .0768355 .0840553 .0937659 .104609
++     .123521 .163715 .169315 .174916 .180038 .185769 .192784 .19939 .206113
++     .211465 .219012 .225955 .23353 .240952 .248623 .258541 .266893 .273939 .28408
++     .292923 .304065 .315271 .326539 .337783 .351577 .364825 .379621 .396505
++     .412007 .345455 .320669 .306538 .294773 .28552 .278317 .272749 .268956
++     .266692 .263835 .262607 .262832 .2618 .263554 .264789 .266761 .270057 .272455
++     .274372 .279559 .285922 .292888 .301092 .311413 .322397 .336275 .357661
++     .387556 .42123 .428725 .422165 .416456 .409817 .403673 .397692 .393503
++     .388624 .385016 .379511 .375738 .370871 .367263 .36244 .357652 .352356
++     .346352 .339016 .334232 .331759 .329548 .327349 .328174 .328196 .329869
++     .331622 .334306 .338723 .345291 .352968 .363905 .380559 .400637 .426996
++     .470681 .52175 .637614 .66645 .711234 .822816 1 .732258 .607836 .514916
++     .449658 .382555 .324967 .267942 .184365 .0345542 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 0a0bf21..c4e3635 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -45,7 +45,7 @@ Ho2O3_sg206_HolmiumOxide.ncmat: identical
+ KBr_sg225_PotassiumBromide.ncmat: identical
+ KF_sg225_PotassiumFlouride.ncmat: identical
+ KOH_sg4_PotassiumHydroxide.ncmat: identical
+-K_sg229.ncmat: identical
++K_sg229.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
+ Kapton_C22H10N2O5.ncmat: identical
+ Kr_Gas_STP.ncmat: identical
+ LaBr3_sg176_LanthanumBromide.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 126 compared files identical.
++All 125 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 5b943b8..96bf305 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'K_sg229.ncmat':
++    'room temperature lattice parameter for release 5.0.0',
+     'NaF_sg225_SodiumFlouride.ncmat':
+     'lattice parameter corrected for release 5.0.0',
+     'LiF_sg225_LithiumFlouride.ncmat':

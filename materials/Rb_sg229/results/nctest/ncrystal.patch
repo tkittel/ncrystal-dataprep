@@ -1,0 +1,150 @@
+diff --git a/data/Rb_sg229.ncmat b/data/Rb_sg229.ncmat
+index c1b9687..97e4ddf 100644
+--- a/data/Rb_sg229.ncmat
++++ b/data/Rb_sg229.ncmat
+@@ -1,52 +1,76 @@
+ NCMAT v8
+ #
+-# Rubidium (bcc)
++# Rubidium (Rb, bcc, cubic, SG-229 / Im-3m)
+ #
+-# Crystal structure converted from the cif file of the entry 0011228 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008550.html
++# Under usual conditions this phase exists from 0 to 312K.
+ #
+-# VDOS curve at 120K taken from (note that it also contains a curve at 12K,
+-# which we ignored for now):
++# Structure converted from:
+ #
+-#    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#    States of Elements. Electron States and Fermi Surfaces of Alloys
+-#    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    "The rubidium transition at ~180 K"
++#    Kelly, F. M. and Pearson, W. B. [Canadian Journal of Physics 33, 1955]
++#    DOI: https://dx.doi.org/10.1139/p55-003
++#    Crystallography Open Database entry 9012876
++#    https://www.crystallography.net/cod/9012876.html
++#
++# That entry has a=5.700Aa at 297K (another sample of the same paper:
++# 5.697Aa), in agreement with the a=5.699Aa at 298K adopted in [1].
++# NCrystal does not model thermal expansion: at 78K the cell is 1.7% smaller
++# (a=5.605Aa, Barrett 1956, entry 9011009 below).
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012879.html
++#    https://www.crystallography.net/cod/9011009.html
++#
++# The VDOS curve at 120K was taken from:
++#
++#    Landolt-Boernstein - Group III Condensed Matter, Volume 13A (1981)
++#    Metals: Phonon States of Elements. Electron States and Fermi Surfaces
++#    of Alloys. Editors: K.-H. Hellwege, J. L. Olsen
++#    DOI: https://dx.doi.org/10.1007/b19988
++#
++# The measured entropies of [1] show that the phonon energies of this curve
++# are right near 150K, about 3% too low from 20 to 60K, and about 7% too
++# high at room temperature (anharmonicity and thermal expansion), where the
++# mean squared displacement is about 15% larger than from this curve.
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# Reference:
++#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
++#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
++#       (1994) 385, https://doi.org/10.1063/1.555945
+ #
+ @CELL
+-  cubic 5.605
++  cubic 5.7
+ @SPACEGROUP
+   229
+ @ATOMSITES
+   Rb 0 0 0
+ @DYNINFO
+-  element  Rb
++  element Rb
+   fraction 1
+-  type     vdos
++  type vdos
+   vdos_egrid 0.00074442017916 0.00616805291304
+   vdos_density .034372 .0374103 .0404485 .0434868 .0468283 .0502077 .0535871
+-    .0578764 .0624257 .0669749 .0717191 .0765608 .0814025 .0871739 .093689
+-    .100204 .107543 .11591 .124277 .134627 .148941 .163254 .183775 .209159
+-    .21347 .217827 .222555 .227283 .232011 .23695 .24189 .246829 .252331 .257904
+-    .263477 .269075 .27468 .280285 .286638 .293365 .300091 .306285 .312053
+-    .31782 .324585 .332594 .340604 .348863 .357621 .366378 .375189 .38419
+-    .393191 .402602 .415291 .42798 .44067 .454269 .467868 .481467 .500871
+-    .521002 .541132 .557108 .486161 .459132 .439507 .423585 .407662 .395928
+-    .387545 .379161 .372157 .366876 .361596 .357041 .353938 .350835 .34793
+-    .34572 .343511 .341411 .340193 .338974 .337756 .337512 .337268 .337025
+-    .337517 .338102 .338687 .340283 .342168 .344052 .34637 .348905 .35144
+-    .354443 .357823 .361202 .365585 .371223 .376861 .383311 .391386 .399461
+-    .408522 .421032 .433542 .447679 .474829 .501978 .529127 .523863 .518599
+-    .513335 .509009 .504801 .500593 .49684 .493217 .489594 .485873 .482104
+-    .478334 .475287 .472818 .470348 .467496 .464165 .460834 .457774 .455256
+-    .452738 .45018 .447483 .444786 .442061 .439121 .43618 .433239 .428999
+-    .424758 .420518 .415743 .410901 .406059 .402317 .398889 .395461 .393018
+-    .391068 .389119 .387657 .386584 .385512 .384945 .38501 .385075 .385649
+-    .387241 .388834 .390881 .39452 .398159 .402059 .408038 .414017 .419996
+-    .430914 .441832 .45275 .47089 .489931 .508973 .552189 .602312 .652435
+-    .698843 .743393 .787943 .832186 .876183 .920181 .961858 1 .895034 .765056
+-    .705688 .64632 .592242 .556677 .521112 .486084 .455361 .424637 .393914
+-    .361744 .329574 .297405 .256397 .214284 .172171 .072361 0
++     .0578764 .0624257 .0669749 .0717191 .0765608 .0814025 .0871739 .093689
++     .100204 .107543 .11591 .124277 .134627 .148941 .163254 .183775 .209159 .21347
++     .217827 .222555 .227283 .232011 .23695 .24189 .246829 .252331 .257904 .263477
++     .269075 .27468 .280285 .286638 .293365 .300091 .306285 .312053 .31782 .324585
++     .332594 .340604 .348863 .357621 .366378 .375189 .38419 .393191 .402602
++     .415291 .42798 .44067 .454269 .467868 .481467 .500871 .521002 .541132 .557108
++     .486161 .459132 .439507 .423585 .407662 .395928 .387545 .379161 .372157
++     .366876 .361596 .357041 .353938 .350835 .34793 .34572 .343511 .341411 .340193
++     .338974 .337756 .337512 .337268 .337025 .337517 .338102 .338687 .340283
++     .342168 .344052 .34637 .348905 .35144 .354443 .357823 .361202 .365585 .371223
++     .376861 .383311 .391386 .399461 .408522 .421032 .433542 .447679 .474829
++     .501978 .529127 .523863 .518599 .513335 .509009 .504801 .500593 .49684
++     .493217 .489594 .485873 .482104 .478334 .475287 .472818 .470348 .467496
++     .464165 .460834 .457774 .455256 .452738 .45018 .447483 .444786 .442061
++     .439121 .43618 .433239 .428999 .424758 .420518 .415743 .410901 .406059
++     .402317 .398889 .395461 .393018 .391068 .389119 .387657 .386584 .385512
++     .384945 .38501 .385075 .385649 .387241 .388834 .390881 .39452 .398159 .402059
++     .408038 .414017 .419996 .430914 .441832 .45275 .47089 .489931 .508973 .552189
++     .602312 .652435 .698843 .743393 .787943 .832186 .876183 .920181 .961858 1
++     .895034 .765056 .705688 .64632 .592242 .556677 .521112 .486084 .455361
++     .424637 .393914 .361744 .329574 .297405 .256397 .214284 .172171 .072361 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index c4e3635..5469cc3 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -93,7 +93,7 @@ Polylactide_C3H4O2.ncmat: identical
+ Polypropylene_C3H6.ncmat: identical
+ Polystyrene_C8H8.ncmat: identical
+ Pt_sg225.ncmat: identical
+-Rb_sg229.ncmat: identical
++Rb_sg229.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
+ Rubber_C5H8.ncmat: identical
+ Sc_sg194.ncmat: identical
+ SiC-beta_sg216_BetaSiliconCarbide.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 125 compared files identical.
++All 124 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 96bf305..8479da7 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'Rb_sg229.ncmat':
++    'room temperature lattice parameter for release 5.0.0',
+     'K_sg229.ncmat':
+     'room temperature lattice parameter for release 5.0.0',
+     'NaF_sg225_SodiumFlouride.ncmat':

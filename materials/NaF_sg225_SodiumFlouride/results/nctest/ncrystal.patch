@@ -1,0 +1,185 @@
+diff --git a/data/NaF_sg225_SodiumFlouride.ncmat b/data/NaF_sg225_SodiumFlouride.ncmat
+index 8e3136e..dca42e9 100644
+--- a/data/NaF_sg225_SodiumFlouride.ncmat
++++ b/data/NaF_sg225_SodiumFlouride.ncmat
+@@ -1,18 +1,26 @@
+ NCMAT v8
+ #
+-# Sodium Fluoride (NaF, cubic, SG-225 / Fm-3m)
++# Sodium Fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
+ #
+-# Under usual conditions this phase exists from 0 to 1266K.
++# Under usual conditions this phase exists from 0 to 1269K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Second edition. Interscience Publishers, New York, Rocksalt structure"
+-#    Wyckoff, R. W. G. (1963)
+-#    Crystallography Open Database entry 9008679
+-#    https://www.crystallography.net/cod/9008679.html
++#    "Thermal expansion of sodium fluoride and sodium bromide"
++#    Deshpande, V. T. [Acta Crystallographica 14, 1961]
++#    DOI: https://dx.doi.org/10.1107/S0365110X61002357
++#    Crystallography Open Database entry 9007457
++#    https://www.crystallography.net/cod/9007457.html
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-682
++# That entry has a=4.634Aa at 29.6C, in agreement with NBS Circular 539,
++# vol. I (a=4.6342Aa at 25C) and Straumanis et al. (1939, a=4.6328Aa at
++# 25C). Crystallography Open Database entry 9008679 (Wyckoff 1963) has
++# a=4.62Aa, apparently a value in kX units (4.629Aa).
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/1562978.html
++#    https://www.materialsproject.org/materials/mp-682
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -20,53 +28,58 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for NaF taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-682.html
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for NaF (mp-682) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+ #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#       of the Thermal Neutron Scattering Cross-Section of Solids Using
++#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
++#       5212-5217.
++#
++# Both sites are cubic (m-3m), so their displacements are isotropic (no
++# uij).
+ #
+ @CELL
+-  cubic 4.62
++  cubic 4.634
+ @SPACEGROUP
+   225
+ @ATOMSITES
++  F 1/2 1/2 1/2
+   Na 0 0 0
+-  F 0 0 1/2
+ @DYNINFO
+-  element  F
++  element F
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .0134995 0.04324849152542373
++  type vdos
++  vdos_egrid 0.0134995 0.043248491525424
+   vdos_density .0759001 .0861701 .0939552 .0966494 .104591 .116103 .122806
+-   .127529 .137199 .14322 .147793 .163108 .192805 .227639 .240448 .227759
+-   .214512 .206629 .1994 .192816 .185007 .181833 .18575 .184578 .173467 .162668
+-   .162882 .167896 .163163 .147395 .134561 .133797 .139161 .138633 .130102
+-   .119684 .110503 .107523 .112905 .116083 .107734 .0998943 .116481 .172338
+-   .250118 .305137 .326184 .339392 .349729 .347097 .336579 .334313 .350977
+-   .376449 .389727 .384945 .376098 .380899 .394092 .400109 .407371 .4216 .428514
+-   .436313 .47163 .526875 .589004 .689641 .839431 .970623 1 .912772 .769278
+-   .642621 .571763 .551384 .529886 .454129 .338077 .248493 .227583 .259101
+-   .301728 .330795 .342708 .3393 .321325 .292567 .263284 .241822 .225635 .209649
+-   .196979 .194365 .201003 .207053 .204025 .192967 .182342 .179698 .184331
+-   .18942 .190914 .189971 .191069 .20081 .222583 .252958 .283304 .298273 .279479
+-   .22437 .15463 .0952158 .0544118 .0283817 .0126652 .00453036 .00124416 0
++     .127529 .137199 .14322 .147793 .163108 .192805 .227639 .240448 .227759
++     .214512 .206629 .1994 .192816 .185007 .181833 .18575 .184578 .173467 .162668
++     .162882 .167896 .163163 .147395 .134561 .133797 .139161 .138633 .130102
++     .119684 .110503 .107523 .112905 .116083 .107734 .0998943 .116481 .172338
++     .250118 .305137 .326184 .339392 .349729 .347097 .336579 .334313 .350977
++     .376449 .389727 .384945 .376098 .380899 .394092 .400109 .407371 .4216 .428514
++     .436313 .47163 .526875 .589004 .689641 .839431 .970623 1 .912772 .769278
++     .642621 .571763 .551384 .529886 .454129 .338077 .248493 .227583 .259101
++     .301728 .330795 .342708 .3393 .321325 .292567 .263284 .241822 .225635 .209649
++     .196979 .194365 .201003 .207053 .204025 .192967 .182342 .179698 .184331
++     .18942 .190914 .189971 .191069 .20081 .222583 .252958 .283304 .298273 .279479
++     .22437 .15463 .0952158 .0544118 .0283817 .0126652 .00453036 .00124416 0
+ @DYNINFO
+-  element  Na
++  element Na
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .0134995 0.04324849152542373
++  type vdos
++  vdos_egrid 0.0134995 0.043248491525424
+   vdos_density .113504 .129479 .141745 .146696 .159923 .178793 .190204 .198948
+-   .216326 .22852 .238373 .26573 .317751 .379232 .404671 .388444 .37197 .364358
+-   .357534 .351908 .345116 .348713 .366308 .372608 .359624 .352685 .377169
+-   .419104 .436803 .420945 .414188 .448934 .490727 .479965 .42358 .369793
+-   .334239 .316495 .317223 .314624 .286866 .254864 .242246 .240357 .239775
+-   .236748 .232045 .241033 .255397 .250366 .234407 .233762 .25548 .283615
+-   .296791 .292322 .28659 .296481 .317466 .333929 .349135 .36915 .384739 .40068
+-   .437632 .494524 .565797 .673115 .821203 .955423 1 .929049 .791277 .663242
+-   .594451 .57992 .558587 .47435 .346266 .236903 .176674 .152003 .138421 .124766
+-   .112624 .103941 .097515 .0930842 .0907167 .0885471 .0848115 .0799781 .0760239
+-   .0752164 .0790513 .0864178 .0935677 .0975525 .0998009 .104453 .112603 .121269
+-   .127777 .131771 .135843 .145669 .165145 .192118 .218969 .232405 .217639
+-   .173435 .117933 .0713383 .0400552 .0206269 .00913546 .00325402 .000891349 0
++     .216326 .22852 .238373 .26573 .317751 .379232 .404671 .388444 .37197 .364358
++     .357534 .351908 .345116 .348713 .366308 .372608 .359624 .352685 .377169
++     .419104 .436803 .420945 .414188 .448934 .490727 .479965 .42358 .369793
++     .334239 .316495 .317223 .314624 .286866 .254864 .242246 .240357 .239775
++     .236748 .232045 .241033 .255397 .250366 .234407 .233762 .25548 .283615
++     .296791 .292322 .28659 .296481 .317466 .333929 .349135 .36915 .384739 .40068
++     .437632 .494524 .565797 .673115 .821203 .955423 1 .929049 .791277 .663242
++     .594451 .57992 .558587 .47435 .346266 .236903 .176674 .152003 .138421 .124766
++     .112624 .103941 .097515 .0930842 .0907167 .0885471 .0848115 .0799781 .0760239
++     .0752164 .0790513 .0864178 .0935677 .0975525 .0998009 .104453 .112603 .121269
++     .127777 .131771 .135843 .145669 .165145 .192118 .218969 .232405 .217639
++     .173435 .117933 .0713383 .0400552 .0206269 .00913546 .00325402 .000891349 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 8e80530..0a0bf21 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -68,7 +68,7 @@ Mo_sg229.ncmat: identical
+ Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: identical
+ NaBr_sg225_SodiumBromide.ncmat: identical
+ NaCl_sg225_SodiumChloride.ncmat: identical
+-NaF_sg225_SodiumFlouride.ncmat: identical
++NaF_sg225_SodiumFlouride.ncmat: excluded (lattice parameter corrected for release 5.0.0)
+ NaI_sg225_SodiumIodide.ncmat: identical
+ Na_sg229.ncmat: identical
+ Nb_sg229.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 127 compared files identical.
++All 126 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index f99b17d..5b943b8 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'NaF_sg225_SodiumFlouride.ncmat':
++    'lattice parameter corrected for release 5.0.0',
+     'LiF_sg225_LithiumFlouride.ncmat':
+     'lattice parameter corrected for release 5.0.0',
+     'MgF2_sg136_MagnesiumFlouride.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 6dae8ee..d187ecc 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -402,10 +402,10 @@ Validating VDOS regularisation of stdlib::NaCl_sg225_SodiumChloride.ncmat / Cl:
+   density: [0.0784835, 0.07857545532434, 0.07866741064868, .., 6.127854918e-12, 1.5491977094e-13, 0]
+ Validating VDOS regularisation of stdlib::NaF_sg225_SodiumFlouride.ncmat / F:
+   egrid [meV]: 13.4995 .. 43.263103485839 (2025 points)
+-  density: [0.0759001, 0.07650421575083, 0.07710833150166, .., 7.3650373472e-05, 4.6472083802e-07, 0]
++  density: [0.0759001, 0.07650421575083, 0.07710833150166, .., 7.3650373474e-05, 4.6472083937e-07, 0]
+ Validating VDOS regularisation of stdlib::NaF_sg225_SodiumFlouride.ncmat / Na:
+   egrid [meV]: 13.4995 .. 43.263103485839 (2025 points)
+-  density: [0.113504, 0.1144437029328, 0.1153834058655, .., 5.2765067792e-05, 3.3293825093e-07, 0]
++  density: [0.113504, 0.1144437029328, 0.1153834058655, .., 5.2765067793e-05, 3.3293825188e-07, 0]
+ Validating VDOS regularisation of stdlib::NaI_sg225_SodiumIodide.ncmat / Na:
+   egrid [meV]: 1.19996 .. 22.200310753065 (9994 points)
+   density: [0.00212111, 0.002130215948626, 0.002139321897253, .., 3.7628374106e-06, 1.1995472332e-06, 0]

@@ -1,0 +1,187 @@
+diff --git a/data/LiF_sg225_LithiumFlouride.ncmat b/data/LiF_sg225_LithiumFlouride.ncmat
+index 2fdca4a..8fe6ab6 100644
+--- a/data/LiF_sg225_LithiumFlouride.ncmat
++++ b/data/LiF_sg225_LithiumFlouride.ncmat
+@@ -1,20 +1,24 @@
+ NCMAT v8
+ #
+-# Lithium Fluoride (LiF, cubic, SG-225 / Fm-3m)
++# Lithium Fluoride (LiF, griceite, cubic, SG-225 / Fm-3m)
+ #
+-# Under usual conditions this phase exists from 0 to 1118K.
++# Under usual conditions this phase exists from 0 to 1121K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Rock salt structure, with the lattice parameter (a=4.0269Aa at 25C) of:
+ #
+-#    "Second edition. Interscience Publishers, New York, Rocksalt structure"
+-#    Wyckoff, R. W. G. (1963)
+-#    Crystallography Open Database entry 9008667
+-#    https://www.crystallography.net/cod/9008667.html
++#    "Standard X-ray diffraction powder patterns"
++#    Swanson, H. E. and Tatge, E. [NBS Circular 539, vol. I, 1953]
++#    DOI: https://dx.doi.org/10.6028/NBS.CIRC.539v1
++#
++# It agrees with the precision measurement of Straumanis et al. (1939),
++# a=4.0262Aa at 25C (as converted to Aa in NBS Circular 539). Crystallography
++# Open Database entry 9008667 (Wyckoff 1963) has a=4.0173Aa, apparently a
++# value in kX units (4.0254Aa).
+ #
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/1010990
+-#   https://www.materialsproject.org/materials/mp-1138
++#    https://www.crystallography.net/cod/1010990.html
++#    https://www.materialsproject.org/materials/mp-1138
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -22,54 +26,59 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for LiF taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1138.html
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for LiF (mp-1138) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
+ #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#       of the Thermal Neutron Scattering Cross-Section of Solids Using
++#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
++#       5212-5217.
++#
++# Both sites are cubic (m-3m), so their displacements are isotropic (no
++# uij).
+ #
+ @CELL
+-  cubic 4.0173
++  cubic 4.0269
+ @SPACEGROUP
+   225
+ @ATOMSITES
+-  Li 0 0 0
+   F 0 0 1/2
++  Li 0 0 0
+ @DYNINFO
+-  element  Li
++  element F
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .0219992 0.07649738333333334
+-  vdos_density .044448 .0476955 .0562181 .0529394 .0587278 .0610891 .0631504
+-   .0716374 .0736314 .0808415 .0844479 .0735673 .0649114 .0649549 .0576375
+-   .0540434 .0505819 .0379869 .0339801 .0365352 .0322094 .0268665 .0254975
+-   .0301637 .030153 .0281713 .0290848 .0284313 .0397727 .115882 .28645 .448046
+-   .507994 .474148 .481152 .539624 .619383 .705017 .78443 .909178 1 .963561
+-   .889677 .847412 .70081 .508579 .39929 .348436 .323675 .320089 .321439 .31804
+-   .285391 .257136 .228126 .195068 .148539 .126728 .105153 .0774576 .0642572
+-   .0559139 .0467341 .0411118 .0462027 .0620415 .0744731 .0847426 .100258
+-   .117012 .133593 .139775 .13434 .130002 .132635 .129466 .122081 .131834
+-   .146654 .150088 .142521 .139604 .154409 .170964 .168755 .169905 .184312
+-   .19622 .198891 .216485 .252533 .283743 .329059 .385346 .398933 .354607
+-   .268677 .191103 .148194 .130131 .118239 .102459 .0887091 .0779943 .0646837
+-   .0460231 .0252162 .00947529 .00217718 0
++  type vdos
++  vdos_egrid 0.0204993 0.076497382882883
++  vdos_density .152966 .198248 .210969 .200139 .223404 .272858 .273711 .31375
++     .351879 .40498 .515678 .622645 .867316 .989286 .773762 .634685 .649862
++     .572254 .550653 .545268 .463355 .428304 .45604 .422463 .367797 .36243 .345112
++     .33851 .323937 .329612 .332736 .299072 .327341 .310226 .289489 .348127
++     .334765 .3323 .346566 .403597 .520396 .693608 .873709 1 .944484 .677499
++     .45258 .293692 .1867 .147865 .152468 .176969 .223319 .27795 .249557 .119907
++     .0402846 .019647 .0117882 .006777 .00401904 .00231101 .00175771 .00301343
++     .00462446 .00499496 .00484383 .00470061 .00373029 .00437482 .00553477
++     .00523103 .00621433 .00952501 .01225 .0119231 .0110336 .0103644 .00961002
++     .00941767 .0115458 .0152491 .0175156 .0169039 .0150517 .0155761 .0180982
++     .0200376 .0220957 .0243164 .0256459 .0253453 .0288025 .03674 .0424569
++     .0504216 .0618823 .0642015 .053403 .0345176 .018335 .0101929 .00685776
++     .0051439 .00370937 .00249194 .00163292 .000980166 .000485872 .000181346
++     4.60368e-05 7.30861e-06 0
+ @DYNINFO
+-  element  F
++  element Li
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .0204993 0.0764973828828829
+-  vdos_density .152966 .198248 .210969 .200139 .223404 .272858 .273711 .31375
+-   .351879 .40498 .515678 .622645 .867316 .989286 .773762 .634685 .649862
+-   .572254 .550653 .545268 .463355 .428304 .45604 .422463 .367797 .36243 .345112
+-   .33851 .323937 .329612 .332736 .299072 .327341 .310226 .289489 .348127
+-   .334765 .3323 .346566 .403597 .520396 .693608 .873709 1 .944484 .677499
+-   .45258 .293692 .1867 .147865 .152468 .176969 .223319 .27795 .249557 .119907
+-   .0402846 .019647 .0117882 .006777 .00401904 .00231101 .00175771 .00301343
+-   .00462446 .00499496 .00484383 .00470061 .00373029 .00437482 .00553477
+-   .00523103 .00621433 .00952501 .01225 .0119231 .0110336 .0103644 .00961002
+-   .00941767 .0115458 .0152491 .0175156 .0169039 .0150517 .0155761 .0180982
+-   .0200376 .0220957 .0243164 .0256459 .0253453 .0288025 .03674 .0424569
+-   .0504216 .0618823 .0642015 .053403 .0345176 .018335 .0101929 .00685776
+-   .0051439 .00370937 .00249194 .00163292 .000980166 .000485872 .000181346
+-   4.60368e-05 7.30861e-06 0
++  type vdos
++  vdos_egrid 0.0219992 0.076497383333333
++  vdos_density .044448 .0476955 .0562181 .0529394 .0587278 .0610891 .0631504
++     .0716374 .0736314 .0808415 .0844479 .0735673 .0649114 .0649549 .0576375
++     .0540434 .0505819 .0379869 .0339801 .0365352 .0322094 .0268665 .0254975
++     .0301637 .030153 .0281713 .0290848 .0284313 .0397727 .115882 .28645 .448046
++     .507994 .474148 .481152 .539624 .619383 .705017 .78443 .909178 1 .963561
++     .889677 .847412 .70081 .508579 .39929 .348436 .323675 .320089 .321439 .31804
++     .285391 .257136 .228126 .195068 .148539 .126728 .105153 .0774576 .0642572
++     .0559139 .0467341 .0411118 .0462027 .0620415 .0744731 .0847426 .100258
++     .117012 .133593 .139775 .13434 .130002 .132635 .129466 .122081 .131834
++     .146654 .150088 .142521 .139604 .154409 .170964 .168755 .169905 .184312
++     .19622 .198891 .216485 .252533 .283743 .329059 .385346 .398933 .354607
++     .268677 .191103 .148194 .130131 .118239 .102459 .0887091 .0779943 .0646837
++     .0460231 .0252162 .00947529 .00217718 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 250788d..8e80530 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -51,7 +51,7 @@ Kr_Gas_STP.ncmat: identical
+ LaBr3_sg176_LanthanumBromide.ncmat: identical
+ Li2O_sg225_LithiumOxide.ncmat: identical
+ Li3N_sg191_LithiumNitride.ncmat: identical
+-LiF_sg225_LithiumFlouride.ncmat: identical
++LiF_sg225_LithiumFlouride.ncmat: excluded (lattice parameter corrected for release 5.0.0)
+ LiH_sg225_LithiumHydride.ncmat: identical
+ Lu2O3_sg206_LutetiumOxide.ncmat: identical
+ Lu2SiO5_sg15.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 128 compared files identical.
++All 127 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 498350e..f99b17d 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'LiF_sg225_LithiumFlouride.ncmat':
++    'lattice parameter corrected for release 5.0.0',
+     'MgF2_sg136_MagnesiumFlouride.ncmat':
+     'c corrected and uij added for release 5.0.0',
+     'MgD2_sg136_MagnesiumDeuteride.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index d9b846a..6dae8ee 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -282,10 +282,10 @@ Validating VDOS regularisation of stdlib::Li3N_sg191_LithiumNitride.ncmat / N:
+   density: [0.0859244, 0.08615591354058, 0.08638742708115, .., 2.4574320288e-07, 2.5440276035e-08, 0]
+ Validating VDOS regularisation of stdlib::LiF_sg225_LithiumFlouride.ncmat / Li:
+   egrid [meV]: 21.9992 .. 76.523533014354 (2073 points)
+-  density: [0.044448, 0.04461892053467, 0.04478984106934, .., 0.00011530722693, 7.1915312334e-07, 0]
++  density: [0.044448, 0.04461892053467, 0.04478984106934, .., 0.00011530722693, 7.1915312188e-07, 0]
+ Validating VDOS regularisation of stdlib::LiF_sg225_LithiumFlouride.ncmat / F:
+   egrid [meV]: 20.4993 .. 76.508316393443 (5001 points)
+-  density: [0.152966, 0.1539805148433, 0.1549950296865, .., 1.6766665656e-07, 3.921827958e-09, 0]
++  density: [0.152966, 0.1539805148433, 0.1549950296865, .., 1.6766665656e-07, 3.9218279597e-09, 0]
+ Validating VDOS regularisation of stdlib::LiH_sg225_LithiumHydride.ncmat / H:
+   egrid [meV]: 2.24992 .. 137.24512 (10021 points)
+   density: [6.39614e-06, 5.671362958404e-05, 0.0001070311191681, .., 4.15693447e-05, 2.067028e-05, 0]

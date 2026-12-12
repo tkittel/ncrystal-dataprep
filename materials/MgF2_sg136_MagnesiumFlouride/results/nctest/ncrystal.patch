@@ -1,0 +1,202 @@
+diff --git a/data/MgF2_sg136_MagnesiumFlouride.ncmat b/data/MgF2_sg136_MagnesiumFlouride.ncmat
+index 1d186cc..d06cbdf 100644
+--- a/data/MgF2_sg136_MagnesiumFlouride.ncmat
++++ b/data/MgF2_sg136_MagnesiumFlouride.ncmat
+@@ -1,23 +1,29 @@
+ NCMAT v8
+ #
+-# Magnesium Fluoride (MgF2, tetragonal, SG-136 / P4_2/mnm)
++# Magnesium Fluoride (MgF2, sellaite, tetragonal, SG-136 / P4_2/mnm)
+ #
+ # Under usual conditions this phase exists from 0 to 1536K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Rutile-type compounds. IV.  SiO2, GeO2 and a comparison with other rutile-type structures"
+-#    Baur, W. H. and Khan, A. A. (1971)
++#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
++#     rutile-type structures"
++#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+ #    DOI: https://dx.doi.org/10.1107/S0567740871005466
+ #    Crystallography Open Database entry 9007534
+ #    https://www.crystallography.net/cod/9007534.html
+ #
++# That entry has c=3.0159Aa, with two digits swapped: c=3.0519Aa is used.
++# COD 9007434 and 9009075 (c=3.052Aa) and the NBS powder pattern (a=4.623Aa,
++# c=3.052Aa at 27C, H. E. Swanson et al., NBS Circular 539, vol. IV, 1955)
++# agree with it.
++#
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/1526229.html
+-#   https://www.crystallography.net/cod/9007434.html
+-#   https://www.crystallography.net/cod/9009075.html
+-#   https://www.materialsproject.org/materials/mp-1249
++#    https://www.crystallography.net/cod/9007434.html
++#    https://www.crystallography.net/cod/9009075.html
++#    https://www.crystallography.net/cod/1526229.html
++#    https://www.materialsproject.org/materials/mp-1249
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -25,58 +31,65 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for MgF2 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1249.html
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for MgF2 (mp-1249) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
+ #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#       of the Thermal Neutron Scattering Cross-Section of Solids Using
++#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
++#       5212-5217.
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-1249 in the
++# later version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
+ #
+ @CELL
+-  lengths 4.6213 !! 3.0159
++  lengths 4.6213 !! 3.0519
+   angles 90 90 90
+ @SPACEGROUP
+   136
+ @ATOMSITES
+-  Mg 0 0 0
+-  F .1972 .8028 1/2
+-@DYNINFO
+-  element  Mg
+-  fraction 1/3
+-  type     vdos
+-  vdos_egrid .0114996 0.07649738294573644
+-  vdos_density .0854214 .104768 .131167 .162668 .17926 .211332 .241913 .273792
+-   .325499 .369289 .424183 .442045 .448132 .436715 .410451 .372575 .390363
+-   .326459 .323201 .314903 .258398 .265889 .254714 .287387 .308281 .356895
+-   .333795 .332626 .43203 .492962 .459194 .526484 .620936 .687388 .622998
+-   .599327 .544248 .531841 .541541 .532414 .463117 .46238 .438984 .386023 .33461
+-   .29762 .298045 .258417 .231301 .210566 .23146 .253084 .266714 .302081 .30559
+-   .330721 .353625 .340046 .315888 .306231 .30366 .288276 .283783 .275652
+-   .268903 .299559 .304301 .345717 .423166 .491468 .544491 .528213 .466068
+-   .468509 .564771 .670006 .730423 .832736 .957092 1 .94898 .86639 .781185
+-   .706975 .669441 .664271 .631295 .630452 .69654 .772886 .770923 .672816
+-   .556146 .501197 .479794 .421674 .323328 .240784 .249566 .39459 .550634 .52807
+-   .420076 .346014 .315533 .312993 .320357 .316315 .314978 .320278 .298859
+-   .261764 .22856 .193935 .168756 .1492 .126046 .106991 .0850097 .0617576
+-   .0490788 .0423232 .0345153 .0266775 .0187763 .0105439 .00410706 .00096628
+-   .000122521 7.78212e-06 0
++  F .3028 .3028 0 uij 0.00955 0.00955 0.007054 -0.003984 0 0
++  Mg 0 0 0 uij 0.006431 0.006431 0.004991 -0.0005882 0 0
+ @DYNINFO
+-  element  F
++  element F
+   fraction 2/3
+-  type     vdos
+-  vdos_egrid .0109996 0.07649738307692308
++  type vdos
++  vdos_egrid 0.0109996 0.076497383076923
+   vdos_density .0949002 .10874 .123483 .153417 .174383 .194848 .255598 .296092
+-   .376249 .434859 .520751 .65543 .700101 .71354 .713288 .664802 .65691 .617491
+-   .510832 .480693 .405965 .358214 .468089 .768555 .985213 1 .822651 .574801
+-   .476091 .529278 .602512 .554105 .639536 .684434 .713714 .679065 .58539
+-   .458518 .427978 .410426 .376423 .359928 .382466 .36759 .298274 .239285
+-   .218932 .223377 .211999 .353476 .634649 .614681 .636878 .549761 .593776
+-   .641889 .628837 .705421 .745176 .661853 .627087 .611735 .534729 .452914
+-   .405128 .362654 .333573 .275011 .257809 .287376 .331322 .388683 .420125
+-   .387931 .38011 .470321 .584042 .618847 .638052 .656055 .598453 .508483
+-   .436292 .381281 .345356 .331602 .341174 .351775 .382995 .448759 .508401
+-   .49871 .416271 .326939 .288435 .28038 .255839 .217191 .208601 .290642 .500449
+-   .670445 .593868 .43169 .326958 .268874 .24286 .233472 .227183 .232249 .241919
+-   .222456 .184991 .150084 .118672 .097655 .0820703 .0663159 .0536912 .0397722
+-   .025376 .0165727 .0125225 .00987629 .00762998 .00536848 .0030053 .00116548
+-   .000273144 3.4547e-05 2.19134e-06 0
++     .376249 .434859 .520751 .65543 .700101 .71354 .713288 .664802 .65691 .617491
++     .510832 .480693 .405965 .358214 .468089 .768555 .985213 1 .822651 .574801
++     .476091 .529278 .602512 .554105 .639536 .684434 .713714 .679065 .58539
++     .458518 .427978 .410426 .376423 .359928 .382466 .36759 .298274 .239285
++     .218932 .223377 .211999 .353476 .634649 .614681 .636878 .549761 .593776
++     .641889 .628837 .705421 .745176 .661853 .627087 .611735 .534729 .452914
++     .405128 .362654 .333573 .275011 .257809 .287376 .331322 .388683 .420125
++     .387931 .38011 .470321 .584042 .618847 .638052 .656055 .598453 .508483
++     .436292 .381281 .345356 .331602 .341174 .351775 .382995 .448759 .508401
++     .49871 .416271 .326939 .288435 .28038 .255839 .217191 .208601 .290642 .500449
++     .670445 .593868 .43169 .326958 .268874 .24286 .233472 .227183 .232249 .241919
++     .222456 .184991 .150084 .118672 .097655 .0820703 .0663159 .0536912 .0397722
++     .025376 .0165727 .0125225 .00987629 .00762998 .00536848 .0030053 .00116548
++     .000273144 3.4547e-05 2.19134e-06 0
++@DYNINFO
++  element Mg
++  fraction 1/3
++  type vdos
++  vdos_egrid 0.0114996 0.076497382945736
++  vdos_density .0854214 .104768 .131167 .162668 .17926 .211332 .241913 .273792
++     .325499 .369289 .424183 .442045 .448132 .436715 .410451 .372575 .390363
++     .326459 .323201 .314903 .258398 .265889 .254714 .287387 .308281 .356895
++     .333795 .332626 .43203 .492962 .459194 .526484 .620936 .687388 .622998
++     .599327 .544248 .531841 .541541 .532414 .463117 .46238 .438984 .386023 .33461
++     .29762 .298045 .258417 .231301 .210566 .23146 .253084 .266714 .302081 .30559
++     .330721 .353625 .340046 .315888 .306231 .30366 .288276 .283783 .275652
++     .268903 .299559 .304301 .345717 .423166 .491468 .544491 .528213 .466068
++     .468509 .564771 .670006 .730423 .832736 .957092 1 .94898 .86639 .781185
++     .706975 .669441 .664271 .631295 .630452 .69654 .772886 .770923 .672816
++     .556146 .501197 .479794 .421674 .323328 .240784 .249566 .39459 .550634 .52807
++     .420076 .346014 .315533 .312993 .320357 .316315 .314978 .320278 .298859
++     .261764 .22856 .193935 .168756 .1492 .126046 .106991 .0850097 .0617576
++     .0490788 .0423232 .0345153 .0266775 .0187763 .0105439 .00410706 .00096628
++     .000122521 7.78212e-06 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 18d3f5a..250788d 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -59,7 +59,7 @@ Mg2SiO4_sg62_MagnesiumSilicate.ncmat: identical
+ MgAl2O4_sg227_MAS.ncmat: identical
+ MgCO3_sg167_MagnesiumCarbonate.ncmat: identical
+ MgD2_sg136_MagnesiumDeuteride.ncmat: excluded (uij added and cell corrected for release 5.0.0)
+-MgF2_sg136_MagnesiumFlouride.ncmat: identical
++MgF2_sg136_MagnesiumFlouride.ncmat: excluded (c corrected and uij added for release 5.0.0)
+ MgH2_sg136_MagnesiumHydride.ncmat: identical
+ MgO2H2_sg164_MagnesiumHydroxide.ncmat: identical
+ MgO_sg225_Periclase.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 129 compared files identical.
++All 128 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 19fca5a..498350e 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'MgF2_sg136_MagnesiumFlouride.ncmat':
++    'c corrected and uij added for release 5.0.0',
+     'MgD2_sg136_MagnesiumDeuteride.ncmat':
+     'uij added and cell corrected for release 5.0.0',
+     'SiO2-beta_sg180_BetaQuartz.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 47e80e2..d9b846a 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -342,10 +342,10 @@ Validating VDOS regularisation of stdlib::MgD2_sg136_MagnesiumDeuteride.ncmat /
+   density: [0.0136187, 0.01403355, 0.0144484, .., 0.00015876066667, 7.9380333333e-05, 0]
+ Validating VDOS regularisation of stdlib::MgF2_sg136_MagnesiumFlouride.ncmat / F:
+   egrid [meV]: 10.9996 .. 76.528467045455 (2098 points)
+-  density: [0.0949002, 0.09576518532234, 0.09663017064467, .., 1.3768111214e-07, 7.2270693914e-10, 0]
++  density: [0.0949002, 0.09576518532234, 0.09663017064467, .., 1.3768111214e-07, 7.2270693883e-10, 0]
+ Validating VDOS regularisation of stdlib::MgF2_sg136_MagnesiumFlouride.ncmat / Mg:
+   egrid [meV]: 11.4996 .. 76.528588043478 (2082 points)
+-  density: [0.0854214, 0.0866305616849, 0.0878397233698, .., 4.8706414726e-07, 6.8197513184e-10, 0]
++  density: [0.0854214, 0.0866305616849, 0.0878397233698, .., 4.8706414725e-07, 6.8197512506e-10, 0]
+ Validating VDOS regularisation of stdlib::MgH2_sg136_MagnesiumHydride.ncmat / H:
+   egrid [meV]: 16.75 .. 183.28650442478 (4495 points)
+   density: [0.0175555, 0.01790347013274, 0.01825144026549, .., 0.00280222684, 4.12092183e-05, 0]
