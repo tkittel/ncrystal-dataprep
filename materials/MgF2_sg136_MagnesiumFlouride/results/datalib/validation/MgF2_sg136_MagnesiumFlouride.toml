@@ -1,0 +1,15 @@
+# Validation of MgF2_sg136_MagnesiumFlouride.ncmat against measured total cross sections.
+
+[[plot]]
+kind = "total_xs"
+cfg = ["", "temp=77K"]
+
+[[plot.data]]
+exfor = "21660023"
+divide_by = 3
+note = "powder"
+
+[[plot.data]]
+exfor = "21660011"
+divide_by = 3
+note = "powder"

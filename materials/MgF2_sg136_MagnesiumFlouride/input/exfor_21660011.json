@@ -1,0 +1,39 @@
+{
+ "subentry": "21660011",
+ "title": "-THERMAL NEUTRON SCATTERING PARAMETERS FOR LIGHT NUCLEI (A= 12 TO 27).",
+ "authors": [
+  "L.Koester",
+  "K.Knopf",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "(J,ZP/A,292,(1),95,1979)",
+  "(R,NEANDC(E)-202,(5),81,1979)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19
+   ],
+   [
+    10.68,
+    10.71
+   ],
+   [
+    0.03,
+    0.02
+   ]
+  ]
+ }
+}

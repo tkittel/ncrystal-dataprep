@@ -1,0 +1,47 @@
+# generated using pymatgen
+data_MgF2
+_symmetry_space_group_name_H-M   P4_2/mnm
+_cell_length_a   4.615196610000000
+_cell_length_b   4.615196610000000
+_cell_length_c   3.047783510000000
+_cell_angle_alpha   90.000000000000000
+_cell_angle_beta   90.000000000000000
+_cell_angle_gamma   90.000000000000000
+_symmetry_Int_Tables_number   136
+_chemical_formula_structural   MgF2
+_chemical_formula_sum   'Mg2 F4'
+_cell_volume   64.917909909211090
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+  2  '-x, -y, -z'
+  3  '-y+1/2, x+1/2, z+1/2'
+  4  'y+1/2, -x+1/2, -z+1/2'
+  5  '-x, -y, z'
+  6  'x, y, -z'
+  7  'y+1/2, -x+1/2, z+1/2'
+  8  '-y+1/2, x+1/2, -z+1/2'
+  9  'x+1/2, -y+1/2, -z+1/2'
+  10  '-x+1/2, y+1/2, z+1/2'
+  11  '-y, -x, -z'
+  12  'y, x, z'
+  13  '-x+1/2, y+1/2, -z+1/2'
+  14  'x+1/2, -y+1/2, z+1/2'
+  15  'y, x, -z'
+  16  '-y, -x, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Mg  Mg0  2  0.000000000000000  0.000000000000000
+  0.000000000000000  1.0
+  F  F1  4  0.197079860000000  0.802920140000000  0.500000000000000
+  1.0
+
+_[local]_ncrystal_mp_database_code mp-1249
