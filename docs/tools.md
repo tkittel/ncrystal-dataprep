@@ -12,13 +12,24 @@ pinned versions in `devel/reqs/tools.yml`, and installed into
 ncdataprep tools
 ```
 
-The versions used are recorded in the `output/` files of each material.
+Materials are made at different times, so possibly with different
+versions. A script using the tools records them with
+`record_versions(..., tools=True)`: the exact packages (URLs and md5 sums)
+go to `output/tools_<script>.lock`, next to `output/versions_<script>.json`
+(Python packages, NCrystal). To rerun a material with the tools it was
+made with:
+
+```
+ncdataprep tools --lock materials/<name>/output/tools_<script>.lock
+export NCDATAPREP_TOOLS=build/tools/lock-<hash>    # as printed
+```
+
+Without `NCDATAPREP_TOOLS`, `build/tools/env` is used.
 
 ## Quantum ESPRESSO
 
-Used through `ncdataprep.qe` (DFPT phonons), from `build/tools/` or from
-`$NCDATAPREP_QEBIN` if set. The QE 6.7 of Ubuntu 24.04 crashes reading UPF
-v2 files ("buffer overflow detected").
+Used through `ncdataprep.qe` (DFPT phonons). The QE 6.7 of Ubuntu 24.04
+crashes reading UPF v2 files ("buffer overflow detected").
 
 Runs use all cores (MPI) and happen in `build/qe/<name>/`. An interrupted
 run resumes when the script is run again.

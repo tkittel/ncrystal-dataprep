@@ -21,8 +21,9 @@
 
 
 """Phonons with Quantum ESPRESSO (DFPT). The programs (pw.x, ph.x, q2r.x,
-mpirun) are taken from $NCDATAPREP_QEBIN if set, else from the tools
-installed by "ncdataprep tools" (see docs/tools.md)."""
+mpirun) are taken from the tools environment (see tools.env and
+docs/tools.md). Scripts using them record it with record_versions(...,
+tools=True)."""
 
 import os
 import pathlib
@@ -32,13 +33,13 @@ import subprocess
 
 import numpy as np
 
-from . import paths
+from . import paths, tools
 
 BOHR = 0.529177210903 # Aa
 RY2EV = 13.605693122994
 
 def _exe( prog ):
-    d = pathlib.Path( os.environ.get( 'NCDATAPREP_QEBIN', paths.tools_bin ) )
+    d = tools.env() / 'bin'
     if not ( d / prog ).is_file():
         raise SystemExit( f'{d / prog} not found (run "ncdataprep tools")' )
     return str( d / prog )

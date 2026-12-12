@@ -50,8 +50,11 @@ def main():
                                           'packages and NCrystal' ) )
     s.add_argument( '--update', action = 'store_true',
                     help = 'fetch the NCrystal sources again' )
-    sub.add_parser( 'tools', help = ( 'install external tools (e.g. Quantum '
-                                      'ESPRESSO) from conda-forge' ) )
+    s = sub.add_parser( 'tools', help = ( 'install external tools (e.g. '
+                                          'Quantum ESPRESSO) from '
+                                          'conda-forge' ) )
+    s.add_argument( '--lock', help = ( 'install exactly the tools recorded '
+                                       'in this lock file of a material' ) )
     s = sub.add_parser( 'run', help = ( 'run the quick scripts of materials '
                                         '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -70,7 +73,7 @@ def main():
     if args.mode == 'setup':
         ncsetup.setup( update = args.update )
     elif args.mode == 'tools':
-        tools.install()
+        tools.install( lock = args.lock )
     elif args.mode == 'run':
         for m in materials.load( args.materials ):
             m.run( full = args.full, scripts = args.script )

@@ -75,13 +75,19 @@ def versions():
                                                      'patches' ) },
              'packages' : pkgs }
 
-def record_versions( outdir, extra = None ):
+def record_versions( outdir, extra = None, tools = False ):
     # Writes versions_<script>.json in outdir, with the versions of what was
-    # used by the running script (and extra, e.g. versions of other codes).
+    # used by the running script (and extra, e.g. versions of other codes),
+    # and if tools, the exact packages of the tools environment in
+    # tools_<script>.lock (see "ncdataprep tools --lock").
     v = versions()
     if extra:
         v.update( extra )
     script = pathlib.Path( sys.argv[0] ).stem
+    if tools:
+        from . import tools as t
+        t.export( pathlib.Path( outdir ) / f'tools_{script}.lock' )
+        v['tools_lock'] = f'tools_{script}.lock'
     f = pathlib.Path( outdir ) / f'versions_{script}.json'
     f.write_text( json.dumps( v, indent = 1, sort_keys = True ) + '\n' )
     return f

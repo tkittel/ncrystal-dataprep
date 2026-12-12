@@ -23,8 +23,10 @@
 """External tools (devel/reqs/tools.yml) from conda-forge, installed with
 micromamba into build/tools/."""
 
+import hashlib
 import io
 import os
+import pathlib
 import shutil
 import subprocess
 import tarfile
@@ -35,7 +37,13 @@ from . import paths
 _micromamba = ( 'https://conda.anaconda.org/conda-forge/linux-64/'
                 'micromamba-2.9.0-0.tar.bz2' )
 
-def install():
+def env():
+    # The tools environment in use: $NCDATAPREP_TOOLS if set (e.g. one made
+    # by install(lock)), else build/tools/env.
+    return pathlib.Path( os.environ.get( 'NCDATAPREP_TOOLS',
+                                         paths.tools / 'env' ) )
+
+def _mm( *args ):
     mm = paths.tools / 'bin' / 'micromamba'
     if not mm.is_file():
         mm.parent.mkdir( parents = True, exist_ok = True )
@@ -44,11 +52,32 @@ def install():
         with tarfile.open( fileobj = io.BytesIO( data ), mode = 'r:bz2' ) as t:
             mm.write_bytes( t.extractfile( 'bin/micromamba' ).read() )
         mm.chmod( 0o755 )
-    env = paths.tools / 'env'
-    if env.exists():
-        shutil.rmtree( env )
-    subprocess.run( [ str( mm ), 'create', '-y', '-q', '-p', str( env ),
-                      '-f', str( paths.tools_spec ) ], check = True,
-                    env = dict( os.environ, MAMBA_ROOT_PREFIX = str(
-                        paths.tools / 'root' ) ) )
-    print( f'Installed tools in {env}' )
+    return subprocess.run(
+        [ str( mm ), *args ], check = True, capture_output = True, text = True,
+        env = dict( os.environ, MAMBA_ROOT_PREFIX = str( paths.tools
+                                                         / 'root' ) ) ).stdout
+
+def install( lock = None ):
+    # Installs devel/reqs/tools.yml into build/tools/env, or exactly the
+    # packages of a lock file (see export) into build/tools/lock-<hash>.
+    if lock:
+        h = hashlib.sha256( pathlib.Path( lock ).read_bytes() ).hexdigest()
+        d = paths.tools / f'lock-{h[:12]}'
+        spec = [ '--file', str( lock ) ]
+    else:
+        d, spec = paths.tools / 'env', [ '-f', str( paths.tools_spec ) ]
+    if d.exists():
+        shutil.rmtree( d )
+    _mm( 'create', '-y', '-q', '-p', str( d ), *spec )
+    print( f'Installed tools in {d}' )
+    if lock:
+        print( f'Use them with: export NCDATAPREP_TOOLS={d}' )
+
+def export( path ):
+    # Writes the exact packages (URLs and md5 sums) of the tools environment
+    # in use to a lock file.
+    e = env()
+    if not ( e / 'conda-meta' ).is_dir():
+        raise SystemExit( f'{e} is not a conda environment' )
+    text = _mm( 'env', 'export', '-p', str( e ), '--explicit', '--md5' )
+    pathlib.Path( path ).write_text( text )
