@@ -159,6 +159,17 @@ def export_janaf( table, natoms = 1, formula = None ):
         'id' : table, **prov, **extra, 'temperature_K' : T.tolist(),
         'cp_J_per_mol_K' : [ round( x / natoms, 4 ) for x in cp ] } )
 
+def export_cp( ident, T, cp, **meta ):
+    # Cp of the crystal (J/(K mol of atoms)) from a publication, for
+    # proposals/heat_capacity.md. meta: origin, url, doi, terms, note, ...
+    _proposal_data( 'heat_capacity', ident, {
+        'id' : ident, **meta, 'temperature_K' : _plain( T ),
+        'cp_J_per_mol_K' : _plain( cp ) } )
+
+def _plain( v ):
+    # Numbers as given (numpy ones as Python ones), for JSON.
+    return [ x.item() if hasattr( x, 'item' ) else x for x in v ]
+
 def export_vdos( stdlib, curves ):
     # VDOS curves to compare with those of a stdlib file, for
     # proposals/vdos_comparison.md. curves: dicts with label, element,

@@ -237,18 +237,17 @@ def plot_xs_exfor( plt ):
 def export():
     # Validation data for ncrystal-datalib (proposals/ of this repository).
     compare.export_janaf( janaf_table )
-    compare._proposal_data( 'heat_capacity', f'alcock1994_{el}', {
-        'id' : f'alcock1994_{el}',
-        'origin' : ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
+    compare.export_cp(
+        f'alcock1994_{el}', alcock_T, alcock_cp,
+        origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
                      '"Thermodynamic properties of the group IA elements", '
                      'J. Phys. Chem. Ref. Data 23 (1994) 385, '
                      f'{alcock["table"]} (adopted values)' ),
-        'url' : alcock['url'], 'doi' : alcock['doi'],
-        'terms' : 'publication-values',
-        'note' : ( f'Cp of crystalline {el}, including the electronic part '
+        url = alcock['url'], doi = alcock['doi'],
+        terms = 'publication-values',
+        note = ( f'Cp of crystalline {el}, including the electronic part '
                    f'(gamma={1e3 * alcock["gamma"]:g} mJ/(K^2 mol) in the '
-                   'same review)' ),
-        'temperature_K' : alcock_T, 'cp_J_per_mol_K' : alcock_cp } )
+                   'same review)' ) )
 
 def summary():
     for lbl, f in files():
