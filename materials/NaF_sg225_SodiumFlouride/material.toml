@@ -1,0 +1,6 @@
+stdlib = [ "NaF_sg225_SodiumFlouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 5
+changelog = """NaF_sg225_SodiumFlouride.ncmat: lattice parameter corrected (4.62 to 4.634Aa, Deshpande 1961: the cited COD entry apparently has a value in kX units), header updated."""
+nctest_reason = "lattice parameter corrected for release 5.0.0"

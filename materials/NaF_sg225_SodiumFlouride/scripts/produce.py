@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+# Writes NaF_sg225_SodiumFlouride.ncmat: structure of Deshpande (1961, COD
+# 9007457, at 29.6C, the earlier a=4.62Aa is in kX units), VDOS curves of
+# the earlier file. Also output/ with the VDOS curves of phonondb instead,
+# for comparisons only.
+
+import NCrystal as NC
+
+from ncdataprep import matutils, phonons
+
+fn = 'NaF_sg225_SodiumFlouride.ncmat'
+a = 4.6340
+
+header = """
+Sodium Fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
+
+Under usual conditions this phase exists from 0 to 1269K.
+
+Structure converted from:
+
+   "Thermal expansion of sodium fluoride and sodium bromide"
+   Deshpande, V. T. [Acta Crystallographica 14, 1961]
+   DOI: https://dx.doi.org/10.1107/S0365110X61002357
+   Crystallography Open Database entry 9007457
+   https://www.crystallography.net/cod/9007457.html
+
+That entry has a=4.634Aa at 29.6C, in agreement with NBS Circular 539,
+vol. I (a=4.6342Aa at 25C) and Straumanis et al. (1939, a=4.6328Aa at
+25C). Crystallography Open Database entry 9008679 (Wyckoff 1963) has
+a=4.62Aa, apparently a value in kX units (4.629Aa).
+
+This crystal structure is also compatible with structure obtained from:
+
+   https://www.crystallography.net/cod/1562978.html
+   https://www.materialsproject.org/materials/mp-682
+
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for NaF (mp-682) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+ [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+      of the Thermal Neutron Scattering Cross-Section of Solids Using
+      OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
+      5212-5217.
+
+Both sites are cubic (m-3m), so their displacements are isotropic (no
+uij).
+"""
+
+def composer( text ):
+    comp = NC.NCMATComposer()
+    comp.add_comments( [ '<<disableautotitle>>', '',
+                         *text.strip( '\n' ).split( '\n' ) ] )
+    comp.set_cellsg( a = a, b = a, c = a, alpha = 90, beta = 90, gamma = 90,
+                     spacegroup = 225 )
+    comp.set_atomsites( [ ( 'Na', 0, 0, 0 ), ( 'F', 0.5, 0.5, 0.5 ) ] )
+    return comp
+
+def main():
+    comp = composer( header )
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    for di in old.dyninfos:
+        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
+                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    matutils.write_ncmat( comp, fn )
+    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
+                     '(scripts/phonons.py).' )
+    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    for col, el in ( ( 1, 'F' ), ( 2, 'Na' ) ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
+
+if __name__ == '__main__':
+    main()

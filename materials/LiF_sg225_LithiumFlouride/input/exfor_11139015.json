@@ -1,0 +1,107 @@
+{
+ "subentry": "11139015",
+ "title": "The Slow Neutron Cross Sections of Indium, Gold, Silver, Antimony, Lithium, and Mercury as Measured with a Neutron Beam Spectrometer",
+ "authors": [
+  "W.W.Havens Jr",
+  "J.Rainwater"
+ ],
+ "references": [
+  "(J,PR,70,154,1946)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "NO-DIM"
+  ],
+  "data": [
+   [
+    985.573,
+    41.709,
+    6.648,
+    2.245,
+    0.718,
+    0.485,
+    0.34,
+    0.264,
+    0.21,
+    0.168,
+    0.133,
+    0.117,
+    0.1,
+    0.088,
+    0.076,
+    0.068,
+    0.058,
+    0.052,
+    0.047,
+    0.042,
+    0.038,
+    0.035,
+    0.032,
+    0.029,
+    0.027,
+    0.023,
+    0.021,
+    0.019,
+    0.018
+   ],
+   [
+    0.9079,
+    0.8502,
+    0.8023,
+    0.7513,
+    0.6665,
+    0.6538,
+    0.6266,
+    0.5913,
+    0.5369,
+    0.5106,
+    0.4763,
+    0.446,
+    0.4274,
+    0.4034,
+    0.3777,
+    0.3565,
+    0.3403,
+    0.3287,
+    0.2973,
+    0.272,
+    0.2607,
+    0.2577,
+    0.2432,
+    0.2268,
+    0.2149,
+    0.1921,
+    0.187,
+    0.1659,
+    0.1646
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "THICKNESS"
+   ],
+   "units": [
+    "G/CM-SQ"
+   ],
+   "data": [
+    [
+     0.862
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "comment": "Compiler's comment: Plots were digitized vs. neutron time of flight in  microsec/meter and converted to energy by compiler using the relation E = (72.3/t)**2 eV which gives the neutron energy for a timing t, microsec/meter from. Formula was taken from Phys. Rev. 71, 165 (1947) and verified using the method of visual inspection. Transmission data are more reliable, while cross section scale is less obvious.",
+  "facility": "",
+  "method": "The variations of the slow neutron transmissions of In, Au, Ag, Sb, Li, and Hg have been investigated as a function of the time-of-flight of the incident neutrons for a 5.4-meter path by use of a neutron beam spectrometer. Resolution width was approximately 50 microsec/meter.",
+  "sample": "This salt was tightly packed in an aluminum container such that there were 0.862 g/cm2 of LiF and 0.418 g/cm2 of aluminum. The lithium fluoride was obtained from the City Chemical Corporation and was of analytical reagent grade. The salt was dried at 120 degrees C for 48 hours before being packed in the container.",
+  "status": "Fig. 15, page 168; values converted by compiler as described under the compiler's comment."
+ }
+}

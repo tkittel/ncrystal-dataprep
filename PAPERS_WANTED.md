@@ -16,3 +16,8 @@ they are used only to check things (never committed).
 | MgF2_sg136_MagnesiumFlouride | W.H. Baur, Acta Cryst. B 32 (1976) 2200, doi:10.1107/S0567740876007371 | refined cell, F x and anisotropic displacements |
 | MgF2_sg136_MagnesiumFlouride | W.H. Baur and A.A. Khan, Acta Cryst. B 27 (1971) 2133, doi:10.1107/S0567740871005466 | the MgF2 cell (c=3.0519 or 3.0159?) and where its uij come from |
 | MgF2_sg136_MagnesiumFlouride | J.G. Barker et al., J. Appl. Cryst. 41 (2008) 1003, doi:10.1107/S0021889808032858 | single crystal total cross sections at 293 and 77K, if tabulated |
+| LiF_sg225_LithiumFlouride | G. Dolling et al., Phys. Rev. 168 (1968) 970, doi:10.1103/PhysRev.168.970 | tables of the measured phonon dispersion (298K), to check the VDOS curves |
+| LiF_sg225_LithiumFlouride | any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study | msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower) |
+| LiF_sg225_LithiumFlouride | J. Thewlis, Acta Cryst. 8 (1955) 36, doi:10.1107/S0365110X55000091 | precision lattice parameter of natural LiF and its temperature |
+| NaF_sg225_SodiumFlouride | W. J. L. Buyers, Phys. Rev. 153 (1967) 923, doi:10.1103/PhysRev.153.923 | tables of the measured phonon dispersion, to check the VDOS curves |
+| NaF_sg225_SodiumFlouride | any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature | msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower) |

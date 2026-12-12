@@ -9,6 +9,8 @@ The state of the materials, and what awaits the maintainer.
 | MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
 | Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated; heat capacity and VDOS validation data, more EXFOR data in the validation plots |
 | MgF2_sg136_MagnesiumFlouride | delivered | c corrected (two digits swapped in the cited COD entry), uij from phonondb, VDOS kept |
+| LiF_sg225_LithiumFlouride | delivered | a corrected (4.0173 to 4.0269, the cited COD entry is apparently in kX), VDOS kept |
+| NaF_sg225_SodiumFlouride | delivered | a corrected (4.62 to 4.634, the cited COD entry is apparently in kX), VDOS kept |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -23,5 +25,8 @@ The state of the materials, and what awaits the maintainer.
     (needed by every data file with uij).
 - MgF2: uij shapes from phonondb (used) or the X-ray uij of COD 9007534
   (35-40% larger, less anisotropic).
+- LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting
+  (LO up to 80 and 50 meV, the files stop at 76 and 43 meV), with msd 5-12%
+  lower. Switch to them? Both are in `output/` for comparison.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.
