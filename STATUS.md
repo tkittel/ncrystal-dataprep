@@ -11,6 +11,8 @@ The state of the materials, and what awaits the maintainer.
 | MgF2_sg136_MagnesiumFlouride | delivered | c corrected (two digits swapped in the cited COD entry), uij from phonondb, VDOS kept |
 | LiF_sg225_LithiumFlouride | delivered | a corrected (4.0173 to 4.0269, the cited COD entry is apparently in kX), VDOS kept |
 | NaF_sg225_SodiumFlouride | delivered | a corrected (4.62 to 4.634, the cited COD entry is apparently in kX), VDOS kept |
+| K_sg229 | delivered | room temperature cell (a 5.247 to 5.328), VDOS kept |
+| Rb_sg229 | delivered | room temperature cell (a 5.605 to 5.700), VDOS kept |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -28,5 +30,12 @@ The state of the materials, and what awaits the maintainer.
 - LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting
   (LO up to 80 and 50 meV, the files stop at 76 and 43 meV), with msd 5-12%
   lower. Switch to them? Both are in `output/` for comparison.
+- K, Rb: the VDOS curves are too stiff at room temperature. The measured
+  entropies (Alcock et al. 1994) give phonon energies 11% (K) and 7% (Rb)
+  lower at 298K, and msd 24% and 15% larger. Keep, scale the curves to the
+  entropy at 293K, or new curves (papers wanted)?
+- K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are
+  9% above (K) and 13% below (Rb) the model, so they are left out of the
+  validation plots.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

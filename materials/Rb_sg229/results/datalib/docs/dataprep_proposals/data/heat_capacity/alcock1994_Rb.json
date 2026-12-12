@@ -1,0 +1,10 @@
+{
+ "id": "alcock1994_Rb",
+ "origin": "C. B. Alcock, M. W. Chase and V. P. Itkin, \"Thermodynamic properties of the group IA elements\", J. Phys. Chem. Ref. Data 23 (1994) 385, Table 5.5 (adopted values)",
+ "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf",
+ "doi": "10.1063/1.555945",
+ "terms": "publication-values",
+ "note": "Cp of crystalline Rb, including the electronic part (gamma=2.61 mJ/(K^2 mol) in the same review)",
+ "temperature_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+ "cp_J_per_mol_K": [1.555, 6.883, 12.258, 16.139, 18.834, 20.465, 21.563, 22.373, 22.991, 23.477, 24.181, 24.654, 24.991, 25.261, 25.521, 25.697, 25.904, 26.117, 26.325, 26.525, 26.716, 26.9, 27.081, 27.261, 27.448, 27.646, 27.861, 28.1, 28.369, 28.675, 29.025, 29.385, 29.838, 30.427, 31.031]
+}

@@ -21,3 +21,11 @@ they are used only to check things (never committed).
 | LiF_sg225_LithiumFlouride | J. Thewlis, Acta Cryst. 8 (1955) 36, doi:10.1107/S0365110X55000091 | precision lattice parameter of natural LiF and its temperature |
 | NaF_sg225_SodiumFlouride | W. J. L. Buyers, Phys. Rev. 153 (1967) 923, doi:10.1103/PhysRev.153.923 | tables of the measured phonon dispersion, to check the VDOS curves |
 | NaF_sg225_SodiumFlouride | any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature | msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower) |
+| K_sg229 | L. Liu, J. Phys. Chem. Solids 47 (1986) 1067, doi:10.1016/0022-3697(86)90073-9 | temperature of the zero pressure cell (a=5.328, COD 9011970, used as room temperature) |
+| K_sg229 | D. R. Schouten and C. A. Swenson, Phys. Rev. B 10 (1974) 2175, doi:10.1103/PhysRevB.10.2175 | thermal expansion of K from 2 to 320K, to check the room temperature cell |
+| K_sg229 | R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966) 487, doi:10.1103/PhysRev.150.487 | tables of the measured dispersion and force constants at 9K, to check the VDOS curve |
+| K_sg229 | W. J. L. Buyers and R. A. Cowley, Phys. Rev. 180 (1969) 755, doi:10.1103/PhysRev.180.755 | phonons at higher temperatures (anharmonic shifts), for a VDOS at room temperature (the curve is about 11% too stiff there, from measured entropies) |
+| Rb_sg229 | J. R. D. Copley and B. N. Brockhouse, Can. J. Phys. 51 (1973) 657, doi:10.1139/p73-087 | force constants and VDOS at 12, 85, 120 and 205K, to check the curve (120K) and make one closer to room temperature |
+| Rb_sg229 | F. M. Kelly and W. B. Pearson, Can. J. Phys. 33 (1955) 17, doi:10.1139/p55-003 | how the cells at 297K (5.700 used, 5.697, "estimated" in COD) were obtained |
+| K_sg229, Rb_sg229 | C. S. Barrett, Acta Cryst. 9 (1956) 671, doi:10.1107/S0365110X56001790 | cells of K and Rb at room temperature, if given (COD has only 5 and 78K) |
+| K_sg229, Rb_sg229 | L.-M. Peng et al., Acta Cryst. A 52 (1996) 456, doi:10.1107/S010876739600089X, and M. A. Butt et al., Acta Cryst. A 44 (1988) 396, doi:10.1107/S0108767387011929 | tabulated Debye-Waller factors of K and Rb against temperature, to check the msd (file at 293K: K 0.130, Rb 0.176 Aa^2, entropies suggest 24% and 15% more) |
