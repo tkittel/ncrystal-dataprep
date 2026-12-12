@@ -111,8 +111,9 @@ def tests_patch( mats ):
 
 def deliver( datalib ):
     # Writes our NCrystal patches (removing earlier ones), a patch per
-    # material with a patchid, the files in results/datalib/ of all
-    # materials, and proposals/ (as docs/dataprep_proposals/) into a
+    # material with a patchid, the files in results/datalib/ of finished
+    # materials (with a patchid, or unchanged), and proposals/ (as
+    # docs/dataprep_proposals/) into a
     # checkout of ncrystal-datalib.
     datalib = pathlib.Path( datalib )
     pdir = datalib / 'wasm' / 'patches'
@@ -130,7 +131,8 @@ def deliver( datalib ):
     for m in mats:
         ( pdir / f'09{m.patchid:04d}-{m.name}.patch' ).write_text(
             _material_patch( m, keys[m.name] ) )
-    trees = [ ( m.dir / 'results' / 'datalib', datalib ) for m in allmats ]
+    trees = [ ( m.dir / 'results' / 'datalib', datalib ) for m in allmats
+              if m.patchid is not None or m.unchanged ]  # finished ones
     trees.append( ( paths.repo / 'proposals',
                     datalib / 'docs' / 'dataprep_proposals' ) )
     for src, dstdir in trees:

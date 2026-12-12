@@ -36,8 +36,8 @@ details in this repository (name the material folder).
   one last patch, `099900-stdlib-tests.patch`, made again on every
   delivery.
 
-Every material delivers its `results/datalib/`, also when its data file
-is `unchanged`. `proposals/` here holds the proposals for new kinds of
+Every finished material (with a `patchid`, or `unchanged`) delivers its
+`results/datalib/`. `proposals/` here holds the proposals for new kinds of
 data, delivered as `docs/dataprep_proposals/` (with their data from the
 materials in `docs/dataprep_proposals/data/`).
 
