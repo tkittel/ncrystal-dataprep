@@ -37,7 +37,8 @@ class Material:
         self.dir = paths.materials / name
         cfg = tomllib.loads( ( self.dir / 'material.toml' ).read_text() )
         unknown = set(cfg) - { 'stdlib', 'slow', 'quick', 'patchid',
-                               'changelog', 'nctest_reason', 'parked' }
+                               'changelog', 'nctest_reason', 'parked',
+                               'old_versions' }
         if unknown:
             raise SystemExit( f'{self.dir}/material.toml: unknown keys '
                               + ', '.join( sorted(unknown) ) )
@@ -49,12 +50,13 @@ class Material:
         self.nctest_reason = cfg.get( 'nctest_reason' )
         # Why work on the material waits (it then needs no results yet):
         self.parked = cfg.get( 'parked' )
+        # Why output/ was made with older versions on purpose:
+        self.old_versions = cfg.get( 'old_versions' )
 
     def run( self, *, full = False, scripts = None ):
         # Runs the quick scripts (and before them the slow ones if full), or
         # the given scripts, with the .venv/ Python in the material folder.
-        if not ncsetup.state():
-            raise SystemExit( 'run "ncdataprep setup" first' )
+        ncsetup.check_fresh()
         env = dict( os.environ )
         env['PYTHONPATH'] = os.pathsep.join(
             [ str(paths.pypath) ]

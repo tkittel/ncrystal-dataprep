@@ -26,7 +26,7 @@ import json
 import re
 import subprocess
 
-from . import materials, paths
+from . import materials, ncsetup, paths, tools
 
 # Terms under which files from others are kept in input/ (as in the
 # ncrystal-datalib repository). Adding to this is a deliberate decision.
@@ -92,6 +92,12 @@ def _check_material( m, errors ):
             errors.append( f'{m.dir}: missing results/{f}' )
     if not m.quick and not m.parked:
         errors.append( f'{m.dir}: no quick scripts' )
+    for f in sorted( ( m.dir / 'output' ).glob( 'versions_*.json' ) ):
+        v = json.loads( f.read_text() )
+        old = v.get( 'pinned_from' ) or v.get( 'tools_pinned_from' )
+        if old and not m.old_versions:
+            errors.append( f'{f}: made with older versions ({old}), but'
+                           ' material.toml has no old_versions reason' )
     if m.parked and m.patchid is not None:
         errors.append( f'{m.dir}: parked, but has a patchid' )
     if m.patchid is not None and not ( m.changelog and m.nctest_reason ):
@@ -126,6 +132,10 @@ def check():
                                f'and {ids[m.patchid]}' )
             ids[m.patchid] = m.name
     _ruff( errors )
+    days = ncsetup.age_days( tools.reviewed() )
+    if days > tools.MAX_REVIEW_AGE_DAYS:
+        errors.append( f'devel/reqs/tools.yml: versions reviewed {days} days'
+                       ' ago: update them (or keep them) and the date' )
     for e in errors:
         print( 'ERROR:', e )
     if errors:

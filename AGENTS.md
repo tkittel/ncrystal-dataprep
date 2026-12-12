@@ -44,6 +44,7 @@ maintainer to get for us.
 ```
 ./devel/bin/ncdataprep setup           # create .venv/ with the Python packages and NCrystal (with ncrystal/patches/)
 ./devel/bin/ncdataprep setup --update  # same, with the latest NCrystal sources
+./devel/bin/ncdataprep setup --versions materials/MAT/output/versions_X.json  # build/venv-<hash>/ with those versions
 ./devel/bin/ncdataprep tools           # install external tools (e.g. Quantum ESPRESSO) from conda-forge into build/tools/
 ./devel/bin/ncdataprep run [MAT..]     # quick rerun: write results/ of materials (all if none given)
 ./devel/bin/ncdataprep run --full MAT  # full rerun: also the slow scripts (downloads, phonons, ...)
@@ -84,6 +85,7 @@ patchid = 1                           # for delivery (see docs/delivery.md), wit
 changelog = "..."
 nctest_reason = "..."
 parked = "..."                        # why work waits (no results needed then)
+old_versions = "..."                  # why output/ was made with older versions on purpose
 ```
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
@@ -128,6 +130,14 @@ parked = "..."                        # why work waits (no results needed then)
 - Python: Python 3.11, linted by ruff (`ruff.toml`).
 - External tools come from conda-forge (pinned in `devel/reqs/tools.yml`),
   not from system packages (see [tools.md](docs/tools.md)).
+- Versions: new work uses current versions, and each material records
+  the ones it was made with (`output/versions_<script>.json`, and
+  `output/tools_<script>.lock` for external tools), so it can be rerun with
+  them (`setup --versions`, `tools --lock`, selected with
+  `$NCDATAPREP_VENV` and `$NCDATAPREP_TOOLS`). `run` refuses a `.venv/` or
+  `build/tools/env` older than 30 days, and `check` refuses pins in
+  `tools.yml` not reviewed for 90 days, and outputs made with older
+  versions unless `material.toml` has an `old_versions` reason.
 - Never copy code into the repository from outside sources (books, other
   libraries, websites), nor base code on them.
 - Data from others is only kept under the terms in `checks.TERMS`, with

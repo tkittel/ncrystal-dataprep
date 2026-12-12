@@ -50,6 +50,9 @@ def main():
                                           'packages and NCrystal' ) )
     s.add_argument( '--update', action = 'store_true',
                     help = 'fetch the NCrystal sources again' )
+    s.add_argument( '--versions', help = (
+        'instead create build/venv-<hash>/ with the versions recorded in this'
+        ' versions_<script>.json of a material' ) )
     s = sub.add_parser( 'tools', help = ( 'install external tools (e.g. '
                                           'Quantum ESPRESSO) from '
                                           'conda-forge' ) )
@@ -71,7 +74,10 @@ def main():
     s.add_argument( 'materials', nargs = '*' )
     args = p.parse_args()
     if args.mode == 'setup':
-        ncsetup.setup( update = args.update )
+        if args.versions:
+            ncsetup.setup_pinned( args.versions )
+        else:
+            ncsetup.setup( update = args.update )
     elif args.mode == 'tools':
         tools.install( lock = args.lock )
     elif args.mode == 'run':

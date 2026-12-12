@@ -22,14 +22,21 @@
 
 """Locations in the repository."""
 
+import os
 import pathlib
 
 repo = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 materials = repo / 'materials'
 build = repo / 'build'
-ncsrc = build / 'ncrystal-src'
-venv = repo / '.venv'
+# The Python environment with NCrystal: .venv/, or one with the versions of
+# a material made by "ncdataprep setup --versions" if $NCDATAPREP_VENV:
+venv_pinned = bool( os.environ.get( 'NCDATAPREP_VENV' ) )
+venv = pathlib.Path( os.environ['NCDATAPREP_VENV'] ) if venv_pinned \
+    else repo / '.venv'
 venv_python = venv / 'bin' / 'python3'
+ncsrc = venv / 'ncrystal-src' if venv_pinned else build / 'ncrystal-src'
+ncstate = venv / 'ncdataprep_state.json' if venv_pinned \
+    else build / 'ncrystal_state.json'
 ncrystal_cfg = repo / 'ncrystal' / 'ncrystal.toml'
 ncrystal_patches = repo / 'ncrystal' / 'patches'
 requirements = repo / 'devel' / 'reqs' / 'requirements.txt'

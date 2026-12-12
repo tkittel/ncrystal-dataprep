@@ -37,11 +37,44 @@ from . import paths
 _micromamba = ( 'https://conda.anaconda.org/conda-forge/linux-64/'
                 'micromamba-2.9.0-0.tar.bz2' )
 
+MAX_AGE_DAYS = 30 # of build/tools/env
+MAX_REVIEW_AGE_DAYS = 90 # of the versions in devel/reqs/tools.yml
+
+def pinned():
+    return bool( os.environ.get( 'NCDATAPREP_TOOLS' ) )
+
 def env():
     # The tools environment in use: $NCDATAPREP_TOOLS if set (e.g. one made
     # by install(lock)), else build/tools/env.
-    return pathlib.Path( os.environ.get( 'NCDATAPREP_TOOLS',
-                                         paths.tools / 'env' ) )
+    if pinned():
+        return pathlib.Path( os.environ['NCDATAPREP_TOOLS'] )
+    return paths.tools / 'env'
+
+def reviewed():
+    # Date of the "# reviewed: YYYY-MM-DD" line of devel/reqs/tools.yml.
+    for line in paths.tools_spec.read_text().splitlines():
+        if line.startswith( '# reviewed:' ):
+            return line.split( ':', 1 )[1].strip()
+    raise SystemExit( f'no "# reviewed:" line in {paths.tools_spec}' )
+
+def check_fresh():
+    # Refuses to use an outdated build/tools/env (new work uses current
+    # versions). Environments of lock files are never refused.
+    from .ncsetup import age_days
+    if pinned():
+        print( f'NOTE: using tools of {env()}' )
+        return
+    f = env() / 'ncdataprep_installed'
+    if not f.is_file():
+        raise SystemExit( 'run "ncdataprep tools" first' )
+    inst = f.read_text().split()
+    if age_days( inst[0] ) > MAX_AGE_DAYS or inst[1:] != [ _spec_hash() ]:
+        raise SystemExit( f'{env()} is more than {MAX_AGE_DAYS} days old or'
+                          ' not of devel/reqs/tools.yml: run "ncdataprep'
+                          ' tools"' )
+
+def _spec_hash():
+    return hashlib.sha256( paths.tools_spec.read_bytes() ).hexdigest()[:12]
 
 def _mm( *args ):
     mm = paths.tools / 'bin' / 'micromamba'
@@ -69,6 +102,10 @@ def install( lock = None ):
     if d.exists():
         shutil.rmtree( d )
     _mm( 'create', '-y', '-q', '-p', str( d ), *spec )
+    if not lock:
+        import datetime
+        ( d / 'ncdataprep_installed' ).write_text(
+            f'{datetime.date.today().isoformat()} {_spec_hash()}\n' )
     print( f'Installed tools in {d}' )
     if lock:
         print( f'Use them with: export NCDATAPREP_TOOLS={d}' )

@@ -70,6 +70,7 @@ class Run:
         self.system = system or {}
         self.nprocs = nprocs or os.cpu_count()
         self.version = None
+        tools.check_fresh()
 
     def _exe( self, prog, inp, name ):
         fin, fout = self.dir / f'{name}.in', self.dir / f'{name}.out'

@@ -1,5 +1,8 @@
 # External tools from conda-forge, installed by "ncdataprep tools" into
 # build/tools/ (see docs/tools.md). Prefer conda-forge over system packages.
+# Review the versions (update them, or keep them on purpose) at least every
+# 90 days, and then update this date ("ncdataprep check" enforces it):
+# reviewed: 2026-12-12
 channels:
   - conda-forge
 dependencies:
