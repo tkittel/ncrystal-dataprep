@@ -30,11 +30,9 @@ details in this repository (name the material folder).
   named `08NN00-<topic>.patch`, copied over unchanged (so they come before
   the data files). Written and tested to NCrystal's own standards (read its
   `AGENTS.md`), each with a description for its adoption at the top.
-- **NCrystal tests and CHANGELOG**: changed data files must be excluded
-  in NCrystal's `tests/scripts/refnc4d4.py` (with a reason), and get a
-  CHANGELOG entry (in `docs/changes_for_changelog_stdlib.txt`). Both go in
-  one last patch, `099900-stdlib-tests.patch`, made again on every
-  delivery.
+- **CHANGELOG**: each changed data file gets a CHANGELOG entry (in
+  `docs/changes_for_changelog_stdlib.txt`), all in one last patch,
+  `099900-stdlib-changelog.patch`, made again on every delivery.
 
 Every finished material (with a `patchid`, or `unchanged`) delivers its
 `results/datalib/`. `proposals/` here holds the proposals for new kinds of
@@ -47,10 +45,12 @@ in one go, once all of it is done, but each material patch carries the
 reference log updates its data files cause, so that it is complete and its
 diffs can be reviewed on their own. `ncdataprep nctest` makes them: in a
 worktree of NCrystal (`build/nctest/`) it applies our tool patches and the
-tests patch, then the data files of each delivered material in order of
-`patchid`, runs all tests, and copies the output of each test whose log
-differs over its reference log. The result (data and logs, as a diff on
-top of the earlier materials) goes to `results/nctest/` of the material.
+CHANGELOG patch, then the data files of each delivered material in order of
+`patchid`, excluding them from `tests/scripts/refnc4d4.py` (the test of
+unchanged physics since 4.4.6) if the physics changes, runs all tests, and
+copies the output of each test whose log differs over its reference log.
+The result (data, exclusion and logs, as a diff on top of the earlier
+materials) goes to `results/nctest/` of the material.
 Read the log changes and understand them before a material is delivered:
 they must follow from the data change. Tests failing in other ways need
 fixing first. Results of a material are only redone when its inputs (or

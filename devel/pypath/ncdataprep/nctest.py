@@ -140,7 +140,7 @@ def run( force = False ):
     _setup_worktree( commit )
     for p in ncsetup.patch_files():
         _apply( p.read_text() )
-    _apply( deliver.tests_patch( mats ) )
+    _apply( deliver.changelog_patch( mats ) )
     _commit( 'base' )
     redo = False
     for m in mats:
@@ -151,8 +151,8 @@ def run( force = False ):
         redo = True
         for f in m.stdlib:
             shutil.copyfile( m.dir / 'results' / f, _wt / 'data' / f )
+        files = deliver.exclude_refnc( _wt, m )
         logs, bad = _run_tests()
-        files = []
         for t in logs:
             src = ( _wt / _ref / f'{t}.log' ).resolve()
             shutil.copyfile( _wt / _res / t / 'output.log', src )

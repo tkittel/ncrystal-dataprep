@@ -38,15 +38,6 @@ def _git( *args, cwd = paths.ncsrc ):
     return subprocess.run( [ 'git', '-C', str(cwd), *args ], check = True,
                            capture_output = True, text = True ).stdout
 
-def _diff_with( changes ):
-    # Diff of the NCrystal sources with files replaced ({path:text}).
-    for f, text in changes.items():
-        ( paths.ncsrc / f ).write_text( text )
-    try:
-        return _git( 'diff', '--', *changes )
-    finally:
-        _git( 'checkout', '--', *changes )
-
 def delivered():
     # Materials with a data file patch, in order of patchid.
     return sorted( ( m for m in materials.load() if m.patchid is not None ),
@@ -69,42 +60,44 @@ def _material_patch( m, key ):
              'the patches with lower numbers.', '', '' ]
     return '\n'.join( desc ) + r['patch']
 
-def tests_patch( mats ):
-    # refnc4d4.py exclusions and CHANGELOG input for all delivered files.
-    excl = [ m for m in mats if m.nctest_reason ]  # else physics unchanged
-    t = ( paths.ncsrc / _refnc ).read_text()
+def exclude_refnc( src, m ):
+    # Excludes the data files of a material whose physics changes from the
+    # refnc4d4 test of the NCrystal sources at src: the files changed.
+    if not m.nctest_reason:
+        return []
+    py, log = src / _refnc, src / _refnclog
     entries = ''.join( f"    '{f}':\n    '{m.nctest_reason}',\n"
-                       for m in excl for f in m.stdlib )
+                       for f in m.stdlib )
     t, n = re.subn( r'(excluded_files = \{\n)', lambda x: x.group(1)
-                    + entries, t, count = 1 )
+                    + entries, py.read_text(), count = 1 )
     if n != 1:
         raise SystemExit( f'can not find excluded_files in {_refnc}' )
-    log = ( paths.ncsrc / _refnclog ).read_text()
-    nexcl = 0
-    for m in excl:
-        for f in m.stdlib:
-            log, n = re.subn( rf'^{re.escape(f)}: identical.*$',
-                              f'{f}: excluded ({m.nctest_reason})', log,
-                              flags = re.MULTILINE )
-            nexcl += n
-    log, n = re.subn( r'^All (\d+) compared files identical\.$', lambda x:
-                      f'All {int(x.group(1))-nexcl} compared files identical.',
-                      log, flags = re.MULTILINE )
+    lg, nexcl = log.read_text(), 0
+    for f in m.stdlib:
+        lg, n = re.subn( rf'^{re.escape(f)}: identical.*$',
+                         f'{f}: excluded ({m.nctest_reason})', lg,
+                         flags = re.MULTILINE )
+        nexcl += n
+    lg, n = re.subn( r'^All (\d+) compared files identical\.$', lambda x:
+                     f'All {int(x.group(1))-nexcl} compared files identical.',
+                     lg, flags = re.MULTILINE )
     if n != 1:
         raise SystemExit( f'unexpected contents of {_refnclog}' )
+    py.write_text( t )
+    log.write_text( lg )
+    return [ _refnc, _refnclog ]
+
+def changelog_patch( mats ):
+    # CHANGELOG input for all delivered files.
     cl = [ 'Changes to the standard data library, made in ncrystal-dataprep:',
            '' ] + [ textwrap.fill( m.changelog, 78, initial_indent = '- ',
                                    subsequent_indent = '  ' ) for m in mats ]
-    desc = [ 'Standard data library: test and CHANGELOG updates for the '
-             'changed files', '',
-             'Made again on every delivery of ncrystal-dataprep.',
-             '', '' ]
+    desc = [ 'Standard data library: CHANGELOG entries for the changed files',
+             '', 'Made again on every delivery of ncrystal-dataprep.', '', '' ]
     ( paths.ncsrc / _changelog ).write_text( '\n'.join( cl ) + '\n' )
     try:
         _git( 'add', '-N', _changelog )
-        return '\n'.join( desc ) + _diff_with( { _refnc : t, _refnclog : log,
-                                                 _changelog : '\n'.join( cl )
-                                                 + '\n' } )
+        return '\n'.join( desc ) + _git( 'diff', '--', _changelog )
     finally:
         _git( 'rm', '-q', '--cached', _changelog )
         ( paths.ncsrc / _changelog ).unlink()
@@ -142,6 +135,6 @@ def deliver( datalib ):
                 dst.parent.mkdir( parents = True, exist_ok = True )
                 shutil.copyfile( f, dst )
     if mats:
-        ( pdir / '099900-stdlib-tests.patch' ).write_text(
-            tests_patch( mats ) )
+        ( pdir / '099900-stdlib-changelog.patch' ).write_text(
+            changelog_patch( mats ) )
     print( f'Delivered {len(mats)} data file patch(es) to {datalib}' )
