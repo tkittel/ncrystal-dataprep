@@ -1,5 +1,8 @@
 stdlib = [ "Al_sg225.ncmat" ]
 slow = [ "fetch.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
-unchanged = """Own DFPT VDOS agrees with the digitised one (msd +3%): kept \
-to avoid churn, the DFPT curve is validation data."""
+patchid = 2
+changelog = """Al_sg225.ncmat: header updated (one more compatible \
+structure, note that a DFPT calculation confirms the VDOS curve). Data \
+unchanged."""
+nctest_reason = "header updated for release 5.0.0"

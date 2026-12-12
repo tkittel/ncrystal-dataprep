@@ -78,7 +78,7 @@ def _files( m, f ):
     # (old, new, label of new) for a data file, or None.
     old = m.dir / 'input' / f
     for d, lbl in ( ( 'results', 'new' ),
-                    ( 'output', 'candidate (not adopted)' ) ):
+                    ( 'output', 'candidate, not adopted' ) ):
         if old.exists() and ( m.dir / d / f ).exists():
             return old, m.dir / d / f, lbl
     return None
@@ -155,10 +155,16 @@ def _compare( m, f, outdir ):
           else f'<span class="add">{html.escape(ln)}</span>'
           if ln[:1] == '+' else html.escape( ln ) )
         for ln in diff.splitlines() )
-    return ( f'<h2>{f}: compared with NCrystal 4.4.6</h2>{tab}'
+    if lbl == 'new':
+        title = f'{f}: changes compared with NCrystal 4.4.6'
+        hdr = f'<h3>Header changes</h3><pre>{diff or "(none)"}</pre>'
+    else:
+        title = ( f'{f}: unchanged. NCrystal 4.4.6 file (kept) compared with'
+                  ' a candidate which was not adopted' )
+        hdr = ''
+    return ( f'<h2>{title}</h2>{tab}'
              f'<img src="{( outdir / f"{f}_vdos.svg" ).as_uri()}">'
-             f'<img src="{( outdir / f"{f}_xs.svg" ).as_uri()}">'
-             f'<h3>Header changes</h3><pre>{diff or "(none)"}</pre>' )
+             f'<img src="{( outdir / f"{f}_xs.svg" ).as_uri()}">{hdr}' )
 
 def _nctest( m ):
     f = m.dir / 'results' / 'nctest' / 'nctest.json'

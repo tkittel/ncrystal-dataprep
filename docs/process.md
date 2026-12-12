@@ -69,10 +69,10 @@ was done and why.
    measurements, own DFT for small cells. Compare curves, msd and mean
    phonon energies per element, and isotopic masses (e.g. deuterium).
    - Keep the curves of the file unless shown wrong or clearly worse. If a
-     new calculation essentially agrees (e.g. for isotropic sites, where
-     no `uij` are added), keep the file as it is to avoid churn
-     (`unchanged` in `material.toml`): the new curves are still delivered
-     as validation data.
+     new calculation essentially agrees, keep the old curves to avoid
+     churn (the header can say that they were confirmed), and deliver the
+     new curves as validation data. A file with no changes at all gets
+     `unchanged` in `material.toml`.
    - Validation data for ncrystal-datalib (heat capacities, VDOS curves for
      comparison, see `proposals/`) is written to `results/datalib/` by the
      quick scripts (`compare.export_janaf`, `compare.export_vdos`).

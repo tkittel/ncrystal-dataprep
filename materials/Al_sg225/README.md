@@ -2,17 +2,16 @@
 
 ## Summary
 
-- **Data file unchanged.** A new VDOS calculated here (`scripts/dft.py`,
-  DFPT in Quantum ESPRESSO) agrees closely with the curve of the file,
-  which was digitised from a figure (Togo and Tanaka 2015): msd at 293K
-  0.01011 instead of 0.00981 Aa^2 (+3%), Debye temperature 406 instead of
-  412K. Both give the same heat capacities and cross sections. As Al is
-  used by many NCrystal tests, the file is kept to avoid churn, and the
-  new curve is validation data (`output/Al_sg225.ncmat` is the file it
+- **VDOS curve kept** (digitised from a figure of Togo and Tanaka 2015).
+  A new VDOS calculated here (`scripts/dft.py`, DFPT in Quantum ESPRESSO)
+  agrees closely: msd at 293K 0.01011 instead of 0.00981 Aa^2 (+3%),
+  Debye temperature 406 instead of 412K, and both give the same heat
+  capacities and cross sections. The header now says so. The DFPT curve
+  is delivered as validation data (`output/Al_sg225.ncmat` is the file it
   would have given).
+- Header: "Structure converted from" (no tool name), mp-134 added to the
+  compatible structures (a=4.0389 Aa, -0.3%). Structure unchanged.
 - No uij: the site is cubic (m-3m), so displacements are isotropic.
-- Delivered: heat capacities (NIST-JANAF) and the DFPT VDOS, for the
-  proposals in `proposals/`.
 
 ## Structure
 
