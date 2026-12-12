@@ -6,6 +6,7 @@ The state of the materials, and what awaits the maintainer.
 
 | Material | State | Notes |
 |---|---|---|
+| MgD2_sg136_MagnesiumDeuteride | done, not delivered | cell corrected, uij added |
 
 ## Awaiting the maintainer
 
