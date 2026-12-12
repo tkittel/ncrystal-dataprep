@@ -7,6 +7,9 @@ The state of the materials, and what awaits the maintainer.
 | Material | State | Notes |
 |---|---|---|
 | MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
+| Al_sg225 | in progress | own DFPT VDOS to replace the digitised one |
+| Zn_sg194 | in progress | own DFPT VDOS and uij |
+| BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
 
