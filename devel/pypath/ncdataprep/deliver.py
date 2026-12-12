@@ -1,0 +1,110 @@
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+"""Delivery to a checkout of ncrystal-datalib (see docs/delivery.md)."""
+
+import pathlib
+import re
+import shutil
+import subprocess
+import textwrap
+
+from . import materials, ncsetup, paths
+
+_refnc = 'tests/scripts/refnc4d4.py'
+_changelog = 'docs/changes_for_changelog_stdlib.txt'
+
+def _git( *args, cwd = paths.ncsrc ):
+    return subprocess.run( [ 'git', '-C', str(cwd), *args ], check = True,
+                           capture_output = True, text = True ).stdout
+
+def _diff_with( changes ):
+    # Diff of the NCrystal sources with files replaced ({path:text}).
+    for f, text in changes.items():
+        ( paths.ncsrc / f ).write_text( text )
+    try:
+        return _git( 'diff', '--', *changes )
+    finally:
+        _git( 'checkout', '--', *changes )
+
+def _material_patch( m ):
+    desc = [ f'Standard data library: {m.name} (from ncrystal-dataprep)', '',
+             *textwrap.wrap( m.changelog, 76 ), '',
+             f'Made in the folder materials/{m.name} of ncrystal-dataprep.',
+             '', '' ]
+    diff = _diff_with( { f'data/{f}' : ( m.dir / 'results' / f ).read_text()
+                         for f in m.stdlib } )
+    return '\n'.join( desc ) + diff
+
+def _tests_patch( mats ):
+    # refnc4d4.py exclusions and CHANGELOG input for all delivered files.
+    t = ( paths.ncsrc / _refnc ).read_text()
+    entries = ''.join( f"    '{f}':\n    '{m.nctest_reason}',\n"
+                       for m in mats for f in m.stdlib )
+    t, n = re.subn( r'(excluded_files = \{\n)', lambda x: x.group(1)
+                    + entries, t, count = 1 )
+    if n != 1:
+        raise SystemExit( f'can not find excluded_files in {_refnc}' )
+    cl = [ 'Changes to the standard data library, made in ncrystal-dataprep:',
+           '' ] + [ textwrap.fill( m.changelog, 78, initial_indent = '- ',
+                                   subsequent_indent = '  ' ) for m in mats ]
+    desc = [ 'Standard data library: test and CHANGELOG updates for the '
+             'changed files', '',
+             'Made again on every delivery of ncrystal-dataprep, so that '
+             'the patches of', 'the individual files are independent.',
+             '', '' ]
+    ( paths.ncsrc / _changelog ).write_text( '\n'.join( cl ) + '\n' )
+    try:
+        _git( 'add', '-N', _changelog )
+        return '\n'.join( desc ) + _diff_with( { _refnc : t,
+                                                 _changelog : '\n'.join( cl )
+                                                 + '\n' } )
+    finally:
+        _git( 'rm', '-q', '--cached', _changelog )
+        ( paths.ncsrc / _changelog ).unlink()
+
+def deliver( datalib ):
+    # Writes our NCrystal patches (removing earlier ones) and the files for
+    # ncrystal-datalib of all materials with a patchid into its checkout.
+    datalib = pathlib.Path( datalib )
+    pdir = datalib / 'wasm' / 'patches'
+    if not pdir.is_dir() or not ncsetup.state():
+        raise SystemExit( 'need a checkout of ncrystal-datalib, and to run '
+                          '"ncdataprep setup"' )
+    for p in pdir.glob( '0[89]*.patch' ):
+        p.unlink()
+    for p in ncsetup.patch_files():
+        shutil.copyfile( p, pdir / p.name )
+    mats = [ m for m in materials.load() if m.patchid is not None ]
+    for m in mats:
+        ( pdir / f'09{m.patchid:04d}-{m.name}.patch' ).write_text(
+            _material_patch( m ) )
+        src = m.dir / 'results' / 'datalib'
+        for f in ( src.rglob( '*' ) if src.is_dir() else [] ):
+            if f.is_file():
+                dst = datalib / f.relative_to( src )
+                dst.parent.mkdir( parents = True, exist_ok = True )
+                shutil.copyfile( f, dst )
+    if mats:
+        ( pdir / '099900-stdlib-tests.patch' ).write_text(
+            _tests_patch( mats ) )
+    print( f'Delivered {len(mats)} material(s) to {datalib}' )

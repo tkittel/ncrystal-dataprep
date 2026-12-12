@@ -27,10 +27,10 @@ index 3a2ba3f65..afcd37783 100644
              if is_crystal:
                  _ = '+'.join(f'{count:g}x{lbl}' for lbl,count in _chem_compos)
 diff --git a/tests/scripts/composer.log b/tests/scripts/composer.log
-index b5c66bf9d..a2749af65 100644
+index b5c66bf9d..21aa4cd1b 100644
 --- a/tests/scripts/composer.log
 +++ b/tests/scripts/composer.log
-@@ -274,3 +274,24 @@ ProcComposition(2 components, isotropic)
+@@ -274,3 +274,23 @@ ProcComposition(2 components, isotropic)
  >>> Absorption process (object tree):
  
  AbsOOV(sigma_2200=6.789barn)
@@ -54,9 +54,8 @@ index b5c66bf9d..a2749af65 100644
 +  fraction 1
 +  type vdosdebye
 +  debye_temp 410
-+
 diff --git a/tests/scripts/composer.py b/tests/scripts/composer.py
-index 24fbda7d7..935df2550 100755
+index 24fbda7d7..689bef8cb 100755
 --- a/tests/scripts/composer.py
 +++ b/tests/scripts/composer.py
 @@ -86,6 +86,16 @@ def main():
@@ -70,7 +69,7 @@ index 24fbda7d7..935df2550 100755
 +    c_al.set_cellsg_cubic(4.04958,spacegroup=225)
 +    c_al.set_atomsites([('Al',0,0,0)])
 +    c_al.set_dyninfo_debyetemp('Al',410)
-+    print(c_al())
++    print(c_al(),end="")
 +    c_al.load(doScatter=False,doAbsorption=False)
 +
  

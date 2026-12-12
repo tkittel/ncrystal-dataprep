@@ -1,3 +1,9 @@
 stdlib = [ "MgD2_sg136_MagnesiumDeuteride.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
+patchid = 1
+changelog = """MgD2_sg136_MagnesiumDeuteride.ncmat: cell corrected to a=4.5025, \
+c=3.0123 Aa (Zachariasen et al. 1963, COD 2310994): the previously cited COD \
+entry has the cell of MgH2. Density +2.9%. Anisotropic displacements (uij) \
+added."""
+nctest_reason = "uij added and cell corrected for release 5.0.0"

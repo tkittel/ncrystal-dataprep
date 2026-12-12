@@ -92,6 +92,8 @@ def _check_material( m, errors ):
             errors.append( f'{m.dir}: missing results/{f}' )
     if not m.quick:
         errors.append( f'{m.dir}: no quick scripts' )
+    if m.patchid is not None and not ( m.changelog and m.nctest_reason ):
+        errors.append( f'{m.dir}: patchid needs changelog and nctest_reason' )
     _check_provenance( m, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:

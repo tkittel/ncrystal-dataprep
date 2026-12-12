@@ -25,7 +25,7 @@
 import argparse
 import subprocess
 
-from . import checks, materials, ncsetup, paths
+from . import checks, deliver, materials, ncsetup, paths
 
 def _sizes( mats ):
     # Size on disk of all git objects ever under each material folder.
@@ -58,6 +58,9 @@ def main():
     s.add_argument( '--script', action = 'append',
                     help = 'run only this script (can be repeated)' )
     sub.add_parser( 'check', help = 'check the repository contents' )
+    s = sub.add_parser( 'deliver', help = ( 'write patches and files for '
+                                            'ncrystal-datalib' ) )
+    s.add_argument( 'datalib', help = 'checkout of ncrystal-datalib' )
     s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
                                           '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -69,5 +72,7 @@ def main():
             m.run( full = args.full, scripts = args.script )
     elif args.mode == 'check':
         checks.check()
+    elif args.mode == 'deliver':
+        deliver.deliver( args.datalib )
     elif args.mode == 'sizes':
         _sizes( materials.load( args.materials ) )

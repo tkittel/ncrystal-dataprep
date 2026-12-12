@@ -29,11 +29,29 @@ details in this repository (name the material folder).
   named `08NN00-<topic>.patch`, copied over unchanged (so they come before
   the data files). Written and tested to NCrystal's own standards (read its
   `AGENTS.md`), each with a description for its adoption at the top.
-- **NCrystal tests**: changed data files can change the expected output
-  of NCrystal tests. Such updates go in one last patch,
-  `099900-stdlib-tests.patch`, made again on every delivery, so that the
-  per-material patches stay independent. With all patches applied, the
-  NCrystal tests must pass.
+- **NCrystal tests and CHANGELOG**: changed data files must be excluded
+  in NCrystal's `tests/scripts/refnc4d4.py` (with a reason), and get a
+  CHANGELOG entry (in `docs/changes_for_changelog_stdlib.txt`). Both go in
+  one last patch, `099900-stdlib-tests.patch`, made again on every
+  delivery, so that the per-material patches stay independent.
+
+`material.toml` of a delivered material has `patchid`, `changelog` (one
+entry for the CHANGELOG of NCrystal) and `nctest_reason` (for
+`refnc4d4.py`, e.g. "uij added for release 5.0.0"). Then:
+
+```
+git -C <datalib> checkout tk_dataprep_incoming   # rebased onto its main
+./devel/bin/ncdataprep deliver <datalib>
+```
+
+writes all patches and the files of `results/datalib/` into the checkout.
+Before committing there, apply all patches in `wasm/patches/` to a clean
+checkout of the NCrystal in `ncrystal/ncrystal.toml` and run its checks and
+tests (`ncdevtool check` and `ncdevtool sb -t`, see the `AGENTS.md` of
+NCrystal; on GCC 13 the build of `tk_volatile` needs
+`CC=clang CXX=clang++`). Tests which still fail need more changes in the
+patches. Commit per material, with messages for the agent of
+ncrystal-datalib.
 
 Before the branch is declared ready for the agents of ncrystal-datalib
 and NCrystal, the maintainer must have discussed every NCrystal patch on

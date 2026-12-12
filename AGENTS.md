@@ -47,6 +47,7 @@ maintainer to get for us.
 ./devel/bin/ncdataprep run --full MAT  # full rerun: also the slow scripts (downloads, phonons, ...)
 ./devel/bin/ncdataprep check           # check the repository (licence banners, layout, provenance, sizes, ruff)
 ./devel/bin/ncdataprep sizes [MAT..]   # git history size of materials
+./devel/bin/ncdataprep deliver DIR     # write patches and files into a checkout of ncrystal-datalib
 ```
 
 - `setup` builds NCrystal from sources in `build/` (git-ignored, like
@@ -77,6 +78,9 @@ materials/<name>/
 stdlib = [ "Al_sg225.ncmat" ]          # data files of the standard library in results/
 slow = [ "fetch.py", "phonons.py" ]   # write input/ and output/ (run in this order)
 quick = [ "produce.py" ]              # write results/ from input/ and output/ only
+patchid = 1                           # for delivery (see docs/delivery.md), with:
+changelog = "..."
+nctest_reason = "..."
 ```
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
