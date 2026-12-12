@@ -47,9 +47,10 @@ Structure converted from:
    Crystallography Open Database entry 2310994
    https://www.crystallography.net/cod/2310994.html [with H->D]
 
-The cell agrees with the abstract of that paper. Another COD entry for the
-same paper (2310000) has the cell of MgH2 instead, with two digits of a
-swapped (4.5618 for 4.5168).
+That entry has the sample of the paper, Mg(D0.9H0.1)2, with H on 10% of
+the D sites (here all D). Its cell agrees with the abstract of the paper.
+The other COD entry of the paper (2310000) has a wrong cell: that of MgH2,
+with two digits of a swapped (4.5618 for 4.5168).
 
 This crystal structure is also compatible with structure obtained from:
 

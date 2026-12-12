@@ -1,5 +1,5 @@
 diff --git a/data/MgD2_sg136_MagnesiumDeuteride.ncmat b/data/MgD2_sg136_MagnesiumDeuteride.ncmat
-index 34b916a..b76b7ff 100644
+index 34b916a..d565465 100644
 --- a/data/MgD2_sg136_MagnesiumDeuteride.ncmat
 +++ b/data/MgD2_sg136_MagnesiumDeuteride.ncmat
 @@ -4,13 +4,17 @@ NCMAT v8
@@ -25,7 +25,7 @@ index 34b916a..b76b7ff 100644
  #
  # This crystal structure is also compatible with structure obtained from:
  #
-@@ -35,64 +39,70 @@ NCMAT v8
+@@ -35,64 +39,71 @@ NCMAT v8
  #       density-functional perturbation theory"
  #       Baroni, S., De Gironcoli, S., Dal Corso, A., Giannozzi, P.
  #       Reviews of Modern Physics 73, 515-562.
@@ -39,9 +39,10 @@ index 34b916a..b76b7ff 100644
 +#
 +# The shapes of the anisotropic displacements (uij) were calculated with
 +# Phonopy for 293K, with the mass of D instead of H, from the PBEsol phonon
-+# calculation of mp-23710 in the phonondb of A. Togo
-+# (https://mdr.nims.go.jp/concern/datasets/w9505434j). Only the shapes are
-+# used, the magnitudes of the displacements follow from the VDOS curves.
++# calculation of mp-23710 in the phonondb of A. Togo:
++#   https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f
++# Only the shapes are used, the magnitudes of the displacements follow from
++# the VDOS curves.
  #
  @CELL
 -  lengths 4.5618 !! 3.0205
