@@ -1,0 +1,73 @@
+{
+ "Ca_sg225.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-12",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008464.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, cited by the old file, no temperature",
+  "origin": "Crystallography Open Database entry 9008464",
+  "retrieved": "2026-12-12",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008464.html"
+ },
+ "cod_9011033.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Bernstein and Smith 1959, 26C, used",
+  "origin": "Crystallography Open Database entry 9011033",
+  "retrieved": "2026-12-12",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011033.html"
+ },
+ "cod_9012731.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Schottmiller et al. 1958, 25C",
+  "origin": "Crystallography Open Database entry 9012731",
+  "retrieved": "2026-12-12",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012731.html"
+ },
+ "exfor_23531002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 23531002",
+  "retrieved": "2026-12-12",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/235/23531.json"
+ },
+ "exfor_30467002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30467002",
+  "retrieved": "2026-12-12",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/304/30467.json"
+ },
+ "janaf_Ca-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline alpha-Ca (fcc)",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-12",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Ca-002.txt"
+ },
+ "mp-45.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-45",
+  "retrieved": "2026-12-12",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-45"
+ },
+ "mp-45_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-45",
+  "retrieved": "2026-12-12",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-45"
+ }
+}

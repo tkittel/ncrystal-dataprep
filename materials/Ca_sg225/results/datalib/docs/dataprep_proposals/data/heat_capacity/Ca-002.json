@@ -1,0 +1,11 @@
+{
+ "id": "Ca-002",
+ "doi": "10.18434/T42S31",
+ "note": "Cp of crystalline alpha-Ca (fcc), up to the transition at 716K",
+ "origin": "NIST-JANAF Thermochemical Tables (1998)",
+ "retrieved": "2026-12-12",
+ "terms": "publication-values",
+ "url": "https://janaf.nist.gov/tables/Ca-002.txt",
+ "temperature_K": [100.0, 200.0, 250.0, 298.15, 300.0, 350.0, 400.0, 450.0, 500.0, 600.0, 700.0, 716.0],
+ "cp_J_per_mol_K": [19.504, 24.542, 25.411, 25.929, 25.946, 26.32, 26.868, 27.643, 28.487, 30.382, 32.406, 32.737]
+}

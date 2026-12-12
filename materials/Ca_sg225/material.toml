@@ -1,0 +1,6 @@
+stdlib = [ "Ca_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 8
+changelog = """Ca_sg225.ncmat: lattice parameter of room temperature (5.576 to 5.5884Aa, density -0.7%), header updated."""
+nctest_reason = "room temperature lattice parameter for release 5.0.0"

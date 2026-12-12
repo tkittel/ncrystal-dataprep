@@ -13,6 +13,8 @@ The state of the materials, and what awaits the maintainer.
 | NaF_sg225_SodiumFlouride | delivered | a corrected (4.62 to 4.634, the cited COD entry is apparently in kX), VDOS kept |
 | K_sg229 | delivered | room temperature cell (a 5.247 to 5.328), VDOS kept |
 | Rb_sg229 | delivered | room temperature cell (a 5.605 to 5.700), VDOS kept |
+| Ca_sg225 | delivered | room temperature cell (a 5.576 to 5.5884), VDOS kept |
+| Ca_sg229_Calcium-gamma | delivered | cell of the bcc phase (a 4.38 to 4.480 at 740K, the cited COD entry has a digit error), Debye temperature kept |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -34,6 +36,14 @@ The state of the materials, and what awaits the maintainer.
   entropies (Alcock et al. 1994) give phonon energies 11% (K) and 7% (Rb)
   lower at 298K, and msd 24% and 15% larger. Keep, scale the curves to the
   entropy at 293K, or new curves (papers wanted)?
+- Ca_sg229_Calcium-gamma: the phase exists only from 716 to 1115K. Add
+  `@TEMPERATURE default 740`, so the file works without a temp parameter?
+  (No library file uses that section yet.)
+- Ca_sg225: the VDOS is too stiff above 500K (8% at 716K, msd 17% larger),
+  noted in the header as for K and Rb.
+- Ca_sg225: Abdel-Kawi 1972 (EXFOR 30467002), the only cross sections of Ca
+  metal, are 17% below the model from 0.1 to 1 eV. Their fit matches the old
+  Ca scattering cross section (2.83 b), NCrystal now uses 4.27 b.
 - K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are
   9% above (K) and 13% below (Rb) the model, so they are left out of the
   validation plots.

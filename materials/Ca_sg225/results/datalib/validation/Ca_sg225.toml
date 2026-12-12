@@ -1,0 +1,13 @@
+# Validation of Ca_sg225.ncmat against measured total cross sections.
+
+[[plot]]
+kind = "total_xs"
+cfg = [""]
+comment = "Abdel-Kawi et al. measured Ca metal of unknown purity. The data of Rodriguez Palomino et al. (derived from CaCO3) set the scattering length of Ca in NCrystal."
+
+[[plot.data]]
+exfor = "30467002"
+
+[[plot.data]]
+exfor = "23531002"
+note = "derived from CaCO3"

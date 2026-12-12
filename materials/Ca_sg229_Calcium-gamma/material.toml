@@ -1,0 +1,6 @@
+stdlib = [ "Ca_sg229_Calcium-gamma.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 9
+changelog = """Ca_sg229_Calcium-gamma.ncmat: lattice parameter of the bcc phase at 740K (4.38 to 4.480Aa, density -6.5%: the cited value was implausibly small), header updated."""
+nctest_reason = "lattice parameter of the bcc phase corrected for release 5.0.0"
