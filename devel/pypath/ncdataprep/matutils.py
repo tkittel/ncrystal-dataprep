@@ -39,7 +39,9 @@ _recorded = ( 'numpy', 'scipy', 'matplotlib', 'spglib', 'phonopy',
               'mp-api', 'pymatgen', 'euphonic', 'ase', 'gemmi' )
 
 # Sites whose uij eigenvalues differ by less than this (relative to their
-# mean) are treated as isotropic, and their uij omitted from data files:
+# mean) are treated as isotropic, and their uij omitted from data files.
+# Provisional: to be revisited with an overview of all materials (costs of
+# uij in speed and memory versus their effect on cross sections).
 ANISO_THRESHOLD = 0.05
 
 def anisotropy( uij_eigenvalues ):

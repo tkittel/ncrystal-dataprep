@@ -17,7 +17,7 @@ details in this repository (name the material folder).
   over unchanged.
 - **New kinds of data** (e.g. heat capacities, VDOS for comparison): data
   in `results/datalib/` and a short proposal for formats and plots in
-  `docs/proposals/<topic>.md` there, rather than changes to the code of the
+  `docs/dataprep_proposals/<topic>.md` there, rather than changes to the code of the
   website. Changes to that code are discussed with the maintainer first.
 - **Updated data files** of the standard library: as NCrystal patches in
   `wasm/patches/` there (see its `README.md`), one per material, named
