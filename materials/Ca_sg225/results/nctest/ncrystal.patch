@@ -1,0 +1,150 @@
+diff --git a/data/Ca_sg225.ncmat b/data/Ca_sg225.ncmat
+index fb44afa..1dcf6a7 100644
+--- a/data/Ca_sg225.ncmat
++++ b/data/Ca_sg225.ncmat
+@@ -1,49 +1,80 @@
+ NCMAT v8
+ #
+-# Calcium (fcc)
++# Calcium (alpha-Ca, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# Crystal structure converted from the cif file of the entry 0011141 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008464.html
++# Under usual conditions this phase exists from 0 to 716K.
+ #
+-# VDOS curve at 295K taken from:
++# Structure converted from:
++#
++#    "Coefficients of thermal expansion for face-centered cubic and
++#     body-centered cubic calcium"
++#    Bernstein, B. T. and Smith, J. F. [Acta Crystallographica 12, 1959]
++#    DOI: https://dx.doi.org/10.1107/S0365110X59001268
++#    Crystallography Open Database entry 9011033
++#    https://www.crystallography.net/cod/9011033.html
++#
++# That entry has a=5.5884Aa at 26C, the value at 298K adopted in [1].
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9008464.html
++#    https://www.crystallography.net/cod/9012731.html
++#    https://www.materialsproject.org/materials/mp-45
++#
++# The VDOS curve at 295K was taken from:
+ #
+ #    "Lattice dynamics of fcc Ca"
+-#    Stassis, C. and Zaretsky, J. and Misemer, D. K. and Skriver, H. L. and Harmon,
+-#    B. N. and Nicklow, R. M.
+-#    Phys. Rev. B, v.27, p3303-3307,1983, American Physical Society
+-#    10.1103/PhysRevB.27.3303
++#    Stassis, C., Zaretsky, J., Misemer, D. K., Skriver, H. L., Harmon,
++#    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
++#    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
++#
++# Its mean squared displacement at 280K is within 1% of the value
++# tabulated in [2]. Up to 500K the measured entropies [1] imply phonon
++# energies within 3% of those of the curve. At 716K they are about 8% lower
++# (anharmonicity and thermal expansion), and the mean squared displacement
++# about 17% larger than from this curve. The curve starts at 7.3meV, below
++# which NCrystal extends it as E^2.
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# References:
++#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
++#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
++#       (1993) 1, https://doi.org/10.1063/1.555935
++#  [2]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
++#       factors and absorptive scattering factors of elemental crystals",
++#       Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
+ #
+ @CELL
+-  cubic 5.576
++  cubic 5.5884
+ @SPACEGROUP
+   225
+ @ATOMSITES
+   Ca 0 0 0
+ @DYNINFO
+-  element  Ca
++  element Ca
+   fraction 1
+-  type     vdos
++  type vdos
+   vdos_egrid 0.00729118 0.019382386833333
+   vdos_density .10001 .101938 .103866 .105794 .107721 .109704 .111814 .113923
+-    .116033 .118142 .120587 .12311 .125633 .128157 .130748 .133545 .136343
+-    .13914 .141937 .144761 .147602 .150443 .153285 .156346 .159847 .163348
+-    .166849 .170724 .174599 .178475 .183426 .189341 .194836 .199991 .206326
+-    .216456 .231313 .242077 .247292 .249992 .251687 .253382 .255077 .256797
+-    .258518 .260239 .262134 .264297 .26646 .268623 .270244 .27186 .273476
+-    .275093 .277273 .279511 .281748 .283881 .285911 .287942 .289972 .292195
+-    .294681 .297167 .299653 .302107 .304546 .306986 .309452 .312274 .315097
+-    .31792 .32088 .323873 .326866 .329841 .3327 .335559 .338418 .341518 .34471
+-    .347901 .351654 .355616 .358607 .352493 .343286 .331319 .319757 .312091
+-    .305973 .301065 .296156 .290813 .28522 .280955 .277186 .273917 .271055
+-    .268194 .265333 .263922 .262599 .261275 .259731 .258135 .25654 .255071
+-    .254093 .253115 .252137 .251159 .250207 .24948 .248754 .248028 .247301
+-    .246575 .246093 .245651 .24521 .244768 .244327 .243165 .241674 .240182
+-    .239631 .239651 .239671 .239692 .239545 .23915 .238755 .23836 .237992
+-    .237829 .237665 .237502 .237338 .237175 .236894 .236606 .236317 .236029
+-    .235668 .235084 .2345 .233916 .233332 .232748 .232373 .232141 .231909
+-    .231677 .231445 .231002 .230341 .22968 .228714 .227009 .225304 .223757
+-    .222486 .221215 .221489 .225348 .234509 .259284 .265442 .269302 .272044
+-    .277167 .286539 .297218 .308805 .32152 .334873 .350547 .369563 .385881
+-    .402513 .425299 .449219 .491737 .545688 .641921 .702841 .780674 .86599 1
+-    .849423 .788871 .715953 .594807 .482905 .387428 .240242 .122183 .0204241 0
++     .116033 .118142 .120587 .12311 .125633 .128157 .130748 .133545 .136343 .13914
++     .141937 .144761 .147602 .150443 .153285 .156346 .159847 .163348 .166849
++     .170724 .174599 .178475 .183426 .189341 .194836 .199991 .206326 .216456
++     .231313 .242077 .247292 .249992 .251687 .253382 .255077 .256797 .258518
++     .260239 .262134 .264297 .26646 .268623 .270244 .27186 .273476 .275093 .277273
++     .279511 .281748 .283881 .285911 .287942 .289972 .292195 .294681 .297167
++     .299653 .302107 .304546 .306986 .309452 .312274 .315097 .31792 .32088 .323873
++     .326866 .329841 .3327 .335559 .338418 .341518 .34471 .347901 .351654 .355616
++     .358607 .352493 .343286 .331319 .319757 .312091 .305973 .301065 .296156
++     .290813 .28522 .280955 .277186 .273917 .271055 .268194 .265333 .263922
++     .262599 .261275 .259731 .258135 .25654 .255071 .254093 .253115 .252137
++     .251159 .250207 .24948 .248754 .248028 .247301 .246575 .246093 .245651 .24521
++     .244768 .244327 .243165 .241674 .240182 .239631 .239651 .239671 .239692
++     .239545 .23915 .238755 .23836 .237992 .237829 .237665 .237502 .237338 .237175
++     .236894 .236606 .236317 .236029 .235668 .235084 .2345 .233916 .233332 .232748
++     .232373 .232141 .231909 .231677 .231445 .231002 .230341 .22968 .228714
++     .227009 .225304 .223757 .222486 .221215 .221489 .225348 .234509 .259284
++     .265442 .269302 .272044 .277167 .286539 .297218 .308805 .32152 .334873
++     .350547 .369563 .385881 .402513 .425299 .449219 .491737 .545688 .641921
++     .702841 .780674 .86599 1 .849423 .788871 .715953 .594807 .482905 .387428
++     .240242 .122183 .0204241 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 5469cc3..d15a6ea 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -25,7 +25,7 @@ CaH2_sg62_CalciumHydride.ncmat: identical
+ CaO2H2_sg164_CalciumHydroxide.ncmat: identical
+ CaO_sg225_CalciumOxide.ncmat: identical
+ CaSiO3_sg2_Wollastonite.ncmat: identical
+-Ca_sg225.ncmat: identical
++Ca_sg225.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
+ Ca_sg229_Calcium-gamma.ncmat: identical (incl. inelastic)
+ CeO2_sg225_CeriumOxide.ncmat: identical
+ Cr_sg229.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 124 compared files identical.
++All 123 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 8479da7..eb9cd8a 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'Ca_sg225.ncmat':
++    'room temperature lattice parameter for release 5.0.0',
+     'Rb_sg229.ncmat':
+     'room temperature lattice parameter for release 5.0.0',
+     'K_sg229.ncmat':

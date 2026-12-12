@@ -1,0 +1,110 @@
+diff --git a/data/Ca_sg229_Calcium-gamma.ncmat b/data/Ca_sg229_Calcium-gamma.ncmat
+index 770c102..7cbcacd 100644
+--- a/data/Ca_sg229_Calcium-gamma.ncmat
++++ b/data/Ca_sg229_Calcium-gamma.ncmat
+@@ -1,33 +1,57 @@
+ NCMAT v8
+ #
+-# Gamma calcium (Ca, bcc, cubic, SG-229 / Im-3m)
++# Calcium (beta-Ca, called gamma-Ca in older literature, bcc, cubic,
++# SG-229 / Im-3m)
+ #
+-# Under usual conditions this phase exists from roughly 700K to 1100K.
++# Under usual conditions this phase exists from 716 to 1115K. Use it at
++# these temperatures (e.g. temp=800K), not at the default of 293.15K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Second edition. Interscience Publishers, New York,
+-#     Sample at T = 773 K  Body centered cubic, bcc, structure"
+-#    Wyckoff, R. W. G. (1963)
+-#    Crystallography Open Database entry 9008530
+-#    https://www.crystallography.net/cod/9008530.html
++#    "Coefficients of thermal expansion for face-centered cubic and
++#     body-centered cubic calcium"
++#    Bernstein, B. T. and Smith, J. F. [Acta Crystallographica 12, 1959]
++#    DOI: https://dx.doi.org/10.1107/S0365110X59001268
++#    Crystallography Open Database entry 9011034
++#    https://www.crystallography.net/cod/9011034.html
+ #
+-# This crystal structure is also compatible with structure obtained from:
++# That entry has a=4.480Aa at 467C (740K). NCrystal does not model thermal
++# expansion: at 888K the cell is 0.2% larger (entry 9012732 below).
+ #
+-#   https://www.crystallography.net/cod/9011034.html
+-#   https://www.crystallography.net/cod/9012732.html
++# This crystal structure is also compatible with structure obtained from:
+ #
+-# The Debye temperature is derived from the Debye-waller factor at 293K compiled
+-# in the supplement of Acta Cryst., A52, p. 456-470, 1996.
++#    https://www.crystallography.net/cod/9012732.html
++#    https://www.materialsproject.org/materials/mp-21
++#
++# The Debye temperature of 180.7K is derived from the Debye-Waller factor
++# of bcc Ca at 293K tabulated in the supplement of [1] (the values in the
++# paper up to 280K give the same), calculated there from a phonon density
++# of states of bcc Ca compiled in [2]. The measured entropies of beta-Ca
++# [3] correspond to Debye temperatures of 183K at 716K, 180K at 800K and
++# 169K at 1100K (where the mean squared displacement is then about 15%
++# larger than with 180.7K).
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# References:
++#  [1]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
++#       factors and absorptive scattering factors of elemental crystals",
++#       Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
++#  [2]: V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
++#       crystals", Acta Cryst. A47 (1991) 441,
++#       https://doi.org/10.1107/S0108767391002970
++#  [3]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
++#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
++#       (1993) 1, https://doi.org/10.1063/1.555935
+ #
+ @CELL
+-  cubic 4.38
++  cubic 4.48
+ @SPACEGROUP
+   229
+ @ATOMSITES
+   Ca 0 0 0
+ @DYNINFO
+-  element  Ca
++  element Ca
+   fraction 1
+-  type     vdosdebye
++  type vdosdebye
+   debye_temp 180.7036
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index d15a6ea..651ee3b 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -26,7 +26,7 @@ CaO2H2_sg164_CalciumHydroxide.ncmat: identical
+ CaO_sg225_CalciumOxide.ncmat: identical
+ CaSiO3_sg2_Wollastonite.ncmat: identical
+ Ca_sg225.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
+-Ca_sg229_Calcium-gamma.ncmat: identical (incl. inelastic)
++Ca_sg229_Calcium-gamma.ncmat: excluded (lattice parameter of the bcc phase corrected for release 5.0.0)
+ CeO2_sg225_CeriumOxide.ncmat: identical
+ Cr_sg229.ncmat: identical
+ Cu2O_sg224_Cuprite.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 123 compared files identical.
++All 122 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index eb9cd8a..a9e28fc 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'Ca_sg229_Calcium-gamma.ncmat':
++    'lattice parameter of the bcc phase corrected for release 5.0.0',
+     'Ca_sg225.ncmat':
+     'room temperature lattice parameter for release 5.0.0',
+     'Rb_sg229.ncmat':
