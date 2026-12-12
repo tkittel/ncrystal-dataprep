@@ -75,38 +75,6 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ) )
 
-def entropy( E, g, T ):
-    # Harmonic entropy per mol of atoms (J/(K mol)) of a VDOS.
-    x = E[1:] / ( compare.KB * T )
-    s = x / np.expm1( x ) - np.log( -np.expm1( -x ) )
-    return 3 * compare.R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) )
-                                         * g, E )
-
-def softening( E, g ):
-    # Mean change of ln(E) of the phonons at the temperatures of the tables
-    # of Alcock et al., from the measured entropy (electronic part removed)
-    # against the harmonic entropy of the curve: S changes by -3R dln(E).
-    T = np.asarray( alcock_T, dtype = float )
-    sm = np.asarray( alcock_S ) - alcock['gamma'] * T
-    return T, np.array( [ ( entropy( E, g, t ) - s ) / ( 3 * compare.R )
-                          for t, s in zip( T, sm, strict = True ) ] )
-
-def scaled_file( f, s ):
-    # The data file with the energies of its VDOS scaled by s.
-    info = NC.createInfo( str( f ) )
-    di = info.dyninfos[0]
-    c = NC.NCMATComposer( str( f ) )
-    e0, e1 = di.vdosOrigEgrid()
-    c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), di.vdosOrigDensity() )
-    return c.create_ncmat()
-
-def janaf_alpha():
-    # Cp of NIST-JANAF up to the transition (the table goes on with the
-    # metastable alpha phase).
-    t, cp = compare.janaf( janaf_table )
-    sel = t <= ttrans
-    return t[sel], cp[sel]
-
 def mp_vdos():
     d = json.loads( ( matutils.subdir( 'input' ) / 'mp-45_phonon_dos.json'
                      ).read_text() )
@@ -174,7 +142,7 @@ def plot_thermo( plt ):
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
     cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
-    Ts, d = softening( E, g )
+    d = compare.softening( E, g, T, alcock_S, alcock['gamma'] )
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( T, cv, lw = 1, label = 'Cv of the VDOS curve' )
@@ -185,7 +153,7 @@ def plot_thermo( plt ):
     axs[1].plot( T, cv / cpl - 1, 'o-', ms = 3, lw = 1 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
     axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1' )
-    axs[2].plot( Ts, 100 * d, 'o-', ms = 3, lw = 1 )
+    axs[2].plot( T, 100 * d, 'o-', ms = 3, lw = 1 )
     axs[2].axhline( 0, color = 'k', lw = 0.5 )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
     axs[2].set_xlabel( 'Temperature [K]' )
@@ -195,7 +163,7 @@ def plot_thermo( plt ):
         if t in ( 10, 20, 50, 100, 200, 298.15, 400, 500, 600, 716 ):
             print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {a / b - 1:+.3f}, '
                    f'energies from entropy {100 * c:+.1f}%' )
-    return Ts, d
+    return T, d
 
 def plot_msd( plt, Ts, d ):
     # msd of the file, of the curve with energies scaled to match the
@@ -203,9 +171,7 @@ def plot_msd( plt, Ts, d ):
     f = matutils.subdir( 'results' ) / fn
     T = np.linspace( 5, ttrans, 143 )
     msd = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
-    est = [ NC.directMultiCreate( scaled_file( f, np.exp( x ) ),
-                                  f'temp={t}K' ).info.atominfos[0].msd
-            for t, x in zip( Ts, d, strict = True ) ]
+    est = compare.scaled_msd( f, Ts, np.exp( d ) )
     pm = np.asarray( peng_B ) / ( 8 * np.pi**2 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     ax.plot( T, msd, lw = 1, label = 'file' )
@@ -229,26 +195,14 @@ def plot_msd( plt, Ts, d ):
             print( f'msd at {t:g}K: file {m:.5f}, scaled to the entropy '
                    f'{e:.5f} Aa^2 ({e / m - 1:+.1%})' )
 
-def plot_cv( plt ):
-    # As compare.plot_cv, with the JANAF table cut at the transition.
-    Tj, cpj = janaf_alpha()
-    T = np.linspace( 5, ttrans, 300 )
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
-                             layout = 'constrained' )
-    f = files()[1][1]
-    axs[0].plot( T, compare.cv_file( f, T ), lw = 1, label = 'Cv, new file' )
-    axs[0].plot( Tj, cpj, 'ko', ms = 3, label = 'Cp, NIST-JANAF' )
-    dev = compare.cv_file( f, Tj ) / cpj - 1
-    axs[1].plot( Tj, dev, 'o-', ms = 3, lw = 1 )
-    axs[0].set_ylabel( 'Heat capacity [J/(K mol atoms)]' )
-    axs[0].legend( frameon = False, fontsize = 8 )
-    axs[1].axhline( 0, color = 'k', lw = 0.5 )
-    axs[1].set_ylabel( 'Cv / Cp(JANAF) - 1' )
-    axs[1].set_xlabel( 'Temperature [K]' )
-    plots.save( fig, 'heatcapacity.svg' )
-    print( 'Cv/Cp(JANAF)-1:', ' '.join( f'{t:g}K {x:+.3f}'
-                                        for t, x in zip( Tj, dev,
-                                                         strict = True ) ) )
+def plot_cv():
+    # JANAF up to the transition (the table goes on with the metastable
+    # alpha phase).
+    Tj, dev = compare.plot_cv( files()[1:], janaf_table, ttrans,
+                               tmax = ttrans )
+    print( 'Cv/Cp(JANAF)-1:', ' '.join(
+        f'{t:g}K {x:+.3f}' for t, x in zip( Tj, dev['new file'],
+                                           strict = True ) ) )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 77, 293.15 and 600K.
@@ -312,12 +266,9 @@ def plot_xs_exfor( plt ):
 
 def export():
     # Validation data for ncrystal-datalib (proposals/ of this repository).
-    prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
-                         ).read_text() )[ f'janaf_{janaf_table}.txt' ]
-    T, cp = janaf_alpha()
-    compare.export_cp( janaf_table, T, cp, **{
-        **prov, 'note' : ( 'Cp of crystalline alpha-Ca (fcc), up to the '
-                           f'transition at {ttrans:g}K' ) } )
+    compare.export_janaf( janaf_table, tmax = ttrans, note = (
+        'Cp of crystalline alpha-Ca (fcc), up to the transition at '
+        f'{ttrans:g}K' ) )
     compare.export_cp( f'alcock1993_{el}', alcock_T, alcock_cp,
         origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
                    '"Thermodynamic properties of the group IIA elements", '
@@ -371,7 +322,7 @@ def main():
     plot_vdos( plt )
     Ts, d = plot_thermo( plt )
     plot_msd( plt, Ts, d )
-    plot_cv( plt )
+    plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
     export()

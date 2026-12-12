@@ -29,8 +29,6 @@
 # heat capacity, and total cross sections of the old and new file. Also the
 # validation data for ncrystal-datalib.
 
-import json
-
 import NCrystal as NC
 import numpy as np
 from scipy.optimize import brentq
@@ -68,47 +66,15 @@ def files():
              ( 'new file', matutils.subdir( 'results' ) / fn ) )
 
 def janaf_beta():
-    # T, Cp and S of beta-Ca where it is stable, from NIST-JANAF (the table
-    # also has the metastable phase below the transition).
-    rows = []
-    for line in ( matutils.subdir( 'input' ) / f'janaf_{janaf_table}.txt'
-                 ).read_text().splitlines()[2:]:
-        p = line.split( '\t' )
-        if len( p ) < 3 or not p[1].strip():
-            continue
-        t = float( p[0] )
-        if ttrans <= t <= tmelt:
-            rows.append( ( t, float( p[1] ), float( p[2] ) ) )
-    return np.array( rows ).T
+    # T, Cp and S of beta-Ca where it is stable (the table also has the
+    # metastable phase below the transition and above the melting point).
+    return compare.janaf( janaf_table, ttrans, tmelt )
 
-def debye_vdos( th ):
-    E = np.linspace( 0.0, compare.KB * th, 2001 )
-    return E, 3 * E**2 / E[-1]**3
-
-def debye_entropy( th, T ):
-    # Harmonic entropy per mol of atoms (J/(K mol)) of a Debye model.
-    E, g = debye_vdos( th )
-    x = E[1:] / ( compare.KB * T )
-    s = x / np.expm1( x ) - np.log( -np.expm1( -x ) )
-    return 3 * compare.R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) )
-                                         * g, E )
-
-def theta_from_entropy( T, S ):
-    # Debye temperatures with the measured entropies (electronic part
-    # removed).
-    return np.array( [ brentq( lambda th, t = t, s = s:
-                               debye_entropy( th, t ) - s, 50, 500 )
-                       for t, s in zip( T, np.asarray( S ) - alcock['gamma']
-                                        * np.asarray( T ), strict = True ) ] )
-
-def debye_msd( th, T ):
-    c = NC.NCMATComposer( str( matutils.subdir( 'results' ) / fn ) )
-    c.set_dyninfo_debyetemp( el, th )
-    return NC.directMultiCreate( c.create_ncmat(),
-                                 f'temp={T}K' ).info.atominfos[0].msd
-
-def theta_from_msd( msd, T ):
-    return brentq( lambda th: debye_msd( th, T ) - msd, 50, 500 )
+def theta_from_msd( msd, T, th_file ):
+    # Debye temperature giving msd at temperature T.
+    f = matutils.subdir( 'results' ) / fn
+    return th_file * brentq( lambda s: compare.scaled_msd(
+        f, [ T ], [ s ] )[0] - msd, 0.25, 3.0 )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -138,9 +104,9 @@ def plot_debye( plt, th_file ):
     # Debye temperatures from the measured entropies of beta-Ca, and from
     # the B factors of Peng et al. (msd = B/8pi^2).
     Tj, _, Sj = janaf_beta()
-    tha = theta_from_entropy( alcock_T, alcock_S )
-    thj = theta_from_entropy( Tj, Sj )
-    thp = [ theta_from_msd( b / ( 8 * np.pi**2 ), t )
+    tha = compare.debye_from_entropy( alcock_T, alcock_S, alcock['gamma'] )
+    thj = compare.debye_from_entropy( Tj, Sj, alcock['gamma'] )
+    thp = [ theta_from_msd( b / ( 8 * np.pi**2 ), t, th_file )
             for t, b in zip( peng_T, peng_B, strict = True ) ]
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.axhline( th_file, color = 'k', lw = 1, label = 'file '
@@ -173,8 +139,7 @@ def plot_msd( plt, th_file, tha ):
     T = np.linspace( ttrans, tmelt, 41 )
     f = matutils.subdir( 'results' ) / fn
     msd = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
-    est = [ debye_msd( th, t ) for t, th in zip( alcock_T, tha,
-                                                  strict = True ) ]
+    est = compare.scaled_msd( f, alcock_T, tha / th_file )
     pk = np.mean( np.asarray( peng_B ) / np.asarray( peng_T ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     ax.plot( T, msd, lw = 1, label = f'file (Debye, {th_file:.1f}K)' )
@@ -193,13 +158,11 @@ def plot_msd( plt, th_file, tha ):
                f'({e / m - 1:+.1%}), Peng et al. extrapolated '
                f'{pk * t / ( 8 * np.pi**2 ):.4f}' )
 
-def plot_cv( plt, th_file ):
+def plot_cv( plt ):
     # Cv of the Debye model of the file against the measured Cp.
     Tj, cpj, _ = janaf_beta()
     T = np.linspace( ttrans, tmelt, 100 )
-    E, g = debye_vdos( th_file )
-    cvf = lambda TT: np.array( [ compare.cv( E, g, t ) # noqa: E731
-                                 for t in TT ] )
+    cvf = lambda TT: compare.cv_file( files()[1][1], TT ) # noqa: E731
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, cvf( T ), lw = 1, label = 'Cv, new file '
              '(Debye model)' )
@@ -241,14 +204,10 @@ def plot_xs( plt ):
 
 def export():
     # Validation data for ncrystal-datalib (proposals/ of this repository).
-    prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
-                         ).read_text() )[ f'janaf_{janaf_table}.txt' ]
-    T, cp, _ = janaf_beta()
-    compare.export_cp( janaf_table, T, cp, **{
-        **prov, 'note' : ( 'Cp of crystalline beta-Ca (bcc), from the '
-                           f'transition at {ttrans:g}K to the melting point'
-                           ' (the table also has the metastable phase '
-                           'below)' ) } )
+    compare.export_janaf( janaf_table, tmin = ttrans, tmax = tmelt, note = (
+        'Cp of crystalline beta-Ca (bcc), from the transition at '
+        f'{ttrans:g}K to the melting point (the table also has the '
+        'metastable phase below)' ) )
     compare.export_cp( f'alcock1993_{el}_beta', alcock_T, alcock_cp,
         origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
                    '"Thermodynamic properties of the group IIA elements", '
@@ -279,7 +238,7 @@ def main():
     plot_structures( plt )
     tha = plot_debye( plt, th_file )
     plot_msd( plt, th_file, tha )
-    plot_cv( plt, th_file )
+    plot_cv( plt )
     plot_xs( plt )
     export()
     summary()

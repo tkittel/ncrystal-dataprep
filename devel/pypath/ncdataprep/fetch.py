@@ -25,6 +25,7 @@
 import datetime
 import io
 import json
+import os
 import shutil
 import urllib.request
 import zipfile
@@ -33,6 +34,7 @@ from . import matutils
 
 _cod = 'https://www.crystallography.net/cod/'
 _mp = 'https://www.materialsproject.org/materials/'
+_mp_terms = 'https://next-gen.materialsproject.org/about/terms'
 _mdr = 'https://mdr.nims.go.jp/'
 _exfor = 'https://raw.githubusercontent.com/IAEA-NDS/exfor_json/main/'
 _exfor_browse = 'https://github.com/IAEA-NDS/exfor_json/blob/main/'
@@ -77,9 +79,28 @@ def mp_cif( prov, mpid, note = None ):
     text = ncc.CIFSource( f'mpid::{mpid}' ).load_data( quiet = True )
     prov.add( fn, origin = f'Materials Project entry mp-{mpid}',
               url = f'{_mp}mp-{mpid}', terms = 'CC-BY-4.0',
-              licence_stated_at = ( 'https://next-gen.materialsproject.org/'
-                                    'about/terms' ),
+              licence_stated_at = _mp_terms,
               **( { 'note' : note } if note else {} ) ).write_text( text )
+
+def mp_phonon_dos( prov, mpid, note = None ):
+    # Phonon DOS of a Materials Project entry (needs
+    # MATERIALSPROJECT_USER_API_KEY), as frequencies (THz) and densities,
+    # with the cell it was calculated for, in mp-<id>_phonon_dos.json.
+    from mp_api.client import MPRester
+    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
+        d = m.materials.phonon.get_dos_from_material_id( f'mp-{mpid}' )
+    s = d.structure
+    out = { 'material_id' : f'mp-{mpid}',
+            'spacegroup' : s.get_space_group_info()[0],
+            'conventional_a' : s.to_conventional().lattice.a,
+            'frequencies_THz' : [ float( x ) for x in d.frequencies ],
+            'densities' : [ float( x ) for x in d.densities ] }
+    prov.add( f'mp-{mpid}_phonon_dos.json',
+              origin = f'Materials Project phonons of mp-{mpid}',
+              url = f'{_mp}mp-{mpid}', terms = 'CC-BY-4.0',
+              licence_stated_at = _mp_terms,
+              **( { 'note' : note } if note else {} ) ).write_text(
+                  json.dumps( out, indent = 1 ) + '\n' )
 
 def phonondb( prov, mpid, uuid, note = None ):
     # The phonopy_params.yaml.xz of an entry of the phonondb of A. Togo

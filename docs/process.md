@@ -76,6 +76,9 @@ was done and why.
    - Validation data for ncrystal-datalib (heat capacities, VDOS curves for
      comparison, see `proposals/`) is written to `results/datalib/` by the
      quick scripts (`compare.export_janaf`, `compare.export_vdos`).
+   - Measured entropies show how much the phonons soften at higher
+     temperatures (`compare.softening`, or `compare.debye_from_entropy` for
+     a Debye model), and the msd this gives (`compare.scaled_msd`).
    - For anisotropic sites, also derive the VDOS per principal axis of the
      `uij` into `output/` (not used in the data files yet, as NCMAT has
      no format for it: keep them ready for a quick rerun once it has).
@@ -86,7 +89,10 @@ was done and why.
    `NCMATComposer`, from `input/` and `output/` only. Missing composer
    features are added as NCrystal patches (see [delivery.md](delivery.md)).
    Compare with the file in NCrystal: the diff of the text, density,
-   cross sections (e.g. `nctool --plot` of both), Bragg edges.
+   cross sections (e.g. `nctool --plot` of both), Bragg edges. The
+   `report` makes standard comparisons at 293.15 and 20K, or at the two
+   temperatures (K) of `report_temps` in `material.toml`, e.g.
+   `report_temps = [ 740, 1000 ]` for a phase only found when hot.
 
 7. **Validation** for ncrystal-datalib: plot definitions and literature
    data sets in `results/datalib/`, laid out as in that repository

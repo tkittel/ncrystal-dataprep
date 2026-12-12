@@ -84,14 +84,16 @@ def _files( m, f ):
     return None
 
 def _compare( m, f, outdir ):
-    # Standard plots and numbers: old (NCrystal 4.4.6) against new file.
+    # Standard plots and numbers: old (NCrystal 4.4.6) against new file, at
+    # the temperatures of the material (m.report_temps).
     import NCrystal as NC
     import numpy as np
 
     from . import compare, plots
     old, new, lbl = _files( m, f )
+    temps = m.report_temps
     plt = plots.plt()
-    infos = [ NC.createInfo( f'{p};temp=293.15K' ) for p in ( old, new ) ]
+    infos = [ NC.createInfo( f'{p};temp={temps[0]}K' ) for p in ( old, new ) ]
     els = [ d.atomData.displayLabel() for d in infos[0].dyninfos ]
     fig, axs = plt.subplots( 1, len( els ), figsize = ( 6.4, 2.6 ),
                              layout = 'constrained', squeeze = False )
@@ -101,6 +103,7 @@ def _compare( m, f, outdir ):
                 E, g = compare.full_vdos( p, el )
                 ax.plot( 1e3 * E, g / 1e3, lw = 1, label = name )
             except ( StopIteration, AttributeError, NC.NCException ):
+                # No VDOS (e.g. free gas).
                 pass
         ax.set_title( el, fontsize = 9 )
         ax.set_xlabel( 'Energy [meV]' )
@@ -114,7 +117,7 @@ def _compare( m, f, outdir ):
                              layout = 'constrained' )
     xs = []
     for p, name in ( ( old, 'NCrystal 4.4.6' ), ( new, lbl ) ):
-        for t, ls in ( ( 293.15, '-' ), ( 20, ':' ) ):
+        for t, ls in zip( temps, ( '-', ':' ), strict = True ):
             x = compare.total_xs( NC.load( f'{p};temp={t}K' ), wl )
             xs.append( x )
             axs[0].plot( wl, x, ls, lw = 1, label = f'{name}, {t:g}K',
@@ -122,7 +125,7 @@ def _compare( m, f, outdir ):
     axs[0].set_ylabel( 'Total xs per atom [barn]' )
     axs[0].legend( frameon = False, fontsize = 7, ncols = 2 )
     axs[0].set_ylim( 0, None )
-    for i, t in ( ( 0, 293.15 ), ( 1, 20 ) ):
+    for i, t in enumerate( temps ):
         axs[1].plot( wl, xs[2+i] / xs[i] - 1, lw = 1,
                      ls = '-' if i == 0 else ':', label = f'{t:g}K' )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
@@ -140,7 +143,7 @@ def _compare( m, f, outdir ):
                        if a.atomData.displayLabel() == el ), None )
                for i in infos ]
         if all( ai ) and all( a.msd for a in ai ):
-            rows.append( ( f'msd {el} at 293K [Aa2]',
+            rows.append( ( f'msd {el} at {temps[0]:g}K [Aa2]',
                            *( f'{a.msd:.5f}' for a in ai ) ) )
     tab = ( f'<table><tr><th></th><th>NCrystal 4.4.6</th><th>{lbl}</th></tr>'
             + ''.join( '<tr>' + ''.join( f'<td>{html.escape(c)}</td>'

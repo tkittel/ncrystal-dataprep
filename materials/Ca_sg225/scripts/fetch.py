@@ -28,30 +28,7 @@
 # capacity from the NIST-JANAF tables and total cross sections from EXFOR.
 # phonondb has no entry for Ca (see README.md).
 
-import json
-import os
-
 from ncdataprep import fetch
-
-def mp_phonon_dos( p, mpid, note ):
-    # Phonon DOS of a Materials Project entry (needs
-    # MATERIALSPROJECT_USER_API_KEY, see docs/sources.md), as frequencies
-    # (THz) and densities, with the cell it was calculated for.
-    from mp_api.client import MPRester
-    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
-        d = m.materials.phonon.get_dos_from_material_id( f'mp-{mpid}' )
-    s = d.structure
-    out = { 'material_id' : f'mp-{mpid}',
-            'spacegroup' : s.get_space_group_info()[0],
-            'conventional_a' : s.to_conventional().lattice.a,
-            'frequencies_THz' : [ float( x ) for x in d.frequencies ],
-            'densities' : [ float( x ) for x in d.densities ] }
-    fn = f'mp-{mpid}_phonon_dos.json'
-    p.add( fn, origin = f'Materials Project phonons of mp-{mpid}',
-           url = f'{fetch._mp}mp-{mpid}', terms = 'CC-BY-4.0',
-           licence_stated_at = ( 'https://next-gen.materialsproject.org/'
-                                 'about/terms' ),
-           note = note ).write_text( json.dumps( out, indent = 1 ) + '\n' )
 
 def main():
     p = fetch.Provenance()
@@ -61,7 +38,8 @@ def main():
                                         'file, no temperature' ) )
     fetch.cod_cif( p, 9012731, note = 'Schottmiller et al. 1958, 25C' )
     fetch.mp_cif( p, 45, note = 'DFT' )
-    mp_phonon_dos( p, 45, note = 'DFT (VASP, pheasy), at its relaxed cell' )
+    fetch.mp_phonon_dos( p, 45, note = ( 'DFT (VASP, pheasy), at its relaxed '
+                                         'cell' ) )
     fetch.janaf( p, 'Ca-002', note = 'Cp of crystalline alpha-Ca (fcc)' )
     fetch.exfor( p, [ '30467002', '23531002' ] )
     p.write()

@@ -65,31 +65,6 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ) )
 
-def entropy( E, g, T ):
-    # Harmonic entropy per mol of atoms (J/(K mol)) of a VDOS.
-    x = E[1:] / ( compare.KB * T )
-    s = x / np.expm1( x ) - np.log( -np.expm1( -x ) )
-    return 3 * compare.R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) )
-                                         * g, E )
-
-def softening( E, g ):
-    # Mean change of ln(E) of the phonons at the temperatures of the table
-    # of Alcock et al., from the measured entropy (electronic part removed)
-    # against the harmonic entropy of the curve: S changes by -3R dln(E).
-    T = np.asarray( alcock_T, dtype = float )
-    sm = np.asarray( alcock_S ) - alcock['gamma'] * T
-    return T, np.array( [ ( entropy( E, g, t ) - s ) / ( 3 * compare.R )
-                          for t, s in zip( T, sm, strict = True ) ] )
-
-def scaled_file( f, s ):
-    # The data file with the energies of its VDOS scaled by s.
-    info = NC.createInfo( str( f ) )
-    di = info.dyninfos[0]
-    c = NC.NCMATComposer( str( f ) )
-    e0, e1 = di.vdosOrigEgrid()
-    c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), di.vdosOrigDensity() )
-    return c.create_ncmat()
-
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     new = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
@@ -135,7 +110,7 @@ def plot_thermo( plt ):
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
     cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
-    Ts, d = softening( E, g )
+    d = compare.softening( E, g, T, alcock_S, alcock['gamma'] )
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( T, cv, lw = 1, label = 'Cv of the VDOS curve' )
@@ -146,7 +121,7 @@ def plot_thermo( plt ):
     axs[1].plot( T, cv / cpl - 1, 'o-', ms = 3, lw = 1 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
     axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1' )
-    axs[2].plot( Ts, 100 * d, 'o-', ms = 3, lw = 1 )
+    axs[2].plot( T, 100 * d, 'o-', ms = 3, lw = 1 )
     axs[2].axhline( 0, color = 'k', lw = 0.5 )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
     axs[2].set_xlabel( 'Temperature [K]' )
@@ -156,16 +131,14 @@ def plot_thermo( plt ):
         if t in ( 5, 10, 20, 30, 50, 100, 200, 298.15 ):
             print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {a / b - 1:+.3f}, '
                    f'energies from entropy {100 * c:+.1f}%' )
-    return Ts, d
+    return T, d
 
 def plot_msd( plt, Ts, d ):
     # msd of the file, and of the curve with energies scaled to match the
     # entropy at each temperature.
     f = matutils.subdir( 'results' ) / fn
     msd = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in Ts ]
-    est = [ NC.directMultiCreate( scaled_file( f, np.exp( x ) ),
-                                  f'temp={t}K' ).info.atominfos[0].msd
-            for t, x in zip( Ts, d, strict = True ) ]
+    est = compare.scaled_msd( f, Ts, np.exp( d ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     ax.plot( Ts, msd, lw = 1, label = 'file' )
     ax.plot( Ts, est, '--', lw = 1, label = 'VDOS scaled to the measured '

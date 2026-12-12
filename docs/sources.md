@@ -35,7 +35,9 @@ its comments.
   `ph.masses` where needed (e.g. deuterium), and calculate partial DOS and
   thermal displacements (`thermal_displacements` gives a flat array:
   reshape to (-1,3)).
-- **Materials Project** phonons (also via `mp-api`), for a second opinion.
+- **Materials Project** phonons (`fetch.mp_phonon_dos`, with `mp-api`),
+  for a second opinion. Its newer (pheasy) phonons also cover elemental
+  metals that phonondb lacks.
 - Publications with phonon calculations or inelastic neutron scattering:
   the source of most curves in the library. Their numbers are rarely
   tabulated.

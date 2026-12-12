@@ -93,6 +93,7 @@ nctest_reason = "..."                 # if the physics changes (for refnc4d4.py)
 parked = "..."                        # why work waits (no results needed then)
 old_versions = "..."                  # why output/ was made with older versions on purpose
 unchanged = "..."                     # why the data file is kept as it is (no patchid then)
+report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in the report (default [ 293.15, 20 ])
 ```
 
 - Scripts run with the `.venv/` Python, in the folder of the material,

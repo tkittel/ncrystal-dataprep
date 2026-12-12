@@ -20,25 +20,34 @@
 ################################################################################
 
 
-"""Comparisons of data files with measurements: heat capacity (NIST-JANAF)
-and total cross sections (EXFOR), from files fetched into input/."""
+"""Comparisons of data files with measurements: heat capacity and entropy
+(NIST-JANAF, publications) and total cross sections (EXFOR), from files
+fetched into input/."""
 
 import json
 
 import NCrystal as NC
 import numpy as np
+from scipy.optimize import brentq
 
 from . import matutils, plots
 
 R = 8.314462618 # J/(K mol)
 KB = 8.617333262e-5 # eV/K
 
+def debye_vdos( th ):
+    # VDOS of the Debye model with Debye temperature th, normalised.
+    E = np.linspace( 0.0, KB * th, 2001 )
+    return E, 3 * E**2 / E[-1]**3
+
 def full_vdos( f, element = None ):
     # VDOS of an element in a data file from E=0 (as E^2 below the grid, as
-    # in NCrystal), normalised.
+    # in NCrystal), normalised. For vdosdebye, that of the Debye model.
     info = NC.createInfo( str( f ) )
     di = next( d for d in info.dyninfos
                if element in ( None, d.atomData.displayLabel() ) )
+    if isinstance( di, NC.Info.DI_VDOSDebye ):
+        return debye_vdos( di.debyeTemperature() )
     e0, e1 = di.vdosOrigEgrid()
     d = np.asarray( di.vdosOrigDensity() )
     eg = np.linspace( e0, e1, len( d ) )
@@ -53,15 +62,60 @@ def cv( E, g, T ):
     w = x**2 * np.exp( -x ) / ( -np.expm1( -x ) )**2
     return 3 * R * np.trapezoid( np.concatenate( ( [ 1.0 ], w ) ) * g, E )
 
-def janaf( table ):
-    # Temperatures and Cp of the crystal from a NIST-JANAF table in input/.
+def entropy( E, g, T ):
+    # Harmonic entropy per mol of atoms (J/(K mol)) of a VDOS.
+    x = E[1:] / ( KB * T )
+    s = x / np.expm1( x ) - np.log( -np.expm1( -x ) )
+    return 3 * R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) ) * g, E )
+
+def softening( E, g, T, S, gamma = 0.0 ):
+    # Mean change of ln(E) of the phonons of a VDOS at temperatures T, from
+    # measured entropies S (J/(K mol atoms), electronic part gamma*T removed)
+    # against its harmonic entropy: S changes by -3R dln(E).
+    T = np.asarray( T, dtype = float )
+    sm = np.asarray( S ) - gamma * T
+    return np.array( [ ( entropy( E, g, t ) - s ) / ( 3 * R )
+                       for t, s in zip( T, sm, strict = True ) ] )
+
+def debye_from_entropy( T, S, gamma = 0.0 ):
+    # Debye temperatures of the Debye models with the measured entropies S
+    # (J/(K mol atoms), electronic part gamma*T removed) at temperatures T.
+    return np.array( [ brentq( lambda th, t = t, s = s:
+                               entropy( *debye_vdos( th ), t ) - s, 5, 5000 )
+                       for t, s in zip( T, np.asarray( S ) - gamma
+                                        * np.asarray( T ), strict = True ) ] )
+
+def scaled_msd( f, T, s ):
+    # msd (Aa^2) of a data file with a single element at temperatures T, with
+    # the phonon energies (VDOS grid or Debye temperature) scaled by s (one
+    # factor per temperature, e.g. exp of the softening).
+    info = NC.createInfo( str( f ) )
+    di = info.dyninfos[0]
+    el = di.atomData.displayLabel()
+    out = []
+    for t, x in zip( T, s, strict = True ):
+        c = NC.NCMATComposer( str( f ) )
+        if isinstance( di, NC.Info.DI_VDOSDebye ):
+            c.set_dyninfo_debyetemp( el, x * di.debyeTemperature() )
+        else:
+            e0, e1 = di.vdosOrigEgrid()
+            c.set_dyninfo_vdos( el, ( x * e0, x * e1 ), di.vdosOrigDensity() )
+        out.append( NC.directMultiCreate( c.create_ncmat(), f'temp={t}K'
+                                         ).info.atominfos[0].msd )
+    return np.array( out )
+
+def janaf( table, tmin = 0.0, tmax = None ):
+    # Temperatures, Cp and S of the crystal from a NIST-JANAF table in input/
+    # (rows without values skipped), up to the melting point (excluded), or
+    # from tmin to tmax: tables of one phase go on with metastable values.
     rows = []
     for line in ( matutils.subdir( 'input' ) / f'janaf_{table}.txt'
                  ).read_text().splitlines()[3:]:
-        if 'LIQUID' in line or 'Tr' in line:
+        if tmax is None and 'LIQUID' in line:
             break
         p = line.split( '\t' )
-        rows.append( ( float( p[0] ), float( p[1] ) ) )
+        if p[1].strip() and tmin <= float( p[0] ) <= ( tmax or np.inf ):
+            rows.append( ( float( p[0] ), float( p[1] ), float( p[2] ) ) )
     return np.array( rows ).T
 
 def exfor( subentry ):
@@ -95,15 +149,17 @@ def cv_file( f, T ):
     return np.array( [ sum( w * cv( E, g, t ) for w, ( E, g ) in curves )
                        for t in T ] )
 
-def plot_cv( files, table, tmax, natoms = 1, name = 'heatcapacity.svg' ):
+def plot_cv( files, table, tplot, natoms = 1, name = 'heatcapacity.svg',
+             tmin = 0.0, tmax = None ):
     # Cv of the VDOS of data files (list of (label,path)) against Cp of a
-    # NIST-JANAF table, per mol of atoms (natoms: atoms per formula unit of
-    # the table). Returns Cv/Cp-1 per file at the temperatures of the table.
+    # NIST-JANAF table (rows as in janaf), per mol of atoms (natoms: atoms per
+    # formula unit of the table), up to tplot. Returns Cv/Cp-1 per file at
+    # the temperatures of the table.
     plt = plots.plt()
-    T = np.linspace( 5, tmax, 400 )
+    T = np.linspace( 5, tplot, 400 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
-    Tj, cpj = janaf( table )
+    Tj, cpj, _ = janaf( table, tmin, tmax )
     cpj = cpj / natoms
     out = {}
     for lbl, f in files:
@@ -143,15 +199,18 @@ def _proposal_data( topic, name, obj ):
     ( d / f'{name}.json' ).write_text( _fmt_json( obj ) + '\n' )
     print( f'Wrote {d / name}.json' )
 
-def export_janaf( table, natoms = 1, formula = None ):
-    # Cp of the crystal from a NIST-JANAF table, per mol of atoms (natoms:
-    # atoms per formula unit of the table), with its provenance, for
-    # proposals/heat_capacity.md.
+def export_janaf( table, natoms = 1, formula = None, note = None,
+                  tmin = 0.0, tmax = None ):
+    # Cp of the crystal from a NIST-JANAF table (rows as in janaf), per mol
+    # of atoms (natoms: atoms per formula unit of the table), with its
+    # provenance (and note), for proposals/heat_capacity.md.
     prov = json.loads( ( matutils.subdir( 'input' ) / 'provenance.json'
                          ).read_text() )[ f'janaf_{table}.txt' ]
-    T, cp = janaf( table )
+    T, cp, _ = janaf( table, tmin, tmax )
     extra = {}
-    if natoms != 1:
+    if note:
+        extra['note'] = note
+    elif natoms != 1:
         extra['note'] = ( f'Cp of crystalline {formula} per mol of atoms (the '
                           f'values of the table, per mol of {formula}, '
                           f'divided by {natoms})' )
