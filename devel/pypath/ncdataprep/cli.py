@@ -25,7 +25,17 @@
 import argparse
 import subprocess
 
-from . import checks, deliver, materials, ncsetup, nctest, paths, report, tools
+from . import (
+    checks,
+    deliver,
+    exfor,
+    materials,
+    ncsetup,
+    nctest,
+    paths,
+    report,
+    tools,
+)
 
 def _sizes( mats ):
     # Size on disk of all git objects ever under each material folder.
@@ -76,6 +86,19 @@ def main():
     s = sub.add_parser( 'deliver', help = ( 'write patches and files for '
                                             'ncrystal-datalib' ) )
     s.add_argument( 'datalib', help = 'checkout of ncrystal-datalib' )
+    s = sub.add_parser( 'exfor', help = ( 'search all of EXFOR for measured '
+                                          'cross sections' ) )
+    s.add_argument( 'patterns', nargs = '*', help = (
+        'regular expressions (any case), all of which must match the '
+        'reaction code (e.g. "9-F-CMP", "3-LI-0"), sample text (e.g. "LIF") '
+        'or title' ) )
+    s.add_argument( '--process', default = 'N,TOT',
+                    help = 'process (default N,TOT, empty for any)' )
+    s.add_argument( '--emax', type = float, default = 100.0,
+                    help = 'only data reaching below this energy (eV, 0 for '
+                    'any)' )
+    s.add_argument( '--update', action = 'store_true',
+                    help = 'update build/exfor_json and the index first' )
     s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
                                           '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -98,5 +121,11 @@ def main():
         report.report()
     elif args.mode == 'deliver':
         deliver.deliver( args.datalib )
+    elif args.mode == 'exfor':
+        if args.update:
+            exfor.update()
+        if args.patterns:
+            exfor.search( args.patterns, process = args.process,
+                          emax = args.emax )
     elif args.mode == 'sizes':
         _sizes( materials.load( args.materials ) )

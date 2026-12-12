@@ -101,12 +101,18 @@ phonopy):
 
 ## Validation
 
-No measured cross sections of MgD2 were found yet (to be searched for in
-EXFOR and the literature).
+No measured cross sections of MgD2 exist in EXFOR (all of EXFOR of
+2026-09-08 searched with `ncdataprep exfor`, for any process and target
+with MgD2, MgH2, magnesium deuteride or hydride in the reaction, sample or
+title, and the raw files for the same words). A literature search found
+none either. Total cross sections of MgH2 at 20 and 293K were
+measured at ISIS (VESUVIO) by J. R. Granada et al., "Development of
+neutron scattering kernels for cold neutron reflector materials",
+https://arxiv.org/abs/2103.09145 (for MgH2_sg136_MagnesiumHydride).
 
 ## Open issues
 
-- Measured total cross sections of MgD2.
+- Measured total cross sections of MgD2 (none known).
 - The full text of Zachariasen et al. (1963), for their displacements.
 
 ## References

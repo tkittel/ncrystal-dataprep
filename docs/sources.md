@@ -49,7 +49,13 @@ its comments.
 
 - **EXFOR** (total cross sections): validation plots of ncrystal-datalib
   take EXFOR subentry IDs (see `validation/README.md` there). Some sets are
-  good, others less so: look at all of them before choosing.
+  good, others less so: look at all of them before choosing. Search all
+  of EXFOR with `ncdataprep exfor` (a local copy of the JSON version of
+  the IAEA, in `build/exfor_json`, updated with `--update`). Compounds
+  have targets like `9-F-CMP` (the compound is only named in the sample
+  text, written in many ways, e.g. `MGF2` or `MG-F2`), so search for the
+  formula and for each `<Z>-<El>-CMP`, with `--process ''` to see more than
+  total cross sections, and say in the README what was searched.
 - **Heat capacities**: collected for many materials, from several
   sources, in K. Ramic et al., "NJOY+NCrystal: An open-source tool for
   creating thermal neutron scattering libraries with mixed elastic
