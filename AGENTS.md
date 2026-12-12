@@ -149,6 +149,8 @@ old_versions = "..."                  # why output/ was made with older versions
   appear in the version records written by `record_versions`.
 - The marker word for work-in-progress notes (as in NCrystal) is not used
   here.
+- When reporting results to the maintainer, show the relevant plots (e.g.
+  VDOS curves, validation) in the conversation, not just numbers.
 - AI agents: never commit anything without an explicit go-ahead. The
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).
