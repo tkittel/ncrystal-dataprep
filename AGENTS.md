@@ -51,6 +51,7 @@ maintainer to get for us.
 ./devel/bin/ncdataprep check           # check the repository (licence banners, layout, provenance, sizes, ruff)
 ./devel/bin/ncdataprep sizes [MAT..]   # git history size of materials
 ./devel/bin/ncdataprep nctest          # NCrystal tests with the delivered data files: patches with reference log updates
+./devel/bin/ncdataprep report          # build/report/report.pdf: all materials, for review (needs Chrome or Chromium)
 ./devel/bin/ncdataprep deliver DIR     # write patches and files into a checkout of ncrystal-datalib
 ```
 

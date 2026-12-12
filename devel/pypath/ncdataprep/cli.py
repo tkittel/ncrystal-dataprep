@@ -25,7 +25,7 @@
 import argparse
 import subprocess
 
-from . import checks, deliver, materials, ncsetup, nctest, paths, tools
+from . import checks, deliver, materials, ncsetup, nctest, paths, report, tools
 
 def _sizes( mats ):
     # Size on disk of all git objects ever under each material folder.
@@ -71,6 +71,8 @@ def main():
                                            'reference logs' ) )
     s.add_argument( '--force', action = 'store_true',
                     help = 'also rerun those with unchanged inputs' )
+    sub.add_parser( 'report', help = ( 'PDF report of all materials, for '
+                                       'review (build/report/report.pdf)' ) )
     s = sub.add_parser( 'deliver', help = ( 'write patches and files for '
                                             'ncrystal-datalib' ) )
     s.add_argument( 'datalib', help = 'checkout of ncrystal-datalib' )
@@ -92,6 +94,8 @@ def main():
         checks.check()
     elif args.mode == 'nctest':
         nctest.run( force = args.force )
+    elif args.mode == 'report':
+        report.report()
     elif args.mode == 'deliver':
         deliver.deliver( args.datalib )
     elif args.mode == 'sizes':
