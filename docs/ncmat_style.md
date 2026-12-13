@@ -34,7 +34,9 @@ NCMAT v8
 
 - First the name, with formula, common names, crystal system, and space
   group number and symbol, then (if known) the conditions where the phase
-  exists.
+  exists. The website of ncrystal-datalib shows this first line as the
+  title of the material, so it must be correct and consistent across all
+  files.
 - `Structure converted from:` followed by the reference: title in quotes,
   authors, journal and year, `DOI: https://dx.doi.org/...`, the database
   entry and its address. Always the address, as tools read them (e.g.
