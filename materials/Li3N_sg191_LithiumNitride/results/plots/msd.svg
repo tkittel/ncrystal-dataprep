@@ -257,7 +257,7 @@ L 226.201733 38.310047
 L 229.434689 35.835851 
 L 232.667644 33.360885 
 L 235.9006 30.885187 
-" clip-path="url(#p2247e49f7e)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" clip-path="url(#p2247e49f7e)" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_16">
     <path d="M 45.156215 162.089155 
@@ -320,24 +320,23 @@ L 226.201733 34.367743
 L 229.434689 31.8235 
 L 232.667644 29.278487 
 L 235.9006 26.732744 
-" clip-path="url(#p2247e49f7e)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#p2247e49f7e)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="line2d_17">
     <defs>
-     <path id="m5c5ab636d9" d="M -2 2 
-L 2 2 
-L 2 -2 
-L -2 -2 
-z
-" style="stroke: #000000; stroke-linejoin: miter"/>
+     <path id="m5a2503a84c" d="M -2.5 2.5 
+L 2.5 -2.5 
+M -2.5 -2.5 
+L 2.5 2.5 
+" style="stroke: #000000"/>
     </defs>
     <g clip-path="url(#p2247e49f7e)">
-     <use xlink:href="#m5c5ab636d9" x="100.36665" y="123.863614" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m5a2503a84c" x="100.36665" y="123.863614" style="stroke: #000000"/>
     </g>
    </g>
    <g id="line2d_18">
     <defs>
-     <path id="mbffa24f664" d="M 0 2.5 
+     <path id="ma9881296f6" d="M 0 2.5 
 C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
 C 2.236584 1.29895 2.5 0.663008 2.5 0 
 C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
@@ -347,11 +346,11 @@ C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0
 C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
 C -1.29895 2.236584 -0.663008 2.5 0 2.5 
 z
-" style="stroke: #d62728"/>
+" style="stroke: #000000"/>
     </defs>
     <g clip-path="url(#p2247e49f7e)">
-     <use xlink:href="#mbffa24f664" x="100.36665" y="157.03282" style="fill-opacity: 0; stroke: #d62728"/>
-     <use xlink:href="#mbffa24f664" x="173.213752" y="101.90748" style="fill-opacity: 0; stroke: #d62728"/>
+     <use xlink:href="#ma9881296f6" x="100.36665" y="157.03282" style="fill-opacity: 0; stroke: #000000"/>
+     <use xlink:href="#ma9881296f6" x="173.213752" y="101.90748" style="fill-opacity: 0; stroke: #000000"/>
     </g>
    </g>
    <g id="patch_3">
@@ -379,38 +378,38 @@ L 235.9006 19.46274
    </g>
    <g id="legend_1">
     <g id="line2d_19">
-     <path d="M 49.597701 28.57524 
-L 55.597701 28.57524 
-L 61.597701 28.57524 
-" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+     <path d="M 43.8331 28.57524 
+L 49.8331 28.57524 
+L 55.8331 28.57524 
+" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_18">
-     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="66.397701" y="30.67524" transform="rotate(-0 66.397701 30.67524)">delivered file (old VDOS)</text>
+     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="60.6331" y="30.67524" transform="rotate(-0 60.6331 30.67524)">OLD, in stdlib of NCrystal 4.4.6: phonondb 2018 + OCLIMAX</text>
     </g>
     <g id="line2d_20">
-     <path d="M 49.597701 38.835006 
-L 55.597701 38.835006 
-L 61.597701 38.835006 
-" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+     <path d="M 43.8331 38.835006 
+L 49.8331 38.835006 
+L 55.8331 38.835006 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="66.397701" y="40.935006" transform="rotate(-0 66.397701 40.935006)">VDOS of phonondb</text>
+     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="60.6331" y="40.935006" transform="rotate(-0 60.6331 40.935006)">not proposed: phonondb (PBEsol, current), unstable</text>
     </g>
     <g id="line2d_21">
      <g>
-      <use xlink:href="#m5c5ab636d9" x="55.597701" y="49.094771" style="stroke: #000000; stroke-linejoin: miter"/>
+      <use xlink:href="#m5a2503a84c" x="49.8331" y="49.094771" style="stroke: #000000"/>
      </g>
     </g>
     <g id="text_20">
-     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="66.397701" y="51.194771" transform="rotate(-0 66.397701 51.194771)">phonondb (phonopy)</text>
+     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="60.6331" y="51.194771" transform="rotate(-0 60.6331 51.194771)">phonopy msd from phonondb force constants</text>
     </g>
     <g id="line2d_22">
      <g>
-      <use xlink:href="#mbffa24f664" x="55.597701" y="59.354537" style="fill-opacity: 0; stroke: #d62728"/>
+      <use xlink:href="#ma9881296f6" x="49.8331" y="59.354537" style="fill-opacity: 0; stroke: #000000"/>
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="66.397701" y="61.454537" transform="rotate(-0 66.397701 61.454537)">Kawada 1986 (Ueq)</text>
+     <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="60.6331" y="61.454537" transform="rotate(-0 60.6331 61.454537)">MEASURED: Kawada 1986 (Ueq)</text>
     </g>
    </g>
   </g>
@@ -607,7 +606,7 @@ L 437.753002 121.82105
 L 440.985958 120.806816 
 L 444.218914 119.792199 
 L 447.451869 118.777218 
-" clip-path="url(#p25b70d5f93)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" clip-path="url(#p25b70d5f93)" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_38">
     <path d="M 256.707485 172.132822 
@@ -670,17 +669,17 @@ L 437.753002 129.477857
 L 440.985958 128.599622 
 L 444.218914 127.721004 
 L 447.451869 126.842022 
-" clip-path="url(#p25b70d5f93)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#p25b70d5f93)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="line2d_39">
     <g clip-path="url(#p25b70d5f93)">
-     <use xlink:href="#m5c5ab636d9" x="311.91792" y="162.961595" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m5a2503a84c" x="311.91792" y="162.961595" style="stroke: #000000"/>
     </g>
    </g>
    <g id="line2d_40">
     <g clip-path="url(#p25b70d5f93)">
-     <use xlink:href="#mbffa24f664" x="311.91792" y="162.064101" style="fill-opacity: 0; stroke: #d62728"/>
-     <use xlink:href="#mbffa24f664" x="384.765021" y="113.938804" style="fill-opacity: 0; stroke: #d62728"/>
+     <use xlink:href="#ma9881296f6" x="311.91792" y="162.064101" style="fill-opacity: 0; stroke: #000000"/>
+     <use xlink:href="#ma9881296f6" x="384.765021" y="113.938804" style="fill-opacity: 0; stroke: #000000"/>
     </g>
    </g>
    <g id="patch_8">

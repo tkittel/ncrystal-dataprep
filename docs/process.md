@@ -101,6 +101,11 @@ was done and why.
 8. **README** of the material, sections: Summary (what changed and why,
    in a few lines), Review of the existing file, Sources, Structure,
    Dynamics, Validation, Open issues. Plots as SVG (small) or PNG.
+   Curves of VDOS candidates (in VDOS, msd and heat capacity plots) are
+   labelled and drawn with `compare.old`, `compare.proposed`,
+   `compare.candidate` and `compare.styles`, and measured points with
+   `compare.measured`, so the old stdlib curves and the proposed ones are
+   never in doubt.
 
 9. **Report** to the manager (worker) or maintainer (manager): what
    changed, the diff of the data file, plots, decisions taken, decisions

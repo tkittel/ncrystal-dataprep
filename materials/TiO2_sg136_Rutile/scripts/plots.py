@@ -57,6 +57,12 @@ measured = ( ( 'Meagher 1979 (Ueq)', 298, { 'Ti' : 0.00532, 'O' : 0.0076 } ),
              ( 'Howard 1991 (Ueq)', 295, { 'Ti' : 0.00607, 'O' : 0.00463 } ),
              ( 'Swope 1995 (Ueq)', 300, { 'Ti' : 0.0062, 'O' : 0.0052 } ) )
 
+# Labels of the VDOS curves (see compare.old).
+OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
+NEW = compare.proposed( 'phonondb, TA modes scaled x1.5' )
+ALT1 = compare.candidate( 'phonondb (PBEsol, current), unscaled' )
+ALT2 = compare.candidate( 'Materials Project (mp-2657, PBE)' )
+
 def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -64,6 +70,14 @@ def files():
              ( 'proposed (phonondb, TA scaled)', out / fn ),
              ( 'phonondb not scaled', out / fn.replace(
                  '.ncmat', '_unscaled.ncmat' ) ) )
+
+def dyn():
+    # (label, file) of the VDOS curves compared in the msd and thermo plots.
+    out = matutils.subdir( 'output' )
+    return ( ( OLD, matutils.subdir( 'input' ) / fn ),
+             ( NEW, out / fn ),
+             ( ALT1,
+               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -169,25 +183,28 @@ def plot_vdos( plt ):
                              layout = 'constrained' )
     tot = {}
     for ax, e in zip( axs, elements, strict = False ):
-        for lbl, ( x, g ) in (
-                ( 'file (phonondb 2018 and OCLIMAX, Ramic)',
+        curves = (
+                ( OLD,
                   compare.full_vdos( old, e ) ),
-                ( 'phonondb (PBEsol, current version)', ( E, ph[e] ) ),
-                ( 'proposed (phonondb, TA scaled)',
+                ( ALT1, ( E, ph[e] ) ),
+                ( NEW,
                   compare.full_vdos( prop, e ) ),
-                ( 'Materials Project (mp-2657, pheasy, PBE)',
-                  ( Em, mp[e] ) ) ):
-            ax.plot( 1e3 * x, g / 1e3, lw = 1, label = lbl )
+                ( ALT2,
+                  ( Em, mp[e] ) ) )
+        for ( lbl, ( x, g ) ), st in zip( curves, compare.styles(
+                [ lb for lb, _ in curves ] ), strict = True ):
+            ax.plot( 1e3 * x, g / 1e3, label = lbl, **st )
             tot[lbl] = tot.get( lbl, 0.0 ) + fr[e] * np.interp(
                 E, x, g, right = 0.0 )
         ax.set_title( e, loc = 'left' )
-    for lbl, g in tot.items():
-        axs[-1].plot( 1e3 * E, g / 1e3, lw = 1, label = lbl )
+    for ( lbl, g ), st in zip( tot.items(), compare.styles( tot ),
+                               strict = True ):
+        axs[-1].plot( 1e3 * E, g / 1e3, label = lbl, **st )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
-        ax.legend( frameon = False, fontsize = 7 )
         ax.set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 7 )
     axs[-1].set_xlabel( 'Energy [meV]' )
     axs[-1].set_xlim( 0, 110 )
     plots.save( fig, 'vdos.svg' )
@@ -198,19 +215,20 @@ def msd_at( f, t ):
 
 def plot_msd( plt ):
     T = np.linspace( 5, 1000, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
     ph = produce.phonopy_results()['elements']
     fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', '-', ':' ),
+        for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
                                    strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
+        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'k', ms = 5,
+                 label = 'phonopy msd from phonondb force constants' )
         for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
             ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
-                     color = 'C3', label = lbl )
+                     color = 'k',
+                     label = compare.measured( lbl ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
@@ -298,7 +316,7 @@ def export_vdos():
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
     sel = T <= 1500
-    dev = compare.plot_thermo( files()[1:], T[sel], cp[sel] / 3, S[sel] / 3,
+    dev = compare.plot_thermo( dyn(), T[sel], cp[sel] / 3, S[sel] / 3,
                                'NIST-JANAF', 1500 )
     for lbl, ( dc, ds ) in dev.items():
         print( f'{lbl}: Cv/Cp-1 and phonon energies from entropy at',

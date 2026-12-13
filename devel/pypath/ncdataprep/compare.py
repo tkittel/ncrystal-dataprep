@@ -182,6 +182,41 @@ def entropy_file( f, T ):
     return np.array( [ sum( w * entropy( E, g, t ) for w, ( E, g ) in curves )
                        for t in T ] )
 
+# Labels of VDOS curves in plots, so that the curves of the old stdlib and
+# the proposed ones are always clear: old(...), proposed(...) and
+# candidate(...), drawn with style(label); measured(...) for data points.
+def old( desc ):
+    return f'OLD, in stdlib of NCrystal 4.4.6: {desc}'
+
+def proposed( desc ):
+    return f'NEW, PROPOSED: {desc}'
+
+def candidate( desc ):
+    return f'not proposed: {desc}'
+
+def measured( desc ):
+    return f'MEASURED: {desc}'
+
+def style( label, i = 0 ):
+    # Plot keywords for a label of old() (thick grey), proposed() (thick red)
+    # or the i-th candidate() (thin, dashed); thin for other labels.
+    if label.startswith( 'OLD, in stdlib' ):
+        return { 'color' : '0.55', 'lw' : 2.0 }
+    if label.startswith( 'NEW, PROPOSED' ):
+        return { 'color' : 'C3', 'lw' : 1.6 }
+    if label.startswith( 'not proposed' ):
+        return { 'color' : ( 'C0', 'C2', 'C1', 'C4' )[i % 4], 'lw' : 1,
+                 'ls' : '--' }
+    return { 'lw' : 1 }
+
+def styles( labels ):
+    # style() for each of the labels, candidates numbered in order.
+    out, i = [], 0
+    for lbl in labels:
+        out.append( style( lbl, i ) )
+        i += lbl.startswith( 'not proposed' )
+    return out
+
 def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
     # Cv of data files (list of (label,path)) against measured Cp, and the
     # mean change of ln(E) of their phonons implied by the measured entropy S
@@ -193,23 +228,23 @@ def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
                              layout = 'constrained' )
     out = {}
-    for lbl, f in files:
+    for ( lbl, f ), st in zip( files, styles( [ lb for lb, _ in files ] ),
+                               strict = True ):
         d = ( cv_file( f, T ) / cp - 1,
               ( entropy_file( f, T ) - S ) / ( 3 * R ) )
         out[lbl] = d
-        axs[0].plot( Tc, cv_file( f, Tc ), lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( T, d[0], 'o-', ms = 3, lw = 1, label = lbl )
-        axs[2].plot( T, 100 * d[1], 'o-', ms = 3, lw = 1, label = lbl )
+        axs[0].plot( Tc, cv_file( f, Tc ), label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, d[0], marker = 'o', ms = 3, label = lbl, **st )
+        axs[2].plot( T, 100 * d[1], marker = 'o', ms = 3, label = lbl, **st )
     axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {src}' )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
     axs[1].set_ylabel( 'Cv / Cp - 1' )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
     axs[2].set_xlabel( 'Temperature [K]' )
     axs[2].set_xlim( 0, tplot )
-    for ax in axs:
-        if ax is not axs[0]:
-            ax.axhline( 0, color = 'k', lw = 0.5 )
-        ax.legend( frameon = False, fontsize = 7 )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[0].legend( frameon = False, fontsize = 7 )
     plots.save( fig, name )
     return out
 
