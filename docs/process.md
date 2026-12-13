@@ -175,3 +175,7 @@ Things learned on earlier materials which apply more widely:
   peak of the neutron-weighted DOS is near 10 meV in all calculations, but
   at 14 meV in the measured spectrum. Look for inelastic neutron
   scattering spectra for every material.
+- Universal machine-learned potentials agree with DFT for most modes, but
+  not for soft ones: for rutile their harmonic TA energies differ by -26
+  to +53% between models. Validate the potential's harmonic phonons
+  against DFT and measurements before trusting its MD.

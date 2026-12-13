@@ -1,5 +1,5 @@
 stdlib = [ "TiO2_sg136_Rutile.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "mlip.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 28
 changelog = """TiO2_sg136_Rutile.ncmat: uij added from phonondb, O written at its \

@@ -141,7 +141,11 @@ The state of the materials, and what awaits the maintainer.
 - ZrO2, Mg2SiO4: VDOS kept; the current phonondb curves fit the measured
   entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`.
 - Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled
-  phonondb (0.0119)? Old curves give 0.0166.
+  phonondb (0.0119)? Old curves give 0.0166. MD at 300K with a universal
+  machine-learned potential (MACE-MP-0b3, about 4 h) gets the TA band and
+  Ti msd without a fit, but its optical modes are 4% soft: a candidate,
+  not proposed. Its tools are pip installed (`build/tools/mlip`), not yet
+  pinned in `tools.yml`: adopt?
 - PbO-alpha: unscaled phonondb VDOS? Aragonite: MP VDOS?
 - Li3N: old curves kept, no uij (phonondb unstable), mp-2251 dropped.
 - Anatase: phonondb VDOS (msd Ti 0.0055, O 0.0075 against Ueq 0.0058,

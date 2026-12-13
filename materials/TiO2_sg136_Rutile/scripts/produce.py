@@ -26,7 +26,9 @@
 # file, and shapes of the displacements (uij) from phonondb
 # (scripts/phonons.py). Also output/ with the proposed dynamics: the VDOS
 # curves of phonondb with the transverse acoustic (TA) energies scaled to
-# the measured ones, and (for comparisons only) without that scaling.
+# the measured ones, and (for comparisons only) without that scaling, and
+# the effective harmonic curves at 300K from molecular dynamics with a
+# machine-learned potential (scripts/mlip.py).
 
 import json
 
@@ -157,9 +159,10 @@ def composer( text, with_uij = True ):
     comp.set_atomsites( site_list( with_uij ) )
     return comp
 
-def curves():
-    # VDOS curves of phonondb as in a data file: element -> (egrid, density).
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+def curves( name = 'phonondb' ):
+    # VDOS curves of output/vdos_<name>.txt as in a data file: element ->
+    # (egrid, density).
+    f = matutils.subdir( 'output' ) / f'vdos_{name}.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
     return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
              for el in fractions }
@@ -220,6 +223,53 @@ def text( dyn ):
     return header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
 
+dyn_md = """\
+The VDOS curves are effective harmonic phonons at 300K: force constants
+fitted (as in TDEP [1], with symfc [2] and Phonopy [3]) to the forces and
+displacements of {nsnap} snapshots of classical molecular dynamics at 300K
+({ps:g}ps, {nat} atoms, cell fixed at the measured one) with the universal
+machine-learned potential
+   {model} [4] (trained on PBE data).
+They include the anharmonic stiffening of the transverse acoustic modes of
+rutile [5], but the optical modes of the potential are about 4% softer
+than those of phonondb.
+The mean squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2
+(O), while neutron diffraction [6] gives 0.0061Aa^2 and 0.0046Aa^2.
+
+References:
+ [1]: Hellman, O., Abrikosov, I. A. and Simak, S. I., "Lattice dynamics of
+      anharmonic solids from first principles", Physical Review B 84
+      (2011) 180301, https://doi.org/10.1103/PhysRevB.84.180301
+ [2]: Seko, A. and Togo, A., "Projector-based efficient estimation of
+      force constants", Physical Review B 110 (2024) 214302,
+      https://doi.org/10.1103/PhysRevB.110.214302
+ [3]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [4]: Batatia, I. et al., "A foundation model for atomistic materials
+      chemistry", arXiv:2401.00096, https://github.com/ACEsuit/mace-mp
+ [5]: Lan, T. et al., "Phonon quarticity induced by changes in phonon-
+      tracked hybridization during lattice expansion and its stabilization
+      of rutile TiO2", Physical Review B 92 (2015) 054304,
+      https://doi.org/10.1103/PhysRevB.92.054304
+ [6]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+"""
+
+def write_md():
+    # output/ file with the curves of the molecular dynamics (scripts/mlip.py).
+    d = json.loads( ( matutils.subdir( 'output' ) / 'mlip.json' )
+                    .read_text() )
+    r = d['md_300K']
+    c = curves( 'mlip_tdep300K' )
+    m = msd( with_curves( composer( '' ), c ) )
+    comp = with_curves( composer( text( dyn_md.format(
+        nsnap = r['md']['snapshots'], ps = r['md']['production_ps'],
+        nat = r['md']['atoms'], model = d['models'][r['model']]['name'],
+        mti = m['Ti'], mo = m['O'] ) ) ), c )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_md300K.ncmat' ),
+                          where = 'output' )
+
 def main():
     m = msd( with_old_curves( composer( '' ) ) )
     comp = with_old_curves( composer( text( dyn_old.format(
@@ -243,6 +293,7 @@ def main():
         'phonondb not scaled.' ), c0 )
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_unscaled.ncmat' ),
                           where = 'output' )
+    write_md()
 
 if __name__ == '__main__':
     main()

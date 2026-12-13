@@ -28,7 +28,8 @@
 # cross sections of the old, new and proposed file, neutron-weighted DOS
 # against the measured ones of Lan et al. 2015. Also a check of the uij
 # orientation with independent structure factors, and the validation data
-# for ncrystal-datalib.
+# for ncrystal-datalib. The curves of the molecular dynamics (scripts/mlip.py)
+# are compared too, and the harmonic phonons of the potentials with phonondb.
 
 import NCrystal as NC
 import numpy as np
@@ -63,6 +64,8 @@ OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
 NEW = compare.proposed( 'phonondb, TA modes scaled x1.5' )
 ALT1 = compare.candidate( 'phonondb (PBEsol, current), unscaled' )
 ALT2 = compare.candidate( 'Materials Project (mp-2657, PBE)' )
+MD = compare.candidate( 'MD at 300K (MACE-MP-0b3), effective harmonic' )
+MDV = compare.candidate( 'MD at 300K (MACE-MP-0b3), velocity autocorrelation' )
 
 def files():
     out = matutils.subdir( 'output' )
@@ -70,7 +73,8 @@ def files():
              ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'proposed (phonondb, TA scaled)', out / fn ),
              ( 'phonondb not scaled', out / fn.replace(
-                 '.ncmat', '_unscaled.ncmat' ) ) )
+                 '.ncmat', '_unscaled.ncmat' ) ),
+             ( 'MD at 300K', out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
 
 def dyn():
     # (label, file) of the VDOS curves compared in the msd and thermo plots.
@@ -78,7 +82,8 @@ def dyn():
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
              ( NEW, out / fn ),
              ( ALT1,
-               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ) )
+               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
+             ( MD, out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -176,6 +181,8 @@ def check_uij():
 def plot_vdos( plt ):
     E, ph = read_curves( 'phonondb' )
     Em, mp = read_curves( 'mp' )
+    Et, td = read_curves( 'mlip_tdep300K' )
+    Ev, va = read_curves( 'mlip_md300K' )
     old = matutils.subdir( 'input' ) / fn
     prop = files()[2][1]
     fr = produce.fractions
@@ -191,7 +198,9 @@ def plot_vdos( plt ):
                 ( NEW,
                   compare.full_vdos( prop, e ) ),
                 ( ALT2,
-                  ( Em, mp[e] ) ) )
+                  ( Em, mp[e] ) ),
+                ( MD, ( Et, td[e] ) ),
+                ( MDV, ( Ev, va[e] ) ) )
         for ( lbl, ( x, g ) ), st in zip( curves, compare.styles(
                 [ lb for lb, _ in curves ] ), strict = True ):
             ax.plot( 1e3 * x, g / 1e3, label = lbl, **st )
@@ -209,6 +218,58 @@ def plot_vdos( plt ):
     axs[-1].set_xlabel( 'Energy [meV]' )
     axs[-1].set_xlim( 0, 110 )
     plots.save( fig, 'vdos.svg' )
+
+def mlip_results():
+    return produce.json.loads( ( matutils.subdir( 'output' )
+                                 / 'mlip.json' ).read_text() )
+
+def plot_mlip( plt ):
+    # Harmonic VDOS of the potentials (at the measured cell) against
+    # phonondb, and their lowest energies at the zone boundary.
+    d = mlip_results()
+    E, ph = read_curves( 'phonondb' )
+    curves = [ ( ALT1, E, ph ) ]
+    for k, m in d['models'].items():
+        curves.append( ( compare.candidate( f'{m["name"]}, harmonic' ),
+                         *read_curves( f'mlip_harmonic_{k}' ) ) )
+    fig, axs = plt.subplots( len( elements ), 1, figsize = ( 6.4, 4.4 ),
+                             sharex = True, layout = 'constrained' )
+    for ax, e in zip( axs, elements, strict = True ):
+        for ( lbl, x, g ), st in zip( curves, compare.styles(
+                [ c[0] for c in curves ] ), strict = True ):
+            ax.plot( 1e3 * x, g[e] / 1e3, label = lbl, **st )
+        ax.set_title( e, loc = 'left' )
+        ax.set_ylabel( 'VDOS [1/meV]' )
+        ax.set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[-1].set_xlabel( 'Energy [meV]' )
+    axs[-1].set_xlim( 0, 110 )
+    plots.save( fig, 'mlip_harmonic.svg' )
+    zb = produce.phonopy_results()['zone_boundary_meV']
+    print( 'Lowest energies at the zone boundary [meV]: phonondb '
+           + ', '.join( f'{k} {v[0]:g}' for k, v in zb.items() ) )
+    for k, r in ( *d['harmonic'].items(), ( 'MD 300K', d['md_300K'] ) ):
+        print( f'  {k}: ' + ', '.join(
+            f'{p} {v[0]:g} ({v[0] / zb[p][0] - 1:+.0%})'
+            for p, v in r['zone_boundary_meV'].items() )
+               + f'; {r["n_imaginary"]} imaginary (lowest '
+               f'{r["min_frequency_THz"]:.2f} THz), msd at 293K ' + ', '.join(
+                   f'{e} {v["msd"]:.4f}' for e, v in r['elements'].items() )
+               + ', mean energy ' + ', '.join(
+                   f'{e} {1e3 * v["mean_energy"]:.1f}'
+                   for e, v in r['elements'].items() ) + ' meV' )
+    m = d['md_300K']['md']
+    print( f'MD: {m["atoms"]} atoms, {m["production_ps"]:g} ps, mean T '
+           f'{m["mean_temperature"]:.1f}K, drift of the conserved energy '
+           f'{m["conserved_energy_drift_meV_per_atom_per_ps"]:.2g} '
+           'meV/atom/ps, classical msd ' + ', '.join(
+               f'{e} {v:.4f}' for e, v in m['classical_msd'].items() )
+           + f', force residual of the fit '
+           f'{m["fit_relative_rms_force_residual"]:.2f}' )
+    for lbl, s in d['md_300K']['sites'].items():
+        print( f'MD (effective harmonic), {lbl}: uij '
+               f'{[ round( x, 5 ) for x in s["uij"] ]}, msd per axis '
+               + ' '.join( f'{v["U"]:.5f} {v["name"]}' for v in s['axes'] ) )
 
 def msd_at( f, t ):
     info = NC.createInfo( f'{f};temp={t}K' )
@@ -341,7 +402,10 @@ def plot_ins( plt ):
     cs = ( ( OLD, { e : compare.full_vdos( inp / fn, e ) for e in elements } ),
            ( NEW, { e : compare.full_vdos( out / fn, e ) for e in elements } ),
            ( ALT1, { e : ( E1, ph[e] ) for e in elements } ),
-           ( ALT2, { e : ( Em, mp[e] ) for e in elements } ) )
+           ( ALT2, { e : ( Em, mp[e] ) for e in elements } ),
+           *( ( lb, { e : ( E, g[e] ) for e in elements } ) for lb, ( E, g )
+              in ( ( MD, read_curves( 'mlip_tdep300K' ) ),
+                   ( MDV, read_curves( 'mlip_md300K' ) ) ) ) )
     sts = compare.styles( [ lb for lb, _ in cs ] )
     Eg = np.arange( 0.0, 70.0, 0.05 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 7.0 ),
@@ -349,19 +413,31 @@ def plot_ins( plt ):
     def area1( en, y, hi ):
         s = en <= hi
         return y / np.trapezoid( y[s], en[s] )
+    def first_peak( en, y ):
+        # Energy of the maximum between 6 and 20 meV (the TA band).
+        s = ( en >= 6.0 ) & ( en <= 20.0 )
+        return en[s][np.argmax( y[s] )]
     for ax, f, hi, fwhm, what in (
             ( axs[0], 'lan2015_fig2a_300K.txt', 65.0, 2.5, 'Ei=75meV' ),
             ( axs[1], 'lan2015_fig3a_300K.txt', 26.0, 1.0, 'Ei=30meV' ) ):
-        for ( lbl, c ), st in zip( cs, sts, strict = True ):
-            y = compare.neutron_weighted( c, produce.fractions, Eg, fwhm )
-            ax.plot( Eg, area1( Eg, y, hi ), label = lbl, **st )
-        if hi > 30:
-            Ea, ya = np.loadtxt( inp / 'lan2015_fig2b_300K_aimd.txt' ).T
-            ax.plot( Ea, area1( Ea, ya, hi ), ':', color = 'C4', lw = 1,
-                     label = compare.candidate(
-                         'Lan 2015, AIMD (LDA) at 300K' ) )
         Ed, yd = np.loadtxt( inp / f ).T
         yd = area1( Ed, yd, hi )
+        s = Ed <= hi
+        print( f'Neutron-weighted DOS, {what} (0-{hi:g} meV): measured first '
+               f'peak at {first_peak( Ed, yd ):.1f} meV' )
+        for ( lbl, c ), st in zip( cs, sts, strict = True ):
+            y = area1( Eg, compare.neutron_weighted(
+                c, produce.fractions, Eg, fwhm ), hi )
+            ax.plot( Eg, y, label = lbl, **st )
+            dif = np.trapezoid( np.abs( np.interp( Ed[s], Eg, y ) - yd[s] ),
+                                Ed[s] )
+            print( f'  {lbl}: first peak {first_peak( Eg, y ):.1f} meV, area '
+                   f'of |difference| {dif:.2f}' )
+        if hi > 30:
+            Ea, ya = np.loadtxt( inp / 'lan2015_fig2b_300K_aimd.txt' ).T
+            ax.plot( Ea, area1( Ea, ya, hi ), ':', color = 'C5', lw = 1,
+                     label = compare.candidate(
+                         'Lan 2015, AIMD (LDA) at 300K' ) )
         ax.plot( Ed, yd, 'k', lw = 1.6, label = compare.measured(
             f'Lan 2015, 300K, {what} (digitised)' ) )
         ax.set_xlim( 0, hi )
@@ -384,6 +460,7 @@ def main():
     plot_thermo()
     plot_msd( plt )
     plot_ins( plt )
+    plot_mlip( plt )
     plot_xs( plt )
     export()
     summary()
