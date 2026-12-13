@@ -55,9 +55,6 @@ NCMAT v8
 # absorption as 1/v, which underestimates it above about 0.15eV (below
 # 0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
 #
-# Due to the low symmetry, we increase the dcutoff value slightly to keep the
-# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
-#
 @CELL
   lengths 5.1156 5.1722 5.2948
   angles 90 99.18 90

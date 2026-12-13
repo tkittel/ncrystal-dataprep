@@ -41,9 +41,6 @@ NCMAT v8
 # later version of phonondb [2]. Only the shapes are used, the magnitudes of
 # the displacements follow from the VDOS curves.
 #
-# Due to the low symmetry, we increase the dcutoff value slightly to keep the
-# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
-#
 @CELL
   lengths 5.1505 5.2116 5.3173
   angles 90 99.23 90

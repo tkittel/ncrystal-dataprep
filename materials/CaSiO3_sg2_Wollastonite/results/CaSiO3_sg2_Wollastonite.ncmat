@@ -47,9 +47,6 @@ NCMAT v8
 #       (parawollastonite)", Zeitschrift fur Kristallographie 168 (1984) 93,
 #       Crystallography Open Database entry 9011452
 #
-# Due to the low symmetry, we increase the dcutoff value slightly to keep the
-# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.3]
-#
 @CELL
   lengths 7.0653 7.3202 7.9258
   angles 103.426 95.217 90.055

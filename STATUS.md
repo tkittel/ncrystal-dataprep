@@ -126,5 +126,8 @@ The state of the materials, and what awaits the maintainer.
   entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`.
 - HfO2: measured positions of Hann 1985 kept rather than DFT (DFT is
   offset the same way for ZrO2 against neutron data).
+- tk_volatile is removing the embedded dcutoff of 7 stdlib files (CaSiO3,
+  HfO2, Lu2SiO5, Mg2SiO4, Y2SiO5, ZrF4-beta, ZrO2). Ours no longer have it.
+  Once that lands: move the NCrystal base to it, rerun nctest, redeliver.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

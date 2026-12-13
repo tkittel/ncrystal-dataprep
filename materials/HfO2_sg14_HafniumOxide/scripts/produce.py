@@ -92,9 +92,6 @@ the displacements follow from the VDOS curves.
 Hf absorbs neutrons strongly (104 barn at 2200m/s). NCrystal models the
 absorption as 1/v, which underestimates it above about 0.15eV (below
 0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
-
-Due to the low symmetry, we increase the dcutoff value slightly to keep the
-number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
 """
 
 compatible = ( 'https://www.materialsproject.org/materials/mp-352', )

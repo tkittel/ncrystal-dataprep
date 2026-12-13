@@ -106,9 +106,6 @@ References:
  [5]: K.-F. Hesse, "Refinement of the crystal structure of wollastonite-2M
       (parawollastonite)", Zeitschrift fur Kristallographie 168 (1984) 93,
       Crystallography Open Database entry 9011452
-
-Due to the low symmetry, we increase the dcutoff value slightly to keep the
-number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.3]
 """
 
 # K. M. Krupka et al., Am. Mineral. 70 (1985) 249, Table 13 (wollastonite,

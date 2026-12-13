@@ -62,6 +62,8 @@ NCMAT v8
   give the OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) a third author,
   Kolesnikov: it has only Cheng and Ramirez-Cuesta.
 - Lines of at most 80 characters.
+- No embedded `NCRYSTALMATCFG[dcutoff=...]`: NCrystal chooses dcutoff
+  itself (such lines are being removed from the stdlib).
 
 ## Data
 

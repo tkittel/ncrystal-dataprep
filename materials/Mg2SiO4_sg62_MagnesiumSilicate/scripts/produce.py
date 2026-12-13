@@ -80,9 +80,6 @@ The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
 later version of phonondb [2]. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves.
-
-Due to the low symmetry, we increase the dcutoff value slightly to keep the
-number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
 """
 
 compatible = ( 'https://www.crystallography.net/cod/9015658.html',
