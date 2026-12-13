@@ -1,0 +1,10 @@
+stdlib = [ "Y2O3_sg206_Yttrium_Oxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 14
+changelog = """Y2O3_sg206_Yttrium_Oxide.ncmat: structure of Ferreira et al. 2006 \
+(COD 1513300, a=10.604Aa at 295K) instead of an outlying one (a=10.6431Aa, \
+Y-O distances off by up to 0.08Aa), density +1.1%, uij added from \
+phonondb, upper limit of the phase 2620K (C to H transition), header \
+updated."""
+nctest_reason = "structure changed and uij added for release 5.0.0"

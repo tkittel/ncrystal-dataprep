@@ -1,0 +1,198 @@
+# Lu2O3_sg206_LutetiumOxide
+
+## Summary
+
+- **Room temperature cell**: a=10.393 Aa (Zeler et al. 2014, single
+  crystal X-ray at 298K) instead of 10.4786 Aa, the cell at 1123K of the
+  cited COD 1548517. Volume -2.4%, density from 9.189 to 9.418 g/cm3,
+  Bragg edges 0.82% shorter in wavelength.
+- **Positions** of mp-1427 (Materials Project, DFT) in the standard
+  setting: Lu2 (-0.0333,0,1/4), O (0.3916,0.1524,0.3798). They reproduce
+  the Lu-O distances of Zeler et al. within 0.006 Aa (the paper gives no
+  coordinates).
+- **uij added** for the three sites (shapes from phonondb, mp-1427).
+- Upper limit of the phase 2762K (melting, Konings et al. 2014; was
+  2760K).
+- Header rewritten in the current style, with a note that the 1/v
+  absorption misses the 0.14 eV resonance of Lu-176.
+- VDOS curves unchanged: they give S(298.15K)=109.68 J/(K mol), measured
+  109.96.
+
+## Review of the existing file
+
+The file cites COD 1548517: A. Pavlik et al., "Structure and thermal
+expansion of Lu2O3 and Yb2O3 up to the melting points", J. Nucl. Mater.
+495 (2017) 385, doi:10.1016/j.jnucmat.2017.08.031. That entry is one of
+the high temperature blocks of the study: a=10.4786 Aa at 1123K (its Uiso
+are negative). It is consistent with thermal expansion (1.0e-5/K from
+the room temperature cell), not an error of COD, but it is not the
+room temperature structure: the file was 2.4% too dense.
+
+Room temperature cells: Zeler et al. 2014 (298K) 10.393(2), COD 1537844
+(Bommer 1939, positions not refined) 10.396. Zeler, Jerzykiewicz and
+Zych, "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu - Single Crystal
+Structure, Morphology Control and Radioluminescence Efficiency", Materials
+7 (2014) 7059 (CC BY), refine a single crystal (R1 0.0287) and give the
+distances (Table 2) but not the coordinates, and the structure is not in
+COD. Their distances against those of the new file:
+
+| | Lu(8b)-O | Lu(24d)-O |
+| --- | --- | --- |
+| Zeler et al. 2014 | 2.2392(18) | 2.1954(19), 2.2277(19), 2.2945(19) |
+| new file (mp-1427 positions at a=10.393) | 2.2393 | 2.2007, 2.2221, 2.2931 |
+| COD 1537844 (Bommer 1939) | 2.2333 | 2.2090, 2.2261, 2.2478 |
+
+Solving for the four coordinates from the four distances gives
+(-0.03316, 0.39159, 0.15282, 0.38011), within 0.0005 of mp-1427 (a
+second root has x=-0.0424, far from all other C-type oxides, -0.032 to
+-0.034). The DFT positions are
+used, as derived positions from rounded distances add nothing over them.
+COD 1537844 has approximate positions (Bragg cross sections 3.4% off on
+average) and is not listed as compatible.
+
+Phase range: C-type Lu2O3 is stable up to melting at 2762(15)K (Konings
+et al. 2014, Table 88). The file had 2760K.
+
+Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
+
+## Sources
+
+- J. Zeler, L. Jerzykiewicz and E. Zych, Materials 7 (2014) 7059,
+  doi:10.3390/ma7107059: a at 298K and Lu-O distances (Table 2).
+- COD 1548517, 1537844 (CC0), mp-1427 (CC BY 4.0, positions).
+- phonondb (A. Togo, PBEsol, CC BY 4.0), mp-1427:
+  https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d
+- Materials Project phonon DOS of mp-1427 (total only, own cell a=10.238
+  Aa), with `mp-api`.
+- R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
+  doi:10.1063/1.4825256: Table 88 (Cp fit above 298.15K, S(298.15K)=109.96
+  J/(K mol) from the low-temperature calorimetry of Justice et al. 1969,
+  melting point), typed into `scripts/plots.py`.
+- EXFOR 21025004 (J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964)
+  224, report EIR-123, 1967) and 30224021 (R. L. Zimmerman, L. Q. Amaral
+  and R. Fulfaro, Nucl. Phys. A 95 (1967) 683): total cross sections of Lu
+  from Lu2O3 powders, with O subtracted.
+- NIST-JANAF has no table of Lu2O3.
+
+## Structure
+
+### The C-type sesquioxides as a series
+
+Dy2O3, Ho2O3, Tm2O3, Lu2O3 and Y2O3 (bixbyite structure, Ia-3: Ln on 8b
+at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
+together, with one method: measured room temperature cell; positions of a
+good refinement, or else those of the Materials Project (DFT) scaled to
+that cell; uij shapes from phonondb; VDOS kept where phonondb agrees.
+Distances from `scripts/plots.py` (Aa):
+
+| Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
+| --- | --- | --- | --- | --- | --- |
+| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K / mp-2345 | 2.2981 | 2.2615, 2.2773, 2.3546 | 2.2978 |
+| Ho2O3 | 10.6050 | Maslen et al. 1996, 293K (COD 2101512) | 2.2833 | 2.2439, 2.2694, 2.3374 | 2.2836 |
+| Y2O3 | 10.604 | Ferreira et al. 2006, 295K (COD 1513300) | 2.2866 | 2.2425, 2.2733, 2.3279 | 2.2812 |
+| Tm2O3 | 10.4908 | Blanusa et al. 2000 (COD 1520870) / mp-1767 | 2.2603 | 2.2229, 2.2412, 2.3134 | 2.2592 |
+| Lu2O3 | 10.393 | Zeler et al. 2014, 298K / mp-1427 | 2.2393 | 2.2007, 2.2221, 2.2931 | 2.2387 |
+
+Checks of the method and the series:
+
+- a and the mean Ln-O distance fall smoothly from Dy to Lu (lanthanide
+  contraction: 0.066, 0.057 and 0.049 Aa in a per step in atomic number),
+  and Y2O3 sits on Ho2O3, as Y3+ and Ho3+ have nearly the same size.
+- In the precise refinements, Ln(8b)-O equals the mean Ln(24d)-O within
+  0.005 Aa (Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from Zeler et al.
+  2.2392/2.2392). Rejected structures break this: COD 1539592 (Dy, the old
+  file) 2.2504/2.2985, COD 1520870 (Tm, the old file) 2.2298/2.2679, COD
+  7205917 (Y, the old file) 2.3701/2.2755.
+- Positions of the Materials Project scaled to the measured cell
+  reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
+  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa.
+- uij from phonondb have the same shapes for all five (anisotropy, as in
+  `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
+  above the threshold of 0.05), and their orientation is checked with
+  independent structure factors (below).
+- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
+  below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
+  (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
+  the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
+  msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
+  4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
+  the low-energy part. The entropy of Lu2O3 (no crystal-field levels)
+  favours the curves of the files: S(298.15K) 109.68 J/(K mol) from the
+  file, 108.23 from phonondb, 109.96 measured (Konings et al. 2014).
+
+![Structures compared](results/plots/structures.svg)
+
+The Bragg cross sections of old and new file differ by 2.6% on average
+(mostly the cell).
+
+## Dynamics
+
+The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
+agree with the current phonondb calculation (`vdos.svg`; mean energies Lu
+17.83/18.16 meV, O 53.07/53.33 meV) and with the total DOS of the
+Materials Project. msd at 293.15K: Lu 0.00358, O 0.00487 Aa^2 (phonondb
+in NCrystal: 0.00321, 0.00471). The measured entropy favours the file
+(below). No measured displacements were found.
+
+![VDOS](results/plots/vdos.svg)
+
+![msd](results/plots/msd.svg)
+
+The uij of the three sites are the shapes of the displacements at 293K
+from phonondb (phonopy, `scripts/phonons.py`, 4 significant digits), as
+for MgF2: only their shapes are used, the magnitudes follow from the VDOS
+curves. phonondb has another origin and hand than the setting of the file;
+`phonons.match_setting` finds the axis permutation with signs and the
+shift that map the sites onto the phonopy cell, and `phonons.analyse`
+rotates the displacements back. `check_uij` in `scripts/plots.py`
+recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
+with the operations of Ia-3 from spglib: they agree with NCrystal to
+1e-11, while with the off-diagonal uij of O negated the largest relative
+deviation is 0.8 or more. The uij change Bragg cross sections by only
+0.04-0.06% on average (`uij.svg`), as the displacements are small and only
+moderately anisotropic.
+
+![uij compared](results/plots/uij.svg)
+
+## Validation
+
+Heat capacity and entropy (`thermo.svg`): Lu3+ (4f14) has no
+crystal-field levels, so Cp and S are of the lattice. At 298.15K the file
+gives S=109.68 J/(K mol) against 109.96 measured (-0.3%; phonondb
+108.23, -1.6%), and Cv=100.39 against Cp=101.75 (Cp-Cv of about 1% is
+expected). At 1000K, Cv=122.05 against Cp=127.72 (dilation and
+anharmonicity). This is the best check of the VDOS curves of the whole
+series.
+
+![Heat capacity and entropy](results/plots/thermo.svg)
+
+EXFOR (EXFOR of 2026-09-08, `ncdataprep exfor`) has no total cross
+sections of the oxide: searches for the compound in target and sample
+fields (`'<formula>|<formula with dash>|<name>.?OX'` with `--process ''
+--emax 0`) find only element data measured on oxide powders, and the
+compound targets `8-O-CMP` and `<Z>-<El>-CMP` give no hits. Such element
+data have the contribution of O subtracted, so no validation plot for
+ncrystal-datalib is proposed. The element data show where the 1/v
+absorption of NCrystal (74 barn at 2200 m/s) fails (`absorption.svg`):
+measured total cross sections of Lu agree with the 1/v absorption plus
+free scattering of Lu at 25 meV (84.6 and 81.7 against 81.1 barn), but the
+resonance of Lu-176 at 0.14 eV raises them to 355 barn at 0.144 eV (1/v
+absorption: 31 barn), and they fall below the model from 0.3 to 1.2 eV.
+The header says so.
+
+![Absorption](results/plots/absorption.svg)
+
+![Cross sections](results/plots/xs.svg)
+
+Validation data for ncrystal-datalib: the phonondb VDOS curves
+(`results/datalib/`).
+
+## Open issues
+
+- Positions from DFT: the refined coordinates of Zeler et al. (deposited
+  CIF) would replace them (PAPERS_WANTED.md).
+- The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
+  (resonance of Lu-176): only noted in the header. A tabulated absorption
+  would need a change in NCrystal.
+- The low-temperature heat capacity of Justice et al. 1969 would check
+  the VDOS below 298K (PAPERS_WANTED.md).

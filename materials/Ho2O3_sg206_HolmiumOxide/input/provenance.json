@@ -1,0 +1,74 @@
+{
+ "Ho2O3_sg206_HolmiumOxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1541744.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Fert 1962",
+  "origin": "Crystallography Open Database entry 1541744",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1541744.html"
+ },
+ "cod_2101512.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Maslen et al. 1996, 293K, used",
+  "origin": "Crystallography Open Database entry 2101512",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2101512.html"
+ },
+ "cod_2106880.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Bartos et al. 1993",
+  "origin": "Crystallography Open Database entry 2106880",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2106880.html"
+ },
+ "exfor_12123002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Zimmerman et al. 1967 and Schermer 1964, Ho2O3 powders, O subtracted",
+  "origin": "EXFOR subentry 12123002",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/121/12123.json"
+ },
+ "exfor_30224006.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Zimmerman et al. 1967 and Schermer 1964, Ho2O3 powders, O subtracted",
+  "origin": "EXFOR subentry 30224006",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/302/30224.json"
+ },
+ "mp-812.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-812",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-812"
+ },
+ "mp-812_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-812",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-812"
+ },
+ "phonondb_mp-812_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-812",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f"
+ }
+}

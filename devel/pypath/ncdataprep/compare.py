@@ -137,6 +137,17 @@ def exfor( subentry ):
             cols.setdefault( h, v[0] )
     return E, np.asarray( cols['DATA'] ), cols
 
+def mp_phonon_dos( mpid ):
+    # Total phonon DOS of a Materials Project entry in input/ (from
+    # fetch.mp_phonon_dos): energies (eV, from 0), density normalised per eV,
+    # and the lattice parameter a of the cell it was calculated for.
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / f'mp-{mpid}_phonon_dos.json' ).read_text() )
+    E = np.asarray( d['frequencies_THz'] ) * 4.135667696e-3
+    g = np.asarray( d['densities'] )
+    E, g = E[E >= 0], g[E >= 0]
+    return E, g / np.trapezoid( g, E ), d['conventional_a']
+
 def total_xs( m, wl ):
     return m.scatter.xsect( wl = wl ) + m.absorption.xsect( wl = wl )
 

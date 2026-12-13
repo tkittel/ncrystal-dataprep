@@ -15,6 +15,11 @@ The state of the materials, and what awaits the maintainer.
 | Rb_sg229 | delivered | room temperature cell (a 5.605 to 5.700), VDOS kept |
 | Ca_sg225 | delivered | room temperature cell (a 5.576 to 5.5884), VDOS kept |
 | Ca_sg229_Calcium-gamma | delivered | cell of the bcc phase (a 4.38 to 4.480 at 740K, the cited COD entry has a digit error), Debye temperature kept |
+| Dy2O3_sg206_DysprosiumOxide | delivered | a 10.63 to 10.6706 (cited COD entry has the cell of another sample), DFT positions, uij, phase limit 2223K |
+| Ho2O3_sg206_HolmiumOxide | delivered | structure kept, uij, phase limit 2538K |
+| Lu2O3_sg206_LutetiumOxide | delivered | a 10.4786 (1123K data) to 10.393 (298K), DFT positions, uij |
+| Tm2O3_sg206_ThuliumOxide | delivered | DFT positions (refined O 0.03Aa too close to Tm on 8b), uij, phase limit 2657K |
+| Y2O3_sg206_Yttrium_Oxide | delivered | structure of Ferreira et al. 2006 (COD 1513300), uij, VDOS kept |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -44,6 +49,15 @@ The state of the materials, and what awaits the maintainer.
 - Ca_sg225: Abdel-Kawi 1972 (EXFOR 30467002), the only cross sections of Ca
   metal, are 17% below the model from 0.1 to 1 eV. Their fit matches the old
   Ca scattering cross section (2.83 b), NCrystal now uses 4.27 b.
+- Y2O3: the VDOS of Bose et al. 2011 is kept, but phonondb is 9% softer for
+  Y and gives S(298) 99.09 J/(K mol), against 95.95 from the file. The often
+  quoted calorimetric 99.08 (not verified) would favour phonondb. Switch?
+- Tm2O3: DFT positions (used), or the refined ones of COD 1520870?
+- Dy2O3, Lu2O3: DFT positions until the refined ones (Maslen et al. 1996,
+  Zeler et al. 2014) are available.
+- Dy2O3, Ho2O3, Tm2O3: headers note that magnetic scattering is missing
+  (Ho, Tm about 25 barn at 25 meV), and Dy2O3, Lu2O3 that 1/v absorption
+  fails near resonances.
 - K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are
   9% above (K) and 13% below (Rb) the model, so they are left out of the
   validation plots.

@@ -30,7 +30,6 @@
 # cross sections (old and new file, and against EXFOR). Also the validation
 # data for ncrystal-datalib.
 
-import json
 
 import NCrystal as NC
 import numpy as np
@@ -75,15 +74,6 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ) )
 
-def mp_vdos():
-    d = json.loads( ( matutils.subdir( 'input' ) / 'mp-45_phonon_dos.json'
-                     ).read_text() )
-    E = np.asarray( d['frequencies_THz'] ) * 4.135667696e-3
-    g = np.asarray( d['densities'] )
-    sel = E >= 0
-    E, g = E[sel], g[sel]
-    return E, g / np.trapezoid( g, E ), d['conventional_a']
-
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     new = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
@@ -117,7 +107,7 @@ def msd_of( E, g, T ):
 def plot_vdos( plt ):
     f = matutils.subdir( 'results' ) / fn
     E, g = compare.full_vdos( f )
-    Em, gm, am = mp_vdos()
+    Em, gm, am = compare.mp_phonon_dos( 45 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     msd = NC.createInfo( f'{f};temp=293.15K' ).atominfos[0].msd
     ax.plot( 1e3 * E, g / 1e3, lw = 1, label = 'file (Stassis et al. 1983, '

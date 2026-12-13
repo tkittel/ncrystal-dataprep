@@ -1,0 +1,66 @@
+{
+ "Lu2O3_sg206_LutetiumOxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1537844.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Bommer 1939, no refined positions",
+  "origin": "Crystallography Open Database entry 1537844",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1537844.html"
+ },
+ "cod_1548517.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Pavlik et al. 2017, at 1123K, cited by the old file",
+  "origin": "Crystallography Open Database entry 1548517",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1548517.html"
+ },
+ "exfor_21025004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Brunner and Widder 1967 and Zimmerman et al. 1967, Lu2O3 powders, O subtracted",
+  "origin": "EXFOR subentry 21025004",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/210/21025.json"
+ },
+ "exfor_30224021.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Brunner and Widder 1967 and Zimmerman et al. 1967, Lu2O3 powders, O subtracted",
+  "origin": "EXFOR subentry 30224021",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/302/30224.json"
+ },
+ "mp-1427.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, positions used",
+  "origin": "Materials Project entry mp-1427",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1427"
+ },
+ "mp-1427_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-1427",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1427"
+ },
+ "phonondb_mp-1427_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-1427",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d"
+ }
+}

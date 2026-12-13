@@ -1,0 +1,10 @@
+stdlib = [ "Lu2O3_sg206_LutetiumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 12
+changelog = """Lu2O3_sg206_LutetiumOxide.ncmat: lattice parameter of room temperature \
+(10.4786Aa at 1123K to 10.393Aa, Zeler et al. 2014, density +2.5%), \
+atomic positions of mp-1427 (DFT), uij added from phonondb, header \
+updated (with a note on the resonance of Lu-176 at 0.14eV, not in the 1/v \
+absorption)."""
+nctest_reason = "room temperature cell, positions and uij for release 5.0.0"

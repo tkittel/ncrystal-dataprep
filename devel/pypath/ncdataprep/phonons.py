@@ -23,6 +23,7 @@
 """Phonon analysis with phonopy: VDOS per element and per principal axis of
 the displacements of a site, displacements (uij), msd and mean energies."""
 
+import itertools
 import math
 
 import numpy as np
@@ -74,12 +75,46 @@ def _uvw_label( v ):
             return ''.join( str( int( x ) ) for x in r )
     return None
 
+def match_setting( ph, info, tol = 0.03 ):
+    # Rotation R (a signed permutation of the axes, for cubic cells) and shift
+    # t such that R @ p + t are the positions in the unit cell of phonopy of
+    # the atoms at positions p of an NCrystal Info (same structure, possibly
+    # in another setting, e.g. other origin or hand). For analyse().
+    uc = ph.unitcell
+    ours = [ ( a.atomData.displayLabel(), np.array( p ) )
+             for a in info.atominfos for p in a.positions ]
+    best = None
+    for perm in itertools.permutations( range( 3 ) ):
+        for signs in itertools.product( ( 1, -1 ), repeat = 3 ):
+            R = np.zeros( ( 3, 3 ) )
+            for i, j in enumerate( perm ):
+                R[i, j] = signs[i]
+            el0, p0 = ours[0]
+            for q in uc.scaled_positions[ np.array( uc.symbols ) == el0 ]:
+                t = q - R @ p0
+                dev = 0.0
+                for el, p in ours:
+                    d = uc.scaled_positions[ np.array( uc.symbols ) == el ] \
+                        - ( R @ p + t )
+                    d -= np.round( d )
+                    dev = max( dev, np.linalg.norm( d, axis = 1 ).min() )
+                    if best and dev >= best[0]:
+                        break
+                if not best or dev < best[0]:
+                    best = ( dev, R, t % 1.0 )
+    if best[0] > tol:
+        raise SystemExit( f'no setting of phonopy matches (deviation '
+                          f'{best[0]:.3f})' )
+    return best[1], best[2]
+
 def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
-             length = 80.0, de = 0.0005, sigma_thz = 0.08, dos_qmax = 3e6 ):
+             rotation = None, length = 80.0, de = 0.0005, sigma_thz = 0.08,
+             dos_qmax = 3e6 ):
     # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
-    # fractional positions of the sites to analyse, which plus shift are
-    # positions in the unit cell of phonopy (same axes assumed). labels maps
-    # phonopy symbols to our labels (e.g. H to D).
+    # fractional positions of the sites to analyse, which rotated and plus
+    # shift are positions in the unit cell of phonopy (rotation: as from
+    # match_setting, default same axes). labels maps phonopy symbols to our
+    # labels (e.g. H to D).
     # Returns a dict with mesh info, per-element msd and mean energy, and per
     # site uij (CIF convention), principal axes (with msd from their VDOS as a
     # check) and curves (normalised to 1/eV, on egrid in eV). Element curves
@@ -137,8 +172,9 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     A = uc.cell.T
     Ainv = np.linalg.inv( A )
     Ninv = np.diag( 1.0 / np.linalg.norm( Ainv, axis = 1 ) )
+    Rot = np.eye( 3 ) if rotation is None else np.asarray( rotation )
     for lbl, pos in sites.items():
-        d = uc.scaled_positions - np.asarray( pos ) - np.asarray( shift )
+        d = uc.scaled_positions - Rot @ np.asarray( pos ) - np.asarray( shift )
         d -= np.round( d )
         j = int( np.argmin( np.linalg.norm( d, axis = 1 ) ) )
         if np.linalg.norm( d[j] ) > 0.03:
@@ -146,12 +182,12 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
                               f'{uc.scaled_positions[j]})' )
         df = ( uc.positions[j] - prim.positions ) @ np.linalg.inv( prim.cell )
         k = int( np.argmin( np.linalg.norm( df - np.round( df ), axis = 1 ) ) )
-        Uc = Ucart[k]
+        Uc = Rot.T @ Ucart[k] @ Rot
         U = Ninv @ Ainv @ Uc @ Ainv.T @ Ninv
         evals, V = np.linalg.eigh( Uc )
         axes = []
         for i in range( 3 ):
-            w, msd = msd_along( k, V[:, i] )
+            w, msd = msd_along( k, Rot @ V[:, i] )
             lat = np.linalg.solve( A, V[:, i] )
             name = f'{lbl}[{_uvw_label( lat ) or i}]'
             res['curves'][name] = _normalised( egrid,

@@ -1,0 +1,9 @@
+stdlib = [ "Tm2O3_sg206_ThuliumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 13
+changelog = """Tm2O3_sg206_ThuliumOxide.ncmat: atomic positions of mp-1767 (DFT), as \
+the cited X-ray powder refinement puts O 0.03Aa too close to Tm on the 8b \
+sites, uij added from phonondb, upper limit of the phase 2657K (C to H \
+transition), header updated."""
+nctest_reason = "positions changed and uij added for release 5.0.0"
