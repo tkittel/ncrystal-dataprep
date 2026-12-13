@@ -1,5 +1,5 @@
 diff --git a/data/NaF_sg225_SodiumFlouride.ncmat b/data/NaF_sg225_SodiumFlouride.ncmat
-index 8e3136e..dca42e9 100644
+index 8e3136e..8a030c6 100644
 --- a/data/NaF_sg225_SodiumFlouride.ncmat
 +++ b/data/NaF_sg225_SodiumFlouride.ncmat
 @@ -1,18 +1,26 @@
@@ -45,16 +45,17 @@ index 8e3136e..dca42e9 100644
 -#  [2]: Kyoto University database of phonon calculations.
 -#       Files for NaF taken from:
 -#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-682.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
 +#  [2]: Kyoto University database of phonon calculations (phonondb), files
 +#       for NaF (mp-682) of its version of 2018-04-17. A later version is
 +#       at:
 +#     https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
- #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
--#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
--#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
-+#       of the Thermal Neutron Scattering Cross-Section of Solids Using
-+#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
-+#       5212-5217.
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
 +#
 +# Both sites are cubic (m-3m), so their displacements are isotropic (no
 +# uij).
