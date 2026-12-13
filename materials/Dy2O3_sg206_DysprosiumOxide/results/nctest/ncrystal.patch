@@ -1,0 +1,231 @@
+diff --git a/data/Dy2O3_sg206_DysprosiumOxide.ncmat b/data/Dy2O3_sg206_DysprosiumOxide.ncmat
+index 6c3397a..4784396 100644
+--- a/data/Dy2O3_sg206_DysprosiumOxide.ncmat
++++ b/data/Dy2O3_sg206_DysprosiumOxide.ncmat
+@@ -1,19 +1,29 @@
+ NCMAT v8
+ #
+-# Dysprosium oxide (Dy2O3, cubic, SG-206 / Ia-3)
++# Dysprosium Oxide (Dy2O3, dysprosia, C-type, cubic, SG-206 / Ia-3)
+ #
+-# Under usual conditions this phase exists from 0 to 2681K.
++# Under usual conditions this phase exists from 0 to 2223K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Lattice parameter (a=10.6706Aa at 293K) of:
+ #
+-#    "The structure characteristics of the diluted
+-#     magnetic semiconductor Y2-x Dyx O3"
+-#    Antic, B., et al. (1993)
+-#    Crystallography Open Database entry 1539592
+-#    https://www.crystallography.net/cod/1539592.html
++#    "A synchrotron X-ray study of the electron density in C-type rare earth
++#     oxides"
++#    Maslen, E. N., Streltsov, V. A. and Ishizawa, N. [Acta Crystallographica
++#    B 52, 1996]
++#    DOI: https://dx.doi.org/10.1107/S0108768195013371
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-2345
++# with the atomic positions of the DFT calculation of the Materials Project:
++#
++#    https://www.materialsproject.org/materials/mp-2345
++#
++# That study also refined the positions, which are not in the
++# Crystallography Open Database. Positions of DFT calculations of the
++# Materials Project, scaled to the measured cells, agree with the refined
++# positions of Ho2O3, Y2O3 and Lu2O3 within 0.006Aa in the metal-oxygen
++# distances.
++#
++# Crystallography Open Database entry 1539592 (Antic et al. 1993, Dy2O3)
++# has a=10.63Aa, the cell of the Y1.26Dy0.74O3 sample of that study.
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -21,63 +31,76 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for Dy2O3 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2345.html
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for Dy2O3 (mp-2345) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/96fcb480-6949-4c69-bb9f-5f3df69dc851
+ #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#       of the Thermal Neutron Scattering Cross-Section of Solids Using
++#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
++#       5212-5217.
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-2345 in the
++# later version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
++#
++# Dy is a strong absorber. NCrystal models absorption as 1/v: measured total
++# cross sections of Dy from Dy2O3 samples are 6% below the sum of the
++# absorption and free scattering cross sections at 25meV, 14% at 0.14eV and
++# 45% near 1eV, below a resonance at 1.7eV. Magnetic scattering by the Dy3+
++# ions is not included.
+ #
+ @CELL
+-  cubic 10.63
++  cubic 10.6706
+ @SPACEGROUP
+   206
+ @ATOMSITES
+-  Dy 0 1/4 .4683
+-  Dy 1/4 1/4 1/4
+-  O .113 .153 .621
++  Dy 1/4 1/4 1/4 uij 0.003777 0.003777 0.003777 0.0005344 0.0005344 0.0005344
++  Dy .9677 0 1/4 uij 0.003344 0.003304 0.003344 0 0 -0.0001584
++  O .3912 .1515 .3794 uij 0.005393 0.005452 0.004524 -0.0002802 -0.0005316 -0.0003857
+ @DYNINFO
+-  element  Dy
++  element Dy
+   fraction 2/5
+-  type     vdos
+-  vdos_egrid .00599979 0.07749738316901408
++  type vdos
++  vdos_egrid 0.00599979 0.077497383169014
+   vdos_density .0753531 .0729406 .101644 .144444 .173321 .17857 .324882 .393056
+-   .723054 .751783 .637298 .890238 1 .848338 .743468 .69432 .723146 .89337
+-   .910011 .862103 .751676 .668063 .531505 .445891 .519835 .497025 .48967
+-   .461172 .394874 .34999 .376238 .402222 .448669 .510206 .544341 .613655
+-   .686162 .693934 .511842 .445552 .370541 .185794 .0773381 .0162342 .000544584
+-   2.0691e-06 8.53357e-10 0r3 1.41881e-13 5.86596e-10 3.84615e-07 4.17113e-05
+-   .000912474 .00647108 .0190894 .0268712 .0232403 .0218839 .0233272 .0210026
+-   .0254583 .031841 .032415 .0267985 .025545 .0256717 .0261035 .0263353 .0257238
+-   .0210097 .0185343 .0206424 .0220922 .0204487 .017324 .0158185 .0154931
+-   .0176563 .018964 .0187233 .0196937 .0200678 .0224745 .0250957 .0252827
+-   .0222746 .0168687 .0119753 .0071769 .00402625 .00363966 .0044833 .00660229
+-   .00798186 .00587955 .00367206 .00378117 .00559555 .00754554 .00774515
+-   .00660923 .00539972 .00501637 .00605114 .00707766 .00616487 .00451856
+-   .00400235 .00440625 .00521645 .00583447 .00606843 .00642745 .00625471
+-   .00522476 .00396018 .00292443 .0023028 .00217209 .00283091 .00449604
+-   .00609045 .00631799 .00573838 .00481435 .00372574 .00393712 .00559278
+-   .00737909 .00828574 .00829716 .00835755 .00862773 .00826089 .00673299
+-   .00456606 .00249791 .000981667 .00023736 3.126e-05 2.08437e-06 0
++     .723054 .751783 .637298 .890238 1 .848338 .743468 .69432 .723146 .89337
++     .910011 .862103 .751676 .668063 .531505 .445891 .519835 .497025 .48967
++     .461172 .394874 .34999 .376238 .402222 .448669 .510206 .544341 .613655
++     .686162 .693934 .511842 .445552 .370541 .185794 .0773381 .0162342 .000544584
++     2.0691e-06 8.53357e-10 0r3 1.41881e-13 5.86596e-10 3.84615e-07 4.17113e-05
++     .000912474 .00647108 .0190894 .0268712 .0232403 .0218839 .0233272 .0210026
++     .0254583 .031841 .032415 .0267985 .025545 .0256717 .0261035 .0263353 .0257238
++     .0210097 .0185343 .0206424 .0220922 .0204487 .017324 .0158185 .0154931
++     .0176563 .018964 .0187233 .0196937 .0200678 .0224745 .0250957 .0252827
++     .0222746 .0168687 .0119753 .0071769 .00402625 .00363966 .0044833 .00660229
++     .00798186 .00587955 .00367206 .00378117 .00559555 .00754554 .00774515
++     .00660923 .00539972 .00501637 .00605114 .00707766 .00616487 .00451856
++     .00400235 .00440625 .00521645 .00583447 .00606843 .00642745 .00625471
++     .00522476 .00396018 .00292443 .0023028 .00217209 .00283091 .00449604
++     .00609045 .00631799 .00573838 .00481435 .00372574 .00393712 .00559278
++     .00737909 .00828574 .00829716 .00835755 .00862773 .00826089 .00673299
++     .00456606 .00249791 .000981667 .00023736 3.126e-05 2.08437e-06 0
+ @DYNINFO
+-  element  O
++  element O
+   fraction 3/5
+-  type     vdos
+-  vdos_egrid .00649978 0.07749738312056736
++  type vdos
++  vdos_egrid 0.00649978 0.077497383120567
+   vdos_density .00937625 .0126858 .0174541 .0202892 .01946 .0315081 .0328962
+-   .0532861 .0544527 .0426827 .0561177 .0564834 .0446547 .0384072 .0331648
+-   .030365 .0304079 .0287366 .0262147 .0242391 .0218948 .017591 .0169902
+-   .0206766 .0200983 .0202264 .0187393 .0166659 .0153557 .0165276 .0175534
+-   .0190042 .0214009 .0225623 .0230441 .0236825 .0238293 .0169864 .0138995
+-   .00982757 .00322781 .000656764 .000105195 3.39744e-06 1.28523e-08 5.30068e-12
+-   0r3 1.30569e-12 5.39956e-09 3.54429e-06 .000386713 .00867873 .0646239 .200116
+-   .302734 .315286 .40525 .514867 .490367 .558498 .672755 .698332 .621418
+-   .613849 .608962 .629291 .661791 .667653 .552066 .509589 .616141 .70717
+-   .689295 .626007 .611578 .608856 .707952 .756259 .696729 .67661 .711218
+-   .866033 .9978 1 .867056 .59813 .370853 .211115 .119361 .112049 .155247
+-   .265637 .343508 .248159 .145134 .187216 .389694 .637076 .695179 .591491
+-   .460729 .410297 .530678 .647447 .498951 .234698 .104584 .0916105 .115176
+-   .13789 .149406 .163286 .161831 .138462 .110367 .0868659 .0731618 .0771776
+-   .117577 .2072 .301775 .360697 .417012 .432995 .389575 .406832 .474257 .512154
+-   .495315 .434468 .378875 .340154 .288228 .210677 .129813 .0661576 .0249276
+-   .00589682 .000768342 5.09726e-05 0
++     .0532861 .0544527 .0426827 .0561177 .0564834 .0446547 .0384072 .0331648
++     .030365 .0304079 .0287366 .0262147 .0242391 .0218948 .017591 .0169902
++     .0206766 .0200983 .0202264 .0187393 .0166659 .0153557 .0165276 .0175534
++     .0190042 .0214009 .0225623 .0230441 .0236825 .0238293 .0169864 .0138995
++     .00982757 .00322781 .000656764 .000105195 3.39744e-06 1.28523e-08 5.30068e-12
++     0r3 1.30569e-12 5.39956e-09 3.54429e-06 .000386713 .00867873 .0646239 .200116
++     .302734 .315286 .40525 .514867 .490367 .558498 .672755 .698332 .621418
++     .613849 .608962 .629291 .661791 .667653 .552066 .509589 .616141 .70717
++     .689295 .626007 .611578 .608856 .707952 .756259 .696729 .67661 .711218
++     .866033 .9978 1 .867056 .59813 .370853 .211115 .119361 .112049 .155247
++     .265637 .343508 .248159 .145134 .187216 .389694 .637076 .695179 .591491
++     .460729 .410297 .530678 .647447 .498951 .234698 .104584 .0916105 .115176
++     .13789 .149406 .163286 .161831 .138462 .110367 .0868659 .0731618 .0771776
++     .117577 .2072 .301775 .360697 .417012 .432995 .389575 .406832 .474257 .512154
++     .495315 .434468 .378875 .340154 .288228 .210677 .129813 .0661576 .0249276
++     .00589682 .000768342 5.09726e-05 0
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 9840ca8..72134d5 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 32 lines of output
++  -> 34 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 651ee3b..86f0b88 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -31,7 +31,7 @@ CeO2_sg225_CeriumOxide.ncmat: identical
+ Cr_sg229.ncmat: identical
+ Cu2O_sg224_Cuprite.ncmat: identical
+ Cu_sg225.ncmat: identical
+-Dy2O3_sg206_DysprosiumOxide.ncmat: identical
++Dy2O3_sg206_DysprosiumOxide.ncmat: excluded (cell, positions and uij changed for release 5.0.0)
+ Epoxy_Araldite506_C18H20O3.ncmat: identical
+ Fe_sg225_Iron-gamma.ncmat: identical
+ Fe_sg229_Iron-alpha.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 122 compared files identical.
++All 121 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index a9e28fc..6a267c3 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'Dy2O3_sg206_DysprosiumOxide.ncmat':
++    'cell, positions and uij changed for release 5.0.0',
+     'Ca_sg229_Calcium-gamma.ncmat':
+     'lattice parameter of the bcc phase corrected for release 5.0.0',
+     'Ca_sg225.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index d187ecc..320c055 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -171,10 +171,10 @@ Validating VDOS regularisation of stdlib::Cu_sg225.ncmat / Cu:
+   density: [0.0381641, 0.0400517, 0.0419393, .., 0.0439823, 0.0013455, 0]
+ Validating VDOS regularisation of stdlib::Dy2O3_sg206_DysprosiumOxide.ncmat / O:
+   egrid [meV]: 6.49978 .. 77.530709128205 (2132 points)
+-  density: [0.00937625, 0.009596886647407, 0.009817523294814, .., 3.3988048624e-06, 6.3182573262e-10, 0]
++  density: [0.00937625, 0.009596886647407, 0.009817523294814, .., 3.3988048624e-06, 6.3182569535e-10, 0]
+ Validating VDOS regularisation of stdlib::Dy2O3_sg206_DysprosiumOxide.ncmat / Dy:
+   egrid [meV]: 5.99979 .. 77.533000535714 (2004 points)
+-  density: [0.0753531, 0.07518077880201, 0.07500845760401, .., 1.4928220488e-07, 3.9883267128e-10, 0]
++  density: [0.0753531, 0.07518077880201, 0.07500845760401, .., 1.4928220488e-07, 3.988326709e-10, 0]
+ Validating VDOS regularisation of stdlib::Epoxy_Araldite506_C18H20O3.ncmat / H:
+   egrid [meV]: 3.60721 .. 434.668805 (240 points)
+   density: [0.043309, 0.0779235, 0.112894, .., 6.5484e-07, 1.55005e-07, 0]

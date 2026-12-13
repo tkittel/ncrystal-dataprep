@@ -1,0 +1,210 @@
+diff --git a/data/Ho2O3_sg206_HolmiumOxide.ncmat b/data/Ho2O3_sg206_HolmiumOxide.ncmat
+index f6ca9e1..cbc95f0 100644
+--- a/data/Ho2O3_sg206_HolmiumOxide.ncmat
++++ b/data/Ho2O3_sg206_HolmiumOxide.ncmat
+@@ -1,23 +1,25 @@
+ NCMAT v8
+ #
+-# Holmium oxide (Ho2O3, cubic, SG-206 / Ia-3)
++# Holmium Oxide (Ho2O3, holmia, C-type, cubic, SG-206 / Ia-3)
+ #
+-# Under usual conditions this phase exists from 0 to 2688K.
++# Under usual conditions this phase exists from 0 to 2538K.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "A synchrotron X-ray study of the electron density
+-#     in C-type rare earth oxides"
+-#    Maslen, E. N., et al. (1996)
++#    "A synchrotron X-ray study of the electron density in C-type rare earth
++#     oxides"
++#    Maslen, E. N., Streltsov, V. A. and Ishizawa, N. [Acta Crystallographica
++#    B 52, 1996]
+ #    DOI: https://dx.doi.org/10.1107/S0108768195013371
+ #    Crystallography Open Database entry 2101512
+ #    https://www.crystallography.net/cod/2101512.html
+ #
++# That entry has a=10.6050Aa at 293K.
++#
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/1541744.html other
+-#   https://www.crystallography.net/cod/2106880.html other
+-#   https://www.materialsproject.org/materials/mp-812
++#    https://www.crystallography.net/cod/2106880.html
++#    https://www.materialsproject.org/materials/mp-812
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -25,63 +27,74 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for Ho2O3 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-812.html
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for Ho2O3 (mp-812) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f
+ #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#       of the Thermal Neutron Scattering Cross-Section of Solids Using
++#       OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
++#       5212-5217.
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-812 in the
++# later version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
++#
++# Paramagnetic scattering by the Ho3+ ions is not included: measured total
++# cross sections of Ho from Ho2O3 samples exceed the sum of the 1/v
++# absorption and free scattering cross sections by about 25 barn at 25meV.
+ #
+ @CELL
+   cubic 10.605
+ @SPACEGROUP
+   206
+ @ATOMSITES
+-  Ho 0 1/4 .46801
+-  Ho 1/4 1/4 1/4
+-  O .1092 .1516 .6202
++  Ho 1/4 1/4 1/4 uij 0.003695 0.003695 0.003695 0.0005129 0.0005129 0.0005129
++  Ho .96801 0 1/4 uij 0.00328 0.003245 0.003285 0 0 -0.000159
++  O .3908 .1516 .3798 uij 0.005282 0.005343 0.004434 -0.0002848 -0.0005203 -0.0003745
+ @DYNINFO
+-  element  Ho
++  element Ho
+   fraction 2/5
+-  type     vdos
+-  vdos_egrid .00649978 0.07749738312056736
++  type vdos
++  vdos_egrid 0.00649978 0.077497383120567
+   vdos_density .0672478 .103506 .132236 .169176 .169768 .304791 .378498 .68088
+-   .726698 .635463 .856691 1 .83765 .733598 .690579 .712247 .867539 .895508
+-   .849921 .73204 .668328 .527814 .432703 .509944 .487114 .482414 .4536 .39125
+-   .341577 .370093 .395144 .439933 .501065 .533482 .601389 .672825 .678387
+-   .502506 .437761 .361461 .179785 .0744858 .0156332 .000524441 1.99257e-06
+-   8.21798e-10 0r4 2.98675e-13 1.10348e-09 6.62103e-07 6.68587e-05 .00134616
+-   .00839272 .0211239 .02488 .0206177 .0207848 .0214507 .0201436 .0252602
+-   .030169 .0301831 .0253399 .0240604 .0242352 .02482 .0246403 .0238304 .0195709
+-   .0176641 .0200781 .021189 .0191507 .0162609 .0150036 .014925 .017024 .0181775
+-   .0177556 .0184402 .0185099 .020127 .0219607 .0224285 .020989 .0176464
+-   .0128489 .00766801 .00389143 .00306161 .00386681 .00570747 .00745451
+-   .00636855 .00408108 .00353058 .00461218 .00614532 .00721457 .00704228
+-   .00581441 .00484214 .00515888 .00653617 .00685444 .00529659 .00412011
+-   .00413472 .00476591 .00544378 .00582919 .00612173 .00579378 .00478033
+-   .00372111 .00291297 .00227817 .0019791 .00245748 .00395054 .00561391
+-   .00608895 .00568459 .00490942 .00359431 .00328613 .00462907 .00645153
+-   .00763866 .00775261 .0076173 .00802242 .00820762 .00719793 .00521502
+-   .00306118 .00135106 .000402866 7.48074e-05 0
++     .726698 .635463 .856691 1 .83765 .733598 .690579 .712247 .867539 .895508
++     .849921 .73204 .668328 .527814 .432703 .509944 .487114 .482414 .4536 .39125
++     .341577 .370093 .395144 .439933 .501065 .533482 .601389 .672825 .678387
++     .502506 .437761 .361461 .179785 .0744858 .0156332 .000524441 1.99257e-06
++     8.21798e-10 0r4 2.98675e-13 1.10348e-09 6.62103e-07 6.68587e-05 .00134616
++     .00839272 .0211239 .02488 .0206177 .0207848 .0214507 .0201436 .0252602
++     .030169 .0301831 .0253399 .0240604 .0242352 .02482 .0246403 .0238304 .0195709
++     .0176641 .0200781 .021189 .0191507 .0162609 .0150036 .014925 .017024 .0181775
++     .0177556 .0184402 .0185099 .020127 .0219607 .0224285 .020989 .0176464
++     .0128489 .00766801 .00389143 .00306161 .00386681 .00570747 .00745451
++     .00636855 .00408108 .00353058 .00461218 .00614532 .00721457 .00704228
++     .00581441 .00484214 .00515888 .00653617 .00685444 .00529659 .00412011
++     .00413472 .00476591 .00544378 .00582919 .00612173 .00579378 .00478033
++     .00372111 .00291297 .00227817 .0019791 .00245748 .00395054 .00561391
++     .00608895 .00568459 .00490942 .00359431 .00328613 .00462907 .00645153
++     .00763866 .00775261 .0076173 .00802242 .00820762 .00719793 .00521502
++     .00306118 .00135106 .000402866 7.48074e-05 0
+ @DYNINFO
+-  element  O
++  element O
+   fraction 3/5
+-  type     vdos
+-  vdos_egrid .00649978 0.07749738312056736
++  type vdos
++  vdos_egrid 0.00649978 0.077497383120567
+   vdos_density .00926086 .0138301 .0170664 .0211746 .0199323 .0319747 .0343893
+-   .0534469 .0564505 .0455583 .0574459 .0600186 .0466903 .0400762 .0349576
+-   .03176 .0314558 .0299289 .027217 .0247855 .0230963 .0184618 .017392 .021406
+-   .0207883 .021029 .0194581 .0174338 .0158364 .0171797 .0182427 .0196623
+-   .0221472 .0232333 .0236063 .0241535 .0241719 .0173137 .014117 .00985912
+-   .00320919 .000650454 .000104655 3.38375e-06 1.28023e-08 5.28004e-12 0r4
+-   3.03464e-12 1.12146e-08 6.73674e-06 .000684551 .0141606 .0933587 .248415
+-   .318048 .324486 .440917 .537862 .527416 .619165 .718081 .734714 .66019
+-   .642899 .641586 .671635 .695955 .693342 .571156 .53772 .664389 .754953
+-   .724662 .662356 .654182 .659074 .762554 .80757 .725979 .691867 .71672 .854091
+-   .981359 1 .921237 .73733 .486433 .269374 .134118 .106313 .144719 .246009
+-   .351916 .305362 .179166 .167108 .308774 .53133 .690515 .691531 .558536
+-   .432319 .457486 .639042 .682327 .418189 .175232 .107736 .120756 .146601
+-   .162741 .175512 .168589 .142405 .116628 .0964255 .0795376 .0764168 .110476
+-   .197423 .29849 .363371 .432398 .468102 .399528 .386823 .468631 .533536
+-   .538523 .482535 .413079 .375545 .338463 .265054 .173326 .0938091 .0392225
+-   .0113121 .00205585 0
++     .0534469 .0564505 .0455583 .0574459 .0600186 .0466903 .0400762 .0349576
++     .03176 .0314558 .0299289 .027217 .0247855 .0230963 .0184618 .017392 .021406
++     .0207883 .021029 .0194581 .0174338 .0158364 .0171797 .0182427 .0196623
++     .0221472 .0232333 .0236063 .0241535 .0241719 .0173137 .014117 .00985912
++     .00320919 .000650454 .000104655 3.38375e-06 1.28023e-08 5.28004e-12 0r4
++     3.03464e-12 1.12146e-08 6.73674e-06 .000684551 .0141606 .0933587 .248415
++     .318048 .324486 .440917 .537862 .527416 .619165 .718081 .734714 .66019
++     .642899 .641586 .671635 .695955 .693342 .571156 .53772 .664389 .754953
++     .724662 .662356 .654182 .659074 .762554 .80757 .725979 .691867 .71672 .854091
++     .981359 1 .921237 .73733 .486433 .269374 .134118 .106313 .144719 .246009
++     .351916 .305362 .179166 .167108 .308774 .53133 .690515 .691531 .558536
++     .432319 .457486 .639042 .682327 .418189 .175232 .107736 .120756 .146601
++     .162741 .175512 .168589 .142405 .116628 .0964255 .0795376 .0764168 .110476
++     .197423 .29849 .363371 .432398 .468102 .399528 .386823 .468631 .533536
++     .538523 .482535 .413079 .375545 .338463 .265054 .173326 .0938091 .0392225
++     .0113121 .00205585 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 86f0b88..5e830d0 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -41,7 +41,7 @@ Ge3Bi4O12_sg220_BismuthGermanate.ncmat: identical
+ Ge_sg227.ncmat: identical
+ He_Gas_STP.ncmat: identical
+ HfO2_sg14_HafniumOxide.ncmat: identical
+-Ho2O3_sg206_HolmiumOxide.ncmat: identical
++Ho2O3_sg206_HolmiumOxide.ncmat: excluded (uij added for release 5.0.0)
+ KBr_sg225_PotassiumBromide.ncmat: identical
+ KF_sg225_PotassiumFlouride.ncmat: identical
+ KOH_sg4_PotassiumHydroxide.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: identical
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 121 compared files identical.
++All 120 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 6a267c3..510f567 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'Ho2O3_sg206_HolmiumOxide.ncmat':
++    'uij added for release 5.0.0',
+     'Dy2O3_sg206_DysprosiumOxide.ncmat':
+     'cell, positions and uij changed for release 5.0.0',
+     'Ca_sg229_Calcium-gamma.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 320c055..ec2c668 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -222,10 +222,10 @@ Validating VDOS regularisation of stdlib::HfO2_sg14_HafniumOxide.ncmat / Hf:
+   density: [0.0898221, 0.09052722800918, 0.09123235601836, .., 1.326786258e-08, 9.7027286392e-10, 0]
+ Validating VDOS regularisation of stdlib::Ho2O3_sg206_HolmiumOxide.ncmat / O:
+   egrid [meV]: 6.49978 .. 77.530709128205 (2132 points)
+-  density: [0.00926086, 0.00956547597341, 0.009870091946819, .., 0.00013708213778, 2.5483081702e-08, 0]
++  density: [0.00926086, 0.00956547597341, 0.009870091946819, .., 0.00013708213778, 2.5483080238e-08, 0]
+ Validating VDOS regularisation of stdlib::Ho2O3_sg206_HolmiumOxide.ncmat / Ho:
+   egrid [meV]: 6.49978 .. 77.530709128205 (2132 points)
+-  density: [0.0672478, 0.06966501312233, 0.07208222624466, .., 4.9880868323e-06, 9.2726759655e-10, 0]
++  density: [0.0672478, 0.06966501312233, 0.07208222624466, .., 4.9880868322e-06, 9.2726754234e-10, 0]
+ Validating VDOS regularisation of stdlib::KBr_sg225_PotassiumBromide.ncmat / K:
+   egrid [meV]: 2.24992 .. 18.257163333333 (2050 points)
+   density: [0.0203969, 0.02053016841153, 0.02066343682306, .., 0.00024298892941, 1.2573558491e-06, 0]
