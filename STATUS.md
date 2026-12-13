@@ -42,6 +42,10 @@ The state of the materials, and what awaits the maintainer.
 | ZrO2_sg14_Zirconia | delivered | Howard 1988 cell and citation, uij, phase range |
 | Mg2SiO4_sg62_MagnesiumSilicate | delivered | Fujino 1981 single crystal structure, uij |
 | HfO2_sg14_HafniumOxide | delivered | Ruh and Corfield 1970 cell, Hann 1985 positions, uij, absorption note |
+| TiO2_sg136_Rutile | delivered | uij, phase range 0-2130K, compatible list fixed, VDOS kept (scaled-TA proposal in output/) |
+| PbO-alpha_sg129_Litharge | delivered | Boher 1985 cell (+1.0% volume), uij, phase range to 762K, VDOS kept (phonondb proposal) |
+| CaCO3_sg62_Aragonite | delivered | Pmcn setting of Antao 2009, uij (MP), metastable note, VDOS kept (MP proposal) |
+| Li3N_sg191_LithiumNitride | delivered | header only (phase range, compatible list, dynamics notes) |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -124,6 +128,10 @@ The state of the materials, and what awaits the maintainer.
   until the neutron ADPs (PAPERS_WANTED.md) can be read.
 - ZrO2, Mg2SiO4: VDOS kept; the current phonondb curves fit the measured
   entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`.
+- Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled
+  phonondb (0.0119)? Old curves give 0.0166.
+- PbO-alpha: unscaled phonondb VDOS? Aragonite: MP VDOS?
+- Li3N: old curves kept, no uij (phonondb unstable), mp-2251 dropped.
 - HfO2: measured positions of Hann 1985 kept rather than DFT (DFT is
   offset the same way for ZrO2 against neutron data).
 - tk_volatile is removing the embedded dcutoff of 7 stdlib files (CaSiO3,
