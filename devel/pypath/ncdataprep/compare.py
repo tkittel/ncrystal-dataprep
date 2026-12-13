@@ -315,12 +315,13 @@ def lattice( info ):
 
 def neighbours( info, el1, el2, n ):
     # Distances (Aa) from each atom of element el1 in an NCrystal Info to its
-    # n nearest atoms of element el2 (one sorted row per atom of el1).
+    # n nearest atoms of element el2 (one sorted row per atom of el1). Labels
+    # of the CIF loader like "O(a)" count as "O".
     A = lattice( info )
     pos = {}
     for ai in info.atominfos:
-        pos.setdefault( ai.atomData.displayLabel(), [] ).extend(
-            ai.positions )
+        pos.setdefault( ai.atomData.displayLabel().split( '(' )[0], []
+                        ).extend( ai.positions )
     sh = np.array( [ ( i, j, k ) for i in ( -1, 0, 1 ) for j in ( -1, 0, 1 )
                      for k in ( -1, 0, 1 ) ] )
     out = []

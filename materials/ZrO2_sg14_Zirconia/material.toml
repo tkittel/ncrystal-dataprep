@@ -1,0 +1,9 @@
+stdlib = [ "ZrO2_sg14_Zirconia.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 25
+changelog = """ZrO2_sg14_Zirconia.ncmat: cell of the neutron refinement of \
+Howard et al. 1988 (COD 9016714), the source of the positions, instead of \
+that of a by-phase in a pyrochlore study, density -0.2%, uij added from \
+phonondb, header updated."""
+nctest_reason = "refined cell and uij for release 5.0.0"

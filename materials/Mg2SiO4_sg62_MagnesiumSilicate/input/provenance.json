@@ -1,0 +1,73 @@
+{
+ "Mg2SiO4_sg62_MagnesiumSilicate.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9007377.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Kirfel et al. 2005, single crystal, compared only",
+  "origin": "Crystallography Open Database entry 9007377",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007377.html"
+ },
+ "cod_9013093.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Takeuchi et al. 1984, single crystal at 298K, compared only",
+  "origin": "Crystallography Open Database entry 9013093",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9013093.html"
+ },
+ "cod_9015658.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Yamazaki and Toraya 1999, powder, cited by the old file",
+  "origin": "Crystallography Open Database entry 9015658",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9015658.html"
+ },
+ "cod_9016385.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Fujino et al. 1981, single crystal, structure used (setting Pbnm)",
+  "origin": "Crystallography Open Database entry 9016385",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9016385.html"
+ },
+ "janaf_Mg-028.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Mg2SiO4 (forsterite)",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Mg-028.txt"
+ },
+ "mp-2895.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2895",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2895"
+ },
+ "mp-2895_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-2895",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2895"
+ },
+ "phonondb_mp-2895_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-2895",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0"
+ }
+}

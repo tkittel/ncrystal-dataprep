@@ -1,0 +1,65 @@
+{
+ "PbO-beta_sg57_Massicot.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2310433.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Leciejewicz 1961, compared only",
+  "origin": "Crystallography Open Database entry 2310433",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2310433.html"
+ },
+ "cod_2311040.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Kay 1961, cited by the old file",
+  "origin": "Crystallography Open Database entry 2311040",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2311040.html"
+ },
+ "cod_9007710.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Hill 1985, neutron powder, structure used",
+  "origin": "Crystallography Open Database entry 9007710",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007710.html"
+ },
+ "janaf_O-006.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "yellow PbO (massicot)",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/O-006.txt"
+ },
+ "mp-20878.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-20878",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-20878"
+ },
+ "mp-20878_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-20878",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-20878"
+ },
+ "phonondb_mp-20878_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/b6ebd37d-2db1-4e84-bd23-a7ac956f39ad",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-20878",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/b6ebd37d-2db1-4e84-bd23-a7ac956f39ad"
+ }
+}

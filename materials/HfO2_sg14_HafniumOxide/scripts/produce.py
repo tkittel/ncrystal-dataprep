@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+# Writes HfO2_sg14_HafniumOxide.ncmat: the cell of Ruh and Corfield (1970,
+# COD 9013470) with the atomic positions of COD 1528988 (those of Hann et
+# al. 1985), VDOS curves of the earlier file, and shapes of the
+# displacements (uij) from phonondb (scripts/phonons.py). Also output/ with
+# the VDOS curves of phonondb instead, for comparisons only.
+
+import json
+
+import NCrystal as NC
+from phonons import cell
+
+from ncdataprep import matutils, phonons
+
+fn = 'HfO2_sg14_HafniumOxide.ncmat'
+
+header = """
+Hafnium Dioxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
+
+Under usual conditions this phase exists from 0 to about 2050K, where it
+turns tetragonal.
+
+Lattice parameters of:
+
+   "Crystal Structure of Monoclinic Hafnia and Comparison with Monoclinic
+    Zirconia"
+   Ruh, R. and Corfield, P. W. R. [Journal of the American Ceramic Society
+   53, 1970]
+   DOI: https://dx.doi.org/10.1111/j.1151-2916.1970.tb12052.x
+   Crystallography Open Database entry 9013470
+   https://www.crystallography.net/cod/9013470.html
+
+with the atomic positions of entry 1528988 of the Crystallography Open
+Database, which are those of the X-ray powder refinement of:
+
+   "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray
+    Powder Diffraction Data"
+   Hann, R. E., Suitch, P. R. and Pentecost, J. L. [Journal of the American
+   Ceramic Society 68, 1985]
+   DOI: https://dx.doi.org/10.1111/j.1151-2916.1985.tb11534.x
+
+That refinement has nearly the same cell (a=5.117Aa, b=5.175Aa, c=5.291Aa,
+beta=99.22).
+
+This crystal structure is also compatible with structure obtained from:
+
+COMPATIBLE
+
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for HfO2 (mp-352) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the PBEsol phonon calculation of mp-352 in the
+later version of phonondb [2]. Only the shapes are used, the magnitudes of
+the displacements follow from the VDOS curves.
+
+Hf absorbs neutrons strongly (104 barn at 2200m/s). NCrystal models the
+absorption as 1/v, which underestimates it above about 0.15eV (below
+0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
+
+Due to the low symmetry, we increase the dcutoff value slightly to keep the
+number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
+"""
+
+compatible = ( 'https://www.materialsproject.org/materials/mp-352', )
+
+# Positions of COD 1528988.
+sites = { 'Hf' : ( .2755, .0397, .208 ), 'O1' : ( .0742, .3316, .3467 ),
+          'O2' : ( .4487, .7581, .4801 ) }
+
+def uij( site ):
+    # Rounded to 4 digits.
+    return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
+             for u in site['uij'] ]
+
+def site_list( with_uij = True ):
+    # (element, x, y, z[, uij]) of the sites.
+    ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                     .read_text() )['sites']
+    return [ ( lbl.rstrip( '12' ), *p,
+               *( [ uij( ph[lbl] ) ] if with_uij else [] ) )
+             for lbl, p in sites.items() ]
+
+def composer( text, with_uij = True ):
+    comp = NC.NCMATComposer()
+    comp.add_comments( [ '<<disableautotitle>>', '',
+                         *text.strip( '\n' ).split( '\n' ) ] )
+    comp.set_cellsg( **cell, spacegroup = '14:b1' )
+    comp.set_atomsites( site_list( with_uij ) )
+    return comp
+
+def main():
+    text = header.replace( 'COMPATIBLE', '\n'.join( f'   {u}'
+                                                    for u in compatible ) )
+    comp = composer( text )
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    for di in old.dyninfos:
+        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
+                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    matutils.write_ncmat( comp, fn )
+    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
+                     '(scripts/phonons.py).' )
+    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = curves.read_text().splitlines()[2].split()[3:]
+    for el in ( 'Hf', 'O' ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
+            curves, keys.index( el ) + 1 ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
+
+if __name__ == '__main__':
+    main()

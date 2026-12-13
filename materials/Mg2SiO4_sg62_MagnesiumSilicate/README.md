@@ -1,0 +1,160 @@
+# Mg2SiO4_sg62_MagnesiumSilicate
+
+## Summary
+
+- **Structure replaced**: the old file had a Rietveld refinement of
+  Yamazaki and Toraya 1999 (COD 9015658), from a study of site occupancies
+  in (Mg,Mn)2SiO4, with Si-O distances of 1.601-1.628 Aa (mean 1.614). The
+  new file has the single-crystal X-ray refinement of Fujino et al. 1981
+  (COD 9016385), converted from Pbnm to Pnma (62:abc): a=10.1902,
+  b=5.9783, c=4.7534 Aa, Si-O 1.614-1.655 Aa (mean 1.636). Density from
+  3.2195 to 3.2271 g/cm3. Bragg cross sections change by 1.4% on average;
+  the first edge, (200), moves from 10.201 to 10.190 Aa.
+- **uij added** for all 6 sites (anisotropy 0.20 to 0.67), shapes at 293K
+  from the PBEsol calculation of phonondb (mp-2895).
+- **Header**: mineral name, compatible entries (Takeuchi 1984 added),
+  dead phonondb address, tool name and OCLIMAX authors fixed. The typo
+  "orthorombic" reported in review is already fixed in the NCrystal
+  sources used as input here.
+- VDOS curves unchanged. They are 2-3% too soft against the measured
+  entropy (the current phonondb curves 1%), and the msd at 293K is within
+  2-6% of the displacements of Fujino et al.
+
+## Review of the existing file
+
+| Source | a, b, c (Pnma) [Aa] | V [Aa^3] | Density | Si-O [Aa] | Mg-O [Aa] | Bragg, mean diff. to COD 9016385 |
+| --- | --- | --- | --- | --- | --- | --- |
+| COD 9016385 (Fujino et al. 1981, single crystal) | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | |
+| COD 9015658 (Yamazaki and Toraya 1999), old file | 10.2014 5.9835 4.7553 | 290.27 | 3.220 | 1.601-1.628 | 2.067-2.210 | 1.39% |
+| COD 9013093 (Takeuchi 1984, 298K, single crystal) | 10.187 5.9771 4.7503 | 289.24 | 3.231 | 1.614-1.654 | 2.045-2.210 | 0.21% |
+| mp-2895 (relaxed) | 10.183 5.9699 4.7509 | 288.81 | 3.236 | 1.617-1.658 | 2.041-2.207 | 0.45% |
+| phonondb mp-2895 (PBEsol) | 10.2083 5.9901 4.7680 | 291.55 | | | | |
+| new file | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | 0.18% (0.00% without uij) |
+
+The review finding is confirmed: the old Si-O distances are about 0.02
+Aa short compared with every single-crystal refinement and with DFT.
+Other room temperature cells agree with Fujino's within 0.3% in volume:
+Smyth and Hazen 1973 (COD 9000319) 290.3, Hazen 1976 (COD 9000535) 289.5
+Aa^3, and the molar volume of Robie and Hemingway 1995 (43.65 cm3)
+289.9 Aa^3. Fujino's refinement is used (it gives Ueq per site; Takeuchi
+1984 gives nearly the same structure, with anisotropic displacements).
+
+The phase range (0 to the melting point at 2163K, i.e. 1890C) is kept;
+NIST-JANAF has 2171K.
+
+## Sources
+
+- COD 9016385: K. Fujino, S. Sasaki, Y. Takeuchi, R. Sadanaga, Acta
+  Cryst. B 37, 513 (1981). Synthetic forsterite, single crystal, X-rays.
+  Cell and positions used, converted from Pbnm: (x,y,z) of Pnma are
+  (y,z,x) of Pbnm.
+- COD 9015658: S. Yamazaki, H. Toraya, J. Appl. Cryst. 32, 51 (1999).
+  Old file, compared.
+- COD 9013093: Y. Takeuchi, in "Materials Science of the Earth's
+  Interior", ed. I. Sunagawa (1984), p. 191, 298K. Compared.
+- COD 9007377: A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005),
+  synchrotron single crystal. Not usable: U23 of O3 is -0.01044 Aa^2
+  with U22=0.00599 and U33=0.00468, which is not positive definite, so
+  NCrystal refuses the CIF (probably -0.00104; listed in
+  UPSTREAM_ERRORS.md). Its cell (289.5 Aa^3) agrees.
+- mp-2895 (CC BY 4.0): CIF and phonon DOS.
+- phonondb mp-2895 (A. Togo, PBEsol, CC BY 4.0):
+  https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0.
+  Mesh 9x13x17, no imaginary modes. Its setting differs from ours by z ->
+  -z (with a shift), found by `phonons.match_setting`.
+- NIST-JANAF table Mg-028: Cp and S.
+- EXFOR: no data. Searched (all processes, all energies) for
+  `MG2SIO4|MG2-SI-O4|FORSTERITE|OLIVINE|MAGNESIUM.?SILICATE` (none), and
+  for Mg and Si compound targets (`12-MG-CMP`, `14-SI-CMP`: only MgO-type
+  and SiC data).
+
+## Structure
+
+Fujino's cell and representative positions, in Pnma:
+
+| Site | x y z |
+| --- | --- |
+| Mg1 | 0 0 0 |
+| Mg2 | 0.27739 1/4 0.99169 |
+| Si | 0.09403 1/4 0.42645 |
+| O1 | 0.09156 1/4 0.76594 |
+| O2 | 0.44705 1/4 0.22164 |
+| O3 | 0.16310 0.03304 0.27751 |
+
+![Structures compared](results/plots/structures.svg)
+
+**uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
+the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
+
+| Site | msd per axis | Anisotropy |
+| --- | --- | --- |
+| Mg1 | 0.00372 0.00492 0.00727 | 0.67 |
+| Mg2 | 0.00455 0.00546 0.00558 | 0.20 |
+| Si | 0.00277 0.00392 0.00398 | 0.34 |
+| O1 | 0.00324 0.00546 0.00630 | 0.61 |
+| O2 | 0.00399 0.00492 0.00595 | 0.40 |
+| O3 | 0.00402 0.00507 0.00712 | 0.57 |
+
+They change the Bragg cross section by 0.18% on average.
+`compare.check_uij` (d>0.8 Aa, 1057 hkl) agrees to 1e-12; negating the
+off-diagonal uij of O gives deviations of 17.
+
+## Dynamics
+
+| | old file | phonondb curve | phonopy | MP | measured |
+| --- | --- | --- | --- | --- | --- |
+| msd Mg at 293K [Aa^2] | 0.00574 | 0.00536 | 0.00525 | | 0.00563 (Fujino), 0.00671 (Takeuchi) |
+| msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00469 |
+| msd O at 293K [Aa^2] | 0.00563 | 0.00530 | 0.00519 | | 0.00530, 0.00662 |
+| mean energy Mg, Si, O [meV] | 38.8, 70.4, 60.1 | 39.6, 71.7, 61.0 | | | |
+| S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (R&H) |
+
+The measured values are the means of Ueq over all atoms of an element.
+Kirfel et al. give 7-16% lower ones (temperature not stated).
+
+![VDOS](results/plots/vdos.svg)
+
+![Heat capacity and entropy](results/plots/thermo.svg)
+
+![msd](results/plots/msd.svg)
+
+The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
+at 15 meV and are extrapolated as E^2 below; they are 2-3% too soft
+against the JANAF entropy from 200 to 800K and give 11% too much heat
+capacity at 100K. The current phonondb curves are closer (1% and 6%).
+The difference is small, and the msd of the file agrees best with Fujino
+et al., so the curves are kept; `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`
+has the phonondb curves instead, for comparison.
+
+## Validation
+
+No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+
+![Cross sections](results/plots/xs.svg)
+
+Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
+capacity and the phonondb VDOS curves.
+
+## Open issues
+
+- VDOS curves of the file or of the current phonondb entry (about 2%
+  apart in phonon energy): for the maintainer, low priority.
+- Kirfel et al. 2005 (UPSTREAM_ERRORS.md): paper not checked.
+- Melting point: 2163K (header) against 2171K (NIST-JANAF).
+
+## References
+
+- K. Fujino, S. Sasaki, Y. Takeuchi, R. Sadanaga, Acta Cryst. B 37, 513
+  (1981), https://doi.org/10.1107/S0567740881003506, COD 9016385.
+- S. Yamazaki, H. Toraya, J. Appl. Cryst. 32, 51 (1999),
+  https://doi.org/10.1107/S0021889898010206, COD 9015658.
+- Y. Takeuchi, in Materials Science of the Earth's Interior, ed. I.
+  Sunagawa (1984), p. 191, COD 9013093.
+- A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005), COD 9007377.
+- R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
+  Mg-028.
+- A. Togo, phonondb, mp-2895,
+  https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0
+- Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569

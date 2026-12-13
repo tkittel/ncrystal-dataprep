@@ -38,6 +38,10 @@ The state of the materials, and what awaits the maintainer.
 | ZnS_sg216_Sphalerite | delivered | a 5.4093 (Skinner 1961), VDOS kept |
 | ZnO_sg186_ZincOxide | delivered | 293K structure of the cited paper (was 473K), VDOS kept |
 | PbF2-beta_sg225_BetaLeadFlouride | delivered | synthetic cell (5.9397), metastable below 583K, VDOS kept |
+| PbO-beta_sg57_Massicot | delivered | Hill 1985 neutron structure (c 0.5% shorter), uij, phase range |
+| ZrO2_sg14_Zirconia | delivered | Howard 1988 cell and citation, uij, phase range |
+| Mg2SiO4_sg62_MagnesiumSilicate | delivered | Fujino 1981 single crystal structure, uij |
+| HfO2_sg14_HafniumOxide | delivered | Ruh and Corfield 1970 cell, Hann 1985 positions, uij, absorption note |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -118,5 +122,9 @@ The state of the materials, and what awaits the maintainer.
   with that msd but not with Cv. Variant in `output/`.
 - ZnO: VDOS 4.4% soft by entropy, Zn msd 28-33% above X-ray values; kept
   until the neutron ADPs (PAPERS_WANTED.md) can be read.
+- ZrO2, Mg2SiO4: VDOS kept; the current phonondb curves fit the measured
+  entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`.
+- HfO2: measured positions of Hann 1985 kept rather than DFT (DFT is
+  offset the same way for ZrO2 against neutron data).
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

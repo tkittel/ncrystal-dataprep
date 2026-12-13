@@ -1,0 +1,75 @@
+{
+ "HfO2_sg14_HafniumOxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1528988.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "cited by the old file, positions used",
+  "origin": "Crystallography Open Database entry 1528988",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1528988.html"
+ },
+ "cod_4001331.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Henderson et al. 2007, compared only",
+  "origin": "Crystallography Open Database entry 4001331",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4001331.html"
+ },
+ "cod_9013470.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ruh and Corfield 1970, single crystal, cell used",
+  "origin": "Crystallography Open Database entry 9013470",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9013470.html"
+ },
+ "exfor_11635007.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Joki et al. 1961 and Moore 1961, natural Hf metal",
+  "origin": "EXFOR subentry 11635007",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/116/11635.json"
+ },
+ "exfor_12083004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Joki et al. 1961 and Moore 1961, natural Hf metal",
+  "origin": "EXFOR subentry 12083004",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/120/12083.json"
+ },
+ "mp-352.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-352",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-352"
+ },
+ "mp-352_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-352",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-352"
+ },
+ "phonondb_mp-352_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9",
+  "note": "positions and uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-352",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9"
+ }
+}

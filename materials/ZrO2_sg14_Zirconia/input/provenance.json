@@ -1,0 +1,73 @@
+{
+ "ZrO2_sg14_Zirconia.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1528984.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "cited by the old file (same positions, another cell)",
+  "origin": "Crystallography Open Database entry 1528984",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1528984.html"
+ },
+ "cod_2300296.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Suzuki-Muresan et al. 2010, powder at 298K, compared only",
+  "origin": "Crystallography Open Database entry 2300296",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2300296.html"
+ },
+ "cod_9007485.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Smith and Newkirk 1965, single crystal, compared only",
+  "origin": "Crystallography Open Database entry 9007485",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007485.html"
+ },
+ "cod_9016714.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Howard et al. 1988, neutron powder, structure used",
+  "origin": "Crystallography Open Database entry 9016714",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9016714.html"
+ },
+ "janaf_O-052.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "ZrO2, monoclinic to 1478K",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/O-052.txt"
+ },
+ "mp-2858.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2858",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2858"
+ },
+ "mp-2858_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-2858",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2858"
+ },
+ "phonondb_mp-2858_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-2858",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db"
+ }
+}
