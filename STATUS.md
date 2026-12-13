@@ -46,6 +46,11 @@ The state of the materials, and what awaits the maintainer.
 | PbO-alpha_sg129_Litharge | delivered | Boher 1985 cell (+1.0% volume), uij, phase range to 762K, VDOS kept (phonondb proposal) |
 | CaCO3_sg62_Aragonite | delivered | Pmcn setting of Antao 2009, uij (MP), metastable note, VDOS kept (MP proposal) |
 | Li3N_sg191_LithiumNitride | delivered | header only (phase range, compatible list, dynamics notes) |
+| TiO2_sg141_Anatase | delivered | uij (phonondb), phase text (metastable), references fixed, VDOS kept (phonondb proposal) |
+| SiO2-alpha_sg154_AlphaQuartz | delivered | uij (phonondb), phase range 0-847K, compatible list fixed, VDOS kept (old curves fit best) |
+| SiO2-beta_sg180_BetaQuartz | delivered | Kihara 1990 structure at 848K (density +0.9%), measured uij, phase range, VDOS kept (too soft) |
+| CaO2H2_sg164_CalciumHydroxide | delivered | measured uij, decomposes at about 790K, title typo, VDOS kept (H msd 4.8x measured) |
+| MgO2H2_sg164_MagnesiumHydroxide | delivered | measured uij of H, decomposes at about 540K, references, VDOS kept (phonondb interim option) |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -132,6 +137,14 @@ The state of the materials, and what awaits the maintainer.
   phonondb (0.0119)? Old curves give 0.0166.
 - PbO-alpha: unscaled phonondb VDOS? Aragonite: MP VDOS?
 - Li3N: old curves kept, no uij (phonondb unstable), mp-2251 dropped.
+- Anatase: phonondb VDOS (msd Ti 0.0055, O 0.0075 against Ueq 0.0058,
+  0.0072, entropy within 3.4%)? Old curves too soft (+3 to +7% by entropy).
+- Beta-quartz: alpha-quartz phonondb curves (entropy within 0.4%, msd
+  below the large anharmonic Ueq), old curves (entropy +8%, O msd 1.9x
+  Ueq), or wait for MD?
+- Ca(OH)2, Mg(OH)2: old H msd 4.8x and 1.7-2x measured. All phonon
+  calculations unstable. Mg(OH)2 phonondb curves better on every check
+  (interim option)? Both need a stable calculation or INS data.
 - HfO2: measured positions of Hann 1985 kept rather than DFT (DFT is
   offset the same way for ZrO2 against neutron data).
 - tk_volatile is removing the embedded dcutoff of 7 stdlib files (CaSiO3,

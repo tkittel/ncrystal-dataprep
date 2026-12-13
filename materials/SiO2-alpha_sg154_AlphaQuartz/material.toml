@@ -1,0 +1,8 @@
+stdlib = [ "SiO2-alpha_sg154_AlphaQuartz.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 33
+changelog = """SiO2-alpha_sg154_AlphaQuartz.ncmat: uij added from phonondb, sites \
+written at their CIF positions, phase range corrected (0 to 847K), \
+compatible entries and references corrected, header updated."""
+nctest_reason = "uij and header for release 5.0.0"

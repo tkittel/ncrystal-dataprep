@@ -1,0 +1,89 @@
+{
+ "SiO2-alpha_sg154_AlphaQuartz.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2100188.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Caspi et al. 2005, compared",
+  "origin": "Crystallography Open Database entry 2100188",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2100188.html"
+ },
+ "cod_2300370.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Lignie et al. 2012, X-ray single crystal, 298K, compared",
+  "origin": "Crystallography Open Database entry 2300370",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2300370.html"
+ },
+ "cod_5000035.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Will et al. 1988, compared",
+  "origin": "Crystallography Open Database entry 5000035",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/5000035.html"
+ },
+ "cod_9000775.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Levien et al. 1980, compared",
+  "origin": "Crystallography Open Database entry 9000775",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9000775.html"
+ },
+ "cod_9005017.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Kihara 1990, X-ray single crystal, 298K, compared",
+  "origin": "Crystallography Open Database entry 9005017",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9005017.html"
+ },
+ "cod_9013321.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Antao et al. 2008, X-ray powder, structure used",
+  "origin": "Crystallography Open Database entry 9013321",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9013321.html"
+ },
+ "janaf_O-037.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "quartz",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/O-037.txt"
+ },
+ "mp-6930.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-6930",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-6930"
+ },
+ "mp-6930_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-6930",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-6930"
+ },
+ "phonondb_mp-7000_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d",
+  "note": "P3_121 (other hand), compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-7000",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d"
+ }
+}

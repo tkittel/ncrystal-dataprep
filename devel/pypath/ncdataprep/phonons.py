@@ -129,7 +129,7 @@ def match_setting( ph, info, tol = 0.03 ):
 
 def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
              rotation = None, cell = None, length = 80.0, de = 0.0005,
-             sigma_thz = 0.08, dos_qmax = 3e6 ):
+             sigma_thz = 0.08, dos_qmax = 3e6, freq_min = 0.05 ):
     # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
     # fractional positions of the sites to analyse, which rotated and plus
     # shift are positions in the unit cell of phonopy (rotation: as from
@@ -141,7 +141,9 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     # site uij (CIF convention), principal axes (with msd from their VDOS as a
     # check) and curves (normalised to 1/eV, on egrid in eV). Element curves
     # use a denser symmetry-reduced mesh (up to dos_qmax q-points times atoms),
-    # as the low energy part matters for the msd.
+    # as the low energy part matters for the msd. Modes below freq_min (THz)
+    # are left out (raise it if phonopy's thermal displacements fail for an
+    # unstable calculation).
     labels = labels or {}
     mesh = mesh_numbers( ph, length )
     ph.run_mesh( mesh, with_eigenvectors = True, is_mesh_symmetry = False,
@@ -153,12 +155,12 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     egrid = np.arange( 0.0, emax + 0.5 * de, de )
     sigma = sigma_thz * THZ2EV
     ph.run_thermal_displacement_matrices( temperatures = [ temperature ],
-                                          freq_min = 0.05 )
+                                          freq_min = freq_min )
     Ucart = ph.thermal_displacement_matrices.thermal_displacement_matrices[0]
     prim, uc = ph.primitive, ph.unitcell
     syms = [ labels.get( s, s ) for s in prim.symbols ]
     kT = _kB * temperature
-    good = f > 0.05
+    good = f > freq_min
 
     def msd_along( k, v ):
         w = np.abs( np.einsum( 'a,qab->qb', v, ev[:, 3*k:3*k+3, :] ) )**2

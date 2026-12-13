@@ -1,0 +1,8 @@
+stdlib = [ "MgO2H2_sg164_MagnesiumHydroxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 36
+changelog = """MgO2H2_sg164_MagnesiumHydroxide.ncmat: measured uij of H added, \
+phase range corrected (decomposes at about 540K), references fixed, header \
+updated (it notes that the VDOS curves are too soft)."""
+nctest_reason = "uij of H and header for release 5.0.0"

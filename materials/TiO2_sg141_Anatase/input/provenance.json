@@ -1,0 +1,73 @@
+{
+ "TiO2_sg141_Anatase.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_5000223.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Horn et al. 1972, 300C, compared",
+  "origin": "Crystallography Open Database entry 5000223",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/5000223.html"
+ },
+ "cod_7206075.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Rezaee et al. 2011, compared",
+  "origin": "Crystallography Open Database entry 7206075",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7206075.html"
+ },
+ "cod_9008213.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Horn et al. 1972, 25C, structure used",
+  "origin": "Crystallography Open Database entry 9008213",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008213.html"
+ },
+ "cod_9015929.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Howard et al. 1991, neutron, displacements compared (the uij columns are mixed up)",
+  "origin": "Crystallography Open Database entry 9015929",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9015929.html"
+ },
+ "janaf_O-042.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "anatase",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/O-042.txt"
+ },
+ "mp-390.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-390",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-390"
+ },
+ "mp-390_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-390",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-390"
+ },
+ "phonondb_mp-390_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1",
+  "note": "compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-390",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1"
+ }
+}

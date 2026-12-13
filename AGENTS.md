@@ -107,7 +107,10 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
 - Shared code for the scripts is in `devel/pypath/ncdataprep/`: `matutils`
   (folders, versions, writing data files), `fetch` (inputs with
   provenance), `phonons` (phonopy analysis: VDOS per element and per axis,
-  uij), `plots`. Grow it when the same need comes up for a second material.
+  uij), `plots`, `compare` (validation data, labels of candidate curves),
+  `digitise`, `review` (the usual steps of produce and plot scripts:
+  standard comparisons and plots with printed summaries). Grow it when the
+  same need comes up for a second material.
 - `input/` holds files from others exactly as obtained, each listed in
   `input/provenance.json` with `origin`, `url` and `terms` (one of
   `checks.TERMS`), and optionally `doi`, `licence_stated_at`, `retrieved`,

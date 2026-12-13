@@ -1,0 +1,10 @@
+stdlib = [ "SiO2-beta_sg180_BetaQuartz.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 34
+report_temps = [ 848, 1000 ]
+changelog = """SiO2-beta_sg180_BetaQuartz.ncmat: structure of Kihara 1990 at 848K \
+(COD 9005025) instead of Wyckoff 1926, volume -0.9%, density +0.9%, \
+measured uij added, phase range corrected (847K to about 1079K), header \
+updated (it notes that the VDOS curves are too soft)."""
+nctest_reason = "new structure and uij for release 5.0.0"

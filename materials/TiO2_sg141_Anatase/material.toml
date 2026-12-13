@@ -1,0 +1,9 @@
+stdlib = [ "TiO2_sg141_Anatase.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 32
+changelog = """TiO2_sg141_Anatase.ncmat: uij added from phonondb, phase text \
+corrected (metastable, transforms to rutile above about 1200K), references \
+and compatible entries corrected, header updated (it notes that the VDOS \
+curves are too soft)."""
+nctest_reason = "uij and header for release 5.0.0"

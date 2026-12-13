@@ -1,0 +1,89 @@
+{
+ "MgO2H2_sg164_MagnesiumHydroxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1000054.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Zigan and Rothbauer 1967, neutron, compared",
+  "origin": "Crystallography Open Database entry 1000054",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1000054.html"
+ },
+ "cod_2101438.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Desgranges et al. 1996, neutron, 298K, H disordered, compared",
+  "origin": "Crystallography Open Database entry 2101438",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2101438.html"
+ },
+ "cod_2101439.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Desgranges et al. 1996, neutron, 70K, compared",
+  "origin": "Crystallography Open Database entry 2101439",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2101439.html"
+ },
+ "cod_9006330.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Catti et al. 1995, neutron powder, structure used",
+  "origin": "Crystallography Open Database entry 9006330",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9006330.html"
+ },
+ "janaf_H-057.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Mg(OH)2 crystal",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/H-057.txt"
+ },
+ "janaf_H-064.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "H2O gas, for the decomposition",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/H-064.txt"
+ },
+ "janaf_Mg-008.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "MgO crystal, for the decomposition",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Mg-008.txt"
+ },
+ "mp-30247.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-30247",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-30247"
+ },
+ "phonondb_mp-30247_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/0cd371ad-3813-43ea-ba14-8aae0c0872b0",
+  "note": "P-3m1, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-30247",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/0cd371ad-3813-43ea-ba14-8aae0c0872b0"
+ },
+ "phonondb_mp-626143_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/fd71244d-b8f1-48b8-908c-21e598d29d8b",
+  "note": "C2, H off the 3-fold axis, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-626143",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/fd71244d-b8f1-48b8-908c-21e598d29d8b"
+ }
+}

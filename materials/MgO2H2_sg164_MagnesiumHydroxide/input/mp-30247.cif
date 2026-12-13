@@ -1,0 +1,37 @@
+# generated using pymatgen
+data_Mg(HO)2
+_symmetry_space_group_name_H-M   C2
+_cell_length_a   5.443761582791178
+_cell_length_b   3.136483340367400
+_cell_length_c   4.613085206388167
+_cell_angle_alpha   90.000000000000000
+_cell_angle_beta   90.166321929179347
+_cell_angle_gamma   90.000000000000000
+_symmetry_Int_Tables_number   5
+_chemical_formula_structural   Mg(HO)2
+_chemical_formula_sum   'Mg2 H4 O4'
+_cell_volume   78.764719014166232
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+  2  '-x, y, -z'
+  3  'x+1/2, y+1/2, z'
+  4  '-x+1/2, y+1/2, -z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Mg  Mg0  2  0.000000000000000  0.940290311124109
+  0.000000000000000  1.0
+  H  H1  4  0.167848266560611  0.436354238955651  0.434377411107562
+  1.0
+  O  O2  4  0.167593891693126  0.439808105482282  0.225509591378461
+  1.0
+
+_[local]_ncrystal_mp_database_code mp-30247

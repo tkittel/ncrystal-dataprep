@@ -1,0 +1,121 @@
+{
+ "CaO2H2_sg164_CalciumHydroxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1000045.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Busing and Levy 1957, compared",
+  "origin": "Crystallography Open Database entry 1000045",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1000045.html"
+ },
+ "cod_1001768.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Desgranges et al. 1993, neutron, H on the 3-fold axis, structure and uij used",
+  "origin": "Crystallography Open Database entry 1001768",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1001768.html"
+ },
+ "cod_1001787.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Desgranges et al. 1993, H disordered off the axis, compared",
+  "origin": "Crystallography Open Database entry 1001787",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1001787.html"
+ },
+ "cod_1008781.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Busing and Levy 1957, neutron, compared",
+  "origin": "Crystallography Open Database entry 1008781",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1008781.html"
+ },
+ "cod_1529752.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Chaix-Pluchery et al. 1987, compared",
+  "origin": "Crystallography Open Database entry 1529752",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1529752.html"
+ },
+ "cod_7020138.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Nielsen et al. 2012, 298K, compared",
+  "origin": "Crystallography Open Database entry 7020138",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7020138.html"
+ },
+ "cod_9000113.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Henderson and Gutowsky 1962, compared",
+  "origin": "Crystallography Open Database entry 9000113",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9000113.html"
+ },
+ "janaf_Ca-020.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Ca(OH)2 crystal",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Ca-020.txt"
+ },
+ "janaf_Ca-027.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "CaO crystal, for the decomposition",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Ca-027.txt"
+ },
+ "janaf_H-064.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "H2O gas, for the decomposition",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/H-064.txt"
+ },
+ "mp-23879.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-23879",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23879"
+ },
+ "mp-23879_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-23879",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23879"
+ },
+ "phonondb_mp-23879_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5",
+  "note": "P-3m1, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23879",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5"
+ },
+ "phonondb_mp-626644_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/5b9a8d57-0582-41cf-8eab-46698beb0ff2",
+  "note": "C2, H off the 3-fold axis, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-626644",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/5b9a8d57-0582-41cf-8eab-46698beb0ff2"
+ }
+}

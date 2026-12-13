@@ -1,0 +1,107 @@
+NCMAT v8
+#
+# Anatase (TiO2, titanium dioxide, tetragonal, SG-141 / I4_1/amd)
+#
+# Anatase is metastable with respect to rutile at all temperatures. On heating
+# it transforms slowly and irreversibly to rutile, above about 1200K when pure,
+# and from about 700K with some impurities (NIST-JANAF).
+#
+# Structure converted from:
+#
+#    "Refinement of the structure of anatase at several temperatures"
+#    Horn, M., Schwerdtfeger, C. F. and Meagher, E. P. [Zeitschrift fur
+#    Kristallographie 136, 1972] (natural crystal from the Lengenbach quarry,
+#    Binnatal, Switzerland, at 25C)
+#    DOI: https://dx.doi.org/10.1524/zkri.1972.136.3-4.273
+#    Crystallography Open Database entry 9008213
+#    https://www.crystallography.net/cod/9008213.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/7206075.html
+#    https://www.materialsproject.org/materials/mp-390
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-390 in phonondb [2]. The mean squared displacements at 293K
+# are 0.0055Aa^2 (Ti) and 0.0075Aa^2 (O), while neutron diffraction [3] gives
+# 0.0058Aa^2 and 0.0072Aa^2. The measured entropy [4] implies phonon energies
+# 3% higher at 298K.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
+#       (mp-390):
+#     https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1
+#  [3]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+#       thermal parameters for rutile and anatase", Acta Crystallographica B
+#       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+#  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-042,
+#       https://doi.org/10.18434/T42S31
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-390 in the
+# current version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+@CELL
+  lengths 3.7842 !! 9.5146
+  angles 90 90 90
+@SPACEGROUP
+  141:1
+@ATOMSITES
+  O 0 0 .2081 uij 0.01258 0.003986 0.006158 0 0 0
+  Ti 0 0 0 uij 0.00535 0.00535 0.005989 0 0 0
+@DYNINFO
+  element O
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.1055
+  vdos_density .0024533 .0033763 .004463 .0056966 .0071337 .0087329 .010523
+     .012534 .014806 .017342 .02027 .023621 .027891 .033402 .037188 .039712 .04239
+     .044991 .048081 .051532 .056631 .065207 .065722 .066727 .12166 .23848 .28921
+     .32964 .38578 .37007 .31934 .26397 .24862 .24666 .29719 .34355 .40613 .60572
+     .63379 .53618 .48519 .41849 .2573 .22544 .20922 .18651 .17497 .16943 .16827
+     .17224 .18308 .2084 .26706 .28612 .23206 .21571 .23047 .26603 .31677 .38733
+     .4803 .50502 .5676 .5779 .58048 .52717 .48133 .45223 .42416 .40072 .38089
+     .36183 .34818 .3402 .33891 .34535 .36956 .41308 .41798 .39609 .34612 .31058
+     .31805 .31316 .29204 .28354 .24316 .23229 .24064 .25205 .23878 .21782 .24566
+     .24177 .27582 .34355 .43266 .41205 .45583 .57456 .62993 .62735 .57044 .50579
+     .49369 .41463 .28792 .30389 .33814 .36518 .39068 .35385 .26989 .27685 .3317
+     .31625 .31058 .36776 .50528 .6956 .65671 .7435 .72006 .44579 .22498 .16941
+     .15424 .1418 .13085 .12076 .11113 .10263 .09503 .089467 .087278 .087201
+     .088566 .091913 .096781 .10348 .1128 .12483 .141 .16289 .1932 .24947 .39686
+     .62915 .99279 1 .41463 .042338 .011205 .012578 .014373 .016503 .018511
+     .020384 .022223 .024193 .026243 .028303 .030595 .032938 .035462 .038372
+     .041205 .044296 .047721 .051249 .055421 .059619 .063945 .069173 .074375
+     .08084 .088231 .096395 .10644 .11877 .13412 .15534 .19055 .24239 .26088
+     .23997 .21787 .21213 .2137 .22104 .23672 .27479 .4463 .57095 .51198 .45738
+     .42879 .41102 .393 .33454 .25679 .073268 .015143 .008326 .0037007 .000641
+     1.3557e-05 0
+@DYNINFO
+  element Ti
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.1055
+  vdos_density .0059872 .008312 .011107 .014359 .018244 .022726 .027952 .03403
+     .04125 .049768 .060105 .072745 .089663 .11283 .13279 .15087 .17168 .19551
+     .22455 .2619 .3192 .42528 .42315 .37166 .36431 .37437 .39508 .43651 .49864
+     .56659 .81223 .97793 .81417 .68912 .55846 .49555 .54007 .75978 1 .97 .46496
+     .28339 .25571 .24197 .22532 .20441 .19342 .18734 .18455 .18624 .19295 .20945
+     .24777 .26558 .24313 .23558 .23964 .2499 .26326 .27855 .30914 .31785 .34533
+     .36276 .35927 .35192 .34553 .34282 .34456 .35463 .34979 .3314 .3223 .31823
+     .31804 .32288 .3405 .36508 .3434 .29423 .27158 .26868 .27604 .28668 .30333r2
+     .28417 .28842 .31552 .35501 .33662 .24545 .16763 .10538 .097522 .10379 .11647
+     .1139 .12455 .15153 .17515 .20248 .20906 .2079 .21293 .21099 .21642 .25184
+     .28107 .3043 .32482 .33624 .34863 .42528 .56252 .38947 .27216 .28513 .33798
+     .36334 .42005 .5633 .45567 .27391 .089257 .018626 .015368 .014133 .013039
+     .012019 .011026 .01005 .0090979 .0083469 .0080159 .007892 .0078397 .0079733
+     .0081281 .0082946 .0085617 .008765 .009007 .0092509 .009487 .010147 .012236
+     .015443 .01826 .014235 .0055478 .00070848 .00058227 .00093825 .0014199
+     .0020887 .0026539 .0030894 .0034611 .0038618 .0042644 .0046477 .0051123
+     .0055594 .006053 .0066647 .0071719 .0077507 .0084127 .009005 .00976 .010407
+     .010871 .011626 .01204 .01282 .013678 .014365 .015323 .016442 .017578 .019088
+     .021254 .024216 .025377 .024623 .023984 .024603 .025958 .027913 .031127
+     .037108 .055865 .068893 .067151 .066551 .067112 .068506 .069125 .054704
+     .036721 .015803 .0074526 .0044928 .0020712 .0003674 7.8591e-06 0

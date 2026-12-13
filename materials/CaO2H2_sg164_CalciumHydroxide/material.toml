@@ -1,0 +1,9 @@
+stdlib = [ "CaO2H2_sg164_CalciumHydroxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 35
+changelog = """CaO2H2_sg164_CalciumHydroxide.ncmat: measured uij added, phase \
+range corrected (decomposes at about 790K), typo in the title and \
+references fixed, header updated (it notes that the VDOS curves are much \
+too soft)."""
+nctest_reason = "uij and header for release 5.0.0"
