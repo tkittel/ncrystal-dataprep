@@ -40,7 +40,7 @@ from ncdataprep import compare, matutils, phonons
 fn = 'Cu2O_sg224_Cuprite.ncmat'
 a = 4.2685
 fractions = { 'Cu' : 2 / 3, 'O' : 1 / 3 }
-e1, e2 = 0.020, 0.040 # eV, see warp()
+e1, e2 = 0.020, 0.040 # eV, see phonons.warp()
 
 header = """
 Cuprite (Cu2O, cubic, SG-224 / Pn-3m)
@@ -113,22 +113,8 @@ def curves():
     return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
              for el in fractions }
 
-def warp( E, s ):
-    # Energies below e1 scaled by s, tapering linearly to 1 at e2.
-    w = np.clip( ( e2 - E ) / ( e2 - e1 ), 0.0, 1.0 )
-    return E * ( 1.0 + ( s - 1.0 ) * w )
-
 def warped( c, s ):
-    # Curve (egrid, density) with energies warped, resampled on a uniform
-    # grid of as many points (density transformed with dE'/dE).
-    ( e0, e1_ ), g = c
-    E = np.linspace( e0, e1_, len( g ) )
-    Ew = warp( E, s )
-    gw = np.asarray( g ) / np.gradient( Ew, E )
-    En = np.linspace( Ew[0], Ew[-1], len( g ) )
-    gn = np.interp( En, Ew, gw )
-    return ( float( En[0] ), float( En[-1] ) ), [
-        float( f'{x:.5g}' ) for x in gn / gn.max() ]
+    return phonons.warped( c, lambda E: phonons.warp( E, s, e1, e2 ) )
 
 def entropy( c, s, t ):
     # Entropy per mol of atoms of the curves c warped with s.

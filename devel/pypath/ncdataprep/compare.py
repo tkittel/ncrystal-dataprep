@@ -48,8 +48,13 @@ def full_vdos( f, element = None ):
                if element in ( None, d.atomData.displayLabel() ) )
     if isinstance( di, NC.Info.DI_VDOSDebye ):
         return debye_vdos( di.debyeTemperature() )
-    e0, e1 = di.vdosOrigEgrid()
-    d = np.asarray( di.vdosOrigDensity() )
+    return full_curve( di.vdosOrigEgrid(), di.vdosOrigDensity() )
+
+def full_curve( egrid, density ):
+    # A VDOS curve as in a data file (egrid (emin,emax), density) from E=0
+    # (as E^2 below emin, as in NCrystal), normalised.
+    e0, e1 = egrid
+    d = np.asarray( density )
     eg = np.linspace( e0, e1, len( d ) )
     lo = np.linspace( 0.0, e0, 50, endpoint = False )
     E = np.concatenate( ( lo, eg ) )

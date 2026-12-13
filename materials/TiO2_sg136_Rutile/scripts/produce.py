@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Writes TiO2_sg136_Rutile.ncmat: structure of Meagher and Lager (1979, COD
+# 9004141) with its representative positions, VDOS curves of the earlier
+# file, and shapes of the displacements (uij) from phonondb
+# (scripts/phonons.py). Also output/ with the proposed dynamics: the VDOS
+# curves of phonondb with the transverse acoustic (TA) energies scaled to
+# the measured ones, and (for comparisons only) without that scaling.
+
+import json
+
+import NCrystal as NC
+import numpy as np
+from phonons import cell, sites, spacegroup
+from scipy.optimize import brentq
+
+from ncdataprep import compare, matutils, phonons
+
+fn = 'TiO2_sg136_Rutile.ncmat'
+fractions = { 'Ti' : 1 / 3, 'O' : 2 / 3 }
+# TA energies (meV) at 300K, inelastic neutron scattering (Traylor et al.
+# 1971), as given in Table II of Lan et al. (2015):
+ta_measured = { 'X' : 12.77, 'Z' : 15.25 }
+e1 = 0.011 # eV, above the highest TA energy of phonondb (10.9meV at A)
+
+header = """
+Rutile (TiO2, titanium dioxide, tetragonal, SG-136 / P4_2/mnm)
+
+Under usual conditions this phase exists from 0 to the melting point at
+2130K (NIST-JANAF).
+
+Structure converted from:
+
+   "Polyhedral thermal expansion in the TiO2 polymorphs: Refinement of the
+    crystal structure of rutile and brookite at high temperature"
+   Meagher, E. P. and Lager, G. A. [The Canadian Mineralogist 17, 1979]
+   (sample at 25C)
+   Crystallography Open Database entry 9004141
+   https://www.crystallography.net/cod/9004141.html
+
+This crystal structure is also compatible with structure obtained from:
+
+COMPATIBLE
+
+DYNAMICS
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
+current version of phonondb [2]. Only the shapes are used, the magnitudes of
+the displacements follow from the VDOS curves.
+"""
+
+dyn_old = """\
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
+have too many and too soft low energy modes of Ti (they start at 4.5meV,
+below which NCrystal extrapolates them as E^2, and the calculated
+transverse acoustic modes are below the measured ones), so that the mean
+squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while
+neutron diffraction [4] gives 0.0061Aa^2 and 0.0046Aa^2.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for TiO2 (mp-2657) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+"""
+
+dyn_new = """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2657 in phonondb [2]. The calculated transverse acoustic
+(TA) modes are too soft: at the zone boundary (X and Z) they are on
+average {s:.2f} times below those measured at 300K [3], as expected for
+these strongly anharmonic modes [4]. Phonon energies below {e1:g}meV (the TA
+modes) are therefore scaled up by {s:.2f}, tapering linearly to no change at
+{e2:.1f}meV, where the taper is chosen to reproduce the measured entropy at
+298.15K [5]. From 100 to 1000K the entropy then implies phonon energies
+within {sd} of the curves (instead of up to {sd0} higher), and the
+mean squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O)
+(instead of {mti0}Aa^2 and {mo0}Aa^2). Neutron diffraction [6] gives
+0.0061Aa^2 and 0.0046Aa^2.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), TiO2
+      (mp-2657):
+    https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+ [3]: Traylor, J. G., Smith, H. G., Nicklow, R. M. and Wilkinson, M. K.,
+      "Lattice Dynamics of Rutile", Physical Review B 3 (1971) 3457,
+      https://doi.org/10.1103/PhysRevB.3.3457
+ [4]: Lan, T. et al., "Phonon quarticity induced by changes in phonon-
+      tracked hybridization during lattice expansion and its stabilization
+      of rutile TiO2", Physical Review B 92 (2015) 054304,
+      https://doi.org/10.1103/PhysRevB.92.054304
+ [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+      J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-043,
+      https://doi.org/10.18434/T42S31
+ [6]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+"""
+
+compatible = ( 'https://www.crystallography.net/cod/9001681.html',
+               'https://www.crystallography.net/cod/9007531.html',
+               'https://www.materialsproject.org/materials/mp-2657' )
+
+def phonopy_results():
+    return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['phonondb']
+
+def uij( site ):
+    # Rounded to 4 digits, with the zeros of the site symmetry exact.
+    return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
+             for u in site['uij'] ]
+
+def site_list( with_uij = True ):
+    # (element, x, y, z[, uij]) of the sites.
+    ph = phonopy_results()['sites']
+    return [ ( lbl, *p, *( [ uij( ph[lbl] ) ] if with_uij else [] ) )
+             for lbl, p in sites.items() ]
+
+def composer( text, with_uij = True ):
+    comp = NC.NCMATComposer()
+    comp.add_comments( [ '<<disableautotitle>>', '',
+                         *text.strip( '\n' ).split( '\n' ) ] )
+    comp.set_cellsg( **cell, spacegroup = spacegroup )
+    comp.set_atomsites( site_list( with_uij ) )
+    return comp
+
+def curves():
+    # VDOS curves of phonondb as in a data file: element -> (egrid, density).
+    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = f.read_text().splitlines()[2].split()[3:]
+    return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
+             for el in fractions }
+
+def ta_scale():
+    # Mean ratio of the measured TA energies to those of phonondb (2
+    # decimals).
+    zb = phonopy_results()['zone_boundary_meV']
+    return round( float( np.mean( [ v / zb[k][0]
+                                    for k, v in ta_measured.items() ] ) ), 2 )
+
+def stretch( c, s, e2 ):
+    # Curve c with energies below e1 scaled by s, linearly to no change at
+    # e2 (the energy e1 goes to s*e1).
+    return phonons.warped( c, lambda E: np.where(
+        e2 > E, np.interp( E, ( 0.0, e1, e2 ), ( 0.0, s * e1, e2 ) ), E ) )
+
+def entropy( c, t ):
+    # Entropy per mol of atoms of the curves c (element -> curve).
+    return sum( fractions[el] * compare.entropy( *compare.full_curve( *cur ),
+                                                 t )
+                for el, cur in c.items() )
+
+def janaf_entropy( t ):
+    T, _, S = compare.janaf( 'O-043' )
+    return S[ np.argmin( np.abs( T - t ) ) ] / 3
+
+def taper( s ):
+    # Upper end (eV, 0.1meV) of the taper matching the NIST-JANAF entropy
+    # at 298.15K.
+    c = curves()
+    return round( brentq( lambda e2: entropy(
+        { el : stretch( v, s, e2 ) for el, v in c.items() }, 298.15 )
+                          - janaf_entropy( 298.15 ), s * e1 + 1e-4, 0.1 ),
+                  4 )
+
+def proposed( s, e2 ):
+    return { el : stretch( v, s, e2 ) for el, v in curves().items() }
+
+def msd( comp ):
+    info = comp.load( 'temp=293K;comp=bragg' ).info
+    return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
+             for ai in info.atominfos }
+
+def with_curves( comp, c ):
+    for el, v in c.items():
+        comp.set_dyninfo_vdos( el, *v )
+    return comp
+
+def with_old_curves( comp ):
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    for di in old.dyninfos:
+        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
+                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    return comp
+
+def text( dyn ):
+    return header.replace( 'COMPATIBLE', '\n'.join(
+        f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
+
+def main():
+    m = msd( with_old_curves( composer( '' ) ) )
+    comp = with_old_curves( composer( text( dyn_old.format(
+        mti = m['Ti'], mo = m['O'] ) ) ) )
+    matutils.write_ncmat( comp, fn )
+    s = ta_scale()
+    e2 = taper( s )
+    c, c0 = proposed( s, e2 ), curves()
+    m, m0 = ( msd( with_curves( composer( '' ), x ) ) for x in ( c, c0 ) )
+    sdev, sdev0 = ( max( abs( entropy( x, t ) - janaf_entropy( t ) )
+                         / ( 3 * compare.R )
+                         for t in ( 100, 200, 298.15, 500, 1000 ) )
+                    for x in ( c, c0 ) )
+    comp = with_curves( composer( text( dyn_new.format(
+        s = s, e1 = 1e3 * e1, e2 = 1e3 * e2, sd = f'{sdev:.1%}',
+        sd0 = f'{sdev0:.0%}', mti = m['Ti'], mo = m['O'], mti0 = m0['Ti'],
+        mo0 = m0['O'] ) ) ), c )
+    matutils.write_ncmat( comp, fn, where = 'output' )
+    comp = with_curves( composer(
+        'As output/TiO2_sg136_Rutile.ncmat, with the VDOS curves of\n'
+        'phonondb not scaled.' ), c0 )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_unscaled.ncmat' ),
+                          where = 'output' )
+
+if __name__ == '__main__':
+    main()

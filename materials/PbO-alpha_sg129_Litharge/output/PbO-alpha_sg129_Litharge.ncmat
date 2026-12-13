@@ -1,0 +1,100 @@
+NCMAT v8
+#
+# Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+#
+# Under usual conditions this phase is stable up to 762K, where it turns into
+# beta-PbO (massicot), see NIST-JANAF and:
+#
+#   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
+#   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+#
+# Below 208K the structure is slightly distorted (incommensurately
+# modulated), see:
+#
+#   Moreau, J., Kiat, J. M., Garnier, P. and Calvarin, G., "Incommensurate
+#   phase in lead monoxide alpha-PbO below 208K", Physical Review B 39
+#   (1989) 10296
+#
+# Structure converted from:
+#
+#    "Monoxyde quadratique PbO alpha(I): Description de la transition
+#     structurale ferroelastique"
+#    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
+#    Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
+#    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
+#    Crystallography Open Database entry 9012701
+#    https://www.crystallography.net/cod/9012701.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012700.html
+#    https://www.crystallography.net/cod/9012697.html
+#    https://www.crystallography.net/cod/2310434.html
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-19921 in phonondb [2]. The mean squared displacements
+# at 293K are 0.0178Aa^2 (Pb) and 0.0208Aa^2 (O), while neutron diffraction
+# at 300K [3] gives 0.0185Aa^2 and 0.0236Aa^2, and the measured entropy [4]
+# implies phonon energies 2.6% higher than those of the curves at 298K.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), PbO
+#       (mp-19921):
+#     https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
+#  [3]: The paper of the structure reference above, its neutron
+#       diffraction data at 300K (COD 9012697).
+#  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-005,
+#       https://doi.org/10.18434/T42S31
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-19921 in the
+# current version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+@CELL
+  lengths 3.9744 !! 5.0219
+  angles 90 90 90
+@SPACEGROUP
+  129:2
+@ATOMSITES
+  O 1/4 3/4 0 uij 0.01515 0.01515 0.02994 0 0 0
+  Pb 1/4 1/4 .2356 uij 0.01759 0.01759 0.01654 0 0 0
+@DYNINFO
+  element O
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0595
+  vdos_density .028295 .052632 .084983 .089868 .080828 .088013 .11046 .10639
+     .073394 .053891 .037401 .025099 .015642 .014904 .01652 .018825 .021738
+     .022086 .021656 .020861 .019205 .016573 .012359 .0048477 .001574 .001457
+     .0014932 .0016073 .0018974 .002548 .0044834 .0036109 .0003654 6.947e-06
+     9.1391e-09 3.9454e-13 4.2003e-19 9.7467e-27 5.0265e-32 5.6325e-23 1.2366e-15
+     5.5182e-10 5.4156e-06 .0014245 .017881 .041242 .061589 .084421 .11613 .17219
+     .21722 .22053 .20927 .21755 .23543 .25662 .28974 .32401 .36424 .41722 .47086
+     .46921 .43361 .42036 .4207 .42831 .44139 .4596 .48278 .51076 .5447 .58808
+     .64917 .72285 .8043 .94834 1 .85762 .71407 .79719 .66772 .50828 .46275 .4596
+     .47036 .49272 .49437 .42781 .38278 .31656 .32434 .36738 .4096 .46192 .54205
+     .58079 .48974 .36242 .29387 .2952 .3096 .33295 .36805 .41573 .46821 .53344
+     .62136 .71076 .78262 .81523 .80596 .90596 .62566 .11472 .0016323 0
+@DYNINFO
+  element Pb
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0595
+  vdos_density .13229 .24179 .39577 .41722 .37371 .41415 .53658 .54418 .39804
+     .31109 .23646 .19338 .16838 .20594 .27806 .39559 .54375 .51244 .43768 .38811
+     .35178 .32647 .29951 .1905 .13793 .15625 .18499 .2269 .29553 .44191 1 .84743
+     .14675 .0074816 1.9357e-05 1.3199e-09 1.9608e-15 5.8903e-23 3.682e-32
+     2.568e-24 5.6299e-17 2.5074e-11 2.4522e-07 6.3971e-05 .00078554 .0017304
+     .0024375 .0031336 .0039939 .0053382 .0060962 .0060098 .005935 .0059933
+     .0061703 .0064706 .0069547 .0074449 .0080699 .009087 .010123 .0095711
+     .0081556 .0073652 .006924 .0066483 .0064828 .0063971 .0063909 .0064645
+     .0066299 .0069301 .0074387 .0079963 .0084191 .0090319 .0092218 .0082659
+     .0069608 .0064706 .0062194 .0059835 .005856 .0058376 .0060355 .0065074
+     .0065441 .0047567 .0032365 .0023689 .0022708 .0024148 .0025478 .0027488
+     .0030184 .0030919 .0028468 .0025876 .0024841 .0025846 .0027739 .0030846
+     .0036109 .0043928 .0051985 .0061949 .0075858 .0088419 .0096201 .0094608
+     .0080025 .0076654 .0050613 .00088603 1.1526e-05 0

@@ -1,0 +1,81 @@
+{
+ "TiO2_sg136_Rutile.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1534781.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Seki et al. 1984, listed by the old file, compared",
+  "origin": "Crystallography Open Database entry 1534781",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1534781.html"
+ },
+ "cod_9001681.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Swope et al. 1995, synthetic, 300K, displacements compared",
+  "origin": "Crystallography Open Database entry 9001681",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9001681.html"
+ },
+ "cod_9004141.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Meagher and Lager 1979, 25C, structure used",
+  "origin": "Crystallography Open Database entry 9004141",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9004141.html"
+ },
+ "cod_9007531.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Baur and Khan 1971, compared",
+  "origin": "Crystallography Open Database entry 9007531",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007531.html"
+ },
+ "cod_9015662.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Howard et al. 1991, neutron, displacements compared (the uij columns are mixed up)",
+  "origin": "Crystallography Open Database entry 9015662",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9015662.html"
+ },
+ "janaf_O-043.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "rutile",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/O-043.txt"
+ },
+ "mp-2657.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2657",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2657"
+ },
+ "mp-2657_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-2657",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2657"
+ },
+ "phonondb_mp-2657_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388",
+  "note": "compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-2657",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388"
+ }
+}

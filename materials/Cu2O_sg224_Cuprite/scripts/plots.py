@@ -290,7 +290,7 @@ def summary():
 
 def taper_check():
     # Scale factor and msd at 293K with other energies of the taper of
-    # produce.warp (the default 20 to 40 meV).
+    # phonons.warp in produce (the default 20 to 40 meV).
     e = ( produce.e1, produce.e2 )
     for produce.e1, produce.e2 in ( ( .015, .030 ), e, ( .025, .050 ) ):
         s = produce.scale()

@@ -116,12 +116,17 @@ def mp_force_constants( prov, mpid, method = 'pheasy', note = None ):
     # Force constants (eV/Aa^2) of the phonons of a Materials Project entry
     # (needs MATERIALSPROJECT_USER_API_KEY), with the cell (rows, Aa), species,
     # positions and supercell matrix they belong to, in
-    # mp-<id>_force_constants.json.xz (for phonons.load_mp).
+    # mp-<id>_force_constants.json.xz (for phonons.load_mp). The cell is that
+    # of the phonon document of the same method (an entry can also have an
+    # older one, e.g. dfpt, with another cell).
     import lzma
 
     from mp_api.client import MPRester
     with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
-        doc = m.materials.phonon.search( material_ids = [ f'mp-{mpid}' ] )[0]
+        doc = next( d for d in m.materials.phonon.search(
+            material_ids = [ f'mp-{mpid}' ] )
+                    if str( getattr( d.phonon_method, 'value',
+                                     d.phonon_method ) ) == method )
         fc = m.materials.phonon.get_forceconstants_from_material_id(
             f'mp-{mpid}', method )
     s = doc.structure

@@ -1,0 +1,81 @@
+{
+ "CaCO3_sg62_Aragonite.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2100187.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Caspi et al. 2005, compared",
+  "origin": "Crystallography Open Database entry 2100187",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2100187.html"
+ },
+ "cod_4001361.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Pokroy et al. 2007, geological, displacements compared",
+  "origin": "Crystallography Open Database entry 4001361",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4001361.html"
+ },
+ "cod_4001363.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Pokroy et al. 2007, geological, annealed, compared",
+  "origin": "Crystallography Open Database entry 4001363",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4001363.html"
+ },
+ "cod_5000085.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "de Villiers 1971, displacements compared",
+  "origin": "Crystallography Open Database entry 5000085",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/5000085.html"
+ },
+ "cod_9000229.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Dal Negro and Ungaretti 1971, displacements compared",
+  "origin": "Crystallography Open Database entry 9000229",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9000229.html"
+ },
+ "cod_9013799.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Antao and Hassan 2009, single crystal, structure used",
+  "origin": "Crystallography Open Database entry 9013799",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9013799.html"
+ },
+ "mp-4626.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-4626",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-4626"
+ },
+ "mp-4626_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-4626",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-4626"
+ },
+ "phonondb_mp-4626_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937",
+  "note": "compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-4626",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937"
+ }
+}

@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Writes Li3N_sg191_LithiumNitride.ncmat: structure of Kawada et al. (1986,
+# COD 1544904), with the VDOS curves of the earlier file and no uij (see
+# README.md). Also output/ with the VDOS curves of phonondb, for comparisons
+# only.
+
+import NCrystal as NC
+from phonons import cell, element, sites, spacegroup
+
+from ncdataprep import compare, matutils, phonons
+
+fn = 'Li3N_sg191_LithiumNitride.ncmat'
+
+header = """
+Lithium Nitride (Li3N, alpha-Li3N, hexagonal, SG-191 / P6/mmm)
+
+Under usual conditions this phase exists from 0 to the melting point near
+1086K.
+
+Structure converted from:
+
+   "Time-of-flight neutron diffraction study of Li3N at high temperature"
+   Kawada, I. et al. [Mineralogical Journal 13, 1986] (sample at 20C)
+   DOI: https://dx.doi.org/10.2465/minerj.13.28
+   Crystallography Open Database entry 1544904
+   https://www.crystallography.net/cod/1544904.html
+
+This crystal structure is also compatible with structure obtained from:
+
+COMPATIBLE
+
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
+current version of the calculation [2] has unstable (imaginary) modes.
+The mean squared displacements at 293K are {mli}Aa^2 (Li) and {mn}Aa^2
+(N), while the structure reference gives 0.011Aa^2 and 0.008Aa^2 (with
+large uncertainties), and the measured entropy [4] implies phonon
+energies {sd} higher than those of the curves at 298K.
+
+The displacements are anisotropic (Li at 1/3,2/3,0 more along c), but no
+uij are given: the measured ones are uncertain, and the calculated ones
+unreliable.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for Li3N (mp-2251) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+      J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Li-034,
+      https://doi.org/10.18434/T42S31
+"""
+
+compatible = ( 'https://www.crystallography.net/cod/4002499.html', )
+
+def site_list():
+    # (element, x, y, z) of the sites (no uij).
+    return [ ( element( lbl ), *p ) for lbl, p in sites.items() ]
+
+def composer( text ):
+    comp = NC.NCMATComposer()
+    comp.add_comments( [ '<<disableautotitle>>', '',
+                         *text.strip( '\n' ).split( '\n' ) ] )
+    comp.set_cellsg( **cell, spacegroup = spacegroup )
+    comp.set_atomsites( site_list() )
+    return comp
+
+def with_old_curves( comp ):
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    for di in old.dyninfos:
+        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
+                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    return comp
+
+def dynamics( comp ):
+    # msd at 293K, and the change of phonon energies implied by the entropy
+    # at 298.15K, of a composer with VDOS curves.
+    info = comp.load( 'temp=293K;comp=bragg' ).info
+    s = sum( di.fraction * compare.entropy( *compare.full_curve(
+        di.vdosOrigEgrid(), di.vdosOrigDensity() ), 298.15 )
+             for di in info.dyninfos )
+    _, _, S = compare.janaf( 'Li-034', 298.15, 298.15 )
+    d = ( s - S[0] / 4 ) / ( 3 * compare.R )
+    return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
+             for ai in info.atominfos } | { 'sd' : f'{d:.1%}' }
+
+def main():
+    d = dynamics( with_old_curves( composer( '' ) ) )
+    text = header.replace( 'COMPATIBLE', '\n'.join(
+        f'   {u}' for u in compatible ) ).format(
+            mli = d['Li'], mn = d['N'], sd = d['sd'] )
+    matutils.write_ncmat( with_old_curves( composer( text ) ), fn )
+    comp = composer( 'As the stdlib file, with the VDOS curves of the current\n'
+                     'version of phonondb (scripts/phonons.py).' )
+    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = curves.read_text().splitlines()[2].split()[3:]
+    for el in ( 'Li', 'N' ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
+            curves, keys.index( el ) + 1 ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
+
+if __name__ == '__main__':
+    main()

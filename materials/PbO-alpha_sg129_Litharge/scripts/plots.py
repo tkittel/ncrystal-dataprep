@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Plots for the README: Bragg cross sections of the structures compared (also
+# without uij), Pb-O distances, VDOS curves (of the file and of phonondb),
+# heat capacity and entropy against NIST-JANAF, msd against the measured
+# displacements, and total cross sections of the old, new and proposed
+# file. Also a check of the uij
+# orientation with independent structure factors, and the validation data
+# for ncrystal-datalib.
+
+import json
+
+import NCrystal as NC
+import numpy as np
+import produce
+from produce import fn
+
+from ncdataprep import compare, matutils, plots
+
+name = 'alpha-PbO'
+mpid = 19921
+uuid = 'f4723f6f-8050-49d9-909c-68196ed68b1b'
+janaf_table = 'O-005'
+elements = ( 'Pb', 'O' )
+hall = 408
+cifs = ( ( 'COD 9012701 (Boher 1985, X-ray)', 'cod_9012701.cif' ),
+         ( 'COD 9012700 (Boher 1985, X-ray, cryostat)', 'cod_9012700.cif' ),
+         ( 'COD 9012697 (Boher 1985, neutron, Cmma)', 'cod_9012697.cif' ),
+         ( 'COD 2310434 (Leciejewicz 1961, neutron)', 'cod_2310434.cif' ),
+         ( 'mp-19921 (relaxed)', 'mp-19921.cif' ) )
+ref_index = 3
+bonds = ( ( 'Pb', 'O', 4 ), )
+# Uiso or Ueq (Aa^2) of the CIF files:
+measured = ( ( 'Boher 1985, X-ray (Uiso)', 295,
+               { 'Pb' : 0.0152, 'O' : 0.01013 } ),
+             ( 'Boher 1985, neutron (Ueq)', 300,
+               { 'Pb' : 0.0185, 'O' : 0.0236 } ) )
+
+def files():
+    out = matutils.subdir( 'output' )
+    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
+             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (phonondb)', out / fn ) )
+
+def load( f, cfg = '' ):
+    return NC.load( f'{f};temp=293.15K{cfg}' )
+
+def read_curves( key ):
+    f = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
+    keys = f.read_text().splitlines()[2].split()[3:]
+    data = np.loadtxt( f )
+    return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
+
+def phonondb():
+    return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['phonondb']
+
+def without_uij():
+    # The new file without uij (isotropic displacements).
+    new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    c = produce.composer( '', with_uij = False )
+    c.transfer_dyninfo_objects( new, strict = True )
+    return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
+
+def structures():
+    # (label, loaded material, line style) of the new and old file and of
+    # the CIF files, all with the dynamics of the new file.
+    inp = matutils.subdir( 'input' )
+    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    out = [ ( 'new file', new, '-' ),
+            ( 'new file without uij', without_uij(), '-.' ),
+            ( 'old file (Leciejewicz 1961)', load( inp / fn, ';comp=bragg' ),
+              '-' ) ]
+    for lbl, f in cifs:
+        out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ),
+                      '--' if f.startswith( 'mp-' ) else ':' ) )
+    return out
+
+def print_distances( structs ):
+    for lbl, m, _ in structs:
+        i = m.info
+        si = i.structure_info
+        txt = ', '.join(
+            f'{a}-{b} {d.min():.3f}-{d.max():.3f} (mean {d.mean():.4f})'
+            for a, b, n in bonds for d in [ compare.neighbours( i, a, b,
+                                                                 n ) ] )
+        print( f'{lbl}: a={si["a"]:.5g} c={si["c"]:.5g} V='
+               f'{si["volume"]:.3f}Aa^3, density {i.density:.4f}, {txt} Aa' )
+
+def plot_structures( plt, structs ):
+    wl = np.linspace( 0.5, 6.0, 551 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
+                             layout = 'constrained' )
+    ref = structs[ref_index][1].scatter.xsect( wl = wl )
+    for i, ( lbl, m, ls ) in enumerate( structs ):
+        xs = m.scatter.xsect( wl = wl )
+        axs[0].plot( wl, xs, ls, lw = 1, color = f'C{i}', label = lbl )
+        if i != ref_index:
+            axs[1].plot( wl, xs - ref, ls, lw = 1, color = f'C{i}' )
+            print( f'Bragg cross section of {lbl}: mean |difference| to '
+                   f'{structs[ref_index][0]} '
+                   f'{np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-6Aa)' )
+    a, b = ( m.scatter.xsect( wl = wl ) for _, m, _ in structs[:2] )
+    print( 'Bragg cross section without uij: mean |difference| to the new '
+           f'file {np.abs( b - a ).mean() / a.mean():.2%} (0.5-6Aa)' )
+    axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
+    axs[0].set_title( f'{name} at 293.15 K, structures compared' )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].set_ylabel( 'Difference [barn/atom]' )
+    axs[1].set_title( f'Difference to {structs[ref_index][0]}', loc = 'left',
+                      fontsize = 8 )
+    axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
+    axs[1].set_xlim( wl[0], wl[-1] )
+    plots.save( fig, 'structures.svg' )
+
+def check_uij():
+    # Structure factors of the new file against an independent sum over the
+    # listed sites and uij (operations of spglib), also with U11 and U33 of
+    # O swapped (to show that the check is sensitive to them).
+    f = matutils.subdir( 'results' ) / fn
+    s = [ ( el, p, u ) for el, *p, u in produce.site_list() ]
+    flip = [ ( el, p, [ u[2], u[2], u[0], *u[3:] ] if el == 'O' else u )
+             for el, p, u in s ]
+    for lbl, ss in ( ( 'as listed', s ), ( 'U11, U33 of O swapped', flip ) ):
+        dev, n = compare.check_uij( f, ss, hall, dcutoff = 0.5 )
+        print( f'uij check, {lbl}: max deviation of F^2 {dev:.1e} ({n} hkl,'
+               ' d>0.5Aa)' )
+
+def plot_vdos( plt ):
+    E, ph = read_curves( 'phonondb' )
+    old = matutils.subdir( 'input' ) / fn
+    n = len( elements ) + 1
+    fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.0 * n ), sharex = True,
+                             layout = 'constrained' )
+    tot = {}
+    for ax, e in zip( axs, elements, strict = False ):
+        for lbl, ( x, g ) in (
+                ( 'file (phonondb 2018 and OCLIMAX, Ramic)',
+                  compare.full_vdos( old, e ) ),
+                ( 'phonondb (PBEsol, current version), proposed',
+                  ( E, ph[e] ) ) ):
+            ax.plot( 1e3 * x, g / 1e3, lw = 1, label = lbl )
+            tot[lbl] = tot.get( lbl, 0.0 ) + 0.5 * np.interp(
+                E, x, g, right = 0.0 )
+        ax.set_title( e, loc = 'left' )
+    for lbl, g in tot.items():
+        axs[-1].plot( 1e3 * E, g / 1e3, lw = 1, label = lbl )
+    axs[-1].set_title( 'Total', loc = 'left' )
+    for ax in axs:
+        ax.set_ylabel( 'VDOS [1/meV]' )
+        ax.legend( frameon = False, fontsize = 7 )
+        ax.set_ylim( 0, None )
+    axs[-1].set_xlabel( 'Energy [meV]' )
+    axs[-1].set_xlim( 0, 70 )
+    plots.save( fig, 'vdos.svg' )
+
+def msd_at( f, t ):
+    info = NC.createInfo( f'{f};temp={t}K' )
+    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
+
+def plot_msd( plt ):
+    T = np.linspace( 5, 800, 60 )
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+    ph = phonondb()['elements']
+    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
+                             layout = 'constrained', sharey = True )
+    for ax, e in zip( axs, elements, strict = True ):
+        for ( lbl, m ), ls in zip( msd.items(), ( '-', '-' ),
+                                   strict = True ):
+            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
+        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
+                 label = 'phonondb (phonopy)' )
+        for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
+            ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
+                     color = 'C3', label = lbl )
+        ax.set_title( e, loc = 'left' )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.set_xlim( 0, T[-1] )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    axs[0].set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'msd.svg' )
+
+def plot_xs( plt ):
+    # Total cross sections of the old, new and proposed file, at 293.15 and
+    # 77 K.
+    wl = np.linspace( 0.3, 8.0, 386 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
+                             layout = 'constrained' )
+    for i, t in enumerate( ( '293.15K', '77K' ) ):
+        for ( lbl, f ), ls in zip( files()[:3], ( '--', '-', ':' ),
+                                   strict = True ):
+            for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
+                m = NC.load( f'{f};temp={t}{cfg}' )
+                ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
+                         lw = 1, label = f'{lbl}, {t}' )
+    axs[0].set_title( 'Polycrystal', loc = 'left' )
+    axs[1].set_title( 'Without Bragg scattering (single crystal off Bragg '
+                      'peaks)', loc = 'left' )
+    for ax in axs:
+        ax.set_xlabel( 'Neutron wavelength [Aa]' )
+        ax.set_ylabel( 'Total cross section [barn/atom]' )
+        ax.set_xlim( wl[0], wl[-1] )
+        ax.set_ylim( 0, None )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'xs.svg' )
+
+def summary():
+    for lbl, f in files():
+        info = NC.createInfo( f'{f};temp=293.15K' )
+        msd = ', '.join( f'{ai.atomData.displayLabel()} {ai.msd:.5f}'
+                         for ai in info.atominfos )
+        print( f'{lbl}: density {info.density:.4f} g/cm3, msd at 293.15K'
+               f' [Aa^2]: {msd}' )
+        for e in elements:
+            E, g = compare.full_vdos( f, e )
+            print( f'  {e}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
+                   ' meV' )
+        s = compare.entropy_file( f, [ 298.15 ] )[0]
+        print( f'  S at 298.15K {s:.3f} J/(K mol atoms)' )
+    d = phonondb()
+    print( f'phonondb: mesh {d["mesh"]}, {d["n_imaginary"]} imaginary '
+           f'frequencies (lowest {d["min_frequency_THz"]:.3f} THz), cell '
+           f'{d["cell"]}' )
+    for e, v in d['elements'].items():
+        print( f'phonondb (phonopy), {e}: msd at 293K {v["msd"]:.5f} Aa^2, '
+               f'mean energy {1e3 * v["mean_energy"]:.2f} meV' )
+    for lbl, s in d['sites'].items():
+        print( f'phonondb, {lbl}: uij {[ round( x, 5 ) for x in s["uij"] ]}, '
+               'anisotropy '
+               f'{matutils.anisotropy( [ v["U"] for v in s["axes"] ] ):.3f}'
+               ', msd per axis ' + ' '.join(
+                   f'{v["U"]:.5f} {v["name"]}' for v in s['axes'] ) )
+
+def export_vdos():
+    E, ph = read_curves( 'phonondb' )
+    compare.export_vdos( fn, [ {
+        'label' : 'phonondb (PBEsol)', 'element' : e,
+        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
+                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
+                     'partial DOS with phonopy in ncrystal-dataprep '
+                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
+        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+
+def plot_thermo():
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 700 )
+    dev = compare.plot_thermo( files()[1:], T, cp / 2, S / 2,
+                               'NIST-JANAF (red PbO)', 762 )
+    for lbl, ( dc, ds ) in dev.items():
+        print( f'{lbl}: Cv/Cp-1 and phonon energies from entropy at',
+               ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
+                          in zip( T, dc, ds, strict = True )
+                          if t in ( 100, 200, 298.15, 500, 700 ) ) )
+
+def export():
+    # Validation data for ncrystal-datalib (proposals/ of this repository).
+    compare.export_janaf( janaf_table, natoms = 2, formula = 'PbO',
+                          tmax = 700 )
+    export_vdos()
+
+def main():
+    plt = plots.plt()
+    structs = structures()
+    print_distances( structs )
+    plot_structures( plt, structs )
+    check_uij()
+    plot_vdos( plt )
+    plot_thermo()
+    plot_msd( plt )
+    plot_xs( plt )
+    export()
+    summary()
+
+if __name__ == '__main__':
+    main()

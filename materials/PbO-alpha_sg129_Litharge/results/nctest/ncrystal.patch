@@ -1,0 +1,1376 @@
+diff --git a/data/PbO-alpha_sg129_Litharge.ncmat b/data/PbO-alpha_sg129_Litharge.ncmat
+index 3498bf4..4193b23 100644
+--- a/data/PbO-alpha_sg129_Litharge.ncmat
++++ b/data/PbO-alpha_sg129_Litharge.ncmat
+@@ -1,84 +1,113 @@
+ NCMAT v8
+ #
+-# Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
++# Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+ #
+-# This phase exists at lower temperatures and pressures, around 763-873K it
+-# transitions into the beta phase (PbO-beta, Massicot). For more details about
+-# the phase change, see:
++# Under usual conditions this phase is stable up to 762K, where it turns into
++# beta-PbO (massicot), see NIST-JANAF and:
+ #
+-#   Risold, D., J. Nagata and R. Suzuki. "Thermodynamic description of the
+-#   Pb-O system." Journal of Phase Equilibria 19 (1998): 213-233.
++#   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
++#   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Below 208K the structure is slightly distorted (incommensurately
++# modulated), see:
+ #
+-#    "On the crystal structure of tetragonal (red) Pb O"
+-#    Leciejewicz, J. (1961)
+-#    Crystallography Open Database entry 2310434
+-#    https://www.crystallography.net/cod/2310434.html
++#   Moreau, J., Kiat, J. M., Garnier, P. and Calvarin, G., "Incommensurate
++#   phase in lead monoxide alpha-PbO below 208K", Physical Review B 39
++#   (1989) 10296
++#
++# Structure converted from:
++#
++#    "Monoxyde quadratique PbO alpha(I): Description de la transition
++#     structurale ferroelastique"
++#    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
++#    Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
++#    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
++#    Crystallography Open Database entry 9012701
++#    https://www.crystallography.net/cod/9012701.html
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-19921
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012700.html
++#    https://www.crystallography.net/cod/9012697.html
++#    https://www.crystallography.net/cod/2310434.html
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
++# start at 1.5meV with densities which NCrystal extrapolates (as E^2) to
++# too many modes below 2meV, so that the mean squared displacements at 293K
++# are 0.0236Aa^2 (Pb) and 0.0276Aa^2 (O), while neutron diffraction at 300K [4]
++# gives 0.0185Aa^2 and 0.0236Aa^2. The measured entropy [5] implies phonon
++# energies 5.5% higher than those of the curves at 298K.
+ #
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for PbO taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d019/mp-19921.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for PbO (mp-19921) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#  [4]: The paper of the structure reference above, its neutron
++#       diffraction data at 300K (COD 9012697).
++#  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
++#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-005,
++#       https://doi.org/10.18434/T42S31
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-19921 in the
++# current version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
+ #
+ @CELL
+-  lengths 3.96 !! 5.01
++  lengths 3.9744 !! 5.0219
+   angles 90 90 90
+ @SPACEGROUP
+   129:2
+ @ATOMSITES
+-  Pb 1/4 1/4 .237
+-  O 1/4 3/4 0
++  O 1/4 3/4 0 uij 0.01515 0.01515 0.02994 0 0 0
++  Pb 1/4 1/4 .2356 uij 0.01759 0.01759 0.01654 0 0 0
+ @DYNINFO
+-  element  O
++  element O
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .00149995 0.06249788305785124
++  type vdos
++  vdos_egrid 0.00149995 0.062497883057851
+   vdos_density .0364341 .0564437 .0837397 .0999171 .0809833 .0907708 .105559
+-   .119692 .107028 .0834001 .0489347 .032962 .0223626 .0156788 .0174003 .0187014
+-   .0243162 .0258831 .0247759 .0237526 .019747 .019352 .0168924 .0115706
+-   .00361959 .00158011 .00129035 .00178232 .00137351 .00254111 .00439506
+-   .00564326 .00146391 .000116298 5.15938e-06 4.93828e-08 2.90054e-11
+-   6.07908e-12 5.45796e-08 3.64799e-05 .00187553 .0104113 .024074 .0471433
+-   .0657598 .0918021 .106995 .129832 .222599 .230182 .186669 .181019 .179574
+-   .217278 .266166 .246392 .259585 .30933 .308335 .322132 .447763 .636132
+-   .688558 .540053 .544134 .572618 .482857 .466004 .504258 .561705 .61724
+-   .683522 .685344 .718123 .783846 .873731 .965435 1 .873214 .823279 .82401
+-   .693837 .555393 .502625 .533392 .512169 .485493 .472038 .487071 .454373
+-   .442602 .45195 .52063 .566159 .60094 .644747 .543958 .389252 .319781 .323021
+-   .335074 .362067 .400058 .460152 .547725 .566381 .581562 .610668 .627184
+-   .668817 .707103 .714887 .705045 .609379 .388534 .16045 .0473765 .0177943
+-   .00887627 .00532521 .00261185 .000582437 0
++     .119692 .107028 .0834001 .0489347 .032962 .0223626 .0156788 .0174003 .0187014
++     .0243162 .0258831 .0247759 .0237526 .019747 .019352 .0168924 .0115706
++     .00361959 .00158011 .00129035 .00178232 .00137351 .00254111 .00439506
++     .00564326 .00146391 .000116298 5.15938e-06 4.93828e-08 2.90054e-11
++     6.07908e-12 5.45796e-08 3.64799e-05 .00187553 .0104113 .024074 .0471433
++     .0657598 .0918021 .106995 .129832 .222599 .230182 .186669 .181019 .179574
++     .217278 .266166 .246392 .259585 .30933 .308335 .322132 .447763 .636132
++     .688558 .540053 .544134 .572618 .482857 .466004 .504258 .561705 .61724
++     .683522 .685344 .718123 .783846 .873731 .965435 1 .873214 .823279 .82401
++     .693837 .555393 .502625 .533392 .512169 .485493 .472038 .487071 .454373
++     .442602 .45195 .52063 .566159 .60094 .644747 .543958 .389252 .319781 .323021
++     .335074 .362067 .400058 .460152 .547725 .566381 .581562 .610668 .627184
++     .668817 .707103 .714887 .705045 .609379 .388534 .16045 .0473765 .0177943
++     .00887627 .00532521 .00261185 .000582437 0
+ @DYNINFO
+-  element  Pb
++  element Pb
+   fraction 1/2
+-  type     vdos
+-  vdos_egrid .00149995 0.06249788305785124
++  type vdos
++  vdos_egrid 0.00149995 0.062497883057851
+   vdos_density .115693 .185644 .279933 .33016 .268647 .297067 .35642 .424183
+-   .395934 .337149 .214331 .166852 .148235 .134729 .190617 .253912 .41273
+-   .487474 .390771 .323547 .272156 .266446 .24817 .233205 .125249 .114957
+-   .101708 .149734 .157045 .246344 .507076 1 .349529 .0436433 .00220626
+-   2.15715e-05 1.26852e-08 1.47097e-13 1.32073e-09 8.83076e-07 4.56018e-05
+-   .000263166 .000669636 .00132218 .00151463 .00181857 .0022395 .0021088
+-   .00293739 .00345464 .00328147 .00324956 .00369324 .00418337 .00380555
+-   .00438274 .00462243 .00524823 .0051128 .00544926 .00733918 .0101822 .0103966
+-   .00853695 .00753396 .00706846 .00584807 .00564126 .00530966 .00577646
+-   .00636765 .00613575 .00573584 .0061382 .00634646 .00626179 .00599087
+-   .00666158 .00561909 .00472533 .00495315 .00472812 .00436498 .00435397
+-   .00441649 .00399125 .00386135 .00368617 .00325258 .00299945 .00292721
+-   .00294666 .00316285 .00300181 .00271448 .00261843 .00225852 .00192743
+-   .00199554 .00222691 .00242814 .00272976 .0029924 .00352409 .0042765 .00436474
+-   .00443689 .00466406 .00478297 .0049459 .00487462 .00453292 .00412822
+-   .00335411 .00218128 .00111856 .000557863 .000324109 .00017747 .000107268
+-   5.26182e-05 1.17335e-05 0
++     .395934 .337149 .214331 .166852 .148235 .134729 .190617 .253912 .41273
++     .487474 .390771 .323547 .272156 .266446 .24817 .233205 .125249 .114957
++     .101708 .149734 .157045 .246344 .507076 1 .349529 .0436433 .00220626
++     2.15715e-05 1.26852e-08 1.47097e-13 1.32073e-09 8.83076e-07 4.56018e-05
++     .000263166 .000669636 .00132218 .00151463 .00181857 .0022395 .0021088
++     .00293739 .00345464 .00328147 .00324956 .00369324 .00418337 .00380555
++     .00438274 .00462243 .00524823 .0051128 .00544926 .00733918 .0101822 .0103966
++     .00853695 .00753396 .00706846 .00584807 .00564126 .00530966 .00577646
++     .00636765 .00613575 .00573584 .0061382 .00634646 .00626179 .00599087
++     .00666158 .00561909 .00472533 .00495315 .00472812 .00436498 .00435397
++     .00441649 .00399125 .00386135 .00368617 .00325258 .00299945 .00292721
++     .00294666 .00316285 .00300181 .00271448 .00261843 .00225852 .00192743
++     .00199554 .00222691 .00242814 .00272976 .0029924 .00352409 .0042765 .00436474
++     .00443689 .00466406 .00478297 .0049459 .00487462 .00453292 .00412822
++     .00335411 .00218128 .00111856 .000557863 .000324109 .00017747 .000107268
++     5.26182e-05 1.17335e-05 0
+diff --git a/tests/scripts/atomsites.log b/tests/scripts/atomsites.log
+index 8bc8786..4dbfd9a 100644
+--- a/tests/scripts/atomsites.log
++++ b/tests/scripts/atomsites.log
+@@ -6,7 +6,7 @@ Al2O3_sg167_Corundum.ncmat (setting 167:h):
+   Al   (0, 0, 0.14782) multiplicity 12
+ PbO-alpha_sg129_Litharge.ncmat (setting 129:2):
+   O    (0.25, 0.75, 0) multiplicity 2
+-  Pb   (0.25, 0.25, 0.237) multiplicity 2
++  Pb   (0.25, 0.25, 0.2356) multiplicity 2
+ Without space group: sites unknown
+ Multiphase, structure query: Info object is multi-phase, but structure info is only available for single-phase objects
+ Multiphase, sites query: Info object is multi-phase, but atom info is only available for single-phase objects
+diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
+index eaa2495..4079734 100644
+--- a/tests/scripts/ncmat2hkl.log
++++ b/tests/scripts/ncmat2hkl.log
+@@ -1787,37 +1787,66 @@ STDOUT>#
+ STDOUT># orighdr : Original file had the following comments at the top:
+ STDOUT># orighdr :
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
++STDOUT># orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
+-STDOUT># orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about
+-STDOUT># orighdr : # the phase change, see:
++STDOUT># orighdr : # Under usual conditions this phase is stable up to 762K, where it turns into
++STDOUT># orighdr : # beta-PbO (massicot), see NIST-JANAF and:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #   Risold, D., J. Nagata and R. Suzuki. "Thermodynamic description of the
+-STDOUT># orighdr : #   Pb-O system." Journal of Phase Equilibria 19 (1998): 213-233.
++STDOUT># orighdr : #   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
++STDOUT># orighdr : #   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++STDOUT># orighdr : # Below 208K the structure is slightly distorted (incommensurately
++STDOUT># orighdr : # modulated), see:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #    "On the crystal structure of tetragonal (red) Pb O"
+-STDOUT># orighdr : #    Leciejewicz, J. (1961)
+-STDOUT># orighdr : #    Crystallography Open Database entry 2310434
+-STDOUT># orighdr : #    https://www.crystallography.net/cod/2310434.html
++STDOUT># orighdr : #   Moreau, J., Kiat, J. M., Garnier, P. and Calvarin, G., "Incommensurate
++STDOUT># orighdr : #   phase in lead monoxide alpha-PbO below 208K", Physical Review B 39
++STDOUT># orighdr : #   (1989) 10296
++STDOUT># orighdr : #
++STDOUT># orighdr : # Structure converted from:
++STDOUT># orighdr : #
++STDOUT># orighdr : #    "Monoxyde quadratique PbO alpha(I): Description de la transition
++STDOUT># orighdr : #     structurale ferroelastique"
++STDOUT># orighdr : #    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
++STDOUT># orighdr : #    Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
++STDOUT># orighdr : #    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
++STDOUT># orighdr : #    Crystallography Open Database entry 9012701
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012701.html
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from
+-STDOUT># orighdr : # https://www.materialsproject.org/materials/mp-19921
++STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from:
++STDOUT># orighdr : #
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012700.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012697.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/2310434.html
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-STDOUT># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++STDOUT># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
++STDOUT># orighdr : # start at 1.5meV with densities which NCrystal extrapolates (as E^2) to
++STDOUT># orighdr : # too many modes below 2meV, so that the mean squared displacements at 293K
++STDOUT># orighdr : # are 0.0236Aa^2 (Pb) and 0.0276Aa^2 (O), while neutron diffraction at 300K [4]
++STDOUT># orighdr : # gives 0.0185Aa^2 and 0.0236Aa^2. The measured entropy [5] implies phonon
++STDOUT># orighdr : # energies 5.5% higher than those of the curves at 298K.
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # References:
+ STDOUT># orighdr : #  [1]: "First principles phonon calculations in materials science",
+ STDOUT># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-STDOUT># orighdr : #  [2]: Kyoto University database of phonon calculations.
+-STDOUT># orighdr : #       Files for PbO taken from:
+-STDOUT># orighdr : #       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d019/mp-19921.html
+-STDOUT># orighdr : #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-STDOUT># orighdr : #       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-STDOUT># orighdr : #       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++STDOUT># orighdr : #  [2]: Kyoto University database of phonon calculations (phonondb), files
++STDOUT># orighdr : #       for PbO (mp-19921) of its version of 2018-04-17. A later version is
++STDOUT># orighdr : #       at:
++STDOUT># orighdr : #     https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
++STDOUT># orighdr : #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++STDOUT># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++STDOUT># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
++STDOUT># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
++STDOUT># orighdr : #  [4]: The paper of the structure reference above, its neutron
++STDOUT># orighdr : #       diffraction data at 300K (COD 9012697).
++STDOUT># orighdr : #  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
++STDOUT># orighdr : #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-005,
++STDOUT># orighdr : #       https://doi.org/10.18434/T42S31
++STDOUT># orighdr : #
++STDOUT># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
++STDOUT># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-19921 in the
++STDOUT># orighdr : # current version of phonondb [2]. Only the shapes are used, the magnitudes of
++STDOUT># orighdr : # the displacements follow from the VDOS curves.
+ STDOUT># orighdr : #
+ STDOUT>#
+ STDOUT>#
+@@ -1827,17 +1856,17 @@ STDOUT># temperature 293.15 [kelvin]
+ STDOUT>#
+ STDOUT># spacegroup 129
+ STDOUT># spacegroup_setting 129:2
+-STDOUT># lattice_a 3.96 [Aa]
+-STDOUT># lattice_b 3.96 [Aa]
+-STDOUT># lattice_c 5.01 [Aa]
++STDOUT># lattice_a 3.9744 [Aa]
++STDOUT># lattice_b 3.9744 [Aa]
++STDOUT># lattice_c 5.0219 [Aa]
+ STDOUT># lattice_aa 90 [degrees]
+ STDOUT># lattice_bb 90 [degrees]
+ STDOUT># lattice_cc 90 [degrees]
+-STDOUT># Vc 78.564816 [Aa^3]
++STDOUT># Vc 79.325206032384 [Aa^3]
+ STDOUT>#
+ STDOUT># multiplicity 4 [atoms/unit cell]
+-STDOUT># density 9.4357566159876 [g/cm^3]
+-STDOUT># number_density 0.050913375778796 [atoms/Aa^3]
++STDOUT># density 9.3453079977278 [g/cm^3]
++STDOUT># number_density 0.050425333889042 [atoms/Aa^3]
+ STDOUT># weight 446.4324244042 [g/mol of entire unit cell]
+ STDOUT># average_mass 111.60810610105 [average atomic g/mol]
+ STDOUT>#
+@@ -1847,64 +1876,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
+ STDOUT>#
+ STDOUT># formula OPb
+ STDOUT># nformula_per_unitcell 2
+-STDOUT># debye_temperature 154.85649622758 [kelvin, weighted by sigma_b]
+-STDOUT>#
+-STDOUT># column_h  1
+-STDOUT># column_k  2
+-STDOUT># column_l  3
+-STDOUT># column_j  4  multiplicity
+-STDOUT># column_d  5  [d-spacing in Aa]
+-STDOUT># column_F2 6  [norm of scattering factor |F|^2 in barn]
+-STDOUT># unit_F2 barn
+-STDOUT>#
+-STDOUT>#   h   k   l  j                d               F2
+-STDOUT>    0   0   1  2             5.01      1.654668039
+-STDOUT>    1   0   1  8      3.106706664      3.191668573
+-STDOUT>    1   1   0  4      2.800142853     0.4760326197
+-STDOUT>    0   0   2  2            2.505     0.4346198501
+-STDOUT>    1   1   1  8      2.444275663     0.8417871508
+-STDOUT>    1   0   2  8      2.116996421     0.0760449846
+-STDOUT>    2   0   0  4             1.98      7.185659343
+-STDOUT>    1   1   2  8      1.866959021      6.847584706
+-STDOUT>    2   0   1  8      1.841409887      1.259249776
+-STDOUT>    0   0   3  2             1.67     0.3231400803
+-STDOUT>    2   1   1 16      1.669717862      2.517474713
+-STDOUT>    2   0   2  8      1.553353332     0.3654087019
+-STDOUT>    1   0   3  8      1.538765112      2.248063158
+-STDOUT>    2   1   2 16      1.446079159    0.05998158061
+-STDOUT>    1   1   3  8      1.434287308      1.574018697
+-STDOUT>    2   2   0  4      1.400071427      5.582298739
+-STDOUT>    2   2   1  8      1.348408914     0.9584080763
+-STDOUT>    2   0   3  8      1.276565361     0.2379702585
+-STDOUT>    3   0   1  8      1.276439327      1.985694563
+-STDOUT>    0   0   4  2           1.2525      4.599014716
+-STDOUT>    3   1   0  8      1.252261953     0.3342944323
+-STDOUT>    2   2   2  8      1.222137832     0.3062379859
+-STDOUT>    2   1   3 16      1.214994788      1.773192305
+-STDOUT>    3   1   1 16      1.214886123     0.4767066228
+-STDOUT>    1   0   4  8      1.194191254     0.1898183238
+-STDOUT>    3   0   2  8      1.167788538    0.04731133857
+-STDOUT>    1   1   4  8      1.143334613     0.2333044064
+-STDOUT>    3   1   2 16      1.120099715      4.132608237
+-STDOUT>    2   2   3  8      1.072904351     0.1750757017
+-STDOUT>    3   2   1 16      1.072829523      1.566245284
+-STDOUT>    2   0   4  8      1.058498211      3.572005804
+-STDOUT>    3   0   3  8      1.035568888      1.398631057
+-STDOUT>    2   1   4 16      1.022597167     0.1497219461
+-STDOUT>    3   2   2 16      1.005871838    0.03731750205
+-STDOUT>    0   0   5  2            1.002      1.310284869
+-STDOUT>    3   1   3 16      1.001878108     0.9247468754
+-STDOUT>    4   0   0  4             0.99      3.370981154
+-STDOUT>    1   0   5  8     0.9713862267      1.111913734
+-STDOUT>    4   0   1  8     0.9712196525      0.555319221
+-STDOUT>    1   1   5  8     0.9434172283     0.0347363455
+-STDOUT>    4   1   1 16       0.94326463      1.235398603
+-STDOUT>    2   2   4  8     0.9334795106        2.7748762
+-STDOUT>    3   3   0  4     0.9333809512     0.2321121095
+-STDOUT>    4   0   2  8     0.9207049437     0.2132418021
+-STDOUT>    3   2   3 16     0.9176392319      1.103190459
+-STDOUT>    3   3   1  8     0.9175924147     0.2697926988
+-STDOUT>    3   0   4  8     0.9085771871     0.1180953488
++STDOUT><<<SNIPPED 54 LINES, MD5=a7e3726f3d2a74ad1053df6de391724e>>>
++STDOUT>    4   0   2  8     0.9238958499     0.1544798758
++STDOUT>    3   3   1  8      0.920890226     0.3676561444
++STDOUT>    3   2   3 16     0.9206262299      1.093472319
++STDOUT>    3   0   4  8     0.9112776111      0.146610626
+ ===============================================================================================================================
+ 
+ ====================================================================================================
+@@ -1922,7 +1898,7 @@ NCrystal: Normalising provided HKL list with 47 entries
+ ----------------------------------------------------------------------------------------------------
+ Data source: foo.laz
+ ----------------------------------------------------------------------------------------------------
+-Density : 9.43576 g/cm3, 0.0509134 atoms/Aa^3
++Density : 9.34531 g/cm3, 0.0504253 atoms/Aa^3
+ ----------------------------------------------------------------------------------------------------
+ Composition (by mole): 50% O 50% Pb
+ ----------------------------------------------------------------------------------------------------
+@@ -1936,16 +1912,16 @@ Averaged quantities:
+    Atomic mass               : 111.608u
+    Absorption XS at 2200m/s  : 0.085595 barn
+    Free scattering XS        : 7.37819 barn
+-   Scattering length density : 3.87145 10^-6/Aa^2
++   Scattering length density : 3.83434 10^-6/Aa^2
+ ----------------------------------------------------------------------------------------------------
+ Temperature : 293.15 kelvin
+ ----------------------------------------------------------------------------------------------------
+ State of matter: Solid (crystalline)
+ ----------------------------------------------------------------------------------------------------
+ Space group             : 129 (setting 129:2)
+-Lattice spacings   [Aa] : 3.96 3.96 5.01
++Lattice spacings   [Aa] : 3.9744 3.9744 5.0219
+ Lattice angles    [deg] : 90 90 90
+-Unit cell volume [Aa^3] : 78.5648
++Unit cell volume [Aa^3] : 79.3252
+ Atoms / unit cell       : 4
+ ----------------------------------------------------------------------------------------------------
+ Dynamic info for O (50%):
+@@ -1959,53 +1935,53 @@ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   1       5.01    2     1.65467     (0,0,1)
+-  1   0   1    3.10671    8     3.19167     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
+-  1   1   0    2.80014    4    0.476033     (1,1,0) (1,-1,0)
+-  0   0   2      2.505    2     0.43462     (0,0,2)
+-  1   1   1    2.44428    8    0.841787     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
+-  1   0   2      2.117    8    0.076045     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
+-  2   0   0       1.98    4     7.18566     (2,0,0) (0,2,0)
+-  1   1   2    1.86696    8     6.84758     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
+-  2   0   1    1.84141    8     1.25925     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
+-  0   0   3       1.67    2     0.32314     (0,0,3)
+-  2   1   1    1.66972   16     2.51747     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
+-  2   0   2    1.55335    8    0.365409     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
+-  1   0   3    1.53877    8     2.24806     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
+-  2   1   2    1.44608   16   0.0599816     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
+-  1   1   3    1.43429    8     1.57402     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
+-  2   2   0    1.40007    4      5.5823     (2,2,0) (2,-2,0)
+-  2   2   1    1.34841    8    0.958408     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
+-  2   0   3    1.27657    8     0.23797     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
+-  3   0   1    1.27644    8     1.98569     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
+-  0   0   4     1.2525    2     4.59901     (0,0,4)
+-  3   1   0    1.25226    8    0.334294     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
+-  2   2   2    1.22214    8    0.306238     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
+-  2   1   3    1.21499   16     1.77319     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
+-  3   1   1    1.21489   16    0.476707     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
+-  1   0   4    1.19419    8    0.189818     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
+-  3   0   2    1.16779    8   0.0473113     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
+-  1   1   4    1.14333    8    0.233304     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
+-  3   1   2     1.1201   16     4.13261     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
+-  2   2   3     1.0729    8    0.175076     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
+-  3   2   1    1.07283   16     1.56625     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
+-  2   0   4     1.0585    8     3.57201     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
+-  3   0   3    1.03557    8     1.39863     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
+-  2   1   4     1.0226   16    0.149722     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
+-  3   2   2    1.00587   16   0.0373175     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
+-  0   0   5      1.002    2     1.31028     (0,0,5)
+-  3   1   3    1.00188   16    0.924747     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
+-  4   0   0       0.99    4     3.37098     (4,0,0) (0,4,0)
+-  1   0   5   0.971386    8     1.11191     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
+-  4   0   1    0.97122    8    0.555319     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
+-  1   1   5   0.943417    8   0.0347363     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
+-  4   1   1   0.943265   16      1.2354     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
+-  2   2   4    0.93348    8     2.77488     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
+-  3   3   0   0.933381    4    0.232112     (3,3,0) (3,-3,0)
+-  4   0   2   0.920705    8    0.213242     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
+-  3   2   3   0.917639   16     1.10319     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
+-  3   3   1   0.917592    8    0.269793     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
+-  3   0   4   0.908577    8    0.118095     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
++  0   0   1     5.0219    2     1.66615     (0,0,1)
++  1   0   1     3.1165    8     3.18972     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
++  1   1   0    2.81033    4    0.448297     (1,1,0) (1,-1,0)
++  0   0   2    2.51095    2    0.494955     (0,0,2)
++  1   1   1    2.45243    8     0.82737     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
++  1   0   2    2.12279    8   0.0936707     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
++  2   0   0     1.9872    4     7.36521     (2,0,0) (0,2,0)
++  1   1   2    1.87244    8       6.718     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
++  2   0   1    1.84779    8     1.34748     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
++  2   1   1    1.67556   16     2.50823     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
++  0   0   3    1.67397    2    0.192282     (0,0,3)
++  2   0   2    1.55825    8    0.371093     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
++  1   0   3    1.54271    8     2.24885     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
++  2   1   2    1.45073   16   0.0736579     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
++  1   1   3    1.43817    8     1.51174     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
++  2   2   0    1.40516    4     5.86434     (2,2,0) (2,-2,0)
++  2   2   1    1.35319    8     1.08983     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
++  3   0   1    1.28098    8     1.97235     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
++  2   0   3    1.28027    8    0.161084     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
++  3   1   0    1.25682    8    0.248141     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
++  0   0   4    1.25547    2     4.07508     (0,0,4)
++  2   2   2    1.22621    8    0.277681     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
++  3   1   1    1.21921   16    0.551643     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
++  2   1   3     1.2186   16     1.76838     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
++  1   0   4    1.19716    8    0.237101     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
++  3   0   2    1.17171    8   0.0579209     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
++  1   1   4    1.14629    8    0.348088     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
++  3   1   2    1.12389   16     4.25631     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
++  3   2   1    1.07667   16     1.55096     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
++  2   2   3    1.07625    8    0.134817     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
++  2   0   4    1.06139    8     3.24028     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
++  3   0   3    1.03883    8     1.39057     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
++  2   1   4    1.02546   16    0.186445     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
++  3   2   2    1.00932   16   0.0455461     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
++  3   1   3    1.00507   16    0.976276     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
++  0   0   5    1.00438    2     1.09647     (0,0,5)
++  4   0   0     0.9936    4     3.71919     (4,0,0) (0,4,0)
++  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
++  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
++  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
++  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
++  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
++  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
++  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
++  3   3   1    0.92089    8    0.367656     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
++  3   2   3   0.920626   16     1.09347     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
++  3   0   4   0.911278    8    0.146611     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -2017,9 +1993,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+ ====================================================================================================
+ 
+ 
+-PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
++PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
+ XS max-abs-diff converted laz vs. original < 1e-07?: yes
+-SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
++SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
+ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+ 
+ ====================================================================================================
+@@ -2043,37 +2019,66 @@ STDOUT>#
+ STDOUT># orighdr : Original file had the following comments at the top:
+ STDOUT># orighdr :
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
++STDOUT># orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
+-STDOUT># orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about
+-STDOUT># orighdr : # the phase change, see:
++STDOUT># orighdr : # Under usual conditions this phase is stable up to 762K, where it turns into
++STDOUT># orighdr : # beta-PbO (massicot), see NIST-JANAF and:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #   Risold, D., J. Nagata and R. Suzuki. "Thermodynamic description of the
+-STDOUT># orighdr : #   Pb-O system." Journal of Phase Equilibria 19 (1998): 213-233.
++STDOUT># orighdr : #   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
++STDOUT># orighdr : #   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++STDOUT># orighdr : # Below 208K the structure is slightly distorted (incommensurately
++STDOUT># orighdr : # modulated), see:
+ STDOUT># orighdr : #
+-STDOUT># orighdr : #    "On the crystal structure of tetragonal (red) Pb O"
+-STDOUT># orighdr : #    Leciejewicz, J. (1961)
+-STDOUT># orighdr : #    Crystallography Open Database entry 2310434
+-STDOUT># orighdr : #    https://www.crystallography.net/cod/2310434.html
++STDOUT># orighdr : #   Moreau, J., Kiat, J. M., Garnier, P. and Calvarin, G., "Incommensurate
++STDOUT># orighdr : #   phase in lead monoxide alpha-PbO below 208K", Physical Review B 39
++STDOUT># orighdr : #   (1989) 10296
++STDOUT># orighdr : #
++STDOUT># orighdr : # Structure converted from:
++STDOUT># orighdr : #
++STDOUT># orighdr : #    "Monoxyde quadratique PbO alpha(I): Description de la transition
++STDOUT># orighdr : #     structurale ferroelastique"
++STDOUT># orighdr : #    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
++STDOUT># orighdr : #    Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
++STDOUT># orighdr : #    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
++STDOUT># orighdr : #    Crystallography Open Database entry 9012701
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012701.html
+ STDOUT># orighdr : #
+-STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from
+-STDOUT># orighdr : # https://www.materialsproject.org/materials/mp-19921
++STDOUT># orighdr : # This crystal structure is also compatible with structure obtained from:
++STDOUT># orighdr : #
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012700.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/9012697.html
++STDOUT># orighdr : #    https://www.crystallography.net/cod/2310434.html
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-STDOUT># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++STDOUT># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
++STDOUT># orighdr : # start at 1.5meV with densities which NCrystal extrapolates (as E^2) to
++STDOUT># orighdr : # too many modes below 2meV, so that the mean squared displacements at 293K
++STDOUT># orighdr : # are 0.0236Aa^2 (Pb) and 0.0276Aa^2 (O), while neutron diffraction at 300K [4]
++STDOUT># orighdr : # gives 0.0185Aa^2 and 0.0236Aa^2. The measured entropy [5] implies phonon
++STDOUT># orighdr : # energies 5.5% higher than those of the curves at 298K.
+ STDOUT># orighdr : #
+ STDOUT># orighdr : # References:
+ STDOUT># orighdr : #  [1]: "First principles phonon calculations in materials science",
+ STDOUT># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-STDOUT># orighdr : #  [2]: Kyoto University database of phonon calculations.
+-STDOUT># orighdr : #       Files for PbO taken from:
+-STDOUT># orighdr : #       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d019/mp-19921.html
+-STDOUT># orighdr : #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-STDOUT># orighdr : #       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-STDOUT># orighdr : #       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++STDOUT># orighdr : #  [2]: Kyoto University database of phonon calculations (phonondb), files
++STDOUT># orighdr : #       for PbO (mp-19921) of its version of 2018-04-17. A later version is
++STDOUT># orighdr : #       at:
++STDOUT># orighdr : #     https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
++STDOUT># orighdr : #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++STDOUT># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++STDOUT># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
++STDOUT># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
++STDOUT># orighdr : #  [4]: The paper of the structure reference above, its neutron
++STDOUT># orighdr : #       diffraction data at 300K (COD 9012697).
++STDOUT># orighdr : #  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
++STDOUT># orighdr : #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-005,
++STDOUT># orighdr : #       https://doi.org/10.18434/T42S31
++STDOUT># orighdr : #
++STDOUT># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
++STDOUT># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-19921 in the
++STDOUT># orighdr : # current version of phonondb [2]. Only the shapes are used, the magnitudes of
++STDOUT># orighdr : # the displacements follow from the VDOS curves.
+ STDOUT># orighdr : #
+ STDOUT>#
+ STDOUT>#
+@@ -2083,17 +2088,17 @@ STDOUT># temperature 293.15 [kelvin]
+ STDOUT>#
+ STDOUT># spacegroup 129
+ STDOUT># spacegroup_setting 129:2
+-STDOUT># lattice_a 3.96 [Aa]
+-STDOUT># lattice_b 3.96 [Aa]
+-STDOUT># lattice_c 5.01 [Aa]
++STDOUT># lattice_a 3.9744 [Aa]
++STDOUT># lattice_b 3.9744 [Aa]
++STDOUT># lattice_c 5.0219 [Aa]
+ STDOUT># lattice_aa 90 [degrees]
+ STDOUT># lattice_bb 90 [degrees]
+ STDOUT># lattice_cc 90 [degrees]
+-STDOUT># Vc 78.564816 [Aa^3]
++STDOUT># Vc 79.325206032384 [Aa^3]
+ STDOUT>#
+ STDOUT># multiplicity 4 [atoms/unit cell]
+-STDOUT># density 9.4357566159876 [g/cm^3]
+-STDOUT># number_density 0.050913375778796 [atoms/Aa^3]
++STDOUT># density 9.3453079977278 [g/cm^3]
++STDOUT># number_density 0.050425333889042 [atoms/Aa^3]
+ STDOUT># weight 446.4324244042 [g/mol of entire unit cell]
+ STDOUT># average_mass 111.60810610105 [average atomic g/mol]
+ STDOUT>#
+@@ -2103,40 +2108,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
+ STDOUT>#
+ STDOUT># formula OPb
+ STDOUT># nformula_per_unitcell 2
+-STDOUT># debye_temperature 154.85649622758 [kelvin, weighted by sigma_b]
+-STDOUT>#
+-STDOUT># column_h  1
+-STDOUT># column_k  2
+-STDOUT># column_l  3
+-STDOUT># column_j  4  multiplicity
+-STDOUT># column_d  5  [d-spacing in Aa]
+-STDOUT># column_F2 6  [norm of scattering factor |F|^2 in barn]
+-STDOUT># unit_F2 barn
+-STDOUT>#
+-STDOUT>#   h   k   l  j                d               F2
+-STDOUT>    0   0   1  1             5.01      1.654668039
+-STDOUT>    0   0  -1  1             5.01      1.654668039
+-STDOUT>    1   0   1  1      3.106706664      3.191668573
+-STDOUT>   -1   0  -1  1      3.106706664      3.191668573
+-STDOUT>    1   0  -1  1      3.106706664      3.191668573
+-STDOUT>   -1   0   1  1      3.106706664      3.191668573
+-STDOUT>    0   1   1  1      3.106706664      3.191668573
+-STDOUT>    0  -1  -1  1      3.106706664      3.191668573
+-STDOUT>    0   1  -1  1      3.106706664      3.191668573
+-STDOUT>    0  -1   1  1      3.106706664      3.191668573
+-STDOUT>    1   1   0  1      2.800142853     0.4760326197
+-STDOUT>   -1  -1   0  1      2.800142853     0.4760326197
+-STDOUT>    1  -1   0  1      2.800142853     0.4760326197
+-STDOUT>   -1   1   0  1      2.800142853     0.4760326197
+-STDOUT>    0   0   2  1            2.505     0.4346198501
+-STDOUT>    0   0  -2  1            2.505     0.4346198501
+-STDOUT>    1   1   1  1      2.444275663     0.8417871508
+-STDOUT>   -1  -1  -1  1      2.444275663     0.8417871508
+-STDOUT>   <<<SNIPPED 392 LINES, MD5=6a8e5b9cbdfecc26833f90c7ad3c5595>>>
+-STDOUT>    0   3   4  1     0.9085771871     0.1180953488
+-STDOUT>    0  -3  -4  1     0.9085771871     0.1180953488
+-STDOUT>    0   3  -4  1     0.9085771871     0.1180953488
+-STDOUT>    0  -3   4  1     0.9085771871     0.1180953488
++STDOUT><<<SNIPPED 421 LINES, MD5=6b029c50042ee3f90175b2ddeaab45d3>>>
++STDOUT>    0   3   4  1     0.9112776111      0.146610626
++STDOUT>    0  -3  -4  1     0.9112776111      0.146610626
++STDOUT>    0   3  -4  1     0.9112776111      0.146610626
++STDOUT>    0  -3   4  1     0.9112776111      0.146610626
+ ===============================================================================================================================
+ 
+ ====================================================================================================
+@@ -2154,7 +2130,7 @@ NCrystal: Trimming and normalising provided HKL list from 414 to 47 entries
+ ----------------------------------------------------------------------------------------------------
+ Data source: foo.lau
+ ----------------------------------------------------------------------------------------------------
+-Density : 9.43576 g/cm3, 0.0509134 atoms/Aa^3
++Density : 9.34531 g/cm3, 0.0504253 atoms/Aa^3
+ ----------------------------------------------------------------------------------------------------
+ Composition (by mole): 50% O 50% Pb
+ ----------------------------------------------------------------------------------------------------
+@@ -2168,16 +2144,16 @@ Averaged quantities:
+    Atomic mass               : 111.608u
+    Absorption XS at 2200m/s  : 0.085595 barn
+    Free scattering XS        : 7.37819 barn
+-   Scattering length density : 3.87145 10^-6/Aa^2
++   Scattering length density : 3.83434 10^-6/Aa^2
+ ----------------------------------------------------------------------------------------------------
+ Temperature : 293.15 kelvin
+ ----------------------------------------------------------------------------------------------------
+ State of matter: Solid (crystalline)
+ ----------------------------------------------------------------------------------------------------
+ Space group             : 129 (setting 129:2)
+-Lattice spacings   [Aa] : 3.96 3.96 5.01
++Lattice spacings   [Aa] : 3.9744 3.9744 5.0219
+ Lattice angles    [deg] : 90 90 90
+-Unit cell volume [Aa^3] : 78.5648
++Unit cell volume [Aa^3] : 79.3252
+ Atoms / unit cell       : 4
+ ----------------------------------------------------------------------------------------------------
+ Dynamic info for O (50%):
+@@ -2191,53 +2167,53 @@ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   1       5.01    2     1.65467     (0,0,1)
+-  1   0   1    3.10671    8     3.19167     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
+-  1   1   0    2.80014    4    0.476033     (1,1,0) (1,-1,0)
+-  0   0   2      2.505    2     0.43462     (0,0,2)
+-  1   1   1    2.44428    8    0.841787     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
+-  1   0   2      2.117    8    0.076045     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
+-  2   0   0       1.98    4     7.18566     (2,0,0) (0,2,0)
+-  1   1   2    1.86696    8     6.84758     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
+-  2   0   1    1.84141    8     1.25925     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
+-  0   0   3       1.67    2     0.32314     (0,0,3)
+-  2   1   1    1.66972   16     2.51747     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
+-  2   0   2    1.55335    8    0.365409     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
+-  1   0   3    1.53877    8     2.24806     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
+-  2   1   2    1.44608   16   0.0599816     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
+-  1   1   3    1.43429    8     1.57402     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
+-  2   2   0    1.40007    4      5.5823     (2,2,0) (2,-2,0)
+-  2   2   1    1.34841    8    0.958408     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
+-  2   0   3    1.27657    8     0.23797     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
+-  3   0   1    1.27644    8     1.98569     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
+-  0   0   4     1.2525    2     4.59901     (0,0,4)
+-  3   1   0    1.25226    8    0.334294     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
+-  2   2   2    1.22214    8    0.306238     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
+-  2   1   3    1.21499   16     1.77319     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
+-  3   1   1    1.21489   16    0.476707     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
+-  1   0   4    1.19419    8    0.189818     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
+-  3   0   2    1.16779    8   0.0473113     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
+-  1   1   4    1.14333    8    0.233304     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
+-  3   1   2     1.1201   16     4.13261     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
+-  2   2   3     1.0729    8    0.175076     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
+-  3   2   1    1.07283   16     1.56625     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
+-  2   0   4     1.0585    8     3.57201     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
+-  3   0   3    1.03557    8     1.39863     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
+-  2   1   4     1.0226   16    0.149722     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
+-  3   2   2    1.00587   16   0.0373175     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
+-  0   0   5      1.002    2     1.31028     (0,0,5)
+-  3   1   3    1.00188   16    0.924747     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
+-  4   0   0       0.99    4     3.37098     (4,0,0) (0,4,0)
+-  1   0   5   0.971386    8     1.11191     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
+-  4   0   1    0.97122    8    0.555319     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
+-  1   1   5   0.943417    8   0.0347363     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
+-  4   1   1   0.943265   16      1.2354     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
+-  2   2   4    0.93348    8     2.77488     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
+-  3   3   0   0.933381    4    0.232112     (3,3,0) (3,-3,0)
+-  4   0   2   0.920705    8    0.213242     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
+-  3   2   3   0.917639   16     1.10319     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
+-  3   3   1   0.917592    8    0.269793     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
+-  3   0   4   0.908577    8    0.118095     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
++  0   0   1     5.0219    2     1.66615     (0,0,1)
++  1   0   1     3.1165    8     3.18972     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
++  1   1   0    2.81033    4    0.448297     (1,1,0) (1,-1,0)
++  0   0   2    2.51095    2    0.494955     (0,0,2)
++  1   1   1    2.45243    8     0.82737     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
++  1   0   2    2.12279    8   0.0936707     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
++  2   0   0     1.9872    4     7.36521     (2,0,0) (0,2,0)
++  1   1   2    1.87244    8       6.718     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
++  2   0   1    1.84779    8     1.34748     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
++  2   1   1    1.67556   16     2.50823     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
++  0   0   3    1.67397    2    0.192282     (0,0,3)
++  2   0   2    1.55825    8    0.371093     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
++  1   0   3    1.54271    8     2.24885     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
++  2   1   2    1.45073   16   0.0736579     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
++  1   1   3    1.43817    8     1.51174     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
++  2   2   0    1.40516    4     5.86434     (2,2,0) (2,-2,0)
++  2   2   1    1.35319    8     1.08983     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
++  3   0   1    1.28098    8     1.97235     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
++  2   0   3    1.28027    8    0.161084     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
++  3   1   0    1.25682    8    0.248141     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
++  0   0   4    1.25547    2     4.07508     (0,0,4)
++  2   2   2    1.22621    8    0.277681     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
++  3   1   1    1.21921   16    0.551643     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
++  2   1   3     1.2186   16     1.76838     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
++  1   0   4    1.19716    8    0.237101     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
++  3   0   2    1.17171    8   0.0579209     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
++  1   1   4    1.14629    8    0.348088     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
++  3   1   2    1.12389   16     4.25631     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
++  3   2   1    1.07667   16     1.55096     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
++  2   2   3    1.07625    8    0.134817     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
++  2   0   4    1.06139    8     3.24028     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
++  3   0   3    1.03883    8     1.39057     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
++  2   1   4    1.02546   16    0.186445     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
++  3   2   2    1.00932   16   0.0455461     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
++  3   1   3    1.00507   16    0.976276     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
++  0   0   5    1.00438    2     1.09647     (0,0,5)
++  4   0   0     0.9936    4     3.71919     (4,0,0) (0,4,0)
++  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
++  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
++  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
++  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
++  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
++  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
++  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
++  3   3   1    0.92089    8    0.367656     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
++  3   2   3   0.920626   16     1.09347     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
++  3   0   4   0.911278    8    0.146611     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -2249,9 +2225,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+ ====================================================================================================
+ 
+ 
+-PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
++PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
+ XS max-abs-diff converted lau vs. original < 1e-07?: yes
+-SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
++SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
+ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
+ 
+ ====================================================================================================
+diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
+index ac2d04d..6a994d2 100644
+--- a/tests/scripts/ncmat2hkl2.log
++++ b/tests/scripts/ncmat2hkl2.log
+@@ -2092,7 +2092,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+ ----------------------------------------------------------------------------------------------------
+ Data source: stdlib::PbO-alpha_sg129_Litharge.ncmat
+ ----------------------------------------------------------------------------------------------------
+-Density : 9.43576 g/cm3, 0.0509134 atoms/Aa^3
++Density : 9.34531 g/cm3, 0.0504253 atoms/Aa^3
+ ----------------------------------------------------------------------------------------------------
+ Composition (by mole): 50% O 50% Pb
+ ----------------------------------------------------------------------------------------------------
+@@ -2106,16 +2106,16 @@ Averaged quantities:
+    Atomic mass               : 111.608u
+    Absorption XS at 2200m/s  : 0.085595 barn
+    Free scattering XS        : 7.37819 barn
+-   Scattering length density : 3.87145 10^-6/Aa^2
++   Scattering length density : 3.83434 10^-6/Aa^2
+ ----------------------------------------------------------------------------------------------------
+ Temperature : 293.15 kelvin
+ ----------------------------------------------------------------------------------------------------
+ State of matter: Solid (crystalline)
+ ----------------------------------------------------------------------------------------------------
+ Space group             : 129 (setting 129:2)
+-Lattice spacings   [Aa] : 3.96 3.96 5.01
++Lattice spacings   [Aa] : 3.9744 3.9744 5.0219
+ Lattice angles    [deg] : 90 90 90
+-Unit cell volume [Aa^3] : 78.5648
++Unit cell volume [Aa^3] : 79.3252
+ Atoms / unit cell       : 4
+ ----------------------------------------------------------------------------------------------------
+ Atom positions in unit cell (total 4):
+@@ -2123,10 +2123,10 @@ Atom positions in unit cell (total 4):
+      2 Pb positions [T_Debye=93.6038K, MSD=0.0235638Aa^2]
+ ----------------------------------------------------------------------------------------------------
+ Atomic sites and positions:
+-     O           1/4          3/4            0   (x2):
++     O           1/4          3/4            0   (x2)   uij=(0.0208199, 0.0208199, 0.0411451, 0, 0, 0):
+                  3/4          1/4            0
+-     Pb          1/4          1/4        0.237   (x2):
+-                 3/4          3/4        0.763
++     Pb          1/4          1/4       0.2356   (x2)   uij=(0.0240422, 0.0240422, 0.022607, 0, 0, 0):
++                 3/4          3/4       0.7644
+ ----------------------------------------------------------------------------------------------------
+ Dynamic info for O (50%):
+    type: S(alpha,beta) [from VDOS]
+@@ -2141,53 +2141,53 @@ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   1       5.01    2     1.65467     (0,0,1)
+-  1   0   1    3.10671    8     3.19167     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
+-  1   1   0    2.80014    4    0.476033     (1,1,0) (1,-1,0)
+-  0   0   2      2.505    2     0.43462     (0,0,2)
+-  1   1   1    2.44428    8    0.841787     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
+-  1   0   2      2.117    8    0.076045     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
+-  2   0   0       1.98    4     7.18566     (2,0,0) (0,2,0)
+-  1   1   2    1.86696    8     6.84758     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
+-  2   0   1    1.84141    8     1.25925     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
+-  0   0   3       1.67    2     0.32314     (0,0,3)
+-  2   1   1    1.66972   16     2.51747     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
+-  2   0   2    1.55335    8    0.365409     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
+-  1   0   3    1.53877    8     2.24806     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
+-  2   1   2    1.44608   16   0.0599816     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
+-  1   1   3    1.43429    8     1.57402     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
+-  2   2   0    1.40007    4      5.5823     (2,2,0) (2,-2,0)
+-  2   2   1    1.34841    8    0.958408     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
+-  2   0   3    1.27657    8     0.23797     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
+-  3   0   1    1.27644    8     1.98569     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
+-  0   0   4     1.2525    2     4.59901     (0,0,4)
+-  3   1   0    1.25226    8    0.334294     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
+-  2   2   2    1.22214    8    0.306238     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
+-  2   1   3    1.21499   16     1.77319     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
+-  3   1   1    1.21489   16    0.476707     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
+-  1   0   4    1.19419    8    0.189818     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
+-  3   0   2    1.16779    8   0.0473113     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
+-  1   1   4    1.14333    8    0.233304     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
+-  3   1   2     1.1201   16     4.13261     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
+-  2   2   3     1.0729    8    0.175076     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
+-  3   2   1    1.07283   16     1.56625     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
+-  2   0   4     1.0585    8     3.57201     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
+-  3   0   3    1.03557    8     1.39863     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
+-  2   1   4     1.0226   16    0.149722     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
+-  3   2   2    1.00587   16   0.0373175     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
+-  0   0   5      1.002    2     1.31028     (0,0,5)
+-  3   1   3    1.00188   16    0.924747     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
+-  4   0   0       0.99    4     3.37098     (4,0,0) (0,4,0)
+-  1   0   5   0.971386    8     1.11191     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
+-  4   0   1    0.97122    8    0.555319     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
+-  1   1   5   0.943417    8   0.0347363     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
+-  4   1   1   0.943265   16      1.2354     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
+-  2   2   4    0.93348    8     2.77488     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
+-  3   3   0   0.933381    4    0.232112     (3,3,0) (3,-3,0)
+-  4   0   2   0.920705    8    0.213242     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
+-  3   2   3   0.917639   16     1.10319     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
+-  3   3   1   0.917592    8    0.269793     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
+-  3   0   4   0.908577    8    0.118095     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
++  0   0   1     5.0219    2     1.66615     (0,0,1)
++  1   0   1     3.1165    8     3.18972     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
++  1   1   0    2.81033    4    0.448297     (1,1,0) (1,-1,0)
++  0   0   2    2.51095    2    0.494955     (0,0,2)
++  1   1   1    2.45243    8     0.82737     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
++  1   0   2    2.12279    8   0.0936707     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
++  2   0   0     1.9872    4     7.36521     (2,0,0) (0,2,0)
++  1   1   2    1.87244    8       6.718     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
++  2   0   1    1.84779    8     1.34748     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
++  2   1   1    1.67556   16     2.50823     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
++  0   0   3    1.67397    2    0.192282     (0,0,3)
++  2   0   2    1.55825    8    0.371093     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
++  1   0   3    1.54271    8     2.24885     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
++  2   1   2    1.45073   16   0.0736579     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
++  1   1   3    1.43817    8     1.51174     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
++  2   2   0    1.40516    4     5.86434     (2,2,0) (2,-2,0)
++  2   2   1    1.35319    8     1.08983     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
++  3   0   1    1.28098    8     1.97235     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
++  2   0   3    1.28027    8    0.161084     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
++  3   1   0    1.25682    8    0.248141     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
++  0   0   4    1.25547    2     4.07508     (0,0,4)
++  2   2   2    1.22621    8    0.277681     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
++  3   1   1    1.21921   16    0.551643     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
++  2   1   3     1.2186   16     1.76838     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
++  1   0   4    1.19716    8    0.237101     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
++  3   0   2    1.17171    8   0.0579209     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
++  1   1   4    1.14629    8    0.348088     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
++  3   1   2    1.12389   16     4.25631     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
++  3   2   1    1.07667   16     1.55096     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
++  2   2   3    1.07625    8    0.134817     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
++  2   0   4    1.06139    8     3.24028     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
++  3   0   3    1.03883    8     1.39057     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
++  2   1   4    1.02546   16    0.186445     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
++  3   2   2    1.00932   16   0.0455461     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
++  3   1   3    1.00507   16    0.976276     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
++  0   0   5    1.00438    2     1.09647     (0,0,5)
++  4   0   0     0.9936    4     3.71919     (4,0,0) (0,4,0)
++  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
++  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
++  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
++  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
++  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
++  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
++  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
++  3   3   1    0.92089    8    0.367656     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
++  3   2   3   0.920626   16     1.09347     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
++  3   0   4   0.911278    8    0.146611     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -2213,37 +2213,66 @@ Space group setting preserved by laz: 129:2
+ # orighdr : Original file had the following comments at the top:
+ # orighdr :
+ # orighdr : #
+-# orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
++# orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+ # orighdr : #
+-# orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
+-# orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about
+-# orighdr : # the phase change, see:
++# orighdr : # Under usual conditions this phase is stable up to 762K, where it turns into
++# orighdr : # beta-PbO (massicot), see NIST-JANAF and:
+ # orighdr : #
+-# orighdr : #   Risold, D., J. Nagata and R. Suzuki. "Thermodynamic description of the
+-# orighdr : #   Pb-O system." Journal of Phase Equilibria 19 (1998): 213-233.
++# orighdr : #   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
++# orighdr : #   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+ # orighdr : #
+-# orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
++# orighdr : # Below 208K the structure is slightly distorted (incommensurately
++# orighdr : # modulated), see:
+ # orighdr : #
+-# orighdr : #    "On the crystal structure of tetragonal (red) Pb O"
+-# orighdr : #    Leciejewicz, J. (1961)
+-# orighdr : #    Crystallography Open Database entry 2310434
+-# orighdr : #    https://www.crystallography.net/cod/2310434.html
++# orighdr : #   Moreau, J., Kiat, J. M., Garnier, P. and Calvarin, G., "Incommensurate
++# orighdr : #   phase in lead monoxide alpha-PbO below 208K", Physical Review B 39
++# orighdr : #   (1989) 10296
+ # orighdr : #
+-# orighdr : # This crystal structure is also compatible with structure obtained from
+-# orighdr : # https://www.materialsproject.org/materials/mp-19921
++# orighdr : # Structure converted from:
++# orighdr : #
++# orighdr : #    "Monoxyde quadratique PbO alpha(I): Description de la transition
++# orighdr : #     structurale ferroelastique"
++# orighdr : #    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
++# orighdr : #    Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
++# orighdr : #    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
++# orighdr : #    Crystallography Open Database entry 9012701
++# orighdr : #    https://www.crystallography.net/cod/9012701.html
++# orighdr : #
++# orighdr : # This crystal structure is also compatible with structure obtained from:
++# orighdr : #
++# orighdr : #    https://www.crystallography.net/cod/9012700.html
++# orighdr : #    https://www.crystallography.net/cod/9012697.html
++# orighdr : #    https://www.crystallography.net/cod/2310434.html
+ # orighdr : #
+ # orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-# orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++# orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
++# orighdr : # start at 1.5meV with densities which NCrystal extrapolates (as E^2) to
++# orighdr : # too many modes below 2meV, so that the mean squared displacements at 293K
++# orighdr : # are 0.0236Aa^2 (Pb) and 0.0276Aa^2 (O), while neutron diffraction at 300K [4]
++# orighdr : # gives 0.0185Aa^2 and 0.0236Aa^2. The measured entropy [5] implies phonon
++# orighdr : # energies 5.5% higher than those of the curves at 298K.
+ # orighdr : #
+ # orighdr : # References:
+ # orighdr : #  [1]: "First principles phonon calculations in materials science",
+ # orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-# orighdr : #  [2]: Kyoto University database of phonon calculations.
+-# orighdr : #       Files for PbO taken from:
+-# orighdr : #       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d019/mp-19921.html
+-# orighdr : #  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-# orighdr : #       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-# orighdr : #       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++# orighdr : #  [2]: Kyoto University database of phonon calculations (phonondb), files
++# orighdr : #       for PbO (mp-19921) of its version of 2018-04-17. A later version is
++# orighdr : #       at:
++# orighdr : #     https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
++# orighdr : #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++# orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++# orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
++# orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
++# orighdr : #  [4]: The paper of the structure reference above, its neutron
++# orighdr : #       diffraction data at 300K (COD 9012697).
++# orighdr : #  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
++# orighdr : #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-005,
++# orighdr : #       https://doi.org/10.18434/T42S31
++# orighdr : #
++# orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
++# orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-19921 in the
++# orighdr : # current version of phonondb [2]. Only the shapes are used, the magnitudes of
++# orighdr : # the displacements follow from the VDOS curves.
+ # orighdr : #
+ #
+ #
+@@ -2253,17 +2282,17 @@ Space group setting preserved by laz: 129:2
+ #
+ # spacegroup 129
+ # spacegroup_setting 129:2
+-# lattice_a 3.96 [Aa]
+-# lattice_b 3.96 [Aa]
+-# lattice_c 5.01 [Aa]
++# lattice_a 3.9744 [Aa]
++# lattice_b 3.9744 [Aa]
++# lattice_c 5.0219 [Aa]
+ # lattice_aa 90 [degrees]
+ # lattice_bb 90 [degrees]
+ # lattice_cc 90 [degrees]
+-# Vc 78.564816 [Aa^3]
++# Vc 79.325206032384 [Aa^3]
+ #
+ # multiplicity 4 [atoms/unit cell]
+-# density 9.4357566159876 [g/cm^3]
+-# number_density 0.050913375778796 [atoms/Aa^3]
++# density 9.3453079977278 [g/cm^3]
++# number_density 0.050425333889042 [atoms/Aa^3]
+ # weight 446.4324244042 [g/mol of entire unit cell]
+ # average_mass 111.60810610105 [average atomic g/mol]
+ #
+@@ -2273,7 +2302,7 @@ Space group setting preserved by laz: 129:2
+ #
+ # formula OPb
+ # nformula_per_unitcell 2
+-# debye_temperature 154.85649622758 [kelvin, weighted by sigma_b]
++# debye_temperature 154.85649622757 [kelvin, weighted by sigma_b]
+ #
+ # column_h  1
+ # column_k  2
+@@ -2284,53 +2313,53 @@ Space group setting preserved by laz: 129:2
+ # unit_F2 barn
+ #
+ #   h   k   l  j                d               F2
+-    0   0   1  2             5.01      1.654668039
+-    1   0   1  8      3.106706664      3.191668573
+-    1   1   0  4      2.800142853     0.4760326197
+-    0   0   2  2            2.505     0.4346198501
+-    1   1   1  8      2.444275663     0.8417871508
+-    1   0   2  8      2.116996421     0.0760449846
+-    2   0   0  4             1.98      7.185659343
+-    1   1   2  8      1.866959021      6.847584706
+-    2   0   1  8      1.841409887      1.259249776
+-    0   0   3  2             1.67     0.3231400803
+-    2   1   1 16      1.669717862      2.517474713
+-    2   0   2  8      1.553353332     0.3654087019
+-    1   0   3  8      1.538765112      2.248063158
+-    2   1   2 16      1.446079159    0.05998158061
+-    1   1   3  8      1.434287308      1.574018697
+-    2   2   0  4      1.400071427      5.582298739
+-    2   2   1  8      1.348408914     0.9584080763
+-    2   0   3  8      1.276565361     0.2379702585
+-    3   0   1  8      1.276439327      1.985694563
+-    0   0   4  2           1.2525      4.599014716
+-    3   1   0  8      1.252261953     0.3342944323
+-    2   2   2  8      1.222137832     0.3062379859
+-    2   1   3 16      1.214994788      1.773192305
+-    3   1   1 16      1.214886123     0.4767066228
+-    1   0   4  8      1.194191254     0.1898183238
+-    3   0   2  8      1.167788538    0.04731133857
+-    1   1   4  8      1.143334613     0.2333044064
+-    3   1   2 16      1.120099715      4.132608237
+-    2   2   3  8      1.072904351     0.1750757017
+-    3   2   1 16      1.072829523      1.566245284
+-    2   0   4  8      1.058498211      3.572005804
+-    3   0   3  8      1.035568888      1.398631057
+-    2   1   4 16      1.022597167     0.1497219461
+-    3   2   2 16      1.005871838    0.03731750205
+-    0   0   5  2            1.002      1.310284869
+-    3   1   3 16      1.001878108     0.9247468754
+-    4   0   0  4             0.99      3.370981154
+-    1   0   5  8     0.9713862267      1.111913734
+-    4   0   1  8     0.9712196525      0.555319221
+-    1   1   5  8     0.9434172283     0.0347363455
+-    4   1   1 16       0.94326463      1.235398603
+-    2   2   4  8     0.9334795106        2.7748762
+-    3   3   0  4     0.9333809512     0.2321121095
+-    4   0   2  8     0.9207049437     0.2132418021
+-    3   2   3 16     0.9176392319      1.103190459
+-    3   3   1  8     0.9175924147     0.2697926988
+-    3   0   4  8     0.9085771871     0.1180953488
++    0   0   1  2           5.0219      1.666152275
++    1   0   1  8      3.116495493      3.189717378
++    1   1   0  4      2.810325191     0.4482971468
++    0   0   2  2          2.51095     0.4949554343
++    1   1   1  8      2.452429165     0.8273697014
++    1   0   2  8      2.122786788    0.09367072049
++    2   0   0  4           1.9872      7.365205511
++    1   1   2  8      1.872439061      6.718004534
++    2   0   1  8        1.8477917      1.347483652
++    2   1   1 16      1.675555283      2.508233339
++    0   0   3  2      1.673966667     0.1922824827
++    2   0   2  8      1.558247747     0.3710932002
++    1   0   3  8      1.542712603      2.248850568
++    2   1   2 16      1.450729128    0.07365794402
++    1   1   3  8      1.438168011      1.511743082
++    2   2   0  4      1.405162596       5.86433692
++    2   2   1  8      1.353188822      1.089826582
++    3   0   1  8      1.280976249      1.972348562
++    2   0   3  8       1.28026598      0.161083705
++    3   1   0  8      1.256815633       0.24814081
++    0   0   4  2         1.255475      4.075079863
++    2   2   2  8      1.226214582     0.2776808718
++    3   1   1 16      1.219213639     0.5516431785
++    2   1   3 16      1.218601186      1.768382995
++    1   0   4  8      1.197164479      0.237101327
++    3   0   2  8      1.171714509    0.05792090302
++    1   1   4  8      1.146290329     0.3480877662
++    3   1   2 16      1.123889949      4.256314491
++    3   2   1 16       1.07666857      1.550955723
++    2   2   3  8      1.076246726     0.1348173555
++    2   0   4  8      1.061393394      3.240275575
++    3   0   3  8      1.038831831      1.390567458
++    2   1   4 16       1.02545553       0.18644456
++    3   2   2 16      1.009324695    0.04554608537
++    3   1   3 16      1.005066009     0.9762759406
++    0   0   5  2          1.00438      1.096467818
++    4   0   0  4           0.9936      3.719185957
++    4   0   1  8     0.9747052477      0.713015898
++    1   0   5  8     0.9737670931      1.112658597
++    4   1   1 16     0.9466524387      1.219593585
++    1   1   5  8     0.9457929074  2.449212537e-05
++    3   3   0  4     0.9367750637     0.1359225014
++    2   2   4  8     0.9362195304      2.576788856
++    4   0   2  8     0.9238958499     0.1544798758
++    3   3   1  8      0.920890226     0.3676561444
++    3   2   3 16     0.9206262299      1.093472319
++    3   0   4  8     0.9112776111      0.146610626
+ 
+ ====================================================================================================
+ ====================================================================================================
+@@ -2346,7 +2375,7 @@ Space group setting preserved by laz: 129:2
+ ----------------------------------------------------------------------------------------------------
+ Data source: foo.laz
+ ----------------------------------------------------------------------------------------------------
+-Density : 9.43576 g/cm3, 0.0509134 atoms/Aa^3
++Density : 9.34531 g/cm3, 0.0504253 atoms/Aa^3
+ ----------------------------------------------------------------------------------------------------
+ Composition (by mole): 50% O 50% Pb
+ ----------------------------------------------------------------------------------------------------
+@@ -2360,16 +2389,16 @@ Averaged quantities:
+    Atomic mass               : 111.608u
+    Absorption XS at 2200m/s  : 0.085595 barn
+    Free scattering XS        : 7.37819 barn
+-   Scattering length density : 3.87145 10^-6/Aa^2
++   Scattering length density : 3.83434 10^-6/Aa^2
+ ----------------------------------------------------------------------------------------------------
+ Temperature : 293.15 kelvin
+ ----------------------------------------------------------------------------------------------------
+ State of matter: Solid (crystalline)
+ ----------------------------------------------------------------------------------------------------
+ Space group             : 129 (setting 129:2)
+-Lattice spacings   [Aa] : 3.96 3.96 5.01
++Lattice spacings   [Aa] : 3.9744 3.9744 5.0219
+ Lattice angles    [deg] : 90 90 90
+-Unit cell volume [Aa^3] : 78.5648
++Unit cell volume [Aa^3] : 79.3252
+ Atoms / unit cell       : 4
+ ----------------------------------------------------------------------------------------------------
+ Dynamic info for O (50%):
+@@ -2383,53 +2412,53 @@ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   1       5.01    2     1.65467     (0,0,1)
+-  1   0   1    3.10671    8     3.19167     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
+-  1   1   0    2.80014    4    0.476033     (1,1,0) (1,-1,0)
+-  0   0   2      2.505    2     0.43462     (0,0,2)
+-  1   1   1    2.44428    8    0.841787     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
+-  1   0   2      2.117    8    0.076045     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
+-  2   0   0       1.98    4     7.18566     (2,0,0) (0,2,0)
+-  1   1   2    1.86696    8     6.84758     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
+-  2   0   1    1.84141    8     1.25925     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
+-  0   0   3       1.67    2     0.32314     (0,0,3)
+-  2   1   1    1.66972   16     2.51747     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
+-  2   0   2    1.55335    8    0.365409     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
+-  1   0   3    1.53877    8     2.24806     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
+-  2   1   2    1.44608   16   0.0599816     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
+-  1   1   3    1.43429    8     1.57402     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
+-  2   2   0    1.40007    4      5.5823     (2,2,0) (2,-2,0)
+-  2   2   1    1.34841    8    0.958408     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
+-  2   0   3    1.27657    8     0.23797     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
+-  3   0   1    1.27644    8     1.98569     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
+-  0   0   4     1.2525    2     4.59901     (0,0,4)
+-  3   1   0    1.25226    8    0.334294     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
+-  2   2   2    1.22214    8    0.306238     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
+-  2   1   3    1.21499   16     1.77319     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
+-  3   1   1    1.21489   16    0.476707     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
+-  1   0   4    1.19419    8    0.189818     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
+-  3   0   2    1.16779    8   0.0473113     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
+-  1   1   4    1.14333    8    0.233304     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
+-  3   1   2     1.1201   16     4.13261     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
+-  2   2   3     1.0729    8    0.175076     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
+-  3   2   1    1.07283   16     1.56625     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
+-  2   0   4     1.0585    8     3.57201     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
+-  3   0   3    1.03557    8     1.39863     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
+-  2   1   4     1.0226   16    0.149722     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
+-  3   2   2    1.00587   16   0.0373175     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
+-  0   0   5      1.002    2     1.31028     (0,0,5)
+-  3   1   3    1.00188   16    0.924747     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
+-  4   0   0       0.99    4     3.37098     (4,0,0) (0,4,0)
+-  1   0   5   0.971386    8     1.11191     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
+-  4   0   1    0.97122    8    0.555319     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
+-  1   1   5   0.943417    8   0.0347363     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
+-  4   1   1   0.943265   16      1.2354     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
+-  2   2   4    0.93348    8     2.77488     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
+-  3   3   0   0.933381    4    0.232112     (3,3,0) (3,-3,0)
+-  4   0   2   0.920705    8    0.213242     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
+-  3   2   3   0.917639   16     1.10319     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
+-  3   3   1   0.917592    8    0.269793     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
+-  3   0   4   0.908577    8    0.118095     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
++  0   0   1     5.0219    2     1.66615     (0,0,1)
++  1   0   1     3.1165    8     3.18972     (1,0,1) (1,0,-1) (0,1,1) (0,1,-1)
++  1   1   0    2.81033    4    0.448297     (1,1,0) (1,-1,0)
++  0   0   2    2.51095    2    0.494955     (0,0,2)
++  1   1   1    2.45243    8     0.82737     (1,1,1) (1,1,-1) (1,-1,1) (1,-1,-1)
++  1   0   2    2.12279    8   0.0936707     (1,0,2) (1,0,-2) (0,1,2) (0,1,-2)
++  2   0   0     1.9872    4     7.36521     (2,0,0) (0,2,0)
++  1   1   2    1.87244    8       6.718     (1,1,2) (1,1,-2) (1,-1,2) (1,-1,-2)
++  2   0   1    1.84779    8     1.34748     (2,0,1) (2,0,-1) (0,2,1) (0,2,-1)
++  2   1   1    1.67556   16     2.50823     (2,1,1) (2,1,-1) (2,-1,1) (2,-1,-1) (1,2,1) (1,2,-1) (1,-2,1) (1,-2,-1)
++  0   0   3    1.67397    2    0.192282     (0,0,3)
++  2   0   2    1.55825    8    0.371093     (2,0,2) (2,0,-2) (0,2,2) (0,2,-2)
++  1   0   3    1.54271    8     2.24885     (1,0,3) (1,0,-3) (0,1,3) (0,1,-3)
++  2   1   2    1.45073   16   0.0736579     (2,1,2) (2,1,-2) (2,-1,2) (2,-1,-2) (1,2,2) (1,2,-2) (1,-2,2) (1,-2,-2)
++  1   1   3    1.43817    8     1.51174     (1,1,3) (1,1,-3) (1,-1,3) (1,-1,-3)
++  2   2   0    1.40516    4     5.86434     (2,2,0) (2,-2,0)
++  2   2   1    1.35319    8     1.08983     (2,2,1) (2,2,-1) (2,-2,1) (2,-2,-1)
++  3   0   1    1.28098    8     1.97235     (3,0,1) (3,0,-1) (0,3,1) (0,3,-1)
++  2   0   3    1.28027    8    0.161084     (2,0,3) (2,0,-3) (0,2,3) (0,2,-3)
++  3   1   0    1.25682    8    0.248141     (3,1,0) (3,-1,0) (1,3,0) (1,-3,0)
++  0   0   4    1.25547    2     4.07508     (0,0,4)
++  2   2   2    1.22621    8    0.277681     (2,2,2) (2,2,-2) (2,-2,2) (2,-2,-2)
++  3   1   1    1.21921   16    0.551643     (3,1,1) (3,1,-1) (3,-1,1) (3,-1,-1) (1,3,1) (1,3,-1) (1,-3,1) (1,-3,-1)
++  2   1   3     1.2186   16     1.76838     (2,1,3) (2,1,-3) (2,-1,3) (2,-1,-3) (1,2,3) (1,2,-3) (1,-2,3) (1,-2,-3)
++  1   0   4    1.19716    8    0.237101     (1,0,4) (1,0,-4) (0,1,4) (0,1,-4)
++  3   0   2    1.17171    8   0.0579209     (3,0,2) (3,0,-2) (0,3,2) (0,3,-2)
++  1   1   4    1.14629    8    0.348088     (1,1,4) (1,1,-4) (1,-1,4) (1,-1,-4)
++  3   1   2    1.12389   16     4.25631     (3,1,2) (3,1,-2) (3,-1,2) (3,-1,-2) (1,3,2) (1,3,-2) (1,-3,2) (1,-3,-2)
++  3   2   1    1.07667   16     1.55096     (3,2,1) (3,2,-1) (3,-2,1) (3,-2,-1) (2,3,1) (2,3,-1) (2,-3,1) (2,-3,-1)
++  2   2   3    1.07625    8    0.134817     (2,2,3) (2,2,-3) (2,-2,3) (2,-2,-3)
++  2   0   4    1.06139    8     3.24028     (2,0,4) (2,0,-4) (0,2,4) (0,2,-4)
++  3   0   3    1.03883    8     1.39057     (3,0,3) (3,0,-3) (0,3,3) (0,3,-3)
++  2   1   4    1.02546   16    0.186445     (2,1,4) (2,1,-4) (2,-1,4) (2,-1,-4) (1,2,4) (1,2,-4) (1,-2,4) (1,-2,-4)
++  3   2   2    1.00932   16   0.0455461     (3,2,2) (3,2,-2) (3,-2,2) (3,-2,-2) (2,3,2) (2,3,-2) (2,-3,2) (2,-3,-2)
++  3   1   3    1.00507   16    0.976276     (3,1,3) (3,1,-3) (3,-1,3) (3,-1,-3) (1,3,3) (1,3,-3) (1,-3,3) (1,-3,-3)
++  0   0   5    1.00438    2     1.09647     (0,0,5)
++  4   0   0     0.9936    4     3.71919     (4,0,0) (0,4,0)
++  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
++  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
++  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
++  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
++  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
++  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
++  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
++  3   3   1    0.92089    8    0.367656     (3,3,1) (3,3,-1) (3,-3,1) (3,-3,-1)
++  3   2   3   0.920626   16     1.09347     (3,2,3) (3,2,-3) (3,-2,3) (3,-2,-3) (2,3,3) (2,3,-3) (2,-3,3) (2,-3,-3)
++  3   0   4   0.911278    8    0.146611     (3,0,4) (3,0,-4) (0,3,4) (0,3,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -2441,9 +2470,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+ ====================================================================================================
+ 
+ 
+-PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
++PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
+ XS max-abs-diff converted laz vs. original < 1e-07?: yes
+-SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
++SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
+ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+ 
+ ====================================================================================================
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 15292ea..7a9f702 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -81,7 +81,7 @@ Nylon66or6_C12H22N2O2.ncmat: identical
+ PEEK_C19H12O3.ncmat: identical
+ PVC_C2H3Cl.ncmat: identical
+ PbF2-beta_sg225_BetaLeadFlouride.ncmat: excluded (lattice parameter of synthetic beta-PbF2 for release 5.0.0)
+-PbO-alpha_sg129_Litharge.ncmat: identical
++PbO-alpha_sg129_Litharge.ncmat: excluded (refined cell and positions and uij for release 5.0.0)
+ PbO-beta_sg57_Massicot.ncmat: excluded (refined cell and positions and uij for release 5.0.0)
+ PbS_sg225_LeadSulfide.ncmat: identical
+ Pb_sg225.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 103 compared files identical.
++All 102 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index b58ba43..3d0d38e 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'PbO-alpha_sg129_Litharge.ncmat':
++    'refined cell and positions and uij for release 5.0.0',
+     'TiO2_sg136_Rutile.ncmat':
+     'uij and header for release 5.0.0',
+     'HfO2_sg14_HafniumOxide.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 55a9503..12db0de 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -495,10 +495,10 @@ Validating VDOS regularisation of stdlib::PbF2-beta_sg225_BetaLeadFlouride.ncmat
+   density: [0.0670836, 0.083277, 0.130188, .., 8.04079e-10, 3.22713e-11, 0]
+ Validating VDOS regularisation of stdlib::PbO-alpha_sg129_Litharge.ncmat / O:
+   egrid [meV]: 1.49995 .. 62.501998163265 (9965 points)
+-  density: [0.0364341, 0.0366791156452, 0.03692413129041, .., 9.4700293877e-06, 2.3381438255e-06, 0]
++  density: [0.0364341, 0.0366791156452, 0.03692413129041, .., 9.4700293874e-06, 2.3381438252e-06, 0]
+ Validating VDOS regularisation of stdlib::PbO-alpha_sg129_Litharge.ncmat / Pb:
+   egrid [meV]: 1.49995 .. 62.501998163265 (9965 points)
+-  density: [0.115693, 0.1165495433291, 0.1174060866582, .., 1.9077872769e-07, 4.7103138325e-08, 0]
++  density: [0.115693, 0.1165495433291, 0.1174060866582, .., 1.9077872769e-07, 4.710313832e-08, 0]
+ Validating VDOS regularisation of stdlib::PbO-beta_sg57_Massicot.ncmat / O:
+   egrid [meV]: 2.24992 .. 63.275527901235 (2198 points)
+   density: [0.0200505, 0.02055402189067, 0.02105754378135, .., 3.2384516148e-05, 4.6759662859e-08, 0]

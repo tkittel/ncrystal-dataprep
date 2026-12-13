@@ -1,0 +1,10 @@
+{
+ "id": "robie1995_aragonite",
+ "origin": "R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131 (1995), p. 267",
+ "url": "https://pubs.usgs.gov/bul/2131/report.pdf",
+ "doi": "10.3133/b2131",
+ "terms": "publication-values",
+ "note": "Cp of aragonite (CaCO3, orthorhombic, metastable) per mol of atoms (the values per mol of CaCO3 divided by 5)",
+ "temperature_K": [298.15, 300, 400, 500, 600, 700, 800, 900, 1000],
+ "cp_J_per_mol_K": [16.462, 16.51, 18.534, 19.96, 21.152, 22.234, 23.256, 24.244, 25.212]
+}

@@ -248,3 +248,22 @@ def ncmat_vdos( path, column = 1, emin = 0.002 ):
     n = np.nonzero( g > 1e-6 * g.max() )[0].max() + 1
     return ( float( E[0] ), float( E[n-1] ) ), [
         float( f'{x:.5g}' ) for x in g[:n] / g.max() ]
+
+def warp( E, s, e1, e2 ):
+    # Energies below e1 scaled by s, tapering linearly to 1 at e2.
+    w = np.clip( ( e2 - E ) / ( e2 - e1 ), 0.0, 1.0 )
+    return E * ( 1.0 + ( s - 1.0 ) * w )
+
+def warped( curve, f ):
+    # Curve ((emin,emax), density) of ncmat_vdos() with energies E mapped to
+    # f(E) (increasing, e.g. warp()), resampled on a uniform grid of as many
+    # points (density transformed with df/dE, normalised to max 1, 5
+    # significant digits).
+    ( e0, e9 ), g = curve
+    E = np.linspace( e0, e9, len( g ) )
+    Ew = f( E )
+    gw = np.asarray( g ) / np.gradient( Ew, E )
+    En = np.linspace( Ew[0], Ew[-1], len( g ) )
+    gn = np.interp( En, Ew, gw )
+    return ( float( En[0] ), float( En[-1] ) ), [
+        float( f'{x:.5g}' ) for x in gn / gn.max() ]

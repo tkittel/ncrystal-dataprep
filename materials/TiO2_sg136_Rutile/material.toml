@@ -1,0 +1,8 @@
+stdlib = [ "TiO2_sg136_Rutile.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 28
+changelog = """TiO2_sg136_Rutile.ncmat: uij added from phonondb, O written at its \
+CIF position, phase range corrected (0 to 2130K), compatible entries \
+corrected, header updated (it notes that the VDOS curves are too soft)."""
+nctest_reason = "uij and header for release 5.0.0"

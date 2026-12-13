@@ -1,0 +1,9 @@
+stdlib = [ "PbO-alpha_sg129_Litharge.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 29
+changelog = """PbO-alpha_sg129_Litharge.ncmat: structure of the single crystal \
+refinement of Boher et al. 1985 (COD 9012701) instead of Leciejewicz 1961, \
+volume +1.0%, density -1.0%, uij added from phonondb, \
+phase range corrected (stable up to 762K), header updated."""
+nctest_reason = "refined cell and positions and uij for release 5.0.0"
