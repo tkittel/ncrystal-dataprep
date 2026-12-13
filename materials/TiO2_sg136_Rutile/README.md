@@ -155,6 +155,31 @@ has the phonondb curves without scaling.
 
 ## Validation
 
+Neutron-weighted DOS at 300K measured by Lan et al. 2015 (ARCS,
+corrected for multiphonon and multiple scattering), digitised by
+`fetch.py` from Figs. 2(a) and 3(a) of arXiv:1502.04667v2, against
+sigma/M weighted sums of the curves (broadened by an assumed resolution:
+2.5 meV FWHM at Ei=75meV, 1.0 meV at Ei=30meV), and the AIMD (LDA) curve
+of their Fig. 2(b):
+
+![Neutron-weighted DOS](results/plots/ins.svg)
+
+| | first peak [meV] | peaks 2, 3, 4 [meV] |
+| --- | --- | --- |
+| measured, Ei=75meV / 30meV | 14.2 / 13.3 (flat top 13-14) | 26.6, 37, 50 |
+| old file | 9.2 | 24.5, 35.5, 46.5 |
+| phonondb, MP (unscaled) | 10.4, 9.6 | about the same as the old file |
+| proposed | 17.1 | 28, 37, 46.5 |
+| AIMD at 300K (Lan) | 15.5 | |
+
+All harmonic calculations put the TA band 4-5 meV too low, and most other
+features 2-4 meV too low; the proposed curves put the TA band 3-4 meV too
+high. Below 26 meV the proposed curves are closest to the measurement
+(area of the absolute difference 0.40, against 0.68-0.74), while over
+0-65 meV all are equally far (0.29-0.31). The anharmonic AIMD is closest in
+the TA band. The digitised curves are reproducible to 0.1 meV (one pixel)
+and agree with the peak positions marked in the figures (14.2, 13.8 meV).
+
 No measured total cross sections (EXFOR). Old, new and proposed file at
 293.15 and 77K (absorption by Ti dominates at long wavelengths):
 
@@ -167,9 +192,11 @@ capacity and the phonondb VDOS curves.
 
 - Decision: replace the VDOS curves by the proposed ones (empirical scaling
   of the TA modes, justified by their measured anharmonic stiffening).
-- The measured DOS of Lan et al. 2015 and the dispersion tables of
-  Traylor et al. 1971 were not available as numbers (`PAPERS_WANTED.md`);
-  with them the TA modes could be checked branch by branch.
+- No candidate matches the measured DOS (Validation). Curves from an
+  anharmonic calculation at 300K are being tried.
+- The dispersion tables of Traylor et al. 1971 were not available as
+  numbers (`PAPERS_WANTED.md`); with them the TA modes could be checked
+  branch by branch.
 - The TA energy at M is ambiguous (phonondb has two low branches, 6.7 and
   8.5 meV, against 12.15 measured), so only X and Z are used.
 
@@ -185,7 +212,7 @@ capacity and the phonondb VDOS curves.
 - J. G. Traylor, H. G. Smith, R. M. Nicklow, M. K. Wilkinson, Phys. Rev.
   B 3, 3457 (1971), https://doi.org/10.1103/PhysRevB.3.3457
 - T. Lan et al., Phys. Rev. B 92, 054304 (2015),
-  https://doi.org/10.1103/PhysRevB.92.054304
+  https://doi.org/10.1103/PhysRevB.92.054304, arXiv:1502.04667
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-043.
 - A. Togo, phonondb, mp-2657,

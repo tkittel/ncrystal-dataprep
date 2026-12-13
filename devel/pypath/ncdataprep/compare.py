@@ -182,6 +182,23 @@ def entropy_file( f, T ):
     return np.array( [ sum( w * entropy( E, g, t ) for w, ( E, g ) in curves )
                        for t in T ] )
 
+def neutron_weighted( curves, fractions, E, fwhm ):
+    # Neutron-weighted DOS (sum of fraction * sigma_scat/M * g, as measured
+    # DOS are usually given) at energies E (meV) of VDOS curves
+    # {element: (E in eV, density)}, each normalised, broadened by a
+    # Gaussian of fwhm (meV) as an instrument resolution.
+    E = np.asarray( E, dtype = float )
+    tot = np.zeros_like( E )
+    for el, ( x, g ) in curves.items():
+        ad = NC.atomDB( el )
+        x = 1e3 * np.asarray( x, dtype = float )
+        g = np.asarray( g, dtype = float ) / np.trapezoid( g, x )
+        tot += ( fractions[el] * ad.scatteringXS() / ad.averageMassAMU()
+                 * np.interp( E, x, g, left = 0.0, right = 0.0 ) )
+    s = fwhm / 2.3548
+    k = np.exp( -0.5 * ( ( E[:,None] - E[None,:] ) / s ) ** 2 )
+    return k @ tot
+
 # Labels of VDOS curves in plots, so that the curves of the old stdlib and
 # the proposed ones are always clear: old(...), proposed(...) and
 # candidate(...), drawn with style(label); measured(...) for data points.

@@ -30,6 +30,31 @@
 
 from ncdataprep import fetch
 
+def lan( p ):
+    # Neutron-weighted phonon DOS at 300K of Lan et al. 2015, digitised from
+    # Figs. 2 and 3 of the arXiv version (calibration: axis frames and ticks;
+    # 0-65meV over columns 76.5-717.5 in Fig. 2, 16.6 columns per meV from
+    # 176.5 in Fig. 3).
+    common = { 'url' : 'https://arxiv.org/pdf/1502.04667v2',
+               'origin' : ( 'Lan et al., Phys. Rev. B 92 (2015) 054304 '
+                            '(arXiv:1502.04667)' ),
+               'doi' : '10.1103/PhysRevB.92.054304', 'unit' : 'meV' }
+    f2 = { 'image' : 1, 'xpix0' : 76.5, 'xpix_per_unit' : 640 / 65,
+           'x0' : 80, 'x1' : 716 }
+    fetch.digitised( p, 'lan2015_fig2a_300K.txt', **common, **f2,
+                     figure = 'Fig. 2(a), measured, 300K, Ei=75meV',
+                     note = 'measured DOS, compared', ystart = 650, ylo = 22,
+                     yhi = 657 )
+    fetch.digitised( p, 'lan2015_fig2b_300K_aimd.txt', **common, **f2,
+                     figure = 'Fig. 2(b), AIMD (LDA), 300K',
+                     note = 'calculated DOS, compared', ystart = 1155,
+                     ylo = 786, yhi = 1162 )
+    fetch.digitised( p, 'lan2015_fig3a_300K.txt', **common, image = 2,
+                     figure = 'Fig. 3(a), measured, 300K, Ei=30meV',
+                     note = 'measured DOS, compared', xpix0 = 176.5,
+                     xpix_per_unit = 16.6, x0 = 180, x1 = 612,
+                     ystart = 912, ylo = 336, yhi = 922 )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'TiO2_sg136_Rutile.ncmat' )
@@ -49,6 +74,7 @@ def main():
     fetch.mp_force_constants( p, 2657, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell' ) )
     fetch.janaf( p, 'O-043', note = 'rutile' )
+    lan( p )
     p.write()
 
 if __name__ == '__main__':

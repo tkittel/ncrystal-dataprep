@@ -194,6 +194,24 @@ def janaf( prov, table, note = None ):
               **( { 'note' : note } if note else {} )
              ).write_bytes( download( url ) )
 
+def digitised( prov, fn, *, url, origin, doi, image, figure, unit, note,
+               **trace ):
+    # A curve digitised (digitise.curve with the trace arguments) from the
+    # image-th raster image of the PDF at url, as two columns (x in unit,
+    # y in arbitrary units). The PDF itself is not kept.
+    import numpy as np
+
+    from . import digitise
+    x, y = digitise.curve( digitise.pdf_images( download( url ) )[image],
+                           **trace )
+    f = prov.add( fn, origin = origin, url = url, doi = doi,
+                  terms = 'publication-values (digitised from a figure)',
+                  note = note )
+    np.savetxt( f, np.c_[x, y], fmt = '%.3f %.1f',
+                header = f'{origin}, {figure}, digitised (from its PDF at '
+                f'{url}).\nColumns: x ({unit}), y (arbitrary units, 0 at '
+                'the first point)' )
+
 def exfor( prov, subentries, note = None ):
     # Measured data from EXFOR (JSON version of the IAEA): the data table of
     # each subentry, with its title, authors, common data (e.g. TEMP) and

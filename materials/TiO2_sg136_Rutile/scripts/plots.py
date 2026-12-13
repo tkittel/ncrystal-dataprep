@@ -25,7 +25,8 @@
 # without uij), Ti-O distances, VDOS curves (of the file, of phonondb, of
 # the Materials Project and the proposed ones), heat capacity and entropy
 # against NIST-JANAF, msd against the measured displacements, and total
-# cross sections of the old, new and proposed file. Also a check of the uij
+# cross sections of the old, new and proposed file, neutron-weighted DOS
+# against the measured ones of Lan et al. 2015. Also a check of the uij
 # orientation with independent structure factors, and the validation data
 # for ncrystal-datalib.
 
@@ -329,6 +330,50 @@ def export():
     compare.export_janaf( janaf_table, natoms = 3, formula = 'TiO2' )
     export_vdos()
 
+def plot_ins( plt ):
+    # Neutron-weighted DOS of the curves against those measured at 300K by
+    # Lan et al. 2015 (digitised), all with area 1 in the range shown;
+    # calculated ones broadened by an assumed resolution (2.5 meV FWHM at
+    # Ei=75meV, 1.0 meV at Ei=30meV).
+    E1, ph = read_curves( 'phonondb' )
+    Em, mp = read_curves( 'mp' )
+    inp, out = matutils.subdir( 'input' ), matutils.subdir( 'output' )
+    cs = ( ( OLD, { e : compare.full_vdos( inp / fn, e ) for e in elements } ),
+           ( NEW, { e : compare.full_vdos( out / fn, e ) for e in elements } ),
+           ( ALT1, { e : ( E1, ph[e] ) for e in elements } ),
+           ( ALT2, { e : ( Em, mp[e] ) for e in elements } ) )
+    sts = compare.styles( [ lb for lb, _ in cs ] )
+    Eg = np.arange( 0.0, 70.0, 0.05 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 7.0 ),
+                             layout = 'constrained' )
+    def area1( E, y, hi ):
+        s = E <= hi
+        return y / np.trapezoid( y[s], E[s] )
+    for ax, f, hi, fwhm, what in (
+            ( axs[0], 'lan2015_fig2a_300K.txt', 65.0, 2.5, 'Ei=75meV' ),
+            ( axs[1], 'lan2015_fig3a_300K.txt', 26.0, 1.0, 'Ei=30meV' ) ):
+        for ( lbl, c ), st in zip( cs, sts, strict = True ):
+            y = compare.neutron_weighted( c, produce.fractions, Eg, fwhm )
+            ax.plot( Eg, area1( Eg, y, hi ), label = lbl, **st )
+        if hi > 30:
+            Ea, ya = np.loadtxt( inp / 'lan2015_fig2b_300K_aimd.txt' ).T
+            ax.plot( Ea, area1( Ea, ya, hi ), ':', color = 'C4', lw = 1,
+                     label = compare.candidate(
+                         'Lan 2015, AIMD (LDA) at 300K' ) )
+        Ed, yd = np.loadtxt( inp / f ).T
+        yd = area1( Ed, yd, hi )
+        ax.plot( Ed, yd, 'k', lw = 1.6, label = compare.measured(
+            f'Lan 2015, 300K, {what} (digitised)' ) )
+        ax.set_xlim( 0, hi )
+        ax.set_ylim( 0, 1.25 * max( ln.get_ydata()[ln.get_xdata() <= hi]
+                                    .max() for ln in ax.get_lines() ) )
+        ax.set_ylabel( 'Neutron-weighted DOS' )
+        ax.set_title( f'Calculated curves broadened by {fwhm} meV FWHM',
+                      loc = 'left', fontsize = 9 )
+        ax.legend( frameon = False, fontsize = 6.5 )
+    axs[1].set_xlabel( 'Energy [meV]' )
+    plots.save( fig, 'ins.svg' )
+
 def main():
     plt = plots.plt()
     structs = structures()
@@ -338,6 +383,7 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_msd( plt )
+    plot_ins( plt )
     plot_xs( plt )
     export()
     summary()
