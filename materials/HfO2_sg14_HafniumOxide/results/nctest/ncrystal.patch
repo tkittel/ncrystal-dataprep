@@ -1,0 +1,223 @@
+diff --git a/data/HfO2_sg14_HafniumOxide.ncmat b/data/HfO2_sg14_HafniumOxide.ncmat
+index 9f9c732..31684c4 100644
+--- a/data/HfO2_sg14_HafniumOxide.ncmat
++++ b/data/HfO2_sg14_HafniumOxide.ncmat
+@@ -1,18 +1,35 @@
+ NCMAT v8
+ #
+-# Hafnium oxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
++# Hafnium Dioxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
+ #
+-# Valid temperatures for this structure are 0 to 1400 K.
++# Under usual conditions this phase exists from 0 to about 2050K, where it
++# turns tetragonal.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Lattice parameters of:
+ #
+-#    "Neutron diffraction and MAS NMR of cesium tungstate defect pyrochlores"
+-#    Whittle, K.R., et al. (2006)
+-#    Crystallography Open Database entry 1528988
+-#    https://www.crystallography.net/cod/1528988.html
++#    "Crystal Structure of Monoclinic Hafnia and Comparison with Monoclinic
++#     Zirconia"
++#    Ruh, R. and Corfield, P. W. R. [Journal of the American Ceramic Society
++#    53, 1970]
++#    DOI: https://dx.doi.org/10.1111/j.1151-2916.1970.tb12052.x
++#    Crystallography Open Database entry 9013470
++#    https://www.crystallography.net/cod/9013470.html
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-352
++# with the atomic positions of entry 1528988 of the Crystallography Open
++# Database, which are those of the X-ray powder refinement of:
++#
++#    "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray
++#     Powder Diffraction Data"
++#    Hann, R. E., Suitch, P. R. and Pentecost, J. L. [Journal of the American
++#    Ceramic Society 68, 1985]
++#    DOI: https://dx.doi.org/10.1111/j.1151-2916.1985.tb11534.x
++#
++# That refinement has nearly the same cell (a=5.117Aa, b=5.175Aa, c=5.291Aa,
++# beta=99.22).
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.materialsproject.org/materials/mp-352
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -20,65 +37,76 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for HfO2 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-352.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for HfO2 (mp-352) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-352 in the
++# later version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
++#
++# Hf absorbs neutrons strongly (104 barn at 2200m/s). NCrystal models the
++# absorption as 1/v, which underestimates it above about 0.15eV (below
++# 0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
+ #
+ # Due to the low symmetry, we increase the dcutoff value slightly to keep the
+ # number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
+ #
+ @CELL
+-  lengths 5.118 5.1857 5.2841
+-  angles 90 99.352 90
++  lengths 5.1156 5.1722 5.2948
++  angles 90 99.18 90
+ @SPACEGROUP
+   14:b1
+ @ATOMSITES
+-  Hf .2755 .0397 .208
+-  O .0742 .1684 .8467
+-  O .4487 .7419 .9801
++  Hf .2755 .0397 .208 uij 0.002623 0.002436 0.002541 -1.143e-05 0.0003289 7.459e-05
++  O .0742 .3316 .3467 uij 0.004488 0.006157 0.005314 0.002057 -0.0004806 -0.00208
++  O .4487 .7581 .4801 uij 0.00429 0.003889 0.003941 0.0002396 0.0005213 0.0004101
+ @DYNINFO
+-  element  Hf
++  element Hf
+   fraction 1/3
+-  type     vdos
+-  vdos_egrid .00674977 0.10649597143939395
++  type vdos
++  vdos_egrid 0.00674977 0.10649597143939
+   vdos_density .0898221 .132443 .160005 .225099 .310067 .534042 .54688 .605853
+-   .666487 1 .834969 .787271 .822802 .767721 .596295 .451624 .406935 .414046
+-   .440874 .449592 .417685 .418973 .517005 .563125 .440593 .410432 .421258
+-   .440895 .467598 .591179 .502326 .231909 .152588 .0900495 .0335874 .018474
+-   .0297133 .0608176 .0438511 .0294979 .020156 .014905 .0112272 .00858842
+-   .00717051 .00901443 .0144378 .0246561 .0293794 .027507 .023761 .0214096
+-   .0178512 .0151476 .016208 .0185858 .0178084 .0172399 .0156681 .0149607
+-   .0124827 .0100855 .00875322 .00857785 .00862685 .00895686 .00977814 .0100553
+-   .0107036 .0104872 .0109547 .0116971 .010875 .00987883 .00783758 .00599456
+-   .00553564 .00544728 .00500588 .00474136 .00503061 .00537469 .00619876
+-   .00614939 .00607197 .00621404 .00538918 .00455862 .00419664 .00397819
+-   .00355504 .00319851 .0032614 .00309216 .00243344 .00195483 .00189908
+-   .00240067 .00275429 .00256905 .00260817 .00278526 .00277896 .00286176
+-   .00292601 .00297721 .00324378 .00337891 .00290397 .00201995 .00136755
+-   .00107464 .00161663 .00299819 .00432799 .00507993 .00518976 .00507588
+-   .00505302 .00487485 .00412294 .00275888 .00161159 .00106226 .000874091
+-   .000760485 .000617954 .000466735 .000334925 .000200884 7.33495e-05
+-   1.20247e-05 7.43318e-07 0
++     .666487 1 .834969 .787271 .822802 .767721 .596295 .451624 .406935 .414046
++     .440874 .449592 .417685 .418973 .517005 .563125 .440593 .410432 .421258
++     .440895 .467598 .591179 .502326 .231909 .152588 .0900495 .0335874 .018474
++     .0297133 .0608176 .0438511 .0294979 .020156 .014905 .0112272 .00858842
++     .00717051 .00901443 .0144378 .0246561 .0293794 .027507 .023761 .0214096
++     .0178512 .0151476 .016208 .0185858 .0178084 .0172399 .0156681 .0149607
++     .0124827 .0100855 .00875322 .00857785 .00862685 .00895686 .00977814 .0100553
++     .0107036 .0104872 .0109547 .0116971 .010875 .00987883 .00783758 .00599456
++     .00553564 .00544728 .00500588 .00474136 .00503061 .00537469 .00619876
++     .00614939 .00607197 .00621404 .00538918 .00455862 .00419664 .00397819
++     .00355504 .00319851 .0032614 .00309216 .00243344 .00195483 .00189908
++     .00240067 .00275429 .00256905 .00260817 .00278526 .00277896 .00286176
++     .00292601 .00297721 .00324378 .00337891 .00290397 .00201995 .00136755
++     .00107464 .00161663 .00299819 .00432799 .00507993 .00518976 .00507588
++     .00505302 .00487485 .00412294 .00275888 .00161159 .00106226 .000874091
++     .000760485 .000617954 .000466735 .000334925 .000200884 7.33495e-05
++     1.20247e-05 7.43318e-07 0
+ @DYNINFO
+-  element  O
++  element O
+   fraction 2/3
+-  type     vdos
+-  vdos_egrid .00674977 0.10649597143939395
++  type vdos
++  vdos_egrid 0.00674977 0.10649597143939
+   vdos_density .0242088 .0343382 .0388559 .0511364 .0633706 .0853117 .0839134
+-   .088626 .0922277 .121123 .100011 .114682 .121748 .102952 .107616 .123399
+-   .143442 .146893 .157657 .176101 .211433 .18513 .222703 .271321 .215286
+-   .128366 .108813 .11734 .171395 .311943 .41331 .446616 .67506 .691785 .309742
+-   .21611 .350859 .624344 .544782 .4841 .417242 .399054 .371649 .298966 .22446
+-   .262535 .447562 .817837 .95454 .897395 .851318 .864146 .807058 .733481
+-   .787583 .904149 .879608 .853233 .74095 .717969 .619607 .508858 .446833 .45329
+-   .475777 .477941 .555446 .614858 .716014 .772084 .894107 1 .962352 .946876
+-   .829377 .736289 .782664 .813643 .740053 .668208 .683938 .75496 .87716 .856703
+-   .851798 .847985 .693353 .564386 .51702 .477683 .39626 .32383 .29194 .252289
+-   .191678 .151642 .166389 .249799 .306517 .271044 .257989 .29303 .305045
+-   .303232 .305899 .32473 .355541 .37374 .343953 .258974 .18342 .161333 .258187
+-   .42892 .524738 .536246 .498745 .458879 .433659 .397789 .314746 .190244
+-   .0900101 .0438021 .0296973 .023902 .0185502 .0134662 .00933479 .00546959
+-   .00197257 .000321688 1.98476e-05 0
++     .088626 .0922277 .121123 .100011 .114682 .121748 .102952 .107616 .123399
++     .143442 .146893 .157657 .176101 .211433 .18513 .222703 .271321 .215286
++     .128366 .108813 .11734 .171395 .311943 .41331 .446616 .67506 .691785 .309742
++     .21611 .350859 .624344 .544782 .4841 .417242 .399054 .371649 .298966 .22446
++     .262535 .447562 .817837 .95454 .897395 .851318 .864146 .807058 .733481
++     .787583 .904149 .879608 .853233 .74095 .717969 .619607 .508858 .446833 .45329
++     .475777 .477941 .555446 .614858 .716014 .772084 .894107 1 .962352 .946876
++     .829377 .736289 .782664 .813643 .740053 .668208 .683938 .75496 .87716 .856703
++     .851798 .847985 .693353 .564386 .51702 .477683 .39626 .32383 .29194 .252289
++     .191678 .151642 .166389 .249799 .306517 .271044 .257989 .29303 .305045
++     .303232 .305899 .32473 .355541 .37374 .343953 .258974 .18342 .161333 .258187
++     .42892 .524738 .536246 .498745 .458879 .433659 .397789 .314746 .190244
++     .0900101 .0438021 .0296973 .023902 .0185502 .0134662 .00933479 .00546959
++     .00197257 .000321688 1.98476e-05 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 00017bf..fb334b3 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -40,7 +40,7 @@ GaSe_sg194_GalliumSelenide.ncmat: identical
+ Ge3Bi4O12_sg220_BismuthGermanate.ncmat: identical
+ Ge_sg227.ncmat: identical
+ He_Gas_STP.ncmat: identical
+-HfO2_sg14_HafniumOxide.ncmat: identical
++HfO2_sg14_HafniumOxide.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Ho2O3_sg206_HolmiumOxide.ncmat: excluded (uij added for release 5.0.0)
+ KBr_sg225_PotassiumBromide.ncmat: identical
+ KF_sg225_PotassiumFlouride.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 105 compared files identical.
++All 104 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index c1fa8e8..ac2432b 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'HfO2_sg14_HafniumOxide.ncmat':
++    'refined cell and uij for release 5.0.0',
+     'Mg2SiO4_sg62_MagnesiumSilicate.ncmat':
+     'single-crystal cell and positions and uij for release 5.0.0',
+     'ZrO2_sg14_Zirconia.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 602928a..e98edf8 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -216,10 +216,10 @@ Validating VDOS regularisation of stdlib::Ge_sg227.ncmat / Ge:
+   density: [0.00642161, 0.00671832, 0.00701502, .., 0.0129234, 0.00248401, 0]
+ Validating VDOS regularisation of stdlib::HfO2_sg14_HafniumOxide.ncmat / O:
+   egrid [meV]: 6.74977 .. 106.50740014706 (8041 points)
+-  density: [0.0242088, 0.02437638265678, 0.02454396531355, .., 3.5426994818e-07, 2.5907603064e-08, 0]
++  density: [0.0242088, 0.02437638265678, 0.02454396531355, .., 3.5426994808e-07, 2.590760296e-08, 0]
+ Validating VDOS regularisation of stdlib::HfO2_sg14_HafniumOxide.ncmat / Hf:
+   egrid [meV]: 6.74977 .. 106.50740014706 (8041 points)
+-  density: [0.0898221, 0.09052722800918, 0.09123235601836, .., 1.326786258e-08, 9.7027286392e-10, 0]
++  density: [0.0898221, 0.09052722800918, 0.09123235601836, .., 1.3267862576e-08, 9.7027286002e-10, 0]
+ Validating VDOS regularisation of stdlib::Ho2O3_sg206_HolmiumOxide.ncmat / O:
+   egrid [meV]: 6.49978 .. 77.530709128205 (2132 points)
+   density: [0.00926086, 0.00956547597341, 0.009870091946819, .., 0.00013708213778, 2.5483080238e-08, 0]

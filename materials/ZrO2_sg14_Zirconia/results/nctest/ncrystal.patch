@@ -1,0 +1,197 @@
+diff --git a/data/ZrO2_sg14_Zirconia.ncmat b/data/ZrO2_sg14_Zirconia.ncmat
+index ff5afe6..402649f 100644
+--- a/data/ZrO2_sg14_Zirconia.ncmat
++++ b/data/ZrO2_sg14_Zirconia.ncmat
+@@ -1,18 +1,25 @@
+ NCMAT v8
+ #
+-# Zirconium dioxide (ZrO2, Zirconia, monoclinic, SG-14 / P2_1/c)
++# Zirconium Dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
+ #
+-# Under usual conditions this phase exists from 0 to 1443K.
++# Under usual conditions this phase exists from 0 to about 1440-1480K, where
++# it turns tetragonal on heating.
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Neutron diffraction and MAS NMR of cesium tungstate defect pyrochlores"
+-#    Whittle, K.R., et al. (2006)
+-#    Crystallography Open Database entry 1528984
+-#    https://www.crystallography.net/cod/1528984.html
++#    "Structures of the ZrO2 polymorphs at room temperature by high-resolution
++#     neutron powder diffraction"
++#    Howard, C. J., Hill, R. J. and Reichert, B. E. [Acta Crystallographica B
++#    44, 1988]
++#    DOI: https://dx.doi.org/10.1107/S0108768187010279
++#    Crystallography Open Database entry 9016714
++#    https://www.crystallography.net/cod/9016714.html
++#
++# This crystal structure is also compatible with structure obtained from:
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-2858
++#    https://www.crystallography.net/cod/1528984.html
++#    https://www.crystallography.net/cod/2300296.html
++#    https://www.materialsproject.org/materials/mp-2858
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+ # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+@@ -20,62 +27,69 @@ NCMAT v8
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for ZrO2 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2858.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for ZrO2 (mp-2858) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the
++# later version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
+ #
+ # Due to the low symmetry, we increase the dcutoff value slightly to keep the
+ # number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
+ #
+ @CELL
+-  lengths 5.1462 5.2082 5.3155
+-  angles 90 99.249 90
++  lengths 5.1505 5.2116 5.3173
++  angles 90 99.23 90
+ @SPACEGROUP
+   14:b1
+ @ATOMSITES
+-  Zr .2754 .0395 .2083
+-  O .07 .1683 .8447
+-  O .4496 .7431 .9792
+-@DYNINFO
+-  element  Zr
+-  fraction 1/3
+-  type     vdos
+-  vdos_egrid .00824972 0.10424597070866143
+-  vdos_density .103457 .129549 .165785 .194281 .248912 .284534 .399031 .575458
+-   .66506 .635732 .70696 .790782 1 .908862 .892193 .949776 .897677 .955755
+-   .867278 .799305 .649271 .590353 .548545 .497407 .478496 .507184 .470967
+-   .601673 .56729 .592064 .501572 .437297 .471467 .405635 .444006 .528345
+-   .529146 .612438 .812543 .859846 .701473 .483789 .319115 .237681 .197188
+-   .195522 .199956 .162939 .135405 .133942 .130909 .127158 .118645 .104548
+-   .0955548 .0903513 .0673783 .0546061 .0507533 .0521971 .0569106 .0580968
+-   .0498606 .0499733 .0518189 .0539012 .0527418 .0426252 .0263403 .0252527
+-   .0280542 .0254678 .0213244 .0203764 .0231056 .0253084 .0269242 .0265399
+-   .0276015 .0262848 .0210926 .0174801 .015464 .0133997 .0117603 .0109245
+-   .00949667 .00794505 .00715728 .00747656 .00951359 .0117292 .0119092 .0116778
+-   .0125249 .0139573 .0137567 .0133885 .0141127 .0139637 .0135847 .0135249
+-   .0117485 .00769708 .00455497 .00472253 .00847444 .0130322 .0164571 .0177456
+-   .0175285 .0172953 .0171487 .0170487 .0160248 .0127945 .0082703 .00500473
+-   .00355807 .00307544 .00274372 .00245415 .00224384 .00188931 .00152261
+-   .00129153 .000935747 .000446726 0
++  O .07 .3317 .3447 uij 0.005013 0.006996 0.006004 0.002415 -0.0006284 -0.00242
++  O .4496 .7569 .4792 uij 0.004674 0.004242 0.004292 0.0002767 0.0005477 0.0004141
++  Zr .2754 .0395 .2083 uij 0.002968 0.002763 0.002866 -3.069e-05 0.0003413 7.634e-05
+ @DYNINFO
+-  element  O
++  element O
+   fraction 2/3
+-  type     vdos
+-  vdos_egrid .00974967 0.10424597064
++  type vdos
++  vdos_egrid 0.00974967 0.10424597064
+   vdos_density .0545412 .0619225 .0759185 .0850705 .112445 .156365 .206944
+-   .223171 .237332 .254761 .260477 .197441 .199727 .205712 .203716 .236479
+-   .238435 .241682 .259503 .2855 .31867 .300798 .274005 .304188 .346475 .480181
+-   .540684 .654149 .588218 .484084 .459303 .299698 .260397 .29939 .324775
+-   .395522 .551226 .688032 .509623 .28627 .244959 .5398 .795428 .899073 1 .88082
+-   .755632 .732686 .787106 .870654 .846421 .775357 .725504 .703751 .560023
+-   .508268 .51558 .572046 .668473 .769153 .7337 .818831 .927138 .994164 .993625
+-   .849314 .610675 .681097 .796684 .772966 .639574 .586755 .677082 .849099
+-   .975466 .932167 .925814 .842159 .666284 .556955 .473366 .368454 .292485
+-   .262692 .233312 .204614 .20127 .208087 .221203 .218758 .183791 .184529
+-   .232754 .289137 .294858 .28923 .308698 .319808 .335549 .355277 .331447
+-   .235967 .164486 .206952 .341753 .425383 .447637 .43598 .415628 .394188 .36794
+-   .337393 .284399 .200478 .11012 .0548283 .033974 .0274363 .0234573 .0200772
+-   .0176723 .014449 .0113224 .00936541 .00666737 .00314348 0
++     .223171 .237332 .254761 .260477 .197441 .199727 .205712 .203716 .236479
++     .238435 .241682 .259503 .2855 .31867 .300798 .274005 .304188 .346475 .480181
++     .540684 .654149 .588218 .484084 .459303 .299698 .260397 .29939 .324775
++     .395522 .551226 .688032 .509623 .28627 .244959 .5398 .795428 .899073 1 .88082
++     .755632 .732686 .787106 .870654 .846421 .775357 .725504 .703751 .560023
++     .508268 .51558 .572046 .668473 .769153 .7337 .818831 .927138 .994164 .993625
++     .849314 .610675 .681097 .796684 .772966 .639574 .586755 .677082 .849099
++     .975466 .932167 .925814 .842159 .666284 .556955 .473366 .368454 .292485
++     .262692 .233312 .204614 .20127 .208087 .221203 .218758 .183791 .184529
++     .232754 .289137 .294858 .28923 .308698 .319808 .335549 .355277 .331447
++     .235967 .164486 .206952 .341753 .425383 .447637 .43598 .415628 .394188 .36794
++     .337393 .284399 .200478 .11012 .0548283 .033974 .0274363 .0234573 .0200772
++     .0176723 .014449 .0113224 .00936541 .00666737 .00314348 0
++@DYNINFO
++  element Zr
++  fraction 1/3
++  type vdos
++  vdos_egrid 0.00824972 0.10424597070866
++  vdos_density .103457 .129549 .165785 .194281 .248912 .284534 .399031 .575458
++     .66506 .635732 .70696 .790782 1 .908862 .892193 .949776 .897677 .955755
++     .867278 .799305 .649271 .590353 .548545 .497407 .478496 .507184 .470967
++     .601673 .56729 .592064 .501572 .437297 .471467 .405635 .444006 .528345
++     .529146 .612438 .812543 .859846 .701473 .483789 .319115 .237681 .197188
++     .195522 .199956 .162939 .135405 .133942 .130909 .127158 .118645 .104548
++     .0955548 .0903513 .0673783 .0546061 .0507533 .0521971 .0569106 .0580968
++     .0498606 .0499733 .0518189 .0539012 .0527418 .0426252 .0263403 .0252527
++     .0280542 .0254678 .0213244 .0203764 .0231056 .0253084 .0269242 .0265399
++     .0276015 .0262848 .0210926 .0174801 .015464 .0133997 .0117603 .0109245
++     .00949667 .00794505 .00715728 .00747656 .00951359 .0117292 .0119092 .0116778
++     .0125249 .0139573 .0137567 .0133885 .0141127 .0139637 .0135847 .0135249
++     .0117485 .00769708 .00455497 .00472253 .00847444 .0130322 .0164571 .0177456
++     .0175285 .0172953 .0171487 .0170487 .0160248 .0127945 .0082703 .00500473
++     .00355807 .00307544 .00274372 .00245415 .00224384 .00188931 .00152261
++     .00129153 .000935747 .000446726 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index d77717d..7d67a7f 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -127,7 +127,7 @@ ZnS_sg216_Sphalerite.ncmat: excluded (more precise lattice parameter for release
+ Zn_sg194.ncmat: identical
+ ZrF4-beta_sg84.ncmat: identical
+ ZrO2_sg137_Zirconia.ncmat: identical
+-ZrO2_sg14_Zirconia.ncmat: identical
++ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 107 compared files identical.
++All 106 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index f253d1e..b0868d5 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'ZrO2_sg14_Zirconia.ncmat':
++    'refined cell and uij for release 5.0.0',
+     'PbO-beta_sg57_Massicot.ncmat':
+     'refined cell and positions and uij for release 5.0.0',
+     'PbF2-beta_sg225_BetaLeadFlouride.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index ad9ca12..1804976 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -741,7 +741,7 @@ Validating VDOS regularisation of stdlib::ZrO2_sg14_Zirconia.ncmat / O:
+   density: [0.0545412, 0.05472467496872, 0.05490814993744, .., 8.2047636949e-05, 3.9110086217e-06, 0]
+ Validating VDOS regularisation of stdlib::ZrO2_sg14_Zirconia.ncmat / Zr:
+   egrid [meV]: 8.24972 .. 104.26074704762 (6111 points)
+-  density: [0.103457, 0.1040036923206, 0.1045503846413, .., 9.9183989577e-06, 5.5837773945e-07, 0]
++  density: [0.103457, 0.1040036923206, 0.1045503846413, .., 9.9183989568e-06, 5.5837773859e-07, 0]
+ Validating VDOS regularisation of stdlib::Zr_sg194.ncmat / Zr:
+   egrid [meV]: 1.8888421345886 .. 22.902210881887 (357 points)
+   density: [0.00580803, 0.00699617, 0.00673608, .., 0.00277092, 0.000477786, 0]
