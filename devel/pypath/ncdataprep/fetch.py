@@ -205,8 +205,8 @@ def digitised( prov, fn, *, url, origin, doi, image, figure, unit, note,
     x, y = digitise.curve( digitise.pdf_images( download( url ) )[image],
                            **trace )
     f = prov.add( fn, origin = origin, url = url, doi = doi,
-                  terms = 'publication-values (digitised from a figure)',
-                  note = note )
+                  terms = 'publication-values',
+                  note = f'{note}, digitised from {figure}' )
     np.savetxt( f, np.c_[x, y], fmt = '%.3f %.1f',
                 header = f'{origin}, {figure}, digitised (from its PDF at '
                 f'{url}).\nColumns: x ({unit}), y (arbitrary units, 0 at '

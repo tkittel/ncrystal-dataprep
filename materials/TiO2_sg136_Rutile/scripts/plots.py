@@ -346,9 +346,9 @@ def plot_ins( plt ):
     Eg = np.arange( 0.0, 70.0, 0.05 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 7.0 ),
                              layout = 'constrained' )
-    def area1( E, y, hi ):
-        s = E <= hi
-        return y / np.trapezoid( y[s], E[s] )
+    def area1( en, y, hi ):
+        s = en <= hi
+        return y / np.trapezoid( y[s], en[s] )
     for ax, f, hi, fwhm, what in (
             ( axs[0], 'lan2015_fig2a_300K.txt', 65.0, 2.5, 'Ei=75meV' ),
             ( axs[1], 'lan2015_fig3a_300K.txt', 26.0, 1.0, 'Ei=30meV' ) ):

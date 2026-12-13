@@ -189,10 +189,10 @@ def neutron_weighted( curves, fractions, E, fwhm ):
     # Gaussian of fwhm (meV) as an instrument resolution.
     E = np.asarray( E, dtype = float )
     tot = np.zeros_like( E )
-    for el, ( x, g ) in curves.items():
+    for el, ( x_eV, g_raw ) in curves.items():
         ad = NC.atomDB( el )
-        x = 1e3 * np.asarray( x, dtype = float )
-        g = np.asarray( g, dtype = float ) / np.trapezoid( g, x )
+        x = 1e3 * np.asarray( x_eV, dtype = float )
+        g = np.asarray( g_raw, dtype = float ) / np.trapezoid( g_raw, x )
         tot += ( fractions[el] * ad.scatteringXS() / ad.averageMassAMU()
                  * np.interp( E, x, g, left = 0.0, right = 0.0 ) )
     s = fwhm / 2.3548
