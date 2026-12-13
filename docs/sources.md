@@ -70,4 +70,4 @@ its comments.
 - Data sets which are not in EXFOR go to the `3rdparty/literature/` of
   ncrystal-datalib, with the publication, how the values were obtained,
   and their terms. Numerical values from tables of a cited publication are
-  fine, values read off figures are not.
+  fine, values read off figures only as in [process.md](process.md).

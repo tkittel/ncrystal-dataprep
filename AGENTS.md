@@ -150,15 +150,17 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   libraries, websites), nor base code on them.
 - Data from others is only kept under the terms in `checks.TERMS`, with
   its provenance. Never values read off figures in publications, unless
-  there is no other way (then say so in the README of the material, and
-  tell the maintainer).
+  there is no other way (then digitise them with `fetch.digitised`, say so
+  in the README of the material, and tell the maintainer).
 - Papers (PDFs) are never committed: they are only used to check things.
 - Never refer to commit hashes in commit messages or in texts. They only
   appear in the version records written by `record_versions`.
 - The marker word for work-in-progress notes (as in NCrystal) is not used
   here.
 - When reporting results to the maintainer, show the relevant plots (e.g.
-  VDOS curves, validation) in the conversation, not just numbers.
+  VDOS curves, validation) in the conversation, not just numbers: one
+  material per message, all its facts in that message, and candidate
+  curves labelled as in step 8 of [process.md](docs/process.md).
 - AI agents: never commit anything without an explicit go-ahead. The
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).

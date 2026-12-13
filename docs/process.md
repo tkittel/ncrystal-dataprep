@@ -84,6 +84,29 @@ was done and why.
      no format for it: keep them ready for a quick rerun once it has).
    - Large calculations (more than about an hour on 4 cores) are left for
      later: note in STATUS.md what is needed.
+   - **Choose between candidates with measured data**, not by which
+     calculation looks best. For each candidate (the old curves included):
+     - msd per element against measured `uij` (diffraction at several
+       temperatures, minus static disorder; X-ray values of light atoms
+       are often too large), and against the msd phonopy gives;
+     - heat capacity and entropy against NIST-JANAF or calorimetry
+       (`compare.export_janaf`, `plots.plot_thermo`);
+     - the neutron-weighted DOS (`compare.neutron_weighted`, broadened to
+       the resolution of the instrument) against inelastic neutron
+       scattering spectra. The low energy peaks are the most sensitive
+       test, and the one the integral quantities above can miss;
+     - imaginary modes (number, lowest energy): curves from force
+       constants with many of them are unreliable.
+   - Cross-check our phonopy pipeline on the same force constants with an
+     independent code (e.g. Euphonic) when the result matters.
+   - If no harmonic calculation matches the measurements (e.g. soft,
+     strongly anharmonic modes), molecular dynamics at the temperature of
+     interest (VDOS from the velocity autocorrelation, with a
+     machine-learned potential validated against DFT phonons) is an
+     option. Its curves are then one more candidate, judged as above.
+   - Measured data only shown in figures can be digitised from the PDF
+     with `fetch.digitised` (traced automatically, with provenance). Say
+     so in the README, and in STATUS.md. Never digitise by eye.
 
 6. **Produce** the data file with `scripts/produce.py`, using
    `NCMATComposer`, from `input/` and `output/` only. Missing composer
@@ -110,6 +133,9 @@ was done and why.
 9. **Report** to the manager (worker) or maintainer (manager): what
    changed, the diff of the data file, plots, decisions taken, decisions
    needed, papers wanted, proposed changes to tooling or docs.
+   To the maintainer: one material per message, with all its facts (never
+   "as reported earlier"), the plots shown in the conversation, and the
+   case for the proposed VDOS made from the measurements above.
 
 ## Defaults for decisions
 
@@ -119,8 +145,12 @@ was done and why.
   [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md), with the evidence.
 - Papers we cannot get go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
   with what we need from them. Meanwhile, go on with what is possible.
-- Never read values off figures, unless there is no other way (then say so
-  in the README, and in STATUS.md for the maintainer).
+- Never read values off figures, unless there is no other way (then
+  digitise them with `fetch.digitised`, and say so in the README, and in
+  STATUS.md for the maintainer).
+- A new VDOS is a decision for the maintainer. Until it is taken, a
+  delivered file keeps the old curves, and the proposed ones stay in
+  `output/` and in the plots and README.
 
 ## Review by the manager
 
@@ -141,3 +171,7 @@ Things learned on earlier materials which apply more widely:
 - Per-axis VDOS: project the partial DOS of the phonons on the principal
   axes of the `uij` of the site. Check that the msd per axis reproduces the
   `uij` of phonopy, and that the off-diagonal parts are negligible.
+- Harmonic DFT can put soft modes much too low: for rutile, the first
+  peak of the neutron-weighted DOS is near 10 meV in all calculations, but
+  at 14 meV in the measured spectrum. Look for inelastic neutron
+  scattering spectra for every material.
