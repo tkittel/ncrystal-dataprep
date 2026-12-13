@@ -1,3 +1,5 @@
 stdlib = [ "B4C_sg166_BoronCarbide.ncmat" ]
-slow = [ "fetch.py" ]
-quick = [ ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """B4C_sg166_BoronCarbide.ncmat: VDOS curves and anisotropic displacements (uij) from phonondb instead of Debye models of 940K and 770K (whose entropy was twice the measured one), measured cell (Clark and Hoard 1943, density +0.8%) with the positions of phonondb, header updated."""
+nctest_reason = "new VDOS curves, uij and cell for release 5.0.0"

@@ -1,0 +1,52 @@
+NCMAT v8
+#
+# Barium (Ba, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 1000K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008529
+#    https://www.crystallography.net/cod/9008529.html
+#
+# That entry has a=5.025Aa at 300K. Entry 9012729 (Hirst et al. 1956) has
+# a=5.013Aa at 25C, the value adopted in [3].
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012729.html
+#
+# The Debye temperature of 89.6K is fitted to the Debye-Waller factor
+# of Ba at 280K tabulated in [1] (the values from 85 to 280K give 89.5 to
+# 90.5K), calculated there from a phonon density of states of Ba compiled in
+# [2]. The measured entropies [3] correspond to Debye temperatures of 101K
+# at 50 to 100K, 99K at 200K and 96K at 298K (where the mean squared
+# displacement would be 13% smaller than with 89.6K).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
+#       factors and absorptive scattering factors of elemental crystals",
+#       Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
+#  [2]: V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
+#       crystals", Acta Cryst. A47 (1991) 441,
+#       https://doi.org/10.1107/S0108767391002970
+#  [3]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
+#       (1993) 1, https://doi.org/10.1063/1.555935
+#
+@CELL
+  cubic 5.025
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ba 0 0 0
+@DYNINFO
+  element Ba
+  fraction 1
+  type vdosdebye
+  debye_temp 89.6

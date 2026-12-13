@@ -1,0 +1,10 @@
+{
+ "id": "alcock1993_Ba",
+ "origin": "C. B. Alcock, M. W. Chase and V. P. Itkin, \"Thermodynamic properties of the group IIA elements\", J. Phys. Chem. Ref. Data 22 (1993) 1, Table 6-4 (adopted values)",
+ "url": "https://srd.nist.gov/jpcrdreprint/1.555935.pdf",
+ "doi": "10.1063/1.555935",
+ "terms": "publication-values",
+ "note": "Cp of crystalline Ba, including the electronic part (gamma=2.7 mJ/(K^2 mol) in the same review)",
+ "temperature_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 298.15],
+ "cp_J_per_mol_K": [0.246, 1.8789, 5.2932, 9.2735, 12.54, 15.017, 16.95, 18.474, 19.674, 20.611, 21.907, 22.728, 23.41, 23.904, 24.28, 24.861, 25.313, 25.695, 26.038, 26.364, 26.686, 27.016, 27.365, 27.74, 28.11]
+}

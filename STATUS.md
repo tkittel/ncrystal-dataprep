@@ -30,6 +30,10 @@ The state of the materials, and what awaits the maintainer.
 | MgAl2O4_sg227_MAS | delivered | uij, incompatible COD entries no longer listed |
 | BeF2_sg152_Beryllium_Fluoride | delivered | uij, phase range 0 to 500K, structure at 100K stated |
 | Na4Si3Al3O12Cl_sg218_Sodalite | awaiting decision | VDOS of current phonondb (see below), uij, source given |
+| Ba_sg229 | awaiting decision | Debye model 89.6K (measured B) instead of a calculated VDOS with msd 1.8x |
+| B4C_sg166_BoronCarbide | awaiting decision | phonondb VDOS and positions, measured cell, uij (old Debye models: entropy +95%) |
+| CaSiO3_sg2_Wollastonite | awaiting decision | VDOS from MP force constants (old: one Debye model, Ca msd 44% low), Ohashi 1984 structure, uij |
+| Cu2O_sg224_Cuprite | awaiting decision | MP VDOS with energies below 20 meV raised 15% to fit the entropy (old: msd 1.75-1.88x measured), uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -101,5 +105,9 @@ The state of the materials, and what awaits the maintainer.
   data is otherwise unchanged then differ from 4.4.6 in refnc4d4 and must be
   excluded, losing that check. A patch to write round-trip precision
   (shortest repr) would keep them identical. Make it (080300)? SrF2 waits.
+- Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each
+  README); the old curves with the new structures are in `output/`. Cu2O
+  uses an empirical scaling of the calculation: or the unscaled MP curves
+  (in `output/`, msd larger)?
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

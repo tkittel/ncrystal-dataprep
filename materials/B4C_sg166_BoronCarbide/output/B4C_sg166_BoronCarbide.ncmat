@@ -1,0 +1,24 @@
+NCMAT v8
+#
+# As the stdlib file, with the Debye models of the file in NCrystal 4.4.6 instead (B 940K, C 770K).
+#
+@CELL
+  lengths 5.6 !! 12.12
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  B .1079 .8921 .88617 uij 0.003294 0.003294 0.003059 0.00169 0.000249 -0.000249
+  B .49893 .50107 .3072 uij 0.003091 0.003091 0.003558 0.001694 -6.086e-05 6.086e-05
+  C 0 0 .38958 uij 0.003219 0.003219 0.00304 0.0016095 0 0
+  C 0 0 1/2 uij 0.004117 0.004117 0.002961 0.0020585 0 0
+@DYNINFO
+  element B
+  fraction 4/5
+  type vdosdebye
+  debye_temp 940
+@DYNINFO
+  element C
+  fraction 1/5
+  type vdosdebye
+  debye_temp 770

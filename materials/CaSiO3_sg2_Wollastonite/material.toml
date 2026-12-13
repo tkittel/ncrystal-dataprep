@@ -1,3 +1,5 @@
 stdlib = [ "CaSiO3_sg2_Wollastonite.ncmat" ]
-slow = [ "fetch.py" ]
-quick = [ ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """CaSiO3_sg2_Wollastonite.ncmat: VDOS curves and anisotropic displacements (uij) from Materials Project phonons instead of a Debye model of 539K for all elements (entropy 25% too high at room temperature), structure of Ohashi 1984 (density +0.2%), header updated."""
+nctest_reason = "new VDOS curves, uij and structure for release 5.0.0"

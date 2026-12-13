@@ -1,0 +1,107 @@
+NCMAT v8
+#
+# Cuprite (Cu2O, cubic, SG-224 / Pn-3m)
+#
+# Under usual conditions this phase exists from 0 to 1517K.
+#
+# Structure converted from:
+#
+#    "Accurate structure analysis with synchrotron radiation. The electron
+#     density in Al2O3 and Cu2O"
+#    Kirfel, A. and Eichhorn, K. [Acta Crystallographica A46, 1990]
+#    DOI: https://dx.doi.org/10.1107/S0108767389012596
+#    Crystallography Open Database entry 9007497
+#    https://www.crystallography.net/cod/9007497.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9005769.html
+#    https://www.crystallography.net/cod/1000063.html
+#    https://www.crystallography.net/cod/1010941.html
+#    https://www.crystallography.net/cod/1010963.html
+#    https://www.materialsproject.org/materials/mp-361
+#
+# The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
+# were calculated with Phonopy [1] for 293K, from the force constants of the
+# Materials Project [2] (VASP and pheasy, PBE, at its relaxed cell
+# a=4.231Aa). The calculated low energy phonons (the acoustic and lowest
+# optical modes, mostly of Cu) are too soft, probably as the cell of the
+# calculation is 0.9% smaller than the measured one, and these modes of Cu2O
+# soften under pressure. Phonon energies below 20meV are therefore scaled up
+# by a factor 1.151, tapering linearly to no change at 40meV, so that the
+# curves reproduce the measured entropy at 298.15K [3]. From 100 to 500K
+# the entropy is then within 2.2% of [3] (instead of up to 17% too high),
+# and the mean squared displacements at 293K are 0.0216Aa^2 (Cu) and
+# 0.0207Aa^2 (O), instead of 0.0285Aa^2 and 0.0268Aa^2. X-ray diffraction [4]
+# gives 0.0190Aa^2 and 0.0188Aa^2.
+#
+# The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
+# along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
+# is used, the magnitude of the displacements follows from the VDOS curve.
+# The site of O (-43m) is isotropic.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of mp-361,
+#       https://www.materialsproject.org/materials/mp-361
+#  [3]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
+#       https://doi.org/10.18434/T42S31
+#  [4]: The structure reference above.
+#
+@CELL
+  cubic 4.2685
+@SPACEGROUP
+  224:1
+@ATOMSITES
+  Cu 1/4 1/4 1/4 uij 0.02989 0.02989 0.02989 -0.001522 -0.001522 -0.001522
+  O 0 0 0
+@DYNINFO
+  element Cu
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002302 0.0824981125
+  vdos_density .036809 .052492 .074539 .10596 .13167 .14524 .15246 .16056 .1737
+     .16791 .1451 .12582 .10876 .1055 .18798 .53779 .88891 1 .89076 .70658 .57024
+     .48128 .30413 .20343 .23512 .23698 .24694 .27908 .27333 .15673 .099589
+     .077498 .062757 .05148 .041936 .032946 .0247 .020755 .022537 .023446 .024661
+     .027767 .033238 .03789 .038832 .03924 .039508 .039617 .039547 .039272 .038763
+     .037989 .03692 .035523 .033744 .031482 .028661 .025143 .020692 .014908
+     .007811 .0068765 .015695 .023983 .03115 .037632 .043624 .049227 .054562
+     .059678 .064587 .069356 .073731 .066174 .051439 .04271 .029237 .023152
+     .020579 .018208 .015976 .013832 .011723 .0095633 .0071605 .0042749 .0015
+     .0001844 1.7226e-06 4.8042e-10 3.0528e-15 3.9991e-22 1.033e-30 5.1362e-41
+     4.8486e-53 8.6098e-67 2.8572e-82 1.7652e-99 2.0217e-118 4.2838e-139
+     1.675e-161 1.2068e-185 1.6004e-211 3.9003e-239 1.7462e-268 1.4348e-299 0r3
+     8.2022e-305 1.3065e-273 3.839e-244 2.0844e-216 2.0932e-190 3.894e-166
+     1.3447e-143 8.6316e-123 1.0339e-103 2.3181e-86 9.7762e-71 7.8148e-57
+     1.1949e-44 3.5475e-34 2.0948e-25 2.5608e-18 6.9873e-13 4.9344e-09 1.2645e-06
+     3.0113e-05 .00023666 .00077257 .0015817 .002623 .0035543 .0042126 .0045602
+     .0045153 .0044196 .0052139 .0063775 .0077576 .0094201 .011484 .014214 .018467
+     .025918 .021545 .010224 .015775 .040247 .034543 .026266 .023116 .03669 .12379
+     .15615 .14004 .082859 .035869 .0033449 1.6532e-05 0
+@DYNINFO
+  element O
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002302 0.0824981125
+  vdos_density .011448 .017129 .025762 .039093 .050756 .057541 .061307 .064832
+     .069111 .062328 .047115 .033501 .022816 .013028 .0057748 .0066781 .010466
+     .013979 .018488 .021691 .021896 .020539 .022217 .029263 .043801 .046274
+     .044824 .045849 .045458 .034516 .026495 .022216 .018988 .016303 .013873
+     .011471 .0093505 .0090077 .010924 .01235 .013818 .016337 .020314 .023652
+     .024363 .024631 .024757 .024739 .024573 .024247 .023755 .023086 .022224
+     .02116 .01987 .018306 .01644 .014207 .011509 .0081481 .0041845 .003602
+     .0080399 .012013 .015227 .017904 .020131 .021945 .023406 .024526 .025254
+     .025607 .025508 .021625 .015913 .012269 .0077568 .0056831 .0046261 .0036891
+     .0028581 .0021242 .0014845 .0009407 .00050256 .00019539 4.2463e-05 2.7218e-06
+     1.4181e-08 2.6091e-12 1.2187e-17 1.2554e-24 2.6665e-33 1.1251e-43 9.2234e-56
+     1.4494e-69 4.3274e-85 2.4403e-102 2.586e-121 5.1293e-142 1.8989e-164
+     1.3077e-188 1.6716e-214 3.9547e-242 1.7291e-271 1.3942e-302 0r3 2.0108e-300
+     3.0263e-269 8.3841e-240 4.2755e-212 4.0169e-186 6.9595e-162 2.2254e-139
+     1.3158e-118 1.4399e-99 2.924e-82 1.1058e-66 7.816e-53 1.0397e-40 2.6283e-30
+     1.284e-21 1.2484e-14 2.5554e-09 1.2376e-05 .0019162 .029075 .15129 .30377
+     .48279 .70617 .75778 .7408 .69418 .50932 .16854 .076746 .086014 .098481
+     .11348 .13236 .15796 .20038 .27929 .21982 .090559 .12369 .29454 .25378 .1948
+     .17015 .24778 .77964 1 .91823 .55738 .24652 .023123 .00011406 0

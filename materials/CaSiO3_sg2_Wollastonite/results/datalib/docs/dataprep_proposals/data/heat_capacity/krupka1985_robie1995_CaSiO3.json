@@ -1,0 +1,10 @@
+{
+ "id": "krupka1985_robie1995_CaSiO3",
+ "origin": "K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. Kerrick and J. Ito, Am. Mineral. 70 (1985) 249, Table 13 (up to 380K), and R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131 (1995), p. 342 (from 400K)",
+ "url": "https://pubs.usgs.gov/bul/2131/report.pdf",
+ "doi": "10.3133/b2131",
+ "terms": "publication-values",
+ "note": "Cp of wollastonite (CaSiO3, triclinic) per mol of atoms (the values per mol of CaSiO3 divided by 5)",
+ "temperature_K": [20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 250, 298.15, 350, 380, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400],
+ "cp_J_per_mol_K": [0.1244, 0.5044, 1.1426, 1.9386, 2.828, 3.756, 4.686, 5.602, 6.488, 8.152, 10.33, 13.252, 15.532, 17.238, 18.698, 19.404, 19.866, 21.48, 22.588, 23.392, 24.004, 24.488, 24.884, 25.222, 25.52, 25.79, 26.044]
+}
