@@ -64,7 +64,7 @@ measured = ( ( 'Antao 2009', 293, { 'Ca' : 0.008, 'C' : 0.008,
 def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'proposed (Materials Project)', out / fn ),
              ( 'phonondb', out / fn.replace( '.ncmat', '_phonondb.ncmat' ) ) )
 

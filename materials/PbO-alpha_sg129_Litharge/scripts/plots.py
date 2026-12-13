@@ -60,7 +60,7 @@ measured = ( ( 'Boher 1985, X-ray (Uiso)', 295,
 def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'proposed (phonondb)', out / fn ) )
 
 def load( f, cfg = '' ):

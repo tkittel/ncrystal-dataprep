@@ -60,7 +60,7 @@ measured = ( ( 'Meagher 1979 (Ueq)', 298, { 'Ti' : 0.00532, 'O' : 0.0076 } ),
 def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'proposed (phonondb, TA scaled)', out / fn ),
              ( 'phonondb not scaled', out / fn.replace(
                  '.ncmat', '_unscaled.ncmat' ) ) )

@@ -55,7 +55,7 @@ measured = ( ( 'Kawada 1986 (Ueq)', 293, { 'Li' : 0.0106, 'N' : 0.0083 } ),
 def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'VDOS of phonondb', out / fn ) )
 
 def phonopy_results( key ):
