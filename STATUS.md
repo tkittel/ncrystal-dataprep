@@ -22,7 +22,7 @@ The state of the materials, and what awaits the maintainer.
 | Y2O3_sg206_Yttrium_Oxide | delivered | structure of Ferreira et al. 2006 (COD 1513300), uij, VDOS kept |
 | SiC-beta_sg216_BetaSiliconCarbide | delivered | a 4.348 (probably kX) to 4.3596, VDOS kept |
 | Sn_sg141 | awaiting decision | cell in Aa (the cited values are in kX), VDOS (see below) |
-| Zn_sg194 | in progress | own DFPT VDOS and uij |
+| Zn_sg194 | parked | own DFPT (about 16 h on 4 cores) unstable at qz=c*/2: no usable curves |
 | Y2SiO5_sg15_YSO | delivered | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
 | KOH_sg4_PotassiumHydroxide | awaiting decision | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
 | SrF2_sg225_StrontiumFluoride | awaiting decision | header only (melting point, phonondb entry), see the composer item below |
