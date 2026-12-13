@@ -402,10 +402,10 @@ index d0646ca..834a3e0 100644
  ============= CLI >>'Bi_sg166.ncmat;comp=inelas;temp=77K;vdoslux=0' -m 'AUTH:J. Doe'<< ====================
  NCrystal: Initialise nuclear data...
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index a0df828..4fe8d3c 100644
+index 7becfcc..c20f575 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
-@@ -3110,19 +3110,26 @@ res>#
+@@ -3104,19 +3104,26 @@ res>#
  res># orighdr : Original file had the following comments at the top:
  res># orighdr :
  res># orighdr : #
@@ -441,7 +441,7 @@ index a0df828..4fe8d3c 100644
  res># orighdr : #
  res># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  res># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -3130,12 +3137,18 @@ res># orighdr : #
+@@ -3124,12 +3131,18 @@ res># orighdr : #
  res># orighdr : # References:
  res># orighdr : #  [1]: "First principles phonon calculations in materials science",
  res># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -466,7 +466,7 @@ index a0df828..4fe8d3c 100644
  res># orighdr : #
  res>#
  res>#
-@@ -3145,17 +3158,17 @@ res># temperature 293.15 [kelvin]
+@@ -3139,17 +3152,17 @@ res># temperature 293.15 [kelvin]
  res>#
  res># spacegroup 186
  res># spacegroup_setting 186
@@ -490,7 +490,7 @@ index a0df828..4fe8d3c 100644
  res># weight 162.7913317702 [g/mol of entire unit cell]
  res># average_mass 40.69783294255 [average atomic g/mol]
  res>#
-@@ -3165,7 +3178,7 @@ res># sigma_abs 0.555095 [barn/atom]
+@@ -3159,7 +3172,7 @@ res># sigma_abs 0.555095 [barn/atom]
  res>#
  res># formula OZn
  res># nformula_per_unitcell 2
@@ -499,7 +499,7 @@ index a0df828..4fe8d3c 100644
  res>#
  res># column_h  1
  res># column_k  2
-@@ -3176,34 +3189,21 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -3170,34 +3183,21 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
  res># unit_F2 barn
  res>#
  res>#   h   k   l  j                d               F2
@@ -549,7 +549,7 @@ index a0df828..4fe8d3c 100644
  =======================================================================================================================================
  
  ====================================================================================================
-@@ -3215,13 +3215,13 @@ res>    4  -1   8 24     0.5001293869     0.3655832029
+@@ -3209,13 +3209,13 @@ res>    4  -1   8 24     0.5001293869     0.3655832029
  ====================================================================================================
  
  
@@ -565,7 +565,7 @@ index a0df828..4fe8d3c 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Zn
  ----------------------------------------------------------------------------------------------------
-@@ -3235,16 +3235,16 @@ Averaged quantities:
+@@ -3229,16 +3229,16 @@ Averaged quantities:
     Atomic mass               : 40.6978u
     Absorption XS at 2200m/s  : 0.555095 barn
     Free scattering XS        : 3.87602 barn
@@ -585,7 +585,7 @@ index a0df828..4fe8d3c 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -3258,24 +3258,24 @@ HKL info type: SymEqvGroup
+@@ -3252,24 +3252,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -628,7 +628,7 @@ index a0df828..4fe8d3c 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -3287,9 +3287,9 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
+@@ -3281,9 +3281,9 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
@@ -640,7 +640,7 @@ index a0df828..4fe8d3c 100644
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
-@@ -3313,19 +3313,26 @@ res>#
+@@ -3307,19 +3307,26 @@ res>#
  res># orighdr : Original file had the following comments at the top:
  res># orighdr :
  res># orighdr : #
@@ -676,7 +676,7 @@ index a0df828..4fe8d3c 100644
  res># orighdr : #
  res># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  res># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -3333,12 +3340,18 @@ res># orighdr : #
+@@ -3327,12 +3334,18 @@ res># orighdr : #
  res># orighdr : # References:
  res># orighdr : #  [1]: "First principles phonon calculations in materials science",
  res># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -701,7 +701,7 @@ index a0df828..4fe8d3c 100644
  res># orighdr : #
  res>#
  res>#
-@@ -3348,17 +3361,17 @@ res># temperature 293.15 [kelvin]
+@@ -3342,17 +3355,17 @@ res># temperature 293.15 [kelvin]
  res>#
  res># spacegroup 186
  res># spacegroup_setting 186
@@ -725,7 +725,7 @@ index a0df828..4fe8d3c 100644
  res># weight 162.7913317702 [g/mol of entire unit cell]
  res># average_mass 40.69783294255 [average atomic g/mol]
  res>#
-@@ -3368,7 +3381,7 @@ res># sigma_abs 0.555095 [barn/atom]
+@@ -3362,7 +3375,7 @@ res># sigma_abs 0.555095 [barn/atom]
  res>#
  res># formula OZn
  res># nformula_per_unitcell 2
@@ -734,7 +734,7 @@ index a0df828..4fe8d3c 100644
  res>#
  res># column_h  1
  res># column_k  2
-@@ -3379,34 +3392,21 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -3373,34 +3386,21 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
  res># unit_F2 barn
  res>#
  res>#   h   k   l  j                d               F2
@@ -784,7 +784,7 @@ index a0df828..4fe8d3c 100644
  =======================================================================================================================================
  
  ====================================================================================================
-@@ -3418,13 +3418,13 @@ res>   -1   4   8  1     0.5001293869     0.3655832029
+@@ -3412,13 +3412,13 @@ res>   -1   4   8  1     0.5001293869     0.3655832029
  ====================================================================================================
  
  
@@ -800,7 +800,7 @@ index a0df828..4fe8d3c 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Zn
  ----------------------------------------------------------------------------------------------------
-@@ -3438,16 +3438,16 @@ Averaged quantities:
+@@ -3432,16 +3432,16 @@ Averaged quantities:
     Atomic mass               : 40.6978u
     Absorption XS at 2200m/s  : 0.555095 barn
     Free scattering XS        : 3.87602 barn
@@ -820,7 +820,7 @@ index a0df828..4fe8d3c 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -3461,24 +3461,24 @@ HKL info type: SymEqvGroup
+@@ -3455,24 +3455,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -863,7 +863,7 @@ index a0df828..4fe8d3c 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -3490,9 +3490,9 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
+@@ -3484,9 +3484,9 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
@@ -876,10 +876,10 @@ index a0df828..4fe8d3c 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 6d47236..420f934 100644
+index d292f3e..e6c0e42 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
-@@ -3491,7 +3491,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+@@ -3485,7 +3485,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  ----------------------------------------------------------------------------------------------------
  Data source: stdlib::ZnO_sg186_ZincOxide.ncmat
  ----------------------------------------------------------------------------------------------------
@@ -888,7 +888,7 @@ index 6d47236..420f934 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Zn
  ----------------------------------------------------------------------------------------------------
-@@ -3505,16 +3505,16 @@ Averaged quantities:
+@@ -3499,16 +3499,16 @@ Averaged quantities:
     Atomic mass               : 40.6978u
     Absorption XS at 2200m/s  : 0.555095 barn
     Free scattering XS        : 3.87602 barn
@@ -908,7 +908,7 @@ index 6d47236..420f934 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Atom positions in unit cell (total 4):
-@@ -3522,8 +3522,8 @@ Atom positions in unit cell (total 4):
+@@ -3516,8 +3516,8 @@ Atom positions in unit cell (total 4):
       2 Zn positions [T_Debye=284.087K, MSD=0.00829196Aa^2]
  ----------------------------------------------------------------------------------------------------
  Atomic sites and positions:
@@ -919,7 +919,7 @@ index 6d47236..420f934 100644
       Zn          1/3          2/3            0   (x2):
                   2/3          1/3          1/2
  ----------------------------------------------------------------------------------------------------
-@@ -3540,99 +3540,97 @@ HKL info type: SymEqvGroup
+@@ -3534,99 +3534,97 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1110,7 +1110,7 @@ index 6d47236..420f934 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -3645,7 +3643,7 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
+@@ -3639,7 +3637,7 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
  
  
  NCrystal: Wrote tmp_redirected_output.txt
@@ -1119,7 +1119,7 @@ index 6d47236..420f934 100644
  Space group setting preserved by laz: 186
  # File created by NCrystal v<current>
  #
-@@ -3658,19 +3656,26 @@ Space group setting preserved by laz: 186
+@@ -3652,19 +3650,26 @@ Space group setting preserved by laz: 186
  # orighdr : Original file had the following comments at the top:
  # orighdr :
  # orighdr : #
@@ -1155,7 +1155,7 @@ index 6d47236..420f934 100644
  # orighdr : #
  # orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -3678,12 +3683,18 @@ Space group setting preserved by laz: 186
+@@ -3672,12 +3677,18 @@ Space group setting preserved by laz: 186
  # orighdr : # References:
  # orighdr : #  [1]: "First principles phonon calculations in materials science",
  # orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -1180,7 +1180,7 @@ index 6d47236..420f934 100644
  # orighdr : #
  #
  #
-@@ -3693,17 +3704,17 @@ Space group setting preserved by laz: 186
+@@ -3687,17 +3698,17 @@ Space group setting preserved by laz: 186
  #
  # spacegroup 186
  # spacegroup_setting 186
@@ -1204,7 +1204,7 @@ index 6d47236..420f934 100644
  # weight 162.7913317702 [g/mol of entire unit cell]
  # average_mass 40.69783294255 [average atomic g/mol]
  #
-@@ -3713,7 +3724,7 @@ Space group setting preserved by laz: 186
+@@ -3707,7 +3718,7 @@ Space group setting preserved by laz: 186
  #
  # formula OZn
  # nformula_per_unitcell 2
@@ -1213,7 +1213,7 @@ index 6d47236..420f934 100644
  #
  # column_h  1
  # column_k  2
-@@ -3724,99 +3735,97 @@ Space group setting preserved by laz: 186
+@@ -3718,99 +3729,97 @@ Space group setting preserved by laz: 186
  # unit_F2 barn
  #
  #   h   k   l  j                d               F2
@@ -1404,7 +1404,7 @@ index 6d47236..420f934 100644
  
  ====================================================================================================
  ====================================================================================================
-@@ -3832,7 +3841,7 @@ Space group setting preserved by laz: 186
+@@ -3826,7 +3835,7 @@ Space group setting preserved by laz: 186
  ----------------------------------------------------------------------------------------------------
  Data source: foo.laz
  ----------------------------------------------------------------------------------------------------
@@ -1413,7 +1413,7 @@ index 6d47236..420f934 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Zn
  ----------------------------------------------------------------------------------------------------
-@@ -3846,16 +3855,16 @@ Averaged quantities:
+@@ -3840,16 +3849,16 @@ Averaged quantities:
     Atomic mass               : 40.6978u
     Absorption XS at 2200m/s  : 0.555095 barn
     Free scattering XS        : 3.87602 barn
@@ -1433,7 +1433,7 @@ index 6d47236..420f934 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -3869,54 +3878,97 @@ HKL info type: SymEqvGroup
+@@ -3863,54 +3872,97 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1579,7 +1579,7 @@ index 6d47236..420f934 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -3928,7 +3980,7 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
+@@ -3922,7 +3974,7 @@ HKL planes (d_lower = 0.5 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  

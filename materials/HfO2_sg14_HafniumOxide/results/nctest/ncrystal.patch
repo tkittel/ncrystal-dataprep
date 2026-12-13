@@ -1,5 +1,5 @@
 diff --git a/data/HfO2_sg14_HafniumOxide.ncmat b/data/HfO2_sg14_HafniumOxide.ncmat
-index 9f9c732..31684c4 100644
+index 9f9c732..492141e 100644
 --- a/data/HfO2_sg14_HafniumOxide.ncmat
 +++ b/data/HfO2_sg14_HafniumOxide.ncmat
 @@ -1,18 +1,35 @@
@@ -47,7 +47,7 @@ index 9f9c732..31684c4 100644
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -20,65 +37,76 @@ NCMAT v8
+@@ -20,65 +37,73 @@ NCMAT v8
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -70,13 +70,12 @@ index 9f9c732..31684c4 100644
 +# Phonopy for 293K, from the PBEsol phonon calculation of mp-352 in the
 +# later version of phonondb [2]. Only the shapes are used, the magnitudes of
 +# the displacements follow from the VDOS curves.
-+#
+ #
+-# Due to the low symmetry, we increase the dcutoff value slightly to keep the
+-# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
 +# Hf absorbs neutrons strongly (104 barn at 2200m/s). NCrystal models the
 +# absorption as 1/v, which underestimates it above about 0.15eV (below
 +# 0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
- #
- # Due to the low symmetry, we increase the dcutoff value slightly to keep the
- # number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
  #
  @CELL
 -  lengths 5.118 5.1857 5.2841

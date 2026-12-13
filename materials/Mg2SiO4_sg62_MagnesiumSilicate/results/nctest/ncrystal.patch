@@ -1,5 +1,5 @@
 diff --git a/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat b/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
-index 59a2c6c..f690b44 100644
+index 59a2c6c..396c864 100644
 --- a/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
 +++ b/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
 @@ -1,20 +1,29 @@
@@ -43,7 +43,7 @@ index 59a2c6c..f690b44 100644
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -22,88 +31,95 @@ NCMAT v8
+@@ -22,88 +31,92 @@ NCMAT v8
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -61,14 +61,13 @@ index 59a2c6c..f690b44 100644
 +#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +#       Chemical Theory and Computation 16 (2020) 5212,
 +#       https://doi.org/10.1021/acs.jctc.0c00569
-+#
+ #
+-# Due to the low symmetry, we increase the dcutoff value slightly to keep the
+-# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
 +# The shapes of the anisotropic displacements (uij) were calculated with
 +# Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
 +# later version of phonondb [2]. Only the shapes are used, the magnitudes of
 +# the displacements follow from the VDOS curves.
- #
- # Due to the low symmetry, we increase the dcutoff value slightly to keep the
- # number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.2]
  #
  @CELL
 -  lengths 10.20141 5.98348 4.75534
@@ -207,12 +206,16 @@ index 59a2c6c..f690b44 100644
 +     .812481 .653354 .459216 .345133 .293928 .261312 .224858 .161316 .0796507
 +     .0236355 0
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 4fe8d3c..40b0b49 100644
+index c20f575..eaa2495 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
-@@ -1382,21 +1382,30 @@ res># orighdr : (note the ncrystalmatcfg statement is disabled in this
- res># orighdr :  reproduction by adding "<disable>" around it)
+@@ -1372,25 +1372,31 @@ res># ncmat2hklversion 3
+ res>#
+ res># orighdr : Original file had the following comments at the top:
  res># orighdr :
+-res># orighdr : (note the ncrystalmatcfg statement is disabled in this
+-res># orighdr :  reproduction by adding "<disable>" around it)
+-res># orighdr :
  res># orighdr : #
 -res># orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
 +res># orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
@@ -252,7 +255,7 @@ index 4fe8d3c..40b0b49 100644
  res># orighdr : #
  res># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  res># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -1404,12 +1413,19 @@ res># orighdr : #
+@@ -1398,15 +1404,19 @@ res># orighdr : #
  res># orighdr : # References:
  res># orighdr : #  [1]: "First principles phonon calculations in materials science",
  res># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -270,15 +273,17 @@ index 4fe8d3c..40b0b49 100644
 +res># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +res># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +res># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
-+res># orighdr : #
+ res># orighdr : #
+-res># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
+-res># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
 +res># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +res># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
 +res># orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
 +res># orighdr : # the displacements follow from the VDOS curves.
  res># orighdr : #
- res># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
- res># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
-@@ -1422,17 +1438,17 @@ res># temperature 293.15 [kelvin]
+ res>#
+ res>#
+@@ -1416,17 +1426,17 @@ res># temperature 293.15 [kelvin]
  res>#
  res># spacegroup 62
  res># spacegroup_setting 62:abc
@@ -302,7 +307,7 @@ index 4fe8d3c..40b0b49 100644
  res># weight 562.77132241878 [g/mol of entire unit cell]
  res># average_mass 20.098975800671 [average atomic g/mol]
  res>#
-@@ -1442,7 +1458,7 @@ res># sigma_abs 0.042537142857143 [barn/atom]
+@@ -1436,7 +1446,7 @@ res># sigma_abs 0.042537142857143 [barn/atom]
  res>#
  res># formula Mg2O4Si
  res># nformula_per_unitcell 4
@@ -311,11 +316,10 @@ index 4fe8d3c..40b0b49 100644
  res>#
  res># column_h  1
  res># column_k  2
-@@ -1452,27 +1468,11 @@ res># column_d  5  [d-spacing in Aa]
- res># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -1447,26 +1457,16 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
  res># unit_F2 barn
  res>#
--res>#   h   k   l  j                d               F2
+ res>#   h   k   l  j                d               F2
 -res>    2   0   0  2         5.100705      2.344802416
 -res>    1   0   1  4      4.310069554    0.01805336387
 -res>    2   1   0  4      3.881702743      6.145348213
@@ -336,7 +340,12 @@ index 4fe8d3c..40b0b49 100644
 -res>    7   1   2  8      1.216565473     0.9439334048
 -res>    8   1   1  8      1.206368988      2.943245747
 -res>    2   3   3  8      1.205769094     0.5604266568
-+res><<<SNIPPED 97 LINES, MD5=92bb38b726adccd7e10ef533e49450ef>>>
++res>    2   0   0  2           5.0951      1.912076156
++res>    1   0   1  4      4.307779196   0.003810533713
++res>    2   1   0  4      3.877818075      5.381144583
++res>    0   1   1  4      3.720642162      2.338929125
++res>    1   1   1  8      3.494967101      1.932621199
++res>    <<<SNIPPED 91 LINES, MD5=a7ce71a590b88e5e4dfac267dca4c20e>>>
 +res>    5   3   2  8      1.222055109      5.004094975
 +res>    7   1   2  8      1.215460238      1.197890174
 +res>    8   1   1  8      1.205108368      4.018391499
@@ -344,7 +353,7 @@ index 4fe8d3c..40b0b49 100644
  ==================================================================================================================================================
  
  ====================================================================================================
-@@ -1484,13 +1484,13 @@ res>    2   3   3  8      1.205769094     0.5604266568
+@@ -1478,13 +1478,13 @@ res>    2   3   3  8      1.205769094     0.5604266568
  ====================================================================================================
  
  
@@ -360,7 +369,7 @@ index 4fe8d3c..40b0b49 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 28.5714% Mg 57.1429% O 14.2857% Si
  ----------------------------------------------------------------------------------------------------
-@@ -1505,16 +1505,16 @@ Averaged quantities:
+@@ -1499,16 +1499,16 @@ Averaged quantities:
     Atomic mass               : 20.099u
     Absorption XS at 2200m/s  : 0.0425371 barn
     Free scattering XS        : 3.40607 barn
@@ -380,7 +389,7 @@ index 4fe8d3c..40b0b49 100644
  Atoms / unit cell       : 28
  ----------------------------------------------------------------------------------------------------
  Dynamic info for Mg (28.5714%):
-@@ -1531,24 +1531,24 @@ HKL info type: SymEqvGroup
+@@ -1525,24 +1525,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -423,7 +432,7 @@ index 4fe8d3c..40b0b49 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1560,9 +1560,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
+@@ -1554,9 +1554,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
@@ -435,9 +444,13 @@ index 4fe8d3c..40b0b49 100644
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
-@@ -1589,21 +1589,30 @@ res># orighdr : (note the ncrystalmatcfg statement is disabled in this
- res># orighdr :  reproduction by adding "<disable>" around it)
+@@ -1579,25 +1579,31 @@ res># ncmat2hklversion 3
+ res>#
+ res># orighdr : Original file had the following comments at the top:
  res># orighdr :
+-res># orighdr : (note the ncrystalmatcfg statement is disabled in this
+-res># orighdr :  reproduction by adding "<disable>" around it)
+-res># orighdr :
  res># orighdr : #
 -res># orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
 +res># orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
@@ -477,7 +490,7 @@ index 4fe8d3c..40b0b49 100644
  res># orighdr : #
  res># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  res># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -1611,12 +1620,19 @@ res># orighdr : #
+@@ -1605,15 +1611,19 @@ res># orighdr : #
  res># orighdr : # References:
  res># orighdr : #  [1]: "First principles phonon calculations in materials science",
  res># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -495,15 +508,17 @@ index 4fe8d3c..40b0b49 100644
 +res># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +res># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +res># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
-+res># orighdr : #
+ res># orighdr : #
+-res># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
+-res># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
 +res># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +res># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
 +res># orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
 +res># orighdr : # the displacements follow from the VDOS curves.
  res># orighdr : #
- res># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
- res># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
-@@ -1629,17 +1645,17 @@ res># temperature 293.15 [kelvin]
+ res>#
+ res>#
+@@ -1623,17 +1633,17 @@ res># temperature 293.15 [kelvin]
  res>#
  res># spacegroup 62
  res># spacegroup_setting 62:abc
@@ -527,7 +542,7 @@ index 4fe8d3c..40b0b49 100644
  res># weight 562.77132241878 [g/mol of entire unit cell]
  res># average_mass 20.098975800671 [average atomic g/mol]
  res>#
-@@ -1649,7 +1665,7 @@ res># sigma_abs 0.042537142857143 [barn/atom]
+@@ -1643,7 +1653,7 @@ res># sigma_abs 0.042537142857143 [barn/atom]
  res>#
  res># formula Mg2O4Si
  res># nformula_per_unitcell 4
@@ -536,11 +551,10 @@ index 4fe8d3c..40b0b49 100644
  res>#
  res># column_h  1
  res># column_k  2
-@@ -1659,27 +1675,11 @@ res># column_d  5  [d-spacing in Aa]
- res># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -1654,26 +1664,16 @@ res># column_F2 6  [norm of scattering factor |F|^2 in barn]
  res># unit_F2 barn
  res>#
--res>#   h   k   l  j                d               F2
+ res>#   h   k   l  j                d               F2
 -res>    2   0   0  1         5.100705      2.344802416
 -res>   -2   0   0  1         5.100705      2.344802416
 -res>    1   0   1  1      4.310069554    0.01805336387
@@ -561,7 +575,12 @@ index 4fe8d3c..40b0b49 100644
 -res>   -2   3  -3  1      1.205769094     0.5604266568
 -res>    2  -3  -3  1      1.205769094     0.5604266568
 -res>   -2   3   3  1      1.205769094     0.5604266568
-+res><<<SNIPPED 603 LINES, MD5=5c78f094d30f92685988e0846f19a787>>>
++res>    2   0   0  1           5.0951      1.912076156
++res>   -2   0   0  1           5.0951      1.912076156
++res>    1   0   1  1      4.307779196   0.003810533713
++res>   -1   0  -1  1      4.307779196   0.003810533713
++res>    1   0  -1  1      4.307779196   0.003810533713
++res>    <<<SNIPPED 597 LINES, MD5=e270f056239d5cf7ac15a84a4dce2b9c>>>
 +res>    2  -3   3  1      1.205028797     0.5318980893
 +res>   -2   3  -3  1      1.205028797     0.5318980893
 +res>    2  -3  -3  1      1.205028797     0.5318980893
@@ -569,7 +588,7 @@ index 4fe8d3c..40b0b49 100644
  ==================================================================================================================================================
  
  ====================================================================================================
-@@ -1691,13 +1691,13 @@ res>   -2   3   3  1      1.205769094     0.5604266568
+@@ -1685,13 +1685,13 @@ res>   -2   3   3  1      1.205769094     0.5604266568
  ====================================================================================================
  
  
@@ -585,7 +604,7 @@ index 4fe8d3c..40b0b49 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 28.5714% Mg 57.1429% O 14.2857% Si
  ----------------------------------------------------------------------------------------------------
-@@ -1712,16 +1712,16 @@ Averaged quantities:
+@@ -1706,16 +1706,16 @@ Averaged quantities:
     Atomic mass               : 20.099u
     Absorption XS at 2200m/s  : 0.0425371 barn
     Free scattering XS        : 3.40607 barn
@@ -605,7 +624,7 @@ index 4fe8d3c..40b0b49 100644
  Atoms / unit cell       : 28
  ----------------------------------------------------------------------------------------------------
  Dynamic info for Mg (28.5714%):
-@@ -1738,24 +1738,24 @@ HKL info type: SymEqvGroup
+@@ -1732,24 +1732,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -648,7 +667,7 @@ index 4fe8d3c..40b0b49 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1767,9 +1767,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
+@@ -1761,9 +1761,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
@@ -661,10 +680,10 @@ index 4fe8d3c..40b0b49 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 420f934..a526862 100644
+index e6c0e42..ac2d04d 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
-@@ -1580,7 +1580,7 @@ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
+@@ -1574,7 +1574,7 @@ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
  ----------------------------------------------------------------------------------------------------
  Data source: stdlib::Mg2SiO4_sg62_MagnesiumSilicate.ncmat
  ----------------------------------------------------------------------------------------------------
@@ -673,7 +692,7 @@ index 420f934..a526862 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 57.1429% O 28.5714% Mg 14.2857% Si
  ----------------------------------------------------------------------------------------------------
-@@ -1595,16 +1595,16 @@ Averaged quantities:
+@@ -1589,16 +1589,16 @@ Averaged quantities:
     Atomic mass               : 20.099u
     Absorption XS at 2200m/s  : 0.0425371 barn
     Free scattering XS        : 3.40607 barn
@@ -693,7 +712,7 @@ index 420f934..a526862 100644
  Atoms / unit cell       : 28
  ----------------------------------------------------------------------------------------------------
  Atom positions in unit cell (total 28):
-@@ -1613,34 +1613,34 @@ Atom positions in unit cell (total 28):
+@@ -1607,34 +1607,34 @@ Atom positions in unit cell (total 28):
       4 Si positions [T_Debye=657.455K, MSD=0.00398234Aa^2]
  ----------------------------------------------------------------------------------------------------
  Atomic sites and positions:
@@ -753,7 +772,7 @@ index 420f934..a526862 100644
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (57.1429%):
     type: S(alpha,beta) [from VDOS]
-@@ -1659,107 +1659,106 @@ HKL info type: SymEqvGroup
+@@ -1653,107 +1653,106 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -961,7 +980,7 @@ index 420f934..a526862 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1772,7 +1771,7 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
+@@ -1766,7 +1765,7 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
  
  
  NCrystal: Wrote tmp_redirected_output.txt
@@ -970,9 +989,13 @@ index 420f934..a526862 100644
  Space group setting preserved by laz: 62:abc
  # File created by NCrystal v<current>
  #
-@@ -1788,21 +1787,30 @@ Space group setting preserved by laz: 62:abc
- # orighdr :  reproduction by adding "<disable>" around it)
+@@ -1778,25 +1777,31 @@ Space group setting preserved by laz: 62:abc
+ #
+ # orighdr : Original file had the following comments at the top:
  # orighdr :
+-# orighdr : (note the ncrystalmatcfg statement is disabled in this
+-# orighdr :  reproduction by adding "<disable>" around it)
+-# orighdr :
  # orighdr : #
 -# orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
 +# orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
@@ -1012,7 +1035,7 @@ index 420f934..a526862 100644
  # orighdr : #
  # orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -1810,12 +1818,19 @@ Space group setting preserved by laz: 62:abc
+@@ -1804,15 +1809,19 @@ Space group setting preserved by laz: 62:abc
  # orighdr : # References:
  # orighdr : #  [1]: "First principles phonon calculations in materials science",
  # orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -1030,15 +1053,17 @@ index 420f934..a526862 100644
 +# orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +# orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +# orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
-+# orighdr : #
+ # orighdr : #
+-# orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
+-# orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
 +# orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +# orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
 +# orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
 +# orighdr : # the displacements follow from the VDOS curves.
  # orighdr : #
- # orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
- # orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.2]
-@@ -1828,17 +1843,17 @@ Space group setting preserved by laz: 62:abc
+ #
+ #
+@@ -1822,17 +1831,17 @@ Space group setting preserved by laz: 62:abc
  #
  # spacegroup 62
  # spacegroup_setting 62:abc
@@ -1062,7 +1087,7 @@ index 420f934..a526862 100644
  # weight 562.77132241878 [g/mol of entire unit cell]
  # average_mass 20.098975800671 [average atomic g/mol]
  #
-@@ -1848,7 +1863,7 @@ Space group setting preserved by laz: 62:abc
+@@ -1842,7 +1851,7 @@ Space group setting preserved by laz: 62:abc
  #
  # formula Mg2O4Si
  # nformula_per_unitcell 4
@@ -1071,7 +1096,7 @@ index 420f934..a526862 100644
  #
  # column_h  1
  # column_k  2
-@@ -1859,107 +1874,106 @@ Space group setting preserved by laz: 62:abc
+@@ -1853,107 +1862,106 @@ Space group setting preserved by laz: 62:abc
  # unit_F2 barn
  #
  #   h   k   l  j                d               F2
@@ -1279,7 +1304,7 @@ index 420f934..a526862 100644
  
  ====================================================================================================
  ====================================================================================================
-@@ -1975,7 +1989,7 @@ Space group setting preserved by laz: 62:abc
+@@ -1969,7 +1977,7 @@ Space group setting preserved by laz: 62:abc
  ----------------------------------------------------------------------------------------------------
  Data source: foo.laz
  ----------------------------------------------------------------------------------------------------
@@ -1288,7 +1313,7 @@ index 420f934..a526862 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 28.5714% Mg 57.1429% O 14.2857% Si
  ----------------------------------------------------------------------------------------------------
-@@ -1990,16 +2004,16 @@ Averaged quantities:
+@@ -1984,16 +1992,16 @@ Averaged quantities:
     Atomic mass               : 20.099u
     Absorption XS at 2200m/s  : 0.0425371 barn
     Free scattering XS        : 3.40607 barn
@@ -1308,7 +1333,7 @@ index 420f934..a526862 100644
  Atoms / unit cell       : 28
  ----------------------------------------------------------------------------------------------------
  Dynamic info for Mg (28.5714%):
-@@ -2016,50 +2030,50 @@ HKL info type: SymEqvGroup
+@@ -2010,50 +2018,50 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1403,7 +1428,7 @@ index 420f934..a526862 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -2071,9 +2085,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
+@@ -2065,9 +2073,9 @@ HKL planes (d_lower = 1.2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
