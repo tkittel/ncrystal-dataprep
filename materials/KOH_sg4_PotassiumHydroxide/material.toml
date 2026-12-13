@@ -1,0 +1,10 @@
+stdlib = [ "KOH_sg4_PotassiumHydroxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """KOH_sg4_PotassiumHydroxide.ncmat: room temperature cell of \
+Ibers et al. 1960 instead of a DFT one (density from 2.315 to 2.118), uij \
+added from phonondb, phase range corrected (227 to 517K, was 0 to 500K), \
+header updated (with notes on the disorder of H at room temperature and \
+the heat capacity)."""
+nctest_reason = "room temperature cell and uij for release 5.0.0"
+report_temps = [ 293.15, 450 ]

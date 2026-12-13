@@ -1,0 +1,49 @@
+{
+ "KOH_sg4_PotassiumHydroxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "mp-626716.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, ordered H, positions used",
+  "origin": "Materials Project entry mp-626716",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-626716"
+ },
+ "mp-642817.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, low temperature phase (antiferroelectric, P2_1/a)",
+  "origin": "Materials Project entry mp-642817",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-642817"
+ },
+ "mp-642817_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-642817",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-642817"
+ },
+ "phonondb_mp-626716_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-626716",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483"
+ },
+ "phonondb_mp-642817_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/ad6fbcd4-551a-4424-8329-e8fcbf9c9eba",
+  "note": "for comparison",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-642817",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/ad6fbcd4-551a-4424-8329-e8fcbf9c9eba"
+ }
+}

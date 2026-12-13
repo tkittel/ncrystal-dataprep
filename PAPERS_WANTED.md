@@ -46,3 +46,9 @@ they are used only to check things (never committed).
 | Sn_sg141 | any measured anisotropic displacements (U11, U33) of beta-Sn near room temperature (single crystal X-ray or neutron) | to check the uij and the msd of the VDOS curve (0.0199 Aa^2 at 293K) |
 | SiC-beta_sg216_BetaSiliconCarbide | A. Taylor and R. M. Jones, in "Silicon Carbide - A High Temperature Semiconductor", Pergamon (1960) 147 | lattice parameter 4.3596 Aa at 297K (only seen quoted), and its units |
 | SiC-beta_sg216_BetaSiliconCarbide | J. Serrano et al., Appl. Phys. Lett. 80 (2002) 4360, doi:10.1063/1.1484241 | measured phonon dispersion of 3C-SiC, to check the VDOS curves |
+| KOH_sg4_PotassiumHydroxide | H. Jacobs, J. Kockelkorn, Th. Tacke, Z. Anorg. Allg. Chem. 531 (1985) 119, doi:10.1002/zaac.19855311217 | atomic positions of KOH at room temperature (the file has DFT positions, O-O 3.06 Aa against 3.33-3.35 measured) |
+| KOH_sg4_PotassiumHydroxide | K. Mach, H. Jacobs, R. Schäfer, Z. Anorg. Allg. Chem. 553 (1987) 187, doi:10.1002/zaac.19875531022 | neutron positions and displacements of KOD at 300 and 100K: H(D) ordered or disordered, msd of D to check the VDOS |
+| KOH_sg4_PotassiumHydroxide | T. J. Bastow, M. M. Elcombe, C. J. Howard, Solid State Commun. 59 (1986) 257, doi:10.1016/0038-1098(86)90403-5 | cells at 293 and 77K and the low temperature structure |
+| Y2SiO5_sg15_YSO | a modern refinement of X2 Y2SiO5 (positions and anisotropic displacements, e.g. from a scintillator or laser crystal study) | positions and uij to check the DFT ones and the VDOS curves (file msd 20-25% above phonondb) |
+| Y2SiO5_sg15_YSO | any measurement of the heat capacity of Y2SiO5 | to choose between the VDOS curves of the file and of phonondb |
+| Y2SiO5_sg15_YSO | C. D. Brandle et al., J. Cryst. Growth 79 (1986) 308, doi:10.1016/0022-0248(86)90454-9 | melting point (2343K in the file, literature 1950-2070C) |

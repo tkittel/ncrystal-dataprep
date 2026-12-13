@@ -1,0 +1,35 @@
+# generated using pymatgen
+data_KHO
+_symmetry_space_group_name_H-M   P2_1
+_cell_length_a   3.909196790972194
+_cell_length_b   3.977463600000000
+_cell_length_c   5.507250192134296
+_cell_angle_alpha   90.000000000000000
+_cell_angle_beta   109.974546111834428
+_cell_angle_gamma   90.000000000000000
+_symmetry_Int_Tables_number   4
+_chemical_formula_structural   KHO
+_chemical_formula_sum   'K2 H2 O2'
+_cell_volume   80.479365823757803
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+  2  '-x, y+1/2, -z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  K  K0  2  0.142800990000000  0.258295520000000  0.278037760000000
+  1.0
+  H  H1  2  0.466608810000000  0.401614730000000  0.936240270000000
+  1.0
+  O  O2  2  0.386120370000000  0.239511750000000  0.794341110000000
+  1.0
+
+_[local]_ncrystal_mp_database_code mp-626716

@@ -27,6 +27,8 @@ import io
 import json
 import os
 import shutil
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -57,11 +59,19 @@ class Provenance:
         f.write_text( json.dumps( self.entries, indent = 1, sort_keys = True,
                                   ensure_ascii = False ) + '\n' )
 
-def download( url ):
+def download( url, attempts = 4 ):
+    # Retries after server errors (the NIMS repository often gives 504).
     req = urllib.request.Request( url,
                                   headers = { 'User-Agent' : 'ncdataprep' } )
-    with urllib.request.urlopen( req, timeout = 300 ) as r:
-        return r.read()
+    for i in range( attempts ):
+        try:
+            with urllib.request.urlopen( req, timeout = 300 ) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i + 1 == attempts:
+                raise
+            time.sleep( 30 )
+    return None
 
 def cod_cif( prov, codid, note = None ):
     import NCrystal.cifutils as ncc

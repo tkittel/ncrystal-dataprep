@@ -23,6 +23,8 @@ The state of the materials, and what awaits the maintainer.
 | SiC-beta_sg216_BetaSiliconCarbide | delivered | a 4.348 (probably kX) to 4.3596, VDOS kept |
 | Sn_sg141 | awaiting decision | cell in Aa (the cited values are in kX), VDOS (see below) |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
+| Y2SiO5_sg15_YSO | delivered | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
+| KOH_sg4_PotassiumHydroxide | awaiting decision | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -72,5 +74,16 @@ The state of the materials, and what awaits the maintainer.
 - K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are
   9% above (K) and 13% below (Rb) the model, so they are left out of the
   validation plots.
+- Y2SiO5: VDOS of the file kept. The current phonondb curves (PBEsol)
+  have the same shape but give 20-25% smaller msd at 293K. No measurements
+  to decide. Both are in `output/`.
+- KOH: H ordered as in the file (P2_1, after Ibers et al.), or disordered
+  over two positions (P2_1/m, as later studies find)? The latter changes
+  Bragg by about 8% and needs a rename to KOH_sg11 (with an alias).
+- KOH: DFT positions in the measured cell give O-O 3.06 Aa (measured
+  3.33-3.35). Measured positions are wanted (PAPERS_WANTED.md).
+- KOH: VDOS of the file kept: too soft below 50K, within 8% of the
+  measured Cp from 50 to 140K, 26% low at 298K (OH reorientation). The
+  phonondb curves are stiffer (msd 26% smaller) and no better overall.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

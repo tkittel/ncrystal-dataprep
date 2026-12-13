@@ -1,0 +1,49 @@
+{
+ "Y2SiO5_sg15_YSO.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1001838.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Michel et al. 1967, cell 3.8% larger, poor Si-O distances",
+  "origin": "Crystallography Open Database entry 1001838",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1001838.html"
+ },
+ "cod_1542007.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Maksimov et al. 1970, cell used",
+  "origin": "Crystallography Open Database entry 1542007",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1542007.html"
+ },
+ "mp-3520.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, current relaxation (the old file has an earlier PBE one)",
+  "origin": "Materials Project entry mp-3520",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-3520"
+ },
+ "mp-3520_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-3520",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-3520"
+ },
+ "phonondb_mp-3520_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b",
+  "note": "positions and uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-3520",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b"
+ }
+}

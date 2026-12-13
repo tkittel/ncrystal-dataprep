@@ -261,3 +261,67 @@ def export_vdos( stdlib, curves ):
                       'density' : [ float( f'{x:.4g}' ) for x in g ] } )
     _proposal_data( 'vdos', stdlib.removesuffix( '.ncmat' ),
                     { 'stdlib' : stdlib, 'curves' : out } )
+
+def lattice( info ):
+    # Lattice vectors (columns, Aa) of the cell of an NCrystal Info: a along
+    # x, b in the xy plane.
+    si = info.structure_info
+    a, b, c = si['a'], si['b'], si['c']
+    al, be, ga = np.radians( [ si['alpha'], si['beta'], si['gamma'] ] )
+    cx = c * np.cos( be )
+    cy = c * ( np.cos( al ) - np.cos( be ) * np.cos( ga ) ) / np.sin( ga )
+    return np.array( [ [ a, 0.0, 0.0 ],
+                       [ b * np.cos( ga ), b * np.sin( ga ), 0.0 ],
+                       [ cx, cy, np.sqrt( c * c - cx * cx - cy * cy ) ] ] ).T
+
+def neighbours( info, el1, el2, n ):
+    # Distances (Aa) from each atom of element el1 in an NCrystal Info to its
+    # n nearest atoms of element el2 (one sorted row per atom of el1).
+    A = lattice( info )
+    pos = {}
+    for ai in info.atominfos:
+        pos.setdefault( ai.atomData.displayLabel(), [] ).extend(
+            ai.positions )
+    sh = np.array( [ ( i, j, k ) for i in ( -1, 0, 1 ) for j in ( -1, 0, 1 )
+                     for k in ( -1, 0, 1 ) ] )
+    out = []
+    for p in pos[el1]:
+        d = np.asarray( pos[el2] )[:, None, :] - np.asarray( p ) + sh
+        r = np.linalg.norm( d.reshape( -1, 3 ) @ A.T, axis = 1 )
+        out.append( np.sort( r[r > 1e-6] )[:n] )
+    return np.array( out )
+
+def check_uij( f, sites, hall_number, dcutoff = 0.6 ):
+    # Largest relative deviation of the squared structure factors of a data
+    # file at 293.15K (d>dcutoff) from an independent sum over its sites,
+    # given as (element, position, uij) in the setting of the file, with the
+    # operations of spglib's hall_number. The uij (CIF convention) are scaled
+    # to the msd of the element, as NCrystal does (Ueq = msd).
+    import spglib
+    info = NC.createInfo( f'{f};temp=293.15K;dcutoff={dcutoff}' )
+    A = lattice( info )
+    N = np.diag( np.linalg.norm( np.linalg.inv( A ), axis = 1 ) )
+    ad = { ai.atomData.displayLabel() : ai for ai in info.atominfos }
+    sym = spglib.get_symmetry_from_database( hall_number )
+    hkl = np.array( [ v for h in info.hklObjects()
+                      for v in zip( h.h, h.k, h.l, strict = True ) ] )
+    f2 = np.array( [ h.f2 for h in info.hklObjects() for _ in h.h ] )
+    F = np.zeros( len( hkl ), dtype = complex )
+    for el, pos, u in sites:
+        U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                        [ u[4], u[5], u[2] ] ] )
+        Uf = N @ U @ N # covariance of fractional displacements
+        Uf *= ad[el].msd / ( np.trace( A @ Uf @ A.T ) / 3 )
+        b = ad[el].atomData.coherentScatLenFM() / 10
+        seen = []
+        for R, t in zip( sym['rotations'], sym['translations'],
+                         strict = True ):
+            p = R @ np.asarray( pos ) + t
+            if any( np.allclose( d - np.round( d ), 0, atol = 1e-6 )
+                    for d in ( p - s for s in seen ) ):
+                continue
+            seen.append( p )
+            F += b * np.exp( 2j * np.pi * hkl @ p - 2 * np.pi**2
+                             * np.einsum( 'ni,ij,nj->n', hkl, R @ Uf @ R.T,
+                                          hkl ) )
+    return float( np.abs( np.abs( F )**2 / f2 - 1 ).max() ), len( hkl )

@@ -1,0 +1,9 @@
+stdlib = [ "Y2SiO5_sg15_YSO.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 16
+changelog = """Y2SiO5_sg15_YSO.ncmat: measured cell (Maksimov et al. 1970, \
+COD 1542007) instead of a DFT (PBE) one, density +4.4%, atomic positions of \
+the PBEsol calculation of phonondb, uij added from phonondb, header \
+updated (the listed compatible structures did not agree)."""
+nctest_reason = "measured cell, positions and uij for release 5.0.0"
