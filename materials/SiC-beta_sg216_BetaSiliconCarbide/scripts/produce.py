@@ -70,10 +70,10 @@ References:
       for SiC (mp-8062) of its version of 2015-11-24. A later version is
       at:
     https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb
- [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
-      of the Thermal Neutron Scattering Cross-Section of Solids Using
-      OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
-      5212-5217.
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
 
 Both sites are cubic (-43m), so their displacements are isotropic (no
 uij).

@@ -72,10 +72,10 @@ References:
       for Tm2O3 (mp-1767) of its version of 2018-04-17. A later version is
       at:
     https://mdr.nims.go.jp/datasets/28c01bc3-718c-42a2-ab7a-5a2e7cac943b
- [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
-      of the Thermal Neutron Scattering Cross-Section of Solids Using
-      OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
-      5212-5217.
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-1767 in the

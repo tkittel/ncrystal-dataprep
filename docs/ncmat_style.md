@@ -58,6 +58,9 @@ NCMAT v8
   this file ..."): to explain why an obvious source is not used, state what
   that source has. History goes in the CHANGELOG entry.
 - Addresses with `https://`. Check they work.
+- Check author lists of cited papers (e.g. at Crossref). Many old files
+  give the OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) a third author,
+  Kolesnikov: it has only Cheng and Ramirez-Cuesta.
 - Lines of at most 80 characters.
 
 ## Data

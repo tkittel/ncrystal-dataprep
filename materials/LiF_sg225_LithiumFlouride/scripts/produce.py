@@ -65,10 +65,10 @@ References:
       for LiF (mp-1138) of its version of 2018-04-17. A later version is
       at:
     https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
- [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
-      of the Thermal Neutron Scattering Cross-Section of Solids Using
-      OCLIMAX". Journal of Chemical Theory and Computation 2020, 16 (8),
-      5212-5217.
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
 
 Both sites are cubic (m-3m), so their displacements are isotropic (no
 uij).
