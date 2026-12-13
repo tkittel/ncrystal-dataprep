@@ -1,0 +1,3 @@
+stdlib = [ "Zn_sg194.ncmat" ]
+slow = [ "fetch.py", "dft.py" ]
+quick = [ "produce.py", "plots.py" ]

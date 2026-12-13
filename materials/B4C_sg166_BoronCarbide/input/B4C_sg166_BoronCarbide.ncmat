@@ -1,0 +1,36 @@
+NCMAT v8
+#
+# Boron Carbide, B4C in the ideal B12C3 form (trigonal, SG-166)
+#
+# Atoms per unit cell: 36xB+9xC
+#
+# Structure converted (with NCrystal.cifutils module) from:
+#
+#   The Materials Project
+#   https://www.materialsproject.org/materials/mp-696746
+#
+# Structure was verified with spglib to be self-consistent. Precise phonon
+# dynamics are not available, and instead rough Debye temperatures are
+# estimated by looking at atomic displacements in a similar boron carbide
+# material (entry 2235962 in the Crystallography Open Database).
+#
+@CELL
+  lengths 5.63351 !! 12.0774
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  B .00145218666666667 .50072609333333333 .30716746333333333
+  B .10798477 .21596954 .88608651
+  C 0 0 .39013565
+  C 0 0 1/2
+@DYNINFO
+  element B
+  fraction 4/5
+  type vdosdebye
+  debye_temp 940
+@DYNINFO
+  element C
+  fraction 1/5
+  type vdosdebye
+  debye_temp 770

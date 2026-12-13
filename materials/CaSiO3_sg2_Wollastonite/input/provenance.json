@@ -1,0 +1,57 @@
+{
+ "CaSiO3_sg2_Wollastonite.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9005777.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ohashi 1984, wollastonite-1A, used",
+  "origin": "Crystallography Open Database entry 9005777",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9005777.html"
+ },
+ "cod_9011452.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Hesse 1984, wollastonite-2M, displacements compared",
+  "origin": "Crystallography Open Database entry 9011452",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011452.html"
+ },
+ "cod_9012890.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ito et al. 1969, cited by the old file",
+  "origin": "Crystallography Open Database entry 9012890",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012890.html"
+ },
+ "mp-4429.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-4429",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-4429"
+ },
+ "mp-4429_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, VDOS and uij used",
+  "origin": "Materials Project phonons of mp-4429",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-4429"
+ },
+ "phonondb_mp-5733_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/11475495-e836-4aea-b16a-8d5295d27347",
+  "note": "wollastonite-2M, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-5733",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/11475495-e836-4aea-b16a-8d5295d27347"
+ }
+}

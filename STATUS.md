@@ -25,7 +25,7 @@ The state of the materials, and what awaits the maintainer.
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | Y2SiO5_sg15_YSO | delivered | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
 | KOH_sg4_PotassiumHydroxide | awaiting decision | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
-| SrF2_sg225_StrontiumFluoride | delivered | header only (melting point, phonondb entry) |
+| SrF2_sg225_StrontiumFluoride | awaiting decision | header only (melting point, phonondb entry), see the composer item below |
 | Y3Al5O12_sg230_YAG | delivered | uij, phase limit 2213K (melting) |
 | MgAl2O4_sg227_MAS | delivered | uij, incompatible COD entries no longer listed |
 | BeF2_sg152_Beryllium_Fluoride | delivered | uij, phase range 0 to 500K, structure at 100K stated |
@@ -96,5 +96,10 @@ The state of the materials, and what awaits the maintainer.
   The file uses the phonondb curves. Accept? Not delivered until decided.
 - BeF2: measured displacements at 100K are 2.7-2.8x those of the VDOS,
   while Cv agrees with JANAF within 3%. Static disorder? VDOS kept.
+- NCrystal: `NCMATComposer` writes the VDOS egrid with 15 significant
+  digits (e.g. 0.048248391717791404 becomes 0.048248391717791). Files whose
+  data is otherwise unchanged then differ from 4.4.6 in refnc4d4 and must be
+  excluded, losing that check. A patch to write round-trip precision
+  (shortest repr) would keep them identical. Make it (080300)? SrF2 waits.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.
