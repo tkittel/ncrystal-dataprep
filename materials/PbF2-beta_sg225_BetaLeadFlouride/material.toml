@@ -1,0 +1,8 @@
+stdlib = [ "PbF2-beta_sg225_BetaLeadFlouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 23
+changelog = """PbF2-beta_sg225_BetaLeadFlouride.ncmat: lattice parameter of \
+synthetic beta-PbF2 (5.9306 to 5.9397Aa, Achary and Tyagi 2005, density \
+-0.5%), header updated (the phase is metastable below 583K)."""
+nctest_reason = "lattice parameter of synthetic beta-PbF2 for release 5.0.0"

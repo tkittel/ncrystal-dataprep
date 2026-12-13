@@ -1,0 +1,64 @@
+{
+ "LiH_sg225_LithiumHydride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1010895.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Zintl and Harder 1935, LiH",
+  "origin": "Crystallography Open Database entry 1010895",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1010895.html"
+ },
+ "cod_2102764.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wu et al. 2007, LiD (minor phase), cited by the old file",
+  "origin": "Crystallography Open Database entry 2102764",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2102764.html"
+ },
+ "cod_9008668.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, LiH, a=4.0271",
+  "origin": "Crystallography Open Database entry 9008668",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008668.html"
+ },
+ "janaf_H-014.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline LiH, per mol of LiH",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/H-014.txt"
+ },
+ "mp-23703.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-23703",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23703"
+ },
+ "mp-23703_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-23703",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23703"
+ },
+ "phonondb_mp-23703_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-1a0a5b5229f1",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23703",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-1a0a5b5229f1"
+ }
+}

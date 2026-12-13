@@ -1,0 +1,10 @@
+{
+ "id": "robie1995_zincite",
+ "origin": "R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131 (1995), p. 227",
+ "url": "https://pubs.usgs.gov/bul/2131/report.pdf",
+ "doi": "10.3133/b2131",
+ "terms": "publication-values",
+ "note": "Cp of zincite (ZnO, hexagonal) per mol of atoms (the values per mol of ZnO divided by 2)",
+ "temperature_K": [298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800],
+ "cp_J_per_mol_K": [20.21, 20.265, 22.28, 23.37, 24.11, 24.69, 25.185, 25.64, 26.065, 26.47, 26.87, 27.26, 27.645, 28.03, 28.41, 28.79, 29.17]
+}

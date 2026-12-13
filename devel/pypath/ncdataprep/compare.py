@@ -169,6 +169,45 @@ def cv_file( f, T ):
     return np.array( [ sum( w * cv( E, g, t ) for w, ( E, g ) in curves )
                        for t in T ] )
 
+def entropy_file( f, T ):
+    # Harmonic entropy per mol of atoms of a data file, at temperatures T.
+    info = NC.createInfo( str( f ) )
+    curves = [ ( d.fraction, full_vdos( f, d.atomData.displayLabel() ) )
+               for d in info.dyninfos ]
+    return np.array( [ sum( w * entropy( E, g, t ) for w, ( E, g ) in curves )
+                       for t in T ] )
+
+def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
+    # Cv of data files (list of (label,path)) against measured Cp, and the
+    # mean change of ln(E) of their phonons implied by the measured entropy S
+    # (as softening), all per mol of atoms at temperatures T, up to tplot.
+    # src: label of the measurements. Returns {label: (Cv/Cp-1, dlnE)}.
+    plt = plots.plt()
+    T, cp, S = ( np.asarray( x, dtype = float ) for x in ( T, cp, S ) )
+    Tc = np.linspace( 5, tplot, 300 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
+                             layout = 'constrained' )
+    out = {}
+    for lbl, f in files:
+        d = ( cv_file( f, T ) / cp - 1,
+              ( entropy_file( f, T ) - S ) / ( 3 * R ) )
+        out[lbl] = d
+        axs[0].plot( Tc, cv_file( f, Tc ), lw = 1, label = f'Cv, {lbl}' )
+        axs[1].plot( T, d[0], 'o-', ms = 3, lw = 1, label = lbl )
+        axs[2].plot( T, 100 * d[1], 'o-', ms = 3, lw = 1, label = lbl )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {src}' )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1' )
+    axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, tplot )
+    for ax in axs:
+        if ax is not axs[0]:
+            ax.axhline( 0, color = 'k', lw = 0.5 )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, name )
+    return out
+
 def plot_cv( files, table, tplot, natoms = 1, name = 'heatcapacity.svg',
              tmin = 0.0, tmax = None ):
     # Cv of the VDOS of data files (list of (label,path)) against Cp of a

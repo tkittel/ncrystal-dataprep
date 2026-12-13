@@ -1,0 +1,8 @@
+stdlib = [ "LiH_sg225_LithiumHydride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 20
+changelog = """LiH_sg225_LithiumHydride.ncmat: room temperature lattice parameter of \
+LiH (4.0735 to 4.0834Aa: the earlier value was that of LiD, density -0.7%), \
+header updated."""
+nctest_reason = "room temperature lattice parameter for release 5.0.0"

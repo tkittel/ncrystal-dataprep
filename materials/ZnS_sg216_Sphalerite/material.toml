@@ -1,0 +1,8 @@
+stdlib = [ "ZnS_sg216_Sphalerite.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 21
+changelog = """ZnS_sg216_Sphalerite.ncmat: lattice parameter of pure synthetic \
+sphalerite (5.4145 to 5.4093Aa, Skinner 1961, density +0.3%), header \
+updated."""
+nctest_reason = "more precise lattice parameter for release 5.0.0"

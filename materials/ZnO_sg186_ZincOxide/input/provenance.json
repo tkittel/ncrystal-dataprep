@@ -1,0 +1,64 @@
+{
+ "ZnO_sg186_ZincOxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2300112.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Sowa and Ahsbahs 2006, lowest pressure of a series, 293K",
+  "origin": "Crystallography Open Database entry 2300112",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2300112.html"
+ },
+ "cod_2300450.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Schreyer et al. 2014, powder, 298K",
+  "origin": "Crystallography Open Database entry 2300450",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2300450.html"
+ },
+ "cod_9004178.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Kihara and Donnay 1985, model 2-c at 293K, used",
+  "origin": "Crystallography Open Database entry 9004178",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9004178.html"
+ },
+ "cod_9004179.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Kihara and Donnay 1985, model 2-c at 473K, cited by the old file",
+  "origin": "Crystallography Open Database entry 9004179",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9004179.html"
+ },
+ "mp-2133.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2133",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2133"
+ },
+ "mp-2133_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-2133",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2133"
+ },
+ "phonondb_mp-2133_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/b6e707f8-ae4c-4315-a365-12c1de2a7a9e",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-2133",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/b6e707f8-ae4c-4315-a365-12c1de2a7a9e"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "PbF2-beta_sg225_BetaLeadFlouride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1530196.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Koto et al. 1980",
+  "origin": "Crystallography Open Database entry 1530196",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1530196.html"
+ },
+ "cod_9009027.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963",
+  "origin": "Crystallography Open Database entry 9009027",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009027.html"
+ },
+ "cod_9014557.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Achary and Tyagi 2005, synthetic beta-PbF2, used",
+  "origin": "Crystallography Open Database entry 9014557",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9014557.html"
+ },
+ "cod_9015789.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Mills et al. 2011, natural fluorocronite, cited by the old file",
+  "origin": "Crystallography Open Database entry 9015789",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9015789.html"
+ },
+ "janaf_F-092.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of beta-PbF2, per mol of PbF2",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/F-092.txt"
+ },
+ "mp-315.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-315",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-315"
+ },
+ "mp-315_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "total phonon DOS",
+  "origin": "Materials Project phonons of mp-315",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-315"
+ },
+ "phonondb_mp-315_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-628b2f7b91b3",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-315",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-628b2f7b91b3"
+ }
+}

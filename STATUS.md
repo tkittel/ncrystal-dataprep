@@ -34,6 +34,10 @@ The state of the materials, and what awaits the maintainer.
 | B4C_sg166_BoronCarbide | awaiting decision | phonondb VDOS and positions, measured cell, uij (old Debye models: entropy +95%) |
 | CaSiO3_sg2_Wollastonite | awaiting decision | VDOS from MP force constants (old: one Debye model, Ca msd 44% low), Ohashi 1984 structure, uij |
 | Cu2O_sg224_Cuprite | awaiting decision | MP VDOS with energies below 20 meV raised 15% to fit the entropy (old: msd 1.75-1.88x measured), uij |
+| LiH_sg225_LithiumHydride | delivered | cell of LiH (4.0834, the file had that of LiD), VDOS kept |
+| ZnS_sg216_Sphalerite | delivered | a 5.4093 (Skinner 1961), VDOS kept |
+| ZnO_sg186_ZincOxide | delivered | 293K structure of the cited paper (was 473K), VDOS kept |
+| PbF2-beta_sg225_BetaLeadFlouride | delivered | synthetic cell (5.9397), metastable below 583K, VDOS kept |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -109,5 +113,10 @@ The state of the materials, and what awaits the maintainer.
   README); the old curves with the new structures are in `output/`. Cu2O
   uses an empirical scaling of the calculation: or the unscaled MP curves
   (in `output/`, msd larger)?
+- LiH: VDOS kept (good Cv, entropy and 20K INS moments), but its H msd at
+  293K is 16-21% above diffraction (noise below 10 meV); phonondb agrees
+  with that msd but not with Cv. Variant in `output/`.
+- ZnO: VDOS 4.4% soft by entropy, Zn msd 28-33% above X-ray values; kept
+  until the neutron ADPs (PAPERS_WANTED.md) can be read.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

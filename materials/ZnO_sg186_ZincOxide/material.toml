@@ -1,0 +1,8 @@
+stdlib = [ "ZnO_sg186_ZincOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 22
+changelog = """ZnO_sg186_ZincOxide.ncmat: structure at 293K instead of 473K \
+(Kihara and Donnay 1985: a from 3.2533 to 3.2494Aa, c from 5.2073 to \
+5.2038Aa, density +0.3%), header updated."""
+nctest_reason = "room temperature structure for release 5.0.0"
