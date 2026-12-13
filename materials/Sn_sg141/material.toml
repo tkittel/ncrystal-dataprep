@@ -1,0 +1,5 @@
+stdlib = [ "Sn_sg141.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Sn_sg141.ncmat: room temperature cell (Straumanis 1949: a 5.8197 to 5.83146Aa, c 3.17488 to 3.18129Aa: the cited entry had its values in kX units, density -0.6%), VDOS curve and anisotropic displacements (uij) from Materials Project phonons, header updated."""
+nctest_reason = "cell in Aa instead of kX, new VDOS curve and uij for release 5.0.0"

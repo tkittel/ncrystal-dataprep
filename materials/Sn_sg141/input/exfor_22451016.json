@@ -1,0 +1,70 @@
+{
+ "subentry": "22451016",
+ "title": " Interaction of Slow Neutrons with Cobalt and Tin",
+ "authors": [
+  "K.Knopf",
+  "W.Waschkowski",
+  "A.Aleksejevs",
+  "S.Barkanova",
+  "J.Tambergs"
+ ],
+ "references": [
+  "(J,ZN/A,52,270,1997)",
+  "(J,ZN/A,26,391,1971)",
+  "(J,ZP/A,338,233,1991)",
+  "(S,JUEL-3410,49,199708)"
+ ],
+ "data": {
+  "heads": [
+   "THICKNESS",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "CM",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    3.5358,
+    3.839,
+    4.7859
+   ],
+   [
+    4.15,
+    4.19,
+    4.11
+   ],
+   [
+    0.04,
+    0.03,
+    0.05
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "EN"
+   ],
+   "units": [
+    "MILLI-EV"
+   ],
+   "data": [
+    [
+     0.553
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "detector": "",
+  "err-analys": ".Data-Err - Errors are not Specified",
+  "facility": "Reactor FRM of the Technical University Munich",
+  "method": "Christiansen Filter Consisted of a Gomogeneous Mixture of Powder Sample with Various Liquids With Well Known Scattering Densities - For Scattering Amplitude Measurements .Transmission - For Cross Section Measurements",
+  "monitor": ".Absolute Measurements",
+  "sample": ".Metallic Natural Abundance Sample",
+  "status": ".        From Table 4 of Main Reference"
+ }
+}

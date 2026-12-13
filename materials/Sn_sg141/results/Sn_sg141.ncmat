@@ -1,0 +1,68 @@
+NCMAT v8
+#
+# Tin (beta-Sn, white tin, tetragonal, SG-141 / I4_1/amd)
+#
+# Under usual conditions this phase exists from 286 to 505K. Below 286K
+# alpha-Sn (grey tin) is stable, but the transformation is very slow, so
+# beta-Sn is also commonly found at lower temperatures.
+#
+# Structure converted from:
+#
+#    "The precision determination of lattice constants by the powder and
+#     rotation crystal methods and applications"
+#    Straumanis, M. E. [Journal of Applied Physics 20, 1949]
+#    DOI: https://dx.doi.org/10.1063/1.1698520
+#    Crystallography Open Database entry 9012005
+#    https://www.crystallography.net/cod/9012005.html
+#
+# That entry has a=5.83146Aa and c=3.18129Aa at 25C (the values of the
+# paper, converted from kX units). COD 9008570 (Wyckoff 1963) has the same
+# values in kX units as if in Aa (a=5.8197, c=3.17488).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1534488.html
+#    https://www.crystallography.net/cod/7040217.html
+#    https://www.crystallography.net/cod/7222460.html
+#    https://www.materialsproject.org/materials/mp-84
+#
+# The VDOS curve and the shapes of the anisotropic displacements (uij) were
+# calculated with Phonopy [1] for 293K, from the force constants of the
+# Materials Project [2] (VASP and pheasy, at its relaxed cell a=5.837Aa,
+# c=3.155Aa). Only the shapes of the uij are used, the magnitudes of the
+# displacements follow from the VDOS curve. The measured entropy at 298.15K
+# [3] implies phonon energies 4% lower than those of the curve, and mean
+# squared displacements about 7% larger. The uij have U33/U11=1.13, in line
+# with the anisotropy of the Mossbauer effect in single crystals [4].
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of mp-84,
+#       https://www.materialsproject.org/materials/mp-84
+#  [3]: J. D. Cox, D. D. Wagman and V. A. Medvedev, "CODATA Key Values for
+#       Thermodynamics", Hemisphere, New York (1989)
+#  [4]: N. A. Opalenko and Yu. I. Kornilova, "Anisotropy of the Mossbauer
+#       Effect in beta-Sn under Pressure and the Lattice Dynamics", Phys.
+#       Status Solidi B 150 (1988) 25,
+#       https://doi.org/10.1002/pssb.2221500104
+#
+@CELL
+  lengths 5.83146 !! 3.18129
+  angles 90 90 90
+@SPACEGROUP
+  141:1
+@ATOMSITES
+  Sn 0 0 0 uij 0.0185 0.0185 0.02084 0 0 0
+@DYNINFO
+  element Sn
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.01875
+  vdos_density .055393 .071748 .091328 .11477 .14322 .17873 .22615 .29485 .36551
+     .44844 .46423 .52364 .62812 .63753 .53218 .46253 .43327 .42148 .42331 .41619
+     .40461 .39485 .38659 .3794 .37344 .37852 .39234 .39248 .39383 .38272 .30894
+     .35766 .43333 .45142 .44329 .40196 .37581 .36599 .36579 .3771 .39322 .41165
+     .43388 .41118 .3956 .48354 .49959 .51247 .5479 .60799 .71003 .88347 .98916 1
+     .89499 .6689 .42744 .36267 .34627 .33421 .32012 .25867 .18381 .12934 .07229
+     .012642 .00015318 0

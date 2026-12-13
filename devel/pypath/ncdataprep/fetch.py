@@ -102,6 +102,34 @@ def mp_phonon_dos( prov, mpid, note = None ):
               **( { 'note' : note } if note else {} ) ).write_text(
                   json.dumps( out, indent = 1 ) + '\n' )
 
+def mp_force_constants( prov, mpid, method = 'pheasy', note = None ):
+    # Force constants (eV/Aa^2) of the phonons of a Materials Project entry
+    # (needs MATERIALSPROJECT_USER_API_KEY), with the cell (rows, Aa), species,
+    # positions and supercell matrix they belong to, in
+    # mp-<id>_force_constants.json.xz (for phonons.load_mp).
+    import lzma
+
+    from mp_api.client import MPRester
+    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
+        doc = m.materials.phonon.search( material_ids = [ f'mp-{mpid}' ] )[0]
+        fc = m.materials.phonon.get_forceconstants_from_material_id(
+            f'mp-{mpid}', method )
+    s = doc.structure
+    out = { 'material_id' : f'mp-{mpid}', 'phonon_method' : method,
+            'lattice' : s.lattice.matrix.tolist(),
+            'species' : [ str( x ) for x in s.species ],
+            'frac_coords' : s.frac_coords.tolist(),
+            'supercell_matrix' : [ list( r ) for r in doc.supercell_matrix ],
+            'primitive_matrix' : [ list( r ) for r in doc.primitive_matrix ],
+            'force_constants' : [ [ [ [ float( x ) for x in r ] for r in b ]
+                                    for b in a ] for a in fc ] }
+    prov.add( f'mp-{mpid}_force_constants.json.xz',
+              origin = f'Materials Project phonons of mp-{mpid}',
+              url = f'{_mp}mp-{mpid}', terms = 'CC-BY-4.0',
+              licence_stated_at = _mp_terms,
+              **( { 'note' : note } if note else {} ) ).write_bytes(
+                  lzma.compress( json.dumps( out ).encode() ) )
+
 def phonondb( prov, mpid, uuid, note = None ):
     # The phonopy_params.yaml.xz of an entry of the phonondb of A. Togo
     # (uuid: the ID of the entry in the NIMS Materials Data Repository).

@@ -24,6 +24,7 @@
 the displacements of a site, displacements (uij), msd and mean energies."""
 
 import itertools
+import json
 import math
 
 import numpy as np
@@ -38,7 +39,26 @@ _ij = ( ( 0, 0 ), ( 1, 1 ), ( 2, 2 ), ( 0, 1 ), ( 0, 2 ), ( 1, 2 ) )
 def load( path, masses = None ):
     # A phonopy object, with masses replaced by symbol (e.g. {'H':MASS_D}).
     import phonopy
-    ph = phonopy.load( path, log_level = 0 )
+    return _set_masses( phonopy.load( path, log_level = 0 ), masses )
+
+def load_mp( path, masses = None ):
+    # A phonopy object from the force constants of the Materials Project
+    # (fetch.mp_force_constants), with masses replaced as in load.
+    import lzma
+
+    import phonopy
+    from phonopy.structure.atoms import PhonopyAtoms
+    with lzma.open( path ) as f:
+        d = json.load( f )
+    ph = phonopy.Phonopy( PhonopyAtoms( symbols = d['species'],
+                                        cell = d['lattice'],
+                                        scaled_positions = d['frac_coords'] ),
+                          supercell_matrix = d['supercell_matrix'],
+                          primitive_matrix = d['primitive_matrix'] )
+    ph.force_constants = np.asarray( d['force_constants'] )
+    return _set_masses( ph, masses )
+
+def _set_masses( ph, masses ):
     if masses:
         ph.masses = [ masses.get( s, m ) for s, m
                       in zip( ph.primitive.symbols, ph.primitive.masses,
@@ -108,13 +128,15 @@ def match_setting( ph, info, tol = 0.03 ):
     return best[1], best[2]
 
 def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
-             rotation = None, length = 80.0, de = 0.0005, sigma_thz = 0.08,
-             dos_qmax = 3e6 ):
+             rotation = None, cell = None, length = 80.0, de = 0.0005,
+             sigma_thz = 0.08, dos_qmax = 3e6 ):
     # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
     # fractional positions of the sites to analyse, which rotated and plus
     # shift are positions in the unit cell of phonopy (rotation: as from
-    # match_setting, default same axes). labels maps phonopy symbols to our
-    # labels (e.g. H to D).
+    # match_setting, default same axes). cell: the cell (rows, Aa, same
+    # cartesian axes) of the sites and uij, if not the unit cell of phonopy
+    # (e.g. the conventional cell for a primitive one). labels maps phonopy
+    # symbols to our labels (e.g. H to D).
     # Returns a dict with mesh info, per-element msd and mean energy, and per
     # site uij (CIF convention), principal axes (with msd from their VDOS as a
     # check) and curves (normalised to 1/eV, on egrid in eV). Element curves
@@ -169,12 +191,15 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
         res['elements'][el] = {
             'msd' : float( msd ),
             'mean_energy' : float( np.trapezoid( egrid * g, egrid ) ) }
-    A = uc.cell.T
+    A = uc.cell.T if cell is None else np.asarray( cell ).T
     Ainv = np.linalg.inv( A )
     Ninv = np.diag( 1.0 / np.linalg.norm( Ainv, axis = 1 ) )
     Rot = np.eye( 3 ) if rotation is None else np.asarray( rotation )
     for lbl, pos in sites.items():
-        d = uc.scaled_positions - Rot @ np.asarray( pos ) - np.asarray( shift )
+        p = Rot @ np.asarray( pos )
+        if cell is not None:
+            p = np.linalg.solve( uc.cell.T, A @ p )
+        d = uc.scaled_positions - p - np.asarray( shift )
         d -= np.round( d )
         j = int( np.argmin( np.linalg.norm( d, axis = 1 ) ) )
         if np.linalg.norm( d[j] ) > 0.03:

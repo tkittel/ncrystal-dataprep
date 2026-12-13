@@ -1,0 +1,65 @@
+{
+ "subentry": "41323007",
+ "title": " Interaction cross sections of certain metals with cold neutrons",
+ "authors": [
+  "V.E.Zhitarev",
+  "A.M.Motorin",
+  "S.B.Stepanov"
+ ],
+ "references": [
+  "(J,SJA,50,325,1981)",
+  "(J,AE,50,350,1981)"
+ ],
+ "data": {
+  "heads": [
+   "WVE-LN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "ANGSTROM",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.6
+   ],
+   [
+    4.3,
+    4.5,
+    4.7,
+    5.0,
+    5.3,
+    5.6,
+    6.1,
+    6.5
+   ],
+   [
+    0.5,
+    0.5,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.4
+   ]
+  ]
+ },
+ "conditions": {
+  "err-analys": ". Sample thickness error < 1.%. No information given",
+  "facility": "",
+  "inc-spect": "Wave-length resolution DELTA-LAMBDA/LAMBDA ~= 0.03",
+  "method": "",
+  "sample": ".Macrocrystalile tin, purity 99.999 % , thickness 2 mm, density 7.29 g/cm3. Sample temperature 22+-3 deg C.",
+  "status": "Table 1."
+ }
+}

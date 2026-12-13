@@ -1,0 +1,64 @@
+{
+ "SiC-beta_sg216_BetaSiliconCarbide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1010995.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Braekken 1930, cited by the old file",
+  "origin": "Crystallography Open Database entry 1010995",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1010995.html"
+ },
+ "cod_1011031.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Burdick and Owen 1918",
+  "origin": "Crystallography Open Database entry 1011031",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1011031.html"
+ },
+ "cod_9008856.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963",
+  "origin": "Crystallography Open Database entry 9008856",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008856.html"
+ },
+ "janaf_C-101.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline beta-SiC, per mol of SiC",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/C-101.txt"
+ },
+ "mp-8062.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-8062",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-8062"
+ },
+ "mp-8062_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-8062",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-8062"
+ },
+ "phonondb_mp-8062_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-8062",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb"
+ }
+}

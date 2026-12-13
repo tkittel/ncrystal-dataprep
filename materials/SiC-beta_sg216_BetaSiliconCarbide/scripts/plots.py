@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Plots for the README: Bragg cross sections of the structures compared,
+# VDOS curves (of the file, of phonondb and of the Materials Project), heat
+# capacity and entropy against NIST-JANAF, and total cross sections of the
+# old and new file. Also the validation data for ncrystal-datalib.
+
+import json
+
+import NCrystal as NC
+import numpy as np
+
+from ncdataprep import compare, matutils, plots
+
+fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
+janaf_table = 'C-101'
+elements = ( 'Si', 'C' )
+phonondb_url = ( 'https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-'
+                 'c054ec2069cb' )
+
+def files():
+    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
+             ( 'new file', matutils.subdir( 'results' ) / fn ),
+             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
+               / fn ) )
+
+def read_curves():
+    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = f.read_text().splitlines()[2].split()[3:]
+    data = np.loadtxt( f )
+    return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
+
+def plot_structures( plt ):
+    inp = matutils.subdir( 'input' )
+    new = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
+                   ';comp=bragg' )
+    cif = lambda n: plots.bragg_from_cif( inp / n, new.info ) # noqa: E731
+    curves = [ ( 'new file (Sultan et al. 2022, 25C, a=4.3596)', new, '-' ),
+               ( 'old file, COD 1010995 (Braekken 1930, a=4.348)',
+                 cif( 'cod_1010995.cif' ), '-' ),
+               ( 'COD 1011031 (Burdick and Owen 1918, a=4.358)',
+                 cif( 'cod_1011031.cif' ), ':' ),
+               ( 'COD 9008856 (Wyckoff 1963, a=4.348)',
+                 cif( 'cod_9008856.cif' ), '--' ),
+               ( 'mp-8062 (DFT, a=4.354)', cif( 'mp-8062.cif' ), '--' ) ]
+    wl = np.linspace( 0.5, 5.5, 3001 )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
+    for lbl, m, ls in curves:
+        ax.plot( wl, m.scatter.xsect( wl = wl ), ls, lw = 1, label = lbl )
+    ax.set_xlabel( 'Neutron wavelength [Aa]' )
+    ax.set_ylabel( 'Bragg cross section [barn/atom]' )
+    ax.set_title( 'beta-SiC at 293.15 K, structures compared' )
+    ax.set_xlim( wl[0], wl[-1] )
+    ax.set_ylim( 0, 1.4 * ax.get_ylim()[1] )
+    ax.legend( frameon = False, fontsize = 7, loc = 'upper left' )
+    plots.save( fig, 'structures.svg' )
+    for lbl, f in files()[:2]:
+        h = next( NC.createInfo( str( f ) ).hklObjects() )
+        print( f'{lbl}: first Bragg edge ({h.h[0]}{h.k[0]}{h.l[0]}) at '
+               f'{2 * h.d:.4f} Aa' )
+
+def plot_vdos( plt ):
+    E, ph = read_curves()
+    f = matutils.subdir( 'results' ) / fn
+    Em, gm, am = compare.mp_phonon_dos( 8062 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+                             layout = 'constrained' )
+    for ax, el in zip( axs, elements, strict = True ):
+        Ef, gf = compare.full_vdos( f, el )
+        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2015 '
+                 'and OCLIMAX, Ramic)' )
+        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
+                 'current version)' )
+        ax.set_ylabel( 'VDOS [1/meV]' )
+        ax.set_title( el, loc = 'left' )
+        ax.set_ylim( 0, None )
+    axs[1].plot( 1e3 * Em, gm / 1e3, ':', color = 'k', lw = 1,
+                 label = f'Materials Project mp-8062 (total, a={am:.3f})' )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 8, loc = 'upper left' )
+    axs[1].set_xlabel( 'Energy [meV]' )
+    axs[1].set_xlim( 0, 125 )
+    plots.save( fig, 'vdos.svg' )
+
+def plot_cv():
+    _, dev = compare.plot_cv( files()[1:], janaf_table, 1500, natoms = 2,
+                              tmax = 1500 )
+    for lbl, d in dev.items():
+        print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15, 500K:',
+               ' '.join( f'{x:+.3f}' for x in d[[0, 1, 2, 5]] ) )
+
+def entropy_file( f, T ):
+    # Harmonic entropy per mol of atoms of a data file at temperatures T.
+    info = NC.createInfo( str( f ) )
+    curves = [ ( d.fraction, compare.full_vdos( f, d.atomData.displayLabel() ) )
+               for d in info.dyninfos ]
+    return np.array( [ sum( w * compare.entropy( E, g, t )
+                            for w, ( E, g ) in curves ) for t in T ] )
+
+def entropy_check():
+    # Mean change of the phonon energies implied by the entropy of JANAF.
+    T, _, S = compare.janaf( janaf_table, tmax = 1500 )
+    sel = T >= 200
+    T, S = T[sel], S[sel] / 2
+    for lbl, f in files()[1:]:
+        d = ( entropy_file( f, T ) - S ) / ( 3 * compare.R )
+        print( f'{lbl}: phonon energies from the JANAF entropy:',
+               ' '.join( f'{t:g}K {100 * x:+.1f}%' for t, x
+                         in zip( T, d, strict = True ) if t in ( 200, 298.15,
+                                                                 500, 1000,
+                                                                 1500 ) ) )
+
+def plot_xs( plt ):
+    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    wl = np.linspace( 0.3, 8.0, 1600 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
+                             layout = 'constrained' )
+    for i, t in enumerate( ( '293.15K', '77K' ) ):
+        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+            for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
+                m = NC.load( f'{f};temp={t}{cfg}' )
+                ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
+                         lw = 1, label = f'{lbl}, {t}' )
+    axs[0].set_title( 'Polycrystal', loc = 'left' )
+    axs[1].set_title( 'Without Bragg scattering (single crystal off Bragg '
+                      'peaks)', loc = 'left' )
+    for ax in axs:
+        ax.set_xlabel( 'Neutron wavelength [Aa]' )
+        ax.set_ylabel( 'Total cross section [barn/atom]' )
+        ax.set_xlim( wl[0], wl[-1] )
+        ax.set_ylim( 0, 1.3 * ax.get_ylim()[1] )
+        ax.legend( frameon = False, fontsize = 7, ncols = 2,
+                   loc = 'upper left' )
+    plots.save( fig, 'xs.svg' )
+
+def export():
+    # Validation data for ncrystal-datalib (proposals/ of this repository).
+    compare.export_janaf( janaf_table, natoms = 2, formula = 'SiC' )
+    E, ph = read_curves()
+    compare.export_vdos( fn, [ {
+        'label' : 'phonondb (PBEsol)', 'element' : el,
+        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
+                     f'mp-8062, {phonondb_url}, partial DOS with phonopy in '
+                     'ncrystal-dataprep (materials/SiC-beta_sg216_'
+                     'BetaSiliconCarbide)' ),
+        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+
+def summary():
+    for lbl, f in files():
+        for t in ( 293.15, 77 ):
+            info = NC.createInfo( f'{f};temp={t}K' )
+            msd = ', '.join( f'{a.atomData.displayLabel()} {a.msd:.5f}'
+                             for a in info.atominfos )
+            print( f'{lbl}: density {info.density:.4f} g/cm3, msd at {t}K'
+                   f' [Aa^2]: {msd}' )
+    ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                     .read_text() )['elements']
+    Em, gm, _ = compare.mp_phonon_dos( 8062 )
+    print( f'mp-8062 (total): mean energy '
+           f'{1e3 * np.trapezoid( Em * gm, Em ):.2f} meV' )
+    for el in elements:
+        for lbl, f in files()[1:]:
+            E, g = compare.full_vdos( f, el )
+            print( f'{el}, {lbl}: mean energy '
+                   f'{1e3 * np.trapezoid( E * g, E ):.2f} meV' )
+        print( f'{el}, phonopy: msd at 293K {ph[el]["msd"]:.5f} Aa^2, mean '
+               f'energy {1e3 * ph[el]["mean_energy"]:.2f} meV' )
+    for lbl, f in files()[1:]:
+        E = [ compare.full_vdos( f, el ) for el in elements ]
+        m = np.mean( [ np.trapezoid( e * g, e ) for e, g in E ] )
+        print( f'{lbl}: mean energy of both elements {1e3 * m:.2f} meV' )
+
+def main():
+    plt = plots.plt()
+    plot_structures( plt )
+    plot_vdos( plt )
+    plot_cv()
+    entropy_check()
+    plot_xs( plt )
+    export()
+    summary()
+
+if __name__ == '__main__':
+    main()

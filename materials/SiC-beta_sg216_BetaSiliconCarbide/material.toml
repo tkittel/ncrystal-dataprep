@@ -1,0 +1,6 @@
+stdlib = [ "SiC-beta_sg216_BetaSiliconCarbide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 15
+changelog = """SiC-beta_sg216_BetaSiliconCarbide.ncmat: room temperature lattice parameter (4.348 to 4.3596Aa, Sultan et al. 2022 and Taylor and Jones 1960, density -0.8%), header updated."""
+nctest_reason = "room temperature lattice parameter for release 5.0.0"

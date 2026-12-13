@@ -20,6 +20,8 @@ The state of the materials, and what awaits the maintainer.
 | Lu2O3_sg206_LutetiumOxide | delivered | a 10.4786 (1123K data) to 10.393 (298K), DFT positions, uij |
 | Tm2O3_sg206_ThuliumOxide | delivered | DFT positions (refined O 0.03Aa too close to Tm on 8b), uij, phase limit 2657K |
 | Y2O3_sg206_Yttrium_Oxide | delivered | structure of Ferreira et al. 2006 (COD 1513300), uij, VDOS kept |
+| SiC-beta_sg216_BetaSiliconCarbide | delivered | a 4.348 (probably kX) to 4.3596, VDOS kept |
+| Sn_sg141 | awaiting decision | cell in Aa (the cited values are in kX), VDOS (see below) |
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
@@ -58,6 +60,15 @@ The state of the materials, and what awaits the maintainer.
 - Dy2O3, Ho2O3, Tm2O3: headers note that magnetic scattering is missing
   (Ho, Tm about 25 barn at 25 meV), and Dy2O3, Lu2O3 that 1/v absorption
   fails near resonances.
+- Sn: the VDOS of the file (Brovman and Kagan 1966 theory) has phonon
+  energies 7.8% below the measured entropy, a new one from the force
+  constants of mp-84 3.5% above (msd at 293K 0.0260 against 0.0199, from
+  the entropy about 0.022). Use the new one with its uij, or keep the old?
+  Not delivered until decided.
+- Sn: cold-neutron cross sections (Palevsky, Zhitarev, Knopf) suggest an
+  absorption cross section of about 0.55 b instead of 0.626 b.
+- NCrystal: `NCMATComposer(file)` drops the uij of the file, and after
+  `set_atomsites` fails on a space group with several settings (141:1).
 - K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are
   9% above (K) and 13% below (Rb) the model, so they are left out of the
   validation plots.

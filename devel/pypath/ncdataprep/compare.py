@@ -120,21 +120,30 @@ def janaf( table, tmin = 0.0, tmax = None ):
 
 def exfor( subentry ):
     # Energies (eV), values and all columns of an EXFOR subentry in input/
-    # (energies or wavelengths), with values of its common data (e.g. TEMP).
+    # (energies or wavelengths, or one energy in its common data), with
+    # values of its common data (e.g. TEMP).
     raw = json.loads( ( matutils.subdir( 'input' )
                         / f'exfor_{subentry}.json' ).read_text() )
     d = raw['data']
     cols = dict( zip( d['heads'], d['data'], strict = True ) )
     units = dict( zip( d['heads'], d['units'], strict = True ) )
-    if 'EN' not in cols:
+    common = {}
+    for c in raw.get( 'common', [] ):
+        for h, u, v in zip( c['heads'], c['units'], c['data'],
+                            strict = True ):
+            common.setdefault( h, ( u, v[0] ) )
+    if 'EN' in cols:
+        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
+        E = np.asarray( cols['EN'] ) * f
+    elif 'WVE-LN' in cols:
         f = { 'ANGSTROM' : 1.0, 'NM' : 10.0 }[ units['WVE-LN'] ]
         E = NC.wl2ekin( np.asarray( cols['WVE-LN'] ) * f )
     else:
-        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
-        E = np.asarray( cols['EN'] ) * f
-    for c in raw.get( 'common', [] ):
-        for h, v in zip( c['heads'], c['data'], strict = True ):
-            cols.setdefault( h, v[0] )
+        u, v = common['EN']
+        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ u ]
+        E = np.full( len( cols['DATA'] ), v * f )
+    for h, ( _, v ) in common.items():
+        cols.setdefault( h, v )
     return E, np.asarray( cols['DATA'] ), cols
 
 def mp_phonon_dos( mpid ):
