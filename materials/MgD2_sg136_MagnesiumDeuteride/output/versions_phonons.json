@@ -2,7 +2,8 @@
  "ncrystal": {
   "commit": "0a7a97b5f5fdb8f16d4b344ac732c52078ae75c2",
   "patches": {
-   "080100-composer-no-autogen-header.patch": "a628594ea2b3f9e7908a81b58f2a16dbbbe4b045928bbc5a14ce4fe1284fd3f5"
+   "080100-composer-no-autogen-header.patch": "016dc4fde2a27befdf6019818d20207a02d5faa58633ded3c354e1aeec65d57c",
+   "080200-test-latticecells-uij.patch": "9ef8c763fcc48a1306238849420bf28424bb75182220a4984b90b986b3581f23"
   },
   "ref": "tk_volatile",
   "repo": "https://github.com/tkittel/ncrystal",
