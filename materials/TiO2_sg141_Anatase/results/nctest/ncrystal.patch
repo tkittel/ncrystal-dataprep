@@ -1,0 +1,206 @@
+diff --git a/data/TiO2_sg141_Anatase.ncmat b/data/TiO2_sg141_Anatase.ncmat
+index a3777bb..7b46dfb 100644
+--- a/data/TiO2_sg141_Anatase.ncmat
++++ b/data/TiO2_sg141_Anatase.ncmat
+@@ -1,34 +1,55 @@
+ NCMAT v8
+ #
+-# Anatase Titanium oxide (TiO2, tetragonal, SG-141 / I4_1/amd)
++# Anatase (TiO2, titanium dioxide, tetragonal, SG-141 / I4_1/amd)
+ #
+-# Under usual conditions this phase is stable at room temperature, converting to
+-# the rutile phase between 500-1000K.
++# Anatase is metastable with respect to rutile at all temperatures. On heating
++# it transforms slowly and irreversibly to rutile, above about 1200K when pure,
++# and from about 700K with some impurities (NIST-JANAF).
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+-#    "Refinement of the structure of anatase at several temperatures
+-#     Sample: T = 25 C  Locality: Legenbach quarry, Binnatal, Switzerland"
+-#    Horn, M., et al. (1972)
++#    "Refinement of the structure of anatase at several temperatures"
++#    Horn, M., Schwerdtfeger, C. F. and Meagher, E. P. [Zeitschrift fur
++#    Kristallographie 136, 1972] (natural crystal from the Lengenbach quarry,
++#    Binnatal, Switzerland, at 25C)
+ #    DOI: https://dx.doi.org/10.1524/zkri.1972.136.3-4.273
+ #    Crystallography Open Database entry 9008213
+ #    https://www.crystallography.net/cod/9008213.html
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-390
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/7206075.html
++#    https://www.materialsproject.org/materials/mp-390
+ #
+ # The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
++# start at 9.7meV (Ti) and 12.7meV (O), below which NCrystal extrapolates them
++# as E^2, and are too soft: the measured entropy [4] implies phonon energies
++# 7% higher at 298K, and the mean squared displacements at 293K are
++# 0.0064Aa^2 (Ti) and 0.0080Aa^2 (O), while neutron diffraction [5] gives
++# 0.0058Aa^2 and 0.0072Aa^2.
+ #
+ # References:
+ #  [1]: "First principles phonon calculations in materials science",
+ #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for TiO2 taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-390.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for TiO2 (mp-390) of its version of 2018-04-17. A later version is at:
++#     https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
++#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-042,
++#       https://doi.org/10.18434/T42S31
++#  [5]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
++#       thermal parameters for rutile and anatase", Acta Crystallographica B
++#       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
++#
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy for 293K, from the PBEsol phonon calculation of mp-390 in the
++# current version of phonondb [2]. Only the shapes are used, the magnitudes of
++# the displacements follow from the VDOS curves.
+ #
+ @CELL
+   lengths 3.7842 !! 9.5146
+@@ -36,45 +57,45 @@ NCMAT v8
+ @SPACEGROUP
+   141:1
+ @ATOMSITES
+-  Ti 0 0 0
+-  O 0 0 .2081
+-@DYNINFO
+-  element  Ti
+-  fraction 1/3
+-  type     vdos
+-  vdos_egrid .00974967 0.10724597155038759
+-  vdos_density .154827 .210809 .24846 .39347 .351289 .234614 .360684 .267192
+-   .484635 .84919 1 .877137 .502744 .491225 .763684 .713939 .565015 .206036
+-   .142837 .166401 .223802 .135076 .144062 .201984 .206278 .202092 .176844
+-   .206243 .277688 .265312 .284573 .327535 .299593 .302686 .327174 .254155
+-   .239293 .249369 .258388 .270944 .258219 .264754 .213077 .21303 .200564
+-   .185672 .222885 .273015 .284051 .222144 .151062 .113717 .105534 .105724
+-   .126565 .130441 .14933 .123425 .09783 .117248 .145626 .182356 .228209 .276266
+-   .318766 .340802 .397843 .341578 .277327 .262468 .23939 .156161 .114177
+-   .106312 .0906475 .0723137 .0414139 .0180965 .0120651 .0102665 .0101399
+-   .0127911 .0107682 .00851257 .00781351 .00942302 .0115971 .0122468 .0130364
+-   .0120286 .00723594 .00644073 .0074528 .00988793 .0118628 .0117537 .0117744
+-   .0105867 .00796428 .00744304 .0099726 .0128322 .0125952 .0115464 .0134197
+-   .013373 .0146929 .015274 .0156388 .0132317 .0130182 .0147615 .0165989 .018898
+-   .0221533 .0223288 .0196352 .0180197 .0160177 .0153583 .0172676 .019577
+-   .0232068 .0250006 .0210634 .0128813 .00640782 .00263476 .000689542
+-   9.31701e-05 0
++  O 0 0 .2081 uij 0.01258 0.003986 0.006158 0 0 0
++  Ti 0 0 0 uij 0.00535 0.00535 0.005989 0 0 0
+ @DYNINFO
+-  element  O
++  element O
+   fraction 2/3
+-  type     vdos
+-  vdos_egrid .0127496 0.1072459712
++  type vdos
++  vdos_egrid 0.0127496 0.1072459712
+   vdos_density .105769 .213693 .445342 .411646 .521952 .579474 .409689 .280698
+-   .420273 .537139 .897852 .905794 .711853 .431403 .311419 .215865 .244799
+-   .22844 .263841 .286263 .370359 .316139 .272712 .332203 .434432 .574729
+-   .725172 .806418 .795488 .68265 .635084 .528202 .468691 .458193 .446121
+-   .449521 .519298 .515833 .484367 .399225 .383167 .365665 .366092 .384066
+-   .353566 .299355 .298489 .335034 .468887 .573383 .64698 .611389 .615266
+-   .484828 .41757 .523404 .53751 .477774 .521296 .567696 .56801 .652036 .652794
+-   .61922 .693816 .640025 .573925 .481713 .356874 .295705 .281833 .235739 .21377
+-   .226667 .21773 .201121 .188671 .192194 .153091 .153705 .180766 .218637
+-   .293959 .491677 .91957 1 .433894 .114627 .0658359 .0726713 .0866802 .0805647
+-   .0779494 .0762725 .064948 .0671275 .0833909 .102972 .107077 .108742 .126318
+-   .121648 .134359 .157307 .17331 .163301 .172798 .202026 .231555 .27535 .30828
+-   .306131 .290415 .286975 .26917 .264959 .296065 .328899 .384829 .412649
+-   .341299 .192765 .0825567 .0305229 .00770459 .00103069 0
++     .420273 .537139 .897852 .905794 .711853 .431403 .311419 .215865 .244799
++     .22844 .263841 .286263 .370359 .316139 .272712 .332203 .434432 .574729
++     .725172 .806418 .795488 .68265 .635084 .528202 .468691 .458193 .446121
++     .449521 .519298 .515833 .484367 .399225 .383167 .365665 .366092 .384066
++     .353566 .299355 .298489 .335034 .468887 .573383 .64698 .611389 .615266
++     .484828 .41757 .523404 .53751 .477774 .521296 .567696 .56801 .652036 .652794
++     .61922 .693816 .640025 .573925 .481713 .356874 .295705 .281833 .235739 .21377
++     .226667 .21773 .201121 .188671 .192194 .153091 .153705 .180766 .218637
++     .293959 .491677 .91957 1 .433894 .114627 .0658359 .0726713 .0866802 .0805647
++     .0779494 .0762725 .064948 .0671275 .0833909 .102972 .107077 .108742 .126318
++     .121648 .134359 .157307 .17331 .163301 .172798 .202026 .231555 .27535 .30828
++     .306131 .290415 .286975 .26917 .264959 .296065 .328899 .384829 .412649
++     .341299 .192765 .0825567 .0305229 .00770459 .00103069 0
++@DYNINFO
++  element Ti
++  fraction 1/3
++  type vdos
++  vdos_egrid 0.00974967 0.10724597155039
++  vdos_density .154827 .210809 .24846 .39347 .351289 .234614 .360684 .267192
++     .484635 .84919 1 .877137 .502744 .491225 .763684 .713939 .565015 .206036
++     .142837 .166401 .223802 .135076 .144062 .201984 .206278 .202092 .176844
++     .206243 .277688 .265312 .284573 .327535 .299593 .302686 .327174 .254155
++     .239293 .249369 .258388 .270944 .258219 .264754 .213077 .21303 .200564
++     .185672 .222885 .273015 .284051 .222144 .151062 .113717 .105534 .105724
++     .126565 .130441 .14933 .123425 .09783 .117248 .145626 .182356 .228209 .276266
++     .318766 .340802 .397843 .341578 .277327 .262468 .23939 .156161 .114177
++     .106312 .0906475 .0723137 .0414139 .0180965 .0120651 .0102665 .0101399
++     .0127911 .0107682 .00851257 .00781351 .00942302 .0115971 .0122468 .0130364
++     .0120286 .00723594 .00644073 .0074528 .00988793 .0118628 .0117537 .0117744
++     .0105867 .00796428 .00744304 .0099726 .0128322 .0125952 .0115464 .0134197
++     .013373 .0146929 .015274 .0156388 .0132317 .0130182 .0147615 .0165989 .018898
++     .0221533 .0223288 .0196352 .0180197 .0160177 .0153583 .0172676 .019577
++     .0232068 .0250006 .0210634 .0128813 .00640782 .00263476 .000689542
++     9.31701e-05 0
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 32b047f..5778b68 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -108,7 +108,7 @@ Th3N4_sg166_ThoriumNitride.ncmat: identical
+ ThO2_sg225_ThoriumDioxide.ncmat: identical
+ Th_sg225.ncmat: identical
+ TiO2_sg136_Rutile.ncmat: excluded (uij and header for release 5.0.0)
+-TiO2_sg141_Anatase.ncmat: identical
++TiO2_sg141_Anatase.ncmat: excluded (uij and header for release 5.0.0)
+ Ti_sg194.ncmat: identical
+ TlBr_sg221_ThaliumBromide.ncmat: identical
+ Tm2O3_sg206_ThuliumOxide.ncmat: excluded (positions changed and uij added for release 5.0.0)
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 100 compared files identical.
++All 99 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index f25a2a7..aba3e1c 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'TiO2_sg141_Anatase.ncmat':
++    'uij and header for release 5.0.0',
+     'Li3N_sg191_LithiumNitride.ncmat':
+     'header only for release 5.0.0',
+     'CaCO3_sg62_Aragonite.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 2e96fc1..4c80097 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -642,7 +642,7 @@ Validating VDOS regularisation of stdlib::TiO2_sg141_Anatase.ncmat / O:
+   density: [0.105769, 0.1085155881644, 0.1112621763288, .., 2.6860610413e-05, 6.3029134391e-07, 0]
+ Validating VDOS regularisation of stdlib::TiO2_sg141_Anatase.ncmat / Ti:
+   egrid [meV]: 9.74967 .. 107.24637 (10011 points)
+-  density: [0.154827, 0.1555540419323, 0.1562810838646, .., 2.3705124895e-06, 1.1605062458e-06, 0]
++  density: [0.154827, 0.1555540419323, 0.1562810838646, .., 2.3705124898e-06, 1.1605062461e-06, 0]
+ Validating VDOS regularisation of stdlib::Ti_sg194.ncmat / Ti:
+   egrid [meV]: 5.0175619664835 .. 36.10197024665 (255 points)
+   density: [0.0205479, 0.0217686, 0.0229894, .., 0.117982, 0.0016864, 0]

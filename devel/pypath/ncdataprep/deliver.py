@@ -62,22 +62,28 @@ def _material_patch( m, key ):
 
 def exclude_refnc( src, m ):
     # Excludes the data files of a material whose physics changes from the
-    # refnc4d4 test of the NCrystal sources at src: the files changed.
+    # refnc4d4 test of the NCrystal sources at src: the files changed. Files
+    # already excluded there get our reason instead.
     if not m.nctest_reason:
         return []
     py, log = src / _refnc, src / _refnclog
-    entries = ''.join( f"    '{f}':\n    '{m.nctest_reason}',\n"
-                       for f in m.stdlib )
-    t, n = re.subn( r'(excluded_files = \{\n)', lambda x: x.group(1)
-                    + entries, py.read_text(), count = 1 )
-    if n != 1:
-        raise SystemExit( f'can not find excluded_files in {_refnc}' )
-    lg, nexcl = log.read_text(), 0
+    t, lg, nexcl = py.read_text(), log.read_text(), 0
     for f in m.stdlib:
+        entry = f"    '{f}':\n    '{m.nctest_reason}',\n"
+        t, n = re.subn( rf"^    '{re.escape(f)}':\n    '.*',\n",
+                        lambda _, e = entry: e, t, flags = re.MULTILINE )
+        if not n:
+            t, n = re.subn( r'(excluded_files = \{\n)',
+                            lambda x, e = entry: x.group(1) + e, t, count = 1 )
+            if n != 1:
+                raise SystemExit( f'can not find excluded_files in {_refnc}' )
         lg, n = re.subn( rf'^{re.escape(f)}: identical.*$',
                          f'{f}: excluded ({m.nctest_reason})', lg,
                          flags = re.MULTILINE )
         nexcl += n
+        lg = re.sub( rf'^{re.escape(f)}: excluded \(.*\)$',
+                     f'{f}: excluded ({m.nctest_reason})', lg,
+                     flags = re.MULTILINE )
     lg, n = re.subn( r'^All (\d+) compared files identical\.$', lambda x:
                      f'All {int(x.group(1))-nexcl} compared files identical.',
                      lg, flags = re.MULTILINE )

@@ -62,6 +62,10 @@ The state of the materials, and what awaits the maintainer.
   - `080200-test-latticecells-uij.patch`: the independent structure
     factors of NCrystal's latticecells test use the uij of the sites
     (needed by every data file with uij).
+  - `080400-tests-fillhkl-sablegacy-uij.patch`: the weak |F|^2 check of
+    fillhkl strips uij (its reference is isotropic), and sablegacy takes
+    the 4.4.6 CaO2H2 file for its legacy error (legacy vdoslux refuses
+    uij). Needed by the beta-quartz and Ca(OH)2 files.
 - MgF2: uij shapes from phonondb (used) or the X-ray uij of COD 9007534
   (35-40% larger, less anisotropic).
 - LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting
