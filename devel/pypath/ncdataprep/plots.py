@@ -49,7 +49,13 @@ def bragg_from_cif( cif, dynamics, *, remap = None, cfg = 'temp=293.15K' ):
     # Loaded material with the structure of a CIF file (with labels remapped,
     # e.g. [('H','D')]) and the dynamics of another (an Info object), for
     # comparisons of Bragg cross sections (as in produce_validation_plot).
+    # Sites with mixed occupancy get the dynamics of their main element.
     c = ncc.CIFLoader( ncc.CIFSource( cif ), quiet = True,
                        remap = remap ).create_ncmat_composer()
-    c.transfer_dyninfo_objects( dynamics, strict = True )
+    comps = c.to_dict()['compositions']
+    if any( len( v ) > 1 for v in comps.values() ):
+        c.transfer_dyninfo_objects( dynamics, strict = True, mapping = {
+            lbl : max( v )[1] for lbl, v in comps.items() } )
+    else:
+        c.transfer_dyninfo_objects( dynamics, strict = True )
     return NC.directLoad( c.create_ncmat(), f'{cfg};comp=bragg' )

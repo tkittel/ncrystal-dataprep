@@ -1,0 +1,162 @@
+# BeF2_sg152_Beryllium_Fluoride
+
+## Summary
+
+- **uij added** for Be (anisotropy 0.40) and F (1.10), shapes at 293K
+  from phonondb (PBEsol phonons of mp-15951). Bragg cross sections change
+  by 1.9% on average, and agree better with COD 4324085 with its measured
+  uij (0.44% instead of 1.49%).
+- Sites listed at the representative positions of COD 4324085, Be
+  (.47,0,1/3) and F (.4164,.2671,.21312), instead of the equivalent
+  (0,.47,2/3) and (.1493,.7329,.45355). Cell and structure unchanged.
+- Header: phase range 0 to 500K (alpha to high-quartz transition,
+  NIST-JANAF; was 0 to 827K), structure at 100K stated, the calculated
+  structure COD 1537223 (with a stray "other") and mp-15951 removed from
+  the compatible structures, full reference, dead phonondb address
+  replaced, tool name dropped, OCLIMAX reference fixed.
+- VDOS curves unchanged (checked against phonondb and NIST-JANAF).
+- Decisions for the maintainer: the 100K cell, and the measured
+  displacements 2.7 times those of the file (Open issues).
+- The file name has an underscore (listed in FILE_NAMES.md).
+
+## Review of the existing file
+
+All points of the review are confirmed:
+
+- The compatible list had a stray "other" after COD 1537223, which is a
+  calculated structure (Lacks and Gordon, Phys. Rev. B 48, 2889 (1993),
+  "Crystal-structure calculations with distorted ions", a=4.688 Aa, 1.1%
+  smaller): Bragg cross sections 4.2% from COD 4324085. mp-15951 (a=4.667
+  Aa, 1.5% smaller) is 4.9% off. Neither is listed now; the header notes
+  the DFT cell.
+- The structure (Ghalsasi and Ghalsasi 2011, COD 4324085, single crystal
+  X-ray, R=0.019) is at 100K, which the header did not say. It does now.
+- The measured displacements at 100K (Ueq Be 0.0173, F 0.0263 Aa^2) are
+  2.7 and 2.8 times the msd of the file at 100K (0.0065, 0.0094 Aa^2).
+  Unresolved (see Dynamics).
+
+Phase range: NIST-JANAF (table Be-019, scanned 4th edition) has the low
+(alpha) to high quartz transition at 500K and melting at 825K. The file
+describes the alpha form, so 0 to 500K (the old 827K was close to the
+melting point of the high form).
+
+## Sources
+
+- COD 4324085, 1537223 (CC0), mp-15951 structure and phonon DOS (CC BY
+  4.0, Materials Project).
+- phonondb mp-15951 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
+  https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b
+- NIST-JANAF table Be-019 (BeF2, crystal and liquid), Cp per mol of BeF2.
+  Cp below 300K is from the adiabatic calorimetry of Taylor and Gardner
+  (8 to 300K) on quartz-type crystals.
+- EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
+  --emax 0`): `'BEF2|BE-F2|BE F2|BERYLLIUM.?FLUOR|FLUORIDE.*BERYL'`,
+  `'4-BE-CMP'`. None on BeF2.
+
+## Structure
+
+Alpha-quartz type (P3_121), Be 3a (.47,0,1/3), F 6c (.4164,.2671,.21312),
+a=4.739, c=5.1875 Aa at 100K, density 2.3211 g/cm3. Bragg cross sections
+of the structures compared (CIF files with their own uij shapes, where
+given, and the dynamics of the new file):
+
+| Entry | a [Aa] | c [Aa] | Mean difference to COD 4324085 |
+| --- | --- | --- | --- |
+| new file | 4.739 | 5.1875 | 0.44% |
+| old file (no uij) | 4.739 | 5.1875 | 1.49% |
+| COD 1537223 (Lacks and Gordon 1993, calculated) | 4.688 | 5.185 | 4.23% |
+| mp-15951 (DFT) | 4.667 | 5.183 | 4.91% |
+
+![Structures compared](results/plots/structures.svg)
+
+No room temperature structure was found in COD. Secondary sources quote
+a=4.7329, c=5.1788 Aa from Wright, Fitch and Wright 1988 (temperature not
+given), smaller than the 100K cell, while calculations predict a large
+thermal expansion. The paper is in PAPERS_WANTED.md; until it is read the
+100K cell is kept (a decision for the maintainer).
+
+**uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
+the VDOS), from phonopy at 293K (`scripts/phonons.py`, mesh 19x19x15,
+phonondb rotated by 180 degrees about c and shifted, mapped with
+`phonons.match_setting`):
+
+| Site | U11 | U22 | U33 | U12 | U13 | U23 | Anisotropy |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Be | 0.01347 | 0.009927 | 0.01177 | 0.0049635 | 0.0002762 | 0.0005524 | 0.40 |
+| F | 0.02812 | 0.01961 | 0.02044 | 0.01634 | 0.005848 | 0.008294 | 1.10 |
+
+For Be (site symmetry 2) U12=U22/2 and U13=U23/2 are kept exact after
+rounding. The measured uij at 100K (COD 4324085) have similar shapes:
+principal axes within 8 degrees for F and 15 degrees for Be (whose
+measured uij are nearly isotropic), largest/smallest msd 2.5 (F) and 1.3
+(Be) against 3.3 and 1.5 for phonondb. The uij change Bragg cross
+sections by 1.9% on average:
+
+![uij compared](results/plots/uij.svg)
+
+`check_uij` in `scripts/plots.py` compares the structure factors of
+NCrystal (d>0.6 Aa, 962 hkl) with an independent sum over all atoms with
+transformed uij: they agree to 1e-13; negating the off-diagonal uij of F
+gives deviations of 270.
+
+## Dynamics
+
+The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
+agree with those of the current phonondb entry; the file is a little
+softer:
+
+| | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
+| --- | --- | --- | --- | --- | --- |
+| Be | 0.01370 | 0.01255 | 0.01212 Aa^2 | 86.11 | 86.46 meV |
+| F | 0.02351 | 0.02127 | 0.02077 Aa^2 | 40.49 | 40.59 meV |
+
+The current phonondb entry has 6 slightly imaginary frequencies on the
+mesh (lowest -0.21 THz, out of 19x19x15x27 modes): phonopy skips them for
+msd and uij, and they fall below the energy grid of the curves.
+
+![VDOS](results/plots/vdos.svg)
+
+The measured Ueq at 100K are 2.7-2.8 times the msd of both curves:
+
+![msd](results/plots/msd.svg)
+
+The heat capacity (below) shows that the VDOS curves are right in the
+mean. Static disorder or a strongly anharmonic, rigid-unit motion of the
+BeF4 tetrahedra, which harmonic phonons do not describe, could explain
+the large measured displacements; a refinement artefact cannot be ruled
+out. The curves are kept; `output/BeF2_sg152_Beryllium_Fluoride.ncmat` has
+the phonondb curves instead, for comparison.
+
+## Validation
+
+Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
+3), up to the transition at 500K. At 100, 200 and 298K the file is +3.2%,
+-0.5% and -2.8% off, the phonondb curves +2.9%, -0.6% and -3.0%:
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+
+![Cross sections](results/plots/xs.svg)
+
+Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
+of atoms and the phonondb VDOS curves.
+
+## Open issues
+
+- The cell is at 100K. The room temperature cell is unknown here (Wright
+  et al. 1988 in PAPERS_WANTED.md): a decision for the maintainer.
+- Measured displacements 2.7 times the calculated ones at 100K: the uij
+  take only the shape from phonondb, so this affects only the magnitude,
+  which follows the VDOS (supported by the heat capacity).
+- The file name has an underscore (FILE_NAMES.md).
+
+## References
+
+- P. Ghalsasi, P. S. Ghalsasi, Inorg. Chem. 50, 86 (2011),
+  https://doi.org/10.1021/ic101248g
+- D. J. Lacks, R. G. Gordon, Phys. Rev. B 48, 2889 (1993), COD 1537223.
+- A. F. Wright, A. N. Fitch, A. C. Wright, J. Solid State Chem. 73, 298
+  (1988), https://doi.org/10.1016/0022-4596(88)90113-2 (not read).
+- A. Togo, phonondb, mp-15951,
+  https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b

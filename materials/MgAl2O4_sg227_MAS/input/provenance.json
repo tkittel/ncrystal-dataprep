@@ -1,0 +1,73 @@
+{
+ "MgAl2O4_sg227_MAS.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_5000120.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Yamanaka 1983",
+  "origin": "Crystallography Open Database entry 5000120",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/5000120.html"
+ },
+ "cod_9001364.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Peterson et al. 1991, neutron powder at 293K",
+  "origin": "Crystallography Open Database entry 9001364",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9001364.html"
+ },
+ "cod_9005767.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ishii et al. 1982, used",
+  "origin": "Crystallography Open Database entry 9005767",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9005767.html"
+ },
+ "cod_9007115.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Carbonin et al. 2002, single crystal X-ray at 298K",
+  "origin": "Crystallography Open Database entry 9007115",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007115.html"
+ },
+ "janaf_Al-089.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline MgAl2O4, per mol of MgAl2O4",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Al-089.txt"
+ },
+ "mp-3536.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-3536",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-3536"
+ },
+ "mp-3536_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-3536",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-3536"
+ },
+ "phonondb_mp-3536_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-3536",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f"
+ }
+}

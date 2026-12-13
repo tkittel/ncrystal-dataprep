@@ -1,0 +1,9 @@
+stdlib = [ "BeF2_sg152_Beryllium_Fluoride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 20
+changelog = """BeF2_sg152_Beryllium_Fluoride.ncmat: uij added from phonondb, \
+phase range 0 to 500K (alpha to beta quartz form, was 0 to 827K), header \
+updated (structure at 100K stated, calculated and DFT structures no longer \
+listed as compatible)."""
+nctest_reason = "uij added for release 5.0.0"

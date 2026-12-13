@@ -1,0 +1,7 @@
+stdlib = [ "MgAl2O4_sg227_MAS.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 19
+changelog = """MgAl2O4_sg227_MAS.ncmat: uij added from phonondb, header \
+updated (incompatible COD entry removed, note on Mg-Al inversion)."""
+nctest_reason = "uij added for release 5.0.0"

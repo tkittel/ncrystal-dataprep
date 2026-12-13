@@ -25,6 +25,11 @@ The state of the materials, and what awaits the maintainer.
 | Zn_sg194 | in progress | own DFPT VDOS and uij |
 | Y2SiO5_sg15_YSO | delivered | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
 | KOH_sg4_PotassiumHydroxide | awaiting decision | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
+| SrF2_sg225_StrontiumFluoride | delivered | header only (melting point, phonondb entry) |
+| Y3Al5O12_sg230_YAG | delivered | uij, phase limit 2213K (melting) |
+| MgAl2O4_sg227_MAS | delivered | uij, incompatible COD entries no longer listed |
+| BeF2_sg152_Beryllium_Fluoride | delivered | uij, phase range 0 to 500K, structure at 100K stated |
+| Na4Si3Al3O12Cl_sg218_Sodalite | awaiting decision | VDOS of current phonondb (see below), uij, source given |
 | BO3H3_sg2_BoricAcid | parked | cell is from 105 K data, about 4% denser than at room temperature: needs papers. VDOS needs DFT with vdW on a large machine |
 
 ## Awaiting the maintainer
@@ -85,5 +90,11 @@ The state of the materials, and what awaits the maintainer.
 - KOH: VDOS of the file kept: too soft below 50K, within 8% of the
   measured Cp from 50 to 140K, 26% low at 298K (OH reorientation). The
   phonondb curves are stiffer (msd 26% smaller) and no better overall.
+- Sodalite: the old VDOS curves start at 4.5 meV and give msd at 293K
+  1.20-1.38x those of the current phonondb curves, which match measured
+  Al, Si and O displacements (Antao 2008, Hassan 2004; Na, Cl between).
+  The file uses the phonondb curves. Accept? Not delivered until decided.
+- BeF2: measured displacements at 100K are 2.7-2.8x those of the VDOS,
+  while Cv agrees with JANAF within 3%. Static disorder? VDOS kept.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

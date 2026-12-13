@@ -1,0 +1,57 @@
+{
+ "BeF2_sg152_Beryllium_Fluoride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-13",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1537223.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Lacks and Gordon 1993, calculated",
+  "origin": "Crystallography Open Database entry 1537223",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1537223.html"
+ },
+ "cod_4324085.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ghalsasi and Ghalsasi 2011, at 100K, used",
+  "origin": "Crystallography Open Database entry 4324085",
+  "retrieved": "2026-12-13",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4324085.html"
+ },
+ "janaf_Be-019.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline BeF2 (quartz forms), per mol of BeF2",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-13",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Be-019.txt"
+ },
+ "mp-15951.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-15951",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-15951"
+ },
+ "mp-15951_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-15951",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-15951"
+ },
+ "phonondb_mp-15951_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b",
+  "note": "uij used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-15951",
+  "retrieved": "2026-12-13",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b"
+ }
+}

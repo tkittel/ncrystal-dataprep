@@ -1,0 +1,7 @@
+stdlib = [ "SrF2_sg225_StrontiumFluoride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 17
+changelog = """SrF2_sg225_StrontiumFluoride.ncmat: header updated (melting \
+point 1750K, was 1460K, note on the superionic transition, source of the \
+lattice parameter, phonondb entry named SrF2, was CaO). Data unchanged."""

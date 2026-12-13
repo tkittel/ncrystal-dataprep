@@ -1,0 +1,8 @@
+stdlib = [ "Y3Al5O12_sg230_YAG.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 18
+changelog = """Y3Al5O12_sg230_YAG.ncmat: uij added from phonondb, upper limit \
+of the phase 2213K (melting point, was 2963K), header updated (two more \
+compatible structures)."""
+nctest_reason = "uij added for release 5.0.0"

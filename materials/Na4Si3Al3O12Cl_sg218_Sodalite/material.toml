@@ -1,0 +1,9 @@
+stdlib = [ "Na4Si3Al3O12Cl_sg218_Sodalite.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: VDOS curves of the \
+current phonondb entry (msd at 293K 15-24% smaller, closer to measured \
+displacements), uij added from phonondb, header updated (source with DOI \
+and COD entry, the COD entry at 543K removed from the compatible \
+structures)."""
+nctest_reason = "VDOS curves replaced and uij added for release 5.0.0"

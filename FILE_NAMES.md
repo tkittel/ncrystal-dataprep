@@ -26,3 +26,5 @@ same time):
 | Y2O3_sg206_Yttrium_Oxide.ncmat | Y2O3_sg206_YttriumOxide.ncmat | underscore in the name |
 | Ca_sg229_Calcium-gamma.ncmat | Ca_sg229_Calcium-beta.ncmat | bcc Ca is beta-Ca in current use (e.g. Alcock et al., J. Phys. Chem. Ref. Data 22 (1993) 1). Gamma is from older studies with an hcp beta phase, since shown to be Ca with hydrogen |
 | Y2SiO5_sg15_YSO.ncmat | Y2SiO5_sg15_YttriumOxyorthosilicate.ncmat | acronym instead of the name of the compound |
+| Y3Al5O12_sg230_YAG.ncmat | Y3Al5O12_sg230_YttriumAluminiumGarnet.ncmat | acronym instead of the name of the compound |
+| MgAl2O4_sg227_MAS.ncmat | MgAl2O4_sg227_MagnesiumAluminateSpinel.ncmat | acronym (MAS) instead of the name of the compound |
