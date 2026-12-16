@@ -153,6 +153,13 @@ was done and why.
 - A new VDOS is a decision for the maintainer. Until it is taken, a
   delivered file keeps the old curves, and the proposed ones stay in
   `output/` and in the plots and README.
+- Every crystalline file cites its Materials Project entry. Keep existing
+  references, and when a file has none, look for the matching entry (same
+  compound and structure, marked `[with H->D]` and similar as for COD
+  entries). Needing an API key is never a reason to skip this: ask the
+  maintainer for access. Remove or replace a reference only when it is
+  wrong (wrong compound or structure), with the evidence in
+  [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md) and the README.
 
 ## Review by the manager
 

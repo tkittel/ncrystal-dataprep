@@ -58,6 +58,12 @@ The state of the materials, and what awaits the maintainer.
 - To do later (asked for by the maintainer): review the first header
   line of every data file (the title on the website of ncrystal-datalib)
   for correctness and consistency.
+- To do (asked for by the maintainer): Materials Project references for
+  the 31 crystalline files without one: Ag, Al2O3, Au, Ba, C (graphite and
+  diamond), Cr, Cu, Fe (alpha and gamma), Ge, Mg, Mo, Na, Nb, Ni, Pb, Pd,
+  Pt, Rb, Sc, Si, Sr, Th, Ti, UO2, V, W, Y, Zn, Zr. Needs a search by
+  formula and space group in `fetch` (`mp-api`), and a check of each entry
+  against the file (`produce_validation_plot`).
 - Publications obtained by the maintainer in December 2026 are now in the
   READMEs, plots and files of the materials concerned (changed files
   delivered). To report to the maintainer one material at a time.
