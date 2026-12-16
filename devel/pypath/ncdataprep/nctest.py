@@ -80,10 +80,11 @@ def _run_tests():
     # tests which fail otherwise).
     env = dict( os.environ, VIRTUAL_ENV = str( _venv ),
                 PATH = f'{_venv}/bin:{os.environ["PATH"]}' )
-    if shutil.which( 'clang' ):  # GCC 13 fails on tk_volatile
-        env.update( CC = 'clang', CXX = 'clang++' )
+    shutil.rmtree( _wt / _res, ignore_errors = True ) # no stale results
     subprocess.run( [ _wt / 'devel' / 'bin' / 'ncdevtool', 'sb', '-t' ],
                     env = env, check = False )
+    if not any( ( _wt / _res ).glob( '*/ec.txt' ) ):
+        raise SystemExit( 'ERROR: NCrystal build failed (see above)' )
     logs, bad = [], []
     for d in sorted( ( _wt / _res ).iterdir() ):
         if not ( d / 'ec.txt' ).exists():

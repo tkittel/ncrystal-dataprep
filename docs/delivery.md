@@ -71,8 +71,7 @@ writes all patches and the files of `results/datalib/` into the checkout.
 Before committing there, apply all patches in `wasm/patches/` to a clean
 checkout of the NCrystal in `ncrystal/ncrystal.toml` and run its checks and
 tests (`ncdevtool check` and `ncdevtool sb -t`, see the `AGENTS.md` of
-NCrystal; on GCC 13 the build of `tk_volatile` needs `CC=clang
-CXX=clang++`). All tests must pass. Commit per
+NCrystal). All tests must pass. Commit per
 material, with messages for the agent of ncrystal-datalib.
 
 The delivery branch starts with a temporary commit removing the website
