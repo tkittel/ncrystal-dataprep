@@ -160,6 +160,12 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   appear in the version records written by `record_versions`.
 - The marker word for work-in-progress notes (as in NCrystal) is not used
   here.
+- All prose (messages to the maintainer, commit messages, READMEs, docs,
+  STATUS.md, data-file headers): short and terse, British English, no
+  em-dashes, no semicolons in sentences, no "iff". Messages to the
+  maintainer are about a page at most and contain everything needed,
+  never "see file X": the maintainer may not be able to open files on the
+  agent's machine.
 - When reporting results to the maintainer, show the relevant plots (e.g.
   VDOS curves, validation) in the conversation, not just numbers: one
   material per message, all its facts in that message, and candidate
