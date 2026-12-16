@@ -58,6 +58,10 @@ The state of the materials, and what awaits the maintainer.
 - To do later (asked for by the maintainer): review the first header
   line of every data file (the title on the website of ncrystal-datalib)
   for correctness and consistency.
+- Publications obtained by the maintainer in December 2026 settled many
+  rows of `PAPERS_WANTED.md` (removed there). What they show per material
+  still has to go into the material READMEs and decisions, one material
+  at a time with the maintainer.
 - NCrystal patches to discuss (see `docs/delivery.md`):
   - `080100-composer-no-autogen-header.patch`: the hidden
     `<<disableautotitle>>` option of `NCMATComposer` also drops the
