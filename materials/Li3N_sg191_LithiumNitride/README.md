@@ -6,7 +6,7 @@
   20C: a=3.652, c=3.866 Aa).
 - **No uij**, deliberately: the displacements are anisotropic, but the
   measured ones are uncertain and the calculated ones unreliable (both
-  calculations have unstable modes; see Structure).
+  calculations have unstable modes, see Structure).
 - **Header**: phase range corrected ("0 to 1000K" -> up to the melting
   point near 1086K), DOI added, COD 4311893 (a by-phase in a study of
   Li-Cr oxide nitrides) and mp-2251 (volume -2.6%) dropped from the
@@ -51,19 +51,19 @@ Review findings, checked:
   Symmetrising the force constants does not remove them. The imaginary
   modes are left out of the curves.
 - False compatible claims: COD 4311893 (a=3.677, c=3.880, a by-phase of a
-  synthesis of Li-Cr oxide nitrides, with zero displacements) dropped;
-  mp-2251 dropped too (2.8% in Bragg cross section, cell too small).
+  synthesis of Li-Cr oxide nitrides, with zero displacements) dropped,
+  and mp-2251 dropped too (2.8% in Bragg cross section, cell too small).
 - Phase range: the melting point is 813C (1086K) in the CRC Handbook (as
-  quoted by WebElements; not checked in the book). NIST-JANAF (Li-034) has
-  no melting point; its table goes to 1300K.
+  quoted by WebElements, not checked in the book). NIST-JANAF (Li-034) has
+  no melting point. Its table goes to 1300K.
 
 ## Sources
 
 - COD 1544904 and 1544905: I. Kawada et al., Mineral. J. 13, 28 (1986),
   neutron time of flight (KENS), single crystal at 20C and 400C. Table 1
-  of the paper (free PDF at J-STAGE): u11, u33 [Aa^2] at 20C N 0.008(1),
-  0.009(1); Li1 0.005(4), 0.007(4); Li2 0.010(4), 0.019(6); at 400C N
-  0.027, 0.037; Li1 0.024, 0.036; Li2 0.036, 0.047.
+  of the paper (free PDF at J-STAGE): u11, u33 [Aa^2] at 20C N
+  0.008(1)/0.009(1), Li1 0.005(4)/0.007(4), Li2 0.010(4)/0.019(6), and at
+  400C N 0.027/0.037, Li1 0.024/0.036, Li2 0.036/0.047.
 - COD 4002499: D. H. Gregory et al., Chem. Mater. 14, 2063 (2002).
 - COD 4311893: J. Cabana et al., Inorg. Chem. 43, 7050 (2004).
 - mp-2251 (CC BY 4.0): CIF and force constants (pheasy, PBE, supercell
@@ -85,7 +85,7 @@ Review findings, checked:
 ![Structures compared](results/plots/structures.svg)
 
 Calculated and measured displacements at room temperature (U11, U33 in
-Aa^2; phonopy at 293K):
+Aa^2, phonopy at 293K):
 
 | Site | Kawada 1986 | phonondb | Materials Project |
 | --- | --- | --- | --- |
@@ -115,8 +115,8 @@ the file has none.
 ![msd](results/plots/msd.svg)
 
 All three sets of curves are close. They reproduce the measured entropy
-within 2% in phonon energy up to 500K and Cv/Cp within 5% up to 300K;
-above, Cp rises far above Cv (-0.32 at 1000K: Li3N is a fast Li ion
+within 2% in phonon energy up to 500K and Cv/Cp within 5% up to 300K.
+Above, Cp rises far above Cv (-0.32 at 1000K: Li3N is a fast Li ion
 conductor). Only the msd of Li disagrees with the measurement, which is
 itself uncertain.
 

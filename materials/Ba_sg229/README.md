@@ -158,7 +158,7 @@ Havens 1952 (subentry 11361007, 0.024 to 0.96 eV, "read from curve for
 BNL-325", no sample details). The values (17 to 9.4 barn) are 2.4 to 3.9
 times those of the file. At 1 eV a Ba atom scatters about 3.3 barn and
 absorbs about 0.2 barn, so the data cannot be of pure Ba (Ba reacts with
-air and water; a hydride or hydroxide layer would explain it). Not used,
+air and water: a hydride or hydroxide layer would explain it). Not used,
 no validation plot definition:
 
 ![EXFOR](results/plots/xs_exfor.svg)

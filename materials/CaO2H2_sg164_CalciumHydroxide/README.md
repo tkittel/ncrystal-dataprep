@@ -57,7 +57,7 @@ symmetry of the listed position (`UPSTREAM_ERRORS.md`).
 
 Review findings, checked:
 
-- H msd 0.193 Aa^2 at 293K: confirmed (0.1934); Ueq 0.039 (Desgranges)
+- H msd 0.193 Aa^2 at 293K: confirmed (0.1934). Ueq 0.039 (Desgranges)
   and 0.041 (Busing and Levy), so 4.7-4.9x. O and Ca are 2.0-2.2x and
   1.4-2.0x.
 - Unstable DFT: confirmed for all calculations found (below).
@@ -106,7 +106,7 @@ thermal displacements fail) and leave out the imaginary modes.
 | O (2d, 3m.) | 0.0082 0.0082 0.0106 0.0041 | 0.27 |
 | H (2d, 3m.) | 0.051 0.051 0.0157 0.0255 | 0.90 |
 
-`compare.check_uij` (d>0.5 Aa, 918 hkl) agrees to 3e-13; with U11 and
+`compare.check_uij` (d>0.5 Aa, 918 hkl) agrees to 3e-13. With U11 and
 U33 of H swapped the deviation is 3.7.
 
 These are the uij of Table 1 (one H site, 300K) of Desgranges et al. 1993.

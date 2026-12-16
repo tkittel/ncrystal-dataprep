@@ -16,7 +16,7 @@ was done and why.
   for each material, reviews the work, keeps tooling and docs up to date,
   and commits. For the campaign over the standard data library, the
   maintainer gave a standing go-ahead for commits and pushes to this
-  repository, and to the branch `tk_dataprep_incoming` of ncrystal-datalib.
+  repository, and to the delivery branch of ncrystal-datalib.
   Patches to NCrystal, and to a lesser degree changes to the code of
   ncrystal-datalib, must still be discussed with the maintainer before that
   branch is declared ready for others.
@@ -91,14 +91,14 @@ was done and why.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included):
      - msd per element against measured `uij` (diffraction at several
-       temperatures, minus static disorder; X-ray values of light atoms
-       are often too large), and against the msd phonopy gives;
+       temperatures, minus static disorder. X-ray values of light atoms
+       are often too large), and against the msd phonopy gives.
      - heat capacity and entropy against NIST-JANAF or calorimetry
-       (`compare.export_janaf`, `plots.plot_thermo`);
+       (`compare.export_janaf`, `plots.plot_thermo`).
      - the neutron-weighted DOS (`compare.neutron_weighted`, broadened to
        the resolution of the instrument) against inelastic neutron
        scattering spectra. The low energy peaks are the most sensitive
-       test, and the one the integral quantities above can miss;
+       test, and the one the integral quantities above can miss.
      - imaginary modes (number, lowest energy): curves from force
        constants with many of them are unreliable.
    - Cross-check our phonopy pipeline on the same force constants with an

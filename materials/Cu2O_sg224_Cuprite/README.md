@@ -60,8 +60,8 @@ and mp-361 (current CIF, a=4.2467, 2.4%).
 
 - COD 9007497: A. Kirfel and K. Eichhorn, Acta Cryst. A46 (1990) 271,
   https://doi.org/10.1107/S0108767389012596: structure and anisotropic
-  displacements (Cu: U11=0.0190, U12=-0.00084; O: U11=0.0188 Aa^2, room
-  temperature, synchrotron X-rays).
+  displacements (U11=0.0190 and U12=-0.00084 for Cu, U11=0.0188 Aa^2 for
+  O, room temperature, synchrotron X-rays).
 - COD 9005769 (Hafner and Nagel 1983), 1000063 (Neuburger 1930), mp-361:
   compared.
 - Materials Project force constants of mp-361 (VASP, pheasy, PBE, CC BY
@@ -148,7 +148,7 @@ msd within 14%. The result hardly depends on the taper: 15 to 30 meV and
 ![Entropy](results/plots/entropy.svg)
 
 Heat capacity (Cv/Cp(JANAF)-1 at 100, 200, 298.15 and 500K: old file
-+0.036, -0.013, -0.024, -0.031; new file -0.004, -0.018, -0.023, -0.030):
++0.036, -0.013, -0.024, -0.031 and new file -0.004, -0.018, -0.023, -0.030):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

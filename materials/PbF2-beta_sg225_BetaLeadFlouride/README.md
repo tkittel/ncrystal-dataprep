@@ -8,7 +8,7 @@
   7.808 to 7.773 g/cm3, Bragg edges 0.15% longer in wavelength (first
   edge (111) from 6.848 to 6.859 Aa).
 - Header: phase range corrected (beta-PbF2 is stable from 583K to the
-  melting point at 1103K, metastable below; the file said it is "stable
+  melting point at 1103K, metastable below. The file said it is "stable
   at room temperatures"), note on the superionic phase above about 700K,
   title spelling, COD 9009027 and 1530196 no longer listed as compatible
   (kX units and high temperature), dead phonondb address replaced,
@@ -38,10 +38,10 @@ The value of Wyckoff has 5 decimals and is 5.9393 Aa if read in kX units,
 which matches the synthetic material: apparently a kX value given as Aa,
 like the LiF and NaF entries of the same book (listed in
 UPSTREAM_ERRORS.md, book not checked). Koto et al. studied the anion
-disorder up to the superionic phase; their 6.002 Aa (1% above) is
+disorder up to the superionic phase. Their 6.002 Aa (1% above) is
 probably at high temperature (paper not read, PAPERS_WANTED.md). Neither
 is listed as compatible any more. Achary and Tyagi give the cell of their
-synthetic PbF2 used as end member of a series; the measurement
+synthetic PbF2 used as end member of a series. The measurement
 temperature was not checked (room temperature for such powder studies).
 
 Phase range: NIST-JANAF (tables F-091 alpha, F-092 beta) has the alpha
@@ -59,7 +59,7 @@ does not describe: noted in the header.
   https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-628b2f7b91b3
 - Materials Project phonon DOS of mp-315.
 - NIST-JANAF table F-092 (beta-PbF2, crystal, from 298.15K), Cp and S per
-  mol of PbF2; F-091 (alpha) read for the comparison of the phases.
+  mol of PbF2, and F-091 (alpha) read for the comparison of the phases.
 - EXFOR search (`ncdataprep exfor`): `'PBF|PB-F|LEAD.?FLUOR'` (none),
   `'82-PB-CMP'` (none), `'9-F-CMP'` (12 subentries, none on PbF2). No
   total cross section of PbF2.
@@ -87,7 +87,7 @@ Materials Project:
 | Pb | 0.01080 | 0.01049 | 0.01004 Aa^2 | 9.37 | 9.63 meV |
 | F | 0.01667 | 0.01713 | 0.01680 Aa^2 | 23.45 | 23.62 meV |
 
-Heat capacity and entropy against NIST-JANAF (per mol of atoms; the lower
+Heat capacity and entropy against NIST-JANAF (per mol of atoms, and the lower
 panel gives the change of all phonon energies which would match the
 measured entropy, positive when the curves are too soft):
 

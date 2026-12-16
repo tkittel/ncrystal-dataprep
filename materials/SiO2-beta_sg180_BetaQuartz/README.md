@@ -10,12 +10,12 @@
 - **uij added**: those measured by Kihara at 848K (anisotropy Si 0.38,
   O 1.36).
 - **Header**: phase range corrected ("846 to 1943K" -> 847K to about 1079K,
-  where cristobalite becomes stable; quartz persists above and melts
+  where cristobalite becomes stable, but quartz persists above and melts
   metastably at 1696K, NIST-JANAF), new reference, compatible entries
   (Kihara at 891 and 1078K, mp-6922), dead phonondb address replaced,
   OCLIMAX authors fixed, a note that the VDOS curves are too soft.
 - **VDOS curves unchanged** (policy of this batch), but wrong: harmonic
-  calculations of beta-quartz are unstable; msd of O 0.103 Aa^2 at 848K
+  calculations of beta-quartz are unstable. msd of O 0.103 Aa^2 at 848K
   against Ueq 0.055 (Kihara), Si 0.030 against 0.023, and the JANAF
   entropy implies phonon energies 8% higher (900-1300K).
 - **Proposed** (`output/SiO2-beta_sg180_BetaQuartz.ncmat`, a decision for
@@ -43,7 +43,7 @@ precision) is clearly outdated. Kihara's refinements at 848, 891 and
 distance (1.588 Aa, against 1.61 Aa in alpha-quartz) is the known
 apparent shortening of refinements with large O displacements, not an
 error. Wright and Lehmann 1981 (COD 1100019, neutron) refine O split over
-two half-occupied sites; not compared.
+two half-occupied sites (not compared).
 
 Review findings, checked:
 
@@ -54,7 +54,7 @@ Review findings, checked:
 - Kihara structure: adopted.
 - Phase range wrong: confirmed. The NIST-JANAF notes have beta-quartz
   stable from 847K to 1079 +- 250K, where high
-  cristobalite becomes stable; JANAF notes that these transitions are
+  cristobalite becomes stable. JANAF notes that these transitions are
   sluggish, and quartz melts metastably at 1696K. The review's "tridymite
   above about 1143K" is not used: JANAF calls the status of tridymite as a
   pure SiO2 phase controversial.
@@ -87,7 +87,7 @@ Review findings, checked:
 | Si (3c, 222) | 0.026465 0.02011 0.01991 0.010055 0 0 |
 | O (6j, ..2) | 0.04942 0.05464 0.05853 0.02471 0 -0.03218 |
 
-`compare.check_uij` (d>0.5 Aa, 1953 hkl) agrees to 2e-13; with U23 of O
+`compare.check_uij` (d>0.5 Aa, 1953 hkl) agrees to 2e-13. With U23 of O
 negated the deviation is 3200.
 
 ## Dynamics
@@ -114,7 +114,7 @@ matched best by the alpha-quartz curves, but these give too small msd,
 in particular for O, whose large anharmonic motion in beta-quartz (or
 disorder, as in the split model of Wright and Lehmann) they cannot
 describe. The old curves overestimate the msd by a similar factor in the
-other direction. Neither is right; the proposal is preferred because it
+other direction. Neither is right, but the proposal is preferred because it
 gets the overall phonon energies (entropy) right and has no artefacts of
 the unstable modes.
 

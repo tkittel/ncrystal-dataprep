@@ -12,7 +12,7 @@
   average.
 - **uij added** for both sites (Pb anisotropy 0.06, O 0.74, O displaced
   most along c), shapes at 293K from phonondb (mp-19921, PBEsol).
-- **Header**: phase range corrected (stable up to 762K, NIST-JANAF;
+- **Header**: phase range corrected (stable up to 762K, NIST-JANAF, and
   slightly distorted below 208K), mp-19921 dropped from the
   compatible entries (c 4.7% longer), COD 9012700 and 9012697 added, dead
   phonondb address, tool name and OCLIMAX authors fixed, a note on the
@@ -49,22 +49,22 @@ is no longer listed.
 The old header said the phase transforms into beta-PbO "around
 763-873K". NIST-JANAF (table O-005) has the red (alpha) to yellow (beta)
 transition at 762K. Below 208K alpha-PbO is slightly distorted
-(incommensurately modulated, from the title of Moreau et al. 1989; Boher
-et al. 1985 describe a ferroelastic transition); the header says so, the
+(incommensurately modulated, from the title of Moreau et al. 1989, and Boher
+et al. 1985 describe a ferroelastic transition). The header says so, the
 file describes the tetragonal phase. Risold et al. 1998 is kept as
 reference.
 
 Review findings, checked: the old msd of Pb (0.0236 Aa^2) is 1.37 times
 the phonopy value of phonondb (0.0172), 1.55 times Boher's X-ray Uiso
 (0.0152) and 1.27 times his neutron Ueq (0.0185). The X-ray Uiso of O
-(0.0101) is far below the neutron value (0.0236); the neutron values are
+(0.0101) is far below the neutron value (0.0236). The neutron values are
 more reliable for O.
 
 ## Sources
 
 - COD 9012701, 9012700, 9012697: P. Boher, P. Garnier, J. R. Gavarri, A.
   W. Hewat, J. Solid State Chem. 57, 343 (1985). Structure from 9012701.
-  Displacements: X-ray Uiso Pb 0.0152, O 0.01013; neutron (300K) Ueq Pb
+  Displacements: X-ray Uiso Pb 0.0152, O 0.01013, and neutron (300K) Ueq Pb
   0.0185, O 0.0236 Aa^2 (Pb nearly isotropic, O U33 0.0342 against U11
   0.0184).
 - COD 2310434: J. Leciejewicz, Acta Cryst. 14, 66 (1961). Old file.
@@ -92,7 +92,7 @@ the VDOS), from phonopy at 293K:
 | O (2a, -4m2) | 0.01515, 0.02994 | 0.74 | 0.0184, 0.0342 |
 
 The shapes agree with the neutron values. `compare.check_uij` (d>0.5 Aa,
-1262 hkl) agrees to 2e-13; with U11 and U33 of O swapped the deviation is
+1262 hkl) agrees to 2e-13. With U11 and U33 of O swapped the deviation is
 3000.
 
 ## Dynamics

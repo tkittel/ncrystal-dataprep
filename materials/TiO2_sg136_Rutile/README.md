@@ -41,7 +41,7 @@
 
 All room temperature refinements agree within 0.05% in a and c, so the
 structure is kept. The old file listed O as .1949 .8051 1/2, an equivalent
-position; the new one uses the CIF's x,x,0.
+position. The new one uses the CIF's x,x,0.
 
 COD 1534781 (listed as compatible) has a cell 1.3% larger in volume: it is
 from a study of rutile at high temperatures, with no temperature in the
@@ -52,11 +52,11 @@ not be listed.
 Review findings, checked:
 
 - msd of Ti 0.0166 Aa^2 at 293K against Ueq 0.0061 (Howard 1991):
-  confirmed (0.01657 against 0.00607; Swope 1995: 0.0062). O: 0.0058
+  confirmed (0.01657 against 0.00607, Swope 1995: 0.0062). O: 0.0058
   against 0.0046 and 0.0052.
 - DFT Ti peak at about 9 meV against 14 meV measured: confirmed. The first
   peak of the neutron-weighted DOS of phonondb is at 10.5 meV, while Lan
-  et al. 2015 measured it at 14 meV at 300K; the TA energies at X and Z
+  et al. 2015 measured it at 14 meV at 300K. The TA energies at X and Z
   are 8.25 and 10.47 meV against 12.75(13) and 15.29(29) meV measured
   (Traylor et al. 1971, Table V).
 - Bragg too low at short wavelengths: the stdlib file gives 15% less Bragg
@@ -70,7 +70,7 @@ Review findings, checked:
   sample at 25C. Structure used.
 - COD 9015662: C. J. Howard, T. M. Sabine, F. Dickson, Acta Cryst. B 47,
   462 (1991), neutron powder. Its uij are in the order 11 12 13 22 23 33
-  but labelled 11 22 33 12 13 23 (`UPSTREAM_ERRORS.md`); `plots.py`
+  but labelled 11 22 33 12 13 23 (`UPSTREAM_ERRORS.md`). `plots.py`
   relabels them for the comparisons. Ueq Ti 0.00607, O 0.00463 Aa^2.
 - COD 9001681: R. J. Swope, J. R. Smyth, A. C. Larson, Am. Mineral. 80,
   448 (1995), X-ray at 300K. Ueq Ti 0.0062, O 0.0052 Aa^2.
@@ -111,7 +111,7 @@ the VDOS), from phonopy at 293K:
 
 The shapes agree with the measured ones (same signs of U12, smallest
 displacement of Ti along c, of O along the Ti-O bond [110]).
-`compare.check_uij` (d>0.5 Aa, 954 hkl) agrees to 1e-12; with U12 of O
+`compare.check_uij` (d>0.5 Aa, 954 hkl) agrees to 1e-12. With U12 of O
 negated the deviation is 930.
 
 ## Dynamics
@@ -151,7 +151,7 @@ measurements and in molecular dynamics (Lan et al. 2015), so a harmonic
 0K calculation underestimates them.
 
 The proposed curves (`produce.py`) map the phonondb energies E below
-e1=11 meV (the TA modes; the highest TA energy at the zone boundary is
+e1=11 meV (the TA modes: the highest TA energy at the zone boundary is
 10.9 meV at A) to 1.50 E (the mean of the ratios at X and Z), linearly
 between e1 and e2, and unchanged above e2. Only e2 is fitted, to the
 JANAF entropy at 298.15K: 43.8 meV. All other checks are then
@@ -171,35 +171,35 @@ has the phonondb curves without scaling.
 
 ### Molecular dynamics with a machine-learned potential (candidate)
 
-`scripts/mlip.py` (slow, about 4 hours on 2 shared cores; calculations in
+`scripts/mlip.py` (slow, about 4 hours on 2 shared cores, calculations in
 `scripts/mlip_run.py`) uses the universal potential MACE-MP-0b3 medium
 (trained on the PBE data of MPtrj), at the measured cell (a=4.593,
 c=2.959 Aa), O position relaxed:
 
 - Code: mace-torch 0.3.17 (MIT), torch 2.15.0+cpu (BSD-3), e3nn 0.4.4
   (MIT), ASE 3.30.0 (LGPL-2.1), phonopy 4.14.0 and symfc 1.9.0 (BSD-3), pip
-  installed into `build/tools/mlip` (see the comments of `mlip.py`; not
-  yet in `devel/reqs/tools.yml`). On conda-forge: pytorch, e3nn, ase,
+  installed into `build/tools/mlip` (see the comments of `mlip.py`), not
+  yet in `devel/reqs/tools.yml`. On conda-forge: pytorch, e3nn, ase,
   phonopy, symfc, and mace-torch as `pymace`.
 - Models: MACE-MP-0a, -0b3 and MPA-0 are under the MIT licence
-  (github.com/ACEsuit/mace-mp; MACE-OMAT-0 and MATPES models are
-  academic-only and were not used). Downloaded by `mlip.py` and checked by
+  (github.com/ACEsuit/mace-mp). MACE-OMAT-0 and MATPES models are
+  academic-only and were not used. Downloaded by `mlip.py` and checked by
   SHA-256.
 - Harmonic check: phonopy finite displacements (4x4x6 supercell, 576
   atoms). All three models find the measured cell under about 5.7 GPa
   of pressure (their own cells are larger, as usual for PBE) and relax O
   to x=0.304 (measured 0.3051).
-- MD: NVT at 300K, 2x2x4 supercell (96 atoms, as phonondb; commensurate
+- MD: NVT at 300K, 2x2x4 supercell (96 atoms, as phonondb, commensurate
   with X, Z, M, R and A), 2 fs steps (about 20 per period of the highest
-  modes at 100 meV; conserved energy drift 0.0004 meV/atom/ps), 4 ps of
+  modes at 100 meV, conserved energy drift 0.0004 meV/atom/ps), 4 ps of
   Langevin equilibration, then 16 ps with a Nose-Hoover chain (0.5 ps),
   mean T 294K. Classical, which is fine for frequencies at 300K (NCrystal
   then applies quantum statistics).
 - VDOS per element from the velocities (power spectra with a Hann window
   over 16 ps, i.e. the Fourier transform of the windowed velocity
-  autocorrelation; 0.26 meV resolution, smoothed by 0.3 meV), and
+  autocorrelation, 0.26 meV resolution, smoothed by 0.3 meV), and
   effective harmonic force constants at 300K fitted to 320 snapshots (as
-  in TDEP, with symfc; force residual 30%), from which phonopy gives
+  in TDEP, with symfc, force residual 30%), from which phonopy gives
   smooth curves and uij. The curves of the velocities are spiky (only the
   16 wave vectors of the supercell) and miss the E^2 start, so the data
   file `output/TiO2_sg136_Rutile_md300K.ncmat` (`produce.py`) has the
@@ -228,7 +228,7 @@ the MD. In the MD the TA modes stiffen by 28% (X), 44% (Z) and 20% (M),
 as Lan et al. found with AIMD: 2% above the measured energy at X, 9-10%
 below at M and Z (12.14 and 15.29 meV). Ti uij of the MD (U11, U33, U12: 0.0066, 0.0053, -0.0002
 Aa^2) agree with Howard 1991 (0.0068, 0.0046, -0.0004), unlike phonondb
-(0.0136, 0.0081); O: 0.0061, 0.0048, -0.0026 (measured 0.0052, 0.0035,
+(0.0136, 0.0081). O: 0.0061, 0.0048, -0.0026 (measured 0.0052, 0.0035,
 -0.0020).
 
 | | old file | proposed (x1.5) | phonondb | MD (MACE-MP-0b3) | measured |
@@ -242,10 +242,10 @@ Aa^2) agree with Howard 1991 (0.0068, 0.0046, -0.0004), unlike phonondb
 | area of difference, 0-65 meV (Ei=75meV) | 0.31 | 0.29 | 0.30 | 0.26 (velocities: 0.20) | |
 
 (Area of the absolute difference of the curves with area 1, see
-Validation; first peak: maximum of the broadened neutron-weighted DOS
+Validation. First peak: maximum of the broadened neutron-weighted DOS
 between 6 and 20 meV.)
 
-What agrees: the MD puts the TA band at 13.2 meV (measured 14.0; proposed
+What agrees: the MD puts the TA band at 13.2 meV (measured 14.0, proposed
 17.1), gives the measured Ti msd and Ti uij without any fit, and is
 closest to the whole measured spectrum (0-65 meV). What does not: the
 optical modes of the potential are about 4% softer than phonondb (O mean
@@ -279,7 +279,7 @@ of their Fig. 2(b):
 | MD at 300K (MACE-MP-0b3), effective harmonic | 13.2 | 23.7, 34.4, 47.2 |
 
 All harmonic calculations put the TA band 4-5 meV too low, and most other
-features 2-4 meV too low; the proposed curves put the TA band 3-4 meV too
+features 2-4 meV too low. The proposed curves put the TA band 3-4 meV too
 high. Below 26 meV the proposed curves are closest to the measurement
 (area of the absolute difference 0.40, against 0.68-0.74), while over
 0-65 meV the harmonic ones are equally far (0.29-0.31). The anharmonic MD
@@ -304,7 +304,7 @@ capacity and the phonondb VDOS curves.
   potential (Dynamics) gets the TA band and the Ti msd right without a
   fit, but its optical modes are 4% too soft (entropy, O msd). A hybrid
   (MD below about 20 meV, phonondb above) or MD with a potential closer
-  to DFT for the optical modes could be tried; MD at 1373K against the
+  to DFT for the optical modes could be tried. MD at 1373K against the
   measured DOS of Lan et al. was not done.
 - The dispersion of Traylor et al. 1971 is only in figures (Figs. 5, 6),
   so the TA modes are checked at X, Z and M only. Their tables (said to

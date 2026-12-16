@@ -4,7 +4,7 @@ What leaves this repository, and how.
 
 ## To ncrystal-datalib
 
-Everything goes to the branch `tk_dataprep_incoming` of ncrystal-datalib,
+Everything goes to the delivery branch of ncrystal-datalib (see AGENTS.md),
 which is kept rebased onto its `main` (force pushes are fine there, nobody
 else works on it). The agent of that repository takes it from there, so
 commit messages are written for it: what changed and why, briefly, with
@@ -63,7 +63,7 @@ changes (not just its comments), `nctest_reason` (for `refnc4d4.py`, e.g.
 
 ```
 ./devel/bin/ncdataprep nctest                     # then read the log changes
-git -C <datalib> checkout tk_dataprep_incoming   # rebased onto its main
+git -C <datalib> checkout <delivery-branch>      # rebased onto its main
 ./devel/bin/ncdataprep deliver <datalib>
 ```
 

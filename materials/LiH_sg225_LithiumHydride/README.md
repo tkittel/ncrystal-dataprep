@@ -13,7 +13,7 @@
   authors corrected, tool name dropped, note that both sites are cubic.
 - VDOS curves unchanged. At 20K they reproduce the measured H dynamics
   (INS) very well, but their H msd at room temperature is 16-21% above the
-  neutron diffraction values; the phonondb curves fit those, but fit the
+  neutron diffraction values. The phonondb curves fit those, but fit the
   heat capacity and entropy worse. **Decision for the maintainer**: keep
   the curves, or use those of phonondb (`output/LiH_sg225_LithiumHydride.ncmat`).
 - No measured total cross sections of LiH were found in EXFOR.
@@ -37,7 +37,7 @@ was done (D replaced by H). LiH has a slightly larger cell than LiD
 | mp-23703 (Materials Project) | 4.0172 |
 | phonondb mp-23703 (PBEsol) | 3.9762 |
 
-The NASA compilation (read in the original, OCR of the scan; the
+The NASA compilation (read in the original, OCR of the scan: the
 "4.0834+-0.0005" is garbled there but its table gives 4.083 at 25C) is
 used. It agrees with Zintl and Harder within their uncertainty (they may
 give kX units: 4.085 kX would be 4.093 Aa, less likely). The value of COD
@@ -103,7 +103,7 @@ H dynamics at low temperature. Measured moments of the H VDOS at 20K
 | phonondb | 0.0201 | 81.5 | 110.0 |
 
 (the paper gives the 3D msd, 0.062(1) Aa^2, divided by 3 here). Both
-curves fit well; the file slightly better.
+curves fit well, the file slightly better.
 
 At room temperature the msd also depends on the acoustic band. The file
 has more weight there, including noise below 10 meV (the first points of
@@ -120,8 +120,8 @@ The original paper (also with Li values) could not be read
 (PAPERS_WANTED.md).
 
 Heat capacity and entropy against NIST-JANAF (per mol of atoms, 100 to
-900K; the lower panel gives the change of all phonon energies which would
-match the measured entropy, positive when the curves are too soft):
+900K). The lower panel gives the change of all phonon energies which would
+match the measured entropy, positive when the curves are too soft:
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -135,13 +135,13 @@ the diffraction msd prefer phonondb. Cp-Cv and anharmonicity grow
 quickly above 500K (Cp of JANAF reaches 31 J/(K mol atoms) at 900K). The
 phonondb calculation is made at its PBEsol cell, 2.6% smaller than
 measured, which makes its acoustic phonons stiffer. Neither curve is
-clearly wrong, so the file keeps its curves (policy of this batch); the
+clearly wrong, so the file keeps its curves (policy of this batch). The
 phonondb variant is in `output/`.
 
 ## Validation
 
 Old and new file, and the phonondb variant, at 293.15 and 77K. The Bragg
-edges move by 0.24%; the phonondb curves change the scattering off the
+edges move by 0.24%. The phonondb curves change the scattering off the
 Bragg peaks by less than 1.2% (0.5 to 8 Aa, 293.15 and 77K):
 
 ![Cross sections](results/plots/xs.svg)

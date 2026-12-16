@@ -10,7 +10,7 @@
   (.47,0,1/3) and F (.4164,.2671,.21312), instead of the equivalent
   (0,.47,2/3) and (.1493,.7329,.45355). Cell and structure unchanged.
 - Header: phase range 0 to 500K (alpha to high-quartz transition,
-  NIST-JANAF; was 0 to 827K), structure at 100K stated, the calculated
+  NIST-JANAF) instead of 0 to 827K, structure at 100K stated, the calculated
   structure COD 1537223 (with a stray "other") and mp-15951 removed from
   the compatible structures, full reference, dead phonondb address
   replaced, tool name dropped, OCLIMAX reference fixed.
@@ -33,7 +33,7 @@ All points of the review are confirmed:
   calculated structure (Lacks and Gordon, Phys. Rev. B 48, 2889 (1993),
   "Crystal-structure calculations with distorted ions", a=4.688 Aa, 1.1%
   smaller): Bragg cross sections 4.2% from COD 4324085. mp-15951 (a=4.667
-  Aa, 1.5% smaller) is 4.9% off. Neither is listed now; the header notes
+  Aa, 1.5% smaller) is 4.9% off. Neither is listed now. The header notes
   the DFT cell.
 - The structure (Ghalsasi and Ghalsasi 2011, COD 4324085, single crystal
   X-ray, R=0.019) is at 100K, which the header did not say. It does now.
@@ -130,13 +130,13 @@ the printed signs of F, more than without uij):
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
 NCrystal (d>0.6 Aa, 962 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 1e-13; negating the off-diagonal uij of F
+transformed uij: they agree to 1e-13. Negating the off-diagonal uij of F
 gives deviations of 270.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry; the file is a little
+agree with those of the current phonondb entry. The file is a little
 softer:
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
@@ -161,7 +161,7 @@ thermal displacements (X-ray values of light atoms are often too large):
 ![msd](results/plots/msd.svg)
 
 The neutron Ueq and the heat capacity (below) both support the VDOS
-curves, which are kept; `output/BeF2_sg152_Beryllium_Fluoride.ncmat` has
+curves, which are kept, and `output/BeF2_sg152_Beryllium_Fluoride.ncmat` has
 the phonondb curves instead, for comparison.
 
 ## Validation

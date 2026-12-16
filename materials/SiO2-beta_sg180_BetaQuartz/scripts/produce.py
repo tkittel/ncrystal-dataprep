@@ -22,11 +22,11 @@
 ################################################################################
 
 # The data files: results/ with the structure of Kihara 1990 at 848K (COD
-# 9005025) with its measured uij, and the VDOS curves of the earlier file;
-# output/ with the same structure and, as proposed dynamics, the VDOS curves
-# of alpha-quartz from phonondb (harmonic calculations of beta-quartz are
-# unstable). Also data files with the beta-quartz curves of phonondb and the
-# Materials Project, for comparisons only.
+# 9005025) with its measured uij, and the VDOS curves of the earlier file,
+# and output/ with the same structure and, as proposed dynamics, the VDOS
+# curves of alpha-quartz from phonondb (harmonic calculations of beta-quartz
+# are unstable). Also data files with the beta-quartz curves of phonondb and
+# the Materials Project, for comparisons only.
 
 from phonons import cell, sites, spacegroup, temperature
 

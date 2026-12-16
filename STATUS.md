@@ -7,7 +7,7 @@ The state of the materials, and what awaits the maintainer.
 | Material | State | Notes |
 |---|---|---|
 | MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
-| Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated; msd 11% below the measured B of Butt 1988, a curve from the Kresch 2008 300K force constants would fit; heat capacity and VDOS validation data, more EXFOR data in the validation plots |
+| Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated, msd 11% below the measured B of Butt 1988 (a curve from the Kresch 2008 300K force constants would fit), heat capacity and VDOS validation data, more EXFOR data in the validation plots |
 | MgF2_sg136_MagnesiumFlouride | delivered | c corrected (misprint in Table 1 of the cited paper), uij from phonondb (shapes as the neutron uij of Vidal-Valat 1979), VDOS kept (neutron Ueq 18-24% below, long-wavelength cross section of Barker 2008 6% above at 293K) |
 | LiF_sg225_LithiumFlouride | delivered | a corrected (4.0173 to 4.0269, Thewlis 1955 agrees to 0.017%), VDOS kept, shell model II of Dolling 1968 proposed in output/ (weak evidence) |
 | NaF_sg225_SodiumFlouride | delivered | a corrected (4.62 to 4.634), VDOS kept, shell model VI of Buyers 1967 proposed in output/ (file 2-3% soft by entropy, LO top 43 against measured 52 meV) |
@@ -151,8 +151,8 @@ The state of the materials, and what awaits the maintainer.
   phonondb curves are stiffer (msd 26% smaller) and no better overall.
 - Sodalite: the old VDOS curves start at 4.5 meV and give msd at 293K
   1.20-1.38x those of the current phonondb curves, which match measured
-  Al, Si and O displacements (Antao 2008, Hassan 2004; Na, Cl between).
-  The file uses the phonondb curves. Accept? Not delivered until decided.
+  Al, Si and O displacements (Antao 2008, Hassan 2004). Na and Cl lie
+  between the two. The file uses the phonondb curves. Accept? Not delivered until decided.
 - BeF2: resolved. The ambient neutron Ueq of Wright et al. 1988 agree with
   the VDOS (13% and 5%), so the X-ray uij at 100K are too large. Keep the
   100K cell (Wright's ambient cell is 0.13-0.17% smaller, calibration)?
@@ -162,15 +162,15 @@ The state of the materials, and what awaits the maintainer.
   excluded, losing that check. A patch to write round-trip precision
   (shortest repr) would keep them identical. Make it (080300)? SrF2 waits.
 - Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each
-  README); the old curves with the new structures are in `output/`. Cu2O
+  README). The old curves with the new structures are in `output/`. Cu2O
   uses an empirical scaling of the calculation: or the unscaled MP curves
   (in `output/`, msd larger)?
 - LiH: VDOS kept (good Cv, entropy and 20K INS moments), but its H msd at
-  293K is 16-21% above diffraction (noise below 10 meV); phonondb agrees
+  293K is 16-21% above diffraction (noise below 10 meV). phonondb agrees
   with that msd but not with Cv. Variant in `output/`.
-- ZnO: VDOS 4.4% soft by entropy, Zn msd 28-33% above X-ray values; kept
+- ZnO: VDOS 4.4% soft by entropy, Zn msd 28-33% above X-ray values. Kept
   until the neutron ADPs (PAPERS_WANTED.md) can be read.
-- ZrO2, Mg2SiO4: VDOS kept; the current phonondb curves fit the measured
+- ZrO2, Mg2SiO4: VDOS kept, but the current phonondb curves fit the measured
   entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`.
 - Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled
   phonondb (0.0119)? Old curves give 0.0166. MD at 300K with a universal
@@ -209,8 +209,9 @@ The state of the materials, and what awaits the maintainer.
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take
   non-JPEG images and a target colour. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
-- tk_volatile is removing the embedded dcutoff of 7 stdlib files (CaSiO3,
-  HfO2, Lu2SiO5, Mg2SiO4, Y2SiO5, ZrF4-beta, ZrO2). Ours no longer have it.
+- The NCrystal development branch is removing the embedded dcutoff of 7
+  stdlib files (CaSiO3, HfO2, Lu2SiO5, Mg2SiO4, Y2SiO5, ZrF4-beta, ZrO2).
+  Ours no longer have it.
   Once that lands: move the NCrystal base to it, rerun nctest, redeliver.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

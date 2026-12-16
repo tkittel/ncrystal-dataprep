@@ -11,8 +11,8 @@ the curation notes, and the resulting files. It feeds two other
 repositories:
 
 - [NCrystal](https://github.com/mctools/ncrystal), whose `data/` holds the
-  files of the standard data library. Development happens on the branch
-  `tk_volatile` of `tkittel/ncrystal` (to be NCrystal 5.0.0, NCMAT v8).
+  files of the standard data library. Development happens on a branch of
+  `tkittel/ncrystal` (see below).
 - [ncrystal-datalib](https://github.com/tkittel/ncrystal-datalib), the
   website showing the library with validation plots. It also carries
   patches for NCrystal not yet adopted there.
@@ -132,8 +132,9 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   discussed with the maintainer in detail and handed over for adoption:
   in `ncrystal/patches/` here when needed to make data files, and in the
   ncrystal-datalib repository (see [delivery.md](docs/delivery.md)).
-- Results go to ncrystal-datalib on its branch `tk_dataprep_incoming`
-  (rebased onto its `main`), never on other branches there.
+- Results go to ncrystal-datalib on the delivery branch (now
+  `tk_dataprep_incoming`, rebased onto its `main`), never on other
+  branches there.
 
 ## Conventions
 

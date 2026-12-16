@@ -8,8 +8,8 @@
   new file has the single-crystal X-ray refinement of Fujino et al. 1981
   (COD 9016385), converted from Pbnm to Pnma (62:abc): a=10.1902,
   b=5.9783, c=4.7534 Aa, Si-O 1.614-1.655 Aa (mean 1.636). Density from
-  3.2195 to 3.2271 g/cm3. Bragg cross sections change by 1.4% on average;
-  the first edge, (200), moves from 10.201 to 10.190 Aa.
+  3.2195 to 3.2271 g/cm3. Bragg cross sections change by 1.4% on average.
+  The first edge, (200), moves from 10.201 to 10.190 Aa.
 - **uij added** for all 6 sites (anisotropy 0.20 to 0.67), shapes at 293K
   from the PBEsol calculation of phonondb (mp-2895).
 - **Header**: mineral name, compatible entries (Takeuchi 1984 added),
@@ -36,10 +36,10 @@ Aa short compared with every single-crystal refinement and with DFT.
 Other room temperature cells agree with Fujino's within 0.3% in volume:
 Smyth and Hazen 1973 (COD 9000319) 290.3, Hazen 1976 (COD 9000535) 289.5
 Aa^3, and the molar volume of Robie and Hemingway 1995 (43.65 cm3)
-289.9 Aa^3. Fujino's refinement is used (it gives Ueq per site; Takeuchi
+289.9 Aa^3. Fujino's refinement is used (it gives Ueq per site, and Takeuchi
 1984 gives nearly the same structure, with anisotropic displacements).
 
-The phase range (0 to the melting point at 2163K, i.e. 1890C) is kept;
+The phase range (0 to the melting point at 2163K, i.e. 1890C) is kept.
 NIST-JANAF has 2171K.
 
 ## Sources
@@ -55,7 +55,7 @@ NIST-JANAF has 2171K.
 - COD 9007377: A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005),
   synchrotron single crystal. Not usable: U23 of O3 is -0.01044 Aa^2
   with U22=0.00599 and U33=0.00468, which is not positive definite, so
-  NCrystal refuses the CIF (probably -0.00104; listed in
+  NCrystal refuses the CIF (probably -0.00104, listed in
   UPSTREAM_ERRORS.md). Its cell (289.5 Aa^3) agrees.
 - mp-2895 (CC BY 4.0): CIF and phonon DOS.
 - phonondb mp-2895 (A. Togo, PBEsol, CC BY 4.0):
@@ -96,7 +96,7 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O3 | 0.00402 0.00507 0.00712 | 0.57 |
 
 They change the Bragg cross section by 0.18% on average.
-`compare.check_uij` (d>0.8 Aa, 1057 hkl) agrees to 1e-12; negating the
+`compare.check_uij` (d>0.8 Aa, 1057 hkl) agrees to 1e-12. Negating the
 off-diagonal uij of O gives deviations of 17.
 
 ## Dynamics
@@ -119,11 +119,11 @@ Kirfel et al. give 7-16% lower ones (temperature not stated).
 ![msd](results/plots/msd.svg)
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
-at 15 meV and are extrapolated as E^2 below; they are 2-3% too soft
+at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
 against the JANAF entropy from 200 to 800K and give 11% too much heat
 capacity at 100K. The current phonondb curves are closer (1% and 6%).
 The difference is small, and the msd of the file agrees best with Fujino
-et al., so the curves are kept; `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`
+et al., so the curves are kept. `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`
 has the phonondb curves instead, for comparison.
 
 ## Validation

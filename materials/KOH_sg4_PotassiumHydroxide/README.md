@@ -34,12 +34,12 @@ with" Ibers et al. 1960. It is not, beyond the space group:
 The phases of KOH (Gurvich et al. 1997, Fallacara et al. 2021):
 
 - below 226.7K: antiferroelectric ordering of H, P2_1/a with a doubled
-  cell (77K: 7.892, 3.945, 5.947 Aa, beta=114.24, Bastow et al.);
+  cell (77K: 7.892, 3.945, 5.947 Aa, beta=114.24, Bastow et al.).
 - 226.7 to 517K: this phase. Ibers et al. chose P2_1 (H ordered) over
   P2_1/m on infrared evidence. Later neutron and NMR work finds H
   disordered over two positions related by the mirror (P2_1/m, H half
-  occupied on 4f);
-- 517 to 679K: cubic; melting at 679K.
+  occupied on 4f).
+- 517 to 679K: cubic, melting at 679K.
 
 So "0 to 500K" was wrong at both ends. 227 and 517K are in the new header.
 
@@ -98,7 +98,7 @@ The phonondb cell (mp-626716, PBEsol, beta=111.05) is in another setting:
 diag(1,-1,1) and an origin shift), and the uij are given relative to the
 lattice vectors of the phonondb cell. The uij change the Bragg cross
 section by 0.30% on average. `compare.check_uij` (d>0.5 Aa, 1460 hkl)
-agrees to 5e-13; negating the off-diagonal uij gives deviations of 44.
+agrees to 5e-13. Negating the off-diagonal uij gives deviations of 44.
 
 ## Dynamics
 
@@ -128,13 +128,13 @@ et al. 1987 is not open). The heat capacity is the only test:
   within 5% from 30 to 80K and 6-10% low from 100 to 140K.
 - Both are 26-28% low above the transition at 227K: the reorientation and
   hopping of OH (and Cp-Cv) are not in a harmonic model.
-- Entropy at 100, 200 and 298.15K: file 25.3, 53.2, 72.6; phonondb 22.5,
-  49.6, 68.6; measured 24.1, 54.9, 81.3 J/(K mol).
+- Entropy at 100, 200 and 298.15K: file (25.3, 53.2, 72.6), phonondb
+  (22.5, 49.6, 68.6) and measured (24.1, 54.9, 81.3) J/(K mol).
 
 So the review finding that the msd of the file is about 1.4 times too
 large holds against the DFT, not against the measurements: the file fits
-the heat capacity better above 80K. The curves are kept;
-`output/KOH_sg4_PotassiumHydroxide.ncmat` has the phonondb curves
+the heat capacity better above 80K. The curves are kept,
+and `output/KOH_sg4_PotassiumHydroxide.ncmat` has the phonondb curves
 instead, for comparison.
 
 ## Validation

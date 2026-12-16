@@ -46,7 +46,7 @@ The old header names neither a temperature nor a phase range. White tin is
 the stable form from 286K (13C, below which grey tin, alpha-Sn, is stable)
 up to the melting point 505K. The transformation is so slow that beta-Sn
 is usually found at lower temperatures as well, so the file is still used
-there; the header now says so. The old VDOS paragraph names only three of
+there. The header now says so. The old VDOS paragraph names only three of
 the six authors of Barla et al. (2000), and the curve is not their
 measurement but the theory curve shown with it (Brovman and Kagan 1966).
 
@@ -127,7 +127,7 @@ analysis of a different kind:
 ![msd](results/plots/msd.svg)
 
 VDOS per axis (a-b plane and c axis, from the eigenvalues of the phonopy
-displacements; for a future format):
+displacements, for a future format):
 
 ![VDOS per axis](results/plots/vdos_axes.svg)
 
@@ -178,7 +178,7 @@ in the datalib checkout (which has five of them, without Zhitarev et al.).
   checking the absorption cross section of Sn in NCrystal's element data
   (0.626 barn) against current evaluations.
 - Hong et al. give a Debye temperature (161K) that implies a msd 30% lower
-  than the curves; the paper itself could not be read.
+  than the curves, but the paper itself could not be read.
 - COD 9008570, 9017494 and 1540069 have wrong cells or space groups, COD
   9012005 a wrong density (see UPSTREAM_ERRORS.md).
 

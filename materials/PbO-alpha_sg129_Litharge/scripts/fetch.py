@@ -24,7 +24,7 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (Boher et al. 1985 used), the phonons of phonondb
-# (VDOS curves and uij; the Materials Project has no phonons of mp-19921),
+# (VDOS curves and uij: the Materials Project has no phonons of mp-19921),
 # and the NIST-JANAF table of red PbO. EXFOR has no thermal cross sections
 # of PbO (see README.md).
 

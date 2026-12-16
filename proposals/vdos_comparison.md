@@ -41,5 +41,5 @@ vdos = "Al_sg225"     # all its curves for that element
   each curve (as NCrystal calculates them), so differences show as
   numbers too.
 
-Anisotropic materials may later get curves per principal axis of a site;
-those are left out for now.
+Anisotropic materials may later get curves per principal axis of a site.
+Those are left out for now.

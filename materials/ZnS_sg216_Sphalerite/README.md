@@ -16,7 +16,7 @@
 ## Review of the existing file
 
 The old file cites Jumpertz (Z. Elektrochem. 59 (1955) 419, COD 1100043),
-a=5.4145(90) Aa. Its uncertainty (0.17%) is large; precision
+a=5.4145(90) Aa. Its uncertainty (0.17%) is large. Precision
 measurements give 5.406-5.409 Aa:
 
 | Source | a [Aa] |
@@ -35,7 +35,7 @@ pure ZnS, consistent with the molar volume of Robie and Hemingway. It is
 used.
 
 Phase range: Robie and Hemingway give "cubic crystals to 1300 K",
-wurtzite above; NBS Circular 539 has the transition at 1020C (1293K). The
+wurtzite above. NBS Circular 539 has the transition at 1020C (1293K). The
 file's 1293K is kept.
 
 ## Sources
@@ -76,7 +76,7 @@ Materials Project:
 | S | 0.00887 | 0.00821 | 0.00798 Aa^2 | 34.09 | 34.46 meV |
 
 The file is about 1% softer (msd +8 to 9%). Heat capacity and entropy
-against Robie and Hemingway (per mol of atoms; the lower panel gives the
+against Robie and Hemingway (per mol of atoms, and the lower panel gives the
 change of all phonon energies which would match the measured entropy,
 positive when the curves are too soft):
 

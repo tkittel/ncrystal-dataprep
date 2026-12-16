@@ -41,8 +41,8 @@ mass = 39.098
 # W. J. L. Buyers and R. A. Cowley, Phys. Rev. 180 (1969) 755, Table II:
 # phonon frequencies nu at 9K (THz) and their shifts at 299K (THz), for the
 # 29 phonons measured at 299K (Delta5, H15, P4, F1, Lambda1, G1, N4',
-# Sigma1, Sigma3, in the order of the table; the F1 phonon printed as
-# -1.02 taken as 1.02).
+# Sigma1, Sigma3, in the order of the table, with the F1 phonon printed
+# as -1.02 taken as 1.02).
 buyers_nu = [ 0.68, 0.99, 1.28, 1.56, 1.79, 1.98, 2.07, 2.11, 2.19, 2.20,
               2.225, 1.79, 1.255, 1.05, 1.02, 1.20, 1.475, 2.12, 2.13, 1.68,
               0.94, 0.81, 0.53, 1.695, 1.93, 2.27, 0.66, 1.10, 1.355 ]

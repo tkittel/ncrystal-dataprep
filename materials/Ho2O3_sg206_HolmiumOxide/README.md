@@ -85,9 +85,9 @@ Repository.
 
 Dy2O3, Ho2O3, Tm2O3, Lu2O3 and Y2O3 (bixbyite structure, Ia-3: Ln on 8b
 at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
-together, with one method: measured room temperature cell; positions of a
-good refinement, or else those of the Materials Project (DFT) scaled to
-that cell; uij shapes from phonondb; VDOS kept where phonondb agrees.
+together, with one method: measured room temperature cell, positions of a
+good refinement or else those of the Materials Project (DFT) scaled to
+that cell, uij shapes from phonondb and VDOS kept where phonondb agrees.
 Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
@@ -110,8 +110,8 @@ Checks of the method and the series:
   2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
-  (Maslen et al. 1996) within 0.012 Aa.
+  al.: 8b 2.2392, 24d 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of
+  Dy2O3 (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
@@ -149,7 +149,7 @@ Checks of the method and the series:
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`; mean energies Ho
+agree with the current phonondb calculation (`vdos.svg`, mean energies Ho
 17.87/18.13 meV, O 50.63/50.88 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Ho 0.00363, O 0.00517 Aa^2 (phonondb
 in NCrystal: 0.00347, 0.00511). Maslen et al. measured Ueq of 0.00322 (Ho,
@@ -164,7 +164,7 @@ capacity favours the file (below), so the curves are kept.
 The uij of the three sites are the shapes of the displacements at 293K
 from phonondb (phonopy, `scripts/phonons.py`, 4 significant digits), as
 for MgF2: only their shapes are used, the magnitudes follow from the VDOS
-curves. phonondb has another origin and hand than the setting of the file;
+curves. phonondb has another origin and hand than the setting of the file:
 `phonons.match_setting` finds the axis permutation with signs and the
 shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`

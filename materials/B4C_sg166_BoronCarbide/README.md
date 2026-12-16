@@ -6,14 +6,14 @@
   calculation of phonondb (mp-696746, the structure model of the file),
   instead of Debye models of 940K (B) and 770K (C). The Debye models gave
   twice the measured entropy at room temperature (NIST-JANAF) and 1.7 to
-  2.1 times the msd of the calculation; the new curves reproduce the
+  2.1 times the msd of the calculation. The new curves reproduce the
   measured entropy within 3.5% from 100 to 1000K. Two Materials
   Project calculations (both structure models) agree with phonondb. The
   old Debye models, with the new structure, are kept in `output/` for
   comparison: a decision for the maintainer.
 - **uij added** for the four sites, shapes at 293K from phonondb
-  (anisotropy 0.06 to 0.32; they change the Bragg cross section by less
-  than 0.1%).
+  (anisotropy 0.06 to 0.32). They change the Bragg cross section by less
+  than 0.1%.
 - **Cell**: measured cell of Clark and Hoard 1943 (COD 4124697, a=5.60,
   c=12.12 Aa) instead of the PBE cell of mp-696746 (a=5.6335, c=12.0774
   Aa), with the positions of the PBEsol relaxation of phonondb. Density
@@ -77,7 +77,7 @@ about 145 meV. Their entropy is 95% too high at 298.15K and still 33% at
 
 The cell of Clark and Hoard with the positions of phonondb. Measured cells
 of carbon-rich boron carbide differ by up to 0.4% (c of 12.08 to 12.12
-Aa); the PBEsol cell of phonondb is 0.3% larger in volume than the one
+Aa). The PBEsol cell of phonondb is 0.3% larger in volume than the one
 used. The ordered B12(CCC) model has the B4C composition, but real boron
 carbide mostly has B11C icosahedra (C at a polar site) and C-B-C chains,
 with disorder. The ordered B11C(CBC) model of mp-1238815 differs by 6% in
@@ -93,7 +93,7 @@ Bragg cross section, the boron-rich crystal of Sologub et al. by 11%:
 | mp-1238815 (B11C(CBC), PBE, 30 atoms in Cm) | 216.58 | 2.5417 | 6.1% |
 | COD 2235962 (Sologub et al. 2012, B12.88C1.99) | 336.42 | 2.4157 | 10.6% |
 
-The model and the old file are kept, as the title says; a disordered
+The model and the old file are kept, as the title says. A disordered
 B11C(CBC) model would need partly occupied sites (a decision for the
 maintainer, see Open issues).
 
@@ -108,9 +108,9 @@ principal axis:
 | C, chain centre (3b) | 0.00296 (along c) 0.00412 0.00412 | 0.31 |
 
 The uij are written with the constraints of the site symmetry
-(U11=U22, U23=-U13 on 18h; U11=U22=2U12, U13=U23=0 on 6c and 3b).
+(U11=U22 and U23=-U13 on 18h, U11=U22=2U12 and U13=U23=0 on 6c and 3b).
 `compare.check_uij` (structure factors against a sum over the 45 atoms,
-spglib hall number 458, d>0.6 Aa, 1092 hkl) agrees to 2e-12; negating the
+spglib hall number 458, d>0.6 Aa, 1092 hkl) agrees to 2e-12. Negating the
 off-diagonal uij of B gives deviations of 16.
 
 ## Dynamics
@@ -141,7 +141,7 @@ The three calculations agree, also for the msd (B 0.0031 to 0.0032, C
 Sologub et al. in their boron-rich crystal are larger (B 0.0053 to
 0.0054, chain-end C 0.0071 Aa^2), and so is their anisotropy along the
 chain. That crystal has partly occupied chain sites, so the values include
-static disorder; they were the basis of the old Debye models. The
+static disorder. They were the basis of the old Debye models. The
 thermodynamic data favour the calculated phonons:
 
 ![msd](results/plots/msd.svg)

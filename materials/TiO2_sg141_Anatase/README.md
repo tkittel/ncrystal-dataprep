@@ -21,7 +21,7 @@
   3-7% higher from 100 to 1000K.
 - **Proposed** (`output/TiO2_sg141_Anatase.ncmat`, a decision for the
   maintainer): the curves of the current phonondb (PBEsol), with the same
-  structure and uij. msd Ti 0.0055, O 0.0075 Aa^2; entropy within 0.9-3.4%
+  structure and uij. msd Ti 0.0055, O 0.0075 Aa^2. Entropy within 0.9-3.4%
   in phonon energy (100-1000K).
 
 ## Review of the existing file
@@ -43,7 +43,7 @@ listed. mp-390 (c +1.1%) stays listed, as it was.
 
 Review finding, checked: the phase text was wrong. NIST-JANAF (table
 O-042, notes) has anatase metastable with respect to rutile at all
-temperatures; the transformation is slow and irreversible, above about
+temperatures. The transformation is slow and irreversible, above about
 1200K for pure anatase, as low as about 700K with impurities.
 
 ## Sources
@@ -54,7 +54,7 @@ temperatures; the transformation is slow and irreversible, above about
 - COD 5000223: the same paper, at 300C.
 - COD 9015929: C. J. Howard, T. M. Sabine, F. Dickson, Acta Cryst. B 47,
   462 (1991), neutron powder. Its uij are in the order 11 12 13 22 23 33
-  but labelled 11 22 33 12 13 23 (`UPSTREAM_ERRORS.md`); `plots.py`
+  but labelled 11 22 33 12 13 23 (`UPSTREAM_ERRORS.md`). `plots.py`
   relabels them (`review.cif_uij_relabelled`). Ueq Ti 0.0058, O 0.0072
   Aa^2.
 - COD 7206075: M. Rezaee, S. M. Mousavi Khoie, K. H. Liu, CrystEngComm 13,
@@ -78,7 +78,7 @@ phonopy at 293K, against Howard 1991 (relabelled):
 | Ti (4a, -4m2) | 0.00535 0.00535 0.00599 | 0.0052 0.0052 0.0070 | 0.12 |
 | O (8e, 2mm.) | 0.01258 0.00399 0.00616 | 0.0117 0.0027 0.0072 | 1.13 |
 
-`compare.check_uij` (d>0.5 Aa, 1054 hkl) agrees to 1e-12; with U11 and
+`compare.check_uij` (d>0.5 Aa, 1054 hkl) agrees to 1e-12. With U11 and
 U22 of O swapped the deviation is 25.
 
 ## Dynamics

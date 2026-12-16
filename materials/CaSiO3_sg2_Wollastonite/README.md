@@ -40,7 +40,7 @@ The Debye temperature is from R. A. Robie, "Debye temperatures of
 selected silicate minerals", U.S. Geological Survey Open-File Report
 88-663 (1988), https://doi.org/10.3133/ofr88663 (the old header gave no
 number). There, 539K is fitted to the Cp of Krupka et al. 1985 below about
-15K (caption of Figure 1; Table 1 lists 528K): it describes only the
+15K (caption of Figure 1, but Table 1 lists 528K): it describes only the
 lowest acoustic modes. A Debye model of 539K ends at 46 meV, while the
 phonons of wollastonite reach 135 meV (Si-O stretching), and it gives the
 heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
@@ -123,7 +123,7 @@ spread of Si-O distances (1.583-1.692 Aa, Ohashi 1.578-1.664):
 | OC3 | 0.00559 0.00872 0.01541 | 0.99 |
 
 `compare.check_uij` (structure factors against a sum over the 30 atoms,
-spglib hall number 2, d>0.8 Aa, 1616 hkl) agrees to 3e-12; negating the
+spglib hall number 2, d>0.8 Aa, 1616 hkl) agrees to 3e-12. Negating the
 off-diagonal uij of O gives deviations of 1.1e3.
 
 ## Dynamics

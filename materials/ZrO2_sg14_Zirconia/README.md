@@ -43,7 +43,7 @@ negative, see UPSTREAM_ERRORS.md), so it is not listed as compatible.
 
 The old phase range (0 to 1443K, i.e. 1170C, a common value for the
 start of the monoclinic to tetragonal transition on heating) is close to
-the 1478K of NIST-JANAF (table O-052); the transition is martensitic with
+the 1478K of NIST-JANAF (table O-052). The transition is martensitic with
 a wide hysteresis (Wang et al. 2006 give an equilibrium temperature of
 1367K). The header now says "about 1440-1480K".
 
@@ -70,7 +70,7 @@ a wide hysteresis (Wang et al. 2006 give an equilibrium temperature of
   found are for a ZrO2 single crystal (Harvey, EXFOR 13761009 and
   14225003), probably stabilised cubic zirconia (19.6 barn per formula
   unit at 1-5 eV, against 13.8 barn free atom, so the normalisation is
-  unclear), and early data (Havens 1947, 12184025; Dunning 1935, one
+  unclear), and early data (Havens 1947, 12184025, and Dunning 1935, one
   point). None is used for validation.
 
 ## Structure
@@ -94,7 +94,7 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O2 | 0.00378 0.00468 0.00482 | 0.24 |
 
 They change the Bragg cross section by 0.32% on average.
-`compare.check_uij` (d>0.8 Aa, 546 hkl) agrees to 1e-12; negating the
+`compare.check_uij` (d>0.8 Aa, 546 hkl) agrees to 1e-12. Negating the
 off-diagonal uij of O gives deviations of 4e2.
 
 ## Dynamics
@@ -114,10 +114,10 @@ off-diagonal uij of O gives deviations of 4e2.
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) are
 3-4% too soft against the JANAF entropy from 200 to 800K, and give 8% too
-much heat capacity at 100K; the current phonondb curves are within 1.3%
+much heat capacity at 100K. The current phonondb curves are within 1.3%
 and 3%. On the other hand Howard's Uiso (from powder data, which can
 include static disorder) are 7-26% above the msd of the file. The difference is
-small, so the curves are kept; `output/ZrO2_sg14_Zirconia.ncmat` has the
+small, so the curves are kept. `output/ZrO2_sg14_Zirconia.ncmat` has the
 phonondb curves instead, for comparison.
 
 ## Validation

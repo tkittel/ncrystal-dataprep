@@ -11,8 +11,8 @@
   the Lu-O distances of Zeler et al. within 0.006 Aa (the paper gives no
   coordinates).
 - **uij added** for the three sites (shapes from phonondb, mp-1427).
-- Upper limit of the phase 2762K (melting, Konings et al. 2014; was
-  2760K).
+- Upper limit of the phase 2762K (melting, Konings et al. 2014) instead
+  of 2760K.
 - Header rewritten in the current style, with a note that the 1/v
   absorption misses the 0.14 eV resonance of Lu-176.
 - VDOS curves unchanged: they give S(298.15K)=109.68 J/(K mol), measured
@@ -89,9 +89,9 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 
 Dy2O3, Ho2O3, Tm2O3, Lu2O3 and Y2O3 (bixbyite structure, Ia-3: Ln on 8b
 at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
-together, with one method: measured room temperature cell; positions of a
-good refinement, or else those of the Materials Project (DFT) scaled to
-that cell; uij shapes from phonondb; VDOS kept where phonondb agrees.
+together, with one method: measured room temperature cell, positions of a
+good refinement or else those of the Materials Project (DFT) scaled to
+that cell, uij shapes from phonondb and VDOS kept where phonondb agrees.
 Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
@@ -114,8 +114,8 @@ Checks of the method and the series:
   2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
-  (Maslen et al. 1996) within 0.012 Aa.
+  al.: 8b 2.2392, 24d 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of
+  Dy2O3 (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
@@ -156,7 +156,7 @@ The Bragg cross sections of old and new file differ by 2.6% on average
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`; mean energies Lu
+agree with the current phonondb calculation (`vdos.svg`, mean energies Lu
 17.83/18.16 meV, O 53.07/53.33 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Lu 0.00358, O 0.00487 Aa^2 (phonondb
 in NCrystal: 0.00321, 0.00471). The measured heat capacity favours the
@@ -169,7 +169,7 @@ file (below). No measured displacements were found.
 The uij of the three sites are the shapes of the displacements at 293K
 from phonondb (phonopy, `scripts/phonons.py`, 4 significant digits), as
 for MgF2: only their shapes are used, the magnitudes follow from the VDOS
-curves. phonondb has another origin and hand than the setting of the file;
+curves. phonondb has another origin and hand than the setting of the file:
 `phonons.match_setting` finds the axis permutation with signs and the
 shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
@@ -191,8 +191,8 @@ measured them from 5 to 350K (Table II). Cv of the file against their Cp:
 -0.5% at 200K, -1.3% at 298.15K, -1.7% at 350K (Cp-Cv of about 1% is
 expected near 300K). phonondb: -18.8% at 20K, -6.5% at 30K, -1.5% at 50K,
 -0.7% at 100K, -1.6% at 298.15K, so it has too few low-energy modes. At
-298.15K the file gives S=109.68 J/(K mol) against 109.96 measured (-0.3%;
-phonondb 108.23, -1.6%). At 1000K, Cv=122.05 against Cp=127.72 of Konings
+298.15K the file gives S=109.68 J/(K mol) against 109.96 measured (-0.3%),
+phonondb 108.23 (-1.6%). At 1000K, Cv=122.05 against Cp=127.72 of Konings
 et al. (dilation and anharmonicity). This is the best check of the VDOS
 curves of the whole series.
 

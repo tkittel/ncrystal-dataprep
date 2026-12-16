@@ -51,10 +51,10 @@ NCMAT v8
   calculation, and how it was obtained), with a full reference.
 - Then short notes, where they apply:
   - fixes made to input data (e.g. "Biso values given as Uiso in the CIF
-    file were converted.");
-  - `uij` deliberately omitted for nearly isotropic sites;
+    file were converted.").
+  - `uij` deliberately omitted for nearly isotropic sites.
   - where the `uij` come from (CIF or phonons), and that only their shape
-    is used;
+    is used.
   - anything a user needs to know to use the file well.
 - Describe the file as it is, never its history ("the earlier version of
   this file ..."): to explain why an obvious source is not used, state what

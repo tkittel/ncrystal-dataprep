@@ -7,7 +7,7 @@
   later work. The new file has the neutron Rietveld refinement of Hill 1985
   (COD 9007710): a=5.8931, b=5.4904, c=4.7528 Aa (Pbcm, 57:abc). Volume
   -0.4%, density from 9.6024 to 9.6413 g/cm3. Bragg cross sections change
-  by 1.6% on average; the first edge, (100), stays at 11.79 Aa.
+  by 1.6% on average. The first edge, (100), stays at 11.79 Aa.
 - **uij added** for both sites (Pb anisotropy 0.37, O 0.70), shapes at
   293K from the PBEsol calculation of phonondb (mp-20878).
 - **Header**: phase range corrected (beta-PbO is the high temperature
@@ -16,7 +16,7 @@
   larger in volume), dead phonondb address, tool name and OCLIMAX authors
   fixed.
 - VDOS curves unchanged. They agree with the measured entropy within 1.5%
-  in phonon energy; the msd at 293K is 7-12% above the displacements of
+  in phonon energy. The msd at 293K is 7-12% above the displacements of
   Hill.
 
 ## Review of the existing file
@@ -35,7 +35,7 @@ and b agree within 0.04%. The old positions are a symmetry equivalent of
 Kay's. Hill's refinement (with anisotropic displacements) supersedes both 1961
 studies. The PBE cell of mp-20878 is
 much too large along a and b (lone pair layers), so it is no longer
-listed as compatible; Kay's entry is.
+listed as compatible, but Kay's entry is.
 
 The old header said the phase "exists at higher temperatures and
 pressures", melts "around ~1100K" and turns into alpha-PbO below
@@ -67,7 +67,7 @@ massicot. The header now says so.
 ## Structure
 
 Hill's cell and representative positions (Pb at 0.2297, -0.0116, 1/4 and
-O at -0.1347, 0.0917, 1/4; NCrystal lists them as .9884 and .8653):
+O at -0.1347, 0.0917, 1/4. NCrystal lists them as .9884 and .8653):
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -81,12 +81,12 @@ the VDOS), from phonopy at 293K in Hill's setting:
 
 Hill refined anisotropic displacements too (Pb 0.01513 0.01329 0.01224
 -0.00229, O 0.01619 0.01665 0.01053 -0.00016). For Pb the shapes agree
-(anisotropy 0.36, same sign of U12); for O Hill's are flatter in the
+(anisotropy 0.36, same sign of U12), but for O Hill's are flatter in the
 ab-plane. The Bragg cross sections with Hill's uij and with those of
-phonondb differ by 0.12% on average, so the choice hardly matters; the
+phonondb differ by 0.12% on average, so the choice hardly matters. The
 phonondb shapes are used, as for the other materials.
 
-`compare.check_uij` (d>0.8 Aa, 554 hkl) agrees to 1e-13; negating the
+`compare.check_uij` (d>0.8 Aa, 554 hkl) agrees to 1e-13. Negating the
 off-diagonal uij of O gives deviations of 0.8.
 
 ## Dynamics
@@ -109,7 +109,7 @@ same. Both are 1-2% too soft against the JANAF entropy (100-300K), and
 Cv agrees with Cp within 2.5% up to 300K (at higher temperatures Cp
 exceeds Cv, as expected). The msd of the file is 7-12% above Hill's Ueq,
 which come from a powder refinement and are less certain than the
-entropy. The curves are kept; `output/PbO-beta_sg57_Massicot.ncmat` has the
+entropy. The curves are kept. `output/PbO-beta_sg57_Massicot.ncmat` has the
 phonondb curves instead, for comparison.
 
 ## Validation
@@ -124,7 +124,7 @@ capacity and the phonondb VDOS curves.
 ## Open issues
 
 - The JANAF Cp and S of yellow PbO below 762K are for the metastable
-  phase; their source data were not checked.
+  phase. Their source data were not checked.
 - No measurements of the phonons of beta-PbO were looked for beyond
   EXFOR.
 

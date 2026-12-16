@@ -40,11 +40,11 @@ the file), Antic et al. (1993, Table I, neutron powder) 10.6056(4) Aa,
 and the Tm series of COD extrapolates to 10.6046 (Blanusa et al. 2000) at
 x=0. Their positions agree with the file: Y2 x -0.03236(3) (Maslen,
 single crystal) and -0.0323(1) (Antic) against -0.03235, O within 0.008
-Aa, Y-O distances (Maslen, Table 3: 2.282(2); 2.242(2), 2.270(2),
-2.333(2) Aa) within 0.006 Aa. Ferreira et al. are kept. Bose et al.
+Aa, Y-O distances (Maslen, Table 3: 8b 2.282(2), 24d 2.242(2),
+2.270(2), 2.333(2) Aa) within 0.006 Aa. Ferreira et al. are kept. Bose et al.
 (2011, Table I) quote an "experimental" Y2 x of -0.0290, far from all
 refinements (UPSTREAM_ERRORS.md). Ferreira et al. (who used Y2O3
-to characterise a beamline) give positions with small uncertainties; the
+to characterise a beamline) give positions with small uncertainties, but the
 entry has an overall displacement "Uovl" of 0.00058 Aa^2, which is not a
 physical value and is not used. COD gives the year 2005 instead of 2006
 (UPSTREAM_ERRORS.md).
@@ -53,10 +53,10 @@ Phase range: the C to H transition of Y2O3 is at 2347(10) C (2620K), the
 value used by Ushakov et al. 2024 (from earlier measurements of Ushakov
 and Navrotsky), and melting at 2439(12) C (2712K, Foex 1977, as cited
 there). Swamy et al. 1999 give a transition near 2512(25)K and melting at
-2705K. 2620K is used; the 2700K of the file is about the melting point.
+2705K. 2620K is used. The 2700K of the file is about the melting point.
 
 The old header had no space group, no DOI, and the reference to the VDOS
-without authors' initials; it is rewritten in the current style.
+without authors' initials. It is rewritten in the current style.
 
 ## Sources
 
@@ -92,9 +92,9 @@ without authors' initials; it is rewritten in the current style.
 
 Dy2O3, Ho2O3, Tm2O3, Lu2O3 and Y2O3 (bixbyite structure, Ia-3: Ln on 8b
 at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
-together, with one method: measured room temperature cell; positions of a
-good refinement, or else those of the Materials Project (DFT) scaled to
-that cell; uij shapes from phonondb; VDOS kept where phonondb agrees.
+together, with one method: measured room temperature cell, positions of a
+good refinement or else those of the Materials Project (DFT) scaled to
+that cell, uij shapes from phonondb, and VDOS kept where phonondb agrees.
 Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
@@ -117,8 +117,8 @@ Checks of the method and the series:
   2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
-  (Maslen et al. 1996) within 0.012 Aa.
+  al.: 8b 2.2392, 24d 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of
+  Dy2O3 (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
@@ -191,7 +191,7 @@ of the file are kept: no measurement decides.
 The uij of the three sites are the shapes of the displacements at 293K
 from phonondb (phonopy, `scripts/phonons.py`, 4 significant digits), as
 for MgF2: only their shapes are used, the magnitudes follow from the VDOS
-curves. phonondb has another origin and hand than the setting of the file;
+curves. phonondb has another origin and hand than the setting of the file.
 `phonons.match_setting` finds the axis permutation with signs and the
 shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`

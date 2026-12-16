@@ -32,9 +32,9 @@ from ncdataprep import fetch
 
 def lan( p ):
     # Neutron-weighted phonon DOS at 300K of Lan et al. 2015, digitised from
-    # Figs. 2 and 3 of the arXiv version (calibration: axis frames and ticks;
-    # 0-65meV over columns 76.5-717.5 in Fig. 2, 16.6 columns per meV from
-    # 176.5 in Fig. 3).
+    # Figs. 2 and 3 of the arXiv version (calibration: axis frames and ticks,
+    # with 0-65meV over columns 76.5-717.5 in Fig. 2, 16.6 columns per meV
+    # from 176.5 in Fig. 3).
     common = { 'url' : 'https://arxiv.org/pdf/1502.04667v2',
                'origin' : ( 'Lan et al., Phys. Rev. B 92 (2015) 054304 '
                             '(arXiv:1502.04667)' ),

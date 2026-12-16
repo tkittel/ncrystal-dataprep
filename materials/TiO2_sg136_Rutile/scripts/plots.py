@@ -367,7 +367,7 @@ def summary():
     gamma_modes( f )
 
 # Lowest optical modes at Gamma (THz), measured at 300K by inelastic neutron
-# scattering (Traylor et al. 1971, Table V; Eu: the TO mode).
+# scattering (Traylor et al. 1971, Table V). Eu: the TO mode.
 traylor_gamma = { 'B1u' : 3.389, 'B1g' : 4.246, 'A2u' : 5.177, 'Eu' : 5.661 }
 
 def gamma_modes( mapped ):
@@ -417,8 +417,8 @@ def export():
 
 def plot_ins( plt ):
     # Neutron-weighted DOS of the curves against those measured at 300K by
-    # Lan et al. 2015 (digitised), all with area 1 in the range shown;
-    # calculated ones broadened by an assumed resolution (2.5 meV FWHM at
+    # Lan et al. 2015 (digitised), all with area 1 in the range shown.
+    # Calculated ones broadened by an assumed resolution (2.5 meV FWHM at
     # Ei=75meV, 1.0 meV at Ei=30meV).
     E1, ph = read_curves( 'phonondb' )
     Em, mp = read_curves( 'mp' )

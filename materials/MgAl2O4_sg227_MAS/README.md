@@ -20,7 +20,7 @@
 Confirmed: COD 5000120 (Yamanaka 1983, "Thermal movement of atoms in the
 spinel structure", a=8.2065 Aa, u=0.3855) is not compatible: Bragg cross
 sections 5.9% apart, the cell 1.6% larger than the room temperature
-measurements (8.080-8.085 Aa). The entry gives no temperature; it may be
+measurements (8.080-8.085 Aa). The entry gives no temperature. It may be
 a high temperature structure. The cited source is fine: Ishii, Hiraishi
 and Yamanaka 1982 (COD 9005767), the stoichiometric MgO.Al2O3 sample of
 their solid solution study, a=8.0806 Aa, u=0.3873 (origin choice 1),
@@ -64,8 +64,8 @@ but measured inversion (Mg and Al exchanged on part of the sites). Treated
 as normal spinels their Bragg cross sections are 0.41% and 0.77% from COD
 9005767, and Ishii's structure with inversion 0.24 is 1.95% from it: the
 differences are the inversion. They are not listed as compatible
-(different site occupancies); the header notes them instead. Only mp-3536
-is listed. Inversion depends on the thermal history of a sample; the
+(different site occupancies). The header notes them instead. Only mp-3536
+is listed. Inversion depends on the thermal history of a sample. The
 file describes the ordered, normal spinel.
 
 **uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
@@ -85,13 +85,13 @@ small (0.05%):
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
 NCrystal (d>0.6 Aa, 1189 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 6e-13; negating the off-diagonal uij of O
+transformed uij: they agree to 6e-13. Negating the off-diagonal uij of O
 gives deviations of 0.8.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry; the file is a little
+agree with those of the current phonondb entry, but the file is a little
 softer:
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
@@ -103,13 +103,13 @@ softer:
 ![VDOS](results/plots/vdos.svg)
 
 Measured Uiso at room temperature: Carbonin et al. (X-ray) Mg 0.0049, Al
-0.0050, O 0.0079; Peterson et al. (neutron) 0.0030, 0.0089, 0.0067 Aa^2,
+0.0050, O 0.0079, and Peterson et al. (neutron) 0.0030, 0.0089, 0.0067 Aa^2,
 both on inverted samples (tetrahedral and octahedral sites with mixed
 occupancy). They scatter around both curves:
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept; `output/MgAl2O4_sg227_MAS.ncmat` has the phonondb
+The curves are kept. `output/MgAl2O4_sg227_MAS.ncmat` has the phonondb
 curves instead, for comparison.
 
 ## Validation
@@ -130,7 +130,7 @@ of atoms and the phonondb VDOS curves.
 
 ## Open issues
 
-- The file is a normal spinel; real crystals have some inversion, which
+- The file is a normal spinel, but real crystals have some inversion, which
   changes Bragg cross sections by about 2%. A decision for the
   maintainer whether a note is enough (it is in the header).
 - The file name uses an acronym (FILE_NAMES.md).

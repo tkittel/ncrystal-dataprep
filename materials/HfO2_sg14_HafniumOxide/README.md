@@ -15,9 +15,9 @@
   sections change by 1.1% on average (0.71% from the positions alone).
 - **uij added** for all 3 sites (Hf anisotropy 0.13, O1 1.20, O2 0.24),
   shapes at 293K from the PBEsol calculation of phonondb (mp-352).
-- **Header**: phase range (to about 2050K, where it turns tetragonal; was
-  "0 to 1400 K"), note on the absorption of Hf, compatible entries, dead
-  phonondb address, tool name and OCLIMAX authors fixed.
+- **Header**: phase range (to about 2050K, where it turns tetragonal,
+  instead of "0 to 1400 K"), note on the absorption of Hf, compatible
+  entries, dead phonondb address, tool name and OCLIMAX authors fixed.
 - VDOS curves unchanged. They are 2% too stiff against the measured
   entropy (the current phonondb curves 4.5%). The Rietveld Uiso of Pathak
   et al. are 1.5-2.2 times their msd, but too scattered to decide.
@@ -46,7 +46,7 @@ a=5.1170, b=5.1754, c=5.2915 Aa, beta=99.216, Hf (0.2755, 0.0397,
 0.2080), O1 (0.0742, 0.3316, 0.3467), O2 (0.4487, 0.7581, 0.4801). COD
 1528988 has the same positions, so Whittle et al. apparently took them
 from the literature and refined only the cell of their by-phase. COD
-4001331 is again a by-phase (of Bi2Hf2O7), with a 1.9% larger cell; it
+4001331 is again a by-phase (of Bi2Hf2O7), with a 1.9% larger cell. It
 is not listed as compatible.
 
 The old phase range "0 to 1400 K" has no clear basis: monoclinic HfO2
@@ -56,7 +56,7 @@ equilibrium temperature of 2052K for the martensitic transition).
 ## Sources
 
 - COD 9013470: R. Ruh, P. W. R. Corfield, J. Am. Ceram. Soc. 53, 126
-  (1970), single crystal. Cell used; one overall Uiso (0.0057 Aa^2).
+  (1970), single crystal. Cell used. One overall Uiso (0.0057 Aa^2).
 - S. Pathak et al., Acta Cryst. C 76, 1034 (2020): Rietveld refinements
   at 295K of synchrotron X-ray (0.5007 Aa) and neutron (1.48 Aa) powder
   data, separately and combined (Table 2). Positions of the combined
@@ -81,7 +81,7 @@ equilibrium temperature of 2052K for the martensitic transition).
   (11635007, 0.04-3.5 eV) and Moore 1961 (12083004, 0.6 meV-0.14 eV),
   for the absorption. No HfO2 data: searched (all processes, all
   energies) for `HFO2|HF-O2|HAFNI` (210 subentries, Hf isotopes and
-  resonances; Vertebny et al. 1975 measured Hf isotopes in oxide form) and
+  resonances. Vertebny et al. 1975 measured Hf isotopes in oxide form) and
   for `72-HF-CMP` and `8-O-CMP` (none).
 
 ## Structure
@@ -129,7 +129,7 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O2 | 0.00345 0.00432 0.00441 | 0.24 |
 
 They change the Bragg cross section by 0.26% on average.
-`compare.check_uij` (d>0.8 Aa, 540 hkl) agrees to 1e-12; negating the
+`compare.check_uij` (d>0.8 Aa, 540 hkl) agrees to 1e-12. Negating the
 off-diagonal uij of O gives deviations of 6.
 
 ## Dynamics
@@ -155,7 +155,7 @@ neutron only Hf 0.0063(21), O1 0.0090(5), O2 0.0073(4) Aa^2. These are
 than those of phonondb. Their synchrotron values (Hf 0.0049(7)) and those
 of earlier X-ray work (Hann: Hf 0.0006, O 0.005-0.010, Ruh: one overall
 0.0057 Aa^2) scatter widely, so they do not decide between the curves.
-The curves of the file are kept; `output/HfO2_sg14_HafniumOxide.ncmat`
+The curves of the file are kept, and `output/HfO2_sg14_HafniumOxide.ncmat`
 has the phonondb curves instead, for comparison (not proposed).
 
 ## Validation
@@ -170,7 +170,7 @@ scattering). NCrystal's 1/v absorption agrees with the total cross
 section of Hf metal of Joki et al. within 4% from 0.04 to 0.1 eV, but is
 17% low at 0.2 eV, 29% at 0.3 eV and 52% at 0.4 eV, in the wing of the
 1.1 eV resonance of 177Hf. Moore's data are 7-13% below both. The header
-notes this; the absorption physics is unchanged.
+notes this. The absorption physics is unchanged.
 
 ![Absorption](results/plots/absorption.svg)
 

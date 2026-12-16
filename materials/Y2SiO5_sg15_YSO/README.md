@@ -52,8 +52,8 @@ from about 1950 to 2070C (2343K is 2070C), see Open issues.
   Compared only.
 - Z. Sun, M. Li, Y. Zhou, J. Eur. Ceram. Soc. 29, 551 (2009): Cp of a
   sintered polycrystal (98% dense, 3 mol% LiYO2 added), laser flash
-  against graphite, about 470 to 1170K. The points are only in Fig. 4;
-  the fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K), is
+  against graphite, about 470 to 1170K. The points are only in Fig. 4.
+  The fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K), is
   compared. No uncertainties given.
 - A. Mirzai, A. Ahadi, S. Melin, P. A. T. Olsson, Mech. Mater. 154,
   103739 (2021): DFT (PBE) cell, 3.3% too large, no positions. Its Table
@@ -72,7 +72,7 @@ from about 1950 to 2070C (2343K is 2070C), see Open issues.
 The Maksimov cell with the phonondb positions. The 15:b1 setting (C 1 2/c
 1) is that of the old file. Positions of the old file in the Maksimov
 cell would also do (0.76%), but give too short Si-O distances (mean 1.624
-Aa against 1.635 measured); the phonondb positions give 1.642:
+Aa against 1.635 measured). The phonondb positions give 1.642:
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -97,7 +97,7 @@ The uij change the Bragg cross section by 0.59% on average:
 They belong to the listed positions: `compare.check_uij` (structure
 factors of NCrystal against a sum over all 64 atoms with the uij
 transformed by the operations of spglib, d>0.8 Aa, 1651 hkl) agrees to
-3e-12; negating the off-diagonal uij of O gives deviations of 1.4e3.
+3e-12. Negating the off-diagonal uij of O gives deviations of 1.4e3.
 
 ## Dynamics
 
@@ -126,7 +126,7 @@ Cv of the two differ by 0.5% (172.3 and 171.4 J/(K mol Y2SiO5)), and by
 Against the fit of Sun et al., both are 4% above Cp at 473K (Cp must
 exceed Cv, so the low end of the data is doubtful), within 0.2% at 673K,
 and 3 and 5% below at 873 and 1073K (Cp - Cv and anharmonicity).
-The curves are kept; `output/Y2SiO5_sg15_YSO.ncmat` has the phonondb
+The curves are kept. `output/Y2SiO5_sg15_YSO.ncmat` has the phonondb
 curves instead, for comparison (not proposed). The MP (pheasy) total VDOS
 is shown as a third calculation.
 

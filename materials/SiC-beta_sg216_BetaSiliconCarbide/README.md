@@ -39,7 +39,7 @@ their own expansion coefficients (about 0.4% from 20 to 1000C), so it is not
 used.
 
 The phase range "0 to 1973K" is kept. 3C-SiC transforms slowly to
-hexagonal polytypes at high temperatures; no better single number was
+hexagonal polytypes at high temperatures. No better single number was
 found. The old phonondb address no longer resolves.
 
 ## Sources

@@ -174,7 +174,7 @@ the measurements imply at each temperature, bottom panel):
 | energies from entropy, Cowley et al. model A | 0.0% | -0.1% | -0.4% | -1.8% | -5.4% | -9.9% |
 
 The old curve and model A fit the measurements at low temperatures (as
-expected for 9K phonons; model A even better, within 0.6% in Cv at 10K
+expected for 9K phonons, with model A even better, within 0.6% in Cv at 10K
 where the old curve is 3% low). At room temperature they are 10-11% too
 stiff. The proposed curve is 2% too soft at 298K by the entropy (the
 shift of Buyers and Cowley is an unweighted mean of selected phonons),
@@ -246,5 +246,5 @@ and no validation plot definition (see above).
   intrinsic anharmonicity). A decision for the maintainer, together with
   Rb_sg229.
 - More precise measured Debye-Waller factors of K near room temperature
-  (the B of Butt et al. has 17% uncertainty; its sources, Kumar and
+  (the B of Butt et al. has 17% uncertainty, and its sources, Kumar and
   Viswamitra 1971 and Bednarz and Field 1982, are not read).

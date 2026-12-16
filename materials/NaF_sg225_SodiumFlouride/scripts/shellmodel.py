@@ -35,8 +35,8 @@ import rocksalt
 
 from ncdataprep import matutils
 
-# Table III, model VI (A2, B2: F-F forces; polarisabilities given in Aa^3,
-# here in units of v). With a=4.62Aa (not the measured 4.634Aa) the model
+# Table III, model VI (A2, B2: F-F forces), polarisabilities given in Aa^3,
+# here in units of v. With a=4.62Aa (not the measured 4.634Aa) the model
 # gives the frequencies of Table V within 0.01 THz.
 a = 4.62
 v = a**3 / 4

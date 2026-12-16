@@ -32,12 +32,12 @@ these two equal within 0.005 Aa (below), and the contraction from Ho2O3
 to Lu2O3 puts Tm-O near 2.26. The DFT positions of mp-1767 at the same
 cell give 2.2603 and 2.2592, and reproduce the refinements of Ho2O3, Y2O3
 and Lu2O3 within 0.006 Aa, so they are used. This is a decision for the
-maintainer (the alternative is to keep the refined positions; the Bragg
+maintainer (the alternative is to keep the refined positions. The Bragg
 cross sections differ by 0.48% on average).
 
 Phase range: Ushakov et al. 2024 measured the C to H transition of Tm2O3
 at 2384(14) C (2657K) and melting at 2416(20) C (2689K) by differential
-thermal analysis; Konings et al. 2014 (Table 88) give 2588(30)K and
+thermal analysis. Konings et al. 2014 (Table 88) give 2588(30)K and
 2682K. The newer measurement is used. The source of the 2614K of the file
 is unknown.
 
@@ -74,9 +74,9 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 
 Dy2O3, Ho2O3, Tm2O3, Lu2O3 and Y2O3 (bixbyite structure, Ia-3: Ln on 8b
 at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
-together, with one method: measured room temperature cell; positions of a
-good refinement, or else those of the Materials Project (DFT) scaled to
-that cell; uij shapes from phonondb; VDOS kept where phonondb agrees.
+together, with one method: measured room temperature cell, positions of a
+good refinement or else those of the Materials Project (DFT) scaled to
+that cell, uij shapes from phonondb, and VDOS kept where phonondb agrees.
 Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
@@ -99,8 +99,8 @@ Checks of the method and the series:
   2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
-  (Maslen et al. 1996) within 0.012 Aa.
+  al.: 8b 2.2392, 24d 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of
+  Dy2O3 (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
@@ -138,7 +138,7 @@ Checks of the method and the series:
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`; mean energies Tm
+agree with the current phonondb calculation (`vdos.svg`, mean energies Tm
 17.95/18.26 meV, O 52.05/52.30 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Tm 0.00367, O 0.00502 Aa^2 (phonondb
 in NCrystal: 0.00332, 0.00488). No measured displacements were found.
@@ -150,7 +150,7 @@ in NCrystal: 0.00332, 0.00488). No measured displacements were found.
 The uij of the three sites are the shapes of the displacements at 293K
 from phonondb (phonopy, `scripts/phonons.py`, 4 significant digits), as
 for MgF2: only their shapes are used, the magnitudes follow from the VDOS
-curves. phonondb has another origin and hand than the setting of the file;
+curves. phonondb has another origin and hand than the setting of the file.
 `phonons.match_setting` finds the axis permutation with signs and the
 shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`

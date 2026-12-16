@@ -31,7 +31,7 @@ Confirmed:
   synchrotron powder diffraction, a=8.880679 Aa, room temperature),
   doi:10.3749/canmin.46.5.1501.
 - COD 9003323 is the 543K structure of Hassan et al. 2004 (a=8.91423 Aa).
-  It is no longer listed; the 301K one (COD 9003318) is.
+  It is no longer listed, but the 301K one (COD 9003318) is.
 - msd 1.2-1.4 times DFT: the file has 1.20-1.38 times the msd of the
   current phonondb entry (phonopy) at 293K. Replaced (see Dynamics).
 
@@ -64,9 +64,9 @@ their own uij shapes, where given, and the dynamics of the new file):
 | COD 9003323 (Hassan et al. 2004, 543K) | 8.91423 | 1.85% |
 | old file (VDOS of the file) | 8.880679 | 3.74% |
 
-The old file has the same structure; it differs through its softer VDOS
+The old file has the same structure, but it differs through its softer VDOS
 curves (larger Debye-Waller factors). All entries but the 543K one are
-listed as compatible. Pauling's has rounded positions; its Al-O (1.76 Aa)
+listed as compatible. Pauling's has rounded positions, but its Al-O (1.76 Aa)
 and Si-O (1.58 Aa) distances still identify the sites as in the others
 (1.74 and 1.61-1.62 Aa).
 
@@ -87,14 +87,14 @@ O moves least along the Al...Si direction and most perpendicular to the
 Al-O-Si plane, as expected for a bridging O. Na moves most along [111]
 (towards the Cl), Si least along x. The anisotropic U of COD 9013320
 (powder data) agree for Na and Si, but not for O (largest axis about 45
-degrees from the Al...Si direction, smallest msd 0.0014 Aa^2); the
+degrees from the Al...Si direction, smallest msd 0.0014 Aa^2), so the
 phonondb shapes are used. The uij change Bragg cross sections by 0.6%:
 
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
 NCrystal (d>0.6 Aa, 6121 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 9e-13; negating the off-diagonal uij of O
+transformed uij: they agree to 9e-13. Negating the off-diagonal uij of O
 gives deviations of 120.
 
 ## Dynamics
@@ -127,8 +127,8 @@ Measured Uiso/Ueq at room temperature:
 | Cl | 0.0247 | 0.0240 | 0.0226 | 0.0275 Aa^2 |
 
 Al, Si and O (Antao) are well below the old file and close to the new
-one; Na and Cl lie between the two. (O of COD 9003318 is implausibly
-small.) The new curves are used; `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat`
+one. Na and Cl lie between the two. (O of COD 9003318 is implausibly
+small.) The new curves are used. `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat`
 has the old curves with the new structure and uij, for comparison.
 
 ![msd](results/plots/msd.svg)
@@ -151,7 +151,7 @@ curves.
   PAPERS_WANTED.md).
 - Other files with curves of the same origin (phonondb of 2018 with
   OCLIMAX, grids starting at a few meV) may have the same low energy
-  excess; for YAG, MgAl2O4 and BeF2 it is smaller (msd 8-17% above
+  excess. For YAG, MgAl2O4 and BeF2 it is smaller (msd 8-17% above
   phonopy).
 
 ## References

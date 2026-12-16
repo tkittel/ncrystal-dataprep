@@ -44,8 +44,8 @@ rh_S = [ 87.99, 88.50, 113.75, 135.22, 153.96, 170.67, 185.85, 199.84,
          212.86 ]
 S298 = rh_S[0]
 # Smoothed Cp and S, cal/(K mol CaCO3) (cal = 4.184 J), of Staveley and
-# Linford (1969), Table 2 (aragonite, measured from 22K; the values at 10
-# and 20K are extrapolated and left out):
+# Linford (1969), Table 2 (aragonite, measured from 22K, so the values at
+# 10 and 20K are extrapolated and left out):
 sl_T = list( range( 30, 300, 10 ) )
 sl_cp = [ 0.660, 1.584, 2.843, 4.304, 5.702, 7.009, 8.215, 9.317, 10.315,
           11.215, 12.025, 12.75, 13.40, 13.99, 14.525, 15.02, 15.485, 15.92,

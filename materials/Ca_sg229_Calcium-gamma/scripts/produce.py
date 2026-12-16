@@ -44,7 +44,7 @@ mass = 40.078
 # M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34 (1986)
 # 6681, Table II: axially symmetric force constants (N/m) of three-neighbour
 # fits to the phonons of bcc Ca measured at 726 and 750K, in the order 1xx
-# 1xy 2xx 2yy 3xx 3zz 3xy (neighbours (111), (200), (220) in units a/2; the
+# 1xy 2xx 2yy 3xx 3zz 3xy (neighbours (111), (200), (220) in units a/2. The
 # table has "2xy", which can only be 2yy for a (200) bond).
 heiroth = { 726 : [ 4.014, 3.503, 1.443, -1.182, 0.042, -0.108, 0.150 ],
             750 : [ 3.936, 3.582, 1.441, -0.926, 0.062, -0.104, 0.166 ] }

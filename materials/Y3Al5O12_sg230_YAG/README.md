@@ -62,7 +62,7 @@ the new file):
 | COD 1529037 (Yoder and Keith 1950, cell only) | 12.01 | 2.66% |
 
 COD 4312142, 4312143 and mp-3050 are listed as compatible (the old file
-listed 4312142 and mp-3050); COD 1529037 has only the cell (with assumed
+listed 4312142 and mp-3050). COD 1529037 has only the cell (with assumed
 positions) and is not.
 
 ![Structures compared](results/plots/structures.svg)
@@ -88,13 +88,13 @@ effect on Bragg scattering is small (0.1%):
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
 NCrystal (d>0.8 Aa, 2951 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 4e-13; negating the off-diagonal uij of O
+transformed uij: they agree to 4e-13. Negating the off-diagonal uij of O
 gives deviations of 0.7.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree in shape with those of the current phonondb entry; the file is a
+agree in shape with those of the current phonondb entry, but the file is a
 little softer:
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
@@ -118,7 +118,7 @@ The two refinements differ more than the two calculations. Al 24d of COD
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept; `output/Y3Al5O12_sg230_YAG.ncmat` has the phonondb
+The curves are kept. `output/Y3Al5O12_sg230_YAG.ncmat` has the phonondb
 curves instead, for comparison. No heat capacity table was available
 (Konings et al. 1998 is in PAPERS_WANTED.md).
 

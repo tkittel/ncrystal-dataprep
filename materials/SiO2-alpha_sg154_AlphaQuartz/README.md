@@ -37,9 +37,9 @@
 
 All room temperature refinements agree within 0.2% in volume, so the
 structure is kept. COD 2100188 (listed as compatible) is from a paper on
-aragonite ("On the structure of aragonite"); its Si-O distances are 0.3%
+aragonite ("On the structure of aragonite"). Its Si-O distances are 0.3%
 short and it deviates most, so it is dropped. COD 9005017 and 9000775 use
-an origin shifted by c/3; NCrystal loads them in permissive mode for the
+an origin shifted by c/3. NCrystal loads them in permissive mode for the
 comparison (`plots.bragg_from_cif(..., permissive=True)`).
 
 Review finding, checked: the phase range was wrong. NIST-JANAF (table
@@ -80,7 +80,7 @@ O-037) has the alpha-beta transition at 847K.
 | Si (3a, .2.) | 0.00674 0.00494 0.00627 0.00247 -0.00010 -0.00020 | 0.00734 0.00560 0.00666 0.00280 -0.00017 -0.00035 | 0.39 |
 | O (6c, 1) | 0.01619 0.01171 0.01255 0.00949 -0.00337 -0.00526 | 0.01642 0.01193 0.01258 0.00936 -0.00303 -0.00478 | 1.10 |
 
-`compare.check_uij` (d>0.5 Aa, 1869 hkl) agrees to 5e-13; with U13 and
+`compare.check_uij` (d>0.5 Aa, 1869 hkl) agrees to 5e-13. With U13 and
 U23 of O negated (the other hand) the deviation is 230.
 
 ## Dynamics

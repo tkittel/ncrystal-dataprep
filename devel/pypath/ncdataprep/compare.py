@@ -202,7 +202,7 @@ def neutron_weighted( curves, fractions, E, fwhm ):
 # Labels of VDOS curves in plots, so that the curves of the existing stdlib
 # file and the proposed ones are always clear: old(...) (labelled with the
 # NCrystal version), proposed(...) and candidate(...), drawn with
-# style(label); measured(...) for data points.
+# style(label), and measured(...) for data points.
 def old( desc ):
     return f'NCrystal {matutils.ncsrc_version()} stdlib: {desc}'
 
@@ -217,7 +217,7 @@ def measured( desc ):
 
 def style( label, i = 0 ):
     # Plot keywords for a label of old() (thick grey), proposed() (thick red),
-    # the i-th candidate() (thin, dashed) or measured() (black); thin for
+    # the i-th candidate() (thin, dashed) or measured() (black). Thin for
     # other labels.
     if label.startswith( 'NCrystal ' ) and ' stdlib: ' in label:
         return { 'color' : '0.55', 'lw' : 2.0 }

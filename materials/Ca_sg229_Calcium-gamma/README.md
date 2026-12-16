@@ -101,7 +101,7 @@ polycrystal, analysed with a Born-von Karman model.
   polycrystalline Ca (purified by distillation) measured by time of
   flight, bcc at 726 and 750K (transition taken as 721K). Force constants
   of three-neighbour Born-von Karman fits (Table II, typed into
-  `scripts/produce.py`, checked against the page image; the bcc column
+  `scripts/produce.py`, checked against the page image. The bcc column
   "2xy" can only be 2yy for a (200) bond), dispersion curves and VDOS at
   726K (Figs. 4 and 6, figures only), elastic constants (Table I).
 - NIST-JANAF table Ca-003 (beta-Ca), Cp and entropy from 716 to 1115K.

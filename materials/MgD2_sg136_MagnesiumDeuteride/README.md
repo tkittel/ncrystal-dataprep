@@ -94,7 +94,7 @@ The upper D bands of the file are 2-4 meV lower, and its D modes end at
 ![VDOS](results/plots/vdos.svg)
 
 VDOS per principal axis of the displacements (`output/vdos_phonondb.txt`,
-for a future format; the msd from each curve reproduces the eigenvalues of
+for a future format, and the msd from each curve reproduces the eigenvalues of
 phonopy):
 
 ![VDOS per axis](results/plots/vdos_axes.svg)

@@ -46,8 +46,8 @@ janaf_table = 'Be-019'
 elements = ( 'Be', 'F' )
 fractions = { 'Be' : 1 / 3, 'F' : 2 / 3 }
 # Ueq (Aa^2) of Ghalsasi and Ghalsasi 2011 (single crystal X-ray, 100K) and
-# of Table I of Wright et al. 1988 (neutron powder, ambient temperature,
-# taken as 293K; computed from the uij below):
+# of Table I of Wright et al. 1988 (neutron powder, ambient temperature
+# taken as 293K, computed from the uij below):
 measured = ( ( 'COD 4324085 (Ghalsasi 2011, X-ray)', 100,
                { 'Be' : 0.0173, 'F' : 0.0263 } ),
              ( 'Wright 1988 (neutron, ambient)', 293,

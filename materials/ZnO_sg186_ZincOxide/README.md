@@ -15,8 +15,8 @@
   smallest msd differ by 2.3% for Zn and 0.6% for O, below
   `matutils.ANISO_THRESHOLD`).
 - VDOS curves unchanged. They are about 4% too soft against the measured
-  entropy, and the msd of Zn is 28-33% above the X-ray displacements;
-  the current phonondb is not better. Noted as an open issue.
+  entropy, and the msd of Zn is 28-33% above the X-ray displacements.
+  The current phonondb is not better. Noted as an open issue.
 - No measured total cross sections of ZnO were found in EXFOR.
 
 ## Review of the existing file
@@ -38,11 +38,11 @@ structures:
 
 COD 9004178 is used (same source as before, at room temperature). The
 uij of both Kihara entries look wrong (U11 three times U33, Ueq about
-twice the other values, nearly equal for Zn and O; see UPSTREAM_ERRORS.md,
-the paper was not checked); the file does not use them.
+twice the other values, nearly equal for Zn and O. See UPSTREAM_ERRORS.md,
+the paper was not checked). The file does not use them.
 
 Phase range: Robie and Hemingway give hexagonal crystals to 1800K and a
-melting point of 2242K; no other phase of ZnO exists at ambient
+melting point of 2242K. No other phase of ZnO exists at ambient
 pressure.
 
 ## Sources
@@ -67,7 +67,7 @@ Wurtzite (P6_3mc), Zn at (1/3,2/3,0), O at (1/3,2/3,0.3821):
 ![Structures compared](results/plots/structures.svg)
 
 The sites have symmetry 3m, so their displacements could be anisotropic.
-In phonondb (phonopy at 293K, `scripts/phonons.py`; its structure has c
+In phonondb (phonopy at 293K, `scripts/phonons.py`, and its structure has c
 reversed and another origin, found by `phonons.match_setting`) the msd
 along and across c are 0.00775 and 0.00757 Aa^2 (Zn), 0.00718 and
 0.00714 Aa^2 (O): nearly isotropic, so no uij. The X-ray refinement of
@@ -86,7 +86,7 @@ of the Materials Project:
 | Zn | 0.00829 | 0.00785 | 0.00763 Aa^2 | 22.30 | 22.49 meV |
 | O | 0.00759 | 0.00736 | 0.00715 Aa^2 | 54.71 | 54.98 meV |
 
-Heat capacity and entropy against Robie and Hemingway (per mol of atoms;
+Heat capacity and entropy against Robie and Hemingway (per mol of atoms, and
 the lower panel gives the change of all phonon energies which would match
 the measured entropy, positive when the curves are too soft):
 
@@ -106,14 +106,14 @@ room temperature are smaller still:
 ![msd](results/plots/msd.svg)
 
 Zn: file 0.0083, phonondb 0.0079 against Ueq 0.0065(4) (Sowa and Ahsbahs)
-and Uiso 0.0062(2) (Schreyer et al.); O: file 0.0076, phonondb 0.0074
+and Uiso 0.0062(2) (Schreyer et al.). O: file 0.0076, phonondb 0.0074
 against 0.0075(11) and 0.0058(8). Scaling the phonon energies of the file
 by 1.045 (to match the entropy at 298K) gives 0.0076 (Zn) and 0.0070 (O):
 it removes a third of the difference for Zn. X-ray displacements can be
 biased low (thermal diffuse scattering, absorption), and those of the
 neutron study of Kisi and Elcombe (1989) and of Albertsson et al. (1989)
 could not be read (PAPERS_WANTED.md). The evidence does not make the
-curves clearly wrong, so they are kept; the phonondb variant is in
+curves clearly wrong, so they are kept. The phonondb variant is in
 `output/` for comparison.
 
 ## Validation

@@ -26,7 +26,7 @@
 # element and per principal axis of the displacements of each site, and the
 # displacements (uij) at 293K, for the uij of the data file. The sites are
 # those of Fujino et al. (1981) converted from Pbnm to Pnma (x,y,z of Pnma =
-# y,z,x of Pbnm); phonondb is in Pnma with another origin (found by
+# y,z,x of Pbnm). phonondb is in Pnma with another origin (found by
 # phonons.match_setting).
 
 import json

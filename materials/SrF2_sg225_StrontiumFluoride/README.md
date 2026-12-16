@@ -22,7 +22,7 @@ The review found two header errors, both confirmed:
   (second order, zero enthalpy) transition between 1421 and 1484K,
   attributed to the onset of F mobility (superionic, or Bredig,
   transition). 1460K is apparently that transition, not the end of the
-  phase. The fluorite structure stays up to the melting point; the new
+  phase. The fluorite structure stays up to the melting point. The new
   header gives 0 to 1750K and notes the F mobility, which the file does
   not describe. (The review's 1746K is the commonly quoted 1473C.)
 - "Files for CaO taken from: .../mp-981.html": mp-981 is SrF2.
@@ -40,7 +40,7 @@ is a room temperature cell.
   https://mdr.nims.go.jp/datasets/6b298c45-92b2-43ae-9ed0-b9cbb3dd23ae
 - NIST-JANAF table F-102 (SrF2, crystal and liquid), Cp per mol of SrF2.
   The scanned table (Fourth Edition, 1998) gives the transition and
-  melting data above; Cp below 300K is from the adiabatic calorimetry of
+  melting data above. Cp below 300K is from the adiabatic calorimetry of
   Smith et al. (11 to 300K).
 - H. E. Swanson et al., NBS Circular 539 vol. V (1955), p. 67.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
@@ -74,7 +74,7 @@ agree with those of the current phonondb entry, analysed with phonopy
 ![msd](results/plots/msd.svg)
 
 No measured displacements could be read (the neutron study of Forsyth et
-al. 1989 is in PAPERS_WANTED.md). The curves are kept;
+al. 1989 is in PAPERS_WANTED.md). The curves are kept.
 `output/SrF2_sg225_StrontiumFluoride.ncmat` has the phonondb curves
 instead, for comparison.
 

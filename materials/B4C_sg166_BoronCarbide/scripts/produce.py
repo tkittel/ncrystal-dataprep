@@ -86,7 +86,7 @@ References:
 """
 
 def uij( lbl, u ):
-    # Site symmetry: 18h (x,-x,z): U11=U22, U23=-U13; 6c and 3b (on the
+    # Site symmetry: 18h (x,-x,z): U11=U22, U23=-U13. 6c and 3b (on the
     # 3-fold axis): U11=U22=2*U12, U13=U23=0.
     r = lambda x: float( f'{x:.4g}' ) # noqa: E731
     u11 = r( ( u[0] + u[1] ) / 2 )

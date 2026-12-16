@@ -53,19 +53,19 @@ At 293.15K, all with the dynamics of the new file:
 The structure is kept. The Desgranges 1996 entries put H on a 3-fold
 split site (6i), but give no occupancy (1/3, p. 83 of the paper) and no
 displacements, so NCrystal can not load them as they are
-(`UPSTREAM_ERRORS.md`); `plots.py` adds the occupancy and loads them in
+(`UPSTREAM_ERRORS.md`). `plots.py` adds the occupancy and loads them in
 permissive mode for the comparison (without uij). The compatible entries
 are kept (COD 1000054, mp-30247).
 
 Review findings, checked:
 
-- H msd 1.7-2x Catti 1995: confirmed (0.0638 against Ueq 0.0314, i.e. 2.0x;
+- H msd 1.7-2x Catti 1995: confirmed (0.0638 against Ueq 0.0314, i.e. 2.0x,
   O and Mg 1.9x and 1.7x their Uiso). Against the single crystal Ueq at
   298K of Desgranges 1996 the curves give 1.7x (H), 1.1x (O) and 1.0x
   (Mg), but these Ueq hold a temperature-independent part (Dynamics):
   against their dynamic part, 2.2-3.0x (H) and 1.7x (O, Mg).
 - Unstable DFT: confirmed for the current phonondb (P-3m1: 1572 imaginary
-  modes, lowest -5.48 THz; C2: 1764, -5.52 THz).
+  modes, lowest -5.48 THz. C2: 1764, -5.52 THz).
 - Catti DOI: it was missing. 10.1007/BF00202300 (Phys. Chem. Minerals 22,
   200, 1995), checked against the title and authors (Semantic Scholar).
 - The phase range "0 to 623K" is not supported by NIST-JANAF: from tables
@@ -94,7 +94,7 @@ Review findings, checked:
 - NIST-JANAF tables H-057 (Mg(OH)2), Mg-008 (MgO), H-064 (H2O gas).
 
 The phonopy analyses symmetrise the force constants and leave modes below
-0.5 THz out of the msd (without, the thermal displacements fail; 0.03% of
+0.5 THz out of the msd (without, the thermal displacements fail, and 0.03% of
 the modes lie between 0.05 and 0.5 THz).
 
 ## Structure
@@ -108,7 +108,7 @@ Desgranges et al. 1996, Table 2 (one H site), on the sites of Catti 1995:
 | O (2d, 3m.) | 0.0074, 0.0133 | 0.0048, 0.0098 | 0.63 |
 | H (2d, 3m.) | 0.0484, 0.0181 | 0.0347, 0.0145 | 0.79 |
 
-`compare.check_uij` (d>0.5 Aa, 693 hkl) agrees to 7e-13; with U11 and U33
+`compare.check_uij` (d>0.5 Aa, 693 hkl) agrees to 7e-13. With U11 and U33
 of H swapped the deviation is 19. Catti 1995 refined Mg and O
 isotropically, and gives for H U11 0.04192, U33 0.01039 (anisotropy 1.00),
 a flatter shape than the single crystal data. With H split over three
