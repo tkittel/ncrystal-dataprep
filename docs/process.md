@@ -36,6 +36,8 @@ was done and why.
      compare structure, cell, occupancies and composition (e.g. with
      `NCrystal.cifutils.produce_validation_plot`, which reads the COD and
      Materials Project addresses in the comments).
+   - Is the Materials Project entry cited? If not, find it and add it
+     (see "Standing rules").
    - Check the references themselves: the paper (title, authors, journal,
      year, DOI) against the database entry, and the database entry against
      the paper (e.g. its abstract). Database entries have typos.
@@ -139,7 +141,7 @@ was done and why.
    "as reported earlier"), the plots shown in the conversation, and the
    case for the proposed VDOS made from the measurements above.
 
-## Defaults for decisions
+## Standing rules
 
 - Never rename a data file: add misspelt names to
   [FILE_NAMES.md](../FILE_NAMES.md).
