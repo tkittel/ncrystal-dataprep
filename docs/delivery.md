@@ -75,6 +75,9 @@ NCrystal; on GCC 13 the build of `tk_volatile` needs `CC=clang
 CXX=clang++`). All tests must pass. Commit per
 material, with messages for the agent of ncrystal-datalib.
 
+The delivery branch starts with a temporary commit removing the website
+workflow (see its message). Keep it first when rebasing, never drop it.
+
 Before the branch is declared ready for the agents of ncrystal-datalib
 and NCrystal, the maintainer must have discussed every NCrystal patch on
 it in detail (and to a lesser degree changes to ncrystal-datalib outside
