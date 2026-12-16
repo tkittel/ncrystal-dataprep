@@ -62,6 +62,11 @@ def upstream_ncmat( filename ):
     # A data file as it is in the NCrystal sources (without our changes).
     return paths.ncsrc / 'data' / filename
 
+def ncsrc_version():
+    # Version of the NCrystal sources of upstream_ncmat (odd patch number:
+    # development snapshot).
+    return ( paths.ncsrc / 'VERSION' ).read_text().strip()
+
 def versions():
     nc = ncsetup.state() or {}
     pkgs = {}

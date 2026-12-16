@@ -199,11 +199,12 @@ def neutron_weighted( curves, fractions, E, fwhm ):
     k = np.exp( -0.5 * ( ( E[:,None] - E[None,:] ) / s ) ** 2 )
     return k @ tot
 
-# Labels of VDOS curves in plots, so that the curves of the old stdlib and
-# the proposed ones are always clear: old(...), proposed(...) and
-# candidate(...), drawn with style(label); measured(...) for data points.
+# Labels of VDOS curves in plots, so that the curves of the existing stdlib
+# file and the proposed ones are always clear: old(...) (labelled with the
+# NCrystal version), proposed(...) and candidate(...), drawn with
+# style(label); measured(...) for data points.
 def old( desc ):
-    return f'OLD, in stdlib of NCrystal 4.4.6: {desc}'
+    return f'NCrystal {matutils.ncsrc_version()} stdlib: {desc}'
 
 def proposed( desc ):
     return f'NEW, PROPOSED: {desc}'
@@ -215,15 +216,18 @@ def measured( desc ):
     return f'MEASURED: {desc}'
 
 def style( label, i = 0 ):
-    # Plot keywords for a label of old() (thick grey), proposed() (thick red)
-    # or the i-th candidate() (thin, dashed); thin for other labels.
-    if label.startswith( 'OLD, in stdlib' ):
+    # Plot keywords for a label of old() (thick grey), proposed() (thick red),
+    # the i-th candidate() (thin, dashed) or measured() (black); thin for
+    # other labels.
+    if label.startswith( 'NCrystal ' ) and ' stdlib: ' in label:
         return { 'color' : '0.55', 'lw' : 2.0 }
     if label.startswith( 'NEW, PROPOSED' ):
         return { 'color' : 'C3', 'lw' : 1.6 }
     if label.startswith( 'not proposed' ):
         return { 'color' : ( 'C0', 'C2', 'C1', 'C4' )[i % 4], 'lw' : 1,
                  'ls' : '--' }
+    if label.startswith( 'MEASURED' ):
+        return { 'color' : 'k', 'lw' : 1 }
     return { 'lw' : 1 }
 
 def styles( labels ):

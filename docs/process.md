@@ -131,8 +131,11 @@ was done and why.
    Curves of VDOS candidates (in VDOS, msd and heat capacity plots) are
    labelled and drawn with `compare.old`, `compare.proposed`,
    `compare.candidate` and `compare.styles`, and measured points with
-   `compare.measured`, so the old stdlib curves and the proposed ones are
-   never in doubt.
+   `compare.measured`, so the curves of an existing stdlib file being
+   improved and the proposed ones are never in doubt. The existing file is
+   thick grey, labelled with its NCrystal version, proposed: thick red,
+   other candidates: thin dashed, measured: black. This is for the plots
+   made here, not for the website.
 
 9. **Report** to the manager (worker) or maintainer (manager): what
    changed, the diff of the data file, plots, decisions taken, decisions

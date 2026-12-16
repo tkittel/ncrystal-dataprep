@@ -84,13 +84,14 @@ def _files( m, f ):
     return None
 
 def _compare( m, f, outdir ):
-    # Standard plots and numbers: old (NCrystal 4.4.6) against new file, at
-    # the temperatures of the material (m.report_temps).
+    # Standard plots and numbers: stdlib file of the NCrystal sources against
+    # the new one, at the temperatures of the material (m.report_temps).
     import NCrystal as NC
     import numpy as np
 
-    from . import compare, plots
+    from . import compare, matutils, plots
     old, new, lbl = _files( m, f )
+    vold = f'NCrystal {matutils.ncsrc_version()}'
     temps = m.report_temps
     plt = plots.plt()
     infos = [ NC.createInfo( f'{p};temp={temps[0]}K' ) for p in ( old, new ) ]
@@ -98,7 +99,7 @@ def _compare( m, f, outdir ):
     fig, axs = plt.subplots( 1, len( els ), figsize = ( 6.4, 2.6 ),
                              layout = 'constrained', squeeze = False )
     for ax, el in zip( axs[0], els, strict = True ):
-        for p, name in ( ( old, 'NCrystal 4.4.6' ), ( new, lbl ) ):
+        for p, name in ( ( old, vold ), ( new, lbl ) ):
             try:
                 E, g = compare.full_vdos( p, el )
                 ax.plot( 1e3 * E, g / 1e3, lw = 1, label = name )
@@ -116,7 +117,7 @@ def _compare( m, f, outdir ):
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.2 ), sharex = True,
                              layout = 'constrained' )
     xs = []
-    for p, name in ( ( old, 'NCrystal 4.4.6' ), ( new, lbl ) ):
+    for p, name in ( ( old, vold ), ( new, lbl ) ):
         for t, ls in zip( temps, ( '-', ':' ), strict = True ):
             x = compare.total_xs( NC.load( f'{p};temp={t}K' ), wl )
             xs.append( x )
@@ -145,13 +146,13 @@ def _compare( m, f, outdir ):
         if all( ai ) and all( a.msd for a in ai ):
             rows.append( ( f'msd {el} at {temps[0]:g}K [Aa2]',
                            *( f'{a.msd:.5f}' for a in ai ) ) )
-    tab = ( f'<table><tr><th></th><th>NCrystal 4.4.6</th><th>{lbl}</th></tr>'
+    tab = ( f'<table><tr><th></th><th>{vold}</th><th>{lbl}</th></tr>'
             + ''.join( '<tr>' + ''.join( f'<td>{html.escape(c)}</td>'
                                          for c in r ) + '</tr>'
                        for r in rows ) + '</table>' )
     hd = [ [ ln for ln in p.read_text().splitlines()
              if ln.startswith( '#' ) ] for p in ( old, new ) ]
-    diff = '\n'.join( difflib.unified_diff( *hd, 'NCrystal 4.4.6', lbl,
+    diff = '\n'.join( difflib.unified_diff( *hd, vold, lbl,
                                             lineterm = '', n = 2 ) )
     diff = '\n'.join(
         ( f'<span class="del">{html.escape(ln)}</span>' if ln[:1] == '-'
@@ -159,10 +160,10 @@ def _compare( m, f, outdir ):
           if ln[:1] == '+' else html.escape( ln ) )
         for ln in diff.splitlines() )
     if lbl == 'new':
-        title = f'{f}: changes compared with NCrystal 4.4.6'
+        title = f'{f}: changes compared with {vold}'
         hdr = f'<h3>Header changes</h3><pre>{diff or "(none)"}</pre>'
     else:
-        title = ( f'{f}: unchanged. NCrystal 4.4.6 file (kept) compared with'
+        title = ( f'{f}: unchanged. {vold} file (kept) compared with'
                   ' a candidate which was not adopted' )
         hdr = ''
     return ( f'<h2>{title}</h2>{tab}'
