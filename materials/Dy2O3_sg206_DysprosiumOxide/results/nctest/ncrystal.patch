@@ -1,8 +1,8 @@
 diff --git a/data/Dy2O3_sg206_DysprosiumOxide.ncmat b/data/Dy2O3_sg206_DysprosiumOxide.ncmat
-index 6c3397a..0ac624e 100644
+index 6c3397a..1250022 100644
 --- a/data/Dy2O3_sg206_DysprosiumOxide.ncmat
 +++ b/data/Dy2O3_sg206_DysprosiumOxide.ncmat
-@@ -1,19 +1,29 @@
+@@ -1,19 +1,23 @@
  NCMAT v8
  #
 -# Dysprosium oxide (Dy2O3, cubic, SG-206 / Ia-3)
@@ -12,7 +12,7 @@ index 6c3397a..0ac624e 100644
 +# Under usual conditions this phase exists from 0 to 2223K.
  #
 -# Structure converted with ncrystal_onlinedb2ncmat from:
-+# Lattice parameter (a=10.6706Aa at 293K) of:
++# Structure (a=10.6706Aa and atomic positions at 293K) of:
  #
 -#    "The structure characteristics of the diluted
 -#     magnetic semiconductor Y2-x Dyx O3"
@@ -27,22 +27,16 @@ index 6c3397a..0ac624e 100644
  #
 -# This crystal structure is also compatible with structure obtained from
 -# https://www.materialsproject.org/materials/mp-2345
-+# with the atomic positions of the DFT calculation of the Materials Project:
-+#
-+#    https://www.materialsproject.org/materials/mp-2345
-+#
-+# That study also refined the positions, which are not in the
-+# Crystallography Open Database. Positions of DFT calculations of the
-+# Materials Project, scaled to the measured cells, agree with the refined
-+# positions of Ho2O3, Y2O3 and Lu2O3 within 0.006Aa in the metal-oxygen
-+# distances.
-+#
 +# Crystallography Open Database entry 1539592 (Antic et al. 1993, Dy2O3)
 +# has a=10.63Aa, the cell of the Y1.26Dy0.74O3 sample of that study.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.materialsproject.org/materials/mp-2345
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -21,63 +31,76 @@ NCMAT v8
+@@ -21,63 +25,76 @@ NCMAT v8
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -82,8 +76,8 @@ index 6c3397a..0ac624e 100644
 -  Dy 1/4 1/4 1/4
 -  O .113 .153 .621
 +  Dy 1/4 1/4 1/4 uij 0.003777 0.003777 0.003777 0.0005344 0.0005344 0.0005344
-+  Dy .9677 0 1/4 uij 0.003344 0.003304 0.003344 0 0 -0.0001584
-+  O .3912 .1515 .3794 uij 0.005393 0.005452 0.004524 -0.0002802 -0.0005316 -0.0003857
++  Dy .96837 0 1/4 uij 0.003344 0.003304 0.003344 0 0 -0.0001584
++  O .3905 .1516 .3802 uij 0.005393 0.005452 0.004524 -0.0002802 -0.0005316 -0.0003857
  @DYNINFO
 -  element  Dy
 +  element Dy
@@ -168,19 +162,6 @@ index 6c3397a..0ac624e 100644
 +     .117577 .2072 .301775 .360697 .417012 .432995 .389575 .406832 .474257 .512154
 +     .495315 .434468 .378875 .340154 .288228 .210677 .129813 .0661576 .0249276
 +     .00589682 .000768342 5.09726e-05 0
-diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
-index 9840ca8..72134d5 100644
---- a/tests/scripts/clibrowse.log
-+++ b/tests/scripts/clibrowse.log
-@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
- ============= CLI >>browse state=liquid H<< =============
-   -> 2 lines of output
- ============= CLI >>browse -s metal<< =============
--  -> 32 lines of output
-+  -> 34 lines of output
- ============= CLI >>browse -x Al_sg225.ncmat<< =============
-   -> 8 lines of output
- ============= CLI >>browse sg=225<< =============
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
 index 651ee3b..86f0b88 100644
 --- a/tests/scripts/refnc4d4.log

@@ -164,15 +164,15 @@ index 6d539a0..2d573fe 100644
 +     .00717449 .0077135 .00820999 .00743733 .0054461 .00317879 .0014012 .000422078
 +     7.99246e-05 9.01256e-06 0
 diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
-index 72134d5..13cafaa 100644
+index 8c2b920..b366295 100644
 --- a/tests/scripts/clibrowse.log
 +++ b/tests/scripts/clibrowse.log
 @@ -440,7 +440,7 @@ lazlau: relative paths disabled again
  ============= CLI >>browse state=liquid H<< =============
    -> 2 lines of output
  ============= CLI >>browse -s metal<< =============
--  -> 34 lines of output
-+  -> 36 lines of output
+-  -> 33 lines of output
++  -> 35 lines of output
  ============= CLI >>browse -x Al_sg225.ncmat<< =============
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============

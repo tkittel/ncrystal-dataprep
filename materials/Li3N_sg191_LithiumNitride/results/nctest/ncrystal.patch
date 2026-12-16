@@ -1,8 +1,8 @@
 diff --git a/data/Li3N_sg191_LithiumNitride.ncmat b/data/Li3N_sg191_LithiumNitride.ncmat
-index 0ece94b..b19ac5b 100644
+index 0ece94b..d14502f 100644
 --- a/data/Li3N_sg191_LithiumNitride.ncmat
 +++ b/data/Li3N_sg191_LithiumNitride.ncmat
-@@ -1,34 +1,48 @@
+@@ -1,34 +1,54 @@
  NCMAT v8
  #
 -# Lithium nitride (Li3N, hexagonal, SG-191 / P6/mmm)
@@ -33,7 +33,10 @@ index 0ece94b..b19ac5b 100644
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 -# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 +# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
-+# current version of the calculation [2] has unstable (imaginary) modes.
++# current version of the calculation [2] has unstable (imaginary) modes: the
++# silent B2g mode (Li at 1/3,2/3,0 moving along c) and its branch near
++# Gamma, which are stable in the measured phonons and the model fitted to
++# them [5], so that the calculated Li displacements along c are too large.
 +# The mean squared displacements at 293K are 0.0217Aa^2 (Li) and 0.0091Aa^2
 +# (N), while the structure reference gives 0.011Aa^2 and 0.008Aa^2 (with
 +# large uncertainties), and the measured entropy [4] implies phonon
@@ -63,10 +66,13 @@ index 0ece94b..b19ac5b 100644
 +#  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
 +#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Li-034,
 +#       https://doi.org/10.18434/T42S31
++#  [5]: Kress, W., Grimm, H., Press, W. and Lefebvre, J., "Lattice
++#       vibrations in lithium nitride, Li3N", Physical Review B 22 (1980)
++#       4620, https://doi.org/10.1103/PhysRevB.22.4620
  #
  @CELL
    lengths 3.652 !! 3.866
-@@ -40,36 +54,36 @@ NCMAT v8
+@@ -40,36 +60,36 @@ NCMAT v8
    Li 1/3 2/3 0
    N 0 0 0
  @DYNINFO
@@ -132,7 +138,7 @@ index 0ece94b..b19ac5b 100644
 +     .053646 .062508 .0664751 .0599604 .0629801 .0709531 .0914835 .163571 .333104
 +     .437308 .284251 .11014 .0333396 .00701901 .000675704 2.07773e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 9635a47..32b047f 100644
+index b5202ef..72c89b8 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -50,7 +50,7 @@ Kapton_C22H10N2O5.ncmat: identical
@@ -151,7 +157,7 @@ index 9635a47..32b047f 100644
 -All 101 compared files identical.
 +All 100 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 7217ecd..f25a2a7 100755
+index d3c73b7..a83da69 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

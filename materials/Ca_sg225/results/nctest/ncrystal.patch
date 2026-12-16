@@ -1,8 +1,8 @@
 diff --git a/data/Ca_sg225.ncmat b/data/Ca_sg225.ncmat
-index fb44afa..1dcf6a7 100644
+index fb44afa..0045142 100644
 --- a/data/Ca_sg225.ncmat
 +++ b/data/Ca_sg225.ncmat
-@@ -1,49 +1,80 @@
+@@ -1,49 +1,79 @@
  NCMAT v8
  #
 -# Calcium (fcc)
@@ -42,22 +42,21 @@ index fb44afa..1dcf6a7 100644
 +#    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
 +#    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 +#
-+# Its mean squared displacement at 280K is within 1% of the value
-+# tabulated in [2]. Up to 500K the measured entropies [1] imply phonon
-+# energies within 3% of those of the curve. At 716K they are about 8% lower
-+# (anharmonicity and thermal expansion), and the mean squared displacement
-+# about 17% larger than from this curve. The curve starts at 7.3meV, below
-+# which NCrystal extends it as E^2.
++# The curve of the file starts at 7.3meV, below which NCrystal extends it as
++# E^2. The curve of that paper starts at 0, and its force constants give
++# fewer low energy modes than E^2 below 4meV, and a mean squared
++# displacement at 293K 6% smaller (0.0239 against 0.0254Aa^2). Up to 500K
++# the measured entropies [1] imply phonon energies within 4% of those of
++# the curve. At 716K they are about 8% lower (anharmonicity and thermal
++# expansion), and the mean squared displacement about 17% larger than from
++# this curve.
 +#
 +# The site is cubic (m-3m), so its displacements are isotropic (no uij).
 +#
-+# References:
++# Reference:
 +#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
 +#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
 +#       (1993) 1, https://doi.org/10.1063/1.555935
-+#  [2]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
-+#       factors and absorptive scattering factors of elemental crystals",
-+#       Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
  #
  @CELL
 -  cubic 5.576

@@ -1,0 +1,268 @@
+diff --git a/data/BO3H3_sg2_BoricAcid.ncmat b/data/BO3H3_sg2_BoricAcid.ncmat
+index b077c75..c789002 100644
+--- a/data/BO3H3_sg2_BoricAcid.ncmat
++++ b/data/BO3H3_sg2_BoricAcid.ncmat
+@@ -1,118 +1,129 @@
+ NCMAT v8
+ #
+-# Orthoboric acid, B(OH)3 (triclinic, SG-2, P -1)
++# Boric acid, B(OH)3 (orthoboric acid, sassolite, triclinic, SG-2 / P-1)
+ #
+ # Under usual conditions this phase exists until 444K.
+ #
+-# Atoms per unit cell: 4xB+12xH+12xO
++# Structure from two studies at room temperature, the cell from:
+ #
+-# Structure converted (with NCrystal.cifutils module) from:
++#    "The Precise Structure of Orthoboric Acid"
++#    Zachariasen, W. H. [Acta Crystallographica 7, 1954]
++#    DOI: https://dx.doi.org/10.1107/S0365110X54000886
+ #
+-#   "Electron density of orthoboric acid determined by X-ray diffraction at
+-#    105 K and ab initio calculations
+-#    Note: multipole refinement"
+-#   Gajhede, M., et al. [Acta Crystallographica, Section B, 1986]
+-#   DOI: https://dx.doi.org/10.1107/S0108768186097720
+-#   Crystallography Open Database entry 9007675
+-#   https://www.crystallography.net/cod/9007675.html
++# and the positions and the anisotropic displacements (uij) from neutron
++# diffraction on D3(11B)O3, with D taken as H:
+ #
+-# Structure was verified with spglib to be self-consistent and is also
+-# compatible with structure obtained from:
++#    "A Neutron Diffraction Study of Orthoboric Acid D3 11BO3"
++#    Craven, B. M. and Sabine, T. M. [Acta Crystallographica 20, 1966]
++#    DOI: https://dx.doi.org/10.1107/S0365110X66000446
+ #
+-#   https://www.crystallography.net/cod/9014010.html
+-#   https://www.crystallography.net/cod/7134159.html
+-#   https://www.materialsproject.org/materials/mp-23791
++# Only the shape of the uij is used, the magnitudes of the displacements
++# follow from the VDOS curves.
++#
++# This crystal structure is also compatible with structure obtained from the
++# entries below (at 105K and relaxed by DFT, with cells 4% and 9% smaller,
++# mostly normal to the layers):
++#
++#    https://www.crystallography.net/cod/9007675.html
++#    https://www.materialsproject.org/materials/mp-23791
+ #
+ # The VDOS curves were extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 9 of:
+ #
+-#   "Vibrational Properties of Bulk Boric Acid 2A and 3T Polymorphs and Their
+-#    Two-Dimensional Layers: Measurements and Density Functional Theory
+-#    Calculations"
+-#   Bezerra da Silva, M., et al., The Journal of Physical Chemistry A 2018
+-#   122 (5), 1312-1325, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
++#    "Vibrational Properties of Bulk Boric Acid 2A and 3T Polymorphs and Their
++#     Two-Dimensional Layers: Measurements and Density Functional Theory
++#     Calculations"
++#    Bezerra da Silva, M., et al., The Journal of Physical Chemistry A 2018
++#    122 (5), 1312-1325, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
++#
++# These curves were calculated at a cell 6.5% smaller than the one above, and
++# are too stiff: the mean squared displacements they give at 293K (B 0.0185,
++# O 0.0236, H 0.0348Aa^2) are 0.45, 0.45 and 0.58 of those measured
++# by Craven and Sabine (B 0.041, O 0.053, D 0.060Aa^2, and 2.4-3.2 times
++# larger normal to the layers than in them). At 105K, they are 0.79 (B) and
++# 0.77 (O) of the values of the X-ray study at 105K (COD 9007675).
+ #
+ @CELL
+-  lengths 6.3472 7.0187 7.035
+-  angles 119.76 92.49 101.46
++  lengths 7.039 7.053 6.578
++  angles 92.58 101.17 119.83
+ @SPACEGROUP
+   2
+ @ATOMSITES
+-  B .2394 .30894 .75823
+-  B .26038 .64844 .42648
+-  H .2362 .2619 .013
+-  H .2513 .058 .463
+-  H .2542 .9012 .7201
+-  H .2582 .6848 .1714
+-  H .2631 .6106 .8022
+-  H .2662 .3606 .3931
+-  O .22874 .17974 .85407
+-  O .24336 .21313 .53531
+-  O .24873 .53531 .8853
+-  O .25137 .77245 .32657
+-  O .26327 .74654 .65032
+-  O .26361 .42559 .30116
++  B .3052 .7575 .2382 uij 0.03508 0.02914 0.05539 0.01717 0.01449 0.01459
++  B .6464 .4263 .2556 uij 0.02604 0.0249 0.0794 0.01319 0.01411 0.01128
++  H .0496 .4775 .2432 uij 0.0349 0.03818 0.1063 0.02115 0.005147 0
++  H .2654 .012 .2439 uij 0.03543 0.03449 0.1052 0.02024 0.02211 0.01673
++  H .3476 .3849 .2505 uij 0.03472 0.03836 0.1079 0.02296 0.02078 0.01965
++  H .6047 .8008 .2562 uij 0.03703 0.04039 0.1163 0.02223 0.01792 0.008753
++  H .6863 .1671 .2478 uij 0.04819 0.04555 0.0995 0.03272 0.02593 0.01401
++  H .8983 .7213 .2523 uij 0.03508 0.03522 0.1258 0.02151 0.03374 0.02645
++  O .1777 .8507 .2352 uij 0.03082 0.03006 0.08801 0.01663 0.02135 0.007392
++  O .2132 .5362 .2479 uij 0.03348 0.0284 0.09294 0.01844 0.01373 0.01478
++  O .4268 .302 .2561 uij 0.02764 0.02748 0.09027 0.01356 0.02517 0.01731
++  O .5334 .885 .2443 uij 0.03472 0.03154 0.104 0.01808 0.02307 0.01478
++  O .7448 .6487 .2599 uij 0.04004 0.03467 0.1046 0.02386 0.01983 0.01342
++  O .7713 .3255 .251 uij 0.02905 0.02766 0.1063 0.01193 0.002097 -0.008559
+ @DYNINFO
+   element B
+   fraction 1/7
+-  type     vdos
++  type vdos
+   vdos_egrid 0.00945751457662 0.38184715103103
+   vdos_density .157969 .14382 .122874 .117159 .105038 .0947346 .0738498 .0591046
+-   .0646191 .076023 .0435064 .02237 .0268635 .0445673 .0623736 .086561 .140959
+-   .180863 .142909 .0488201 .0188183 .0112917 .00376523 0r22 .0117593 .0446144
+-   .0627847 .0416781 .0483774 .0845061 .108607 .0541583 .0209183 .00878123
+-   .00875142 .0400166 .244758 .581983 .889151 1 .638177 .0548628 .00874295 0r49
+-   .0220846 .0696273 .0555946 .0236897 .0609822 .146891 .163812 .0934111
+-   .0178528 .00353518 .0197067 .0885491 .262493 .316592 .241967 .15559 .114992
+-   .102076 .069901 .0296447 .0183087 .019668 .0224733 .0360449 .0550471 .0931698
+-   .174109 .271683 .364605 .433204 .343604 .26491 .350642 .376417 .275797
+-   .124874 .0907849 .0984061 .0627101 .0804415 .105966 .0405245 0r148 .0108615
+-   .00935097 0r6 .00233085 .0105893 .0169276 .00274405 0
+-@DYNINFO
+-  element O
+-  fraction 3/7
+-  type     vdos
+-  vdos_egrid 0.0062550027581343 0.40157117707222
+-  vdos_density .164541 .288527 .427289 .508068 .518954 .557116 .638056 .728038
+-   .792729 .808469 .789288 .634588 .264819 .0918979 .0936108 .129837 .210219
+-   .341932 .422727 .402821 .262842 .154876 .150555 .142465 .0731774 .0404937
+-   .0610049 .100029 .128452 .133821 .153814 .092023 .0679412 .0797255 .0677835
+-   .0175034 0r9 .133452 .489786 .509601 .38283 .434812 .667804 .693319 .232832
+-   .0280308 .00157275 .00251297 .0105222 .0571228 .0892208 .11732 .0693654
+-   .00817163 0r12 .00328611 .00813359 .0123101 .0182315 .0261563 .0340377
+-   .190236 .947166 1 .395663 .0485219 .040181 .0202954 0r23 .0723708 .0734448
+-   .0117646 .0448216 .113263 .120794 .053837 .0105824 .00514173 .0113741 .045886
+-   .0940588 .0998354 .0641153 .0395252 .0334977 .032935 .012839 .00540238
+-   .011919 .0149385 .0134384 .0149708 .0223078 .0326556 .0429289 .0592109
+-   .066529 .051384 .0515624 .068496 .0665947 .0445734 .0206706 .0195176 .0141507
+-   .0163486 .0287038 .0101315 0r133 .0195409 .039373 .0224403 .0118938 .00953384
+-   .00992775 .0194821 .0320793 .0285063 .0163767 .0156945 .0154672 .0154844
+-   .0155115 .0155386 .0223194 .0348838 .0284725 .0160718 .0135646 .0118625
+-   .0101605 .00979687 .010605 .0114131 .0122213 .0148124 .0196564 .0201194
+-   .0192388 .018129 .0168215 .0128201 .00881866 0
++     .0646191 .076023 .0435064 .02237 .0268635 .0445673 .0623736 .086561 .140959
++     .180863 .142909 .0488201 .0188183 .0112917 .00376523 0r22 .0117593 .0446144
++     .0627847 .0416781 .0483774 .0845061 .108607 .0541583 .0209183 .00878123
++     .00875142 .0400166 .244758 .581983 .889151 1 .638177 .0548628 .00874295 0r49
++     .0220846 .0696273 .0555946 .0236897 .0609822 .146891 .163812 .0934111
++     .0178528 .00353518 .0197067 .0885491 .262493 .316592 .241967 .15559 .114992
++     .102076 .069901 .0296447 .0183087 .019668 .0224733 .0360449 .0550471 .0931698
++     .174109 .271683 .364605 .433204 .343604 .26491 .350642 .376417 .275797
++     .124874 .0907849 .0984061 .0627101 .0804415 .105966 .0405245 0r148 .0108615
++     .00935097 0r6 .00233085 .0105893 .0169276 .00274405 0
+ @DYNINFO
+   element H
+   fraction 3/7
+   type vdos
+   vdos_egrid 0.0078048052254619 0.4009718684581
+   vdos_density .0293535 .0348007 .0402479 .0425947 .037464 .0377079 .0421157
+-   .0480311 .0571813 .0605062 .0614103 .0577943 .0484915 .0298639 .0170628
+-   .00493401 .00237865 .00330477 .00423089 .012818 .0262359 .0372587 .0453956
+-   .0422316 .0259176 .0146492 .00927426 .00868836 .0172907 .0162179 .0127321
+-   .0037747 .00520644 .0164083 .0252577r4 .0218194 .0137973 .0111002 .012227
+-   .0133537 .012862 0r12 .0184193 .0600133 .105476 .111423 .0988383 .0995413
+-   .119516 .138225 .133652 .0806463 .00980163 0r5 .00676115 .0179467 .0289609
+-   .034318 .0116747 0r15 .0435682 .296334 .599828 .596527 .574796 .615792
+-   .694877 .692711 .676845 .679162 .784635 .85689 .896973 .857409 .83007 1
+-   .937701 .351288 .180336 .0243611 0r27 .256056 .604367 .491587 .20832 .124632
+-   .399662 .808961 .863581 .559956 .206183 .0502879 .00251398 .0179262 .0511846
+-   .24573 .304505 .302181 .217808 .17023 .122321 .121399 .16065 .108125 .0790178
+-   .102321 .143381 .161781 .165294 .174176 .180891 .182076 .183261 .204427
+-   .257376 .357812 .452812 .334343 .254708 .303334 .392802 .383294 .280684
+-   .153613 .0776672 .0533756 .0363285 .0245843 .030451 .0457106 .0225069
+-   .00431629 0r168 .00263938 .082497 .476618 .804278 .748065 .153513 .021918
+-   .00556676 .0535196 .165865 .44734 .608731 .595704 .423489 .219238 .228535
+-   .288849 .268446 .236112 .210419 .216045 .40104 .697971 .710437 .4928 .318864
+-   .206596 .172416 .153081 .133263 .139641 .108545 .104552 .126358 .158461
+-   .195664 .235456 .264342 .265274 .26063 .251811 .234286 .208096 .101315
+-   .0305683 0
++     .0480311 .0571813 .0605062 .0614103 .0577943 .0484915 .0298639 .0170628
++     .00493401 .00237865 .00330477 .00423089 .012818 .0262359 .0372587 .0453956
++     .0422316 .0259176 .0146492 .00927426 .00868836 .0172907 .0162179 .0127321
++     .0037747 .00520644 .0164083 .0252577r4 .0218194 .0137973 .0111002 .012227
++     .0133537 .012862 0r12 .0184193 .0600133 .105476 .111423 .0988383 .0995413
++     .119516 .138225 .133652 .0806463 .00980163 0r5 .00676115 .0179467 .0289609
++     .034318 .0116747 0r15 .0435682 .296334 .599828 .596527 .574796 .615792
++     .694877 .692711 .676845 .679162 .784635 .85689 .896973 .857409 .83007 1
++     .937701 .351288 .180336 .0243611 0r27 .256056 .604367 .491587 .20832 .124632
++     .399662 .808961 .863581 .559956 .206183 .0502879 .00251398 .0179262 .0511846
++     .24573 .304505 .302181 .217808 .17023 .122321 .121399 .16065 .108125 .0790178
++     .102321 .143381 .161781 .165294 .174176 .180891 .182076 .183261 .204427
++     .257376 .357812 .452812 .334343 .254708 .303334 .392802 .383294 .280684
++     .153613 .0776672 .0533756 .0363285 .0245843 .030451 .0457106 .0225069
++     .00431629 0r168 .00263938 .082497 .476618 .804278 .748065 .153513 .021918
++     .00556676 .0535196 .165865 .44734 .608731 .595704 .423489 .219238 .228535
++     .288849 .268446 .236112 .210419 .216045 .40104 .697971 .710437 .4928 .318864
++     .206596 .172416 .153081 .133263 .139641 .108545 .104552 .126358 .158461
++     .195664 .235456 .264342 .265274 .26063 .251811 .234286 .208096 .101315
++     .0305683 0
++@DYNINFO
++  element O
++  fraction 3/7
++  type vdos
++  vdos_egrid 0.0062550027581343 0.40157117707222
++  vdos_density .164541 .288527 .427289 .508068 .518954 .557116 .638056 .728038
++     .792729 .808469 .789288 .634588 .264819 .0918979 .0936108 .129837 .210219
++     .341932 .422727 .402821 .262842 .154876 .150555 .142465 .0731774 .0404937
++     .0610049 .100029 .128452 .133821 .153814 .092023 .0679412 .0797255 .0677835
++     .0175034 0r9 .133452 .489786 .509601 .38283 .434812 .667804 .693319 .232832
++     .0280308 .00157275 .00251297 .0105222 .0571228 .0892208 .11732 .0693654
++     .00817163 0r12 .00328611 .00813359 .0123101 .0182315 .0261563 .0340377
++     .190236 .947166 1 .395663 .0485219 .040181 .0202954 0r23 .0723708 .0734448
++     .0117646 .0448216 .113263 .120794 .053837 .0105824 .00514173 .0113741 .045886
++     .0940588 .0998354 .0641153 .0395252 .0334977 .032935 .012839 .00540238
++     .011919 .0149385 .0134384 .0149708 .0223078 .0326556 .0429289 .0592109
++     .066529 .051384 .0515624 .068496 .0665947 .0445734 .0206706 .0195176 .0141507
++     .0163486 .0287038 .0101315 0r133 .0195409 .039373 .0224403 .0118938 .00953384
++     .00992775 .0194821 .0320793 .0285063 .0163767 .0156945 .0154672 .0154844
++     .0155115 .0155386 .0223194 .0348838 .0284725 .0160718 .0135646 .0118625
++     .0101605 .00979687 .010605 .0114131 .0122213 .0148124 .0196564 .0201194
++     .0192388 .018129 .0168215 .0128201 .00881866 0
+diff --git a/tests/scripts/fillhkl.log b/tests/scripts/fillhkl.log
+index 3ab7403..d903e11 100644
+--- a/tests/scripts/fillhkl.log
++++ b/tests/scripts/fillhkl.log
+@@ -76,7 +76,7 @@ Large tetragonal cell: 5587 symmetry families (max |h|,|k|,|l| = 146), 4872 fami
+ BO3H3_sg2_BoricAcid.ncmat: 4383 symmetry families (max |h|,|k|,|l| = 14), 4383 families without space group, all consistent
+ GaSe_sg194_GalliumSelenide.ncmat: 1325 symmetry families (max |h|,|k|,|l| = 52), 1258 families without space group, all consistent
+ Al2O3_sg167_Corundum.ncmat: 1100 symmetry families (max |h|,|k|,|l| = 42), 969 families without space group, all consistent
+-BO3H3_sg2_BoricAcid.ncmat            dcutoff=0.25: 29253 planes (7620 with F2<1e-4 barn) agree with independent F2 calculation
++BO3H3_sg2_BoricAcid.ncmat            dcutoff=0.25: 30696 planes (8082 with F2<1e-4 barn) agree with independent F2 calculation
+ MgH2_sg136_MagnesiumHydride.ncmat    dcutoff=0.2: 9915 planes (1654 with F2<1e-4 barn) agree with independent F2 calculation
+ SiO2-beta_sg180_BetaQuartz.ncmat     dcutoff=0.22: 20342 planes (1518 with F2<1e-4 barn) agree with independent F2 calculation
+ CaH2_sg62_CalciumHydride.ncmat       dcutoff=0.2: 35290 planes (3710 with F2<1e-4 barn) agree with independent F2 calculation
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index f789b75..e2651cb 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -8,7 +8,7 @@ Al_sg225.ncmat: identical (incl. inelastic)
+ Ar_Gas_STP.ncmat: identical
+ Au_sg225.ncmat: identical
+ B4C_sg166_BoronCarbide.ncmat: identical
+-BO3H3_sg2_BoricAcid.ncmat: identical
++BO3H3_sg2_BoricAcid.ncmat: excluded (room temperature structure and uij for release 5.0.0)
+ BaF2_sg225_BariumFluoride.ncmat: identical
+ BaO_sg225_BariumOxide.ncmat: identical
+ Ba_sg229.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 96 compared files identical.
++All 95 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 088c860..85b8152 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'BO3H3_sg2_BoricAcid.ncmat':
++    'room temperature structure and uij for release 5.0.0',
+     'MgO2H2_sg164_MagnesiumHydroxide.ncmat':
+     'uij and header for release 5.0.0',
+     'CaO2H2_sg164_CalciumHydroxide.ncmat':

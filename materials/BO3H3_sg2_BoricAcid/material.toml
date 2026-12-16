@@ -1,6 +1,7 @@
 stdlib = [ "BO3H3_sg2_BoricAcid.ncmat" ]
 slow = [ "fetch.py" ]
 quick = [ "produce.py", "plots.py" ]
+patchid = 37
 changelog = """BO3H3_sg2_BoricAcid.ncmat: room temperature structure (cell of \
 Zachariasen 1954, positions and uij of the neutron study of Craven and Sabine \
 1966) instead of the one at 105K (density -4.1%), header updated (it notes \

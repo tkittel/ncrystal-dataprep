@@ -1,8 +1,8 @@
 diff --git a/data/HfO2_sg14_HafniumOxide.ncmat b/data/HfO2_sg14_HafniumOxide.ncmat
-index 9f9c732..492141e 100644
+index 9f9c732..a95f4d5 100644
 --- a/data/HfO2_sg14_HafniumOxide.ncmat
 +++ b/data/HfO2_sg14_HafniumOxide.ncmat
-@@ -1,18 +1,35 @@
+@@ -1,18 +1,37 @@
  NCMAT v8
  #
 -# Hafnium oxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
@@ -29,17 +29,19 @@ index 9f9c732..492141e 100644
  #
 -# This crystal structure is also compatible with structure obtained from
 -# https://www.materialsproject.org/materials/mp-352
-+# with the atomic positions of entry 1528988 of the Crystallography Open
-+# Database, which are those of the X-ray powder refinement of:
++# with the atomic positions of the combined refinement of synchrotron X-ray
++# and neutron powder diffraction data at 295K (Table 2) of:
 +#
-+#    "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray
-+#     Powder Diffraction Data"
-+#    Hann, R. E., Suitch, P. R. and Pentecost, J. L. [Journal of the American
-+#    Ceramic Society 68, 1985]
-+#    DOI: https://dx.doi.org/10.1111/j.1151-2916.1985.tb11534.x
++#    "Crystal structure of monoclinic hafnia (HfO2) revisited with
++#     synchrotron X-ray, neutron diffraction and first-principles
++#     calculations"
++#    Pathak, S., Das, P., Das, T., Mandal, G., Joseph, B., Sahu, M.,
++#    Kaushik, S. D. and Siruguri, V. [Acta Crystallographica C 76, 2020]
++#    DOI: https://dx.doi.org/10.1107/S2053229620013960
 +#
-+# That refinement has nearly the same cell (a=5.117Aa, b=5.175Aa, c=5.291Aa,
-+# beta=99.22).
++# That study has a cell with a 0.2% smaller volume (a=5.11447Aa,
++# b=5.16819Aa, c=5.29000Aa, beta=99.2109) than the X-ray studies of Ruh and
++# Corfield and of others.
 +#
 +# This crystal structure is also compatible with structure obtained from:
 +#
@@ -47,7 +49,7 @@ index 9f9c732..492141e 100644
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -20,65 +37,73 @@ NCMAT v8
+@@ -20,65 +39,73 @@ NCMAT v8
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -88,9 +90,9 @@ index 9f9c732..492141e 100644
 -  Hf .2755 .0397 .208
 -  O .0742 .1684 .8467
 -  O .4487 .7419 .9801
-+  Hf .2755 .0397 .208 uij 0.002623 0.002436 0.002541 -1.143e-05 0.0003289 7.459e-05
-+  O .0742 .3316 .3467 uij 0.004488 0.006157 0.005314 0.002057 -0.0004806 -0.00208
-+  O .4487 .7581 .4801 uij 0.00429 0.003889 0.003941 0.0002396 0.0005213 0.0004101
++  Hf .2749 .04019 .20838 uij 0.002623 0.002436 0.002541 -1.143e-05 0.0003289 7.459e-05
++  O .067 .3273 .3428 uij 0.004488 0.006157 0.005314 0.002057 -0.0004806 -0.00208
++  O .4512 .7558 .484 uij 0.00429 0.003889 0.003941 0.0002396 0.0005213 0.0004101
  @DYNINFO
 -  element  Hf
 +  element Hf
@@ -172,7 +174,7 @@ index 9f9c732..492141e 100644
 +     .0900101 .0438021 .0296973 .023902 .0185502 .0134662 .00933479 .00546959
 +     .00197257 .000321688 1.98476e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 00017bf..fb334b3 100644
+index 00017bf..8757ace 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -40,7 +40,7 @@ GaSe_sg194_GalliumSelenide.ncmat: identical
@@ -180,7 +182,7 @@ index 00017bf..fb334b3 100644
  Ge_sg227.ncmat: identical
  He_Gas_STP.ncmat: identical
 -HfO2_sg14_HafniumOxide.ncmat: identical
-+HfO2_sg14_HafniumOxide.ncmat: excluded (refined cell and uij for release 5.0.0)
++HfO2_sg14_HafniumOxide.ncmat: excluded (refined cell, positions and uij for release 5.0.0)
  Ho2O3_sg206_HolmiumOxide.ncmat: excluded (uij added for release 5.0.0)
  KBr_sg225_PotassiumBromide.ncmat: identical
  KF_sg225_PotassiumFlouride.ncmat: identical
@@ -191,7 +193,7 @@ index 00017bf..fb334b3 100644
 -All 105 compared files identical.
 +All 104 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index c1fa8e8..ac2432b 100755
+index c1fa8e8..f80c8cd 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -199,7 +201,7 @@ index c1fa8e8..ac2432b 100755
  #reason) to be excluded from the comparison:
  excluded_files = {
 +    'HfO2_sg14_HafniumOxide.ncmat':
-+    'refined cell and uij for release 5.0.0',
++    'refined cell, positions and uij for release 5.0.0',
      'Mg2SiO4_sg62_MagnesiumSilicate.ncmat':
      'single-crystal cell and positions and uij for release 5.0.0',
      'ZrO2_sg14_Zirconia.ncmat':

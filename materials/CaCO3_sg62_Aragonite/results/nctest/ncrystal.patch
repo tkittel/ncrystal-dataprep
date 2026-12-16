@@ -1,8 +1,8 @@
 diff --git a/data/CaCO3_sg62_Aragonite.ncmat b/data/CaCO3_sg62_Aragonite.ncmat
-index 792ef42..b52f66e 100644
+index 792ef42..890f935 100644
 --- a/data/CaCO3_sg62_Aragonite.ncmat
 +++ b/data/CaCO3_sg62_Aragonite.ncmat
-@@ -1,151 +1,173 @@
+@@ -1,151 +1,179 @@
  NCMAT v8
  #
 -# Aragonite (CaCO3)
@@ -46,9 +46,10 @@ index 792ef42..b52f66e 100644
 +# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
 +# have too many modes below 5meV, so that the mean squared displacements at
 +# 293K are 0.0126Aa^2 (Ca), 0.0127Aa^2 (C) and 0.0181Aa^2 (O), while the
-+# structure reference gives 0.008Aa^2, 0.008Aa^2 and 0.012Aa^2. The
-+# measured entropy [4] implies phonon energies 3.3% higher than those of
-+# the curves at 298K.
++# structure reference gives 0.008Aa^2, 0.008Aa^2 and 0.012Aa^2, and the
++# heat capacity at 30K is 63% above the measured one [6]. The measured
++# entropy [4] implies phonon energies 3.3% higher than those of the curves
++# at 298K.
  #
  # References:
  #  [1]: "First principles phonon calculations in materials science",
@@ -73,11 +74,16 @@ index 792ef42..b52f66e 100644
 +#       Bulletin 2131 (1995), https://doi.org/10.3133/b2131
 +#  [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
 +#       https://www.materialsproject.org/materials/mp-4626
++#  [6]: Staveley, L. A. K. and Linford, R. G., "The heat capacity and
++#       entropy of calcite and aragonite, and their interpretation",
++#       Journal of Chemical Thermodynamics 1 (1969) 1,
++#       https://doi.org/10.1016/0021-9614(69)90031-7
 +#
 +# The shapes of the anisotropic displacements (uij) were calculated with
 +# Phonopy for 293K, from the force constants of the Materials Project for
-+# mp-4626 [5]. Only the shapes are used, the magnitudes of the displacements
-+# follow from the VDOS curves.
++# mp-4626 [5], on a dense mesh of q-points (43x49x31) as the lowest branch
++# is slightly unstable near Gamma. Only the shapes are used, the magnitudes
++# of the displacements follow from the VDOS curves.
  #
  @CELL
 -  lengths 5.74181 4.96062 7.97006
@@ -91,10 +97,10 @@ index 792ef42..b52f66e 100644
 -  C 0.0849 3/4 0.7619
 -  O 0.0871 0.5262 0.6804
 -  O 0.0956 3/4 0.9224
-+  C 1/4 .7619 .9151 uij 0.00878 0.009937 0.01098 0 0 0.0002473
-+  Ca 1/4 .415 .7596 uij 0.0109 0.00972 0.01355 0 0 0.001549
-+  O 1/4 .9224 .9044 uij 0.01918 0.009572 0.01705 0 0 -0.001018
-+  O .4738 .6804 .9129 uij 0.01011 0.01539 0.01738 0.002927 -0.0002145 0.001968
++  C 1/4 .7619 .9151 uij 0.008953 0.01029 0.007973 0 0 0.0002413
++  Ca 1/4 .415 .7596 uij 0.01106 0.01007 0.01054 0 0 0.001528
++  O 1/4 .9224 .9044 uij 0.01943 0.009922 0.01405 0 0 -0.001022
++  O .4738 .6804 .9129 uij 0.01023 0.01573 0.01436 0.00288 -0.0002025 0.001976
  @DYNINFO
 -  element  Ca
 +  element C
@@ -300,7 +306,7 @@ index 792ef42..b52f66e 100644
 +     .00245626 .00157877 .00091618 .000475203 .000216767 8.69304e-05 3.00836e-05
 +     9.08261e-06 2.33133e-06 5.21314e-07 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 7a9f702..9635a47 100644
+index 40aaebc..b5202ef 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -19,7 +19,7 @@ Be_sg194.ncmat: identical
@@ -319,7 +325,7 @@ index 7a9f702..9635a47 100644
 -All 102 compared files identical.
 +All 101 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 3d0d38e..7217ecd 100755
+index 4dd55b1..d3c73b7 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
