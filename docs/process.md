@@ -9,7 +9,9 @@ was done and why.
 
 - **Maintainer** (a human): decides, and checks in now and then. Anything
   needing a decision is collected for the next check-in (and noted in
-  [STATUS.md](../STATUS.md)), while work goes on with other materials.
+  [STATUS.md](../STATUS.md)). While the maintainer is away, work goes on
+  with other agreed materials. During a discussion, the manager answers
+  and waits.
 - **Manager** (an AI agent): keeps the overview, writes the specification
   for each material, reviews the work, keeps tooling and docs up to date,
   and commits. For the campaign over the standard data library, the

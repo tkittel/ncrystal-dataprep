@@ -167,6 +167,10 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
 - AI agents: never commit anything without an explicit go-ahead. The
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).
+- When the maintainer asks a question or is discussing, answer it (with
+  suggestions where useful) and wait. A question is never a go-ahead. New
+  work, including subagents and long scripts, starts only on an explicit
+  go-ahead for that work.
 
 ## AI agents: attribution
 
