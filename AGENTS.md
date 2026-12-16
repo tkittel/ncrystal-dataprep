@@ -161,6 +161,11 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   there is no other way (then digitise them with `fetch.digitised`, say so
   in the README of the material, and tell the maintainer).
 - Papers (PDFs) are never committed: they are only used to check things.
+  Cite the publication itself (authors, journal, year, DOI), never where a
+  copy, notes or extracted tables are kept, nor anything else that is not
+  public. Assume the maintainer can get any paper: when one is needed, ask
+  for it (and add it to [PAPERS_WANTED.md](PAPERS_WANTED.md)) rather than
+  making do without it.
 - Never refer to commit hashes in commit messages or in texts. They only
   appear in the version records written by `record_versions`.
 - The marker word for work-in-progress notes (as in NCrystal) is not used

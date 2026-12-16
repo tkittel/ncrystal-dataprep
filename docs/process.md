@@ -145,7 +145,7 @@ was done and why.
   [FILE_NAMES.md](../FILE_NAMES.md).
 - Mistakes found in COD, AMCSD, Materials Project or other sources go into
   [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md), with the evidence.
-- Papers we cannot get go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
+- Papers we need but do not have go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
   with what we need from them. Meanwhile, go on with what is possible.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
