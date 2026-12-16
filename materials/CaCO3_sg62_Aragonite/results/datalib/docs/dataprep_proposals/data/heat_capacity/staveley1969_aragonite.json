@@ -1,0 +1,10 @@
+{
+ "id": "staveley1969_aragonite",
+ "origin": "L. A. K. Staveley and R. G. Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed values, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3)",
+ "url": "https://doi.org/10.1016/0021-9614(69)90031-7",
+ "doi": "10.1016/0021-9614(69)90031-7",
+ "terms": "publication-values",
+ "note": "Cp of aragonite (CaCO3, orthorhombic, metastable) per mol of atoms (the values in cal/(K mol CaCO3) times 4.184/5)",
+ "temperature_K": [30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290],
+ "cp_J_per_mol_K": [0.5523, 1.3255, 2.379, 3.6016, 4.7714, 5.8651, 6.8743, 7.7965, 8.6316, 9.3847, 10.0625, 10.6692, 11.2131, 11.7068, 12.1545, 12.5687, 12.9578, 13.3219, 13.6775, 14.0206, 14.3595, 14.6942, 15.0247, 15.3511, 15.6649, 15.9661, 16.2507]
+}

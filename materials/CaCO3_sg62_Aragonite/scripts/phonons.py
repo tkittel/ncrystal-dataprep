@@ -66,6 +66,21 @@ def main():
         rot, shift = phonons.match_setting( ph, info() )
         r = phonons.analyse( ph, temperature = 293.0, sites = sites,
                              rotation = rot, shift = shift )
+        if key == 'mp':
+            # The lowest TA branch is imaginary near Gamma along a* and c*
+            # (to -0.17 THz), so the msd and uij of phonopy need a denser
+            # mesh (on 15x17x11 the Ca U33 is 28% too large). The element
+            # curves are kept from the default mesh.
+            d = phonons.analyse( ph, temperature = 293.0, sites = sites,
+                                 rotation = rot, shift = shift,
+                                 length = 240.0 )
+            r['uij_mesh'] = d['mesh']
+            r['sites'] = d['sites']
+            r['curves'] = { k : v for k, v in r['curves'].items()
+                            if '[' not in k } | {
+                k : v for k, v in d['curves'].items() if '[' in k }
+            for el, v in d['elements'].items():
+                r['elements'][el]['msd'] = v['msd']
         r['cell'] = ph.unitcell.cell.round( 5 ).tolist()
         phonons.write_curves( out / f'vdos_{key}.txt', r, title )
         del r['curves']

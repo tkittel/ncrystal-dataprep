@@ -24,10 +24,11 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # of the uij choices, VDOS curves (of the file, and from phonondb, also per
-# principal axis of the displacements), msd and heat capacity against
-# measurements, and total cross sections of the old and new file. Also a
-# check of the uij orientation with independent structure factors, and the
-# validation data for ncrystal-datalib.
+# principal axis of the displacements), msd, heat capacity and single
+# crystal total cross sections against measurements, and total cross
+# sections of the old and new file. Also a check of the uij orientation with
+# independent structure factors, and the validation data for
+# ncrystal-datalib.
 
 import json
 
@@ -40,12 +41,41 @@ fn = 'MgF2_sg136_MagnesiumFlouride.ncmat'
 janaf_table = 'F-072'
 fractions = { 'Mg' : 1 / 3, 'F' : 2 / 3 }
 exfor_sets = ( '21660023', '21660011' )
+a, c = 4.6213, 3.0519
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
                / fn ) )
+
+def vdos_files():
+    # The VDOS candidates (the new file has the curves of the old one).
+    return ( ( compare.old( 'phonondb 2018 and OCLIMAX (Ramic), also in the '
+                            'new file' ), files()[1][1] ),
+             ( compare.candidate( 'phonondb (PBEsol, current version)' ),
+               files()[2][1] ) )
+
+# Displacements (Aa^2) of J. P. Vidal, G. Vidal-Valat, M. Galtier and K.
+# Kurki-Suonio, Acta Cryst. A 37 (1981) 826, Table 2: X-ray (300K) and
+# neutron (G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584, temperature
+# not given there) values, as U11=U22, U33, U12 of Mg (0,0,0) and F (x,x,0).
+vidal = { 'X-ray' : { 'Mg' : ( 0.0054, 0.0039, -0.0005 ),
+                      'F' : ( 0.0084, 0.0069, -0.0033 ) },
+          'neutron' : { 'Mg' : ( 0.0053, 0.0036, -0.0004 ),
+                        'F' : ( 0.0087, 0.0062, -0.0034 ) } }
+
+# Isotropic X-ray displacements of W. H. Baur, Acta Cryst. B 32 (1976) 2200,
+# Table 4 (beta11, beta33 x1e4, beta12=0), with a=4.6213, c=3.0519Aa.
+baur1976 = { 'Mg' : ( 71, 158 ), 'F' : ( 96, 215 ) }
+
+def ueq( u11, u33 ):
+    return ( 2 * u11 + u33 ) / 3
+
+def baur1976_ueq( el ):
+    b11, b33 = baur1976[el]
+    return ueq( 1e-4 * b11 * a**2 / ( 2 * np.pi**2 ),
+                1e-4 * b33 * c**2 / ( 2 * np.pi**2 ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -185,12 +215,12 @@ def plot_vdos( plt ):
     f = matutils.subdir( 'results' ) / fn
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
+    ( lo, _ ), ( lc, _ ) = vdos_files()
+    so, sc = compare.styles( [ lo, lc ] )
     for ax, el in zip( axs, ( 'F', 'Mg' ), strict = True ):
         Ef, gf = compare.full_vdos( f, el )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2018 '
-                 'and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = lo, **so )
+        ax.plot( 1e3 * E, ph[el] / 1e3, label = lc, **sc )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.legend( frameon = False, fontsize = 8 )
@@ -227,35 +257,126 @@ def msd_at( f, t ):
     return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
 
 def plot_msd( plt ):
-    # msd of F against the Rietveld refinements of M. Simoni et al., J. Chem.
+    # msd against the Rietveld refinements of M. Simoni et al., J. Chem.
     # Phys. 163 (2025) 164503, Table VI (u2, F in MgF2, neutron powder
-    # diffraction), and the displacements of the COD entries at room
-    # temperature (Ueq).
+    # diffraction), the single crystal Ueq of Vidal et al. 1981 (X-ray at
+    # 300K and neutron, plotted at 300K) and Baur 1976 (X-ray, room
+    # temperature, plotted at 293K), and the Ueq of the COD entries.
     simoni = ( ( 10, 56 ), ( 50, 52 ), ( 100, 56 ), ( 150, 64 ), ( 200, 72 ),
                ( 250, 81 ), ( 280, 89 ), ( 320, 96 ), ( 370, 108 ) )
     T = np.linspace( 10, 600, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
-    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.2 ),
+    vf = vdos_files()
+    msd = [ [ msd_at( f, t ) for t in T ] for _, f in vf ]
+    points = (
+        ( 'Vidal et al. 1981, neutron (Vidal-Valat et al. 1979)', 300,
+          lambda el: ueq( *vidal['neutron'][el][:2] ), 'o' ),
+        ( 'Vidal et al. 1981, X-ray', 300,
+          lambda el: ueq( *vidal['X-ray'][el][:2] ), 'd' ),
+        ( 'Baur 1976, X-ray', 293, baur1976_ueq, 'v' ),
+        ( 'COD 9007534 (Baur and Khan 1971), X-ray', 293,
+          lambda el: { 'Mg' : 0.00813, 'F' : 0.01225 }[el], 's' ),
+        ( 'COD 9007434 (Baur 1956), X-ray', 293,
+          lambda el: { 'Mg' : 0.00887, 'F' : 0.01267 }[el], '^' ) )
+    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 4.0 ),
                              layout = 'constrained', sharey = True )
-    for ax, el in zip( axs, ( 'F', 'Mg' ), strict = True ):
-        for lbl, m in msd.items():
-            ax.plot( T, [ x[el] for x in m ], lw = 1, label = lbl )
+    for k, ( ax, el ) in enumerate( zip( axs, ( 'F', 'Mg' ), strict = True ) ):
+        last = k == 1
+        for ( lbl, _ ), m, st in zip( vf, msd, compare.styles(
+                [ lb for lb, _ in vf ] ), strict = True ):
+            ax.plot( T, [ x[el] for x in m ], label = lbl if last else None,
+                     **st )
         if el == 'F':
             ax.errorbar( [ s[0] for s in simoni ],
                          [ 1e-4 * s[1] for s in simoni ], 2e-4, fmt = 'o',
-                         ms = 3, color = 'C2', label = 'Simoni et al. 2025' )
-        for lbl, ueq, m in ( ( 'COD 9007534', { 'Mg' : 0.00813,
-                                                 'F' : 0.01225 }, 'C3s' ),
-                             ( 'COD 9007434', { 'Mg' : 0.00887,
-                                                 'F' : 0.01267 }, 'C4^' ) ):
-            ax.plot( [ 293 ], [ ueq[el] ], m, ms = 4, label = lbl )
+                         ms = 3, color = 'k', label = compare.measured(
+                             'Simoni et al. 2025, neutron powder' ) )
+        for lbl, t, f, mk in points:
+            ax.plot( [ t ], [ f( el ) ], mk, ms = 5, mfc = 'none',
+                     color = 'k', label = ( compare.measured( lbl ) if last
+                                            else None ) )
         ax.set_title( el, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 600 )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 6 )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
     plots.save( fig, 'msd.svg' )
+    for lbl, t, f, _ in points[:3]:
+        print( f'{lbl}: Ueq Mg {f( "Mg" ):.5f}, F {f( "F" ):.5f} Aa^2, '
+               'msd of the file at that T: ' + ', '.join(
+                   f'{el} {v:.5f}' for el, v in msd_at( vf[0][1], t )
+                   .items() ) )
+    for lbl, u in vidal.items():
+        for el, ( u11, u33, u12 ) in u.items():
+            e = ( u11 - u12, u11 + u12, u33 )
+            print( f'{lbl} uij {el}: eigenvalues [1-10] {e[0]:.4f}, [110] '
+                   f'{e[1]:.4f}, [001] {e[2]:.4f}, anisotropy '
+                   f'{matutils.anisotropy( e ):.2f}' )
+
+# Single crystal MgF2 of J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and
+# P. Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003: Table 3 (fit of eq. 7,
+# Sigma = A lambda + Sigma_fa (1 - exp(-(B/lambda^2 + D/lambda^4))), lambda in
+# nm, A in 1/(m nm), Sigma_fa in 1/m, B in 1e-3 nm^2, D in 1e-5 nm^4), and
+# N = 3.071 MgF2 per (barn m) (Table 2). A is the mean Sigma/lambda of the
+# data with lambda >= 0.8nm. Wavelength ranges of the data from the text.
+barker = { 293 : { 'A' : ( 6.32, 0.13 ), 'fa' : 32.8, 'B' : 3.68, 'D' : 0.72,
+                   'wl' : ( 0.15, 2.0 ) },
+           77 : { 'A' : ( 1.49, 0.07 ), 'fa' : 32.8, 'B' : 0.35, 'D' : 2.85,
+                  'wl' : ( 0.1, 1.5 ) } }
+barker_N = 3.071
+
+def barker_fit( T, wl ):
+    # Fit of Barker et al. in barn/atom (wl in nm).
+    p = barker[T]
+    s = p['A'][0] * wl + p['fa'] * ( 1 - np.exp(
+        -( 1e-3 * p['B'] / wl**2 + 1e-5 * p['D'] / wl**4 ) ) )
+    return s / barker_N / 3
+
+def plot_barker( plt ):
+    # Total cross sections without Bragg scattering (single crystal) of the
+    # VDOS candidates against the fits of Barker et al. 2008 (black), and
+    # Sigma/lambda at long wavelengths against their A (with its error).
+    fig, axs = plt.subplots( 2, 2, figsize = ( 6.4, 5.6 ),
+                             layout = 'constrained' )
+    vf = vdos_files()
+    sts = compare.styles( [ lb for lb, _ in vf ] )
+    for row, T in zip( axs, ( 293, 77 ), strict = True ):
+        p = barker[T]
+        wl = np.linspace( 0.1, 2.0, 400 )
+        wlm = np.linspace( p['wl'][0], p['wl'][1], 300 )
+        for ( lbl, f ), st in zip( vf, sts, strict = True ):
+            m = NC.load( f'{f};temp={T}K;bragg=0' )
+            xs = compare.total_xs( m, 10 * wl )
+            row[0].plot( wl, xs, label = lbl if T == 77 else None, **st )
+            sel = wl >= 0.6
+            row[1].plot( wl[sel], xs[sel] / wl[sel], **st )
+            lw = wl[ wl >= 0.8 ][ wl[ wl >= 0.8 ] <= p['wl'][1] ]
+            sl = np.mean( compare.total_xs( m, 10 * lw ) / lw ) * 3
+            am, ae = ( x / barker_N for x in p['A'] )
+            print( f'{T}K, {lbl}: mean sigma/lambda for {lw[0]:.1f}-'
+                   f'{lw[-1]:.1f}nm {sl:.3f} barn/nm per MgF2 (Barker et al.'
+                   f' {am:.3f}+-{ae:.3f})' )
+        row[0].plot( wlm, barker_fit( T, wlm ), 'k', lw = 1,
+                     label = None if T != 77 else compare.measured(
+                         'Barker et al. 2008, single crystal: fit of Table 3'
+                         ' (left), A for lambda>=0.8nm (right)' ) )
+        A, dA = ( x / barker_N / 3 for x in p['A'] )
+        row[1].plot( [ 0.8, p['wl'][1] ], [ A, A ], 'k', lw = 1 )
+        row[1].fill_between( [ 0.8, p['wl'][1] ], A - dA, A + dA,
+                             color = '0.8', lw = 0 )
+        row[0].set_title( f'{T}K', loc = 'left' )
+        row[0].set_ylabel( 'Total cross section [barn/atom]' )
+        row[0].set_xlim( 0.1, 2.0 )
+        row[0].set_ylim( 0, None )
+        row[1].set_ylabel( 'Cross section / wavelength\n'
+                           '[barn/(atom nm)]' )
+        row[1].set_xlim( 0.6, 2.0 )
+        row[1].set_ylim( 0, None )
+    for ax in axs[1]:
+        ax.set_xlabel( 'Neutron wavelength [nm]' )
+    fig.legend( loc = 'outside lower center', frameon = False, fontsize = 6 )
+    plots.save( fig, 'xs_barker.svg' )
 
 def plot_cv():
     _, dev = compare.plot_cv( files()[1:], janaf_table, 1536, natoms = 3 )
@@ -365,6 +486,7 @@ def main():
     plot_vdos( plt )
     plot_vdos_axes( plt )
     plot_msd( plt )
+    plot_barker( plt )
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )

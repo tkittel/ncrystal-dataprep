@@ -29,6 +29,9 @@ NCMAT v8
 #    of Alloys. Editors: K.-H. Hellwege, J. L. Olsen
 #    DOI: https://dx.doi.org/10.1007/b19988
 #
+# It is the distribution calculated in [2] from force constants fitted to
+# the phonons measured at 120K.
+#
 # The measured entropies of [1] show that the phonon energies of this curve
 # are right near 150K, about 3% too low from 20 to 60K, and about 7% too
 # high at room temperature (anharmonicity and thermal expansion), where the
@@ -36,10 +39,13 @@ NCMAT v8
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
-# Reference:
+# References:
 #  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
 #       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
 #       (1994) 385, https://doi.org/10.1063/1.555945
+#  [2]: J. R. D. Copley and B. N. Brockhouse, "Crystal dynamics of
+#       rubidium. I. Measurements and harmonic analysis", Can. J. Phys. 51
+#       (1973) 657, https://doi.org/10.1139/p73-087
 #
 @CELL
   cubic 5.7

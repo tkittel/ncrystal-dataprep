@@ -1,0 +1,84 @@
+NCMAT v8
+#
+# Potassium (K, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 337K.
+#
+# Structure converted from:
+#
+#    "Compression and polymorphism of potassium to 400 kbar"
+#    Liu, L. [Journal of Physics and Chemistry of Solids 47, 1986]
+#    DOI: https://dx.doi.org/10.1016/0022-3697(86)90073-9
+#    Crystallography Open Database entry 9011970
+#    https://www.crystallography.net/cod/9011970.html
+#
+# That entry has a=5.328Aa at zero pressure: the molar volume of K at 296K
+# (45.55cm3/mol, M. S. Anderson and C. A. Swenson, Phys. Rev. B 28 (1983)
+# 5395) used in that paper. The thermal expansion measured in [2] gives
+# a=5.3269Aa at 293.15K. NCrystal does not model thermal expansion: from
+# 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa, Barrett 1956, entry
+# 9011007 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011007.html
+#    https://www.materialsproject.org/materials/mp-58
+#
+# The VDOS curve is that of:
+#
+#    Landolt-Boernstein - Group III Condensed Matter, Volume 13A (1981)
+#    Metals: Phonon States of Elements. Electron States and Fermi Surfaces
+#    of Alloys. Editors: K.-H. Hellwege, J. L. Olsen
+#    DOI: https://dx.doi.org/10.1007/b19988
+#
+# (which agrees with the force constant model fitted to the phonons
+# measured at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev.
+# 150 (1966) 487), with its energies scaled by 0.88, the mean ratio of the
+# phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
+# phonon energies 2% higher than this curve at 298K and up to 10% higher at
+# 50 to 100K, where it is too soft. Its mean squared displacement at 293K,
+# 0.168Aa^2, is within the uncertainty of the measured Debye-Waller factor,
+# B=12(2)Aa^2 [4] (0.15(3)Aa^2).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
+#       (1994) 385, https://doi.org/10.1063/1.555945
+#  [2]: D. R. Schouten and C. A. Swenson, "Linear-thermal-expansion
+#       measurements on potassium metal from 2 to 320 K", Phys. Rev. B 10
+#       (1974) 2175, https://doi.org/10.1103/PhysRevB.10.2175
+#  [3]: W. J. L. Buyers and R. A. Cowley, "Crystal dynamics of potassium.
+#       II. The anharmonic effects", Phys. Rev. 180 (1969) 755,
+#       https://doi.org/10.1103/PhysRev.180.755
+#  [4]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 5.328
+@SPACEGROUP
+  229
+@ATOMSITES
+  K 0 0 0
+@DYNINFO
+  element K
+  fraction 1
+  type vdos
+  vdos_egrid 0.000568832 0.0087852952
+  vdos_density .00432642 .00573373 .00707023 .00957669 .0125834 .0153963
+     .0182025 .0210202 .0241069 .027865 .0315045 .0351739 .0405996 .0453368
+     .0500914 .0555908 .0619319 .0680619 .0768355 .0840553 .0937659 .104609
+     .123521 .163715 .169315 .174916 .180038 .185769 .192784 .19939 .206113
+     .211465 .219012 .225955 .23353 .240952 .248623 .258541 .266893 .273939 .28408
+     .292923 .304065 .315271 .326539 .337783 .351577 .364825 .379621 .396505
+     .412007 .345455 .320669 .306538 .294773 .28552 .278317 .272749 .268956
+     .266692 .263835 .262607 .262832 .2618 .263554 .264789 .266761 .270057 .272455
+     .274372 .279559 .285922 .292888 .301092 .311413 .322397 .336275 .357661
+     .387556 .42123 .428725 .422165 .416456 .409817 .403673 .397692 .393503
+     .388624 .385016 .379511 .375738 .370871 .367263 .36244 .357652 .352356
+     .346352 .339016 .334232 .331759 .329548 .327349 .328174 .328196 .329869
+     .331622 .334306 .338723 .345291 .352968 .363905 .380559 .400637 .426996
+     .470681 .52175 .637614 .66645 .711234 .822816 1 .732258 .607836 .514916
+     .449658 .382555 .324967 .267942 .184365 .0345542 0

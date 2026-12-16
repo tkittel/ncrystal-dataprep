@@ -57,8 +57,8 @@ Review findings, checked:
 - DFT Ti peak at about 9 meV against 14 meV measured: confirmed. The first
   peak of the neutron-weighted DOS of phonondb is at 10.5 meV, while Lan
   et al. 2015 measured it at 14 meV at 300K; the TA energies at X and Z
-  are 8.25 and 10.47 meV against 12.77 and 15.25 meV measured (Traylor et
-  al. 1971, as given in Table II of Lan et al.).
+  are 8.25 and 10.47 meV against 12.75(13) and 15.29(29) meV measured
+  (Traylor et al. 1971, Table V).
 - Bragg too low at short wavelengths: the stdlib file gives 15% less Bragg
   scattering at 0.8-1 Aa (293K) than the proposed file.
 - Wrong phase range: confirmed. NIST-JANAF (table O-043) has rutile as
@@ -85,9 +85,13 @@ Review findings, checked:
   Mesh 17x17x27, 8 slightly imaginary modes (lowest -0.25 THz), stable on
   a coarser mesh.
 - NIST-JANAF table O-043 (rutile): Cp and S.
-- T. Lan et al., Phys. Rev. B 92, 054304 (2015) (arXiv 1502.04667): Table
-  II, TA energies at 300K (from Traylor et al. 1971), and the measured
-  DOS (peak of the TA modes at 14 meV, read from the text).
+- J. G. Traylor, H. G. Smith, R. M. Nicklow, M. K. Wilkinson, Phys. Rev.
+  B 3, 3457 (1971): Table V, phonon energies at Gamma, X, M and Z
+  measured at 300K (inelastic neutron scattering). The dispersion curves
+  are only in figures (Figs. 5, 6).
+- T. Lan et al., Phys. Rev. B 92, 054304 (2015) (arXiv 1502.04667): the
+  measured DOS (peak of the TA modes at 14 meV, read from the text). Their
+  Table II repeats the TA energies of Traylor et al. (within 0.3%).
 - EXFOR: no total cross sections of TiO2. Searched (all processes) for
   `TIO2|TI-O2|RUTILE|TITAN.*OXID` and `22-TI-CMP`: Dunning 1935
   (12634020, one thermal point of an unspecified TiO2 sample) and Guber
@@ -132,7 +136,15 @@ The old curves (phonondb 2018 and OCLIMAX) start at 4.5 meV, below which
 NCrystal extrapolates them as E^2 with a high density, and their Ti
 modes are softer than those of the current phonondb. The current
 phonondb curves are better, but still too soft: their TA modes are 1.46
-(Z) to 1.55 (X) times below those measured at 300K. These modes are
+(Z) to 1.55 (X) times below those measured at 300K, and so are the lowest
+optical modes at Gamma, except B1g (Traylor et al., Table V):
+
+| Gamma mode [meV] | B1u | B1g | A2u (TO) | Eu (TO) |
+| --- | --- | --- | --- | --- |
+| phonondb | 9.48 | 17.29 | 7.71 | 11.84 |
+| proposed (mapped) | 14.22 | 21.74 | 11.56 | 17.20 |
+| measured at 300K | 14.02(24) | 17.56(39) | 21.41(22) | 23.41(31) |
+ These modes are
 strongly anharmonic: they soften to instability on expansion in
 quasiharmonic calculations, but stiffen with temperature in
 measurements and in molecular dynamics (Lan et al. 2015), so a harmonic
@@ -147,10 +159,11 @@ independent: msd of Ti and O within 2% of Howard's Ueq, entropy within
 1.3% in phonon energy from 100 to 1000K (2.3% at 1500K, where Cp is
 anharmonic), Cv/Cp-1 between -0.03 and +0.03 up to 1000K (old file: +0.19
 at 100K). The mapped TA energies at X and Z are 12.4 and 15.7 meV
-(measured 12.77 and 15.25).
+(measured 12.75 and 15.29).
 
 The mapping is crude: it compresses the modes between 16.5 and 43.8 meV
-by 17%, and the first peak of the neutron-weighted DOS (broadened by 1.5
+by 17% (B1g at Gamma ends 24% too high, A2u and Eu stay 26-46% low), and
+the first peak of the neutron-weighted DOS (broadened by 1.5
 meV) is at 16.8 meV instead of the measured 14 meV. With a scale of 1.33
 (the ratio of the measured to the calculated peak) the taper must extend
 to 95 meV and Ti gets 0.0072 Aa^2. `output/TiO2_sg136_Rutile_unscaled.ncmat`
@@ -201,7 +214,7 @@ Lowest (TA) energies at the zone boundary [meV]:
 | MACE-MP-0b3, harmonic | 10.20 | 9.48 | 9.25 | 8.62 | 9.94 | 0 |
 | MACE-MP-0a small, harmonic | 12.61 | 13.00 | 8.97 | 12.37 | 13.12 | 0 |
 | MACE-MP-0b3, MD at 300K | 13.03 | 13.69 | 11.09 | 13.01 | 12.45 | 0 |
-| measured at 300K (Traylor) | 12.77 | 15.25 | 12.15 | | | |
+| measured at 300K (Traylor) | 12.75(13) | 15.29(29) | 12.14(29), 12.65(23) | | | |
 
 ![Harmonic VDOS of the potentials](results/plots/mlip_harmonic.svg)
 
@@ -213,7 +226,7 @@ beyond what a universal potential gets right. MACE-MP-0b3 is closest to
 phonondb (within -9 to +24% except at M) and stable, so it was used for
 the MD. In the MD the TA modes stiffen by 28% (X), 44% (Z) and 20% (M),
 as Lan et al. found with AIMD: 2% above the measured energy at X, 9-10%
-below at M and Z. Ti uij of the MD (U11, U33, U12: 0.0066, 0.0053, -0.0002
+below at M and Z (12.14 and 15.29 meV). Ti uij of the MD (U11, U33, U12: 0.0066, 0.0053, -0.0002
 Aa^2) agree with Howard 1991 (0.0068, 0.0046, -0.0004), unlike phonondb
 (0.0136, 0.0081); O: 0.0061, 0.0048, -0.0026 (measured 0.0052, 0.0035,
 -0.0020).
@@ -293,11 +306,12 @@ capacity and the phonondb VDOS curves.
   (MD below about 20 meV, phonondb above) or MD with a potential closer
   to DFT for the optical modes could be tried; MD at 1373K against the
   measured DOS of Lan et al. was not done.
-- The dispersion tables of Traylor et al. 1971 were not available as
-  numbers (`PAPERS_WANTED.md`); with them the TA modes could be checked
-  branch by branch.
+- The dispersion of Traylor et al. 1971 is only in figures (Figs. 5, 6),
+  so the TA modes are checked at X, Z and M only. Their tables (said to
+  be available from the authors) were never published.
 - The TA energy at M is ambiguous (phonondb has two low branches, 6.7 and
-  8.5 meV, against 12.15 measured), so only X and Z are used.
+  8.5 meV, Traylor et al. LA and TA at 12.14 and TA at 12.65 meV), so
+  only X and Z are used.
 
 ## References
 

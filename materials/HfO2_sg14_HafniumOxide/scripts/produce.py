@@ -23,10 +23,10 @@
 
 
 # Writes HfO2_sg14_HafniumOxide.ncmat: the cell of Ruh and Corfield (1970,
-# COD 9013470) with the atomic positions of COD 1528988 (those of Hann et
-# al. 1985), VDOS curves of the earlier file, and shapes of the
-# displacements (uij) from phonondb (scripts/phonons.py). Also output/ with
-# the VDOS curves of phonondb instead, for comparisons only.
+# COD 9013470) with the atomic positions of the combined neutron and X-ray
+# refinement of Pathak et al. (2020), VDOS curves of the earlier file, and
+# shapes of the displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/ with the VDOS curves of phonondb instead, for comparisons only.
 
 import json
 
@@ -53,17 +53,19 @@ Lattice parameters of:
    Crystallography Open Database entry 9013470
    https://www.crystallography.net/cod/9013470.html
 
-with the atomic positions of entry 1528988 of the Crystallography Open
-Database, which are those of the X-ray powder refinement of:
+with the atomic positions of the combined refinement of synchrotron X-ray
+and neutron powder diffraction data at 295K (Table 2) of:
 
-   "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray
-    Powder Diffraction Data"
-   Hann, R. E., Suitch, P. R. and Pentecost, J. L. [Journal of the American
-   Ceramic Society 68, 1985]
-   DOI: https://dx.doi.org/10.1111/j.1151-2916.1985.tb11534.x
+   "Crystal structure of monoclinic hafnia (HfO2) revisited with
+    synchrotron X-ray, neutron diffraction and first-principles
+    calculations"
+   Pathak, S., Das, P., Das, T., Mandal, G., Joseph, B., Sahu, M.,
+   Kaushik, S. D. and Siruguri, V. [Acta Crystallographica C 76, 2020]
+   DOI: https://dx.doi.org/10.1107/S2053229620013960
 
-That refinement has nearly the same cell (a=5.117Aa, b=5.175Aa, c=5.291Aa,
-beta=99.22).
+That study has a cell with a 0.2% smaller volume (a=5.11447Aa,
+b=5.16819Aa, c=5.29000Aa, beta=99.2109) than the X-ray studies of Ruh and
+Corfield and of others.
 
 This crystal structure is also compatible with structure obtained from:
 
@@ -96,9 +98,15 @@ absorption as 1/v, which underestimates it above about 0.15eV (below
 
 compatible = ( 'https://www.materialsproject.org/materials/mp-352', )
 
-# Positions of COD 1528988.
-sites = { 'Hf' : ( .2755, .0397, .208 ), 'O1' : ( .0742, .3316, .3467 ),
-          'O2' : ( .4487, .7581, .4801 ) }
+# Positions of the combined refinement of Pathak et al. 2020 (Table 2).
+sites = { 'Hf' : ( .27490, .04019, .20838 ), 'O1' : ( .0670, .3273, .3428 ),
+          'O2' : ( .4512, .7558, .4840 ) }
+# Positions of Hann et al. 1985 (as in COD 1528988), for comparisons.
+hann = { 'Hf' : ( .2755, .0397, .208 ), 'O1' : ( .0742, .3316, .3467 ),
+         'O2' : ( .4487, .7581, .4801 ) }
+# Cell of Pathak et al. 2020 (synchrotron, Table 2), for comparisons.
+cell_pathak = { 'a' : 5.11447, 'b' : 5.16819, 'c' : 5.29000, 'alpha' : 90,
+                'beta' : 99.2109, 'gamma' : 90 }
 
 def uij( site ):
     # Rounded to 4 digits.

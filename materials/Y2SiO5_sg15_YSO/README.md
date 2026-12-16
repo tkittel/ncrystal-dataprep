@@ -17,7 +17,8 @@
   wrong "also compatible" entries replaced, dead phonondb address, tool
   name and OCLIMAX authors fixed.
 - VDOS curves unchanged (the current phonondb curves give 20-25% smaller
-  msd: a decision for the maintainer, see Dynamics).
+  msd: a decision for the maintainer, see Dynamics). The only measured
+  heat capacity (Sun et al. 2009, from 473K) can not tell them apart.
 
 ## Review of the existing file
 
@@ -49,6 +50,16 @@ from about 1950 to 2070C (2343K is 2070C), see Open issues.
   b=6.721, c=12.49 Aa, beta=102.65). Cell used.
 - COD 1001838: Michel et al., C. R. Acad. Sci. Paris B 264, 397 (1967).
   Compared only.
+- Z. Sun, M. Li, Y. Zhou, J. Eur. Ceram. Soc. 29, 551 (2009): Cp of a
+  sintered polycrystal (98% dense, 3 mol% LiYO2 added), laser flash
+  against graphite, about 470 to 1170K. The points are only in Fig. 4;
+  the fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K), is
+  compared. No uncertainties given.
+- A. Mirzai, A. Ahadi, S. Melin, P. A. T. Olsson, Mech. Mater. 154,
+  103739 (2021): DFT (PBE) cell, 3.3% too large, no positions. Its Table
+  2 quotes the single-crystal cell of O'Bryan et al. 1988 (a=14.37,
+  b=6.71, c=10.40 Aa, beta=122.19, V=848.65 Aa^3, 0.5% below the cell
+  used), not used (O'Bryan et al. not read).
 - mp-3520 (CC BY 4.0), CIF and phonon DOS (pheasy).
 - phonondb mp-3520 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b.
@@ -105,10 +116,19 @@ have nearly the same shape as those of the current phonondb entry
 ![msd](results/plots/msd.svg)
 
 The file is softer, as expected of the larger PBE cell. No measured
-heat capacity, ADPs or neutron spectra of Y2SiO5 were found to decide
-between them. The curves are kept; `output/Y2SiO5_sg15_YSO.ncmat` has the
-phonondb curves instead, for comparison. The MP (pheasy) total VDOS is
-shown as a third calculation.
+ADPs or neutron spectra of Y2SiO5 were found to decide between them. The
+only measured heat capacity starts at 473K (Sun et al. 2009), where the
+Cv of the two differ by 0.5% (172.3 and 171.4 J/(K mol Y2SiO5)), and by
+0.3% or less above 673K:
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+Against the fit of Sun et al., both are 4% above Cp at 473K (Cp must
+exceed Cv, so the low end of the data is doubtful), within 0.2% at 673K,
+and 3 and 5% below at 873 and 1073K (Cp - Cv and anharmonicity).
+The curves are kept; `output/Y2SiO5_sg15_YSO.ncmat` has the phonondb
+curves instead, for comparison (not proposed). The MP (pheasy) total VDOS
+is shown as a third calculation.
 
 ## Validation
 
@@ -125,9 +145,11 @@ curves.
 - VDOS curves of the file or of the current phonondb entry (20-25%
   smaller msd at 293K): for the maintainer.
 - No modern refinement with positions and displacements, and no heat
-  capacity, were found (see PAPERS_WANTED.md).
+  capacity below 470K, were found (see PAPERS_WANTED.md).
 - Melting point (2343K) and the X1 to X2 transition (about 1190C) are not
-  verified against a primary source.
+  verified against a primary source. Sun et al. 2009 quote a melting
+  point of 1950C (2223K) from Levin et al. 1969, and about 1173K for the
+  transition.
 - The file name uses an acronym (see FILE_NAMES.md).
 - At 20K NCrystal warns that the uij shape of O (O2: largest/smallest msd
   4.78 at 293K) is only reproduced up to 4.07 by the VDOS: the shapes are
@@ -137,6 +159,10 @@ curves.
 
 - B. A. Maksimov, V. V. Ilyukhin, Yu. A. Kharitonov, N. V. Belov,
   Kristallografiya 15, 926 (1970), COD 1542007.
+- Z. Sun, M. Li, Y. Zhou, J. Eur. Ceram. Soc. 29, 551 (2009),
+  https://doi.org/10.1016/j.jeurceramsoc.2008.07.026
+- A. Mirzai, A. Ahadi, S. Melin, P. A. T. Olsson, Mech. Mater. 154,
+  103739 (2021), https://doi.org/10.1016/j.mechmat.2020.103739
 - A. Togo, phonondb, mp-3520,
   https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

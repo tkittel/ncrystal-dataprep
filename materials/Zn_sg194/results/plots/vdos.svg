@@ -310,7 +310,7 @@ L 347.63286 116.408656
 L 348.902463 120.453913 
 L 350.172066 149.113725 
 L 350.172066 149.113725 
-" clip-path="url(#pc45f81d88e)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" clip-path="url(#pc45f81d88e)" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_16">
     <path d="M 44.197701 149.113725 
@@ -415,7 +415,7 @@ L 347.347856 138.039393
 L 353.177666 147.770361 
 L 359.007477 149.10375 
 L 364.837288 149.113725 
-" clip-path="url(#pc45f81d88e)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#pc45f81d88e)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="patch_3">
     <path d="M 44.197701 149.113725 
@@ -439,22 +439,22 @@ L 452.284448 3.00024
    </g>
    <g id="legend_1">
     <g id="line2d_17">
-     <path d="M 301.926635 13.63149 
-L 308.926635 13.63149 
-L 315.926635 13.63149 
-" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+     <path d="M 135.081635 13.63149 
+L 142.081635 13.63149 
+L 149.081635 13.63149 
+" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_8">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="321.526635" y="16.08149" transform="rotate(-0 321.526635 16.08149)">old file (digitised, Landolt-Boernstein)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="154.681635" y="16.08149" transform="rotate(-0 154.681635 16.08149)">OLD, in stdlib of NCrystal 4.4.6: Landolt-Boernstein VDOS (kept), uij shape of Nuss 2010</text>
     </g>
     <g id="line2d_18">
-     <path d="M 301.926635 25.601217 
-L 308.926635 25.601217 
-L 315.926635 25.601217 
-" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+     <path d="M 135.081635 25.601217 
+L 142.081635 25.601217 
+L 149.081635 25.601217 
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_9">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="321.526635" y="28.051217" transform="rotate(-0 321.526635 28.051217)">new file (own DFPT)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="154.681635" y="28.051217" transform="rotate(-0 154.681635 28.051217)">not proposed: own DFPT (PBE, unstable at qz=c*/2)</text>
     </g>
    </g>
   </g>

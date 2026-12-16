@@ -22,8 +22,8 @@
 ################################################################################
 
 # The data file: structure of Catti et al. 1995 (COD 9006330) with the uij of
-# H (Mg and O were refined isotropically), and the VDOS curves of the earlier
-# file (all phonon calculations found for Mg(OH)2 are unstable, so no
+# Desgranges et al. 1996 (single crystal, 298K), and the VDOS curves of the
+# earlier file (all phonon calculations found for Mg(OH)2 are unstable, so no
 # replacement is proposed). Also data files with the phonondb curves, for
 # comparisons only.
 
@@ -35,11 +35,15 @@ hall = 456 # spglib's number of the setting
 cell = { 'a' : 3.14979, 'b' : 3.14979, 'c' : 4.7702, 'alpha' : 90,
          'beta' : 90, 'gamma' : 120 }
 spacegroup = 164
-# Sites and uij (U11 U22 U33 U12 U13 U23) of COD 9006330:
-sites = { 'Mg' : ( ( 0, 0, 0 ), None ),
-          'O' : ( ( 1/3, 2/3, 0.2203 ), None ),
-          'H' : ( ( 1/3, 2/3, 0.413 ),
-                  ( 0.04192, 0.04192, 0.01039, 0.02096, 0, 0 ) ) }
+# Sites of COD 9006330, and uij (U11 U22 U33 U12 U13 U23) from u11 and u33
+# (1e-4 Aa^2) of L. Desgranges et al., Acta Cryst. B 52 (1996) 82, Table 2
+# (one H site, 298K):
+def _uij( u11, u33 ):
+    return ( u11 * 1e-4, u11 * 1e-4, u33 * 1e-4, u11 * 5e-5, 0, 0 )
+
+sites = { 'Mg' : ( ( 0, 0, 0 ), _uij( 61, 165 ) ),
+          'O' : ( ( 1/3, 2/3, 0.2203 ), _uij( 74, 133 ) ),
+          'H' : ( ( 1/3, 2/3, 0.413 ), _uij( 484, 181 ) ) }
 
 header = """
 Magnesium hydroxide, Mg(OH)2 (brucite, trigonal, SG-164 / P-3m1)
@@ -62,10 +66,9 @@ This crystal structure is also compatible with structure obtained from:
 
 COMPATIBLE
 
-The anisotropic displacements (uij) of H are those measured [4]. Only their
-shape is used, the magnitude of the displacements follows from the VDOS
-curves. Mg and O were refined with isotropic displacements, so no uij are
-given for them.
+The anisotropic displacements (uij) are those measured by single crystal
+neutron diffraction at 298K, with one H site [6]. Only their shapes are used,
+the magnitudes of the displacements follow from the VDOS curves.
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
@@ -74,8 +77,11 @@ imaginary modes), and these curves are too soft: they start at 11meV, below
 which NCrystal extrapolates them as E^2, the measured entropy [5] implies
 phonon energies {sd} higher at 298K, and the mean squared displacements at
 293K are {mh}Aa^2 (H), {mo}Aa^2 (O) and {mmg}Aa^2 (Mg), while neutron
-diffraction [4] gives 0.0314Aa^2 (H, Ueq), 0.0053Aa^2 (O) and 0.0055Aa^2
-(Mg).
+diffraction gives Ueq of 0.038Aa^2 (H, or 0.030Aa^2 for each of three split
+H sites), 0.009Aa^2 (O) and 0.010Aa^2 (Mg) [6], and 0.031Aa^2 (H), 0.005Aa^2
+(O) and 0.005Aa^2 (Mg) [4]. From 70 to 298K, the measured Ueq [6] grow by
+0.0103Aa^2 (H), 0.0029Aa^2 (O) and 0.0031Aa^2 (Mg), and these msd by
+{dh}Aa^2, {do}Aa^2 and {dmg}Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -93,15 +99,18 @@ References:
  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), tables H-057, Mg-008
       and H-064, https://doi.org/10.18434/T42S31
+ [6]: Desgranges, L., Calvarin, G. and Chevrier, G., "Interlayer
+      Interactions in M(OH)2: A Neutron Diffraction Study of Mg(OH)2", Acta
+      Crystallographica B 52 (1996) 82,
+      https://doi.org/10.1107/S0108768195008275
 """
 
 compatible = ( 'https://www.crystallography.net/cod/1000054.html',
                'https://www.materialsproject.org/materials/mp-30247' )
 
 def site_list():
-    # (element, x, y, z[, uij]) of the sites.
-    return [ ( lbl, *p, *( [ review.symmetrised_uij( u, p, cell, hall ) ]
-                           if u else [] ) )
+    # (element, x, y, z, uij) of the sites.
+    return [ ( lbl, *p, review.symmetrised_uij( u, p, cell, hall ) )
              for lbl, ( p, u ) in sites.items() ]
 
 def composer( text ):
@@ -119,12 +128,22 @@ def softening( c, t = 298.15 ):
 def tdec():
     return review.decomposition_temperature( 'H-057', ( 'Mg-008', 'H-064' ) )
 
+def msd_rise( c, t1, t2 ):
+    # Rise of the msd (Aa^2, 4 decimals as text) per element of a composer
+    # from t1 to t2 (K).
+    m = [ { ai.atomData.displayLabel() : ai.msd for ai in c.load(
+        f'temp={t}K;comp=bragg' ).info.atominfos } for t in ( t1, t2 ) ]
+    return { e : f'{m[1][e] - m[0][e]:.4f}' for e in m[0] }
+
 def text():
-    m = review.msd( review.with_curves( composer( '' ), old() ) )
+    c = review.with_curves( composer( '' ), old() )
+    m = review.msd( c )
+    d = msd_rise( c, 70, 298 )
     return header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).format(
             tdec = f'{tdec():.0f}'[:-1] + '0', sd = f'{softening( old() ):.0%}',
-            mh = m['H'], mo = m['O'], mmg = m['Mg'] )
+            mh = m['H'], mo = m['O'], mmg = m['Mg'], dh = d['H'],
+            do = d['O'], dmg = d['Mg'] )
 
 def main():
     matutils.write_ncmat( review.with_curves( composer( text() ), old() ),

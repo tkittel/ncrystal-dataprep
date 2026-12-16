@@ -6,7 +6,8 @@
   synchrotron X-ray, 293K, a=10.6050 Aa), the best refinement of the C-type
   oxides in COD.
 - **uij added** for the three sites: shapes of the displacements at 293K
-  from phonondb (PBEsol phonons of mp-812).
+  from phonondb (PBEsol phonons of mp-812). The measured uij of Maslen et
+  al. (not in COD) have the same signs and similar shapes.
 - **Upper limit of the phase** 2538K (C to B transition, Konings et al.
   2014) instead of 2688K (about the melting point, 2686K).
 - Header: drops COD 1541744 from the compatible entries (its Ho-O
@@ -14,6 +15,10 @@
   addresses, replaces the dead phonondb address, adds a note that the
   paramagnetic scattering of Ho3+ is not included.
 - VDOS curves unchanged (phonondb agrees within 2% in mean energies).
+  Cv agrees within 2.3% from 50 to 350K with the lattice part of Cp of
+  Justice et al. 1969 for Dy2O3 and Er2O3, interpolated to Ho2O3 (phonondb
+  13% low at 25K). Ho msd at 293K is 13% above the measured Ueq of Maslen
+  et al. (O -5%).
 
 ## Review of the existing file
 
@@ -22,8 +27,10 @@ The file cites COD 2101512: E. N. Maslen, V. A. Streltsov and N. Ishizawa,
 oxides", Acta Cryst. B 52 (1996) 414. The entry has a=10.6050(10) Aa at
 293K (the abstract gives 10.606(2)), Ho1 at (1/4,1/4,1/4), Ho2 at
 (-0.03199,0,1/4) and O at (0.3908,0.1516,0.3798). The file has the same
-structure in another setting. It agrees with the series of C-type oxides
-(below), so it is kept.
+structure in another setting. The positions are those of the
+synchrotron data (Table 2 of the paper), the cell that of the Mo Ka data
+(text, from 40 reflections), the abstract has the synchrotron cell. It
+agrees with the series of C-type oxides (below), so it is kept.
 
 The "also compatible" list had COD 1541744 and 2106880, each followed by a
 stray "other", and mp-812:
@@ -48,6 +55,9 @@ Repository.
 
 ## Sources
 
+- E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
+  414, doi:10.1107/S0108768195013371: positions and uij at 293K (Table 2,
+  uij typed into `scripts/plots.py`), distances (Table 3).
 - COD 2101512, 2106880, 1541744 (CC0), mp-812 (CC BY 4.0).
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-812:
   https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f
@@ -58,6 +68,11 @@ Repository.
   Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256: Table 88
   (Cp fit above 298.15K, S(298.15K)=156.38 J/(K mol), transition and
   melting temperatures), typed into `scripts/plots.py`.
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, doi:10.1021/j100722a010: lattice part of Cp of
+  Dy2O3 and Er2O3 from 5 to 350K (Table IV, interpolated linearly in Z
+  between the measured Gd2O3 and Lu2O3), typed into `scripts/plots.py`.
+  Their mean is used for Ho2O3, as in that interpolation.
 - EXFOR 30224006 (R. L. Zimmerman, L. Q. Amaral and R. Fulfaro, Nucl.
   Phys. A 95 (1967) 683) and 12123002 (R. Schermer, private
   communication, 1964): total cross sections of Ho from Ho2O3 powders,
@@ -77,7 +92,7 @@ Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
 | --- | --- | --- | --- | --- | --- |
-| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K / mp-2345 | 2.2981 | 2.2615, 2.2773, 2.3546 | 2.2978 |
+| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K | 2.2979 | 2.2536, 2.2885, 2.3496 | 2.2972 |
 | Ho2O3 | 10.6050 | Maslen et al. 1996, 293K (COD 2101512) | 2.2833 | 2.2439, 2.2694, 2.3374 | 2.2836 |
 | Y2O3 | 10.604 | Ferreira et al. 2006, 295K (COD 1513300) | 2.2866 | 2.2425, 2.2733, 2.3279 | 2.2812 |
 | Tm2O3 | 10.4908 | Blanusa et al. 2000 (COD 1520870) / mp-1767 | 2.2603 | 2.2229, 2.2412, 2.3134 | 2.2592 |
@@ -89,26 +104,45 @@ Checks of the method and the series:
   contraction: 0.066, 0.057 and 0.049 Aa in a per step in atomic number),
   and Y2O3 sits on Ho2O3, as Y3+ and Ho3+ have nearly the same size.
 - In the precise refinements, Ln(8b)-O equals the mean Ln(24d)-O within
-  0.005 Aa (Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from Zeler et al.
-  2.2392/2.2392). Rejected structures break this: COD 1539592 (Dy, the old
-  file) 2.2504/2.2985, COD 1520870 (Tm, the old file) 2.2298/2.2679, COD
-  7205917 (Y, the old file) 2.3701/2.2755.
+  0.005 Aa (Dy 2.2979/2.2972, Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from
+  Zeler et al. 2.2392/2.2392). Rejected structures break this: COD 1539592
+  (Dy, the old file) 2.2504/2.2985, COD 1520870 (Tm, the old file)
+  2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa.
+  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
+  (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
   independent structure factors (below).
+- Maslen et al. 1996 (Acta Cryst. B 52, 414, Table 2) refined anisotropic
+  uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
+  crystals). All their off-diagonal terms have the signs of phonondb, and
+  8b is elongated along [111] in both, more so in the measurement (U12/U11
+  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  change Bragg cross sections by 0.02-0.04% on average.
+- Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
+  293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
+  19%, 22% and 13% above, phonondb 30%, 12% and 8% above. For O (0.00483,
+  0.00510, 0.00543 Aa^2) the files are +18%, +4% and -5%, phonondb +10%, +2%
+  and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
+  7.5-9.2 and small, strongly absorbing crystals, so they may well be low
+  for the cations.
 - The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
   msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
   4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. The entropy of Lu2O3 (no crystal-field levels)
-  favours the curves of the files: S(298.15K) 109.68 J/(K mol) from the
-  file, 108.23 from phonondb, 109.96 measured (Konings et al. 2014).
+  the low-energy part. The heat capacity of Lu2O3 (no crystal-field levels,
+  Justice et al. 1969) favours the curves of the files: Cv within 2.1% of
+  the measured Cp from 25 to 350K (-4.7% at 20K), phonondb -19% at 20K and
+  -6.5% at 30K, and S(298.15K) 109.68 J/(K mol) from the file, 108.23 from
+  phonondb, 109.96 measured. So do the lattice parts of Cp that Justice et
+  al. derive for Dy2O3 and Tm2O3 (and Ho2O3 between Dy2O3 and Er2O3):
+  files -8 to -4% at 25K and within 2.4% from 50 to 350K, phonondb 13-14%
+  low at 25K.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -118,8 +152,10 @@ The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
 agree with the current phonondb calculation (`vdos.svg`; mean energies Ho
 17.87/18.13 meV, O 50.63/50.88 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Ho 0.00363, O 0.00517 Aa^2 (phonondb
-in NCrystal: 0.00347, 0.00511). No measured displacements of Ho2O3 were
-found (Maslen et al. 1996 has them, but COD 2101512 does not).
+in NCrystal: 0.00347, 0.00511). Maslen et al. measured Ueq of 0.00322 (Ho,
+8b and 24d weighted 1:3) and 0.00543 Aa^2 (O) at 293K (`msd.svg`): the
+file is 13% above and 5% below, phonondb 8% above and 6% below. The heat
+capacity favours the file (below), so the curves are kept.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -137,7 +173,10 @@ with the operations of Ia-3 from spglib: they agree with NCrystal to
 1e-11, while with the off-diagonal uij of O negated the largest relative
 deviation is 0.8 or more. The uij change Bragg cross sections by only
 0.04-0.06% on average (`uij.svg`), as the displacements are small and only
-moderately anisotropic.
+moderately anisotropic. The measured uij of Maslen et al. (Table 2) have
+the same signs, 8b more elongated along [111] (U12/U11 0.17, phonondb
+0.14), 24d slightly more anisotropic (U23/U11 -0.12, phonondb -0.05). With
+them instead, Bragg cross sections change by 0.04% on average.
 
 ![uij compared](results/plots/uij.svg)
 
@@ -147,9 +186,13 @@ Heat capacity and entropy (`thermo.svg`): Cp and S of Ho2O3 include large
 contributions of the crystal-field levels of Ho3+, absent from the VDOS.
 At 298.15K the measured S is 156.38 J/(K mol) against 112.1 from the file
 (the difference, 44 J/(K mol), is below 2R ln 17 = 47 J/(K mol) for the
-17 levels of Ho3+), Cp 114.98 against Cv 101.95. These data cannot check
-the VDOS; Lu2O3 (no crystal-field levels) is the lattice reference of the
-series and agrees within 0.3% in S.
+17 levels of Ho3+), Cp 114.98 against Cv 101.95. Justice et al. 1969
+(Table IV) estimate the lattice part of Cp of Dy2O3 and Er2O3,
+interpolated in Z between the measured Cp of Gd2O3 and Lu2O3 (no
+crystal-field levels). Against their mean, for Ho2O3, Cv of the file is
+-7.6% at 25K, +0.6% at 50K, -0.4% at 100K, -1.9% at 300K (Cp-Cv is about
+1% there). phonondb: -13.1%, -2.0%, -1.4%, -2.1%. Lu2O3, measured, agrees
+within 2.1% from 25 to 350K and 0.3% in S(298.15K).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -181,5 +224,7 @@ Validation data for ncrystal-datalib: the phonondb VDOS curves
 
 - Paramagnetic scattering of Ho3+ (about 25 barn per Ho at 25 meV) is not
   in NCrystal: only noted in the header.
-- Maslen et al. 1996 (anisotropic displacements of Ho2O3 at 293K) would
-  check the phonondb uij (PAPERS_WANTED.md).
+- uij shapes from phonondb (used, as for the whole series) or the
+  measured ones of Maslen et al. 1996 (Bragg cross sections 0.04% apart).
+- Ho msd at 293K is 13% above the X-ray Ueq of Maslen et al., while the
+  heat capacity favours the VDOS of the file.

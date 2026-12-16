@@ -23,11 +23,11 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, Ln-O distances, VDOS curves (of the file, of
-# phonondb and of the Materials Project), msd, heat capacity and entropy,
-# total cross sections of the old and new file, and measured total cross
-# sections of Lu against the 1/v absorption. Also a check of the uij
-# orientation with independent structure factors, and the validation data
+# with and without uij, Ln-O distances, VDOS curves (of the file, of phonondb
+# and of the Materials Project), msd, heat capacity and entropy against
+# measurements, total cross sections of the old and new file, and measured
+# total cross sections of Lu against the 1/v absorption. Also a check of the
+# uij orientation with independent structure factors, and the validation data
 # for ncrystal-datalib.
 
 import json
@@ -35,7 +35,7 @@ import json
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 fn = 'Lu2O3_sg206_LutetiumOxide.ncmat'
 el = 'Lu'
@@ -53,11 +53,48 @@ konings_cp = ( 122.4593, 7.29001e-3, 2.03414e6 )
 exfor_sets = ( ( '21025004', 'Brunner and Widder 1967' ),
                ( '30224021', 'Zimmerman et al. 1967' ) )
 
+# Cp and S (cal/(K mol) of Lu2O3, smoothed from the measurements) of B. H.
+# Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys. Chem. 73
+# (1969) 333, doi:10.1021/j100722a010, Table II. Lu3+ has no crystal-field
+# levels: Cp is that of the lattice.
+CAL = 4.184 # J, thermochemical calorie
+justice_T = ( 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100,
+              110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230,
+              240, 250, 260, 270, 273.15, 280, 290, 298.15, 300, 310, 320,
+              330, 340, 350 )
+justice_lu_cp = ( 0.011, 0.077, 0.225, 0.489, 0.955, 1.563, 2.257, 2.980,
+                  3.704, 4.416, 5.780, 7.064, 8.280, 9.444, 10.569, 11.666,
+                  12.739, 13.787, 14.798, 15.761, 16.66, 17.50, 18.27, 18.99,
+                  19.65, 20.29, 20.89, 21.45, 21.98, 22.47, 22.91, 23.31,
+                  23.43, 23.68, 24.04, 24.32, 24.39, 24.72, 25.03, 25.30,
+                  25.54, 25.76 )
+justice_lu_s = ( 0.003, 0.022, 0.080, 0.176, 0.332, 0.558, 0.850, 1.199,
+                 1.592, 2.019, 2.946, 3.934, 4.958, 6.001, 7.054, 8.113,
+                 9.174, 10.236, 11.295, 12.349, 13.395, 14.431, 15.453,
+                 16.460, 17.452, 18.426, 19.384, 20.325, 21.249, 22.156,
+                 23.046, 23.918, 24.190, 24.773, 25.610, 26.281, 26.431,
+                 27.236, 28.026, 28.801, 29.560, 30.303 )
+cf = ''
+ref_cp = ( justice_T, justice_lu_cp, 'Cp' )
+justice_cp = [ ( justice_T, justice_lu_cp, compare.measured(
+    'Cp, Justice et al. 1969 (Table II)' ), 'o' ) ]
+justice_s = ( justice_T, justice_lu_s, compare.measured(
+    'S, Justice et al. 1969 (Table II)' ) )
+
+
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
                / fn ) )
+
+def dyn():
+    # VDOS candidates (label, data file): the curves of the old file, kept in
+    # the new one, and those of phonondb.
+    return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
+               matutils.subdir( 'output' ) / fn ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -210,21 +247,23 @@ def plot_vdos( plt ):
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.5 * n ), sharex = True,
                              layout = 'constrained' )
     tot_file, tot_ph = 0.0, 0.0
+    ( lo, so ), ( lc, sc ) = zip( [ d[0] for d in dyn() ],
+                                  compare.styles( [ d[0] for d in dyn() ] ),
+                                  strict = True )
     for ax, e, w in zip( axs, ( el, 'O' ), ( 0.4, 0.6 ), strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = lo, **so )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = lc, **sc )
         tot_file = tot_file + w * np.interp( E, Ef, gf, right = 0.0 )
         tot_ph = tot_ph + w * ph[e]
         ax.set_title( e, loc = 'left' )
     Em, gm, am = compare.mp_phonon_dos( mpid )
-    axs[2].plot( 1e3 * E, tot_file / 1e3, lw = 1, label = 'file, '
-                 f'(2 {el} + 3 O)/5' )
-    axs[2].plot( 1e3 * E, tot_ph / 1e3, lw = 1, label = 'phonondb' )
-    axs[2].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
-        f'Materials Project (mp-{mpid}, own cell a={am:.3f}Aa)' ) )
+    axs[2].plot( 1e3 * E, tot_file / 1e3, **so )
+    axs[2].plot( 1e3 * E, tot_ph / 1e3, **sc )
+    lm = compare.candidate( f'Materials Project (mp-{mpid}, own cell '
+                            f'a={am:.3f}Aa), total only' )
+    axs[2].plot( 1e3 * Em, gm / 1e3, label = lm,
+                 **compare.styles( [ lc, lm ] )[1] )
     axs[2].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
@@ -234,29 +273,11 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 85 )
     plots.save( fig, 'vdos.svg' )
 
-def msd_at( f, t ):
-    info = NC.createInfo( f'{f};temp={t}K' )
-    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
-
-def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files() }
+def plot_msd():
+    # msd of the VDOS candidates (no measured displacements known).
     ph = phonondb()['elements']
-    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.2 ),
-                             layout = 'constrained', sharey = True )
-    for ax, e in zip( axs, ( el, 'O' ), strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '--', '-', ':' ),
-                                   strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        ax.set_title( e, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'msd.svg' )
+    review.plot_msd( dyn(), ( el, 'O' ), [], [ ( 'phonondb (phonopy)', 293, {
+        e : v['msd'] for e, v in ph.items() } ) ], tmax = 800 )
 
 def thermo( f, T ):
     # Harmonic Cv and S of a data file per mol of formula units.
@@ -268,29 +289,50 @@ def thermo( f, T ):
                               in curves ) for t in T ] ) )
 
 def plot_thermo( plt ):
-    # Harmonic Cv and S of the files against Cp (fit above 298.15K) and S at
-    # 298.15K adopted by Konings et al. 2014 (Table 88), per mol of Lu2O3.
-    # Lu3+ (4f14) has no crystal-field levels: Cp and S are of the lattice.
+    # Harmonic Cv and S of the VDOS candidates per mol of formula units,
+    # against Cp (fit above 298.15K) and S(298.15K) adopted by Konings et al.
+    # 2014 (Table 88) and the data of Justice et al. 1969 (justice_cp,
+    # justice_s), with Cv/Cp-1 against the lattice Cp of ref_cp.
     T = np.linspace( 5, 1500, 300 )
     Tk = np.linspace( 298.15, 1500, 100 )
     c0, c1, c2 = konings_cp
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+    Tr = np.asarray( ref_cp[0], dtype = float )
+    cr = CAL * np.asarray( ref_cp[1] )
+    sel = Tr >= 20 # below, the values are too uncertain
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.4 ),
                              layout = 'constrained' )
-    for lbl, f in files():
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ d[0] for d in dyn() ] ), strict = True ):
         cv, s = thermo( f, T )
-        axs[0].plot( T, cv, lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( T, s, lw = 1, label = f'S, {lbl}' )
+        axs[0].plot( T, cv, label = f'Cv, {lbl}', **st )
+        axs[2].plot( T, s, label = f'S, {lbl}', **st )
+        r = thermo( f, Tr[sel] )[0] / cr[sel] - 1
+        axs[1].plot( Tr[sel], r, marker = 'o', ms = 3, **st )
+        print( f'{lbl}: Cv / {ref_cp[2]} - 1 at ' + ', '.join(
+            f'{t:g}K {v:+.1%}' for t, v in zip( Tr[sel], r, strict = True ) ) )
     axs[0].plot( Tk, c0 + c1 * Tk - c2 / Tk**2, 'k--', lw = 1,
-                 label = 'Cp, Konings et al. 2014' )
-    axs[1].plot( [ 298.15 ], [ konings_s298 ], 'ko', ms = 4,
-                 label = 'S(298.15K), Konings et al. 2014' )
+                 label = compare.measured( f'Cp, Konings et al. 2014{cf}' ) )
+    for Tj, cj, lbl, mk in justice_cp:
+        axs[0].plot( Tj, CAL * np.asarray( cj ), mk, ms = 3, mfc = 'none',
+                     color = 'k', label = lbl )
+    if justice_s:
+        axs[2].plot( justice_s[0], CAL * np.asarray( justice_s[1] ), 'o',
+                     ms = 3, mfc = 'none', color = 'k', label = justice_s[2] )
+    else:
+        axs[2].plot( [ 298.15 ], [ konings_s298 ], 'ko', ms = 4,
+                     label = compare.measured( 'S(298.15K), Konings et al. '
+                                               f'2014{cf}' ) )
     axs[0].set_ylabel( 'Heat capacity [J/(K mol)]' )
-    axs[1].set_ylabel( 'Entropy [J/(K mol)]' )
-    axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].set_xlim( 0, 1500 )
+    axs[1].set_ylabel( f'Cv / {ref_cp[2]} - 1' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlim( 0, 360 )
+    axs[2].set_ylabel( 'Entropy [J/(K mol)]' )
     for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+    for ax in ( axs[0], axs[2] ):
+        ax.set_xlim( 0, 1500 )
         ax.set_ylim( 0, None )
-        ax.legend( frameon = False, fontsize = 7 )
+        ax.legend( frameon = False, fontsize = 6 )
     axs[0].set_title( f'{el}2O3, per mol of formula units' )
     plots.save( fig, 'thermo.svg' )
 
@@ -357,6 +399,20 @@ def export():
                      'partial DOS with phonopy in ncrystal-dataprep '
                      f'(materials/{fn.removesuffix( ".ncmat" )})' ),
         'energy_eV' : E, 'density' : ph[e] } for e in ( el, 'O' ) ] )
+    compare.export_cp(
+        'justice1969_Lu2O3', justice_T,
+        [ round( CAL * c / 5, 4 ) for c in justice_lu_cp ],
+        origin = ( 'B. H. Justice, E. F. Westrum Jr., E. Chang and R. '
+                   'Radebaugh, "Thermophysical properties of the lanthanide '
+                   'oxides. IV. Heat capacities and thermodynamic properties '
+                   'of thulium(III) and lutetium(III) oxides. Electronic '
+                   'energy levels of several lanthanide(III) ions", J. Phys. '
+                   'Chem. 73 (1969) 333, Table II (smoothed values)' ),
+        url = 'https://doi.org/10.1021/j100722a010',
+        doi = '10.1021/j100722a010', terms = 'publication-values',
+        note = ( 'Cp of C-type Lu2O3 per mol of atoms (the values of the '
+                 'table, in cal/(K mol) of Lu2O3, times 4.184/5). Adiabatic '
+                 'calorimetry from 6 to 350K, error below 0.1% above 30K' ) )
 
 def summary():
     for lbl, f in files():
@@ -386,7 +442,7 @@ def main():
     plot_uij( plt )
     check_uij()
     plot_vdos( plt )
-    plot_msd( plt )
+    plot_msd()
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )

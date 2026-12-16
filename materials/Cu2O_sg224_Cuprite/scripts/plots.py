@@ -26,7 +26,8 @@
 # unscaled and scaled), entropy and heat capacity against NIST-JANAF, msd
 # against the measured displacements, and total cross sections of the old
 # and new file. Also a check of the uij orientation with independent
-# structure factors, and the validation data for ncrystal-datalib.
+# structure factors, the elastic constants of the calculations against the
+# measured ones, and the validation data for ncrystal-datalib.
 
 import json
 
@@ -35,13 +36,16 @@ import numpy as np
 import produce
 from produce import a, fn, fractions, uij_cu
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, phonons, plots
 
 janaf_table = 'Cu-019'
 uuid = '68971256-6919-4e62-96cd-8c806ce3f528'
 elements = ( 'Cu', 'O' )
 # Kirfel and Eichhorn 1990 (COD 9007497), room temperature: Ueq (Aa^2).
 kirfel_ueq = { 'Cu' : 0.0190, 'O' : 0.0188 }
+# Hallberg and Hanson 1970, elastic constants (GPa) as quoted in Table I of
+# Gupta et al. 2014.
+hallberg = { 'C11' : 121, 'C12' : 105, 'C44' : 10.9 }
 
 def files():
     out = matutils.subdir( 'output' )
@@ -299,6 +303,43 @@ def taper_check():
                f'{s:.3f}, msd at 293K Cu {m["Cu"]:.4f}, O {m["O"]:.4f}' )
     produce.e1, produce.e2 = e
 
+def elastic( ph ):
+    # Elastic constants (GPa) of a cubic calculation from the acoustic slopes
+    # at q=0.002/Aa along [100] and [110] (the three modes of smallest
+    # |frequency|, classified by the direction of the mass-weighted mean
+    # displacement). C' is (C11-C12)/2, C44 from both directions.
+    cell, m = ph.primitive.cell, ph.primitive.masses
+    rho = m.sum() * 1.66053907e-27 / ( abs( np.linalg.det( cell ) ) * 1e-30 )
+    h = np.sqrt( .5 )
+    dirs = ( ( ( 1, 0, 0 ), ( ( 'C44', ( 0, 1, 0 ) ), ( 'C44', ( 0, 0, 1 ) ),
+                              ( 'C11', ( 1, 0, 0 ) ) ) ),
+             ( ( h, h, 0 ), ( ( "C'", ( h, -h, 0 ) ),
+                              ( 'C44 [110]', ( 0, 0, 1 ) ),
+                              ( 'CL [110]', ( h, h, 0 ) ) ) ) )
+    out = {}
+    for d, pols in dirs:
+        ph.run_qpoints( [ cell @ ( 0.002 * np.asarray( d ) ) ],
+                        with_eigenvectors = True )
+        f, ev = ph.qpoints.frequencies[0], ph.qpoints.eigenvectors[0]
+        for b in np.argsort( np.abs( f ) )[:3]:
+            u = ( np.sqrt( m )[:, None] * ev[:, b].reshape( -1, 3 ) ).sum( 0 )
+            k = max( pols, key = lambda p: abs( np.dot( u, p[1] ) ) )[0]
+            out[k] = rho * ( f[b] * 1e12 / ( 0.002 * 1e10 ) )**2 / 1e9
+    out['C12'] = out['C11'] - 2 * out["C'"]
+    return out
+
+def elastic_check():
+    inp = matutils.subdir( 'input' )
+    print( 'Hallberg and Hanson 1970 (Gupta et al. 2014, Table I): '
+           + ', '.join( f'{k} {v} GPa' for k, v in hallberg.items() ) )
+    for lbl, ph in ( ( 'phonondb', phonons.load(
+            inp / 'phonondb_mp-361_phonopy_params.yaml.xz' ) ),
+                     ( 'Materials Project', phonons.load_mp(
+            inp / 'mp-361_force_constants.json.xz' ) ) ):
+        c = elastic( ph )
+        print( f'{lbl}: ' + ', '.join( f'{k} {v:.1f} GPa'
+                                       for k, v in sorted( c.items() ) ) )
+
 def main():
     plt = plots.plt()
     plot_structures( plt )
@@ -311,6 +352,7 @@ def main():
     export()
     summary()
     taper_check()
+    elastic_check()
 
 if __name__ == '__main__':
     main()

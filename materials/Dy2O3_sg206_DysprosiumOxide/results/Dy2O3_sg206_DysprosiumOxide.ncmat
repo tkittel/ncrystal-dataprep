@@ -4,7 +4,7 @@ NCMAT v8
 #
 # Under usual conditions this phase exists from 0 to 2223K.
 #
-# Lattice parameter (a=10.6706Aa at 293K) of:
+# Structure (a=10.6706Aa and atomic positions at 293K) of:
 #
 #    "A synchrotron X-ray study of the electron density in C-type rare earth
 #     oxides"
@@ -12,18 +12,12 @@ NCMAT v8
 #    B 52, 1996]
 #    DOI: https://dx.doi.org/10.1107/S0108768195013371
 #
-# with the atomic positions of the DFT calculation of the Materials Project:
-#
-#    https://www.materialsproject.org/materials/mp-2345
-#
-# That study also refined the positions, which are not in the
-# Crystallography Open Database. Positions of DFT calculations of the
-# Materials Project, scaled to the measured cells, agree with the refined
-# positions of Ho2O3, Y2O3 and Lu2O3 within 0.006Aa in the metal-oxygen
-# distances.
-#
 # Crystallography Open Database entry 1539592 (Antic et al. 1993, Dy2O3)
 # has a=10.63Aa, the cell of the Y1.26Dy0.74O3 sample of that study.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-2345
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
@@ -57,8 +51,8 @@ NCMAT v8
   206
 @ATOMSITES
   Dy 1/4 1/4 1/4 uij 0.003777 0.003777 0.003777 0.0005344 0.0005344 0.0005344
-  Dy .9677 0 1/4 uij 0.003344 0.003304 0.003344 0 0 -0.0001584
-  O .3912 .1515 .3794 uij 0.005393 0.005452 0.004524 -0.0002802 -0.0005316 -0.0003857
+  Dy .96837 0 1/4 uij 0.003344 0.003304 0.003344 0 0 -0.0001584
+  O .3905 .1516 .3802 uij 0.005393 0.005452 0.004524 -0.0002802 -0.0005316 -0.0003857
 @DYNINFO
   element Dy
   fraction 2/5

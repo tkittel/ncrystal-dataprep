@@ -4,22 +4,30 @@
 
 - **Structure unchanged** (Desgranges et al. 1993, COD 1001768, neutron:
   a=3.589, c=4.911 Aa, O z=0.7663, H z=0.5744, H on the 3-fold axis).
-- **uij added** for all sites, as measured (same entry): H strongly
-  flattened (U11 0.051, U33 0.0157 Aa^2), anisotropy Ca 1.35, O 0.27, H
-  0.90. Mean difference of the Bragg cross sections to the old file 5.1%
-  (293K), mainly from H.
+- **uij added** for all sites, as measured (same entry: one H site, room
+  temperature, i.e. 300K): H strongly flattened (U11 0.051, U33 0.0157
+  Aa^2), anisotropy Ca 1.35, O 0.27, H 0.90. Mean difference of the Bragg
+  cross sections to the old file 5.1% (293K), mainly from H.
 - **Header**: title typo fixed ("Ca(HO)2" -> Ca(OH)2, portlandite), phase
   range corrected ("0 to 853K" -> decomposes into CaO and water vapour at
   about 790K under 1 bar of water vapour, NIST-JANAF), all authors and the
   DOI of the reference added, dead phonondb address replaced, OCLIMAX
-  authors fixed, a note that the VDOS curves are much too soft.
+  authors fixed, a note that the VDOS curves are much too soft (msd at
+  293K, and their rise from 80 to 300K, against the measured ones).
 - **VDOS curves unchanged** (policy of this batch), but badly wrong: msd at
   293K H 0.193, O 0.0197, Ca 0.0152 Aa^2 against Ueq 0.039-0.041, 0.009-0.010
-  and 0.008-0.011 (neutron), i.e. 4.7-4.9x for H; the JANAF entropy implies
-  phonon energies 7-10% higher (100-700K).
-- **Nothing proposed**: all phonon calculations found are unstable. A stable
-  calculation (e.g. with van der Waals corrections, at the measured cell)
-  or measured INS data are needed.
+  and 0.008-0.011 (neutron), i.e. 4.7-4.9x for H (6.6x the Ueq of one site
+  when H is split over three sites). The JANAF entropy implies phonon
+  energies 7-10% higher (100-700K). From 80 to 300K the msd of the curves
+  grow 10x (H) and 2.3-2.4x (O, Ca) as much as the measured Ueq of
+  Desgranges et al. 1993. The Ueq of Ca and O have no static part, so the
+  curves give 2.1x the measured msd.
+- **Nothing proposed**: all phonon calculations found are unstable. Of
+  them, only the C2 calculation of phonondb is near the measured
+  displacements (msd at 300K 0.74-1.24x the Ueq, rise from 80 to 300K
+  0.70-1.24x), but its cell is 10% too small and its entropy too low. A
+  stable calculation (e.g. with van der Waals corrections, at the measured
+  cell) or measured INS data are needed.
 
 ## Review of the existing file
 
@@ -62,9 +70,14 @@ Review findings, checked:
 ## Sources
 
 - COD 1001768: L. Desgranges, D. Grebille, G. Calvarin, G. Chevrier, N.
-  Floquet, J.-C. Niepce, Acta Cryst. B 49, 812 (1993). Neutron (from COD
-  2101033, an entry of the same paper). Temperature not given in COD.
-  Structure and uij used. Ueq Ca 0.0076, O 0.0090, H 0.0392 Aa^2.
+  Floquet, J.-C. Niepce, Acta Cryst. B 49, 812 (1993). Single crystal
+  neutron diffraction (synthetic crystal, extinction corrected) at room
+  temperature ("300 K" in the paper, not given in COD) and 80K. COD 1001768
+  is the one-site model at 300K of Table 1, COD 1001787 the split-H model
+  at 300K of Table 3. Structure and uij used. Ueq Ca 0.0076,
+  O 0.0090, H 0.0392 Aa^2 (300K), 0.0031, 0.0038, 0.0266 (80K).
+- L. Desgranges, G. Calvarin, G. Chevrier, Acta Cryst. B 52, 82 (1996),
+  Table 5: the cells at 300 and 80K (below).
 - COD 1008781: W. R. Busing, H. A. Levy, J. Chem. Phys. 26, 563 (1957),
   neutron, anisotropic B. Ueq Ca 0.0112, O 0.0101, H 0.0413 Aa^2.
 - COD 1000045, 1529752, 9000113, 7020138: compared only.
@@ -96,6 +109,20 @@ thermal displacements fail) and leave out the imaginary modes.
 `compare.check_uij` (d>0.5 Aa, 918 hkl) agrees to 3e-13; with U11 and
 U33 of H swapped the deviation is 3.7.
 
+These are the uij of Table 1 (one H site, 300K) of Desgranges et al. 1993.
+At 80K the same model gives u11, u33 of Ca 0.0016, 0.0062, O 0.0032,
+0.0049, H 0.0346, 0.0107 Aa^2. With H split over three sites (x,2x,z)
+(occupancy 1/3, 0.30 Aa apart, x 0.3606, z -0.4238 at 300K), Table 3 gives
+for H U11 0.0353, U22 0.0374, U33 0.0162, U12 0.0187, U13 0.0025, U23
+0.0050 Aa^2 at 300K (U22=2U12 and U23=2U13 by the site symmetry: COD
+1001787 has U22=U11 and U23=-U13), and U11 0.0204, U33 0.0113, U12 0.0136,
+U13 0.0014 at 80K. Ca and O change little with that model. The paper can
+not tell whether the three sites are occupied statically or dynamically.
+The file keeps the one-site model (as do all entries compared).
+
+Cells: a 3.589(8), c 4.911(14) Aa at 300K (the file), 3.583(9), 4.894(15)
+at 80K (Desgranges et al. 1996, Table 5).
+
 ## Dynamics
 
 | | old file | phonondb P-3m1 | phonondb C2 | MP | measured |
@@ -105,8 +132,9 @@ U33 of H swapped the deviation is 3.7.
 | msd Ca at 293K [Aa^2] | 0.0152 | 0.0113 | 0.0086 | 0.0147 | 0.0076, 0.0112 |
 | phonon energies from S, 100-700K | +6.6 to +9.8% | -1.6 to +3.1% | -1.9 to -16.5% | -1.0 to +3.0% | |
 
-(Measured: Ueq of Desgranges 1993 and Busing and Levy 1957, plotted at
-293K as their temperatures are not given in COD.)
+(Calculations: msd from phonopy. The data files with their curves give H
+0.109, 0.029 and 0.101 Aa^2. Measured: Ueq of Desgranges 1993 at 300K and of
+Busing and Levy 1957, at an unknown room temperature.)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -122,6 +150,42 @@ imaginary modes. The C2 cell of phonondb is 10% too small and too stiff.
 None is good enough to replace the old curves. `output/` has data files
 with the three sets of curves, for the comparisons only.
 
+Desgranges et al. 1993 measured at 80 and 300K (Ueq in Aa^2, msd of the
+data files with the curves, from `plots.py`):
+
+| | 80K | 300K | rise |
+| --- | --- | --- | --- |
+| measured Ca, O, H (one site) | 0.0031, 0.0038, 0.0266 | 0.0076, 0.0090, 0.0392 | 0.0045, 0.0052, 0.0126 |
+| measured H (one of three split sites) | 0.0189 | 0.0294 | 0.0105 |
+| old file | 0.0051, 0.0075, 0.0709 | 0.0155, 0.0201, 0.1976 | 0.0104, 0.0126, 0.1267 |
+| phonondb P-3m1 | 0.0041, 0.0058, 0.0468 | 0.0119, 0.0138, 0.1108 | 0.0078, 0.0080, 0.0640 |
+| phonondb C2 | 0.0033, 0.0050, 0.0203 | 0.0089, 0.0112, 0.0291 | 0.0056, 0.0062, 0.0088 |
+| MP | 0.0044, 0.0060, 0.0450 | 0.0130, 0.0145, 0.1029 | 0.0086, 0.0085, 0.0579 |
+
+Busing and Levy (Table 1 of Desgranges 1993) give at 130K Ueq Ca 0.0051, O
+0.0055, H 0.0314.
+
+The rise from 80 to 300K is free of temperature-independent parts (static
+disorder, some systematic errors). For each set of curves, `plots.py`
+finds the factor s on all phonon energies and the temperature-independent
+part u0 for which u0 plus the msd of the scaled curves gives the Ueq at
+both temperatures:
+
+| | Ca: s, u0 | O: s, u0 | H one site: s, u0 | H split: s, u0 |
+| --- | --- | --- | --- | --- |
+| old file | 1.48, 0.0004 | 1.48, -0.0005 | 2.88, 0.0102 | 3.12, 0.0039 |
+| phonondb P-3m1 | 1.29, 0.0003 | 1.21, -0.0007 | 2.06, 0.0081 | 2.23, 0.0020 |
+| phonondb C2 | 1.10, 0.0003 | 1.07, -0.0008 | 0.86, 0.0028 | 0.93, -0.0031 |
+| MP | 1.35, 0.0004 | 1.24, -0.0007 | 1.97, 0.0077 | 2.13, 0.0016 |
+
+Whatever the curves, Ca and O have no static part (|u0| below 0.001), and
+a dynamic msd at 300K of 0.0073 (Ca) and 0.0095-0.0098 (O): the old curves
+give 2.1x that (energies to be scaled by 1.48). The dynamic msd of H at
+300K is 0.026-0.037, depending on the curves and the H model, against
+0.198 of the old curves (5-8x). The C2 curves come closest in every
+respect, but they are too stiff for the entropy (by 2 to 17%, 100-700K),
+and come from a cell 10% too small.
+
 ## Validation
 
 No measured total cross sections compared. Old and new file at 293.15
@@ -136,14 +200,14 @@ capacity (Ca-020).
 
 - New dynamics needed: a stable phonon calculation, or INS data (e.g. a
   measured VDOS) to validate one (`PAPERS_WANTED.md`).
-- The temperatures of the Desgranges 1993 entries (COD 1001768, 1001787)
-  are not given in COD, and the paper was not read (`PAPERS_WANTED.md`).
 
 ## References
 
 - L. Desgranges, D. Grebille, G. Calvarin, G. Chevrier, N. Floquet, J.-C.
   Niepce, Acta Cryst. B 49, 812 (1993),
   https://doi.org/10.1107/S0108768193003556, COD 1001768.
+- L. Desgranges, G. Calvarin, G. Chevrier, Acta Cryst. B 52, 82 (1996),
+  https://doi.org/10.1107/S0108768195008275
 - W. R. Busing, H. A. Levy, J. Chem. Phys. 26, 563 (1957), COD 1008781.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   Ca-020, Ca-027, H-064.

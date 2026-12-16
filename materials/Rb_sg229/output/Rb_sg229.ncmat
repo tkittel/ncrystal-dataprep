@@ -1,0 +1,77 @@
+NCMAT v8
+#
+# Rubidium (Rb, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 312K.
+#
+# Structure converted from:
+#
+#    "The rubidium transition at ~180 K"
+#    Kelly, F. M. and Pearson, W. B. [Canadian Journal of Physics 33, 1955]
+#    DOI: https://dx.doi.org/10.1139/p55-003
+#    Crystallography Open Database entry 9012876
+#    https://www.crystallography.net/cod/9012876.html
+#
+# That entry has a=5.700Aa at 297K (another sample of the same paper:
+# 5.697Aa), in agreement with the a=5.699Aa at 298K adopted in [1].
+# NCrystal does not model thermal expansion: at 78K the cell is 1.7% smaller
+# (a=5.605Aa, Barrett 1956, entry 9011009 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012879.html
+#    https://www.crystallography.net/cod/9011009.html
+#
+# The VDOS curve was calculated for NCrystal from the force constants fitted
+# in [2] to the phonons measured at 205K (Table 2 there).
+#
+# The measured entropies of [1] imply phonon energies within 1.5% of those
+# of this curve from 280 to 298K, but 4% higher at 200K and 7 to 8% higher
+# from 30 to 120K, where the curve is too soft.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
+#       (1994) 385, https://doi.org/10.1063/1.555945
+#  [2]: J. R. D. Copley and B. N. Brockhouse, "Crystal dynamics of
+#       rubidium. I. Measurements and harmonic analysis", Can. J. Phys. 51
+#       (1973) 657, https://doi.org/10.1139/p73-087
+#
+@CELL
+  cubic 5.7
+@SPACEGROUP
+  229
+@ATOMSITES
+  Rb 0 0 0
+@DYNINFO
+  element Rb
+  fraction 1
+  type vdos
+  vdos_egrid 4.4110365819023e-05 0.0058960855644761
+  vdos_density .1121547 .3216003 .5661786 .9485857 1.405312 1.957978 2.621448
+     3.256541 3.955143 5.067231 5.93339 6.883327 8.15081 9.138582 10.18986
+     11.58031 13.30182 14.50309 15.62734 17.40965 19.26088 20.01354 21.48911
+     24.19299 26.9347 28.53729 29.63317 32.08571 35.15037 38.05153r2 39.81628
+     45.26591 46.41449 50.08992 53.04107 55.49496 58.02723 60.78786 66.09156
+     69.51836 72.89651 80.24467 81.99726 89.25759 93.99106 104.4404 115.4477
+     120.1542 132.825 135.6045 131.1372 136.8463 146.22 146.5727 151.0494 150.4062
+     157.7774 167.1727 169.009 171.2143 171.39 183.096 186.4106 194.8573 202.3393
+     206.8782 222.8312 231.3076 240.4097 257.0086 275.4925 304.8838 312.7117
+     261.2637 242.4677 224.4878 213.6791 204.831 200.8569 195.3587 188.0524
+     190.5144 183.9472 181.3109 177.4207 179.8259 174.7924 169.3739 169.0753
+     169.3279 170.7076 164.5066 166.9132 173.7479 164.6634 169.2415 168.4969
+     169.5279 168.1037 165.9052 170.2644 171.8183 168.1807 175.437 175.9667
+     182.8257 178.5544 180.9893 184.1378 187.5821 195.1938 196.3397 204.2527
+     214.4858 222.9352 241.3569 251.413 248.9956 244.6108 240.0057 239.6881
+     241.7583 234.0223 232.0197 230.4563 234.5466 233.4899 228.9713 228.7483
+     224.4419 224.7148 219.9962 221.061 217.795 215.3262 220.3178 215.7546
+     213.0521 214.7722 214.9344 204.558 212.9764 203.2352 194.8357 194.5236
+     196.418 197.8815 199.0435 192.8129 191.1238 190.3009 189.8252 191.0792
+     190.8198 186.6254 188.0091 193.1115 193.3277 187.5335 200.3326 193.4142
+     197.4355 202.6676 202.8406 208.2456 209.9752 216.8937 220.0935 230.4712
+     240.5462 245.8648 270.4253 289.9699 295.375 298.2288 299.0072 305.8392
+     304.8014 323.3515 330.7456 349.7281 373.0779 383.1529 401.9625 421.4207
+     388.2985 337.0155 299.3099 280.63 260.0044 247.7241 230.7739 212.7426
+     194.6682 180.788 157.9138 130.4994 86.95639 0

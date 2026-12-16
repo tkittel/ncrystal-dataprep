@@ -24,7 +24,8 @@
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Ca-O and C-O distances, VDOS curves (of the file, of
 # phonondb and of the Materials Project), heat capacity and entropy against
-# Robie and Hemingway (1995), msd against the measured displacements, and
+# Robie and Hemingway (1995) and, below 300K, Staveley and Linford (1969),
+# msd against the measured displacements, and
 # total cross sections of the old, new and proposed file. Also a check of
 # the uij orientation with independent structure factors, and the
 # validation data for ncrystal-datalib.
@@ -264,7 +265,8 @@ def summary():
         print( f'  S at 298.15K {s:.3f} J/(K mol atoms)' )
     for key in ( 'phonondb', 'mp' ):
         d = produce.phonopy_results( key )
-        print( f'{key}: mesh {d["mesh"]}, {d["n_imaginary"]} imaginary '
+        m = f', msd and uij on {d["uij_mesh"]}' if 'uij_mesh' in d else ''
+        print( f'{key}: mesh {d["mesh"]}{m}, {d["n_imaginary"]} imaginary '
                f'frequencies (lowest {d["min_frequency_THz"]:.3f} THz), '
                f'cell {d["cell"]}' )
         for e, v in d['elements'].items():
@@ -299,6 +301,19 @@ def plot_thermo():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 298.15, 500, 700, 1000 ) ) )
 
+def plot_thermo_low():
+    T = np.asarray( produce.sl_T, dtype = float )
+    c = produce.cal / 5
+    dev = compare.plot_thermo( dyn(), T, c * np.asarray( produce.sl_cp ),
+                               c * np.asarray( produce.sl_S ),
+                               'Staveley and Linford 1969', 300,
+                               name = 'thermo_low.svg' )
+    for lbl, ( dc, ds ) in dev.items():
+        print( f'{lbl}: Cv/Cp-1 and phonon energies from entropy at',
+               ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
+                          in zip( T, dc, ds, strict = True )
+                          if t in ( 30, 50, 70, 100, 150, 200, 290 ) ) )
+
 def export():
     # Validation data for ncrystal-datalib (proposals/ of this repository).
     compare.export_cp(
@@ -310,6 +325,16 @@ def export():
         doi = '10.3133/b2131', terms = 'publication-values',
         note = ( 'Cp of aragonite (CaCO3, orthorhombic, metastable) per mol '
                  'of atoms (the values per mol of CaCO3 divided by 5)' ) )
+    compare.export_cp(
+        'staveley1969_aragonite', produce.sl_T,
+        [ round( c * produce.cal / 5, 4 ) for c in produce.sl_cp ],
+        origin = ( 'L. A. K. Staveley and R. G. Linford, J. Chem. Thermodyn. '
+                   '1 (1969) 1, Table 2 (smoothed values, adiabatic '
+                   'calorimetry, natural aragonite with 0.13 mol% SrCO3)' ),
+        url = 'https://doi.org/10.1016/0021-9614(69)90031-7',
+        doi = '10.1016/0021-9614(69)90031-7', terms = 'publication-values',
+        note = ( 'Cp of aragonite (CaCO3, orthorhombic, metastable) per mol '
+                 'of atoms (the values in cal/(K mol CaCO3) times 4.184/5)' ) )
     export_vdos()
 
 def main():
@@ -320,6 +345,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
+    plot_thermo_low()
     plot_msd( plt )
     plot_xs( plt )
     export()

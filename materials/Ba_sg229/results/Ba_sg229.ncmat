@@ -22,9 +22,12 @@ NCMAT v8
 # The Debye temperature of 89.6K is fitted to the Debye-Waller factor
 # of Ba at 280K tabulated in [1] (the values from 85 to 280K give 89.5 to
 # 90.5K), calculated there from a phonon density of states of Ba compiled in
-# [2]. The measured entropies [3] correspond to Debye temperatures of 101K
-# at 50 to 100K, 99K at 200K and 96K at 298K (where the mean squared
-# displacement would be 13% smaller than with 89.6K).
+# [2] from the phonons measured by J. Mizuki et al. (Phys. Rev. B 32 (1985)
+# 666). The model of [2] gives a mean squared displacement at 293K within 1%
+# of that of this Debye model. The measured entropies [3] correspond to
+# Debye temperatures of 101K at 50 to 100K, 99K at 200K and 96K at 298K
+# (where the mean squared displacement would be 13% smaller than with
+# 89.6K).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

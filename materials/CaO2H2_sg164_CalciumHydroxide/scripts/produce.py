@@ -62,8 +62,8 @@ This crystal structure is also compatible with structure obtained from:
 COMPATIBLE
 
 The anisotropic displacements (uij) are those measured by neutron
-diffraction [4]. Only their shapes are used, the magnitudes of the
-displacements follow from the VDOS curves.
+diffraction at room temperature, with one H site [4]. Only their shapes are
+used, the magnitudes of the displacements follow from the VDOS curves.
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
@@ -72,8 +72,10 @@ imaginary modes), and these curves are much too soft: they start at 5.0meV,
 below which NCrystal extrapolates them as E^2, the measured entropy [6]
 implies phonon energies {sd} higher at 298K, and the mean squared
 displacements at 293K are {mh}Aa^2 (H), {mo}Aa^2 (O) and {mca}Aa^2
-(Ca), while neutron diffraction [4,5] gives Ueq of about 0.04Aa^2 (H),
-0.01Aa^2 (O) and 0.01Aa^2 (Ca).
+(Ca), while neutron diffraction [4,5] gives Ueq of about 0.04Aa^2 (H, or
+0.03Aa^2 for each of three split H sites), 0.01Aa^2 (O) and 0.01Aa^2 (Ca).
+From 80 to 300K, the measured Ueq [4] grow by 0.0126Aa^2 (H), 0.0052Aa^2 (O)
+and 0.0045Aa^2 (Ca), and these msd by {dh}Aa^2, {do}Aa^2 and {dca}Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -120,12 +122,22 @@ def softening( c, t = 298.15 ):
 def tdec():
     return review.decomposition_temperature( 'Ca-020', ( 'Ca-027', 'H-064' ) )
 
+def msd_rise( c, t1, t2 ):
+    # Rise of the msd (Aa^2, 4 decimals as text) per element of a composer
+    # from t1 to t2 (K).
+    m = [ { ai.atomData.displayLabel() : ai.msd for ai in c.load(
+        f'temp={t}K;comp=bragg' ).info.atominfos } for t in ( t1, t2 ) ]
+    return { e : f'{m[1][e] - m[0][e]:.4f}' for e in m[0] }
+
 def text():
-    m = review.msd( review.with_curves( composer( '' ), old() ) )
+    c = review.with_curves( composer( '' ), old() )
+    m = review.msd( c )
+    d = msd_rise( c, 80, 300 )
     return header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).format(
             tdec = f'{tdec():.0f}'[:-1] + '0', sd = f'{softening( old() ):.0%}',
-            mh = m['H'], mo = m['O'], mca = m['Ca'] )
+            mh = m['H'], mo = m['O'], mca = m['Ca'], dh = d['H'],
+            do = d['O'], dca = d['Ca'] )
 
 def main():
     matutils.write_ncmat( review.with_curves( composer( text() ), old() ),

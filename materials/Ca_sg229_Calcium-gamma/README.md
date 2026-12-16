@@ -17,7 +17,15 @@
   true now.
 - Dynamics unchanged: Debye model with 180.7K (msd 0.0824 Aa^2 at 740K).
   It reproduces the measured entropy of beta-Ca within 1.2% in Debye
-  temperature from 716 to 800K.
+  temperature from 716 to 800K. The header now names its origin: B of
+  Peng et al. 1996 (Table 14, in the paper, not a supplement), from the
+  VDOS that Sears and Shelley 1991 compiled from the phonons of Heiroth
+  et al. 1986, measured at 726K.
+- **Proposed** (`output/Ca_sg229_Calcium-gamma.ncmat`, not applied): a
+  VDOS curve from the force constants of Heiroth et al. at 726K. Same msd
+  as the file within 0.2% at 740K, with the low transverse modes and the
+  cut-off (20.4 meV) of the measured phonons. The measured entropy
+  implies phonon energies 8% lower than this curve at 716K.
 
 ## Review of the existing file
 
@@ -55,17 +63,16 @@ inconsistent, not renamed). The title now gives both names.
 
 The Debye temperature, 180.7036K, was said to be "derived from the
 Debye-waller factor at 293K compiled in the supplement of Acta Cryst.,
-A52, p. 456-470, 1996" (Peng et al. 1996). That paper tabulates (Table 1,
-85 to 280K, the 293K value is in the deposited supplement) B factors of
-both fcc and bcc Ca, calculated from phonon densities of states compiled
-by Sears and Shelley 1991. Fitting a Debye model to the bcc values gives
-180.8K at 280K, so the file uses the bcc column (the fcc column gives
-206.6K, close to the 206.5K of the fcc file of NCrystal 1). The header
-now says so. Which density of states Sears and Shelley used for bcc Ca
-is not known here: probably one from the measurements of Heiroth et al.
-1986 (Phys. Rev. B 34, 6681, phonons of fcc and bcc Ca from
-polycrystals, analysed with Born-von Karman models). See
-PAPERS_WANTED.md.
+A52, p. 456-470, 1996" (Peng et al. 1996). That paper tabulates B
+factors of both fcc and bcc Ca (Table 1, 85 to 280K, and Table 14 for
+bcc Ca at 75 to 295K, with B(293K)=2.5996 Aa^2: not in a supplement),
+calculated from phonon densities of states compiled by Sears and Shelley
+1991. Fitting a Debye model to the bcc values gives 180.8K at 280K, so
+the file uses the bcc column (the fcc column gives 206.6K, close to the
+206.5K of the fcc file of NCrystal 1). The header now says so. Sears and
+Shelley took the density of states of bcc Ca from Heiroth et al. 1986
+(their Table 1, ref. l): phonons of bcc Ca measured at 726K on a
+polycrystal, analysed with a Born-von Karman model.
 
 ## Sources
 
@@ -82,7 +89,21 @@ PAPERS_WANTED.md.
 - L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, Acta Cryst. A52
   (1996) 456, https://doi.org/10.1107/S010876739600089X (free copy at
   https://rengroup.lbl.gov/page5/assets/1996-ACTA-A2.pdf): Table 1, B of
-  bcc Ca from 85 to 280K, typed into `scripts/plots.py`.
+  bcc Ca from 85 to 280K, typed into `scripts/plots.py`, and Table 14
+  (B(293K)=2.5996 Aa^2).
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970: Table 1, the coefficients
+  of their Debye-Waller factor model for bcc Ca (nu_m 4.97 THz, T_m 239K,
+  f_-2 5.220, f_2 0.470) and the source of its VDOS (ref. l, Heiroth et
+  al. 1986).
+- M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34
+  (1986) 6681, https://doi.org/10.1103/PhysRevB.34.6681: phonons of
+  polycrystalline Ca (purified by distillation) measured by time of
+  flight, bcc at 726 and 750K (transition taken as 721K). Force constants
+  of three-neighbour Born-von Karman fits (Table II, typed into
+  `scripts/produce.py`, checked against the page image; the bcc column
+  "2xy" can only be 2yy for a (200) bond), dispersion curves and VDOS at
+  726K (Figs. 4 and 6, figures only), elastic constants (Table I).
 - NIST-JANAF table Ca-003 (beta-Ca), Cp and entropy from 716 to 1115K.
 - EXFOR: no measurements on bcc Ca. The searches of Ca_sg225 find six
   sets of Ca total cross sections, none with a sample temperature above
@@ -91,7 +112,8 @@ PAPERS_WANTED.md.
   mp-21 in the Materials Project are not of bcc Ca: they were calculated
   for a tetragonal cell (I4/mmm, 40.5 Aa^3 per atom) and have some
   imaginary modes, probably as bcc Ca is not stable in DFT at 0K. No
-  calculated or tabulated measured VDOS of bcc Ca is available here.
+  tabulated VDOS of bcc Ca is available: the proposed curve is calculated
+  here from the force constants of Heiroth et al.
 
 ## Structure
 
@@ -129,16 +151,43 @@ and is 7% too stiff at the melting point, where the msd would be 16%
 larger. A single Debye temperature cannot follow this, and the cell is
 for 740K, so the value of the file is kept.
 
-The B factors of Peng et al. are proportional to T (harmonic, without
-zero point motion), so extrapolated to the phase range they give the msd
-of the file within 1.1%:
+The Debye model is a simplification: a bcc metal has low transverse
+modes. The force constants of Heiroth et al. 1986 (Table II) were used to
+calculate a VDOS curve (`scripts/bvk.py`: 64^3 q points with a 4 times
+finer mesh near q=0, histogram). The 726K set reproduces their Fig. 4 (H
+4.94, N 1.32, 2.98 and 4.80, P 3.29 THz) and gives f_-2=5.234 with nu_m
+4.97 THz, against 5.220 in the model of Sears and Shelley, so it is the
+VDOS they used. The 750K set gives a 4% smaller msd:
+
+![VDOS](results/plots/vdos.svg)
+
+| Curve | mean energy [meV] | cut-off [meV] | msd 740K [Aa^2] | msd 1100K [Aa^2] |
+| --- | --- | --- | --- | --- |
+| old (Debye, 180.7K) | 11.68 | 15.57 | 0.0824 | 0.1224 |
+| proposed (Heiroth et al. 726K) | 13.21 | 20.40 | 0.0825 | 0.1226 |
+| Heiroth et al. 750K | 13.35 | 20.23 | 0.0793 | 0.1178 |
+
+The proposed curve has the msd of the file (both come from the same
+measurement) with the spectrum of the measured phonons: 38% of the modes
+are above the Debye cut-off, and 23% below 9 meV (Debye model 19%). The
+measured entropy of Alcock et al. implies phonon energies 7.7% lower than
+this curve at 716K, 9.3% at 800K and 16% at 1115K (Debye model: +1.1%,
+-0.5% and -7.4%). Near 716K the 705K force constants of fcc Ca
+(Ca_sg225) fall short by 5.8% too, so most of this is not specific to
+this curve. The rest (0.5 J/(K mol)) is close to what Heiroth et al. find
+between the phonon entropy of transition, 0.85(20) J/(K mol), and the
+calorimetric latent heat (920(200) J/mol at 721K, 1.28 J/(K mol)). The
+Debye model matches the entropy only through its shape.
+
+msd: the curves, the Debye model with the entropy at each temperature,
+the B of Peng et al. (proportional to T, without zero point motion)
+extrapolated to the phase range, and the model of Sears and Shelley,
+which give the msd of the file within 1.1% and 0.5% (same VDOS):
 
 ![msd](results/plots/msd.svg)
 
-The Debye model is a simplification: a bcc metal has low transverse
-modes, so a measured VDOS would give a somewhat different spectrum of
-inelastic scattering for the same msd. A curve would need the force
-constants of Heiroth et al. 1986 (PAPERS_WANTED.md).
+Decision for the maintainer: apply the proposed curve (measured shape,
+same msd) or keep the Debye model.
 
 ## Validation
 
@@ -168,9 +217,8 @@ beta-Ca of Alcock et al. 1993 (id `alcock1993_Ca_beta`).
   the file (`@TEMPERATURE` with `default 740`, which no file of the
   library uses yet) would make that automatic: a decision for the
   maintainer.
-- A VDOS curve of bcc Ca instead of the Debye model, from the force
-  constants of Heiroth et al. 1986, and the density of states used by
-  Sears and Shelley 1991 (PAPERS_WANTED.md).
+- Proposal: VDOS curve from the 726K force constants of Heiroth et al.
+  1986 instead of the Debye model (same msd).
 - The temperature dependence of the cell of bcc Ca (Bernstein and Smith
   1959 give expansion coefficients, the paper was not read), to state
   the cell at other temperatures.

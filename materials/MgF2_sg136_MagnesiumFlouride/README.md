@@ -2,18 +2,20 @@
 
 ## Summary
 
-- **Cell corrected**: c=3.0519 instead of 3.0159 Aa (two digits swapped in
-  COD 9007534, the cited source). a=4.6213 Aa is kept. Volume +1.2%,
+- **Cell corrected**: c=3.0519 instead of 3.0159 Aa (a misprint in Table 1
+  of the cited paper, copied by COD 9007534). a=4.6213 Aa is kept. Volume +1.2%,
   density from 3.212 to 3.175 g/cm3, Bragg edges of reflections with l>0
   up to 1.2% longer in wavelength (e.g. (101) from 5.051 to 5.093 Aa).
 - **uij added** for both sites: shapes of the displacements at 293K from
-  phonondb (PBEsol phonons of mp-1249).
+  phonondb (PBEsol phonons of mp-1249). The single crystal neutron uij of
+  Vidal-Valat et al. (1979) have the same shapes.
 - F listed at (.3028,.3028,0) as in the CIF, instead of (.1972,.8028,1/2).
 - Header: notes the cell fix, adds journal and mineral name, drops the
   dead phonondb address and the tool name, keeps the "also compatible"
   entries (checked).
-- VDOS curves unchanged (checked against phonondb, JANAF heat capacities
-  and measured msd of F).
+- VDOS curves unchanged (checked against phonondb, JANAF heat capacities,
+  measured msd and the single crystal cross sections of Barker et al.
+  2008).
 - The file name misspells Fluoride. It is kept (renaming needs aliases).
 
 ## Review of the existing file
@@ -30,6 +32,8 @@ of MgF2:
 | COD 9007434 (Baur 1956) | 4.625 | 3.052 | 0.6599 | 0.303 |
 | COD 9009075 (Wyckoff 1963) | 4.623 | 3.052 | 0.6602 | 0.303 |
 | COD 1526229 (Haines et al. 2001) | 4.5967 | 3.0376 | 0.6608 | 0.3018 |
+| Baur 1976, X-ray | 4.6213 | 3.0519 | 0.6604 | 0.30293 |
+| Vidal et al. 1981, X-ray, 300K | 4.628 | 3.045 | 0.6580 | 0.3032 |
 | Simoni et al. 2025, neutron, sintered, RT | 4.6389 | 3.0420 | 0.6558 | 0.3024 |
 | mp-1249 (Materials Project) | 4.6152 | 3.0478 | 0.6604 | 0.3029 |
 | phonondb mp-1249 (PBEsol) | 4.6358 | 3.0647 | 0.6611 | 0.3033 |
@@ -39,9 +43,11 @@ of MgF2:
    original) has measured d(002)=1.526 and d(101)=2.545 Aa. The new cell
    gives 1.526 and 2.547, the old one 1.508 and 2.526. NBS gives a density
    of 3.172 g/cm3 from its cell (new file 3.175, old 3.212).
-3. 3.0159 is 3.0519 with two digits swapped. The paper itself (behind
-   Cloudflare) and AMCSD (not reachable) could not be checked, so 3.0519
-   (rather than 3.052) is an inference, consistent with all of the above.
+3. 3.0159 is a misprint in Table 1 of the paper, copied by COD: the c/a
+   of that table (0.66040) and Table 5 of the paper (c=3.0519(1), V=65.18
+   Aa^3) need c=3.0519, as does the later refinement of Baur (1976): a=
+   4.6213(1), c=3.0519(1) Aa, F x=0.30293(6). Vidal et al. (1981) have
+   a=4.628(5), c=3.045(3) Aa, x=0.3032(2) (neutron).
 4. Simoni et al. 2025 (Rietveld of neutron powder data) give a density of
    3.17 g/cm3 for their MgF2.
 
@@ -93,15 +99,29 @@ imaginary modes (`scripts/phonons.py`):
 | --- | --- | --- | --- | --- | --- |
 | F (.3028,.3028,0) | 0.00955 | 0.007054 | -0.003984 | 0.0135 [1-10], 0.0071 [001], 0.0056 [110] | 0.91 |
 | Mg (0,0,0) | 0.006431 | 0.004991 | -0.0005882 | 0.0070 [1-10], 0.0058 [110], 0.0050 [001] | 0.34 |
+| F, neutron (Vidal et al. 1981) | 0.0087(2) | 0.0062(2) | -0.0034(2) | 0.0121 [1-10], 0.0062 [001], 0.0053 [110] | 0.86 |
+| Mg, neutron (Vidal et al. 1981) | 0.0053(3) | 0.0036(3) | -0.0004(2) | 0.0057 [1-10], 0.0049 [110], 0.0036 [001] | 0.44 |
 | F, COD 9007534 (X-ray) | 0.01287 | 0.01101 | -0.00281 | 0.0157 [1-10], 0.0110 [001], 0.0101 [110] | 0.46 |
 | Mg, COD 9007534 (X-ray) | 0.00844 | 0.00751 | -0.00065 | 0.0091 [1-10], 0.0078 [110], 0.0075 [001] | 0.19 |
 
 Both sites are well above `matutils.ANISO_THRESHOLD` (0.05). F moves most
-perpendicular to its short (apical) bond to Mg along [110]. The measured
-uij of COD 9007534 have the same axes and order, but are 35-40% larger
-than the phonons and the neutron msd of Simoni et al. (see Dynamics), and
-less anisotropic. As that entry also carries the wrong c, and its uij can
-not be traced to a refinement we could read, the phonondb shapes are used.
+perpendicular to its short (apical) bond to Mg along [110]. The single
+crystal neutron uij of Vidal-Valat et al. (1979, quoted in Table 2 of
+Vidal et al. 1981, whose X-ray uij at 300K agree with them) have the same
+shapes: eigenvalues over Ueq 1.54, 0.79, 0.67 for F (phonondb 1.55, 0.81,
+0.64) and 1.21, 1.04, 0.76 for Mg (1.18, 0.97, 0.84), with the same sign of
+U12. The lattice dynamics of the same paper (shell model fitted to
+inelastic neutron data) gives Mg 0.0066, 0.0046, -0.0006 and F 0.0065,
+0.0068, -0.0034 Aa^2 (U11, U33, U12, the text of its appendix prints +0.0006
+for Mg U12).
+
+The uij of COD 9007534 come from the beta of Table 1 of Baur and Khan
+(1971), a re-refinement of hk0 film data (49 reflections, R=6.2%): only
+U11 and U12 were refined, beta33 is converted from an isotropic B, and COD
+computed U33 with the misprinted c (0.01128 and 0.00769 with c=3.0519).
+Baur (1976) refined isotropic ellipsoids (F U11=0.0104, U33=0.0101, U12=0,
+Mg 0.0077, 0.0075, 0) from other X-ray data. Neither can set the shapes,
+so the phonondb shapes are kept.
 The choice hardly matters for cross sections: uij of phonondb, of the CIF,
 or none change the Bragg cross section by at most 0.03 barn/atom (about
 1%):
@@ -135,7 +155,12 @@ phonopy):
 
 ![VDOS per axis](results/plots/vdos_axes.svg)
 
-The msd of F from the Rietveld refinements of Simoni et al. (neutron
+Measured displacements disagree with each other. The single crystal Ueq of
+Vidal et al. (1981) at 300K (neutron: F 0.0079, Mg 0.0047, X-ray: F
+0.0079, Mg 0.0049 Aa^2) are 18% (F) and 22-24% (Mg) below the msd of the
+file at 300K (F 0.0096, Mg 0.0063), those of Baur (1976, X-ray: F 0.0103,
+Mg 0.0076) 9% and 24% above. The msd of F from the Rietveld refinements of
+Simoni et al. (neutron
 powder diffraction, 10 to 370K) is close to both curves from 200K up: the
 file is 2-3% off at 200 to 280K and 6-8% high at 320 and 370K, the
 phonondb curve 4-9% low at 200 to 280K and within 1% at 320 and 370K
@@ -145,7 +170,28 @@ Rietveld displacements. The X-ray Ueq of the COD entries are much larger:
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept: neither is shown better by the measurements. The file
+The single crystal total cross sections of Barker et al. (2008) test the
+one-phonon scattering directly: above 0.654 nm (twice d(110)) there is no
+Bragg scattering, and Sigma/lambda is about constant. Their mean of
+Sigma/lambda for lambda>=0.8nm (Table 3, A divided by N=3.071 MgF2 per barn
+m of Table 2) is 2.058(42) barn/nm per MgF2 at 293K and 0.485(23) at 77K,
+of which absorption is 0.457. The file gives 1.938 at 293K (0.8 to 2.0 nm,
+6% low) and 0.601 at 77K (0.8 to 1.5 nm, 24% high), the phonondb curves
+1.915 and 0.598. At 293K the model needs about 8% more inelastic
+scattering: a softer, not a stiffer VDOS. Barker et al. find the same with
+a Debye model (610K gives 5.06 instead of 6.32 1/(m nm), 520K fits). Their
+fitted curve (Table 3, eq. 7) is within -8 to +6% of the model from 0.15
+to 1.5 nm at 293K. At 77K the measurement leaves 0.03(2) barn/nm for
+inelastic and incoherent scattering, the model about 0.07 for each, and
+the model is 0.03-0.04 barn/atom above the fit from 0.3 to 1.5 nm. That
+is about the incoherent cross section of Mg (0.08 b, 0.027 barn/atom),
+which is poorly known (0.08(6) b, V. F. Sears, Neutron News 3 (1992) 26):
+
+![Barker et al. 2008](results/plots/xs_barker.svg)
+
+The curves are kept: the cross sections at 293K, the heat capacities and
+the msd of Simoni et al. favour neither a stiffer VDOS (as the Ueq of
+Vidal et al. would need) nor the phonondb curves. The file
 `output/MgF2_sg136_MagnesiumFlouride.ncmat` has the phonondb curves
 instead, for comparison.
 
@@ -177,19 +223,30 @@ phonondb VDOS curves.
 
 ## Open issues
 
-- uij from phonondb or from COD 9007534 (X-ray): a decision for the
-  maintainer. The neutron single crystal study of Vidal-Valat et al.
-  (1979) and the refinement of Baur (1976) would settle it (see
-  PAPERS_WANTED.md).
+- The single crystal Ueq of Vidal et al. (1981) are 18-25% below the
+  msd of the file, the cross sections of Barker et al. (2008) at 293K 6%
+  above it. The temperature of the neutron data (Vidal-Valat et al. 1979)
+  is not given in the 1981 paper. Measured dispersion (Almairac 1975,
+  Kahn et al. 1968) could test the VDOS further.
 - Renaming the file to MgF2_sg136_MagnesiumFluoride.ncmat (with an alias).
-- The typo in COD 9007534 (and possibly AMCSD 0009407) could be reported.
+- The misprint of c (paper and COD 9007534, possibly AMCSD 0009407)
+  could be reported.
 - Single crystal transmission at 293 and 77K (Barker et al. 2008) is not
-  in EXFOR.
+  in EXFOR, and only in figures (their Figs. 2, 3, 5).
 
 ## References
 
 - W. H. Baur, A. A. Khan, Acta Cryst. B 27, 2133 (1971),
   https://doi.org/10.1107/S0567740871005466
+- W. H. Baur, Acta Cryst. B 32, 2200 (1976),
+  https://doi.org/10.1107/S0567740876007371
+- J. P. Vidal, G. Vidal-Valat, M. Galtier, K. Kurki-Suonio, Acta Cryst. A
+  37, 826 (1981), https://doi.org/10.1107/S0567739481001824 (Table 2: X-ray,
+  neutron and lattice dynamics uij)
+- G. Vidal-Valat, J. P. Vidal, C. M. E. Zeyen, K. Kurki-Suonio, Acta Cryst.
+  B 35, 1584 (1979), https://doi.org/10.1107/S0567740879007184 (not read)
+- J. G. Barker, D. F. R. Mildner, J. A. Rodriguez, P. Thiyagarajan, J.
+  Appl. Cryst. 41, 1003 (2008), https://doi.org/10.1107/S0021889808032858
 - W. H. Baur, Acta Cryst. 9, 515 (1956),
   https://doi.org/10.1107/S0365110X56001388
 - J. Haines et al., Phys. Rev. B 64, 134110 (2001),

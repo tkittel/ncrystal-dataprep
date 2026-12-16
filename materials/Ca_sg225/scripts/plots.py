@@ -24,15 +24,18 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curve against the Materials Project, heat capacity against NIST-JANAF,
-# heat capacity and entropy against the tables of Alcock et al. 1993 (with
-# the phonon energies they imply), msd against Peng et al. 1996, and total
-# cross sections (old and new file, and against EXFOR). Also the validation
-# data for ncrystal-datalib.
+# VDOS curves (file, proposed from force constants, candidates), heat
+# capacity against NIST-JANAF, heat capacity and entropy against the tables
+# of Alcock et al. 1993 (with the phonon energies they imply), msd against
+# Peng et al. 1996 and the model of Sears and Shelley 1991, and total cross
+# sections (old and new file, and against EXFOR). Also the validation data
+# for ncrystal-datalib.
 
 
+import bvk
 import NCrystal as NC
 import numpy as np
+import produce
 
 from ncdataprep import compare, matutils, plots
 
@@ -97,102 +100,146 @@ def plot_structures( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'structures.svg' )
 
-def msd_of( E, g, T ):
-    # msd (Aa^2) of a normalised VDOS of Ca at temperature T.
-    c = NC.NCMATComposer( str( matutils.subdir( 'results' ) / fn ) )
-    c.set_dyninfo_vdos( el, E, g )
-    return NC.directMultiCreate( c.create_ncmat(),
-                                 f'temp={T}K' ).info.atominfos[0].msd
-
-def plot_vdos( plt ):
-    f = matutils.subdir( 'results' ) / fn
-    E, g = compare.full_vdos( f )
+def vdos_curves():
+    # VDOS curves compared (label, (E, g)): old, proposed, candidates.
     Em, gm, am = compare.mp_phonon_dos( 45 )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
-    msd = NC.createInfo( f'{f};temp=293.15K' ).atominfos[0].msd
-    ax.plot( 1e3 * E, g / 1e3, lw = 1, label = 'file (Stassis et al. 1983, '
-             f'295K), msd(293K)={msd:.4f}Aa^2' )
-    ax.plot( 1e3 * Em, gm / 1e3, lw = 1, label = 'Materials Project mp-45 '
-             f'(DFT, a={am:.3f}), msd(293K)={msd_of( Em, gm, 293.15 ):.4f}'
-             'Aa^2' )
+    heiroth = lambda t: bvk.vdos( produce.model( t ), 0.05 ) # noqa: E731
+    return ( ( compare.old( 'Stassis et al. 1983, from 7.3meV' ),
+               compare.full_vdos( matutils.subdir( 'input' ) / fn ) ),
+             ( compare.proposed( 'force constants of Stassis et al. 1983 '
+                                 '(295K)' ),
+               compare.full_vdos( matutils.subdir( 'output' ) / fn ) ),
+             ( compare.candidate( 'force constants of Heiroth et al. 1986 '
+                                  '(293K)' ), heiroth( 293 ) ),
+             ( compare.candidate( 'force constants of Heiroth et al. 1986 '
+                                  '(705K)' ), heiroth( 705 ) ),
+             ( compare.candidate( f'Materials Project mp-45 (DFT, a={am:.3f})'
+                                  ), ( Em, gm ) ) )
+
+def msd_of( c, T ):
+    # msd (Aa^2) of a VDOS curve (E in eV from 0, g normalised) at
+    # temperature T: hbar^2/(2M) <coth(E/2kT)/E> (2.0901e-3 Aa^2 eV amu).
+    E, g = c[0][1:], c[1][1:]
+    f = g / E / np.tanh( E / ( 2 * compare.KB * T ) )
+    return 2.0901e-3 / produce.mass * np.trapezoid( np.concatenate(
+        ( [ 2 * compare.KB * T * g[0] / E[0]**2 ], f ) ),
+        np.concatenate( ( [ 0.0 ], E ) ) )
+
+def sears_msd( T ):
+    # msd (Aa^2) of the model of V. F. Sears and S. A. Shelley, Acta Cryst.
+    # A47 (1991) 441, eqs. 14 and 15 with Table 1 (fcc Ca: nu_m 4.71 THz,
+    # T_m 226K, f_-2 3.568, f_2 0.539), above T=0.2 T_m.
+    y = np.asarray( T ) / 226
+    J = 2 * 3.568 * y + 1 / ( 6 * y ) - 0.539 / ( 360 * y**3 )
+    return 39.904 * J / ( produce.mass * 4.71 ) / ( 8 * np.pi**2 )
+
+def plot_vdos( plt, cs ):
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for ( lbl, ( E, g ) ), st in zip( cs, compare.styles(
+            [ lb for lb, _ in cs ] ), strict = True ):
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
+        f = np.where( E > 0, g / np.where( E > 0, E, 1 )**2, 0 )
+        print( f'{lbl}: mean phonon energy '
+               f'{1e3 * np.trapezoid( E * g, E ):.3f} meV, cut-off '
+               f'{1e3 * E[g > 0][-1]:.2f} meV, <(E_m/E)^2> with E_m=4.71 '
+               f'THz {np.trapezoid( f, E ) * ( 4.71 * 4.135667696e-3 )**2:.3f}'
+               f', msd at 293.15K {msd_of( ( E, g ), 293.15 ):.5f} Aa^2' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, None )
     ax.set_ylim( 0, None )
-    ax.legend( frameon = False, fontsize = 8 )
+    ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
-    for lbl, e, d in ( ( 'file', E, g ), ( 'mp-45', Em, gm ) ):
-        print( f'{lbl}: mean phonon energy '
-               f'{1e3 * np.trapezoid( e * d, e ):.2f} meV' )
+    print( 'zone boundary (X, L) in THz:' )
+    for src in ( 'stassis', *produce.heiroth ):
+        print( f'  {src}:', ' '.join(
+            f'{v:.3f}' for v in produce.zone_boundary( src ).ravel() ) )
 
-def plot_thermo( plt ):
-    # Cv of the curve against Cp-gamma*T of Alcock et al., and the shift of
-    # phonon energies from the entropy. Returns the shifts.
-    E, g = compare.full_vdos( matutils.subdir( 'results' ) / fn )
+def plot_thermo( plt, cs ):
+    # Cv of the curves against Cp-gamma*T of Alcock et al., and the mean
+    # shift of the phonon energies implied by the measured entropy. Returns
+    # the shifts for the proposed curve.
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
-    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
-    d = compare.softening( E, g, T, alcock_S, alcock['gamma'] )
-    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.4 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( T, cv, lw = 1, label = 'Cv of the VDOS curve' )
-    axs[0].plot( T, cpl, 'ko', ms = 3, label = 'Cp - gamma T, Alcock et al.'
-                 ' 1993' )
+    out = []
+    for ( lbl, ( E, g ) ), st in zip( cs, compare.styles(
+            [ lb for lb, _ in cs ] ), strict = True ):
+        cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+        d = compare.softening( E, g, T, alcock_S, alcock['gamma'] )
+        out.append( d )
+        axs[0].plot( T, cv, label = lbl, **st )
+        axs[1].plot( T, cv / cpl - 1, marker = 'o', ms = 2, **st )
+        axs[2].plot( T, 100 * d, marker = 'o', ms = 2, **st )
+        print( f'{lbl}:' )
+        for t, x, y, z in zip( T, cv, cpl, d, strict = True ):
+            if t in ( 10, 20, 50, 100, 200, 298.15, 400, 500, 600, 716 ):
+                print( f'  T={t:g}K: Cv/(Cp-gamma T)-1 {x / y - 1:+.3f}, '
+                       f'energies from entropy {100 * z:+.1f}%' )
+    axs[0].plot( T, cpl, 'ko', ms = 3, label = compare.measured(
+        'Cp - gamma T, Alcock et al. 1993' ) )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol)]' )
-    axs[0].legend( frameon = False, fontsize = 8 )
-    axs[1].plot( T, cv / cpl - 1, 'o-', ms = 3, lw = 1 )
-    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[0].legend( frameon = False, fontsize = 6 )
     axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1' )
-    axs[2].plot( T, 100 * d, 'o-', ms = 3, lw = 1 )
-    axs[2].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylim( -0.3, 0.3 )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
     axs[2].set_xlabel( 'Temperature [K]' )
     axs[2].set_xlim( 0, ttrans )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
     plots.save( fig, 'thermo.svg' )
-    for t, a, b, c in zip( T, cv, cpl, d, strict = True ):
-        if t in ( 10, 20, 50, 100, 200, 298.15, 400, 500, 600, 716 ):
-            print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {a / b - 1:+.3f}, '
-                   f'energies from entropy {100 * c:+.1f}%' )
-    return T, d
+    return T, out[1]
 
-def plot_msd( plt, Ts, d ):
-    # msd of the file, of the curve with energies scaled to match the
-    # entropy at each temperature, and of Peng et al.
-    f = matutils.subdir( 'results' ) / fn
+def plot_msd( plt, cs, Ts, d ):
+    # msd of the curves, of the proposed curve with its energies scaled to
+    # match the entropy at each temperature, against Peng et al. (from the
+    # VDOS of Stassis et al., compiled by Sears and Shelley) and the model
+    # of Sears and Shelley.
     T = np.linspace( 5, ttrans, 143 )
-    msd = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
-    est = compare.scaled_msd( f, Ts, np.exp( d ) )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
+    for ( lbl, c ), st in zip( cs, compare.styles( [ lb for lb, _ in cs ] ),
+                               strict = True ):
+        ax.plot( T, [ msd_of( c, t ) for t in T ], label = lbl, **st )
+        print( f'{lbl}: msd at 85, 280, 293.15, 500, 705K', ' '.join(
+            f'{msd_of( c, t ):.5f}' for t in ( 85, 280, 293.15, 500, 705 ) ),
+            'Aa^2' )
+    est = compare.scaled_msd( matutils.subdir( 'output' ) / fn, Ts,
+                              np.exp( d ) )
+    ax.plot( Ts, est, ':', color = 'C3', lw = 1, label = 'PROPOSED, scaled '
+             'to the measured entropy at each temperature' )
+    ts = np.array( [ 50, 100, 200, 300, 400, 500, 600, 700 ] )
+    ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
+             label = 'model of Sears and Shelley 1991' )
     pm = np.asarray( peng_B ) / ( 8 * np.pi**2 )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
-    ax.plot( T, msd, lw = 1, label = 'file' )
-    ax.plot( Ts, est, '--', lw = 1, label = 'VDOS scaled to the measured '
-             'entropy at each temperature' )
-    ax.plot( peng_T, pm, 'ko', ms = 3, label = 'Peng et al. 1996 (B/8pi^2)' )
+    ax.plot( peng_T, pm, 'o', ms = 3, color = 'k', mfc = 'none',
+             label = 'Peng et al. 1996 (B/8pi^2, calculated)' )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( 0, ttrans )
     ax.set_ylim( 0, None )
-    ax.legend( frameon = False, fontsize = 8 )
+    ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
     for t, p in zip( peng_T, pm, strict = True ):
         if t in ( 85, 140, 210, 280 ):
-            m = NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
-            print( f'msd at {t}K: file {m:.5f}, Peng et al. {p:.5f} Aa^2 '
-                   f'({m / p - 1:+.1%})' )
+            print( f'msd at {t}K: Peng et al. {p:.5f}, Sears and Shelley '
+                   f'{sears_msd( t ):.5f} Aa^2' )
     for t, e in zip( Ts, est, strict = True ):
         if t in ( 298.15, 500, 716 ):
-            m = NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
-            print( f'msd at {t:g}K: file {m:.5f}, scaled to the entropy '
-                   f'{e:.5f} Aa^2 ({e / m - 1:+.1%})' )
+            print( f'msd at {t:g}K: proposed scaled to the entropy '
+                   f'{e:.5f} Aa^2' )
+    print( 'msd at 705K of the 705K force constants: '
+           f'{bvk.msd( produce.model( 705 ), produce.mass, 705 ):.5f} Aa^2' )
 
 def plot_cv():
     # JANAF up to the transition (the table goes on with the metastable
     # alpha phase).
-    Tj, dev = compare.plot_cv( files()[1:], janaf_table, ttrans,
+    Tj, dev = compare.plot_cv( ( files()[1], ( 'proposed', matutils.subdir(
+        'output' ) / fn ) ), janaf_table, ttrans,
                                tmax = ttrans )
-    print( 'Cv/Cp(JANAF)-1:', ' '.join(
-        f'{t:g}K {x:+.3f}' for t, x in zip( Tj, dev['new file'],
-                                           strict = True ) ) )
+    for lbl, x in dev.items():
+        print( f'{lbl}: Cv/Cp(JANAF)-1:', ' '.join(
+            f'{t:g}K {v:+.3f}' for t, v in zip( Tj, x, strict = True ) ) )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 77, 293.15 and 600K.
@@ -309,9 +356,10 @@ def summary():
 def main():
     plt = plots.plt()
     plot_structures( plt )
-    plot_vdos( plt )
-    Ts, d = plot_thermo( plt )
-    plot_msd( plt, Ts, d )
+    cs = vdos_curves()
+    plot_vdos( plt, cs )
+    Ts, d = plot_thermo( plt, cs )
+    plot_msd( plt, cs, Ts, d )
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )

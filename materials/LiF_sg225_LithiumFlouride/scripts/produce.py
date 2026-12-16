@@ -25,7 +25,8 @@
 # Writes LiF_sg225_LithiumFlouride.ncmat: rock salt structure with the
 # lattice parameter of NBS Circular 539 (the earlier a=4.0173Aa is in kX
 # units), VDOS curves of the earlier file. Also output/ with the
-# VDOS curves of phonondb instead, for comparisons only.
+# VDOS curves of phonondb or of the shell model of Dolling et al. 1968
+# (scripts/shellmodel.py) instead, for comparisons only.
 
 import NCrystal as NC
 
@@ -45,8 +46,8 @@ Rock salt structure, with the lattice parameter (a=4.0269Aa at 25C) of:
    Swanson, H. E. and Tatge, E. [NBS Circular 539, vol. I, 1953]
    DOI: https://dx.doi.org/10.6028/NBS.CIRC.539v1
 
-It agrees with the precision measurement of Straumanis et al. (1939),
-a=4.0262Aa at 25C (as converted to Aa in NBS Circular 539). Crystallography
+It agrees with the precision measurements of Straumanis et al. (1939) and
+J. Thewlis, Acta Cryst. 8 (1955) 36, a=4.0262Aa at 25C. Crystallography
 Open Database entry 9008667 (Wyckoff 1963) has a=4.0173Aa, apparently a
 value in kX units (4.0254Aa).
 
@@ -96,6 +97,14 @@ def main():
     for col, el in ( ( 1, 'Li' ), ( 2, 'F' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
     matutils.write_ncmat( comp, fn, where = 'output' )
+    comp = composer( 'As the stdlib file, with the VDOS curves of the shell '
+                     'model II of G. Dolling et al., Phys. Rev. 168 (1968) '
+                     '970, Table III (scripts/shellmodel.py).' )
+    curves = matutils.subdir( 'output' ) / 'vdos_dolling.txt'
+    for col, el in ( ( 1, 'Li' ), ( 2, 'F' ) ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_dolling.ncmat' ),
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

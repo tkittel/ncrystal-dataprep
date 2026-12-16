@@ -22,8 +22,8 @@
 ################################################################################
 
 
-# Fetches the input files: the data file as it was, and CIF files of the
-# structures compared.
+# Fetches the input files: the data file as it was, CIF files of the
+# structures compared, and the NIST-JANAF table of boric acid.
 
 from ncdataprep import fetch
 
@@ -34,6 +34,7 @@ def main():
     fetch.cod_cif( p, 7134159, note = 'X-ray, 167K' )
     fetch.cod_cif( p, 9014010, note = 'Zachariasen 1934' )
     fetch.mp_cif( p, 23791, note = 'DFT' )
+    fetch.janaf( p, 'B-056', note = 'boric acid, crystal' )
     p.write()
 
 if __name__ == '__main__':

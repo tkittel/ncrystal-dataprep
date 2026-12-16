@@ -23,16 +23,18 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the file and of phonondb), heat capacity against NIST-JANAF,
-# total cross sections of the old and new file, and against the transmission
-# measurements in EXFOR. Also the validation data for ncrystal-datalib.
+# curves (of the file, of phonondb and of the shell model of Dolling et al.
+# 1968), msd, heat capacity and entropy against NIST-JANAF, total cross
+# sections of the old and new file, and against the transmission measurements
+# in EXFOR. Also phonon frequencies at the symmetry points against the
+# measured ones, and the validation data for ncrystal-datalib.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 fn = 'LiF_sg225_LithiumFlouride.ncmat'
 janaf_table = 'F-021'
@@ -44,10 +46,30 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn ),
+             ( 'new file, VDOS of shell model II', matutils.subdir( 'output' )
+               / fn.replace( '.ncmat', '_dolling.ncmat' ) ) )
 
-def read_curves():
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+# Phonon frequencies (THz) of 7LiF at 298K measured by G. Dolling et al.,
+# Phys. Rev. 168 (1968) 970, Table I (with errors), at the points of
+# rocksalt.symmetry_points.
+measured = { 'Gamma (LO)' : { 'LO' : ( 19.7, 0.25 ), 'TO' : ( 9.15, 0.12 ) },
+             'X' : { 'LO' : ( 13.7, 0.20 ), 'LA' : ( 10.5, 0.20 ),
+                     'TO' : ( 10.35, 0.20 ), 'TA' : ( 7.70, 0.08 ) },
+             'L' : { 'LO' : ( 18.9, 0.30 ), 'LA' : ( 11.60, 0.12 ),
+                     'TO' : ( 9.00, 0.15 ), 'TA' : ( 6.20, 0.06 ) } }
+
+def vdos_files():
+    # The VDOS candidates, with the structure of the new file.
+    out = matutils.subdir( 'output' )
+    return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'phonondb (PBEsol, current)' ), out / fn ),
+             ( compare.proposed( 'shell model II, Dolling et al. 1968' ),
+               out / fn.replace( '.ncmat', '_dolling.ncmat' ) ) )
+
+def read_curves( key = 'phonondb' ):
+    f = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
     data = np.loadtxt( f )
     return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
@@ -75,29 +97,54 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def plot_vdos( plt ):
-    E, ph = read_curves()
-    f = matutils.subdir( 'results' ) / fn
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+    vf = vdos_files()
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
                              layout = 'constrained' )
     for ax, el in zip( axs, elements, strict = True ):
-        Ef, gf = compare.full_vdos( f, el )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2018 '
-                 'and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        for ( lbl, f ), st in zip( vf, compare.styles( [ lb for lb, _
+                                                         in vf ] ),
+                                   strict = True ):
+            E, g = compare.full_vdos( f, el )
+            ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
-        ax.legend( frameon = False, fontsize = 8 )
         ax.set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].set_xlabel( 'Energy [meV]' )
     axs[1].set_xlim( 0, 90 )
     plots.save( fig, 'vdos.svg' )
 
-def plot_cv():
-    _, dev = compare.plot_cv( files()[1:], janaf_table, 1121, natoms = 2 )
-    for lbl, d in dev.items():
-        print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15K:',
-               ' '.join( f'{x:+.3f}' for x in d[:3] ) )
+def plot_thermo():
+    T, cp, S = compare.janaf( janaf_table, tmin = 50 )
+    sel = T <= 1100
+    dev = compare.plot_thermo( vdos_files(), T[sel], cp[sel] / 2, S[sel] / 2,
+                               'NIST-JANAF', 1100, name = 'heatcapacity.svg' )
+    for lbl, ( dc, ds ) in dev.items():
+        print( f'{lbl}: Cv/Cp-1 and phonon energies from entropy at',
+               ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
+                          in zip( T[sel], dc, ds, strict = True )
+                          if t in ( 100, 200, 298.15, 500, 1000 ) ) )
+
+def plot_msd():
+    sm = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                     .read_text() )['msd']
+    i = sm['temperatures'].index( 300 )
+    review.plot_msd( vdos_files(), elements, [], calculated = [
+        ( 'shell model II, directly from its modes (300K)', 300,
+          { el : sm[el][i] for el in elements } ) ], tmax = 1100 )
+
+def frequencies():
+    # Phonon frequencies at the symmetry points: measured (Table I), shell
+    # model II (as recalculated, natural Li) and phonondb (PBEsol cell).
+    d = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                    .read_text() )['frequencies_THz']
+    for k, v in measured.items():
+        print( f'{k}: measured ' + ', '.join(
+            f'{b} {f:.2f}({1e2 * e:.0f}) THz = {4.135667696 * f:.1f} meV'
+            for b, ( f, e ) in v.items() ) )
+        for lbl, fs in d.items():
+            print( f'  {lbl}: ' + ', '.join( f'{f:.2f}' for f in fs[k]
+                                             if f > 0.01 ) + ' THz' )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
@@ -196,7 +243,9 @@ def main():
     plt = plots.plt()
     plot_structures( plt )
     plot_vdos( plt )
-    plot_cv()
+    plot_thermo()
+    plot_msd()
+    frequencies()
     plot_xs( plt )
     plot_xs_exfor( plt )
     export()

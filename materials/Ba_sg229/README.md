@@ -7,7 +7,9 @@
   phonon density of states from measured phonons), instead of the VDOS
   curve of a theoretical report (Oli 1988). The old curve gave a msd 1.82
   times too large (0.0706 instead of 0.0388 Aa^2 at 293.15K) and an
-  entropy 8% too high at 298.15K. The old curve, with the new header, is
+  entropy 8% too high at 298.15K. The model of Sears and Shelley 1991,
+  fitted to the VDOS from the phonons measured by Mizuki et al. 1985,
+  gives B=3.04 Aa^2 at 293K (msd 0.0385 Aa^2), within 1% of the new file. The old curve, with the new header, is
   kept in `output/` for comparison: a decision for the maintainer (see
   Dynamics).
 - Cell unchanged (a=5.025 Aa, Wyckoff 1963 at 300K, COD 9008529).
@@ -33,6 +35,7 @@ The review found the dynamics clearly wrong. Confirmed:
 | | old file | new file | measured |
 | --- | --- | --- | --- |
 | msd at 280K [Aa^2] | 0.0674 | 0.0371 | 0.0371 (Peng et al. 1996: B=2.9279 Aa^2) |
+| msd at 293K [Aa^2] | 0.0705 | 0.0388 | 0.0385 (Sears and Shelley 1991: B=3.042 Aa^2) |
 | Debye temperature from the msd (85-280K) | 66.4K | 89.6K | 89.5-90.5K (Peng et al.) |
 | Debye temperature from the entropy at 298.15K | 78.2K | 89.6K | 96.2K (Alcock et al. 1993) |
 | Debye temperature from the entropy at 50-100K | 77-78K | 89.6K | 101K (Alcock et al. 1993) |
@@ -78,9 +81,15 @@ impure samples). JANAF agrees with Alcock et al. below 300K (S(298.15K)
   (1996) 456, https://doi.org/10.1107/S010876739600089X (free copy at
   https://rengroup.lbl.gov/page5/assets/1996-ACTA-A2.pdf): Table 1, B of
   Ba from 85 to 280K, typed into `scripts/produce.py`. They are
-  calculated from a phonon density of states compiled by Sears and
-  Shelley 1991 (Acta Cryst. A47, 441), presumably from the measured
-  phonon dispersion of Mizuki et al. 1985 (see PAPERS_WANTED.md).
+  calculated from the phonon density of states compiled by Sears and
+  Shelley 1991.
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970: Table 1, the coefficients
+  of their Debye-Waller factor model for Ba (nu_m 2.28 THz, T_m 109K,
+  f_-2 4.429, f_2 0.471, typed into `scripts/plots.py`, checked against
+  the page image), and the source of its VDOS (ref. gg: J. Mizuki, Y.
+  Chen, K. M. Ho and C. Stassis, Phys. Rev. B 32 (1985) 666, phonons of
+  Ba measured by neutron scattering, not read here).
 - COD 9008529, 9008528, 9012729 (CC0), mp-122 (CC BY 4.0), NIST-JANAF
   Ba-002.
 - Phonons: phonondb has no entry for Ba, and the Materials Project has
@@ -115,6 +124,12 @@ Debye-Waller factors and the elastic scattering. With the entropy value
 (96.2K) the msd at 293K would be 13% smaller.
 
 ![VDOS](results/plots/vdos.svg)
+
+The model of Sears and Shelley (fitted to the same VDOS, with zero point
+motion) gives B=3.042 Aa^2 at 293K: the msd of the new file is 0.6%
+larger, that of the old file 83% larger. It is not an independent check
+of Peng et al. (same VDOS), but confirms their values and the source of
+the VDOS:
 
 ![msd](results/plots/msd.svg)
 

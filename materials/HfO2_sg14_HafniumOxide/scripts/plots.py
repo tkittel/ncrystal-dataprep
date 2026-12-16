@@ -22,8 +22,11 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared (also
-# without uij and with the positions of phonondb), Hf-O distances, VDOS
-# curves (of the file, of phonondb and of the Materials Project), msd, total
+# without uij, and with the positions of Hann et al. 1985 and of phonondb, or
+# the cell of Pathak et al. 2020), distances between the sets of positions,
+# Hf-O distances, VDOS
+# curves (of the file, of phonondb and of the Materials Project), msd
+# against measured displacements, total
 # cross sections of the old and new file, and measured total cross sections
 # of Hf against the 1/v absorption. Also the entropy against Robie and
 # Hemingway, a check of the uij orientation with independent structure
@@ -36,7 +39,7 @@ import numpy as np
 import produce
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 name = 'HfO2'
 mpid = 352
@@ -52,7 +55,17 @@ cifs = ( ( 'COD 9013470 (Ruh and Corfield 1970)', 'cod_9013470.cif' ),
          ( 'mp-352 (relaxed)', 'mp-352.cif' ) )
 ref_index = 1
 bonds = ( ( 'Hf', 'O', 7 ), )
-measured = ()
+# Uiso (Aa^2) at 295K of Pathak et al. 2020 (Table 2, O: mean of O1 and
+# O2), and the one overall Uiso of Ruh and Corfield 1970 (COD 9013470).
+measured = (
+    ( compare.measured( 'Pathak 2020, neutron and X-ray (Uiso)' ), 295,
+      { 'Hf' : 0.0066, 'O' : ( 0.0099 + 0.0074 ) / 2 } ),
+    ( compare.measured( 'Pathak 2020, neutron (Uiso)' ), 295,
+      { 'Hf' : 0.0063, 'O' : ( 0.0090 + 0.0073 ) / 2 } ),
+    ( compare.measured( 'Ruh 1970, X-ray single crystal (overall Uiso)' ),
+      293, { 'Hf' : 0.0057, 'O' : 0.0057 } ) )
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic), kept' )
+ALT1 = compare.candidate( 'phonondb (PBEsol, current)' )
 # Standard entropy at 298.15K of Robie and Hemingway 1995, per mol of atoms.
 S298 = 59.3 / 3
 exfor_sets = ( ( '11635007', 'Joki et al. 1961' ),
@@ -93,8 +106,12 @@ def structures():
             ( 'new file without uij', without_uij(), '-.' ),
             ( f'old file, {old_label}', load( inp / fn, ';comp=bragg' ),
               '-' ) ]
+    out.append( ( 'cell of COD 9013470, positions of Hann 1985 (X-ray)',
+                  variant( produce.hann ), '--' ) )
     out.append( ( 'cell of COD 9013470, positions of phonondb (PBEsol)',
                   variant( dft_positions() ), '--' ) )
+    out.append( ( 'cell and positions of Pathak 2020',
+                  variant( produce.sites, produce.cell_pathak ), '--' ) )
     for lbl, f in cifs:
         out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ),
                       '--' if f.startswith( 'mp-' ) else ':' ) )
@@ -104,15 +121,40 @@ def dft_positions():
     return { lbl : [ round( x, 4 ) for x in s['position_phonopy'] ]
              for lbl, s in phonondb()['sites'].items() }
 
-def variant( positions ):
-    # The new file with other positions (label: x,y,z) and without uij.
+def variant( positions, cell = produce.cell ):
+    # The new file with other positions (label: x,y,z), optionally another
+    # cell, and without uij.
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = NC.NCMATComposer()
-    c.set_cellsg( **produce.cell, spacegroup = '14:b1' )
+    c.set_cellsg( **cell, spacegroup = '14:b1' )
     c.set_atomsites( [ ( lbl.rstrip( '12' ), *p )
                        for lbl, p in positions.items() ] )
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
+
+def print_shifts():
+    # Distances (Aa, in the cell of the file) of other sets of positions to
+    # those of the file (Pathak et al. 2020, combined refinement), and the
+    # shifts along a, b and c.
+    ruh = { 'Hf' : ( 0.2759, 0.0412, 0.2078 ), 'O1' : ( 0.073, 0.346, 0.332 ),
+            'O2' : ( 0.446, 0.748, 0.488 ) }
+    neutron = { 'Hf' : ( 0.27470, 0.04020, 0.20780 ),
+                'O1' : ( 0.0668, 0.3267, 0.3420 ),
+                'O2' : ( 0.4519, 0.7551, 0.4844 ) }
+    A = compare.lattice( NC.createInfo( str( matutils.subdir( 'results' )
+                                             / fn ) ) )
+    abc = np.linalg.norm( A, axis = 0 )
+    for lbl, pos in ( ( 'Pathak 2020, neutron only', neutron ),
+                      ( 'Hann 1985', produce.hann ),
+                      ( 'phonondb (PBEsol)', dft_positions() ),
+                      ( 'Ruh 1970', ruh ) ):
+        txt = []
+        for k, p in produce.sites.items():
+            d = np.subtract( pos[k], p )
+            txt.append( f'{k} {np.linalg.norm( A @ d ):.3f} (along a,b,c '
+                        + ' '.join( f'{v:+.3f}' for v in d * abc ) + ')' )
+        print( f'Positions of {lbl}, distance to those of the file [Aa]: '
+               + ', '.join( txt ) )
 
 def print_distances( structs ):
     for lbl, m, _ in structs:
@@ -198,32 +240,20 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 1.05e3 * E[ tot_ph > 1e-3 * tot_ph.max() ].max() )
     plots.save( fig, 'vdos.svg' )
 
-def msd_at( f, t ):
-    info = NC.createInfo( f'{f};temp={t}K' )
-    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
-
-def plot_msd( plt ):
-    T = np.linspace( 5, 1000, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+def plot_msd():
+    # msd of the VDOS curves of the file and of phonondb against the
+    # measured Uiso.
     ph = phonondb()['elements']
-    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
-                             layout = 'constrained', sharey = True )
-    for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
-            if e in u:
-                ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
-                         color = 'C3', label = lbl )
-        ax.set_title( e, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, T[-1] )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 6 )
-    plots.save( fig, 'msd.svg' )
+    review.plot_msd( ( ( OLD, matutils.subdir( 'results' ) / fn ),
+                       ( ALT1, matutils.subdir( 'output' ) / fn ) ),
+                     elements, measured, ( (
+                         compare.candidate( 'phonondb (phonopy)' ), 293,
+                         { e : v['msd'] for e, v in ph.items() } ), ) )
+    for lbl, t, u in measured:
+        print( f'{lbl} at {t}K: ' + ', '.join(
+            f'{e} {v:.5f} Aa^2 ({v / review.msd_at( f, t )[e]:.2f}x '
+            'the msd of the file)' for e, v in u.items()
+            for f in [ matutils.subdir( 'results' ) / fn ] ) )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
@@ -333,12 +363,13 @@ def export():
 def main():
     plt = plots.plt()
     structs = structures()
+    print_shifts()
     print_distances( structs )
     plot_structures( plt, structs )
     check_uij()
     plot_vdos( plt )
     print_entropy()
-    plot_msd( plt )
+    plot_msd()
     plot_xs( plt )
     plot_absorption( plt )
     export()

@@ -33,7 +33,10 @@ NCMAT v8
 # the entropy is then within 2.2% of [3] (instead of up to 17% too high),
 # and the mean squared displacements at 293K are 0.0216Aa^2 (Cu) and
 # 0.0207Aa^2 (O), instead of 0.0285Aa^2 and 0.0268Aa^2. X-ray diffraction [4]
-# gives 0.0190Aa^2 and 0.0188Aa^2.
+# gives 0.0190Aa^2 and 0.0188Aa^2. The measured elastic constant C44
+# (10.9GPa, as quoted in [5]) is also 4 times that of the force constants
+# (2.6GPa), so the transverse acoustic modes of the calculation are too
+# soft.
 #
 # The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 # along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -49,6 +52,10 @@ NCMAT v8
 #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
 #       https://doi.org/10.18434/T42S31
 #  [4]: The structure reference above.
+#  [5]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
+#       nature of bonding, and their relation to anomalous thermal expansion
+#       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
+#       (2014) 093507, https://doi.org/10.1063/1.4867437
 #
 @CELL
   cubic 4.2685

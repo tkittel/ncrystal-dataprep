@@ -76,7 +76,10 @@ curves reproduce the measured entropy at 298.15K [3]. From 100 to 500K
 the entropy is then within {sd} of [3] (instead of up to {sd0} too high),
 and the mean squared displacements at 293K are {m1c}Aa^2 (Cu) and
 {m1o}Aa^2 (O), instead of {m0c}Aa^2 and {m0o}Aa^2. X-ray diffraction [4]
-gives 0.0190Aa^2 and 0.0188Aa^2.
+gives 0.0190Aa^2 and 0.0188Aa^2. The measured elastic constant C44
+(10.9GPa, as quoted in [5]) is also 4 times that of the force constants
+(2.6GPa), so the transverse acoustic modes of the calculation are too
+soft.
 
 The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -92,6 +95,10 @@ References:
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
       https://doi.org/10.18434/T42S31
  [4]: The structure reference above.
+ [5]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
+      nature of bonding, and their relation to anomalous thermal expansion
+      behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
+      (2014) 093507, https://doi.org/10.1063/1.4867437
 """
 
 def phonopy_results():

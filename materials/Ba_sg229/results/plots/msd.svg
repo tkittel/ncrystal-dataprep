@@ -453,6 +453,26 @@ z
      <use xlink:href="#mbc9d9ff2d8" x="157.039006" y="166.844353" style="stroke: #000000; stroke-linejoin: miter"/>
     </g>
    </g>
+   <g id="line2d_17">
+    <defs>
+     <path id="m3a28ca4dc5" d="M -2 2 
+L 2 2 
+L 2 -2 
+L -2 -2 
+z
+" style="stroke: #d62728; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p9da554fa24)">
+     <use xlink:href="#m3a28ca4dc5" x="64.26823" y="189.284986" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="84.43579" y="184.577694" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="124.77091" y="174.86054" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="162.282571" y="165.757805" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="205.44115" y="155.264865" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="286.111389" y="135.632785" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="366.781629" y="115.991571" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     <use xlink:href="#m3a28ca4dc5" x="447.451869" y="96.3467" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+    </g>
+   </g>
    <g id="patch_3">
     <path d="M 44.10067 194.620463 
 L 44.10067 5.691905 
@@ -474,7 +494,7 @@ L 447.451869 5.691905
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="legend_1">
-    <g id="line2d_17">
+    <g id="line2d_18">
      <path d="M 51.30067 17.841905 
 L 59.30067 17.841905 
 L 67.30067 17.841905 
@@ -483,7 +503,7 @@ L 67.30067 17.841905
     <g id="text_15">
      <text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="73.70067" y="20.641905" transform="rotate(-0 73.70067 20.641905)">old file (NCrystal 4.4.6)</text>
     </g>
-    <g id="line2d_18">
+    <g id="line2d_19">
      <path d="M 51.30067 31.521592 
 L 59.30067 31.521592 
 L 67.30067 31.521592 
@@ -492,7 +512,7 @@ L 67.30067 31.521592
     <g id="text_16">
      <text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="73.70067" y="34.321592" transform="rotate(-0 73.70067 34.321592)">new file</text>
     </g>
-    <g id="line2d_19">
+    <g id="line2d_20">
      <path d="M 51.30067 45.20128 
 L 59.30067 45.20128 
 L 67.30067 45.20128 
@@ -501,13 +521,21 @@ L 67.30067 45.20128
     <g id="text_17">
      <text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="73.70067" y="48.00128" transform="rotate(-0 73.70067 48.00128)">Debye 96.2K (entropy at 298.15K)</text>
     </g>
-    <g id="line2d_20">
+    <g id="line2d_21">
      <g>
       <use xlink:href="#mbc9d9ff2d8" x="59.30067" y="58.880967" style="stroke: #000000; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_18">
      <text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="73.70067" y="61.680967" transform="rotate(-0 73.70067 61.680967)">B / (8 pi^2), Peng et al. 1996</text>
+    </g>
+    <g id="line2d_22">
+     <g>
+      <use xlink:href="#m3a28ca4dc5" x="59.30067" y="72.560655" style="fill-opacity: 0; stroke: #d62728; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="73.70067" y="75.360655" transform="rotate(-0 73.70067 75.360655)">model of Sears and Shelley 1991</text>
     </g>
    </g>
   </g>

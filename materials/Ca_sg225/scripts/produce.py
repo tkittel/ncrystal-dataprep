@@ -25,14 +25,69 @@
 
 # Writes results/Ca_sg225.ncmat: the room temperature cell of Bernstein and
 # Smith (1959, COD 9011033), and the VDOS curve of the file in NCrystal
-# 4.4.6 (Stassis et al. 1983).
+# 4.4.6 (Stassis et al. 1983). Also the proposed file in output/: the VDOS
+# from the force constants of Stassis et al. instead.
 
+import functools
+
+import bvk
 import NCrystal as NC
+import numpy as np
 
 from ncdataprep import matutils
 
 fn = 'Ca_sg225.ncmat'
 a = 5.5884
+mass = 40.078
+
+# C. Stassis et al., Phys. Rev. B 27 (1983) 3303, Table II: atomic force
+# constants (dyn/cm) of an eight-neighbour fit to the phonons measured at
+# room temperature (295K). Neighbours in units a/2.
+stassis = [ ( ( 1, 1, 0 ), { 'xx' : 3865.4, 'zz' : -19.9, 'xy' : 3918.6 } ),
+            ( ( 2, 0, 0 ), { 'xx' : -1043.2, 'yy' : 71.6 } ),
+            ( ( 2, 1, 1 ), { 'xx' : 327.0, 'yy' : -68.6, 'yz' : 169.3,
+                             'xz' : 124.0 } ),
+            ( ( 2, 2, 0 ), { 'xx' : 76.3, 'zz' : 105.7, 'xy' : -210.6 } ),
+            ( ( 3, 1, 0 ), { 'xx' : -30.2, 'yy' : -99.2, 'zz' : -107.8,
+                             'xy' : 25.9 } ),
+            ( ( 2, 2, 2 ), { 'xx' : 34.2, 'yz' : 89.1 } ),
+            ( ( 3, 2, 1 ), { 'xx' : -52.7, 'yy' : 104.4, 'zz' : 14.3,
+                             'yz' : -4.7, 'xz' : -7.0, 'xy' : -14.0 } ),
+            ( ( 4, 0, 0 ), { 'xx' : -25.0, 'yy' : -42.6 } ) ]
+
+# M. Heiroth et al., Phys. Rev. B 34 (1986) 6681, Table II: axially
+# symmetric force constants (N/m) of three-neighbour fits to the phonons of
+# fcc Ca measured at 100, 293, 680 and 705K, in the order 1xx 1zz 1xy 2xx
+# 2yy 3xx 3yy 3yz 3xz.
+heiroth = { 100 : [ 4.472, 0.293, 4.180, -1.000, -0.112, 0.020, -0.042, 0.021,
+                    0.041 ],
+            293 : [ 4.223, 0.236, 3.988, -0.902, -0.190, 0.056, -0.028, 0.028,
+                    0.056 ],
+            680 : [ 4.321, 0.153, 4.168, -0.472, -0.430, -0.040, -0.069,
+                    0.010, 0.020 ],
+            705 : [ 4.267, 0.064, 4.202, -0.506, -0.464, -0.027, -0.051,
+                    0.008, 0.016 ] }
+
+def shells( src ):
+    # Shells of Stassis et al. ('stassis') or of Heiroth et al. at T (K).
+    if src == 'stassis':
+        return [ bvk.shell( r, **{ k : 1e-3 * v for k, v in c.items() } )
+                 for r, c in stassis ]
+    c = heiroth[src]
+    return [ bvk.shell( ( 1, 1, 0 ), xx = c[0], zz = c[1], xy = c[2] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c[3], yy = c[4] ),
+             bvk.shell( ( 2, 1, 1 ), xx = c[5], yy = c[6], yz = c[7],
+                        xz = c[8] ) ]
+
+@functools.cache
+def model( src ):
+    # Mesh energies and weights of a model.
+    return bvk.mesh_energies( shells( src ), mass, 'fcc', 64, 8, 4 )
+
+def zone_boundary( src ):
+    # Energies (THz) at X and L.
+    q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0.5 ] ] )
+    return bvk.energies( shells( src ), mass, q ) / 4.135667696
 
 header = """
 Calcium (alpha-Ca, fcc, cubic, SG-225 / Fm-3m)
@@ -56,6 +111,17 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9012731.html
    https://www.materialsproject.org/materials/mp-45
 
+{vdos}
+
+The site is cubic (m-3m), so its displacements are isotropic (no uij).
+
+Reference:
+ [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+      properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
+      (1993) 1, https://doi.org/10.1063/1.555935
+"""
+
+vdos_old = """
 The VDOS curve at 295K was taken from:
 
    "Lattice dynamics of fcc Ca"
@@ -63,34 +129,61 @@ The VDOS curve at 295K was taken from:
    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 
-Its mean squared displacement at 280K is within 1% of the value
-tabulated in [2]. Up to 500K the measured entropies [1] imply phonon
-energies within 3% of those of the curve. At 716K they are about 8% lower
-(anharmonicity and thermal expansion), and the mean squared displacement
-about 17% larger than from this curve. The curve starts at 7.3meV, below
-which NCrystal extends it as E^2.
-
-The site is cubic (m-3m), so its displacements are isotropic (no uij).
-
-References:
- [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
-      properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
-      (1993) 1, https://doi.org/10.1063/1.555935
- [2]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
-      factors and absorptive scattering factors of elemental crystals",
-      Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
+The curve of the file starts at 7.3meV, below which NCrystal extends it as
+E^2. The curve of that paper starts at 0, and its force constants give
+fewer low energy modes than E^2 below 4meV, and a mean squared
+displacement at 293K 6% smaller (0.0239 against 0.0254Aa^2). Up to 500K
+the measured entropies [1] imply phonon energies within 4% of those of
+the curve. At 716K they are about 8% lower (anharmonicity and thermal
+expansion), and the mean squared displacement about 17% larger than from
+this curve.
 """
 
-def main():
+vdos_new = """
+The VDOS curve was calculated for NCrystal from the force constants fitted
+to the phonons measured at 295K (Table II) of:
+
+   "Lattice dynamics of fcc Ca"
+   Stassis, C., Zaretsky, J., Misemer, D. K., Skriver, H. L., Harmon,
+   B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
+   DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
+
+Below 7.3meV this curve has fewer modes than the E^2 extension of the
+earlier curve (from 0.0254 to 0.0239Aa^2 in the mean squared
+displacement at 293K). The force constants fitted in a later study (M.
+Heiroth et al., Phys. Rev. B 34 (1986) 6681) to the phonons measured at
+293K give the same within 0.5%. Up to 500K the measured entropies [1]
+imply phonon energies within 3% of those of this curve. At 716K they are
+about 8% lower (anharmonicity and thermal expansion), and the mean squared
+displacement about 18% larger (0.068Aa^2, as from the force constants
+fitted at 705K in the later study).
+"""
+
+def composer( vdos ):
     comp = NC.NCMATComposer()
+    h = header.format( vdos = vdos.strip( '\n' ) )
     comp.add_comments( [ '<<disableautotitle>>', '',
-                         *header.strip( '\n' ).split( '\n' ) ] )
+                         *h.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg_cubic( a, spacegroup = 225 )
     comp.set_atomsites( [ ( 'Ca', 0, 0, 0 ) ] )
+    return comp
+
+def main():
+    comp = composer( vdos_old )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     di = old.dyninfos[0]
     comp.set_dyninfo_vdos( 'Ca', di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
+    for src in ( 'stassis', *heiroth ):
+        E, w = model( src )
+        print( f'{src}: X, L at', ' '.join(
+            f'{v:.3f}' for v in zone_boundary( src ).ravel() ), 'THz,',
+            f'msd at 293.15K {bvk.msd( ( E, w ), mass, 293.15 ):.5f} Aa^2, '
+            f'mean energy {np.average( E.mean( axis = 1 ), weights = w ):.3f}'
+            ' meV' )
+    comp = composer( vdos_new )
+    comp.set_dyninfo_vdos( 'Ca', *bvk.curve( model( 'stassis' ) ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

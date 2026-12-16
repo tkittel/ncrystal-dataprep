@@ -17,6 +17,12 @@
   from the same kind of unstable calculation. Decision for the maintainer:
   keep the file as it is (`output/` has the current phonondb curves for
   comparison only).
+- The measured phonons (Kress et al. 1980) are all stable. The unstable
+  mode of the calculations is the silent B2g mode (Li at 1/3,2/3,0 along
+  c), whose branch near Gamma gives most of the calculated Li msd along c
+  and so the Li msd twice the measured one. The calculated elastic
+  constants agree for c44 and differ by -4 to +34% for c11, c33, c66.
+  Header notes this.
 
 ## Review of the existing file
 
@@ -40,8 +46,8 @@ Review findings, checked:
   18 reflections (h00 and 00l) at room temperature, and Li scatters
   weakly (Li1: U11 0.005(4), U33 0.007(4) Aa^2).
 - VDOS from an unstable calculation: confirmed. The current phonondb
-  calculation has 577 imaginary modes on its mesh (lowest -2.87 THz, an
-  optical mode at Gamma), the Materials Project one 637 (-2.97 THz).
+  calculation has 577 imaginary modes on its mesh (lowest -2.87 THz, the
+  silent B2g mode at Gamma), the Materials Project one 637 (-2.97 THz).
   Symmetrising the force constants does not remove them. The imaginary
   modes are left out of the curves.
 - False compatible claims: COD 4311893 (a=3.677, c=3.880, a by-phase of a
@@ -66,6 +72,11 @@ Review findings, checked:
   https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e,
   supercell 3x3x3.
 - NIST-JANAF table Li-034: Cp and S.
+- W. Kress, H. Grimm, W. Press, J. Lefebvre, Phys. Rev. B 22, 4620 (1980):
+  phonon dispersion of a 7Li3N single crystal at room temperature
+  (coherent inelastic neutron scattering, Fig. 3, figures only), elastic
+  constants from the acoustic slopes (Table II, used), and a shell model
+  fitted to them (Table III). No phonon DOS.
 - EXFOR: no Li3N data. Searched (all processes) for
   `LI3N|LI3-N|LITHIUM.?NITR` and `3-LI-CMP`, `7-N-CMP`.
 
@@ -107,8 +118,36 @@ All three sets of curves are close. They reproduce the measured entropy
 within 2% in phonon energy up to 500K and Cv/Cp within 5% up to 300K;
 above, Cp rises far above Cv (-0.32 at 1000K: Li3N is a fast Li ion
 conductor). Only the msd of Li disagrees with the measurement, which is
-itself uncertain. Without measured phonons (Kress et al. 1980,
-`PAPERS_WANTED.md`) or a stable calculation there is nothing better.
+itself uncertain.
+
+**Measured phonons** (Kress et al. 1980): all branches are real, with no
+softening at the zone boundary. Elastic constants from the acoustic
+slopes, against those of the calculations (slopes at q=0.002/Aa,
+`kress_check` in `scripts/plots.py`):
+
+| GPa | c11 | c33 | c44 | c66 |
+| --- | --- | --- | --- | --- |
+| Kress et al., Table II | 114 | 118 | 17 | 38 |
+| phonondb | 128 | 152 | 18.0 (16.1 along a*) | 45 |
+| Materials Project | 109 | 133 | 16.9 | 51 |
+
+So the acoustic branches of the calculations are close to the measured
+ones (velocities within 16%, phonondb breaks the hexagonal symmetry of
+c44 by 12%). The unstable mode of both calculations (-2.87 and -2.97 THz
+at Gamma) is the silent B2g mode, in which only the Li at 1/3,2/3,0 move,
+along c. Kress et al. could not see it at Gamma (weak structure factor),
+but measured a few points of its branch along Gamma-A, which confirm their
+model, where it lies above the acoustic branches. In the calculations its
+branch is imaginary for 4% of the wave vectors, and the modes below 4 THz
+give 0.051 of the 0.071 Aa^2 (phonondb) and 0.119 of the 0.138 Aa^2
+(Materials Project) of U33 of these Li at 293K, against 0.019(6) Aa^2
+measured (Kawada et al.). The low frequency modes should therefore be the
+acoustic ones (a little softer than calculated), without the soft B2g
+branch: the Li VDOS of all curves has too much weight at low energies
+along c, which is why their Li msd is twice the measured one. Curves
+without it would need a stable calculation, the shell model of Table III
+(Coulomb sums and an anisotropic N shell, not done here) or digitising
+Fig. 3.
 
 ## Validation
 
@@ -122,10 +161,13 @@ capacity (up to 1000K) and the phonondb VDOS curves.
 
 ## Open issues
 
-- Decision: keep the VDOS curves (no better ones without new
-  calculations or measured phonons).
-- Measured phonon dispersion (Kress et al. 1980) and the displacements of
-  Schulz and Schwarz 1978 were not read (`PAPERS_WANTED.md`).
+- Decision: keep the VDOS curves. Kress et al. 1980 show what is wrong
+  with them (the soft B2g branch, Li msd too large), but give no curves to
+  replace them: that needs a stable calculation or a VDOS from their shell
+  model.
+- The displacements of Schulz and Schwarz 1978 and the low temperature
+  heat capacity of Osborne and Flotow 1978 were not read
+  (`PAPERS_WANTED.md`).
 
 ## References
 
@@ -136,6 +178,8 @@ capacity (up to 1000K) and the phonondb VDOS curves.
   https://doi.org/10.1021/ic049138z, COD 4311893.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   Li-034.
+- W. Kress, H. Grimm, W. Press, J. Lefebvre, Phys. Rev. B 22, 4620 (1980),
+  https://doi.org/10.1103/PhysRevB.22.4620
 - A. Togo, phonondb, mp-2251,
   https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

@@ -13,11 +13,17 @@
   to 500K. The scaling is an empirical correction of the calculation: a
   decision for the maintainer. The old curves, and the unscaled ones,
   with the new header, are kept in `output/` for comparison.
+- **Measured elastic constants** (Hallberg and Hanson 1970, from Table I
+  of Gupta et al. 2014) support the correction: C44 is 10.9 GPa against
+  2.6 GPa of the Materials Project (2.4 GPa phonondb), so its transverse
+  acoustic modes are too soft. The measured INS densities of states are
+  only figures and were not digitised (see Sources).
 - **uij added** for Cu (U12=U13=U23<0: smaller displacements along the
   O-Cu-O axis [111]), shape from the same calculation, which agrees with
   the measured shape (anisotropy 0.15 against 0.13). O is isotropic.
 - Structure unchanged (Kirfel and Eichhorn 1990, a=4.2685 Aa).
-- Header: phase range 0 to 1517K (melting point in NIST-JANAF, was 1500K),
+- Header: the measured C44 with reference [5] (Gupta et al. 2014),
+  phase range 0 to 1517K (melting point in NIST-JANAF, was 1500K),
   COD 9005769 added to the compatible structures, dynamics sources and
   checks, references (the dead phonondb address and the OCLIMAX citation,
   with a wrong author list, are gone with the old curves).
@@ -41,7 +47,7 @@ nearly the same entropy, 7 to 9% too low phonon energies (in the mean of
 ln E) from 100 to 500K, and msd far above the measured ones. Their high
 energy (O) modes agree with each other.
 
-Phase range: NIST-JANAF has the melting point of Cu2O at 1516.7K; the
+Phase range: NIST-JANAF has the melting point of Cu2O at 1516.7K, the
 file said 1500K.
 
 Compatible structures: COD 9005769 (Hafner and Nagel 1983, a=4.2696 Aa)
@@ -64,13 +70,21 @@ and mp-361 (current CIF, a=4.2467, 2.4%).
   https://mdr.nims.go.jp/datasets/68971256-6919-4e62-96cd-8c806ce3f528,
   compared. Its uij are nearly isotropic (U12=+0.0002, anisotropy 0.016).
 - NIST-JANAF table Cu-019 (Cu2O, crystal): entropy and Cp.
-- M. K. Gupta et al., J. Appl. Phys. 115 (2014) 093507 (arXiv:1311.4701)
+- M. K. Gupta et al., J. Appl. Phys. 115 (2014) 093507,
+  https://doi.org/10.1063/1.4867437 (arXiv:1311.4701),
   and C. N. Saunders et al., Phys. Rev. B 105 (2022) 174308 (accepted
-  manuscript at OSTI 1873803): measured and calculated phonons of Cu2O;
-  the lowest modes soften under pressure (negative Grueneisen parameters
-  below 6.5 meV, and down to -4 at X), and are strongly anharmonic. Their
-  measured densities of states are only given as figures (not used,
-  PAPERS_WANTED.md).
+  manuscript at OSTI 1873803): measured and calculated phonons of Cu2O.
+  The lowest modes soften under pressure (negative Grueneisen parameters
+  below 6.5 meV, and down to -4 at X), and are strongly anharmonic: the
+  whole lowest TA branch shifts up in energy from 10 to 300K (Saunders
+  et al.). Gupta et al. quote the measured elastic constants (C11 121,
+  C12 105, C44 10.9 GPa, J. Hallberg and R. C. Hanson, Phys. Status
+  Solidi B 42 (1970) 305) in their Table I, with their own PBE values at
+  a=4.31 Aa (127.2, 105.4, 6.3 GPa). The measured
+  densities of states are only given as figures (Gupta Fig. 2, Saunders
+  Fig. 3a). They were not digitised: `fetch.digitised` follows black
+  curves in JPEG images, while the curves of Saunders et al. are coloured
+  in other images, and those of Gupta et al. overlap at low resolution.
 - EXFOR: searched for Cu2O, cuprite, cuprous oxide, copper oxide, CuO,
   and `29-CU-CMP` (only YBCO) and `8-O-CMP` targets with Cu. No thermal
   data.
@@ -89,10 +103,10 @@ Aa^2 (Materials Project, 293K): msd 0.0269 along [111] and 0.0314
 perpendicular (anisotropy 0.15). Kirfel and Eichhorn: 0.0173 and 0.0198
 (0.13). phonondb has nearly isotropic Cu (anisotropy 0.016, opposite
 sign), so it is not used. The uij change the Bragg cross section by 0.25%
-on average; with those of Kirfel and Eichhorn instead it differs by
+on average. With those of Kirfel and Eichhorn instead it differs by
 0.03%.
 `compare.check_uij` (spglib hall number 521, d>0.5 Aa, 1120 hkl) agrees to
-2e-13; negating the off-diagonal uij gives deviations of 0.8.
+2e-13, negating the off-diagonal uij gives deviations of 0.8.
 
 ## Dynamics
 
@@ -102,6 +116,21 @@ Sources), so the low energy phonons of the calculations are probably too
 soft: the smaller the cell, the larger the msd (phonondb 0.0378, MP
 0.0299, measured 0.019 Aa^2 for Cu). The high energy modes (O, 65 to 85
 meV) are much less affected.
+
+The measured elastic constants show the same. From the acoustic slopes
+near Gamma (`elastic_check` in `scripts/plots.py`):
+
+| GPa | C11 | C12 | C44 | C'=(C11-C12)/2 |
+| --- | --- | --- | --- | --- |
+| measured (Hallberg and Hanson 1970) | 121 | 105 | 10.9 | 8 |
+| Materials Project (a=4.231 Aa) | 147.6 | 118.3 | 2.6 | 14.6 |
+| phonondb (a=4.213 Aa) | 150.5 | 142.2 | 2.4 | 4.1 |
+| Gupta et al. 2014, PBE (a=4.31 Aa) | 127.2 | 105.4 | 6.3 | 10.9 |
+
+C44 sets the slope of the transverse acoustic branches along [100]. It is
+4 times too small in both calculations, which puts too many modes at low
+energy. The calculation of Gupta et al. at a larger cell is closer, as
+expected from the negative Grueneisen parameters.
 
 A uniform scaling of all energies cannot fix both: fitted to the entropy
 at 298.15K (factor 1.11), it still leaves msd 1.2 times the measured
@@ -149,5 +178,7 @@ and of phonondb.
   maintainer.
 - A phonon calculation at the measured cell (a=4.2685 Aa), or a measured
   VDOS in numbers (Saunders et al. 2022, Gupta et al. 2014,
-  PAPERS_WANTED.md), to replace the correction.
+  PAPERS_WANTED.md), to replace the correction. Digitising their figures
+  would need `fetch.digitised` to read coloured curves and non-JPEG
+  images.
 - The anharmonicity of the low energy modes is not modelled.

@@ -14,6 +14,8 @@
 - Header rewritten in the current style, with a note that the
   paramagnetic scattering of Tm3+ is not included.
 - VDOS curves unchanged (phonondb agrees within 2% in mean energies).
+  Cv agrees within 2.2% from 50 to 350K with the lattice part of Cp of
+  Justice et al. 1969 (-4% at 25K, phonondb -13%).
 
 ## Review of the existing file
 
@@ -55,6 +57,12 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 - R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
   doi:10.1063/1.4825256: Table 88 (Cp fit above 298.15K, S(298.15K)=139.7
   J/(K mol)), typed into `scripts/plots.py`.
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, doi:10.1021/j100722a010: Cp of Tm2O3 from 10 to
+  350K (Table II, smoothed from adiabatic calorimetry, purity above
+  99.97%), and its lattice part (Table IV, interpolated linearly in Z
+  between the measured Cp of Gd2O3 and Lu2O3), typed into
+  `scripts/plots.py`.
 - EXFOR 30224013 (R. L. Zimmerman, L. Q. Amaral and R. Fulfaro, Nucl.
   Phys. A 95 (1967) 683): total cross section of Tm from Tm2O3 powder,
   with O subtracted.
@@ -73,7 +81,7 @@ Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
 | --- | --- | --- | --- | --- | --- |
-| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K / mp-2345 | 2.2981 | 2.2615, 2.2773, 2.3546 | 2.2978 |
+| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K | 2.2979 | 2.2536, 2.2885, 2.3496 | 2.2972 |
 | Ho2O3 | 10.6050 | Maslen et al. 1996, 293K (COD 2101512) | 2.2833 | 2.2439, 2.2694, 2.3374 | 2.2836 |
 | Y2O3 | 10.604 | Ferreira et al. 2006, 295K (COD 1513300) | 2.2866 | 2.2425, 2.2733, 2.3279 | 2.2812 |
 | Tm2O3 | 10.4908 | Blanusa et al. 2000 (COD 1520870) / mp-1767 | 2.2603 | 2.2229, 2.2412, 2.3134 | 2.2592 |
@@ -85,26 +93,45 @@ Checks of the method and the series:
   contraction: 0.066, 0.057 and 0.049 Aa in a per step in atomic number),
   and Y2O3 sits on Ho2O3, as Y3+ and Ho3+ have nearly the same size.
 - In the precise refinements, Ln(8b)-O equals the mean Ln(24d)-O within
-  0.005 Aa (Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from Zeler et al.
-  2.2392/2.2392). Rejected structures break this: COD 1539592 (Dy, the old
-  file) 2.2504/2.2985, COD 1520870 (Tm, the old file) 2.2298/2.2679, COD
-  7205917 (Y, the old file) 2.3701/2.2755.
+  0.005 Aa (Dy 2.2979/2.2972, Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from
+  Zeler et al. 2.2392/2.2392). Rejected structures break this: COD 1539592
+  (Dy, the old file) 2.2504/2.2985, COD 1520870 (Tm, the old file)
+  2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa.
+  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
+  (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
   independent structure factors (below).
+- Maslen et al. 1996 (Acta Cryst. B 52, 414, Table 2) refined anisotropic
+  uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
+  crystals). All their off-diagonal terms have the signs of phonondb, and
+  8b is elongated along [111] in both, more so in the measurement (U12/U11
+  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  change Bragg cross sections by 0.02-0.04% on average.
+- Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
+  293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
+  19%, 22% and 13% above, phonondb 30%, 12% and 8% above. For O (0.00483,
+  0.00510, 0.00543 Aa^2) the files are +18%, +4% and -5%, phonondb +10%, +2%
+  and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
+  7.5-9.2 and small, strongly absorbing crystals, so they may well be low
+  for the cations.
 - The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
   msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
   4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. The entropy of Lu2O3 (no crystal-field levels)
-  favours the curves of the files: S(298.15K) 109.68 J/(K mol) from the
-  file, 108.23 from phonondb, 109.96 measured (Konings et al. 2014).
+  the low-energy part. The heat capacity of Lu2O3 (no crystal-field levels,
+  Justice et al. 1969) favours the curves of the files: Cv within 2.1% of
+  the measured Cp from 25 to 350K (-4.7% at 20K), phonondb -19% at 20K and
+  -6.5% at 30K, and S(298.15K) 109.68 J/(K mol) from the file, 108.23 from
+  phonondb, 109.96 measured. So do the lattice parts of Cp that Justice et
+  al. derive for Dy2O3 and Tm2O3 (and Ho2O3 between Dy2O3 and Er2O3):
+  files -8 to -4% at 25K and within 2.4% from 50 to 350K, phonondb 13-14%
+  low at 25K.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -141,9 +168,15 @@ moderately anisotropic.
 Heat capacity and entropy (`thermo.svg`): Cp and S of Tm2O3 include large
 contributions of the crystal-field levels of Tm3+, absent from the VDOS.
 At 298.15K the measured S is 139.7 J/(K mol) against 110.5 from the file,
-Cp 116.73 against Cv 101.02. These data cannot check the VDOS; Lu2O3 (no
-crystal-field levels) is the lattice reference of the series and agrees
-within 0.3% in S.
+Cp 116.73 against Cv 101.02. Justice et al. 1969 measured Cp from 10 to
+350K (Table II): the crystal-field levels of Tm3+ add a Schottky
+contribution at all temperatures (Cp 3.36 J/(K mol) at 10K, 13% above the
+lattice part at 300K). They also estimate the lattice part (Table IV),
+interpolated in Z between the measured Cp of Gd2O3 and Lu2O3 (no
+crystal-field levels). Cv of the file against it: -4.1% at 25K, +0.6% at
+50K, -0.5% at 100K, -1.8% at 300K (Cp-Cv is about 1% there). phonondb:
+-13.3%, -2.6%, -1.6%, -2.0%. Lu2O3, measured, agrees within 2.1% from 25
+to 350K and 0.3% in S(298.15K).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 

@@ -364,6 +364,30 @@ def summary():
            + f'), taper to {1e3 * e2:.1f} meV; mapped TA energies: '
            + ', '.join( f'{k} {1e3 * f( 1e-3 * v[0] ):.2f}'
                         for k, v in zb.items() ) )
+    gamma_modes( f )
+
+# Lowest optical modes at Gamma (THz), measured at 300K by inelastic neutron
+# scattering (Traylor et al. 1971, Table V; Eu: the TO mode).
+traylor_gamma = { 'B1u' : 3.389, 'B1g' : 4.246, 'A2u' : 5.177, 'Eu' : 5.661 }
+
+def gamma_modes( mapped ):
+    # The lowest optical modes at Gamma of phonondb (TO, no LO-TO splitting
+    # at q=0) against Traylor et al., also as mapped by the proposed curves.
+    from ncdataprep import phonons
+    ph = phonons.load( matutils.subdir( 'input' )
+                       / 'phonondb_mp-2657_phonopy_params.yaml.xz' )
+    ph.run_irreps( [ 0, 0, 0 ] )
+    ir = ph.irreps
+    seen = set()
+    for b, lbl in zip( ir.band_indices, ir._ir_labels, strict = True ):
+        if lbl not in traylor_gamma or lbl in seen:
+            continue
+        seen.add( lbl )
+        e = 1e3 * phonons.THZ2EV * float( ir.frequencies[b[0]] )
+        m = 1e3 * phonons.THZ2EV * traylor_gamma[lbl]
+        em = 1e3 * mapped( 1e-3 * e )
+        print( f'Gamma {lbl}: phonondb {e:.2f} meV, mapped {em:.2f} meV, '
+               f'measured {m:.2f} meV' )
 
 def export_vdos():
     E, ph = read_curves( 'phonondb' )

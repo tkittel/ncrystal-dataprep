@@ -5,25 +5,34 @@
 - **Structure unchanged** (Catti et al. 1995, COD 9006330, neutron powder
   at ambient pressure: a=3.14979, c=4.7702 Aa, O z=0.2203, H z=0.413, H
   on the 3-fold axis).
-- **uij added** for H only, as measured (same entry; anisotropy 1.00).
-  Mg and O were refined isotropically, so they get none (noted in the
-  header). Mean difference of the Bragg cross sections to the old file
-  3.0% (293K).
+- **uij added** for all sites, as measured by single crystal neutron
+  diffraction at 298K with one H site (Desgranges et al. 1996, Table 2):
+  anisotropy Mg 1.09, O 0.63, H 0.79. Mean difference of the Bragg cross
+  sections to COD 9006330 (Mg and O isotropic) 1.0%, to the old file
+  (no uij) 3.0% (293K).
 - **Header**: title (brucite), phase range corrected ("0 to 623K" ->
   decomposes into MgO and water vapour at about 540K under 1 bar of water
   vapour, NIST-JANAF), all authors, journal and the DOI of the reference
   added (it had none), dead phonondb address replaced, OCLIMAX authors
-  fixed, a note that the VDOS curves are too soft.
-- **VDOS curves unchanged** (policy of this batch), but too soft: msd at
-  293K H 0.064, O 0.0102, Mg 0.0094 Aa^2 against 0.031 (Ueq), 0.0053 and
-  0.0055 (Uiso) of Catti; the JANAF entropy implies phonon energies
-  2.4-4.8% higher (100-500K).
+  fixed, a note that the VDOS curves are too soft (msd at 293K, and their
+  rise from 70 to 298K, against the measured ones).
+- **VDOS curves unchanged** (policy of this batch), but too soft. Their
+  msd at 298K (H 0.065, O 0.0103, Mg 0.0096 Aa^2) seem close to the Ueq
+  measured by Desgranges et al. 1996 (0.038, 0.0094, 0.0096), but from 70
+  to 298K they grow 3.2x (H) and 1.9-2.0x (O, Mg) as much as the Ueq. The
+  Ueq of Mg and O hold a temperature-independent part of about 0.0035
+  Aa^2. Their dynamic part at 298K (Mg 0.0057, O 0.0062) agrees with the
+  powder Uiso of Catti (0.0055, 0.0053). The curves give 1.7x that, and
+  2.2-3.0x the dynamic part of H. The JANAF entropy implies phonon
+  energies 2.4-4.8% higher (100-500K).
 - **Nothing proposed**: the phonondb calculations (P-3m1 and C2) are
   unstable. With the imaginary modes left out they are better than the old
-  curves in every check (entropy within 1.8%, msd 14-25% lower), so
-  `output/MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat` could serve as an
-  interim replacement, if the maintainer wants one. The Materials Project
-  has no phonons for brucite.
+  curves for Mg and O (entropy within 1.8%, msd 1.35x the dynamic part
+  instead of 1.7x), but not for H (in data files, msd 0.064-0.066 at 298K
+  and its rise from 70K as for the old curves), which dominates the
+  scattering. So `output/MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat`
+  gains little as an interim replacement. The Materials Project has no
+  phonons for brucite.
 
 ## Review of the existing file
 
@@ -31,7 +40,8 @@ At 293.15K, all with the dynamics of the new file:
 
 | Source | a, c [Aa] | V [Aa^3] | Density | Mg-O, O-H [Aa] | Bragg, mean diff. to COD 9006330 |
 | --- | --- | --- | --- | --- | --- |
-| COD 9006330 (Catti 1995, neutron powder), new file | 3.1498 4.7702 | 40.99 | 2.3628 | 2.100, 0.919 | |
+| COD 9006330 (Catti 1995, neutron powder) | 3.1498 4.7702 | 40.99 | 2.3628 | 2.100, 0.919 | |
+| new file (same, uij of Desgranges 1996) | 3.1498 4.7702 | 40.99 | 2.3628 | 2.100, 0.919 | 1.05% |
 | old file (same structure, no uij) | 3.1498 4.7702 | 40.99 | 2.3628 | 2.100, 0.919 | 3.04% |
 | COD 2101438 (Desgranges 1996, neutron, 298K, H split) | 3.148 4.779 | 41.01 | 2.3612 | 2.097, 0.956 | 1.91% |
 | COD 2101439 (Desgranges 1996, neutron, 70K, H split) | 3.145 4.740 | 40.60 | 2.3851 | 2.093, 0.957 | 2.35% |
@@ -41,16 +51,19 @@ At 293.15K, all with the dynamics of the new file:
 ![Structures compared](results/plots/structures.svg)
 
 The structure is kept. The Desgranges 1996 entries put H on a 3-fold
-split site (6i), but give no occupancy (it must be 1/3) and no
+split site (6i), but give no occupancy (1/3, p. 83 of the paper) and no
 displacements, so NCrystal can not load them as they are
 (`UPSTREAM_ERRORS.md`); `plots.py` adds the occupancy and loads them in
-permissive mode for the comparison. The compatible entries are kept (COD
-1000054, mp-30247).
+permissive mode for the comparison (without uij). The compatible entries
+are kept (COD 1000054, mp-30247).
 
 Review findings, checked:
 
 - H msd 1.7-2x Catti 1995: confirmed (0.0638 against Ueq 0.0314, i.e. 2.0x;
-  O and Mg 1.9x and 1.7x their Uiso).
+  O and Mg 1.9x and 1.7x their Uiso). Against the single crystal Ueq at
+  298K of Desgranges 1996 the curves give 1.7x (H), 1.1x (O) and 1.0x
+  (Mg), but these Ueq hold a temperature-independent part (Dynamics):
+  against their dynamic part, 2.2-3.0x (H) and 1.7x (O, Mg).
 - Unstable DFT: confirmed for the current phonondb (P-3m1: 1572 imaginary
   modes, lowest -5.48 THz; C2: 1764, -5.52 THz).
 - Catti DOI: it was missing. 10.1007/BF00202300 (Phys. Chem. Minerals 22,
@@ -63,10 +76,15 @@ Review findings, checked:
 
 - COD 9006330: M. Catti, G. Ferraris, S. Hull, A. Pavese, Phys. Chem.
   Minerals 22, 200 (1995), neutron powder, at ambient pressure (the
-  temperature is not given in COD). Structure and H uij used. Ueq H
+  temperature is not given in COD). Cell and positions used. Ueq H
   0.0314, Uiso O 0.0053, Mg 0.0055 Aa^2.
-- COD 2101438, 2101439: L. Desgranges et al., Acta Cryst. B 52, 82 (1996),
-  https://doi.org/10.1107/S0108768195008275, neutron, 298 and 70K.
+- COD 2101438, 2101439: L. Desgranges, G. Calvarin, G. Chevrier, Acta
+  Cryst. B 52, 82 (1996), https://doi.org/10.1107/S0108768195008275,
+  single crystal neutron diffraction (natural crystal, no extinction
+  correction, 82 and 81 reflections) at 298 and 70K. The entries are the
+  split-H model (Table 4) without displacements. The paper gives the uij
+  of all sites with one H site (Table 2, used here) and with H split
+  (Table 4), and the cells at both temperatures.
 - COD 1000054: F. Zigan, R. Rothbauer (1967).
 - mp-30247 (CC BY 4.0): CIF.
 - phonondb mp-30247 (P-3m1, A. Togo, PBEsol, CC BY 4.0):
@@ -81,10 +99,29 @@ the modes lie between 0.05 and 0.5 THz).
 
 ## Structure
 
-**uij** of H (Aa^2, CIF convention): U11=U22 0.04192, U33 0.01039, U12
-0.02096, U13=U23=0 (2d, 3m.), anisotropy 1.00. `compare.check_uij` (d>0.5
-Aa, 681 hkl) agrees to 6e-13; with U11 and U33 of H swapped the deviation
-is 150.
+**uij** (Aa^2, CIF convention, U22=U11, U12=U11/2, U13=U23=0) of
+Desgranges et al. 1996, Table 2 (one H site), on the sites of Catti 1995:
+
+| Site | U11, U33 at 298K (file) | at 70K | anisotropy at 298K |
+| --- | --- | --- | --- |
+| Mg (1a, -3m.) | 0.0061, 0.0165 | 0.0047, 0.0100 | 1.09 |
+| O (2d, 3m.) | 0.0074, 0.0133 | 0.0048, 0.0098 | 0.63 |
+| H (2d, 3m.) | 0.0484, 0.0181 | 0.0347, 0.0145 | 0.79 |
+
+`compare.check_uij` (d>0.5 Aa, 693 hkl) agrees to 7e-13; with U11 and U33
+of H swapped the deviation is 19. Catti 1995 refined Mg and O
+isotropically, and gives for H U11 0.04192, U33 0.01039 (anisotropy 1.00),
+a flatter shape than the single crystal data. With H split over three
+sites (x,-x,z) (occupancy 1/3, 0.27 Aa apart, x 0.3616 and z -0.4161 at
+298K), Table 4 gives for H U11=U22 0.0349, U33 0.0183, U12 0.0163,
+U13=-U23 -0.0041 at 298K, and 0.0254, 0.0149, 0.0112, -0.0064 at 70K, and
+nearly the same Mg and O. The H positions of that model are those of COD
+2101438 and 2101439.
+
+Cells: a 3.148(1), c 4.779(2) Aa at 298K, 3.145(1), 4.740(2) Aa at 70K
+(Desgranges 1996), against 3.14979, 4.7702 of Catti (kept: powder, more
+digits). The c of Desgranges at 298K is 0.19% longer. From 70 to 298K, c
+grows 0.8% and a 0.1%.
 
 ## Dynamics
 
@@ -95,6 +132,10 @@ is 150.
 | msd Mg at 293K [Aa^2] | 0.0094 | 0.0071 | 0.0070 | 0.0055 (Uiso) |
 | phonon energies from S, 100-500K | +2.4 to +4.8% | -1.7 to +0.7% | -1.8 to +0.7% | |
 
+(Calculations: msd from phonopy, modes below 0.5 THz left out. The data
+files with their curves give more for H, 0.0629 and 0.0648 at 293K, as the
+curves have weight down to zero energy from soft, partly unstable modes.)
+
 ![VDOS](results/plots/vdos.svg)
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
@@ -103,9 +144,45 @@ is 150.
 
 The old curves (phonondb of 2015 and OCLIMAX) start at 11 meV. Both
 current phonondb calculations give nearly the same curves and agree with
-the JANAF entropy, but their msd are still 1.3-1.7x the measured ones
-(which are from a powder refinement and themselves uncertain), and they
-leave out many imaginary modes.
+the JANAF entropy, but they leave out many imaginary modes.
+
+Desgranges et al. 1996 measured at 70 and 298K (Ueq in Aa^2, msd of the
+data files with the curves, from `plots.py`):
+
+| | 70K | 298K | rise |
+| --- | --- | --- | --- |
+| measured Mg, O, H (one site) | 0.0065, 0.0065, 0.0280 | 0.0096, 0.0094, 0.0383 | 0.0031, 0.0029, 0.0103 |
+| measured H (one of three split sites) | 0.0226 | 0.0299 | 0.0073 |
+| old file | 0.0037, 0.0045, 0.0321 | 0.0096, 0.0103, 0.0646 | 0.0058, 0.0058, 0.0325 |
+| phonondb P-3m1 | 0.0033, 0.0040, 0.0311 | 0.0078, 0.0083, 0.0637 | 0.0046, 0.0043, 0.0326 |
+| phonondb C2 | 0.0033, 0.0040, 0.0315 | 0.0079, 0.0083, 0.0656 | 0.0046, 0.0043, 0.0341 |
+
+The rise from 70 to 298K is free of temperature-independent parts (static
+disorder, some systematic errors). For each set of curves, `plots.py`
+finds the factor s on all phonon energies and the temperature-independent
+part u0 for which u0 plus the msd of the scaled curves gives the Ueq at
+both temperatures:
+
+| | Mg: s, u0 | O: s, u0 | H one site: s, u0 | H split: s, u0 |
+| --- | --- | --- | --- | --- |
+| old file | 1.32, 0.0039 | 1.34, 0.0033 | 1.62, 0.0094 | 1.86, 0.0066 |
+| phonondb P-3m1 | 1.18, 0.0038 | 1.17, 0.0032 | 1.64, 0.0106 | 1.90, 0.0078 |
+| phonondb C2 | 1.19, 0.0038 | 1.17, 0.0032 | 1.68, 0.0109 | 1.94, 0.0081 |
+
+Whatever the curves, Mg and O have a temperature-independent part of
+0.0032-0.0039 Aa^2 (about half their Ueq at 70K), and a dynamic msd at
+298K of 0.0057 (Mg) and 0.0061-0.0062 (O). These agree with the powder
+Uiso of Catti 1995 (0.0055, 0.0053). The same method finds no such part
+for Ca(OH)2 (see CaO2H2_sg164_CalciumHydroxide), measured by the same
+group on the same instrument, but corrected for extinction and with more
+reflections (211 against 82 at room temperature). So the agreement of the
+old curves with the 298K Ueq of Mg and O (1.0x, 1.1x) is fortuitous: they
+are too soft there (1.7x the dynamic msd, energies to be scaled by 1.32),
+and so are the phonondb curves, less so (1.35x, by 1.17). For H, the
+dynamic msd at 298K is 0.022-0.029 depending on the H model, and all three
+curves give 0.064-0.066 (2.2-3.0x), with nearly the same rise from 70 to
+298K (3.2x the measured with one H site). As H dominates the scattering,
+the phonondb curves gain little over the old ones.
 
 ## Validation
 
@@ -120,18 +197,20 @@ capacity (H-057).
 ## Open issues
 
 - Decision: keep the old curves, or use the phonondb curves
-  (`output/..._phonondb.ncmat`) as an interim replacement.
+  (`output/..._phonondb.ncmat`) as an interim replacement (better for Mg
+  and O, not for H).
+- The origin of the temperature-independent part of the Ueq of Mg and O
+  of Desgranges 1996 (static disorder of the natural crystal, or
+  systematic errors) is not known.
 - A stable phonon calculation, or INS data, would settle the dynamics
   (`PAPERS_WANTED.md`).
-- The ADPs of Desgranges 1996 (single crystal, 298K) would be better
-  measured values than the powder ones of Catti; they are not in COD.
 
 ## References
 
 - M. Catti, G. Ferraris, S. Hull, A. Pavese, Phys. Chem. Minerals 22, 200
   (1995), https://doi.org/10.1007/BF00202300, COD 9006330.
-- L. Desgranges et al., Acta Cryst. B 52, 82 (1996),
-  https://doi.org/10.1107/S0108768195008275, COD 2101438.
+- L. Desgranges, G. Calvarin, G. Chevrier, Acta Cryst. B 52, 82 (1996),
+  https://doi.org/10.1107/S0108768195008275, COD 2101438, 2101439.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   H-057, Mg-008, H-064.
 - A. Togo, phonondb, mp-30247,

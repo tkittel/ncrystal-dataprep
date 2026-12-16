@@ -168,6 +168,14 @@ def plot_cv( plt ):
     axs[1].legend( frameon = False, fontsize = 8 )
     plots.save( fig, 'heatcapacity.svg' )
 
+def sears_msd( T ):
+    # msd (Aa^2) of the model of V. F. Sears and S. A. Shelley, Acta Cryst.
+    # A47 (1991) 441, eqs. 14 and 15 with Table 1 (Ba: nu_m 2.28 THz, T_m
+    # 109K, f_-2 4.429, f_2 0.471), above T=0.2 T_m.
+    y = np.asarray( T ) / 109
+    J = 2 * 4.429 * y + 1 / ( 6 * y ) - 0.471 / ( 360 * y**3 )
+    return 39.904 * J / ( 137.33 * 2.28 ) / ( 8 * np.pi**2 )
+
 def plot_msd( plt, th_s ):
     T = np.linspace( 5, 1000, 80 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
@@ -179,6 +187,9 @@ def plot_msd( plt, th_s ):
              label = f'Debye {th_s:.1f}K (entropy at 298.15K)' )
     ax.plot( peng_T, np.asarray( peng_B ) / ( 8 * np.pi**2 ), 'k^', ms = 3,
              label = 'B / (8 pi^2), Peng et al. 1996' )
+    ts = np.array( [ 50, 100, 200, 293, 400, 600, 800, 1000 ] )
+    ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C3', mfc = 'none',
+             label = 'model of Sears and Shelley 1991' )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( 0, 1000 )
@@ -187,8 +198,15 @@ def plot_msd( plt, th_s ):
     plots.save( fig, 'msd.svg' )
     for lbl, f in files():
         m = NC.createInfo( f'{f};temp=280K' ).atominfos[0].msd
+        m2 = NC.createInfo( f'{f};temp=293K' ).atominfos[0].msd
         print( f'{lbl}: msd at 280K {m:.4f} Aa^2 '
-               f'({m / ( peng_B[-1] / ( 8 * np.pi**2 ) ):.2f} x Peng)' )
+               f'({m / ( peng_B[-1] / ( 8 * np.pi**2 ) ):.2f} x Peng), at '
+               f'293K {m2:.4f} ({m2 / sears_msd( 293 ):.3f} x Sears and '
+               'Shelley)' )
+    for t in ( 100, 293, 1000 ):
+        m = sears_msd( t )
+        print( f'Sears and Shelley at {t}K: B {8 * np.pi**2 * m:.3f} Aa^2, '
+               f'msd {m:.5f} Aa^2' )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.

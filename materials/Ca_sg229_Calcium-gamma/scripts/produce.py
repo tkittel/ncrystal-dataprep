@@ -25,14 +25,45 @@
 
 # Writes results/Ca_sg229_Calcium-gamma.ncmat: the cell of Bernstein and
 # Smith (1959, COD 9011034) at 740K, and the Debye temperature of the file
-# in NCrystal 4.4.6 (from Peng et al. 1996).
+# in NCrystal 4.4.6 (from Peng et al. 1996). Also the proposed file in
+# output/: a VDOS curve from the force constants of Heiroth et al. (1986) at
+# 726K instead.
 
+import functools
+
+import bvk
 import NCrystal as NC
+import numpy as np
 
 from ncdataprep import matutils
 
 fn = 'Ca_sg229_Calcium-gamma.ncmat'
 a = 4.480
+mass = 40.078
+
+# M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34 (1986)
+# 6681, Table II: axially symmetric force constants (N/m) of three-neighbour
+# fits to the phonons of bcc Ca measured at 726 and 750K, in the order 1xx
+# 1xy 2xx 2yy 3xx 3zz 3xy (neighbours (111), (200), (220) in units a/2; the
+# table has "2xy", which can only be 2yy for a (200) bond).
+heiroth = { 726 : [ 4.014, 3.503, 1.443, -1.182, 0.042, -0.108, 0.150 ],
+            750 : [ 3.936, 3.582, 1.441, -0.926, 0.062, -0.104, 0.166 ] }
+
+def shells( t ):
+    c = heiroth[t]
+    return [ bvk.shell( ( 1, 1, 1 ), xx = c[0], xy = c[1] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c[2], yy = c[3] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c[4], zz = c[5], xy = c[6] ) ]
+
+@functools.cache
+def model( t ):
+    # Mesh energies and weights of the model at t (K).
+    return bvk.mesh_energies( shells( t ), mass, 'bcc', 64, 8, 4 )
+
+def zone_boundary( t ):
+    # Energies (THz) at H, N and P.
+    q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0 ], [ 0.5, 0.5, 0.5 ] ] )
+    return bvk.energies( shells( t ), mass, q ) / 4.135667696
 
 header = """
 Calcium (beta-Ca, called gamma-Ca in older literature, bcc, cubic,
@@ -58,13 +89,7 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9012732.html
    https://www.materialsproject.org/materials/mp-21
 
-The Debye temperature of 180.7K is derived from the Debye-Waller factor
-of bcc Ca at 293K tabulated in the supplement of [1] (the values in the
-paper up to 280K give the same), calculated there from a phonon density
-of states of bcc Ca compiled in [2]. The measured entropies of beta-Ca
-[3] correspond to Debye temperatures of 183K at 716K, 180K at 800K and
-169K at 1100K (where the mean squared displacement is then about 15%
-larger than with 180.7K).
+{dyn}
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
@@ -78,17 +103,54 @@ References:
  [3]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
       (1993) 1, https://doi.org/10.1063/1.555935
+ [4]: M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, "Lattice
+      dynamics of fcc and bcc calcium", Phys. Rev. B 34 (1986) 6681,
+      https://doi.org/10.1103/PhysRevB.34.6681
 """
 
-def main():
+dyn_old = """
+The Debye temperature of 180.7K is derived from the Debye-Waller factor
+of bcc Ca at 293K tabulated in [1] (Table 14), calculated there from the
+phonon density of states of bcc Ca compiled in [2], from the phonons
+measured at 726K in [4]. The measured entropies of beta-Ca [3] correspond
+to Debye temperatures of 183K at 716K, 180K at 800K and 169K at 1100K
+(where the mean squared displacement is then about 15% larger than with
+180.7K).
+"""
+
+dyn_new = """
+The VDOS curve was calculated for NCrystal from the force constants fitted
+in [4] to the phonons measured at 726K (Table II there). Its mean squared
+displacement is within 1% of that of a Debye model with 180.7K, derived
+in [1] (Table 14) from a VDOS compiled in [2] from the same measurement.
+The force constants fitted at 750K [4] give 4% less. The measured
+entropies of beta-Ca [3] imply phonon energies 8% lower than those of
+this curve at 716K and 16% lower at 1115K. Near 716K the force constants
+of fcc Ca fitted at 705K in [4] fall short by 6% too, so most of this is
+not specific to this curve.
+"""
+
+def composer( dyn ):
     comp = NC.NCMATComposer()
+    h = header.format( dyn = dyn.strip( '\n' ) )
     comp.add_comments( [ '<<disableautotitle>>', '',
-                         *header.strip( '\n' ).split( '\n' ) ] )
+                         *h.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg_cubic( a, spacegroup = 229 )
     comp.set_atomsites( [ ( 'Ca', 0, 0, 0 ) ] )
+    return comp
+
+def main():
+    comp = composer( dyn_old )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     comp.set_dyninfo_debyetemp( 'Ca', old.dyninfos[0].debyeTemperature() )
     matutils.write_ncmat( comp, fn )
+    for t in heiroth:
+        print( f'{t}K: H, N, P at', ' '.join(
+            f'{v:.3f}' for v in zone_boundary( t ).ravel() ), 'THz, msd at '
+            f'740K {bvk.msd( model( t ), mass, 740 ):.5f} Aa^2' )
+    comp = composer( dyn_new )
+    comp.set_dyninfo_vdos( 'Ca', *bvk.curve( model( 726 ) ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

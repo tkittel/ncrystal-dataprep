@@ -24,8 +24,9 @@
 
 # Writes NaF_sg225_SodiumFlouride.ncmat: structure of Deshpande (1961, COD
 # 9007457, at 29.6C, the earlier a=4.62Aa is in kX units), VDOS curves of
-# the earlier file. Also output/ with the VDOS curves of phonondb instead,
-# for comparisons only.
+# the earlier file. Also output/ with the VDOS curves of phonondb or of the
+# shell model of Buyers 1967 (scripts/shellmodel.py) instead, for
+# comparisons only.
 
 import NCrystal as NC
 
@@ -98,6 +99,14 @@ def main():
     for col, el in ( ( 1, 'F' ), ( 2, 'Na' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
     matutils.write_ncmat( comp, fn, where = 'output' )
+    comp = composer( 'As the stdlib file, with the VDOS curves of the shell '
+                     'model VI of W. J. L. Buyers, Phys. Rev. 153 (1967) '
+                     '923, Table III (scripts/shellmodel.py).' )
+    curves = matutils.subdir( 'output' ) / 'vdos_buyers.txt'
+    for col, el in ( ( 1, 'Na' ), ( 2, 'F' ) ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_buyers.ncmat' ),
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

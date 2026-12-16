@@ -26,7 +26,8 @@
 # Project), heat capacity and entropy against NIST-JANAF, msd against the
 # measured displacements, and total cross sections of the new file and of
 # the file with the VDOS curves of phonondb. Also the validation data for
-# ncrystal-datalib.
+# ncrystal-datalib, and a check of the calculations against the elastic
+# constants measured by Kress et al. (1980).
 
 import json
 
@@ -34,7 +35,7 @@ import NCrystal as NC
 import numpy as np
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, phonons, plots
 
 name = 'Li3N'
 mpid = 2251
@@ -51,6 +52,10 @@ bonds = ( ( 'Li', 'N', 2 ), )
 # Ueq (Aa^2) from Table 1 of Kawada et al. (1986), Li: mean over the sites:
 measured = ( ( 'Kawada 1986 (Ueq)', 293, { 'Li' : 0.0106, 'N' : 0.0083 } ),
              ( 'Kawada 1986 (Ueq)', 673, { 'Li' : 0.0358, 'N' : 0.0303 } ) )
+
+# Elastic constants (GPa) from the slopes of the measured acoustic branches,
+# Kress et al. (1980), Table II (10^12 dyn/cm^2 = 100 GPa):
+kress = { 'c11' : 114, 'c33' : 118, 'c44' : 17, 'c66' : 38 }
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
@@ -282,8 +287,71 @@ def export():
                           tmax = 1000 )
     export_vdos()
 
+def calculations():
+    inp = matutils.subdir( 'input' )
+    return ( ( 'phonondb', phonons.load(
+        inp / 'phonondb_mp-2251_phonopy_params.yaml.xz' ) ),
+             ( 'Materials Project', phonons.load_mp(
+                 inp / 'mp-2251_force_constants.json.xz' ) ) )
+
+def elastic( ph ):
+    # Elastic constants (GPa) from the acoustic slopes at q=0.002/Aa along c
+    # and along a* (the three modes of smallest |frequency|, classified by
+    # the polarisation of the mass-weighted mean displacement).
+    cell = ph.primitive.cell
+    m = ph.primitive.masses
+    rho = m.sum() * 1.66053907e-27 / ( abs( np.linalg.det( cell ) ) * 1e-30 )
+    out = {}
+    # Keys by direction of propagation (cartesian) and of polarisation:
+    # (c44 from both, which must agree):
+    keys = { 2 : ( 'c44', 'c44', 'c33' ), 0 : ( 'c11', 'c66', 'c44 (a*)' ) }
+    for d, key in keys.items():
+        k = np.zeros( 3 )
+        k[d] = 0.002
+        ph.run_qpoints( [ cell @ k ], with_eigenvectors = True )
+        f = ph.qpoints.frequencies[0]
+        ev = ph.qpoints.eigenvectors[0]
+        for b in np.argsort( np.abs( f ) )[:3]:
+            pol = np.abs( ( np.sqrt( m )[:, None] * ev[:, b].reshape( -1, 3 )
+                            ).sum( axis = 0 ) ).argmax()
+            out[key[pol]] = rho * ( f[b] * 1e12 / ( 0.002 * 1e10 ) )**2 / 1e9
+    return out
+
+def kress_check():
+    # The calculations against Kress et al. (1980): elastic constants, the
+    # unstable mode at Gamma (the silent B2g mode, Li at 1/3,2/3,0 along c,
+    # real in the measurements) and its share of the msd along c of that Li
+    # at 293K (from modes below 4 THz, mesh of phonons.py).
+    print( 'Kress et al. 1980, measured: ' + ', '.join(
+        f'{k} {v} GPa' for k, v in kress.items() ) )
+    for lbl, ph in calculations():
+        c = elastic( ph )
+        print( f'{lbl}: ' + ', '.join( f'{k} {v:.1f} GPa'
+                                       for k, v in sorted( c.items() ) ) )
+        ph.run_qpoints( [ [ 0, 0, 0 ] ], with_eigenvectors = True )
+        f, ev = ph.qpoints.frequencies[0], ph.qpoints.eigenvectors[0]
+        w = np.abs( ev[:, 0].reshape( -1, 3 ) )**2
+        print( f'  lowest mode at Gamma {f[0]:.2f} THz, weights (x,y,z) per '
+               f'atom {np.round( w, 2 ).tolist()} '
+               f'({" ".join( ph.primitive.symbols )})' )
+        mesh = phonons.mesh_numbers( ph )
+        q = np.stack( np.meshgrid( *[ np.arange( n ) / n for n in mesh ],
+                                   indexing = 'ij' ), -1 ).reshape( -1, 3 )
+        ph.run_qpoints( q, with_eigenvectors = True )
+        f, ev = ph.qpoints.frequencies, ph.qpoints.eigenvectors
+        E = np.where( f > 0.05, f, 1.0 ) * phonons.THZ2EV
+        kT = phonons._kB * 293.0
+        u = np.where( f > 0.05, phonons._hbar2_2amu / ph.masses[1]
+                      * np.abs( ev[:, 5, :] )**2 / E
+                      / np.tanh( E / ( 2 * kT ) ), 0.0 ) / len( q )
+        print( f'  Li at 1/3,2/3,0: U33 {u.sum():.4f} Aa^2, of which '
+               f'{u[f < 4.0].sum():.4f} from modes below 4 THz; imaginary '
+               f'modes {( f < -0.05 ).mean():.2%} (lowest branch '
+               f'{( f[:, 0] < -0.05 ).mean():.1%})' )
+
 def main():
     plt = plots.plt()
+    kress_check()
     structs = structures()
     print_distances( structs )
     plot_structures( plt, structs )

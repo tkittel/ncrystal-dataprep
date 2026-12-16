@@ -52,8 +52,11 @@ Structure converted from:
    Crystallography Open Database entry 4324085
    https://www.crystallography.net/cod/4324085.html
 
-That entry has the cell and positions at 100K. The DFT structure of
-mp-15951 has a 1.5% shorter a axis (Bragg cross sections 5% different).
+That entry has the cell and positions at 100K. Neutron diffraction at
+ambient temperature [4] gives the same positions within 0.0006, and a cell
+0.13% (a) and 0.17% (c) smaller, probably a difference of calibration. The
+DFT structure of mp-15951 has a 1.5% shorter a axis (Bragg cross sections
+5% different).
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
@@ -69,13 +72,20 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: Wright, A. F., Fitch, A. N. and Wright, A. C., "The preparation and
+      structure of the alpha- and beta-quartz polymorphs of beryllium
+      fluoride", Journal of Solid State Chemistry 73 (1988) 298,
+      https://doi.org/10.1016/0022-4596(88)90113-2
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-15951 in the
 later version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves. The uij measured at 100K
-(structure reference above) have similar shapes (principal axes within 15
-degrees), but are 2.7 times as large as those of the VDOS curves at 100K.
+the displacements follow from the VDOS curves. Neutron diffraction at
+ambient temperature [4] gives a similar shape for F (principal axes within
+21 degrees) and a more anisotropic one for Be, with Ueq of 0.0121Aa^2 (Be)
+and 0.0224Aa^2 (F), while the VDOS curves give {mbe}Aa^2 and {mf}Aa^2 at
+293K. The X-ray uij at 100K of the structure reference are 2.7 times those
+of the VDOS curves.
 """
 
 def uij( site, lbl ):
@@ -101,12 +111,19 @@ def composer( text, with_uij = True ):
     comp.set_atomsites( site_list( with_uij ) )
     return comp
 
-def main():
-    comp = composer( header )
+def with_old_curves( comp ):
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     for di in old.dyninfos:
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    return comp
+
+def main():
+    info = with_old_curves( composer( '' ) ).load( 'temp=293K' ).info
+    msd = { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
+            for ai in info.atominfos }
+    comp = with_old_curves( composer( header.format( mbe = msd['Be'],
+                                                     mf = msd['F'] ) ) )
     matutils.write_ncmat( comp, fn )
     comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
                      '(scripts/phonons.py).' )

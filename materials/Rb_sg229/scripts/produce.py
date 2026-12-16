@@ -24,14 +24,48 @@
 
 # Writes results/Rb_sg229.ncmat: the room temperature cell of Kelly and
 # Pearson (1955, COD 9012876) instead of the 78K one, and the VDOS curve of
-# the file in NCrystal 4.4.6 (Landolt-Boernstein, 120K).
+# the file in NCrystal 4.4.6 (Landolt-Boernstein, 120K). Also the proposed
+# file in output/: the VDOS from the force constants of Copley and
+# Brockhouse (1973) at 205K instead.
 
+import functools
+
+import bvk
 import NCrystal as NC
+import numpy as np
 
 from ncdataprep import matutils
 
 fn = 'Rb_sg229.ncmat'
 a = 5.700
+mass = 85.468
+
+# J. R. D. Copley and B. N. Brockhouse, Can. J. Phys. 51 (1973) 657, Table 2:
+# atomic force constants (dyn/cm) of four-neighbour fits to the phonons
+# measured at 12, 85, 120 and 205K, in the order 1XX 1XY 2XX 2YY 3XX 3ZZ
+# 3XY 4XX 4YY 4YZ 4XZ (neighbours (111), (200), (220), (311) in units a/2).
+copley = { 12 : [ 669, 788, 397, 22, -37, -9, 43, 18, -4, -10, -9 ],
+           85 : [ 657, 746, 400, 7, -13, -25, -11, -13, -3, -27, -2 ],
+           120 : [ 618, 740, 456, 12, -34, -3, -61, -3, 0, 4, 3 ],
+           205 : [ 591, 680, 438, -35, -14, 10, -75, -16, -11, 0, 7 ] }
+
+def shells( t ):
+    c = [ 1e-3 * v for v in copley[t] ] # N/m
+    return [ bvk.shell( ( 1, 1, 1 ), xx = c[0], xy = c[1] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c[2], yy = c[3] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c[4], zz = c[5], xy = c[6] ),
+             bvk.shell( ( 3, 1, 1 ), xx = c[7], yy = c[8], yz = c[9],
+                        xz = c[10] ) ]
+
+@functools.cache
+def model( t ):
+    # Mesh energies and weights of the model at t (K).
+    return bvk.mesh_energies( shells( t ), mass, 'bcc', 64, 8, 4 )
+
+def zone_boundary( t ):
+    # Energies (THz) at H, N and P.
+    q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0 ], [ 0.5, 0.5, 0.5 ] ] )
+    return bvk.energies( shells( t ), mass, q ) / 4.135667696
 
 header = """
 Rubidium (Rb, bcc, cubic, SG-229 / Im-3m)
@@ -56,6 +90,22 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9012879.html
    https://www.crystallography.net/cod/9011009.html
 
+{vdos}
+
+{check}
+
+The site is cubic (m-3m), so its displacements are isotropic (no uij).
+
+References:
+ [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+      properties of the group IA elements", J. Phys. Chem. Ref. Data 23
+      (1994) 385, https://doi.org/10.1063/1.555945
+ [2]: J. R. D. Copley and B. N. Brockhouse, "Crystal dynamics of
+      rubidium. I. Measurements and harmonic analysis", Can. J. Phys. 51
+      (1973) 657, https://doi.org/10.1139/p73-087
+"""
+
+vdos_old = """
 The VDOS curve at 120K was taken from:
 
    Landolt-Boernstein - Group III Condensed Matter, Volume 13A (1981)
@@ -63,29 +113,49 @@ The VDOS curve at 120K was taken from:
    of Alloys. Editors: K.-H. Hellwege, J. L. Olsen
    DOI: https://dx.doi.org/10.1007/b19988
 
+It is the distribution calculated in [2] from force constants fitted to
+the phonons measured at 120K.
+"""
+
+check_old = """
 The measured entropies of [1] show that the phonon energies of this curve
 are right near 150K, about 3% too low from 20 to 60K, and about 7% too
 high at room temperature (anharmonicity and thermal expansion), where the
 mean squared displacement is about 15% larger than from this curve.
-
-The site is cubic (m-3m), so its displacements are isotropic (no uij).
-
-Reference:
- [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
-      properties of the group IA elements", J. Phys. Chem. Ref. Data 23
-      (1994) 385, https://doi.org/10.1063/1.555945
 """
 
-def main():
+vdos_new = """
+The VDOS curve was calculated for NCrystal from the force constants fitted
+in [2] to the phonons measured at 205K (Table 2 there).
+"""
+
+check_new = """
+The measured entropies of [1] imply phonon energies within 1.5% of those
+of this curve from 280 to 298K, but 4% higher at 200K and 7 to 8% higher
+from 30 to 120K, where the curve is too soft.
+"""
+
+def composer( vdos, check ):
     comp = NC.NCMATComposer()
+    h = header.format( vdos = vdos.strip( '\n' ), check = check.strip( '\n' ) )
     comp.add_comments( [ '<<disableautotitle>>', '',
-                         *header.strip( '\n' ).split( '\n' ) ] )
+                         *h.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg_cubic( a, spacegroup = 229 )
     comp.set_atomsites( [ ( 'Rb', 0, 0, 0 ) ] )
+    return comp
+
+def main():
+    comp = composer( vdos_old, check_old )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     di = old.dyninfos[0]
     comp.set_dyninfo_vdos( 'Rb', di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
+    for t in copley:
+        print( f'Copley and Brockhouse {t}K: H, N, P at', ' '.join(
+            f'{v:.3f}' for v in zone_boundary( t ).ravel() ), 'THz' )
+    comp = composer( vdos_new, check_new )
+    comp.set_dyninfo_vdos( 'Rb', *bvk.curve( model( 205 ) ) )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

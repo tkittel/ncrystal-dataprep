@@ -24,12 +24,12 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-21
 #
 # The Debye temperature of 180.7K is derived from the Debye-Waller factor
-# of bcc Ca at 293K tabulated in the supplement of [1] (the values in the
-# paper up to 280K give the same), calculated there from a phonon density
-# of states of bcc Ca compiled in [2]. The measured entropies of beta-Ca
-# [3] correspond to Debye temperatures of 183K at 716K, 180K at 800K and
-# 169K at 1100K (where the mean squared displacement is then about 15%
-# larger than with 180.7K).
+# of bcc Ca at 293K tabulated in [1] (Table 14), calculated there from the
+# phonon density of states of bcc Ca compiled in [2], from the phonons
+# measured at 726K in [4]. The measured entropies of beta-Ca [3] correspond
+# to Debye temperatures of 183K at 716K, 180K at 800K and 169K at 1100K
+# (where the mean squared displacement is then about 15% larger than with
+# 180.7K).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -43,6 +43,9 @@ NCMAT v8
 #  [3]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
 #       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
 #       (1993) 1, https://doi.org/10.1063/1.555935
+#  [4]: M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, "Lattice
+#       dynamics of fcc and bcc calcium", Phys. Rev. B 34 (1986) 6681,
+#       https://doi.org/10.1103/PhysRevB.34.6681
 #
 @CELL
   cubic 4.48

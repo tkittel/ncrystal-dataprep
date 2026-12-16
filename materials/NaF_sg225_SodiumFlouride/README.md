@@ -13,7 +13,12 @@
   the NIMS Materials Data Repository, tool name dropped, note that the
   sites are isotropic (no uij). F listed at (1/2,1/2,1/2) as in the CIF.
 - VDOS curves unchanged (checked against phonondb, JANAF heat capacities
-  and the Uiso of a CIF file).
+  and entropies, the Uiso of a CIF file, the measured phonon frequencies
+  and the shell model of Buyers 1967).
+- **Proposed, not applied**: the VDOS of that shell model, which
+  reproduces the measured frequencies (LO top 52.3 meV, the file ends at
+  43.2 meV) and fits the JANAF entropy best
+  (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`).
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -64,6 +69,9 @@ longer exists.
 - phonondb mp-682 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
 - NIST-JANAF table F-033 (NaF, crystal), Cp per mol of NaF.
+- W. J. L. Buyers 1967: measured frequencies (p. 925 text, Tables II and
+  V), shell model parameters (Table III) and model frequencies (Table V,
+  to check the recalculation).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08):
   `'NAF\b|NA-F\b|SODIUM.?FLUOR' --process ''` (26 subentries, all sample
   lines read), `'11-NA-CMP' --process ''` (4, all NaCl, Na2SO4 or NaNO3),
@@ -87,44 +95,70 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-are close to those of the current phonondb entry, analysed here with
+are compared with those of the current phonondb entry, analysed here with
 phonopy (Born charges included, `scripts/phonons.py`, no imaginary modes,
-PBEsol cell only 0.13% smaller than measured):
+PBEsol cell only 0.13% smaller than measured), and with those of the shell
+model VI of Buyers 1967 (recalculated with `scripts/shellmodel.py` from the
+parameters of his Table III):
 
-| | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
-| --- | --- | --- | --- | --- | --- |
-| Na | 0.01256 | 0.01151 | 0.01122 Aa^2 | 25.67 | 25.97 meV |
-| F | 0.01214 | 0.01144 | 0.01115 Aa^2 | 28.48 | 28.76 meV |
+| | msd at 293K, file | phonondb curve | phonopy | shell model | mean energy, file | phonondb | shell model |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Na | 0.01256 | 0.01151 | 0.01122 | 0.01091 Aa^2 | 25.67 | 25.97 | 26.44 meV |
+| F | 0.01214 | 0.01144 | 0.01115 | 0.01089 Aa^2 | 28.48 | 28.76 | 29.18 meV |
 
 (msd from NCrystal for the curves, and directly from phonopy.)
 
 ![VDOS](results/plots/vdos.svg)
 
-The file has a little more weight at low energies (msd +9% for Na, +6%
-for F). With Born charges the LO branch of the current phonondb reaches
-50 meV, the file ends at 43 meV with a peak at 41 meV, so the calculation
-behind the file probably lacked the LO-TO splitting. This part carries
-little weight for the msd and cross sections.
+Buyers measured the dispersion of NaF at room temperature by inelastic
+neutron scattering. Only a few frequencies are tabulated (the rest is in
+figures). Against the shell model and phonondb (THz, 1 THz = 4.136 meV,
+wave vectors in units of 2pi/a):
+
+| | measured | shell model | phonondb |
+| --- | --- | --- | --- |
+| Gamma TO, LO (q to 0, Table II) | 7.51(8), 12.65(35) | 7.43, 12.44 | 7.34, 12.10 |
+| TA (0,0,1) | 4.39(4) | 4.33 | 4.19 |
+| LO (0,0,0.984) | 8.52(15) | 8.32 | 8.52 |
+| LA (0,0,0.972) | 7.94(18) | 7.76 | 7.78 |
+| TO (0.488,0.488,0.488) | 6.19(7) | 6.11 | 5.95 |
+| LA (0.988,0.988,0) | 7.65(8) | 7.71 | 7.61 |
+
+and 13 frequencies off the symmetry directions (Table V). Over all 20, the
+model is off by -0.5% on average (rms 2.4%, at most +7%), phonondb by
+-2.5% (rms 3.6%, at most -7%). The model reproduces the model frequencies
+of Table V within 0.012 THz only with a=4.62 Aa (with the measured 4.634
+Aa they come out about 0.4% lower), so that cell is used. The LO branch
+reaches 52.3 meV. The file ends at 43.2 meV with a peak at 41 meV, so the
+calculation behind it probably lacked the LO-TO splitting (phonondb with
+Born charges reaches 50 meV). The shell model curves are stiffer than
+those of the file: msd 13% (Na) and 10% (F) lower, mean energies 3% and
+2% higher.
 
 The only measured displacements found with numbers are the Uiso at 300K
 of COD 1562978 (Shirako et al. 2012, synchrotron powder): F 0.012(5) Aa^2
-agrees with both curves, Na 0.005(3) Aa^2 is 2.3-2.6 sigma below both.
-These uncertainties are too large to choose. The tables of the measured
-phonon dispersion (Buyers 1967) could not be obtained (see
-PAPERS_WANTED.md).
+agrees with all curves, Na 0.005(3) Aa^2 is 2.0-2.6 sigma below them.
+These uncertainties are too large to choose:
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept: neither is shown better. The file
-`output/NaF_sg225_SodiumFlouride.ncmat` has the phonondb curves instead,
-for comparison.
+The curves of the file are kept. Proposed, not applied: the shell model
+curves, as they reproduce the measured frequencies, the LO top included,
+and fit the JANAF entropy best (see below). The file
+`output/NaF_sg225_SodiumFlouride_buyers.ncmat` has them, and
+`output/NaF_sg225_SodiumFlouride.ncmat` the phonondb curves, for
+comparison.
 
 ## Validation
 
 Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
 2). At 100, 200 and 298K the file is +4.7%, -1.0% and -3.4% off, the
-phonondb curves +3.5%, -1.4% and -3.6%. Above, the difference grows with
-Cp-Cv and anharmonicity:
+phonondb curves +3.5%, -1.4% and -3.6%, the shell model +1.5%, -2.0% and
+-3.9%. Above, the difference grows with Cp-Cv and anharmonicity. The mean
+phonon energies that give the JANAF entropy are higher than those of the
+curves by 2.4%, 3.0% and 2.2% (file), 1.4%, 1.8% and 0.9% (phonondb) and
+0.5%, 0.3% and -0.7% (shell model). The file is too soft, the shell model
+fits best:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -139,10 +173,11 @@ there are no measured total cross sections.
 
 ## Open issues
 
-- Measured Debye-Waller factors and phonon dispersion (Buyers 1967) to
-  check the msd of the curves (see PAPERS_WANTED.md).
-- Keep the curves of the file or take those of phonondb (with the LO-TO
-  splitting): a choice for the maintainer, the default (keep) was taken.
+- Measured Debye-Waller factors to check the msd of the curves (see
+  PAPERS_WANTED.md).
+- Keep the curves of the file or take those of the shell model of Buyers
+  1967 (or of phonondb): a choice for the maintainer, the default (keep)
+  was taken.
 - Renaming the file to NaF_sg225_SodiumFluoride.ncmat (FILE_NAMES.md).
 
 ## References
@@ -151,6 +186,8 @@ there are no measured total cross sections.
   https://doi.org/10.1107/S0365110X61002357
 - H. E. Swanson and E. Tatge, Standard X-ray diffraction powder patterns,
   NBS Circular 539, vol. I (1953), https://doi.org/10.6028/NBS.CIRC.539v1
+- W. J. L. Buyers, Phys. Rev. 153, 923 (1967),
+  https://doi.org/10.1103/PhysRev.153.923
 - Y. Shirako et al., J. Solid State Chem. 191, 167 (2012),
   https://doi.org/10.1016/j.jssc.2012.03.004
 - A. Togo, phonondb, mp-682,

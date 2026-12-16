@@ -4,7 +4,8 @@ quick = [ "produce.py", "plots.py" ]
 patchid = 27
 changelog = """HfO2_sg14_HafniumOxide.ncmat: single-crystal cell of Ruh and \
 Corfield 1970 (COD 9013470) instead of that of a by-phase in a pyrochlore \
-study, positions unchanged (those of Hann et al. 1985), uij added from \
-phonondb, phase range corrected (to about 2050K, was 1400K), note on the \
-absorption, header updated."""
-nctest_reason = "refined cell and uij for release 5.0.0"
+study, atomic positions of the neutron and X-ray refinement of Pathak et \
+al. 2020 (instead of those of Hann et al. 1985), uij added from phonondb, \
+phase range corrected (to about 2050K, was 1400K), note on the absorption, \
+header updated."""
+nctest_reason = "refined cell, positions and uij for release 5.0.0"

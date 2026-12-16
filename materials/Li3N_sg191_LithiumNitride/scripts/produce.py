@@ -53,7 +53,10 @@ COMPATIBLE
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
-current version of the calculation [2] has unstable (imaginary) modes.
+current version of the calculation [2] has unstable (imaginary) modes: the
+silent B2g mode (Li at 1/3,2/3,0 moving along c) and its branch near
+Gamma, which are stable in the measured phonons and the model fitted to
+them [5], so that the calculated Li displacements along c are too large.
 The mean squared displacements at 293K are {mli}Aa^2 (Li) and {mn}Aa^2
 (N), while the structure reference gives 0.011Aa^2 and 0.008Aa^2 (with
 large uncertainties), and the measured entropy [4] implies phonon
@@ -77,6 +80,9 @@ References:
  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Li-034,
       https://doi.org/10.18434/T42S31
+ [5]: Kress, W., Grimm, H., Press, W. and Lefebvre, J., "Lattice
+      vibrations in lithium nitride, Li3N", Physical Review B 22 (1980)
+      4620, https://doi.org/10.1103/PhysRevB.22.4620
 """
 
 compatible = ( 'https://www.crystallography.net/cod/4002499.html', )

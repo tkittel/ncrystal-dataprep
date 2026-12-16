@@ -24,9 +24,9 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, VDOS curves (of the file, of phonondb and of the
-# Materials Project), msd against the measured displacements (at 100K),
-# heat capacity
+# with and without uij (also with the measured uij of Wright et al. 1988),
+# VDOS curves (of the file, of phonondb and of the Materials Project), msd
+# against the measured displacements (100K and ambient), heat capacity
 # against NIST-JANAF, and total cross sections of the old and new file.
 # Also a check of the uij orientation with independent structure factors,
 # and the validation data for ncrystal-datalib.
@@ -45,9 +45,24 @@ uuid = 'f6e6320b-bd90-4fa5-aa66-d94c4c99d73b'
 janaf_table = 'Be-019'
 elements = ( 'Be', 'F' )
 fractions = { 'Be' : 1 / 3, 'F' : 2 / 3 }
-# Ueq (Aa^2) at 100K of Ghalsasi and Ghalsasi 2011 (single crystal X-ray):
-measured = { 'COD 4324085' : { 'Be' : 0.0173, 'F' : 0.0263 } }
-measured_temp = 100
+# Ueq (Aa^2) of Ghalsasi and Ghalsasi 2011 (single crystal X-ray, 100K) and
+# of Table I of Wright et al. 1988 (neutron powder, ambient temperature,
+# taken as 293K; computed from the uij below):
+measured = ( ( 'COD 4324085 (Ghalsasi 2011, X-ray)', 100,
+               { 'Be' : 0.0173, 'F' : 0.0263 } ),
+             ( 'Wright 1988 (neutron, ambient)', 293,
+               { 'Be' : 0.0121, 'F' : 0.0224 } ) )
+# uij (Aa^2) of Table I of Wright et al. 1988, in P3_221 with Be at (x,0,0),
+# moved to the setting of the file (z to 1/3-z, which negates U13 and U23).
+# Be: U12=U22/2, U13=U23/2 (the table swaps these labels). F: the printed
+# U13 and U23 (+0.0058, +0.0088) have the wrong sign (the O of SiO2 in the
+# same table, phonondb and COD 4324085 all give the opposite), so they are
+# used as printed here. Both F variants are compared.
+wright = { 'Be' : [ 0.0153, 0.0121, 0.0079, 0.0121 / 2, 0.0007 / 2, 0.0007 ],
+           'F' : [ 0.0328, 0.0256, 0.0159, 0.0199, 0.0058, 0.0088 ] }
+wright_cell = ( 4.7329, 5.1788 )
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (kept)' )
+ALT = compare.candidate( 'phonondb (PBEsol, current)' )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -68,13 +83,40 @@ def phonondb():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                        .read_text() )
 
-def without_uij():
+def with_uij( uij = None ):
+    # The new file with other uij ({element: uij}, or none: isotropic).
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = NC.NCMATComposer()
     c.set_cellsg( **cell, spacegroup = 152 )
-    c.set_atomsites( site_list( with_uij = False ) )
+    c.set_atomsites( [ ( el, *p, *( [ uij[el] ] if uij else [] ) )
+                       for el, *p in site_list( with_uij = False ) ] )
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
+
+def cart( u, a, c ):
+    # Cartesian uij (CIF convention u) of the hexagonal cell a, c.
+    A = np.array( [ [ a, -a / 2, 0 ], [ 0, a * 3**0.5 / 2, 0 ], [ 0, 0, c ] ] )
+    N = np.diag( np.linalg.norm( np.linalg.inv( A ), axis = 1 ) )
+    U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                    [ u[4], u[5], u[2] ] ] )
+    return A @ N @ U @ N @ A.T
+
+def compare_wright():
+    # Ueq, principal msd and the angles between the principal axes of the
+    # uij of Wright et al. and of the file (phonondb).
+    ph = { el : u for el, *_, u in site_list() }
+    for el in elements:
+        w = np.linalg.eigh( cart( wright[el], *wright_cell ) )
+        p = np.linalg.eigh( cart( ph[el], cell['a'], cell['c'] ) )
+        ang = [ np.degrees( np.arccos( min( 1.0, abs( w[1][:, i]
+                                                      @ p[1][:, i] ) ) ) )
+                for i in range( 3 ) ]
+        print( f'{el}: Ueq Wright {w[0].mean():.4f} Aa^2, principal msd '
+               f'{" ".join( f"{x:.4f}" for x in w[0] )} (anisotropy '
+               f'{matutils.anisotropy( w[0] ):.2f}), file '
+               f'{" ".join( f"{x:.4f}" for x in p[0] )} (anisotropy '
+               f'{matutils.anisotropy( p[0] ):.2f}), axes '
+               f'{" ".join( f"{x:.0f}" for x in ang )} degrees apart' )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -112,12 +154,21 @@ def plot_uij( plt ):
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     wl = np.linspace( 0.5, 7.0, 2601 )
     ref = new.scatter.xsect( wl = wl )
-    xs = without_uij().scatter.xsect( wl = wl )
+    flip = { 'Be' : wright['Be'], 'F' : wright['F'][:4]
+             + [ -x for x in wright['F'][4:] ] }
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
-    axs[0].plot( wl, xs, lw = 1, label = 'no uij (isotropic)' )
-    axs[1].plot( wl, xs - ref, lw = 1, color = 'C1' )
+    for i, ( lbl, u ) in enumerate( (
+            ( 'no uij (isotropic)', None ),
+            ( 'uij of Wright 1988 (F U13, U23 sign corrected)', wright ),
+            ( 'uij of Wright 1988 (F U13, U23 as printed)', flip ) ) ):
+        xs = with_uij( u ).scatter.xsect( wl = wl )
+        axs[0].plot( wl, xs, lw = 1, color = f'C{i + 1}', label = lbl )
+        axs[1].plot( wl, xs - ref, lw = 1, color = f'C{i + 1}' )
+        print( f'Bragg cross section with {lbl}: mean |difference| to the '
+               f'new file {np.abs( xs - ref ).mean() / ref.mean():.2%}'
+               ' (0.5-7Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[0].set_title( 'BeF2 at 293.15 K, uij compared' )
@@ -125,8 +176,6 @@ def plot_uij( plt ):
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
 
 def check_uij():
     # Structure factors of the new file against an independent sum over the
@@ -180,19 +229,21 @@ def msd_at( f, t ):
 
 def plot_msd( plt ):
     T = np.linspace( 10, 800, 80 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f
+            in zip( ( OLD, ALT ), [ f for _, f in files()[1:] ],
+                    strict = True ) }
     ph = phonondb()['elements']
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', ),
+        for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
                                    strict = True ):
-            ax.plot( [ measured_temp ], [ d[e] ], mk, ms = 4,
-                     label = f'{lbl} (Ueq, {measured_temp}K)' )
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
+        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'C0', ms = 5,
+                 label = 'phonondb (phonopy)' )
+        for ( lbl, t, d ), mk in zip( measured, 'os', strict = True ):
+            ax.plot( [ t ], [ d[e] ], mk, color = 'k', mfc = 'none', ms = 5,
+                     label = compare.measured( f'{lbl}, Ueq' ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 800 )
@@ -269,6 +320,7 @@ def main():
     plt = plots.plt()
     plot_structures( plt )
     plot_uij( plt )
+    compare_wright()
     check_uij()
     plot_vdos( plt )
     plot_msd( plt )

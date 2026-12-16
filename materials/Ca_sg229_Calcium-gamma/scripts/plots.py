@@ -25,12 +25,15 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # Debye temperatures from the measured entropies (Alcock et al. 1993,
-# NIST-JANAF) and from the Debye-Waller factors of Peng et al. 1996, msd,
+# NIST-JANAF) and from the Debye-Waller factors of Peng et al. 1996, VDOS
+# curves (Debye model of the file, proposed from force constants), msd,
 # heat capacity, and total cross sections of the old and new file. Also the
 # validation data for ncrystal-datalib.
 
+import bvk
 import NCrystal as NC
 import numpy as np
+import produce
 from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, plots
@@ -135,28 +138,86 @@ def plot_debye( plt, th_file ):
                    f'{x:.1f}K' )
     return tha
 
-def plot_msd( plt, th_file, tha ):
+def vdos_curves( th_file ):
+    # VDOS curves compared (label, (E, g)): old, proposed, candidate.
+    return ( ( compare.old( f'Debye model, {th_file:.1f}K' ),
+               compare.debye_vdos( th_file ) ),
+             ( compare.proposed( 'force constants of Heiroth et al. 1986 '
+                                 '(726K)' ),
+               compare.full_vdos( matutils.subdir( 'output' ) / fn ) ),
+             ( compare.candidate( 'force constants of Heiroth et al. 1986 '
+                                  '(750K)' ),
+               bvk.vdos( produce.model( 750 ), 0.05 ) ) )
+
+def msd_of( c, T ):
+    # msd (Aa^2) of a VDOS curve (E in eV from 0, g normalised) at
+    # temperature T: hbar^2/(2M) <coth(E/2kT)/E> (2.0901e-3 Aa^2 eV amu).
+    E, g = c[0][1:], c[1][1:]
+    f = g / E / np.tanh( E / ( 2 * compare.KB * T ) )
+    return 2.0901e-3 / produce.mass * np.trapezoid( np.concatenate(
+        ( [ 2 * compare.KB * T * g[0] / E[0]**2 ], f ) ),
+        np.concatenate( ( [ 0.0 ], E ) ) )
+
+def sears_msd( T ):
+    # msd (Aa^2) of the model of V. F. Sears and S. A. Shelley, Acta Cryst.
+    # A47 (1991) 441, eqs. 14 and 15 with Table 1 (bcc Ca: nu_m 4.97 THz,
+    # T_m 239K, f_-2 5.220, f_2 0.470), above T=0.2 T_m.
+    y = np.asarray( T ) / 239
+    J = 2 * 5.220 * y + 1 / ( 6 * y ) - 0.470 / ( 360 * y**3 )
+    return 39.904 * J / ( produce.mass * 4.97 ) / ( 8 * np.pi**2 )
+
+def plot_vdos( plt, cs ):
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for ( lbl, ( E, g ) ), st in zip( cs, compare.styles(
+            [ lb for lb, _ in cs ] ), strict = True ):
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
+        f = np.where( E > 0, g / np.where( E > 0, E, 1 )**2, 0 )
+        d = compare.softening( E, g, alcock_T, alcock_S, alcock['gamma'] )
+        print( f'{lbl}: mean phonon energy '
+               f'{1e3 * np.trapezoid( E * g, E ):.3f} meV, cut-off '
+               f'{1e3 * E[g > 0][-1]:.2f} meV, <(E_m/E)^2> with E_m=4.97 '
+               f'THz {np.trapezoid( f, E ) * ( 4.97 * 4.135667696e-3 )**2:.3f}'
+               ', energies from entropy', ' '.join(
+                   f'{t}K {100 * x:+.1f}%' for t, x in zip(
+                       alcock_T, d, strict = True ) ) )
+    ax.set_xlabel( 'Energy [meV]' )
+    ax.set_ylabel( 'VDOS [1/meV]' )
+    ax.set_xlim( 0, None )
+    ax.set_ylim( 0, None )
+    ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'vdos.svg' )
+
+def plot_msd( plt, th_file, tha, cs ):
     T = np.linspace( ttrans, tmelt, 41 )
     f = matutils.subdir( 'results' ) / fn
-    msd = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
     est = compare.scaled_msd( f, alcock_T, tha / th_file )
     pk = np.mean( np.asarray( peng_B ) / np.asarray( peng_T ) )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
-    ax.plot( T, msd, lw = 1, label = f'file (Debye, {th_file:.1f}K)' )
-    ax.plot( alcock_T, est, 'o--', ms = 3, lw = 1, label = 'Debye model '
-             'with the entropy of Alcock et al. at each temperature' )
-    ax.plot( T, pk * T / ( 8 * np.pi**2 ), ':', lw = 1, label = 'Peng et '
-             'al. 1996, B/T of 85-280K extrapolated' )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for ( lbl, c ), st in zip( cs, compare.styles( [ lb for lb, _ in cs ] ),
+                               strict = True ):
+        ax.plot( T, [ msd_of( c, t ) for t in T ], label = lbl, **st )
+        print( f'{lbl}: msd at', ' '.join(
+            f'{t}K {msd_of( c, t ):.4f}' for t in ( 740, 800, 1000, 1100 ) ),
+            'Aa^2' )
+    ax.plot( alcock_T, est, 'o:', ms = 3, lw = 1, color = 'C4', label =
+             'Debye model with the entropy of Alcock et al. at each '
+             'temperature' )
+    ax.plot( T, pk * T / ( 8 * np.pi**2 ), ':', lw = 1, color = 'C2',
+             label = 'Peng et al. 1996, B/T of 85-280K extrapolated' )
+    ts = np.array( [ 750, 850, 950, 1050 ] )
+    ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C1', mfc = 'none',
+             label = 'model of Sears and Shelley 1991' )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( ttrans, tmelt )
-    ax.legend( frameon = False, fontsize = 8 )
+    ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
     for t, e in zip( alcock_T, est, strict = True ):
         m = NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
         print( f'msd at {t}K: file {m:.4f}, from the entropy {e:.4f} Aa^2 '
                f'({e / m - 1:+.1%}), Peng et al. extrapolated '
-               f'{pk * t / ( 8 * np.pi**2 ):.4f}' )
+               f'{pk * t / ( 8 * np.pi**2 ):.4f}, Sears and Shelley '
+               f'{sears_msd( t ):.4f}' )
 
 def plot_cv( plt ):
     # Cv of the Debye model of the file against the measured Cp.
@@ -237,7 +298,9 @@ def main():
         .debyeTemperature()
     plot_structures( plt )
     tha = plot_debye( plt, th_file )
-    plot_msd( plt, th_file, tha )
+    cs = vdos_curves( th_file )
+    plot_vdos( plt, cs )
+    plot_msd( plt, th_file, tha, cs )
     plot_cv( plt )
     plot_xs( plt )
     export()

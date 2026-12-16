@@ -23,8 +23,8 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-23879
 #
 # The anisotropic displacements (uij) are those measured by neutron
-# diffraction [4]. Only their shapes are used, the magnitudes of the
-# displacements follow from the VDOS curves.
+# diffraction at room temperature, with one H site [4]. Only their shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves.
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
@@ -33,8 +33,10 @@ NCMAT v8
 # below which NCrystal extrapolates them as E^2, the measured entropy [6]
 # implies phonon energies 10% higher at 298K, and the mean squared
 # displacements at 293K are 0.1934Aa^2 (H), 0.0197Aa^2 (O) and 0.0152Aa^2
-# (Ca), while neutron diffraction [4,5] gives Ueq of about 0.04Aa^2 (H),
-# 0.01Aa^2 (O) and 0.01Aa^2 (Ca).
+# (Ca), while neutron diffraction [4,5] gives Ueq of about 0.04Aa^2 (H, or
+# 0.03Aa^2 for each of three split H sites), 0.01Aa^2 (O) and 0.01Aa^2 (Ca).
+# From 80 to 300K, the measured Ueq [4] grow by 0.0126Aa^2 (H), 0.0052Aa^2 (O)
+# and 0.0045Aa^2 (Ca), and these msd by 0.1267Aa^2, 0.0126Aa^2 and 0.0104Aa^2.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

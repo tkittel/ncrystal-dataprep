@@ -16,7 +16,8 @@
 - Header rewritten in the current style, with a note that the 1/v
   absorption misses the 0.14 eV resonance of Lu-176.
 - VDOS curves unchanged: they give S(298.15K)=109.68 J/(K mol), measured
-  109.96.
+  109.96, and Cv within 2.1% of the measured Cp of Justice et al. 1969
+  from 25 to 350K (phonondb -19% at 20K, -6.5% at 30K).
 
 ## Review of the existing file
 
@@ -29,12 +30,16 @@ the room temperature cell), not an error of COD, but it is not the
 room temperature structure: the file was 2.4% too dense.
 
 Room temperature cells: Zeler et al. 2014 (298K) 10.393(2), COD 1537844
-(Bommer 1939, positions not refined) 10.396. Zeler, Jerzykiewicz and
+(Bommer 1939, positions not refined) 10.396. Zeler et al. also quote
+single crystals of Guzik et al. 2014 (10.364(2) and 10.403(2)) and a
+sintered ceramic (10.39120(6)), and give 10.4216(9) for a powder of their
+own (0.27% above their crystal, not explained). Zeler, Jerzykiewicz and
 Zych, "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu - Single Crystal
 Structure, Morphology Control and Radioluminescence Efficiency", Materials
 7 (2014) 7059 (CC BY), refine a single crystal (R1 0.0287) and give the
-distances (Table 2) but not the coordinates, and the structure is not in
-COD. Their distances against those of the new file:
+distances (Table 2) but not the coordinates, which are deposited at FIZ
+Karlsruhe (CSD 428012, PAPERS_WANTED.md) and not in COD. Their distances
+against those of the new file:
 
 | | Lu(8b)-O | Lu(24d)-O |
 | --- | --- | --- |
@@ -68,6 +73,10 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
   doi:10.1063/1.4825256: Table 88 (Cp fit above 298.15K, S(298.15K)=109.96
   J/(K mol) from the low-temperature calorimetry of Justice et al. 1969,
   melting point), typed into `scripts/plots.py`.
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, doi:10.1021/j100722a010: Cp and S of Lu2O3 from 5
+  to 350K (Table II, smoothed from adiabatic calorimetry, purity above
+  99.97%, error below 0.1% above 30K), typed into `scripts/plots.py`.
 - EXFOR 21025004 (J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964)
   224, report EIR-123, 1967) and 30224021 (R. L. Zimmerman, L. Q. Amaral
   and R. Fulfaro, Nucl. Phys. A 95 (1967) 683): total cross sections of Lu
@@ -87,7 +96,7 @@ Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
 | --- | --- | --- | --- | --- | --- |
-| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K / mp-2345 | 2.2981 | 2.2615, 2.2773, 2.3546 | 2.2978 |
+| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K | 2.2979 | 2.2536, 2.2885, 2.3496 | 2.2972 |
 | Ho2O3 | 10.6050 | Maslen et al. 1996, 293K (COD 2101512) | 2.2833 | 2.2439, 2.2694, 2.3374 | 2.2836 |
 | Y2O3 | 10.604 | Ferreira et al. 2006, 295K (COD 1513300) | 2.2866 | 2.2425, 2.2733, 2.3279 | 2.2812 |
 | Tm2O3 | 10.4908 | Blanusa et al. 2000 (COD 1520870) / mp-1767 | 2.2603 | 2.2229, 2.2412, 2.3134 | 2.2592 |
@@ -99,26 +108,45 @@ Checks of the method and the series:
   contraction: 0.066, 0.057 and 0.049 Aa in a per step in atomic number),
   and Y2O3 sits on Ho2O3, as Y3+ and Ho3+ have nearly the same size.
 - In the precise refinements, Ln(8b)-O equals the mean Ln(24d)-O within
-  0.005 Aa (Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from Zeler et al.
-  2.2392/2.2392). Rejected structures break this: COD 1539592 (Dy, the old
-  file) 2.2504/2.2985, COD 1520870 (Tm, the old file) 2.2298/2.2679, COD
-  7205917 (Y, the old file) 2.3701/2.2755.
+  0.005 Aa (Dy 2.2979/2.2972, Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from
+  Zeler et al. 2.2392/2.2392). Rejected structures break this: COD 1539592
+  (Dy, the old file) 2.2504/2.2985, COD 1520870 (Tm, the old file)
+  2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa.
+  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
+  (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
   independent structure factors (below).
+- Maslen et al. 1996 (Acta Cryst. B 52, 414, Table 2) refined anisotropic
+  uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
+  crystals). All their off-diagonal terms have the signs of phonondb, and
+  8b is elongated along [111] in both, more so in the measurement (U12/U11
+  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  change Bragg cross sections by 0.02-0.04% on average.
+- Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
+  293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
+  19%, 22% and 13% above, phonondb 30%, 12% and 8% above. For O (0.00483,
+  0.00510, 0.00543 Aa^2) the files are +18%, +4% and -5%, phonondb +10%, +2%
+  and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
+  7.5-9.2 and small, strongly absorbing crystals, so they may well be low
+  for the cations.
 - The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
   msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
   4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. The entropy of Lu2O3 (no crystal-field levels)
-  favours the curves of the files: S(298.15K) 109.68 J/(K mol) from the
-  file, 108.23 from phonondb, 109.96 measured (Konings et al. 2014).
+  the low-energy part. The heat capacity of Lu2O3 (no crystal-field levels,
+  Justice et al. 1969) favours the curves of the files: Cv within 2.1% of
+  the measured Cp from 25 to 350K (-4.7% at 20K), phonondb -19% at 20K and
+  -6.5% at 30K, and S(298.15K) 109.68 J/(K mol) from the file, 108.23 from
+  phonondb, 109.96 measured. So do the lattice parts of Cp that Justice et
+  al. derive for Dy2O3 and Tm2O3 (and Ho2O3 between Dy2O3 and Er2O3):
+  files -8 to -4% at 25K and within 2.4% from 50 to 350K, phonondb 13-14%
+  low at 25K.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -131,8 +159,8 @@ The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
 agree with the current phonondb calculation (`vdos.svg`; mean energies Lu
 17.83/18.16 meV, O 53.07/53.33 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Lu 0.00358, O 0.00487 Aa^2 (phonondb
-in NCrystal: 0.00321, 0.00471). The measured entropy favours the file
-(below). No measured displacements were found.
+in NCrystal: 0.00321, 0.00471). The measured heat capacity favours the
+file (below). No measured displacements were found.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -157,12 +185,16 @@ moderately anisotropic.
 ## Validation
 
 Heat capacity and entropy (`thermo.svg`): Lu3+ (4f14) has no
-crystal-field levels, so Cp and S are of the lattice. At 298.15K the file
-gives S=109.68 J/(K mol) against 109.96 measured (-0.3%; phonondb
-108.23, -1.6%), and Cv=100.39 against Cp=101.75 (Cp-Cv of about 1% is
-expected). At 1000K, Cv=122.05 against Cp=127.72 (dilation and
-anharmonicity). This is the best check of the VDOS curves of the whole
-series.
+crystal-field levels, so Cp and S are of the lattice. Justice et al. 1969
+measured them from 5 to 350K (Table II). Cv of the file against their Cp:
+-4.7% at 20K, -0.2% at 25K, +1.4% at 30K, +2.1% at 40-45K, +0.6% at 100K,
+-0.5% at 200K, -1.3% at 298.15K, -1.7% at 350K (Cp-Cv of about 1% is
+expected near 300K). phonondb: -18.8% at 20K, -6.5% at 30K, -1.5% at 50K,
+-0.7% at 100K, -1.6% at 298.15K, so it has too few low-energy modes. At
+298.15K the file gives S=109.68 J/(K mol) against 109.96 measured (-0.3%;
+phonondb 108.23, -1.6%). At 1000K, Cv=122.05 against Cp=127.72 of Konings
+et al. (dilation and anharmonicity). This is the best check of the VDOS
+curves of the whole series.
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -184,8 +216,8 @@ The header says so.
 
 ![Cross sections](results/plots/xs.svg)
 
-Validation data for ncrystal-datalib: the phonondb VDOS curves
-(`results/datalib/`).
+Validation data for ncrystal-datalib: the phonondb VDOS curves and the
+Cp of Justice et al. 1969 (`results/datalib/`).
 
 ## Open issues
 
@@ -194,5 +226,3 @@ Validation data for ncrystal-datalib: the phonondb VDOS curves
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176): only noted in the header. A tabulated absorption
   would need a change in NCrystal.
-- The low-temperature heat capacity of Justice et al. 1969 would check
-  the VDOS below 298K (PAPERS_WANTED.md).

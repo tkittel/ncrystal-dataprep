@@ -23,18 +23,19 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, Ln-O distances, VDOS curves (of the file, of
-# phonondb), msd, heat capacity and entropy, total cross sections of the old
-# and new file, and measured total cross sections of Dy against the 1/v
-# absorption. Also a check of the uij orientation with independent structure
-# factors, and the validation data for ncrystal-datalib.
+# with uij of phonondb, measured or none, Ln-O distances, VDOS curves (of the
+# file, of phonondb), msd against the measured displacements, heat capacity
+# and entropy against measurements, total cross sections of the old and new
+# file, and measured total cross sections of Dy against the 1/v absorption.
+# Also a check of the uij orientation with independent structure factors,
+# and the validation data for ncrystal-datalib.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 fn = 'Dy2O3_sg206_DysprosiumOxide.ncmat'
 el = 'Dy'
@@ -43,17 +44,55 @@ uuid = '96fcb480-6949-4c69-bb9f-5f3df69dc851'
 old_src = 'COD 1539592 (Antic et al. 1993, a=10.63)'
 cifs = ( ( 'mp-2345 (DFT)',
            'mp-2345.cif', '--' ), )
-x = -0.0323
-o = ( 0.3912, 0.1515, 0.3794 )
+x = -0.03163
+o = ( 0.3905, 0.1516, 0.3802 )
+x_mp, o_mp = -0.0323, ( 0.3912, 0.1515, 0.3794 ) # mp-2345
 konings_s298 = 149.8
 konings_cp = ( 121.2302, 15.27609e-3, 0.84580e6 )
 exfor_sets = ( ( '21025002', 'Brunner and Widder 1967' ), )
+
+# uij (Aa^2, U11 U22 U33 U12 U13 U23) at 293K of E. N. Maslen, V. A.
+# Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996) 414, Table 2
+# (synchrotron data, Refinement 2), sites as in the file.
+maslen_uij = { '8b' : ( 0.00356, 0.00356, 0.00356, 0.00074, 0.00074,
+                        0.00074 ),
+               '24d' : ( 0.00307, 0.00293, 0.00304, 0.0, 0.0, -0.00041 ),
+               'O' : ( 0.0055, 0.0054, 0.0044, -0.0009, -0.0007, -0.0010 ) }
+
+# Lattice part of Cp (cal/(K mol) of Dy2O3) of B. H. Justice, E. F. Westrum
+# Jr., E. Chang and R. Radebaugh, J. Phys. Chem. 73 (1969) 333,
+# doi:10.1021/j100722a010, Table IV: interpolated linearly in Z between the
+# measured Cp of Gd2O3 and Lu2O3, not a measurement of Dy2O3.
+CAL = 4.184 # J, thermochemical calorie
+justice_T = ( 5, 10, 25, 50, 100, 150, 200, 250, 300, 350 )
+justice_lattice = ( 0.011, 0.083, 1.039, 4.530, 11.084, 16.525, 20.44,
+                    23.15, 25.03, 26.35 )
+cf = ' (with the crystal-field part)'
+ref_cp = ( justice_T, justice_lattice, 'lattice Cp' )
+justice_cp = [ ( justice_T, justice_lattice, (
+    'lattice part of Cp, Justice et al. 1969 (Table IV, interpolated '
+    'between Gd2O3 and Lu2O3)' ), '^' ) ]
+justice_s = None
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
                / fn ) )
+
+def dyn():
+    # VDOS candidates (label, data file): the curves of the old file, kept in
+    # the new one, and those of phonondb.
+    return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
+               matutils.subdir( 'output' ) / fn ) )
+
+def maslen_ueq():
+    # Ueq per element (Aa^2) of the uij of Maslen et al. (cubic cell: mean of
+    # U11 U22 U33), Dy on 8b and 24d weighted 1:3.
+    u = { k : sum( v[:3] ) / 3 for k, v in maslen_uij.items() }
+    return { el : ( u['8b'] + 3 * u['24d'] ) / 4, 'O' : u['O'] }
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -78,6 +117,8 @@ def structures():
               '-' ) ]
     for lbl, f, ls in cifs:
         out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ), ls ) )
+    out.append( ( 'positions of mp-2345 at a=10.6706', with_sites(
+        ( x_mp, o_mp ), uij = None ), '--' ) )
     return out
 
 def distances( info ):
@@ -124,32 +165,47 @@ def plot_structures( plt, structs ):
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'structures.svg' )
 
-def without_uij():
+def with_sites( pos = None, uij = None ):
+    # Bragg scattering of the new file with other positions ((x, o), default
+    # those of the file) and uij ({'8b','24d','O': uij}, default none).
+    px, po = pos or ( x, o )
     c = NC.NCMATComposer( matutils.subdir( 'results' ) / fn )
-    c.set_atomsites( [ ( lbl, *pos ) for lbl, pos in (
-        ( el, ( 0.25, 0.25, 0.25 ) ), ( el, ( x, 0, 0.25 ) ),
-        ( 'O', o ) ) ] )
+    c.set_atomsites( [ ( lbl, *p, *( [ uij[k] ] if uij else [] ) )
+                       for lbl, p, k in (
+                           ( el, ( 0.25, 0.25, 0.25 ), '8b' ),
+                           ( el, ( px, 0, 0.25 ), '24d' ),
+                           ( 'O', po, 'O' ) ) ] )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
 def plot_uij( plt ):
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     wl = np.linspace( 0.5, 7.0, 2601 )
     ref = new.scatter.xsect( wl = wl )
-    xs = without_uij().scatter.xsect( wl = wl )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
-    axs[0].plot( wl, xs, lw = 1, label = 'no uij (isotropic)' )
-    axs[1].plot( wl, xs - ref, lw = 1, color = 'C1' )
+    for i, ( lbl, m ) in enumerate( (
+            ( 'uij of Maslen et al. 1996 (measured)',
+              with_sites( uij = maslen_uij ) ),
+            ( 'no uij (isotropic)', with_sites() ) ) ):
+        xs = m.scatter.xsect( wl = wl )
+        axs[0].plot( wl, xs, lw = 1, color = f'C{i + 1}', label = lbl )
+        axs[1].plot( wl, xs - ref, lw = 1, color = f'C{i + 1}' )
+        print( f'Bragg cross section with {lbl}: mean |difference| to the new'
+               f' file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)'
+               )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
-    axs[0].set_title( f'{el}2O3 at 293.15 K, uij compared' )
+    axs[0].set_title( f'{el}2O3 at 293.15 K, uij compared (shapes only)' )
     axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
+    st = phonondb()['sites']
+    for k, s in ( ( '8b', f'{el}8b' ), ( '24d', f'{el}24d' ),
+                  ( 'O', 'O48e' ) ):
+        print( f'uij of {k}, Maslen et al.: {list( maslen_uij[k] )}; '
+               f'phonondb: {[ round( v, 6 ) for v in st[s]["uij"] ]}' )
 
 def check_uij():
     # Structure factors of the new file against an independent calculation
@@ -206,12 +262,13 @@ def plot_vdos( plt ):
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.5 * n ), sharex = True,
                              layout = 'constrained' )
     tot_file, tot_ph = 0.0, 0.0
+    ( lo, so ), ( lc, sc ) = zip( [ d[0] for d in dyn() ],
+                                  compare.styles( [ d[0] for d in dyn() ] ),
+                                  strict = True )
     for ax, e, w in zip( axs, ( el, 'O' ), ( 0.4, 0.6 ), strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = lo, **so )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = lc, **sc )
         tot_file = tot_file + w * np.interp( E, Ef, gf, right = 0.0 )
         tot_ph = tot_ph + w * ph[e]
         ax.set_title( e, loc = 'left' )
@@ -223,29 +280,19 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 85 )
     plots.save( fig, 'vdos.svg' )
 
-def msd_at( f, t ):
-    info = NC.createInfo( f'{f};temp={t}K' )
-    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
-
-def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files() }
+def plot_msd():
+    # msd of the VDOS candidates against the Ueq of Maslen et al. at 293K.
     ph = phonondb()['elements']
-    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.2 ),
-                             layout = 'constrained', sharey = True )
-    for ax, e in zip( axs, ( el, 'O' ), strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '--', '-', ':' ),
-                                   strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        ax.set_title( e, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'msd.svg' )
+    review.plot_msd( dyn(), ( el, 'O' ), [
+        ( compare.measured( 'Maslen et al. 1996, X-ray, 293K (Ueq)' ), 293,
+          maslen_ueq() ) ], [ ( 'phonondb (phonopy)', 293, {
+              e : v['msd'] for e, v in ph.items() } ) ], tmax = 800 )
+    for lbl, f in dyn():
+        m = review.msd_at( f, 293 )
+        print( f'{lbl}: msd at 293K / Ueq of Maslen et al. - 1: ' + ', '.join(
+            f'{e} {m[e] / u - 1:+.1%}' for e, u in maslen_ueq().items() ) )
+    print( 'Ueq of Maslen et al.: ' + ', '.join(
+        f'{e} {u:.5f}' for e, u in maslen_ueq().items() ) )
 
 def thermo( f, T ):
     # Harmonic Cv and S of a data file per mol of formula units.
@@ -257,30 +304,50 @@ def thermo( f, T ):
                               in curves ) for t in T ] ) )
 
 def plot_thermo( plt ):
-    # Harmonic Cv and S of the files against Cp (fit above 298.15K) and S at
-    # 298.15K adopted by Konings et al. 2014 (Table 88), per mol of Dy2O3.
-    # Cp and S of Dy2O3 include large contributions of the crystal-field
-    # levels of Dy3+ (not in the VDOS).
+    # Harmonic Cv and S of the VDOS candidates per mol of formula units,
+    # against Cp (fit above 298.15K) and S(298.15K) adopted by Konings et al.
+    # 2014 (Table 88) and the data of Justice et al. 1969 (justice_cp,
+    # justice_s), with Cv/Cp-1 against the lattice Cp of ref_cp.
     T = np.linspace( 5, 1500, 300 )
     Tk = np.linspace( 298.15, 1500, 100 )
     c0, c1, c2 = konings_cp
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+    Tr = np.asarray( ref_cp[0], dtype = float )
+    cr = CAL * np.asarray( ref_cp[1] )
+    sel = Tr >= 20 # below, the values are too uncertain
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.4 ),
                              layout = 'constrained' )
-    for lbl, f in files():
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ d[0] for d in dyn() ] ), strict = True ):
         cv, s = thermo( f, T )
-        axs[0].plot( T, cv, lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( T, s, lw = 1, label = f'S, {lbl}' )
+        axs[0].plot( T, cv, label = f'Cv, {lbl}', **st )
+        axs[2].plot( T, s, label = f'S, {lbl}', **st )
+        r = thermo( f, Tr[sel] )[0] / cr[sel] - 1
+        axs[1].plot( Tr[sel], r, marker = 'o', ms = 3, **st )
+        print( f'{lbl}: Cv / {ref_cp[2]} - 1 at ' + ', '.join(
+            f'{t:g}K {v:+.1%}' for t, v in zip( Tr[sel], r, strict = True ) ) )
     axs[0].plot( Tk, c0 + c1 * Tk - c2 / Tk**2, 'k--', lw = 1,
-                 label = 'Cp, Konings et al. 2014' )
-    axs[1].plot( [ 298.15 ], [ konings_s298 ], 'ko', ms = 4,
-                 label = 'S(298.15K), Konings et al. 2014' )
+                 label = compare.measured( f'Cp, Konings et al. 2014{cf}' ) )
+    for Tj, cj, lbl, mk in justice_cp:
+        axs[0].plot( Tj, CAL * np.asarray( cj ), mk, ms = 3, mfc = 'none',
+                     color = 'k', label = lbl )
+    if justice_s:
+        axs[2].plot( justice_s[0], CAL * np.asarray( justice_s[1] ), 'o',
+                     ms = 3, mfc = 'none', color = 'k', label = justice_s[2] )
+    else:
+        axs[2].plot( [ 298.15 ], [ konings_s298 ], 'ko', ms = 4,
+                     label = compare.measured( 'S(298.15K), Konings et al. '
+                                               f'2014{cf}' ) )
     axs[0].set_ylabel( 'Heat capacity [J/(K mol)]' )
-    axs[1].set_ylabel( 'Entropy [J/(K mol)]' )
-    axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].set_xlim( 0, 1500 )
+    axs[1].set_ylabel( f'Cv / {ref_cp[2]} - 1' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlim( 0, 360 )
+    axs[2].set_ylabel( 'Entropy [J/(K mol)]' )
     for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+    for ax in ( axs[0], axs[2] ):
+        ax.set_xlim( 0, 1500 )
         ax.set_ylim( 0, None )
-        ax.legend( frameon = False, fontsize = 7 )
+        ax.legend( frameon = False, fontsize = 6 )
     axs[0].set_title( f'{el}2O3, per mol of formula units' )
     plots.save( fig, 'thermo.svg' )
 
@@ -376,7 +443,7 @@ def main():
     plot_uij( plt )
     check_uij()
     plot_vdos( plt )
-    plot_msd( plt )
+    plot_msd()
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )

@@ -7,13 +7,18 @@
   (4.0254 Aa) taken as Aa.
   Volume +0.7%, density from 2.6575 to 2.6385 g/cm3, Bragg edges 0.24%
   longer in wavelength (e.g. (111) from 4.639 to 4.650 Aa).
-- Header: cell source and the note on the old cell, mineral name,
+- Header: cell source (with the precision values it agrees with) and the
+  note on the old cell, mineral name,
   melting point 1121K (NIST-JANAF, was 1118K), COD 1010990 address
   completed, dead phonondb address replaced by the entry in the NIMS
   Materials Data Repository, tool name dropped, note that the sites are
   isotropic (no uij).
-- VDOS curves unchanged (checked against phonondb and JANAF heat
-  capacities).
+- VDOS curves unchanged (checked against phonondb, JANAF heat
+  capacities and entropies, the measured phonon frequencies and the shell
+  model of Dolling et al. 1968).
+- **Proposed, not applied**: the VDOS of that shell model, which
+  reproduces the measured frequencies and the LO top at 81.5 meV
+  (`output/LiF_sg225_LithiumFlouride_dolling.ncmat`).
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -28,6 +33,8 @@ via AMCSD), a=4.0173 Aa. All measurements give 4.026-4.029 Aa:
 | Moeller 1937 (at 25C, in NBS Circular 539) | 4.0286 |
 | Straumanis, Ievins and Karlsons 1939 (at 25C, in NBS Circular 539) | 4.02620 |
 | Hutchison and Johnston 1940 (at 25C, in NBS Circular 539) | 4.0255 |
+| Thewlis 1955 (natural LiF, 25C) | 4.0262 |
+| Thewlis 1955 (7LiF and 6LiF, 25C) | 4.0263(1), 4.0271(1) |
 | NBS Circular 539 vol. I (Swanson and Tatge 1953), 25C | 4.0269 |
 | mp-1138 (Materials Project, PBE) | 4.0834 |
 | phonondb mp-1138 (PBEsol) | 3.9953 |
@@ -41,8 +48,13 @@ listed in UPSTREAM_ERRORS.md. The cited NaF entry of the same book has the
 same problem (see NaF_sg225_SodiumFlouride). No modern single crystal
 study of LiF is in COD (only the two entries above), so the NBS value is
 used: measured on a characterised sample, at a stated temperature, with a
-DOI, and in agreement with the precision measurement of Straumanis et al.
-(the original papers of Moeller, Straumanis and Hutchison were not read).
+DOI, and in agreement with the precision measurements of Straumanis et al.
+and Thewlis 1955 (the original papers of Moeller, Straumanis and Hutchison
+were not read). Thewlis (X-ray powder, extrapolated, Cu Ka1 in Aa, at
+25C) finds 4.0262 Aa for natural LiF, the value of Straumanis et al.,
+0.017% below NBS. That would move the Bragg edges by 0.02%, less than the
+spread of the measurements, so the NBS value is kept. The cell of 6LiF is
+0.0008 Aa larger than that of 7LiF.
 
 Other header points: the melting point is 1121.3K in NIST-JANAF (table
 F-021), the file said 1118K. The phonondb address
@@ -60,6 +72,10 @@ longer exists.
 - phonondb mp-1138 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
 - NIST-JANAF table F-021 (LiF, crystal), Cp per mol of LiF.
+- J. Thewlis 1955: cells of natural LiF, 7LiF and 6LiF (p. 37-38).
+- G. Dolling et al. 1968: measured frequencies at the symmetry points
+  (Table I), shell model parameters (Table III) and model frequencies
+  (Table IV, to check the recalculation).
 - EXFOR 11139013 and 11139015 (with 11139003, 11139014): W. W. Havens and
   J. Rainwater, Phys. Rev. 70, 154 (1946), transmission of LiF powder in
   an Al container.
@@ -86,34 +102,63 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
 are close to those of the current phonondb entry, analysed here with
-phonopy (Born charges included, `scripts/phonons.py`, no imaginary modes):
+phonopy (Born charges included, `scripts/phonons.py`, no imaginary modes),
+and to those of the shell model II of Dolling et al. 1968 (recalculated
+with `scripts/shellmodel.py` from the parameters of their Table III and
+the cell of 7LiF of Thewlis 1955, with natural Li for the VDOS and msd):
 
-| | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
-| --- | --- | --- | --- | --- | --- |
-| Li | 0.01203 | 0.01141 | 0.01125 Aa^2 | 47.80 | 48.41 meV |
-| F | 0.00883 | 0.00779 | 0.00762 Aa^2 | 33.50 | 34.22 meV |
+| | msd at 293K, file | phonondb curve | phonopy | shell model | mean energy, file | phonondb | shell model |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Li | 0.01203 | 0.01141 | 0.01125 | 0.01190 Aa^2 | 47.80 | 48.41 | 47.64 meV |
+| F | 0.00883 | 0.00779 | 0.00762 | 0.00816 Aa^2 | 33.50 | 34.22 | 33.86 meV |
 
 (msd from NCrystal for the curves, and directly from phonopy.)
 
 ![VDOS](results/plots/vdos.svg)
 
-The file has more weight below 30 meV (msd of F +13%, of Li +5%). The
-current phonondb has the LO band of Li up to 80 meV (Born charges), the
-file up to 76 meV with a peak at 69 meV. The phonondb calculation is made
-at its PBEsol cell, 0.8% smaller than measured, which makes the phonons
-stiffer than at the measured cell, so its lower msd is no evidence
-against the file. No tabulated measured Debye-Waller factors or msd of
-LiF could be obtained (see PAPERS_WANTED.md), nor the tables of the
-measured phonon dispersion (Dolling et al. 1968). The curves are kept.
-The file `output/LiF_sg225_LithiumFlouride.ncmat` has the phonondb curves
-instead, for comparison.
+Dolling et al. measured the dispersion of 7LiF at 298K by inelastic
+neutron scattering. Only the frequencies at the symmetry points are
+tabulated (Table I, the rest is in figures). Against the shell model and
+phonondb (THz, 1 THz = 4.136 meV):
+
+| | measured | shell model | phonondb |
+| --- | --- | --- | --- |
+| Gamma TO, LO | 9.15(12), 19.70(25) | 9.20, 19.59 | 9.63, 19.45 |
+| X TA, TO | 7.70(8), 10.35(20) | 7.39, 10.18 | 7.33, 10.78 |
+| X LA, LO | 10.50(20), 13.70(20) | 10.54, 13.62 | 10.73, 14.04 |
+| L TA, TO | 6.20(6), 9.00(15) | 6.17, 8.85 | 6.52, 9.10 |
+| L LA, LO | 11.60(12), 18.90(30) | 11.51, 18.70 | 11.51, 18.20 |
+
+The recalculated model gives the frequencies of their Table IV to 0.01
+THz. It is a fit to these data: all within 2% except TA at X (-4%).
+phonondb is off by up to 5% (TO at Gamma, TA at X and L), at its PBEsol
+cell, 0.8% smaller than measured. The LO top at 19.7 THz (81.5 meV) is
+missing in the file: its Li curve ends at 76.5 meV with a peak at 69 meV.
+This carries little weight: the mean energies of the three curves agree
+within 2%, and the msd of the shell model lies between those of the file
+and phonondb (Li 1% and F 8% below the file, phonondb 5% and 12%).
+No measured Debye-Waller factors or msd of LiF with numbers were found
+(see PAPERS_WANTED.md):
+
+![msd](results/plots/msd.svg)
+
+The curves of the file are kept. Proposed, not applied: the shell model
+curves, as they reproduce the measured frequencies, the LO top included,
+and fit the JANAF entropy best (see below). The file
+`output/LiF_sg225_LithiumFlouride_dolling.ncmat` has them, and
+`output/LiF_sg225_LithiumFlouride.ncmat` the phonondb curves, for
+comparison.
 
 ## Validation
 
 Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
 2). At 100, 200 and 298K the file is +2.3%, -2.3% and -3.8% off, the
-phonondb curves -1.7%, -3.3% and -4.3%. Above, the difference grows with
-Cp-Cv and anharmonicity. Neither curve is shown better:
+phonondb curves -1.7%, -3.3% and -4.3%, the shell model +2.3%, -2.1% and
+-3.8%. Above, the difference grows with Cp-Cv and anharmonicity. The
+mean phonon energies that give the JANAF entropy differ from those of the
+curves by +0.7%, +0.4% and -0.4% (file), -0.2%, -1.1% and -2.2%
+(phonondb) and +0.3%, +0.1% and -0.7% (shell model). The file and the
+shell model fit equally well, phonondb is a little too stiff:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -145,8 +190,11 @@ expressible with `divide_by`), and are off above 1 eV.
 
 ## Open issues
 
-- Measured Debye-Waller factors and phonon dispersion (Dolling et al.
-  1968) to check the msd of the curves (see PAPERS_WANTED.md).
+- Measured Debye-Waller factors to check the msd of the curves (see
+  PAPERS_WANTED.md).
+- Keep the curves of the file or take those of the shell model of
+  Dolling et al. 1968: a choice for the maintainer, the default (keep)
+  was taken.
 - Renaming the file to LiF_sg225_LithiumFluoride.ncmat (FILE_NAMES.md).
 - A total cross section measurement of LiF (Li-7 enriched, to see the
   scattering) would be a better validation. None was found.
@@ -157,6 +205,11 @@ expressible with `divide_by`), and are off above 1 eV.
   NBS Circular 539, vol. I (1953), https://doi.org/10.6028/NBS.CIRC.539v1
 - H. Ott, Z. Kristallogr. 63, 222 (1926),
   https://doi.org/10.1524/zkri.1926.63.1.222
+- J. Thewlis, Acta Cryst. 8, 36 (1955),
+  https://doi.org/10.1107/S0365110X55000091
+- G. Dolling, H. G. Smith, R. M. Nicklow, P. R. Vijayaraghavan and M. K.
+  Wilkinson, Phys. Rev. 168, 970 (1968),
+  https://doi.org/10.1103/PhysRev.168.970
 - W. W. Havens and J. Rainwater, Phys. Rev. 70, 154 (1946),
   https://doi.org/10.1103/PhysRev.70.154
 - A. Togo, phonondb, mp-1138,

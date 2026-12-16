@@ -21,10 +21,9 @@ NCMAT v8
 #    https://www.crystallography.net/cod/1000054.html
 #    https://www.materialsproject.org/materials/mp-30247
 #
-# The anisotropic displacements (uij) of H are those measured [4]. Only their
-# shape is used, the magnitude of the displacements follows from the VDOS
-# curves. Mg and O were refined with isotropic displacements, so no uij are
-# given for them.
+# The anisotropic displacements (uij) are those measured by single crystal
+# neutron diffraction at 298K, with one H site [6]. Only their shapes are used,
+# the magnitudes of the displacements follow from the VDOS curves.
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. The
@@ -33,8 +32,11 @@ NCMAT v8
 # which NCrystal extrapolates them as E^2, the measured entropy [5] implies
 # phonon energies 5% higher at 298K, and the mean squared displacements at
 # 293K are 0.0638Aa^2 (H), 0.0102Aa^2 (O) and 0.0094Aa^2 (Mg), while neutron
-# diffraction [4] gives 0.0314Aa^2 (H, Ueq), 0.0053Aa^2 (O) and 0.0055Aa^2
-# (Mg).
+# diffraction gives Ueq of 0.038Aa^2 (H, or 0.030Aa^2 for each of three split
+# H sites), 0.009Aa^2 (O) and 0.010Aa^2 (Mg) [6], and 0.031Aa^2 (H), 0.005Aa^2
+# (O) and 0.005Aa^2 (Mg) [4]. From 70 to 298K, the measured Ueq [6] grow by
+# 0.0103Aa^2 (H), 0.0029Aa^2 (O) and 0.0031Aa^2 (Mg), and these msd by
+# 0.0325Aa^2, 0.0058Aa^2 and 0.0058Aa^2.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -52,6 +54,10 @@ NCMAT v8
 #  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
 #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), tables H-057, Mg-008
 #       and H-064, https://doi.org/10.18434/T42S31
+#  [6]: Desgranges, L., Calvarin, G. and Chevrier, G., "Interlayer
+#       Interactions in M(OH)2: A Neutron Diffraction Study of Mg(OH)2", Acta
+#       Crystallographica B 52 (1996) 82,
+#       https://doi.org/10.1107/S0108768195008275
 #
 @CELL
   lengths 3.14979 !! 4.7702
@@ -59,9 +65,9 @@ NCMAT v8
 @SPACEGROUP
   164
 @ATOMSITES
-  H 1/3 2/3 .413 uij 0.04192 0.04192 0.01039 0.02096 0 0
-  Mg 0 0 0
-  O 1/3 2/3 .2203
+  H 1/3 2/3 .413 uij 0.0484 0.0484 0.0181 0.0242 0 0
+  Mg 0 0 0 uij 0.0061 0.0061 0.0165 0.00305 0 0
+  O 1/3 2/3 .2203 uij 0.0074 0.0074 0.0133 0.0037 0 0
 @DYNINFO
   element H
   fraction 2/5

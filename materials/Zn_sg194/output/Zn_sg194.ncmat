@@ -1,0 +1,24 @@
+NCMAT v8
+#
+# As the stdlib file, with the VDOS curve and the shape of the displacements
+# (uij, for 293K) of own DFPT calculation (Quantum ESPRESSO 7.6, PBE, SG15
+# pseudopotential at 80 Ry, measured cell, 12x12x7 k-points, 6x6x4 q-point
+# grid, Phonopy). Unstable at qz=c*/2: for comparisons only.
+#
+@CELL
+  lengths 2.6648 !! 4.9467
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  Zn 1/3 2/3 1/4 uij 0.0093013333333333 0.0093013333333333 0.05301 0.0046506666666667 0 0
+@DYNINFO
+  element Zn
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.0275
+  vdos_density .086075 .086393 .087042 .12321 .14734 .17097 .22682 .21568 .27018
+     .29749 .37465 .41433 .4823 .54256 .6158 .703 .86871 1 .78702 .67777 .71317
+     .70618 .72921 .79755 .89345 .9384 .90459 .69565 .54268 .49896 .47655 .47238
+     .48157 .41788 .35566 .30998 .28108 .26957 .30276 .39865 .55566 .7079 .84679
+     .82694 .68794 .55897 .44336 .25083 .096056 .011652 8.6516e-05 0

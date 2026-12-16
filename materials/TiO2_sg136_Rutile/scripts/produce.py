@@ -42,8 +42,9 @@ from ncdataprep import compare, matutils, phonons
 fn = 'TiO2_sg136_Rutile.ncmat'
 fractions = { 'Ti' : 1 / 3, 'O' : 2 / 3 }
 # TA energies (meV) at 300K, inelastic neutron scattering (Traylor et al.
-# 1971), as given in Table II of Lan et al. (2015):
-ta_measured = { 'X' : 12.77, 'Z' : 15.25 }
+# 1971, Table V: 3.084(31) THz at X, 3.697(69) THz at Z):
+ta_measured = { k : round( v * 4.13567, 2 )
+                for k, v in ( ( 'X', 3.084 ), ( 'Z', 3.697 ) ) }
 e1 = 0.011 # eV, above the highest TA energy of phonondb (10.9meV at A)
 
 header = """

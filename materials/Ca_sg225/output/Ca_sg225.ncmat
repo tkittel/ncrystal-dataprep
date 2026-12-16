@@ -1,0 +1,84 @@
+NCMAT v8
+#
+# Calcium (alpha-Ca, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 716K.
+#
+# Structure converted from:
+#
+#    "Coefficients of thermal expansion for face-centered cubic and
+#     body-centered cubic calcium"
+#    Bernstein, B. T. and Smith, J. F. [Acta Crystallographica 12, 1959]
+#    DOI: https://dx.doi.org/10.1107/S0365110X59001268
+#    Crystallography Open Database entry 9011033
+#    https://www.crystallography.net/cod/9011033.html
+#
+# That entry has a=5.5884Aa at 26C, the value at 298K adopted in [1].
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008464.html
+#    https://www.crystallography.net/cod/9012731.html
+#    https://www.materialsproject.org/materials/mp-45
+#
+# The VDOS curve was calculated for NCrystal from the force constants fitted
+# to the phonons measured at 295K (Table II) of:
+#
+#    "Lattice dynamics of fcc Ca"
+#    Stassis, C., Zaretsky, J., Misemer, D. K., Skriver, H. L., Harmon,
+#    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
+#    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
+#
+# Below 7.3meV this curve has fewer modes than the E^2 extension of the
+# earlier curve (from 0.0254 to 0.0239Aa^2 in the mean squared
+# displacement at 293K). The force constants fitted in a later study (M.
+# Heiroth et al., Phys. Rev. B 34 (1986) 6681) to the phonons measured at
+# 293K give the same within 0.5%. Up to 500K the measured entropies [1]
+# imply phonon energies within 3% of those of this curve. At 716K they are
+# about 8% lower (anharmonicity and thermal expansion), and the mean squared
+# displacement about 18% larger (0.068Aa^2, as from the force constants
+# fitted at 705K in the later study).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# Reference:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
+#       (1993) 1, https://doi.org/10.1063/1.555935
+#
+@CELL
+  cubic 5.5884
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ca 0 0 0
+@DYNINFO
+  element Ca
+  fraction 1
+  type vdos
+  vdos_egrid 0.00014418760566862 0.019273076624372
+  vdos_density .008681034 .02108251 .04423194 .06324754 .09631814 .1574988
+     .1835419 .2451359 .3038362 .380312 .4485201 .5357438 .6237943 .7349942
+     .8519815 .9520201 1.082649 1.236014 1.362922 1.517941 1.688668 1.894532
+     2.046244 2.235986 2.534862 2.63118 3.13716 3.231825 3.265309 3.766742
+     4.163589 4.344238 4.545968 5.075925 5.720802 5.741471 5.816293 6.367332
+     7.121342 7.436753 7.744309 8.337927 8.523949 9.182054 9.752109 9.943918
+     10.41889 10.70206 11.69501 12.325 12.87149 12.48291 13.91776 14.07196
+     14.45888 15.10872 15.61677 16.57747 17.2674 17.10164 17.94907 18.80395
+     19.00444 19.61666 19.86634 20.52899 22.27305 22.84724 22.34622 23.48013
+     23.93361 24.65331 24.89225 26.62515 27.33492 27.57303 27.86157 28.91611
+     29.93469 30.51425 33.11484 32.49642 33.55013 33.95318 35.48889 36.22389
+     37.91132 38.71948 39.8815 42.43827 40.73555 43.71479 43.29521 47.67624
+     49.58896 48.65885 52.48595 53.64672 57.32294 61.28397 64.82707 65.52155
+     66.92127 69.23331 70.02205 70.69049 70.51273 74.44483 73.62385 76.10993
+     76.73083 77.64234 80.28882 82.95679 83.61572 84.97782 88.13193 89.37125
+     92.84449 93.0673 96.62322 98.15604 101.4098 105.4977 107.539 112.5761
+     118.3829 125.617 130.9224 116.7595 103.6358 98.93485 95.84978 90.83255
+     88.03892 86.79298 82.33382 81.34046 82.2003 77.1868 78.24506 74.87185
+     74.91154 71.67062 72.51723 72.02778 71.82936 68.56198 68.15191 68.853
+     67.50372 67.636 68.98529 68.72072 68.20482 71.287 73.45643 71.23409 68.54875
+     68.72072 68.08576 66.56452 68.05931 66.67034 63.20454 64.60674 63.24423
+     64.20989 62.22565 61.5907 61.94786 59.93717 59.8578 61.20708 59.64615
+     58.42915 56.8153 57.50317 56.11421 57.0931 64.47445 69.63347 70.42716
+     73.78714 78.61545 82.78234 94.07926 103.1538 115.4429 125.4037 137.8647
+     147.4684 164.7842 179.9438 197.8284 225.8061 230.3566 200.5534 152.7333 0

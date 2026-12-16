@@ -1,0 +1,87 @@
+NCMAT v8
+#
+# Calcium (beta-Ca, called gamma-Ca in older literature, bcc, cubic,
+# SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 716 to 1115K. Use it at
+# these temperatures (e.g. temp=800K), not at the default of 293.15K.
+#
+# Structure converted from:
+#
+#    "Coefficients of thermal expansion for face-centered cubic and
+#     body-centered cubic calcium"
+#    Bernstein, B. T. and Smith, J. F. [Acta Crystallographica 12, 1959]
+#    DOI: https://dx.doi.org/10.1107/S0365110X59001268
+#    Crystallography Open Database entry 9011034
+#    https://www.crystallography.net/cod/9011034.html
+#
+# That entry has a=4.480Aa at 467C (740K). NCrystal does not model thermal
+# expansion: at 888K the cell is 0.2% larger (entry 9012732 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012732.html
+#    https://www.materialsproject.org/materials/mp-21
+#
+# The VDOS curve was calculated for NCrystal from the force constants fitted
+# in [4] to the phonons measured at 726K (Table II there). Its mean squared
+# displacement is within 1% of that of a Debye model with 180.7K, derived
+# in [1] (Table 14) from a VDOS compiled in [2] from the same measurement.
+# The force constants fitted at 750K [4] give 4% less. The measured
+# entropies of beta-Ca [3] imply phonon energies 8% lower than those of
+# this curve at 716K and 16% lower at 1115K. Near 716K the force constants
+# of fcc Ca fitted at 705K in [4] fall short by 6% too, so most of this is
+# not specific to this curve.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, "Debye-Waller
+#       factors and absorptive scattering factors of elemental crystals",
+#       Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X
+#  [2]: V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
+#       crystals", Acta Cryst. A47 (1991) 441,
+#       https://doi.org/10.1107/S0108767391002970
+#  [3]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
+#       (1993) 1, https://doi.org/10.1063/1.555935
+#  [4]: M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, "Lattice
+#       dynamics of fcc and bcc calcium", Phys. Rev. B 34 (1986) 6681,
+#       https://doi.org/10.1103/PhysRevB.34.6681
+#
+@CELL
+  cubic 4.48
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ca 0 0 0
+@DYNINFO
+  element Ca
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015334631208552 0.020497290382097
+  vdos_density .02526505 .0559718 .1189401 .1877387 .2992936 .3731453 .5383399
+     .6716616 .8387996 1.011768 1.275691 1.43039 1.696645 1.938801 2.136646
+     2.651664 2.805198 2.985163 3.674315 3.856224 4.29739 4.598627 4.801136
+     5.566084 5.812904 6.256792 6.774531 7.878808 7.942554 8.058384 9.330577
+     9.738704 10.93977 10.65291 11.73892 11.87807 13.27387 13.80055 14.74352
+     15.8544 16.23649 16.76783 17.89621 18.86638 20.22525 21.71278 22.64565
+     24.0737 25.54646 27.21823 28.88184 31.02975 34.62439 38.56146 39.03683
+     38.71266 39.00768 40.51348 40.48005 41.26365 43.26076 42.06903 44.61924
+     45.39507 45.00016 45.83002 46.31006 48.89914 49.19377 50.14723 49.45031
+     51.9189 52.48717 52.42459 53.1596 54.20791 55.87074 56.45728 58.97989
+     60.41728 61.48541 61.22771 61.2829 64.1841 64.16273 66.3639 67.98941 68.23662
+     63.12725 59.2547 56.27887 56.10667 53.19264 52.76081 51.23868 52.41603
+     53.47872 52.87936 51.00935 52.51982 49.95366 50.97865 51.37861 51.79024
+     51.92706 53.19575 53.48377 53.21519 54.69494 54.05476 55.30869 57.90399
+     57.04381 60.24548 60.30689 62.22548 64.96732 67.79856 72.36065 79.42554
+     82.72671 80.71056 80.07388 77.42416 76.19783 74.62285 74.29712 71.90977
+     70.1622 69.23323 67.19997 65.67319 64.32714 63.42732 60.30611 58.76261
+     57.23622 57.67972 55.47311 55.13183 54.23356 55.58311 53.87324 54.78823
+     53.88763 51.91773 52.85876 51.67324 52.36628 52.11441 52.72116 52.60688
+     53.36367 53.23773 52.47784 54.08158 54.93943 54.71554 54.26777 56.4942
+     58.31018 56.73053 61.89237 61.22071 61.95456 66.61888 67.42736 72.14143
+     74.44249 81.86808 92.57735 95.69934 94.24407 94.72916 96.60732 98.0004
+     96.76902 97.36605 97.35361 97.82627 98.09991 100.6995 96.68195 99.11984
+     100.0403 100.799 100.1025 101.0104 102.5279 102.6896 101.5702 103.7095
+     105.2394 89.81608 62.1287 47.75016 37.77474 26.21968 13.88101 0

@@ -43,6 +43,18 @@ rh_cp = [ 82.31, 82.55, 92.67, 99.80, 105.76, 111.17, 116.28, 121.22,
 rh_S = [ 87.99, 88.50, 113.75, 135.22, 153.96, 170.67, 185.85, 199.84,
          212.86 ]
 S298 = rh_S[0]
+# Smoothed Cp and S, cal/(K mol CaCO3) (cal = 4.184 J), of Staveley and
+# Linford (1969), Table 2 (aragonite, measured from 22K; the values at 10
+# and 20K are extrapolated and left out):
+sl_T = list( range( 30, 300, 10 ) )
+sl_cp = [ 0.660, 1.584, 2.843, 4.304, 5.702, 7.009, 8.215, 9.317, 10.315,
+          11.215, 12.025, 12.75, 13.40, 13.99, 14.525, 15.02, 15.485, 15.92,
+          16.345, 16.755, 17.16, 17.56, 17.955, 18.345, 18.72, 19.08, 19.42 ]
+sl_S = [ 0.200, 0.502, 1.007, 1.654, 2.424, 3.271, 4.168, 5.091, 6.027,
+         6.964, 7.894, 8.812, 9.714, 10.60, 11.465, 12.305, 13.13, 13.935,
+         14.725, 15.495, 16.25, 16.985, 17.71, 18.425, 19.125, 19.81,
+         20.485 ]
+cal = 4.184
 
 header = """
 Aragonite (CaCO3, calcium carbonate, orthorhombic, SG-62 / Pnma, here in
@@ -68,8 +80,9 @@ COMPATIBLE
 DYNAMICS
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the force constants of the Materials Project for
-mp-4626 [MP]. Only the shapes are used, the magnitudes of the displacements
-follow from the VDOS curves.
+mp-4626 [MP], on a dense mesh of q-points (43x49x31) as the lowest branch
+is slightly unstable near Gamma. Only the shapes are used, the magnitudes
+of the displacements follow from the VDOS curves.
 """
 
 refs = """
@@ -77,15 +90,21 @@ refs = """
       minerals and related substances at 298.15K and 1 bar (10^5 pascals)
       pressure and at higher temperatures", U.S. Geological Survey
       Bulletin 2131 (1995), https://doi.org/10.3133/b2131"""
+ref6 = """
+ [6]: Staveley, L. A. K. and Linford, R. G., "The heat capacity and
+      entropy of calcite and aragonite, and their interpretation",
+      Journal of Chemical Thermodynamics 1 (1969) 1,
+      https://doi.org/10.1016/0021-9614(69)90031-7"""
 
 dyn_old = """\
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
 have too many modes below 5meV, so that the mean squared displacements at
 293K are {mca}Aa^2 (Ca), {mc}Aa^2 (C) and {mo}Aa^2 (O), while the
-structure reference gives 0.008Aa^2, 0.008Aa^2 and 0.012Aa^2. The
-measured entropy [4] implies phonon energies {sd} higher than those of
-the curves at 298K.
+structure reference gives 0.008Aa^2, 0.008Aa^2 and 0.012Aa^2, and the
+heat capacity at 30K is {c30} above the measured one [6]. The measured
+entropy [4] implies phonon energies {sd} higher than those of the curves
+at 298K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -99,24 +118,24 @@ References:
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569""" + refs + """
  [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
-      https://www.materialsproject.org/materials/mp-4626
-"""
+      https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
 
 dyn_new = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
 of the Materials Project for mp-4626 [5] (VASP and pheasy, PBE, at its
 relaxed cell). The mean squared displacements at 293K are {mca}Aa^2 (Ca),
 {mc}Aa^2 (C) and {mo}Aa^2 (O), while the structure reference gives
-0.008Aa^2, 0.008Aa^2 and 0.012Aa^2, and the measured entropy [4] implies
-phonon energies {sd} higher than those of the curves at 298K.
+0.008Aa^2, 0.008Aa^2 and 0.012Aa^2. The heat capacity at 30K is {c30}
+above the measured one [6] (too many modes below 5meV), and the measured
+entropy [4] implies phonon energies {sd} higher than those of the curves
+at 298K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""" \
     + refs + """
  [5]: Materials Project, phonons of mp-4626,
-      https://www.materialsproject.org/materials/mp-4626
-"""
+      https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
 
 compatible = ( 'https://www.crystallography.net/cod/4001361.html',
                'https://www.crystallography.net/cod/4001363.html',
@@ -166,15 +185,18 @@ def with_calc( key ):
     return add
 
 def dynamics( comp ):
-    # msd at 293K, and the change of phonon energies implied by the entropy
-    # at 298.15K, of a composer with VDOS curves.
+    # msd at 293K, the change of phonon energies implied by the entropy at
+    # 298.15K, and Cv/Cp-1 at 30K, of a composer with VDOS curves.
     info = comp.load( 'temp=293K;comp=bragg' ).info
-    s = sum( di.fraction * compare.entropy( *compare.full_curve(
-        di.vdosOrigEgrid(), di.vdosOrigDensity() ), 298.15 )
-             for di in info.dyninfos )
+    curves = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
+                                                  di.vdosOrigDensity() ) )
+               for di in info.dyninfos ]
+    s = sum( w * compare.entropy( *c, 298.15 ) for w, c in curves )
+    c30 = sum( w * compare.cv( *c, 30.0 ) for w, c in curves )
     d = ( s - S298 / 5 ) / ( 3 * compare.R )
     return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
-             for ai in info.atominfos } | { 'sd' : f'{d:.1%}' }
+             for ai in info.atominfos } | { 'sd' : f'{d:.1%}', 'c30' :
+             f'{c30 / ( sl_cp[0] * cal / 5 ) - 1:.0%}' }
 
 def text( dyn ):
     return header.replace( 'COMPATIBLE', '\n'.join(
@@ -186,7 +208,8 @@ def main():
                              ( dyn_new, with_calc( 'mp' ), 'output' ) ):
         d = dynamics( add( composer( '' ) ) )
         comp = add( composer( text( dyn.format(
-            mca = d['Ca'], mc = d['C'], mo = d['O'], sd = d['sd'] ) ) ) )
+            mca = d['Ca'], mc = d['C'], mo = d['O'], sd = d['sd'],
+            c30 = d['c30'] ) ) ) )
         matutils.write_ncmat( comp, fn, where = where )
     comp = with_calc( 'phonondb' )( composer(
         'As output/CaCO3_sg62_Aragonite.ncmat, with the VDOS curves of\n'

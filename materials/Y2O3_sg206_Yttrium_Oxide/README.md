@@ -6,13 +6,19 @@
   powder X-ray at 295K, a=10.604 Aa) instead of COD 7205917 (Park et al.
   2011, a=10.6431 Aa, Y-O distances off by up to 0.08 Aa). Volume -1.1%,
   density from 4.976 to 5.032 g/cm3, Bragg edges 0.37% shorter in
-  wavelength, Bragg cross sections 4.8% different on average.
-- **uij added** for the three sites (shapes from phonondb, mp-2652).
+  wavelength, Bragg cross sections 4.8% different on average. The single
+  crystal refinement of Maslen et al. 1996 and the neutron powder one of
+  Antic et al. 1993 confirm it (Y-O distances within 0.007 Aa).
+- **uij added** for the three sites (shapes from phonondb, mp-2652). The
+  measured uij of Maslen et al. 1996 have the same signs and similar
+  shapes.
 - **Upper limit of the phase** 2620K (C to H transition) instead of 2700K.
 - Header rewritten in the current style (title, authors and DOIs,
   compatible entries).
 - VDOS curves unchanged (digitised from Bose et al. 2011), although
-  phonondb differs (Y 9% softer): a decision for the maintainer.
+  phonondb differs (Y 9% softer): a decision for the maintainer. The
+  measured Ueq at 293K (Maslen et al. 1996) favour the file for Y (file
+  +19%, phonondb +30%) and phonondb for O (+18% against +10%).
 - The file name has an underscore in "Yttrium_Oxide" (already in
   FILE_NAMES.md). It is kept.
 
@@ -29,9 +35,15 @@ This is an outlier among the Y2O3 structures:
 | mp-2652 (DFT) | | 10.6078 | 2.2841 | 2.2471, 2.2697, 2.3347 | 0.28% |
 | COD 7205917 (Park et al. 2011), old file | 298K | 10.6431 | 2.3701 | 2.1628, 2.2556, 2.4083 | 4.78% |
 
-Maslen et al. (1996, abstract) give 10.5981(7) Aa at 293K, and the
-Y2-xLnxO3 series of COD extrapolate to 10.606 (Dy, Antic et al. 1993) and
-10.6046 (Tm, Blanusa et al. 2000) at x=0. Ferreira et al. (who used Y2O3
+Maslen et al. (1996, abstract) give 10.5981(7) Aa at 293K (0.06% below
+the file), Antic et al. (1993, Table I, neutron powder) 10.6056(4) Aa,
+and the Tm series of COD extrapolates to 10.6046 (Blanusa et al. 2000) at
+x=0. Their positions agree with the file: Y2 x -0.03236(3) (Maslen,
+single crystal) and -0.0323(1) (Antic) against -0.03235, O within 0.008
+Aa, Y-O distances (Maslen, Table 3: 2.282(2); 2.242(2), 2.270(2),
+2.333(2) Aa) within 0.006 Aa. Ferreira et al. are kept. Bose et al.
+(2011, Table I) quote an "experimental" Y2 x of -0.0290, far from all
+refinements (UPSTREAM_ERRORS.md). Ferreira et al. (who used Y2O3
 to characterise a beamline) give positions with small uncertainties; the
 entry has an overall displacement "Uovl" of 0.00058 Aa^2, which is not a
 physical value and is not used. COD gives the year 2005 instead of 2006
@@ -53,6 +65,13 @@ without authors' initials; it is rewritten in the current style.
   Rad. 13 (2006) 46, doi:10.1107/S0909049505039208, COD 1513300.
 - COD 1009013 (G. Baldinozzi, J.-F. Berar and G. Calvarin, Mater. Sci.
   Forum 278-281 (1998) 680), COD 7205917 (CC0), mp-2652 (CC BY 4.0).
+- E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
+  414, doi:10.1107/S0108768195013371: cell, positions and uij at 293K
+  (single crystal, synchrotron X-ray, Table 2, uij typed into
+  `scripts/plots.py`), distances (Table 3). Not in COD.
+- B. Antic, P. Onnerud, D. Rodic and R. Tellgren, Powder Diffr. 8 (1993)
+  216, doi:10.1017/S0885715600019394: cell and positions of Y2O3 from
+  neutron powder data (Tables I, II).
 - P. P. Bose et al., Phys. Rev. B 84 (2011) 094301,
   doi:10.1103/PhysRevB.84.094301: VDOS of the file (digitised by T.
   Kittelmann from Fig. 3, ab initio curve at 0 GPa).
@@ -62,9 +81,10 @@ without authors' initials; it is rewritten in the current style.
 - S. V. Ushakov et al., Chem. Mater. 36 (2024) 4868,
   doi:10.1021/acs.chemmater.4c00783 (accepted manuscript from NSF PAR):
   transition and melting temperatures of Y2O3 used for their calibration.
-- NIST-JANAF has no table of Y2O3, and Konings et al. 2014 (f-elements)
-  do not cover it. No calorimetric entropy of Y2O3 was found in a source
-  that could be checked (PAPERS_WANTED.md).
+- NIST-JANAF has no table of Y2O3 (nor of any Y compound), and Konings
+  et al. 2014 (f-elements) do not cover it. Bose et al. compare with a
+  JANAF curve above 300K, of the 1985 edition. No calorimetric entropy of
+  Y2O3 was found in a source that could be checked (PAPERS_WANTED.md).
 
 ## Structure
 
@@ -79,7 +99,7 @@ Distances from `scripts/plots.py` (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
 | --- | --- | --- | --- | --- | --- |
-| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K / mp-2345 | 2.2981 | 2.2615, 2.2773, 2.3546 | 2.2978 |
+| Dy2O3 | 10.6706 | Maslen et al. 1996, 293K | 2.2979 | 2.2536, 2.2885, 2.3496 | 2.2972 |
 | Ho2O3 | 10.6050 | Maslen et al. 1996, 293K (COD 2101512) | 2.2833 | 2.2439, 2.2694, 2.3374 | 2.2836 |
 | Y2O3 | 10.604 | Ferreira et al. 2006, 295K (COD 1513300) | 2.2866 | 2.2425, 2.2733, 2.3279 | 2.2812 |
 | Tm2O3 | 10.4908 | Blanusa et al. 2000 (COD 1520870) / mp-1767 | 2.2603 | 2.2229, 2.2412, 2.3134 | 2.2592 |
@@ -91,26 +111,45 @@ Checks of the method and the series:
   contraction: 0.066, 0.057 and 0.049 Aa in a per step in atomic number),
   and Y2O3 sits on Ho2O3, as Y3+ and Ho3+ have nearly the same size.
 - In the precise refinements, Ln(8b)-O equals the mean Ln(24d)-O within
-  0.005 Aa (Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from Zeler et al.
-  2.2392/2.2392). Rejected structures break this: COD 1539592 (Dy, the old
-  file) 2.2504/2.2985, COD 1520870 (Tm, the old file) 2.2298/2.2679, COD
-  7205917 (Y, the old file) 2.3701/2.2755.
+  0.005 Aa (Dy 2.2979/2.2972, Ho 2.2833/2.2836, Y 2.2866/2.2812, Lu from
+  Zeler et al. 2.2392/2.2392). Rejected structures break this: COD 1539592
+  (Dy, the old file) 2.2504/2.2985, COD 1520870 (Tm, the old file)
+  2.2298/2.2679, COD 7205917 (Y, the old file) 2.3701/2.2755.
 - Positions of the Materials Project scaled to the measured cell
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
-  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa.
+  al.: 2.2392; 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of Dy2O3
+  (Maslen et al. 1996) within 0.012 Aa.
 - uij from phonondb have the same shapes for all five (anisotropy, as in
   `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
   above the threshold of 0.05), and their orientation is checked with
   independent structure factors (below).
+- Maslen et al. 1996 (Acta Cryst. B 52, 414, Table 2) refined anisotropic
+  uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
+  crystals). All their off-diagonal terms have the signs of phonondb, and
+  8b is elongated along [111] in both, more so in the measurement (U12/U11
+  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  change Bragg cross sections by 0.02-0.04% on average.
+- Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
+  293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
+  19%, 22% and 13% above, phonondb 30%, 12% and 8% above. For O (0.00483,
+  0.00510, 0.00543 Aa^2) the files are +18%, +4% and -5%, phonondb +10%, +2%
+  and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
+  7.5-9.2 and small, strongly absorbing crystals, so they may well be low
+  for the cations.
 - The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
   msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
   4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. The entropy of Lu2O3 (no crystal-field levels)
-  favours the curves of the files: S(298.15K) 109.68 J/(K mol) from the
-  file, 108.23 from phonondb, 109.96 measured (Konings et al. 2014).
+  the low-energy part. The heat capacity of Lu2O3 (no crystal-field levels,
+  Justice et al. 1969) favours the curves of the files: Cv within 2.1% of
+  the measured Cp from 25 to 350K (-4.7% at 20K), phonondb -19% at 20K and
+  -6.5% at 30K, and S(298.15K) 109.68 J/(K mol) from the file, 108.23 from
+  phonondb, 109.96 measured. So do the lattice parts of Cp that Justice et
+  al. derive for Dy2O3 and Tm2O3 (and Ho2O3 between Dy2O3 and Er2O3):
+  files -8 to -4% at 25K and within 2.4% from 50 to 350K, phonondb 13-14%
+  low at 25K.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -131,9 +170,19 @@ the other oxides of the series (`vdos.svg`):
 The Y partial of the file has a strong peak near 35 meV which phonondb
 puts lower, and the digitised O partial differs in detail above 60 meV.
 phonondb is softer for Y although its cell is 0.6% smaller than the
-measured one. Without a measured entropy or VDOS at hand, the curves of
-the file are kept; Bose et al. also measured the VDOS by inelastic neutron
-scattering, which would decide (PAPERS_WANTED.md).
+measured one.
+
+Maslen et al. measured Ueq of 0.00282 (Y, 8b and 24d weighted 1:3) and
+0.00483 Aa^2 (O) at 293K (`msd.svg`): the file is 19% and 18% above,
+phonondb 30% and 10%. So Y favours the file, O phonondb, and both
+candidates are well above the measurement (as for Dy2O3 and Ho2O3 of the
+same study, where the heat capacity favours the curves of the files).
+Antic et al. give one B=0.19(1) Aa^2 for all atoms (U=0.0024 Aa^2,
+neutron powder), half the mean msd of either candidate (0.0048, 0.0047).
+The measured VDOS of Bose et al. (300K, inelastic neutron scattering) is
+only in a figure (Fig. 2), neutron-weighted and so about 80% from O, with
+no table or supplement. Fig. 8 has no heat capacity below 300K. The curves
+of the file are kept: no measurement decides.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -151,7 +200,10 @@ with the operations of Ia-3 from spglib: they agree with NCrystal to
 1e-11, while with the off-diagonal uij of O negated the largest relative
 deviation is 0.8 or more. The uij change Bragg cross sections by only
 0.04-0.06% on average (`uij.svg`), as the displacements are small and only
-moderately anisotropic.
+moderately anisotropic. The measured uij of Maslen et al. (Table 2) have
+the same signs, 8b more elongated along [111] (U12/U11 0.18, phonondb
+0.13), 24d isotropic in the diagonal (U23/U11 -0.10, phonondb -0.05). With
+them instead, Bragg cross sections change by 0.02% on average.
 
 ![uij compared](results/plots/uij.svg)
 
@@ -174,5 +226,9 @@ Validation data for ncrystal-datalib: the phonondb VDOS curves
 ## Open issues
 
 - VDOS of Bose et al. (file) or of phonondb: decision for the maintainer.
-  A calorimetric S(298K) or the measured VDOS of Bose et al. would settle
-  it (PAPERS_WANTED.md).
+  The measured Ueq of Maslen et al. do not decide (Y favours the file, O
+  phonondb). A calorimetric S(298K) would settle it (PAPERS_WANTED.md).
+  The measured neutron-weighted VDOS of Bose et al. (Fig. 2 only) could
+  be digitised, but it mostly shows O, where the candidates differ less.
+- uij shapes from phonondb (used, as for the whole series) or the
+  measured ones of Maslen et al. 1996 (Bragg cross sections 0.02% apart).

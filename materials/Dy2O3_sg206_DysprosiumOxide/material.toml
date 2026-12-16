@@ -2,9 +2,9 @@ stdlib = [ "Dy2O3_sg206_DysprosiumOxide.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 10
-changelog = """Dy2O3_sg206_DysprosiumOxide.ncmat: lattice parameter corrected \
-(10.63 to 10.6706Aa, Maslen et al. 1996 at 293K: the cited COD entry has \
-the cell of a Y1.26Dy0.74O3 sample, density -1.1%), atomic positions of \
-mp-2345 (DFT), uij added from phonondb, upper limit of the phase 2223K \
-(C to B transition, was the melting point), header updated."""
+changelog = """Dy2O3_sg206_DysprosiumOxide.ncmat: structure of Maslen et al. 1996 \
+at 293K (a 10.63 to 10.6706Aa: the cited COD entry has the cell of a \
+Y1.26Dy0.74O3 sample, density -1.1%), uij added from phonondb, upper \
+limit of the phase 2223K (C to B transition, was the melting point), \
+header updated."""
 nctest_reason = "cell, positions and uij changed for release 5.0.0"

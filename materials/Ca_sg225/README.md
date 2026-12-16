@@ -11,10 +11,15 @@
   phase range (0 to 716K), cell source with its temperature, compatible
   entries, VDOS reference with DOI and a summary of its validation, note
   that the site is isotropic (no uij).
-- VDOS curve unchanged (Stassis et al. 1983, measured at room
-  temperature, msd at 293.15K 0.02542 Aa^2). Its msd agrees with Peng et
-  al. 1996 within 1% at 280K, and the measured entropies agree with it
-  within 3% in phonon energies up to 500K.
+- VDOS curve unchanged (Stassis et al. 1983, from phonons measured at
+  295K, msd at 293.15K 0.02542 Aa^2). The curve of the paper starts at 0,
+  that of the file at 7.3 meV: the E^2 extension below has too many low
+  energy modes and makes the msd 6% too high. The header now says so.
+- **Proposed** (`output/Ca_sg225.ncmat`, not applied): the VDOS
+  calculated from the force constants of Stassis et al. (Table II), msd
+  at 293.15K 0.0240 Aa^2 (-5.6%). The force constants of Heiroth et al.
+  1986 at 293K give the same msd within 0.2%. The measured entropies
+  agree with it within 3.2% in phonon energies up to 500K.
 
 ## Review of the existing file
 
@@ -63,6 +68,25 @@ pure Ca). The VDOS reference had a DOI without address.
   Debye-Waller factors B of fcc and bcc Ca from 85 to 280K, calculated
   from phonon densities of states based on measurements (compiled by Sears
   and Shelley 1991). Values for fcc Ca typed into `scripts/plots.py`.
+- C. Stassis, J. Zaretsky, D. K. Misemer, H. L. Skriver, B. N. Harmon and
+  R. M. Nicklow, Phys. Rev. B 27 (1983) 3303,
+  https://doi.org/10.1103/PhysRevB.27.3303: phonons of a single crystal
+  measured at 295K (Table I), force constants of an eight-neighbour
+  Born-von Karman fit (Table II, typed into `scripts/produce.py`, checked
+  against the page image), and the VDOS calculated from them (Fig. 3,
+  starting at 0, figure only).
+- M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34
+  (1986) 6681, https://doi.org/10.1103/PhysRevB.34.6681: phonons of
+  polycrystalline fcc Ca measured at 100, 293, 680 and 705K, force
+  constants of three-neighbour Born-von Karman fits (Table II, typed into
+  `scripts/produce.py`, checked against the page image), elastic
+  constants (Table I, c'=3.4(3) GPa at 300K from data down to 0.2 THz,
+  against 4.79 GPa of Stassis et al.).
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970: Table 1, the coefficients
+  of their Debye-Waller factor model for fcc Ca (nu_m 4.71 THz, T_m 226K,
+  f_-2 3.568, f_2 0.539), fitted to the VDOS of Stassis et al. (their
+  ref. k).
 - NIST-JANAF table Ca-002 (alpha-Ca), Cp.
 - Materials Project phonons of mp-45 (DFT with VASP and pheasy, at its
   own relaxed cell a=5.457 Aa, 2.3% below the measured one): phonon DOS,
@@ -102,21 +126,41 @@ The site is cubic (m-3m): displacements are isotropic, no uij.
 
 ## Dynamics
 
-The VDOS curve is that of Stassis et al. 1983, from phonon dispersion
-curves measured at room temperature on a single crystal (the abstract
-says they evaluated the phonon density of states from them; the paper was
-not read, see PAPERS_WANTED.md). The curve in the file runs from 7.3 to
-19.4 meV, NCrystal extends it as E^2 below.
+The VDOS curve of the file is that of Stassis et al. 1983 (Fig. 3 there),
+calculated from their Born-von Karman fit to the phonons measured at
+295K. The figure starts at 0, while the curve in the file runs from 7.3
+to 19.4 meV and NCrystal extends it as E^2 below.
 
-Against the Materials Project phonons of mp-45, calculated for a cell
-2.3% smaller (7% smaller volume): similar shape, with a mean phonon
-energy 4% higher (14.17 against 13.59 meV) and a msd at 293K 16% lower
-(0.0213 against 0.0254 Aa^2), as expected for the compressed cell. The
-measured curve has more weight below 12 meV.
+The force constants of Stassis et al. (Table II) were used to calculate
+the VDOS again (`scripts/bvk.py`: 64^3 q points with a 4 times finer mesh
+near q=0, histogram). They reproduce the measured phonons at X (3.64 and
+4.63 THz against 3.63(6) and 4.52(8)) and give a mean phonon energy of
+13.61 meV (file 13.59) and a cut-off at 19.2 meV. Below 7.3 meV they give
+fewer modes than the E^2 extension (6.5% against 6.8%, Debye temperature
+226K at 3 meV against 207K), from the soft but dispersive T1[xx0]
+branch. Replacing their part below 7.3 meV by the E^2 extension gives
+0.0253 Aa^2: the extension, not the curve of the paper, makes the msd of
+the file 6% high.
+
+The three-neighbour force constants of Heiroth et al. 1986 at 293K give
+the same msd within 0.2%, but a mean energy 2% higher (X point L 5.04
+THz, above the single crystal data). Their 705K set shows the softening:
+mean energy 3.3% lower, msd at 705K 0.0684 Aa^2.
+
+Curves compared (old, proposed, candidates, and the Materials Project
+phonons of mp-45, calculated for a cell 2.3% smaller):
 
 ![VDOS](results/plots/vdos.svg)
 
-Thermodynamics, as for K_sg229: Cv of the curve against Cp minus the
+| Curve | mean energy [meV] | msd 293.15K [Aa^2] |
+| --- | --- | --- |
+| old (file, E^2 below 7.3 meV) | 13.59 | 0.02542 |
+| proposed (Stassis et al. force constants) | 13.61 | 0.02399 |
+| Heiroth et al. 293K | 13.90 | 0.02396 |
+| Heiroth et al. 705K | 13.43 | 0.02874 |
+| mp-45 (DFT) | 14.17 | 0.02132 |
+
+Thermodynamics, as for K_sg229: Cv of the curves against Cp minus the
 electronic part gamma T of Alcock et al. 1993, and the mean shift of the
 phonon energies from the measured entropy (S changes by -3R per unit
 change of the mean ln(E) of the phonons):
@@ -125,40 +169,51 @@ change of the mean ln(E) of the phonons):
 
 | T [K] | 20 | 50 | 100 | 200 | 298.15 | 400 | 500 | 600 | 716 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T)-1 | +15.9% | +7.1% | +0.2% | -1.8% | -3.2% | -6.5% | -10.9% | -15.4% | -20.6% |
-| phonon energies from entropy | +0.4% | +2.1% | +3.7% | +3.2% | +2.3% | +0.8% | -1.2% | -4.0% | -7.8% |
+| Cv/(Cp-gamma T)-1, old | +15.9% | +7.1% | +0.2% | -1.8% | -3.2% | -6.5% | -10.9% | -15.4% | -20.6% |
+| Cv/(Cp-gamma T)-1, proposed | +11.1% | +6.8% | +0.2% | -1.8% | -3.2% | -6.5% | -10.9% | -15.4% | -20.6% |
+| energies from entropy, old | +0.4% | +2.1% | +3.7% | +3.2% | +2.3% | +0.8% | -1.2% | -4.0% | -7.8% |
+| energies from entropy, proposed | +0.2% | +1.6% | +3.2% | +2.7% | +1.8% | +0.4% | -1.7% | -4.4% | -8.3% |
+| energies from entropy, Heiroth 293K | +0.1% | +0.8% | +1.6% | +0.9% | -0.1% | -1.6% | -3.7% | -6.4% | -10.3% |
 
-At 298K the measured entropy implies phonon energies 2.3% above those of
-the curve, about twice the uncertainty of the adopted entropy (42.54 +-
-0.3 J/(K mol), 1.2% in energies). The reviews differ more than that:
-NIST-JANAF (1985) has 41.59, Robie (1985) 42.91 J/(K mol). Below 50K the
-curve gives too much heat capacity: its low energy part (soft phonons at
-room temperature, and the E^2 extension from 7.3 meV, which corresponds
-to a Debye temperature of 207K, while the calorimetric one at 0K is 250K)
-does not apply at low temperatures. Above 500K the phonons soften
-(anharmonicity and thermal expansion), by about 8% at 716K.
+At 298K the measured entropy implies phonon energies 1.8% above those of
+the proposed curve, about 1.5 times the uncertainty of the adopted
+entropy (42.54 +- 0.3 J/(K mol), 1.2% in energies). The reviews differ
+more than that: NIST-JANAF (1985) has 41.59, Robie (1985) 42.91 J/(K
+mol). The 293K set of Heiroth et al. matches it (-0.1%). Below 50K all
+curves give too much heat capacity (the old one most, +26% at 10K against
++11% for the proposed): room temperature phonons do not apply at low
+temperatures (calorimetric Debye temperature at 0K about 250K). Above
+500K the phonons soften (anharmonicity and thermal expansion), by about
+8% at 716K.
 
-msd: the file against the B factors of Peng et al. 1996 (from measured
-phonons), and the curve with its energies scaled to match the entropy at
-each temperature:
+msd: the curves, the proposed curve with its energies scaled to match
+the entropy at each temperature, the model of Sears and Shelley 1991 and
+the B factors of Peng et al. 1996:
 
 ![msd](results/plots/msd.svg)
 
 | T [K] | 85 | 140 | 210 | 280 |
 | --- | --- | --- | --- | --- |
 | msd file [Aa^2] | 0.00839 | 0.01268 | 0.01844 | 0.02431 |
+| msd proposed [Aa^2] | 0.00798 | | | 0.02294 |
+| Sears and Shelley [Aa^2] | 0.00830 | 0.01254 | 0.01823 | 0.02403 |
 | Peng et al. [Aa^2] | 0.00735 | 0.01211 | 0.01815 | 0.02417 |
-| file / Peng - 1 | +14.1% | +4.8% | +1.6% | +0.6% |
 
-The values of Peng et al. are proportional to T (B/T is constant within
-0.2% from 85 to 280K), so they apparently leave out the zero point
-motion, which explains the difference at low temperatures. With its
-energies scaled to the entropy, the msd is 4% lower at 298K, 2.5% higher
-at 500K and 17% higher at 716K.
+Neither is a measurement: both come from the published VDOS of Stassis
+et al. (Sears and Shelley, ref. k), so their agreement with the file
+(+0.6% at 280K) is no independent check. Their f_-2=3.568 (with nu_m
+4.71 THz) is close to that of the file curve (3.597) and above that of
+the force constants (3.405), so they used the figure with a low energy
+part like the E^2 extension. The values of Peng et al. are proportional
+to T (B/T constant within 0.2% from 85 to 280K): they leave out the zero
+point motion. With its energies scaled to the entropy, the msd of the
+proposed curve is 3.5% lower at 298K, 3.5% higher at 500K and 18% higher
+at 716K (0.0684 Aa^2, the same as the 705K force constants at 705K).
 
-The curve is kept: it is measured, it agrees with the tabulated msd and
-the measured entropy near room temperature, and the header states the
-softening at higher temperatures.
+The curve is kept in the delivered file. The proposed curve is the same
+measurement without the E^2 extension. Decision for the maintainer:
+apply the proposal (or the 293K set of Heiroth et al., which matches the
+entropy at room temperature but not the single crystal data at X).
 
 ## Validation
 
@@ -202,11 +257,9 @@ gamma in its note) and the validation plot definition. No VDOS curves
 
 ## Open issues
 
-- The paper of Stassis et al. 1983 was not read: whether its VDOS figure
-  starts at 0 or at 7.3 meV (the curve in the file has no points below),
-  and its elastic constants, to check the E^2 extension
-  (PAPERS_WANTED.md).
-- Above 500K the curve is too stiff (8% at 716K, msd 17% too low). As for
+- Proposal: VDOS from the force constants of Stassis et al. 1983 instead
+  of the curve from 7.3 meV with its E^2 extension (msd at 293K -5.6%).
+- Above 500K the curve is too stiff (8% at 716K, msd 18% too low). As for
   K and Rb, a decision for the maintainer: keep (done, with a note in the
   header) or scale to the entropy at a chosen temperature.
 - Abdel-Kawi et al. 1972 disagree with NCrystal's scattering length of Ca

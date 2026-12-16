@@ -24,8 +24,9 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, Si-O and Y-O distances, VDOS curves (of the file, of
-# phonondb and of the Materials Project), msd, and total cross sections of
-# the old and new file. Also a check of the uij orientation with independent
+# phonondb and of the Materials Project), msd, heat capacity against the
+# measured fit of Sun et al. 2009, and total cross sections of the old and
+# new file. Also a check of the uij orientation with independent
 # structure factors, and the validation data for ncrystal-datalib.
 
 import json
@@ -40,6 +41,12 @@ mpid = 3520
 uuid = '941d3c98-49cb-4c0f-84f0-6d7b6292752b'
 elements = ( 'Y', 'Si', 'O' )
 fractions = { 'Y' : 2 / 8, 'Si' : 1 / 8, 'O' : 5 / 8 }
+# Fit to the measured Cp of Sun et al. 2009 (Eq. 4, J/(K mol Y2SiO5)), and
+# the range of the measurements (K, the points are at about 470 to 1170K).
+sun_fit = ( 177.48, 29.68e-3, -59.2e5 )
+sun_range = ( 473, 1173 )
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic), kept' )
+ALT1 = compare.candidate( 'phonondb (PBEsol, current)' )
 old_positions = ( ( 'Y', .036959, .255706, .467598 ),
                   ( 'Y', .1426405, .3819525, .837488 ),
                   ( 'Si', .181775, .090107, .305678 ),
@@ -219,6 +226,40 @@ def plot_msd( plt ):
     axs[0].legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'msd.svg' )
 
+def sun_cp( T ):
+    a, b, c = sun_fit
+    return a + b * T + c / T**2
+
+def plot_cp( plt ):
+    # Cv of the VDOS curves of the file and of phonondb against the fit to
+    # the measured Cp of Sun et al. 2009, per mol of Y2SiO5.
+    T = np.linspace( 5, 1300, 260 )
+    Tm = np.linspace( *sun_range, 81 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+                             layout = 'constrained' )
+    dyn = ( ( OLD, matutils.subdir( 'results' ) / fn ),
+            ( ALT1, matutils.subdir( 'output' ) / fn ) )
+    for ( lbl, f ), st in zip( dyn, compare.styles( [ lb for lb, _ in dyn ] ),
+                               strict = True ):
+        axs[0].plot( T, 8 * compare.cv_file( f, T ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( Tm, 8 * compare.cv_file( f, Tm ) / sun_cp( Tm ) - 1,
+                     **st )
+        print( f'{lbl}: Cv [J/(K mol Y2SiO5)] and Cv/Cp(Sun fit)-1 at ' +
+               ', '.join( f'{t}K {8 * c:.1f} {8 * c / sun_cp( t ) - 1:+.3f}'
+                          for t in ( 473, 673, 873, 1073 )
+                          for c in compare.cv_file( f, [ t ] ) ) )
+    axs[0].plot( Tm, sun_cp( Tm ), 'k-', lw = 1, label = compare.measured(
+        'Cp, Sun 2009 (fit to laser-flash data, Eq. 4)' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol Y2SiO5)]' )
+    axs[0].set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv / Cp(Sun fit) - 1' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, T[-1] )
+    plots.save( fig, 'heatcapacity.svg' )
+
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 1600 )
@@ -284,6 +325,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_msd( plt )
+    plot_cp( plt )
     plot_xs( plt )
     export()
     summary()

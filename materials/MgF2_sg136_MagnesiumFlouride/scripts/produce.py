@@ -23,7 +23,7 @@
 
 
 # Writes MgF2_sg136_MagnesiumFlouride.ncmat: structure of Baur and Khan
-# (1971, COD 9007534) with c=3.0519 instead of its 3.0159 (digits swapped),
+# (1971, COD 9007534) with c=3.0519 instead of its 3.0159 (a misprint),
 # VDOS curves of the earlier file, and shapes of the displacements (uij)
 # from phonondb (scripts/phonons.py). Also output/ with the VDOS curves of
 # phonondb instead, for comparisons only.
@@ -51,10 +51,11 @@ Structure converted from:
    Crystallography Open Database entry 9007534
    https://www.crystallography.net/cod/9007534.html
 
-That entry has c=3.0159Aa, with two digits swapped: c=3.0519Aa is used.
-COD 9007434 and 9009075 (c=3.052Aa) and the NBS powder pattern (a=4.623Aa,
-c=3.052Aa at 27C, H. E. Swanson et al., NBS Circular 539, vol. IV, 1955)
-agree with it.
+The paper (Table 1) and that entry have c=3.0159Aa, a misprint: c=3.0519Aa
+is used, as in Table 5 of the paper and in W. H. Baur, Acta Cryst. B 32
+(1976) 2200. COD 9007434 and 9009075 (c=3.052Aa) and the NBS powder pattern
+(a=4.623Aa, c=3.052Aa at 27C, H. E. Swanson et al., NBS Circular 539, vol.
+IV, 1955) agree with it.
 
 This crystal structure is also compatible with structure obtained from:
 
@@ -80,8 +81,11 @@ References:
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-1249 in the
-later version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves.
+later version of phonondb [2]. They agree with the shapes measured by
+neutron diffraction (G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584,
+as quoted in J. P. Vidal et al., Acta Cryst. A 37 (1981) 826). Only the
+shapes are used, the magnitudes of the displacements follow from the VDOS
+curves.
 """
 
 def uij( site ):

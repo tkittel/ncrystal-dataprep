@@ -15,17 +15,19 @@ NCMAT v8
 #    Crystallography Open Database entry 9013470
 #    https://www.crystallography.net/cod/9013470.html
 #
-# with the atomic positions of entry 1528988 of the Crystallography Open
-# Database, which are those of the X-ray powder refinement of:
+# with the atomic positions of the combined refinement of synchrotron X-ray
+# and neutron powder diffraction data at 295K (Table 2) of:
 #
-#    "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray
-#     Powder Diffraction Data"
-#    Hann, R. E., Suitch, P. R. and Pentecost, J. L. [Journal of the American
-#    Ceramic Society 68, 1985]
-#    DOI: https://dx.doi.org/10.1111/j.1151-2916.1985.tb11534.x
+#    "Crystal structure of monoclinic hafnia (HfO2) revisited with
+#     synchrotron X-ray, neutron diffraction and first-principles
+#     calculations"
+#    Pathak, S., Das, P., Das, T., Mandal, G., Joseph, B., Sahu, M.,
+#    Kaushik, S. D. and Siruguri, V. [Acta Crystallographica C 76, 2020]
+#    DOI: https://dx.doi.org/10.1107/S2053229620013960
 #
-# That refinement has nearly the same cell (a=5.117Aa, b=5.175Aa, c=5.291Aa,
-# beta=99.22).
+# That study has a cell with a 0.2% smaller volume (a=5.11447Aa,
+# b=5.16819Aa, c=5.29000Aa, beta=99.2109) than the X-ray studies of Ruh and
+# Corfield and of others.
 #
 # This crystal structure is also compatible with structure obtained from:
 #
@@ -61,9 +63,9 @@ NCMAT v8
 @SPACEGROUP
   14:b1
 @ATOMSITES
-  Hf .2755 .0397 .208 uij 0.002623 0.002436 0.002541 -1.143e-05 0.0003289 7.459e-05
-  O .0742 .3316 .3467 uij 0.004488 0.006157 0.005314 0.002057 -0.0004806 -0.00208
-  O .4487 .7581 .4801 uij 0.00429 0.003889 0.003941 0.0002396 0.0005213 0.0004101
+  Hf .2749 .04019 .20838 uij 0.002623 0.002436 0.002541 -1.143e-05 0.0003289 7.459e-05
+  O .067 .3273 .3428 uij 0.004488 0.006157 0.005314 0.002057 -0.0004806 -0.00208
+  O .4512 .7558 .484 uij 0.00429 0.003889 0.003941 0.0002396 0.0005213 0.0004101
 @DYNINFO
   element Hf
   fraction 1/3
