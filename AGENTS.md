@@ -56,7 +56,7 @@ other sources (reported later, all at once).
 ./devel/bin/ncdataprep nctest          # NCrystal tests with the delivered data files: patches with reference log updates
 ./devel/bin/ncdataprep report          # build/report/report.pdf: all materials, for review (needs Chrome or Chromium)
 ./devel/bin/ncdataprep exfor LIF 3-LI-CMP   # search all of EXFOR (regexes, all must match; --update, --process, --emax)
-./devel/bin/ncdataprep deliver DIR     # write patches and files into a checkout of ncrystal-datalib
+./devel/bin/ncdataprep deliver DIR     # rebuild the delivery branch in a checkout of ncrystal-datalib
 ```
 
 - `setup` builds NCrystal from sources in `build/` (git-ignored, like
@@ -133,7 +133,8 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   in `ncrystal/patches/` here when needed to make data files, and in the
   ncrystal-datalib repository (see [delivery.md](docs/delivery.md)).
 - Results go to ncrystal-datalib on the delivery branch (now
-  `tk_dataprep_incoming`, rebased onto its `main`), never on other
+  `tk_dataprep_incoming`, set in `devel/pypath/ncdataprep/deliver.py`,
+  rebuilt from its `main` by `ncdataprep deliver`), never on other
   branches there.
 
 ## Conventions

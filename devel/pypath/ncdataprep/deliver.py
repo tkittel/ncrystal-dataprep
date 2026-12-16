@@ -22,10 +22,13 @@
 
 """Delivery to a checkout of ncrystal-datalib (see docs/delivery.md)."""
 
+import math
+import os
 import pathlib
 import re
 import shutil
 import subprocess
+import tempfile
 import textwrap
 
 from . import materials, ncsetup, paths
@@ -108,39 +111,174 @@ def changelog_patch( mats ):
         _git( 'rm', '-q', '--cached', _changelog )
         ( paths.ncsrc / _changelog ).unlink()
 
-def deliver( datalib ):
-    # Writes our NCrystal patches (removing earlier ones), a patch per
-    # material with a patchid, the files in results/datalib/ of finished
-    # materials (with a patchid, or unchanged), and proposals/ (as
-    # docs/dataprep_proposals/) into a
-    # checkout of ncrystal-datalib.
-    datalib = pathlib.Path( datalib )
+BRANCH = 'tk_dataprep_incoming' # the delivery branch (see AGENTS.md)
+_website = '.github/workflows/website.yml'
+_sizes = 'devel/pypath/ncdatalib/repochecks.py'
+_tmpmsg = """TEMPORARY, never adopt: no website CI on this branch
+
+Drop this commit when adopting the branch."""
+
+def _dl( datalib, *args ):
+    return _git( *args, cwd = datalib )
+
+def _copytree( src, dst, done ):
+    # Copies the files of src into dst, returning their paths relative to
+    # dst. A file already written (in done) must be identical.
+    out = []
+    for f in ( sorted( src.rglob( '*' ) ) if src.is_dir() else [] ):
+        if not f.is_file():
+            continue
+        rel = f.relative_to( src )
+        d = dst / rel
+        if d in done:
+            if d.read_bytes() != f.read_bytes():
+                raise SystemExit( f'{d}: different in two materials' )
+            continue
+        d.parent.mkdir( parents = True, exist_ok = True )
+        shutil.copyfile( f, d )
+        done.add( d )
+        out.append( d )
+    return out
+
+def _allow_size( datalib, f ):
+    # Raises the size limit of datalib for a large file f (relative path) in
+    # its repochecks.py, if needed: returns that file if changed.
+    kb = ( datalib / f ).stat().st_size / 1024
+    if kb <= 100:
+        return []
+    py = datalib / _sizes
+    t = py.read_text()
+    head = '    # (patches from ncrystal-dataprep with long reference logs)\n'
+    entry = f"    '{f}': {10 * math.ceil( kb * 1.1 / 10 )},\n"
+    if head not in t:
+        entry = head + entry
+    t, n = re.subn( r'(max_size_kb_of = \{\n(?:    .*\n)*?)(\})',
+                    lambda x: x.group(1) + entry + x.group(2), t, count = 1 )
+    if n != 1:
+        raise SystemExit( f'can not find max_size_kb_of in {_sizes}' )
+    py.write_text( t )
+    return [ py ]
+
+def _fetched( datalib ):
+    # Downloads the data sets (e.g. EXFOR) of new validation definitions into
+    # 3rdparty/ of ncrystal-datalib: returns the new files.
+    subprocess.run( [ datalib / 'devel' / 'bin' / 'ncdatalibtool', 'fetch' ],
+                    check = True, cwd = datalib, stdout = subprocess.DEVNULL )
+    st = _dl( datalib, 'status', '--porcelain', '-uall', '--', '3rdparty' )
+    return [ datalib / ln[3:] for ln in st.splitlines() ]
+
+def _commit( datalib, files, msg, trailer ):
+    if trailer:
+        msg += f'\n\nAssisted-by: {trailer}'
+    _dl( datalib, 'add', '-A', '--', *( str( f ) for f in files ) )
+    _dl( datalib, 'commit', '-q', '-m', msg )
+
+def _verify( datalib, commit ):
+    # The patches on the branch, applied to the NCrystal sources, must give
+    # exactly the tree tested by "ncdataprep nctest", and the checks of
+    # ncrystal-datalib must pass.
+    from . import nctest
+    with tempfile.TemporaryDirectory( dir = paths.build ) as tmp:
+        wt = pathlib.Path( tmp ) / 'nc'
+        _git( 'worktree', 'add', '-q', '--detach', str( wt ), commit )
+        try:
+            for p in sorted( ( datalib / 'wasm' / 'patches' ).glob(
+                    '*.patch' ) ):
+                _git( 'apply', '--index', str( p ), cwd = wt )
+            tree = _git( 'write-tree', cwd = wt ).strip()
+            v = nctest._venv
+            env = dict( os.environ, VIRTUAL_ENV = str( v ),
+                        PATH = f'{v}/bin:{os.environ["PATH"]}' )
+            subprocess.run( [ wt / 'devel' / 'bin' / 'ncdevtool', 'check',
+                              '-n', 'fix' + 'me' ], check = True, cwd = wt,
+                            env = env )
+        finally:
+            _git( 'worktree', 'remove', '--force', str( wt ) )
+    tested = _git( 'rev-parse', 'HEAD^{tree}', cwd = nctest._wt ).strip()
+    if tree != tested:
+        raise SystemExit( 'the patches on the branch do not give the tree '
+                          'tested by "ncdataprep nctest"' )
+    subprocess.run( [ datalib / 'devel' / 'bin' / 'ncdatalibtool', 'check' ],
+                    check = True, cwd = datalib )
+
+def deliver( datalib, push = False, trailer = None ):
+    # Rebuilds the delivery branch of a checkout of ncrystal-datalib from its
+    # main (see docs/delivery.md): a temporary commit removing the website
+    # workflow, our NCrystal patches, the proposals, one commit per finished
+    # material (data file patch in order of patchid, then validation data),
+    # and the CHANGELOG patch. Verified, and pushed only with push=True.
+    from . import nctest
+    datalib = pathlib.Path( datalib ).resolve()
     pdir = datalib / 'wasm' / 'patches'
     if not pdir.is_dir() or not ncsetup.state():
         raise SystemExit( 'need a checkout of ncrystal-datalib, and to run '
                           '"ncdataprep setup"' )
-    for p in pdir.glob( '0[89]*.patch' ):
-        p.unlink()
-    for p in ncsetup.patch_files():
-        shutil.copyfile( p, pdir / p.name )
-    from . import nctest
+    if _dl( datalib, 'status', '--porcelain' ).strip():
+        raise SystemExit( f'{datalib} has uncommitted changes' )
+    _dl( datalib, 'fetch', '-q', 'origin', '+main:refs/remotes/origin/main',
+         f'+{BRANCH}:refs/remotes/origin/{BRANCH}' )
+    old = _dl( datalib, 'rev-parse', f'origin/{BRANCH}' ).strip()
     allmats = materials.load()
     mats = delivered()
     keys = nctest.current_keys()
-    for m in mats:
-        ( pdir / f'09{m.patchid:04d}-{m.name}.patch' ).write_text(
-            _material_patch( m, keys[m.name] ) )
-    trees = [ ( m.dir / 'results' / 'datalib', datalib ) for m in allmats
-              if m.patchid is not None or m.unchanged ]  # finished ones
-    trees.append( ( paths.repo / 'proposals',
-                    datalib / 'docs' / 'dataprep_proposals' ) )
-    for src, dstdir in trees:
-        for f in ( src.rglob( '*' ) if src.is_dir() else [] ):
-            if f.is_file():
-                dst = dstdir / f.relative_to( src )
-                dst.parent.mkdir( parents = True, exist_ok = True )
-                shutil.copyfile( f, dst )
+    patches = { m.name : _material_patch( m, keys[m.name] ) for m in mats }
+    _dl( datalib, 'checkout', '-q', '-B', BRANCH, 'origin/main' )
+    _dl( datalib, 'rm', '-q', _website )
+    _dl( datalib, 'commit', '-q', '-m', _tmpmsg + (
+        f'\n\nAssisted-by: {trailer}' if trailer else '' ) )
+    if list( pdir.glob( '0[89]*.patch' ) ):
+        raise SystemExit( 'ncrystal-datalib main already has our patches' )
+    tools = []
+    for p in ncsetup.patch_files():
+        shutil.copyfile( p, pdir / p.name )
+        tools.append( pdir / p.name )
+    if tools:
+        _commit( datalib, tools, 'NCrystal patches from ncrystal-dataprep\n\n'
+                 'Changes to NCrystal tools and tests needed by the data files'
+                 ' (in\nncrystal-dataprep: ncrystal/patches/):\n'
+                 + ''.join( f'- {p.name}\n' for p in tools ).rstrip(),
+                 trailer )
+    done = set()
+    prop = _copytree( paths.repo / 'proposals',
+                      datalib / 'docs' / 'dataprep_proposals', done )
+    if prop:
+        _commit( datalib, prop, 'Proposals from ncrystal-dataprep\n\n'
+                 'Plots for the website proposed by ncrystal-dataprep (in\n'
+                 'docs/dataprep_proposals/, data from the materials).',
+                 trailer )
+    finished = mats + sorted( ( m for m in allmats
+                                if m.patchid is None and m.unchanged ),
+                              key = lambda m: m.name )
+    for m in finished:
+        files = []
+        if m.patchid is not None:
+            f = pdir / f'09{m.patchid:04d}-{m.name}.patch'
+            f.write_text( patches[m.name] )
+            files += [ f, *_allow_size( datalib, f.relative_to( datalib ) ) ]
+            msg = [ f'{m.name}: data file from ncrystal-dataprep', '',
+                    *textwrap.wrap( m.changelog, 72 ) ]
+        else:
+            msg = [ f'{m.name}: validation data from ncrystal-dataprep', '',
+                    'The data file is unchanged.' ]
+        files += _copytree( m.dir / 'results' / 'datalib', datalib, done )
+        files += _fetched( datalib )
+        if not files:
+            continue
+        msg += [ '', f'Details: materials/{m.name}/README.md in '
+                 'ncrystal-dataprep.' ]
+        _commit( datalib, files, '\n'.join( msg ), trailer )
     if mats:
-        ( pdir / '099900-stdlib-changelog.patch' ).write_text(
-            changelog_patch( mats ) )
-    print( f'Delivered {len(mats)} data file patch(es) to {datalib}' )
+        f = pdir / '099900-stdlib-changelog.patch'
+        f.write_text( changelog_patch( mats ) )
+        _commit( datalib, [ f ], 'Standard data library: CHANGELOG entries '
+                 'from ncrystal-dataprep', trailer )
+    _verify( datalib, ncsetup.state()['commit'] )
+    print( _dl( datalib, 'log', '--format=%h %s', 'origin/main..HEAD' ) )
+    print( _dl( datalib, 'diff', '--stat', old, 'HEAD' ) or
+           'Same files as on the remote branch.' )
+    if push:
+        _dl( datalib, 'push', '-q', f'--force-with-lease={BRANCH}:{old}',
+             'origin', BRANCH )
+        print( f'Pushed {BRANCH}.' )
+    else:
+        print( f'Not pushed (use --push to force-push {BRANCH}).' )

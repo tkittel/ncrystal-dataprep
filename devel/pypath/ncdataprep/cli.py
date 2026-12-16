@@ -83,9 +83,13 @@ def main():
                     help = 'also rerun those with unchanged inputs' )
     sub.add_parser( 'report', help = ( 'PDF report of all materials, for '
                                        'review (build/report/report.pdf)' ) )
-    s = sub.add_parser( 'deliver', help = ( 'write patches and files for '
+    s = sub.add_parser( 'deliver', help = ( 'rebuild the delivery branch of '
                                             'ncrystal-datalib' ) )
     s.add_argument( 'datalib', help = 'checkout of ncrystal-datalib' )
+    s.add_argument( '--push', action = 'store_true',
+                    help = 'force-push the rebuilt delivery branch' )
+    s.add_argument( '--assisted-by', metavar = 'AGENT',
+                    help = 'add an Assisted-by trailer to the commits' )
     s = sub.add_parser( 'exfor', help = ( 'search all of EXFOR for measured '
                                           'cross sections' ) )
     s.add_argument( 'patterns', nargs = '*', help = (
@@ -120,7 +124,8 @@ def main():
     elif args.mode == 'report':
         report.report()
     elif args.mode == 'deliver':
-        deliver.deliver( args.datalib )
+        deliver.deliver( args.datalib, push = args.push,
+                         trailer = args.assisted_by )
     elif args.mode == 'exfor':
         if args.update:
             exfor.update()

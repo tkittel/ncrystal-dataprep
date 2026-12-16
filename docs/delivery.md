@@ -62,24 +62,24 @@ changes (not just its comments), `nctest_reason` (for `refnc4d4.py`, e.g.
 "uij added for release 5.0.0"). Then:
 
 ```
-./devel/bin/ncdataprep nctest                     # then read the log changes
-git -C <datalib> checkout <delivery-branch>      # rebased onto its main
-./devel/bin/ncdataprep deliver <datalib>
+./devel/bin/ncdataprep nctest                    # then read the log changes
+./devel/bin/ncdataprep deliver <datalib>         # rebuild the branch, verify
+./devel/bin/ncdataprep deliver <datalib> --push  # the same, then force-push
 ```
 
-writes all patches and the files of `results/datalib/` into the checkout.
-Before committing there, apply all patches in `wasm/patches/` to a clean
-checkout of the NCrystal in `ncrystal/ncrystal.toml` and run its checks and
-tests (`ncdevtool check` and `ncdevtool sb -t`, see the `AGENTS.md` of
-NCrystal). All tests must pass.
-
-The delivery branch is rebuilt from its `main` at each delivery (force
-push with lease), with one commit per material in total, never one per
-delivery: first a temporary commit removing the website workflow (see its
-message, never drop it), then the NCrystal tool patches, then one commit
-per material in patchid order, and the CHANGELOG patch last. Commit
-messages are for the agent of ncrystal-datalib and describe the files as
-they are now, not how they changed since an earlier delivery.
+`deliver` rebuilds the delivery branch (`deliver.BRANCH`) of the checkout
+from the `main` of ncrystal-datalib, with one commit per material in total,
+never one per delivery: a temporary commit removing the website workflow
+(see its message), our NCrystal patches, the proposals, one commit per
+material (data file patch in order of patchid, then materials with only
+validation data), and the CHANGELOG patch. Commit messages are made from
+`changelog` and describe the files as they are now. Patches above the size
+limit of ncrystal-datalib get an entry in its `repochecks.py` in the same
+commit. It then verifies that the patches, applied to the NCrystal sources,
+give exactly the tree tested by `nctest`, runs `ncdevtool check` of
+NCrystal on it and the checks of ncrystal-datalib, and shows the commits
+and the changes against the remote branch. Read them before `--push`
+(force push with lease). Agents add `--assisted-by "<agent> <email>"`.
 
 Before the branch is declared ready for the agents of ncrystal-datalib
 and NCrystal, the maintainer must have discussed every NCrystal patch on
