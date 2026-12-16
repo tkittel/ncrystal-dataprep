@@ -122,6 +122,11 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
 ## Relation to NCrystal and ncrystal-datalib
 
 - Read the `AGENTS.md` of both repositories before working with them.
+- The NCrystal development branch (now `tk_volatile`, set in
+  `ncrystal/ncrystal.toml`) is only read: never commit to, rebase or push
+  it. Others force-push it, so a local copy can be stale or rewritten at
+  any time: fetch it with a forced refspec (`git fetch origin
+  +<branch>:refs/remotes/origin/<branch>`) before relying on it.
 - Never touch existing branches in the NCrystal repository. Changes needed
   in NCrystal (e.g. new features in its tools) are made as patches, to be
   discussed with the maintainer in detail and handed over for adoption:
