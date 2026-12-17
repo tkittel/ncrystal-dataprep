@@ -9,6 +9,12 @@
    "search": "Coefficients of thermal expansion for face-centered cubic and body-centered cubic calcium, Bernstein Smith",
    "publication": "B. T. Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419, doi:10.1107/S0365110X59001268",
    "need": "cells of fcc and bcc Ca against temperature (or expansion coefficients), and the purity of the sample"
+  },
+  {
+   "search": "Determination of the scattering cross section of calcium using the VESUVIO spectrometer, Rodriguez Palomino, Dawidowski",
+   "publication": "L. A. Rodriguez Palomino, J. Dawidowski, C. Helman, J. I. Marquez Damian, G. Romanelli, M. Krzystyniak, S. Rudic and G. J. Cuello, Nucl. Instrum. Methods A 927 (2019) 443-450, https://doi.org/10.1016/j.nima.2019.02.072",
+   "need": "how the Ca total cross section was taken from hygroscopic CaCO3 (water content, C and O values subtracted, incoherent part): it is the source of NCrystal's Ca scattering length (5.795 fm, 4.27 b bound), against 4.6 to 4.9 fm of older measurements and Ca metal transmission 17% lower",
+   "open_access": false
   }
  ],
  "questions": [

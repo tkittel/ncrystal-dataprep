@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS of the file is much too soft, shown by measured displacements and calorimetry: msd at 293.15 K 1.75 (Cu) and 1.88 (O) times the measured Ueq of Kirfel and Eichhorn 1990, harmonic Cv 3.6% above the measured Cp at 100 K (a harmonic Cv must stay below it), and harmonic entropy 18% too high at 100 K and 7% at 298.15 K.",
+  "It matters for diffraction: with the msd of the curves proposed in the folder (close to the measured ones), the coherent elastic cross section at 293.15 K is 1.59 to 1.64 times that of the file at 0.5 to 1 Aa and 1.24 times at 2 Aa (a reflection at d = 1 Aa about 1.6 times). The total scattering cross section changes by under 1.2%.",
+  "The cause is in all DFT calculations available (phonondb, Materials Project, the 2018 phonondb used by the file): cells 0.9 to 1.3% below the measured one, and C44 about 4 times below the measured 10.9 GPa (Hallberg and Hanson 1970), so the transverse acoustic modes are too soft. Cu2O has negative Grueneisen parameters at low energy.",
+  "The folder has already done the work (material.toml, no ready_for_review): VDOS from the Materials Project force constants with energies below 20 meV scaled up by 15.1% (tapering to 40 meV), fitted to the JANAF entropy, giving msd 1.14 (Cu) and 1.10 (O) times the measured ones and entropy within 2.2% from 100 to 500 K, plus uij for Cu. This empirical correction, the unscaled curves or the old ones is a decision for the maintainer (question in open.json), and four papers are still wanted. Release 5.0.0 should take that decision rather than keep the file as it is.",
+  "Structure, cell, composition and density (6.110 g/cm3, as in the CIF) are fine. Anisotropy is not a reason: Cu is only mildly anisotropic (0.13 measured, 0.15 Materials Project), changing the Bragg cross section by 0.25% (folder README)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft: msd far above the measured displacements, entropy too high, harmonic Cv above the measured Cp at 100 K.",
+   "evidence": "File (NCrystal 4.4.7) at 293.15 K: msd Cu 0.03329, O 0.03540 Aa^2. COD 9007497 (Kirfel and Eichhorn 1990, synchrotron X-rays, room temperature): Cu U11 0.0190, U12 -0.00084, O U11 0.0188 Aa^2 (Ueq 0.0190 and 0.0188). Harmonic Cv and S of the file per mol of Cu2O against NIST-JANAF Cu-019: Cv 40.94 / Cp 39.50 at 100 K (+3.6%), 52.92 / 53.62 at 200 K, 61.03 / 62.54 at 298.15 K, S 43.86 / 37.09 at 100 K, 76.13 / 69.14 at 200 K, 98.90 / 92.36 J/(K mol) at 298.15 K."
+  },
+  {
+   "what": "All DFT phonons of Cu2O give too soft acoustic modes, so no unmodified calculation fixes the file.",
+   "evidence": "msd at 293.15 K from phonopy (Gamma-centred meshes 21 to 61, freq_min 0.01 THz, linear in 1/mesh): current phonondb mp-361 (PBEsol, a = 4.213 Aa) Cu 0.0392, O 0.0407 Aa^2, Materials Project mp-361 force constants (PBE, pheasy, a = 4.231 Aa) Cu 0.0301, O 0.0279 (converged). With freq_min 0.1 THz: phonondb 0.0351 and 0.0366 (10% lower: very soft acoustic branches), Materials Project 0.0281 and 0.0259. Elastic constants from the acoustic slopes (folder README): C44 2.6 (MP) and 2.4 GPa (phonondb) against 10.9 measured (Hallberg and Hanson 1970, as quoted in Table I of Gupta et al. 2014)."
+  },
+  {
+   "what": "Header out of date (no effect on physics).",
+   "evidence": "The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-361.html is dead (folder README). The OCLIMAX reference adds Kolesnikov, who is not an author (docs/ncmat_style.md, Crossref). Phase range 0 to 1500 K, NIST-JANAF Cu-019 has melting at 1516.7 K. COD 9005769 (Hafner and Nagel 1983) also agrees but is not listed. The folder fixes all of these."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Cu on 4b (-3m) has U11=U22=U33 and U12=U13=U23 (smaller along the O-Cu-O axis [111]), O on 2a (-43m) is isotropic by symmetry. Mild anisotropy of Cu, above ANISO_THRESHOLD (0.05) but not strong. Only COD 9007497 among the five Cu2O entries of COD (1000063, 1010941, 1010963, 9005769, 9007497, live search) has uij. Materials Project agrees with the measured shape, phonondb has nearly isotropic Cu with the opposite sign of U12. The file has no uij.",
+  "uij": [
+   {
+    "source": "COD 9007497, Kirfel and Eichhorn 1990 (synchrotron X-rays, room temperature)",
+    "site": "Cu",
+    "anisotropy": 0.133
+   },
+   {
+    "source": "COD 9007497, Kirfel and Eichhorn 1990 (synchrotron X-rays, room temperature)",
+    "site": "O",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "Materials Project mp-361 force constants (PBE, pheasy), 293 K, mesh 29^3 (folder output/phonons.json)",
+    "site": "Cu",
+    "anisotropy": 0.153
+   },
+   {
+    "source": "phonondb mp-361 (PBEsol), 293.15 K, meshes 15 to 35",
+    "site": "Cu",
+    "anisotropy": 0.016
+   },
+   {
+    "source": "phonondb mp-361 and Materials Project mp-361",
+    "site": "O",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS from phonondb (release 2018-04-17, mp-361) processed with OCLIMAX by K. Ramic, grid from 2.1 meV. msd at 293.15 K: file Cu 0.0333, O 0.0354 Aa^2, current phonondb (phonopy, extrapolated in 1/mesh, freq_min 0.01 THz) 0.0392 and 0.0407 (0.0351 and 0.0366 with freq_min 0.1 THz), Materials Project 0.0301 and 0.0279, measured (Kirfel and Eichhorn 1990) 0.0190 and 0.0188. Unlike other OCLIMAX files, the file lies below the current phonondb, so no spurious low-energy weight shows (the 2018 release is at a dead address, so like with like was not compared). Harmonic Cv of the file against NIST-JANAF Cp at 100, 200, 298.15 K: 1.036, 0.987, 0.976 (above Cp at 100 K), entropy 6.8, 7.0 and 6.5 J/(K mol) too high. The folder proposes Materials Project curves with low energies scaled up by 15.1%: msd 0.0216 (Cu) and 0.0207 (O), entropy within 2.2% of JANAF from 100 to 500 K.",
+ "validation": [
+  {
+   "data": "total or other neutron cross sections of Cu2O: none in EXFOR (searched \\bCU2O\\b, CU.?2.?O, CU-2-O, CUPRITE, CUPROUS, COPPER.?OXIDE, 29-CU-CMP (only YBa2Cu3O7, 13731002), 8-O-CMP with CU, any process). Only 40368014 (Klimentov 1957, Cu resonance integral with CuO and Cu2O samples), of no use. The scattering lengths of Cu are tested by the Cu_sg225 files (0.95 to 1.03 of NCrystal at 0.1 to 10 eV)",
+   "source": "EXFOR (ncdataprep exfor, December 2026 copy)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy of crystalline Cu2O, 100 to 1516.7 K",
+   "source": "NIST-JANAF table Cu-019",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic displacements at room temperature (synchrotron X-rays)",
+   "source": "Kirfel and Eichhorn, Acta Cryst A 46 (1990) 271, COD 9007497",
+   "access": "open"
+  },
+  {
+   "data": "displacement parameters against temperature (neutron powder diffraction, also quoted in Fig. 10 of Gupta et al. 2014)",
+   "source": "Schaefer and Kirfel, Appl. Phys. A 74 (2002) S1010",
+   "access": "paper"
+  },
+  {
+   "data": "neutron-weighted phonon DOS from powder INS at 5 and 300 K, single crystal S(Q,E) at 10 and 300 K (figures only)",
+   "source": "Saunders et al., Phys. Rev. B 105 (2022) 174308",
+   "access": "open"
+  },
+  {
+   "data": "neutron-weighted phonon DOS from powder INS at about 320 K, IN4C (figure only), measured elastic constants quoted in Table I",
+   "source": "Gupta et al., J. Appl. Phys. 115 (2014) 093507",
+   "access": "open"
+  },
+  {
+   "data": "phonon DOS of polycrystalline Cu2O by INS (Trombay)",
+   "source": "Mittal et al., Phys. Rev. B 75 (2007) 174303",
+   "access": "paper"
+  },
+  {
+   "data": "phonon dispersion at 20 C by INS",
+   "source": "Beg and Shapiro, Phys. Rev. B 13 (1976) 1728",
+   "access": "paper"
+  },
+  {
+   "data": "elastic constants (C11 121, C12 105, C44 10.9 GPa as quoted by Gupta et al. 2014)",
+   "source": "Hallberg and Hanson, Phys. Status Solidi B 42 (1970) 305",
+   "access": "paper"
+  }
+ ]
+}

@@ -14,6 +14,12 @@
    "search": "CRC Handbook of Chemistry and Physics, lithium nitride",
    "publication": "CRC Handbook of Chemistry and Physics, physical constants of inorganic compounds (edition quoted by WebElements)",
    "need": "melting point of Li3N (813C, 1086K), used for the phase range, only seen as quoted by WebElements"
+  },
+  {
+   "search": "Anharmonic lattice dynamics of superionic lithium nitride, Krenzer Kim Tolborg Morgan Walsh",
+   "publication": "G. Krenzer, C.-E. Kim, K. Tolborg, B. J. Morgan, A. Walsh, J. Mater. Chem. A 10 (2022) 2295, doi:10.1039/D1TA07631K",
+   "need": "how the unstable B2g mode (Li2 along c) of harmonic DFT behaves with anharmonicity at room temperature, and any phonon DOS or msd of Li and N, to judge the VDOS curves (Li msd twice the measured one) and the uij of Li2. Licensed CC BY, but the full text could not be fetched here",
+   "open_access": false
   }
  ],
  "questions": [

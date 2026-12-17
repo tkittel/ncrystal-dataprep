@@ -19,6 +19,18 @@
    "search": "Phase diagram up to 105 GPa and mechanical strength of HfO2, Al-Khatatbeh Lee Kiefer",
    "publication": "Y. Al-Khatatbeh, K. K. M. Lee and B. Kiefer, Phys. Rev. B 82 (2010) 144106, doi:10.1103/PhysRevB.82.144106",
    "need": "the volume 138.00(16) Aa^3 that Pathak et al. 2020 quote in support of their smaller cell (how and at what conditions it was measured): for the choice of the cell"
+  },
+  {
+   "search": "Heat capacity of hafnia at low temperature, Zhou Shi Woodfield Navrotsky",
+   "publication": "W. Zhou, Q. Shi, B. F. Woodfield and A. Navrotsky, J. Chem. Thermodyn. 43 (2011) 970-973, doi:10.1016/j.jct.2011.02.002",
+   "need": "tabulated Cp of monoclinic HfO2 (about 100, 200 and 298 K) and S at 298.15 K: to check the harmonic Cv of the VDOS (open, no compilation has a low-temperature table)",
+   "open_access": false
+  },
+  {
+   "search": "Heat Capacities at Low Temperatures and Entropies at 298.16 K of Hafnium Dioxide and Hafnium Tetrachloride, Todd",
+   "publication": "S. S. Todd, J. Am. Chem. Soc. 75 (1953) 3035-3036, doi:10.1021/ja01108a520",
+   "need": "tabulated Cp of HfO2 from about 50 to 298 K and the S at 298.15 K (59.3 J/(K mol)) that later compilations quote: second set for the Cv check",
+   "open_access": false
   }
  ],
  "questions": [

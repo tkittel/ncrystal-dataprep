@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The cell is wrong: 10.63 Aa is that of the Y1.26Dy0.74O3 sample of Antic et al. 1993 (COD 1539592 transcription error), Dy2O3 has 10.6624(1) Aa (Antic et al., Table I) or 10.6706(7) Aa (Maslen et al. 1996, 293 K). Density 0.9 to 1.15% too high, Bragg edges 0.3 to 0.4% short. Not the only problem.",
+  "The O position is from X-ray powder data with large errors (Dy(8b)-O 2.250 Aa against 2.298(2) Aa of Maslen et al. 1996), and the header has a wrong phase limit, a dead address, a tool that no longer exists and an extra OCLIMAX author.",
+  "All three sites are anisotropic and the file has no uij (Maslen X-ray 0.28 to 0.62, phonondb 0.09 to 0.42), though their effect on Bragg cross sections is small (0.04 to 0.06%, folder).",
+  "The folder already fixes cell, positions, uij, phase limit and header (material.toml with patchid, not yet ready_for_review): little work is left, mainly the papers wanted and the questions for the maintainer.",
+  "The VDOS (OCLIMAX) gives a Dy msd 9% above phonopy on phonondb, from extra weight at 6 to 10 meV, but the lattice heat capacity of Justice et al. 1969 favours the file at 25 K, so the curves need no change for 5.0.0 (as the folder concludes)."
+ ],
+ "problems": [
+  {
+   "what": "Wrong cell, 10.63 Aa (density 8.2502 g/cm3)",
+   "evidence": "COD 1539592 has a=10.63, as COD 1539589 (x=0.74). Antic et al. 1993 Table I: 10.6624(1) Aa for x=2.00, 10.6300(3) for x=0.74. Maslen et al. 1996 abstract: 10.6706(7) Aa, Dx 8.156 g/cm3. Densities 8.1754 and 8.1566 g/cm3: the file is 0.92% and 1.15% too high. Macroscopic total cross section at 1.8 Aa 1.1% too high (absorption dominated, per atom unchanged). Already in UPSTREAM_ERRORS.md."
+  },
+  {
+   "what": "Poor O position (X-ray powder, O on a heavy-atom background)",
+   "evidence": "File O (.113,.153,.621) is (1/2-x,y,-z) of Antic Table II (0.387,0.153,0.379, e.s.d. 0.001-0.002). Dy(8b)-O 2.250 Aa (2.259 at a=10.6706) against 2.298(2) Aa (Maslen et al. 1996 Table 3, single crystal synchrotron), which also has Dy(8b)-O equal to the mean Dy(24d)-O. Positions alone change Bragg cross sections by 0.15% on average (0.5 at most), cell and positions together 1.2% (per atom, 0.5 to 6 Aa)."
+  },
+  {
+   "what": "Upper limit of the phase 2681K is the melting point",
+   "evidence": "Folder (Konings et al. 2014, Table 88): C to B transition at 2223(30) K, melting 2680 K. Not verified here: Konings et al. 2014 is not obtained (closed access), now in papers_wanted."
+  },
+  {
+   "what": "Header out of date",
+   "evidence": "Cites ncrystal_onlinedb2ncmat (no longer exists), the phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2345.html could not be reached, the OCLIMAX paper is given Kolesnikov as third author (ncmat_style.md), no DOIs for Antic et al. (10.1017/S0885715600019394)."
+  },
+  {
+   "what": "No uij for anisotropic sites",
+   "evidence": "Maslen et al. 1996 Table 2 (X-ray, 293 K): anisotropy 0.62 (8b), 0.28 (24d), 0.61 (O, e.s.d. 0.0005 per element, so uncertain). phonondb mp-2345 (phonopy, 293 K, converged to 31^3): 0.42, 0.094, 0.31. All above 0.05."
+  },
+  {
+   "what": "Dy msd above phonopy and above the measured X-ray Ueq (OCLIMAX curve)",
+   "evidence": "File at 293.15 K: Dy 0.003845, O 0.005302 Aa^2. phonopy on phonondb mp-2345 (no imaginary modes, freq_min 0.05 THz, msd 0.003508 and 0.005189 at 49^3, 1/mesh extrapolation 0.00353 and 0.00521): file +9% (Dy), +2% (O). File Dy grid starts at 6.0 meV (E^2 below): 10.5% of Dy modes below 10 meV against 7.1% in phonopy, which accounts for all the excess. Maslen Ueq (8b:24d 1:3) Dy 0.00315, O 0.0051 Aa^2: file +22%, +4%. Against this, file Cv is closer to the lattice Cp estimate at 25 K (below). Not a clear problem."
+  },
+  {
+   "what": "1/v absorption of Dy overestimates the measured total cross section above thermal energies (NCrystal, all Dy files)",
+   "evidence": "NCrystal Dy capture 994 b at 2200 m/s plus free scattering 89.2 b, against EXFOR Dy metal sets: 12083002 (Moore 1961) 0.95, 0.84, 0.69 at 0.0253, 0.1, 0.3 eV. 30467006 (Abdel-Kawi 1972) 0.94, 0.89, 0.70 at 0.0253, 0.1, 0.5 eV. 30845002 (Shin 2014) 0.93, 0.84, 0.68 at 0.1, 0.3, 1 eV. 22725002 (Cho 2000) 1.00, 0.92, 0.61 at 0.0253, 0.1, 1 eV. 31530002 (Kim 2003) 0.85, 0.91, 0.67 at 0.0253, 0.1, 1 eV. Oxide powder 21025002 (Brunner) 0.94, 0.89, 0.57. Like Lu in STATUS.md. Paramagnetic scattering of Dy3+ is not modelled either (size not quantified here)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Three sites (Dy 8b, Dy 24d, O 48e), all anisotropic, none treated as such in the file. Measured (X-ray single crystal, 293 K) larger than phonondb, with the same signs of the off-diagonal terms. No neutron uij found (open.json request). COD has no Dy2O3 uij (only 1539592 and the I2_13 entries 1010336, 1010590 of Zachariasen 1927/28, all a=10.63).",
+  "uij": [
+   { "source": "Maslen et al. 1996 Table 2 (synchrotron X-ray single crystal, 293 K)", "site": "Dy1 (8b)", "anisotropy": 0.62 },
+   { "source": "Maslen et al. 1996 Table 2 (synchrotron X-ray single crystal, 293 K)", "site": "Dy2 (24d)", "anisotropy": 0.28 },
+   { "source": "Maslen et al. 1996 Table 2 (synchrotron X-ray single crystal, 293 K)", "site": "O (48e)", "anisotropy": 0.61 },
+   { "source": "phonondb mp-2345 (PBEsol, phonopy, 293 K, 31^3 mesh)", "site": "Dy1 (8b)", "anisotropy": 0.42 },
+   { "source": "phonondb mp-2345 (PBEsol, phonopy, 293 K, 31^3 mesh)", "site": "Dy2 (24d)", "anisotropy": 0.094 },
+   { "source": "phonondb mp-2345 (PBEsol, phonopy, 293 K, 31^3 mesh)", "site": "O (48e)", "anisotropy": 0.31 }
+  ]
+ },
+ "dynamics": "VDOS of K. Ramic (phonondb of 2018, mp-2345, OCLIMAX), Dy grid from 6.0 meV and O from 6.5 meV (E^2 below). msd at 293.15 K: Dy 0.003845, O 0.005302 Aa^2. phonondb mp-2345 (current, PBEsol, cell 10.542 Aa, 1.2% below measured, no imaginary modes): Dy 0.003426, 0.003473, 0.003499, 0.003508 Aa^2 at 9^3, 17^3, 33^3, 49^3, extrapolated in 1/mesh 0.00353 (O 0.00521), freq_min 0.05 THz (Gamma only). File +9% (Dy) and +2% (O), mean energies within 1.6% (Dy 17.83 against 18.12 meV, O 50.05 against 50.30). The excess of Dy comes from below 10 meV. Harmonic Cv per mol Dy2O3 against the lattice Cp of Justice et al. 1969 (Table IV, interpolated between Gd2O3 and Lu2O3, not measured): file -6.0% at 25 K, -0.4% at 100 K, -1.3% at 200 K, -2.1% at 300 K. phonopy -13.7%, -1.5%, -1.7%, -2.3%. Measured Cp of Dy2O3 has large crystal-field parts, so cannot test the VDOS directly. NIST-JANAF has no Dy2O3 table. The folder keeps the curves for these reasons.",
+ "validation": [
+  { "data": "Lattice part of Cp, 5 to 350 K (estimate, interpolated in Z between measured Gd2O3 and Lu2O3)", "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table IV", "access": "open" },
+  { "data": "Cp above 298.15 K, S(298.15 K), C to B transition and melting temperatures", "source": "Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256, Table 88", "access": "paper" },
+  { "data": "Anisotropic uij, positions and cell at 293 K (synchrotron X-ray single crystal)", "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, doi:10.1107/S0108768195013371, Table 2", "access": "open" },
+  { "data": "Cell, positions, overall B=0.24(4) Aa^2 (X-ray powder, room temperature)", "source": "Antic et al., Powder Diffr. 8 (1993) 216, doi:10.1017/S0885715600019394, Tables I and II", "access": "open" },
+  { "data": "Total cross section of Dy from Dy2O3 powder (O subtracted), 0.015 to 2.5 eV, barn per Dy atom", "source": "EXFOR 21025002 (Brunner and Widder)", "access": "open" },
+  { "data": "Total cross sections of Dy metal, 0.002 to 100 eV, barn per atom (test the 1/v absorption, not the VDOS)", "source": "EXFOR 12083002, 30467006, 30845002, 31530002, 22725002", "access": "open" },
+  { "data": "Dy2O3 phonons for comparison (no imaginary modes)", "source": "phonondb mp-2345, https://mdr.nims.go.jp/datasets/96fcb480-6949-4c69-bb9f-5f3df69dc851", "access": "open" }
+ ]
+}

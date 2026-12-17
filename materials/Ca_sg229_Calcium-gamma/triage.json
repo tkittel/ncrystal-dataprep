@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The cell of the file (a=4.38 Aa, COD 9008530, Wyckoff 1963) is 2.3% too small against both measured cells of bcc Ca: 42.01 Aa^3 per atom, less than fcc Ca at room temperature. Number density and macroscopic cross sections are 7.0% too high, and all Bragg edges 2.3% too short in wavelength. Not a density error alone: the Bragg edges move too.",
+  "The folder has done this work already (material.toml, patchid 9): results/ has a=4.480 Aa from COD 9011034 (Bernstein and Smith 1959, 740 K), density 1.480 g/cm3, a corrected header, and a VDOS from the 726 K force constants of Heiroth et al. 1986 proposed in output/ (same msd as the file). Open before review: the two papers already in open.json, the new request for the source of NCrystal's Ca scattering length, and two questions (default temperature, VDOS).",
+  "Smaller issues of the file as in NCrystal: false compatibility claim for COD 9011034 and 9012732, phase range and name (gamma, now beta), the origin of the Debye temperature misstated, and the default 293.15 K where the phase does not exist.",
+  "Site m-3m: isotropic by symmetry, so anisotropy is no reason."
+ ],
+ "problems": [
+  {
+   "what": "Cell a=4.38 Aa too small (volume 7.0% too small): density 1.584 instead of 1.480 g/cm3, macroscopic cross sections 7.0% too high, (110) Bragg edge at 6.194 instead of 6.336 Aa.",
+   "evidence": "COD (searched all Ca-only entries): the only other bcc Ca cells at ambient pressure are 4.480 Aa at 740 K (COD 9011034, Bernstein and Smith, Acta Cryst. 12 (1959) 419) and 4.488 Aa at 888 K (COD 9012732, Schottmiller et al., J. Phys. Chem. 62 (1958) 1446). fcc Ca at 299 K is 5.5884 Aa (COD 9011033), 43.63 Aa^3 per atom, more than the 42.01 of the file at 773 K. The volume at the fcc-bcc transition can not be 3.7% below that of fcc at room temperature. Alcock et al., J. Phys. Chem. Ref. Data 22 (1993) 1, Table 1-1, has 4.48 Aa at 716 K (as quoted in the folder README). Probably a digit error for 4.48 in Wyckoff (already in UPSTREAM_ERRORS.md). Density and volume of the file from NCrystal (1.5840 g/cm3, 42.014 Aa^3 per atom)."
+  },
+  {
+   "what": "Header says the structure is compatible with COD 9011034 and 9012732: false for this cell.",
+   "evidence": "Their a are 2.3% and 2.5% larger than 4.38 Aa (above). With the corrected cell of the folder the claim is true."
+  },
+  {
+   "what": "Header: origin of the Debye temperature, phase range and name.",
+   "evidence": "180.7036 K reproduces B(293 K)=2.5996 Aa^2 of bcc Ca in Peng et al., Acta Cryst. A52 (1996) 456, Table 14 (msd 0.03292 Aa^2, file 0.03294 at 293.15 K in NCrystal), in the paper itself, not a supplement. These B come from the DOS of Sears and Shelley 1991 (ref. l, Heiroth et al. 1986, measured at 726 K), so 293 K is a hypothetical temperature for this phase. Phase range given as roughly 700 to 1100 K, 716 to 1115 K in Alcock et al. 1993. The bcc phase is beta-Ca in current usage (gamma in older work with an hcp phase later shown to be Ca-H), file name already in FILE_NAMES.md."
+  },
+  {
+   "what": "Default temperature 293.15 K, where the phase does not exist.",
+   "evidence": "Phase stable from 716 to 1115 K (Alcock et al. 1993). A user without temp= gets a hypothetical room temperature bcc Ca. The folder has a question to the maintainer on @TEMPERATURE default 740."
+  },
+  {
+   "what": "NCrystal's Ca scattering cross section (concerns all Ca files): 4.27 b bound (b_coh 5.795 fm), set in NCAtomDB.cc ('Fix 3') from Rodriguez Palomino et al. 2019 alone.",
+   "evidence": "Older coherent lengths in EXFOR: 4.80(6) fm (Koester 1973, 22595002), 4.71(7) and 4.60(2) fm (Raman 1989, 13528002/3), 4.70(11) fm (13529003), 4.84(13) fm (Atoji 1961, 11606002), 4.9 fm (Shull 1951, 11043047), recommended 4.90(3) fm and sigma_el 2.93(4) b (Mughabghab 2006, V1001128). Ca metal total cross section (Abdel-Kawi et al. 1972, EXFOR 30467002, eV and b per atom, temperature not given) is 0.83 (0.79 to 0.85) of NCrystal's free scattering plus 1/v absorption at 0.11 to 0.79 eV, 13 points, their own fit 3.00(6) b + 0.21/sqrt(E). Only EXFOR 23531002 (the 2019 paper, from hygroscopic CaCO3) agrees: 0.97 (0.91 to 1.03) at 0.1 to 10 eV. Paper requested. Same question already in Ca_sg225/open.json, and CaO triage asks for powder diffraction."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One Ca site at 2a (m-3m): uij isotropic by symmetry, anisotropy 0. None of the COD entries of bcc Ca (9008530, 9011034, 9012732) has displacement parameters. No phonondb entry for Ca, and the Materials Project phonons of mp-21 (pheasy) are for an I4/mmm cell (40.5 Aa^3 per atom), not bcc.",
+  "uij": [
+   { "source": "site symmetry m-3m (all sources)", "site": "Ca", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "Debye model, 180.7 K, from B(293 K) of bcc Ca in Peng et al. 1996 (Table 14), which rests on the VDOS of Heiroth et al., Phys. Rev. B 34 (1986) 6681, measured at 726 K (via Sears and Shelley 1991). msd from NCrystal: 0.03294 Aa^2 at 293.15 K (hypothetical, phase not stable), 0.0824 at 740 K, 0.1113 at 1000 K. No phonondb entry, and Materials Project phonons of mp-21 are for a tetragonal cell (checked with mp-api), so no DFT comparison. The folder's BvK curve from the 726 K force constants of Heiroth et al. gives 0.0825 Aa^2 at 740 K (folder README, not rerun). Heat capacity: Debye Cv 21.3, 24.0, 24.5 J/(K mol) at 100, 200, 298 K (phase not stable there, JANAF Ca-003 gives metastable beta Cp 25.95 at 298 K) and 24.86 to 24.90 in the phase range, below the measured Cp of beta-Ca (JANAF 31.5 to 43.2, Alcock et al. 1993 30 to 35 J/(K mol)): consistent, but no test of the Debye temperature. The entropy is the test: JANAF entropy minus gamma T (1.99 mJ/(K^2 mol) of alpha-Ca) gives Debye temperatures of 190.8, 185.5, 169.7 and 159.3 K at 716, 800, 1000 and 1115 K (own calculation, as in the folder README), so the file is 3 to 5% soft near the transition and 13% stiff at the melting point by JANAF (within 1.2% to 800 K by Alcock et al. 1993, per the README). Acceptable for a single Debye temperature.",
+ "validation": [
+  { "data": "total cross section of bcc Ca: none in EXFOR. Searched 20-CA-0 with N,TOT and with any process below 100 eV, and CALCIUM with any process: no sample above room temperature", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "total cross section of Ca metal, 2 meV to 0.79 eV (fcc, temperature not given): 0.83 of NCrystal free plus absorption at 0.11 to 0.79 eV, tests the Ca scattering length (above). Against this file at 740 K: 1.06 below 16 meV, 0.94 at 16 to 100 meV", "source": "EXFOR 30467002 (Abdel-Kawi et al., Atomkernenergie 20 (1972) 149)", "access": "open" },
+  { "data": "total cross section of Ca from CaCO3, 0.06 to 94 eV, b per Ca atom: 0.97 of NCrystal free plus absorption at 0.1 to 10 eV. Source of NCrystal's Ca value, not independent", "source": "EXFOR 23531002 (Rodriguez Palomino et al. 2019)", "access": "open" },
+  { "data": "coherent scattering lengths of Ca, 4.6 to 4.9 fm", "source": "EXFOR 22595002, 13528002, 13528003, 13529003, 11606002, 11043047, V1001128", "access": "open" },
+  { "data": "Cp and entropy of beta-Ca, 716 to 1115 K", "source": "NIST-JANAF Ca-003, and Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, Table 4-10, https://doi.org/10.1063/1.555935", "access": "open" },
+  { "data": "phonon dispersion, BvK force constants and DOS of bcc Ca at 726 and 750 K, elastic constants, transition entropy", "source": "Heiroth, Buchenau, Schober and Evers, Phys. Rev. B 34 (1986) 6681, https://doi.org/10.1103/PhysRevB.34.6681", "access": "open" },
+  { "data": "B of bcc Ca at 75 to 295 K from the measured DOS (no direct measurement of uij of bcc Ca known)", "source": "Peng et al., Acta Cryst. A52 (1996) 456, Tables 1 and 14, https://doi.org/10.1107/S010876739600089X. B up to 1000 K only in deposit ZH0008 (requested)", "access": "open" },
+  { "data": "cells of bcc Ca against temperature", "source": "Bernstein and Smith, Acta Cryst. 12 (1959) 419 (requested)", "access": "paper" }
+ ]
+}

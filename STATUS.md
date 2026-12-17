@@ -48,7 +48,12 @@ and `open.json` of each material).
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
     neutron-electron term, Pb and Tl likewise), Ge 2% too low, Al 1.2%
     too low (Koester 1979 free 1.4134(10) b, so sigma_inc about 0.02 b,
-    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981), Ga 4 to 5% too
+    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981). Ca: b 5.795 fm
+    (`NCAtomDB.cc` "Fix 3", from Rodriguez Palomino et al. 2019 alone)
+    against 4.6 to 4.9 fm from all other measurements (Mughabghab 2006:
+    4.90(3) fm, 2.93(4) b), and Ca metal (EXFOR 30467.002) is 0.84 of
+    NCrystal at 0.1 to 0.8 eV: affects all eight Ca files. Li-6: b 2.00 fm
+    against 2.27(2) fm (Gehlhaar et al. 2025), matters for enriched Li. Ga 4 to 5% too
     low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
     disagree (0 to 8% above NCrystal). Xe 3.2% too low: `NCAtomDB.cc`
     ("Fix 2") sets its incoherent cross section to 4 pi (3.04 fm)^2,
@@ -73,7 +78,7 @@ and `open.json` of each material).
     in CeO2, 9 to 12% for KF, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9%
     for AlN, NaCl, GaN and Li2O, 20% for Sr in SrH2, 13 to 17% for TlBr,
     20 to 30% for Th3N4, 3 to 4% for ZnF2, 10 to 14% for BeF2, 19 to 40%
-    for aragonite. Not all are
+    for aragonite, 5 to 14% for LiF, 9 to 13% for HfO2. Not all are
     affected: 2 to 4% for BaF2, LaBr3 and Be3N2. Three causes: spurious
     peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5
@@ -88,7 +93,13 @@ and `open.json` of each material).
     temperature is 293.15 K, so the density is 7.3% too high there.
   - Absorption in NCrystal is 1/v, which misses low resonances: natural
     Lu (Lu-176 at 0.141 eV) is measured 1.39 times NCrystal at 50 meV and
-    9.3 times at 0.141 eV (EXFOR 21025.004). Affects every Lu file.
+    9.3 times at 0.141 eV (EXFOR 21025.004). Affects every Lu file. Dy:
+    measured 0.85 of NCrystal at 0.1 to 0.4 eV (EXFOR 12083.002). Hf
+    (Hf-177 at 1.1 eV): 1.19 to 1.51 times NCrystal at 0.2 to 0.4 eV
+    (EXFOR 11635.007).
+  - Paramagnetic scattering, which NCrystal does not model: Ho measured
+    1.40 times NCrystal at 17 to 26 meV (EXFOR 12123.002), about 24% of
+    the Ho2O3 total. Also Dy and Tm oxides, size not yet known.
   - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
     too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
     calibration.

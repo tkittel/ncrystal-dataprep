@@ -19,6 +19,24 @@
    "search": "Wyckoff 1963 Crystal Structures",
    "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008464, AMCSD 0011141)",
    "need": "origin and temperature of a=5.576 Aa (old file, still listed as compatible): the book was not checked"
+  },
+  {
+   "search": "Determination of the scattering cross section of calcium using the VESUVIO spectrometer, Rodriguez Palomino Dawidowski",
+   "publication": "L. A. Rodriguez Palomino, J. Dawidowski, C. Helman, J. I. Marquez Damian, G. Romanelli, M. Krzystyniak, S. Rudic and G. J. Cuello, Nucl. Instrum. Methods A 927 (2019) 443-450, https://doi.org/10.1016/j.nima.2019.02.072",
+   "need": "how the H (water), C and O parts were subtracted, and how their bound 4.27(4) b (b 5.83(3) fm, Table 4, the source of NCrystal's Ca data) is squared with the diffraction values b 4.6 to 4.9 fm (EXFOR 11043047, 11606002, 13528002, 13528003, 13529003, 22595002) and Abdel-Kawi's Ca metal data (3.5 b at 0.1 to 0.8 eV)",
+   "open_access": false
+  },
+  {
+   "search": "Thermal-neutron scattering lengths and capture by even calcium isotopes, Raman Kahane Moon",
+   "publication": "S. Raman, S. Kahane, R. M. Moon, J. A. Fernandez-Baca, J. L. Zarestky, J. E. Lynn and J. W. Richardson, Phys. Rev. C 39 (1989) 1297-1306, https://doi.org/10.1103/PhysRevC.39.1297",
+   "need": "b_coh of natural Ca from powder diffraction of CaCO3 (4.71(7) fm ORR, 4.60(2) fm IPNS in EXFOR 13528002, 13528003), its method and the earlier values it compares with",
+   "open_access": false
+  },
+  {
+   "search": "Neutron scattering lengths: a survey of experimental data and methods, Koester Rauch Seymann",
+   "publication": "L. Koester, H. Rauch and E. Seymann, At. Data Nucl. Data Tables 49 (1991) 65-120, https://doi.org/10.1016/0092-640X(91)90012-S",
+   "need": "all measured b_coh and free scattering cross sections of Ca with methods, and the recommended values, to settle NCrystal's Ca element data (5.795 fm against about 4.7 fm)",
+   "open_access": false
   }
  ],
  "questions": [

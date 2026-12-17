@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "O1 is strongly anisotropic in phonondb (anisotropy 1.19, largest/smallest msd 3.1) and the file treats all sites as isotropic. The effect on Bragg cross sections is modest (mean 0.29%, max 0.83% at 0.8 to 6 Aa).",
+  "The file cites a by-phase of a pyrochlore study (COD 1528988, Uiso all 0) with a cell whose b is 0.26% longer than in other work, and the X-ray powder positions of Hann et al. 1985, whose O1 is 0.045 Aa from the neutron and synchrotron refinement of Pathak et al. 2020. Bragg cross sections change by about 1%.",
+  "Header errors: phase range 0 to 1400 K (monoclinic HfO2 is stable to about 2000 K), dead phonondb address, obsolete tool name, a wrong third author of the OCLIMAX paper, no DOI for the cited paper.",
+  "The material has been worked on (material.toml with patchid 27, not yet ready_for_review, papers and the cell question pending). Its proposal (Ruh and Corfield 1970 cell, Pathak et al. 2020 positions, phonondb uij, phase range and header fixed, VDOS kept) addresses all problems above except the OCLIMAX msd excess, so including it costs little.",
+  "Its README says no measured heat capacity table was found: Zhou et al. 2011 and Todd 1953 measured Cp at low temperature (now in papers_wanted). Its phonopy msd (17x17x15 mesh) are 3% (Hf) and 1.6% (O) below converged values."
+ ],
+ "problems": [
+  {
+   "what": "Cited structure is a by-phase with an off cell (COD 1528988, Whittle et al. 2006).",
+   "evidence": "COD 1528988: a 5.118 b 5.1857 c 5.2841 Aa beta 99.352, Uiso 0, positions equal to those of Hann et al. 1985 (Table 1 of Pathak et al. 2020). Ruh and Corfield 1970 (COD 9013470) b 5.1722, Hann 5.1754, Pathak 5.16819 Aa. Density of the file 10.103 g/cm3 against 10.110 from the molar volume of Robie and Hemingway 1995 (20.82 cm3), negligible."
+  },
+  {
+   "what": "O1 position from X-ray powder data, 0.045 Aa off the neutron refinement.",
+   "evidence": "Hann O1 (0.0742 0.3316 0.3467) against Pathak et al. 2020 combined neutron and synchrotron (0.0670 0.3273 0.3428), 0.045 Aa in the cell of Ruh and Corfield (computed here). Neutron-only refinement agrees with the combined one within 0.005 Aa."
+  },
+  {
+   "what": "No uij, although O1 is strongly anisotropic.",
+   "evidence": "phonondb mp-352 (PBEsol, 293 K, 24^3 mesh): O1 msd per axis 0.00305 0.00391 0.00959 Aa^2 (anisotropy 1.19). Bragg cross sections of the folder's file with and without its uij differ by 0.29% on average, 0.83% at most (0.8 to 6 Aa)."
+  },
+  {
+   "what": "Phase range wrong: header says 0 to 1400 K.",
+   "evidence": "Low et al., Calphad 72 (2021) 102210 (OSTI 1762259, open): monoclinic HfO2 stable to about 2000 K, experimental transition to tetragonal at 2078 K."
+  },
+  {
+   "what": "OCLIMAX VDOS has msd above phonopy on phonondb force constants.",
+   "evidence": "File at 293.15 K: Hf 0.002962, O 0.005269 Aa^2. Current phonondb entry, phonopy extrapolated in 1/mesh (16, 24, 32 cubed): Hf 0.00262, O 0.00484 Aa^2. File 13% (Hf) and 9% (O) above. Hf weight below 10 meV 7.2% against 5.2%. But the harmonic S of the file (57.7 J/(K mol)) is still below the measured 59.3 (Robie and Hemingway 1995 from Pankratz 1982), so the excess is not shown to be wrong."
+  },
+  {
+   "what": "Header: dead phonondb address, obsolete tool name ncrystal_onlinedb2ncmat, Kolesnikov wrongly listed as author of the OCLIMAX paper, no DOI for Whittle et al. (10.1016/j.jssc.2005.11.011).",
+   "evidence": "phonondb.mtl.kyoto-u.ac.jp not reachable. Crossref: OCLIMAX paper by Cheng and Ramirez-Cuesta only (docs/ncmat_style.md)."
+  },
+  {
+   "what": "Absorption (NCrystal 1/v, not the file) misses the wing of the 1.1 eV resonance of 177Hf.",
+   "evidence": "EXFOR 11635007 (Joki et al. 1961, Hf metal, values in MeV converted) against NCrystal free Hf: ratio 0.98 at 0.04 eV, 1.04 at 0.1 eV, 1.19 at 0.2 eV, 1.33 at 0.3 eV, 1.51 at 0.4 eV. For HfO2 about 14% low at 0.2 eV."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij: COD 9013470 (Ruh and Corfield 1970) has one overall Uiso, COD 1528988 Uiso 0, COD 4001331 (by-phase, 1.9% larger cell) Uiso only, Pathak et al. 2020 Uiso only (anisotropic loops of its CIF empty). No other monoclinic HfO2 entries in COD (live search Hf-O). phonondb mp-352 at 293 K: O1 strongly anisotropic (1.19), O2 moderate (0.24), Hf mild (0.13). Same values on 17x17x15 and 24^3 meshes.",
+  "uij": [
+   {
+    "source": "phonondb mp-352 (PBEsol, phonopy, 293 K)",
+    "site": "Hf",
+    "anisotropy": 0.13
+   },
+   {
+    "source": "phonondb mp-352 (PBEsol, phonopy, 293 K)",
+    "site": "O1",
+    "anisotropy": 1.19
+   },
+   {
+    "source": "phonondb mp-352 (PBEsol, phonopy, 293 K)",
+    "site": "O2",
+    "anisotropy": 0.24
+   }
+  ]
+ },
+ "dynamics": "VDOS from the 2018 phonondb entry of mp-352 (PBEsol), processed with OCLIMAX by K. Ramic, grid from 6.75 meV. msd at 293.15 K (NCrystal): Hf 0.002962, O 0.005269 Aa^2. Current phonondb entry (no imaginary modes), phonopy with even meshes 16, 24, 32 cubed (Gamma excluded, freq_min 0.01 or 0.1 THz identical): Hf 0.002575, 0.002590, 0.002598, O 0.004794, 0.004809, 0.004817 Aa^2, extrapolated in 1/mesh to Hf 0.00262, O 0.00484. File 13% (Hf) and 9% (O) above, as for other OCLIMAX files. Harmonic Cv of the file 23.0, 44.7, 56.7 J/(K mol) at 100, 200, 298 K. No NIST-JANAF table, NIST WebBook gas only, Robie and Hemingway 1995 give only S298 (59.3 J/(K mol), from Pankratz 1982) against 57.7 from the file. Cv check against measured Cp open: Zhou et al. 2011 and Todd 1953 requested. Measured Uiso at 295 K (Pathak et al. 2020, combined: Hf 0.0066, O1 0.0099, O2 0.0074 Aa^2) are 1.5 to 2.2 times the file and scatter widely between refinements, so they do not decide.",
+ "validation": [
+  {
+   "data": "S at 298.15 K, 59.3 J/(K mol)",
+   "source": "Robie and Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), from Pankratz 1982",
+   "access": "open"
+  },
+  {
+   "data": "low-temperature Cp",
+   "source": "Zhou et al., J. Chem. Thermodyn. 43 (2011) 970, doi:10.1016/j.jct.2011.02.002",
+   "access": "paper"
+  },
+  {
+   "data": "low-temperature Cp (about 50 to 298 K) and S298",
+   "source": "Todd, J. Am. Chem. Soc. 75 (1953) 3035, doi:10.1021/ja01108a520",
+   "access": "paper"
+  },
+  {
+   "data": "Uiso per site at 295 K (neutron and synchrotron Rietveld)",
+   "source": "Pathak et al., Acta Cryst. C 76 (2020) 1034, doi:10.1107/S2053229620013960",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Hf metal, 0.04 to 3.5 eV (absorption, resonance wing)",
+   "source": "EXFOR 11635007 (Joki et al. 1961)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Hf metal, 0.6 meV to 0.14 eV",
+   "source": "EXFOR 12083004 (Moore 1961)",
+   "access": "open"
+  },
+  {
+   "data": "no total cross sections of HfO2: searched all processes and energies for HFO2, HF-O2, HFO(2), HAFNI.*OXI, HAFNIA, OXIDE HF, 72-HF-CMP, 8-O-CMP. Hits are Hf isotopes in oxide form (Vertebny 1975, 40279), resonance parameters, and single derived Hf values from hafnia samples (Egelstaff 1951 21421005, 1953 21278020, Harris 1950 11343060). Absorption dominates (104 b against 10 b scattering per Hf), so EXFOR could not test the VDOS anyway.",
+   "source": "EXFOR",
+   "access": "open"
+  }
+ ]
+}

@@ -19,6 +19,12 @@
    "search": "Study of phonon dispersion relations in cuprous oxide by inelastic neutron scattering, Beg Shapiro",
    "publication": "M. M. Beg and S. M. Shapiro, Phys. Rev. B 13 (1976) 1728, doi:10.1103/PhysRevB.13.1728",
    "need": "a measured VDOS of Cu2O in numbers (INS of Saunders et al. 2022, Fig. 3a, or Gupta et al. 2014, Fig. 2, e.g. as data files from the authors), to replace the empirical scaling of the calculated curves This paper has the measured phonon dispersion of Cu2O at 20C (7 acoustic and 12 optical branches along three symmetry directions), from which a VDOS could be fitted; whether it is tabulated is not known."
+  },
+  {
+   "search": "Neutron powder diffraction study of the thermal expansion of cuprite, Schafer Kirfel",
+   "publication": "W. Schäfer and A. Kirfel, Appl. Phys. A 74 (2002) S1010-S1012, doi:10.1007/s003390201601",
+   "need": "the measured displacement parameters of Cu and O against temperature (neutron, so O reliable), to check the msd of the VDOS candidates beyond the single room temperature X-ray value of Kirfel and Eichhorn 1990 (Gupta et al. 2014, ref. 45, say the atom labels in its legend are swapped)",
+   "open_access": false
   }
  ],
  "questions": [

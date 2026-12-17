@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The stdlib file has the 78K cell (a=5.247Aa, Barrett 1956 via Wyckoff 1963, COD 9008540) and is used at 293.15K: the room temperature cell is 5.3269Aa (Schouten and Swenson 1974), so the density is 4.6% too high (0.8989 against 0.8590 g/cm3), the macroscopic cross section likewise, and the Bragg edges 1.5% too short in wavelength. Not the only problem: the VDOS is too stiff at room temperature too.",
+  "The VDOS (Landolt-Boernstein III/13a, matching the 9K force constants of Cowley et al. 1966) is about 11% too stiff at room temperature: entropies of Alcock et al. 1994 and the phonons measured at 299K by Buyers and Cowley 1969 (12% softer on average). msd 0.130Aa^2 at 293.15K against the measured 0.152(25) of Butt et al. 1988. Part of the alkali-metal finding in STATUS.md, to be settled with Na and Rb.",
+  "The folder already holds the work: material.toml with patchid 6 corrects the cell (a=5.328Aa, COD 9011970, density 0.8585) and the header (melting point, tool name, references) in results/, and proposes a VDOS scaled by 0.88 in output/ (not applied, a decision for the maintainer, question in open.json). Not ready for review: four papers wanted are still out. Little work is left, so it costs little to include."
+ ],
+ "problems": [
+  { "what": "Cell of 78K instead of room temperature: density 4.6% too high at 293.15K (macroscopic cross section 4.6% too high), Bragg edges 1.5% short.",
+    "evidence": "File a=5.247Aa = COD 9008540/9011007 (Barrett 1956, diffrn_ambient_temperature 78). Schouten and Swenson 1974 (Table I molar volumes, dilatometry) give a=5.3269Aa at 293.15K, COD 9011970 (Liu 1986, zero pressure, 23C) 5.328Aa. Volume ratio (5.3269/5.247)^3 = 1.0464. NCrystal: density 0.8989 g/cm3 with the file, 0.8590 with 5.3269Aa. Fixed in the folder's results/ (not yet in NCrystal)." },
+  { "what": "VDOS too stiff for room temperature (phonon energies about 11% too high), msd 15% below the measured value.",
+    "evidence": "Entropy of Alcock et al. 1994 (Table 4.5) implies phonon energies 10.7% below the curve at 298.15K (folder README). Buyers and Cowley 1969 (Table II): 29 phonons at 299K on average 12% below their 9K energies. Harmonic Cv of the file at 100/200/298.15K: 23.68/24.62/24.80 J/(K mol) against JANAF K-002 Cp minus gamma T (gamma 1.83 mJ/(K^2 mol), Alcock et al.) 24.45/26.64/28.95: -3.1/-7.6/-14.3% (part of it Cp-Cv). msd at 293.15K 0.1299Aa^2 (NCrystal), Butt et al. 1988 B=12(2)Aa^2 gives 0.152(25), within 1 sigma." },
+  { "what": "Header: melting point 330K, a dead tool name, no DOI address form.",
+    "evidence": "NIST-JANAF K-002 gives crystal to liquid at 336.35K, Alcock et al. 1994 336.6K. 'ncrystal_onlinedb2ncmat' no longer exists. Fixed in the folder's results/." }
+ ],
+ "anisotropy": {
+  "summary": "Single site at 2a, site symmetry m-3m: uij isotropic by symmetry. No COD entry of K (9008540, 9011005, 9011007, 9011970) has displacement parameters. Materials Project pheasy phonons of mp-58 (cubic, isotropic as required). No uij needed.",
+  "uij": [
+   { "source": "site symmetry m-3m (any probe, any temperature)", "site": "K", "anisotropy": 0.0 },
+   { "source": "Materials Project mp-58 pheasy phonons (phonopy, 293.15K)", "site": "K", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS from Landolt-Boernstein III/13a (1981), origin not stated, agrees with the 9K force constant model A of Cowley et al. 1966 (folder README). msd at 293.15K 0.1299Aa^2 (NCrystal), mean energy 6.46meV. phonondb has no K. Materials Project now has pheasy phonons for mp-58 (the folder README says it has none): cell a=5.216Aa (below even the 5K cell 5.225Aa), 3x3x3 primitive supercell, no imaginary modes, zone boundary phonons H 2.157, N 0.532/1.453/2.237, P 1.755 THz against 2.21, 0.53, 1.50, 2.40, 1.78 measured at 9K. Its msd at 293.15K is 0.174Aa^2 (+34%, from the tetrahedron DOS with E^2 below 1.65meV, 0.1737 to 0.1739 for meshes 31 to 81, the same integration gives 0.1299 for the file), mean energy 6.08meV: it has 2 to 4 times the file's weight below 2meV (cumulative 0.035 against 0.017 at 2meV), likely from the small supercell, so not evidence for a softer curve. Harmonic Cv (MP) 23.82/24.65/24.81 at 100/200/298.15K, close to the file. Cp from NIST-JANAF K-002 and Alcock et al. 1994: the file's Cv stays below Cp minus gamma T at all temperatures (-3.1/-7.6/-14.3% at 100/200/298.15K), and the entropy shows the room temperature softening (see problems).",
+ "validation": [
+  { "data": "total cross section of natural K, 0.020 to 10.55 eV (energies in MeV, barns per atom, no sample description or temperature, Joki, Miller and Evans 1955): 1.093 of NCrystal below 0.1eV, 1.087 at 0.1-1eV, 1.086 at 1-10.6eV. The offset is flat although absorption falls from about 45% to 7% of the total, so it is a normalisation (sample) offset, not the scattering lengths. Same work: Na +7.5%, Rb -13%", "source": "EXFOR 11443003", "access": "open" },
+  { "data": "coherent scattering length of K, 3.70(4) fm (Brown and Walker 1966, from K2NbF7 neutron diffraction) against NCrystal 3.67 fm", "source": "EXFOR 11598002", "access": "open" },
+  { "data": "heat capacity of crystalline K, 100 to 300K", "source": "NIST-JANAF table K-002", "access": "open" },
+  { "data": "Cp and entropy of K from 5 to 298.15K, gamma, lattice parameters (Tables 1.1, 4.1, 4.3, 4.5)", "source": "C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 23 (1994) 385, doi:10.1063/1.555945", "access": "open" },
+  { "data": "measured B of K at 293K, 12(2)Aa^2 (msd 0.152(25)Aa^2), mean of two X-ray studies", "source": "N. M. Butt et al., Acta Cryst. A44 (1988) 396, doi:10.1107/S0108767387011929", "access": "open" },
+  { "data": "the two X-ray Debye-Waller studies behind Butt et al.", "source": "Krishna Kumar and Viswamitra, Phys. Lett. A 37 (1971) 143, and Bednarz and Field, Acta Cryst. A38 (1982) 3", "access": "paper" },
+  { "data": "phonon frequencies at 9K (Table I) and force constants (Table II)", "source": "R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966) 487, doi:10.1103/PhysRev.150.487", "access": "open" },
+  { "data": "phonon shifts at 92, 215 and 299K (Table II)", "source": "W. J. L. Buyers and R. A. Cowley, Phys. Rev. 180 (1969) 755, doi:10.1103/PhysRev.180.755", "access": "open" },
+  { "data": "molar volume from 2 to 320K (thermal expansion, Table I)", "source": "D. R. Schouten and C. A. Swenson, Phys. Rev. B 10 (1974) 2175, doi:10.1103/PhysRevB.10.2175", "access": "open" },
+  { "data": "phonons (pheasy force constants) of mp-58", "source": "Materials Project mp-58", "access": "open" }
+ ]
+}

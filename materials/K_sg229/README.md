@@ -120,8 +120,12 @@ is replaced by the original paper (9011007) in the compatible list.
   set of K total cross sections in the thermal range.
 - Phonons: phonondb has no entry for K (the NIMS Materials Data
   Repository and the archived listing of the Kyoto phonondb were searched,
-  elemental metals such as Al are absent too), and the Materials Project
-  has no phonons for mp-58. Own DFT was not done (see Open issues).
+  elemental metals such as Al are absent too). The Materials Project now
+  has force constants for mp-58 (pheasy, 3x3x3 primitive supercell, a
+  5.216 Aa, no imaginary modes): msd 0.174 Aa^2 at 293.15K, but with 2 to
+  4 times the file's weight below 2 meV, likely from the small supercell,
+  so not evidence for a softer curve. Own DFT was not done (see Open
+  issues).
 
 ## Structure
 

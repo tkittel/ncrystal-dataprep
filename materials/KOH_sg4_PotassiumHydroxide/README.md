@@ -59,7 +59,7 @@ So "0 to 500K" was wrong at both ends. 227 and 517K are in the new header.
 - L. V. Gurvich et al., J. Phys. Chem. Ref. Data 26, 1031 (1997): phase
   ranges, entropy at 100, 200 and 298.15K, and the Cp table of White et
   al. (typed into `scripts/plots.py`, 130 points, 17 to 342K).
-- G. K. White et al., J. Chem. Phys. 89, 4346 (1988),
+- M. A. White et al., J. Chem. Phys. 89, 4346 (1988),
   https://doi.org/10.1063/1.454819 (Cp, delivered to the datalib from the
   table of Gurvich et al.).
 - D. Fallacara et al., J. Phys. Chem. C 125, 22328 (2021),
@@ -149,8 +149,8 @@ al. (per mol of atoms) and the phonondb VDOS curves.
 ## Open issues
 
 - H ordered (P2_1, as now) or disordered (P2_1/m): the latter changes
-  Bragg by about 8% and would need a rename to KOH_sg11 (see
-  FILE_NAMES.md). For the maintainer.
+  Bragg by about 8% and would need a rename to KOH_sg11 (to go into
+  FILE_NAMES.md once decided). For the maintainer.
 - DFT positions give O-O 3.06 Aa against 3.33-3.35 Aa measured.
   Measured positions are wanted (open.json).
 - VDOS of the file or of phonondb: neither fits the heat capacity near

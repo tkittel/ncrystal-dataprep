@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure right: bixbyite (Ia-3), positions of the synchrotron refinement of Maslen et al. 1996 (COD 2101512, 293 K) in another setting, a 10.605 Aa (Mo Ka cell of the paper, abstract 10.606(2)), full occupancies, Ho2O3 with Z 16, density 8.417 g/cm3 from the cell. mp-812 is cited and matches (a 10.524 Aa, DFT).",
+  "Dynamics fine: the VDOS (OCLIMAX processing of phonondb 2018, mp-812, grid from 6.5 meV) gives msd at 293.15 K of Ho 0.00363 and O 0.00517 Aa^2, 5.1% and 1.4% above phonopy on the current phonondb mp-812 (converged 0.00345 and 0.00510). Its harmonic Cv stays at or below the lattice Cp of Justice et al. 1969 (Table IV, mean of Dy2O3 and Er2O3, as Ho lies between): -7.6% at 25 K, +0.6% at 50 K, -0.4% at 100 K, -1.1% at 200 K, -1.9% at 300 K. So the OCLIMAX softening seen in other files is small here, while phonondb is 13% low at 25 K (material folder).",
+  "Anisotropy only moderate: phonondb 8b 0.42, O 0.32, 24d 0.10, measured X-ray uij (Maslen et al. 1996) 0.52, 0.53, 0.23. Above ANISO_THRESHOLD, but adding uij changes Bragg cross sections by only 0.04 to 0.06% on average (as computed in the material folder).",
+  "The largest discrepancy, missing paramagnetic scattering of Ho3+ (about 20 to 29 b per Ho at 25 meV, so the total of Ho2O3 about 24% low at thermal energies), is not fixable in the data file: NCrystal has no magnetic scattering. A header note is all curation can do, best decided once for all files with magnetic ions (Dy2O3, Tm2O3 too).",
+  "EXFOR (2026-09-08) searched with ncdataprep exfor for '\\bHO2O3\\b|HO2-O3|HO\\(2\\)O\\(3\\)|HOLMIUM.?OX' (any process, any energy) and '67-HO-(0|165)\\(N,TOT\\)' below 1 eV: no total cross section of the compound, only Ho data from oxide powders with O subtracted, metal foils, and resonance parameters. Capture (64.7 b at 25 meV, resonance at 3.9 eV) and paramagnetic scattering dominate, so EXFOR tests neither the VDOS nor the scattering length of Ho. Capture is close to 1/v up to 0.3 eV, measured/NCrystal 1.1 to 1.2 at 1-2 eV on the tail of the 3.9 eV resonance.",
+  "Remaining problems are header ones (phase range, dead phonondb address, OCLIMAX author list, stray 'other', one incompatible COD entry).",
+  "The material folder already has this work done (patchid 11): uij from phonondb (shape check against Maslen et al.), upper limit 2538 K, COD 1541744 dropped, NIMS address, paramagnetic note, VDOS kept. It is not marked ready_for_review: its open.json still wants Zimmerman et al. 1967 and has two questions for the maintainer. It can ship whenever signed off, but nothing in it needs a slot in the 5.0.0 shortlist."
+ ],
+ "problems": [
+  {
+   "what": "Paramagnetic scattering of Ho3+ is missing, so the Ho total cross section is too low at thermal energies (a limitation of NCrystal, not of the file).",
+   "evidence": "Measured Ho total over NCrystal Ho (1/v capture 64.7 b plus free scattering 8.32 b) at 0.02-0.03 eV: 1.39-1.41 (Danon et al. 1998, metal foils, EXFOR 13725002-005, transmissions converted with -ln(T)/n, n 0.00032 to 0.0095 at/b, 'not corrected for paramagnetic scattering'), 1.40 (Schermer 1964, Ho2O3 powder, O subtracted, EXFOR 12123002), 1.32 (Zimmerman et al. 1967, oxide powders, EXFOR 30224006), 1.28 (Bernstein 1952, EXFOR 11745008). Ratio 1.08 to 1.17 at 0.3 eV. The excess, 20 to 29 b, falls with energy as expected of paramagnetic scattering."
+  },
+  {
+   "what": "Phase range: 'exists from 0 to 2688K' is about the melting point, not the upper limit of the C-type phase.",
+   "evidence": "Konings et al. 2014 (J. Phys. Chem. Ref. Data 43, 013101, Table 88, as used in the material folder): C to B transition at 2538(30) K, melting at 2686 K."
+  },
+  {
+   "what": "Header: dead phonondb address, wrong OCLIMAX author list, stray 'other' after two addresses, and COD 1541744 listed as compatible.",
+   "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-812.html does not resolve (curl, 2026-12-17), the current entry is https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f (HTTP 200). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta, the file adds Kolesnikov (docs/ncmat_style.md). COD 1541744 (Fert 1962) has Ho(24d)-O distances 0.04-0.05 Aa off those of Maslen et al. (2.2037, 2.3177, 2.3380 against 2.2439, 2.2694, 2.3374 Aa, Bragg cross sections 1.33% apart on average), per the review in the material folder."
+  },
+  {
+   "what": "Ho msd above the measured X-ray Ueq (uncertain).",
+   "evidence": "Maslen et al. 1996 Table 2 (synchrotron X-ray, 293 K) give Ueq Ho 0.00322 (8b and 24d weighted 1:3) and O 0.00543 Aa^2: the file is 13% above for Ho and 5% below for O, phonondb 7% above and 6% below. The refinement has goodness of fit 7.5-9.2 and small, strongly absorbing crystals, and the lattice heat capacity favours the file, so this is not taken as a problem of the VDOS."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ho on 8b (-3) and 24d (2), O on 48e (1). No COD entry of Ho2O3 has displacement parameters (live search of Ho-O: 1010335, 1010591, 1537840, 1538649, 1541744, 2101512, 2106880). Measured uij: Maslen et al. 1996 Table 2 (synchrotron X-ray, single crystal, 293 K, not in COD): 8b 0.52 (elongated along [111]), 24d 0.23, O 0.53. phonondb mp-812 (PBEsol, no imaginary modes, 293 K, uij of the material folder, 11x11x11 mesh): 8b 0.42, 24d 0.10, O 0.32, all off-diagonal signs as in Maslen et al. Moderately anisotropic: Bragg cross sections change by 0.04-0.06% on average with either set of uij. AMCSD not tried (refuses connections, mirrored in COD).",
+  "uij": [
+   {
+    "source": "Maslen et al. 1996, Table 2 (synchrotron X-ray, 293 K)",
+    "site": "Ho 8b",
+    "anisotropy": 0.524
+   },
+   {
+    "source": "Maslen et al. 1996, Table 2 (synchrotron X-ray, 293 K)",
+    "site": "Ho 24d",
+    "anisotropy": 0.232
+   },
+   {
+    "source": "Maslen et al. 1996, Table 2 (synchrotron X-ray, 293 K)",
+    "site": "O 48e",
+    "anisotropy": 0.529
+   },
+   {
+    "source": "phonondb mp-812 (PBEsol, phonopy, 293 K)",
+    "site": "Ho 8b",
+    "anisotropy": 0.416
+   },
+   {
+    "source": "phonondb mp-812 (PBEsol, phonopy, 293 K)",
+    "site": "Ho 24d",
+    "anisotropy": 0.098
+   },
+   {
+    "source": "phonondb mp-812 (PBEsol, phonopy, 293 K)",
+    "site": "O 48e",
+    "anisotropy": 0.316
+   }
+  ]
+ },
+ "dynamics": "VDOS of Ho and O from phonondb 2018 (mp-812) processed with OCLIMAX by K. Ramic, grid 6.5-77.5 meV with E^2 below, mean energies Ho 17.87, O 50.63 meV. msd at 293.15 K in NCrystal: Ho 0.003630, O 0.005172 Aa^2. Current phonondb mp-812 (phonopy, primitive cell of 40 atoms, freq_min 0.05 THz, no imaginary modes): meshes 8, 12, 16, 20, 24 give Ho 0.003421 to 0.003445 and O 0.005064 to 0.005089, extrapolated in 1/mesh 0.00346 and 0.00510, so the file is 5% (Ho) and 1.4% (O) above. freq_min 0.2 THz lowers them by 1.3%. phonondb cell 10.477 Aa, 1.2% below the measured one. Heat capacity: NIST-JANAF has no Ho2O3 table, and measured Cp holds a large crystal-field part (S(298.15 K) 156.38 measured against 112.1 J/(K mol) from the VDOS). Against the lattice Cp estimated by Justice et al. 1969 (Table IV, Dy2O3 and Er2O3 interpolated between measured Gd2O3 and Lu2O3, their mean for Ho2O3) the harmonic Cv of the file is -7.6% at 25 K, +0.6% at 50 K, -0.4% at 100 K, -1.1% at 200 K, -1.9% at 300 K: not too soft.",
+ "validation": [
+  {
+   "data": "total cross section of Ho from Ho2O3 powders, O subtracted, 0.001-0.94 eV",
+   "source": "EXFOR 30224006 (Zimmerman et al. 1967)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Ho from Ho2O3 powder, O subtracted, 0.017-1.35 eV",
+   "source": "EXFOR 12123002 (Schermer 1964)",
+   "access": "open"
+  },
+  {
+   "data": "transmissions of Ho metal foils (4 thicknesses), 0.001-23 eV, not corrected for paramagnetic scattering",
+   "source": "EXFOR 13725002-005 (Danon et al. 1998)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Ho, 0.22-11.4 eV and 0.026-0.5 eV",
+   "source": "EXFOR 12107002 (Foote 1953), 11745008 (Bernstein 1952)",
+   "access": "open"
+  },
+  {
+   "data": "lattice part of Cp of Dy2O3 and Er2O3, 5-350 K (interpolated, not measured)",
+   "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV",
+   "access": "open"
+  },
+  {
+   "data": "Cp above 298.15 K, S(298.15 K), phase transitions",
+   "source": "Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, Table 88",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic uij at 293 K (synchrotron X-ray)",
+   "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, Table 2",
+   "access": "open"
+  },
+  {
+   "data": "Ho elastic and total cross sections from Ho2O3 with paramagnetic analysis",
+   "source": "Zimmerman et al., Nucl. Phys. A 95 (1967) 683",
+   "access": "paper"
+  }
+ ]
+}

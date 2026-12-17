@@ -39,6 +39,12 @@
    "search": null,
    "publication": null,
    "need": "any total cross section measurement of LiF in the thermal range (Li-7 enriched, to see the scattering): a better validation than Havens and Rainwater 1946. Searched in December 2026 (Crossref, OpenAlex): nothing found."
+  },
+  {
+   "search": "Compilation of temperature factors of cubic compounds, Butt Bashir Khan",
+   "publication": "N. M. Butt, J. Bashir and M. N. Khan, Acta Cryst. A49 (1993) 171-174, doi:10.1107/S0108767392006974",
+   "need": "recommended room temperature B of Li and F in LiF (the compilation covers 52 diatomic cubic compounds, X-ray, neutron and gamma-ray), with the measurements behind them: to check the msd of the VDOS curves (file at 293 K: Li 0.0120, F 0.0088 Aa^2, phonopy on phonondb mp-1138: 0.0114, 0.0078)",
+   "open_access": false
   }
  ],
  "questions": [

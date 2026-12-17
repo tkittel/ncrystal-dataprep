@@ -9,6 +9,12 @@
    "search": null,
    "publication": null,
    "need": "any neutron diffraction measurement of the displacements of Dy and O in Dy2O3 near room temperature: the Dy msd of the file at 293K is 22% above the X-ray Ueq of Maslen et al. 1996, while the heat capacity favours the file. Searched in December 2026 (Crossref, OpenAlex): nothing found."
+  },
+  {
+   "search": "Konings Benes Kovacs Manara thermodynamic properties of the f-elements and their compounds part 2 lanthanide and actinide oxides",
+   "publication": "R. J. M. Konings, O. Benes, A. Kovacs, D. Manara, D. Sedmidubsky, L. Gorokhov, V. S. Iorish, V. Yungman, E. Shenyavskaya and E. Osina, \"The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides\", J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
+   "need": "Dy2O3 (Table 88 and text): C to B transition temperature (upper limit of the phase, 2223 K in the README against 2681 K in the file), melting point, Cp above 298.15 K and S(298.15 K), used in the README and scripts/plots.py",
+   "open_access": false
   }
  ],
  "questions": [

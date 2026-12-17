@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS comes from an unstable harmonic calculation (phonondb mp-2251, 577 imaginary modes, lowest -2.87 THz, the silent B2g mode of Li2 along c), while the measured dispersion (Kress et al. 1980) is all real with that branch above the acoustic ones. The file's Li msd at 293 K is twice the measured one (0.0217 against 0.0106 Aa^2, Kawada et al. 1986, neutron single crystal, 20C), and its harmonic Cv exceeds the measured Cp at 100 K by 4.7%.",
+  "Effect: a Li msd near the measured one changes Bragg cross sections by up to about 5% and the scattering cross section by up to about 10% (estimated with a Li Debye model of the right msd). The total cross section changes by under 0.1%, as Li absorption dominates it (53 b against 3.4 b scattering at 25 meV). So it matters for diffraction and scattering, not for transmission.",
+  "Li2 (2c) is anisotropic in every source: 0.69 measured (Kawada, 20C, uncertain), 1.7 to 2.4 from phonons (from the unstable mode). The file has no uij. With the measured shapes the Bragg cross section changes by only 0.3% rms (Li scatters coherently 0.45 b against 11 b of N), so the anisotropy alone would not justify 5.0.0.",
+  "Already worked on: the folder prepares a header-only patch for 5.0.0 (patchid 31: phase range, DOI, compatible entries, dead phonondb address, OCLIMAX authors, notes on the dynamics), keeps the VDOS curves and leaves out uij. That settles the header problems below, but not the Li dynamics: a stable VDOS (shell model of Kress et al. Table III, or the anharmonic phonons of Krenzer et al. 2022) is still open, as are the papers of Schulz and Schwarz 1978 and Osborne and Flotow 1978.",
+  "No Li3N data in EXFOR, and absorption would hide the VDOS anyway: validation has to come from uij, heat capacity and the measured dispersion."
+ ],
+ "problems": [
+  {
+   "what": "Li VDOS too soft: Li msd at 293 K twice the measured one.",
+   "evidence": "File (NCrystal 4.4.7, 293 K): Li 0.0217, N 0.0091 Aa^2. Kawada et al., Mineral. J. 13 (1986) 28, Table 1 (neutron TOF, single crystal, 20C): u11/u33 Li1 0.005(4)/0.007(4), Li2 0.010(4)/0.019(6), N 0.008(1)/0.009(1) Aa^2, so Li 0.0106, N 0.0083 Aa^2. Only 18 reflections and 40 to 80% uncertainties on Li, so Schulz and Schwarz 1978 is wanted. Kress et al., Phys. Rev. B 22 (1980) 4620: all measured branches real, the B2g branch (Li2 along c) placed above the acoustic branches by their shell model and confirmed by a few points along Gamma-A. In phonondb the modes below 4 THz give most of Li2 U33 (folder README)."
+  },
+  {
+   "what": "Harmonic Cv of the file above the measured Cp at 100 K (too much low-energy weight).",
+   "evidence": "Own integration of the file's VDOS (E^2 below the first grid point, as NCrystal): 5.815, 13.665, 18.182 J/(K mol atoms) at 100, 200, 298.15 K, against NIST-JANAF Li-034 Cp/4 5.551, 13.854, 18.817 (ratios 1.047, 0.986, 0.966). Cv can not exceed Cp. phonopy on the same phonondb entry (30x30x28, imaginary modes left out): 5.493, 13.355, 17.944 (1% below Cp at 100 K). The file's grid starts at 12.0 meV, with E^2 below (OCLIMAX pattern of STATUS.md)."
+  },
+  {
+   "what": "N msd 15% above phonopy on the same force constants (OCLIMAX).",
+   "evidence": "phonopy on phonondb mp-2251 (thermal_displacements, 293.15 K, freq_min 0.05 to 0.2 THz, meshes 16 to 40): N 0.0078 to 0.0079 Aa^2 against 0.0091 in the file. Measured 0.0083 (Kawada 20C). Li agrees with phonopy (0.0217 to 0.0220), but that is itself unconverged (below)."
+  },
+  {
+   "what": "Header: phase range, compatible entries, references.",
+   "evidence": "Phase said to exist to 1000K, melting near 1086K (Osborne and Flotow 1978 title: thermochemical properties to 1086 K). COD 4311893 (Cabana et al. 2004, a by-phase with zero displacements, a=3.677, c=3.880 Aa) and mp-2251 (volume -2.6%, Bragg 2.8% off) are listed as compatible. No DOI for Kawada et al. Dead phonondb address (phonondb.mtl.kyoto-u.ac.jp). OCLIMAX paper given a third author (Kolesnikov). Tool named ncrystal_onlinedb2ncmat. The COD title keeps \"Sample: 20 C\". All handled in the folder's header patch."
+  },
+  {
+   "what": "The cited CIF (COD 1544904) has U33 ten times too small for N and Li1, so NCrystal refuses it.",
+   "evidence": "COD 1544904: U33 N 0.0009, Li1 0.0007 against 0.009(1), 0.007(4) in Table 1 of Kawada et al. Already in UPSTREAM_ERRORS.md (with COD 1544905). The file uses positions and cell only, so it is not affected."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Li2 (2c) is anisotropic in all sources (elongated along c), Li1 (1b) moderately (measured elongated along c, phonons flattened along c), N (1a) close to isotropic in measured and phonopy values. Measured values: neutron, but Li uncertain by 40 to 80%. Phonon values come from an unstable calculation and are not converged (Li2 U33 0.050 to 0.071 Aa^2 depending on mesh and freq_min). COD 1544904 and 1544905 as entered give spurious anisotropy (N 1.26) from their U33 typo. COD 4002499 and 4311893 have no uij. ANISO_THRESHOLD 0.05: all sites above it.",
+  "uij": [
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 293 K)", "site": "Li1", "anisotropy": 0.35 },
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 293 K)", "site": "Li2", "anisotropy": 0.69 },
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 293 K)", "site": "N", "anisotropy": 0.12 },
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 673 K)", "site": "Li1", "anisotropy": 0.43 },
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 673 K)", "site": "Li2", "anisotropy": 0.28 },
+   { "source": "Kawada et al. 1986, Table 1 (neutron single crystal, 673 K)", "site": "N", "anisotropy": 0.33 },
+   { "source": "phonondb mp-2251 (PBEsol, phonopy 293 K, 40x40x38, freq_min 0.2 THz)", "site": "Li1", "anisotropy": 0.65 },
+   { "source": "phonondb mp-2251 (PBEsol, phonopy 293 K, 40x40x38, freq_min 0.2 THz)", "site": "Li2", "anisotropy": 1.72 },
+   { "source": "phonondb mp-2251 (PBEsol, phonopy 293 K, 40x40x38, freq_min 0.2 THz)", "site": "N", "anisotropy": 0.10 },
+   { "source": "Materials Project mp-2251 (pheasy, phonopy 293 K, 27x27x21, freq_min 0.05 THz, folder output)", "site": "Li1", "anisotropy": 0.47 },
+   { "source": "Materials Project mp-2251 (pheasy, phonopy 293 K, 27x27x21, freq_min 0.05 THz, folder output)", "site": "Li2", "anisotropy": 2.40 },
+   { "source": "Materials Project mp-2251 (pheasy, phonopy 293 K, 27x27x21, freq_min 0.05 THz, folder output)", "site": "N", "anisotropy": 0.40 }
+  ]
+ },
+ "dynamics": "VDOS curves of Li and N from phonondb mp-2251 (2018) processed with OCLIMAX by K. Ramic, grid from 12.0 meV (E^2 below). The phonondb calculation is unstable (577 imaginary modes, -2.87 THz at Gamma, B2g mode), the Materials Project one too (637, -2.97 THz). msd at 293.15 K: file Li 0.0217, N 0.0091 Aa^2. phonopy on phonondb (thermal_displacements, own runs): Li 0.0217 to 0.0220, N 0.0078 to 0.0079 for freq_min 0.05 to 0.2 THz and meshes 16 to 40 (Li 0.0186, N 0.0073 at 1 THz), Li2 U33 0.050 to 0.055 not monotone with mesh, so no 1/mesh extrapolation (the folder has 0.071 and Li 0.026 at 27x27x21). Measured (Kawada 20C): Li 0.0106, N 0.0083. Harmonic Cv against NIST-JANAF Li-034 Cp: +4.7%, -1.4%, -3.4% at 100, 200, 298 K (phonopy on phonondb: -1.0%, -3.6%, -4.6%). Mean energies Li 49.6, N 48.3 meV (folder). No measured phonon DOS. Kress et al. 1980 give dispersion (figures only), elastic constants and a stable shell model.",
+ "validation": [
+  { "data": "uij of Li1, Li2 and N at 20C and 400C, neutron TOF single crystal (Table 1)", "source": "Kawada et al., Mineral. J. 13 (1986) 28, doi:10.2465/minerj.13.28 (free at J-STAGE), COD 1544904 and 1544905 (U33 typo)", "access": "open" },
+  { "data": "uij of Li and N at room temperature, single crystal", "source": "Schulz and Schwarz, Acta Cryst. A 34 (1978) 999, doi:10.1107/S0567739478002041", "access": "paper" },
+  { "data": "Cp 0 to 1300 K and entropy", "source": "NIST-JANAF table Li-034 (Chase 1998)", "access": "open" },
+  { "data": "Cp 5 to 350 K (calorimetry)", "source": "Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675, doi:10.1016/0021-9614(78)90109-X", "access": "paper" },
+  { "data": "phonon dispersion at room temperature (coherent INS, figures only), elastic constants (Table II), shell model (Table III)", "source": "Kress, Grimm, Press and Lefebvre, Phys. Rev. B 22 (1980) 4620, doi:10.1103/PhysRevB.22.4620", "access": "open" },
+  { "data": "structure, neutron powder (Li2 occupancy 0.96)", "source": "Gregory et al., Chem. Mater. 14 (2002) 2063, COD 4002499", "access": "open" },
+  { "data": "anharmonic (temperature dependent) phonons of Li3N and the B2g instability", "source": "Krenzer et al., J. Mater. Chem. A 10 (2022) 2295, doi:10.1039/D1TA07631K", "access": "paper" },
+  { "data": "EXFOR searched (any process, any energy): \\bLI3N\\b, \\bLI3-N\\b, LITHIUM.?NITR, NITRIDE with \\bLI, 3-LI-CMP, 7-N-CMP. Nothing found", "source": "EXFOR (2026-09-08)", "access": "open" }
+ ]
+}

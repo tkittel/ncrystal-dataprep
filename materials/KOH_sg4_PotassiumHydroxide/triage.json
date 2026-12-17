@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The stdlib file has the 0 K DFT cell of mp-626716 (V/Z 40.24 Aa^3, beta 109.98): density 2.315 against 2.110 to 2.118 g/cm3 measured at room temperature, so 9.3 to 9.7% too high, and the macroscopic cross section likewise. Not the only problem: the cell shape is also off (c 5.507 against 5.73, beta 110.0 against 103.6), shifting the first Bragg edge from 11.14 to 10.35 Aa.",
+  "The phase range in the header (0 to 500K) is wrong at both ends: 226.7 to 517K (White et al. 1988, Gurvich et al. 1997).",
+  "The structure model (H ordered, P2_1, after the infrared argument of Ibers et al. 1960) is contradicted by neutron diffraction (Bastow et al. 1986, as cited by Fallacara et al. 2021 and Gurvich et al. 1997): P2_1/m with H half occupied on 4f. A choice for the maintainer, which may change the file name.",
+  "The VDOS (OCLIMAX, phonondb of 2018) is too soft at low energy: its harmonic Cv exceeds the measured Cp by 36% at 30K and 10% at 50K, and its msd at 293K is 25 to 36% above phonopy on the current phonondb entry.",
+  "O is anisotropic in phonondb (0.37), H 0.13, K 0.09, all treated as isotropic in the stdlib file.",
+  "The folder is well advanced (material.toml, proposed file with the cell of Ibers et al., uij from phonondb, corrected phase range and header, not ready for review). It settles the density, cell, phase range and header, but not the H disorder, the DFT positions (O-O 3.06 Aa in the proposed file against 3.33 to 3.35 measured) nor the VDOS choice: these wait for the papers already requested (Mach et al. 1987, Bastow et al. 1986, Jacobs et al. 1985)."
+ ],
+ "problems": [
+  {
+   "what": "Density 9.3 to 9.7% too high (DFT cell)",
+   "evidence": "File: a=3.9092, b=3.97746, c=5.50725 Aa, beta=109.975 (mp-626716), V/Z 40.24 Aa^3, 2.315 g/cm3. Ibers et al. 1960 abstract (Crossref): 3.95, 4.00, 5.73, 103.6, Z=2, V/Z 44.00, 2.118. Bastow et al. 1986 at 293K and Mach et al. 1987 (KOD, 300K), as tabulated by Fallacara et al. 2021 (Table 1): V/Z 44.16 and 44.02 (2.110, 2.117). Even at 77K (low temperature phase, Bastow et al.) V/Z is 42.21."
+  },
+  {
+   "what": "Header claims the structure is compatible with Ibers et al. 1960",
+   "evidence": "Same volume and beta differences as above. Nearest O-O in the file is 2.92 Aa (O-H 0.98) against 3.35 Aa (Ibers et al.) and 3.33 Aa (Bastow et al., 293K)."
+  },
+  {
+   "what": "Phase range 0 to 500K wrong",
+   "evidence": "White et al. 1988 abstract: transition to the antiferroelectric phase at 226.7K. Gurvich et al. 1997 (p. 1035): P2_1/a below 226.7K, P2_1/m from 226.7 to 517K, cubic from 517 to 679K. NIST-JANAF H-009 has the alpha-beta transition at 516K."
+  },
+  {
+   "what": "H ordered (P2_1) in the file, disordered (P2_1/m) by neutron diffraction",
+   "evidence": "Fallacara et al. 2021 (open): phase II is P2_1/m, Z=2, H half occupied on two 4f sites related by the mirror, from neutron powder diffraction of Bastow et al. 1986. Gurvich et al. 1997 likewise (beta-KOH P2_1/m). Jacobs et al. 1985 abstract: OH librates at room temperature, H not located by X-rays. The folder estimates about 8% change of the Bragg cross section."
+  },
+  {
+   "what": "VDOS too soft at low energy",
+   "evidence": "Harmonic Cv of the file per mol KOH against Cp of White et al. 1988 (Gurvich et al. 1997, Table 2, checked against the transcription in the folder): 1.36 at 30K, 1.10 at 50K, 0.97 at 100K. Cv can not exceed Cp. Weight below 10 meV: K 17.8% (phonopy on phonondb mp-626716: 9.8%), O 7.1% (3.6%). The file grid starts at 3 meV, so the spurious weight is in the tabulated curve. PBE (2018) against PBEsol (now) can not be separated from OCLIMAX processing, as the 2018 force constants are gone."
+  },
+  {
+   "what": "Dead address and wrong author list in the header",
+   "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d626/mp-626716.html does not connect, no Wayback snapshot. The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta on Crossref, the header adds Kolesnikov."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij: COD has only the cubic high temperature phase (9008655, no uij) and hydrates of KOH, nothing for KOD, and AMCSD entries are mirrored in COD. Phonondb (mp-626716, PBEsol, ordered H, 293K, mesh 29^3, freq_min 0.05 THz) gives O 0.37, H 0.13, K 0.09 (21^3 gives the same to 0.01). In the real room temperature phase H is split over two mirror related sites with OH libration, which an ordered harmonic model can not show. Measured displacements need Mach et al. 1987 (neutron, KOD) or Jacobs et al. 1985 (X-ray, K and O).",
+  "uij": [
+   { "source": "phonondb mp-626716 (PBEsol, 293K)", "site": "O", "anisotropy": 0.37 },
+   { "source": "phonondb mp-626716 (PBEsol, 293K)", "site": "H", "anisotropy": 0.13 },
+   { "source": "phonondb mp-626716 (PBEsol, 293K)", "site": "K", "anisotropy": 0.09 }
+  ]
+ },
+ "dynamics": "VDOS curves from the phonondb of 2018 (Kyoto, mp-626716) processed with OCLIMAX by K. Ramic. msd at 293K from the file (NCrystal): H 0.0354, O 0.0282, K 0.0230 Aa^2. Phonopy on the current phonondb entry (PBEsol, no imaginary modes, freq_min 0.05 THz, meshes 16^3 to 36^3, linear in 1/mesh to infinity from the last four): H 0.0261, O 0.0209, K 0.0184 Aa^2 (36^3: 0.0258, 0.0206, 0.0181). The file is 36%, 35% and 25% higher. Mean energies, file against phonopy: K 14.8 against 15.8, O 30.4 against 33.9, H 201.4 against 203.7 meV. Harmonic Cv per mol KOH, file and phonondb, against NIST-JANAF H-009 Cp: 100K 33.9, 32.2 against 34.1, 200K 45.7, 44.7 against 53.9, 298.15K 51.2, 50.5 against 64.9. Against White et al. 1988 (Cp 4.45 at 30K, 14.95 at 50K, 35.1 at 100K, 55.9 at 200K, 69.0 at 298K): file 1.36, 1.10, 0.97, 0.82, 0.74, phonondb 1.09, 0.97, 0.92, 0.80, 0.73. Both are far below Cp above 150K (OH reorientation, the lambda anomaly at 226.7K, Cp-Cv). JANAF is 6% below White et al. at 298K (Gurvich et al. 1997 adopt White et al.). Whether the larger msd of the file is closer to the real (anharmonic, disordered) room temperature phase is open until measured displacements are in (Mach et al. 1987).",
+ "validation": [
+  { "data": "Cp 16.65 to 341.71K (130 points), adiabatic calorimetry (White et al. 1988), tabulated in Gurvich et al. 1997 Table 2 (open NIST reprint)", "source": "Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, doi:10.1063/1.555996", "access": "open" },
+  { "data": "Cp, S at 100 to 1500K (no 226.7K transition)", "source": "NIST-JANAF H-009, KOH(cr)", "access": "open" },
+  { "data": "Entropy at 100, 200, 298.15K from White et al.", "source": "Gurvich et al. 1997, Table 10", "access": "open" },
+  { "data": "Cells of KOH at 293 and 77K, KOD at 300 and 100K, O-O distances", "source": "Fallacara et al., J. Phys. Chem. C 125 (2021) 22328, Table 1, doi:10.1021/acs.jpcc.1c06953", "access": "open" },
+  { "data": "Room temperature cell, space group, O-O 3.35 Aa (abstract)", "source": "Ibers et al., J. Chem. Phys. 33 (1960) 1164, doi:10.1063/1.1731351", "access": "open" },
+  { "data": "Neutron positions and displacements of KOD, 16K to the melting point (H disorder, msd of D)", "source": "Mach et al., Z. Anorg. Allg. Chem. 553 (1987) 187, doi:10.1002/zaac.19875531022", "access": "paper" },
+  { "data": "Neutron powder structures of KOH and KOD at 293 and 77K", "source": "Bastow et al., Solid State Commun. 59 (1986) 257, doi:10.1016/0038-1098(86)90403-5", "access": "paper" },
+  { "data": "Single crystal X-ray positions and displacements of K and O at room temperature", "source": "Jacobs et al., Z. Anorg. Allg. Chem. 531 (1985) 119, doi:10.1002/zaac.19855311217", "access": "paper" },
+  { "data": "Total cross sections: none. ncdataprep exfor searched \\bKOH\\b, \\bKOD\\b, POTASSIUM HYDROXIDE, HYDROXIDE, \\bK-O-H\\b and 19-K-CMP (N,TOT below 100 eV), and \\bKOH\\b, \\bKOD\\b, POTASSIUM HYDROX for any process and energy: only MeV inelastic data on KOH samples and a KCl transmission. The element data of K, O and H can not be tested here.", "source": "EXFOR 2026-09-08", "access": "open" }
+ ]
+}

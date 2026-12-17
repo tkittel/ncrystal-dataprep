@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "NCrystal's Ca element data (b_coh 5.795 fm, bound scattering 4.27 b, set in NCAtomDB.cc 'Fix 3' from Rodriguez Palomino et al. 2019) disagree with every other measurement found: diffraction and refraction give b_coh 4.6 to 4.9 fm, Mughabghab 2006 recommends 2.93(4) b, and the only Ca metal total cross sections (Abdel-Kawi 1972) are 17% below NCrystal at 0.1 to 0.8 eV. With b = 4.70 fm the total cross section of this file falls by 25 to 32% from 1 to 6 Aa and the Bragg part by 34%. The fix belongs to the element data (it affects every Ca file), but this pure Ca file is where it is tested, so settle it here (three papers requested).",
+  "VDOS: the curve starts at 7.3 meV and NCrystal fills E^2 below, which makes the msd at 293 K about 6% too high against the force constants of the same paper (Stassis et al. 1983). Harmonic Cv against Alcock et al. 1993 Cp minus gamma T: +0.2%, -1.8%, -3.2% at 100, 200, 298.15 K, so no harmonic violation at 200 K and above. Against JANAF Ca-002 (older): +4.4%, -2.3%, -4.0%. Above 500 K the room temperature curve is too stiff (about 8% in energies at 716 K). Moderate effects.",
+  "Density: cell 5.576 Aa (Wyckoff 1963, no temperature) against 5.5884 Aa at 26 C (Bernstein and Smith 1959, adopted by Alcock et al. 1993): density 0.66% high (1.5355 against 1.5253 g/cm3), macroscopic cross sections 0.66% high. Not the only problem.",
+  "No anisotropy: Ca on 4a (m-3m). Header needs routine fixes.",
+  "State of the folder (material.toml patchid 8, not ready_for_review, not signed_off): results/ already has the corrected cell, a new header (phase range, COD 9011033, mp-45, the E^2 note, softening note) and the old VDOS. It proposes the VDOS from the Stassis force constants (output/, msd -5.6%), a maintainer decision. Its README treats Abdel-Kawi's 17% deficit as a sample question only and does not list the diffraction b_coh values that disagree with NCrystal's 5.795 fm. Four earlier papers wanted are not in. Little work left apart from the Ca scattering length question."
+ ],
+ "problems": [
+  {
+   "what": "NCrystal's Ca scattering length (5.795 fm, bound scattering 4.27 b) rests on one measurement and disagrees with all others: Bragg intensities of this file may be 52% too high.",
+   "evidence": "NCAtomDB.cc 'Fix 3' raises b_coh from 4.7 to 5.795 fm so that sigma_coh + sigma_inc = 4.27 b (Rodriguez Palomino et al. 2019, total cross section of CaCO3 with water on VESUVIO, EXFOR 23531003/004: 4.27(4) b, 5.83(3) fm). Other b_coh in EXFOR: Shull and Wollan 1951 (CaO, CaF2 diffraction) 4.9 fm +-4% (11043047), Atoji 1961 (CaC2) 4.84(13) (11606002), Winsberg 1949 4.6(5) (12625002), Koester 1973 (CaF2, CaCO3) 4.80(6) (22595002), Raman et al. 1989 (CaCO3 powder diffraction) 4.71(7) and 4.60(2) (13528002/003), Raman et al. 1991 4.70(11) (13529003), Mughabghab 2006 recommended b 4.9 fm and sigma_s 2.93(4) b (V1001128). Shull and Wollan 1951 transmission: bound scattering 3.5 b +-8% (11043049). Abdel-Kawi 1972 Ca metal (30467002): 3.50 b mean at 0.1 to 0.79 eV, 0.834 (sd 0.016) of NCrystal and 1.24 of the same file with b = 4.70 fm. Hydrogen, oxide or hydroxide in the sample could only raise this, and their own data show such an excess at low energy (1.16 of NCrystal below 16 meV, fit 3.00 + 0.21/sqrt(E) b, revised to 2.4(2) b potential scattering in 1977, 30467004). Own NCrystal 4.4.7 runs: total cross section of the file at 293 K with b 4.70 fm instead of 5.795: 0.68, 0.70, 0.74, 0.75, 0.91 of NCrystal at 1, 2, 4, 6, 7 Aa."
+  },
+  {
+   "what": "VDOS curve starts at 7.3 meV, the E^2 extension below adds too many low energy modes: msd at 293 K about 6% high, Cv at 20 K 16% above Cp.",
+   "evidence": "vdos_egrid 0.00729118 to 0.0193824 eV. NCrystal 4.4.7 msd at 293.15 K 0.02542 Aa^2 (100 K 0.00952, 200 K 0.01761). Folder (scripts/bvk.py, Stassis et al. Table II force constants): 0.02399, Heiroth et al. 1986 293 K force constants 0.02396. Own Cv of the file curve (E^2 below 7.3 meV) against Alcock et al. 1993 Table 4-9 Cp (20.319, 24.420, 25.719 J/(K mol) at 100, 200, 298.15 K, gamma 1.99(5) mJ/(K^2 mol), checked in the free reprint): Cv 20.161, 23.598, 24.324, ratio to Cp - gamma T 1.002, 0.982, 0.968. Against NIST-JANAF Ca-002 (19.504, 24.542, 25.929): 1.044, 0.977, 0.960. Harmonic entropy at 298.15 K 42.51 against 41.94 (Alcock minus gamma T) and 41.00 (JANAF minus gamma T). Folder: Cv/(Cp - gamma T) - 1 at 20 K +15.9% (file) against +11.1% (force constants), calorimetric theta_D(0) 250(5) K."
+  },
+  {
+   "what": "Room temperature curve too stiff above about 500 K (phase exists to 716 K).",
+   "evidence": "Folder (compare.softening on Alcock et al. 1993 entropies): phonon energies implied by the measured entropy -1.2% at 500 K, -7.8% at 716 K relative to the file curve, msd about 17 to 18% too low at 716 K. Heiroth et al. 1986 705 K force constants: mean energy 3.3% below their 293 K set."
+  },
+  {
+   "what": "Cell without temperature, density 0.66% high at room temperature.",
+   "evidence": "File a = 5.576 Aa (COD 9008464, AMCSD 0011141, Wyckoff 1963, no temperature), NCrystal density 1.5355 g/cm3. COD 9011033 (Bernstein and Smith 1959, 299.15 K, DOI checked) a = 5.5884 Aa, density 1.5253 (-0.66%), the 298 K value adopted by Alcock et al. 1993 Table 1-1. COD 9012731 (Schottmiller et al. 1958, 298 K) 5.601, with an impure (H-bearing) sample per Alcock et al. section 4.4.1. Bragg edges move by 0.22%."
+  },
+  {
+   "what": "Header against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title 'Calcium (fcc)' without phase name, crystal system or space group, no phase range (alpha-Ca 0 to 716 K, Alcock et al. 1993). Structure source given as an AMCSD number with no COD address of its own (COD 9008464 only as 'Additional reference'). No Materials Project entry (mp-45, fcc Ca). VDOS DOI without https address, no note on the E^2 extension below 7.3 meV. Lines 5, 6 and 12 have 81, 81 and 83 characters. The Stassis et al. author list matches Crossref (six authors). The folder's results/ header fixes all of these."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Ca on 4a (m-3m): isotropic by symmetry, anisotropy 0 for any source. COD has 11 entries with only Ca (live search), three of them fcc (9008464, 9011033, 9012731), none with displacement parameters. No phonondb entry (no elemental metals). Materials Project phonons of mp-45 are cubic, so isotropic too.",
+  "uij": [
+   {
+    "source": "site symmetry m-3m (4a), any source",
+    "site": "Ca",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS from Fig. 3 of Stassis et al., Phys. Rev. B 27 (1983) 3303 (Born-von Karman fit to phonons measured at 295 K on a single crystal), in the file from 7.3 to 19.4 meV, E^2 below. msd at 293.15 K (NCrystal 4.4.7): 0.02542 Aa^2. No phonondb entry (no elemental metals). Materials Project phonons of mp-45 (VASP, pheasy, own DOS, at its relaxed a = 5.457 Aa, 2.3% below the measured cell, slight imaginary modes to -0.31 THz): 0.02133 (own run through NCrystal), stiffer because of the smaller volume, so no useful reference. BvK force constants (folder): Stassis Table II 0.02399, Heiroth et al. 1986 293 K 0.02396. No measured Debye-Waller factor of Ca found: Sears and Shelley 1991 and Peng et al. 1996 are both derived from the Stassis VDOS (not independent), and Butt et al. 1988 has no Ca. Harmonic Cv of the file against Alcock et al. 1993 Cp minus gamma T: +0.2%, -1.8%, -3.2% at 100, 200, 298.15 K (against JANAF Ca-002: +4.4%, -2.3%, -4.0%, JANAF and Alcock differ by 4% at 100 K). Folder proposal (Stassis force constants, msd -5.6%) awaits a maintainer decision.",
+ "validation": [
+  {
+   "data": "total cross section of Ca metal, 2.1 to 787 meV (b per atom, eV): 1.16 of NCrystal below 16 meV, 0.96 at 16 to 100 meV, 0.834 (sd 0.016) at 0.1 to 0.79 eV, 1.24 of the file with b 4.70 fm at 0.1 to 0.79 eV. Sample purity and temperature not given",
+   "source": "EXFOR 30467002 (Abdel-Kawi et al., Atomkernenergie 20 (1972) 149), and 30467003/004 (derived 4.35 b at 25 meV, potential scattering 2.4(2) b of the 1977 revision)",
+   "access": "paper"
+  },
+  {
+   "data": "total cross section of Ca derived from CaCO3 with water, 0.06 to 94 eV (eV, b per Ca atom): 0.976, 0.967, 0.980 of NCrystal at 0.06 to 0.1, 0.1 to 1, 1 to 10 eV (scatter 0.02 to 0.04). The source of NCrystal's Ca data, so not independent",
+   "source": "EXFOR 23531002 to 23531004 (Rodriguez Palomino et al., Nucl. Instrum. Methods A 927 (2019) 443)",
+   "access": "paper"
+  },
+  {
+   "data": "coherent scattering length of natural Ca: 4.9 fm (+-4%), 4.84(13), 4.6(5), 4.80(6), 4.71(7), 4.60(2), 4.70(11) fm, and bound scattering 3.5 b (+-8%) by transmission",
+   "source": "EXFOR 11043047, 11043049 (Shull and Wollan 1951), 11606002 (Atoji 1961), 12625002 (Winsberg 1949), 22595002 (Koester 1973), 13528002, 13528003 (Raman et al. 1989), 13529003 (Raman et al. 1991)",
+   "access": "open"
+  },
+  {
+   "data": "recommended sigma_s 2.93(4) b, b 4.9 fm, capture 0.43(2) b",
+   "source": "EXFOR V1001128 (Mughabghab, Atlas of Neutron Resonances, 2006)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of alpha-Ca 5 to 716 K (Tables 4-9, 4-10), gamma 1.99(5) mJ/(K^2 mol), theta_D(0) 250(5) K, lattice parameters (Table 1-1)",
+   "source": "Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, https://doi.org/10.1063/1.555935 (free reprint at srd.nist.gov)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of alpha-Ca 100 to 716 K",
+   "source": "NIST-JANAF table Ca-002 (Calcium, alpha)",
+   "access": "open"
+  },
+  {
+   "data": "phonon dispersion at 295 K (Table I) and BvK force constants (Table II)",
+   "source": "Stassis et al., Phys. Rev. B 27 (1983) 3303, https://doi.org/10.1103/PhysRevB.27.3303",
+   "access": "open"
+  },
+  {
+   "data": "inelastic neutron scattering on polycrystalline Ca at 100, 293, 680, 705 K, BvK force constants per temperature, elastic constants",
+   "source": "Heiroth, Buchenau, Schober and Evers, Phys. Rev. B 34 (1986) 6681, https://doi.org/10.1103/PhysRevB.34.6681",
+   "access": "open"
+  },
+  {
+   "data": "Debye-Waller model and B factors 85 to 280 K, both from the Stassis VDOS (not independent)",
+   "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970, and Peng et al., Acta Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X",
+   "access": "open"
+  },
+  {
+   "data": "EXFOR searched: '20-CA-(0|40|NAT)?\\(' N,TOT below 1 eV (6 subentries), '20-CA-' any process below 1 eV (97: scattering lengths, absorption, resonances, single points), compounds 'CAF2', 'CAO', 'CACO3', 'CA(OH)2', '20-CA-CMP' N,TOT at any energy: no other thermal or epithermal Ca data (only MeV sets, Dunning 1935 on CaO at 25 meV, 11 b)",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  }
+ ]
+}
