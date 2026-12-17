@@ -53,8 +53,12 @@ and `open.json` of each material).
     this check needs care above about 1 eV.
   - The 15 polymer files other than polyethylene treat C, N, O and Cl as
     Debye solids at 400 K (the default of `ncrystal_hfg2ncmat`): heat
-    capacity 2.4 times the measured one for Kapton. Better settled once,
-    in that default, than file by file.
+    capacity 1.4 to 2.4 times the measured one (ATHAS tables), and still
+    1.2 to 1.3 times with 800 K (PC, PP). Better settled once, in that
+    default, than file by file. Also common to these files: densities
+    off by 3 to 9% (PVC low, Polystyrene low, Polycarbonate, Polylactide
+    and Epoxy high, Polyester labelled amorphous but 20% crystalline),
+    and an incomplete Romanelli et al. 2021 citation in the header.
   - VDOS curves processed with OCLIMAX (66 files): msd above phonopy on
     the same force constants, by 27 to 30% for Lu2SiO5, 15 to 23% for
     Bi4Ge3O12, 19 to 20% for AgBr, 14 to 19% for Al4C3, 16 to 19% for GaSe

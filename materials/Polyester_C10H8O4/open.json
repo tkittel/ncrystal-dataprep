@@ -1,0 +1,25 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Total Neutron Cross Section of Mylar at Low Energies, Castro Madero Kropff Oliva Neill",
+   "publication": "C. Castro Madero, F. Kropff, A. Oliva and J. M. Neill, Nucl. Sci. Eng. 49 (1972) 392-393, doi:10.13182/NSE72-A22554",
+   "need": "sample thickness, temperature, grade and crystallinity of the only measured cross section of PET (EXFOR 30223002), which is 4 to 6% below the file from 7 to 30 meV",
+   "open_access": false
+  },
+  {
+   "search": "Study of the low-frequency motions in poly(ethylene terephthalate) (PET) by neutron inelastic scattering, Berghmans Groeninckx Hautecler",
+   "publication": "H. Berghmans, G. Groeninckx and S. Hautecler, J. Polym. Sci. Polym. Phys. Ed. 13 (1975) 151-162, doi:10.1002/pol.1975.180130113",
+   "need": "measured low-energy H dynamics of PET (amorphous against crystalline), to judge the low-energy part of the H VDOS behind the cross section excess at 7 to 30 meV",
+   "open_access": false
+  },
+  {
+   "search": "Inelastic Neutron Scattering from Thin Film Biaxially Oriented Polyethylene Terephthalate, Stroupe Strange Daemen Larese",
+   "publication": "Z. D. Stroupe, N. A. Strange, L. L. Daemen and J. Z. Larese, J. Phys. Chem. A 126 (2022) 7491-7501, doi:10.1021/acs.jpca.2c05397",
+   "need": "VISION INS spectra of biaxially oriented and crystalline PET and the DFT phonons of crystalline PET, as candidate and validation for the H, C and O dynamics",
+   "open_access": true
+  }
+ ],
+ "questions": [
+  "Should the file describe amorphous PET (1.336 g/cm3, Gaur et al. 1983) as its header says, or typical commercial semicrystalline PET such as Mylar film, which the density of 1.37 g/cm3 matches better?"
+ ]
+}
