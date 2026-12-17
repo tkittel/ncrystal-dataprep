@@ -58,7 +58,10 @@ its comments.
   have targets like `9-F-CMP` (the compound is only named in the sample
   text, written in many ways, e.g. `MGF2` or `MG-F2`), so search for the
   formula and for each `<Z>-<El>-CMP`, with `--process ''` to see more than
-  total cross sections, and say in the README what was searched.
+  total cross sections, and say in the README what was searched. Some
+  entries are transmissions (unit `NO-DIM`): the cross section is
+  -ln(T)/n, with n the `THICKNESS` (ATOMS/B) of the entry (check in its
+  sample text what an "atom" is, e.g. a CH2 unit).
 - **Heat capacities**: collected for many materials, from several
   sources, in K. Ramic et al., "NJOY+NCrystal: An open-source tool for
   creating thermal neutron scattering libraries with mixed elastic

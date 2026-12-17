@@ -53,11 +53,17 @@ A triage subagent:
 - anisotropy (crystalline files): measured `uij` from CIF files first
   (COD entries, the references of the file, AMCSD), with source,
   temperature and probe, then phonondb for comparison;
-- dynamics: where the VDOS comes from, and the msd at 293 K against
-  phonondb where it has the material. For non-crystalline files:
-  composition, density and the dynamics model against references;
+- dynamics: where the VDOS comes from, the msd at 293 K against phonondb
+  (Materials Project phonons for elemental metals, which phonondb lacks),
+  and the heat capacity of the VDOS against measured ones at a few
+  temperatures (harmonic Cv can not exceed measured Cp). For
+  non-crystalline files: composition, density and the dynamics model
+  against references;
 - validation data: EXFOR (`ncdataprep exfor`, saying what was searched),
-  heat capacities, measured `uij` or msd, inelastic spectra;
+  heat capacities, measured `uij` or msd, inelastic spectra. The cross
+  section well above the Bragg edges (0.1 to 10 eV) against EXFOR also
+  tests the scattering lengths of NCrystal's element data (for He they
+  were 6% too large);
 - adds to `papers_wanted` of `open.json` the papers needed to settle the
   material (a problem, the choice of structure or dynamics, the
   anisotropy), not every paper cited, with search lines checked on
