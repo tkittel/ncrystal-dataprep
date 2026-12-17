@@ -21,9 +21,14 @@
    "need": "the Born-von Karman curve of Zn (Fig. 7 of the Zn section), digitised for the VDOS of the file: its source and temperature (the header reference is not yet reviewed)"
   },
   {
-   "search": null,
-   "publication": null,
-   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared)"
+   "search": "Phonons in zinc at 80 K, Almqvist Stedman",
+   "publication": "L. Almqvist and R. Stedman, J. Phys. F 1 (1971) 785, doi:10.1088/0305-4608/1/6/312",
+   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared) This paper has the phonon frequencies of Zn at 80K along all symmetry lines (neutron crystal spectrometer), as dispersion curves and in tables."
+  },
+  {
+   "search": "Phonon dispersion curves for zinc, McDonald Elcombe Pryor",
+   "publication": "D. L. McDonald, M. M. Elcombe and A. W. Pryor, J. Phys. C 2 (1969) 1857, doi:10.1088/0022-3719/2/10/320",
+   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared) This paper measures all branches along the three major axes of Zn (triple-axis) and fits a 17-constant force model; the abstract does not give the temperature or say whether tables are given."
   }
  ],
  "questions": [

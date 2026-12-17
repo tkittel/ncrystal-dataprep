@@ -1,9 +1,14 @@
 {
  "papers_wanted": [
   {
-   "search": null,
-   "publication": null,
-   "need": "a modern refinement of X2 Y2SiO5 (positions and anisotropic displacements, e.g. from a scintillator or laser crystal study): positions and uij to check the DFT ones and the VDOS curves (file msd 20-25% above phonondb)"
+   "search": "Crystal Growth and Structural Refinements of the Y2SiO5, Y2Si2O7 and LaBSiO5 Single Crystals, Leonyuk Belokoneva Bocelli Righi Shvanskii Henrykhson Kulman Kozhbakhteeva",
+   "publication": "N. I. Leonyuk, E. L. Belokoneva, G. Bocelli, L. Righi, E. V. Shvanskii, R. V. Henrykhson, N. V. Kulman and D. E. Kozhbakhteeva, Cryst. Res. Technol. 34 (1999) 1175, doi:10.1002/(SICI)1521-4079(199911)34:9<1175::AID-CRAT1175>3.0.CO;2-2",
+   "need": "a modern refinement of X2 Y2SiO5 (positions and anisotropic displacements, e.g. from a scintillator or laser crystal study): positions and uij to check the DFT ones and the VDOS curves (file msd 20-25% above phonondb) This paper has single crystal structure refinements of Y2SiO5 (Czochralski Cr-doped and flux-grown crystals); the abstract does not say whether the displacements are anisotropic."
+  },
+  {
+   "search": "Average and Local Structure, Debye Temperature, and Structural Rigidity in Some Oxide Compounds Related to Phosphor Hosts, Denault Brgoch Kloß Gaultois Siewenie Page Seshadri",
+   "publication": "K. A. Denault, J. Brgoch, S. D. Kloß, M. W. Gaultois, J. Siewenie, K. Page and R. Seshadri, ACS Appl. Mater. Interfaces 7 (2015) 7264, doi:10.1021/acsami.5b00445",
+   "need": "a modern refinement of X2 Y2SiO5 (positions and anisotropic displacements, e.g. from a scintillator or laser crystal study): positions and uij to check the DFT ones and the VDOS curves (file msd 20-25% above phonondb) This paper refines Y2SiO5 (among other phosphor hosts) jointly on synchrotron X-ray and neutron powder data, with atomic displacement parameters and a Debye temperature from them; the polymorph is not given in the abstract."
   },
   {
    "search": "Thermal Expansion of Y2SiO5 Single Crystals, O'Bryan Gallagher Berkstresser",
@@ -11,9 +16,14 @@
    "need": "single crystal cell of X2 Y2SiO5 (V 0.5% below the 1970 cell of the file, as quoted by Mirzai et al. 2021), and positions if given"
   },
   {
-   "search": null,
-   "publication": null,
-   "need": "any measurement of the heat capacity of Y2SiO5 below about 450K: to choose between the VDOS curves of the file and of phonondb (their Cv differ by less than 0.5% above 470K, where the data of Z. Sun et al., J. Eur. Ceram. Soc. 29 (2009) 551 start)"
+   "search": "From heat capacity to coherence in ultranarrow-linewidth solid-state optical emitters at subkelvin temperatures, Serrano Klein Marcenat Goldner Hartman Fang Le Coq Seidelin",
+   "publication": "D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B. Fang, Y. Le Coq and S. Seidelin, Phys. Rev. Applied 25 (2026) 044032, doi:10.1103/vj7j-jp9y",
+   "need": "any measurement of the heat capacity of Y2SiO5 below about 450K: to choose between the VDOS curves of the file and of phonondb (their Cv differ by less than 0.5% above 470K, where the data of Z. Sun et al., J. Eur. Ceram. Soc. 29 (2009) 551 start) This paper measures the heat capacity of a Czochralski-grown 0.1% Eu:Y2SiO5 crystal below 2.4K and, by PPMS, from 2 to 250K (Fig. 2, with a Debye-integral model)."
+  },
+  {
+   "search": "Average and Local Structure, Debye Temperature, and Structural Rigidity in Some Oxide Compounds Related to Phosphor Hosts, Denault Brgoch Kloß Gaultois Siewenie Page Seshadri",
+   "publication": "K. A. Denault, J. Brgoch, S. D. Kloß, M. W. Gaultois, J. Siewenie, K. Page and R. Seshadri, ACS Appl. Mater. Interfaces 7 (2015) 7264, doi:10.1021/acsami.5b00445",
+   "need": "any measurement of the heat capacity of Y2SiO5 below about 450K: to choose between the VDOS curves of the file and of phonondb (their Cv differ by less than 0.5% above 470K, where the data of Z. Sun et al., J. Eur. Ceram. Soc. 29 (2009) 551 start) This paper compares the Debye temperature from the displacement parameters of Y2SiO5 with low-temperature heat capacity measurements; the abstract does not say whether these are its own or tabulated."
   },
   {
    "search": "Czochralski growth of rare-earth orthosilicates (Ln2SiO5), Brandle Valentino Berkstresser",

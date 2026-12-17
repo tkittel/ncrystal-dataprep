@@ -1,9 +1,14 @@
 {
  "papers_wanted": [
   {
-   "search": null,
-   "publication": null,
-   "need": "any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature: msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower)"
+   "search": "The root-mean-square vibrational displacements of sodium and fluorine ions in sodium fluoride, Sharma",
+   "publication": "V. C. Sharma, Acta Cryst. A30 (1974) 299, doi:10.1107/S0567739474000659; erratum Acta Cryst. A31 (1975) 157, doi:10.1107/S0567739475000307",
+   "need": "any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature: msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower) This paper gives rms displacements of Na and F of 0.181 and 0.183 Aa (single crystal X-ray, room temperature; i.e. msd 0.0109 and 0.0112 Aa^2), against 0.202 Aa from the powder data of Meisalo and Merisalo 1966."
+  },
+  {
+   "search": "An X-ray diffraction study of NaF, Howard Jones",
+   "publication": "C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776, doi:10.1107/S0567739477001922",
+   "need": "any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature: msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower) This paper has single crystal X-ray data of NaF at room temperature (Ag, Mo, Cu and Co Ka) and a mean B of 0.905(25) Aa^2 for the two ions (msd 0.0115 Aa^2)."
   },
   {
    "search": "Thermal expansion of sodium fluoride and sodium bromide, Deshpande",

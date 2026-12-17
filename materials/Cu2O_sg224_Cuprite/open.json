@@ -11,9 +11,14 @@
    "need": "the structure and displacements used (COD 9007497: Cu U11 0.0190, U12 -0.00084, O U11 0.0188 Aa^2), against which the scaled VDOS curves are checked: temperature and corrections"
   },
   {
-   "search": null,
-   "publication": null,
-   "need": "a measured VDOS of Cu2O in numbers (INS of Saunders et al. 2022, Fig. 3a, or Gupta et al. 2014, Fig. 2, e.g. as data files from the authors), to replace the empirical scaling of the calculated curves"
+   "search": "Inelastic neutron scattering and lattice dynamical calculation of negative thermal expansion compounds Cu2O and Ag2O, Mittal Chaplot Mishra Bose",
+   "publication": "R. Mittal, S. L. Chaplot, S. K. Mishra and P. P. Bose, Phys. Rev. B 75 (2007) 174303, doi:10.1103/PhysRevB.75.174303",
+   "need": "a measured VDOS of Cu2O in numbers (INS of Saunders et al. 2022, Fig. 3a, or Gupta et al. 2014, Fig. 2, e.g. as data files from the authors), to replace the empirical scaling of the calculated curves This paper has another measured VDOS of polycrystalline Cu2O (triple-axis at Trombay), probably as a figure only."
+  },
+  {
+   "search": "Study of phonon dispersion relations in cuprous oxide by inelastic neutron scattering, Beg Shapiro",
+   "publication": "M. M. Beg and S. M. Shapiro, Phys. Rev. B 13 (1976) 1728, doi:10.1103/PhysRevB.13.1728",
+   "need": "a measured VDOS of Cu2O in numbers (INS of Saunders et al. 2022, Fig. 3a, or Gupta et al. 2014, Fig. 2, e.g. as data files from the authors), to replace the empirical scaling of the calculated curves This paper has the measured phonon dispersion of Cu2O at 20C (7 acoustic and 12 optical branches along three symmetry directions), from which a VDOS could be fitted; whether it is tabulated is not known."
   }
  ],
  "questions": [

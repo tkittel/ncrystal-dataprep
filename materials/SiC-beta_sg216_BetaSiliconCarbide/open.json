@@ -21,9 +21,19 @@
    "need": "their lattice parameters against temperature, seen only as digitised in the NIST Structural Ceramics Database (4.3577 Aa at 20C), which do not fit their own expansion coefficients, so not used"
   },
   {
-   "search": null,
-   "publication": null,
-   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number"
+   "search": "Solid-State Phase Transformation in Cubic Silicon Carbide, Yoo Matsunami",
+   "publication": "W. S. Yoo and H. Matsunami, Jpn. J. Appl. Phys. 30 (1991) 545, doi:10.1143/JJAP.30.545",
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This paper anneals single crystal 3C-SiC at 1800-2400C in Ar and finds the 3C to 6H transformation above 2150C (2423K)."
+  },
+  {
+   "search": "The Relationship of Alpha and Beta Silicon Carbide, Baumann",
+   "publication": "H. N. Baumann, J. Electrochem. Soc. 99 (1952) 109, doi:10.1149/1.2779671",
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This paper finds beta SiC stable to near 2100C, and its monotropic change to alpha complete after a few minutes at 2300C."
+  },
+  {
+   "search": "Polytypic transformations in silicon carbide, Jepps Page",
+   "publication": "N. W. Jepps and T. F. Page, Prog. Cryst. Growth Charact. 7 (1983) 259, doi:10.1016/0146-3535(83)90034-5",
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This review covers the polytype transformations of SiC, including those of 3C at high temperature (title only, no abstract available)."
   }
  ]
 }

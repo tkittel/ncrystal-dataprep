@@ -1,9 +1,14 @@
 {
  "papers_wanted": [
   {
-   "search": null,
-   "publication": null,
-   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower)"
+   "search": "An X-ray determination of the thermal parameters for LiF, Howard Khadake",
+   "publication": "C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296, doi:10.1107/S0567739474000623",
+   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower) This paper fits X-ray data of LiF with B 1.011 (Li) and 0.683 (F) Aa^2, i.e. msd 0.0128 and 0.0087 Aa^2 (temperature not in the abstract, presumably room temperature)."
+  },
+  {
+   "search": "Reinvestigation of the bound coherent neutron scattering lengths of lithium and its isotopes using neutron Bragg powder diffraction and neutron interferometry, Gehlhaar Fischer Lemmel Brix Kautenburger Hansen Peterson Kohlmann",
+   "publication": "F. Gehlhaar, H. E. Fischer, H. Lemmel, K. Brix, R. Kautenburger, T. C. Hansen, V. K. Peterson and H. Kohlmann, J. Phys.: Condens. Matter 37 (2025) 235703, doi:10.1088/1361-648X/add3a6",
+   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower) This paper refines neutron powder diffraction intensities of 6LiF, 7LiF and natural LiF; the abstract does not say whether displacement parameters are given."
   },
   {
    "search": "Straumanis Ievins Karlsons 1939",
@@ -33,7 +38,7 @@
   {
    "search": null,
    "publication": null,
-   "need": "any total cross section measurement of LiF in the thermal range (Li-7 enriched, to see the scattering): a better validation than Havens and Rainwater 1946"
+   "need": "any total cross section measurement of LiF in the thermal range (Li-7 enriched, to see the scattering): a better validation than Havens and Rainwater 1946. Searched in December 2026 (Crossref, OpenAlex): nothing found."
   }
  ],
  "questions": [
