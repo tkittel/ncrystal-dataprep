@@ -9,6 +9,21 @@
    "search": "On antisymmetric atomic vibrations in zinc, Merisalo Larsen",
    "publication": "Merisalo and Larsen, Acta Cryst. A 35 (1979) 325",
    "need": "neutron U11, U33 of Zn at 295K (U33/U11 2.25-2.55, as quoted by Nuss et al. 2010), to check the X-ray values of J. Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309"
+  },
+  {
+   "search": "Wyckoff 1963 Crystal Structures",
+   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008522, AMCSD 0011200)",
+   "need": "source and temperature of the cell used (a=2.6648, c=4.9467 Aa, no temperature given)"
+  },
+  {
+   "search": "Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Landolt-Börnstein III/13a",
+   "publication": "Landolt-Börnstein, Group III, vol. 13A (1981), ed. K.-H. Hellwege, J. L. Olsen, doi:10.1007/b19988",
+   "need": "the Born-von Karman curve of Zn (Fig. 7 of the Zn section), digitised for the VDOS of the file: its source and temperature (the header reference is not yet reviewed)"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared)"
   }
  ],
  "questions": [

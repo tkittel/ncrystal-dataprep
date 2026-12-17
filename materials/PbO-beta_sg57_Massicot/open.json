@@ -1,0 +1,20 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Refinement of the structure of orthorhombic PbO (massicot) by Rietveld analysis of neutron powder diffraction data, Hill",
+   "publication": "R. J. Hill, Acta Cryst. C 41 (1985) 1281, doi:10.1107/S0108270185007454 (COD 9007710)",
+   "need": "structure used and the anisotropic displacements compared (Ueq Pb 0.01355, O 0.01444 Aa^2), taken from COD 9007710: temperature and refinement"
+  },
+  {
+   "search": "Thermodynamic description of the Pb-O system, Risold Nagata Suzuki",
+   "publication": "D. Risold, J.-I. Nagata, R. O. Suzuki, J. Phase Equilib. 19 (1998) 213, doi:10.1361/105497198770342238",
+   "need": "cited in the header for the alpha-beta phase change (kept from the old header, the transition data are from NIST-JANAF): to check that it says so"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement of the phonons of beta-PbO (inelastic neutron scattering, dispersion or VDOS), not looked for beyond EXFOR: to check the VDOS curves (msd 7-12% above the Ueq of Hill 1985)"
+  }
+ ],
+ "questions": []
+}

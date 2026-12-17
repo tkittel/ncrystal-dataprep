@@ -9,6 +9,21 @@
    "search": "Structural Investigations of Lu2O3 as Single Crystal and Polycrystalline Transparent Ceramic, Guzik Pejchal Yoshikawa Ito Goto Siczek Lis Boulon",
    "publication": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327",
    "need": "refined coordinates of their single crystals (a=10.364 and 10.403 Aa), to replace the DFT positions"
+  },
+  {
+   "search": "Structure and thermal expansion of Lu2O3 and Yb2O3 up to the melting points, Pavlik Ushakov Navrotsky Benmore Weber",
+   "publication": "A. Pavlik et al., J. Nucl. Mater. 495 (2017) 385, doi:10.1016/j.jnucmat.2017.08.031",
+   "need": "the temperature of COD 1548517 (a=10.4786 Aa at 1123K, cited by the old file, negative Uiso), and their room temperature cell"
+  },
+  {
+   "search": "Brunner Widder 1964 Helvetica Physica Acta",
+   "publication": "J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964) 224, report EIR-123 (1967)",
+   "need": "sample and O subtraction of the total cross sections of Lu from Lu2O3 powders (EXFOR 21025004), used for the header note on the Lu-176 resonance"
+  },
+  {
+   "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
+   "publication": "R. L. Zimmerman, L. Q. Amaral and R. Fulfaro et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5",
+   "need": "sample and O subtraction of the total cross sections of Lu from Lu2O3 powders (EXFOR 30224021), used for the header note on the Lu-176 resonance"
   }
  ],
  "questions": [

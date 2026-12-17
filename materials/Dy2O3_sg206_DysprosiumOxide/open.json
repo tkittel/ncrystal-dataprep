@@ -1,4 +1,16 @@
 {
+ "papers_wanted": [
+  {
+   "search": "Brunner Widder 1964 Helvetica Physica Acta",
+   "publication": "J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964) 224, and report EIR-123 (1967) (EXFOR 21025002)",
+   "need": "sample and O correction of their total cross section of Dy from Dy2O3 powder, which the header quotes (6% below the 1/v absorption plus free scattering at 25 meV, 45% near 1 eV)"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any neutron diffraction measurement of the displacements of Dy and O in Dy2O3 near room temperature: the Dy msd of the file at 293K is 22% above the X-ray Ueq of Maslen et al. 1996, while the heat capacity favours the file"
+  }
+ ],
  "questions": [
   "Dy2O3: now the positions of Maslen et al. 1996. Its cell (10.6706) kept, Antic et al. 1993 give 10.6624.",
   "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?",

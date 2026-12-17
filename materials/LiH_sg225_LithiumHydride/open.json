@@ -9,6 +9,21 @@
    "search": "Isotopic effects on the thermal expansion of lithium hydride, Anderson Nasise Philipson Pretzel",
    "publication": "J. L. Anderson, J. Nasise, K. Philipson and F. E. Pretzel, J. Phys. Chem. Solids 31 (1970) 613, doi:10.1016/0022-3697(70)90195-2",
    "need": "lattice parameters of LiH and LiD versus temperature, a citable room temperature value with a DOI"
+  },
+  {
+   "search": "An x-ray and neutron diffraction analysis of lithium hydride, Calder Cochran Griffiths Lowde",
+   "publication": "R. S. Calder, W. Cochran, D. Griffiths and R. D. Lowde, J. Phys. Chem. Solids 23 (1962) 621, doi:10.1016/0022-3697(62)90522-X",
+   "need": "measured displacements of H and Li at room temperature (H msd 0.0227 Aa^2, known only as quoted by Boronat et al. 2004): to choose between the VDOS curves of the file and of phonondb"
+  },
+  {
+   "search": "Gitterdimensionen des Lithiumhydrids LiH und Lithiumdeuterids LiD, Zintl Harder",
+   "publication": "E. Zintl and A. Harder, Z. Phys. Chem. B 28 (1935) 478, doi:10.1515/zpch-1935-2843 (COD 1010895)",
+   "need": "whether a=4.085(1) of LiH (cited in the header in support of the cell) is in Aa or in kX units (4.093 Aa)"
+  },
+  {
+   "search": "A survey report on lithium hydride, Messer",
+   "publication": "C. E. Messer, A survey report on lithium hydride, Tufts University (1960), doi:10.2172/4062196 (the survey cited by NASA TM X-483)",
+   "need": "the measurement behind a=4.0834(5) Aa at room temperature, the cell of the file, known only as quoted by Smith and Miser 1963 (NASA TM X-483): its source and temperature"
   }
  ],
  "questions": [

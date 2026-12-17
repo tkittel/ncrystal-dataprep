@@ -1,4 +1,26 @@
 {
+ "papers_wanted": [
+  {
+   "search": "Monoclinic Crystal Structures of ZrO2 and HfO2 Refined from X-ray Powder Diffraction Data, Hann Suitch Pentecost",
+   "publication": "R. E. Hann, P. R. Suitch and J. L. Pentecost, J. Am. Ceram. Soc. 68 (1985) C-285, doi:10.1111/j.1151-2916.1985.tb11534.x",
+   "need": "cell, positions and displacements of HfO2 (compared, known only from COD 1528988 and as quoted in Table 1 of Pathak et al. 2020)"
+  },
+  {
+   "search": "Crystal Structure of Monoclinic Hafnia and Comparison with Monoclinic Zirconia, Ruh Corfield",
+   "publication": "R. Ruh and P. W. R. Corfield, J. Am. Ceram. Soc. 53 (1970) 126, doi:10.1111/j.1151-2916.1970.tb12052.x",
+   "need": "the cell of the file (taken from COD 9013470, V 138.30 Aa^3), against the 138.04 Aa^3 that Pathak et al. 2020 quote for it: for the choice of the cell"
+  },
+  {
+   "search": "X-ray diffraction study of Hafnia under high pressure using synchrotron radiation, Adams Leonard Russell Cernik",
+   "publication": "D. M. Adams, S. Leonard, D. R. Russell and R. J. Cernik, J. Phys. Chem. Solids 52 (1991) 1181, doi:10.1016/0022-3697(91)90052-2",
+   "need": "the cell of HfO2 at ambient pressure (V 138.36 Aa^3, in support of Ruh's cell, known only as quoted in Table 1 of Pathak et al. 2020): for the choice of the cell"
+  },
+  {
+   "search": "Phase diagram up to 105 GPa and mechanical strength of HfO2, Al-Khatatbeh Lee Kiefer",
+   "publication": "Y. Al-Khatatbeh, K. K. M. Lee and B. Kiefer, Phys. Rev. B 82 (2010) 144106, doi:10.1103/PhysRevB.82.144106",
+   "need": "the volume 138.00(16) Aa^3 that Pathak et al. 2020 quote in support of their smaller cell (how and at what conditions it was measured): for the choice of the cell"
+  }
+ ],
  "questions": [
   "HfO2: positions now from Pathak et al. 2020 (neutron and synchrotron). Their cell is 0.2% smaller in volume than those of Ruh, Hann and Adams. Ruh's kept: switch?"
  ]

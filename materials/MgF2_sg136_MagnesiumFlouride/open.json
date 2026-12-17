@@ -19,6 +19,16 @@
    "search": "Lattice dynamics of magnesium fluoride, Almairac Benoit",
    "publication": "Almairac and Benoit, J. Phys. C 7 (1974) 2614",
    "need": "measured phonon dispersion and lattice dynamics of MgF2, to check the VDOS curves (the neutron Ueq of Vidal-Valat et al. 1979 are 16% (F) and 23% (Mg) below the msd of the file at 293K)"
+  },
+  {
+   "search": "Thermal neutron scattering parameters for light nuclei (A=12 to 27), Koester Knopf Waschkowski",
+   "publication": "L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292 (1979) 95, doi:10.1007/BF01434635 (EXFOR 21660011, 21660023)",
+   "need": "temperature and sample of the MgF2 powder total cross sections used for validation (room temperature assumed)"
+  },
+  {
+   "search": "X-ray diffraction and theoretical studies of the high-pressure structures and phase transitions in magnesium fluoride, Haines Léger Gorelli Klug Tse Li",
+   "publication": "J. Haines et al., Phys. Rev. B 64 (2001) 134110, doi:10.1103/PhysRevB.64.134110 (COD 1526229)",
+   "need": "pressure of the structure in COD 1526229 (not given in the entry, cell 0.5% smaller), which is kept in the compatible list"
   }
  ],
  "questions": [

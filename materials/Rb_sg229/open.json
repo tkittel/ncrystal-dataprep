@@ -4,6 +4,11 @@
    "search": null,
    "publication": null,
    "need": "any measured Debye-Waller factor (B or msd) of Rb near room temperature: to check the msd of the VDOS curve (a 120K distribution, msd 0.176 Aa^2 at 293K)"
+  },
+  {
+   "search": "Joki Miller Evans 1955 IDO-16276",
+   "publication": "E. G. Joki, L. G. Miller and J. E. Evans, report IDO-16276 (1955), also Phys. Rev. 99 (1955) 610 (abstract), EXFOR 11443003/4",
+   "need": "sample description (purity, form, temperature) of the total cross sections of K and Rb, 9% above (K) and 13% below (Rb) the model: to tell whether the offsets come from the samples (not described in EXFOR)"
   }
  ],
  "questions": [

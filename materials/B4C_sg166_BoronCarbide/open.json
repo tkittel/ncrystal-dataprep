@@ -9,9 +9,20 @@
    "search": "Correction. The Crystal Structure of Boron Carbide, Clark Hoard",
    "publication": "H. K. Clark and J. L. Hoard, J. Am. Chem. Soc. 67 (1945) 2279",
    "need": "the correction to their 1943 structure (COD 4124697, cell used)"
+  },
+  {
+   "search": "The Crystal Structure of Boron Carbide, Clark Hoard",
+   "publication": "H. K. Clark and J. L. Hoard, J. Am. Chem. Soc. 65 (1943) 2115, doi:10.1021/ja01251a026",
+   "need": "the cell used (a=5.60, c=12.12 Aa, taken from COD 4124697): temperature, sample composition and accuracy"
+  },
+  {
+   "search": "Boron carbide, B13-xC2-y (x = 0.12, y = 0.01), Sologub Michiue Mori",
+   "publication": "O. Sologub, Y. Michiue and T. Mori, Acta Cryst. E68 (2012) i67, doi:10.1107/S1600536812033132",
+   "need": "displacements and occupancies of B12.88C1.99 (COD 2235962, compared, basis of the old Debye models): how much of their larger msd (B 0.0053, chain-end C 0.0071 Aa^2) is static disorder"
   }
  ],
  "questions": [
-  "Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each README). The old curves with the new structures are in `output/`. Cu2O uses an empirical scaling of the calculation: or the unscaled MP curves (in `output/`, msd larger)?"
+  "Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each README). The old curves with the new structures are in `output/`. Cu2O uses an empirical scaling of the calculation: or the unscaled MP curves (in `output/`, msd larger)?",
+  "B4C: the structure model: B12(CCC) as in the title, or a model closer to real boron carbide (B11C icosahedra, C-B-C chains, disorder), which needs partly occupied sites?"
  ]
 }

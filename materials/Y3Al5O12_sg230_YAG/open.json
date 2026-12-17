@@ -4,6 +4,17 @@
    "search": "The heat capacity of Y3Al5O12 from 0 to 900K, Konings van der Laan van Genderen van Miltenburg",
    "publication": "R. J. M. Konings et al., Thermochim. Acta 313 (1998) 201",
    "need": "measured heat capacity of YAG (no NIST-JANAF table), to check the VDOS curves"
+  },
+  {
+   "search": "Cation distribution and crystal chemistry of Y3Al5-xGaxO12 (0 ≤ x ≤ 5) garnet solid solutions, Nakatsuka Yoshiasa Yamanaka",
+   "publication": "A. Nakatsuka, A. Yoshiasa, T. Yamanaka, Acta Cryst. B 55 (1999) 266, doi:10.1107/S0108768198012567 (COD 2003066)",
+   "need": "structure used (the x=0 member, a=12.0062 Aa at 296K), taken from COD 2003066: refinement and displacements of that crystal"
+  },
+  {
+   "search": "Structure of YAG Crystals Doped/Substituted with Erbium and Ytterbium, Dobrzycki Bulska Pawlak Frukacz Woźniak",
+   "publication": "L. Dobrzycki, E. Bulska, D. A. Pawlak, Z. Frukacz, K. Wozniak, Inorg. Chem. 43 (2004) 7656, doi:10.1021/ic049920z (COD 4312142, 4312143)",
+   "need": "the two room temperature refinements of pure YAG, the only measured displacements compared (Ueq differ by 30-60%), taken from COD: why they differ, and which is better"
   }
- ]
+ ],
+ "questions": []
 }

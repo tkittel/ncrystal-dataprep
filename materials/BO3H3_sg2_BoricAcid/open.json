@@ -4,6 +4,16 @@
    "search": null,
    "publication": null,
    "need": "any inelastic neutron spectrum of H3BO3 (e.g. TOSCA), or a modern diffraction study of its displacements at several temperatures: to check the VDOS (msd 0.45 of the measured at 293K, 0.8 at 105K) and the factor 4 growth of the measured msd from 105 to 293K"
+  },
+  {
+   "search": "Electron density of orthoboric acid determined by X-ray diffraction at 105 K and ab initio calculations, Gajhede Larsen Rettrup",
+   "publication": "M. Gajhede, S. Larsen, S. Rettrup, Acta Cryst. B 42 (1986) 545, doi:10.1107/S0108768186097720 (COD 9007675)",
+   "need": "structure and uij of B and O at 105K, taken from COD 9007675 (old file, msd comparison at 105K in the header), and the O1 Uiso (0.123 in COD, taken as a typo for 0.0123)"
+  },
+  {
+   "search": "Boric acid as supramolecular graphite, Das Yadava Reddy Saha",
+   "publication": "Das et al., Chem. Commun. 61 (2025) 17649, doi:10.1039/d4cc05586a (COD 7134159)",
+   "need": "temperature of the measurement (COD gives 167(90)K, its volume equals that at 105K) and the uij of B and O used in the msd comparison, taken from COD"
   }
  ],
  "questions": [

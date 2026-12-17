@@ -4,6 +4,17 @@
    "search": "A time-of-flight neutron diffraction study of anharmonic thermal vibrations in SrF2, at the spallation neutron source ISIS, Forsyth Wilson Sabine",
    "publication": "J. B. Forsyth, C. C. Wilson, T. M. Sabine, Acta Cryst. A 45 (1989) 244, doi:10.1107/S0108767388011353",
    "need": "measured displacements of Sr and F (neutron), to check the VDOS curves (file 0.0070 and 0.0102 Aa^2 at 293K)"
+  },
+  {
+   "search": "Standard X-ray diffraction powder patterns, NBS Circular 539 volume 5, Swanson Ugrinic",
+   "publication": "H. E. Swanson et al., NBS Circular 539, vol. V (1955) 67, doi:10.6028/NBS.CIRC.539v5",
+   "need": "a=5.7996 Aa at 26C and density 4.277 g/cm3, cited in the header as the source of the cell: to check against the original"
+  },
+  {
+   "search": "Wyckoff 1963 Crystal Structures",
+   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9009043)",
+   "need": "structure cited in the header: source of its cell (taken to be that of NBS Circular 539, vol. V)"
   }
- ]
+ ],
+ "questions": []
 }

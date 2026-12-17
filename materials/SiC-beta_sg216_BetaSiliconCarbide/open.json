@@ -9,6 +9,21 @@
    "search": "Determination of the phonon dispersion of zinc blende (3C) silicon carbide by inelastic x-ray scattering, Serrano Strempfer Cardona Schwoerer-Böhning Requardt Lorenzen Stojetz Pavone Choyke",
    "publication": "J. Serrano et al., Appl. Phys. Lett. 80 (2002) 4360, doi:10.1063/1.1484241",
    "need": "measured phonon dispersion of 3C-SiC, to check the VDOS curves"
+  },
+  {
+   "search": "Braekken 1930 Zeitschrift für Kristallographie",
+   "publication": "H. Braekken, Z. Kristallogr. 75 (1930) 572",
+   "need": "units of a=4.348(5) Aa (COD 1010995, the old file): the header says probably kX"
+  },
+  {
+   "search": "Thermal expansion of the cubic (3C) polytype of SiC, Li Bradt",
+   "publication": "Li and Bradt, J. Mater. Sci. 21 (1986) 4366, doi:10.1007/BF01106557",
+   "need": "their lattice parameters against temperature, seen only as digitised in the NIST Structural Ceramics Database (4.3577 Aa at 20C), which do not fit their own expansion coefficients, so not used"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number"
   }
  ]
 }

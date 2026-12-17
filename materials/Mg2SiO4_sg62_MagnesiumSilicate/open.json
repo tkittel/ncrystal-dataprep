@@ -4,6 +4,16 @@
    "search": "Electron density distribution and bond critical point properties for forsterite, Mg2SiO4, determined with synchrotron single crystal X-ray diffraction data, Kirfel Lippmann Blaha Schwarz Cox Rosso Gibbs",
    "publication": "A. Kirfel et al., Phys. Chem. Miner. 32 (2005) 301, doi:10.1007/s00269-005-0468-5",
    "need": "U23 of O3 (see UPSTREAM_ERRORS.md) and the temperature of the measurement"
+  },
+  {
+   "search": "X-ray determination of electron distributions in forsterite, fayalite and tephroite, Fujino Sasaki Takeuchi Sadanaga",
+   "publication": "K. Fujino, S. Sasaki, Y. Takeuchi, R. Sadanaga, Acta Cryst. B 37 (1981) 513, doi:10.1107/S0567740881003506 (COD 9016385)",
+   "need": "structure used and its Ueq (msd comparison: Mg 0.00563, Si 0.00385, O 0.00530 Aa^2), taken from COD 9016385: temperature and refinement"
+  },
+  {
+   "search": "Takeuchi 1984 Materials Science of the Earth's Interior",
+   "publication": "Y. Takeuchi, in Materials Science of the Earth's Interior, ed. I. Sunagawa (1984), p. 191 (COD 9013093)",
+   "need": "anisotropic displacements at 298K used in the msd comparison (Mg 0.00671, Si 0.00469, O 0.00662 Aa^2, 19-25% above Fujino et al.), taken from COD 9013093"
   }
  ],
  "questions": [

@@ -5,5 +5,8 @@
    "publication": "M. Ishii, J. Hiraishi, T. Yamanaka, Phys. Chem. Miner. 8 (1982) 64, doi:10.1007/BF00309015",
    "need": "the displacements of the paper: COD 9005767 has U of 0.076-0.110 Aa^2 (see UPSTREAM_ERRORS.md), and the inversion of the sample"
   }
+ ],
+ "questions": [
+  "MgAl2O4: the file is a normal spinel, but real crystals have some inversion (COD 9007115 and 9001364: 0.24 and 0.32), which changes Bragg cross sections by about 2%. Is the note in the header enough?"
  ]
 }

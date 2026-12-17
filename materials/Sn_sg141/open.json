@@ -19,6 +19,46 @@
    "search": null,
    "publication": null,
    "need": "any measured anisotropic displacements (U11, U33) of beta-Sn near room temperature (single crystal X-ray or neutron): to check the uij and the msd of the VDOS curve (0.0199 Aa^2 at 293K)"
+  },
+  {
+   "search": "The Precision Determination of Lattice Constants by the Powder and Rotating Crystal Methods and Applications, Straumanis",
+   "publication": "M. E. Straumanis, J. Appl. Phys. 20 (1949) 726, doi:10.1063/1.1698520",
+   "need": "the cell used (a=5.83146, c=3.18129 Aa at 25C, taken from COD 9012005, converted from kX) and the sample"
+  },
+  {
+   "search": "Low-Temperature Specific Heat of Indium and Tin, Bryant Keesom",
+   "publication": "C. A. Bryant and P. H. Keesom, Phys. Rev. 123 (1961) 491, doi:10.1103/PhysRev.123.491",
+   "need": "the electronic heat capacity coefficient of white tin (1.80 mJ/(K^2 mol), from the abstract only), subtracted in the entropy check"
+  },
+  {
+   "search": "Cox Wagman Medvedev 1989 CODATA Key Values for Thermodynamics",
+   "publication": "J. D. Cox, D. D. Wagman and V. A. Medvedev, CODATA Key Values for Thermodynamics, Hemisphere, New York (1989)",
+   "need": "S(298.15K)=51.18(8) J/(K mol) of white tin, used for the entropy check and cited in the header"
+  },
+  {
+   "search": "Brovman Kagan 1966 Sov. Phys. Solid State",
+   "publication": "E. G. Brovman and Yu. Kagan, Sov. Phys. Solid State 8 (1966) 1120",
+   "need": "the theory VDOS of the old file (digitised from Fig. 4 of Barla et al. 2000, not from this paper), to cite and check it directly if the old curve is kept"
+  },
+  {
+   "search": "Mayer Kropff Granada 1981 Atomkernenergie",
+   "publication": "R. E. Mayer, F. Kropff and J. R. Granada, Atomkernenergie 39 (1981) 55",
+   "need": "sample and corrections of the total cross sections at 20C (EXFOR 30592002, validation plot): 11% above the model below the Bragg cut-off, where three other sets are 12-18% below"
+  },
+  {
+   "search": "Slow Neutron Velocity Spectrometer Studies of Cu, Ni, Bi, Fe, Sn, and Calcite, Havens Rainwater Wu Dunning",
+   "publication": "W. W. Havens Jr., L. J. Rainwater, C. S. Wu and J. R. Dunning, Phys. Rev. 73 (1948) 963, doi:10.1103/PhysRev.73.963",
+   "need": "the sample of the total cross sections (EXFOR 11795003, validation plot, between the curves with and without Bragg scattering)"
+  },
+  {
+   "search": "Interaction cross sections of certain metals with cold neutrons, Zhitarev Motorin Stepanov",
+   "publication": "V. E. Zhitarev, A. M. Motorin and S. B. Stepanov, Sov. At. Energy 50 (1981) 325, doi:10.1007/BF01121145",
+   "need": "sample and corrections of the cold neutron total cross sections (EXFOR 41323007: 4.3 barn at 0.5 meV, below the absorption of the model alone): absorption or samples?"
+  },
+  {
+   "search": "Interaction of Slow Neutrons with Cobalt and Tin, Knopf Waschkowski Aleksejevs Barkanova Tambergs",
+   "publication": "K. Knopf, W. Waschkowski, A. Aleksejevs, S. Barkanova and J. Tambergs, Z. Naturforsch. A 52 (1997) 270, doi:10.1515/zna-1997-0306",
+   "need": "their absorption cross section of Sn and the sample (EXFOR 22451016, 12% below the model below the Bragg cut-off)"
   }
  ],
  "questions": [

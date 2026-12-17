@@ -1,4 +1,11 @@
 {
+ "papers_wanted": [
+  {
+   "search": "Single Crystal X-Ray Structure of BeF2: α-Quartz, Ghalsasi Ghalsasi",
+   "publication": "P. Ghalsasi and P. S. Ghalsasi, Inorg. Chem. 50 (2011) 86, doi:10.1021/ic101248g",
+   "need": "the structure used (COD 4324085, 100K): its cell (0.13-0.17% above the ambient neutron cell of Wright et al. 1988, calibration?) and why its X-ray displacements are 2.7 times the msd"
+  }
+ ],
  "questions": [
   "BeF2: resolved. The ambient neutron Ueq of Wright et al. 1988 agree with the VDOS (13% and 5%), so the X-ray uij at 100K are too large. Keep the 100K cell (Wright's ambient cell is 0.13-0.17% smaller, calibration)?"
  ]

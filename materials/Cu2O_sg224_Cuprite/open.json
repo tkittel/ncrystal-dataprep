@@ -4,6 +4,16 @@
    "search": "The elastic constants of cuprous oxide, Hallberg Hanson",
    "publication": "Hallberg and Hanson, Phys. Status Solidi B 42 (1970) 305",
    "need": "the measured elastic constants (C44 10.9 GPa, as quoted by Gupta et al. 2014), to cite them directly"
+  },
+  {
+   "search": "Accurate structure analysis with synchrotron radiation. The electron density in Al2O3 and Cu2O, Kirfel Eichhorn",
+   "publication": "A. Kirfel and K. Eichhorn, Acta Cryst. A46 (1990) 271, doi:10.1107/S0108767389012596",
+   "need": "the structure and displacements used (COD 9007497: Cu U11 0.0190, U12 -0.00084, O U11 0.0188 Aa^2), against which the scaled VDOS curves are checked: temperature and corrections"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "a measured VDOS of Cu2O in numbers (INS of Saunders et al. 2022, Fig. 3a, or Gupta et al. 2014, Fig. 2, e.g. as data files from the authors), to replace the empirical scaling of the calculated curves"
   }
  ],
  "questions": [

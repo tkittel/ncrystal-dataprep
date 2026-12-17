@@ -1,4 +1,11 @@
 {
+ "papers_wanted": [
+  {
+   "search": "An X-ray study of the temperature dependence of the quartz structure, Kihara",
+   "publication": "K. Kihara, Eur. J. Mineral. 2 (1990) 63, doi:10.1127/ejm/2/1/0063",
+   "need": "structure and uij at 848K of the file (and at 891 and 1078K), taken from COD 9005025, 9005029 and 9005033 without reading the paper: to check them"
+  }
+ ],
  "questions": [
   "Beta-quartz: alpha-quartz phonondb curves (entropy within 0.4%, msd below the large anharmonic Ueq), old curves (entropy +8%, O msd 1.9x Ueq), or wait for MD?"
  ]

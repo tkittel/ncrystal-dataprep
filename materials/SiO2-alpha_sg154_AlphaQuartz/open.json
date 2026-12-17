@@ -1,0 +1,20 @@
+{
+ "papers_wanted": [
+  {
+   "search": "State-of-the-art high-resolution powder X-ray diffraction (HRPXRD) illustrated with Rietveld structure refinement of quartz, sodalite, tremolite, and meionite, Antao Hassan Wang Lee Toby",
+   "publication": "S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby, Can. Mineral. 46 (2008) 1501, doi:10.3749/canmin.46.5.1501 (COD 9013321)",
+   "need": "structure used and its Ueq (Si 0.0062, O 0.0109 Aa^2), taken from COD 9013321: temperature and refinement"
+  },
+  {
+   "search": "An X-ray study of the temperature dependence of the quartz structure, Kihara",
+   "publication": "K. Kihara, Eur. J. Mineral. 2 (1990) 63, doi:10.1127/ejm/2/1/0063 (COD 9005017)",
+   "need": "uij and Ueq at 298K (Si 0.0067, O 0.0126 Aa^2), quoted in the header and compared with the uij shapes, taken from COD 9005017"
+  },
+  {
+   "search": "Modulation of quartz-like GeO2 structure by Si substitution: an X-ray diffraction study of Ge1-xSixO2 (0 ≤ x < 0.2) flux-grown single crystals, Lignie Granier Armand Haines Papet",
+   "publication": "A. Lignie, D. Granier, P. Armand, J. Haines, P. Papet, J. Appl. Cryst. 45 (2012) 272, doi:10.1107/S0021889812003081 (COD 2300370)",
+   "need": "Ueq at 298K (Si 0.0069, O 0.0124 Aa^2) compared, taken from COD 2300370: is it pure SiO2 (the title covers Ge1-xSixO2 with x<0.2)?"
+  }
+ ],
+ "questions": []
+}

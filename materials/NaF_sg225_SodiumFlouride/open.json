@@ -4,6 +4,26 @@
    "search": null,
    "publication": null,
    "need": "any measurement of the Debye-Waller factors (B or msd) of Na and F in NaF at room temperature: msd to check the VDOS curves (file: Na 0.0126, F 0.0121 Aa^2 at 293K, phonondb 6-9% lower)"
+  },
+  {
+   "search": "Thermal expansion of sodium fluoride and sodium bromide, Deshpande",
+   "publication": "V. T. Deshpande, Acta Cryst. 14 (1961) 794, doi:10.1107/S0365110X61002357 (COD 9007457)",
+   "need": "cell used (a=4.634 Aa at 29.6C), taken from COD: sample and method (the paper, behind Cloudflare, was not read)"
+  },
+  {
+   "search": "Straumanis Ievins Karlsons 1939",
+   "publication": "M. Straumanis, A. Ievins, K. Karlsons (1939), as cited in NBS Circular 539, vol. I (NaF section)",
+   "need": "precision cell of NaF (4.62345 kX at 25C, 4.6328 Aa), quoted in the header only via NBS Circular 539: to cite it directly"
+  },
+  {
+   "search": "Wyckoff 1963 Crystal Structures",
+   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008679)",
+   "need": "the NaF cell of the book (4.62) and its unit: a kX value taken as Aa, as listed in UPSTREAM_ERRORS.md? The book was not checked"
+  },
+  {
+   "search": "High-pressure stability relations, crystal structures, and physical properties of perovskite and post-perovskite of NaNiF3, Shirako Shi Aimi Mori Kojitani Yamaura Inaguma Akaogi",
+   "publication": "Y. Shirako et al., J. Solid State Chem. 191 (2012) 167, doi:10.1016/j.jssc.2012.03.004 (COD 1562978)",
+   "need": "Uiso of Na and F at 300K (0.005(3), 0.012(5) Aa^2), the only measured displacements compared, taken from COD: how the NaF was measured and refined"
   }
  ],
  "questions": [

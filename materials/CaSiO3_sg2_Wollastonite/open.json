@@ -1,4 +1,16 @@
 {
+ "papers_wanted": [
+  {
+   "search": "Polysynthetically-twinned structures of enstatite and wollastonite, Ohashi",
+   "publication": "Y. Ohashi, Phys. Chem. Minerals 10 (1984) 217, doi:10.1007/BF00309314",
+   "need": "the structure used (COD 9005777, sample WO1T): temperature, sample and refinement, and displacements if given (none in COD)"
+  },
+  {
+   "search": "Refinement of the crystal structure of wollastonite-2M (parawollastonite), Hesse",
+   "publication": "K.-F. Hesse, Z. Kristallogr. 168 (1984) 93, doi:10.1524/zkri.1984.168.1-4.93",
+   "need": "anisotropic displacements of wollastonite-2M (taken from COD 9011452), used to check the msd of the VDOS curves: temperature and quality of the refinement"
+  }
+ ],
  "questions": [
   "Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each README). The old curves with the new structures are in `output/`. Cu2O uses an empirical scaling of the calculation: or the unscaled MP curves (in `output/`, msd larger)?"
  ]

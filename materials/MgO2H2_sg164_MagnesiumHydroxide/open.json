@@ -12,6 +12,7 @@
   }
  ],
  "questions": [
-  "Ca(OH)2, Mg(OH)2: measured Ueq at two temperatures give the dynamic msd: old curves give H 5-8x (Ca(OH)2) and 2.2-3.0x (Mg(OH)2), metal and O 1.7-2.1x. All phonon calculations unstable. The Mg(OH)2 phonondb curves gain little for H, so the old ones are kept. Mg(OH)2: Catti cell and positions with the uij of Desgranges 1996: accept the mix? Both need a stable calculation or INS data."
+  "Ca(OH)2, Mg(OH)2: measured Ueq at two temperatures give the dynamic msd: old curves give H 5-8x (Ca(OH)2) and 2.2-3.0x (Mg(OH)2), metal and O 1.7-2.1x. All phonon calculations unstable. The Mg(OH)2 phonondb curves gain little for H, so the old ones are kept. Mg(OH)2: Catti cell and positions with the uij of Desgranges 1996: accept the mix? Both need a stable calculation or INS data.",
+  "Mg(OH)2: keep the old VDOS curves, or use the phonondb curves (`output/MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat`) as an interim replacement (better for Mg and O, not for H)?"
  ]
 }

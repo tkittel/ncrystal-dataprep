@@ -4,6 +4,36 @@
    "search": null,
    "publication": null,
    "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower)"
+  },
+  {
+   "search": "Straumanis Ievins Karlsons 1939",
+   "publication": "M. Straumanis, A. Ievins, K. Karlsons (1939), as cited in NBS Circular 539, vol. I (LiF section)",
+   "need": "precision cell of LiF (4.0262 Aa at 25C), quoted in the header only via NBS Circular 539: to cite it directly, with its unit"
+  },
+  {
+   "search": "Determination of Crystal Densities by the Temperature of Flotation Method. Density and Lattice Constant of Lithium Fluoride, Hutchison Johnston",
+   "publication": "Hutchison and Johnston, J. Am. Chem. Soc. 62 (1940) 3165, doi:10.1021/ja01868a075",
+   "need": "cell of LiF (4.0255 Aa at 25C, as quoted in NBS Circular 539), which the kX reading of COD 9008667 matches (UPSTREAM_ERRORS.md)"
+  },
+  {
+   "search": "Moeller 1937",
+   "publication": "Moeller (1937), as cited in NBS Circular 539, vol. I (LiF section)",
+   "need": "cell of LiF (4.0286 Aa at 25C), compared only as quoted by NBS"
+  },
+  {
+   "search": "Wyckoff 1963 Crystal Structures",
+   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008667)",
+   "need": "the LiF cell of the book (4.0173) and its unit: a kX value taken as Aa, as listed in UPSTREAM_ERRORS.md? The book was not checked"
+  },
+  {
+   "search": "The Slow Neutron Cross Sections of Indium, Gold, Silver, Antimony, Lithium, and Mercury as Measured with a Neutron Beam Spectrometer, Havens Rainwater",
+   "publication": "W. W. Havens and J. Rainwater, Phys. Rev. 70 (1946) 154, doi:10.1103/PhysRev.70.154 (EXFOR 11139)",
+   "need": "transmissions of LiF powder in Al used for validation (EXFOR has them digitised from figures, with a less certain cross section scale): sample details, and why the thick and thin samples disagree above 0.5 eV"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any total cross section measurement of LiF in the thermal range (Li-7 enriched, to see the scattering): a better validation than Havens and Rainwater 1946"
   }
  ],
  "questions": [

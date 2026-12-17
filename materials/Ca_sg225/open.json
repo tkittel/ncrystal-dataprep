@@ -9,10 +9,21 @@
    "search": "Coefficients of thermal expansion for face-centered cubic and body-centered cubic calcium, Bernstein Smith",
    "publication": "B. T. Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419, doi:10.1107/S0365110X59001268",
    "need": "cells of fcc and bcc Ca against temperature (or expansion coefficients), and the purity of the sample"
+  },
+  {
+   "search": "Abdel-Kawi 1972 Atomkernenergie",
+   "publication": "A. Abdel-Kawi et al., Atomkernenergie 20 (1972) 149 (EXFOR 30467002)",
+   "need": "purity (hydrogen, oxide) and temperature of their Ca metal sample, not given in EXFOR: their total cross sections are 16% above the model below 16 meV and 17% below it from 0.1 to 1 eV"
+  },
+  {
+   "search": "Wyckoff 1963 Crystal Structures",
+   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008464, AMCSD 0011141)",
+   "need": "origin and temperature of a=5.576 Aa (old file, still listed as compatible): the book was not checked"
   }
  ],
  "questions": [
   "Ca_sg225: the VDOS is too stiff above 500K (8% at 716K, msd 17% larger), noted in the header as for K and Rb. VDOS from measured force constants (Stassis 1983, or Heiroth 1986 at 293K) in `output/`: adopt which?",
-  "Ca_sg225: Abdel-Kawi 1972 (EXFOR 30467002), the only cross sections of Ca metal, are 17% below the model from 0.1 to 1 eV. Their fit matches the old Ca scattering cross section (2.83 b), NCrystal now uses 4.27 b."
+  "Ca_sg225: Abdel-Kawi 1972 (EXFOR 30467002), the only cross sections of Ca metal, are 17% below the model from 0.1 to 1 eV. Their fit matches the old Ca scattering cross section (2.83 b), NCrystal now uses 4.27 b.",
+  "Ca_sg225: above 500K the curve is too stiff (8% at 716K, msd 18% too low). As for K and Rb: keep (done, with a note in the header) or scale to the entropy at a chosen temperature?"
  ]
 }
