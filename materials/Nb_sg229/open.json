@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Nb, Schober Dederichs, Landolt-Bornstein Group III Volume 13a, Phonon States of Elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Nb\", in K.-H. Hellwege and J. L. Olsen (eds.), Landolt-Börnstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Springer (1981) pp. 96-103, https://doi.org/10.1007/10201666_29",
+   "need": "The source of the VDOS of the file (\"at 296K\"): which measurement or force-constant model the Nb density of states comes from, at what temperature, and any tabulated DOS or force constants, to know how the curve was obtained and why it gives 16% more msd at 293 K than the model of Sears and Shelley 1991 for the DOS of Sharp 1969.",
+   "open_access": false
+  },
+  {
+   "search": "Phonon properties of niobium, molybdenum, and their alloys, Powell Martel Woods",
+   "publication": "B. M. Powell, P. Martel and A. D. B. Woods, \"Phonon properties of niobium, molybdenum, and their alloys\", Can. J. Phys. 55 (1977) 1601-1612, https://doi.org/10.1139/p77-204",
+   "need": "Born-von Karman force constants of Nb fitted to the measured phonon dispersion (and the temperature), as numbers, for an independent VDOS without digitising, to test whether the curve of the file is too soft (its msd at 293 K is 7% above the measured B of Butt et al. 1988).",
+   "open_access": false
+  },
+  {
+   "search": "The Thermodynamic Properties of Niobium, Arblaster, Journal of Phase Equilibria and Diffusion 2017",
+   "publication": "J. W. Arblaster, \"The Thermodynamic Properties of Niobium\", J. Phase Equilib. Diffus. 38 (2017) 707-722, https://doi.org/10.1007/s11669-017-0557-4",
+   "need": "Assessed low-temperature heat capacity and entropy of Nb (10 to 300 K) and the electronic coefficient gamma (and its temperature dependence from electron-phonon enhancement), as tables, to know the lattice part: the harmonic Cv of the file exceeds the measured Cp minus gamma*T by 5 to 8% with the low-temperature gamma, by 2 to 3% with half of it.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

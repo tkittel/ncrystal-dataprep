@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure is fine: cell (a 3.11, c 4.98 Aa), sites and composition are those of the cited COD 9011657 (AMCSD 0015171, Xu and Ching 1993, a 3.110, c 4.980 Aa, u 0.382), shifted by c/2 to put Al at z 1/2. Density 3.263 g/cm3 as in the CIF, measured 3.25 (Ott 1924, COD 1010514). COD 9008860 (Wyckoff 1963, a 3.111, c 4.978 Aa) agrees within 0.1%, and phonondb mp-661 (PBEsol, a 3.1137, c 4.9832 Aa, u 0.3820) agrees. Materials Project mp-661 is cited.",
+  "The VDOS is soft (OCLIMAX processing of phonondb mp-661): msd at 293 K 9% (Al) and 5% (N) above phonopy on the same force constants, and its harmonic Cv exceeds measured Cp (NIST-JANAF Al-071) by 14% at 100 K and 1.9% at 298 K. But the effect on cross sections is small: replacing both curves by the phonopy partial DOS changes the total cross section by at most 0.24% at 293 K (beyond the Bragg cut-off at 5.4 Aa, where N absorption dominates) and by at most 0.06% at 20 K. Bragg intensities change by about 0.8% at d = 1 Aa at 293 K.",
+  "No strong anisotropy: no measured uij in COD (none of the 7 Al-N entries has displacement parameters). phonondb gives Al 0.088 (above ANISO_THRESHOLD 0.05) and N 0.042 at 293 K, and adding these uij changes the coherent elastic cross section by 0.015% rms (0.04% max) at 293 K.",
+  "No AlN data in EXFOR to test against, so nothing shows a problem in the scattering lengths here.",
+  "A cheap fix (VDOS from phonondb mp-661 with the phonopy pipeline, as proposed for MgO) and header fixes can wait, or join the OCLIMAX files if those are redone together. The low-temperature Cp (also 8% below phonondb Cv at 100 K) should be checked against modern calorimetry first (papers_wanted)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (OCLIMAX processing), as found for MgO and GaSe.",
+   "evidence": "msd at 293.15 K (NCrystal): file Al 0.003522, N 0.003738 Aa^2. phonondb mp-661 (phonopy, freq_min 0.05 THz, no imaginary modes): mesh 31x31x17 Al 0.003194, N 0.003512, 45x45x25 0.003217, 0.003534, 59x59x33 0.003229, 0.003547 (file +9.1% and +5.4% against the finest mesh). phonopy partial DOS through NCrystal: Al 0.003264, N 0.003581. At 20 K: file 0.001845, 0.002384, phonondb 0.001789, 0.002339. Weight below 20 meV: file Al 0.031, N 0.014, phonondb 0.023, 0.011. Mean energies within 1.6% (file Al 51.9, N 74.9 meV, phonondb 52.8, 75.6)."
+  },
+  {
+   "what": "Harmonic Cv of the file VDOS exceeds measured Cp (Cv can not exceed Cp).",
+   "evidence": "NIST-JANAF Al-071 (AlN cr), J/(K mol AlN): Cp 5.678, 19.332, 30.097 at 100, 200, 298.15 K. File Cv 6.457 (+13.7%), 20.232 (+4.7%), 30.683 (+1.9%). phonondb mp-661 Cv 6.128 (+7.9%), 19.853 (+2.7%), 30.385 (+1.0%). Entropy at 298.15 K: JANAF 20.142, file 21.40 (+6.2%), phonondb 20.80 (+3.3%). phonondb also exceeds JANAF, so the JANAF low-temperature values need checking against the calorimetry of Sedmidubsky et al. 2009 (papers_wanted)."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) given with Kolesnikov as an author, Crossref has only Cheng and Ramirez-Cuesta. phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-661.html did not answer (phonondb is now in the NIMS Materials Data Repository). 'Structure converted with ncrystal_onlinedb2ncmat' is history. Structure reference is a DFT paper (Xu and Ching 1993, its AMCSD entry) rather than a diffraction refinement such as Schulz and Thiemann 1977. 'Aluminum' rather than 'Aluminium'. No other COD entry in the compatible list (9008860 agrees)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Al and N both on 2b (3m), U11=U22=2U12, U33 free. No measured uij: none of the COD Al-N entries (live search: 1010514, 1535440, 7234258, 9008860, 9011657 in P6_3mc, 1523095, 1536047 rock salt) has displacement parameters (7234258 and 1535440 list Uiso 0). AMCSD unreachable, its AlN entries are mirrored in COD. The single-crystal refinement of Schulz and Thiemann 1977 is not in COD (papers_wanted). phonondb mp-661 (PBEsol, 45x45x25 mesh, no imaginary modes): U33 > U11 on both sites, Al 0.088, N 0.042 at 293.15 K, 0.058 and 0.027 at 20 K. Effect of these uij on the coherent elastic cross section 0.015% rms (0.04% max) at 293 K, 0.009% rms at 20 K.",
+  "uij": [
+   { "source": "phonondb mp-661 (PBEsol, 293.15 K)", "site": "Al", "anisotropy": 0.088 },
+   { "source": "phonondb mp-661 (PBEsol, 293.15 K)", "site": "N", "anisotropy": 0.042 },
+   { "source": "phonondb mp-661 (PBEsol, 20 K)", "site": "Al", "anisotropy": 0.058 },
+   { "source": "phonondb mp-661 (PBEsol, 20 K)", "site": "N", "anisotropy": 0.027 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonopy files of phonondb mp-661 (2018 version), grid up to 107 meV. Against phonopy on phonondb mp-661 (current PBEsol version, no imaginary modes): msd at 293.15 K file Al 0.003522, N 0.003738 Aa^2, phonondb 0.003229, 0.003547 (59x59x33 mesh, still rising by about 0.4% per mesh step), file +9.1% and +5.4%. At 20 K file +3.1% and +1.9%. Mean energy file Al 51.9, N 74.9 meV, phonondb 52.8, 75.6 meV. Excess file weight is at low energy (below 20 meV 1.3 times phonondb). Harmonic Cv per mol AlN at 100, 200, 298.15 K: file 6.457, 20.232, 30.683, phonondb 6.128, 19.853, 30.385, NIST-JANAF Al-071 Cp 5.678, 19.332, 30.097 J/(K mol) (file +13.7%, +4.7%, +1.9%).",
+ "validation": [
+  { "data": "no AlN data in EXFOR: searched \\bALN\\b, AL-N\\b, NITRIDE, ALUMIN.*NITR, 13-AL-CMP and 7-N-CMP with any process and energy. Only MeV data (Finlay 1993 N total from AlN, Schrewe 2000 kerma, Petler 1985 elastic), and 13-AL-CMP of Rayburn 1965 is Al2O3", "source": "EXFOR 13569004, 22507002, 12973003 (MeV only)", "access": "open" },
+  { "data": "heat capacity and entropy of AlN (cr), 0 to 3000 K", "source": "NIST-JANAF table Al-071", "access": "open" },
+  { "data": "heat capacity of AlN from 2 to 300 K (relaxation calorimetry)", "source": "Sedmidubsky et al., J. Therm. Anal. Calorim. 95 (2009) 403, https://doi.org/10.1007/s10973-008-9246-1", "access": "paper" },
+  { "data": "phonon density of states of AlN from inelastic neutron scattering, and thermal properties derived from it", "source": "Nipko and Loong, Phys. Rev. B 57 (1998) 10550, https://doi.org/10.1103/PhysRevB.57.10550", "access": "paper" },
+  { "data": "measured displacement parameters of Al and N at room temperature (single-crystal X-ray)", "source": "Schulz and Thiemann, Solid State Commun. 23 (1977) 815, https://doi.org/10.1016/0038-1098(77)90959-0", "access": "paper" }
+ ]
+}

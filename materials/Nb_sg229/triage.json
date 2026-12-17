@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure, cell and density are fine: bcc, a 3.3004 Aa, density 8.583 g/cm3 as in the cited entry (COD 9008546, same as AMCSD 0011224) and within 0.02% of the Ling et al. 2010 room temperature value (3.30121). The single site (2a, m-3m) is isotropic by symmetry, so uij play no role.",
+  "The VDOS looks a few % too soft: its msd at 293 K is 7% above the measured B of Butt et al. 1988 and 16% above the Sears and Shelley 1991 model, its low-temperature Debye temperature is 254 K against the calorimetric 275 K, and its harmonic Cv exceeds the measured lattice Cp once the full electronic part is removed. How much depends on the electronic coefficient at 100 to 300 K (electron-phonon enhancement of Nb is about 1): with half the low-temperature gamma the excess is only 2 to 3%.",
+  "The effect on cross sections is small: 7% more msd changes Bragg intensities by 3.5% at d 0.7 Aa and less at larger d, and the total cross section at 0.1 to 10 eV by under 0.1%. So the file can wait for a later curation, with a VDOS from published force constants checked against calorimetry and diffraction.",
+  "The header needs work (title line, phase range, no Materials Project entry, one source cited twice, no say on how the curve was taken from Landolt-Boernstein), without effect on physics.",
+  "Epithermal total cross sections disagree among themselves by up to 8% (Endo 2022 7% above NCrystal, Wang 2011 equal to it): a question for NCrystal's element data of Nb, not for this file."
+ ],
+ "problems": [
+  {
+   "what": "VDOS probably a few % too soft (msd at 293 K too large).",
+   "evidence": "File msd at 293.15 K 0.006645 Aa^2 (B 0.525). Measured B at 293 K 0.49(2) (Butt et al. 1988, msd 0.00621): file 7% above. Sears and Shelley 1991 model from the DOS of Sharp 1969: B 0.451, file 16% above (that paper says measured B of Nb exceed its model by 7%). Harmonic Cv of the file against NIST-JANAF Nb-002 Cp (J/(K mol)): 100 K 17.40/17.44, 200 K 22.65/23.09, 298.15 K 23.87/24.69. Entropy 12.22/12.56, 26.40/26.88, 35.72/36.46. Removing gamma*T with the low-temperature gamma 7.8 mJ/(K^2 mol) and the dilation term (0.26 at 298 K, from alpha 7.3e-6/K and bulk modulus 170 GPa) gives lattice Cv 16.57, 21.35, 22.11: the file is 0.8 to 1.8 above, and matching the entropy needs phonon energies 2.6, 4.9 and 6.9% higher (msd at 293 K 5 to 12% lower). With half that gamma (no electron-phonon enhancement) the file is 0.4 to 0.6 above, needing 0.3 to 1.8% higher energies. Low-temperature Debye temperature of the file (Cv at 5 to 10 K, from NCrystal's quadratic extension below the first point at 5.17 meV) 254 K, against the calorimetric 275 K. Assessed gamma and Cp (Arblaster 2017) are requested to settle it."
+  },
+  {
+   "what": "Source and processing of the VDOS not stated.",
+   "evidence": "The header says only \"VDOS curve at 296K taken from\" Landolt-Boernstein III/13a, without chapter, authors, figure or how the curve was obtained (digitised or from tabulated force constants). Crossref: the Nb chapter is H. R. Schober and P. H. Dederichs, pp. 96-103, https://doi.org/10.1007/10201666_29. Its curve ends at 26.88 meV (6.50 THz), the maximum frequency also used by Sears and Shelley for the DOS of Sharp 1969, but gives 16% more msd than their model."
+  },
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Niobium (bcc)\" (no formula, cubic, SG-229 / Im-3m). No phase range (bcc from 0 K to the melting point at 2750 K, NIST-JANAF Nb-004). The structure source AMCSD 0011224 has no address, and the \"Additional reference\" COD 9008546 is the same entry (its CIF has _database_code_amcsd 0011224), so one source is cited twice, without the usual \"Structure converted from:\" layout. No Materials Project entry: mp-75 matches (same pattern, cell 0.5% larger). Landolt-Boernstein spelt Landolt-B\"ornstein, DOI without https://dx.doi.org/. Lines 5 and 6 have 81 characters."
+  },
+  {
+   "what": "Possibly too small scattering cross section of Nb in NCrystal's element data (data discrepant, for the element data, not this file).",
+   "evidence": "NCrystal uses b 7.054 fm (bound 6.255 b, free 6.12 b). Endo et al. 2022 (EXFOR 23605003, 10 mm plate, uncertainties 1.6%) give 6.78 b at 1 eV and 6.66 b at 3 eV, 7 to 8% above NCrystal at 0.1 to 10 eV (the 3 mm plate, 23605002, the same). Dilg 1974 (20602019) gives 6.41(4) b at 18.8 eV, 4% above, and a free cross section of 6.37(4) b (20602018). Koester 1971 measured b 7.11(4) fm (20758005), cross section 1.6% above. But Wang et al. 2011 (31668002, 2 to 4%) and Wu et al. 1947 (11751021) agree within 1% at 0.1 to 10 eV, Serpa 1970 (10404006) is 1 to 3% above, Meaze 2011 (30828002) 2.5% below and Adib 1981 (30591002) 8% below."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Nb on 2a (0,0,0) with site symmetry m-3m: isotropic by symmetry for every source. The COD search (7 entries with only Nb) has two lattice studies without displacements (9008546 Wyckoff, the cited one, and 1539041 Roberge 1975, a 3.3063, which looks too large for 4.2 to 300 K), fcc NbN-type Nb from theory (1534903) and Nb phases of Rietveld refinements (4000948, 4000950, 4001053 Ling et al. 2009-2010, Uiso 0.019 Aa^2 at room temperature and 0.043 to 0.054 near 1270 K, and 4111969, Uiso 0.011 fixed, nanostructured Nb in MgH2), none usable. AMCSD 0011224 is COD 9008546. phonondb has no Nb, and Materials Project has no phonons for mp-75 (the API returns none).",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "Nb", "anisotropy": 0.0 },
+   { "source": "Butt et al. 1988, recommended B at 293 K from diffraction (isotropic)", "site": "Nb", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS from Landolt-Boernstein III/13a (Schober and Dederichs 1981, Nb chapter), 296 K, 5.17 to 26.88 meV, mean energy 18.0 meV. phonondb has no Nb and Materials Project no phonons for mp-75, so compared with measurements: msd at 293.15 K 0.006645 Aa^2 (B 0.525), at 20 K 0.001500. Measured B at 293 K 0.49(2) (Butt et al. 1988, file 7% above), model of Sears and Shelley 1991 from the DOS of Sharp 1969 0.451 (file 16% above). Harmonic Cv against NIST-JANAF Nb-002 Cp (J/(K mol)): 100 K 17.40/17.44, 200 K 22.65/23.09, 298.15 K 23.87/24.69, entropy 12.22/12.56, 26.40/26.88, 35.72/36.46. Below the total Cp everywhere, but above the lattice part with the full low-temperature gamma (7.8 mJ/(K^2 mol)), by 5% at 100 K and 8% at 298 K. Low-temperature Debye temperature of the file 254 K, calorimetric 275 K. All indicators point to a curve a few % too soft, by an amount set by the electronic part.",
+ "validation": [
+  { "data": "total cross section 10 meV to 449 eV, 3 mm and 10 mm plates (Endo 2022): 1.06 to 1.08 of NCrystal at 0.1 to 10 eV", "source": "EXFOR 23605002, 23605003 (transmissions 23605004, 23605005)", "access": "open" },
+  { "data": "total cross section 55 meV to 395 eV (Wang 2011): 0.97 to 1.00 of NCrystal at 0.05 to 10 eV", "source": "EXFOR 31668002", "access": "open" },
+  { "data": "total cross section 1.2 meV to 2.2 eV, natural Nb (Serpa 1970): 1.01 at 0.1-1 eV, 1.03 at 1-2 eV, 0.64 to 0.79 below 0.1 eV (Bragg region, sample dependent)", "source": "EXFOR 10404006", "access": "open" },
+  { "data": "total cross section 8 meV to 24 keV (Wu, Rainwater and Havens 1947, Cb metal 19.37 g/cm2): 0.97 to 1.00", "source": "EXFOR 11751005, 11751021", "access": "open" },
+  { "data": "total cross section of Nb powder 2.3 meV to 2.2 eV at 293 K and other temperatures (Adib 1981): 0.92 at 0.1 to 2 eV", "source": "EXFOR 30591002-30591004", "access": "open" },
+  { "data": "total cross section at 18.8 eV 6.41(4) b and derived free scattering cross section 6.37(4) b (Dilg 1974): 1.04", "source": "EXFOR 20602019, 20602018", "access": "open" },
+  { "data": "total cross section 1.3 to 46 eV (Meaze 2011): 0.96 to 0.98, and 3 to 319 eV (Pilcher 1955): 1.08", "source": "EXFOR 30828002, 11909002", "access": "open" },
+  { "data": "coherent scattering length 7.11(4) fm (Koester 1971) and 7.08 fm (Rauch 1976), against 7.054 in NCrystal", "source": "EXFOR 20758005, 20762004", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Nb-002 (crystal)", "access": "open" },
+  { "data": "measured B at 293 K, 0.49(2) Aa^2 (recommended average of diffraction measurements)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from a model of the DOS of Sharp 1969 at any temperature, 0.45(1) Aa^2 at 293 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion and Born-von Karman force constants of Nb (inelastic neutron scattering)", "source": "Powell, Martel and Woods, Can. J. Phys. 55 (1977) 1601", "access": "paper" },
+  { "data": "assessed heat capacity, entropy and electronic coefficient of Nb", "source": "Arblaster, J. Phase Equilib. Diffus. 38 (2017) 707", "access": "paper" }
+ ]
+}

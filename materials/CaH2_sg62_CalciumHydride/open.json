@@ -3,13 +3,19 @@
   {
    "search": "Structure and vibrational spectra of calcium hydride and deuteride, Wu Zhou Udovic Rush Yildirim",
    "publication": "H. Wu, W. Zhou, T. J. Udovic, J. J. Rush and T. Yildirim, J. Alloys Compd. 436 (2007) 51-55, https://doi.org/10.1016/j.jallcom.2006.07.042",
-   "need": "neutron structure of CaD2 (D positions, displacements, temperatures) to check the X-ray H positions and the anisotropy, and the neutron vibrational spectra of CaH2 and CaD2 to test the VDOS (phonondb cell 8.6% too small in volume)",
+   "need": "neutron vibrational spectra of CaH2 and CaD2 to test the VDOS (phonondb cell 8.6% too small in volume), and the neutron structure of CaD2 with its displacements and temperatures, as a second measurement of the anisotropy (COD 7200685 gives 0.53 to 0.66, phonondb 0.11 to 0.21)",
    "open_access": false
   },
   {
    "search": "Calcium hydride and deuteride studied by neutron diffraction and NMR, Andresen Maeland Slotfeldt-Ellingsen",
    "publication": "A. F. Andresen, A. J. Maeland and D. Slotfeldt-Ellingsen, J. Solid State Chem. 20 (1977) 93-101, https://doi.org/10.1016/0022-4596(77)90055-X",
-   "need": "neutron positions and thermal parameters (anisotropic if given) of H and D with their temperatures, as measured uij for the H sites (COD 4103660 has only Uiso for H)",
+   "need": "temperature and thermal parameters (anisotropic if given) of the neutron refinements of CaH2 and CaD2: COD 1527087 has only the CaD2 positions, with no displacements, no temperature and no uncertainties, and its cell is 1% smaller in volume than at 298 K (COD 7200685), so it may be a low-temperature measurement",
+   "open_access": false
+  },
+  {
+   "search": "Structural and electrical properties of calcium and strontium hydrides, Verbraeken Suard Irvine",
+   "publication": "M. C. Verbraeken, E. Suard and J. T. S. Irvine, J. Mater. Chem. 19 (2009) 2766, https://doi.org/10.1039/b820173k",
+   "need": "how the anisotropic displacements of CaD2 (COD 7200685, neutron, 298 K, strongly anisotropic, unlike phonondb) were refined and how reliable they are, the H content of the sample (D2 occupancy 0.926), and any other temperatures",
    "open_access": false
   },
   {

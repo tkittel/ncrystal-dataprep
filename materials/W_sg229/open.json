@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Crocombette Notargiacomo Marinica, Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature, J Phys Condens Matter 2015",
+   "publication": "J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica, \"Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature\", Journal of Physics: Condensed Matter 27 (2015) 165501, https://doi.org/10.1088/0953-8984/27/16/165501",
+   "need": "What the W curve of Fig. 2, digitised for the VDOS of the file, is: method (empirical potential, which one, or DFT), temperature, and the energy axis with its units. The digitised curve ends at 22.7 meV and its peaks lie 1.22 to 1.27 times below those of DFT and of the measured dispersion (maximum near 27.9 meV), so the msd at 293 K is 21% above diffraction. Is the curve itself soft, or was the axis calibration of the digitisation wrong?",
+   "open_access": false
+  },
+  {
+   "search": "Lattice vibrations in tungsten at 22 C studied by neutron scattering, Larose Brockhouse, Canadian Journal of Physics 1976",
+   "publication": "A. Larose and B. N. Brockhouse, \"Lattice vibrations in tungsten at 22 °C studied by neutron scattering\", Canadian Journal of Physics 54 (1976) 1819-1823, https://doi.org/10.1139/p76-215",
+   "need": "Tabulated Born-von Karman force constants (or phonon frequencies) of W at room temperature, to compute a measured VDOS and msd without digitising, and to confirm the Materials Project pheasy phonons of mp-91 (maximum 27.8 meV, msd 0.00207 Aa^2 at 293 K) as the replacement for the too soft VDOS of the file.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

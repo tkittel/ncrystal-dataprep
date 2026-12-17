@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "The scattering cross section is right: NCrystal's free-atom value 0.650 b (bound 0.683 b, from b = 1.909 fm and sigma_inc = 0.225 b) agrees within 0.5% with the two most precise measurements, Krohn and Ringo 1966 (0.647(3) b) and Haddock et al. 2019 (0.648(6) b free, 0.683(5) b bound). Absorption 0.675 b is the value recommended by Mughabghab 2006, 0.675(9) b.",
+  "Composition and the 273.15 K, 1 atm density are right. The remaining issues (default temperature 293.15 K with a 273.15 K density, an outdated header) are the same as in He_Gas_STP and the other gas files, and documented in the header: cheap to fix together with He_Gas_STP if that is curated, but no reason on their own to curate Ar for 5.0.0."
+ ],
+ "problems": [
+  {
+   "what": "Density for 273.15 K but no temperature set, so at NCrystal's default 293.15 K the number density is 7.3% above that of an ideal gas at 1 atm. An @TEMPERATURE section with default 273.15 would make the file consistent.",
+   "evidence": "createInfo gives temperature 293.15 K and 1.78229 kg/m3, while gasmix::Ar/0C/1atm gives 1.782266 kg/m3 at 273.15 K and gasmix::Ar 1.660672 kg/m3 at 293.15 K. The header does say the density is for 273.15 K and 1 atm."
+  },
+  {
+   "what": "Header outdated and not in the style of the library: it says the density must be changed by hand (NCrystal v2.7.0), the title line is only 'Argon gas.', and it spells 'gasses'.",
+   "evidence": "gasmix:: (CHANGELOG v3.2.0, 2022) and the density cfg parameter (e.g. 'Ar_Gas_STP.ncmat;density=0.9333x') do this now. docs/ncmat_style.md wants the name with formula on the first line."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Free gas model (freegas), right for a dilute monatomic gas at 273 K and 1 atm. Composition (pure natural Ar) is right. Density 1.78229 kg/m3 is the ideal gas at 273.15 K and 1 atm with M = 39.948 g/mol (1.782281 with CODATA 2018 R, 5 ppm off). Real-gas effects at 0 C and 1 atm raise the density by about 0.1% (estimate from a second virial coefficient near -22 cm3/mol), and interatomic correlations change the scattering by a similar amount: both negligible. No phonondb (not a crystal). Monatomic ideal gas, so no heat capacity check is useful.",
+ "validation": [
+  { "data": "total cross section of Ar gas, 0.075 to 6.2 eV (filter-edge points). NCrystal (293.15 K) over measured: 0.98 to 1.02 from 0.8 eV up (mean 1.006), 1.00 at 0.075 eV, but 1.03 to 1.07 at 0.19 to 0.58 eV (points without filter or with In and Te filters, perhaps higher-order contamination)", "source": "EXFOR 10017004 (Rorer et al. 1969)", "access": "open" },
+  { "data": "free-atom scattering cross section 0.638(6) b, derived from the same data", "source": "EXFOR 10017008 (Rorer et al. 1969)", "access": "open" },
+  { "data": "free-atom scattering cross section 0.647(3) b at thermal energies", "source": "EXFOR 11417005 (Krohn and Ringo 1966)", "access": "open" },
+  { "data": "free and bound scattering cross sections 0.648(6) b and 0.683(5) b, relative to Ne, gas at about 1.85 atm", "source": "EXFOR 23747003 (Haddock et al. 2019)", "access": "open" },
+  { "data": "total cross section of Ar gas at 50 atm, 5.2 to 790 eV (errors 1 to 3%): NCrystal over measured 0.96 to 0.99 (mean 0.974), and thermal sigma_s 0.649 to 0.669 b and b = 1.865 to 1.908 fm derived with different assumptions on the neutron-electron interaction", "source": "EXFOR 41422002, 41422003 and 41422004 (Enik et al. 2003)", "access": "open" },
+  { "data": "total cross section of Ar gas, 2 to 25 meV: NCrystal (293.15 K) over measured 1.02 to 1.08 (mean 1.049), with derived sigma_s 0.620(20) b and sigma_abs 0.640(10) b", "source": "EXFOR 21227008, 21227009 and 21227010 (Genin et al. 1963)", "access": "open" },
+  { "data": "total cross section of Ar gas, 0.012 to 13 eV (scatter about 5%, no errors given): NCrystal over measured mean 0.97", "source": "EXFOR 11150006 (Melkonian 1949)", "access": "open" },
+  { "data": "recommended sigma_abs 0.675(9) b, sigma_s 0.656(3) b, b = 1.909(6) fm", "source": "EXFOR V1001111 (Mughabghab 2006)", "access": "open" },
+  { "data": "UCN total cross section normalised to the mean gas velocity, 4.27(4) b (of which 3.74 b assumed absorption): NCrystal gives 4.39 b at 297 K", "source": "EXFOR 23198004 and 23198009 (Serebrov et al. 2013)", "access": "open" },
+  { "data": "thermal absorption cross section 0.62(4) b", "source": "EXFOR 21362004 (Colmer and Littler 1950)", "access": "open" },
+  { "data": "sample conditions and corrections of the Rorer et al. measurement (gas temperature, higher-order contamination at 0.19 to 0.58 eV)", "source": "Rorer et al., Nucl. Phys. A 133 (1969) 410", "access": "paper" },
+  { "data": "analysis of the epithermal Ar cross section with the neutron-electron term and the atomic form factor, which may make the eV cross section about 2% higher than the thermal one", "source": "Enik et al., Phys. At. Nucl. 66 (2003) 56", "access": "paper" }
+ ]
+}

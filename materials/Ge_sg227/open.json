@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Flubacher Leadbetter Morrison, The heat capacity of pure silicon and germanium and properties of their vibrational frequency spectra, Phil Mag 1959",
+   "publication": "P. Flubacher, A. J. Leadbetter and J. A. Morrison, \"The heat capacity of pure silicon and germanium and properties of their vibrational frequency spectra\", Philosophical Magazine 4 (1959) 273-294, https://doi.org/10.1080/14786435908233340",
+   "need": "Measured Cp of Ge from 2 to 300 K (tables), to compare with the harmonic Cv of the VDOS of the file at about 20, 100 and 200 K (file 0.92, 13.74, 20.78 J/(K mol)). NIST-JANAF has no Ge table and the NIST WebBook only the entropy at 298.15 K.",
+   "open_access": false
+  },
+  {
+   "search": "Nelin Nilsson, Phonon anharmonicity of germanium in the temperature range 80-880 K, Phys Rev B 1974",
+   "publication": "G. Nelin and G. Nilsson, \"Phonon anharmonicity of germanium in the temperature range 80-880 K\", Physical Review B 10 (1974) 612-620, https://doi.org/10.1103/PhysRevB.10.612",
+   "need": "Measured phonon DOS or frequency shifts of Ge near room temperature (tables if given), to see how much the 80 K VDOS of the file (Nelin and Nilsson 1972) softens at 293 K. The CODATA entropy suggests about 1%, the measured Debye-Waller factor (Butt et al. 1988) a 4% larger msd than the file.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is about 20% too soft in energy: its peaks (15.2, 20.7 meV) and end (22.7 meV) lie 1.22 to 1.27 times below those of Materials Project phonons (19.4, 26.1, 27.8 meV) and of the measured maximum (6.74 THz, 27.9 meV, Sears and Shelley 1991).",
+  "So the msd at 293 K is 0.00277 Aa^2, 21% above the measured 0.0023(1) (Butt et al. 1988) and 34 to 36% above Materials Project phonons and the Sears and Shelley model. The harmonic Cv at 100 K is 16% above the measured Cp.",
+  "This matters for Bragg scattering: with the VDOS scaled to the measured entropy, the coherent elastic cross section at 293 K rises by 16% at 0.6 Aa and 6% at 1 Aa. Total cross sections change by under 2% (absorption dominates at long wavelengths), so EXFOR can not show it.",
+  "The fix is cheap: Materials Project pheasy phonons of mp-91 agree with NIST-JANAF (Cv 16.32 against Cp 16.03 J/(K mol) at 100 K) and with the Sears and Shelley model (msd 0.00207 against 0.00204 Aa^2).",
+  "Structure, cell and density are fine. The single site (2a, m-3m) is isotropic by symmetry, so uij play no role."
+ ],
+ "problems": [
+  {
+   "what": "VDOS about 20% too soft in energy, so msd too large and Debye-Waller factors too small.",
+   "evidence": "msd at 293.15 K: file 0.002768 Aa^2 (B 0.218), measured B 0.18(1) at 293 K (Butt et al. 1988, from three studies, msd 0.00228), Sears and Shelley 1991 model (Table 1, W from the measured dispersion) B 0.161 (0.00204), Materials Project pheasy phonons of mp-91 (phonopy, 41x41x41 mesh, no imaginary modes) 0.00207. At 20 K: file 0.000737, MP 0.000627, model 0.000614. Moments of the VDOS (<E^-2>, <E^-1>, <E>, <E^2>, as energies) are 1.16, 1.17, 1.19 and 1.20 times larger for MP than for the file. Harmonic Cv against NIST-JANAF W-002 Cp (J/(K mol)): 100 K 18.40/16.03, 200 K 23.05/22.49, 298.15 K 24.06/24.30. The electronic part (gamma 1.3 mJ/(K^2 mol), Kittel's table) is only 0.13 at 100 K. Harmonic entropy 12.81/9.61, 27.45/23.27, 36.88/32.66: matching it needs phonon energies 14 to 20% higher (compare.softening, 100 to 298 K), giving msd 0.00195 to 0.00216 at 293 K."
+  },
+  {
+   "what": "Origin of the VDOS unclear: digitised by hand from a figure of a thermal conductivity paper, probably from empirical-potential molecular dynamics.",
+   "evidence": "Header: engauge, Fig. 2 of Crocombette et al. 2015, and the header itself says the paper finds the curve not perfect at higher frequencies. The abstract says the work uses empirical-potential molecular dynamics and DFT for W and Zr above 500 K. The Zr curve of the same paper (Zr_sg194, Fig. 1) also ends at 22.9 meV, close to the 22.7 meV of the W curve, so a mistake in the axis calibration of the digitisation is possible too. The paper is closed access (OpenAlex, no repository copy)."
+  },
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Tungsten (W). BCC.\" (should be like Tungsten (W, bcc, cubic, SG-229 / Im-3m)). No phase range (bcc from 0 K to the melting point, 3680 K in NIST-JANAF W-001). AMCSD 0011236 has no address and is the same entry as the \"Additional reference\" COD 9008558 (its CIF has _database_code_amcsd 0011236), so one source is cited twice. Wyckoff reference without title. No Materials Project entry: mp-91 matches (same powder pattern, cell 0.2% larger). Authors as \"Jean-Paul Crocombette et al\" (Crossref: Jean-Paul Crocombette, Paul Notargiacomo, M-C Marinica). Lines 5, 6, 12 and 13 have 81 to 86 characters."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, W on 2a (0,0,0) with site symmetry m-3m: isotropic by symmetry for every source. COD (mirror qiserver.ugr.es, the main site timed out) has 45 entries with only W: the bcc ones are lattice studies without displacements (9008558 Wyckoff 1963, cited, a 3.16469, 9006486-9006520 Dubrovinsky and Saxena 1997, 298 to 3548 K, a 3.1648 at 298 K, 9011609-9011611 Davey 1925, 9012433 Jette and Foote 1935), the others are W in other compounds or phases (A15 W 9008583, fcc W from theory 1534935). AMCSD 0011236 is COD 9008558. phonondb has no W, Materials Project pheasy phonons of mp-91 give an isotropic tensor, as they must.",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "W", "anisotropy": 0.0 },
+   { "source": "Materials Project mp-91 pheasy phonons (DFT, 293.15 K)", "site": "W", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by hand (engauge) from Fig. 2 of Crocombette, Notargiacomo and Marinica, J. Phys.: Condens. Matter 27 (2015) 165501 (method and temperature of the curve not stated in the header), 4.3 to 22.7 meV, peaks 15.2 and 20.7 meV, mean energy 16.6 meV. phonondb has no W, so compared with Materials Project pheasy phonons of mp-91 (cell a 3.1556 Aa, 0.3% below the file, no imaginary modes): maximum 27.8 meV, peaks 19.4 and 26.1 meV, mean energy 19.8 meV. msd (Aa^2), file / MP / Sears and Shelley 1991 model: 20 K 0.000737 / 0.000627 / 0.000614, 293.15 K 0.002768 / 0.002073 / 0.002037. Measured at 293 K (Butt et al. 1988): 0.00228(13), file 21% above. Harmonic Cv (J/(K mol)), file / MP / NIST-JANAF W-002 Cp: 100 K 18.40 / 16.32 / 16.03, 200 K 23.05 / 22.28 / 22.49, 298.15 K 24.06 / 23.69 / 24.30. Entropy file / MP / JANAF: 12.81 / 10.02 / 9.61, 27.45 / 23.72 / 23.27, 36.88 / 32.93 / 32.66. MP agrees with calorimetry within 2 to 4% (gamma of W small, 1.3 mJ/(K^2 mol)), the file does not. Effect of scaling the file's VDOS by 1.19 (the entropy result): msd at 293 K 0.00198, coherent elastic cross section +16% at 0.6 Aa, +6% at 1 Aa, +2% at 2 Aa, total scattering within 0.2% above the Bragg cut-off (4.48 Aa) and 1% below it at 293 K (2% at 600 K).",
+ "validation": [
+  { "data": "total cross section 15 meV to 1 eV, 29.2 g/cm2 plates (Havens 1947): median 1.006 of NCrystal below 0.1 eV (0.96 to 1.06), 1.047 at 0.1 to 1 eV (1.01 to 1.10). Above 1 eV the resonances of W-182 (4.15 eV), W-183 (7.6 eV) and W-186 (18.8 eV) dominate, which NCrystal does not model", "source": "EXFOR 12184002", "access": "open" },
+  { "data": "total cross section 2 meV to 0.29 eV, EN in MeV (Schmunk 1960): median 1.008 below 0.1 eV, 1.06 at 0.1 to 0.29 eV, Bragg cut-off at 4.08 meV seen. Below it absorption (45 to 65 b) swamps the 1.7 b of scattering, so no test of the VDOS", "source": "EXFOR 11634007", "access": "open" },
+  { "data": "total cross section at 0.57 meV and 1.26 eV (Knopf 1987): 0.93 and 1.06 of NCrystal, and b_coh 4.86(2) fm (as NCrystal)", "source": "EXFOR 22045007, 22045002", "access": "open" },
+  { "data": "coherent scattering length 4.77(5) fm (Koester 1969), and recommended values (Mughabghab 2006): capture 18.4(3) b, scattering 4.77(13) b, b_coh 4.86(2) fm, against 18.3, 4.60 and 4.86 in NCrystal. The 4 to 6% excess of measured totals at 0.1 to 1 eV fits the capture tail of the 4.15 eV resonance, which is not 1/v, plus the 4% larger scattering", "source": "EXFOR 20812004, V1002397", "access": "open" },
+  { "data": "total cross section 25 meV to 100 eV (Kim 2003): uncertainties 9 to 17 b, as large as the values, not usable", "source": "EXFOR 31581002", "access": "open" },
+  { "data": "single points: 1.25 meV (Mezentseva 2006, 1.12 of NCrystal, below the Bragg cut-off, absorption 82 of 84 b) and 25.3 meV (Antonov 1978, derived, 0.885)", "source": "EXFOR 41491002, 41584004", "access": "open" },
+  { "data": "total cross sections and transmissions in the resonance region only, from 2 to 18 eV upwards (Selove 1951, Schwartz 1956, Harvey 1958 and 1980, Paradela 2018): not comparable with NCrystal, transmissions not converted", "source": "EXFOR 12168002, 12152002, 12154004-12154005, 13770006, 23323002-23323004", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table W-002 (crystal)", "access": "open" },
+  { "data": "measured B at 293 K, 0.18(1) Aa^2 (recommended average of Paakkari 1974, Chen and Brockhouse 1964, Merisalo and Paakkari 1973)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from a model of the measured phonon DOS at any temperature, 0.161(5) Aa^2 at 293 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "measured phonon dispersion of W at 22 C with force constants (inelastic neutron scattering)", "source": "Larose and Brockhouse, Can. J. Phys. 54 (1976) 1819", "access": "paper" }
+ ]
+}

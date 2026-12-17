@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure, cell, occupancies, composition and density (9.988 g/cm3) agree with the cited COD 9009046 (mirror of AMCSD 0011725) and with COD 1537721 and 1541590 (a = 5.596 and 5.592 Aa). Materials Project mp-643 is ThO2 Fm-3m and is cited.",
+  "Both sites have cubic site symmetry (Th 4a m-3m, O 8c -43m), so their uij are isotropic by symmetry: nothing for NCMAT v8 to add.",
+  "The Th VDOS is too soft (OCLIMAX processing, the issue of STATUS.md confirmed here): Th msd at 293 K 14% above phonopy on the same force constants, harmonic Cv above measured Cp at 100 K, harmonic entropy 1.3 J/(K mol) above CODATA. But it changes the total cross section by under 0.1% (Th energies scaled by 1.07 to match phonopy), and only the Debye-Waller factors of Th in high-Q Bragg peaks by a few %. Best fixed with the other OCLIMAX files, where the phonondb curves of mp-643 (no imaginary modes) are an easy replacement.",
+  "The rest is header style (misspelt title line, dead phonondb address, wrong OCLIMAX author list), which can wait.",
+  "Measured total cross sections lie 2 to 8% below the file at thermal energies and fall further below it from 0.1 eV on. The latter is the energy dependence of the Th scattering cross section, which NCrystal's constant scattering length can not follow, so not a problem of this file."
+ ],
+ "problems": [
+  {
+   "what": "Th VDOS too soft: spurious low-energy weight from OCLIMAX processing.",
+   "evidence": "Same phonondb force constants (mp-643, PBEsol, a = 5.5615 Aa), phonopy on a 41x41x41 mesh, freq_min 0.01 THz: msd at 293.15 K Th 0.00272, O 0.00521 Aa^2. File: Th 0.00311 (+14%), O 0.00525 (+1%). Phonopy partial DOS put through NCrystal give Th 0.00279, so the excess is in the curve. Th weight below 9.5 meV 0.072 in the file against 0.062 in phonopy, 15 to 30 meV 0.40 against 0.45. Th mean energy 16.4 against 16.9 meV. Harmonic Cv of the file per mol ThO2: 26.83 (100 K), 50.46 (200 K), 61.37 J/(K mol) (298.15 K). Measured Cp (Osborne and Westrum 1953, Table II, 6.246, 11.97, 14.76 cal/(K mol)): 26.13, 50.08, 61.76 J/(K mol), so the file exceeds Cp by 2.7% at 100 K and 0.8% at 200 K. Phonopy on the same force constants: 26.45, 50.16, 61.16. Harmonic entropy at 298.15 K: file 66.53, phonopy 65.44, measured 65.24 (Osborne and Westrum) and 65.23(20) J/(K mol) (CODATA)."
+  },
+  {
+   "what": "Header against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line 'Thorium dixoide (ThO2, cubic, SG-225 / Fm-3m)' is misspelt and lacks the fluorite structure and mineral name (thorianite, as in COD 9009046). The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-643.html does not connect (phonondb now in the NIMS MDR collection). OCLIMAX reference gives Kolesnikov as a third author (only Cheng and Ramirez-Cuesta), no DOIs for references [1] and [3]. Addresses of COD 9009046 and 1537721 work. The upper end of the phase range (3620 K) was not checked against a melting measurement (Ronchi and Hiernaut 1996, not obtained)."
+  },
+  {
+   "what": "Not of this file: the Th scattering cross section falls with energy above thermal, while NCrystal uses a constant scattering length (10.31 fm, free 13.24 b). The ThO2 total above 0.1 eV is then 3 to 7% too high.",
+   "evidence": "Waschkowski et al. 1989 (EXFOR 22138): b_coh 10.31(3) fm at 0.55 meV (NCrystal's value), but free-atom scattering 12.64(11) b at 1.26 eV and 11.95(14) b at 5.19 eV, total of Th 13.37(8) b at 1.26 eV (NCrystal 14.28). Olsen et al. 1982, Th metal (EXFOR 10973.002, systematic error 0.3%) against NCrystal Th_sg225: data/NCrystal 0.963 (0.1-0.3 eV), 0.946 (0.3-1), 0.914 (1-3), 0.888 (3-6), 0.861 (6-10 eV). Resonance interference (first Th-232 resonance at 21.8 eV). Concerns Th_sg225 too."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Fluorite structure: Th on 4a (m-3m) and O on 8c (-43m), both cubic site symmetry, so the harmonic uij are isotropic by symmetry. None of the three ThO2 entries of COD (9009046, 1537721, 1541590) has uij, AMCSD 0011725 is mirrored as COD 9009046. phonondb (mp-643, 41x41x41 mesh, 293.15 K) confirms: anisotropy below 1e-7 on both sites. Measured msd by neutron diffraction (Willis 1963) requested.",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), uij isotropic", "site": "Th", "anisotropy": 0.0 },
+   { "source": "site symmetry -43m (8c), uij isotropic", "site": "O", "anisotropy": 0.0 },
+   { "source": "phonondb mp-643 (PBEsol, phonopy, 293.15 K)", "site": "Th", "anisotropy": 0.0 },
+   { "source": "phonondb mp-643 (PBEsol, phonopy, 293.15 K)", "site": "O", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb (Togo, mp-643, 2018) processed with OCLIMAX by K. Ramic, Th curve from 9.5 meV, O from 10.5 meV, both up to 77.5 meV. Mean energy Th 16.4, O 47.9 meV. msd at 293.15 K: file Th 0.00311, O 0.00525 Aa^2. Phonopy on the same force constants (41x41x41 mesh, freq_min 0.01 THz, no imaginary modes): Th 0.00272, O 0.00521 Aa^2, so Th is 14% too high (OCLIMAX low-energy excess). phonondb cell 5.5615 Aa, 0.7% below the measured 5.5997 Aa. Harmonic Cv per mol ThO2, file / phonopy / measured Cp (Osborne and Westrum 1953): 26.83 / 26.45 / 26.13 (100 K), 50.46 / 50.16 / 50.08 (200 K), 61.37 / 61.16 / 61.76 J/(K mol) (298.15 K). Harmonic Cv must stay below Cp: the file exceeds it at 100 and 200 K, phonopy slightly at 100 K. Harmonic entropy at 298.15 K file 66.53, phonopy 65.44, CODATA 65.23(20) J/(K mol). The phonopy curves are the better candidate, to be checked against the measured phonons of Clausen et al. 1987 and the msd of Willis 1963 (both requested).",
+ "validation": [
+  { "data": "total cross section of two sintered ThO2 discs (0.900 and 0.608 cm, 9.94 g/cm3), 2 meV to 3.6 eV, room temperature (Hu et al. 2022). Given per Th, with 2x the ENDF/B-VII.1 O-16 total subtracted (compared here by adding back 2 x 3.85 b). Data/file: 0.93 and 0.95 (10-30 meV), 0.955 and 0.98 (30-100 meV), 0.956 and 0.987 (0.1-0.3 eV), larger errors above", "source": "EXFOR 32865.002, 32865.003", "access": "open" },
+  { "data": "total cross section of ceramic ThO2 discs (22.5 mm, 8.71 g/cm3), 4 to 28 meV, at 20 and 750 C (Beshai 1966, digitised by EXFOR from a figure, per ThO2 unit as the comparison shows). Data/file 0.90 to 0.95 at both temperatures", "source": "EXFOR 20161.002, 20161.005", "access": "open" },
+  { "data": "total cross section of Th metal, 7 meV to 15 eV, systematic error 0.3% (Olsen et al. 1982). Tests NCrystal's Th element data: 4% below it at 0.1-0.3 eV, 14% at 6-10 eV", "source": "EXFOR 10973.002", "access": "open" },
+  { "data": "Th coherent scattering length 10.31(3) fm, absorption 7.34(9) b at 0.0253 eV, free- and bound-atom scattering and total cross sections at 1.26, 5.19, 18.6 and 128 eV, from ThO2 and Th samples (Waschkowski et al. 1989)", "source": "EXFOR 22138.002-.005", "access": "open" },
+  { "data": "heat capacity of ThO2 10 to 305 K, measured points and smoothed table, entropy 15.593 cal/(K mol) at 298.16 K (Osborne and Westrum 1953, report version of J. Chem. Phys. 21 (1953) 1884)", "source": "USAEC report, https://doi.org/10.2172/4428729", "access": "open" },
+  { "data": "standard entropy 65.23(20) J/(K mol) at 298.15 K (CODATA, Cox, Wagman and Medvedev 1984)", "source": "NIST Chemistry WebBook, thorium dioxide", "access": "open" },
+  { "data": "inelastic neutron scattering of ThO2 single crystals (ARCS), phonon dispersion and extra propagating modes, in figures (Bryan et al. 2020)", "source": "Commun. Phys. 3 (2020) 217, https://doi.org/10.1038/s42005-020-00483-2 (CC BY 4.0)", "access": "open" },
+  { "data": "phonon dispersion of ThO2 by inelastic neutron scattering (Clausen et al. 1987)", "source": "J. Chem. Soc., Faraday Trans. 2 83 (1987) 1109, https://doi.org/10.1039/F29878301109", "access": "paper" },
+  { "data": "msd of Th and O by neutron diffraction, room temperature to 1100 C (Willis 1963)", "source": "Proc. R. Soc. Lond. A 274 (1963) 134, https://doi.org/10.1098/rspa.1963.0118", "access": "paper" }
+ ]
+}

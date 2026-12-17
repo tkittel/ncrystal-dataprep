@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Heat capacity and phonon spectra of AIIIN, Sedmidubsky Leitner Svoboda Sofer Machacek",
+   "publication": "D. Sedmidubsky, J. Leitner, P. Svoboda, Z. Sofer and J. Machacek, \"Heat capacity and phonon spectra of AIIIN\", J. Therm. Anal. Calorim. 95 (2009) 403-407, doi:10.1007/s10973-008-9246-1",
+   "need": "measured Cp of AlN from 2 to 300 K (tabulated if given), to check NIST-JANAF Al-071 at low temperature: the harmonic Cv of both the file VDOS and phonondb mp-661 exceeds JANAF Cp at 100 K (by 14% and 8%)",
+   "open_access": false
+  },
+  {
+   "search": "Phonon excitations and related thermal properties of aluminum nitride, Nipko Loong",
+   "publication": "J. C. Nipko and C.-K. Loong, \"Phonon excitations and related thermal properties of aluminum nitride\", Phys. Rev. B 57 (1998) 10550-10554, doi:10.1103/PhysRevB.57.10550",
+   "need": "measured phonon DOS of AlN (inelastic neutron scattering), its low-energy peaks and any tabulated values, to choose between the file VDOS and phonondb mp-661",
+   "open_access": false
+  },
+  {
+   "search": "Crystal structure refinement of AlN and GaN, Schulz Thiemann",
+   "publication": "H. Schulz and K. H. Thiemann, \"Crystal structure refinement of AlN and GaN\", Solid State Commun. 23 (1977) 815-819, doi:10.1016/0038-1098(77)90959-0",
+   "need": "measured cell, u and displacement parameters of Al and N (anisotropic if given), as the diffraction reference for the structure (the file cites a DFT paper) and to check the msd and the anisotropy of phonondb (Al 0.088)",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

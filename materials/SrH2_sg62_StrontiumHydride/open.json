@@ -1,0 +1,41 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Structural and electrical properties of calcium and strontium hydrides, Verbraeken Suard Irvine",
+   "publication": "M. C. Verbraeken, E. Suard and J. T. S. Irvine, J. Mater. Chem. 19 (2009) 2766, https://doi.org/10.1039/b820173k",
+   "need": "check COD 7200688 (neutron powder SrD2, D1A, 298 K) against the paper: sample (undoped SrD2?), D occupancies 0.965 and 0.937, cell, positions and uij. It is the likely replacement of the X-ray structure of the file, whose H positions are 0.11 and 0.17 Aa off",
+   "open_access": false
+  },
+  {
+   "search": "Synthesis and crystal structure of SrD2 and SrND and bond valence parameters for hydrides, Brese O'Keeffe Von Dreele",
+   "publication": "N. E. Brese, M. O'Keeffe and R. B. Von Dreele, J. Solid State Chem. 88 (1990) 571-576, https://doi.org/10.1016/0022-4596(90)90255-V",
+   "need": "a second neutron structure of SrD2 (positions, displacement parameters, temperature), to settle the H positions and the anisotropy (COD 7200688 gives Ueq about 30% below phonondb for all sites, COD 4030810 X-ray agrees with phonondb for Sr)",
+   "open_access": false
+  },
+  {
+   "search": "Vibration spectra of the orthorhombic alkaline-earth hydrides by the inelastic scattering of cold neutrons and by infrared transmission measurements, Maeland",
+   "publication": "A. J. Maeland, J. Chem. Phys. 52 (1970) 3952-3956, https://doi.org/10.1063/1.1673594",
+   "need": "cold neutron energy-gain spectrum and approximate frequency distribution of SrH2, especially the Sr band below about 37 meV, where the file's Sr curve has more low-energy weight than phonondb (Sr msd 20% higher), and any tabulated peak energies",
+   "open_access": false
+  },
+  {
+   "search": "The strontium-strontium hydride phase system, Peterson Colburn",
+   "publication": "D. T. Peterson and R. P. Colburn, J. Phys. Chem. 70 (1966) 468-471, https://doi.org/10.1021/j100874a023",
+   "need": "phase transitions and melting of SrH2, to check the range 0 to 1300 K claimed in the header (as in the list of evaluations of Ramic et al., NIM A 1027 (2022) 166227, which gives no source)",
+   "open_access": false
+  },
+  {
+   "search": "Hydrogen self-dynamics in orthorhombic alkaline earth hydrides through incoherent inelastic neutron scattering, Colognesi Barrera Ramirez-Cuesta Zoppi",
+   "publication": "D. Colognesi, G. Barrera, A. J. Ramirez-Cuesta and M. Zoppi, J. Alloys Compd. 427 (2007) 18-24, https://doi.org/10.1016/j.jallcom.2006.03.031",
+   "need": "TOSCA spectrum of SrH2 at 16 K (bands 67-95 and 101-136 meV in the text, spectra only in figures) to test the H curve, and its remark that the X-ray x of H(2) (0.05(1), the file's first H site) is dubious",
+   "open_access": true
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement of the heat capacity (and entropy) of crystalline SrH2, ideally from about 10 to 300 K: NIST-JANAF and the NIST WebBook have none, and the harmonic Cv of the file (20.29, 29.95, 41.21 J/(K mol) at 100, 200, 298 K) is untested",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

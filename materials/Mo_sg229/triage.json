@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No physics problem found: bcc structure, cell 3.1473 Aa and density 10.219 g/cm3 agree with the cited entry (CIF density 10.220) and with the other bcc entries of COD (3.1461 to 3.1473 Aa after converting kX).",
+  "The single site (2a, m-3m) is isotropic by symmetry, so uij can not help.",
+  "The VDOS reproduces the measured entropy of NIST-JANAF Mo-002 within 0.2% at 100 to 298 K once the electronic part is removed, and its msd at 293 K equals the Sears and Shelley 1991 model. Only the recommended diffraction B of Butt et al. 1988 is 14% higher (1.5 standard deviations).",
+  "Free scattering cross section of NCrystal (5.588 b) agrees with the fit of Kropff Moreno et al. 1978 (5.59(4) b), so the element data are fine within the spread of EXFOR.",
+  "What remains is the header (style, an incomplete VDOS reference, no Materials Project entry), for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Molybdenum (bcc)\" (no formula Mo, cubic, SG-229 / Im-3m). No phase range (bcc from 0 K to the melting point 2896 K, NIST-JANAF Mo-002). The structure source AMCSD 0011221 has no address, and the \"Additional reference\" COD 9008543 is the same entry (its CIF has _database_code_amcsd 0011221), so one source is cited twice. No Materials Project entry: mp-129 matches (same pattern, cell 0.6% larger). DOI written as \"DOI: 10.1007/b19988\", not as an address. Two lines have 81 characters."
+  },
+  {
+   "what": "VDOS reference incomplete: the volume is cited, not the chapter, figure or how the curve was obtained.",
+   "evidence": "Header cites Landolt-Bornstein III/13a (editors Hellwege and Olsen, doi 10.1007/b19988) only. Crossref: the Mo chapter is H. R. Schober and P. H. Dederichs, \"Mo\", pp. 86-92, doi 10.1007/10201666_27. Whether the curve was digitised, and from which figure and temperature-dependent force-constant model, is not stated. The grid starts at 10.34 meV (1.6% of the modes below 10 meV come from NCrystal's E^2 extrapolation)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Mo on 2a (0,0,0) with site symmetry m-3m: isotropic by symmetry for every source. COD (mirror qiserver.ugr.es, the main site reset connections) has 8 entries with only Mo: two fcc (9008474 Wyckoff, 1534907 theory) and six bcc. Of the bcc ones, 9008543 (the cited one, = AMCSD 0011221, Wyckoff 1963, a 3.1473), 9011605 and 9011606 (Davey 1925, 3.142 and 3.136) and 9012432 (Jette and Foote 1935, 3.1410 at 298 K) are lattice studies without displacements, and 4001308 and 4001313 are Mo impurity phases of Rietveld refinements of Sr2MgMoO6-d (Bernuy-Lopez et al. 2007, a 3.14683(10) and 3.146092(30), Uiso 0.0095(17) and 0.01 fixed, probe and temperature not stated in the CIF). phonondb has no elemental metals, and the Materials Project has no phonons for mp-129.",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "Mo", "anisotropy": 0.0 },
+   { "source": "Butt et al. 1988, recommended B at 293 K from X-ray and neutron measurements (isotropic)", "site": "Mo", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS at 296 K from Landolt-Bornstein III/13a (Schober and Dederichs, chapter Mo), 10.3 to 33.4 meV on the grid, highest peak at 32.3 meV, mean energy 24.4 meV. No phonondb entry (no elemental metals) and no Materials Project phonons for mp-129, so the msd is compared with measurements: file 0.002784 Aa^2 at 293.15 K (B 0.220 Aa^2), Sears and Shelley 1991 model (from the DOS of Powell, Martel and Woods 1977) 0.220, the same, but possibly from the same measurements as the file, measured B of Butt et al. 1988 0.25(2) Aa^2 (msd 0.00317, from Paakkari 1974 and Powell et al. 1977), file 12% lower. Harmonic Cv against NIST-JANAF Mo-002 Cp minus gamma*T (gamma 2.0 mJ/(K^2 mol), Kittel's table), J/(K mol): 100 K 13.39 / 13.30 (Cp 13.50), 200 K 21.04 / 21.11, 298.15 K 23.07 / 23.34. The 0.7% excess at 100 K is within the uncertainties of Cp and gamma. Entropy file / JANAF minus gamma*T: 6.87 / 6.83, 19.13 / 19.08, 27.98 / 28.01, so the mean phonon energy is right (softening under 0.2%). The E^2 extrapolation below the grid is a Debye law of 457 K, close to the calorimetric 450 K (Kittel's table). Total cross sections below the Bragg cut-off (4.13 meV) are 3 to 4% above the file (Kropff Moreno 1978, Egelstaff 1953), but absorption is 95% there, and Kropff's own fit needs an incoherent cross section of 0.27(12) b against 0.04 b in NCrystal, so they do not test the dynamics.",
+ "validation": [
+  { "data": "total cross section 1.6 meV to 10 eV at 20 C, polycrystal without texture (Kropff Moreno et al. 1978): 0.97 to 0.98 of the file at 5 meV to 10 eV, 1.03 below the Bragg cut-off. Their fit: free scattering 5.59(4) b (NCrystal 5.588), capture 2.50(5) b (NCrystal 2.48)", "source": "EXFOR 30413002, 30413003", "access": "open" },
+  { "data": "total cross section 16 meV to 198 eV (Meaze 2007): 0.95 to 0.97 at 0.02-1 eV, 1.02 at 1-10 eV", "source": "EXFOR 31594002", "access": "open" },
+  { "data": "total cross section 20 meV to 204 eV (Wang 2008): 0.90 to 0.96 at 0.02-10 eV", "source": "EXFOR 31603002", "access": "open" },
+  { "data": "total cross section 3 meV to 2.2 eV (Salama 1984, textured sheets): 0.86 to 0.92 above the Bragg cut-off, 1.06 to 1.08 below", "source": "EXFOR 30795002, 30795005", "access": "open" },
+  { "data": "total cross section 0.1 to 1 eV (Levin 1951): 1.00", "source": "EXFOR 11915002", "access": "open" },
+  { "data": "total cross section from 4.4 eV (Bollinger 1962): 1.04 at 4-10 eV", "source": "EXFOR 11911002", "access": "open" },
+  { "data": "total cross section 1.2 to 5.7 meV (Egelstaff 1953) and 2.5 meV to 8 eV (Egelstaff 1950): 1.03 below the Bragg cut-off, 1.13 above 0.1 eV for the 1950 set", "source": "EXFOR 21278015, 21376005", "access": "open" },
+  { "data": "transmissions from 1 or 3 eV (Leinweber 2010, eight samples, n 0.00079 to 0.0396 atoms/b, marked RAW, and Mucciola 2022, n 0.0141 and 0.0353 atoms/b), converted with -ln(T)/n away from the 12 eV resonance: the thickest give 5.3 to 5.5 b (Leinweber) and 5.5 to 5.9 b (Mucciola) at 4-11 eV against 5.71 to 5.79 b of the file, thinner ones scatter by 10% or more", "source": "EXFOR 14263014-14263021, 23658003, 23658005", "access": "open" },
+  { "data": "scattering length 6.715(20) fm, absorption 2.48(4) b, free scattering 5.66(2) b, incoherent 0.02(2) b (Koester et al. 1987): the free scattering is 1.3% above NCrystal, at odds with Kropff Moreno and with the total cross sections", "source": "EXFOR 22034002-22034005", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Mo-002 (crystal)", "access": "open" },
+  { "data": "measured B at 293 K, 0.25(2) Aa^2", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from a model of the phonon DOS at any temperature, 0.220(7) Aa^2 at 293 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion of Mo from inelastic neutron scattering with force-constant fits, for an independent VDOS", "source": "Powell, Martel and Woods, Can. J. Phys. 55 (1977) 1601", "access": "paper" }
+ ]
+}

@@ -1,0 +1,40 @@
+{ "date": "2026-12-17",
+  "verdict": "later",
+  "reasons": [
+    "Both sites are cubic (m-3m): uij isotropic by symmetry, nothing to add.",
+    "The VDOS curves have spurious low-energy weight (OCLIMAX processing) and give an msd 7-8% above phonondb on the same force constants. Measured msd do not settle which is right yet, and the heat capacity check does not separate the two.",
+    "No visible effect on total cross sections: Cl absorption dominates, and file and phonondb VDOS differ by less than 0.05% from 0.5 to 10 Aa at 293 and 77 K. Diffraction intensities at high Q change by up to about 7% at d = 1 Aa.",
+    "Cheap fix when the OCLIMAX files are redone: phonondb mp-22862 (with NAC) through the existing phonopy pipeline. Header fixes (dead address, wrong OCLIMAX author, missing journal and DOI, phase range) can go with it."
+  ],
+  "problems": [
+    { "what": "Spurious low-energy weight in both VDOS curves (OCLIMAX processing), and no LO-TO splitting.",
+      "evidence": "Normalised density against the phonopy partial DOS of phonondb mp-22862 (117^3 mesh): at 2 meV +39% (Na) and +35% (Cl), at 10 meV +26% and +25%. Weight below 8 meV: Na 3.4% (phonondb 2.3%), Cl 4.9% (3.4%). Curves end at 29.1 meV, phonondb ends at 31.7 meV with NAC and 27.1 meV without it. Mean energies agree within 1.1% (file Na 18.68, Cl 16.43 meV, phonondb 18.83, 16.61)." },
+    { "what": "msd at 293 K 7-8% above phonondb.",
+      "evidence": "NCrystal at 293.15 K: file Na 0.02385, Cl 0.02024 Aa^2. phonondb partial DOS through NCrystal: 0.02218, 0.01869. phonopy thermal displacements (49^3 mesh, freq_min 0.001 THz): 0.02166, 0.01817 (25^3: 0.02137, 0.01788, not yet converged in mesh). The earlier scan ratio of 1.13 came from a coarse mesh. Ratio file/phonondb 1.06-1.07 at 78 K, 1.08 at 300 K." },
+    { "what": "Header: OCLIMAX reference lists Kolesnikov as an author.",
+      "evidence": "Crossref doi 10.1021/acs.jctc.0c00569: Y. Q. Cheng and A. J. Ramirez-Cuesta only." },
+    { "what": "Header: phonondb address dead.",
+      "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d022/mp-22862.html does not answer. phonondb now lives in the NIMS Materials Data Repository." },
+    { "what": "Header does not follow ncmat_style.md, phase range imprecise.",
+      "evidence": "Structure reference without journal and DOI (Walker et al., Am. Mineral. 89 (2004) 204-210, doi 10.2138/am-2004-0124, checked on Crossref), title line with a double space and no common name (halite, rock salt). Phase range '0 to 1000K', but NaCl melts at 1073.8 K (NIST-JANAF Cl-053). Cl at 0 0 1/2 instead of the CIF's 1/2 1/2 1/2 (same 4b orbit, harmless)." }
+  ],
+  "anisotropy": { "summary": "None by symmetry: Na (4a) and Cl (4b) have site symmetry m-3m. The CIF files with uij give equal diagonals, phonondb agrees. The cited CIF (COD 9003308) has no displacement parameters.",
+                  "uij": [ { "source": "COD 2108652 (Tsirelson and Stash 2020, X-ray, 193 K)", "site": "Na", "anisotropy": 0.0 },
+                           { "source": "COD 2108652 (Tsirelson and Stash 2020, X-ray, 193 K)", "site": "Cl", "anisotropy": 0.0 },
+                           { "source": "COD 7132177 (Mettler et al. 2023, X-ray, 295 K)", "site": "Na", "anisotropy": 0.0 },
+                           { "source": "COD 7132177 (Mettler et al. 2023, X-ray, 295 K)", "site": "Cl", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-22862 (PBEsol, 293 K)", "site": "Na", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-22862 (PBEsol, 293 K)", "site": "Cl", "anisotropy": 0.0 } ] },
+  "dynamics": "VDOS from phonondb mp-22862 (release 2018-04-17) processed with OCLIMAX by K. Ramic. phonondb (PBEsol, a = 5.600 Aa, NAC included, no imaginary modes): msd at 293 K 7-8% below the file (see problems). Measured Uiso: Mettler et al. 2023 (COD 7132177, X-ray, 295 K) Na 0.0231(5), Cl 0.0204(4) Aa^2, against file 0.0240, 0.0204 and phonondb 0.0223, 0.0188 at 295 K, so closer to the file. Tsirelson and Stash 2020 (COD 2108652, X-ray, 193 K) Na 0.00920(2), Cl 0.00757(1), far below both (file 0.0162, 0.0137, phonondb 0.0151, 0.0126 at 193 K) and with a cell of 5.6035 Aa given at 293 K, which fits about 130 K (Wang and Reeber 1996, COD 9006370-9006374), so its temperature is unclear. Finger and King 1978 (COD 9000629) is at high pressure. Precise TDS-corrected values at several temperatures (Merisalo and Paakkari 1967) are requested. Harmonic Cv against NIST-JANAF Cl-053 Cp (J/(K mol NaCl)): 100 K Cp 34.932, file 35.364 (+1.2%), phonondb 35.204 (+0.8%). 200 K 46.873, file 45.496 (-2.9%), phonondb 45.430 (-3.1%). 298.15 K 50.509, file 47.834 (-5.3%), phonondb 47.801 (-5.4%). Entropy at 100 K: JANAF 23.723, file 25.593 (+7.9%), phonondb 25.047 (+5.6%). At 298.15 K: 72.115, file 72.877 (+1.1%), phonondb 72.234 (+0.2%). Both curves are somewhat too soft at low energy, the file more so. Cv below Cp at 200 and 298 K is expected from the large thermal expansion of NaCl, so only 100 K tests the curves. Cell 5.6401 Aa at 25 C agrees with Wang and Reeber 1996 (5.6379 at 300 K) and Mettler et al. 2023 (5.6357 at 295 K). Density 2.1636 g/cm3 as in the CIF (2.164).",
+  "validation": [
+    { "data": "total cross section of NaCl powder per NaCl unit: 23.4(1) b at 1.26 eV (NCrystal 23.73, +1.4%) and 20.1 b at 5.19 eV (NCrystal 21.29, +5.9%)", "source": "EXFOR 21660012 (Koester, Knopf and Waschkowski 1979)", "access": "open" },
+    { "data": "total cross section of Na from NaCl powder: 3.10 b at 1.26 eV (NCrystal 3.08, -0.6%), 3.05 b at 5.19 eV (NCrystal 3.04, -0.2%)", "source": "EXFOR 21660017 (Koester, Knopf and Waschkowski 1979)", "access": "open" },
+    { "data": "total cross section of Cl from NaCl: 20.24 b at 1.257 eV (NCrystal free atom 20.66, +2.1%), 16.9 b at 5.19 eV (NCrystal 18.25, +8%)", "source": "EXFOR 20759002 (Koester, Knopf and Waschkowski 1977)", "access": "open" },
+    { "data": "total cross section of Cl, 0.03-72 eV: within 3% of NCrystal below 2 eV (0.98 at 0.031 eV, 1.02-1.03 at 0.1-0.3 eV), then falling below it (0.93 at 5.1 eV, 0.69 at 40 eV), as expected from interference with the Cl-35 resonance near 400 eV. NCrystal keeps the free scattering cross section constant, so it overestimates Cl above a few eV. Not a scattering length problem", "source": "EXFOR 11317003 (Brugger et al. 1956)", "access": "open" },
+    { "data": "heat capacity and entropy of NaCl (cr), 0-1073.8 K", "source": "NIST-JANAF Cl-053", "access": "open" },
+    { "data": "Uiso of Na and Cl, X-ray, 295 K", "source": "COD 7132177 (Mettler et al. 2023)", "access": "open" },
+    { "data": "Uiso of Na and Cl, X-ray, given as 193 K (temperature doubtful, see dynamics)", "source": "COD 2108652 (Tsirelson and Stash 2020)", "access": "open" },
+    { "data": "Debye-Waller factors of Na and Cl at 78, 202 and 300 K, X-ray", "source": "Merisalo and Paakkari 1967", "access": "paper" },
+    { "data": "phonon dispersion from inelastic neutron scattering at 80 K (some points at 300 K), to check the acoustic part of the VDOS", "source": "Raunio, Almqvist and Stedman 1969", "access": "paper" },
+    { "data": "shell model fitted to the measured dispersion: frequency spectrum and Debye temperature against specific heat", "source": "Raunio and Rolandson 1970", "access": "paper" }
+  ] }

@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Neutron diffraction studies of the actinide oxides II. Thermal motions of the atoms in uranium dioxide and thorium dioxide between room temperature and 1100 C, Willis",
+   "publication": "B. T. M. Willis, Proc. R. Soc. Lond. A 274 (1963) 134-144, https://doi.org/10.1098/rspa.1963.0118",
+   "need": "measured msd (or B) of Th and O in ThO2 at room temperature and above, to settle the Th msd at 293 K: file 0.00311 Aa^2 (OCLIMAX-processed curves), phonopy on the same phonondb force constants 0.00272 Aa^2. O agrees (0.00525 against 0.00521)",
+   "open_access": false
+  },
+  {
+   "search": "Inelastic neutron scattering investigation of the lattice dynamics of ThO2 and CeO2, Clausen Hayes Macdonald Osborn Schnabel Hutchings Magerl",
+   "publication": "K. Clausen, W. Hayes, J. E. Macdonald, R. Osborn, P. G. Schnabel, M. T. Hutchings and A. Magerl, J. Chem. Soc., Faraday Trans. 2 83 (1987) 1109-1112, https://doi.org/10.1039/F29878301109",
+   "need": "measured phonon frequencies of ThO2 at room temperature (tabulated if any), above all the acoustic and lowest optical branches, to check whether the PBEsol phonons of phonondb (mp-643) put soft modes too low, before choosing them over the curves of the file",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

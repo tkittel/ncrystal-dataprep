@@ -1,0 +1,35 @@
+{ "date": "2026-12-17",
+  "verdict": "5.0.0",
+  "reasons": [
+    "The VDOS curves start at 15.6 meV, and NCrystal extends them as E^2 below. This raises the msd at 293 K by 13% (Ca) and 7% (F) over phonopy on the same phonondb force constants, and the harmonic Cv of the file exceeds the measured Cp at 100 K by 6.7%.",
+    "Effect at 293 K: coherent elastic (Bragg) cross section 4.3% low at 1 Aa and 7.7% at 0.6 Aa, inelastic up to 10% high near 2 Aa. The total changes by at most 1.1% (below the Bragg cut-off at 6.3 Aa), as the two compensate.",
+    "Cheap fix in principle (phonondb curves through the existing phonopy pipeline), but phonondb also exceeds Cp at 100 K (+4.8%): the choice needs the calorimetry, phonon dispersion and Debye-Waller papers requested. Low priority within 5.0.0.",
+    "No anisotropy: both sites are cubic (Ca 4a m-3m, F 8c -43m). Structure, cell, composition and density agree with the cited COD 9007060 and other entries. The header needs routine fixes."
+  ],
+  "problems": [
+    { "what": "VDOS grid starts at 15.6 meV (vdos_egrid .0155995 .0581731), so 0 to 15.6 meV is an E^2 extension of the first point: too much weight at low energy, msd too large.",
+      "evidence": "msd at 293.15 K (NCrystal): file Ca 0.00731, F 0.00974 Aa^2. phonondb mp-2741 (phonopy, 61^3 mesh, freq_min 0.05 THz, no imaginary modes): Ca 0.00647, F 0.00913. Its tetrahedron pDOS through NCrystal: 0.00646, 0.00912. The same phonondb pDOS cut at 15.6 meV with E^2 below gives 0.00734, 0.00966, so the cut explains the whole excess. Normalised density at 5 meV: file Ca 1.96, F 0.86 /eV, phonondb 1.42, 0.67. Mean energies agree within 2.2% (file Ca 27.2, F 32.9 meV, phonondb 27.8, 33.1)." },
+    { "what": "Harmonic heat capacity of the file VDOS exceeds measured Cp at 100 K (Cv can not exceed Cp).",
+      "evidence": "NIST-JANAF Ca-014 (CaF2 cr), J/(K mol CaF2): Cp 28.619, 56.769, 68.588 at 100, 200, 298.15 K. File Cv 30.543 (+6.7%), 56.880 (+0.2%), 65.754 (-4.1%). phonondb Cv 29.995 (+4.8%), 56.584 (-0.3%), 65.590 (-4.4%). Entropy at 298.15 K: JANAF 68.572, file 70.633 (+3.0%), phonondb 69.542 (+1.4%). Both curves are too soft at low energy against JANAF, the file more so." },
+    { "what": "Phase range wrong: 'exists from 0 to 1600K'.",
+      "evidence": "NIST-JANAF Ca-014/Ca-016: alpha (ordered fluorite) to 1424 K, then beta (fluorite with mobile F, superionic) to melting at 1691 K. 1600 K is neither." },
+    { "what": "Header does not follow ncmat_style.md, two reference errors.",
+      "evidence": "Tool name in 'Structure converted with ncrystal_onlinedb2ncmat from:'. Title carries the COD suffix '; Sample: P = 0 GPa' and no journal (Crossref: S. Speziale, T. S. Duffy, Phys. Chem. Minerals 29 (2002) 465-472). OCLIMAX reference lists Kolesnikov (Crossref 10.1021/acs.jctc.0c00569: Y. Q. Cheng, A. J. Ramirez-Cuesta only). phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2741.html times out (the NIMS Materials Data Repository returned 504 today, so the new address was not found). Only mp-2741 listed as compatible, while COD 9009005 (5.46295 Aa), 5000222 (5.4625) and 2300449 (5.463209 at 298 K) agree with a = 5.4631 Aa within 0.01%. The cut of the VDOS at 15.6 meV is not mentioned." }
+  ],
+  "anisotropy": { "summary": "None by symmetry: Ca on 4a (m-3m) and F on 8c (-43m) have cubic site symmetry, so uij are isotropic. COD 1559793 (Uani) and phonondb agree. Other COD entries have Uiso or no displacements.",
+                  "uij": [ { "source": "COD 1559793 (Kleemiss et al. 2020, X-ray Ag Ka, 100 K)", "site": "Ca", "anisotropy": 0.0 },
+                           { "source": "COD 1559793 (Kleemiss et al. 2020, X-ray Ag Ka, 100 K)", "site": "F", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-2741 (PBEsol, 293 K)", "site": "Ca", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-2741 (PBEsol, 293 K)", "site": "F", "anisotropy": 0.0 } ] },
+  "dynamics": "VDOS from phonondb mp-2741 (release 2018-04-17) processed with OCLIMAX by K. Ramic, grid 15.6 to 58.2 meV. msd at 293.15 K: file Ca 0.00731, F 0.00974 Aa^2, phonondb (current entry, cell 5.413 Aa, NAC, 61^3 mesh) 0.00647 and 0.00913 (21^3 mesh: 0.00631, 0.00897, so the earlier scan underestimated). The excess is the E^2 extension below 15.6 meV, not OCLIMAX structure above it. At 100 K: file 0.00325, 0.00482, phonondb 0.00295, 0.00461. Measured Uiso (X-ray, no neutron values in COD): COD 2300449 (Schreyer et al. 2014, powder Cu Ka, 298 K) Ca 0.00629(25), F 0.00783(5), COD 1559793 (Kleemiss et al. 2020, single crystal Ag Ka, 100 K) 0.00334(4), 0.00505(6). The two disagree with each other (above both curves at 100 K, below at 298 K), so they decide nothing: neutron Debye-Waller factors requested. Harmonic Cv against NIST-JANAF Ca-014: file +6.7%, +0.2%, -4.1% and phonondb +4.8%, -0.3%, -4.4% at 100, 200, 298.15 K. JANAF Cp at 100 K corresponds to a Debye temperature of about 490 K.",
+  "validation": [
+    { "data": "heat capacity and entropy of CaF2 (cr), 0 to 1691 K, with the alpha-beta transition at 1424 K", "source": "NIST-JANAF Ca-014, Ca-016", "access": "open" },
+    { "data": "Uiso of Ca and F at 298 K, X-ray powder", "source": "COD 2300449 (Schreyer et al. 2014)", "access": "open" },
+    { "data": "Uani of Ca and F at 100 K, X-ray single crystal, R 0.011", "source": "COD 1559793 (Kleemiss et al. 2020)", "access": "open" },
+    { "data": "total cross section of Ca at 1970 eV from a CaF2 sample, 2.43(5) b against 4.06 b for NCrystal's free Ca. Not a test of the scattering length: Singh 1974 (10498010, Ca metal) shows the Ca cross section falling from 3.4 to 2.6 b between 1.6 and 4 keV (resonance interference), while Hibdon 1949 (11261012) has 4.56 and 4.37 b at 120 and 345 eV", "source": "EXFOR 22217008 (Koester et al. 1990)", "access": "open" },
+    { "data": "no total cross section of CaF2 below 5 MeV in EXFOR. The element data are tested indirectly: Ca by CaCO3 (23531002, the source of NCrystal's Ca value, not independent), F by MgF2 powder (21660011, within 0.1% at 1.26 and 5.19 eV, see the MgF2 material)", "source": "EXFOR 23531002, 21660011", "access": "open" },
+    { "data": "heat capacity of CaF2 at low temperatures (about 50 to 298 K), tabulated", "source": "Todd 1949, J. Am. Chem. Soc. 71, 4115, https://doi.org/10.1021/ja01180a068", "access": "paper" },
+    { "data": "specific heat and elastic constants at low temperatures (Debye temperature, sets the E^2 part of the VDOS)", "source": "Huffman and Norwood 1960, Phys. Rev. 117, 709, https://doi.org/10.1103/PhysRev.117.709", "access": "paper" },
+    { "data": "phonon dispersion by inelastic neutron scattering, with DFT", "source": "Schmalzl, Strauch and Schober 2003, Phys. Rev. B 68, 144301, https://doi.org/10.1103/PhysRevB.68.144301", "access": "paper" },
+    { "data": "temperature factors of Ca and F from neutron Bragg intensities of CaF2 at room temperature (COD 1000043 has none)", "source": "Cheetham, Fender and Cooper 1971, J. Phys. C 4, 3107, https://doi.org/10.1088/0022-3719/4/18/016", "access": "paper" }
+  ] }

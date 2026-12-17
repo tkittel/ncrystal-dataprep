@@ -1,0 +1,14 @@
+{ "papers_wanted": [
+    { "search": "Structure factors and Debye-Waller factors of sodium chloride at 300 K, 202 K and 78 K, Merisalo Paakkari",
+      "publication": "M. Merisalo and T. Paakkari, \"Structure factors and Debye-Waller factors of sodium chloride at 300 K, 202 K and 78 K\", Acta Cryst. 23 (1967) 1107-1109, doi:10.1107/S0365110X67004384",
+      "need": "measured Debye-Waller factors of Na and Cl at 78, 202 and 300 K, to choose between the file VDOS (msd at 293 K: Na 0.0239, Cl 0.0202 Aa^2) and phonondb (0.0222, 0.0187). The two COD entries with Uiso disagree (Mettler et al. 2023 near the file, Tsirelson and Stash 2020 far below both).",
+      "open_access": false },
+    { "search": "Phonon dispersion relations in NaCl, Raunio Almqvist Stedman",
+      "publication": "G. Raunio, L. Almqvist and R. Stedman, \"Phonon dispersion relations in NaCl\", Phys. Rev. 178 (1969) 1496-1501, doi:10.1103/PhysRev.178.1496",
+      "need": "measured phonon frequencies (tables) at 80 K and 300 K, to check the acoustic branches, which set the low-energy VDOS (the file has 25-39% more density than phonondb from 2 to 10 meV) and the msd",
+      "open_access": false },
+    { "search": "Lattice dynamics of NaCl, KCl, RbCl, and RbF, Raunio Rolandson",
+      "publication": "G. Raunio and S. Rolandson, \"Lattice dynamics of NaCl, KCl, RbCl, and RbF\", Phys. Rev. B 2 (1970) 2098-2103, doi:10.1103/PhysRevB.2.2098 (erratum Phys. Rev. B 6 (1972) 2511, doi:10.1103/PhysRevB.6.2511)",
+      "need": "shell model parameters fitted to the measured dispersion of NaCl, and its frequency spectrum and Debye temperature against specific heat: a VDOS candidate based on measurements, as done for LiF and NaF",
+      "open_access": false } ],
+  "questions": [] }

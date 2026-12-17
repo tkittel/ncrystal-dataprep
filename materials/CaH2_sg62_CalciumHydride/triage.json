@@ -1,14 +1,19 @@
 {
  "date": "2026-12-17",
- "verdict": "later",
+ "verdict": "5.0.0",
  "reasons": [
-  "Structure is fine: cell, sites, composition and density (1.903 g/cm3) are those of its CIF, COD 4103660 (single-crystal X-ray, 150 K, R 0.021), the only COD entry with coordinates (the other, 1010561 of Zintl and Harder 1935, has only a cell, which agrees within 0.6%). Materials Project mp-23713 is cited and matches (Pnma, stable).",
-  "Anisotropy is moderate (0.10 to 0.21 by phonondb, Ca 0.19 by COD) and hardly matters: phonondb uij on all three sites change the coherent elastic cross section by 0.6% rms (2.4% max) at 293 K and the total scattering cross section by 0.02% rms, as H incoherent scattering dominates.",
+  "Strongly anisotropic sites treated as isotropic: the only neutron uij, COD 7200685 (Verbraeken et al. 2009, CaD2, powder, 298 K), give 0.53 (D1, the file's H2), 0.66 (D2, the file's H1) and 0.58 (Ca). They change the coherent elastic cross section by 2.9% rms (6.8% max) at 293 K and 3.8% rms (9.3% max) at 20 K, the incoherent elastic by 0.6% rms (2.5% max), but the total scattering cross section by only 0.17% rms (0.8% max), as H incoherent inelastic scattering dominates. So it qualifies by the anisotropy criterion, but as a low priority.",
+  "phonondb disagrees with the measurement: 0.11 to 0.21 for all sites, with other principal axes for Ca and H1. Settling this needs the neutron papers (Andresen et al. 1977, Wu et al. 2007, Verbraeken et al. 2009).",
+  "Structure is fine: cell, sites, composition and density (1.903 g/cm3) are those of its CIF, COD 4103660 (single-crystal X-ray, 150 K, R 0.021). The neutron D positions of COD 7200685 and 1527087 (Andresen et al. 1977) are within 0.04 Aa of the file's H positions. Materials Project mp-23713 is cited and matches (Pnma, stable).",
   "The VDOS comes from phonondb mp-23713 and still agrees with phonondb as now published: msd at 293 K 5% (H) and 14% (Ca) larger, mean energies and harmonic Cv within 3.5%. The phonondb cell is 8.6% smaller in volume than measured, which may make the curves too hard, but there is no measured Cp or inelastic spectrum in hand to show it.",
-  "No CaH2 data in EXFOR (searched 20-CA-CMP, CAH2, CA-H2, CALCIUM.HYDRIDE, CAD2, CA-D2 with N,TOT and with any process, and 1-H-CMP with CA, whose only hit is H2O and organics of Heinloth 1961). NIST-JANAF has no CaH2 table. So nothing shows a problem that matters now.",
-  "Header fixes are needed (dead phonondb address, OCLIMAX author list, unverified phase range) but are cheap and can wait. CaH2 is a moderator material (ENDF/B-VIII.1 added an evaluation), so once the neutron vibrational spectra of Wu et al. 2007 are in, the VDOS should be checked against them."
+  "No CaH2 data in EXFOR (searched 20-CA-CMP, CAH2, CA-H2, CALCIUM.HYDRIDE, CAD2, CA-D2 with N,TOT and with any process, and 1-H-CMP with CA, whose only hit is H2O and organics of Heinloth 1961). NIST-JANAF has no CaH2 table.",
+  "Header fixes are needed (dead phonondb address, OCLIMAX author list, unverified phase range) but are cheap."
  ],
  "problems": [
+  {
+   "what": "All three sites are strongly anisotropic by neutron diffraction, and the file has no uij.",
+   "evidence": "COD 7200685 (CaD2, neutron powder, D1A at ILL, 298 K, R_I 0.048): eigenvalues Ca 0.0048, 0.0075, 0.0089, D1 0.0114, 0.0136, 0.0191, D2 0.0116, 0.0162, 0.0226 Aa^2 (anisotropy 0.58, 0.53, 0.66). Transformed to the file's sites (with H->D, shape only), they change coherent elastic by 2.9% rms at 293 K and total scattering by 0.17% rms. phonondb gives 0.11, 0.21, 0.12 for Ca, H2, H1. The refinement also has D2 occupancy 0.926(10), which may hint at H in the sample, so its uij need the paper before use."
+  },
   {
    "what": "Header out of date against docs/ncmat_style.md (minor).",
    "evidence": "The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d023/mp-23713.html does not answer. The entry is now https://mdr.nims.go.jp/datasets/90dc38af-e65c-4bf1-8988-9376513af1a6 (Ab-initio phonon calculation for CaH2 / Pnma (62) / materials id 23713, CC BY 4.0). The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given with Kolesnikov as an author, Crossref has only Cheng and Ramirez-Cuesta. One line has 81 characters. 'converted with ncrystal_onlinedb2ncmat' is history. The Lang et al. reference has no journal (J. Am. Chem. Soc. 132 (2010) 17523). The Ca site is listed as 0.23957 3/4 0.89014, the same orbit as the CIF's 0.26043 1/4 0.39014 but not its representative position."
@@ -23,25 +28,121 @@
   }
  ],
  "anisotropy": {
-  "summary": "Ca (4c, .m.), H1 (4c), H2 (4c). Measured: only COD 4103660 (single-crystal X-ray, 150 K) has uij, for Ca only (0.19), H refined isotropically. phonondb mp-23713 (293 K): Ca 0.11, H1 0.12, H2 0.21 (at 150 K: 0.10, 0.11, 0.18). The Ca shapes disagree: COD has U11 < U22 < U33 (0.0053, 0.0058, 0.0063), phonondb U22 < U11 < U33 (0.0073, 0.0077, 0.0079). No neutron uij found yet (Andresen et al. 1977 and Wu et al. 2007 are neutron studies of CaD2, requested). All sites above ANISO_THRESHOLD but moderate, with negligible effect on cross sections (0.6% rms on coherent elastic, 0.02% on total scattering, phonondb uij, 293 K).",
+  "summary": "Ca (4c, .m.), H1 (4c, 0.029 1/4 0.672), H2 (4c, 0.138 1/4 0.072). COD has four entries with coordinates, three of them of CaD2. Neutron: COD 7200685 (Verbraeken et al. 2009, powder, 298 K) has uij for all sites, strongly anisotropic (Ca 0.58, H2/D1 0.53, H1/D2 0.66). COD 1527087 (Andresen et al. 1977, neutron) has positions only (no displacements, no temperature). X-ray: COD 4103660 (Lang et al. 2010, 150 K) Ca 0.19, H isotropic. COD 4030809 (Sichla and Jacobs 1996, single crystal, 293 K) Ca 0.57 with Ueq 0.0141 Aa^2, twice the other measurements and phonondb, D isotropic with Biso 2(2) and positions 0.2 to 0.3 Aa off (unreliable for D). phonondb mp-23713 (293 K): Ca 0.11, H1 0.12, H2 0.21, much less than the neutron values, and with other principal axes for Ca (neutron: largest along b, phonondb: along c) and H1 (neutron: clearly along b, phonondb: b and c nearly equal). Same largest axis (a) for H2. Neutron uij change coherent elastic by 2.9% rms (6.8% max) at 293 K and total scattering by 0.17% rms, phonondb uij by 0.6% and 0.02%.",
   "uij": [
-   { "source": "COD 4103660, Lang et al. 2010 (single-crystal X-ray, 150 K)", "site": "Ca", "anisotropy": 0.193 },
-   { "source": "phonondb mp-23713 (PBEsol, 293 K)", "site": "Ca", "anisotropy": 0.111 },
-   { "source": "phonondb mp-23713 (PBEsol, 293 K)", "site": "H1 (0.029 1/4 0.672)", "anisotropy": 0.119 },
-   { "source": "phonondb mp-23713 (PBEsol, 293 K)", "site": "H2 (0.138 1/4 0.072)", "anisotropy": 0.209 },
-   { "source": "phonondb mp-23713 (PBEsol, 150 K)", "site": "Ca", "anisotropy": 0.100 },
-   { "source": "phonondb mp-23713 (PBEsol, 150 K)", "site": "H1 (0.029 1/4 0.672)", "anisotropy": 0.108 },
-   { "source": "phonondb mp-23713 (PBEsol, 150 K)", "site": "H2 (0.138 1/4 0.072)", "anisotropy": 0.184 }
+   {
+    "source": "COD 7200685, Verbraeken et al. 2009 (CaD2, neutron powder, 298 K) [with H->D]",
+    "site": "Ca",
+    "anisotropy": 0.58
+   },
+   {
+    "source": "COD 7200685, Verbraeken et al. 2009 (CaD2, neutron powder, 298 K) [with H->D]",
+    "site": "H2 (D1 of the CIF)",
+    "anisotropy": 0.527
+   },
+   {
+    "source": "COD 7200685, Verbraeken et al. 2009 (CaD2, neutron powder, 298 K) [with H->D]",
+    "site": "H1 (D2 of the CIF)",
+    "anisotropy": 0.656
+   },
+   {
+    "source": "COD 4030809, Sichla and Jacobs 1996 (CaD2, single-crystal X-ray, 293 K)",
+    "site": "Ca",
+    "anisotropy": 0.568
+   },
+   {
+    "source": "COD 4103660, Lang et al. 2010 (single-crystal X-ray, 150 K)",
+    "site": "Ca",
+    "anisotropy": 0.193
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 293 K)",
+    "site": "Ca",
+    "anisotropy": 0.111
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 293 K)",
+    "site": "H1",
+    "anisotropy": 0.119
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 293 K)",
+    "site": "H2",
+    "anisotropy": 0.209
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 150 K)",
+    "site": "Ca",
+    "anisotropy": 0.1
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 150 K)",
+    "site": "H1",
+    "anisotropy": 0.108
+   },
+   {
+    "source": "phonondb mp-23713 (PBEsol, 150 K)",
+    "site": "H2",
+    "anisotropy": 0.184
+   }
   ]
  },
- "dynamics": "VDOS per element calculated by K. Ramic from the phonondb mp-23713 force constants (then at Kyoto) with phonopy and OCLIMAX. Curves end at 151.5 meV. msd at 293.15 K: file H 0.0251, Ca 0.00871 Aa^2, phonondb mp-23713 as now published (mesh, modes below 0.05 THz left out, no imaginary modes) H 0.0240, Ca 0.00764 (file 5% and 14% larger). Mean energy file H 109.2, Ca 23.6 meV, phonondb 109.8, 24.4 meV. The file's Ca curve has more weight below 20 meV (37.6% against 33.8%). At 150 K the file gives H 0.0221, Ca 0.00492 Aa^2, COD 4103660 (X-ray) Ueq Ca 0.0058, Uiso H 0.021 and 0.028. Harmonic Cv per mol CaH2 at 100, 200, 298.15 K: file 14.98, 26.22, 37.37 J/(K mol), phonondb 14.50, 25.91, 37.10. No measured Cp found (no NIST-JANAF table, no condensed-phase data in the NIST WebBook), requested. The phonondb cell (5.759, 3.509, 6.644 Aa, 134.3 Aa^3) is 8.6% smaller in volume than COD 4103660 at 150 K (146.9 Aa^3), Materials Project PBE 3.0% smaller (142.6 Aa^3). ENDF/B-VIII.1 (Laramee and Hawari, VASP near the experimental cell) is an independent DFT for comparison.",
+ "dynamics": "VDOS per element calculated by K. Ramic from the phonondb mp-23713 force constants (then at Kyoto) with phonopy and OCLIMAX. Curves end at 151.5 meV. msd at 293.15 K: file H 0.0251, Ca 0.00871 Aa^2, phonondb mp-23713 as now published (mesh, modes below 0.05 THz left out, no imaginary modes) H 0.0240, Ca 0.00764 (file 5% and 14% larger). Mean energy file H 109.2, Ca 23.6 meV, phonondb 109.8, 24.4 meV. The file's Ca curve has more weight below 20 meV (37.6% against 33.8%). At 150 K the file gives H 0.0221, Ca 0.00492 Aa^2, COD 4103660 (X-ray) Ueq Ca 0.0058, Uiso H 0.021 and 0.028. At 293 K the file's Ca (0.0087) is above the neutron Ueq of CaD2 (COD 7200685, 298 K: 0.0071) and phonondb (0.0076). Harmonic Cv per mol CaH2 at 100, 200, 298.15 K: file 14.98, 26.22, 37.37 J/(K mol), phonondb 14.50, 25.91, 37.10. No measured Cp found (no NIST-JANAF table, no condensed-phase data in the NIST WebBook), requested. The phonondb cell (5.759, 3.509, 6.644 Aa, 134.3 Aa^3) is 8.6% smaller in volume than COD 4103660 at 150 K (146.9 Aa^3), Materials Project PBE 3.0% smaller (142.6 Aa^3). ENDF/B-VIII.1 (Laramee and Hawari, VASP near the experimental cell) is an independent DFT for comparison.",
  "validation": [
-  { "data": "measured uij of Ca and Uiso of H (single-crystal X-ray, 150 K)", "source": "COD 4103660", "access": "open" },
-  { "data": "neutron powder structure of CaD2 (D positions, displacements) and neutron vibrational spectra of CaH2 and CaD2", "source": "Wu et al., J. Alloys Compd. 436 (2007) 51", "access": "paper" },
-  { "data": "neutron diffraction of CaH2 and CaD2 (positions, thermal parameters)", "source": "Andresen et al., J. Solid State Chem. 20 (1977) 93", "access": "paper" },
-  { "data": "heat capacity of CaH2", "source": "none found yet", "access": "paper" },
-  { "data": "total cross section of natural Ca from CaCO3, 0.06 to 94 eV: about 4.0 b at 1 to 10 eV against 4.08 to 4.12 b for NCrystal's free Ca (b 5.795 fm) plus absorption, so the Ca element data agree within the scatter (2 to 5%)", "source": "EXFOR 23531.002 (Rodriguez Palomino 2019)", "access": "open" },
-  { "data": "total cross section of Ca metal, 2 meV to 0.79 eV: 3.3 to 3.6 b at 0.1 to 0.8 eV, 15% below NCrystal's free Ca and below EXFOR 23531.002 (concerns the Ca metal files more)", "source": "EXFOR 30467.002 (Abdel-Kawi 1972)", "access": "open" },
-  { "data": "independent DFT partial DOS of Ca, H1 and H2 and thermal scattering laws (comparison, not measurement)", "source": "ENDF/B-VIII.1 MAT 3011, 3013, 3014 (Laramee and Hawari, EPJ Web Conf. 284 (2023) 17014), JEFF-3.3 CaH2 (Serot 2005)", "access": "open" }
+  {
+   "data": "measured uij of Ca and Uiso of H (single-crystal X-ray, 150 K)",
+   "source": "COD 4103660",
+   "access": "open"
+  },
+  {
+   "data": "neutron positions and uij of all sites of CaD2 (powder, 298 K)",
+   "source": "COD 7200685",
+   "access": "open"
+  },
+  {
+   "data": "neutron positions of CaD2 (no displacements, no temperature in the CIF)",
+   "source": "COD 1527087",
+   "access": "open"
+  },
+  {
+   "data": "Ca uij and D Biso of CaD2 (single-crystal X-ray, 293 K, D poorly determined)",
+   "source": "COD 4030809",
+   "access": "open"
+  },
+  {
+   "data": "sample, H content (D2 occupancy 0.926) and refinement details behind the neutron uij",
+   "source": "Verbraeken et al., J. Mater. Chem. 19 (2009) 2766",
+   "access": "paper"
+  },
+  {
+   "data": "neutron powder structure of CaD2 (D positions, displacements) and neutron vibrational spectra of CaH2 and CaD2",
+   "source": "Wu et al., J. Alloys Compd. 436 (2007) 51",
+   "access": "paper"
+  },
+  {
+   "data": "temperature and thermal parameters of the neutron refinements of CaH2 and CaD2 (not in COD 1527087)",
+   "source": "Andresen et al., J. Solid State Chem. 20 (1977) 93",
+   "access": "paper"
+  },
+  {
+   "data": "heat capacity of CaH2",
+   "source": "none found yet",
+   "access": "paper"
+  },
+  {
+   "data": "total cross section of natural Ca from CaCO3, 0.06 to 94 eV: about 4.0 b at 1 to 10 eV against 4.08 to 4.12 b for NCrystal's free Ca (b 5.795 fm) plus absorption, so the Ca element data agree within the scatter (2 to 5%)",
+   "source": "EXFOR 23531.002 (Rodriguez Palomino 2019)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Ca metal, 2 meV to 0.79 eV: 3.3 to 3.6 b at 0.1 to 0.8 eV, 15% below NCrystal's free Ca and below EXFOR 23531.002 (concerns the Ca metal files more)",
+   "source": "EXFOR 30467.002 (Abdel-Kawi 1972)",
+   "access": "open"
+  },
+  {
+   "data": "independent DFT partial DOS of Ca, H1 and H2 and thermal scattering laws (comparison, not measurement)",
+   "source": "ENDF/B-VIII.1 MAT 3011, 3013, 3014 (Laramee and Hawari, EPJ Web Conf. 284 (2023) 17014), JEFF-3.3 CaH2 (Serot 2005)",
+   "access": "open"
+  }
  ]
 }

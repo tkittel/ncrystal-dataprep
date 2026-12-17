@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Schober Dederichs, Mo, Landolt-Bornstein Group III volume 13a, Phonon states of elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Mo\", in Landolt-Bornstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys (Springer, 1981) 86-92, https://doi.org/10.1007/10201666_27",
+   "need": "Source of the VDOS of the file (296 K): which figure or table, the force-constant model and dispersion measurements behind it, and whether tabulated values exist, for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Phonon properties of niobium, molybdenum, and their alloys, Powell Martel Woods, Canadian Journal of Physics 1977",
+   "publication": "B. M. Powell, P. Martel and A. D. B. Woods, \"Phonon properties of niobium, molybdenum, and their alloys\", Can. J. Phys. 55 (1977) 1601-1612, https://doi.org/10.1139/p77-204",
+   "need": "Measured phonon dispersion of Mo with tabulated Born-von Karman force constants, to compute an independent VDOS (no phonondb or Materials Project phonons exist for Mo), and their Debye-Waller factor. Needed to judge the msd of the file at 293 K (0.00278 Aa^2), which equals the Sears and Shelley model based on this paper but is 12% below the recommended B of Butt et al. 1988 (0.25(2) Aa^2).",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

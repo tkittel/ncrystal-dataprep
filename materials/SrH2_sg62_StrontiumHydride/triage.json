@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "The problems found are real but small for this material: total cross sections are dominated by H incoherent scattering (about 44 b per atom against 2.5 b of Bragg scattering at 293 K), and each problem changes the total scattering cross section by at most 0.2% and the coherent elastic one by 2 to 5%.",
+  "The H positions are those of an X-ray refinement (COD 4030810, D positions to 0.01), 0.17 and 0.11 Aa from the neutron powder refinement COD 7200688 (Verbraeken et al. 2009, 298 K), with which phonondb agrees within 0.04 Aa. Colognesi et al. 2007 call the X-ray x of this H site dubious. Coherent elastic cross section changes by 2.3% rms (5.2% max) at 293 K. Cheap to fix (COD 7200688 with D->H).",
+  "The Sr VDOS (OCLIMAX processed) gives a Sr msd at 293 K 20% above phonondb mp-23714 and above the measured Ueq of Sr (COD 4030810, X-ray, 293 K, which agrees with phonondb). The H curve agrees with phonondb (msd 8% higher) and with the measured INS bands. Replacing both curves by phonondb changes the coherent elastic cross section by 2.0% rms and the total by 0.2%.",
+  "Measured anisotropy is strong (Sr 0.45 and 0.47, D sites 0.54 and 0.23), phonondb much weaker (0.12 to 0.25), but uij of COD 7200688 on all sites change the coherent elastic cross section by only 0.2% rms (0.4% max) and the total by 0.1% at 293 K.",
+  "No SrH2 or SrD2 data in EXFOR, no measured heat capacity found. Header fixes (dead phonondb address, OCLIMAX authors, missing journal, unverified phase range) can wait. A good candidate if capacity allows, as all fixes are cheap."
+ ],
+ "problems": [
+  {
+   "what": "H positions from an X-ray refinement, 0.11 to 0.17 Aa off the neutron and DFT positions.",
+   "evidence": "File (= COD 4030810, Sichla and Jacobs 1996, single-crystal X-ray, 293 K, D x and z to 0.01): H 0.05 1/4 0.17 and 0.13 1/4 0.58. COD 7200688 (Verbraeken et al. 2009, neutron powder SrD2, D1A, 298 K, positions to 0.0003) puts these sites 0.165 and 0.111 Aa away (same orbits after an origin shift). phonondb mp-23714 (PBEsol) agrees with COD 7200688 within 0.038 and 0.013 Aa, and the ABINIT GGA of Colognesi et al. 2007 (Table 2) gives x 0.02635 for this H site, calling the X-ray 0.05(1) dubious. Sr agrees in all three within 0.006 Aa. With the file's cell and VDOS, the positions of COD 7200688 change the coherent elastic cross section by 2.3% rms, 5.2% max (0.3-6 Aa, 293 K), and the total scattering cross section by 0.1%."
+  },
+  {
+   "what": "Sr VDOS has too much weight at low energy (OCLIMAX processing): Sr msd 20% too large.",
+   "evidence": "msd at 293.15 K: file Sr 0.01065, phonondb mp-23714 (phonopy, mesh 13x21x11, modes below 0.05 THz left out, no imaginary modes) 0.00890 Aa^2. Measured Ueq of Sr in SrD2 at 293 K (COD 4030810, X-ray): 0.00888 (phonondb gives the same Sr msd with D masses). Weight of the Sr curve below 10 meV: file 16.9%, phonondb 11.9% (below 5 meV 1.6% against 0.9%). Mean Sr energy 14.4 against 15.2 meV."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (minor).",
+   "evidence": "The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d023/mp-23714.html does not answer. The entry is now https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377 (Ab-initio phonon calculation for SrH2 / Pnma (62) / materials id 23714). The OCLIMAX paper is given with Kolesnikov as an author (Crossref: Cheng and Ramirez-Cuesta only), on a line of 81 characters. The Sichla and Jacobs reference has no journal (Eur. J. Solid State Inorg. Chem. 33 (1996) 453-461, no DOI) and a double space in its title. 'converted with ncrystal_onlinedb2ncmat' is history. The Sr site (.2393 3/4 .3895) and the second H site (.13 1/4 .58) are the CIF's orbits but not its representative positions (CIF: Sr .2607 .25 .8895, D1 .63 .25 .92, listed after D2). Materials Project mp-23714 is cited and correct (SrH2, Pnma, stable, 178.64 Aa^3 against 179.17 measured)."
+  },
+  {
+   "what": "Phase range 'from 0 to 1300K' is unverified.",
+   "evidence": "The same 20 - 1300 K is in the list of evaluations of Ramic et al., NIM A 1027 (2022) 166227, without a source. Peterson and Colburn 1966 (Sr-SrH2 phase system) is requested to check for a transition or melting below 1300 K."
+  },
+  {
+   "what": "One H VDOS for two H sites with different dynamics (modelling limitation, small effect).",
+   "evidence": "phonondb at 293 K: Ueq 0.0307 and 0.0242 Aa^2 for the H sites at 0.05 1/4 0.17 and 0.13 1/4 0.58 (24% apart). COD 7200688 (SrD2, 298 K): Ueq 0.0193 and 0.0141 (same order). The INS bands 67-95 and 101-136 meV (Colognesi et al. 2007) come mainly from one site each. The file has one H curve."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Sr, H1 (0.05 1/4 0.17) and H2 (0.13 1/4 0.58), all 4c (.m.). Measured: COD 4030810 (single-crystal X-ray, 293 K, SrD2) has uij for Sr only (0.45, U22 smallest), COD 7200688 (neutron powder, 298 K, SrD2) for all sites: Sr 0.47, D on the H2 site 0.54, D on the H1 site 0.23. phonondb mp-23714 at 293 K: Sr 0.12, H1 0.13, H2 0.25 (with D masses at 298 K: 0.12, 0.15, 0.28). Shapes: H2 has its shortest axis along c and longest along a in both COD 7200688 and phonondb, Sr its shortest along b in COD 4030810 and phonondb (in COD 7200688 an ac direction is as short), H1 differs (shortest axis in the ac plane 38 deg from a in COD 7200688, 15 deg in phonondb). The measured tensors are 2 to 4 times more anisotropic. COD 7200688 Ueq are about 30% below phonondb on all sites (Sr 0.0060 against 0.0090), while the X-ray Sr Ueq agrees with phonondb, so the neutron powder uij may carry systematic errors. All sites are above ANISO_THRESHOLD, but the uij of COD 7200688 change the coherent elastic cross section by 0.2% rms and the total by 0.1% at 293 K.",
+  "uij": [
+   { "source": "COD 4030810, Sichla and Jacobs 1996 (single-crystal X-ray, 293 K, SrD2)", "site": "Sr", "anisotropy": 0.448 },
+   { "source": "COD 7200688, Verbraeken et al. 2009 (neutron powder, 298 K, SrD2)", "site": "Sr", "anisotropy": 0.469 },
+   { "source": "COD 7200688, Verbraeken et al. 2009 (neutron powder, 298 K, SrD2)", "site": "H1 (D2 of the CIF)", "anisotropy": 0.226 },
+   { "source": "COD 7200688, Verbraeken et al. 2009 (neutron powder, 298 K, SrD2)", "site": "H2 (D1 of the CIF)", "anisotropy": 0.540 },
+   { "source": "phonondb mp-23714 (PBEsol, 293 K)", "site": "Sr", "anisotropy": 0.119 },
+   { "source": "phonondb mp-23714 (PBEsol, 293 K)", "site": "H1", "anisotropy": 0.133 },
+   { "source": "phonondb mp-23714 (PBEsol, 293 K)", "site": "H2", "anisotropy": 0.249 },
+   { "source": "phonondb mp-23714 (PBEsol, 150 K)", "site": "Sr", "anisotropy": 0.113 },
+   { "source": "phonondb mp-23714 (PBEsol, 150 K)", "site": "H1", "anisotropy": 0.113 },
+   { "source": "phonondb mp-23714 (PBEsol, 150 K)", "site": "H2", "anisotropy": 0.214 },
+   { "source": "phonondb mp-23714 (PBEsol, D masses, 298 K)", "site": "H1", "anisotropy": 0.152 },
+   { "source": "phonondb mp-23714 (PBEsol, D masses, 298 K)", "site": "H2", "anisotropy": 0.284 }
+  ]
+ },
+ "dynamics": "VDOS per element calculated by K. Ramic from the phonondb mp-23714 force constants (then at Kyoto) with phonopy and OCLIMAX. Curves end at 144.7 meV. msd at 293.15 K: file H 0.02967, Sr 0.01065 Aa^2, phonondb mp-23714 as now published (mesh 13x21x11, modes below 0.05 THz left out, no imaginary modes) H 0.02744, Sr 0.00890 (file 8% and 20% larger). Mean energy file H 99.9, Sr 14.4 meV, phonondb 100.4, 15.2 meV. Sr curve weight below 10 meV 16.9% against 11.9%. Measured: Sr Ueq 0.00888 (X-ray, 293 K, COD 4030810) agrees with phonondb. The H optical bands of the file (69-99 and 102-138 meV, peaks 73.5-79.5 and 107-127.5 meV) and of phonondb (71.5-99, 103-137 meV) match the TOSCA bands of Colognesi et al. 2007 (67-95 and 101-136 meV, 16 K) and the peaks of Maeland 1970 (600 and 940 cm-1, 74 and 117 meV, abstract). Harmonic Cv per mol SrH2 at 100, 200, 298.15 K: file 20.29, 29.95, 41.21 J/(K mol), phonondb 19.87, 29.68, 40.95. No measured Cp found (no NIST-JANAF table, no condensed-phase data in the NIST WebBook), requested. The phonondb cell (6.199, 3.794, 7.169 Aa, 168.6 Aa^3) is 5.9% smaller in volume than measured (179.17 Aa^3), Materials Project 0.3% smaller.",
+ "validation": [
+  { "data": "measured uij of Sr and Biso of D (single-crystal X-ray, 293 K, SrD2)", "source": "COD 4030810 (Sichla and Jacobs 1996)", "access": "open" },
+  { "data": "neutron powder structure of SrD2 (positions, D occupancies, uij of all sites), 298 K", "source": "COD 7200688 (Verbraeken et al., J. Mater. Chem. 19 (2009) 2766)", "access": "open" },
+  { "data": "second neutron structure of SrD2", "source": "Brese et al., J. Solid State Chem. 88 (1990) 571", "access": "paper" },
+  { "data": "incoherent INS (TOSCA, 16 K) of SrH2, 3-500 meV: optical bands 67-95 and 101-136 meV in the text, spectra in figures only", "source": "Colognesi et al., J. Alloys Compd. 427 (2007) 18", "access": "open" },
+  { "data": "cold neutron INS and infrared spectra of SrH2, approximate frequency distribution (optical peaks 600 and 940 cm-1)", "source": "Maeland, J. Chem. Phys. 52 (1970) 3952", "access": "paper" },
+  { "data": "heat capacity of SrH2", "source": "none found yet", "access": "paper" },
+  { "data": "total cross section of natural Sr (from SrCO3): 6.43(2) b at 1.26 eV and 6.54(6) b at 5.19 eV, against 6.29 and 6.20 b for NCrystal's free Sr (b 7.02 fm, Koester's own value) plus 1/v absorption. The excess is presumably the wing of the 87Sr resonance near 3.5 eV (EXFOR 11897002, Carter 1955, read from a curve, up to 76.5 b at 3.6 eV), which NCrystal does not model. In SrH2 it is 0.3 to 0.7% of the total.", "source": "EXFOR 21842021 (Koester 1981)", "access": "open" }
+ ]
+}

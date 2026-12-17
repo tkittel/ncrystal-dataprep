@@ -1,0 +1,18 @@
+{ "papers_wanted": [
+    { "search": "Heat capacities at low temperatures and entropies of magnesium and calcium fluorides, Todd",
+      "publication": "S. S. Todd, \"Heat Capacities at Low Temperatures and Entropies of Magnesium and Calcium Fluorides\", J. Am. Chem. Soc. 71 (1949) 4115-4116, doi:10.1021/ja01180a068",
+      "need": "tabulated Cp of CaF2 below 298 K (likely the source of NIST-JANAF there), to confirm that the harmonic Cv of the file (+6.7%) and of phonondb (+4.8%) exceed the measured Cp at 100 K",
+      "open_access": false },
+    { "search": "Specific heat and elastic constants of calcium fluoride at low temperatures, Huffman Norwood",
+      "publication": "D. R. Huffman and M. H. Norwood, \"Specific Heat and Elastic Constants of Calcium Fluoride at Low Temperatures\", Phys. Rev. 117 (1960) 709-711, doi:10.1103/PhysRev.117.709",
+      "need": "Debye temperature from low-temperature specific heat and elastic constants, which fixes the E^2 part of the VDOS (the file extends its curves as E^2 below 15.6 meV)",
+      "open_access": false },
+    { "search": "Lattice-dynamical and ground-state properties of CaF2 studied by inelastic neutron scattering and density-functional methods, Schmalzl Strauch Schober",
+      "publication": "K. Schmalzl, D. Strauch and H. Schober, \"Lattice-dynamical and ground-state properties of CaF2 studied by inelastic neutron scattering and density-functional methods\", Phys. Rev. B 68 (2003) 144301, doi:10.1103/PhysRevB.68.144301",
+      "need": "measured phonon dispersion (tabulated frequencies if any) to check the acoustic branches of phonondb mp-2741 and of the file curves, and choose the VDOS",
+      "open_access": false },
+    { "search": "Defect structure of calcium fluoride containing excess anions I. Bragg scattering, Cheetham Fender Cooper",
+      "publication": "A. K. Cheetham, B. E. F. Fender and M. J. Cooper, \"Defect structure of calcium fluoride containing excess anions I. Bragg scattering\", J. Phys. C: Solid State Phys. 4 (1971) 3107-3121, doi:10.1088/0022-3719/4/18/016",
+      "need": "neutron temperature factors of Ca and F in pure CaF2 at room temperature (not in COD 1000043), to compare with the msd of the file (Ca 0.00731, F 0.00974 Aa^2) and phonondb (0.00647, 0.00913)",
+      "open_access": false } ],
+  "questions": [] }

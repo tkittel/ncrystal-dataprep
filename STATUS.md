@@ -46,15 +46,26 @@ and `open.json` of each material).
   - NCrystal's element data against measured epithermal cross sections:
     He about 11% too high (Kaiser 1979 b, discrepant with the world
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb likewise), Mg capture 5% low, Ni and V 2 to
-    3% (within uncertainties).
+    neutron-electron term, Pb likewise), Ge 2% too low, Mg capture 5% low,
+    Ni and V 2 to 3% (within uncertainties). For Nb the measurements
+    disagree (0 to 8% above NCrystal). Th and Cl scattering falls with
+    energy (resonance interference), which NCrystal does not model, so
+    this check needs care above about 1 eV.
   - The 15 polymer files other than polyethylene treat C, N, O and Cl as
     Debye solids at 400 K (the default of `ncrystal_hfg2ncmat`): heat
     capacity 2.4 times the measured one for Kapton. Better settled once,
     in that default, than file by file.
-  - VDOS curves processed with OCLIMAX (66 files): spurious weight at low
-    energy, msd 16 to 19% above phonopy on the same force constants for
-    GaSe and MgO (5 to 14% for CaH2). Checked in the triage of each.
+  - VDOS curves processed with OCLIMAX (66 files): msd above phonopy on
+    the same force constants, by 16 to 19% for GaSe and MgO, 14% for Th in
+    ThO2, 5 to 14% for CaH2, 7 to 9% for AlN and NaCl, 20% for Sr in SrH2.
+    Two causes: spurious peaks at low energy (GaSe, MgO), and a grid that
+    starts high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, grid
+    starts 0.7 to 31.5 meV, median 6). Checked in the triage of each.
+  - Gas files (He, Ne, Ar, Kr, Xe): density for 273.15 K, but the default
+    temperature is 293.15 K, so the density is 7.3% too high there.
+  - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
+    too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
+    calibration.
 - Tools: shared helpers for Born-von Karman VDOS (`bvk.py`, 5 copies), the
   rock salt shell model (2 copies), elastic constants, and two-temperature
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take

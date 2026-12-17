@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure is fine: cell 5.65735 Aa (Wyckoff 1963, COD 9008567 = AMCSD 0011245) is within 0.008% of the precision measurements in COD (Cooper 1962 5.65754 Aa at 297.75 K, Smakula and Kalnajs 1955 5.65745 Aa and Hom et al. 1975 5.65782 Aa at 298.15 K). Density 5.3288 g/cm3 against 5.328(2) measured on the monocrystal of Koester et al. 1987. Same hkl, d and |F|^2 as the CIF.",
+  "One site (8a, -43m), isotropic by symmetry, so uij can not help.",
+  "The VDOS is measured (inelastic neutron scattering at 80 K, Nelin and Nilsson 1972). Its msd at 293.15 K (0.00692 Aa^2, B 0.547 Aa^2) is 4% below the measured average of Butt et al. 1988 (B 0.57(1) Aa^2, msd 0.00722). The CODATA entropy at 298.15 K (31.09(15) J/(K mol)) is 0.26 above the harmonic entropy of the file (30.83), i.e. phonons about 1% softer at room temperature than at 80 K, which raises the msd by 2% to 0.00706. So the msd is low by at most a few percent. Too small to call for 5.0.0.",
+  "Materials Project phonons (mp-32, pheasy) are much softer (msd 0.00835 Aa^2, entropy 32.37 J/(K mol), 4% above CODATA): no reason to replace the measured curve.",
+  "Epithermal scattering is 2.0% below Koester et al. 1987 (element data, a cross-material item in STATUS.md, like Bi).",
+  "Header gaps (title line, AMCSD entry without address and its COD mirror given as an additional reference, no Materials Project entry, lines over 80 characters) are style only and can wait."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only 'Germanium (Ge)' (no cubic, SG-227 / Fd-3m, no phase range). Structure given as AMCSD 0011245 without address, and the 'additional reference' COD 9008567 is the COD mirror of that same entry (_database_code_amcsd 0011245), not an independent check. No Materials Project entry (mp-32 matches, input/materialsproject.md). DOI not in the 'DOI: https://dx.doi.org/...' form. Lines 5, 6 and 12 are 86, 81 and 84 characters long. The site is written as 0 0 1/2 (8b of origin choice 1), not the 0 0 0 (8a) of the CIF: the same diamond structure (identical hkl, d and |F|^2), but not the representative position of the source. That the 80 K curve is used at all temperatures is not said."
+  },
+  {
+   "what": "Cross section at 1 to 10 eV about 2% low (NCrystal element data for Ge, not the file).",
+   "evidence": "NCrystal gives 8.362 and 8.364 b of scattering at 1.26 and 5.19 eV (bound coherent 8.419 b, incoherent 0.18 b), Koester, Knopf and Waschkowski 1987 give 8.53(2) b free-atom scattering at these energies (EXFOR 22046018, rotating resonance transmission). Their coherent length 8.185(20) fm equals NCrystal's, their incoherent 0.203(17) b explains only 0.2%. Harvey 1980 (13770004) is 6% above at 6 to 10 eV and 3% above at 15 to 25 eV, but with 4 to 7% errors per point, Wu 1947 (11751004) 2 to 4% below (4% errors), Palmer 1953 (11629003) 6 to 13% above (7% errors)."
+  },
+  {
+   "what": "msd at room temperature slightly low (VDOS measured at 80 K).",
+   "evidence": "File msd 0.00692 Aa^2 at 293.15 K against 0.00722(13) from the measured B of Butt et al. 1988 (Acta Cryst. A44 (1988) 396, average of several diffraction measurements), -4%. Entropy-scaled msd (compare.softening with CODATA S 31.09(15) J/(K mol) at 298.15 K, then compare.scaled_msd) is 0.00706 (0.00698 to 0.00715) at 293.15 K. The model of Sears and Shelley 1991 (Dolling and Cowley shell model) gives B 0.61 (msd 0.00773), 7% above Butt."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, 8a (-43m) of Fd-3m: uij isotropic by symmetry. COD (live search, 12 pure Ge entries, 8 in Fd-3m) has no refined displacements: 9008567, 9011050, 9011629 and 9011999 have positions only. 1563565, 1563567 (Beekman et al. 2010) and 7101738, 7101739 (Beekman et al. 2007) are Ge minor phases of neutron powder Rietveld refinements with Uiso 0.01 Aa^2 (a fixed default, not refined) and Ge on 16c (0,0,0 of origin choice 2), which is wrong (16 atoms per cell, density 10.7 g/cm3). Materials Project phonons (mp-32, pheasy) give exactly isotropic uij. phonondb has no Ge entry (no dataset with subject Ge in the collection). No uij needed.",
+  "uij": [
+   { "source": "COD 1563565 and 1563567 (Beekman et al. 2010, neutron powder, Uiso 0.01 not refined, temperature not given)", "site": "Ge", "anisotropy": 0.0 },
+   { "source": "Materials Project mp-32 phonons (pheasy, 293.15 K)", "site": "Ge", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 3 of Nelin and Nilsson, Phys. Rev. B 5 (1972) 3151 (measured phonon DOS at 80 K, inelastic neutron scattering). Grid 3.77 to 37.79 meV (E^2 below, effective Debye temperature 350 K there), mean energy 24.2 meV. No phonondb entry for Ge. Materials Project mp-32 (pheasy force constants, 3x3x3 supercell, a = 5.674 Aa, no imaginary modes, mesh 47^3): maximum 34.9 meV (file 37.8 meV), mean 22.9 meV, 21.6% of modes below 10 meV (file 12.0%), effective Debye temperature 290 K at 2 to 4 meV. msd at 293.15 K: file 0.00692, Materials Project 0.00835 Aa^2 (+21%), measured (Butt et al. 1988) 0.00722(13). At 20 K: file 0.00165, Materials Project 0.00180. Harmonic Cv at 100, 200, 298.15 K: file 13.74, 20.78, 22.90, Materials Project 14.40, 21.14, 23.09 J/(K mol). Harmonic entropy at 298.15 K: file 30.83, Materials Project 32.37, CODATA 31.09(15) J/(K mol) (NIST WebBook). NIST-JANAF has no Ge table and the WebBook only the entropy, so the Cv against measured Cp at 100 and 200 K is open (Flubacher et al. 1959 requested). Ge is a semiconductor (no electronic part). The file is close to the measurements, Materials Project far too soft.",
+ "validation": [
+  { "data": "total cross section of a single crystal, 2 meV to 0.31 eV, 20 C (Suetomi 1985): 0.97 to 1.03 of the file with bragg=0", "source": "EXFOR 22036002", "access": "open" },
+  { "data": "total cross section of polycrystalline rods and powders, 1.6 meV to 0.34 eV, 20 C (Suetomi 1985): 004 is 0.89 to 0.95 of the file above the Bragg cut-off, 003 erratic", "source": "EXFOR 22036003, 22036004", "access": "open" },
+  { "data": "total cross section of a single crystal at 297 K, 2 to 84 meV (Grabcev 1979): 1.01 to 1.09 of the file with bragg=0", "source": "EXFOR 30528006", "access": "open" },
+  { "data": "total cross sections of a single crystal and of polycrystals, 1.8 meV to 1 eV (Maayouf 1983): single crystal 1.05 to 1.10 of the file with bragg=0, polycrystal 1.10 of the file at 0.02 to 0.85 eV and 2 to 3 times the file below 5 meV", "source": "EXFOR 30668003, 30668002", "access": "open" },
+  { "data": "total cross section of a single crystal, 0.02 to 0.68 eV (Fulfaro 1971): 1.06 to 1.08 of the file with bragg=0", "source": "EXFOR 30231002", "access": "open" },
+  { "data": "total cross section of powder, 7 meV to 2.2 eV, 20 C (Salama 1983): erratic below 0.1 eV, 0.95 to 1.04 of the file above", "source": "EXFOR 30905002", "access": "open" },
+  { "data": "total cross section of a monocrystal at 13 to 20.6 Aa, 22 C (Zhitarev 1981), below the Bragg cut-off: absorption dominated, within 3% of the file", "source": "EXFOR 41323006", "access": "open" },
+  { "data": "free-atom scattering cross section at 1.26 and 5.19 eV, 8.53(2) b, and coherent scattering length 8.185(20) fm (Koester, Knopf and Waschkowski, Z. Phys. A 327 (1987) 129). NCrystal 8.36 b, 2.0% low", "source": "EXFOR 22046018, 22046002", "access": "open" },
+  { "data": "coherent scattering length 8.1858(36) fm from Pendelloesung fringes (Shull 1973), equal to NCrystal's 8.185 fm", "source": "EXFOR 10364002", "access": "open" },
+  { "data": "total cross section above 2 eV: Harvey 1980 (6 eV up), Wu 1947, Palmer 1953", "source": "EXFOR 13770004, 11751004, 11629003", "access": "open" },
+  { "data": "measured Debye-Waller factor B 0.57(1) Aa^2 at room temperature (average of several measurements)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396", "access": "open" },
+  { "data": "model Debye-Waller factor (B 0.61(2) Aa^2 at 293 K, from the shell model of Dolling and Cowley 1966)", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441", "access": "open" },
+  { "data": "standard entropy at 298.15 K, 31.09(15) J/(K mol) (CODATA, Cox, Wagman and Medvedev 1984)", "source": "NIST Chemistry WebBook, https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440564&Mask=2", "access": "open" },
+  { "data": "heat capacity of Ge from 2 to 300 K (tables)", "source": "Flubacher, Leadbetter and Morrison, Phil. Mag. 4 (1959) 273", "access": "paper" },
+  { "data": "phonon DOS and frequency shifts of Ge measured by inelastic neutron scattering at 80 to 880 K", "source": "Nelin and Nilsson, Phys. Rev. B 10 (1974) 612", "access": "paper" }
+ ]
+}
