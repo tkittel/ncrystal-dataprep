@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Phonon Spectrum of Thorium, Reese Sinha Peterson",
+   "publication": "R. A. Reese, S. K. Sinha and D. T. Peterson, \"Phonon Spectrum of Thorium\", Phys. Rev. B 8 (1973) 1332-1337, https://doi.org/10.1103/PhysRevB.8.1332",
+   "need": "Measured dispersion of Th and the fitted Born-von Karman force constants (tables), with temperature, to calculate a VDOS: the file's VDOS gives msd at 293 K 11 to 12% above the Sears and Shelley 1991 model built on this DOS, and its harmonic Cv exceeds the measured Cp at 20 to 50 K.",
+   "open_access": false
+  },
+  {
+   "search": "Korshunov 1985 phonon density of states in aluminium, calcium, lead and thorium, Izvestiya Akademii Nauk SSSR Metally",
+   "publication": "V. A. Korshunov, \"Phonon density of states in aluminium, calcium, lead and thorium\", Izv. Akad. Nauk SSSR, Metally (1985) no. 3, 205-210 (English translation in Russian Metallurgy, no DOI found on Crossref)",
+   "need": "What the dashed curve of Fig. 4 (the file's VDOS, digitised by hand) is: calculated from which heat capacities or phonon data, and for which temperature, to explain why it is softer than calorimetry and the measured dispersion.",
+   "open_access": false
+  },
+  {
+   "search": "The Thermodynamic Properties of the f-Elements and Their Compounds. I. The Lanthanide and Actinide Metals, Konings Benes",
+   "publication": "R. J. M. Konings and O. Benes, \"The Thermodynamic Properties of the f-Elements and Their Compounds. I. The Lanthanide and Actinide Metals\", J. Phys. Chem. Ref. Data 39 (2010) 043102, https://doi.org/10.1063/1.3474238",
+   "need": "Recommended Cp and entropy of alpha-Th from 0 to 298 K, its electronic heat capacity coefficient gamma, and why S(298.15 K) is 51.8 J/(K mol) (CODATA) against 53.39 from Griffel and Skochdopole: needed to remove the electronic part and to judge the VDOS at room temperature.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,14 @@
+{ "papers_wanted": [
+    { "search": "Thallous bromide and thallous iodide heat capacities and thermodynamic properties from 5 to 350 K, Takahashi Westrum",
+      "publication": "Y. Takahashi and E. F. Westrum, \"Thallous Bromide and Thallous Iodide - Heat Capacities and Thermodynamic Properties from 5 to 350 K\", J. Chem. Eng. Data 10 (1965) 244-246, doi:10.1021/je60026a012",
+      "need": "tabulated Cp and entropy of TlBr from 5 to 350 K: harmonic Cv of the file at 100, 200, 298.15 K (47.19, 49.18, 49.57 J/(K mol TlBr)) against measured Cp, the low-temperature Cp that tests the low-energy VDOS (file 13% above phonopy at 5 K, 3% at 10 K), and absence of phase transitions below room temperature. No compilation in reach has TlBr (NIST-JANAF and the NIST WebBook have no solid TlBr)",
+      "open_access": false },
+    { "search": "X-ray determination of the mean Debye-Waller factors amplitudes of vibration and Debye temperatures of six crystals with CsCl structure, Subhadra Sirdeshmukh",
+      "publication": "K. G. Subhadra and D. B. Sirdeshmukh, \"X-ray determination of the mean Debye-Waller factors, amplitudes of vibration and Debye temperatures of six crystals with CsCl structure\", Pramana 10 (1978) 597-600, doi:10.1007/BF02879547",
+      "need": "the measured mean B of TlBr at room temperature (X-ray powder, if TlBr is among the six crystals, which the abstract does not say): the only measured msd found, to decide between the file (Tl 0.0467, Br 0.0309 Aa^2 at 293 K, mean 0.0388) and phonondb (0.0413, 0.0264, mean 0.0339)",
+      "open_access": false },
+    { "search": "The lattice dynamics of thallous bromide, Cowley Okazaki",
+      "publication": "E. R. Cowley and A. Okazaki, \"The lattice dynamics of thallous bromide\", Proc. R. Soc. Lond. A 300 (1967) 45-61, doi:10.1098/rspa.1967.0156",
+      "need": "measured phonon frequencies (coherent inelastic neutron scattering) in tables, their temperature, and the fitted shell model: to check the acoustic branches that set the low-energy VDOS and the msd (phonondb with a PBEsol cell 2.1% below the measured one, so probably too stiff at room temperature), and a VDOS candidate based on measurements",
+      "open_access": false } ],
+  "questions": [] }

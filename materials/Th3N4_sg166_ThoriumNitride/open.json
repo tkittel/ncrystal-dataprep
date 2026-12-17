@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "The crystal structure of Th3N4, Bowman Arnold, Acta Crystallographica B 1971",
+   "publication": "A. L. Bowman and G. P. Arnold, Acta Cryst. B 27 (1971) 243-244, doi:10.1107/S0567740871001973",
+   "need": "the source of the file's structure: probe (neutron or X-ray), temperature, R factor, and any displacement parameters (B or Uij) of the four sites, which COD 2107066 gives as Uiso 0.0. These would be the only measured anisotropy of Th3N4 (phonons give 0.33 for Th at 0,0,0 and 0.26 for N at 0,0,0.132)",
+   "open_access": false
+  },
+  {
+   "search": "Some Phase Equilibria in the Thorium-Nitrogen System, Benz Hoffman Rupert",
+   "publication": "R. Benz, C. G. Hoffman and G. N. Rupert, J. Am. Chem. Soc. 89 (1967) 191-197, doi:10.1021/ja00978a001",
+   "need": "the temperatures and nitrogen pressures where Th3N4 is stable (its decomposition to ThN), and the melting point of ThN, to correct the header's '0 to 3093K' (3093 K is 2820 C, apparently the melting point of ThN, not a limit of Th3N4)",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic Properties of Actinides and Actinide Compounds, Konings Morss Fuger, The Chemistry of the Actinide and Transactinide Elements",
+   "publication": "R. J. M. Konings, L. R. Morss and J. Fuger, in: The Chemistry of the Actinide and Transactinide Elements, Springer (2010) 2113-2224, doi:10.1007/978-94-007-0211-0_19",
+   "need": "measured heat capacity of Th3N4 (values near 100, 200 and 298 K, and their original sources), or confirmation that none exists, to test the harmonic Cv of the file (77.7, 124.6 and 146.5 J/(K mol Th3N4) at 100, 200 and 298.15 K). NIST-JANAF has no thorium compound",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -46,11 +46,15 @@ and `open.json` of each material).
   - NCrystal's element data against measured epithermal cross sections:
     He about 11% too high (Kaiser 1979 b, discrepant with the world
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb likewise), Ge 2% too low, Ga 4 to 5% too
+    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Ga 4 to 5% too
     low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
-    disagree (0 to 8% above NCrystal). Th and Cl scattering falls with
-    energy (resonance interference), which NCrystal does not model, so
-    this check needs care above about 1 eV.
+    disagree (0 to 8% above NCrystal). Xe 3.2% too low: `NCAtomDB.cc`
+    ("Fix 2") sets its incoherent cross section to 4 pi (3.04 fm)^2,
+    taking the 3.04 b coherent cross section of the NIST table for a
+    length in fm (Haddock et al. 2019: 4.344(17) b bound). Th 4 to 6%
+    too high already at 0.01 to 1 eV (four of five metal sets). Th and
+    Cl scattering also falls with energy (resonance interference), which
+    NCrystal does not model, so this check needs care above about 1 eV.
   - The 15 polymer files other than polyethylene treat C, N, O and Cl as
     Debye solids at 400 K (the default of `ncrystal_hfg2ncmat`): heat
     capacity 1.4 to 2.4 times the measured one (ATHAS tables), and still
@@ -65,7 +69,8 @@ and `open.json` of each material).
     and MgO, 18% for Ba in BaO, 13 to 18% for NaI, 14 to 16% for KBr, 11
     to 16% for NaBr, 8 to 15% for MgCO3, 14% for Th in ThO2, 12% for Ce
     in CeO2, 9 to 12% for KF, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9%
-    for AlN, NaCl, GaN and Li2O, 20% for Sr in SrH2. Not all are
+    for AlN, NaCl, GaN and Li2O, 20% for Sr in SrH2, 13 to 17% for TlBr,
+    20 to 30% for Th3N4, 3 to 4% for ZnF2. Not all are
     affected: 2 to 4% for BaF2, LaBr3 and Be3N2. Three causes: spurious
     peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5

@@ -1,0 +1,35 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Structure of fluorides. Part XII. Single-crystal neutron diffraction study of uranium hexafluoride at 293 K, Levy Taylor Wilson",
+   "publication": "J. H. Levy, J. C. Taylor and P. W. Wilson, Structure of fluorides. Part XII. Single-crystal neutron diffraction study of uranium hexafluoride at 293 K, J. Chem. Soc., Dalton Trans. (1976) 219-224, https://doi.org/10.1039/DT9760000219",
+   "need": "The anisotropic thermal parameters of all five sites at 293 K (COD 1008004 has none), to measure the anisotropy of the sites and their msd against the file (U 0.0373, F 0.0578 Aa^2 at 293.15 K) and phonondb mp-2275 (U 0.043 to 0.060, F 0.068 to 0.084, depending on how its imaginary modes are cut). Also any libration or rigid-body analysis of the thermal motion.",
+   "open_access": false
+  },
+  {
+   "search": "The Low Temperature Heat Capacities, Enthalpies, and Entropies of UF4 and UF6, Brickwedde Hoge Scott",
+   "publication": "F. G. Brickwedde, H. J. Hoge and R. B. Scott, The Low Temperature Heat Capacities, Enthalpies, and Entropies of UF4 and UF6, J. Chem. Phys. 16 (1948) 429-436, https://doi.org/10.1063/1.1746914",
+   "need": "The table of measured Cp of solid UF6 from about 14 K to room temperature, to test the low-energy (lattice) modes of the VDOS: harmonic Cv of the file 22.3, 94.3 and 128.2 J/(K mol) at 20, 100 and 200 K. Only the 298.15 K values (Wagman et al. 1982) are at hand, and those can not test the VDOS.",
+   "open_access": false
+  },
+  {
+   "search": "Vibrational spectra of transition metal hexafluoride crystals. I. Orthorhombic MoF6, WF6, and UF6 neat crystals, Bernstein Meredith",
+   "publication": "E. R. Bernstein and G. R. Meredith, Vibrational spectra of transition metal hexafluoride crystals. I. Orthorhombic MoF6, WF6, and UF6 neat crystals, Chem. Phys. 24 (1977) 289-299, https://doi.org/10.1016/0301-0104(77)85089-1",
+   "need": "Measured frequencies of the lattice modes (translations and librations) and internal modes of solid UF6, to compare with the phonondb calculation, whose lowest optic modes at Gamma are at 2.6 to 3.2 meV and which has imaginary modes.",
+   "open_access": false
+  },
+  {
+   "search": "Neutron powder structural studies of UF6, MoF6 and WF6 at 77 K, Levy Taylor Waugh",
+   "publication": "J. H. Levy, J. C. Taylor and A. B. Waugh, Neutron powder structural studies of UF6, MoF6 and WF6 at 77 K, J. Fluorine Chem. 23 (1983) 29-36, https://doi.org/10.1016/S0022-1139(00)81276-2",
+   "need": "Thermal parameters at 77 K (COD 1008211 has none), to compare the msd at two temperatures with the file and to separate static disorder from thermal motion.",
+   "open_access": false
+  },
+  {
+   "search": "The structures of fluorides X. Neutron powder diffraction profile studies of UF6 at 193 K and 293 K, Taylor Wilson",
+   "publication": "J. C. Taylor and P. W. Wilson, The structures of fluorides X. Neutron powder diffraction profile studies of UF6 at 193 K and 293 K, J. Solid State Chem. 14 (1975) 378-382, https://doi.org/10.1016/0022-4596(75)90059-6",
+   "need": "The positions and thermal parameters at 193 and 293 K, to check COD 1522029 (listed as compatible in the header): its positions give U-F bonds of 1.865 to 1.993 Aa (COD 1008004: 1.978 to 1.989 Aa) and coherent elastic cross sections 17% rms off those of COD 1008004. Which temperature COD 1522029 holds is not stated.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

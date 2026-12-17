@@ -1,0 +1,41 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Location of deuterium in alpha-scandium, Saw Beaudry Stassis, Phys. Rev. B 1983",
+   "publication": "C. K. Saw, B. J. Beaudry and C. Stassis, \"Location of deuterium in alpha-scandium\", Phys. Rev. B 27 (1983) 7013-7017, https://doi.org/10.1103/PhysRevB.27.7013",
+   "need": "The measured thermal factors of pure Sc (neutron single crystal, room temperature) with their uncertainties, the exact temperature and the extinction treatment. COD 9011704 gives U11 0.0083, U33 0.0094 Aa^2 without uncertainties: are the anisotropy (0.127) and the Ueq (6.5% below the msd of the file at 293 K) significant?",
+   "open_access": false
+  },
+  {
+   "search": "Arblaster, Selected Values of the Thermodynamic Properties of Scandium, Yttrium, and the Lanthanide Elements, Handbook on the Physics and Chemistry of Rare Earths 2013",
+   "publication": "J. W. Arblaster, \"Selected Values of the Thermodynamic Properties of Scandium, Yttrium, and the Lanthanide Elements\", in Handbook on the Physics and Chemistry of Rare Earths (Elsevier, 2013), pp. 321-565, https://doi.org/10.1016/B978-0-444-59536-2.00005-2",
+   "need": "Selected Cp of Sc at 50 to 300 K (no NIST-JANAF table, the NBS tables give only 298.15 K), the measurements behind them, and the electronic part used at room temperature. At 298.15 K the harmonic Cv of the file plus gamma T (gamma 10.334 mJ/(K^2 mol)) is 4.5% above Cp 25.52 J/(K mol): the 100 and 200 K values decide whether the VDOS is too soft.",
+   "open_access": false
+  },
+  {
+   "search": "Phonon Spectrum of Scandium Metal by Inelastic Scattering of Neutrons, Wakabayashi Sinha Spedding, Phys. Rev. B 1971",
+   "publication": "N. Wakabayashi, S. K. Sinha and F. H. Spedding, \"Phonon Spectrum of Scandium Metal by Inelastic Scattering of Neutrons\", Phys. Rev. B 4 (1971) 2398-2406, https://doi.org/10.1103/PhysRevB.4.2398",
+   "need": "The force constants of their sixth-neighbour model (room temperature), to recompute the VDOS without digitising and the msd per axis (anisotropy) from measured phonons, as no DFT phonons exist for Sc. Also whether their DOS is the curve of the file.",
+   "open_access": false
+  },
+  {
+   "search": "Schober Dederichs, Sc, Landolt-Bornstein Group III volume 13a, Phonon states of elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Sc\", in Landolt-Bornstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys (Springer, 1981) 132-135, https://doi.org/10.1007/10201666_38",
+   "need": "Source of the VDOS of the file: which figure or table, the force-constant model and dispersion measurements behind it (295 K), for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Gopi Krishna Sirdeshmukh, Compilation of temperature factors of hexagonal close packed elements, Acta Cryst A 1998",
+   "publication": "N. Gopi Krishna and D. B. Sirdeshmukh, \"Compilation of temperature factors of hexagonal close packed elements\", Acta Crystallographica Section A 54 (1998) 513-514, https://doi.org/10.1107/S0108767398004176",
+   "need": "Recommended measured B of Sc at room temperature (parallel and perpendicular to c if given), with the measurements behind them, to check the msd (file 0.00924 Aa^2 at 293 K) and the anisotropy beyond the single neutron refinement of Saw et al. 1983.",
+   "open_access": false
+  },
+  {
+   "search": "Interaction of slow neutrons with nuclides of scandium, titanium, vanadium and manganese, Koester Knopf Waschkowski",
+   "publication": "L. Koester, K. Knopf and W. Waschkowski, \"Interaction of slow neutrons with nuclides of scandium, titanium, vanadium and manganese\", Z. Phys. A 345 (1993) 175-182, https://doi.org/10.1007/BF01293341",
+   "need": "Their Sc results: total cross sections of metal (3.3 wt% W, 2.2% Ta) at 1.26 and 5.19 eV (EXFOR 22241.010) are 5 and 6% below NCrystal and below Wilson 1967 and Liou 1978, and 64.5 b at 18.6 eV looks like the W impurity at the W resonance filter energy. How were impurities corrected, and what are their recommended b_coh and sigma_s of Sc?",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

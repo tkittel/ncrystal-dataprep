@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Lattice dynamics of strontium and barium, Buchenau Heiroth Schober Evers Oehlinger, Physical Review B 1984",
+   "publication": "U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger, \"Lattice dynamics of strontium and barium\", Phys. Rev. B 30 (1984) 3502-3505, https://doi.org/10.1103/PhysRevB.30.3502",
+   "need": "The source of the file's VDOS: which figure or model the 295 K curve came from, the Born-von Karman force constants of fcc Sr at 295 K (and 100 K) to recompute the VDOS down to 0 meV, and the elastic constants from the low-frequency spectra, to check the E^2 fill below 4.2 meV of the file (its Debye temperature 133 K, against 147 K from calorimetry near 0 K), which carries 36% of the msd at 293 K.",
+   "open_access": false
+  },
+  {
+   "search": "The Atomic Heats of Calcium, Strontium and Barium between 1.5 and 20 K, Roberts, Proceedings of the Physical Society B 1957",
+   "publication": "L. M. Roberts, \"The Atomic Heats of Calcium, Strontium and Barium between 1.5 and 20 K\", Proc. Phys. Soc. B 70 (1957) 738-743, https://doi.org/10.1088/0370-1301/70/8/302",
+   "need": "The smoothed atomic heats of Sr at 1.5 to 20 K and the Debye temperature against T (the abstract gives gamma 3.64(18) mJ/(K^2 mol) and 147.0(12) K), to compare with the harmonic Cv of the file at 5 to 20 K, which tests its low-energy VDOS (the file's Cv at 2 K is 1.37 times the T^3 law of the abstract).",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

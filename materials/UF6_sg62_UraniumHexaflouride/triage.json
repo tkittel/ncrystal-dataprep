@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "All four F sites are strongly anisotropic in phonondb mp-2275 (0.26 to 0.62, threshold 0.05), as expected for the librations of a molecular crystal, and are treated as isotropic. The phonondb uij change the coherent elastic cross section by 2.1 to 2.7% rms (3.7 to 4.7% max) and the total scattering by 1.1 to 1.4% rms at 293.15 K. Measured uij exist (Levy et al. 1976, single-crystal neutron, 293 K) but are not in COD.",
+  "The VDOS comes from an unstable PBEsol calculation of a van der Waals molecular crystal, at a cell 11% larger in volume than measured at 77 K: imaginary modes, and an msd that depends by 40% on where the soft modes are cut. The file has less low-energy weight than phonopy on the same force constants (msd U 0.0373 against 0.043 to 0.060 Aa^2), so the lattice modes, which set the msd, are uncertain by tens of percent. Low-temperature Cp, measured uij and lattice mode frequencies exist to settle them (papers requested).",
+  "Structure, composition and density (5.061 g/cm3) are those of COD 1008004 (Levy et al. 1976). Header gaps: no journal or DOI, dead phonondb address, OCLIMAX author list, and a questionable compatible entry (COD 1522029)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS from unstable force constants of an over-expanded cell, lattice modes (and so the msd) uncertain.",
+   "evidence": "phonondb mp-2275 (PBEsol, 1x2x2 supercell): cell 10.030 x 9.071 x 5.272 Aa, volume 479.7 Aa^3, against 462.0 Aa^3 at 293 K (COD 1008004) and 430.7 Aa^3 at 77 K (COD 1008211), and 426.4 Aa^3 for Materials Project mp-2275. Imaginary modes down to -0.31 THz (820 of 301392 modes below -0.05 THz on a 12x13x23 mesh), 1.4% of the U weight imaginary or below 0.05 THz. Lowest optic modes at Gamma 2.6 to 3.2 meV. phonopy msd at 293.15 K (12x13x23 mesh, converged within 2% from 6x7x11 on): U 0.0596, F 0.0843 Aa^2 with modes above 0.05 THz, U 0.0431, F 0.0679 above 0.2 THz. File (NCrystal): U 0.0373, F 0.0578. U weight below 5 meV: file 51% (grid starts at 3.0 meV, E^2 below), phonopy 68%. Mean energies: U 20.6 against 16.8 meV, F 33.8 against 33.7 meV. Harmonic entropy of the file VDOS at 298.15 K is 230.8 J/(K mol), above the measured 227.6 (Wagman et al. 1982), phonopy 239.7, so neither is too stiff at room temperature, but this does not test the low-temperature lattice modes."
+  },
+  {
+   "what": "Strongly anisotropic F sites treated as isotropic.",
+   "evidence": "phonondb mp-2275 uij at 293.15 K, mapped to the sites of COD 1008004: F1 0.26 to 0.47, F2 0.28 to 0.44, F3 0.53, F4 0.59 to 0.62, U 0.09 to 0.32 (ranges: soft modes cut at 0.05 or 0.2 THz). Coherent elastic cross section 0.5 to 12 Aa changes by 2.1 to 2.7% rms, 3.7 to 4.7% max, total scattering by 1.1 to 1.4% rms."
+  },
+  {
+   "what": "Header incomplete or out of date against docs/ncmat_style.md (minor).",
+   "evidence": "Structure reference lacks journal and DOI (J. Chem. Soc., Dalton Trans. (1976) 219-224, https://doi.org/10.1039/DT9760000219). The phonondb address (http://phonondb.mtl.kyoto-u.ac.jp/...) does not connect, the current entry is https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4. OCLIMAX paper given a third author (Kolesnikov). No mention of the imaginary modes. COD 1522029 (Taylor and Wilson 1975, neutron powder) is listed as compatible, but its positions give U-F bonds of 1.865 to 1.993 Aa (COD 1008004: 1.978 to 1.989 Aa) and coherent elastic cross sections 17% rms off COD 1008004 (same dynamics), so either the powder refinement is poor or COD has a transcription error (paper requested)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij in COD: 1008004 (Levy et al. 1976, single-crystal neutron, 293 K), 1522029 (Taylor and Wilson 1975, neutron powder) and 1008211 (Levy et al. 1983, neutron powder, 77 K) all lack ADPs. The 1976 paper refined thermal parameters (requested). phonondb mp-2275 at 293.15 K: F sites strongly anisotropic (0.26 to 0.62), U moderately (0.09 to 0.32). The numbers depend on where the soft and imaginary modes are cut (0.2 or 0.05 THz), as the calculation is unstable, but the F sites are strongly anisotropic either way. Effect on the coherent elastic cross section at 293.15 K: 2.1 to 2.7% rms (4.7% max), total scattering 1.1 to 1.4% rms.",
+  "uij": [
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.2 THz, labels as in COD 1008004)", "site": "U1", "anisotropy": 0.091 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.2 THz, labels as in COD 1008004)", "site": "F1", "anisotropy": 0.469 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.2 THz, labels as in COD 1008004)", "site": "F2", "anisotropy": 0.441 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.2 THz, labels as in COD 1008004)", "site": "F3", "anisotropy": 0.533 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.2 THz, labels as in COD 1008004)", "site": "F4", "anisotropy": 0.618 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.05 THz, labels as in COD 1008004)", "site": "U1", "anisotropy": 0.315 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.05 THz, labels as in COD 1008004)", "site": "F1", "anisotropy": 0.259 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.05 THz, labels as in COD 1008004)", "site": "F2", "anisotropy": 0.276 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.05 THz, labels as in COD 1008004)", "site": "F3", "anisotropy": 0.534 },
+   { "source": "phonondb mp-2275 (PBEsol, 293.15 K, modes above 0.05 THz, labels as in COD 1008004)", "site": "F4", "anisotropy": 0.589 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonondb (2018) force constants of mp-2275, grid 3.0 to 83.5 meV. The calculation is unstable (imaginary modes to -0.31 THz) at a cell 3.8% larger in volume than at 293 K and 11% larger than at 77 K. msd at 293.15 K: file U 0.0373, F 0.0578 Aa^2, phonopy on the same force constants (12x13x23 mesh) U 0.0596, F 0.0843 (modes above 0.05 THz) or U 0.0431, F 0.0679 (above 0.2 THz). Unlike most OCLIMAX files the file is below phonopy (13 to 37%), presumably as OCLIMAX dropped the imaginary and softest modes. No measured msd at hand (Levy et al. 1976 requested). Harmonic Cv per mol UF6: file 22.3, 94.3, 128.2, 146.5 J/(K mol) at 20, 100, 200, 298.15 K, phonopy 95.6, 128.8, 146.6 at 100, 200, 298.15 K. No NIST-JANAF table. Wagman et al. 1982: Cp 166.77, S 227.6 J/(K mol), H(298.15)-H(0) 31.568 kJ/mol, file harmonic S 230.8, H-H(0) 30.11. The gas-phase fundamentals (Shimanouchi 1972) with 6R for the lattice modes give 146.1 J/(K mol) at 298.15 K, so the 20 J/(K mol) gap to Cp is thermal expansion and anharmonicity (volume 7% larger at 293 K than at 77 K), and Cp at 298 K can not test the VDOS. The low-temperature Cp of Brickwedde et al. 1948 can (requested).",
+ "validation": [
+  { "data": "anisotropic thermal parameters at 293 K (single-crystal neutron)", "source": "Levy, Taylor and Wilson, J. Chem. Soc., Dalton Trans. (1976) 219, https://doi.org/10.1039/DT9760000219", "access": "paper" },
+  { "data": "structure and thermal parameters at 77 K (neutron powder)", "source": "COD 1008211 (no ADPs), Levy, Taylor and Waugh, J. Fluorine Chem. 23 (1983) 29, https://doi.org/10.1016/S0022-1139(00)81276-2", "access": "paper" },
+  { "data": "Cp, S and H(298.15)-H(0) of crystalline UF6 at 298.15 K", "source": "Wagman et al., NBS tables, J. Phys. Chem. Ref. Data 11 Suppl. 2 (1982), p. 2-246", "access": "open" },
+  { "data": "Cp of solid UF6 from about 14 K to room temperature (adiabatic calorimetry)", "source": "Brickwedde, Hoge and Scott, J. Chem. Phys. 16 (1948) 429, https://doi.org/10.1063/1.1746914", "access": "paper" },
+  { "data": "lattice and internal mode frequencies of solid UF6 (Raman, infrared)", "source": "Bernstein and Meredith, Chem. Phys. 24 (1977) 289, https://doi.org/10.1016/0301-0104(77)85089-1", "access": "paper" },
+  { "data": "gas-phase fundamentals of UF6 (667, 533, 626, 186, 202, 142 cm^-1)", "source": "Shimanouchi 1972, via NIST WebBook (CAS 7783-81-5)", "access": "open" },
+  { "data": "phonon force constants, msd and uij (PBEsol, unstable)", "source": "phonondb mp-2275, https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4", "access": "open" },
+  { "data": "EXFOR: nothing on UF6 or any U-F compound (searched \\bUF-?6\\b, U-?F6, HEXAFLUORIDE, 92-U-CMP, 9-F-CMP with U, all processes). Element data only: total cross section of natural U, 0.1 to 2.2 eV (below the 6.67 eV resonance), barn per atom, measured/NCrystal (free scattering plus 1/v absorption) 0.997, 0.969 and 0.985 on average (scatter 5 to 9%)", "source": "EXFOR 21070.003 (Gatti 1954), 12386.002 (Havens 1944), 30636.002 (Adib 1982)", "access": "open" },
+  { "data": "total cross section of F, epithermal, barn per atom (from Teflon and MgF2): 0.8% and 0.4% above NCrystal's free cross section", "source": "EXFOR 10778.002 (Larson 1976, 4.6 to 9.9 eV), 21660.016 (Koester 1979, 1.26 and 5.19 eV)", "access": "open" }
+ ]
+}

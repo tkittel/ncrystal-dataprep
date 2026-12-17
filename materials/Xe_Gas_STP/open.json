@@ -1,0 +1,18 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Neutron scattering lengths and cross sections, Sears, Neutron News 1992",
+   "publication": "V. F. Sears, Neutron News 3 (1992) 26, doi:10.1080/10448639208218770",
+   "need": "the Xe row (b_c, sigma_coh, sigma_inc, sigma_s, sigma_abs) as printed: NCrystal's Xe data come from it with sigma_inc = 0, later replaced by hand by 1.16133 b = 4 pi (3.04 fm)^2, which makes the Xe scattering cross section 3.2% lower than Haddock et al. 2019"
+  },
+  {
+   "search": "Measurement of the total neutron-scattering cross-section ratios of noble gases of natural isotopic composition using a pulsed neutron beam, Haddock Hiromoto Hirota Ino Kitaguchi Mishima Oi Shima Shimizu Snow Yoshioka",
+   "publication": "C. C. Haddock, M. Hiromoto, K. Hirota, T. Ino, M. Kitaguchi, K. Mishima, N. Oi, T. Shima, H. M. Shimizu, W. M. Snow and T. Yoshioka, Phys. Rev. C 100 (2019) 064002, doi:10.1103/PhysRevC.100.064002",
+   "need": "bound Xe scattering cross section 4.344(17) b, normalised to the same Ne value as NCrystal, to replace NCrystal's 4.203 b",
+   "open_access": true
+  }
+ ],
+ "questions": [
+  "NCrystal's Xe scattering cross section (bound 4.203 b) is 3.2% below Haddock et al. 2019 (4.344(17) b, normalised to the same Ne value NCrystal uses, and within 0.5% of NCrystal for Ar and Kr) and 2.5 to 3.7% below Krohn and Ringo 1966. The cause is 'Fix 2' in NCAtomDB.cc, which sets sigma_inc = 1.16133 b = 4 pi (3.04 fm)^2, i.e. Sears' sigma_coh of 3.04 b taken as a length in fm. With b_c = 4.92 fm kept, sigma_inc = 1.30 b would match Haddock et al. Fix it in NCrystal's element data (also fixing gasmix::Xe), or with an @ATOMDB line in Xe_Gas_STP.ncmat, decided together with He?"
+ ]
+}

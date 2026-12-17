@@ -1,0 +1,41 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Sinha Brun Muhlestein Sakurai, Lattice Dynamics of Yttrium at 295 K, Phys. Rev. B 1970",
+   "publication": "S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai, \"Lattice Dynamics of Yttrium at 295 K\", Physical Review B 1 (1970) 2430-2441, https://doi.org/10.1103/PhysRevB.1.2430",
+   "need": "The Born-von Karman force constants fitted to the measured dispersion (295 K), to compute the uij anisotropy of the Y site (unsettled: ML potentials give 0.02 to 0.25) and to recompute the VDOS of the file, which rests on this fit (via Landolt-Bornstein and Sears and Shelley 1991).",
+   "open_access": false
+  },
+  {
+   "search": "Schober Dederichs, Y, Landolt-Bornstein Group III volume 13a, Phonon states of elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Y\", in Landolt-Bornstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys (Springer, 1981) 167-169, https://doi.org/10.1007/10201666_50",
+   "need": "Source of the VDOS of the file: which figure or table, and the force-constant model behind it, for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Jennings Miller Spedding, Lattice Heat Capacity of the Rare Earths. Heat Capacities of Yttrium and Lutetium from 15-350 K, J. Chem. Phys. 1960",
+   "publication": "L. D. Jennings, R. E. Miller and F. H. Spedding, \"Lattice Heat Capacity of the Rare Earths. Heat Capacities of Yttrium and Lutetium from 15-350 K\", The Journal of Chemical Physics 33 (1960) 1849-1852, https://doi.org/10.1063/1.1731516",
+   "need": "Tabulated Cp of Y at about 100 and 200 K, to compare with the harmonic Cv of the file (20.30 and 23.64 J/(K mol)). NIST-JANAF has no Y, and the NBS tables give 298.15 K only, where the electronic part hides the VDOS.",
+   "open_access": false
+  },
+  {
+   "search": "Tsang Gschneidner Schmidt Thome, Low-temperature heat capacity of electrotransport-purified scandium, yttrium, gadolinium, and lutetium, Phys. Rev. B 1985",
+   "publication": "T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome, \"Low-temperature heat capacity of electrotransport-purified scandium, yttrium, gadolinium, and lutetium\", Physical Review B 31 (1985) 235-244, https://doi.org/10.1103/PhysRevB.31.235, with the erratum Physical Review B 31 (1985) 6095, https://doi.org/10.1103/PhysRevB.31.6095",
+   "need": "Electronic gamma of pure Y (to remove gamma T from the measured Cp) and the Debye temperature theta_0 (the file's low-energy end corresponds to 232 K).",
+   "open_access": false
+  },
+  {
+   "search": "Gopi Krishna Sirdeshmukh, Compilation of temperature factors of hexagonal close packed elements, Acta Cryst A 1998",
+   "publication": "N. Gopi Krishna and D. B. Sirdeshmukh, \"Compilation of temperature factors of hexagonal close packed elements\", Acta Crystallographica Section A 54 (1998) 513-514, https://doi.org/10.1107/S0108767398004176",
+   "need": "Measured B of Y at room temperature (parallel and perpendicular to c if given), with the measurements behind them, to check the msd of the file (B 0.878 Aa^2 at 293 K) and the anisotropy.",
+   "open_access": false
+  },
+  {
+   "search": "Purushotham, Compilation and Anisotropy of Debye-Waller Factors of Hexagonal Close Packed Elements, Journal of Advanced Physics 2014",
+   "publication": "E. Purushotham, \"Compilation and Anisotropy of Debye-Waller Factors of Hexagonal Close Packed Elements\", Journal of Advanced Physics 3 (2014) 60-63, https://doi.org/10.1166/jap.2014.1095",
+   "need": "Measured or recommended B parallel and perpendicular to c for Y, and the sources behind them, to settle the anisotropy of the Y site.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

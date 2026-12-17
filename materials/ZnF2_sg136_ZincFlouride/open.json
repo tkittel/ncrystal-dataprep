@@ -1,0 +1,10 @@
+{ "papers_wanted": [
+    { "search": "Stout Catalano, Heat Capacity of Zinc Fluoride from 11 to 300 K. Thermodynamic Functions of Zinc Fluoride",
+      "publication": "J. W. Stout, E. Catalano, \"Heat Capacity of Zinc Fluoride from 11 to 300 K. Thermodynamic Functions of Zinc Fluoride. Entropy and Heat Capacity Associated with the Antiferromagnetic Ordering of Manganous Fluoride, Ferrous Fluoride, Cobaltous Fluoride, and Nickelous Fluoride\", J. Chem. Phys. 23 (1955) 2013-2022, https://doi.org/10.1063/1.1740657",
+      "need": "tabulated Cp of ZnF2 from 11 to 300 K and S(298 K): the harmonic entropy of the VDOS at 298 K is 4.6% above the NBS tables value derived from it, so the curves look too soft. Cp at 100 and 200 K tells where.",
+      "open_access": false },
+    { "search": "Porto Fleury Damen, Raman Spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2",
+      "publication": "S. P. S. Porto, P. A. Fleury, T. C. Damen, \"Raman Spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2\", Phys. Rev. 154 (1967) 522-526, https://doi.org/10.1103/PhysRev.154.522",
+      "need": "measured Raman frequencies of ZnF2 at Gamma, especially the low B1g mode (7.2 meV in phonondb mp-1873), to see whether the DFT phonons are too soft as the entropy suggests (as for the TA modes of rutile).",
+      "open_access": false } ],
+  "questions": [] }

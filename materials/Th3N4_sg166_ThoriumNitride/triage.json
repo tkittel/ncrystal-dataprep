@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No measured anisotropy exists (both COD entries give Uiso 0.0). phonondb gives moderate anisotropy (0.33 for Th at 0,0,0, 0.26 for N at 0,0,0.132, 0.13 and 0.00 for the other sites), whose effect on the Bragg cross section is about 0.3% rms (1% max). Not a strongly anisotropic material.",
+  "The VDOS is too soft (OCLIMAX processing, the issue of STATUS.md confirmed here): msd at 293 K 30% (Th) and 20% (N) above phonopy on the same phonondb force constants, from twice the density at 2 to 5 meV. But replacing both curves by phonopy ones changes the total cross section by at most 0.22% from 0.5 to 10 Aa at 293 K (0.01% at 20 K), and the harmonic Cv by 0.3 to 0.4%.",
+  "Structure, cell, composition and density (10.520 g/cm3) agree with the cited COD 2107066 (Bowman and Arnold 1971), with the older X-ray COD 2310341 (same cell, N z less precise) and with DFT (phonondb and Materials Project mp-467, which is cited, R-3m, on the hull): N z 0.1324 and 0.3770, Th z 0.2219 to 0.2223 against 0.132, 0.3766 and 0.2221 in the file.",
+  "The rest is header work (phase range, dead address, author list, missing DOI). The heat capacity check is open (no compilation found with Th3N4), as is the probe of the structure source: three papers requested."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (both elements).",
+   "evidence": "msd at 293.15 K, file (NCrystal 4.4.7): Th 0.006161, N 0.010255 Aa^2. phonopy on phonondb mp-467 element DOS (mesh 41^3, 0.5 meV Gaussian) put into the file from the file's own grid start (3.5 meV Th, 5.5 meV N, E^2 below as in NCrystal): Th 0.004729, N 0.00854, ratio file/phonopy 1.30 and 1.20. File VDOS at 3 and 5 meV: Th 9.4 and 26.5 /eV against 4.8 and 13.9 in phonopy, N 0.65 and 1.82 against 0.27 and 0.70. Weight below 5 meV: Th 4.7% against 2.3%. Mean energies agree within 3% (Th 14.4 against 14.8 meV, N 48.3 against 48.6 meV). Even the largest phonopy msd found (thermal_displacements with a fine sub-mesh around Gamma: Th 0.00588, N 0.00958) is 5 to 7% below the file. Effect on the total cross section at most 0.22% (293 K)."
+  },
+  {
+   "what": "phonondb mp-467 has an unstable acoustic branch near Gamma, so its msd does not converge with the mesh.",
+   "evidence": "Slope of the lowest acoustic branch along the in-plane direction [1,-1,0] (rhombohedral reciprocal basis) is -4.2 THz Aa from q = 0.001 to 0.01 (imaginary), with or without symmetrised force constants. thermal_displacements (freq_min 1e-4 THz) at 293.15 K: Gamma-centred meshes 21, 31, 41, 61 give Th 0.00478, 0.00500, 0.00485, 0.00494, N 0.00848, 0.00870, 0.00855, 0.00864 (imaginary down to -0.027 THz at 61), shifted meshes 10 to 40 rise from Th 0.00504 to 0.00517, and nested sub-meshes around Gamma jump between Th 0.0049 and 0.0059. Materials Project has no phonons for mp-467. A converged reference needs a larger supercell than 2x2x1 of the hexagonal cell (a = 3.86 Aa)."
+  },
+  {
+   "what": "Header: phase range probably wrong.",
+   "evidence": "'Under usual conditions this phase exists from 0 to 3093K': 3093 K is 2820 C, the melting point usually given for ThN, while Th3N4 loses nitrogen to form ThN on heating (Uno, Katsura and Miyake, Inorg. Chim. Acta 140 (1987) 123, 'Preparation of ThN by thermal decomposition of Th3N4'). The limit of Th3N4 needs Benz et al. 1967 (requested)."
+  },
+  {
+   "what": "Header: dead address, wrong author list, missing DOI, long line.",
+   "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-467.html does not answer (phonondb is now at the NIMS Materials Data Repository). The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given a third author, Kolesnikov. The structure reference has no DOI (10.1107/S0567740871001973, Crossref: Bowman and Arnold, Acta Cryst. B 27 (1971) 243-244, matches COD 2107066). One line has 81 characters. COD and Materials Project addresses work."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij: COD 2107066 (Bowman and Arnold 1971, the file's source, probably neutron powder diffraction, probe not stated in the CIF) and COD 2310341 (Benz and Zachariasen 1966, X-ray) both give Uiso 0.0, no other Th3N4 entries in COD (search by elements Th and N), AMCSD not checked (refuses connections). phonondb mp-467 at 293 K (shifted mesh 40^3, freq_min 1e-3 THz): Th(0,0,0) 0.33, Th(0,0,0.2221) 0.13, N(0,0,0.132) 0.26, N(0,0,0.3766) 0.00, all with axes along c. Not converged, as the c component grows with the mesh (unstable acoustic branch near Gamma): at mesh 20 the values are 0.27, 0.20, 0.21 and 0.04. Effect of the phonondb uij on the Bragg cross section (earlier scan, mesh 19): 0.34% rms, 0.96% max.",
+  "uij": [
+   { "source": "phonondb mp-467 (phonopy, 293 K, mesh 40^3, not converged)", "site": "Th 0 0 0", "anisotropy": 0.33 },
+   { "source": "phonondb mp-467 (phonopy, 293 K, mesh 40^3, not converged)", "site": "Th 0 0 .2221", "anisotropy": 0.13 },
+   { "source": "phonondb mp-467 (phonopy, 293 K, mesh 40^3, not converged)", "site": "N 0 0 .132", "anisotropy": 0.26 },
+   { "source": "phonondb mp-467 (phonopy, 293 K, mesh 40^3, not converged)", "site": "N 0 0 .3766", "anisotropy": 0.00 }
+  ]
+ },
+ "dynamics": "VDOS per element made by K. Ramic with OCLIMAX from phonondb mp-467 (2018), grid from 3.5 meV (Th) and 5.5 meV (N), E^2 below. msd at 293.15 K: file Th 0.006161, N 0.010255 Aa^2, phonopy DOS on the same force constants with the same E^2 extension Th 0.004729, N 0.00854 (file 30% and 20% higher, from twice the density at 2 to 5 meV). phonondb itself has a slightly imaginary acoustic branch near Gamma, so direct thermal_displacements do not converge (Th 0.0048 to 0.0059, N 0.0085 to 0.0096 depending on mesh), still all below the file. Materials Project has no phonons for mp-467. Harmonic Cv of the file 77.68, 124.56, 146.49 J/(K mol Th3N4) at 100, 200, 298.15 K, phonopy 77.37, 124.21, 146.12. NIST-JANAF has no thorium compound and no measured Cp of Th3N4 was found, so the comparison with calorimetry is open (review requested).",
+ "validation": [
+  { "data": "EXFOR searched (any process, below 100 eV) for \\bTH3N4\\b, \\bTH-?N\\b, NITRIDE with THOR, 90-TH-CMP and 7-N-CMP: nothing for Th3N4 or any Th-N compound", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "Th metal total cross section (b per atom, eV), against NCrystal's Th (free scattering 13.24 b plus 1/v absorption): ratio 0.954, 0.947, 0.919, 0.887, 0.858 in 0.1-0.3, 0.3-1, 1-3, 3-6, 6-10 eV. Falls with energy (resonance interference, as in STATUS.md), so only the 0.1 to 1 eV part tests the Th scattering length: 2 to 5% below NCrystal", "source": "EXFOR 21964002 (Kobayashi et al. 1984)", "access": "open" },
+  { "data": "Th metal total cross section, same comparison: ratio 0.977, 0.972, 0.954, 0.947, 0.919 in the same bins (2 to 3% above 21964002)", "source": "EXFOR 21759002 (Kobayashi et al. 1982)", "access": "open" },
+  { "data": "measured heat capacity of Th3N4 (none found, review requested)", "source": "Konings, Morss and Fuger 2010, doi:10.1007/978-94-007-0211-0_19", "access": "paper" },
+  { "data": "measured displacement parameters of Th3N4, if any, and the probe of the structure", "source": "Bowman and Arnold, Acta Cryst. B 27 (1971) 243", "access": "paper" }
+ ]
+}

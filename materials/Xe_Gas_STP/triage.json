@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Composition (pure natural Xe), the 273.15 K and 1 atm density and the free gas model are right, and the absorption 23.9 b agrees with the measurements (Genin et al. 1963 23.8(4) b, Mughabghab 2006 24.2(4) b, Krohn and Ringo 1966 25.1(10) b). The thermal total cross section of Genin et al. 1963 (3 to 25 meV) is reproduced within 1.2% on average.",
+  "NCrystal's Xe scattering cross section is 3.2% too low (problem 3), from an ad hoc incoherent cross section in NCrystal's element data. As absorption dominates, the total cross section changes by only 0.5% at 25 meV and 1 to 2% at 0.1 to 1 eV. It is fixed in NCrystal's element data, or with an @ATOMDB line in the file at the same time as He_Gas_STP: no reason on its own to curate Xe for 5.0.0.",
+  "From about 1 eV up NCrystal's 1/v absorption misses the resonances of Xe-124 (5.1 eV), Xe-129 (9.5 eV) and Xe-131 (14.4 eV) (problem 4), as for Lu. No change of the data file can fix this.",
+  "The remaining file issues (default temperature 293.15 K with a 273.15 K density, an outdated header) are the same as in the other gas files: cheap to fix together if He_Gas_STP is curated."
+ ],
+ "problems": [
+  {
+   "what": "Density for 273.15 K but no temperature set, so at NCrystal's default 293.15 K the number density is 7.3% above that of an ideal gas at 1 atm (6.7% above real Xe). An @TEMPERATURE section with default 273.15 would make the file consistent.",
+   "evidence": "createInfo gives temperature 293.15 K and 5.857679 kg/m3, while gasmix::Xe/0C/1atm gives 5.857645 kg/m3 at 273.15 K and gasmix::Xe 5.458011 kg/m3 at 293.15 K. The NIST WebBook (fluid properties of xenon) gives 5.89801 kg/m3 at 273.15 K and 5.48852 kg/m3 at 293.15 K, 1 atm. The header does say the density is for 273.15 K and 1 atm."
+  },
+  {
+   "what": "Header outdated and not in the style of the library: it says the density must be changed by hand (NCrystal v2.7.0), the title line is only 'Xenon gas.', and it spells 'gasses'.",
+   "evidence": "gasmix:: (CHANGELOG v3.2.0, 2022) and the density cfg parameter (e.g. 'Xe_Gas_STP.ncmat;density=0.9318x') do this now. docs/ncmat_style.md wants the name with formula on the first line."
+  },
+  {
+   "what": "Scattering cross section of Xe 3.2% too low in NCrystal's element data: bound 4.203 b (free 4.139 b). The incoherent part, 1.16133 b, is set by hand in NCAtomDB.cc ('Fix 2') and equals 4 pi (3.04 fm)^2, i.e. Sears' sigma_coh = 3.04 b taken as a scattering length in fm. Not a problem of the data file itself (gasmix::Xe has the same error).",
+   "evidence": "Haddock et al. 2019 (EXFOR 23747005, normalised to Sears' bound Ne 2.628 b, the value NCrystal uses for Ne, and agreeing with NCrystal within 0.5% for Ar and Kr): bound 4.344(17) b, free 4.278(16) b, so NCrystal is 3.2% (8 sigma) low. Krohn and Ringo 1966 (EXFOR 11417010, relative to free Ne 2.415 b): free 4.30(2) b, 4.245 b on NCrystal's Ne scale, so NCrystal 2.5 to 3.7% low. The current NIST table of scattering lengths lists sigma_s = 4.344(17) b. Older values: 4.3 b (10%, Harris et al. 1950, EXFOR 11181006), 4.6(5) b (Genin et al. 1963, EXFOR 21227015). Haddock et al. say no incoherent cross section of Xe is available in Sears 1992. With b = 4.92 fm (sigma_coh 3.04 b, kept) the bound value of Haddock et al. gives sigma_inc = 1.30 b."
+  },
+  {
+   "what": "From about 1 eV up NCrystal's 1/v absorption is below the measured total cross section: mostly by 4 to 15% at 1.3 to 4.2 eV, and by factors of 1.35 to 18 at 4.4 to 9.2 eV, from the resonances of Xe-124 (5.1 eV), Xe-129 (9.5 eV) and Xe-131 (14.4 eV). An NCrystal limitation (as for Lu, see STATUS.md), not one of the file.",
+   "evidence": "NCrystal (293.15 K) over EXFOR 11868013 (Mann et al. 1959, gas, no errors given): 0.91 to 1.11 at 0.52 to 2.5 eV (scatter about 5%), 0.85 to 1.04 at 2.9 to 4.2 eV, 0.73 to 0.74 at 4.4 to 4.6 eV, 0.37 at 5.0 eV, 0.48 to 0.59 at 5.4 to 7.0 eV, 0.06 at 9.2 eV. Harris et al. 1953 (EXFOR 12027002), Skoy et al. 2009 (EXFOR 31675002) and Ribon 1969 (EXFOR 20149003) show the same resonances."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Free gas model (freegas), right for a dilute monatomic gas at 273 K and 1 atm. Composition (pure natural Xe) is right. Density 5.857679 kg/m3 is the ideal gas at 273.15 K and 1 atm with M = 131.293 g/mol (5.857642 with CODATA 2018 R, 6 ppm off). Real-gas effects at 0 C and 1 atm raise the density by 0.69% (NIST WebBook 5.89801 kg/m3), and interatomic correlations change the scattering by a similar amount: both small. No phonondb (not a crystal). Monatomic ideal gas, so no heat capacity check is useful (NIST WebBook Cp at 273.15 K is 1.5% above 5R/2). No thermal scattering evaluation exists for Xe gas. ENDF/B-VIII.1 has incident-neutron evaluations of the Xe isotopes with the resonances NCrystal lacks.",
+ "validation": [
+  { "data": "total cross section of Xe gas, 3 to 25 meV (errors 1.5 to 4.4%): NCrystal (293.15 K) over measured 0.96 to 1.02, mean 0.988, with derived sigma_s 4.6(5) b and sigma_abs 23.8(4) b", "source": "EXFOR 21227014, 21227015 and 21227016 (Genin et al. 1963)", "access": "open" },
+  { "data": "free and bound scattering cross sections 4.278(16) b and 4.344(17) b, relative to bound Ne 2.628 b, gas at about 1.85 atm: NCrystal 4.139 b and 4.203 b", "source": "EXFOR 23747005 (Haddock et al. 2019), full text on arXiv:1906.08223", "access": "open" },
+  { "data": "free-atom scattering cross section 4.30(2) b, thermal spectrum, relative to free Ne 2.415 b (NCrystal 4.139 b), and absorption 25.1(10) b by transmission", "source": "EXFOR 11417010 and 11417011 (Krohn and Ringo 1966)", "access": "open" },
+  { "data": "total cross section of Xe gas, 0.52 to 143 eV, no errors: NCrystal over measured 0.91 to 1.11 at 0.52 to 2.5 eV, then far below (resonances at 5.0, 9.2 to 9.9 and 14.2 to 14.5 eV)", "source": "EXFOR 11868013 (Mann et al. 1959)", "access": "open" },
+  { "data": "total cross section of Xe gas, 0.20 to 38 eV (statistical errors 5 to 60%): 1.7 to 8 times NCrystal at 0.2 to 8.8 eV and far above Mann et al. 1959, so not usable off resonance", "source": "EXFOR 31675002 (Skoy et al. 2009)", "access": "open" },
+  { "data": "total cross section of Xe gas, 6.3 to 9300 eV (resonance region) and 9 to 312 eV", "source": "EXFOR 12027002 (Harris et al. 1953), 20149003 and 20149004 (Ribon 1969)", "access": "open" },
+  { "data": "UCN total cross section normalised to the gas speed (219.0 m/s, 297 K), 256(5) b (of which 240(12) b assumed capture): NCrystal gives 244.4 b (4.5% lower, 2.3 sigma)", "source": "EXFOR 23198006 and 23198011 (Serebrov et al. 2013)", "access": "open" },
+  { "data": "UCN total cross section 15000(3000) b at 4.7 m/s: NCrystal 11380 b", "source": "EXFOR 40698009 (Akhmetov et al. 1983)", "access": "open" },
+  { "data": "recommended sigma_capture 24.2(4) b and b = 4.88(3) fm", "source": "EXFOR V1002040 (Mughabghab 2006)", "access": "open" },
+  { "data": "coherent scattering length 4.69(4) fm by interferometry, 4.85(13) fm by mirror reflection, 4.89(10) fm from XeF4 diffraction: NCrystal 4.92 fm (not used by the free gas model)", "source": "EXFOR 21622017 (Kaiser et al. 1979), 11863003 (Crouch et al. 1956), 12042002 (Burns et al. 1963)", "access": "open" },
+  { "data": "density of xenon at 1 atm: 5.89801 kg/m3 at 273.15 K, 5.48852 kg/m3 at 293.15 K", "source": "NIST Chemistry WebBook, thermophysical properties of fluid systems (xenon)", "access": "open" },
+  { "data": "Xe row of the compilation used by NCrystal's element data (sigma_coh, sigma_inc, sigma_s), to see where NCrystal's sigma_inc = 0 before 'Fix 2' came from", "source": "Sears, Neutron News 3 (1992) 26", "access": "paper" }
+ ]
+}

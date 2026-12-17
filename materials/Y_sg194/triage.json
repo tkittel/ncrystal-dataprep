@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell, site, composition and density (4.472 g/cm3) agree with the cited Wyckoff entry (COD 9008521) and with the measurement behind it, Spedding, Daane and Herrmann 1956 (COD 9010984, same cell to 5 digits).",
+  "The cross section at 0.1 to 10 eV lies between the measurements (Koester 1981 1.0% above, Rustad 1966 0.1 to 1.0% below), and the coherent scattering length is Koester's 7.75(2) fm: NCrystal's Y data are fine.",
+  "The VDOS (Landolt-Bornstein, 295 K, from the Born-von Karman fit of Sinha et al. 1970) ends at 4.76 THz like the Sears and Shelley 1991 model of the same data, whose B at 293 K is 3.4% below the file. Measured Cp, S and H-H0 at 298.15 K (NBS tables) agree within the uncertainty of the electronic part. Cp at 100 and 200 K needs Jennings et al. 1960 (paper wanted).",
+  "Anisotropy is unsettled, not shown: no measured uij exists in COD, phonondb has no Y and the Materials Project has no phonons for mp-112. Two universal ML potentials (MACE) give 0.02 to 0.25 with opposite signs of U33-U11 and are 14 to 18% too soft. Settle it with the force constants of Sinha et al. 1970 or own DFPT (2-atom cell). Only if that gives well above ANISO_THRESHOLD should Y move to 5.0.0.",
+  "Header gaps (title line, phase range, references, Materials Project entry, VDOS chapter) are style only and can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only \"Yttrium (hcp)\" (no formula Y, hexagonal, SG-194 / P6_3/mmc) and no phase range is given. Structure credited to \"the entry 0011199 in the AMCSD\" without reference or address. The 'Additional reference' COD 9008521 is that same Wyckoff 1963 entry (_database_code_amcsd 0011199), not a second source, and COD marks it a duplicate of COD 9010984: F. H. Spedding, A. H. Daane and K. W. Herrmann, Acta Cryst. 9 (1956) 559-563, https://doi.org/10.1107/S0365110X5600156X (AMCSD 0009166), the measurement to cite. No Materials Project entry (mp-112 matches, input/materialsproject.md). Lines 5 and 6 are 81 characters. The VDOS reference gives only the volume (with \"Landolt-B\\\"ornstein\" and the DOI not as an address): the Y chapter is H. R. Schober and P. H. Dederichs, pp. 167-169, https://doi.org/10.1007/10201666_50, and neither the figure nor how the curve was taken from it is stated."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (2c, -6m2), U11=U22=2U12, U33 free, c/a 1.571. No measured uij: COD search of elemental Y gives 9010984 (Spedding et al. 1956, AMCSD 0009166) and its duplicate 9008521 (Wyckoff, AMCSD 0011199) without displacements, 1539818 (Evans and Raynor 1960, Th-Y alloys) and 1531279 (Demchyna et al. 2002, Y-Cu-P system) with Uiso 0, and fcc entries 1534898 and 9012385 (other phases). phonondb has no Y (subject facet: 0 records), the Materials Project has no phonons for mp-112 or mp-1187717. Own estimate with universal ML potentials (MACE, phonopy, 5x5x3 supercell, mesh up to 41x41x25, converged to 0.01 in anisotropy): MACE-MPA-0 0.25 at the file's cell and 0.21 at its relaxed cell (U33 larger), MACE-MP-0b3 0.09 and 0.02 (U11 larger). Both give a maximum frequency of 3.9 to 4.1 THz against 4.76 THz measured (Sears and Shelley 1991, Sinha et al. 1970), so neither is trustworthy. Measured B parallel and perpendicular to c may be in the hcp compilations of Gopi Krishna and Sirdeshmukh 1998 and Purushotham 2014 (papers wanted).",
+  "uij": [
+   { "source": "MACE-MPA-0 ML potential phonons, cell of the file (293.15 K, not validated)", "site": "Y", "anisotropy": 0.254 },
+   { "source": "MACE-MPA-0 ML potential phonons, relaxed cell (293.15 K, not validated)", "site": "Y", "anisotropy": 0.209 },
+   { "source": "MACE-MP-0b3 ML potential phonons, cell of the file (293.15 K, not validated)", "site": "Y", "anisotropy": 0.088 },
+   { "source": "MACE-MP-0b3 ML potential phonons, relaxed cell (293.15 K, not validated)", "site": "Y", "anisotropy": 0.019 }
+  ]
+ },
+ "dynamics": "VDOS at 295 K from Landolt-Bornstein III/13a (Schober and Dederichs 1981, Y chapter, figure not stated), 4.2 to 19.7 meV on 303 points, mean energy 13.3 meV. Its maximum (4.76 THz) is that of the Sears and Shelley 1991 model, built on the same Born-von Karman fit to measured dispersion (Sinha et al. 1970, 295 K): so not an independent check. No phonondb or Materials Project phonons for Y. msd at 293.15 K: file 0.01112 Aa^2 (B 0.878), Sears and Shelley model 0.01075 (B 0.849, file 3.4% higher, within their stated 2 to 3% plus temperature). MACE ML potentials give 0.0117 to 0.0167 but are 14 to 18% too soft. The low-energy end of the file corresponds to a Debye temperature of 232 K (E^2 fill below 4.2 meV carries 17% of <1/E^2>): to compare with the calorimetric theta_0 of Tsang et al. 1985. Harmonic Cv of the file at 100, 200, 298.15 K: 20.30, 23.64, 24.34 J/(K mol). NIST-JANAF has no Y. NBS tables (Wagman et al. 1982, Y cr, prepared 1970) at 298.15 K: Cp 26.53, S 44.43 J/(K mol), H-H0 5.966 kJ/mol. File harmonic S 42.93, H-H0 5.686. The differences (Cp 2.19, S 1.50, H 0.28 kJ) may be the electronic part (gamma T) and dilation, so 298 K cannot test the VDOS for this large-gamma metal (gamma and dilation not yet from a source: Tsang et al. 1985 is wanted). The 100 and 200 K check needs Jennings et al. 1960 (paper wanted, check open).",
+ "validation": [
+  { "data": "total cross section at 1.26 and 5.19 eV, 7.78(3) and 7.68(3) b (Koester 1981, Y2O3 by transmission), file 7.706 and 7.614 b (1.0% and 0.9% lower)", "source": "EXFOR 21842022", "access": "open" },
+  { "data": "free-atom scattering cross section 7.63(5) b (Koester 1981), NCrystal 7.526 b (1.4% lower), and coherent scattering length 7.75(2) fm (Christiansen filter), equal to NCrystal", "source": "EXFOR 21842027, 21842012", "access": "open" },
+  { "data": "total cross section 0.1 to 8.2 eV (Rustad et al. 1966), 7.52 to 8.09 b, file 0.1 to 1.0% higher, and free-atom cross section 7.46(1) b fitted from 0.28 to 8 eV (NCrystal 0.9% higher). Below the Bragg cut-off (0.62 to 1.95 meV, cut-off 2.05 meV) the data are 11 to 17% above the file, an excess falling roughly as 1/v (sample temperature and purity not in the entry, so not usable for the VDOS)", "source": "EXFOR 11886007, 11886004", "access": "open" },
+  { "data": "total cross section 0.56 eV to 4.2 keV (Seth et al. 1958), 7.27 to 7.57 b at 0.56 to 10 eV, 1 to 4% below the file, errors mostly not given", "source": "EXFOR 11788005", "access": "open" },
+  { "data": "total cross section of polycrystalline Y 2 to 288 meV with Bragg edges (Schmunk et al. 1960): 0.1 to 0.29 eV within 3% of the file, up to 25% below the file just above the 2.73 meV edge (texture or extinction, sample not described)", "source": "EXFOR 11634004", "access": "open" },
+  { "data": "Cp, S and H-H0 of Y(cr) at 298.15 K", "source": "Wagman et al., NBS tables, J. Phys. Chem. Ref. Data 11 Suppl. 2 (1982), table 61", "access": "open" },
+  { "data": "Debye-Waller factor model at any temperature (from the same Sinha et al. 1970 data as the file)", "source": "Sears and Shelley, Acta Cryst. A 47 (1991) 441, Table 1", "access": "open" },
+  { "data": "heat capacity 15 to 350 K", "source": "Jennings, Miller and Spedding, J. Chem. Phys. 33 (1960) 1849", "access": "paper" },
+  { "data": "electronic gamma and Debye temperature theta_0 of pure Y", "source": "Tsang et al., Phys. Rev. B 31 (1985) 235", "access": "paper" },
+  { "data": "measured B of Y, possibly parallel and perpendicular to c", "source": "Gopi Krishna and Sirdeshmukh, Acta Cryst. A 54 (1998) 513, Purushotham, J. Adv. Phys. 3 (2014) 60", "access": "paper" },
+  { "data": "measured phonon dispersion at 295 K and Born-von Karman force constants (for uij anisotropy and the VDOS)", "source": "Sinha et al., Phys. Rev. B 1 (1970) 2430", "access": "paper" }
+ ]
+}

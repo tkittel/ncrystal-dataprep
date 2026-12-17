@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the structure: cell (6.0847 Aa), site, composition and density (2.583 g/cm3) agree with the cited CIF (COD 9008484 = AMCSD 0011161), with COD 9012726 (Hirst et al. 1956, 6.076 Aa at 298 K, 0.14% smaller) and with mp-76 (0.3% smaller).",
+  "The only site (4a, m-3m) is isotropic by symmetry, so there is no uij to add.",
+  "The VDOS is the fcc Sr measurement at room temperature of Buchenau et al. 1984 (inelastic neutron scattering, Born-von Karman fit). Its msd at 293.15 K (0.02823 Aa^2) is 9% above Materials Project phonons (mp-76, pheasy, 0.0259 extrapolated), partly expected for 0 K PBE phonons at a cell 0.9% smaller in volume than at room temperature. No measured msd of fcc Sr was found.",
+  "The grid starts at 4.20 meV (32% of its maximum), and the E^2 fill below it, set by the first point, gives a Debye temperature of 133 K, against 147.0(12) K from calorimetry near 0 K (Roberts 1957) and 167 K for mp-76. This fill carries 36% of the msd at 293 K: with 147 K the msd would be 0.0257 (9% lower). The softening from 0 to 295 K narrows the gap, so this is a suspicion to settle with the elastic constants and force constants of Buchenau et al. 1984 (requested), not a shown error.",
+  "Harmonic Cv of the file is 1.3, 2.6 and 4.0% below NIST-JANAF Cp minus gamma*T at 100, 200 and 298.15 K, a gap growing with T as dilation and anharmonicity do. Nothing contradicts the file there.",
+  "NCrystal's Sr element data agree with Koester et al. 1981 (free-atom scattering 6.15(10) b against 6.11 b, b 7.02 fm identical). Their raw totals at 1.26 and 5.19 eV are 2.2 and 5.5% above NCrystal, because of the Sr-87 resonance near 3.5 eV, which NCrystal (constant scattering, 1/v absorption) does not model.",
+  "Header gaps (title, phase range, no Materials Project entry, one source cited twice) can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line \"Strontium.\": no formula, fcc, cubic, SG-225 / Fm-3m. No phase range (fcc from 0 to 820 K, the alpha-beta transition of NIST-JANAF table Sr-002). \"Crystal structure converted from the cif file of the entry 0011161 in the AMCSD\" has no address, and the \"Additional reference\" COD 9008484 is the same entry (its CIF has _database_code_amcsd 0011161), so one source is cited twice and not in the \"Structure converted from:\" form. No Materials Project entry: mp-76 matches (same pattern, conventional cell 6.067 Aa, 0.3% smaller). COD 9012726 (Hirst, King and Kanda 1956, doi 10.1021/j150537a011, 6.076 Aa at 298 K) agrees and could be listed as compatible. The DOI of the VDOS paper lacks https://dx.doi.org/, and how the curve was obtained (digitised from a figure or computed from the Born-von Karman fit) is not said. Lines 5 and 6 have 81 characters. The author list of Buchenau et al. 1984 is right (5 authors, Crossref)."
+  },
+  {
+   "what": "The site is given as 0 0 1/2, the CIF has 0 0 0 (no effect).",
+   "evidence": "@ATOMSITES \"Sr 0 0 1/2\" against \"Sr 0.00000 0.00000 0.00000\" in COD 9008484 and 9012726. Same fcc lattice after an origin shift, so identical cross sections, but docs/ncmat_style.md asks for the representative position of the CIF."
+  },
+  {
+   "what": "The VDOS grid starts at 4.20 meV, 32% of its maximum (13.12 meV), so NCrystal fills the lowest part with E^2 (suspected, minor to moderate).",
+   "evidence": "vdos_egrid 0.00420184 0.013124848539326, first density 0.132 of the maximum. The fill holds 4.7% of the modes (mp-76: 3.1% below 4.2 meV) but 36% of the msd at 293.15 K. Its Debye temperature is 133 K, against 147.0(12) K from the T^3 law of Roberts 1957 (1.5 to 20 K, abstract) and 167 K for mp-76 phonons. The file's Cv at 2 K is 1.37 times that T^3 law. With a 147 K fill the msd at 293.15 K would be 0.0257 instead of 0.0282 Aa^2, close to mp-76 (0.0259). Softening of the elastic constants from 0 to 295 K lowers the 147 K, so how much of this is real needs the elastic constants at 295 K of Buchenau et al. 1984 and the smoothed Cp of Roberts 1957 (both requested)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Sr on 4a (m-3m): isotropic by symmetry, anisotropy 0 for any source. Live COD search for elemental Sr (13 entries): the two fcc ones, 9008484 (Wyckoff 1963 = AMCSD 0011161) and 9012726 (Hirst et al. 1956, X-ray at 298 K), have no displacement parameters, the others are hcp, bcc or high-pressure phases. phonondb has no elemental metals. Materials Project phonons of mp-76 (pheasy) give equal diagonal uij (anisotropy below 1e-13). No measured Debye-Waller factor of fcc Sr was found (Butt et al. 1988 have no Sr, Sears and Shelley 1991 only bcc Sr from Mizuki and Stassis 1985).",
+  "uij": [
+   {
+    "source": "site symmetry m-3m (4a), any source",
+    "site": "Sr",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "Materials Project mp-76 phonons (pheasy, PBE), 293.15 K",
+    "site": "Sr",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS from the 295 K curve of Buchenau, Heiroth, Schober, Evers and Oehlinger 1984 (time-of-flight inelastic neutron scattering on polycrystalline fcc Sr at room temperature and 100 K, Born-von Karman fit, per the abstract). How the curve was taken from the paper is not said. Grid 4.20 to 13.12 meV (E^2 below), mean energy 8.67 meV. msd at 293.15 K: file (NCrystal) 0.02823 Aa^2. Materials Project mp-76 phonons (pheasy force constants, phonopy thermal_displacements, freq_min 1e-3 THz): 0.02548, 0.02561, 0.02568, 0.02575, 0.02578 at 16, 24, 32, 48, 64^3 meshes, 0.0259 extrapolated in 1/mesh, mean energy 8.42 meV. File 9% above. mp-76 has a conventional cell of 6.067 Aa, 0.3% below the room temperature 6.0847, and is 0 K PBE, so a few % of the gap are expected. The file's low-energy fill (Debye temperature 133 K against 147.0(12) K from Roberts 1957 and 167 K for mp-76) carries 36% of its msd at 293 K. Harmonic Cv of the file at 100, 200, 298.15 K: 22.81, 24.38, 24.69 J/(K mol) (mp-76: 22.93, 24.41, 24.70). NIST-JANAF Sr-002 Cp 23.481, 25.757, 26.791 minus gamma*T (gamma 3.64(18) mJ/(K^2 mol), Roberts 1957): 23.12, 25.03, 25.71. File below by 1.3, 2.6, 4.0%, as dilation and anharmonicity allow. Harmonic entropy at 298.15 K: file 53.53, mp-76 54.13, NIST-JANAF minus gamma*T 54.61 J/(K mol), so the file is if anything slightly stiffer in the mean than the measured entropy implies, not softer.",
+ "validation": [
+  {
+   "data": "Cp, S of alpha (fcc) Sr, 100 to 820 K (Cp 23.481, 25.757, 26.791 J/(K mol) at 100, 200, 298.15 K)",
+   "source": "NIST-JANAF table Sr-002, https://janaf.nist.gov/tables/Sr-002.txt",
+   "access": "open"
+  },
+  {
+   "data": "electronic coefficient 3.64(18) mJ/(K^2 mol) and Debye temperature 147.0(12) K near 0 K (abstract), smoothed Cp 1.5 to 20 K (tables, to test the low-energy VDOS)",
+   "source": "Roberts 1957, Proc Phys Soc B 70, 738, https://doi.org/10.1088/0370-1301/70/8/302",
+   "access": "paper"
+  },
+  {
+   "data": "time-of-flight inelastic neutron spectra of fcc Sr at 100 K and room temperature, Born-von Karman force constants, elastic constants (source of the VDOS)",
+   "source": "Buchenau et al. 1984, Phys Rev B 30, 3502, https://doi.org/10.1103/PhysRevB.30.3502",
+   "access": "paper"
+  },
+  {
+   "data": "total cross section at 1.26 and 5.19 eV, 6.43(2) and 6.54(6) b, against NCrystal 6.29 and 6.20 b (Sr-87 resonance near 3.5 eV not modelled), and free-atom scattering 6.15(10) b against NCrystal 6.11 b",
+   "source": "EXFOR 21842021, 21842026 (Koester et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "coherent scattering length 7.02(2) fm, as in NCrystal",
+   "source": "EXFOR 21842011 (Koester et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section 2.4 to 700 eV (read from a BNL-325 curve): Sr-87 resonance peak 76.5 b at 3.6 eV, 5.3 to 8.2 b scattered at 5 to 10 eV, too noisy to test the scattering length",
+   "source": "EXFOR 11897002 (Carter 1955)",
+   "access": "open"
+  },
+  {
+   "data": "thermal absorption 1.53 b (5%) and 1.35(5) b, against NCrystal 1.28 b",
+   "source": "EXFOR 11528021, 21362033",
+   "access": "open"
+  },
+  {
+   "data": "coherent scattering amplitude 5.7 fm (4%), old powder diffraction, 19% below NCrystal",
+   "source": "EXFOR 11043121 (Shull 1951)",
+   "access": "open"
+  },
+  {
+   "data": "no total cross section of Sr metal or compounds below 1 eV beyond single thermal points (searched ncdataprep exfor '\\b38-SR-0\\b' for N,TOT, and '38-SR' and '\\bSR\\b|STRONTIUM' for any process below 20 eV): EXFOR can not test the VDOS or the Bragg edges",
+   "source": "EXFOR (searched)",
+   "access": "open"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure right: CsCl type, a = 3.98 Aa (Wyckoff 1963, COD 9008825, AMCSD 0011503), density 7.488 g/cm3 as the CIF states. The other COD entry from the same compilation (9008793, AMCSD 0011471) has 3.97 Aa. Neither gives a temperature or displacement parameters. Materials Project mp-22875 (Pm-3m TlBr) is cited and right.",
+  "Both sites (Tl 1a, Br 1b) have site symmetry m-3m, so their uij are isotropic by symmetry: no anisotropy case.",
+  "The VDOS is OCLIMAX-processed phonondb (2018) and gives an msd at 293 K 13% (Tl) and 17% (Br) above phonopy on the same force constants, almost all from spurious weight below 1 meV. Bragg intensities of the strong (h+k+l even) reflections are 5 to 18% lower than with the phonopy curves from d = 2 to 1 Aa. Total cross sections change by under 0.3% from 0.5 to 8 Aa.",
+  "But the excess is not shown to make the file worse: the PBEsol cell of phonondb is 2.1% below the file's, and Materials Project phonons at a 0.4% larger cell give a 2.6% larger Tl msd, so phonondb probably underestimates the room-temperature msd by an unknown amount. No measured msd, Cp or phonon spectrum is in hand (NIST-JANAF and the NIST WebBook have no solid TlBr). Reconsider once the three requested papers are in: if they side with phonondb, the cheap fix is the one proposed for KBr and NaBr.",
+  "Header defects (misspelt title, wrong OCLIMAX author, dead phonondb address) need no physics and can wait.",
+  "Element data: natural Tl is measured 2.1% above NCrystal at 1.26 and 5.19 eV (Koester), like Pb and Bi. This concerns every Tl file and goes with that cross-file finding, not with this file."
+ ],
+ "problems": [
+  {
+   "what": "msd of the OCLIMAX-processed VDOS above phonopy on the same force constants (not shown wrong, see reasons).",
+   "evidence": "msd at 293.15 K: file (NCrystal 4.4.7) Tl 0.0467, Br 0.0309 Aa^2. phonondb mp-22875 (file identical to the current NIMS MDR entry 29e3dea4-3723-4f61-9766-e35b685378bd, PBEsol, a = 3.898 Aa, NAC included, 4x4x4 supercell, no imaginary modes): thermal_displacements Tl 0.04106, 0.04118, Br 0.02617, 0.02629 at meshes 40^3, 80^3, extrapolated in 1/mesh 0.0413 and 0.0264, and 0.0413 and 0.0264 through NCrystal from its tetrahedron PDOS (48^3). File +13% (Tl), +17% (Br). Materials Project pheasy phonons (a = 3.9145 Aa, no NAC): 0.0424 and 0.0265 extrapolated (file +10%, +17%). Mean phonon energies agree within 3% (file Tl 4.46, Br 8.57 meV, phonopy 4.54, 8.70), but the file density at 0.7 meV is 3.6 times phonopy (2.3 times at 1 meV), and 79% (Tl) and 84% (Br) of the msd excess come from below 1 meV (grid starts at 0.70 meV, E^2 below). Effect at 293 K: F^2 of (200), (220), (222), (400) 0.95, 0.91, 0.86, 0.82 of the phonopy-curve values. Total cross section ratio 0.997 to 1.002 from 0.5 to 8 Aa."
+  },
+  {
+   "what": "Header: misspelt title, wrong reference author, dead address.",
+   "evidence": "Title line \"Thalium Bromide\" (Thallium, also in the file name, already in FILE_NAMES.md). OCLIMAX reference gives a third author, Kolesnikov: doi 10.1021/acs.jctc.0c00569 has only Cheng and Ramirez-Cuesta. phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d022/mp-22875.html does not answer, the entry is now https://mdr.nims.go.jp/datasets/29e3dea4-3723-4f61-9766-e35b685378bd. Line 28 has 81 characters. COD 9008793 (same compilation, a = 3.97 Aa) not listed as compatible."
+  }
+ ],
+ "anisotropy": {
+  "summary": "None by symmetry: Tl (1a) and Br (1b) have site symmetry m-3m. No COD entry for TlBr has displacement parameters (9008825, 9008793, both Wyckoff 1963 via AMCSD, the only Pm-3m TlBr entries). phonondb and Materials Project phonons give exactly isotropic uij.",
+  "uij": [
+   { "source": "phonondb mp-22875 (PBEsol, NAC, 293.15 K, 40^3 mesh)", "site": "Tl", "anisotropy": 0.0 },
+   { "source": "phonondb mp-22875 (PBEsol, NAC, 293.15 K, 40^3 mesh)", "site": "Br", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS of Tl and Br from phonondb mp-22875 (release 2018-04-17) processed with OCLIMAX by K. Ramic, grid 0.70 to 14.1 meV (phonopy maximum 13.9 meV, with NAC: Born charges +-2.19, eps 6.50). msd at 293.15 K: file Tl 0.0467, Br 0.0309 Aa^2, phonondb 0.0413, 0.0264 (converged, extrapolated in 1/mesh, file +13%, +17%), Materials Project pheasy 0.0424, 0.0265 (cell 0.4% larger, no NAC). The PBEsol cell (3.898 Aa) is 2.1% below the file's (3.98 Aa), so the room-temperature msd is probably above phonondb, Tl most (pheasy at its 1.3% larger volume gives Tl +2.6%, Br +0.4%). Materials Project puts Cmcm TlBr (mp-568949) 4.6 meV/atom below the Pm-3m entry: a DFT ordering, the CsCl phase is the one observed. Harmonic Cv per mol TlBr, file (phonopy): 47.19 (47.10) at 100 K, 49.18 (49.16) at 200 K, 49.57 (49.56) at 298.15 K, so Cv can not tell the curves apart there. At 5 and 10 K the file is 13% and 3% above phonopy, which the low-temperature Cp would test. No measured Cp in reach: NIST-JANAF has no Tl compounds, the NIST WebBook has no condensed-phase data for TlBr, the NBS tables (Wagman et al. 1982) give 298.15 K only and the copy at hand has no text layer. Calorimetry of Takahashi and Westrum 1965 (5 to 350 K) requested, check open. Ramic et al. 2022 report a heat capacity validation for TlBr without naming its source.",
+ "validation": [
+  { "data": "total cross section of natural Tl at 1.26 and 5.19 eV (filtered beams): 10.496(15) and 10.238(20) b, 1.021 times NCrystal (free scattering plus 1/v absorption) at both, so the Tl scattering cross section of NCrystal is about 2% low, as for Pb and Bi", "source": "EXFOR 22782026 (Knopf and Waschkowski 1995) and 22622002 (Koester, Waschkowski and Knopf 1982, same values)", "access": "open" },
+  { "data": "total cross section of natural Tl, 0.014 eV to 2.6 keV (52.09 g/cm2 sample): 0.97 to 1.04 times NCrystal from 0.1 to 9 eV, mean about 1.01", "source": "EXFOR 11751008 and 11751034 (Wu et al. 1947)", "access": "open" },
+  { "data": "total cross section of natural Br at 1.26 and 5.19 eV: 6.92(3) and 6.67(4) b, 1.028 and 1.069 times NCrystal. The rise with energy is the tail of the Br-79 resonance at 35.8 eV, which NCrystal does not model, so only the 1.26 eV point tests the scattering length (3% high)", "source": "EXFOR 21842019 (Koester et al. 1981)", "access": "open" },
+  { "data": "total cross section of liquid bromine, 0.006 to 10.8 eV: 0.985 to 1.024 times NCrystal from 0.1 to 6 eV (one point 1.068)", "source": "EXFOR 21376002 (Egelstaff 1950)", "access": "open" },
+  { "data": "coherent scattering length of Tl from TlBr powder: 7.5(8) fm with Br 5.6 fm as monitor (Winsberg et al. 1949, derived from total cross sections of TlBr from 0.001 to 1 eV, which EXFOR does not have), 8.9 fm assuming Br 6.7 fm (Heaton and Sidhu 1957). NCrystal: Tl 8.776, Br 6.795 fm. Old and coarse", "source": "EXFOR 12625005 and 13579002", "access": "open" },
+  { "data": "EXFOR searched (any process, any energy) for \\bTLBR\\b, TL-BR, THALL.*BROM, 81-TL-CMP, 35-BR-CMP, KRS (KRS-5 is TlBr-TlI): no total cross section of TlBr, only the two coherent scattering lengths above (81-TL-CMP has TlCl, TlI and Tl2SO4 only). Absorption is 10.3 b per TlBr at 25 meV against 15.8 b bound scattering, so a TlBr transmission would test the VDOS, but none exists", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "heat capacity of TlBr, 5 to 350 K", "source": "Takahashi and Westrum, J. Chem. Eng. Data 10 (1965) 244", "access": "paper" },
+  { "data": "mean Debye-Waller factor of TlBr at room temperature (X-ray powder), if TlBr is among the six crystals", "source": "Subhadra and Sirdeshmukh, Pramana 10 (1978) 597", "access": "paper" },
+  { "data": "phonon dispersion of TlBr from coherent inelastic neutron scattering, with shell model", "source": "Cowley and Okazaki, Proc. R. Soc. Lond. A 300 (1967) 45", "access": "paper" }
+ ]
+}
