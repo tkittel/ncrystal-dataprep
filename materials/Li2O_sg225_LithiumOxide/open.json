@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Investigation of thermally induced Li+ ion disorder in Li2O using neutron diffraction, Farley Hayes Hull Hutchings Vrtis",
+   "publication": "T. W. D. Farley, W. Hayes, S. Hull, M. T. Hutchings and M. Vrtis, J. Phys.: Condens. Matter 3 (1991) 4761-4781, doi:10.1088/0953-8984/3/26/001",
+   "need": "the temperature of each refinement (COD 1514086, 1514093 to 1514098), especially of the room temperature one (B Li 0.74, O 0.40 Aa^2, O 18% below the file), and whether COD 1514098 swapped the B of Li and O",
+   "open_access": false
+  },
+  {
+   "search": "The dynamic properties of lithium oxide investigated by neutron scattering techniques, Farley Hayes Hull Ward Hutchings Alba",
+   "publication": "T. W. D. Farley, W. Hayes, S. Hull, R. Ward, M. T. Hutchings and M. Alba, Solid State Ionics 28-30 (1988) 189-193, doi:10.1016/S0167-2738(88)80031-6",
+   "need": "the measured phonon dispersion of Li2O (tabulated frequencies or the fitted model), to judge the low-energy part of the VDOS (file 30 to 50% above phonopy below 20 meV) and the LO-TO splitting",
+   "open_access": false
+  },
+  {
+   "search": "Low Temperature Heat Capacities of Inorganic Solids VII Heat Capacity and Thermodynamic Functions of Li2O, Johnston Bauer",
+   "publication": "H. L. Johnston and T. W. Bauer, J. Am. Chem. Soc. 73 (1951) 1119-1122, doi:10.1021/ja01147a070",
+   "need": "the tabulated Cp of Li2O from about 15 to 300 K, to test the low-energy VDOS (file Cv 19 to 34% above phonopy at 30 to 50 K, 2% above the JANAF Cp at 100 K)",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

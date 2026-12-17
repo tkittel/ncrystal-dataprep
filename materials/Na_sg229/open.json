@@ -4,6 +4,12 @@
    "search": "Measurements of the frequencies of the normal modes in sodium, Millington Squires",
    "publication": "Millington and Squires, J. Phys. F 1 (1971) 244",
    "need": "force constants of Na at 296K, for a VDOS curve at room temperature (the file has a 90K curve, its B at 293K is 19% below the measured value of N. M. Butt et al., Acta Cryst. A 44 (1988) 396)"
+  },
+  {
+   "search": "An X-ray study of thermal vibrations in sodium, Field Medlin",
+   "publication": "D. W. Field and E. H. Medlin, \"An X-ray study of thermal vibrations in sodium\", Acta Cryst. A30 (1974) 234, doi:10.1107/S0567739474000489",
+   "need": "measured B of Na near room temperature (and its temperature dependence, if given), one of the two X-ray studies behind B=7.9(2) Aa^2 at 293K of Butt et al. 1988 (file 19% below): to confirm the msd at room temperature, for the choice of a room temperature VDOS",
+   "open_access": false
   }
  ]
 }

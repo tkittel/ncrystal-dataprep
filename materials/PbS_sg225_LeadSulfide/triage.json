@@ -1,0 +1,40 @@
+{ "date": "2026-12-17",
+  "verdict": "later",
+  "reasons": [
+    "Both sites have m-3m symmetry, so their uij are isotropic by symmetry: nothing to gain from uij.",
+    "Structure, cell (5.9362 Aa), density (7.598 g/cm3) and the range 0 to 1391 K (melting point, 1386.5 K in NIST-JANAF) agree with the cited COD entries and with Noda et al. 1987 (5.9315 Aa at 298 K, measured density 7.57).",
+    "Harmonic Cv of the VDOS is 99.4, 98.1 and 97.9% of NIST-JANAF Cp (table Pb-008) at 100, 200 and 298.15 K, the remainder matching the expected Cp-Cv (about 1.8 J/(K mol) at 298 K).",
+    "The msd are 6 to 10% below the Uiso of Noda et al. 1987 at 120 to 298 K, and within 3 to 6% of stable Materials Project phonons: a moderate shortfall, smaller than in the OCLIMAX files listed in STATUS.md.",
+    "The VDOS comes from phonondb force constants with imaginary modes (below), and the header has the usual faults. Worth fixing when the material is curated, but no evidence of an error in the cross sections that matters."
+  ],
+  "problems": [
+    { "what": "The VDOS was made with OCLIMAX from phonondb force constants (mp-21276, PBEsol, a=5.868 Aa) which are dynamically unstable.",
+      "evidence": "phonopy on phonondb phonopy_params.yaml.xz (with its NAC): lowest band -1.415 THz at Gamma and -3.473 THz at X, about 1% of all modes imaginary on 19^3 to 51^3 meshes. The msd of S does not converge with the mesh (0.0135 to 0.0183 Aa^2 at 293 K for 19^3 to 61^3, freq_min 0.01 THz). Materials Project pheasy phonons of mp-21276 (a=5.904 Aa) are stable (only -0.24 THz near Gamma), msd converged at 21^3 to 51^3." },
+    { "what": "msd per element 6 to 10% below measured Uiso.",
+      "evidence": "File (NCrystal) Pb 0.00619, 0.00767, 0.01015, 0.01264, 0.01504 Aa^2 and S 0.00674, 0.00799, 0.01020, 0.01247, 0.01469 at 120, 150, 200, 250, 298 K. Noda et al. 1987 (COD 9013400, 9013401, 5000087, 9013402, 9013403) Pb 0.00684, 0.00874, 0.01115, 0.01368, 0.01634 and S 0.00735, 0.00899, 0.01127, 0.01317, 0.01558. Probe and corrections of Noda et al. unknown (paper requested)." },
+    { "what": "Pb VDOS has somewhat more weight at low energy than phonopy gives.",
+      "evidence": "Fraction of the Pb VDOS below 5 meV: file 0.128, phonondb (imaginary modes dropped) 0.104, Materials Project pheasy 0.105. Mean energies agree (Pb 7.54, 7.72, 7.58 meV, S 19.8, 20.1, 21.0 meV)." },
+    { "what": "Header: OCLIMAX reference wrongly lists Kolesnikov as an author, phonondb address dead, no mention of the imaginary modes.",
+      "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d021/mp-21276.html does not resolve. Current address: https://mdr.nims.go.jp/datasets/6c97c259-6390-4865-a396-bdeca24bee2e (checked to be mp-21276). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta." }
+  ],
+  "anisotropy": {
+    "summary": "None: Pb (4a) and S (4b) have site symmetry m-3m, so uij are isotropic by symmetry. All measured values are Uiso (Noda et al. 1987, 120 to 298 K). phonondb gives isotropic uij.",
+    "uij": [
+      { "source": "COD 9013400 (Noda et al. 1987, probe not stated, 120 K)", "site": "Pb", "anisotropy": 0.0 },
+      { "source": "COD 9013400 (Noda et al. 1987, probe not stated, 120 K)", "site": "S", "anisotropy": 0.0 },
+      { "source": "COD 9013403 (Noda et al. 1987, probe not stated, 298 K)", "site": "Pb", "anisotropy": 0.0 },
+      { "source": "COD 9013403 (Noda et al. 1987, probe not stated, 298 K)", "site": "S", "anisotropy": 0.0 },
+      { "source": "phonondb mp-21276 (phonopy, 293 K)", "site": "Pb", "anisotropy": 0.0 },
+      { "source": "phonondb mp-21276 (phonopy, 293 K)", "site": "S", "anisotropy": 0.0 }
+    ]
+  },
+  "dynamics": "VDOS by K. Ramic with OCLIMAX from phonondb mp-21276 (2018), whose force constants have imaginary modes (-1.4 THz at Gamma, -3.5 THz at X). msd at 293.15 K: file Pb 0.01480, S 0.01447 Aa^2. phonondb (imaginary modes dropped) Pb 0.0134 to 0.0135 on 31^3 to 61^3 (file +10%), S not converged (0.0147 to 0.0183). Materials Project pheasy (stable, converged at 21^3 to 51^3) Pb 0.0152, S 0.0136 (file -3% and +6%). Measured Uiso at 298 K (Noda et al. 1987) Pb 0.0163, S 0.0156 (file at 298 K -8% and -6%). Harmonic Cv of the file 39.52, 46.73, 48.41 J/(K mol PbS) at 100, 200, 298.15 K against NIST-JANAF Cp 39.75, 47.61, 49.44 (MP pheasy 38.74, 46.43, 48.26).",
+  "validation": [
+    { "data": "Heat capacity Cp, 100 to 1391 K", "source": "NIST-JANAF table Pb-008 (PbS, cr)", "access": "open" },
+    { "data": "Uiso of Pb and S at 120, 150, 200, 250, 298 K", "source": "Noda et al., Acta Cryst. C 43 (1987) 1443, via COD 9013400, 9013401, 5000087, 9013402, 9013403", "access": "open" },
+    { "data": "Probe, corrections and uncertainties of these Uiso", "source": "Noda et al., Acta Cryst. C 43 (1987) 1443", "access": "paper" },
+    { "data": "Phonon dispersion from inelastic neutron scattering (tests the soft TO branch and the VDOS)", "source": "Elcombe, Proc. R. Soc. A 300 (1967) 210", "access": "paper" },
+    { "data": "Total cross section of PbS: none in EXFOR (searched N,TOT and any process for \\bPBS\\b, 82-PB-CMP, 16-S-CMP, GALENA, LEAD.SULF|PB.?S\\b|PB-S\\b|PB1S1|SULPHIDE|SULFIDE)", "source": "EXFOR", "access": "open" },
+    { "data": "Free total cross section of natural Pb, 0.1 to 10 eV: measured 1.6 to 2.5% above NCrystal (n-e term, as for Bi in STATUS.md)", "source": "EXFOR 22104002, 20603006, 14141002, 13761010, 11947005", "access": "open" },
+    { "data": "Free total cross section of natural S, 0.1 to 10 eV: measured 0.5 to 1.6% above NCrystal", "source": "EXFOR 30747002, 40615005, 20603004", "access": "open" }
+  ] }

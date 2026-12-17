@@ -1,0 +1,10 @@
+{ "papers_wanted": [
+    { "search": "Temperature dependence of atomic thermal parameters of lead chalcogenides, PbS, PbSe and PbTe, Noda Masumoto Ohba Saito Toriumi Iwata Shibuya",
+      "publication": "Y. Noda, K. Masumoto, S. Ohba, Y. Saito, K. Toriumi, Y. Iwata, I. Shibuya, \"Temperature dependence of atomic thermal parameters of lead chalcogenides, PbS, PbSe and PbTe\", Acta Cryst. C 43 (1987) 1443-1445, https://doi.org/10.1107/S0108270187091509",
+      "need": "Probe (X-ray or neutron), extinction and anharmonic corrections, and uncertainties of the Uiso of PbS at 120 to 298 K, to judge whether the msd of the file are 6 to 10% too low.",
+      "open_access": false },
+    { "search": "The crystal dynamics of lead sulphide, Elcombe",
+      "publication": "M. M. Elcombe, \"The crystal dynamics of lead sulphide\", Proc. R. Soc. Lond. A 300 (1967) 210-217, https://doi.org/10.1098/rspa.1967.0166",
+      "need": "Measured phonon dispersion (tables), especially the TO branch at Gamma and X, which phonondb gives as imaginary, to choose between the file's VDOS and stable calculations.",
+      "open_access": false } ],
+  "questions": [] }

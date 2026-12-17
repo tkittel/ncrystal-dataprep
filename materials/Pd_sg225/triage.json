@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell (3.8898 Aa), site, composition and density (12.010 g/cm3) agree with the cited CIF (COD 9008478) and with other COD entries within 0.1%.",
+  "The only site (4a, m-3m) is isotropic by symmetry, so there is no uij to add.",
+  "The msd at 293.15 K (0.005525 Aa^2) is 3% below the measured B of Butt et al. 1988 (msd 0.0057(8)) and the Sears and Shelley 1991 model (0.00568), and the low-temperature Debye temperature of the file (272 K) agrees with that of the Sears and Shelley coefficients (269 K).",
+  "Total cross sections agree with EXFOR below 0.1 eV (absorption dominates there) and within 1 to 3% at 4 to 10 eV (Richter 1964). Below the resonance near 2.9 eV the sets are 3 to 15% below NCrystal, and the resonances at 2.9 and 11.8 eV are missing: energy dependent scattering lengths and resonances are a known missing feature of NCrystal, not for 5.0.0, documented here as input for 5.1.0.",
+  "The heat capacity check is open: no compilation with Cp at 100 and 200 K was available, and the large, temperature dependent electronic heat capacity of Pd must be removed first (papers requested). At 298.15 K nothing contradicts the file.",
+  "Header gaps (misspellings, no Materials Project entry, VDOS source only as a Landolt-Boernstein volume) can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete or wrong against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line \"Paladium (fcc)\": misspelt, no formula, cubic, SG-225 / Fm-3m. \"Crystal struture\" misspelt. No phase range (fcc from 0 K to melting near 1828 K). \"AMCSD 0011155\" has no address, and the \"Additional reference\" COD 9008478 is the same entry (its CIF has _database_code_amcsd 0011155), so one source is cited twice. No Materials Project entry: mp-2 matches (same pattern, cell 3.9173 Aa, 0.7% larger). The VDOS is cited as the Landolt-Boernstein volume III/13A by its editors with a bare DOI: the Pd datasheet is by H. R. Schober and P. H. Dederichs, doi 10.1007/10201666_32 (Crossref, also so cited by Ramic et al. 2022), and the measurement behind it is not named (Sears and Shelley 1991 give Miiller and Brockhouse 1971 for the Pd DOS). How the curve was obtained (digitised?) is not said. Line 6 has 81 characters."
+  },
+  {
+   "what": "The VDOS grid starts at 11.28 meV, 39% of its maximum (28.77 meV), so NCrystal fills the lowest part with E^2 (minor).",
+   "evidence": "vdos_egrid 0.011283590222294 0.028773155066851, first density 0.314 of the maximum. The effect seems small: the file moments against the Sears and Shelley 1991 coefficients for Pd (nu_m 6.88 THz, same DOS source) are <(nu_m/nu)^2> 4.360 against 4.526, <nu_m/nu> 1.800 against 1.828, <(nu/nu_m)^2> 0.456 against 0.439, so the file is about 3% stiffer at low energy. msd of file / Sears and Shelley model at 20, 80, 120, 293.15 K: 0.001287 / 0.001308, 0.001898 / 0.00193, 0.002509 / 0.002571, 0.005525 / 0.005679 Aa^2."
+  },
+  {
+   "what": "NCrystal has constant bound scattering lengths and 1/v absorption, so the Pd resonances near 2.9 eV and at 11.8 eV (Pd-105) and the interference below them are missing (not specific to this file, a known missing feature, for 5.1.0).",
+   "evidence": "Richter 1964 (EXFOR 21143002) against NCrystal at 293.15 K: 0.93 to 0.98 at 1.2 to 2.5 eV, up to 2.6 at 2.94 eV (13.2 b against 5.04 b), 0.97 to 1.01 at 4 to 10 eV. Teich 1967 (11926004, 15% uncertainty): 0.94 at 0.1 to 0.3 eV, 0.85 at 0.3 to 2.5 eV, up to 2.05 at 3.04 eV. Wang 2016 (30838002) peaks at 11.85 eV (59 b against 4.7 b), their SAMMY fit has a Pd-105 resonance at 11.848 eV."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Pd on 4a (m-3m): isotropic by symmetry, anisotropy 0 for any source. No COD entry of Pd has anisotropic uij (live COD search for Pd, 12 entries, CIFs of all read: 1011104, 1011105, 1011106, 1011108, 1011110, 1011112, 1534921, 2002851 (trigonal, not this phase), 9008478, 9009820, 9012962, 9013416). Only COD 1534921 (Haglund et al. 1993, a theory paper) has a U_iso, 0.0 (not refined). AMCSD 0011155 is COD 9008478 (no displacements). phonondb has no elemental metals and the Materials Project has no phonons for mp-2 (pheasy and dfpt: no phonon data). Measured isotropic value: Butt et al. 1988, B 0.45(6) Aa^2 at 293 K.",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), any source", "site": "Pd", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS from the 296 K curve of the Landolt-Boernstein III/13A Pd datasheet (Schober and Dederichs 1981), grid 11.28 to 28.77 meV (E^2 below), mean energy 18.32 meV. Sears and Shelley 1991 give Miiller and Brockhouse 1971 (inelastic neutron scattering) as the source of the Pd DOS, so their model is not independent of the file. No DFT comparison: phonondb has no Pd and the Materials Project has no phonons for mp-2. msd at 293.15 K: file 0.005525 Aa^2, measured (Butt et al. 1988, B 0.45(6)) 0.0057(8), Sears and Shelley model 0.00568: file 3% below both. Low-temperature Debye temperature: file 272 K (from Cv at 5 to 10 K), Sears and Shelley coefficients 269 K (nu_m (3/alpha)^(1/3)). Harmonic Cv of the file at 100, 200, 298.15 K: 17.21, 22.56, 23.82 J/(K mol). Measured at 298.15 K (Wagman et al. 1982, NBS tables, Table 42): Cp 25.98, S 37.57, H-H0 5.435 kJ/mol, against the harmonic file values 23.82, 35.48 and 5.128. The rest (2.16, 2.09, 0.307) is electronic plus dilation and anharmonic. With the low-temperature electronic coefficient of about 9.4 mJ/(K^2 mol) taken as constant, gamma*T alone (2.81) would exceed it, so the electronic heat capacity of Pd must fall below gamma*T at room temperature, and the check needs its measured temperature dependence (Miiller and Brockhouse 1971, Arblaster 2018). Check at 100 and 200 K open.",
+ "validation": [
+  { "data": "measured B at 293 K, 0.45(6) Aa^2 (recommended average of diffraction measurements)", "source": "Butt, Bashir, Willis and Heger 1988, Acta Cryst A 44, 396, Table 1, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "msd model from the measured DOS of Miiller and Brockhouse 1971 (Table 1 coefficients), B 0.45(1) Aa^2 at 293 K", "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "Cp 25.98 J/(K mol), S 37.57 J/(K mol), H-H0 5.435 kJ/mol at 298.15 K", "source": "Wagman et al. 1982, NBS tables of chemical thermodynamic properties, J Phys Chem Ref Data 11, Suppl. 2, Table 42", "access": "open" },
+  { "data": "heat capacity 0 to 298 K and electronic coefficient (critical assessment)", "source": "Arblaster 2018, Johnson Matthey Technol Rev 62, 48, https://doi.org/10.1595/205651318X696648", "access": "paper" },
+  { "data": "phonon dispersion and DOS by inelastic neutron scattering (source of the VDOS), and the electronic heat capacity of Pd", "source": "Miiller and Brockhouse 1971, Can J Phys 49, 704, https://doi.org/10.1139/p71-087", "access": "paper" },
+  { "data": "total cross section, 1.97 to 63.5 meV (Duggal 1962): below the Bragg cut-off (4.05 meV) 0.91 to 1.00 of NCrystal, where absorption is 99% of it (inelastic 0.18 b), above it 0.82 to 1.18 around the Bragg edges, 0.95 to 1.06 at 20 to 63 meV. EXFOR can not test the VDOS", "source": "EXFOR 31092002", "access": "open" },
+  { "data": "total cross section, 4.85 meV to 9.3 eV (Teich 1967, 15% uncertainty): 0.83 to 1.03 at 5 to 20 meV (Bragg edges), 0.94 to 1.03 at 20 to 100 meV, 0.94 at 0.1 to 0.3 eV, 0.85 at 0.3 to 2.5 eV, resonance near 3 eV, 0.76 to 1.01 (median 0.9) at 3.5 to 9.3 eV", "source": "EXFOR 11926003, 11926004", "access": "open" },
+  { "data": "total cross section, 1.2 to 10 eV (Richter 1964, values look rounded): 0.93 to 0.98 at 1.2 to 2.5 eV, resonance at 2.9 eV, 0.97 to 1.01 at 4 to 10 eV", "source": "EXFOR 21143002", "access": "open" },
+  { "data": "total cross section and transmission of 0.5 and 1 mm plates, 0.2 to 200 eV (Wang 2016, Pohang): 2.4 to 2.9 of NCrystal below 10 eV (flat near 14 b, consistent with -ln(T)/n of 30838003 with n = 0.00345 atoms/b), not usable below the resonances", "source": "EXFOR 30838002, 30838003", "access": "open" },
+  { "data": "total cross section of 0.5 and 1 mm plates, 0.18 to 198 eV (Oh 2008, Pohang): 1.1 to 2.3 of NCrystal below 10 eV, depending on thickness, not usable below the resonances", "source": "EXFOR 31666002, 31666003", "access": "open" },
+  { "data": "total cross section, 1.4 to 50 eV (Meaze 2011, 3 to 5 points per band): 1.07 to 1.15 at 1.4 to 2.5 eV, 0.87 to 1.28 at 3.5 to 10 eV", "source": "EXFOR 30828003", "access": "open" },
+  { "data": "coherent scattering amplitude 6.3 fm (4%) and cross sections 5.0 and 4.8 b (8%) (Shull 1951), coherent 5.2(5) b (Weiss 1951): above NCrystal's 5.91 fm and 4.39 b, but old and imprecise", "source": "EXFOR 11043134, 11043135, 11043136, 11580006", "access": "open" }
+ ]
+}

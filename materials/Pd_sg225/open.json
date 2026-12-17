@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Crystal Dynamics and Electronic Specific Heats of Palladium and Copper, Miiller Brockhouse, Canadian Journal of Physics 1971",
+   "publication": "A. P. Miiller and B. N. Brockhouse, \"Crystal Dynamics and Electronic Specific Heats of Palladium and Copper\", Can. J. Phys. 49 (1971) 704-723, https://doi.org/10.1139/p71-087",
+   "need": "The measured phonon DOS of Pd behind the file's VDOS (Sears and Shelley 1991 name it as the source of the Pd DOS), at which temperatures (the header mentions 120, 296 and 853 K), its lowest energy, and the electronic heat capacity of Pd derived from it at 100 to 300 K, which must be removed from the measured Cp before comparing with the harmonic Cv of the file.",
+   "open_access": false
+  },
+  {
+   "search": "A Re-assessment of the Thermodynamic Properties of Palladium, Arblaster, Johnson Matthey Technology Review 2018",
+   "publication": "J. W. Arblaster, \"A Re-assessment of the Thermodynamic Properties of Palladium\", Johnson Matthey Technol. Rev. 62 (2018) 48-59, https://doi.org/10.1595/205651318X696648",
+   "need": "Selected Cp and entropy of Pd at 5 to 298 K and the electronic coefficient gamma (and the sources of both), to compare with the harmonic Cv of the file at about 100, 200 and 298 K. No other compilation with Cp below 298 K was found (NIST-JANAF and the NIST WebBook have no condensed Pd).",
+   "open_access": false
+  },
+  {
+   "search": "Phonon States of Elements Pd datasheet, Schober Dederichs, Landolt-Bornstein Group III Volume 13A 1981",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Pd\", in K.-H. Hellwege and J. L. Olsen (eds.), Landolt-Boernstein Group III Vol. 13A, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Springer (1981) 112-117, https://doi.org/10.1007/10201666_32",
+   "need": "The source cited by the file for its VDOS: which figure and temperature the curve was taken from, its original reference, and whether its DOS really starts at about 11 meV as the file's grid does (11.28 meV, E^2 below).",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

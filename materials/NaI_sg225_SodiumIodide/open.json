@@ -1,0 +1,18 @@
+{ "papers_wanted": [
+    { "search": "X-ray determination of Debye-Waller factors of NaBr and NaI, Geeta Krishna Subhadra Sirdeshmukh",
+      "publication": "P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, \"X-ray determination of Debye-Waller factors of NaBr and NaI\", Acta Cryst. A54 (1998) 253, doi:10.1107/S0108767397017388",
+      "need": "temperature, method and corrections (TDS, absorption, extinction) of the measured B(Na) = 2.63(20) and B(I) = 1.81(15) Aa^2 given in the abstract (msd 0.0333, 0.0229 Aa^2): they are below phonondb (0.0359, 0.0274 at 295 K) and far below the file (0.0406, 0.0322), the main measured evidence for replacing the VDOS",
+      "open_access": false },
+    { "search": "Debye-Waller factors of 129I in CuI, SnTe, ZnTe and the alkali iodides LiI, NaI, KI, RbI and CsI determined by Mossbauer spectroscopy, Kemerink Ravi de Waard",
+      "publication": "G. J. Kemerink, N. Ravi and H. de Waard, \"Debye-Waller factors of 129I in CuI, SnTe, ZnTe and the alkali iodides LiI, NaI, KI, RbI and CsI determined by Mossbauer spectroscopy\", J. Phys. C 19 (1986) 4897-4915, doi:10.1088/0022-3719/19/25/009",
+      "need": "tabulated Debye-Waller factors (or msd) of I in NaI from 4.2 to 250 K: to check the msd of I in the file (0.0089 Aa^2 at 78 K, 0.0320 at 293 K) against phonondb (0.0076, 0.0272)",
+      "open_access": false },
+    { "search": "Lattice dynamics of alkali halide crystals II experimental studies of KBr and NaI, Woods Brockhouse Cowley Cochran",
+      "publication": "A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran, \"Lattice dynamics of alkali halide crystals. II. Experimental studies of KBr and NaI\", Phys. Rev. 131 (1963) 1025-1029, doi:10.1103/PhysRev.131.1025",
+      "need": "measured phonon frequencies of NaI at 100 K in tables, and the shell model parameters: to check the acoustic branches that set the low-energy VDOS (file 54-56% above phonondb at 2 meV), and a VDOS candidate based on measurements",
+      "open_access": false },
+    { "search": "The thermal properties of alkali halide crystals I heat capacity of potassium chloride potassium bromide potassium iodide and sodium iodide between 2.8 and 270 K, Berg Morrison",
+      "publication": "W. T. Berg and J. A. Morrison, \"The thermal properties of alkali halide crystals. I. The heat capacity of potassium chloride, potassium bromide, potassium iodide and sodium iodide between 2.8 and 270 K\", Proc. R. Soc. Lond. A 242 (1957) 467-477, doi:10.1098/rspa.1957.0189",
+      "need": "tabulated Cp of NaI from 2.8 to 270 K and the limiting Debye temperature: tests the low-energy VDOS (the E^2 part of the file corresponds to 126 K, phonondb 155 K), which NIST-JANAF (from 100 K) cannot",
+      "open_access": false } ],
+  "questions": [] }

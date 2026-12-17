@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Pt, Schober Dederichs, Landolt-Bornstein Group III Volume 13a, Phonon States of Elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Pt\", in K.-H. Hellwege and J. L. Olsen (eds.), Landolt-Börnstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Springer (1981) pp. 117-121, https://doi.org/10.1007/10201666_33",
+   "need": "The source of the VDOS of the file (\"at 90K\"), cited only as the volume: which figure or table, the measurement or force-constant model it comes from, and any tabulated DOS or force constants, for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Crystal Dynamics of Platinum by Inelastic Neutron Scattering, Dutton Brockhouse Miiller, Canadian Journal of Physics 1972",
+   "publication": "D. H. Dutton, B. N. Brockhouse and A. P. Miiller, \"Crystal Dynamics of Platinum by Inelastic Neutron Scattering\", Can. J. Phys. 50 (1972) 2915-2927, https://doi.org/10.1139/p72-385",
+   "need": "Measured phonon dispersion of Pt with tabulated Born-von Karman force constants and their temperature, for an independent VDOS without digitising (phonondb has no Pt, and the Materials Project phonons of mp-126 are too soft at long wavelengths: Cv at 10 K 44% above the calorimetry), and to confirm the source of the file's curve.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

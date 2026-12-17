@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Composition, the 273.15 K and 1 atm density and the free gas model are right. NCrystal's Ne data (b = 4.566 fm, sigma_inc = 0.008 b, sigma_abs = 0.039 b, from Sears 1992) reproduce the measured cross sections within about 1%: the eV transmission of Rorer et al. 1969 is 1.0% above NCrystal, of which about 0.6% is the neutron-electron term NCrystal does not model, and the thermal data of Genin et al. 1963 agree within 1.3% (mean). Absorption 0.039 b is the value recommended by Mughabghab 2006, 39(4) mb.",
+  "The remaining file issues (default temperature 293.15 K with a 273.15 K density, an outdated header) are the same as in He_Gas_STP and the other gas files: cheap to fix together if He_Gas_STP is curated, but no reason on their own to curate Ne for 5.0.0.",
+  "No energy dependence of the Ne scattering is seen from 0.19 to 6.2 eV (Rorer et al. 1969, 2.40 to 2.43 b without trend), and the first resonances are at keV energies, so the missing energy-dependent scattering lengths of NCrystal do not matter for Ne."
+ ],
+ "problems": [
+  {
+   "what": "Density for 273.15 K but no temperature set, so at NCrystal's default 293.15 K the number density is 7.3% above that of an ideal gas at 1 atm (7.4% above real Ne). An @TEMPERATURE section with default 273.15 would make the file consistent.",
+   "evidence": "createInfo gives temperature 293.15 K and 0.9003237 kg/m3, while gasmix::Ne/0C/1atm gives 0.9003067 kg/m3 at 273.15 K and gasmix::Ne 0.8388838 kg/m3 at 293.15 K. The NIST WebBook (fluid properties of neon) gives 0.899847 kg/m3 at 273.15 K and 0.838467 kg/m3 at 293.15 K, 1 atm. The header does say the density is for 273.15 K and 1 atm."
+  },
+  {
+   "what": "Header outdated and not in the style of the library: it says the density must be changed by hand (NCrystal v2.7.0), the title line is only 'Neon gas.', and it spells 'gasses'.",
+   "evidence": "gasmix:: (CHANGELOG v3.2.0, 2022) and the density cfg parameter (e.g. 'Ne_Gas_STP.ncmat;density=0.9318x') do this now. docs/ncmat_style.md wants the name with formula on the first line."
+  },
+  {
+   "what": "Epithermal cross section 1.0% below the measured one (minor, within what the neutron-electron term and the spread of the measured scattering lengths explain). Not a problem of the data file but of NCrystal's element data, if at all.",
+   "evidence": "NCrystal (293.15 K) over EXFOR 10017003 (Rorer et al. 1969, errors 0.05 to 0.16%): 0.984 to 1.008, weighted 0.990 from 0.8 eV up and 0.998 below. NCrystal free-atom sigma_s 2.384 b against 2.415(10) b of Krohn and Ringo 1966 (EXFOR 11417002), 2.42(3) b of Rorer et al. (EXFOR 10017007) and 2.38(4) b of Genin et al. (EXFOR 21227006). Mughabghab 2006 (EXFOR V1001049) recommends b = 4.59(1) fm (0.5% above Sears' 4.566(6) fm, 1% in cross section). The neutron-electron term (Z b_ne = -0.013 fm) lowers b at q = 0 against the nuclear b seen at eV energies, so the eV cross section is about 0.6% above 4 pi b^2 with b from interferometry or Christiansen filters. Kaiser et al. 1979 (EXFOR 21622014) give 4.63(4) fm, Koester 1980 (EXFOR 21691003, preliminary) 4.547(11) fm."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Free gas model (freegas), right for a dilute monatomic gas at 273 K and 1 atm. Composition (pure natural Ne) is right. Density 0.9003237 kg/m3 is the ideal gas at 273.15 K and 1 atm with M = 20.1797 g/mol (0.9003180 with CODATA 2018 R, 6 ppm off). NCrystal uses 20.1794 amu for Ne, 15 ppm off, negligible. Real-gas effects at 0 C and 1 atm lower the density by 0.05% (NIST WebBook 0.899847 kg/m3), negligible. No phonondb (not a crystal). Monatomic ideal gas, so no heat capacity check is useful (NIST WebBook Cp at 273.15 K is 0.03% above 5R/2).",
+ "validation": [
+  { "data": "total cross section of Ne gas, 0.19 to 6.2 eV (filter-edge points, errors 0.05 to 0.16%): NCrystal (293.15 K) over measured 0.984 to 1.008, weighted 0.990 from 0.8 eV up", "source": "EXFOR 10017003 (Rorer et al. 1969)", "access": "open" },
+  { "data": "free-atom scattering cross section 2.42(3) b, derived from the same data: NCrystal 2.384 b", "source": "EXFOR 10017007 (Rorer et al. 1969)", "access": "open" },
+  { "data": "total cross section of Ne gas, 5 to 25 meV (errors about 1.5%): NCrystal (293.15 K) over measured 0.99 to 1.05, mean 1.013, with derived sigma_s 2.38(4) b and sigma_abs below 50 mb", "source": "EXFOR 21227005, 21227006 and 21227007 (Genin et al. 1963)", "access": "open" },
+  { "data": "free-atom scattering cross section 2.415(10) b, thermal spectrum: NCrystal 2.384 b (1.3% lower)", "source": "EXFOR 11417002 (Krohn and Ringo 1966)", "access": "open" },
+  { "data": "recommended sigma_capture 39(4) mb, sigma_s 2.415(10) b, b = 4.59(1) fm, and per isotope (Ne-20, Ne-21, Ne-22)", "source": "EXFOR V1001049, V1001050, V1001053 and V1001055 (Mughabghab 2006)", "access": "open" },
+  { "data": "coherent scattering length 4.63(4) fm by interferometry (called discrepant by Serebrov et al. 2013), 4.547(11) fm by Christiansen filter (preliminary): NCrystal 4.566 fm", "source": "EXFOR 21622014 (Kaiser et al. 1979), 21691003 (Koester 1980)", "access": "open" },
+  { "data": "UCN total cross section normalised to the gas speed (558.4 m/s, 297 K), 2.69(4) b (of which 0.15 b assumed capture), derived sigma_s 2.53(4) b: NCrystal gives 2.537 b (5.7% lower, 3.8 sigma). The same work is 2.8% below NCrystal for Ar and agrees for Kr, so probably scatter of the method", "source": "EXFOR 23198003 and 23198008 (Serebrov et al. 2013)", "access": "open" },
+  { "data": "UCN total cross section 560(60) b at 300 K and 220(20) b at 80 K: NCrystal 303 b and 166 b. The same work is also far above NCrystal for He-4 and Ar (500 b and 580 b against 233 b and 372 b at 300 K), so a problem of the measurement", "source": "EXFOR 40698007 (Akhmetov et al. 1983)", "access": "open" },
+  { "data": "thermal total 2.79(14) b (Maxwellian, NCrystal 2.48 b at 2200 m/s) and scattering 2.4 b (10%)", "source": "EXFOR 11135003 (Carroll 1941), 11181003 (Harris et al. 1950)", "access": "open" },
+  { "data": "absorption 0.038(7) b from liquid Ne at 20 K (not applicable to the gas otherwise)", "source": "EXFOR 22546005 (Springer 1960)", "access": "open" },
+  { "data": "Ne used as monitor with Sears' bound sigma_s 2.628(6) b (as in NCrystal): the Ar and Kr cross sections of this work test NCrystal's data for those relative to Ne, not Ne itself", "source": "EXFOR 23747001 (Haddock et al. 2019)", "access": "open" },
+  { "data": "density of neon at 1 atm: 0.899847 kg/m3 at 273.15 K, 0.838467 kg/m3 at 293.15 K", "source": "NIST Chemistry WebBook, thermophysical properties of fluid systems (neon)", "access": "open" },
+  { "data": "sample conditions and corrections of the Rorer et al. measurement, and whether the neutron-electron term was considered for the Ne cross section", "source": "Rorer et al., Nucl. Phys. A 133 (1969) 410", "access": "paper" },
+  { "data": "how the Ne UCN result, 5.7% above NCrystal, compares with the transmission data in the authors' analysis", "source": "Serebrov et al., JETP Lett. 97 (2013) 676", "access": "paper" }
+ ]
+}

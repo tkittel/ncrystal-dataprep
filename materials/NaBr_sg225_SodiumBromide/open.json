@@ -1,0 +1,14 @@
+{ "papers_wanted": [
+    { "search": "Phonon frequencies in NaBr, Reid Smith Buyers",
+      "publication": "J. S. Reid, T. Smith and W. J. L. Buyers, \"Phonon frequencies in NaBr\", Phys. Rev. B 1 (1970) 1833-1844, doi:10.1103/PhysRevB.1.1833",
+      "need": "measured phonon frequencies of NaBr at 295 K (tables), the rigid-shell model parameters and the room-temperature frequency distribution: the acoustic branches set the low-energy VDOS (file 46-67% above phonondb at 2-3 meV), and a VDOS candidate based on room-temperature measurements, which matters for a strongly anharmonic crystal",
+      "open_access": false },
+    { "search": "Compilation of temperature factors of cubic compounds, Butt Bashir Khan",
+      "publication": "N. M. Butt, J. Bashir and M. N. Khan, \"Compilation of temperature factors of cubic compounds\", Acta Cryst. A49 (1993) 171-174, doi:10.1107/S0108767392006974",
+      "need": "recommended Debye-Waller factors (B+, B-) of Na and Br in NaBr and the measurements behind them, to choose between the file (msd at 293 K: Na 0.0291, Br 0.0247 Aa^2) and phonondb mp-22916 (0.0262, 0.0213). The two measurements found so far disagree (COD 3500146 near phonondb for Br, Geeta Krishna et al. 1998 far below both)",
+      "open_access": false },
+    { "search": "X-ray determination of Debye-Waller factors of NaBr and NaI, Geeta Krishna Subhadra Sirdeshmukh",
+      "publication": "P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, \"X-ray determination of Debye-Waller factors of NaBr and NaI\", Acta Cryst. A54 (1998) 253, doi:10.1107/S0108767397017388",
+      "need": "temperature and corrections (thermal diffuse scattering, absorption, surface roughness) of the measured B+ = 1.55(15) and B- = 1.14(10) Aa^2 (from the abstract, msd 0.0196 and 0.0144 Aa^2), which are 25-42% below both the file and phonondb",
+      "open_access": false } ],
+  "questions": [] }

@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "O is strongly anisotropic and the file treats it as isotropic: matutils.anisotropy 0.73 to 0.86 in three independent X-ray refinements at room temperature (largest over smallest eigenvalue about 2.5), 0.72 in phonondb. Mg is clearly anisotropic too (0.19 to 0.30, phonondb 0.14). The earlier scan of the stdlib put adding uij in its first tier: Bragg cross section changes by 1.4% rms (3.1% max), total by 0.4%.",
+  "The VDOS (OCLIMAX on phonondb mp-5348) is too soft: harmonic Cv 10.5% above the measured Cp at 100 K and 3.2% at 200 K (Cv can not exceed Cp), msd at 293 K 8 to 15% above phonopy on the same force constants. Phonopy on mp-5348 itself agrees with the measured Cp within 0.7% at 200 and 298 K.",
+  "Small, well-documented material: good refinements with uij (Markgraf and Reeder 1985, 24 to 500 C, open access), modern calorimetry (Robie and Hemingway 1994, open), phonondb without imaginary modes, so curation is cheap."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (OCLIMAX processing): grid starts at 18.0 meV (Mg, O) and 18.7 meV (C), filled with E^2 below, and more weight at low energy than phonopy.",
+   "evidence": "msd at 293.15 K from the file (NCrystal analyseVDOS): C 0.00560, O 0.00749, Mg 0.00624 Aa^2. phonondb mp-5348 (phonopy thermal_displacements, freq_min 0.01 THz, meshes 11 to 41, extrapolated in 1/mesh): C 0.00487, O 0.00660, Mg 0.00578, so the file is +15%, +13%, +8%. Fraction of the normalised DOS below 15 meV: file 0.016 (C), 0.023 (O), 0.029 (Mg), phonopy projected DOS (mesh 41) 0.012, 0.017, 0.024. Replacing phonopy's DOS below the file's grid start by E^2 alone raises its msd by 3.5% (C), 5.9% (O), 2.5% (Mg), so both causes contribute. Harmonic Cv of the file (own integration, E^2 below the grid as NCrystal) per MgCO3: 27.24, 58.96, 76.40 J/(mol K) at 100, 200, 298.15 K, phonopy on mp-5348 25.65, 57.52, 75.30, measured Cp 24.65, 57.15, 75.71 (Robie and Hemingway 1994, table 5, smoothed, natural Brazilian crystals corrected to MgCO3, within -0.6 to +0.2% of the synthetic sample of Hemingway et al. 1977 above 70 K)."
+  },
+  {
+   "what": "Cell of the cited refinement 0.1% shorter along c than all other ambient entries, so density 0.2% high.",
+   "evidence": "File and COD 9007692 (Maslen et al. 1995): a 4.632, c 15.002 Aa, density 3.0136 g/cm3. Other ambient refinements: COD 2101057 (Maslen et al. 1993, same group) 4.6350(10), 15.023(2), COD 9000971 (Markgraf and Reeder 1985, 297 K) 4.635, 15.019, COD 9000380 (Oh et al. 1973) 4.637, 15.023, COD 9001849 (Ross 1997, 0 GPa) 4.6339, 15.0177, COD 9000096 (Graf 1961) 4.633, 15.016, COD 9010210 and 9010226 (Bromiley et al. 2007) 4.6338, 15.0192 and 4.6334, 15.0178 (densities 3.005 to 3.009). The CIF of 9007692 has no temperature or standard uncertainties. Whether 15.002 is the value of the paper (or a typo, or another temperature) needs the paper. Effect on Bragg edges 0.1%."
+  },
+  {
+   "what": "Header: wrong author, dead address, missing details.",
+   "evidence": "OCLIMAX reference [3] lists Kolesnikov, but Crossref (doi:10.1021/acs.jctc.0c00569) has only Y. Q. Cheng and A. J. Ramirez-Cuesta, and the DOI is not given. The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d005/mp-5348.html does not answer (connection failed, 2026-12-17): the dataset is now in the NIMS Materials Data Repository. The Togo and Tanaka 2015 reference has no DOI (10.1016/j.scriptamat.2015.07.021, checked). Maslen et al. 1995 checked on Crossref (Acta Cryst. B 51 (1995) 929-939, four authors, the file's 'et al.' fine). Structure, positions and composition match COD 9007692 exactly (O written as (0,x,1/4) instead of the CIF's (x,0,1/4), the same orbit, so uij taken from the CIF must be transformed). mp-5348 checked: MgCO3, R-3c, on the hull."
+  }
+ ],
+ "anisotropy": {
+  "summary": "O strongly anisotropic, Mg moderately, C nearly isotropic in all measurements (but 0.21 in phonondb). Three independent X-ray refinements with uij at room temperature agree on O (0.73 to 0.86) and Mg (0.19 to 0.30). Markgraf and Reeder 1985 (rigid-body analysis of the CO3 group) give the same shape from 297 to 773 K (O 0.79 to 0.89, Mg 0.25 to 0.34). phonondb (PBEsol, 293 K, mesh 41) agrees on O (0.72) but gives Mg less (0.14) and C much more (0.21 against 0.01 to 0.05) anisotropic. No neutron refinement found (COD has 29 MgCO3 entries, the others have no uij or are high-pressure).",
+  "uij": [
+   {
+    "source": "COD 9000971 (Markgraf and Reeder 1985, X-ray Mo Ka single crystal, 297 K)",
+    "site": "Mg",
+    "anisotropy": 0.3
+   },
+   {
+    "source": "COD 9000971 (Markgraf and Reeder 1985, X-ray Mo Ka single crystal, 297 K)",
+    "site": "C",
+    "anisotropy": 0.02
+   },
+   {
+    "source": "COD 9000971 (Markgraf and Reeder 1985, X-ray Mo Ka single crystal, 297 K)",
+    "site": "O",
+    "anisotropy": 0.86
+   },
+   {
+    "source": "COD 9000972 to 9000975 (Markgraf and Reeder 1985, X-ray, 473 to 773 K, largest of the four)",
+    "site": "Mg",
+    "anisotropy": 0.34
+   },
+   {
+    "source": "COD 9000972 to 9000975 (Markgraf and Reeder 1985, X-ray, 473 to 773 K, largest of the four)",
+    "site": "C",
+    "anisotropy": 0.22
+   },
+   {
+    "source": "COD 9000972 to 9000975 (Markgraf and Reeder 1985, X-ray, 473 to 773 K, largest of the four)",
+    "site": "O",
+    "anisotropy": 0.89
+   },
+   {
+    "source": "COD 9000380 (Oh, Morikawa, Iwai and Aoki 1973, X-ray Mo Ka single crystal, temperature not stated)",
+    "site": "Mg",
+    "anisotropy": 0.3
+   },
+   {
+    "source": "COD 9000380 (Oh, Morikawa, Iwai and Aoki 1973, X-ray Mo Ka single crystal, temperature not stated)",
+    "site": "C",
+    "anisotropy": 0.01
+   },
+   {
+    "source": "COD 9000380 (Oh, Morikawa, Iwai and Aoki 1973, X-ray Mo Ka single crystal, temperature not stated)",
+    "site": "O",
+    "anisotropy": 0.84
+   },
+   {
+    "source": "COD 9007692 (Maslen et al. 1995, synchrotron X-ray, temperature not in CIF, cited by the file)",
+    "site": "Mg",
+    "anisotropy": 0.19
+   },
+   {
+    "source": "COD 9007692 (Maslen et al. 1995, synchrotron X-ray, temperature not in CIF, cited by the file)",
+    "site": "C",
+    "anisotropy": 0.05
+   },
+   {
+    "source": "COD 9007692 (Maslen et al. 1995, synchrotron X-ray, temperature not in CIF, cited by the file)",
+    "site": "O",
+    "anisotropy": 0.73
+   },
+   {
+    "source": "phonondb mp-5348 (PBEsol, phonopy, 293 K, mesh 41)",
+    "site": "Mg",
+    "anisotropy": 0.14
+   },
+   {
+    "source": "phonondb mp-5348 (PBEsol, phonopy, 293 K, mesh 41)",
+    "site": "C",
+    "anisotropy": 0.21
+   },
+   {
+    "source": "phonondb mp-5348 (PBEsol, phonopy, 293 K, mesh 41)",
+    "site": "O",
+    "anisotropy": 0.72
+   }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb mp-5348 (Togo, 2018 Kyoto version) processed with OCLIMAX by K. Ramic (header). Grid from 18.0 meV (Mg, O) and 18.7 meV (C), E^2 below. msd at 293.15 K, file (NCrystal 4.4.7): C 0.00560, O 0.00749, Mg 0.00624 Aa^2. phonondb mp-5348 recomputed (no imaginary modes, extrapolated in 1/mesh from meshes 27 to 41, converged to about 1%): C 0.00487, O 0.00660, Mg 0.00578, so the file is 15, 13 and 8% above. Measured Ueq at 297 K (Markgraf and Reeder 1985, X-ray): C 0.00577, O 0.00688, Mg 0.00535, between the two for O and C (X-ray Ueq of light atoms often too large), and below both for Mg. Harmonic Cv of the file per MgCO3 against measured Cp (Robie and Hemingway 1994): +10.5% at 100 K, +3.2% at 200 K, +0.9% at 298.15 K. phonopy on mp-5348: +4.1%, +0.7%, -0.5%. The file is too soft at low energy, phonopy on the same force constants is close to the measurements. No inelastic neutron scattering spectra of magnesite found.",
+ "validation": [
+  {
+   "data": "heat capacity of natural magnesite 8 to 343 K (adiabatic) and 339 to 667 K (DSC), smoothed Cp, S, H of MgCO3 25 to 340 K (tables 4 to 6), agreeing within -0.6 to +0.2% above 70 K with the synthetic MgCO3 of Hemingway, Robie, Fisher and Wilson, U.S. Geol. Survey J. Research 5 (1977) 797",
+   "source": "Robie and Hemingway, USGS Open-File Report 94-223 (1994), doi:10.3133/ofr94223",
+   "access": "open"
+  },
+  {
+   "data": "Cp and entropy of magnesite 298.15 to 1000 K (S298 65.09, Cp298 76.09 J/(mol K))",
+   "source": "Robie and Hemingway, USGS Bulletin 2131 (1995), doi:10.3133/b2131",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic uij (X-ray, single crystal) at 297, 473, 573, 673, 773 K with rigid-body analysis of CO3, and cell parameters: msd and anisotropy against temperature",
+   "source": "Markgraf and Reeder, Am. Mineral. 70 (1985) 590-600 (COD 9000971 to 9000975), free at the Mineralogical Society of America",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic uij at room temperature (X-ray)",
+   "source": "Oh, Morikawa, Iwai and Aoki, Am. Mineral. 58 (1973) 1029-1033 (COD 9000380), free at the Mineralogical Society of America",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic uij (synchrotron X-ray)",
+   "source": "Maslen, Streltsov, Streltsova and Ishizawa, Acta Cryst. B 51 (1995) 929 (COD 9007692)",
+   "access": "open"
+  },
+  {
+   "data": "EXFOR searched (any process, any energy) for \\bMGCO3\\b, MAGNESITE, MG-?C-?O3, MG ?CO3, CARBONATE, and all 12-MG-CMP, 6-C-CMP, 8-O-CMP entries: none is magnesite (12-MG-CMP entries are MgO and MgSO4, carbonate entries are CaCO3). No total cross section of MgCO3 to test against, so the scattering lengths can only be checked through MgO and other Mg, C and O compounds",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  }
+ ]
+}

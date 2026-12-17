@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure right: antifluorite, Li on 8c (1/4,1/4,1/4), O on 4a, full occupancy, as in all COD entries of Li2O. The cell (a = 4.619 Aa, Wyckoff 1963 quoting the 1934 X-ray value of Zintl et al., COD 1011372) is 0.15% above the room temperature neutron and synchrotron values (4.610 Farley et al. 1991, COD 1514086, 4.6124(1) David et al. 2007, COD 4121515), so the density (2.014 g/cm3) is 0.4% low. Too small to matter.",
+  "Both sites have cubic site symmetry (8c -43m, 4a m-3m), so their uij are isotropic by symmetry: no anisotropy case.",
+  "The VDOS (OCLIMAX-processed phonondb mp-1960 of 2018) gives msd at 293 K 7% (Li) and 8.5% (O) above phonopy on the same force constants. Against the only measured room temperature B (Farley et al. 1991, neutron powder) the file is 5% high for Li and 18% high for O. This is the OCLIMAX pattern of STATUS.md, of the size of AlN, NaCl and GaN there, and would be cured by the same fix (phonopy on phonondb with LO-TO splitting), not by curation of this file alone.",
+  "The effect on cross sections is small: natural Li absorbs 141 b per Li2O at 25 meV against 6.2 b of scattering, so total cross sections change by well under 1%. Bragg intensities at d = 1 Aa would rise by about 2 to 4% with the measured B (exp(-Q^2 du) with du = 0.0009 Aa^2 for O, 0.0005 for Li).",
+  "No Li2O data in EXFOR, so the VDOS can not be tested against cross sections. Natural Li totals (EXFOR 32868004/005) agree with NCrystal within 2% at 0.4 to 30 eV, but they test the 1/v capture, not the Li scattering length (scattering is only 10 to 25% of the total there)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy: msd at 293 K 7 to 8.5% above phonopy on the same force constants, harmonic Cv above phonopy by 6% at 100 K and 19 to 34% at 30 to 50 K, and 2% above the JANAF Cp at 100 K.",
+   "evidence": "NCrystal (data file of NCrystal 4.4.7) at 293.15 K: Li 0.009841, O 0.005957 Aa^2 (own msd integral of the curves: 0.00980, 0.00592). phonopy on phonondb mp-1960 (PBEsol, a = 4.5772 Aa, 2x2x2 conventional supercell, with NAC), freq_min 1e-3 THz, Gamma-centred meshes 11 to 61 (61^3: Li 0.009127, O 0.005433), extrapolated in 1/mesh from 41, 51, 61: Li 0.00919, O 0.00549 Aa^2. Ratio file/phonopy 1.07 (Li), 1.085 (O). Causes: the grid starts at 24.7 meV and its E^2 fill gives 30 to 50% more weight than phonopy below 20 meV (Li 0.0143 against 0.0107, O 0.0291 against 0.0241), and the O band lacks the LO-TO splitting (O weight 60 to 80 meV 0.055 against 0.036, 80 to 100 meV 0.027 against 0.046). Harmonic Cv per mol Li2O (file / phonopy / JANAF Li-014 Cp): 10.67 / 10.07 / 10.447 at 100 K, 36.56 / 35.90 / 37.204 at 200 K, 52.20 / 51.72 / 54.087 at 298.15 K, and 1.37 / 1.15 at 50 K, 0.26 / 0.19 at 30 K (no measured values below 100 K in JANAF)."
+  },
+  {
+   "what": "msd of O far above the only measured room temperature value (weak evidence: one refinement, temperature to be confirmed).",
+   "evidence": "Farley et al., J. Phys.: Condens. Matter 3 (1991) 4761, neutron powder, COD 1514086 (a = 4.610 Aa, the lowest of their series, temperature not given in the CIF): B Li 0.74(2), O 0.40(1) Aa^2, Uiso 0.00937 and 0.00507 Aa^2. File/measured 1.05 (Li), 1.18 (O). phonopy/measured 0.98 (Li), 1.08 (O). Other entries are useless for this: David et al. 2007 (COD 4121515, a minor phase in a Li imide sample) B Li 1.8(3), O 1.1(2), COD 4121514 B O 6(3)."
+  },
+  {
+   "what": "Header: wrong and outdated references, old tool name, lines over 80 characters.",
+   "evidence": "'Files for LiO2' should be Li2O. The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given a third author, Kolesnikov: it has only Cheng and Ramirez-Cuesta. The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1960.html does not answer, the entry is now https://mdr.nims.go.jp/datasets/48e44fc4-465b-471f-af63-83589cfc2e7a. 'Structure converted with ncrystal_onlinedb2ncmat from' (style: 'Structure converted from'). Lines 9 and 27 have 81 characters. The structure reference is Wyckoff 1963 (a = 4.619, from Zintl et al. 1934) where a neutron refinement exists (Farley et al. 1991, COD 1514086). Materials Project mp-1960 is cited and right (Fm-3m Li2O, not deprecated, conventional a = 4.654 Aa)."
+  },
+  {
+   "what": "The phase range and the high temperature disorder are not described.",
+   "evidence": "Header: 'exists from 0 to 1711K' (1711 K = 1438 C as in the CRC Handbook), NIST-JANAF Li-016 gives the melting point as 1843 K. Farley et al. 1991 (COD 1514094 to 1514097, a = 4.764 to 4.837 Aa) find Li Frenkel disorder (Li on 48h or 24d interstitial sites, 8c occupancy down to 0.83) at high temperature, which the ordered structure of the file does not model. Header could say so. Minor."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Isotropic by symmetry (Li on 8c, -43m, O on 4a, m-3m). All CIF files of Li2O have Biso only. phonopy on phonondb mp-1960 confirms anisotropy 0 for both sites.",
+  "uij": [
+   {
+    "source": "phonondb mp-1960 (phonopy, PBEsol, 293 K, mesh 21)",
+    "site": "Li",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "phonondb mp-1960 (phonopy, PBEsol, 293 K, mesh 21)",
+    "site": "O",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 1514086 (neutron, Farley et al. 1991, room temperature, Biso only)",
+    "site": "Li1",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 1514086 (neutron, Farley et al. 1991, room temperature, Biso only)",
+    "site": "O1",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS of Li and O from phonondb (2018, mp-1960) processed with OCLIMAX by K. Ramic, grid 24.7 to 95.2 meV (E^2 below). msd at 293.15 K Li 0.009841, O 0.005957 Aa^2, against phonopy on the same phonondb entry (converged, extrapolated in 1/mesh) Li 0.00919, O 0.00549 (file 7% and 8.5% higher), and against neutron diffraction (Farley et al. 1991) Li 0.00937, O 0.00507. Mean phonon energies 1.3% (Li) and 2% (O) below phonopy. Harmonic Cv of the file against NIST-JANAF Li-014 Cp: 1.021 at 100 K, 0.983 at 200 K, 0.965 at 298.15 K (phonopy 0.964, 0.965, 0.956). The excess at 100 K is within the likely uncertainty of the 1951 calorimetry, but its low-temperature values (from about 15 K) would test the E^2 fill, where file and phonopy differ by 19 to 34% at 30 to 50 K.",
+ "validation": [
+  {
+   "data": "total cross section of Li2O",
+   "source": "none in EXFOR (searched LI2O, LI-2-O and variants, LITHIUM OXIDE, 3-LI-CMP, 8-O-CMP with LITH, 3-LI-0 with OXIDE, any process and energy)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of natural Li metal 0.4 eV to 20 MeV (tests Li capture, 1/v, within 2% of NCrystal at 0.4 to 30 eV)",
+   "source": "EXFOR 32868004, 32868005 (Zhang Jiang-Lin et al. 2022, CSNS Back-n, in barns, energies in MeV)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity Cp of Li2O(cr) from 100 K",
+   "source": "NIST-JANAF table Li-014",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity of Li2O from about 15 to 300 K",
+   "source": "Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119",
+   "access": "paper"
+  },
+  {
+   "data": "Biso of Li and O at room temperature and up to the melting point (neutron powder)",
+   "source": "COD 1514086, 1514093 to 1514098 (Farley et al. 1991)",
+   "access": "open"
+  },
+  {
+   "data": "phonon dispersion of 7Li2O (inelastic neutron scattering)",
+   "source": "Farley et al., Solid State Ionics 28-30 (1988) 189",
+   "access": "paper"
+  }
+ ]
+}
