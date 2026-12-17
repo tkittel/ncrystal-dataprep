@@ -1,0 +1,18 @@
+{ "papers_wanted": [
+    { "search": "X-ray study of the atomic charge densities in MgO, CaO, SrO and BaO, Vidal-Valat Vidal Kurki-Suonio",
+      "publication": "G. Vidal-Valat, J. P. Vidal and K. Kurki-Suonio, \"X-ray study of the atomic charge densities in MgO, CaO, SrO and BaO\", Acta Cryst. A34 (1978) 594-602, doi:10.1107/S0567739478001254",
+      "need": "Debye-Waller factors (B) of Ba and O in BaO and their temperature, to choose between the msd of the file (Ba 0.0106, O 0.0141 Aa^2 at 293 K) and of phonondb mp-1342 (0.0090, 0.0136)",
+      "open_access": false },
+    { "search": "BaO single crystal elastic constants and their temperature dependence, Vetter Bartels",
+      "publication": "V. H. Vetter and R. A. Bartels, \"BaO single crystal elastic constants and their temperature dependence\", J. Phys. Chem. Solids 34 (1973) 1448-1449, doi:10.1016/S0022-3697(73)80046-0",
+      "need": "elastic constants of BaO, for the acoustic (Debye) limit of the VDOS: the file extends its curves as E^2 below 5.25 meV, which adds 8 to 14% to the Ba msd against phonondb",
+      "open_access": false },
+    { "search": "Thermal Properties of Alcaline-Earth-Oxides I. Specific heat measurements, Gmelin",
+      "publication": "E. Gmelin, \"Thermal Properties of Alcaline-Earth-Oxides I. Specific heat measurements\", Z. Naturforsch. A 24 (1969) 1794-1800, doi:10.1515/zna-1969-1120",
+      "need": "tabulated Cp of BaO below 298 K (the source of NIST-JANAF Ba-034, which resmoothed it), to confirm that the harmonic Cv of the file (+4.4%) and of phonondb (+3.6%) exceed the measured Cp at 100 K",
+      "open_access": false },
+    { "search": "X-Ray Lattice Constant of Barium Oxide, Zollweg",
+      "publication": "R. J. Zollweg, \"X-Ray Lattice Constant of Barium Oxide\", Phys. Rev. 100 (1955) 671-673, doi:10.1103/PhysRev.100.671",
+      "need": "a precise room temperature lattice constant of BaO, to check the cell of the file (5.523 Aa from the compilation of Wyckoff 1963, COD 9008599) against the other COD entries (5.496(20) and 5.50 Aa) and phonondb (PBEsol, 5.534 Aa)",
+      "open_access": false } ],
+  "questions": [] }

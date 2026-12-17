@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "A comprehensive assessment of the low-temperature thermal properties and thermodynamic functions of CeO2, Morrison Wood Weck Kim Woo Nelson Naugle",
+   "publication": "T. D. Morrison, E. S. Wood, P. F. Weck, E. Kim, S. O. Woo, A. T. Nelson and D. G. Naugle, J. Chem. Phys. 151 (2019) 044202, doi:10.1063/1.5110178",
+   "need": "tabulated measured Cp of CeO2 at about 100, 200 and 298 K, to test the harmonic Cv of the file (61.95 J/(K mol) at 298.15 K, 26.55 at 100 K), whose Ce curve is softer than phonopy on the same force constants. A copy is listed in the UNLV repository, but we could not open it",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacities and chemical thermodynamics of cerium(III) fluoride and of cerium(IV) oxide from 5 to 300 K, Westrum Beale",
+   "publication": "E. F. Westrum and A. F. Beale, J. Phys. Chem. 65 (1961) 353-355, doi:10.1021/j100820a041",
+   "need": "tabulated Cp of CeO2 from 5 to 300 K (adiabatic calorimetry), the classic data set, for the same test",
+   "open_access": false
+  },
+  {
+   "search": "Crystal structure and the structural disorder of ceria from 40 to 1497 C, Yashima Kobayashi Yasui",
+   "publication": "M. Yashima, S. Kobayashi and T. Yasui, Solid State Ionics 177 (2006) 211-215, doi:10.1016/j.ssi.2005.10.033",
+   "need": "tabulated atomic displacement parameters of Ce and O against temperature (probe, and whether near room temperature), to choose between the file (Ce msd 0.0037 Aa^2 at 293 K) and phonopy (0.0033)",
+   "open_access": false
+  },
+  {
+   "search": "Inelastic neutron scattering investigation of the lattice dynamics of ThO2 and CeO2, Clausen Hayes Macdonald Osborn Schnabel Hutchings Magerl",
+   "publication": "K. Clausen, W. Hayes, J. E. Macdonald, R. Osborn, P. G. Schnabel, M. T. Hutchings and A. Magerl, J. Chem. Soc., Faraday Trans. 2 83 (1987) 1109, doi:10.1039/f29878301109",
+   "need": "tabulated measured phonon frequencies of CeO2 (acoustic branches at the zone boundary), against the Ce peak at 14.5 meV in the file and 15.3 meV in phonopy",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

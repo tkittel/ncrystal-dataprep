@@ -1,0 +1,10 @@
+{ "papers_wanted": [
+    { "search": "Compilation of temperature factors of cubic compounds, Butt Bashir Khan",
+      "publication": "N. M. Butt, J. Bashir and M. N. Khan, \"Compilation of temperature factors of cubic compounds\", Acta Cryst. A49 (1993) 171-174, doi:10.1107/S0108767392006974",
+      "need": "measured Debye-Waller factors (B) of K and F in KF near room temperature, if KF is included, to compare with the file (B at 293 K: K 1.39, F 1.49 Aa^2) and phonondb mp-463 (K 1.24, F 1.37 Aa^2), and with the references they cite",
+      "open_access": false },
+    { "search": "Dielectric dispersion and the structures of ionic lattices, Lowndes Martin",
+      "publication": "R. P. Lowndes and D. H. Martin, \"Dielectric dispersion and the structures of ionic lattices\", Proc. R. Soc. Lond. A 308 (1969) 473-496, doi:10.1098/rspa.1969.0021",
+      "need": "measured TO frequency and static and high-frequency dielectric constants of KF (LO frequency by Lyddane-Sachs-Teller), to confirm the LO-TO splitting that the file's curves lack (phonondb mp-463 with Born charges: TO 23.2, LO 39.2 meV at Gamma, file curves end at 33.2 meV)",
+      "open_access": false } ],
+  "questions": [] }

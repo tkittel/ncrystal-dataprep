@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Au, Schober Dederichs, Landolt-Bornstein Group III Volume 13a, Phonon States of Elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Au\", in K.-H. Hellwege and J. L. Olsen (eds.), Landolt-Börnstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Springer (1981) pp. 18-22, https://doi.org/10.1007/10201666_5",
+   "need": "The source of the VDOS of the file, cited only as the volume: which figure or table, its temperature, the measurement or force-constant model it comes from, and any tabulated DOS or force constants, for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Lattice Dynamics of Gold, Lynn Smith Nicklow, Phys Rev B 1973",
+   "publication": "J. W. Lynn, H. G. Smith and R. M. Nicklow, \"Lattice Dynamics of Gold\", Phys. Rev. B 8 (1973) 3493-3499, https://doi.org/10.1103/PhysRevB.8.3493",
+   "need": "Measured phonon dispersion of Au with tabulated Born-von Karman force constants and the temperature, for an independent VDOS without digitising (neither phonondb nor the Materials Project has Au phonons), and to confirm that the file's curve comes from it (its msd at 293 K equals the Sears and Shelley 1991 model based on this DOS, and is 8% above the measured B of Butt et al. 1988).",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic Properties of Gold, Arblaster, Journal of Phase Equilibria and Diffusion 2016",
+   "publication": "J. W. Arblaster, \"Thermodynamic Properties of Gold\", J. Phase Equilib. Diffus. 37 (2016) 229-245, https://doi.org/10.1007/s11669-016-0449-z",
+   "need": "Assessed heat capacity and entropy of Au at 10 to 300 K and the electronic coefficient gamma, as tables, to compare with the harmonic Cv of the file (21.25, 23.92, 24.48 J/(K mol) at 100, 200, 298.15 K) and its entropy (46.88 at 298.15 K): NIST-JANAF has no Au table.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

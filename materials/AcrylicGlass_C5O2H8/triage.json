@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The cross section is too high at low energies against the best measurement: 9% at 2-5 meV and 12 to 23% below 2 meV for Plexiglas G-UVT (EXFOR 14813011, the additive-free grade), 3 to 9% below 5 meV for Plexiglas G (14813010). The ENDF/B-VIII.1 paper confirms that the ENDF/B-VIII.0 H(Lucite) evaluation, the source of the H VDOS, overpredicts the total cross section below 3 meV, pulsed-neutron die-away decay constants and keff of PMMA benchmarks, and fits the VISION spectra worse.",
+  "A better published source exists: ENDF/B-VIII.1 replaces it with a new ORNL evaluation (LAMMPS molecular dynamics, VACF partial DOS for H, C and O), so curation can be done with little own calculation. It also gives C and O spectra, which fixes the second problem below.",
+  "C and O are Debye solids at 400 K: the harmonic Cv of the file is 1.45 to 1.77 times the measured Cp of PMMA (Gaur et al. 1982). This only changes the cross section by about 1% (H dominates), but it is wrong physics.",
+  "PMMA is widely used (moderators, reflectors, criticality benchmarks, sample holders). Non-crystalline, so anisotropy does not apply."
+ ],
+ "problems": [
+  {
+   "what": "Total cross section at 293 K too high below about 10 meV.",
+   "evidence": "Measured over NCrystal 4.4.7 at 293.15 K, per C5O2H8 unit (-ln(T)/n with n from EXFOR THICKNESS, checked against mass, area and density of the sample text: 0.002178 per barn is per C5O2H8 unit). Fritz et al. 2023, Plexiglas G-UVT (EXFOR 14813011): 0.811 at 0.4-1 meV, 0.892 at 1-2 meV, 0.920 at 2-5 meV, 0.951 at 5-10 meV, 0.980 to 0.987 from 10 meV to 1 eV. Plexiglas G (14813010): 0.915, 0.960, 0.969, 0.978, then 0.994 to 1.001. Fritz et al. say the two grades differ below 20 meV because of a stearic acid additive in Plexiglas G, and give ENDF/B-VIII.0 as 5% and 13% above G and G-UVT at 1 meV. Nobre et al. (ENDF/B-VIII.1, Nucl. Data Sheets 210 (2026) 1, section on PMMA): ENDF/B-VIII.0 overpredicts the total cross section below 3 meV, the PNDA decay constants (LLNL) and keff of ICSBEP benchmarks with PMMA, chi2 against VISION S(Q,w) 1.24e6 against 4.94e5 for the new ORNL evaluation."
+  },
+  {
+   "what": "C and O modelled as Debye solids with an untuned Debye temperature of 400 K: harmonic Cv far above the measured Cp.",
+   "evidence": "Harmonic Cv of the file's VDOS (own integration, H with E^2 below the grid, as NCrystal): 101.9, 171.0, 198.8 J/(mol K) per C5O2H8 unit at 100, 200, 298.15 K (1.02, 1.71, 1.99 J/(g K)), of which H 14.1, 26.9, 38.9. Measured Cp of amorphous PMMA, recommended values of Gaur, Lau, Wunderlich and Wunderlich, J. Phys. Chem. Ref. Data 11 (1982) 1065, table 4: 57.48, 97.52, 137.0 J/(mol K). Cv can not exceed Cp. Raising both Debye temperatures to 800 K changes the cross section at 293 K by -1.0% at 0.1 meV, -0.5% at 1 meV, +0.3% at 25.3 meV. Same model as the other polymer files (see STATUS.md)."
+  },
+  {
+   "what": "H VDOS has much weight at low energies, giving a large msd.",
+   "evidence": "The density rises only as about E^0.7 between the first two grid points (2.48 and 4.96 meV), and 62% of the H msd at 293 K comes from below 5 meV. H msd 0.156 Aa^2 at 293.15 K (0.160 at 300 K), against 0.165 Aa^2 from the Debye-Waller W' = 80.374 /eV at 300 K in MF7 MT2 of tsl-HinC5O2H8.endf (ENDF/B-VIII.0): NCrystal reproduces the evaluation (the 3% difference is the treatment below the first grid point). No measured msd of H in PMMA was found, so this is a remark, not shown to be wrong. Replacing the curve by E^2 below 12.4 meV lowers the cross section by 8% at 1 meV but raises it by 1 to 2% at 8 to 25 meV, so the low-energy excess is not this alone."
+  },
+  {
+   "what": "Header: references and title.",
+   "evidence": "No citation or address for ENDF/B-VIII.0 (Brown et al., Nucl. Data Sheets 148 (2018) 1, doi:10.1016/j.nds.2018.02.001). Hawari 2014 is quoted from the ENDF comments with a wrong title and no pages or DOI: Crossref has \"Modern Techniques for Inelastic Thermal Neutron Scattering Analysis\", A. I. Hawari, Nucl. Data Sheets 118 (2014) 172-175, doi:10.1016/j.nds.2014.04.029. Composition and density (1.18 g/cm3, fine: the Fritz samples are 1.184 and 1.186) are attributed to unnamed sources. Title line \"Polymethyl-methacrylate (PMMA).\" has no formula ((C5O2H8)n) and no state (amorphous solid). The H VDOS is cut at 459 meV, while the LEAPR input goes to 494 meV (last 15 points below 1e-4 of the maximum, negligible)."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "H VDOS taken from the LEAPR input of ENDF/B-VIII.0 tsl-HinC5O2H8 (NCSU, classical MD, 300 K, twt = 0, c = 0, tbeta = 1, so all weight is in the solid-type spectrum): the 184 points from 2.48 meV of the file match it after normalisation. C and O: Debye model at 400 K. Composition 5/15, 2/15, 8/15 right (8 H: 2 CH3 + 1 CH2), 92.7% incoherent H scattering confirmed. msd at 293.15 K (NCrystal 4.4.7): H 0.156, C 0.023, O 0.017 Aa^2. No phonondb or Materials Project entry (amorphous polymer). Harmonic Cv 1.77, 1.75 and 1.45 times the measured Cp of PMMA at 100, 200, 298 K, all of the excess from the C and O Debye model. ENDF/B-VIII.1 has a newer evaluation with MD partial DOS for H, C and O (ORNL), the obvious candidate. ncrystal_hfg2ncmat --spec=2xCH3+1xCH2 (H msd 0.105 Aa^2) is 2% further above the measurements below 5 meV and 2% below them at 10-100 meV.",
+ "validation": [
+  { "data": "total cross section, Plexiglas G-UVT (no additive) and Plexiglas G, 0.5 meV to 3.1 eV, 293 K, from transmission (n per C5O2H8 unit). Above 0.1 eV within 0.3% (G) and 1.2% (G-UVT) of NCrystal, so the element data are fine", "source": "EXFOR 14813011 and 14813010 (Fritz et al., Ann. Nucl. Energy 183 (2023) 109651, accepted manuscript read on OSTI)", "access": "open" },
+  { "data": "total cross section of Lucite, 1 meV to 99 keV: about 0.70 of NCrystal above 1 eV (137 to 139 b, while free-atom scattering of C5O2H8 is about 195 b), so neither per unit nor per H. Unusable without the paper", "source": "EXFOR 14242002 (Sanchez et al., Nucl. Sci. Eng. 162 (2009) 253)", "access": "open" },
+  { "data": "double differential scattering cross sections of a 1.5 mm Lucite plate, incident 50, 100, 250, 700 meV (SNS)", "source": "EXFOR 14509008 to 14509013 (Wendorff et al. 2017)", "access": "open" },
+  { "data": "recommended heat capacity of amorphous PMMA, 0.1 to 550 K (table 4)", "source": "Gaur, Lau, Wunderlich and Wunderlich, J. Phys. Chem. Ref. Data 11 (1982) 1065, doi:10.1063/1.555671 (free reprint at NIST SRD)", "access": "open" },
+  { "data": "comparison of ENDF/B-VIII.0 and VIII.1 PMMA evaluations with VISION S(Q,w) of five samples, RPI total cross sections, LLNL pulsed-neutron die-away and ICSBEP keff (figures and chi2 only)", "source": "Nobre et al., ENDF/B-VIII.1, Nucl. Data Sheets 210 (2026) 1, doi:10.1016/j.nds.2026.04.001 (arXiv:2511.03564)", "access": "open" },
+  { "data": "inelastic neutron scattering of PMMA (VISION, ARCS, SEQUOIA) against ENDF/B-VIII.0", "source": "Ramic et al., Ann. Nucl. Energy 133 (2019) 425", "access": "paper" },
+  { "data": "total cross section of Plexiglass in the thermal region", "source": "Sibona et al., Ann. Nucl. Energy 18 (1991) 689", "access": "paper" },
+  { "data": "total cross section of Plexiglass in the thermal region", "source": "Drozdowicz, Ann. Nucl. Energy 16 (1989) 275", "access": "paper" },
+  { "data": "EXFOR searched (any process, any energy) for PMMA, LUCITE, PLEXI, PLEXIGLAS, PERSPEX, ACRYL, ACRYLIC GLASS, METHACRYL, METHYL, \\bMMA\\b, POLYMETH, C5H8O2, C5O2H8, C5-H8-O2, PLEKSI, ORGANIC GLASS, and all 1-H-MTH and 1-H-CXX entries: only the sets above are PMMA (others use it as container or binder)", "source": "EXFOR (2026-09-08)", "access": "open" }
+ ]
+}

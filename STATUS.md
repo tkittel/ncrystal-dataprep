@@ -57,13 +57,16 @@ and `open.json` of each material).
     in that default, than file by file.
   - VDOS curves processed with OCLIMAX (66 files): msd above phonopy on
     the same force constants, by 27 to 30% for Lu2SiO5, 15 to 23% for
-    Bi4Ge3O12, 14 to 19% for Al4C3, 16 to 19% for GaSe and MgO, 14% for
-    Th in ThO2, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9% for AlN,
-    NaCl and GaN, 20% for Sr in SrH2. Not all are affected: 2 to 4% for
-    BaF2, LaBr3 and Be3N2. Two causes: spurious peaks at low energy (GaSe,
-    MgO, Lu2SiO5), and a grid that starts high, filled with E^2 below
-    (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5 meV, CaO 15 meV, grid starts
-    0.7 to 31.5 meV, median 6). Checked in the triage of each.
+    Bi4Ge3O12, 19 to 20% for AgBr, 14 to 19% for Al4C3, 16 to 19% for GaSe
+    and MgO, 18% for Ba in BaO, 14 to 16% for KBr, 14% for Th in ThO2, 12%
+    for Ce in CeO2, 9 to 12% for KF, 5 to 14% for CaH2, 5 to 12% for CaO,
+    7 to 9% for AlN, NaCl and GaN, 20% for Sr in SrH2. Not all are
+    affected: 2 to 4% for BaF2, LaBr3 and Be3N2. Three causes: spurious
+    peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr), a grid that starts
+    high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5
+    meV, CaO 15 meV, CeO2 11.5 meV, grid starts 0.7 to 31.5 meV, median
+    6), and no correction for the LO-TO splitting of ionic crystals (CaO,
+    KF, KBr, BaO), which matters less. Checked in the triage of each.
   - Gas files (He, Ne, Ar, Kr, Xe): density for 273.15 K, but the default
     temperature is 293.15 K, so the density is 7.3% too high there.
   - Absorption in NCrystal is 1/v, which misses low resonances: natural

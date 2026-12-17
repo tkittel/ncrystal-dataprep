@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is about 7% too soft in energy, shown by three independent measurements: the harmonic Cv of the file exceeds the measured Cp (electronic part removed) by 27 to 34% at 5 to 25 K, 11% at 50 K and 3% at 100 K, its harmonic entropy is 4% above the measured one at 298 K, and its msd at 293 K is 9% above the measured B of Butt et al. 1988 and 14 to 18% above the entropy-scaled VDOS and the Sears and Shelley 1991 model.",
+  "The cause is known: the curve is a 0 K DFT calculation with GGA-PBE at a = 4.1594 Aa (Hart et al. 2017, section 8.1), 1.8% above the measured room temperature cell, so the phonons come out soft. Measured dispersion relations of silver (Kamitakahara and Brockhouse 1969, Drexel 1972) can give a better curve.",
+  "It matters for diffraction: with the VDOS scaled to the measured entropy (msd 0.00953 Aa^2), the coherent elastic cross section at 293 K rises by 15% at 0.5 Aa, 11% at 0.8 Aa and 8% at 1 Aa (a reflection at d = 1 Aa by 5%). Total cross sections change by under 0.1%, as absorption (63.3 b at 25 meV) dominates.",
+  "Structure, cell, density and composition are fine. The single site (m-3m) is isotropic by symmetry, so uij are not an issue.",
+  "Lower priority than W_sg229 (VDOS 20% too soft), similar in size to Nb_sg229 (triaged later) but with a larger effect on Bragg intensities, as the B of Ag is larger."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft: harmonic Cv above the measured Cp up to 100 K, entropy 4% high, msd at 293 K 9 to 18% above measurement and models.",
+   "evidence": "File (NCrystal 4.4.7): msd 0.010896 Aa^2 at 293.15 K (B 0.860 Aa^2), 0.003381 at 80 K. Butt et al. 1988 (Acta Cryst A 44, 396, Table 1): B 0.79(2) Aa^2 at 293 K, msd 0.0100(3). Sears and Shelley 1991 (Table 1 coefficients, own evaluation of eq. 14 and 15): msd 0.00926 at 293 K, 0.00293 at 80 K. Moments of the file against the Sears and Shelley coefficients (nu_m 5.09 THz): <(nu_m/nu)^2> 4.87 against 4.131, <nu_m/nu> 1.88 against 1.769, <(nu/nu_m)^2> 0.403 against 0.458. Measured Cp and S from Furukawa, Saba and Reilly 1968 (NSRDS-NBS 18, Table 4), electronic part gamma = 0.645 mJ/(K^2 mol) removed: harmonic Cv of the file against measured lattice Cp (J/(K mol)) 12.88 / 11.63 at 50 K, 20.64 / 20.04 at 100 K, 23.74 / 24.03 at 200 K, 24.39 / 25.16 at 298.15 K. Low-temperature Debye temperature of the file 203 K at 10 K, measured 222.5 K. Harmonic entropy of the file at 298.15 K 44.06 against 42.37 (42.56 measured, CODATA 42.55(20), minus 0.19 electronic). compare.softening: file phonon energies 4.5% too low at 50 K, 7.2 to 7.8% at 100 to 200 K, 6.8% at 298 K. The file VDOS scaled by 1.070 gives msd 0.00953 Aa^2 at 293.15 K. Hart et al. 2017 (Acta Mater 124, 325, section 8.1): VASP, GGA-PBE, force constants up to the seventh neighbour shell from 64-atom cells, a = 4.1594 Aa for Ag (measured 4.0855 to 4.0862 at 293 to 298 K)."
+  },
+  {
+   "what": "The VDOS was read off a figure by hand, with digitising artefacts at low energy (minor).",
+   "evidence": "Header: engauge digitiser, Fig. 6 of Hart et al. 2017. The density rises to 0.0049 (max 1) at 0.6 meV, then drops to 0.0001 to 0.0002 at 0.87 to 1.13 meV and jumps to 0.006 at 1.21 meV: not a Debye-like E^2 start. Its effect on msd is small next to the overall softness."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line only \"Silver (Ag)\" (no fcc, cubic, SG-225 / Fm-3m). No phase range (fcc up to melting at 1234.93 K). \"AMCSD 0011135\" has no address, and the \"Additional reference\" COD 9008459 is the same entry (its CIF has _database_code_amcsd 0011135), so one source is cited twice. No Materials Project entry: mp-124 matches (cell 0.4% larger, input/materialsproject.md). Hart et al. is given as \"Gus L.W. Hart, et. al.\" (11 authors on Crossref), and the header does not say that the VDOS is a 0 K PBE calculation. Lines 5 and 6 have 86 and 81 characters."
+  },
+  {
+   "what": "Absorption is 1/v in NCrystal, which misses the Ag-109 resonance at 5.19 eV: the total cross section above 0.1 eV is underestimated (not specific to this file, as for Lu in STATUS.md).",
+   "evidence": "EXFOR 30852002 (Shin 2018) and 31550002 (Kim 2004) against NCrystal at 293 K: 1.03 to 1.05 at 0.1 to 0.3 eV, 1.12 to 1.13 at 0.3 to 0.6 eV, 1.15 to 1.2 at 0.6 to 1 eV, 1.3 to 1.4 at 1 to 2 eV, 1.8 to 2.1 at 2 to 3 eV and 60 to 70 at 4.5 to 6 eV. Wood 1956 (11947002) and Havens 1946 (11139004) agree. Below 0.1 eV the sets agree with NCrystal within 1 to 3% (Havens 1946 is 4 to 9% low)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Ag on 4a (m-3m): uij isotropic by symmetry, anisotropy 0 for any source. No COD entry of Ag has anisotropic uij (live search of COD, all 18 Ag entries listed, the fcc ones 9008459, 1100136, 1509146, 9011607, 9011608, 9012431, 9012961, 9013045 read): only COD 1509146 (Williams and Owen 1954) has a U_iso, 0.0 (not refined). AMCSD 0011135 is COD 9008459 (no displacements). phonondb has no elemental metals, and the Materials Project has no phonons for fcc Ag (mp-124: MPRestError, no phonon data, only for the hexagonal and rhombohedral entries). Measured isotropic value: Butt et al. 1988, B 0.79(2) Aa^2 at 293 K.",
+  "uij": [
+   {
+    "source": "site symmetry m-3m (4a), any source",
+    "site": "Ag",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 6 of Hart et al., Acta Mater 124 (2017) 325, a 0 K VASP GGA-PBE calculation at a = 4.1594 Aa (direct method, 64-atom cells, force constants to the seventh shell), grid 0.52 to 20.30 meV, mean energy 12.77 meV. phonondb has no Ag and the Materials Project has no phonons for mp-124, so no DFT comparison. msd at 293.15 K: file 0.010896 Aa^2, measured (Butt et al. 1988) 0.0100(3), file VDOS scaled to the measured entropy 0.00953, Sears and Shelley 1991 model (DOS of their ref. (cc)) 0.00926: file 9 to 18% high. Harmonic Cv of the file at 100, 200, 298.15 K: 20.64, 23.74, 24.39 J/(K mol), against Cp minus gamma*T (Furukawa et al. 1968, gamma 0.645 mJ/(K^2 mol)) 20.04, 24.03, 25.16: above at 100 K (and by 11% at 50 K, 27 to 34% at 5 to 25 K), which a harmonic Cv must not be. Entropy at 298.15 K: file 44.06, measured 42.56 (42.37 without the electronic part).",
+ "validation": [
+  {
+   "data": "heat capacity, entropy and enthalpy 1 to 300 K (critical evaluation), electronic coefficient gamma 0.645(6) mJ/(K^2 mol)",
+   "source": "Furukawa, Saba and Reilly 1968, NSRDS-NBS 18, Table 4, https://doi.org/10.6028/nbs.nsrds.18 (also Table 8 of Smith and Fickett 1995, J. Res. NIST 100, 119, https://doi.org/10.6028/jres.100.012)",
+   "access": "open"
+  },
+  {
+   "data": "standard entropy at 298.15 K, 42.55(20) J/(K mol) (CODATA, Cox, Wagman and Medvedev 1984)",
+   "source": "NIST Chemistry WebBook, Ag condensed phase",
+   "access": "open"
+  },
+  {
+   "data": "measured B at 293 K, 0.79(2) Aa^2",
+   "source": "Butt, Bashir, Willis and Heger 1988, Acta Cryst A 44, 396, https://doi.org/10.1107/S0108767387011929",
+   "access": "open"
+  },
+  {
+   "data": "msd model from a measured DOS (Table 1 coefficients)",
+   "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, https://doi.org/10.1107/S0108767391002970",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, 5 to 82 meV (Allen 1954): 0.98 to 1.02 of NCrystal (absorption is 93% of it, so EXFOR can not test the VDOS)",
+   "source": "EXFOR 11762003",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of a 0.5 mm plate, 10 meV to 9.8 eV (Shin 2018): 0.99 to 1.03 below 0.1 eV, above it the 5.19 eV resonance",
+   "source": "EXFOR 30852002",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, 0.15 to 100 eV (Kim 2004), 0.41 to 17 eV (Wood 1956), 0.07 to 0.84 eV (Malik 1970, 4 points): resonance region above 0.3 eV",
+   "source": "EXFOR 31550002, 11947002, 10501006",
+   "access": "open"
+  },
+  {
+   "data": "total cross section and transmissions of 19.8 g/cm2, 15 meV to 433 eV (Havens 1946): 0.91 to 0.96 below 0.1 eV, 1.00 at 0.1 to 0.3 eV",
+   "source": "EXFOR 11139004, 11139016 to 11139018",
+   "access": "open"
+  },
+  {
+   "data": "transmissions of thin plates, 0.4 to 120 eV (Salamon 2020, n = 7.3646e-4 and 3.7845e-4 atoms/b, sigma = -ln(T)/n): resonance analysis data, too thin to be precise below 1 eV (the thinner sample gives twice NCrystal)",
+   "source": "EXFOR 23533002 to 23533005",
+   "access": "open"
+  },
+  {
+   "data": "coherent scattering length by interferometry, 5.922(7) fm (Bonse 1982), equal to NCrystal's 5.922 fm. Koester 1980: b 5.97(1) fm and free scattering cross section 5.08(3) b, 1.04 of NCrystal's 4.895 b",
+   "source": "EXFOR 21832004, 21692002, 21692010",
+   "access": "open"
+  },
+  {
+   "data": "phonon dispersion relations of silver by inelastic neutron scattering, with force constants",
+   "source": "Kamitakahara and Brockhouse 1969, Phys Lett A 29, 639, and Drexel 1972, Z Phys 255, 281",
+   "access": "paper"
+  }
+ ]
+}

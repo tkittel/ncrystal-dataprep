@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure right: rock salt, a = 5.7745 Aa (Wyckoff 1963, COD 9008596), density 6.477 g/cm3, within 0.04% of the neutron refinement of Hull and Keen 1999 at 0 GPa (COD 9011682, a = 5.7721 Aa). Melting point 705 K right.",
+  "Both sites (4a, 4b) have m-3m symmetry, so their uij are isotropic by symmetry: no anisotropy case.",
+  "The VDOS is OCLIMAX-processed phonondb (2018) and gives msd 19 to 20% above phonopy on the same force constants. But the calorimetric entropy (NBS tables) says the real phonons are softer than both the file and phonopy, so the excess is not shown to make the file worse.",
+  "The only measured Uiso found (Hull and Keen 1999, pressure cell, B to 0.1 Aa^2) give Ag 2.2 times and Br 1.2 times the file. If confirmed (Keen et al. 1990 requested), Bragg cross sections would be 15 to 34% lower at 1 to 2 Aa, but the total cross section changes by under 0.3% (Ag absorption dominates). One weak measurement is not enough evidence for 5.0.0: reconsider once the papers are in.",
+  "No AgBr data in EXFOR, so the VDOS can not be tested against cross sections."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves (OCLIMAX, phonondb 2018) give msd at 293 K 19 to 20% above phonopy on the same force constants.",
+   "evidence": "NCrystal (data file of NCrystal 4.4.7) at 293.15 K: Ag 0.0371, Br 0.0353 Aa^2. phonopy on phonondb mp-23231 (PBEsol, a = 5.656 Aa), freq_min 1e-3 THz, Gamma-centred meshes 15 to 61, extrapolated in 1/mesh: Ag 0.0313, Br 0.0293 Aa^2 (61^3: 0.0310, 0.0290). Same ratio (1.17, 1.19) from the msd integral of both curves. Cause: extra weight at low energy (Ag 0.044 against 0.031 below 3 meV, Br 0.028 against 0.020) and the first peak at 4 meV against 5 meV. Mean energies agree within 2% (Ag 8.38 against 8.47 meV, Br 11.06 against 11.25 meV). Grid starts at 1.1 meV, so not the E^2 fill. This is the OCLIMAX pattern of STATUS.md."
+  },
+  {
+   "what": "Measured Uiso of Ag far above the file (weak evidence, needs the papers).",
+   "evidence": "Hull and Keen, Phys. Rev. B 59 (1999) 750, neutron powder diffraction in a pressure cell, ambient temperature, COD 9011682 (0 GPa): Uiso Ag 0.0798, Br 0.0418 Aa^2 (B = 6.3 and 3.3 Aa^2, the COD values convert B exactly). The pressure series (COD 9011683 to 9011686, 1.5 to 7.9 GPa) gives Ag 0.082, 0.082, 0.076, 0.100 and Br 0.042, 0.041, 0.035, 0.047 Aa^2, with no trend with pressure, so the precision is poor. Against the file: Ag 2.15 times, Br 1.18 times. Scaling the file's VDOS grids to reach these msd lowers the coherent elastic cross section by 34, 31, 26, 16% at 1, 1.5, 2, 3 Aa, but the total cross section by under 0.3% from 0.8 to 6 Aa. Calorimetry suggests a smaller excess: the harmonic entropy at 298.15 K of the file is 105.4 J/(K mol AgBr) against 107.1 measured (NBS tables), that of phonopy 104.2, i.e. phonons about 3.5% softer than the file's, 6% softer than phonopy's (anharmonic Ag motion in AgBr is known)."
+  },
+  {
+   "what": "Header: dead address, OCLIMAX author list, style.",
+   "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d023/mp-23231.html does not resolve: the dataset is now https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477 (\"Ab-initio phonon calculation for AgBr / Fm-3m (225) / materials id 23231\"). The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given a third author, Kolesnikov, and no DOI (docs/ncmat_style.md). \"Structure converted with ncrystal_onlinedb2ncmat from\" instead of \"Structure converted from\". The neutron refinement COD 9011682 could be listed as compatible. Materials Project mp-23231 is cited and right (AgBr, Fm-3m)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Isotropic by symmetry (Ag on 4a, Br on 4b, site symmetry m-3m): COD entries only give Uiso, phonondb gives three equal eigenvalues. No uij needed.",
+  "uij": [
+   {
+    "source": "COD 9011682 (Hull and Keen 1999, neutron, ambient temperature, 0 GPa, Uiso only)",
+    "site": "Ag",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 9011682 (Hull and Keen 1999, neutron, ambient temperature, 0 GPa, Uiso only)",
+    "site": "Br",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 1509151 (Takahashi et al. 1987, X-ray, Uiso given as 0, temperature not stated)",
+    "site": "Ag",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 1509151 (Takahashi et al. 1987, X-ray, Uiso given as 0, temperature not stated)",
+    "site": "Br",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "phonondb mp-23231 (PBEsol, phonopy, 41^3 mesh, 293.15 K)",
+    "site": "Ag",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "phonondb mp-23231 (PBEsol, phonopy, 41^3 mesh, 293.15 K)",
+    "site": "Br",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS of Ag and Br: phonondb 2018 (mp-23231, PBEsol) processed with OCLIMAX by K. Ramic, grid 1.1 to 18.1 meV (phonopy maximum 17.5 meV, no imaginary modes). msd at 293.15 K: file Ag 0.0371, Br 0.0353 Aa^2, phonopy on the same force constants (converged, extrapolated in 1/mesh) 0.0313, 0.0293 (file +19%, +20%), measured (Hull and Keen 1999, poor precision) 0.080, 0.042. Materials Project has only dfpt phonons for mp-23231, without force constants, so no second calculation. Harmonic Cv per mol AgBr, file (phonopy): 44.20 (44.08) at 100 K, 48.34 (48.30) at 200 K, 49.18 (49.16) at 298.15 K. NIST-JANAF and the NIST WebBook have no AgBr. NBS tables (Wagman et al. 1982): Cp 52.38 and S 107.1 J/(K mol) at 298.15 K, so Cv below Cp (the 3.2 gap is plausibly the dilation term), and the harmonic entropy of the file (105.4) slightly low. The Cv check at 100 and 200 K is open until Eastman and Milner 1933 is in.",
+ "validation": [
+  {
+   "data": "EXFOR searched (any process, below 100 eV) for \\bAGBR\\b, AG-?BR, SILVER.?BROMIDE, 47-AG-CMP, 35-BR-CMP: no AgBr data (47-AG-CMP is a capture ratio in silver nitrate solution)",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of natural Br (liquid bromine), 0.05 to 10.8 eV: 0.97 to 1.02 of NCrystal free-atom Br (one point 1.07), so the Br element data are fine. Koester et al. 1981: 1.03 at 1.26 eV, 1.07 at 5.19 eV",
+   "source": "EXFOR 21376002 (Egelstaff 1950), 21842019 (Koester et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of natural Ag: 0.97 to 1.00 of NCrystal at 0.05 to 0.1 eV, then 1.05 at 0.41 eV, 1.19 at 1.05 eV, 1.53 at 1.96 eV: the 5.19 eV resonance of Ag-109, missed by 1/v absorption (as for Lu in STATUS.md). Salamon 2020 transmissions too thin to use below 3 eV",
+   "source": "EXFOR 11947002 (Wood 1956), 10501006 (Malik 1970), 11762003 (Allen 1954), 23533002 (Salamon 2020)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso of Ag and Br at 0 to 7.9 GPa, ambient temperature, neutron powder diffraction",
+   "source": "COD 9011682 to 9011686 (Hull and Keen, Phys. Rev. B 59 (1999) 750)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of AgBr(cr) at 298.15 K",
+   "source": "Wagman et al., NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) suppl. 2, p. 2-160",
+   "access": "open"
+  },
+  {
+   "data": "Uiso of Ag and Br against temperature up to melting, neutron powder diffraction",
+   "source": "Keen, Hayes and McGreevy, J. Phys.: Condens. Matter 2 (1990) 2773",
+   "access": "paper"
+  },
+  {
+   "data": "Debye-Waller factors of AgBr at room temperature, X-ray powder diffraction",
+   "source": "Srinivas and Sirdeshmukh, Pramana 23 (1984) 595",
+   "access": "paper"
+  },
+  {
+   "data": "measured phonon dispersion of AgBr (inelastic neutron scattering) and lattice dynamics model",
+   "source": "Dorner, von der Osten and Buhrer, J. Phys. C 9 (1976) 723",
+   "access": "paper"
+  },
+  {
+   "data": "Cp of AgBr from 15 to 298 K",
+   "source": "Eastman and Milner, J. Chem. Phys. 1 (1933) 444",
+   "access": "paper"
+  },
+  {
+   "data": "Cp of AgBr from room temperature to 684 K",
+   "source": "Pochapsky, J. Chem. Phys. 21 (1953) 1539",
+   "access": "paper"
+  }
+ ]
+}

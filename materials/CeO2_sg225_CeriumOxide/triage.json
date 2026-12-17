@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No anisotropy: both sites are cubic (Ce 4a m-3m, O 8c -43m), so their uij are isotropic by symmetry.",
+  "The Ce VDOS is somewhat too soft (OCLIMAX processing, the issue of STATUS.md confirmed here): Ce msd at 293 K 12% above phonopy on the same phonondb force constants, O within 0.1%. But replacing both curves by phonopy ones changes the total cross section at 293 K by at most 0.3% from 0.6 to 6 Aa (1.0% at 7 Aa, above the Bragg cut-off at 6.25 Aa), as Bragg (+2.3% at 0.6 Aa) and inelastic (-2 to -3%) compensate.",
+  "Structure, cell, occupancies, composition and density (7.221 g/cm3) agree with the cited COD 4343161 and with COD 1562989 and 9009008 (a = 5.4073 and 5.411 Aa). Materials Project mp-20194 is CeO2 Fm-3m and is cited.",
+  "The rest is header style (dead phonondb address, wrong OCLIMAX author list). The heat capacity check is open (no compilation has CeO2), which a curation would settle with the papers requested."
+ ],
+ "problems": [
+  {
+   "what": "Ce VDOS too soft at low energy.",
+   "evidence": "msd at 293.15 K, file (NCrystal 4.4.7): Ce 0.003705, O 0.006043 Aa^2. phonopy on phonondb mp-20194 (PBEsol, freq_min 0.01 THz), meshes 40, 60, 80: Ce 0.003284, 0.003295, 0.003301, O 0.006006, 0.006017, 0.006022, extrapolated in 1/mesh Ce 0.00332, O 0.00604 (a tetrahedron partial DOS from 2 meV put into the file gives Ce 0.003315, O 0.006035). Ratio file/phonopy Ce 1.12, O 1.00. The Ce curve starts at 11.5 meV (8% of its weight in the E^2 extension below), its first peak is at 14.5 meV against 15.3 meV in phonopy, 45% of its weight lies below 16 meV against 38%, mean energy 19.5 against 20.1 meV. O curves agree (mean 45.5 against 45.8 meV). Harmonic Cv of the file 26.55, 51.21, 61.95 J/(K mol) at 100, 200, 298.15 K, phonopy on the same force constants 26.14, 50.89, 61.74 (+1.6% at 100 K). Not yet compared with measured Cp."
+  },
+  {
+   "what": "Header: dead address and wrong author list.",
+   "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d020/mp-20194.html does not answer (phonondb is now at the NIMS Materials Data Repository). The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given a third author, Kolesnikov, while it has only Cheng and Ramirez-Cuesta. The cited paper (Artini et al., Inorg. Chem. 54 (2015) 4126) matches COD 4343161 (Crossref checked)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "None by symmetry: Ce on 4a (m-3m) and O on 8c (-43m) of Fm-3m have isotropic uij. The COD entries give only Uiso, and phonondb gives equal eigenvalues. Measured Uiso at room temperature are well above the file's msd: COD 4343161 (synchrotron X-ray powder, 295 K) Ce 0.00619(15), O 0.0110(8) Aa^2, 1.7 and 1.8 times the file, typical of Rietveld Uiso. COD 1562989 (X-ray powder, 298 K) Ce 0.00633, O 0.23(1) Aa^2, the latter unphysical.",
+  "uij": [
+   { "source": "phonondb mp-20194 (phonopy, 293 K)", "site": "Ce", "anisotropy": 0.0 },
+   { "source": "phonondb mp-20194 (phonopy, 293 K)", "site": "O", "anisotropy": 0.0 },
+   { "source": "COD 4343161 (synchrotron X-ray powder, 295 K, Uiso only, cubic site)", "site": "Ce", "anisotropy": 0.0 },
+   { "source": "COD 4343161 (synchrotron X-ray powder, 295 K, Uiso only, cubic site)", "site": "O", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS per element made by K. Ramic with OCLIMAX from phonopy input of phonondb mp-20194 (2018). Grid starts at 11.5 meV (Ce) and 12.0 meV (O), E^2 below. msd at 293.15 K: file Ce 0.003705, O 0.006043 Aa^2, phonopy on the same force constants (converged, fine mesh) Ce 0.00332, O 0.00604: Ce 12% too large, from a Ce acoustic peak shifted down by about 5% (14.5 against 15.3 meV) and the E^2 extension. No imaginary modes. Harmonic Cv of the file 26.55, 51.21, 61.95 J/(K mol) at 100, 200, 298.15 K, phonopy 26.14, 50.89, 61.74. No NIST-JANAF table for any Ce compound (formula index checked), so the comparison with measured Cp is open: Westrum and Beale 1961 and Morrison et al. 2019 requested. Measured Uiso of the cited CIF (X-ray Rietveld) are 1.7 to 1.8 times the file and do not settle the msd: a temperature series (Yashima et al. 2006) is requested.",
+ "validation": [
+  { "data": "Ce total cross section at 1.26 eV, 3.10(5) b, from Ce compounds (and 4.92(4) b at 5.19 eV). NCrystal's Ce (free scattering 2.903 b plus 1/v absorption) gives 2.99 b at 1.26 eV, 3.5% low (2 sigma, one point). At 1 to 10 eV CeO2 is 72% O scattering, so the Ce data test is weak", "source": "EXFOR 21922009 (Knopf et al. 1982)", "access": "open" },
+  { "data": "Ce potential scattering 3.1(3) b (0.02 to 1.8 eV) and Ce total 5.28(30) b at 0.025 eV, from CeO2 with O subtracted. The curve of the same work (30906002, digitised, 10.9 to 51 b) is inconsistent with these and with NCrystal (10.4 b per CeO2 above 1 eV): unusable", "source": "EXFOR 30906004, 30906003, 30906002 (Adib et al., Atomkernenergie 33 (1979) 212)", "access": "open" },
+  { "data": "Ce total cross section 2.9 to 12 eV from oxide samples, scatter of about 1 b per point, means 3.7 to 4.2 b against 2.94 b in NCrystal: too noisy for the element data", "source": "EXFOR 21038002 (Gayther 1957), 21037005 (Egelstaff 1955), 11897003 (Carter 1955)", "access": "open" },
+  { "data": "CeO2 total cross section at 0.025 eV, 25 b, flagged approximate (NCrystal 10.7 b per CeO2): unusable", "source": "EXFOR 12634049 (Dunning et al. 1935)", "access": "open" },
+  { "data": "EXFOR searched (any process, any energy) for \\bCEO2\\b, \\bCE-?O-?2\\b, \\bCE\\s*O2, CERIUM.?OXIDE, CERIA, \\bCEO\\b, 58-CE-CMP, 8-O-CMP with \\bCE, and 58-CE-0 N,TOT below 20 eV: no total cross section of CeO2 itself apart from the 1935 point", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "Uiso of Ce and O at 295 K (synchrotron X-ray powder)", "source": "COD 4343161 (Artini et al. 2015)", "access": "open" },
+  { "data": "low-temperature heat capacity of stoichiometric CeO2 (Debye temperature 455 K below 10 K, per the abstract)", "source": "Morrison et al., J. Chem. Phys. 151 (2019) 044202", "access": "paper" },
+  { "data": "heat capacity of CeO2, 5 to 300 K, adiabatic calorimetry", "source": "Westrum and Beale, J. Phys. Chem. 65 (1961) 353", "access": "paper" },
+  { "data": "atomic displacement parameters of Ce and O from 40 to 1497 C", "source": "Yashima et al., Solid State Ionics 177 (2006) 211", "access": "paper" },
+  { "data": "phonon dispersion of CeO2 by inelastic neutron scattering (acoustic modes, which set the Ce msd)", "source": "Clausen et al., J. Chem. Soc. Faraday Trans. 2 83 (1987) 1109", "access": "paper" }
+ ]
+}

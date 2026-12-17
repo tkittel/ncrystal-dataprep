@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Cell, site, composition and density agree with the cited CIF (COD 9008463, which is AMCSD 0011140): a 4.07825 Aa, density 19.288 g/cm3 (CIF 19.288, handbooks about 19.3). Other COD entries agree once old kX values are converted (Jette and Foote 1935, Owen and Yates 1933).",
+  "The only site (4a, m-3m) is isotropic by symmetry, so there is no uij to add.",
+  "The msd at 293 K (0.00781 Aa^2, B 0.617 Aa^2) equals the Sears and Shelley 1991 model from the measured DOS of Lynn et al. 1973 (B 0.617) and is 8% above the measured B 0.57(4) of Butt et al. 1988, within 1.2 standard uncertainties. The low-energy end of the VDOS is a Debye law of 167 K, close to the calorimetric 165 K.",
+  "EXFOR cannot test the VDOS or the scattering lengths: absorption is 90 to 100% of the total cross section below 0.1 eV, and the 4.906 eV resonance dominates above. Below 0.1 eV the measured totals are 0.96 to 1.01 of NCrystal.",
+  "What remains is the header (title line, phase range, one source cited twice, no Materials Project entry, incomplete VDOS reference) and an open heat capacity check, none of which affects the physics."
+ ],
+ "problems": [
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Gold (Au, fcc)\" (no cubic, SG-225 / Fm-3m). No phase range (fcc up to the melting point, 1337.33 K). The structure source \"AMCSD 0011140\" has no address, and the \"Additional reference\" COD 9008463 is the same entry (its CIF has _database_code_amcsd 0011140), so one source is cited twice, and not in the \"Structure converted from:\" form. No Materials Project entry: mp-81 matches (same pattern, cell 2.3% larger). The VDOS reference names only the volume (Landolt-Bornstein III/13a, \"DOI: 10.1007/b19988\", not an address), not the chapter (Crossref: H. R. Schober and P. H. Dederichs, \"Au\", pp. 18-22, doi 10.1007/10201666_5), the figure, its temperature, the underlying measurement, or how the curve was taken from it. Line 6 has 81 characters."
+  },
+  {
+   "what": "Absorption in NCrystal is 1/v, so it misses the 4.906 eV resonance of Au-197 (not specific to this file, as for Lu in STATUS.md).",
+   "evidence": "Measured total over NCrystal at 293 K (median per set): 0.1-0.3 eV 1.03 (Fulfaro 1968 EXFOR 30165002, Vertebny 1972 40109005, Als-Nielsen 1964 20105007), 0.3-1 eV 1.06 to 1.18 (same, and Landon 1954 12029005, Wood 1955 12241002), 1-3 eV 1.25 to 2.0, 3-10 eV factor 10 to 80 (Landon, Wood). Users of Au foils above about 0.3 eV need evaluated nuclear data for absorption."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Au on 4a (0,0,0) with site symmetry m-3m: isotropic by symmetry, anisotropy 0 for every source. COD (searched 2026-12-17, 17 entries with only Au) has no displacement parameters for Au: checked 9008463 (the cited one, Wyckoff 1963), 1100138 (Spreadborough and Christian 1959, a 4.07), 9011612 and 9011613 (Davey 1925), 9012430 (Jette and Foote 1935, 298 K), 9012953 (Owen and Yates 1933, 291 K), 9013035 (Suh et al. 1988, 293 K). 9013036 to 9013044 (same paper, 574 to 1324 K) were seen in the search only, 1545302 is hexagonal nanostructures. AMCSD 0011140 is COD 9008463. phonondb has no elemental metals, and the Materials Project has no phonons for mp-81 (the phonon search returns none). Measured isotropic value: Butt et al. 1988, B 0.57(4) Aa^2 at 293 K.",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), any source", "site": "Au", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS taken from Landolt-Bornstein III/13a (1981), chapter Au of Schober and Dederichs (figure, temperature and method not stated in the header; most likely from the measured dispersion of Lynn, Smith and Nicklow 1973, the DOS source that Sears and Shelley 1991 give for Au). Grid 3.10 to 19.23 meV, mean energy 11.59 meV, 0.9% of the modes below the grid (E^2 law, Debye 167 K). Neither phonondb (no elemental metals) nor the Materials Project (no phonons for mp-81) has Au phonons. msd at 293.15 K: file 0.007811 Aa^2 (B 0.6168 Aa^2), at 100 K 0.002840, at 20 K 0.001192. Sears and Shelley 1991 model (Table 1 coefficients, own evaluation at 293 K) B 0.6174 (msd 0.007819, file -0.1%), Table 2 gives 0.62(2). Butt et al. 1988 measured B 0.57(4) (msd 0.00722(51), file +8%, 1.2 sigma). Harmonic Cv of the file at 100, 200, 298.15 K: 21.25, 23.92, 24.48 J/(K mol) (Debye 165 K: 21.85, 24.12, 24.57), harmonic entropy at 298.15 K 46.88 J/(K mol). Electronic part gamma*T with gamma 0.729 mJ/(K^2 mol) (Kittel's table): 0.07, 0.15, 0.22 J/(K mol). No measured Cp at hand (NIST-JANAF has no Au table, the NIST WebBook no condensed-phase data), so the heat capacity check is open: Arblaster 2016 requested.",
+ "validation": [
+  { "data": "total cross section, 1.2 to 39 meV (Carter 1953): 0.98 to 0.99 of NCrystal, absorption 93 to 100% of the total", "source": "EXFOR 11211004", "access": "open" },
+  { "data": "total cross section, 1.4 to 143 meV (Egelstaff 1954): 0.99 to 1.01 below 0.1 eV", "source": "EXFOR 21178004", "access": "open" },
+  { "data": "total cross section, 0.7 to 114 meV (Antonini 1965): 0.96 to 1.04", "source": "EXFOR 21323002", "access": "open" },
+  { "data": "total cross section, 0.95 to 6.96 Aa as wavelengths (Herdade 1967): 0.98 to 0.99", "source": "EXFOR 30166002", "access": "open" },
+  { "data": "precision total cross section, 0.04 to 3.55 meV (Dilg 1973): 0.991 of NCrystal (absorption not exactly 1/v), and 98.68(12) b derived at 0.0253 eV against 98.65 b in NCrystal", "source": "EXFOR 20823002, 20823003", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off and of very cold neutrons (Gould 1960, Havens 1956, Als-Nielsen 1964, Steyerl 1972 at 299 K): 0.99 to 1.00", "source": "EXFOR 11198003, 12674003, 20105007, 21017014", "access": "open" },
+  { "data": "total cross section, 5 to 82 meV and 9 to 25 meV (Allen 1954, Bianchini 1964, Fulfaro 1970): 0.93 to 0.99", "source": "EXFOR 11762005, 30164002, 30232002", "access": "open" },
+  { "data": "total cross section, 0.01 to 1 eV and 0.025 to 1 eV (Vertebny 1972, Fulfaro 1968): 0.98 to 0.99 below 0.1 eV, rising above 0.1 eV (resonance at 4.906 eV)", "source": "EXFOR 40109005, 30165002", "access": "open" },
+  { "data": "total cross section, 0.38 to 96 eV and 0.38 to 15 eV (Landon 1954, Wood 1955), and transmission at 0.87 eV to 10 keV (Koehler 2022, converted as -ln(T)/n, but the THICKNESS 0.00169 atoms/b given gives 10 times the other sets: the sets agree with about 0.017 atoms/b): resonance region, no test of NCrystal's scattering", "source": "EXFOR 12029005, 12241002, 14796002", "access": "open" },
+  { "data": "measured B at 293 K, 0.57(4) Aa^2", "source": "Butt et al. 1988, Acta Cryst A 44, 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "msd model from the measured phonon DOS (Lynn et al. 1973)", "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion by inelastic neutron scattering and Born-von Karman force constants", "source": "Lynn, Smith and Nicklow 1973, Phys Rev B 8, 3493", "access": "paper" },
+  { "data": "heat capacity and entropy, assessed from the calorimetry (0 K to the melting point)", "source": "Arblaster 2016, J Phase Equilib Diffus 37, 229", "access": "paper" }
+ ]
+}

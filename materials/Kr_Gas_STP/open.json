@@ -1,0 +1,15 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Slow-neutron cross sections of He, Ne, Ar and Kr, Rorer Ecker Akyuz",
+   "publication": "D. C. Rorer, B. M. Ecker and R. O. Akyuz, Nucl. Phys. A 133 (1969) 410, doi:10.1016/0375-9474(69)90643-5",
+   "need": "gas temperature, pressure and corrections of the Kr sample, and why their Kr total cross section falls 13 to 18% below the free gas cross section (free-atom scattering plus 1/v absorption) at 2.6 to 6.2 eV, with a derived sigma_s of 6.2(1) b against 7.503(26) b of Haddock et al. 2019: a measurement problem, or Kr scattering that falls with energy"
+  },
+  {
+   "search": "Atlas of Neutron Resonances, Recommended Thermal Cross Sections, Resonance Properties, and Resonance Parameters for Z = 1-60, Mughabghab",
+   "publication": "S. F. Mughabghab, Atlas of Neutron Resonances, 6th edition, Volume 1, Elsevier (2018), chapter 'Recommended Thermal Cross Sections, Resonance Properties, and Resonance Parameters for Z = 1-60', doi:10.1016/B978-0-44-463769-7.00015-4",
+   "need": "the Kr pages: bound level and resonance parameters of Kr-78 to Kr-86 and the potential scattering radius, to calculate how the Kr scattering cross section changes from thermal energies to 15 eV, and so tell whether the measured eV cross sections (Rorer et al. 1969, Cocking 1957), 5 to 22% below NCrystal, are physics NCrystal does not model or measurement problems"
+  }
+ ],
+ "questions": []
+}

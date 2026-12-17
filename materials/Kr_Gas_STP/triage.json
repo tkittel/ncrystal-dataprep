@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Composition, density at 273.15 K and 1 atm, and the free gas model are right. NCrystal's thermal scattering agrees with the most precise measurement: free 7.494 b and bound 7.675 b (b = 7.81 fm, sigma_inc = 0.01 b) against 7.503(26) b and 7.685(26) b of Haddock et al. 2019 (0.13% apart). Absorption 25.0 b is the value recommended by Mughabghab 2006, 25.1(7) b, and the UCN total cross section of Serebrov et al. 2013 (208(6) b at their gas speed) is reproduced (208.1 b).",
+  "The remaining file issues (default temperature 293.15 K with a 273.15 K density, an outdated header) are the same as in the other gas files: cheap to fix together if He_Gas_STP is curated, but no reason on their own to curate Kr for 5.0.0.",
+  "The eV cross section lies below NCrystal (problem 3), but that is NCrystal's energy-independent free-atom scattering, or the measurements, and no change of the data file can fix it."
+ ],
+ "problems": [
+  {
+   "what": "Density for 273.15 K but no temperature set, so at NCrystal's default 293.15 K the number density is 7.3% above that of an ideal gas at 1 atm (7.1% above real Kr). An @TEMPERATURE section with default 273.15 would make the file consistent.",
+   "evidence": "createInfo gives temperature 293.15 K and 3.73867 kg/m3, while gasmix::Kr/0C/1atm gives 3.738741 kg/m3 at 273.15 K and gasmix::Kr 3.483667 kg/m3 at 293.15 K. The NIST WebBook (fluid properties of krypton) gives 3.74897 kg/m3 at 273.15 K and 3.49124 kg/m3 at 293.15 K, 1 atm: real-gas effects are 0.28%, negligible. The header does say the density is for 273.15 K and 1 atm."
+  },
+  {
+   "what": "Header outdated and not in the style of the library: it says the density must be changed by hand (NCrystal v2.7.0), the title line is only 'Krypton gas.', and it spells 'gasses'.",
+   "evidence": "gasmix:: (CHANGELOG v3.2.0, 2022) and the density cfg parameter (e.g. 'Kr_Gas_STP.ncmat;density=0.9318x') do this now. docs/ncmat_style.md wants the name with formula on the first line."
+  },
+  {
+   "what": "Total cross section from about 1.5 eV up measured below NCrystal, increasingly with energy, down to below the free-atom scattering cross section alone. Not a problem of the data file: either the Kr scattering falls with energy (resonance interference, not modelled by NCrystal), or the measurements are wrong.",
+   "evidence": "NCrystal (293.15 K) over EXFOR 10017005 (Rorer et al. 1969, errors 0.002 to 0.02%): 1.06 at 0.075 eV, 1.05 to 1.09 at 0.19 to 1.3 eV, 1.15 to 1.22 at 2.6 to 6.2 eV (7.46 b measured at 6.2 eV against 7.49 b free scattering plus 1.60 b 1/v absorption). Their derived sigma_s, 6.2(1) b (EXFOR 10017009), is 17% below Haddock et al. 2019. Over EXFOR 21201006 (Cocking 1957, 7% normalisation): 0.99 to 1.03 at 0.16 to 1 eV, 1.05 to 1.08 at 1.5 to 7.3 eV, 1.15 at 10.8 and 15 eV. The resonances of Kr-83 at 28 eV and Kr-82 at 40 eV (EXFOR 10796006, 11868005, 11868006) lower the scattering length by only about 0.4% at 6 eV (single-level estimate), and the neutron-electron term raises the eV cross section by up to about 1%. The bound level of Kr-83 (capture 197 b, EXFOR V1001321) could do more, but its parameters are not at hand."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Free gas model (freegas), right for a dilute monatomic gas at 273 K and 1 atm. Composition (pure natural Kr) is right. Density 3.73867 kg/m3 is the ideal gas at 273.15 K and 1 atm with M = 83.798 g/mol (3.738651 with CODATA 2018 R, 5 ppm off). NCrystal uses 83.800 amu for Kr, 24 ppm off, negligible. Real-gas effects at 0 C and 1 atm raise the density by 0.28% (NIST WebBook), and interatomic correlations change the scattering by a similar amount: both negligible. No phonondb (not a crystal). Monatomic ideal gas, so no heat capacity check is useful (NIST WebBook Cp at 273.15 K is 0.6% above 5R/2).",
+ "validation": [
+  {
+   "data": "total cross section of Kr gas, 0.075 to 6.2 eV (filter-edge points): NCrystal (293.15 K) over measured 1.06 at 0.075 eV, 1.05 to 1.09 at 0.19 to 1.3 eV, 1.15 to 1.22 at 2.6 to 6.2 eV",
+   "source": "EXFOR 10017005 (Rorer et al. 1969)",
+   "access": "open"
+  },
+  {
+   "data": "free-atom scattering cross section 6.2(1) b, derived from the same data",
+   "source": "EXFOR 10017009 (Rorer et al. 1969)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Kr gas, 0.012 eV to 113 keV, no errors (7% normalisation): NCrystal over measured mean 1.08 below 0.1 eV, 0.99 to 1.03 at 0.16 to 1 eV, 1.05 to 1.08 at 1.5 to 7.3 eV, 1.15 at 10.8 and 15 eV, resonances at 28 and 41 eV",
+   "source": "EXFOR 21201006 and 21201002 (Cocking 1957)",
+   "access": "open"
+  },
+  {
+   "data": "thermal total 30.6(1.8) b, absorption 23.1(1.8) b (as corrected by the author in 1961) and scattering 7.5(6) b, from the same data: NCrystal total 32.5 b",
+   "source": "EXFOR 21201003, 21201004 and 21201005 (Cocking 1957)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Kr gas, 3 to 25 meV (errors about 2%): NCrystal (293.15 K) over measured 1.03 to 1.05 at 3 to 7 meV, mean 1.026, with derived sigma_s 8.3(6) b and sigma_abs 23.5(5) b",
+   "source": "EXFOR 21227011, 21227012 and 21227013 (Genin et al. 1963)",
+   "access": "open"
+  },
+  {
+   "data": "free and bound scattering cross sections 7.503(26) b and 7.685(26) b, relative to Ne, gas at about 1.85 atm: NCrystal 7.494 b and 7.675 b",
+   "source": "EXFOR 23747004 (Haddock et al. 2019)",
+   "access": "open"
+  },
+  {
+   "data": "free-atom scattering cross section 7.61(4) b, thermal spectrum, relative to Ne (NCrystal 1.5% lower), and absorption 25.0(8) b by transmission",
+   "source": "EXFOR 11417008 and 11417009 (Krohn and Ringo 1966)",
+   "access": "open"
+  },
+  {
+   "data": "UCN total cross section normalised to the gas speed (274.2 m/s, 297 K), 208(6) b (of which 201(8) b assumed capture): NCrystal gives 208.1 b. Derived sigma_s 7.2(10) b",
+   "source": "EXFOR 23198005 and 23198010 (Serebrov et al. 2013)",
+   "access": "open"
+  },
+  {
+   "data": "recommended sigma_capture 25.1(7) b, sigma_s 7.50(13) b, b = 7.81(2) fm, and per isotope (Kr-83 capture 197(10) b)",
+   "source": "EXFOR V1001309 and V1001321 (Mughabghab 2006)",
+   "access": "open"
+  },
+  {
+   "data": "coherent scattering length 7.52(6) fm by interferometry (called discrepant by Serebrov et al. 2013), 7.8(1) fm (preliminary), 7.44(15) fm by mirror reflection",
+   "source": "EXFOR 21622016 (Kaiser et al. 1979), 21691005 (Koester 1980), 11863002 (Crouch et al. 1956)",
+   "access": "open"
+  },
+  {
+   "data": "scattering cross section 7.2 b (10%), Maxwellian spectrum",
+   "source": "EXFOR 11181005 (Harris et al. 1950)",
+   "access": "open"
+  },
+  {
+   "data": "resonance parameters of Kr-83 (27.9 to 28.05 eV) and Kr-82 (39.8 eV)",
+   "source": "EXFOR 10796006 (Maguire et al. 1978), 11868005 and 11868006 (Mann et al. 1959)",
+   "access": "open"
+  },
+  {
+   "data": "density of krypton at 1 atm: 3.74897 kg/m3 at 273.15 K, 3.49124 kg/m3 at 293.15 K",
+   "source": "NIST Chemistry WebBook, thermophysical properties of fluid systems (krypton)",
+   "access": "open"
+  },
+  {
+   "data": "sample conditions and corrections of the Rorer et al. measurement, and whether the falling Kr cross section above 1 eV is discussed",
+   "source": "Rorer et al., Nucl. Phys. A 133 (1969) 410",
+   "access": "paper"
+  },
+  {
+   "data": "bound level and resonance parameters of the Kr isotopes, to estimate how the Kr scattering length changes from thermal to 15 eV",
+   "source": "Mughabghab, Atlas of Neutron Resonances (Elsevier 2018)",
+   "access": "paper"
+  }
+ ]
+}

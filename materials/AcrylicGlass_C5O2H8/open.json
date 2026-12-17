@@ -1,0 +1,28 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Toward a better thermal scattering law of (C5O2H8)n: Inelastic neutron scattering and oClimax + NJOY2016, Ramic Wendorff Cheng Kolesnikov Abernathy Daemen Arbanas Leal Danon Liu",
+   "publication": "K. Ramić, C. Wendorff, Y. Cheng, A. I. Kolesnikov, D. L. Abernathy, L. Daemen, G. Arbanas, L. Leal, Y. Danon and L. Liu, Ann. Nucl. Energy 133 (2019) 425-430, doi:10.1016/j.anucene.2019.05.042",
+   "need": "the measured INS spectra of PMMA (VISION, ARCS, SEQUOIA), especially at low energies, and how the ENDF/B-VIII.0 H VDOS of the file compares with them, to choose the dynamics",
+   "open_access": true
+  },
+  {
+   "search": "Thermal neutron cross sections and diffusion parameters of Plexiglass, Sibona Mayer Gillette Bonetto Granada",
+   "publication": "G. Sibona, R. E. Mayer, V. H. Gillette, C. Bonetto and J. R. Granada, Ann. Nucl. Energy 18 (1991) 689-696, doi:10.1016/0306-4549(91)90042-V",
+   "need": "tabulated total cross sections of Plexiglass (not in EXFOR), with sample grade and temperature: a second data set below 10 meV, where the two samples of Fritz et al. 2023 differ by up to 10% and the file is 3 to 19% too high",
+   "open_access": false
+  },
+  {
+   "search": "Total cross section of plexiglass in the thermal neutron region, Drozdowicz",
+   "publication": "K. Drozdowicz, Ann. Nucl. Energy 16 (1989) 275-278, doi:10.1016/0306-4549(89)90130-8",
+   "need": "tabulated total cross sections of plexiglass in the thermal region (not in EXFOR), as a third data set for the low-energy excess",
+   "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "the article on the ORNL PMMA evaluation of ENDF/B-VIII.1 (LAMMPS MD of 55 chains of 20 monomers, H, C and O partial DOS), announced as a follow-up in Nobre et al., Nucl. Data Sheets 210 (2026) 1: settings, temperature and validation of the curves that would replace those of the file"
+  }
+ ],
+ "questions": []
+}

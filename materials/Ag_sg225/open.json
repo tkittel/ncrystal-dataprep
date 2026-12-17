@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Crystal dynamics of silver, Kamitakahara Brockhouse, Physics Letters A 1969",
+   "publication": "W. A. Kamitakahara and B. N. Brockhouse, \"Crystal dynamics of silver\", Phys. Lett. A 29 (1969) 639-640, https://doi.org/10.1016/0375-9601(69)91142-6",
+   "need": "Measured phonon dispersion of silver at room temperature and its Born-von Karman force constants, to compute a VDOS in place of the hand-digitised 0 K PBE curve of the file, which is about 7% too soft (harmonic Cv above the measured Cp at 50 and 100 K, msd 9% above Butt et al. 1988).",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of silver, Drexel, Zeitschrift fur Physik 1972",
+   "publication": "W. Drexel, \"Lattice dynamics of silver\", Z. Phys. 255 (1972) 281-299, https://doi.org/10.1007/BF01392533",
+   "need": "Second set of measured dispersion relations and force constants of silver (and their temperature, to see how much the phonons soften towards room temperature), to cross-check Kamitakahara and Brockhouse 1969 when making the new VDOS.",
+   "open_access": false
+  },
+  {
+   "search": "Lattice Dynamics of Gold, Lynn Smith Nicklow, Physical Review B 1973",
+   "publication": "J. W. Lynn, H. G. Smith and R. M. Nicklow, \"Lattice Dynamics of Gold\", Phys. Rev. B 8 (1973) 3493-3499, https://doi.org/10.1103/PhysRevB.8.3493",
+   "need": "Sears and Shelley 1991 (Table 1, ref. (cc)) cite this gold paper as the source of the DOS behind their Ag model (msd 0.00926 Aa^2 at 293 K, used here as evidence that the file is too soft): check whether it has silver data, or whether the reference is wrong.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}
