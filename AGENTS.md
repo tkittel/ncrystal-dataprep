@@ -78,6 +78,7 @@ materials/<name>/
   material.toml   # the scripts and the files of the standard library
   README.md       # curation notes: findings, decisions, sources, plots
   open.json       # papers wanted and questions for the maintainer (below)
+  triage.json     # triage for release 5.0.0 (below, docs/process.md)
   scripts/        # all scripts (and fixups) used for this material
   input/          # files from others, unchanged, with input/provenance.json
   output/         # results of slow scripts (small enough to commit)
@@ -102,19 +103,40 @@ signed_off = "2026-12-24"             # set only when the maintainer signs off (
 report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in the report (default [ 293.15, 20 ])
 ```
 
-`open.json` (also allowed in a folder whose worker has not started, next
-to `input/`):
+`open.json` and `triage.json` are also allowed in a folder whose worker
+has not started, next to `input/`. `open.json`:
 
 ```json
 { "papers_wanted": [ { "search": "title and authors, for the search box of the maintainer",
                        "publication": "full citation with doi",
-                       "need": "what we need from it" } ],
+                       "need": "what we need from it",
+                       "open_access": true } ],
   "questions": [ "a question for the maintainer" ] }
 ```
 
 `search` and `publication` are null for a request not yet tied to a real
-publication (e.g. "any measurement of X"). The README keeps the reasoning,
-the questions themselves are only in `open.json`.
+publication (e.g. "any measurement of X"). `open_access` is optional: true
+when we can fetch the paper ourselves (left out of the list for the
+maintainer). The README keeps the reasoning, the questions themselves are
+only in `open.json`.
+
+`triage.json`:
+
+```json
+{ "date": "2026-12-17",
+  "verdict": "5.0.0",
+  "reasons": [ "why curate it for 5.0.0 (or why it can wait: verdict later)" ],
+  "problems": [ { "what": "a suspected problem of the file", "evidence": "what shows it" } ],
+  "anisotropy": { "summary": "how anisotropic the sites are, by which sources",
+                  "uij": [ { "source": "COD 1000032 (X-ray, 295 K)", "site": "O1", "anisotropy": 0.83 } ] },
+  "dynamics": "where the VDOS comes from, msd at 293 K against phonondb",
+  "validation": [ { "data": "total cross section", "source": "EXFOR 12345.002", "access": "open" } ] }
+```
+
+`anisotropy` is null for non-crystalline materials, its values are
+`matutils.anisotropy` of the `uij` (`source` may be phonondb too).
+`access` of validation data is `open` (usable now) or `paper` (needs a
+paper, then in `papers_wanted`).
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
   with the `ncdataprep` module importable (see `ncdataprep.matutils`).

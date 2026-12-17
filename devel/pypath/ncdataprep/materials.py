@@ -81,6 +81,7 @@ class Material:
                             cwd = self.dir, env = env, check = True )
 
 OPEN_PAPER_KEYS = ( 'search', 'publication', 'need' )
+TRIAGE_VERDICTS = ( '5.0.0', 'later' )
 
 def load_open( d ):
     # Papers wanted and questions for the maintainer of the material folder
@@ -88,6 +89,11 @@ def load_open( d ):
     f = d / 'open.json'
     o = json.loads( f.read_text() ) if f.exists() else {}
     return o.get( 'papers_wanted', [] ), o.get( 'questions', [] )
+
+def load_triage( d ):
+    # The triage of the material folder d (None if not triaged yet).
+    f = d / 'triage.json'
+    return json.loads( f.read_text() ) if f.exists() else None
 
 def all_dirs():
     # All material folders, with or without a worker started.

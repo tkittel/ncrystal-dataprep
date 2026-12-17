@@ -81,7 +81,7 @@ def _check_provenance( mdir, errors ):
 
 def _check_material( m, errors ):
     allowed = set( materials.SUBDIRS ) | { 'material.toml', 'README.md',
-                                           'open.json' }
+                                           'open.json', 'triage.json' }
     for f in m.dir.iterdir():
         if f.name not in allowed:
             errors.append( f'unexpected in {m.dir}: {f.name}' )
@@ -119,6 +119,7 @@ def _check_material( m, errors ):
         errors.append( f'{m.dir}: ready_for_review, but papers are wanted' )
     _check_provenance( m.dir, errors )
     _check_open( m.dir, errors )
+    _check_triage( m.dir, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:
         errors.append( f'{m.dir}: {size/1e6:.1f} MB (rough limit: '
@@ -140,15 +141,72 @@ def _check_open( d, errors ):
         return
     for p in o.get( 'papers_wanted', [] ):
         if not isinstance( p, dict ) or \
-           set( p ) != set( materials.OPEN_PAPER_KEYS ) or \
+           set( p ) - { 'open_access' } != set( materials.OPEN_PAPER_KEYS ) or \
+           not isinstance( p.get( 'open_access', False ), bool ) or \
            not isinstance( p['need'], str ) or not p['need'] or \
            ( p['search'] is None ) != ( p['publication'] is None ):
             errors.append( f'{f}: papers_wanted entries need search,'
-                           ' publication (both null if not yet known) and'
-                           f' need: {p}' )
+                           ' publication (both null if not yet known),'
+                           f' need, and optionally open_access: {p}' )
     for q in o.get( 'questions', [] ):
         if not isinstance( q, str ) or not q:
             errors.append( f'{f}: questions must be texts: {q}' )
+
+def _texts( x, keys ):
+    # Is x a dict with exactly these keys, all non-empty texts?
+    return isinstance( x, dict ) and set( x ) == set( keys ) and all(
+        isinstance( x[k], str ) and x[k] for k in keys )
+
+def _check_triage( d, errors ):
+    # Syntax and fields of the triage.json of a material folder d.
+    f = d / 'triage.json'
+    if not f.exists():
+        return
+    try:
+        t = json.loads( f.read_text() )
+    except json.JSONDecodeError as e:
+        errors.append( f'{f}: {e}' )
+        return
+    keys = { 'date', 'verdict', 'reasons', 'problems', 'anisotropy',
+             'dynamics', 'validation' }
+    if not isinstance( t, dict ) or set( t ) != keys:
+        errors.append( f'{f}: needs exactly the fields {sorted(keys)}' )
+        return
+    def bad( what ):
+        errors.append( f'{f}: {what}' )
+    if not re.fullmatch( r'\d{4}-\d\d-\d\d', str( t['date'] ) ):
+        bad( 'date needs YYYY-MM-DD' )
+    if t['verdict'] not in materials.TRIAGE_VERDICTS:
+        bad( f'verdict must be one of {materials.TRIAGE_VERDICTS}' )
+    r = t['reasons']
+    if not isinstance( r, list ) or not r or \
+       not all( isinstance( x, str ) and x for x in r ):
+        bad( 'reasons must be a non-empty list of texts' )
+    if not isinstance( t['dynamics'], str ) or not t['dynamics']:
+        bad( 'dynamics must be a text' )
+    for k, sub in ( ( 'problems', ( 'what', 'evidence' ) ),
+                    ( 'validation', ( 'data', 'source', 'access' ) ) ):
+        if not isinstance( t[k], list ) or \
+           not all( _texts( x, sub ) for x in t[k] ):
+            bad( f'{k} must be a list of {sub}' )
+    if any( isinstance( x, dict ) and x.get( 'access' ) not in
+            ( 'open', 'paper' ) for x in t['validation'] or [] ):
+        bad( 'validation access must be "open" or "paper"' )
+    a = t['anisotropy']
+    if a is None:
+        return
+    ok = isinstance( a, dict ) and set( a ) == { 'summary', 'uij' } \
+        and isinstance( a['summary'], str ) and a['summary'] \
+        and isinstance( a['uij'], list )
+    for x in ( a['uij'] if ok else [] ):
+        ok = ok and isinstance( x, dict ) \
+            and set( x ) == { 'source', 'site', 'anisotropy' } \
+            and _texts( { k: x[k] for k in ( 'source', 'site' ) },
+                        ( 'source', 'site' ) ) \
+            and isinstance( x['anisotropy'], ( int, float ) )
+    if not ok:
+        bad( 'anisotropy must be null or {summary, uij: [{source, site,'
+             ' anisotropy}]}' )
 
 def _ruff( errors ):
     ruff = paths.venv / 'bin' / 'ruff'
@@ -168,12 +226,13 @@ def check():
     for d in sorted( paths.materials.iterdir() ):
         # Folders not yet started by a worker hold only input for it:
         if d.is_dir() and not ( d / 'material.toml' ).exists():
-            if any( f.name not in ( 'input', 'open.json' )
+            if any( f.name not in ( 'input', 'open.json', 'triage.json' )
                     for f in d.iterdir() ):
-                errors.append( f'{d}: no material.toml, so only input/'
-                               ' and open.json allowed' )
+                errors.append( f'{d}: no material.toml, so only input/,'
+                               ' open.json and triage.json allowed' )
             _check_provenance( d, errors )
             _check_open( d, errors )
+            _check_triage( d, errors )
     ids = {}
     for m in materials.load():
         _check_material( m, errors )

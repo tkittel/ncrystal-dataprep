@@ -38,6 +38,41 @@ was done and why.
   at a time, to tune this process. Workers on further materials start
   only after that, with the go-ahead of the maintainer.
 
+## Triage for release 5.0.0
+
+Release 5.0.0 curates only some materials (roughly 25): those with
+suspected problems, and those with strongly anisotropic sites. To choose
+them, each data file of the standard library (void excepted) is triaged
+by its own subagent of the manager, which writes
+`materials/<name>/triage.json` (format in [AGENTS.md](../AGENTS.md)).
+A triage subagent:
+
+- reads this file, [sources.md](sources.md) and the README and
+  `open.json` of the material if there are any;
+- reviews the file as in step 2, without fixing anything;
+- anisotropy (crystalline files): measured `uij` from CIF files first
+  (COD entries, the references of the file, AMCSD), with source,
+  temperature and probe, then phonondb for comparison;
+- dynamics: where the VDOS comes from, and the msd at 293 K against
+  phonondb where it has the material. For non-crystalline files:
+  composition, density and the dynamics model against references;
+- validation data: EXFOR (`ncdataprep exfor`, saying what was searched),
+  heat capacities, measured `uij` or msd, inelastic spectra;
+- adds to `papers_wanted` of `open.json` the papers needed to settle the
+  material (a problem, the choice of structure or dynamics, the
+  anisotropy), not every paper cited, with search lines checked on
+  Crossref and `open_access`;
+- gives a verdict, `5.0.0` or `later`, with reasons;
+- writes only `triage.json` and `open.json` of its material, and never
+  commits.
+
+Batches: 5 first (a metal, an oxide, a hydride, a polymer, a gas), then
+10, and 15 once two batches in a row needed no change to the
+instructions. Materials already worked on come last. The manager reviews
+each batch (checking a sample of claims against the sources), adjusts the
+instructions, and commits it before starting the next. After the triage,
+the manager gives the maintainer a ranked shortlist.
+
 ## Steps
 
 1. **Start.** Create `materials/<name>/` with `material.toml` and a
