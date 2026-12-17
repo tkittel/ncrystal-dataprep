@@ -294,3 +294,18 @@ index db7e6ca..43c0b0f 100644
  Validating VDOS regularisation of stdlib::CaO_sg225_CalciumOxide.ncmat / O:
    egrid [meV]: 16.9994 .. 61.519567774936 (2049 points)
    density: [0.0183823, 0.01842099995343, 0.01845969990687, .., 3.1393531105e-05, 7.7134003624e-08, 0]
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index 335acc5..5faa059 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -100,8 +100,8 @@ stdlib::Y3Al5O12_sg230_YAG.ncmat: eps=0.01 -> dcutoff=189mAa (actual/eps=1)
+ stdlib::Y3Al5O12_sg230_YAG.ncmat: eps=0.001 -> dcutoff=152mAa (actual/eps=0.9)
+ stdlib::GaN_sg186_GalliumNitride.ncmat: eps=0.01 -> dcutoff=184mAa (actual/eps=1)
+ stdlib::GaN_sg186_GalliumNitride.ncmat: eps=0.001 -> dcutoff=150mAa (actual/eps=0.9)
+-stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=386mAa (actual/eps=1)
+-stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=312mAa (actual/eps=0.9)
++stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=332mAa (actual/eps=1)
++stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=256mAa (actual/eps=1)
+ stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.01 -> dcutoff=281mAa (actual/eps=1)
+ stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.001 -> dcutoff=227mAa (actual/eps=0.9)
+ fillhkl_ganuij.ncmat: eps=0.01 -> dcutoff=146mAa (actual/eps=1)

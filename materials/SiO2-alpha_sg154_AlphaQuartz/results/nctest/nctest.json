@@ -1,12 +1,11 @@
 {
- "key": "f2ef10a6acd4c7882f389bca8d7f98367139de33e224c52d90678f204cd51cc7",
- "ncrystal_commit": "7aaef2e6ee135eb9eaee1d3188155d4eb2c2f757",
+ "key": "7ad6c6244ade0cbf1be13f3bcc7c5250a13860d26743a9e018fbe33e8dec01e5",
+ "ncrystal_commit": "e81b62917614ee04cb3ed865032402c59b28d77d",
  "updated_logs": [
   "tests/scripts/refnc4d4.py",
   "tests/scripts/refnc4d4.log",
+  "tests/src/app_fillhkl/test.log",
   "tests/scripts/n2endf_bad.log"
  ],
- "failures": [
-  "sb_nctestapps_testfillhkl"
- ]
+ "failures": []
 }

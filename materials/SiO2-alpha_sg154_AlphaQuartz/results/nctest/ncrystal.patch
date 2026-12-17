@@ -300,3 +300,16 @@ index 36a607f..a1d8d7a 100755
      'TiO2_sg141_Anatase.ncmat':
      'uij and header for release 5.0.0',
      'Li3N_sg191_LithiumNitride.ncmat':
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index 5ae30e8..335acc5 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -75,7 +75,7 @@ stdlib::CaSiO3_sg2_Wollastonite.ncmat;dcutoff=0.3 fraction=0.0001: 28500 of 3085
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.25 (without space group) fraction=0.0001: 1531 of 25006 planes kept, omitted/fraction=0.93
+ fillhkl_p1.ncmat;dcutoff=0.8: 4313 planes, |F|^2 as calculated directly: yes
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.4: 442 planes, |F|^2 as calculated directly: yes
+-stdlib::SiO2-alpha_sg154_AlphaQuartz.ncmat;dcutoff=0.4: 690 planes, |F|^2 as calculated directly: yes
++stdlib::SiO2-alpha_sg154_AlphaQuartz.ncmat;dcutoff=0.4: 691 planes, |F|^2 as calculated directly: yes
+ uij_AlphaQuartz.ncmat;dcutoff=0.4: 691 planes, |F|^2 as calculated directly: yes
+ stdlib::UO2_sg225_UraniumDioxide.ncmat;dcutoff=0.3: 188 planes, |F|^2 as calculated directly: yes
+ stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calculated directly: yes

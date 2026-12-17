@@ -209,7 +209,5 @@ The state of the materials, and what awaits the maintainer.
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take
   non-JPEG images and a target colour. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
-- Delivery blocked by `testfillhkl` of NCrystal 4.4.7 (it assumed stdlib
-  files without uij). Fixed upstream: move the base, rerun nctest.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

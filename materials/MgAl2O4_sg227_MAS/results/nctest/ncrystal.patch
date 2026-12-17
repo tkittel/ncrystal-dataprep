@@ -267,3 +267,16 @@ index 39d13e7..587ee64 100644
  Validating VDOS regularisation of stdlib::MgCO3_sg167_MagnesiumCarbonate.ncmat / C:
    egrid [meV]: 18.7494 .. 195.77861860465 (4873 points)
    density: [0.0442381, 0.0446493517734, 0.0450606035468, .., 2.2670468319e-05, 4.2260106383e-07, 0]
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index 69fd8d8..5ae30e8 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -87,7 +87,7 @@ stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat;dcutoff=0.2: 11684 families, estimated 13
+ stdlib::Y3Al5O12_sg230_YAG.ncmat;dcutoff=0.2: 8218 families, estimated 9439 (453091 bytes, 7703 microseconds)
+ stdlib::Lu2SiO5_sg15.ncmat;dcutoff=0.2: 43819 families, estimated 53783 (2581573 bytes, 7745 microseconds)
+ stdlib::CaSiO3_sg2_Wollastonite.ncmat;dcutoff=0.25: 47530 families, estimated 53324 (2559554 bytes, 3039 microseconds)
+-stdlib::MgAl2O4_sg227_MAS.ncmat;dcutoff=0.2: 1523 families, estimated 1439 (69067 bytes, 1778 microseconds)
++stdlib::MgAl2O4_sg227_MAS.ncmat;dcutoff=0.2: 1517 families, estimated 1439 (69067 bytes, 1778 microseconds)
+ stdlib::Al_sg225.ncmat;dcutoff=0.1: 232 families, estimated 1449 (69544 bytes, 1678 microseconds)
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.3: 1007 families, estimated 1097 (52649 bytes, 286 microseconds)
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.3 (without space group): 884 families, estimated 19743 (2211271 bytes, 1125 microseconds)

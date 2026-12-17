@@ -239,10 +239,10 @@ index 08392c1..d30de37 100755
      'positions changed and uij added for release 5.0.0',
      'Lu2O3_sg206_LutetiumOxide.ncmat':
 diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
-index 247e670..3ef7542 100644
+index ee2f728..0df1eeb 100644
 --- a/tests/src/app_fillhkl/test.log
 +++ b/tests/src/app_fillhkl/test.log
-@@ -82,7 +82,7 @@ stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calcu
+@@ -83,7 +83,7 @@ stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calcu
  stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5, limit 5592 bytes: The list of HKL planes would need more than the allowed 0.005592 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
  stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5 (without space group), limit 14768 bytes: The list of HKL planes would need more than the allowed 0.014768 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
  fillhkl_p1.ncmat;dcutoff=0.8: 4313 families, estimated 4389 (210677 bytes, 448 microseconds)

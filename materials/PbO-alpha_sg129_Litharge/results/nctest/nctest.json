@@ -1,6 +1,6 @@
 {
- "key": "ca012211f2fee36b3533ea3c7effcd77f4a2ab2c90f7ed98ecb48b9c327de5da",
- "ncrystal_commit": "7aaef2e6ee135eb9eaee1d3188155d4eb2c2f757",
+ "key": "f9992c83bf506452e57cf2f4c6ba79d13b293128d3614260cd0fe490437c75f7",
+ "ncrystal_commit": "e81b62917614ee04cb3ed865032402c59b28d77d",
  "updated_logs": [
   "tests/scripts/refnc4d4.py",
   "tests/scripts/refnc4d4.log",
@@ -9,7 +9,5 @@
   "tests/scripts/ncmat2hkl2.log",
   "tests/scripts/vdosregularise.log"
  ],
- "failures": [
-  "sb_nctestapps_testfillhkl"
- ]
+ "failures": []
 }
