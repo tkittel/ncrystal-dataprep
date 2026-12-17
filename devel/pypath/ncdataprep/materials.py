@@ -39,7 +39,7 @@ class Material:
         unknown = set(cfg) - { 'stdlib', 'slow', 'quick', 'patchid',
                                'changelog', 'nctest_reason', 'parked',
                                'old_versions', 'unchanged',
-                               'report_temps' }
+                               'report_temps', 'signed_off' }
         if unknown:
             raise SystemExit( f'{self.dir}/material.toml: unknown keys '
                               + ', '.join( sorted(unknown) ) )
@@ -55,6 +55,9 @@ class Material:
         self.old_versions = cfg.get( 'old_versions' )
         # Why the data file stays as it is (validation data is still made):
         self.unchanged = cfg.get( 'unchanged' )
+        # Date the maintainer signed off on the material (only then is it
+        # delivered):
+        self.signed_off = cfg.get( 'signed_off' )
         # Temperatures (K) of the comparisons in the report (solid, dotted):
         self.report_temps = cfg.get( 'report_temps', [ 293.15, 20 ] )
 

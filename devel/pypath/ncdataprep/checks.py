@@ -106,11 +106,39 @@ def _check_material( m, errors ):
         errors.append( f'{m.dir}: unchanged, but has a data file in results/' )
     if m.patchid is not None and not m.changelog:
         errors.append( f'{m.dir}: patchid needs changelog' )
+    date = re.fullmatch( r'\d{4}-\d\d-\d\d', str( m.signed_off ) )
+    neither = m.patchid is None and not m.unchanged
+    if m.signed_off is not None and ( not date or neither ):
+        errors.append( f'{m.dir}: signed_off needs a date (YYYY-MM-DD) and a'
+                       ' patchid or unchanged' )
     _check_provenance( m.dir, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:
         errors.append( f'{m.dir}: {size/1e6:.1f} MB (rough limit: '
                        f'{_max_material_bytes/1e6:.0f} MB)' )
+
+def _check_papers( errors ):
+    # The Papers column of the materials in STATUS.md must match the open
+    # requests in PAPERS_WANTED.md.
+    n = {}
+    for ln in ( paths.repo / 'PAPERS_WANTED.md' ).read_text().splitlines():
+        c = ln.split( '|' )
+        if len( c ) > 2 and c[1].strip() not in ( 'Material', '' ) \
+           and not set( c[1].strip() ) <= set( '-' ):
+            for name in c[1].split( ',' ):
+                n[name.strip()] = n.get( name.strip(), 0 ) + 1
+    rows = re.findall( r'^\| *([^ |]+) *\|[^|]*\| *([^|]*?) *\|',
+                       ( paths.repo / 'STATUS.md' ).read_text(), re.MULTILINE )
+    names = { m.name for m in materials.load() }
+    for name, papers in rows:
+        if name not in names:
+            continue
+        want = f'{n[name]} missing' if n.get( name ) else 'all in'
+        if papers != want:
+            errors.append( f'STATUS.md: Papers of {name} is "{papers}", but'
+                           f' PAPERS_WANTED.md gives "{want}"' )
+    for name in sorted( names - { r[0] for r in rows } ):
+        errors.append( f'STATUS.md: no row for {name}' )
 
 def _ruff( errors ):
     ruff = paths.venv / 'bin' / 'ruff'
@@ -142,6 +170,7 @@ def check():
                 errors.append( f'patchid {m.patchid} of both {m.name} '
                                f'and {ids[m.patchid]}' )
             ids[m.patchid] = m.name
+    _check_papers( errors )
     _ruff( errors )
     days = ncsetup.age_days( tools.reviewed() )
     if days > tools.MAX_REVIEW_AGE_DAYS:

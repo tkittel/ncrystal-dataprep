@@ -1,6 +1,9 @@
 # Delivery of results
 
-What leaves this repository, and how.
+What leaves this repository, and how. Only materials the maintainer has
+signed off on are delivered, and they are discussed with the maintainer
+only once all their papers are in (see Standing rules in
+[process.md](process.md)).
 
 ## To ncrystal-datalib
 
@@ -22,7 +25,7 @@ details in this repository (name the material folder).
 - **Updated data files** of the standard library: as NCrystal patches in
   `wasm/patches/` there (see its `README.md`), one per material, named
   `09NNNN-<name>.patch`, with `NNNN` the `patchid` of the material
-  (assigned in order of delivery, never reused). Each changes the data
+  (assigned in order, never reused). Each changes the data
   files of that material and the reference logs of the NCrystal tests they
   affect (see below), and applies on top of those with lower numbers.
 - **Changes to NCrystal tools** needed here (e.g. features of
@@ -34,7 +37,7 @@ details in this repository (name the material folder).
   `docs/changes_for_changelog_stdlib.txt`), all in one last patch,
   `099900-stdlib-changelog.patch`, made again on every delivery.
 
-Every finished material (with a `patchid`, or `unchanged`) delivers its
+Every signed-off material (with a `patchid`, or `unchanged`) delivers its
 `results/datalib/`. `proposals/` here holds the proposals for new kinds of
 data, delivered as `docs/dataprep_proposals/` (with their data from the
 materials in `docs/dataprep_proposals/data/`).
@@ -45,21 +48,24 @@ in one go, once all of it is done, but each material patch carries the
 reference log updates its data files cause, so that it is complete and its
 diffs can be reviewed on their own. `ncdataprep nctest` makes them: in a
 worktree of NCrystal (`build/nctest/`) it applies our tool patches and the
-CHANGELOG patch, then the data files of each delivered material in order of
-`patchid`, excluding them from `tests/scripts/refnc4d4.py` (the test of
-unchanged physics since 4.4.6) if the physics changes, runs all tests, and
-copies the output of each test whose log differs over its reference log.
+CHANGELOG patch of the signed-off materials, then the data files of each
+material with a `patchid`, the signed-off ones first, each group in order
+of `patchid` (so the delivered tree is one of the tested stages). It
+excludes them from `tests/scripts/refnc4d4.py` (the test of unchanged
+physics since 4.4.6) if the physics changes, runs all tests, and copies
+the output of each test whose log differs over its reference log.
 The result (data, exclusion and logs, as a diff on top of the earlier
 materials) goes to `results/nctest/` of the material.
-Read the log changes and understand them before a material is delivered:
+Read the log changes and understand them before a material is signed off:
 they must follow from the data change. Tests failing in other ways need
 fixing first. Results of a material are only redone when its inputs (or
 those of an earlier one) change.
 
-`material.toml` of a delivered material has `patchid`, `changelog` (one
-entry for the CHANGELOG of NCrystal) and, if the physics of the file
-changes (not just its comments), `nctest_reason` (for `refnc4d4.py`, e.g.
-"uij added for release 5.0.0"). Then:
+`material.toml` of a material with a changed data file has `patchid`,
+`changelog` (one entry for the CHANGELOG of NCrystal) and, if the physics
+of the file changes (not just its comments), `nctest_reason` (for
+`refnc4d4.py`, e.g. "uij added for release 5.0.0"). Once the maintainer
+signs off on it, it gets `signed_off = "<date>"`. Then:
 
 ```
 ./devel/bin/ncdataprep nctest                    # then read the log changes
@@ -68,24 +74,28 @@ changes (not just its comments), `nctest_reason` (for `refnc4d4.py`, e.g.
 ```
 
 `deliver` rebuilds the delivery branch (`deliver.BRANCH`) of the checkout
-from the `main` of ncrystal-datalib, with one commit per material in total,
+from the `main` of ncrystal-datalib (nothing to deliver while no material
+is signed off), with one commit per material in total,
 never one per delivery: a temporary commit removing the website workflow
 (see its message), our NCrystal patches, the proposals, one commit per
 material (data file patch in order of patchid, then materials with only
-validation data), and the CHANGELOG patch. Commit messages are made from
+validation data), and the CHANGELOG patch, all for the signed-off
+materials. Commit messages are made from
 `changelog` and describe the files as they are now. Patches above the size
 limit of ncrystal-datalib get an entry in its `repochecks.py` in the same
 commit. It then verifies that the patches, applied to the NCrystal sources,
-give exactly the tree tested by `nctest`, runs `ncdevtool check` of
+give exactly the tree tested by `nctest` up to the last signed-off
+material, runs `ncdevtool check` of
 NCrystal on it and the checks of ncrystal-datalib, and shows the commits
 and the changes against the remote branch. Read them before `--push`
 (force push with lease). Agents add `--assisted-by "<agent> <email>"`.
 
-Before the branch is declared ready for the agents of ncrystal-datalib
-and NCrystal, the maintainer must have discussed every NCrystal patch on
-it in detail (and to a lesser degree changes to ncrystal-datalib outside
-`validation/` and `3rdparty/literature/`). Patches awaiting this are
-listed in [STATUS.md](../STATUS.md).
+The maintainer must have discussed every NCrystal patch in detail before
+it goes on the branch (and to a lesser degree changes to ncrystal-datalib
+outside `validation/` and `3rdparty/literature/`). Discussed patches are
+listed in `ncrystal/discussed.toml`, and `deliver` refuses to run while
+one is missing there. Patches awaiting this are listed in
+[STATUS.md](../STATUS.md).
 
 ## Keeping up with NCrystal
 

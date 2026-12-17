@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import tempfile
 import textwrap
+import tomllib
 
 from . import materials, ncsetup, paths
 
@@ -41,10 +42,21 @@ def _git( *args, cwd = paths.ncsrc ):
     return subprocess.run( [ 'git', '-C', str(cwd), *args ], check = True,
                            capture_output = True, text = True ).stdout
 
-def delivered():
-    # Materials with a data file patch, in order of patchid.
+def tested():
+    # Materials with a data file patch, in the order of "ncdataprep nctest":
+    # those signed off by the maintainer first (the delivered stages), each
+    # group in order of patchid.
     return sorted( ( m for m in materials.load() if m.patchid is not None ),
-                   key = lambda m: m.patchid )
+                   key = lambda m: ( not m.signed_off, m.patchid ) )
+
+def _check_discussed():
+    # Our NCrystal patches are delivered only once discussed with the
+    # maintainer (listed in ncrystal/discussed.toml).
+    d = tomllib.loads( paths.ncrystal_discussed.read_text() )
+    todo = [ p.name for p in ncsetup.patch_files() if p.name not in d ]
+    if todo:
+        raise SystemExit( 'NCrystal patches not yet discussed with the '
+                          'maintainer: ' + ' '.join( todo ) )
 
 def _material_patch( m, key ):
     # Data files and reference log updates, from "ncdataprep nctest".
@@ -173,9 +185,10 @@ def _commit( datalib, files, msg, trailer ):
     _dl( datalib, 'add', '-A', '--', *( str( f ) for f in files ) )
     _dl( datalib, 'commit', '-q', '-m', msg )
 
-def _verify( datalib, commit ):
+def _verify( datalib, commit, stage ):
     # The patches on the branch, applied to the NCrystal sources, must give
-    # exactly the tree tested by "ncdataprep nctest", and the checks of
+    # exactly the tree tested by "ncdataprep nctest" up to the stage (name of
+    # the last delivered material, or 'base'), and the checks of
     # ncrystal-datalib must pass.
     from . import nctest
     # Next to the nctest worktree, for its ruff config (not ours):
@@ -195,8 +208,10 @@ def _verify( datalib, commit ):
                             env = env )
         finally:
             _git( 'worktree', 'remove', '--force', str( wt ) )
-    tested = _git( 'rev-parse', 'HEAD^{tree}', cwd = nctest._wt ).strip()
-    if tree != tested:
+    log = _git( 'log', '--format=%T %s', cwd = nctest._wt ).splitlines()
+    tested = [ t for t, s in ( ln.split( ' ', 1 ) for ln in log )
+               if s == stage ]
+    if tree not in tested[:1]:
         raise SystemExit( 'the patches on the branch do not give the tree '
                           'tested by "ncdataprep nctest"' )
     subprocess.run( [ datalib / 'devel' / 'bin' / 'ncdatalibtool', 'check' ],
@@ -205,9 +220,10 @@ def _verify( datalib, commit ):
 def deliver( datalib, push = False, trailer = None ):
     # Rebuilds the delivery branch of a checkout of ncrystal-datalib from its
     # main (see docs/delivery.md): a temporary commit removing the website
-    # workflow, our NCrystal patches, the proposals, one commit per finished
-    # material (data file patch in order of patchid, then validation data),
-    # and the CHANGELOG patch. Verified, and pushed only with push=True.
+    # workflow, our NCrystal patches, the proposals, one commit per material
+    # signed off by the maintainer (data file patch in order of patchid, then
+    # validation data), and the CHANGELOG patch. Verified, and pushed only
+    # with push=True.
     from . import nctest
     datalib = pathlib.Path( datalib ).resolve()
     pdir = datalib / 'wasm' / 'patches'
@@ -219,8 +235,14 @@ def deliver( datalib, push = False, trailer = None ):
     _dl( datalib, 'fetch', '-q', 'origin', '+main:refs/remotes/origin/main',
          f'+{BRANCH}:refs/remotes/origin/{BRANCH}' )
     old = _dl( datalib, 'rev-parse', f'origin/{BRANCH}' ).strip()
-    allmats = materials.load()
-    mats = delivered()
+    mats = [ m for m in tested() if m.signed_off ]
+    unch = sorted( ( m for m in materials.load()
+                     if m.patchid is None and m.unchanged and m.signed_off ),
+                   key = lambda m: m.name )
+    if not mats and not unch:
+        raise SystemExit( 'No material signed off by the maintainer: nothing'
+                          ' to deliver' )
+    _check_discussed()
     keys = nctest.current_keys()
     patches = { m.name : _material_patch( m, keys[m.name] ) for m in mats }
     _dl( datalib, 'checkout', '-q', '-B', BRANCH, 'origin/main' )
@@ -247,10 +269,7 @@ def deliver( datalib, push = False, trailer = None ):
                  'Plots for the website proposed by ncrystal-dataprep (in\n'
                  'docs/dataprep_proposals/, data from the materials).',
                  trailer )
-    finished = mats + sorted( ( m for m in allmats
-                                if m.patchid is None and m.unchanged ),
-                              key = lambda m: m.name )
-    for m in finished:
+    for m in mats + unch:
         files = []
         if m.patchid is not None:
             f = pdir / f'09{m.patchid:04d}-{m.name}.patch'
@@ -273,7 +292,8 @@ def deliver( datalib, push = False, trailer = None ):
         f.write_text( changelog_patch( mats ) )
         _commit( datalib, [ f ], 'Standard data library: CHANGELOG entries '
                  'from ncrystal-dataprep', trailer )
-    _verify( datalib, ncsetup.state()['commit'] )
+    _verify( datalib, ncsetup.state()['commit'],
+             mats[-1].name if mats else 'base' )
     print( _dl( datalib, 'log', '--format=%h %s', 'origin/main..HEAD' ) )
     print( _dl( datalib, 'diff', '--stat', old, 'HEAD' ) or
            'Same files as on the remote branch.' )

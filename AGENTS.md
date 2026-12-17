@@ -53,10 +53,10 @@ other sources (reported later, all at once).
 ./devel/bin/ncdataprep run --full MAT  # full rerun: also the slow scripts (downloads, phonons, ...)
 ./devel/bin/ncdataprep check           # check the repository (licence banners, layout, provenance, sizes, ruff)
 ./devel/bin/ncdataprep sizes [MAT..]   # git history size of materials
-./devel/bin/ncdataprep nctest          # NCrystal tests with the delivered data files: patches with reference log updates
+./devel/bin/ncdataprep nctest          # NCrystal tests with the data files (signed off first): patches with reference log updates
 ./devel/bin/ncdataprep report          # build/report/report.pdf: all materials, for review (needs Chrome or Chromium)
 ./devel/bin/ncdataprep exfor LIF 3-LI-CMP   # search all of EXFOR (regexes, all must match; --update, --process, --emax)
-./devel/bin/ncdataprep deliver DIR     # rebuild the delivery branch in a checkout of ncrystal-datalib
+./devel/bin/ncdataprep deliver DIR     # rebuild the delivery branch in a checkout of ncrystal-datalib (signed-off materials only)
 ```
 
 - `setup` builds NCrystal from sources in `build/` (git-ignored, like
@@ -93,6 +93,7 @@ nctest_reason = "..."                 # if the physics changes (for refnc4d4.py)
 parked = "..."                        # why work waits (no results needed then)
 old_versions = "..."                  # why output/ was made with older versions on purpose
 unchanged = "..."                     # why the data file is kept as it is (no patchid then)
+signed_off = "2026-12-24"             # set only when the maintainer signs off (only then delivered)
 report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in the report (default [ 293.15, 20 ])
 ```
 

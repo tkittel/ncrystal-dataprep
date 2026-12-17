@@ -134,16 +134,16 @@ def stored( m ):
 
 def current_keys():
     commit = ncsetup.state()['commit']
-    mats = deliver.delivered()
+    mats = deliver.tested()
     return { m.name : _key( commit, mats[:i+1] ) for i, m in enumerate( mats ) }
 
 def run( force = False ):
-    # Tests the data files of all delivered materials in order of patchid,
-    # each on top of the earlier ones, updating the reference logs which
-    # differ. Writes results/nctest/ of each material (skipped if its key is
-    # unchanged, unless force).
+    # Tests the data files of all materials with a patchid, in the order of
+    # deliver.tested(), each on top of the earlier ones, updating the
+    # reference logs which differ. Writes results/nctest/ of each material
+    # (skipped if its key is unchanged, unless force).
     commit = ncsetup.state()['commit']
-    mats = deliver.delivered()
+    mats = deliver.tested()
     keys = current_keys()
     todo = [ m for m in mats if force or ( stored( m ) or {} ).get( 'key' )
              != keys[m.name] ]
@@ -153,7 +153,9 @@ def run( force = False ):
     _setup_worktree( commit )
     for p in ncsetup.patch_files():
         _apply( p.read_text() )
-    _apply( deliver.changelog_patch( mats ) )
+    signed = [ m for m in mats if m.signed_off ]
+    if signed:
+        _apply( deliver.changelog_patch( signed ) )
     _commit( 'base' )
     redo = False
     for m in mats:

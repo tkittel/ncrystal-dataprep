@@ -4,57 +4,59 @@ The state of the materials, and what awaits the maintainer.
 
 ## Materials
 
-| Material | State | Notes |
-|---|---|---|
-| MgD2_sg136_MagnesiumDeuteride | delivered | cell corrected, uij added |
-| Al_sg225 | delivered | VDOS kept (own DFPT agrees, msd +3%), header updated, msd 11% below the measured B of Butt 1988 (a curve from the Kresch 2008 300K force constants would fit), heat capacity and VDOS validation data, more EXFOR data in the validation plots |
-| MgF2_sg136_MagnesiumFlouride | delivered | c corrected (misprint in Table 1 of the cited paper), uij from phonondb (shapes as the neutron uij of Vidal-Valat 1979), VDOS kept (neutron Ueq 18-24% below, long-wavelength cross section of Barker 2008 6% above at 293K) |
-| LiF_sg225_LithiumFlouride | delivered | a corrected (4.0173 to 4.0269, Thewlis 1955 agrees to 0.017%), VDOS kept, shell model II of Dolling 1968 proposed in output/ (weak evidence) |
-| NaF_sg225_SodiumFlouride | delivered | a corrected (4.62 to 4.634), VDOS kept, shell model VI of Buyers 1967 proposed in output/ (file 2-3% soft by entropy, LO top 43 against measured 52 meV) |
-| K_sg229 | delivered | room temperature cell (a 5.247 to 5.328, the 296K molar volume of Anderson and Swenson), VDOS kept (Cowley model A, 9K), curve x0.88 proposed (Buyers 1969 shifts at 299K, measured B) |
-| Rb_sg229 | delivered | room temperature cell (a 5.605 to 5.700, measured by Kelly and Pearson), VDOS kept (Copley 120K), Copley 205K force constants VDOS proposed (msd +21%) |
-| Ca_sg225 | delivered | room temperature cell (a 5.576 to 5.5884), VDOS kept (curve from 7.3meV, msd 6% high), VDOS from the Stassis 1983 force constants proposed (msd -5.6%) |
-| Ca_sg229_Calcium-gamma | delivered | cell of the bcc phase (a 4.38 to 4.480 at 740K, the cited COD entry has a digit error), Debye temperature kept, VDOS from the Heiroth 1986 726K force constants proposed (same msd) |
-| Dy2O3_sg206_DysprosiumOxide | delivered | a 10.63 to 10.6706 (cited COD entry has the cell of another sample), structure of Maslen et al. 1996 (were DFT positions), uij, phase limit 2223K |
-| Ho2O3_sg206_HolmiumOxide | delivered | structure kept, uij, phase limit 2538K |
-| Lu2O3_sg206_LutetiumOxide | delivered | a 10.4786 (1123K data) to 10.393 (298K), DFT positions, uij |
-| Tm2O3_sg206_ThuliumOxide | delivered | DFT positions (refined O 0.03Aa too close to Tm on 8b), uij, phase limit 2657K |
-| Y2O3_sg206_Yttrium_Oxide | delivered | structure of Ferreira et al. 2006 (COD 1513300), uij, VDOS kept |
-| SiC-beta_sg216_BetaSiliconCarbide | delivered | a 4.348 (probably kX) to 4.3596, VDOS kept |
-| Sn_sg141 | awaiting decision | cell in Aa (the cited values are in kX), VDOS (see below) |
-| Zn_sg194 | parked | own DFPT unstable at qz=c*/2 (U33 1.75-2x measured). Produced file: old VDOS with the uij of Nuss 2010 (300K), msd 5-8% below measured near 300K |
-| Y2SiO5_sg15_YSO | delivered | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
-| KOH_sg4_PotassiumHydroxide | awaiting decision | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
-| SrF2_sg225_StrontiumFluoride | awaiting decision | header only (melting point, phonondb entry), see the composer item below |
-| Y3Al5O12_sg230_YAG | delivered | uij, phase limit 2213K (melting) |
-| MgAl2O4_sg227_MAS | delivered | uij, incompatible COD entries no longer listed |
-| BeF2_sg152_Beryllium_Fluoride | delivered | uij, phase range 0 to 500K, structure at 100K stated, ambient Ueq of Wright 1988 agree with the VDOS |
-| Na4Si3Al3O12Cl_sg218_Sodalite | awaiting decision | VDOS of current phonondb (see below), uij, source given |
-| Ba_sg229 | awaiting decision | Debye model 89.6K (measured B, confirmed by the Sears 1991 model within 1%) instead of a calculated VDOS with msd 1.8x |
-| B4C_sg166_BoronCarbide | awaiting decision | phonondb VDOS and positions, measured cell, uij (old Debye models: entropy +95%) |
-| CaSiO3_sg2_Wollastonite | awaiting decision | VDOS from MP force constants (old: one Debye model, Ca msd 44% low), Ohashi 1984 structure, uij |
-| Cu2O_sg224_Cuprite | awaiting decision | MP VDOS with energies below 20 meV raised 15% to fit the entropy (old: msd 1.75-1.88x measured, measured C44 4x the calculated), uij |
-| LiH_sg225_LithiumHydride | delivered | cell of LiH (4.0834, the file had that of LiD), VDOS kept |
-| ZnS_sg216_Sphalerite | delivered | a 5.4093 (Skinner 1961), VDOS kept |
-| ZnO_sg186_ZincOxide | delivered | 293K structure of the cited paper (was 473K), VDOS kept |
-| PbF2-beta_sg225_BetaLeadFlouride | delivered | synthetic cell (5.9397), metastable below 583K, VDOS kept |
-| PbO-beta_sg57_Massicot | delivered | Hill 1985 neutron structure (c 0.5% shorter), uij, phase range |
-| ZrO2_sg14_Zirconia | delivered | Howard 1988 cell and citation, uij, phase range |
-| Mg2SiO4_sg62_MagnesiumSilicate | delivered | Fujino 1981 single crystal structure, uij |
-| HfO2_sg14_HafniumOxide | delivered | Ruh and Corfield 1970 cell, Pathak 2020 neutron and X-ray positions (O1 0.045 Aa from those of Hann 1985), uij, absorption note |
-| TiO2_sg136_Rutile | delivered | uij, phase range 0-2130K, compatible list fixed, VDOS kept (scaled-TA proposal in output/) |
-| PbO-alpha_sg129_Litharge | delivered | Boher 1985 cell (+1.0% volume), uij, phase range to 762K, VDOS kept (phonondb proposal) |
-| CaCO3_sg62_Aragonite | delivered | Pmcn setting of Antao 2009, uij (MP, now on a dense mesh), metastable note, VDOS kept (MP proposal, all curves too soft below 70K by the Staveley 1969 Cp) |
-| Li3N_sg191_LithiumNitride | delivered | header only (phase range, compatible list, dynamics notes, unstable B2g branch real in Kress 1980) |
-| TiO2_sg141_Anatase | delivered | uij (phonondb), phase text (metastable), references fixed, VDOS kept (phonondb proposal) |
-| SiO2-alpha_sg154_AlphaQuartz | delivered | uij (phonondb), phase range 0-847K, compatible list fixed, VDOS kept (old curves fit best) |
-| SiO2-beta_sg180_BetaQuartz | delivered | Kihara 1990 structure at 848K (density +0.9%), measured uij, phase range, VDOS kept (too soft) |
-| CaO2H2_sg164_CalciumHydroxide | delivered | measured uij (one H site, 300K), decomposes at about 790K, title typo, VDOS kept (H msd 5-8x the dynamic part, Ca and O 2.1x, from Ueq at 80 and 300K) |
-| MgO2H2_sg164_MagnesiumHydroxide | delivered | measured uij of all sites (Desgranges 1996, 298K), decomposes at about 540K, references, VDOS kept (dynamic msd from 70/298K data: Mg, O 1.7x, H 2.2-3.0x, phonondb interim gains little) |
-| BO3H3_sg2_BoricAcid | delivered | room temperature structure (Zachariasen 1954 cell, Craven 1966 neutron positions and uij, D as H), density -4.1%. VDOS (DFT at a cell 6.5% smaller) gives 0.45 of the measured msd at 293K (0.8 at 105K), entropy needs energies 3-7% lower |
+| Material | State | Papers | Notes |
+|---|---|---|---|
+| MgD2_sg136_MagnesiumDeuteride | tested, not signed off | all in | cell corrected, uij added |
+| Al_sg225 | tested, not signed off | 1 missing | VDOS kept (own DFPT agrees, msd +3%), header updated, msd 11% below the measured B of Butt 1988 (a curve from the Kresch 2008 300K force constants would fit), heat capacity and VDOS validation data, more EXFOR data in the validation plots |
+| MgF2_sg136_MagnesiumFlouride | tested, not signed off | 3 missing | c corrected (misprint in Table 1 of the cited paper), uij from phonondb (shapes as the neutron uij of Vidal-Valat 1979), VDOS kept (neutron Ueq 18-24% below, long-wavelength cross section of Barker 2008 6% above at 293K) |
+| LiF_sg225_LithiumFlouride | tested, not signed off | 1 missing | a corrected (4.0173 to 4.0269, Thewlis 1955 agrees to 0.017%), VDOS kept, shell model II of Dolling 1968 proposed in output/ (weak evidence) |
+| NaF_sg225_SodiumFlouride | tested, not signed off | 1 missing | a corrected (4.62 to 4.634), VDOS kept, shell model VI of Buyers 1967 proposed in output/ (file 2-3% soft by entropy, LO top 43 against measured 52 meV) |
+| K_sg229 | tested, not signed off | all in | room temperature cell (a 5.247 to 5.328, the 296K molar volume of Anderson and Swenson), VDOS kept (Cowley model A, 9K), curve x0.88 proposed (Buyers 1969 shifts at 299K, measured B) |
+| Rb_sg229 | tested, not signed off | 1 missing | room temperature cell (a 5.605 to 5.700, measured by Kelly and Pearson), VDOS kept (Copley 120K), Copley 205K force constants VDOS proposed (msd +21%) |
+| Ca_sg225 | tested, not signed off | 2 missing | room temperature cell (a 5.576 to 5.5884), VDOS kept (curve from 7.3meV, msd 6% high), VDOS from the Stassis 1983 force constants proposed (msd -5.6%) |
+| Ca_sg229_Calcium-gamma | tested, not signed off | 2 missing | cell of the bcc phase (a 4.38 to 4.480 at 740K, the cited COD entry has a digit error), Debye temperature kept, VDOS from the Heiroth 1986 726K force constants proposed (same msd) |
+| Dy2O3_sg206_DysprosiumOxide | tested, not signed off | all in | a 10.63 to 10.6706 (cited COD entry has the cell of another sample), structure of Maslen et al. 1996 (were DFT positions), uij, phase limit 2223K |
+| Ho2O3_sg206_HolmiumOxide | tested, not signed off | all in | structure kept, uij, phase limit 2538K |
+| Lu2O3_sg206_LutetiumOxide | tested, not signed off | 2 missing | a 10.4786 (1123K data) to 10.393 (298K), DFT positions, uij |
+| Tm2O3_sg206_ThuliumOxide | tested, not signed off | all in | DFT positions (refined O 0.03Aa too close to Tm on 8b), uij, phase limit 2657K |
+| Y2O3_sg206_Yttrium_Oxide | tested, not signed off | 1 missing | structure of Ferreira et al. 2006 (COD 1513300), uij, VDOS kept |
+| SiC-beta_sg216_BetaSiliconCarbide | tested, not signed off | 2 missing | a 4.348 (probably kX) to 4.3596, VDOS kept |
+| Sn_sg141 | awaiting decision | 4 missing | cell in Aa (the cited values are in kX), VDOS (see below) |
+| Zn_sg194 | parked | 1 missing | own DFPT unstable at qz=c*/2 (U33 1.75-2x measured). Produced file: old VDOS with the uij of Nuss 2010 (300K), msd 5-8% below measured near 300K |
+| Y2SiO5_sg15_YSO | tested, not signed off | 4 missing | measured cell (Maksimov et al. 1970, density +4.4%, the old one was an early DFT cell), phonondb positions, uij, VDOS kept |
+| KOH_sg4_PotassiumHydroxide | awaiting decision | 3 missing | room temperature cell (Ibers et al. 1960, density 2.315 to 2.118), uij, phase range 227 to 517K, VDOS kept |
+| SrF2_sg225_StrontiumFluoride | awaiting decision | 1 missing | header only (melting point, phonondb entry), see the composer item below |
+| Y3Al5O12_sg230_YAG | tested, not signed off | 1 missing | uij, phase limit 2213K (melting) |
+| MgAl2O4_sg227_MAS | tested, not signed off | 1 missing | uij, incompatible COD entries no longer listed |
+| BeF2_sg152_Beryllium_Fluoride | tested, not signed off | all in | uij, phase range 0 to 500K, structure at 100K stated, ambient Ueq of Wright 1988 agree with the VDOS |
+| Na4Si3Al3O12Cl_sg218_Sodalite | awaiting decision | 1 missing | VDOS of current phonondb (see below), uij, source given |
+| Ba_sg229 | awaiting decision | 1 missing | Debye model 89.6K (measured B, confirmed by the Sears 1991 model within 1%) instead of a calculated VDOS with msd 1.8x |
+| B4C_sg166_BoronCarbide | awaiting decision | 2 missing | phonondb VDOS and positions, measured cell, uij (old Debye models: entropy +95%) |
+| CaSiO3_sg2_Wollastonite | awaiting decision | all in | VDOS from MP force constants (old: one Debye model, Ca msd 44% low), Ohashi 1984 structure, uij |
+| Cu2O_sg224_Cuprite | awaiting decision | 1 missing | MP VDOS with energies below 20 meV raised 15% to fit the entropy (old: msd 1.75-1.88x measured, measured C44 4x the calculated), uij |
+| LiH_sg225_LithiumHydride | tested, not signed off | 2 missing | cell of LiH (4.0834, the file had that of LiD), VDOS kept |
+| ZnS_sg216_Sphalerite | tested, not signed off | 1 missing | a 5.4093 (Skinner 1961), VDOS kept |
+| ZnO_sg186_ZincOxide | tested, not signed off | 2 missing | 293K structure of the cited paper (was 473K), VDOS kept |
+| PbF2-beta_sg225_BetaLeadFlouride | tested, not signed off | 1 missing | synthetic cell (5.9397), metastable below 583K, VDOS kept |
+| PbO-beta_sg57_Massicot | tested, not signed off | all in | Hill 1985 neutron structure (c 0.5% shorter), uij, phase range |
+| ZrO2_sg14_Zirconia | tested, not signed off | 1 missing | Howard 1988 cell and citation, uij, phase range |
+| Mg2SiO4_sg62_MagnesiumSilicate | tested, not signed off | 1 missing | Fujino 1981 single crystal structure, uij |
+| HfO2_sg14_HafniumOxide | tested, not signed off | all in | Ruh and Corfield 1970 cell, Pathak 2020 neutron and X-ray positions (O1 0.045 Aa from those of Hann 1985), uij, absorption note |
+| TiO2_sg136_Rutile | tested, not signed off | 1 missing | uij, phase range 0-2130K, compatible list fixed, VDOS kept (scaled-TA proposal in output/) |
+| PbO-alpha_sg129_Litharge | tested, not signed off | 1 missing | Boher 1985 cell (+1.0% volume), uij, phase range to 762K, VDOS kept (phonondb proposal) |
+| CaCO3_sg62_Aragonite | tested, not signed off | 1 missing | Pmcn setting of Antao 2009, uij (MP, now on a dense mesh), metastable note, VDOS kept (MP proposal, all curves too soft below 70K by the Staveley 1969 Cp) |
+| Li3N_sg191_LithiumNitride | tested, not signed off | 2 missing | header only (phase range, compatible list, dynamics notes, unstable B2g branch real in Kress 1980) |
+| TiO2_sg141_Anatase | tested, not signed off | 1 missing | uij (phonondb), phase text (metastable), references fixed, VDOS kept (phonondb proposal) |
+| SiO2-alpha_sg154_AlphaQuartz | tested, not signed off | all in | uij (phonondb), phase range 0-847K, compatible list fixed, VDOS kept (old curves fit best) |
+| SiO2-beta_sg180_BetaQuartz | tested, not signed off | all in | Kihara 1990 structure at 848K (density +0.9%), measured uij, phase range, VDOS kept (too soft) |
+| CaO2H2_sg164_CalciumHydroxide | tested, not signed off | 1 missing | measured uij (one H site, 300K), decomposes at about 790K, title typo, VDOS kept (H msd 5-8x the dynamic part, Ca and O 2.1x, from Ueq at 80 and 300K) |
+| MgO2H2_sg164_MagnesiumHydroxide | tested, not signed off | 2 missing | measured uij of all sites (Desgranges 1996, 298K), decomposes at about 540K, references, VDOS kept (dynamic msd from 70/298K data: Mg, O 1.7x, H 2.2-3.0x, phonondb interim gains little) |
+| BO3H3_sg2_BoricAcid | tested, not signed off | 1 missing | room temperature structure (Zachariasen 1954 cell, Craven 1966 neutron positions and uij, D as H), density -4.1%. VDOS (DFT at a cell 6.5% smaller) gives 0.45 of the measured msd at 293K (0.8 at 105K), entropy needs energies 3-7% lower |
 
 ## Awaiting the maintainer
 
+- `tk_dataprep_incoming` of ncrystal-datalib holds only the temporary CI
+  commit until materials are signed off.
 - To do later (asked for by the maintainer): review the first header
   line of every data file (the title on the website of ncrystal-datalib)
   for correctness and consistency.
@@ -65,8 +67,9 @@ The state of the materials, and what awaits the maintainer.
   Zn (parked): mp-79 matches, to add when it is taken up again. Ba and Rb:
   no bcc entry (see their READMEs).
 - Publications obtained by the maintainer in December 2026 are now in the
-  READMEs, plots and files of the materials concerned (changed files
-  delivered). To report to the maintainer one material at a time.
+  READMEs, plots and files of the materials concerned (not signed off).
+  To report to the maintainer one material at a time, once all its papers
+  are in.
 - NCrystal patches to discuss (see `docs/delivery.md`):
   - `080100-composer-no-autogen-header.patch`: the hidden
     `<<disableautotitle>>` option of `NCMATComposer` also drops the
@@ -130,7 +133,7 @@ The state of the materials, and what awaits the maintainer.
   energies 7.8% below the measured entropy, a new one from the force
   constants of mp-84 3.5% above (msd at 293K 0.0260 against 0.0199, from
   the entropy about 0.022). Use the new one with its uij, or keep the old?
-  Not delivered until decided.
+  Not signed off until decided.
 - Sn: cold-neutron cross sections (Palevsky, Zhitarev, Knopf) suggest an
   absorption cross section of about 0.55 b instead of 0.626 b.
 - NCrystal: `NCMATComposer(file)` drops the uij of the file, and after
@@ -152,7 +155,8 @@ The state of the materials, and what awaits the maintainer.
 - Sodalite: the old VDOS curves start at 4.5 meV and give msd at 293K
   1.20-1.38x those of the current phonondb curves, which match measured
   Al, Si and O displacements (Antao 2008, Hassan 2004). Na and Cl lie
-  between the two. The file uses the phonondb curves. Accept? Not delivered until decided.
+  between the two. The file uses the phonondb curves. Accept? Not signed off until
+  decided.
 - BeF2: resolved. The ambient neutron Ueq of Wright et al. 1988 agree with
   the VDOS (13% and 5%), so the X-ray uij at 100K are too large. Keep the
   100K cell (Wright's ambient cell is 0.13-0.17% smaller, calibration)?
@@ -196,7 +200,7 @@ The state of the materials, and what awaits the maintainer.
 - HfO2: positions now from Pathak et al. 2020 (neutron and synchrotron).
   Their cell is 0.2% smaller in volume than those of Ruh, Hann and Adams.
   Ruh's kept: switch?
-- Zn: deliver the produced file (old VDOS with the measured uij of Nuss
+- Zn: take the produced file (old VDOS with the measured uij of Nuss
   2010, unpark), or scale the curves by 0.97 (JANAF entropy, msd 5-8% low)?
 - Boric acid: phase range to 444K (melting) or to about 373K (dehydration,
   Lonappan 1955)? COD 9014010 and 7134159 dropped from the compatible list

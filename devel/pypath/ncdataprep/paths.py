@@ -38,6 +38,7 @@ ncsrc = venv / 'ncrystal-src' if venv_pinned else build / 'ncrystal-src'
 ncstate = venv / 'ncdataprep_state.json' if venv_pinned \
     else build / 'ncrystal_state.json'
 ncrystal_cfg = repo / 'ncrystal' / 'ncrystal.toml'
+ncrystal_discussed = repo / 'ncrystal' / 'discussed.toml'
 ncrystal_patches = repo / 'ncrystal' / 'patches'
 requirements = repo / 'devel' / 'reqs' / 'requirements.txt'
 pypath = repo / 'devel' / 'pypath'

@@ -16,10 +16,11 @@ was done and why.
   for each material, reviews the work, keeps tooling and docs up to date,
   and commits. For the campaign over the standard data library, the
   maintainer gave a standing go-ahead for commits and pushes to this
-  repository, and to the delivery branch of ncrystal-datalib.
+  repository. Pushes to the delivery branch of ncrystal-datalib carry only
+  materials the maintainer has signed off on (see Standing rules below).
   Patches to NCrystal, and to a lesser degree changes to the code of
-  ncrystal-datalib, must still be discussed with the maintainer before that
-  branch is declared ready for others.
+  ncrystal-datalib, are discussed with the maintainer before they go on
+  that branch.
 - **Worker** (an AI agent, one at a time): does one material, following
   this file and the specification, and hands back a report (see below).
   Never commits, and never changes tooling or docs outside the folder of
@@ -157,6 +158,12 @@ was done and why.
 
 ## Standing rules
 
+- A material goes into a patch for NCrystal or ncrystal-datalib only after
+  the maintainer has signed off on it.
+- A material is discussed with the maintainer only once all the papers its
+  worker requested are in. A request for "any measurement of X" counts as
+  done only when it names a real publication that has been obtained, or
+  when the maintainer drops it.
 - Never rename a data file: add misspelt names to
   [FILE_NAMES.md](../FILE_NAMES.md).
 - Mistakes found in COD, AMCSD, Materials Project or other sources go into
@@ -166,8 +173,8 @@ was done and why.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   STATUS.md for the maintainer).
-- A new VDOS is a decision for the maintainer. Until it is taken, a
-  delivered file keeps the old curves, and the proposed ones stay in
+- A new VDOS is a decision for the maintainer. Until it is taken, the
+  data file keeps the old curves, and the proposed ones stay in
   `output/` and in the plots and README.
 - Every crystalline file cites its Materials Project entry. Keep existing
   references, and when a file has none, look for the matching entry (same
