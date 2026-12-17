@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Non-crystalline model (no cell, no Bragg scattering), so anisotropic sites do not apply.",
+  "The total cross section at 293 K agrees with the four independent modern data sets in EXFOR within about 1 to 2% from 0.4 meV to 3 eV, except a dip of the measured/file ratio to about 0.96 between 2 and 10 meV, seen in all of them. A real but small excess, most likely from the low-energy (interchain and torsion) part of the VDOS.",
+  "The other problems are in the header (provenance of the VDOS not published or not cited, wrong author list, incomplete references, \"amorphous\" with a semi-crystalline density). They need no new physics and can be fixed whenever the file is next touched.",
+  "If a 5.0.0 slot is free, the 2 to 10 meV excess and the undocumented VDOS (with the Ramic et al. 2018 paper and the heat capacities of Gaur and Wunderlich) make it a reasonable candidate, as PE is a much used moderator and shielding material."
+ ],
+ "problems": [
+  {
+   "what": "Total cross section about 3 to 4% too high between 2 and 10 meV at 293 K.",
+   "evidence": "Measured over NCrystal (293.15 K, per CH2): Fritz et al. 2023 (EXFOR 14813004 and 14813005, HDPE, from transmission) mean 0.974 and 0.973 for 2-5 meV, 0.969 and 0.967 for 5-10 meV, but 0.99 to 1.00 in every other range from 0.4 meV to 3 eV. At 4 meV: Granada et al. 1987 (EXFOR 30748002, LDPE 0.92 g/cm3) 0.948, J. Lee et al. 2020 (EXFOR 23539002) 0.954, Herdade et al. 1973 (EXFOR 30229002) 0.939, Fritz 0.966 and 0.959. Both Fritz sample thicknesses give the same ratio."
+  },
+  {
+   "what": "Provenance of the VDOS undocumented: no publication cited for the curves, and the functional, dispersion correction, supercell and q-mesh are not stated (only the 3x5x9 k-point grid).",
+   "evidence": "Header names only VASP, phonopy and OCLIMAX and the MP structure. The published account of this DFT+OCLIMAX approach for PE by the same author, Ramic et al., Ann. Nucl. Energy 120 (2018) 778, doi:10.1016/j.anucene.2018.06.029 (in EXFOR 14508 with its measured double differential cross sections), is not cited. NJOY+NCrystal (Ramic et al. 2022, NIM A 1027, 166227, arXiv:2108.11737) does not treat PE."
+  },
+  {
+   "what": "Header calls the model amorphous polyethylene but uses 0.92 g/cm3, the density of semi-crystalline low density PE.",
+   "evidence": "The EXFOR samples at 0.92 g/cm3 are LDPE of about 53% (Granada et al. 1987, EXFOR 30748002) and about 50% crystallinity (Herdade et al. 1973, EXFOR 30229002). HDPE samples are 0.945 to 0.950 g/cm3 (J. Lee et al. 2020, EXFOR 23539002 and 23539003). The model itself (incoherent, no Bragg edges) suits semi-crystalline PE above about 1.5 meV."
+  },
+  {
+   "what": "References wrong or incomplete.",
+   "evidence": "Crossref: the OCLIMAX paper (doi:10.1021/acs.jctc.0c00569) has only Y. Q. Cheng and A. J. Ramirez-Cuesta, not Kolesnikov. Kresse and Furthmueller (doi:10.1103/PhysRevB.54.11169) and Togo and Tanaka (doi:10.1016/j.scriptamat.2015.07.021) are without title or DOI, with a typo \"(1996.)\". The MP DOI 10.17188/1316749 resolves (DataCite) to \"Materials Data on H2C by Materials Project\", 2020, no creators, not \"(SG:62) ... Persson, Kristin (2016)\". Granada-1987 and Lee-2020 are named without citation (NIM A 261 (1987) 573, doi:10.1016/0168-9002(87)90370-6, and J. Nucl. Sci. Technol. 57 (2020) 1, doi:10.1080/00223131.2019.1647894)."
+  },
+  {
+   "what": "Title line does not follow ncmat_style.md.",
+   "evidence": "\"Polyethylene (PE).\" without formula ((C2H4)n or (CH2)n) or the state, and the MP address uses www.materialsproject.org (redirects to next-gen.materialsproject.org)."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "VDOS for C and H from harmonic VASP phonons (phonopy, OCLIMAX) of crystalline PE in the Pnma structure of mp-985782 (the only CH2 entry of MP, a = 7.159, b = 4.926, c = 2.545 Aa, theoretical, 0.035 eV/atom above hull), by K. Ramic (ESS), unpublished as cited. Composition C:H = 1:2 right. msd at 293.15 K from the file (NCrystal 4.4.7): H 0.0475, C 0.0293 Aa^2. phonondb mp-985782 (PBEsol, no imaginary modes, 16x44x22 mesh): H 0.075, C 0.041 Aa^2, still changing by about 3% with the mesh, much softer, as expected without a dispersion correction for the interchain modes. Their uij are strongly anisotropic (H 1.23, C 1.13 by matutils.anisotropy) but this does not apply to a non-crystalline file. Harmonic Cv per CH2: file 9.0, 14.3, 19.8 J/(mol K) at 100, 200, 293 K, phonondb 9.8, 15.0, 20.7. Measured heat capacities (Gaur and Wunderlich 1981) not yet compared.",
+ "validation": [
+  { "data": "total cross section, HDPE, 0.4 meV to 19 eV, two thicknesses (transmission, best set)", "source": "EXFOR 14813002 to 14813005 (Fritz et al. 2023)", "access": "open" },
+  { "data": "total cross section, LDPE 0.92 g/cm3, 53% crystalline, 1 meV to 8.8 eV", "source": "EXFOR 30748002 (Granada et al. 1987)", "access": "open" },
+  { "data": "total cross section, 0.945 and 0.950 g/cm3, 1 meV to 10 eV and 11 meV to 27 keV (about 4% below the others at 0.05-0.3 eV)", "source": "EXFOR 23539002 and 23539003 (J. Lee et al. 2020)", "access": "open" },
+  { "data": "total and scattering cross sections, 0.92 g/cm3, about 50% crystalline, 0.8 to 136 meV", "source": "EXFOR 30229002 and 30229004 (Herdade et al. 1973)", "access": "open" },
+  { "data": "total cross section at 1.3, 4 and 25.3 meV and 4.2, 80, 295 K (reactor spectrum, temperature trend not monotonic, doubtful)", "source": "EXFOR 20028005 to 20028007 (Lasinger and Rauch 1967)", "access": "open" },
+  { "data": "total cross section 6 meV to 473 eV, 25 to 45% below all other sets below 0.3 eV, unusable", "source": "EXFOR 31580002 (Y. S. Lee et al. 2002)", "access": "open" },
+  { "data": "double differential scattering cross sections, ARCS and SEQUOIA, incident 50 meV to 5 eV", "source": "EXFOR 14508009 to 14508023 (Ramic et al. 2018)", "access": "open" },
+  { "data": "effective hydrogen scattering cross section in PE, 2.5 meV to 1 keV", "source": "EXFOR 23771005 (Capelli and Romanelli 2019)", "access": "open" },
+  { "data": "VISION inelastic spectrum and DFT+OCLIMAX comparison, method of the file's VDOS", "source": "Ramic et al., Ann. Nucl. Energy 120 (2018) 778", "access": "paper" },
+  { "data": "heat capacity of crystalline and amorphous PE, recommended values", "source": "Gaur and Wunderlich, J. Phys. Chem. Ref. Data 10 (1981) 119", "access": "paper" }
+ ]
+}

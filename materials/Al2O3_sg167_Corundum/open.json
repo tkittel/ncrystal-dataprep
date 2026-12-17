@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Accurate structure analysis with synchrotron radiation. The electron density in Al2O3 and Cu2O, Kirfel Eichhorn",
+   "publication": "A. Kirfel and K. Eichhorn, Acta Cryst. A 46 (1990) 271-284, https://doi.org/10.1107/S0108767389012596",
+   "need": "temperature of the measurement and the O uij as printed (COD 9007498 breaks the site symmetry, U11 and U22 look swapped), source of the structure of the file",
+   "open_access": false
+  },
+  {
+   "search": "Electric field gradients and charge density in corundum, alpha-Al2O3, Lewis Schwarzenbach Flack",
+   "publication": "J. Lewis, D. Schwarzenbach and H. D. Flack, Acta Cryst. A 38 (1982) 733-739, https://doi.org/10.1107/S0567739482001478",
+   "need": "temperature of the measurement and the O uij as printed (COD 9007496 breaks the site symmetry like 9007498)",
+   "open_access": false
+  },
+  {
+   "search": "Dynamical stability of the alpha and theta phases of alumina, Lodziana Parlinski",
+   "publication": "Z. Lodziana and K. Parlinski, Phys. Rev. B 67 (2003) 174106, https://doi.org/10.1103/PhysRevB.67.174106",
+   "need": "source of the VDOS of the file: method (functional, supercell, mesh), what Fig. 5 shows, and any msd or heat capacity, to see why its Al curve is softer than phonondb and measured Cp",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of sapphire (Al2O3), Schober Strauch Dorner",
+   "publication": "H. Schober, D. Strauch and B. Dorner, Z. Phys. B 92 (1993) 273-283, https://doi.org/10.1007/BF01308745",
+   "need": "measured phonon dispersion (inelastic neutron scattering), mainly low-energy branches, to choose between the VDOS of the file and phonondb",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

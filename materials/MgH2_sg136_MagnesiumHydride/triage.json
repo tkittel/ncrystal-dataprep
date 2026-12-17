@@ -1,0 +1,47 @@
+{ "date": "2026-12-17",
+  "verdict": "5.0.0",
+  "reasons": [
+    "Both sites are strongly anisotropic (phonondb at 293 K: H 0.89, Mg 0.56, threshold 0.05), but the file has no uij.",
+    "uij from phonondb change the powder Bragg cross section at 293 K by 3.1% rms (5.9% max) and improve the agreement with the measured total cross sections of Granada et al. (2021): rms of log(model/data) below 0.1 eV from 0.027 to 0.020 at 20 K and from 0.021 to 0.018 at 293 K.",
+    "MgD2 (same structure and VDOS origin) is already being curated with phonondb uij: MgH2 should match it.",
+    "The header needs the fixes already made for MgD2 (reference typos, tool name, missing DOI)."
+  ],
+  "problems": [
+    { "what": "Strongly anisotropic sites treated as isotropic.",
+      "evidence": "Eigenvalues of U at 293 K from phonondb mp-23710 (PBEsol, no imaginary modes, mesh 19x19x27): H 0.0178, 0.0208, 0.0414 Aa^2 (largest along [110] for the listed site), Mg 0.0075, 0.0102, 0.0132 Aa^2. Measured on MgD2 (COD 2310000, neutron, 298 K) also strongly anisotropic. Effect on Bragg and on agreement with measured total cross sections in reasons." },
+    { "what": "Reference errors in the header.",
+      "evidence": "'doi: 10. 1103/RevModPhys.73.515' (stray space), 'arXiv:0012092v1' (is cond-mat/0012092), 'Q. J. Phys.: Condens. Matter' (is J. Phys.: Condens. Matter). The same lines were fixed for MgD2." },
+    { "what": "Header style out of date.",
+      "evidence": "'Structure converted with ncrystal_onlinedb2ncmat' (old tool name), no DOI for Ellinger et al. 1955 (Crossref: 10.1021/ja01614a094, COD 4124639 has none), title 'MagnesiumHydride' without a space, Materials Project entry not in the indented list style of ncmat_style.md. The VDOS (Campi and Bernasconi, DFPT PBE) cites no publication of its own." },
+    { "what": "Origin of the H position x=0.306 unclear (not shown wrong).",
+      "evidence": "COD 4124639 is a 1955 study (likely X-ray powder, which cannot locate H) but gives H at x=0.306, the value of the 1963 neutron study of MgD2 (COD 2310994: 0.306, COD 2310000: 0.3051(30)). DFT gives 0.3044 (mp-23710). x=0.304 instead of 0.306 changes the Bragg cross section by 1.3% rms (2.6% max). Within the 1963 uncertainty, so a point to check, not an error." }
+  ],
+  "anisotropy": {
+    "summary": "Both sites strongly anisotropic in all sources. No measured uij of MgH2 itself were found: COD has one MgH2 entry (4124639, no displacements), AMCSD none (not a mineral). The only measured uij are of MgD2 (Zachariasen et al. 1963, neutron, 298 K, COD 2310000, listed under labels that do not match the sites), with magnitudes far below the phonon msd (Ueq of D 0.0076 against 0.022 Aa^2 from phonondb), so only their shape is of interest. Their largest axis for D agrees with phonondb, the order of the other two does not, and Mg is much flatter along [001] than in phonondb (U33/U11 0.29 against 0.64).",
+    "uij": [
+      { "source": "phonondb mp-23710 (PBEsol, 293 K)", "site": "H", "anisotropy": 0.885 },
+      { "source": "phonondb mp-23710 (PBEsol, 293 K)", "site": "Mg", "anisotropy": 0.556 },
+      { "source": "COD 2310000, MgD2 (neutron, 298 K)", "site": "D", "anisotropy": 0.776 },
+      { "source": "COD 2310000, MgD2 (neutron, 298 K)", "site": "Mg", "anisotropy": 0.945 }
+    ] },
+  "dynamics": "VDOS per element from DFPT (PBE, Quantum ESPRESSO) by D. Campi and M. Bernasconi, no publication cited. At 293 K NCrystal gives msd H 0.0259 and Mg 0.0104 Aa^2, phonondb mp-23710 (PBEsol) 0.0267 and 0.0103 Aa^2 (-2.8% and +1.3%). Mean phonon energies agree too: H 120.9 against 120.6 meV, Mg 29.1 against 29.3 meV. No imaginary modes in phonondb. Not yet checked against measured INS spectra or heat capacities.",
+  "validation": [
+    { "data": "total cross section at 20 K and 293 K (1 meV to 9 eV)",
+      "source": "J. R. Granada et al., J. Neutron Res. 23 (2021) 167, doi:10.3233/JNR-210013, in ncrystal-datalib 3rdparty/literature/granada2021_mgh2.json",
+      "access": "open" },
+    { "data": "total cross sections in EXFOR: none. Searched MGH, MG-?H, MAGNESIUM.*HYDR, HYDRIDE (N,TOT and any process), 12-MG-CMP, 1-H-CMP with MG",
+      "source": "EXFOR (2026-09-08)",
+      "access": "open" },
+    { "data": "inelastic neutron scattering spectrum of MgH2 (TOSCA) with DFT comparison",
+      "source": "H. G. Schimmel et al., Mater. Sci. Eng. B 108 (2004) 38, doi:10.1016/j.mseb.2003.10.035",
+      "access": "paper" },
+    { "data": "heat capacity of MgH2 from low temperature calorimetry",
+      "source": "B. Bogdanovic et al., J. Alloys Compd. 282 (1999) 84, doi:10.1016/S0925-8388(98)00829-9",
+      "access": "paper" },
+    { "data": "anisotropic displacements of MgD2 at 298 K (neutron, shape only)",
+      "source": "COD 2310000 (Zachariasen et al., Acta Cryst. 16 (1963) 352)",
+      "access": "open" },
+    { "data": "D position and displacements of alpha-MgD2 at ambient pressure (neutron powder)",
+      "source": "M. Bortz et al., J. Alloys Compd. 287 (1999) L4, doi:10.1016/S0925-8388(99)00028-6",
+      "access": "paper" }
+  ] }

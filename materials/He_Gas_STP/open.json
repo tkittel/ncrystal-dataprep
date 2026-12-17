@@ -1,0 +1,18 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Slow-neutron cross sections of He, Ne, Ar and Kr, Rorer Ecker Akyuz",
+   "publication": "D. C. Rorer, B. M. Ecker and R. O. Akyuz, Nucl. Phys. A 133 (1969) 410, doi:10.1016/0375-9474(69)90643-5",
+   "need": "gas temperature, pressure and purity of the He sample, and the corrections applied, to use EXFOR 10017002 as the main validation of the He scattering cross section"
+  },
+  {
+   "search": "Precision Measurement of the Neutron Scattering Length of 4He Using Neutron Interferometry, Haun Wietfeldt Arif Huber Black Heacock Pushin Shahi",
+   "publication": "R. Haun et al., Phys. Rev. Lett. 124 (2020) 012501, doi:10.1103/PhysRevLett.124.012501",
+   "need": "the bound scattering length of He-4 (3.0982 fm) and the world average (3.0993(25) fm) to replace 3.26 fm",
+   "open_access": true
+  }
+ ],
+ "questions": [
+  "NCrystal's He data (b = 3.26 fm, sigma_coh = 1.34 b, from Kaiser et al. 1979 via Sears) makes the He gas cross section about 11% higher than the measurements (Rorer et al. 1969, Serebrov et al. 2013). The world average of Haun et al. 2020, b = 3.0993(25) fm, agrees with them within about 1%. Fix it with an @ATOMDB line in He_Gas_STP.ncmat, or in NCrystal's element data (which would also fix gasmix::He and the He4 isotope)?"
+ ]
+}

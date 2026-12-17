@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is too soft, mostly for Al: its harmonic Cv is above the measured Cp (Ditmars et al. 1982, NIST-JANAF Al-096) by 27% at 100 K, 11% at 200 K and 5% at 298 K, while Cv can not exceed Cp. phonondb (mp-1143) is much closer: +8%, +3.5% and +1.2%.",
+  "The msd of Al at 293.15 K (0.00335 Aa^2) is 18 to 26% above the Ueq of the two best X-ray refinements and 14% above phonondb. This changes Debye-Waller factors and the low-energy inelastic scattering, which matters for sapphire filters.",
+  "O is clearly anisotropic (0.51 to 0.55 measured, 0.39 phonondb) and treated as isotropic. Adding uij changes the coherent elastic cross section by only 0.4% rms (0.8% max) at 293 K, so this alone would not call for 5.0.0, but it fits in with redoing the dynamics.",
+  "Structure is fine: cell, sites, composition and density (3.991 g/cm3) agree with COD 9007498 and the other COD entries (3.984 to 3.998 g/cm3). Header gaps are minor."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves (digitised from Fig. 5 of Lodziana and Parlinski 2003) have too much weight at low energy, mostly for Al.",
+   "evidence": "Cv of the file per mol Al2O3 at 100, 200, 298.15 K: 16.32, 56.69, 83.07 J/(K mol). Measured Cp: 12.85, 51.1, 79.0 (Ditmars et al. 1982, Table 2, same in NIST-JANAF Al-096). phonondb mp-1143 (PBEsol, 20x20x20 mesh, no imaginary modes): 13.91, 52.89, 80.00. Al: 15.7% of the VDOS below 30 meV in the file, 10.0% in phonondb, mean energy 49.8 against 53.1 meV. msd at 293.15 K: file Al 0.00335, O 0.00348 Aa^2, phonondb Al 0.00293, O 0.00337, measured Ueq Al 0.00265, O 0.00321 (COD 9007498) and Al 0.00284, O 0.00346 (COD 9007496), temperatures not in the CIFs. Sapphire total cross sections below 10 meV (EXFOR 31743.002) are 7 to 11% below the file and 5 to 9% below phonondb curves, weak evidence as absorption dominates there."
+  },
+  {
+   "what": "Header incomplete or out of date against docs/ncmat_style.md (minor).",
+   "evidence": "No Materials Project entry (mp-1143 matches, input/materialsproject.md). Lodziana and Parlinski given as 'Physical Review B Condensed Matter' (Crossref: Physical Review B 67, 174106). 'converted with ncrystal_onlinedb2ncmat' is history. No phase range line. DOI addresses not in the 'DOI: https://dx.doi.org/...' form."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Al (12c, 3.) and O (18e, .2). The two precise single-crystal X-ray refinements and phonondb agree: Al nearly isotropic (0.05 to 0.07, just above ANISO_THRESHOLD 0.05), O clearly anisotropic (0.51 to 0.55 measured, 0.39 phonondb, same longest axis). The O tensors of COD 9007496 and 9007498 break the symmetry of the site (x,0,1/4), which needs U22 = 2 U12: they have U11 = 2 U12, as if U11 and U22 were swapped (NCrystal rejects them as given). Swapping changes the anisotropy by under 0.02. Ishizawa 1980 (300 K) and the Rietveld refinement 1000032 are much more anisotropic for Al, and less reliable. COD 2300375 has an O tensor that is not positive definite (left out). No neutron uij found. AMCSD entries of corundum are mirrored in COD (9007496, 9007498, 9007634, 9007635). With O uij (9007496, transformed to the site of the file) the coherent elastic cross section changes by 0.41% rms (0.79% max) at 293 K and 0.28% rms at 20 K, the total by 0.2%. Adding Al uij as well hardly changes this.",
+  "uij": [
+   { "source": "COD 9007498, Kirfel and Eichhorn 1990 (synchrotron X-ray, temperature not in the CIF)", "site": "Al", "anisotropy": 0.065 },
+   { "source": "COD 9007498, Kirfel and Eichhorn 1990 (synchrotron X-ray, temperature not in the CIF)", "site": "O", "anisotropy": 0.510 },
+   { "source": "COD 9007496, Lewis et al. 1982 (X-ray charge density study, temperature not in the CIF)", "site": "Al", "anisotropy": 0.063 },
+   { "source": "COD 9007496, Lewis et al. 1982 (X-ray charge density study, temperature not in the CIF)", "site": "O", "anisotropy": 0.550 },
+   { "source": "COD 9007634, Ishizawa et al. 1980 (300 K, probe not in the CIF)", "site": "Al", "anisotropy": 0.793 },
+   { "source": "COD 9007634, Ishizawa et al. 1980 (300 K, probe not in the CIF)", "site": "O", "anisotropy": 0.698 },
+   { "source": "COD 9007635, Ishizawa et al. 1980 (2170 K, probe not in the CIF)", "site": "Al", "anisotropy": 0.155 },
+   { "source": "COD 9007635, Ishizawa et al. 1980 (2170 K, probe not in the CIF)", "site": "O", "anisotropy": 0.331 },
+   { "source": "COD 1000032, Lutterotti and Scardi 1990 (powder Rietveld, probe and temperature not in the CIF)", "site": "Al", "anisotropy": 0.536 },
+   { "source": "COD 1000032, Lutterotti and Scardi 1990 (powder Rietveld, probe and temperature not in the CIF)", "site": "O", "anisotropy": 0.884 },
+   { "source": "COD 2300375 (powder, probe and temperature not in the CIF, O tensor not positive definite)", "site": "Al", "anisotropy": 0.009 },
+   { "source": "phonondb mp-1143 (PBEsol, 293.15 K)", "site": "Al", "anisotropy": 0.053 },
+   { "source": "phonondb mp-1143 (PBEsol, 293.15 K)", "site": "O", "anisotropy": 0.386 }
+  ]
+ },
+ "dynamics": "VDOS per element digitised by T. Kittelmann from Fig. 5 of Lodziana and Parlinski, Phys. Rev. B 67 (2003) 174106 (DFT). Curves end at 107.7 (O) and 106.8 meV (Al), phonondb at 108.7 meV. msd at 293.15 K: file Al 0.00335, O 0.00348 Aa^2, phonondb mp-1143 Al 0.00293, O 0.00337 (file 14% and 3% larger). Mean energy file Al 49.8, O 62.6 meV, phonondb 53.1, 65.4 meV. Harmonic Cv of the file is 27% above measured Cp at 100 K, phonondb 8% (see problems). Measured Ueq from X-ray (COD 9007498, 9007496) are below both for Al.",
+ "validation": [
+  { "data": "total cross section of sapphire single crystal, 1 meV to 89 eV, 293 K (Cantargi 2015)", "source": "EXFOR 31743.002", "access": "open" },
+  { "data": "total cross section of sapphire single crystal, thick and thin direction (Harvey 1977)", "source": "EXFOR 13761.006, 13761.007", "access": "open" },
+  { "data": "total cross section of sapphire filters, 1 meV to 0.67 eV (Mildner 1993, J. Appl. Cryst. 26, 438), 20 to 40% below the file and the other sets (not a factor 10, as the TODO of ncrystal-datalib says)", "source": "EXFOR 14302.002", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Al-096", "access": "open" },
+  { "data": "heat capacity of SRM 720 sapphire, 10 to 2250 K, tabulated", "source": "Ditmars et al., J. Res. Natl. Bur. Stand. 87 (1982) 159, https://doi.org/10.6028/jres.087.012", "access": "open" },
+  { "data": "measured uij (X-ray)", "source": "COD 9007498, 9007496, 9007634, 9007635", "access": "open" },
+  { "data": "temperature and printed O uij of the two best refinements", "source": "Kirfel and Eichhorn 1990, Lewis et al. 1982", "access": "paper" },
+  { "data": "generalised phonon DOS of corundum by inelastic neutron scattering (figure only)", "source": "Loong, J. Eur. Ceram. Soc. 19 (1999) 2241, https://doi.org/10.1016/S0955-2219(99)00110-7, preprint at https://digital.library.unt.edu/ark:/67531/metadc624752/", "access": "open" },
+  { "data": "phonon dispersion by inelastic neutron scattering", "source": "Schober, Strauch and Dorner, Z. Phys. B 92 (1993) 273", "access": "paper" }
+ ]
+}

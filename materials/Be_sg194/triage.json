@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell, site, composition and density agree with the cited and other COD entries.",
+  "The single Be site is only mildly anisotropic (0.09 X-ray, 0.12 DFT, U33 smaller than U11 in both). Adding either uij changes the coherent elastic cross section by under 0.1% rms (0.2% max) at 20 and 293 K.",
+  "The VDOS (ENDF/B-VIII.0) agrees with Materials Project phonons within 3% in msd and 2% in mean energy, and gives a harmonic entropy 3% below NIST-JANAF at 298 K.",
+  "Header gaps (title line, phase range, VDOS reference) are style only and can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only \"Beryllium\" (no formula, hcp, hexagonal, SG-194 / P6_3/mmc). No phase range (alpha-Be, hcp up to 1527 K per NIST-JANAF table Be-001). The AMCSD entry 0011165 has no address and the Wyckoff reference no title. The VDOS is credited only to the file tsl-Be-metal.leapr of ENDF/B-VIII, with no publication or evaluator."
+  },
+  {
+   "what": "Lattice parameters are the rounded textbook values of Wyckoff 1963, not a modern measurement (negligible).",
+   "evidence": "File a 2.2866, c 3.5833 Aa (COD 9008488). Gordon 1949 at 24 C (COD 9012007) 2.2858, 3.5842, Larsen and Hansen 1984 (COD 9017314) 2.2853, 3.5842, Yang and Coppens 1978 (COD 9012032) 2.2858, 3.5843. Differences below 0.06%. Density 1.8447 g/cm3 as COD 1.845."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (2c, -6m2), U11=U22=2U12, U33 free. Measured: COD 9012032 (Yang and Coppens 1978, X-ray electron density study, temperature not in the CIF) gives 0.086, with U33 smaller and Ueq 0.0070 Aa^2 (28% above the msd of the file, typical of X-ray for a light atom). COD 9017314 (Larsen and Hansen 1984) has no uij. AMCSD was unreachable, its Be entries are mirrored in COD (9008488, 9012007-9012041, 9017314). phonondb has no Be entry. Materials Project pheasy phonons of mp-87 (orthohexagonal cell, 4 atoms) give 0.121 at 293.15 K and 0.078 at 20 K, U33 smaller as measured. Above ANISO_THRESHOLD (0.05) but small, with negligible effect on cross sections.",
+  "uij": [
+   { "source": "COD 9012032, Yang and Coppens 1978 (X-ray, temperature not stated)", "site": "Be", "anisotropy": 0.086 },
+   { "source": "Materials Project mp-87 pheasy phonons (DFT, 293.15 K)", "site": "Be", "anisotropy": 0.121 },
+   { "source": "Materials Project mp-87 pheasy phonons (DFT, 20 K)", "site": "Be", "anisotropy": 0.078 }
+  ]
+ },
+ "dynamics": "VDOS from ENDF/B-VIII.0 (tsl-Be-metal.leapr), up to 87.6 meV, mean energy 62.0 meV. phonondb has no Be entry, so compared with Materials Project pheasy phonons of mp-87 (no imaginary modes): msd at 293.15 K file 0.00546 Aa^2, MP 0.00529 Aa^2 (file 3% larger), at 20 K 0.00402 and 0.00395. MP mean energy 63.1 meV, maximum 86.7 meV. Harmonic entropy at 298.15 K: file 9.15, MP 8.86, NIST-JANAF 9.44 J/(K mol) (JANAF includes the electronic part). Cv at 298.15 K: file 15.68, MP 15.43, JANAF Cp 16.38 J/(K mol). At 100 K: file Cv 1.74, JANAF Cp 1.82. So the file is slightly stiffer than measured, MP more so. Measured phonon dispersion (Stedman et al. 1976, 80 K) not yet compared.",
+ "validation": [
+  { "data": "total cross section, 300, 573, 773 and 973 K (Kanda 1980)", "source": "EXFOR 21657.002-005", "access": "open" },
+  { "data": "total cross section, 20 C and -170 C (Adib 1979)", "source": "EXFOR 30776.002, 30776.014", "access": "open" },
+  { "data": "total cross section, mostly below the Bragg cut-off (5.2 meV), 100, 300 and 440 K (Palevsky 1952)", "source": "EXFOR 11204.003-005", "access": "open" },
+  { "data": "total cross section, high resolution (Harvey 1982)", "source": "EXFOR 13874.002, 13733.002", "access": "open" },
+  { "data": "total cross section, 1 meV to 1 eV (Liu 2017)", "source": "EXFOR 32767.002", "access": "open" },
+  { "data": "total cross section of pressed samples, texture and grain size (Gerasimov 1972)", "source": "EXFOR 40207.002-005", "access": "open" },
+  { "data": "total cross section, Be crystals (Duggal 1962)", "source": "EXFOR 31178.002", "access": "open" },
+  { "data": "double-differential scattering cross section at 105 meV, 95 K (Glazkov 1989)", "source": "EXFOR 41021.002", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Be-001", "access": "open" },
+  { "data": "measured uij (X-ray)", "source": "COD 9012032, Yang and Coppens 1978 (temperature and probe from the paper)", "access": "paper" },
+  { "data": "measured uij", "source": "Larsen and Hansen 1984, Acta Cryst B 40, 169", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering, 80 K", "source": "Stedman et al. 1976, J Phys F 6, 157", "access": "paper" }
+ ]
+}

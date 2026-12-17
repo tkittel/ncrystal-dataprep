@@ -1,0 +1,16 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Thermal scattering law of (C2H4)n: Integrating experimental data with DFT calculations, Ramic Wendorff Cheng Kolesnikov Abernathy Daemen Arbanas Leal Danon Liu",
+   "publication": "K. Ramic, C. Wendorff, Y. Cheng, A. I. Kolesnikov, D. L. Abernathy, L. Daemen, G. Arbanas, L. Leal, Y. Danon and L. Liu, Ann. Nucl. Energy 120 (2018) 778-787, doi:10.1016/j.anucene.2018.06.029",
+   "need": "whether the VDOS of the file is the DFT+OCLIMAX one of this paper, and its settings (functional, dispersion correction, supercell, q-mesh), and how it compares with the VISION, ARCS and SEQUOIA data at low energies (2 to 10 meV, where the file is 3 to 4% above the measured total cross sections)",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and other thermodynamic properties of linear macromolecules. II. Polyethylene, Gaur Wunderlich",
+   "publication": "U. Gaur and B. Wunderlich, J. Phys. Chem. Ref. Data 10 (1981) 119-152, doi:10.1063/1.555636",
+   "need": "tabulated recommended heat capacities of crystalline and amorphous PE (with Cp-Cv if given), to judge the VDOS of the file against phonondb and other candidates",
+   "open_access": false
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The scattering cross section of He, the quantity that matters for a gas, is about 11% too high: the file uses NCrystal's built-in He data (b = 3.26 fm, from Kaiser et al. 1979 via Sears), while the measured free-atom cross sections and the newer scattering length (Haun et al. 2020, b = 3.0982 fm) agree with each other within about 1%.",
+  "The fix is small (an @ATOMDB line in the file, or new He data in NCrystal), but it needs a decision by the maintainer, and gasmix::He has the same error."
+ ],
+ "problems": [
+  {
+   "what": "Total cross section about 11% above measurements, from the He scattering length b = 3.26548 fm (sigma_coh = 1.34 b) of NCrystal's element data.",
+   "evidence": "NCrystal (default 293.15 K) over EXFOR 10017002 (Rorer et al. 1969, He gas, 0.19 to 6.2 eV, errors 0.2 to 0.3%): ratios 1.06 to 1.12, typically 1.11. Over EXFOR 21227002 (Genin et al. 1963, 2 to 25 meV): mean 1.14. EXFOR 23198002 (Serebrov et al. 2013, UCN, gas at 297 K) gives 0.782(4) b against 0.855 b free-atom in NCrystal. With b = 3.0982 fm (EXFOR 14605002, Haun et al. 2020, free cross section 4 pi a^2 = 0.770 b) the ratios to Rorer are 0.99 to 1.01 (one point 0.96) and to Genin 1.03 on average. Haun et al. give the world average b = 3.0993(25) fm and call Kaiser et al. 1979 (3.26(3) fm, EXFOR 21622011) discrepant. Mughabghab 2006 (EXFOR V1001009) recommends b = 3.13(3) fm and sigma_s = 0.79(2) b."
+  },
+  {
+   "what": "Density for 273.15 K but no temperature set, so at NCrystal's default 293.15 K the number density is 7.3% above that of an ideal gas at 1 atm.",
+   "evidence": "createInfo gives temperature 293.15 K and 0.178577 kg/m3, while gasmix::He/0C/1atm gives 0.1785762 kg/m3 at 273.15 K and gasmix::He 0.1663929 kg/m3 at 293.15 K. The header does say the density is for 273.15 K and 1 atm."
+  },
+  {
+   "what": "Header outdated: it says the density must be changed by hand (NCrystal v2.7.0), but gasmix:: (since v3.2.0) and the density cfg parameter do this now. Also it calls the gas Helium-4 while the data is natural He, whose absorption (0.00747 b) is from He-3 at the atmospheric abundance, much more than in commercial He from natural gas.",
+   "evidence": "The CHANGELOG of NCrystal (v3.2.0, 2022) introduces gasmix::. NCrystal gives He absXS 0.00747 b and He4 absXS 0 b. The effect on the total cross section is below 1% at thermal energies."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Free gas model (freegas), right for a dilute monatomic gas at 273 K. Composition (pure He) and density are right: 0.178577 kg/m3 is the ideal gas at 273.15 K and 1 atm with M = 4.002602 g/mol (0.1785762 with CODATA 2018 R, 5 ppm off). Real-gas effects for He at 0 C and 1 atm are about 0.05% (estimate from a second virial coefficient near 12 cm3/mol), negligible. No phonondb (not a crystal). Monatomic ideal gas, so no heat capacity check is useful.",
+ "validation": [
+  { "data": "total cross section of He gas, 0.19 to 6.2 eV, and derived scattering cross section 0.773(9) b", "source": "EXFOR 10017002 and 10017006 (Rorer et al. 1969)", "access": "open" },
+  { "data": "total cross section of He gas, 2 to 25 meV (scatter about 5%)", "source": "EXFOR 21227002 (Genin et al. 1963)", "access": "open" },
+  { "data": "free-atom total cross section with UCN, 0.782(4) b, gas at 297 K", "source": "EXFOR 23198002 (Serebrov et al. 2013)", "access": "open" },
+  { "data": "bound scattering length of He-4, 3.0982(21)(14) fm, free 2.4746 fm", "source": "EXFOR 14605002 and 14605003 (Haun et al. 2020)", "access": "open" },
+  { "data": "recommended b = 3.13(3) fm and sigma_s = 0.79(2) b of He-4", "source": "EXFOR V1001009 (Mughabghab 2006)", "access": "open" },
+  { "data": "sample conditions of the Rorer et al. measurement (gas temperature, pressure, purity, corrections)", "source": "Rorer et al., Nucl. Phys. A 133 (1969) 410", "access": "paper" }
+ ]
+}

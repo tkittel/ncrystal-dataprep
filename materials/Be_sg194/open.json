@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Yang Coppens, The electron density and bonding in beryllium metal as studied by Fourier methods, Acta Cryst A 1978",
+   "publication": "Y. W. Yang and P. Coppens, \"The electron density and bonding in beryllium metal as studied by Fourier methods\", Acta Crystallographica Section A 34 (1978) 61-65, https://doi.org/10.1107/S0567739478000121",
+   "need": "Temperature, probe and origin of the data behind the uij of COD 9012032 (U11 0.0072, U33 0.0066 Aa^2, not given in the CIF), and whether they are corrected for thermal diffuse scattering.",
+   "open_access": false
+  },
+  {
+   "search": "Larsen Hansen, Diffraction study of the electron density distribution in beryllium metal, Acta Cryst B 1984",
+   "publication": "F. K. Larsen and N. K. Hansen, \"Diffraction study of the electron density distribution in beryllium metal\", Acta Crystallographica Section B 40 (1984) 169-179, https://doi.org/10.1107/S0108768184001932",
+   "need": "The anisotropic displacements of Be (U11, U33) with temperature and probe. COD 9017314 has the cell and position only. Second measured source for the anisotropy and the msd at room temperature.",
+   "open_access": false
+  },
+  {
+   "search": "Stedman Amilius Pauli Sundin, Phonon spectrum of beryllium at 80K, J Phys F 1976",
+   "publication": "R. Stedman, Z. Amilius, R. Pauli and O. Sundin, \"Phonon spectrum of beryllium at 80K\", Journal of Physics F: Metal Physics 6 (1976) 157-166, https://doi.org/10.1088/0305-4608/6/2/012",
+   "need": "Measured phonon frequencies (tables) and any frequency distribution or force-constant model derived from them, to validate the VDOS of the file (from ENDF/B-VIII.0) against measurement.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

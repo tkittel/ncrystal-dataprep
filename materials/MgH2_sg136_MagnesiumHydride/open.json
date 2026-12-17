@@ -1,0 +1,27 @@
+{
+ "papers_wanted": [
+  {
+   "search": "The Preparation and Some Properties of Magnesium Hydride, Ellinger Holley McInteer Pavone Potter Staritzky Zachariasen",
+   "publication": "F. H. Ellinger, C. E. Holley Jr., B. B. McInteer, D. Pavone, R. M. Potter, E. Staritzky and W. H. Zachariasen, J. Am. Chem. Soc. 77 (1955) 2647, doi:10.1021/ja01614a094",
+   "need": "the cited structure: how the cell was measured, and where the H position x=0.306 of COD 4124639 comes from (measured or assumed)"
+  },
+  {
+   "search": "Structure of the high pressure phase gamma-MgH2 by neutron powder diffraction, Bortz Bertheville Bottger Yvon",
+   "publication": "M. Bortz, B. Bertheville, G. Bottger and K. Yvon, J. Alloys Compd. 287 (1999) L4, doi:10.1016/S0925-8388(99)00028-6",
+   "need": "modern neutron refinement of alpha-MgD2 at ambient pressure, if given: cell, D position x and displacement parameters (anisotropic if refined), to settle the H position and compare the shape of the uij with phonondb",
+   "open_access": false
+  },
+  {
+   "search": "The vibrational spectrum of magnesium hydride from inelastic neutron scattering and density functional theory, Schimmel Johnson Kearley Ramirez-Cuesta Huot Mulder",
+   "publication": "H. G. Schimmel, M. R. Johnson, G. J. Kearley, A. J. Ramirez-Cuesta, J. Huot and F. M. Mulder, Mater. Sci. Eng. B 108 (2004) 38, doi:10.1016/j.mseb.2003.10.035",
+   "need": "measured INS spectrum of MgH2 (peak energies, and whether the data are available as numbers), to validate the H VDOS of the file against phonondb",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic investigation of the magnesium-hydrogen system, Bogdanovic Bohmhammel Christ Reiser Schlichte Vehlen Wolf",
+   "publication": "B. Bogdanovic, K. Bohmhammel, B. Christ, A. Reiser, K. Schlichte, R. Vehlen and U. Wolf, J. Alloys Compd. 282 (1999) 84, doi:10.1016/S0925-8388(98)00829-9",
+   "need": "measured heat capacity of MgH2 at low temperature, as a table if given, to validate the VDOS",
+   "open_access": false
+  }
+ ]
+}
