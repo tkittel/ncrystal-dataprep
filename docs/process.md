@@ -177,6 +177,9 @@ was done and why.
 - Papers we need but do not have go into `papers_wanted` of the
   material's `open.json`, with what we need from them. Meanwhile, go on
   with what is possible.
+- A publication used but not read, or used only as quoted by others,
+  always gets an entry in `papers_wanted`. The README may explain it, but
+  never instead of the entry.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   `questions` of `open.json` for the maintainer).
