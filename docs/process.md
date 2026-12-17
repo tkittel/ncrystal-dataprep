@@ -54,11 +54,13 @@ A triage subagent:
   (COD entries, the references of the file, AMCSD), with source,
   temperature and probe, then phonondb for comparison;
 - dynamics: where the VDOS comes from, the msd at 293 K against phonondb
-  (Materials Project phonons for elemental metals, which phonondb lacks),
-  and the heat capacity of the VDOS against measured ones at a few
-  temperatures (harmonic Cv can not exceed measured Cp). For
-  non-crystalline files: composition, density and the dynamics model
-  against references;
+  (Materials Project phonons for elemental metals, which phonondb lacks,
+  and measured Debye-Waller factors or published force constants where
+  neither has the material), and the heat capacity of the VDOS against
+  measured ones at a few temperatures (harmonic Cv can not exceed measured
+  Cp, after removing the electronic part of metals). For non-crystalline
+  files: composition, density and the dynamics model against references,
+  and for S(alpha,beta) tables their sum rules and own integration;
 - validation data: EXFOR (`ncdataprep exfor`, saying what was searched),
   heat capacities, measured `uij` or msd, inelastic spectra. The cross
   section well above the Bragg edges (0.1 to 10 eV) against EXFOR also
