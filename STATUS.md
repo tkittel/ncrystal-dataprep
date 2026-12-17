@@ -74,10 +74,10 @@ The state of the materials, and what awaits the maintainer.
   - `080200-test-latticecells-uij.patch`: the independent structure
     factors of NCrystal's latticecells test use the uij of the sites
     (needed by every data file with uij).
-  - `080400-tests-fillhkl-sablegacy-uij.patch`: the weak |F|^2 check of
-    fillhkl strips uij (its reference is isotropic), and sablegacy takes
-    the 4.4.6 CaO2H2 file for its legacy error (legacy vdoslux refuses
-    uij). Needed by the beta-quartz and Ca(OH)2 files.
+  - `080400-tests-fillhkl-uij.patch`: the weak |F|^2 check of fillhkl
+    (`test_weakf2`) strips uij (its reference is isotropic). Needed by the
+    boric acid and beta-quartz files. Asked upstream to handle uij there
+    instead, then this patch goes.
 - MgF2: uij shapes from phonondb (used), confirmed by the neutron uij of
   Vidal-Valat et al. 1979. Measured Ueq 18-24% below the msd of the VDOS,
   but the long-wavelength cross section of Barker et al. 2008 is 6% above
@@ -209,11 +209,7 @@ The state of the materials, and what awaits the maintainer.
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take
   non-JPEG images and a target colour. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
-- Delivery blocked: with NCrystal 4.4.7, `testfillhkl` (new tests of the
-  automatic dcutoff) assumes stdlib files without uij. It fails with our
-  YAG (omitted Bragg fraction estimate 3 to 10 times too conservative,
-  below its minimum ratio 0.5), CaO2H2 (the same) and SiO2-alpha (its
-  direct |F|^2 uses the isotropic msd). The maintainer decides: change
-  the NCrystal test (a new patch here) or the estimate upstream.
+- Delivery blocked by `testfillhkl` of NCrystal 4.4.7 (it assumed stdlib
+  files without uij). Fixed upstream: move the base, rerun nctest.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.
