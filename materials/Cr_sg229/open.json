@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Cr, Schober Dederichs, Landolt-Bornstein Group III Volume 13a, Phonon States of Elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Cr\", in K.-H. Hellwege and J. L. Olsen (eds.), Landolt-Börnstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Springer (1981) pp. 39-43, https://doi.org/10.1007/10201666_13",
+   "need": "The source of the VDOS of the file (\"at 300K\"): which figure or table, which measurement or force-constant model the density of states comes from, and any tabulated DOS or force constants, for a complete reference in the header.",
+   "open_access": false
+  },
+  {
+   "search": "Investigation of the Phonon Dispersion Relations of Chromium by Inelastic Neutron Scattering, Shaw Muhlestein",
+   "publication": "W. M. Shaw and L. D. Muhlestein, \"Investigation of the Phonon Dispersion Relations of Chromium by Inelastic Neutron Scattering\", Phys. Rev. B 4 (1971) 969-973, https://doi.org/10.1103/PhysRevB.4.969",
+   "need": "Measured phonon dispersion of Cr with tabulated Born-von Karman force constants (and temperature), for an independent VDOS without digitising (no phonondb or Materials Project phonons exist for bcc Cr), to judge whether the low-energy part of the file is slightly too soft: its harmonic Cv at 100 K is 3.9% above NIST-JANAF Cp minus gamma*T.",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic Properties of Chromium, Arblaster, Journal of Phase Equilibria and Diffusion",
+   "publication": "J. W. Arblaster, \"Thermodynamic Properties of Chromium\", J. Phase Equilib. Diffus. 46 (2025) 8-19, https://doi.org/10.1007/s11669-024-01144-5",
+   "need": "Assessed heat capacity and entropy of Cr at 10 to 300 K, the electronic coefficient gamma and the magnetic contributions (Neel point 311.5 K, spin-flip transition near 123 K), as tables, to know the lattice part: the harmonic Cv of the file at 100 K (10.20 J/(K mol)) is above NIST-JANAF Cp (9.96) from older calorimetry.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

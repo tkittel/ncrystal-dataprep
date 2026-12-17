@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure is fine: cell 8.14518 Aa and the three sites are those of the cited COD 7222775 (Reckeweg et al. 2003, X-ray powder Rietveld, 293 K), at an equivalent representative position for Be and N1 (structure factors identical). Density 2.7066 g/cm3 as in the paper (2.707). Materials Project mp-18337 (Ia-3, ICSD 412667, the CSD deposit of the paper) is cited, and phonondb mp-18337 (a 8.118 Aa) matches the sites.",
+  "Dynamics are fine: the VDOS (OCLIMAX processing of phonondb mp-18337, grid starting at 31.5 meV, E^2 below) gives an msd at 293 K 3.9% above phonopy on the same force constants for both Be and N (1.2% at 20 K), but its harmonic Cv stays below the measured Cp of Furukawa and Reilly 1970 (by 8% at 100 K, 2% at 200 and 298 K), and phonondb is further below (12%, 3%, 3%). So the file is if anything slightly stiff, and phonondb is no improvement. Replacing the curves by phonondb changes the total cross section by at most 0.27% at 293 K.",
+  "Moderate anisotropy only: phonondb gives Be 0.20, N1 0.19, N2 0.30 at 293 K (no measured uij exist), and adding these uij changes the coherent elastic cross section by 0.19% rms (0.34% max) at 293 K and 0.12% rms at 20 K.",
+  "No Be3N2 data in EXFOR below 0.1 MeV. NCrystal's N and Be element data agree with epithermal EXFOR data within 1%.",
+  "The problems found are in the header (wrong phase range, OCLIMAX authors, dead phonondb address, no DOI): style fixes that can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Phase range wrong: the header says alpha-Be3N2 exists from 0 to 2470 K, which is the melting point (NIST-JANAF Be-061 2473 K, a table which ignores the beta phase). Alpha-Be3N2 transforms to hexagonal beta-Be3N2 well below that.",
+   "evidence": "Furukawa and Reilly 1970 (J. Res. NBS 74A, 617, section 3): alpha transforms into beta at 1400 C, citing Eckerlin and Rabenau 1960. The AFLOW prototype encyclopedia (beta-Be3N2 page) gives 1270 C, citing Wriedt and Okamoto 1987. Both papers are in papers_wanted to settle the temperature (1543 or 1673 K)."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) given with Kolesnikov as an author (Crossref: Cheng and Ramirez-Cuesta only), and that line has 81 characters. phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d018/mp-18337.html does not answer (now https://mdr.nims.go.jp/datasets/0d487846-2d76-4a7e-8dfa-a44dac59b913). No journal or DOI for the structure paper (Z. Naturforsch. B 58 (2003) 159-162, doi:10.1515/znb-2003-0124), title copied from COD with spacing typos ('Mg3 N2', 'Ca  Mg2 N2'). 'Structure converted with ncrystal_onlinedb2ncmat' is history. vdos_egrid upper value with 17 digits."
+  },
+  {
+   "what": "The VDOS grid starts at 31.5 meV (the highest start in the stdlib), with E^2 below, as in other OCLIMAX files. Small effect here.",
+   "evidence": "msd at 293.15 K (NCrystal): file Be 0.004354, N 0.002966 Aa^2, phonopy on phonondb mp-18337 (freq_min 0.05 THz, no imaginary modes) Be 0.004193, N 0.002855 (25x25x25 mesh, 11x11x11 0.004167, 0.002829, 17x17x17 0.004183, 0.002845), file +3.9% for both. At 20 K file 0.003361, 0.002212, phonondb 0.003322, 0.002187. Weight below 31.5 meV: file Be 0.0158, N 0.0219, phonondb 0.0134, 0.0196. Mean energies within 0.6% (file Be 77.9, N 76.3 meV, phonondb 78.3, 76.8). Measured Cp (above) does not call for a stiffer VDOS."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Be on 48e (1), N1 on 24d (.2.), N2 on 8b (.-3.). No measured uij: COD has only 7222775 for alpha-Be3N2 (live search of Be-N, also 1527479, beta-Be3N2 of Hall et al. 1969), and its paper gives only Uiso (X-ray powder, 293 K: Be 0.0156(10), N1 = N2 constrained 0.0114(11) Aa^2, 3.6 and 3.8 times the msd of the file, typical of X-ray powder data for light atoms). AMCSD unreachable. phonondb mp-18337 (PBEsol, 25x25x25 mesh, no imaginary modes, setting matched to the file): moderate anisotropy, N2 elongated along [111]. Effect of these uij on the coherent elastic cross section 0.19% rms (0.34% max) at 293 K, 0.12% rms (0.22% max) at 20 K, total at most 0.08%.",
+  "uij": [
+   { "source": "phonondb mp-18337 (PBEsol, 293.15 K)", "site": "Be", "anisotropy": 0.197 },
+   { "source": "phonondb mp-18337 (PBEsol, 293.15 K)", "site": "N1 (0 1/4 .4785)", "anisotropy": 0.186 },
+   { "source": "phonondb mp-18337 (PBEsol, 293.15 K)", "site": "N2 (1/4 1/4 1/4)", "anisotropy": 0.302 },
+   { "source": "phonondb mp-18337 (PBEsol, 20 K)", "site": "Be", "anisotropy": 0.170 },
+   { "source": "phonondb mp-18337 (PBEsol, 20 K)", "site": "N1 (0 1/4 .4785)", "anisotropy": 0.158 },
+   { "source": "phonondb mp-18337 (PBEsol, 20 K)", "site": "N2 (1/4 1/4 1/4)", "anisotropy": 0.249 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonopy files of phonondb mp-18337 (2018 version), grid 31.5 to 134 meV. Against phonopy on phonondb mp-18337 (current PBEsol version, no imaginary modes, 25x25x25 mesh, still rising by about 0.2% per mesh step): msd at 293.15 K file Be 0.004354, N 0.002966 Aa^2, phonondb 0.004193, 0.002855 (file +3.9%, +3.9%), at 20 K +1.2%, +1.1%. Mean energy file Be 77.9, N 76.3 meV, phonondb 78.3, 76.8 meV. Harmonic Cv per mol Be3N2 at 100, 200, 298.15 K: file 5.716, 34.955, 63.404, phonondb 5.487, 34.501, 62.978, measured Cp (Furukawa and Reilly 1970, adiabatic calorimetry, corrected for 3.7% BeO) 6.218, 35.655, 64.811 J/(K mol) (file -8.1%, -2.0%, -2.2%, phonondb -11.8%, -3.2%, -2.8%). NIST-JANAF Be-061 (from Justice 1967, 25 to 310 K) 6.109, 35.489, 64.358. Harmonic entropy at 298.15 K: file 33.32, phonondb 32.77, measured 34.42(30) J/(K mol), i.e. phonon energies about 0.9% (file) and 1.3% (phonondb) too high on average.",
+ "validation": [
+  { "data": "no Be3N2 data at thermal or epithermal energies in EXFOR: searched \\bBE3N2\\b, BE.{0,3}3.{0,3}N.{0,3}2, BE3-N2, BERYLLIUM NITRIDE, BE.?NITRIDE, NITRIDE, 4-BE-CMP and 7-N-CMP with BE, any process and energy. Only MeV data: Bilpuch 1961 N total from a Be3N2 sample (0.1 to 0.85 MeV), Morgan 1964 and Tucker 1969 (14.8 MeV inelastic), Templon 1985 (11 to 17 MeV elastic)", "source": "EXFOR 11011005, 11011009, 12695004, 12696002, 12939002, 12939003 (MeV only)", "access": "open" },
+  { "data": "N element total cross section at 0.1 to 10 eV against NCrystal's free-atom N (bound 11.51 b, capture 1.9 b): Melkonian 1949 (N2 gas) +0.9% (12 points, 0.12 to 5.5 eV), Harvey 1991 (N2 gas) -1.0% (75 points, 0.38 to 9.6 eV)", "source": "EXFOR 11150004, 13728002", "access": "open" },
+  { "data": "Be element total cross section at 0.1 to 10 eV against NCrystal's free-atom Be: Harvey -0.8% (157 points)", "source": "EXFOR 13733002", "access": "open" },
+  { "data": "heat capacity of alpha-Be3N2 from 20 to 315 K (adiabatic calorimetry, tabulated smoothed values and entropy)", "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049", "access": "open" },
+  { "data": "heat capacity and entropy of alpha-Be3N2 (cr), 0 to 3000 K (low temperature from Justice 1967, 25 to 310 K)", "source": "NIST-JANAF table Be-061", "access": "open" },
+  { "data": "isotropic displacements Be 0.0156(10), N 0.0114(11) Aa^2 (X-ray powder, 293 K), not in the COD entry", "source": "Reckeweg et al., Z. Naturforsch. B 58 (2003) 159, https://doi.org/10.1515/znb-2003-0124", "access": "open" }
+ ]
+}

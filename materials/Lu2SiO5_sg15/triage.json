@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The msd of the file at 293.15 K is 27 to 30% above phonopy on the same phonondb force constants (mp-16969) that the OCLIMAX curves were made from: Lu 0.00621 against 0.00476, Si 0.00545 against 0.00420, O 0.00976 against 0.00770 Aa^2. phonopy agrees with the neutron Ueq at 293 K (COD 2012009) within 12% per site, the file is 18 to 30% above them. Replacing the curves by the phonopy ones changes the coherent elastic cross section by 6.3% rms (28% max) and the total scattering by 2.4% rms at 293 K.",
+  "All 8 sites are strongly anisotropic in every source (0.40 to 1.62, threshold 0.05) and are treated as isotropic. The neutron uij change the coherent elastic cross section by 2.0% rms (11% max) at 293 K, the phonondb uij by 1.3% rms (4.8% max).",
+  "Structure is fine: cell, sites, composition and density (7.404 g/cm3) are those of COD 2012009 (origin shifted by 0,0,1/2, an equivalent description), and agree with the X-ray refinement COD 2300211 (2.6% summed |F^2| difference) and mp-16969. Header gaps are minor."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves (OCLIMAX on phonondb mp-16969) have too much weight at low energy, so the msd of all elements is about 30% too large.",
+   "evidence": "phonopy on the phonondb force constants (21x21x15 mesh, converged within 2% against 15x15x9, no imaginary modes): msd at 293.15 K Lu 0.00476, Si 0.00420, O 0.00770 Aa^2, file (NCrystal) 0.00621, 0.00545, 0.00976. Neutron Ueq at 293 K (COD 2012009): Lu 0.0053, 0.0052, Si 0.0042, O 0.0063 to 0.0093 (mean 0.0078). Lu VDOS weight below 10 meV: file 23.5%, phonopy 15.3% (below 4.5 meV, where the file grid starts: 2.0% against 0.7%). Mean energies differ less (Lu 15.9 against 16.9 meV, O 57.2 against 58.3 meV). Harmonic Cv per mol Lu2SiO5: file 66.9, 117.4, 145.9 J/(K mol) at 100, 200, 298 K, phonopy curves 63.9, 115.2, 144.5. The only measured Cp found, 139.54 J/(K mol) near room temperature (Cong et al. 2009, abstract, DSC), is below both, so the Cp check is open until the paper is in."
+  },
+  {
+   "what": "Header incomplete or out of date against docs/ncmat_style.md (minor).",
+   "evidence": "Title line 'DilutetiumSiliconPentaoxide' is not a name (e.g. lutetium oxyorthosilicate, LSO). No phase range line. 'Crystal structure taken from' without the paper title. The phonondb address (http://phonondb.mtl.kyoto-u.ac.jp/...) does not connect, the current entry is https://mdr.nims.go.jp/datasets/91bbc079-90b4-42dc-995c-f660b5808aca. OCLIMAX paper given a third author (Kolesnikov). Site positions are those of the CIF shifted by (0,0,1/2), not its representative positions (matters only once uij are added)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "8 general positions (8f of C2/c). Neutron (COD 2012009, Gustafsson et al. 2001, 293 K), X-ray (COD 2300211, Cong et al. 2009, 293 K) and phonondb mp-16969 all give strongly anisotropic sites (0.32 to 1.62). All agree that O1 (labels of 2012009) is the most anisotropic (1.62, 1.31, 1.46). The neutron tensors are more anisotropic than phonondb for Lu and Si (Si 1.18 against 0.40, but its U11 is 0.0012(6)), and the X-ray ones less anisotropic for most sites (O3 0.32 against 1.36 neutron). The X-ray Ueq are about 40% above the neutron ones for Lu. Effect on the coherent elastic cross section at 293 K: 2.0% rms (11% max) with neutron uij, 1.3% rms (4.8% max) with phonondb uij, total scattering 0.5%. Labels of 2300211 mapped to 2012009: Lu1=Lu2, Lu2=Lu1, O1=O3, O3=O4, O5=O5, O6=O2, O7=O1.",
+  "uij": [
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "Lu1", "anisotropy": 0.718 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "Lu2", "anisotropy": 0.968 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "Si", "anisotropy": 1.180 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "O1", "anisotropy": 1.618 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "O2", "anisotropy": 0.926 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "O3", "anisotropy": 1.359 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "O4", "anisotropy": 1.133 },
+   { "source": "COD 2012009, Gustafsson et al. 2001 (neutron, 293 K)", "site": "O5", "anisotropy": 0.817 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "Lu1", "anisotropy": 0.455 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "Lu2", "anisotropy": 0.398 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "Si", "anisotropy": 0.425 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "O1", "anisotropy": 1.305 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "O2", "anisotropy": 0.814 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "O3", "anisotropy": 0.324 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "O4", "anisotropy": 0.564 },
+   { "source": "COD 2300211, Cong et al. 2009 (X-ray Mo Ka, 293 K, labels as in 2012009)", "site": "O5", "anisotropy": 0.512 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "Lu1", "anisotropy": 0.410 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "Lu2", "anisotropy": 0.612 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "Si", "anisotropy": 0.404 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "O1", "anisotropy": 1.460 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "O2", "anisotropy": 0.852 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "O3", "anisotropy": 1.020 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "O4", "anisotropy": 1.011 },
+   { "source": "phonondb mp-16969 (PBEsol, 293.15 K, labels as in 2012009)", "site": "O5", "anisotropy": 0.512 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonondb (2018) force constants of mp-16969, grid 4.5 to 131 meV. msd at 293.15 K: file Lu 0.00621, Si 0.00545, O 0.00976 Aa^2, phonopy on the same force constants (fine mesh) 0.00476, 0.00420, 0.00770 (file 30%, 30% and 27% larger), neutron Ueq (COD 2012009) Lu 0.0052, Si 0.0042, O 0.0078 (mean). The excess comes from spurious low-energy weight (Lu: 23.5% of the VDOS below 10 meV against 15.3%). Harmonic Cv per mol Lu2SiO5 at 100, 200, 298 K: file 66.9, 117.4, 145.9, phonopy 63.9, 115.2, 144.5 J/(K mol). No NIST-JANAF table or low-temperature calorimetry found, the one DSC value near room temperature (139.54 J/(K mol), Cong et al. 2009) is below both, so the Cp check is open.",
+ "validation": [
+  { "data": "measured uij and Ueq at 293 K (neutron, single crystal)", "source": "COD 2012009 (Gustafsson et al. 2001)", "access": "open" },
+  { "data": "measured uij and Ueq at 293 K (X-ray, single crystal)", "source": "COD 2300211 (Cong et al. 2009)", "access": "open" },
+  { "data": "phonon force constants, msd and uij (PBEsol)", "source": "phonondb mp-16969, https://mdr.nims.go.jp/datasets/91bbc079-90b4-42dc-995c-f660b5808aca", "access": "open" },
+  { "data": "specific heat 293 to 673 K (DSC), only one value in the abstract", "source": "Cong et al., J. Appl. Cryst. 42 (2009) 284", "access": "paper" },
+  { "data": "total cross section of natural Lu (from Lu2O3, oxygen subtracted), 0.01 to 9.3 eV, barn per Lu atom. Tests Lu absorption only: absorption dominates and EXFOR has no Lu2SiO5, so the VDOS can not be tested. NCrystal's 1/v absorption misses the Lu-176 resonance at 0.141 eV: total 4% above NCrystal at 25.3 meV, 39% at 50 meV, 9 times at 0.14 eV", "source": "EXFOR 21025.004 (Brunner 1967)", "access": "open" },
+  { "data": "total cross section of natural Lu, 8 meV to 4.6 eV, barn per atom (same picture as 21025.004)", "source": "EXFOR 14018.002, 14018.003 (Young 1968), also 21322.002, 30224.021, 12107.004", "access": "open" }
+ ]
+}

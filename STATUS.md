@@ -46,8 +46,8 @@ and `open.json` of each material).
   - NCrystal's element data against measured epithermal cross sections:
     He about 11% too high (Kaiser 1979 b, discrepant with the world
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb likewise), Ge 2% too low, Mg capture 5% low,
-    Ni and V 2 to 3% (within uncertainties). For Nb the measurements
+    neutron-electron term, Pb likewise), Ge 2% too low, Ga 4 to 5% too
+    low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
     disagree (0 to 8% above NCrystal). Th and Cl scattering falls with
     energy (resonance interference), which NCrystal does not model, so
     this check needs care above about 1 eV.
@@ -56,13 +56,19 @@ and `open.json` of each material).
     capacity 2.4 times the measured one for Kapton. Better settled once,
     in that default, than file by file.
   - VDOS curves processed with OCLIMAX (66 files): msd above phonopy on
-    the same force constants, by 16 to 19% for GaSe and MgO, 14% for Th in
-    ThO2, 5 to 14% for CaH2, 7 to 9% for AlN and NaCl, 20% for Sr in SrH2.
-    Two causes: spurious peaks at low energy (GaSe, MgO), and a grid that
-    starts high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, grid
-    starts 0.7 to 31.5 meV, median 6). Checked in the triage of each.
+    the same force constants, by 27 to 30% for Lu2SiO5, 15 to 23% for
+    Bi4Ge3O12, 14 to 19% for Al4C3, 16 to 19% for GaSe and MgO, 14% for
+    Th in ThO2, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9% for AlN,
+    NaCl and GaN, 20% for Sr in SrH2. Not all are affected: 2 to 4% for
+    BaF2, LaBr3 and Be3N2. Two causes: spurious peaks at low energy (GaSe,
+    MgO, Lu2SiO5), and a grid that starts high, filled with E^2 below
+    (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5 meV, CaO 15 meV, grid starts
+    0.7 to 31.5 meV, median 6). Checked in the triage of each.
   - Gas files (He, Ne, Ar, Kr, Xe): density for 273.15 K, but the default
     temperature is 293.15 K, so the density is 7.3% too high there.
+  - Absorption in NCrystal is 1/v, which misses low resonances: natural
+    Lu (Lu-176 at 0.141 eV) is measured 1.39 times NCrystal at 50 meV and
+    9.3 times at 0.141 eV (EXFOR 21025.004). Affects every Lu file.
   - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
     too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
     calibration.

@@ -1,0 +1,18 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Structural and thermal properties of the monoclinic Lu2SiO5 single crystal: evaluation as a new laser matrix, Cong Zhang Wang Boughton",
+   "publication": "H. Cong, H. Zhang, J. Wang, W. Yu, J. Fan, X. Cheng, S. Sun, J. Zhang, Q. Lu, C. Jiang and R. I. Boughton, Structural and thermal properties of the monoclinic Lu2SiO5 single crystal: evaluation as a new laser matrix, J. Appl. Cryst. 42 (2009) 284-294, https://doi.org/10.1107/S0021889809004269",
+   "need": "The measured specific heat from 293 to 673 K (table or numbers in the text) and the temperature of the 139.54 J/(K mol) of the abstract, to compare with the harmonic Cv of the VDOS (file 145.9, phonondb 144.5 J/(K mol) at 298 K, which can not exceed Cp).",
+   "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "Any calorimetric heat capacity of Lu2SiO5 below room temperature (none found on Crossref, and no NIST-JANAF table), to test the low-energy VDOS: harmonic Cv at 100 K is 66.9 J/(K mol) for the file and 63.9 for phonondb."
+  }
+ ],
+ "questions": [
+  "NCrystal models Lu absorption as 1/v, but the Lu-176 resonance at 0.141 eV makes the measured total cross section of natural Lu 39% larger than NCrystal at 50 meV and 9 times larger at 0.14 eV (EXFOR 21025.004, 14018.002). This also concerns Lu2O3. Should the headers of the Lu files warn about it, or is a non-1/v absorption model wanted in NCrystal?"
+ ]
+}

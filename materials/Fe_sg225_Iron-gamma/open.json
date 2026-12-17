@@ -1,0 +1,13 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Zarestky Stassis, Lattice dynamics of gamma-Fe, Phys Rev B 1987",
+   "publication": "J. Zarestky and C. Stassis, \"Lattice dynamics of γ-Fe\", Physical Review B 35 (1987) 4500-4502, https://doi.org/10.1103/PhysRevB.35.4500",
+   "need": "Source of the VDOS of the file (digitised from its Fig. 2): the temperature of the measurement, and the Born-von Karman force constants or elastic constants as numbers (tables), to recompute the VDOS rather than rely on a digitised figure, and to see how it fits the temperatures where the phase exists.",
+   "open_access": false
+  }
+ ],
+ "questions": [
+  "Fe_sg225_Iron-gamma.ncmat has its cell for 1300 K and a VDOS measured above 1184 K (pure gamma-Fe exists from 1184 to 1665 K), but the default temperature of 293.15 K. Should it get \"@TEMPERATURE default 1300\" (msd 0.0304 Aa^2 instead of 0.0071), or keep 293.15 K for users who take it for austenitic steels at room temperature?"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure, cell and density are fine: bcc, a 2.8839 Aa, density 7.1996 g/cm3, as in the cited entry (COD 9008531, CIF density 7.200) and in Swanson et al. 1955 (COD 5000220, same cell, measured density 7.2).",
+  "The single site (2a, m-3m) is isotropic by symmetry, so uij play no role.",
+  "The msd at 293 K agrees with measurement: B 0.266 Aa^2 against 0.26(1) of Butt et al. 1988 (file 2.4% above) and 0.263(8) of the Sears and Shelley 1991 model (1% above).",
+  "Heat capacity: the harmonic Cv is below the measured Cp of NIST-JANAF Cr-002 at 200 to 298 K, but 2.4% above it at 100 K (3.9% above once gamma*T is removed). This corresponds to phonons about 1% stiffer at 100 to 200 K than in the 300 K curve (entropy), a small effect, left for a later curation with the requested papers.",
+  "Element data of Cr are fine: Koester et al. 1978 (0.3% uncertainty) gives 1.005 to 1.007 of NCrystal at 1.3 and 5.2 eV, Li et al. 2024 0.99 to 1.00 at 0.3-20 eV.",
+  "What remains is the header (title line, phase range, one source cited twice, no Materials Project entry, incomplete VDOS reference, no note on antiferromagnetism), without effect on physics."
+ ],
+ "problems": [
+  {
+   "what": "Harmonic Cv of the VDOS slightly above the measured lattice heat capacity at 100 K (minor).",
+   "evidence": "Harmonic Cv / NIST-JANAF Cr-002 Cp / Cp minus gamma*T (gamma 1.40 mJ/(K^2 mol), Kittel's table), J/(K mol): 100 K 10.20 / 9.96 / 9.82, 200 K 19.40 / 19.86 / 19.58, 250 K 21.18 / 22.30 / 21.95, 298.15 K 22.21 / 23.43 / 23.02. Entropy file / JANAF minus gamma*T: 4.34 / 4.15, 14.87 / 14.59, 23.23 / 23.20, so the mean phonon energy is right at 298 K and needs to be 0.8 to 1.1% higher at 100 to 200 K (normal stiffening on cooling for a 300 K curve). Matching Cv at 100 K would need about 2.5% higher energies. Any magnetic contribution to Cp (Neel point 311.5 K, spin-flip near 123 K) would make the gap larger. Low-energy part: the E^2 extrapolation below the grid (10.34 meV, 0.8% of modes) is a Debye law of 592 K, against the calorimetric 630 K (Kittel's table)."
+  },
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Chromium (bcc)\" (no formula Cr, cubic, SG-229 / Im-3m). No phase range (bcc from 0 K to the melting point, 2130 K in NIST-JANAF Cr-002), and no word that Cr is antiferromagnetic (spin-density wave) below 311.5 K, whose magnetic scattering NCrystal does not model. The structure source AMCSD 0011209 has no address, and the \"Additional reference\" COD 9008531 is the same entry (its CIF has _database_code_amcsd 0011209), so one source is cited twice. COD 5000220 (Swanson et al. 1955, a 2.8839) is compatible but not listed. No Materials Project entry: mp-90 matches (same pattern, cell 2.9% larger, a 2.969 Aa). VDOS reference gives only the volume (Landolt-Bornstein III/13a, DOI written as \"DOI: 10.1007/b19988\", not an address), not the chapter (Crossref: H. R. Schober and P. H. Dederichs, \"Cr\", pp. 39-43, doi 10.1007/10201666_13), the figure, or how the curve was taken from it. Lines 5 and 6 have 81 characters."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Cr on 2a (0,0,0) with site symmetry m-3m: isotropic by symmetry for every source (the distortion of the antiferromagnetic phase below 311.5 K is of order 1e-5 and irrelevant). COD (searched 2026-12-17, 8 entries with only Cr) has three bcc entries, all lattice studies without displacements: 9008531 (the cited one, = AMCSD 0011209, Wyckoff 1963, a 2.8839), 5000220 (Swanson, Gilfrich and Ugrinic 1955, NBS Circular 539, X-ray powder, a 2.8839) and 9011598 (Hull and Davey 1919, a 2.91). The others are fcc (9008467, 1534885 theory), hcp (9008493, 9011574) and a cubic Pm-3 phase from electron diffraction (9012613). phonondb has no elemental metals, and the Materials Project has no phonons for mp-90 (the phonon endpoints return nothing although the summary lists phonon properties).",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "Cr", "anisotropy": 0.0 },
+   { "source": "Butt et al. 1988, recommended B at 293 K from X-ray and neutron measurements (isotropic)", "site": "Cr", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS at 300 K from Landolt-Bornstein III/13a (Schober and Dederichs 1981, chapter Cr), 10.34 to 39.91 meV on the grid, peaks at 32.2 and 38.5 meV, mean energy 30.0 meV, maximum consistent with nu_m 9.71 THz (40.2 meV) of Sears and Shelley 1991. No phonondb entry (no elemental metals) and no Materials Project phonons for mp-90, so the msd is compared with measurements: file 0.003372 Aa^2 at 293.15 K (B 0.266 Aa^2), 0.001450 at 20 K. Butt et al. 1988 measured B at 293 K 0.26(1) (msd 0.00329, file 2.4% above). Sears and Shelley 1991 model (from a measured phonon DOS): 0.263(8) at 293 K (file 1% above), 0.00143 Aa^2 at 0 K (file at 20 K 1.4% above). Harmonic Cv against NIST-JANAF Cr-002 Cp minus gamma*T (gamma 1.40 mJ/(K^2 mol)): 100 K 10.20 / 9.82, 200 K 19.40 / 19.58, 298.15 K 22.21 / 23.02 J/(K mol). Entropy 4.34 / 4.15, 14.87 / 14.59, 23.23 / 23.20: mean phonon energy right at 298 K, about 1% too low for 100 to 200 K. Debye temperatures from the measured entropies (gamma removed) 496 K at 100 K to 474 K at 298 K. At thermal energies absorption (3.05 b at 25.3 meV) and incoherent scattering (1.83 b) dominate the total cross section, so EXFOR can not test the VDOS at the level of a few %.",
+ "validation": [
+  { "data": "total cross section at 1.257 and 5.19 eV, 3.817(10) and 3.590(10) b (Koester et al. 1978): 1.007 and 1.005 of NCrystal. Same work: free scattering 3.386 and 3.376(20) b (NCrystal 3.359), b_coh 3.635(7) fm (NCrystal 3.635), absorption 3.05(8) b (NCrystal 3.05)", "source": "EXFOR 20813008, 20813004, 20813005, 20813007", "access": "open" },
+  { "data": "total cross section 0.13 meV to 28 eV at 20 C, powder (Kropff Moreno et al. 1976, 2% scale uncertainty): 0.97 to 1.07 (median 1.03) at 5-100 meV, 1.017 (median) at 0.1-1 eV, 1.012 at 1-10 eV. Below the Bragg cut-off (4.9 meV) 1.03 to 1.34, rising like lambda^2 (small-angle scattering of the powder)", "source": "EXFOR 30311002", "access": "open" },
+  { "data": "total cross section 0.3 eV to 20 MeV, 15 mm metal plate (Li et al. 2024, CSNS Back-n, Chin. Phys. C 48 (2024) 104002): 0.99 to 1.00 of NCrystal at 0.3-20 eV", "source": "EXFOR 32927002", "access": "open" },
+  { "data": "total cross section 3 meV to 1.1 eV, thick powder samples (Salama 1973, 5% uncertainty): 1.01 (median) at 5-100 meV, 0.95 at 0.1-1 eV, 6.81 b at 25 meV (1.047)", "source": "EXFOR 30468002, 30468003", "access": "open" },
+  { "data": "total cross section from 3.2 eV (Melkonian 1953): 1.17 to 1.47 of NCrystal, digitised by the compiler from a plot whose cross section scale the compiler calls less reliable, so not usable", "source": "EXFOR 11670002", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Cr-002 (crystal)", "access": "open" },
+  { "data": "measured B at 293 K, 0.26(1) Aa^2 (recommended average of diffraction measurements)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from a model of the measured phonon DOS at any temperature, 0.263(8) Aa^2 at 293 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion of Cr from inelastic neutron scattering with force-constant fits, for an independent VDOS", "source": "Shaw and Muhlestein, Phys. Rev. B 4 (1971) 969", "access": "paper" },
+  { "data": "assessed heat capacity, entropy and electronic coefficient of Cr, with the magnetic contributions", "source": "Arblaster, J. Phase Equilib. Diffus. 46 (2025) 8", "access": "paper" }
+ ]
+}

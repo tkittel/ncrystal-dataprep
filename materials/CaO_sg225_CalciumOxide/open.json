@@ -1,0 +1,18 @@
+{ "papers_wanted": [
+    { "search": "Thermal Properties of Alcaline-Earth-Oxides I. Specific heat measurements, Gmelin",
+      "publication": "E. Gmelin, \"Thermal Properties of Alcaline-Earth-Oxides I. Specific heat measurements\", Z. Naturforsch. A 24 (1969) 1794-1800, doi:10.1515/zna-1969-1120",
+      "need": "tabulated Cp of CaO below 298 K, to confirm that the harmonic Cv of the file (+14%) and of phonondb (+11%) exceed the measured Cp (NIST-JANAF Ca-027) at 100 K, and the Debye temperature that sets the E^2 part of the VDOS",
+      "open_access": false },
+    { "search": "The lattice dynamics of calcium oxide, Saunderson Peckham",
+      "publication": "D. H. Saunderson and G. E. Peckham, \"The lattice dynamics of calcium oxide\", J. Phys. C: Solid State Phys. 4 (1971) 2009-2016, doi:10.1088/0022-3719/4/14/016",
+      "need": "measured phonon dispersion (tabulated frequencies or model parameters), to check the acoustic branches of phonondb mp-2605 and of the file (first Ca peak at 22 meV in the file, 25 meV in phonondb) and choose the VDOS",
+      "open_access": false },
+    { "search": "X-ray study of the atomic charge densities in MgO, CaO, SrO and BaO, Vidal-Valat Vidal Kurki-Suonio",
+      "publication": "G. Vidal-Valat, J. P. Vidal and K. Kurki-Suonio, \"X-ray study of the atomic charge densities in MgO, CaO, SrO and BaO\", Acta Cryst. A34 (1978) 594-602, doi:10.1107/S0567739478001254",
+      "need": "Debye-Waller factors (B) of Ca and O in CaO and their temperature, to compare with the msd of the file (Ca 0.00562, O 0.00636 Aa^2 at 293 K) and phonondb (0.0050, 0.0060)",
+      "open_access": false },
+    { "search": "Structural and electrical properties of calcium and strontium hydrides, Verbraeken Suard Irvine",
+      "publication": "M. C. Verbraeken, E. Suard and J. T. S. Irvine, \"Structural and electrical properties of calcium and strontium hydrides\", J. Mater. Chem. 19 (2009) 2766, doi:10.1039/b820173k",
+      "need": "whether the CaO of COD 7200686 (the structure source of the file) was a sample of its own or a secondary phase, and whether its neutron pattern shows the odd reflections 111 and 311: they vanish with NCrystal's Ca scattering length (5.795 fm) and have 1.1% of F^2(200) with the 4.70 fm used in the refinement",
+      "open_access": false } ],
+  "questions": [] }

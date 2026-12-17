@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: the cell (3.658 Aa) is the formula of Seki and Nagata 2005 at 1300 K (checked in the paper: a0 = 8.1593e-6 T + 0.35519 nm, 1183 to 1550 K), and the density (7.578 g/cm3) follows from it.",
+  "The single site (4a, m-3m) is isotropic by symmetry, so uij can not help.",
+  "The msd of the digitised VDOS agrees within 1% with the Sears and Shelley 1991 model of the same measured DOS (Zarestky and Stassis 1987) at 293 K and 1300 K, so the digitisation is fine.",
+  "Total cross sections at 0.1 to 10 eV are 1.5 to 2.2% below the best EXFOR set (Harvey 1982, alpha-Fe), as for Fe_sg229_Iron-alpha, so the Fe scattering lengths are fine.",
+  "What remains is style (header, Materials Project entry), the default temperature (a question for the maintainer) and the source paper, none of them urgent."
+ ],
+ "problems": [
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line \"Gamma-iron (austenite, fcc Fe)\" lacks cubic, SG-225 / Fm-3m. Phase range: gamma forms at 1184 K (NIST-JANAF Fe-005, Seki and Nagata 2005), not 1180K, and changes to delta at 1665 K (not stated). Materials Project mp-150 (fcc Fe, a 3.656 Aa, 0.05% below the file) not cited. Zarestky and Stassis 1987 cited without DOI (Crossref: Phys. Rev. B 35 (1987) 4500-4502, https://doi.org/10.1103/PhysRevB.35.4500) and with \"Published 15 March 1987\" instead of the year. Seki and Nagata authors in capitals. Line 9 has 82 characters. The temperature of the VDOS measurement is not stated."
+  },
+  {
+   "what": "The two COD entries listed as compatible (Basinski, Hume-Rothery and Sutton 1955) have cells 0.2 to 0.3% too small, probably kX units (negligible for the file).",
+   "evidence": "COD 9012706 (1189 K) a 3.639 and 9012714 (1661 K) a 3.679, against 3.6489 and 3.6874 from Seki and Nagata. All nine fcc entries of that paper (9012706-9012714) are 0.21 to 0.29% below Seki and Nagata, and 0.01 to 0.09% below once multiplied by the kX to Aa factor 1.00202. Its bcc entries are low by about the same (9013472, 513 K: 2.869 against 2.875 from the alpha-Fe formula of Seki and Nagata)."
+  },
+  {
+   "what": "Default temperature 293.15 K, where pure gamma-Fe does not exist, while the cell is for 1300 K and the VDOS was measured at high temperature (a choice, not an error).",
+   "evidence": "At 293.15 K the file gives msd 0.00709 Aa^2 (B 0.560), 1.6 times that of alpha-Fe (0.0044, Butt et al. 1988), from a VDOS of a phase measured above 1184 K. The cell at 293 K by the Seki and Nagata formula (extrapolated) would be 3.576 Aa, 2.2% below the file. The file has no @TEMPERATURE section."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Fe on 4a with site symmetry m-3m: uij isotropic by symmetry for every source. No fcc Fe entry of COD has displacement parameters (searched all pure Fe entries on the qiserver.ugr.es mirror, the main COD server reset the connection: Basinski et al. 1955 lattice studies 9012706-9012714, Wyckoff 9008469, high-pressure studies of Nishihara et al. 2012). AMCSD not reachable, its entries are mirrored in COD. phonondb has no elemental metals, and Materials Project has no phonons for mp-150 (the API returns none).",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "Fe", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised (engauge) from Fig. 2 of Zarestky and Stassis 1987 (Born-von Karman fit to phonon dispersion from inelastic neutron scattering on gamma-Fe at high temperature), grid 10.3 to 30.9 meV (4.4% of the modes below it, filled with E^2 by NCrystal), mean energy 21.8 meV. No phonondb or Materials Project phonons exist for fcc Fe. msd of the file: 0.00709 Aa^2 at 293.15 K, 0.03043 at 1300 K, against 0.00715 and 0.03069 from the Sears and Shelley 1991 model fitted to the same DOS (-0.8% both), and B 0.5577 at 293 K of Peng et al. 1996 (same DOS, no zero-point term). No measured Debye-Waller factor of gamma-Fe was found, so there is no independent check. Heat capacity: harmonic Cv 15.06, 21.71, 23.41 J/(K mol) at 100, 200, 298.15 K, but no measured Cp exists there (NIST-JANAF Fe-005 values below 1184 K are linear extrapolations of a metastable phase). In the range of the phase, harmonic Cv 24.86 at 1300 K is below JANAF Cp 34.85, and the harmonic entropy 67.17 is 12.1 J/(K mol) below JANAF 79.23 (13.0 at 1428 K): electronic, magnetic and anharmonic parts, which can not be separated without a measured electronic coefficient, so the check is not decisive. Paramagnetic scattering of the Fe moments (strong for alpha-Fe above its Curie point, Palevsky 1953) is not modelled by NCrystal and is probably not small at these temperatures.",
+ "validation": [
+  { "data": "total cross section, 1.5 meV to 5.7 eV, alpha-Fe at room temperature (Harvey 1982): 1.5% above the file at 0.1-1 eV and 2.2% at 1-6 eV, tests the Fe scattering lengths only", "source": "EXFOR 13733.005", "access": "open" },
+  { "data": "no EXFOR set on gamma-Fe: searched 26-FE with GAMMA, AUSTEN, FCC, STAINLESS, STEEL and TEMP (any process), and all 26-FE-0 total cross sections reaching below 1 eV (24 subentries, the hottest Palevsky 1953 at 1100 K, alpha-Fe)", "source": "EXFOR (ncdataprep exfor, 2026-09-08)", "access": "open" },
+  { "data": "heat capacity and entropy of gamma-Fe, 1184 to 1665 K", "source": "NIST-JANAF table Fe-005", "access": "open" },
+  { "data": "lattice parameter of gamma-Fe against temperature, 1183 to 1550 K (X-ray)", "source": "Seki and Nagata, ISIJ International 45 (2005) 1789, https://doi.org/10.2355/isijinternational.45.1789", "access": "open" },
+  { "data": "lattice parameters of gamma-Fe at nine temperatures 1189 to 1661 K (probably kX units)", "source": "COD 9012706-9012714 (Basinski, Hume-Rothery and Sutton 1955)", "access": "open" },
+  { "data": "B at any temperature from a model fitted to the DOS of Zarestky and Stassis (not independent of the file)", "source": "Sears and Shelley, Acta Cryst A 47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion and Born-von Karman force constants of gamma-Fe, measurement temperature", "source": "Zarestky and Stassis, Phys Rev B 35 (1987) 4500", "access": "paper" }
+ ]
+}

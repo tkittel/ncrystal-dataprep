@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure is fine: UCl3 type, La on 2c (1/3,2/3,1/4), Br on 6h, composition LaBr3 (Z 2), density 5.073 g/cm3 as from the cell of the cited COD 1540318 (Krämer et al. 1989, the only LaBr3 entry in COD). The Br site of the file is that of the CIF moved by the operation (x-y,x,z+1/2). phonondb mp-23263 (PBEsol) has the same sites (Br 0.0858, 0.3855). Materials Project mp-23263 is cited and matches (P6_3/m, on the hull).",
+  "The VDOS agrees with phonopy on the same force constants: msd at 293.15 K 3.4% (Br) and 4.4% (La) above converged phonondb, 1.1% and 1.5% above the phonondb partial DOS through NCrystal, the same peaks within 0.3 meV, and harmonic Cv within 1% from 50 to 298 K. PBEsol puts the cell volume 2.6% below the measured one, so slightly softer curves are plausible. No sign of the OCLIMAX problems of other files (grid starts at 2.6 meV, no spurious low-energy peak).",
+  "Sites moderately anisotropic in DFT only (La 0.277, Br 0.272 at 293 K in phonondb, 0.275 and 0.277 in Materials Project phonons). No measured uij found. Adding the phonondb uij changes the coherent elastic cross section by 0.28% rms (0.59% max) at 293 K and 0.03% rms at 20 K, the total by under 0.04%. Single reflections change by up to 5.6% (d above 2 Aa) and 13.5% (d above 1 Aa) at 293 K, which matters only for single-crystal use.",
+  "No LaBr3 data in EXFOR, and absorption (about 30 b per LaBr3 at 25 meV, against 27 b scattering) would hide the VDOS in total cross sections at thermal energies. No measured heat capacity at hand to test the VDOS (papers_wanted).",
+  "Open points are cheap and can wait: check the cell against Krämer et al. 1989 (abstract differs from COD by 0.08% in a and 0.21% in c), add uij (phonondb, or measured ones from that paper), header fixes."
+ ],
+ "problems": [
+  {
+   "what": "Cell of COD 1540318 (used by the file) differs from the single-crystal cell in the abstract of the cited paper (possible COD error, or a second cell in the paper).",
+   "evidence": "File and COD 1540318: a 7.9648, c 4.5119 Aa (no uncertainties, density 5.073 g/cm3). Abstract of Krämer et al., Z. Anorg. Allg. Chem. 575 (1989) 61 (Crossref): a 797.13(4), c 452.16(4) pm, R 0.036 (density 5.054 g/cm3). Differences 0.08% (a) and 0.21% (c), so Bragg edges shift by up to 0.2%. COD also lists the authors in another order (Kraemer, Schleid, Meyer, Urland, Schulze) than Crossref (Krämer, Schleid, Schulze, Urland, Meyer) and has no DOI."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Structure reference has no journal or DOI (Z. Anorg. Allg. Chem. 575 (1989) 61-70, https://doi.org/10.1002/zaac.19895750109) and spells Krämer as Kraemer. OCLIMAX paper given with Kolesnikov as an author (Crossref: Cheng and Ramirez-Cuesta only). phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d023/mp-23263.html does not answer (phonondb is now in the NIMS Materials Data Repository). 'converted with ncrystal_onlinedb2ncmat' is history. Phase range 0 to 1056 K agrees with the melting point of 783 C."
+  }
+ ],
+ "anisotropy": {
+  "summary": "La on 2c (-6..: U11 = U22 = 2 U12, U33 free) and Br on 6h (m..: U11, U22, U33, U12 free), U13 = U23 = 0 on both. No measured uij: COD 1540318 (live search of La-Br entries, only LaBr3 entry) gives Uiso 0 and no aniso loop. AMCSD refused connections, its entries are mirrored in COD. The single-crystal refinement of Krämer et al. 1989 (R 0.036) may print anisotropic parameters (papers_wanted). DFT only: phonondb mp-23263 (PBEsol, 23x23x37 mesh, no imaginary modes) at 293.15 K gives La 0.277 (U33 smallest, flattened along c) and Br 0.272 (largest axis in the ab plane), 0.173 and 0.171 at 20 K. Materials Project phonons (pheasy) of mp-23263 agree (0.275, 0.277). With the phonondb uij on both sites, the coherent elastic cross section changes by 0.28% rms (0.59% max) at 293.15 K and 0.03% rms at 20 K, single reflections by up to 5.6% (d above 2 Aa) and 13.5% (d above 1 Aa).",
+  "uij": [
+   { "source": "phonondb mp-23263 (PBEsol, 293.15 K)", "site": "La", "anisotropy": 0.277 },
+   { "source": "phonondb mp-23263 (PBEsol, 293.15 K)", "site": "Br", "anisotropy": 0.272 },
+   { "source": "phonondb mp-23263 (PBEsol, 20 K)", "site": "La", "anisotropy": 0.173 },
+   { "source": "phonondb mp-23263 (PBEsol, 20 K)", "site": "Br", "anisotropy": 0.171 },
+   { "source": "Materials Project mp-23263 phonons (pheasy, 293.15 K)", "site": "La", "anisotropy": 0.275 },
+   { "source": "Materials Project mp-23263 phonons (pheasy, 293.15 K)", "site": "Br", "anisotropy": 0.277 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonopy files of phonondb mp-23263 (2018 Kyoto version), grid 2.6 to 24.2 meV. Against phonopy on phonondb mp-23263 as now published (PBEsol, a 7.916, c 4.450 Aa, volume 2.6% below the file, no imaginary modes, modes below 0.05 THz left out): msd at 293.15 K file Br 0.01383, La 0.01116 Aa^2, phonondb on meshes 13x13x19, 19x19x27, 23x23x37 Br 0.01301, 0.01314, 0.01320, La 0.01031, 0.01045, 0.01051, extrapolated in 1/mesh about 0.0134 and 0.0107 (file +3.4% and +4.4%). phonondb partial DOS through NCrystal: Br 0.01368, La 0.01100 (file +1.1%, +1.5%). At 20 K file 0.002433, 0.001653, phonondb 0.002382, 0.001603. Mean energy file La 12.85, Br 13.27 meV, phonondb 12.99, 13.38 meV. Peaks of La file 7.8, 13.2, 17.2, 20.2 meV, phonondb 8.0, 13.5, 17.5, 20.0 meV. The file has a little more weight below 8 meV (La 0.24 against 0.17, Br 0.12 against 0.09), as its first peak is 0.2 meV lower and broader. Harmonic Cv per mol LaBr3 at 50, 100, 200, 298.15 K: file 49.76, 81.48, 94.63, 97.40, phonondb 49.25, 81.21, 94.54, 97.36 J/(K mol). Harmonic S at 298.15 K: file 174.5, phonondb 173.6 J/(K mol). No measured Cp at hand: LaBr3 is in neither NIST-JANAF nor the NIST WebBook, the DSC data of Rycerz et al. 2004 (300 to 1100 K) and the assessment of Konings and Kovács 2003 are requested, no low-temperature calorimetry found, so the Cp check is open.",
+ "validation": [
+  { "data": "no LaBr3 data in EXFOR: searched \\bLABR, LA-?BR, 57-LA-CMP, 35-BR-CMP, BROMIDE and LANTHAN with any process and energy. Only NaBr, KBr and TlBr samples (resonance parameters, MeV data) and Pineo 1974 RbBr (keV)", "source": "EXFOR (none)", "access": "open" },
+  { "data": "La total cross section, 0.1 to 10 eV (tests the La scattering length): Shwe 1967 10 to 15% above NCrystal's free-atom value from 0.1 to 1.5 eV, falling to 13% below at 10 eV (La-138 resonance at 3 eV), Havens 1952 (read from a curve) 16% above at 0.13 eV and within -9 to +10% from 0.3 to 11 eV. Old and scattered, no clear verdict on NCrystal's La data", "source": "EXFOR 12065.004, 11361.008", "access": "open" },
+  { "data": "Br total cross section, 0.1 to 10 eV: Egelstaff 1950 (liquid bromine, 0.11 to 6.2 eV) within 1% on average (-1.5 to +7%) of NCrystal's free-atom value, Koester 1981 +2.8% at 1.26 eV and +6.9% at 5.19 eV (rising with energy, perhaps resonance interference as for Cl)", "source": "EXFOR 21376.002, 21842.019", "access": "open" },
+  { "data": "heat capacity of solid and liquid LaBr3, 300 to 1100 K (DSC)", "source": "Rycerz et al., Z. Naturforsch. A 59 (2004) 825, https://doi.org/10.1515/zna-2004-1117", "access": "paper" },
+  { "data": "assessed Cp and S at 298.15 K of solid LaBr3", "source": "Konings and Kovács, Handbook on the Physics and Chemistry of Rare Earths 33 (2003) 147, https://doi.org/10.1016/S0168-1273(02)33003-4", "access": "paper" },
+  { "data": "single-crystal X-ray refinement of LaBr3 (cell, Br position, displacement parameters)", "source": "Krämer et al., Z. Anorg. Allg. Chem. 575 (1989) 61, https://doi.org/10.1002/zaac.19895750109", "access": "paper" },
+  { "data": "zone-centre phonon frequencies of LaBr3 from vibronic, Raman and far-infrared spectra", "source": "Richman, Satten and Wong, J. Chem. Phys. 39 (1963) 1833, https://doi.org/10.1063/1.1734539", "access": "paper" }
+ ]
+}

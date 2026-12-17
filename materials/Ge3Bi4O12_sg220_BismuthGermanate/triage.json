@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "O (48e, general position) is strongly anisotropic in phonondb (mp-23560, anisotropy 1.47, longest axis 87 deg from the Ge-O bond, as for a libration of the GeO4 tetrahedra) and Ge (12a, -4..) moderately so (0.18), but the file treats all sites as isotropic. Adding the phonondb uij changes the coherent elastic cross section by 2.4% rms (5.7% max) at 293 K and single reflections near d = 1 Aa by up to 38%. No measured uij were found in COD: the neutron single-crystal paper behind the file (Radaev et al. 1990) and a recent X-ray refinement are requested to confirm the shape.",
+  "The VDOS (phonondb processed with OCLIMAX) is too soft, the issue of STATUS.md confirmed here: msd at 293.15 K above phonopy on the same force constants by 15% (O), 23% (Ge) and 19% (Bi). The phonondb curves (no imaginary modes) are an easy replacement, best done together with the uij.",
+  "Structure, cell, occupancies and composition agree exactly with the cited COD 1536787 (identical structure factors). Density 7.099 g/cm3 from a = 10.524 Aa, a single-crystal refinement at 300 K reportedly gives a = 10.5193(1) Aa (Serebrennikova et al. 2026, not yet read), which would make the density 0.2% higher. Header needs several small fixes."
+ ],
+ "problems": [
+  {
+   "what": "Strongly anisotropic O site (and moderately anisotropic Ge) treated as isotropic.",
+   "evidence": "phonondb mp-23560 (PBEsol, phonopy, 19x19x19 mesh, 293.15 K, freq_min 0.05 THz, no imaginary modes), uij for the sites as listed in the file: O U11..U23 = 0.00906, 0.01117, 0.02690, 0.0000, -0.00325, 0.00750 Aa^2, eigenvalues 0.0072, 0.0096, 0.0303 (anisotropy 1.47). Ge 0.00715, 0.00715, 0.00595 (0.18, -4 axis along z for the site (0,1/4,3/8)). Bi 0.0006. File with these uij against the file as is (NCrystal, 0.3 to 12 Aa): coherent elastic 2.4% rms, 5.7% max at 293.15 K, 0.8% rms at 20 K, total scattering 1.3% rms at 293.15 K. Bi uij change nothing. Same anisotropy on an 11x11x11 mesh (1.48, 0.18). Measured uij not checked yet: none of the three BGO entries of COD (1536787, 1007142, 2017362) has them."
+  },
+  {
+   "what": "VDOS curves too soft at low energy (OCLIMAX processing).",
+   "evidence": "msd at 293.15 K, file (NCrystal): O 0.01809, Ge 0.00828, Bi 0.01076 Aa^2. Phonopy on the same phonondb force constants (19x19x19 mesh): O 0.01571, Ge 0.00675, Bi 0.00904. Phonopy partial DOS put through NCrystal: O 0.01601, Ge 0.00699, Bi 0.00934, so the excess (13 to 18%) is in the curves. Weight below 10 meV: Bi 0.448 against 0.405, Ge 0.077 against 0.068, O 0.039 against 0.034. Mean energies differ by under 3%. Harmonic Cv per mol Bi4Ge3O12 at 100, 200, 298.15 K: file 198.6, 313.6, 374.3, phonopy 196.3, 312.3, 373.4 J/(K mol). Measured Cp (Popov et al. 2010, 56 to 300 K) not obtained, so the check against calorimetry is open."
+  },
+  {
+   "what": "Header against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line 'Bismuth germanate, (BGO, Ge3(BiO3)4, ...' has a stray comma and the misleading grouping of Materials Project (it is an orthogermanate, Bi4(GeO4)3 as in COD 1536787), no eulytite structure type. 'converted with ncrystal_onlinedb2ncmat' is history. Radaev et al. 1990 given without journal (Kristallografiya 35, 361-364). Reference [2] says 'Ge3Bi3O12' and its phonondb address does not resolve (phonondb now in the NIMS MDR collection). OCLIMAX reference gives Kolesnikov as third author (only Cheng and Ramirez-Cuesta), no DOIs. Ge and O are listed at other representative positions than in COD 1536787 (Ge 0,1/4,3/8 for 3/8,0,1/4, O transformed), which matters once uij are added. Phase range 0 to 1323 K matches the melting point of 1050 C."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Bi on 16c (.3.), Ge on 12a (-4..), O on 48e (1). Only phonondb gives uij: O strongly anisotropic (1.47), Ge 0.18, Bi isotropic (0.0006). No measured uij found: COD 1536787 (Radaev et al. 1990, neutron single crystal) has only positions with Uiso 0, COD 1007142 (Durif and Averbuch-Pouchot 1982) only positions, COD 2017362 (Grzechnik 2009, X-ray, 293 K, high pressure near amorphisation, a = 10.168 Aa) only Uiso (Bi 0.0121, Ge 0.0100, O 0.012(5) Aa^2). AMCSD was not reachable (its entries are mirrored in COD). The neutron paper of the file and the single-crystal X-ray refinements of Milenov et al. 2007 and Serebrennikova et al. 2026 are requested for measured uij.",
+  "uij": [
+   { "source": "phonondb mp-23560 (PBEsol, phonopy, 293.15 K)", "site": "O", "anisotropy": 1.473 },
+   { "source": "phonondb mp-23560 (PBEsol, phonopy, 293.15 K)", "site": "Ge", "anisotropy": 0.177 },
+   { "source": "phonondb mp-23560 (PBEsol, phonopy, 293.15 K)", "site": "Bi", "anisotropy": 0.0006 }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb (Togo, mp-23560, 2018) processed with OCLIMAX by K. Ramic, grids from 1.5 (Bi) and 2.0 meV (Ge, O) to 100.5 meV. phonondb cell 10.469 Aa (0.5% below the measured 10.52 Aa), no imaginary modes. msd at 293.15 K, file / phonopy on the same force constants (19x19x19 mesh, freq_min 0.05 THz): O 0.01809 / 0.01571, Ge 0.00828 / 0.00675, Bi 0.01076 / 0.00904 Aa^2 (file 15 to 23% larger, OCLIMAX low-energy excess). Mean energies file / phonopy: Bi 12.7 / 13.0, Ge 35.0 / 35.4, O 50.1 / 50.4 meV. Harmonic Cv per mol Bi4Ge3O12 file / phonopy: 198.6 / 196.3 (100 K), 313.6 / 312.3 (200 K), 374.3 / 373.4 J/(K mol) (298.15 K). No NIST-JANAF table, measured Cp 56 to 300 K (Popov et al. 2010) requested, so that check is open. No measured msd or inelastic spectra found.",
+ "validation": [
+  { "data": "total cross section of BGO: none in EXFOR (searched BGO, Bi4Ge3O12 and spellings, GERMANATE, 83-BI-CMP, 32-GE-CMP, 8-O-CMP with Bi, any process). Absorption is small (0.35 b per atom at 25 meV against 5.35 b scattering), so a measurement would test the VDOS. The epithermal cross section rests on NCrystal's Bi and Ge data, both about 2% low (STATUS.md), so BGO at 1 to 10 eV is expected about 1.2% low", "source": "EXFOR", "access": "open" },
+  { "data": "heat capacity of a BGO single crystal, 56 to 300 K, and thermodynamic functions (Popov et al. 2010)", "source": "Phys. Solid State 52 (2010) 1855, https://doi.org/10.1134/S1063783410090118", "access": "paper" },
+  { "data": "anisotropic displacements by neutron single-crystal diffraction (Radaev et al. 1990, source of the structure of the file)", "source": "Kristallografiya 35 (1990) 361", "access": "paper" },
+  { "data": "single-crystal X-ray refinement at 300 K, a = 10.5193(1) Aa, likely with uij (Serebrennikova et al. 2026)", "source": "CrystEngComm 28 (2026) 130, https://doi.org/10.1039/D5CE00563A", "access": "paper" },
+  { "data": "single-crystal X-ray study (Milenov et al. 2007), possibly with uij", "source": "Mater. Sci. Eng. B 138 (2007) 35, https://doi.org/10.1016/j.mseb.2007.01.001", "access": "paper" },
+  { "data": "neutron powder diffraction of Bi4Ge3O12 (Fischer and Waldner 1982), displacement parameters", "source": "Solid State Commun. 44 (1982) 657, https://doi.org/10.1016/0038-1098(82)90575-0", "access": "paper" },
+  { "data": "Uiso of a high-pressure X-ray refinement (not usable for ambient msd)", "source": "COD 2017362", "access": "open" }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Neutron diffraction study of single crystals of Bi4Ge3O12 with eulitine structure, Radaev Muradyan Kargin Sarin Kanepit Simonov, Kristallografiya 1990",
+   "publication": "S. F. Radaev, L. A. Muradyan, Yu. F. Kargin, V. A. Sarin, V. N. Kanepit and V. I. Simonov, Kristallografiya 35 (1990) 361-364 (no DOI, not in Crossref)",
+   "need": "anisotropic displacement parameters of Bi, Ge and O from neutron single-crystal data, and the temperature (COD 1536787 has positions only, with Uiso 0). Source of the structure of the file, and the best test of the strong O anisotropy of phonondb",
+   "open_access": false
+  },
+  {
+   "search": "Investigation of the homogeneity of BGO single crystals, a promising X-ray diffraction standard, Serebrennikova Shlegel Gromilov",
+   "publication": "P. S. Serebrennikova, V. N. Shlegel and S. A. Gromilov, CrystEngComm 28 (2026) 130-142, https://doi.org/10.1039/D5CE00563A",
+   "need": "single-crystal X-ray refinement at 300 K (a = 10.5193(1) Aa as reported in its supplementary information): uij of Bi, Ge and O and the CIF of the supplementary information, to compare with the phonondb uij",
+   "open_access": false
+  },
+  {
+   "search": "X-ray diffraction study of a Bi4Ge3O12 crystal, Milenov Rafailov Petrova Kargin Gospodinov",
+   "publication": "T. I. Milenov, P. M. Rafailov, R. Petrova, Yu. F. Kargin and M. M. Gospodinov, Mater. Sci. Eng. B 138 (2007) 35-40, https://doi.org/10.1016/j.mseb.2007.01.001",
+   "need": "displacement parameters (anisotropic if refined) and temperature, a second measurement of the O anisotropy",
+   "open_access": false
+  },
+  {
+   "search": "Comparison of neutron diffraction and EPR results on the cubic crystal structures of piezoelectric Bi4Y3O12 (Y = Ge, Si), Fischer Waldner",
+   "publication": "P. Fischer and F. Waldner, Solid State Commun. 44 (1982) 657-661, https://doi.org/10.1016/0038-1098(82)90575-0",
+   "need": "neutron displacement parameters of Bi4Ge3O12 (O msd, temperatures), for the msd of the VDOS",
+   "open_access": false
+  },
+  {
+   "search": "Thermal conductivity, heat capacity, and thermodynamic functions of the Bi4Ge3O12 single crystal, Popov Moiseev Shlegel Ivannikova",
+   "publication": "P. A. Popov, N. V. Moiseev, V. N. Shlegel' and N. V. Ivannikova, Phys. Solid State 52 (2010) 1855-1858, https://doi.org/10.1134/S1063783410090118",
+   "need": "measured heat capacity 56 to 300 K (tabulated values at about 100, 200 and 298 K), to check the harmonic Cv of the VDOS (no NIST-JANAF table for BGO)",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS (OCLIMAX processing of phonondb mp-1591) is far too soft at low energy: its harmonic Cv exceeds the measured Cp of Furukawa et al. 1965 by 12% at 99 K, 26% at 60 K and 38% at 48 K, while phonopy on the same force constants is 4%, 6% and 7% above. Cv can not exceed Cp, so the file is wrong there.",
+  "msd at 293.15 K is 18% (Al) and 14% (C) above phonopy on the same phonondb entry, and the inelastic cross section at 20 K for 4 to 10 Aa neutrons is 78% above that of the phonopy curves (7 to 26% at 293.15 K). A fix is at hand: phonopy curves from the same entry.",
+  "The structure is the 1934 powder refinement (COD 1540874). Its z of Al1 (0.128) is 0.05 Aa from DFT and Jeffrey and Wu 1966. Using DFT z changes Bragg cross sections by 0.7% rms, up to 1.8%. A single-crystal refinement exists (Gesing and Jeitschko 1995), not yet at hand.",
+  "Anisotropy is not a reason on its own: phonondb gives 0.45 for the Al site at z 0.293 (0.07 to 0.17 for the others), but its uij change Bragg cross sections by only 0.07% rms (0.2% at most) at 293.15 K. No measured uij found yet.",
+  "Header gaps (tool name, truncated title and no DOI of the 1934 paper, dead phonondb address, OCLIMAX author list, one line of 81 characters) are style only."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (spurious OCLIMAX weight, grid starting at 16.5 meV for Al and 18.7 meV for C with E^2 below).",
+   "evidence": "Harmonic Cv per mol Al4C3 against observed Cp of Furukawa et al. 1965 (Table 3): 47.95 K file 5.98, phonopy 4.64, measured 4.334, 80.93 K file 22.13, phonopy 19.88, measured 19.039, 99.30 K file 32.75, phonopy 30.39, measured 29.260, 199.0 K file 84.39, phonopy 82.58, measured 81.640, 299.2 K file 117.93, phonopy 116.67, measured 117.040 J/(K mol). Against NIST-JANAF C-139 at 100, 200, 298.15 K: file +11.7%, +3.3%, +0.8%. Entropy at 298.15 K: file 94.75, phonopy 90.58, JANAF 88.969 J/(K mol). g/E^2 at 5 to 15 meV is 1.5 to 2.2 times phonopy. Weight below 20 meV: Al 6.5% (phonopy 4.0%), C 2.1% (1.4%). Mean energies agree within 2.4%."
+  },
+  {
+   "what": "msd at 293.15 K too large: Al 0.005165, C 0.004842 Aa^2.",
+   "evidence": "phonopy on phonondb mp-1591 (43^3 mesh, freq_min 0.05 THz, no imaginary modes): Al 0.004335, C 0.004233 Aa^2 (thermal displacements), and 0.004365, 0.004263 through NCrystal from its element curves. File is 18% (Al) and 14% (C) above."
+  },
+  {
+   "what": "Structure from a 1934 powder study, with rough z parameters.",
+   "evidence": "File (COD 1540874): Al z 0.128 and 0.293, C z 0.217. phonondb and Materials Project mp-1591 (equivalent positions): 0.1300, 0.2935, 0.2166. Jeffrey and Wu 1966 (COD 2310414, R3m): Al 0.129/0.131 and 0.296/0.295, C 0.217/0.219. DFT z change Bragg cross sections by 0.7% rms (max 1.8%), Jeffrey and Wu z by 1.2% rms (max 3.9%). The single-crystal refinement of Gesing and Jeitschko 1995 is not in COD. Cell (3.329, 24.98 Aa) and density (2.991 g/cm3) agree with Materials Project (2.992 g/cm3)."
+  },
+  {
+   "what": "Header incomplete or outdated (no effect on physics).",
+   "evidence": "\"converted with ncrystal_onlinedb2ncmat\" instead of \"Structure converted from:\". Title of the 1934 paper truncated (Crossref: \"Die Struktur des Aluminiumcarbids Al4C3\", Z. Phys. Chem. 27B (1934) 37-49, https://doi.org/10.1515/zpch-1934-2707), no journal or DOI given. phonondb address at Kyoto does not answer (now https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c). OCLIMAX paper given with Kolesnikov as author and no DOI. Line 27 has 81 characters. The phase limit of 2470 K was not checked."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij found: the two COD entries (1540874, von Stackelberg and Schnorrenberg 1934, and 2310414, Jeffrey and Wu 1966, both X-ray) carry no displacements, AMCSD is mirrored in COD, and no neutron study was found. Gesing and Jeitschko 1995 (single-crystal X-ray) may have them (requested). phonondb mp-1591 (PBEsol, 293.15 K, 43^3 mesh): Al at z 0.293 strongly anisotropic (0.45, flattened along c), Al at z 0.128 and C at z 0.217 moderately (0.16, 0.17), C at 0 nearly isotropic (0.07). The file has no uij. Their effect on Bragg cross sections is small (0.07% rms, 0.2% at most, at 293.15 K).",
+  "uij": [
+   { "source": "phonondb mp-1591 (DFT PBEsol, 293.15 K)", "site": "Al (0 0 .128)", "anisotropy": 0.156 },
+   { "source": "phonondb mp-1591 (DFT PBEsol, 293.15 K)", "site": "Al (0 0 .293)", "anisotropy": 0.453 },
+   { "source": "phonondb mp-1591 (DFT PBEsol, 293.15 K)", "site": "C (0 0 0)", "anisotropy": 0.069 },
+   { "source": "phonondb mp-1591 (DFT PBEsol, 293.15 K)", "site": "C (0 0 .217)", "anisotropy": 0.165 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic from phonondb mp-1591 (Kyoto, 2018, now https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c) processed with OCLIMAX. Grids start at 16.5 meV (Al) and 18.7 meV (C). Mean energies: file Al 43.5, C 73.4 meV, phonopy 44.6, 74.4 meV. msd at 293.15 K: file Al 0.005165, C 0.004842 Aa^2, phonopy on the same entry (43^3 mesh, freq_min 0.05 THz) 0.004335 and 0.004233 (+19% and +14%). Harmonic Cv per mol Al4C3 at 100, 200, 298.15 K: file 33.16, 84.82, 117.66, phonopy 30.80, 83.01, 116.40, NIST-JANAF C-139 Cp 29.702, 82.098, 116.784 J/(K mol) (from Furukawa et al. 1965, sample 94.8% Al4C3, corrected for impurities). The file exceeds Cp, increasingly at low temperature (+38% at 48 K). Al4C3 is not a metal, so no electronic term. Materials Project mp-1591 (R-3m, on the hull) matches the structure.",
+ "validation": [
+  { "data": "no total cross section of Al4C3 in EXFOR (searched for \\bAL4C3\\b, AL.?4.?C.?3, ALUMIN.*CARBID, CARBIDE with \\bAL, 13-AL-CMP, 6-C-CMP with \\bAL, all processes: hits are Al2O3 and barium carbide only)", "source": "EXFOR 2026-09-08", "access": "open" },
+  { "data": "total cross section of Al at 1 to 10 eV: within 0 to 2% of NCrystal (Melkonian 1952 +2.0%, Merrison 1952 0.0%, Koester 1979 +1.2%, Rayburn 1965 +1.7%), so the Al scattering length is fine. C is covered by the carbon files (within about 1.5%)", "source": "EXFOR 11535002, 21282002, 21660015, 11026010", "access": "open" },
+  { "data": "observed heat capacity of Al4C3, 19 to 323 K (adiabatic calorimetry, tabulated), and enthalpy to 1173 K", "source": "Furukawa, Douglas, Saba and Victor, J. Res. Natl. Bur. Stand. 69A (1965) 423, https://doi.org/10.6028/jres.069a.045", "access": "open" },
+  { "data": "heat capacity and entropy of crystalline Al4C3, 100 to 2600 K", "source": "NIST-JANAF table C-139, https://janaf.nist.gov/tables/C-139.txt", "access": "open" },
+  { "data": "single-crystal structure refinement (cell, z, displacement parameters)", "source": "Gesing and Jeitschko, Z. Naturforsch. B 50 (1995) 196, https://doi.org/10.1515/znb-1995-0206", "access": "paper" },
+  { "data": "phonons (force constants) for comparison of VDOS, msd and uij", "source": "phonondb mp-1591, https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c", "access": "open" }
+ ]
+}

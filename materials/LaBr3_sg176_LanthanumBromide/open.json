@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Three bromides of lanthanum: LaBr2, La2Br5, and LaBr3, Kraemer Schleid Schulze Urland Meyer",
+   "publication": "K. Krämer, T. Schleid, M. Schulze, W. Urland and G. Meyer, \"Three bromides of lanthanum: LaBr2, La2Br5, and LaBr3\", Z. Anorg. Allg. Chem. 575 (1989) 61-70, https://doi.org/10.1002/zaac.19895750109",
+   "need": "source of the structure of the file: which cell is used where (the abstract gives a 797.13(4), c 452.16(4) pm for the single-crystal refinement, COD 1540318 and the file have 7.9648 and 4.5119 Aa), the Br position, the temperature, and the anisotropic displacement parameters of La and Br if printed (COD has none), to check the anisotropy of phonondb (0.27 to 0.28 at 293 K)",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic properties of the lanthanide(III) halides, Konings Kovacs",
+   "publication": "R. J. M. Konings and A. Kovács, \"Thermodynamic properties of the lanthanide(III) halides\", in Handbook on the Physics and Chemistry of Rare Earths, vol. 33 (Elsevier, 2003) 147-247, https://doi.org/10.1016/S0168-1273(02)33003-4",
+   "need": "assessed Cp and S at 298.15 K of solid LaBr3 and the calorimetry behind them (any low-temperature measurement), to test the harmonic Cv and entropy of the VDOS (file Cv 97.40 J/(K mol) and S 174.5 J/(K mol) at 298.15 K). LaBr3 is not in NIST-JANAF nor in the NIST WebBook",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and thermodynamic properties of LaBr3 at 300-1100 K, Rycerz Ingier-Stocka Ziolek Gadzuric Gaune-Escard",
+   "publication": "L. Rycerz, E. Ingier-Stocka, B. Ziolek, S. Gadzuric and M. Gaune-Escard, \"Heat capacity and thermodynamic properties of LaBr3 at 300-1100 K\", Z. Naturforsch. A 59 (2004) 825-828, https://doi.org/10.1515/zna-2004-1117",
+   "need": "measured Cp of solid LaBr3 near 300 K (DSC, fit coefficients) and the S(298.15 K) it takes from the literature, with its source. Marked open access (CC BY-NC-ND 3.0) by Crossref and Unpaywall, but the publisher and the archive of the journal refused the download with a bot check",
+   "open_access": false
+  },
+  {
+   "search": "Lattice vibrations of LaCl3 and LaBr3 from vibronic spectra, Richman Satten Wong",
+   "publication": "I. Richman, R. A. Satten and E. Y. Wong, \"Lattice vibrations of LaCl3 and LaBr3 from vibronic spectra\", J. Chem. Phys. 39 (1963) 1833-1846, https://doi.org/10.1063/1.1734539 (erratum J. Chem. Phys. 40 (1964) 1451, https://doi.org/10.1063/1.1725336)",
+   "need": "measured zone-centre phonon frequencies of LaBr3 (tables), the only measurement found to test the peaks of the VDOS (no inelastic neutron data found)",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,41 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Crystal structure refinement of AlN and GaN, Schulz Thiemann",
+   "publication": "H. Schulz and K. H. Thiemann, \"Crystal structure refinement of AlN and GaN\", Solid State Commun. 23 (1977) 815-819, doi:10.1016/0038-1098(77)90959-0",
+   "need": "measured cell, u and displacement parameters of Ga and N (anisotropic if given), as the diffraction reference for the structure: the file has the ideal u 0.375 (from a DFT paper), other sources give about 0.377, which changes Bragg |F|^2 by up to 4%",
+   "open_access": false
+  },
+  {
+   "search": "Electronic, optical, and structural properties of some wurtzite crystals, Xu Ching",
+   "publication": "Y.-N. Xu and W. Y. Ching, \"Electronic, optical, and structural properties of some wurtzite crystals\", Phys. Rev. B 48 (1993) 4335-4351, doi:10.1103/PhysRevB.48.4335",
+   "need": "the structure parameters of GaN used (u 0.375 in its COD/AMCSD entry 9011658) and their source, to see if the ideal u is the paper's or a transcription",
+   "open_access": false
+  },
+  {
+   "search": "Phonon density of states of bulk gallium nitride, Nipko Loong Balkas Davis",
+   "publication": "J. C. Nipko, C.-K. Loong, C. M. Balkas and R. F. Davis, \"Phonon density of states of bulk gallium nitride\", Appl. Phys. Lett. 73 (1998) 34-36, doi:10.1063/1.121714",
+   "need": "measured phonon DOS of GaN (inelastic neutron scattering), its low-energy peaks and any tabulated values, to choose between the file VDOS (msd 7 to 8% above phonopy) and phonondb mp-804",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and phonon mean free path of wurtzite GaN, Danilchenko Paszkiewicz Wolski Jezowski Plackowski",
+   "publication": "B. A. Danilchenko, T. Paszkiewicz, S. Wolski, A. Jezowski and T. Plackowski, \"Heat capacity and phonon mean free path of wurtzite GaN\", Appl. Phys. Lett. 89 (2006) 061901, doi:10.1063/1.2335373",
+   "need": "measured Cp of GaN below 300 K (tabulated if given), to check the harmonic Cv of the file VDOS and of phonondb mp-804 (NIST-JANAF has no GaN table)",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and phonon spectra of AIIIN, Sedmidubsky Leitner Svoboda Sofer Machacek",
+   "publication": "D. Sedmidubsky, J. Leitner, P. Svoboda, Z. Sofer and J. Machacek, \"Heat capacity and phonon spectra of AIIIN\", J. Therm. Anal. Calorim. 95 (2009) 403-407, doi:10.1007/s10973-008-9246-1",
+   "need": "measured Cp of GaN from 2 to 300 K (tabulated if given), a second calorimetry for the Cv check of the VDOS",
+   "open_access": false
+  },
+  {
+   "search": "Equilibrium pressure of N2 over GaN and high pressure solution growth of GaN, Karpinski Jun Porowski",
+   "publication": "J. Karpinski, J. Jun and S. Porowski, \"Equilibrium pressure of N2 over GaN and high pressure solution growth of GaN\", J. Cryst. Growth 66 (1984) 1-10, doi:10.1016/0022-0248(84)90070-8",
+   "need": "temperature at which GaN decomposes at 1 bar N2, to check the header claim that the phase exists from 0 to 1900 K",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,10 @@
+{ "papers_wanted": [
+    { "search": "Temperature variation of the Debye-Waller factors of Ba++ and F- ions in BaF2 powder by x-ray diffraction, Srinivasan Girirajan",
+      "publication": "R. Srinivasan and K. S. Girirajan, \"Temperature variation of the Debye-Waller factors of Ba++ and F- ions in BaF2 powder by x-ray diffraction\", Pramana 19 (1982) 203-213, doi:10.1007/BF02875462",
+      "need": "measured Debye-Waller factors of Ba and F at several temperatures (tabulated), an independent test of the msd of the file (Ba 0.00831, F 0.01258 Aa^2 at 293 K), which shares its force constants with phonondb",
+      "open_access": false },
+    { "search": "The crystal dynamics of barium fluoride, Hurrell Minkiewicz",
+      "publication": "J. P. Hurrell and V. J. Minkiewicz, \"The crystal dynamics of barium fluoride\", Solid State Commun. 8 (1970) 463-466, doi:10.1016/0038-1098(67)90140-8",
+      "need": "measured phonon dispersion (tabulated frequencies if any), to check the phonondb mp-1029 force constants behind the VDOS of the file",
+      "open_access": false } ],
+  "questions": [] }

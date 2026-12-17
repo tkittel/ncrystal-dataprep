@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Cell (a 3.19, c 5.189 Aa) and composition are those of the cited COD 9011658 (AMCSD 0015172, Xu and Ching 1993), shifted by c/2 to put Ga at z 1/2. Density 6.081 g/cm3 as in the CIF. Materials Project mp-804 is cited and matches (phonondb mp-804, PBEsol, a 3.1808, c 5.1826 Aa).",
+  "The N position is the ideal wurtzite one (u 0.375), while the measured film refinement COD 7234259 (u 0.3776(3)), phonondb mp-804 (0.3766) and LDA (Miwa and Fukumoto 1993, COD 1535443, 0.377) give about 0.377. With u 0.377 Bragg |F|^2 change by 2.7% for (101) and up to 4.4% for d above 0.9 Aa, the total cross section by at most 0.4% (0.1% rms). Real but small, and the measured value (Schulz and Thiemann 1977) is not in hand.",
+  "The VDOS (OCLIMAX processing of phonondb mp-804) is soft at low energy: msd at 293 K 7.8% (Ga) and 6.8% (N) above phonopy on the same force constants. Replacing both curves by the phonopy partial DOS changes the total cross section by at most 0.12% at 293 K and 0.04% at 20 K.",
+  "No anisotropy worth uij: phonondb gives Ga 0.023, N 0.012 at 293 K, well below ANISO_THRESHOLD 0.05. The only measured uij (COD 7234259, thin film) are unusable.",
+  "No GaN data in EXFOR. Elemental Ga epithermal cross sections are 4 to 5% above NCrystal's Ga (as found for GaSe), about 2% of the GaN total: an element data matter, not one of this file.",
+  "Cheap fixes (u from a measured refinement, phonopy VDOS from phonondb mp-804, header) can wait, or join the OCLIMAX files if those are redone together. Heat capacity check is open: no compilation (NIST-JANAF has no GaN table), calorimetry papers requested."
+ ],
+ "problems": [
+  {
+   "what": "N at the ideal wurtzite position (u 0.375), measured and calculated u are about 0.377.",
+   "evidence": "File N 1/3 2/3 7/8 with Ga 1/3 2/3 1/2 (u 0.375), as COD 9011658 (Xu and Ching 1993, a DFT paper, cell 3.190/5.189 as the Schulz and Thiemann refinement) and COD 1010168 (Juza and Hahn 1938, positions flagged calculated). COD 7234259 (Cai et al. 2015, X-ray, PLD film): Ga z 0.5912(2), N 0.9688(2), u 0.3776. phonondb mp-804 (PBEsol): u 0.3766. COD 1535443 (Miwa and Fukumoto 1993, LDA): 0.377. NCrystal with u 0.377 against the file at 293 K: |F|^2 of (101) d 2.439 Aa -2.7%, (201) -2.7%, (202) +2.4%, (004) +4.2%, (204) +4.4%. Coherent elastic cross section 0.3% rms, max 0.9%, total cross section 0.1% rms, max 0.4% near 5.2 Aa. COD 9008868 (Wyckoff 1963) has u 0.385, out of line with all others."
+  },
+  {
+   "what": "VDOS too soft at low energy (OCLIMAX processing), as found for AlN, MgO and GaSe.",
+   "evidence": "msd at 293.15 K (NCrystal): file Ga 0.003710, N 0.004197 Aa^2. phonondb mp-804 (phonopy, freq_min 0.05 THz, NAC, no imaginary modes): mesh 23x23x13 Ga 0.003387, N 0.003873, 29x29x15 0.003405, 0.003891, 41x41x21 0.003430, 0.003916, 51x51x27 0.003442, 0.003928 (file +7.8% and +6.8% against the finest, still rising about 0.35% per step). phonopy partial DOS through NCrystal: Ga 0.003485, N 0.003969. At 20 K: file 0.001276, 0.002418, phonondb 0.001248, 0.002391. Weight below 10 meV: file Ga 0.0162, N 0.0030, phonondb 0.0114, 0.0021 (1.4 times). Grid starts at 5.5 meV. Mean energies agree (file Ga 29.35, N 72.63 meV, phonondb 29.38, 72.31)."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) given with Kolesnikov as an author (Crossref: Cheng and Ramirez-Cuesta only), and that line exceeds 80 characters. phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20151124/d000/mp-804.html does not answer (now https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a). 'Structure converted with ncrystal_onlinedb2ncmat' is history. Structure reference is a DFT paper rather than a diffraction refinement. No common name (wurtzite). Claimed range 0 to 1900 K not checked: GaN decomposes at 1 bar (Karpinski et al. 1984, papers_wanted)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ga and N both on 2b (3m), U11=U22=2U12, U33 free. Only measured uij: COD 7234259 (Cai et al. 2015, X-ray, PLD film, temperature not given) with U12=0, which violates the site symmetry (as printed, Cartesian eigenvalues give Ga 0.96, N 1.0). Symmetrised (U12=U11/2): Ga 0.43, N 0.30, but each value is 0.002 to 0.004(1) Aa^2, so not significant, and Ueq (Ga 0.0023) is 30% below phonondb. Other COD Ga-N entries (live search on the mirror: 1010168, 1535443, 9008868, 9011658, 1536825 rock salt) have no displacement parameters. The single-crystal refinement of Schulz and Thiemann 1977 is not in COD (papers_wanted). phonondb mp-804 (PBEsol, 41x41x21 mesh, no imaginary modes): U33 > U11 for Ga, U33 < U11 for N, Ga 0.023, N 0.012 at 293.15 K, 0.017 and 0.003 at 20 K. Effect of these uij on the coherent elastic cross section 0.001% rms (earlier scan).",
+  "uij": [
+   {
+    "source": "COD 7234259 (X-ray, PLD film, T not given, U12 set to U11/2)",
+    "site": "Ga",
+    "anisotropy": 0.43
+   },
+   {
+    "source": "COD 7234259 (X-ray, PLD film, T not given, U12 set to U11/2)",
+    "site": "N",
+    "anisotropy": 0.3
+   },
+   {
+    "source": "phonondb mp-804 (PBEsol, 293.15 K)",
+    "site": "Ga",
+    "anisotropy": 0.023
+   },
+   {
+    "source": "phonondb mp-804 (PBEsol, 293.15 K)",
+    "site": "N",
+    "anisotropy": 0.012
+   },
+   {
+    "source": "phonondb mp-804 (PBEsol, 20 K)",
+    "site": "Ga",
+    "anisotropy": 0.017
+   },
+   {
+    "source": "phonondb mp-804 (PBEsol, 20 K)",
+    "site": "N",
+    "anisotropy": 0.003
+   }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from the phonopy files of phonondb mp-804 (2015 version), grid 5.5 to 91.5 meV. Against phonopy on phonondb mp-804 (current PBEsol version, same file as the MDR dataset, NAC, no imaginary modes): msd at 293.15 K file Ga 0.003710, N 0.004197 Aa^2, phonondb 0.003442, 0.003928 (51x51x27 mesh, still rising about 0.35% per step), file +7.8% and +6.8%. At 20 K file +2.2% and +1.1%. Mean energy file Ga 29.35, N 72.63 meV, phonondb 29.38, 72.31 meV. Excess file weight at low energy (below 10 meV 1.4 times phonondb). Harmonic Cv per mol GaN at 100, 200, 298.15 K: file 13.354, 26.672, 35.360, phonondb 13.209, 26.727, 35.447 J/(K mol). Entropy at 298.15 K: file 33.16, phonondb 32.92 J/(K mol). No measured Cp in hand: NIST-JANAF has no GaN table (checked Ga-001 to Ga-007 and the N tables), so the Cp check is open (Danilchenko et al. 2006, Sedmidubsky et al. 2009 requested). The measured phonon DOS (Nipko et al. 1998) is requested too.",
+ "validation": [
+  {
+   "data": "no GaN data in EXFOR: searched \\bGAN\\b, GA-N\\b, 31-GA-CMP, GALL.*NITR and NITRIDE with any process and energy. Only Ga metal at MeV (Meng 1983) and Si3N4 (Harvey 1991, Schmidt 2003)",
+   "source": "EXFOR 30735002, 13728004, 22806002 (MeV only)",
+   "access": "open"
+  },
+  {
+   "data": "Ga total cross section 0.47 to 10 eV, natural Ga metal, 4.6% above NCrystal free-atom Ga on average",
+   "source": "EXFOR 30756002 (Mayer et al. 1987)",
+   "access": "open"
+  },
+  {
+   "data": "Ga total cross section 1.26 and 5.19 eV (7.377, 7.089 b, 4.9% and 3.7% above NCrystal)",
+   "source": "EXFOR 21953008 (Koester et al. 1984)",
+   "access": "open"
+  },
+  {
+   "data": "Ga total cross section 0.78 to 10 eV (8.2% above NCrystal) and 2 to 10 eV (0.4% above)",
+   "source": "EXFOR 11670004 (Melkonian 1953), 21282010 (Merrison 1952)",
+   "access": "open"
+  },
+  {
+   "data": "N total cross section 0.38 to 9.6 eV, N2 gas, 0.8% below NCrystal free-atom N on average (0.12 to 5.5 eV: 0.9% above)",
+   "source": "EXFOR 13728002 (Harvey et al. 1991), 11150004 (Melkonian 1949)",
+   "access": "open"
+  },
+  {
+   "data": "phonon dispersion, partial DOS and uij of GaN (PBEsol)",
+   "source": "phonondb mp-804, https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a",
+   "access": "open"
+  },
+  {
+   "data": "measured position, cell and uij of a PLD film (u 0.3776, uij unusable)",
+   "source": "COD 7234259 (Cai et al., J. Mater. Chem. C 3 (2015) 5307)",
+   "access": "open"
+  },
+  {
+   "data": "measured cell, u and displacement parameters of GaN (single-crystal X-ray)",
+   "source": "Schulz and Thiemann, Solid State Commun. 23 (1977) 815, https://doi.org/10.1016/0038-1098(77)90959-0",
+   "access": "paper"
+  },
+  {
+   "data": "phonon density of states of GaN from inelastic neutron scattering",
+   "source": "Nipko et al., Appl. Phys. Lett. 73 (1998) 34, https://doi.org/10.1063/1.121714",
+   "access": "paper"
+  },
+  {
+   "data": "heat capacity of wurtzite GaN below 300 K",
+   "source": "Danilchenko et al., Appl. Phys. Lett. 89 (2006) 061901, https://doi.org/10.1063/1.2335373",
+   "access": "paper"
+  },
+  {
+   "data": "heat capacity of GaN from 2 to 300 K (relaxation calorimetry)",
+   "source": "Sedmidubsky et al., J. Therm. Anal. Calorim. 95 (2009) 403, https://doi.org/10.1007/s10973-008-9246-1",
+   "access": "paper"
+  }
+ ]
+}
