@@ -1,5 +1,11 @@
 {
- "papers_wanted": [],
+ "papers_wanted": [
+  {
+   "search": "Structural and thermal parameters for rutile and anatase, Howard Sabine Dickson",
+   "publication": "C. J. Howard, T. M. Sabine and F. Dickson, Acta Cryst. B 47 (1991) 462, doi:10.1107/S010876819100335X",
+   "need": "the neutron uij of rutile (Ueq Ti 0.0061 Aa^2, the main measured msd used to choose the VDOS), only seen through COD 9015662, whose uij columns are mixed up"
+  }
+ ],
  "questions": [
   "Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled phonondb (0.0119)? Old curves give 0.0166. MD at 300K with a universal machine-learned potential (MACE-MP-0b3, about 4 h) gets the TA band and Ti msd without a fit, but its optical modes are 4% soft: a candidate, not proposed. Its tools are pip installed (`build/tools/mlip`), not yet pinned in `tools.yml`: adopt?"
  ]
