@@ -239,7 +239,7 @@ index 7e73c1c..965950b 100644
 +     .0137522 .0101855 .00727971 .00498979 .00324091 .00196491 .00109527 .00055379
 +     .000251152 .000101241 3.60122e-05 1.12379e-05 3.06202e-06 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index c75a325..f789b75 100644
+index fac05da..de55daf 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -61,7 +61,7 @@ MgCO3_sg167_MagnesiumCarbonate.ncmat: identical
@@ -255,10 +255,10 @@ index c75a325..f789b75 100644
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 97 compared files identical.
-+All 96 compared files identical.
+-All 94 compared files identical.
++All 93 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 823149e..088c860 100755
+index 2f86409..bda193f 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

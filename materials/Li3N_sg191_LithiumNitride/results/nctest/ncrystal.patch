@@ -138,7 +138,7 @@ index 0ece94b..d14502f 100644
 +     .053646 .062508 .0664751 .0599604 .0629801 .0709531 .0914835 .163571 .333104
 +     .437308 .284251 .11014 .0333396 .00701901 .000675704 2.07773e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index b5202ef..72c89b8 100644
+index eb87052..5a66870 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -50,7 +50,7 @@ Kapton_C22H10N2O5.ncmat: identical
@@ -154,10 +154,10 @@ index b5202ef..72c89b8 100644
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 101 compared files identical.
-+All 100 compared files identical.
+-All 98 compared files identical.
++All 97 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index d3c73b7..a83da69 100755
+index 5d8b213..be296b5 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

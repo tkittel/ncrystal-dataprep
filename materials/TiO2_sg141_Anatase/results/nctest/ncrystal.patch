@@ -160,7 +160,7 @@ index a3777bb..7b46dfb 100644
 +     .0232068 .0250006 .0210634 .0128813 .00640782 .00263476 .000689542
 +     9.31701e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 72c89b8..86c41d8 100644
+index 5a66870..20baa41 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -108,7 +108,7 @@ Th3N4_sg166_ThoriumNitride.ncmat: identical
@@ -176,10 +176,10 @@ index 72c89b8..86c41d8 100644
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 100 compared files identical.
-+All 99 compared files identical.
+-All 97 compared files identical.
++All 96 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index a83da69..80f2a17 100755
+index be296b5..36a607f 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

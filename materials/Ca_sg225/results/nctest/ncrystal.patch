@@ -116,26 +116,26 @@ index fb44afa..0045142 100644
 +     .702841 .780674 .86599 1 .849423 .788871 .715953 .594807 .482905 .387428
 +     .240242 .122183 .0204241 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 5469cc3..d15a6ea 100644
+index 7391be0..fce5946 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -25,7 +25,7 @@ CaH2_sg62_CalciumHydride.ncmat: identical
  CaO2H2_sg164_CalciumHydroxide.ncmat: identical
  CaO_sg225_CalciumOxide.ncmat: identical
- CaSiO3_sg2_Wollastonite.ncmat: identical
+ CaSiO3_sg2_Wollastonite.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
 -Ca_sg225.ncmat: identical
 +Ca_sg225.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
  Ca_sg229_Calcium-gamma.ncmat: identical (incl. inelastic)
  CeO2_sg225_CeriumOxide.ncmat: identical
  Cr_sg229.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 124 compared files identical.
-+All 123 compared files identical.
+-All 117 compared files identical.
++All 116 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 8479da7..eb9cd8a 100755
+index f5ccf63..248d998 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

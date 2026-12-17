@@ -207,7 +207,7 @@ index ddadfd8..bb24b11 100644
 +     .0214073 .0174228 .0228707 .0279621 .0329793 .0379577 .0414904 .041359
 +     .0379999 .0311162 .0237141 .0157418 .0100252 .00625049 .00371577 .00168165 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index f5e4081..a5aec6c 100644
+index 927f166..db9415a 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -117,7 +117,7 @@ UO2_sg225_UraniumDioxide.ncmat: identical (incl. inelastic)
@@ -216,17 +216,17 @@ index f5e4081..a5aec6c 100644
  Xe_Gas_STP.ncmat: identical
 -Y2O3_sg206_Yttrium_Oxide.ncmat: identical
 +Y2O3_sg206_Yttrium_Oxide.ncmat: excluded (structure changed and uij added for release 5.0.0)
- Y2SiO5_sg15_YSO.ncmat: identical
+ Y2SiO5_sg15_YSO.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Y3Al5O12_sg230_YAG.ncmat: identical
  Y_sg194.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 118 compared files identical.
-+All 117 compared files identical.
+-All 111 compared files identical.
++All 110 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 3d0affd..3f7e691 100755
+index 08392c1..d30de37 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -238,3 +238,16 @@ index 3d0affd..3f7e691 100755
      'Tm2O3_sg206_ThuliumOxide.ncmat':
      'positions changed and uij added for release 5.0.0',
      'Lu2O3_sg206_LutetiumOxide.ncmat':
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index 247e670..3ef7542 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -82,7 +82,7 @@ stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calcu
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5, limit 5592 bytes: The list of HKL planes would need more than the allowed 0.005592 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5 (without space group), limit 14768 bytes: The list of HKL planes would need more than the allowed 0.014768 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
+ fillhkl_p1.ncmat;dcutoff=0.8: 4313 families, estimated 4389 (210677 bytes, 448 microseconds)
+-stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat;dcutoff=0.2: 11880 families, estimated 13151 (631252 bytes, 5366 microseconds)
++stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat;dcutoff=0.2: 11684 families, estimated 13007 (624321 bytes, 5307 microseconds)
+ stdlib::Y3Al5O12_sg230_YAG.ncmat;dcutoff=0.2: 8148 families, estimated 9439 (453091 bytes, 7703 microseconds)
+ stdlib::Lu2SiO5_sg15.ncmat;dcutoff=0.2: 43819 families, estimated 53783 (2581573 bytes, 7745 microseconds)
+ stdlib::CaSiO3_sg2_Wollastonite.ncmat;dcutoff=0.25: 47530 families, estimated 53324 (2559554 bytes, 3039 microseconds)

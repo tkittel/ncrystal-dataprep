@@ -158,7 +158,7 @@ index 1072624..565fee6 100644
 +     .0123803 .0101481 .00671696 .00604181 .00628039 .00537065 .00553188 .00610697
 +     .00591019 .00598776 .00546539 .0032494 .00104514 .0001547 8.96085e-06 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 8757ace..d000772 100644
+index 226016b..516898e 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -107,7 +107,7 @@ Sr_sg225.ncmat: identical
@@ -174,10 +174,10 @@ index 8757ace..d000772 100644
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 104 compared files identical.
-+All 103 compared files identical.
+-All 101 compared files identical.
++All 100 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index f80c8cd..182a339 100755
+index 1fb2872..bc06308 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -186,9 +186,9 @@ index f80c8cd..182a339 100755
  excluded_files = {
 +    'TiO2_sg136_Rutile.ncmat':
 +    'uij and header for release 5.0.0',
-     'HfO2_sg14_HafniumOxide.ncmat':
-     'refined cell, positions and uij for release 5.0.0',
-     'Mg2SiO4_sg62_MagnesiumSilicate.ncmat':
+     'PbO-beta_sg57_Massicot.ncmat':
+     'refined cell and positions and uij for release 5.0.0',
+     'PbF2-beta_sg225_BetaLeadFlouride.ncmat':
 diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
 index e98edf8..55a9503 100644
 --- a/tests/scripts/vdosregularise.log

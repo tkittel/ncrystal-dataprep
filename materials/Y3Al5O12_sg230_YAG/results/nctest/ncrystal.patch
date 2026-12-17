@@ -195,7 +195,7 @@ index 100f0ee..f701484 100644
 +     .001594 .00112269 .000670139 .000461701 .000446012 .000649778 .00145068
 +     .00276508 .00301026 .00156627 .000363971 3.89852e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 9b00c90..87858a5 100644
+index 0cbe628..10ca4fe 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -119,7 +119,7 @@ W_sg229.ncmat: identical
@@ -208,13 +208,13 @@ index 9b00c90..87858a5 100644
  ZnF2_sg136_ZincFlouride.ncmat: identical
  ZnO_sg186_ZincOxide.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 115 compared files identical.
-+All 114 compared files identical.
+-All 109 compared files identical.
++All 108 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 0721ac5..1007f85 100755
+index 53a3974..5d841b5 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -223,6 +223,6 @@ index 0721ac5..1007f85 100755
  excluded_files = {
 +    'Y3Al5O12_sg230_YAG.ncmat':
 +    'uij added for release 5.0.0',
-     'Y2SiO5_sg15_YSO.ncmat':
-     'measured cell, positions and uij for release 5.0.0',
      'SiC-beta_sg216_BetaSiliconCarbide.ncmat':
+     'room temperature lattice parameter for release 5.0.0',
+     'Y2O3_sg206_Yttrium_Oxide.ncmat':

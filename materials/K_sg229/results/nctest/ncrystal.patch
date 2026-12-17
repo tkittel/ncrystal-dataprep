@@ -136,7 +136,7 @@ index 9840ca8..8c2b920 100644
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 0a0bf21..c4e3635 100644
+index 5d3a2cb..cd4fcde 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -45,7 +45,7 @@ Ho2O3_sg206_HolmiumOxide.ncmat: identical
@@ -149,13 +149,13 @@ index 0a0bf21..c4e3635 100644
  Kr_Gas_STP.ncmat: identical
  LaBr3_sg176_LanthanumBromide.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 126 compared files identical.
-+All 125 compared files identical.
+-All 119 compared files identical.
++All 118 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 5b943b8..96bf305 100755
+index f22e7eb..e7972a8 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

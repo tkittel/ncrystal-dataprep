@@ -161,26 +161,26 @@ index f6ca9e1..f3e870a 100644
 +     .538523 .482535 .413079 .375545 .338463 .265054 .173326 .0938091 .0392225
 +     .0113121 .00205585 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 86f0b88..5e830d0 100644
+index fb94fde..f694df4 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -41,7 +41,7 @@ Ge3Bi4O12_sg220_BismuthGermanate.ncmat: identical
  Ge_sg227.ncmat: identical
  He_Gas_STP.ncmat: identical
- HfO2_sg14_HafniumOxide.ncmat: identical
+ HfO2_sg14_HafniumOxide.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
 -Ho2O3_sg206_HolmiumOxide.ncmat: identical
 +Ho2O3_sg206_HolmiumOxide.ncmat: excluded (uij added for release 5.0.0)
  KBr_sg225_PotassiumBromide.ncmat: identical
  KF_sg225_PotassiumFlouride.ncmat: identical
  KOH_sg4_PotassiumHydroxide.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 121 compared files identical.
-+All 120 compared files identical.
+-All 114 compared files identical.
++All 113 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 6a267c3..510f567 100755
+index ed33713..24a6ba8 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

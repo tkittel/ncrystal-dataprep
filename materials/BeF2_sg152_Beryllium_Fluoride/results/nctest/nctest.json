@@ -1,9 +1,11 @@
 {
- "key": "8fb8af2e8a66a272513a48f16e2e4f86823b395520c7fc6a220fee1b37463786",
- "ncrystal_commit": "0a7a97b5f5fdb8f16d4b344ac732c52078ae75c2",
+ "key": "66d450c7679ee11d779fe5c05daa318eb337f037a84796c35e8e94b7a28456af",
+ "ncrystal_commit": "7aaef2e6ee135eb9eaee1d3188155d4eb2c2f757",
  "updated_logs": [
   "tests/scripts/refnc4d4.py",
   "tests/scripts/refnc4d4.log"
  ],
- "failures": []
+ "failures": [
+  "sb_nctestapps_testfillhkl"
+ ]
 }

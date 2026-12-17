@@ -217,12 +217,12 @@ index a4e58c3..2e86a36 100644
 +     .0261142 .0243865 .020171 .0148757 .00983523 .00585049 .00313441 .00151026
 +     .000652191 .000251226 0
 diff --git a/tests/scripts/detect.log b/tests/scripts/detect.log
-index d832cde..31c4217 100644
+index e665672..31c4217 100644
 --- a/tests/scripts/detect.log
 +++ b/tests/scripts/detect.log
 @@ -1,17 +1,21 @@
  CaO2H2_sg164_CalciumHydroxide.ncmat;temp=3000K
--NCrystal WARNING: VDOS expansion could only reach Emax=2.54993eV and not the target Emax=5eV
+-NCrystal WARNING: VDOS expansion could only reach Emax=2.57569eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=3.08645eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=1.54272eV and not the target Emax=5eV
     ['coh_elas', 'incoh_elas', 'inelas']
@@ -246,7 +246,7 @@ index d832cde..31c4217 100644
     cohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;incoh_elas=0;inelas=0;sans=0;temp=2000;vdoslux=1
     incohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;coh_elas=0;inelas=0;sans=0;temp=2000;vdoslux=1
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 1e0adf3..c75a325 100644
+index 7b0a7f6..fac05da 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -22,7 +22,7 @@ C_sg227_Diamond.ncmat: identical
@@ -256,16 +256,16 @@ index 1e0adf3..c75a325 100644
 -CaO2H2_sg164_CalciumHydroxide.ncmat: identical
 +CaO2H2_sg164_CalciumHydroxide.ncmat: excluded (uij and header for release 5.0.0)
  CaO_sg225_CalciumOxide.ncmat: identical
- CaSiO3_sg2_Wollastonite.ncmat: identical
+ CaSiO3_sg2_Wollastonite.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Ca_sg225.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 98 compared files identical.
-+All 97 compared files identical.
+-All 95 compared files identical.
++All 94 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 19fce1a..823149e 100755
+index 83f2a70..2f86409 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

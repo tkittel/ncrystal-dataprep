@@ -209,9 +209,11 @@ The state of the materials, and what awaits the maintainer.
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take
   non-JPEG images and a target colour. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
-- The NCrystal development branch is removing the embedded dcutoff of 7
-  stdlib files (CaSiO3, HfO2, Lu2SiO5, Mg2SiO4, Y2SiO5, ZrF4-beta, ZrO2).
-  Ours no longer have it.
-  Once that lands: move the NCrystal base to it, rerun nctest, redeliver.
+- Delivery blocked: with NCrystal 4.4.7, `testfillhkl` (new tests of the
+  automatic dcutoff) assumes stdlib files without uij. It fails with our
+  YAG (omitted Bragg fraction estimate 3 to 10 times too conservative,
+  below its minimum ratio 0.5), CaO2H2 (the same) and SiO2-alpha (its
+  direct |F|^2 uses the isotropic msd). The maintainer decides: change
+  the NCrystal test (a new patch here) or the estimate upstream.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

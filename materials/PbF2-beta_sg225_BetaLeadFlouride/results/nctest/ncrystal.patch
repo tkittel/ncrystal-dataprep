@@ -176,7 +176,7 @@ index 3fdcc60..1170941 100644
 +     .000285794 .000112167 3.37462e-05 7.6108e-06 1.26373e-06 1.52241e-07
 +     1.31504e-08 8.04079e-10 3.22713e-11 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 41983f1..9489e8c 100644
+index 1b272dc..070669a 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -80,7 +80,7 @@ Nylon610_C16H30N2O2.ncmat: identical
@@ -189,13 +189,13 @@ index 41983f1..9489e8c 100644
  PbO-beta_sg57_Massicot.ncmat: identical
  PbS_sg225_LeadSulfide.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 109 compared files identical.
-+All 108 compared files identical.
+-All 103 compared files identical.
++All 102 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index ed14f6e..fb0a97d 100755
+index 68a4163..4fe334b 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

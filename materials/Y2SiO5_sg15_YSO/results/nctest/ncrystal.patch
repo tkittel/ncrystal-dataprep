@@ -1,5 +1,5 @@
 diff --git a/data/Y2SiO5_sg15_YSO.ncmat b/data/Y2SiO5_sg15_YSO.ncmat
-index e1b7f7c..d6c89f2 100644
+index 3c20b0e..d6c89f2 100644
 --- a/data/Y2SiO5_sg15_YSO.ncmat
 +++ b/data/Y2SiO5_sg15_YSO.ncmat
 @@ -1,18 +1,29 @@
@@ -39,7 +39,7 @@ index e1b7f7c..d6c89f2 100644
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -20,92 +31,96 @@ NCMAT v8
+@@ -20,89 +31,96 @@ NCMAT v8
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -57,9 +57,7 @@ index e1b7f7c..d6c89f2 100644
 +#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +#       Chemical Theory and Computation 16 (2020) 5212,
 +#       https://doi.org/10.1021/acs.jctc.0c00569
- #
--# Due to the low symmetry, we increase the dcutoff value slightly to keep the
--# number of hkl families more manageable: NCRYSTALMATCFG[dcutoff=0.3]
++#
 +# The shapes of the anisotropic displacements (uij) were calculated with
 +# Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
 +# later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -215,32 +213,28 @@ index e1b7f7c..d6c89f2 100644
 +     .000221408 .000177438 .000128317 7.42777e-05 2.92365e-05 6.66887e-06
 +     7.82536e-07 4.39663e-08 0
 diff --git a/tests/scripts/isomacroxstable.log b/tests/scripts/isomacroxstable.log
-index 8f5d5f7..97052b3 100644
+index e139377..8b492b0 100644
 --- a/tests/scripts/isomacroxstable.log
 +++ b/tests/scripts/isomacroxstable.log
 @@ -47,9 +47,9 @@ stdlib::Polyethylene_CH2.ncmat;knllux=3
     processes: AbsOOV ElIncScatter SABScatter
-    first: (0 Aa, 1.80525/cm) last: (500 Aa, 127.876/cm)
+    first: (0 Aa, 1.80525/cm) last: (500 Aa, 127.887/cm)
  stdlib::Y2SiO5_sg15_YSO.ncmat
--   ndiscontinuities=12114 tol=0.0001 wlmax=500 maxrelerr<tol: OK
-+   ndiscontinuities=14552 tol=0.0001 wlmax=500 maxrelerr<tol: OK
+-   ndiscontinuities=13828 tol=0.0001 wlmax=500 maxrelerr<tol: OK
++   ndiscontinuities=14551 tol=0.0001 wlmax=500 maxrelerr<tol: OK
     processes: AbsOOV ElIncScatter PowderBragg SABScatter
--   first: (0 Aa, 0.321785/cm) last: (500 Aa, 8.31419/cm)
-+   first: (0 Aa, 0.335877/cm) last: (500 Aa, 8.67726/cm)
+-   first: (0 Aa, 0.321785/cm) last: (500 Aa, 8.31432/cm)
++   first: (0 Aa, 0.335877/cm) last: (500 Aa, 8.67755/cm)
  stdlib::B4C_sg166_BoronCarbide.ncmat
     ndiscontinuities=903 tol=0.0001 wlmax=500 maxrelerr<tol: OK
     processes: AbsOOV ElIncScatter PowderBragg VDOSDebyeGroupScatter
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 8428f4a..7becfcc 100644
+index ef4cb19..3868a3d 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
-@@ -912,23 +912,31 @@ OUTFILE># ncmat2hklversion 3
- OUTFILE>#
+@@ -886,19 +886,30 @@ OUTFILE>#
  OUTFILE># orighdr : Original file had the following comments at the top:
  OUTFILE># orighdr :
--OUTFILE># orighdr : (note the ncrystalmatcfg statement is disabled in this
--OUTFILE># orighdr :  reproduction by adding "<disable>" around it)
--OUTFILE># orighdr :
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
 +OUTFILE># orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
@@ -276,7 +270,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># orighdr : #
  OUTFILE># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  OUTFILE># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -936,15 +944,19 @@ OUTFILE># orighdr : #
+@@ -906,12 +917,19 @@ OUTFILE># orighdr : #
  OUTFILE># orighdr : # References:
  OUTFILE># orighdr : #  [1]: "First principles phonon calculations in materials science",
  OUTFILE># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -294,9 +288,7 @@ index 8428f4a..7becfcc 100644
 +OUTFILE># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +OUTFILE># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +OUTFILE># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
- OUTFILE># orighdr : #
--OUTFILE># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
--OUTFILE># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.3]
++OUTFILE># orighdr : #
 +OUTFILE># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +OUTFILE># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
 +OUTFILE># orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -304,7 +296,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># orighdr : #
  OUTFILE>#
  OUTFILE>#
-@@ -954,17 +966,17 @@ OUTFILE># temperature 293.15 [kelvin]
+@@ -921,17 +939,17 @@ OUTFILE># temperature 293.15 [kelvin]
  OUTFILE>#
  OUTFILE># spacegroup 15
  OUTFILE># spacegroup_setting 15:b1
@@ -329,7 +321,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># weight 2287.1497159104 [g/mol of entire unit cell]
  OUTFILE># average_mass 35.736714311099 [average atomic g/mol]
  OUTFILE>#
-@@ -985,64 +997,61 @@ OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -952,61 +970,58 @@ OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
  OUTFILE># unit_F2 barn
  OUTFILE>#
  OUTFILE>#   h   k   l  j                d               F2
@@ -339,7 +331,6 @@ index 8428f4a..7becfcc 100644
 -OUTFILE>    2   0  -2  2      5.146541913     0.3968263152
 -OUTFILE>    0   0   2  2        4.4699505      2.842139941
 -OUTFILE>    1   1   1  4       4.46602879      1.266559704
--OUTFILE>    1   1  -2  4      4.126364622    0.03070206477
 -OUTFILE>    3   1  -1  4      3.948574776      27.40506093
 -OUTFILE>    3   1  -2  4      3.707969124      51.59640684
 -OUTFILE>    4   0  -2  2      3.579373165       197.454672
@@ -367,7 +358,6 @@ index 8428f4a..7becfcc 100644
 -OUTFILE>    3   1  -4  4      2.461879436      6.334772029
 -OUTFILE>    2   2  -3  4      2.449742625      13.10754534
 -OUTFILE>    1   1   3  4      2.428716665      11.75130456
--OUTFILE>    6   0  -2  2      2.418661398    0.07852046483
 -OUTFILE>    5   1   0  4      2.320231476      4.643208205
 -OUTFILE>    4   2  -3  4      2.308571053      8.689544779
 -OUTFILE>    3   1   2  4      2.303243634      254.7140976
@@ -385,7 +375,6 @@ index 8428f4a..7becfcc 100644
 -OUTFILE>    4   0   2  2      2.074285564      44.82726861
 -OUTFILE>    2   2  -4  4      2.063182311      91.96517722
 -OUTFILE>    3   3  -1  4      2.061254285      17.37868731
--OUTFILE>    4   2  -4  4       2.05572564     0.1972736296
 -OUTFILE>    6   0   0  2      2.055573375      66.26250529
 -OUTFILE>    4   2   1  4      2.033213329      12.52677868
 -OUTFILE>    3   3  -2  4      2.024623029       12.0010346
@@ -397,7 +386,6 @@ index 8428f4a..7becfcc 100644
 +OUTFILE>    2   0  -2  2       5.07864723      0.932655098
 +OUTFILE>    0   0   2  2       4.40438702      3.073400535
 +OUTFILE>    1   1   1  4      4.398567918      1.566396177
-+OUTFILE>    1   1  -2  4      4.063402045    0.02889244177
 +OUTFILE>    3   1  -1  4      3.897214959       27.9629471
 +OUTFILE>    3   1  -2  4      3.658355547      45.14046175
 +OUTFILE>    4   0  -2  2      3.538688674      190.9764949
@@ -417,7 +405,6 @@ index 8428f4a..7becfcc 100644
 +OUTFILE>    5   1  -2  4      2.646853288      2.522485756
 +OUTFILE>    2   2   1  4      2.597381316      10.41933611
 +OUTFILE>    2   0  -4  2      2.550650882      3.804524729
-+OUTFILE>    5   1  -1  4      2.550588088     0.2044387477
 +OUTFILE>    4   0  -4  2      2.539323615      5.584766201
 +OUTFILE>    5   1  -3  4      2.519480377      4.628911248
 +OUTFILE>    4   2  -2  4      2.436791831      27.61774243
@@ -444,17 +431,16 @@ index 8428f4a..7becfcc 100644
 +OUTFILE>    2   2  -4  4      2.031701022      107.6610326
 +OUTFILE>    6   0   0  2      2.031123339      57.48017345
 +OUTFILE>    3   3  -1  4      2.028845445      17.93065848
-+OUTFILE>    4   2  -4  4      2.025962383    0.00616529493
 +OUTFILE>    4   2   1  4      2.004484534      13.93034395
  ===================================================================================================================================
  
  ====================================================================================================
-@@ -1054,13 +1063,13 @@ OUTFILE>    3   1  -5  4      2.005379573      19.06392835
+@@ -1018,13 +1033,13 @@ OUTFILE>    3   1  -5  4      2.005379573      19.06392835
  ====================================================================================================
  
  
--NCrystal: Normalising provided HKL list with 58 entries
-+NCrystal: Normalising provided HKL list with 55 entries
+-NCrystal: Normalising provided HKL list with 55 entries
++NCrystal: Normalising provided HKL list with 52 entries
  ----------------------------------------------------------------------------------------------------
  ------------------------------------   NCrystal Material Info   ------------------------------------
  ----------------------------------------------------------------------------------------------------
@@ -465,7 +451,7 @@ index 8428f4a..7becfcc 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -1075,16 +1084,16 @@ Averaged quantities:
+@@ -1039,16 +1054,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -486,7 +472,7 @@ index 8428f4a..7becfcc 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
-@@ -1101,24 +1110,24 @@ HKL info type: SymEqvGroup
+@@ -1065,24 +1080,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -496,14 +482,14 @@ index 8428f4a..7becfcc 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
 -  3   1   0    3.52302    4      12.471     (3,1,0) (3,-1,0)
 -  0   2   0    3.41769    2    0.358728     (0,2,0)
 -  1   1   2     3.2055    4    0.226699     (1,1,2) (1,-1,2)
--  <<<SNIPPED 41 LINES, MD5=2aac6fafb9dd3d84fc944d0fcb8a9964>>>
+-  0   2   1    3.19236    4     134.412     (0,2,1) (0,2,-1)
+-  <<<SNIPPED 38 LINES, MD5=2fc43b6bdf303a3b084c1b6cb5d30aa8>>>
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
 -  5   1   1    2.01413    4      118.25     (5,1,1) (5,-1,1)
@@ -514,40 +500,36 @@ index 8428f4a..7becfcc 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
 +  3   1   0    3.47656    4      12.352     (3,1,0) (3,-1,0)
 +  0   2   0     3.3605    2    0.742759     (0,2,0)
 +  1   1   2     3.1579    4    0.335882     (1,1,2) (1,-1,2)
-+  <<<SNIPPED 38 LINES, MD5=24f006729289fb71de1592e07b542ac4>>>
++  0   2   1    3.13978    4     123.132     (0,2,1) (0,2,-1)
++  <<<SNIPPED 35 LINES, MD5=e55aa4958cf1b5bf97aaf3a0694db3bf>>>
++  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1130,9 +1139,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -1094,9 +1109,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
--PowderBragg(nplanes=58;2dmax=12.3334Aa;max_contrib=3.14894barn)
-+PowderBragg(nplanes=55;2dmax=12.1867Aa;max_contrib=3.16251barn)
+-PowderBragg(nplanes=55;2dmax=12.3334Aa;max_contrib=3.14879barn)
++PowderBragg(nplanes=52;2dmax=12.1867Aa;max_contrib=3.16207barn)
  XS max-abs-diff converted laz vs. original < 1e-07?: yes
--SCBragg(nfamilies=58;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
-+SCBragg(nfamilies=55;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
+-SCBragg(nfamilies=55;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
++SCBragg(nfamilies=52;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
-@@ -1156,23 +1165,31 @@ OUTFILE># ncmat2hklversion 3
- OUTFILE>#
+@@ -1121,19 +1136,30 @@ OUTFILE>#
  OUTFILE># orighdr : Original file had the following comments at the top:
  OUTFILE># orighdr :
--OUTFILE># orighdr : (note the ncrystalmatcfg statement is disabled in this
--OUTFILE># orighdr :  reproduction by adding "<disable>" around it)
--OUTFILE># orighdr :
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
 +OUTFILE># orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
@@ -583,7 +565,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># orighdr : #
  OUTFILE># orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  OUTFILE># orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -1180,15 +1197,19 @@ OUTFILE># orighdr : #
+@@ -1141,12 +1167,19 @@ OUTFILE># orighdr : #
  OUTFILE># orighdr : # References:
  OUTFILE># orighdr : #  [1]: "First principles phonon calculations in materials science",
  OUTFILE># orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -601,9 +583,7 @@ index 8428f4a..7becfcc 100644
 +OUTFILE># orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +OUTFILE># orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +OUTFILE># orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
- OUTFILE># orighdr : #
--OUTFILE># orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
--OUTFILE># orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.3]
++OUTFILE># orighdr : #
 +OUTFILE># orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +OUTFILE># orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
 +OUTFILE># orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -611,7 +591,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># orighdr : #
  OUTFILE>#
  OUTFILE>#
-@@ -1198,17 +1219,17 @@ OUTFILE># temperature 293.15 [kelvin]
+@@ -1156,17 +1189,17 @@ OUTFILE># temperature 293.15 [kelvin]
  OUTFILE>#
  OUTFILE># spacegroup 15
  OUTFILE># spacegroup_setting 15:b1
@@ -636,7 +616,7 @@ index 8428f4a..7becfcc 100644
  OUTFILE># weight 2287.1497159104 [g/mol of entire unit cell]
  OUTFILE># average_mass 35.736714311099 [average atomic g/mol]
  OUTFILE>#
-@@ -1229,28 +1250,16 @@ OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
+@@ -1187,34 +1220,16 @@ OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
  OUTFILE># unit_F2 barn
  OUTFILE>#
  OUTFILE>#   h   k   l  j                d               F2
@@ -657,7 +637,13 @@ index 8428f4a..7becfcc 100644
 -OUTFILE>    1   1   1  1       4.46602879      1.266559704
 -OUTFILE>   -1  -1  -1  1       4.46602879      1.266559704
 -OUTFILE>    1  -1   1  1       4.46602879      1.266559704
--OUTFILE>    <<<SNIPPED 183 LINES, MD5=f41a023a06f840d015620bced31617fe>>>
+-OUTFILE>   -1   1  -1  1       4.46602879      1.266559704
+-OUTFILE>    3   1  -1  1      3.948574776      27.40506093
+-OUTFILE>   -3  -1   1  1      3.948574776      27.40506093
+-OUTFILE>    3  -1  -1  1      3.948574776      27.40506093
+-OUTFILE>   -3   1   1  1      3.948574776      27.40506093
+-OUTFILE>    3   1  -2  1      3.707969124      51.59640684
+-OUTFILE>    <<<SNIPPED 167 LINES, MD5=ea4daa5a885d126cf467814344856662>>>
 -OUTFILE>    3   1  -5  1      2.005379573      19.06392835
 -OUTFILE>   -3  -1   5  1      2.005379573      19.06392835
 -OUTFILE>    3  -1  -5  1      2.005379573      19.06392835
@@ -667,7 +653,7 @@ index 8428f4a..7becfcc 100644
 +OUTFILE>    1   1   0  1       5.88531285      4.253034808
 +OUTFILE>   -1  -1   0  1       5.88531285      4.253034808
 +OUTFILE>    1  -1   0  1       5.88531285      4.253034808
-+OUTFILE>    <<<SNIPPED 183 LINES, MD5=3fd56b79ebb5f2316824c2017d532dcc>>>
++OUTFILE>    <<<SNIPPED 171 LINES, MD5=efa76ab6ce8aa6c978523b996f19b223>>>
 +OUTFILE>    4   2   1  1      2.004484534      13.93034395
 +OUTFILE>   -4  -2  -1  1      2.004484534      13.93034395
 +OUTFILE>    4  -2   1  1      2.004484534      13.93034395
@@ -675,12 +661,12 @@ index 8428f4a..7becfcc 100644
  ===================================================================================================================================
  
  ====================================================================================================
-@@ -1262,13 +1271,13 @@ OUTFILE>   -3   1   5  1      2.005379573      19.06392835
+@@ -1226,13 +1241,13 @@ OUTFILE>   -3   1   5  1      2.005379573      19.06392835
  ====================================================================================================
  
  
--NCrystal: Trimming and normalising provided HKL list from 204 to 58 entries
-+NCrystal: Trimming and normalising provided HKL list from 192 to 55 entries
+-NCrystal: Trimming and normalising provided HKL list from 194 to 55 entries
++NCrystal: Trimming and normalising provided HKL list from 180 to 52 entries
  ----------------------------------------------------------------------------------------------------
  ------------------------------------   NCrystal Material Info   ------------------------------------
  ----------------------------------------------------------------------------------------------------
@@ -691,7 +677,7 @@ index 8428f4a..7becfcc 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -1283,16 +1292,16 @@ Averaged quantities:
+@@ -1247,16 +1262,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -712,7 +698,7 @@ index 8428f4a..7becfcc 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
-@@ -1309,24 +1318,24 @@ HKL info type: SymEqvGroup
+@@ -1273,24 +1288,24 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -722,14 +708,14 @@ index 8428f4a..7becfcc 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
 -  3   1   0    3.52302    4      12.471     (3,1,0) (3,-1,0)
 -  0   2   0    3.41769    2    0.358728     (0,2,0)
 -  1   1   2     3.2055    4    0.226699     (1,1,2) (1,-1,2)
--  <<<SNIPPED 41 LINES, MD5=2aac6fafb9dd3d84fc944d0fcb8a9964>>>
+-  0   2   1    3.19236    4     134.412     (0,2,1) (0,2,-1)
+-  <<<SNIPPED 38 LINES, MD5=2fc43b6bdf303a3b084c1b6cb5d30aa8>>>
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
 -  5   1   1    2.01413    4      118.25     (5,1,1) (5,-1,1)
@@ -740,47 +726,47 @@ index 8428f4a..7becfcc 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
 +  3   1   0    3.47656    4      12.352     (3,1,0) (3,-1,0)
 +  0   2   0     3.3605    2    0.742759     (0,2,0)
 +  1   1   2     3.1579    4    0.335882     (1,1,2) (1,-1,2)
-+  <<<SNIPPED 38 LINES, MD5=24f006729289fb71de1592e07b542ac4>>>
++  0   2   1    3.13978    4     123.132     (0,2,1) (0,2,-1)
++  <<<SNIPPED 35 LINES, MD5=e55aa4958cf1b5bf97aaf3a0694db3bf>>>
++  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1338,9 +1347,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -1302,9 +1317,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
--PowderBragg(nplanes=58;2dmax=12.3334Aa;max_contrib=3.14894barn)
-+PowderBragg(nplanes=55;2dmax=12.1867Aa;max_contrib=3.16251barn)
+-PowderBragg(nplanes=55;2dmax=12.3334Aa;max_contrib=3.14879barn)
++PowderBragg(nplanes=52;2dmax=12.1867Aa;max_contrib=3.16207barn)
  XS max-abs-diff converted lau vs. original < 1e-07?: yes
--SCBragg(nfamilies=58;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
-+SCBragg(nfamilies=55;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
+-SCBragg(nfamilies=55;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
++SCBragg(nfamilies=52;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
  SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index f0929c3..d292f3e 100644
+index 6bdae6b..d6b4701 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -10,7 +10,7 @@ NCrystal: Wrote tmp_redirected_output.txt
  NCrystal: Normalising provided HKL list with 47 entries
  PbO laz from NCrystal <= 4.4: setting 129:1
  NCrystal: Wrote tmp_redirected_output.txt
--NCrystal: Normalising provided HKL list with 58 entries
-+NCrystal: Normalising provided HKL list with 55 entries
+-NCrystal: Normalising provided HKL list with 55 entries
++NCrystal: Normalising provided HKL list with 52 entries
  YSO laz without field: setting None
  YSO laz without field, all angles 90: NCBadInput: The space group setting is unknown, and the unit cell can be given in settings of space group 15 with different symmetry-equivalent reflections (15:b1, 15:b2, 15:b3, 15:-b1, 15:-b2, 15:-b3, 15:c1, 15:c2, 15:c3, 15:-c1, 15:-c2, 15:-c3, 15:a1, 15:a2, 15:a3, 15:-a1, 15:-a2, 15:-a3)
  NCrystal: Wrote tmp_redirected_output.txt
-@@ -633,7 +633,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+@@ -618,7 +618,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  ----------------------------------------------------------------------------------------------------
  Data source: stdlib::Y2SiO5_sg15_YSO.ncmat
  ----------------------------------------------------------------------------------------------------
@@ -789,7 +775,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -648,16 +648,16 @@ Averaged quantities:
+@@ -633,16 +633,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -810,7 +796,7 @@ index f0929c3..d292f3e 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Atom positions in unit cell (total 64):
-@@ -666,70 +666,70 @@ Atom positions in unit cell (total 64):
+@@ -651,70 +651,70 @@ Atom positions in unit cell (total 64):
       16 Y  positions [T_Debye=264.529K, MSD=0.00701119Aa^2]
  ----------------------------------------------------------------------------------------------------
  Atomic sites and positions:
@@ -945,7 +931,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
     type: S(alpha,beta) [from VDOS]
-@@ -748,64 +748,61 @@ HKL info type: SymEqvGroup
+@@ -733,61 +733,58 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -955,7 +941,6 @@ index f0929c3..d292f3e 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
@@ -983,7 +968,6 @@ index f0929c3..d292f3e 100644
 -  3   1  -4    2.46188    4     6.33477     (3,1,-4) (3,-1,-4)
 -  2   2  -3    2.44974    4     13.1075     (2,2,-3) (2,-2,-3)
 -  1   1   3    2.42872    4     11.7513     (1,1,3) (1,-1,3)
--  6   0  -2    2.41866    2   0.0785205     (6,0,-2)
 -  5   1   0    2.32023    4     4.64321     (5,1,0) (5,-1,0)
 -  4   2  -3    2.30857    4     8.68954     (4,2,-3) (4,-2,-3)
 -  3   1   2    2.30324    4     254.714     (3,1,2) (3,-1,2)
@@ -1001,7 +985,6 @@ index f0929c3..d292f3e 100644
 -  4   0   2    2.07429    2     44.8273     (4,0,2)
 -  2   2  -4    2.06318    4     91.9652     (2,2,-4) (2,-2,-4)
 -  3   3  -1    2.06125    4     17.3787     (3,3,-1) (3,-3,-1)
--  4   2  -4    2.05573    4    0.197274     (4,2,-4) (4,-2,-4)
 -  6   0   0    2.05557    2     66.2625     (6,0,0)
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
@@ -1013,7 +996,6 @@ index f0929c3..d292f3e 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
@@ -1033,7 +1015,6 @@ index f0929c3..d292f3e 100644
 +  5   1  -2    2.64685    4     2.52249     (5,1,-2) (5,-1,-2)
 +  2   2   1    2.59738    4     10.4193     (2,2,1) (2,-2,1)
 +  2   0  -4    2.55065    2     3.80452     (2,0,-4)
-+  5   1  -1    2.55059    4    0.204439     (5,1,-1) (5,-1,-1)
 +  4   0  -4    2.53932    2     5.58477     (4,0,-4)
 +  5   1  -3    2.51948    4     4.62891     (5,1,-3) (5,-1,-3)
 +  4   2  -2    2.43679    4     27.6177     (4,2,-2) (4,-2,-2)
@@ -1060,27 +1041,22 @@ index f0929c3..d292f3e 100644
 +  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -818,7 +815,7 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -800,7 +797,7 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  
  
  NCrystal: Wrote tmp_redirected_output.txt
--NCrystal: Normalising provided HKL list with 58 entries
-+NCrystal: Normalising provided HKL list with 55 entries
+-NCrystal: Normalising provided HKL list with 55 entries
++NCrystal: Normalising provided HKL list with 52 entries
  Space group setting preserved by laz: 15:b1
  # File created by NCrystal v<current>
  #
-@@ -830,23 +827,31 @@ Space group setting preserved by laz: 15:b1
- #
+@@ -813,19 +810,30 @@ Space group setting preserved by laz: 15:b1
  # orighdr : Original file had the following comments at the top:
  # orighdr :
--# orighdr : (note the ncrystalmatcfg statement is disabled in this
--# orighdr :  reproduction by adding "<disable>" around it)
--# orighdr :
  # orighdr : #
 -# orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
 +# orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
@@ -1116,7 +1092,7 @@ index f0929c3..d292f3e 100644
  # orighdr : #
  # orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -854,15 +859,19 @@ Space group setting preserved by laz: 15:b1
+@@ -833,12 +841,19 @@ Space group setting preserved by laz: 15:b1
  # orighdr : # References:
  # orighdr : #  [1]: "First principles phonon calculations in materials science",
  # orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -1134,9 +1110,7 @@ index f0929c3..d292f3e 100644
 +# orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +# orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +# orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
- # orighdr : #
--# orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
--# orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.3]
++# orighdr : #
 +# orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +# orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
 +# orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -1144,7 +1118,7 @@ index f0929c3..d292f3e 100644
  # orighdr : #
  #
  #
-@@ -872,17 +881,17 @@ Space group setting preserved by laz: 15:b1
+@@ -848,17 +863,17 @@ Space group setting preserved by laz: 15:b1
  #
  # spacegroup 15
  # spacegroup_setting 15:b1
@@ -1169,7 +1143,7 @@ index f0929c3..d292f3e 100644
  # weight 2287.1497159104 [g/mol of entire unit cell]
  # average_mass 35.736714311099 [average atomic g/mol]
  #
-@@ -903,64 +912,61 @@ Space group setting preserved by laz: 15:b1
+@@ -879,61 +894,58 @@ Space group setting preserved by laz: 15:b1
  # unit_F2 barn
  #
  #   h   k   l  j                d               F2
@@ -1179,7 +1153,6 @@ index f0929c3..d292f3e 100644
 -    2   0  -2  2      5.146541913     0.3968263152
 -    0   0   2  2        4.4699505      2.842139941
 -    1   1   1  4       4.46602879      1.266559704
--    1   1  -2  4      4.126364622    0.03070206477
 -    3   1  -1  4      3.948574776      27.40506093
 -    3   1  -2  4      3.707969124      51.59640684
 -    4   0  -2  2      3.579373165       197.454672
@@ -1207,7 +1180,6 @@ index f0929c3..d292f3e 100644
 -    3   1  -4  4      2.461879436      6.334772029
 -    2   2  -3  4      2.449742625      13.10754534
 -    1   1   3  4      2.428716665      11.75130456
--    6   0  -2  2      2.418661398    0.07852046483
 -    5   1   0  4      2.320231476      4.643208205
 -    4   2  -3  4      2.308571053      8.689544779
 -    3   1   2  4      2.303243634      254.7140976
@@ -1225,7 +1197,6 @@ index f0929c3..d292f3e 100644
 -    4   0   2  2      2.074285564      44.82726861
 -    2   2  -4  4      2.063182311      91.96517722
 -    3   3  -1  4      2.061254285      17.37868731
--    4   2  -4  4       2.05572564     0.1972736296
 -    6   0   0  2      2.055573375      66.26250529
 -    4   2   1  4      2.033213329      12.52677868
 -    3   3  -2  4      2.024623029       12.0010346
@@ -1237,7 +1208,6 @@ index f0929c3..d292f3e 100644
 +    2   0  -2  2       5.07864723      0.932655098
 +    0   0   2  2       4.40438702      3.073400535
 +    1   1   1  4      4.398567918      1.566396177
-+    1   1  -2  4      4.063402045    0.02889244177
 +    3   1  -1  4      3.897214959       27.9629471
 +    3   1  -2  4      3.658355547      45.14046175
 +    4   0  -2  2      3.538688674      190.9764949
@@ -1257,7 +1227,6 @@ index f0929c3..d292f3e 100644
 +    5   1  -2  4      2.646853288      2.522485756
 +    2   2   1  4      2.597381316      10.41933611
 +    2   0  -4  2      2.550650882      3.804524729
-+    5   1  -1  4      2.550588088     0.2044387477
 +    4   0  -4  2      2.539323615      5.584766201
 +    5   1  -3  4      2.519480377      4.628911248
 +    4   2  -2  4      2.436791831      27.61774243
@@ -1284,12 +1253,11 @@ index f0929c3..d292f3e 100644
 +    2   2  -4  4      2.031701022      107.6610326
 +    6   0   0  2      2.031123339      57.48017345
 +    3   3  -1  4      2.028845445      17.93065848
-+    4   2  -4  4      2.025962383    0.00616529493
 +    4   2   1  4      2.004484534      13.93034395
  
  ====================================================================================================
  ====================================================================================================
-@@ -976,7 +982,7 @@ Space group setting preserved by laz: 15:b1
+@@ -949,7 +961,7 @@ Space group setting preserved by laz: 15:b1
  ----------------------------------------------------------------------------------------------------
  Data source: foo.laz
  ----------------------------------------------------------------------------------------------------
@@ -1298,7 +1266,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -991,16 +997,16 @@ Averaged quantities:
+@@ -964,16 +976,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -1319,7 +1287,7 @@ index f0929c3..d292f3e 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
-@@ -1017,64 +1023,61 @@ HKL info type: SymEqvGroup
+@@ -990,61 +1002,58 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1329,7 +1297,6 @@ index f0929c3..d292f3e 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
@@ -1357,7 +1324,6 @@ index f0929c3..d292f3e 100644
 -  3   1  -4    2.46188    4     6.33477     (3,1,-4) (3,-1,-4)
 -  2   2  -3    2.44974    4     13.1075     (2,2,-3) (2,-2,-3)
 -  1   1   3    2.42872    4     11.7513     (1,1,3) (1,-1,3)
--  6   0  -2    2.41866    2   0.0785205     (6,0,-2)
 -  5   1   0    2.32023    4     4.64321     (5,1,0) (5,-1,0)
 -  4   2  -3    2.30857    4     8.68954     (4,2,-3) (4,-2,-3)
 -  3   1   2    2.30324    4     254.714     (3,1,2) (3,-1,2)
@@ -1375,7 +1341,6 @@ index f0929c3..d292f3e 100644
 -  4   0   2    2.07429    2     44.8273     (4,0,2)
 -  2   2  -4    2.06318    4     91.9652     (2,2,-4) (2,-2,-4)
 -  3   3  -1    2.06125    4     17.3787     (3,3,-1) (3,-3,-1)
--  4   2  -4    2.05573    4    0.197274     (4,2,-4) (4,-2,-4)
 -  6   0   0    2.05557    2     66.2625     (6,0,0)
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
@@ -1387,7 +1352,6 @@ index f0929c3..d292f3e 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
@@ -1407,7 +1371,6 @@ index f0929c3..d292f3e 100644
 +  5   1  -2    2.64685    4     2.52249     (5,1,-2) (5,-1,-2)
 +  2   2   1    2.59738    4     10.4193     (2,2,1) (2,-2,1)
 +  2   0  -4    2.55065    2     3.80452     (2,0,-4)
-+  5   1  -1    2.55059    4    0.204439     (5,1,-1) (5,-1,-1)
 +  4   0  -4    2.53932    2     5.58477     (4,0,-4)
 +  5   1  -3    2.51948    4     4.62891     (5,1,-3) (5,-1,-3)
 +  4   2  -2    2.43679    4     27.6177     (4,2,-2) (4,-2,-2)
@@ -1434,24 +1397,23 @@ index f0929c3..d292f3e 100644
 +  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1086,9 +1089,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -1056,9 +1065,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
--PowderBragg(nplanes=58;2dmax=12.3334Aa;max_contrib=3.14894barn)
-+PowderBragg(nplanes=55;2dmax=12.1867Aa;max_contrib=3.16251barn)
+-PowderBragg(nplanes=55;2dmax=12.3334Aa;max_contrib=3.14879barn)
++PowderBragg(nplanes=52;2dmax=12.1867Aa;max_contrib=3.16207barn)
  XS max-abs-diff converted laz vs. original < 1e-07?: yes
--SCBragg(nfamilies=58;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
-+SCBragg(nfamilies=55;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
+-SCBragg(nfamilies=55;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
++SCBragg(nfamilies=52;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
-@@ -1105,7 +1108,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+@@ -1075,7 +1084,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  ----------------------------------------------------------------------------------------------------
  Data source: stdlib::Y2SiO5_sg15_YSO.ncmat
  ----------------------------------------------------------------------------------------------------
@@ -1460,7 +1422,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -1120,16 +1123,16 @@ Averaged quantities:
+@@ -1090,16 +1099,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -1481,7 +1443,7 @@ index f0929c3..d292f3e 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Atom positions in unit cell (total 64):
-@@ -1138,70 +1141,70 @@ Atom positions in unit cell (total 64):
+@@ -1108,70 +1117,70 @@ Atom positions in unit cell (total 64):
       16 Y  positions [T_Debye=264.529K, MSD=0.00701119Aa^2]
  ----------------------------------------------------------------------------------------------------
  Atomic sites and positions:
@@ -1616,7 +1578,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
     type: S(alpha,beta) [from VDOS]
-@@ -1220,64 +1223,61 @@ HKL info type: SymEqvGroup
+@@ -1190,61 +1199,58 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1626,7 +1588,6 @@ index f0929c3..d292f3e 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
@@ -1654,7 +1615,6 @@ index f0929c3..d292f3e 100644
 -  3   1  -4    2.46188    4     6.33477     (3,1,-4) (3,-1,-4)
 -  2   2  -3    2.44974    4     13.1075     (2,2,-3) (2,-2,-3)
 -  1   1   3    2.42872    4     11.7513     (1,1,3) (1,-1,3)
--  6   0  -2    2.41866    2   0.0785205     (6,0,-2)
 -  5   1   0    2.32023    4     4.64321     (5,1,0) (5,-1,0)
 -  4   2  -3    2.30857    4     8.68954     (4,2,-3) (4,-2,-3)
 -  3   1   2    2.30324    4     254.714     (3,1,2) (3,-1,2)
@@ -1672,7 +1632,6 @@ index f0929c3..d292f3e 100644
 -  4   0   2    2.07429    2     44.8273     (4,0,2)
 -  2   2  -4    2.06318    4     91.9652     (2,2,-4) (2,-2,-4)
 -  3   3  -1    2.06125    4     17.3787     (3,3,-1) (3,-3,-1)
--  4   2  -4    2.05573    4    0.197274     (4,2,-4) (4,-2,-4)
 -  6   0   0    2.05557    2     66.2625     (6,0,0)
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
@@ -1684,7 +1643,6 @@ index f0929c3..d292f3e 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
@@ -1704,7 +1662,6 @@ index f0929c3..d292f3e 100644
 +  5   1  -2    2.64685    4     2.52249     (5,1,-2) (5,-1,-2)
 +  2   2   1    2.59738    4     10.4193     (2,2,1) (2,-2,1)
 +  2   0  -4    2.55065    2     3.80452     (2,0,-4)
-+  5   1  -1    2.55059    4    0.204439     (5,1,-1) (5,-1,-1)
 +  4   0  -4    2.53932    2     5.58477     (4,0,-4)
 +  5   1  -3    2.51948    4     4.62891     (5,1,-3) (5,-1,-3)
 +  4   2  -2    2.43679    4     27.6177     (4,2,-2) (4,-2,-2)
@@ -1731,27 +1688,22 @@ index f0929c3..d292f3e 100644
 +  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1290,7 +1290,7 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -1257,7 +1263,7 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  
  
  NCrystal: Wrote tmp_redirected_output.txt
--NCrystal: Trimming and normalising provided HKL list from 204 to 58 entries
-+NCrystal: Trimming and normalising provided HKL list from 192 to 55 entries
+-NCrystal: Trimming and normalising provided HKL list from 194 to 55 entries
++NCrystal: Trimming and normalising provided HKL list from 180 to 52 entries
  Space group setting preserved by lau: 15:b1
  # File created by NCrystal v<current>
  #
-@@ -1302,23 +1302,31 @@ Space group setting preserved by lau: 15:b1
- #
+@@ -1270,19 +1276,30 @@ Space group setting preserved by lau: 15:b1
  # orighdr : Original file had the following comments at the top:
  # orighdr :
--# orighdr : (note the ncrystalmatcfg statement is disabled in this
--# orighdr :  reproduction by adding "<disable>" around it)
--# orighdr :
  # orighdr : #
 -# orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
 +# orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
@@ -1787,7 +1739,7 @@ index f0929c3..d292f3e 100644
  # orighdr : #
  # orighdr : # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # orighdr : # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -1326,15 +1334,19 @@ Space group setting preserved by lau: 15:b1
+@@ -1290,12 +1307,19 @@ Space group setting preserved by lau: 15:b1
  # orighdr : # References:
  # orighdr : #  [1]: "First principles phonon calculations in materials science",
  # orighdr : #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -1805,9 +1757,7 @@ index f0929c3..d292f3e 100644
 +# orighdr : #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +# orighdr : #       Chemical Theory and Computation 16 (2020) 5212,
 +# orighdr : #       https://doi.org/10.1021/acs.jctc.0c00569
- # orighdr : #
--# orighdr : # Due to the low symmetry, we increase the dcutoff value slightly to keep the
--# orighdr : # number of hkl families more manageable: NCRYSTAL<disable>MATCFG[dcutoff=0.3]
++# orighdr : #
 +# orighdr : # The shapes of the anisotropic displacements (uij) were calculated with
 +# orighdr : # Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
 +# orighdr : # later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -1815,7 +1765,7 @@ index f0929c3..d292f3e 100644
  # orighdr : #
  #
  #
-@@ -1344,17 +1356,17 @@ Space group setting preserved by lau: 15:b1
+@@ -1305,17 +1329,17 @@ Space group setting preserved by lau: 15:b1
  #
  # spacegroup 15
  # spacegroup_setting 15:b1
@@ -1840,7 +1790,7 @@ index f0929c3..d292f3e 100644
  # weight 2287.1497159104 [g/mol of entire unit cell]
  # average_mass 35.736714311099 [average atomic g/mol]
  #
-@@ -1375,64 +1387,52 @@ Space group setting preserved by lau: 15:b1
+@@ -1336,70 +1360,52 @@ Space group setting preserved by lau: 15:b1
  # unit_F2 barn
  #
  #   h   k   l  j                d               F2
@@ -1861,7 +1811,17 @@ index f0929c3..d292f3e 100644
 -    1   1   1  1       4.46602879      1.266559704
 -   -1  -1  -1  1       4.46602879      1.266559704
 -    1  -1   1  1       4.46602879      1.266559704
--    <<<SNIPPED 147 LINES, MD5=fcaef4125b33b8332367eb8bc535b055>>>
+-   -1   1  -1  1       4.46602879      1.266559704
+-    3   1  -1  1      3.948574776      27.40506093
+-   -3  -1   1  1      3.948574776      27.40506093
+-    3  -1  -1  1      3.948574776      27.40506093
+-   -3   1   1  1      3.948574776      27.40506093
+-    3   1  -2  1      3.707969124      51.59640684
+-    <<<SNIPPED 131 LINES, MD5=c9ac672da899e5ea952ed55ff0267392>>>
+-    1  -3  -1  1      2.224611244      227.0552981
+-   -1   3   1  1      2.224611244      227.0552981
+-    6   0  -4  1      2.206921334      408.7512942
+-   -6   0   4  1      2.206921334      408.7512942
 -    1   3   1  1      2.125445086     0.5266758462
 -   -1  -3  -1  1      2.125445086     0.5266758462
 -    1  -3   1  1      2.125445086     0.5266758462
@@ -1880,10 +1840,6 @@ index f0929c3..d292f3e 100644
 -   -3  -3   1  1      2.061254285      17.37868731
 -    3  -3  -1  1      2.061254285      17.37868731
 -   -3   3   1  1      2.061254285      17.37868731
--    4   2  -4  1       2.05572564     0.1972736296
--   -4  -2   4  1       2.05572564     0.1972736296
--    4  -2  -4  1       2.05572564     0.1972736296
--   -4   2   4  1       2.05572564     0.1972736296
 -    6   0   0  1      2.055573375      66.26250529
 -   -6   0   0  1      2.055573375      66.26250529
 -    4   2   1  1      2.033213329      12.52677868
@@ -1907,7 +1863,11 @@ index f0929c3..d292f3e 100644
 +    1   1   0  1       5.88531285      4.253034808
 +   -1  -1   0  1       5.88531285      4.253034808
 +    1  -1   0  1       5.88531285      4.253034808
-+    <<<SNIPPED 147 LINES, MD5=70d01797adbce89e590b83bdf0f97231>>>
++    <<<SNIPPED 135 LINES, MD5=460bf8b9f6b5223d4f61e48fb4f4d77c>>>
++    1   3   0  1       2.20341075      136.4978959
++   -1  -3   0  1       2.20341075      136.4978959
++    1  -3   0  1       2.20341075      136.4978959
++   -1   3   0  1       2.20341075      136.4978959
 +    0   0   4  1       2.20219351      81.19012689
 +    0   0  -4  1       2.20219351      81.19012689
 +    2   2   2  1      2.199283959      135.8339541
@@ -1940,10 +1900,6 @@ index f0929c3..d292f3e 100644
 +   -3  -3   1  1      2.028845445      17.93065848
 +    3  -3  -1  1      2.028845445      17.93065848
 +   -3   3   1  1      2.028845445      17.93065848
-+    4   2  -4  1      2.025962383    0.00616529493
-+   -4  -2   4  1      2.025962383    0.00616529493
-+    4  -2  -4  1      2.025962383    0.00616529493
-+   -4   2   4  1      2.025962383    0.00616529493
 +    4   2   1  1      2.004484534      13.93034395
 +   -4  -2  -1  1      2.004484534      13.93034395
 +    4  -2   1  1      2.004484534      13.93034395
@@ -1951,7 +1907,7 @@ index f0929c3..d292f3e 100644
  
  ====================================================================================================
  ====================================================================================================
-@@ -1448,7 +1448,7 @@ Space group setting preserved by lau: 15:b1
+@@ -1415,7 +1421,7 @@ Space group setting preserved by lau: 15:b1
  ----------------------------------------------------------------------------------------------------
  Data source: foo.lau
  ----------------------------------------------------------------------------------------------------
@@ -1960,7 +1916,7 @@ index f0929c3..d292f3e 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 62.5% O 12.5% Si 25% Y
  ----------------------------------------------------------------------------------------------------
-@@ -1463,16 +1463,16 @@ Averaged quantities:
+@@ -1430,16 +1436,16 @@ Averaged quantities:
     Atomic mass               : 35.7367u
     Absorption XS at 2200m/s  : 0.341494 barn
     Free scattering XS        : 4.47479 barn
@@ -1981,7 +1937,7 @@ index f0929c3..d292f3e 100644
  Atoms / unit cell       : 64
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (62.5%):
-@@ -1489,64 +1489,61 @@ HKL info type: SymEqvGroup
+@@ -1456,61 +1462,58 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1991,7 +1947,6 @@ index f0929c3..d292f3e 100644
 -  2   0  -2    5.14654    2    0.396826     (2,0,-2)
 -  0   0   2    4.46995    2     2.84214     (0,0,2)
 -  1   1   1    4.46603    4     1.26656     (1,1,1) (1,-1,1)
--  1   1  -2    4.12636    4   0.0307021     (1,1,-2) (1,-1,-2)
 -  3   1  -1    3.94857    4     27.4051     (3,1,-1) (3,-1,-1)
 -  3   1  -2    3.70797    4     51.5964     (3,1,-2) (3,-1,-2)
 -  4   0  -2    3.57937    2     197.455     (4,0,-2)
@@ -2019,7 +1974,6 @@ index f0929c3..d292f3e 100644
 -  3   1  -4    2.46188    4     6.33477     (3,1,-4) (3,-1,-4)
 -  2   2  -3    2.44974    4     13.1075     (2,2,-3) (2,-2,-3)
 -  1   1   3    2.42872    4     11.7513     (1,1,3) (1,-1,3)
--  6   0  -2    2.41866    2   0.0785205     (6,0,-2)
 -  5   1   0    2.32023    4     4.64321     (5,1,0) (5,-1,0)
 -  4   2  -3    2.30857    4     8.68954     (4,2,-3) (4,-2,-3)
 -  3   1   2    2.30324    4     254.714     (3,1,2) (3,-1,2)
@@ -2037,7 +1991,6 @@ index f0929c3..d292f3e 100644
 -  4   0   2    2.07429    2     44.8273     (4,0,2)
 -  2   2  -4    2.06318    4     91.9652     (2,2,-4) (2,-2,-4)
 -  3   3  -1    2.06125    4     17.3787     (3,3,-1) (3,-3,-1)
--  4   2  -4    2.05573    4    0.197274     (4,2,-4) (4,-2,-4)
 -  6   0   0    2.05557    2     66.2625     (6,0,0)
 -  4   2   1    2.03321    4     12.5268     (4,2,1) (4,-2,1)
 -  3   3  -2    2.02462    4      12.001     (3,3,-2) (3,-3,-2)
@@ -2049,7 +2002,6 @@ index f0929c3..d292f3e 100644
 +  2   0  -2    5.07865    2    0.932655     (2,0,-2)
 +  0   0   2    4.40439    2      3.0734     (0,0,2)
 +  1   1   1    4.39857    4      1.5664     (1,1,1) (1,-1,1)
-+  1   1  -2     4.0634    4   0.0288924     (1,1,-2) (1,-1,-2)
 +  3   1  -1    3.89721    4     27.9629     (3,1,-1) (3,-1,-1)
 +  3   1  -2    3.65836    4     45.1405     (3,1,-2) (3,-1,-2)
 +  4   0  -2    3.53869    2     190.976     (4,0,-2)
@@ -2069,7 +2021,6 @@ index f0929c3..d292f3e 100644
 +  5   1  -2    2.64685    4     2.52249     (5,1,-2) (5,-1,-2)
 +  2   2   1    2.59738    4     10.4193     (2,2,1) (2,-2,1)
 +  2   0  -4    2.55065    2     3.80452     (2,0,-4)
-+  5   1  -1    2.55059    4    0.204439     (5,1,-1) (5,-1,-1)
 +  4   0  -4    2.53932    2     5.58477     (4,0,-4)
 +  5   1  -3    2.51948    4     4.62891     (5,1,-3) (5,-1,-3)
 +  4   2  -2    2.43679    4     27.6177     (4,2,-2) (4,-2,-2)
@@ -2096,55 +2047,48 @@ index f0929c3..d292f3e 100644
 +  2   2  -4     2.0317    4     107.661     (2,2,-4) (2,-2,-4)
 +  6   0   0    2.03112    2     57.4802     (6,0,0)
 +  3   3  -1    2.02885    4     17.9307     (3,3,-1) (3,-3,-1)
-+  4   2  -4    2.02596    4  0.00616529     (4,2,-4) (4,-2,-4)
 +  4   2   1    2.00448    4     13.9303     (4,2,1) (4,-2,1)
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -1558,9 +1555,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
+@@ -1522,9 +1525,9 @@ HKL planes (d_lower = 2 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
--PowderBragg(nplanes=58;2dmax=12.3334Aa;max_contrib=3.14894barn)
-+PowderBragg(nplanes=55;2dmax=12.1867Aa;max_contrib=3.16251barn)
+-PowderBragg(nplanes=55;2dmax=12.3334Aa;max_contrib=3.14879barn)
++PowderBragg(nplanes=52;2dmax=12.1867Aa;max_contrib=3.16207barn)
  XS max-abs-diff converted lau vs. original < 1e-07?: yes
--SCBragg(nfamilies=58;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
-+SCBragg(nfamilies=55;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
+-SCBragg(nfamilies=55;dmin=2.00538Aa;dmax=6.16672Aa;mos=0.174533radians)
++SCBragg(nfamilies=52;dmin=2.00448Aa;dmax=6.09337Aa;mos=0.174533radians)
  SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
  
  ====================================================================================================
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 2d6f46d..9b00c90 100644
+index 91a7654..0cbe628 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -118,7 +118,7 @@ V_sg229.ncmat: identical
  W_sg229.ncmat: identical
  Xe_Gas_STP.ncmat: identical
  Y2O3_sg206_Yttrium_Oxide.ncmat: excluded (structure changed and uij added for release 5.0.0)
--Y2SiO5_sg15_YSO.ncmat: identical
+-Y2SiO5_sg15_YSO.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
 +Y2SiO5_sg15_YSO.ncmat: excluded (measured cell, positions and uij for release 5.0.0)
  Y3Al5O12_sg230_YAG.ncmat: identical
  Y_sg194.ncmat: identical
  ZnF2_sg136_ZincFlouride.ncmat: identical
-@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
- Zr_sg194.ncmat: identical
- void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 116 compared files identical.
-+All 115 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index bd6ea08..0721ac5 100755
+index 9c16d93..53a3974 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
-@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
- #Stdlib files deliberately changed since 4.4.6 must be added here (with the
- #reason) to be excluded from the comparison:
- excluded_files = {
-+    'Y2SiO5_sg15_YSO.ncmat':
+@@ -74,7 +74,7 @@ excluded_files = {
+     'Mg2SiO4_sg62_MagnesiumSilicate.ncmat':
+     'embedded dcutoff removed for release 5.0.0',
+     'Y2SiO5_sg15_YSO.ncmat':
+-    'embedded dcutoff removed for release 5.0.0',
 +    'measured cell, positions and uij for release 5.0.0',
-     'SiC-beta_sg216_BetaSiliconCarbide.ncmat':
-     'room temperature lattice parameter for release 5.0.0',
-     'Y2O3_sg206_Yttrium_Oxide.ncmat':
+     'ZrF4-beta_sg84.ncmat':
+     'embedded dcutoff removed for release 5.0.0',
+     'ZrO2_sg14_Zirconia.ncmat':
 diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
 index 6c5b009..39d13e7 100644
 --- a/tests/scripts/vdosregularise.log

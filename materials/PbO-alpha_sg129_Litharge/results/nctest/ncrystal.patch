@@ -189,10 +189,10 @@ index 8bc8786..4dbfd9a 100644
  Multiphase, structure query: Info object is multi-phase, but structure info is only available for single-phase objects
  Multiphase, sites query: Info object is multi-phase, but atom info is only available for single-phase objects
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index eaa2495..4079734 100644
+index 8f98adf..e741a81 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
-@@ -1787,37 +1787,66 @@ STDOUT>#
+@@ -1757,37 +1757,66 @@ STDOUT>#
  STDOUT># orighdr : Original file had the following comments at the top:
  STDOUT># orighdr :
  STDOUT># orighdr : #
@@ -279,7 +279,7 @@ index eaa2495..4079734 100644
  STDOUT># orighdr : #
  STDOUT>#
  STDOUT>#
-@@ -1827,17 +1856,17 @@ STDOUT># temperature 293.15 [kelvin]
+@@ -1797,17 +1826,17 @@ STDOUT># temperature 293.15 [kelvin]
  STDOUT>#
  STDOUT># spacegroup 129
  STDOUT># spacegroup_setting 129:2
@@ -303,7 +303,7 @@ index eaa2495..4079734 100644
  STDOUT># weight 446.4324244042 [g/mol of entire unit cell]
  STDOUT># average_mass 111.60810610105 [average atomic g/mol]
  STDOUT>#
-@@ -1847,64 +1876,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
+@@ -1817,64 +1846,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
  STDOUT>#
  STDOUT># formula OPb
  STDOUT># nformula_per_unitcell 2
@@ -365,7 +365,7 @@ index eaa2495..4079734 100644
 -STDOUT>    3   2   3 16     0.9176392319      1.103190459
 -STDOUT>    3   3   1  8     0.9175924147     0.2697926988
 -STDOUT>    3   0   4  8     0.9085771871     0.1180953488
-+STDOUT><<<SNIPPED 54 LINES, MD5=a7e3726f3d2a74ad1053df6de391724e>>>
++STDOUT><<<SNIPPED 53 LINES, MD5=a0e89fbb41d033886cb6f6ba3bac3cda>>>
 +STDOUT>    4   0   2  8     0.9238958499     0.1544798758
 +STDOUT>    3   3   1  8      0.920890226     0.3676561444
 +STDOUT>    3   2   3 16     0.9206262299      1.093472319
@@ -373,7 +373,14 @@ index eaa2495..4079734 100644
  ===============================================================================================================================
  
  ====================================================================================================
-@@ -1922,7 +1898,7 @@ NCrystal: Normalising provided HKL list with 47 entries
+@@ -1886,13 +1862,13 @@ STDOUT>    3   0   4  8     0.9085771871     0.1180953488
+ ====================================================================================================
+ 
+ 
+-NCrystal: Normalising provided HKL list with 47 entries
++NCrystal: Normalising provided HKL list with 46 entries
+ ----------------------------------------------------------------------------------------------------
+ ------------------------------------   NCrystal Material Info   ------------------------------------
  ----------------------------------------------------------------------------------------------------
  Data source: foo.laz
  ----------------------------------------------------------------------------------------------------
@@ -382,7 +389,7 @@ index eaa2495..4079734 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Pb
  ----------------------------------------------------------------------------------------------------
-@@ -1936,16 +1912,16 @@ Averaged quantities:
+@@ -1906,16 +1882,16 @@ Averaged quantities:
     Atomic mass               : 111.608u
     Absorption XS at 2200m/s  : 0.085595 barn
     Free scattering XS        : 7.37819 barn
@@ -402,7 +409,7 @@ index eaa2495..4079734 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -1959,53 +1935,53 @@ HKL info type: SymEqvGroup
+@@ -1929,53 +1905,52 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -493,7 +500,6 @@ index eaa2495..4079734 100644
 +  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
 +  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
 +  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
-+  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
 +  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
 +  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
 +  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
@@ -503,19 +509,19 @@ index eaa2495..4079734 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -2017,9 +1993,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+@@ -1987,9 +1962,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
 -PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
-+PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
++PowderBragg(nplanes=46;2dmax=10.0438Aa;max_contrib=6.51122barn)
  XS max-abs-diff converted laz vs. original < 1e-07?: yes
 -SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
-+SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
++SCBragg(nfamilies=46;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
-@@ -2043,37 +2019,66 @@ STDOUT>#
+@@ -2013,37 +1988,66 @@ STDOUT>#
  STDOUT># orighdr : Original file had the following comments at the top:
  STDOUT># orighdr :
  STDOUT># orighdr : #
@@ -602,7 +608,7 @@ index eaa2495..4079734 100644
  STDOUT># orighdr : #
  STDOUT>#
  STDOUT>#
-@@ -2083,17 +2088,17 @@ STDOUT># temperature 293.15 [kelvin]
+@@ -2053,17 +2057,17 @@ STDOUT># temperature 293.15 [kelvin]
  STDOUT>#
  STDOUT># spacegroup 129
  STDOUT># spacegroup_setting 129:2
@@ -626,7 +632,7 @@ index eaa2495..4079734 100644
  STDOUT># weight 446.4324244042 [g/mol of entire unit cell]
  STDOUT># average_mass 111.60810610105 [average atomic g/mol]
  STDOUT>#
-@@ -2103,40 +2108,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
+@@ -2073,40 +2077,11 @@ STDOUT># sigma_abs 0.085595 [barn/atom]
  STDOUT>#
  STDOUT># formula OPb
  STDOUT># nformula_per_unitcell 2
@@ -664,7 +670,7 @@ index eaa2495..4079734 100644
 -STDOUT>    0  -3  -4  1     0.9085771871     0.1180953488
 -STDOUT>    0   3  -4  1     0.9085771871     0.1180953488
 -STDOUT>    0  -3   4  1     0.9085771871     0.1180953488
-+STDOUT><<<SNIPPED 421 LINES, MD5=6b029c50042ee3f90175b2ddeaab45d3>>>
++STDOUT><<<SNIPPED 413 LINES, MD5=895e08a55b8c22eb40f10b939a443477>>>
 +STDOUT>    0   3   4  1     0.9112776111      0.146610626
 +STDOUT>    0  -3  -4  1     0.9112776111      0.146610626
 +STDOUT>    0   3  -4  1     0.9112776111      0.146610626
@@ -672,7 +678,14 @@ index eaa2495..4079734 100644
  ===============================================================================================================================
  
  ====================================================================================================
-@@ -2154,7 +2130,7 @@ NCrystal: Trimming and normalising provided HKL list from 414 to 47 entries
+@@ -2118,13 +2093,13 @@ STDOUT>    0  -3   4  1     0.9085771871     0.1180953488
+ ====================================================================================================
+ 
+ 
+-NCrystal: Trimming and normalising provided HKL list from 414 to 47 entries
++NCrystal: Trimming and normalising provided HKL list from 406 to 46 entries
+ ----------------------------------------------------------------------------------------------------
+ ------------------------------------   NCrystal Material Info   ------------------------------------
  ----------------------------------------------------------------------------------------------------
  Data source: foo.lau
  ----------------------------------------------------------------------------------------------------
@@ -681,7 +694,7 @@ index eaa2495..4079734 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Pb
  ----------------------------------------------------------------------------------------------------
-@@ -2168,16 +2144,16 @@ Averaged quantities:
+@@ -2138,16 +2113,16 @@ Averaged quantities:
     Atomic mass               : 111.608u
     Absorption XS at 2200m/s  : 0.085595 barn
     Free scattering XS        : 7.37819 barn
@@ -701,7 +714,7 @@ index eaa2495..4079734 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -2191,53 +2167,53 @@ HKL info type: SymEqvGroup
+@@ -2161,53 +2136,52 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -792,7 +805,6 @@ index eaa2495..4079734 100644
 +  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
 +  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
 +  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
-+  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
 +  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
 +  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
 +  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
@@ -802,23 +814,40 @@ index eaa2495..4079734 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -2249,9 +2225,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+@@ -2219,9 +2193,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
 -PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
-+PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
++PowderBragg(nplanes=46;2dmax=10.0438Aa;max_contrib=6.51122barn)
  XS max-abs-diff converted lau vs. original < 1e-07?: yes
 -SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
-+SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
++SCBragg(nfamilies=46;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
  SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index ac2d04d..6a994d2 100644
+index 6861f62..6d8e152 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
-@@ -2092,7 +2092,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+@@ -1,13 +1,13 @@
+ NCrystal: Wrote tmp_redirected_output.txt
+-NCrystal: Normalising provided HKL list with 47 entries
++NCrystal: Normalising provided HKL list with 46 entries
+ PbO laz with field: setting 129:2
+-NCrystal: Normalising provided HKL list with 47 entries
++NCrystal: Normalising provided HKL list with 46 entries
+ PbO laz without field: setting None
+ PbO laz with field 227:2: NCBadInput: Error in Lazy/Lau data: spacegroup_setting 227:2 is not a setting of spacegroup 129
+ PbO laz with field 129:3: NCBadInput: Error in Lazy/Lau data: Invalid spacegroup_setting "129:3": Invalid space group specification: "129:3" (not a setting of space group 129, the settings are: 129:1 (default), 129:2)
+ PbO laz with field foo: NCBadInput: Error in Lazy/Lau data: Invalid spacegroup_setting "foo": Invalid space group specification: "foo" (expected "<number>" or "<number>:<choice>" with a number in 1..230)
+ NCrystal: Wrote tmp_redirected_output.txt
+-NCrystal: Normalising provided HKL list with 47 entries
++NCrystal: Normalising provided HKL list with 46 entries
+ PbO laz from NCrystal <= 4.4: setting 129:1
+ NCrystal: Wrote tmp_redirected_output.txt
+ NCrystal: Normalising provided HKL list with 52 entries
+@@ -2046,7 +2046,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  ----------------------------------------------------------------------------------------------------
  Data source: stdlib::PbO-alpha_sg129_Litharge.ncmat
  ----------------------------------------------------------------------------------------------------
@@ -827,7 +856,7 @@ index ac2d04d..6a994d2 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Pb
  ----------------------------------------------------------------------------------------------------
-@@ -2106,16 +2106,16 @@ Averaged quantities:
+@@ -2060,16 +2060,16 @@ Averaged quantities:
     Atomic mass               : 111.608u
     Absorption XS at 2200m/s  : 0.085595 barn
     Free scattering XS        : 7.37819 barn
@@ -847,7 +876,7 @@ index ac2d04d..6a994d2 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Atom positions in unit cell (total 4):
-@@ -2123,10 +2123,10 @@ Atom positions in unit cell (total 4):
+@@ -2077,10 +2077,10 @@ Atom positions in unit cell (total 4):
       2 Pb positions [T_Debye=93.6038K, MSD=0.0235638Aa^2]
  ----------------------------------------------------------------------------------------------------
  Atomic sites and positions:
@@ -861,7 +890,7 @@ index ac2d04d..6a994d2 100644
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
     type: S(alpha,beta) [from VDOS]
-@@ -2141,53 +2141,53 @@ HKL info type: SymEqvGroup
+@@ -2095,53 +2095,52 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -952,7 +981,6 @@ index ac2d04d..6a994d2 100644
 +  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
 +  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
 +  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
-+  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
 +  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
 +  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
 +  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
@@ -962,7 +990,16 @@ index ac2d04d..6a994d2 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -2213,37 +2213,66 @@ Space group setting preserved by laz: 129:2
+@@ -2154,7 +2153,7 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+ 
+ 
+ NCrystal: Wrote tmp_redirected_output.txt
+-NCrystal: Normalising provided HKL list with 47 entries
++NCrystal: Normalising provided HKL list with 46 entries
+ Space group setting preserved by laz: 129:2
+ # File created by NCrystal v<current>
+ #
+@@ -2167,37 +2166,66 @@ Space group setting preserved by laz: 129:2
  # orighdr : Original file had the following comments at the top:
  # orighdr :
  # orighdr : #
@@ -1049,7 +1086,7 @@ index ac2d04d..6a994d2 100644
  # orighdr : #
  #
  #
-@@ -2253,17 +2282,17 @@ Space group setting preserved by laz: 129:2
+@@ -2207,17 +2235,17 @@ Space group setting preserved by laz: 129:2
  #
  # spacegroup 129
  # spacegroup_setting 129:2
@@ -1073,7 +1110,7 @@ index ac2d04d..6a994d2 100644
  # weight 446.4324244042 [g/mol of entire unit cell]
  # average_mass 111.60810610105 [average atomic g/mol]
  #
-@@ -2273,7 +2302,7 @@ Space group setting preserved by laz: 129:2
+@@ -2227,7 +2255,7 @@ Space group setting preserved by laz: 129:2
  #
  # formula OPb
  # nformula_per_unitcell 2
@@ -1082,7 +1119,7 @@ index ac2d04d..6a994d2 100644
  #
  # column_h  1
  # column_k  2
-@@ -2284,53 +2313,53 @@ Space group setting preserved by laz: 129:2
+@@ -2238,53 +2266,52 @@ Space group setting preserved by laz: 129:2
  # unit_F2 barn
  #
  #   h   k   l  j                d               F2
@@ -1173,7 +1210,6 @@ index ac2d04d..6a994d2 100644
 +    4   0   1  8     0.9747052477      0.713015898
 +    1   0   5  8     0.9737670931      1.112658597
 +    4   1   1 16     0.9466524387      1.219593585
-+    1   1   5  8     0.9457929074  2.449212537e-05
 +    3   3   0  4     0.9367750637     0.1359225014
 +    2   2   4  8     0.9362195304      2.576788856
 +    4   0   2  8     0.9238958499     0.1544798758
@@ -1183,7 +1219,7 @@ index ac2d04d..6a994d2 100644
  
  ====================================================================================================
  ====================================================================================================
-@@ -2346,7 +2375,7 @@ Space group setting preserved by laz: 129:2
+@@ -2300,7 +2327,7 @@ Space group setting preserved by laz: 129:2
  ----------------------------------------------------------------------------------------------------
  Data source: foo.laz
  ----------------------------------------------------------------------------------------------------
@@ -1192,7 +1228,7 @@ index ac2d04d..6a994d2 100644
  ----------------------------------------------------------------------------------------------------
  Composition (by mole): 50% O 50% Pb
  ----------------------------------------------------------------------------------------------------
-@@ -2360,16 +2389,16 @@ Averaged quantities:
+@@ -2314,16 +2341,16 @@ Averaged quantities:
     Atomic mass               : 111.608u
     Absorption XS at 2200m/s  : 0.085595 barn
     Free scattering XS        : 7.37819 barn
@@ -1212,7 +1248,7 @@ index ac2d04d..6a994d2 100644
  Atoms / unit cell       : 4
  ----------------------------------------------------------------------------------------------------
  Dynamic info for O (50%):
-@@ -2383,53 +2412,53 @@ HKL info type: SymEqvGroup
+@@ -2337,53 +2364,52 @@ HKL info type: SymEqvGroup
  ----------------------------------------------------------------------------------------------------
  HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
    H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
@@ -1303,7 +1339,6 @@ index ac2d04d..6a994d2 100644
 +  4   0   1   0.974705    8    0.713016     (4,0,1) (4,0,-1) (0,4,1) (0,4,-1)
 +  1   0   5   0.973767    8     1.11266     (1,0,5) (1,0,-5) (0,1,5) (0,1,-5)
 +  4   1   1   0.946652   16     1.21959     (4,1,1) (4,1,-1) (4,-1,1) (4,-1,-1) (1,4,1) (1,4,-1) (1,-4,1) (1,-4,-1)
-+  1   1   5   0.945793    8 2.44921e-05     (1,1,5) (1,1,-5) (1,-1,5) (1,-1,-5)
 +  3   3   0   0.936775    4    0.135923     (3,3,0) (3,-3,0)
 +  2   2   4    0.93622    8     2.57679     (2,2,4) (2,2,-4) (2,-2,4) (2,-2,-4)
 +  4   0   2   0.923896    8     0.15448     (4,0,2) (4,0,-2) (0,4,2) (0,4,-2)
@@ -1313,20 +1348,20 @@ index ac2d04d..6a994d2 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -2441,9 +2470,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
+@@ -2395,9 +2421,9 @@ HKL planes (d_lower = 0.9 Aa, d_upper = inf Aa):
  ====================================================================================================
  
  
 -PowderBragg(nplanes=47;2dmax=10.02Aa;max_contrib=6.51579barn)
-+PowderBragg(nplanes=47;2dmax=10.0438Aa;max_contrib=6.51122barn)
++PowderBragg(nplanes=46;2dmax=10.0438Aa;max_contrib=6.51122barn)
  XS max-abs-diff converted laz vs. original < 1e-07?: yes
 -SCBragg(nfamilies=47;dmin=0.908577Aa;dmax=5.01Aa;mos=0.174533radians)
-+SCBragg(nfamilies=47;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
++SCBragg(nfamilies=46;dmin=0.911278Aa;dmax=5.0219Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
  
  ====================================================================================================
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index d000772..40aaebc 100644
+index 516898e..e3ba871 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -81,7 +81,7 @@ Nylon66or6_C12H22N2O2.ncmat: identical
@@ -1342,10 +1377,10 @@ index d000772..40aaebc 100644
  ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 103 compared files identical.
-+All 102 compared files identical.
+-All 100 compared files identical.
++All 99 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 182a339..4dd55b1 100755
+index bc06308..7142909 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -1356,7 +1391,7 @@ index 182a339..4dd55b1 100755
 +    'refined cell and positions and uij for release 5.0.0',
      'TiO2_sg136_Rutile.ncmat':
      'uij and header for release 5.0.0',
-     'HfO2_sg14_HafniumOxide.ncmat':
+     'PbO-beta_sg57_Massicot.ncmat':
 diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
 index 55a9503..12db0de 100644
 --- a/tests/scripts/vdosregularise.log

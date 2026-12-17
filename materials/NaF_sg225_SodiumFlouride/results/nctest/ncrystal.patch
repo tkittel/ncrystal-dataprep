@@ -136,7 +136,7 @@ index 8e3136e..8a030c6 100644
 +     .127777 .131771 .135843 .145669 .165145 .192118 .218969 .232405 .217639
 +     .173435 .117933 .0713383 .0400552 .0206269 .00913546 .00325402 .000891349 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 8e80530..0a0bf21 100644
+index 800fab0..5d3a2cb 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -68,7 +68,7 @@ Mo_sg229.ncmat: identical
@@ -149,13 +149,13 @@ index 8e80530..0a0bf21 100644
  Na_sg229.ncmat: identical
  Nb_sg229.ncmat: identical
 @@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
- ZrO2_sg14_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (embedded dcutoff removed for release 5.0.0)
  Zr_sg194.ncmat: identical
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
--All 127 compared files identical.
-+All 126 compared files identical.
+-All 120 compared files identical.
++All 119 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index f99b17d..5b943b8 100755
+index 1e93d3b..f22e7eb 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
