@@ -178,7 +178,8 @@ def _verify( datalib, commit ):
     # exactly the tree tested by "ncdataprep nctest", and the checks of
     # ncrystal-datalib must pass.
     from . import nctest
-    with tempfile.TemporaryDirectory( dir = paths.build ) as tmp:
+    # Next to the nctest worktree, for its ruff config (not ours):
+    with tempfile.TemporaryDirectory( dir = nctest._wt.parent ) as tmp:
         wt = pathlib.Path( tmp ) / 'nc'
         _git( 'worktree', 'add', '-q', '--detach', str( wt ), commit )
         try:
