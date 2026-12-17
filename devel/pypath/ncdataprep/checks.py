@@ -58,8 +58,8 @@ def _check_marker( files, errors ):
            and word.search( f.read_text( errors = 'replace' ) ):
             errors.append( f'marker word in {f}' )
 
-def _check_provenance( m, errors ):
-    d = m.dir / 'input'
+def _check_provenance( mdir, errors ):
+    d = mdir / 'input'
     if not d.is_dir():
         return
     pf = d / 'provenance.json'
@@ -106,7 +106,7 @@ def _check_material( m, errors ):
         errors.append( f'{m.dir}: unchanged, but has a data file in results/' )
     if m.patchid is not None and not m.changelog:
         errors.append( f'{m.dir}: patchid needs changelog' )
-    _check_provenance( m, errors )
+    _check_provenance( m.dir, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:
         errors.append( f'{m.dir}: {size/1e6:.1f} MB (rough limit: '
@@ -127,6 +127,13 @@ def check():
     files = _tracked()
     _check_banners( files, errors )
     _check_marker( files, errors )
+    for d in sorted( paths.materials.iterdir() ):
+        # Folders not yet started by a worker hold only input for it:
+        if d.is_dir() and not ( d / 'material.toml' ).exists():
+            if any( f.name != 'input' for f in d.iterdir() ):
+                errors.append( f'{d}: no material.toml, so only input/'
+                               ' allowed' )
+            _check_provenance( d, errors )
     ids = {}
     for m in materials.load():
         _check_material( m, errors )

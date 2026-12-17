@@ -24,6 +24,17 @@ was done and why.
   this file and the specification, and hands back a report (see below).
   Never commits, and never changes tooling or docs outside the folder of
   the material (proposes such changes in the report instead).
+- **Searches across materials** (e.g. the Materials Project entries of
+  many files) go to a dedicated subagent of the manager. Their results are
+  input for the workers, as `.md` notes in `materials/<name>/input/` of
+  each material concerned, with entries in its `input/provenance.json`
+  like any other input. A folder with only `input/` is ignored by the
+  tools until its worker starts. These results never replace the review
+  of a material by its worker: no shortcuts over several files, such as
+  adding one header line to many files.
+- **Pace:** the first materials are gone through with the maintainer one
+  at a time, to tune this process. Workers on further materials start
+  only after that, with the go-ahead of the maintainer.
 
 ## Steps
 

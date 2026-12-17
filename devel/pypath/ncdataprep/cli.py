@@ -30,6 +30,7 @@ from . import (
     deliver,
     exfor,
     materials,
+    mpsearch,
     ncsetup,
     nctest,
     paths,
@@ -103,6 +104,10 @@ def main():
                     'any)' )
     s.add_argument( '--update', action = 'store_true',
                     help = 'update build/exfor_json and the index first' )
+    s = sub.add_parser( 'mpsearch', help = ( 'Materials Project entries '
+                                             'matching data files, as notes '
+                                             'for their materials' ) )
+    s.add_argument( 'files', nargs = '+', help = 'data files of NCrystal' )
     s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
                                           '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -132,5 +137,7 @@ def main():
         if args.patterns:
             exfor.search( args.patterns, process = args.process,
                           emax = args.emax )
+    elif args.mode == 'mpsearch':
+        mpsearch.run( args.files )
     elif args.mode == 'sizes':
         _sizes( materials.load( args.materials ) )
