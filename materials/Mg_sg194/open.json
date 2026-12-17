@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Pathak Desai, Thermal properties of some h.c.p. metals. II. Debye-Waller factors of zinc, cadmium and magnesium, phys. stat. sol. (a) 1981",
+   "publication": "P. D. Pathak and R. J. Desai, \"Thermal properties of some h.c.p. metals. II. Debye-Waller factors of zinc, cadmium and magnesium\", physica status solidi (a) 64 (1981) 741-745, https://doi.org/10.1002/pssa.2210640240",
+   "need": "Measured B of Mg parallel and perpendicular to c (X-ray), with temperatures and TDS corrections, to check the msd of the file (B 1.22 Aa^2 at 293 K, Materials Project phonons 1.17, Sears and Shelley model 1.82) and the anisotropy (Materials Project phonons 0.045, just below ANISO_THRESHOLD).",
+   "open_access": false
+  },
+  {
+   "search": "Gopi Krishna Sirdeshmukh, Compilation of temperature factors of hexagonal close packed elements, Acta Cryst A 1998",
+   "publication": "N. Gopi Krishna and D. B. Sirdeshmukh, \"Compilation of temperature factors of hexagonal close packed elements\", Acta Crystallographica Section A 54 (1998) 513-514, https://doi.org/10.1107/S0108767398004176",
+   "need": "Recommended measured B of Mg at room temperature (and parallel and perpendicular to c if given), with the measurements behind them, as a second check of the msd and anisotropy of the file.",
+   "open_access": false
+  },
+  {
+   "search": "Schober Dederichs, Mg, Landolt-Bornstein Group III volume 13a, Phonon states of elements",
+   "publication": "H. R. Schober and P. H. Dederichs, \"Mg\", in Landolt-Bornstein Group III Condensed Matter 13a, Phonon States of Elements. Electron States and Fermi Surfaces of Alloys (Springer, 1981) 82-86, https://doi.org/10.1007/10201666_26",
+   "need": "Source of the VDOS of the file: which figure or table, the force-constant model and dispersion measurements behind it (290 K), for a complete reference in the header.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

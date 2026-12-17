@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell, site, composition and density (1.737 g/cm3) agree with the cited Wyckoff entry and with Straumanis 1949 at 25 C (COD 9012001, same cell to 5 digits).",
+  "The single Mg site is close to isotropic: Materials Project phonons give 0.045 at 293.15 K (below ANISO_THRESHOLD 0.05, U33 smallest), as expected for c/a 1.624 near ideal. No measured uij found in COD.",
+  "The VDOS (Landolt-Bornstein, 290 K) agrees with Materials Project pheasy phonons of mp-153 (msd 5% larger, mean energy 3% lower) and with NIST-JANAF Cp. The cross section at 0.1 to 10 eV agrees with Koester 1979 within 0.3%.",
+  "The Sears and Shelley 1991 model B of Mg (1.82 Aa^2 at 293 K, 49% above the file) rests on the 1964 model spectrum of Young and Koppel and contradicts the measured Cp (see problems), so it is not evidence against the file. A measured B (papers wanted) should settle this.",
+  "Header gaps (title line, phase range, Materials Project entry, VDOS reference) are style only and can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only \"Magnesium (hcp).\" (no formula, hexagonal, SG-194 / P6_3/mmc). No phase range (hcp from 0 K to melting at 923 K, NIST-JANAF Mg-002). Structure credited to AMCSD 0011183 without address. Its 'Additional reference' COD 9008506 is the same Wyckoff 1963 entry (_database_code_amcsd 0011183), not a second source. No Materials Project entry (mp-153 matches, input/materialsproject.md). Typo 'Additonal', and that line is 82 characters. VDOS reference names only the volume and editors (DOI 10.1007/b19988, not as an address): the Mg chapter is H. R. Schober and P. H. Dederichs, pp. 82-86, https://doi.org/10.1007/10201666_26, and neither the figure nor how the curve was taken from it is given."
+  },
+  {
+   "what": "Disagreement between the msd of the file and the Debye-Waller model of Sears and Shelley 1991 (not a problem of the file as far as the evidence goes).",
+   "evidence": "B at 293.15 K: file 1.225 Aa^2 (msd 0.01551), Materials Project pheasy phonons of mp-153 1.165 (msd 0.01476), Sears and Shelley 1991 Table 1 model 1.820 (Peng et al. 1996 Table 8: 1.812, from the same spectra). Their Mg row uses the spectrum of Young and Koppel, Phys. Rev. 134 (1964) A1476, with <nu^-2> 0.0884 THz^-2 against 0.0587 (file) and 0.0569 (MP). Scaling the energies of the file by 0.82 reproduces the Sears B but raises Cv at 100 K to 18.1 J/(K mol), 16% above the measured Cp minus electronic part (15.63). No measured B of Mg found so far (Pathak and Desai 1981, Gopi Krishna and Sirdeshmukh 1998 wanted)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (2c, -6m2), U11=U22=2U12, U33 free. No measured uij in COD: the Wyckoff and lattice-constant entries (9008506, 9012001, 9012434, 9013054-9013062) have no displacements, COD 1575875 has Biso 0, COD 4111965 (Schimmel et al. 2005, nanostructured Mg after hydrogen cycling, powder, probe and temperature not in the CIF) has Uiso 0.0334(18) Aa^2 only, which matches the file at about 650 K (0.0334), the temperature its cell suggests (a 3.2344 Aa, between the 584 and 728 K cells of Raynor and Hume-Rothery 1939). AMCSD 0011183 is mirrored as COD 9008506. phonondb has no Mg. Materials Project pheasy phonons of mp-153 (hexagonal 2-atom cell, no imaginary modes): 0.037 at 100 K, 0.044 at 200 K, 0.045 at 293.15 K, U33 the smallest. Measured B parallel and perpendicular to c (Pathak and Desai 1981, X-ray) not yet seen.",
+  "uij": [
+   { "source": "Materials Project mp-153 pheasy phonons (DFT, 293.15 K)", "site": "Mg", "anisotropy": 0.045 },
+   { "source": "Materials Project mp-153 pheasy phonons (DFT, 100 K)", "site": "Mg", "anisotropy": 0.037 }
+  ]
+ },
+ "dynamics": "VDOS at 290 K from Landolt-Bornstein III/13a (Schober and Dederichs 1981, Mg chapter, figure not stated), 4.1 to 30.2 meV on 64 points, mean energy 20.7 meV. phonondb has no Mg, so compared with Materials Project pheasy phonons of mp-153 (PBE, a 0.8% below the file, no imaginary modes): msd at 293.15 K file 0.01551 Aa^2, MP 0.01476 (file 5% larger), at 100 K 0.00662 and 0.00635. MP mean energy 21.3 meV, maximum 31.5 meV (file 29.8). Harmonic Cv of the file at 100, 200, 298.15 K: 15.75, 22.02, 23.56 J/(K mol), MP 15.39, 21.86, 23.48. NIST-JANAF Mg-002 Cp 15.76, 22.72, 24.87, minus gamma T (gamma 1.3 mJ/(K^2 mol)) 15.63, 22.46, 24.48. The file is 0.8% above at 100 K (within the uncertainties, and expected for a 290 K spectrum), 2.0% and 3.8% below at 200 and 298 K, where Cp minus Cv (dilation) is roughly 0.9 J/(K mol) at 298 K. Sears and Shelley 1991 (model from Young and Koppel 1964) give a 49% larger msd, inconsistent with Cp (see problems).",
+ "validation": [
+  { "data": "total cross section 0.024 to 64.5 eV (Rainwater 1948), scatter 3.2 to 3.57 b around the file (3.43 b)", "source": "EXFOR 11145.004", "access": "open" },
+  { "data": "total cross section at 1.26 and 5.19 eV, 3.421(40) and 3.417(40) b, file 3.428 b (Koester 1979)", "source": "EXFOR 21660.014", "access": "open" },
+  { "data": "total cross section at 1.44 eV, 3.35(3) b (Rayburn 1965), 2.3% below the file", "source": "EXFOR 11026.008", "access": "open" },
+  { "data": "total cross section 4 eV to 500 keV (Singh 1974), 3.60 to 3.75 b at 4 to 14 eV, 5 to 9% above Koester and the file (unit keV in 10500.007, eV in 10500.008)", "source": "EXFOR 10500.007, 10500.008", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off (0.4 to 2.3 meV, cut-off 2.65 meV) at 101, 298 and 781 K (Palevsky 1955): 298 K within 3% of the file (first point +11%), 101 K 4 to 20% above, 781 K 4 to 12% above. NCrystal's Mg capture (0.063 b) is 5% below Mughabghab 2006 (0.0666(11) b, EXFOR V1001.062), which explains part of the 101 K excess", "source": "EXFOR 11782.003", "access": "open" },
+  { "data": "total cross section of a single crystal at 100 m/s (52 neV), 295 K, 4.388(27) b (Steyerl 1972), file 4.03 b. The entry notes deviations from 1/v from density fluctuations", "source": "EXFOR 20582.002", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Mg-002", "access": "open" },
+  { "data": "Uiso at an unstated temperature (about 650 K from the cell)", "source": "COD 4111965, Schimmel et al. 2005", "access": "open" },
+  { "data": "measured B parallel and perpendicular to c (X-ray)", "source": "Pathak and Desai, phys. stat. sol. (a) 64 (1981) 741", "access": "paper" },
+  { "data": "compilation of measured B of hcp elements", "source": "Gopi Krishna and Sirdeshmukh, Acta Cryst. A 54 (1998) 513", "access": "paper" }
+ ]
+}

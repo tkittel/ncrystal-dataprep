@@ -1,0 +1,47 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Keinert Kaefer Mattes, Evaluation of coherent and incoherent thermal neutron scattering cross-sections for polycrystalline bismuth, Kerntechnik 1992",
+   "publication": "J. Keinert, S. Käfer and M. Mattes, \"Evaluation of coherent and incoherent thermal neutron scattering cross-sections for polycrystalline bismuth\", Kerntechnik 57 (1992) 233-236, https://doi.org/10.1515/kern-1992-570412",
+   "need": "How the VDOS of the data file was obtained (model, force constants or measured data behind it, temperature), to judge it against measurements. The file cites it as 1987.",
+   "open_access": false
+  },
+  {
+   "search": "Wei Dubceac Petrukhina Dikarev, From a volatile molecular precursor to twin-free single crystals of bismuth, Chem Commun 2019",
+   "publication": "Z. Wei, C. Dubceac, M. A. Petrukhina and E. V. Dikarev, \"From a volatile molecular precursor to twin-free single crystals of bismuth\", Chemical Communications 55 (2019) 5717-5719, https://doi.org/10.1039/C9CC02820J",
+   "need": "The only measured uij of Bi (COD 7123351 at 100 K, 7123352 at 298 K): how absorption (mu 124 /mm) was corrected and how reliable the ADPs are, as their anisotropy differs between the two temperatures (0.39 against 0.16) while Ueq scales as expected.",
+   "open_access": false
+  },
+  {
+   "search": "Diaz-Sanchez Romero Gonze, Phonon band structure and interatomic force constants for bismuth: crucial role of spin-orbit interaction, Phys Rev B 2007",
+   "publication": "L. E. Díaz-Sánchez, A. H. Romero and X. Gonze, \"Phonon band structure and interatomic force constants for bismuth: Crucial role of spin-orbit interaction\", Physical Review B 76 (2007) 104302, https://doi.org/10.1103/PhysRevB.76.104302",
+   "need": "Tabulated interatomic force constants (or phonon DOS) with spin-orbit coupling, for an independent VDOS, msd and uij shape, as neither phonondb nor the Materials Project has Bi phonons.",
+   "open_access": false
+  },
+  {
+   "search": "Yarnell Warren Wenzel Koenig, Phonon dispersion curves in bismuth, IBM Journal of Research and Development 1964",
+   "publication": "J. L. Yarnell, J. L. Warren, R. G. Wenzel and S. H. Koenig, \"Phonon Dispersion Curves in Bismuth\", IBM Journal of Research and Development 8 (1964) 234-240, https://doi.org/10.1147/rd.83.0234",
+   "need": "Measured phonon frequencies (tables) and any force-constant model fitted to them, to test the VDOS of the file, in particular its low-energy part.",
+   "open_access": false
+  },
+  {
+   "search": "Cetas Holste Swenson, Heat capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y, Phys Rev 1969",
+   "publication": "T. C. Cetas, J. C. Holste and C. A. Swenson, \"Heat Capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y\", Physical Review 182 (1969) 679-685, https://doi.org/10.1103/PhysRev.182.679",
+   "need": "Tabulated heat capacity of Bi from 1 to 30 K, to test the low-energy part of the VDOS (the file gives 7.42 J/(K mol) at 20 K, a Debye model of 119 K gives 6.74).",
+   "open_access": false
+  },
+  {
+   "search": "Anderson, The heat capacities of bismuth and bismuth trioxide at low temperatures, J Am Chem Soc 1930",
+   "publication": "C. T. Anderson, \"The heat capacities of bismuth and bismuth trioxide at low temperatures\", Journal of the American Chemical Society 52 (1930) 2720-2723, https://doi.org/10.1021/ja01370a019",
+   "need": "Tabulated heat capacity of Bi up to room temperature (about 100, 200, 298 K) and the entropy at 298 K, to compare with the harmonic Cv and entropy of the VDOS (NIST-JANAF has no Bi table).",
+   "open_access": false
+  },
+  {
+   "search": "Koester Waschkowski Mitsyna Samosvat Prokofjevs Tambergs, Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead, Phys Rev C 1995",
+   "publication": "L. Koester, W. Waschkowski, L. V. Mitsyna, G. S. Samosvat, P. Prokofjevs and J. Tambergs, \"Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead and its isotopes\", Physical Review C 51 (1995) 3363-3371, https://doi.org/10.1103/PhysRevC.51.3363",
+   "need": "How the free cross section of Bi at eV energies (9.256 b at 1.26 eV, EXFOR 22716006) relates to b_coh 8.532 fm (neutron-electron and other terms), as NCrystal gives 2.1% less above 0.1 eV.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

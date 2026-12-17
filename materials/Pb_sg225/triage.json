@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is too stiff: msd at 293 K of the file is 0.0237 Aa^2, 23% below the measured 0.0306(9) (Butt et al. 1988), 12% below the model of Sears and Shelley 1991 (from the measured 80 K DOS of Stedman et al. 1967) and 11% below the msd that the measured entropy implies. Even at 80 K the file is 11% below the Sears and Shelley model.",
+  "This matters for users: with the measured msd, Bragg intensities at d = 1 Aa drop by 23% (11% with the Sears and Shelley msd) and the inelastic cross section below the Bragg cut-off rises by 10 to 18%. The total cross section above 4 meV changes by under 1.5%.",
+  "The fix is within reach: tabulated dispersion relations of lead at 80 and 300 K (Stedman et al. 1967) can give a calculated room-temperature VDOS in place of the hand-digitised 1965 curve, and Pb is strongly anharmonic (entropy softening 4 to 9% from 100 to 500 K), so the temperature of the curve matters.",
+  "Structure, cell, composition and density are fine. The single site (m-3m) is isotropic by symmetry, so uij are not an issue.",
+  "Cross sections at 0.1 to 10 eV are 0.99 to 1.04 of NCrystal, so the scattering length of Pb is not in doubt (the precise sets are 2 to 4% high, see problems)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too stiff: msd at 293 K 11 to 23% below measurement and models.",
+   "evidence": "File msd (NCrystal 4.4.7) at 293.15 K 0.02367 Aa^2 (B 1.869 Aa^2), at 80 K 0.00668. Butt et al. 1988 (Acta Cryst A 44, 396, Table 1) recommend B 2.42(7) Aa^2 at 293 K, msd 0.0306(9). Sears and Shelley 1991 model (Table 1 coefficients, DOS of Stedman et al. 1967 at 80 K): 0.02679 at 293 K, 0.00753 at 80 K. Moments of the file against the Sears and Shelley coefficients (nu_m 2.22 THz): <(nu_m/nu)^2> 3.90 against 4.439, <nu_m/nu> 1.74 against 1.836, <(nu/nu_m)^2> 0.489 against 0.456: the file has too little weight at low energies. Harmonic entropy of the file is below NIST-JANAF (table Pb-002, electronic part gamma = 2.98 mJ/(K^2 mol) removed) at all temperatures: 35.65 against 36.53 J/(K mol) at 100 K, 52.51 against 53.68 at 200 K, 62.39 against 63.90 at 298.15 K, i.e. phonon energies 3.5%, 4.7% and 6.0% too high (compare.softening), and the VDOS scaled to the entropy at 293 K gives msd 0.0267 Aa^2."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line only \"Lead (Pb)\" (no fcc, cubic, SG-225 / Fm-3m). No phase range (fcc up to melting at 600.6 K, NIST-JANAF Pb-002). AMCSD 0011154 has no address, and the \"Additional reference\" COD 9008477 is the same entry (its CIF has _database_code_amcsd 0011154), so one source is cited twice. No Materials Project entry (mp-20483 matches, cell 0.8% larger). The temperature or force constants behind the Gilat 1965 curve are not stated. The site is given as 0 0 1/2 (4b), the CIF has 0 0 0 (4a): equivalent by an origin shift. Lines 5 and 6 exceed 80 characters."
+  },
+  {
+   "what": "Precise free cross sections at 0.16 to 5 eV are 2 to 4% above NCrystal (not specific to this file, minor).",
+   "evidence": "NCrystal: b 9.405 fm, bound 11.118 b, free 11.011 b. Schmiedmayer et al. 1991 (EXFOR 14025002): 1.025 to 1.03 of NCrystal at 0.16 to 10 eV. Koester et al. 1988 (22104002) and Waschkowski and Koester 1976 (20603006): 1.02. Koester et al. 1995 (22716005): 1.04, analysed by them with b_coh = 9.405 fm as the neutron-electron interaction and polarisability, so b itself is consistent. Less precise sets: Harvey 1977 0.99 to 1.02, Havens 1947 and 1952 0.99 to 1.01, Muhrer 2007 1.015 to 1.03, Xue 2024 1.01 to 1.03."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Pb on 4a (m-3m): uij isotropic by symmetry, anisotropy 0 for any source. No COD entry of Pb has anisotropic uij (live search of COD, all 7 fcc entries checked: 9008477, 9012004, 9012959, 1011119, 9013418, 1531228, 2300256). COD 1531228 (Bouad et al. 2003, neutron powder, Pb impurity phase) has Uiso 0.0 (not refined), COD 2300256 (Fortes et al. 2009, Pb pressure calibrant, neutron, temperature and pressure of the block not in the CIF) Uiso 0.025 Aa^2. AMCSD 0011154 is COD 9008477 (no displacements). phonondb has no elemental metals, and the Materials Project has no phonons for mp-20483 (MPRestError: no phonon data). Measured isotropic value: Butt et al. 1988, B 2.42(7) Aa^2 at 293 K.",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), any source", "site": "Pb", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 1 of Gilat, Solid State Commun. 3 (1965) 101 (a calculated DOS, force constants and temperature not stated in the header), grid 1.16 to 9.51 meV, mean energy 6.11 meV. phonondb has no Pb, and the Materials Project has no phonons for mp-20483, so no DFT comparison. msd at 293.15 K: file 0.02367 Aa^2, Sears and Shelley 1991 model 0.02679, entropy-scaled file VDOS 0.0267, measured (Butt et al. 1988) 0.0306(9): file 11 to 23% low (the gap to the measured value includes anharmonicity, strong in Pb). Harmonic Cv of the file at 100, 200, 298.15 K: 23.83, 24.66, 24.81 J/(K mol), against NIST-JANAF Cp minus gamma*T (gamma 2.98 mJ/(K^2 mol)) 24.13, 25.27, 25.95: below as required. Entropy at 298.15 K: file 62.39, JANAF 64.79 (63.90 without the electronic part).",
+ "validation": [
+  { "data": "total cross section of 3.8 and 7.6 cm lead blocks, 0.16 meV to 100 eV (Muhrer 2007): 0.97 to 1.02 of NCrystal at 5 to 100 meV, 1.015 to 1.03 at 0.1 to 10 eV, 0.75 to 0.92 below the Bragg cut-off", "source": "EXFOR 14141002", "access": "open" },
+  { "data": "total cross section of a single crystal, 6 meV to 26 keV (Harvey 1977): Bragg scattering missing below 0.1 eV, 0.99 to 1.02 at 0.1 to 10 eV", "source": "EXFOR 13761010", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off at 109, 296 and 573 K (Palevsky 1955): 0.91 to 0.96, 0.77 to 0.91 and 0.67 to 0.87 of NCrystal (incoherent approximation for a coherent scatterer, a softer VDOS would raise NCrystal further)", "source": "EXFOR 11782007", "access": "open" },
+  { "data": "total cross section of a monocrystal, 0.19 to 0.48 meV, 22 C (Zhitarev 1981): 1.10 of NCrystal", "source": "EXFOR 41323008", "access": "open" },
+  { "data": "total cross section of solid lead, 3 meV to 71 eV (Havens 1947), also as transmission of 46.51 g/cm2 (n = 0.1352 atoms/b, sigma = -ln(T)/n), and 3 meV to 302 eV (Havens 1952): Bragg scattering mostly missing below 0.1 eV (coarse grains), 0.99 to 1.01 at 0.1 to 10 eV", "source": "EXFOR 14692003, 14692002, 11361009", "access": "open" },
+  { "data": "total cross section, 0.33 eV to 20 MeV (Xue 2024), also as transmission of 10.03 mm (n = 0.033517 atoms/b): 1.01 to 1.03 at 0.3 to 10 eV", "source": "EXFOR 32912002", "access": "open" },
+  { "data": "precise free cross sections at eV energies (Schmiedmayer 1991 elastic 0.16 to 450 eV, Koester 1988 and 1995, Waschkowski 1976, Wood 1956, Rayburn 1965): 1.02 to 1.04 of NCrystal", "source": "EXFOR 14025002, 22104002, 22716005, 20603006, 11947005, 11026031", "access": "open" },
+  { "data": "total cross section of a block and granular lead at room temperature (Kanda 1976): 0.89 to 0.94 at 20 meV to 1 eV. Its 400 to 600 C sets are liquid lead", "source": "EXFOR 20756002, 20756006", "access": "open" },
+  { "data": "total cross section of a single crystal, 2 to 84 meV (Grabcev 1979, Bragg scattering missing)", "source": "EXFOR 30528007", "access": "open" },
+  { "data": "heat capacity and entropy of the crystal", "source": "NIST-JANAF table Pb-002", "access": "open" },
+  { "data": "measured B at 293 K, 2.42(7) Aa^2", "source": "Butt, Bashir, Willis and Heger 1988, Acta Cryst A 44, 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "msd model from the measured 80 K DOS (Table 1 coefficients)", "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon dispersion relations of lead at 80 and 300 K by inelastic neutron scattering, and the frequency distributions and heat capacities derived from them", "source": "Stedman, Almqvist, Nilsson and Raunio 1967, Phys Rev 162, 545 and Stedman, Almqvist and Nilsson 1967, Phys Rev 162, 549", "access": "paper" }
+ ]
+}

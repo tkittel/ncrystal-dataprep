@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Stassis Zarestky Arch McMasters Harmon, Temperature dependence of the normal vibrational modes of hcp Zr, Phys Rev B 1978",
+   "publication": "C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon, \"Temperature dependence of the normal vibrational modes of hcp Zr\", Physical Review B 18 (1978) 2632-2642, https://doi.org/10.1103/PhysRevB.18.2632",
+   "need": "Tabulated Born-von Karman force constants (and phonon frequencies) at room temperature and higher, to compute a measured VDOS and the anisotropic msd (U11, U33) of hcp Zr. The VDOS of the file looks 4 to 8% too soft against the DOS model of Sears and Shelley 1991 (based on this paper) and NIST-JANAF, and the anisotropy from DFT (0.05) is at the threshold. Also the temperature dependence, as measured cross sections below the Bragg cut-off at 1039 K are 40 to 50% above NCrystal.",
+   "open_access": false
+  },
+  {
+   "search": "Crocombette Notargiacomo Marinica, Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature, J Phys Condens Matter 2015",
+   "publication": "J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica, \"Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature\", Journal of Physics: Condensed Matter 27 (2015) 165501, https://doi.org/10.1088/0953-8984/27/16/165501",
+   "need": "What the curve of Fig. 1 digitised for the VDOS of the file is: method (empirical potential, DFT or measurement), temperature, and any tabulated values or the source of the data.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

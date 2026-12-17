@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Structure, composition and density are fine: cell 3.232, 5.147 Aa and density 6.506 g/cm3 as in the cited CIF (COD 9008523, 6.507), and Materials Project mp-131 gives the same powder pattern.",
+  "The VDOS is too soft by about 4 to 8% in energy (evidence below), but this changes the scattering cross section above the Bragg cut-off by at most 0.3% at 20 to 600 K. Only below the cut-off (above 5.6 Aa) does it reach about 5% of the scattering, or 2% of the total with absorption.",
+  "The single site is close to isotropic: anisotropy 0.051 at 293 K and 0.019 at 20 K from Materials Project phonons, right at ANISO_THRESHOLD. No measured uij exist in COD.",
+  "Total cross sections at 0.1 to 10 eV agree with EXFOR within about 1% (Joki 1961, Malik 1970, Koester 1981), so the scattering length of Zr is not in doubt.",
+  "Borderline: a better VDOS is easy to get from the measured force constants of Stassis et al. 1978, and Zr matters for reactor applications, so this is a good candidate if 5.0.0 has room."
+ ],
+ "problems": [
+  {
+   "what": "The VDOS is too soft by about 4 to 8% in energy, so the msd is about 6% too large.",
+   "evidence": "Harmonic Cv of the file at 100 K is 19.15 J/(K mol), above the NIST-JANAF Cp of 18.62 (table Zr-002, alpha) even before removing the electronic part (gamma about 2.8 mJ/(K^2 mol), Kittel's table, leaves 18.34). At 200 and 298.15 K Cv is 23.27 and 24.17, against 23.31 and 24.37 without the electronic part. Harmonic entropy at 298.15 K is 39.35 J/(K mol) against 38.03 from JANAF without the electronic part, a mean softening dln(E) of 0.053 (0.045 to 0.055 from 100 to 400 K). msd at 293.15 K is 0.00767 Aa^2 against 0.00722 from the model of Sears and Shelley 1991 (Table 1, fitted to the DOS from the measured dispersion of Stassis et al. 1978) and 0.0070 from the file scaled to the JANAF entropy. Against the moments of that model, the energy scale of the file is 0.97 (<1/E^2>), 0.96 (<1/E>) and 0.92 (<E^2>), and the curve ends at 22.8 meV against a measured maximum of 26.0 meV (nu_m 6.29 THz)."
+  },
+  {
+   "what": "Origin of the VDOS unclear (no effect by itself).",
+   "evidence": "Digitised by hand (engauge) from Fig. 1 of Crocombette et al. 2015, a paper on thermal conductivity above 500 K which uses empirical-potential molecular dynamics and DFT (abstract). The header does not say how that curve was obtained nor at which temperature. The paper is closed access (OpenAlex, no file on HAL cea-02384785)."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is only \"Zirconium (hcp)\" (no Zr, hexagonal, SG-194 / P6_3/mmc). No phase range (alpha-Zr hcp up to 1135 K, NIST-JANAF Zr-002). AMCSD 0011201 has no address and is the same entry as the \"Additional reference\" COD 9008523 (its CIF has _database_code_amcsd 0011201), so one source is cited twice. Wyckoff reference without title. No Materials Project entry (mp-131 matches). Authors given as \"Jean-Paul Crocombette et al\" (Crossref: J.-P. Crocombette, P. Notargiacomo, M.-C. Marinica). Lines 5, 6, 12 and 13 are 81 to 86 characters."
+  },
+  {
+   "what": "Below the Bragg cut-off at 1039 K, measured total cross sections are 40 to 50% above NCrystal (cause unknown, minor).",
+   "evidence": "EXFOR 11782006 (Palevsky 1955, private communication): at 0.65 to 2.1 meV, 3.0 to 5.0 b measured against 2.2 to 3.4 b. The excess times sqrt(E) is constant (0.23 b at 25.3 meV), so it behaves like inelastic up-scattering, not like absorption by impurities. At 120 and 300 K the excess is only 0.15 to 0.3 b. Possibly the anharmonic softening of hcp Zr near the alpha-beta transition (studied by Stassis et al. 1978), which one VDOS for all temperatures can not describe. Sample purity not stated."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Zr at 2c (1/3,2/3,1/4), site symmetry -6m2, so U11=U22=2U12 and U33 free. No measured uij: COD has only 9008523 for hcp Zr (Wyckoff 1963, = AMCSD 0011201, no displacements), and the other single-element Zr entries are fcc (1534901, theory) and bcc (9008559, 1123 K). AMCSD was not contacted (mirrored in COD). Sears and Shelley 1991 and Peng et al. 1996 treat hcp elements as isotropic. phonondb has no Zr. Materials Project pheasy phonons of mp-131 (hexagonal cell, no imaginary modes, a 3.188 c 5.111 Aa) give U11 0.00994, U33 0.00944 Aa^2 at 293.15 K: anisotropy 0.051, U33 smaller. Measured dispersion (Stassis et al. 1978) could give a measured value.",
+  "uij": [
+   { "source": "Materials Project mp-131 pheasy phonons (DFT, 293.15 K)", "site": "Zr", "anisotropy": 0.051 },
+   { "source": "Materials Project mp-131 pheasy phonons (DFT, 20 K)", "site": "Zr", "anisotropy": 0.019 }
+  ]
+ },
+ "dynamics": "VDOS digitised from Fig. 1 of Crocombette, Notargiacomo and Marinica, J. Phys.: Condens. Matter 27 (2015) 165501 (method and temperature of the curve not stated), up to 22.9 meV, mean energy 15.3 meV. phonondb has no Zr, so compared with Materials Project pheasy phonons of mp-131: these are softer still (msd at 293.15 K 0.00977 Aa^2 against 0.00767 of the file, mean energy 14.6 meV, entropy at 298.15 K 41.05 J/(K mol), 3.0 above JANAF), as usual for PBE in Zr. msd at 20 K: file 0.00171, MP 0.00191, Sears and Shelley model 0.00163 Aa^2. At 293.15 K the model (from the measured DOS of Stassis et al. 1978, room temperature) gives 0.00722 (B 0.570 Aa^2, as Peng et al. 1996 Table at 293 K, 0.5686), the file 6% more. Harmonic Cv (J/(K mol)), file / MP / NIST-JANAF Cp (Cp without the electronic part): 100 K 19.15 / 19.50 / 18.62 (18.34), 200 K 23.27 / 23.37 / 23.87 (23.31), 298.15 K 24.17 / 24.21 / 25.20 (24.37). The file exceeds measured Cp at 100 K: too soft at low temperature.",
+ "validation": [
+  { "data": "total cross section, 0.02 to 78 eV, energies in MeV in EXFOR (Joki 1961): median 0.989 of NCrystal at 0.1 to 10 eV, spread 3.5%", "source": "EXFOR 11635006", "access": "open" },
+  { "data": "total cross section at 0.115 and 0.27 eV, 1% errors (Malik 1970): 1.00 of NCrystal", "source": "EXFOR 10501018", "access": "open" },
+  { "data": "free-atom scattering cross section at 1.26 and 5.19 eV (Koester 1981): 6.26 and 6.23 b, 0.99 of NCrystal scattering", "source": "EXFOR 21842032, 21842023", "access": "open" },
+  { "data": "total cross section, 0.15 to 8 eV, no errors given (Egelstaff 1952): 1.07 of NCrystal", "source": "EXFOR 21144003", "access": "open" },
+  { "data": "total cross section of reactor-grade sheets, 3 meV to 1.1 eV, 5% errors (Salama 1973): mean 1.00 at 0.1 to 1 eV, points scattered by up to 30%", "source": "EXFOR 30468008", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off at 120, 300 and 1039 K (Palevsky 1955): 0.15 to 0.3 b above NCrystal at 120 and 300 K, 40 to 50% above at 1039 K", "source": "EXFOR 11782006", "access": "open" },
+  { "data": "total cross section, 1.5 to 5.5 meV, 293 K (Rapeanu 1973): Bragg edges as NCrystal, noisy below the cut-off, 5 to 9% below NCrystal at 3.5 to 5 meV", "source": "EXFOR 30726002", "access": "open" },
+  { "data": "total cross section from 2 to 4 eV upwards, resonance region (Macklin 1977, Salah 1985)", "source": "EXFOR 10628003, 12940004-12940009", "access": "open" },
+  { "data": "heat capacity and entropy of alpha-Zr", "source": "NIST-JANAF table Zr-002", "access": "open" },
+  { "data": "Debye-Waller factor B from the measured DOS (model, isotropic)", "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, Table 1, and Peng et al. 1996, Acta Cryst A 52, 456", "access": "open" },
+  { "data": "phonon dispersion by inelastic neutron scattering at several temperatures, Born-von Karman force constants", "source": "Stassis et al. 1978, Phys Rev B 18, 2632", "access": "paper" }
+ ]
+}

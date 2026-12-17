@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Structure and vibrational spectra of calcium hydride and deuteride, Wu Zhou Udovic Rush Yildirim",
+   "publication": "H. Wu, W. Zhou, T. J. Udovic, J. J. Rush and T. Yildirim, J. Alloys Compd. 436 (2007) 51-55, https://doi.org/10.1016/j.jallcom.2006.07.042",
+   "need": "neutron structure of CaD2 (D positions, displacements, temperatures) to check the X-ray H positions and the anisotropy, and the neutron vibrational spectra of CaH2 and CaD2 to test the VDOS (phonondb cell 8.6% too small in volume)",
+   "open_access": false
+  },
+  {
+   "search": "Calcium hydride and deuteride studied by neutron diffraction and NMR, Andresen Maeland Slotfeldt-Ellingsen",
+   "publication": "A. F. Andresen, A. J. Maeland and D. Slotfeldt-Ellingsen, J. Solid State Chem. 20 (1977) 93-101, https://doi.org/10.1016/0022-4596(77)90055-X",
+   "need": "neutron positions and thermal parameters (anisotropic if given) of H and D with their temperatures, as measured uij for the H sites (COD 4103660 has only Uiso for H)",
+   "open_access": false
+  },
+  {
+   "search": "Calcium-calcium hydride phase system, Peterson Fattore",
+   "publication": "D. T. Peterson and V. G. Fattore, J. Phys. Chem. 65 (1961) 2062-2064, https://doi.org/10.1021/j100828a034",
+   "need": "phase transitions and melting of CaH2, to check the range 0 to 1200 K claimed in the header",
+   "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement of the heat capacity (and entropy) of crystalline CaH2, ideally from about 10 to 300 K: NIST-JANAF has no CaH2 table, and the harmonic Cv of the file (14.98, 26.22, 37.37 J/(K mol) at 100, 200, 298 K) is untested",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

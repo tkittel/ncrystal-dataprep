@@ -40,6 +40,21 @@ and `open.json` of each material).
   data is otherwise unchanged then differ from 4.4.6 in refnc4d4 and must be
   excluded, losing that check. A patch to write round-trip precision
   (shortest repr) would keep them identical. Make it (080300)? SrF2 waits.
+- Triage for release 5.0.0 (`triage.json` of each material, see
+  `docs/process.md`): findings concerning several files, for the ranked
+  shortlist to the maintainer:
+  - NCrystal's element data against measured epithermal cross sections:
+    He about 11% too high (Kaiser 1979 b, discrepant with the world
+    average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
+    neutron-electron term, Pb likewise), Mg capture 5% low, Ni and V 2 to
+    3% (within uncertainties).
+  - The 15 polymer files other than polyethylene treat C, N, O and Cl as
+    Debye solids at 400 K (the default of `ncrystal_hfg2ncmat`): heat
+    capacity 2.4 times the measured one for Kapton. Better settled once,
+    in that default, than file by file.
+  - VDOS curves processed with OCLIMAX (66 files): spurious weight at low
+    energy, msd 16 to 19% above phonopy on the same force constants for
+    GaSe and MgO (5 to 14% for CaH2). Checked in the triage of each.
 - Tools: shared helpers for Born-von Karman VDOS (`bvk.py`, 5 copies), the
   rock salt shell model (2 copies), elastic constants, and two-temperature
   msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take

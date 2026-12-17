@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The dynamics look too soft against the measurements at hand. The msd of the file is 16% (298 K) and 20% (100 K) above the only measured uij (Debye-equivalent 96.7 K against 105-106 K at both temperatures), and the total cross section below the Bragg cut-off at room temperature is 1.3 to 1.7 times two measurements. Bi is mostly used as a filter, where exactly this inelastic cross section matters.",
+  "The VDOS source (Keinert et al., an evaluation) is cited with the wrong year and without saying how the curve was obtained, and neither phonondb nor the Materials Project has Bi phonons, so it has never been checked independently.",
+  "The header says no Materials Project entry matches, but mp-23152 is the same structure and is not cited (standing rule).",
+  "The site is moderately anisotropic (0.16 at 298 K, 0.39 at 100 K, X-ray), but adding the uij changes the coherent elastic cross section by at most 1.5% (0.2-0.7% rms). This alone would not justify 5.0.0.",
+  "The epithermal cross section is 2.1% below precise measurements, but this comes from NCrystal's element data (b_coh), not from the file."
+ ],
+ "problems": [
+  {
+   "what": "msd of the file larger than measured.",
+   "evidence": "NCrystal 4.4.7 msd 0.02191 Aa^2 at 293.15 K and 0.00764 at 100 K. Wei et al. 2019 (COD 7123352 and 7123351, single crystal, Mo Ka) Ueq 0.01890(12) at 298 K and 0.00636(14) at 100 K. As Debye models, the file corresponds to 96.7 K at both temperatures, the X-ray values to 105.0 and 106.2 K, so the two X-ray temperatures agree with each other. Caveat: mu = 124 /mm with transmission down to 0.4%, so absorption errors are possible. Single crystal (Grabcev 1979, EXFOR 30528008, 297 K) at 37 meV: 3.8 b against 4.52 b for NCrystal with bragg=0, as expected for a smaller msd (at 80 K, 1.92 against 1.71 b, the other way)."
+  },
+  {
+   "what": "Total cross section below the Bragg cut-off (7.9 Aa) too high at room temperature.",
+   "evidence": "Hughes and Palevsky 1953 (EXFOR 12243002, 300 K): 0.55-0.98 b at 9.7-21.8 Aa, NCrystal 0.79-1.39 b (factor 1.3-1.7). Rustad et al. 1965 single crystal (EXFOR 12675002, 297 K, read off a curve in EXFOR): 0.55 b at 0.57 meV against 0.89 b. After absorption (0.15-0.41 b) the inelastic part is about half that of NCrystal. Egelstaff 1953 cast blocks (EXFOR 21278022, 8.0-9.7 Aa) is the other way (0.78-0.97 against 0.75-0.79 b) but cast samples can add small-angle scattering. At 77 K (EXFOR 12675003) NCrystal agrees within the scatter. The low-energy end of the VDOS corresponds to a Debye temperature of about 100 K, against 119 K from calorimetry (Peng et al. 1996, Table 2, from Kittel). Can be the VDOS or the incoherent approximation for this coherent scatterer: to be settled with measured phonons and heat capacities."
+  },
+  {
+   "what": "Materials Project entry not cited, and the header claims none matches.",
+   "evidence": "mp-23152 is Bi in R-3m with Bi on 6c (z 0.2320 against 0.23389), a 4.538 Aa (-0.2%), c 12.308 Aa (+3.8%, as usual for PBE in this layered structure), density 9.485 g/cm3, linked to 8 ICSD entries. No other Bi entry of the Materials Project is R-3m."
+  },
+  {
+   "what": "VDOS reference has the wrong year and no DOI, and the origin of the curve is not stated.",
+   "evidence": "Crossref: J. Keinert, S. Kaefer, M. Mattes, Kerntechnik 57(4) (1992) 233-236, doi 10.1515/kern-1992-570412. The file says 1987. The paper is not at hand."
+  },
+  {
+   "what": "Epithermal cross section 2.1% low (NCrystal element data, not the file).",
+   "evidence": "NCrystal 9.068 b from 0.3 to 10 eV (b_coh 8.532 fm, free scattering 9.068 b). Waschkowski and Koester 1976 and Koester et al. 1988, 1995 (EXFOR 20603008, 22104004, 22716006): 9.256(5) b at 1.26 eV and 9.282(5) b at 5.19 eV, +2.1%. Alexandrov 2003 (41382009) +2.2%, Mayer 1987 (30747003) +2.5%, Xue 2023 20 mm (32911004) +1.4% from the transmission and +2.3% from its SIG column, Wang 2015 (32848002) +1.2%. Koester et al. 1995 derive the neutron-electron scattering length from exactly this difference, so b_coh (measured at q=0) presumably includes the n-e term, which the free cross section at eV energies lacks."
+  },
+  {
+   "what": "Header style and phase range (minor).",
+   "evidence": "Says 'from 0 to 500K', but Bi melts at 544.55 K (Peng et al. 1996, Table 2). 'Structure converted with ncrystal_onlinedb2ncmat from:' instead of 'Structure converted from:'. Cell (4.546, 11.862 Aa), z 0.23389 and density 9.8075 g/cm3 agree with Cucka and Barrett 1962 at room temperature (COD 2310889) and with Wei et al. 2019 at 298 K (4.5481, 11.8600 Aa, z 0.23391, 9.800 g/cm3)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (6c, 3m), U11=U22=2U12, U13=U23=0, U33 smaller than U11 in both measurements. Only Wei et al. 2019 (single-crystal X-ray, Mo Ka, R 0.010-0.012) has uij: 0.164 at 298 K and 0.387 at 100 K. In the harmonic high-temperature limit the shape should hardly change between 100 and 298 K (Debye temperature about 100-120 K), so the two disagree: U11 grows by 2.78 and U33 by 3.57 times, possibly absorption errors (mu 124 /mm). The other COD entries (2310889, 5000215, 9008576, 9009656-9009658) have no uij. AMCSD unreachable, its entries are mirrored in COD. No phonondb entry for mp-23152 (searched the collection) and no Materials Project phonons, so no DFT comparison. Effect of the uij on the coherent elastic cross section at 293.15 K: 0.2% rms, 0.6% max (298 K shape), 0.7% rms, 1.5% max (100 K shape), below 0.1% rms at 20 K.",
+  "uij": [
+   { "source": "COD 7123352, Wei et al. 2019 (X-ray, 298 K)", "site": "Bi1", "anisotropy": 0.164 },
+   { "source": "COD 7123351, Wei et al. 2019 (X-ray, 100 K)", "site": "Bi1", "anisotropy": 0.387 }
+  ]
+ },
+ "dynamics": "VDOS from the evaluation of Keinert, Kaefer and Mattes (Kerntechnik 57 (1992) 233, cited as 1987), how obtained not stated. Grid 0.2 to 17.6 meV, peaks at 3.6, 5.8 and 11.8 meV, mean energy 8.42 meV, 3.6% of the states above 13.5 meV. Neither phonondb (no entry for mp-23152) nor the Materials Project (no phonons) has Bi. msd from NCrystal 4.4.7: 0.02191 Aa^2 at 293.15 K, 0.00764 at 100 K, 0.00222 at 20 K, against measured X-ray Ueq 0.01890 (298 K) and 0.00636 (100 K) of Wei et al. 2019 (file 16-20% larger). Harmonic Cv of the file: 7.42, 22.75, 24.36, 24.68 J/(K mol) at 20, 100, 200, 298.15 K (Debye model with 119 K: 6.74, 23.26, 24.51, 24.75), entropy at 298.15 K 56.19 J/(K mol). NIST-JANAF has no Bi table and the NIST WebBook no condensed-phase data, so no measured Cp compared yet (Cetas et al. 1969 and Anderson 1930 requested). Electronic part negligible (semimetal).",
+ "validation": [
+  { "data": "total cross section, 0.12-582 eV, 290 K (Mayer 1987)", "source": "EXFOR 30747003", "access": "open" },
+  { "data": "free cross section at 1.26 and 5.19 eV (Waschkowski and Koester 1976, Koester et al. 1988 and 1995)", "source": "EXFOR 20603008, 22104004, 22716006", "access": "open" },
+  { "data": "total cross section, 1.0-95 eV (Alexandrov 2003)", "source": "EXFOR 41382009", "access": "open" },
+  { "data": "total cross section, 0.12-93 eV (Wang 2015)", "source": "EXFOR 32848002", "access": "open" },
+  { "data": "transmissions of 6 and 20 mm, from 0.33 eV (Xue 2023), converted with -ln(T)/n, n 0.01725 and 0.05682 Bi atoms/b (THICKNESS), also given as SIG", "source": "EXFOR 32911002, 32911004", "access": "open" },
+  { "data": "total cross section, single crystal, 6 meV up (Harvey 1977), cast sample 3-23 meV (Harvey 1982), from 1.86 eV (Harvey 1972)", "source": "EXFOR 13761011, 13733010, 12816002", "access": "open" },
+  { "data": "total cross section from 1.52 eV (Bollinger 1955), 0.18-23.5 eV (Havens 1948)", "source": "EXFOR 11690006, 11795004", "access": "open" },
+  { "data": "total cross section of powder, cast blocks and shot, 0.9-83 meV (Egelstaff 1953)", "source": "EXFOR 21278021, 21278022, 21278023", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off, 0.17-4 meV, 300 K (Hughes and Palevsky 1953)", "source": "EXFOR 12243002", "access": "open" },
+  { "data": "total cross section of single crystals at 297 and 77 K (Rustad 1965, read off a curve in EXFOR)", "source": "EXFOR 12675002, 12675003", "access": "open" },
+  { "data": "total cross section of a single crystal at 297 and 80 K, 2-84 meV (Grabcev 1979)", "source": "EXFOR 30528008", "access": "open" },
+  { "data": "measured uij, X-ray, 100 and 298 K", "source": "COD 7123351, 7123352 (Wei et al. 2019)", "access": "open" },
+  { "data": "calorimetric Debye temperature 119 K and melting point", "source": "Peng et al. 1996, Acta Cryst A52, 456, Table 2", "access": "open" },
+  { "data": "heat capacity 1-30 K", "source": "Cetas, Holste and Swenson 1969, Phys Rev 182, 679", "access": "paper" },
+  { "data": "heat capacity at low temperatures, to 300 K", "source": "Anderson 1930, J Am Chem Soc 52, 2720", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering", "source": "Yarnell et al. 1964, IBM J Res Dev 8, 234", "access": "paper" },
+  { "data": "DFT phonons and interatomic force constants with spin-orbit coupling", "source": "Diaz-Sanchez et al. 2007, Phys Rev B 76, 104302", "access": "paper" }
+ ]
+}

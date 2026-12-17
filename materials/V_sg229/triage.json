@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is thermodynamically inconsistent: its harmonic Cv at 100 K (14.24 J/(K mol)) is 8.5% above the measured Cp of NIST-JANAF V-002 (13.12), before removing the large electronic part of V (about 0.9 J/(K mol) at 100 K). Its harmonic entropy is above the measured one at 100 to 298 K even with no electronic part at all.",
+  "The VDOS was read off a figure by hand (bottom curve of Fig. 1 of a paper on FeV), with a tail of 1.7% of the modes from 35 to 49 meV whose origin is unknown.",
+  "V is the standard incoherent scatterer used to normalise neutron instruments, so its dynamics (Debye-Waller factor and energy transfers of the incoherent scattering) matter more than for most metals. Total cross sections can not test them: absorption and the bound incoherent cross section dominate.",
+  "Against this, the msd at 293 K agrees with the measured B of Butt et al. 1988 and is within 5% of two independent phonon DOS (Page 1967 via Sears and Shelley 1991, Materials Project). The papers requested decide which side is right.",
+  "Structure, cell and density are fine. The single site (2a, m-3m) is isotropic by symmetry, so uij play no role."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft for the measured heat capacity and entropy (harmonic Cv exceeds measured Cp at 100 K).",
+   "evidence": "Harmonic Cv of the file against NIST-JANAF V-002 Cp (J/(K mol)): 100 K 14.24/13.12, 200 K 21.36/21.88, 298.15 K 23.23/24.90. Entropy 8.14/7.19, 20.79/19.56, 29.73/28.94. The electronic part (gamma about 9.3 mJ/(K^2 mol) at low temperature, Kittel's table) makes the lattice Cp 12.19, 20.03 and 22.13, so the file is 1.1 to 2.0 above it. Matching the measured entropies needs phonon energies 3-5% higher with no electronic part, 6-9% with gamma 4.6 mJ/(K^2 mol) (no electron-phonon enhancement) and 8-14% with 9.3, which would lower the msd at 298 K by 6, 15 and 24%. Low-energy part: the file behaves as a Debye solid with 352 K at 10 K, against the tabulated calorimetric 380 K. Materials Project phonons (mp-146) are even softer (Cv 14.61 at 100 K). Not settled: the msd of the file agrees with diffraction (see dynamics)."
+  },
+  {
+   "what": "VDOS hand-digitised from a figure of a paper on FeV, with a high-energy tail.",
+   "evidence": "Header: engauge digitiser, Fig. 1 (bottom curve) of Munoz et al. 2011. The curve peaks at 28.9 meV and holds 99% of the modes below 37 meV, but goes on to 49.3 meV with 1.7% of the modes above 35 meV, wiggling between 0 and 0.03 of the peak (multiphonon, or another curve of the figure). Which material and temperature the bottom curve is, is not stated."
+  },
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Vanadium.\" (no formula, bcc, cubic, SG-229 / Im-3m). No phase range (bcc from 0 K to the melting point near 2190 K, NIST-JANAF V-004). The structure source AMCSD 0011235 has no address, and the \"Additional reference\" COD 9008557 is the same entry (its CIF has _database_code_amcsd 0011235), so one source is cited twice. No Materials Project entry: mp-146 matches (same pattern, cell 1.4-2.1% smaller). Munoz et al. given as \"J. A. Munoz, et. al.\" (Crossref: twelve authors, J. A. Muñoz, M. S. Lucas, O. Delaire, M. L. Winterrose, L. Mauger, C. W. Li, A. O. Sheets, M. B. Stone, D. L. Abernathy, Y. Xiao, P. Chow, B. Fultz). Two lines have 86 and 81 characters."
+  },
+  {
+   "what": "Possibly 2% too large scattering cross section of V in NCrystal's element data (minor, within the tabulated uncertainty).",
+   "evidence": "Koester et al. 1993 (EXFOR 22241012, uncertainties 0.1%) measure 5.527, 5.168 and 4.992 b at 1.26, 5.19 and 18.6 eV, 0.981 to 0.983 of NCrystal. Removing the 1/v absorption (5.08 b at 25.3 meV) gives a free scattering cross section of 4.81 b at all three energies, against 4.90 b in NCrystal (bound 5.10 b: incoherent 5.08(6) plus coherent 0.018). Vertebnyi 1973 (40294002) gives 0.980 to 0.982 at 0.1-10 eV. Older sets give 0.99 to 1.035."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, V on 2a (0,0,0) with site symmetry m-3m: isotropic by symmetry for every source. The COD search (17 entries with only V) has four lattice studies without displacements (9008557 Wyckoff, a 3.0240, the cited one, 9012770 James and Straumanis 1960, 3.0241 at 298 K, 9012042 Straumanis 1959, 3.0236, 9011601 Hull 1922, 3.04), one fcc V from theory (1534881) and V sample cans or impurity phases of Rietveld refinements with Uiso 0.004 to 0.027 Aa^2, fixed or meaningless (V has almost no coherent scattering, b -0.38 fm). AMCSD 0011235 is COD 9008557. phonondb has no V, Materials Project pheasy phonons of mp-146 give an isotropic tensor, as they must.",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "V", "anisotropy": 0.0 },
+   { "source": "Materials Project mp-146 pheasy phonons (DFT, 293.15 K)", "site": "V", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by hand (engauge) from Fig. 1 (bottom curve) of Munoz et al., Phys. Rev. Lett. 107 (2011) 115501, 2.5 to 49.3 meV, peak 28.9 meV, mean energy 23.1 meV. phonondb has no V, so compared with Materials Project pheasy phonons of mp-146 (no imaginary modes, cell a 2.959 Aa, 2.1% below the file, mean energy 22.5 meV, maximum 41 meV): msd at 293.15 K file 0.006964 Aa^2, MP 0.007290 (file 4.5% smaller), at 20 K 0.002057 and 0.002123. Measured B at 293 K of Butt et al. 1988 0.55(3) Aa^2 (msd 0.0070(4)): file B 0.550, the same. Model of Sears and Shelley 1991 from the incoherent inelastic neutron scattering DOS of Page 1967: B 0.58 at 293 K, msd 0.00736, file 5% smaller. Harmonic Cv (J/(K mol)), file / MP / NIST-JANAF V-002 Cp: 100 K 14.24 / 14.61 / 13.12, 200 K 21.36 / 21.50 / 21.88, 298.15 K 23.23 / 23.30 / 24.90. Entropy file / MP / JANAF: 8.14 / 8.66 / 7.19, 20.79 / 21.49 / 19.56, 29.73 / 30.47 / 28.94. So all phonon DOS and the diffraction B agree on the msd, but calorimetry wants stiffer phonons (see problems). Cutting the VDOS below about 10 meV by 24% (to a Debye law of 385 K) changes the total cross section below 30 meV by under 0.1%, so total cross sections can not tell.",
+ "validation": [
+  { "data": "total cross section at 1.26, 5.19, 18.6, 128 and 1970 eV, uncertainties 0.1% (Koester 1993): 0.981 to 0.983 of NCrystal at 1-20 eV", "source": "EXFOR 22241012", "access": "open" },
+  { "data": "total cross section 7 meV to 110 eV (Vertebnyi 1973): 0.994 to 0.996 below 0.1 eV, 0.980 to 0.982 at 0.1-10 eV, and 10.06-10.12 b at 25.3 meV for four thicknesses (NCrystal 10.03)", "source": "EXFOR 40294002, 40294003", "access": "open" },
+  { "data": "total cross section 25 meV to 1 eV (Ceulemans 1970): 0.99 to 1.01", "source": "EXFOR 20369004", "access": "open" },
+  { "data": "total cross section 2 meV to 0.29 eV (Schmunk 1960): 1.01 to 1.02", "source": "EXFOR 11634003", "access": "open" },
+  { "data": "total cross section 0.87 to 36 meV (Palevsky 1953): 0.99", "source": "EXFOR 11663002", "access": "open" },
+  { "data": "total cross section of V-51, 1.1 to 72 meV (Egelstaff 1953): 1.02 to 1.06", "source": "EXFOR 21278002", "access": "open" },
+  { "data": "total cross section 12.5 meV to 5.8 eV (Bendt 1953) and 21 meV to 4.5 eV (Brockhouse 1953): 1.01 to 1.035", "source": "EXFOR 11652002, 11653002", "access": "open" },
+  { "data": "total cross section of ultracold neutrons (Dilg 1974, V-51, 8 to 473 micro-eV, EN in keV, and Polo 1983, EN in micro-eV): 1.00 and 1.01", "source": "EXFOR 20965003, 12840002", "access": "open" },
+  { "data": "transmissions from 20 eV (Paradela 2017), converted with -ln(T)/n: thick sample (n 0.01603 atoms/b) 0.99 to 1.01 of NCrystal at 20-100 eV, but thin (0.002468) 1.18 to 1.25 and combined (0.019349) 0.87 to 0.93, so only the thick one is consistent", "source": "EXFOR 23774002-23774004", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table V-002 (crystal)", "access": "open" },
+  { "data": "measured B at 293 K, 0.55(3) Aa^2 (recommended average of diffraction measurements)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from a model of the DOS of Page 1967 at any temperature, 0.58(2) Aa^2 at 293 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon DOS of V from inelastic neutron scattering at several temperatures", "source": "Delaire et al., Phys. Rev. B 77 (2008) 214112", "access": "paper" },
+  { "data": "phonon dispersion of V from inelastic X-ray scattering", "source": "Bosak et al., Phys. Rev. B 78 (2008) 020301", "access": "paper" },
+  { "data": "assessed heat capacity, entropy and electronic coefficient of V", "source": "Arblaster, J. Phase Equilib. Diffus. 38 (2017) 51", "access": "paper" }
+ ]
+}

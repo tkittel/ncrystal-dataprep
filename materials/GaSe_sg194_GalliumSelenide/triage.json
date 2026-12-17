@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The structure is wrong: Ga and Se are swapped. The file (from COD 1530863) puts the bonded pair of the layer on Se (Se-Se 2.32 Aa) and Ga at 3.75 Aa from Ga. COD 9008968 (Wyckoff 1963) and phonondb mp-1943 have Ga on that site (Ga-Ga 2.32 and 2.43 Aa). This changes the Bragg intensities and the cross section by up to 12% at long wavelengths.",
+  "Both sites are strongly anisotropic in phonondb (Ga 0.46, Se 0.57 at 293 K, the long axis along c), and the file treats them as isotropic. No measured uij are in COD.",
+  "The VDOS (phonondb mp-1943 through OCLIMAX) gives msd 16% above phonopy on the same force constants, from extra weight below 3 meV. No measured heat capacity or msd is in hand to settle it.",
+  "Polytype: the file and mp-1943 are beta-GaSe (P6_3/mmc). The epsilon polytype (P-6m2, COD 2105478) is the one commonly reported for grown crystals. A choice for the maintainer."
+ ],
+ "problems": [
+  {
+   "what": "Ga and Se positions swapped (Ga 1/3 2/3 .6, Se 1/3 2/3 .177 should be Ga .177, Se .6). The header claim that the structure is compatible with COD 9008968 and mp-1943 is false.",
+   "evidence": "COD 1530863 has Ga z=-0.1 (same orbit as .6) and Se z=0.177. COD 9008968 (a 3.742, c 15.919 Aa) has Ga 0.177, Se 0.600. mp-1943 (phonondb cell) has Ga (2/3,1/3,0.17585) and Se (2/3,1/3,0.60414). Nearest neighbours in the file: Se-Se 2.324, Ga-Ga 3.75 Aa. With the sites swapped: Ga-Ga 2.32, Ga-Se 2.48 Aa. F^2 (b^2 units, 293 K) file against swapped: (002) 1.07/0.61, (006) 0.33/0.01, (008) 2.94/1.97, (103) 7.90/8.92. Total scattering cross section swapped/file at 293 K: 1.02 at 5 Aa, 0.94 at 6 Aa, 0.88 at 8 Aa."
+  },
+  {
+   "what": "msd of the VDOS curves 16% above phonopy on the same phonondb force constants.",
+   "evidence": "msd at 293.15 K: file Ga 0.01700, Se 0.01614 Aa^2. phonondb mp-1943 with phonopy (75x75x15 mesh, freq_min 0.01 THz): Ga 0.01466, Se 0.01387 (49x49x11: 0.01457, 0.01378). Mean energies agree (file Ga 20.81, Se 18.36 meV, phonopy 20.85, 18.42). Normalised density at 2.5 meV: file Ga 8.4, Se 9.4 /eV, phonopy 5.6, 6.3 /eV. Which is right needs measured msd or Cp below 300 K."
+  },
+  {
+   "what": "Header out of date against docs/ncmat_style.md (minor).",
+   "evidence": "'Gallium selinde' misspelt. phonondb address is the old Kyoto one (http://phonondb.mtl.kyoto-u.ac.jp/...), now at mdr.nims.go.jp. OCLIMAX paper given three authors (Crossref: Cheng and Ramirez-Cuesta only). 'converted with ncrystal_onlinedb2ncmat' is history. No polytype named."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ga and Se both on 4f (3m.). No COD entry of GaSe (1530863, 1540926, 2105478, 2106698, 9008968) has uij, nor has AMCSD (mirrored as 9008968). Measured uij need the single-crystal refinements of Benazeth et al. 1988 (beta) and Kuhn et al. 1975 (epsilon). phonondb mp-1943 (PBEsol, c 16.37 Aa, 2.8% above experiment) gives strong anisotropy, U33 largest (along c). It grows slowly with the mesh (19x19x5: Ga 0.36, Se 0.47, 75x75x15: Ga 0.46, Se 0.57), as the interlayer modes are soft.",
+  "uij": [
+   { "source": "phonondb mp-1943 (PBEsol, 293.15 K, 75x75x15 mesh)", "site": "Ga", "anisotropy": 0.459 },
+   { "source": "phonondb mp-1943 (PBEsol, 293.15 K, 75x75x15 mesh)", "site": "Se", "anisotropy": 0.571 }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb mp-1943 (beta-GaSe, the correct site assignment) through OCLIMAX, by K. Ramic. msd at 293.15 K: file Ga 0.01700, Se 0.01614 Aa^2, phonondb Ga 0.01466, Se 0.01387 (file 16% larger, from more weight below 3 meV, mean energies equal within 0.3%). Harmonic Cv of the file per mol GaSe: 32.75 (100 K), 44.06 (200 K), 47.08 J/(K mol) (298.15 K). No NIST-JANAF table for GaSe, measured Cp needs papers (Tyurin et al. 2014 from 300 K, Korshunov et al. 1983 below). No measured msd found.",
+ "validation": [
+  { "data": "total cross section of GaSe: none in EXFOR (searched GASE, GA-SE, GA(1)SE, SELENIDE in any process, and 31-GA-CMP, 34-SE-CMP)", "source": "EXFOR", "access": "open" },
+  { "data": "Ga total cross section 0.47 eV to 5 keV, natural Ga. At 0.5 to 10 eV 4.6% above NCrystal free-atom Ga on average", "source": "EXFOR 30756.002 (Mayer et al. 1987)", "access": "open" },
+  { "data": "Ga total cross section 1.26 and 5.19 eV (7.377, 7.089 b, 4.9% and 3.7% above NCrystal) and b_coh 7.284(15) fm (NCrystal 7.288), samples include GaSe", "source": "EXFOR 21953.008, 21953.002 (Koester et al. 1984)", "access": "open" },
+  { "data": "Se total cross section 1.26 and 5.19 eV (9.55, 8.37 b, 2% and 6% below NCrystal), free-atom scattering 7.9 and 7.55 b (NCrystal constant 8.09 b), b_coh 7.97(1) fm (NCrystal 7.970). The energy dependence, not the scattering lengths, causes the differences", "source": "EXFOR 21653.011, 21653.013, 21653.003 (Koester et al. 1980)", "access": "open" },
+  { "data": "Se total cross section 2 to 10 eV, 4% below NCrystal on average", "source": "EXFOR 11690.005 (Bollinger et al. 1955)", "access": "open" },
+  { "data": "Se total cross section 1 meV to 10 eV, powder", "source": "EXFOR 21278.007 (Egelstaff 1953)", "access": "open" },
+  { "data": "heat capacity of GaSe 300 to 700 K", "source": "Tyurin et al., Inorg. Mater. 50 (2014) 233", "access": "paper" },
+  { "data": "heat capacity of GaSe below 300 K and phonon DOS from it", "source": "Korshunov et al., phys. stat. sol. (b) 119 (1983)", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering (low energy and interlayer modes)", "source": "Jandl, Brebner and Powell, Phys. Rev. B 13 (1976) 686", "access": "paper" },
+  { "data": "measured uij, beta-GaSe single-crystal refinement", "source": "Benazeth et al., Acta Cryst. C 44 (1988) 234", "access": "paper" },
+  { "data": "structure and any uij of epsilon-GaSe", "source": "Kuhn, Chevy and Chevalier, phys. stat. sol. (a) 31 (1975) 469", "access": "paper" }
+ ]
+}

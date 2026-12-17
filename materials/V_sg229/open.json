@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Positive Vibrational Entropy of Chemical Ordering in FeV, Munoz Lucas Delaire Winterrose Mauger Li Sheets Stone Abernathy Xiao Chow Fultz",
+   "publication": "J. A. Muñoz, M. S. Lucas, O. Delaire, M. L. Winterrose, L. Mauger, C. W. Li, A. O. Sheets, M. B. Stone, D. L. Abernathy, Y. Xiao, P. Chow and B. Fultz, \"Positive Vibrational Entropy of Chemical Ordering in FeV\", Phys. Rev. Lett. 107 (2011) 115501, https://doi.org/10.1103/PhysRevLett.107.115501",
+   "need": "The source of the VDOS of the file, read off the bottom curve of its Fig. 1 by hand: which material and temperature that curve is (pure bcc V?), how it was measured and corrected (multiphonon, neutron weighting), why it has a tail from 35 to 49 meV, and any tabulated or supplementary numbers, to replace the hand-digitised curve.",
+   "open_access": false
+  },
+  {
+   "search": "Electron-phonon interactions and high-temperature thermodynamics of vanadium and its alloys, Delaire Kresch Munoz Lucas Lin Fultz",
+   "publication": "O. Delaire, M. Kresch, J. A. Muñoz, M. S. Lucas, J. Y. Y. Lin and B. Fultz, \"Electron-phonon interactions and high-temperature thermodynamics of vanadium and its alloys\", Phys. Rev. B 77 (2008) 214112, https://doi.org/10.1103/PhysRevB.77.214112",
+   "need": "Measured phonon DOS of bcc V at several temperatures (inelastic neutron scattering), as numbers if available, and their comparison of phonon and electronic entropy with calorimetry. Needed to settle whether the VDOS of the file is too soft: its harmonic Cv at 100 K is 8.5% above the measured Cp, while its msd at 293 K agrees with diffraction.",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic Properties of Vanadium, Arblaster, Journal of Phase Equilibria and Diffusion 2017",
+   "publication": "J. W. Arblaster, \"Thermodynamic Properties of Vanadium\", J. Phase Equilib. Diffus. 38 (2017) 51-64, https://doi.org/10.1007/s11669-016-0514-7",
+   "need": "Assessed low-temperature heat capacity and entropy of V (100 to 300 K) and the electronic coefficient gamma, as tables, to confirm NIST-JANAF V-002 (Cp 13.12 J/(K mol) at 100 K, below the harmonic Cv 14.24 of the file) and to know the electronic part to remove.",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of vanadium: Inelastic x-ray scattering measurements, Bosak Hoesch Antonangeli Farber Fischer Krisch",
+   "publication": "A. Bosak, M. Hoesch, D. Antonangeli, D. L. Farber, I. Fischer and M. Krisch, \"Lattice dynamics of vanadium: Inelastic x-ray scattering measurements\", Phys. Rev. B 78 (2008) 020301, https://doi.org/10.1103/PhysRevB.78.020301",
+   "need": "Measured phonon dispersion of V at room temperature with force constants or tabulated frequencies, for an independent VDOS without digitising, and the maximum phonon energy, to judge the tail of the file's curve above 35 meV.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

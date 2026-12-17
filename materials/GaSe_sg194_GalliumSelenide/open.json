@@ -1,0 +1,37 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Affinement sur monocristal de la structure du polytype 2H du seleniure de gallium GaSe forme beta, Benazeth Dung Guittard Laruelle",
+   "publication": "S. Benazeth, Nguyen Huy Dung, M. Guittard, P. Laruelle, Acta Crystallographica C 44 (1988) 234-236, https://doi.org/10.1107/S0108270187010102",
+   "need": "Cell, positions (which site is Ga) and anisotropic displacements with temperature of beta-GaSe (P6_3/mmc, the polytype of the file), to replace the 1956 electron diffraction structure with Ga and Se swapped, and for uij.",
+   "open_access": false
+  },
+  {
+   "search": "Crystal structure and interatomic distances in GaSe, Kuhn Chevy Chevalier",
+   "publication": "A. Kuhn, A. Chevy, R. Chevalier, physica status solidi (a) 31 (1975) 469-475, https://doi.org/10.1002/pssa.2210310216",
+   "need": "Structure and any displacement parameters of epsilon-GaSe, and which polytype grown crystals have, for the choice of polytype.",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and thermodynamic functions of GaSe from 300 to 700 K, Tyurin Gavrichev Khoroshilov Zlomanov",
+   "publication": "A. V. Tyurin, K. S. Gavrichev, A. V. Khoroshilov, V. P. Zlomanov, Inorganic Materials 50 (2014) 233-236, https://doi.org/10.1134/S0020168514030157",
+   "need": "Tabulated Cp of GaSe from 300 K, to check the harmonic Cv of the VDOS (and any reference it gives for Cp below 300 K).",
+   "open_access": false
+  },
+  {
+   "search": "Phonon densities of states of GaS and GaSe layer crystals, Korshunov Aldzhanov Mamedov Kerimov",
+   "publication": "V. A. Korshunov, M. A. Aldzhanov, K. K. Mamedov, T. G. Kerimov, physica status solidi (b) 119 (1983), issue 1, https://doi.org/10.1002/pssb.2221190160",
+   "need": "Measured Cp of GaSe below 300 K (tables), and the phonon DOS derived from it, to settle the 16% msd difference between the file and phonondb.",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of GaSe, Jandl Brebner Powell",
+   "publication": "S. Jandl, J. L. Brebner, B. M. Powell, Physical Review B 13 (1976) 686-693, https://doi.org/10.1103/PhysRevB.13.686",
+   "need": "Phonon dispersion of GaSe by inelastic neutron scattering (tabulated frequencies if any), above all the low-energy and interlayer modes which set the msd and its anisotropy, to check the phonondb VDOS.",
+   "open_access": false
+  }
+ ],
+ "questions": [
+  "Which GaSe polytype should the file describe: beta (P6_3/mmc, as the file and mp-1943 now) or epsilon (P-6m2, COD 2105478, commonly reported for grown crystals)? The file name says sg194."
+ ]
+}

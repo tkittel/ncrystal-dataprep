@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Interaction of slow neutrons with nuclides of scandium, titanium, vanadium and manganese, Koester Knopf Waschkowski",
+   "publication": "L. Koester, K. Knopf and W. Waschkowski, \"Interaction of slow neutrons with nuclides of scandium, titanium, vanadium and manganese\", Z. Phys. A 345 (1993) 175-182, https://doi.org/10.1007/BF01293341",
+   "need": "Their recommended b_coh, free scattering and absorption cross sections of Ti, and how the total cross sections of degassed Ti metal at 1.26 to 128 eV (EXFOR 22241011) were obtained. These are 6 to 7% below NCrystal's element data of Ti (Sears 1992), and their b_coh -3.37(1) fm is 2% below NCrystal's -3.438 fm, so they decide whether NCrystal's Ti data needs updating.",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of hcp Ti, Stassis Arch Harmon Wakabayashi",
+   "publication": "C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi, \"Lattice dynamics of hcp Ti\", Phys. Rev. B 19 (1979) 181-188, https://doi.org/10.1103/PhysRevB.19.181",
+   "need": "The source of the VDOS of the file, read off its Fig. 5 by hand: the temperature of the measurement and of the DOS, and force constants if tabulated, to recompute the VDOS without digitising and to get the uij anisotropy from measured phonons (only DFT is available). The harmonic Cv of the file at 100 K is 1.8% above the measured lattice heat capacity.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

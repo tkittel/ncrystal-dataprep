@@ -1,0 +1,14 @@
+{ "papers_wanted": [
+    { "search": "Charge density of MgO: implications of precise new measurements for theory, Zuo O'Keeffe Rez Spence",
+      "publication": "J. M. Zuo, M. O'Keeffe, P. Rez and J. C. H. Spence, \"Charge density of MgO: implications of precise new measurements for theory\", Phys. Rev. Lett. 78 (1997) 4777-4780, doi:10.1103/PhysRevLett.78.4777",
+      "need": "Debye-Waller factors of Mg and O at room temperature (precise, TDS-free), to choose between the file VDOS (msd 0.0049 Aa^2) and phonondb (0.0041)",
+      "open_access": false },
+    { "search": "X-ray and electron diffraction study of MgO, Tsirelson Avilov Abramov Belokoneva Kitaneh Feil",
+      "publication": "V. G. Tsirelson, A. S. Avilov, Yu. A. Abramov, E. L. Belokoneva, R. Kitaneh and D. Feil, \"X-ray and electron diffraction study of MgO\", Acta Cryst. B54 (1998) 8-17, doi:10.1107/S0108768197008963",
+      "need": "Debye-Waller factors of Mg and O and their temperature, as a second precise msd measurement",
+      "open_access": false },
+    { "search": "Lattice dynamics of magnesium oxide, Sangster Peckham Saunderson",
+      "publication": "M. J. L. Sangster, G. Peckham and D. H. Saunderson, \"Lattice dynamics of magnesium oxide\", J. Phys. C: Solid State Phys. 3 (1970) 1026-1036, doi:10.1088/0022-3719/3/5/017",
+      "need": "measured phonon dispersion (tabulated frequencies) to check the acoustic branches, which set the low-energy VDOS and msd",
+      "open_access": false } ],
+  "questions": [] }

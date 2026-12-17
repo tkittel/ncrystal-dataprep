@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Dispersion Relations for Phonons in Lead at 80 and 300 K, Stedman Almqvist Nilsson Raunio",
+   "publication": "R. Stedman, L. Almqvist, G. Nilsson and G. Raunio, \"Dispersion Relations for Phonons in Lead at 80 and 300 K\", Phys. Rev. 162 (1967) 545-548, https://doi.org/10.1103/PhysRev.162.545",
+   "need": "Tabulated phonon frequencies or force constants of lead at 300 K (and 80 K), to calculate a room-temperature VDOS: the file's VDOS gives an msd at 293 K 11 to 23% below measurement and models.",
+   "open_access": false
+  },
+  {
+   "search": "Phonon-Frequency Distributions and Heat Capacities of Aluminum and Lead, Stedman Almqvist Nilsson",
+   "publication": "R. Stedman, L. Almqvist and G. Nilsson, \"Phonon-Frequency Distributions and Heat Capacities of Aluminum and Lead\", Phys. Rev. 162 (1967) 549-557, https://doi.org/10.1103/PhysRev.162.549",
+   "need": "The frequency distribution of lead at 80 and 300 K (tables if any) and its comparison with heat capacities: the DOS behind the msd model of Sears and Shelley 1991, to choose and validate a new VDOS.",
+   "open_access": false
+  },
+  {
+   "search": "Phonon density states in lead, Gilat, Solid State Communications 1965",
+   "publication": "G. Gilat, \"Phonon density states in lead\", Solid State Commun. 3 (1965) 101-103, https://doi.org/10.1016/0038-1098(65)90232-2",
+   "need": "The source of the file's VDOS (Fig. 1, digitised by hand): which force constants and temperature the calculated curve is for, to explain why it is stiffer than the 80 K DOS of Stedman et al. 1967.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

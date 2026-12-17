@@ -1,0 +1,37 @@
+{ "date": "2026-12-17",
+  "verdict": "5.0.0",
+  "reasons": [
+    "The VDOS is too soft in the acoustic region: harmonic Cv exceeds measured Cp at 100 and 200 K, and the msd at 293 K is 19% above that of its own source (phonondb mp-1265). Measured data favour phonondb.",
+    "Total cross section below the Bragg cut-off (4.86 Aa, relevant for MgO filters) is 4-5% too high at 293 K (1-2% at 77 K) because of it. Elsewhere below 1%.",
+    "Cheap fix: VDOS from phonondb with the existing phonopy pipeline. The header also needs fixes (dead address, wrong author, style).",
+    "Low priority within 5.0.0: both sites are cubic (m-3m), so no anisotropy to add."
+  ],
+  "problems": [
+    { "what": "Spurious low-energy structure in both VDOS curves (OCLIMAX processing): peaks near 2.3 and 4.5 meV and 10-25% excess density from 8 to 30 meV against the phonopy partial DOS of the same force constants.",
+      "evidence": "Normalised density at 2 meV: file 0.41 (Mg), phonondb 0.03 (tetrahedron pDOS, 41^3 mesh). msd at 293 K (NCrystal): file Mg 0.00488, O 0.00487 Aa^2. phonondb (phonopy, freq_min 0.001 THz, 61^3 mesh): Mg 0.00405, O 0.00405. The phonondb pDOS through NCrystal: 0.00409, 0.00408. Replacing the file curves by E^2 below 6 meV alone gives 0.00436. Mean energies agree within 1% (file Mg 42.2, O 53.3 meV, phonondb 42.7, 54.0)." },
+    { "what": "Harmonic heat capacity of the file VDOS exceeds measured Cp (Cv can not exceed Cp).",
+      "evidence": "NIST-JANAF Mg-008 (MgO cr), J/(K mol MgO): Cp 7.802, 26.681, 37.106 at 100, 200, 298.15 K. File Cv 8.814 (+13%), 27.595 (+3.4%), 37.362 (+0.7%). phonondb Cv 8.405 (+7.7%), 27.317 (+2.4%), 37.168 (+0.2%). Entropy at 298.15 K: JANAF 26.924, file 28.564 (+6.1%), phonondb 27.855 (+3.5%)." },
+    { "what": "Header: OCLIMAX reference lists Kolesnikov as an author.",
+      "evidence": "Crossref doi 10.1021/acs.jctc.0c00569: Y. Q. Cheng, A. J. Ramirez-Cuesta only." },
+    { "what": "Header: phonondb address dead.",
+      "evidence": "http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1265.html gives no response. phonondb now lives in the NIMS Materials Data Repository." },
+    { "what": "Header does not follow ncmat_style.md.",
+      "evidence": "First line 'Periclase (MgO)' lacks crystal system and space group, no phase range (stable up to melting at 3105 K, NIST-JANAF), structure reference without title or 'Structure converted from:' layout, AMCSD 0000501 named without an address (COD 9000490 mirrors it). O given at 0 0 1/2 instead of the CIF's 1/2 1/2 1/2 (same 4b orbit, harmless)." }
+  ],
+  "anisotropy": { "summary": "None by symmetry: Mg (4a) and O (4b) have site symmetry m-3m, so uij are isotropic. All CIF files give Uiso (or equal diagonal uij), phonondb agrees.",
+                  "uij": [ { "source": "COD 9007058 (Merli 2002, X-ray, temperature not given)", "site": "Mg", "anisotropy": 0.0 },
+                           { "source": "COD 9007058 (Merli 2002, X-ray, temperature not given)", "site": "O", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-1265 (PBEsol, 293 K)", "site": "Mg", "anisotropy": 0.0 },
+                           { "source": "phonondb mp-1265 (PBEsol, 293 K)", "site": "O", "anisotropy": 0.0 } ] },
+  "dynamics": "VDOS from phonondb mp-1265 (release 2018-04-17) processed with OCLIMAX by K. Ramic. msd at 293 K: file Mg 0.00488, O 0.00487 Aa^2, phonondb 0.00405 and 0.00405 (no imaginary modes, NAC included). Measured Uiso near room temperature (X-ray): Sasaki et al. 1979 (23.5 C, no TDS correction) Mg 0.00395, O 0.00458 (from B 0.312(7), 0.362(8)), Merli 2002 (COD 9007058) 0.0041, 0.0037, Boiocchi et al. 2001 (COD 9005513) 0.00443, 0.00456, Hazen 1976 three mounts (COD 9000490, 9000499, 9000501) 0.0032-0.0055 and 0.0033-0.0071. The scatter allows neither curve to be excluded by msd alone, but Cv against JANAF Cp clearly favours phonondb. Cell 4.211 Aa agrees with Dubrovinsky 1997 (4.211, 298 K), Fiquet 1999 (4.210, 4.212) and Zhang 2000 (4.2126-4.2136, 300 K). Density 3.585 g/cm3 as in the CIF.",
+  "validation": [
+    { "data": "heat capacity and entropy of MgO (cr), 0-3105 K", "source": "NIST-JANAF Mg-008", "access": "open" },
+    { "data": "total cross section, single crystal, 0.017 eV-25 keV, per MgO unit despite 'atoms/b' in the sample text: 7.20 b at 1-10 eV, NCrystal 7.17 (+0.4%)", "source": "EXFOR 13761005 (Harvey 1977)", "access": "open" },
+    { "data": "total cross section, single crystal, 0.006 eV-26 keV, per atom: 3.40 b at 1-50 eV, NCrystal 3.584 (-5%), inconsistent with 13761005. Below 0.1 eV far above the non-Bragg NCrystal value, so not usable as a single-crystal test", "source": "EXFOR 13761004 (Harvey 1977)", "access": "open" },
+    { "data": "total cross section of MgO at 1.44 eV: 7.8(2) b per MgO, NCrystal 7.17 (+9%)", "source": "EXFOR 11026035 (Rayburn and Wollan 1965)", "access": "open" },
+    { "data": "total cross section at 0.51 meV (below the Bragg cut-off, inelastic and absorption): 1.46(3) b, NCrystal 1.34 b per MgO. Compound not named in the subentry (probably MgO, next to MgSO4 and MgF2)", "source": "EXFOR 21660021 (Koester et al. 1979)", "access": "open" },
+    { "data": "Uiso of Mg and O at 77 to 1315 K, X-ray", "source": "COD 9000490-9000501 (Hazen 1976)", "access": "open" },
+    { "data": "Uiso of Mg and O at room temperature, X-ray", "source": "COD 9007058 (Merli 2002), COD 9005513 (Boiocchi et al. 2001), Sasaki et al. 1979 (doi 10.2183/pjab.55.43, B in text)", "access": "open" },
+    { "data": "precise room temperature Debye-Waller factors (electron and X-ray diffraction)", "source": "Zuo et al. 1997, Tsirelson et al. 1998", "access": "paper" },
+    { "data": "phonon dispersion from inelastic neutron scattering, to check the acoustic part of the VDOS", "source": "Sangster, Peckham and Saunderson 1970", "access": "paper" }
+  ] }

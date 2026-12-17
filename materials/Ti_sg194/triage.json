@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics of the file found: cell, site, composition and density agree with the cited COD 9008517 and with the other COD entries of alpha-Ti (9016190, 9017383) within 0.15%.",
+  "The single Ti site is mildly anisotropic in DFT only (0.15 at 293 K, 0.06 at 20 K, Materials Project mp-46, U33 larger). No measured uij exists in COD. Adding the DFT uij changes the coherent elastic cross section by 0.09% rms (0.2% max) at 293 K, and the total by under 0.05%.",
+  "The VDOS (Stassis et al. 1979, inelastic neutron scattering) gives an msd at 293 K 0.7% above Materials Project phonons and 0.3% above the Sears and Shelley 1991 model of the same data, and a harmonic entropy at 298 K within 0.2% of NIST-JANAF (electronic part removed).",
+  "The one notable issue is in NCrystal's element data of Ti (Sears 1992), not in this file: measured total cross sections at 1 to 10 eV are 3 to 7% below NCrystal, and newer b_coh and absorption values differ by 2% and 5%. Fixing it is a decision for all Ti files (also rutile and anatase), so it is no reason to curate this file first.",
+  "Header gaps and the hand-digitised VDOS can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "NCrystal's element data of Ti (b_coh -3.438 fm, sigma_inc 2.87 b, sigma_s 4.35 b bound, sigma_a 6.09 b, as in Sears 1992) give too much scattering at epithermal energies, and possibly too little absorption. Affects all Ti files, not only this one.",
+   "evidence": "Total cross section at 293 K, EXFOR over NCrystal: Koester et al. 1993 (EXFOR 22241011, degassed Ti metal, errors 0.006 b) 0.94 at 1.26 eV, 0.93 at 5.19 eV, 0.93 at 18.6 eV, 0.94 at 128 eV. Joki et al. 1961 (EXFOR 11635004) median 1.00 at 0.02-0.1 eV, 0.98 at 0.1-1 eV, 0.97 at 1-10 eV. A fit s + a/sqrt(E) to Joki at 0.3-40 eV gives a free scattering cross section of 3.99 b (NCrystal 4.18 b) and an absorption of 6.39 b at 0.0253 eV. Joki's own bound sigma_s is 4.19(4) b (EXFOR 11635002). Mughabghab 2006 recommends sigma_s 4.09(3) b free (4.26 b bound), sigma_gamma 6.41(6) b and b_coh -3.37(1) fm (EXFOR V1001153), as Koester 1977 (-3.363(13) fm, EXFOR 21013003) and 1993 (-3.37(1) fm, EXFOR 22241002). A b_coh 2% lower makes the coherent cross section, hence all Bragg intensities, 4% lower. Schmunk 1960 (EXFOR 11634002) is 4 to 6% above NCrystal below 0.1 eV, where absorption dominates, consistent with a larger sigma_a."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is only \"Titanium (hcp)\" (no formula, hexagonal, SG-194 / P6_3/mmc). No phase range (alpha-Ti up to the alpha-beta transition at 1166 K, NIST-JANAF Ti-002). AMCSD 0011195 has no address, and the \"Additional reference\" COD 9008517 is the same entry (its CIF has _database_code_amcsd 0011195), so one source is cited twice. The Wyckoff reference has no title. No Materials Project entry: mp-46 matches (same pattern, cell 0.5 to 1% smaller). Lines 5 and 6 are 86 and 81 characters long. The VDOS reference uses \"Published 1 January 1979\" instead of the year and pages (Crossref: Phys. Rev. B 19 (1979) 181-188, authors as in the file)."
+  },
+  {
+   "what": "The VDOS was read off a figure by hand (engauge digitiser, Fig. 5 of Stassis et al. 1979), and one curve is used at all temperatures (minor).",
+   "evidence": "Header of the file. Harmonic Cv of the file at 100 K is 14.26 J/(K mol), above the NIST-JANAF Cp of 14.33 minus the electronic part 0.34 (gamma 3.35 mJ/(K^2 mol)), i.e. 14.00: the curve is about 1.8% too soft at 100 K, as expected for a room temperature curve. Materials Project phonons give 14.00. At 200 and 298 K Cv is below Cp minus the electronic part, as it must be."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Ti at 2c (1/3,2/3,1/4), site symmetry -6m2, U11=U22=2U12, U33 free. No measured uij: COD 9008517 (Wyckoff 1963, the AMCSD 0011195 entry cited by the file), 9016190, 9017383 and 9011600 have no displacements, and 1532765 (Ti phase in a TiAl alloy) has Uiso 0. AMCSD refuses connections, its entries are mirrored in COD. No measured anisotropic Debye-Waller factors of Ti found on Crossref (searches for Ti Debye-Waller factor and mean square amplitude studies). phonondb has no Ti. Materials Project pheasy phonons of mp-46 (2 atoms, cell 1.8% smaller in a, 2.1% in c than the file, no imaginary modes) give U11 0.00630, U33 0.00729 Aa^2 at 293.15 K (anisotropy 0.150, along c larger) and 0.00208, 0.00222 at 20 K (0.063). With these uij the 004 F^2 drops by 1.9% and 210 rises by 0.6% at 293 K, but the coherent elastic cross section changes by only 0.09% rms (0.2% max) as Ti scatters mostly incoherently. Above ANISO_THRESHOLD but negligible in effect.",
+  "uij": [
+   { "source": "Materials Project mp-46 pheasy phonons (DFT, 293.15 K)", "site": "Ti", "anisotropy": 0.150 },
+   { "source": "Materials Project mp-46 pheasy phonons (DFT, 20 K)", "site": "Ti", "anisotropy": 0.063 }
+  ]
+ },
+ "dynamics": "VDOS digitised from Fig. 5 of Stassis, Arch, Harmon and Wakabayashi, Phys. Rev. B 19 (1979) 181 (phonon DOS from inelastic neutron scattering), up to 36.1 meV, mean energy 23.1 meV. phonondb has no Ti, so compared with Materials Project pheasy phonons of mp-46 (no imaginary modes): msd at 293.15 K file 0.006679 Aa^2, MP 0.006633 (file 0.7% larger), at 20 K 0.002143 and 0.002126. MP mean energy 23.5 meV, maximum 36.5 meV. No measured B of Ti found (Butt et al. 1988 covers cubic elements only). Model of Sears and Shelley 1991 (fitted to the DOS of Stassis et al. 1979, so not independent) gives 0.006658 at 293.15 K: file 0.3% above. Peng et al. 1996 give B 0.5138 Aa^2 (msd 0.00651), lower as their tables miss the zero-point term. Harmonic Cv (J/(K mol)), file / MP / NIST-JANAF Ti-002 Cp minus gamma T (gamma 3.35 mJ/(K^2 mol)): 100 K 14.26 / 14.00 / 14.00, 200 K 21.33 / 21.20 / 21.70, 298.15 K 23.21 / 23.14 / 24.24. Harmonic entropy at 298.15 K: file 29.72, MP 29.45, JANAF 30.76 (29.76 without the electronic part).",
+ "validation": [
+  { "data": "total cross section, 0.025 to 45 eV (Joki 1961): 1.00 of NCrystal at 0.02-0.1 eV, 0.98 at 0.1-1 eV, 0.97 at 1-10 eV", "source": "EXFOR 11635004", "access": "open" },
+  { "data": "bound scattering cross section 4.19(4) b and capture cross section 6.09(13) b at 0.0253 eV (Joki 1961)", "source": "EXFOR 11635002, 11635003", "access": "open" },
+  { "data": "total cross section of degassed Ti metal at 1.26, 5.19, 18.6 and 128 eV (Koester 1993): 0.93 to 0.94 of NCrystal", "source": "EXFOR 22241011", "access": "open" },
+  { "data": "coherent scattering length -3.37(1) fm (Koester 1993) and -3.363(13) fm (Koester 1977), NCrystal -3.438 fm", "source": "EXFOR 22241002, 21013003", "access": "open" },
+  { "data": "recommended sigma_gamma 6.41(6) b, free sigma_s 4.09(3) b, b_coh -3.37(1) fm (Mughabghab 2006)", "source": "EXFOR V1001153", "access": "open" },
+  { "data": "total cross section, 2 meV to 0.29 eV, through the Bragg cut-off at 3.1 meV (Schmunk 1960): 1.06 of NCrystal below the cut-off, 1.04 at 3 meV to 0.1 eV, 1.00 at 0.1-0.3 eV", "source": "EXFOR 11634002", "access": "open" },
+  { "data": "total cross section, 0.01 to 93 eV (Kim 2003): 1.06 to 1.30 of NCrystal with 20% errors and much scatter, not useful", "source": "EXFOR 31581003", "access": "open" },
+  { "data": "total cross section of ultracold neutrons, 0.21 to 0.29 micro-eV (Gabriel 1982): 1.02 to 1.32 of NCrystal, errors about 20%", "source": "EXFOR 12747002", "access": "open" },
+  { "data": "heat capacity and entropy of alpha-Ti", "source": "NIST-JANAF table Ti-002", "access": "open" },
+  { "data": "model B from the measured DOS (Sears and Shelley 1991, Table 1) and tabulated B at 290-295 K (Peng et al. 1996)", "source": "Acta Cryst A 47 (1991) 441, Acta Cryst A 52 (1996) 456", "access": "open" },
+  { "data": "phonon dispersion and DOS by inelastic neutron scattering (source of the VDOS)", "source": "Stassis et al. 1979, Phys. Rev. B 19, 181", "access": "paper" }
+ ]
+}
