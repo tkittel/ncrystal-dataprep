@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: every refinement with uij gives O well above the threshold (0.05), O1 0.46 to 1.25 and O2 0.59 to 1.40 (best X-ray single crystal, Bevan et al. 2002, COD 2103119, 293 K, R 0.026: O 0.65 to 0.79, C 0.54 to 0.56, Ca 0.17 to 0.23). Materials Project phonons agree for O (0.64 to 0.70). The shapes alone change the Bragg cross section by 0.65% on average (1.9% max, 0.5 to 8 Aa, 293 K) and the total by 0.4%, so they matter less than the dynamics.",
+  "VDOS curves too soft (OCLIMAX, phonondb of 2018): msd at 293 K 19 to 40% above converged phonopy on the Materials Project force constants and about 1.5 times the measured Ueq, Cv above the measured Cp by 63% at 30 K and 5% at 100 K (impossible for a harmonic Cv). Replacing them by the Materials Project curves (folder proposal) changes the Bragg cross section by 5% on average (35% max at short wavelengths).",
+  "Header: phase range '0 to 1100 K' is wrong (aragonite is metastable at ambient pressure and turns into calcite on heating), title without crystal system and space group, structure reference without title, DOI or address, dead phonondb address, OCLIMAX paper with a third author, two lines of 81 characters, COD 2100187 listed as compatible although NCrystal refuses its uij.",
+  "Structure itself is fine: positions are those of COD 9013799 (Antao and Hassan 2009, AMCSD 0006300) transformed to Pnma, density 2.9285 g/cm3 (CIF 2.928), all other COD refinements within 0.2% in density.",
+  "State of the material folder (material.toml patchid 30, not ready_for_review, not signed_off): it already writes the same structure in the Pmcn setting of the CIF with uij from Materials Project phonons (shapes at 293 K, mesh 43x49x31) and fixes the header, and keeps the VDOS curves with a note that they are too soft. It proposes the unscaled Materials Project curves in output/ (still 49% above the measured Cp at 30 K), a decision for the maintainer (question in open.json). Two papers wanted (Antao and Hassan 2009 and 2010) are not in, and the neutron refinement of Jarosch and Heger 1986 (added here) would settle the measured uij shapes that the folder set aside as discrepant. So the uij and header part is near done, the dynamics part needs a decision."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves too soft, mostly from spurious weight at low energy (OCLIMAX).",
+   "evidence": "NCrystal 4.4.7 on the stdlib file, msd at 293.15 K: Ca 0.01258, C 0.01267, O 0.01808 Aa^2. phonopy on the Materials Project force constants of mp-4626 (2 to 4 slightly imaginary modes near Gamma, lowest -0.17 THz), freq_min 0.05 THz: Ca 0.01054/0.01056, C 0.00906/0.00908, O 0.01377/0.01379 at meshes 21x24x15/28x32x20 (converged, -3 to -4% with freq_min 0.2 THz), so the file is +19% (Ca), +40% (C), +31% (O). phonondb mp-4626 (108 imaginary modes at 15x17x11, lowest -0.98 THz) does not converge: Ca 0.0094, 0.0099, 0.0102, C 0.0086, 0.0092, 0.0096, O 0.0137, 0.0143, 0.0149 at 14x16x10, 21x24x15, 28x32x20 (freq_min 0.05 THz, 6 to 8% lower with 0.2 THz). Measured Ueq (X-ray, room temperature): Ca 0.0076 to 0.0091, C 0.0066 to 0.0102, O 0.010 to 0.015. File curves start at 1.1 meV, with the Ca density rising linearly from there. Fraction of modes below 5 meV: file Ca 0.92%, C 0.37%, O 0.54%, phonopy on the phonondb force constants 0.50%, 0.19%, 0.30%, on the Materials Project ones 0.70%, 0.20%, 0.29%."
+  },
+  {
+   "what": "Harmonic heat capacity of the file's curves above the measured Cp up to about 200 K.",
+   "evidence": "Cv per mol CaCO3 from the file's curves (NCrystal's E^2 extension below 1.1 meV) against the smoothed Cp of Staveley and Linford 1969 (Table 2): 4.50 vs 2.76 J/(K mol) at 30 K (+63%), 14.31 vs 11.90 at 50 K (+20%), 41.04 vs 38.98 at 100 K (+5.3%), 66.91 vs 66.61 at 200 K (+0.5%), 80.72 vs 82.32 at 298.15 K (-1.9%). Entropy 92.08 vs 87.99 J/(K mol) at 298.15 K (+4.7%, Robie and Hemingway 1995). The Materials Project and phonondb curves are also too soft below about 5 meV (Cv +49% and +40% at 30 K, values of the material folder), so no candidate fits the low temperature data."
+  },
+  {
+   "what": "Strongly anisotropic sites without uij.",
+   "evidence": "matutils.anisotropy of the COD uij: O1 0.46 to 1.25, O2 0.59 to 1.40, C 0.08 to 0.76, Ca 0.16 to 0.79 across six X-ray refinements (table below), Materials Project phonons O1 0.64 to 0.68, O2 0.70, C 0.25 to 0.29, Ca 0.30. The measured shapes disagree between refinements beyond their errors (e.g. C 0.08 to 0.76), so the measured shapes need the neutron refinement (Jarosch and Heger 1986, requested). Effect of the folder's Materials Project uij (same VDOS) on the stdlib file at 293.15 K: Bragg cross section 0.65% mean, 1.9% max, total 0.43% mean (0.5 to 8 Aa)."
+  },
+  {
+   "what": "Wrong phase range in the header.",
+   "evidence": "'Under usual conditions this phase exists from 0 to 1100 K.' In situ heating at 101 kPa (Antao and Hassan 2010, COD 9014216 to 9016600): aragonite (Pmcn) entries from 50 to 477 C, calcite (R-3c) entries from 297 to 702 C, so aragonite turns into calcite between about 570 and 750 K in that experiment. Staveley and Linford 1969 (p. 4): calcite and aragonite are in equilibrium only at 3.4 kbar at 25 C."
+  },
+  {
+   "what": "Header style and references.",
+   "evidence": "Title 'Aragonite (CaCO3)' has no crystal system or space group. Structure source given only as AMCSD entry 0006300 plus 'Antao S M, Hassan I, The Canadian Mineralogist 47, 1245-1255, 2009' (correct on Crossref, doi 10.3749/canmin.47.5.1245) without title, DOI or the COD 9013799 address. http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d004/mp-4626.html does not answer (now https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937). OCLIMAX paper given with Kolesnikov (Crossref: Cheng and Ramirez-Cuesta only). Lines 7 and 31 have 81 characters. COD 2100187 is listed as compatible, but its O2 uij are not positive definite (U11 0.0004, U12 0.00669, lowest eigenvalue -0.0029 Aa^2), so NCrystal refuses it (already in UPSTREAM_ERRORS.md). mp-4626 is cited."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ca, C, O1 on 4c (mirror), O2 on 8d. All refinements are X-ray (no neutron one in COD). O is strongly anisotropic in all of them (O1 0.46 to 1.25, O2 0.59 to 1.40), C and Ca vary widely between refinements (C 0.08 to 0.76, Ca 0.16 to 0.79). The best one, Bevan et al. 2002 (single crystal, Mo K-alpha, 293 K, R 0.026, refined in P-1 as a twinned pseudo-Pnma structure, angles 90 within 0.012 deg), gives Ca 0.17 to 0.23, C 0.54 to 0.56, O 0.65 to 0.79, close to Antao and Hassan 2009 (the file's source). COD 2100187 (Caspi et al. 2005) has non positive definite O2 uij. Materials Project phonons (pheasy, PBE, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz) give Ca 0.30, C 0.25 to 0.29, O1 0.64 to 0.68, O2 0.70, phonondb (unstable) Ca 0.39 to 0.47, C 0.50 to 0.60, O1 1.25 to 1.31, O2 0.43 to 0.52. The neutron single-crystal refinement of Jarosch and Heger 1986 is not in COD (requested).",
+  "uij": [
+   {
+    "source": "COD 9013799, Antao and Hassan 2009 (X-ray single crystal, temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 0.24
+   },
+   {
+    "source": "COD 9013799, Antao and Hassan 2009 (X-ray single crystal, temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 0.52
+   },
+   {
+    "source": "COD 9013799, Antao and Hassan 2009 (X-ray single crystal, temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 0.73
+   },
+   {
+    "source": "COD 9013799, Antao and Hassan 2009 (X-ray single crystal, temperature not in CIF)",
+    "site": "O2",
+    "anisotropy": 0.66
+   },
+   {
+    "source": "COD 2103119, Bevan et al. 2002 (X-ray single crystal, Mo K-alpha, 293 K, P-1)",
+    "site": "Ca1, Ca2",
+    "anisotropy": 0.2
+   },
+   {
+    "source": "COD 2103119, Bevan et al. 2002 (X-ray single crystal, Mo K-alpha, 293 K, P-1)",
+    "site": "C1, C2",
+    "anisotropy": 0.55
+   },
+   {
+    "source": "COD 2103119, Bevan et al. 2002 (X-ray single crystal, Mo K-alpha, 293 K, P-1)",
+    "site": "O1, O2 (O1 of Pmcn)",
+    "anisotropy": 0.77
+   },
+   {
+    "source": "COD 2103119, Bevan et al. 2002 (X-ray single crystal, Mo K-alpha, 293 K, P-1)",
+    "site": "O3 to O6 (O2 of Pmcn)",
+    "anisotropy": 0.73
+   },
+   {
+    "source": "COD 9000229, Dal Negro and Ungaretti 1971 (probe and temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 0.16
+   },
+   {
+    "source": "COD 9000229, Dal Negro and Ungaretti 1971 (probe and temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 0.4
+   },
+   {
+    "source": "COD 9000229, Dal Negro and Ungaretti 1971 (probe and temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 0.46
+   },
+   {
+    "source": "COD 9000229, Dal Negro and Ungaretti 1971 (probe and temperature not in CIF)",
+    "site": "O2",
+    "anisotropy": 0.59
+   },
+   {
+    "source": "COD 5000085, de Villiers 1971 (probe and temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 0.46
+   },
+   {
+    "source": "COD 5000085, de Villiers 1971 (probe and temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 0.76
+   },
+   {
+    "source": "COD 5000085, de Villiers 1971 (probe and temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 0.58
+   },
+   {
+    "source": "COD 5000085, de Villiers 1971 (probe and temperature not in CIF)",
+    "site": "O2",
+    "anisotropy": 1.4
+   },
+   {
+    "source": "COD 4001361, Pokroy et al. 2007 (powder, geological, probe and temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 0.79
+   },
+   {
+    "source": "COD 4001361, Pokroy et al. 2007 (powder, geological, probe and temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 0.08
+   },
+   {
+    "source": "COD 4001361, Pokroy et al. 2007 (powder, geological, probe and temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 1.25
+   },
+   {
+    "source": "COD 4001361, Pokroy et al. 2007 (powder, geological, probe and temperature not in CIF)",
+    "site": "O2",
+    "anisotropy": 0.8
+   },
+   {
+    "source": "COD 4001363, Pokroy et al. 2007 (powder, annealed, probe and temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 0.77
+   },
+   {
+    "source": "COD 4001363, Pokroy et al. 2007 (powder, annealed, probe and temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 0.34
+   },
+   {
+    "source": "COD 4001363, Pokroy et al. 2007 (powder, annealed, probe and temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 0.91
+   },
+   {
+    "source": "COD 4001363, Pokroy et al. 2007 (powder, annealed, probe and temperature not in CIF)",
+    "site": "O2",
+    "anisotropy": 0.68
+   },
+   {
+    "source": "COD 2100187, Caspi et al. 2005 (X-ray synchrotron powder, APS 32-ID, temperature not in CIF)",
+    "site": "Ca",
+    "anisotropy": 1.03
+   },
+   {
+    "source": "COD 2100187, Caspi et al. 2005 (X-ray synchrotron powder, APS 32-ID, temperature not in CIF)",
+    "site": "C",
+    "anisotropy": 1.06
+   },
+   {
+    "source": "COD 2100187, Caspi et al. 2005 (X-ray synchrotron powder, APS 32-ID, temperature not in CIF)",
+    "site": "O1",
+    "anisotropy": 1.48
+   },
+   {
+    "source": "Materials Project mp-4626 phonons (pheasy, PBE, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "Ca",
+    "anisotropy": 0.3
+   },
+   {
+    "source": "Materials Project mp-4626 phonons (pheasy, PBE, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "C",
+    "anisotropy": 0.27
+   },
+   {
+    "source": "Materials Project mp-4626 phonons (pheasy, PBE, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "O1",
+    "anisotropy": 0.66
+   },
+   {
+    "source": "Materials Project mp-4626 phonons (pheasy, PBE, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "O2",
+    "anisotropy": 0.7
+   },
+   {
+    "source": "phonondb mp-4626 (PBEsol, unstable, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "Ca",
+    "anisotropy": 0.43
+   },
+   {
+    "source": "phonondb mp-4626 (PBEsol, unstable, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "C",
+    "anisotropy": 0.55
+   },
+   {
+    "source": "phonondb mp-4626 (PBEsol, unstable, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "O1",
+    "anisotropy": 1.28
+   },
+   {
+    "source": "phonondb mp-4626 (PBEsol, unstable, 293 K, mesh 21x24x15, freq_min 0.05 to 0.2 THz)",
+    "site": "O2",
+    "anisotropy": 0.48
+   }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with phonopy and OCLIMAX from phonondb mp-4626 (version of 2018-04-17), curves from 1.1 meV. msd at 293.15 K (NCrystal 4.4.7): Ca 0.01258, C 0.01267, O 0.01808 Aa^2. Converged phonopy on the Materials Project force constants (mesh 28x32x20, freq_min 0.05 THz): Ca 0.01056, C 0.00908, O 0.01379, so the file is 19%, 40% and 31% higher. phonondb mp-4626 as now published is unstable (108 imaginary modes at 15x17x11, 600 at 28x32x20, lowest -0.96 THz) and its msd grows with the mesh (Ca 0.0094 to 0.0102, C 0.0086 to 0.0096, O 0.0137 to 0.0149 from 14x16x10 to 28x32x20), still 24%, 32% and 22% below the file at the finest mesh. The file has about twice the weight below 5 meV of phonopy on the same phonondb force constants, as for other OCLIMAX files (STATUS.md). Measured Ueq (X-ray, room temperature): Ca 0.0076 to 0.0091, C 0.0066 to 0.0102, O 0.010 to 0.015, about two thirds of the file. Harmonic Cv per mol CaCO3 against Staveley and Linford 1969: +63% at 30 K, +5.3% at 100 K, +0.5% at 200 K, -1.9% at 298.15 K (82.32 J/(K mol)), entropy +4.7% at 298.15 K (Robie and Hemingway 1995). No JANAF table. The Materials Project curves (folder proposal) remove the msd excess but are still too soft below about 5 meV (Cv +49% at 30 K).",
+ "validation": [
+  {
+   "data": "no measured total cross section of aragonite or CaCO3 at thermal or epithermal energies. Searched with --process '' and --emax 0 for \\bCACO3\\b, CA-?C-?O3, ARAGONITE, CALCITE, CARBONATE, LIMESTONE|MARBLE|CHALK, 20-CA-CMP and 6-C-CMP: only resonance and fast-neutron work on enriched Ca isotopes as CaCO3, 1947 single-point scattering amplitudes (Fermi), and concrete (20-CA-CMP)",
+   "source": "EXFOR",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of natural Ca from CaCO3 (VESUVIO), barn per Ca atom: 0.973 of NCrystal's free Ca plus 1/v absorption on average from 0.1 to 10 eV (20 points, 0.91 to 1.04). Not independent: the source of NCrystal's Ca scattering length (5.795 fm)",
+   "source": "EXFOR 23531002 (Rodriguez Palomino et al. 2019)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of aragonite, 30 to 290 K (Table 2, measured from 22 K, natural, 0.13 mol% SrCO3)",
+   "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of aragonite, 298.15 to 1000 K (metastable)",
+   "source": "Robie and Hemingway, U.S. Geol. Surv. Bull. 2131 (1995)",
+   "access": "open"
+  },
+  {
+   "data": "X-ray uij of all sites at room temperature (several refinements, they disagree on the shapes of C and Ca)",
+   "source": "COD 9013799, 2103119, 9000229, 5000085, 4001361, 4001363",
+   "access": "open"
+  },
+  {
+   "data": "neutron single-crystal positions and displacements of all sites",
+   "source": "Jarosch and Heger, TMPM Tschermaks Mineral. Petrogr. Mitt. 35 (1986) 127",
+   "access": "paper"
+  },
+  {
+   "data": "in situ structures from 50 to 477 C at 101 kPa (cells, positions, Uiso), and the conversion to calcite",
+   "source": "COD 9014216 to 9016600 (Antao and Hassan 2010)",
+   "access": "open"
+  },
+  {
+   "data": "no inelastic neutron spectrum of aragonite found (Crossref searches)",
+   "source": "Crossref searches",
+   "access": "open"
+  }
+ ]
+}

@@ -19,6 +19,18 @@
    "search": "Boric acid as supramolecular graphite, Das Yadava Reddy Saha",
    "publication": "Das et al., Chem. Commun. 61 (2025) 17649, doi:10.1039/d4cc05586a (COD 7134159)",
    "need": "temperature of the measurement (COD gives 167(90)K, its volume equals that at 105K) and the uij of B and O used in the msd comparison, taken from COD"
+  },
+  {
+   "search": "Pure Boric Acid Does Not Show Room-Temperature Phosphorescence (RTP), Wu Roldao Rauch Friedrich Ferger Würthner Gierschner Marder",
+   "publication": "Z. Wu, J. C. Roldao, F. Rauch, A. Friedrich, M. Ferger, F. Würthner, J. Gierschner and T. B. Marder, Angew. Chem. Int. Ed. 61 (2022) e202200599, doi:10.1002/anie.202200599",
+   "need": "uij of B and O at 100 and 296K (single crystal X-ray, CIF files in the supporting information, CC BY 4.0). Its 296K cell (V 273.4 Aa^3) confirms the room temperature structure and its uij shapes agree with Craven and Sabine, but its 100K Ueq are 1.7-1.8 times those of Gajhede et al. at 105K: the msd of the file are 0.43-0.45 of these at 100K and 0.56 at 296K",
+   "open_access": true
+  },
+  {
+   "search": "Low Temperature Heat Capacities of Inorganic Solids. I. The Heat Capacity of Boric Acid from 16 to 296 K, Johnston Kerr",
+   "publication": "H. L. Johnston and E. C. Kerr, J. Am. Chem. Soc. 72 (1950) 4733-4738, doi:10.1021/ja01166a107",
+   "need": "measured Cp of H3BO3 from 16 to 296K (tables). NIST-JANAF B-056 starts at 100K, where the Cv of the VDOS is already 12% below its Cp: the Cp below 100K tests the soft interlayer modes, where the VDOS is too stiff",
+   "open_access": false
   }
  ],
  "questions": [

@@ -40,8 +40,8 @@ Confirmed:
 | msd at 293.15K, B / C [Aa^2] | 0.00563 / 0.00707 | 0.00323 / 0.00339 | |
 
 The Debye models stop at 81 and 66 meV, while the phonons of B4C reach
-about 145 meV. Their entropy is 95% too high at 298.15K and still 33% at
-1000K.
+about 220 meV (the C-C-C chain stretch). Their entropy is 95% too high
+at 298.15K and still 33% at 1000K.
 
 ## Sources
 

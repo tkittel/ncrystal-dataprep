@@ -1,0 +1,35 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Simultaneous structure and size-strain refinement by the Rietveld method, Lutterotti Scardi",
+   "publication": "L. Lutterotti, P. Scardi, J. Appl. Cryst. 23 (1990) 246-252, doi:10.1107/S0021889890002382",
+   "need": "the source of the file (COD 2300612): probe, temperature, purity of the 10 nm t-ZrO2 sample, and the Biso (Zr 0.18, O 0.86 Aa^2, inconsistent with phonons)",
+   "open_access": false
+  },
+  {
+   "search": "Crystal structure of metastable tetragonal zirconia by neutron powder diffraction study, Igawa Ishii Nagasaki Morii Funahashi Ohno",
+   "publication": "N. Igawa, Y. Ishii, T. Nagasaki, Y. Morii, S. Funahashi, H. Ohno, J. Am. Ceram. Soc. 76 (1993) 2673-2676, doi:10.1111/j.1151-2916.1993.tb03999.x",
+   "need": "neutron refinement of undoped t-ZrO2 at room temperature (a = 3.591, c = 5.169 Aa per the abstract): positions and (anisotropic?) displacement parameters, a candidate source in place of the X-ray refinement",
+   "open_access": false
+  },
+  {
+   "search": "Crystal structure of metastable tetragonal zirconia up to 1473 K, Igawa Ishii",
+   "publication": "N. Igawa, Y. Ishii, J. Am. Ceram. Soc. 84 (2001) 1169-1171, doi:10.1111/j.1151-2916.2001.tb00808.x",
+   "need": "equivalent isotropic displacement parameters of undoped t-ZrO2 from room temperature to 1473 K (msd validation), and the temperature of the cell in COD 1526427 (listed as compatible, volume 1.6% above the file)",
+   "open_access": false
+  },
+  {
+   "search": "Neutron powder investigation of the monoclinic to tetragonal phase transformation in undoped zirconia, Frey Boysen Vogt",
+   "publication": "F. Frey, H. Boysen, T. Vogt, Acta Cryst. B 46 (1990) 724-730, doi:10.1107/S0108768190007509",
+   "need": "anisotropic displacement parameters of Zr and O in undoped t-ZrO2 (neutron, high temperature, 'highly anisotropic thermal ellipsoids' per the abstract), to compare with the phonondb anisotropy of O (0.70)",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity and thermodynamic functions of zirconia and yttria-stabilized zirconia, Tojo Atake Mori Yamamura",
+   "publication": "T. Tojo, T. Atake, T. Mori, H. Yamamura, J. Chem. Thermodyn. 31 (1999) 831-845, doi:10.1006/jcht.1998.0481",
+   "need": "low temperature Cp of zirconia and yttria-stabilised zirconia, if a tetragonal composition is included: to test the file's harmonic Cv (22.2, 44.6, 56.9 J/(K mol) at 100, 200, 298 K), as NIST-JANAF has only monoclinic ZrO2 there",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

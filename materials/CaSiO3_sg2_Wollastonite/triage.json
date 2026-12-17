@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The dynamics are clearly wrong: one Debye model of 539 K for Ca, Si and O gives a harmonic Cv 25%, 34% and 24% above the measured Cp at 100, 200 and 298.15 K (Cv can not exceed Cp), an entropy 25% too high at 298.15 K, and a msd of Ca about half the measured one.",
+  "The O sites are strongly anisotropic (phonons of wollastonite-1A up to 1.2 to 1.3, measured in wollastonite-2M up to 1.5), and the file treats all sites as isotropic.",
+  "The folder has already been worked on (material.toml, no ready_for_review): it proposes VDOS curves and uij of all 15 sites from the Materials Project phonons of mp-4429 and the structure of Ohashi 1984 (COD 9005777). That addresses both problems: its Cv is within 1.5% of Cp from 200 to 380 K and its msd agree with the measured ones (see dynamics). Waiting for: the maintainer's decision on the new VDOS, and the two papers in papers_wanted (Ohashi 1984, Hesse 1984).",
+  "The folder checks its msd only against wollastonite-2M (Hesse 1984). Isotropic Uiso of wollastonite-1A itself exist (Ohashi and Finger 1978, COD 9000609 and 9000610, X-ray, free at minsocam.org) and agree too. The input copy of the stdlib file in the folder still has the NCRYSTALMATCFG[dcutoff=0.3] lines, which the current NCrystal file no longer has.",
+  "No EXFOR data for wollastonite or any calcium silicate (searched with --process '': \\bCASIO3\\b, WOLLAST, CASIO, CA-SI-O, \\bCA-SIO3\\b, CALCIUM.SILIC, CA\\(SIO3\\), 14-SI-CMP, 20-CA-CMP: only concrete DDX of Wendorff 2017). So no test of cross sections or of the element data. None of the STATUS.md findings concerning several files applies: Ca, Si and O are not among the elements with suspect data, and the file has no OCLIMAX curves."
+ ],
+ "problems": [
+  {
+   "what": "Single Debye model of 539 K for all elements: heat capacity and entropy far off.",
+   "evidence": "Harmonic Cv of the file (compare.cv_file, per mol of atoms) 8.10, 17.80, 21.30 J/(mol K) at 100, 200, 298.15 K, against Cp 6.488, 13.25, 17.24 (Krupka et al., Am. Mineral. 70 (1985) 249, Table 13: 32.44, 66.26, 86.19 J/(mol K) per CaSiO3, checked on the PDF): Cv/Cp-1 = +0.25, +0.34, +0.24 (and -0.21 at 50 K). Entropy at 298.15 K 20.42 against 16.34 J/(mol K) per mol of atoms (S = 81.69 J/(mol K) per CaSiO3), +25%. 539 K is the value of Robie, USGS Open-File Report 88-663 (1988), doi:10.3133/ofr88663, caption of Figure 1, fitted to Cp below about 15 K (its Table 1 lists 528 K): it describes only the lowest acoustic modes, while the Si-O stretching modes reach about 135 meV and the Debye model ends at 46 meV."
+  },
+  {
+   "what": "msd of Ca about half the measured one (Si and O about right).",
+   "evidence": "File at 293.15 K (NCrystal 4.4.7): Ca 0.0040, Si 0.0057, O 0.0100 Aa^2. Mean Uiso of wollastonite-1A, Ohashi and Finger, Am. Mineral. 63 (1978) 274 (single crystal X-ray, isotropic only, room temperature assumed): Ca 0.0072, Si 0.0054, O 0.0097 (COD 9000609, Mn-WO) and Ca 0.0089, Si 0.0067, O 0.0121 (COD 9000610, Fe-WO). Mean Ueq of wollastonite-2M, Hesse 1984 (COD 9011452): Ca 0.0072, Si 0.0058, O 0.0095. phonopy on the Materials Project force constants of mp-4429 (wollastonite-1A, 293.15 K, own run): Ca 0.0078, Si 0.0060, O 0.0101 at a 16x16x15 mesh with freq_min 0.1 THz, 0.0086, 0.0068, 0.0110 with freq_min 0.01 THz."
+  },
+  {
+   "what": "Header incomplete and partly not current (minor).",
+   "evidence": "No phase range. The Debye temperature reference gives neither the value, nor the report number or DOI (Robie 1988 is USGS Open-File Report 88-663, doi:10.3133/ofr88663, checked on Crossref and pubs.usgs.gov), and says 'using the same value for all elements' without saying it is a low-temperature fit. The address https://www.crystallography.net/cod/9005777 (without .html) returns 404, the .html form works. 'compatible with structure obtained from' lacks the colon of ncmat_style.md. Ito et al. 1969 reference correct (Crossref: Ito, Sadanaga, Takeuchi, Tokonami, Proc. Japan Acad. 45 (1969) 913)."
+  },
+  {
+   "what": "Structure of Ito et al. 1969 with positions to 3 decimals (minor).",
+   "evidence": "The file reproduces COD 9012890 exactly (identical structure factors with the same dynamics, axes a and c swapped as in mp-4429). Ohashi 1984 (COD 9005777) has cell and positions to 4-5 decimals: density 2.9155 against 2.9092 g/cm3 (-0.2% in the file), Bragg cross sections about 1.3% different on average (folder README). Not a problem on its own."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij of wollastonite-1A found: COD 9005777 (Ohashi 1984) and 9012890 (Ito 1969) have none, Ohashi and Finger 1976 and 1978 (COD 9000609, 9000610, 9012891) only Uiso. Wollastonite-2M has the same layers stacked differently: Hesse 1984 (COD 9011452, temperature and probe not in the entry, paper requested) gives Ca 0.13 to 0.56, Si 0.25 to 0.38, O 0.55 to 1.50 (8 of 9 O sites at 0.86 or more). Trojer 1968 (COD 9008151) is noisier (O1 eigenvalue 7e-5 Aa^2), O up to 2.37. Phonons of mp-4429 (Materials Project, phonopy, 293.15 K, own run) give Ca 0.35 to 0.52, Si 0.49 to 0.57, O 0.46 to 1.24 (freq_min 0.3 THz: O up to 1.30), as the folder found (OB2 1.24, OC2 1.12, OC1 1.07, OB1 1.03). phonondb has no wollastonite-1A entry (only mp-5733, 2M, and two C2/c entries), and mp-5733 is unstable (1196 imaginary modes on a 12x12x6 mesh, lowest -2.46 THz). All sites are above the 0.05 threshold, the O sites strongly anisotropic.",
+  "uij": [
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Ca1", "anisotropy": 0.13 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Ca2", "anisotropy": 0.41 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Ca3", "anisotropy": 0.56 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Si1", "anisotropy": 0.25 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Si2", "anisotropy": 0.30 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "Si3", "anisotropy": 0.38 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O1", "anisotropy": 1.07 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O2", "anisotropy": 1.06 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O3", "anisotropy": 0.99 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O4", "anisotropy": 0.55 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O5", "anisotropy": 1.24 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O6", "anisotropy": 1.50 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O7", "anisotropy": 0.86 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O8", "anisotropy": 1.00 },
+   { "source": "COD 9011452 (Hesse 1984, wollastonite-2M, conditions not in COD)", "site": "O9", "anisotropy": 0.88 },
+   { "source": "COD 9008151 (Trojer 1968, wollastonite-2M, conditions not in COD)", "site": "Ca1", "anisotropy": 0.73 },
+   { "source": "COD 9008151 (Trojer 1968, wollastonite-2M, conditions not in COD)", "site": "Si1", "anisotropy": 1.27 },
+   { "source": "COD 9008151 (Trojer 1968, wollastonite-2M, conditions not in COD)", "site": "O7", "anisotropy": 2.37 },
+   { "source": "Materials Project mp-4429 phonons (wollastonite-1A, phonopy, 293.15 K, mesh 16x16x15, freq_min 0.1 THz, own run)", "site": "Ca (largest of 3 sites)", "anisotropy": 0.52 },
+   { "source": "Materials Project mp-4429 phonons (wollastonite-1A, phonopy, 293.15 K, mesh 16x16x15, freq_min 0.1 THz, own run)", "site": "Si (largest of 3 sites)", "anisotropy": 0.57 },
+   { "source": "Materials Project mp-4429 phonons (wollastonite-1A, phonopy, 293.15 K, mesh 16x16x15, freq_min 0.1 THz, own run)", "site": "O (largest of 9 sites, OB2 in the folder)", "anisotropy": 1.24 }
+  ]
+ },
+ "dynamics": "VDOS: vdosdebye with one Debye temperature of 539 K for Ca, Si and O, from Robie, USGS Open-File Report 88-663 (1988), a fit to the Cp below about 15 K (its Table 1 has 528 K). msd at 293.15 K (NCrystal 4.4.7): Ca 0.0040, Si 0.0057, O 0.0100 Aa^2. phonondb has no wollastonite-1A entry (subject facet CaSiO3 of the collection: mp-5733 2M, mp-561086 and mp-17552 C2/c). Its 2M entry mp-5733 is unstable (356 imaginary modes on 8x8x4, 1196 on 12x12x6, lowest -2.46 THz) and its msd does not converge (Ca 0.0108 to 0.0135 Aa^2 with freq_min 0.1 THz, 0.0089 to 0.0090 with 0.5 THz). Instead the Materials Project phonons of mp-4429 (wollastonite-1A, pheasy, in the folder's input): msd Ca 0.0081, 0.0079, 0.0078, Si 0.0063, 0.0061, 0.0060, O 0.0105, 0.0103, 0.0101 Aa^2 at meshes 9x9x8, 12x12x11, 16x16x15 with freq_min 0.1 THz. It has slightly imaginary modes near Gamma (40 on the finest mesh, lowest -0.44 THz), so no extrapolation in 1/mesh: with freq_min 0.01 THz the msd are 8 to 14% larger (Ca 0.0086, Si 0.0068, O 0.0110). Measured: see problems (1A Uiso, Ohashi and Finger 1978: Ca 0.0072 to 0.0089, Si 0.0054 to 0.0067, O 0.0097 to 0.0121). The file's Ca is about half all of these, Si and O are within the measured range. Heat capacity: harmonic Cv/Cp-1 of the file -0.21, +0.25, +0.34, +0.24 at 50, 100, 200, 298.15 K against Krupka et al. 1985 (NIST-JANAF has no CaSiO3 table). The folder's proposed curves (mp-4429): Cv/Cp-1 +0.043, +0.015, -0.002 at 100, 200, 298.15 K (folder README).",
+ "validation": [
+  { "data": "heat capacity and entropy of wollastonite (Willsboro, New York), 5 to 380 K (Table 13), S298 = 81.69 J/(mol K)", "source": "Krupka, Robie, Hemingway, Kerrick and Ito, Am. Mineral. 70 (1985) 249 (free at minsocam.org/ammin/AM70/AM70_249.pdf)", "access": "open" },
+  { "data": "heat capacity and entropy of wollastonite, 298.15 to 1400 K", "source": "Robie and Hemingway, U.S. Geological Survey Bulletin 2131 (1995), doi:10.3133/b2131 (used by the folder, not rechecked here)", "access": "open" },
+  { "data": "isotropic Uiso of wollastonite-1A (Mn-WO, Broken Hill, and Fe-WO, Scawt Hill), single crystal X-ray, MoKa", "source": "Ohashi and Finger, Am. Mineral. 63 (1978) 274 (free at minsocam.org/ammin/AM63/AM63_274.pdf), COD 9000609 and 9000610", "access": "open" },
+  { "data": "anisotropic uij of wollastonite-2M", "source": "Hesse, Z. Kristallogr. 168 (1984) 93, COD 9011452 (temperature and probe need the paper, already in papers_wanted)", "access": "open" },
+  { "data": "anisotropic uij of wollastonite-2M (Crestmore), older refinement", "source": "Trojer, Z. Kristallogr. 127 (1968) 291, COD 9008151", "access": "open" },
+  { "data": "total cross sections: none (EXFOR searched as in the reasons), and no inelastic neutron spectra of wollastonite found (Crossref search)", "source": "EXFOR (2026-09-08)", "access": "open" }
+ ]
+}

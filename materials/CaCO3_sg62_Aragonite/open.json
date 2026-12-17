@@ -9,6 +9,12 @@
    "search": "The orthorhombic structure of CaCO3, SrCO3, PbCO3 and BaCO3: linear structural trends, Antao Hassan",
    "publication": "S. M. Antao, I. Hassan, Can. Mineral. 47 (2009) 1245, doi:10.3749/canmin.47.5.1245 (COD 9013799)",
    "need": "structure used and its Ueq (Ca 0.008, C 0.008, O 0.012-0.013 Aa^2, quoted in the header), taken from COD 9013799: sample, method and temperature"
+  },
+  {
+   "search": "Neutron diffraction refinement of the crystal structure of aragonite, Jarosch Heger",
+   "publication": "D. Jarosch, G. Heger, TMPM Tschermaks Mineralogische und Petrographische Mitteilungen 35 (1986) 127-131, doi:10.1007/BF01140844",
+   "need": "neutron single-crystal positions and anisotropic displacements of all sites (temperature, R factor): the X-ray refinements in COD disagree on the uij shapes of C and Ca (anisotropy 0.08 to 0.76 and 0.16 to 0.79), and this is the only neutron refinement found",
+   "open_access": false
   }
  ],
  "questions": [

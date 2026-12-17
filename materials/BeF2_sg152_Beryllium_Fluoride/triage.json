@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: F anisotropy 0.85 to 1.18 and Be 0.23 to 0.71 in all three sources (X-ray at 100 K, neutron at ambient temperature, phonondb), far above the threshold of 0.05.",
+  "Header errors: phase range 0 to 827K for the alpha (low quartz) form, which NIST-JANAF (Be-019) has turning into the high form at 500 K, a calculated structure (COD 1537223) with a stray 'other' and a DFT cell (mp-15951) listed as compatible, the structure at 100 K not stated, a dead phonondb address, and a third author (Kolesnikov) wrongly given to the OCLIMAX paper.",
+  "VDOS (phonondb 2018 with OCLIMAX): msd at 293 K 13 to 14% above phonopy on the same phonondb force constants (about 10% after allowing for the modes below 0.3 THz), from extra weight below about 2.5 meV. The curves agree with phonopy above 5 meV. Part of the OCLIMAX finding in STATUS.md. The neutron Ueq of Wright et al. 1988 lie between the two (Be agrees with phonopy, F 5% below the file), so they do not settle the choice alone.",
+  "Folder already worked on (material.toml, patchid 19, not ready for review): it adds uij from phonondb, fixes the header and phase range (0 to 500K), and keeps the VDOS curves on the strength of the neutron Ueq and NIST-JANAF. It does not weigh the msd excess against phonopy found here. Open: the Ghalsasi paper (already wanted), the 100 K or ambient cell (question for the maintainer), and now the inelastic spectra of Leadbetter and Wright 1970.",
+  "No density error: the ambient neutron cell of Wright et al. 1988 gives a density 0.4% higher than the 100 K X-ray cell of the file (it is smaller, probably calibration)."
+ ],
+ "problems": [
+  {
+   "what": "Sites treated as isotropic although strongly anisotropic (F above all).",
+   "evidence": "Anisotropy (matutils.anisotropy of the cartesian uij) of F: 0.85 (COD 4324085, X-ray, 100 K), 1.18 (Wright et al. 1988 Table I, neutron, ambient), 1.10 (phonondb mp-15951, 293.15 K). Be: 0.23, 0.71, 0.40. The folder finds the uij change Bragg cross sections by 1.9% on average."
+  },
+  {
+   "what": "Phase range 0 to 827K wrong for the alpha-quartz form.",
+   "evidence": "NIST-JANAF table Be-019 (BeF2, crystal) lists the transition II to I (alpha to high quartz form) at 500 K. 827K is near the melting point of the high form."
+  },
+  {
+   "what": "Compatible structures that are not: COD 1537223 (followed by a stray word 'other') and mp-15951.",
+   "evidence": "COD 1537223 is the calculated structure of Lacks and Gordon, Phys. Rev. B 48 (1993) 2889 ('Crystal-structure calculations with distorted ions'), a=4.688 Aa (1.1% below 4.739). mp-15951 (DFT) has a=4.667 Aa (1.5% below). The folder finds Bragg cross sections 4.2% and 4.9% from COD 4324085."
+  },
+  {
+   "what": "Header: structure temperature unstated, dead phonondb address, wrong OCLIMAX authors, tool name.",
+   "evidence": "COD 4324085 has _cell_measurement_temperature and _diffrn_ambient_temperature 100(2) K. http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d015/mp-15951.html did not answer on 2026-12-17 (current entry: https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta (docs/ncmat_style.md). Ghalsasi reference itself checked on Crossref: correct (Inorg. Chem. 50(1) 86-89)."
+  },
+  {
+   "what": "VDOS curves (OCLIMAX) give msd above phonopy on the same force constants.",
+   "evidence": "msd at 293.15 K: file Be 0.01370, F 0.02351 Aa^2 (NCrystal). phonopy thermal_displacements on phonondb mp-15951, freq_min 0.3 THz, meshes 25x25x19 to 49x49x39: Be 0.01197 to 0.01206, F 0.02062 to 0.02071 (converged). freq_min 0.6 THz gives 0.01156 and 0.02019, so the modes below 0.3 THz add roughly 0.0005 more: Be about 0.0125, F about 0.0212. Imaginary modes near Gamma (lowest -0.25 THz, 6 to 96 on the meshes) make freq_min 0.05 THz unstable (0.0121 to 0.0137 for Be). Integrating g(E)/E coth(E/2kT): file and phonopy partial DOS agree within 2.5% above 5 meV, while the file's part below 2.5 meV (grid starts at 2.1 meV, E^2 below) gives Be 0.0019 and F 0.0023 Aa^2, about twice phonopy's. Mean energies agree (Be 86.1 against 86.5 meV, F 40.5 against 40.6 meV)."
+  },
+  {
+   "what": "Harmonic Cv slightly above measured Cp at 100 K (file and phonopy alike).",
+   "evidence": "Cv per mol of atoms against NIST-JANAF Be-019 Cp/3: file +3.2%, -0.5%, -2.8% at 100, 200, 298.15 K. phonopy on phonondb mp-15951 (29x29x23): +2.9%, -0.7%, -3.0%. A harmonic Cv cannot exceed Cp, so the PBEsol phonons (or the calorimetry) are off by about 3% near 100 K. Small, and not specific to OCLIMAX."
+  },
+  {
+   "what": "Measured displacements at 100 K (X-ray) are 2.7 to 2.8 times the msd of the file.",
+   "evidence": "COD 4324085 Ueq Be 0.0173, F 0.0263 Aa^2 against file msd at 100 K 0.0065, 0.0094 Aa^2. The neutron Ueq at ambient temperature (Wright et al. 1988) are smaller (0.0121, 0.0224 Aa^2), so the X-ray values are not thermal displacements. This concerns the CIF, not the file, but limits the X-ray uij as a source of shapes."
+  }
+ ],
+ "anisotropy": {
+  "summary": "F strongly anisotropic and Be moderately so in all sources. Measured: COD 4324085 (X-ray, 100 K, large Ueq) F 0.85, Be 0.23. Wright et al. 1988 (neutron powder, ambient) F 1.18, Be 0.71 (the doubtful signs of U13 and U23 of F mirror the tensor and leave the eigenvalues unchanged, the swapped U12 and U13 labels of Be taken as U12=U22/2, U13=U23/2). phonondb mp-15951 at 293.15 K: F 1.10, Be 0.40, the same within 0.015 on meshes 11x11x9 to 19x19x15. The folder finds the principal axes of F agree within about 20 degrees between sources, while for Be the neutron data have the smallest axis along c and phonondb an intermediate one.",
+  "uij": [
+   { "source": "COD 4324085 (X-ray, Mo Ka, 100 K, R 0.019)", "site": "F1", "anisotropy": 0.85 },
+   { "source": "COD 4324085 (X-ray, Mo Ka, 100 K, R 0.019)", "site": "Be", "anisotropy": 0.23 },
+   { "source": "Wright et al. 1988, J. Solid State Chem. 73, 298, Table I (neutron powder, D1A, ambient)", "site": "F", "anisotropy": 1.18 },
+   { "source": "Wright et al. 1988, J. Solid State Chem. 73, 298, Table I (neutron powder, D1A, ambient)", "site": "Be", "anisotropy": 0.71 },
+   { "source": "phonondb mp-15951 (PBEsol, phonopy, 293.15 K, mesh 19x19x15)", "site": "F", "anisotropy": 1.10 },
+   { "source": "phonondb mp-15951 (PBEsol, phonopy, 293.15 K, mesh 19x19x15)", "site": "Be", "anisotropy": 0.40 }
+  ]
+ },
+ "dynamics": "VDOS from phonondb (release 2018-04-17, mp-15951) processed with OCLIMAX by K. Ramic, grid from 2.1 meV. msd at 293.15 K: file Be 0.01370, F 0.02351 Aa^2. phonopy on the current phonondb mp-15951 (thermal_displacements, freq_min 0.3 THz, converged from 25x25x19 to 49x49x39): Be 0.0121, F 0.0207 Aa^2, about 0.0125 and 0.0212 with the modes below 0.3 THz (from freq_min 0.6 against 0.3 THz). The entry has slightly imaginary modes near Gamma (to -0.25 THz). File 10 to 14% above phonopy, from extra weight below 2.5 meV. Neutron Ueq at ambient temperature (Wright et al. 1988): Be 0.0121, F 0.0224 Aa^2. Harmonic Cv per mol of atoms against NIST-JANAF Be-019: file +3.2%, -0.5%, -2.8% at 100, 200, 298.15 K, phonopy +2.9%, -0.7%, -3.0%.",
+ "validation": [
+  { "data": "anisotropic displacements and Ueq at ambient temperature (neutron powder)", "source": "A. F. Wright, A. N. Fitch, A. C. Wright, J. Solid State Chem. 73 (1988) 298, Table I", "access": "open" },
+  { "data": "anisotropic displacements at 100 K (X-ray, not thermal: 2.7 times the msd)", "source": "COD 4324085", "access": "open" },
+  { "data": "heat capacity of the crystal (Taylor and Gardner calorimetry below 300 K)", "source": "NIST-JANAF table Be-019", "access": "open" },
+  { "data": "inelastic cold neutron scattering spectra of crystalline BeF2 (low-energy DOS)", "source": "A. J. Leadbetter, A. C. Wright, J. Non-Cryst. Solids 3 (1970) 239", "access": "paper" },
+  { "data": "total cross sections: none on BeF2 in EXFOR (searched \\bBEF2\\b, \\bBE-?F2\\b, 'BE F2', BERYLLIUM.?FLUOR, FLUORIDE.*BERYL, FLIBE and LiF-BeF2 forms, 4-BE-CMP, 9-F-CMP with \\bBE, all processes and energies: only a 7Be sample prepared as BeF2 and Teflon data)", "source": "EXFOR 2026-09-08", "access": "open" }
+ ]
+}

@@ -4,6 +4,24 @@
    "search": "Normal Vibrations in Aluminum and Derived Thermodynamic Properties, Gilat Nicklow",
    "publication": "Gilat and Nicklow, Phys. Rev. 143 (1966) 487",
    "need": "force constants fitted to the dispersion of Stedman and Nilsson 1966, to check own DFPT"
+  },
+  {
+   "search": "Heat Capacity of Aluminum between 0.1 K and 4.0 K, Phillips",
+   "publication": "N. E. Phillips, \"Heat Capacity of Aluminum between 0.1 K and 4.0 K\", Phys. Rev. 114 (1959) 676-685, doi:10.1103/PhysRev.114.676",
+   "need": "electronic coefficient gamma and low-temperature Debye temperature (so far only from the abstract): the file's VDOS has too little weight below 5 meV (theta_D 483 K against 427.7 K)",
+   "open_access": false
+  },
+  {
+   "search": "Heat Capacity of Aluminum between 2.7 and 20 K, Berg",
+   "publication": "W. T. Berg, \"Heat Capacity of Aluminum between 2.7 and 20 K\", Phys. Rev. 167 (1968) 583-586, doi:10.1103/PhysRev.167.583",
+   "need": "tabulated Cp at 2.7 to 20 K, to test the low-energy VDOS of the file and of the own DFPT curve beyond the T^3 regime",
+   "open_access": false
+  },
+  {
+   "search": "Lattice Vibrations in Aluminum and the Temperature Dependence of X-Ray Bragg Intensities, Nicklow Young",
+   "publication": "R. M. Nicklow and R. A. Young, \"Lattice Vibrations in Aluminum and the Temperature Dependence of X-Ray Bragg Intensities\", Phys. Rev. 152 (1966) 591-596, doi:10.1103/PhysRev.152.591",
+   "need": "measured Debye-Waller factors of Al against temperature, to size the anharmonic part of the msd gap at 293 K (file 10% below Butt et al. 1988)",
+   "open_access": false
   }
  ],
  "questions": [

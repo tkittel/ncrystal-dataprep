@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The Debye models of the file (B 940K, C 770K, 'rough' estimates from the X-ray displacements of a boron-rich, partly disordered crystal) are clearly wrong: harmonic Cv is 2.52, 1.95 and 1.52 times the measured Cp (NIST-JANAF C-008) at 100, 200 and 298.15K, and the msd at 293K is 1.74 (B) and 2.08 (C) times that of phonondb. phonondb on the same structure model reproduces Cp within 2 to 3%.",
+  "Effect: the scattering cross section at 293K changes by 2% at 1 to 3 Aa and by 17% at 10 Aa against the phonondb-based proposal in the folder. The total cross section is dominated by B-10 absorption (614 b against 4.4 b per atom at 1.8 Aa) and changes by less than 0.02%, so the dynamics matter for scattered neutrons only (albedo, backgrounds of B4C shielding).",
+  "The material has been worked on already (material.toml, README): VDOS and uij from phonondb mp-696746, the measured cell of Clark and Hoard 1943 (density +0.8%), header rewritten. These address all problems below except the structure model, a question for the maintainer in open.json. It waits for the papers in open.json and for two decisions of the maintainer (new VDOS, structure model). Most of the work for 5.0.0 is done.",
+  "Anisotropy alone would not justify 5.0.0: phonondb gives at most 0.31, with less than 0.1% effect on Bragg cross sections (folder README). The large measured anisotropy (1.28 at the chain-end C of Sologub et al.) includes static disorder of a boron-rich crystal.",
+  "Density: the PBE cell gives 2.4875 g/cm3, 0.8% below the measured cell of COD 4124697 (2.509). Not the only problem of the file."
+ ],
+ "problems": [
+  {
+   "what": "Debye models of B (940K) and C (770K) far too soft",
+   "evidence": "Cv of the file / Cp of NIST-JANAF C-008 (per mol of atoms): 2.52 at 100K (2.557 against 1.014 J/(K mol)), 1.95 at 200K, 1.52 at 298.15K, 1.19 at 500K. Entropy at 298.15K 10.58 against 5.435 J/(K mol atoms). msd at 293.15K (NCrystal 4.4.7) B 0.00563, C 0.00707 Aa^2 against 0.00323 and 0.00340 Aa^2 from phonondb mp-696746. phonondb Cv/Cp 0.98, 0.98, 0.97 at 100, 200, 298.15K."
+  },
+  {
+   "what": "Header claims 'Precise phonon dynamics are not available'",
+   "evidence": "phonondb has mp-696746, the structure of the file (PBEsol, https://mdr.nims.go.jp/datasets/39169759-a255-4e4e-b235-b609a52a6148), with no imaginary modes. Materials Project force constants exist for mp-696746 and mp-1238815."
+  },
+  {
+   "what": "Debye temperatures based on displacements that include static disorder",
+   "evidence": "COD 2235962 (Sologub et al. 2012, X-ray, 293K) is B12.88C1.99 with a partly occupied chain centre (B3, occupancy 0.87) and a split chain end (C1 0.87, B11 0.13): Ueq B 0.0053 to 0.0054, chain-end C 0.0070, chain-centre B 0.0120 Aa^2, against 0.0026 to 0.0041 Aa^2 per principal axis from phonondb. Anisotropy of the chain-end C 1.28 there, 0.06 in phonondb."
+  },
+  {
+   "what": "Cell from a PBE relaxation, not measured: density 0.8% low",
+   "evidence": "File (mp-696746) a=5.63351, c=12.0774 Aa, V=331.94 Aa^3, 2.4875 g/cm3. COD 4124697 (Clark and Hoard 1943) a=5.60, c=12.12 Aa, V=329.16 Aa^3, 2.509 g/cm3. Macroscopic cross sections of a fully dense crystal (absorption dominated) 0.8% low. A modern measured cell (Aselage and Tissot 1992) is requested."
+  },
+  {
+   "what": "Ordered B12(CCC) model, while boron carbide mostly has B11C icosahedra and C-B-C chains",
+   "evidence": "Materials Project (queried 2026-12-17): mp-696746 (R-3m, B12 and C-C-C) 0.081 eV/atom above the hull, mp-1238815 (Cm, B11C and C-B-C) on the hull. Bragg cross sections differ by 6% on average (folder README). The title says 'ideal B12C3 form', so the choice is declared. A question for the maintainer in open.json."
+  },
+  {
+   "what": "Header style",
+   "evidence": "Title lacks the space group symbol (R-3m) and the phase range. No measured structure is cited. COD 2235962 is named without its address or publication. No reference for the Debye estimate."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Moderate. One measured set only: COD 2235962 (X-ray, 293K, boron-rich B12.88C1.99, partly occupied chain sites), 0.19 to 1.28, largest at the chain-end C, which includes static disorder. phonondb mp-696746 (phonopy, mesh 27^3, 293.15K): 0.06 to 0.31. No other COD entry of rhombohedral boron carbide has uij (COD search for B-C binaries: 5 entries). The file has no uij. A neutron refinement (Kwei and Morosin 1996) is requested.",
+  "uij": [
+   {
+    "source": "COD 2235962 (X-ray, 293K, B12.88C1.99)",
+    "site": "B1 polar (B0.958 C0.042)",
+    "anisotropy": 0.19
+   },
+   {
+    "source": "COD 2235962 (X-ray, 293K, B12.88C1.99)",
+    "site": "B2 equatorial",
+    "anisotropy": 0.48
+   },
+   {
+    "source": "COD 2235962 (X-ray, 293K, B12.88C1.99)",
+    "site": "B3 chain centre (occupancy 0.87)",
+    "anisotropy": 0.51
+   },
+   {
+    "source": "COD 2235962 (X-ray, 293K, B12.88C1.99)",
+    "site": "C1 chain end (split with B11)",
+    "anisotropy": 1.28
+   },
+   {
+    "source": "phonondb mp-696746 (PBEsol, 293.15K)",
+    "site": "B equatorial",
+    "anisotropy": 0.25
+   },
+   {
+    "source": "phonondb mp-696746 (PBEsol, 293.15K)",
+    "site": "B polar",
+    "anisotropy": 0.31
+   },
+   {
+    "source": "phonondb mp-696746 (PBEsol, 293.15K)",
+    "site": "C chain end",
+    "anisotropy": 0.06
+   },
+   {
+    "source": "phonondb mp-696746 (PBEsol, 293.15K)",
+    "site": "C chain centre",
+    "anisotropy": 0.31
+   }
+  ]
+ },
+ "dynamics": "Debye models, B 940K and C 770K, 'rough' estimates from the displacements of COD 2235962 (header). Not OCLIMAX. msd at 293.15K: file B 0.00563, C 0.00707 Aa^2. phonondb mp-696746 (15-atom primitive cell, force constants on the 45-atom hexagonal cell, no imaginary modes), phonopy thermal_displacements with freq_min 0.01 THz on meshes 11^3 to 27^3: B 0.003155 to 0.003203, C 0.003316 to 0.003365, extrapolated in 1/mesh B 0.00323, C 0.00340 Aa^2 (file 1.74 and 2.08 times). Harmonic Cv per mol of atoms against NIST-JANAF C-008 Cp at 100, 200, 298.15K: file 2.52, 1.95, 1.52 times, phonondb 0.98, 0.98, 0.97 times. The folder proposes the phonondb curves (Materials Project force constants of both structure models agree, folder README).",
+ "validation": [
+  {
+   "data": "Cp and entropy of B4C, 100 to 2743K",
+   "source": "NIST-JANAF table C-008",
+   "access": "open"
+  },
+  {
+   "data": "uij at 293K (X-ray, boron-rich B12.88C1.99, with static disorder)",
+   "source": "COD 2235962, Sologub et al., Acta Cryst. E68 (2012) i67",
+   "access": "open"
+  },
+  {
+   "data": "neutron powder refinements of boron carbides, displacements",
+   "source": "Kwei and Morosin, J. Phys. Chem. 100 (1996) 8031",
+   "access": "paper"
+  },
+  {
+   "data": "absorption cross section of B in B4C at 0.025 eV, 708(18) b per B (NCrystal 767 b): tests absorption only",
+   "source": "EXFOR 12653002 (Bacher et al. 1946)",
+   "access": "open"
+  },
+  {
+   "data": "one total cross section per B atom for a Maxwellian spectrum (360 b): not usable",
+   "source": "EXFOR 12634006 (Dunning et al. 1935)",
+   "access": "open"
+  },
+  {
+   "data": "no thermal total cross sections. Searched with any process: B4C, B4-C, B4.C, BORON CARBIDE, B12C3, B13C2, 5-B-CMP with CARB, 6-C-CMP with B. Found only the two sets above, Hibdon 1955 (11244003, above 370 eV) and fast-neutron sets using B4C as a filter. Absorption dominates (309 to 31 b against 4.4 b of scattering per atom at 0.1 to 10 eV), so EXFOR can test neither the VDOS nor the scattering lengths. No inelastic neutron spectrum of boron carbide found (Crossref)",
+   "source": "EXFOR search (ncdataprep exfor, 2026-09-08 copy)",
+   "access": "open"
+  }
+ ]
+}

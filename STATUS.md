@@ -46,7 +46,9 @@ and `open.json` of each material).
   - NCrystal's element data against measured epithermal cross sections:
     He about 11% too high (Kaiser 1979 b, discrepant with the world
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Ga 4 to 5% too
+    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Al 1.2%
+    too low (Koester 1979 free 1.4134(10) b, so sigma_inc about 0.02 b,
+    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981), Ga 4 to 5% too
     low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
     disagree (0 to 8% above NCrystal). Xe 3.2% too low: `NCAtomDB.cc`
     ("Fix 2") sets its incoherent cross section to 4 pi (3.04 fm)^2,
@@ -70,7 +72,8 @@ and `open.json` of each material).
     to 16% for NaBr, 8 to 15% for MgCO3, 14% for Th in ThO2, 12% for Ce
     in CeO2, 9 to 12% for KF, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9%
     for AlN, NaCl, GaN and Li2O, 20% for Sr in SrH2, 13 to 17% for TlBr,
-    20 to 30% for Th3N4, 3 to 4% for ZnF2. Not all are
+    20 to 30% for Th3N4, 3 to 4% for ZnF2, 10 to 14% for BeF2, 19 to 40%
+    for aragonite. Not all are
     affected: 2 to 4% for BaF2, LaBr3 and Be3N2. Three causes: spurious
     peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5

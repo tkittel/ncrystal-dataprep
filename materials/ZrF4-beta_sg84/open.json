@@ -1,0 +1,18 @@
+{ "papers_wanted": [
+    { "search": "Structure du tetrafluorure de zirconium ZrF4 alpha, Papiernik Mercurio Frit",
+      "publication": "R. Papiernik, D. Mercurio and B. Frit, \"Structure du tetrafluorure de zirconium, ZrF4alpha\", Acta Cryst. B38 (1982) 2347-2353, doi:10.1107/S0567740882008760",
+      "need": "the structure source of the file: anisotropic displacement parameters if tabulated (COD 2108041 has only Uiso: Zr 0.0029, F 0.0074 to 0.0106 Aa^2), and what it says on the stability and preparation of the tetragonal alpha form, to settle the phase name (file says beta) and the phase range in the header (773 to 1180 K)",
+      "open_access": false },
+    { "search": "Crystal chemistry of anion-excess ReO3-related phases. III. gamma-ZrF4, a high-pressure form of zirconium tetrafluoride, Laval",
+      "publication": "J.-P. Laval, \"Crystal chemistry of anion-excess ReO3-related phases. III. gamma-ZrF4, a high-pressure form of zirconium tetrafluoride, and a comparison of MX4 structure types\", Acta Cryst. C70 (2014) 742-748, doi:10.1107/S2053229614014338",
+      "need": "the phase relations of the ZrF4 polymorphs (alpha tetragonal, beta monoclinic, gamma), to choose which polymorph the library should carry and to fix the phase range of the header",
+      "open_access": false },
+    { "search": "19F high magnetic field NMR study of beta-ZrF4 and CeF4, Legein Fayon Martineau",
+      "publication": "C. Legein, F. Fayon, C. Martineau, M. Body, J.-Y. Buzare, D. Massiot, E. Durand, A. Tressaud, A. Demourgues, O. Peron and B. Boulard, \"19F High Magnetic Field NMR Study of beta-ZrF4 and CeF4: From Spectra Reconstruction to Correlation between Fluorine Sites and 19F Isotropic Chemical Shifts\", Inorg. Chem. 45 (2006) 10636-10641, doi:10.1021/ic061339a",
+      "need": "the structure of monoclinic beta-ZrF4 (C2/c, Materials Project mp-1194272 cites it), in case the library should carry beta-ZrF4 as its file name says",
+      "open_access": false },
+    { "search": "Zirconium tetrafluoride heat capacity and thermodynamic properties from 5 to 307 K, Westrum",
+      "publication": "E. F. Westrum, Jr., \"Zirconium Tetrafluoride - Heat Capacity and Thermodynamic Properties from 5 to 307 K\", J. Chem. Eng. Data 10 (1965) 140-142, doi:10.1021/je60025a021",
+      "need": "the measured Cp table and which polymorph the sample was (NIST-JANAF table F-144 is based on it and does not say), to compare the heat capacity and entropy of the VDOS candidates",
+      "open_access": false } ],
+  "questions": [] }

@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The O site (4d, site symmetry 2mm, three distinct axes) is strongly anisotropic and the file treats it as isotropic: phonondb mp-2574 gives principal msd 0.00438, 0.00532, 0.00866 Aa^2 at 293 K (anisotropy 0.70, converged with the mesh). Measured anisotropic values of undoped t-ZrO2 exist only in papers (Frey et al. 1990, neutron, high temperature, requested). The effect on cross sections is small: uij of phonondb change the Bragg cross section by at most 1.0% (rms 0.25%) from 0.6 to 6 Aa, the total by at most 0.3%. Zr is isotropic (0.004).",
+  "No other problem that matters. Cell, positions, occupancies and density (6.112 g/cm3) are those of COD 2300612, which matches the paper (abstract: undoped t-ZrO2, a = 3.5961, c = 5.1770 Aa, 10 nm crystallites). mp-2574 is t-ZrO2 P4_2/nmc and is cited.",
+  "Dynamics are good: Zr msd 3.6% and O 0.6% above phonopy on the same phonondb force constants, harmonic Cv within 0.5% of phonopy at 100 to 298 K (mild OCLIMAX effect only).",
+  "Header needs care: a typo in the title line shown on the website ('P4_2/nmc))'), old tool name, dead phonondb address, wrong OCLIMAX author list, a compatible entry (COD 1526427) with 1.6% larger volume and no temperature."
+ ],
+ "problems": [
+  {
+   "what": "O uij omitted although strongly anisotropic.",
+   "evidence": "phonopy on phonondb mp-2574 (PBEsol, no imaginary modes), 293.15 K, freq_min 0.05 THz (0.01 THz gives the same), meshes 31x31x21 to 61x61x43: O eigenvalues 0.00435-0.00438, 0.00530-0.00532, 0.00863-0.00866 Aa^2, anisotropy 0.703 to 0.700, largest axis along a for the site 0 1/2 .203 of the file (match_setting). Bragg cross section change with these uij (shape scaled to the file's msd) at most 1.0%, total at most 0.3% from 0.6 to 6 Aa."
+  },
+  {
+   "what": "Title line typo, shown as the material title on the website.",
+   "evidence": "'Zirconium dioxide (ZrO2, Zirconia, tetragonal, SG-137 / P4_2/nmc))' has a doubled closing parenthesis. The curated ZrO2_sg14 file writes 'Zirconium Dioxide (ZrO2, zirconia, baddeleyite, ...)': capitalisation differs between the two zirconia titles."
+  },
+  {
+   "what": "Outdated header: tool name, dead address, wrong author list.",
+   "evidence": "'converted with ncrystal_onlinedb2ncmat' (now ncrystal_cif2ncmat). http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2574.html does not answer (archived copy at web.archive.org from 2022): the current entry is https://mdr.nims.go.jp/datasets/c83522d9-dd7e-4f0c-991c-f8e4c90cf312, whose phonopy_params.yaml.xz is byte-identical to the one analysed. OCLIMAX (doi 10.1021/acs.jctc.0c00569) is given a third author, Kolesnikov."
+  },
+  {
+   "what": "A listed compatible entry is at another temperature.",
+   "evidence": "COD 1526427 (Igawa and Ishii 2001, 'up to 1473 K') has a = 3.612, c = 5.212 Aa, volume 68.00 against 66.95 Aa^3 (+1.6%), density 6.018 against 6.112 g/cm3, and states no temperature: likely a high temperature cell. COD 1539831 (Bondars et al. 1995, other origin choice, z 0.296 equivalent to 0.204) agrees within 0.2% in volume and 7% in the weak (002) intensity, which only the O shift makes."
+  },
+  {
+   "what": "Phase range against the data (note only).",
+   "evidence": "Header: exists from 1443 K to 2643 K (undoped ZrO2), while the cell and VDOS are for the metastable phase at room temperature (nanocrystalline). NIST-JANAF O-052 has the monoclinic to tetragonal transition at 1478 K, and the curated ZrO2_sg14 file says 'about 1440-1480K'. The two files should agree."
+  }
+ ],
+ "anisotropy": {
+  "summary": "O strongly anisotropic by phonondb (0.70), Zr isotropic (0.004 at fine mesh, 0.017 at the coarse mesh of the analyse default). No COD entry of t-ZrO2 (undoped, Y- or Ce-doped) has anisotropic uij: the cited COD 2300612 gives Biso only (X-ray Rietveld, 10 nm crystallites: Zr 0.18(2), O 0.86(9) Aa^2, i.e. Uiso 0.0023 and 0.0109, against the file's msd 0.0043 and 0.0062: unusable), COD 9015117 (Howard et al. 1988, neutron powder, room temperature, Zr0.935Y0.065O1.968) Uiso Zr 0.00823, O 0.01241 (doped, static disorder). Measured anisotropic values for undoped t-ZrO2 at high temperature (Frey et al. 1990, neutron) are requested.",
+  "uij": [
+   {
+    "source": "phonondb mp-2574 (phonopy, 293 K, mesh 61x61x43)",
+    "site": "O",
+    "anisotropy": 0.7
+   },
+   {
+    "source": "phonondb mp-2574 (phonopy, 293 K, mesh 61x61x43)",
+    "site": "Zr",
+    "anisotropy": 0.004
+   },
+   {
+    "source": "COD 2300612 (X-ray powder, room temperature, Biso only)",
+    "site": "O",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 2300612 (X-ray powder, room temperature, Biso only)",
+    "site": "Zr",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 9015117 (neutron powder, room temperature, Y-doped, Uiso only)",
+    "site": "O",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from phonopy input of phonondb mp-2574 (2018), grid 11.5 to 90.1 meV for both, E^2 below (6.0% of the Zr weight, phonopy 6.9% below 11.5 meV). msd at 293.15 K: file (NCrystal 4.4.7) Zr 0.004320, O 0.006186 Aa^2. phonopy on the current phonondb mp-2574 (no imaginary modes, freq_min 0.05 THz, 0.01 THz gives the same), meshes 31, 41, 51, 61 along a: Zr 0.004123, 0.004136, 0.004143, 0.004148, O 0.006094, 0.006107, 0.006115, 0.006120, extrapolated in 1/mesh Zr 0.00417, O 0.00615: file/phonopy Zr 1.036, O 1.006. Mean energies file Zr 25.7, O 54.6 meV, phonopy 25.8, 54.8 meV. Harmonic Cv of the file 22.18, 44.61, 56.88 J/(K mol ZrO2) at 100, 200, 298.15 K, phonopy 22.06, 44.49, 56.77. NIST-JANAF O-052 is monoclinic below 1478 K (Cp 18.93, 42.78, 56.19), not this phase: measured low temperature Cp of t-ZrO2 is open (Tojo et al. 1999 requested). Above 1478 K JANAF has this phase (phase II, Cp estimated constant): harmonic entropy of the file 166.7 and 188.0 J/(K mol) at 1500 and 2000 K against 168.2 and 189.6 (0.9% low, a 2% anharmonic softening), consistent.",
+ "validation": [
+  {
+   "data": "Zr total cross section at 1.26 and 5.19 eV, 6.287(7) and 6.246(8) b, from ZrO2 powders: NCrystal's Zr (free 6.322 b plus 1/v absorption) 6.348 and 6.335 b, 1.0 and 1.4% high (several sigma)",
+   "source": "EXFOR 21842023 (Koester et al., Z. Phys. A 301 (1981) 215)",
+   "access": "open"
+  },
+  {
+   "data": "Zr metal total cross section 0.1 to 10 eV (326 points): mean 0.992 of NCrystal, scatter 3.6%",
+   "source": "EXFOR 11635006 (Joki 1961)",
+   "access": "open"
+  },
+  {
+   "data": "Zr metal total cross section 0.15 to 8 eV: 7% above NCrystal, early data",
+   "source": "EXFOR 21144003 (Egelstaff 1952)",
+   "access": "open"
+  },
+  {
+   "data": "ZrO2 single crystal total cross section 0.0015 eV to 26 keV, per ZrO2 (thickness 6.19 b per molecule): resonances at 1.1, 2.4 and 8 eV (apparently Hf, usual in zirconia), 8 to 15% above NCrystal between them, and 5.5 b at 0.01 eV (single crystal, no powder Bragg scattering). Composition unknown (stabiliser?): unusable for the powder file and for the scattering lengths",
+   "source": "EXFOR 13761009, 14225003 (Harvey)",
+   "access": "open"
+  },
+  {
+   "data": "ZrO2 powder transmission 0.5 eV to 2.2 keV, per Zr: 0.83 of NCrystal per ZrO2, large scatter, Ca impurity up to 5%: unusable",
+   "source": "EXFOR 12184025, 12184027 (Havens 1947)",
+   "access": "open"
+  },
+  {
+   "data": "EXFOR searched for ZRO2|ZR-O2|ZR O2|ZIRCONI|BADDELEY (any process, any energy: 342 subentries, N,TOT below 20 eV: 46) and 40-ZR-CMP|40-ZR-OXI (any process below 20 eV: 5). No total cross section of tetragonal ZrO2 powder. The 1935 point (12634035, 16.7 b at 0.025 eV, Maxwellian) is the only other one",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of ZrO2: monoclinic to 1478 K, tetragonal/cubic (phase II, estimated Cp) above",
+   "source": "NIST-JANAF table O-052",
+   "access": "open"
+  },
+  {
+   "data": "Uiso of Zr and O in Y-doped t-ZrO2 at room temperature (neutron powder)",
+   "source": "COD 9015117 (Howard et al., Acta Cryst. B 44 (1988) 116)",
+   "access": "open"
+  },
+  {
+   "data": "displacement parameters of undoped t-ZrO2, room temperature to 1473 K (neutron)",
+   "source": "Igawa et al., J. Am. Ceram. Soc. 76 (1993) 2673, and Igawa and Ishii, J. Am. Ceram. Soc. 84 (2001) 1169",
+   "access": "paper"
+  },
+  {
+   "data": "anisotropic displacement parameters of undoped t-ZrO2 at high temperature (neutron)",
+   "source": "Frey et al., Acta Cryst. B 46 (1990) 724",
+   "access": "paper"
+  },
+  {
+   "data": "low temperature Cp of zirconia and yttria-stabilised zirconia",
+   "source": "Tojo et al., J. Chem. Thermodyn. 31 (1999) 831",
+   "access": "paper"
+  }
+ ]
+}

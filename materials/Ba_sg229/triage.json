@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS curve (Oli 1988, a calculation, digitised) is far too soft: msd at 293.15K 0.0706 Aa^2 against 0.0385 Aa^2 from the Debye-Waller model of Sears and Shelley 1991 (fitted to the DOS of the phonons measured by Mizuki et al. 1985), 1.83 times too large, and the entropy is 8% too high at 298.15K against calorimetry (Alcock et al. 1993). Both the Debye-Waller factors (elastic scattering) and the inelastic part are affected.",
+  "The material has been worked on already (material.toml, not yet ready for review): its proposal replaces the curve by a Debye model of 89.6K fitted to Peng et al. 1996 (msd 0.0388 Aa^2), and rewrites the header. The choice of Debye model or old curve is open for the maintainer, and a VDOS from the force constants of Mizuki et al. 1985 (requested) would be better than both. Triage only confirms that the problem is real and large.",
+  "Not a density-only case: the cell (5.025 Aa, Wyckoff 1963) is 0.24% above Hirst et al. 1956 (5.013 Aa at 25C), density 0.7% low at most, minor."
+ ],
+ "problems": [
+  {
+   "what": "VDOS far too soft: msd at 293.15K 1.83 times too large (Debye temperature from the msd 66K instead of about 90K)",
+   "evidence": "NCrystal 4.4.7 gives msd 0.0706 Aa^2 at 293.15K (0.0674 at 280K). Sears and Shelley 1991, Table 1 (nu_m 2.28 THz, T_m 109K, f_-2 4.429, f_2 0.471), recomputed here with their eq. (8) and (10): B(293K)=3.04 Aa^2, msd 0.0385 Aa^2. Peng et al. 1996, Table 1: B(280K)=2.9279 Aa^2, msd 0.0371 Aa^2. Both rest on the same phonon DOS (Mizuki et al. 1985), not on measured diffraction intensities."
+  },
+  {
+   "what": "Entropy and heat capacity of the VDOS inconsistent with calorimetry (too soft)",
+   "evidence": "Harmonic entropy of the file 39.8, 56.8, 66.7 J/(K mol) at 100, 200, 298.15K against 33.7, 51.0, 61.5 from Alcock et al. 1993 Table 6-4 (minus gamma T, gamma 2.7 mJ/(K^2 mol), their section 6): 18%, 11% and 8% too high. Harmonic Cv 24.05, 24.71, 24.84 J/(K mol) against Cp - gamma T 24.01, 25.82, 27.31 (Cp of Alcock et al., NIST-JANAF Ba-002 within 0.1%): Cv at 100K is above Cp - gamma T, as for a too soft VDOS."
+  },
+  {
+   "what": "Header: no Materials Project reference, title without formula and space group, AMCSD entry cited as structure source, no phase range, typos (quasy-elastic, Debye-waller)",
+   "evidence": "File text. mp-122 is labelled Im-3m by the Materials Project (symprec 0.1) but its relaxed cell is Cmcm at symprec 0.01, with 65.0 Aa^3 per atom (2.5% above experiment): the worker in the folder chose not to list it, a decision to confirm under the standing rule. AMCSD 0011207 is the same Wyckoff 1963 entry as COD 9008529 (checked in the CIF)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Single site at (0,0,0) of Im-3m, site symmetry m-3m: displacements isotropic by symmetry. No COD entry (9008529, 9008528, 9012729) has uij, and phonondb has no Ba. Not a reason for 5.0.0.",
+  "uij": [
+   {
+    "source": "site symmetry m-3m (COD 9008529, Wyckoff 1963, 300K)",
+    "site": "Ba",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS digitised from a pseudopotential calculation (Oli 1988, ICTP report IC/88/322, not read), forced to E^2 below 2.4 meV, ending at 9.2 meV. msd at 293.15K 0.0706 Aa^2 (NCrystal 4.4.7) against 0.0385 Aa^2 from Sears and Shelley 1991 and 0.0371 Aa^2 at 280K (0.0674 in the file) from Peng et al. 1996, both from the DOS of measured phonons (Mizuki et al. 1985). phonondb has no elemental Ba. The Materials Project has no phonons for mp-122 (bcc-like) nor mp-1096840, only pheasy phonons of other Ba structures (Cmcm mp-1058581, I4/mcm, P6/mmm, Pm-3m, 57 to 59 Aa^3 per atom, not bcc), so no DFT comparison. Calorimetry (Alcock et al. 1993) independently shows the curve too soft: entropy 8% high at 298.15K, Cv above Cp - gamma T at 100K, 9% below at 298.15K.",
+ "validation": [
+  {
+   "data": "total cross section, 0.024 to 0.96 eV (natural Ba, no sample details, read from the BNL-325 curve): 2.4 to 3.9 times the file, not of pure Ba",
+   "source": "EXFOR 11361007 (Havens 1952)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, 18 to 1247 eV (natural Ba, TOF): about 6.2 b off resonance at 18 to 40 eV, 1.8 to 1.9 times NCrystal's free cross section with capture (3.37 b), not of pure Ba",
+   "source": "EXFOR 11643002 (Bollinger 1958)",
+   "access": "open"
+  },
+  {
+   "data": "total cross sections of Ba-136, 137, 138 at 0.00056 to 132 eV and coherent lengths of Ba-132, 134, 135: Ba-138 3.0(5) b at 5.19 eV, 2.6(4) b at 18.8 eV, consistent with NCrystal's natural Ba within their errors (natural Ba not in EXFOR)",
+   "source": "EXFOR 21992 (Koester et al. 1985)",
+   "access": "open"
+  },
+  {
+   "data": "epithermal cross section of natural Ba (Koester et al. 1985, Z. Phys. A 322, 105)",
+   "source": "Koester, Knopf and Waschkowski 1985",
+   "access": "paper"
+  },
+  {
+   "data": "total cross section of BaCO3 from 12.7 eV (ORELA): values 0.6 to 2 b per stated unit below 60 eV, far below the free sum (19.3 b per BaCO3), normalisation unclear, not usable",
+   "source": "EXFOR 13729002 (Koehler 1996)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy 5 to 298.15K, gamma, Debye temperature at 0K",
+   "source": "Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, Table 6-4, https://doi.org/10.1063/1.555935",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity",
+   "source": "NIST-JANAF Ba-002",
+   "access": "open"
+  },
+  {
+   "data": "Debye-Waller factors (model from the measured-phonon DOS)",
+   "source": "Sears and Shelley 1991, Acta Cryst. A47, 441, Table 1, and Peng et al. 1996, Acta Cryst. A52, 456, Table 1",
+   "access": "open"
+  },
+  {
+   "data": "measured phonon dispersion (Born-von Karman force constants) for a VDOS",
+   "source": "Mizuki, Chen, Ho and Stassis, Phys. Rev. B 32 (1985) 666, https://doi.org/10.1103/PhysRevB.32.666",
+   "access": "paper"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The msd at 293 K (0.00981 Aa^2) is 10% below the measured one (Butt et al. 1988, B 0.86(1) Aa^2, msd 0.01089(13)). About a third of the gap is an artefact of the digitised curve: its E^2 part below 4.85 meV has 31% too little weight against the low-temperature Debye temperature of the calorimetry (Phillips 1959). The rest is anharmonic softening at room temperature that a 0 K harmonic curve lacks (Kresch et al. 2008, JANAF entropy).",
+  "It matters for diffraction, aluminium being one of the most used materials in instruments (windows, containers, sample cans): with the measured msd, the coherent elastic cross section at 293 K falls by 10% at 0.5 Aa, 8% at 0.8 Aa and 6% at 1 Aa. Total cross sections change by under 0.3% below 3 Aa and by 1% at 6 Aa.",
+  "Little work is left: the folder already has the header fixes (no tool name, mp-134 added) and an own DFPT curve (QE, PBE) which has the right low-energy limit and msd 0.01011 Aa^2, plus the Kresch et al. 2008 300 K force constants (msd 0.0107). What is missing is the maintainer's choice of VDOS (question in open.json, data of the file still unchanged in results/).",
+  "Structure, cell, density (2.6986 g/cm3) and composition are fine. The site is cubic (m-3m), so uij are not an issue."
+ ],
+ "problems": [
+  {
+   "what": "msd at 293 K 10% below the measured one.",
+   "evidence": "NCrystal 4.4.7, file of the stdlib: msd 0.009807 Aa^2 at 293.15 K (B 0.774 Aa^2). Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, Table 1, recommended B of Al at room temperature 0.86(1) Aa^2 (msd 0.01089(13)): file 0.90 of it. Sears and Shelley 1991 model (Table 1 coefficients, own evaluation of eqs. 14 and 15): 0.01019 (file 0.96). Kresch et al., Phys. Rev. B 77 (2008) 024301, Table II force constants (computed in the folder, scripts/bvk.py): 0.0107 (10 K set), 0.0101 (150 K), 0.0107 (300 K). The file VDOS scaled to the JANAF entropy at 298.15 K (gamma T removed): phonon energies 2.3% lower, msd 0.01024. Kresch et al. Table I: mean phonon energy at 300 K 3.6% below that at 10 K. With the msd of Butt et al. (VDOS energies scaled by 0.947), the powder Bragg cross section at 293 K changes by -10.1% at 0.5 Aa, -8.1% at 0.8 Aa, -6.2% at 1 Aa, -2.1% at 2 Aa."
+  },
+  {
+   "what": "Too little weight at low energy: the curve starts at 4.85 meV and NCrystal fills E^2 below, with a low-temperature Debye temperature of 483 K against 427.7 K measured.",
+   "evidence": "Own integration of the file VDOS: the E^2 part below 4.85 meV gives theta_D(T->0) = 483 K, Cv at 5 and 10 K 0.69 and 0.72 of the T^3 law with theta_D = 427.7 K of Phillips, Phys. Rev. 114 (1959) 676 (value from the abstract on OSTI, paper not read). Replacing only the part below 4.85 meV by the Debye form with 427.7 K raises the msd at 293 K by 3.5% (to 0.01015). The folder's DFPT curve (starts at 2 meV) gives 1.01 of the T^3 law at 5 K, so it does not have this artefact. The curve was read off Fig. 1 of Togo and Tanaka 2015 (VASP, PBE, 3x3x3 conventional supercell, arXiv:1506.08498)."
+  },
+  {
+   "what": "Header against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "\"Structure converted with ncrystal_onlinedb2ncmat from\". No Materials Project entry (mp-134, a = 4.0389 Aa, fcc Al, found by the folder worker). The Wyckoff reference gives the COD title field (\"Second edition. Interscience Publishers, ...\") instead of Crystal Structures, vol. 1, pp. 7-83 (1963), as in COD 9008460. The VDOS paragraph does not say that the curve is a 0 K PBE calculation, read off a figure. Togo and Tanaka 2015 is cited correctly (Crossref: A. Togo, I. Tanaka, Scripta Mater. 108 (2015) 1-5). All lines within 80 characters. The folder's results/Al_sg225.ncmat fixes the first two points."
+  },
+  {
+   "what": "NCrystal's Al scattering cross section about 1% low at epithermal energies (element data, minor, not specific to this file).",
+   "evidence": "NCrystal atomDB Al: b_coh 3.449 fm, sigma_inc 0.0082 b, free scattering cross section 1.3967 b. Measured free-atom scattering cross section: Koester 1979 1.4134(10) b (EXFOR 21660027, Christiansen filter), Dilg 1974 1.417(3) b (20602004), Triftshaeuser 1965 1.4083(11) b (21272004), Mughabghab 2006 recommends 1.4134(10) b (V1001077): NCrystal 0.8 to 1.5% low. The coherent length is right (3.449(9) Koester 1971, 3.447 Rauch 1976, 3.455(5) Dilg 1974), so the gap points to sigma_inc about 0.02 b instead of 0.0082 b. Total cross sections 1 to 10 eV: Koester 1979 1.012 of NCrystal (1.26 and 5.19 eV), Liu 2021 0.99 to 1.04, Melkonian 1952 1.02, Guber 1999 1.007 at 1 eV."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Al on 4a (m-3m): isotropic by symmetry, anisotropy 0 for any source. No COD entry of Al has anisotropic displacements (live COD search, 14 entries with only Al, one of them bcc superdense Al (9017775)): the Uiso in 1502689, 2300250, 4004108 and 4313202 to 4313217 belong to Al sample containers or standards and are fixed or unphysical (0.001, 0.01, B 0.8, 0.0025, -0.00443 Aa^2), the precision cell entries (9008460, 9011602, 9012002, 9012428, 9012955) have none. phonondb has no elemental metals and the Materials Project has no phonons for mp-134 (MPRestError). The folder's own DFPT (phonopy, 35^3 mesh, 293 K) gives three equal principal values, 0.00984 Aa^2 (its uij in output/phonons.json are in the primitive basis, hence off-diagonal terms).",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), any source", "site": "Al", "anisotropy": 0.0 },
+   { "source": "own DFPT of the folder (QE, PBE, phonopy 35^3 mesh, 293 K), principal values", "site": "Al", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS read off Fig. 1 of Togo and Tanaka, Scripta Mater. 108 (2015) 1 (VASP, PBE, finite displacements in a 108-atom supercell) by T. Kittelmann with engauge, grid 4.85 to 39.82 meV, mean energy 25.76 meV. No phonondb (no elemental metals) and no Materials Project phonons for mp-134. msd at 293.15 K: file 0.00981 Aa^2, own DFPT of the folder 0.01011, Kresch et al. 2008 BvK models 0.0101 to 0.0107, Sears and Shelley 1991 0.01019, measured (Butt et al. 1988) 0.01089(13). Harmonic Cv of the file against NIST-JANAF Al-001 Cp minus gamma T (gamma 1.35 mJ/(K^2 mol), Phillips 1959, abstract): 12.77 against 12.86 at 100 K, 20.58 against 21.07 at 200 K, 22.82 against 23.81 at 298.15 K (J/(K mol)), so below Cp as it must be (1%, 2%, 4%). Harmonic entropy at 298.15 K 27.30 against 27.87 (JANAF minus electronic). At 5 to 10 K the file's Cv is 0.69 to 0.72 of the T^3 law of the calorimetric theta_D 427.7 K (too little low-energy weight, see problems).",
+ "validation": [
+  { "data": "recommended B at room temperature, 0.86(1) Aa^2 (from Chipman 1960 and Pathak and Shah 1979)", "source": "Butt, Bashir, Willis and Heger, Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "msd model from a measured DOS (Table 1 coefficients)", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "Cp and S, 100 to 933 K", "source": "NIST-JANAF table Al-001 (Aluminum, reference state)", "access": "open" },
+  { "data": "phonon DOS at 10, 150, 300, 525 and 775 K (figures), mean energies and phonon entropies (Table I), BvK force constants per temperature (Table II)", "source": "Kresch, Lucas, Delaire, Lin and Fultz, Phys. Rev. B 77 (2008) 024301, https://doi.org/10.1103/PhysRevB.77.024301", "access": "open" },
+  { "data": "phonon dispersion at 80 and 300 K (figures only), shifts in the text", "source": "Stedman and Nilsson, Phys. Rev. 145 (1966) 492, https://doi.org/10.1103/PhysRev.145.492", "access": "open" },
+  { "data": "electronic coefficient gamma 1.35 mJ/(K^2 mol) and theta_D(0) 427.7 K (abstract only so far)", "source": "Phillips, Phys. Rev. 114 (1959) 676, https://doi.org/10.1103/PhysRev.114.676", "access": "paper" },
+  { "data": "Cp from 2.7 to 20 K (low-energy part of the VDOS beyond the T^3 regime)", "source": "Berg, Phys. Rev. 167 (1968) 583, https://doi.org/10.1103/PhysRev.167.583", "access": "paper" },
+  { "data": "X-ray Bragg intensities against temperature (Debye-Waller factor and its anharmonic part)", "source": "Nicklow and Young, Phys. Rev. 152 (1966) 591, https://doi.org/10.1103/PhysRev.152.591", "access": "paper" },
+  { "data": "total cross section below the Bragg cut-off (0.56 to 3.6 meV) at 100, 300 and 800 K: 1.05, 1.06 and 1.08 of the file", "source": "EXFOR 11782004 (Palevsky et al. 1955)", "access": "open" },
+  { "data": "total cross section at 13 to 20.6 Aa, 295 K, single crystal and macrocrystalline: 0.98 to 1.03 of the file", "source": "EXFOR 41323002 (Zhitarev 1981)", "access": "open" },
+  { "data": "single crystal with Bragg scattering off, 4 to 84 meV, 297 K: 0.94 to 1.25 of the file with bragg=0 (median 1.05)", "source": "EXFOR 30528002 (Grabcev et al. 1979)", "access": "open" },
+  { "data": "polycrystal total cross sections with Bragg edges, and ultracold neutrons at 33, 95.5 and 298 K (compared in the folder README)", "source": "EXFOR 11468002 (Brown 1958), 11361003 (Havens 1952), 30206002 (Bally 1962), 10501003 (Malik 1970), 21017002 to 21017004 (Steyerl and Vonach 1972)", "access": "open" },
+  { "data": "total cross section 0.1 to 10 eV (tests element data): Koester 1979 1.012 of NCrystal, Liu 2021 0.99 to 1.04, Melkonian 1952 1.02, Guber 1999 1.007 at 1 eV (transmission, -ln(T)/n with n 0.1513 atoms/b), Merrison 1952 0.99 (scatter 0.95 to 1.03), Brown 1958 1.04, Havens 1952 1.06, Malik 1970 1.03, Hanstein 1941 1.05, Rayburn 1965 1.02", "source": "EXFOR 21660015, 32852002, 11535002, 13958008, 21282002, 11468002, 11361003, 10501003, 12589005, 11026010", "access": "open" },
+  { "data": "free-atom scattering cross section and coherent scattering length", "source": "EXFOR 21660027 (Koester 1979), 20602004 and 20602023 (Dilg 1974), 21272004 (Triftshaeuser 1965), 20758002 (Koester 1971), 20762002 (Rauch 1976), V1001077 (Mughabghab 2006)", "access": "open" },
+  { "data": "EXFOR searched: '13-AL-(0|27)\\b' for N,TOT below 10 eV (37 subentries) and any process below 1 eV (77), and N,EL below 100 eV: the rest are resonance parameters, single points or uses of Al as container", "source": "EXFOR (2026-09-08)", "access": "open" }
+ ]
+}

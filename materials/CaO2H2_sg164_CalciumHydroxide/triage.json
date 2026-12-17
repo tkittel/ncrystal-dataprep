@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: neutron single-crystal uij (Desgranges et al. 1993, COD 1001768, the file's own source, room temperature) give Ca 1.35, H 0.90, O 0.27, and Busing and Levy 1957 (COD 1008781, neutron) Ca 0.62, H 0.89, O 0.26. They change the Bragg cross section by about 5% (mean, 293 K) but the total scattering cross section by only 0.9% rms (1.6% max, 0.5 to 10 Aa) at 293 K, as H incoherent scattering dominates.",
+  "The VDOS curves are much too soft, which matters far more: msd at 293.15 K H 0.193, O 0.0197, Ca 0.0152 Aa^2 against neutron Ueq 0.039 to 0.041, 0.009 to 0.010 and 0.008 to 0.011 (4.7 to 4.9x for H). The harmonic Cv of the file's curves exceeds the NIST-JANAF Cp (Ca-020) by 21% at 100 K (39.4 against 32.5 J/(K mol)) and 4% at 200 K (71.3 against 68.6), which is impossible. Replacing the curves by the phonondb C2 ones (H msd near the measured one) changes the total scattering cross section at 293 K by 19% rms (34% max, 0.5 to 10 Aa).",
+  "Structure is fine: cell, sites, composition and density (2.2458 g/cm3) are those of COD 1001768 (neutron, R 0.028), within 0.8% (Bragg) of Busing and Levy 1957 once both have their uij.",
+  "Header errors: title typo 'Ca(HO)2' (shown as the title on the website), phase range '0 to 853K' unsupported (NIST-JANAF Ca-020, Ca-027, H-064 give zero Gibbs energy of Ca(OH)2 -> CaO + H2O(g) at 1 bar near 794 K: +11.9 kJ/mol at 700 K, -0.7 at 800 K), dead phonondb address, OCLIMAX paper with a third author (Kolesnikov), one line of 81 characters, 'converted with ncrystal_onlinedb2ncmat' is history.",
+  "State of the material folder (material.toml with patchid 35, neither ready_for_review nor signed_off): it adds the COD 1001768 uij and fixes the header (title, phase range, references), and the new header says the curves are much too soft. It keeps the VDOS curves: all phonon calculations found (phonondb P-3m1 and C2, Materials Project pheasy) are unstable, and none matches both the measured displacements and the JANAF entropy. Its four papers_wanted (INS spectra of Pelah 1965 and Baddour-Hadjean 1995, Chakoumakos 1997 for Mg(OH)2, Busing and Levy 1957) are not yet in. So the uij and header part is ready to finish, but the dynamics part needs a decision (keep the flagged curves for 5.0.0, or a stable calculation validated against INS)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves far too soft, above all for H.",
+   "evidence": "NCrystal 4.4.7 on the stdlib file: msd at 293.15 K H 0.1935, O 0.0197, Ca 0.0152 Aa^2, at 80 K H 0.0709, O 0.0075, Ca 0.0051. Desgranges et al. 1993 (neutron, single crystal) Ueq at 300 K H 0.0392, O 0.0090, Ca 0.0076, at 80 K 0.0266, 0.0038, 0.0031. The rise from 80 to 300 K (free of static parts) is 0.1267 (H), 0.0126 (O), 0.0104 (Ca) for the file against 0.0126, 0.0052, 0.0045 measured, so the dynamic H msd is about 10x too large in its temperature dependence. Harmonic Cv of the file per mol Ca(OH)2: 39.41, 71.27, 86.10 J/(K mol) at 100, 200, 298.15 K, NIST-JANAF Ca-020 Cp 32.54, 68.58, 87.49 (Cv above Cp by 21% and 4% at 100 and 200 K)."
+  },
+  {
+   "what": "Strongly anisotropic Ca and H sites without uij.",
+   "evidence": "COD 1001768 eigenvalues Ca 0.0042, 0.0042, 0.0145, H 0.0157, 0.051, 0.051, O 0.0082, 0.0082, 0.0106 Aa^2 (anisotropy 1.35, 0.90, 0.27). The same holds at 80 K (COD 1001769) and in Busing and Levy 1957 (COD 1008781), and the phonon calculations give the same shapes (H flattened in the layer plane, Ca elongated along c). The material folder's file with these uij differs from the stdlib file by about 5% in the Bragg cross section and 0.9% rms in total scattering at 293 K."
+  },
+  {
+   "what": "VDOS curves (OCLIMAX, phonondb mp-23879 of 2015) have more weight at low energy than phonopy on the current phonondb entry, and that entry is unstable.",
+   "evidence": "File curves start at 5.0 meV. Weight below 10 meV: file H 3.3%, O 4.7%, Ca 10.5%, phonopy on phonondb mp-23879 (current, output/vdos_phonondb.txt of the folder) 1.0%, 2.0%, 6.0%. Share of the H msd at 293 K from below 10 meV: file 69%, phonondb 53%. The phonondb entry has imaginary modes (1246 of 185895 at a 27x27x17 mesh, lowest -3.74 THz), so its msd does not converge: H 0.085, 0.114, 0.146 Aa^2 at meshes 13x13x9, 27x27x17, 39x39x25 with freq_min 0.05 THz, and 0.084 to 0.091 with freq_min 0.5 THz. Fits the OCLIMAX finding of STATUS.md (low-energy weight), but here the force constants themselves are unreliable."
+  },
+  {
+   "what": "Header errors and outdated parts.",
+   "evidence": "Title 'Ca(HO)2'. Phase range '0 to 853K': NIST-JANAF tables give decomposition into CaO and H2O(g) at about 794 K under 1 bar of water vapour (Gibbs energy of the reaction +11.92 kJ/mol at 700 K, -0.75 at 800 K, from the Delta-f G columns of Ca-020, Ca-027, H-064). http://phonondb.mtl.kyoto-u.ac.jp/ph20151124/d023/mp-23879.html does not answer (now https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5). OCLIMAX reference lists Kolesnikov (Crossref: Cheng and Ramirez-Cuesta only). Line 31 has 81 characters. Reference 'Desgranges, L, et al. (1993)' has no journal or DOI (Acta Cryst. B 49 (1993) 812, doi 10.1107/S0108768193003556). The COD addresses and mp-23879 are cited and answer."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ca (1a, -3m.), O and H (2d, 3m.), H on the 3-fold axis. All neutron refinements with uij agree on the shapes: Ca elongated along c (1.35 to 1.47 Desgranges, 0.62 Busing and Levy), H flattened in the layer plane (0.89 to 0.90), O mildly elongated along c (0.26 to 0.45). With H split over three 6i sites (Desgranges Table 3, uij with the site symmetry restored, as COD 1001787 has U22=U11 and U23=-U13, already in UPSTREAM_ERRORS.md) H is still 0.80 (300 K) and 0.89 (80 K). No COD entry of Ca(OD)2 with displacements found (COD 2101033 has positions only, COD 7020138 Uiso). Xu et al. 2007 refined Ca(OD)2 by neutron TOF at 308 to 643 K (requested). phonondb P-3m1 and Materials Project pheasy (both unstable, imaginary modes left out, 293 K, mesh 27x27x17) give the same axes but H 1.21, Ca 0.60 to 0.92 depending on freq_min, O 0.04 to 0.14.",
+  "uij": [
+   { "source": "COD 1001768, Desgranges et al. 1993 (neutron single crystal, about 300 K)", "site": "Ca", "anisotropy": 1.349 },
+   { "source": "COD 1001768, Desgranges et al. 1993 (neutron single crystal, about 300 K)", "site": "H", "anisotropy": 0.9 },
+   { "source": "COD 1001768, Desgranges et al. 1993 (neutron single crystal, about 300 K)", "site": "O", "anisotropy": 0.267 },
+   { "source": "COD 1001769, Desgranges et al. 1993 (neutron single crystal, 80 K)", "site": "Ca", "anisotropy": 1.468 },
+   { "source": "COD 1001769, Desgranges et al. 1993 (neutron single crystal, 80 K)", "site": "H", "anisotropy": 0.897 },
+   { "source": "COD 1001769, Desgranges et al. 1993 (neutron single crystal, 80 K)", "site": "O", "anisotropy": 0.451 },
+   { "source": "Desgranges et al. 1993 Table 3 (neutron, about 300 K, H split over 6i, site symmetry restored)", "site": "H (split)", "anisotropy": 0.797 },
+   { "source": "Desgranges et al. 1993 Table 3 (neutron, 80 K, H split over 6i, site symmetry restored)", "site": "H (split)", "anisotropy": 0.893 },
+   { "source": "COD 1008781, Busing and Levy 1957 (neutron single crystal, room temperature)", "site": "Ca", "anisotropy": 0.623 },
+   { "source": "COD 1008781, Busing and Levy 1957 (neutron single crystal, room temperature)", "site": "H", "anisotropy": 0.886 },
+   { "source": "COD 1008781, Busing and Levy 1957 (neutron single crystal, room temperature)", "site": "O", "anisotropy": 0.264 },
+   { "source": "phonondb mp-23879 (PBEsol, P-3m1, unstable, 293 K, freq_min 0.5 THz)", "site": "Ca", "anisotropy": 0.782 },
+   { "source": "phonondb mp-23879 (PBEsol, P-3m1, unstable, 293 K, freq_min 0.5 THz)", "site": "H", "anisotropy": 1.208 },
+   { "source": "phonondb mp-23879 (PBEsol, P-3m1, unstable, 293 K, freq_min 0.5 THz)", "site": "O", "anisotropy": 0.058 },
+   { "source": "Materials Project mp-23879 phonons (pheasy, PBE, unstable, 293 K, freq_min 0.5 THz)", "site": "Ca", "anisotropy": 0.596 },
+   { "source": "Materials Project mp-23879 phonons (pheasy, PBE, unstable, 293 K, freq_min 0.5 THz)", "site": "H", "anisotropy": 1.206 },
+   { "source": "Materials Project mp-23879 phonons (pheasy, PBE, unstable, 293 K, freq_min 0.5 THz)", "site": "O", "anisotropy": 0.119 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with phonopy and OCLIMAX from phonondb mp-23879 (version of 2015-11-24), curves from 5.0 meV. msd at 293.15 K (NCrystal 4.4.7): H 0.1935, O 0.0197, Ca 0.0152 Aa^2. phonondb mp-23879 as now published (P-3m1, PBEsol) has 1246 imaginary modes at a 27x27x17 mesh, and its msd does not converge with the mesh (H 0.085, 0.114, 0.146, O 0.0127 to 0.0136, Ca 0.0103 to 0.0123 at 13x13x9 to 39x39x25 with freq_min 0.05 THz, H 0.084 to 0.091 with freq_min 0.5 THz). Materials Project pheasy phonons of mp-23879 are unstable too (32 imaginary modes, lowest -0.95 THz): H 0.100 to 0.185 (freq_min 0.05 THz) or 0.082 to 0.097 (0.5 THz), O 0.012 to 0.016, Ca 0.011 to 0.015. phonondb C2 (mp-626644, H off the axis, 10% smaller volume) gives H 0.029 Aa^2. Measured Ueq (neutron): H 0.039 (Desgranges, 300 K), 0.041 (Busing and Levy), O 0.0090 to 0.0101, Ca 0.0076 to 0.0112. So the file's H msd is 4.7 to 4.9x the measured one, and 1.3 to 2.3x even the unstable phonondb and MP values. Harmonic Cv of the file per mol Ca(OH)2 at 100, 200, 298.15 K: 39.41, 71.27, 86.10 J/(K mol), NIST-JANAF Ca-020 Cp 32.54, 68.58, 87.49: Cv exceeds Cp by 21% at 100 K and 4% at 200 K, so the curves are too soft at low energy. No stable phonon calculation is known: settling the dynamics needs one (e.g. at the measured cell), checked against the INS spectra requested.",
+ "validation": [
+  { "data": "neutron single-crystal positions and uij of all sites at about 300 K (one-site H)", "source": "COD 1001768 (Desgranges et al. 1993)", "access": "open" },
+  { "data": "neutron single-crystal uij of all sites at 80 K (one-site H), giving the dynamic rise of the msd from 80 to 300 K", "source": "COD 1001769 (Desgranges et al. 1993)", "access": "open" },
+  { "data": "split-H uij at 300 and 80 K (Table 3), Ueq and cells at 80 K", "source": "Desgranges et al., Acta Cryst. B 49 (1993) 812, and Acta Cryst. B 52 (1996) 82, Table 5", "access": "open" },
+  { "data": "neutron single-crystal uij of all sites at room temperature", "source": "COD 1008781 (Busing and Levy 1957)", "access": "open" },
+  { "data": "temperature of the room temperature uij, and uij at 130 K", "source": "Busing and Levy, J. Chem. Phys. 26 (1957) 563", "access": "paper" },
+  { "data": "Ca(OD)2 neutron TOF structure at 308 to 643 K (D positions, displacements if refined)", "source": "Xu et al., J. Solid State Chem. 180 (2007) 1519", "access": "paper" },
+  { "data": "heat capacity and entropy of Ca(OH)2, 0 to 1000 K", "source": "NIST-JANAF table Ca-020", "access": "open" },
+  { "data": "INS spectra of Ca(OH)2 at 20 K (powder and oriented crystal), with band assignment", "source": "Baddour-Hadjean et al., Chem. Phys. 197 (1995) 81", "access": "paper" },
+  { "data": "INS spectra of Ca(OH)2 and Ca(OD)2 (hydrogen-layer modes)", "source": "Pelah, Krebs and Imry, J. Chem. Phys. 43 (1965) 1864", "access": "paper" },
+  { "data": "total cross section of Ca(OH)2: none in EXFOR (searched CA(OH)2, CA-O2-H2, CAO2H2, CA(OD)2, PORTLANDITE, CALCIUM.HYDROX, CAOH, CA-OH, SLAKED, HYDRATED.LIME, HYDROXIDE, OH)2 with any process, 20-CA-CMP (only concrete, Wendorff 2017, double differential), 1-H-CMP and 8-O-CMP with CA (none))", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "total cross section of natural Ca (from CaCO3, VESUVIO), 0.1 to 10 eV: 3% below NCrystal's free Ca plus absorption on average, scatter -9 to +4% (Ca element data agree within it)", "source": "EXFOR 23531.002 (Rodriguez Palomino et al. 2019)", "access": "open" }
+ ]
+}

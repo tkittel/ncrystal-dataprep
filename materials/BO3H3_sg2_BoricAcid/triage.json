@@ -1,0 +1,316 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: at room temperature B 0.8-1.3, O 1.3-1.6 and D 1.2-1.7 (neutron, Craven and Sabine 1966), B 0.80 and O 1.3-1.5 (X-ray, Wu et al. 2022, 296 K), all far above the threshold 0.05. All atoms move 2-3 times more normal to the layers.",
+  "The structure is that at 105 K (Gajhede et al. 1986): density 1.562 against 1.502 (Wu et al. 2022, 296 K, V 273.4 Aa^3) and 1.499 g/cm3 (Zachariasen 1954, V 274.07 Aa^3) at room temperature, so the macroscopic cross section is 4.0-4.2% too high at 293 K. Not the only problem.",
+  "The VDOS (DFT at a cell 6.5% smaller than at room temperature) is much too stiff: msd at 293 K 0.45-0.56 of the measured for B and O, Cv 11-13% below NIST-JANAF Cp from 100 to 298 K.",
+  "Folder: material.toml exists (patchid 37, not ready for review). Its proposal fixes the structure (Zachariasen cell, Craven and Sabine positions) and the anisotropy (uij from Craven and Sabine), and keeps the VDOS with a header note that it is too stiff, as no other phonon calculation exists. The data of Wu et al. 2022, not yet in the folder, confirm the room temperature cell (0.25% in V) and the uij shapes, but contradict the folder's low temperature comparison, which rests on Gajhede et al. alone (see problems).",
+  "EXFOR has no total cross section of boric acid (searched H3BO3, BO3H3, H(3)BO(3), B(OH)3, BORIC, D3BO3, SASSOLIT and 5-B-CMP, any process): hits are only absorption of boric acid solutions, boron monitors and the 11B scattering length of Craven and Sabine (31002002, 31002003). Absorption of natural B dominates up to about 3 eV (NCrystal: 17.5 against 11.5 b per atom at 1 eV), so the cross section can not test the VDOS. None of the findings across several files in STATUS.md concerns this file (B, H and O not flagged, no OCLIMAX, not a polymer or alkali metal)."
+ ],
+ "problems": [
+  {
+   "what": "No uij, while all sites are strongly anisotropic",
+   "evidence": "matutils.anisotropy at room temperature: Craven and Sabine 1966 Table 6 (neutron) B 0.80-1.33, O 1.34-1.56, D 1.16-1.69. Wu et al. 2022 (X-ray, 296 K) B 0.80, O 1.34-1.50. Also at 100-167 K: B 0.33-0.90, O 0.82-1.51 (Wu 100 K, COD 9007675, COD 7134159)."
+  },
+  {
+   "what": "Cell and density of 105 K used for a room temperature file",
+   "evidence": "File V 262.90 Aa^3 (COD 9007675, permuted axes), density 1.5622 g/cm3. Room temperature: V 273.4 Aa^3 (Wu et al. 2022, 296 K, SI CIF) and 274.07 Aa^3 (Zachariasen 1954), so the density is 4.0-4.2% too high. Expansion almost only normal to the layers (c 6.347 to 6.574 Aa, Wu 100 and 296 K)."
+  },
+  {
+   "what": "VDOS too stiff",
+   "evidence": "msd of the file at 293 K: H 0.0348, B 0.0185, O 0.0236 Aa^2. Measured Ueq: Craven and Sabine B 0.041, O 0.053, D 0.060 (ratios 0.45, 0.45, 0.58), Wu et al. 296 K B 0.033, O 0.043 (ratios 0.56, 0.56). Harmonic Cv of the VDOS 31.6, 52.0, 71.1 J/mol/K at 100, 200, 298.15 K against NIST-JANAF B-056 Cp 35.92, 58.74, 81.34 (0.88, 0.89, 0.87). Curves from DFT (PBE+TS) at V 256.4 Aa^3 (Bezerra da Silva et al. 2018, Table 1)."
+  },
+  {
+   "what": "The measured low temperature msd disagree, so the size of the stiffness at low temperature is open",
+   "evidence": "Ueq at about 100 K: Gajhede et al. (COD 9007675, 105 K, multipole refinement) B 0.0101, O 0.0128 Aa^2, Wu et al. (100 K) B 0.018, O 0.021 Aa^2, 1.7-1.8 times larger. The file gives 0.79 (B) and 0.77 (O) of Gajhede, but 0.43 and 0.45 of Wu. Wu's own ratio 296 K over 100 K is 1.8-2.1, against 3.3-4 when Gajhede is combined with the room temperature studies. The folder's proposed header quotes only the Gajhede comparison."
+  },
+  {
+   "what": "Header lists incompatible entries as compatible",
+   "evidence": "COD 9014010 (Zachariasen 1934) has idealised positions (all z=1/4) with H 1.34-1.36 Aa from O (own check), COD 7134159 has riding H (O-H 0.82 Aa). The folder found Bragg cross sections 11-12% off for both and drops them. Also the quoted title carries \"Note: multipole refinement\", and the phase range \"until 444K\" (melting) ignores the dehydration near 373 K (Lonappan 1955, open question of the folder)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "All sites strongly anisotropic at room temperature (B 0.8-1.3, O 1.3-1.6, D 1.2-1.7), largest axis normal to the layers. Neutron (Craven and Sabine, D3BO3) and modern X-ray (Wu et al. 2022, 296 K) agree on the shapes. Less anisotropic at 100 K (Wu: B 0.33, O 0.8-1.0). No phonondb or Materials Project phonons for comparison.",
+  "uij": [
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "B(1)",
+    "anisotropy": 1.33
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "B(2)",
+    "anisotropy": 0.8
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(1)",
+    "anisotropy": 1.43
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(2)",
+    "anisotropy": 1.56
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(3)",
+    "anisotropy": 1.37
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(4)",
+    "anisotropy": 1.35
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(5)",
+    "anisotropy": 1.37
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "O(6)",
+    "anisotropy": 1.34
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(1)",
+    "anisotropy": 1.38
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(2)",
+    "anisotropy": 1.16
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(3)",
+    "anisotropy": 1.69
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(4)",
+    "anisotropy": 1.33
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(5)",
+    "anisotropy": 1.33
+   },
+   {
+    "source": "Craven and Sabine 1966, Acta Cryst. 20, 214, Table 6 rms amplitudes (neutron, D3 11BO3, room temperature, not stated)",
+    "site": "D(6)",
+    "anisotropy": 1.35
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "B1",
+    "anisotropy": 0.8
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "B2",
+    "anisotropy": 0.8
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O1",
+    "anisotropy": 1.36
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O2",
+    "anisotropy": 1.34
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O3",
+    "anisotropy": 1.5
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O4",
+    "anisotropy": 1.4
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O5",
+    "anisotropy": 1.34
+   },
+   {
+    "source": "Wu et al. 2022, Angew. Chem. Int. Ed. 61, e202200599, SI CIF (X-ray, 296 K)",
+    "site": "O6",
+    "anisotropy": 1.44
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "B1",
+    "anisotropy": 0.34
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "B2",
+    "anisotropy": 0.33
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O1",
+    "anisotropy": 0.84
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O2",
+    "anisotropy": 0.82
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O3",
+    "anisotropy": 1.04
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O4",
+    "anisotropy": 0.83
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O5",
+    "anisotropy": 0.92
+   },
+   {
+    "source": "Wu et al. 2022, SI CIF (X-ray, 100 K)",
+    "site": "O6",
+    "anisotropy": 0.97
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "B1",
+    "anisotropy": 0.9
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "B2",
+    "anisotropy": 0.84
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O1",
+    "anisotropy": 1.2
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O2",
+    "anisotropy": 1.2
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O3",
+    "anisotropy": 1.41
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O4",
+    "anisotropy": 1.21
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O5",
+    "anisotropy": 1.17
+   },
+   {
+    "source": "COD 9007675, Gajhede et al. 1986 (X-ray, 105 K)",
+    "site": "O6",
+    "anisotropy": 1.29
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "B1",
+    "anisotropy": 0.65
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "B2",
+    "anisotropy": 0.73
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O1",
+    "anisotropy": 1.29
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O2",
+    "anisotropy": 1.37
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O3",
+    "anisotropy": 1.51
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O4",
+    "anisotropy": 1.29
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O5",
+    "anisotropy": 1.32
+   },
+   {
+    "source": "COD 7134159, Das et al. 2025 (X-ray, 167(90) K as given)",
+    "site": "O6",
+    "anisotropy": 1.33
+   }
+  ]
+ },
+ "dynamics": "VDOS digitised (engauge) from Fig. 9 of Bezerra da Silva et al. 2018 (CASTEP DFPT, PBE+TS, relaxed cell V 256.4 Aa^3), not OCLIMAX. No phonondb entry (MDR collection: subject BH3O3, H3BO3 and free text 'materials id 23791' and '759069' give 0 records) and no Materials Project phonons for mp-23791 or mp-759069 (mp-api). msd at 293 K from the file: H 0.0348, B 0.0185, O 0.0236 Aa^2, 0.45-0.58 of Craven and Sabine and 0.56 of Wu et al. (296 K). Harmonic Cv 0.87-0.89 of JANAF Cp at 100-298 K. Kinetic energies of the file at 293 K (H 157, B 92, O 64 meV) agree with the harmonic DFT of Dziedzic-Kocurek et al. 2025 (H width 5.04 1/Aa, 158 meV) but exceed their neutron Compton values (H 142, B 54(10), O 51(10) meV from Table 3 widths), which test the high energy modes, not the soft ones.",
+ "validation": [
+  {
+   "data": "uij and Ueq of B and O at 100 and 296 K (single crystal X-ray)",
+   "source": "Wu et al., Angew. Chem. Int. Ed. 61 (2022) e202200599, SI CIF files (CC BY 4.0)",
+   "access": "open"
+  },
+  {
+   "data": "uij of B, O and D at room temperature (neutron, D3 11BO3)",
+   "source": "Craven and Sabine, Acta Cryst. 20 (1966) 214, Tables 3 and 6",
+   "access": "open"
+  },
+  {
+   "data": "uij of B and O at 105 K (X-ray)",
+   "source": "COD 9007675 (Gajhede et al. 1986)",
+   "access": "open"
+  },
+  {
+   "data": "uij of B and O (X-ray, 167(90) K as given)",
+   "source": "COD 7134159 (Das et al. 2025)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy from 100 K",
+   "source": "NIST-JANAF B-056",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity 16-296 K",
+   "source": "Johnston and Kerr, J. Am. Chem. Soc. 72 (1950) 4733",
+   "access": "paper"
+  },
+  {
+   "data": "INS spectrum of H3 11BO3 at 10 K (TOSCA)",
+   "source": "S. F. Parker, STFC eData (2015), doi:10.5286/edata/101 (CC BY 4.0, data file)",
+   "access": "open"
+  },
+  {
+   "data": "INS mode energies (Table 2) and neutron Compton widths of H, B and O at room temperature (Table 3)",
+   "source": "Dziedzic-Kocurek et al., Sci. Rep. 15 (2025) 45447",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, thermal to epithermal (VESUVIO transmission), figures only, data on request",
+   "source": "Dziedzic-Kocurek et al., Sci. Rep. 15 (2025) 45447",
+   "access": "paper"
+  }
+ ]
+}

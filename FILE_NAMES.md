@@ -16,6 +16,7 @@ new ones.
 | ZnF2_sg136_ZincFlouride.ncmat | ZnF2_sg136_ZincFluoride.ncmat | Flouride |
 | UF6_sg62_UraniumHexaflouride.ncmat | UF6_sg62_UraniumHexafluoride.ncmat | Hexaflouride |
 | TlBr_sg221_ThaliumBromide.ncmat | TlBr_sg221_ThalliumBromide.ncmat | Thalium |
+| ZrF4-beta_sg84.ncmat | ZrF4-alpha_sg84.ncmat | beta: the tetragonal P4_2/m phase is alpha-ZrF4 (title of the cited Papiernik et al. 1982, NIST-JANAF), beta is monoclinic |
 
 Not mistakes, but inconsistent with the other names (could be fixed at the
 same time):
