@@ -53,10 +53,22 @@ def _commit( msg ):
 
 def _setup_worktree( commit ):
     # A clean checkout of the commit of .venv/, and a venv for its tests.
+    sb = 'devel/simplebuild'
+    old = _wt.with_name( _wt.name + '.old' )
+    if _wt.is_dir() and subprocess.run( [ 'git', '-C', str( _wt ),
+                                          'rev-parse' ], check = False,
+                                        capture_output = True ).returncode:
+        # "setup --update" made a new clone: new worktree, same build cache.
+        shutil.rmtree( old, ignore_errors = True )
+        _wt.rename( old )
     if not _wt.is_dir():
         _wt.parent.mkdir( parents = True, exist_ok = True )
         subprocess.run( [ 'git', '-C', str( paths.ncsrc ), 'worktree', 'add',
                           '--detach', str( _wt ), commit ], check = True )
+        if ( old / sb ).is_dir():
+            shutil.rmtree( _wt / sb )
+            ( old / sb ).rename( _wt / sb )
+        shutil.rmtree( old, ignore_errors = True )
     _git( 'checkout', '-q', '--detach', '-f', commit )
     _git( 'reset', '-q', '--hard' )
     _git( 'clean', '-q', '-fdx', '-e', 'devel/simplebuild/' )
