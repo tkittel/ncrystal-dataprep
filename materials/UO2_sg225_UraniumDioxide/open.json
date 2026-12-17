@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "The magnetic transition, heat capacity, and thermodynamic properties of uranium dioxide from 5 to 350 K, Huntzicker Westrum",
+   "publication": "J. J. Huntzicker and E. F. Westrum, J. Chem. Thermodyn. 3 (1971) 61-76, https://doi.org/10.1016/S0021-9614(71)80067-8",
+   "need": "tabulated Cp at about 100, 200 and 298 K, and the magnetic and Schottky parts, to check the harmonic Cv of the VDOS (28.2, 51.3, 61.8 J/(K mol))",
+   "open_access": false
+  },
+  {
+   "search": "Neutron diffraction studies of the actinide oxides II. Thermal motions of the atoms in uranium dioxide and thorium dioxide between room temperature and 1100 C, Willis",
+   "publication": "B. T. M. Willis, Proc. R. Soc. Lond. A 274 (1963) 134-144, https://doi.org/10.1098/rspa.1963.0118",
+   "need": "measured msd (or B) of U and O at room temperature and above, to choose between the 600 K and 300 K curves of Noguere et al. (U msd at 293 K 0.00272 or 0.00249 Aa^2, O 0.00605 or 0.00600 Aa^2)",
+   "open_access": false
+  },
+  {
+   "search": "Combining density functional theory and Monte Carlo neutron transport calculations to study the phonon density of states of UO2 up to 1675 K by inelastic neutron scattering, Noguere",
+   "publication": "G. Noguere, J. P. Scotta, S. Xu, A. Filhol, J. Ollivier, E. Farhi, Y. Calzavarra, S. Rols, B. Fak, J.-M. Zanotti and Q. Berrod, Phys. Rev. B 102 (2020) 134312, https://doi.org/10.1103/PhysRevB.102.134312",
+   "need": "source of the VDOS of the file: how the partial DOS were fitted, their uncertainties and energy range (curves end at 80 meV, measured cutoff 81 meV), and which curve suits room temperature use. HAL lists a full text (hal-02997948) but it could not be fetched here",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

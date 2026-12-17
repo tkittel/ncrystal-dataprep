@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Cell, site, composition and density agree with the cited COD 9008476 (AMCSD 0011153) and with measured cells (Santisteban et al. 2001: 3.5239(1) Aa, Kresch et al. 2007: 3.521(5) Aa at 300 K). Density 8.908 g/cm3 (COD 8.909).",
+  "The single site (4a, m-3m) is isotropic by symmetry, so uij are not an issue.",
+  "The VDOS gives an msd at 293 K about 10% above the measured value, but this changes the total cross section by under 0.25% (0.3 to 6 Aa and 0.01 to 5 eV, at 293 K, with a VDOS from the 10 K force constants of the cited paper). Bragg intensities at short d change by a few percent (1.7% at d = 1 Aa).",
+  "An easy fix exists for a later curation: the cited paper tabulates Born-von Karman force constants at 10 and 300 K (Table II), so the digitised curve can be replaced by a calculated one.",
+  "Header gaps (title line, phase range, Materials Project entry, temperature of the VDOS curve, ferromagnetism) are style only.",
+  "The scattering-length test at 0.1 to 10 eV is inconclusive: EXFOR sets spread from -10% to +2% around NCrystal."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft: msd at 293 K about 10% above measurement.",
+   "evidence": "File msd at 293.15 K 0.00515 Aa^2 (B 0.406 Aa^2). Measured: Butt et al. 1988 recommended B 0.37(1) Aa^2 at 293 K (msd 0.0047). Sears and Shelley 1991 model 0.00463. Born-von Karman DOS from the 5NN force constants of Kresch et al. 2007 (Table II, own calculation): 10 K constants 0.00464, 300 K constants 0.00495 Aa^2. The file's mean phonon energy (24.53 meV) matches the 300 K constants (24.42 meV, 10 K: 24.92 meV), so the digitised curve is most likely the 300 K one of Fig. 4. Its low-energy part corresponds to a Debye temperature of 401 K and it extends to 40.4 meV (BvK maximum 36.6 meV), consistent with instrumental broadening (2.5 meV FWHM at the elastic line) and with the elastic peak below about 5 meV being replaced by a straight line (Kresch et al. 2007, Sec. III C)."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line only \"Nickel (fcc)\" (no formula, cubic, SG-225 / Fm-3m). No phase range (fcc up to melting at 1728 K, ferromagnetic below 631 K, NIST-JANAF table Ni-001). AMCSD 0011153 has no address. No Materials Project entry (mp-23 matches). The VDOS reference does not say which of the five temperatures of Fig. 4 (10 to 1275 K) was digitised. No note that magnetic scattering of the ferromagnet is not included. Three lines exceed 80 characters."
+  },
+  {
+   "what": "Possibly a scattering cross section of Ni in NCrystal's element data about 3% too high (weak evidence, not specific to this file).",
+   "evidence": "NCrystal: bound 18.53 b (coh 13.33 b from b = 10.3 fm, inc 5.2 b), free 17.91 b. Goldberg and Harvey 1953 measured the free-atom cross section 17.43(5) b (EXFOR 12599005), Mughabghab 2006 recommends 17.8(4) b (EXFOR V1001222). Total cross sections at 0.1 to 10 eV against NCrystal at 293 K: Allen 1954 -1.2%, Gatti 1954 -2.6%, Havens 1951 -4%, Malik 1970 -5%, Adib 1979 -7% (0.1 to 1 eV) and -9% (1 to 6.3 eV), Brown 1958 -10%, Merrison 1952 +1.8% (1 to 10 eV, 4.7% scatter). Below the Bragg cut-off Palevsky 1954 agrees within 1% (median), so the incoherent part looks right."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Ni on 4a (m-3m): uij isotropic by symmetry, anisotropy 0 for any source. The cited COD 9008476 (Wyckoff 1963, mirror of AMCSD 0011153) has no displacement parameters. The live COD search failed (connection reset), and the cached COD summary of the earlier scan has no other Ni entry. Measured isotropic value: Butt et al. 1988, B 0.37(1) Aa^2 at 293 K (compilation, mostly TDS-corrected). phonondb has no elemental metals, and the Materials Project has no phonon data for mp-23 (nor for any other Ni entry).",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), any source", "site": "Ni", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 4 of Kresch et al. 2007 (inelastic neutron scattering, Pharos at LANSCE, 10 to 1275 K), temperature of the curve not stated (most likely 300 K, from its mean energy). Grid 6.5 to 40.4 meV, mean energy 24.53 meV. msd at 293.15 K: file 0.00515 Aa^2. phonondb has no Ni entry, and the Materials Project has no phonons for mp-23. Born-von Karman DOS from the tabulated force constants of Kresch et al. 2007 (Table II, own calculation): 10 K constants 0.00464, 300 K constants 0.00495 Aa^2. Measured (Butt et al. 1988) 0.0047(1), Sears and Shelley 1991 model 0.00463. So the file is 10% above measurement. Harmonic Cv of the file at 100, 200, 298.15 K: 13.40, 20.95, 23.02 J/(K mol), against NIST-JANAF Cp 13.63, 22.47, 25.99: below Cp everywhere, as required. JANAF Cp includes an electronic part (about 0.7 J/(K mol) at 100 K for gamma about 7 mJ/(mol K^2)) and a magnetic part (lambda at 631 K), which leave little room at 100 K for both the file and the 10 K force constants (Cv 13.16), so heat capacities do not discriminate between them. Entropy at 298.15 K: file 28.32, JANAF 29.87 J/(K mol).",
+ "validation": [
+  { "data": "total cross section, 3.9 to 188 meV (Allen 1954, cited in the header)", "source": "EXFOR 11762002", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off, 0.8 to 5.5 meV (Palevsky 1954, cited in the header)", "source": "EXFOR 11355002", "access": "open" },
+  { "data": "total cross section, 2.3 meV to 6.3 eV, 20 C, and below the Bragg cut-off at -170 C (Adib 1979, fine powder: 1.7 times NCrystal below the cut-off, likely small-angle scattering)", "source": "EXFOR 30776005, 30776008", "access": "open" },
+  { "data": "total cross section, 2 to 425 meV (Brown and Bollinger 1958)", "source": "EXFOR 11468003", "access": "open" },
+  { "data": "total cross section, 3 meV to 53 keV (Havens and Rainwater 1951), also as transmission of 8.47 g/cm2 (n = 0.0869 atoms/b, sigma = -ln(T)/n)", "source": "EXFOR 11732004, 11732019", "access": "open" },
+  { "data": "total cross section, 0.1 to 0.8 eV (Gatti 1954)", "source": "EXFOR 21070002", "access": "open" },
+  { "data": "total cross section, 2.3 eV to 9.2 keV (Merrison and Wiblin 1952)", "source": "EXFOR 21282003", "access": "open" },
+  { "data": "total cross section, 33 to 270 meV (Malik 1970)", "source": "EXFOR 10501015", "access": "open" },
+  { "data": "total cross section, 0.19 to 0.48 meV, 22 C (Zhitarev 1981)", "source": "EXFOR 41323003", "access": "open" },
+  { "data": "free-atom scattering cross section 17.43(5) b and incoherent cross section 5.0(3) b (Goldberg and Harvey 1953)", "source": "EXFOR 12599005, 12599006", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Ni-001", "access": "open" },
+  { "data": "measured B at 293 K, 0.37(1) Aa^2", "source": "Butt et al. 1988, Acta Cryst A 44, 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "msd model from measured phonon DOS", "source": "Sears and Shelley 1991, Acta Cryst A 47, 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "Born-von Karman force constants at 10, 300, 575, 875 and 1275 K (Table II), lattice parameters (Table I), DOS (figures only)", "source": "Kresch et al. 2007, Phys Rev B 75, 104301 (open access)", "access": "open" },
+  { "data": "phonon dispersion and Born-von Karman force constants at room temperature", "source": "Birgeneau et al. 1964, Phys Rev 136, A1359", "access": "paper" },
+  { "data": "time-of-flight transmission of Ni powder with Bragg edges, 0.5 to 4.8 Aa (figures only), and lattice parameter 3.5239(1) Aa", "source": "Santisteban et al. 2001, J Appl Cryst 34, 289, https://doi.org/10.1107/S0021889801003260", "access": "open" }
+ ]
+}

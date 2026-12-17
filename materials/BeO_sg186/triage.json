@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell (Wyckoff 1963, a 2.698, c 4.38 Aa), sites, composition and density (3.008 g/cm3) agree with the single-crystal refinements of Hazen and Finger 1986 at room temperature (COD 9014120 and others: a 2.6983, c 4.3776 Aa, z(O) 0.3771 to 0.3784, 3.009 g/cm3) and with phonondb mp-2542 (z(O) 0.3777).",
+  "Both sites are close to isotropic in phonondb (Be 0.037, O 0.008 at 293 K, below ANISO_THRESHOLD 0.05). The X-ray uij of Hazen and Finger scatter between crystals (Be 0.05 to 0.21, O 0.05 to 0.25, longest axis not consistent), and adding them changes the coherent elastic cross section by at most 0.05% rms (0.11% max) at 20 and 293 K.",
+  "The VDOS (ENDF/B-VIII.0) agrees with phonondb within 2% in msd and 1% in mean energy per element. Its harmonic Cv is within 1% of NIST-JANAF Cp at 298 K (phonondb likewise).",
+  "Total cross section agrees with the only EXFOR set (Fermi et al. 1947) within 3% from 0.1 to 0.5 eV, so the Be and O scattering lengths are fine.",
+  "Header gaps (history wording, no phase range, no VDOS publication) are style only and can wait."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete or out of date against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "'Structure converted with ncrystal_onlinedb2ncmat' is history. Wyckoff reference lacks the book (Crystal Structures, vol. 1). No phase range (alpha-BeO, up to the alpha-beta transition at 2373 K per NIST-JANAF Be-044). No common name (bromellite). VDOS credited only to tsl-BeinBeO.leapr and tsl-OinBeO.leapr of ENDF/B-VIII with no publication. Compatible entries are the 1925 papers (COD 1010943, 1010526, a 0.2 to 0.5% off) rather than the modern refinements of Hazen and Finger 1986 (COD 9014120 etc.)."
+  },
+  {
+   "what": "Harmonic Cv of the VDOS is 5% above measured Cp at 100 K (small, shared by phonondb).",
+   "evidence": "Cv per mol BeO at 100, 200, 298.15 K: file 2.772, 14.55, 25.72, phonondb mp-2542 2.860, 14.41, 25.51, NIST-JANAF Be-044 Cp 2.636, 14.159, 25.560 J/(K mol). Harmonic entropy at 298.15 K: file 14.13, phonondb 14.11, JANAF 13.77. Two independent calculations agree, so this points at the low-temperature JANAF data or DFT rather than at the file, and is only 0.14 J/(K mol) absolute."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Be and O both on 2b (3m), U11=U22=2U12, U33 free. Only measured uij: Hazen and Finger 1986 (J. Appl. Phys. 59, 3728, single crystal, probe not in the CIF, synthetic bromellite), as COD 9014120, 9014411, 9014858 (three crystals at room temperature, temperature not in the CIF) and 9015790, 9015050, 9016112, 9014809, 9014057 (543 to 1183 K). Their room-temperature Ueq are 36 to 88% (Be) and 7 to 40% (O) above the msd of the file (typical of X-ray for light atoms). Anisotropy scatters between crystals and the sign of U33-U11 of Be changes (U33/U11 0.81 to 1.05). 6 of the 8 entries break U12 = U11/2 by 0.00013 to 0.00043 Aa^2 (values below are symmetrised, unsymmetrised in brackets where different). The neutron and gamma-ray refinement of Downs, Ross and Gibbs 1985 is not in COD (papers_wanted). AMCSD unreachable, its BeO entries are mirrored in COD (live COD search done). phonondb mp-2542 (PBEsol, no imaginary modes): Be 0.037, O 0.008 at 293 K, 0.032 and 0.005 at 20 K, U33 slightly larger for Be. Effect of the measured uij on cross sections negligible (at most 0.05% rms).",
+  "uij": [
+   { "source": "COD 9014120, Hazen and Finger 1986 (crystal 1 in air, room temperature, probe not in the CIF)", "site": "Be", "anisotropy": 0.206 },
+   { "source": "COD 9014120, Hazen and Finger 1986 (crystal 1 in air, room temperature, probe not in the CIF)", "site": "O", "anisotropy": 0.140 },
+   { "source": "COD 9014411, Hazen and Finger 1986 (crystal 3 in mount, room temperature, probe not in the CIF)", "site": "Be", "anisotropy": 0.052 },
+   { "source": "COD 9014411, Hazen and Finger 1986 (crystal 3 in mount, room temperature, probe not in the CIF, unsymmetrised O 0.344)", "site": "O", "anisotropy": 0.253 },
+   { "source": "COD 9014858, Hazen and Finger 1986 (crystal 2 in air, room temperature, probe not in the CIF, unsymmetrised Be 0.061)", "site": "Be", "anisotropy": 0.047 },
+   { "source": "COD 9014858, Hazen and Finger 1986 (crystal 2 in air, room temperature, probe not in the CIF, unsymmetrised O 0.118)", "site": "O", "anisotropy": 0.052 },
+   { "source": "COD 9015790, Hazen and Finger 1986 (543 K, probe not in the CIF)", "site": "Be", "anisotropy": 0.054 },
+   { "source": "COD 9015790, Hazen and Finger 1986 (543 K, probe not in the CIF)", "site": "O", "anisotropy": 0.096 },
+   { "source": "COD 9015050, Hazen and Finger 1986 (763 K, probe not in the CIF)", "site": "Be", "anisotropy": 0.064 },
+   { "source": "COD 9015050, Hazen and Finger 1986 (763 K, probe not in the CIF)", "site": "O", "anisotropy": 0.055 },
+   { "source": "COD 9016112, Hazen and Finger 1986 (963 K, probe not in the CIF)", "site": "Be", "anisotropy": 0.133 },
+   { "source": "COD 9016112, Hazen and Finger 1986 (963 K, probe not in the CIF)", "site": "O", "anisotropy": 0.041 },
+   { "source": "COD 9014809, Hazen and Finger 1986 (1073 K, probe not in the CIF, unsymmetrised Be 0.184)", "site": "Be", "anisotropy": 0.110 },
+   { "source": "COD 9014809, Hazen and Finger 1986 (1073 K, probe not in the CIF)", "site": "O", "anisotropy": 0.029 },
+   { "source": "COD 9014057, Hazen and Finger 1986 (1183 K, probe not in the CIF, unsymmetrised Be 0.110)", "site": "Be", "anisotropy": 0.088 },
+   { "source": "COD 9014057, Hazen and Finger 1986 (1183 K, probe not in the CIF)", "site": "O", "anisotropy": 0.002 },
+   { "source": "phonondb mp-2542 (PBEsol, 293.15 K)", "site": "Be", "anisotropy": 0.037 },
+   { "source": "phonondb mp-2542 (PBEsol, 293.15 K)", "site": "O", "anisotropy": 0.008 }
+  ]
+ },
+ "dynamics": "VDOS per element from ENDF/B-VIII.0 (tsl-BeinBeO.leapr, tsl-OinBeO.leapr, LEIP group, North Carolina State University), grids up to 150 meV (99% of the weight below 139 meV for Be, 134 meV for O). phonondb mp-2542 (PBEsol, 27x27x15 mesh, no imaginary modes) reaches 134 meV. msd at 293.15 K: file Be 0.00413, O 0.00312 Aa^2, phonondb Be 0.00407, O 0.00313 (file +1.6% and -0.5%). At 20 K: file 0.00315, 0.00218, phonondb 0.00313, 0.00219. Mean energy file Be 84.0, O 69.0 meV, phonondb 84.8, 68.9 meV. Harmonic Cv per mol BeO at 100, 200, 298.15 K: file 2.772, 14.55, 25.72, phonondb 2.860, 14.41, 25.51, NIST-JANAF Be-044 Cp 2.636, 14.159, 25.560 J/(K mol) (file +5.1%, +2.8%, +0.6%).",
+ "validation": [
+  { "data": "total cross section of microcrystalline BeO per molecule, 2.7 meV to 0.2 eV (velocity selector) and 28 meV to 0.5 eV (crystal spectrometer), within 3% of the file from 0.1 to 0.5 eV (Fermi, Storm and Sachs 1947), already used by ncrystal-datalib", "source": "EXFOR 11248.002, 11248.003", "access": "open" },
+  { "data": "heat capacity and entropy of alpha-BeO, 0 to 2373 K", "source": "NIST-JANAF table Be-044", "access": "open" },
+  { "data": "measured uij at room temperature (three crystals) and 543 to 1183 K, single crystal, probe not in the CIF", "source": "COD 9014120, 9014411, 9014858, 9015790, 9015050, 9016112, 9014809, 9014057 (Hazen and Finger, J. Appl. Phys. 59 (1986) 3728)", "access": "open" },
+  { "data": "measured uij of BeO by neutron and gamma-ray diffraction, corrected for extinction", "source": "Downs, Ross and Gibbs, Acta Cryst. B 41 (1985) 425, https://doi.org/10.1107/S0108768185002403", "access": "paper" }
+ ]
+}

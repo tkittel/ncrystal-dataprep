@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Both C sites are strongly anisotropic (measured 1.74 and 1.80, Materials Project phonons 1.72 at 293 K, U33/U11 about 5) but the file treats them as isotropic.",
+  "The effect is large where the file is mostly used (layered crystal, monochromators and analysers): with the COD 9011577 uij, F^2 at 293 K drops by 9% for 004, 20% for 006 and 32% for 008, and the powder coherent elastic cross section changes by 5.8% rms (32% max). The powder total changes by under 2.5%.",
+  "The msd of the file at 293 K (0.00587 Aa^2) is 21-24% below the Ueq of the only measured uij (neutron, COD 9011577), and the cross section below the Bragg cut-off is 2.3 times below the lowest measurement. Papers on measured thermal motion, phonons and low-temperature heat capacity are needed to tell whether the VDOS is at fault.",
+  "Header gaps: no Materials Project entry, no publication for the VDOS, title line and history sentences not as in docs/ncmat_style.md."
+ ],
+ "problems": [
+  {
+   "what": "Strongly anisotropic sites treated as isotropic.",
+   "evidence": "COD 9011577 (Trucano and Chen 1975, neutron): U11 0.0031, U33 0.016 and 0.017 Aa^2, anisotropy 1.74 and 1.80. Materials Project mp-48 pheasy phonons at 293.15 K: U11 0.00438, U33 0.0221 Aa^2, anisotropy 1.72. Adding the COD uij to the file (shape only, scaled to the msd of the VDOS) changes F^2 at 293 K: 002 -2.4%, 004 -9.3%, 006 -19.6%, 008 -32.2%, 100 +2.9% (at 20 K: 006 -8.8%, 008 -15.1%). The mp-48 shape gives nearly the same changes."
+  },
+  {
+   "what": "The msd of the file may be too small (suspected, needs the papers).",
+   "evidence": "NCrystal msd at 293.15 K is 0.00587 Aa^2. COD 9011577 gives Ueq 0.0074 and 0.0077 Aa^2 (temperature not in the CIF, natural crystals, so static disorder may add to it). mp-48 pheasy phonons give 0.0103 Aa^2, but their cell has c = 7.079 Aa (5.5% above the file) so the interlayer modes are too soft. The VDOS has less weight at low energy than mp-48: 0.15, 0.53 and 1.2 /eV at 2, 5 and 10 meV against 0.37, 1.17 and 3.5 /eV."
+  },
+  {
+   "what": "Total cross section below the Bragg cut-off (under 1.8 meV) far below all measurements (acknowledged in the header).",
+   "evidence": "NCrystal at 293 K gives about 0.27 b at 1.3-1.7 meV. EXFOR 21149002/003 (Egelstaff 1957) 0.64 b, 14181002 (Neill 1965) 1.85 b, 11782002 (Palevsky 1955) 1.7 b, nuclear graphites 23721002-005 (Robledo 2020) and 14232002 (Bowman 2008) 10-12 b (small-angle scattering from pores). The header blames coherent one-phonon effects and density fluctuations. Too little low-energy VDOS weight would add to it: harmonic Cv of the file at 100 K is 1.6% below NIST-JANAF Cp and the entropy at 298.15 K 1.3% below."
+  },
+  {
+   "what": "Header not as in docs/ncmat_style.md, no Materials Project entry.",
+   "evidence": "First line \"Pyrolytic Graphite (HOPG if used as single crystal, ...)\" has no formula, crystal system or space group symbol, no phase range. AMCSD 0014675 is cited without address (COD 9011577 is its mirror). Trucano and Chen 1975 has no title or DOI (10.1038/258136a0, checked on Crossref). The VDOS is credited to the file tsl-crystalline-graphite.leapr of ENDF/B-VIII only, with no publication. Sentences on NCrystal v2.0.0 and v2.6.0 describe history. No Materials Project entry: mp-48 is graphite in P6_3/mmc (same structure), but its PBE cell has c = 7.803 Aa (16% above the file), so it fails the automatic pattern match of the search across materials. Cell, sites, occupancies and density (2.261 g/cm3) agree with COD 9011577."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Two sites, 2b (0,0,1/4) and 2c (1/3,2/3,1/4), U11=U22=2U12, U33 free. Measured: only COD 9011577 (Trucano and Chen 1975, neutron, natural crystals, temperature not in the CIF, presumably room temperature), the AMCSD 0014675 mirror. The other 2H graphite entries in COD (1200017, 9000046, 9008569) have no uij. Live COD search failed (connection closed), so the COD search and CIFs of the December 2026 scan were used. AMCSD unreachable, mirrored in COD. phonondb has no graphite entry, so Materials Project pheasy phonons of mp-48 were used (c 5.5% too long): same shape as measured at 293 K, much less anisotropic at 20 K. Strongly anisotropic by both sources.",
+  "uij": [
+   { "source": "COD 9011577, Trucano and Chen 1975 (neutron, temperature not in the CIF)", "site": "C (0,0,1/4)", "anisotropy": 1.743 },
+   { "source": "COD 9011577, Trucano and Chen 1975 (neutron, temperature not in the CIF)", "site": "C (1/3,2/3,1/4)", "anisotropy": 1.797 },
+   { "source": "Materials Project mp-48 pheasy phonons (DFT, c = 7.079 Aa, 293.15 K)", "site": "C (0,0,1/4)", "anisotropy": 1.722 },
+   { "source": "Materials Project mp-48 pheasy phonons (DFT, c = 7.079 Aa, 293.15 K)", "site": "C (1/3,2/3,1/4)", "anisotropy": 1.722 },
+   { "source": "Materials Project mp-48 pheasy phonons (DFT, c = 7.079 Aa, 20 K)", "site": "C (0,0,1/4)", "anisotropy": 1.160 }
+  ]
+ },
+ "dynamics": "VDOS from ENDF/B-VIII.0 (tsl-crystalline-graphite.leapr), 1 to 200 meV, mean energy 114.6 meV, no publication cited. phonondb has no graphite entry. Materials Project mp-48 pheasy phonons (no imaginary modes, c = 7.079 Aa): mean energy 114.4 meV, maximum 201.5 meV, msd at 293.15 K 0.0103 Aa^2 against 0.00587 Aa^2 of the file (20 K: 0.00287 and 0.00247). Harmonic Cv of the file against NIST-JANAF C-002 Cp, J/(K mol): 100 K 1.647 / 1.674, 200 K 5.036 / 5.006, 298.15 K 8.582 / 8.517, so Cv exceeds Cp by 0.6-0.8% at 200-298 K (small). Entropy at 298.15 K: file 5.666, JANAF 5.740. mp-48: Cv 1.833 at 100 K (+9.5%), entropy 6.122 (+6.7%), much too soft at low energy. JANAF starts at 100 K, so the low-energy part (interlayer modes, U33, inelastic below the Bragg cut-off) needs low-temperature Cp and the measured phonons.",
+ "validation": [
+  { "data": "total cross section, polycrystalline graphite, 1.5 meV to 1.5 eV (Harvey 1982)", "source": "EXFOR 13733003", "access": "open" },
+  { "data": "total cross section, pyrolytic graphite, beam along c and 3 degrees off (Harvey 1977)", "source": "EXFOR 13761002, 13761003", "access": "open" },
+  { "data": "total cross section, 1.85 meV to 96 eV (Walton 1960, cited in the header)", "source": "EXFOR 11359002", "access": "open" },
+  { "data": "total cross section, beam parallel and perpendicular to the base planes or extrusion (Egelstaff 1957, 21149003 cited in the header)", "source": "EXFOR 21149002-21149005", "access": "open" },
+  { "data": "total cross section, nuclear graphites, 0.6 meV to 100 eV (Robledo 2020)", "source": "EXFOR 23721002-23721005", "access": "open" },
+  { "data": "total cross section, granular graphite, 24 C (Bowman 2008)", "source": "EXFOR 14232002, 14232003", "access": "open" },
+  { "data": "total cross section, polycrystalline, 300 K (Neill 1965), and below the cut-off (Palevsky 1955)", "source": "EXFOR 14181002, 11782002", "access": "open" },
+  { "data": "total cross section, very cold neutrons, pyrolytic graphite at 295 and 100 K (Steyerl 1974)", "source": "EXFOR 21016002-21016004", "access": "open" },
+  { "data": "total cross section above 1 eV (Havens 1952, Simpson 1964, Jones 1948). At 1-10 eV NCrystal (4.73 b at 1 eV) is within 0.5% of Havens, Robledo, Simpson, Jones and Harvey 1982, so the scattering length is fine. At 0.1-1 eV NCrystal is 1-2% below the polycrystalline sets. Walton is 3.7% above NCrystal at 1-10 eV. Kimura 1942 (23489002, transmission, -ln(T)/n with n from g/cm2) gives 3.3 b at 0.84 eV and was not used.", "source": "EXFOR 11361002, 11020003, 11432003", "access": "open" },
+  { "data": "double-differential scattering cross section at 0.18-0.47 eV (Whittemore 1968)", "source": "EXFOR 14216002-14216006", "access": "open" },
+  { "data": "heat capacity and entropy, 100 K and up", "source": "NIST-JANAF table C-002", "access": "open" },
+  { "data": "heat capacity 13-300 K", "source": "DeSorbo and Tyler 1953, J Chem Phys 21, 1660", "access": "paper" },
+  { "data": "measured uij (neutron)", "source": "COD 9011577, Trucano and Chen 1975 (temperature from the paper)", "access": "paper" },
+  { "data": "thermal motion at 300 K from X-ray, neutron and phonon data", "source": "Chen and Trucano 1978, Acta Cryst A 34, 979", "access": "paper" },
+  { "data": "anisotropic Debye-Waller factor against temperature (neutron)", "source": "Ludsteck 1972, Acta Cryst A 28, 59", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering", "source": "Nicklow, Wakabayashi and Smith 1972, Phys Rev B 5, 4951", "access": "paper" }
+ ]
+}

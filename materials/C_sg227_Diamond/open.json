@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "DeSorbo, Specific heat of diamond at low temperatures, J Chem Phys 1953",
+   "publication": "W. DeSorbo, \"Specific Heat of Diamond at Low Temperatures\", The Journal of Chemical Physics 21 (1953) 876-880, https://doi.org/10.1063/1.1699050",
+   "need": "Tabulated Cp of diamond from 25 to 300 K (values near 100 and 200 K), to compare with the harmonic Cv of the VDOS (file 0.249 and 2.305 J/(K mol) at 100 and 200 K). Only the 298.16 K value (6.1149) and the entropy (2.3782) are at hand, as compiled by the NIST Chemistry WebBook.",
+   "open_access": false
+  },
+  {
+   "search": "Warren Yarnell Dolling Cowley, Lattice dynamics of diamond, Phys Rev 1967",
+   "publication": "J. L. Warren, J. L. Yarnell, G. Dolling and R. A. Cowley, \"Lattice Dynamics of Diamond\", Physical Review 158 (1967) 805-808, https://doi.org/10.1103/PhysRev.158.805",
+   "need": "Measured phonon frequencies (tables) and any frequency distribution or force-constant model derived from them, to validate the VDOS of the file (digitised from a DFT calculation, top at 168.3 meV) against measurement.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

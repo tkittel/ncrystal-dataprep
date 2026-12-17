@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "Liquid (no cell, no Bragg scattering), so anisotropic sites do not apply.",
+  "Composition and density are right (density equal to the IAPWS-2017 value at 293.6 K and 1 atm within 1e-5), and the total cross section from 0.02 to 10 eV agrees with the modern EXFOR sets within about 1 to 2%, so the scattering lengths of D and O are fine.",
+  "The one real problem is a 4 to 7% excess of the total cross section at 2 to 5 meV (the peak from intermolecular coherence), seen in two independent sets. It lies in the tabulated ENDF/B-VIII.0 CAB kernels themselves (an independent integration of the file's S(alpha,beta) reproduces NCrystal within 0.4%), so it can not be fixed by curation here without a different evaluation, and none is at hand yet.",
+  "The other problems are in the header and need no new physics. The file becomes a 5.0.0 candidate if a newer D2O evaluation (e.g. in ENDF/B-VIII.1 or JEFF-4.0) is found to do better at 2 to 5 meV."
+ ],
+ "problems": [
+  {
+   "what": "Total cross section 4 to 7% too high at 2 to 5 meV at 293.6 K.",
+   "evidence": "Measured over NCrystal (per D2O molecule, 3 x xsect of NCrystal 4.4.7): Kropff 1974 (EXFOR 30283002, 20 C, errors 1.5%) 0.933 to 0.952 from 2.2 to 4 meV, 0.965 on average for 1 to 5 meV, 0.96 to 0.98 up to 7 meV, but 0.995 to 1.02 on average in each range from 5 meV to 10 eV, and 1.00 at 1.0 to 1.4 meV. Marquez Damian et al. 2015 (EXFOR 14435002, 20 C, LENS) 0.92 to 0.96 from 1.5 to 8 meV (0.949 on average for 1 to 5 meV), 1.00 to 1.01 on average above 20 meV. Rainwater 1948 (EXFOR 11145002) 0.971 for 5 to 20 meV. An own trapezoid integration of the S(alpha,beta) tables of the file (from loadKernel, alpha divided by the mass ratio) gives the NCrystal cross section within 0.4% from 1.5 meV to 0.1 eV, so the excess is in the tabulated kernels. A small H content of the samples would raise, not lower, the measured values."
+  },
+  {
+   "what": "Header incomplete and partly outdated: density source given as engineeringtoolbox.com without temperature, no full reference for ENDF/B-VIII.0 or the CAB papers (only the embedded ENDF text), \"et. al.\", a line of 86 characters, and no mention of the ncrystal-plugin-WaterData package.",
+   "evidence": "Line 21 of the file names engineeringtoolbox.com. CoolProp 8.1.0 with the IAPWS-2017 heavy water formulation (Herrig et al., J. Phys. Chem. Ref. Data 47 (2018) 043102, doi:10.1063/1.5053993) gives 1.105272 g/cm3 at 293.6 K and 101325 Pa (file 1.10526), so the value is right but should cite IAPWS. Line 8 is 86 characters long. The ncrystal-extra address is alive and the repository also holds pypkgs/ncrystal-plugin-WaterData with the same files."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "Tabulated S(alpha,beta) (scatknl) for D and O at 293.6 K converted from ENDF/B-VIII.0 tsl-DinD2O and tsl-OinD2O (CAB model of Marquez Damian, Granada, Cantargi and Roubtsov, EVAL-JUN17: MD (GROMACS) vibrational spectrum, diffusion from Yoshida and Mills, Skold coherent correction with Soper's partial structure factors, free gas not used for O). Composition D:O = 2:1 with pure D (2.0141 u) and natural O, molar mass 20.0274 g/mol (IAPWS 20.0275). Density 1.10526 g/cm3, IAPWS-2017 1.105272 at 293.6 K and 1 atm. Kernel checks: the first moment of S over beta is -alpha/A at large alpha for both elements (sum rule, with alpha as NCrystal's loadKernel gives it), and S of D obeys detailed balance. No VDOS, so no msd or harmonic Cv (not defined for a liquid). No phonondb (not a crystal). Measured Cp of liquid D2O at 293.6 K is 84.1 J/(mol K) (IAPWS-2017), not comparable with the file.",
+ "validation": [
+  { "data": "total cross section, 20 C, 0.5 meV to 12.6 eV, errors 1.5% (best set)", "source": "EXFOR 30283002 (Kropff 1974)", "access": "open" },
+  { "data": "total cross section, 20 C and 50 C, 0.046 meV to 3.2 eV, LENS (the 20 C set and the 50 C set are both in the ncrystal-datalib plot of this 293.6 K file)", "source": "EXFOR 14435002 and 14435003 (Marquez Damian et al. 2015)", "access": "open" },
+  { "data": "total cross section, 22 C and 200 C, 10 meV to 9.4 eV, 492 points, statistical errors 0.4 to 1%", "source": "EXFOR 20038002 and 20038003 (Dritsa 1967)", "access": "open" },
+  { "data": "total cross section, 4.9 meV to 8 eV (old)", "source": "EXFOR 11145002 (Rainwater et al. 1948)", "access": "open" },
+  { "data": "total cross section, 0.35 to 4.6 meV (old, 7% above the file below 1 meV)", "source": "EXFOR 11019002 (Meyers 1953)", "access": "open" },
+  { "data": "total cross section, 5.5 eV to 2 keV (free-atom region, 1.1% below the file at 5.5 to 10 eV)", "source": "EXFOR 11015002 (Fluharty 1959)", "access": "open" },
+  { "data": "double differential scattering cross sections and derived scattering cross section of D2O", "source": "EXFOR 41624002 to 41624015 (Lisichkin 1986, 63.75 meV), 23427002 to 23427014 (Kornbichler 1965), 23421002 (Farhi 2015, derived)", "access": "open" },
+  { "data": "measured scattering cross sections of D2O near room temperature", "source": "Li et al., CNL Nucl. Rev. (2016) 1-7", "access": "paper" },
+  { "data": "density and heat capacity of liquid D2O", "source": "IAPWS-2017 formulation, Herrig et al., J. Phys. Chem. Ref. Data 47 (2018) 043102 (via CoolProp)", "access": "open" }
+ ]
+}

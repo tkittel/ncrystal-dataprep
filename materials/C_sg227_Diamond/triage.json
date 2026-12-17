@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell (3.56679 Aa), site (8a) and density (3.5163 g/cm3) agree with the cited COD 9008564 (AMCSD 0011242) and the precision measurements in COD (Straumanis and Aka 1951 at 293.15 K: 3.56672 to 3.56680 Aa, Hom et al. 1975 at 298.15 K: 3.566986 Aa, Houben et al. 2023 at 293 K: 3.566636 Aa), all within 0.01%.",
+  "The single C site (8a, -43m) is isotropic by symmetry, so uij can not help.",
+  "The VDOS (digitised from a DFT calculation) gives an msd at 293.15 K of 0.001807 Aa^2, within 0.1% of Materials Project phonons (0.001809) and 0.6% of the Sears and Shelley 1991 model (0.00182), and 5.7% above the only measured value found (neutron Rietveld Uiso 0.001710(4) Aa^2 at 293 K, COD 2300702).",
+  "Harmonic Cv at 298.15 K is 2.0% below measured Cp, entropy 2.3% below. The file is slightly stiff at room temperature, Materials Project slightly soft (Cv 1.4% above Cp). Too small to call for 5.0.0.",
+  "Total cross sections of carbon at 1 to 10 eV (EXFOR, incl. diamond dust at 1.44 eV) agree with the file within about 1%, so the scattering length of C is fine.",
+  "Header gaps (title line, missing Materials Project entry, AMCSD entry without address, author list, lines over 80 characters) are style only and can wait."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only \"Diamond.\" (no formula, cubic, SG-227 / Fd-3m). No Materials Project entry (mp-66 matches, input/materialsproject.md). AMCSD entry 0011242 given without address (it is COD 9008564, which the file gives as an additional reference). VDOS paper given as \"Jianjun Xie, et. al.\" (Crossref: J. Xie, S. P. Chen, J. S. Tse, S. de Gironcoli and S. Baroni, Phys. Rev. B 60 (1999) 9444). Lines 5, 6 and 12 are 86, 81 and 84 characters long. No note on the phase (diamond is metastable at ambient conditions)."
+  },
+  {
+   "what": "VDOS starts at 40.5 meV, below which NCrystal extrapolates as E^2: too soft at low energies (negligible for neutron use).",
+   "evidence": "The E^2 part corresponds to a Debye temperature of 2110 K, while Materials Project phonons give 2250 K at 10 meV. Cv at 20 and 50 K is 37% and 12% above that of Materials Project phonons. Weight below 40.5 meV: file 1.04%, Materials Project 1.07%. At 100 K the two agree within 1.1% (0.249 and 0.252 J/(K mol))."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, 8a (-43m) of Fd-3m: uij isotropic by symmetry. Measured: COD 2300702 (Houben et al. 2023, neutron TOF Rietveld, 293 K) Uiso 0.001710(4) Aa^2. COD 2300703 (same paper, other detector data) has Uiso 0.00050(3) and a 3.571622 Aa (0.14% above all others), so it looks unreliable. COD 2101499 (Yamanaka and Morimoto 1996, synchrotron X-ray) has Uiso 0.01 Aa^2, 6 times the others, probably not a refined value. The other COD entries (Wyckoff 1963, Riley 1944, Straumanis and Aka 1951, Hom et al. 1975, Ownby et al. 1992, Grenville-Wells and Lonsdale 1958) have no displacements. AMCSD entries are mirrored in COD. phonondb has no mp-66, Materials Project pheasy phonons give an isotropic tensor (0.0018035 Aa^2 at 293.15 K).",
+  "uij": [
+   { "source": "COD 2300702, Houben et al. 2023 (neutron, 293 K, Uiso only)", "site": "C", "anisotropy": 0.0 },
+   { "source": "Materials Project mp-66 pheasy phonons (DFT, 293.15 K)", "site": "C", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 9 (0 GPa) of Xie et al., Phys. Rev. B 60 (1999) 9444 (DFT), 40.5 to 168.3 meV, mean energy 123.2 meV, top peak at 165.8 meV (Raman line 165.2 meV). phonondb has no mp-66, so compared with Materials Project pheasy phonons of mp-66 (a 3.5551 Aa, no imaginary modes, 41^3 mesh): mean energy 121.0 meV, maximum 164.7 meV. msd at 293.15 K: file 0.001807, Materials Project 0.001809 Aa^2, at 20 K 0.001596 and 0.001618. Sears and Shelley 1991 model (Acta Cryst A47, 441, Table 1) 0.00182, Peng et al. 1996 (Acta Cryst A52, 456) B 0.1435 Aa^2 (msd 0.001817). Measured Uiso 0.001710(4) at 293 K (COD 2300702, neutron). Heat capacity per mol at 298.15 K: file Cv 5.995, Materials Project 6.202, measured Cp 6.1149 (DeSorbo 1953) and 6.117 (Victor 1962), at 277.68 K file 5.165 against 5.3078 (Desnoyers and Morrison 1958, unsmoothed). Entropy at 298.15 K: file 2.323, Materials Project 2.404, measured 2.3782 (DeSorbo 1953). Measured values as compiled in the NIST Chemistry WebBook (NIST-JANAF has no diamond table). At 100 and 200 K: file Cv 0.249 and 2.305, Materials Project 0.252 and 2.399, measured values not yet at hand (DeSorbo 1953 tables).",
+ "validation": [
+  { "data": "total cross section of diamond dust at 1.44 eV (Rayburn 1965), 0.4% above the file", "source": "EXFOR 11026005", "access": "open" },
+  { "data": "total cross section of carbon at 0.06 to 9 eV (Havens 1952), 0.2% above the file at 1 to 10 eV", "source": "EXFOR 11361002", "access": "open" },
+  { "data": "total cross section of carbon at 5 to 1000 eV (Simpson 1964), 0.6% below the file at 5 to 10 eV", "source": "EXFOR 11020003", "access": "open" },
+  { "data": "total cross section of carbon, 0.6 meV to 100 eV, four sets (Robledo 2020), 0.5 to 1.5% above the file at 1 to 10 eV", "source": "EXFOR 23721002-005", "access": "open" },
+  { "data": "total cross section of carbon (Harvey 1982 and 1977), within 1.5% of the file at 1 to 10 eV", "source": "EXFOR 13733003, 13761002, 13761003", "access": "open" },
+  { "data": "total cross section and transmission of nano diamond powder (5.1 nm, Teshigawara 2019): small-angle scattering and hydrogen dominate below 1 eV, transmission about 0.99 above, so not usable for bulk diamond (transmission converted as -ln(T)/n with n from 0.0375 g/cm2, agrees with the cross sections of 23532002)", "source": "EXFOR 23532002, 23532003", "access": "open" },
+  { "data": "heat capacity at 298.15 K and 277.68 K, entropy at 298.15 K (DeSorbo 1953, Victor 1962, Desnoyers and Morrison 1958, as compiled)", "source": "NIST Chemistry WebBook, diamond, condensed phase thermochemistry, https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782403&Mask=2", "access": "open" },
+  { "data": "heat capacity of diamond 25 to 300 K, tabulated", "source": "DeSorbo, J. Chem. Phys. 21 (1953) 876, https://doi.org/10.1063/1.1699050", "access": "paper" },
+  { "data": "measured Uiso, neutron TOF, 293 K", "source": "COD 2300702, Houben et al., J. Appl. Cryst. 56 (2023) 633, https://doi.org/10.1107/S1600576723002819", "access": "open" },
+  { "data": "msd from a model fitted to a phonon DOS, and B at 290 to 295 K", "source": "Sears and Shelley, Acta Cryst. A47 (1991) 441, Table 1, and Peng et al., Acta Cryst. A52 (1996) 456", "access": "open" },
+  { "data": "phonon dispersion by inelastic neutron scattering", "source": "Warren, Yarnell, Dolling and Cowley, Phys. Rev. 158 (1967) 805, https://doi.org/10.1103/PhysRev.158.805", "access": "paper" }
+ ]
+}

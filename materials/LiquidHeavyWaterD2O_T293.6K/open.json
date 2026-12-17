@@ -1,0 +1,23 @@
+{
+ "papers_wanted": [
+  {
+   "search": "New evaluation of thermal neutron scattering libraries for light and heavy water, Marquez Damian Granada Cantargi Roubtsov",
+   "publication": "J. I. Marquez Damian, J. R. Granada, F. Cantargi and D. Roubtsov, EPJ Web Conf. 146 (2017) 13001, doi:10.1051/epjconf/201714613001",
+   "need": "the ENDF/B-VIII.0 version of the CAB D2O kernels used in the file (Skold coherent correction, partial structure factors), and how its total cross section compares with Kropff 1974 and Marquez Damian 2015 at 2 to 5 meV, where the file is 4 to 7% above both",
+   "open_access": false
+  },
+  {
+   "search": "CAB models for water: A new evaluation of the thermal neutron scattering laws for light and heavy water in ENDF-6 format, Marquez Damian Granada Malaspina",
+   "publication": "J. I. Marquez Damian, J. R. Granada and D. C. Malaspina, Ann. Nucl. Energy 65 (2014) 280-289, doi:10.1016/j.anucene.2013.11.014",
+   "need": "the CAB model for D2O (MD spectrum, diffusion, intermolecular coherence) and its validation against measured total and double differential cross sections, to judge whether the 2 to 5 meV excess is a known limit of the model",
+   "open_access": false
+  },
+  {
+   "search": "Thermal neutron scattering cross-section measurements of heavy water, Li Bentoumi Tun Li Sur",
+   "publication": "G. Li, G. Bentoumi, Z. Tun, L. Li and B. Sur, CNL Nucl. Rev. (2016) 1-7, doi:10.12943/cnr.2016.00008",
+   "need": "measured scattering cross sections of D2O near room temperature (tables if any), as validation of the kernels beyond the total cross section",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Kresch Delaire Stevens Lin Fultz, Neutron scattering measurements of phonons in nickel at elevated temperatures, Phys Rev B 2007",
+   "publication": "M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, \"Neutron scattering measurements of phonons in nickel at elevated temperatures\", Physical Review B 75 (2007) 104301, https://doi.org/10.1103/PhysRevB.75.104301",
+   "need": "Source of the VDOS of the file (Fig. 4, temperature not stated in the header). Table II gives Born-von Karman force constants at 10 to 1275 K, for a calculated VDOS in place of the digitised curve (file msd at 293 K 10% above the measured B).",
+   "open_access": true
+  },
+  {
+   "search": "Birgeneau Cordes Dolling Woods, Normal Modes of Vibration in Nickel, Phys Rev 1964",
+   "publication": "R. J. Birgeneau, J. Cordes, G. Dolling and A. D. B. Woods, \"Normal Modes of Vibration in Nickel\", Physical Review 136 (1964) A1359-A1365, https://doi.org/10.1103/PhysRev.136.A1359",
+   "need": "Measured phonon dispersion and fitted Born-von Karman force constants at room temperature (tables), as an independent check of the force constants of Kresch et al. 2007: their 300 K constants give an msd at 293 K 5% above the measured B of Butt et al. 1988, their 10 K constants agree.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

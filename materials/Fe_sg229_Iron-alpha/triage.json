@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: bcc structure, cell and density agree with the cited formula and with COD within 0.04% (cell) and 0.2% (density).",
+  "The single site (2a, m-3m) is isotropic by symmetry, so uij can not help.",
+  "The VDOS gives msd at 293 K within 3% of the measured value (Butt et al. 1988) and 1% of the Sears and Shelley 1991 model, and a harmonic entropy at 298 K which plus the electronic part reproduces NIST-JANAF.",
+  "Total cross sections at 0.1 to 10 eV agree with the best EXFOR set (Harvey, 13733.005) within 1 to 2%, so the Fe scattering lengths are fine.",
+  "What remains is style (header) and a weak hint that the digitised VDOS is a few % too soft at low energy, both for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header does not follow docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Alpha-iron (bcc Fe)\" (no cubic, SG-229 / Im-3m). No phase range (alpha up to 1184 K, Curie point 1042 K, NIST-JANAF table Fe-003). Materials Project mp-13 not cited (it matches, a 0.2% smaller). Toellner et al. 1997 cited without title and as \"et. al.\" (Crossref: \"Inelastic nuclear resonant scattering with sub-meV energy resolution\", Toellner, Hu, Sturhahn, Quast, Alp). The ENDF/B-VIII comparison names Stedman, Almqvist and Nilsson without a reference. One line has 86 characters. The @CELL comment says \"to five decimals\" but the value has four."
+  },
+  {
+   "what": "Two of the four COD entries listed as compatible have cells about 0.3% too small, probably kX units (negligible for the file).",
+   "evidence": "COD 9013414 (Davey 1925) a 2.858 and 9013463 (Jette and Foote 1935) a 2.8604, against 2.8665 (COD 9008536, Wyckoff, 298 K) and 2.8658 (COD 9006588, Zhang and Guyot, 300 K). Times the kX to Aa factor 1.00202 they give 2.8638 and 2.8662."
+  },
+  {
+   "what": "Digitised VDOS possibly a few % too soft at low energy (weak, within likely errors of a figure digitisation).",
+   "evidence": "With the electronic term gamma*T (gamma about 5 mJ/(K^2 mol)) removed from NIST-JANAF Fe-004, the lattice Cp at 100 K is 11.60 and the entropy 5.57 J/(K mol), against harmonic Cv 11.84 and entropy 5.85 of the file (+2%, +5%). At 298 K the file entropy 25.84 plus 1.48 equals JANAF 27.32. The msd at 293 K (0.00431 Aa^2) is 3% below the measured 0.0044(1)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Fe on 2a with site symmetry m-3m: uij isotropic by symmetry for every source. None of the cited COD entries (9006588, 9008536, 9013414, 9013463, all X-ray lattice studies) has displacement parameters. The live COD search failed (connection closed), the earlier scan has no other bcc Fe entries. AMCSD not reachable, its entries 0008170, 0011214, 0015119, 0012931 are the COD entries above. phonondb and Materials Project have no phonons for Fe (mp-13 has no phonon data).",
+  "uij": [
+   { "source": "site symmetry m-3m (any source)", "site": "Fe", "anisotropy": 0.0 },
+   { "source": "Butt et al. 1988, recommended B at 293 K from neutron and X-ray measurements (isotropic)", "site": "Fe", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised (engauge) from Fig. 5 of Minkiewicz, Shirane and Nathans 1967 (inelastic neutron scattering, phonon dispersion), 10.4 to 38.8 meV, mean energy 27.2 meV. No phonondb or Materials Project phonons exist for alpha-Fe (magnetic, mp-13 has none), so msd is compared with measurements: file 0.00431 Aa^2 at 293.15 K (B 0.340), measured B 0.35(1) Aa^2 (Butt et al. 1988, msd 0.0044), Sears and Shelley 1991 model 0.00426. Harmonic Cv against NIST-JANAF Fe-004 Cp: 100 K 11.84/12.10, 200 K 20.19/21.59, 298.15 K 22.62/25.09 J/(K mol), never above Cp. Entropy 5.85/6.07, 17.24/17.95, 25.84/27.32: the gap at 298 K (1.48) is the electronic term. Above the Curie point the harmonic, non-magnetic model misses much: Palevsky 1953 (EXFOR 11714.002) below the Bragg cut-off at 1100 K has 1.7 times the scattering of the file (total +19%), at 300 K the total agrees within 1%.",
+ "validation": [
+  { "data": "total cross section, 1.5 meV to 5.7 eV, 1 inch sample (Harvey 1982), 1.3% above the file at 0.1-1 eV and 2.2% at 1-6 eV", "source": "EXFOR 13733.005", "access": "open" },
+  { "data": "total cross section from 6 eV, three samples incl. a cold one (Harvey 1984), -0.4 to +3% from the file at 6-30 eV", "source": "EXFOR 13727.002-004", "access": "open" },
+  { "data": "total cross section from 2.4 eV (Harvey 1974), 4% below the file", "source": "EXFOR 13759.005", "access": "open" },
+  { "data": "total cross section 3 meV to 4 eV (Havens 1951, .017 is a transmission, converted with -ln(T)/n, n 0.1071 atoms/b from 9.93 g/cm2), 1 to 3% below the file", "source": "EXFOR 11732.014-017", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off at 100, 300 and 1100 K (Palevsky 1953)", "source": "EXFOR 11714.002-004", "access": "open" },
+  { "data": "total cross section with Bragg edges, 3 to 145 meV (Vinhas 1967)", "source": "EXFOR 30177.002", "access": "open" },
+  { "data": "total cross section 0.5 to 7 Aa (Vinhas 1981), EN column holds wavelengths in Aa and DATA is in units of 10 b, then within 0 to 7% of the file", "source": "EXFOR 31794.002-003", "access": "open" },
+  { "data": "total cross section above 10 eV (Bollinger 1955, Moore 1963), 3 to 5% above the file", "source": "EXFOR 12231.003, 11719.002", "access": "open" },
+  { "data": "transmissions 1-100 eV (Gkatis 2024): -ln(T)/n gives 3 to 8 b against 11.3-11.7 b of all other data, not usable there", "source": "EXFOR 23662.002-004", "access": "open" },
+  { "data": "total cross section with Bragg edges, room temperature (Santisteban et al. 2001), already in ncrystal-datalib", "source": "ncrystal-datalib 3rdparty/literature santisteban2001_fe", "access": "open" },
+  { "data": "total cross section of alpha-Fe powder at ten temperatures 293 to 1073 K (Sato et al. 2023), already in ncrystal-datalib", "source": "ncrystal-datalib 3rdparty/literature sato2023_fe", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF tables Fe-004 (alpha-delta) and Fe-003", "access": "open" },
+  { "data": "measured B at 293 K, 0.35(1) Aa^2", "source": "Butt, Bashir, Willis and Heger, Acta Cryst A 44 (1988) 396, https://doi.org/10.1107/S0108767387011929", "access": "open" },
+  { "data": "B from phonon DOS model at any temperature", "source": "Sears and Shelley, Acta Cryst A 47 (1991) 441, https://doi.org/10.1107/S0108767391002970", "access": "open" },
+  { "data": "phonon DOS of alpha-Fe from nuclear resonant and neutron inelastic scattering, 300 to 1500 K", "source": "Mauger et al., Phys Rev B 90 (2014) 064303", "access": "paper" }
+ ]
+}

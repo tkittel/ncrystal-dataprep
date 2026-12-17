@@ -1,0 +1,29 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Flensburg Stewart, Lattice dynamical Debye-Waller factor for silicon, Phys Rev B 1999",
+   "publication": "C. Flensburg and R. F. Stewart, \"Lattice dynamical Debye-Waller factor for silicon\", Physical Review B 60 (1999) 284-291, https://doi.org/10.1103/PhysRevB.60.284",
+   "need": "The Debye-Waller factor B (or msd) of Si against temperature, with the measurements it rests on, to check the msd of the file (0.00677 Aa^2 at 293.15 K, B 0.535 Aa^2), which the measured heat capacity and entropy suggest is about 7% too large.",
+   "open_access": false
+  },
+  {
+   "search": "Nilsson Nelin, Study of the homology between silicon and germanium by thermal-neutron spectrometry, Phys Rev B 1972",
+   "publication": "G. Nilsson and G. Nelin, \"Study of the Homology between Silicon and Germanium by Thermal-Neutron Spectrometry\", Physical Review B 6 (1972) 3777-3786, https://doi.org/10.1103/PhysRevB.6.3777",
+   "need": "Measured phonon frequencies of Si at 296 K (tables), mainly the TA branches, and any frequency distribution derived from them, to test the PBEsol VDOS of the file and of phonondb, which are too soft at low energy.",
+   "open_access": false
+  },
+  {
+   "search": "Kim Smith Niedziela Li Abernathy Fultz, Phonon anharmonicity in silicon from 100 to 1500 K, Phys Rev B 2015",
+   "publication": "D. S. Kim, H. L. Smith, J. L. Niedziela, C. W. Li, D. L. Abernathy and B. Fultz, \"Phonon anharmonicity in silicon from 100 to 1500 K\", Physical Review B 91 (2015) 014307, https://doi.org/10.1103/PhysRevB.91.014307",
+   "need": "Measured phonon DOS of Si by inelastic neutron scattering (100 K and room temperature), as numbers if given (tables or supplementary data), with the energy resolution, to choose the VDOS.",
+   "open_access": false
+  },
+  {
+   "search": "Desai, Thermodynamic properties of iron and silicon, J Phys Chem Ref Data 1986",
+   "publication": "P. D. Desai, \"Thermodynamic Properties of Iron and Silicon\", Journal of Physical and Chemical Reference Data 15 (1986) 967-983, https://doi.org/10.1063/1.555761",
+   "need": "Recommended Cp of Si below 100 K (tables), where the low energy (TA) part of the VDOS dominates. NIST-JANAF has only 100 K, where the VDOS of the file gives a Cv 7.7% above the measured Cp.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}

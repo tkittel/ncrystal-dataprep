@@ -1,0 +1,22 @@
+{
+ "papers_wanted": [
+  {
+   "search": "CAB models for water: A new evaluation of the thermal neutron scattering laws for light and heavy water in ENDF-6 format, Marquez Damian Granada Malaspina",
+   "publication": "J. I. Marquez Damian, J. R. Granada and D. C. Malaspina, Ann. Nucl. Energy 65 (2014) 280-289, doi:10.1016/j.anucene.2013.11.014",
+   "need": "the source of the H kernel of the file: its comparison with measured total cross sections below 10 meV (where the file is 3 to 7% above all measurements), whether coherent scattering (O, H-coh, intermolecular structure) is neglected for H2O, and the diffusion model parameters behind the quasi-elastic peak",
+   "open_access": false
+  },
+  {
+   "search": "Experimental validation of the temperature behavior of the ENDF/B-VIII.0 thermal scattering kernel for light water, Marquez Damian Dawidowski Granada Cantargi Romanelli Helman Krzystyniak Skoro Roubtsov",
+   "publication": "J. I. Marquez Damian, J. Dawidowski, R. J. Granada, F. Cantargi, G. Romanelli, C. Helman, M. Krzystyniak, G. Skoro and D. Roubtsov, EPJ Web Conf. 239 (2020) 14001, doi:10.1051/epjconf/202023914001",
+   "need": "sample thickness and temperatures, corrections (Al container, multiple scattering) and the authors' view of the deviations from ENDF/B-VIII.0 near 10 meV, to use EXFOR 23772002 and 23772003 as the main modern validation",
+   "open_access": false
+  },
+  {
+   "search": "The forward scattering of cold neutrons by mixtures of light and heavy water, May Ibel Haas",
+   "publication": "R. P. May, K. Ibel and J. Haas, J. Appl. Cryst. 15 (1982) 15-19, doi:10.1107/S0021889882011285",
+   "need": "tabulated total cross sections of H2O at 4.5 to 10 Aa and the sample temperature (EXFOR 23425 has them only as a curve read off a figure, 4 to 7% below the file)",
+   "open_access": false
+  }
+ ]
+}

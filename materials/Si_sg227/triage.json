@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is too soft at low energy: its harmonic Cv is above the measured Cp (NIST-JANAF Si-001) by 7.7% at 100 K and 2.6% at 200 K, and its harmonic entropy at 298.15 K is 5.3% above the CODATA-based JANAF value. Si is a semiconductor (no electronic part) and Cp-Cv is negligible, so Cv should match Cp closely.",
+  "The entropy implies phonon energies about 4% higher on average. Stiffening the VDOS by 4% lowers the msd at 293.15 K from 0.00677 to 0.00629 Aa^2 (7%), changes the coherent elastic cross section by 2.3% rms (7.7% max, short d) and the inelastic cross section below 0.3 eV by about 6%. Si is widely used in neutron instruments, so this is worth fixing.",
+  "phonondb (mp-149, PBEsol) has the same problem (Cv 7.0% above Cp at 100 K, entropy 4.7% high), so a fix needs measured phonon data (inelastic neutron scattering, dispersion tables, low temperature Cp), not just a new DFT curve.",
+  "Structure is fine (one site, isotropic by symmetry). Header gaps: wrong year of the VDOS paper, which of its three curves was used is not said, no Materials Project entry, title and phase range not in style."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (TA region), msd at 293 K probably about 7% too large.",
+   "evidence": "Harmonic Cv per mol at 100, 200, 298.15 K: file 7.831, 16.046, 20.026 J/(K mol), phonondb mp-149 7.775, 15.873, 19.897, NIST-JANAF Si-001 Cp 7.268, 15.636, 20.000. Harmonic entropy at 298.15 K: file 19.81, phonondb 19.70, JANAF 18.82 J/(K mol). The mean ln(E) softening from the JANAF entropies (compare.softening) is 0.021 at 100 K and 0.036 to 0.040 at 200 to 400 K. compare.scaled_msd with these factors gives 0.00638 Aa^2 at 298.15 K against 0.00687 from the file. No measured msd or Debye-Waller factor was available to check this directly (Flensburg and Stewart 1999 requested)."
+  },
+  {
+   "what": "VDOS source not fully specified in the header.",
+   "evidence": "The caption of Fig. 6 of Liu, Wang and Shang (Sci. Rep. 4 (2014) 7043) reads 'Phonon density of states (PDOS) of Si-I (diamond structure) at three volumes from first-principles calculations' (PBEsol, 128-atom supercell, per its Methods). The header does not say which of the three curves was digitised."
+  },
+  {
+   "what": "Header incomplete or wrong against docs/ncmat_style.md (minor).",
+   "evidence": "Year of the VDOS paper given as 2015, Crossref has Scientific Reports 4, 7043, published 2014-11-13 (doi 10.1038/srep07043). Title line 'Silicon (diamond-like structure)' lacks formula, cubic, SG-227 / Fd-3m. No phase range (crystal up to 1685 K per NIST-JANAF Si-001). AMCSD 0011243 given without address, and the 'additional reference' COD 9008565 is the COD mirror of that same AMCSD entry (_database_code_amcsd 0011243), not an independent check. Wyckoff reference has no title. No Materials Project entry (mp-149 matches, input/materialsproject.md). DOI not in the 'DOI: https://dx.doi.org/...' form."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, 8a (-43m), so uij are isotropic by symmetry and anisotropy is 0 by construction. COD (live search, 26 pure Si entries, 15 in Fd-3m) has only one with refined displacements: 2104737 (Si internal standard of a powder Rietveld refinement of pyrrhotite, Elliot 2010, U 0.00228(19) Aa^2, far below any plausible room temperature msd, probe and temperature not in the CIF). 1526655 has Uiso 0.0 (placeholder). The other Fd-3m entries (Wyckoff 1963 mirrors 9008565/9008566 of AMCSD, lattice parameter studies 9011998 and 9013102-9013108) have positions only. 2102763, 4104917, 4507226 and 9013107-9013108 could not be downloaded (COD reset the connections), their topics (hydrides, phosphors, clathrates, thermal expansion) make uij unlikely. phonondb mp-149 gives exactly isotropic uij. No uij needed.",
+  "uij": [
+   { "source": "COD 2104737, Elliot 2010 (powder Rietveld, Si standard, probe and temperature not in the CIF)", "site": "Si", "anisotropy": 0.0 },
+   { "source": "phonondb mp-149 (PBEsol, 293.15 K)", "site": "Si", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 6 of Liu, Wang and Shang, Sci. Rep. 4 (2014) 7043 (PBEsol, VASP, phonopy-type supercell method, one of three volumes, which one not stated). Grid 3.7 to 62.1 meV, mean energy 40.0 meV. phonondb mp-149 (PBEsol, a = 5.4346 Aa, no imaginary modes): mean energy 40.5 meV, maximum 63.2 meV. msd at 293.15 K: file 0.00677, phonondb 0.00670 Aa^2 (file 1% larger), at 20 K 0.00252 and 0.00251. Both are PBEsol and both are too soft at low energy against measured Cp and entropy (see problems). Single-crystal total cross sections at 0.01 to 0.3 eV (no Bragg scattering, EXFOR 10943002-004 at 21, 77, 293 K) agree with the file with bragg=0 within 2%, Harvey 1982 (13733004) is 5% lower at 0.03 to 0.1 eV. With the incoherent approximation of the inelastic part this neither confirms nor rules out a 4% stiffening (which lowers that cross section by about 6%).",
+ "validation": [
+  { "data": "total cross section of a single crystal at 21, 77 and 293 K, 3 meV to 49 eV (Brugger 1979)", "source": "EXFOR 10943002-004", "access": "open" },
+  { "data": "total cross section of a single crystal, 1.5 meV to 30 keV (Harvey 1982)", "source": "EXFOR 13733004", "access": "open" },
+  { "data": "total cross section of a Si rod at 17 and 595 C, below 0.5 eV (Aizawa 1985), 20 to 25% below the file with bragg=0 at 0.03 to 0.3 eV and below the other single-crystal sets", "source": "EXFOR 22007002, 22007003", "access": "open" },
+  { "data": "total cross section of a single crystal at 297 K, 2 to 84 meV (Grabcev 1979), 23% below the file with bragg=0 at 0.03 to 0.1 eV", "source": "EXFOR 30528003", "access": "open" },
+  { "data": "total cross section of powder, 2.5 meV to 5.7 eV (Adib 1976), 13% above the file everywhere (perspex container)", "source": "EXFOR 30469002", "access": "open" },
+  { "data": "total cross section, 13 meV to 219 eV (Rainwater 1948), 8 to 10% above the file", "source": "EXFOR 11145005", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off, 0.6 to 3.3 meV, 300 K (Rustad 1956)", "source": "EXFOR 11595002", "access": "open" },
+  { "data": "total cross section 3 to 100 eV, tests the scattering length (file 2.023 to 2.031 b there): Harvey and Larson 1974 +2.4 to 3.4%, Larson 1976 +2.8 to 3.4% (3% systematic), Alexandrov 2003 +0.0 to 1.7%, Koester 1979 +1.3% at 5.19 eV and +1.1% at 1.26 eV. NCrystal's Si data (bound 2.167 b) are at the low end of these, within 1 to 3% of the best sets", "source": "EXFOR 13759002, 10779002, 41382007, 20857018", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Si-001", "access": "open" },
+  { "data": "heat capacity below 100 K (tabulated evaluation)", "source": "Desai, J. Phys. Chem. Ref. Data 15 (1986) 967", "access": "paper" },
+  { "data": "Debye-Waller factor of Si against temperature (measured msd)", "source": "Flensburg and Stewart, Phys. Rev. B 60 (1999) 284", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering at 296 K, tabulated frequencies", "source": "Nilsson and Nelin, Phys. Rev. B 6 (1972) 3777", "access": "paper" },
+  { "data": "phonon DOS by inelastic neutron scattering, 100 to 1500 K", "source": "Kim et al., Phys. Rev. B 91 (2015) 014307", "access": "paper" },
+  { "data": "phonon dispersions by inelastic neutron scattering, 100 to 1500 K (figures only)", "source": "Kim et al., PNAS 115 (2018) 1992, https://doi.org/10.1073/pnas.1707745115, full text free at PMC5834665", "access": "open" }
+ ]
+}

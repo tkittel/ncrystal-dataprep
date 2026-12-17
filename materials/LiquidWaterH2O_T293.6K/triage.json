@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-17",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Water is the most used hydrogenous material, and the file is 3 to 7% above every measured total cross section below about 7 meV, growing towards cold energies (ten sets from eight groups, 1949 to 2020, agree with each other within 2 to 3%). Above 20 meV it agrees within 1 to 2%, and within 1% at 1 to 10 eV, so the H and O scattering lengths of NCrystal's element data are right.",
+  "The excess is in the ENDF/B-VIII.0 kernel itself (an independent integration of the tabulated S(alpha,beta) gives the same within 0.3 to 1.2%), and its size matches the coherent part treated in the incoherent approximation (O as free gas plus the coherent share of H, 4.6 to 5.2% of the total below 25 meV), which the liquid structure suppresses at small momentum transfer. This is a likely explanation, not yet shown.",
+  "Not a crystal, so anisotropic sites do not apply. The fix (a coherent correction, a newer kernel or at least a note for users) needs a decision by the maintainer, and the header needs an update."
+ ],
+ "problems": [
+  {
+   "what": "Total cross section 3 to 7% too high below about 7 meV at 293.6 K, about 1 to 2% at 10 to 15 meV.",
+   "evidence": "Measured over NCrystal 4.4.7 (per H2O): 3 to 7 meV, Neill et al. 1968 (EXFOR 14218002, 296 K) 0.956 to 0.969, Russell et al. 1966 (EXFOR 11162003) 0.954 to 0.967, Herdade et al. 1973 (EXFOR 30229003) 0.951 to 0.955, Melkonian 1949 (EXFOR 11150003) 0.943 to 0.951, Walton 1960 (EXFOR 11173002) 0.94. 0.3 to 3 meV: Herdade 0.946 to 0.953, Heinloth 1961 (EXFOR 21341002, 291 K) 0.956 to 0.978, Smith 1953 (EXFOR 11172002) 0.952 to 0.968, Walton 0.92 to 0.93. Cold: May et al. 1982 (EXFOR 23425002) 0.977 at 4.5 Aa to 0.926 at 9 Aa, Knoll et al. 1985 (EXFOR 23725002, 293 K) 0.937 at 10 Aa. Marquez Damian et al. 2020 (EXFOR 23772003, 293 K) 0.977 at 7-10 meV and 0.986 at 10-15 meV, and at 283 K (EXFOR 23772002, against the 283.6 K file of ncrystal-extra) 0.982 at 10-12 meV. Above 20 meV the same sets give 0.99 to 1.02. The 283.6 and 300 K kernels change the cross section by only 2.3% at 1 meV and 1.2% at 3 meV, so sample temperatures of 291 to 296 K do not explain it."
+  },
+  {
+   "what": "The kernel at the smallest alpha does not resolve the quasi-elastic peak of the diffusion model, and NCrystal integrates the table slightly higher than a log-linear integration does.",
+   "evidence": "Integral of S over beta at alpha = 1.0e-5 is 1.28 (log-linear) or 2.66 (trapezoid) instead of 1, about 1.00 to 1.015 elsewhere. NCrystal's H cross section over an independent log-bilinear integration of the same table: 1.012 at 1 meV, 1.006 at 5 meV, 1.003 at 25 meV, 1.001 at 1 eV. The ENDF readme of tsl-HinH2O warns that the quasi-elastic peak may be hard to process. A minor part of the excess at most."
+  },
+  {
+   "what": "Header outdated and not in the style of ncmat_style.md.",
+   "evidence": "First line \"Water (H2O) based on ENDF/B-VIII.0 scattering kernels by J.I. Marquez Damian, et. al.\" has no state and a typo (\"et. al.\"). Other temperatures are said to be at https://github.com/mctools/ncrystal-extra/tree/HEAD/data, but they are now in data/validated/ there and in the WaterData plugin (plugins::WaterData/...). No full citation of ENDF/B-VIII.0 or of the CAB paper outside the copied ENDF text (with http://dx.doi.org addresses). \"egrid 4.02 # Value tuned manually\" is unexplained. Comment lines over 80 characters. The density note says it depends on pressure, while it mainly depends on temperature (water compressibility is about 4.6e-5 per bar)."
+  },
+  {
+   "what": "Density is the value at 20.00 C, not at 293.6 K (20.45 C).",
+   "evidence": "0.99820 g/cm3 in the file. Tanaka et al. 2001 (SMOW) formula: 0.998207 at 20.00 C, 0.998113 at 20.45 C, so the file is 0.009% high. Negligible."
+  }
+ ],
+ "anisotropy": null,
+ "dynamics": "H: S(alpha,beta) of ENDF/B-VIII.0 tsl-HinH2O at 293.6 K (CAB model of Marquez Damian, Granada and Malaspina, Ann. Nucl. Energy 65 (2014) 280: GROMACS molecular dynamics spectrum with diffusion from measured coefficients), 189 alpha by 595 beta values, egrid 4.02 eV. O: free gas, as the ENDF text says is acceptable (ENDF/B-VIII.0 has O in D2O and in ice, but not O in H2O, checked in its thermal scattering archive). Composition H:O = 2:1 right, natural H. Absorption 0.3326 and 0.00019 b. Density 0.99820 g/cm3 at 1 atm, 0.033367 molecules per Aa^3 (number density from NCrystal agrees). No VDOS in the file and no Debye-Waller factor for a diffusing liquid, so msd and harmonic Cv do not apply, and phonondb has no entry. Kernel normalisation is about 1.00 to 1.015 over beta, except at the smallest alpha.",
+ "validation": [
+  { "data": "total cross section, 3.5 meV to 16 eV, three thicknesses (best older set)", "source": "EXFOR 11162003 (Russell et al. 1966)", "access": "open" },
+  { "data": "total cross section, 296 K, 3.6 meV to 16 eV (curve)", "source": "EXFOR 14218002 (Neill et al. 1968)", "access": "open" },
+  { "data": "total cross section, 9.7 meV to 10.4 eV, 293 K, and 283 and 353 K", "source": "EXFOR 23772003 and 23772002 (Marquez Damian et al. 2020)", "access": "open" },
+  { "data": "sample and correction details of the 2020 measurement", "source": "Marquez Damian et al., EPJ Web Conf. 239 (2020) 14001", "access": "paper" },
+  { "data": "total cross section, 20 and 200 C, 10 meV to 15 eV", "source": "EXFOR 22613002 and 22613003 (Dritsa and Kostikas 1967)", "access": "open" },
+  { "data": "total and scattering cross section, 0.8 to 134 meV", "source": "EXFOR 30229003 and 30229005 (Herdade et al. 1973)", "access": "open" },
+  { "data": "total cross section, 0.12 to 36 meV, 291 K", "source": "EXFOR 21341002 (Heinloth 1961)", "access": "open" },
+  { "data": "total cross section, cold neutrons 4.5 to 10 Aa (curves), with H2O/D2O mixtures and temperatures 280 to 343 K", "source": "EXFOR 23425002 and 23425004 (May et al. 1982), 23725002 (Knoll et al. 1985)", "access": "open" },
+  { "data": "tabulated cold neutron cross sections of May et al.", "source": "May, Ibel and Haas, J. Appl. Cryst. 15 (1982) 15", "access": "paper" },
+  { "data": "older total cross sections (Melkonian 1949, Smith 1953, Walton 1960, Simpson 1964, Vertebny 1972)", "source": "EXFOR 11150003, 11172002, 11173002, 11020002, 40109006", "access": "open" },
+  { "data": "UCN total cross sections of H2O vs temperature (relative units)", "source": "EXFOR 41622002 (Zaitsev et al. 1991)", "access": "open" },
+  { "data": "double differential cross sections and spectra of light water", "source": "EXFOR 13921 (Bischoff 1967), 14199 (Esch 1970), 14226 (Harling 1969), 14508 (Ramic et al. 2018), 23422 (Lemmel 1965), 41625 (Novikov 1984), 11029 (Beyster 1968)", "access": "open" },
+  { "data": "cross section derived from IN4/IN5 S(q,omega) and MD, 10 microeV to 4 eV (model dependent)", "source": "EXFOR 23421003 (Farhi et al. 2015)", "access": "open" },
+  { "data": "comparison of the CAB kernel with total cross sections and spectra", "source": "Marquez Damian et al., Ann. Nucl. Energy 65 (2014) 280", "access": "paper" }
+ ]
+}

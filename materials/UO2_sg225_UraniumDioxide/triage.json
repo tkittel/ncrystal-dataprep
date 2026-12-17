@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: fluorite structure, sites, occupancies, composition and density (10.969 g/cm3) agree with the cited COD 9009049 (mirror of AMCSD 0011728) and the other UO2 entries of COD.",
+  "Both sites have cubic site symmetry (U 4a m-3m, O 8c -43m), so any uij is isotropic: nothing for NCMAT v8 to add.",
+  "The VDOS comes from inelastic neutron scattering spectra (Noguere et al. 2020). It reproduces the measured total cross section of Rodriguez et al. 1967 (EXFOR 30168.002) to within 2% on average from 2.2 to 82 meV, and its harmonic entropy plus R ln3 for the triplet ground state of U4+ gives 77.2 J/(K mol) against 77.03 measured at 298.15 K.",
+  "Using the 600 K curves at all temperatures raises the msd of U at 293 K by 9% over the 300 K curves of the same paper, but changes the scattering cross section at 293 K by under 2%. A choice for a later curation, not a problem.",
+  "The rest is header style (title line, phase range, Materials Project entry, reference form) and a cell 0.06% below the best modern value, which can wait."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (minor, no effect on physics).",
+   "evidence": "Title line is only \"Uraninite (UO2)\" (no uranium dioxide, fluorite, cubic, SG-225 / Fm-3m). No phase range (fluorite UO2 up to the melting point near 3120 K). No Materials Project entry: mp-1597 matches (input/materialsproject.md). AMCSD entry 0011728 has no address (COD 9009049 is its mirror). Noguere et al. given as 'Phys. Rev. B 102, 134312 - Published 30 October 2020' rather than with 'DOI: https://dx.doi.org/...'. Author list checked on Crossref: correct."
+  },
+  {
+   "what": "Cell is the old rounded value of Wyckoff 1963, slightly below that of stoichiometric UO2 (negligible).",
+   "evidence": "File and COD 9009049: a = 5.4682 Aa. Leinders et al., J. Nucl. Mater. 459 (2015) 135, abstract: 5.47127(8) Aa at 20 C for UO2.000, lower older values being mostly from hyperstoichiometric samples. Difference 0.056%, Bragg edges move by the same amount. Materials Project mp-1597 (DFT): 5.454 Aa."
+  },
+  {
+   "what": "The 600 K VDOS is used at all temperatures and its highest optical peak is slightly low (minor).",
+   "evidence": "msd at 293.15 K: file (600 K curves) U 0.00272, O 0.00605 Aa^2, the 300 K curves of the same paper (ncrystal-extra) U 0.00249, O 0.00600 Aa^2. Scattering cross section at 293 K differs by under 2% from 1 meV to 1 eV. Neutron-weighted peaks of the file at 12, 20, 32, 55, 69 meV, curves cut at 80 meV, while Pang et al. 2014 give measured peaks at 12, 21, 33, 56 and 72 meV and a cutoff at 81 meV at 295 K (numbers from their text)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Fluorite structure: U on 4a (m-3m) and O on 8c (-43m), both cubic site symmetry, so the harmonic uij of both sites are isotropic by symmetry. None of the UO2 COD entries (9009049, 1541665, 2310001, 1531672 of UO2.02, 2310514 of UO2.12) has uij. The anharmonic third-order displacements of O along <111> found by neutron diffraction (Willis 1963, Willis and Hazell 1980) can not be expressed in NCMAT. phonondb has no UO2 entry (mp-1597 absent) and the Materials Project has no phonons for mp-1597 (its DFT also makes UO2 a non-magnetic metal, band gap 0).",
+  "uij": [
+   { "source": "site symmetry m-3m (4a), uij isotropic", "site": "U", "anisotropy": 0.0 },
+   { "source": "site symmetry -43m (8c), uij isotropic", "site": "O", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS per element from Noguere et al., Phys. Rev. B 102 (2020) 134312 (partial DOS fitted to inelastic neutron scattering spectra with DFT priors), the 600 K curves, up to 80 meV. Mean energy U 17.4, O 46.2 meV. msd at 293.15 K: U 0.00272, O 0.00605 Aa^2 (300 K curves of the same paper: 0.00249, 0.00600). phonondb has no UO2 and the Materials Project no phonons for mp-1597, so no DFT comparison. Measured msd (Willis 1963, neutron) not yet compared (paper wanted). Harmonic Cv per mol UO2: 28.2 (100 K), 51.3 (200 K), 61.8 J/(K mol) (298.15 K). Measured Cp at 298.15 K 63.60 and the Cv derived from it 62.90 J/(K mol) (Fink 1982, ANL-CEN-RSD-82-3, tables from 298.15 K), so Cv is below both as it must be. Measured Cp at 100 and 200 K (Huntzicker and Westrum 1971) not yet seen. Harmonic entropy at 298.15 K 68.1 J/(K mol), plus R ln3 = 9.1 for the magnetic triplet of U4+ gives 77.2 against the CODATA 77.03 (NIST WebBook). The antiferromagnetic order below 30.8 K and the paramagnetic scattering of U4+ are not in NCMAT.",
+ "validation": [
+  { "data": "total cross section of sintered UO2, 1.3 to 82 meV, room temperature (Rodriguez 1967). File within 2% on average above the Bragg cut-off (2.05 meV, edges at the right energies), 7% below the data under the cut-off (possibly paramagnetic scattering, not shown)", "source": "EXFOR 30168.002", "access": "open" },
+  { "data": "total cross section of microcrystalline UO2, 4 to 27 meV, 20 C (Beshai 1966, digitised from a figure). Bragg edges about 6% too low in energy, 4% above the file between edges", "source": "EXFOR 20161.004", "access": "open" },
+  { "data": "total cross section of UO2 powder, 2.3 meV to 1.8 eV, 293 and 483 K (Adib 1982). 24% below the file above 0.1 eV and 80% above it below 5 meV, while the natural U metal of the same work (30636.002) agrees with NCrystal's free U within 3%: normalisation of the powder set doubtful, not usable for the 0.1 to 10 eV check", "source": "EXFOR 30636.004", "access": "open" },
+  { "data": "total cross section of natural U metal to 2.2 eV and coherent scattering length 8.4(2) fm (Adib 1982), a check of the U scattering length (8.417 fm in NCrystal)", "source": "EXFOR 30636.002, 30636.005", "access": "open" },
+  { "data": "double-differential scattering cross sections of UO2 powder at 0.134 and 0.33 eV incident energy (Bischoff 1967, Purohit 1967)", "source": "EXFOR 13921.036-045, 14157.023-032", "access": "open" },
+  { "data": "neutron-weighted phonon DOS by inelastic neutron scattering at 295 and 1200 K, peak energies in the text, spectra in figures (Pang et al. 2014)", "source": "Phys. Rev. B 89 (2014) 115132, https://doi.org/10.1103/PhysRevB.89.115132, arXiv:1401.1788", "access": "open" },
+  { "data": "VDOS curves at 300, 350, 420, 600, 900, 1200 and 1675 K of Noguere et al. 2020, as NCMAT files", "source": "https://github.com/mctools/ncrystal-extra/tree/HEAD/data/validated", "access": "open" },
+  { "data": "Cp, Cv and enthalpy of solid UO2 from 298.15 K, tabulated", "source": "J. K. Fink, ANL-CEN-RSD-82-3 (1982), https://www.osti.gov/servlets/purl/7086620", "access": "open" },
+  { "data": "standard entropy 77.03(20) J/(K mol) at 298.15 K (CODATA)", "source": "NIST Chemistry WebBook, uranium dioxide, after Cox, Wagman et al. 1984", "access": "open" },
+  { "data": "heat capacity 5 to 350 K, tabulated (Huntzicker and Westrum 1971)", "source": "J. Chem. Thermodyn. 3 (1971) 61, https://doi.org/10.1016/S0021-9614(71)80067-8", "access": "paper" },
+  { "data": "measured thermal motions of U and O by neutron diffraction, room temperature to 1100 C (Willis 1963)", "source": "Proc. R. Soc. A 274 (1963) 134, https://doi.org/10.1098/rspa.1963.0118", "access": "paper" },
+  { "data": "lattice parameter of stoichiometric UO2 at 20 C, 5.47127(8) Aa (Leinders et al. 2015, abstract)", "source": "J. Nucl. Mater. 459 (2015) 135, https://doi.org/10.1016/j.jnucmat.2015.01.029", "access": "open" }
+ ]
+}

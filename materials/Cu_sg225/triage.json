@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "verdict": "later",
+ "reasons": [
+  "No problem with the physics found: cell, site, composition and density agree with the cited CIF (COD 9008468) and with other COD entries within 0.05%.",
+  "The only site (4a, m-3m) is isotropic by symmetry, so there is no uij to add.",
+  "The VDOS gives an msd at 293 K 5% below the measured room temperature value of Butt et al. 1988 and 1.6% above Materials Project phonons, and a harmonic entropy at 298 K within 0.2% of NIST-JANAF (electronic part removed).",
+  "Total cross sections agree with EXFOR within the spread of the sets (about 3%), both below the Bragg cut-off at 77 to 300 K and at 0.1 to 10 eV, so the scattering length of Cu is not in doubt.",
+  "Header gaps and the hand-digitised VDOS can wait for a later curation."
+ ],
+ "problems": [
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title line is \"Copper (Cu, fcc).\" (no cubic, SG-225 / Fm-3m). No phase range (fcc up to the melting point 1358 K, NIST-JANAF Cu-001). The structure source \"AMCSD 0011145\" has no address, and the \"Additional reference\" COD 9008468 is the same entry (its CIF has _database_code_amcsd 0011145), so one source is cited twice. No Materials Project entry: mp-30 matches (same pattern, cell 1% smaller). Nicklow et al. given as \"et. al.\" (Crossref: Nicklow, Gilat, Smith, Raubenheimer, Wilkinson)."
+  },
+  {
+   "what": "The VDOS was read off a figure by hand (engauge digitiser, Fig. 4 of Nicklow et al. 1967, 298 K curve), and one 298 K curve is used at all temperatures (minor).",
+   "evidence": "Header of the file. Harmonic Cv of the file at 100 K is 16.07 J/(K mol), above the NIST-JANAF Cp of 16.01 which includes an electronic part of about 0.07 (gamma about 0.7 mJ/(K^2 mol)): the 298 K curve is about 1% too soft at 100 K, as expected from the stiffening on cooling (the paper also has 49 K data). At 200 and 298 K Cv is below Cp as it must be."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site, Cu at 4a (0,0,0) with site symmetry m-3m: isotropic by symmetry, anisotropy 0 in every source. No COD entry of Cu has anisotropic uij (checked: 9008468, 5000216, 9011604, 9012954, 9013014, 4105681. The cells of 9012043, 9013015-9013023, 7101264, 4105040 and 4313203-4313211 were seen in the COD search only). COD 4105681 (Cu impurity phase in a Rietveld refinement of Sr2CoO2Cu2S2, temperature not in the CIF) gives Uiso 0.00458 Aa^2 only. AMCSD 0011145 is COD 9008468 (no displacements). Materials Project mp-30 pheasy phonons (phonondb has no Cu) give an isotropic tensor, as they must.",
+  "uij": [
+   { "source": "Materials Project mp-30 pheasy phonons (DFT, 293.15 K)", "site": "Cu", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS digitised from Fig. 4 (298 K) of Nicklow et al., Phys. Rev. 164 (1967) 922, from inelastic neutron scattering, up to 30.3 meV, mean energy 20.2 meV. phonondb has no Cu, so compared with Materials Project pheasy phonons of mp-30 (no imaginary modes, cell a 3.569 Aa, 1.3% below the file): msd at 293.15 K file 0.006855 Aa^2, MP 0.006744 (file 1.6% larger), at 20 K 0.001875 and 0.001839. MP mean energy 20.8 meV, maximum 32.5 meV. Measured room temperature B of Butt et al. 1988 (Acta Cryst A 44, 396, compilation of TDS-corrected diffraction data) 0.57(1) Aa^2, msd 0.0072(1) Aa^2: file 5% below. Model of Sears and Shelley 1991 (from the measured DOS) 0.00704: file 3% below. Harmonic Cv (J/(K mol)), file / MP / NIST-JANAF Cp: 100 K 16.07 / 15.66 / 16.01, 200 K 22.13 / 21.95 / 22.63, 298.15 K 23.61 / 23.52 / 24.44. Harmonic entropy at 298.15 K: file 32.90, MP 32.22, JANAF 33.16 (about 32.95 without the electronic part).",
+ "validation": [
+  { "data": "total cross section, 0.45 meV to 50 eV, room temperature (Kropff 1977): 0.95 to 0.98 of NCrystal above the Bragg cut-off, 1.00 below it", "source": "EXFOR 30362002", "access": "open" },
+  { "data": "total cross section, 6.7 meV to 94 eV (Havens 1948): 0.95 to 1.00 of NCrystal at 0.1 to 10 eV", "source": "EXFOR 11795002", "access": "open" },
+  { "data": "total cross section, 0.15 to 90 eV (Skoy 2002): 0.99 to 1.03 of NCrystal at 0.1 to 10 eV", "source": "EXFOR 31579004", "access": "open" },
+  { "data": "total cross section of a powder, 20 C and -170 C, as wavelengths (Adib 1979): 1.00 to 1.02 at 0.05 to 1 eV, 0.97 below the cut-off at -170 C", "source": "EXFOR 30776010, 30776015", "access": "open" },
+  { "data": "total cross section, powder (9% above NCrystal at all energies up to 10 eV, a normalisation offset) and single crystal (Bragg scattering missing, 0.99 at 1 to 3 eV) (Harvey 1982)", "source": "EXFOR 13733008, 13733006, 13733007", "access": "open" },
+  { "data": "total cross section below the Bragg cut-off at 100, 300 and 1008 K (Palevsky 1955): 0.98, 0.99 and 0.92 of NCrystal", "source": "EXFOR 11782005", "access": "open" },
+  { "data": "total cross section of cold neutrons at 77 and 300 K (Knorr 1966) and at 22 C (Zhitarev 1981): 0.98 to 0.99 of NCrystal", "source": "EXFOR 22505002, 22505003, 41323004", "access": "open" },
+  { "data": "total cross section, other sets (Seppi 1958, Malik 1970, Grabcev 1979 single crystal)", "source": "EXFOR 11791002, 10501012, 30528004", "access": "open" },
+  { "data": "total cross section above 1.5 eV, single crystals and metal (Dritter 1966, Mook 1990, Harvey 1998), only partly in range and with resonance interference above 10 eV", "source": "EXFOR 20936002, 20936003, 13731003, 14234002, 14234003", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Cu-001", "access": "open" },
+  { "data": "measured room temperature B (recommended average of diffraction measurements)", "source": "Butt, Bashir, Willis and Heger 1988, Acta Cryst A 44, 396, Table 1", "access": "open" },
+  { "data": "phonon frequencies at 49 and 298 K by inelastic neutron scattering (source of the VDOS)", "source": "Nicklow et al. 1967, Phys Rev 164, 922", "access": "paper" }
+ ]
+}

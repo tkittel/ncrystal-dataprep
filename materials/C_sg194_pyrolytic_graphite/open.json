@@ -1,0 +1,41 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Trucano Chen, Structure of graphite by neutron diffraction, Nature 1975",
+   "publication": "P. Trucano and R. Chen, \"Structure of graphite by neutron diffraction\", Nature 258 (1975) 136-137, https://doi.org/10.1038/258136a0",
+   "need": "Source of the structure and of the only measured uij (COD 9011577: U11 0.0031, U33 0.016 and 0.017 Aa^2): temperature, sample (natural crystals), extinction and stacking fault corrections, uncertainties, and whether the two sites really differ.",
+   "open_access": false
+  },
+  {
+   "search": "Chen Trucano, Comparisons of atomic thermal motions for graphite at 300 K based on X-ray, neutron, and phonon-spectrum data, Acta Cryst A 1978",
+   "publication": "R. Chen and P. Trucano, \"Comparisons of atomic thermal motions for graphite at 300 K based on X-ray, neutron, and phonon-spectrum data\", Acta Crystallographica Section A 34 (1978) 979-982, https://doi.org/10.1107/S0567739478002004",
+   "need": "Measured in-plane and out-of-plane mean squared displacements at 300 K (tables), and those from phonon spectra, to check the shape of the uij and the msd of the VDOS of the file (0.00587 Aa^2 at 293 K, 21-24% below the Ueq of COD 9011577).",
+   "open_access": false
+  },
+  {
+   "search": "Ludsteck, Bestimmung der Aenderung der Gitterkonstanten und des anisotropen Debye-Waller-Faktors von Graphit mittels Neutronenbeugung, Acta Cryst A 1972",
+   "publication": "A. Ludsteck, \"Bestimmung der Änderung der Gitterkonstanten und des anisotropen Debye-Waller-Faktors von Graphit mittels Neutronenbeugung\", Acta Crystallographica Section A 28 (1972) 59-65, https://doi.org/10.1107/S0567739472000130",
+   "need": "Anisotropic Debye-Waller factors (B11, B33 or U11, U33) of graphite by neutron diffraction at several temperatures (tables): second measured source for the anisotropy, and how its shape changes with temperature.",
+   "open_access": false
+  },
+  {
+   "search": "Nicklow Wakabayashi Smith, Lattice dynamics of pyrolytic graphite, Phys Rev B 1972",
+   "publication": "R. Nicklow, N. Wakabayashi and H. G. Smith, \"Lattice Dynamics of Pyrolytic Graphite\", Physical Review B 5 (1972) 4951-4962, https://doi.org/10.1103/PhysRevB.5.4951",
+   "need": "Measured phonon frequencies (tables) and the frequency distribution or force-constant model fitted to them, to validate the low-energy part of the VDOS (interlayer and bending modes), which sets U33 and the inelastic cross section below the Bragg cut-off.",
+   "open_access": false
+  },
+  {
+   "search": "DeSorbo Tyler, The specific heat of graphite from 13 to 300 K, J Chem Phys 1953",
+   "publication": "W. DeSorbo and W. W. Tyler, \"The Specific Heat of Graphite from 13° to 300°K\", The Journal of Chemical Physics 21 (1953) 1660-1663, https://doi.org/10.1063/1.1698640",
+   "need": "Measured Cp of graphite below 100 K (tables), where NIST-JANAF has no values, to test the low-energy part of the VDOS (harmonic Cv of the file is 1.6% below JANAF at 100 K).",
+   "open_access": false
+  },
+  {
+   "search": "Hawari Gillette, Inelastic thermal neutron scattering cross sections for reactor-grade graphite, Nuclear Data Sheets 2014",
+   "publication": "A. I. Hawari and V. H. Gillette, \"Inelastic Thermal Neutron Scattering Cross Sections for Reactor-grade Graphite\", Nuclear Data Sheets 118 (2014) 176-178, https://doi.org/10.1016/j.nds.2014.04.030",
+   "need": "How the VDOS of the ENDF/B-VIII.0 crystalline graphite evaluation (tsl-crystalline-graphite.leapr, used by the file) was calculated (code, functional, cell, treatment of the interlayer binding), to cite it in the header and judge its low-energy part.",
+   "open_access": false
+  }
+ ],
+ "questions": []
+}
