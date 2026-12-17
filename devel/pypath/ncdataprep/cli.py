@@ -35,6 +35,7 @@ from . import (
     nctest,
     paths,
     report,
+    status,
     tools,
 )
 
@@ -108,6 +109,10 @@ def main():
                                              'matching data files, as notes '
                                              'for their materials' ) )
     s.add_argument( 'files', nargs = '+', help = 'data files of NCrystal' )
+    s = sub.add_parser( 'status', help = ( 'state of all materials, papers'
+                                           ' wanted and questions' ) )
+    s.add_argument( '--papers', metavar = 'FILE', help = (
+        'write the papers wanted by all materials, one search per line' ) )
     s = sub.add_parser( 'sizes', help = ( 'git history size of materials '
                                           '(all if none given)' ) )
     s.add_argument( 'materials', nargs = '*' )
@@ -137,6 +142,8 @@ def main():
         if args.patterns:
             exfor.search( args.patterns, process = args.process,
                           emax = args.emax )
+    elif args.mode == 'status':
+        status.status( papers = args.papers )
     elif args.mode == 'mpsearch':
         mpsearch.run( args.files )
     elif args.mode == 'sizes':

@@ -66,7 +66,7 @@ equilibrium temperature of 2052K for the martensitic transition).
 - COD 1528988: K. R. Whittle et al., J. Solid State Chem. 179, 512
   (2006). Old file, compared.
 - R. E. Hann, P. R. Suitch, J. L. Pentecost, J. Am. Ceram. Soc. 68,
-  C-285 (1985): not read (PAPERS_WANTED.md), values from Table 1 of
+  C-285 (1985): not read (open.json), values from Table 1 of
   Pathak et al. 2020 (and Zhao and Vanderbilt 2002). Compared.
 - COD 4001331: S. J. Henderson et al., Chem. Mater. 19, 1712 (2007).
   Compared.

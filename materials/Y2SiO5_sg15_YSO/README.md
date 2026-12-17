@@ -145,7 +145,7 @@ curves.
 - VDOS curves of the file or of the current phonondb entry (20-25%
   smaller msd at 293K): for the maintainer.
 - No modern refinement with positions and displacements, and no heat
-  capacity below 470K, were found (see PAPERS_WANTED.md).
+  capacity below 470K, were found (see open.json).
 - Melting point (2343K) and the X1 to X2 transition (about 1190C) are not
   verified against a primary source. Sun et al. 2009 quote a melting
   point of 1950C (2223K) from Levin et al. 1969, and about 1173K for the

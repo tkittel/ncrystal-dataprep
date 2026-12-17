@@ -1,0 +1,12 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Lattice Dynamics of Rutile, Traylor Smith Nicklow Wilkinson",
+   "publication": "J. G. Traylor, H. G. Smith, R. M. Nicklow, M. K. Wilkinson, Phys. Rev. B 3 (1971) 3457, doi:10.1103/PhysRevB.3.3457",
+   "need": "measured dispersion tables (300K), to check the scaling of the TA modes branch by branch: only in figures (Figs. 5, 6), Table V has frequencies at symmetry points (TA at X, Z, M within 0.3% of Lan et al. 2015)"
+  }
+ ],
+ "questions": [
+  "Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled phonondb (0.0119)? Old curves give 0.0166. MD at 300K with a universal machine-learned potential (MACE-MP-0b3, about 4 h) gets the TA band and Ti msd without a fit, but its optical modes are 4% soft: a candidate, not proposed. Its tools are pip installed (`build/tools/mlip`), not yet pinned in `tools.yml`: adopt?"
+ ]
+}

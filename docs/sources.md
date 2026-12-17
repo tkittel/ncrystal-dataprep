@@ -44,7 +44,7 @@ its comments.
   tabulated.
 - Own DFT (e.g. phonopy with a plane wave code): realistic for small cells
   on 4 cores. Larger ones can be run on bigger machines by the maintainer:
-  prepare the inputs, note it in STATUS.md, and do those materials last.
+  prepare the inputs, note it in `open.json`, and do those materials last.
 - **Euphonic** (spectra from force constants): to compare with inelastic
   neutron scattering data.
 

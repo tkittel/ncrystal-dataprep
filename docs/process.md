@@ -8,8 +8,9 @@ was done and why.
 ## Roles
 
 - **Maintainer** (a human): decides, and checks in now and then. Anything
-  needing a decision is collected for the next check-in (and noted in
-  [STATUS.md](../STATUS.md)). While the maintainer is away, work goes on
+  needing a decision is collected for the next check-in (in `questions` of
+  the material's `open.json`, or in [STATUS.md](../STATUS.md) when it
+  concerns several materials or the repository). While the maintainer is away, work goes on
   with other agreed materials. During a discussion, the manager answers
   and waits.
 - **Manager** (an AI agent): keeps the overview, writes the specification
@@ -99,7 +100,7 @@ was done and why.
      `uij` into `output/` (not used in the data files yet, as NCMAT has
      no format for it: keep them ready for a quick rerun once it has).
    - Large calculations (more than about an hour on 4 cores) are left for
-     later: note in STATUS.md what is needed.
+     later: note in `open.json` what is needed.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included):
      - msd per element against measured `uij` (diffraction at several
@@ -122,7 +123,7 @@ was done and why.
      option. Its curves are then one more candidate, judged as above.
    - Measured data only shown in figures can be digitised from the PDF
      with `fetch.digitised` (traced automatically, with provenance). Say
-     so in the README, and in STATUS.md. Never digitise by eye.
+     so in the README, and in `open.json`. Never digitise by eye.
 
 6. **Produce** the data file with `scripts/produce.py`, using
    `NCMATComposer`, from `input/` and `output/` only. Missing composer
@@ -164,15 +165,21 @@ was done and why.
   worker requested are in. A request for "any measurement of X" counts as
   done only when it names a real publication that has been obtained, or
   when the maintainer drops it.
+- A material is ready for review by the maintainer (`ready_for_review`
+  in `material.toml`) only when its `papers_wanted` is empty, a worker has
+  checked it again against the current version of this file and brought
+  it up to date, and its questions for the maintainer are in `open.json`.
+  It is signed off (`signed_off`) only after that.
 - Never rename a data file: add misspelt names to
   [FILE_NAMES.md](../FILE_NAMES.md).
 - Mistakes found in COD, AMCSD, Materials Project or other sources go into
   [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md), with the evidence.
-- Papers we need but do not have go into [PAPERS_WANTED.md](../PAPERS_WANTED.md),
-  with what we need from them. Meanwhile, go on with what is possible.
+- Papers we need but do not have go into `papers_wanted` of the
+  material's `open.json`, with what we need from them. Meanwhile, go on
+  with what is possible.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
-  STATUS.md for the maintainer).
+  `questions` of `open.json` for the maintainer).
 - A new VDOS is a decision for the maintainer. Until it is taken, the
   data file keeps the old curves, and the proposed ones stay in
   `output/` and in the plots and README.

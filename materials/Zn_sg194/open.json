@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Anharmonicity of lattice vibrations in zinc by elastic neutron scattering, Merisalo Larsen",
+   "publication": "Merisalo and Larsen, Acta Cryst. A 33 (1977) 351",
+   "need": "neutron U11, U33 of Zn at 295K (U33/U11 2.25-2.55, as quoted by Nuss et al. 2010), to check the X-ray values of J. Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309"
+  },
+  {
+   "search": "On antisymmetric atomic vibrations in zinc, Merisalo Larsen",
+   "publication": "Merisalo and Larsen, Acta Cryst. A 35 (1979) 325",
+   "need": "neutron U11, U33 of Zn at 295K (U33/U11 2.25-2.55, as quoted by Nuss et al. 2010), to check the X-ray values of J. Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309"
+  }
+ ],
+ "questions": [
+  "Zn: take the produced file (old VDOS with the measured uij of Nuss 2010, unpark), or scale the curves by 0.97 (JANAF entropy, msd 5-8% low)?"
+ ]
+}

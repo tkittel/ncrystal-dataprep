@@ -199,7 +199,7 @@ capacity (Ca-020).
 ## Open issues
 
 - New dynamics needed: a stable phonon calculation, or INS data (e.g. a
-  measured VDOS) to validate one (`PAPERS_WANTED.md`).
+  measured VDOS) to validate one (`open.json`).
 
 ## References
 

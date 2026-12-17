@@ -1,0 +1,27 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Neutron diffraction study of magnesium fluoride single crystals, Vidal-Valat Vidal Zeyen Kurki-Suonio",
+   "publication": "G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584, doi:10.1107/S0567740879007184",
+   "need": "temperature of the neutron measurement (its uij are quoted in Table 2 of J. P. Vidal et al., Acta Cryst. A 37 (1981) 826, doi:10.1107/S0567739481001824)"
+  },
+  {
+   "search": "Neutron transmission of single-crystal magnesium fluoride, Barker Mildner Rodriguez Thiyagarajan",
+   "publication": "J.G. Barker et al., J. Appl. Cryst. 41 (2008) 1003, doi:10.1107/S0021889808032858",
+   "need": "single crystal total cross sections at 293 and 77K in numbers: only in figures (Figs. 2, 3, 5), Table 3 has only the long-wavelength slopes and a fit"
+  },
+  {
+   "search": "Kahn Trotin Gribier Benoit 1968 MgF2 paper in Neutron Inelastic Scattering, proceedings of the IAEA symposium in Copenhagen",
+   "publication": "R. Kahn et al., Proc. 4th IAEA Symp. Neutron Inelastic Scattering (1968), vol. I, p. 289",
+   "need": "measured phonon dispersion and lattice dynamics of MgF2, to check the VDOS curves (the neutron Ueq of Vidal-Valat et al. 1979 are 16% (F) and 23% (Mg) below the msd of the file at 293K)"
+  },
+  {
+   "search": "Lattice dynamics of magnesium fluoride, Almairac Benoit",
+   "publication": "Almairac and Benoit, J. Phys. C 7 (1974) 2614",
+   "need": "measured phonon dispersion and lattice dynamics of MgF2, to check the VDOS curves (the neutron Ueq of Vidal-Valat et al. 1979 are 16% (F) and 23% (Mg) below the msd of the file at 293K)"
+  }
+ ],
+ "questions": [
+  "MgF2: uij shapes from phonondb (used), confirmed by the neutron uij of Vidal-Valat et al. 1979. Measured Ueq 18-24% below the msd of the VDOS, but the long-wavelength cross section of Barker et al. 2008 is 6% above the model at 293K: curves kept."
+ ]
+}

@@ -229,6 +229,6 @@ sources, and no validation plot definition (see above).
   and Brockhouse (right entropy near room temperature, too soft below
   200K), or scale the old curve to the entropy at 293K (empirical). A
   decision for the maintainer, together with K_sg229.
-- Any measured Debye-Waller factor of Rb (PAPERS_WANTED.md): the only
+- Any measured Debye-Waller factor of Rb (open.json): the only
   values found (Sears and Shelley 1991, Peng et al. 1996) are calculated
   from the 120K curve.

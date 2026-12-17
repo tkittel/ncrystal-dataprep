@@ -43,7 +43,7 @@ used. It agrees with Zintl and Harder within their uncertainty (they may
 give kX units: 4.085 kX would be 4.093 Aa, less likely). The value of COD
 9008668 is 1.4% below all measurements of LiH and even below LiD (listed
 in UPSTREAM_ERRORS.md, book not checked). A modern measurement with a DOI
-(Anderson et al. 1970) could not be read (PAPERS_WANTED.md).
+(Anderson et al. 1970) could not be read (open.json).
 
 Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
 
@@ -117,7 +117,7 @@ At 293K: Vidal and Vidal-Valat 1986 0.0217, Calder et al. 1962 0.0227,
 file 0.0262 (+16 to 21%), phonondb 0.0227. At 20K (extrapolated by
 Boronat et al. from Vidal's 93-293K data) 0.0186, below the INS value.
 The original paper (also with Li values) could not be read
-(PAPERS_WANTED.md).
+(open.json).
 
 Heat capacity and entropy against NIST-JANAF (per mol of atoms, 100 to
 900K). The lower panel gives the change of all phonon energies which would
@@ -156,7 +156,7 @@ curves.
   capacity, entropy and 20K moments) or of phonondb (H msd at 293K as
   measured by neutron diffraction, no low-energy noise).
 - Vidal and Vidal-Valat 1986 (Li and H Debye-Waller factors) and Anderson
-  et al. 1970 (cells of LiH and LiD) could not be read (PAPERS_WANTED.md).
+  et al. 1970 (cells of LiH and LiD) could not be read (open.json).
 - A total cross section measurement of LiH (Li-7 enriched) would be a good
   validation of the H dynamics. None was found.
 

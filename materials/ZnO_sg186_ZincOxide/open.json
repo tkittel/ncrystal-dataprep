@@ -1,0 +1,22 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Anharmonic thermal vibrations in ZnO, Kihara Donnay",
+   "publication": "K. Kihara and G. Donnay, Can. Mineral. 23 (1985) 647",
+   "need": "what the displacements of COD 9004178/9004179 are (see UPSTREAM_ERRORS.md)"
+  },
+  {
+   "search": "Atomic displacement, anharmonic thermal vibration, expansivity and pyroelectric coefficient thermal dependences in ZnO, Albertsson Abrahams Kvick",
+   "publication": "J. Albertsson, S. C. Abrahams and A. Kvick, Acta Cryst. B 45 (1989) 34, doi:10.1107/S0108768188010109",
+   "need": "measured displacements of Zn and O versus temperature (X-ray and neutron), to check the msd of the VDOS curves (Zn 28-33% above the X-ray Ueq of COD 2300112 and 2300450)"
+  },
+  {
+   "search": "u parameters for the wurtzite structure of ZnS and ZnO using powder neutron diffraction, Kisi Elcombe",
+   "publication": "E. H. Kisi and M. M. Elcombe, Acta Cryst. C 45 (1989) 1867, doi:10.1107/S0108270189004269",
+   "need": "measured displacements of Zn and O versus temperature (X-ray and neutron), to check the msd of the VDOS curves (Zn 28-33% above the X-ray Ueq of COD 2300112 and 2300450)"
+  }
+ ],
+ "questions": [
+  "ZnO: VDOS 4.4% soft by entropy, Zn msd 28-33% above X-ray values. Kept until the neutron ADPs (papers wanted) can be read."
+ ]
+}

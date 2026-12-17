@@ -1,0 +1,12 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Electron density distribution and bond critical point properties for forsterite, Mg2SiO4, determined with synchrotron single crystal X-ray diffraction data, Kirfel Lippmann Blaha Schwarz Cox Rosso Gibbs",
+   "publication": "A. Kirfel et al., Phys. Chem. Miner. 32 (2005) 301, doi:10.1007/s00269-005-0468-5",
+   "need": "U23 of O3 (see UPSTREAM_ERRORS.md) and the temperature of the measurement"
+  }
+ ],
+ "questions": [
+  "ZrO2, Mg2SiO4: VDOS kept, but the current phonondb curves fit the measured entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`."
+ ]
+}

@@ -22,6 +22,7 @@
 
 """The materials in materials/, and running their scripts."""
 
+import json
 import os
 import subprocess
 import tomllib
@@ -39,7 +40,8 @@ class Material:
         unknown = set(cfg) - { 'stdlib', 'slow', 'quick', 'patchid',
                                'changelog', 'nctest_reason', 'parked',
                                'old_versions', 'unchanged',
-                               'report_temps', 'signed_off' }
+                               'report_temps', 'ready_for_review',
+                               'signed_off' }
         if unknown:
             raise SystemExit( f'{self.dir}/material.toml: unknown keys '
                               + ', '.join( sorted(unknown) ) )
@@ -55,6 +57,9 @@ class Material:
         self.old_versions = cfg.get( 'old_versions' )
         # Why the data file stays as it is (validation data is still made):
         self.unchanged = cfg.get( 'unchanged' )
+        # Date the material was ready for review by the maintainer (papers
+        # in, checked again against docs/process.md, questions in open.json):
+        self.ready_for_review = cfg.get( 'ready_for_review' )
         # Date the maintainer signed off on the material (only then is it
         # delivered):
         self.signed_off = cfg.get( 'signed_off' )
@@ -74,6 +79,19 @@ class Material:
             print( f'>>> {self.name}: {s}', flush = True )
             subprocess.run( [ str(paths.venv_python), '-B', f'scripts/{s}' ],
                             cwd = self.dir, env = env, check = True )
+
+OPEN_PAPER_KEYS = ( 'search', 'publication', 'need' )
+
+def load_open( d ):
+    # Papers wanted and questions for the maintainer of the material folder
+    # d, from its open.json (empty if none).
+    f = d / 'open.json'
+    o = json.loads( f.read_text() ) if f.exists() else {}
+    return o.get( 'papers_wanted', [] ), o.get( 'questions', [] )
+
+def all_dirs():
+    # All material folders, with or without a worker started.
+    return sorted( d for d in paths.materials.iterdir() if d.is_dir() )
 
 def names():
     return sorted( d.name for d in paths.materials.iterdir()

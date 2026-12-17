@@ -1,0 +1,27 @@
+{
+ "papers_wanted": [
+  {
+   "search": null,
+   "publication": null,
+   "need": "a modern refinement of X2 Y2SiO5 (positions and anisotropic displacements, e.g. from a scintillator or laser crystal study): positions and uij to check the DFT ones and the VDOS curves (file msd 20-25% above phonondb)"
+  },
+  {
+   "search": "Thermal Expansion of Y2SiO5 Single Crystals, O'Bryan Gallagher Berkstresser",
+   "publication": "O'Bryan et al., J. Am. Ceram. Soc. 71 (1988) C42",
+   "need": "single crystal cell of X2 Y2SiO5 (V 0.5% below the 1970 cell of the file, as quoted by Mirzai et al. 2021), and positions if given"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement of the heat capacity of Y2SiO5 below about 450K: to choose between the VDOS curves of the file and of phonondb (their Cv differ by less than 0.5% above 470K, where the data of Z. Sun et al., J. Eur. Ceram. Soc. 29 (2009) 551 start)"
+  },
+  {
+   "search": "Czochralski growth of rare-earth orthosilicates (Ln2SiO5), Brandle Valentino Berkstresser",
+   "publication": "C. D. Brandle et al., J. Cryst. Growth 79 (1986) 308, doi:10.1016/0022-0248(86)90454-9",
+   "need": "melting point (2343K in the file, literature 1950-2070C)"
+  }
+ ],
+ "questions": [
+  "Y2SiO5: VDOS of the file kept. The current phonondb curves (PBEsol) have the same shape but give 20-25% smaller msd at 293K. No measurements to decide. Both are in `output/`."
+ ]
+}

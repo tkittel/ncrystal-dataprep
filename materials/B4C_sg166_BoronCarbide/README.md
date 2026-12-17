@@ -168,4 +168,4 @@ phonondb VDOS curves.
   real boron carbide (B11C icosahedra, C-B-C chains, disorder), which needs
   partly occupied sites.
 - A modern measured cell of B4C (Aselage and Tissot 1992,
-  PAPERS_WANTED.md) to replace the 1943 values.
+  open.json) to replace the 1943 values.

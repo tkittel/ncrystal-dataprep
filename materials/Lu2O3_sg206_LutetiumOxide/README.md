@@ -38,7 +38,7 @@ Zych, "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu - Single Crystal
 Structure, Morphology Control and Radioluminescence Efficiency", Materials
 7 (2014) 7059 (CC BY), refine a single crystal (R1 0.0287) and give the
 distances (Table 2) but not the coordinates, which are deposited at FIZ
-Karlsruhe (CSD 428012, PAPERS_WANTED.md) and not in COD. Their distances
+Karlsruhe (CSD 428012, open.json) and not in COD. Their distances
 against those of the new file:
 
 | | Lu(8b)-O | Lu(24d)-O |
@@ -222,7 +222,7 @@ Cp of Justice et al. 1969 (`results/datalib/`).
 ## Open issues
 
 - Positions from DFT: the refined coordinates of Zeler et al. (deposited
-  CIF) would replace them (PAPERS_WANTED.md).
+  CIF) would replace them (open.json).
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176): only noted in the header. A tabulated absorption
   would need a change in NCrystal.

@@ -174,7 +174,7 @@ there are no measured total cross sections.
 ## Open issues
 
 - Measured Debye-Waller factors to check the msd of the curves (see
-  PAPERS_WANTED.md).
+  open.json).
 - Keep the curves of the file or take those of the shell model of Buyers
   1967 (or of phonondb): a choice for the maintainer, the default (keep)
   was taken.

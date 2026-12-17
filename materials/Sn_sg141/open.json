@@ -1,0 +1,28 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Direct determination of the phonon density of states in β-Sn, Barla Rüffer Chumakov Metge Plessel Abd-Elmeguid",
+   "publication": "A. Barla et al., Phys. Rev. B 61 (2000) R14881, doi:10.1103/PhysRevB.61.R14881",
+   "need": "their measured phonon DOS of beta-Sn (nuclear inelastic scattering), if tabulated, to choose between the old (theory) and new (Materials Project) VDOS curves"
+  },
+  {
+   "search": "Anisotropy of the Mössbauer Effect in β-Sn under Pressure and the Lattice Dynamics, Opalenko Kornilova",
+   "publication": "N. A. Opalenko and Yu. I. Kornilova, Phys. Status Solidi B 150 (1988) 25, doi:10.1002/pssb.2221500104",
+   "need": "Mossbauer f along [001] and [100] and the msd derived, to check the uij (U33/U11=1.13)"
+  },
+  {
+   "search": "The Debye temperature of nanocrystalline β-Sn measured by x-ray diffraction, Hong Ahn Fultz",
+   "publication": "H. Hong, C. C. Ahn and B. Fultz, J. Mater. Res. 10 (1995) 2408, doi:10.1557/JMR.1995.2408",
+   "need": "how their Debye temperature (161K, msd 30% below the VDOS curves) was obtained"
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measured anisotropic displacements (U11, U33) of beta-Sn near room temperature (single crystal X-ray or neutron): to check the uij and the msd of the VDOS curve (0.0199 Aa^2 at 293K)"
+  }
+ ],
+ "questions": [
+  "Sn: the VDOS of the file (Brovman and Kagan 1966 theory) has phonon energies 7.8% below the measured entropy, a new one from the force constants of mp-84 3.5% above (msd at 293K 0.0260 against 0.0199, from the entropy about 0.022). Use the new one with its uij, or keep the old? Not signed off until decided.",
+  "Sn: cold-neutron cross sections (Palevsky, Zhitarev, Knopf) suggest an absorption cross section of about 0.55 b instead of 0.626 b."
+ ]
+}

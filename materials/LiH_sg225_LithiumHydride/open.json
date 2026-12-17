@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Accurate Debye–Waller factors of 7LiH and 7LiD by neutron diffraction at three temperatures, Vidal Vidal-Valat",
+   "publication": "J. P. Vidal and G. Vidal-Valat, Acta Cryst. B 42 (1986) 131, doi:10.1107/S0108768186098476",
+   "need": "measured Debye-Waller factors of Li and H in 7LiH at three temperatures (only the H values are known, as quoted by Boronat et al. 2004)"
+  },
+  {
+   "search": "Isotopic effects on the thermal expansion of lithium hydride, Anderson Nasise Philipson Pretzel",
+   "publication": "J. L. Anderson, J. Nasise, K. Philipson and F. E. Pretzel, J. Phys. Chem. Solids 31 (1970) 613, doi:10.1016/0022-3697(70)90195-2",
+   "need": "lattice parameters of LiH and LiD versus temperature, a citable room temperature value with a DOI"
+  }
+ ],
+ "questions": [
+  "LiH: VDOS kept (good Cv, entropy and 20K INS moments), but its H msd at 293K is 16-21% above diffraction (noise below 10 meV). phonondb agrees with that msd but not with Cv. Variant in `output/`."
+ ]
+}

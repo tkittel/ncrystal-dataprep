@@ -170,6 +170,6 @@ Alcock et al. 1993 (id `alcock1993_Ba`).
 
 - Debye model or the old curve: for the maintainer (see Dynamics).
 - A VDOS curve from the Born-von Karman force constants of Mizuki et al.
-  1985 (PAPERS_WANTED.md).
+  1985 (open.json).
 - The source of a=5.025 Aa in Wyckoff 1963 (0.24% larger than Hirst et
   al. 1956).

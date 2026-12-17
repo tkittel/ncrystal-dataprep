@@ -1,0 +1,18 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Debye–Waller Factors and Absorptive Scattering Factors of Elemental Crystals supplement, Peng Ren Dudarev Whelan",
+   "publication": "supplement of L.-M. Peng et al., Acta Cryst. A52 (1996) 456 (IUCr deposit ZH0008)",
+   "need": "B of fcc and bcc Ca up to 1000K (the paper itself has 75 to 295K only, Tables 13, 14)"
+  },
+  {
+   "search": "Coefficients of thermal expansion for face-centered cubic and body-centered cubic calcium, Bernstein Smith",
+   "publication": "B. T. Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419, doi:10.1107/S0365110X59001268",
+   "need": "cells of fcc and bcc Ca against temperature (or expansion coefficients), and the purity of the sample"
+  }
+ ],
+ "questions": [
+  "Ca_sg229_Calcium-gamma: the phase exists only from 716 to 1115K. Add `@TEMPERATURE default 740`, so the file works without a temp parameter? (No library file uses that section yet.)",
+  "Ca_sg229_Calcium-gamma: VDOS from the 726K force constants of Heiroth 1986 (the DOS behind the Debye temperature) in `output/`: adopt, or keep the Debye model?"
+ ]
+}

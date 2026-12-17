@@ -203,7 +203,7 @@ capacity (H-057).
   of Desgranges 1996 (static disorder of the natural crystal, or
   systematic errors) is not known.
 - A stable phonon calculation, or INS data, would settle the dynamics
-  (`PAPERS_WANTED.md`).
+  (`open.json`).
 
 ## References
 

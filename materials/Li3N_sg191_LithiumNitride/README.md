@@ -167,7 +167,7 @@ capacity (up to 1000K) and the phonondb VDOS curves.
   model.
 - The displacements of Schulz and Schwarz 1978 and the low temperature
   heat capacity of Osborne and Flotow 1978 were not read
-  (`PAPERS_WANTED.md`).
+  (`open.json`).
 
 ## References
 

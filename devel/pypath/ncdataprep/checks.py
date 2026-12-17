@@ -80,7 +80,8 @@ def _check_provenance( mdir, errors ):
             errors.append( f'{pf}: {f}: unknown terms {e.get("terms")}' )
 
 def _check_material( m, errors ):
-    allowed = set( materials.SUBDIRS ) | { 'material.toml', 'README.md' }
+    allowed = set( materials.SUBDIRS ) | { 'material.toml', 'README.md',
+                                           'open.json' }
     for f in m.dir.iterdir():
         if f.name not in allowed:
             errors.append( f'unexpected in {m.dir}: {f.name}' )
@@ -106,39 +107,48 @@ def _check_material( m, errors ):
         errors.append( f'{m.dir}: unchanged, but has a data file in results/' )
     if m.patchid is not None and not m.changelog:
         errors.append( f'{m.dir}: patchid needs changelog' )
-    date = re.fullmatch( r'\d{4}-\d\d-\d\d', str( m.signed_off ) )
+    for k in ( 'ready_for_review', 'signed_off' ):
+        v = getattr( m, k )
+        if v is not None and not re.fullmatch( r'\d{4}-\d\d-\d\d', str(v) ):
+            errors.append( f'{m.dir}: {k} needs a date (YYYY-MM-DD)' )
     neither = m.patchid is None and not m.unchanged
-    if m.signed_off is not None and ( not date or neither ):
-        errors.append( f'{m.dir}: signed_off needs a date (YYYY-MM-DD) and a'
+    if m.signed_off is not None and ( m.ready_for_review is None or neither ):
+        errors.append( f'{m.dir}: signed_off needs ready_for_review, and a'
                        ' patchid or unchanged' )
+    if m.ready_for_review is not None and materials.load_open( m.dir )[0]:
+        errors.append( f'{m.dir}: ready_for_review, but papers are wanted' )
     _check_provenance( m.dir, errors )
+    _check_open( m.dir, errors )
     size = sum( f.stat().st_size for f in m.dir.rglob('*') if f.is_file() )
     if size > _max_material_bytes:
         errors.append( f'{m.dir}: {size/1e6:.1f} MB (rough limit: '
                        f'{_max_material_bytes/1e6:.0f} MB)' )
 
-def _check_papers( errors ):
-    # The Papers column of the materials in STATUS.md must match the open
-    # requests in PAPERS_WANTED.md.
-    n = {}
-    for ln in ( paths.repo / 'PAPERS_WANTED.md' ).read_text().splitlines():
-        c = ln.split( '|' )
-        if len( c ) > 2 and c[1].strip() not in ( 'Material', '' ) \
-           and not set( c[1].strip() ) <= set( '-' ):
-            for name in c[1].split( ',' ):
-                n[name.strip()] = n.get( name.strip(), 0 ) + 1
-    rows = re.findall( r'^\| *([^ |]+) *\|[^|]*\| *([^|]*?) *\|',
-                       ( paths.repo / 'STATUS.md' ).read_text(), re.MULTILINE )
-    names = { m.name for m in materials.load() }
-    for name, papers in rows:
-        if name not in names:
-            continue
-        want = f'{n[name]} missing' if n.get( name ) else 'all in'
-        if papers != want:
-            errors.append( f'STATUS.md: Papers of {name} is "{papers}", but'
-                           f' PAPERS_WANTED.md gives "{want}"' )
-    for name in sorted( names - { r[0] for r in rows } ):
-        errors.append( f'STATUS.md: no row for {name}' )
+def _check_open( d, errors ):
+    # Syntax and fields of the open.json of a material folder d.
+    f = d / 'open.json'
+    if not f.exists():
+        return
+    try:
+        o = json.loads( f.read_text() )
+    except json.JSONDecodeError as e:
+        errors.append( f'{f}: {e}' )
+        return
+    if not isinstance( o, dict ) or set( o ) - { 'papers_wanted',
+                                                 'questions' }:
+        errors.append( f'{f}: only papers_wanted and questions allowed' )
+        return
+    for p in o.get( 'papers_wanted', [] ):
+        if not isinstance( p, dict ) or \
+           set( p ) != set( materials.OPEN_PAPER_KEYS ) or \
+           not isinstance( p['need'], str ) or not p['need'] or \
+           ( p['search'] is None ) != ( p['publication'] is None ):
+            errors.append( f'{f}: papers_wanted entries need search,'
+                           ' publication (both null if not yet known) and'
+                           f' need: {p}' )
+    for q in o.get( 'questions', [] ):
+        if not isinstance( q, str ) or not q:
+            errors.append( f'{f}: questions must be texts: {q}' )
 
 def _ruff( errors ):
     ruff = paths.venv / 'bin' / 'ruff'
@@ -158,10 +168,12 @@ def check():
     for d in sorted( paths.materials.iterdir() ):
         # Folders not yet started by a worker hold only input for it:
         if d.is_dir() and not ( d / 'material.toml' ).exists():
-            if any( f.name != 'input' for f in d.iterdir() ):
+            if any( f.name not in ( 'input', 'open.json' )
+                    for f in d.iterdir() ):
                 errors.append( f'{d}: no material.toml, so only input/'
-                               ' allowed' )
+                               ' and open.json allowed' )
             _check_provenance( d, errors )
+            _check_open( d, errors )
     ids = {}
     for m in materials.load():
         _check_material( m, errors )
@@ -170,7 +182,6 @@ def check():
                 errors.append( f'patchid {m.patchid} of both {m.name} '
                                f'and {ids[m.patchid]}' )
             ids[m.patchid] = m.name
-    _check_papers( errors )
     _ruff( errors )
     days = ncsetup.age_days( tools.reviewed() )
     if days > tools.MAX_REVIEW_AGE_DAYS:

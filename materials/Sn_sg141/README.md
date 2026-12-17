@@ -173,7 +173,7 @@ in the datalib checkout (which has five of them, without Zhitarev et al.).
   the digitised theory curve (and add no uij)? Both are 4-8% off the
   entropy, in opposite directions. A measured DOS (Barla et al. 2000) or
   a temperature dependent calculation would be better (see
-  PAPERS_WANTED.md).
+  open.json).
 - The cold neutron data are 12-18% below the model (absorption). Worth
   checking the absorption cross section of Sn in NCrystal's element data
   (0.626 barn) against current evaluations.

@@ -84,7 +84,7 @@ without authors' initials. It is rewritten in the current style.
 - NIST-JANAF has no table of Y2O3 (nor of any Y compound), and Konings
   et al. 2014 (f-elements) do not cover it. Bose et al. compare with a
   JANAF curve above 300K, of the 1985 edition. No calorimetric entropy of
-  Y2O3 was found in a source that could be checked (PAPERS_WANTED.md).
+  Y2O3 was found in a source that could be checked (open.json).
 
 ## Structure
 
@@ -227,7 +227,7 @@ Validation data for ncrystal-datalib: the phonondb VDOS curves
 
 - VDOS of Bose et al. (file) or of phonondb: decision for the maintainer.
   The measured Ueq of Maslen et al. do not decide (Y favours the file, O
-  phonondb). A calorimetric S(298K) would settle it (PAPERS_WANTED.md).
+  phonondb). A calorimetric S(298K) would settle it (open.json).
   The measured neutron-weighted VDOS of Bose et al. (Fig. 2 only) could
   be digitised, but it mostly shows O, where the candidates differ less.
 - uij shapes from phonondb (used, as for the whole series) or the

@@ -178,7 +178,7 @@ and of phonondb.
   maintainer.
 - A phonon calculation at the measured cell (a=4.2685 Aa), or a measured
   VDOS in numbers (Saunders et al. 2022, Gupta et al. 2014,
-  PAPERS_WANTED.md), to replace the correction. Digitising their figures
+  open.json), to replace the correction. Digitising their figures
   would need `fetch.digitised` to read coloured curves and non-JPEG
   images.
 - The anharmonicity of the low energy modes is not modelled.

@@ -148,7 +148,7 @@ curves.
 
 - New VDOS curves, based on the measured displacements only: a decision
   for the maintainer. A heat capacity measurement would confirm it (see
-  PAPERS_WANTED.md).
+  open.json).
 - Other files with curves of the same origin (phonondb of 2018 with
   OCLIMAX, grids starting at a few meV) may have the same low energy
   excess. For YAG, MgAl2O4 and BeF2 it is smaller (msd 8-17% above

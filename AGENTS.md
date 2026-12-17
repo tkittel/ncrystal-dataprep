@@ -22,9 +22,11 @@ repositories:
 Early days: the infrastructure is being set up while the first materials
 of the standard data library are curated one by one. Read
 [docs/process.md](docs/process.md) before working on a material.
-[STATUS.md](STATUS.md) lists the state of each material, and
-[PAPERS_WANTED.md](PAPERS_WANTED.md) the publications we need the
-maintainer to get for us. [FILE_NAMES.md](FILE_NAMES.md) lists misspelt
+`ncdataprep status` lists the state of each material, with the
+publications we need the maintainer to get for us and the questions for
+the maintainer (from `open.json` of each material).
+[STATUS.md](STATUS.md) holds what concerns several materials or the
+repository. [FILE_NAMES.md](FILE_NAMES.md) lists misspelt
 data file names (renamed later, all at once), and
 [UPSTREAM_ERRORS.md](UPSTREAM_ERRORS.md) the mistakes found in COD and
 other sources (reported later, all at once).
@@ -53,6 +55,7 @@ other sources (reported later, all at once).
 ./devel/bin/ncdataprep run --full MAT  # full rerun: also the slow scripts (downloads, phonons, ...)
 ./devel/bin/ncdataprep check           # check the repository (licence banners, layout, provenance, sizes, ruff)
 ./devel/bin/ncdataprep sizes [MAT..]   # git history size of materials
+./devel/bin/ncdataprep status [--papers FILE]  # state of all materials (FILE: papers wanted, one search per line)
 ./devel/bin/ncdataprep nctest          # NCrystal tests with the data files (signed off first): patches with reference log updates
 ./devel/bin/ncdataprep report          # build/report/report.pdf: all materials, for review (needs Chrome or Chromium)
 ./devel/bin/ncdataprep exfor LIF 3-LI-CMP   # search all of EXFOR (regexes, all must match; --update, --process, --emax)
@@ -74,6 +77,7 @@ other sources (reported later, all at once).
 materials/<name>/
   material.toml   # the scripts and the files of the standard library
   README.md       # curation notes: findings, decisions, sources, plots
+  open.json       # papers wanted and questions for the maintainer (below)
   scripts/        # all scripts (and fixups) used for this material
   input/          # files from others, unchanged, with input/provenance.json
   output/         # results of slow scripts (small enough to commit)
@@ -93,9 +97,24 @@ nctest_reason = "..."                 # if the physics changes (for refnc4d4.py)
 parked = "..."                        # why work waits (no results needed then)
 old_versions = "..."                  # why output/ was made with older versions on purpose
 unchanged = "..."                     # why the data file is kept as it is (no patchid then)
+ready_for_review = "2026-12-20"       # papers in, checked against docs/process.md, questions in open.json
 signed_off = "2026-12-24"             # set only when the maintainer signs off (only then delivered)
 report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in the report (default [ 293.15, 20 ])
 ```
+
+`open.json` (also allowed in a folder whose worker has not started, next
+to `input/`):
+
+```json
+{ "papers_wanted": [ { "search": "title and authors, for the search box of the maintainer",
+                       "publication": "full citation with doi",
+                       "need": "what we need from it" } ],
+  "questions": [ "a question for the maintainer" ] }
+```
+
+`search` and `publication` are null for a request not yet tied to a real
+publication (e.g. "any measurement of X"). The README keeps the reasoning,
+the questions themselves are only in `open.json`.
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
   with the `ncdataprep` module importable (see `ncdataprep.matutils`).
@@ -171,7 +190,7 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   Cite the publication itself (authors, journal, year, DOI), never where a
   copy, notes or extracted tables are kept, nor anything else that is not
   public. Assume the maintainer can get any paper: when one is needed, ask
-  for it (and add it to [PAPERS_WANTED.md](PAPERS_WANTED.md)) rather than
+  for it (in `papers_wanted` of the material's `open.json`) rather than
   making do without it.
 - Never refer to commit hashes in commit messages or in texts. They only
   appear in the version records written by `record_versions`.
@@ -191,8 +210,10 @@ report_temps = [ 740, 1000 ]          # temperatures (K) of the comparisons in t
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).
 - When the maintainer asks a question or is discussing, answer it (with
-  suggestions where useful) and wait. A question is never a go-ahead. New
-  work, including subagents and long scripts, starts only on an explicit
+  suggestions where useful) and wait. A question is never a go-ahead.
+  Agreement to a point, a wording or a condition is not a go-ahead either:
+  work starts only when the maintainer says to go ahead. New work,
+  including subagents and long scripts, starts only on an explicit
   go-ahead for that work.
 
 ## AI agents: attribution

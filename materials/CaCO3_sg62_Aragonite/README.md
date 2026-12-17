@@ -55,7 +55,7 @@ Review findings, checked:
   tabulate it from 298.15 to 1000K as such) and turns into calcite on
   heating. The temperature depends on sample and heating rate. The
   statement of the review (741K, from Antao and Hassan 2010) could not be
-  checked (`PAPERS_WANTED.md`), so the header says "above about 700K".
+  checked (`open.json`), so the header says "above about 700K".
 
 ## Sources
 
@@ -168,7 +168,7 @@ and the Materials Project VDOS curves.
   scaling of the low energies like that of other materials, fitted to the
   heat capacity of Staveley and Linford, would be a further proposal.
 - The temperature of the conversion to calcite (Antao and Hassan 2010)
-  was not read (`PAPERS_WANTED.md`).
+  was not read (`open.json`).
 
 ## References
 

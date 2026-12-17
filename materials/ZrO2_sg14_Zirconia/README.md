@@ -138,7 +138,7 @@ capacity (to 1400K) and the phonondb VDOS curves.
   largest/smallest msd 3.32 at 293K) is only reproduced up to 2.93 and
   2.29 by the VDOS: the shapes are
   for 293K. Harmless, as for Y2SiO5.
-- How Whittle et al. obtained the ZrO2 structure (PAPERS_WANTED.md).
+- How Whittle et al. obtained the ZrO2 structure (open.json).
 
 ## References
 

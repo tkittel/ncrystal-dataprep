@@ -1,0 +1,13 @@
+{
+ "papers_wanted": [
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower)"
+  }
+ ],
+ "questions": [
+  "LiF, NaF: shell model VDOS fitted to measured dispersion (Dolling 1968, Buyers 1967) in `output/`. NaF: fits entropy within 0.7% (file 2-3% soft), msd 10-13% lower: adopt? LiF: about as good as the file: keep?",
+  "LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting (LO up to 80 and 50 meV, the files stop at 76 and 43 meV), with msd 5-12% lower. Switch to them? Both are in `output/` for comparison."
+ ]
+}

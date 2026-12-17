@@ -135,7 +135,7 @@ capacity (up to 700K) and the phonondb VDOS curves.
 
 - Decision: replace the VDOS curves by those of the current phonondb
   (`output/`).
-- The full text of Boher et al. 1985 was not read (`PAPERS_WANTED.md`):
+- The full text of Boher et al. 1985 was not read (`open.json`):
   the temperature series of displacements and the low temperature phase.
 
 ## References

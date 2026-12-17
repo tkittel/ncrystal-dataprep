@@ -1,0 +1,13 @@
+{
+ "papers_wanted": [
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measured Debye-Waller factor (B or msd) of Rb near room temperature: to check the msd of the VDOS curve (a 120K distribution, msd 0.176 Aa^2 at 293K)"
+  }
+ ],
+ "questions": [
+  "K, Rb: the VDOS curves are too stiff at room temperature. The measured entropies (Alcock et al. 1994) give phonon energies 11% (K) and 7% (Rb) lower at 298K, and msd 24% and 15% larger. K: Buyers and Cowley 1969 measure phonons 12% softer at 299K, curve x0.88 in `output/` (or x0.899 from the entropy). Rb: curve from the 205K force constants of Copley and Brockhouse 1973 in `output/`. Adopt?",
+  "K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are 9% above (K) and 13% below (Rb) the model, so they are left out of the validation plots."
+ ]
+}

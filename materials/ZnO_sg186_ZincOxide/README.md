@@ -112,7 +112,7 @@ by 1.045 (to match the entropy at 298K) gives 0.0076 (Zn) and 0.0070 (O):
 it removes a third of the difference for Zn. X-ray displacements can be
 biased low (thermal diffuse scattering, absorption), and those of the
 neutron study of Kisi and Elcombe (1989) and of Albertsson et al. (1989)
-could not be read (PAPERS_WANTED.md). The evidence does not make the
+could not be read (open.json). The evidence does not make the
 curves clearly wrong, so they are kept. The phonondb variant is in
 `output/` for comparison.
 
@@ -131,7 +131,7 @@ the phonondb VDOS curves.
 
 - VDOS curves about 4% too soft (entropy) with Zn msd 28-33% above X-ray
   values: worth a look with the neutron displacements of Kisi and Elcombe
-  1989 and Albertsson et al. 1989 (PAPERS_WANTED.md). A scaling of the
+  1989 and Albertsson et al. 1989 (open.json). A scaling of the
   phonon energies would be a simple fix if they confirm it.
 - The uij of COD 9004178/9004179 (UPSTREAM_ERRORS.md).
 

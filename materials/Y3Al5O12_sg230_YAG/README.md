@@ -120,7 +120,7 @@ The two refinements differ more than the two calculations. Al 24d of COD
 
 The curves are kept. `output/Y3Al5O12_sg230_YAG.ncmat` has the phonondb
 curves instead, for comparison. No heat capacity table was available
-(Konings et al. 1998 is in PAPERS_WANTED.md).
+(Konings et al. 1998 is in open.json).
 
 ## Validation
 

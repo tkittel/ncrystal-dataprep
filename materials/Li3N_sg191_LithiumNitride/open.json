@@ -1,0 +1,17 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Lithium nitride (Li3N): heat capacity from 5 to 350 K and thermochemical properties to 1086 K, Osborne Flotow",
+   "publication": "Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675",
+   "need": "measured low temperature heat capacity of Li3N, to check the VDOS curves below 298K"
+  },
+  {
+   "search": "Is there an N3− ion in the crystal structure of the ionic conductor lithium nitride (Li3N)?, Schulz Schwarz",
+   "publication": "H. Schulz, K. H. Schwarz, Acta Cryst. A 34 (1978) 999, doi:10.1107/S0567739478002041",
+   "need": "displacements of Li and N at room temperature, better than the 18 reflections of Kawada et al. 1986"
+  }
+ ],
+ "questions": [
+  "Li3N: old curves kept, no uij (phonondb unstable), mp-2251 dropped."
+ ]
+}

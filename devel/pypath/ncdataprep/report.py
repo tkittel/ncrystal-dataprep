@@ -21,7 +21,8 @@
 
 """PDF report of all materials, for review by the maintainer: STATUS.md,
 and per material its state, standard comparisons of new and old data
-files, its README.md (with its plots) and NCrystal test log changes."""
+files, NCrystal test log changes, its questions and papers wanted
+(open.json) and its README.md (with its plots)."""
 
 import datetime
 import difflib
@@ -32,7 +33,7 @@ import pathlib
 import shutil
 import subprocess
 
-from . import materials, ncsetup, paths
+from . import materials, ncsetup, paths, status
 
 _out = paths.build / 'report'
 
@@ -66,13 +67,27 @@ def _md( text, base ):
     return h
 
 def _state( m ):
+    st = status.state( m.dir ).capitalize() + '.'
     if m.parked:
-        return f'Parked: {m.parked}'
+        return f'{st} {m.parked}'
     if m.unchanged:
-        return f'Data file unchanged: {m.unchanged}'
+        return f'{st} Data file unchanged: {m.unchanged}'
     if m.patchid is not None:
-        return f'Delivered as patch 09{m.patchid:04d}. {m.changelog}'
-    return 'In progress.'
+        return f'{st} Data file patch 09{m.patchid:04d}: {m.changelog}'
+    return st
+
+def _open( m ):
+    # Questions for the maintainer and papers wanted, from open.json.
+    pw, qs = materials.load_open( m.dir )
+    out = ''
+    if qs:
+        out += '<h2>Questions for the maintainer</h2><ul>' + ''.join(
+            f'<li>{html.escape( q )}</li>' for q in qs ) + '</ul>'
+    if pw:
+        out += '<h2>Papers wanted</h2><ul>' + ''.join(
+            f'<li>{html.escape( p["publication"] or "(not yet identified)" )}'
+            f': {html.escape( p["need"] )}</li>' for p in pw ) + '</ul>'
+    return out
 
 def _files( m, f ):
     # (old, new, label of new) for a data file, or None.
@@ -187,6 +202,7 @@ def _chapter( m ):
               f'<p class="state">{html.escape( _state( m ) )}</p>' ]
     parts += [ _compare( m, f, outdir ) for f in m.stdlib if _files( m, f ) ]
     parts.append( _nctest( m ) )
+    parts.append( _open( m ) )
     readme = m.dir / 'README.md'
     if readme.exists():
         text = readme.read_text()

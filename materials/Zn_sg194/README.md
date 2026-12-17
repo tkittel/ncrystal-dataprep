@@ -116,7 +116,7 @@ rerunning DFPT.
 - Measured data to judge any new curves: the U11, U33 and entropies
   above (msd.svg, thermo.svg), and the phonon dispersion (inelastic
   neutron scattering, not yet compared).
-- Neutron U11, U33 (Merisalo and Larsen, PAPERS_WANTED.md) would check
+- Neutron U11, U33 (Merisalo and Larsen, open.json) would check
   the X-ray values, in particular the low-temperature offset.
 - Not reviewed yet: the header otherwise (title, phase range, the
   Landolt-Boernstein reference), EXFOR comparison in detail.

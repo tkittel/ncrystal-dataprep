@@ -1,0 +1,12 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Phonon dispersion curves of bcc Ba, Mizuki Chen Ho Stassis",
+   "publication": "J. Mizuki et al., Phys. Rev. B 32 (1985) 666 (measured phonon dispersion of Ba)",
+   "need": "tables of the dispersion or the Born-von Karman force constants, for a VDOS curve to replace the Debye model"
+  }
+ ],
+ "questions": [
+  "Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each README). The old curves with the new structures are in `output/`. Cu2O uses an empirical scaling of the calculation: or the unscaled MP curves (in `output/`, msd larger)?"
+ ]
+}

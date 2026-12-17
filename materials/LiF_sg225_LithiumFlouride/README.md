@@ -138,7 +138,7 @@ This carries little weight: the mean energies of the three curves agree
 within 2%, and the msd of the shell model lies between those of the file
 and phonondb (Li 1% and F 8% below the file, phonondb 5% and 12%).
 No measured Debye-Waller factors or msd of LiF with numbers were found
-(see PAPERS_WANTED.md):
+(see open.json):
 
 ![msd](results/plots/msd.svg)
 
@@ -191,7 +191,7 @@ expressible with `divide_by`), and are off above 1 eV.
 ## Open issues
 
 - Measured Debye-Waller factors to check the msd of the curves (see
-  PAPERS_WANTED.md).
+  open.json).
 - Keep the curves of the file or take those of the shell model of
   Dolling et al. 1968: a choice for the maintainer, the default (keep)
   was taken.

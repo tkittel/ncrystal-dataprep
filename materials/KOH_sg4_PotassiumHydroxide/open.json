@@ -1,0 +1,24 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzüchtung und röntgenographische Strukturbestimmung an der bei Raumtemperatur stabilen Modifikation, Jacobs Kockelkorn Tacke",
+   "publication": "H. Jacobs, J. Kockelkorn, Th. Tacke, Z. Anorg. Allg. Chem. 531 (1985) 119, doi:10.1002/zaac.19855311217",
+   "need": "atomic positions of KOH at room temperature (the file has DFT positions, O-O 3.06 Aa against 3.33-3.35 measured)"
+  },
+  {
+   "search": "Bindungsverhältnisse in kristallinen Phasen von Kaliumdeuterohydroxid, KOD, Mach Jacobs Schäfer",
+   "publication": "K. Mach, H. Jacobs, R. Schäfer, Z. Anorg. Allg. Chem. 553 (1987) 187, doi:10.1002/zaac.19875531022",
+   "need": "neutron positions and displacements of KOD at 300 and 100K: H(D) ordered or disordered, msd of D to check the VDOS"
+  },
+  {
+   "search": "Low temperature phase transition in KOH and KOD, Bastow Elcombe Howard",
+   "publication": "T. J. Bastow, M. M. Elcombe, C. J. Howard, Solid State Commun. 59 (1986) 257, doi:10.1016/0038-1098(86)90403-5",
+   "need": "cells at 293 and 77K and the low temperature structure"
+  }
+ ],
+ "questions": [
+  "KOH: H ordered as in the file (P2_1, after Ibers et al.), or disordered over two positions (P2_1/m, as later studies find)? The latter changes Bragg by about 8% and needs a rename to KOH_sg11 (with an alias).",
+  "KOH: DFT positions in the measured cell give O-O 3.06 Aa (measured 3.33-3.35). Measured positions are wanted (papers wanted).",
+  "KOH: VDOS of the file kept: too soft below 50K, within 8% of the measured Cp from 50 to 140K, 26% low at 298K (OH reorientation). The phonondb curves are stiffer (msd 26% smaller) and no better overall."
+ ]
+}

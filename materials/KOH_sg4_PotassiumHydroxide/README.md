@@ -73,7 +73,7 @@ So "0 to 500K" was wrong at both ends. 227 and 517K are in the new header.
 Ibers cell with the fractional positions of mp-626716. The DFT positions
 in the measured cell give O-O 3.061 Aa (measured 3.33-3.35), O-H 1.030
 Aa, K-O 2.775-3.141 Aa. Better positions need Jacobs et al. 1985 or the
-neutron study of KOD by Mach et al. 1987 (see PAPERS_WANTED.md).
+neutron study of KOD by Mach et al. 1987 (see open.json).
 
 The Bragg cross sections of the old file, of the AFE structure mp-642817
 and of a disordered P2_1/m variant (K, O at y=1/4, H half occupied on both
@@ -152,7 +152,7 @@ al. (per mol of atoms) and the phonondb VDOS curves.
   Bragg by about 8% and would need a rename to KOH_sg11 (see
   FILE_NAMES.md). For the maintainer.
 - DFT positions give O-O 3.06 Aa against 3.33-3.35 Aa measured.
-  Measured positions are wanted (PAPERS_WANTED.md).
+  Measured positions are wanted (open.json).
 - VDOS of the file or of phonondb: neither fits the heat capacity near
   room temperature. Kept, for the maintainer.
 

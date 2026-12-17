@@ -119,7 +119,7 @@ capacity and the phonondb VDOS curves.
 
 - Decision: replace the VDOS curves by the phonondb ones
   (`output/TiO2_sg141_Anatase.ncmat`).
-- The paper of Horn et al. 1972 was not read (`PAPERS_WANTED.md`): the
+- The paper of Horn et al. 1972 was not read (`open.json`): the
   header relies on COD for authors and sample.
 
 ## References

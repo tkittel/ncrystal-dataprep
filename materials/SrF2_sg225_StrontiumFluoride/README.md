@@ -74,7 +74,7 @@ agree with those of the current phonondb entry, analysed with phonopy
 ![msd](results/plots/msd.svg)
 
 No measured displacements could be read (the neutron study of Forsyth et
-al. 1989 is in PAPERS_WANTED.md). The curves are kept.
+al. 1989 is in open.json). The curves are kept.
 `output/SrF2_sg225_StrontiumFluoride.ncmat` has the phonondb curves
 instead, for comparison.
 
