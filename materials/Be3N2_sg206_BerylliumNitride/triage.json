@@ -41,5 +41,152 @@
   { "data": "heat capacity of alpha-Be3N2 from 20 to 315 K (adiabatic calorimetry, tabulated smoothed values and entropy)", "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049", "access": "open" },
   { "data": "heat capacity and entropy of alpha-Be3N2 (cr), 0 to 3000 K (low temperature from Justice 1967, 25 to 310 K)", "source": "NIST-JANAF table Be-061", "access": "open" },
   { "data": "isotropic displacements Be 0.0156(10), N 0.0114(11) Aa^2 (X-ray powder, 293 K), not in the COD entry", "source": "Reckeweg et al., Z. Naturforsch. B 58 (2003) 159, https://doi.org/10.1515/znb-2003-0124", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, with the file curves 0.375 meV (half their 0.75 meV grid step) below those of the current phonondb mp-18337, and computed without NAC. Against element histograms of phonopy mode sums (29^3 primitive mesh, no NAC) on the bins of the file grid, above the grid start (31.5 meV), the rms difference over the mean density is Be 20.2%, N 18.6% unshifted, Be 11.2%, N 12.2% with an offset of +0.375 meV (best offsets +0.375 and +0.40 meV), and Be 11.4%, N 12.4% for the best energy scale (1.0040 for both): the offset fits slightly better. With the offset all peaks coincide (Be 50.25, 59.25, 63.0, 71.25, 75.0, 78.75, 87.0, 93.0, 99.0, 113.25 meV, N 49.5, 59.25, 66.0, 71.25, 75.75, 87.0, 91.5, 98.25 meV on the file grid). Mean energies above 31.5 meV: Be file 78.69, phonondb 79.06, file+offset 79.06 meV, N 77.48, 77.84, 77.85 meV. Top edge at 2% of the maximum: file Be 132.2, N 131.8, phonondb 132.2, 131.9 meV without NAC, 129.8, 129.9 meV with NAC (Born charges of MP), so the file was made without NAC. The file curves are more broadened: the gap at 102 to 105 meV is filled to 22% (Be) and 15% (N) of the maximum at 102.0 meV against 2 and 3%. Weight below 31.5 meV: file Be 1.48%, N 2.06% (E^2 extension), phonondb 1.38%, 2.02%.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 20 K, Cp 0.0444 J/(K mol) (file: its curves with E^2 below 31.5 meV, as in NCrystal. phonondb: phonopy mode sums on mp-18337 without NAC, 45^3 primitive mesh, within 0.15% of 37^3 at 20 K)",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-36.9%",
+    "phonondb": "-54.7%",
+    "uncertainty": "1% below 100 K (authors' estimate, even odds), precision poorer below 50 K, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 30 K, Cp 0.147",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-35.5%",
+    "phonondb": "-51.4%",
+    "uncertainty": "1% below 100 K (authors' estimate, even odds), precision poorer below 50 K, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K, Cp 0.660",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-26.8%",
+    "phonondb": "-37.5%",
+    "uncertainty": "1% below 100 K (authors' estimate, even odds), precision poorer below 50 K, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 70 K, Cp 1.944",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-16.6%",
+    "phonondb": "-23.2%",
+    "uncertainty": "1%, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, Cp 6.218",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-8.1%",
+    "phonondb": "-11.8%",
+    "uncertainty": "0.5 to 1%, Justice (JANAF) 1.8% lower"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, Cp 6.109",
+    "source": "NIST-JANAF Be-061 (low temperature from B. H. Justice, Dow Chemical report 1967, adiabatic calorimetry 25 to 310 K)",
+    "file": "-6.4%",
+    "phonondb": "-10.2%",
+    "uncertainty": "not stated, 1.8% below Furukawa and Reilly (sample 96.7% pure)"
+   },
+   {
+    "data": "Cv/Cp-1 at 150 K, Cp 19.236",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-3.1%",
+    "phonondb": "-5.1%",
+    "uncertainty": "0.5%"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K, Cp 35.655",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-2.0%",
+    "phonondb": "-3.2%",
+    "uncertainty": "0.5%, Justice (JANAF 35.489) 0.5% lower"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K, Cp 64.811",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-2.2%",
+    "phonondb": "-2.8%",
+    "uncertainty": "0.5%, Justice (JANAF 64.358) 0.7% lower, Cp-Cv (dilation) not measured"
+   },
+   {
+    "data": "harmonic S(298.15 K), measured 34.42 J/(K mol)",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "33.32 (-3.2%)",
+    "phonondb": "32.77 (-4.8%)",
+    "uncertainty": "0.30 J/(K mol) (0.9%), Justice 34.18, JANAF 34.13 (file -2.4%, phonondb -4.0%)"
+   },
+   {
+    "data": "Cv/Cp-1 at 20 K, file+offset: grid shifted up by 0.375 meV (half the grid step), E^2 below",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-38.4%",
+    "phonondb": "-54.7%",
+    "uncertainty": "1% below 100 K (authors' estimate, even odds), precision poorer below 50 K, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K, file+offset",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-28.8%",
+    "phonondb": "-37.5%",
+    "uncertainty": "1% below 100 K (authors' estimate, even odds), precision poorer below 50 K, Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, file+offset",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-10.1%",
+    "phonondb": "-11.8%",
+    "uncertainty": "0.5 to 1%"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K, file+offset",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-2.9%",
+    "phonondb": "-3.2%",
+    "uncertainty": "0.5%"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K, file+offset",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-2.7%",
+    "phonondb": "-2.8%",
+    "uncertainty": "0.5%"
+   },
+   {
+    "data": "harmonic S(298.15 K), file+offset",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "32.97 (-4.2%)",
+    "phonondb": "32.77 (-4.8%)",
+    "uncertainty": "0.9%"
+   },
+   {
+    "data": "Cv/Cp-1 at 20, 50, 100, 200, 298.15 K, phonondb with NAC (phonondb has no Born charges: Z* and eps_inf 4.62 of the Materials Project phonons of mp-18337, pheasy, mapped onto phonondb, 45^3)",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "-36.9%, -26.8%, -8.1%, -2.0%, -2.2%",
+    "phonondb": "-45.4%, -27.9%, -9.4%, -3.4%, -3.0%",
+    "uncertainty": "as above"
+   },
+   {
+    "data": "harmonic S(298.15 K), phonondb with NAC (Born charges of MP)",
+    "source": "Furukawa and Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617, https://doi.org/10.6028/jres.074A.049, Table 4 (adiabatic calorimetry, smoothed, corrected for 3.73 wt% BeO and 0.04% Be)",
+    "file": "33.32 (-3.2%)",
+    "phonondb": "32.88 (-4.5%)",
+    "uncertainty": "0.9%"
+   },
+   {
+    "data": "isotropic displacements at 293 K, Be 0.0156(10), N 0.0114(11) Aa^2 (X-ray powder Rietveld, N1 = N2 constrained)",
+    "source": "Reckeweg et al., Z. Naturforsch. B 58 (2003) 159, https://doi.org/10.1515/znb-2003-0124",
+    "file": "msd Be 0.004354, N 0.002966",
+    "phonondb": "Be 0.00421, N 0.00287 (29^3, extrapolated in 1/mesh, freq_min 0.01 THz)",
+    "uncertainty": "about 7%, but 3.6 to 3.8 times both curves: typical of X-ray powder data of light atoms, deciding nothing"
+   },
+   {
+    "data": "inelastic spectra, dispersion, Raman or IR frequencies, elastic constants of alpha-Be3N2",
+    "source": "none found (Crossref searches, EXFOR has no Be3N2 data below 0.1 MeV)",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "file",
+  "summary": "All curves are too stiff against the calorimetry of Furukawa and Reilly 1970, but the file is closer at every temperature from 20 to 315 K, beyond the uncertainty: Cv/Cp-1 at 20, 50, 100, 200 K file -37%, -27%, -8.1%, -2.0%, phonondb -55%, -38%, -11.8%, -3.2% (uncertainty 1%, 0.5% above 100 K, Justice 1.8% lower at 100 K), S(298.15 K) file -3.2%, phonondb -4.8% (0.9%). With NAC from borrowed Born charges phonondb comes within about 1% of the file at 50 to 100 K, but stays further off at 20 to 30 K (-45%) and above 150 K, and in S (-4.5%). The file Cv lies between the phonondb Cv and Cp at every temperature, so the file is closer for any Cp within the uncertainty. The advantage is not other force constants: below 70 K it comes from the E^2 extension below 31.5 meV (phonondb histograms cut there with the same extension give -34% at 20 K, -25% at 50 K, -9.1% at 100 K), and at 100 to 300 K partly from the half-step offset (file+offset -10.1% at 100 K, S -4.2%). phonopy on mp-18337 has far too few low-energy modes: Cp below 20 K corresponds to a Debye temperature of 705 K (Furukawa and Reilly), the phonondb Cv at 20 K to about 920 K. msd at 293.15 K: file Be 0.004354, N 0.002966 Aa^2, phonondb converged 0.00421, 0.00287 (file +3.4%, +3.3%), deciding nothing. No measured spectra, dispersion or reliable displacements of Be3N2 found."
+ }
 }

@@ -81,7 +81,7 @@ each batch (checking a sample of claims against the sources), adjusts the
 instructions, and commits it before starting the next. After the triage,
 the manager gives the maintainer a ranked shortlist.
 
-VDOS curves processed with OCLIMAX (phonondb of 2018) are decided file
+VDOS curves processed with OCLIMAX (phonondb of 2015 or 2018) are decided file
 by file, never for all at once, and only by measurements. A per-file
 subagent adds `oclimax` to `triage.json` (format in
 [AGENTS.md](../AGENTS.md)): whether the file and the current phonondb

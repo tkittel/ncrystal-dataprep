@@ -160,9 +160,12 @@ thermal displacements (X-ray values of light atoms are often too large):
 
 ![msd](results/plots/msd.svg)
 
-The neutron Ueq and the heat capacity (below) both support the VDOS
-curves, which are kept, and `output/BeF2_sg152_Beryllium_Fluoride.ncmat` has
-the phonondb curves instead, for comparison.
+The VDOS curves are kept, and `output/BeF2_sg152_Beryllium_Fluoride.ncmat`
+has the phonondb curves instead, for comparison. The measurements favour
+the phonondb curves: the neutron Ueq of Be (Wright et al. 1988, 0.0121(4)
+Aa^2) is 13% (3.9 sigma) below the msd of the file and 3.5% below that of
+phonondb, and the JANAF entropy at 298.15K is exceeded by 1.9% (file) and
+1.4% (phonondb), uncertainty 0.3%.
 
 ## Validation
 

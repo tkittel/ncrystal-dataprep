@@ -113,9 +113,9 @@ on average. With those of Kirfel and Eichhorn instead it differs by
 The calculations are at cells 0.9% (PBE) and 1.3% (PBEsol) smaller than
 the measured one. Cu2O has modes that soften under pressure (see
 Sources), so the low energy phonons of the calculations are probably too
-soft: the smaller the cell, the larger the msd (phonondb 0.0378, MP
-0.0299, measured 0.019 Aa^2 for Cu). The high energy modes (O, 65 to 85
-meV) are much less affected.
+soft: the smaller the cell, the larger the msd (phonondb 0.0392
+converged, MP 0.0299, measured 0.019 Aa^2 for Cu). The high energy modes
+(O, 65 to 85 meV) are much less affected.
 
 The measured elastic constants show the same. From the acoustic slopes
 near Gamma (`elastic_check` in `scripts/plots.py`):

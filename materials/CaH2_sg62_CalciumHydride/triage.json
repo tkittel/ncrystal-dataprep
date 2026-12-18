@@ -117,7 +117,7 @@
   {
    "data": "neutron powder structure of CaD2 (D positions, displacements) and neutron vibrational spectra of CaH2 and CaD2",
    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51",
-   "access": "paper"
+   "access": "open"
   },
   {
    "data": "temperature and thermal parameters of the neutron refinements of CaH2 and CaD2 (not in COD 1527087)",
@@ -144,5 +144,75 @@
    "source": "ENDF/B-VIII.1 MAT 3011, 3013, 3014 (Laramee and Hawari, EPJ Web Conf. 284 (2023) 17014), JEFF-3.3 CaH2 (Serot 2005)",
    "access": "open"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC, with a half-step offset. Against the phonopy partial DOS of phonondb mp-23713 (symmetry-reduced 53x87x47 mesh, 0.33 meV smearing, the entry has Born charges and dielectric tensor), the file matches the curves without NAC: H peaks 84.75, 89.25, 96.75, 117.75, 130.50, 138.00 meV against 84.75, 89.25, 97.50, 118.50, 131.25, 138.00 without NAC, lower H band edge (2% of the maximum) 77.25 against 77.5 without NAC and 79.0 meV with NAC, which also adds a peak at 108.75 meV that the file lacks. Upper H band 112.5 to 148.5 against 113.0 to 148.5 meV (113.5 to 148.0 with NAC). Ca peaks 18.75, 22.50, 30.75 against 18.75, 22.50, 31.50 meV, top edge 35.25 against 35.5 (35.0 with NAC). Fits above the grid start (9.00 meV Ca, 9.75 meV H, rms difference over the rms density): no change Ca 12.0%, H 20.3%, a constant offset down of 0.407 meV (Ca) and 0.392 meV (H), about half the grid step of 0.750 meV (0.375), gives 3.7% and 13.2%, the best energy scale (0.985 and 0.997) gives 4.9% and 13.9%. The offset fits better. Against the curves with NAC the best offset leaves 7.0% (Ca) and 25.6% (H). Mean energies above the grid start: Ca file 23.91, phonondb 24.62 meV without NAC (-2.9%, about -1.4% after the offset), 24.65 with NAC, H 109.24 and 109.75 meV (-0.5%, -0.1% after the offset), 109.84 with NAC. The file's Ca curve has more weight below 20 meV (37.2% against 33.2% above the grid start). msd at 293.15 K: file Ca 0.00871, H 0.0251 Aa^2, file+offset 0.00836, 0.0248, phonopy with NAC extrapolated in 1/mesh (Gamma-centred 11x17x9, 17x29x15, 25x41x21, freq_min 0.01 THz, no imaginary modes, same with 0.05) 0.00789, 0.0242 (without NAC 0.00779, 0.0241). The triage's 0.00764 and 0.0240 were not converged.",
+  "checks": [
+   {
+    "data": "U(298 K)-U(9 K) of Ca in CaD2, 0.00560 Aa^2 from Uiso 0.00904(20) and 0.00344(15) (static disorder cancels, Ueq of the anisotropic refinement give 0.00565). file 0.00625, phonondb 0.00552 Aa^2 (phonopy with D masses, the file's CaH2 value times 1.0024, the phonondb ratio CaD2/CaH2)",
+    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51, https://doi.org/10.1016/j.jallcom.2006.07.042, Table 2 (CaD2, neutron powder, BT-1 at NIST, 9 and 298 K; free copy of the NIST version in the UNT web archive)",
+    "file": "+11.6%",
+    "phonondb": "-1.4% (-3.2% without NAC)",
+    "uncertainty": "4.5% (esd of the two Uiso). Anharmonic softening and thermal expansion (volume +0.9% from 9 to 298 K) would raise the measured value above a harmonic one"
+   },
+   {
+    "data": "U(298 K)-U(9 K) of Ca, file+offset: curves and grid start shifted up by 0.375 meV (half the grid step), E^2 below (0.00594 Aa^2)",
+    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51, https://doi.org/10.1016/j.jallcom.2006.07.042, Table 2 (CaD2, neutron powder, BT-1 at NIST, 9 and 298 K; free copy of the NIST version in the UNT web archive)",
+    "file": "+6.1%",
+    "phonondb": "-1.4%",
+    "uncertainty": "4.5%"
+   },
+   {
+    "data": "U(298 K)-U(9 K) of D in CaD2, mean of D1 0.00578 and D2 0.00744, 0.00661 Aa^2. phonondb with D masses 0.00507 (D1 0.00455, D2 0.00559). The file's H curve can only be carried over to D by the phonondb ratio D/H (1.270): file 0.00596, file+offset 0.00570 Aa^2",
+    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51, https://doi.org/10.1016/j.jallcom.2006.07.042, Table 2 (CaD2, neutron powder, BT-1 at NIST, 9 and 298 K; free copy of the NIST version in the UNT web archive)",
+    "file": "-9.9% (file+offset -13.7%)",
+    "phonondb": "-23.3%",
+    "uncertainty": "3.2%. Both fail. The file's larger value comes entirely from H weight below 40 meV (thermal increase of the H msd from below 40 meV: file 0.00381, phonondb 0.00316 Aa^2, from above 40 meV 0.00085 and 0.00083), the acoustic region that the Ca check shows too soft in the file. The deficit of both is in the D optical modes (anharmonic or too stiff at the 8.6% too small phonondb volume)"
+   },
+   {
+    "data": "Uiso of D at 9 K (mostly zero-point motion), mean of D1 0.01293(18) and D2 0.01656(19), 0.01475 Aa^2. phonondb with D masses 0.01454 (D1 0.01274, D2 0.01633), file carried over by the phonondb ratio 0.01470 Aa^2",
+    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51, https://doi.org/10.1016/j.jallcom.2006.07.042, Table 2 (CaD2, neutron powder, BT-1 at NIST, 9 and 298 K; free copy of the NIST version in the UNT web archive)",
+    "file": "-0.3%",
+    "phonondb": "-1.4%",
+    "uncertainty": "0.9% (esd), and static disorder raises the measured value, so this does not decide"
+   },
+   {
+    "data": "Uiso of Ca in CaD2 at 9 K, 0.00344(15) Aa^2 and at 298 K, 0.00904(20) Aa^2. file 0.00260 and 0.00885, phonondb 0.00249 and 0.00801 Aa^2",
+    "source": "Wu et al., J. Alloys Compd. 436 (2007) 51, https://doi.org/10.1016/j.jallcom.2006.07.042, Table 2 (CaD2, neutron powder, BT-1 at NIST, 9 and 298 K; free copy of the NIST version in the UNT web archive)",
+    "file": "-24.6% (9 K), -2.2% (298 K)",
+    "phonondb": "-27.6% (9 K), -11.4% (298 K)",
+    "uncertainty": "4.4% and 2.2% (esd). Both curves are 0.0009 to 0.0010 Aa^2 below the measurement at 9 K, where motion is mostly zero-point, a static or systematic part that also sits in the 298 K value. The difference (first check) removes it, so the absolute values do not decide"
+   },
+   {
+    "data": "Ueq of Ca in CaD2 at 298 K, 0.00707 Aa^2 (U11 0.0058(9), U22 0.0089(10), U33 0.0065(11)). file 0.00885, phonondb 0.00801 Aa^2",
+    "source": "COD 7200685 (Verbraeken et al., J. Mater. Chem. 19 (2009) 2766, neutron powder, D1A at ILL)",
+    "file": "+25%",
+    "phonondb": "+13%",
+    "uncertainty": "about 8% (esd of the Uii). Wu et al. 2007 give 28% more at the same temperature (0.00904(20)), so it does not decide"
+   },
+   {
+    "data": "Ueq of Ca in CaH2 at 150 K, 0.0058(2) Aa^2. file 0.00492, phonondb 0.00450 Aa^2 (file+offset 0.00474)",
+    "source": "COD 4103660 (Lang et al., J. Am. Chem. Soc. 132 (2010) 17523, single-crystal X-ray)",
+    "file": "-15.2% (file+offset -18.3%)",
+    "phonondb": "-22.5%",
+    "uncertainty": "3.4% (esd). An X-ray Ueq with no static part removed, both below it, so it does not decide"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K (S 42. J/(K mol CaH2), no Cp in the table). file 35.28, phonondb 34.33 J/(K mol) (file+offset 34.81)",
+    "source": "Wagman et al., NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) suppl. 2, p. 2-267 (CaH2 cr, the source of the value is not stated in the tables)",
+    "file": "-16.0%",
+    "phonondb": "-18.3% (-18.3% without NAC)",
+    "uncertainty": "19 to 190% (8 to 80 units of the last digit, p. 2-16), so it decides nothing"
+   },
+   {
+    "data": "H optical bands by cold-neutron INS, peaks at 690 and 1010 1/cm (85.5 and 125.2 meV), against the centroids of the lower (70 to 112 meV) and upper (112 to 155 meV) H bands: file 90.76 and 129.32, phonondb 91.23 and 129.80 meV",
+    "source": "Maeland, J. Chem. Phys. 52 (1970) 3952, https://doi.org/10.1063/1.1673594 (abstract)",
+    "file": "+6.1%, +3.3%",
+    "phonondb": "+6.6%, +3.7%",
+    "uncertainty": "not given, bands poorly resolved (Wu et al. 2007) and peaks are not centroids. The two curves differ by 0.4 meV, far below what this resolves"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "phonondb. The file is the phonondb mp-23713 force constants without NAC, shifted down by half its grid step, with extra Ca weight below 20 meV. The deciding measurement is the rise of the neutron Uiso of Ca in CaD2 from 9 to 298 K (Wu et al. 2007), where static disorder cancels and the D/H mass changes the Ca value by only 0.2%: 0.00560(25) Aa^2 measured, phonondb with NAC 0.00552 (-1.4%), file 0.00625 (+11.6%, 2.6 esd), file+offset 0.00594 (+6.1%). Anharmonic softening would raise the measurement, so the file is too soft at low energy. The rise for D is 23% (phonondb) and 10% (file, via the phonondb D/H ratio) below the measured 0.00661(21) Aa^2, but the file's advantage there comes only from its extra H weight below 40 meV, the same acoustic region that Ca shows too soft, so it does not favour the file. Zero-point Uiso of D at 9 K agree with both within 1.4%. No measured Cp exists (NIST-JANAF has no table, NBS 1982 gives only S 42. with an uncertainty of 8 to 80 J/(K mol)), and the INS spectra of Wu et al. 2007 are in figures only."
+ }
 }

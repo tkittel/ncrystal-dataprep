@@ -252,5 +252,89 @@
    "source": "Crossref searches",
    "access": "open"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC. The file matches the phonopy partial DOS of the current phonondb entry mp-4626 (phonopy element histograms, symmetry-reduced meshes 15x17x11 to 57x65x41, means identical within 0.01%) computed without the non-analytical correction, although the entry has Born charges. Above the grid start (1.1 meV), mean energy file against phonondb without NAC (with NAC): Ca 23.46 against 23.51 meV, -0.19% (23.72, -1.1%), C 124.33 against 124.36 meV, -0.03% (124.06, +0.21%), O 60.53 against 60.57 meV, -0.07% (60.45, +0.12%). Ca band top at 2% of the maximum 41.8 meV in the file and without NAC (42.9 with NAC), Ca peaks 16.5 and 35.2 meV in both (with NAC 18.7 and 32.45), O top 189.7 meV in both (185.9 with NAC). Fraction of modes from 1.1 to 5 meV: file Ca 0.92%, C 0.37%, O 0.53%, without NAC 0.87%, 0.35%, 0.51%, with NAC 0.47%, 0.18%, 0.28%: the extra low-energy weight of the file (twice phonondb) is the missing NAC, not OCLIMAX (phonondb without NAC is much less stable: 0.64% imaginary modes down to -2.0 THz, with NAC 0.06% down to -0.98 THz). Rms difference over the curve, file against phonondb without NAC rebinned on the grid of the file (0.55 meV): Ca 5.4%, C and O below 45 meV 7.3% and 6.6% (against with NAC 17%, 16%, 16%). Best offset up +0.05, +0.06, +0.06 meV (Ca, C, O) gives 5.4%, 6.9%, 6.2%, best scale 1.0017, 1.0017, 1.0021 gives 5.4%, 7.0%, 6.2%: both fit equally and barely better than no change. Half the grid step (+0.275 meV) makes it worse (Ca 6.5%), so no half-step shift.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 30 K (file: its curves with E^2 below 1.1 meV, as in NCrystal. phonondb: phonopy mode sums on mp-4626 with NAC, 57x65x41, imaginary modes left out (in brackets: counted at |E|, and a Debye patch below 1 THz))",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), Cp 2.761 J/(K mol CaCO3)",
+    "file": "+63% (4.50)",
+    "phonondb": "+40% (3.87; +42%, +39%)",
+    "uncertainty": "0.7% (precision at 10 to 30 K, paper). Cv above Cp is impossible: both too soft, the file by 23% of Cp more"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), Cp 11.895 J/(K mol CaCO3)",
+    "file": "+20.4% (14.32)",
+    "phonondb": "+16.1% (13.81; +16.6%, +15.8%)",
+    "uncertainty": "0.2% (precision at 30 to 100 K, paper)"
+   },
+   {
+    "data": "Cv/Cp-1 at 70 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), Cp 23.857 J/(K mol CaCO3)",
+    "file": "+9.4% (26.09)",
+    "phonondb": "+8.3% (25.83; +8.5%, +8.1%)",
+    "uncertainty": "0.2%"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), Cp 38.982 J/(K mol CaCO3)",
+    "file": "+5.3% (41.04)",
+    "phonondb": "+5.1% (40.99; +5.3%, +5.1%)",
+    "uncertainty": "0.2%, Cp-Cv (dilation) not known here"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), Cp 82.320 J/(K mol CaCO3)",
+    "file": "-1.9% (80.72)",
+    "phonondb": "-1.8% (80.85)",
+    "uncertainty": "0.1%, Cp-Cv (dilation and anharmonicity) lowers Cv/Cp here, so this does not decide"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), S 21.301 J/(K mol CaCO3)",
+    "file": "+16.8% (24.88)",
+    "phonondb": "+12.2% (23.90; +12.9%, +11.7%)",
+    "uncertainty": "about 1.2% (the extrapolated part below 20 K, 0.060 of 5.091 cal/(K mol)) plus 0.2%"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K",
+    "source": "Staveley and Linford, J. Chem. Thermodyn. 1 (1969) 1, Table 2 (smoothed, adiabatic calorimetry, natural aragonite with 0.13 mol% SrCO3, measured from 22 K), S 87.99 J/(K mol CaCO3) (adopted by Robie and Hemingway 1995)",
+    "file": "+4.7% (92.09)",
+    "phonondb": "+3.6% (91.19; +3.9%, +3.5%)",
+    "uncertainty": "about 0.3% (the part below 20 K is extrapolated and 0.3% of S, Cp precision 0.1 to 0.7%)"
+   },
+   {
+    "data": "Ueq of Ca at room temperature (file: NCrystal msd at 293.15 K. phonondb: mode sums with NAC above 1 THz plus a Debye patch below, 160 to 320 Aa meshes within 0.3%, patch from 0.5 to 1.5 THz gives the range)",
+    "source": "room temperature X-ray single crystal Ueq (mean of U11, U22, U33, O weighted 1:2 for O1:O2): COD 9013799 (Antao and Hassan 2009), 2103119 (Bevan et al. 2002, 293 K, esd 0.00002), 9000229 (Dal Negro and Ungaretti 1971), 5000085 (de Villiers 1971): Ca 0.0083, 0.0083, 0.0085, 0.0083 Aa^2",
+    "file": "0.01258 Aa^2 (+48 to +52%)",
+    "phonondb": "0.0092 (0.0090 to 0.0094, +8 to +11%)",
+    "uncertainty": "spread 2% between the four refinements, X-ray systematics a few %. Static disorder and anharmonic softening would only raise the measured value above a harmonic one"
+   },
+   {
+    "data": "Ueq of C at room temperature (as for Ca)",
+    "source": "room temperature X-ray single crystal Ueq (mean of U11, U22, U33, O weighted 1:2 for O1:O2): COD 9013799 (Antao and Hassan 2009), 2103119 (Bevan et al. 2002, 293 K, esd 0.00002), 9000229 (Dal Negro and Ungaretti 1971), 5000085 (de Villiers 1971): C 0.0077, 0.0078, 0.0102, 0.0070 Aa^2",
+    "file": "0.01267 Aa^2 (+24% above the largest)",
+    "phonondb": "0.0082 (0.0079 to 0.0085, inside the range)",
+    "uncertainty": "spread 0.0070 to 0.0102 between refinements (C is light for X-rays)"
+   },
+   {
+    "data": "Ueq of O at room temperature (as for Ca)",
+    "source": "room temperature X-ray single crystal Ueq (mean of U11, U22, U33, O weighted 1:2 for O1:O2): COD 9013799 (Antao and Hassan 2009), 2103119 (Bevan et al. 2002, 293 K, esd 0.00002), 9000229 (Dal Negro and Ungaretti 1971), 5000085 (de Villiers 1971): O 0.0119, 0.0118, 0.0154, 0.0113 Aa^2",
+    "file": "0.01808 Aa^2 (+17% above the largest)",
+    "phonondb": "0.0134 (0.0131 to 0.0136, inside the range)",
+    "uncertainty": "spread 0.0113 to 0.0154 between refinements"
+   },
+   {
+    "data": "inelastic neutron spectra, measured dispersion",
+    "source": "none found (Crossref searches of the triage), none among the papers already obtained",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "The file is phonondb mp-4626 without NAC (same force constants, means above 1.1 meV within 0.2%, no half-step shift). Its extra weight below 5 meV (twice that of phonondb with NAC) comes from the missing NAC. Measurements favour phonondb with NAC beyond their uncertainties: Cv/Cp-1 at 30, 50, 70 K +63%, +20%, +9.4% (file) against +40%, +16%, +8.3% (phonondb), precision 0.2 to 0.7%, entropy at 100 and 298.15 K +16.8% and +4.7% against +12.2% and +3.6% (about 1.2% and 0.3%), and the room temperature Ueq: Ca 0.0126 against 0.0092 Aa^2 (measured 0.0083 to 0.0085), C and O of phonondb inside the measured range, of the file 17 to 24% above it. Both are still too soft below about 70 K (Cv above Cp), so the stiffer curve wins by being less wrong, not by accident. The unstable modes of phonondb (0.06%) change this by about 2% of Cp at 30 K."
+ }
 }

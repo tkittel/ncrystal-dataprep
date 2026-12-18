@@ -99,5 +99,96 @@
    "source": "Hallberg and Hanson, Phys. Status Solidi B 42 (1970) 305",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, but without NAC. Against phonopy partial DOS of phonondb mp-361 (PBEsol, a = 4.213 Aa, mode sums on symmetric Gamma-centred 91^3 meshes, the same at 61^3 and 121^3, smeared to the resolution of the file by a fitted Gaussian of 0.49 meV for Cu and 0.75 meV for O, file grid from 2.1 meV in steps of 0.3 meV). Mean energies above the grid start: Cu file 17.98, phonondb with NAC 18.04 (-0.3%), without 18.00 meV (-0.1%), O 66.72, 66.86 (-0.2%) and 66.76 meV (-0.1%). Peaks Cu 9.38, 13.76, 37.90 against 9.41, 13.67, 38.10 meV, O 69.94 and 81.31 against 70.06 and 81.25 meV. Band edges at 10% of the band maximum: top of the Cu band 46.0 against 45.4, O band 67.3 to 83.45 against 67.4 to 83.49 meV. Fits above the grid start (rms difference over rms density, against NAC): no change 5.9% (Cu) and 7.4% (O), best offset -0.072 and -0.053 meV 4.3% and 6.7%, best scale 0.9974 and 0.9994 5.4% and 6.9%. The offset fits better but is about a quarter of the grid step, not half (shifted up by 0.07 meV the mean energies change by 0.4% and 0.1%), so no file+offset checks. NAC: without it the O band of phonondb ends at 82.7 meV, with it LO modes reach 85.2 meV (0.33% of the O weight above 83.8 meV). The tail of the file from 83.1 to 85.5 meV matches phonondb without NAC smeared by 0.76 meV exactly, no smearing or offset of the NAC curve fits it. Weight below the grid start: Cu file 0.93% (E^2 extension), phonondb 1.16% with NAC, 0.85% without, O 0.30%, 0.34%, 0.25%. NAC softens the transverse acoustic modes near Gamma (C' 4.1 GPa with NAC, 10.1 without), which is where file and phonondb differ: phonondb without NAC gives the thermodynamics of the file within 0.05 J/(K mol).",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 100 K (file: its curves with E^2 below 2.1 meV, as in NCrystal. phonondb: phonopy mode sums of mp-361 with NAC, meshes 71^3 to 121^3 extrapolated in 1/mesh, converged to 0.01%)",
+    "source": "NIST-JANAF Cu-019 (smoothed Cp of Hu and Johnston 1951, 15-300 K, and Mah et al. 1967, 52-296 K, the latter favoured above 120 K, per the table text), Cp 39.499 J/(K mol)",
+    "file": "+3.65%",
+    "phonondb": "+3.67% (+3.66% without NAC)",
+    "uncertainty": "not stated in the table text. Both harmonic Cv exceed the measured Cp, which they must not"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K",
+    "source": "NIST-JANAF Cu-019 (smoothed Cp of Hu and Johnston 1951, 15-300 K, and Mah et al. 1967, 52-296 K, the latter favoured above 120 K, per the table text), Cp 53.619 J/(K mol)",
+    "file": "-1.31%",
+    "phonondb": "-1.32%",
+    "uncertainty": "not stated, Cp-Cv (dilation) lowers Cv/Cp here"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K",
+    "source": "NIST-JANAF Cu-019 (smoothed Cp of Hu and Johnston 1951, 15-300 K, and Mah et al. 1967, 52-296 K, the latter favoured above 120 K, per the table text), Cp 62.543 J/(K mol)",
+    "file": "-2.42%",
+    "phonondb": "-2.44%",
+    "uncertainty": "not stated, Cp-Cv (dilation) lowers Cv/Cp here"
+   },
+   {
+    "data": "harmonic S - S(JANAF) at 100 K",
+    "source": "NIST-JANAF Cu-019 (entropy from the Cp of Gregor 1962, 2.8-21 K, and Hu and Johnston 1951, T^3 below 2.8 K, per the table text), S 37.092 J/(K mol)",
+    "file": "+6.77 J/(K mol) (+18.2%)",
+    "phonondb": "+7.11 J/(K mol) (+19.2%, +6.73 without NAC)",
+    "uncertainty": "not stated"
+   },
+   {
+    "data": "harmonic S - S(JANAF) at 200 K",
+    "source": "NIST-JANAF Cu-019 (entropy from the Cp of Gregor 1962, 2.8-21 K, and Hu and Johnston 1951, T^3 below 2.8 K, per the table text), S 69.143 J/(K mol)",
+    "file": "+6.99 J/(K mol) (+10.1%)",
+    "phonondb": "+7.33 J/(K mol) (+10.6%)",
+    "uncertainty": "not stated"
+   },
+   {
+    "data": "harmonic S - S(JANAF) at 298.15 K",
+    "source": "NIST-JANAF Cu-019 (entropy from the Cp of Gregor 1962, 2.8-21 K, and Hu and Johnston 1951, T^3 below 2.8 K, per the table text), S 92.36 J/(K mol)",
+    "file": "+6.54 J/(K mol) (+7.1%, 98.90)",
+    "phonondb": "+6.88 J/(K mol) (+7.5%, 99.24, 98.87 without NAC)",
+    "uncertainty": "0.34 J/(K mol) (stated)"
+   },
+   {
+    "data": "msd of Cu at 293.15 K over the measured Ueq 0.0190 Aa^2 (phonondb: mode sums off Gamma, meshes 71^3 to 121^3 extrapolated in 1/mesh, no imaginary modes, 0.0351 with freq_min 0.1 THz)",
+    "source": "Kirfel and Eichhorn, Acta Cryst. A46 (1990) 271, https://doi.org/10.1107/S0108767389012596, COD 9007497 (synchrotron X-rays, room temperature)",
+    "file": "1.75 (0.0333 Aa^2)",
+    "phonondb": "2.06 (0.0392 Aa^2, 0.0338 without NAC)",
+    "uncertainty": "esd not in the CIF, temperature only room temperature (293 against 298.15 K changes the calculated msd by 1.7%)"
+   },
+   {
+    "data": "msd of O at 293.15 K over the measured Ueq 0.0188 Aa^2",
+    "source": "Kirfel and Eichhorn, Acta Cryst. A46 (1990) 271, https://doi.org/10.1107/S0108767389012596, COD 9007497 (synchrotron X-rays, room temperature)",
+    "file": "1.88 (0.0354 Aa^2)",
+    "phonondb": "2.16 (0.0407 Aa^2, 0.0343 without NAC)",
+    "uncertainty": "esd not in the CIF, X-rays for O next to Cu"
+   },
+   {
+    "data": "low-energy Debye temperature Theta0 (directional average of the sound velocities, measured: 201 K at 6.110 g/cm3). file: from its E^2 extension below 2.1 meV. phonondb: from its acoustic slopes at q = 0.002/Aa",
+    "source": "Hallberg and Hanson, Phys. Status Solidi B 42 (1970) 305, as quoted in Table I of Gupta et al., J. Appl. Phys. 115 (2014) 093507, https://doi.org/10.1063/1.4867437 (C11 121, C12 105, C44 10.9 GPa)",
+    "file": "126 K",
+    "phonondb": "105 K (119 K without NAC)",
+    "uncertainty": "not stated by Gupta et al., C' = (C11-C12)/2 = 8 GPa is a small difference of large values"
+   },
+   {
+    "data": "elastic constants from the acoustic slopes, C44 and C' (the curves carry no slopes: file means the same force constants without NAC)",
+    "source": "Hallberg and Hanson, Phys. Status Solidi B 42 (1970) 305, as quoted in Table I of Gupta et al., J. Appl. Phys. 115 (2014) 093507, https://doi.org/10.1063/1.4867437 (C11 121, C12 105, C44 10.9 GPa)",
+    "file": "C44 2.3, C' 10.1 GPa (-79%, +26%)",
+    "phonondb": "C44 2.4, C' 4.1 GPa (-78%, -49%)",
+    "uncertainty": "not stated"
+   },
+   {
+    "data": "first peak of the neutron-weighted DOS (powder INS, IN4C, 320 K): 'observed at 6 meV' (text, p. 3)",
+    "source": "Gupta et al., J. Appl. Phys. 115 (2014) 093507, https://doi.org/10.1063/1.4867437",
+    "file": "5.4 meV (Cu curve)",
+    "phonondb": "5.4 meV (Cu curve)",
+    "uncertainty": "not stated (resolution-broadened, about 320 K)"
+   },
+   {
+    "data": "measured DOS and dispersion in numbers, neutron displacements against temperature",
+    "source": "none usable: Saunders et al., Phys. Rev. B 105 (2022) 174308 and Gupta et al. 2014 give figures only. Beg and Shapiro 1976, Mittal et al. 2007 and Schaefer and Kirfel 2002 are already in papers_wanted",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "file",
+  "summary": "Same force constants as phonondb mp-361, but made without NAC (the top of the O band shows it). Every measurement that tells the two apart favours the file, while both fail all of them. msd at 293.15 K: file 1.75 (Cu) and 1.88 (O) times the measured Ueq of Kirfel and Eichhorn 1990, phonondb with NAC 2.06 and 2.16. Low-energy Debye temperature: file 126 K, phonondb 105 K, 201 K from the measured elastic constants. Entropy: file +6.54, phonondb +6.88 J/(K mol) above JANAF at 298.15 K (uncertainty 0.34) and +6.77 against +7.11 at 100 K. Cv is the same for both, 3.7% above the measured Cp at 100 K, impossible for a harmonic Cv. The difference is NAC softening the transverse acoustic modes below about 2 meV (C' 4.1 GPa with NAC, 10.1 without, 8 measured). So phonondb is no improvement: like the file it has C44 about 2.4 GPa against 10.9 measured, and the triage's proposal of corrected curves stands."
+ }
 }

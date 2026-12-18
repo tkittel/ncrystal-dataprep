@@ -21,4 +21,95 @@
     { "data": "phonon dispersion by inelastic neutron scattering", "source": "Hurrell and Minkiewicz 1970, Solid State Commun. 8, 463, https://doi.org/10.1016/0038-1098(67)90140-8", "access": "paper" },
     { "data": "heat capacity at low temperatures (Debye temperature, low-energy end of the VDOS)", "source": "Dandekar et al. 1982, Phys. Rev. B 26, 2264, https://doi.org/10.1103/PhysRevB.26.2264", "access": "paper" },
     { "data": "cell and density at 26 C (source of the cell of COD 9009004)", "source": "Swanson and Tatge, NBS Circular 539 vol. 1 (1953) 70, https://doi.org/10.6028/NBS.CIRC.539v1", "access": "open" }
-  ] }
+  ],
+  "oclimax": {
+    "same_force_constants": "Yes, without NAC, shifted down by about half the grid step. phonondb mp-1029 has Born charges and a dielectric constant, so its physical curves are those with NAC. Against the phonopy partial DOS without NAC (mode sums with eigenvectors on 41^3, 61^3 and 81^3 primitive meshes, identical, smeared), above the grid start of 5.25 meV: mean energy Ba 13.40 against 13.56 meV (-1.2%), F 27.08 against 27.19 meV (-0.4%), peaks Ba 8.6, 16.9, 23.1 against 8.7, 17.0, 23.1 meV, band edges at 5% of the maximum Ba 19.2, 21.8, 26.3 against 19.2, 22.0, 26.3 meV, F 7.6, 9.4, 18.5, 31.7, 34.8, 41.2 against 8.0, 9.2, 18.8, 31.6, 35.3, 41.1 meV. With NAC the Ba peak moves from 8.7 to 10.8 meV, the F weight at 8 to 9 meV falls below 5% of the maximum (F edges 18.8, 31.4, 35.9, 41.0 meV), the highest mode drops from 42.2 to 41.7 meV, and the mean energies are Ba 13.68 meV (file -2.1%) and F 27.28 meV (file -0.8%). Fits (relative rms residual, gaussian width free): against the pDOS with NAC no change 19.7% (Ba), 12.8% (F), best offset 18.1%, 12.8%, best scale 18.9%, 12.8%, so no shift explains that difference. Against the pDOS without NAC no change 10.5%, 10.6%, offset +0.166 meV (0.66 grid steps of 0.25 meV) and +0.131 meV (0.52 steps) gives 5.2%, 4.4%, scale 1.0096 and 1.0047 gives 7.6%, 3.8%. The offset fits better for Ba, the scale slightly better for F. A common offset fits best at +0.144 meV (0.58 steps) and half the step (+0.125 meV) is almost as good (residual sum 0.0052 against 0.0049, 0.0221 without offset), so the file is shifted down by about half a bin. After that offset the mean energies agree within 0.4% (Ba 13.51 against 13.56 meV, F 27.20 against 27.19 meV). Below the grid start the file is E^2 (theta0 292 K, 2.2% of the Ba weight), while phonondb with NAC has 2.7% of the Ba weight there and sound velocities giving theta0 285 K (without NAC 339 K, unphysical acoustic slopes).",
+    "checks": [
+      {
+        "data": "harmonic S/S-1 at 15 K: 0.09 cal/(K mol) = 0.377 J/(K mol BaF2) of the table text, one digit, from the Cp at 14 K and up (file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy mode sums with NAC on mp-1029, 41^3, 81^3 and 121^3 identical)",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "-12.0% (0.331), file+offset -16.5% (0.315)",
+        "phonondb": "-6.3% (0.353)",
+        "uncertainty": "about 6% (one digit)"
+      },
+      {
+        "data": "Cv/Cp-1 at 100 K: Cp 43.897 J/(K mol BaF2)",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "+0.45% (44.096, harmonic Cv above Cp)",
+        "phonondb": "-0.26% (43.784)",
+        "uncertainty": "not stated in the table text. Cp - Cv is positive and small at 100 K, so a Cv above Cp means too soft"
+      },
+      {
+        "data": "harmonic S/S-1 at 100 K: 29.894 J/(K mol BaF2). A harmonic entropy of 0 K curves should not exceed the measured one, as dilation adds entropy",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "+1.89% (30.458, 0.56 J/(K mol) above)",
+        "phonondb": "+0.30% (29.983)",
+        "uncertainty": "not stated, at most about the 0.42 J/(K mol) (1.4%) of S(298.15 K), which contains it"
+      },
+      {
+        "data": "harmonic H(100 K)-H(0), ratio-1: 1.911 kJ/mol BaF2",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "+1.11% (1932 J/mol)",
+        "phonondb": "-0.24% (1906 J/mol)",
+        "uncertainty": "not stated, from the same Cp"
+      },
+      {
+        "data": "Cv/Cp-1 at 200 K: Cp 65.796 J/(K mol BaF2)",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "-2.51% (64.147)",
+        "phonondb": "-2.74% (63.992)",
+        "uncertainty": "not stated. Cp - Cv (dilation) grows with temperature, so the 0.2 point difference decides nothing"
+      },
+      {
+        "data": "Cv/Cp-1 at 298.15 K: Cp 72.204 J/(K mol BaF2), from the graphical extrapolation above 274 K, not calorimetric",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "-3.52% (69.660)",
+        "phonondb": "-3.64% (69.578)",
+        "uncertainty": "not stated, dominated by Cp - Cv, not decisive"
+      },
+      {
+        "data": "harmonic S/S-1 at 200 K: 68.764 J/(K mol BaF2)",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "+0.03% (68.786)",
+        "phonondb": "-0.90% (68.147)",
+        "uncertainty": "not stated. Dilation adds entropy here, so not decisive"
+      },
+      {
+        "data": "harmonic S/S-1 at 298.15 K: 96.40(42) J/(K mol BaF2)",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "-0.81% (95.618)",
+        "phonondb": "-1.52% (94.933)",
+        "uncertainty": "0.42 J/(K mol) (0.44%), table text. Both are below, as expected from dilation, and a softer curve matches better by accident, so not decisive"
+      },
+      {
+        "data": "Cv/Cp-1, S/S-1 and H/H-1 at 100 K, file+offset: its curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "-0.02%, +0.72%, +0.21% (43.889, 30.108, 1915 J/mol)",
+        "phonondb": "-0.26%, +0.30%, -0.24%",
+        "uncertainty": "as above"
+      },
+      {
+        "data": "Cv/Cp-1 and S/S-1 at 200 and 298.15 K, file+offset",
+        "source": "NIST-JANAF Ba-019 (BaF2 cr), https://janaf.nist.gov/tables/Ba-019.html. Table text: Cp below 298 K from the adiabatic calorimetry of Pitzer, Smith and Latimer, J. Am. Chem. Soc. 60 (1938) 1826, https://doi.org/10.1021/ja01275a032 (14 to 300 K), values from 274 to 300 K by graphical extrapolation as the data level off above 274 K, S(15 K) = 0.09 cal/(K mol)",
+        "file": "Cv -2.65%, -3.59%, S -0.63%, -1.31%",
+        "phonondb": "Cv -2.74%, -3.64%, S -0.90%, -1.52%",
+        "uncertainty": "as above, not decisive"
+      },
+      {
+        "data": "msd or B of Ba and F at 100 and 293.15 K (file: NCrystal. phonondb: phonopy thermal_displacements with NAC, freq_min 0.05 and 0.01 THz identical, 41^3 to 81^3, extrapolated in 1/mesh)",
+        "source": "none obtained: Srinivasan and Girirajan, Pramana 19 (1982) 203 (X-ray B of Ba and F against temperature) already in papers_wanted",
+        "file": "Ba 0.00308, F 0.00589 Aa^2 at 100 K, 0.00831, 0.01258 at 293.15 K (file+offset 0.00301, 0.00582, 0.00809, 0.01239)",
+        "phonondb": "Ba 0.0031, F 0.0060 Aa^2 at 100 K, 0.0083, 0.0128 at 293.15 K (81^3: 0.00304, 0.00592, 0.00818, 0.01269)",
+        "uncertainty": "-"
+      },
+      {
+        "data": "inelastic spectra, measured dispersion, elastic constants, Cp below 14 K (file: Debye level of its E^2 extension. phonondb: sound velocities with NAC, 400 directions)",
+        "source": "none obtained: Hurrell and Minkiewicz 1970 (dispersion) already in papers_wanted, Dandekar et al., Phys. Rev. B 26 (1982) 2264, https://doi.org/10.1103/PhysRevB.26.2264 (low-temperature Cp) in validation",
+        "file": "theta0 292 K, file+offset 297 K",
+        "phonondb": "theta0 285 K",
+        "uncertainty": "-"
+      }
+    ],
+    "decision": "phonondb",
+    "summary": "The file is phonondb mp-1029 without NAC (Ba peak at 8.6 against 10.8 meV with NAC), shifted down by about half the 0.25 meV grid step and cut at 5.25 meV with E^2 below. The calorimetry of Pitzer et al. 1938 (NIST-JANAF) at and below 100 K favours phonondb with NAC. The harmonic entropy at 100 K is 1.89% (0.56 J/(K mol)) above the measured one for the file, beyond the 0.42 J/(K mol) of S(298.15 K) that bounds its uncertainty, and 0.30% for phonondb. S(15 K) is 12% below the one-digit 0.09 cal/(K mol) for the file (about 6% uncertainty) and 6% below for phonondb. Cv at 100 K exceeds Cp for the file (+0.45%) but not for phonondb (-0.26%). The entropy at 298.15 K is closer for the file (-0.8% against -1.5%, uncertainty 0.44%), but both are below as dilation adds entropy, so the softer curve matches better by accident. The margins are modest: shifted up by half a grid step the file is within the bound at 100 K (S +0.72%, Cv -0.02%), and only S(15 K) (-16.5%) still separates it. Measured Debye-Waller factors (Srinivasan and Girirajan 1982) and dispersion (Hurrell and Minkiewicz 1970) were not at hand."
+  } }

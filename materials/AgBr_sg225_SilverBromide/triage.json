@@ -109,5 +109,54 @@
    "source": "Pochapsky, J. Chem. Phys. 21 (1953) 1539",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC, with a half-step offset. Against phonopy partial DOS of phonondb mp-23231 (mode sums with eigenvectors on 65^3 and 97^3 primitive meshes, identical, smeared with 0.6 meV FWHM), the file matches the curves without NAC: peaks Ag 4.00, 5.50, 8.70, 9.80, 11.20, 12.00 against 4.18, 5.53, 8.68, 9.83, 11.23, 12.12 meV without NAC, while with NAC the two lowest merge into one at 4.83 meV, Br 4.70, 5.50, 12.20, 16.40 against 4.72, 5.68, 12.33, 16.48 without NAC and 5.12, 12.33, 16.48 with NAC. The top band edge (2% of the maximum) does not tell them apart: Ag 17.20 against 17.27 meV, Br 17.50 against 17.48 meV, with or without NAC. Fits above the grid start of 1.10 meV (rms difference over the mean density, no change Ag 6.3%, Br 7.5%): a constant offset up of 0.067 meV (Ag) and 0.047 meV (Br), about half the grid step of 0.100 meV (0.050 meV), gives 4.1% and 5.4%, the best energy scale (0.994 and 0.997) gives 5.3% and 6.0%. The offset fits better. Against the curves with NAC no offset or scale gets below 18.5% (Ag) and 16.7% (Br). Mean energies above the grid start: Ag file 8.396, phonondb 8.461 meV (-0.8%, -0.2% after the offset), Br 11.080 and 11.232 meV (-1.4%, -0.9% after the offset), with NAC 8.485 and 11.256 meV. Below 3 meV the file has more density even after the offset (file+offset/phonondb Ag 1.60, 1.20, 1.09 at 1.15, 1.95, 2.75 meV, Br 1.62, 1.22, 1.11), and its E^2 extension below the grid start gives a limiting Debye temperature of 103.8 K (106.9 K with the offset) against 133.5 K from the phonondb sound velocities with NAC (132.4 K without). msd at 293.15 K: file Ag 0.0371, Br 0.0353 Aa^2, file+offset 0.0360, 0.0342, phonopy extrapolated in 1/mesh (Gamma-centred 41^3, 61^3, 81^3, freq_min 0.001 THz, no imaginary modes) 0.0313, 0.0294 with NAC, 0.0322, 0.0302 without.",
+  "checks": [
+   {
+    "data": "harmonic S/S-1 at 298.15 K (S 107.1 J/(K mol AgBr), anharmonic softening would raise the measured value above the harmonic one). file 105.36, phonondb 104.23 J/(K mol) (phonopy mode sums, NAC, 49^3 and 81^3 identical)",
+    "source": "Wagman et al., NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) suppl. 2, p. 2-160 (AgBr cr, the source of the value is not stated in the tables)",
+    "file": "-1.63%",
+    "phonondb": "-2.68% (-2.47% without NAC)",
+    "uncertainty": "0.7 to 7.5% (0.8 to 8 J/(K mol): values are given so that the overall uncertainty, about two standard deviations, is 8 to 80 units of the last digit, p. 2-16)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, file+offset: its curves and grid start shifted up by 0.05 meV (half the grid step), E^2 below (105.02 J/(K mol))",
+    "source": "Wagman et al., NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) suppl. 2, p. 2-160 (AgBr cr, the source of the value is not stated in the tables)",
+    "file": "-1.94%",
+    "phonondb": "-2.68%",
+    "uncertainty": "0.7 to 7.5% (0.8 to 8 J/(K mol): values are given so that the overall uncertainty, about two standard deviations, is 8 to 80 units of the last digit, p. 2-16)"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K (Cp 52.38 J/(K mol AgBr)). file 49.18, phonondb 49.16 J/(K mol)",
+    "source": "Wagman et al., NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) suppl. 2, p. 2-160 (AgBr cr, the source of the value is not stated in the tables)",
+    "file": "-6.11%",
+    "phonondb": "-6.14% (-6.14% without NAC)",
+    "uncertainty": "0.15 to 1.5% (8 to 80 units of the last digit). Cp - Cv (dilation) is not known here, so this decides nothing"
+   },
+   {
+    "data": "Uiso/Uiso-1 of Ag, 0.0798 Aa^2, ambient temperature (not stated in the CIF). file 0.0371, phonondb 0.0313 Aa^2 at 293.15 K (phonopy with NAC, extrapolated in mesh)",
+    "source": "COD 9011682 (Hull and Keen, Phys. Rev. B 59 (1999) 750, https://doi.org/10.1103/PhysRevB.59.750, neutron powder diffraction in a pressure cell, 0 GPa)",
+    "file": "-53.5%",
+    "phonondb": "-60.8% (-59.6% without NAC)",
+    "uncertainty": "not given. The refinements at 0 to 7.9 GPa (COD 9011682 to 9011686) scatter by 11% with no trend with pressure. Anharmonic motion of Ag and any static disorder raise the measured value, and are in neither harmonic curve"
+   },
+   {
+    "data": "Uiso/Uiso-1 of Br, 0.0418 Aa^2, ambient temperature (not stated in the CIF). file 0.0353, phonondb 0.0294 Aa^2 at 293.15 K",
+    "source": "COD 9011682 (Hull and Keen, Phys. Rev. B 59 (1999) 750, https://doi.org/10.1103/PhysRevB.59.750, neutron powder diffraction in a pressure cell, 0 GPa)",
+    "file": "-15.6%",
+    "phonondb": "-29.8% (-27.7% without NAC)",
+    "uncertainty": "not given. The refinements at 0 to 7.9 GPa scatter by 10% with no trend with pressure. Anharmonic softening at room temperature is in neither harmonic curve"
+   },
+   {
+    "data": "Uiso/Uiso-1 at 293.15 K, file+offset: its curves and grid start shifted up by 0.05 meV (half the grid step), E^2 below (Ag 0.0360, Br 0.0342 Aa^2)",
+    "source": "COD 9011682 (Hull and Keen, Phys. Rev. B 59 (1999) 750, https://doi.org/10.1103/PhysRevB.59.750, neutron powder diffraction in a pressure cell, 0 GPa)",
+    "file": "-54.9% (Ag), -18.1% (Br)",
+    "phonondb": "-60.8% (Ag), -29.8% (Br)",
+    "uncertainty": "not given, scatter 11% (Ag) and 10% (Br) over the pressure series"
+   }
+  ],
+  "decision": "open",
+  "summary": "open. The only measurements open now are at room temperature, and there the real crystal is softer than both curves: the harmonic entropy at 298.15 K is 1.6% (file, 1.9% file+offset) and 2.7% (phonondb) below the NBS value, within its uncertainty of 0.7 to 7.5%, and the neutron Uiso of Hull and Keen 1999 are 1.2 (Br) and 2.2 (Ag) times the file, 1.4 and 2.5 times phonondb, beyond any harmonic curve. Anharmonic softening raises both measurements, so the softer file may match better by accident, and they do not decide. Cv is 6.1% below the NBS Cp at 298.15 K for both. The curves differ mostly at low energy: limiting Debye temperature 103.8 K (file) against 133.5 K (phonondb), harmonic Cv per mol AgBr at 15, 20, 30 K 7.64, 12.07, 20.51 (file) against 7.10, 11.62, 20.17 J/(K mol) (phonondb), i.e. +7.6%, +3.9%, +1.7%, and only +0.3% at 100 K. Missing: Cp from 15 to 30 K (Eastman and Milner 1933, already requested), the elastic constants at 77 K for the sound velocities (Barber et al. 1985, added), and the dispersion at 85 K (Dorner et al. 1976, already requested). The file is the phonondb force constants without NAC, shifted down by half its grid step, with excess weight below 3 meV."
+ }
 }

@@ -29,6 +29,12 @@
    "publication": "E. D. Eastman and R. T. Milner, J. Chem. Phys. 1 (1933) 444-456, doi:10.1063/1.1749317",
    "need": "the tabulated Cp of AgBr from 15 to 298 K, for the harmonic Cv check at 100 and 200 K",
    "open_access": false
+  },
+  {
+   "search": "The second-order elastic constants of AgBr from 77 to 300 K, Barber Buchanan Cain",
+   "publication": "R. Barber, J. R. Buchanan and L. S. Cain, J. Phys. Chem. Solids 46 (1985) 249-252, doi:10.1016/0022-3697(85)90038-1",
+   "need": "the elastic constants of AgBr at 77 K, for the sound velocities and the limiting Debye temperature (file 104 K, phonondb 134 K), to decide between the OCLIMAX curves of the file and phonondb",
+   "open_access": false
   }
  ],
  "questions": []
