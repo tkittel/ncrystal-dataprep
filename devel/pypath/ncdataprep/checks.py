@@ -169,8 +169,9 @@ def _check_triage( d, errors ):
         return
     keys = { 'date', 'verdict', 'reasons', 'problems', 'anisotropy',
              'dynamics', 'validation' }
-    if not isinstance( t, dict ) or set( t ) != keys:
-        errors.append( f'{f}: needs exactly the fields {sorted(keys)}' )
+    if not isinstance( t, dict ) or set( t ) - { 'oclimax' } != keys:
+        errors.append( f'{f}: needs exactly the fields {sorted(keys)}'
+                       ' (and optionally oclimax)' )
         return
     def bad( what ):
         errors.append( f'{f}: {what}' )
@@ -192,6 +193,8 @@ def _check_triage( d, errors ):
     if any( isinstance( x, dict ) and x.get( 'access' ) not in
             ( 'open', 'paper' ) for x in t['validation'] or [] ):
         bad( 'validation access must be "open" or "paper"' )
+    if 'oclimax' in t:
+        _check_oclimax( t['oclimax'], bad )
     a = t['anisotropy']
     if a is None:
         return
@@ -207,6 +210,23 @@ def _check_triage( d, errors ):
     if not ok:
         bad( 'anisotropy must be null or {summary, uij: [{source, site,'
              ' anisotropy}]}' )
+
+def _check_oclimax( o, bad ):
+    # The oclimax entry of a triage.json (format in AGENTS.md).
+    ok = isinstance( o, dict ) and set( o ) == { 'same_force_constants',
+                                                 'checks', 'decision',
+                                                 'summary' } \
+        and _texts( { k: o[k] for k in ( 'same_force_constants',
+                                         'summary' ) },
+                    ( 'same_force_constants', 'summary' ) ) \
+        and o['decision'] in ( 'phonondb', 'file', 'open' ) \
+        and isinstance( o['checks'], list ) \
+        and all( _texts( x, ( 'data', 'source', 'file', 'phonondb',
+                              'uncertainty' ) ) for x in o['checks'] )
+    if not ok:
+        bad( 'oclimax must be {same_force_constants, checks: [{data,'
+             ' source, file, phonondb, uncertainty}], decision (phonondb,'
+             ' file or open), summary}' )
 
 def _ruff( errors ):
     ruff = paths.venv / 'bin' / 'ruff'
