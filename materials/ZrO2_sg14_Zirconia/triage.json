@@ -87,5 +87,89 @@
    "source": "Smith and Newkirk, Acta Cryst. 18 (1965) 983",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Close but not identical. Above the grid start (8.25 meV Zr, 9.75 meV O, step 0.75 meV) the file has the peak pattern of the converged phonopy partial DOS of phonondb mp-2858 (mesh 65x63x63, binned to the file's step): O 30.0, 37.5, 42.7, 46.5, 57.0, 60.7, 65.2, 84.0, 89.2 meV against 30.0, 37.5, 43.5, 47.2, 57.7, 61.5, 66.7, 84.7, 91.5. Mean energy above the grid start 1.4% lower for O (54.12 against 54.90 meV) and 3.1% for Zr (28.12 against 29.02). An energy offset fits better than a scale: O offset 0.376 meV (0.50 steps, residual 0.0152, scale 1.0070 gives 0.0154, unchanged 0.0222), Zr 0.556 meV (0.74 steps, residual 0.0082 and 0.0094 at half a step, scale 1.0157 gives 0.0108, unchanged 0.0188). So the file is about half a grid step low. Shifted up by 0.375 meV it is still 0.8% (O) and 2.0% (Zr) lower in mean energy, so the force constants are probably not quite those of the current entry.",
+  "checks": [
+   {
+    "data": "Cp at 100 K, 18.927 J/(K mol), against harmonic Cv (file 20.38, phonondb 19.48)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here)",
+    "file": "+7.7%",
+    "phonondb": "+2.9%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "Cp at 200 K, 42.778 J/(K mol) (file 44.42, phonondb 43.71)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here)",
+    "file": "+3.8%",
+    "phonondb": "+2.2%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "Cp at 298.15 K, 56.191 J/(K mol) (Robie and Hemingway 1995: 56.18) (file 57.00, phonondb 56.53)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here), USGS Bull. 2131",
+    "file": "+1.4%",
+    "phonondb": "+0.6%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "S at 298.15 K, 50.359 J/(K mol) (Robie and Hemingway 1995: 50.4, Robie et al. 1978: 50.38) (file 53.03, phonondb 51.35)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here), USGS Bull. 2131 (from Pankratz 1982), USGS Bull. 1452 (from Wagman et al. 1971)",
+    "file": "+5.3%",
+    "phonondb": "+2.0%",
+    "uncertainty": "0.3 and 0.34 J/(K mol) (0.6%)"
+   },
+   {
+    "data": "S at 100 and 200 K, 9.488 and 30.546 J/(K mol)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here)",
+    "file": "+10.1%, +6.9%",
+    "phonondb": "+1.1%, +2.2%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "file+offset (curves shifted up by 0.375 meV): Cp at 100, 200, 298.15 K",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here)",
+    "file": "+5.8%, +3.1%, +1.1%",
+    "phonondb": "+2.9%, +2.2%, +0.6%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "file+offset (curves shifted up by 0.375 meV): S at 298.15 K (file 52.36)",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here), USGS Bull. 2131, USGS Bull. 1452",
+    "file": "+4.0%",
+    "phonondb": "+2.0%",
+    "uncertainty": "0.3 and 0.34 J/(K mol) (0.6%)"
+   },
+   {
+    "data": "file+offset (curves shifted up by 0.375 meV): S at 100 and 200 K",
+    "source": "NIST-JANAF O-052 (1965 evaluation, its text not readable here)",
+    "file": "+6.6%, +5.1%",
+    "phonondb": "+1.1%, +2.2%",
+    "uncertainty": "not stated (JANAF text not available)"
+   },
+   {
+    "data": "Uiso at room temperature, Zr 0.00418, O 0.00697 and 0.00583 Aa^2 (neutron powder, can include static disorder), against msd at 293 K (file Zr 0.00332, O 0.00598, phonondb 0.00298, 0.00540)",
+    "source": "COD 9016714 (Howard et al. 1988)",
+    "file": "Zr -21%, O -7%",
+    "phonondb": "Zr -29%, O -16%",
+    "uncertainty": "not in the CIF"
+   },
+   {
+    "data": "Uiso, Zr 0.00204, O 0.00363 and 0.00101 Aa^2 (neutron powder)",
+    "source": "COD 2108450 (Fukui et al. 2019)",
+    "file": "Zr +63%, O +158%",
+    "phonondb": "Zr +46%, O +133%",
+    "uncertainty": "not in the CIF"
+   },
+   {
+    "data": "Uiso at 298 K, Zr 0.0045, O 0.014 and 0.017 Aa^2 (X-ray powder)",
+    "source": "COD 2300296 (Suzuki-Muresan et al. 2010)",
+    "file": "Zr -26%, O -61%",
+    "phonondb": "Zr -34%, O -65%",
+    "uncertainty": "Zr 0.0003, O 0.002 and 0.003 Aa^2"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "Harmonic Cv can not exceed Cp, yet the file's Cv is 7.7, 3.8 and 1.4% above the JANAF Cp at 100, 200 and 298.15 K, the phonondb curves 2.9, 2.2 and 0.6%. Its entropy at 298.15 K is 53.03 against 50.36-50.40(30) J/(K mol) in three compilations (+5.3%, 9 times the uncertainty), phonondb 51.35 (+2.0%), and dilation would only widen both gaps. Shifting the file up by half a grid step leaves it worse than phonondb (Cv +5.8% at 100 K, S +4.0%). Measured Uiso scatter on both sides of both curves and decide nothing. No inelastic spectra or dispersion of monoclinic ZrO2 found. The Cp values rest on the 1965 JANAF evaluation, whose text could not be read here: Tojo et al. 1999 (in papers_wanted) would confirm them, and shows whether the phonondb curves are also about 2% too soft."
+ }
 }

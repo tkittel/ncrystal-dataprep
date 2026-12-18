@@ -105,3 +105,4 @@ entry, what is wrong, the evidence, and the material where it was found.
 | COD 1577381 (Ceramics International, 2025, ZnO) | Anisotropic U, their esds and z(O) identical to Sowa and Ahsbahs 2006 (COD 2300112) with a different cell: apparently copied | The two CIFs | ZnO_sg186_ZincOxide |
 | COD 9008877 (Wyckoff 1963, ZnO) and 9011662 (Phys. Rev. B 48 (1993) 4335) | z(O)=0.345, against 0.379 to 0.382 in all refinements (e.g. 0.3821 in COD 9004178) | The other COD entries. The sources were not checked | ZnO_sg186_ZincOxide |
 | COD 1528091 (Stewner 1971, "Zur Kristallstruktur von Li Y O2") | Formula sum "O2 Y" and no Li site, so it shows up as a binary Y-O entry | The title of the entry | Y2O3_sg206_Yttrium_Oxide |
+| NIST-JANAF F-021 (LiF), table text, reference 11 | "K. Clusius and W. Eisenhauer, Z. Naturforsch. 2a, 715 (1956)" | Crossref: K. Clusius and W. Eichenauer, Z. Naturforsch. A 11 (1956) 715-718, doi:10.1515/zna-1956-0906 | LiF_sg225_LithiumFlouride |

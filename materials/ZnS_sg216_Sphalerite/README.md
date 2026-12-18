@@ -9,8 +9,11 @@
   edge (111) from 6.252 to 6.246 Aa).
 - Header: cell source, dead phonondb address replaced, OCLIMAX authors
   corrected, tool name dropped, note that both sites are cubic.
-- VDOS curves unchanged: they agree with the current phonondb entry and
-  with the entropy and heat capacity of Robie and Hemingway (1995).
+- VDOS curves unchanged, though about 1% softer than the current
+  phonondb entry: the calorimetry of Gurevich et al. 2016 (Thermochim.
+  Acta 641, 14, https://doi.org/10.1016/j.tca.2016.08.006) favours the
+  phonondb curves (Cv at 50 K: file +5.6%, phonondb +2.3%, uncertainty
+  0.6%).
 - No measured total cross sections of ZnS were found in EXFOR.
 
 ## Review of the existing file

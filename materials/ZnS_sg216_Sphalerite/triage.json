@@ -41,5 +41,110 @@
   { "data": "B of ZnS from lattice dynamics fitted to measured dispersion, with measured B", "source": "J. S. Reid, Acta Cryst. A39 (1983) 1, doi:10.1107/S010876738300001X", "access": "paper" },
   { "data": "measured phonon dispersion and DOS (inelastic neutron scattering)", "source": "N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613, doi:10.1063/1.1681581", "access": "paper" },
   { "data": "a=5.4060 Aa at 26C and the sphalerite to wurtzite transition at 1020C", "source": "H. E. Swanson and R. K. Fuyat, NBS Circular 539 vol. II (1953), p. 16, doi:10.6028/NBS.CIRC.539v2 (free at nvlpubs.nist.gov)", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Close, about 1% softer, mostly an offset of about half the grid step. Against phonopy partial DOS of phonondb mp-10695 (tetrahedron method, 30^3 and 40^3 primitive meshes with eigenvectors, same within 0.05 meV): peaks Zn 11.00, 23.50, 36.75, 41.75 meV against 11.17, 23.57, 37.14, 41.85 (phonopy broadened by 0.3 to 0.5 meV), S 37.50, 41.75 against 37.63, 41.85. Half-maximum band edges: acoustic top Zn 24.0 against 23.9, optic bottom Zn 36.25 against 36.2, optic top S 42.25 against 42.1 meV. Mean energy above the grid start of 6.75 meV: Zn 18.92 against 19.12 meV (-1.1%), S 34.36 against 34.75 meV (-1.1%), after the offset -0.5% and -0.8%. Fits above the grid start (phonopy broadened with sigma=a+b*E fitted too, rms difference in units of the file's maximum, Zn and S together): no shift 0.046, energy offset 0.14 meV (Zn 0.18, S 0.12) 0.035, energy scale 1.0035 0.039. The offset fits better and is about half the grid step (0.125 of 0.25 meV). Offset and scale together: 0.26 meV and 0.996, rms 0.033.",
+  "checks": [
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. Cp at 50 K, measured 5.814 J/(K mol) (Cp-Cv negligible here, Cv must not exceed it)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "+5.6% (6.140)",
+    "phonondb": "+2.3% (5.950)",
+    "uncertainty": "0.6% (0.032)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. Cp at 50 K, measured 5.814 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "file+offset +4.5% (6.074)",
+    "phonondb": "+2.3% (5.950)",
+    "uncertainty": "0.6% (0.032)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. Cp at 75 K, measured 9.386 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "+3.1% (9.672)",
+    "phonondb": "+1.3% (9.504)",
+    "uncertainty": "0.4% (0.039)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. Cp at 75 K, measured 9.386 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "file+offset +2.4% (9.612)",
+    "phonondb": "+1.3% (9.504)",
+    "uncertainty": "0.4% (0.039)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. Cp at 100 K, measured 12.625 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "+1.5% (12.819)",
+    "phonondb": "+0.4% (12.672)",
+    "uncertainty": "0.9% (0.115)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. Cp at 100 K, measured 12.625 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "file+offset +1.1% (12.763)",
+    "phonondb": "+0.4% (12.672)",
+    "uncertainty": "0.9% (0.115)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. Cp, raw points 30 to 60 K (11) and 60 to 90 K (10), mean of Cv/Cp-1",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json (raw data set)",
+    "file": "+6.4%, +2.4%",
+    "phonondb": "+2.5%, +0.5%",
+    "uncertainty": "1.2%, 0.7% (mean of the point uncertainties)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. Cp, raw points 30 to 60 K and 60 to 90 K, mean of Cv/Cp-1",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json (raw data set)",
+    "file": "file+offset +5.1%, +1.7%",
+    "phonondb": "+2.5%, +0.5%",
+    "uncertainty": "1.2%, 0.7%"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. Cp at 298.15 K, measured 22.98 J/(K mol): only that Cv is below Cp (dilation), it does not decide",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "-2.2% (22.48)",
+    "phonondb": "-2.3% (22.44)",
+    "uncertainty": "0.5% (0.125)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. entropy at 100 K, measured 9.130 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "+5.2% (9.606)",
+    "phonondb": "+1.8% (9.297)",
+    "uncertainty": "1.8% (0.165)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. entropy at 100 K, measured 9.130 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "file+offset +4.0% (9.499)",
+    "phonondb": "+1.8% (9.297)",
+    "uncertainty": "1.8% (0.165)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. entropy at 298.15 K, measured 29.346 J/(K mol) (harmonic S should not exceed it: anharmonic softening adds to the measured value)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "+1.2% (29.696)",
+    "phonondb": "-0.2% (29.286)",
+    "uncertainty": "0.7% (0.195)"
+   },
+   {
+    "data": "file+offset: the file's curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below. entropy at 298.15 K, measured 29.346 J/(K mol)",
+    "source": "V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14-23, https://doi.org/10.1016/j.tca.2016.08.006 (adiabatic calorimetry 13 to 313 K, 99.99% ZnS), smoothed values and 95% expanded uncertainties from the open NIST TRC ThermoML file https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json",
+    "file": "file+offset +0.7% (29.548)",
+    "phonondb": "-0.2% (29.286)",
+    "uncertainty": "0.7% (0.195)"
+   },
+   {
+    "data": "file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy thermal properties of mp-10695, 60^3 mesh (same at 40^3 and 80^3). Per mol of atoms. entropy at 298.15 K, 58.7 J/(K mol ZnS) = 29.35 per mol of atoms, from the low-temperature Cp of Stuve (USBM RI 7940, 1974)",
+    "source": "R. A. Robie and B. S. Hemingway, USGS Bulletin 2131 (1995), p. 170 and table of entropies, https://doi.org/10.3133/b2131",
+    "file": "+1.2% (29.70)",
+    "phonondb": "-0.2% (29.29)",
+    "uncertainty": "0.3% (0.1)"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "Adiabatic calorimetry of Gurevich et al. 2016 (open ThermoML data) decides: at 50 and 75 K, where Cp-Cv is negligible, the harmonic Cv of the file is 5.6% and 3.1% above the measured Cp (10 and 7 times the uncertainty), that of phonondb 2.3% and 1.3%. So both curves are too soft at low energy, the file much more (also with the half-step offset: +4.5%, +2.4%). Entropies at 100 and 298.15 K agree: file +5.2% and +1.2%, phonondb +1.8% and -0.2% (298.15 K uncertainty 0.7%), and Robie and Hemingway 1995 (from Stuve 1974) gives the same 298.15 K value. A softer harmonic curve can not match by anharmonic softening here: the file is above the measured Cp and S, not below. Above 150 K both Cv are below Cp, as they must be (dilation), and decide nothing. No measured msd or dispersion was available (Moss et al. 1980, Vagelatos et al. 1974 still wanted), but they are not needed for the decision."
+ }
 }

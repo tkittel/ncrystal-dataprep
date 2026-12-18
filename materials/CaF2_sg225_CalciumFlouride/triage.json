@@ -32,4 +32,81 @@
     { "data": "specific heat and elastic constants at low temperatures (Debye temperature, sets the E^2 part of the VDOS)", "source": "Huffman and Norwood 1960, Phys. Rev. 117, 709, https://doi.org/10.1103/PhysRev.117.709", "access": "paper" },
     { "data": "phonon dispersion by inelastic neutron scattering, with DFT", "source": "Schmalzl, Strauch and Schober 2003, Phys. Rev. B 68, 144301, https://doi.org/10.1103/PhysRevB.68.144301", "access": "paper" },
     { "data": "temperature factors of Ca and F from neutron Bragg intensities of CaF2 at room temperature (COD 1000043 has none)", "source": "Cheetham, Fender and Cooper 1971, J. Phys. C 4, 3107, https://doi.org/10.1088/0022-3719/4/18/016", "access": "paper" }
-  ] }
+  ],
+  "oclimax": {
+    "same_force_constants": "Yes, without NAC, with an offset of about half the grid step. Against the phonopy partial DOS of phonondb mp-2741 without NAC (mode sums with eigenvectors, 61^3 primitive mesh, smeared), above the grid start of 15.6 meV: mean energy Ca 28.88 against 28.89 meV, F 33.87 against 33.83, peaks Ca 18.2, 30.0, 34.6, 47.8 against 18.3, 30.0, 34.7, 48.0 meV, F 19.0, 35.1, 40.7, 47.0 against 19.2, 35.1, 41.0, 46.9, upper edge (5% of the maximum) Ca 54.7 against 54.6, F 54.1 against 54.1 meV. The same curves cut at 15.6 meV with E^2 below reproduce the file: Cv(100 K) 30.537 against 30.543 J/(K mol), S(298.15 K) 70.564 against 70.633. With NAC (phonondb as meant) the LO-TO splitting moves the Ca top edge to 56.7 meV and adds Ca 41.2 and F 30.8 meV peaks that the file lacks (mean Ca 29.30 meV, -1.4%, F 33.99, -0.4%). Fits (relative rms residual, gaussian width free): against the pDOS with NAC no change 18.7% (Ca), 10.4% (F), offset 16.9%, 10.4%, scale 17.3%, 10.3%, so no shift explains that difference. Against the pDOS without NAC no change 5.6%, 7.4%, offset +0.110 meV (0.34 grid steps of 0.325 meV) and +0.161 meV (0.50 steps) gives 4.3%, 4.8%, scale 1.0031 and 1.0041 gives 4.9%, 4.7%. The offset fits better for Ca and as well as the scale for F. A common offset fits best at +0.137 meV (0.42 steps), and half the step (+0.1625 meV) is almost as good (residual sum 0.0044 against 0.0043, 0.0086 without offset), so the file is shifted down by about half a bin. The file's acoustic part below 15.6 meV is E^2 (theta0 446 K), while the phonondb sound velocities with NAC give theta0 505 K (without NAC the acoustic slopes are unphysical, e.g. TA [111] 5612 against 3978 m/s).",
+    "checks": [
+      {
+        "data": "limiting Debye temperature theta0 from S(3.6 K) = 0.0002 cal/(K mol) of the table text (one digit), i.e. theta0 477 K (443 to 525 K for 0.00015 to 0.00025). file: E^2 below its grid start. phonondb: sound velocities with NAC, 400 directions",
+        "source": "NIST-JANAF Ca-014 (CaF2 cr), https://janaf.nist.gov/tables/Ca-014.html. Table text: smooth polynomial through the adiabatic calorimetry of Huffman and Norwood, Phys. Rev. 117 (1960) 709 (3.6 to 30 K) and Todd, J. Am. Chem. Soc. 71 (1949) 4115 (54 to 296.5 K)",
+        "file": "446 K (-6.5%), file+offset 449 K (-5.9%)",
+        "phonondb": "505 K (+5.9%)",
+        "uncertainty": "about 8% (S given to one digit)"
+      },
+      {
+        "data": "Cp at 100 K: 28.619 J/(K mol CaF2)",
+        "source": "NIST-JANAF Ca-014 (CaF2 cr), https://janaf.nist.gov/tables/Ca-014.html. Table text: smooth polynomial through the adiabatic calorimetry of Huffman and Norwood, Phys. Rev. 117 (1960) 709 (3.6 to 30 K) and Todd, J. Am. Chem. Soc. 71 (1949) 4115 (54 to 296.5 K)",
+        "file": "+6.7% (harmonic Cv above Cp)",
+        "phonondb": "+4.7% (harmonic Cv above Cp)",
+        "uncertainty": "not stated (Cp - Cv small at 100 K)"
+      },
+      {
+        "data": "Cp at 100 K, file+offset (curves and grid start 0.1625 meV up, half the grid step, E^2 below)",
+        "source": "NIST-JANAF Ca-014 (CaF2 cr), https://janaf.nist.gov/tables/Ca-014.html. Table text: smooth polynomial through the adiabatic calorimetry of Huffman and Norwood, Phys. Rev. 117 (1960) 709 (3.6 to 30 K) and Todd, J. Am. Chem. Soc. 71 (1949) 4115 (54 to 296.5 K)",
+        "file": "+6.0% (still above Cp)",
+        "phonondb": "+4.7%",
+        "uncertainty": "not stated"
+      },
+      {
+        "data": "Cp at 200 K: 56.769 J/(K mol CaF2)",
+        "source": "NIST-JANAF Ca-014 (CaF2 cr), https://janaf.nist.gov/tables/Ca-014.html. Table text: smooth polynomial through the adiabatic calorimetry of Huffman and Norwood, Phys. Rev. 117 (1960) 709 (3.6 to 30 K) and Todd, J. Am. Chem. Soc. 71 (1949) 4115 (54 to 296.5 K)",
+        "file": "+0.2% (file+offset -0.04%)",
+        "phonondb": "-0.35%",
+        "uncertainty": "not stated, Cp - Cv (dilation) of a few tenths of a percent expected here, so not decisive"
+      },
+      {
+        "data": "Cp at 298.15 K: 68.588 J/(K mol CaF2)",
+        "source": "NIST-JANAF Ca-014 (CaF2 cr), https://janaf.nist.gov/tables/Ca-014.html. Table text: smooth polynomial through the adiabatic calorimetry of Huffman and Norwood, Phys. Rev. 117 (1960) 709 (3.6 to 30 K) and Todd, J. Am. Chem. Soc. 71 (1949) 4115 (54 to 296.5 K)",
+        "file": "-4.1% (file+offset -4.2%)",
+        "phonondb": "-4.4%",
+        "uncertainty": "not stated, dominated by Cp - Cv and anharmonicity, not decisive"
+      },
+      {
+        "data": "entropy at 298.15 K: 68.572 J/(K mol CaF2), calorimetric (the harmonic value of a 0 K cell should not exceed it, as dilation adds entropy)",
+        "source": "NIST-JANAF Ca-014, table text: 16.38(8) cal/(K mol) from the Cp of Huffman and Norwood and Todd",
+        "file": "+3.0%",
+        "phonondb": "+1.4%",
+        "uncertainty": "0.33 J/(K mol) (0.5%)"
+      },
+      {
+        "data": "entropy at 298.15 K, file+offset",
+        "source": "NIST-JANAF Ca-014",
+        "file": "+2.5%",
+        "phonondb": "+1.4%",
+        "uncertainty": "0.5%"
+      },
+      {
+        "data": "Uani at 99.97 K, X-ray single crystal (Ag Ka, R 0.011, analytical absorption correction): Ca 0.00334(4), F 0.00505(6) Aa^2. Not usable: the curves that meet Cp(100 K) (phonondb with energies 3.3% up) give 0.0028 and 0.0044 Aa^2, so these values are 18% and 14% above what the calorimetry allows (static disorder or X-ray systematics), and they disagree with the 298 K values below",
+        "source": "COD 1559793 (Kleemiss et al., Chem. Sci. 12 (2021) 1675, https://doi.org/10.1039/d0sc05526c)",
+        "file": "Ca -2.7%, F -4.6% (file+offset -3.6%, -5.3%)",
+        "phonondb": "Ca -11.4%, F -8.5% (phonopy 81^3, 0.00296, 0.00462)",
+        "uncertainty": "1.2% (statistical only)"
+      },
+      {
+        "data": "Uiso at 298 K, X-ray powder (Cu Ka, Rietveld): Ca 0.00629(25), F 0.00783(5) Aa^2. F is below both curves by far more than its uncertainty and below the 100 K single crystal value scaled to 298 K, so not usable",
+        "source": "COD 2300449 (Schreyer et al., J. Appl. Cryst. 2014)",
+        "file": "Ca +18%, F +26% (0.00743, 0.00988)",
+        "phonondb": "Ca +4.8%, F +18.5% (0.00659, 0.00928)",
+        "uncertainty": "Ca 4%, F 0.6% (statistical only)"
+      },
+      {
+        "data": "inelastic spectra and measured dispersion: none with open numbers (Schmalzl et al. 2003 requested in open.json)",
+        "source": "-",
+        "file": "-",
+        "phonondb": "-",
+        "uncertainty": "-"
+      }
+    ],
+    "decision": "phonondb",
+    "summary": "The file is phonondb mp-2741 without NAC, shifted down by about half a grid step and cut at 15.6 meV with E^2 below. Both curves are too soft at low energy against the calorimetry, the file more: harmonic Cv at 100 K exceeds Cp by 6.7% (file), 6.0% (file+offset) and 4.7% (phonondb), and the harmonic entropy at 298.15 K exceeds the measured 68.572(33) by 3.0%, 2.5% and 1.4%, so phonondb is closer by 1.1 to 1.6 points, two to three times the 0.5% uncertainty of S. The stiffer curve is the closer one at 100 K, where anharmonic softening is small, so no accidental match. The X-ray Uani at 100 K favour the file but exceed what the Cp allows by 14 to 18% and disagree with the 298 K powder values, so they decide nothing. theta0 from S(3.6 K) is too coarse to decide. phonondb itself is still too soft at 100 K (+4.7%), worth checking against the Todd 1949 table and the Schmalzl et al. 2003 dispersion when they arrive."
+  } }

@@ -14,8 +14,8 @@
 - **Header**: mineral name, phase range (to about 1440-1480K, was 1443K),
   compatible entries (Suzuki-Muresan et al. 2010 added), dead phonondb
   address, tool name and OCLIMAX authors fixed.
-- VDOS curves unchanged. They are 3-4% too soft against the measured
-  entropy (the current phonondb curves 1%), a decision for the
+- VDOS curves unchanged. Their entropy at 298.15K is 5.3% above the
+  measured one (the current phonondb curves 2.0%), a decision for the
   maintainer, but the msd at 293K is below the displacements of Howard et
   al.
 
@@ -116,9 +116,9 @@ is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the old file is 11 to 12% above.
 ![msd](results/plots/msd.svg)
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) are
-3-4% too soft against the JANAF entropy from 200 to 800K, and give 8% too
-much heat capacity at 100K. The current phonondb curves are within 1.3%
-and 3%. On the other hand Howard's Uiso (from powder data, which can
+too soft: their entropy is 6.9% and 5.3% above JANAF at 200 and 298.15K,
+and their heat capacity 7.7% above Cp at 100K. The current phonondb
+curves give 2.2%, 2.0% and 2.9%. On the other hand Howard's Uiso (from powder data, which can
 include static disorder) are 7-26% above the msd of the file. The difference is
 small, so the curves are kept. `output/ZrO2_sg14_Zirconia.ncmat` has the
 phonondb curves instead, for comparison.
