@@ -14,6 +14,12 @@
    "search": "Thermodynamic description of the Pb-O system, Risold Nagata Suzuki",
    "publication": "D. Risold, J.-I. Nagata and R. O. Suzuki, J. Phase Equilib. 19 (1998) 213, doi:10.1361/105497198770342238",
    "need": "the alpha to beta transition of PbO, for which the header cites it next to the 762K of NIST-JANAF"
+  },
+  {
+   "search": "Low Temperature Heat Capacities and Entropies at 298.15 K of Lead Sesquioxide and Red and Yellow Lead Monoxide, King",
+   "publication": "E. G. King, J. Am. Chem. Soc. 80 (1958) 2400, doi:10.1021/ja01543a014",
+   "need": "the measured Cp of red PbO from 53 K (JANAF tabulates only 100 K and up): tests the low energy VDOS, whose excess gives the large msd",
+   "open_access": false
   }
  ],
  "questions": [

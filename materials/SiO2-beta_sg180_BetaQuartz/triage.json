@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: O 1.18 to 1.36 and Si 0.33 to 0.38 in all nine X-ray refinements of Kihara 1990 (848 to 1078 K, COD 9005025 to 9005033), and O 1.4, Si 0.6 in phonondb (unstable), far above ANISO_THRESHOLD 0.05.",
+  "Outdated structure: Wyckoff 1926 (COD 1011200, O x given to two digits, a=5.013, c=5.47 Aa, no temperature), against Kihara at 848 K (a=4.9965, c=5.4570 Aa, O x=0.2076 in the (x,2x,1/2) form of the file, against 0.197) and the neutron cell of Wright and Lehmann 1981 at 863 K (a=4.9977, c=5.4601 Aa). Density 2.5143 against 2.5370 g/cm3 (0.9% low, so the macroscopic cross section is 0.9% low), Si-O 1.617 against 1.588 Aa. Not the only problem.",
+  "VDOS from an unstable harmonic calculation (phonondb mp-6922 via OCLIMAX): at 848 K the msd of O is 1.89 and of Si 1.30 times the Ueq of Kihara, the NIST-JANAF entropy at 900 to 1300 K implies phonon energies 8 to 9% higher, and the harmonic Cv exceeds the JANAF Cp by 1.0 to 1.3% at 900 to 1100 K. Header errors besides (phase range, dead address, OCLIMAX authors).",
+  "Folder already worked on (material.toml, patchid 34, not ready for review): it replaces the structure by Kihara at 848 K, adds his uij, fixes the header and the phase range, and keeps the VDOS pending the maintainer's choice (alpha-quartz phonondb curves, old curves or MD, question in open.json). Its findings agree with this triage. Left: the VDOS decision, the Kihara paper, and now the ARCS spectra of quartz at 873 K (EXFOR 14508026, 029, 032, 035), not yet used there, which can test the candidates directly. The data file still has default temperature 293.15 K, where beta-quartz does not exist (neither file sets @TEMPERATURE)."
+ ],
+ "problems": [
+  {
+   "what": "No uij, though both sites are strongly anisotropic.",
+   "evidence": "matutils.anisotropy of the Cartesian uij (Uc = A N U N A^T) of COD 9005025 to 9005033 (Kihara 1990, X-ray, 848 to 1078 K): O 1.36 at 848 K falling to 1.20 at 1078 K, Si 0.38 to 0.33. Ueq Si 0.0229 to 0.0254, O 0.0548 to 0.0592 Aa^2. COD 9008092 (Arnold 1962, 923 K) is flagged by COD as having wrongly applied symmetry constraints and its O tensor is not positive definite (left out)."
+  },
+  {
+   "what": "Structure of Wyckoff 1926 outdated: cell 0.9% too large in volume, O position imprecise.",
+   "evidence": "COD 1011200: a=5.013, c=5.47 Aa, O (0.197(4),-0.197(4),0.8333), V 119.05 Aa^3, density 2.5143 g/cm3 (NCrystal). COD 9005025 (Kihara, 848 K): a=4.9965, c=5.4570 Aa, O (0.4152,0.2076,1/6), V 117.98 Aa^3, 2.5370 g/cm3. COD 1100019 (Wright and Lehmann 1981, neutron, 863 K): a=4.9977, c=5.4601 Aa, O split. mp-6922: a=5.0611, c=5.5405 Aa (DFT). Si-O 1.617 Aa (file) against 1.588 Aa (Kihara, recomputed)."
+  },
+  {
+   "what": "VDOS curves too soft, from an unstable harmonic calculation.",
+   "evidence": "msd of the file at 848 K: Si 0.0297, O 0.1034 Aa^2, Kihara Ueq 0.0229, 0.0548. phonondb mp-6922 (re-run, 32x32x24 mesh): 8304 imaginary modes, lowest -1.81 THz, so its msd depends on the cut-off: modes below 0.5 THz left out gives Si 0.0203, O 0.0664 Aa^2 at 848 K (converged from 16x16x12 on), below 0.1 THz Si 0.034, O 0.125 and still rising with the mesh. Harmonic S of the file at 900, 1000, 1200 K: 114.7, 122.1, 134.9 J/(K mol) against JANAF O-037 108.8, 116.0, 128.8 (energies scaled by 1.091 match). Harmonic Cv 68.79 and 69.83 against Cp 67.95 and 68.95 at 900 and 1000 K."
+  },
+  {
+   "what": "Header: wrong phase range, history, dead address, wrong author.",
+   "evidence": "'846 to 1943K': JANAF O-037 has the alpha-beta transition at 847 K and quartz (II) melting at 1696 K, cristobalite being stable from about 1079 K (README of the folder, from the JANAF notes). 'converted with ncrystal_onlinedb2ncmat' (tool history). phonondb address phonondb.mtl.kyoto-u.ac.jp does not answer. OCLIMAX paper given Kolesnikov as third author (Crossref: Cheng and Ramirez-Cuesta only). Wyckoff 1926 cited without journal (Z. Kristallogr. 63, 507). Header does not say the force constants are unstable."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Si (3c, 222) and O (6j, ..2). The nine X-ray refinements of Kihara 1990 (848 to 1078 K, COD 9005025 to 9005033) agree: O very anisotropic (1.18 to 1.36, eigenvalues about 0.021, 0.050, 0.094 Aa^2 at 848 K), Si moderately (0.33 to 0.38). phonondb mp-6922 is unstable, its anisotropy depends on the cut-off (O 1.4 to 1.9, Si 0.6 to 0.7), so it only confirms the order of magnitude. Wright and Lehmann 1981 (neutron, 863 K, COD 1100019) refine O split over two half-occupied sites, no uij in the CIF (paper requested). Arnold 1962 (COD 9008092) is unusable (O tensor not positive definite, flagged by COD). AMCSD entries are mirrored in COD (9005025 is AMCSD 0006370, 9008092 is 0010604).",
+  "uij": [
+   {
+    "source": "COD 9005025, Kihara 1990 (X-ray, 848 K)",
+    "site": "Si",
+    "anisotropy": 0.379
+   },
+   {
+    "source": "COD 9005025, Kihara 1990 (X-ray, 848 K)",
+    "site": "O",
+    "anisotropy": 1.357
+   },
+   {
+    "source": "COD 9005026, Kihara 1990 (X-ray, 854 K)",
+    "site": "Si",
+    "anisotropy": 0.378
+   },
+   {
+    "source": "COD 9005026, Kihara 1990 (X-ray, 854 K)",
+    "site": "O",
+    "anisotropy": 1.316
+   },
+   {
+    "source": "COD 9005027, Kihara 1990 (X-ray, 859 K)",
+    "site": "Si",
+    "anisotropy": 0.361
+   },
+   {
+    "source": "COD 9005027, Kihara 1990 (X-ray, 859 K)",
+    "site": "O",
+    "anisotropy": 1.309
+   },
+   {
+    "source": "COD 9005028, Kihara 1990 (X-ray, 869 K)",
+    "site": "Si",
+    "anisotropy": 0.364
+   },
+   {
+    "source": "COD 9005028, Kihara 1990 (X-ray, 869 K)",
+    "site": "O",
+    "anisotropy": 1.319
+   },
+   {
+    "source": "COD 9005029, Kihara 1990 (X-ray, 891 K)",
+    "site": "Si",
+    "anisotropy": 0.34
+   },
+   {
+    "source": "COD 9005029, Kihara 1990 (X-ray, 891 K)",
+    "site": "O",
+    "anisotropy": 1.289
+   },
+   {
+    "source": "COD 9005030, Kihara 1990 (X-ray, 920 K)",
+    "site": "Si",
+    "anisotropy": 0.347
+   },
+   {
+    "source": "COD 9005030, Kihara 1990 (X-ray, 920 K)",
+    "site": "O",
+    "anisotropy": 1.253
+   },
+   {
+    "source": "COD 9005031, Kihara 1990 (X-ray, 972 K)",
+    "site": "Si",
+    "anisotropy": 0.326
+   },
+   {
+    "source": "COD 9005031, Kihara 1990 (X-ray, 972 K)",
+    "site": "O",
+    "anisotropy": 1.254
+   },
+   {
+    "source": "COD 9005032, Kihara 1990 (X-ray, 1012 K)",
+    "site": "Si",
+    "anisotropy": 0.336
+   },
+   {
+    "source": "COD 9005032, Kihara 1990 (X-ray, 1012 K)",
+    "site": "O",
+    "anisotropy": 1.183
+   },
+   {
+    "source": "COD 9005033, Kihara 1990 (X-ray, 1078 K)",
+    "site": "Si",
+    "anisotropy": 0.359
+   },
+   {
+    "source": "COD 9005033, Kihara 1990 (X-ray, 1078 K)",
+    "site": "O",
+    "anisotropy": 1.197
+   },
+   {
+    "source": "phonondb mp-6922 (PBEsol, unstable, 848 K, modes below 0.5 THz left out, 32x32x24 mesh)",
+    "site": "Si",
+    "anisotropy": 0.64
+   },
+   {
+    "source": "phonondb mp-6922 (PBEsol, unstable, 848 K, modes below 0.5 THz left out, 32x32x24 mesh)",
+    "site": "O",
+    "anisotropy": 1.41
+   },
+   {
+    "source": "phonondb mp-6922 (PBEsol, unstable, 848 K, modes below 0.1 THz left out, 32x32x24 mesh, not converged)",
+    "site": "Si",
+    "anisotropy": 0.7
+   },
+   {
+    "source": "phonondb mp-6922 (PBEsol, unstable, 848 K, modes below 0.1 THz left out, 32x32x24 mesh, not converged)",
+    "site": "O",
+    "anisotropy": 1.86
+   }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with OCLIMAX from phonondb of 2018 (mp-6922, PBEsol), which is unstable for beta-quartz (8304 imaginary modes on a 32x32x24 mesh in the current phonondb, lowest -1.81 THz, 1.6% of the O weight and 0.6% of Si imaginary). Curves start at 3.75 meV. Weight below 10 meV: file O 8.1%, Si 4.7%, phonopy on phonondb real modes O 6.6%, Si 3.7% (about real plus imaginary weight, so OCLIMAX seems to fold the unstable modes in). Mean energies file Si 73.1, O 62.8 meV, phonopy (real modes) 74.7, 64.8 meV. msd of the file at 293.15 K Si 0.0106, O 0.0364 Aa^2, phonondb (0.5 THz cut-off, converged) 0.0074, 0.0236, but beta-quartz does not exist at 293 K. At 848 K: file Si 0.0297, O 0.1034, phonondb (0.5 THz cut-off) 0.0203, 0.0664, below 0.1 THz 0.034, 0.125 (not converged), Kihara Ueq 0.0229, 0.0548 Aa^2. Materials Project force constants are unstable too (folder README). Harmonic Cv against JANAF O-037 Cp: 1.012 at 900 K, 1.013 at 1000 K, 1.004 at 1200 K (Cv can not exceed Cp), and S 5.5% high at 900 to 1300 K, implying phonon energies 9% too low (8% with the linear estimate of the folder). At 100, 200 and 298 K (alpha-quartz in JANAF, so no test of beta) Cv is 1.21, 1.08 and 1.03 times Cp. The source of the JANAF Cp above 847 K was not checked (the scanned JANAF volume online has no quartz table).",
+ "validation": [
+  {
+   "data": "double-differential cross sections of a quartz plate at 873 K (beta-quartz), ARCS, Ei 50, 100, 250, 700 meV, B/SR/EV (sample crystalline or fused not stated)",
+   "source": "EXFOR 14508026, 14508029, 14508032, 14508035",
+   "access": "open"
+  },
+  {
+   "data": "same at 300 and 573 K (alpha-quartz)",
+   "source": "EXFOR 14508024, 025, 027, 028, 030, 031, 033, 034",
+   "access": "open"
+  },
+  {
+   "data": "sample and normalisation of the ARCS quartz data",
+   "source": "K. Ramic et al., conference in Washington 2015, p. 361 (original publication of EXFOR 14508)",
+   "access": "paper"
+  },
+  {
+   "data": "total cross section of quartz at 1.26 and 5.19 eV: 9.6115(45) and 9.6000(36) b per SiO2, NCrystal free 9.510 b (0.9 to 1.1% low)",
+   "source": "EXFOR 20603002 (Waschkowski 1976)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of a quartz single crystal, 6 meV to 24.5 keV, room temperature (sample text says Si2O3): 2 to 3% above NCrystal free at 3 to 12 eV, single crystal so no Bragg scattering below about 0.5 eV",
+   "source": "EXFOR 13761008 (Harvey 1977)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of single crystal quartz, 0.8 meV to 3 eV (13 points), and at 1.44 eV: about 1% below NCrystal free",
+   "source": "EXFOR 11586002 (Rustad 1965), 11026013 (Rayburn 1965)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy of quartz, beta above 847 K",
+   "source": "NIST-JANAF table O-037",
+   "access": "open"
+  },
+  {
+   "data": "uij and Ueq at nine temperatures from 848 to 1078 K (X-ray)",
+   "source": "COD 9005025 to 9005033 (Kihara 1990)",
+   "access": "open"
+  },
+  {
+   "data": "printed structure and uij of Kihara",
+   "source": "Kihara, Eur. J. Mineral. 2 (1990) 63",
+   "access": "paper"
+  },
+  {
+   "data": "neutron displacements at 863 K",
+   "source": "Wright and Lehmann, J. Solid State Chem. 36 (1981) 371",
+   "access": "paper"
+  }
+ ]
+}

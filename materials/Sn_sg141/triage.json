@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS curve is too soft: it is the Brovman and Kagan (1966) theory curve digitised from a figure of Barla et al. (2000), not their measurement. Its harmonic entropy at 298.15 K is 52.59 J/(mol K) against 50.64 measured (vibrational part), so its phonon energies are 8% too low and its msd at 293 K (0.0260 Aa^2) is 17% above the value scaled to the entropy (0.0222) and 32% above Materials Project phonons (0.0197). Bragg scattering at 293 K is 24% low at 0.8 Aa and 15% low at 1.5 Aa against the curve proposed in the folder, inelastic scattering 6 to 26% high.",
+  "The cell is Straumanis (1949) in kX units given as Aa (factor 1.00202): density 7.331 instead of 7.287 g/cm3 (+0.6% on macroscopic cross sections), Bragg edges 0.2% short. Not the only problem.",
+  "No uij, while the site is moderately anisotropic (0.12 from phonons, about 0.15 from the Mossbauer anisotropy). Above the threshold of 0.05, but not strongly anisotropic.",
+  "Header below standard: title line, no phase range or temperature, no Materials Project entry, incomplete author list, and the curve presented as if from Barla et al.",
+  "The folder has already done most of the work (cell in Aa, phonons from mp-84 with uij, header, validation plot), waiting for the maintainer to choose the VDOS and for 15 papers. Cheap to finish for 5.0.0. Its proposed curve is 3.5% too stiff by the entropy, so a curve from measured dispersions (Price 1967) or the Barla et al. measurement is worth having first.",
+  "Separate from the file: NCrystal's absorption cross section of Sn (0.626 b, Sears 1992) is above Mughabghab 2006 (0.603(9) b), and all three cold neutron data sets fall 12 to 19% below the model, Knopf et al. (4.15(4) b at 0.553 meV) even below the absorption alone (4.23 b). For the element data, not this file."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curve too soft: msd at 293 K 17 to 32% too large.",
+   "evidence": "Own integration of the file's VDOS (E^2 below the grid, as NCrystal): S(298.15 K)=52.59 J/(mol K), mean energy 9.63 meV, msd 0.0260 Aa^2 at 293.15 K (NCrystal 4.4.7: 0.02602). Measured S=51.18(8) J/(mol K) (CODATA, Cox, Wagman and Medvedev 1989, via NIST WebBook) minus electronic 1.80e-3*298.15 (gamma of Bryant and Keesom 1961, as in the folder) = 50.64. Energies must be scaled by 1.083 to match, giving msd 0.0222 Aa^2. Materials Project phonons of mp-84 (pheasy, phonopy thermal displacements, 293.15 K): 0.01944, 0.01957, 0.01959 Aa^2 at mesh lengths 120, 240, 280 Aa (101x101x69), 0.0197 extrapolated in 1/mesh, no imaginary modes. Cross sections at 293.15 K, file over the folder's proposed file (new cell, mp-84 VDOS, uij): elastic 0.76, 0.85, 0.92, 0.96 at 0.8, 1.5, 2.5, 4 Aa, inelastic 1.06 to 1.26, total within 3%. The same file with only the cell changed gives the same ratios, so they come from the VDOS. Harmonic Cv is below Cp minus gamma T of NBS Monograph 21 at 100, 200, 300 K (22.18, 24.20, 24.61 against 22.26, 25.04, 25.81 J/(mol K)), so Cv does not discriminate."
+  },
+  {
+   "what": "Cell in kX units: density 0.6% too high.",
+   "evidence": "a=5.8197, c=3.17488 (COD 9008570 = AMCSD 0011248, Wyckoff 1963) times 1.00202 gives 5.83146, 3.18129 Aa, the values of COD 9012005 (Straumanis 1949, converted by COD in 2018, see its changelog). Lee and Raynor 1954 (COD 1534488): 5.8317, 3.1813. Allison et al. 2016 (COD 7040217, neutron, 298 K): 5.8323(6), 3.1823(6). Density 7.3312 against 7.2870 g/cm3."
+  },
+  {
+   "what": "uij missing for a moderately anisotropic site.",
+   "evidence": "Materials Project phonons at 293.15 K: U33 0.02129 Aa^2 (converged from mesh length 40), U11 0.01851, 0.01871, 0.01874 at mesh lengths 120, 240, 280, about 0.0189 extrapolated: U33/U11=1.13, matutils.anisotropy 0.12. Mossbauer f(001)/f(100)=0.65(2) at zero pressure (Opalenko and Kornilova 1988, abstract, temperature not stated) gives U33-U11=0.0029 Aa^2 at 23.88 keV, about 0.15. No measured uij in COD (Uiso 0 in 7040217, an implausible Biso 0.077(8) in 7222460)."
+  },
+  {
+   "what": "Header: title, references, missing facts.",
+   "evidence": "Title \"Beta-tin (Sn). (body-centered tetragonal, 'white tin').\" (quotes simplified) lacks space group number and symbol. No phase range (beta-Sn stable from 286 to 505 K, metastable below), no cell temperature. No Materials Project entry (mp-84 matches: I4_1/amd, Sn on 4a). AMCSD 0011248 and COD 9008570 are the same entry. Barla et al. given with 3 of 6 authors (Crossref: A. Barla, R. Rueffer, A. I. Chumakov, J. Metge, J. Plessel, M. M. Abd-Elmeguid) and no title quotes in style. The curve is a theory curve shown in that paper, which the header does not make clear. Brovman and Kagan 1966 has no DOI and was not checked."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (Sn on 4a, -4m2), moderately anisotropic (U33 > U11): 0.12 from Materials Project phonons, about 0.15 from the Mossbauer anisotropy of single crystals. No measured uij found in COD or the cited CIFs (X-ray and neutron powder refinements without anisotropic or even refined isotropic displacements). phonondb has no Sn.",
+  "uij": [
+   { "source": "Materials Project mp-84 phonons (pheasy, phonopy, 293.15 K, mesh extrapolated in 1/mesh, U11 0.0189, U33 0.02129 Aa^2)", "site": "Sn", "anisotropy": 0.12 },
+   { "source": "Mossbauer f(001)/f(100)=0.65(2), Opalenko and Kornilova 1988 (abstract only, temperature not given), U33-U11=0.0029 Aa^2 over msd 0.0197", "site": "Sn", "anisotropy": 0.15 },
+   { "source": "folder's proposed file (phonopy, mesh length 120, freq_min 0.05 THz, U11 0.0185, U33 0.02084 Aa^2)", "site": "Sn", "anisotropy": 0.12 }
+  ]
+ },
+ "dynamics": "VDOS: Brovman and Kagan (1966) theory curve, digitised by T. Kittelmann from Fig. 4 of Barla et al., Phys. Rev. B 61 (2000) R14881 (labelled 300 K), grid 1.7 to 18.4 meV, mean energy 9.63 meV. msd at 293.15 K 0.0260 Aa^2 (NCrystal), against 0.0197 from Materials Project phonons of mp-84 (converged, see uij) and 0.0222 from the curve scaled to the measured entropy (scale 1.083). phonondb has no elemental metals. The proposed mp-84 curve of the folder has msd 0.0199 in NCrystal, and needs a scale 0.965 to match the entropy (msd 0.0213). Harmonic Cv against Cp minus gamma T (Corruccini and Gniewek, NBS Monograph 21, 1960, table 4, white tin, read from the page image: 0.189, 0.214, 0.222 J/(g K) at 100, 200, 300 K, gamma 1.80 mJ/(K^2 mol)): file -0.4, -3.4, -4.7%, proposed curve -2.6, -4.0, -4.9%. Neither exceeds the measured value. No measured DOS or msd in hand: Barla et al. (nuclear inelastic scattering) and Price 1967 (dispersions, force constants) are requested. Hong et al. 1995 give Theta_D 161 K for large-grained beta-Sn from X-ray Debye-Waller factors (abstract), msd 0.0140 Aa^2, far below all curves, not understood without the paper. Note on the folder: its phonons.json msd 0.01928 and U33 0.02084 are low by 2% because phonons.analyse drops modes below freq_min 0.05 THz, which on a mesh of length 120 removes real acoustic modes near Gamma (U33 0.02129 with freq_min 0.01 or 0.002 THz). The converged U33/U11 (1.13) matches the file it proposes by chance.",
+ "validation": [
+  { "data": "total cross section 0.63 meV to 15.8 eV, 20 C, 99.9% Sn: 1.009 of NCrystal's free cross section plus 1/v absorption at 0.1-0.5 eV, 1.018 at 0.5-1 eV, 1.011 at 3-10 eV (1-3 eV has resonances), so the scattering length is fine. 1.08 to 1.11 below the Bragg cut-off, unlike the other cold sets", "source": "EXFOR 30592002 (Mayer, Kropff and Granada, Atomkernenergie 39 (1981) 55)", "access": "open" },
+  { "data": "total cross section 0.01 to 35 eV, 0.96 to 1.05 of NCrystal above 0.1 eV (noisy)", "source": "EXFOR 11795003 (Havens et al., Phys. Rev. 73 (1948) 963)", "access": "open" },
+  { "data": "total cross section at 1.26, 5.19, 18.6, 128 eV: 1.014 of NCrystal at 5.19 eV. Coherent scattering length 6.219(13) fm (22451006), NCrystal 6.225", "source": "EXFOR 22451023 and 22451006 (Knopf et al., Z. Naturforsch. A 52 (1997) 270)", "access": "open" },
+  { "data": "cold neutron total cross sections below the Bragg cut-off: Knopf 4.15(4) b at 0.553 meV (NCrystal 4.79, of which 4.23 absorption), Zhitarev 4.3 to 6.5 b at 13 to 20.6 Aa (0.81 to 0.84 of NCrystal, inelastic reported as about 0 at 20 Aa in 41323014), Palevsky at 298 and 478 K (0.81 to 0.87). Samples and corrections need the papers (requested)", "source": "EXFOR 22451016, 41323007, 41323014, 11355003, 11355004", "access": "open" },
+  { "data": "recommended thermal values: capture 0.603(9) b (NCrystal 0.626), bound scattering 4.909(6) b (NCrystal 4.892), b 6.225(2) fm. Also Colmer 1950 absorption 0.70(4) b (Maxwellian, impurities not checked)", "source": "EXFOR V1001506 (Mughabghab, Atlas of Neutron Resonances, 2006), 21362036", "access": "open" },
+  { "data": "specific heat and enthalpy of white tin, 1 to 300 K (table 4)", "source": "R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), free at nvlpubs.nist.gov", "access": "open" },
+  { "data": "entropy of white tin at 298.15 K, 51.18(8) J/(mol K)", "source": "CODATA Key Values (Cox, Wagman and Medvedev 1989), via NIST Chemistry WebBook", "access": "open" },
+  { "data": "Mossbauer f(001)/f(100) of single crystals, 0.65(2) at zero pressure", "source": "Opalenko and Kornilova, Phys. Status Solidi B 150 (1988) 25", "access": "paper" },
+  { "data": "measured phonon DOS (nuclear inelastic scattering)", "source": "Barla et al., Phys. Rev. B 61 (2000) R14881", "access": "paper" },
+  { "data": "measured phonon dispersion (inelastic neutron scattering) and force-constant model", "source": "Price, Proc. R. Soc. Lond. A 300 (1967) 25", "access": "paper" },
+  { "data": "X-ray Debye temperature of large-grained beta-Sn, 161 K", "source": "Hong, Ahn and Fultz, J. Mater. Res. 10 (1995) 2408", "access": "paper" },
+  { "data": "EXFOR searched: '50-SN-0\\b' for N,TOT (12 subentries) and any process below 0.1 eV (24), and the folder's broader search of all 50-SN- targets and TIN|SN in any field. No inelastic spectra of white tin in EXFOR", "source": "EXFOR (2026-09-08)", "access": "open" }
+ ]
+}

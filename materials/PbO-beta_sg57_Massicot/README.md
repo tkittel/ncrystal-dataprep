@@ -50,13 +50,16 @@ massicot. The header now says so.
 
 - COD 9007710: R. J. Hill, Acta Cryst. C 41, 1281 (1985). Synthetic PbO,
   neutron powder, room temperature. Cell and positions used.
-- COD 2311040: M. I. Kay, Acta Cryst. 14, 80 (1961). Old file, compared.
-- COD 2310433: J. Leciejewicz, Acta Cryst. 14, 66 (1961). Compared.
+- COD 2311040: M. I. Kay, Acta Cryst. 14, 80 (1961),
+  https://doi.org/10.1107/S0365110X61000309. Old file, compared.
+- COD 2310433: J. Leciejewicz, Acta Cryst. 14, 66 (1961),
+  https://doi.org/10.1107/S0365110X61000176. Compared.
 - mp-20878 (CC BY 4.0): CIF and phonon DOS.
 - phonondb mp-20878 (A. Togo, PBEsol, Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/b6ebd37d-2db1-4e84-bd23-a7ac956f39ad.
   Mesh 15x15x17, 16 slightly imaginary modes (lowest -0.089 THz),
-  ignored. Its setting differs from Hill's by x,y -> -x,-y (with a shift),
+  ignored. They lie on the lowest TA branch, so the msd does not converge:
+  Pb 0.0141 to 0.0179 Aa^2 depending on mesh and freq_min. Its setting differs from Hill's by x,y -> -x,-y (with a shift),
   found by `phonons.match_setting`.
 - NIST-JANAF table O-006 (yellow PbO): Cp and S.
 - EXFOR: no PbO data. Searched (all processes, all energies) for
@@ -132,8 +135,10 @@ capacity and the phonondb VDOS curves.
 
 - R. J. Hill, Acta Cryst. C 41, 1281 (1985),
   https://doi.org/10.1107/S0108270185007454, COD 9007710.
-- M. I. Kay, Acta Cryst. 14, 80 (1961), COD 2311040.
-- J. Leciejewicz, Acta Cryst. 14, 66 (1961), COD 2310433.
+- M. I. Kay, Acta Cryst. 14, 80 (1961),
+  https://doi.org/10.1107/S0365110X61000309, COD 2311040.
+- J. Leciejewicz, Acta Cryst. 14, 66 (1961),
+  https://doi.org/10.1107/S0365110X61000176, COD 2310433.
 - D. Risold, J.-I. Nagata, R. O. Suzuki, J. Phase Equilib. 19, 213
   (1998), https://doi.org/10.1361/105497198770342238
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables

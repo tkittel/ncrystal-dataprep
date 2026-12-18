@@ -4,6 +4,18 @@
    "search": "An X-ray study of the temperature dependence of the quartz structure, Kihara",
    "publication": "K. Kihara, Eur. J. Mineral. 2 (1990) 63, doi:10.1127/ejm/2/1/0063",
    "need": "structure and uij at 848K of the file (and at 891 and 1078K), taken from COD 9005025, 9005029 and 9005033 without reading the paper: to check them"
+  },
+  {
+   "search": "The structure of quartz at 25 and 590 C determined by neutron diffraction, Wright, Lehmann",
+   "publication": "A. F. Wright, M. S. Lehmann, J. Solid State Chem. 36 (1981) 371, doi:10.1016/0022-4596(81)90449-7",
+   "need": "neutron displacement parameters of Si and O in beta-quartz at 590 C (863 K), single-site and split-O models (COD 1100019 has only the split positions, no uij): to check the X-ray uij of Kihara, the large O anisotropy, and the choice between a single O site with uij and a split site",
+   "open_access": false
+  },
+  {
+   "search": "Ramic, Wendorff, Cheng, Kolesnikov, Abernathy, Daemen, Danon et al., thermal scattering law measurements at ARCS, conference in Washington 2015, p. 361",
+   "publication": "K. Ramic et al., conference contribution, Washington 2015, p. 361 (the original publication of EXFOR 14508, no DOI found on Crossref)",
+   "need": "sample (crystalline quartz or fused silica plate), normalisation and units of the ARCS double-differential cross sections of quartz at 300, 573 and 873 K (EXFOR 14508024 to 14508035): the 873 K sets (beta-quartz) are the direct test of the VDOS choice",
+   "open_access": false
   }
  ],
  "questions": [

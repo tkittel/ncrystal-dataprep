@@ -9,6 +9,18 @@
    "search": "Structural and thermal parameters for rutile and anatase, Howard Sabine Dickson",
    "publication": "C. J. Howard, T. M. Sabine and F. Dickson, Acta Cryst. B 47 (1991) 462, doi:10.1107/S010876819100335X",
    "need": "the neutron uij of anatase (Ueq Ti 0.0058, O 0.0072 Aa^2, cited in the header), to confirm the column order of COD 9015929, relabelled here"
+  },
+  {
+   "search": "Structural-electronic relationships in inorganic solids: powder neutron diffraction studies of the rutile and anatase polymorphs of titanium dioxide at 15 and 295 K, Burdett Hughbanks Miller Richardson Smith",
+   "publication": "J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson, J. V. Smith, J. Am. Chem. Soc. 109 (1987) 3639-3646, doi:10.1021/ja00246a021",
+   "need": "neutron uij of anatase at 15 and 295 K: the uij shape of Ti (Howard et al. 1991 and phonondb have U33 > U11, the stable Materials Project phonons U33 < U11), O as a check, and the msd at 295 K against the VDOS (static part from the 15 K values)",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacities and thermodynamic functions of TiO2 anatase and rutile: Analysis of phase stability, Smith Stevens Liu Li Navrotsky Boerio-Goates Woodfield",
+   "publication": "S. J. Smith, R. Stevens, S. Liu, G. Li, A. Navrotsky, J. Boerio-Goates, B. F. Woodfield, Am. Mineral. 94 (2009) 236-243, doi:10.2138/am.2009.3050",
+   "need": "tabulated Cp of anatase from low temperatures to 300 K (sample purity): NIST-JANAF rests on Shomate 1947 and asks for new data, and the file's harmonic Cv is 13.5% above it at 100 K (phonondb curves 6%)",
+   "open_access": false
   }
  ],
  "questions": [

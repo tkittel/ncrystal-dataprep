@@ -76,7 +76,7 @@ Review findings, checked:
   448 (1995), X-ray at 300K. Ueq Ti 0.0062, O 0.0052 Aa^2.
 - COD 9007531: W. H. Baur, A. A. Khan, Acta Cryst. B 27, 2133 (1971).
 - COD 1534781: H. Seki, N. Ishizawa et al., J. Ceram. Assoc. Japan 92, 219
-  (1984).
+  (1984), https://doi.org/10.2109/jcersj1950.92.1064_219.
 - mp-2657 (CC BY 4.0): CIF, and force constants (pheasy, PBE, 12-atom
   cell): 748 imaginary modes (lowest -1.48 THz, at X and Z), so only
   compared.
@@ -123,6 +123,11 @@ negated the deviation is 930.
 | mean energy Ti, O [meV] | 29.1, 51.4 | 34.0, 53.0 | 31.5, 52.2 | 31.7, 52.2 | |
 | S at 298.15K [J/(K mol atoms)] | 19.56 | 16.76 | 18.51 | | 16.76 (JANAF) |
 | phonon energies from S, 100-1000K | +6 to +12% | -1.3 to +0.3% | +4 to +8% | | |
+
+The Ti msd of phonondb is not converged: with its 8 imaginary modes it
+depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
+64x64x99, and 0.0125 and still rising at 0.05 THz). O converges at
+0.0052-0.0053 Aa^2.
 
 (MP: phonopy msd of the force constants, with many imaginary modes.)
 
@@ -319,7 +324,7 @@ capacity and the phonondb VDOS curves.
 - C. J. Howard, T. M. Sabine, F. Dickson, Acta Cryst. B 47, 462 (1991),
   https://doi.org/10.1107/S010876819100335X, COD 9015662.
 - R. J. Swope, J. R. Smyth, A. C. Larson, Am. Mineral. 80, 448 (1995),
-  COD 9001681.
+  https://doi.org/10.2138/am-1995-5-604, COD 9001681.
 - W. H. Baur, A. A. Khan, Acta Cryst. B 27, 2133 (1971),
   https://doi.org/10.1107/S0567740871005466, COD 9007531.
 - J. G. Traylor, H. G. Smith, R. M. Nicklow, M. K. Wilkinson, Phys. Rev.

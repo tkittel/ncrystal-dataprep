@@ -48,8 +48,8 @@ O-037) has the alpha-beta transition at 847K.
 ## Sources
 
 - COD 9013321: S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby,
-  Can. Mineral. 46, 1501 (2008). Structure used. Ueq Si 0.0062, O 0.0109
-  Aa^2.
+  Can. Mineral. 46, 1501 (2008). Structure used. Uiso Si 0.0062, O 0.0109
+  Aa^2 (Ueq from its uij 0.0064, 0.0110).
 - COD 9005017: K. Kihara, Eur. J. Mineral. 2, 63 (1990), single crystal at
   298K. Ueq Si 0.0067, O 0.0126 Aa^2.
 - COD 9000775: L. Levien, C. T. Prewitt, D. J. Weidner, Am. Mineral. 65,
@@ -58,9 +58,12 @@ O-037) has the alpha-beta transition at 847K.
   member at 298K. Ueq Si 0.0069, O 0.0124 Aa^2.
 - COD 5000035: G. Will, M. Bellotto, W. Parrish, M. Hart, J. Appl. Cryst.
   21, 182 (1988).
-- COD 2100188: E. N. Caspi et al., Acta Cryst. B 61, 129 (2005).
-- mp-6930 (CC BY 4.0): CIF, and force constants (pheasy, PBE): stable,
-  msd Si 0.0066, O 0.0129 Aa^2 at 293K.
+- COD 2100188: E. N. Caspi et al., Acta Cryst. B 61, 129 (2005),
+  https://doi.org/10.1107/S0108768105005240.
+- mp-6930 (CC BY 4.0): CIF, and force constants (pheasy, PBE): msd Si
+  0.0066, O 0.0129 Aa^2 at 293K. Not fully stable: imaginary modes down
+  to -0.30 THz near Gamma on meshes of 16 and finer, and with these
+  excluded and a Debye patch below the msd is Si 0.0064, O 0.0127.
 - phonondb mp-7000 (A. Togo, PBEsol, CC BY 4.0, P3_121):
   https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d.
   Mesh 19x19x15, 12 slightly imaginary modes (lowest -0.43 THz). Mapped
@@ -87,8 +90,8 @@ U23 of O negated (the other hand) the deviation is 230.
 
 | | old file | phonondb | MP | measured |
 | --- | --- | --- | --- | --- |
-| msd Si at 293K [Aa^2] | 0.0061 | 0.0062 | 0.0066 | 0.0067 (Kihara), 0.0069 (Lignie), 0.0062 (Antao) |
-| msd O at 293K [Aa^2] | 0.0119 | 0.0124 | 0.0129 | 0.0126 (Kihara), 0.0124 (Lignie), 0.0109 (Antao) |
+| msd Si at 293K [Aa^2] | 0.0061 | 0.0062 | 0.0066 | 0.0067 (Kihara), 0.0069 (Lignie), 0.0064 (Antao) |
+| msd O at 293K [Aa^2] | 0.0119 | 0.0124 | 0.0129 | 0.0126 (Kihara), 0.0124 (Lignie), 0.0110 (Antao) |
 | mean energy Si, O [meV] | 75.1, 68.7 | 73.6, 65.3 | 73.6, 65.4 | |
 | phonon energies from S, 100-800K | -0.3 to -3.8% | +1.3 to +3.0% | +1.1 to +2.9% | |
 

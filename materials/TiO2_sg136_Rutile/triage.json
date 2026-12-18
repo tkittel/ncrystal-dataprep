@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The VDOS is far too soft: Ti msd at 293K is 0.0166 Aa^2 against 0.0061 (neutron, Howard et al. 1991) and 0.0062 (X-ray, Swope et al. 1995), so Bragg scattering is 16% too low at 0.8-1 Aa and 8% at 1-2 Aa, and the harmonic Cv exceeds the measured Cp by 19% at 100K.",
+  "Both sites are strongly anisotropic in all reliable measurements (Ti 0.31-0.44, O 0.63-0.86) and in phonondb (Ti 0.48-0.56, O 0.86), but the file has no uij.",
+  "The header has a wrong phase range (873 to 2000K, while JANAF has rutile from 0K to melting at 2130K), a high temperature COD entry listed as compatible, a dead phonondb address and a wrong OCLIMAX author list.",
+  "The folder (patchid 28) already has the fixes: uij from phonondb, header corrected, structure kept. Its proposed VDOS (phonondb with the TA modes scaled by 1.5, Ti msd 0.0060) and an MD candidate wait for a decision of the maintainer, and Howard et al. 1991 is still wanted. The triage confirms its findings."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft, mainly the Ti (TA) modes: Ti msd 2.7 times the measured one, O 1.1-1.25 times",
+   "evidence": "NCrystal at 293.15K: Ti 0.01657, O 0.00578 Aa^2. Measured Ueq: Ti 0.00607, O 0.00463 (COD 9015662, neutron), Ti 0.00622, O 0.00518 (COD 9001681, X-ray, 300K). Current phonondb mp-2657 gives Ti 0.0115-0.0125, O 0.0052-0.0053, so the file is 33-44% softer for Ti than phonondb, which is itself too soft: TA at X and Z 8.25 and 10.47 meV against 12.75(13) and 15.29(29) meV measured at 300K (Traylor et al. 1971, Table V)."
+  },
+  {
+   "what": "Bragg cross sections too low at short wavelengths, from the too large Debye-Waller factor of Ti",
+   "evidence": "Bragg cross section of the stdlib file over that of the folder's proposed file (Ti msd 0.0060): 0.842 at 0.8-1 Aa, 0.918 at 1-2 Aa, 0.974 at 2-4 Aa (293.15K). The uij alone change it by less than 1%."
+  },
+  {
+   "what": "Harmonic heat capacity above the measured one at low temperature",
+   "evidence": "Cv of the file's VDOS: 22.08, 45.33, 57.51 J/(K mol) at 100, 200, 298.15K against Cp 18.502, 42.012, 55.103 of NIST-JANAF O-043 (calorimetric below 300K: Sandin and Keesom, Dugdale et al., Shomate, per the table text): +19%, +7.9%, +4.4%."
+  },
+  {
+   "what": "Strongly anisotropic sites treated as isotropic (no uij)",
+   "evidence": "matutils.anisotropy of measured uij: Ti 0.43, O 0.86 (Howard et al. 1991, neutron), Ti 0.31, O 0.63 (Swope et al. 1995, X-ray, synthetic), Ti 0.44, O 0.80 (Swope et al. 1995, X-ray, natural). Threshold 0.05."
+  },
+  {
+   "what": "Wrong phase range in the header",
+   "evidence": "\"exists from 873 to 2000K\": NIST-JANAF O-043 has rutile as the crystal from 0K to the melting point, Tfus = 2130(20) K (rutile to liquid)."
+  },
+  {
+   "what": "COD 1534781 listed as compatible, though it is a high temperature cell",
+   "evidence": "Seki et al. 1984, \"High Temperature Structures of the Rutile-Type Oxides\": a=4.6107, c=2.9732 Aa, volume 1.3% above the file's (62.42 Aa^3)."
+  },
+  {
+   "what": "Header references out of date",
+   "evidence": "phonondb.mtl.kyoto-u.ac.jp is unreachable (the entry is now at mdr.nims.go.jp, dataset 52c93f4e-c19d-4dec-8d63-616f19207388), the OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has no author Kolesnikov, the tool is named ncrystal_onlinedb2ncmat, and O is written as .1949 .8051 1/2 rather than the CIF's x,x,0."
+  },
+  {
+   "what": "Ti scattering lengths of NCrystal's element data slightly too large (see STATUS.md)",
+   "evidence": "NCrystal b_coh(Ti) -3.438 fm against -3.37(1) fm from six Ti compounds (Koester et al. 1993, EXFOR 22241002). Ti gives 36% of the free scattering of TiO2, so the 2-7% excess of Ti found elsewhere is 0.7-2.5% of the epithermal cross section of TiO2. No TiO2 data test this (see validation)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Both sites strongly anisotropic: Ti smallest along c, O smallest along the Ti-O bond [110]. Measured Ti 0.31-0.44, O 0.63-0.86 (room temperature, neutron and X-ray), phonondb Ti 0.48-0.56 (depends on freq_min, 8 imaginary modes), O 0.86. Meagher and Lager 1979 at 25C has a suspiciously small Ti U33 (0.00204) and an O Uiso (0.0076) which does not match its uij (Ueq 0.00694). Baur and Khan 1971 has U33 not refined (converted from an isotropic B, hk0 data only), so its near isotropy means nothing.",
+  "uij": [
+   { "source": "COD 9015662, Howard et al. 1991 (neutron powder, room temperature, columns relabelled)", "site": "Ti", "anisotropy": 0.43 },
+   { "source": "COD 9015662, Howard et al. 1991 (neutron powder, room temperature, columns relabelled)", "site": "O", "anisotropy": 0.86 },
+   { "source": "COD 9001681, Swope et al. 1995 (X-ray, synthetic, 300K)", "site": "Ti", "anisotropy": 0.31 },
+   { "source": "COD 9001681, Swope et al. 1995 (X-ray, synthetic, 300K)", "site": "O", "anisotropy": 0.63 },
+   { "source": "Swope et al. 1995, Table 2 (X-ray, natural hydrous, 300K)", "site": "Ti", "anisotropy": 0.44 },
+   { "source": "Swope et al. 1995, Table 2 (X-ray, natural hydrous, 300K)", "site": "O", "anisotropy": 0.80 },
+   { "source": "COD 9004141, Meagher and Lager 1979 (X-ray, 25C)", "site": "Ti", "anisotropy": 0.94 },
+   { "source": "COD 9004141, Meagher and Lager 1979 (X-ray, 25C)", "site": "O", "anisotropy": 0.78 },
+   { "source": "COD 9004142, Meagher and Lager 1979 (X-ray, 300C)", "site": "Ti", "anisotropy": 0.79 },
+   { "source": "COD 9004142, Meagher and Lager 1979 (X-ray, 300C)", "site": "O", "anisotropy": 1.04 },
+   { "source": "COD 9004143, Meagher and Lager 1979 (X-ray, 600C)", "site": "Ti", "anisotropy": 0.60 },
+   { "source": "COD 9004143, Meagher and Lager 1979 (X-ray, 600C)", "site": "O", "anisotropy": 0.69 },
+   { "source": "COD 9004144, Meagher and Lager 1979 (X-ray, 900C, no O uij)", "site": "Ti", "anisotropy": 0.47 },
+   { "source": "COD 9007531, Baur and Khan 1971 (X-ray, U33 not refined)", "site": "Ti", "anisotropy": 0.08 },
+   { "source": "COD 9007531, Baur and Khan 1971 (X-ray, U33 not refined)", "site": "O", "anisotropy": 0.04 },
+   { "source": "phonondb mp-2657 (PBEsol, 293K, freq_min 0.05-0.3 THz)", "site": "Ti", "anisotropy": 0.52 },
+   { "source": "phonondb mp-2657 (PBEsol, 293K)", "site": "O", "anisotropy": 0.86 }
+  ]
+ },
+ "dynamics": "VDOS from phonopy on the 2018 phonondb entry of mp-2657, processed with OCLIMAX by K. Ramic, grid from 4.5 meV (E^2 below). That entry is unreachable, so OCLIMAX can not be compared with phonopy on the same force constants. msd at 293.15K (NCrystal): Ti 0.01657, O 0.00578 Aa^2. Current phonondb mp-2657 (phonopy thermal_displacement_matrices, meshes up to 64x64x99): O 0.0052-0.0053 converged, Ti 0.0115 with freq_min 0.3 THz (converged from 24x24x37), but 0.0125 and still rising with freq_min 0.05 THz, from 8 imaginary modes (lowest -0.25 THz). Measured Ti 0.0061-0.0062, O 0.0046-0.0052. All harmonic DFT puts the TA modes too low (anharmonic stiffening, Lan et al. 2015). Harmonic Cv against JANAF Cp: +19% (100K), +7.9% (200K), +4.4% (298K).",
+ "validation": [
+  { "data": "uij at room temperature (neutron powder)", "source": "Howard et al. 1991, COD 9015662 (uij columns mislabelled)", "access": "open" },
+  { "data": "uij at 300K (X-ray, synthetic and natural) and at 24K (neutron, natural hydrous, Ti Ueq 0.0006(5))", "source": "Swope et al. 1995, COD 9001681 and the paper (free at minsocam.org)", "access": "open" },
+  { "data": "uij at 25, 300, 600 and 900C (X-ray)", "source": "Meagher and Lager 1979, COD 9004141-9004144", "access": "open" },
+  { "data": "uij at 15 and 295K (neutron powder)", "source": "Burdett et al. 1987, doi:10.1021/ja00246a021", "access": "paper" },
+  { "data": "heat capacity and entropy, 0 to 2130K (calorimetric below 300K)", "source": "NIST-JANAF table O-043", "access": "open" },
+  { "data": "phonon energies at Gamma, X, M and Z at 300K (inelastic neutron scattering)", "source": "Traylor et al. 1971, Table V", "access": "open" },
+  { "data": "neutron-weighted DOS at 300 and 1373K (figures only, digitised in this folder)", "source": "Lan et al. 2015, arXiv:1502.04667", "access": "open" },
+  { "data": "coherent scattering length of Ti (from six Ti compounds)", "source": "EXFOR 22241002 (Koester et al. 1993)", "access": "open" },
+  { "data": "total cross section: none usable. Searched (all processes) TIO2|TI-O2|RUTILE|TITAN.*OXID and 22-TI-CMP. Guber 2011 TiO2 transmissions (EXFOR 14324007, 14324008, from 10.3 eV, converted as -ln(T)/n with n from the stated mass and area) give only 0.54-0.61 of NCrystal's free cross section at 10-1000 eV for both thicknesses, and the stated mass, area and thickness imply 4.48 g/cm3, above the X-ray density 4.25: unusable below the keV range. Dunning 1935 (EXFOR 12634020): one thermal point, 11.9 b, unspecified TiO2 sample and normalisation.", "source": "EXFOR", "access": "open" }
+ ]
+}

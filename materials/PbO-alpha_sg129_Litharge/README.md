@@ -67,11 +67,14 @@ more reliable for O.
   Displacements: X-ray Uiso Pb 0.0152, O 0.01013, and neutron (300K) Ueq Pb
   0.0185, O 0.0236 Aa^2 (Pb nearly isotropic, O U33 0.0342 against U11
   0.0184).
-- COD 2310434: J. Leciejewicz, Acta Cryst. 14, 66 (1961). Old file.
+- COD 2310434: J. Leciejewicz, Acta Cryst. 14, 1304 (1961),
+  https://doi.org/10.1107/S0365110X61003892. Old file.
 - mp-19921 (CC BY 4.0): CIF. The Materials Project has no phonons for it.
 - phonondb mp-19921 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b.
-  Mesh 21x21x17, no imaginary modes (lowest -0.04 THz).
+  Mesh 21x21x17. A TA branch along [110] is imaginary (lowest -0.04 THz),
+  so the msd does not converge with the mesh: with freq_min 0.05 THz,
+  meshes 24 to 40 give Pb 0.0172-0.0175 and O 0.0200-0.0204 Aa^2.
 - NIST-JANAF table O-005 (red PbO): Cp and S, transition at 762K.
 - J. Moreau, J. M. Kiat, P. Garnier, G. Calvarin, Phys. Rev. B 39, 10296
   (1989), "Incommensurate phase in lead monoxide alpha-PbO below 208 K":
@@ -143,7 +146,8 @@ capacity (up to 700K) and the phonondb VDOS curves.
 - P. Boher, P. Garnier, J. R. Gavarri, A. W. Hewat, J. Solid State Chem.
   57, 343 (1985), https://doi.org/10.1016/0022-4596(85)90197-5, COD
   9012701.
-- J. Leciejewicz, Acta Cryst. 14, 66 (1961), COD 2310434.
+- J. Leciejewicz, Acta Cryst. 14, 1304 (1961),
+  https://doi.org/10.1107/S0365110X61003892, COD 2310434.
 - J. Moreau, J. M. Kiat, P. Garnier, G. Calvarin, Phys. Rev. B 39, 10296
   (1989), https://doi.org/10.1103/PhysRevB.39.10296
 - D. Risold, J.-I. Nagata, R. O. Suzuki, J. Phase Equilib. 19, 213

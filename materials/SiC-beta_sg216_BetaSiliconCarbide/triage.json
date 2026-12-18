@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-18",
+ "verdict": "later",
+ "reasons": [
+  "Cubic zincblende with both sites -43m: displacements are isotropic by symmetry, so no uij question.",
+  "The main problem is the cell: a=4.348 Aa (Braekken 1930) against 4.3596 Aa measured at room temperature, so the density is 0.8% too high. Not the only problem, but the only one of more than a few percent in a physical quantity.",
+  "The other problems are small: the VDOS (OCLIMAX, grid from 21 and 25.5 meV, E^2 below) gives msd 2 to 4% above converged phonopy on the same phonondb entry, and a harmonic Cv 11% above the calorimetric Cp at 100 K (phonondb itself 8%). Plus header faults.",
+  "The folder has finished work (patchid 15): new cell a=4.3596 Aa (Sultan et al. 2022, Taylor and Jones 1960), header fixed (phonondb address, OCLIMAX authors, tool name), VDOS kept. It fixes the cell and header problems but not the low-energy softness of the VDOS nor the unreferenced 1973 K phase limit. Its README phonopy msd (Gamma-centred 33^3 mesh) are 1.5% low. It is not ready for review: seven papers wanted are pending."
+ ],
+ "problems": [
+  {
+   "what": "Lattice parameter too small, density 0.8% too high.",
+   "evidence": "File a=4.348 Aa from COD 1010995 (Braekken 1930, 4.348(5), probably kX). Sultan et al., Materials 15 (2022) 6229, Table 2: 4.35962 Aa at 25 C (checked in the open full text, the abstract misprints 4.596). Taylor and Jones 1960 (quoted by the Ioffe database): 4.3596 Aa. Density 3.2400 against 3.2142 g/cm3 (+0.80%), so macroscopic cross sections +0.8%. Bragg edges 0.27% short ((111) at 5.021 instead of 5.034 Aa)."
+  },
+  {
+   "what": "VDOS a little too soft, mostly at low energy: msd at 293 K 2 to 4% too large.",
+   "evidence": "msd at 293.15 K, file (NCrystal): C 0.003196, Si 0.002622 Aa^2. phonondb mp-8062 (PBEsol, with Born charges) with phonopy thermal_displacements, freq_min 0.05 THz (0.01 gives the same): shifted meshes 40, 60, 80 give C 0.003062, 0.003066, 0.003068 and Si 0.002550, 0.002554, 0.002556, Gamma-centred 61, 81, 101 give C 0.0030507, 0.0030567, 0.0030602 and Si 0.0025381, 0.0025440, 0.0025476. Extrapolated in 1/mesh: C 0.00307, Si 0.00256 Aa^2. File/phonopy: C +3.9%, Si +2.3%. The file's curves start at 25.5 meV (C) and 21.0 meV (Si) with E^2 below, which corresponds to a Debye temperature of 1036 K, against 1100 to 1130 K for the phonopy DOS at 5 to 10 meV. Harmonic Cv per mol of atoms from the file against NIST-JANAF C-101 Cp/2: +11.3%, +2.7%, +0.35%, +0.09% at 100, 200, 298.15, 500 K. Harmonic Cv can not exceed Cp. The JANAF table text says its low temperature Cp are calorimetric (Humphrey et al. 1952, 54 to 296 K, sample with about 1% alpha-SiC)."
+  },
+  {
+   "what": "Header faults (no effect on physics).",
+   "evidence": "phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20151124/d008/mp-8062.html is dead (current entry https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb). OCLIMAX paper given with Kolesnikov as an author (Crossref: Cheng and Ramirez-Cuesta only). Names the tool ncrystal_onlinedb2ncmat. Braekken 1930 cited without journal (Z. Kristallogr. 75 (1930) 572, no DOI found on Crossref). Upper phase limit 1973 K without reference: the NIST-JANAF C-101 text says beta is more stable than alpha up to 2000 K and perhaps at all temperatures, and that both form between 1700 and 3000 K."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Isotropic by symmetry (both sites -43m). No COD entry of 3C-SiC (1010995, 1011031, 9008856, the only cubic Si-C entries) has displacement parameters. phonondb gives exactly isotropic uij. For context only: the 6H polytype (COD 9010158, Capitani et al. 2007, single crystal X-ray) has Ueq 0.0048 to 0.0056 Aa^2 for all sites, about twice the phonon msd, with uij given to 0.001 only, so its apparent anisotropy (0.24 to 0.38) is mostly rounding (U12 0.002 instead of U11/2 = 0.0025 for 3m sites).",
+  "uij": [
+   {
+    "source": "phonondb mp-8062 (PBEsol, phonopy, 293 K)",
+    "site": "Si",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "phonondb mp-8062 (PBEsol, phonopy, 293 K)",
+    "site": "C",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS from phonondb of 2015 (mp-8062) processed with OCLIMAX by K. Ramic, curves starting at 25.5 meV (C) and 21.0 meV (Si) with E^2 below. msd at 293.15 K, file: C 0.003196, Si 0.002622 Aa^2. Current phonondb mp-8062 (no imaginary modes), phonopy, converged (extrapolated in 1/mesh): C 0.00307, Si 0.00256 Aa^2, so the file is 3.9% (C) and 2.3% (Si) above. Mean energies agree within 1% (file C 89.90, Si 57.04 meV, folder's phonopy 89.10 and 56.81 meV). Harmonic Cv of the file against NIST-JANAF C-101 (calorimetric below 296 K, Humphrey et al. 1952): +11.3% at 100 K, +2.7% at 200 K, +0.35% at 298.15 K, so both the file and phonondb (+8% at 100 K, folder README) are too soft for the acoustic modes, or the 1952 Cp is low there. Lin, Ho and Dandekar 1987 (abstract) give a Debye temperature of 990 K from Cp at 4 to 12 K (polytype not stated in the abstract), against 1036 K for the file's E^2 part and 1100 to 1130 K for phonopy: the low temperature data disagree in direction, so this stays open until the papers are in.",
+ "validation": [
+  {
+   "data": "total cross section of SiC: none at thermal or epithermal energies. Searched the EXFOR JSON for \\bSIC\\b, SI-?C\\b, SILICON.?CARBIDE, CARBORUND, MOISSANIT, \\bSI1C1\\b, 14-SI-CMP, and 6-C-CMP with SI, any process: only Agnew 1943 (scattering at 2.8 MeV)",
+   "source": "EXFOR 14740030, 14740031",
+   "access": "open"
+  },
+  {
+   "data": "Si and C element data at 0.1 to 10 eV: checked in the triage of Si_sg227 and C_sg227_Diamond. Si single crystal (Harvey 1982) is 1.00 of NCrystal's free cross section plus 1/v capture at 1 to 3 eV",
+   "source": "EXFOR 13733004, 10943004",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy of beta-SiC, Cp calorimetric at 54 to 296 K (Humphrey et al. 1952), from enthalpy at 389 to 1693 K above",
+   "source": "NIST-JANAF table C-101, https://janaf.nist.gov/tables/C-101.html",
+   "access": "open"
+  },
+  {
+   "data": "low temperature heat capacity, 54 to 296 K, of the sample behind JANAF",
+   "source": "G. L. Humphrey et al., U.S. Bur. Mines Rept. Invest. 4888 (1952)",
+   "access": "paper"
+  },
+  {
+   "data": "heat capacity at 4 to 12 K (Debye temperature 990 K in the abstract)",
+   "source": "Lin, Ho and Dandekar, J. Appl. Phys. 61 (1987) 5198, doi:10.1063/1.338302",
+   "access": "paper"
+  },
+  {
+   "data": "low temperature heat capacity of silicon carbide (polytype to be seen)",
+   "source": "Kelley, J. Am. Chem. Soc. 63 (1941) 1137, doi:10.1021/ja01849a072",
+   "access": "paper"
+  },
+  {
+   "data": "phonon dispersion of 3C-SiC by inelastic X-ray scattering",
+   "source": "Serrano et al., Appl. Phys. Lett. 80 (2002) 4360, doi:10.1063/1.1484241",
+   "access": "paper"
+  },
+  {
+   "data": "lattice parameter of 3C-SiC from 25 to 1200 C (X-ray)",
+   "source": "Sultan et al., Materials 15 (2022) 6229, doi:10.3390/ma15186229, Table 2",
+   "access": "open"
+  },
+  {
+   "data": "uij of the 6H polytype (single crystal X-ray), Ueq 0.005 Aa^2, for the order of magnitude of the msd only",
+   "source": "COD 9010158 (Capitani et al., Am. Mineral. 92 (2007) 403)",
+   "access": "open"
+  }
+ ]
+}

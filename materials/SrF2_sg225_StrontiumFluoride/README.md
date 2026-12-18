@@ -69,6 +69,10 @@ agree with those of the current phonondb entry, analysed with phonopy
 | Sr | 0.00702 | 0.00696 | 0.00671 Aa^2 | 17.94 | 18.20 meV |
 | F | 0.01019 | 0.01029 | 0.01004 Aa^2 | 30.47 | 30.65 meV |
 
+The phonopy column (mesh 25x25x25) is not converged: extrapolated in
+1/mesh (40 to 60) it gives Sr 0.00694, F 0.01027 Aa^2, so the file is
++1.2% (Sr) and -0.8% (F).
+
 ![VDOS](results/plots/vdos.svg)
 
 ![msd](results/plots/msd.svg)

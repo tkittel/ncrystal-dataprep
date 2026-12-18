@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-18",
+ "verdict": "later",
+ "reasons": [
+  "Fluorite structure, cell (a=5.7996 Aa, NBS Circular 539 vol. V, 26C), positions, composition and density (4.2771 g/cm3) are right. Both sites are cubic (m-3m and -43m), so their displacements are isotropic by symmetry: no uij can be missing.",
+  "The VDOS curves (phonondb of 2018 with OCLIMAX) agree with phonopy on the current phonondb entry: msd at 293.15K within 1.2% (Sr) and 0.8% (F) of converged phonopy values. Unlike most OCLIMAX files, no spurious low energy weight of consequence.",
+  "Harmonic Cv of the file is 2.7% above calorimetric Cp at 100K (phonondb with phonopy +1.9%, Materials Project pheasy DOS +1.4%), so all calculations are slightly soft at low energy. Small, and only the measured dispersion (Elcombe 1972) and displacements (Forsyth et al. 1989) can settle it: wanted, not a reason for 5.0.0.",
+  "The header errors (valid to 1460K, which is the superionic transition, melting point 1750K, phonondb files called those of CaO, dead phonondb address, OCLIMAX paper with a third author) are already fixed in the folder: results/ has a header-only update, data unchanged. That work needs only the papers wanted and review."
+ ],
+ "problems": [
+  {
+   "what": "Header: 'Valid temperatures for this structure are 0 to 1460K'. The fluorite structure exists up to melting at 1750K, with F mobility (a diffuse transition with zero enthalpy) from 1421 to 1484K.",
+   "evidence": "NIST-JANAF table F-102 (SrF2 cr), scanned text of the Fourth Edition (1998): transition between 1421 and 1484K after Efremova and Matizen 1970, Cp tabulated to 1750K. Fixed in the folder's results file."
+  },
+  {
+   "what": "Header: phonondb reference says 'Files for CaO taken from ... mp-981.html', the address is dead, and the OCLIMAX paper is given a third author (Kolesnikov).",
+   "evidence": "mp-981 is SrF2 (input/mp-981.cif of the folder). Crossref of doi 10.1021/acs.jctc.0c00569: Cheng and Ramirez-Cuesta only. Fixed in the folder's results file."
+  },
+  {
+   "what": "Harmonic Cv of the VDOS above measured Cp at 100K (file 37.67, JANAF 36.67 J/K/mol, +2.7%), and 2.8% below at 298K (where Cp-Cv is not removed).",
+   "evidence": "Own integration of the file's VDOS (E^2 below the grid) against NIST-JANAF F-102, whose Cp below 300K is a smooth fit to the adiabatic calorimetry of D. F. Smith et al., U.S. Bur. Mines RI-6316 (1963), 11 to 300K. phonondb with phonopy (mesh 40): +1.9% at 100K. Small, and common to all calculations: needs the measured dispersion to judge."
+  }
+ ],
+ "anisotropy": {
+  "summary": "None possible: Sr (4a, m-3m) and F (8c, -43m) have cubic site symmetry, so uij are isotropic. The only COD entries for Sr-F (9009043 Wyckoff 1963, 9016413 natural strontiofluorite) have no uij. phonondb gives equal diagonal uij for both sites.",
+  "uij": [
+   { "source": "phonondb mp-981 (PBEsol, phonopy, mesh 60, 293.15K)", "site": "Sr", "anisotropy": 0.0 },
+   { "source": "phonondb mp-981 (PBEsol, phonopy, mesh 60, 293.15K)", "site": "F", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS from phonondb of 2018 (mp-981, PBEsol) processed with OCLIMAX by K. Ramic. msd at 293.15K, file (NCrystal): Sr 0.00702, F 0.01019 Aa^2. Current phonondb mp-981 with phonopy thermal_displacements (freq_min 0.01 or 0.05 THz, same result, no imaginary modes): mesh 40/50/60 gives Sr 0.00688/0.00689/0.00690, F 0.01022/0.01023/0.01024, extrapolated in 1/mesh Sr 0.00694, F 0.01027 Aa^2. File/phonopy: Sr +1.2%, F -0.8%. The folder's README quotes phonopy at mesh 25 (Sr 0.00671, F 0.01004), 3.3% and 2.2% below the converged values. Harmonic Cv per mol SrF2 against NIST-JANAF F-102 Cp (36.67, 61.64, 69.99 J/K/mol): file +2.7%, -1.0%, -2.8% at 100, 200, 298K, phonopy +1.9%, -1.3%, -3.0%, Materials Project pheasy total DOS +1.4%, -1.5%, -3.0%.",
+ "validation": [
+  { "data": "total cross section of SrF2: none in EXFOR (searched 'SRF2|SR-F2|SR F2|STRONTIUM.?FLUOR|\\bFLUORITE\\b' and '38-SR-CMP', any process, and '\\bSR\\b' with '9-F-CMP')", "source": "EXFOR 2026-09-08", "access": "open" },
+  { "data": "Sr element total cross section, natural Sr (Christiansen filter work): 6.43(2) b at 1.26 eV and 6.54(6) b at 5.19 eV against NCrystal 6.29 and 6.20 b (free scattering 6.11 b plus 1/v capture), +2.2% and +5.5%. The two energies straddle the Sr-87 resonance near 3.5 eV (EXFOR 11897.002, Carter 1955, 76.5 b at 3.6 eV), so not a clean test of the scattering length. 2.2% for Sr is 1.0% of the SrF2 total.", "source": "EXFOR 21842.021 (Koester et al., Z. Phys. A 301 (1981) 215)", "access": "open" },
+  { "data": "heat capacity 11 to 300K (adiabatic calorimetry, D. F. Smith et al., U.S. Bur. Mines RI-6316, 1963) and enthalpy 813 to 1750K (Efremova and Matizen 1970), as fitted in NIST-JANAF", "source": "NIST-JANAF table F-102", "access": "open" },
+  { "data": "lattice parameter 5.7996 Aa at 26C and density 4.277 g/cm3 (checked on the NIST copy)", "source": "H. E. Swanson et al., NBS Circular 539 vol. V (1955) p. 67, doi:10.6028/NBS.CIRC.539v5", "access": "open" },
+  { "data": "measured displacements of Sr and F (time-of-flight neutron diffraction, single crystal)", "source": "J. B. Forsyth, C. C. Wilson, T. M. Sabine, Acta Cryst. A 45 (1989) 244, doi:10.1107/S0108767388011353", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering, to test the low energy modes", "source": "M. M. Elcombe, J. Phys. C 5 (1972) 2702, doi:10.1088/0022-3719/5/19/004", "access": "paper" }
+ ]
+}

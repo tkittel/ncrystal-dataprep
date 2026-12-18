@@ -3,8 +3,9 @@
 ## Summary
 
 - **Structure replaced**: Kihara 1990 (COD 9005025, X-ray single crystal
-  at 848K: a=4.9965, c=5.4570 Aa, O x=0.4152) instead of Wyckoff 1926 (COD
-  1011200: a=5.013, c=5.47 Aa, O x=0.197 in another setting). Volume -0.9%,
+  at 848K: a=4.9965, c=5.4570 Aa, O x=0.4152, which is x=0.2076 in the
+  (x,2x,1/2) form of the old file) instead of Wyckoff 1926 (COD 1011200:
+  a=5.013, c=5.47 Aa, O x=0.197). Volume -0.9%,
   density 2.5143 -> 2.5370 g/cm3, Bragg cross sections at 848K change by
   7.6% on average.
 - **uij added**: those measured by Kihara at 848K (anisotropy Si 0.38,
@@ -80,7 +81,8 @@ Review findings, checked:
 ## Structure
 
 **uij** (Aa^2, CIF convention, U11 U22 U33 U12 U13 U23) of Kihara at
-848K, used as listed (site symmetry exact):
+848K, symmetrised to the site symmetry (the CIF has 0.02646 and 0.01005
+for U11 and U12 of Si):
 
 | Site | uij |
 | --- | --- |

@@ -1,0 +1,194 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic O site treated as isotropic: anisotropy 0.79 to 1.17 in five X-ray refinements (COD), 1.11 to 1.13 from phonopy (phonondb mp-7000, MP mp-6930). Si is moderately anisotropic (0.24 to 0.44).",
+  "Header problems: no Materials Project entry cited (mp-6930 matches), OCLIMAX reference with a wrong third author (Kolesnikov), incomplete Kresse and Furthmuller reference, phase range 0 to 850K against 847 +- 1.5 K in NIST-JANAF O-037, sites not at the representative CIF positions.",
+  "Structure, density (2.6486 g/cm3) and VDOS are sound: room temperature refinements agree within 0.2% in volume, harmonic Cv is 1.3 to 2.0% below the calorimetric Cp of JANAF at 100 to 298 K, epithermal cross sections agree within 1%.",
+  "The folder has done the work (patchid 33): uij from phonondb, which agree with Kihara 1990, header fixed, VDOS kept. Not yet ready_for_review: its three papers (Antao 2008, Kihara 1990, Lignie 2012) are not in, two more added here. Its phonondb msd (mesh 19x19x15) are 1.5 to 3% low (converged Si 0.0063-0.0064, O 0.0125-0.0126 Aa^2), and mp-6930 is not stable as stated (imaginary modes to -0.30 THz near Gamma on 16^3 and finer meshes)."
+ ],
+ "problems": [
+  {
+   "what": "O (and Si) displacements isotropic in a strongly anisotropic structure",
+   "evidence": "uij of COD 9005017 (Kihara 1990, X-ray, 298 K): O 0.99, Si 0.36. COD 2300370 (X-ray, 298 K): O 0.97, Si 0.33. phonopy at 293 K, phonondb mp-7000: O 1.11, Si 0.38. Threshold 0.05."
+  },
+  {
+   "what": "No Materials Project entry cited",
+   "evidence": "Header lists only COD 9013321, 2100188, 5000035. mp-6930 (P3_221, relaxed V 113.71 Aa^3, 0.6% above the file) matches."
+  },
+  {
+   "what": "Wrong author in the OCLIMAX reference, incomplete VASP reference",
+   "evidence": "Crossref of 10.1021/acs.jctc.0c00569 lists only Cheng and Ramirez-Cuesta, the header adds Kolesnikov. Kresse and Furthmuller reference has no title and the typo '(1996.)'."
+  },
+  {
+   "what": "Phase range 0 to 850K",
+   "evidence": "NIST-JANAF O-037: T(low to high quartz) = 847 +- 1.5 K (Keith and Tuttle, thermal analysis)."
+  },
+  {
+   "what": "COD 2100188 listed as compatible is an outlier",
+   "evidence": "Caspi et al. 2005 (Acta Cryst. B 61, 129, 'On the structure of aragonite'): x(Si) 0.4723 against 0.4697-0.4698 in all other entries, Ueq O 0.0175 Aa^2 (others 0.010-0.013), uij anisotropy Si 1.14 (others 0.24-0.44)."
+  },
+  {
+   "what": "VDOS slightly stiff at low energy (minor)",
+   "evidence": "Grid starts at 9.5 meV (E^2 below): 2.1% of the modes below 9.5 meV against 3.7% in phonondb mp-7000. msd 293 K: Si 0.00611, O 0.01187 Aa^2 against phonondb Si 0.0063-0.0064, O 0.0125-0.0126 (3 to 5% low). Harmonic S at 100 K 2.4% below JANAF."
+  }
+ ],
+ "anisotropy": {
+  "summary": "O strongly anisotropic in every source (0.79 to 1.17, phonopy 1.11 to 1.13), Si moderately (0.24 to 0.44, phonopy 0.38 to 0.44), nearly constant from 298 to 838 K (Kihara). All measured uij are X-ray. Caspi 2005 (synchrotron powder) is an outlier (Si 1.14). Ikuta et al. 2007 (COD 9010144-6, quartz on a rock thin section) not used.",
+  "uij": [
+   {
+    "source": "COD 9005017 (Kihara 1990, X-ray single crystal, 298 K)",
+    "site": "Si",
+    "anisotropy": 0.36
+   },
+   {
+    "source": "COD 9005017 (Kihara 1990, X-ray single crystal, 298 K)",
+    "site": "O",
+    "anisotropy": 0.99
+   },
+   {
+    "source": "COD 9005024 (Kihara 1990, X-ray single crystal, 838 K)",
+    "site": "Si",
+    "anisotropy": 0.29
+   },
+   {
+    "source": "COD 9005024 (Kihara 1990, X-ray single crystal, 838 K)",
+    "site": "O",
+    "anisotropy": 1.09
+   },
+   {
+    "source": "COD 2300370 (Lignie et al. 2012, X-ray single crystal, 298 K)",
+    "site": "Si",
+    "anisotropy": 0.33
+   },
+   {
+    "source": "COD 2300370 (Lignie et al. 2012, X-ray single crystal, 298 K)",
+    "site": "O",
+    "anisotropy": 0.97
+   },
+   {
+    "source": "COD 9000775 (Levien et al. 1980, X-ray single crystal, room temperature, 1 bar)",
+    "site": "Si",
+    "anisotropy": 0.24
+   },
+   {
+    "source": "COD 9000775 (Levien et al. 1980, X-ray single crystal, room temperature, 1 bar)",
+    "site": "O",
+    "anisotropy": 0.84
+   },
+   {
+    "source": "COD 9011493 (Glinnemann et al. 1992, X-ray single crystal, room temperature and pressure)",
+    "site": "Si",
+    "anisotropy": 0.25
+   },
+   {
+    "source": "COD 9011493 (Glinnemann et al. 1992, X-ray single crystal, room temperature and pressure)",
+    "site": "O",
+    "anisotropy": 1.17
+   },
+   {
+    "source": "COD 9013321 (Antao et al. 2008, synchrotron X-ray powder, temperature not given)",
+    "site": "Si",
+    "anisotropy": 0.44
+   },
+   {
+    "source": "COD 9013321 (Antao et al. 2008, synchrotron X-ray powder, temperature not given)",
+    "site": "O",
+    "anisotropy": 0.79
+   },
+   {
+    "source": "COD 2100188 (Caspi et al. 2005, synchrotron X-ray powder, temperature not given)",
+    "site": "Si",
+    "anisotropy": 1.14
+   },
+   {
+    "source": "COD 2100188 (Caspi et al. 2005, synchrotron X-ray powder, temperature not given)",
+    "site": "O",
+    "anisotropy": 1.08
+   },
+   {
+    "source": "phonondb mp-7000 (PBEsol, phonopy 293 K, mesh 24x24x22, freq_min 0.3 THz)",
+    "site": "Si",
+    "anisotropy": 0.38
+   },
+   {
+    "source": "phonondb mp-7000 (PBEsol, phonopy 293 K, mesh 24x24x22, freq_min 0.3 THz)",
+    "site": "O",
+    "anisotropy": 1.11
+   },
+   {
+    "source": "Materials Project mp-6930 (pheasy, phonopy 293 K, mesh 24x24x22, freq_min 0.3 THz)",
+    "site": "Si",
+    "anisotropy": 0.43
+   },
+   {
+    "source": "Materials Project mp-6930 (pheasy, phonopy 293 K, mesh 24x24x22, freq_min 0.3 THz)",
+    "site": "O",
+    "anisotropy": 1.13
+   }
+  ]
+ },
+ "dynamics": "VDOS: VASP, phonopy and OCLIMAX (K. Ramic), grid 9.5 to 165 meV, E^2 below. msd at 293.15 K from the file (NCrystal): Si 0.00611, O 0.01187 Aa^2. phonondb mp-7000 (12 to 60 slightly imaginary modes near Gamma, lowest -0.41 THz) does not converge with plain freq_min (Si 0.0060 to 0.0074 depending on mesh and freq_min 0.1 to 0.3 THz): with modes above 0.8 to 1.2 THz summed exactly and a Debye E^2 patch below, Si 0.0063-0.0064, O 0.0125-0.0126 on shifted meshes 16x16x14 to 32x32x30 (within 0.5%). mp-6930 likewise: Si 0.0064, O 0.0127. File 3 to 5% below phonondb, not the spurious low-energy weight of other OCLIMAX files (less weight below 9.5 meV: 2.1% against 3.7%). Measured X-ray Ueq near 298 K: Si 0.0046 to 0.0078, O 0.0101 to 0.0134 (Kihara 0.0067, 0.0126). Harmonic Cv against JANAF Cp (calorimetric below 300 K, Jones and Westrum): 15.48/15.69 at 100 K, 32.23/32.64 at 200 K, 43.71/44.59 at 298 K (J/K/mol SiO2), 1.3 to 2.0% below, as it must be. Harmonic S 9.46/9.69, 25.69/26.09, 40.82/41.46.",
+ "validation": [
+  {
+   "data": "total cross section, quartz, 1.26 and 5.19 eV (per SiO2, 9.61 b, 1.008 of NCrystal)",
+   "source": "EXFOR 20603.002 (Waschkowski 1976)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, vitreous silica powder, 0.002 to 2.8 eV (per SiO2, 0.1 to 2.8 eV mean 1.003 of NCrystal, sd 0.006): scattering lengths only",
+   "source": "EXFOR 31503.002 (Blostein 1999)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, quartz single crystal, 0.8 meV to 3 eV (energies in MeV, per SiO2): single crystal, 0.987 of NCrystal at 3 eV",
+   "source": "EXFOR 11586.002 (Rustad 1965)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, quartz single crystal, 6 meV to 24.5 keV (per SiO2): 1.00 to 1.05 of NCrystal at 3.4 to 9.5 eV, 2 to 5% above the free value above 2 eV. 14225.002 is the same data",
+   "source": "EXFOR 13761.008 (Harvey, ORELA)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section, 1.44 eV (energy in MeV, per SiO2, 9.4(2) b, 0.986 of NCrystal)",
+   "source": "EXFOR 11026.013 (Rayburn 1965)",
+   "access": "open"
+  },
+  {
+   "data": "Si and O cross sections at 2 eV from Si and SiO2 samples (2.004 and 3.836 b per atom, 0.98 and 1.024 of NCrystal)",
+   "source": "EXFOR 21676.004 and 21676.006 (Moxon 1974)",
+   "access": "open"
+  },
+  {
+   "data": "Si total cross section at 1.26 and 5.19 eV (per atom, 1.010 and 1.013 of NCrystal)",
+   "source": "EXFOR 20857.018 (Koester 1979)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy of quartz, 0 to 847 K",
+   "source": "NIST-JANAF table O-037",
+   "access": "open"
+  },
+  {
+   "data": "uij at 298 to 838 K (X-ray single crystal)",
+   "source": "COD 9005017 to 9005024 (Kihara 1990)",
+   "access": "open"
+  },
+  {
+   "data": "uij at 298 K and room temperature (X-ray)",
+   "source": "COD 2300370, 9000775, 9011493, 9013321",
+   "access": "open"
+  },
+  {
+   "data": "neutron uij of alpha-quartz at 25 C",
+   "source": "Wright and Lehmann, J. Solid State Chem. 36 (1981) 371",
+   "access": "paper"
+  },
+  {
+   "data": "phonon dispersion (inelastic neutron scattering)",
+   "source": "Strauch and Dorner, J. Phys.: Condens. Matter 5 (1993) 6149",
+   "access": "paper"
+  }
+ ]
+}

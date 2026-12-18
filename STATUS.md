@@ -48,7 +48,10 @@ and `open.json` of each material).
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
     neutron-electron term, Pb and Tl likewise), Ge 2% too low, Al 1.2%
     too low (Koester 1979 free 1.4134(10) b, so sigma_inc about 0.02 b,
-    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981). Ca: b 5.795 fm
+    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981), Si 1.0 to 1.3%
+    too low (Koester 1979, EXFOR 20857.018). Sn: all cold-neutron data are
+    0.81 to 0.88 of the model, Knopf 1997 even below its 1/v absorption
+    alone (0.626 b, Sears; Mughabghab 2006: 0.603(9) b), not settled. Ca: b 5.795 fm
     (`NCAtomDB.cc` "Fix 3", from Rodriguez Palomino et al. 2019 alone)
     against 4.6 to 4.9 fm from all other measurements (Mughabghab 2006:
     4.90(3) fm, 2.93(4) b), and Ca metal (EXFOR 30467.002) is 0.84 of
@@ -81,7 +84,10 @@ and `open.json` of each material).
     for aragonite, 5 to 14% for LiF, 9 to 13% for HfO2, 18 to 33% for
     sodalite, 6 to 9% for NaF, 7 to 9% for Mg2SiO4, 7 to 8% for MgAl2O4,
     6% for F in MgF2, 16% (H) and 27% (Li) for LiH, 12% for Lu in Lu2O3
-    (which still fits Cp better than phonondb). Not all are
+    (which still fits Cp better than phonondb), for PbO-alpha 27% (Pb)
+    and 17% (O) above neutron Ueq (its phonondb entry is unstable), 17%
+    (Ti) and 6% (O) for anatase. Not
+    all are
     affected: 2 to 4% for BaF2, LaBr3, Be3N2 and PbF2. Three causes: spurious
     peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr, LiH), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5

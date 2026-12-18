@@ -8,12 +8,19 @@
   {
    "search": "Standard X-ray diffraction powder patterns, NBS Circular 539 volume 5, Swanson Ugrinic",
    "publication": "H. E. Swanson et al., NBS Circular 539, vol. V (1955) 67, doi:10.6028/NBS.CIRC.539v5",
-   "need": "a=5.7996 Aa at 26C and density 4.277 g/cm3, cited in the header as the source of the cell: to check against the original"
+   "need": "a=5.7996 Aa at 26C and density 4.277 g/cm3, cited in the header as the source of the cell: read on the free NIST copy, it agrees",
+   "open_access": true
   },
   {
    "search": "Wyckoff 1963 Crystal Structures",
    "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9009043)",
    "need": "structure cited in the header: source of its cell (taken to be that of NBS Circular 539, vol. V)"
+  },
+  {
+   "search": "The lattice dynamics of strontium fluoride, Elcombe",
+   "publication": "M. M. Elcombe, \"The lattice dynamics of strontium fluoride\", J. Phys. C: Solid State Phys. 5 (1972) 2702, doi:10.1088/0022-3719/5/19/004",
+   "need": "measured phonon dispersion (inelastic neutron scattering) and any fitted model or DOS, to test the low energy modes: harmonic Cv of the file is 2.7% above calorimetric Cp at 100K (phonondb +1.9%)",
+   "open_access": false
   }
  ],
  "questions": []

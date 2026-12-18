@@ -4,6 +4,12 @@
    "search": "Structural and thermal parameters for rutile and anatase, Howard Sabine Dickson",
    "publication": "C. J. Howard, T. M. Sabine and F. Dickson, Acta Cryst. B 47 (1991) 462, doi:10.1107/S010876819100335X",
    "need": "the neutron uij of rutile (Ueq Ti 0.0061 Aa^2, the main measured msd used to choose the VDOS), only seen through COD 9015662, whose uij columns are mixed up"
+  },
+  {
+   "search": "Structural-electronic relationships in inorganic solids: powder neutron diffraction studies of the rutile and anatase polymorphs of titanium dioxide at 15 and 295 K, Burdett Hughbanks Miller Richardson Smith",
+   "publication": "J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson, J. V. Smith, J. Am. Chem. Soc. 109 (1987) 3639-3646, doi:10.1021/ja00246a021",
+   "need": "the neutron uij of rutile at 15 and 295K: a second neutron value of the Ti msd at room temperature (the main measured quantity for choosing the VDOS, so far only Howard et al. 1991), the anisotropy of both sites, and the zero-point msd at 15K to check the VDOS and static disorder",
+   "open_access": false
   }
  ],
  "questions": [

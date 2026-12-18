@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The O site is strongly anisotropic and the file treats it as isotropic: anisotropy 0.67 from the neutron refinement of Boher et al. 1985 at 300 K (COD 9012697, U33 0.0342 against U11 0.0184 Aa^2), 0.58 to 0.82 from phonondb.",
+  "The msd at 293 K is too large: Pb 0.0236 and O 0.0276 Aa^2 against Ueq 0.0185 and 0.0236 Aa^2 measured by neutron diffraction at 300 K (+27% and +17%). The VDOS (phonondb of 2018, OCLIMAX) has 1.9 times the Pb weight below 2 meV of phonopy on the current phonondb entry, and its harmonic Cv exceeds the calorimetric Cp at 100 K (+0.5%) while its entropy is 9% above JANAF at 200 K.",
+  "The cell of Leciejewicz 1961 is 0.36% (a) and 0.24% (c) smaller than the three 295 to 300 K refinements of Boher et al. 1985, which agree within 0.1%: density 1.0% too high (9.436 against 9.345 g/cm3), so the macroscopic cross section is 1.0% too high. Not the only problem.",
+  "Header: phase range wrong (JANAF has the red to yellow transition at 762 K, not 763-873 K), incommensurate phase below 208 K not mentioned, no journal or DOI for Leciejewicz 1961, mp-19921 listed as compatible with c 4.7% too long, dead phonondb address, OCLIMAX given a third author.",
+  "The folder already has a full proposal (Boher 1985 structure, uij, phonondb VDOS as an option for the maintainer). It addresses all problems above, but its phonondb uij and msd come from a 21x21x17 mesh of a calculation with an imaginary TA mode along [110] (the ferroelastic soft mode), so they are not converged (see dynamics). The Pb uij it adds (anisotropy 0.06 at that mesh) rest on this: the measured 300 K value is 0.041, below ANISO_THRESHOLD."
+ ],
+ "problems": [
+  {
+   "what": "O treated as isotropic although strongly anisotropic.",
+   "evidence": "COD 9012697 (Boher, Garnier, Gavarri, Hewat, J. Solid State Chem. 57 (1985) 343, neutron powder, 300 K, Cmma setting of the tetragonal cell): O U11=U22 0.01836, U33 0.03419 Aa^2, anisotropy 0.670. Pb 0.01874, 0.01798, anisotropy 0.041. phonondb mp-19921 at 293 K: O 0.82, 0.74, 0.58 for meshes 11x11x9, 21x21x17, 31x31x25 (Gamma-centred)."
+  },
+  {
+   "what": "msd too large at room temperature, from too much VDOS weight at low energy.",
+   "evidence": "NCrystal (stdlib file, 293.15 K): Pb 0.02356, O 0.02759 Aa^2. Neutron Ueq at 300 K (COD 9012697): Pb 0.01849, O 0.02364. The X-ray Uiso of the same paper (COD 9012701, 295 K: Pb 0.0152, O 0.0101) are lower still, but the X-ray series is erratic with temperature (Pb 0.0152 at 295 K, 0.0127 at 473 K, 0.0152 at 673 K). Fraction of Pb modes below 2 and 3 meV: 0.027 and 0.081 in the file (E^2 below its first point at 1.5 meV, as NCrystal) against 0.014 and 0.056 in the phonopy VDOS of the current phonondb entry (output/ of the folder). Harmonic entropy of the file 14.58, 26.13, 34.53 J/(K mol atoms) at 100, 200, 298.15 K against JANAF 12.38, 24.01, 33.16 (S below 51 K extrapolated by JANAF, so 100 K is less firm)."
+  },
+  {
+   "what": "Cell and density from the 1961 neutron study, superseded.",
+   "evidence": "File: a 3.96, c 5.01 Aa (COD 2310434), V 78.565 Aa^3, density 9.4358 g/cm3. Boher et al. 1985: 3.9744, 5.0219 (COD 9012701, X-ray single crystal, 295 K), 3.9744, 5.0220 (9012700, X-ray in cryostat, 295 K), 3.9777, 5.0259 (9012697, neutron, 300 K, as Cmma 5.6253 Aa). Density 9.345 g/cm3. Pb z 0.237 against 0.2356. Positions and site choice otherwise correct (origin choice 2 of 2310434)."
+  },
+  {
+   "what": "Header errors.",
+   "evidence": "\"around 763-873K it transitions into the beta phase\": NIST-JANAF table O-005 (red PbO) has Ttr 762 +- 1 K (from Cohen and Addink 1934, Petersen 1941). Below 208 K alpha-PbO is incommensurate (Moreau et al., Phys. Rev. B 39 (1989) 10296, title) and Boher et al. refine an orthorhombic Cmma cell at 2 to 77 K (COD 9012694 to 9012696). Leciejewicz 1961 is Acta Cryst. 14 (1961) 1304, doi:10.1107/S0365110X61003892 (Crossref), not given in the header. mp-19921: a 3.9995, c 5.2598 Aa (PBE), c 4.7% above Boher. http://phonondb.mtl.kyoto-u.ac.jp/... does not answer. OCLIMAX (doi:10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta as authors. Risold et al. 1998 has no DOI (10.1361/105497198770342238)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "At room temperature O is strongly anisotropic (largest along c) and Pb nearly isotropic, by the neutron refinement of Boher et al. 1985 and by phonondb. Boher's neutron data at 2, 30 and 77 K (orthorhombic low temperature phase) show the reverse (Pb strongly anisotropic, O nearly isotropic), not relevant at 293 K. The X-ray refinements of Leciejewicz 1961 and Boher 1985 have no or isotropic displacements. phonondb values depend on the mesh, as the calculation has an imaginary TA mode along [110].",
+  "uij": [
+   { "source": "COD 9012697, Boher et al. 1985 (neutron powder, 300 K)", "site": "Pb", "anisotropy": 0.041 },
+   { "source": "COD 9012697, Boher et al. 1985 (neutron powder, 300 K)", "site": "O", "anisotropy": 0.670 },
+   { "source": "COD 9012696, Boher et al. 1985 (neutron powder, 77 K, Cmma)", "site": "Pb", "anisotropy": 0.532 },
+   { "source": "COD 9012696, Boher et al. 1985 (neutron powder, 77 K, Cmma)", "site": "O", "anisotropy": 0.028 },
+   { "source": "COD 9012695, Boher et al. 1985 (neutron powder, 30 K, Cmma)", "site": "Pb", "anisotropy": 0.661 },
+   { "source": "COD 9012695, Boher et al. 1985 (neutron powder, 30 K, Cmma)", "site": "O", "anisotropy": 0.118 },
+   { "source": "COD 9012694, Boher et al. 1985 (neutron powder, 2 K, Cmma)", "site": "Pb", "anisotropy": 0.859 },
+   { "source": "COD 9012694, Boher et al. 1985 (neutron powder, 2 K, Cmma)", "site": "O", "anisotropy": 0.161 },
+   { "source": "phonondb mp-19921 (PBEsol, 293 K, mesh 21x21x17, as in the folder)", "site": "Pb", "anisotropy": 0.061 },
+   { "source": "phonondb mp-19921 (PBEsol, 293 K, mesh 21x21x17, as in the folder)", "site": "O", "anisotropy": 0.737 },
+   { "source": "phonondb mp-19921 (PBEsol, 293 K, mesh 31x31x25, Gamma excluded)", "site": "Pb", "anisotropy": 0.203 },
+   { "source": "phonondb mp-19921 (PBEsol, 293 K, mesh 31x31x25, Gamma excluded)", "site": "O", "anisotropy": 0.579 }
+  ]
+ },
+ "dynamics": "VDOS from phonondb of 2018 (mp-19921, ph20180417) processed with OCLIMAX by K. Ramic, grid from 1.5 meV. msd at 293.15 K (NCrystal): Pb 0.0236, O 0.0276 Aa^2. Current phonondb mp-19921 (PBEsol, 3x3x3 supercell) has an imaginary TA branch along [110] near Gamma (-0.012 THz at q=(1/21,1/21,0), -0.038 THz at (2/21,2/21,0), real again by q=0.2), so its harmonic msd does not converge: with only Gamma excluded, Pb 0.0159, 0.0172, 0.0194, 0.0466 and O 0.0188, 0.0201, 0.0222, 0.0493 Aa^2 for Gamma-centred meshes 11, 21, 31, 41 (all from in-plane U11). With phonopy thermal_displacements on even meshes 24 to 40, freq_min 0.05 THz: Pb 0.0172 to 0.0175, O 0.0200 to 0.0204, freq_min 0.1 THz: Pb 0.0162 to 0.0167, O 0.0191 to 0.0195, freq_min 0.01 THz: diverging at 40. U33 is stable from mesh 21 on (Pb 0.0165 to 0.0172, O 0.0299 to 0.0307). No Materials Project phonons for mp-19921 (checked with mp-api). Measured neutron Ueq at 300 K (Pb 0.0185, O 0.0236) is the reference: the file is 27% and 17% above it, phonondb (freq_min 0.05 THz) 5 to 7% and 14 to 15% below. Harmonic Cv of the file's VDOS against NIST-JANAF Cp (King 1958 calorimetry, 53 to 296 K): 13.50, 19.70, 22.17 against 13.44, 20.24, 22.89 J/(K mol atoms) at 100, 200, 298.15 K (+0.5%, -2.7%, -3.1%). The proposed phonondb VDOS of the folder: 13.34, 19.60, 22.11 (-0.7%, -3.2%, -3.4%). Above 500 K Cp exceeds the harmonic Cv by 11 to 14% (folder), strongly anharmonic.",
+ "validation": [
+  { "data": "heat capacity and entropy of red PbO, 0 to 762 K (Cp calorimetric 53 to 296 K, King 1958, enthalpies above)", "source": "NIST-JANAF table O-005 (Chase 1998)", "access": "open" },
+  { "data": "heat capacity of red PbO 53 to 296 K, original points (below 100 K tests the low energy VDOS)", "source": "E. G. King, J. Am. Chem. Soc. 80 (1958) 2400, doi:10.1021/ja01543a014", "access": "paper" },
+  { "data": "anisotropic displacements of Pb and O from neutron powder diffraction at 2, 30, 77 and 300 K", "source": "COD 9012694 to 9012697 (Boher et al. 1985)", "access": "open" },
+  { "data": "isotropic displacements from X-ray diffraction at 77.6, 182, 295, 473, 673, 723 K (erratic with temperature)", "source": "COD 9012698 to 9012704 (Boher et al. 1985)", "access": "open" },
+  { "data": "EXFOR searched (any process, any energy) for \\bPBO\\b, PB-O\\b, \\bPB\\s*O\\b, PB.?O2?\\b, LEAD.?OX, LITHARGE, MASSICOT, 82-PB-CMP, and 8-O-CMP with PB: no thermal cross section of PbO (only Koester 1991 coherent scattering lengths of Pb isotopes from oxide powders, 22218002 to 22218005, and MeV data). Scattering dominates (Pb absorption 0.17 b), so a PbO measurement would test the VDOS, but none exists. Pb element data only testable on Pb metal files", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "inelastic neutron scattering spectra or phonon dispersion of alpha-PbO: none found", "source": "Crossref searches (lattice dynamics, INS, phonon density of states of PbO and litharge)", "access": "open" }
+ ]
+}

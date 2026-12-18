@@ -23,17 +23,32 @@
   {
    "search": "Solid-State Phase Transformation in Cubic Silicon Carbide, Yoo Matsunami",
    "publication": "W. S. Yoo and H. Matsunami, Jpn. J. Appl. Phys. 30 (1991) 545, doi:10.1143/JJAP.30.545",
-   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This paper anneals single crystal 3C-SiC at 1800-2400C in Ar and finds the 3C to 6H transformation above 2150C (2423K)."
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number. This paper anneals single crystal 3C-SiC at 1800-2400C in Ar and finds the 3C to 6H transformation above 2150C (2423K)."
   },
   {
    "search": "The Relationship of Alpha and Beta Silicon Carbide, Baumann",
    "publication": "H. N. Baumann, J. Electrochem. Soc. 99 (1952) 109, doi:10.1149/1.2779671",
-   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This paper finds beta SiC stable to near 2100C, and its monotropic change to alpha complete after a few minutes at 2300C."
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number. This paper finds beta SiC stable to near 2100C, and its monotropic change to alpha complete after a few minutes at 2300C."
   },
   {
    "search": "Polytypic transformations in silicon carbide, Jepps Page",
    "publication": "N. W. Jepps and T. F. Page, Prog. Cryst. Growth Charact. 7 (1983) 259, doi:10.1016/0146-3535(83)90034-5",
-   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number This review covers the polytype transformations of SiC, including those of 3C at high temperature (title only, no abstract available)."
+   "need": "a reference for the upper limit of the phase range of 3C-SiC (1973K in the file, no reference), or a better number. This review covers the polytype transformations of SiC, including those of 3C at high temperature (title only, no abstract available)."
+  },
+  {
+   "search": "Humphrey Todd Coughlin King, silicon carbide, U.S. Bureau of Mines Report of Investigations 4888, 1952",
+   "publication": "G. L. Humphrey, S. S. Todd, J. P. Coughlin and E. G. King, U.S. Bur. Mines Rept. Invest. 4888 (1952) (no DOI)",
+   "need": "the measured Cp at 54 to 296 K and the sample, behind NIST-JANAF C-101: the harmonic Cv of the VDOS curves is 11% above it at 100 K (phonondb 8%), which can not be"
+  },
+  {
+   "search": "Low-temperature heat capacities of silicon carbide, Lin Ho Dandekar",
+   "publication": "G. J. Lin, J. C. Ho and D. P. Dandekar, J. Appl. Phys. 61 (1987) 5198, doi:10.1063/1.338302",
+   "need": "the polytype, sample and Cp at 4 to 12 K (Debye temperature 990 K in the abstract), against the low energy part of the VDOS (file 1036 K, phonopy 1100 to 1130 K)"
+  },
+  {
+   "search": "The Specific Heats at Low Temperatures of Crystalline Boric Oxide, Boron Carbide and Silicon Carbide, Kelley",
+   "publication": "K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137, doi:10.1021/ja01849a072",
+   "need": "an independent low temperature Cp of SiC (and its polytype), to check that of Humphrey et al. 1952 near 100 K"
   }
  ]
 }

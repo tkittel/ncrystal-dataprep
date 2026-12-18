@@ -59,11 +59,11 @@ measurement but the theory curve shown with it (Brovman and Kagan 1966).
   J/(K mol) for white tin. No NIST-JANAF table exists for Sn.
 - Electronic heat capacity coefficient 1.80 mJ/(K^2 mol): C. A. Bryant and
   P. H. Keesom, Phys. Rev. 123, 491 (1961) (abstract).
-- Mossbauer anisotropy f(001)/f(100)=0.65(2) at zero pressure: N. A.
-  Opalenko and Yu. I. Kornilova, Phys. Status Solidi B 150, 25 (1988),
+- Mossbauer anisotropy f(001)/f(100)=0.65(2) at zero pressure: A. A.
+  Opalenko and A. A. Kornilova, Phys. Status Solidi B 150, 25 (1988),
   https://doi.org/10.1002/pssb.2221500104 (abstract).
 - Debye temperature 161K of large-grained beta-Sn (X-ray, 77 and 293K):
-  H. Hong, C. C. Ahn and B. Fultz, J. Mater. Res. 10, 2408 (1995),
+  L. B. Hong, C. C. Ahn and B. Fultz, J. Mater. Res. 10, 2408 (1995),
   https://doi.org/10.1557/JMR.1995.2408 (abstract).
 - EXFOR total cross sections (`scripts/fetch.py`): 30592002 (Mayer et al.
   1981, 20C), 11355003 and 11355004 (Palevsky 1954, 298 and 478K),

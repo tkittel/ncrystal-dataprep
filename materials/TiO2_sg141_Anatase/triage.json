@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic O site treated as isotropic: O is 1.25 in the neutron refinement of Howard et al. 1991 (COD 9015929, uij columns relabelled) and 1.07 to 1.14 in phonopy on both phonondb and Materials Project force constants. The effect on the cross sections is small: the folder's uij (same VDOS) change the Bragg cross section at 293.15 K by 0.5% on average (mean |difference| over mean, 0.5 to 8 Aa), +3.2% at 0.5 to 1 Aa, and the total by 0.13% on average (0.64% max).",
+  "VDOS curves too soft (OCLIMAX, phonondb of 2018, curves from 9.7 meV for Ti and 12.7 meV for O, filled with E^2 below): harmonic Cv of the file 13.5% above the measured Cp at 100 K (impossible for a harmonic Cv), msd at 293 K 17% (Ti) and 6% (O) above converged phonopy on the Materials Project force constants, and 11% above the neutron Ueq of Howard et al. 1991 for both elements. The folder's proposed phonondb curves change the total cross section by 0.65% on average (1.6% max, 0.5 to 8 Aa, 293.15 K).",
+  "Header: phase text wrong (anatase is metastable with respect to rutile at all temperatures, NIST-JANAF O-042 notes), locality misspelt (Legenbach, COD now has Lengenbach), only the first author of Horn et al. 1972, dead phonondb address, OCLIMAX paper with a third author (Kolesnikov), line 30 has 81 characters, title not in the form of docs/ncmat_style.md. mp-390 is cited.",
+  "Structure itself is fine: cell, positions and density (3.8935 g/cm3, CIF 3.894) are those of COD 9008213 (Horn et al. 1972, X-ray, 25 C), and Howard et al. 1991 and Rezaee et al. 2011 agree within 0.1% in volume.",
+  "State of the material folder (material.toml patchid 32, not ready_for_review, not signed_off): it already writes the same structure with uij from phonondb mp-390 (293 K) and a corrected header that notes the soft VDOS, and proposes the plain phonondb curves in output/ (a decision for the maintainer, question in open.json). Two papers are still wanted (Horn et al. 1972, Howard et al. 1991). Open beyond that: the Ti uij shape is not settled (phonondb's U33 > U11 comes partly from its imaginary modes, the stable Materials Project phonons give U33 < U11, see problems), and the proposed phonondb curves still give Cv 6% above the measured Cp at 100 K. Two papers added (Burdett et al. 1987 neutron uij at 15 and 295 K, Smith et al. 2009 calorimetry)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves too soft.",
+   "evidence": "NCrystal 4.4.7 on the stdlib file, msd at 293.15 K: Ti 0.00644, O 0.00800 Aa^2. phonopy thermal_displacements on the Materials Project force constants of mp-390 (pheasy, 0 to 8 imaginary modes, lowest -0.04 THz), freq_min 0.05 THz: Ti 0.00545, 0.00544, 0.00551 and O 0.00758, 0.00757, 0.00765 at meshes 23x23x31, 35x35x45, 47x47x61 (converged to about 1%, 2 to 3% lower with freq_min 0.2 THz), so the file is +17% (Ti) and +5.5% (O). phonondb mp-390: Ti 0.00557, 0.00560, 0.00583 and O 0.00758, 0.00762, 0.00783 at the same meshes, growing with the mesh from 4 to 54 imaginary modes (lowest -0.23 THz). Neutron Ueq (Howard et al. 1991): Ti 0.0058, O 0.0072. Fraction of modes below 10 meV: file Ti 3.3%, O 0.63%, phonopy (23x23x31) Ti 2.1 to 2.4%, O 0.55 to 0.57%. Below 20 meV: file Ti 32%, O 10%, phonopy Ti 27 to 28%, O 8.0 to 8.4%."
+  },
+  {
+   "what": "Harmonic heat capacity of the file's curves above the measured Cp.",
+   "evidence": "Cv per mol TiO2 from the file's curves (E^2 below the first grid point, as NCrystal) against NIST-JANAF O-042 Cp (below 300 K from the calorimetry of Shomate 1947, 52 to 296 K, per the table notes, read from the page image): 21.74 vs 19.16 J/(K mol) at 100 K (+13.5%), 44.58 vs 41.87 at 200 K (+6.5%), 56.71 vs 55.27 at 298.15 K (+2.6%). phonopy on phonondb and on the Materials Project force constants (23x23x31): 20.3, 43.4, 55.9, still +6%, +3.7%, +1.2%. JANAF calls for new data on a well characterised sample, so Smith et al. 2009 is requested to confirm."
+  },
+  {
+   "what": "Strongly anisotropic O site without uij, Ti shape uncertain.",
+   "evidence": "matutils.anisotropy: O 1.25 (Howard et al. 1991, neutron powder, COD 9015929 relabelled), 1.13 (phonondb, 293 K, 23x23x31 to 35x35x45), 1.13 to 1.14 (Materials Project). Ti 0.31 (Howard, U33 0.0070 > U11 0.0052), 0.11 to 0.12 (phonondb at 23x23x31 to 25x25x25, U33 > U11, but U33 rises from 0.0057 to 0.0065 between 21^3 and 29^3 meshes with freq_min 0.05 THz and is 0.0054 to 0.0057 with 0.2 THz, so driven by its imaginary modes), 0.03 to 0.05 (Materials Project, stable, U33 0.0051 to 0.0053 < U11 0.0054 to 0.0055). The folder's file uses the phonondb Ti shape (U33 0.005989)."
+  },
+  {
+   "what": "Wrong phase text and header errors.",
+   "evidence": "'stable at room temperature, converting to the rutile phase between 500-1000K'. NIST-JANAF O-042 notes (phase data): anatase is metastable with respect to rutile, transforms exothermally and irreversibly to rutile above about 1200 K, as low as 700 K in the presence of an alkali flux. Locality 'Legenbach' against 'Lengenbach quarry' in COD 9008213. http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d000/mp-390.html does not answer (now https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1). OCLIMAX paper given with Kolesnikov (Crossref: Cheng and Ramirez-Cuesta only). Horn et al. 1972 has three authors on Crossref (Horn, Schwerdtfeger, Meagher). Line 30 has 81 characters."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Ti on 4a (-4m2), O on 8e (2mm). O is strongly anisotropic in every source (1.07 to 1.25), Ti weakly (0.03 to 0.31, sources disagree on the sign of U33 - U11). The only measured uij found are the neutron powder refinement of Howard et al. 1991 (COD 9015929, whose uij columns are mixed up, already in UPSTREAM_ERRORS.md). COD 9008213 and 9008214 to 9008216 (Horn et al. 1972, X-ray single crystal, 25 to 800 C) give Uiso only (Ti 0.00494, O 0.00776 Aa^2 at 25 C), 7206075 (Rezaee et al. 2011, X-ray powder) and the electron diffraction entries none. The neutron refinement at 15 and 295 K of Burdett et al. 1987 is not in COD (requested). phonondb (unstable) and Materials Project (stable) phonons agree on O, not on Ti.",
+  "uij": [
+   {
+    "source": "COD 9015929, Howard et al. 1991 (neutron powder, temperature not in CIF, uij columns relabelled)",
+    "site": "Ti",
+    "anisotropy": 0.31
+   },
+   {
+    "source": "COD 9015929, Howard et al. 1991 (neutron powder, temperature not in CIF, uij columns relabelled)",
+    "site": "O",
+    "anisotropy": 1.25
+   },
+   {
+    "source": "phonondb mp-390 (PBEsol, 293 K, meshes 23x23x31 to 35x35x45, freq_min 0.05 THz)",
+    "site": "Ti",
+    "anisotropy": 0.11
+   },
+   {
+    "source": "phonondb mp-390 (PBEsol, 293 K, meshes 23x23x31 to 35x35x45, freq_min 0.05 THz)",
+    "site": "O",
+    "anisotropy": 1.13
+   },
+   {
+    "source": "Materials Project mp-390 phonons (pheasy, PBE, 293 K, meshes 23x23x31 to 33x33x33)",
+    "site": "Ti",
+    "anisotropy": 0.03
+   },
+   {
+    "source": "Materials Project mp-390 phonons (pheasy, PBE, 293 K, meshes 23x23x31 to 33x33x33)",
+    "site": "O",
+    "anisotropy": 1.13
+   }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with phonopy and OCLIMAX from phonondb mp-390 (version of 2018-04-17), curves from 9.7 meV (Ti) and 12.7 meV (O), E^2 below. msd at 293.15 K (NCrystal 4.4.7): Ti 0.00644, O 0.00800 Aa^2. Converged phonopy on the Materials Project force constants (freq_min 0.05 THz, meshes up to 47x47x61): Ti 0.0055, O 0.0076, so the file is 17% and 5.5% higher. phonondb mp-390 as now published has slightly imaginary modes (lowest -0.23 THz) and its msd grows with the mesh (Ti 0.00557 to 0.00583, O 0.00758 to 0.00783 from 23x23x31 to 47x47x61). Neutron Ueq (Howard et al. 1991): Ti 0.0058, O 0.0072, Uiso of Horn et al. 1972 (X-ray, 25 C): Ti 0.0049, O 0.0078. Harmonic Cv per mol TiO2 against NIST-JANAF O-042 (Shomate 1947 calorimetry): +13.5% at 100 K, +6.5% at 200 K, +2.6% at 298.15 K, and both DFT curve sets still +6%, +3.7%, +1.2%. No inelastic neutron spectrum or dispersion curves of anatase found.",
+ "validation": [
+  {
+   "data": "no total cross section of anatase or TiO2 at thermal or epithermal energies. Searched with --process '' for \\bTIO2\\b, ANATASE, TITAN.*OXIDE|TI-O2|TI O2, and 22-TI-CMP: Shull 1960 and Sidhu 1959 scattering amplitudes of Ti isotopes, Dunning 1935 (one thermal point, 11.9 b, sample and units unclear, against 17.1 to 17.7 b per TiO2 in NCrystal), Guber et al. 2011 transmissions above 10 eV (below)",
+   "source": "EXFOR",
+   "access": "open"
+  },
+  {
+   "data": "transmissions labelled as TiO2 samples, 10.3 eV upwards. Their mass, area and thickness give 4.48 and 4.46 g/cm3, the density of Ti metal, not of TiO2 (3.9 to 4.25): read as Ti metal (-ln(T)/n, n 0.0524 and 0.0087 Ti/b) they give 0.94 to 0.97 (thick) and 0.85 to 0.95 (thin) of NCrystal's free Ti plus 1/v absorption at 10 to 300 eV, read as TiO2 0.53 to 0.60. Tests Ti only (as in STATUS.md, Ti 2 to 7% high), and not below 10 eV",
+   "source": "EXFOR 14324007, 14324008 (Guber et al. 2011)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of anatase, 0 to 2000 K (below 300 K from Shomate 1947)",
+   "source": "NIST-JANAF table O-042",
+   "access": "open"
+  },
+  {
+   "data": "low-temperature Cp of anatase from modern calorimetry",
+   "source": "Smith et al., Am. Mineral. 94 (2009) 236",
+   "access": "paper"
+  },
+  {
+   "data": "neutron uij of Ti and O (room temperature)",
+   "source": "COD 9015929 (Howard et al. 1991, columns relabelled)",
+   "access": "open"
+  },
+  {
+   "data": "neutron uij of Ti and O at 15 and 295 K",
+   "source": "Burdett et al., J. Am. Chem. Soc. 109 (1987) 3639",
+   "access": "paper"
+  },
+  {
+   "data": "X-ray Uiso of Ti and O at 25, 300, 600 and 800 C",
+   "source": "COD 9008213, 9008214, 9008215, 9008216 (Horn et al. 1972)",
+   "access": "open"
+  }
+ ]
+}

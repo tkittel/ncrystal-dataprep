@@ -79,6 +79,9 @@ has its optical peaks a little higher:
 | Si | 0.00262 | 0.00257 | 0.00252 Aa^2 | 57.04 | 56.81 meV |
 | C | 0.00320 | 0.00308 | 0.00303 Aa^2 | 89.90 | 89.10 meV |
 
+The phonopy column (Gamma-centred 33^3 mesh) is about 1.5% low:
+extrapolated in 1/mesh it gives Si 0.00256, C 0.00307 Aa^2.
+
 The Materials Project DOS (total only) has a mean energy of 72.75 meV,
 against 73.47 meV for the mean of the two curves of the file:
 
@@ -86,7 +89,8 @@ against 73.47 meV for the mean of the two curves of the file:
 
 Heat capacity (Cv per mol of atoms) against Cp of NIST-JANAF (C-101,
 divided by 2): +11%, +2.7%, +0.4% and +0.1% at 100, 200, 298.15 and 500K
-(phonondb curves: +8.0%, +2.9%, +1.0%, +0.5%). Above, Cp-Cv and
+(phonondb curves: +8.0%, +2.9%, +1.0%, +0.5%). Cv cannot exceed Cp, so
+both sets of curves have too much weight at low energy. Above, Cp-Cv and
 anharmonicity grow. From the JANAF entropy, the phonon energies of the
 curves are 1.1-1.4% too low from 200 to 500K:
 

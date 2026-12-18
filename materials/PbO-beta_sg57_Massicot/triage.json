@@ -1,0 +1,41 @@
+{ "date": "2026-12-18",
+  "verdict": "5.0.0",
+  "reasons": [
+    "Both sites are strongly anisotropic in every source (Pb 0.36 to 0.43, O 0.43 to 0.78, threshold 0.05), and the stdlib file treats them as isotropic.",
+    "The Pb msd of the file is too large: 0.01511 Aa^2 at 293 K against 0.01355 (Ueq of Hill 1985, +11.5%) and 0.0130 (stable Materials Project pheasy phonons, +16%). O is 7% above both. The excess comes from a soft, partly imaginary TA branch of the phonondb force constants the VDOS was made from. Debye-Waller factors at d=1 Aa change by about 8%.",
+    "The cell is that of Kay 1961, whose c axis is 0.47% longer than in Hill 1985 (neutron Rietveld, COD 9007710): density 9.602 against 9.641 g/cm3 (-0.4%, macroscopic cross section -0.4%). Not the only problem.",
+    "Header: wrong phase statement, OCLIMAX with a wrong third author, dead phonondb address, Kay 1961 cited without journal or DOI.",
+    "The folder is far along (patchid 24): Hill 1985 structure, uij shapes from phonondb, header fixed, VDOS kept. Its uij and its phonopy msd come from the unstable phonondb calculation, its new header drops the Materials Project entry, and the VDOS choice should be revisited with the stable Materials Project phonons as a candidate (details below)."
+  ],
+  "problems": [
+    { "what": "Pb VDOS too soft at low energy, msd too large (O less so).",
+      "evidence": "File (NCrystal, 293.15 K): Pb 0.01511, O 0.01543 Aa^2. Hill 1985 Ueq (COD 9007710, neutron powder): Pb 0.01355, O 0.01444. Materials Project pheasy phonons of mp-20878 (no imaginary modes, msd 0.01250, 0.01265, 0.01273, 0.01279 for Pb on meshes 15x15x17 to 35x37x43, extrapolated in 1/mesh): Pb 0.0130, O 0.0144. Fraction of the Pb VDOS below 4 meV: file 0.093, phonondb 0.094, MP pheasy 0.067. Entropy at 298.15 K per mol PbO: file 69.46, phonondb 69.39, MP pheasy 68.72, NIST-JANAF O-006 68.70 (calorimetric, Kostryukov and Morozova 1960, King 1958)." },
+    { "what": "phonondb mp-20878, source of the VDOS, is dynamically unstable along a*: its msd and uij do not converge.",
+      "evidence": "phonopy on the phonondb phonopy_params.yaml.xz: the whole lowest TA branch from Gamma to X=(1/2,0,0) is imaginary (minimum -0.090 THz near q=(0.29,0,0)), and the lowest branch along Gamma-Z up to q=(0,0,0.12) (-0.102 THz at q=(0,0,0.08)). Pb msd 0.0141 to 0.0179 Aa^2 for meshes 11x11x13 to 35x37x43 and freq_min 0.05 to 0.2 THz (0.01616 at 15x15x17 and 0.05 THz, as in the folder README). MP pheasy (3x3x3 supercell) has a stable branch there (0.18 THz at q=(0.1,0,0))." },
+    { "what": "Cell and positions of Kay 1961 instead of the later neutron Rietveld refinement.",
+      "evidence": "File a, b, c = 5.891, 5.489, 4.775 Aa (COD 2311040, Kay 1961) against 5.8931, 5.4904, 4.7528 (COD 9007710, Hill 1985) and 5.876, 5.476, 4.743 (COD 2310433, Leciejewicz 1961). Positions are a symmetry equivalent of Kay's (Pb by x,-y+1/2,-z, O by -x,y-1/2,z). Density 9.6024 against 9.641 g/cm3." },
+    { "what": "Header faults (no effect on physics).",
+      "evidence": "Says the phase 'exists at higher temperatures and pressures', melts 'around ~1100K' and turns to alpha 'below 763-873K': NIST-JANAF O-005 and O-006 have the alpha-beta transition at 762 K and melting at 1159 K, and beta is metastable at room temperature (Delta_fG 298 K: alpha -189.283, beta -188.647 kJ/mol). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta. http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d020/mp-20878.html does not resolve. Kay 1961 is cited without journal or DOI (Acta Cryst. 14 (1961) 80, doi:10.1107/S0365110X61000309)." },
+    { "what": "Epithermal cross section about 1.5% low through the Pb element data (common to all Pb files, STATUS.md).",
+      "evidence": "Koester 1988 natural Pb total (EXFOR 22104.002): 11.233 b at 1.26 eV and 11.252 b at 5.19 eV against NCrystal free 11.011 b plus 1/v capture (11.035, 11.023 b): 1.8 and 2.1% above. Pb is 75% of the free scattering of PbO." }
+  ],
+  "anisotropy": {
+    "summary": "Both sites strongly anisotropic in all sources. Only one measured set: Hill 1985 (COD 9007710, neutron powder Rietveld, temperature not stated in the CIF), Pb 0.36, O 0.43. phonondb (unstable) Pb 0.37, O 0.67 to 0.70. Stable Materials Project pheasy phonons Pb 0.43, O 0.78. Pb shapes agree in all three (largest axis in the ab-plane, U12 of the same sign, MP U11 U22 U33 U12 = 0.01504 0.01242 0.01090 -0.00238 against Hill 0.01513 0.01329 0.01224 -0.00229). For O, Hill has U11 about U22 (0.01619, 0.01665, U12 -0.00016), both DFT have U11 clearly above U22 (MP 0.0194, 0.0138, U12 0.0023). Kay 1961 and Leciejewicz 1961 have no displacements in COD. AMCSD (not reachable) is mirrored in COD: its 0010011 is COD 9007710.",
+    "uij": [
+      { "source": "COD 9007710 (Hill 1985, neutron powder, temperature not stated)", "site": "Pb", "anisotropy": 0.364 },
+      { "source": "COD 9007710 (Hill 1985, neutron powder, temperature not stated)", "site": "O", "anisotropy": 0.427 },
+      { "source": "phonondb mp-20878 (phonopy, 293 K, 27x29x35, freq_min 0.1 THz, imaginary TA branch)", "site": "Pb", "anisotropy": 0.372 },
+      { "source": "phonondb mp-20878 (phonopy, 293 K, 27x29x35, freq_min 0.1 THz, imaginary TA branch)", "site": "O", "anisotropy": 0.669 },
+      { "source": "Materials Project mp-20878 pheasy phonons (phonopy, 293 K, 27x29x35)", "site": "Pb", "anisotropy": 0.431 },
+      { "source": "Materials Project mp-20878 pheasy phonons (phonopy, 293 K, 27x29x35)", "site": "O", "anisotropy": 0.776 }
+    ]
+  },
+  "dynamics": "VDOS by K. Ramic with OCLIMAX from phonondb mp-20878 (2018). msd at 293.15 K: file Pb 0.01511, O 0.01543 Aa^2. phonondb not converged (imaginary TA branch along a*): Pb 0.0141 to 0.0179, O 0.0149 to 0.0187 depending on mesh and freq_min, so the file cannot be judged against phonopy on the same force constants (OCLIMAX is not the cause here: the file has the low-energy Pb weight of phonondb). Stable MP pheasy phonons, converged and extrapolated in 1/mesh: Pb 0.0130, O 0.0144 (file +16% and +7%). Hill 1985 Ueq: Pb 0.01355, O 0.01444 (file +11.5% and +7%). Harmonic Cv of the file 27.85, 39.94, 44.66 J/(K mol PbO) at 100, 200, 298.15 K against NIST-JANAF O-006 Cp 27.70, 40.04, 45.77 (calorimetric below 300 K: Kostryukov and Morozova 1960, King 1958, which agree within 0.5%): the file is 0.5% above Cp at 100 K, at the limit. MP pheasy Cv 27.63, 39.79, 44.57, entropy 68.72 against JANAF 68.70.",
+  "validation": [
+    { "data": "Total cross section of PbO: none in EXFOR. Searched any process and energy for \\bPBO\\b (only Koester 1991 Pb isotope scattering lengths, 22218), PB-O\\b, LEAD.?OX (Bretscher 1950 MeV O-16, Noguere 2002 PbI2), MASSICOT, LITHARGE, LEAD MONOX, 82-PB-CMP, 8-O-CMP with \\bPB (none)", "source": "EXFOR (2026-09-08)", "access": "open" },
+    { "data": "Free total cross section of natural Pb at 1.26 and 5.19 eV: 1.8 and 2.1% above NCrystal (tests the Pb element data, absorption negligible)", "source": "EXFOR 22104.002 (Koester 1988)", "access": "open" },
+    { "data": "Heat capacity and entropy of yellow PbO, 100 to 1159 K (calorimetric below 300 K)", "source": "NIST-JANAF table O-006", "access": "open" },
+    { "data": "Anisotropic displacements of Pb and O (neutron powder Rietveld)", "source": "Hill, Acta Cryst. C 41 (1985) 1281, via COD 9007710", "access": "open" },
+    { "data": "Temperature, refinement details and uncertainties of these displacements", "source": "Hill, Acta Cryst. C 41 (1985) 1281 (already in open.json)", "access": "paper" },
+    { "data": "Phonon measurements of beta-PbO (INS, dispersion): none found (folder search of December 2026, Crossref searches here)", "source": "none", "access": "paper" }
+  ] }

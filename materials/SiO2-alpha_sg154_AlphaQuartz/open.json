@@ -14,6 +14,18 @@
    "search": "Modulation of quartz-like GeO2 structure by Si substitution: an X-ray diffraction study of Ge1-xSixO2 (0 ≤ x < 0.2) flux-grown single crystals, Lignie Granier Armand Haines Papet",
    "publication": "A. Lignie, D. Granier, P. Armand, J. Haines, P. Papet, J. Appl. Cryst. 45 (2012) 272, doi:10.1107/S0021889812003081 (COD 2300370)",
    "need": "Ueq at 298K (Si 0.0069, O 0.0124 Aa^2) compared, taken from COD 2300370: is it pure SiO2 (the title covers Ge1-xSixO2 with x<0.2)?"
+  },
+  {
+   "search": "The structure of quartz at 25 and 590 C determined by neutron diffraction, Wright Lehmann",
+   "publication": "A. F. Wright, M. S. Lehmann, J. Solid State Chem. 36 (1981) 371, doi:10.1016/0022-4596(81)90449-7",
+   "need": "neutron uij of Si and O of alpha-quartz at 25 C (not in COD, only the 590 C beta-quartz entry 1100019 is): the only neutron check of the uij shapes, all COD values being X-ray",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of alpha-quartz. I. Experiment, Strauch Dorner",
+   "publication": "D. Strauch, B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149, doi:10.1088/0953-8984/5/34/003",
+   "need": "measured dispersion of the acoustic and lowest optic branches (below about 20 meV), tabulated: the file has 2.1% of its modes below 9.5 meV against 3.7% for phonondb mp-7000, which decides its msd (3 to 5% below phonondb)",
+   "open_access": false
   }
  ],
  "questions": []

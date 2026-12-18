@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The stdlib file has the 78K cell (a=5.605Aa, Barrett 1956 via Wyckoff 1963, COD 9008550 = AMCSD 0011228) and is used at 293.15K: the room temperature cell is 5.700Aa (Kelly and Pearson 1955, COD 9012876, a second sample 5.697Aa), so the density is 4.9% too high (1.6120 against 1.5327 g/cm3), the macroscopic cross section likewise, and the Bragg edges 1.7% too short in wavelength ((110) at 7.927 instead of 8.061Aa). Not the only problem: the VDOS is too stiff at room temperature too.",
+  "The VDOS (120K distribution of Copley and Brockhouse 1973, via Landolt-Boernstein III/13a) is about 7% too stiff at 298K: the measured entropy (NIST-JANAF Rb-002, Alcock et al. 1994) minus gamma T implies phonon energies 0.930 of the curve at 298.15K (1.016 at 100K, 0.979 at 200K), so the msd at 293.15K (0.1761Aa^2) is about 15% low. Part of the alkali-metal finding in STATUS.md (Na, K, Rb), confirmed here, best settled together.",
+  "The folder already holds the work: material.toml with patchid 7 corrects the cell (a=5.700Aa, density 1.5327) and rewrites the header in results/, and proposes the VDOS from the 205K force constants of Copley and Brockhouse in output/ (msd 0.2131Aa^2, not applied, a decision for the maintainer, question in open.json). Not ready for review: papers wanted are still out (a measured Debye-Waller factor, which may not exist, the Joki report, and Copley 1973 part II added here). Little work is left, so it costs little to include."
+ ],
+ "problems": [
+  {
+   "what": "Cell of 78K instead of room temperature: density 4.9% too high at 293.15K (macroscopic cross section 4.9% too high), Bragg edges 1.7% short.",
+   "evidence": "File a=5.605Aa = COD 9008550 (Wyckoff 1963, 'Sample at T = 78 K', AMCSD 0011228) and COD 9011009 (Barrett 1956, diffrn_ambient_temperature 78). COD 9012876 and 9012879 (Kelly and Pearson 1955, Can. J. Phys. 33, 17, doi:10.1139/p55-003, Table I) give 5.700 and 5.697Aa at 297K. Volume ratio (5.605/5.700)^3 = 0.9508. NCrystal: density 1.6120 g/cm3 with the file, 1.5327 with 5.700Aa. Fixed in the folder's results/ (not yet in NCrystal)."
+  },
+  {
+   "what": "VDOS too stiff for room temperature (phonon energies about 7% too high), msd about 15% low at 293K.",
+   "evidence": "Own calculation: harmonic entropy of the file VDOS (E^2 below the grid) 47.16/64.27/74.19 J/(K mol) at 100/200/298.15K against NIST-JANAF Rb-002 S minus gamma T (gamma 2.61 mJ/(K^2 mol), Alcock et al. 1994) 46.76/64.79/76.00: implied energy scale 1.016/0.979/0.930, as in the folder README (+1.1% at 120K, -2.0% at 200K, -7.1% at 298.15K from the Alcock table). msd scales as 1/0.930^2 = 1.16. Copley and Brockhouse 1973 measured zone boundary phonons 6% softer at 205K than at 120K (H 1.32 to 1.24 THz). No measured msd of Rb exists to test it directly (Butt et al. 1988 have no Rb, Sears and Shelley 1991 and Peng et al. 1996 rest on the 120K curve: 0.1680 and 0.1667Aa^2 at 293K)."
+  },
+  {
+   "what": "Header out of style: title line without formula, crystal system or space group, no phase range (melts at 312K), a bare AMCSD id instead of the paper and address, no DOI, a garbled Landolt-Boernstein title, no Materials Project entry, origin of the VDOS (Copley and Brockhouse 1973) not named.",
+   "evidence": "File header against docs/ncmat_style.md. Melting point 312.65K (NIST-JANAF Rb-002), 312.45K (Alcock et al. 1994). Fixed in the folder's results/, except the Materials Project entry (see the report)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Single site at 2a, site symmetry m-3m: uij isotropic by symmetry. No COD entry of Rb (9008550, 9011008, 9011009, 9012876, 9012879) has displacement parameters. No phonons in phonondb or Materials Project (mp-70 and all other Rb entries checked on 2026-12-18). No uij needed.",
+  "uij": [
+   {
+    "source": "site symmetry m-3m (any probe, any temperature)",
+    "site": "Rb",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS: the 120K curve of Landolt-Boernstein III/13a (1981), which is the distribution Copley and Brockhouse 1973 (Can. J. Phys. 51, 657, doi:10.1139/p73-087) calculated from their 120K force constants: mean energy 3.887meV, first moment 0.940 THz against 0.939 THz in the paper. msd from NCrystal: 0.1761Aa^2 at 293.15K, 0.0724 at 120K, 0.1233 at 205K. phonondb has no Rb, and the Materials Project has no phonons for any Rb entry (mp-70, bcc, is now an 8-atom cell, P1 at 0.01Aa, Im-3m at 0.1Aa, a=5.738Aa from its volume). Copley and Brockhouse note that Q^2 exp(-BQ^2/8pi^2) of their intensities peaks at Q=3.4 and 2.6 (2pi/a) at 120 and 205K, i.e. U=1/Q^2 about 0.07 and 0.12Aa^2 (a weak check, method not given): the file agrees at those temperatures. Harmonic Cv of the file 24.47/24.82/24.89 J/(K mol) at 100/200/298.15K against NIST-JANAF Rb-002 Cp minus gamma T 25.25/26.93/30.28: -3.1/-7.8/-17.8% (much of it Cp-Cv and anharmonicity near the 312K melting point, which Cv cannot test). The entropy shows the room temperature softening (see problems).",
+ "validation": [
+  {
+   "data": "total cross section of natural Rb, 0.020 to 4.96 eV (energies in MeV, barns per atom, no sample description or temperature, Joki, Miller and Evans 1955): 0.859 of NCrystal below 0.1eV, 0.873 at 0.1-1eV, 0.855 at 1-5eV, about 5.9b, below even the coherent cross section 6.30b. The offset is flat, so most likely the sample (K +9%, Na +7.5% in the same work). Report IDO-16276 is listed on OSTI (osti_id 4346404) without full text",
+   "source": "EXFOR 11443004",
+   "access": "open"
+  },
+  {
+   "data": "recommended thermal constants of Rb: coherent length 7.08(2) fm (NCrystal 7.09), scattering cross section 6.4(2) b against NCrystal's 6.82 b bound (Sears 1992, incoherent 0.5 b), capture 0.38(4) b",
+   "source": "EXFOR V1001333 (Mughabghab 2006)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity and entropy of crystalline Rb, 100 to 300K",
+   "source": "NIST-JANAF table Rb-002",
+   "access": "open"
+  },
+  {
+   "data": "Cp and entropy of Rb from 5 to 298.15K, gamma, melting point, lattice parameters",
+   "source": "C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 23 (1994) 385, doi:10.1063/1.555945",
+   "access": "open"
+  },
+  {
+   "data": "phonon frequencies at 12, 85, 120 and 205K (Table 1) and force constants (Table 2)",
+   "source": "J. R. D. Copley and B. N. Brockhouse, Can. J. Phys. 51 (1973) 657, doi:10.1139/p73-087",
+   "access": "open"
+  },
+  {
+   "data": "anharmonic phonon shifts and heat capacity of Rb (calculated, to extrapolate the phonons to room temperature)",
+   "source": "J. R. D. Copley, Can. J. Phys. 51 (1973) 2564, doi:10.1139/p73-334",
+   "access": "paper"
+  },
+  {
+   "data": "lattice parameters from 77 to 297K (Table I)",
+   "source": "F. M. Kelly and W. B. Pearson, Can. J. Phys. 33 (1955) 17, doi:10.1139/p55-003",
+   "access": "open"
+  },
+  {
+   "data": "any measured Debye-Waller factor of Rb (none found: Butt et al. 1988 have no Rb)",
+   "source": "none found yet (request in open.json)",
+   "access": "paper"
+  }
+ ]
+}

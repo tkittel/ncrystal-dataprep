@@ -59,11 +59,15 @@ temperatures. The transformation is slow and irreversible, above about
   Aa^2.
 - COD 7206075: M. Rezaee, S. M. Mousavi Khoie, K. H. Liu, CrystEngComm 13,
   5055 (2011), X-ray powder.
-- mp-390 (CC BY 4.0): CIF, and force constants (pheasy, PBE): stable,
-  msd Ti 0.0055, O 0.0076 Aa^2 at 293K.
+- mp-390 (CC BY 4.0): CIF, and force constants (pheasy, PBE): stable
+  (imaginary modes only down to -0.04 THz), msd Ti 0.0055, O 0.0076 Aa^2
+  at 293K.
 - phonondb mp-390 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1.
-  Mesh 23x23x31, 4 slightly imaginary modes (lowest -0.23 THz).
+  Mesh 23x23x31, 4 slightly imaginary modes (lowest -0.23 THz). The
+  phonopy msd is not converged with the mesh (Ti 0.0058, O 0.0078 Aa^2 at
+  47x47x61), and U33 of Ti grows with it: the Ti uij shape (U33 > U11)
+  comes partly from the imaginary modes, while mp-390 gives U33 < U11.
 - NIST-JANAF table O-042 (anatase): Cp and S, and the notes on the phase.
 
 ## Structure

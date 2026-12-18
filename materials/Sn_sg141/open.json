@@ -7,12 +7,12 @@
   },
   {
    "search": "Anisotropy of the Mössbauer Effect in β-Sn under Pressure and the Lattice Dynamics, Opalenko Kornilova",
-   "publication": "N. A. Opalenko and Yu. I. Kornilova, Phys. Status Solidi B 150 (1988) 25, doi:10.1002/pssb.2221500104",
+   "publication": "A. A. Opalenko and A. A. Kornilova, Phys. Status Solidi B 150 (1988) 25, doi:10.1002/pssb.2221500104",
    "need": "Mossbauer f along [001] and [100] and the msd derived, to check the uij (U33/U11=1.13)"
   },
   {
    "search": "The Debye temperature of nanocrystalline β-Sn measured by x-ray diffraction, Hong Ahn Fultz",
-   "publication": "H. Hong, C. C. Ahn and B. Fultz, J. Mater. Res. 10 (1995) 2408, doi:10.1557/JMR.1995.2408",
+   "publication": "L. B. Hong, C. C. Ahn and B. Fultz, J. Mater. Res. 10 (1995) 2408, doi:10.1557/JMR.1995.2408",
    "need": "how their Debye temperature (161K, msd 30% below the VDOS curves) was obtained"
   },
   {
@@ -69,6 +69,12 @@
    "search": "Interaction of Slow Neutrons with Cobalt and Tin, Knopf Waschkowski Aleksejevs Barkanova Tambergs",
    "publication": "K. Knopf, W. Waschkowski, A. Aleksejevs, S. Barkanova and J. Tambergs, Z. Naturforsch. A 52 (1997) 270, doi:10.1515/zna-1997-0306",
    "need": "their absorption cross section of Sn and the sample (EXFOR 22451016, 12% below the model below the Bragg cut-off)"
+  },
+  {
+   "search": "Lattice dynamics of white tin, Price",
+   "publication": "D. L. Price, Proc. R. Soc. Lond. A 300 (1967) 25-44, doi:10.1098/rspa.1967.0155",
+   "need": "the measured phonon dispersion of white tin (inelastic neutron scattering) and the parameters of the force-constant model fitted to it, with sample temperature: to compute a VDOS, msd and uij from measurements, to choose between the digitised Brovman-Kagan curve of the file (msd 0.0260 Aa^2 at 293K, 8% too soft by the entropy) and the Materials Project phonons (0.0197 Aa^2, 3.5% too stiff)",
+   "open_access": false
   }
  ],
  "questions": [
