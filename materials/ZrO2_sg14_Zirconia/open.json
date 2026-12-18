@@ -4,6 +4,18 @@
    "search": "Neutron diffraction and MAS NMR of Cesium Tungstate defect pyrochlores, Whittle Lumpkin Ashbrook",
    "publication": "K. R. Whittle et al., J. Solid State Chem. 179 (2006) 512, doi:10.1016/j.jssc.2005.11.011",
    "need": "how the ZrO2 and HfO2 structures of COD 1528984 and 1528988 were obtained (positions equal to literature values, cells of by-phases?)"
+  },
+  {
+   "search": "Heat capacity and thermodynamic functions of zirconia and yttria-stabilized zirconia, Tojo Atake Mori Yamamura",
+   "publication": "T. Tojo, T. Atake, T. Mori, H. Yamamura, J. Chem. Thermodyn. 31 (1999) 831, doi:10.1006/jcht.1998.0481",
+   "need": "tabulated Cp of pure monoclinic ZrO2 from low temperature to 300 K, to test the VDOS (harmonic Cv of the file is 4-8% above the JANAF Cp at 100-200 K, which rests on Kelley 1944)",
+   "open_access": false
+  },
+  {
+   "search": "The crystal structure of baddeleyite (monoclinic ZrO2) and its relation to the polymorphism of ZrO2, Smith Newkirk",
+   "publication": "D. K. Smith, H. W. Newkirk, Acta Cryst. 18 (1965) 983, doi:10.1107/S0365110X65002402",
+   "need": "the anisotropic temperature factors as printed, probe and temperature: COD 9007485 (via AMCSD) has uij that are not positive definite for Zr and O1, the only measured anisotropy of monoclinic ZrO2 found",
+   "open_access": false
   }
  ],
  "questions": [

@@ -3,7 +3,7 @@
   {
    "search": "Anharmonic thermal vibrations in ZnO, Kihara Donnay",
    "publication": "K. Kihara and G. Donnay, Can. Mineral. 23 (1985) 647",
-   "need": "what the displacements of COD 9004178/9004179 are (see UPSTREAM_ERRORS.md)"
+   "need": "what the displacements of COD 9004178/9004179 are (see UPSTREAM_ERRORS.md: almost certainly beta_ij, which converted give Ueq 0.0073-0.0074 Aa^2 at 293K)"
   },
   {
    "search": "Atomic displacement, anharmonic thermal vibration, expansivity and pyroelectric coefficient thermal dependences in ZnO, Albertsson Abrahams Kvick",
@@ -13,7 +13,25 @@
   {
    "search": "u parameters for the wurtzite structure of ZnS and ZnO using powder neutron diffraction, Kisi Elcombe",
    "publication": "E. H. Kisi and M. M. Elcombe, Acta Cryst. C 45 (1989) 1867, doi:10.1107/S0108270189004269",
-   "need": "measured displacements of Zn and O versus temperature (X-ray and neutron), to check the msd of the VDOS curves (Zn 28-33% above the X-ray Ueq of COD 2300112 and 2300450)"
+   "need": "measured displacements of Zn and O versus temperature (neutron powder), to check the msd of the VDOS curves (Zn 28-33% above the X-ray Ueq of COD 2300112 and 2300450)"
+  },
+  {
+   "search": "Heat capacities and entropies at 298.15 K of MgTiO3 (geikielite), ZnO (zincite), and ZnCO3 (smithsonite), Robie Haselton Hemingway",
+   "publication": "R. A. Robie, H. T. Haselton and B. S. Hemingway, J. Chem. Thermodyn. 21 (1989) 743-749, doi:10.1016/0021-9614(89)90058-X",
+   "need": "tabulated low-temperature Cp of zincite (about 100 and 200 K, no NIST-JANAF table for ZnO), to check the Cv of the VDOS curves, and the S(298.15K)=43.20 J/(K mol) used only as quoted by Robie and Hemingway 1995",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity of ZnO: Isotope effects, Serrano Kremer Cardona Siegle Romero Lauck",
+   "publication": "J. Serrano, R. K. Kremer, M. Cardona, G. Siegle, A. H. Romero and R. Lauck, Phys. Rev. B 73 (2006) 094303, doi:10.1103/PhysRevB.73.094303",
+   "need": "measured Cp of natural ZnO at low temperature (tabulated values if any), a second check of the Cv of the VDOS curves at 20 to 300 K",
+   "open_access": false
+  },
+  {
+   "search": "Phonon dispersion relations of zinc oxide: Inelastic neutron scattering and ab initio calculations, Serrano Manjon Romero Ivanov Cardona Lauck Bosak Krisch",
+   "publication": "J. Serrano, F. J. Manjón, A. H. Romero, A. Ivanov, M. Cardona, R. Lauck, A. Bosak and M. Krisch, Phys. Rev. B 81 (2010) 174304, doi:10.1103/PhysRevB.81.174304",
+   "need": "measured acoustic and low optical phonon energies (tables if any), to test whether the VDOS curves are too soft (entropy 4 to 5% high), and any phonon DOS given",
+   "open_access": false
   }
  ],
  "questions": [

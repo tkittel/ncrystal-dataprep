@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Density 4.4% too low in the stdlib file: its cell is the early PBE relaxation of mp-3520 (V 890.0 Aa^3, 4.267 g/cm3) against the measured cell of Maksimov et al. 1970 (COD 1542007, V 852.7 Aa^3, 4.454 g/cm3). The macroscopic cross section is 4.4% low and the Bragg edges 1.2% too long in wavelength ((200): 12.333 against 12.187 Aa). Not the only problem.",
+  "All 8 sites are strongly anisotropic (phonondb 0.34 to 1.41, threshold 0.05) and the file treats them as isotropic. No measured uij exist in COD.",
+  "The VDOS (OCLIMAX on the 2018 phonondb PBE calculation) has too much weight at low energy: msd 22 to 24% above phonondb (PBEsol), density at 4.5 meV 1.7 to 1.9 times phonondb, and the measured heat capacity at 0.4 to 2.4 K (Serrano et al. 2026) is 3.9 to 4.4 times below the file (2.4 to 2.7 times below phonondb, whose acoustic branches are imaginary near Gamma). A uniform softening to the mean energy of the file explains only 4 to 10% of the msd excess.",
+  "Header: listed compatible structures do not agree (COD 1001838 has implausible Si-O distances, COD 1542007 a 4.4% smaller cell), dead phonondb address, old tool name, a third OCLIMAX author (Kolesnikov) the paper does not have, phase range 0 to 2343 K unsourced (X2 form, metastable at room temperature, melting point quoted as 1950 C).",
+  "Already worked on (material.toml, patchid 16, not ready for review): the folder proposes the measured cell, PBEsol positions, uij from phonondb and a corrected header, which settles the first, second and fourth points. It keeps the VDOS of the file pending a maintainer decision. The low-temperature heat capacity of Serrano et al. (new here) bears on that decision: both curves have too much low-energy weight, the file more than phonondb."
+ ],
+ "problems": [
+  {
+   "what": "Cell from an early DFT (PBE) relaxation: density 4.4% low.",
+   "evidence": "NCrystal 4.4.7: V 889.99 Aa^3, density 4.2673 g/cm3 (a 14.564, b 6.835, c 10.557 Aa, beta 122.13). COD 1542007 (Maksimov, Ilyukhin, Kharitonov, Belov, Kristallografiya 15 (1970) 926, I2/a 10.41 6.721 12.49 Aa, beta 102.65): V 852.66 Aa^3, 4.454 g/cm3. Single-crystal cell of O'Bryan et al. 1988 as quoted in Table 2 of Mirzai et al. 2021: V 848.65 Aa^3 (4.475 g/cm3). Current mp-3520: 858.4 Aa^3 (folder README)."
+  },
+  {
+   "what": "Strongly anisotropic sites treated as isotropic.",
+   "evidence": "phonondb mp-3520 uij at 293.15 K, all eight sites 0.34 to 1.41 (O2 largest/smallest msd 4.2). The folder's uij (15x15x9 mesh, freq_min 0.05 THz, soft acoustic modes near Gamma included) give 0.44 to 1.51. COD 1542007 has Uiso 0, COD 1001838 no displacements."
+  },
+  {
+   "what": "VDOS with too much low-energy weight: msd likely too large.",
+   "evidence": "msd at 293.15 K, file (NCrystal): Y 0.00701, Si 0.00598, O 0.01072 Aa^2. phonondb (exact above 1 THz on 33x33x21, converged to 0.1%, plus Debye patch from its own mode count): Y 0.00566, Si 0.00489, O 0.00879 (patch from 0.5 or 1.5 THz: up to +3%). File/phonondb 1.24, 1.22, 1.22. Normalised DOS file/phonondb at 4.5, 6, 10, 15 meV: Y 1.73, 1.52, 1.14, 1.09, O 1.86, 1.60, 1.22, 1.12. Scaling the phonondb curves to the mean energy of the file (factor 0.952 for Y, 0.98 for Si, O) gives only +10% (Y) and +4% (Si, O). Measured cv = beta T^3 + gamma T^5 + delta T^7 with beta 306(5) nJ/(g K^4) from 0.38 to 2.4 K (Serrano et al. 2026, 0.1% Eu:Y2SiO5, text), so theta_D(0) = 562 K: at 1, 2, 2.4 K the file (E^2 below its first grid point, 4.5 meV) gives 4.4, 3.9, 3.9 times the measured Cv, phonondb 2.7, 2.4, 2.4 times. phonondb acoustic modes are imaginary in many directions up to |q| = 0.02 1/Aa (lowest -0.3 THz), so its low-energy DOS is unreliable too. With the Debye patch below 1 THz from theta 562 K instead, phonondb gives Y 0.00510, Si 0.00432, O 0.00823 Aa^2 (a lower estimate). 17 to 23% of the msd of the file comes from below 5 meV."
+  },
+  {
+   "what": "Header errors.",
+   "evidence": "Compatible entries COD 1001838 (V 885.3, Si-O 1.505 to 1.726 Aa, R 0.114) and COD 1542007 (V 852.7) both disagree with the file (folder README: Bragg cross sections 2.8% and 4.2% apart). phonondb address phonondb.mtl.kyoto-u.ac.jp is dead (now NIMS MDR). OCLIMAX is Cheng and Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020) 5212 (two authors). 'ncrystal_onlinedb2ncmat' is the old tool name. Phase range 0 to 2343 K: X2 form, metastable below the X1 to X2 transition, melting point 1950 C (2223 K) per Sun et al. 2009 quoting Levin et al. 1969."
+  }
+ ],
+ "anisotropy": {
+  "summary": "No measured uij: the two COD entries (1001838, 1542007) have none (COD search for Y, Si, O finds no other Y2SiO5 entry). phonondb (PBEsol): all sites strongly anisotropic, 0.34 to 1.41 with the low modes Debye-patched below 1 THz, 0.44 to 1.51 in the folder (15x15x9, freq_min 0.05 THz). The difference comes from the soft and partly imaginary acoustic modes near Gamma. Measured ADPs (neutron and synchrotron, Denault et al. 2015, isotropic or not unknown) and a single-crystal refinement (Leonyuk et al. 1999) are in papers_wanted.",
+  "uij": [
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "Y1",
+    "anisotropy": 0.38
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "Y2",
+    "anisotropy": 0.61
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "Si",
+    "anisotropy": 0.34
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "O1",
+    "anisotropy": 0.38
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "O2",
+    "anisotropy": 1.41
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "O3",
+    "anisotropy": 0.75
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "O4",
+    "anisotropy": 1.06
+   },
+   {
+    "source": "phonondb mp-3520 (PBEsol, 33x33x21 primitive mesh, exact above 1 THz plus Debye patch, 293.15 K)",
+    "site": "O5",
+    "anisotropy": 0.96
+   }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb mp-3520 of 2018 (PBE, larger cell) processed with OCLIMAX by K. Ramic, grid from 4.5 meV (E^2 below). msd at 293.15 K: file Y 0.00701, Si 0.00598, O 0.01072 Aa^2, phonondb (PBEsol, current, 33x33x21, exact above 1 THz plus Debye patch) Y 0.00566, Si 0.00489, O 0.00879 Aa^2 (15x15x9 with freq_min 0.05 THz, as in the folder: 0.00570, 0.00481, 0.00886, so the folder's values are right to 2%). phonondb has imaginary acoustic modes near Gamma (to -0.3 THz), and a patch from the measured theta_D(0) = 562 K lowers its msd by about 9%. Harmonic Cv of the file 63.3, 117.6, 146.8 J/(mol K) at 100, 200, 298 K (phonondb curves 59.9, 115.1, 145.1, file/phonondb 1.37 at 20 K). No tabulated Cp at these temperatures: Serrano et al. 2026 measured 2 to 250 K but show it only in a figure (data from the authors on request). Against the Cp fit of Sun et al. 2009 (473 to 1173 K): Cv of the file 172.3 at 473 K is 4% above Cp 165.1 (doubtful low end of the data). At 0.4 to 2.4 K the measured Cv is 3.9 to 4.4 times below the file.",
+ "validation": [
+  {
+   "data": "total cross section of Y2SiO5: none. EXFOR searched (any process, any energy) for \\bY2SIO5\\b, Y2-SI-O5, \\bYSO\\b, YTTRIUM.*SILIC, SILIC.*YTTRIUM, ORTHOSILICATE, Y2O3.*SIO2 and 39-Y-CMP: no entries",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Y, 0.1 to 8.2 eV: 0.989 to 0.990 of NCrystal (free scattering plus 1/v capture), units MeV and b checked",
+   "source": "EXFOR 11886007 (Rustad 1966)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Y at 1.26 and 5.19 eV (from Y2O3 samples): 1.008 to 1.009 of NCrystal",
+   "source": "EXFOR 21842022 (Koester et al., Z. Phys. A 301 (1981) 215)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of Y, 0.56 to 8.9 eV: 0.95 to 0.99 of NCrystal (scatter of 2 to 3%)",
+   "source": "EXFOR 11788005 (Seth 1958)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity of 0.1% Eu:Y2SiO5 at 0.38 to 2.4 K as cv = beta T^3 + gamma T^5 + delta T^7 (beta 306(5) nJ/(g K^4), gamma 25(4) nJ/(g K^6), delta -2.2(1.0) nJ/(g K^8)) in the text, and 2 to 250 K in Fig. 2 only",
+   "source": "Serrano et al., Phys. Rev. Applied 25 (2026) 044032, doi:10.1103/vj7j-jp9y (arXiv:2504.21422)",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity of sintered Y2SiO5, 473 to 1173 K (fit Eq. 4, points in Fig. 4 only)",
+   "source": "Sun, Li and Zhou, J. Eur. Ceram. Soc. 29 (2009) 551, doi:10.1016/j.jeurceramsoc.2008.07.026",
+   "access": "open"
+  },
+  {
+   "data": "atomic displacement parameters and a Debye temperature from joint neutron and synchrotron powder refinements",
+   "source": "Denault et al., ACS Appl. Mater. Interfaces 7 (2015) 7264, doi:10.1021/acsami.5b00445",
+   "access": "paper"
+  },
+  {
+   "data": "single crystal refinement of Y2SiO5 (positions, displacements)",
+   "source": "Leonyuk et al., Cryst. Res. Technol. 34 (1999) 1175",
+   "access": "paper"
+  }
+ ]
+}

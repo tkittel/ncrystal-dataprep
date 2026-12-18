@@ -75,12 +75,16 @@ Nuss et al. probably carry an offset (their fits give U11=0.0030 and
 U33=0.0037 Aa^2 at 0K). Above 300K the gap grows, as expected from
 anharmonic softening. The entropy of NIST-JANAF says the same: phonon
 energies of the file +0.2% at 100K, -3.0% at 298K, -4.8% at 400K and
--9.2% at 600K against those implied by the measured entropy:
+-9.2% at 600K against those implied by the measured entropy. These leave
+the electronic entropy in (gamma 1.56e-4 cal/(K^2 mol), Garland and
+Silverman 1961, https://doi.org/10.1063/1.1731674): without it they are
++0.7%, -2.2%, -3.7% and -7.4%.
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 The file could be made to match the msd at 293K by scaling its energies
-by about 0.97 (as the entropy suggests): a possible proposal, not made
+by about 0.978 (as the entropy without its electronic part suggests,
+giving msd 0.0157 Aa^2 at 293K): a possible proposal, not made
 while the material is parked.
 
 ## Own DFPT calculation

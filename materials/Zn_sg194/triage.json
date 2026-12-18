@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The single Zn site (2c) is strongly anisotropic and the file treats it as isotropic: measured U33/U11 is 2.45 at 300 K (Nuss et al. 2010, anisotropy 0.98), 2.31 (Skelton and Katz 1968, 0.91), and Materials Project phonons give 2.47 (0.99) at 293 K. With the measured shape, coherent elastic cross sections change by 2% on average and up to 8% per Bragg edge at 293 K (0.5 to 4.9 Aa).",
+  "The VDOS is too stiff at room temperature: msd 0.0150 Aa^2 at 293 K, 5 to 8% below the three measured values at 300 K (0.0161 to 0.0167 Aa^2), and harmonic entropy 1.3% below NIST-JANAF after removing the electronic part (phonon energies 2.2% too high at 298 K).",
+  "The folder (parked) already has a produced file with the old VDOS and the uij shape of Nuss et al. at 300 K, which fixes the anisotropy. It was parked only because own DFPT was unstable at qz=c*/2. Materials Project pheasy phonons of mp-79 have no imaginary modes and reproduce the measured shape, so they are a stable DFT candidate (though 3% stiffer than the file in msd), and the produced file need not wait for new DFPT.",
+  "Cell, site and density are fine, and NCrystal's Zn element data agree with Koester 1985 within 0.6% at 1.3 and 5.2 eV, so the scattering lengths are not in doubt."
+ ],
+ "problems": [
+  {
+   "what": "Strongly anisotropic site treated as isotropic (no uij).",
+   "evidence": "Nuss et al. 2010 (single-crystal X-ray, Table 2): U11, U33 0.0110, 0.0269 Aa^2 at 300 K (first series), 0.0112, 0.0276 (second), anisotropy 0.975 and 0.984. Skelton and Katz 1968 (X-ray, 300 K, text p. 803): 0.0112(3), 0.0259(10), anisotropy 0.913. Materials Project mp-79 pheasy phonons at 293 K: 0.00977, 0.02416 Aa^2 (extrapolated in 1/mesh), anisotropy 0.988. ANISO_THRESHOLD is 0.05. Adding the Nuss shape (results/Zn_sg194.ncmat of the folder) changes the coherent elastic cross section by 2.0% mean, 8.4% max at 293 K, 0.3% mean at 20 K, and the total scattering by 0.8% mean, 4.5% max at 293 K."
+  },
+  {
+   "what": "VDOS about 2 to 3% too stiff in energy at room temperature, so msd 5 to 8% low (minor for cross sections above the Bragg cut-off).",
+   "evidence": "File msd (NCrystal) 0.01498 Aa^2 at 293.15 K, 0.01532 at 300 K. Measured (2U11+U33)/3 at 300 K: 0.0163 and 0.0167 (Nuss 2010), 0.0161 (Skelton 1968), so the file is 6, 8 and 5% low. Harmonic entropy of the file 40.98 J/(K mol) at 298.15 K against NIST-JANAF Zn-001 41.72 minus gamma T 0.20 (gamma 1.56e-4 cal/(K^2 mol), Garland and Silverman 1961, abstract) = 41.52: matching it needs energies scaled by 0.978 (0.993 at 200 K, 1.007 at 100 K), which gives msd 0.0157 Aa^2 at 293 K. Harmonic Cv against Cp minus gamma T: 0.987 at 100 K, 0.970 at 200 K, 0.958 at 298 K (below, as it must be). Softening grows above 300 K (anharmonic): JANAF entropy implies a scale of 0.963 at 400 K, 0.926 at 600 K."
+  },
+  {
+   "what": "Header incomplete against docs/ncmat_style.md (no effect on physics).",
+   "evidence": "Title only \"Zinc (hcp)\" (no formula, hexagonal, SG-194 / P6_3/mmc). No phase range (crystal to 692.73 K, NIST-JANAF Zn-001). No Materials Project entry (mp-79, standing rule). The COD address 9008522 is given as an \"Additional reference\" but is the same Wyckoff entry as AMCSD 0011200. The VDOS is digitised by hand from a figure of Landolt-Boernstein III/13a, whose underlying measurement and temperature are not stated."
+  }
+ ],
+ "anisotropy": {
+  "summary": "One site (2c, -6m2), U11=U22=2U12, U13=U23=0. No COD entry of Zn metal has uij (COD 9008522, 9011599, 9012435, AMCSD mirrored there; AMCSD itself refuses connections). Measured: Nuss et al. 2010 (single-crystal X-ray, Mo K-alpha, 40 to 500 K, tables) gives anisotropy 0.51 at 40 K, 0.78 at 100 K, 0.91 at 200 K, 0.98 at 300 K, 1.03 at 500 K. Skelton and Katz 1968 (X-ray) 0.91 at 300 K. Neutron values of Merisalo and Larsen 1977 and 1979 (U33/U11 2.25 to 2.55 at 295 K, as quoted by Nuss et al.) not yet seen. Materials Project mp-79 pheasy phonons (no imaginary modes, PBEsol cell with c/a 1.809 against 1.856 measured) give 0.99 at 293 K and 0.55 at 20 K, in line with the measurements. phonondb has no elemental metals. Strongly anisotropic by every source.",
+  "uij": [
+   { "source": "Nuss et al. 2010, Table 2 (single-crystal X-ray, 300 K, first series)", "site": "Zn", "anisotropy": 0.975 },
+   { "source": "Nuss et al. 2010, Table 2 (single-crystal X-ray, 300 K, second series)", "site": "Zn", "anisotropy": 0.984 },
+   { "source": "Nuss et al. 2010, Table 2 (single-crystal X-ray, 40 K)", "site": "Zn", "anisotropy": 0.511 },
+   { "source": "Nuss et al. 2010, Table 2 (single-crystal X-ray, 500 K)", "site": "Zn", "anisotropy": 1.026 },
+   { "source": "Skelton and Katz 1968, p. 803 (single-crystal X-ray, 300 K)", "site": "Zn", "anisotropy": 0.913 },
+   { "source": "Materials Project mp-79 pheasy phonons (DFT, 293.15 K, extrapolated in 1/mesh)", "site": "Zn", "anisotropy": 0.988 },
+   { "source": "Materials Project mp-79 pheasy phonons (DFT, 20 K)", "site": "Zn", "anisotropy": 0.551 }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from the Born-von Karman curve of Fig. 7 (Zn) of Landolt-Boernstein III/13a (1981), source dispersion and temperature not stated in the file. Grid 5.55 to 26.24 meV, mean energy 15.08 meV. msd at 293.15 K: file 0.01498 Aa^2. Materials Project mp-79 pheasy phonons (phonondb has no metals), Gamma-centred meshes 21x21x11 to 81x81x39, freq_min 0.01 THz, no imaginary modes: 0.01321, 0.01361, 0.01377, 0.01406, 0.01416, extrapolated in 1/mesh 0.0146 (0.0145 to 0.0147 by which meshes are used), U11 0.0098, U33 0.0242 Aa^2. So MP is 3% stiffer than the file and 9 to 13% below the measured msd (its cell is 1.6% short in a and 4% in c). MP mean energy 15.42 meV, entropy 40.31 J/(K mol) at 298 K. Measured msd at 300 K 0.0161 to 0.0167 Aa^2 (Nuss 2010, Skelton 1968), Sears and Shelley 1991 model 0.0145 at 293 K. Harmonic Cv of the file 19.14, 23.21, 24.14 J/(K mol) at 100, 200, 298 K against NIST-JANAF Cp minus gamma T 19.39, 23.92, 25.19 (gamma from Garland and Silverman 1961). The folder's own DFPT (PBE, measured cell) is unstable (imaginary modes at qz=c*/2) and not usable.",
+ "validation": [
+  { "data": "total cross section 0.56 meV to 130 eV, polycrystal, 1 to 1.7% below NCrystal at 0.1 to 10 eV (Kropff 1981)", "source": "EXFOR 30547002", "access": "open" },
+  { "data": "total cross section at 1.26, 5.19, 18.8, 132 eV, within 0.6% of NCrystal at 1.3 and 5.2 eV (Koester 1985)", "source": "EXFOR 21980010", "access": "open" },
+  { "data": "coherent scattering length 5.689(14) fm (Koester 1985), NCrystal 5.68 fm", "source": "EXFOR 21980002", "access": "open" },
+  { "data": "total cross section 8 meV to 2.2 keV, 2 to 3% below NCrystal at 0.1 to 10 eV (Havens 1951)", "source": "EXFOR 11732005", "access": "open" },
+  { "data": "total cross section at 18.8 eV (Dilg 1974), 1% above NCrystal", "source": "EXFOR 20602017", "access": "open" },
+  { "data": "total cross section 2.3 to 107 meV, Bragg edges, strong texture (Abu El-Ela 1968)", "source": "EXFOR 30217002", "access": "open" },
+  { "data": "total cross section of a single crystal, 4 to 84 meV (Grabcev 1979)", "source": "EXFOR 30528005", "access": "open" },
+  { "data": "total cross section 13 to 20.6 Aa, below the Bragg cut-off, 0 to 5% above NCrystal (Zhitarev 1981). Absorption is 90 to 94% of it, so it cannot test the VDOS", "source": "EXFOR 41323005", "access": "open" },
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Zn-001", "access": "open" },
+  { "data": "electronic heat capacity coefficient (abstract)", "source": "Garland and Silverman, J. Chem. Phys. 34 (1961) 781, doi:10.1063/1.1731674", "access": "open" },
+  { "data": "measured U11, U33 at 40 to 500 K (single-crystal X-ray, tables)", "source": "Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309", "access": "open" },
+  { "data": "measured U11, U33 at 300 K (single-crystal X-ray)", "source": "Skelton and Katz, Phys. Rev. 171 (1968) 801", "access": "open" },
+  { "data": "model Debye-Waller factor from measured phonon DOS", "source": "Sears and Shelley, Acta Cryst. A 47 (1991) 441", "access": "open" },
+  { "data": "neutron U11, U33 at 295 K", "source": "Merisalo and Larsen, Acta Cryst. A 33 (1977) 351 and A 35 (1979) 325", "access": "paper" },
+  { "data": "phonon dispersion by inelastic neutron scattering, 80 K and other", "source": "Almqvist and Stedman, J. Phys. F 1 (1971) 785, McDonald et al., J. Phys. C 2 (1969) 1857", "access": "paper" }
+ ]
+}

@@ -63,9 +63,9 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
   99.97%), and its lattice part (Table IV, interpolated linearly in Z
   between the measured Cp of Gd2O3 and Lu2O3), typed into
   `scripts/plots.py`.
-- EXFOR 30224013 (R. L. Zimmerman, L. Q. Amaral and R. Fulfaro, Nucl.
-  Phys. A 95 (1967) 683): total cross section of Tm from Tm2O3 powder,
-  with O subtracted.
+- EXFOR 30224013 (R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683,
+  https://doi.org/10.1016/0375-9474(67)90861-5): total cross section of Tm
+  from Tm2O3 powder, with O subtracted.
 - NIST-JANAF has no table of Tm2O3.
 
 ## Structure

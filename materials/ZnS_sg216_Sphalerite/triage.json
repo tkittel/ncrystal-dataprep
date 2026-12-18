@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The folder is nearly finished (material.toml with patchid 21): the cell fix (a=5.4093 Aa, Skinner 1961, density +0.3%) and the header fixes are ready, so including it costs little.",
+  "Left open there: the VDOS. The file's curves (phonondb of 2018 through OCLIMAX) give msd 9.7% (Zn) and 8.5% (S) above converged phonopy on the current phonondb entry, mostly from weight below the 6.75 meV start of the grid (E^2 fill). The measured entropy at 298 K (Robie and Hemingway 1995) favours phonondb. The folder keeps the old curves, comparing them with phonopy msd that are 2% low (mesh 27^3).",
+  "Both sites are cubic (-43m): no anisotropy, so no reason from uij.",
+  "The density error (-0.29%) alone would not justify curation."
+ ],
+ "problems": [
+  {
+   "what": "VDOS too soft at low energy (OCLIMAX processing): msd at 293.15 K Zn 0.01153, S 0.00887 Aa^2 against 0.01052 and 0.00818 from phonopy on the same phonondb force constants (+9.7%, +8.5%)",
+   "evidence": "phonopy thermal_displacements on mp-10695 (PBEsol, no imaginary modes), primitive cell, n^3 meshes n=20 to 80, freq_min 0.01 THz, linear in 1/n, extrapolated (shifted n=80 gives 0.010494, 0.008156, Gamma-centred n=81 0.010450, 0.008111, both extrapolate to 0.010516, 0.008178, and freq_min 0.05 THz changes nothing). The file's grid starts at 6.75 meV and is filled with E^2 below: its g/E^2 there is 1.5 (Zn) and 1.3 (S) times that of phonopy at 2 to 5 meV, and it moves TA weight from 12 to 8-10 meV. Weight below 6.75 meV alone gives about 85% of the msd excess of Zn. Mean energies 18.60 and 34.09 meV against 18.85 and 34.49. Entropy at 298.15 K: file 29.70, phonondb 29.29, measured 29.35 J/(K mol atoms) (Robie and Hemingway 1995, p. 170)."
+  },
+  {
+   "what": "Lattice parameter 5.4145(90) Aa (Jumpertz 1955, an electron density study) instead of precision values 5.406 to 5.409 Aa: density 4.078 against 4.090 g/cm3 (-0.29%, macroscopic cross sections 0.3% low), Bragg edges 0.1% long",
+   "evidence": "COD 9000107 (Skinner 1961, pure synthetic ZnS, 25C) a=5.4093(2), NBS Circular 539 vol. II (1953) 5.4060 at 26C, molar volume 23.83 cm3 of Robie and Hemingway 1995 gives 5.4093. Fixed in the folder."
+  },
+  {
+   "what": "Header: reference of Jumpertz 1955 only by its COD title in English, no journal or DOI. Dead phonondb address (phonondb.mtl.kyoto-u.ac.jp). OCLIMAX paper with a third author (Kolesnikov) it does not have. Tool name ncrystal_onlinedb2ncmat. First line lacks the formula.",
+   "evidence": "Crossref: E. A. Jumpertz, \"Über die Elektronendichteverteilung in der Zinkblende\", Z. Elektrochem. 59 (1955) 419-425, doi:10.1002/bbpc.19550590520. docs/ncmat_style.md on OCLIMAX authors and the first line. All fixed in the folder's new file (which cites Skinner 1961 instead)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Both sites on -43m (4a, 4c): uij isotropic by symmetry. No sphalerite entry in COD has measured uij (1100043, 1538617, 1539414, 5000088, 9000107 have none or Uiso 0). phonondb: isotropic to 2e-8. Measured isotropic B (neutron, Moss et al. 1980) still wanted.",
+  "uij": [
+   { "source": "phonondb mp-10695 (PBEsol, 293 K)", "site": "Zn", "anisotropy": 0.0 },
+   { "source": "phonondb mp-10695 (PBEsol, 293 K)", "site": "S", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS: phonondb of 2018 (mp-10695, phonopy) processed with OCLIMAX by K. Ramic, grid from 6.75 meV. msd at 293.15 K: file Zn 0.01153, S 0.00887 Aa^2, converged phonopy on the current phonondb entry 0.01052, 0.00818 (file +9.7%, +8.5%). The folder's README gives phonopy 0.01031 and 0.00798 (mesh 27^3, 293.0 K), 2.0 to 2.5% low. Harmonic Cv per mol of atoms: file 12.82, 20.05, 22.48 J/(K mol) at 100, 200, 298.15 K, phonondb 12.67, 19.98, 22.44. Measured Cp at 298.15 K 22.88 (Robie and Hemingway 1995), so Cv/Cp-1 = -0.017 (file), -0.019 (phonondb), both below as they must be. No NIST-JANAF table for ZnS. Below 298 K the check is open (Stuve 1974 requested). The measured entropy at 298.15 K (29.35) is matched by phonondb (29.29), not the file (29.70).",
+ "validation": [
+  { "data": "total cross section of ZnS: none in EXFOR (searched \\bZNS\\b|\\bZN-S\\b|ZINC.?SULF|SPHALER|BLENDE|WURTZ with any process, and 30-ZN-CMP, 16-S-CMP)", "source": "EXFOR", "access": "open" },
+  { "data": "Zn total cross section at 1.26 and 5.19 eV, 1.005 and 1.001 of NCrystal's free scattering plus 1/v absorption (Zn scattering lengths fine)", "source": "EXFOR 21980.010 (Koester et al. 1985)", "access": "open" },
+  { "data": "Zn total cross section, metal, 0.99 of NCrystal at 0.3 to 10 eV", "source": "EXFOR 30547.002 (Kropff et al. 1981)", "access": "open" },
+  { "data": "S total cross section at 1.26 and 5.19 eV, 1.012 and 1.020 of NCrystal (errors 0.3%)", "source": "EXFOR 20603.004 (Waschkowski and Koester 1976)", "access": "open" },
+  { "data": "S total cross section, 1.015 to 1.020 of NCrystal at 0.3 to 3 eV, 0.99 at 3 to 10 eV", "source": "EXFOR 30747.002 (Mayer 1987), 40615.005 (Vertebnyi 1982)", "access": "open" },
+  { "data": "Cp and S of sphalerite, 298.15 to 1300 K", "source": "R. A. Robie and B. S. Hemingway, USGS Bulletin 2131 (1995), p. 170, doi:10.3133/b2131", "access": "open" },
+  { "data": "Cp below room temperature", "source": "J. M. Stuve, USBM RI 7940 (1974)", "access": "paper" },
+  { "data": "measured (neutron) displacements of Zn and S against temperature", "source": "S. C. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980) 495, doi:10.1063/1.439845", "access": "paper" },
+  { "data": "B of ZnS from lattice dynamics fitted to measured dispersion, with measured B", "source": "J. S. Reid, Acta Cryst. A39 (1983) 1, doi:10.1107/S010876738300001X", "access": "paper" },
+  { "data": "measured phonon dispersion and DOS (inelastic neutron scattering)", "source": "N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613, doi:10.1063/1.1681581", "access": "paper" },
+  { "data": "a=5.4060 Aa at 26C and the sphalerite to wurtzite transition at 1020C", "source": "H. E. Swanson and R. K. Fuyat, NBS Circular 539 vol. II (1953), p. 16, doi:10.6028/NBS.CIRC.539v2 (free at nvlpubs.nist.gov)", "access": "open" }
+ ]
+}

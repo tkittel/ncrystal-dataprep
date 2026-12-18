@@ -86,6 +86,9 @@ of the Materials Project:
 | Zn | 0.00829 | 0.00785 | 0.00763 Aa^2 | 22.30 | 22.49 meV |
 | O | 0.00759 | 0.00736 | 0.00715 Aa^2 | 54.71 | 54.98 meV |
 
+The phonopy column (mesh 29x29x15) is 2.7 to 2.9% low: converged values
+are Zn 0.00784, O 0.00736 Aa^2.
+
 Heat capacity and entropy against Robie and Hemingway (per mol of atoms, and
 the lower panel gives the change of all phonon energies which would match
 the measured entropy, positive when the curves are too soft):

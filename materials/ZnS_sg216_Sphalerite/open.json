@@ -8,7 +8,26 @@
   {
    "search": "Circular of the Bureau of Standards no. 539 volume 2: Standard X-ray Diffraction Powder Patterns, Swanson Fuyat",
    "publication": "H. E. Swanson and R. K. Fuyat, NBS Circular 539, Vol. II (1953), doi:10.6028/NBS.CIRC.539v2",
-   "need": "the sphalerite to wurtzite transition at 1020C (1293K, the upper limit of the file) and a=5.4060 Aa at 26C (0.01-0.1% Cu)"
+   "need": "read (p. 16): a=5.4060 Aa at 26C (0.01-0.1% Cu) and the sphalerite to wurtzite transition at 1020C (1293K, the upper limit of the file)",
+   "open_access": true
+  },
+  {
+   "search": "Low-temperature heat capacities of sphalerite and wurtzite, Stuve, U.S. Bureau of Mines Report of Investigations 7940",
+   "publication": "J. M. Stuve, Low-temperature heat capacities of sphalerite and wurtzite, U.S. Bureau of Mines Report of Investigations 7940 (1974), 8 p. (no DOI, not in Crossref)",
+   "need": "measured Cp of sphalerite at about 100 and 200 K (the source of the 298 K entropy of Robie and Hemingway 1995), to check the heat capacity of the VDOS curves below room temperature",
+   "open_access": false
+  },
+  {
+   "search": "Phonon dispersion and phonon densities of states for ZnS and ZnTe, Vagelatos Wehe King",
+   "publication": "N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613-3618, doi:10.1063/1.1681581",
+   "need": "measured (inelastic neutron) phonon dispersion and DOS of ZnS, in particular the TA energies, to choose between the VDOS of the file and that of phonondb (msd 9 to 10% apart)",
+   "open_access": false
+  },
+  {
+   "search": "Debye-Waller factors of zinc-blende-structure materials - a lattice dynamical comparison, Reid",
+   "publication": "J. S. Reid, Acta Cryst. A39 (1983) 1-13, doi:10.1107/S010876738300001X",
+   "need": "B of Zn and S in ZnS at room temperature from lattice dynamical models fitted to measured dispersion, and the measured B it compares with, to check the msd of the VDOS curves",
+   "open_access": false
   }
  ]
 }

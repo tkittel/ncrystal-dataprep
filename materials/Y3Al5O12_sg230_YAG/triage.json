@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: Y 0.60, O 0.44, Al 24d 0.32 (phonondb, converged), measured Y 0.39 and 0.50 (two X-ray refinements, U11 smallest and U23 > 0 in both, as in phonondb). Bragg effect small (about 0.1% by the folder's own comparison).",
+  "Header gives the phase range as 0 to 2963 K, but YAG melts congruently at 1940 C (2213 K).",
+  "The OCLIMAX VDOS gives msd 15% (Y), 7% (Al) and 6% (O) above phonopy on the current phonondb force constants of the same entry, all from extra weight below 15 meV. Cross section of the file against the phonondb curves: 1.1% mean, up to 3.3% at 1 to 8 Aa. No measured Cp yet to decide.",
+  "The folder already holds the work (material.toml with patchid 17): uij shapes from phonondb added, phase range 2213 K, header fixed (OCLIMAX authors, dead phonondb address, compatible COD 4312143). It keeps the OCLIMAX curves (phonondb curves only in output/), which is open until Konings et al. 1998 (Cp, requested) is in. Not ready for review: three papers outstanding. Cheap to include in 5.0.0."
+ ],
+ "problems": [
+  {
+   "what": "Phase range wrong in the header (0 to 2963 K).",
+   "evidence": "Klimm, Ganschow, Pajaczkowska, Lipinska, J. Alloys Compd. 436 (2007) 204, doi:10.1016/j.jallcom.2006.07.001 (read on arXiv:0804.2545): Y3Al5O12 'melting point 1940 C', citing Bondar et al. 1984 and Mah and Petry, J. Am. Ceram. Soc. 75 (1992) 2006. 1940 C is 2213 K. Fixed in the folder."
+  },
+  {
+   "what": "VDOS curves (phonondb of 2018 processed with OCLIMAX) too soft at low energy, msd above phonopy.",
+   "evidence": "msd at 293.15 K, NCrystal 4.4.7 with the file: Y 0.00416, Al 0.00367, O 0.00483 Aa^2. Own phonopy sum over Gamma-centred n^3 meshes on the 80-atom primitive cell of phonondb mp-3050 (no imaginary modes, modes above 0.01 THz): n=9 Y 0.003551, Al 0.003348, O 0.004469, n=16 0.003585, 0.003381, 0.004503, n=20 0.003594, 0.003390, 0.004511, extrapolated in 1/n (16 and 20, also 12 and 16) Y 0.00363, Al 0.00343, O 0.00454 Aa^2. File over phonopy: 1.146, 1.072, 1.062. Weight below 15 meV, file against phonopy: Y 0.154 against 0.113, Al 0.019 against 0.015, O 0.012 against 0.009, and the msd from below 15 meV accounts for all of the Y excess (0.00177 against 0.00116 Aa^2). File grid starts at 10.5 meV (E^2 below). Mean energies 22.95, 54.34, 58.00 meV against 23.84, 55.13, 58.65 meV. Measured Ueq bracket both (two refinements differ by 30 to 60%) and no measured Cp was available, so not yet shown wrong. The 2018 force constants could not be checked: the old phonondb page is dead and its web archive copy could not be reached."
+  },
+  {
+   "what": "Header references.",
+   "evidence": "OCLIMAX paper (doi:10.1021/acs.jctc.0c00569) given a third author, Kolesnikov: Crossref lists only Cheng and Ramirez-Cuesta. No DOIs for the phonopy and OCLIMAX references. phonondb address (phonondb.mtl.kyoto-u.ac.jp) does not answer, current entry is https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861. Double space in the title line. All fixed in the folder."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Three of four sites clearly anisotropic. phonondb (own phonopy, 293.15 K, 20^3 mesh, same within 0.01 as the folder's 9^3): Y 0.60, Al 16a 0.11, Al 24d 0.32, O 0.44. The two room temperature X-ray refinements of pure YAG (Dobrzycki et al. 2004) give Y 0.39 and 0.50 (significant: U11 0.0031(2) against U22 0.00392(16)), with the same shape as phonondb. Their Al 24d (0.38, 0.60) and O (0.73, 0.63) values have uncertainties of 0.0007 to 0.0008 Aa^2 on each Uij, so their anisotropy is poorly determined. Nakatsuka et al. 1999 (the structure used) has no uij in COD 2003066. No neutron refinement with uij found (Prince 1957 only gives b of Y). Cubic cell, so CIF uij are Cartesian.",
+  "uij": [
+   { "source": "COD 4312142 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Y 24c", "anisotropy": 0.39 },
+   { "source": "COD 4312142 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Al 16a", "anisotropy": 0.20 },
+   { "source": "COD 4312142 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Al 24d", "anisotropy": 0.38 },
+   { "source": "COD 4312142 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "O 96h", "anisotropy": 0.73 },
+   { "source": "COD 4312143 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Y 24c", "anisotropy": 0.50 },
+   { "source": "COD 4312143 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Al 16a", "anisotropy": 0.00 },
+   { "source": "COD 4312143 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "Al 24d", "anisotropy": 0.60 },
+   { "source": "COD 4312143 (Dobrzycki et al. 2004, X-ray MoKa, 293 K)", "site": "O 96h", "anisotropy": 0.63 },
+   { "source": "phonondb mp-3050 (PBEsol, phonopy, 293.15 K, 20^3 mesh)", "site": "Y 24c", "anisotropy": 0.60 },
+   { "source": "phonondb mp-3050 (PBEsol, phonopy, 293.15 K, 20^3 mesh)", "site": "Al 16a", "anisotropy": 0.11 },
+   { "source": "phonondb mp-3050 (PBEsol, phonopy, 293.15 K, 20^3 mesh)", "site": "Al 24d", "anisotropy": 0.32 },
+   { "source": "phonondb mp-3050 (PBEsol, phonopy, 293.15 K, 20^3 mesh)", "site": "O 96h", "anisotropy": 0.44 }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb (Kyoto, 2018) force constants of mp-3050 processed with OCLIMAX by K. Ramic. Converged phonopy msd at 293.15 K on the current phonondb entry (extrapolated in 1/n from 16^3 and 20^3): Y 0.00363, Al 0.00343, O 0.00454 Aa^2, file 15%, 7% and 6% higher (low energy weight, see problems). The folder's README gives phonopy at a 9^3 mesh (Y 0.00355, Al 0.00335, O 0.00447), 1.6 to 2.1% low. Measured Ueq at 293 K: Y 0.00365 and 0.00514, Al (2:3 average) 0.00186 and 0.00306, O 0.0036 and 0.0048 Aa^2 (COD 4312142, 4312143), which bracket file and phonopy. Al 24d of COD 4312142 (0.0011) is below the zero point Ueq of phonopy (0.0017). Harmonic Cv per Y3Al5O12 at 100, 200, 298.15 K: file 109.0, 263.4, 354.1, phonopy 104.6, 259.6, 351.5 J/(mol K). No NIST-JANAF table, measured Cp (Konings et al. 1998, 0 to 900 K) requested, check open. Materials Project has no phonons for mp-3050. Structure: identical structure factors to COD 2003066 (all 39836 hkl), density 4.5565 g/cm3 as the CIF (4.56), mp-3050 (Ia-3d, on the hull) correctly listed as compatible. No inelastic neutron spectra of YAG found.",
+ "validation": [
+  { "data": "no cross sections of YAG: searched with --process '' --emax 0 for 'Y3AL5O12|\\bYAG\\b|GARNET', 'Y3AL|YTTRIUM.?ALUM|Y-AL-O|AL5O12|Y3-AL5', '39-Y-CMP', and '13-AL-CMP' and '8-O-CMP' with '\\bY\\b|YTTR'. Only hit is the entry below", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "coherent scattering length of Y, 8.0(1) fm, from neutron diffraction on yttrium aluminium and iron garnets (NCrystal 7.75 fm)", "source": "EXFOR 11840.002 (E. Prince, Acta Cryst. 10 (1957) 787, abstract)", "access": "open" },
+  { "data": "total cross section of Y (Y-89) at 0.1 to 10 eV, against NCrystal free scattering plus 1/v capture: Koester 1981 1.009 (1.26, 5.19 eV), Rustad 1966 0.990, Seth 1958 0.95 to 0.99, Schmunk 1960 0.97 to 1.03 (0.11 to 0.29 eV). Y element data fine within about 1%", "source": "EXFOR 21842.022, 11886.007, 11788.005, 11634.004", "access": "open" },
+  { "data": "anisotropic displacements of pure YAG at 293 K, two X-ray refinements", "source": "COD 4312142 and 4312143 (Dobrzycki et al., Inorg. Chem. 43 (2004) 7656)", "access": "open" },
+  { "data": "displacement parameters of the x=0 crystal of the structure used (not in COD 2003066)", "source": "Nakatsuka, Yoshiasa, Yamanaka, Acta Cryst. B 55 (1999) 266, doi:10.1107/S0108768198012567", "access": "paper" },
+  { "data": "heat capacity of Y3Al5O12, 0 to 900 K", "source": "Konings, van der Laan, van Genderen, van Miltenburg, Thermochim. Acta 313 (1998) 201, doi:10.1016/S0040-6031(98)00261-5", "access": "paper" }
+ ]
+}

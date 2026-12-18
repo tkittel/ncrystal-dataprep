@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The structure is an outlying phosphor-study refinement (COD 7205917, a=10.6431 Aa, O positions +-0.004 to 0.006): Y-O distances off by up to 0.08 Aa against all other refinements, Bragg cross sections about 5% off on average, density 1.1% low.",
+  "The VDOS (digitised from Bose et al. 2011) gives S(298.15K) 95.95 J/(K mol) against 99.08 in the NBS tables (Wagman et al. 1982), 3.2% low, while phonondb gives 99.10: the file looks too stiff, mostly for Y (msd 7.8% below converged phonondb).",
+  "The folder already has a proposed file (structure of Ferreira et al. 2006, density +1.1%, uij from phonondb, phase limit, header): little work is left for 5.0.0, mainly the VDOS decision, which the NBS entropy now informs.",
+  "Anisotropy is moderate (8b up to 0.53, measured) and changes Bragg cross sections by under 0.1%: not a reason on its own."
+ ],
+ "problems": [
+  {
+   "what": "Outlying structure (COD 7205917, Park et al. 2011, J. Mater. Chem. 21, 5780, a Y-Si-Al-N-O phosphor study): Y2 x -0.0164(5), O (0.395(4), 0.142(5), 0.380(6)), a=10.6431 Aa.",
+   "evidence": "The file reproduces COD 7205917 exactly (same powder structure factors, sites written with an origin shift of (1/4,1/4,1/4)). Y-O distances from the file: 8b 2.3701, 24d 2.1628, 2.2556, 2.4083 Aa. Ferreira et al. 2006 (COD 1513300): 2.2866, 2.2425, 2.2733, 2.3279 Aa. Maslen et al. 1996 (Table 3, single crystal) 2.282, 2.242, 2.270, 2.333 Aa, Antic et al. 1993 (neutron) 2.286, 2.239, 2.273, 2.335 Aa. Y2 x: -0.03236(3) (Maslen), -0.0323(1) (Antic), -0.03235 (COD 1513300). Coherent elastic cross section of the file differs from the folder's proposed file by 5.1% on average (0.8 to 6 Aa)."
+  },
+  {
+   "what": "Density 1.1 to 1.3% too low.",
+   "evidence": "File 4.9763 g/cm3 (a=10.6431 Aa). Measured a: 10.604 Aa (Ferreira, 295K, gives 5.0316), 10.5981(7) Aa (Maslen, 293K, gives 5.040), 10.6056(4) Aa (Antic). Macroscopic cross sections scale with it (about -1.1%). Not the only problem."
+  },
+  {
+   "what": "VDOS too stiff (low entropy), mostly the Y partial.",
+   "evidence": "Harmonic values from the file at 298.15K: S 95.95 J/(K mol), H-H0 16.478 kJ/mol, Cv 100.53 J/(K mol). NBS tables (Wagman et al. 1982, Table 61, read from the scanned page): S 99.08, H-H0 16.665, Cp 102.51. phonondb mp-2652 curves: S 99.10, H-H0 16.801, Cv 101.01. Harmonic S should lie slightly below the measured one, so phonondb fits and the file is 3.1 J/(K mol) low. Mean energy of Y: file 26.85 meV, phonondb 24.47 meV. The measured X-ray Ueq of Maslen et al. 1996 (Y 0.00282 Aa^2) are below both candidates, so they do not contradict this (refinement with S=7.5-9.2, small absorbing crystals)."
+  },
+  {
+   "what": "Header not in the current style and partly wrong.",
+   "evidence": "Title line has no formula or space group (\"Yttrium Oxide (Yttria). Cubic.\"), the structure reference has no title, DOI or author initials (\"et. al.\"), no Materials Project entry (mp-2652) and no compatible entries are cited. Upper limit 2700K is about the melting point (2705K, Swamy et al. 1999 as quoted by Bose et al.), the C to H transition is lower (2512K quoted by Bose et al., 2620K used in the folder). @ATOMSITES are origin-shifted, not the representative sites of the CIF."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Moderately anisotropic: 8b elongated along [111] (0.53 measured, 0.40 phonondb), O 0.39 and 0.31, 24d 0.19 and 0.11. No COD entry of Y2O3 has uij (all powder or Uiso), the only measured uij are Maslen et al. 1996 (synchrotron X-ray, single crystal, 293K, Table 2). phonondb agrees on all off-diagonal signs. Bragg cross sections change by 0.02-0.06% with uij (folder): uij are worth adding but do not matter much.",
+  "uij": [
+   {
+    "source": "Maslen et al. 1996, Acta Cryst. B 52, 414, Table 2 (X-ray, 293 K)",
+    "site": "Y1 (8b)",
+    "anisotropy": 0.525
+   },
+   {
+    "source": "Maslen et al. 1996, Acta Cryst. B 52, 414, Table 2 (X-ray, 293 K)",
+    "site": "Y2 (24d)",
+    "anisotropy": 0.193
+   },
+   {
+    "source": "Maslen et al. 1996, Acta Cryst. B 52, 414, Table 2 (X-ray, 293 K)",
+    "site": "O (48e)",
+    "anisotropy": 0.394
+   },
+   {
+    "source": "phonondb mp-2652 (PBEsol, phonopy, 18^3 mesh on the primitive cell, 293.15 K)",
+    "site": "Y1 (8b)",
+    "anisotropy": 0.396
+   },
+   {
+    "source": "phonondb mp-2652 (PBEsol, phonopy, 18^3 mesh on the primitive cell, 293.15 K)",
+    "site": "Y2 (24d)",
+    "anisotropy": 0.107
+   },
+   {
+    "source": "phonondb mp-2652 (PBEsol, phonopy, 18^3 mesh on the primitive cell, 293.15 K)",
+    "site": "O (48e)",
+    "anisotropy": 0.312
+   }
+  ]
+ },
+ "dynamics": "VDOS digitised by T. Kittelmann from Fig. 3 of Bose et al. 2011 (ab initio, PBE, 0 GPa). msd at 293.15K, file (NCrystal): Y 0.003374, O 0.005682 Aa^2. phonondb mp-2652 (phonopy, no imaginary modes, freq_min 0.01 THz, meshes 6^3 to 26^3 on the primitive cell, extrapolated in 1/n): Y 0.00366, O 0.00532 Aa^2 (26^3: 0.003624, 0.005279). File Y -7.8%, O +6.8%. Maslen et al. 1996 Ueq (X-ray): Y 0.00282, O 0.00483 (file +19.6% and +17.6%). Harmonic Cv of the file: 37.36 (100K), 80.85 (200K), 100.53 (298.15K) J/(K mol), phonondb 39.34, 81.74, 101.01. No JANAF table (JANAF has no Y compounds). NBS tables (Wagman et al. 1982) at 298.15K: Cp 102.51, S 99.08, H-H0 16.665 kJ/mol: file Cv -1.9%, S -3.2%, phonondb Cv -1.5%, S +0.0%. Cp at 100 and 200K open (Goldstein et al. 1959 requested).",
+ "validation": [
+  {
+   "data": "Y total cross section at 1.26 and 5.19 eV (from yttrium oxide), 1.009 and 1.008 of NCrystal (+-0.4%)",
+   "source": "EXFOR 21842022 (Koester et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "Y total cross section 0.1 to 8 eV, 0.990 of NCrystal",
+   "source": "EXFOR 11886007 (Rustad et al. 1966)",
+   "access": "open"
+  },
+  {
+   "data": "Y total cross section 0.56 to 9 eV, 0.95 to 0.99 of NCrystal",
+   "source": "EXFOR 11788005 (Seth et al. 1958)",
+   "access": "open"
+  },
+  {
+   "data": "Y total cross section 0.002 to 0.29 eV, 0.97 to 1.03 of NCrystal above 0.05 eV",
+   "source": "EXFOR 11634004 (Schmunk et al. 1960)",
+   "access": "open"
+  },
+  {
+   "data": "Y coherent scattering length 7.75 fm (NCrystal 7.75 fm)",
+   "source": "EXFOR 21842012 (Koester et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "Cp, S and H-H0 at 298.15 K",
+   "source": "D. D. Wagman et al., J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2, Table 61",
+   "access": "open"
+  },
+  {
+   "data": "Calorimetric Cp 16 to 300 K",
+   "source": "Goldstein et al., J. Phys. Chem. 63 (1959) 1445, doi:10.1021/j150579a028",
+   "access": "paper"
+  },
+  {
+   "data": "Anisotropic uij and cell at 293 K",
+   "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, doi:10.1107/S0108768195013371, Table 2",
+   "access": "open"
+  },
+  {
+   "data": "Cell, positions, overall B (neutron powder)",
+   "source": "Antic et al., Powder Diffr. 8 (1993) 216, doi:10.1017/S0885715600019394",
+   "access": "open"
+  },
+  {
+   "data": "Neutron-weighted VDOS at 300 K (inelastic neutron scattering, figure only)",
+   "source": "Bose et al., Phys. Rev. B 84 (2011) 094301, Fig. 2",
+   "access": "open"
+  }
+ ]
+}

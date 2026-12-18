@@ -106,6 +106,9 @@ off-diagonal uij of O gives deviations of 4e2.
 | mean energy Zr, O [meV] | 27.8, 53.9 | 28.8, 54.8 | | | |
 | S at 298.15K [J/(K mol atoms)] | 17.68 | 17.12 | | 17.13 | 16.79 (JANAF) |
 
+The phonopy column uses a 17x15x15 mesh and is 2 to 3% low: converged it
+is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the old file is 11 to 12% above.
+
 ![VDOS](results/plots/vdos.svg)
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
@@ -146,8 +149,10 @@ capacity (to 1400K) and the phonondb VDOS curves.
   https://doi.org/10.1107/S0108768187010279, COD 9016714.
 - K. R. Whittle et al., J. Solid State Chem. 179, 512 (2006),
   https://doi.org/10.1016/j.jssc.2005.11.011, COD 1528984.
-- D. K. Smith, H. W. Newkirk, Acta Cryst. 18, 983 (1965), COD 9007485.
-- T. Suzuki-Muresan et al., J. Appl. Cryst. 43, 1092 (2010), COD 2300296.
+- D. K. Smith, H. W. Newkirk, Acta Cryst. 18, 983 (1965),
+  https://doi.org/10.1107/S0365110X65002402, COD 9007485.
+- T. Suzuki-Muresan et al., J. Appl. Cryst. 43, 1092 (2010),
+  https://doi.org/10.1107/S0021889810032358, COD 2300296.
 - C. Wang, M. Zinkevich, F. Aldinger, J. Am. Ceram. Soc. 89, 3751 (2006),
   https://doi.org/10.1111/j.1551-2916.2006.01286.x
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).

@@ -7,7 +7,7 @@
   }
  ],
  "questions": [
-  "Y2O3: the VDOS of Bose et al. 2011 is kept, but phonondb is 9% softer for Y and gives S(298) 99.09 J/(K mol), against 95.95 from the file. The often quoted calorimetric 99.08 (not verified) would favour phonondb. Maslen et al. 1996 Ueq: Y favours the file (+19% against +30%), O phonondb (+18% against +10%). Switch?",
+  "Y2O3: the VDOS of Bose et al. 2011 is kept, but phonondb is 9% softer for Y and gives S(298) 99.09 J/(K mol), against 95.95 from the file. The 99.08 of the NBS tables (Wagman et al. 1982, now checked) favours phonondb. Maslen et al. 1996 Ueq: Y favours the file (+19% against +30%), O phonondb (+18% against +10%). Switch?",
   "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?"
  ]
 }

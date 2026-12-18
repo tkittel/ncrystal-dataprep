@@ -22,7 +22,7 @@ measurements give 5.406-5.409 Aa:
 | Source | a [Aa] |
 | --- | --- |
 | COD 1100043 (Jumpertz 1955, old file) | 5.4145(90) |
-| COD 1538617 (Juza and Rabenau 1956) | 5.404 |
+| COD 1538617 (Juza, Rabenau and Pascher 1956) | 5.404 |
 | COD 9000107 (Skinner 1961, pure synthetic, 25C, new file) | 5.4093(2) |
 | NBS Circular 539 vol. II (1953), 26C, 0.01-0.1% Cu | 5.4060 |
 | Robie and Hemingway 1995, molar volume 23.83 cm3 | 5.4094 |
@@ -75,7 +75,11 @@ Materials Project:
 | Zn | 0.01153 | 0.01056 | 0.01031 Aa^2 | 18.60 | 18.84 meV |
 | S | 0.00887 | 0.00821 | 0.00798 Aa^2 | 34.09 | 34.46 meV |
 
-The file is about 1% softer (msd +8 to 9%). Heat capacity and entropy
+The phonopy column uses a 27^3 mesh and is 2 to 2.5% low: converged
+(meshes to 81^3, extrapolated) it is 0.01052 (Zn) and 0.00818 (S) Aa^2, so
+the file is 9.7% and 8.5% above.
+
+The file is about 1% softer. Heat capacity and entropy
 against Robie and Hemingway (per mol of atoms, and the lower panel gives the
 change of all phonon energies which would match the measured entropy,
 positive when the curves are too soft):
@@ -109,7 +113,8 @@ the phonondb VDOS curves.
 ## References
 
 - B. J. Skinner, Am. Mineral. 46 (1961) 1399
-- E. A. Jumpertz, Z. Elektrochem. 59 (1955) 419 (COD 1100043)
+- E. A. Jumpertz, Z. Elektrochem. 59 (1955) 419,
+  https://doi.org/10.1002/bbpc.19550590520 (COD 1100043)
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
 - A. Togo, phonondb, mp-10695,

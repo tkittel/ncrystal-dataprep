@@ -49,7 +49,8 @@ and `open.json` of each material).
     neutron-electron term, Pb and Tl likewise), Ge 2% too low, Al 1.2%
     too low (Koester 1979 free 1.4134(10) b, so sigma_inc about 0.02 b,
     not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981), Si 1.0 to 1.3%
-    too low (Koester 1979, EXFOR 20857.018). Sn: all cold-neutron data are
+    too low (Koester 1979, EXFOR 20857.018). S 1 to 2% too low (Waschkowski and
+    Koester 1976, EXFOR 20603.004), not settled. Sn: all cold-neutron data are
     0.81 to 0.88 of the model, Knopf 1997 even below its 1/v absorption
     alone (0.626 b, Sears; Mughabghab 2006: 0.603(9) b), not settled. Ca: b 5.795 fm
     (`NCAtomDB.cc` "Fix 3", from Rodriguez Palomino et al. 2019 alone)
@@ -86,9 +87,11 @@ and `open.json` of each material).
     6% for F in MgF2, 16% (H) and 27% (Li) for LiH, 12% for Lu in Lu2O3
     (which still fits Cp better than phonondb), for PbO-alpha 27% (Pb)
     and 17% (O) above neutron Ueq (its phonondb entry is unstable), 17%
-    (Ti) and 6% (O) for anatase. Not
-    all are
-    affected: 2 to 4% for BaF2, LaBr3, Be3N2 and PbF2. Three causes: spurious
+    (Ti) and 6% (O) for anatase, 22 to 24% for Y2SiO5 (also 4 times the
+    measured T^3 heat capacity below 2.4 K), 10% (Zn) and 9% (S)
+    for ZnS, 15% (Y) and 6 to 7% (Al, O) for YAG, 11% for Tm in
+    Tm2O3, 11 to 12% for ZrO2 (whose
+    Cv is 7.7% above the measured Cp at 100 K). Not all are affected: 2 to 4% for BaF2, LaBr3, Be3N2 and PbF2. Three causes: spurious
     peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr, LiH), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5
     meV, CaO 15 meV, CeO2 11.5 meV, grid starts 0.7 to 31.5 meV, median
@@ -105,10 +108,13 @@ and `open.json` of each material).
     9.3 times at 0.141 eV (EXFOR 21025.004). Affects every Lu file. Dy:
     measured 0.85 of NCrystal at 0.1 to 0.4 eV (EXFOR 12083.002). Hf
     (Hf-177 at 1.1 eV): 1.19 to 1.51 times NCrystal at 0.2 to 0.4 eV
-    (EXFOR 11635.007).
+    (EXFOR 11635.007). Tm (3.9 eV resonance): 1.25 at 0.5 eV, 1.4 at
+    1 eV, 2.3 at 2 eV (EXFOR 13725.008-009).
   - Paramagnetic scattering, which NCrystal does not model: Ho measured
     1.40 times NCrystal at 17 to 26 meV (EXFOR 12123.002), about 24% of
-    the Ho2O3 total. Also Dy and Tm oxides, size not yet known.
+    the Ho2O3 total. Tm measured 1.20 to 1.36 times NCrystal at 25 meV
+    to 0.3 eV (EXFOR 13725.008-009, 30224.013), about 27 b per Tm and
+    19% of the Tm2O3 total. Also Dy oxide, size not yet known.
   - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
     too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
     calibration.

@@ -20,9 +20,11 @@
 
 Confirmed: "0 to 2963K" is wrong. YAG melts congruently at 1940C (2213K):
 D. Klimm, S. Ganschow, A. Pajaczkowska, L. Lipinska, J. Alloys Compd. 436
-(2007) 204 (arXiv:0804.2545), citing Bondar et al. (1984) and Mah and
-Petry, J. Am. Ceram. Soc. 75 (1992) 2006. The review's 2213-2243K
-agrees.
+(2007) 204, https://doi.org/10.1016/j.jallcom.2006.07.001
+(arXiv:0804.2545), citing Bondar et al. (1984) and Mah and Petry, J. Am.
+Ceram. Soc. 75 (1992) 2006,
+https://doi.org/10.1111/j.1151-2916.1992.tb07236.x. The review's
+2213-2243K agrees.
 
 The review also found the msd of the file 1.15-1.3 times the displacements
 of Dobrzycki et al. 2004 (COD 4312142). This holds for Y and O, but the
@@ -94,14 +96,18 @@ gives deviations of 0.7.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree in shape with those of the current phonondb entry, but the file is a
-little softer:
+agree in shape with those of the current phonondb entry, but the file is
+softer, mostly from weight below 15 meV (its grid starts at 10.5 meV):
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
 | --- | --- | --- | --- | --- | --- |
 | Y | 0.00416 | 0.00364 | 0.00355 Aa^2 | 22.95 | 23.84 meV |
 | Al | 0.00367 | 0.00343 | 0.00335 Aa^2 | 54.34 | 55.12 meV |
 | O | 0.00483 | 0.00455 | 0.00447 Aa^2 | 58.00 | 58.64 meV |
+
+The phonopy column uses a 9^3 mesh and is 1.6 to 2.1% low: converged it is
+0.00363 (Y), 0.00343 (Al) and 0.00454 (O) Aa^2, so the file is 15%, 7%
+and 6% above.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -142,6 +148,7 @@ curves.
   https://doi.org/10.1107/S0108768198012567
 - L. Dobrzycki, E. Bulska, D. A. Pawlak, Z. Frukacz, K. Wozniak, Inorg.
   Chem. 43, 7656 (2004), https://doi.org/10.1021/ic049920z
-- D. Klimm et al., J. Alloys Compd. 436, 204 (2007), arXiv:0804.2545.
+- D. Klimm et al., J. Alloys Compd. 436, 204 (2007),
+  https://doi.org/10.1016/j.jallcom.2006.07.001, arXiv:0804.2545.
 - A. Togo, phonondb, mp-3050,
   https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861

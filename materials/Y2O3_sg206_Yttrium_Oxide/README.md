@@ -64,7 +64,7 @@ without authors' initials. It is rewritten in the current style.
   LNLS: application to the Ba2FeReO6 double perovskite", J. Synchrotron
   Rad. 13 (2006) 46, doi:10.1107/S0909049505039208, COD 1513300.
 - COD 1009013 (G. Baldinozzi, J.-F. Berar and G. Calvarin, Mater. Sci.
-  Forum 278-281 (1998) 680), COD 7205917 (CC0), mp-2652 (CC BY 4.0).
+  Forum 278-281 (1998) 680, https://doi.org/10.4028/www.scientific.net/MSF.278-281.680), COD 7205917 (CC0), mp-2652 (CC BY 4.0).
 - E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
   414, doi:10.1107/S0108768195013371: cell, positions and uij at 293K
   (single crystal, synchrotron X-ray, Table 2, uij typed into
@@ -83,8 +83,11 @@ without authors' initials. It is rewritten in the current style.
   transition and melting temperatures of Y2O3 used for their calibration.
 - NIST-JANAF has no table of Y2O3 (nor of any Y compound), and Konings
   et al. 2014 (f-elements) do not cover it. Bose et al. compare with a
-  JANAF curve above 300K, of the 1985 edition. No calorimetric entropy of
-  Y2O3 was found in a source that could be checked (open.json).
+  JANAF curve above 300K, of the 1985 edition. The NBS tables (Wagman et
+  al. 1982, J. Phys. Chem. Ref. Data 11 Suppl. 2, Table 61, free at
+  srd.nist.gov) give S(298.15K) 99.08 and Cp 102.51 J/(K mol), H-H0 16.665
+  kJ/mol, without their source: S of the file 95.95 (-3.2%), of phonondb
+  99.10.
 
 ## Structure
 

@@ -9,6 +9,12 @@
    "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
    "publication": "R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5 (EXFOR 30224013)",
    "need": "sample, O subtraction and paramagnetic scattering in their analysis of the Tm total cross section, which the header quotes (about 25 barn above the 1/v absorption plus free scattering at 25 meV)"
+  },
+  {
+   "search": "The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides, Konings Benes Kovacs Manara Sedmidubsky Gorokhov Iorish Yungman Shenyavskaya Osina",
+   "publication": "R. J. M. Konings, O. Benes, A. Kovacs, D. Manara, D. Sedmidubsky, L. Gorokhov, V. S. Iorish, V. Yungman, E. Shenyavskaya and E. Osina, J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
+   "need": "Table 88 and the Tm2O3 section, used in the README and scripts/plots.py but not obtained: C to H transition 2588(30)K, melting 2682K, Cp fit above 298.15K and S(298.15K) 139.7 J/(K mol), and their sources",
+   "open_access": false
   }
  ],
  "questions": [

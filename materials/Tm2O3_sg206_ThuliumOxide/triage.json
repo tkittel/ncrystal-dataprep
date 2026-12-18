@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-18",
+ "verdict": "later",
+ "reasons": [
+  "Cell right: a 10.4908 Aa of COD 1520870 (Blanusa et al. 2000, X-ray powder, x=2 member of a TmxY2-xO3 series), against 10.4852(1) Aa at 25 C of Ushakov et al. 2024 (as quoted by the folder), so density 8.879 g/cm3 is 0.16% low at most. Composition, full occupancies, Z 16 and setting check out: the file reproduces the structure factors of COD 1520870 to 1e-15.",
+  "The O position of COD 1520870 is imprecise (evidence below), but its effect is small: the folder file (mp-1767 positions at the same cell) changes Bragg cross sections by 0.37% on average over 1 to 6 Aa, individual edges by up to 15% (d 2.057 Aa). Bragg scattering is only about 3.3 b per atom against 40 b of absorption at 1.8 Aa, so the total hardly changes.",
+  "Dynamics fine: Tm msd 11% and O 3% above converged phonopy on phonondb mp-1767 (the OCLIMAX excess of STATUS.md, like Lu 12% and Dy 9%), but the harmonic Cv of the file stays within 4.1% of the lattice Cp estimated by Justice et al. 1969 (25 to 350 K), while phonondb is 13% low at 25 K (folder). No measured msd of Tm2O3 to decide.",
+  "Anisotropy only moderate (phonondb 8b 0.40, O 0.32, 24d 0.10, no measured uij of Tm2O3), with 0.04 to 0.06% effect on Bragg cross sections (folder).",
+  "The largest discrepancy, paramagnetic scattering of Tm3+ missing (Tm2O3 total about 19% low at 25 meV to 0.3 eV), is not fixable in the data file (NCrystal has no magnetic scattering), as for Ho2O3 and Dy2O3: a header note is all curation can do.",
+  "Header problems only otherwise: ncrystal_onlinedb2ncmat, dead phonondb address, extra OCLIMAX author, no DOI for Blanusa et al., phase limit 2614 K of unknown source, no note on paramagnetic scattering.",
+  "The folder already does all this (material.toml with patchid 13, not ready_for_review): mp-1767 positions scaled to the measured cell (a decision for the maintainer), uij from phonondb, phase limit 2657 K, header with a paramagnetic note, VDOS kept. Its key numbers check out (distances, Cv, msd, citations). Left: two papers (Blanusa et al., Zimmerman et al.), Konings et al. 2014 (added here: used but not obtained) and the questions. It can ship whenever signed off, but nothing in it needs a 5.0.0 slot."
+ ],
+ "problems": [
+  {
+   "what": "Imprecise O position from an X-ray powder refinement (COD 1520870): Tm(8b)-O 2.2298 Aa against mean Tm(24d)-O 2.2679 Aa",
+   "evidence": "Own distances from NCrystal: file 8b-O 2.2298, 24d-O 2.2385, 2.2574, 2.3076 Aa. Precise refinements of C-type oxides have 8b-O equal to mean 24d-O within 0.005 Aa (Maslen et al. 1996 for Y, Dy, Ho, Zeler et al. 2014 for Lu, per the folder). Across the Blanusa series (COD 1520859 to 1520870, O to 3 decimals) the difference scatters at random from -0.055 to +0.041 Aa (x=0.1 +0.034, 0.4 -0.005, 0.6 +0.041, 1 -0.023, 1.4 -0.055, 1.8 -0.022, 2 -0.038), so the O positions are good to about 0.003 to 0.004 in fractions. mp-1767 at the measured cell gives 2.2603 and 2.2592 Aa. Bragg cross sections of the two 0.37% apart on average (1 to 6 Aa), F^2 of families with d above 1.5 Aa 2.8% apart (weighted)."
+  },
+  {
+   "what": "Paramagnetic scattering of Tm3+ missing, so the total cross section is about 19% low at thermal energies (a limitation of NCrystal, not of the file)",
+   "evidence": "Measured Tm total over NCrystal Tm (1/v capture 100 b plus free scattering 6.31 b): Danon et al. 1998 thick metal foils (EXFOR 13725008, 13725009, transmissions converted with -ln(T)/n, n 0.0033136 and 0.0066484 at/b, 'not corrected for paramagnetic scattering') 1.26 at 25.3 meV, 1.22 to 1.24 at 0.05 to 0.1 eV, 1.20 to 1.21 at 0.2 to 0.3 eV. Zimmerman et al. 1967 (EXFOR 30224013, oxide powder, O subtracted) 1.26 to 1.36 below 0.3 eV, Joki 1956 (12111002) 1.21 to 1.24, Adib et al. 1979 (30906006, wavelength unit corrected) 1.19 to 1.23. Excess about 27 b per Tm at 25 meV, 13 b at 0.1 eV, 8 b at 0.3 eV: 19%, 18% and 18% of the Tm2O3 total, about 2/3 of its scattering at 25 meV. The split between absorption and paramagnetic scattering is not settled by totals: Adib et al. derive absorption 89.1(4.1) b at 25.3 meV (EXFOR 30906009) against 100 b in NCrystal."
+  },
+  {
+   "what": "1/v absorption misses the tail of the 3.9 eV resonance of Tm-169 above about 0.5 eV (NCrystal, all Tm files)",
+   "evidence": "Danon et al. 1998 thick foils (EXFOR 13725008, 13725009) over NCrystal: 1.25 at 0.5 eV, 1.36 to 1.38 at 0.8 eV, 1.39 to 1.44 at 1 eV, 2.31 to 2.34 at 2 eV, rising while the paramagnetic excess falls (8 b at 0.3 eV). Cansoy 1971 (20174005, oxide) 1.36 at 1 eV, 2.5 at 2 eV."
+  },
+  {
+   "what": "Header out of date",
+   "evidence": "Cites ncrystal_onlinedb2ncmat (gone). http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1767.html does not resolve (curl, 2026-12-18), current entry https://mdr.nims.go.jp/datasets/28c01bc3-718c-42a2-ab7a-5a2e7cac943b (HTTP 200). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) has only Cheng and Ramirez-Cuesta on Crossref, the file adds Kolesnikov. Blanusa et al. without journal and DOI (Crossref: J. Magn. Magn. Mater. 213 (2000) 75-81, doi:10.1016/S0304-8853(99)00797-0). Phase limit 2614 K: Konings et al. 2014 give 2588(30) K (C to H) and Ushakov et al. 2024 2657 K (both as quoted by the folder). No note that paramagnetic scattering is missing."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Tm on 8b (-3) and 24d (2), O on 48e (1). No measured uij of Tm2O3: the four COD entries (live search Tm-O, 2026-12-18: 1010333 and 1010593 Zachariasen 1927/28, 1520870 Blanusa et al. 2000 with Uiso 0 placeholders, 1537838 Bommer 1939) have no displacement parameters, and Crossref finds no single crystal or neutron refinement. AMCSD not tried (mirrored in COD). phonondb mp-1767 (PBEsol, no imaginary modes, own chunked phonopy sum at 293.15 K, 24^3 mesh on the primitive cell, freq_min 0.05 THz): moderately anisotropic, 8b elongated along [111], the same as the folder at 11^3 (0.405, 0.105, 0.319). For Y2O3, Dy2O3 and Ho2O3 the X-ray uij of Maslen et al. 1996 are more anisotropic (8b 0.52 to 0.62). Effect of uij on Bragg cross sections 0.04 to 0.06% (folder).",
+  "uij": [
+   { "source": "phonondb mp-1767 (PBEsol, phonopy, 293.15 K, 24^3 mesh)", "site": "Tm 8b", "anisotropy": 0.400 },
+   { "source": "phonondb mp-1767 (PBEsol, phonopy, 293.15 K, 24^3 mesh)", "site": "Tm 24d", "anisotropy": 0.104 },
+   { "source": "phonondb mp-1767 (PBEsol, phonopy, 293.15 K, 24^3 mesh)", "site": "O 48e", "anisotropy": 0.316 }
+  ]
+ },
+ "dynamics": "VDOS of K. Ramic (phonondb of 2018, mp-1767, OCLIMAX), grid 8.50 to 79.5 meV with E^2 below, mean energies Tm 17.95, O 52.05 meV. msd at 293.15 K in NCrystal: Tm 0.003675, O 0.005024 Aa^2. Current phonondb mp-1767 (PBEsol, primitive cell of 40 atoms, a 10.352 Aa, 1.3% below the measured cell, no imaginary modes, no Born charges): own chunked phonopy sums with freq_min 0.05 THz, Tm 0.003238, 0.003255, 0.003273, 0.003282, 0.003287, 0.003290 and O 0.004803, 0.004820, 0.004838, 0.004847, 0.004852, 0.004855 at 12, 16, 24, 32, 40, 48^3, extrapolated in 1/mesh Tm 0.00331, O 0.00487. File +11% (Tm), +3.1% (O). The folder's phonons.json (11^3) is 2.4% (Tm) and 1.6% (O) below these, but the README quotes the phonondb curves in NCrystal (0.00332, 0.00488), which agree. Heat capacity: NIST-JANAF has no Tm2O3 table, and the measured Cp of Justice et al. 1969 (Table II) holds a Schottky part of Tm3+ at all temperatures (Cv of the file 16.3% below Cp at 100 K, 14.8% at 200 K, 13.5% at 298.15 K, so never above it). Against their lattice Cp of Tm2O3 (Table IV, interpolated linearly in Z between measured Gd2O3 and Lu2O3, values checked against the page) the harmonic Cv of the file is -4.1% at 25 K, +0.7% at 50 K, -0.5% at 100 K, -1.1% at 200 K, -1.8% at 300 K, -2.2% at 350 K (own integration, as in the folder). For Lu2O3, with no crystal-field levels, the measured Cp likewise favours the OCLIMAX curves over phonondb. No change needed for 5.0.0.",
+ "validation": [
+  { "data": "total cross section of Tm from Tm2O3 powder, O subtracted, 0.00095 to 0.95 eV, and 134(2) b at 25.3 meV", "source": "EXFOR 30224013, 30224014 (Zimmerman et al. 1967)", "access": "open" },
+  { "data": "transmissions of Tm metal foils (4 thicknesses), 0.001 to 23 eV, not corrected for paramagnetic scattering, and 133.3(9) b at 25.3 meV", "source": "EXFOR 13725006 to 13725009, 13725025 (Danon et al. 1998)", "access": "open" },
+  { "data": "total cross section of Tm, 0.037 to 1.6 eV", "source": "EXFOR 12111002 (Joki 1956)", "access": "open" },
+  { "data": "total cross section of Tm from Tm2O3 powder, 1.8 meV to 1 eV (wavelengths stored in nm labelled Aa), and derived 126(6) b total, 7.5(7) b potential scattering and 89.1(4.1) b absorption", "source": "EXFOR 30906006 to 30906009 (Adib et al. 1979)", "access": "open" },
+  { "data": "total cross section of Tm from oxide, 0.35 to 3.2 eV", "source": "EXFOR 20174005 (Cansoy 1971)", "access": "open" },
+  { "data": "Cp and S of Tm2O3, 10 to 350 K (adiabatic calorimetry, with crystal-field part), lattice part of Cp (Table IV, estimated)", "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010", "access": "open" },
+  { "data": "Cp above 298.15 K, S(298.15 K), transition and melting temperatures", "source": "Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, Table 88", "access": "paper" },
+  { "data": "paramagnetic, absorption and potential scattering parts of the Tm total cross section", "source": "Zimmerman et al., Nucl. Phys. A 95 (1967) 683", "access": "paper" }
+ ]
+}

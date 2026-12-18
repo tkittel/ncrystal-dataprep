@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-18",
+ "verdict": "later",
+ "reasons": [
+  "Sites nearly isotropic in all reliable sources (anisotropy 0.02 or less in phonondb and in the Kihara and Donnay values read as beta_ij, 0.11 to 0.14 in Sowa and Ahsbahs 2006 but within their errors), so no anisotropy case.",
+  "Problems found are small: 473K structure at 293K (density 0.3% low, Bragg edges 0.12% long), OCLIMAX VDOS with Zn msd 5.7% and O msd 3.1% above converged phonopy of the later phonondb, header errors. Zn and O scattering lengths agree with EXFOR.",
+  "The larger open question (all VDOS candidates about 4 to 5% too soft by the measured entropy, Zn msd of the file 13 to 33% above room temperature X-ray displacements) is not settled and would not be settled by phonondb, which is nearly as soft. It needs the neutron displacements and low-temperature calorimetry (papers wanted).",
+  "The folder already has work done (material.toml with patchid 22): room temperature structure of the same paper (COD 9004178), header fixed (OCLIMAX authors, dead phonondb address, phase range, uij note), VDOS kept. It fixes the structure and header problems and could ship with 5.0.0 at no extra cost, but it is not ready for review (papers wanted open). Its README gives phonopy msd 0.00763 (Zn) and 0.00715 (O) from a 29x29x15 mesh: 2.7 and 2.9% below the converged 0.00784 and 0.00736."
+ ],
+ "problems": [
+  {
+   "what": "Structure of the 473K refinement (COD 9004179, model 2-c of Kihara and Donnay 1985) used for a file at 293.15K: a 3.2533, c 5.2073 Aa, density 5.664 g/cm3",
+   "evidence": "Same paper at 293K (COD 9004178): a 3.2494, c 5.2038, density 5.681. Sowa and Ahsbahs 2006 (COD 2300112) 3.2494(2), 5.2054(2), Schreyer et al. 2014 (COD 2300450) 3.249308(18), 5.205709(38). Density 0.3% low (macroscopic cross section 0.3% low), Bragg edges 0.12% long. Only small effects. Fixed in the folder."
+  },
+  {
+   "what": "VDOS curves (phonondb of 2018 processed with OCLIMAX) too soft at low energy: msd at 293.15K Zn 0.00829, O 0.00759 Aa^2",
+   "evidence": "Converged phonopy on the later phonondb mp-2133 (no imaginary modes, NAC): Zn 0.00784, O 0.00736 Aa^2 (file +5.7% and +3.1%). Weight of the DOS below 12 meV 1.41 (Zn) and 1.34 (O) times that of phonondb, grid starts at 7.25 meV. The 2018 phonondb files are no longer online, so the comparison is with the later version."
+  },
+  {
+   "what": "All VDOS candidates a few percent too soft against calorimetry and X-ray displacements",
+   "evidence": "Harmonic entropy at 298.15K: file 45.40, phonondb 44.98, measured 43.20 J/(K mol ZnO) (Robie and Hemingway 1995, from Robie, Haselton and Hemingway 1989): +5.1% and +4.1%. Room temperature Ueq of Zn: 0.0065(4) (Sowa and Ahsbahs 2006, X-ray single crystal), 0.00623(16) (Schreyer et al. 2014, X-ray powder), 0.0073 (Kihara and Donnay 1985 read as beta_ij): file 0.00829 is 13 to 33% above. O: 0.0075(11), 0.00582(75), 0.0073 against 0.00759. Neutron values not yet read (Albertsson et al. 1989, Kisi and Elcombe 1989)."
+  },
+  {
+   "what": "Header: OCLIMAX paper given a third author (Kolesnikov), phonondb address dead (phonondb.mtl.kyoto-u.ac.jp), title of the structure says 473K, 'Valid temperatures 0 to 2200 K', tool name",
+   "evidence": "Crossref doi 10.1021/acs.jctc.0c00569 has Cheng and Ramirez-Cuesta only. Fixed in the folder's proposed file."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Nearly isotropic (site symmetry 3m). phonondb: 0.021 (Zn) and 0.004 (O). Kihara and Donnay 1985 as printed in COD 9004178 (0.92) is an artefact: their values are beta_ij, not U_ij (U11/U33 as printed is 3.37 (Zn) and 3.35 (O), against (a*/c*)^2 = 3.42), and converted give 0.015 and 0.020. Sowa and Ahsbahs 2006: 0.11 (Zn) and 0.14 (O), within their errors (O U11 0.007(2), U33 0.008(2)). Schreyer et al. 2014 has only Uiso. All below or near ANISO_THRESHOLD 0.05 where significant.",
+  "uij": [
+   {
+    "source": "COD 2300112, Sowa and Ahsbahs 2006 (X-ray single crystal, Mo Ka, 293 K, lowest pressure of a diamond anvil series)",
+    "site": "Zn",
+    "anisotropy": 0.107
+   },
+   {
+    "source": "COD 2300112, Sowa and Ahsbahs 2006 (X-ray single crystal, Mo Ka, 293 K, lowest pressure of a diamond anvil series)",
+    "site": "O",
+    "anisotropy": 0.136
+   },
+   {
+    "source": "COD 9004178, Kihara and Donnay 1985 (X-ray, 293 K), values as printed (U_ij)",
+    "site": "Zn",
+    "anisotropy": 0.919
+   },
+   {
+    "source": "COD 9004178, Kihara and Donnay 1985 (X-ray, 293 K), values as printed (U_ij)",
+    "site": "O",
+    "anisotropy": 0.916
+   },
+   {
+    "source": "COD 9004178, Kihara and Donnay 1985 (X-ray, 293 K), values read as beta_ij",
+    "site": "Zn",
+    "anisotropy": 0.015
+   },
+   {
+    "source": "COD 9004178, Kihara and Donnay 1985 (X-ray, 293 K), values read as beta_ij",
+    "site": "O",
+    "anisotropy": 0.02
+   },
+   {
+    "source": "COD 9004179, Kihara and Donnay 1985 (X-ray, 473 K), values read as beta_ij",
+    "site": "Zn",
+    "anisotropy": 0.013
+   },
+   {
+    "source": "COD 9004179, Kihara and Donnay 1985 (X-ray, 473 K), values read as beta_ij",
+    "site": "O",
+    "anisotropy": 0.005
+   },
+   {
+    "source": "phonondb mp-2133 (later version, PBEsol, phonopy 293.15 K, mesh 51x51x33)",
+    "site": "Zn",
+    "anisotropy": 0.021
+   },
+   {
+    "source": "phonondb mp-2133 (later version, PBEsol, phonopy 293.15 K, mesh 51x51x33)",
+    "site": "O",
+    "anisotropy": 0.004
+   }
+  ]
+ },
+ "dynamics": "VDOS curves of the header: phonondb of 2018 (mp-2133) processed with OCLIMAX by K. Ramic. msd at 293.15K from the file (NCrystal): Zn 0.00829, O 0.00759 Aa^2. Later phonondb mp-2133 (no imaginary modes, lowest frequency -8e-5 THz, freq_min 0.05 and 0.01 THz give the same): Gamma-centred meshes up to 51x51x33 extrapolated in 1/n, and meshes with the Gamma cell sub-sampled, give Zn 0.00784, O 0.00736 Aa^2 (within 0.3%): file +5.7% and +3.1%. The folder's README values (0.00763, 0.00715) are 2.7 to 2.9% low (mesh 29x29x15). Harmonic Cv of the file: 18.63, 32.81, 40.20 J/(K mol ZnO) at 100, 200, 298.15K (phonondb 18.47, 32.69, 40.12). Measured Cp at 298.15K 40.42 (Robie and Hemingway 1995): Cv/Cp -0.5%. No NIST-JANAF table for ZnO and Robie and Hemingway start at 298.15K, so 100 and 200K are open (Robie, Haselton and Hemingway 1989 and Serrano et al. 2006 requested). Entropy at 298.15K 5.1% (file) and 4.1% (phonondb) above measured: the curves are too soft.",
+ "validation": [
+  {
+   "data": "total cross section of ZnO: none in EXFOR (searched '\\bZNO\\b|\\bZN-O\\b|ZINC.?OX|ZINCITE' with any process: only enriched-isotope resonance work on ZnO samples, '30-ZN-CMP' and '8-O-CMP' with '\\bZN': none)",
+   "source": "EXFOR",
+   "access": "open"
+  },
+  {
+   "data": "Zn total cross section at 1.26 and 5.19 eV, 1.005 and 1.001 of NCrystal free plus 1/v absorption",
+   "source": "EXFOR 21980.010 (Koester et al. 1985)",
+   "access": "open"
+  },
+  {
+   "data": "Zn metal total cross section 0.1 to 10 eV, 0.95 to 1.01 of NCrystal (mean 0.98)",
+   "source": "EXFOR 30547.002 (Kropff et al. 1981)",
+   "access": "open"
+  },
+  {
+   "data": "Zn total cross section 4 to 10 eV, 0.99 to 1.06 of NCrystal (mean 1.02)",
+   "source": "EXFOR 11788.029 (Seth et al. 1958)",
+   "access": "open"
+  },
+  {
+   "data": "Zn coherent scattering length 5.689(14) fm (NCrystal 5.68 fm)",
+   "source": "EXFOR 21980.002 (Koester et al. 1985)",
+   "access": "open"
+  },
+  {
+   "data": "Cp and S of zincite 298.15 to 1800 K",
+   "source": "R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131 (1995), doi:10.3133/b2131",
+   "access": "open"
+  },
+  {
+   "data": "low temperature Cp of zincite (calorimetry, S(298.15K))",
+   "source": "R. A. Robie, H. T. Haselton and B. S. Hemingway, J. Chem. Thermodyn. 21 (1989) 743, doi:10.1016/0021-9614(89)90058-X",
+   "access": "paper"
+  },
+  {
+   "data": "low temperature Cp of natural and isotopic ZnO",
+   "source": "J. Serrano et al., Phys. Rev. B 73 (2006) 094303, doi:10.1103/PhysRevB.73.094303",
+   "access": "paper"
+  },
+  {
+   "data": "uij at 293K (X-ray single crystal)",
+   "source": "COD 2300112 (Sowa and Ahsbahs 2006)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso at 298K (X-ray powder)",
+   "source": "COD 2300450 (Schreyer et al. 2014)",
+   "access": "open"
+  },
+  {
+   "data": "beta_ij at 293 and 473K (X-ray, printed as U_ij in COD)",
+   "source": "COD 9004178 to 9004181 (Kihara and Donnay 1985)",
+   "access": "open"
+  },
+  {
+   "data": "displacements of Zn and O versus temperature (X-ray and neutron)",
+   "source": "J. Albertsson, S. C. Abrahams and A. Kvick, Acta Cryst. B 45 (1989) 34, doi:10.1107/S0108768188010109",
+   "access": "paper"
+  },
+  {
+   "data": "displacements from powder neutron diffraction",
+   "source": "E. H. Kisi and M. M. Elcombe, Acta Cryst. C 45 (1989) 1867, doi:10.1107/S0108270189004269",
+   "access": "paper"
+  },
+  {
+   "data": "phonon dispersion by inelastic neutron scattering",
+   "source": "J. Serrano et al., Phys. Rev. B 81 (2010) 174304, doi:10.1103/PhysRevB.81.174304",
+   "access": "paper"
+  }
+ ]
+}
