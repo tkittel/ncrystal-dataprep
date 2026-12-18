@@ -95,5 +95,47 @@
    "source": "EXFOR",
    "access": "open"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Close but not identical, and made without NAC (LO-TO). File grid from 6.75 meV, step 0.750 meV. Against the phonopy partial DOS of phonondb mp-352 (48^3 mesh, binned to the file's step, 32^3 identical) the file fits the curves without NAC better than with: rms difference over the maximum, unshifted O 0.058 against 0.079, Hf 0.040 against 0.050, after the best offset O 0.026 against 0.063, Hf 0.014 against 0.029. Top edge (1% of max) of O: file 102.0, without NAC 102.75, with NAC 99.0 meV. O peaks file 24.0, 31.5, 34.5, 42.75, 48.0, 60.0, 64.5, 68.25, 87.0, 93.0 against (without NAC) 24.0, 31.5, 35.25, 42.75, 45.0, 48.75, 51.75, 60.75, 64.5, 69.0, 70.5, 81.0, 87.75, 93.0 meV. Hf peaks file 13.5, 24.0, 28.5 against 14.25, 16.5, 21.75, 24.0, 29.25, 35.25 meV. Mean energy above the grid start: O 57.39 against 58.07 meV (-1.2%, with NAC 58.15, -1.3%), Hf 20.51 against 21.35 meV (-3.9%, with NAC 21.33). An offset fits better than a scale: O +0.385 meV (0.51 steps, rms 0.0260, scale 1.0063 gives 0.0291), Hf +0.439 meV (0.59 steps, 0.0138, scale 1.0188 gives 0.0196), unchanged 0.0584 and 0.0397. So the file is about half a grid step (0.375 meV) low. Shifted up by 0.375 meV, O agrees (mean -0.5%) but Hf is still 2.3% lower: the file puts 35% of the Hf weight above the grid start at 6.75 to 15 meV against 26%, and less at 15 to 20 and 30 to 45 meV. So the O part looks like the force constants of the current entry, the Hf part not quite. Without NAC the current entry has imaginary modes near Gamma (to -1.84 THz, 160 of 4096 q on 16^3), with NAC none. With or without NAC the harmonic S at 298.15 K is the same (55.95 J/(K mol)), so the checks use the phonondb curves with NAC.",
+  "checks": [
+   {
+    "data": "S at 298.15 K, 59.3 J/(K mol HfO2), against harmonic S (file 57.70, phonondb 55.95, phonopy 24^3 to 48^3 identical)",
+    "source": "Robie and Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), from Pankratz, U.S. Bur. Mines Bull. 672 (1982). Low et al., Calphad 72 (2021) 102210 quote 59.33 from Todd 1953",
+    "file": "-2.7%",
+    "phonondb": "-5.6%",
+    "uncertainty": "0.4 J/(K mol) (0.7%). Dilation and anharmonic softening raise the measured S above the harmonic one by an amount not known here"
+   },
+   {
+    "data": "file+offset (curves shifted up by 0.375 meV): S at 298.15 K (file 56.92)",
+    "source": "Robie and Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), from Pankratz, U.S. Bur. Mines Bull. 672 (1982). Low et al., Calphad 72 (2021) 102210 quote 59.33 from Todd 1953",
+    "file": "-4.0%",
+    "phonondb": "-5.6%",
+    "uncertainty": "0.4 J/(K mol) (0.7%), as above"
+   },
+   {
+    "data": "Cp at 50, 100, 200 K: no measured values obtained. Harmonic Cv file 8.62, 23.04, 44.69, file+offset 8.29, 22.69, 44.41, phonondb 7.89, 22.21, 44.06 J/(K mol), at 298.15 K 56.75, 56.56, 56.33",
+    "source": "none: Todd, J. Am. Chem. Soc. 75 (1953) 3035 and Zhou et al., J. Chem. Thermodyn. 43 (2011) 970 (both in papers_wanted). No NIST-JANAF table, Robie and Hemingway 1995 give no Cp of HfO2",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   },
+   {
+    "data": "Uiso at 295 K, Hf 0.0066(2), O1 0.0099(4), O2 0.0074(3) Aa^2 (O mean 0.00865), against msd at 295 K (file Hf 0.00298, O 0.00529, file+offset 0.00282, 0.00514, phonondb 0.00264, 0.00486 extrapolated in 1/mesh from 20^3, 28^3, 36^3)",
+    "source": "Pathak et al., Acta Cryst. C 76 (2020) 1034, doi:10.1107/S2053229620013960, Table 2 (combined neutron and synchrotron Rietveld, 295 K)",
+    "file": "Hf -55%, O -39% (file+offset -57%, -41%)",
+    "phonondb": "Hf -60%, O -44%",
+    "uncertainty": "3 to 4% statistical. Strongly absorbing powder, static disorder possible, refinements scatter widely (neutron only Hf 0.0063(21), synchrotron Hf 0.0049(7) Aa^2)"
+   },
+   {
+    "data": "inelastic spectra, measured dispersion",
+    "source": "none found for monoclinic HfO2 (OpenAlex and Crossref searches). Raman and infrared spectra (Fan et al., npj Quantum Mater. 7 (2022) 32) test only Gamma, their mode frequencies are in a supplement not obtained, and the file has no Gamma frequencies",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "open",
+  "summary": "The only measurement that tests the curves is S at 298.15 K, 59.3(4) J/(K mol): harmonic S of the file 57.70 (-2.7%), file+offset 56.92 (-4.0%), phonondb 55.95 (-5.6%). Both are below by more than the uncertainty, and dilation and anharmonic softening raise the measured S by an amount not known here (no measured Cp below 298 K, thermal expansion or bulk modulus obtained), so the softer file may match by accident. Uiso of Pathak et al. 2020 are 1.6 to 2.5 times both curves and decide nothing. No inelastic spectra or dispersion. Missing: low-temperature Cp (50 to 100 K, where dilation is negligible) of Todd 1953 or Zhou et al. 2011, both already in papers_wanted. At 50 and 100 K the harmonic Cv of the file (8.62, 23.04 J/(K mol)) exceeds that of phonondb (7.89, 22.21) by 9% and 3.7%, so a Cp good to 1% decides."
+ }
 }

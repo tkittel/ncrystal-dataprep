@@ -54,5 +54,124 @@
   { "data": "Neutron powder structures of KOH and KOD at 293 and 77K", "source": "Bastow et al., Solid State Commun. 59 (1986) 257, doi:10.1016/0038-1098(86)90403-5", "access": "paper" },
   { "data": "Single crystal X-ray positions and displacements of K and O at room temperature", "source": "Jacobs et al., Z. Anorg. Allg. Chem. 531 (1985) 119, doi:10.1002/zaac.19855311217", "access": "paper" },
   { "data": "Total cross sections: none. ncdataprep exfor searched \\bKOH\\b, \\bKOD\\b, POTASSIUM HYDROXIDE, HYDROXIDE, \\bK-O-H\\b and 19-K-CMP (N,TOT below 100 eV), and \\bKOH\\b, \\bKOD\\b, POTASSIUM HYDROX for any process and energy: only MeV inelastic data on KOH samples and a KCl transmission. The element data of K, O and H can not be tested here.", "source": "EXFOR 2026-09-08", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Same band structure as the current phonondb mp-626716 without NAC, shifted down by about half the 1.0 meV grid step, but with other weights in the lattice band, so not within 1%. Partial DOS from phonopy (mode sums on a 85x79x61 mesh, Gaussian sigma 0.25 meV, NAC on and off) against the file above its grid start of 3.0 meV. Band edges of K (2% of the maximum): file 27, 32, 37 meV, phonondb without NAC 27.5, 32.0, 37.0, with NAC 25.5, 33.0, 38.5, so the file was made without NAC. Peaks (on the file grid) K 13, 18, 21 against 14, 18, 22 meV (no NAC), O 11, 17, 21, 35 against 11, 14, 18, 22, 35, H 35, 102, 114, 123, 142 against the same. The H stretch band is 384 to 408 meV in the file (one peak at 399) against 388.5 to 406.5 (peaks 389, 401). Fits against phonondb without NAC (relative squared residual, unshifted K 0.056, O 0.063, H 0.109): a constant offset, file = phonondb shifted down by 0.56, 0.58 and 0.68 meV, gives 0.0022, 0.0091, 0.053, the best energy scale (file/phonondb 1.036, 1.020, 1.004) gives 0.0044, 0.0140, 0.068. The offset fits better and is about half the grid step (0.50 meV): a joint fit gives offsets 0.52, 0.51, 0.55 meV with scales 0.998, 0.997, 1.002. Mean energies above the grid start, file against phonondb without NAC (with NAC): K 14.86 against 15.87 (15.89) meV, -6.4%, O 30.44 against 33.92 (33.99), -10.3%, H 201.46 against 205.16 (204.45), -1.8%, and -2.8%, -8.3%, -0.1% for file+offset (shifted up by 0.5 meV). The rest is weight, not position: after the shift the ratio of weights file/phonondb falls steadily across the lattice band, K 1.23 at 3.5 to 6 meV to 0.76 at 35 to 42 meV, O 1.40 to 0.86, H 1.52 (10 to 15 meV) to 1.10, and the O weight above 95 meV is 22% lower in the file. Whether the 2018 force constants or the processing caused this can not be told. Without NAC the current entry has imaginary modes (124 on a 23x21x17 mesh, down to -1.06 THz), so the checks use phonondb with NAC (Born charges and dielectric tensor are in the entry). Its harmonic Cv is below that without NAC by 3.4% at 20 K, 1.4% at 30 K and 0.4% at 50 K. msd at 293.15 K: file H 0.0354, O 0.0282, K 0.0230, file+offset 0.0329, 0.0255, 0.0205, phonondb curves with NAC 0.0260, 0.0209, 0.0184 Aa^2.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 50 K (Cp 14.93 J/(K mol KOH)). Harmonic Cv per mol KOH: file 16.38, phonondb 14.49 (phonopy with NAC, meshes of 60, 100 and 140 Aa within 0.03%). Cp-Cv only adds to Cp",
+    "source": "White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819 (adiabatic calorimetry 16.65 to 341.71 K, 130 points), as smoothed in Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, Table 10 (open NIST reprint)",
+    "file": "+9.7%",
+    "phonondb": "-3.0% (-2.6% without NAC)",
+    "uncertainty": "1% (White et al., as quoted by Gurvich et al.). Sample with 2.8 mass% K2CO3, a correction is not stated. Gurvich et al.: the two studies agree within 0.5 to 2% from 50 to 100 K, differ by about 30% below 40 K"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K (Cp 15.15 J/(K mol))",
+    "source": "Stull et al., J. Chem. Eng. Data 15 (1970) 52, doi:10.1021/je60044a035 (adiabatic calorimetry 20 to 298 K, corrected for 2.2% K2CO3), smoothed values as tabulated in Gurvich et al. 1997, Table 1 (identical to NIST-JANAF H-009 at 100, 200 and 298.15 K)",
+    "file": "+8.1%",
+    "phonondb": "-4.4%",
+    "uncertainty": "calibration within 3% below 20 K, 0.5% from 30 to 80 K, 0.3% above (benzoic acid), against White et al. as for that study"
+   },
+   {
+    "data": "Cv/Cp-1 at 60 K (Cp 19.96 J/(K mol)). file 21.08, phonondb 19.11",
+    "source": "White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819 (adiabatic calorimetry 16.65 to 341.71 K, 130 points), as smoothed in Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, Table 10 (open NIST reprint)",
+    "file": "+5.6%",
+    "phonondb": "-4.3%",
+    "uncertainty": "1% (White et al., as quoted by Gurvich et al.). Sample with 2.8 mass% K2CO3, a correction is not stated. Gurvich et al.: the two studies agree within 0.5 to 2% from 50 to 100 K, differ by about 30% below 40 K"
+   },
+   {
+    "data": "Cv/Cp-1 at 60 K (Cp 20.08 J/(K mol))",
+    "source": "Stull et al., J. Chem. Eng. Data 15 (1970) 52, doi:10.1021/je60044a035 (adiabatic calorimetry 20 to 298 K, corrected for 2.2% K2CO3), smoothed values as tabulated in Gurvich et al. 1997, Table 1 (identical to NIST-JANAF H-009 at 100, 200 and 298.15 K)",
+    "file": "+5.0%",
+    "phonondb": "-4.8%",
+    "uncertainty": "calibration within 3% below 20 K, 0.5% from 30 to 80 K, 0.3% above (benzoic acid), against White et al. as for that study"
+   },
+   {
+    "data": "Cv/Cp-1 at the measured points 43.55, 48.31, 53.23 K (Cp 11.27, 14.03, 16.71 J/(K mol)), not smoothed",
+    "source": "White et al. 1988, Table 2 of Gurvich et al. 1997",
+    "file": "+16.0%, +10.7%, +7.5%",
+    "phonondb": "+0.4%, -2.6%, -4.1%",
+    "uncertainty": "1%. Neighbouring points scatter by about 2% (e.g. 58.38 and 63.58 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 30 and 40 K (Cp 4.294 and 9.365 J/(K mol)). file 6.05, 11.20, phonondb 4.84, 9.54",
+    "source": "White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819 (adiabatic calorimetry 16.65 to 341.71 K, 130 points), as smoothed in Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, Table 10 (open NIST reprint)",
+    "file": "+40.9%, +19.6%",
+    "phonondb": "+12.8%, +1.9%",
+    "uncertainty": "about 30% below 40 K, where the two studies disagree (Gurvich et al.)"
+   },
+   {
+    "data": "Cv/Cp-1 at 30 and 40 K (Cp 5.23 and 10.04 J/(K mol))",
+    "source": "Stull et al., J. Chem. Eng. Data 15 (1970) 52, doi:10.1021/je60044a035 (adiabatic calorimetry 20 to 298 K, corrected for 2.2% K2CO3), smoothed values as tabulated in Gurvich et al. 1997, Table 1 (identical to NIST-JANAF H-009 at 100, 200 and 298.15 K)",
+    "file": "+15.7%, +11.6%",
+    "phonondb": "-7.4%, -5.0%",
+    "uncertainty": "about 30% below 40 K, where the two studies disagree (Gurvich et al.)"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K (Cp 35.08 J/(K mol)). file 33.94, phonondb 32.24. Cv below Cp is allowed (Cp-Cv, OH libration), so this decides nothing",
+    "source": "White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819 (adiabatic calorimetry 16.65 to 341.71 K, 130 points), as smoothed in Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, Table 10 (open NIST reprint)",
+    "file": "-3.2%",
+    "phonondb": "-8.1%",
+    "uncertainty": "1% (White et al., as quoted by Gurvich et al.). Sample with 2.8 mass% K2CO3, a correction is not stated. Gurvich et al.: the two studies agree within 0.5 to 2% from 50 to 100 K, differ by about 30% below 40 K"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K (Cp 34.10 J/(K mol)), decides nothing as above",
+    "source": "Stull et al., J. Chem. Eng. Data 15 (1970) 52, doi:10.1021/je60044a035 (adiabatic calorimetry 20 to 298 K, corrected for 2.2% K2CO3), smoothed values as tabulated in Gurvich et al. 1997, Table 1 (identical to NIST-JANAF H-009 at 100, 200 and 298.15 K)",
+    "file": "-0.5%",
+    "phonondb": "-5.4%",
+    "uncertainty": "calibration within 3% below 20 K, 0.5% from 30 to 80 K, 0.3% above (benzoic acid), against White et al. as for that study"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K (S 24.071 J/(K mol), from Cp extrapolated below 16.65 K). file 25.26, phonondb 22.52 J/(K mol). A harmonic S above the measured one needs Cv above Cp somewhere below 100 K",
+    "source": "White et al. 1988, Gurvich et al. 1997, Table 10",
+    "file": "+4.9%",
+    "phonondb": "-6.4%",
+    "uncertainty": "about 1%: the two evaluations differ by 0.9% (0.21 J/(K mol)), S(20 K) 0.943 against 0.54"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K (S 23.857 J/(K mol))",
+    "source": "NIST-JANAF H-009 (Cp equal to the smoothed values of Stull et al. 1970)",
+    "file": "+5.9%",
+    "phonondb": "-5.6%",
+    "uncertainty": "about 1%, as above"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K (Cp 68.93(70) J/(K mol)). file 51.18, phonondb 50.50. Both far below: OH reorientation above the transition at 226.7 K, not harmonic, decides nothing",
+    "source": "Gurvich et al. 1997 (adopted from White et al. 1988)",
+    "file": "-25.8%",
+    "phonondb": "-26.7%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K (S 81.25(80) J/(K mol), includes the transition entropy 1.01 J/(K mol)). file 72.56, phonondb 68.59. Decides nothing, as above",
+    "source": "Gurvich et al. 1997 (adopted, from White et al. 1988)",
+    "file": "-10.7%",
+    "phonondb": "-15.6%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "Cv/Cp-1 at 30, 40, 50, 60, 100 K, file+offset: its curves and grid start shifted up by 0.5 meV, E^2 below (5.49, 10.46, 15.58, 20.29, 33.37 J/(K mol))",
+    "source": "White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819 (adiabatic calorimetry 16.65 to 341.71 K, 130 points), as smoothed in Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031, Table 10 (open NIST reprint)",
+    "file": "+27.8%, +11.7%, +4.4%, +1.6%, -4.9%",
+    "phonondb": "+12.8%, +1.9%, -3.0%, -4.3%, -8.1%",
+    "uncertainty": "1% (White et al., as quoted by Gurvich et al.). Sample with 2.8 mass% K2CO3, a correction is not stated. Gurvich et al.: the two studies agree within 0.5 to 2% from 50 to 100 K, differ by about 30% below 40 K"
+   },
+   {
+    "data": "Cv/Cp-1 at 30, 40, 50, 60, 100 K, file+offset",
+    "source": "Stull et al., J. Chem. Eng. Data 15 (1970) 52, doi:10.1021/je60044a035 (adiabatic calorimetry 20 to 298 K, corrected for 2.2% K2CO3), smoothed values as tabulated in Gurvich et al. 1997, Table 1 (identical to NIST-JANAF H-009 at 100, 200 and 298.15 K)",
+    "file": "+4.9%, +4.2%, +2.8%, +1.0%, -2.1%",
+    "phonondb": "-7.4%, -5.0%, -4.4%, -4.8%, -5.4%",
+    "uncertainty": "calibration within 3% below 20 K, 0.5% from 30 to 80 K, 0.3% above (benzoic acid), against White et al. as for that study"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K, file+offset (24.10 J/(K mol)), against 24.071 (White et al.) and 23.857 (NIST-JANAF)",
+    "source": "Gurvich et al. 1997, Table 10, and NIST-JANAF H-009",
+    "file": "+0.1%, +1.0%",
+    "phonondb": "-6.4%, -5.6%",
+    "uncertainty": "about 1%"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "phonondb. Two independent adiabatic calorimetries, which agree within 0.5 to 2% from 50 to 100 K, both lie below the harmonic Cv of the file at 30 to 60 K: +9.7% (White et al. 1988) and +8.1% (Stull et al. 1970) at 50 K, +5.6% and +5.0% at 60 K, +19.6% and +11.6% at 40 K, while Cv can not exceed Cp. The harmonic entropy of the file at 100 K is also above both evaluations (+4.9%, +5.9%, uncertainty about 1%). The phonondb curves (with NAC) stay below both at 50 to 100 K (-3.0 to -8.1%), which is allowed, and only exceed White et al. below 45 K, where the two studies differ by about 30%. Even file+offset exceeds Cp at 30 to 50 K (+4.4% and +2.8% at 50 K). At 100 K the file is closer to Cp (-3.2% against -8.1%), but a harmonic Cv below Cp decides nothing, as Cp-Cv and the anharmonic OH libration are not known. The measured Cp below 226.7 K is of the antiferroelectric phase: phonondb mp-642817 of that phase gives a harmonic Cv within 0.3% of mp-626716 from 20 to 298 K, so this does not matter. Near room temperature both curves are 26% below Cp (OH reorientation), and no measured uij, msd, inelastic spectra or dispersion of KOH are open (Mach et al. 1987 and Jacobs et al. 1985 are already requested). The file has the band structure of phonondb without NAC, shifted down by about half its grid step, with weight tilted to low energy in the lattice band (file/phonondb 1.2 to 1.5 at the bottom, 0.76 to 1.1 at the top)."
+ }
 }

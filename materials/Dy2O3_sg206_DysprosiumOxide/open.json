@@ -15,6 +15,11 @@
    "publication": "R. J. M. Konings, O. Benes, A. Kovacs, D. Manara, D. Sedmidubsky, L. Gorokhov, V. S. Iorish, V. Yungman, E. Shenyavskaya and E. Osina, \"The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides\", J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
    "need": "Dy2O3 (Table 88 and text): C to B transition temperature (upper limit of the phase, 2223 K in the README against 2681 K in the file), melting point, Cp above 298.15 K and S(298.15 K), used in the README and scripts/plots.py",
    "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measurement that separates the lattice dynamics of Dy2O3 from its crystal-field levels below about 15 meV: the Dy partial phonon DOS (inelastic neutron scattering on powder, or 161Dy nuclear resonant inelastic scattering), or the crystal-field levels of Dy3+ on the C3i sites from spectroscopy (with the Cp of Justice et al. 1969, Tables III and IV, they give the lattice Cp at 25 and 50 K). Decides between the OCLIMAX curves of the file and phonondb (Cv 9% apart at 25 K). Searched in December 2026 (Crossref): nothing found. Henderson et al., J. Chem. Phys. 47 (1967) 5097, doi:10.1063/1.1701765 has the levels of the C2 sites only."
   }
  ],
  "questions": [

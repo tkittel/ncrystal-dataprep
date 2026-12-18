@@ -4,6 +4,18 @@
    "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
    "publication": "R. L. Zimmerman, L. Q. Amaral and R. Fulfaro et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5",
    "need": "their analysis of the total cross sections of Ho from Ho2O3 powders (EXFOR 30224006, O subtracted), including the paramagnetic scattering of Ho3+ (about 25 barn at 25 meV, noted in the header)"
+  },
+  {
+   "search": "Thermophysical properties of the lanthanide oxides. III. Heat capacities, thermodynamic properties, and some energy levels of dysprosium(III), holmium(III), and erbium(III) oxides, Westrum Justice",
+   "publication": "E. F. Westrum Jr. and B. H. Justice, J. Phys. Chem. 67 (1963) 659-665, doi:10.1021/j100797a029",
+   "need": "measured Cp of Ho2O3 from 10 to 350 K and their Ho3+ levels: the lattice part at 10 to 50 K of Ho2O3 itself, where the VDOS curves of the file and of phonondb differ by 6% (Cv at 25 K), to choose between them",
+   "open_access": false
+  },
+  {
+   "search": "Thermophysical properties of the lanthanide oxides. II. Heat capacities, thermodynamic properties, and some energy levels of samarium(III), gadolinium(III), and ytterbium(III) oxides from 10 to 350 K, Justice Westrum",
+   "publication": "B. H. Justice and E. F. Westrum Jr., J. Phys. Chem. 67 (1963) 345-351, doi:10.1021/j100796a032",
+   "need": "measured Cp of cubic Gd2O3 at 10 to 50 K, which anchors (with Lu2O3) the lattice Cp interpolated for Ho2O3 by Justice et al. 1969, to judge that estimate at 25 K, where it favours the file over phonondb (-7.5% against -13.2%)",
+   "open_access": false
   }
  ],
  "questions": [

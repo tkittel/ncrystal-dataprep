@@ -29,6 +29,24 @@
    "publication": "S. Jandl, J. L. Brebner, B. M. Powell, Physical Review B 13 (1976) 686-693, https://doi.org/10.1103/PhysRevB.13.686",
    "need": "Phonon dispersion of GaSe by inelastic neutron scattering (tabulated frequencies if any), above all the low-energy and interlayer modes which set the msd and its anisotropy, to check the phonondb VDOS.",
    "open_access": false
+  },
+  {
+   "search": "The low-temperature heat capacity and thermodynamic properties of GaSe, Tyurin Gavrichev Gorbunov",
+   "publication": "A. V. Tyurin, K. S. Gavrichev, V. E. Gorbunov, et al., Russian Journal of Physical Chemistry 78 (2004), no. 10, 1539 (Zh. Fiz. Khim. 78 (2004) 1771), no DOI on Crossref (cited by Tyurin et al., Inorg. Mater. 50 (2014) 233)",
+   "need": "Tabulated Cp (and S at 298.15 K) of GaSe at low temperatures, above all 5 to 50 K, where the harmonic Cv of the file is 1.4 to 23% above phonondb, to decide between the OCLIMAX curves and phonondb. Which polytype was measured.",
+   "open_access": false
+  },
+  {
+   "search": "Heat capacity of gallium and thallium selenides, Mamedov Kerimov Kostryukov",
+   "publication": "K. K. Mamedov, I. G. Kerimov, V. N. Kostryukov, et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441 (English: Soviet Physics Semiconductors 1 (1967)), no DOI on Crossref (cited by Tyurin et al., Inorg. Mater. 50 (2014) 233)",
+   "need": "Tabulated Cp of GaSe below 300 K, as a second measurement for the same decision (the file's Cv is 1.4 to 23% above phonondb at 50 to 10 K).",
+   "open_access": false
+  },
+  {
+   "search": "Low-temperature specific heat of GaS, GaSe, and GaTe, Aldzhanov",
+   "publication": "M. A. Aldzhanov, Soviet Journal of Low Temperature Physics 15 (1989) 41-42, https://doi.org/10.1063/10.0032099",
+   "need": "Measured Cp of GaSe at the lowest temperatures (tables, or the source of the data analysed), where the file and phonondb differ most (+23% at 10 K).",
+   "open_access": false
   }
  ],
  "questions": [

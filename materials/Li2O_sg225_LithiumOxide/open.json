@@ -17,6 +17,18 @@
    "publication": "H. L. Johnston and T. W. Bauer, J. Am. Chem. Soc. 73 (1951) 1119-1122, doi:10.1021/ja01147a070",
    "need": "the tabulated Cp of Li2O from about 15 to 300 K, to test the low-energy VDOS (file Cv 19 to 34% above phonopy at 30 to 50 K, 2% above the JANAF Cp at 100 K)",
    "open_access": false
+  },
+  {
+   "search": "The elastic properties of lithium oxide and their variation with temperature, Hull Farley Hayes Hutchings",
+   "publication": "S. Hull, T. W. D. Farley, W. Hayes and M. T. Hutchings, J. Nucl. Mater. 160 (1988) 125-134, doi:10.1016/0022-3115(88)90039-6",
+   "need": "the measured elastic constants of Li2O near room temperature and below, to fix the acoustic (low-energy) part of the VDOS, where the E^2 fill of the OCLIMAX file has 30% more weight than phonondb below 20 meV",
+   "open_access": false
+  },
+  {
+   "search": "Infrared reflectivity and Raman scattering of lithium oxide single crystals, Osaka Shindo",
+   "publication": "T. Osaka and I. Shindo, Solid State Commun. 51 (1984) 421-424, doi:10.1016/0038-1098(84)90126-1",
+   "need": "the measured TO, LO and Raman frequencies of Li2O, to test the LO-TO splitting that the OCLIMAX file lacks (highest mode 94.2 meV without NAC, 90.9 meV with, O LO peak at 87.6 meV) and the stiffness of the PBEsol optical modes",
+   "open_access": false
   }
  ],
  "questions": []

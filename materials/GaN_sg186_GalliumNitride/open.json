@@ -20,9 +20,9 @@
   },
   {
    "search": "Heat capacity and phonon mean free path of wurtzite GaN, Danilchenko Paszkiewicz Wolski Jezowski Plackowski",
-   "publication": "B. A. Danilchenko, T. Paszkiewicz, S. Wolski, A. Jezowski and T. Plackowski, \"Heat capacity and phonon mean free path of wurtzite GaN\", Appl. Phys. Lett. 89 (2006) 061901, doi:10.1063/1.2335373",
+   "publication": "B. A. Danilchenko, T. Paszkiewicz, S. Wolski, A. Jezowski and T. Plackowski, \"Heat capacity and phonon mean free path of wurtzite GaN\", Appl. Phys. Lett. 89 (2006) 061901, doi:10.1063/1.2335373 (free preprint: arXiv cond-mat/0604270)",
    "need": "measured Cp of GaN below 300 K (tabulated if given), to check the harmonic Cv of the file VDOS and of phonondb mp-804 (NIST-JANAF has no GaN table)",
-   "open_access": false
+   "open_access": true
   },
   {
    "search": "Heat capacity and phonon spectra of AIIIN, Sedmidubsky Leitner Svoboda Sofer Machacek",
@@ -34,6 +34,12 @@
    "search": "Equilibrium pressure of N2 over GaN and high pressure solution growth of GaN, Karpinski Jun Porowski",
    "publication": "J. Karpinski, J. Jun and S. Porowski, \"Equilibrium pressure of N2 over GaN and high pressure solution growth of GaN\", J. Cryst. Growth 66 (1984) 1-10, doi:10.1016/0022-0248(84)90070-8",
    "need": "temperature at which GaN decomposes at 1 bar N2, to check the header claim that the phase exists from 0 to 1900 K",
+   "open_access": false
+  },
+  {
+   "search": "Elastic constants of gallium nitride, Polian Grimsditch Grzegory",
+   "publication": "A. Polian, M. Grimsditch and I. Grzegory, \"Elastic constants of gallium nitride\", J. Appl. Phys. 79 (1996) 3343-3344, doi:10.1063/1.361236",
+   "need": "the measured elastic constants (Brillouin scattering), to compute the sound velocities and the Debye temperature for T -> 0 ourselves: Danilchenko et al. 2006 give 651 K from them, the low-energy part of the file VDOS gives 541 K, phonondb mp-804 598 K",
    "open_access": false
   }
  ],

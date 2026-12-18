@@ -41,5 +41,68 @@
   { "data": "phonon dispersion by inelastic neutron scattering (low energy and interlayer modes)", "source": "Jandl, Brebner and Powell, Phys. Rev. B 13 (1976) 686", "access": "paper" },
   { "data": "measured uij, beta-GaSe single-crystal refinement", "source": "Benazeth et al., Acta Cryst. C 44 (1988) 234", "access": "paper" },
   { "data": "structure and any uij of epsilon-GaSe", "source": "Kuhn, Chevy and Chevalier, phys. stat. sol. (a) 31 (1975) 469", "access": "paper" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, with a half-step offset. Against the phonopy partial DOS of phonondb mp-1943 (mode sums with eigenvectors on a Gamma-centred 119x119x23 mesh, 0.33 meV Gaussian smearing, no imaginary modes), above the grid start of 2.25 meV (grid step 0.25 meV): mean energy Ga file 20.809, file+offset 20.934, phonondb 20.921 meV with NAC (20.916 without), Se 18.360, 18.485, 18.489 (18.486). Peaks Ga 8.25, 10.75, 14.50, 18.25, 25.50, 28.75, 36.25 against 8.5, 10.8, 14.9, 18.5, 24.8 to 25.7 (three peaks), 28.8, 36.5 meV, Se 7.50, 14.75, 18.25, 25.50, 28.75, 36.25 against 7.6, 14.9, 18.5, 24.8 to 25.7 (three peaks), 28.8, 36.5 meV (file peaks on grid points, the others 0.05 to 0.4 meV low). Top band edge (half of the last peak) 37.00 against 36.80 meV. Fits of the normalised curves above the grid start: an offset up of 0.102 (Ga) and 0.113 meV (Se) against phonondb with NAC, 0.115 and 0.116 meV without, about half the grid step (0.125 meV), lowers the sum of squared differences by 14% and 20%, the best energy scale (1.0031, 1.0045) by 12% and 16%. The offset fits better. The phonondb Born charges are small (Z*xx 2.33, Z*zz 0.79) and NAC changes little, but the offset fit is closer without NAC (sum of squares 8% (Ga) and 22% (Se) lower), so the 2018 curves were probably made without NAC. At low energy the file's first point is 0.071 (Ga) and 0.069 (Se) of its maximum against 0.022 and 0.029 for phonondb, and the file is flat from 2.25 to 4.5 meV where phonondb rises. The weight from the grid start to 6 meV still agrees after the offset (Ga 0.0361 against 0.0371, Se 0.0376 against 0.0385), so the excess of the file is in the E^2 extension below the grid start, set by its too high first point. msd at 293.15 K: file Ga 0.01701, Se 0.01615 Aa^2, file+offset 0.01626, 0.01544, phonondb curves with the same E^2 extension 0.01433, 0.01352, phonopy thermal displacements 0.01466, 0.01387 (triage, 75x75x15, freq_min 0.01 THz, 0.6% above 49x49x11, so still about 1% low).",
+  "checks": [
+   {
+    "data": "harmonic Cv per mol GaSe at 10 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "0.744 (+23.4% against phonondb), file+offset 0.705 (+16.9%)",
+    "phonondb": "0.603 (0.628 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic Cv per mol GaSe at 20 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "4.069 (+6.9% against phonondb), file+offset 3.939 (+3.5%)",
+    "phonondb": "3.807 (3.817 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic Cv per mol GaSe at 30 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "8.625 (+3.3% against phonondb), file+offset 8.457 (+1.3%)",
+    "phonondb": "8.348 (8.348 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic Cv per mol GaSe at 50 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "17.089 (+1.4% against phonondb), file+offset 16.919 (+0.4%)",
+    "phonondb": "16.850 (16.856 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic Cv per mol GaSe at 100 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "32.752 (+0.5% against phonondb), file+offset 32.624 (+0.1%)",
+    "phonondb": "32.594 (32.606 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic Cv per mol GaSe at 298.15 K, J/(K mol). file and file+offset (curves and grid start shifted up by 0.125 meV, half the grid step) with E^2 below the grid start, phonondb from phonopy mode sums (91x91x19, converged to 0.1%) with NAC",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "47.082 (+0.07% against phonondb), file+offset 47.055 (+0.01%)",
+    "phonondb": "47.051 (47.054 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "harmonic S at 298.15 K per mol GaSe, J/(K mol), as for Cv",
+    "source": "Cp of GaSe below 300 K: Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539, Mamedov et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441, Aldzhanov, Sov. J. Low Temp. Phys. 15 (1989) 41, https://doi.org/10.1063/10.0032099 (all requested)",
+    "file": "73.17 (+1.0% against phonondb), file+offset 72.76 (+0.4%)",
+    "phonondb": "72.48 (72.52 without NAC)",
+    "uncertainty": "no measured value in hand"
+   },
+   {
+    "data": "measured uij, B or msd, inelastic spectra, dispersion: none in hand (no uij in COD, no GaSe in EXFOR, no NIST-JANAF table)",
+    "source": "Benazeth et al., Acta Cryst. C 44 (1988) 234 (uij), Jandl, Brebner and Powell, Phys. Rev. B 13 (1976) 686 (dispersion), both requested",
+    "file": "msd Ga 0.01701, Se 0.01615 Aa^2 at 293.15 K",
+    "phonondb": "msd Ga 0.01466, Se 0.01387 Aa^2 at 293.15 K",
+    "uncertainty": "no measured value in hand"
+   }
+  ],
+  "decision": "open",
+  "summary": "open. No measurement at or below room temperature is in hand: no NIST-JANAF table, no uij in COD, no GaSe in EXFOR, no tabulated inelastic or dispersion data. The file is the phonondb force constants (mean energies above the grid start within 0.1% after a half-step offset), and differs mainly through its too high first point, which NCrystal extends as E^2 below 2.25 meV. Harmonic Cv per mol GaSe at 10, 20, 30, 50, 100 K: file 0.744, 4.069, 8.625, 17.09, 32.75 against phonondb 0.603, 3.807, 8.348, 16.85, 32.59 J/(K mol) (+23, +6.9, +3.3, +1.4, +0.5%), S(298.15 K) 73.17 against 72.48 J/(K mol) (+1.0%), Cv at 298.15 K equal within 0.1%. Missing: tabulated Cp of GaSe from about 5 to 50 K, which decides if its uncertainty is a few per cent (Tyurin et al. 2004, Mamedov et al. 1967 and Aldzhanov 1989 added, Korshunov et al. 1983 already requested). Check the polytype of the samples (beta in the file). Measured uij (Benazeth et al. 1988) and the dispersion (Jandl et al. 1976), both already requested, would add a check."
+ }
 }

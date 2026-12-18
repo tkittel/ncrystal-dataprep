@@ -83,5 +83,124 @@
    "source": "Farley et al., Solid State Ionics 28-30 (1988) 189",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC, shifted down by about half the grid step. Against the phonopy partial DOS of the current phonondb mp-1960 (Gaussian sum over the irreducible 101^3 mesh, sigma 0.25 meV, the same on 61^3 and 81^3) without NAC, above the grid start (24.75 meV for Li and O, step 0.75 meV): mean energy Li 58.48 against 58.83 meV (-0.6%), O 48.31 against 48.74 (-0.9%). Upper edge (1% of the maximum) Li 94.37 against 94.19, O 93.38 against 93.54 meV (highest mode 94.16 meV). Peaks Li 32.2, 34.5, 48.0, 56.2, 59.2, 62.2, 73.5, 81.7 against 32.7, 34.9, 48.8, 55.5, 59.8, 62.1, 74.2, 82.5 meV, O 34.5, 48.7, 55.5, 80.2 against 35.1, 48.9, 55.6, 80.3 meV. With NAC (phonondb as meant) the highest mode is 90.91 meV (1% edge Li 91.14, O 89.94 meV) and O has an LO peak at 87.6 meV, which the file lacks, mean Li 59.00 (file -0.9%), O 49.07 (-1.6%). Fits (rms difference over the maximum density, extra Gaussian width free): against phonondb without NAC no change Li 5.18%, O 3.22%, best offset (file lower by) 0.53 and 0.33 meV gives 3.27% and 2.14%, best scale 0.9906 and 0.9940 gives 3.31% and 2.32%. The offset fits slightly better and is about half the grid step (0.375 meV gives 3.51% and 2.17%). Against phonondb with NAC no fit is good (offset 6.3% and 4.4%, scale 6.5% and 4.5%). Below the grid start the E^2 fill of the file has more weight: 0 to 20 meV Li 0.0143 against 0.0109 (with NAC) and 0.0094 (without), O 0.0291 against 0.0245 and 0.0205.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 100 K (file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy mode sums on mp-1960 with NAC, 41^3 to 81^3 identical, without NAC 10.008)",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), Cp 10.447 J/(K mol Li2O)",
+    "file": "+2.1% (10.670), above Cp",
+    "phonondb": "-3.6% (10.075)",
+    "uncertainty": "not stated in the table text (Cp - Cv negligible at 100 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), Cp 37.204 J/(K mol Li2O)",
+    "file": "-1.7% (36.564)",
+    "phonondb": "-3.5% (35.901)",
+    "uncertainty": "not stated in the table text, Cp - Cv (dilation) small but growing"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), Cp 54.087 J/(K mol Li2O)",
+    "file": "-3.5% (52.204)",
+    "phonondb": "-4.4% (51.720)",
+    "uncertainty": "not stated in the table text, Cp - Cv lowers Cv/Cp here, not decisive"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), S 3.632 J/(K mol Li2O)",
+    "file": "+2.9% (3.737)",
+    "phonondb": "-7.2% (3.370)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic S/S-1 at 200 K",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), S 19.581 J/(K mol Li2O)",
+    "file": "-1.0% (19.385)",
+    "phonondb": "-5.3% (18.550)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), S 37.890 J/(K mol Li2O)",
+    "file": "-1.7% (37.229)",
+    "phonondb": "-4.6% (36.162)",
+    "uncertainty": "not stated in the table text, anharmonic softening and dilation raise the measured S, so a soft curve can match by accident"
+   },
+   {
+    "data": "harmonic H(T)-H(0) at 100 K, ratio-1",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), 269 J/mol Li2O (7.248 - 6.979 kJ/mol)",
+    "file": "+4.7% (282)",
+    "phonondb": "-4.4% (257)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic H(T)-H(0) at 298.15 K, ratio-1",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), 7248 J/mol Li2O",
+    "file": "-1.7% (7128)",
+    "phonondb": "-3.7% (6980)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, file+offset: its curves and grid start shifted up by 0.375 meV (half the grid step), E^2 below",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), Cp 10.447 J/(K mol Li2O)",
+    "file": "+0.1% (10.456)",
+    "phonondb": "-3.6% (10.075)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K, file+offset",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), Cp 37.204 J/(K mol Li2O)",
+    "file": "-2.5% (36.271)",
+    "phonondb": "-3.5% (35.901)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K, file+offset",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), S 3.632 J/(K mol Li2O)",
+    "file": "+0.2% (3.640)",
+    "phonondb": "-7.2% (3.370)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, file+offset",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), S 37.890 J/(K mol Li2O)",
+    "file": "-2.8% (36.836)",
+    "phonondb": "-4.6% (36.162)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "harmonic H(T)-H(0) at 100 K, file+offset",
+    "source": "NIST-JANAF Li-014, Li2O (cr), https://janaf.nist.gov/tables/Li-014.html (table text: low temperature Cp of Johnston and Bauer, J. Am. Chem. Soc. 73 (1951) 1119, range printed as [179-298 K], S(298.15 K) from their data with S(16 K) = 0.003 cal/(K mol) extrapolated), 269 J/mol Li2O",
+    "file": "+2.0% (274)",
+    "phonondb": "-4.4% (257)",
+    "uncertainty": "not stated in the table text"
+   },
+   {
+    "data": "msd/Uiso-1 at room temperature, Li and O (file: NCrystal at 293.15 K Li 0.009841, O 0.005957 Aa^2. phonondb: phonopy thermal_displacements with NAC, 41^3, 61^3, 81^3 give Li 0.009097, 0.009127, 0.009141, extrapolated in 1/mesh Li 0.009184, O 0.005494 at 293.15 K and 0.009283, 0.005558 at 298 K, freq_min 0.01 and 0.05 THz identical, no imaginary modes, without NAC 0.009009, 0.005301)",
+    "source": "COD 1514086 (Farley, Hayes, Hull, Hutchings and Vrtis, J. Phys.: Condens. Matter 3 (1991) 4761, https://doi.org/10.1088/0953-8984/3/26/001, neutron powder, a = 4.610 Aa, room temperature, the CIF gives no temperature), B Li 0.74(2), O 0.40(1) Aa^2, Uiso 0.00937(25), 0.00507(13) Aa^2",
+    "file": "Li +5.0%, O +17.5% at 293.15 K (+6.2%, +18.9% at 298 K), file+offset +3.5%, +15.6%",
+    "phonondb": "Li -2.0%, O +8.4% at 293.15 K (-0.9%, +9.6% at 298 K)",
+    "uncertainty": "2.7% and 2.5% (refinement esd only), temperature not confirmed, O below both curves although the calorimetry finds phonondb too stiff"
+   },
+   {
+    "data": "Uiso of Li2O as a minor phase in a Li imide sample, neutron powder: Li 0.023(4), O 0.014(3) Aa^2, more than twice both curves, so not usable",
+    "source": "COD 4121515 (David et al., J. Am. Chem. Soc. 129 (2007) 1594, https://doi.org/10.1021/ja066016s), B Li 1.8(3), O 1.1(2) Aa^2",
+    "file": "Li -57%, O -57%",
+    "phonondb": "Li -60%, O -60%",
+    "uncertainty": "17% and 18%"
+   },
+   {
+    "data": "inelastic spectra, measured dispersion, elastic constants, zone-centre frequencies",
+    "source": "none obtained: Farley et al. 1988 (dispersion) already in papers_wanted, Hull et al. 1988 (elastic constants) and Osaka and Shindo 1984 (infrared and Raman) added",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "open",
+  "summary": "Same force constants as phonondb mp-1960, but without NAC (highest mode 94.2 meV, against 90.9 meV and an O LO peak at 87.6 meV with NAC) and shifted down by about half the 0.75 meV grid step, then cut at 24.75 meV with E^2 below. The measurements do not decide. The calorimetry of Johnston and Bauer 1951 (NIST-JANAF Li-014, no uncertainty stated) is closer to the file at every point: S at 298.15 K -1.7% (file) against -4.6% (phonondb), Cv at 200 K -1.7% against -3.5%. But at and below 100 K it lies between the two: Cv at 100 K +2.1% (file, above Cp, which a harmonic Cv must not be) against -3.6%, S at 100 K +2.9% against -7.2%, H(100 K)-H(0) +4.7% against -4.4%. The softness of the file comes from artefacts (E^2 fill from 24.75 meV with 30% more weight than phonopy below 20 meV, and the half-step shift), phonondb is stiff as expected from the PBEsol cell (4.577 against 4.612 Aa at room temperature), and above 100 K anharmonic softening favours a soft curve by accident. The only usable neutron Uiso (Farley et al. 1991) favours phonondb (Li -2.0% against +5.0%, O +8.4% against +17.5%, esd 2.5%), but its O lies below both curves, against the calorimetry, and its temperature is not given. Missing: the tabulated Cp of Johnston and Bauer from 16 K with its accuracy (file and phonondb Cv differ by 33% at 30 K, 0.260 against 0.196 J/(K mol), and 18% at 50 K, 1.370 against 1.156), the measured dispersion and elastic constants (the low-energy part), the measured LO frequencies (the LO-TO splitting the file lacks), and the temperature of the Farley refinement."
+ }
 }

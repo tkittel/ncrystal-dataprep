@@ -105,5 +105,68 @@
    "source": "Zimmerman et al., Nucl. Phys. A 95 (1967) 683",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes. Above the grid start (6.5 meV, step 0.5 meV) the file curves are those of the current phonondb mp-812 (partial DOS of the folder, phonopy, 41^3 mesh, 0.25 meV smearing, no imaginary modes) shifted down by about half a grid step. Mean energies above 6.5 meV: Ho 18.04 (file), 18.29 (phonondb), 18.29 (file+0.25 meV), O 50.68, 50.93, 50.93. A constant offset fits better than a scale: Ho +0.285 meV, O +0.26 meV (rms 8.5% and 10% of the mean density, unshifted 22% and 27%), while the best scale (Ho 1.41%, O 0.46%) differs below and above 30 meV (Ho 1.42% and 0.58%, O 2.24% and 0.46%) and fits worse (rms 12% and 11%). Band edges at 1% of the maximum agree within 0.5 meV (O 7, gap 26 to 33.5 against 26.5 to 34, top 77 against 76.5, Ho gap 28 to 34.5, top 51.5 against 52), Ho peaks at 12, 15 and 24.5 meV in both. phonondb has no Born charges and the Materials Project no dielectric data for mp-812 (mp-api, 2026-12-18), so both are without NAC: the band edges show no sign of a difference there. Below 6.5 meV the file has only the E^2 extension: Ho 1.28% of the weight against 1.22% in phonondb.",
+  "checks": [
+   {
+    "data": "Cv/Cp_lat-1 at 25 K, Cp_lat 4.278 J/(K mol) (file+offset: -13.1%. file: its curves with E^2 below 6.5 meV, as in NCrystal. phonondb: phonopy mode sums, the same on 17^3 to 49^3 meshes)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV: lattice Cp of Dy2O3 and Er2O3, their mean for Ho2O3",
+    "file": "-7.5%",
+    "phonondb": "-13.2%",
+    "uncertainty": "interpolated linearly in Z between measured Gd2O3 and Lu2O3, not a measurement of Ho2O3 (its Cp holds a large crystal-field part), Dy and Er columns 3.2% apart"
+   },
+   {
+    "data": "Cv/Cp_lat-1 at 50 K, Cp_lat 18.857 J/(K mol) (file+offset: -1.9%)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV: lattice Cp of Dy2O3 and Er2O3, their mean for Ho2O3",
+    "file": "+0.6%",
+    "phonondb": "-2.0%",
+    "uncertainty": "interpolated linearly in Z between measured Gd2O3 and Lu2O3, not a measurement of Ho2O3 (its Cp holds a large crystal-field part), Cp-Cv below 0.1%"
+   },
+   {
+    "data": "Cv/Cp_lat-1 at 100 K, Cp_lat 45.945 J/(K mol) (file+offset: -1.3%)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV: lattice Cp of Dy2O3 and Er2O3, their mean for Ho2O3",
+    "file": "-0.4%",
+    "phonondb": "-1.4%",
+    "uncertainty": "interpolated linearly in Z between measured Gd2O3 and Lu2O3, not a measurement of Ho2O3 (its Cp holds a large crystal-field part), Cp-Cv about 0.2%"
+   },
+   {
+    "data": "Cv/Cp_lat-1 at 300 K, Cp_lat 104.18 J/(K mol) (file+offset: -2.1%)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV: lattice Cp of Dy2O3 and Er2O3, their mean for Ho2O3",
+    "file": "-1.9%",
+    "phonondb": "-2.2%",
+    "uncertainty": "interpolated linearly in Z between measured Gd2O3 and Lu2O3, not a measurement of Ho2O3 (its Cp holds a large crystal-field part), Cp-Cv 1 to 2% expected"
+   },
+   {
+    "data": "S_lat(298.15 K) 113.72 J/(K mol), Table IV integrated (the same integration of Lu2O3 Table II at these temperatures is 0.15% above its tabulated S) (file+offset: 111.06, -2.3%)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, Table IV: lattice Cp of Dy2O3 and Er2O3, their mean for Ho2O3",
+    "file": "112.12 (-1.4%)",
+    "phonondb": "111.03 (-2.4%)",
+    "uncertainty": "interpolated, not measured. For Er2O3 the measured S increment 10 to 298.15 K (33.81 cal/(K mol)) agrees with levels plus this lattice estimate (33.71) within 0.4 J/(K mol). Harmonic S expected 0.4 to 0.7 J/(K mol) low (dilation)"
+   },
+   {
+    "data": "total Cp(298.15 K) 114.98 and S(298.15 K) 156.38 J/(K mol), both with the crystal-field part of Ho3+: upper bounds only (file+offset: Cv 101.74)",
+    "source": "Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, Table 88 (Cp fit from 298 K, S from the calorimetry of Westrum and Justice 1963)",
+    "file": "Cv 101.95, S 112.12",
+    "phonondb": "Cv 101.74, S 111.03",
+    "uncertainty": "S 0.15 J/(K mol). Not a test: crystal-field part about 44 J/(K mol) in S"
+   },
+   {
+    "data": "Ueq of Ho at 293 K, 0.00322 Aa^2 (Mo Ka data of the same paper 0.00298) (file+offset: 0.003497, +8.6%)",
+    "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, Table 2 (synchrotron X-ray, 293 K, 8b and 24d weighted 1:3)",
+    "file": "0.003630 (+12.7%)",
+    "phonondb": "0.00346 (+7.5%, phonopy, meshes 8 to 24 extrapolated in 1/mesh, freq_min 0.05 THz)",
+    "uncertainty": "e.s.d. 2 to 3%, but goodness of fit 7.5 to 9.2, small strongly absorbing crystals, and the two data sets differ by 8%"
+   },
+   {
+    "data": "Ueq of O at 293 K, 0.00543 Aa^2 (Mo Ka 0.00533) (file+offset: 0.005078, -6.5%)",
+    "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, Table 2 (synchrotron X-ray, 293 K, 8b and 24d weighted 1:3)",
+    "file": "0.005172 (-4.8%)",
+    "phonondb": "0.00510 (-6.1%)",
+    "uncertainty": "e.s.d. 10 to 13% (U11, U22, U33 0.0061(7), 0.0053(6), 0.0049(6))"
+   }
+  ],
+  "decision": "open",
+  "summary": "No measurement on Ho2O3 decides. The lattice Cp that Justice et al. 1969 interpolate between measured Gd2O3 and Lu2O3 (an estimate, as the Cp of Ho2O3 holds a large crystal-field part) favours the file at 25 K (-7.5% against -13.2%) and in S(298.15 K) (-1.4% against -2.4%), but only through the 0.25 meV offset of the OCLIMAX processing: shifted back, the file gives -13.1% and -2.3%, as phonondb. The X-ray Ueq of Maslen et al. 1996 put both curves above for Ho (file +12.7%, phonondb +7.5%) and below for O (-4.8%, -6.1%), within the 8% between their synchrotron and Mo Ka refinements. Missing: the lattice heat capacity of Ho2O3 itself at 10 to 50 K, from its calorimetry (Westrum and Justice 1963) with the crystal-field part of the Ho3+ levels subtracted, and the measured Cp of Gd2O3 that anchors the interpolation at 25 K. No inelastic spectra, dispersion or neutron Debye-Waller factors of Ho2O3 found. msd at 293.15 K (file Ho 0.003630, O 0.005172, phonopy 0.00346, 0.00510 Aa^2) decides nothing."
+ }
 }

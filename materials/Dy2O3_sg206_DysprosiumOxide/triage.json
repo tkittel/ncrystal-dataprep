@@ -58,5 +58,75 @@
   { "data": "Total cross section of Dy from Dy2O3 powder (O subtracted), 0.015 to 2.5 eV, barn per Dy atom", "source": "EXFOR 21025002 (Brunner and Widder)", "access": "open" },
   { "data": "Total cross sections of Dy metal, 0.002 to 100 eV, barn per atom (test the 1/v absorption, not the VDOS)", "source": "EXFOR 12083002, 30467006, 30845002, 31530002, 22725002", "access": "open" },
   { "data": "Dy2O3 phonons for comparison (no imaginary modes)", "source": "phonondb mp-2345, https://mdr.nims.go.jp/datasets/96fcb480-6949-4c69-bb9f-5f3df69dc851", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, with the file curves 0.25 meV (half their 0.5 meV grid step) below those of the current phonondb mp-2345 (partial DOS of the folder, phonopy, 41^3 mesh, 0.25 meV smearing). Above the grid start (Dy 6.0, O 6.5 meV) a constant offset of 0.25 to 0.275 meV fits both elements (rms 9.1% (Dy) and 10.4% (O) of the mean density, 21% and 28% unshifted) better than an energy scale (best 1.014 for Dy, 1.005 for O, rms 11.7% and 11.9%). Mean energies above the grid start: Dy 18.00 (file), 18.25 (phonondb), 18.25 (file+offset), O 50.10, 50.35, 50.35 meV. Band edges at 1% of the maximum agree within 0.5 meV (Dy gap 28 to 34 against 28 to 34.5 meV, top 51 against 51.5 meV, O gap 26 to 33.5 against 26.5 to 34 meV, top 76 meV in both). Dy peaks 12, 15 and 24.5 meV in both, plus a file maximum at 10.5 meV where phonondb has a shoulder. Below the grid start the file has only its E^2 extension: Dy 1.29% of the weight below 6 meV against 0.95% in phonondb (8.9% and 7.5% below 10 meV).",
+  "checks": [
+   {
+    "data": "Cv/Cp(lattice)-1 at 25 K, file+offset -11.5% (file: its curves with E^2 below 6.0 meV, as in NCrystal. phonondb: phonopy mode sums on mp-2345, converged at 9^3. file+offset: the file curves shifted up 0.25 meV)",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table IV (lattice Cp of Dy2O3 interpolated linearly in Z between Gd2O3 and Lu2O3, not measured)",
+    "file": "-5.9%",
+    "phonondb": "-13.7%",
+    "uncertainty": "not stated. Its end members are 3.2% above (Gd2O3, lattice part) and 8.1% below (Lu2O3, measured) it. Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp(lattice)-1 at 50 K, file+offset -1.6%",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table IV (lattice Cp of Dy2O3 interpolated linearly in Z between Gd2O3 and Lu2O3, not measured)",
+    "file": "+0.9%",
+    "phonondb": "-2.1%",
+    "uncertainty": "not stated, end members +1.0% and -2.5%. Cp-Cv negligible"
+   },
+   {
+    "data": "Cv/Cp(lattice)-1 at 100 K, file+offset -1.4%",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table IV (lattice Cp of Dy2O3 interpolated linearly in Z between Gd2O3 and Lu2O3, not measured)",
+    "file": "-0.4%",
+    "phonondb": "-1.5%",
+    "uncertainty": "not stated, end members +1.9% and -4.6%. Cp-Cv a few 0.1%"
+   },
+   {
+    "data": "Cv/Cp(lattice)-1 at 300 K, file+offset -2.3%",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table IV (lattice Cp of Dy2O3 interpolated linearly in Z between Gd2O3 and Lu2O3, not measured)",
+    "file": "-2.1%",
+    "phonondb": "-2.3%",
+    "uncertainty": "not stated. Cp-Cv expected 1 to 2%"
+   },
+   {
+    "data": "Cv of Dy2O3 against the measured Cp of Lu2O3 at 25 K (3.996 J/(K mol)), a lower bound for the lattice Cp of Dy2O3 if it lies between those of Gd2O3 and Lu2O3 as Table IV assumes. file+offset -3.7%",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table II (Lu2O3, adiabatic calorimetry, no crystal-field levels)",
+    "file": "+2.4%",
+    "phonondb": "-6.1%",
+    "uncertainty": "Cp of Lu2O3 not stated below 30 K (0.1% above). The bound rests on that assumption"
+   },
+   {
+    "data": "Cv/Cp-1 against the measured total Cp of Dy2O3 (Table III, per mol Dy, times 2, plus Table IV: 9.35 J/(K mol) at 25 K, 116.44 at 300 K), at 25 K. file+offset -58.9%",
+    "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Tables III and IV (total Cp from Westrum and Justice 1963, doi:10.1021/j100797a029)",
+    "file": "-56.3%",
+    "phonondb": "-59.9%",
+    "uncertainty": "crystal-field part 54% of Cp at 25 K: an upper bound only, met by both curves at all temperatures (at 300 K -11.9% and -12.1%)"
+   },
+   {
+    "data": "Dy Ueq (8b and 24d weighted 1:3), measured 0.00315(4) Aa^2 at 293 K. file 0.003846, file+offset 0.003694 (+17.3%), phonondb 0.00353 (phonopy, 49^3 extrapolated in 1/mesh)",
+    "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, doi:10.1107/S0108768195013371, Table 2 (synchrotron X-ray, single crystal, 293 K)",
+    "file": "+22.1%",
+    "phonondb": "+12.1%",
+    "uncertainty": "e.s.d. 1.2%, but both exceed it by 9 to 18 e.s.d. and phonondb exceeds the cation Ueq of Y2O3 and Ho2O3 of the same study by 30% and 7.5% (systematic error of 10 to 30%, Refinement 2 has S=7.5 to 9.2)"
+   },
+   {
+    "data": "O Ueq, measured 0.00510(30) Aa^2 at 293 K. file 0.005303, file+offset 0.005201 (+2.0%), phonondb 0.00521",
+    "source": "Maslen et al., Acta Cryst. B 52 (1996) 414, doi:10.1107/S0108768195013371, Table 2 (synchrotron X-ray, single crystal, 293 K)",
+    "file": "+4.0%",
+    "phonondb": "+2.2%",
+    "uncertainty": "6%"
+   },
+   {
+    "data": "Overall B=0.24(4) Aa^2 (U 0.0030(5) Aa^2) of all atoms, X-ray powder, room temperature, against the Dy msd at 293 K. file+offset +21.5%",
+    "source": "Antic et al., Powder Diffr. 8 (1993) 216, doi:10.1017/S0885715600019394",
+    "file": "+26.5%",
+    "phonondb": "+16.1%",
+    "uncertainty": "17%"
+   }
+  ],
+  "decision": "open",
+  "summary": "No measurement on Dy2O3 separates its lattice dynamics from the crystal-field part of its Cp (54% of Cp at 25 K). The lattice Cp interpolated by Justice et al. favours the file at 25 K (-5.9% against -13.7%), and phonondb is 6.1% below the measured Cp of Lu2O3 there, but the estimate has no stated uncertainty and the advantage of the file comes from its 0.25 meV downward offset and the E^2 extension below 6 meV (file+offset -11.5%). From 50 to 300 K both are within 2.5% of the estimate, and the file is 0.9% above it at 50 K. The X-ray Ueq of Dy nominally favours phonondb (+12% against +22%), but it is biased low by 10 to 30% across the series of that study, so it decides nothing. O decides nothing (within 4%, e.s.d. 6%). Missing: the Dy partial DOS below about 15 meV (INS, or 161Dy nuclear resonant inelastic scattering), or the crystal-field levels of the C3i Dy3+ ions (with Tables III and IV they give the lattice Cp at 25 and 50 K), or neutron displacements of Dy at low temperature. msd at 293.15 K: file Dy 0.003846, O 0.005303, phonopy 0.00353, 0.00521 Aa^2 (the same with freq_min 0.01 and 0.05 THz)."
+ }
 }

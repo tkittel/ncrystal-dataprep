@@ -38,5 +38,68 @@
   { "data": "assessed Cp and S at 298.15 K of solid LaBr3", "source": "Konings and Kovács, Handbook on the Physics and Chemistry of Rare Earths 33 (2003) 147, https://doi.org/10.1016/S0168-1273(02)33003-4", "access": "paper" },
   { "data": "single-crystal X-ray refinement of LaBr3 (cell, Br position, displacement parameters)", "source": "Krämer et al., Z. Anorg. Allg. Chem. 575 (1989) 61, https://doi.org/10.1002/zaac.19895750109", "access": "paper" },
   { "data": "zone-centre phonon frequencies of LaBr3 from vibronic, Raman and far-infrared spectra", "source": "Richman, Satten and Wong, J. Chem. Phys. 39 (1963) 1833, https://doi.org/10.1063/1.1734539", "access": "paper" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC, with a half-step offset. Against phonopy partial DOS of phonondb mp-23263 (mode sums with eigenvectors on Gamma-centred 36x36x56 and 48x48x74 primitive meshes, identical, no imaginary modes), the file matches the curves without NAC. Fits above the grid start of 2.60 meV (phonondb smeared with 0.6 meV FWHM, rms difference over the mean density, no change La 7.3%, Br 6.9%): a constant offset up of 0.106 meV (La) and 0.102 meV (Br), half the grid step of 0.200 meV (0.100 meV), gives 1.4% and 1.6%, the best energy scale (0.993 and 0.994) gives 3.2% and 2.3%. The offset fits better. Against the curves with NAC the best fit is 8.6% (La) and 5.0% (Br). After the offset the file/phonondb density ratio is 0.97 to 1.02 from 2.7 to 8.1 meV (0.88 to 0.92 at 2.7 to 3.3 meV with NAC). Top band edge (2% of the maximum, 0.5 meV FWHM) Br 21.80 against 21.98 meV without NAC and 22.38 with NAC, La 22.80 against 22.98 and 22.93 (does not tell). Peaks La 7.80, 13.20, 15.20, 17.20, 20.20 against 7.93, 13.33, 15.23, 17.33, 20.27 meV, Br 7.80, 9.60, 13.00, 15.20, 17.40 against 7.93, 9.62, 13.12, 15.23, 17.48 meV without NAC (with NAC Br 7.93, 9.53, 12.83, 15.18, 16.43, 17.52). Mean energies above the grid start: La file 12.916, phonondb 13.009 meV (-0.72%, +0.05% after the offset), Br 13.309 and 13.405 meV (-0.72%, +0.03% after the offset), with NAC 13.057 and 13.419 meV. Below the grid start the E^2 extension of the file holds 0.63% (La) and 0.34% (Br) of the weight (0.65%, 0.36% with the offset) against 0.48% and 0.27% for phonondb. Harmonic Cv per mol LaBr3 at 10, 20, 100, 298.15 K: file 1.335, 9.169, 81.48, 97.40, file+offset 1.262, 8.907, 81.26, 97.37, phonondb 1.220, 8.852, 81.25, 97.37 without NAC (1.276, 8.877, 81.21, 97.36 with NAC), S at 298.15 K 174.54, 173.70, 173.58 (173.57) J/(K mol). msd at 293.15 K: file La 0.01116, Br 0.01383 Aa^2, file+offset 0.01080, 0.01345, phonopy (Gamma-centred 24x24x37 to 48x48x74, freq_min 0.01 THz, extrapolated in 1/mesh, about 1% uncertain) 0.01043, 0.01314 without NAC, 0.01075, 0.01344 with NAC.",
+  "checks": [
+   {
+    "data": "Raman line E2g at 83 cm-1, frequency/measured-1. phonondb 74.05, file 73.24 cm-1 (phonondb: zone-centre g mode of mp-23263 from phonopy, the same with NAC (non-polar). file: the same force constants shifted down by 0.1 meV (0.81 cm-1), as found above)",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-11.8%",
+    "phonondb": "-10.8%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "Raman line Ag at 116 cm-1, frequency/measured-1. phonondb 107.54, file 106.73 cm-1",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-8.0%",
+    "phonondb": "-7.3%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "Raman line E1g at 122 cm-1, frequency/measured-1. phonondb 115.48, file 114.67 cm-1",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-6.0%",
+    "phonondb": "-5.3%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "Raman line Ag at 137.6 cm-1, frequency/measured-1. phonondb 128.79, file 127.98 cm-1",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-7.0%",
+    "phonondb": "-6.4%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "Raman line E2g at 139.2 cm-1, frequency/measured-1. phonondb 129.26, file 128.45 cm-1",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-7.7%",
+    "phonondb": "-7.1%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "Raman line E2g at 146 cm-1, frequency/measured-1. phonondb 138.76, file 137.96 cm-1",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-5.5%",
+    "phonondb": "-5.0%",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "all six Raman lines, mean of frequency/measured-1, file+offset: its curves and grid start shifted up by 0.1 meV (half the grid step), which gives the phonondb frequencies",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-7.0% (-5.0 to -10.8%)",
+    "phonondb": "-7.0% (-5.0 to -10.8%)",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   },
+   {
+    "data": "all six Raman lines, mean of frequency/measured-1 (file without offset)",
+    "source": "Asawa, \"Raman spectrum of LaBr3\", Phys. Rev. 173 (1968) 869, https://doi.org/10.1103/PhysRev.173.869 (abstract: all six Raman-active lines with their C6h assignments. Full text not open)",
+    "file": "-7.7% (-5.5 to -11.8%)",
+    "phonondb": "-7.0% (-5.0 to -10.8%)",
+    "uncertainty": "not in the abstract: lines quoted to 1 cm-1 (0.1 cm-1 for the 137.6/139.2 doublet), measured at 77 K and above 180 K. Both curves lie 6.5 to 10.8 cm-1 below the lines, far beyond that, so the higher one is closer"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "phonondb. No calorimetry of LaBr3 below 300 K was found (not in NIST-JANAF or the NIST WebBook), and near 298 K the two curves differ by 0.03% in Cv, so Cp from DSC can not decide. The only measurement that tests the dynamics is the Raman spectrum of Asawa 1968 (abstract, all six g modes with assignments that match phonopy in order). The phonondb force constants give all six lines 5.0 to 10.8% low (mean -7.0%), the file, being those force constants shifted down by 0.1 meV, 5.5 to 11.8% low (mean -7.7%). Every line is 6.5 to 9.9 cm-1 above phonondb, against a quoted precision of about 1 cm-1, so the stiffer curve is closer on every line beyond the uncertainty. Anharmonic softening can not explain this, as the lines were measured at 77 K and above and would rise further on cooling. NAC does not change g modes. The margin is only the half-step offset (0.81 cm-1 per line), and both curves are about 7% too soft at the zone centre although PBEsol puts the volume 2.6% low. The file is the phonondb force constants without NAC, shifted down by half its grid step."
+ }
 }

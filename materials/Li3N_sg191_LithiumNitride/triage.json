@@ -57,5 +57,75 @@
   { "data": "structure, neutron powder (Li2 occupancy 0.96)", "source": "Gregory et al., Chem. Mater. 14 (2002) 2063, COD 4002499", "access": "open" },
   { "data": "anharmonic (temperature dependent) phonons of Li3N and the B2g instability", "source": "Krenzer et al., J. Mater. Chem. A 10 (2022) 2295, doi:10.1039/D1TA07631K", "access": "paper" },
   { "data": "EXFOR searched (any process, any energy): \\bLI3N\\b, \\bLI3-N\\b, LITHIUM.?NITR, NITRIDE with \\bLI, 3-LI-CMP, 7-N-CMP. Nothing found", "source": "EXFOR (2026-09-08)", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, without NAC, shifted down by about half the grid step. Against phonopy partial DOS of phonondb mp-2251 (mode sums with eigenvectors on Gamma-centred 51x51x43, 77x77x63 and 103x103x83 meshes, identical, the 0.33% imaginary modes left out), binned on the grid of the file (step 0.750 meV from 12.000 meV): peaks Li 38.95, 78.14, 86.28 against 39.57, 78.55, 86.60 meV without NAC (39.49, 78.64, 86.85 with NAC), N 48.74, 59.62, 63.62, 86.18 against 49.31, 59.97, 64.36, 86.48 without NAC (48.59, 59.86, 63.00, 86.53 with NAC, with much sharper peaks at 49 and 63 meV). Upper band edge (half the top peak) Li 87.70, N 87.28 meV against 87.80, 87.40 without and 88.40, 88.08 with NAC (highest mode 88.98 without, 93.04 meV with NAC). The entry has Born charges and a dielectric tensor. Fits above the grid start (rms difference over the mean density, no change Li 19.2%, N 18.1%): an offset up of 0.360 (Li) and 0.413 meV (N), about half the grid step (0.375 meV), gives 12.0% and 12.5%, the best energy scale (1.0062 for both) 14.4% and 12.9%. The offset fits better. Against the curves with NAC the best is 14.3% (Li) and 28.2% (N). Mean energies above the grid start: Li file 50.36, phonondb 51.24 meV without NAC (-1.7%, -1.0% after the offset), 51.27 with NAC, N 48.91 against 49.65 (-1.5%, -0.7% after the offset), 49.81 with NAC. The rest is broadening of the low edge: weight below 30 meV (E^2 below the grid start) Li 0.257 (file), 0.254 (file+offset) against 0.242, N 0.173 and 0.170 against 0.155. msd at 293.15 K: file Li 0.0217, N 0.0091 Aa^2, file+offset 0.0210, 0.0088, phonondb curves with NAC and E^2 below 1 to 4 meV (in place of the soft B2g branch, which makes the msd diverge) Li 0.0213 to 0.0236, N 0.0080 to 0.0081 on all three meshes. No converged Li value exists, as the entry is unstable.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 100 K (Cp 22.204 J/(K mol Li3N)), the best test of the low-energy part. file 23.26, phonondb 22.04 J/(K mol) (curves with NAC, imaginary modes left out, normalised, all meshes identical)",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "+4.8%",
+    "phonondb": "-0.7% (-0.6% without NAC)",
+    "uncertainty": "not stated in the table (its S(298.15 K) from the same data: 0.2%). Cv above Cp is impossible whatever Cp - Cv, so the file fails. Kress et al. 1980 note sample-dependent differences between two calorimetric data sets (shown in their Fig. 5 only)"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, file+offset: curves and grid start shifted up by 0.375 meV (half the grid step), E^2 below (22.87 J/(K mol))",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "+3.0%",
+    "phonondb": "-0.7%",
+    "uncertainty": "not stated (S from the same data: 0.2%). Cv above Cp is impossible"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K (Cp 55.417 J/(K mol)). file 54.66, phonondb 53.59 J/(K mol) (file+offset 54.29, -2.0%)",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "-1.4%",
+    "phonondb": "-3.3% (-3.2% without NAC)",
+    "uncertainty": "not stated. Cp - Cv (dilation, anharmonicity) is not known here, so this decides nothing"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K (Cp 75.266 J/(K mol)). file 72.73, phonondb 72.00 J/(K mol) (file+offset 72.46, -3.7%)",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "-3.4%",
+    "phonondb": "-4.3% (-4.3% without NAC)",
+    "uncertainty": "not stated. Cp - Cv is not known here, so this decides nothing"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K (S 62.593 J/(K mol Li3N)). file 63.64, phonondb 61.57 J/(K mol). Anharmonic softening raises the measured value above a harmonic one, so a harmonic S above it means too much weight at low energies",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "+1.7%",
+    "phonondb": "-1.6% (-1.5% without NAC)",
+    "uncertainty": "0.2% (0.13 J/(K mol), stated in the table)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, file+offset: shifted up by 0.375 meV (62.90 J/(K mol))",
+    "source": "NIST-JANAF table Li-034 (Chase 1998). Per its text, the values up to 350 K are those tabulated by Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675 (adiabatic calorimetry, 5 to 350 K)",
+    "file": "+0.5%",
+    "phonondb": "-1.6%",
+    "uncertainty": "0.2%"
+   },
+   {
+    "data": "msd/msd-1 of Li at 293.15 K, 0.0106 Aa^2 (mean of (2 u11 + u33)/3 over Li1 and the two Li2). file 0.0217, phonondb 0.0213 to 0.0236 Aa^2 (E^2 below 1 to 4 meV, NAC), file+offset 0.0210 (+99%)",
+    "source": "Kawada et al., Mineral. J. 13 (1986) 28, Table 1, 20C (neutron TOF, single crystal, 18 reflections h00 and 00l only)",
+    "file": "+106%",
+    "phonondb": "+102 to +124%",
+    "uncertainty": "23% (0.0024 Aa^2, from the esds of Table 1). Both curves have the soft B2g branch (Li2 along c, imaginary at Gamma in phonondb) of the same force constants, so this does not tell them apart"
+   },
+   {
+    "data": "msd/msd-1 of N at 293.15 K, 0.0083 Aa^2 ((2 u11 + u33)/3). file 0.0091, phonondb 0.0080 to 0.0081 Aa^2, file+offset 0.0088 (+5.6%)",
+    "source": "Kawada et al., Mineral. J. 13 (1986) 28, Table 1, 20C (neutron TOF, single crystal, 18 reflections h00 and 00l only)",
+    "file": "+8.8%",
+    "phonondb": "-4.0 to -2.8%",
+    "uncertainty": "9% (0.0008 Aa^2, from the esds). Both within 1 sigma. Static disorder (Li2 occupancy 0.96 in Gregory et al. 2002) would raise the measured value"
+   },
+   {
+    "data": "elastic constants from the acoustic slopes at room temperature, c11 114, c33 118, c44 17, c66 38 GPa (Table II). phonondb (NAC, its PBEsol cell, slopes at 0.002/Aa): 128, 152, 18.0 (16.1 from the slope along a*), 45 GPa. The measured branches are all real, the B2g mode of phonondb is at -11.9 meV at Gamma",
+    "source": "Kress, Grimm, Press and Lefebvre, Phys. Rev. B 22 (1980) 4620, doi:10.1103/PhysRevB.22.4620 (coherent INS, single crystal of 7Li3N)",
+    "file": "not testable: the curves start at 12.0 meV with E^2 below, from the same force constants",
+    "phonondb": "c11 +13%, c33 +28%, c44 +6% (-5% along a*), c66 +19%",
+    "uncertainty": "not given"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "phonondb. The harmonic Cv of the file at 100 K is 4.8% above the calorimetric Cp of Osborne and Flotow 1978 (NIST-JANAF Li-034), 3.0% for file+offset, which is impossible, while the phonondb curves with NAC are 0.7% below. The harmonic entropy at 298.15 K agrees: file 1.7% above the measured value (0.5% file+offset, uncertainty 0.2%), phonondb 1.6% below, as expected from anharmonic softening. Both come from the same force constants (phonondb mp-2251 without NAC, the file shifted down by half its 0.75 meV grid step), and the excess of the file is weight from 12 to 30 meV (broadened low edge) plus its E^2 extension. Cv at 200 and 298.15 K is below Cp for both and decides nothing. The msd do not decide: Li is twice the neutron value of Kawada et al. 1986 for both (the soft B2g branch of the unstable calculation), N within 1 sigma for both. So the phonondb curves (NAC, imaginary modes left out, grid from about 2 meV with E^2 below) fix the low-temperature heat capacity but not the Li msd."
+ }
 }
