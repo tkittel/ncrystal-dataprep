@@ -240,6 +240,9 @@ decides nothing.
 - A publication used but not read, or used only as quoted by others,
   always gets an entry in `papers_wanted`. The README may explain it, but
   never instead of the entry.
+- Don't drop a paper request just to save downloads. If a request looks
+  superseded, say so when the material is discussed, rather than
+  removing it quietly.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   `questions` of `open.json` for the maintainer).
