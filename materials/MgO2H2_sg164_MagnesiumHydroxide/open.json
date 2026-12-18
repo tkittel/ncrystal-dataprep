@@ -19,6 +19,24 @@
    "search": "Static compression and H disorder in brucite, Mg(OH)2, to 11 GPa: a powder neutron diffraction study, Catti Ferraris Hull Pavese",
    "publication": "M. Catti, G. Ferraris, S. Hull, A. Pavese, Phys. Chem. Minerals 22 (1995) 200, doi:10.1007/BF00202300",
    "need": "temperature of the ambient pressure refinement (COD 9006330)"
+  },
+  {
+   "search": "Crystal structure and profile fitting of Mg(OD)2 by time-of-flight neutron diffraction, Partin O'Keeffe Von Dreele",
+   "publication": "D. E. Partin, M. O'Keeffe and R. B. Von Dreele, J. Appl. Cryst. 27 (1994) 581, doi:10.1107/S0021889893008672",
+   "need": "D positions and anisotropic displacements of Mg(OD)2 (neutron TOF) and the temperature: its COD entry 6000566 has no atom sites. A second neutron source of the uij shapes, and the D site model (on or off the 3-fold axis).",
+   "open_access": false
+  },
+  {
+   "search": "H/D isotope effects in brucite at low temperatures, Chakoumakos Horita Garlea",
+   "publication": "B. C. Chakoumakos, J. Horita and V. O. Garlea, Am. Mineral. 98 (2013) 1, doi:10.2138/am.2013.4202",
+   "need": "displacement parameters of Mg(OH)2 and Mg(OD)2 at several low temperatures (neutron): the dynamic part of the msd per site against the VDOS, and the static part of the Mg and O Ueq of Desgranges et al. 1996.",
+   "open_access": false
+  },
+  {
+   "search": "High-temperature neutron diffraction study of deuterated brucite, Xu Zhao Hickmott Lane Vogel Zhang Daemen",
+   "publication": "H. Xu, Y. Zhao, D. D. Hickmott, N. J. Lane, S. C. Vogel, J. Zhang and L. L. Daemen, Phys. Chem. Minerals 40 (2013) 799, doi:10.1007/s00269-013-0614-4",
+   "need": "displacement parameters of Mg(OD)2 from room temperature up to dehydration (neutron): msd against the VDOS above 293 K, and the temperature range of the phase.",
+   "open_access": false
   }
  ],
  "questions": [

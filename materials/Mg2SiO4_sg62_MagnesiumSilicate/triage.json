@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Structure: the file uses the e = 1 refinement of Yamazaki and Toraya 1999 (COD 9015658), with Si-O 1.601-1.628 Aa (mean 1.614) and Uiso 0.011-0.014 Aa^2. The e = e0 refinement of the same data (COD 9014297), the single-crystal refinements (Fujino et al. 1981, Takeuchi et al. 1984) and DFT all give Si-O 1.612-1.656 Aa (mean 1.635). Bragg cross sections change by 1.4% on average (folder).",
+  "Strongly anisotropic sites treated as isotropic: Mg1 0.65 to 0.72 and O1, O3 0.5 to 0.7 in Takeuchi et al. 1984 (X-ray, 298 K), Kirfel et al. 2005 and phonondb (threshold 0.05). The Bragg effect is small (0.18% on average, folder).",
+  "VDOS (phonondb 2018 with OCLIMAX, grid from 15 meV) is about 2% too soft: msd 7-9% above converged phonopy on the same entry, harmonic Cv 11% above measured Cp at 100 K. A secondary issue.",
+  "The material has been worked on (material.toml with patchid 26): the folder proposes Fujino et al. 1981 (COD 9016385) with uij from phonondb, which fixes the first two points, and keeps the VDOS (the current phonondb curves as an option for the maintainer). Little work is left for 5.0.0: papers and a recheck against process.md."
+ ],
+ "problems": [
+  {
+   "what": "The cited refinement is the inferior of two in Yamazaki and Toraya 1999: Si-O bonds about 0.02 Aa short.",
+   "evidence": "Own distance calculation: COD 9015658 (cited, 'Note: e = 1') Si-O 1.601, 1.613 (2x), 1.628 Aa, mean 1.614. COD 9014297 (same paper and cell, 'Note: e = eo') 1.612, 1.635 (2x), 1.656, mean 1.635. COD 9016385 (Fujino et al. 1981) 1.614, 1.637 (2x), 1.655, mean 1.636. Uiso of COD 9015658 are 0.0113-0.0143 Aa^2, of COD 9014297 0.0063-0.0084, of Fujino 0.0039-0.0057."
+  },
+  {
+   "what": "Density 3.2195 g/cm3 from the Rietveld cell, 0.24% below the single-crystal cell of Fujino et al. (3.2271).",
+   "evidence": "Own calculation from the cells (V 290.27 against 289.58 Aa^3). Takeuchi et al. 1984 289.24, Kirfel et al. 2005 289.53, Hazen 1976 289.51 Aa^3 (COD). Effect on the macroscopic cross section 0.24%: negligible."
+  },
+  {
+   "what": "No uij although several sites are strongly anisotropic.",
+   "evidence": "matutils.anisotropy of measured uij (COD 9013093, 9007377, 9013639) and of phonondb mp-2895 at 293 K: up to 0.70-0.72 (Mg1), see anisotropy."
+  },
+  {
+   "what": "VDOS slightly too soft (OCLIMAX processing of phonondb 2018, grid starts at 15.0 meV, E^2 below).",
+   "evidence": "msd at 293.15 K from the file (NCrystal): Mg 0.00574, Si 0.00398, O 0.00563 Aa^2. phonopy on phonondb mp-2895, converged (meshes for 80 and 100 Aa, 8x13x17 and 10x17x21, identical, freq_min 0.01 or 0.1 THz identical): Mg 0.00534, Si 0.00365, O 0.00528, so the file is 7.5%, 9.0% and 6.6% higher. Mean energies of the file 1-2% lower (38.8, 70.4, 60.1 against 39.6, 71.6, 61.0 meV). Harmonic Cv of the file against NIST-JANAF Mg-028 Cp per formula unit: 35.74 against 32.32 (+10.6%) at 100 K, 89.29 against 86.14 (+3.7%) at 200 K, 119.98 against 118.69 (+1.1%) at 298.15 K. phonopy gives +5.6%, +1.8% and +0.1%. Cv can not exceed Cp. Share of the DOS below 15 meV is close (Mg 2.1% file, 1.9% phonopy), so the softness is spread over the spectrum, not a low-energy artefact."
+  },
+  {
+   "what": "Header: title of the reference carries the COD note 'Note: e = 1', dead phonondb address, OCLIMAX paper given a third author (Kolesnikov), no mineral name (forsterite).",
+   "evidence": "Crossref 10.1107/S0021889898010206: title ends with 'least-squares fitting'. http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d002/mp-2895.html does not answer. Crossref 10.1021/acs.jctc.0c00569 has Cheng and Ramirez-Cuesta only (docs/ncmat_style.md). All fixed in the folder's proposal."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Strongly anisotropic in all measured sets and in DFT: Mg1 (M1, on an inversion centre) 0.65-0.72, O1 and O3 0.5-0.7, Mg2, Si and O2 0.2-0.45. Hushur et al. 2009 (hydrous forsterite study, anhydrous Fo100) is less anisotropic for Mg1 (0.37). Unusable: COD 9007377 O3 (not positive definite, known), Hazen 1976 COD 9000534/9000535 (garbled), Bostrom 1987 COD 9001096 (U about ten times too large, Mg1 Ueq half that of Mg2). The phonondb shapes used by the folder agree with Takeuchi et al. 1984 within 0.1 except Mg2 (0.21 against 0.33).",
+  "uij": [
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "Mg1", "anisotropy": 0.70 },
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "Mg2", "anisotropy": 0.33 },
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "Si", "anisotropy": 0.38 },
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "O1", "anisotropy": 0.54 },
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "O2", "anisotropy": 0.31 },
+   { "source": "COD 9013093 (Takeuchi et al. 1984, X-ray single crystal, 298 K)", "site": "O3", "anisotropy": 0.63 },
+   { "source": "COD 9007377 (Kirfel et al. 2005, synchrotron X-ray single crystal, temperature not given)", "site": "Mg1", "anisotropy": 0.72 },
+   { "source": "COD 9007377 (Kirfel et al. 2005, synchrotron X-ray single crystal, temperature not given)", "site": "Mg2", "anisotropy": 0.21 },
+   { "source": "COD 9007377 (Kirfel et al. 2005, synchrotron X-ray single crystal, temperature not given)", "site": "Si", "anisotropy": 0.39 },
+   { "source": "COD 9007377 (Kirfel et al. 2005, synchrotron X-ray single crystal, temperature not given)", "site": "O1", "anisotropy": 0.72 },
+   { "source": "COD 9007377 (Kirfel et al. 2005, synchrotron X-ray single crystal, temperature not given)", "site": "O2", "anisotropy": 0.43 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "Mg1", "anisotropy": 0.37 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "Mg2", "anisotropy": 0.18 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "Si", "anisotropy": 0.20 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "O1", "anisotropy": 0.53 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "O2", "anisotropy": 0.31 },
+   { "source": "COD 9013639 (Hushur et al. 2009, X-ray single crystal, anhydrous Fo100, room temperature)", "site": "O3", "anisotropy": 0.52 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "Mg1", "anisotropy": 0.65 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "Mg2", "anisotropy": 0.21 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "Si", "anisotropy": 0.32 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "O1", "anisotropy": 0.59 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "O2", "anisotropy": 0.40 },
+   { "source": "phonondb mp-2895 (PBEsol, phonopy, 293 K, mesh 10x17x21)", "site": "O3", "anisotropy": 0.56 }
+  ]
+ },
+ "dynamics": "VDOS per element from phonondb (2018 entry of mp-2895) processed with OCLIMAX by K. Ramic, grid from 15.0 to 128 meV, E^2 below. msd at 293.15 K (NCrystal): Mg 0.00574, Si 0.00398, O 0.00563 Aa^2. phonopy on the current phonondb mp-2895 (no imaginary modes), converged with mesh (80 and 100 Aa give the same, 20 Aa gives 4% less): Mg 0.00534, Si 0.00365, O 0.00528, so the file is 7-9% higher. Measured Ueq means (X-ray): Fujino et al. 1981 Mg 0.00563, Si 0.00385, O 0.00530 (temperature not in COD), Takeuchi et al. 1984 (298 K) 0.00671, 0.00469, 0.00662, so they do not decide between the two. Harmonic Cv of the file is above NIST-JANAF Cp by 10.6% at 100 K, 3.7% at 200 K and 1.1% at 298.15 K (phonopy: 5.6%, 1.8%, 0.1%): the file is too soft by about 2% in phonon energy, the current phonondb curves less so.",
+ "validation": [
+  { "data": "heat capacity and entropy", "source": "NIST-JANAF table Mg-028 (Mg2SiO4, forsterite)", "access": "open" },
+  { "data": "uij at 298 K and up to 1873 K (X-ray single crystal)", "source": "COD 9013093 to 9013101 (Takeuchi et al. 1984)", "access": "open" },
+  { "data": "Ueq (X-ray single crystal)", "source": "COD 9016385 (Fujino et al. 1981)", "access": "open" },
+  { "data": "uij (synchrotron X-ray single crystal, O3 unusable)", "source": "COD 9007377 (Kirfel et al. 2005)", "access": "open" },
+  { "data": "uij (X-ray single crystal, anhydrous and hydrous forsterite)", "source": "COD 9013639 to 9013641 (Hushur et al. 2009)", "access": "open" },
+  { "data": "phonon density of states (inelastic neutron scattering, powder), dispersion and specific heat", "source": "Rao et al., Phys. Chem. Miner. 16 (1988), doi:10.1007/BF00201334", "access": "paper" },
+  { "data": "total cross section", "source": "EXFOR: none. Searched all processes and energies for MG2SIO4, MG2-SI-O4, FORSTERIT, OLIVIN, MAGNESIUM.?SILICATE, \\bMG.?SI.?O, and N,TOT for 12-MG-CMP (three single points: Rayburn 1965, Koester 1979 MgSO4) and 14-SI-CMP (none)", "access": "open" }
+ ]
+}

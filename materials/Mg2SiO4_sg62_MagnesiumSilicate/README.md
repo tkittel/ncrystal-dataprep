@@ -4,7 +4,9 @@
 
 - **Structure replaced**: the old file had a Rietveld refinement of
   Yamazaki and Toraya 1999 (COD 9015658), from a study of site occupancies
-  in (Mg,Mn)2SiO4, with Si-O distances of 1.601-1.628 Aa (mean 1.614). The
+  in (Mg,Mn)2SiO4, with Si-O distances of 1.601-1.628 Aa (mean 1.614). It
+  is their "e = 1" refinement. Their other one ("e = eo", COD 9014297) has
+  Si-O 1.612-1.657 Aa (mean 1.635) and Uiso 0.006-0.008 Aa^2. The
   new file has the single-crystal X-ray refinement of Fujino et al. 1981
   (COD 9016385), converted from Pbnm to Pnma (62:abc): a=10.1902,
   b=5.9783, c=4.7534 Aa, Si-O 1.614-1.655 Aa (mean 1.636). Density from
@@ -32,7 +34,9 @@
 | new file | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | 0.18% (0.00% without uij) |
 
 The review finding is confirmed: the old Si-O distances are about 0.02
-Aa short compared with every single-crystal refinement and with DFT.
+Aa short compared with every single-crystal refinement and with DFT. This
+holds only for the "e = 1" refinement of Yamazaki and Toraya. Their "e =
+eo" refinement (COD 9014297) has a mean of 1.635 Aa.
 Other room temperature cells agree with Fujino's within 0.3% in volume:
 Smyth and Hazen 1973 (COD 9000319) 290.3, Hazen 1976 (COD 9000535) 289.5
 Aa^3, and the molar volume of Robie and Hemingway 1995 (43.65 cm3)
@@ -50,8 +54,9 @@ NIST-JANAF has 2171K.
   (y,z,x) of Pbnm.
 - COD 9015658: S. Yamazaki, H. Toraya, J. Appl. Cryst. 32, 51 (1999).
   Old file, compared.
-- COD 9013093: Y. Takeuchi, in "Materials Science of the Earth's
-  Interior", ed. I. Sunagawa (1984), p. 191, 298K. Compared.
+- COD 9013093: Y. Takeuchi, T. Yamanaka, N. Haga, M. Hirano, in
+  "Materials Science of the Earth's Interior", ed. I. Sunagawa (1984), pp.
+  191-231, 298K. Compared.
 - COD 9007377: A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005),
   synchrotron single crystal. Not usable: U23 of O3 is -0.01044 Aa^2
   with U22=0.00599 and U33=0.00468, which is not positive definite, so
@@ -110,6 +115,9 @@ off-diagonal uij of O gives deviations of 17.
 | S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (R&H) |
 
 The measured values are the means of Ueq over all atoms of an element.
+The phonopy column uses the 9x13x17 mesh and is about 1.7% low: converged
+values (meshes 8x13x17 and 10x17x21 agree) are 0.00534, 0.00365 and
+0.00528 Aa^2.
 Kirfel et al. give 7-16% lower ones (temperature not stated).
 
 ![VDOS](results/plots/vdos.svg)
@@ -148,8 +156,8 @@ capacity and the phonondb VDOS curves.
   (1981), https://doi.org/10.1107/S0567740881003506, COD 9016385.
 - S. Yamazaki, H. Toraya, J. Appl. Cryst. 32, 51 (1999),
   https://doi.org/10.1107/S0021889898010206, COD 9015658.
-- Y. Takeuchi, in Materials Science of the Earth's Interior, ed. I.
-  Sunagawa (1984), p. 191, COD 9013093.
+- Y. Takeuchi, T. Yamanaka, N. Haga, M. Hirano, in Materials Science of
+  the Earth's Interior, ed. I. Sunagawa (1984), pp. 191-231, COD 9013093.
 - A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005), COD 9007377.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table

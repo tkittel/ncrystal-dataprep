@@ -19,6 +19,24 @@
    "search": "Sodalite: High-temperature structures obtained from synchrotron radiation and Rietveld refinements, Hassan Antao Parise",
    "publication": "I. Hassan, S. M. Antao and J. B. Parise, Am. Mineral. 89 (2004) 359, doi:10.2138/am-2004-2-315",
    "need": "displacements at 301K (COD 9003318), used to choose the new VDOS curves, in particular the implausibly small Uiso of O (0.0024 Aa^2)"
+  },
+  {
+   "search": "Sodalite Na4Si3Al3O12Cl: structure and ionic mobility at high temperatures by neutron diffraction, McMullan Ghose Haga Schomaker",
+   "publication": "R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52 (1996) 616, doi:10.1107/S0108768196004132",
+   "need": "anisotropic displacements (Uij) of all sites from single crystal neutron diffraction, at room temperature and above (COD 2101556 has positions only): to settle the shape of the O ellipsoid, where COD 9013320 (anisotropy 1.60) and phonondb (1.03) disagree by 55-60 degrees in orientation, and the msd per element against the VDOS curves",
+   "open_access": false
+  },
+  {
+   "search": "The crystal structures of sodalite-group minerals, Hassan Grundy",
+   "publication": "I. Hassan and H. D. Grundy, Acta Cryst. B 40 (1984) 6, doi:10.1107/S0108768184001683",
+   "need": "anisotropic displacements of sodalite from single crystal X-ray diffraction (R 0.017, COD 1000028 has positions only): a second measured shape of the O ellipsoid, and the msd per element",
+   "open_access": false
+  },
+  {
+   "search": "Structural observation of photochromism, Armstrong Weller",
+   "publication": "J. A. Armstrong and M. T. Weller, Chem. Commun. (2006) 1094, doi:10.1039/b517715d",
+   "need": "probe (neutron or X-ray), temperature and sample of the refinement of COD 7113331 (white hackmanite), whose anisotropic O agrees with phonondb (axes 13-26 degrees apart) but not with COD 9013320",
+   "open_access": false
   }
  ],
  "questions": [

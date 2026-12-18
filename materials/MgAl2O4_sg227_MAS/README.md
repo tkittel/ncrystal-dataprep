@@ -20,13 +20,14 @@
 Confirmed: COD 5000120 (Yamanaka 1983, "Thermal movement of atoms in the
 spinel structure", a=8.2065 Aa, u=0.3855) is not compatible: Bragg cross
 sections 5.9% apart, the cell 1.6% larger than the room temperature
-measurements (8.080-8.085 Aa). The entry gives no temperature. It may be
-a high temperature structure. The cited source is fine: Ishii, Hiraishi
+measurements (8.080-8.085 Aa). It is the 1660C structure of Table 1 of
+the paper (a=8.2065(12) Aa, u=0.3855(1)). The cited source is fine: Ishii, Hiraishi
 and Yamanaka 1982 (COD 9005767), the stoichiometric MgO.Al2O3 sample of
 their solid solution study, a=8.0806 Aa, u=0.3873 (origin choice 1),
 density 3.5818 g/cm3 (the CIF has 3.582). The anisotropic U of that CIF
-(0.076-0.110 Aa^2) are about 15 times too large to be U (the review noted
-this too): listed in UPSTREAM_ERRORS.md, not used. The phase range 0 to
+(0.076-0.110 Aa^2) are exactly 10 times the U from the 20C beta of
+Yamanaka 1983, Table 1 (same a and u, before TDS correction), with the sign
+of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The phase range 0 to
 2408K agrees with NIST-JANAF (melting at 2408K).
 
 ## Sources
@@ -100,6 +101,9 @@ softer:
 | Al | 0.00365 | 0.00342 | 0.00335 Aa^2 | 51.43 | 51.72 meV |
 | O | 0.00435 | 0.00404 | 0.00397 Aa^2 | 61.82 | 62.16 meV |
 
+The phonopy column (mesh 17x17x17) is not converged: extrapolated in
+1/mesh it equals the phonondb curve column.
+
 ![VDOS](results/plots/vdos.svg)
 
 Measured Uiso at room temperature: Carbonin et al. (X-ray) Mg 0.0049, Al
@@ -140,7 +144,8 @@ of atoms and the phonondb VDOS curves.
 - M. Ishii, J. Hiraishi, T. Yamanaka, Phys. Chem. Miner. 8, 64 (1982),
   https://doi.org/10.1007/BF00309015
 - P. Carbonin, F. Martignago, G. Menegazzo, A. Dal Negro, Phys. Chem.
-  Miner. 29, 503 (2002), COD 9007115.
+  Miner. 29, 503 (2002), https://doi.org/10.1007/s00269-002-0262-6,
+  COD 9007115.
 - R. C. Peterson, G. A. Lager, R. L. Hitterman, Am. Mineral. 76, 1455
   (1991), COD 9001364.
 - A. Togo, phonondb, mp-3536,

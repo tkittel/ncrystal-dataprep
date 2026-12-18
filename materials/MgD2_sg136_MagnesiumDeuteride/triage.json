@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Wrong cell: the file has a=4.5618, c=3.0205 Aa (COD 2310000), which is the cell of MgH2 (COD 4124639, a=4.5168) with two digits swapped, not that of the cited paper (abstract: a=4.5025, c=3.0123 Aa, as in COD 2310994). Density 1.497 g/cm3 is 2.9% low against the paper (1.541), or 1.6% low against the newer neutron cell of Schimmel et al. 2005 (1.522), so the macroscopic cross section is low by as much, and Bragg edges are off by up to 1.3%.",
+  "Both sites strongly anisotropic in every source (phonondb at 293 K: D 0.96, Mg 0.55, measured 0.68 to 1.10), but the file has no uij.",
+  "The folder has already done the work (cell from COD 2310994, uij from phonondb, VDOS kept, reference typos fixed). Open there: COD 4111967 (Schimmel et al. 2005, neutron, MgD1.95) was missed. Its cell (V 61.83 Aa^3) is 1.2% larger than the adopted one (61.07) and larger than MgH2 (61.62), against the README's unsourced argument that deuterides have smaller cells. Its Mg-D distances (194.6, 196.3 pm) fit the Kohlmann et al. 2008 values (194.8, 195.1) worse than the adopted cell (194.8, 194.8). Bortz et al. 1999 and Schimmel et al. 2005 requested to settle the cell.",
+  "Not a density-only case: the cell also shifts the Bragg edges, and the missing uij matter independently."
+ ],
+ "problems": [
+  {
+   "what": "Cell of MgH2 (with a typo) instead of that of MgD2.",
+   "evidence": "COD 2310000: a=4.5618(5), c=3.0205(5) Aa, named 'Magnesium hydride', aniso loop labelled H not D. Abstract of Zachariasen et al. 1963 (OpenAlex): 'tetragonal with a=4.5025, c=3.0123'. COD 2310994 (same paper) has that cell. Volume 62.857 against 61.067 Aa^3 (paper) or 61.828 (COD 4111967). Mg-D distances of the file 196.8 (x2) and 196.5 pm (x4), against 194.8(2) and 195.1(1) pm at ambient pressure (Kohlmann et al. 2008, as quoted in the folder, paper requested)."
+  },
+  {
+   "what": "Strongly anisotropic sites treated as isotropic.",
+   "evidence": "Eigenvalues of U at 293 K from phonondb mp-23710 with D mass (mesh 19x19x27, as in the folder): D 0.0142, 0.0166, 0.0356 Aa^2 (largest perpendicular to the plane of the three Mg neighbours), Mg 0.0075, 0.0102, 0.0132 Aa^2. COD 4111967 (neutron) has the same order of axes for both sites."
+  },
+  {
+   "what": "Reference typos and dated header.",
+   "evidence": "'doi: 10. 1103/RevModPhys.73.515' (stray space), 'arXiv:0012092v1' (is cond-mat/0012092), 'Q. J. Phys.: Condens. Matter' (is J. Phys.: Condens. Matter). The VDOS (Campi and Bernasconi) has no publication of its own. Old tool name ncrystal_onlinedb2ncmat."
+  },
+  {
+   "what": "Measured uij of COD 2310000 not physical (no problem of the file, which does not use them).",
+   "evidence": "Ueq D 0.0069 and Mg 0.0053 Aa^2, below the zero-point msd of the file's own VDOS for D (0.0146 Aa^2), Mg U33 0.0020 below the Mg zero-point msd (0.0036), and far below the 293 K msd (D 0.0207, Mg 0.0103). Their D axis order differs from phonondb and COD 4111967."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Strongly anisotropic in all sources (threshold 0.05). Measured: COD 4111967 (Schimmel et al. 2005, neutron powder, MgD1.95, temperature not in the CIF) agrees with phonondb on the order of the axes of both sites, with larger magnitudes (nanostructured, catalysed sample, Ueq Mg 0.017, D 0.027 Aa^2). COD 2310000 (Zachariasen et al. 1963, neutron, 298 K, D labelled H) is unphysically small and disagrees on the D axis order. COD 4111966 (MgD1.29, same paper as 4111967) has a non-positive-definite Mg U and is unusable. phonondb converged: anisotropy D 0.983, 0.974, 0.970, 0.966, 0.964 and Mg 0.562, 0.560, 0.556, 0.555, 0.554 for meshes 9x9x13 to 37x37x53.",
+  "uij": [
+   { "source": "phonondb mp-23710 (PBEsol, D mass, 293 K, mesh 37x37x53)", "site": "D", "anisotropy": 0.964 },
+   { "source": "phonondb mp-23710 (PBEsol, D mass, 293 K, mesh 37x37x53)", "site": "Mg", "anisotropy": 0.554 },
+   { "source": "COD 4111967, Schimmel et al. 2005 (neutron, MgD1.95, temperature not given)", "site": "D", "anisotropy": 1.104 },
+   { "source": "COD 4111967, Schimmel et al. 2005 (neutron, MgD1.95, temperature not given)", "site": "Mg", "anisotropy": 0.677 },
+   { "source": "COD 2310000, Zachariasen et al. 1963 (neutron, 298 K, unphysically small)", "site": "D", "anisotropy": 0.776 },
+   { "source": "COD 2310000, Zachariasen et al. 1963 (neutron, 298 K, unphysically small)", "site": "Mg", "anisotropy": 0.945 }
+  ]
+ },
+ "dynamics": "VDOS per element from DFPT (PBE, Quantum ESPRESSO, D. Campi and M. Bernasconi), no publication of its own, not processed with OCLIMAX. msd at 293 K from the file (NCrystal, reproduced by own integration): D 0.0207, Mg 0.0103 Aa^2. phonondb mp-23710 (MgH2, PBEsol, H mass set to D, no imaginary modes, freq_min 0.05 THz, unchanged with 0.2 THz): D 0.02182, 0.02201, 0.02212, 0.02220, 0.02225 and Mg 0.01000, 0.01019, 0.01030, 0.01038, 0.01043 Aa^2 for meshes 9x9x13 to 37x37x53, extrapolated in 1/mesh D 0.0224, Mg 0.0106. The file is 7.5% (D) and 3% (Mg) below. Harmonic Cv of the file's VDOS per MgD2: 14.4, 31.7, 44.6 J/(mol K) at 100, 200, 298 K, phonondb 14.9, 32.3, 44.8. No measured heat capacity of MgD2 found (NIST-JANAF has MgH2 only, H-056: 12.77, 25.28, 35.33, where phonondb with the H mass gives 13.09, 26.23, 35.99), so that check is open.",
+ "validation": [
+  { "data": "total cross sections of MgD2 in EXFOR: none. Searched (any process) \\bMGD2\\b, MG-?D, MAGNESIUM.*DEUTER, DEUTERIDE, \\bMGH2\\b, MAGNESIUM.*HYDR, 12-MG-CMP: only unrelated entries. So the epithermal check of the scattering lengths is not possible on this material.", "source": "EXFOR (2026-09-08)", "access": "open" },
+  { "data": "neutron powder refinement of MgD1.95 with anisotropic U, cell a=4.52026(6), c=3.02593(6) Aa", "source": "COD 4111967 (Schimmel et al., J. Am. Chem. Soc. 127 (2005) 14348, doi:10.1021/ja051508a)", "access": "paper" },
+  { "data": "cell of Mg(D0.9H0.1)2 and D position (neutron)", "source": "COD 2310994 and the abstract of Zachariasen et al., Acta Cryst. 16 (1963) 352, doi:10.1107/S0365110X63000967", "access": "paper" },
+  { "data": "Mg-D distances of alpha-MgD2 at ambient pressure (neutron)", "source": "H. Kohlmann et al., Z. Kristallogr. 223 (2008) 706, doi:10.1524/zkri.2008.1126", "access": "paper" },
+  { "data": "alpha-MgD2 at ambient pressure (neutron powder), if given", "source": "M. Bortz et al., J. Alloys Compd. 287 (1999) L4, doi:10.1016/S0925-8388(99)00028-6", "access": "paper" },
+  { "data": "total cross sections of MgH2 at 20 and 293 K (same structure type and force constants, H instead of D)", "source": "J. R. Granada et al., J. Neutron Res. 23 (2021) 167, doi:10.3233/JNR-210013", "access": "open" },
+  { "data": "heat capacity of MgD2", "source": "none found (NIST-JANAF, Crossref, December 2026)", "access": "paper" }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Wrong cell: c = 3.0159 Aa is a misprint (digits swapped) of 3.0519 Aa in Table 1 of Baur and Khan (1971), copied by COD 9007534. Density 3.212 instead of 3.175 g/cm3 (+1.2%, so the macroscopic cross section is 1.2% high everywhere), and Bragg edges of reflections with l>0 up to 1.2% short in wavelength ((101) at 5.051 instead of 5.093 Aa). Not only a density error.",
+  "F site strongly anisotropic (anisotropy 0.86 from single crystal neutron uij, 0.90 phonondb), Mg moderately (0.44 neutron, 0.34 phonondb), both treated as isotropic. Effect on Bragg cross sections about 1% (folder README).",
+  "The material has been worked on: the folder (patchid 3, not yet ready_for_review, six papers still wanted) corrects c, adds phonondb uij (shapes confirmed by the neutron uij), lists F at the CIF position and fixes the header, keeping the VDOS curves. Curation for 5.0.0 mostly means finishing and signing off that work.",
+  "VDOS (OCLIMAX of 2018 phonondb): F msd 6% above converged phonopy on the current phonondb entry, Mg unchanged. Measurements pull both ways (neutron Ueq 16 to 23% lower, long-wavelength cross section of Barker et al. 2008 6% higher), so no VDOS change is shown to be needed."
+ ],
+ "problems": [
+  {
+   "what": "c = 3.0159 Aa instead of 3.0519 Aa (density +1.2%, wrong Bragg edges for l>0).",
+   "evidence": "Baur and Khan, Acta Cryst. B 27 (1971) 2133: Table 1 prints 3.0159 but its own c/a 0.66040 and Table 5 (c = 3.0519(1), V = 65.18 Aa^3) need 3.0519. Baur, Acta Cryst. B 32 (1976) 2200: a = 4.6213(1), c = 3.0519(1). Vidal et al., Acta Cryst. A 37 (1981) 826: c = 3.045(3). COD 9007434, 9009075: 3.052. mp-1249: 3.0478. The file's c/a 0.6526 against 0.656 to 0.661 for all others. NCrystal gives 3.2124 g/cm3 for the file, 3.1745 with c = 3.0519 (Koester et al. 1979 samples 3.172 to 3.176 g/cm3, EXFOR 21660010). Already in UPSTREAM_ERRORS.md."
+  },
+  {
+   "what": "Anisotropic F and Mg sites without uij.",
+   "evidence": "Single crystal neutron uij (Vidal-Valat et al. 1979, quoted in Table 2 of Vidal et al. 1981): F U11 0.0087, U33 0.0062, U12 -0.0034, anisotropy 0.86. phonondb mp-1249 (phonopy, 41x41x61 mesh, 293 K): F 0.00966, 0.00715, -0.00398 at (x,x,0), anisotropy 0.90, Mg 0.34. The X-ray values of Vidal et al. 1981 agree with the neutron ones (F 0.84, Mg 0.41)."
+  },
+  {
+   "what": "Header outdated or wrong in details.",
+   "evidence": "phonondb address phonondb.mtl.kyoto-u.ac.jp no longer resolves (folder README). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) given a third author, Kolesnikov, and no DOI. Baur and Khan cited without journal. Names the tool ncrystal_onlinedb2ncmat, which no longer exists. F listed at (.1972,.8028,1/2), not at the CIF representative (.3028,.3028,0). COD 1526229 (high pressure study, cell 0.5% smaller, pressure not in the entry) in the compatible list. File name misspells Fluoride (in FILE_NAMES.md)."
+  },
+  {
+   "what": "VDOS: F msd above phonopy on the same phonondb entry (OCLIMAX), and harmonic Cv above measured Cp at 100 K.",
+   "evidence": "msd at 293 K: file F 0.00945, Mg 0.00614 Aa^2 (NCrystal). phonopy on phonondb mp-1249 (Born charges, freq_min 0.05 THz, no imaginary modes, msd linear in 1/mesh from 33 to 49 points along a, independent of freq_min from 0.01 to 0.2 THz): F 0.00883, Mg 0.00607 at 49x49x73, extrapolated 0.00889 and 0.00613. So F +6%, Mg +0.2%. Harmonic Cv of the file per mol of atoms 7.75, 16.45, 20.31 J/(mol K) at 100, 200, 298.15 K against NIST-JANAF F-072 Cp/3 7.24, 16.27, 20.52 (+7.0%, +1.1%, -1.0%). phonopy on phonondb: +5.3%, +0.5%, -1.3%. Cv above Cp at 100 K points to too much low-energy weight in both, while Barker et al. 2008 need about 8% more inelastic scattering at 293 K. Not settled, so a remark rather than a shown error."
+  }
+ ],
+ "anisotropy": {
+  "summary": "F strongly anisotropic (largest displacement along [1-10] for F at (x,x,0), perpendicular to the apical Mg-F bond), Mg moderately. Single crystal neutron and X-ray uij and phonondb agree on the shapes. The X-ray uij of COD 9007534 are weaker (only U11 and U12 refined from 49 hk0 reflections, U33 from an isotropic B and computed with the misprinted c), those of Baur 1976 nearly isotropic (re-refinement of old structure factors). Only COD 9007534 among the five COD MgF2 entries (checked live on the qiserver.ugr.es mirror) has uij.",
+  "uij": [
+   {
+    "source": "Vidal-Valat et al. 1979 (neutron single crystal, temperature not given), via Vidal et al. 1981 Table 2",
+    "site": "F",
+    "anisotropy": 0.864
+   },
+   {
+    "source": "Vidal-Valat et al. 1979 (neutron single crystal, temperature not given), via Vidal et al. 1981 Table 2",
+    "site": "Mg",
+    "anisotropy": 0.444
+   },
+   {
+    "source": "Vidal et al. 1981 (X-ray single crystal, 300 K)",
+    "site": "F",
+    "anisotropy": 0.835
+   },
+   {
+    "source": "Vidal et al. 1981 (X-ray single crystal, 300 K)",
+    "site": "Mg",
+    "anisotropy": 0.408
+   },
+   {
+    "source": "COD 9007534 (Baur and Khan 1971, X-ray hk0 film data, room temperature)",
+    "site": "F",
+    "anisotropy": 0.459
+   },
+   {
+    "source": "COD 9007534 (Baur and Khan 1971, X-ray hk0 film data, room temperature)",
+    "site": "Mg",
+    "anisotropy": 0.194
+   },
+   {
+    "source": "Baur 1976 Table 4 (X-ray, re-refinement, room temperature)",
+    "site": "F",
+    "anisotropy": 0.029
+   },
+   {
+    "source": "Baur 1976 Table 4 (X-ray, re-refinement, room temperature)",
+    "site": "Mg",
+    "anisotropy": 0.026
+   },
+   {
+    "source": "Vidal et al. 1981, lattice dynamics (shell model fitted to inelastic neutron data)",
+    "site": "F",
+    "anisotropy": 1.03
+   },
+   {
+    "source": "Vidal et al. 1981, lattice dynamics (shell model fitted to inelastic neutron data)",
+    "site": "Mg",
+    "anisotropy": 0.438
+   },
+   {
+    "source": "phonondb mp-1249 (PBEsol, phonopy 41x41x61, 293 K)",
+    "site": "F",
+    "anisotropy": 0.902
+   },
+   {
+    "source": "phonondb mp-1249 (PBEsol, phonopy 41x41x61, 293 K)",
+    "site": "Mg",
+    "anisotropy": 0.339
+   }
+  ]
+ },
+ "dynamics": "VDOS curves by K. Ramic with OCLIMAX from the 2018 phonondb entry mp-1249 (phonopy). msd at 293 K from the file: F 0.00945, Mg 0.00614 Aa^2. phonopy on the current phonondb entry (Born charges, no imaginary modes, freq_min 0.05 THz): F 0.00872, 0.00880, 0.00883 and Mg 0.00605, 0.00605, 0.00607 at 25x25x37, 41x41x61, 49x49x73, linear in 1/mesh, extrapolated F 0.00889, Mg 0.00613: the file is 6% high for F (OCLIMAX, as in STATUS.md), equal for Mg. Harmonic Cv against NIST-JANAF F-072 (low-temperature Cp from the adiabatic calorimetry of Todd 1949, 54 to 296 K, per the JANAF text read from the page image): +7.0%, +1.1%, -1.0% at 100, 200, 298 K (phonondb +5.3%, +0.5%, -1.3%). F mean kinetic energy of the file (own integration) 29.6, 36.4, 44.2, 54.0 meV at 100, 200, 280, 370 K against the NCS values of Simoni et al. 2025 (MgF2-AlF3 composite) 27(4), 36(4), 44(5), 57(5). Neutron single crystal Ueq (Vidal-Valat et al. 1979) are 16% (F) and 23% (Mg) below the file at 293 K, the Rietveld u2 of Simoni et al. 2025 for F close to the file from 200 K up, and the long-wavelength single crystal cross section of Barker et al. 2008 6% above the file at 293 K (2.058(42) against 1.939 b/nm per MgF2 for lambda 0.8 to 2.0 nm, own NCrystal calculation).",
+ "validation": [
+  {
+   "data": "total cross section per MgF2 of powder at 1.26 and 5.19 eV, 10.68(3) and 10.71(2) b against 10.67 b from NCrystal (-0.1%, -0.4%). The F values derived from them (EXFOR 21660016, Mg assumed 3.421 b) are 3.630(16) and 3.646(10) b free against 3.623 b in NCrystal: the element data are fine",
+   "source": "EXFOR 21660011, 21660016 (Koester, Knopf, Waschkowski, Z. Phys. A 292 (1979) 95)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section per MgF2 of powder at 0.676 meV, 2.3(1) b against 2.17 b (temperature not given)",
+   "source": "EXFOR 21660023 (Koester et al. 1979)",
+   "access": "open"
+  },
+  {
+   "data": "single crystal total cross section at 77, 293, 373, 523 K, 0.1 to 2 nm: long-wavelength slopes and a fit (Table 3) in numbers, the curves only in figures",
+   "source": "Barker et al., J. Appl. Cryst. 41 (2008) 1003, doi:10.1107/S0021889808032858",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity 0 to 1536 K (low temperatures from Todd 1949, 54 to 296 K)",
+   "source": "NIST-JANAF table F-072",
+   "access": "open"
+  },
+  {
+   "data": "measured Cp points 54 to 296 K",
+   "source": "Todd, J. Am. Chem. Soc. 71 (1949) 4115, doi:10.1021/ja01180a068",
+   "access": "paper"
+  },
+  {
+   "data": "single crystal uij: X-ray at 300 K, neutron, lattice dynamics (Table 2)",
+   "source": "Vidal et al., Acta Cryst. A 37 (1981) 826, doi:10.1107/S0567739481001824",
+   "access": "open"
+  },
+  {
+   "data": "single crystal neutron uij with their temperature",
+   "source": "Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584, doi:10.1107/S0567740879007184",
+   "access": "paper"
+  },
+  {
+   "data": "F mean kinetic energy from neutron Compton scattering (Table V) and Rietveld u2 (Table VI), 10 to 370 K, on a sintered MgF2-AlF3 composite. Transmission of MgF2 0.6 meV to 1 keV only in figures",
+   "source": "Simoni et al., J. Chem. Phys. 163 (2025) 164503, doi:10.1063/5.0294270 (CC BY-NC-ND)",
+   "access": "open"
+  },
+  {
+   "data": "measured phonon dispersion (inelastic neutron scattering)",
+   "source": "Almairac and Benoit, J. Phys. C 7 (1974) 2614, Kahn et al. 1968 (IAEA symposium)",
+   "access": "paper"
+  },
+  {
+   "data": "EXFOR searched (any process): \\bMGF2\\b, MG-?F-?2, MAGNESIUM.?FLUOR, 9-F-CMP, 12-MG-CMP. Only Koester et al. 1979 (21660009 to 21660023) is MgF2, no transmission sets",
+   "source": "EXFOR (2026-09-08)",
+   "access": "open"
+  }
+ ]
+}

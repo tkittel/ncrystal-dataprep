@@ -11,9 +11,15 @@
    "need": "structure used and its Ueq (msd comparison: Mg 0.00563, Si 0.00385, O 0.00530 Aa^2), taken from COD 9016385: temperature and refinement"
   },
   {
-   "search": "Takeuchi 1984 Materials Science of the Earth's Interior",
-   "publication": "Y. Takeuchi, in Materials Science of the Earth's Interior, ed. I. Sunagawa (1984), p. 191 (COD 9013093)",
+   "search": "Takeuchi Yamanaka Haga Hirano 1984 Materials Science of the Earth's Interior",
+   "publication": "Y. Takeuchi, T. Yamanaka, N. Haga, M. Hirano, in Materials Science of the Earth's Interior, ed. I. Sunagawa (1984), pp. 191-231 (COD 9013093)",
    "need": "anisotropic displacements at 298K used in the msd comparison (Mg 0.00671, Si 0.00469, O 0.00662 Aa^2, 19-25% above Fujino et al.), taken from COD 9013093"
+  },
+  {
+   "search": "Lattice dynamics and inelastic neutron scattering from forsterite, Mg2SiO4: phonon dispersion relation, density of states and specific heat, Rao Chaplot Choudhury Ghose Hastings Corliss Price",
+   "publication": "K. R. Rao, S. L. Chaplot, N. Choudhury, S. Ghose, J. M. Hastings, L. M. Corliss, D. L. Price, Phys. Chem. Miner. 16 (1988), doi:10.1007/BF00201334",
+   "need": "measured phonon density of states (inelastic neutron scattering, powder) and specific heat, numerical if tabulated: to choose between the VDOS of the file (msd 7-9% above phonopy, Cv 11% above JANAF Cp at 100 K) and the current phonondb curves",
+   "open_access": false
   }
  ],
  "questions": [

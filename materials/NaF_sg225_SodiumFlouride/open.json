@@ -29,6 +29,12 @@
    "search": "High-pressure stability relations, crystal structures, and physical properties of perovskite and post-perovskite of NaNiF3, Shirako Shi Aimi Mori Kojitani Yamaura Inaguma Akaogi",
    "publication": "Y. Shirako et al., J. Solid State Chem. 191 (2012) 167, doi:10.1016/j.jssc.2012.03.004 (COD 1562978)",
    "need": "Uiso of Na and F at 300K (0.005(3), 0.012(5) Aa^2), the only measured displacements compared, taken from COD: how the NaF was measured and refined"
+  },
+  {
+   "search": "Compilation of temperature factors of cubic compounds, Butt Bashir Khan",
+   "publication": "N. M. Butt, J. Bashir and M. N. Khan, Acta Cryst. A49 (1993) 171, doi:10.1107/S0108767392006974",
+   "need": "recommended B of Na and F in NaF at room temperature, if listed: to check the msd of the VDOS curves (file Na 0.0126, F 0.0121 Aa^2 at 293K, converged phonopy on phonondb 0.0115, 0.0114)",
+   "open_access": false
   }
  ],
  "questions": [

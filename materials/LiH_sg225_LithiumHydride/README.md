@@ -32,7 +32,7 @@ was done (D replaced by H). LiH has a slightly larger cell than LiD
 | COD 2102764 (Wu et al. 2007, LiD, old file) | 4.0735(10) |
 | COD 1010895 (Zintl and Harder 1935, LiH) | 4.085(1) |
 | COD 9008668 (Wyckoff 1963, LiH) | 4.0271 |
-| NASA TM X-483 (Smith and Miser 1963), measured at room temperature (from Messer's survey) | 4.0834(5) |
+| NASA TM X-483 (Smith and Miser 1963), from Messer 1960, who cites Staritzky and Walker 1956 | 4.0834(5) |
 | NASA TM X-483, Table II-IV, 25C (density 0.775 g/cm3) | 4.083 |
 | mp-23703 (Materials Project) | 4.0172 |
 | phonondb mp-23703 (PBEsol) | 3.9762 |

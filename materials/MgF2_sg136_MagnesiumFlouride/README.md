@@ -47,7 +47,7 @@ of MgF2:
    of that table (0.66040) and Table 5 of the paper (c=3.0519(1), V=65.18
    Aa^3) need c=3.0519, as does the later refinement of Baur (1976): a=
    4.6213(1), c=3.0519(1) Aa, F x=0.30293(6). Vidal et al. (1981) have
-   a=4.628(5), c=3.045(3) Aa, x=0.3032(2) (neutron).
+   a=4.628(5), c=3.045(3) Aa (X-ray), x=0.3032(2) (neutron).
 4. Simoni et al. 2025 (Rietveld of neutron powder data) give a density of
    3.17 g/cm3 for their MgF2.
 
@@ -145,7 +145,9 @@ agree with those of the current phonondb entry, analysed here with phonopy
 | Mg | 0.00614 | 0.00614 | 0.00595 Aa^2 | 42.06 | 42.44 meV |
 | F | 0.00945 | 0.00891 | 0.00872 Aa^2 | 37.45 | 37.80 meV |
 
-(msd from NCrystal for the curves, and directly from phonopy.)
+(msd from NCrystal for the curves, and directly from phonopy.) The phonopy
+column (mesh 17x17x27) is not converged: extrapolated in 1/mesh (up to
+49x49x73) it gives Mg 0.00613, F 0.00889 Aa^2, so the file's F is 6% high.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -161,7 +163,8 @@ Vidal et al. (1981) at 300K (neutron: F 0.0079, Mg 0.0047, X-ray: F
 file at 300K (F 0.0096, Mg 0.0063), those of Baur (1976, X-ray: F 0.0103,
 Mg 0.0076) 9% and 24% above. The msd of F from the Rietveld refinements of
 Simoni et al. (neutron
-powder diffraction, 10 to 370K) is close to both curves from 200K up: the
+diffraction on a sintered MgF2-AlF3 composite, 10 to 370K, Table VI does
+not say which phase) is close to both curves from 200K up: the
 file is 2-3% off at 200 to 280K and 6-8% high at 320 and 370K, the
 phonondb curve 4-9% low at 200 to 280K and within 1% at 320 and 370K
 (0.0089 Aa^2 at 280K: file 0.0091, phonondb 0.0086). Below 200K the

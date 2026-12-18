@@ -34,8 +34,9 @@ Cryst. 16, 352 (1963). Its cell is not that of the paper:
    in its `_chemical_name_systematic`, and fails to load in strict CIF mode
    (anisotropic displacements for a label "H" which is not a site).
 3. With the old cell MgD2 is 2.0% larger than MgH2, with the new one 0.9%
-   smaller. Deuterides normally have slightly smaller cells than hydrides
-   (less zero-point motion).
+   smaller. But Schimmel et al. 2005 (COD 4111967, neutron, MgD1.95)
+   give a=4.52026, c=3.02593 Aa (61.83 Aa^3), 1.2% above the new cell and
+   above MgH2, so the choice of cell is open (see open.json).
 4. Kohlmann et al. (2008) give Mg-D distances at ambient pressure of
    194.8(2) pm (x2) and 195.1(1) pm (x4). The new structure gives 194.9 and
    194.8 pm, the old one 196.8 and 196.5 pm:
@@ -60,7 +61,8 @@ MgH2 (COD 4124639) and DFT (mp-23710), while the old one was outside both:
 ![Structures compared](results/plots/structures.svg)
 
 **uij**: no measured anisotropic displacements of MgD2 were found (COD
-2310000 has Uiso only, and the full text of the 1963 paper was not seen).
+2310000 has them only for a label "H" which is not a site, and the full
+text of the 1963 paper was not seen).
 They are calculated (`scripts/phonons.py`) with phonopy from the PBEsol
 phonons of MgH2 (mp-23710) in phonondb, with the mass of D, at 293K, on
 an odd Gamma-centred mesh of 19x19x27 (no imaginary modes). The phonondb
@@ -119,7 +121,8 @@ https://arxiv.org/abs/2103.09145 (for MgH2_sg136_MagnesiumHydride).
 
 - W. H. Zachariasen, C. E. Holley, J. F. Stamper, Acta Cryst. 16, 352
   (1963), https://doi.org/10.1107/S0365110X63000967
-- F. H. Ellinger et al., J. Am. Chem. Soc. 77, 2647 (1955), MgH2.
+- F. H. Ellinger et al., J. Am. Chem. Soc. 77, 2647 (1955),
+  https://doi.org/10.1021/ja01614a094, MgH2.
 - H. Kohlmann, Y. Zhao, M. F. Nicol, J. McClure, "The crystal structure of
   alpha-MgD2 under high pressure by neutron powder diffraction", Z.
   Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126

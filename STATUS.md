@@ -78,9 +78,12 @@ and `open.json` of each material).
     in CeO2, 9 to 12% for KF, 5 to 14% for CaH2, 5 to 12% for CaO, 7 to 9%
     for AlN, NaCl, GaN and Li2O, 20% for Sr in SrH2, 13 to 17% for TlBr,
     20 to 30% for Th3N4, 3 to 4% for ZnF2, 10 to 14% for BeF2, 19 to 40%
-    for aragonite, 5 to 14% for LiF, 9 to 13% for HfO2. Not all are
-    affected: 2 to 4% for BaF2, LaBr3 and Be3N2. Three causes: spurious
-    peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr), a grid that starts
+    for aragonite, 5 to 14% for LiF, 9 to 13% for HfO2, 18 to 33% for
+    sodalite, 6 to 9% for NaF, 7 to 9% for Mg2SiO4, 7 to 8% for MgAl2O4,
+    6% for F in MgF2, 16% (H) and 27% (Li) for LiH, 12% for Lu in Lu2O3
+    (which still fits Cp better than phonondb). Not all are
+    affected: 2 to 4% for BaF2, LaBr3, Be3N2 and PbF2. Three causes: spurious
+    peaks at low energy (GaSe, MgO, Lu2SiO5, AgBr, LiH), a grid that starts
     high, filled with E^2 below (CaF2 15.6 meV, AlN 23.2 meV, Al4C3 16.5
     meV, CaO 15 meV, CeO2 11.5 meV, grid starts 0.7 to 31.5 meV, median
     6), and no correction for the LO-TO splitting of ionic crystals (CaO,

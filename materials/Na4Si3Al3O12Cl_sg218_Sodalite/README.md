@@ -158,10 +158,11 @@ curves.
 
 - S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby, Can. Mineral.
   46, 1501 (2008), https://doi.org/10.3749/canmin.46.5.1501
-- I. Hassan, S. M. Antao, J. B. Parise, Am. Mineral. 89, 359 (2004), COD
-  9003318 and 9003323.
-- J. J. McMullan, S. Ghose, N. Haga, V. Schomaker, Acta Cryst. B 52, 616
-  (1996), COD 2101556.
-- I. Hassan, H. D. Grundy, Acta Cryst. B 40, 6 (1984), COD 1000028.
+- I. Hassan, S. M. Antao, J. B. Parise, Am. Mineral. 89, 359 (2004),
+  https://doi.org/10.2138/am-2004-2-315, COD 9003318 and 9003323.
+- R. K. McMullan, S. Ghose, N. Haga, V. Schomaker, Acta Cryst. B 52, 616
+  (1996), https://doi.org/10.1107/S0108768196004132, COD 2101556.
+- I. Hassan, H. D. Grundy, Acta Cryst. B 40, 6 (1984),
+  https://doi.org/10.1107/S0108768184001683, COD 1000028.
 - A. Togo, phonondb, mp-23145,
   https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159

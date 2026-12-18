@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Strongly anisotropic sites treated as isotropic: single crystal neutron uij at 298 K (Desgranges et al. 1996, Table 2) give Mg 1.09, H 0.79, O 0.63 (threshold 0.05), at 70 K 0.82, 0.72, 0.77, and the powder neutron data of the file's own source (COD 9006330) give H 1.00. Adding them changes the Bragg cross section by about 3% (mean, README of the folder) but the total scattering cross section only by 0.6% rms (1.2% max, 0.5 to 10 Aa, 293.15 K), as H incoherent scattering dominates.",
+  "VDOS curves too soft, which matters more: msd at 293.15 K (NCrystal 4.4.7) H 0.0638, O 0.0102, Mg 0.0094 Aa^2, 1.15 to 1.35x (H) and 1.3 to 1.45x (O, Mg) phonopy on the same phonondb entry, and the rise from 70 to 298 K is 3.2x (H) and 1.9 to 2.0x (O, Mg) the measured one. The harmonic Cv of the curves exceeds the NIST-JANAF Cp (H-057) by 18% at 100 K and 4% at 200 K, which is impossible. Swapping in the (unstable) phonondb curves alone changes the total scattering cross section by 3.1% rms (5.3% max) and the inelastic part by 10% rms at 293.15 K.",
+  "Structure fine: cell, sites, composition and density (2.3628 g/cm3) are those of COD 9006330 (Catti et al. 1995, neutron powder, ambient pressure), within about 2% (Bragg) of the single crystal neutron data of Desgranges et al. 1996.",
+  "Header: phase range '0 to 623K' unsupported (NIST-JANAF H-057, Mg-008, H-064: Gibbs energy of Mg(OH)2 -> MgO + H2O(g) at 1 bar +5.99 kJ/mol at 500 K, -8.37 at 600 K, zero near 542 K), reference without journal or DOI (Phys. Chem. Minerals 22 (1995) 200, doi 10.1007/BF00202300) and with the COD sample note in its title, dead phonondb address, OCLIMAX paper with a third author (Kolesnikov), line 30 of 81 characters, 'converted with ncrystal_onlinedb2ncmat' is history, title without the mineral name brucite.",
+  "State of the material folder (material.toml with patchid 36, neither ready_for_review nor signed_off): it adds the Desgranges 1996 uij on the Catti sites and fixes the header (phase range, references), and the new header says the curves are too soft. It keeps the VDOS curves: both phonondb calculations (P-3m1 and C2) are unstable and give nearly the same H msd as the old curves. Its papers_wanted (INS of Pelah 1965, Baddour-Hadjean 1995, Chakoumakos 1997, and Catti 1995 for the temperature) are not yet in. So the uij and header part is ready to finish, but the dynamics part needs a decision (keep the flagged curves for 5.0.0, or a stable calculation validated against INS and the measured msd)."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves too soft, at low energy above all.",
+   "evidence": "Harmonic Cv of the file per mol Mg(OH)2 at 100, 200, 298.15 K: 25.60, 59.15, 77.02 J/(K mol), NIST-JANAF H-057 Cp 21.62, 56.87, 77.25 (Cv 18% and 4% above Cp at 100 and 200 K). msd (NCrystal 4.4.7) at 70 and 298 K: H 0.0321, 0.0646, O 0.0045, 0.0103, Mg 0.0037, 0.0096 Aa^2. Desgranges et al. 1996 single crystal neutron Ueq at 70 and 298 K: H 0.0280, 0.0383, O 0.0065, 0.0094, Mg 0.0065, 0.0096, so the rise from 70 to 298 K (free of static parts) is 0.0325 against 0.0103 (H), 0.0058 against 0.0029 (O), 0.0059 against 0.0031 (Mg). Catti et al. 1995 (powder neutron): H Ueq 0.0314, O 0.0053, Mg 0.0055 (file 2.0x, 1.9x, 1.7x)."
+  },
+  {
+   "what": "Strongly anisotropic Mg, O and H sites without uij.",
+   "evidence": "Desgranges et al. 1996, Table 2 (one H site), eigenvalues at 298 K: Mg 0.0061, 0.0061, 0.0165, O 0.0074, 0.0074, 0.0133, H 0.0181, 0.0484, 0.0484 Aa^2 (anisotropy 1.09, 0.63, 0.79). Same shapes at 70 K and in COD 9006330 (H 1.00) and phonondb (Mg elongated along c, H flattened in the layer plane). Effect on the total scattering cross section small (0.6% rms at 293.15 K), on Bragg peaks about 3%."
+  },
+  {
+   "what": "Curves (OCLIMAX on phonondb mp-30247 of 2015) above phonopy on the current phonondb entry, which is itself unstable.",
+   "evidence": "Curves start at 11.0 meV (E^2 below). phonondb mp-30247 (P-3m1, PBEsol, c 4.552 Aa, 4.6% below the measured one), symmetrised force constants, 293.15 K, meshes 11x11x7 to 41x41x25: H 0.049 to 0.056 (freq_min 0.5 THz) or 0.045 to 0.048 (1.0 THz), O 0.0074 to 0.0078, Mg 0.0065 to 0.0071 Aa^2, not converged with the mesh. 1806 of 273885 modes imaginary at 31x31x19, lowest -5.48 THz (H off the 3-fold axis). phonondb mp-626143 (C2) nearly the same (H 0.048 to 0.057). File/phonondb: H 1.15 to 1.35, O 1.31 to 1.38, Mg 1.33 to 1.45. Fits the OCLIMAX finding of STATUS.md, but here the force constants are unreliable too, and the H msd of phonondb is still 1.3 to 1.5x the measured Ueq. Materials Project has no phonons for mp-30247 or mp-626143."
+  },
+  {
+   "what": "Header errors and outdated parts.",
+   "evidence": "Phase range '0 to 623K': decomposition near 542 K under 1 bar of water vapour from the Delta-f G columns of NIST-JANAF H-057, Mg-008, H-064. http://phonondb.mtl.kyoto-u.ac.jp/ph20151124/d030/mp-30247.html does not answer (now https://mdr.nims.go.jp/datasets/0cd371ad-3813-43ea-ba14-8aae0c0872b0). OCLIMAX reference lists Kolesnikov (Crossref: Cheng and Ramirez-Cuesta only). 'Catti, M., et al. (1995)' without journal or DOI, title with the COD note 'Sample: at P=0.0001GPa'. Line 30 has 81 characters. COD 9006330, COD 1000054 and mp-30247 are cited and right."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Mg (1a, -3m.), O and H (2d, 3m.), H on the 3-fold axis in the file. All neutron data with uij agree on the shapes: Mg elongated along c, O mildly so, H flattened in the layer plane. Desgranges et al. 1996 single crystal (natural crystal, no extinction correction, 82 reflections) 298 K: Mg 1.09, O 0.63, H 0.79, 70 K: 0.82, 0.77, 0.72. With H split over three 6i sites (Table 4, Cartesian from U11=U22, U12, U13=-U23) H 0.84 (298 K), 1.28 (70 K). Catti et al. 1995 (COD 9006330, powder neutron, Mg and O isotropic) H 1.00. No Mg(OD)2 entry with uij found in COD: COD 6000566 (Partin et al. 1994, neutron TOF) has no atom sites, COD 9001586 (Parise et al. 1994, 0.4 GPa) Uiso only. phonondb (unstable, imaginary modes left out, 293.15 K, freq_min 0.5 to 1.0 THz) gives the same axes but H 1.10 to 1.20, Mg 0.53 to 0.69, O 0.03 to 0.10.",
+  "uij": [
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 298 K, one H site)", "site": "Mg", "anisotropy": 1.087 },
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 298 K, one H site)", "site": "O", "anisotropy": 0.63 },
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 298 K, one H site)", "site": "H", "anisotropy": 0.791 },
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 70 K, one H site)", "site": "Mg", "anisotropy": 0.82 },
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 70 K, one H site)", "site": "O", "anisotropy": 0.773 },
+   { "source": "Desgranges et al. 1996 Table 2 (neutron single crystal, 70 K, one H site)", "site": "H", "anisotropy": 0.722 },
+   { "source": "Desgranges et al. 1996 Table 4 (neutron single crystal, 298 K, H split over 6i)", "site": "H (split)", "anisotropy": 0.838 },
+   { "source": "Desgranges et al. 1996 Table 4 (neutron single crystal, 70 K, H split over 6i)", "site": "H (split)", "anisotropy": 1.282 },
+   { "source": "COD 9006330, Catti et al. 1995 (neutron powder, ambient pressure, temperature not given, Mg and O isotropic)", "site": "H", "anisotropy": 1.004 },
+   { "source": "phonondb mp-30247 (PBEsol, P-3m1, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "Mg", "anisotropy": 0.66 },
+   { "source": "phonondb mp-30247 (PBEsol, P-3m1, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "O", "anisotropy": 0.07 },
+   { "source": "phonondb mp-30247 (PBEsol, P-3m1, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "H", "anisotropy": 1.15 },
+   { "source": "phonondb mp-626143 (PBEsol, C2, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "Mg", "anisotropy": 0.66 },
+   { "source": "phonondb mp-626143 (PBEsol, C2, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "O", "anisotropy": 0.08 },
+   { "source": "phonondb mp-626143 (PBEsol, C2, unstable, 293.15 K, mesh 41x41x25, freq_min 0.5 THz)", "site": "H", "anisotropy": 1.15 }
+  ]
+ },
+ "dynamics": "VDOS per element by K. Ramic with phonopy and OCLIMAX from phonondb mp-30247 (version of 2015-11-24), curves from 11.0 meV (E^2 below). msd at 293.15 K (NCrystal 4.4.7): H 0.0638, O 0.0102, Mg 0.0094 Aa^2. phonondb mp-30247 as now published (P-3m1, PBEsol, symmetrised force constants) has imaginary modes down to -5.48 THz and its msd does not converge with the mesh (11x11x7 to 41x41x25): H 0.049 to 0.056, O 0.0075 to 0.0078, Mg 0.0067 to 0.0071 with freq_min 0.5 THz, H 0.045 to 0.048 with 1.0 THz. phonondb mp-626143 (C2) is nearly the same. Materials Project has no phonons for either. Measured: Desgranges et al. 1996 Ueq 298 K H 0.0383, O 0.0094, Mg 0.0096, 70 K 0.0280, 0.0065, 0.0065 (Mg and O hold a temperature-independent part of about 0.0035, see the folder's README), Catti et al. 1995 H 0.0314, O 0.0053, Mg 0.0055. So the file's H msd is 1.7 to 2.0x the measured Ueq, and its 70 to 298 K rise 3.2x the measured one. Harmonic Cv of the file per mol Mg(OH)2 at 100, 200, 298.15 K: 25.60, 59.15, 77.02 J/(K mol), NIST-JANAF H-057 Cp 21.62, 56.87, 77.25: Cv exceeds Cp by 18% at 100 K and 4% at 200 K. No stable phonon calculation is known: settling the dynamics needs one, checked against the INS spectra and the temperature series of the displacements requested.",
+ "validation": [
+  { "data": "neutron single crystal uij of all sites at 298 and 70 K (one-site and split H), cells at both temperatures", "source": "Desgranges et al., Acta Cryst. B 52 (1996) 82, Tables 1, 2, 4", "access": "open" },
+  { "data": "neutron powder positions, Uiso of Mg and O, uij of H at ambient pressure", "source": "COD 9006330 (Catti et al. 1995)", "access": "open" },
+  { "data": "heat capacity and entropy of Mg(OH)2, 0 to 1000 K, and the decomposition temperature (with Mg-008, H-064)", "source": "NIST-JANAF table H-057", "access": "open" },
+  { "data": "Mg(OD)2 neutron TOF structure (D positions and displacements), COD entry has no atom sites", "source": "Partin et al., J. Appl. Cryst. 27 (1994) 581", "access": "paper" },
+  { "data": "Mg(OH)2 and Mg(OD)2 structures and displacements at low temperatures", "source": "Chakoumakos et al., Am. Mineral. 98 (2013) 1", "access": "paper" },
+  { "data": "Mg(OD)2 structure and displacements from 15 to 300 K, INS spectrum of Mg(OH)2 at 15 K", "source": "Chakoumakos et al., J. Phys. Chem. B 101 (1997) 9458", "access": "paper" },
+  { "data": "Mg(OD)2 neutron structure and displacements at high temperature", "source": "Xu et al., Phys. Chem. Minerals 40 (2013) 799", "access": "paper" },
+  { "data": "INS spectra of Mg(OH)2 (and Ca(OH)2, Ca(OD)2)", "source": "Pelah et al., J. Chem. Phys. 43 (1965) 1864", "access": "paper" },
+  { "data": "total cross section: none found in EXFOR (searched MG(OH)2, MG(OH), MG(OD), BRUCIT, MGO2H2, MG-O2-H2, MAGNESIUM HYDROX, HYDROXID, 12-MG-CMP (only MgO and MgSO4), 1-H-CMP and 8-O-CMP with MG, any process)", "source": "EXFOR", "access": "open" }
+ ]
+}

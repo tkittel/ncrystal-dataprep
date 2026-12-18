@@ -46,7 +46,7 @@ At 293.15K, all with the dynamics of the new file:
 | COD 2101438 (Desgranges 1996, neutron, 298K, H split) | 3.148 4.779 | 41.01 | 2.3612 | 2.097, 0.956 | 1.91% |
 | COD 2101439 (Desgranges 1996, neutron, 70K, H split) | 3.145 4.740 | 40.60 | 2.3851 | 2.093, 0.957 | 2.35% |
 | COD 1000054 (Zigan and Rothbauer 1967) | 3.142 4.766 | 40.75 | 2.3767 | 2.099, 0.995 | 2.97% |
-| mp-30247 (relaxed, 3x larger cell, H off the axis) | 5.4438 4.6131 | 78.77 | 2.4590 | 2.090, 0.964 | 5.29% |
+| mp-30247 (relaxed, 2x larger cell, H off the axis) | 5.4438 4.6131 | 78.77 | 2.4590 | 2.090, 0.964 | 5.29% |
 
 ![Structures compared](results/plots/structures.svg)
 

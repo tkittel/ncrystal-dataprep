@@ -258,10 +258,11 @@ def msd_at( f, t ):
 
 def plot_msd( plt ):
     # msd against the Rietveld refinements of M. Simoni et al., J. Chem.
-    # Phys. 163 (2025) 164503, Table VI (u2, F in MgF2, neutron powder
-    # diffraction), the single crystal Ueq of Vidal et al. 1981 (X-ray at
-    # 300K and neutron, plotted at 300K) and Baur 1976 (X-ray, room
-    # temperature, plotted at 293K), and the Ueq of the COD entries.
+    # Phys. 163 (2025) 164503, Table VI (u2 from neutron diffraction on a
+    # sintered MgF2-AlF3 composite, phase not stated), the single crystal
+    # Ueq of Vidal et al. 1981 (X-ray at 300K and neutron, plotted at 300K)
+    # and Baur 1976 (X-ray, room temperature, plotted at 293K), and the Ueq
+    # of the COD entries.
     simoni = ( ( 10, 56 ), ( 50, 52 ), ( 100, 56 ), ( 150, 64 ), ( 200, 72 ),
                ( 250, 81 ), ( 280, 89 ), ( 320, 96 ), ( 370, 108 ) )
     T = np.linspace( 10, 600, 60 )

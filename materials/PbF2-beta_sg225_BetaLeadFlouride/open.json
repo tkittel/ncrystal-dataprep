@@ -9,6 +9,36 @@
    "search": "Synthesis and characterization of mixed fluorides with PbF2 and ScF3, Achary Tyagi",
    "publication": "S. N. Achary and A. K. Tyagi, Powder Diffraction 20 (2005) 254, doi:10.1154/1.1948391",
    "need": "the measurement temperature of the cell of synthetic beta-PbF2 (a=5.9397 Aa, COD 9014557, the cell of the file), not checked"
+  },
+  {
+   "search": "Temperature variation of phonon frequency distribution in the fast ion conductor lead fluoride, Dickens Hutchings Suck",
+   "publication": "M. H. Dickens, M. T. Hutchings and J.-B. Suck, Solid State Commun. 34 (1980) 559, doi:10.1016/0038-1098(80)90151-9",
+   "need": "the measured phonon frequency distribution of PbF2 (tables, energies of the peaks, resolution, temperatures), to test the VDOS curves, in particular the Pb peak near 6 to 7 meV",
+   "open_access": false
+  },
+  {
+   "search": "Inelastic neutron scattering study of the phonon dispersion relation of PbF2 at 10K, Dickens Hutchings",
+   "publication": "M. H. Dickens and M. T. Hutchings, J. Phys. C 11 (1978) 461, doi:10.1088/0022-3719/11/3/009",
+   "need": "measured phonon frequencies (tables) and any force-constant model fitted to them, to compare with phonondb",
+   "open_access": false
+  },
+  {
+   "search": "Investigation of anion disorder in PbF2 at high temperatures by neutron diffraction, Dickens Hayes Hutchings Smith",
+   "publication": "M. H. Dickens, W. Hayes, M. T. Hutchings and C. Smith, J. Phys. C 15 (1982) 4043, doi:10.1088/0022-3719/15/19/006",
+   "need": "measured Debye-Waller factors (msd) of Pb and F against temperature, the lowest temperatures most, to test the msd of the VDOS curves",
+   "open_access": false
+  },
+  {
+   "search": "Neutron powder diffusion study of the fast-ion transition and specific heat anomaly in beta-lead fluoride, Goff Hayes Hull Hutchings",
+   "publication": "J. P. Goff, W. Hayes, S. Hull and M. T. Hutchings, J. Phys.: Condens. Matter 3 (1991) 3677, doi:10.1088/0953-8984/3/21/001",
+   "need": "lattice parameter and Debye-Waller factors of Pb and F against temperature from room temperature (cell at 293 K, msd)",
+   "open_access": false
+  },
+  {
+   "search": "Lead difluoride (PbF2) Debye temperature, heat capacity, density, melting point, Landolt-Bornstein",
+   "publication": "Landolt-Bornstein, Group III Condensed Matter, Lead difluoride (PbF2) Debye temperature, heat capacity, density, melting point, doi:10.1007/10681727_906",
+   "need": "measured heat capacity of beta-PbF2 below 298 K and its sources (JANAF has none for beta below 298 K), to check the harmonic Cv at 100 and 200 K",
+   "open_access": false
   }
  ]
 }

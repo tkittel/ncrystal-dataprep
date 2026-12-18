@@ -17,7 +17,7 @@
   },
   {
    "search": "Lattice dynamics of magnesium fluoride, Almairac Benoit",
-   "publication": "Almairac and Benoit, J. Phys. C 7 (1974) 2614",
+   "publication": "M. Almairac and C. Benoit, J. Phys. C 7 (1974) 2614-2629, doi:10.1088/0022-3719/7/15/011",
    "need": "measured phonon dispersion and lattice dynamics of MgF2, to check the VDOS curves (the neutron Ueq of Vidal-Valat et al. 1979 are 16% (F) and 23% (Mg) below the msd of the file at 293K)"
   },
   {
@@ -29,6 +29,12 @@
    "search": "X-ray diffraction and theoretical studies of the high-pressure structures and phase transitions in magnesium fluoride, Haines Léger Gorelli Klug Tse Li",
    "publication": "J. Haines et al., Phys. Rev. B 64 (2001) 134110, doi:10.1103/PhysRevB.64.134110 (COD 1526229)",
    "need": "pressure of the structure in COD 1526229 (not given in the entry, cell 0.5% smaller), which is kept in the compatible list"
+  },
+  {
+   "search": "Heat Capacities at Low Temperatures and Entropies of Magnesium and Calcium Fluorides, Todd",
+   "publication": "S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115-4116, doi:10.1021/ja01180a068",
+   "need": "measured Cp of MgF2 from 54 to 296 K (the low-temperature data of NIST-JANAF F-072): the harmonic Cv of the file's VDOS is 7% above the JANAF Cp at 100 K, which needs checking against the measured points",
+   "open_access": false
   }
  ],
  "questions": [

@@ -14,6 +14,26 @@
    "search": null,
    "publication": null,
    "need": "any measured total cross section of MgD2 (none in EXFOR, none found in the literature), for validation. Searched in December 2026 (Crossref, OpenAlex): nothing found."
+  },
+  {
+   "search": "Hydrogen Cycling of Niobium and Vanadium Catalyzed Nanostructured Magnesium, Schimmel Huot Chapon Tichelaar Mulder",
+   "publication": "H. G. Schimmel, J. Huot, L. C. Chapon, F. D. Tichelaar and F. M. Mulder, J. Am. Chem. Soc. 127 (2005) 14348, doi:10.1021/ja051508a",
+   "need": "the neutron refinement of MgD1.95 in COD 4111967 (a=4.52026(6), c=3.02593(6) Aa, D x=0.30436, anisotropic U for Mg and D): temperature, instrument, sample (ball-milled, Nb or V catalyst) and calibration, to judge its cell (volume 1.2% above that of Zachariasen et al. 1963) and the shape of its uij",
+   "open_access": false
+  },
+  {
+   "search": "Structure of the high pressure phase gamma-MgH2 by neutron powder diffraction, Bortz Bertheville Bottger Yvon",
+   "publication": "M. Bortz, B. Bertheville, G. Bottger and K. Yvon, J. Alloys Compd. 287 (1999) L4, doi:10.1016/S0925-8388(99)00028-6",
+   "need": "cell, D position and displacements of alpha-MgD2 at ambient conditions if given (neutron), to choose between the cells of Zachariasen et al. 1963 and Schimmel et al. 2005",
+   "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "any measured heat capacity of MgD2 (none in NIST-JANAF, which has MgH2 only, none found on Crossref in December 2026), to validate the VDOS"
   }
+ ],
+ "questions": [
+  "MgD2 cell: Zachariasen et al. 1963 (61.07 Aa^3, as in results/) or Schimmel et al. 2005 (COD 4111967, neutron, MgD1.95, 61.83 Aa^3)? The old file is wrong under either (density 2.9% or 1.6% low)."
  ]
 }

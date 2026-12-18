@@ -23,7 +23,14 @@
   {
    "search": "A survey report on lithium hydride, Messer",
    "publication": "C. E. Messer, A survey report on lithium hydride, Tufts University (1960), doi:10.2172/4062196 (the survey cited by NASA TM X-483)",
-   "need": "the measurement behind a=4.0834(5) Aa at room temperature, the cell of the file, known only as quoted by Smith and Miser 1963 (NASA TM X-483): its source and temperature"
+   "need": "the measurement behind a=4.0834(5) Aa, the cell of the file: read on OSTI, it cites Staritzky and Walker 1956 (its ref. 45) without a temperature",
+   "open_access": true
+  },
+  {
+   "search": "Crystallographic Data. 124. Lithium Hydride, LiH; 125. Lithium Deuteride, LiD, Staritzky Walker",
+   "publication": "E. Staritzky and D. I. Walker, Anal. Chem. 28 (1956) 1055, doi:10.1021/ac60114a043",
+   "need": "the source of a=4.0834(5) Aa of LiH (and 4.0684 Aa of LiD) as given by Messer 1960: temperature, method and units of the measurement, to cite it directly for the cell",
+   "open_access": false
   }
  ],
  "questions": [

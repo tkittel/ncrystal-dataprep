@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "Wrong cell: 10.4786 Aa is that of COD 1548517, measured at 1123.15 K (_cell_measurement_temperature of the CIF, block Lu2O3-Ar-850C of Pavlik et al. 2017). At 298 K a=10.393(2) Aa (Zeler et al. 2014, single crystal). Density 9.189 against 9.418 g/cm3 (2.4% low, macroscopic total cross section 2.1 to 2.5% low at 1 to 4 Aa), Bragg edges 0.82% long in wavelength, Bragg cross sections per atom 2.5% apart on average. Not the only problem.",
+  "Positions from the same 1123 K Rietveld refinement (O e.s.d. 0.013 to 0.016, negative Uiso): at the room temperature cell they give Lu(8b)-O 2.251 and Lu(24d)-O 2.183, 2.238, 2.279 Aa against 2.2392(18) and 2.1954, 2.2277, 2.2945(19) Aa of Zeler et al. (Table 2). Effect on Bragg cross sections 0.47% on average (with uij), small next to the cell.",
+  "Header out of date: ncrystal_onlinedb2ncmat, dead phonondb address, OCLIMAX paper with Kolesnikov as third author, no note on the Lu-176 resonance missed by the 1/v absorption (STATUS.md, all Lu files).",
+  "Anisotropy only moderate (phonondb: 8b 0.38, O 0.32, 24d 0.11, no measured uij), with 0.04 to 0.06% effect on Bragg cross sections (folder): not a reason by itself.",
+  "The folder (material.toml with patchid 12, not ready_for_review) already fixes cell, positions (mp-1427 scaled to 10.393 Aa, within 0.006 Aa of the distances of Zeler et al.), uij (phonondb shapes), phase limit and header, and keeps the VDOS: little work left beyond its papers_wanted (CSD 428012 coordinates of Zeler et al., Guzik et al. 2014, Konings et al. 2014) and two questions. Its README wrongly says the old file was 2.4% too dense (it was 2.4% too light)."
+ ],
+ "problems": [
+  {
+   "what": "Cell of 1123 K, not of room temperature (density 2.4% low)",
+   "evidence": "COD 1548517: a=10.4786(22) Aa, _cell_measurement_temperature 1123.15(50), other blocks of the paper COD 1548518 (1723 K, 10.5278) and 1548519 (2773 K, 10.5476). Zeler et al., Materials 7 (2014) 7059, Table 1: 10.393(2) Aa at 298(2) K. COD 1537844 (Bommer 1939): 10.396. NCrystal densities 9.1890 (file) and 9.4179 g/cm3 (folder file at 10.393). The thermal expansion implied, 1.0e-5/K, fits a high temperature cell, so not an error of COD."
+  },
+  {
+   "what": "Poor positions (high temperature Rietveld, large e.s.d.)",
+   "evidence": "COD 1548517: Lu2 x=-0.0325(7), O (0.391(15), 0.152(13), 0.382(16)), Uiso -0.058 to -0.14 Aa^2, GOF 7.9. Distances against Zeler et al. Table 2 off by 0.010 to 0.016 Aa at a=10.393, and Lu(8b)-O 2.251 differs from mean Lu(24d)-O 2.234, which are equal within 0.005 Aa in precise refinements of C-type oxides (folder README). File at room temperature cell against folder file: Bragg cross sections 0.47% apart on average (1.2% at most)."
+  },
+  {
+   "what": "Header out of date",
+   "evidence": "Cites ncrystal_onlinedb2ncmat (gone), http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d001/mp-1427.html does not resolve (curl, 2026-12-18), current entry https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d (HTTP 200). OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) listed with Kolesnikov (docs/ncmat_style.md). Phase limit 2760 K, Konings et al. 2014 give melting at 2762(15) K (as quoted by the folder, paper not obtained)."
+  },
+  {
+   "what": "1/v absorption of Lu misses the Lu-176 resonance at 0.141 eV (NCrystal, all Lu files, STATUS.md)",
+   "evidence": "Measured total cross section of Lu from oxide powders over NCrystal Lu (1/v capture 74 b at 2200 m/s plus free scattering 7.15 b): 1.01 to 1.04 at 0.0253 eV, 1.28 to 1.38 at 0.05 eV, 3.4 to 3.7 at 0.1 eV, 8.3 to 9.3 at 0.141 eV, 0.79 to 0.91 at 0.3 eV, 0.61 to 0.73 at 0.6 eV (EXFOR 21025004, 30224021, 14018002, 14018003). Not fixable in the data file."
+  },
+  {
+   "what": "Lu msd 12% above phonopy (OCLIMAX curve with grid from 8.5 meV, E^2 below), but heat capacity does not show the file too soft",
+   "evidence": "File at 293.15 K: Lu 0.003583, O 0.004873 Aa^2. phonopy on phonondb mp-1427 (no imaginary modes, freq_min 0.05 THz): Lu 0.003108, 0.003151, 0.003166, 0.003174, 0.003179, 0.003182 at 9, 17, 25, 33, 41, 49^3, extrapolated in 1/mesh 0.00320 (O 0.00470), so file +12% (Lu) and +3.6% (O). Harmonic Cv of the file against Cp of Justice et al. 1969 (Table II): -4.7% at 20 K, +1.4% at 30 K, +2.0% at 50 K, +0.6% at 100 K, -0.5% at 200 K, -1.3% at 298.15 K. Cv above Cp by 1.4 to 2% at 30 to 50 K (Cp error below 0.1% there) means slightly too much weight near 5 to 10 meV, while phonondb is 19% low at 20 K. No measured msd of Lu2O3 to decide. Minor."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Lu on 8b (-3) and 24d (2), O on 48e (1). No measured uij: COD has only Zachariasen 1927/28 (1010595, 1011281, I2_13), Bommer 1939 (1537844, no ADP) and Pavlik et al. 2017 (1548517 to 1548519, negative Uiso, 1123 to 2773 K). The single crystal refinements of Zeler et al. 2014 (CSD 428012) and Guzik et al. 2014 are not in COD (both in papers_wanted). AMCSD not tried (mirrored in COD). phonondb mp-1427 (PBEsol, phonopy, 293.15 K, 25^3, freq_min 0.05 THz): moderately anisotropic, 8b elongated along [111]. Same shapes as for Dy2O3, Ho2O3, Y2O3, Tm2O3 (folder), where the X-ray uij of Maslen et al. 1996 are more anisotropic (8b 0.52 to 0.62). Effect on Bragg cross sections 0.04 to 0.06% (folder).",
+  "uij": [
+   {
+    "source": "phonondb mp-1427 (PBEsol, phonopy, 293.15 K, 25^3 mesh)",
+    "site": "Lu 8b",
+    "anisotropy": 0.385
+   },
+   {
+    "source": "phonondb mp-1427 (PBEsol, phonopy, 293.15 K, 25^3 mesh)",
+    "site": "Lu 24d",
+    "anisotropy": 0.107
+   },
+   {
+    "source": "phonondb mp-1427 (PBEsol, phonopy, 293.15 K, 25^3 mesh)",
+    "site": "O 48e",
+    "anisotropy": 0.32
+   }
+  ]
+ },
+ "dynamics": "VDOS of K. Ramic (phonondb of 2018, mp-1427, OCLIMAX), grid 8.50 to 80.5 meV with E^2 below, mean energies Lu 17.83, O 53.07 meV. msd at 293.15 K in NCrystal: Lu 0.003583, O 0.004873 Aa^2. Current phonondb mp-1427 (PBEsol, primitive cell of 40 atoms, a=10.232 Aa, 1.5% below the measured cell, no imaginary modes, no Born charges): own chunked phonopy sums at 9 to 49^3 with freq_min 0.05 THz, Lu 0.003182 and O 0.004688 at 49^3, extrapolated in 1/mesh 0.00320 and 0.00470 (freq_min 0.02 THz: +0.0%, 0.2 THz: -1%). File +12% (Lu), +3.6% (O). Harmonic Cv per mol Lu2O3 against the measured Cp of Justice et al. 1969 (Table II, adiabatic calorimetry, Lu3+ has no crystal-field levels, so all lattice): -4.7% at 20 K, +2.0% at 50 K, +0.6% at 100 K, -0.5% at 200 K, -1.3% at 298.15 K, phonondb -19% at 20 K and -0.7% at 100 K (folder). NIST-JANAF has no Lu2O3 table. The file curves fit the calorimetry better than phonondb, so no VDOS change is needed for 5.0.0.",
+ "validation": [
+  {
+   "data": "Cp and S of Lu2O3, 5 to 350 K (adiabatic calorimetry, smoothed)",
+   "source": "Justice et al., J. Phys. Chem. 73 (1969) 333, doi:10.1021/j100722a010, Table II",
+   "access": "open"
+  },
+  {
+   "data": "Cp above 298.15 K, S(298.15 K), melting point",
+   "source": "Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256, Table 88",
+   "access": "paper"
+  },
+  {
+   "data": "Cell at 298 K and Lu-O distances (single crystal X-ray)",
+   "source": "Zeler et al., Materials 7 (2014) 7059, doi:10.3390/ma7107059, Tables 1 and 2",
+   "access": "open"
+  },
+  {
+   "data": "Coordinates and uij at 298 K (single crystal X-ray, deposited CIF)",
+   "source": "Zeler et al. 2014, CSD 428012",
+   "access": "paper"
+  },
+  {
+   "data": "Coordinates of two single crystals and a ceramic",
+   "source": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327, doi:10.1021/cg500225v",
+   "access": "paper"
+  },
+  {
+   "data": "Total cross section of Lu from Lu2O3 powders, O subtracted, 0.01 to 9.3 eV, barn per Lu atom (tests the 1/v absorption, not the VDOS nor the scattering length)",
+   "source": "EXFOR 21025004 (Brunner and Widder 1967)",
+   "access": "open"
+  },
+  {
+   "data": "Total cross section of Lu from Lu2O3 powders, 0.008 to 0.29 eV, barn per Lu atom",
+   "source": "EXFOR 30224021 (Zimmerman et al. 1967)",
+   "access": "open"
+  },
+  {
+   "data": "Total cross section of Lu from packed and pressed Lu2O3 powders, 0.008 to 4.6 eV, barn per Lu atom (O subtraction not stated)",
+   "source": "EXFOR 14018002, 14018003 (Young 1968, private communication)",
+   "access": "open"
+  },
+  {
+   "data": "Total cross section of natural and enriched Lu from oxide in nickel tubes, 0.012 to 0.95 eV (EXFOR flags the set as doubtful)",
+   "source": "EXFOR 21322002 (Baston et al., J. Nucl. Energy A 13 (1960) 35)",
+   "access": "open"
+  },
+  {
+   "data": "Lu2O3 phonons for comparison (no imaginary modes)",
+   "source": "phonondb mp-1427, https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d",
+   "access": "open"
+  }
+ ]
+}

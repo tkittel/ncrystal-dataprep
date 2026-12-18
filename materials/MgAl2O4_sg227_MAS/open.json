@@ -4,6 +4,17 @@
    "search": "Structure and lattice vibrations of Mg-Al spinel solid solution, Ishii Hiraishi Yamanaka",
    "publication": "M. Ishii, J. Hiraishi, T. Yamanaka, Phys. Chem. Miner. 8 (1982) 64, doi:10.1007/BF00309015",
    "need": "the displacements of the paper: COD 9005767 has U of 0.076-0.110 Aa^2 (see UPSTREAM_ERRORS.md), and the inversion of the sample"
+  },
+  {
+   "search": "Thermal movement of atoms in the spinel structure, Yamanaka",
+   "publication": "T. Yamanaka, Journal of the Mineralogical Society of Japan (Kobutsugaku Zasshi) 16 (1983) 221-231, doi:10.2465/gkk1952.16.221",
+   "need": "Tables 1 and 2: anisotropic beta_ij of MgAl2O4 (X-ray single crystal) at 20, 1230, 1390 and 1660 C, with and without TDS correction. The 20 C refinement (a=8.0806, u=0.3873) is that of COD 9005767, whose U are exactly 10 times these (and O U12 has the wrong sign). COD 5000120 is its 1660 C structure. Values read from the scanned table page",
+   "open_access": true
+  },
+  {
+   "search": "Heat capacities at low temperatures and entropies at 298.16 K of crystalline calcium and magnesium aluminates, King",
+   "publication": "E. G. King, J. Phys. Chem. 59 (1955) 218-219, doi:10.1021/j150525a005",
+   "need": "measured low temperature Cp of MgAl2O4 (sample, inversion), to check NIST-JANAF near 100 K: the harmonic Cv of the file is 10.8% above JANAF Cp at 100 K, that of phonondb 8.3%"
   }
  ],
  "questions": [

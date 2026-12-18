@@ -7,13 +7,13 @@
   },
   {
    "search": "Structural Investigations of Lu2O3 as Single Crystal and Polycrystalline Transparent Ceramic, Guzik Pejchal Yoshikawa Ito Goto Siczek Lis Boulon",
-   "publication": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327",
+   "publication": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327-3334, doi:10.1021/cg500225v",
    "need": "refined coordinates of their single crystals (a=10.364 and 10.403 Aa), to replace the DFT positions"
   },
   {
    "search": "Structure and thermal expansion of Lu2O3 and Yb2O3 up to the melting points, Pavlik Ushakov Navrotsky Benmore Weber",
    "publication": "A. Pavlik et al., J. Nucl. Mater. 495 (2017) 385, doi:10.1016/j.jnucmat.2017.08.031",
-   "need": "the temperature of COD 1548517 (a=10.4786 Aa at 1123K, cited by the old file, negative Uiso), and their room temperature cell"
+   "need": "their room temperature cell and positions (COD 1548517, cited by the old file, is their 1123K block, as its CIF says, with negative Uiso)"
   },
   {
    "search": "Brunner Widder 1964 Helvetica Physica Acta",
@@ -24,6 +24,12 @@
    "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
    "publication": "R. L. Zimmerman, L. Q. Amaral and R. Fulfaro et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5",
    "need": "sample and O subtraction of the total cross sections of Lu from Lu2O3 powders (EXFOR 30224021), used for the header note on the Lu-176 resonance"
+  },
+  {
+   "search": "The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides, Konings Benes Kovacs Manara Sedmidubsky Gorokhov Iorish Yungman Shenyavskaya Osina",
+   "publication": "R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
+   "need": "Lu2O3 (Table 88 and text): melting point 2762(15) K and absence of a C to B transition (upper limit of the phase in the header), Cp above 298.15 K and S(298.15 K), used by this folder but not among the papers obtained",
+   "open_access": false
   }
  ],
  "questions": [

@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "VDOS curves too soft (phonondb of 2018 with OCLIMAX, grid starting at 4.5 meV): msd at 293K 1.18-1.33 times phonopy on the current phonondb entry of the same compound (converged in mesh), and Al and Si 1.5 times the measured Ueq of COD 9013320. Changes the Debye-Waller factors, so Bragg and inelastic cross sections (the folder finds 3.7% mean difference in Bragg cross sections against the new curves).",
+  "O (24i, half of the atoms) is strongly anisotropic in all sources (1.03 phonondb, 1.17 COD 7113331, 1.60 COD 9013320), Na and Si moderately (0.12-0.40), but the file has no uij.",
+  "The folder is far along: it proposes the current phonondb VDOS, uij of Na, Si and O from phonondb (shape checked by structure factors), a corrected header and the COD 9013320 representative sites. Its numbers check out (msd, uij, density, site equivalence). Open there: the maintainer's decision on the new VDOS, and the heat capacity papers (Komada et al. 1995, Schliesser et al. 2017) for a calorimetric check. Added here: the neutron Uij of McMullan et al. 1996 to settle the O shape.",
+  "Header problems, minor: name line without formula or space group, structure cited as AMCSD 0006211 without address or DOI, COD 9003323 (543K) listed as compatible, dead phonondb address, OCLIMAX paper given a third author (Kolesnikov). All fixed in the folder's proposed file."
+ ],
+ "problems": [
+  {
+   "what": "VDOS curves too soft: msd at 293K too large by 18-33%",
+   "evidence": "msd of the file (NCrystal 4.4.7, 293.15K) Na 0.0194, Al 0.0076, Si 0.0073, O 0.0128, Cl 0.0275 Aa^2. phonopy on phonondb mp-23145 (no imaginary modes, freq_min 0.05 THz, meshes 9 to 13, extrapolated in 1/mesh): Na 0.0164, Al 0.0059, Si 0.0055, O 0.0102, Cl 0.0224 (mesh 13: 0.0163, 0.0058, 0.0054, 0.0101, 0.0223), ratios 1.18/1.29/1.33/1.25/1.23. Measured room temperature Ueq: COD 9013320 (Antao et al. 2008, X-ray powder) Na 0.0181, Al 0.0049, Si 0.0048, O 0.0106, Cl 0.0247. COD 7113331 (Armstrong and Weller 2006) Na 0.0198, Al 0.0041, Si 0.0067, O 0.0114, Cl 0.0273. Cause: grid starts at 4.5 meV, NCrystal fills E^2 below, plus smearing (the folder: 2.6 times the phonondb msd contribution below 5 meV)."
+  },
+  {
+   "what": "Harmonic heat capacity of the VDOS above that of phonopy at low temperature, measured Cp not yet checked",
+   "evidence": "Cv of the file's VDOS 382, 654, 811 J/K/mol (Na8Al6Si6O24Cl2) at 100, 200, 298.15K against 360, 637, 799 from phonopy on phonondb (mesh 11): +6.0%, +2.6%, +1.5%. No NIST-JANAF table. Komada et al. 1995 and Schliesser et al. 2017 not yet obtained (already in papers_wanted)."
+  },
+  {
+   "what": "Strongly anisotropic O site (and Na, Si) treated as isotropic",
+   "evidence": "Anisotropy of O: 1.03 (phonondb, 293K), 1.17 (COD 7113331), 1.60 (COD 9013320). The orientations of COD 7113331 and phonondb agree within 13-26 degrees, COD 9013320 is 54-61 degrees off and has a smallest msd of 0.0014 Aa^2 (no signed axis permutation of it matches the other two). Bragg cross sections change by 0.6% with the phonondb uij (folder)."
+  },
+  {
+   "what": "Header: incomplete or wrong references",
+   "evidence": "First line 'Sodalite.' without formula and space group. Structure cited as AMCSD 0006211 with no DOI or address (same data as COD 9013320, doi:10.3749/canmin.46.5.1501). COD 9003323 is Hassan et al. 2004 at 543.15K (a=8.91423 Aa). http://phonondb.mtl.kyoto-u.ac.jp/ unreachable (current: mdr.nims.go.jp dataset c191b6f9-8353-48db-9ec5-ba9d31d89159). OCLIMAX paper (doi:10.1021/acs.jctc.0c00569) given Kolesnikov as author."
+  }
+ ],
+ "anisotropy": {
+  "summary": "O (24i) strongly anisotropic in all sources (1.0-1.6), the shapes of COD 7113331 and phonondb agree, COD 9013320 differs. Na (8e, along [111]) 0.21-0.28 and Si (6d) 0.12-0.40 moderately, Al (6c) 0.02-0.03 nearly isotropic, Cl (2a, site symmetry 23) isotropic by symmetry. No neutron Uij in COD: COD 2101556 (McMullan et al. 1996, neutron) and 1000028 (Hassan and Grundy 1984) carry positions only, COD 4030251 (Weller and Wong 1989, neutron powder, 293K) and the Hassan et al. 2004 series (9003318-9003331, 301-1255K) only isotropic values. phonondb uij converged in mesh (5 to 13).",
+  "uij": [
+   {
+    "source": "COD 9013320 (Antao et al. 2008, synchrotron X-ray powder, room temperature)",
+    "site": "O",
+    "anisotropy": 1.6
+   },
+   {
+    "source": "COD 9013320 (Antao et al. 2008, synchrotron X-ray powder, room temperature)",
+    "site": "Si",
+    "anisotropy": 0.4
+   },
+   {
+    "source": "COD 9013320 (Antao et al. 2008, synchrotron X-ray powder, room temperature)",
+    "site": "Na",
+    "anisotropy": 0.22
+   },
+   {
+    "source": "COD 9013320 (Antao et al. 2008, synchrotron X-ray powder, room temperature)",
+    "site": "Al",
+    "anisotropy": 0.02
+   },
+   {
+    "source": "COD 9013320 (Antao et al. 2008, synchrotron X-ray powder, room temperature)",
+    "site": "Cl",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "COD 7113331 (Armstrong and Weller 2006, powder, probe and temperature not in the CIF)",
+    "site": "O",
+    "anisotropy": 1.17
+   },
+   {
+    "source": "COD 7113331 (Armstrong and Weller 2006, powder, probe and temperature not in the CIF)",
+    "site": "Na",
+    "anisotropy": 0.21
+   },
+   {
+    "source": "phonondb mp-23145 (PBEsol, phonopy, 293K, mesh 13)",
+    "site": "O",
+    "anisotropy": 1.03
+   },
+   {
+    "source": "phonondb mp-23145 (PBEsol, phonopy, 293K, mesh 13)",
+    "site": "Na",
+    "anisotropy": 0.27
+   },
+   {
+    "source": "phonondb mp-23145 (PBEsol, phonopy, 293K, mesh 13)",
+    "site": "Si",
+    "anisotropy": 0.12
+   },
+   {
+    "source": "phonondb mp-23145 (PBEsol, phonopy, 293K, mesh 13)",
+    "site": "Al",
+    "anisotropy": 0.033
+   },
+   {
+    "source": "phonondb mp-23145 (PBEsol, phonopy, 293K, mesh 13)",
+    "site": "Cl",
+    "anisotropy": 0.0
+   }
+  ]
+ },
+ "dynamics": "VDOS per element from the 2018 phonondb entry of mp-23145 processed with OCLIMAX by K. Ramic (grid 4.5-133.5 meV). msd at 293K (file / phonopy on the current phonondb entry, extrapolated in 1/mesh from meshes 9-13, no imaginary modes, freq_min 0.05 THz, mesh 9 to 13 changes it by 0.4-1%): Na 0.0194/0.0164, Al 0.0076/0.0059, Si 0.0073/0.0055, O 0.0128/0.0102, Cl 0.0275/0.0224 Aa^2, so 1.18-1.33 times. With freq_min 0.5 THz the phonopy msd drop by 1-3%. Harmonic Cv of the file 382/654/811 J/K/mol (Na8Al6Si6O24Cl2) at 100/200/298K against 360/637/799 from phonopy. No NIST-JANAF table, measured Cp (Komada et al. 1995, Schliesser et al. 2017) not yet obtained, so the calorimetric check is open. Measured room temperature Ueq (COD 9013320) are close to phonopy for Al, Si, O and between phonopy and the file for Na and Cl.",
+ "validation": [
+  {
+   "data": "total cross section (EXFOR searched for SODAL, HACKMAN|ULTRAMAR|NOSEAN|ZEOLIT|ALUMINOSIL, 11-NA-CMP, 17-CL-CMP, any process): nothing on sodalite. Absorption (mostly Cl, 33.5 b) is 31% of the total at 25.3 meV and 7% at 1 eV (NCrystal), so such data would test the VDOS. Element data issues in STATUS.md (Al 1.2% low, Cl energy dependence) change sodalite by under 0.1% and need care above 1 eV respectively",
+   "source": "EXFOR (ncdataprep exfor, EXFOR of 2026-09-08): none found",
+   "access": "open"
+  },
+  {
+   "data": "heat capacity 15-350K (adiabatic) and 340-1000K (DSC) of natural sodalite",
+   "source": "Komada et al., J. Chem. Thermodyn. 27 (1995) 1119, doi:10.1006/jcht.1995.0116",
+   "access": "paper"
+  },
+  {
+   "data": "heat capacity 2-300K of synthetic Cl sodalite",
+   "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035",
+   "access": "paper"
+  },
+  {
+   "data": "anisotropic U of all sites, room temperature (synchrotron X-ray powder)",
+   "source": "COD 9013320 (Antao et al. 2008)",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic U of Na and O, Uiso of Al, Si, Cl (powder)",
+   "source": "COD 7113331 (Armstrong and Weller 2006)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso of all sites at 301-1255K (synchrotron powder, Al and Si constrained equal, O implausibly small at 301-331K: 0.0018-0.0026 Aa^2)",
+   "source": "COD 9003318-9003331 (Hassan et al. 2004)",
+   "access": "open"
+  },
+  {
+   "data": "Biso of all sites at 293K (neutron powder, Si 0.27(20) and Al 1.09(26) Aa^2 poorly determined)",
+   "source": "COD 4030251 (Weller and Wong 1989)",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic Uij from single crystal neutron diffraction at several temperatures",
+   "source": "McMullan et al., Acta Cryst. B 52 (1996) 616, doi:10.1107/S0108768196004132",
+   "access": "paper"
+  },
+  {
+   "data": "anisotropic U from single crystal X-ray diffraction",
+   "source": "Hassan and Grundy, Acta Cryst. B 40 (1984) 6, doi:10.1107/S0108768184001683",
+   "access": "paper"
+  },
+  {
+   "data": "inelastic neutron scattering spectra: none found (Crossref searches for sodalite with inelastic neutron scattering, phonon density of states)",
+   "source": "none found",
+   "access": "open"
+  }
+ ]
+}

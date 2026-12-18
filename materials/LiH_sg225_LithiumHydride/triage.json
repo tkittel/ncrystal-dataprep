@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The stdlib file uses the cell of LiD (COD 2102764, a=4.0735 Aa) for LiH: 0.24% short of the room temperature value 4.0834(5) Aa (Staritzky and Walker 1956, as given by Messer 1960 and NASA TM X-483), so Bragg edges are 0.24% too short and the density 0.7% too high. Not the only problem.",
+  "Header errors: the H/D swap is worded the wrong way round, the phonondb address is dead, OCLIMAX is given a wrong third author, melting point 960K (JANAF 961.8K).",
+  "Its OCLIMAX VDOS puts spurious weight below 10 meV (alternating points), and its H msd at 293K is 0.0262 Aa^2, about 15% above both the diffraction values quoted by Boronat et al. 2004 (0.0217, 0.0227) and phonondb with its acoustic band softened to match the measured 7LiD dispersion (0.0229). Effect on cross sections is small (under about 1.2% off the Bragg peaks, from the folder's comparison).",
+  "The material folder has already done the cell and header fixes (patchid 20, a=4.0834 Aa, density 0.7754), with the VDOS left as a decision for the maintainer: little work remains, so it fits 5.0.0. The open VDOS decision can now be settled with the 7LiD dispersion of Verble 1967 (open): neither the file curves nor plain phonondb fit both Cp and msd, phonondb with acoustic modes softened 5 to 8% fits both.",
+  "Both sites are cubic (m-3m): no anisotropy question."
+ ],
+ "problems": [
+  {
+   "what": "Cell of LiD used for LiH (a=4.0735 instead of 4.0834 Aa), density 0.7811 instead of 0.7754 g/cm3 (+0.7%, macroscopic cross sections 0.7% high), Bragg edges 0.24% short.",
+   "evidence": "COD 2102764 is the LiD minor phase of Wu et al. 2007 (formula 'D Li'). Messer 1960 (doi:10.2172/4062196, read, open on OSTI) gives LiH 4.0834(5) and LiD 4.0684 Aa from Staritzky and Walker 1956, and 0.775 g/cm3. COD 1010895 (Zintl and Harder 1935) LiH 4.085(1), LiD 4.065 (COD 1010896). Density recomputed with NCrystal masses."
+  },
+  {
+   "what": "Header: 'followed by swapping natural hydrogen for deuterium' is the reverse of what was done (D replaced by H), dead phonondb address (phonondb.mtl.kyoto-u.ac.jp), OCLIMAX paper given Kolesnikov as author, melting point 960K.",
+   "evidence": "File header against COD 2102764, docs/ncmat_style.md and NIST-JANAF table H-014 (961.8K). Found and fixed in the material folder."
+  },
+  {
+   "what": "VDOS from OCLIMAX with spurious low-energy weight: H msd at 293K about 15% too large, Li about 13 to 18%.",
+   "evidence": "File (NCrystal): H 0.02625, Li 0.01692 Aa^2 at 293.15K. phonondb mp-23703 (phonopy, mesh 20 to 80, freq_min 0.05 and 0.2 THz, converged to 0.3%): H 0.0226, Li 0.0133. The file's first grid points (2.25 to 7.5 meV) alternate between about 0 and 0.003 (H) or 0.023 (Li): replacing them below 10 meV by a Debye E^2 tail lowers the file's msd by 7% (H) and 11% (Li). phonondb acoustic modes are 4 to 13% above the measured 7LiD dispersion at 300K (Verble 1967, Tables 1-3, with 7Li and D masses), e.g. TA at Delta 0.9: 5.99 against 5.31e13 rad/s. Softening the phonondb acoustic band 5 to 8% gives Cv/Cp 0.96 to 1.02 at 100K, 0.97 to 0.99 at 200K, 0.97 to 0.98 at 298K, and H msd 0.0227 to 0.0229, Li 0.0143 to 0.0150 Aa^2. H msd from diffraction (as quoted by Boronat et al. 2004): 0.0217 (Vidal and Vidal-Valat 1986), 0.0227 (Calder et al. 1962)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Both sites (Li 4a, H 4b) have m-3m symmetry, so the displacements are isotropic by symmetry. No CIF of LiH or LiD has anisotropic uij (COD 1010895, 1010896, 9008666, 9008668 none, COD 2102764 Uiso only, D Uiso 0.28 Aa^2 from a minor phase, unusable). phonondb confirms (anisotropy 1e-9).",
+  "uij": [
+   { "source": "phonondb mp-23703 (PBEsol, phonopy, 293K)", "site": "Li", "anisotropy": 0.0 },
+   { "source": "phonondb mp-23703 (PBEsol, phonopy, 293K)", "site": "H", "anisotropy": 0.0 }
+  ]
+ },
+ "dynamics": "VDOS from phonondb of 2018 (mp-23703) processed with OCLIMAX by K. Ramic. msd at 293.15K, file: H 0.02625, Li 0.01692 Aa^2. phonondb mp-23703 recomputed (phonopy thermal_displacements, natural masses, meshes 20 to 80, extrapolated in 1/mesh, no imaginary modes, freq_min 0.05 or 0.2 THz changes nothing): H 0.0226, Li 0.0133 (file +16% and +27%). phonondb is made at its PBEsol cell (3.976 Aa, 2.6% small) and its acoustic modes are 4 to 13% stiffer than the measured 7LiD dispersion at 300K (Verble 1967). Harmonic Cv of the file per mol LiH against NIST-JANAF Cp (H-014): 6.03/6.38 at 100K (-5.5%), 17.99/18.78 at 200K (-4.2%), 27.06/27.96 at 298K (-3.2%), never above Cp. phonondb: -14%, -6.7%, -4.6%. phonondb with the acoustic band softened 5 to 8% fits Cp (within 4%) and the diffraction H msd. At 20K the file matches the INS H moments of Boronat et al. 2004 (msd 0.0207 against 0.0207(3) Aa^2). The folder's numbers (README tables of msd, Cv/Cp, INS moments) were recomputed and agree.",
+ "validation": [
+  { "data": "total cross section of LiH or LiD: none in EXFOR (searched '\\bLIH\\b|\\bLI-H\\b|LITHIUM.?HYDR|7LIH|LI7H|\\bLID\\b|LITHIUM.?DEUT|\\bLI-?D\\b' and '3-LI-CMP', all processes)", "source": "EXFOR", "access": "open" },
+  { "data": "Li metal total cross section 0.4 to 10 eV: 0.99 to 1.00 of NCrystal (free scattering plus 1/v capture) on average, but capture dominated, so a weak test of the Li scattering length", "source": "EXFOR 32868.004, 32868.005 (Zhang et al. 2022, 8 and 15 mm, values in b per atom, energies in MeV)", "access": "open" },
+  { "data": "Li coherent scattering length -1.90(3) fm, as in NCrystal (-1.90)", "source": "EXFOR 21871.004 (Koester 1983)", "access": "open" },
+  { "data": "phonon dispersion of 7LiD at 300K by coherent INS, tabulated, with shell model fits and the 7LiH curves they predict", "source": "J. L. Verble, Lattice dynamics of lithium hydride, thesis (1967), doi:10.2172/4506438 (also Verble, Warren and Yarnell, Phys. Rev. 168 (1968) 980, doi:10.1103/PhysRev.168.980)", "access": "open" },
+  { "data": "Cp and S of crystalline LiH, 100 to 900K", "source": "NIST-JANAF table H-014", "access": "open" },
+  { "data": "INS of LiH at 20K: H msd, mean kinetic and Einstein energies", "source": "Boronat et al., Phys. Rev. B 69 (2004) 174302, doi:10.1103/PhysRevB.69.174302 (arXiv:cond-mat/0403322)", "access": "open" },
+  { "data": "Debye-Waller factors of Li and H in 7LiH and 7LiD at three temperatures by neutron diffraction", "source": "Vidal and Vidal-Valat, Acta Cryst. B 42 (1986) 131, doi:10.1107/S0108768186098476", "access": "paper" },
+  { "data": "displacements of H and Li at room temperature by X-ray and neutron diffraction", "source": "Calder et al., J. Phys. Chem. Solids 23 (1962) 621, doi:10.1016/0022-3697(62)90522-X", "access": "paper" },
+  { "data": "lattice parameters of LiH and LiD at room temperature", "source": "Staritzky and Walker, Anal. Chem. 28 (1956) 1055, doi:10.1021/ac60114a043", "access": "paper" }
+ ]
+}

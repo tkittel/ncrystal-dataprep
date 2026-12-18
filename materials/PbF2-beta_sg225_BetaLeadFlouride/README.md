@@ -87,6 +87,10 @@ Materials Project:
 | Pb | 0.01080 | 0.01049 | 0.01004 Aa^2 | 9.37 | 9.63 meV |
 | F | 0.01667 | 0.01713 | 0.01680 Aa^2 | 23.45 | 23.62 meV |
 
+The phonopy column (mesh 25x25x25) is not converged: extrapolated in
+1/mesh (30^3 to 60^3) it gives Pb 0.01035, F 0.01711 Aa^2, so the file is
+4.4% high for Pb and 2.6% low for F.
+
 Heat capacity and entropy against NIST-JANAF (per mol of atoms, and the lower
 panel gives the change of all phonon energies which would match the
 measured entropy, positive when the curves are too soft):
@@ -98,7 +102,9 @@ At 298.15K the entropy of the file is 37.31 J/(K mol atoms), phonondb
 (file) and 4.5% (phonondb) too stiff, and Cv is 4.6% below Cp. Both are
 expected for a harmonic model of a fluorite with large thermal expansion
 (Cp-Cv, softening of the phonons with volume), and phonondb is calculated
-at a cell 0.8% smaller than measured. Above 500K the differences grow quickly towards the superionic
+at a cell 0.8% smaller than measured. But the JANAF entropy of beta is not
+calorimetric: it is derived from the alpha table and transition data, and
+its Cp comes from enthalpy data at 321 to 1164K (Linsey 1970). Above 500K the differences grow quickly towards the superionic
 transition. No measured Debye-Waller factors could be read (Koto et al.
 1980, open.json). The curves are kept.
 

@@ -27,7 +27,7 @@ expansion of Lu2O3 and Yb2O3 up to the melting points", J. Nucl. Mater.
 the high temperature blocks of the study: a=10.4786 Aa at 1123K (its Uiso
 are negative). It is consistent with thermal expansion (1.0e-5/K from
 the room temperature cell), not an error of COD, but it is not the
-room temperature structure: the file was 2.4% too dense.
+room temperature structure: the file was 2.4% too light.
 
 Room temperature cells: Zeler et al. 2014 (298K) 10.393(2), COD 1537844
 (Bommer 1939, positions not refined) 10.396. Zeler et al. also quote
@@ -80,7 +80,9 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 - EXFOR 21025004 (J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964)
   224, report EIR-123, 1967) and 30224021 (R. L. Zimmerman, L. Q. Amaral
   and R. Fulfaro, Nucl. Phys. A 95 (1967) 683): total cross sections of Lu
-  from Lu2O3 powders, with O subtracted.
+  from Lu2O3 powders, with O subtracted. Likewise EXFOR 14018.002-003 (T.
+  E. Young 1968, private communication) and 21322.002 (A. H. Baston, J. C.
+  Lisle, G. S. G. Tuckey, J. Nucl. Energy A 13 (1960) 35), not plotted.
 - NIST-JANAF has no table of Lu2O3.
 
 ## Structure

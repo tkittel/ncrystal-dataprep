@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-18",
+ "verdict": "5.0.0",
+ "reasons": [
+  "The header lists COD 5000120 as compatible, but it is the 1660 C structure of Yamanaka 1983 (a=8.2065 Aa, Table 1 of the paper), with Bragg cross sections 5.9% from the file. The phonondb address is dead and the OCLIMAX reference has a wrong third author.",
+  "Al (16d) and O (32e) are treated as isotropic, with anisotropy 0.29 and 0.19 in phonondb (threshold 0.05). Measured X-ray values are smaller (0.05 to 0.12, poorly determined), and the effect on Bragg cross sections is only about 0.05%.",
+  "The VDOS (phonondb 2018 with OCLIMAX) gives msd 7 to 8% above phonopy on the same force constants, with 30 to 60% too much weight below 10 to 13.5 meV (grid starts at 13.5 meV, filled with E^2 below). Its harmonic Cv is 10.8% above NIST-JANAF Cp at 100 K. Effect on total cross sections: below 0.1% at 0.5 to 4 Aa, 1.6% at 8 Aa.",
+  "The folder already holds the work (patchid 18): uij from phonondb, header fixed, curves kept. Cheap to deliver. Its README has a few wrong numbers (see the report), and the choice between the OCLIMAX and phonondb curves belongs with the shared OCLIMAX finding of STATUS.md. On physics alone it ranks low."
+ ],
+ "problems": [
+  {
+   "what": "COD 5000120 listed as compatible structure",
+   "evidence": "Yamanaka 1983 (doi:10.2465/gkk1952.16.221) Table 1: a=8.2065(12) Aa and u=0.3855(1) at 1660 C, the values of COD 5000120. Bragg cross sections 5.9% from COD 9005767 (folder README)."
+  },
+  {
+   "what": "Dead phonondb address, OCLIMAX reference with Kolesnikov as third author, tool name in header",
+   "evidence": "phonondb.mtl.kyoto-u.ac.jp superseded by mdr.nims.go.jp (dataset 3ea18722-a4c2-4189-a560-cef0d58f4d0f). doi:10.1021/acs.jctc.0c00569 has only Cheng and Ramirez-Cuesta (docs/ncmat_style.md)."
+  },
+  {
+   "what": "VDOS too soft (OCLIMAX processing)",
+   "evidence": "msd at 293.15 K from NCrystal: Mg 0.00472, Al 0.00365, O 0.00435 Aa^2. phonopy on phonondb mp-3536 (no imaginary modes, meshes 17 to 41, extrapolated in 1/mesh): 0.00436, 0.00342, 0.00404 (+8.4, +6.8, +7.6%). Fraction of states below 10 meV: file 0.0051/0.0046/0.0029, phonopy 0.0032/0.0033/0.0020. Mean energies 0.6% low."
+  },
+  {
+   "what": "Harmonic Cv above measured Cp at low temperature",
+   "evidence": "Cv of the file per mol of atoms 3.589, 11.579, 16.788 J/K/mol at 100, 200, 298.15 K against NIST-JANAF Al-089 Cp/7 3.238, 11.153, 16.600 (+10.8, +3.8, +1.1%). phonopy on phonondb: +8.3, +3.1, +0.8%. JANAF source data below 298 K not checked (King 1955 requested)."
+  },
+  {
+   "what": "Al and O sites anisotropic but treated as isotropic",
+   "evidence": "phonondb at 293 K: anisotropy 0.29 (Al), 0.19 (O), smallest msd along [111]. Measured: Yamanaka 1983 Table 1 at 20 C 0.08 (Al) and 0.12 (O), Finger et al. 1986 0.085 and 0.073. Effect on Bragg cross sections 0.05% (folder README)."
+  }
+ ],
+ "anisotropy": {
+  "summary": "Mg (8a, -43m) is cubic. Al (16d) and O (32e) have U11=U22=U33 and U12=U13=U23, with U12 negative in all sources except the O value of COD 9005767 (a sign error). phonondb gives 0.29 and 0.19. Measured X-ray values at room temperature are 0.05 to 0.12 with large uncertainties (Al beta12 -7(7)e-5): their off-diagonal U agree with phonondb in size, but their diagonal U (0.008 to 0.014 Aa^2) are 2 to 3 times the phonon msd. Neutron refinements (Peterson 1991, Redfern 1999) give only Uiso. Moderate anisotropy, small effect on cross sections.",
+  "uij": [
+   {
+    "source": "phonondb mp-3536 (PBEsol, phonopy at 293 K, mesh 41)",
+    "site": "Al",
+    "anisotropy": 0.29
+   },
+   {
+    "source": "phonondb mp-3536 (PBEsol, phonopy at 293 K, mesh 41)",
+    "site": "O",
+    "anisotropy": 0.19
+   },
+   {
+    "source": "phonondb mp-3536 (PBEsol, phonopy at 293 K, mesh 41)",
+    "site": "Mg",
+    "anisotropy": 0.0
+   },
+   {
+    "source": "Yamanaka 1983 Table 1 (X-ray single crystal, 20 C, TDS corrected, read from the scanned page)",
+    "site": "Al",
+    "anisotropy": 0.083
+   },
+   {
+    "source": "Yamanaka 1983 Table 1 (X-ray single crystal, 20 C, TDS corrected, read from the scanned page)",
+    "site": "O",
+    "anisotropy": 0.115
+   },
+   {
+    "source": "COD 9005767 (Ishii et al. 1982, X-ray, room temperature, U 10 times too large, O U12 sign wrong)",
+    "site": "Al",
+    "anisotropy": 0.085
+   },
+   {
+    "source": "COD 9005767 (Ishii et al. 1982, X-ray, room temperature, U 10 times too large, O U12 sign wrong)",
+    "site": "O",
+    "anisotropy": 0.045
+   },
+   {
+    "source": "COD 9005807 (Finger et al. 1986, X-ray single crystal, ambient pressure and temperature)",
+    "site": "Al",
+    "anisotropy": 0.085
+   },
+   {
+    "source": "COD 9005807 (Finger et al. 1986, X-ray single crystal, ambient pressure and temperature)",
+    "site": "O",
+    "anisotropy": 0.073
+   }
+  ]
+ },
+ "dynamics": "VDOS from phonondb of 2018 (mp-3536, PBEsol) processed with OCLIMAX by K. Ramic, grid from 13.5 meV (O 14.5 meV), E^2 below. msd at 293.15 K: file Mg 0.00472, Al 0.00365, O 0.00435 Aa^2. Current phonondb entry with phonopy (no imaginary modes, cell 8.108 Aa): 0.00428/0.00335/0.00397 at mesh 17, 0.00433/0.00339/0.00401 at mesh 41, extrapolated 0.00436/0.00342/0.00404, so the file is 7 to 8% higher, from spurious low energy weight. Harmonic Cv against NIST-JANAF Cp: file +10.8, +3.8, +1.1% at 100, 200, 298 K, phonopy +8.3, +3.1, +0.8%: both a little soft at low temperature, the file more. Measured room temperature Uiso (0.0023 to 0.0094 Aa^2, inverted samples, X-ray and neutron) scatter too much to decide. No inelastic neutron spectra found.",
+ "validation": [
+  {
+   "data": "heat capacity 0 to 1600 K",
+   "source": "NIST-JANAF table Al-089 (MgAl2O4, crystal)",
+   "access": "open"
+  },
+  {
+   "data": "low temperature heat capacity (probable source of JANAF below 298 K)",
+   "source": "E. G. King, J. Phys. Chem. 59 (1955) 218, doi:10.1021/j150525a005",
+   "access": "paper"
+  },
+  {
+   "data": "anisotropic displacements at 20, 1230, 1390 and 1660 C (X-ray single crystal, harmonic and anharmonic)",
+   "source": "T. Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221, doi:10.2465/gkk1952.16.221 (Tables 1 and 2)",
+   "access": "open"
+  },
+  {
+   "data": "anisotropic U at ambient and high pressure (X-ray single crystal)",
+   "source": "COD 9005807 to 9005811 (Finger, Hazen, Hofmeister, Phys. Chem. Miner. 13 (1986) 215, doi:10.1007/BF00308271)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso at 293 to 1273 K (neutron time-of-flight powder, inverted samples)",
+   "source": "COD 9001364 to 9001372 (Peterson, Lager, Hitterman, Am. Mineral. 76 (1991) 1455)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso at room temperature and up to 1600 C (neutron powder, inverted samples)",
+   "source": "COD 9002044, 9002082 and others (Redfern et al., Am. Mineral. 84 (1999) 299)",
+   "access": "open"
+  },
+  {
+   "data": "Uiso at 298 and 473 K (X-ray single crystal)",
+   "source": "COD 9007115, 9007118, 9007136 (Carbonin et al., Phys. Chem. Miner. 29 (2002) 503, doi:10.1007/s00269-002-0262-6)",
+   "access": "open"
+  },
+  {
+   "data": "total cross section of MgO and Al2O3 at 1.44 eV (indirect, 1952 activation foils): 7.8(2) and 15.1(2) b per molecule, 8.8 and 7.2% above NCrystal, so their sum 22.9 b against 21.25 b for MgAl2O4. Doubtful (old, both high by unrelated amounts per O)",
+   "source": "EXFOR 11026.035 and 11026.036 (Rayburn et al., Nucl. Phys. 61 (1965) 381)",
+   "access": "open"
+  }
+ ]
+}
