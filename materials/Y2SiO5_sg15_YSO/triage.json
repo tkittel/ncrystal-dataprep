@@ -113,5 +113,47 @@
    "source": "Leonyuk et al., Cryst. Res. Technol. 34 (1999) 1175",
    "access": "paper"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Partly. Compared with the converged phonopy partial DOS of phonondb mp-3520 (PBEsol, no Born charges, the folder's curves on 49x49x33, band weights unchanged to 0.1% from 17x17x11 to 33x33x21) above the grid start of the file (4.5 meV, step 0.75 meV). High energies agree after a shift: O band edges at 1% of the maximum 56.25, 59.25, 75.0, 103.5, 126.75 meV against 56.0, 60.0, 74.5, 105.0, 126.5, top peaks 105.75, 116.25 against 105.5, 117.0, mean energies within bands above 56 meV 0.37 to 0.40 meV lower in the file. An offset fits better than a scale: O +0.38 meV (0.50 steps, rms 14.6% of the mean density against 17.6% for a scale 1.0047, 28.8% unchanged), Si +0.36 meV (0.48 steps, 17.7% against 19.4%), Y +0.47 meV (0.63 steps, 12.0% against 15.8%, 12.7% at half a step). With both free, the scale is 0.999 to 1.000 for Si and O. So the file is about half a grid step low. Below about 30 meV it also differs: more weight in 4.5 to 10 meV (fraction above 4.5 meV, file, file+offset, phonondb: Y 0.100, 0.089, 0.077, Si 0.020, 0.018, 0.015, O 0.018, 0.016, 0.013) and Y peaks 20.25, 22.5, 24.75, 27.0 against 21.0, 23.25, 25.5, 27.75 meV. Mean energy above 4.5 meV: Y 22.35, 22.73, 23.40, Si 70.38, 70.76, 71.78, O 54.74, 55.12, 55.95 meV (file+offset 1.4 to 2.9% low). The optical force constants look the same, the low-frequency ones softer in the file. NAC can not be compared: phonondb has no Born charges.",
+  "checks": [
+   {
+    "data": "cv at 1 K, measured 328.8 nJ/(g K) (9.40e-5 J/(K mol)), against harmonic Cv (file: E^2 below 4.5 meV, phonondb: E^2 below 2 meV, as in NCrystal)",
+    "source": "Serrano et al., Phys. Rev. Applied 25 (2026) 044032 (text: cv = beta T^3 + gamma T^5 + delta T^7, 0.38 to 2.4 K, 0.1% Eu:Y2SiO5 crystal, grease-corrected against PPMS data)",
+    "file": "4.42 times",
+    "phonondb": "2.74 times",
+    "uncertainty": "2% (fit coefficients), TLS term 0(2.5) nJ/(g K^2)"
+   },
+   {
+    "data": "cv at 2 and 2.4 K, measured 2966 and 5212 nJ/(g K)",
+    "source": "Serrano et al., Phys. Rev. Applied 25 (2026) 044032 (text: cv = beta T^3 + gamma T^5 + delta T^7, 0.38 to 2.4 K, 0.1% Eu:Y2SiO5 crystal, grease-corrected against PPMS data)",
+    "file": "3.92, 3.85 times",
+    "phonondb": "2.44, 2.40 times",
+    "uncertainty": "6 to 11% (fit coefficients)"
+   },
+   {
+    "data": "T^3 coefficient beta, 306 nJ/(g K^4) (theta_D(0) 562 K), against the limit of Cv/T^3 (file 1452, theta 335 K, phonondb 902, theta 392 K)",
+    "source": "Serrano et al., Phys. Rev. Applied 25 (2026) 044032 (text: cv = beta T^3 + gamma T^5 + delta T^7, 0.38 to 2.4 K, 0.1% Eu:Y2SiO5 crystal, grease-corrected against PPMS data)",
+    "file": "4.74 times",
+    "phonondb": "2.95 times",
+    "uncertainty": "5 nJ/(g K^4) (1.6%)"
+   },
+   {
+    "data": "file+offset (curves shifted up by 0.375 meV): cv at 1, 2 K and beta (theta_D(0) 353 K)",
+    "source": "Serrano et al., Phys. Rev. Applied 25 (2026) 044032 (text: cv = beta T^3 + gamma T^5 + delta T^7, 0.38 to 2.4 K, 0.1% Eu:Y2SiO5 crystal, grease-corrected against PPMS data)",
+    "file": "3.76, 3.33, 4.04 times",
+    "phonondb": "2.74, 2.44, 2.95 times",
+    "uncertainty": "2%, 6%, 1.6%"
+   },
+   {
+    "data": "Debye temperature 580 K from Young's modulus of a sintered polycrystal (room temperature), against theta_D(0) of the curves",
+    "source": "Sun, Li and Zhou, J. Eur. Ceram. Soc. 29 (2009) 551, p. 555",
+    "file": "335 K (-42%)",
+    "phonondb": "392 K (-32%)",
+    "uncertainty": "not stated"
+   }
+  ],
+  "decision": "open",
+  "summary": "The only measurements at or below room temperature reach only energies below about 1.5 meV, where both curves are E^2 extensions (from 4.5 meV in the file, 2 meV in phonondb). There the phonondb curves are closer (Cv 2.4 to 2.7 times the measured cv at 1 to 2.4 K, the file 3.9 to 4.4 times, uncertainty 2 to 6%), but both are far off. The measured T^5 term (gamma 25(4) nJ/(g K^6)) shows that the true DOS rises faster than E^2 already near 1 meV (about 1.3 times the Debye value at 1 meV from the fit), so neither extension says which curve is right at 1.5 to 30 meV, where they differ (file 7 to 37% more weight below 15 meV). Below 1.5 meV lies only 5.6 to 7.9% of the msd of the file (phonondb 4.0 to 6.5%), so the msd difference at 293 K (file 22 to 24% higher) is untested. Harmonic Cv file/phonondb: 1.38 at 20 K, 1.06 at 100 K, 1.01 at 298.15 K, so a tabulated Cp from about 10 to 100 K would decide. Missing: that Cp (Serrano et al. measured 2 to 250 K by PPMS on the same boule, shown only in their Fig. 2, data from the authors on request, already a question), measured uij or msd (Denault et al. 2015, Leonyuk et al. 1999, both in papers_wanted) and inelastic neutron spectra (none found). The Cp of Sun et al. 2009 starts at 473 K, where the two Cv differ by 0.5%. No tabulated Cp, entropy, displacements, spectra or dispersion of Y2SiO5 at or below room temperature were found."
+ }
 }

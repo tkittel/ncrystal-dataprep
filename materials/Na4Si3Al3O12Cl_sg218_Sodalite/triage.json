@@ -105,7 +105,7 @@
   {
    "data": "heat capacity 2-300K of synthetic Cl sodalite",
    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035",
-   "access": "paper"
+   "access": "open"
   },
   {
    "data": "anisotropic U of all sites, room temperature (synchrotron X-ray powder)",
@@ -142,5 +142,89 @@
    "source": "none found",
    "access": "open"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Probably yes, with an offset of half the grid step, but the file has more weight at low energy (not within 1%). Against the phonopy partial DOS of phonondb mp-23145 (41^3 mesh, gaussian 0.25 meV, output/vdos_phonondb.txt of the folder) above the grid start of 4.5 meV (step 0.75 meV), file against phonondb: main peaks Na 22.5/23.0, Al 85.5/86.0, Si 120.0/120.5, O 120.0/120.5, Cl 22.5/23.0 meV, upper edges (1% of the maximum) Na 42.8/43.5, Al 124.5/124.0, Si 132.0/131.0, O 132.0/131.0, Cl 25.5/25.5 meV. Mean energy above 4.5 meV Na 20.71/21.42 (-3.3%), Al 58.65/60.12 (-2.4%), Si 70.94/72.69 (-2.4%), O 59.89/61.59 (-2.8%), Cl 14.06/14.81 (-5.0%), still -1.6 to -2.6% with the file shifted up by half a step: the file has 28-32% more weight between 4.5 and 10 meV for every element (O 0.018 against 0.014 of the weight above 4.5 meV, Cl 0.313 against 0.243). Fits (squared residual relative to no change, gaussian width free): offset +0.381, +0.364, +0.385, +0.396, +0.421 meV (Na, Al, Si, O, Cl) gives 0.061, 0.072, 0.062, 0.134, 0.062, scale 1.0183, 1.0044, 1.0037, 1.0041, 1.0211 gives 0.090, 0.104, 0.073, 0.188, 0.145 (without width: offset 0.061, 0.566, 0.637, 0.806, 0.069, scale 0.091, 0.619, 0.666, 0.616, 0.206). The offset fits better for every element (O only with the width) and is half the grid step (0.375 meV), so the file is shifted down by half a bin. The phonondb entry has no Born charges, so NAC can not be compared, and the band edges agree without it. The phonondb curves cut at 4.5 meV with E^2 below give Cv(10.75 K) 1.36 J/(K mol) against 1.21 uncut and 2.27 for the file, so the file's low temperature excess comes from its extra weight above the grid start, not from the cut.",
+  "checks": [
+   {
+    "data": "Cp at 10.75 K: 1.898 J/(K mol). Harmonic Cv for Na8.04Al6.06Si5.94O24Cl1.92 without the water, whose heat capacity only adds, so Cv must stay below Cp. file+offset +1.2%. Per anhydrous mole instead (if the water were not in the measured sample): file +35.7%, file+offset +15.1%, phonondb -27.4%",
+    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035 (accepted manuscript open at https://www.osti.gov/servlets/purl/1361348), Table 6 run 1 (PPMS, synthetic Cl-sodalite Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O, water 12 wt% from thermogravimetry, M 1099.28 g/mol)",
+    "file": "+19.4% (harmonic Cv above Cp)",
+    "phonondb": "-36.2% (phonopy 21^3)",
+    "uncertainty": "1% (expanded, 10 to 302 K)"
+   },
+   {
+    "data": "Cp at 14.73 K: 6.039 J/(K mol), as above. file+offset -4.8%. Per anhydrous mole: file +25.1%, file+offset +8.2%, phonondb -18.7%",
+    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035 (accepted manuscript open at https://www.osti.gov/servlets/purl/1361348), Table 6 run 1 (PPMS, synthetic Cl-sodalite Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O, water 12 wt% from thermogravimetry, M 1099.28 g/mol)",
+    "file": "+10.1% (harmonic Cv above Cp)",
+    "phonondb": "-28.5%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "Cp at 20.27 K: 17.864 J/(K mol), as above. file+offset -6.2%. Per anhydrous mole: file +19.4%, file+offset +6.6%, phonondb -11.4%",
+    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035 (accepted manuscript open at https://www.osti.gov/servlets/purl/1361348), Table 6 run 1 (PPMS, synthetic Cl-sodalite Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O, water 12 wt% from thermogravimetry, M 1099.28 g/mol)",
+    "file": "+5.0% (harmonic Cv above Cp)",
+    "phonondb": "-22.0%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "Cp at 31.01 K: 58.427 J/(K mol), as above. file+offset -5.2%. Per anhydrous mole: file +15.6%, file+offset +7.7%, phonondb -4.6%",
+    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035 (accepted manuscript open at https://www.osti.gov/servlets/purl/1361348), Table 6 run 1 (PPMS, synthetic Cl-sodalite Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O, water 12 wt% from thermogravimetry, M 1099.28 g/mol)",
+    "file": "+1.7% (harmonic Cv above Cp)",
+    "phonondb": "-16.1%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "Cp at 99.87 K: 415.92 J/(K mol), as above. file+offset -9.8%. Per anhydrous mole: file +4.0%, file+offset +2.5%, phonondb -1.6%",
+    "source": "Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14, doi:10.1016/j.jct.2017.05.035 (accepted manuscript open at https://www.osti.gov/servlets/purl/1361348), Table 6 run 1 (PPMS, synthetic Cl-sodalite Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O, water 12 wt% from thermogravimetry, M 1099.28 g/mol)",
+    "file": "-8.5%",
+    "phonondb": "-13.5%",
+    "uncertainty": "1%"
+   },
+   {
+    "data": "entropy at 298.15 K: 1012.3 J/(K mol) per hydrated formula (Tables 13 and 16, includes 6.9 J/(K mol) of a transition at 188-303 K). Harmonic S for Na8.04Al6.06Si5.94O24Cl1.92: file 900.8, file+offset 887.9 (-12.3%), phonondb 855.3. Per anhydrous mole (890.7): file +1.1%, file+offset -0.3%, phonondb -4.0%. Not decisive (water, transition, dilation)",
+    "source": "Schliesser et al. 2017, as above, Tables 13 and 16",
+    "file": "-11.0%",
+    "phonondb": "-15.5%",
+    "uncertainty": "1% (Table 13), 2% (text)"
+   },
+   {
+    "data": "Ueq at room temperature (synchrotron X-ray powder): Na 0.0181, Al 0.0049, Si 0.0048, O 0.0106, Cl 0.0247 Aa^2. file: msd of NCrystal 4.4.7 at 293.15 K (0.0194, 0.00765, 0.00731, 0.01277, 0.0275), file+offset Na +1%, Al +47%, Si +43%, O +14%, Cl +3%. phonondb: phonopy 17^3 at 293.15 K (0.01633, 0.00583, 0.00541, 0.01012, 0.02235, freq_min 0.01 or 0.05 THz the same, mesh 11 to 17 +0.4 to 1%)",
+    "source": "COD 9013320 (Antao et al., Can. Mineral. 46 (2008) 1501, doi:10.3749/canmin.46.5.1501)",
+    "file": "Na +7%, Al +56%, Si +52%, O +20%, Cl +11%",
+    "phonondb": "Na -10%, Al +19%, Si +13%, O -5%, Cl -10%",
+    "uncertainty": "not in the CIF"
+   },
+   {
+    "data": "Uiso at 301 K (synchrotron X-ray powder, Al and Si constrained equal, O 0.0024 left out as implausible): Na 0.0177, Al 0.0051, Si 0.0051, Cl 0.0240 Aa^2, against the msd at 293.15 K (about 3% below those at 301 K). file+offset Na +3%, Al +41%, Si +34%, Cl +6%",
+    "source": "COD 9003318 (Hassan et al., Am. Mineral. 89 (2004) 359, doi:10.2138/am-2004-2-315)",
+    "file": "Na +10%, Al +50%, Si +43%, Cl +15%",
+    "phonondb": "Na -8%, Al +14%, Si +6%, Cl -7%",
+    "uncertainty": "not in the CIF"
+   },
+   {
+    "data": "Ueq of white hackmanite (S-bearing sodalite, powder, probe and temperature not in the CIF): Na 0.0197(5), Al 0.0041(6), Si 0.0067(6), O 0.0114(3), Cl 0.0273(4) Aa^2. file+offset Na -7%, Al +75%, Si +2%, O +6%, Cl -7%",
+    "source": "COD 7113331 (Armstrong and Weller, Chem. Commun. (2006) 1094, doi:10.1039/b517715d)",
+    "file": "Na -2% (-0.6 sigma), Al +87% (+5.9), Si +9% (+1.0), O +12% (+4.6), Cl +1% (+0.5)",
+    "phonondb": "Na -17% (-6.7 sigma), Al +42% (+2.9), Si -19% (-2.2), O -11% (-4.3), Cl -18% (-12)",
+    "uncertainty": "the esds given"
+   },
+   {
+    "data": "Biso at 293 K (neutron powder, Rietveld), as U: Na 0.0233(20), Al 0.0138(33), Si 0.0034(25), O 0.0148(9), Cl 0.0272(18) Aa^2. file+offset Na -22%, Al -48%, Si +100%, O -19%, Cl -7%",
+    "source": "COD 4030251 (Weller and Wong 1989)",
+    "file": "Na -17% (-1.9 sigma), Al -45% (-1.9), Si +114% (+1.5), O -14% (-2.3), Cl +1% (+0.2)",
+    "phonondb": "Na -30% (-3.4 sigma), Al -58% (-2.4), Si +58% (+0.8), O -32% (-5.3), Cl -18% (-2.8)",
+    "uncertainty": "the esds given"
+   },
+   {
+    "data": "inelastic neutron spectra or measured dispersion: none found (triage searches)",
+    "source": "none found",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "The harmonic Cv of the file exceeds the measured Cp of synthetic Cl-sodalite (Schliesser et al. 2017, 1% uncertainty) by 5-19% at 10.75 to 20 K and 2% at 31 K, although that sample holds 7.33 H2O per formula, whose heat capacity only adds to Cp (19-36% above if read per anhydrous mole). The cause is the extra weight of the file's curves below 10 meV (28-32% more than phonondb above its grid start, besides the half-step offset). The phonondb Cv stays below Cp at every temperature (13.5% at 100 K, or 1.6% per anhydrous mole), the gap at low temperature being open to the water and the gamma T term of the fit. The measured displacements do not decide: Al and Si of both synchrotron refinements lie below both curves, closer to phonondb, while Na and Cl of the two Weller refinements lie at or above the file, which static disorder and the anharmonic Na and Cl rattling in the cages can explain. Anhydrous adiabatic calorimetry (Komada et al. 1995, already in papers_wanted) would confirm the size of the phonondb deficit."
+ }
 }

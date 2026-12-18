@@ -29,4 +29,116 @@
     { "data": "elastic constants of BaO single crystals against temperature (acoustic limit of the VDOS)", "source": "Vetter and Bartels 1973, J. Phys. Chem. Solids 34, 1448, https://doi.org/10.1016/S0022-3697(73)80046-0", "access": "paper" },
     { "data": "low temperature specific heat of BaO, tabulated", "source": "Gmelin 1969, Z. Naturforsch. A 24, 1794, https://doi.org/10.1515/zna-1969-1120", "access": "paper" },
     { "data": "room temperature lattice constant of BaO", "source": "Zollweg 1955, Phys. Rev. 100, 671, https://doi.org/10.1103/PhysRev.100.671", "access": "paper" }
-  ] }
+  ],
+  "oclimax": {
+    "same_force_constants": "Yes, without NAC. The file matches the phonopy partial DOS of the current phonondb entry mp-1342 computed without the non-analytical correction (irreducible 101^3 mesh, the same on 41^3 to 81^3, Gaussian broadening fitted, sigma 0.25 to 0.31 meV). Above the grid start (5.25 meV), file against phonondb without NAC (with NAC): mean energy Ba 11.78 against 11.96 meV, -1.5% (12.03, -2.1%), O 27.31 against 27.50 meV, -0.7% (27.65, -1.2%). Peaks Ba 7.75, 15.75 against 7.90, 15.95 meV (with NAC 9.85, 15.90), O 23.00, 26.75, 41.25 against 23.10, 41.45 meV (with NAC 23.05, 45.95). Band edges at 10% of the maximum: Ba top of the main band 18.87 against 18.92 meV (with NAC 19.32), O 15.02, 28.47, 31.43, 45.42 against 15.35, 28.46, 31.60, 45.14 meV (with NAC top 47.32). Last mode without NAC 46.8 meV, with NAC 48.1 meV. The extra Ba weight of the file at 7 to 9 meV against phonondb with NAC is the missing NAC: phonondb without NAC has it too (176 against 197 /eV at 7.75 meV, normalised above the grid start). Fits against phonondb without NAC (rms difference over the maximum density, sigma refitted): no change Ba 3.19%, O 2.10%, best offset up +0.175 meV (Ba) and +0.045 meV (O) gives 1.05% and 2.02%, best scale 1.0140 and 1.0012 gives 1.85% and 2.05%. The offset fits better for Ba, for O neither changes much. A common offset fits best at +0.150 meV, close to half the grid step of 0.250 meV (+0.125 meV gives Ba 1.39%, O 2.25%). Against phonondb with NAC neither fits (rms 5.9% Ba, 8.0% O). Below the grid start the E^2 extension of the file has twice the Debye level of phonondb for Ba (g/E^2 7.3e5 against 3.6e5 /eV^3, fraction below 5.25 meV 3.5% against 2.5%), for O the same (3.5e4 against 3.3e4).",
+    "checks": [
+      {
+        "data": "Cv/Cp-1 at 100 K (file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy mode sums on mp-1342 with NAC, 41^3 to 101^3, identical)",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html (Cp from the smoothed 4 to 300 K data of Gmelin 1969, resmoothed above 240 K, per the table text), Cp 31.941 J/(K mol BaO)",
+        "file": "+4.4% (16.670 J/(K mol atoms))",
+        "phonondb": "+3.6% (16.545)",
+        "uncertainty": "about 1 to 1.6%: Cp data of Anderson 1935 (56 to 299 K) differ from Gmelin by up to 1.6% and average about 1.0% higher from 150 to 260 K, table text. Both exceed Cp, their difference (0.8%) is within it"
+      },
+      {
+        "data": "Cv/Cp-1 at 200 K",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html (Cp from the smoothed 4 to 300 K data of Gmelin 1969, resmoothed above 240 K, per the table text), Cp 43.493 J/(K mol BaO)",
+        "file": "+1.3% (22.030)",
+        "phonondb": "+0.9% (21.951)",
+        "uncertainty": "about 1 to 1.6%: Cp data of Anderson 1935 (56 to 299 K) differ from Gmelin by up to 1.6% and average about 1.0% higher from 150 to 260 K, table text"
+      },
+      {
+        "data": "Cv/Cp-1 at 298.15 K",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html (Cp from the smoothed 4 to 300 K data of Gmelin 1969, resmoothed above 240 K, per the table text), Cp 47.279 J/(K mol BaO)",
+        "file": "-0.5% (23.521)",
+        "phonondb": "-0.7% (23.475)",
+        "uncertainty": "about 1 to 1.6% (as above), Cp-Cv (dilation) lowers Cv/Cp here"
+      },
+      {
+        "data": "harmonic S/S-1 at 100 K",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, S 27.301 J/(K mol BaO), integral of the adopted Cp (Gmelin 1969) from 4 K",
+        "file": "+1.2% (13.809)",
+        "phonondb": "-2.2% (13.349)",
+        "uncertainty": "not stated in the table text: below 56 K Gmelin's data alone, above it the 1.6% spread of Cp"
+      },
+      {
+        "data": "harmonic S/S-1 at 200 K",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, S 53.898 J/(K mol BaO)",
+        "file": "+1.8% (27.441)",
+        "phonondb": "-0.2% (26.908)",
+        "uncertainty": "not stated, about 1% from Cp"
+      },
+      {
+        "data": "harmonic S/S-1 at 298.15 K",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, S 72.069(38) J/(K mol BaO)",
+        "file": "+1.5% (36.566)",
+        "phonondb": "-0.1% (36.009)",
+        "uncertainty": "0.5% (0.38 J/(K mol BaO), table)"
+      },
+      {
+        "data": "harmonic S(298.15 K)-S(100 K), ratio-1 (the part tested by Cp from 100 to 298.15 K)",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, 44.768 J/(K mol BaO)",
+        "file": "+1.7% (22.757)",
+        "phonondb": "+1.2% (22.660)",
+        "uncertainty": "about 1 to 1.6% (Cp, as above)"
+      },
+      {
+        "data": "harmonic H(T)-H(0) at 100 K, ratio-1",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, H(100)-H(0) = 1.601 kJ/mol BaO (-8.382 against -9.983 kJ/mol)",
+        "file": "+3.8% (830.9 J/mol atoms)",
+        "phonondb": "+1.7% (813.9)",
+        "uncertainty": "not stated, from Gmelin's Cp below 100 K"
+      },
+      {
+        "data": "harmonic H(T)-H(0) at 298.15 K, ratio-1",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, H(298.15)-H(0) = 9.983 kJ/mol BaO",
+        "file": "+1.7% (5076)",
+        "phonondb": "+1.0% (5043)",
+        "uncertainty": "not stated, about 1% from Cp"
+      },
+      {
+        "data": "Cv/Cp-1 at 100, 200, 298.15 K, file+offset: its curves and grid start shifted up by 0.125 meV (half the grid step), E^2 below",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html (Cp from the smoothed 4 to 300 K data of Gmelin 1969, resmoothed above 240 K, per the table text), Cp 31.941, 43.493, 47.279 J/(K mol BaO)",
+        "file": "+4.0%, +1.2%, -0.6% (16.605, 22.003, 23.508)",
+        "phonondb": "+3.6%, +0.9%, -0.7%",
+        "uncertainty": "about 1 to 1.6%: Cp data of Anderson 1935 (56 to 299 K) differ from Gmelin by up to 1.6% and average about 1.0% higher from 150 to 260 K, table text"
+      },
+      {
+        "data": "harmonic S/S-1 at 100, 200, 298.15 K, file+offset",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, S 27.301, 53.898, 72.069(38) J/(K mol BaO)",
+        "file": "-0.0%, +1.1%, +0.9% (13.649, 27.250, 36.368)",
+        "phonondb": "-2.2%, -0.2%, -0.1%",
+        "uncertainty": "as above (0.5% at 298.15 K)"
+      },
+      {
+        "data": "harmonic H(T)-H(0) at 100 and 298.15 K, ratio-1, file+offset",
+        "source": "NIST-JANAF Ba-034, BaO (cr), https://janaf.nist.gov/tables/Ba-034.html, 1.601 and 9.983 kJ/mol BaO",
+        "file": "+2.9%, +1.4% (823.8, 5063)",
+        "phonondb": "+1.7%, +1.0%",
+        "uncertainty": "as above"
+      },
+      {
+        "data": "Cp below 50 K, Debye temperature at 0 K (file: Debye level of its E^2 extension. phonondb: mode sums at 5 K, 101^3 and 161^3 identical)",
+        "source": "none obtained: Gmelin 1969 (Cp from 1.4 K, already in papers_wanted) and Gmelin, Z. Naturforsch. A 25 (1970) 887, https://doi.org/10.1515/zna-1970-0614 (Theta0 from Cp and from elastic constants, per its abstract)",
+        "file": "Theta0 231 K, Cv at 10 and 20 K 0.185 and 1.710 J/(K mol atoms), file+offset Theta0 235 K",
+        "phonondb": "Theta0 288 K, Cv at 10 and 20 K 0.133 and 1.485",
+        "uncertainty": "-"
+      },
+      {
+        "data": "msd or B of Ba and O at room temperature (file: NCrystal at 293.15 K. phonondb: phonopy thermal_displacements with NAC, freq_min 0.01 THz, 61^3 to 91^3, extrapolated in 1/mesh)",
+        "source": "none obtained: Vidal-Valat, Vidal and Kurki-Suonio 1978 (X-ray B) already in papers_wanted",
+        "file": "Ba 0.010645, O 0.014141 Aa^2 (file+offset 0.010352, 0.013954)",
+        "phonondb": "Ba 0.00905, O 0.01358 Aa^2",
+        "uncertainty": "-"
+      },
+      {
+        "data": "inelastic spectra, measured dispersion, elastic constants",
+        "source": "none obtained: Chang, Tompson, Gürmen and Muhlestein 1975 (lattice dynamics of BaO) and Vetter and Bartels 1973 (elastic constants) in papers_wanted. No BaO entry among the papers already obtained",
+        "file": "-",
+        "phonondb": "-",
+        "uncertainty": "-"
+      }
+    ],
+    "decision": "open",
+    "summary": "Same force constants as phonondb mp-1342, but without NAC (Ba peak at 7.9 instead of 9.9 meV, O top at 46.8 instead of 48.1 meV), shifted down by about half the grid step for Ba, and with an E^2 extension below 5.25 meV at twice the Debye level of phonondb for Ba. Calorimetry (NIST-JANAF from Gmelin 1969) does not decide. Cv at 100 K exceeds Cp for both (file +4.4%, phonondb +3.6%, difference within the 1 to 1.6% spread of Cp data). The entropy at 298.15 K favours phonondb (file +1.5%, phonondb -0.1%, uncertainty 0.5%), but the entropy at 100 K favours the file (+1.2% against -2.2%, file+offset 0.0%, uncertainty not stated): phonondb matches at 298.15 K only because it is too stiff below 100 K and too soft above it. The low-energy part decides, where file and phonondb differ most (Theta0 231 against 288 K, Cv at 10 K +39%). Missing: tabulated Cp below 50 K (Gmelin 1969, already requested) or Theta0 from it and from elastic constants (Gmelin 1970, Vetter and Bartels 1973), measured dispersion (Chang et al. 1975), and Debye-Waller factors (Vidal-Valat et al. 1978)."
+  } }

@@ -121,5 +121,96 @@
    "source": "EXFOR 11026.035 and 11026.036 (Rayburn et al., Nucl. Phys. 61 (1965) 381)",
    "access": "open"
   }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes. Against phonopy partial DOS of phonondb mp-3536 without NAC (48^3 primitive mesh, same as 40^3, smeared), the file curves lie half a grid step lower. Fits above the grid start (13.5 meV, O 14.5 meV, rms difference over the maximum): offset up 0.26 (Mg), 0.26 (Al), 0.25 meV (O), exactly half the 0.5 meV grid step, rms 1.6, 1.0, 1.3%, best scale 0.995, 0.996, 0.997 gives 2.0, 1.2, 1.4%, no change 3.3, 3.2, 3.2%: the offset fits better. Mean energies above the grid start: Mg 45.81 against 46.00, Al 51.91 against 52.10, O 62.30 against 62.53 meV (-0.4%, 0.2 meV, close to the offset). Peaks all 0.3 meV lower (Mg 26.4, 39.2, 53.3, 60.0, 71.1, 79.5, 94.5 against 26.7, 39.5, 53.6, 60.3, 71.4, 79.8, 94.9 meV), top band edge (5% of the maximum) Mg 96.2, Al 95.2, O 96.6 against 96.2, 95.6, 96.5 meV. With NAC (Born charges from the Materials Project, phonondb has none) the top LO band reaches 102.7 meV and the edges move to 97.6, 100.3, 100.8 meV, the fits get 3 to 8 times worse (rms 9.4, 7.8, 8.9%): the 2018 curves were made without NAC, from the same force constants. Below the grid start the E^2 extension of the file holds 1.4 to 1.6 times the weight of phonopy below 10 meV.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 60 K (file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy mode sums on mp-3536 with NAC (Born charges and eps_inf 3.08 from the Materials Project pheasy phonons of mp-3536, as phonondb has none), 32^3, same at 64^3. Without NAC: +10.7%)",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted), Cp 6.088 J/(K mol)",
+    "file": "+17.7%",
+    "phonondb": "+3.3%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%), inversion of the sample"
+   },
+   {
+    "data": "Cv/Cp-1 at 75 K (without NAC: +11.1%)",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted), Cp 11.096 J/(K mol)",
+    "file": "+15.6%",
+    "phonondb": "+5.4%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%)"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K (without NAC: +8.3%)",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted), Cp 22.669 J/(K mol)",
+    "file": "+10.8%",
+    "phonondb": "+5.2%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%)"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K (without NAC: +3.1%)",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted), Cp 78.069 J/(K mol)",
+    "file": "+3.8%",
+    "phonondb": "+2.6%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%), Cp-Cv not negligible here"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K (without NAC: +0.8%)",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted), Cp 116.198 J/(K mol)",
+    "file": "+1.1%",
+    "phonondb": "+0.5%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%), Cp-Cv (dilation) lowers Cv/Cp here"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K (without NAC: +3.7%, 83.62 J/(K mol))",
+    "source": "Douglas and Beckett, NBS Report 6484 (1959), Table 1: 19.268 cal/(K mol) = 80.62 J/(K mol), from King 1955 (NIST-JANAF adds 8.075 for 15% inversion, not vibrational)",
+    "file": "+5.2% (84.80 J/(K mol))",
+    "phonondb": "+2.6% (82.70 J/(K mol))",
+    "uncertainty": "0.5% (+-0.100 cal/(K mol))"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K (without NAC: +3.4%)",
+    "source": "Klemme and Ahrens, Phys. Chem. Miner. 34 (2007) 59, https://doi.org/10.1007/s00269-006-0128-4, abstract: 80.9 J/(K mol) from relaxation calorimetry 1.5 to 300 K (paper not obtained)",
+    "file": "+4.8%",
+    "phonondb": "+2.2%",
+    "uncertainty": "0.7% (+-0.6 J/(K mol))"
+   },
+   {
+    "data": "low energy limit of the VDOS as Debye energy, g=3E^2/E_D^3 per atom (file: its E^2 extension below the grid start. phonondb: sound velocities on a sphere of directions. Without NAC: 76.1 meV, +3.8%)",
+    "source": "Yoneda, J. Phys. Earth 38 (1990) 19, https://doi.org/10.4294/jpe1952.38.19, Table 10: C11 282.9, C12 155.4, C44 154.8 GPa (ultrasonic, room temperature, Chang and Barsch 1973 the same), density 3578 kg/m3: E_D 73.3 meV. Weight below 10 meV of this limit: Mg 0.0030, Al 0.0034, O 0.0020",
+    "file": "64.1 meV (-12.6%, 1.5 times too much weight at low energy. Weight below 10 meV: Mg 0.0051, Al 0.0046, O 0.0029)",
+    "phonondb": "72.0 meV (-1.7%. Weight below 10 meV: Mg 0.0035, Al 0.0038, O 0.0022, without NAC 0.0031, 0.0033, 0.0020)",
+    "uncertainty": "0.1% (C 0.1 to 0.2 GPa). Room temperature values, the 0 K constants are stiffer"
+   },
+   {
+    "data": "Cv/Cp-1 at 60, 75, 100 K, file+offset: curves and grid starts shifted up by 0.25 meV (half the grid step), E^2 below",
+    "source": "NIST-JANAF Al-089, from the analysis by Douglas and Beckett (NBS Report 6484, 1959, Table 2-20) of the adiabatic calorimetry of King, J. Phys. Chem. 59 (1955) 218 (53 to 296 K, sample heated to 1500 C, so partly inverted)",
+    "file": "+15.0%, +13.5%, +9.3%",
+    "phonondb": "+3.3%, +5.4%, +5.2%",
+    "uncertainty": "not stated (S at 298.15 K of the same analysis +-0.5%)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, file+offset",
+    "source": "Douglas and Beckett 1959 (80.62 J/(K mol)) and Klemme and Ahrens 2007 (80.9 J/(K mol))",
+    "file": "+4.4% and +4.0% (84.16 J/(K mol))",
+    "phonondb": "+2.6% and +2.2%",
+    "uncertainty": "0.5% and 0.7%"
+   },
+   {
+    "data": "Uiso at room temperature (neutron powder, partly inverted samples, Mg on the tetrahedral site, Al on the octahedral site). msd at 293.15 K: file 0.00472, 0.00365, 0.00435, file+offset 0.00465, 0.00360, 0.00429, phonondb without NAC 0.00436, 0.00342, 0.00404 (all Aa^2)",
+    "source": "COD 9001364 and 9001365 (Peterson, Lager, Hitterman, Am. Mineral. 76 (1991) 1455, 293 K, inversion 0.32 and 0.12), COD 9002044 and 9002082 (Redfern et al., Am. Mineral. 84 (1999) 299, 299 and 298 K): Mg 0.0028 to 0.0054, Al 0.0023 to 0.0089, O 0.0042 to 0.0067 Aa^2. X-ray Ueq of Finger et al. 1986 (COD 9005807) 0.011 to 0.014 Aa^2",
+    "file": "Mg 0.00472, Al 0.00365, O 0.00435 Aa^2",
+    "phonondb": "Mg 0.00418, Al 0.00343, O 0.00402 Aa^2 (mesh 32 to 48, extrapolated in 1/mesh)",
+    "uncertainty": "spread of the measurements about a factor 2 (inversion, static disorder), far more than the 8 to 13% between the curves: decides nothing"
+   },
+   {
+    "data": "inelastic neutron spectra, measured dispersion beyond the elastic constants",
+    "source": "none found (Crossref searches). Raman and infrared frequencies only at Gamma (Ishii et al. 1982, already requested), they test both curves alike",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "Same force constants as the current phonondb entry, shifted down by half the 0.5 meV grid step and without NAC. Every measurement favours phonondb. The harmonic Cv of both curves exceeds the measured Cp of King 1955 (via JANAF), which is wrong for both, but the file by 17.7, 15.6 and 10.8% at 60, 75 and 100 K against 3.3, 5.4 and 5.2% for phonondb with NAC (10.7, 11.1, 8.3% without NAC). The harmonic entropy at 298.15 K exceeds the two independent calorimetric values (80.62+-0.42 and 80.9+-0.6 J/(K mol)) by 4.8 to 5.2% for the file and 2.2 to 2.6% with NAC (3.4 to 3.7% without), against uncertainties of 0.5 to 0.7%. The cause is the E^2 extension below the 13.5 meV grid start: it implies a Debye energy of 64.1 meV, while the measured elastic constants give 73.3 meV (phonondb 72.0 with NAC, 76.1 without). Shifting the file up by half a grid step helps little (+9.3% at 100 K, S +4.0 to 4.4%). Both curves stay softer than calorimetry, so this is not a softer curve matching by accident. Measured displacements (inverted samples) scatter by a factor 2 and decide nothing. The phonondb curves with NAC are the physical ones, but need Born charges from elsewhere (Materials Project), without NAC they are still better than the file."
+ }
 }

@@ -14,5 +14,13 @@
     { "search": "X-Ray Lattice Constant of Barium Oxide, Zollweg",
       "publication": "R. J. Zollweg, \"X-Ray Lattice Constant of Barium Oxide\", Phys. Rev. 100 (1955) 671-673, doi:10.1103/PhysRev.100.671",
       "need": "a precise room temperature lattice constant of BaO, to check the cell of the file (5.523 Aa from the compilation of Wyckoff 1963, COD 9008599) against the other COD entries (5.496(20) and 5.50 Aa) and phonondb (PBEsol, 5.534 Aa)",
+      "open_access": false },
+    { "search": "Thermal Properties of Alkaline Earth Oxides II. Analysis of Experimental Results for MgO, CaO, SrO, and BaO, Gmelin",
+      "publication": "E. Gmelin, \"Thermal Properties of Alkaline Earth Oxides II. Analysis of Experimental Results for MgO, CaO, SrO, and BaO\", Z. Naturforsch. A 25 (1970) 887-893, doi:10.1515/zna-1970-0614",
+      "need": "the Debye temperature at 0 K of BaO from the low temperature Cp and from elastic constants, and the moments of the frequency spectrum: the file (E^2 extension below 5.25 meV) gives 231 K, phonondb mp-1342 288 K, which decides between them where NIST-JANAF does not",
+      "open_access": false },
+    { "search": "Lattice dynamics of BaO, Chang Tompson Gurmen Muhlestein",
+      "publication": "S. S. Chang, C. W. Tompson, E. Gürmen and L. D. Muhlestein, \"Lattice dynamics of BaO\", J. Phys. Chem. Solids 36 (1975) 769-773, doi:10.1016/0022-3697(75)90100-6",
+      "need": "measured phonon frequencies or dispersion of BaO, if the paper has them (abstract not available): the acoustic branches and the modes behind the Ba peak at 7.9 meV (file, no NAC) or 9.9 meV (phonondb with NAC) decide between the curves",
       "open_access": false } ],
   "questions": [] }

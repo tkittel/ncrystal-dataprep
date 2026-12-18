@@ -124,6 +124,11 @@ wave vectors in units of 2pi/a):
 | TO (0.488,0.488,0.488) | 6.19(7) | 6.11 | 5.95 |
 | LA (0.988,0.988,0) | 7.65(8) | 7.71 | 7.61 |
 
+`scripts/plots.py` takes the phonondb mode of the same index as the model
+mode nearest to the measurement. For the two LA rows that is another
+branch: the phonondb LA frequencies are 7.62 at (0,0,0.972) and 7.78 at
+(0.988,0.988,0) (mean deviation over all 20 then -2.6%, rms 3.9%).
+
 and 13 frequencies off the symmetry directions (Table V). Over all 20, the
 model is off by -0.5% on average (rms 2.4%, at most +7%), phonondb by
 -2.5% (rms 3.6%, at most -7%). The model reproduces the model frequencies

@@ -66,5 +66,131 @@
   { "data": "uij (X-ray single crystal, anhydrous and hydrous forsterite)", "source": "COD 9013639 to 9013641 (Hushur et al. 2009)", "access": "open" },
   { "data": "phonon density of states (inelastic neutron scattering, powder), dispersion and specific heat", "source": "Rao et al., Phys. Chem. Miner. 16 (1988), doi:10.1007/BF00201334", "access": "paper" },
   { "data": "total cross section", "source": "EXFOR: none. Searched all processes and energies for MG2SIO4, MG2-SI-O4, FORSTERIT, OLIVIN, MAGNESIUM.?SILICATE, \\bMG.?SI.?O, and N,TOT for 12-MG-CMP (three single points: Rayburn 1965, Koester 1979 MgSO4) and 14-SI-CMP (none)", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Yes, phonondb mp-2895 without NAC, shifted down by about half the grid step. Against the phonopy partial DOS of the current entry (mesh 11x17x21, same as 7x11x13) above the grid start of 15.0 meV (step 0.750 meV): mean energies of the file 1.6, 1.4 and 1.2% lower for Mg, Si, O (39.38, 71.81, 60.78 against 40.00, 72.85, 61.49 meV without NAC), 0.5 to 0.9% lower after the offset. A constant offset up of 0.39 to 0.40 meV, about half the grid step (0.375 meV), fits better than a scale (rms over the maximum density 0.011, 0.023, 0.018 against 0.015, 0.028, 0.023 for scales 1.009, 1.004, 1.004, none 0.031, 0.045, 0.047). Without NAC fits far better than with NAC (rms after the offset 0.026, 0.052, 0.045). Edges at 2% of the maximum: Si band top 127.6 meV in the file, 127.5 without NAC, 128.9 with NAC, gap (Si) 77.2 to 98.4 against 77.4 to 99.2 meV without NAC, Mg band end 76.4 against 76.8 meV. Main peaks Mg 35.25 against 35.38, Si 104.25 against 104.28, O 100.50 against 101.08 meV. NAC changes Cv and S by at most 0.2% above 100 K.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 30 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 1.059 J/(K mol)",
+    "file": "+28.8%",
+    "phonondb": "+11.9%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 5.787 J/(K mol)",
+    "file": "+21.5%",
+    "phonondb": "+10.6%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 32.26 J/(K mol)",
+    "file": "+10.8%",
+    "phonondb": "+5.8%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 85.95 J/(K mol)",
+    "file": "+3.9%",
+    "phonondb": "+2.0%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 118.6 J/(K mol)",
+    "file": "+1.2%",
+    "phonondb": "+0.2%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), S 94.11 J/(K mol)",
+    "file": "+6.1% (99.81 J/(K mol))",
+    "phonondb": "+3.1% (97.02 J/(K mol))",
+    "uncertainty": "0.1% (0.10 J/(K mol))"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K",
+    "source": "NIST-JANAF Mg-028 (Cp 32.317 J/(K mol), from the calorimetry of Kelley 1943, 53 to 295 K, on a powder of 98.6% Mg2SiO4 with 0.8% free MgO)",
+    "file": "+10.6%",
+    "phonondb": "+5.6%",
+    "uncertainty": "0.5% (Kelley against Robie et al. 1982)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K",
+    "source": "NIST-JANAF Mg-028 (95.14 J/(K mol), Kelley 1943 with S(50 K) estimated as 0.60 cal/(K mol))",
+    "file": "+4.9%",
+    "phonondb": "+2.0%",
+    "uncertainty": "0.8%. Robie et al. 1982 (94.11) attribute the 1.1% difference to the extrapolation below 50 K"
+   },
+   {
+    "data": "Debye temperature at 0 K (sets Cp below about 15 K, the file has E^2 below its grid start). Cp(T->0) relative to measured: file +45%, phonondb +8%",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org): 768 K from Cp at 6.3 to 13.8 K (elastic value 758 K from the elastic constants of Graham and Barsch)",
+    "file": "679 K",
+    "phonondb": "748 K with NAC, 759 K without (sound velocities)",
+    "uncertainty": "15 K (6% in Cp)"
+   },
+   {
+    "data": "Cv/Cp-1 at 30 K, file+offset: curves and grid start shifted up by 0.39 meV",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 1.059 J/(K mol)",
+    "file": "+21.6%",
+    "phonondb": "+11.9%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 50 K, file+offset: curves and grid start shifted up by 0.39 meV",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 5.787 J/(K mol)",
+    "file": "+16.3%",
+    "phonondb": "+10.6%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 100 K, file+offset: curves and grid start shifted up by 0.39 meV",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 32.26 J/(K mol)",
+    "file": "+8.6%",
+    "phonondb": "+5.8%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K, file+offset: curves and grid start shifted up by 0.39 meV",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), Cp 85.95 J/(K mol)",
+    "file": "+3.1%",
+    "phonondb": "+2.0%",
+    "uncertainty": "0.1% (stated above 20 K)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, file+offset",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org), S 94.11 J/(K mol)",
+    "file": "+4.8% (98.62 J/(K mol))",
+    "phonondb": "+3.1% (97.02 J/(K mol))",
+    "uncertainty": "0.1%"
+   },
+   {
+    "data": "Debye temperature at 0 K, file+offset",
+    "source": "Robie, Hemingway and Takei, Am. Mineral. 67 (1982) 470, Table 5 (adiabatic calorimetry, synthetic single crystal, 5 to 380 K, open at minsocam.org): 768 K",
+    "file": "691 K",
+    "phonondb": "748 K",
+    "uncertainty": "15 K"
+   },
+   {
+    "data": "msd at 293 K (Aa^2, Mg, Si, O) against the means of Ueq of X-ray single crystal refinements: Fujino et al. 1981 0.00563, 0.00385, 0.00530 (temperature not in COD), Takeuchi et al. 1984 (298 K) 0.00677, 0.00472, 0.00659, Hushur et al. 2009 0.00642, 0.00457, 0.00585, Kirfel et al. 2005 0.00489, 0.00325, 0.00492. file+offset 0.00560, 0.00388, 0.00551",
+    "source": "COD 9016385, 9013093, 9013639, 9007377",
+    "file": "0.00574, 0.00398, 0.00563",
+    "phonondb": "0.00534, 0.00365, 0.00528 (with NAC, mesh 10x17x21, converged)",
+    "uncertainty": "the four sets differ by 30 to 40%: do not decide"
+   },
+   {
+    "data": "inelastic spectra and dispersion",
+    "source": "Rao et al., Phys. Chem. Miner. 16 (1988), doi:10.1007/BF00201334 (in papers_wanted, not obtained)",
+    "file": "-",
+    "phonondb": "-",
+    "uncertainty": "-"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "The force constants are the same (2018 curves without NAC, offset by half a 0.75 meV bin). Both curves give a harmonic Cv above the measured Cp of Robie et al. 1982 (0.1%), which Cv can not exceed, but the file far more: +28.8% at 30 K, +10.8% at 100 K, +3.9% at 200 K against +11.9%, +5.8% and +2.0% for phonondb (with NAC). Entropy at 298.15 K: file +6.1%, phonondb +3.1% (0.1%). The Debye temperature of the file (679 K, from its E^2 extension below 15 meV) is 6 sigma below the measured 768(15) K, phonondb (748 K) is within 1.3 sigma. Shifting the file up by half a grid step does not change this (+8.6% at 100 K, S +4.8%). Kelley 1943 (NIST-JANAF) agrees with Robie et al. within 0.5%. The X-ray Ueq differ among themselves by 30 to 40% and do not decide. phonondb is also too soft (its cell is 0.7% larger than the measured one), but much closer."
+ }
 }

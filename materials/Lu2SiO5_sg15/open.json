@@ -10,6 +10,18 @@
    "search": null,
    "publication": null,
    "need": "Any calorimetric heat capacity of Lu2SiO5 below room temperature (none found on Crossref, and no NIST-JANAF table), to test the low-energy VDOS: harmonic Cv at 100 K is 66.9 J/(K mol) for the file and 63.9 for phonondb."
+  },
+  {
+   "search": "Lu2SiO5 by single-crystal X-ray and neutron diffraction, Gustafsson Klintenberg Derenzo Weber Thomas",
+   "publication": "T. Gustafsson, M. Klintenberg, S. E. Derenzo, M. J. Weber and J. O. Thomas, Lu2SiO5 by single-crystal X-ray and neutron diffraction, Acta Cryst. C 57 (2001) 668-669, https://doi.org/10.1107/S0108270101005352",
+   "need": "The Ueq or uij of its X-ray refinement (COD 2012009 holds only the neutron block) and how extinction and absorption were handled in the neutron refinement (crystal 5.6 x 2.8 x 2.8 mm, small U11 for every site). The neutron Ueq at 293 K agree with phonondb (file 18 to 30% above), the X-ray Ueq of Cong et al. 2009 agree with the file (phonondb 20 to 32% below): this would show which set is biased and so decide between the OCLIMAX curves and phonondb.",
+   "open_access": false
+  },
+  {
+   "search": "Theoretical prediction and experimental determination of the low lattice thermal conductivity of Lu2SiO5, Tian Sun Wang Wang",
+   "publication": "Z. Tian, L. Sun, J. Wang and J. Wang, Theoretical prediction and experimental determination of the low lattice thermal conductivity of Lu2SiO5, J. Eur. Ceram. Soc. 35 (2015) 1923-1932, https://doi.org/10.1016/j.jeurceramsoc.2015.01.001",
+   "need": "Measured sound velocities or elastic moduli of Lu2SiO5 (indexed with sound velocity, elastic constants and Debye temperature: check that they are measured, not calculated) and any measured Cp. The E^2 extension of the file below 4.5 meV is 2.2 times the Debye level of phonondb mp-16969, i.e. a mean sound velocity 23% lower, so a measured one decides between the OCLIMAX curves and phonondb.",
+   "open_access": false
   }
  ],
  "questions": [
