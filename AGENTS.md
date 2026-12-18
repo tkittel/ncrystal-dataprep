@@ -130,13 +130,19 @@ only in `open.json`.
   "anisotropy": { "summary": "how anisotropic the sites are, by which sources",
                   "uij": [ { "source": "COD 1000032 (X-ray, 295 K)", "site": "O1", "anisotropy": 0.83 } ] },
   "dynamics": "where the VDOS comes from, msd at 293 K against phonondb",
-  "validation": [ { "data": "total cross section", "source": "EXFOR 12345.002", "access": "open" } ] }
+  "validation": [ { "data": "total cross section", "source": "EXFOR 12345.002", "access": "open" } ],
+  "oclimax": { "same_force_constants": "does the file agree with the current phonondb entry above its grid start, with numbers",
+               "checks": [ { "data": "Cp at 100 K", "source": "NIST-JANAF O-041", "file": "+7.7%", "phonondb": "+2.1%", "uncertainty": "0.2%" } ],
+               "decision": "phonondb",
+               "summary": "why" } }
 ```
 
 `anisotropy` is null for non-crystalline materials, its values are
 `matutils.anisotropy` of the `uij` (`source` may be phonondb too).
 `access` of validation data is `open` (usable now) or `paper` (needs a
-paper, then in `papers_wanted`).
+paper, then in `papers_wanted`). `oclimax` only for files whose VDOS
+came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
+[docs/process.md](docs/process.md)).
 
 - Scripts run with the `.venv/` Python, in the folder of the material,
   with the `ncdataprep` module importable (see `ncdataprep.matutils`).

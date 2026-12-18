@@ -81,6 +81,23 @@ each batch (checking a sample of claims against the sources), adjusts the
 instructions, and commits it before starting the next. After the triage,
 the manager gives the maintainer a ranked shortlist.
 
+VDOS curves processed with OCLIMAX (phonondb of 2018) are decided file
+by file, never for all at once, and only by measurements. A per-file
+subagent adds `oclimax` to `triage.json` (format in
+[AGENTS.md](../AGENTS.md)): whether the file and the current phonondb
+entry agree above the grid start of the file (a sign of the same force
+constants, as the 2018 entries can not be fetched), and every measured
+check at or below room temperature (Cp, entropy, `uij` or msd, inelastic
+spectra, dispersion), each for both curves with its uncertainty. A
+harmonic Cv above the measured Cp is wrong. Measured displacements can
+be raised by static disorder, and a 0 K calculation is often too stiff
+at room temperature (anharmonic softening), so a softer curve can match
+by accident. Decision: `phonondb` where the measurements favour it
+beyond their uncertainties, `file` where they favour the file, `open`
+where there are none or they do not decide (then the papers that would
+decide go in `papers_wanted`). An msd difference to phonopy alone
+decides nothing.
+
 ## Steps
 
 1. **Start.** Create `materials/<name>/` with `material.toml` and a
