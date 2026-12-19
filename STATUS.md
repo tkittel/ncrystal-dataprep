@@ -41,26 +41,22 @@ and `open.json` of each material).
 - Triage for release 5.0.0 (`triage.json` of each material, see
   `docs/process.md`): findings concerning several files, for the ranked
   shortlist to the maintainer:
-  - NCrystal's element data against measured epithermal cross sections:
+  - NCrystal's element data against measured epithermal cross sections
+    (Al, Ca and Xe investigated in full, see
+    [proposals/element_data](proposals/element_data/README.md); the other
+    claims still need correcting for the neutron-electron term, which these
+    measurements contain and NCrystal does not, about +1% for Al and Ca and
+    +2.3% for Pb at eV energies):
     He about 11% too high (Kaiser 1979 b, discrepant with the world
     average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Al 1.2%
-    too low (Koester 1979 free 1.4134(10) b, so sigma_inc about 0.02 b,
-    not 0.0082), Zr 1.0 to 1.4% too high (Koester 1981), Si 1.0 to 1.3%
+    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Zr 1.0 to 1.4% too high (Koester 1981), Si 1.0 to 1.3%
     too low (Koester 1979, EXFOR 20857.018). S 1 to 2% too low (Waschkowski and
     Koester 1976, EXFOR 20603.004), not settled. Sn: all cold-neutron data are
     0.81 to 0.88 of the model, Knopf 1997 even below its 1/v absorption
-    alone (0.626 b, Sears; Mughabghab 2006: 0.603(9) b), not settled. Ca: b 5.795 fm
-    (`NCAtomDB.cc` "Fix 3", from Rodriguez Palomino et al. 2019 alone)
-    against 4.6 to 4.9 fm from all other measurements (Mughabghab 2006:
-    4.90(3) fm, 2.93(4) b), and Ca metal (EXFOR 30467.002) is 0.84 of
-    NCrystal at 0.1 to 0.8 eV: affects all eight Ca files. Li-6: b 2.00 fm
+    alone (0.626 b, Sears; Mughabghab 2006: 0.603(9) b), not settled. Li-6: b 2.00 fm
     against 2.27(2) fm (Gehlhaar et al. 2025), matters for enriched Li. Ga 4 to 5% too
     low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
-    disagree (0 to 8% above NCrystal). Xe 3.2% too low: `NCAtomDB.cc`
-    ("Fix 2") sets its incoherent cross section to 4 pi (3.04 fm)^2,
-    taking the 3.04 b coherent cross section of the NIST table for a
-    length in fm (Haddock et al. 2019: 4.344(17) b bound). Th 4 to 6%
+    disagree (0 to 8% above NCrystal). Th 4 to 6%
     too high already at 0.01 to 1 eV (four of five metal sets). Th and
     Cl scattering also falls with energy (resonance interference), which
     NCrystal does not model, so this check needs care above about 1 eV.
