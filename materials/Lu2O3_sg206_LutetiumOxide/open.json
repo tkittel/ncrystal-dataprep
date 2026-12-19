@@ -1,11 +1,6 @@
 {
  "papers_wanted": [
   {
-   "search": "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu—Single Crystal Structure, Morphology Control and Radioluminescence Efficiency deposited CIF, Zeler Jerzykiewicz Zych",
-   "publication": "J. Zeler et al., Materials 7 (2014) 7059, doi:10.3390/ma7107059: its deposited CIF (CSD 428012)",
-   "need": "refined coordinates and uij at 298K (the paper gives only the cell and distances), to replace the DFT positions"
-  },
-  {
    "search": "Structural Investigations of Lu2O3 as Single Crystal and Polycrystalline Transparent Ceramic, Guzik Pejchal Yoshikawa Ito Goto Siczek Lis Boulon",
    "publication": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327-3334, doi:10.1021/cg500225v",
    "need": "refined coordinates of their single crystals (a=10.364 and 10.403 Aa), to replace the DFT positions"
@@ -33,7 +28,7 @@
   }
  ],
  "questions": [
-  "Lu2O3: DFT positions until the CSD 428012 coordinates of Zeler et al. 2014 are available.",
+  "Lu2O3: DFT positions until the refined positions of Guzik et al. 2014 (Table 2, two single crystals, with Ueq) are used. The CSD 428012 CIF of Zeler et al. 2014 was dropped by the maintainer (not obtainable, adds little for a cubic structure).",
   "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?",
   "Dy2O3, Ho2O3, Tm2O3: headers note that magnetic scattering is missing (Ho, Tm about 25 barn at 25 meV), and Dy2O3, Lu2O3 that 1/v absorption fails near resonances."
  ]
