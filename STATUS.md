@@ -29,17 +29,15 @@ and `open.json` of each material).
   - `080200-test-latticecells-uij.patch`: the independent structure
     factors of NCrystal's latticecells test use the uij of the sites
     (needed by every data file with uij).
-  - `080400-tests-fillhkl-uij.patch`: the weak |F|^2 check of fillhkl
-    (`test_weakf2`) strips uij (its reference is isotropic). Needed by the
-    boric acid and beta-quartz files. Asked upstream to handle uij there
-    instead, then this patch goes.
-- NCrystal: `NCMATComposer(file)` drops the uij of the file, and after
-  `set_atomsites` fails on a space group with several settings (141:1).
-- NCrystal: `NCMATComposer` writes the VDOS egrid with 15 significant
-  digits (e.g. 0.048248391717791404 becomes 0.048248391717791). Files whose
-  data is otherwise unchanged then differ from 4.4.6 in refnc4d4 and must be
-  excluded, losing that check. A patch to write round-trip precision
-  (shortest repr) would keep them identical. Make it (080300)? SrF2 waits.
+  - `080500-composer-from-info-setting.patch`: `NCMATComposer.from_info`
+    keeps the space group setting also for files without uij, so sites
+    set afterwards work in space groups with several settings (141, 166,
+    167, ...).
+- To do (tools): `NCMATComposer` rounds numbers by design (scalars to
+  1e-13, vectors to 1e-6), so a file it rewrites differs slightly from
+  4.4.6 and must be listed in `excluded_files` of NCrystal's refnc4d4 test.
+  Where only the header changes, the tools should keep the data lines of
+  the file unchanged instead. SrF2 waits for this.
 - Triage for release 5.0.0 (`triage.json` of each material, see
   `docs/process.md`): findings concerning several files, for the ranked
   shortlist to the maintainer:
