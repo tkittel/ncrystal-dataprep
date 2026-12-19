@@ -75,3 +75,10 @@ its comments.
   ncrystal-datalib, with the publication, how the values were obtained,
   and their terms. Numerical values from tables of a cited publication are
   fine, values read off figures only as in [process.md](process.md).
+- **Neutron-electron scattering**: NCrystal leaves it out. It changes
+  cross sections by about 2 Z |b_ne| (1 - f(Q)/Z) / b, with
+  b_ne = -1.32e-3 fm and f the X-ray form factor. At eV energies (f near
+  0) that is about +1% for Al and Ca and +2.3% for Pb. Measured
+  epithermal free cross sections (e.g. Koester's) contain it. Correct for
+  it before calling element data or a material wrong. Details:
+  [proposals/element_data](../proposals/element_data/README.md).

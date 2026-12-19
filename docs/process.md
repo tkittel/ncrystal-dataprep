@@ -243,6 +243,16 @@ decides nothing.
 - Don't drop a paper request just to save downloads. If a request looks
   superseded, say so when the material is discussed, rather than
   removing it quietly.
+- Ask for a new paper only when a decision depends on it and the papers
+  and data already held can not settle it, and say which decision. Papers
+  that would only add detail go under "not checked" in the report, not
+  into `papers_wanted`.
+- The outcome of every costly investigation goes into a report in this
+  repository, never only in a message. A worker writes it in its
+  material's README. An investigation that concerns several materials or
+  NCrystal itself hands its report to the manager, who reviews it and
+  files it in `proposals/`. Agents never write outside their material's
+  folder.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   `questions` of `open.json` for the maintainer).
