@@ -37,6 +37,9 @@ and `open.json` of each material).
     Ca-40 4.80 fm), and sigma_inc of Xe 1.30 b, see
     [proposals/element_data](proposals/element_data/README.md). Test
     references updated for materials with Ca or Xe.
+  - `080700-ncdevtool-previewsitezip.patch`: `ncdevtool previewsitezip
+    <zip>` serves a zipped preview build of the ncrystal-datalib website
+    locally, from a temporary directory that is removed afterwards.
 - To do (tools): `NCMATComposer` rounds numbers by design (scalars to
   1e-13, vectors to 1e-6), so a file it rewrites differs slightly from
   4.4.6 and must be listed in `excluded_files` of NCrystal's refnc4d4 test.
