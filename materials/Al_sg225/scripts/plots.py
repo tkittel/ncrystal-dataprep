@@ -22,22 +22,27 @@
 ################################################################################
 
 
-# Plots for the README: VDOS curves (old file, own DFPT), heat capacity
-# against NIST-JANAF, msd against the force constants of Kresch et al. 2008,
-# the model of Sears and Shelley 1991 and the measured B of Butt et al.
-# 1988, and total cross sections below the Bragg cut-off against EXFOR data.
+# Plots for the README: VDOS curves (old file, proposed curve of the 300K
+# force constants of Gilat and Nicklow 1966, other candidates), msd against
+# the measured B of Butt et al. 1988 and other models, heat capacity against
+# Berg 1968, Phillips 1959 and NIST-JANAF, total cross sections against
+# EXFOR data. Also the parts of the cross section at eV energies.
 
+import csv
 import functools
 import json
 
 import bvk
 import NCrystal as NC
 import numpy as np
+import produce
+from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, plots
 
-fn = 'Al_sg225.ncmat'
-mass = 26.9815
+fn = produce.fn
+mass = produce.mass
+
 
 # M. Kresch et al., Phys. Rev. B 77 (2008) 024301, Table II: force constants
 # (N/m) of Born-von Karman models fitted to the phonon DOS measured at 10,
@@ -155,32 +160,105 @@ exfor = "21017003"
 exfor = "21017004"
 """
 
-def files():
-    return ( ( 'stdlib file (digitised, Togo and Tanaka 2015)',
-               matutils.subdir( 'input' ) / fn ),
-             ( 'own DFPT', matutils.subdir( 'output' ) / fn ) )
 
-def plot_msd( plt ):
-    # msd of the file, the own DFPT and the 10K model of Kresch et al.
-    # against temperature, and of each model of Kresch et al. at its own
-    # temperature, against the model of Sears and Shelley and the measured
-    # B of Butt et al.
+# N. E. Phillips, Phys. Rev. 114 (1959) 676, p. 683: Cn = gamma T + beta T^3
+# with gamma (J/(K^2 mol)) and the Debye temperature at 0K (K).
+gamma = 1.350e-3
+phillips_theta = ( 427.7, 1.0 )
+
+# G. Gilat and R. M. Nicklow, Phys. Rev. 143 (1966) 487, Table II: moments
+# omega_-2, omega_-1, omega_0, omega_2, omega_4, omega_6 (1e13 rad/s) of
+# the VDOS of their 80K and 300K models, to check our evaluation.
+gilat_moments = { 80 : ( 5.303, 5.206, 5.207, 5.335, 5.473, 5.591 ),
+                  300 : ( 5.094, 5.029, 5.051, 5.201, 5.367, 5.497 ) }
+
+def table( name ):
+    # Rows of a CSV table in input/ (comment lines skipped), as floats.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    rows = list( csv.reader( r for r in lines if not r.startswith( '#' ) ) )
+    return np.array( rows[1:], dtype = float )
+
+def measured_lattice_cp():
+    # Temperatures and lattice heat capacities (Cp - gamma T, J/(K mol))
+    # measured by Berg 1968 and by Phillips 1959 (above 2K, where the lattice
+    # part is above 6%), without the two inconsistent rows (see README).
+    b = table( 'berg1968_table2.csv' )
+    b = b[ b[:, 0] != 14.581 ]
+    p = table( 'phillips1959_table2.csv' )
+    p = p[ ( p[:, 0] > 2 ) & ( p[:, 0] != 3.0774 ) ]
+    return ( ( b[:, 0], b[:, 1] - gamma * b[:, 0] ),
+             ( p[:, 0], 1e-3 * p[:, 1] - gamma * p[:, 0] ) )
+
+def theta( T, c ):
+    # Debye temperatures with the heat capacities c (J/(K mol)) at T.
+    return np.array( [ brentq( lambda th, t = t, x = x: compare.cv(
+        *compare.debye_vdos( th ), t ) - x, 50, 2000 ) for t, x in zip(
+            T, c, strict = True ) ] )
+
+def mesh_cv( Ew, T ):
+    # Harmonic Cv (J/(K mol)) of mesh energies and weights at T.
+    E, w = Ew
+    x = 1e-3 * E / ( compare.KB * T )
+    return 3 * compare.R * ( ( x**2 * np.exp( -x ) / ( -np.expm1( -x ) )**2
+                               ).mean( axis = 1 ) * w ).sum()
+
+def moments( Ew ):
+    # omega_n (1e13 rad/s) as in Gilat and Nicklow, Eqs. 7 and 8.
+    E, w = Ew
+    om, ww = E / 6.582119569, np.repeat( w[:, None], 3, 1 ) / 3
+    m = { n : ( ( n + 3 ) / 3 * ( ww * om**n ).sum() )**( 1 / n )
+          for n in ( -2, -1, 2, 4, 6 ) }
+    m[0] = np.exp( 1 / 3 + ( ww * np.log( om ) ).sum() )
+    return [ m[n] for n in ( -2, -1, 0, 2, 4, 6 ) ]
+
+def theta0( shells ):
+    # Debye temperature at T->0 (K) from the sound velocities of a model.
+    u = np.random.default_rng( 2 ).normal( size = ( 20000, 3 ) )
+    u /= np.linalg.norm( u, axis = 1 )[:, None]
+    a = 4.04958
+    hv = bvk.energies( shells, mass, 1e-4 * u ) / ( 2e-4 * np.pi / a )
+    ed3 = 18 * np.pi**2 / ( a**3 / 4 * ( hv**-3.0 ).sum( axis = 1 ).mean() )
+    return ed3**( 1 / 3 ) * 1e-3 / compare.KB
+
+def files():
+    return ( ( compare.old( 'Togo and Tanaka 2015, digitised' ),
+               matutils.subdir( 'input' ) / fn ),
+             ( compare.proposed( 'Gilat and Nicklow 1966, 300K model' ),
+               matutils.subdir( 'output' ) / fn ),
+             ( compare.candidate( 'own DFPT (PBE)' ), matutils.subdir(
+                 'output' ) / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
+
+def curves():
+    # Label, VDOS (E in eV, g), msd(T), Cv(T) and S(T) of each candidate: the
+    # data files and the force constant models not in a file.
+    out = []
+    for lbl, f in files():
+        E, g = compare.full_vdos( f )
+        out.append( ( lbl, ( E, g ), lambda t, f = f: NC.createInfo(
+            f'{f};temp={t}K' ).atominfos[0].msd,
+            lambda t, c = ( E, g ): compare.cv( *c, t ),
+            lambda t, c = ( E, g ): compare.entropy( *c, t ) ) )
+    gn80 = compare.candidate( 'Gilat and Nicklow 1966, 80K model' )
+    for lbl, Ew in ( ( gn80, produce.gilat_model( 80 ) ),
+                     ( compare.candidate( 'Kresch et al. 2008, 300K model' ),
+                       model( 300 ) ) ):
+        c = bvk.vdos( Ew, 0.2 )
+        out.append( ( lbl, c, lambda t, Ew = Ew: bvk.msd( Ew, mass, t ),
+                      lambda t, Ew = Ew: mesh_cv( Ew, t ),
+                      lambda t, c = c: compare.entropy( *c, t ) ) )
+    return out
+
+def plot_msd( plt, cs ):
+    # msd of the candidates against temperature, of each model of Kresch et
+    # al. at its own temperature, the model of Sears and Shelley and the
+    # measured B of Butt et al.
     T = np.linspace( 5, 900, 90 )
-    msd = lambda f, t: NC.createInfo( # noqa: E731
-        f'{f};temp={t}K' ).atominfos[0].msd
-    cs = ( ( compare.old( 'Togo and Tanaka 2015, digitised' ),
-             lambda t: msd( files()[0][1], t ) ),
-           ( compare.candidate( 'own DFPT (PBE)' ),
-             lambda t: msd( files()[1][1], t ) ),
-           ( compare.candidate( 'force constants of Kresch et al. 2008 '
-                                '(10K)' ),
-             lambda t: bvk.msd( model( 10 ), mass, t ) ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
-    for ( lbl, f ), st in zip( cs, compare.styles( [ lb for lb, _ in cs ] ),
-                               strict = True ):
-        ax.plot( T, [ f( t ) for t in T ], label = lbl, **st )
-        print( f'{lbl}: msd at 10, 150, 293.15, 525, 775K', ' '.join(
-            f'{f( t ):.5f}' for t in ( 10, 150, 293.15, 525, 775 ) ),
+    for ( lbl, _, msd, _, _ ), st in zip( cs, compare.styles(
+            [ c[0] for c in cs ] ), strict = True ):
+        ax.plot( T, [ msd( t ) for t in T ], label = lbl, **st )
+        print( f'{lbl}: msd at 20, 150, 293.15, 525, 775K', ' '.join(
+            f'{msd( t ):.5f}' for t in ( 20, 150, 293.15, 525, 775 ) ),
             'Aa^2' )
     tk = list( kresch )
     mk = [ bvk.msd( model( t ), mass, t ) for t in tk ]
@@ -205,17 +283,59 @@ def plot_msd( plt ):
         print( f'Kresch et al. {t}K set: msd at 293.15K '
                f'{bvk.msd( ( E, w ), mass, 293.15 ):.5f}, at {t}K '
                f'{bvk.msd( ( E, w ), mass, t ):.5f} Aa^2, mean energy '
-               f'{np.average( E.mean( axis = 1 ), weights = w ):.3f} meV' )
+               f'{np.average( E.mean( axis = 1 ), weights = w ):.3f} meV, '
+               f'Theta_D(0) {theta0( shells( t ) ):.1f}K' )
     print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.5f}, Butt '
            f'et al. {butt[0] / b:.5f}({butt[1] / b:.5f}) Aa^2' )
 
-def entropies():
+def plot_heatcapacity( plt, cs ):
+    # Debye temperatures of the lattice heat capacity at low temperatures
+    # against Berg 1968 and Phillips 1959, and Cv against Cp of NIST-JANAF
+    # (minus gamma T) above 100K.
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ),
+                             layout = 'constrained' )
+    T = np.linspace( 1.5, 25, 48 )
+    Tj, cpj, Sj = compare.janaf( 'Al-001' )
+    Tj, cpj, Sj = ( x[Tj >= 100] for x in ( Tj, cpj, Sj ) )
+    ( tb, cb ), ( tp, cp ) = measured_lattice_cp()
+    i = ( tb > 10 ) & ( tb < 20 )
+    for ( lbl, _, _, cv, S ), st in zip( cs, compare.styles(
+            [ c[0] for c in cs ] ), strict = True ):
+        axs[0].plot( T, theta( T, [ cv( t ) for t in T ] ), label = lbl, **st )
+        r = np.array( [ cv( t ) for t in Tj ] ) / ( cpj - gamma * Tj )
+        axs[1].plot( Tj, r - 1, label = lbl, **st )
+        rb = np.array( [ cv( t ) for t in tb ] ) / cb
+        print( f'{lbl}: Cv/(Cp-gamma T) of Berg {rb[0]:.3f} at {tb[0]}K, '
+               f'{rb[i].min():.3f} to {rb[i].max():.3f} at 10 to 20K; Cv/(Cp-'
+               'gamma T) of JANAF', ' '.join(
+                   f'{t:g}K {x:.3f}' for t, x in
+                   zip( Tj[:3], r[:3], strict = True ) ),
+               '; S-(S_JANAF-gamma T) at 298.15K '
+               f'{S( 298.15 ) - Sj[2] + gamma * 298.15:+.2f} J/(K mol)' )
+    axs[0].plot( tb, theta( tb, cb ), 'o', ms = 3, color = 'k', mfc = 'none',
+                 label = compare.measured( 'Berg 1968' ) )
+    axs[0].plot( tp, theta( tp, cp ), 's', ms = 3, color = 'k', mfc = 'none',
+                 label = compare.measured( 'Phillips 1959' ) )
+    axs[0].errorbar( [ 0.3 ], [ phillips_theta[0] ], [ phillips_theta[1] ],
+                     fmt = 'D', ms = 4, color = 'k', capsize = 3, label =
+                     compare.measured( 'Phillips 1959, T->0 (427.7(10)K)' ) )
+    axs[0].set_xlim( 0, 25 )
+    axs[0].set_xlabel( 'Temperature [K]' )
+    axs[0].set_ylabel( 'Debye temperature of the\nlattice heat capacity [K]' )
+    axs[0].legend( frameon = False, fontsize = 7, ncols = 2 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlim( 100, 900 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1\n(Cp of NIST-JANAF)' )
+    plots.save( fig, 'heatcapacity.svg' )
+
+def entropies( cs ):
     # Harmonic entropy of the curves against the phonon entropy measured by
     # Kresch et al., and the shift of the phonon energies it implies.
     T = [ t for t in kresch_S if t > 10 ]
     S = [ kresch_S[t] * compare.R for t in T ]
-    for lbl, f in files():
-        d = compare.softening( *compare.full_vdos( f ), T, S )
+    for lbl, c, *_ in cs:
+        d = compare.softening( *c, T, S )
         print( f'{lbl}: energies from the entropy of Kresch et al.', ' '.join(
             f'{t}K {100 * x:+.1f}%' for t, x in zip( T, d, strict = True ) ) )
     for t, s in zip( T, S, strict = True ):
@@ -224,17 +344,61 @@ def entropies():
                f'{compare.entropy( *c, t ) / compare.R:.3f} kB/atom, '
                f'measured {s / compare.R:.3f}' )
 
-def plot_vdos( plt ):
+def bragg():
+    # Change of the powder Bragg cross section from the file to the others.
+    wl = ( 0.5, 1.0, 2.0, 4.0 )
+    for t in ( 293.15, 20 ):
+        xs = [ [ NC.createScatter( f'{f};temp={t}K;comp=coh_elas' ).xsect(
+            wl = w ) for w in wl ] for _, f in files() ]
+        for ( lbl, _ ), x in zip( files()[1:], xs[1:], strict = True ):
+            print( f'{lbl}: Bragg at {t:g}K against the file, at',
+                   ' '.join( f'{w:g}Aa {100 * ( a / b - 1 ):+.1f}%' for
+                             w, a, b in zip( wl, x, xs[0], strict = True ) ) )
+
+def check_gilat():
+    # Our evaluation of the models of Gilat and Nicklow against their moments.
+    for t, ref in gilat_moments.items():
+        m = moments( produce.gilat_model( t ) )
+        print( f'Gilat and Nicklow {t}K model: omega_n (n=-2,-1,0,2,4,6)',
+               ' '.join( f'{x:.3f}' for x in m ), 'against Table II',
+               ' '.join( f'{x:.3f}' for x in ref ), f'(1e13 rad/s), '
+               f'Theta_D(0) {theta0( produce.gilat_shells( t ) ):.1f}K' )
+
+def epithermal():
+    # Parts of the scattering cross section at eV energies: Bragg scattering
+    # against its incoherent approximation (the self term exp(-2W) averaged
+    # over angles), and the total against the free atom.
+    f = f'{files()[0][1]};temp=293.15K'
+    info = NC.createInfo( f )
+    a = info.atominfos[0]
+    sfree = a.atomData.freeScatteringXS()
+    scoh = a.atomData.coherentXS()
+    for E in ( 1.0, 1.257, 5.19, 18.8 ):
+        x = 4 * E * 1e3 / 2.072124 * a.msd
+        coh = NC.createScatter( f'{f};comp=coh_elas' ).xsect( ekin = E )
+        tot = NC.createScatter( f ).xsect( ekin = E )
+        ci = scoh * -np.expm1( -x ) / x
+        print( f'{E:g}eV: total/free-1 {100 * ( tot / sfree - 1 ):+.3f}%, '
+               f'Bragg {coh:.5f}b, its incoherent approximation {ci:.5f}b '
+               f'(ratio {coh / ci:.4f}), total with it instead/free-1 '
+               f'{100 * ( ( tot - coh + ci ) / sfree - 1 ):+.3f}%' )
+
+def plot_vdos( plt, cs ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    for lbl, f in files():
-        E, g = compare.full_vdos( f )
-        ax.plot( 1e3 * E, g / 1e3, lw = 1, label = lbl )
+    for ( lbl, ( E, g ), *_ ), st in zip( cs, compare.styles(
+            [ c[0] for c in cs ] ), strict = True ):
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, 45 )
     ax.set_ylim( 0, None )
-    ax.legend( frameon = False, fontsize = 8 )
+    ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
+
+def ratio( data, lbl, m, E, xs ):
+    # Median of measured over calculated total cross sections.
+    r = np.median( xs / compare.total_xs( m, NC.ekin2wl( E ) ) )
+    print( f'{data}: data/model median {r:.3f} ({lbl})' )
 
 def plot_xs_cold( plt ):
     # Below the Bragg cut-off: inelastic, incoherent and absorption only.
@@ -250,10 +414,14 @@ def plot_xs_cold( plt ):
         if t == 300:
             ax.plot( NC.ekin2wl( Ez ), xsz, 's', ms = 3, color = f'C{i}',
                      label = 'Zhitarev 1981, 295K' )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+                                   strict = True ):
             m = NC.load( f'{f};temp={t}K' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
                      lw = 1, label = lbl if i == 0 else None )
+            ratio( f'Palevsky et al. {t:g}K', lbl, m, E[sel], xs[sel] )
+            if t == 300:
+                ratio( 'Zhitarev', lbl, m, Ez, xsz )
     ax.set_xlabel( 'Neutron wavelength [Aa]' )
     ax.set_ylabel( 'Total cross section [barn]' )
     ax.set_xlim( wl[0], wl[-1] )
@@ -277,10 +445,13 @@ def plot_xs( plt ):
             E, xs, _ = compare.exfor( s )
             ax.plot( NC.ekin2wl( E ), xs, 'o', ms = 3, color = f'C{i+2}',
                      label = lbl )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+                                   strict = True ):
             m = NC.load( f'{f};temp=293.15K{cfg}' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, lw = 1, color = 'k',
                      label = lbl )
+            if cfg:
+                ratio( 'Grabcev et al.', lbl, m, *compare.exfor( s )[:2] )
         ax.set_xlabel( 'Neutron wavelength [Aa]' )
         ax.set_ylabel( 'Total cross section [barn]' )
         ax.set_xlim( wl[0], wl[-1] )
@@ -293,7 +464,8 @@ def plot_xs( plt ):
         t = cols['TEMP']
         ax.plot( NC.ekin2wl( E ), xs, 'o', ms = 3, color = f'C{i}',
                  label = f'Steyerl and Vonach 1972, {t:g}K' )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+                                   strict = True ):
             m = NC.load( f'{f};temp={t}K' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, lw = 1,
                      color = f'C{i}', label = lbl if i == 0 else None )
@@ -306,10 +478,14 @@ def plot_xs( plt ):
 
 def main():
     plt = plots.plt()
-    plot_vdos( plt )
-    compare.plot_cv( files(), 'Al-001', 933 )
-    plot_msd( plt )
-    entropies()
+    cs = curves()
+    check_gilat()
+    plot_vdos( plt, cs )
+    plot_heatcapacity( plt, cs )
+    plot_msd( plt, cs )
+    entropies( cs )
+    epithermal()
+    bragg()
     plot_xs_cold( plt )
     plot_xs( plt )
     compare.export_janaf( 'Al-001' )

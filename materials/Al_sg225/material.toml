@@ -2,6 +2,7 @@ stdlib = [ "Al_sg225.ncmat" ]
 slow = [ "fetch.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 2
+ready_for_review = "2026-12-20"
 changelog = """Al_sg225.ncmat: header updated (one more compatible \
 structure, note that a DFPT calculation confirms the VDOS curve). Data \
 unchanged."""

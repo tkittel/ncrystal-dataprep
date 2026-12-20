@@ -2,102 +2,189 @@
 
 ## Summary
 
-- **VDOS curve kept** (digitised from a figure of Togo and Tanaka 2015).
-  A new VDOS calculated here (`scripts/dft.py`, DFPT in Quantum ESPRESSO)
-  agrees closely: msd at 293K 0.01011 instead of 0.00981 Aa^2 (+3%),
-  Debye temperature 406 instead of 412K, and both give the same heat
-  capacities and cross sections. The header now says so. The DFPT curve
-  is delivered as validation data (`output/Al_sg225.ncmat` is the file it
-  would have given).
-- msd against measurements: the measured B of Butt et al. 1988 at 293K
-  (msd 0.01089(13) Aa^2) is 11% above the file and 8% above the DFPT
-  curve. The force constants fitted by Kresch et al. 2008 to the phonons
-  measured at 300K give 0.0107 Aa^2 (-2%). Both curves are harmonic
-  phonons at the cell of low temperatures, so they miss the softening to
-  room temperature (mean phonon energy -3.6% from 10 to 300K, Kresch et
-  al.).
-- Header: "Structure converted from" (no tool name), mp-134 added to the
-  compatible structures (a=4.0389 Aa, -0.3%). Structure unchanged.
-- No uij: the site is cubic (m-3m), so displacements are isotropic.
+- **Data file unchanged** (`results/Al_sg225.ncmat`): it keeps the VDOS
+  digitised from a figure of Togo and Tanaka 2015.
+- **Proposed, not applied:** a VDOS calculated here from the 300K
+  force constants of Gilat and Nicklow 1966 (`output/Al_sg225.ncmat`).
+  Its msd at 293K is 0.01093 Aa^2, as measured by Butt et al. 1988
+  (0.01089(13)), against 0.00981 for the file (-10%). Its entropy at 298K
+  agrees with NIST-JANAF. Against it: the phonons stiffen on cooling, so
+  below 20K its heat capacity is 16 to 19% above the measured one. A
+  decision for the maintainer (see Open issues).
+- The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is no longer the
+  proposed file. It is close to the low temperature models (msd 0.01011).
+- Al approaches the free atom cross section from below at eV energies
+  (-0.09% at 1 eV). This comes from the coherent elastic part, not from
+  element data (see Validation).
+
+## Review of the existing file
+
+- VDOS digitised from Fig. 1 of Togo and Tanaka 2015 (a calculation). It
+  has too little weight below about 10 meV: the Debye temperature of its
+  heat capacity is 483K at the lowest temperatures, against 427.7(10)K
+  measured (Phillips 1959), and its Cv is 0.70 of the measured lattice
+  heat capacity at 2.77K and 0.77 to 0.91 at 10 to 20K (Berg 1968).
+- Its msd at 293K (0.00981 Aa^2) is 10% below the measured one, and its
+  entropy at 298.15K is 0.57 J/(K mol) below NIST-JANAF (phonon energies
+  2.3% too high for room temperature).
+- The header says that a DFPT calculation made here confirms the curve
+  (msd 3% apart). This is true, but both describe the phonons at low
+  temperatures.
+- Structure: see Structure. Element data: the review of the element data
+  of Al kept b and sigma_inc.
+
+Corrections to the previous version of this README:
+
+- "Both give the same heat capacities": not below 20K (file 0.70, DFPT
+  1.05 of the measured value at 2.77K).
+- "The entropies of Kresch et al. imply energies 5.4% below the file at
+  300K": their measured phonon entropy at 300K (3.462 kB/atom) is 0.09
+  kB/atom above NIST-JANAF minus the electronic part gamma T (3.370).
+  With JANAF the shift is 2.3%.
+- The 10K set of Kresch et al. is not a third independent low temperature
+  model (see Dynamics).
+- Heat capacities against JANAF are now compared after removing gamma T:
+  the file is 0.7%, 2.3% and 4.2% low at 100, 200 and 298K, not 2% and 4%
+  at 100 and 200K.
+- Palevsky et al. 1955 are 5% above all curves at 100 and 300K, not in
+  agreement. Their 800K data are 7.7% above the file, not 10%.
+
+## Sources
+
+Transcribed tables (`scripts/fetch.py`, provenance `publication-values`):
+
+- G. Gilat and R. M. Nicklow, Phys. Rev. 143 (1966) 487,
+  doi:10.1103/PhysRev.143.487: Table I, force constants of 8-neighbour
+  Born-von Karman models fitted to the dispersion measured at 80K
+  (Stedman and Nilsson) and 300K (Yarnell et al.), with the elastic
+  constants as constraints (`input/gilat1966_table1.csv`).
+- W. T. Berg, Phys. Rev. 167 (1968) 583, doi:10.1103/PhysRev.167.583:
+  Table II, Cp at 2.7 to 21K (`input/berg1968_table2.csv`).
+- N. E. Phillips, Phys. Rev. 114 (1959) 676, doi:10.1103/PhysRev.114.676:
+  Table II, normal state heat capacity in a field, 0.4 to 4.6K
+  (`input/phillips1959_table2.csv`), and gamma = 1.350(10) mJ/(K^2 mol),
+  Theta_D(0) = 427.7(10)K (p. 683).
+
+Used as before: M. Kresch et al., Phys. Rev. B 77 (2008) 024301 (force
+constants and entropies), N. M. Butt et al., Acta Cryst. A44 (1988) 396
+(B at 293K), V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441
+(msd model), NIST-JANAF (Al-001), EXFOR cross sections.
+
+Read, no values used: R. M. Nicklow and R. A. Young, Phys. Rev. 152
+(1966) 591, doi:10.1103/PhysRev.152.591 (X-ray Debye-Waller factors, 90 to
+350K). Their values are in figures only (Fig. 4, Theta_M' against T).
+The text says that from 100 to 300K the change of the Debye-Waller factor
+is that of the 80K model of Gilat and Nicklow with thermal expansion
+(quasiharmonic), with error bars of about 0.5 to 1%.
+
+Misprints found: Berg Table II has a point at T = 14.581K whose Cp fits
+14.851K (digits swapped, Debye temperature 437.7K like its neighbours).
+Phillips Table II has T = 3.0774K, Cn = 4.689 mJ/(K mol), which gives a
+Debye temperature of 473K against 427 to 431K for its neighbours. Both
+points are left out of the plots.
+
+Not checked (would add detail only): the frequency tables of Stedman and
+Nilsson 1966, the 300K dispersion of Yarnell, Warren and Koenig (Lattice
+Dynamics, 1965), the heat capacity of Giauque and Meads 1941 (used by
+Gilat and Nicklow), the elastic constants of Kamm and Alers 1964, and the
+technical report behind Nicklow and Young.
 
 ## Structure
 
 The cited COD entries have a=4.04958 (9008460, Wyckoff 1963), 4.04961
-(9012002), 4.046 (9011602) and 4.0413 Aa (9012428). The header and cell
-are kept.
+(9012002), 4.046 (9011602) and 4.0413 Aa (9012428). mp-134 (a=4.0389 Aa,
+-0.3%) was added to the compatible structures. The header and cell are
+kept. No uij: the site is cubic (m-3m), so displacements are isotropic.
 
-## VDOS
+## Dynamics
 
-`scripts/dft.py`: QE 7.6 (conda-forge), PBE, SG15 ONCV pseudopotential at
-80 Ry (pressure converged to 0.2 kbar against 100 Ry), Methfessel-Paxton
-smearing 0.02 Ry, 16x16x16 k-points, DFPT on an 8x8x8 q-grid, force
-constants interpolated with phonopy (acoustic sum rule imposed). The
-relaxed cell (a=4.0433 Aa) is used for the phonons, the file keeps the
-experimental cell. No imaginary modes.
+Candidates, all as VDOS in NCrystal (`scripts/produce.py`,
+`scripts/plots.py`, and `scripts/bvk.py` for the force constant models:
+64^3 q points with a 4 times finer mesh near q=0):
 
-The element VDOS uses a dense symmetry-reduced mesh (141^3): on the 35^3
-mesh used for the per-axis analysis, the region below a few meV is too
-sparse and gave a 3% too large msd in NCrystal (which extrapolates as E^2
-below the first point, here 2 meV).
+- the file (Togo and Tanaka 2015, digitised),
+- Gilat and Nicklow 1966, 300K model: **proposed**,
+- own DFPT (`scripts/dft.py`: QE 7.6, PBE, SG15 ONCV at 80 Ry, 16^3 k,
+  8^3 q, phonopy, relaxed a=4.0433 Aa, no imaginary modes, VDOS on a 141^3
+  mesh),
+- Gilat and Nicklow 1966, 80K model,
+- Kresch et al. 2008, 300K set (Table II).
+
+Our evaluation of the Gilat and Nicklow models reproduces their moments
+(Table II) within 0.3%, for example omega_0 5.207 and 5.052 against 5.207
+and 5.051 (1e13 rad/s, 80 and 300K). Their omega_-3 is 1% above ours
+(Debye temperatures from the sound velocities 427.7 and 407.3K).
 
 ![VDOS](results/plots/vdos.svg)
 
-## Mean squared displacement
+| | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_J 298K |
+| --- | --- | --- | --- | --- | --- |
+| file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.57 |
+| **GN 300K (proposed)** | 0.01093 | 0.00356 | 1.168 | 1.17-1.19 | +0.02 |
+| own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.62 |
+| GN 80K | 0.01010 | 0.00343 | 1.001 | 0.99-1.02 | -0.68 |
+| Kresch 300K | 0.01070 | 0.00356 | 1.017 | 1.04-1.07 | +0.18 |
+| measured | 0.01089(13) | | 1 | 1 | 0 |
 
-The msd of the file and of the DFPT curve, against:
-
-- the force constants of Kresch et al. 2008 (Table II), Born-von Karman
-  models fitted to the phonon DOS measured at 10, 150, 300, 525 and 775K
-  (eight shells up to 300K, three above), used here to calculate a VDOS
-  (`scripts/bvk.py`: 64^3 q points with a 4 times finer mesh near q=0).
-  The 10K set gives X at 23.8 and 39.1 meV, L at 17.4 and 40.2 meV, and
-  a mean energy of 25.63 meV (file 25.76, DFPT 25.83).
-- the model of Sears and Shelley 1991 (fitted to the VDOS of Gilat and
-  Nicklow 1966, their ref. h).
-- B=0.86(1) Aa^2 at 293K, recommended by Butt et al. 1988 from
-  measurements.
+C is the lattice heat capacity Cp - gamma T of Berg. S_J is the JANAF
+entropy minus gamma T, in J/(K mol) (Cp-Cv not removed). The msd is
+measured by Butt et al. 1988 (B=0.86(1) Aa^2 at 293K). Sears and Shelley
+1991 give 0.01019.
 
 ![msd](results/plots/msd.svg)
 
-| msd [Aa^2] | 293.15K |
-| --- | --- |
-| file | 0.00981 |
-| own DFPT | 0.01011 |
-| Kresch et al. 10K set | 0.01074 |
-| Kresch et al. 150K set | 0.01010 |
-| Kresch et al. 300K set | 0.01070 |
-| Sears and Shelley | 0.01019 |
-| Butt et al. (measured) | 0.01089(13) |
+![Heat capacity](results/plots/heatcapacity.svg)
 
-The three low temperature sets of Kresch et al. bracket the two curves
-(0.0101 to 0.0107): a model fitted to a DOS is not unique at low energies,
-and below 8 meV their DOS is not measured (an E^2 form replaced the
-elastic peak). The 525 and 775K sets (three shells) give 0.0238 and
-0.0384 Aa^2 at their temperatures, 40% and 55% above the file, far more
-than their mean energy shifts (-7% and -10%): their low energy part is
-not reliable.
+The phonons of Al soften by about 3% from 80 to 300K (Gilat and Nicklow
+p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
+0.01010, GN 300K 0.01093). A single VDOS can not fit both ends:
 
-Butt et al. favour a 6 to 11% larger msd at 293K than the curves. The
-softening measured by Kresch et al. (mean energy -3.6% from 10 to 300K,
-Table I) accounts for about 7% of it. The phonon entropies of Kresch et
-al. (Table I) imply energies 2.1%, 5.4%, 8.5% and 9.8% below those of the
-file at 150, 300, 525 and 775K. Their own fitted models miss these
-entropies by -0.07 to +0.10 kB/atom (1 to 2% in energies), and the
-resolution broadening raises them by up to 0.03 kB/atom, so these shifts
-are uncertain by about 2%.
+- GN 80K fits the low temperature heat capacity of Berg within 2% (2.8
+  to 21K), but its msd at 293K is 7% below Butt et al.
+- GN 300K fits the msd at 293K (+0.4%) and the JANAF entropy at 298K
+  (+0.02 J/(K mol), the file -0.57). Gilat and Nicklow found the entropy
+  Debye temperature at 300K to be 386(2)K from the measured entropy and
+  386K from this model (p. 493). Nicklow and Young show that the
+  softening up to 300K is quasiharmonic, so a harmonic curve for the
+  phonons at 300K is a sound model there. Kresch et al. fitted their
+  300K set independently to a measured DOS, and it gives a msd 2% lower.
+- Against GN 300K: its heat capacity is 16 to 19% too high below 20K
+  (Debye temperature 405 to 415K against 428 to 438K). At 20K its msd is
+  4% above GN 80K (0.00356 against 0.00343), which lowers Bragg
+  scattering at 20K by 2.9% at 0.5 Aa and 1% at 1 Aa (against the file).
+  Its [zeta zeta zeta] branch at 300K was not measured: Gilat and Nicklow
+  shifted the 80K data by the shift of [zeta 0 0] (p. 488).
+
+NCrystal files are mostly used near room temperature, where the proposal
+fits the measured msd and entropy, so GN 300K is proposed. GN 80K is the
+alternative for low temperatures. Either is better than the digitised
+curve, which fits neither end.
+
+The 10K set of Kresch et al. has the 3xy and 3yy constants exchanged
+with respect to their 150 and 300K sets and the models of Gilat and
+Nicklow. Their Eq. 18 and Table III (L3 = -0.82) agree with the printed
+values, so it is not a transcription error here. It gives a Debye
+temperature of 395K and a msd at 293K of 0.01074 Aa^2. With the two
+exchanged: 444.7K and 0.00983. So it does not show that the low
+temperature models scatter from 0.0101 to 0.0107. The 525 and 775K sets
+(three shells) give msd 40 and 55% above the file, far more than their
+mean energy shifts (-7% and -10%), and are not used.
 
 ## Validation
 
-Heat capacity: Cv of both curves against Cp of NIST-JANAF (Al-001). They
-are 2% and 4% low at 100 and 200K. Above, the difference is mostly Cp-Cv and
-anharmonicity, which the harmonic VDOS does not contain:
+Total cross sections (EXFOR), median of data over model:
 
-![Heat capacity](results/plots/heatcapacity.svg)
+| data | file | proposed | DFPT |
+| --- | --- | --- | --- |
+| Palevsky et al. 1955, 100K | 1.048 | 1.046 | 1.047 |
+| Palevsky et al. 1955, 300K | 1.055 | 1.046 | 1.054 |
+| Palevsky et al. 1955, 800K | 1.077 | 1.065 | 1.077 |
+| Zhitarev 1981, 295K | 0.998 | 0.993 | 0.998 |
+| Grabcev et al. 1979, single crystal, Bragg off | 1.053 | 1.022 | 1.048 |
 
-Total cross sections (EXFOR): Palevsky et al. 1955 below the Bragg cut-off
-at 100, 300 and 800K, and Zhitarev 1981 at 295K (13 to 21 Aa). The two
-files agree with the data at 100 and 300K. At 800K both are about 10% low
-(anharmonicity and thermal expansion are not modelled):
+Below the Bragg cut-off, Palevsky et al. are 5% above Zhitarev and all
+models at 100 and 300K. At 800K the curves miss anharmonicity and thermal
+expansion:
 
 ![Cold neutrons](results/plots/xs_cold.svg)
 
@@ -107,7 +194,9 @@ ultracold neutrons (Steyerl and Vonach 1972, at 33, 95.5 and 298K). The
 polycrystal Bragg peaks of the data are higher than those of the model near
 2 and 4 Aa, as expected from texture. Beyond the Bragg cut-off, Bally 1962
 (shot aluminium) is 25% above the model and the other data, so it is not
-in the validation plots of ncrystal-datalib:
+in the validation plots of ncrystal-datalib. The single crystal data
+favour the proposal. It lowers Bragg scattering at 293K by 10.5%, 6.5%,
+2.1% and 0.9% at 0.5, 1, 2 and 4 Aa:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -115,15 +204,27 @@ EXFOR was searched with `ncdataprep exfor '13-AL-(0|27)\(N,TOT\)' --emax 1`
 (EXFOR of 2026-09-08): the other hits are single points, resonance
 parameters or data above 1 eV.
 
-The stdlib file and the DFPT one give the same cross sections within the line width
-in all of these.
+Epithermal limit: at 293K the total of the file is 0.094% below the free
+atom cross section at 1 eV (0.075% at 1.257 eV, 0.033% at 5.19 eV, 0.009%
+at 18.8 eV), while a free gas approaches it from above by recoil
+(+0.047% at 1 eV). The cause is the powder Bragg sum. It is 0.9726 of its
+incoherent approximation sigma_coh (1-exp(-4k^2 msd))/(4k^2 msd) at all
+these energies (an own lattice sum gives 0.9728). There is no coherent
+elastic scattering below the first reflection (Q = 2.69 Aa^-1), where the
+static structure factor of a crystal is below 1. The deficit is 0.0022 b
+at 1 eV. With the incoherent approximation instead, the total is 0.061%
+above the free atom at 1 eV, as expected from recoil. The ratio falls
+with the msd (0.990 at 20K, 0.947 at 600K), and dcutoff does not change
+it. It is physical, not element data and not a bug. Epithermal free cross
+sections should be compared with this in mind, after the
+neutron-electron correction.
 
 ## Open issues
 
-- The file and the DFPT curve have a msd at 293K 8 to 11% below the
-  measured one (Butt et al. 1988). A curve for room temperature (e.g.
-  from the 300K force constants of Kresch et al. 2008, msd 0.0107 Aa^2)
-  would fit it: a decision for the maintainer. Stedman and Nilsson 1966
-  (Phys. Rev. 145, 492) measured the dispersion at 80 and 300K, but give
-  it only in figures (shifts from 80 to 300K mostly 0.3 to 0.7 meV, p. 498). The
-  force constants of Gilat and Nicklow 1966 were not read.
+- Adopt the proposed VDOS (Gilat and Nicklow 300K model) for the data
+  file, or the GN 80K model, or keep the digitised curve? Numbers in
+  Dynamics.
+- The Debye-Waller factors of Nicklow and Young 1966 are only in a figure.
+  Digitising them would test the msd from 100 to 300K, but they measure
+  only the derivative (no zero-point part), and the text already states
+  the result.

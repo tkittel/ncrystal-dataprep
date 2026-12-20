@@ -24,16 +24,22 @@
 
 # Writes results/Al_sg225.ncmat: structure of Wyckoff (1963, COD 9008460)
 # and the VDOS curve of the file in NCrystal 4.4.6 (digitised, Togo and
-# Tanaka 2015), which own DFPT (scripts/dft.py) confirms. Also writes
-# output/Al_sg225.ncmat with the DFPT curve instead, for comparisons.
+# Tanaka 2015). Also, for comparisons, in output/: the proposed file
+# (Al_sg225.ncmat), with the VDOS of the force constants fitted to the
+# dispersion measured at 300K by Gilat and Nicklow 1966, and the file with
+# the curve of own DFPT (Al_sg225_dfpt.ncmat, scripts/dft.py).
 
+import csv
+import functools
 import json
 
+import bvk
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'Al_sg225.ncmat'
+mass = 26.9815
 
 header = """
 Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
@@ -77,6 +83,44 @@ cutoff), for the relaxed cell (a={arel}Aa), with a {k} k-point mesh and
 force constants from a {q} q-point grid.
 """
 
+vdos_gilat = """
+The VDOS curve was calculated for NCrystal from the force constants of
+the 8-neighbour Born-von Karman model fitted to the phonon dispersion
+measured at 300K, Table I of:
+
+   "Normal Vibrations in Aluminum and Derived Thermodynamic Properties"
+   G. Gilat and R. M. Nicklow, Phys. Rev. 143 (1966) 487
+   https://doi.org/10.1103/PhysRev.143.487
+
+It describes the phonons at room temperature: the mean squared
+displacement at 293K (0.0109Aa^2) agrees with the measured Debye-Waller
+factor, B=0.86(1)Aa^2 (N. M. Butt et al., Acta Cryst. A44 (1988) 396,
+https://doi.org/10.1107/S0108767387011929). The phonons are stiffer at
+low temperatures: below 20K the heat capacity of this curve is 16% above
+the measured one.
+"""
+
+def gilat_shells( t ):
+    # Force constant matrices (N/m) of the model of Gilat and Nicklow at t
+    # (80 or 300K), from input/gilat1966_table1.csv (dyn/cm, components in
+    # the notation of their Eq. 1).
+    comp = { 'alpha1' : 'xx', 'alpha2' : 'yy', 'alpha3' : 'zz',
+             'beta1' : 'yz', 'beta2' : 'xz', 'beta3' : 'xy' }
+    f = matutils.subdir( 'input' ) / 'gilat1966_table1.csv'
+    rows = csv.DictReader( r for r in f.read_text().splitlines()
+                           if not r.startswith( '#' ) )
+    out = {}
+    for r in rows:
+        out.setdefault( r['neighbour'], {} )[comp[r['component']]] = (
+            1e-3 * float( r[f'fc_{t}K'] ) )
+    return [ bvk.shell( tuple( int( x ) for x in n ), **c )
+             for n, c in out.items() ]
+
+@functools.cache
+def gilat_model( t ):
+    # Mesh energies and weights of the model of Gilat and Nicklow at t.
+    return bvk.mesh_energies( gilat_shells( t ), mass, 'fcc', 64, 8, 4 )
+
 def compose( vdos_text, egrid, dens, **kw ):
     c = NC.NCMATComposer()
     h = header.format( vdos = vdos_text.strip( '\n' ).format( **kw ) )
@@ -98,9 +142,13 @@ def main():
     di = info.dyninfos[0]
     matutils.write_ncmat( compose( vdos_digitised, di.vdosOrigEgrid(),
                                    list( di.vdosOrigDensity() ), **kw ), fn )
+    E, g = bvk.curve( gilat_model( 300 ) )
+    matutils.write_ncmat( compose( vdos_gilat, ( E[0], E[-1] ), g ), fn,
+                          where = 'output' )
     egrid, dens = phonons.ncmat_vdos( matutils.subdir( 'output' )
                                       / 'vdos_qe.txt' )
-    matutils.write_ncmat( compose( vdos_dft, egrid, dens, **kw ), fn,
+    matutils.write_ncmat( compose( vdos_dft, egrid, dens, **kw ),
+                          fn.replace( '.ncmat', '_dfpt.ncmat' ),
                           where = 'output' )
 
 if __name__ == '__main__':

@@ -1,0 +1,32 @@
+# Gilat and Nicklow, Phys. Rev. 143 (1966) 487, Table I: force constants of the
+# 8-neighbour axially symmetric models fitted to the dispersion measured at 80K
+# and 300K. Components (Eq. 1): alpha1 xx, alpha2 yy, alpha3 zz, beta1 yz,
+# beta2 xz, beta3 xy of the neighbour at (neighbour) a/2, others by symmetry.
+# Columns: shell, neighbour, component, 80K and 300K (dyn/cm, 1e-3 N/m).
+shell,neighbour,component,fc_80K,fc_300K
+1,110,alpha1,10107,9808
+1,110,alpha3,-1337,-1616
+1,110,beta3,11444,11424
+2,200,alpha1,2452,2494
+2,200,alpha2,-529,-515
+3,211,alpha1,-625,-439
+3,211,alpha2,-182,-167
+3,211,beta1,-148,-91
+3,211,beta2,-296,-182
+4,220,alpha1,271,27
+4,220,alpha3,321,465
+4,220,beta3,-50,-438
+5,310,alpha1,461,518
+5,310,alpha2,227,141
+5,310,alpha3,198,94
+5,310,beta3,88,141
+6,222,alpha1,142,76
+6,222,beta1,-109,-61
+7,321,alpha1,-64,-49
+7,321,alpha2,-94,-65
+7,321,alpha3,-111,-74
+7,321,beta1,12,6
+7,321,beta2,18,9
+7,321,beta3,36,19
+8,400,alpha1,-534,-756
+8,400,alpha2,-116,-63

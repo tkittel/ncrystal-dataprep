@@ -1,30 +1,8 @@
 {
- "papers_wanted": [
-  {
-   "search": "Normal Vibrations in Aluminum and Derived Thermodynamic Properties, Gilat Nicklow",
-   "publication": "Gilat and Nicklow, Phys. Rev. 143 (1966) 487, doi:10.1103/PhysRev.143.487",
-   "need": "force constants fitted to the dispersion of Stedman and Nilsson 1966, to check own DFPT"
-  },
-  {
-   "search": "Heat Capacity of Aluminum between 0.1 K and 4.0 K, Phillips",
-   "publication": "N. E. Phillips, \"Heat Capacity of Aluminum between 0.1 K and 4.0 K\", Phys. Rev. 114 (1959) 676-685, doi:10.1103/PhysRev.114.676",
-   "need": "electronic coefficient gamma and low-temperature Debye temperature (so far only from the abstract): the file's VDOS has too little weight below 5 meV (theta_D 483 K against 427.7 K)",
-   "open_access": false
-  },
-  {
-   "search": "Heat Capacity of Aluminum between 2.7 and 20 K, Berg",
-   "publication": "W. T. Berg, \"Heat Capacity of Aluminum between 2.7 and 20 K\", Phys. Rev. 167 (1968) 583-586, doi:10.1103/PhysRev.167.583",
-   "need": "tabulated Cp at 2.7 to 20 K, to test the low-energy VDOS of the file and of the own DFPT curve beyond the T^3 regime",
-   "open_access": false
-  },
-  {
-   "search": "Lattice Vibrations in Aluminum and the Temperature Dependence of X-Ray Bragg Intensities, Nicklow Young",
-   "publication": "R. M. Nicklow and R. A. Young, \"Lattice Vibrations in Aluminum and the Temperature Dependence of X-Ray Bragg Intensities\", Phys. Rev. 152 (1966) 591-596, doi:10.1103/PhysRev.152.591",
-   "need": "measured Debye-Waller factors of Al against temperature, to size the anharmonic part of the msd gap at 293 K (file 10% below Butt et al. 1988)",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "Al: msd 11% below the measured B (Butt et al. 1988). Propose a curve from the 300K force constants of Kresch et al. 2008?"
+  "Al: adopt the VDOS from the 300K force constants of Gilat and Nicklow 1966 (output/Al_sg225.ncmat)? For: msd at 293K 0.01093 against 0.01089(13) measured (Butt et al. 1988, file 0.00981), entropy at 298K as NIST-JANAF (file 0.57 J/(K mol) low), single crystal cross section (Grabcev et al.) 2.2% below data against 5.3% for the file. Against: below 20K its heat capacity is 16 to 19% above the measured one (Berg 1968).",
+  "Al: if not, use the 80K model of Gilat and Nicklow instead (heat capacity at 2.8 to 21K within 2%, msd at 293K 0.01010, 7% low), or keep the digitised curve (heat capacity 30% low at 2.8K, msd 10% low)?",
+  "Al: the Debye-Waller factors of Nicklow and Young 1966 (Phys. Rev. 152, 591) are only in a figure (Fig. 4). Digitise them? Their text already says that the change from 100 to 300K is quasiharmonic, so no decision depends on it."
  ]
 }
