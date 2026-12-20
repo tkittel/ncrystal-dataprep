@@ -99,7 +99,7 @@ pure Ca). The VDOS reference had a DOI without address.
   A 927 (2019) 443, https://doi.org/10.1016/j.nima.2019.02.072: total
   cross section of Ca from 0.06 to 94 eV, derived from measurements on
   CaCO3 with water. NCrystal took its scattering length of Ca from this
-  work until patch 080600 restored 4.70 fm (see
+  work until NCrystal restored 4.70 fm in December 2026 (see
   [proposals/element_data/Ca.md](../../proposals/element_data/Ca.md)).
 - EXFOR searches (`ncdataprep exfor`, EXFOR of 2026-09-08):
   `'20-CA-(0|40|NAT)?\('` with `--emax 1` (6 subentries: the two above, a
