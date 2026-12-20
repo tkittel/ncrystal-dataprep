@@ -2,7 +2,8 @@
 
 From ncrystal-dataprep. Investigations of NCrystal's built-in element data
 (`ncrystal_core/src/atomdb/NCAtomDB.cc`), one report per element, for the
-maintainer to decide on changes. Awaiting the maintainer.
+maintainer to decide on changes. The Ca and Xe changes are agreed, and are
+in `ncrystal/patches/080600-atomdb-ca-xe.patch`.
 
 | Element | Recommendation | Report |
 | --- | --- | --- |
