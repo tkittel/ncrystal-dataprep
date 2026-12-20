@@ -79,8 +79,9 @@ Review findings, checked:
 - EXFOR: no aragonite data. Searched (all processes) for
   `CACO3|CA-C-O3|ARAGONITE|CALC.*CARBON`, `20-CA-CMP` and `6-C-CMP`: only
   Rodriguez Palomino et al. 2019 (23531002, total cross section per Ca
-  atom, derived from CaCO3 powder, the source of NCrystal's Ca scattering
-  length, so not an independent test).
+  atom, derived from CaCO3 powder with water, which disagrees with all
+  direct measurements of the scattering length of Ca, see
+  [proposals/element_data/Ca.md](../../proposals/element_data/Ca.md)).
 - L. A. K. Staveley, R. G. Linford, J. Chem. Thermodyn. 1, 1 (1969),
   Table 2: Cp and S of aragonite (natural, 0.13 mol% SrCO3, adiabatic
   calorimetry) from 10 to 290K. The values from 30K are typed into

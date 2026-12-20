@@ -320,9 +320,10 @@ def export():
     d.mkdir( parents = True, exist_ok = True )
     ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
 
-comment = ( 'Abdel-Kawi et al. measured Ca metal of unknown purity. The data '
-            'of Rodriguez Palomino et al. (derived from CaCO3) set the '
-            'scattering length of Ca in NCrystal.' )
+comment = ( 'Abdel-Kawi et al. measured Ca metal of unknown purity (the '
+            'excess suggests hydrogen). The data of Rodriguez Palomino et al. '
+            '(derived from CaCO3 with water) disagree with all direct '
+            'measurements of the scattering length of Ca.' )
 
 validation = f"""\
 # Validation of {fn} against measured total cross sections.

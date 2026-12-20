@@ -98,8 +98,9 @@ pure Ca). The VDOS reference had a DOI without address.
 - EXFOR 23531002: L. A. Rodriguez Palomino et al., Nucl. Instrum. Methods
   A 927 (2019) 443, https://doi.org/10.1016/j.nima.2019.02.072: total
   cross section of Ca from 0.06 to 94 eV, derived from measurements on
-  CaCO3 with water. NCrystal's scattering length of Ca comes from this
-  work.
+  CaCO3 with water. NCrystal took its scattering length of Ca from this
+  work until patch 080600 restored 4.70 fm (see
+  [proposals/element_data/Ca.md](../../proposals/element_data/Ca.md)).
 - EXFOR searches (`ncdataprep exfor`, EXFOR of 2026-09-08):
   `'20-CA-(0|40|NAT)?\('` with `--emax 1` (6 subentries: the two above, a
   derived 25 meV value, a Maxwellian average of Dunning et al. 1935 on CaO,
@@ -229,17 +230,15 @@ Total cross sections against EXFOR (new file at 293.15K):
 ![EXFOR](results/plots/xs_exfor.svg)
 
 - Abdel-Kawi et al. 1972 (Ca metal): the Bragg edges are at the right
-  energies, but the data are 16% above the file below 16 meV (mean of 86
-  points, with large scatter) and 17% below it from 0.1 to 1 eV (mean
-  0.834, scatter 0.016). Their own fit, 3.00 + 0.21/sqrt(E[eV]) barn, is
-  close to the older bound scattering cross section of Ca (2.83 b, from
-  b=4.7 fm), which NCrystal replaced with that of Rodriguez Palomino et
-  al. (4.27 b).
-  The excess at low energies may come from hydrogen or oxide in the
-  sample, which is not described.
-- Rodriguez Palomino et al. 2019: data/model 0.967 (scatter 0.018) from
-  0.1 to 1 eV. Not an independent check, as their result set the
-  scattering length of Ca in NCrystal.
+  energies, and the data are above the file: data/model 1.59 below 16 meV
+  (mean of 86 points, with large scatter), 1.38 from 16 to 100 meV and
+  1.24 from 0.1 to 1 eV (scatter 0.022). The element data investigation
+  fits these data with b = 4.70 fm plus 2.7 at.% hydrogen in the sample,
+  which is not described
+  ([proposals/element_data/Ca.md](../../proposals/element_data/Ca.md)).
+- Rodriguez Palomino et al. 2019: data/model 1.44 (scatter 0.031) from
+  0.1 to 1 eV. Their value of b (5.83 fm) disagrees with all direct
+  measurements (4.6 to 4.9 fm), see the same report.
 
 The validation plot definition (`results/datalib/validation/Ca_sg225.toml`)
 keeps the two data sets that ncrystal-datalib already shows, with a
@@ -262,6 +261,3 @@ gamma in its note) and the validation plot definition. No VDOS curves
 - Above 500K the curve is too stiff (8% at 716K, msd 18% too low). As for
   K and Rb, a decision for the maintainer: keep (done, with a note in the
   header) or scale to the entropy at a chosen temperature.
-- Abdel-Kawi et al. 1972 disagree with NCrystal's scattering length of Ca
-  (adopted from Rodriguez Palomino et al. 2019) by 17%. No other
-  measurement on Ca metal exists in EXFOR.
