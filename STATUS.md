@@ -29,6 +29,10 @@ and `open.json` of each material).
   To report to the maintainer one material at a time, once all its papers
   are in.
 - NCrystal patches: none. All earlier ones are now in tk_volatile.
+- To do (tools): NCrystal gets heat capacity from a VDOS (`VDOSEval`) and
+  new queries. Then replace our own `cv`, `entropy`, `cv_file` and
+  `entropy_file` in `ncdataprep/compare.py` (used by the plots of 45
+  materials) with them, and check that the results agree.
 - To do (tools): `NCMATComposer` rounds numbers by design (scalars to
   1e-13, vectors to 1e-6), so a file it rewrites differs slightly from
   4.4.6 and must be listed in `excluded_files` of NCrystal's refnc4d4 test.
