@@ -200,6 +200,12 @@ favour the proposal. It lowers Bragg scattering at 293K by 10.5%, 6.5%,
 
 ![Cross sections](results/plots/xs.svg)
 
+The validation plots of ncrystal-datalib also compare the heat capacity
+with Phillips 1959 (above 2K), Berg 1968 and NIST-JANAF up to 400K, with
+the electronic part of Phillips subtracted, and the msd with Butt et al.
+1988. They show the files with the 80K force constants of Gilat and
+Nicklow and with own DFPT on request.
+
 EXFOR was searched with `ncdataprep exfor '13-AL-(0|27)\(N,TOT\)' --emax 1`
 (EXFOR of 2026-09-08): the other hits are single points, resonance
 parameters or data above 1 eV.

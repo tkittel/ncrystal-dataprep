@@ -1,0 +1,19 @@
+{
+ "id": "phillips1959_al",
+ "reference": {
+  "authors": ["N.E.Phillips"],
+  "title": "Heat Capacity of Aluminum between 0.1 K and 4.0 K",
+  "publication": "Physical Review 114 (1959) 676-685",
+  "year": 1959,
+  "doi": "10.1103/PhysRev.114.676"
+ },
+ "origin": "Heat capacity of aluminium in the normal state, measured by adiabatic calorimetry, from Table II of the publication (converted from mJ/(K mol)). Only the values above 2 K, where the heat capacity of the lattice is more than 6% of the total, and without the value at 3.0774 K, 4% below the fit of the publication.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.1669, 2.3866, 2.6017, 2.806, 3.0409, 3.3163, 3.6431, 4.0097, 2.1047, 2.3121, 2.5138, 2.704, 2.9229, 3.1783, 3.4773, 3.8296, 2.7818, 3.3951, 3.7374],
+   "cp_J_per_K_mol": [0.00318, 0.003559, 0.003947, 0.004333, 0.004795, 0.005362, 0.006094, 0.006992, 0.003072, 0.003428, 0.003789, 0.004142, 0.004563, 0.005075, 0.005711, 0.006538, 0.00429, 0.005535, 0.006319]
+  }
+ ]
+}

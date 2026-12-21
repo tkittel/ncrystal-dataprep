@@ -30,7 +30,6 @@
 
 import csv
 import functools
-import json
 
 import bvk
 import NCrystal as NC
@@ -101,16 +100,37 @@ def sears_msd( T ):
     J = 2 * 4.029 * y + 1 / ( 6 * y ) - 0.445 / ( 360 * y**3 )
     return 39.904 * J / ( 26.982 * 9.75 ) / ( 8 * np.pi**2 )
 
-# Validation plots for ncrystal-datalib: those it had, with Zhitarev 1981,
-# Malik 1970 and the ultracold data at 33 and 95.5K added (Bally 1962 is
-# left out: 25% above the other data beyond the Bragg cut-off).
+# Validation plots for ncrystal-datalib. Cross sections: those it had, with
+# Zhitarev 1981, Malik 1970 and the ultracold data at 33 and 95.5K added
+# (Bally 1962 is left out: 25% above the other data beyond the Bragg
+# cut-off). Heat capacity up to 400K, where Cp is still within about 4% of
+# Cv. The files of the other candidates are shown on request.
 validation = f"""\
-# Validation of {fn} against measured total cross sections.
+# Validation of {fn} against measured total cross sections, heat
+# capacities and Debye-Waller factors.
+
+[[datafile]]
+file = "Al_sg225_gn80.ncmat"
+label = "force constants at 80K"
+reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 \
+at 80K: closer to the measured heat capacity below 20K, but the mean \
+squared displacement at room temperature is 7% low."
+extra = true
+
+[[datafile]]
+file = "Al_sg225_dfpt.ncmat"
+label = "DFPT"
+reason = "Phonons from DFPT (PBE): heat capacity below 20K within 5% of \
+the measured one, but the mean squared displacement at room temperature is \
+7% low."
+extra = true
 
 [[plot]]
 kind = "total_xs"
 title = "cold neutrons at 100, 300 and 800K"
 cfg = ["temp=100K", "temp=300K", "temp=800K"]
+max_shown = 7
+max_shown_reason = "One measured series for each temperature."
 
 [[plot.data]]
 exfor = "11782004"
@@ -160,6 +180,41 @@ exfor = "21017003"
 
 [[plot.data]]
 exfor = "21017004"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured Cp is above Cv by about 4% at room temperature, due \
+to thermal expansion."
+xmin = 2
+xmax = 400
+
+[[plot.data]]
+literature = "phillips1959_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "berg1968_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "janaf1998_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+xmin = 2
+xmax = 400
+
+[[plot.data]]
+literature = "butt1988_al"
+element = "Al"
 """
 
 
@@ -478,6 +533,70 @@ def plot_xs( plt ):
     ax.legend( frameon = False, fontsize = 7, ncols = 2 )
     plots.save( fig, 'xs.svg' )
 
+def datalib():
+    # Files for ncrystal-datalib: validation plots, measured data and the
+    # data files of the other candidates.
+    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
+    d.mkdir( parents = True, exist_ok = True )
+    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
+    for f in ( 'Al_sg225_gn80.ncmat', 'Al_sg225_dfpt.ncmat' ):
+        compare.export_datafile( f )
+    def ref( authors, title, publication, year, doi ):
+        return { 'authors' : authors, 'title' : title,
+                 'publication' : publication, 'year' : year, 'doi' : doi }
+    def cp( name ):
+        return table( name ).T
+    T, c = cp( 'phillips1959_table2.csv' )
+    keep = ( T > 2 ) & ( T != 3.0774 )
+    compare.export_literature(
+        'phillips1959_al', ref( [ 'N.E.Phillips' ], 'Heat Capacity of Aluminum'
+                                ' between 0.1 K and 4.0 K', 'Physical Review'
+                                ' 114 (1959) 676-685', 1959,
+                                '10.1103/PhysRev.114.676' ),
+        'Heat capacity of aluminium in the normal state, measured by adiabatic'
+        ' calorimetry, from Table II of the publication (converted from'
+        ' mJ/(K mol)). Only the values above 2 K, where the heat capacity of'
+        ' the lattice is more than 6% of the total, and without the value at'
+        ' 3.0774 K, 4% below the fit of the publication.',
+        'heat_capacity', [ { 'temperatures_K' : T[keep],
+                             'cp_J_per_K_mol' : [ float( f'{x*1e-3:.5g}' )
+                                                  for x in c[keep] ] } ] )
+    T, c, _ = cp( 'berg1968_table2.csv' )
+    keep = T != 14.581
+    compare.export_literature(
+        'berg1968_al', ref( [ 'W.T.Berg' ], 'Heat Capacity of Aluminum between'
+                            ' 2.7 and 20 K', 'Physical Review 167 (1968)'
+                            ' 583-586', 1968, '10.1103/PhysRev.167.583' ),
+        'Heat capacity of aluminium, measured by adiabatic calorimetry, from'
+        ' Table II of the publication (inaccuracy 2% below 4 K, 0.5% from 10 to'
+        ' 20 K). Without the value printed at 14.581 K, whose heat capacity and'
+        ' Debye temperature fit 14.851 K.',
+        'heat_capacity', [ { 'temperatures_K' : T[keep],
+                             'cp_J_per_K_mol' : c[keep] } ] )
+    T, c, _ = compare.janaf( 'Al-001', tmin = 1 )
+    compare.export_literature(
+        'janaf1998_al', { **ref( [ 'M.W.Chase Jr.' ], 'NIST-JANAF'
+                                 ' Thermochemical Tables, Fourth Edition',
+                                 'Journal of Physical and Chemical Reference'
+                                 ' Data, Monograph 9 (1998)', 1998,
+                                 '10.18434/T42S31' ),
+                          'url' : 'https://janaf.nist.gov/tables/Al-001.txt' },
+        'Heat capacity of crystalline aluminium, an evaluation of measurements,'
+        ' from the table Al-001.',
+        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : c } ],
+        calculated = True )
+    compare.export_literature(
+        'butt1988_al', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
+                              'G.Heger' ], 'Compilation of temperature factors'
+                            ' of cubic elements', 'Acta Crystallographica A44'
+                            ' (1988) 396-398', 1988,
+                            '10.1107/S0108767387011929' ),
+        'Debye-Waller factor of aluminium at 293 K, the recommended value of'
+        ' Table 1 of the publication, from diffraction measurements.',
+        'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
+                              'b_AA2' : [ butt[0] ],
+                              'b_err_AA2' : [ butt[1] ] } ] )
+
 def main():
     plt = plots.plt()
     cs = curves()
@@ -490,20 +609,7 @@ def main():
     bragg()
     plot_xs_cold( plt )
     plot_xs( plt )
-    compare.export_janaf( 'Al-001' )
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    d.mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
-    E, g = np.loadtxt( matutils.subdir( 'output' ) / 'vdos_qe.txt',
-                       usecols = ( 0, 1 ), unpack = True )
-    dft = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
-                      .read_text() )['dft']
-    q = 'x'.join( map( str, dft['qgrid'] ) )
-    compare.export_vdos( fn, [ {
-        'label' : 'DFPT (PBE), ncrystal-dataprep', 'element' : 'Al',
-        'origin' : 'Calculated in ncrystal-dataprep (materials/Al_sg225):'
-        f' {dft["code"]}, PBE, SG15 pseudopotential, {q} q-grid, phonopy',
-        'energy_eV' : E, 'density' : g } ] )
+    datalib()
     for lbl, f in files():
         m = NC.createInfo( f'{f};temp=293.15K' ).atominfos[0]
         print( f'{lbl}: msd at 293.15K = {m.msd:.5f} Aa^2,'

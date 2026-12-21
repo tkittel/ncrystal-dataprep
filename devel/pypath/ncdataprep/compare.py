@@ -30,7 +30,7 @@ import NCrystal as NC
 import numpy as np
 from scipy.optimize import brentq
 
-from . import matutils, plots
+from . import matutils, paths, plots
 
 R = 8.314462618 # J/(K mol)
 KB = 8.617333262e-5 # eV/K
@@ -318,6 +318,41 @@ def _proposal_data( topic, name, obj ):
     d.mkdir( parents = True, exist_ok = True )
     ( d / f'{name}.json' ).write_text( _fmt_json( obj ) + '\n' )
     print( f'Wrote {d / name}.json' )
+
+def _datalib( *parts ):
+    # Directory results/datalib/<parts> (created), as in ncrystal-datalib.
+    d = matutils.subdir( 'results' ).joinpath( 'datalib', *parts )
+    d.mkdir( parents = True, exist_ok = True )
+    return d
+
+def export_literature( ident, reference, origin, quantity, series, *,
+                       calculated = False, internal_note = None,
+                       terms = 'publication-values' ):
+    # Data from a publication for validation plots in ncrystal-datalib
+    # (3rdparty/literature/<ident>.json, format in its literature.py):
+    # reference (authors, title, publication, year, doi or url), what was
+    # measured or calculated and how (origin), quantity and series (values
+    # as published, in the units of the quantity).
+    obj = { 'id' : ident, 'reference' : reference, 'origin' : origin,
+            'terms' : terms }
+    if internal_note:
+        obj['internal_note'] = internal_note
+    obj['quantity'] = quantity
+    if calculated:
+        obj['calculated'] = True
+    obj['series'] = [ { k : _plain( v ) if hasattr( v, '__len__' ) else v
+                        for k, v in s.items() } for s in series ]
+    f = _datalib( '3rdparty', 'literature' ) / f'{ident}.json'
+    f.write_text( _fmt_json( obj ) + '\n' )
+    print( 'Wrote', f.relative_to( paths.repo ) )
+
+def export_datafile( filename ):
+    # Copies a data file in output/ to validation/datafiles/ of
+    # ncrystal-datalib, for [[datafile]] in validation plots.
+    src = matutils.subdir( 'output' ) / filename
+    f = _datalib( 'validation', 'datafiles' ) / filename
+    f.write_text( src.read_text() )
+    print( 'Wrote', f.relative_to( paths.repo ) )
 
 def export_janaf( table, natoms = 1, formula = None, note = None,
                   tmin = 0.0, tmax = None ):

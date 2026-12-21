@@ -26,8 +26,9 @@
 # and the VDOS curve of the file in NCrystal 4.4.6 (digitised, Togo and
 # Tanaka 2015). Also, for comparisons, in output/: the proposed file
 # (Al_sg225.ncmat), with the VDOS of the force constants fitted to the
-# dispersion measured at 300K by Gilat and Nicklow 1966, and the file with
-# the curve of own DFPT (Al_sg225_dfpt.ncmat, scripts/dft.py).
+# dispersion measured at 300K by Gilat and Nicklow 1966, the file with that
+# of their fit at 80K (Al_sg225_gn80.ncmat), and the file with the curve of
+# own DFPT (Al_sg225_dfpt.ncmat, scripts/dft.py).
 
 import csv
 import functools
@@ -100,6 +101,23 @@ low temperatures: below 20K the heat capacity of this curve is 16% above
 the measured one.
 """
 
+vdos_gilat80 = """
+The VDOS curve was calculated for NCrystal from the force constants of
+the 8-neighbour Born-von Karman model fitted to the phonon dispersion
+measured at 80K, Table I of:
+
+   "Normal Vibrations in Aluminum and Derived Thermodynamic Properties"
+   G. Gilat and R. M. Nicklow, Phys. Rev. 143 (1966) 487
+   https://doi.org/10.1103/PhysRev.143.487
+
+It describes the phonons at low temperatures: below 20K its heat capacity
+is within 2% of the measured one. At room temperature the phonons are
+softer: the mean squared displacement at 293K (0.0101Aa^2) is 7%
+below the one of the measured Debye-Waller factor, B=0.86(1)Aa^2
+(N. M. Butt et al., Acta Cryst. A44 (1988) 396,
+https://doi.org/10.1107/S0108767387011929).
+"""
+
 def gilat_shells( t ):
     # Force constant matrices (N/m) of the model of Gilat and Nicklow at t
     # (80 or 300K), from input/gilat1966_table1.csv (dyn/cm, components in
@@ -144,6 +162,10 @@ def main():
                                    list( di.vdosOrigDensity() ), **kw ), fn )
     E, g = bvk.curve( gilat_model( 300 ) )
     matutils.write_ncmat( compose( vdos_gilat, ( E[0], E[-1] ), g ), fn,
+                          where = 'output' )
+    E, g = bvk.curve( gilat_model( 80 ) )
+    matutils.write_ncmat( compose( vdos_gilat80, ( E[0], E[-1] ), g ),
+                          fn.replace( '.ncmat', '_gn80.ncmat' ),
                           where = 'output' )
     egrid, dens = phonons.ncmat_vdos( matutils.subdir( 'output' )
                                       / 'vdos_qe.txt' )

@@ -1,9 +1,24 @@
-# Validation of Al_sg225.ncmat against measured total cross sections.
+# Validation of Al_sg225.ncmat against measured total cross sections, heat
+# capacities and Debye-Waller factors.
+
+[[datafile]]
+file = "Al_sg225_gn80.ncmat"
+label = "force constants at 80K"
+reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 at 80K: closer to the measured heat capacity below 20K, but the mean squared displacement at room temperature is 7% low."
+extra = true
+
+[[datafile]]
+file = "Al_sg225_dfpt.ncmat"
+label = "DFPT"
+reason = "Phonons from DFPT (PBE): heat capacity below 20K within 5% of the measured one, but the mean squared displacement at room temperature is 7% low."
+extra = true
 
 [[plot]]
 kind = "total_xs"
 title = "cold neutrons at 100, 300 and 800K"
 cfg = ["temp=100K", "temp=300K", "temp=800K"]
+max_shown = 7
+max_shown_reason = "One measured series for each temperature."
 
 [[plot.data]]
 exfor = "11782004"
@@ -53,3 +68,37 @@ exfor = "21017003"
 
 [[plot.data]]
 exfor = "21017004"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured Cp is above Cv by about 4% at room temperature, due to thermal expansion."
+xmin = 2
+xmax = 400
+
+[[plot.data]]
+literature = "phillips1959_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "berg1968_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "janaf1998_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+xmin = 2
+xmax = 400
+
+[[plot.data]]
+literature = "butt1988_al"
+element = "Al"

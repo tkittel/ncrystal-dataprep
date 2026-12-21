@@ -267,6 +267,24 @@ decides nothing.
   wrong (wrong compound or structure), with the evidence in
   [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md) and the README.
 
+## Choosing validation data
+
+The validation plots on the website are for judging whether a material is
+trustworthy, and whether other choices could have been made. Guidelines
+so far:
+
+- Show only data that is useful and trustworthy, and decide this for each
+  data set, never by default. Leave out rows known to be wrong, and say why
+  in the origin of the data.
+- Use displacements from CIF files only where checked: those of X-ray
+  refinements are often poor.
+- Heat capacity plots stop where measured Cp and harmonic Cv differ by more
+  than a few % (thermal expansion), and say so in a comment.
+- A plot may show more than 6 curves and data series when that helps (e.g.
+  one series for each temperature), with `max_shown_reason`.
+- Other candidate data files go in as `[[datafile]]` marked extra, with a
+  reason saying where they do better or worse.
+
 ## Review by the manager
 
 Before committing a material: rerun its scripts (`run --full` if

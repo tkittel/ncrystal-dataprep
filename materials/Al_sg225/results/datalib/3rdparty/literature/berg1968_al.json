@@ -1,0 +1,19 @@
+{
+ "id": "berg1968_al",
+ "reference": {
+  "authors": ["W.T.Berg"],
+  "title": "Heat Capacity of Aluminum between 2.7 and 20 K",
+  "publication": "Physical Review 167 (1968) 583-586",
+  "year": 1968,
+  "doi": "10.1103/PhysRev.167.583"
+ },
+ "origin": "Heat capacity of aluminium, measured by adiabatic calorimetry, from Table II of the publication (inaccuracy 2% below 4 K, 0.5% from 10 to 20 K). Without the value printed at 14.581 K, whose heat capacity and Debye temperature fit 14.851 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.77, 3.248, 3.522, 3.735, 4.008, 4.223, 4.521, 4.702, 5.035, 5.188, 5.57, 5.702, 6.128, 6.234, 6.694, 6.77, 7.488, 7.532, 8.457, 8.536, 9.403, 9.562, 10.4, 10.575, 11.518, 11.574, 12.581, 12.644, 13.609, 13.768, 14.786, 15.836, 15.898, 16.815, 16.923, 17.763, 17.926, 18.702, 18.915, 19.753, 19.952, 20.755, 21.024],
+   "cp_J_per_K_mol": [0.004264, 0.005224, 0.005833, 0.006322, 0.006992, 0.007543, 0.008366, 0.00888, 0.009901, 0.0104, 0.01171, 0.01219, 0.01383, 0.01426, 0.01623, 0.01658, 0.02015, 0.02038, 0.02572, 0.02623, 0.03221, 0.03341, 0.04028, 0.04181, 0.05104, 0.05115, 0.0631, 0.06391, 0.07674, 0.07901, 0.09481, 0.114, 0.1152, 0.1343, 0.1369, 0.1571, 0.1614, 0.1826, 0.1892, 0.2153, 0.2222, 0.2514, 0.2617]
+  }
+ ]
+}

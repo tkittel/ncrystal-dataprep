@@ -1,0 +1,46 @@
+NCMAT v8
+#
+# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 933K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers,
+#     New York, Cubic closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008460
+#    https://www.crystallography.net/cod/9008460.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012428.html
+#    https://www.crystallography.net/cod/9011602.html
+#    https://www.crystallography.net/cod/9012002.html
+#    https://www.materialsproject.org/materials/mp-134
+#
+# The VDOS curve was calculated for NCrystal with Density Functional
+# Perturbation Theory (DFPT) as implemented in Quantum ESPRESSO 7.6, with
+# the PBE functional and an SG15 norm-conserving pseudopotential (80 Ry
+# cutoff), for the relaxed cell (a=4.0433Aa), with a 16x16x16 k-point mesh and
+# force constants from a 8x8x8 q-point grid.
+#
+@CELL
+  cubic 4.04958
+@SPACEGROUP
+  225
+@ATOMSITES
+  Al 0 0 0
+@DYNINFO
+  element Al
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.0405
+  vdos_density .0032236 .004866 .0067452 .0088326 .011218 .013821 .016632 .01982
+     .023308 .027095 .031416 .036205 .041463 .047475 .05423 .061661 .07012 .079607
+     .089992 .1016 .11448 .12845 .14368 .16033 .17855 .19833 .22085 .24727 .28149
+     .34891 .50586 .58576 .59878 .60776 .62116 .63925 .65955 .67829 .69235
+     .69912r2 .6969 .70055 .72527 .72918 .60567 .52889 .48178 .4417 .39524 .35919
+     .3558 .35567 .35502 .35398 .35242 .35034 .34721 .34227 .33433 .32132 .29984
+     .26432 .24453 .29073 .40292 .54958 .68363 .86869 1 .73738 .57769 .49063
+     .41085 .25989 .052264 .00095862 0
