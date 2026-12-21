@@ -134,6 +134,9 @@ decides nothing.
      them from the CIF or from phonons. Omit them when the site is close
      to isotropic (`matutils.ANISO_THRESHOLD`, a deliberately easy to
      change choice), with a comment in the file saying so.
+   - `uij` must obey the symmetry of the site: derive its relations
+     (e.g. U12 = U22/2) and check them, rather than trust a named cause of
+     a mismatch.
    - The `uij` belong to the site as listed: a different representative
      position of the same Wyckoff orbit needs transformed `uij`. Check
      with structure factors.
@@ -177,8 +180,9 @@ decides nothing.
        the resolution of the instrument) against inelastic neutron
        scattering spectra. The low energy peaks are the most sensitive
        test, and the one the integral quantities above can miss.
-     - measured elastic constants: they fix the acoustic part of the VDOS
-       at low energy (the T^3 limit of Cv).
+     - measured elastic constants, or acoustic branches near Gamma: they
+       fix the acoustic part of the VDOS at low energy (the T^3 limit of
+       Cv).
      - phonon dispersion, for candidates with force constants.
      - imaginary modes (number, lowest energy): curves from force
        constants with many of them are unreliable (small ones of bending
@@ -208,7 +212,9 @@ decides nothing.
      material (for Al they were 2 to 100K; a hard material can need higher
      ones, but layered materials have very soft modes next to very stiff
      ones). Towards room temperature and above, measured Cp exceeds the
-     harmonic Cv by thermal expansion and anharmonicity: take Cp - Cv from
+     harmonic Cv by thermal expansion and anharmonicity. Where Cv is above
+     the measured Cp, the excess is a lower bound of the error whatever
+     Cp - Cv is. Elsewhere take Cp - Cv from
      the paper, or as T V beta^2 K_T (beta the volume expansion, e.g.
      2 alpha_a + alpha_c for hexagonal cells, K_T the isothermal Reuss bulk
      modulus), and compare with Cv, or stop where it is larger than the
@@ -219,8 +225,10 @@ decides nothing.
      they separate the zero-point part, the rise with temperature (set by
      the lowest phonon energies) and static disorder. They come from
      diffraction refinements (single crystal or powder, X-ray or neutron),
-     in tables of papers or in CIF files. Judge each refinement: the main
-     phase of the study, temperature stated, tensors positive definite and
+     in tables of papers or in CIF files (check which refinement a CIF
+     holds: it may be a refit, not the best one). Judge each refinement:
+     the main phase of the study, temperature stated, tensors positive
+     definite and
      obeying the site symmetry, uncertainties given, agreement with other
      measurements. Uncorrected extinction, absorption, surface roughness
      and thermal diffuse scattering lower refined displacements, static
