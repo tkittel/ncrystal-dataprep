@@ -228,9 +228,8 @@ decides nothing.
      in tables of papers or in CIF files (check which refinement a CIF
      holds: it may be a refit, not the best one). Judge each refinement:
      the main phase of the study, temperature stated, tensors positive
-     definite and
-     obeying the site symmetry, uncertainties given, agreement with other
-     measurements. Uncorrected extinction, absorption, surface roughness
+     definite and obeying the site symmetry, uncertainties given,
+     agreement with other measurements. Uncorrected extinction, absorption, surface roughness
      and thermal diffuse scattering lower refined displacements, static
      disorder (e.g. stacking faults) raises them. X-ray values of light
      atoms next to heavy ones are less reliable than neutron ones. Never
