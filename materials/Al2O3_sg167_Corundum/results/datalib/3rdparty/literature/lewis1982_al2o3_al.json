@@ -1,0 +1,19 @@
+{
+ "id": "lewis1982_al2o3_al",
+ "reference": {
+  "authors": ["J.Lewis", "D.Schwarzenbach", "H.D.Flack"],
+  "title": "Electric field gradients and charge density in corundum, alpha-Al2O3",
+  "publication": "Acta Crystallographica A38 (1982) 733-739",
+  "year": 1982,
+  "doi": "10.1107/S0567739482001478"
+ },
+ "origin": "Mean squared displacement (Ueq) of Al in sapphire at room temperature (taken as 293 K), from the anisotropic displacements of the refinement f2 of Mo and Ag X-ray data on single crystal spheres (Table 3 of the publication, no correction for thermal diffuse scattering mentioned). About 15% (Al) and 20% (O) above Kirfel and Eichhorn 1990.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00285]
+  }
+ ]
+}

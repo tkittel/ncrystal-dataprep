@@ -1,0 +1,12 @@
+# Kirfel and Eichhorn, Acta Cryst. A46 (1990) 271, Table 6 (p. 279): Al2O3 at
+# ambient temperature (295K, Table 2). IAMSY, MUSY: own synchrotron data
+# (MUSY best, R 0.0078, GOF 1.00). IAMLSF, MULSF: refits of the data of Lewis
+# et al. (1982). Al at 0,0,z, O at x,0,1/4. U12 = U11/2 (Al), U12 = U22/2 and
+# U13 = U23/2 (O) are not printed. Esd in the last digits in brackets.
+# Columns: refinement, Al z, O x (x1e5), U (Aa^2 x1e5): Al U11, Al U33,
+# O U11, O U22, O U33, O U23.
+refinement,Al_z,O_x,Al_U11,Al_U33,O_U11,O_U22,O_U33,O_U23
+IAMSY,35220(1),30631(3),236(5),252(6),265(5),285(2),313(7),66(3)
+MUSY,35220(1),30627(2),242(2),246(3),265(3),288(3),310(4),66(2)
+IAMLSF,35218(2),30617(9),257(8),261(10),305(13),329(16),333(15),68(12)
+MULSF,35218(1),30625(5),259(3),276(5),292(7),325(9),334(8),79(7)

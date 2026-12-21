@@ -18,12 +18,10 @@ and `open.json` of each material).
   materialsproject.md` (`ncdataprep mpsearch`): their workers add them.
   Zn (parked): mp-79 matches, to add when it is taken up again. Ba and Rb:
   no bcc entry (see their READMEs).
-- Waiting for new kinds of validation plots in ncrystal-datalib (heat
-  capacity, mean squared displacement, VDOS, and alternative curves from
-  candidates not chosen), so that the website shows the evidence behind a
-  data file. Al_sg225 (proposed VDOS) is reviewed with them. Al2O3 and
-  pyrolytic graphite, next in the reading pilot, start once their format is
-  settled (whether in parallel or one after the other is not yet decided).
+- Reading pilot: Al_sg225 (proposed VDOS) and Al2O3_sg167_Corundum (O
+  uij and header, phonondb VDOS proposed, questions in its `open.json`)
+  are done, with validation plots of the new kinds of ncrystal-datalib,
+  and wait for the maintainer. Pyrolytic graphite is next.
 - Publications obtained by the maintainer in December 2026 are now in the
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers

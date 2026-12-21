@@ -1,0 +1,73 @@
+# Validation of Al2O3_sg167_Corundum.ncmat against measured total cross
+# sections of single crystals, the heat capacity and the displacements from
+# X-ray diffraction.
+
+[[datafile]]
+file = "Al2O3_sg167_Corundum_phonondb.ncmat"
+label = "phonondb"
+reason = "VDOS from phonondb (PBEsol, mp-1143), proposed: harmonic heat capacity 8 to 11% above the measured one from 30 to 100K (the current curves 15 to 42%), and msd of Al at room temperature 4 to 22% above the X-ray values (the current curves 18 to 38%)."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals"
+cfg = ["", "bragg=0"]
+comment = "The measurements are on single crystals of sapphire: compare them with the curves without Bragg scattering (bragg=0)."
+
+[[plot.data]]
+exfor = "31743002"
+divide_by = 5
+note = "single crystal"
+
+[[plot.data]]
+exfor = "13761006"
+divide_by = 5
+note = "single crystal"
+
+[[plot.data]]
+exfor = "14302002"
+divide_by = 5
+note = "single crystals, 20 to 40% below the other measurements"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Above 500K the curves differ by under 1.5%, and Cp exceeds them by up to 4.5% at 1000K (thermal expansion, anharmonicity), so the plot stops there."
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "ditmars1982_al2o3"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "kirfel1990_al2o3_al"
+element = "Al"
+
+[[plot.data]]
+literature = "lewis1982_al2o3_al"
+element = "Al"
+
+[[plot.data]]
+literature = "kirfel1990_al2o3_o"
+element = "O"
+
+[[plot.data]]
+literature = "lewis1982_al2o3_o"
+element = "O"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The measured spectrum of corundum we know of (Loong 1999) is published only as a figure."
