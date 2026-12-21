@@ -12,7 +12,8 @@ check the terms before keeping a file.
   (any number of `elN`, `strictmin/max` = number of elements). Entries
   differ in quality: prefer neutron data for light atoms, low R factors,
   the temperature of interest, and `uij` when present.
-- **Materials Project** (CC BY 4.0, DFT, so cells are typically 1-3% off):
+- **Materials Project** (CC BY 4.0, DFT, so cells are typically 1-3% off, much more for the
+  interlayer distance of layered materials):
   `ncrystal_cif2ncmat mp-<id>` or the `mp-api` package. Needs
   `MATERIALSPROJECT_USER_API_KEY` (32 characters).
 - **AMCSD** (American Mineralogist Crystal Structure Database): many

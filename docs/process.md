@@ -58,12 +58,13 @@ A triage subagent:
   and measured Debye-Waller factors or published force constants where
   neither has the material), and the heat capacity of the VDOS against
   measured ones at a few temperatures (harmonic Cv can not exceed measured
-  Cp, after removing the electronic part of metals). For non-crystalline
+  Cp, after removing the electronic part of metals and semimetals). For non-crystalline
   files: composition, density and the dynamics model against references,
   and for S(alpha,beta) tables their sum rules and own integration;
 - validation data: EXFOR (`ncdataprep exfor`, saying what was searched),
   heat capacities, measured `uij` or msd, inelastic spectra. The cross
-  section well above the Bragg edges (0.1 to 10 eV) against EXFOR also
+  section far above the highest phonon energy (typically 1 to 10 eV)
+  against EXFOR also
   tests the scattering lengths of NCrystal's element data (for He they
   were 6% too large);
 - adds to `papers_wanted` of `open.json` the papers needed to settle the
@@ -150,30 +151,90 @@ decides nothing.
      churn (the header can say that they were confirmed), and deliver the
      new curves as validation data. A file with no changes at all gets
      `unchanged` in `material.toml`.
-   - Validation data for ncrystal-datalib (heat capacities, VDOS curves for
-     comparison, see `proposals/`) is written to `results/datalib/` by the
-     quick scripts (`compare.export_janaf`, `compare.export_vdos`).
-   - Measured entropies show how much the phonons soften at higher
-     temperatures (`compare.softening`, or `compare.debye_from_entropy` for
-     a Debye model), and the msd this gives (`compare.scaled_msd`).
+   - Where most phonons are excited (near or above the Debye temperature),
+     measured entropies show their mean softening (`compare.softening`, or
+     `compare.debye_from_entropy` for a Debye model), and the msd this
+     gives (`compare.scaled_msd`, single element files only). Below that,
+     an entropy mismatch points to the low energy part of the VDOS. Do not
+     scale all modes alike when they behave differently (e.g. layered
+     materials).
    - For anisotropic sites, also derive the VDOS per principal axis of the
      `uij` into `output/` (not used in the data files yet, as NCMAT has
      no format for it: keep them ready for a quick rerun once it has).
    - Large calculations (more than about an hour on 4 cores) are left for
      later: note in `open.json` what is needed.
    - **Choose between candidates with measured data**, not by which
-     calculation looks best. For each candidate (the old curves included):
-     - msd per element against measured `uij` (diffraction at several
-       temperatures, minus static disorder. X-ray values of light atoms
-       are often too large), and against the msd phonopy gives.
-     - heat capacity and entropy against NIST-JANAF or calorimetry
-       (`compare.export_janaf`, `plots.plot_thermo`).
+     calculation looks best. For each candidate (the old curves included),
+     per element where the data allow:
+     - msd per element against measured displacements (see below), and
+       against the msd phonopy gives.
+     - heat capacity and entropy against calorimetry, after subtracting the
+       electronic part (gamma T, with its reference) for metals and
+       semimetals. NIST-JANAF and other
+       evaluations are a check and a guide to the measurements behind
+       them, never a replacement (`compare.janaf`, `plots.plot_thermo`).
      - the neutron-weighted DOS (`compare.neutron_weighted`, broadened to
        the resolution of the instrument) against inelastic neutron
        scattering spectra. The low energy peaks are the most sensitive
        test, and the one the integral quantities above can miss.
+     - measured elastic constants: they fix the acoustic part of the VDOS
+       at low energy (the T^3 limit of Cv).
+     - phonon dispersion, for candidates with force constants.
      - imaginary modes (number, lowest energy): curves from force
-       constants with many of them are unreliable.
+       constants with many of them are unreliable (small ones of bending
+       modes near Gamma in layered materials are numerical: impose the
+       sum rules).
+   - NCrystal extends a VDOS below its first point as E^2. Check that this
+     holds there (not for the bending modes of layered materials), and
+     start the grid low enough.
+   - Layered materials: DFT without van der Waals terms gets the interlayer
+     distance and modes badly wrong. Use a functional with them or the
+     measured cell, and check the interlayer modes against measured
+     dispersion.
+   - Coherent scatterers: NCrystal treats inelastic scattering in the
+     incoherent approximation, which is poor below the Bragg cut-off and
+     for single crystals, and measured spectra (generalised DOS) of
+     coherent scatterers are distorted at low energy. Use such data as
+     weak evidence only, never to tune a VDOS.
+   - **Where to compare.** Both where the material is used (mostly near
+     room temperature: msd, entropy, cross sections) and at low
+     temperature, where the heat capacity depends mostly on the lowest
+     phonon energies (Cv at T comes mostly from phonons below a few kT).
+     The msd at low temperature is zero-point motion (mean 1/E of the
+     whole spectrum), and its rise with temperature is set by the lowest
+     energies (mean 1/E^2). Find the temperatures where the candidates
+     differ by more than the uncertainty of the measurements from the
+     candidate curves themselves, never from the numbers of another
+     material (for Al they were 2 to 100K; a hard material can need higher
+     ones, but layered materials have very soft modes next to very stiff
+     ones). Towards room temperature and above, measured Cp exceeds the
+     harmonic Cv by thermal expansion and anharmonicity: take Cp - Cv from
+     the paper, or as T V beta^2 K_T (beta the volume expansion, e.g.
+     2 alpha_a + alpha_c for hexagonal cells, K_T the isothermal Reuss bulk
+     modulus), and compare with Cv, or stop where it is larger than the
+     differences between candidates. Phonon energies change with
+     temperature (mostly softening, not for all modes), so one VDOS may
+     not fit both ends: give the numbers at both in the README.
+   - **Measured displacements.** Values at several temperatures are best:
+     they separate the zero-point part, the rise with temperature (set by
+     the lowest phonon energies) and static disorder. They come from
+     diffraction refinements (single crystal or powder, X-ray or neutron),
+     in tables of papers or in CIF files. Judge each refinement: the main
+     phase of the study, temperature stated, tensors positive definite and
+     obeying the site symmetry, uncertainties given, agreement with other
+     measurements. Uncorrected extinction, absorption, surface roughness
+     and thermal diffuse scattering lower refined displacements, static
+     disorder (e.g. stacking faults) raises them. X-ray values of light
+     atoms next to heavy ones are less reliable than neutron ones. Never
+     use values of side phases (e.g. an impurity or
+     a standard refined along), fixed or constrained values, or unphysical
+     ones.
+   - **Several elements.** NCrystal has one VDOS per element, and scales the
+     `uij` shape of each site to the msd of its element. Compare msd and
+     partial VDOS per element: a total heat capacity can hide errors of
+     opposite sign in different elements. The shape (anisotropy) of
+     measured `uij` and their Ueq are separate checks. Sites of the same
+     element share one msd: say so when measurements show they differ.
    - Cross-check our phonopy pipeline on the same force constants with an
      independent code (e.g. Euphonic) when the result matters.
    - If no harmonic calculation matches the measurements (e.g. soft,
@@ -194,9 +255,14 @@ decides nothing.
    temperatures (K) of `report_temps` in `material.toml`, e.g.
    `report_temps = [ 740, 1000 ]` for a phase only found when hot.
 
-7. **Validation** for ncrystal-datalib: plot definitions and literature
-   data sets in `results/datalib/`, laid out as in that repository
-   ([delivery.md](delivery.md)).
+7. **Validation** for ncrystal-datalib: plot definitions, literature data
+   sets and the data files of other candidates in `results/datalib/`,
+   laid out as in that repository ([delivery.md](delivery.md)), written by
+   the quick scripts (`compare.export_literature`,
+   `compare.export_datafile`, see `datalib()` in
+   `materials/Al_sg225/scripts/plots.py`). The formats are in
+   `validation/README.md` of ncrystal-datalib. Choose the data as in
+   "Choosing validation data" below.
 
 8. **README** of the material, sections: Summary (what changed and why,
    in a few lines), Review of the existing file, Sources, Structure,
@@ -276,17 +342,23 @@ so far:
 - Show only data that is useful and trustworthy, and decide this for each
   data set, never by default. Leave out rows known to be wrong, and say why
   in the origin of the data.
-- Every comparison a proposal rests on must be visible in the plots, with
-  measured data over the whole range it covers (e.g. heat capacity from a
-  few K to room temperature). An evaluation (e.g. NIST-JANAF) or a model
+- Every comparison a proposal rests on must be visible in the plots where
+  the format allows, with measured data over the whole range where it is
+  made (e.g. heat capacity from the lowest temperatures that tell the
+  candidates apart up to where the material is used). Others (e.g.
+  dispersion, per-axis displacements, oriented samples, neutron-weighted
+  spectra of compounds) go in README plots, and the `comment` of the
+  nearest website plot says so. An evaluation (e.g. NIST-JANAF) or a model
   does not replace measurements: if they are missing over such a range,
   ask for a paper that has them.
-- Use displacements from CIF files only where checked: those of X-ray
-  refinements are often poor.
-- Heat capacity plots stop where measured Cp and harmonic Cv differ by more
-  than a few % (thermal expansion), and say so in a comment.
+- Measured displacements as judged in step 5: Ueq (trace/3) per element,
+  averaged over its sites by multiplicity, at all the temperatures
+  measured.
+- Set `xmax` of heat capacity plots where Cp - Cv becomes larger than the
+  differences between candidates, and say so in the `comment`.
 - A plot may show more than 6 curves and data series when that helps (e.g.
-  one series for each temperature), with `max_shown_reason`.
+  one series for each temperature), with `max_shown_reason`. Marking some
+  `extra`, or a further plot with its own `title`, can be clearer.
 - Other candidate data files go in as `[[datafile]]` marked extra, with a
   reason saying where they do better or worse.
 
