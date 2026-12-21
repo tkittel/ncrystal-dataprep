@@ -6,7 +6,7 @@
   digitised from a figure of Togo and Tanaka 2015.
 - **Proposed, not applied:** a VDOS calculated here from the 300K
   force constants of Gilat and Nicklow 1966 (`output/Al_sg225.ncmat`).
-  Its msd at 293K is 0.01093 Aa^2, as measured by Butt et al. 1988
+  Its msd at 293K is 0.01092 Aa^2, as measured by Butt et al. 1988
   (0.01089(13)), against 0.00981 for the file (-10%). Its entropy at 298K
   agrees with NIST-JANAF. Against it: the phonons stiffen on cooling, so
   below 20K its heat capacity is 16 to 19% above the measured one. A
@@ -100,7 +100,8 @@ kept. No uij: the site is cubic (m-3m), so displacements are isotropic.
 
 Candidates, all as VDOS in NCrystal (`scripts/produce.py`,
 `scripts/plots.py`, and `scripts/bvk.py` for the force constant models:
-64^3 q points with a 4 times finer mesh near q=0):
+64^3 q points with a 4 times finer mesh near q=0, and 192^3 for the curves
+of the data files, against the noise of the histogram):
 
 - the file (Togo and Tanaka 2015, digitised),
 - Gilat and Nicklow 1966, 300K model: **proposed**,
@@ -120,7 +121,7 @@ and 5.051 (1e13 rad/s, 80 and 300K). Their omega_-3 is 1% above ours
 | | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_J 298K |
 | --- | --- | --- | --- | --- | --- |
 | file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.57 |
-| **GN 300K (proposed)** | 0.01093 | 0.00356 | 1.168 | 1.17-1.19 | +0.02 |
+| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.161 | 1.17-1.19 | +0.02 |
 | own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.62 |
 | GN 80K | 0.01010 | 0.00343 | 1.001 | 0.99-1.02 | -0.68 |
 | Kresch 300K | 0.01070 | 0.00356 | 1.017 | 1.04-1.07 | +0.18 |
@@ -137,7 +138,7 @@ measured by Butt et al. 1988 (B=0.86(1) Aa^2 at 293K). Sears and Shelley
 
 The phonons of Al soften by about 3% from 80 to 300K (Gilat and Nicklow
 p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
-0.01010, GN 300K 0.01093). A single VDOS can not fit both ends:
+0.01010, GN 300K 0.01092). A single VDOS can not fit both ends:
 
 - GN 80K fits the low temperature heat capacity of Berg within 2% (2.8
   to 21K), but its msd at 293K is 7% below Butt et al.
@@ -178,9 +179,9 @@ Total cross sections (EXFOR), median of data over model:
 | --- | --- | --- | --- |
 | Palevsky et al. 1955, 100K | 1.048 | 1.046 | 1.047 |
 | Palevsky et al. 1955, 300K | 1.055 | 1.046 | 1.054 |
-| Palevsky et al. 1955, 800K | 1.077 | 1.065 | 1.077 |
+| Palevsky et al. 1955, 800K | 1.077 | 1.066 | 1.077 |
 | Zhitarev 1981, 295K | 0.998 | 0.993 | 0.998 |
-| Grabcev et al. 1979, single crystal, Bragg off | 1.053 | 1.022 | 1.048 |
+| Grabcev et al. 1979, single crystal, Bragg off | 1.053 | 1.023 | 1.048 |
 
 Below the Bragg cut-off, Palevsky et al. are 5% above Zhitarev and all
 models at 100 and 300K. At 800K the curves miss anharmonicity and thermal
@@ -195,7 +196,7 @@ polycrystal Bragg peaks of the data are higher than those of the model near
 2 and 4 Aa, as expected from texture. Beyond the Bragg cut-off, Bally 1962
 (shot aluminium) is 25% above the model and the other data, so it is not
 in the validation plots of ncrystal-datalib. The single crystal data
-favour the proposal. It lowers Bragg scattering at 293K by 10.5%, 6.5%,
+favour the proposal. It lowers Bragg scattering at 293K by 10.4%, 6.4%,
 2.1% and 0.9% at 0.5, 1, 2 and 4 Aa:
 
 ![Cross sections](results/plots/xs.svg)

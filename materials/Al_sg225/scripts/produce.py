@@ -135,9 +135,11 @@ def gilat_shells( t ):
              for n, c in out.items() ]
 
 @functools.cache
-def gilat_model( t ):
-    # Mesh energies and weights of the model of Gilat and Nicklow at t.
-    return bvk.mesh_energies( gilat_shells( t ), mass, 'fcc', 64, 8, 4 )
+def gilat_model( t, n = 64 ):
+    # Mesh energies and weights of the model of Gilat and Nicklow at t, on an
+    # n^3 mesh (64 is enough for sums such as the msd, the curves of the data
+    # files use 192 against the noise of the histogram).
+    return bvk.mesh_energies( gilat_shells( t ), mass, 'fcc', n, n // 8, 4 )
 
 def compose( vdos_text, egrid, dens, **kw ):
     c = NC.NCMATComposer()
@@ -160,10 +162,10 @@ def main():
     di = info.dyninfos[0]
     matutils.write_ncmat( compose( vdos_digitised, di.vdosOrigEgrid(),
                                    list( di.vdosOrigDensity() ), **kw ), fn )
-    E, g = bvk.curve( gilat_model( 300 ) )
+    E, g = bvk.curve( gilat_model( 300, 192 ) )
     matutils.write_ncmat( compose( vdos_gilat, ( E[0], E[-1] ), g ), fn,
                           where = 'output' )
-    E, g = bvk.curve( gilat_model( 80 ) )
+    E, g = bvk.curve( gilat_model( 80, 192 ) )
     matutils.write_ncmat( compose( vdos_gilat80, ( E[0], E[-1] ), g ),
                           fn.replace( '.ncmat', '_gn80.ncmat' ),
                           where = 'output' )

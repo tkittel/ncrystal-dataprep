@@ -1,7 +1,7 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Al: adopt the VDOS from the 300K force constants of Gilat and Nicklow 1966 (output/Al_sg225.ncmat)? For: msd at 293K 0.01093 against 0.01089(13) measured (Butt et al. 1988, file 0.00981), entropy at 298K as NIST-JANAF (file 0.57 J/(K mol) low), single crystal cross section (Grabcev et al.) 2.2% below data against 5.3% for the file. Against: below 20K its heat capacity is 16 to 19% above the measured one (Berg 1968).",
+  "Al: adopt the VDOS from the 300K force constants of Gilat and Nicklow 1966 (output/Al_sg225.ncmat)? For: msd at 293K 0.01092 against 0.01089(13) measured (Butt et al. 1988, file 0.00981), entropy at 298K as NIST-JANAF (file 0.57 J/(K mol) low), single crystal cross section (Grabcev et al.) 2.3% below data against 5.3% for the file. Against: below 20K its heat capacity is 16 to 19% above the measured one (Berg 1968).",
   "Al: if not, use the 80K model of Gilat and Nicklow instead (heat capacity at 2.8 to 21K within 2%, msd at 293K 0.01010, 7% low), or keep the digitised curve (heat capacity 30% low at 2.8K, msd 10% low)?",
   "Al: the Debye-Waller factors of Nicklow and Young 1966 (Phys. Rev. 152, 591) are only in a figure (Fig. 4). Digitise them? Their text already says that the change from 100 to 300K is quasiharmonic, so no decision depends on it."
  ]
