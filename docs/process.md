@@ -276,6 +276,11 @@ so far:
 - Show only data that is useful and trustworthy, and decide this for each
   data set, never by default. Leave out rows known to be wrong, and say why
   in the origin of the data.
+- Every comparison a proposal rests on must be visible in the plots, with
+  measured data over the whole range it covers (e.g. heat capacity from a
+  few K to room temperature). An evaluation (e.g. NIST-JANAF) or a model
+  does not replace measurements: if they are missing over such a range,
+  ask for a paper that has them.
 - Use displacements from CIF files only where checked: those of X-ray
   refinements are often poor.
 - Heat capacity plots stop where measured Cp and harmonic Cv differ by more
