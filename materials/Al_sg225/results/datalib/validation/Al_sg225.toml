@@ -2,6 +2,7 @@
 
 [[plot]]
 kind = "total_xs"
+title = "cold neutrons at 100, 300 and 800K"
 cfg = ["temp=100K", "temp=300K", "temp=800K"]
 
 [[plot.data]]
@@ -12,6 +13,7 @@ exfor = "41323002"
 
 [[plot]]
 kind = "total_xs"
+title = "polycrystals and a single crystal"
 cfg = ["", "bragg=0"]
 xmin = 1e-07
 xmax = 10
@@ -37,9 +39,9 @@ extra = true
 
 [[plot]]
 kind = "total_xs"
+title = "ultracold neutrons"
 cfg = ["temp=33K", "temp=95.5K", "temp=298K"]
 comment = "Ultracold neutrons at three temperatures."
-extra = true
 xmin = 1e-07
 xmax = 1e-04
 

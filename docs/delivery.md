@@ -17,7 +17,9 @@ details in this repository (name the material folder).
   ncrystal-datalib (e.g. `validation/<name>.toml`,
   `3rdparty/literature/<id>.json`), following its formats and rules
   (`validation/README.md` and `docs/design.md` there). Files are copied
-  over unchanged.
+  over unchanged. A material with several plots gives each a `title`.
+  Check them with `./devel/bin/ncdatalibtool check` in a copy of
+  ncrystal-datalib.
 - **New kinds of data** (e.g. heat capacities, VDOS for comparison): data
   in `results/datalib/` and a short proposal for formats and plots in
   `docs/dataprep_proposals/<topic>.md` there, rather than changes to the code of the
