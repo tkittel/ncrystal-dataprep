@@ -22,7 +22,8 @@ note = "single crystal"
 [[plot.data]]
 exfor = "13761006"
 divide_by = 5
-note = "single crystal"
+note = "single crystal, noisy"
+extra = true
 
 [[plot.data]]
 exfor = "14302002"

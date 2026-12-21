@@ -241,8 +241,10 @@ noisier. The proposed curve is up to 5% below the old one from 10 meV to
 ncrystal-datalib, which had 13761006, 14302002 and 31743002 with
 divide_by 5):
 
-- total_xs (cfg "" and bragg=0): 31743002 and 13761006 kept (single
-  crystals, they agree within 2 to 10%). 14302002 kept but `extra`: it
+- total_xs (cfg "" and bragg=0): 31743002 (single crystal). 13761006 kept
+  but `extra`: it agrees with 31743002 within 2 to 10%, but its points
+  scatter widely, some far below the absorption cross section near 15 meV,
+  which would hide the other data. 14302002 kept but `extra`: it
   is 20 to 40% below both others from 3 meV to 0.3 eV, and the paper
   (Mildner et al. 1993) is not held to see why. 13761007 left out (see
   Sources).
