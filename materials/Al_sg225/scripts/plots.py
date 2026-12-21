@@ -25,8 +25,8 @@
 # Plots for the README: VDOS curves (old file, proposed curve of the 300K
 # force constants of Gilat and Nicklow 1966, other candidates), msd against
 # the measured B of Butt et al. 1988 and other models, heat capacity against
-# Berg 1968, Phillips 1959 and NIST-JANAF, total cross sections against
-# EXFOR data. Also the parts of the cross section at eV energies.
+# Berg 1968, Phillips 1959 and Giauque and Meads 1941, total cross sections
+# against EXFOR data. Also the parts of the cross section at eV energies.
 
 import csv
 import functools
@@ -103,8 +103,10 @@ def sears_msd( T ):
 # Validation plots for ncrystal-datalib. Cross sections: those it had, with
 # Zhitarev 1981, Malik 1970 and the ultracold data at 33 and 95.5K added
 # (Bally 1962 is left out: 25% above the other data beyond the Bragg
-# cut-off). Heat capacity up to 400K, where Cp is still within about 4% of
-# Cv. The files of the other candidates are shown on request.
+# cut-off). Heat capacity up to room temperature, the end of the
+# measurements, where Cp is 4% above Cv. NIST-JANAF is left out: an
+# evaluation, with only four values in this range, all covered by
+# measurements. The files of the other candidates are shown on request.
 validation = f"""\
 # Validation of {fn} against measured total cross sections, heat
 # capacities and Debye-Waller factors.
@@ -113,8 +115,9 @@ validation = f"""\
 file = "Al_sg225_gn80.ncmat"
 label = "force constants at 80K"
 reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 \
-at 80K: closer to the measured heat capacity below 20K, but the mean \
-squared displacement at room temperature is 7% low."
+at 80K: closer to the measured heat capacity up to 100K (2% high to 4% \
+low, where the proposed curve is 1 to 19% high), but the mean squared \
+displacement at room temperature is 7% low."
 extra = true
 
 [[datafile]]
@@ -185,10 +188,11 @@ exfor = "21017004"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured Cp is above Cv by about 4% at room temperature, due \
-to thermal expansion."
+comment = "Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K \
+(thermal expansion, Giauque and Meads 1941), so the plot stops at room \
+temperature."
 xmin = 2
-xmax = 400
+xmax = 310
 
 [[plot.data]]
 literature = "phillips1959_al"
@@ -201,7 +205,7 @@ gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
-literature = "janaf1998_al"
+literature = "giauque1941_al"
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
@@ -252,6 +256,13 @@ def measured_lattice_cp():
     p = p[ ( p[:, 0] > 2 ) & ( p[:, 0] != 3.0774 ) ]
     return ( ( b[:, 0], b[:, 1] - gamma * b[:, 0] ),
              ( p[:, 0], 1e-3 * p[:, 1] - gamma * p[:, 0] ) )
+
+def giauque():
+    # Cp (J/(K mol)) measured by Giauque and Meads 1941 (Table I), and their
+    # smoothed Cp, Cv and S (Table III). They take 1 cal = 4.1833
+    # international joules, 4.184 J within 0.01%.
+    m, s = ( table( f'giauque1941_table{n}.csv' ) for n in ( 1, 3 ) )
+    return ( m[:, 0], 4.184 * m[:, 1] ), ( s[:, 0], *( 4.184 * s[:, 1:].T ) )
 
 def theta( T, c ):
     # Debye temperatures with the heat capacities c (J/(K mol)) at T.
@@ -353,33 +364,62 @@ def plot_msd( plt, cs ):
            f'et al. {butt[0] / b:.5f}({butt[1] / b:.5f}) Aa^2' )
 
 def plot_heatcapacity( plt, cs ):
-    # Debye temperatures of the lattice heat capacity at low temperatures
-    # against Berg 1968 and Phillips 1959, and Cv against Cp of NIST-JANAF
-    # (minus gamma T) above 100K.
+    # Debye temperatures of the lattice heat capacity below 25K against Berg
+    # 1968, Phillips 1959 and Giauque and Meads 1941, and Cv against the Cp
+    # of Giauque and Meads (minus gamma T) above 25K, with their Cv for Cp-Cv.
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ),
                              layout = 'constrained' )
     T = np.linspace( 1.5, 25, 48 )
-    Tj, cpj, Sj = compare.janaf( 'Al-001' )
-    Tj, cpj, Sj = ( x[Tj >= 100] for x in ( Tj, cpj, Sj ) )
     ( tb, cb ), ( tp, cp ) = measured_lattice_cp()
+    ( tg, cg ), ( ts, cps, cvs, Ss ) = giauque()
+    lg = cg - gamma * tg
+    lo = tg < 25
     i = ( tb > 10 ) & ( tb < 20 )
+    m = ( tg > 20 ) & ( tg < 100 )
+    near = [ np.abs( tg - t ).argmin() for t in ( 20, 30, 50, 100, 200, 300 ) ]
+    k = [ np.abs( ts - t ).argmin() for t in ( 100, 200, 300 ) ]
+    s298 = Ss[ ts == 298.1 ][0] - gamma * 298.1
     for ( lbl, _, _, cv, S ), st in zip( cs, compare.styles(
             [ c[0] for c in cs ] ), strict = True ):
         axs[0].plot( T, theta( T, [ cv( t ) for t in T ] ), label = lbl, **st )
-        r = np.array( [ cv( t ) for t in Tj ] ) / ( cpj - gamma * Tj )
-        axs[1].plot( Tj, r - 1, label = lbl, **st )
+        r = np.array( [ cv( t ) for t in tg ] ) / lg
+        axs[1].plot( tg[~lo], r[~lo] - 1, 'o', ms = 2.5, color = st['color'],
+                     label = lbl )
         rb = np.array( [ cv( t ) for t in tb ] ) / cb
         print( f'{lbl}: Cv/(Cp-gamma T) of Berg {rb[0]:.3f} at {tb[0]}K, '
-               f'{rb[i].min():.3f} to {rb[i].max():.3f} at 10 to 20K; Cv/(Cp-'
-               'gamma T) of JANAF', ' '.join(
-                   f'{t:g}K {x:.3f}' for t, x in
-                   zip( Tj[:3], r[:3], strict = True ) ),
-               '; S-(S_JANAF-gamma T) at 298.15K '
-               f'{S( 298.15 ) - Sj[2] + gamma * 298.15:+.2f} J/(K mol)' )
+               f'{rb[i].min():.3f} to {rb[i].max():.3f} at 10 to 20K; of '
+               'Giauque and Meads', ' '.join( f'{tg[j]:g}K {r[j]:.3f}'
+                                              for j in near ),
+               f'({r[m].min():.3f} to {r[m].max():.3f} at 20 to 100K)'
+               '; Cv/(Cv-gamma T) of their Table III', ' '.join(
+                   f'{ts[j]:g}K {cv( ts[j] ) / ( cvs[j] - gamma * ts[j] ):.3f}'
+                   for j in k ),
+               f'; S-(S-gamma T) at 298.1K {S( 298.1 ) - s298:+.2f} J/(K mol)' )
+    hi = ts >= 25
+    axs[1].plot( ts[hi], ( ( cvs - gamma * ts ) / ( cps - gamma * ts ) - 1
+                           )[hi], color = 'k', lw = 1, label = compare.measured(
+                               'Cv of Giauque and Meads 1941 (Table III)' ) )
+    print( 'Giauque and Meads: (Cp-Cv)/Cv at', ' '.join(
+        f'{ts[j]:g}K {100 * ( cps[j] / cvs[j] - 1 ):.1f}%' for j in k ) )
+    j = ( tg < 21.5 ) & ( tg > 15 )
+    o = np.argsort( tb )
+    rg = cg[j] / np.interp( tg[j], tb[o], ( cb + gamma * tb )[o] )
+    print( 'Giauque and Meads Cp/Berg-1 at', ' '.join(
+        f'{t:g}K {100 * ( x - 1 ):+.1f}%' for t, x in zip(
+            tg[j], rg, strict = True ) ) )
+    Tj, cpj, Sj = compare.janaf( 'Al-001' )
+    print( 'NIST-JANAF/Giauque and Meads (Table III)-1: Cp at', ' '.join(
+        f'{t:g}K {100 * ( cpj[Tj == t][0] / cps[ ts == u ][0] - 1 ):+.1f}%'
+        for t, u in ( ( 100, 100 ), ( 200, 200 ), ( 298.15, 298.1 ) ) ),
+           f'; S at 298.15K {Sj[Tj == 298.15][0]:.3f}, Giauque and Meads '
+           f'{Ss[ ts == 298.1 ][0]:.3f} J/(K mol)' )
     axs[0].plot( tb, theta( tb, cb ), 'o', ms = 3, color = 'k', mfc = 'none',
                  label = compare.measured( 'Berg 1968' ) )
     axs[0].plot( tp, theta( tp, cp ), 's', ms = 3, color = 'k', mfc = 'none',
                  label = compare.measured( 'Phillips 1959' ) )
+    axs[0].plot( tg[lo], theta( tg[lo], lg[lo] ), '^', ms = 4, color = 'k',
+                 mfc = 'none', label = compare.measured(
+                     'Giauque and Meads 1941' ) )
     axs[0].errorbar( [ 0.3 ], [ phillips_theta[0] ], [ phillips_theta[1] ],
                      fmt = 'D', ms = 4, color = 'k', capsize = 3, label =
                      compare.measured( 'Phillips 1959, T->0 (427.7(10)K)' ) )
@@ -388,9 +428,11 @@ def plot_heatcapacity( plt, cs ):
     axs[0].set_ylabel( 'Debye temperature of the\nlattice heat capacity [K]' )
     axs[0].legend( frameon = False, fontsize = 7, ncols = 2 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
-    axs[1].set_xlim( 100, 900 )
+    axs[1].set_xlim( 0, 310 )
     axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1\n(Cp of NIST-JANAF)' )
+    axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1\n(Cp of Giauque and Meads'
+                       ' 1941)' )
+    axs[1].legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'heatcapacity.svg' )
 
 def entropies( cs ):
@@ -580,18 +622,23 @@ def datalib():
         ' Debye temperature fit 14.851 K.',
         'heat_capacity', [ { 'temperatures_K' : T[keep],
                              'cp_J_per_K_mol' : c[keep] } ] )
-    T, c, _ = compare.janaf( 'Al-001', tmin = 1 )
+    T, c = cp( 'giauque1941_table1.csv' )
     compare.export_literature(
-        'janaf1998_al', { **ref( [ 'M.W.Chase Jr.' ], 'NIST-JANAF'
-                                 ' Thermochemical Tables, Fourth Edition',
-                                 'Journal of Physical and Chemical Reference'
-                                 ' Data, Monograph 9 (1998)', 1998,
-                                 '10.18434/T42S31' ),
-                          'url' : 'https://janaf.nist.gov/tables/Al-001.txt' },
-        'Heat capacity of crystalline aluminium, an evaluation of measurements,'
-        ' from the table Al-001.',
-        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : c } ],
-        calculated = True )
+        'giauque1941_al', ref( [ 'W.F.Giauque', 'P.F.Meads' ], 'The Heat'
+                               ' Capacities and Entropies of Aluminum and'
+                               ' Copper from 15 to 300 K', 'Journal of the'
+                               ' American Chemical Society 63 (1941)'
+                               ' 1897-1901', 1941, '10.1021/ja01852a027' ),
+        'Heat capacity of single crystal aluminium (99.944%), measured by'
+        ' calorimetry, from Table I of the publication, converted from'
+        ' cal/(K mol) with 1 cal = 4.184 J, to 4 significant figures (the'
+        ' publication takes 1 cal = 4.1833 international joules, the same'
+        ' within 0.01%). The smooth'
+        ' curve through the values is stated to be accurate to 0.1 to 0.2%'
+        ' above 35 K, 1% at 20 K and 2 to 3% at 15 K.',
+        'heat_capacity', [ { 'temperatures_K' : T,
+                             'cp_J_per_K_mol' : [ float( f'{x*4.184:.4g}' )
+                                                  for x in c ] } ] )
     compare.export_literature(
         'butt1988_al', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature factors'

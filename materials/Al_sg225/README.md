@@ -8,9 +8,11 @@
   force constants of Gilat and Nicklow 1966 (`output/Al_sg225.ncmat`).
   Its msd at 293K is 0.01092 Aa^2, as measured by Butt et al. 1988
   (0.01089(13)), against 0.00981 for the file (-10%). Its entropy at 298K
-  agrees with NIST-JANAF. Against it: the phonons stiffen on cooling, so
-  below 20K its heat capacity is 16 to 19% above the measured one. A
-  decision for the maintainer (see Open issues).
+  agrees with the measured one (Giauque and Meads 1941). Against it: the
+  phonons stiffen on cooling, so its heat capacity is above the measured
+  one by 16 to 19% below 20K, 11% at 30K, 7% at 50K and 1 to 2% at 100K.
+  Near room temperature the heat capacity does not tell the candidates
+  apart. A decision for the maintainer (see Open issues).
 - The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is no longer the
   proposed file. It is close to the low temperature models (msd 0.01011).
 - Al approaches the free atom cross section from below at eV energies
@@ -25,8 +27,9 @@
   measured (Phillips 1959), and its Cv is 0.70 of the measured lattice
   heat capacity at 2.77K and 0.77 to 0.91 at 10 to 20K (Berg 1968).
 - Its msd at 293K (0.00981 Aa^2) is 10% below the measured one, and its
-  entropy at 298.15K is 0.57 J/(K mol) below NIST-JANAF (phonon energies
-  2.3% too high for room temperature).
+  entropy at 298.1K is 0.62 J/(K mol) below the measured one (Giauque and
+  Meads 1941, phonon energies 2.5% too high for room temperature). From 30
+  to 100K its heat capacity is within 3.5% of the measured one.
 - The header says that a DFPT calculation made here confirms the curve
   (msd 3% apart). This is true, but both describe the phonons at low
   temperatures.
@@ -64,11 +67,19 @@ Transcribed tables (`scripts/fetch.py`, provenance `publication-values`):
   Table II, normal state heat capacity in a field, 0.4 to 4.6K
   (`input/phillips1959_table2.csv`), and gamma = 1.350(10) mJ/(K^2 mol),
   Theta_D(0) = 427.7(10)K (p. 683).
+- W. F. Giauque and P. F. Meads, J. Am. Chem. Soc. 63 (1941) 1897,
+  doi:10.1021/ja01852a027: Table I, Cp of single crystal Al at 15 to 302K
+  (`input/giauque1941_table1.csv`), and Table III, smoothed Cp, Cv and S
+  (`input/giauque1941_table3.csv`). Their Cv is Cp minus A T Cp^2 with A
+  from thermal expansion and compressibility at room temperature (p. 1899).
+  Stated accuracy 0.1 to 0.2% above 35K, 1% at 20K, 2 to 3% at 15K.
 
 Used as before: M. Kresch et al., Phys. Rev. B 77 (2008) 024301 (force
 constants and entropies), N. M. Butt et al., Acta Cryst. A44 (1988) 396
 (B at 293K), V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441
-(msd model), NIST-JANAF (Al-001), EXFOR cross sections.
+(msd model), NIST-JANAF (Al-001, now only as a check: its Cp is 0.3%,
+1.1% and 0.5% below Giauque and Meads at 100, 200 and 298K, its entropy at
+298.15K 0.05 J/(K mol) below), EXFOR cross sections.
 
 Read, no values used: R. M. Nicklow and R. A. Young, Phys. Rev. 152
 (1966) 591, doi:10.1103/PhysRev.152.591 (X-ray Debye-Waller factors, 90 to
@@ -85,8 +96,7 @@ points are left out of the plots.
 
 Not checked (would add detail only): the frequency tables of Stedman and
 Nilsson 1966, the 300K dispersion of Yarnell, Warren and Koenig (Lattice
-Dynamics, 1965), the heat capacity of Giauque and Meads 1941 (used by
-Gilat and Nicklow), the elastic constants of Kamm and Alers 1964, and the
+Dynamics, 1965), the elastic constants of Kamm and Alers 1964, and the
 technical report behind Nicklow and Young.
 
 ## Structure
@@ -118,19 +128,42 @@ and 5.051 (1e13 rad/s, 80 and 300K). Their omega_-3 is 1% above ours
 
 ![VDOS](results/plots/vdos.svg)
 
-| | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_J 298K |
+| | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_m 298K |
 | --- | --- | --- | --- | --- | --- |
-| file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.57 |
-| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.161 | 1.17-1.19 | +0.02 |
-| own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.62 |
-| GN 80K | 0.01010 | 0.00343 | 1.001 | 0.99-1.02 | -0.68 |
-| Kresch 300K | 0.01070 | 0.00356 | 1.017 | 1.04-1.07 | +0.18 |
+| file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.62 |
+| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.161 | 1.17-1.19 | -0.03 |
+| own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.67 |
+| GN 80K | 0.01010 | 0.00343 | 1.001 | 0.99-1.02 | -0.73 |
+| Kresch 300K | 0.01070 | 0.00356 | 1.017 | 1.04-1.07 | +0.13 |
 | measured | 0.01089(13) | | 1 | 1 | 0 |
 
-C is the lattice heat capacity Cp - gamma T of Berg. S_J is the JANAF
-entropy minus gamma T, in J/(K mol) (Cp-Cv not removed). The msd is
-measured by Butt et al. 1988 (B=0.86(1) Aa^2 at 293K). Sears and Shelley
-1991 give 0.01019.
+C is the lattice heat capacity Cp - gamma T of Berg. S_m is the entropy
+at 298.1K of Giauque and Meads (Table III) minus gamma T, in J/(K mol).
+It needs no Cp - Cv correction: the entropy at T is that of the phonons at
+T (quasiharmonic). The msd is measured by Butt et al. 1988 (B=0.86(1) Aa^2
+at 293K). Sears and Shelley 1991 give 0.01019.
+
+From 20 to 300K, against Giauque and Meads (Table I, the measured points
+nearest to 20, 30, 50, 100, 200 and 300K), Cv/(Cp - gamma T), and at 200
+and 300K also against their Cv (Table III), Cv/(Cv_m - gamma T):
+
+| | 20.08K | 31.61K | 51.11K | 97.97K | 199.45K | 301.6K | Cv_m 200K | Cv_m 300K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| file | 0.894 | 0.966 | 0.992 | 0.984 | 0.964 | 0.949 | 0.989 | 0.992 |
+| **GN 300K (proposed)** | 1.145 | 1.115 | 1.072 | 1.009 | 0.970 | 0.952 | 0.995 | 0.995 |
+| own DFPT | 0.951 | 0.969 | 0.987 | 0.980 | 0.963 | 0.949 | 0.988 | 0.992 |
+| GN 80K | 0.972 | 0.970 | 0.985 | 0.977 | 0.961 | 0.948 | 0.986 | 0.991 |
+| Kresch 300K | 1.050 | 1.084 | 1.079 | 1.021 | 0.975 | 0.954 | 1.000 | 0.997 |
+
+- Near room temperature all candidates are 4.6 to 5.2% below the measured
+  Cp - gamma T. This is Cp - Cv: Cp is 2.4% above Cv at 200K and 4.1% at
+  300K (Table III). Against Cv, all are within 1.4% (0.986 to 1.000), so
+  the heat capacity there does not tell them apart. The entropy does.
+- From 20 to 100K the data separate the candidates: GN 300K is 15, 11, 7
+  and 1% high (2% at 100K against Cv), Kresch 300K up to 11%. GN 80K
+  is 1 to 4% low, DFPT 0 to 5%. The file is within 3.5% from 30 to 100K.
+- The overlap with Berg 1968 agrees within the stated accuracy: Giauque and
+  Meads are 3.5% below at 15.29K, 0.2% at 17.68K and 1.4% above at 20.08K.
 
 ![msd](results/plots/msd.svg)
 
@@ -141,16 +174,18 @@ p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
 0.01010, GN 300K 0.01092). A single VDOS can not fit both ends:
 
 - GN 80K fits the low temperature heat capacity of Berg within 2% (2.8
-  to 21K), but its msd at 293K is 7% below Butt et al.
-- GN 300K fits the msd at 293K (+0.4%) and the JANAF entropy at 298K
-  (+0.02 J/(K mol), the file -0.57). Gilat and Nicklow found the entropy
+  to 21K) and is 1 to 4% low from 20 to 100K (Giauque and Meads), but
+  its msd at 293K is 7% below Butt et al.
+- GN 300K fits the msd at 293K (+0.4%) and the measured entropy at 298K
+  (-0.03 J/(K mol), the file -0.62). Gilat and Nicklow found the entropy
   Debye temperature at 300K to be 386(2)K from the measured entropy and
   386K from this model (p. 493). Nicklow and Young show that the
   softening up to 300K is quasiharmonic, so a harmonic curve for the
   phonons at 300K is a sound model there. Kresch et al. fitted their
   300K set independently to a measured DOS, and it gives a msd 2% lower.
 - Against GN 300K: its heat capacity is 16 to 19% too high below 20K
-  (Debye temperature 405 to 415K against 428 to 438K). At 20K its msd is
+  (Debye temperature 405 to 415K against 428 to 438K), and still 11% at
+  30K, 7% at 50K and 1 to 2% at 100K. At 20K its msd is
   4% above GN 80K (0.00356 against 0.00343), which lowers Bragg
   scattering at 20K by 2.9% at 0.5 Aa and 1% at 1 Aa (against the file).
   Its [zeta zeta zeta] branch at 300K was not measured: Gilat and Nicklow
@@ -160,6 +195,12 @@ NCrystal files are mostly used near room temperature, where the proposal
 fits the measured msd and entropy, so GN 300K is proposed. GN 80K is the
 alternative for low temperatures. Either is better than the digitised
 curve, which fits neither end.
+
+The heat capacity of Giauque and Meads 1941 (added after the proposal)
+does not change the case near room temperature, where the heat capacity
+does not separate the candidates and their measured entropy still favours
+GN 300K. It widens the case against GN 300K at low temperatures: its heat
+capacity is too high up to about 100K, not only below 20K.
 
 The 10K set of Kresch et al. has the 3xy and 3yy constants exchanged
 with respect to their 150 and 300K sets and the models of Gilat and
@@ -202,10 +243,13 @@ favour the proposal. It lowers Bragg scattering at 293K by 10.4%, 6.4%,
 ![Cross sections](results/plots/xs.svg)
 
 The validation plots of ncrystal-datalib also compare the heat capacity
-with Phillips 1959 (above 2K), Berg 1968 and NIST-JANAF up to 400K, with
-the electronic part of Phillips subtracted, and the msd with Butt et al.
-1988. They show the files with the 80K force constants of Gilat and
-Nicklow and with own DFPT on request.
+with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up
+to 310K, with the electronic part of Phillips subtracted, and the msd with
+Butt et al. 1988. They show the files with the 80K force constants of Gilat and
+Nicklow and with own DFPT on request. The heat capacity plot stops at room
+temperature, where Cp is 4.1% above Cv. NIST-JANAF is no longer shown: it
+is an evaluation, and its four values up to 310K (100, 200, 298.15 and
+300K) are all covered by the measurements.
 
 EXFOR was searched with `ncdataprep exfor '13-AL-(0|27)\(N,TOT\)' --emax 1`
 (EXFOR of 2026-09-08): the other hits are single points, resonance

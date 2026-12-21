@@ -4,7 +4,7 @@
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
 label = "force constants at 80K"
-reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 at 80K: closer to the measured heat capacity below 20K, but the mean squared displacement at room temperature is 7% low."
+reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 at 80K: closer to the measured heat capacity up to 100K (2% high to 4% low, where the proposed curve is 1 to 19% high), but the mean squared displacement at room temperature is 7% low."
 extra = true
 
 [[datafile]]
@@ -73,9 +73,9 @@ exfor = "21017004"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured Cp is above Cv by about 4% at room temperature, due to thermal expansion."
+comment = "Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal expansion, Giauque and Meads 1941), so the plot stops at room temperature."
 xmin = 2
-xmax = 400
+xmax = 310
 
 [[plot.data]]
 literature = "phillips1959_al"
@@ -88,7 +88,7 @@ gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
-literature = "janaf1998_al"
+literature = "giauque1941_al"
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
