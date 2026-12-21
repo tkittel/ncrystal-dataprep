@@ -102,3 +102,9 @@ xmax = 400
 [[plot.data]]
 literature = "butt1988_al"
 element = "Al"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The measured spectra of aluminium we know of (e.g. Kresch et al. 2008) are published only as figures."
