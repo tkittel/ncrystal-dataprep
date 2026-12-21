@@ -143,6 +143,15 @@ It needs no Cp - Cv correction: the entropy at T is that of the phonons at
 T (quasiharmonic). The msd is measured by Butt et al. 1988 (B=0.86(1) Aa^2
 at 293K). Sears and Shelley 1991 give 0.01019.
 
+No measured msd at other temperatures is used. Butt et al. compile values
+at 293K only. The COD entries of Al that could be fetched have no usable
+displacements: none, or those of Al refined as a side phase (Uiso 0.001,
+0.0025 and -0.0044 Aa^2). Not checked: Flinn and McManus, Phys. Rev. 132
+(1963) 2458 (X-ray Debye-Waller factors near 4K and above room
+temperature). Its stated uncertainty of the Debye temperature (3 to 4%,
+so 6 to 8% in the msd) is larger than the differences between the
+candidates at 20K (4%).
+
 From 20 to 300K, against Giauque and Meads (Table I, the measured points
 nearest to 20, 30, 50, 100, 200 and 300K), Cv/(Cp - gamma T), and at 200
 and 300K also against their Cv (Table III), Cv/(Cv_m - gamma T):
