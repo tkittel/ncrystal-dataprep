@@ -23,7 +23,7 @@ and `open.json` of each material).
   candidates not chosen), so that the website shows the evidence behind a
   data file. Al_sg225 (proposed VDOS) is reviewed with them. Al2O3 and
   pyrolytic graphite, next in the reading pilot, start once their format is
-  settled.
+  settled (whether in parallel or one after the other is not yet decided).
 - Publications obtained by the maintainer in December 2026 are now in the
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
