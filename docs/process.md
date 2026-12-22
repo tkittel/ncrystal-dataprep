@@ -418,8 +418,10 @@ were written:
 - Never use words whose meaning depends on when, where or by whom they are
   read: "current", "today's", "old", "new", "now", "latest", "this file",
   "here", "above".
-- Website texts describe the data file as published. They say nothing
-  about the review, the candidates considered or what changed. Validation
+- Website texts describe the data file as published. They never mention
+  the review itself (proposed, replaced, old curves, what changed). They
+  should explain the choices behind the file and their alternatives, by
+  source and with numbers, where that helps users judge the file. Validation
   files are written for the proposed data file as final, so that what the
   maintainer reviews is what gets published. The curves of the file being
   replaced appear only in the builds made for the review.
