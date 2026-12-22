@@ -305,18 +305,29 @@ def tables( p ):
 
 def digitised( p ):
     # Points digitised once from figures (see the headers of the files).
-    for fn, origin, doi, fig in (
+    scan = 'traced from the page scan by a script, not by eye'
+    for fn, origin, doi, fig, how in (
             ( 'nicklow1966_fig4.csv', 'R. M. Nicklow and R. A. Young, Phys.'
-              ' Rev. 152 (1966) 591', '10.1103/PhysRev.152.591', 'Fig. 4' ),
+              ' Rev. 152 (1966) 591', '10.1103/PhysRev.152.591', 'Fig. 4',
+              scan ),
             ( 'flinn1963_fig1.csv', 'P. A. Flinn and G. M. McManus, Phys.'
               ' Rev. 132 (1963) 2458', '10.1103/PhysRev.132.2458',
-              'Fig. 1' ) ):
+              'Fig. 1', scan ),
+            ( 'mcdonald1967_fig4.csv', 'D. L. McDonald, Acta Cryst. 23'
+              ' (1967) 185', '10.1107/S0365110X67002439', 'Fig. 4', scan ),
+            ( 'chipman1960_fig3.csv', 'D. R. Chipman, J. Appl. Phys. 31'
+              ' (1960) 2012', '10.1063/1.1735487', 'Fig. 3', scan ),
+            ( 'stedman1966_fig2.csv', 'R. Stedman and G. Nilsson, Phys. Rev.'
+              ' 145 (1966) 492', '10.1103/PhysRev.145.492', 'Fig. 2', scan ),
+            ( 'kresch2008_fig2.csv', 'M. Kresch, M. Lucas, O. Delaire, J. Y.'
+              ' Y. Lin and B. Fultz, Phys. Rev. B 77 (2008) 024301',
+              '10.1103/PhysRevB.77.024301', 'Fig. 2', 'marker positions'
+              ' extracted from the vector graphics of the PDF by a script' ) ):
         f = p.add( fn, origin = origin, url = f'https://doi.org/{doi}',
                    doi = doi, terms = 'publication-values',
                    retrieved = '2026-12-22', note = (
-                       f'points digitised from {fig} (traced from the page'
-                       ' scan by a script, not by eye), see the header of'
-                       ' the file' ) )
+                       f'points digitised from {fig} ({how}), see the header'
+                       ' of the file' ) )
         assert f.exists(), f
 
 def main():

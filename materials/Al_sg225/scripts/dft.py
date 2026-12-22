@@ -24,9 +24,12 @@
 
 # Own phonon calculation for Al with Quantum ESPRESSO (DFPT, PBE, SG15
 # pseudopotential) for the relaxed cell, and its analysis with phonopy: VDOS
-# and msd at 293K. Writes output/vdos_qe.txt and output/phonons.json.
+# and msd at 293K. Writes output/vdos_qe.txt, output/phonons.json and
+# output/dfpt_fc.tar.xz (real space force constants of q2r and the SCF input
+# with the relaxed cell, for the dispersion in scripts/plots.py).
 
 import json
+import tarfile
 
 import numpy as np
 
@@ -49,6 +52,9 @@ def main():
     res = phonons.analyse( qe.phonopy_from_fc( r.dir, QGRID ),
                            temperature = 293.0, sites = { 'Al' : ( 0, 0, 0 ) } )
     out = matutils.subdir( 'output', create = True )
+    with tarfile.open( out / 'dfpt_fc.tar.xz', 'w:xz' ) as t:
+        for f in ( 'x.fc', 'scf.in' ):
+            t.add( r.dir / f, arcname = f )
     phonons.write_curves( out / 'vdos_qe.txt', res,
                           'Al, own DFPT (Quantum ESPRESSO, PBE)' )
     del res['curves']

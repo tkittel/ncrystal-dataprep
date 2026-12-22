@@ -1,0 +1,21 @@
+{
+ "id": "mcdonald1967_al",
+ "reference": {
+  "authors": ["D.L.McDonald"],
+  "title": "Neutron diffraction study of the Debye-Waller factor for aluminum",
+  "publication": "Acta Crystallographica 23 (1967) 185-191",
+  "year": 1967,
+  "doi": "10.1107/S0365110X67002439"
+ },
+ "origin": "Debye-Waller factor B of aluminium from 300 to 860 K, measured by neutron diffraction (1.10 Aa) on single crystal cylinders, from the 004 to 620 reflexions, corrected for extinction and for thermal diffuse scattering. Digitised from Fig. 4 of the publication, which gives the Debye temperature of B (with zero-point motion), and converted to B with the Debye model of Eq. 3. The uncertainties are the error bars of the figure (7 to 10 K in the Debye temperature).",
+ "terms": "publication-values",
+ "internal_note": "Digitised by a script from the page scan (marker midpoints of the error bars, axes from the ticks), see input/mcdonald1967_fig4.csv of the Al_sg225 material.",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [296.8, 379.5, 477.9, 484.7, 553.1, 591.0, 656.1, 700.9, 735.1, 812.0, 833.0, 863.1],
+   "b_AA2": [0.8766, 1.183, 1.56, 1.558, 1.859, 2.057, 2.375, 2.569, 2.734, 3.223, 3.322, 3.594],
+   "b_err_AA2": [0.04363, 0.04929, 0.07092, 0.06867, 0.07605, 0.08469, 0.09181, 0.1046, 0.1138, 0.1467, 0.1456, 0.1521]
+  }
+ ]
+}

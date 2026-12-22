@@ -13,6 +13,16 @@
   one by 16 to 19% below 20K, 11% at 30K, 7% at 50K and 1 to 2% at 100K.
   Near room temperature the heat capacity does not tell the candidates
   apart. A decision for the maintainer (see Open issues).
+- The phonon dispersion measured by Stedman and Nilsson 1966 at 300K
+  (digitised, not fitted by either model) is within 1.8% (rms, mean 0.0%) of
+  the branches of the proposed force constants, and 3.1% (mean +1.0%) of
+  those of Kresch et al., whose transverse branch at X is 4.6% low and
+  whose [xi xi 0] branches near Gamma are 4% off. This separates the two
+  room temperature candidates, in favour of the proposal (see Dynamics).
+- Absolute B from 80 to 880K (Chipman 1960, X-rays, McDonald 1967,
+  neutrons, digitised): near 300K both 300K models agree within the 5%
+  uncertainty of the data. Above room temperature the data rise faster
+  than any harmonic curve (proposal 11% low at 485K, 32% at 863K).
 - The slope of the msd measured by X-ray diffraction from 100 to 290K
   (Nicklow and Young 1966, digitised from a figure) confirms both sides:
   near 290K it is 2% below that of the proposed curve and 6% above that
@@ -26,7 +36,12 @@
   (0.0%), its entropy at 298K 0.13 J/(K mol) above the measured one, and
   its heat capacity 2 to 7% high below 20K, 8% at 30 to 50K and 2% at
   100K. Its single crystal cross section is 3.1% below that of Grabcev et
-  al. (proposed curve 2.3%). A decision for the maintainer.
+  al. (proposed curve 2.3%). Its better heat capacity at low temperatures
+  does not come from better phonons at 300K: its sound velocities give a
+  Debye temperature of 425.6K, that measured at 0K (427.7K), while the
+  300K model of Gilat and Nicklow, held to the elastic constants at 300K,
+  gives 407.3K. The measured dispersion at 300K is against it. A decision
+  for the maintainer.
 - The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is no longer the
   proposed file. It is close to the low temperature models (msd 0.01011).
 - Al approaches the free atom cross section from below at eV energies
@@ -89,8 +104,9 @@ Transcribed tables (`scripts/fetch.py`, provenance `publication-values`):
   Stated accuracy 0.1 to 0.2% above 35K, 1% at 20K, 2 to 3% at 15K.
 
 Digitised from figures (no tables exist, points traced from the page
-scans by a script, not by eye, provenance `publication-values`, method
-and checks in the headers of the files):
+scans, or taken from the vector graphics, by a script, not by eye,
+provenance `publication-values`, method and checks in the headers of the
+files):
 
 - R. M. Nicklow and R. A. Young, Phys. Rev. 152 (1966) 591,
   doi:10.1103/PhysRev.152.591: Fig. 4, Theta_M' (Debye temperature of
@@ -99,6 +115,27 @@ and checks in the headers of the files):
 - P. A. Flinn and G. M. McManus, Phys. Rev. 132 (1963) 2458,
   doi:10.1103/PhysRev.132.2458: Fig. 1, X-ray Debye temperatures at 4.2,
   77, 200, 300 and 400K (`input/flinn1963_fig1.csv`).
+- D. L. McDonald, Acta Cryst. 23 (1967) 185,
+  doi:10.1107/S0365110X67002439: Fig. 4, Debye temperature of B (neutron
+  diffraction, single crystals, extinction and TDS corrected) at 12
+  temperatures from 297 to 863K, with error bars
+  (`input/mcdonald1967_fig4.csv`).
+- D. R. Chipman, J. Appl. Phys. 31 (1960) 2012, doi:10.1063/1.1735487:
+  Fig. 3, X-ray Debye temperature of B (422 of annealed filings, TDS
+  corrected, scaled to 390(10)K at 300K) at 11 temperatures from 82 to
+  876K (`input/chipman1960_fig3.csv`).
+- R. Stedman and G. Nilsson, Phys. Rev. 145 (1966) 492,
+  doi:10.1103/PhysRev.145.492: Fig. 2, phonon energies along [q00],
+  [qq0] and [qqq] at 80K (101 points) and 300K (80 points)
+  (`input/stedman1966_fig2.csv`). No tables are printed (frequency
+  tables "available on request", p. 498). Three 80K values printed by
+  Stedman, Almqvist and Nilsson, Phys. Rev. 162 (1967) 549 (T at L and X,
+  L at (0.6,0.6,0)) agree within 0.7%. Markers on the frame at the zone
+  boundary are left out.
+- M. Kresch et al., Phys. Rev. B 77 (2008) 024301: Fig. 2, phonon DOS at
+  10, 150, 300, 525 and 775K (`input/kresch2008_fig2.csv`, from the
+  vector graphics, 82 to 90 points per temperature, each curve integrates
+  to 1.000). Below 8 meV not measured (Eq. 10), so not used there.
 
 Used as before: M. Kresch et al., Phys. Rev. B 77 (2008) 024301 (force
 constants and entropies), N. M. Butt et al., Acta Cryst. A44 (1988) 396 (B
@@ -114,12 +151,18 @@ Phillips Table II has T = 3.0774K, Cn = 4.689 mJ/(K mol), which gives a
 Debye temperature of 473K against 427 to 431K for its neighbours. Both
 points are left out of the plots.
 
-Not checked (would add detail only): the frequency tables of Stedman and
-Nilsson 1966, the 300K dispersion of Yarnell, Warren and Koenig (Lattice
-Dynamics, 1965), the elastic constants of Kamm and Alers 1964, the
-technical report behind Nicklow and Young, and the three measurements
-behind the B of Butt et al. (Chipman 1960, DeMarco 1967, Pathak and Shah
-1979, their Table 2).
+Not checked (would add detail only): the 300K dispersion of Yarnell,
+Warren and Koenig (Lattice Dynamics, 1965), the elastic constants of
+Kamm and Alers 1964, the technical report behind Nicklow and Young, two of
+the three measurements behind the B of Butt et al. (DeMarco 1967, Pathak
+and Shah 1979, their Table 2), and later absolute B (Dingle and Medlin
+1972, Martin and O'Connor 1978, Sternemann et al. 2001, compiled with
+others by Nakashima, arXiv:2002.01562, Appendix C). At room temperature
+the compiled values scatter from 0.74 to 0.90 Aa^2, wider than the 2%
+between the 300K models. The 80K frequency distribution of Stedman,
+Almqvist and Nilsson 1967 (Fig. 1, interpolated from measured
+frequencies) is a figure only, and the dispersion it comes from is
+compared directly.
 
 ## Structure
 
@@ -150,6 +193,60 @@ and 5.051 (1e13 rad/s, 80 and 300K). Their omega_-3 is 1% above ours
 
 ![VDOS](results/plots/vdos.svg)
 
+The DOS measured by Kresch et al. (polycrystal, time of flight, digitised
+from Fig. 2, resolution not removed) is shown at 10 and 300K from 8 meV.
+With the curves broadened by the resolution (Eq. 9) and scaled to the
+area of the data, the measured mean energy above 8 meV over that of each
+curve is:
+
+| | 10K | 150K | 300K | 525K | 775K |
+| --- | --- | --- | --- | --- | --- |
+| file | 0.991 | 0.982 | 0.959 | 0.937 | 0.942 |
+| **GN 300K (proposed)** | 1.008 | 0.999 | 0.975 | 0.953 | 0.958 |
+| own DFPT | 0.987 | 0.979 | 0.955 | 0.934 | 0.939 |
+| GN 80K | 0.983 | 0.974 | 0.952 | 0.930 | 0.934 |
+| Kresch 300K | 1.020 | 1.012 | 0.987 | 0.965 | 0.971 |
+
+- The measured spectrum softens by 3.3% from 10 to 300K, as the
+  dispersion of Stedman and Nilsson does (2.5% at 80 to 300K).
+- But it is 1.7% softer at 10K than GN 80K and 2.5% softer at 300K
+  than GN 300K, both fitted to dispersion measured on single crystals.
+  Even the force constants Kresch et al. fitted to it are 1.3% stiffer
+  at 300K. Al scatters coherently (sigma_inc 0.008 b), so a DOS from a
+  polycrystal relies on averaging over Q, and its absolute scale is less
+  sure than that of the dispersion. The DOS does not tell the candidates
+  apart, and the msd it implies depends on the part below 8 meV, which
+  is a model.
+
+Phonon dispersion: Stedman and Nilsson 1966 measured it at 80 and 300K
+(triple-axis, one single crystal). Gilat and Nicklow fitted their 300K
+model to Yarnell et al. along [q00] and [qq0], and along [qqq] to the
+80K data of Stedman and Nilsson (preliminary, 1965) shifted by the mean
+80 to 300K shift (p. 488). So the 300K points of Stedman and Nilsson
+were not fitted, and along [q00] and [qq0] they are an independent
+test. Branches along the three directions, measured/curve - 1 against
+the nearest branch, mean and rms:
+
+| | 300K, all (80) | Gamma-X | Gamma-K-X | Gamma-L | 80K, all (101) |
+| --- | --- | --- | --- | --- | --- |
+| **GN 300K (proposed)** | -0.0% / 1.8% | +0.4% / 2.0% | -0.3% / 1.8% | +0.3% / 1.7% | +2.5% / 3.5% |
+| Kresch 300K | +1.0% / 3.1% | +2.8% / 3.2% | +0.6% / 3.2% | -0.0% / 2.5% | +3.5% / 4.1% |
+| own DFPT | -2.1% / 3.7% | -3.4% / 4.6% | -1.5% / 3.3% | -2.7% / 3.4% | -0.3% / 2.8% |
+| GN 80K | -2.4% / 3.1% | -1.5% / 2.4% | -2.6% / 3.4% | -2.8% / 3.0% | -0.1% / 1.5% |
+
+- At 300K GN 300K fits best. Kresch 300K, fitted to a DOS, gets the
+  directions wrong: its transverse branch at X is 22.3 meV against 23.3
+  measured (-4.6%, GN 300K 23.8), and near Gamma along [qq0] its lower
+  transverse branch is 4% too stiff and its longitudinal branch 4% too
+  soft. Its sound velocities are those of 0K (Debye temperature 425.6K),
+  which explains its lower heat capacity below 50K.
+- At 80K GN 80K fits best (it was fitted to these data), and DFPT is
+  within 0.3% on average: both describe the phonons at low temperatures.
+- The digitising error is about one pixel: 0.03 meV in energy and 0.001
+  in xi.
+
+![Dispersion](results/plots/dispersion.svg)
+
 | | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_m 298K |
 | --- | --- | --- | --- | --- | --- |
 | file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.62 |
@@ -165,7 +262,42 @@ It needs no Cp - Cv correction: the entropy at T is that of the phonons at
 T (quasiharmonic). The msd is measured by Butt et al. 1988 (B=0.86(1) Aa^2
 at 293K). Sears and Shelley 1991 give 0.01019.
 
-Butt et al. compile values at 293K only. The COD entries of Al that could
+Butt et al. compile values at 293K only. Absolute B at other
+temperatures, corrected for thermal diffuse scattering, digitised (see
+Sources), as msd of the curve over the measured one:
+
+| | Chipman 82K | Chipman 304K | McDonald 297K | McDonald 485K | McDonald 656K | McDonald 863K |
+| --- | --- | --- | --- | --- | --- | --- |
+| measured msd [Aa^2] | 0.00406(25) | 0.01107(56) | 0.01110(55) | 0.01974(87) | 0.03008(116) | 0.04552(193) |
+| file | 1.013 | 0.915 | 0.893 | 0.795 | 0.700 | 0.606 |
+| **GN 300K (proposed)** | 1.092 | 1.019 | 0.995 | 0.888 | 0.783 | 0.678 |
+| own DFPT | 1.034 | 0.944 | 0.921 | 0.820 | 0.722 | 0.625 |
+| GN 80K | 1.033 | 0.942 | 0.920 | 0.819 | 0.721 | 0.624 |
+| Kresch 300K | 1.080 | 1.001 | 0.977 | 0.872 | 0.768 | 0.665 |
+
+- McDonald 1967: neutrons (1.10 Aa), two single crystal cylinders,
+  99.995%, 300 to 860K, extinction corrected (only reflections with
+  little extinction used), TDS corrected (Eq. 2). Error bars 7 to 10K in
+  Theta (4 to 5% in B). At 300K Theta_m = 386(10)K (p. 189). He finds,
+  as here, that the 300K frequency distribution of Gilat and Nicklow
+  gives B at 300K (0.890 Aa^2, his Table 1) and the 80K one is 9% off,
+  the reverse at 80K (p. 189).
+- Chipman 1960: X-rays (Cu Ka, 422), annealed filings, 99.996%, 78 to
+  900K, TDS corrected, extinction not discussed. Only ratios to 300K are
+  measured: the scale is the Theta chosen at 300K, 390(10)K by the shape
+  of the curves (his absolute measurement gave 407(10)K). Uncertainties:
+  the error bars plus 10K in quadrature (5% in B).
+- Near 300K both agree with Butt et al. and with both 300K models within
+  their 5%: they do not separate GN 300K from Kresch 300K (2% apart).
+- Above 300K the measured msd rises faster than any harmonic curve: GN
+  300K is 11% low at 485K, 22% at 656K and 32% at 863K. McDonald shows
+  that harmonic models from the dispersion fall short there
+  (anharmonicity, thermal expansion), as does Chipman's T dependence of
+  Theta (Fig. 3). A single VDOS can not follow this. Palevsky et al.
+  at 800K (cross sections) show the same.
+- The point at 82K (Chipman, +-15K in Theta) is 3% below GN 80K and DFPT
+  and 9% below GN 300K, within its 7% uncertainty.
+ The COD entries of Al that could
 be fetched have no usable displacements: none, or those of Al refined as a
 side phase (Uiso 0.001, 0.0025 and -0.0044 Aa^2). Two X-ray studies give
 changes of the Debye-Waller factor between temperatures, in figures only
@@ -291,7 +423,7 @@ p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
   shifted the 80K data by the shift of [zeta 0 0] (p. 488).
 
 NCrystal files are mostly used near room temperature, where the proposal
-fits the measured msd and entropy, so GN 300K is proposed. GN 80K is the
+fits the measured msd, entropy and dispersion, so GN 300K is proposed. GN 80K is the
 alternative for low temperatures. Either is better than the digitised
 curve, which fits neither end.
 
@@ -343,9 +475,15 @@ favour the proposal. It lowers Bragg scattering at 293K by 10.4%, 6.4%,
 
 The validation plots of ncrystal-datalib also compare the heat capacity
 with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up to
-310K, with the electronic part of Phillips subtracted, and the msd with
-Butt et al. 1988. They show the files with the 80K force constants of
-Gilat and Nicklow and with own DFPT on request. The slopes of Nicklow and
+310K, with the electronic part of Phillips subtracted, the msd with Butt
+et al. 1988, Chipman 1960 and McDonald 1967 up to 900K, the VDOS with
+Kresch et al. 2008 (300K, other temperatures on request, from 8 meV),
+and the dispersion with Stedman and Nilsson 1966 (300K, 80K on request)
+against the branches of GN 300K, Kresch 300K and GN 80K (on request),
+each tied to its data file. The own DFPT can not be in that plot: its
+branches have no publication to cite, so they are only in the README
+plot. The plots show the files with the 80K force constants of Gilat
+and Nicklow, of Kresch et al. and with own DFPT on request. The slopes of Nicklow and
 Young 1966 have no format there yet: the `comment` of the msd plot gives
 the numbers and points to the README of the material. The heat capacity
 plot stops at room temperature, where Cp is 4.1% above Cv. NIST-JANAF is
@@ -376,8 +514,12 @@ neutron-electron correction.
 - Adopt the proposed VDOS (Gilat and Nicklow 300K model) for the data
   file, or the GN 80K model, or keep the digitised curve? Numbers in
   Dynamics.
-- The Debye-Waller data of Nicklow and Young 1966 and Flinn and McManus
-  1963 are only in figures, and were digitised (see Sources).
+- The Debye-Waller data of Nicklow and Young 1966, Flinn and McManus
+  1963, McDonald 1967 and Chipman 1960, the dispersion of Stedman and
+  Nilsson 1966 and the DOS of Kresch et al. 2008 are only in figures, and
+  were digitised (see Sources).
+- Harmonic curves miss the rise of the msd above room temperature (the
+  proposal is 32% low at 863K), which one VDOS can not fix.
 - ncrystal-datalib has no format for slopes or changes of the msd between
   temperatures, so the data of Nicklow and Young are shown only in a
   README plot.

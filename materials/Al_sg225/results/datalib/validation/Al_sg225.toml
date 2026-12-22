@@ -1,5 +1,11 @@
+summary = """
+Aluminium in its fcc structure (Wyckoff 1963, COD 9008460), stable from 0 to 933K. The VDOS is calculated from the force constants that Gilat and Nicklow (1966) fitted to the phonon dispersion measured at 300K, so it describes the phonons near room temperature: there it gives the measured mean squared displacement (Butt et al. 1988), its slope within 2%, the entropy and the dispersion (within 1.8%). The phonons of Al stiffen by about 3% on cooling, which no single VDOS can follow: below 100K the heat capacity is up to 19% too high (the 80K force constants are within 5%). Above room temperature the measured displacement rises faster than any harmonic curve: this file is 32% below it at 860K (McDonald 1967).
+"""
+summary_ncrystal = "4.4.7"
+
 # Validation of Al_sg225.ncmat against measured total cross sections, heat
-# capacities, entropies and Debye-Waller factors.
+# capacities, entropies, Debye-Waller factors, phonon spectra and phonon
+# dispersion.
 
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
@@ -10,7 +16,7 @@ extra = true
 [[datafile]]
 file = "Al_sg225_kresch300.ncmat"
 label = "force constants of Kresch et al."
-reason = "Phonons of the force constants fitted by Kresch et al. 2008 to the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to 50K (Al_sg225.ncmat up to 19%), mean squared displacement at room temperature 2% low."
+reason = "Phonons of the force constants fitted by Kresch et al. 2008 to the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to 50K (Al_sg225.ncmat up to 19%), mean squared displacement at room temperature 2% low, and further from the phonon dispersion measured at 300K (3.1% rms, Al_sg225.ncmat 1.8%)."
 extra = true
 
 [[datafile]]
@@ -115,16 +121,61 @@ gamma_reference = "10.1103/PhysRev.114.676"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "The displacement measured at 293K is the only absolute value shown. Nicklow and Young 1966 measured the slope of the displacement against temperature from 100 to 290K by X-ray diffraction: the phonons soften by 3% over that range, as thermal expansion predicts. Near 290K their slope is 2% below that of Al_sg225.ncmat and 6% above that of the force constants fitted at 80K. Near 100K it is 7% below that of Al_sg225.ncmat, and within 1% of that of the force constants fitted at 80K."
+comment = "Measured B: Butt et al. 1988 at 293 K, and Chipman 1960 (X-rays) and McDonald 1967 (neutrons) from 80 to 880 K, both digitised from figures, with the uncertainty of their absolute scale. Above room temperature the measured values rise faster than any curve from a fixed phonon spectrum: Al_sg225.ncmat is 11% below them at 485 K and 32% at 863 K, from anharmonicity and thermal expansion. Nicklow and Young 1966 measured the slope of the displacement against temperature from 100 to 290 K by X-ray diffraction: near 290 K it is 2% below that of Al_sg225.ncmat and 6% above that of the force constants fitted at 80 K. Near 100 K it is 7% below that of Al_sg225.ncmat, and within 1% of that of the force constants fitted at 80 K."
 xmin = 2
-xmax = 400
+xmax = 900
 
 [[plot.data]]
 literature = "butt1988_al"
+element = "Al"
+
+[[plot.data]]
+literature = "chipman1960_al"
+element = "Al"
+
+[[plot.data]]
+literature = "mcdonald1967_al"
 element = "Al"
 
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "The measured spectra of aluminium we know of (e.g. Kresch et al. 2008) are published only as figures."
+comment = "Measured on a polycrystal by Kresch et al. 2008 (digitised from a figure), with the instrument resolution (1.2 meV) not removed, and only from 8 meV (below, it was not measured). The spectrum softens by 2.5% from 10 to 300 K. Al_sg225.ncmat describes the phonons at room temperature."
+
+[[plot.data]]
+literature = "kresch2008_al"
+element = "Al"
+extra_temperatures = [10, 150, 525, 775]
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Measured at 300 K (80 K on request) by Stedman and Nilsson 1966, digitised from a figure, against the branches of the force constants behind Al_sg225.ncmat (Gilat and Nicklow 1966, 300 K) and the other data files. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. At 300 K the measured energies are within 1.8% (rms) of the branches of Al_sg225.ncmat, and within 3.1% of those of Kresch et al., whose transverse branch is 5% low at the X point."
+
+[[plot.data]]
+literature = "stedman1966_al"
+extra_temperatures = [80]
+
+[[plot.data]]
+literature = "gilat1966_al_300k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and for [xi,xi,0] T1 along [0,0,1] and T2 along [1,-1,0], as named by Stedman and Nilsson."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "kresch2008_al_300k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and for [xi,xi,0] T1 along [0,0,1] and T2 along [1,-1,0], as named by Stedman and Nilsson."
+vdos_of_datafile = "Al_sg225_kresch300.ncmat"
+
+[[plot.data]]
+literature = "gilat1966_al_80k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and for [xi,xi,0] T1 along [0,0,1] and T2 along [1,-1,0], as named by Stedman and Nilsson."
+vdos_of_datafile = "Al_sg225_gn80.ncmat"
+extra = true

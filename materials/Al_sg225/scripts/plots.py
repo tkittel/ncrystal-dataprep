@@ -31,6 +31,9 @@
 # section at eV energies.
 
 import csv
+import functools
+import tarfile
+import tempfile
 
 import bvk
 import NCrystal as NC
@@ -38,7 +41,7 @@ import numpy as np
 import produce
 from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, qe
 
 fn = produce.fn
 mass = produce.mass
@@ -65,6 +68,39 @@ butt = ( 0.86, 0.01 )
 dw_slope_file = 'nicklow1966_fig4.csv'
 dw_change_file = 'flinn1963_fig1.csv'
 
+# Also digitised (input/, see their headers): the Debye temperatures of B
+# (with zero-point motion, corrected for TDS) of McDonald 1967 (Fig. 4,
+# neutrons, 300 to 860K) and Chipman 1960 (Fig. 3, X-rays, 80 to 880K), the
+# DOS measured by Kresch et al. 2008 (Fig. 2, 10 to 775K) and the
+# dispersion of Stedman and Nilsson 1966 (Fig. 2, 80 and 300K).
+dw_neutron_file = 'mcdonald1967_fig4.csv'
+dw_xray_file = 'chipman1960_fig3.csv'
+dos_file = 'kresch2008_fig2.csv'
+disp_file = 'stedman1966_fig2.csv'
+# Chipman p. 2014: absolute uncertainty of his Theta (K), added in
+# quadrature to the relative errors of the figure, and the relative error
+# at room temperature (K), where the marker hides the error bar.
+chipman_abs, chipman_rel300 = 10.0, 3.0
+# Kresch et al. replaced the elastic peak below 8 meV by a model (Eq. 10).
+dos_emin = 8.0
+# Kresch et al., Eq. 9: standard deviation (meV) of the Gaussian resolution
+# of LRMECS at energy E (meV), for comparing curves with their DOS.
+def kresch_sigma( E ):
+    return 1.2744 - 0.0071 * np.asarray( E )
+
+# Directions of the panels of Fig. 2 of Stedman and Nilsson, as named in
+# ncrystal-datalib: the panel, q = xi times the vector (units 2pi/a, xi up
+# to the zone boundary), and the polarisations of the branches, fixed by
+# symmetry along the direction (T doubly degenerate, T1 above T2).
+directions = {
+    'Gamma-X' : ( 'b', ( 1, 0, 0 ), 1.0,
+                  ( ( 'L', ( 1, 0, 0 ) ), ( 'T', ( 0, 1, 0 ) ) ) ),
+    'Gamma-K-X' : ( 'c', ( 1, 1, 0 ), 1.0,
+                    ( ( 'L', ( 1, 1, 0 ) ), ( 'T1', ( 0, 0, 1 ) ),
+                      ( 'T2', ( 1, -1, 0 ) ) ) ),
+    'Gamma-L' : ( 'a', ( 1, 1, 1 ), 0.5,
+                  ( ( 'L', ( 1, 1, 1 ) ), ( 'T', ( 1, -1, 0 ) ) ) ) }
+
 def sears_msd( T ):
     # msd (Aa^2) of the model of V. F. Sears and S. A. Shelley, Acta Cryst.
     # A47 (1991) 441, eqs. 14 and 15 with Table 1 (Al: nu_m 9.75 THz, T_m
@@ -79,13 +115,27 @@ def sears_msd( T ):
 # cut-off). Heat capacity up to room temperature, the end of the
 # measurements, where Cp is 4% above Cv. NIST-JANAF is left out: an
 # evaluation, with only four values in this range, all covered by
-# measurements. msd: Butt et al. only. The slopes of Nicklow and Young have
-# no format in ncrystal-datalib yet (README plot), and Flinn and McManus are
-# left out (no TDS correction, scatter beyond their error bars). The files
-# of the other candidates are shown on request.
+# measurements. msd: the absolute values corrected for TDS (Butt et al.,
+# Chipman, McDonald), up to 900K to show the anharmonic rise. The slopes of
+# Nicklow and Young have no format in ncrystal-datalib yet (README plot),
+# and Flinn and McManus are left out (no TDS correction, scatter beyond
+# their error bars). VDOS: all temperatures of Kresch et al., 300K by
+# default. Dispersion: Stedman and Nilsson (300K, 80K on request) against
+# the models with force constants that are data files (the own DFPT has no
+# publication to cite, so it is only in the README plot). The files of the
+# other candidates are shown on request.
+line_reason = ( 'Each branch is computed from the force constants at steps'
+                ' of 0.01 in xi, smooth by construction.' )
+branch_reason = ( 'Branches are labelled by their polarisation, fixed by'
+                  ' symmetry along each direction (checked as eigenvectors'
+                  ' of the dynamical matrix): L along the wave vector, T'
+                  ' (two equal branches) across it, and for [xi,xi,0] T1'
+                  ' along [0,0,1] and T2 along [1,-1,0], as named by'
+                  ' Stedman and Nilsson.' )
 validation = f"""\
 # Validation of {fn} against measured total cross sections, heat
-# capacities, entropies and Debye-Waller factors.
+# capacities, entropies, Debye-Waller factors, phonon spectra and phonon
+# dispersion.
 
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
@@ -102,7 +152,8 @@ label = "force constants of Kresch et al."
 reason = "Phonons of the force constants fitted by Kresch et al. 2008 to \
 the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to \
 50K (Al_sg225.ncmat up to 19%), mean squared displacement at room \
-temperature 2% low."
+temperature 2% low, and further from the phonon dispersion measured at \
+300K (3.1% rms, Al_sg225.ncmat 1.8%)."
 extra = true
 
 [[datafile]]
@@ -217,27 +268,85 @@ gamma_reference = "10.1103/PhysRev.114.676"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "The displacement measured at 293K is the only absolute value \
-shown. Nicklow and Young 1966 measured the slope of the displacement \
-against temperature from 100 to 290K by X-ray diffraction: the phonons \
-soften by 3% over that range, as thermal expansion predicts. Near 290K \
-their slope is 2% below that of Al_sg225.ncmat and 6% above that of the \
-force constants fitted at 80K. Near 100K it is 7% below that of \
-Al_sg225.ncmat, and within 1% of that of the force constants fitted at \
-80K."
+comment = "Measured B: Butt et al. 1988 at 293 K, and Chipman 1960 \
+(X-rays) and McDonald 1967 (neutrons) from 80 to 880 K, both digitised \
+from figures, with the uncertainty of their absolute scale. Above room \
+temperature the measured values rise faster than any curve from a fixed \
+phonon spectrum: Al_sg225.ncmat is 11% below them at 485 K and 32% \
+at 863 K, from anharmonicity and thermal expansion. Nicklow and \
+Young 1966 measured the slope of the displacement against temperature \
+from 100 to 290 K by X-ray diffraction: near 290 K it is 2% below that of \
+Al_sg225.ncmat and 6% above that of the force constants fitted at 80 K. \
+Near 100 K it is 7% below that of Al_sg225.ncmat, and within 1% of that \
+of the force constants fitted at 80 K."
 xmin = 2
-xmax = 400
+xmax = 900
 
 [[plot.data]]
 literature = "butt1988_al"
+element = "Al"
+
+[[plot.data]]
+literature = "chipman1960_al"
+element = "Al"
+
+[[plot.data]]
+literature = "mcdonald1967_al"
 element = "Al"
 
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "The measured spectra of aluminium we know of (e.g. \
-Kresch et al. 2008) are published only as figures."
+comment = "Measured on a polycrystal by Kresch et al. 2008 (digitised \
+from a figure), with the instrument resolution (1.2 meV) not removed, and \
+only from 8 meV (below, it was not measured). The spectrum softens by 2.5% \
+from 10 to 300 K. Al_sg225.ncmat describes the phonons at room \
+temperature."
+
+[[plot.data]]
+literature = "kresch2008_al"
+element = "Al"
+extra_temperatures = [10, 150, 525, 775]
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Measured at 300 K (80 K on request) by Stedman and Nilsson \
+1966, digitised from a figure, against the branches of the force \
+constants behind Al_sg225.ncmat (Gilat and Nicklow 1966, 300 K) and the \
+other data files. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in \
+reciprocal units of the cubic cell. At 300 K the measured energies are \
+within 1.8% (rms) of the branches of Al_sg225.ncmat, and within 3.1% of \
+those of Kresch et al., whose transverse branch is 5% low at the X \
+point."
+
+[[plot.data]]
+literature = "stedman1966_al"
+extra_temperatures = [80]
+
+[[plot.data]]
+literature = "gilat1966_al_300k"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "kresch2008_al_300k"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_datafile = "Al_sg225_kresch300.ncmat"
+
+[[plot.data]]
+literature = "gilat1966_al_80k"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_datafile = "Al_sg225_gn80.ncmat"
+extra = true
 """
 
 
@@ -253,10 +362,12 @@ gilat_moments = { 80 : ( 5.303, 5.206, 5.207, 5.335, 5.473, 5.591 ),
                   300 : ( 5.094, 5.029, 5.051, 5.201, 5.367, 5.497 ) }
 
 def table( name ):
-    # Rows of a CSV table in input/ (comment lines skipped), as floats.
+    # Rows of a CSV table in input/ (comment lines skipped), as floats (nan
+    # where empty).
     lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
     rows = list( csv.reader( r for r in lines if not r.startswith( '#' ) ) )
-    return np.array( rows[1:], dtype = float )
+    return np.array( [ [ x or 'nan' for x in r ] for r in rows[1:] ],
+                     dtype = float )
 
 def measured_lattice_cp():
     # Temperatures and lattice heat capacities (Cp - gamma T, J/(K mol))
@@ -360,6 +471,18 @@ def plot_msd( plt, cs ):
                  ms = 4, mfc = 'none', color = 'k', capsize = 3,
                  label = compare.measured( f'B={butt[0]:g}({butt[1]:g})Aa^2,'
                                            ' Butt et al. 1988' ) )
+    for ( name, t, B, dB ), mk in zip( measured_b(), ( '^', 'v' ),
+                                       strict = True ):
+        ax.errorbar( t, B / b, dB / b, fmt = mk, ms = 4, mfc = 'none',
+                     color = 'k', capsize = 2, lw = 0.8,
+                     label = compare.measured( f'{name} (digitised)' ) )
+        print( f'{name}: msd at', ' '.join(
+            f'{x:.0f}K {y / b:.5f}({e / b:.5f})' for x, y, e in zip(
+                t, B, dB, strict = True ) ), 'Aa^2' )
+        for lbl, _, msd, _, _ in cs:
+            r = np.array( [ msd( x ) for x in t ] ) / ( B / b )
+            print( f'  {lbl}: curve/measured', ' '.join(
+                f'{x:.0f}K {y:.3f}' for x, y in zip( t, r, strict = True ) ) )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( 0, 900 )
@@ -375,6 +498,27 @@ def plot_msd( plt, cs ):
                f'Theta_D(0) {theta0( shells( t ) ):.1f}K' )
     print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.5f}, Butt '
            f'et al. {butt[0] / b:.5f}({butt[1] / b:.5f}) Aa^2' )
+
+def measured_b():
+    # B (Aa^2) and its uncertainty at the temperatures of McDonald 1967 and
+    # Chipman 1960, from their Debye temperatures (Eq. 3 of McDonald, the
+    # Debye msd of NCrystal times 8 pi^2) and error bars, as (name, T, B,
+    # dB) for each.
+    out = []
+    for name, f in ( ( 'McDonald 1967', dw_neutron_file ),
+                     ( 'Chipman 1960', dw_xray_file ) ):
+        T, th, e = table( f ).T
+        if f == dw_xray_file:
+            e = np.hypot( np.where( np.isnan( e ), chipman_rel300, e ),
+                          chipman_abs )
+        b = 8 * np.pi**2
+        B = np.array( [ b * debye_msd( x, t )
+                        for x, t in zip( th, T, strict = True ) ] )
+        dB = np.array( [ 0.5 * b * ( debye_msd( x - d, t )
+                                     - debye_msd( x + d, t ) )
+                         for x, d, t in zip( th, e, T, strict = True ) ] )
+        out.append( ( name, T, B, dB ) )
+    return out
 
 def debye_msd( th, T ):
     # msd (Aa^2) at T of a Debye model with Debye temperature th (NCrystal).
@@ -444,6 +588,135 @@ def plot_debyewaller( plt, cs ):
     axs[1].set_ylabel( 'msd(T) - msd(4.2K) [Aa^2]' )
     axs[1].legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'debyewaller.svg' )
+
+def stedman():
+    # Phonon energies digitised from Fig. 2 of Stedman and Nilsson 1966:
+    # {(direction, T): (xi, E in meV)}, sorted by xi.
+    lines = ( matutils.subdir( 'input' ) / disp_file ).read_text()
+    rows = list( csv.DictReader( r for r in lines.splitlines()
+                                 if not r.startswith( '#' ) ) )
+    out = {}
+    for name, ( panel, *_ ) in directions.items():
+        for T in ( 80, 300 ):
+            r = sorted( ( float( x['xi'] ), float( x['E'] ) ) for x in rows
+                        if x['panel'] == panel and int( x['T'] ) == T )
+            x, y = zip( *r, strict = True )
+            out[name, T] = ( np.array( x ), np.array( y ) )
+    return out
+
+def bvk_branches( shells, name, xi ):
+    # Energies (meV) of the branches of a force constant model along a
+    # direction at xi: {label: array}. Each polarisation of directions is an
+    # eigenvector of the dynamical matrix there (checked), so its energy is
+    # hbar sqrt(e.D.e).
+    _, v, _, pol = directions[name]
+    rs, phis = bvk.neighbours( shells )
+    q = np.outer( xi, v )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    out = {}
+    for lbl, p in pol:
+        e = np.array( p, dtype = float ) / np.linalg.norm( p )
+        De = D @ e
+        lam = De @ e
+        assert np.allclose( De, np.outer( lam, e ), atol = 1e-9 * D.max() )
+        out[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
+    return out
+
+@functools.cache
+def dfpt_phonopy():
+    # Phonopy object of the own DFPT force constants (output/dfpt_fc.tar.xz,
+    # q-grid of scripts/dft.py).
+    with tempfile.TemporaryDirectory() as d:
+        f = matutils.subdir( 'output' ) / 'dfpt_fc.tar.xz'
+        with tarfile.open( f ) as t:
+            t.extractall( d, filter = 'data' )
+        return qe.phonopy_from_fc( d, ( 8, 8, 8 ) )
+
+def dfpt_branches( name, xi ):
+    # As bvk_branches, for the own DFPT force constants: E^2 = e.D.e, the sum
+    # over modes of |e.v|^2 E_mode^2, checked to be an eigenvalue (modes
+    # with overlap above 0.001 within 1% in E^2) beyond xi = 0.05, where the
+    # acoustic sum rule mixes modes. xi is relative to the zone of the
+    # relaxed cell of the calculation.
+    _, v, _, pol = directions[name]
+    ph = dfpt_phonopy()
+    cell = ph.primitive.cell
+    a = np.linalg.norm( cell[0] ) * 2**0.5
+    qred = np.outer( xi, v ) @ cell.T / a
+    ph.run_qpoints( qred, with_eigenvectors = True )
+    f2 = ( ph.qpoints.frequencies * 4.135667696 )**2
+    out = {}
+    for lbl, p in pol:
+        e = np.array( p, dtype = float ) / np.linalg.norm( p )
+        ov = np.abs( np.einsum( 'i,qij->qj', e,
+                                ph.qpoints.eigenvectors ) )**2
+        E2 = ( ov * f2 ).sum( axis = 1 )
+        bad = ( ov > 1e-3 ) & ( np.abs( f2 - E2[:, None] )
+                                > 0.01 * E2[:, None] )
+        assert not bad[ xi > 0.05 ].any(), name
+        out[lbl] = np.sqrt( E2 )
+    return out
+
+def dispersion_models():
+    # Label and function (direction, xi) -> branches of each candidate with
+    # force constants.
+    return [ ( compare.proposed( 'Gilat and Nicklow 1966, 300K model' ),
+              lambda n, x: bvk_branches( produce.gilat_shells( 300 ), n, x ) ),
+            ( compare.candidate( 'Kresch et al. 2008, 300K model' ),
+              lambda n, x: bvk_branches( produce.kresch_shells( 300 ), n,
+                                         x ) ),
+            ( compare.candidate( 'own DFPT (PBE)' ), dfpt_branches ),
+            ( compare.candidate( 'Gilat and Nicklow 1966, 80K model' ),
+              lambda n, x: bvk_branches( produce.gilat_shells( 80 ), n, x ) ) ]
+
+def plot_dispersion( plt ):
+    # Branches of the candidates with force constants against the energies
+    # of Stedman and Nilsson at 80 and 300K. Printed: mean and rms of
+    # measured/calculated-1 (nearest branch) by temperature and direction.
+    meas = stedman()
+    models = dispersion_models()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 4.0 ), sharey = True,
+                             layout = 'constrained', width_ratios = (
+                                 1.0, 1.0, 0.87 ) )
+    for ax, ( name, ( _, _, xmax, _ ) ) in zip( axs, directions.items(),
+                                                strict = True ):
+        xi = np.linspace( 0, xmax, 101 )
+        for ( lbl, f ), st in zip( models, compare.styles(
+                [ m[0] for m in models ] ), strict = True ):
+            for i, y in enumerate( f( name, xi ).values() ):
+                ax.plot( xi, y, label = lbl if i == 0 else None,
+                         **{ **st, 'lw' : min( st.get( 'lw', 1 ), 1.2 ) } )
+        for T, mfc in ( ( 80, 'k' ), ( 300, 'none' ) ):
+            x, y = meas[name, T]
+            ax.plot( x, y, 'o', ms = 3, mfc = mfc, color = 'k', mew = 0.7,
+                     label = compare.measured(
+                         f'Stedman and Nilsson 1966, {T}K (digitised)' ) )
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( 'xi (cubic cell)' )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, 42 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    for lbl, f in models:
+        for T in ( 80, 300 ):
+            r = {}
+            for name in directions:
+                x, y = meas[name, T]
+                c = np.array( list( f( name, x ).values() ) ).T
+                near = c[ np.arange( len( y ) ),
+                          np.argmin( np.abs( c - y[:, None] ), axis = 1 ) ]
+                r[name] = y / near - 1
+            a = np.concatenate( list( r.values() ) )
+            print( f'{lbl}: Stedman and Nilsson {T}K/curve-1 mean '
+                   f'{100 * a.mean():+.1f}% rms '
+                   f'{100 * np.sqrt( ( a**2 ).mean() ):.1f}% ({len( a )}'
+                   ' points);', ' '.join(
+                       f'{n} {100 * v.mean():+.1f}%/'
+                       f'{100 * np.sqrt( ( v**2 ).mean() ):.1f}%'
+                       for n, v in r.items() ) )
 
 def plot_heatcapacity( plt, cs ):
     # Debye temperatures of the lattice heat capacity below 25K against Berg
@@ -571,16 +844,62 @@ def epithermal():
                f'(ratio {coh / ci:.4f}), total with it instead/free-1 '
                f'{100 * ( ( tot - coh + ci ) / sfree - 1 ):+.3f}%' )
 
+def kresch_dos():
+    # DOS measured by Kresch et al. (Fig. 2): {T: (E in meV, g in 1/meV)},
+    # from dos_emin up (below, not measured).
+    a = table( dos_file )
+    out = {}
+    for T in sorted( set( a[:, 0] ) ):
+        m = a[ ( a[:, 0] == T ) & ( a[:, 1] >= dos_emin ) ]
+        out[int( T )] = ( m[:, 1], m[:, 2] )
+    return out
+
+def broadened( E, g, Em ):
+    # A VDOS (E in meV, g) at the energies Em (meV) convolved with the
+    # resolution of Kresch et al.
+    sig = kresch_sigma( Em )
+    k = np.exp( -0.5 * ( ( E[None, :] - Em[:, None] ) / sig[:, None] )**2 )
+    return np.trapezoid( k * g, E, axis = 1 ) / ( sig * np.sqrt( 2 * np.pi ) )
+
+def dos_stats( E, y ):
+    # Mean energy and the energies of the two peaks (below and above 27 meV)
+    # of a DOS y at energies E (meV).
+    return ( np.trapezoid( y * E, E ) / np.trapezoid( y, E ),
+             *( E[ np.argmax( np.where( sel, y, 0 ) ) ]
+                for sel in ( E < 27, E > 27 ) ) )
+
 def plot_vdos( plt, cs ):
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    # VDOS curves against the DOS measured by Kresch et al. at 10 and 300K.
+    # Printed, from dos_emin up: measured mean energy over that of each curve
+    # broadened by the resolution, peak energies, and the rms difference
+    # (curve scaled to the area of the data, relative to the highest value).
+    kd = kresch_dos()
+    fig, ax = plt.subplots( figsize = ( 6.4, 4.4 ), layout = 'constrained' )
     for ( lbl, ( E, g ), *_ ), st in zip( cs, compare.styles(
             [ c[0] for c in cs ] ), strict = True ):
         ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
+        for T, ( Em, gm ) in kd.items():
+            gb = broadened( 1e3 * E, g / 1e3, Em )
+            gb *= np.trapezoid( gm, Em ) / np.trapezoid( gb, Em )
+            m, *pm = dos_stats( Em, gm )
+            c, *pc = dos_stats( Em, gb )
+            d = np.sqrt( np.mean( ( gm - gb )**2 ) ) / gm.max()
+            print( f'{lbl}: Kresch et al. {T}K, mean energy above '
+                   f'{dos_emin:g} meV measured/curve {m / c:.4f}, peaks '
+                   f'measured {pm[0]:.1f}/{pm[1]:.1f} curve {pc[0]:.1f}/'
+                   f'{pc[1]:.1f} meV, rms difference {d:.3f} of the highest'
+                   ' value' )
+    for T, mk in ( ( 10, 'v' ), ( 300, 'o' ) ):
+        ax.plot( *kd[T], mk, ms = 3, mfc = 'none', color = 'k', mew = 0.6,
+                 label = compare.measured(
+                     f'Kresch et al. 2008, {T}K (digitised, with resolution)'
+                     ) )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, 45 )
     ax.set_ylim( 0, None )
-    ax.legend( frameon = False, fontsize = 7 )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
 
 def ratio( data, lbl, m, E, xs ):
@@ -667,9 +986,7 @@ def plot_xs( plt ):
 def datalib():
     # Files for ncrystal-datalib: validation plots, measured data and the
     # data files of the other candidates.
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    d.mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
+    compare.export_validation( fn, validation )
     for f in ( 'Al_sg225_gn80.ncmat', 'Al_sg225_kresch300.ncmat',
                'Al_sg225_dfpt.ncmat' ):
         compare.export_datafile( f )
@@ -748,12 +1065,131 @@ def datalib():
         'Debye-Waller factor of aluminium at 293 K, the value recommended in'
         ' Table 1 of the publication from three diffraction measurements'
         ' (Table 2), corrected for thermal diffuse scattering (with rare'
-        ' exceptions among the elements compiled). Shown as the only absolute'
-        ' value: Flinn and McManus 1963 and Nicklow and Young 1966 measured'
-        ' changes between temperatures.',
+        ' exceptions among the elements compiled).',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
                               'b_AA2' : [ butt[0] ],
                               'b_err_AA2' : [ butt[1] ] } ] )
+    datalib_digitised()
+
+def datalib_digitised():
+    # Literature data for ncrystal-datalib digitised from figures: B of
+    # McDonald 1967 and Chipman 1960, the DOS of Kresch et al. 2008 and the
+    # dispersion of Stedman and Nilsson 1966, and the branches of the force
+    # constant models (dense, labelled by polarisation).
+    def ref( authors, title, publication, year, doi ):
+        return { 'authors' : authors, 'title' : title,
+                 'publication' : publication, 'year' : year, 'doi' : doi }
+    def r4( x ):
+        return [ float( f'{v:.4g}' ) for v in x ]
+    ( _, T1, B1, dB1 ), ( _, T2, B2, dB2 ) = measured_b()
+    compare.export_literature(
+        'mcdonald1967_al', ref( [ 'D.L.McDonald' ], 'Neutron diffraction'
+                                ' study of the Debye-Waller factor for'
+                                ' aluminum', 'Acta Crystallographica 23'
+                                ' (1967) 185-191', 1967,
+                                '10.1107/S0365110X67002439' ),
+        'Debye-Waller factor B of aluminium from 300 to 860 K, measured by'
+        ' neutron diffraction (1.10 Aa) on single crystal cylinders, from the'
+        ' 004 to 620 reflexions, corrected for extinction and for thermal'
+        ' diffuse scattering. Digitised from Fig. 4 of the publication, which'
+        ' gives the Debye temperature of B (with zero-point motion), and'
+        ' converted to B with the Debye model of Eq. 3. The uncertainties are'
+        ' the error bars of the figure (7 to 10 K in the Debye temperature).',
+        'debye_waller_b', [ { 'temperatures_K' : r4( T1 ), 'b_AA2' : r4( B1 ),
+                              'b_err_AA2' : r4( dB1 ) } ],
+        internal_note = 'Digitised by a script from the page scan (marker'
+        ' midpoints of the error bars, axes from the ticks), see'
+        ' input/mcdonald1967_fig4.csv of the Al_sg225 material.' )
+    compare.export_literature(
+        'chipman1960_al', ref( [ 'D.R.Chipman' ], 'Temperature dependence of'
+                               ' the Debye temperatures of aluminum, lead, and'
+                               ' beta brass by an X-ray method', 'Journal of'
+                               ' Applied Physics 31 (1960) 2012-2015', 1960,
+                               '10.1063/1.1735487' ),
+        'Debye-Waller factor B of aluminium from 80 to 880 K, measured by'
+        ' X-ray diffraction (422 reflexion of annealed filings, Cu Ka) as'
+        ' ratios of intensities to those at 300 K, corrected for thermal'
+        ' diffuse scattering, and scaled with the Debye temperature chosen at'
+        ' 300 K (390(10) K, p. 2014). Digitised from Fig. 3 of the'
+        ' publication, which gives the Debye temperature of B (with'
+        ' zero-point motion), and converted to B with the Debye model. The'
+        ' uncertainties are the error bars of the figure (3 K at 300 K,'
+        ' where the marker hides it) and the 10 K of the absolute scale,'
+        ' added in quadrature.',
+        'debye_waller_b', [ { 'temperatures_K' : r4( T2 ), 'b_AA2' : r4( B2 ),
+                              'b_err_AA2' : r4( dB2 ) } ],
+        internal_note = 'Digitised by a script from the page scan, see'
+        ' input/chipman1960_fig3.csv of the Al_sg225 material.' )
+    kresch_ref = ref( [ 'M.Kresch', 'M.Lucas', 'O.Delaire', 'J.Y.Y.Lin',
+                        'B.Fultz' ], 'Phonons in aluminum at high'
+                      ' temperatures studied by inelastic neutron scattering',
+                      'Physical Review B 77 (2008) 024301', 2008,
+                      '10.1103/PhysRevB.77.024301' )
+    compare.export_literature(
+        'kresch2008_al', kresch_ref,
+        'Phonon density of states of aluminium at 10, 150, 300, 525 and 775 K'
+        ' from inelastic neutron scattering on a polycrystal (LRMECS,'
+        ' incident energy 59.1 meV), corrected for multiphonon and multiple'
+        ' scattering. The instrument resolution (Gaussian, 1.2 meV standard'
+        ' deviation) is not removed. Extracted from the vector graphics of'
+        ' Fig. 2 of the publication. Only from 8 meV: below, the elastic peak'
+        ' was replaced by a model.',
+        'dos', [ { 'temperature_K' : float( T ), 'energy_meV' : r4( E ),
+                   'dos' : r4( g ) } for T, ( E, g ) in kresch_dos().items() ],
+        internal_note = 'Marker centres from the PDF, see'
+        ' input/kresch2008_fig2.csv of the Al_sg225 material: the curves'
+        ' integrate to 1.000 over all energies.' )
+    sn = stedman()
+    compare.export_literature(
+        'stedman1966_al', ref( [ 'R.Stedman', 'G.Nilsson' ], 'Dispersion'
+                               ' relations for phonons in aluminum at 80 and'
+                               ' 300 K', 'Physical Review 145 (1966)'
+                               ' 492-500', 1966, '10.1103/PhysRev.145.492' ),
+        'Phonon energies of a single crystal of aluminium at 80 and 300 K'
+        ' measured by inelastic neutron scattering (triple-axis'
+        ' spectrometer), along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in'
+        ' reciprocal units of the cubic cell, all branches together.'
+        ' Digitised from Fig. 2 of the publication (no table is printed),'
+        ' converted from 1e13 rad/s. Markers drawn on the frame at the zone'
+        ' boundary are left out, as are those hidden behind others.',
+        'dispersion', [ { 'temperature_K' : float( T ), 'direction' : n,
+                          'xi' : r4( x ), 'energy_meV' : r4( y ) }
+                        for ( n, T ), ( x, y ) in sn.items() ],
+        internal_note = 'Digitised by a script from the page scan, see'
+        ' input/stedman1966_fig2.csv of the Al_sg225 material. Against the'
+        ' 80 K values printed by Stedman, Almqvist and Nilsson 1967: within'
+        ' 0.7%.' )
+    gilat_ref = ref( [ 'G.Gilat', 'R.M.Nicklow' ], 'Normal vibrations in'
+                     ' aluminum and derived thermodynamic properties',
+                     'Physical Review 143 (1966) 487-494', 1966,
+                     '10.1103/PhysRev.143.487' )
+    for ident, reference, T, shells_, what in (
+            ( 'gilat1966_al_300k', gilat_ref, 300,
+              produce.gilat_shells( 300 ), 'the 8-neighbour Born-von Karman'
+              ' model fitted by Gilat and Nicklow to the dispersion measured'
+              ' at 300 K (force constants of their Table I)' ),
+            ( 'gilat1966_al_80k', gilat_ref, 80, produce.gilat_shells( 80 ),
+              'the 8-neighbour Born-von Karman model fitted by Gilat and'
+              ' Nicklow to the dispersion measured at 80 K (force constants'
+              ' of their Table I)' ),
+            ( 'kresch2008_al_300k', kresch_ref, 300,
+              produce.kresch_shells( 300 ), 'the 8-neighbour Born-von Karman'
+              ' model fitted by Kresch et al. to the phonon density of states'
+              ' measured at 300 K (force constants of their Table II)' ) ):
+        series = []
+        for name, ( _, _, xmax, _ ) in directions.items():
+            xi = np.round( np.arange( round( 100 * xmax ) + 1 ) / 100,
+                           2 )
+            br = bvk_branches( shells_, name, xi )
+            series += [ { 'temperature_K' : float( T ), 'direction' : name,
+                          'branch' : lbl, 'xi' : [ float( v ) for v in xi ],
+                          'energy_meV' : r4( y ) } for lbl, y in br.items() ]
+        compare.export_literature(
+            ident, reference,
+            f'Phonon branches of aluminium calculated from {what}, along'
+            ' [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the'
+            ' cubic cell, at steps of 0.01 in xi.', 'dispersion', series,
+            calculated = True )
 
 def main():
     plt = plots.plt()
@@ -763,6 +1199,7 @@ def main():
     plot_heatcapacity( plt, cs )
     plot_msd( plt, cs )
     plot_debyewaller( plt, cs )
+    plot_dispersion( plt )
     entropies( cs )
     epithermal()
     bragg()

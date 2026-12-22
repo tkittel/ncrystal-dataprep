@@ -1,0 +1,27 @@
+# McDonald, Acta Cryst. 23 (1967) 185, Fig. 4 (p. 188): Theta_m of Al, the
+# Debye temperature of the Debye-Waller factor B (Eq. 3, with zero-point
+# motion), from B of Wilson plots of the 004 to 620 reflexions of single
+# crystal cylinders (neutrons, 1.10 Aa), corrected for secondary extinction
+# (Eq. 1) and for thermal diffuse scattering (Eq. 2). At 300 K, Theta_m =
+# 386 +- 10 K (p. 189). Temperatures from the 004 lattice spacing, within
+# about 5 K (p. 186). Digitised from the page scan (1-bit, 400 dpi) by a
+# script, not by eye: axes calibrated on the tick marks of the four edges of
+# the frame (interpolated between opposite edges, residuals of the linear
+# calibrations at most 2.8 K and 0.28 K), each point
+# at the midpoint of the end ticks of its error bar (0.69 K per pixel in
+# T, 0.135 K per pixel in Theta_m).
+# Columns: T (K, position in the figure), Theta_m (K), half length of the
+# error bar (K).
+T,theta,err
+296.8,388.5,10.1
+379.5,374.5,8.0
+477.9,364.1,8.4
+484.7,366.8,8.2
+553.1,358.0,7.4
+591.0,351.5,7.3
+656.1,344.3,6.7
+700.9,342.0,7.0
+735.1,339.4,7.1
+812.0,328.3,7.5
+833.0,327.5,7.2
+863.1,320.4,6.8
