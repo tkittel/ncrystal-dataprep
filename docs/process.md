@@ -164,9 +164,10 @@ decides nothing.
    - For anisotropic sites, also derive the VDOS per principal axis of the
      `uij` into `output/` (not used in the data files yet, as NCMAT has
      no format for it: keep them ready for a quick rerun once it has).
-   - When no candidate fits the measurements, an own calculation is part
-     of the work: run it without asking when it takes up to a few hours on
-     4 cores. Larger ones are left for later: note in `open.json` what is
+   - An own calculation is part of the work wherever practical, as one
+     more candidate (force constants, per-axis VDOS and dispersion on one
+     footing): run it without asking when it takes up to a few hours on 4
+     cores. Larger ones are left for later: note in `open.json` what is
      needed.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included),
@@ -256,14 +257,15 @@ decides nothing.
      publications that tabulate the same kind of data (other measurements,
      later papers, reviews), and ask for them as in "Standing rules".
      Otherwise they can be digitised from the PDF with `fetch.digitised`
-     (traced automatically, with provenance). Say so in the README, and in
-     `open.json`. Never digitise by eye.
+     (traced automatically, with provenance). For a PDF that is not open
+     access, digitise once with `digitise` outside the repository and keep
+     the points in `input/`, with provenance citing the publication. Say
+     so in the README, and in `open.json`. Never digitise by eye.
    - **Propose** only a candidate that agrees with the measurements within
-     their uncertainties, Cv above the measured Cp included. Curves spliced
-     from different sources or adjusted by hand are never the proposal:
-     ask about them in `open.json`. If no candidate agrees, say so, and
-     try an own calculation (above) before falling back to the least bad
-     one.
+     their uncertainties, Cv above the measured Cp included. If none does,
+     say so. Curves spliced from different sources or adjusted by hand are
+     a last resort: only when no single candidate agrees, and with what is
+     spliced and why explained in the README.
 
 6. **Produce** the data file with `scripts/produce.py`, using
    `NCMATComposer`, from `input/` and `output/` only. Missing composer
@@ -338,13 +340,13 @@ decides nothing.
   NCrystal itself hands its report to the manager, who reviews it and
   files it in `proposals/`. Agents never write outside their material's
   folder.
-- Tables taken from publications are transcribed with all their rows
-  and digits as printed, checked against the page images, and listed in
-  the report (publication, page, table). Check them for typos (e.g.
-  second differences of smooth columns), and say which values look odd.
-  Workers can not start subagents: the manager has every table
-  transcribed again independently and compares the two before the
-  material goes to the maintainer.
+- Tables are transcribed by Sonnet, not by workers, in two phases: the
+  worker reads the material and its publications, then stops with a list
+  of the tables it needs (publication, page, table, columns). The manager
+  has Sonnet transcribe them (all rows, digits as printed, with the values
+  it is unsure of) and checks smooth columns by second differences. The
+  worker then resumes and checks the flagged values against the page. A
+  second transcription is made only for tables that stay unclear.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   `questions` of `open.json` for the maintainer).
