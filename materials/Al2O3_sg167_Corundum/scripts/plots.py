@@ -410,6 +410,14 @@ line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap: the largest second difference along a \
 branch is under 0.1 THz, and the curves were checked by eye."
+branch_reason = "Each branch is labelled by the representation of the \
+little group of its wave vector: the characters of phonopy's irreducible \
+representations (with the phase of the glide planes removed), decomposed \
+by Table 2 of Schober et al., are integers to 3e-8 at xi 0.01 to 0.49, the \
+label is the same all along every branch, the counts per representation \
+are those of the publication, and the mapping is confirmed by the \
+polarisation of the acoustic modes and by the A1g and A2u modes named in \
+the publication."
 vdos_of_cfg = ""
 
 [[plot.data]]
@@ -419,24 +427,36 @@ line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap: the largest second difference along a \
 branch is 0.15 THz, at an avoided crossing near 19 THz, and the curves were \
 checked by eye."
+branch_reason = "Each branch is labelled by the representation of the \
+little group of its wave vector: the characters of phonopy's irreducible \
+representations (with the phase of the glide planes removed), decomposed \
+by Table 2 of Schober et al., are integers to 3e-8 at xi 0.01 to 0.49, the \
+label is the same all along every branch, the counts per representation \
+are those of the publication, and the mapping is confirmed by the \
+polarisation of the acoustic modes and by the A1g and A2u modes named in \
+the publication."
 vdos_of_datafile = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 """
 
 def export_dispersion():
-    # Literature data for the dispersion plot: Schober et al. (all branches
-    # of a direction in one series) and the dense branches of phonondb and
-    # of the Materials Project (one series per branch).
+    # Literature data for the dispersion plot: Schober et al. (one series
+    # per table, i.e. per representation of a direction) and the dense
+    # branches of phonondb and of the Materials Project (one series per
+    # branch), all labelled by representation (output/branch_labels.json).
     T = 20.0
     rows = json.loads( out( 'phonons.json' ).read_text()
                        )['phonondb']['schober']['rows']
+    labels = json.loads( out( 'branch_labels.json' ).read_text() )
     series = []
     for name, tabs in dirs.items():
-        r = sorted( ( x for x in rows if x[0] in tabs ),
-                    key = lambda x: ( x[2], x[4] ) )
-        series.append( { 'temperature_K' : T, 'direction' : name,
-                         'xi' : [ x[2] for x in r ],
-                         'frequency_THz' : [ x[4] for x in r ],
-                         'frequency_err_THz' : [ x[5] for x in r ] } )
+        for t in tabs:
+            r = sorted( ( x for x in rows if x[0] == t ),
+                        key = lambda x: ( x[2], x[4] ) )
+            series.append( { 'temperature_K' : T, 'direction' : name,
+                             'branch' : r[0][1],
+                             'xi' : [ x[2] for x in r ],
+                             'frequency_THz' : [ x[4] for x in r ],
+                             'frequency_err_THz' : [ x[5] for x in r ] } )
     compare.export_literature(
         'schober1993_al2o3', {
             'authors' : [ 'H.Schober', 'D.Strauch', 'B.Dorner' ],
@@ -447,8 +467,9 @@ def export_dispersion():
         ' by inelastic neutron scattering (triple-axis spectrometers IN1 and'
         ' IN3 at the ILL), all values of Tables 5 to 11 of the publication,'
         ' along Gamma-Z [xi,xi,xi], Gamma-A [0,xi,0] and Gamma-D [xi,0,xi]'
-        ' in reciprocal units of the rhombohedral cell (all branches of a'
-        ' direction in one series). Uncertainties as given in brackets,'
+        ' in reciprocal units of the rhombohedral cell, one series per table'
+        ' (representation of a direction, labelled with the names of Table 2'
+        ' of the publication). Uncertainties as given in brackets,'
         ' else 0.3 THz, as stated in the publication. Nothing is left out,'
         ' but the publication notes a poor wave vector resolution, which'
         ' can raise the acoustic frequencies at the smallest xi (0.05 and'
@@ -488,15 +509,21 @@ def export_dispersion():
               'mp-1143, the same calculation as the phonon spectra of the'
               ' data file Al2O3_sg167_Corundum_mp.ncmat',
               'https://next-gen.materialsproject.org/about/terms' ) ):
-        series = [ { 'direction' : name, 'xi' : b['xi'],
-                     'frequency_THz' : [ x + 0.0 for x in f ] }
-                   for name, b in d[key]['bands'].items()
-                   for f in b['branches'] ]
+        series = []
+        for name, b in d[key]['bands'].items():
+            lab = labels[key][name]
+            assert lab['same_as_phonons_json']
+            series += [ { 'direction' : name, 'branch' : bl['label'],
+                          'xi' : b['xi'],
+                          'frequency_THz' : [ x + 0.0 for x in f ] }
+                        for f, bl in zip( b['branches'], lab['branches'],
+                                          strict = True ) ]
         compare.export_literature(
             ident, ref, origin + ', along the directions of Schober et al.'
             ' 1993 (reciprocal units of the rhombohedral cell), xi in steps'
             ' of 0.01, one series per branch, followed through crossings by'
-            ' the overlap of the eigenvectors at neighbouring wave vectors.',
+            ' the overlap of the eigenvectors at neighbouring wave vectors,'
+            ' each labelled by its representation as in Schober et al.',
             'dispersion', series, terms = 'CC-BY-4.0', stated_at = stated_at,
             calculated = True )
 

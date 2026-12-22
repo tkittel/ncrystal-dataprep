@@ -144,7 +144,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.4, +1.2% | 0.1% |
 | S at 298.15K [J/(K mol atoms)] | 11.55 | 10.61 | 10.59 | 10.19 (JANAF) |
 | acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.070(14) (2.4) | Schober, 20K, 21 values |
-| optical above 8.5 THz: calculated/measured-1 (rms) | | -0.9% (1.9%) | -1.0% (3.0%) | 364 values |
+| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.9% (4.3%) | 364 values |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -262,12 +262,12 @@ divide_by 5):
   the dispersion plot.
 - dispersion (Gamma-Z, Gamma-A, Gamma-D, xi in reciprocal units of the
   rhombohedral cell, as Schober et al.): all values of Tables 5 to 11 of
-  Schober et al. (20K, `schober1993_al2o3`, one series per direction,
-  with errors), and the branches of phonondb and of the Materials Project
+  Schober et al. (20K, `schober1993_al2o3`, one series per table, i.e.
+  per representation, with errors), and the branches of phonondb and of the Materials Project
   (`togo_phonondb_mp1143_al2o3`, `materialsproject_mp1143_al2o3`, 70 kB
   each), tied to the proposed file (`vdos_of_cfg`) and to the Materials
-  Project data file. The
-  calculated branches are at steps of 0.01 in xi, followed through
+  Project data file. All series carry their representation as `branch`
+  label (see "Branch labels"). The calculated branches are at steps of 0.01 in xi, followed through
   crossings by eigenvector overlap (phonopy's band connection): the
   largest second difference along a branch is 0.09 THz (phonondb) and
   0.15 THz (MP, at an avoided crossing near 19 THz), against 0.22 and 0.28
@@ -284,6 +284,126 @@ made for the review.
 
 `ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
 files in a clone of ncrystal-datalib.
+
+## Branch labels
+
+Can each series of the dispersion plot carry a branch label, so that
+ncrystal-datalib can highlight one branch across the data sets?
+`scripts/labels.py` labels the calculated branches of both candidates,
+checks them and compares them with Schober et al. (all in
+`output/branch_labels.json`). Nothing in `results/` uses the labels yet.
+
+**Measured.** Schober et al. label every value: one table per
+representation (Tables 5 to 11), and the branch number as the column (1 to
+15). Their Table 2 defines the representations by characters. Along
+Gamma-Z the classes are E, the three-fold rotations about [xi,xi,xi] and
+the mirror planes containing [xi,xi,xi] (glides, with a translation along
+the three-fold axis): Lambda1 (1, 1, 1), Lambda2 (1, 1, -1), Lambda3 (2,
+-1, 0). Along Gamma-A they are E and the plane perpendicular to a two-fold
+axis (their Sigma-plane, Fig. 2, which holds Gamma, Z, A and D): Sigma1 (1,
+1), Sigma2 (1, -1). Gamma-D has the same two, named Sigma'1 and Sigma'2.
+Indices are rhombohedral (Bravais vectors of their Table 1). Lambda1 and
+Lambda2 have 5 branches, Lambda3 10 (doubly degenerate), the others 15. In
+all 431 values the frequency increases with the number at each xi: the
+numbers are the frequency order within the representation. Lambda1 meets
+Lambda2 at Z and Lambda3 pairs become four-fold there, Sigma1 meets Sigma2
+at A, Sigma'1 and Sigma'2 do not meet at D (so Tables 6 and 9, of Lambda2
+and Sigma2, stop at xi 0.45). Lambda1 and Lambda2, Sigma1 and Sigma2 are
+told apart by selection rules (even or odd zones of the Sigma-plane).
+Lambda3 values and close branches of one representation rest on the
+intensities of their shell models, in particular the Lambda3 pairs (3, 4),
+(5, 6), (7, 8), and discrepancies remained for Sigma1 10, 11 and Sigma2 9
+to 11. Branches
+6 to 9 of Sigma'1 and 1, 4 to 6, 10 of Sigma'2 (11 to 16 THz) were not
+measured. `input/schober1993_tables5-11.csv` uses the names of Table 2.
+
+**Calculated.** phonopy 4.14.0 names representations only at Gamma, so
+`labels.py` decomposes the characters of `run_irreps` at xi 0.01 to 0.49
+(steps of 0.01) with Table 2. Its characters of the glides carry the phase
+exp(-2 pi i q.t), removed by multiplying with exp(2 pi i q.t) (its option
+`is_little_cogroup` gives +-exp(2 pi i q.t), not real). Then all characters
+are integers within 3e-8, in both candidates. Mapping:
+
+| Schober | Point group of q, name, characters | From Gamma (phonopy) | Lowest modes at xi 0.01 (phonondb) |
+| --- | --- | --- | --- |
+| Lambda1 | 3m, A1, 1 1 1 | A1g, A2u | longitudinal acoustic |
+| Lambda2 | 3m, A2, 1 1 -1 | A2g, A1u | no acoustic, lowest 9.0 THz (measured 9.3) |
+| Lambda3 | 3m, E, 2 -1 0 | Eg, Eu | transverse acoustic |
+| Sigma1, Sigma'1 | m, A', 1 1 | A1g, A2u, Eg, Eu | two acoustic, in the Sigma-plane |
+| Sigma2, Sigma'2 | m, A'', 1 -1 | A2g, A1u, Eg, Eu | transverse acoustic along the two-fold axis |
+
+The acoustic modes fix the mapping without any phase convention: the
+calculated Sigma2 and Sigma'2 acoustic mode is polarised along the normal
+of the glide plane (|cos| 1.00), as Schober et al. state for the first
+Sigma2 branch, and the Sigma1 ones lie in the plane (|cos| 0.00). Their
+text also fits: Lambda1 branch 4 starts at the A1g Raman mode (19.35 THz
+measured, 18.82 calculated), branch 5 at the polar A2u longitudinal optical
+mode (26.13 THz infrared, 25.52 calculated). Each calculated branch gets
+its representation and its number in frequency order within it, as in the
+paper.
+
+**One-to-one check.** Both candidates have the counts of the paper in all
+three directions. Measured against calculated of the same representation
+and number (431 values):
+
+| | phonondb | MP |
+| --- | --- | --- |
+| above 8.5 THz, calculated/measured-1 (rms) | -2.3% (2.9%) | -2.9% (4.3%) |
+| largest mean difference of a branch | -0.95 THz (Lambda1 4) | -2.55 THz (Lambda1 5) |
+| values nearer another branch of the label, beyond the error (calculated times 1.025, 1.026: median measured/calculated) | 8 | 15 |
+
+Of the 8
+values of phonondb, 4 are branch 11 of Sigma1, Sigma2, Sigma'1, Sigma'2 at
+17.1 to 17.4 THz (xi 0.1, 0.15), nearer the calculated branch 10, where
+Schober et al. report discrepancies. 3 are where two measured or two
+calculated branches of the label lie within about 0.5 THz (Sigma1 4 at xi
+0.05, 8 at 0.1, 7 at 0.4). Only Sigma'2 3 at xi 0.5 (10.60 THz, nearer
+branch 4 in both candidates) may be a different branch: from xi 0.4 the
+measured branch 3 rises while the calculated one falls to 9.7 THz. MP has
+7 of these 8, and 8 more, mostly at xi 0.2 or below, where its optical
+branches are misplaced (below).
+
+**Crossings and degeneracies.** Branches of different representations
+cross (none exactly on the grid). Branches of one representation never
+touch: the smallest gap between neighbours inside the zone is 0.005 THz in
+phonondb (Sigma'1 4 and 5 at xi 0.315, minimised on a grid 100 times
+finer) and 0.015 THz in MP (Sigma'2 4 and 5 at xi 0.411), against
+characters integer to 3e-8 and a degeneracy tolerance of 1e-5 THz.
+Lambda3 pairs close in towards their four-fold degeneracy at Z (0.014 THz
+at xi 0.49). The band connection of `phonons.py` (eigenvector overlap, the
+series of the dispersion files) keeps the representation along every
+branch of both candidates. It keeps the number too, except where it goes
+straight through a narrow avoided crossing within one representation, so
+that two series swap numbers there: phonondb Sigma'1 4 and 5 at xi 0.315
+(gap 0.005 THz), MP Lambda1 2 and 3 at 0.071 (0.025), Sigma1 14 and 15 at
+0.207 (0.062), Sigma'1 13 and 14 at 0.118 (0.017), Sigma'2 4 and 5 at
+0.411 (0.015).
+
+**MP near Gamma.** Without the non-analytic term the longitudinal optical
+modes of MP stay at the transverse frequencies at Gamma (Lambda1 5 18.9
+THz, phonondb 25.5, Sigma1 15 22.0, phonondb 26.3). Its labels are exact,
+but its numbers name other modes near Gamma: Lambda1 5, Sigma1 15 and
+Sigma'1 15 are more than 2 THz below phonondb up to xi 0.24 to 0.26,
+Lambda1 3 up to 0.09, Sigma1 14 and Sigma'1 14 up to 0.13 to 0.14. At xi
+0.1 MP Sigma1 15 (22.0 THz) is the mode measured as branch 14 (22.47), and
+the measured branch 15 (26.33) has no MP counterpart. Three of the five MP
+avoided crossings above are such a low optical branch passing others of
+its representation.
+
+**Reliable:** the representation of every calculated branch at every xi,
+in both candidates, and of every measured value. Numbers: phonondb in
+frequency order everywhere, the band-connected series except two beyond
+xi 0.315 (Sigma'1 4 and 5). Not reliable: MP numbers of the top branches
+of Lambda1, Sigma1 and Sigma'1 below xi of about 0.25, and measured numbers
+of close-lying branches assigned by model intensities (above).
+
+**Used in the dispersion plot:** series are labelled by representation
+only (Lambda1, Lambda2, Lambda3, Sigma1, Sigma2, Sigma'1, Sigma'2), with
+one measured series per table. This is exact for all data, constant along
+every series, and leaves at most 15 branches to compare per direction (5
+for Lambda1, Lambda2). Branch numbers are not used: they would need the
+calculated series in frequency order within each representation, not by
+eigenvector overlap, and are wrong for MP near Gamma.
 
 ## Open issues
 

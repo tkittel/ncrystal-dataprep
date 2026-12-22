@@ -87,10 +87,12 @@ literature = "schober1993_al2o3"
 literature = "togo_phonondb_mp1143_al2o3"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is under 0.1 THz, and the curves were checked by eye."
+branch_reason = "Each branch is labelled by the representation of the little group of its wave vector: the characters of phonopy's irreducible representations (with the phase of the glide planes removed), decomposed by Table 2 of Schober et al., are integers to 3e-8 at xi 0.01 to 0.49, the label is the same all along every branch, the counts per representation are those of the publication, and the mapping is confirmed by the polarisation of the acoustic modes and by the A1g and A2u modes named in the publication."
 vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "materialsproject_mp1143_al2o3"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.15 THz, at an avoided crossing near 19 THz, and the curves were checked by eye."
+branch_reason = "Each branch is labelled by the representation of the little group of its wave vector: the characters of phonopy's irreducible representations (with the phase of the glide planes removed), decomposed by Table 2 of Schober et al., are integers to 3e-8 at xi 0.01 to 0.49, the label is the same all along every branch, the counts per representation are those of the publication, and the mapping is confirmed by the polarisation of the acoustic modes and by the A1g and A2u modes named in the publication."
 vdos_of_datafile = "Al2O3_sg167_Corundum_mp.ncmat"
