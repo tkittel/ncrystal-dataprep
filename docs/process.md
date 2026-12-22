@@ -304,9 +304,14 @@ decides nothing.
    other candidates: thin dashed, measured: black. This is for the plots
    made here, not for the website.
 
-10. **Report** to the manager (worker) or maintainer (manager): what
-   changed, the diff of the data file, plots, decisions taken, decisions
-   needed, papers wanted, proposed changes to tooling or docs.
+10. **Report** to the manager (worker) or maintainer (manager). First,
+   for each validation plot: the measured data it shows, over which
+   temperatures, and what is missing and why. Then any feature of
+   ncrystal-datalib that is needed (the maintainer asks for it). Then:
+   what changed, the diff of the data file, plots, decisions taken,
+   decisions needed, papers wanted, proposed changes to tooling or docs.
+   The manager sends this to the maintainer before building a preview of
+   the website (which takes long), not after.
    To the maintainer: one material per message, with all its facts (never
    "as reported earlier"), the plots shown in the conversation, and the
    case for the proposed VDOS made from the measurements above.
