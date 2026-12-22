@@ -245,6 +245,8 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   VDOS curves, validation) in the conversation, not just numbers: one
   material per message, all its facts in that message, and candidate
   curves labelled as in step 8 of [process.md](docs/process.md).
+- AI agents never contact other agent sessions directly. A message for
+  another agent is given to the maintainer, who passes it on.
 - AI agents: never commit anything without an explicit go-ahead. The
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).
