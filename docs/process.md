@@ -352,12 +352,18 @@ so far:
 - Every comparison a proposal rests on must be visible in the plots where
   the format allows, with measured data over the whole range where it is
   made (e.g. heat capacity from the lowest temperatures that tell the
-  candidates apart up to where the material is used). Others (e.g.
-  dispersion, per-axis displacements, oriented samples, neutron-weighted
-  spectra of compounds) go in README plots, and the `comment` of the
+  candidates apart up to where the material is used). If the plots can
+  not show a comparison the proposal rests on, propose a new kind of plot
+  to ncrystal-datalib rather than leaving it in the README only. Until
+  then (e.g. per-axis displacements, oriented samples, neutron-weighted
+  spectra of compounds) it goes in README plots, and the `comment` of the
   nearest website plot says so. An evaluation (e.g. NIST-JANAF) or a model
   does not replace measurements: if they are missing over such a range,
   ask for a paper that has them.
+- Measured phonon dispersion, where it tells candidates with force
+  constants apart: a dispersion plot with the measured points and dense
+  calculated branches of each such candidate, each followed through
+  crossings and tied to its data file.
 - Measured displacements as judged in step 5: Ueq (trace/3) per element,
   averaged over its sites by multiplicity, at all the temperatures
   measured.
