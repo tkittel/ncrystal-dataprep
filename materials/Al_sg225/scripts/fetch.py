@@ -25,7 +25,9 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, a pseudopotential for own DFT, the heat capacity
 # from the NIST-JANAF tables, EXFOR data, and tables of publications
-# (transcribed as printed, in CSV files).
+# (transcribed as printed, in CSV files). Also the provenance of points
+# digitised once from figures of publications (not open access), kept in
+# input/ as they were written.
 
 from ncdataprep import fetch
 
@@ -301,6 +303,22 @@ def tables( p ):
                terms = 'publication-values',
                note = 'values transcribed from the table' ).write_text( text )
 
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    for fn, origin, doi, fig in (
+            ( 'nicklow1966_fig4.csv', 'R. M. Nicklow and R. A. Young, Phys.'
+              ' Rev. 152 (1966) 591', '10.1103/PhysRev.152.591', 'Fig. 4' ),
+            ( 'flinn1963_fig1.csv', 'P. A. Flinn and G. M. McManus, Phys.'
+              ' Rev. 132 (1963) 2458', '10.1103/PhysRev.132.2458',
+              'Fig. 1' ) ):
+        f = p.add( fn, origin = origin, url = f'https://doi.org/{doi}',
+                   doi = doi, terms = 'publication-values',
+                   retrieved = '2026-12-22', note = (
+                       f'points digitised from {fig} (traced from the page'
+                       ' scan by a script, not by eye), see the header of'
+                       ' the file' ) )
+        assert f.exists(), f
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'Al_sg225.ncmat' )
@@ -313,6 +331,7 @@ def main():
                       '11468002', '30528002', '11361003', '30206002',
                       '41323002', '10501003' ] )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

@@ -13,6 +13,12 @@
   one by 16 to 19% below 20K, 11% at 30K, 7% at 50K and 1 to 2% at 100K.
   Near room temperature the heat capacity does not tell the candidates
   apart. A decision for the maintainer (see Open issues).
+- The slope of the msd measured by X-ray diffraction from 100 to 290K
+  (Nicklow and Young 1966, digitised from a figure) confirms both sides:
+  near 290K it is 2% below that of the proposed curve and 6% above that
+  of the 80K force constants of Gilat and Nicklow, near 100K it is that
+  of the 80K force constants (1%) and 7% below that of the proposed
+  curve.
 - The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is no longer the
   proposed file. It is close to the low temperature models (msd 0.01011).
 - Al approaches the free atom cross section from below at eV energies
@@ -74,19 +80,25 @@ Transcribed tables (`scripts/fetch.py`, provenance `publication-values`):
   from thermal expansion and compressibility at room temperature (p. 1899).
   Stated accuracy 0.1 to 0.2% above 35K, 1% at 20K, 2 to 3% at 15K.
 
-Used as before: M. Kresch et al., Phys. Rev. B 77 (2008) 024301 (force
-constants and entropies), N. M. Butt et al., Acta Cryst. A44 (1988) 396
-(B at 293K), V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441
-(msd model), NIST-JANAF (Al-001, now only as a check: its Cp is 0.3%,
-1.1% and 0.5% below Giauque and Meads at 100, 200 and 298K, its entropy at
-298.15K 0.05 J/(K mol) below), EXFOR cross sections.
+Digitised from figures (no tables exist, points traced from the page
+scans by a script, not by eye, provenance `publication-values`, method
+and checks in the headers of the files):
 
-Read, no values used: R. M. Nicklow and R. A. Young, Phys. Rev. 152
-(1966) 591, doi:10.1103/PhysRev.152.591 (X-ray Debye-Waller factors, 90 to
-350K). Their values are in figures only (Fig. 4, Theta_M' against T).
-The text says that from 100 to 300K the change of the Debye-Waller factor
-is that of the 80K model of Gilat and Nicklow with thermal expansion
-(quasiharmonic), with error bars of about 0.5 to 1%.
+- R. M. Nicklow and R. A. Young, Phys. Rev. 152 (1966) 591,
+  doi:10.1103/PhysRev.152.591: Fig. 4, Theta_M' (Debye temperature of
+  the slope (dM/dT)_V of the Debye-Waller exponent) at 100 to 290K
+  (`input/nicklow1966_fig4.csv`).
+- P. A. Flinn and G. M. McManus, Phys. Rev. 132 (1963) 2458,
+  doi:10.1103/PhysRev.132.2458: Fig. 1, X-ray Debye temperatures at 4.2,
+  77, 200, 300 and 400K (`input/flinn1963_fig1.csv`).
+
+Used as before: M. Kresch et al., Phys. Rev. B 77 (2008) 024301 (force
+constants and entropies), N. M. Butt et al., Acta Cryst. A44 (1988) 396 (B
+at 293K, from three measurements, Table 2), V. F. Sears and S. A. Shelley,
+Acta Cryst. A47 (1991) 441 (msd model), NIST-JANAF (Al-001, now only as a
+check: its Cp is 0.3%, 1.1% and 0.5% below Giauque and Meads at 100, 200
+and 298K, its entropy at 298.15K 0.05 J/(K mol) below), EXFOR cross
+sections.
 
 Misprints found: Berg Table II has a point at T = 14.581K whose Cp fits
 14.851K (digits swapped, Debye temperature 437.7K like its neighbours).
@@ -96,8 +108,10 @@ points are left out of the plots.
 
 Not checked (would add detail only): the frequency tables of Stedman and
 Nilsson 1966, the 300K dispersion of Yarnell, Warren and Koenig (Lattice
-Dynamics, 1965), the elastic constants of Kamm and Alers 1964, and the
-technical report behind Nicklow and Young.
+Dynamics, 1965), the elastic constants of Kamm and Alers 1964, the
+technical report behind Nicklow and Young, and the three measurements
+behind the B of Butt et al. (Chipman 1960, DeMarco 1967, Pathak and Shah
+1979, their Table 2).
 
 ## Structure
 
@@ -143,14 +157,79 @@ It needs no Cp - Cv correction: the entropy at T is that of the phonons at
 T (quasiharmonic). The msd is measured by Butt et al. 1988 (B=0.86(1) Aa^2
 at 293K). Sears and Shelley 1991 give 0.01019.
 
-No measured msd at other temperatures is used. Butt et al. compile values
-at 293K only. The COD entries of Al that could be fetched have no usable
-displacements: none, or those of Al refined as a side phase (Uiso 0.001,
-0.0025 and -0.0044 Aa^2). Not checked: Flinn and McManus, Phys. Rev. 132
-(1963) 2458 (X-ray Debye-Waller factors near 4K and above room
-temperature). Its stated uncertainty of the Debye temperature (3 to 4%,
-so 6 to 8% in the msd) is larger than the differences between the
-candidates at 20K (4%).
+Butt et al. compile values at 293K only. The COD entries of Al that could
+be fetched have no usable displacements: none, or those of Al refined as a
+side phase (Uiso 0.001, 0.0025 and -0.0044 Aa^2). Two X-ray studies give
+changes of the Debye-Waller factor between temperatures, in figures only
+(digitised, see Sources):
+
+- Nicklow and Young 1966 (Fig. 4): Theta_M', the Debye temperature of the
+  slope (dM/dT)_V, at 100, 120, 140, 160, 200, 240 and 290K. From
+  d(ln I)/dT of about 30 reflections up to h^2+k^2+l^2 = 108 (Mo Ka, two
+  single crystal spheres of about 0.5mm), corrected for thermal diffuse
+  scattering (4 to 7% of the slope at 290K) and for thermal expansion (Eq.
+  13, Grueneisen constant). Extinction was negligible (low and high orders
+  agree). Error bars (half the mean deviation between reflections) 0.5 to
+  0.9%, and the TDS correction could shift all points by less than 0.5%.
+  A slope has no zero-point part and no static disorder. The msd rises as
+  1/Theta_M'^2.
+- Flinn and McManus 1963 (Fig. 1): X-ray Debye temperatures of 2M (with
+  zero-point motion) at 4.2, 77, 200, 300 and 400K, from differences of
+  ln I between temperatures ((600) to (1600) of a flat single crystal, Ag
+  Kb). Theta at 4.2K was chosen by iteration, so only the changes from
+  4.2K are measured. No correction for thermal diffuse scattering or
+  extinction is stated. Error bars 2.2 to 2.4%.
+
+Theta_M' [K] of the candidates (`scripts/plots.py`: the Debye temperature
+of a Debye model with the same dmsd/dT, with NCrystal's Debye msd):
+
+| | 100K | 120K | 140K | 160K | 200K | 240K | 290K |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Nicklow and Young | 404.5(34) | 405.4(35) | 405.8(32) | 403.5(31) | 400.4(23) | 395.9(22) | 393.5(20) |
+| file | 414.2 | 413.2 | 412.8 | 412.5 | 412.4 | 412.3 | 412.2 |
+| **GN 300K (proposed)** | 389.7 | 389.5 | 389.5 | 389.5 | 389.5 | 389.6 | 389.6 |
+| own DFPT | 406.6 | 406.1 | 405.9 | 405.8 | 405.7 | 405.7 | 405.7 |
+| GN 80K | 406.8 | 406.3 | 406.1 | 406.0 | 406.0 | 405.9 | 405.9 |
+| Kresch 300K | 394.9 | 394.3 | 394.1 | 394.0 | 393.9 | 393.9 | 393.8 |
+
+- The measured Theta_M' falls by 2.7% from 100 to 290K: the phonons
+  soften. Nicklow and Young show that this is the 80K model of Gilat and
+  Nicklow with thermal expansion (their curve (b)).
+- From 100 to 160K the data agree with GN 80K and DFPT (0.0 to 0.6%,
+  within 0.8 error bars) and are 3.6 to 4.2% above GN 300K (4 to 5 error
+  bars): there the slope of GN 300K is 7 to 8% too high. The file is 2%
+  too stiff.
+- At 290K the data are 1.0% above GN 300K (2 error bars, 1.4 with the
+  shift of the TDS correction added), 3.1% below GN 80K (6 error bars),
+  3.0% below DFPT and 4.5% below the file. Kresch 300K matches (-0.1%).
+  In slopes: 2% below GN 300K, 6% above GN 80K. Independently of Butt
+  et al., this puts the msd at room temperature near the phonons at
+  300K.
+- Check of the method: at 290K the Theta_M' of GN 80K (405.9K) is the
+  high temperature limit hbar omega_-2/k of our evaluation (omega_-2 =
+  5.315e13 rad/s), 0.2% above that of Table II of Gilat and Nicklow
+  (405.1K).
+
+msd(T) - msd(4.2K) [Aa^2], Flinn and McManus with their error bars:
+
+| | 77K | 200K | 300K | 400K |
+| --- | --- | --- | --- | --- |
+| Flinn and McManus | 0.00082(12) | 0.00390(31) | 0.00624(45) | 0.01102(65) |
+| file | 0.00064 | 0.00368 | 0.00662 | 0.00967 |
+| **GN 300K (proposed)** | 0.00082 | 0.00432 | 0.00764 | 0.01107 |
+| own DFPT | 0.00071 | 0.00388 | 0.00693 | 0.01008 |
+| GN 80K | 0.00071 | 0.00387 | 0.00692 | 0.01007 |
+| Kresch 300K | 0.00076 | 0.00416 | 0.00741 | 0.01076 |
+
+Their change to 300K is 18% below GN 300K, 10% below GN 80K and 6% below
+the file, their change to 400K matches GN 300K and is 9% above GN 80K.
+Their Theta rises from 390K at 4.2K to 419K at 300K and falls to 391K at
+400K, which no softening lattice does. Without a TDS correction the
+changes at high temperatures come out low, as at 300K but not at 400K.
+They do not tell the candidates apart, and are left out of the
+validation plots of ncrystal-datalib.
+
+![Changes of the msd](results/plots/debyewaller.svg)
 
 From 20 to 300K, against Giauque and Meads (Table I, the measured points
 nearest to 20, 30, 50, 100, 200 and 300K), Cv/(Cp - gamma T), and at 200
@@ -185,13 +264,16 @@ p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
 - GN 80K fits the low temperature heat capacity of Berg within 2% (2.8
   to 21K) and is 1 to 4% low from 20 to 100K (Giauque and Meads), but
   its msd at 293K is 7% below Butt et al.
-- GN 300K fits the msd at 293K (+0.4%) and the measured entropy at 298K
-  (-0.03 J/(K mol), the file -0.62). Gilat and Nicklow found the entropy
+- GN 300K fits the msd at 293K (+0.4%), its slope near 290K (Nicklow
+  and Young 1966: 2% below) and the measured entropy at 298K (-0.03
+  J/(K mol), the file -0.62). Gilat and Nicklow found the entropy
   Debye temperature at 300K to be 386(2)K from the measured entropy and
   386K from this model (p. 493). Nicklow and Young show that the
   softening up to 300K is quasiharmonic, so a harmonic curve for the
-  phonons at 300K is a sound model there. Kresch et al. fitted their
-  300K set independently to a measured DOS, and it gives a msd 2% lower.
+  phonons at 300K is a sound model there. Near 100K their slope of the
+  msd is that of GN 80K, 7% below that of GN 300K. Kresch et al. fitted
+  their 300K set independently to a measured DOS: it gives a msd 2%
+  lower, and the slope of Nicklow and Young at 290K (-0.1% in Theta_M').
 - Against GN 300K: its heat capacity is 16 to 19% too high below 20K
   (Debye temperature 405 to 415K against 428 to 438K), and still 11% at
   30K, 7% at 50K and 1 to 2% at 100K. At 20K its msd is
@@ -252,13 +334,15 @@ favour the proposal. It lowers Bragg scattering at 293K by 10.4%, 6.4%,
 ![Cross sections](results/plots/xs.svg)
 
 The validation plots of ncrystal-datalib also compare the heat capacity
-with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up
-to 310K, with the electronic part of Phillips subtracted, and the msd with
-Butt et al. 1988. They show the files with the 80K force constants of Gilat and
-Nicklow and with own DFPT on request. The heat capacity plot stops at room
-temperature, where Cp is 4.1% above Cv. NIST-JANAF is no longer shown: it
-is an evaluation, and its four values up to 310K (100, 200, 298.15 and
-300K) are all covered by the measurements.
+with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up to
+310K, with the electronic part of Phillips subtracted, and the msd with
+Butt et al. 1988. They show the files with the 80K force constants of
+Gilat and Nicklow and with own DFPT on request. The slopes of Nicklow and
+Young 1966 have no format there yet: the `comment` of the msd plot gives
+the numbers and points to the README of the material. The heat capacity
+plot stops at room temperature, where Cp is 4.1% above Cv. NIST-JANAF is
+no longer shown: it is an evaluation, and its four values up to 310K (100,
+200, 298.15 and 300K) are all covered by the measurements.
 
 EXFOR was searched with `ncdataprep exfor '13-AL-(0|27)\(N,TOT\)' --emax 1`
 (EXFOR of 2026-09-08): the other hits are single points, resonance
@@ -284,7 +368,8 @@ neutron-electron correction.
 - Adopt the proposed VDOS (Gilat and Nicklow 300K model) for the data
   file, or the GN 80K model, or keep the digitised curve? Numbers in
   Dynamics.
-- The Debye-Waller factors of Nicklow and Young 1966 are only in a figure.
-  Digitising them would test the msd from 100 to 300K, but they measure
-  only the derivative (no zero-point part), and the text already states
-  the result.
+- The Debye-Waller data of Nicklow and Young 1966 and Flinn and McManus
+  1963 are only in figures, and were digitised (see Sources).
+- ncrystal-datalib has no format for slopes or changes of the msd between
+  temperatures, so the data of Nicklow and Young are shown only in a
+  README plot.

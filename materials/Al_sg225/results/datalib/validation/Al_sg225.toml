@@ -109,6 +109,7 @@ gamma_reference = "10.1103/PhysRev.114.676"
 kind = "msd"
 title = "displacements"
 cfg = [""]
+comment = "The displacement measured at 293K is the only absolute value shown. Nicklow and Young 1966 measured the slope of the displacement against temperature from 100 to 290K by X-ray diffraction: the phonons soften by 3% over that range, as thermal expansion predicts. Near 290K their slope is 2% below that of Al_sg225.ncmat and 6% above that of the force constants fitted at 80K. Near 100K it is 7% below that of Al_sg225.ncmat, and within 1% of that of the force constants fitted at 80K."
 xmin = 2
 xmax = 400
 

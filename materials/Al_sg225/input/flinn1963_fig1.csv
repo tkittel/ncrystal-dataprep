@@ -1,0 +1,21 @@
+# Flinn and McManus, Phys. Rev. 132 (1963) 2458, Fig. 1 (p. 2458): effective
+# X-ray Debye temperatures Theta of the Debye-Waller factor 2M (Debye model
+# with zero-point motion, p. 2458), from integrated intensities of the
+# (600) to (1600) reflections (at 200 K and above to (1200)) of a flat single
+# crystal, Ag Kb radiation. Measured are differences of ln I between
+# temperatures: Theta at 4.2 K was chosen iteratively to match the high
+# temperature values. No correction for thermal diffuse scattering or
+# extinction is stated. Digitised from the page scan (1-bit, 612 dpi) by a
+# script, not by eye: axes calibrated on the tick marks (left frame at 0 K
+# within 0.6 K), the error bars found at the temperatures stated on p.
+# 2458, each point at the midpoint of the end ticks of its bar (0.3 K per
+# pixel). Where the marker is clear of the curve (200 and 300 K) its centre
+# is within 0.3 K of that midpoint.
+# Columns: T (K, as stated), T_fig (K, position in the figure, a check),
+# Theta (K), half length of the error bar (K).
+T,T_fig,theta,err
+4.2,5.1,389.7,8.5
+77,77.6,392.5,8.5
+200,200.4,402.9,9.1
+300,300.1,419.1,10.0
+400,399.2,391.0,9.1

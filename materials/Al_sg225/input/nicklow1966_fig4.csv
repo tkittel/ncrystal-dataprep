@@ -1,0 +1,23 @@
+# Nicklow and Young, Phys. Rev. 152 (1966) 591, Fig. 4 (p. 595): Theta_M',
+# the Debye temperature of (dM/dT)_V (M the Debye-Waller exponent), from
+# d(ln I)/dT of about 30 Bragg reflections (X-ray, Mo Ka, single crystal
+# spheres of about 0.5 mm), corrected for thermal diffuse scattering and for
+# thermal expansion (Eqs. 13 and 14, with the Grueneisen constant). Error
+# bars: half the mean deviation between the reflections. The uncertainty of
+# the TDS correction would shift all points together by less than 0.5% (p.
+# 596). Digitised from the page scan (1-bit, 612 dpi) by a script, not by
+# eye: axes calibrated on the grid lines (fitted with the tilt of the scan,
+# interpolated between neighbouring lines), the error bars found at the
+# temperatures stated on p. 595, each point at the midpoint of the end
+# ticks of its bar (0.05 K per pixel). Where the marker is clear of the
+# curves (100, 160 and 240 K) its centre is within 0.15 K of that midpoint.
+# Columns: T (K, as stated), T_fig (K, position in the figure, a check),
+# Theta_M' (K), half length of the error bar (K).
+T,T_fig,theta,err
+100,99.9,404.5,3.4
+120,119.3,405.4,3.5
+140,139.4,405.8,3.2
+160,158.7,403.5,3.1
+200,200.0,400.4,2.3
+240,239.3,395.9,2.2
+290,288.8,393.5,2.0

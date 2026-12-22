@@ -24,9 +24,11 @@
 
 # Plots for the README: VDOS curves (old file, proposed curve of the 300K
 # force constants of Gilat and Nicklow 1966, other candidates), msd against
-# the measured B of Butt et al. 1988 and other models, heat capacity against
-# Berg 1968, Phillips 1959 and Giauque and Meads 1941, total cross sections
-# against EXFOR data. Also the parts of the cross section at eV energies.
+# the measured B of Butt et al. 1988 and other models, its change with
+# temperature against Nicklow and Young 1966 and Flinn and McManus 1963,
+# heat capacity against Berg 1968, Phillips 1959 and Giauque and Meads 1941,
+# total cross sections against EXFOR data. Also the parts of the cross
+# section at eV energies.
 
 import csv
 import functools
@@ -73,6 +75,14 @@ kresch_S = { 10 : 0.001, 150 : 1.628, 300 : 3.462, 525 : 5.146,
 # (measured) B of Al at 293K and its uncertainty (Aa^2).
 butt = ( 0.86, 0.01 )
 
+# Debye temperatures digitised from figures (input/, see their headers):
+# Theta_M' of the derivative of the Debye-Waller factor of Nicklow and Young
+# 1966 (Fig. 4, 100 to 290K), and the X-ray Theta of Flinn and McManus 1963
+# (Fig. 1, 4.2 to 400K, from differences of intensities between
+# temperatures).
+dw_slope_file = 'nicklow1966_fig4.csv'
+dw_change_file = 'flinn1963_fig1.csv'
+
 def shells( t ):
     c = kresch[t]
     return [ bvk.shell( ( 1, 1, 0 ), xx = c[0], xy = c[1], zz = c[2] ),
@@ -106,7 +116,10 @@ def sears_msd( T ):
 # cut-off). Heat capacity up to room temperature, the end of the
 # measurements, where Cp is 4% above Cv. NIST-JANAF is left out: an
 # evaluation, with only four values in this range, all covered by
-# measurements. The files of the other candidates are shown on request.
+# measurements. msd: Butt et al. only. The slopes of Nicklow and Young have
+# no format in ncrystal-datalib yet (README plot), and Flinn and McManus are
+# left out (no TDS correction, scatter beyond their error bars). The files
+# of the other candidates are shown on request.
 validation = f"""\
 # Validation of {fn} against measured total cross sections, heat
 # capacities, entropies and Debye-Waller factors.
@@ -232,6 +245,14 @@ gamma_reference = "10.1103/PhysRev.114.676"
 kind = "msd"
 title = "displacements"
 cfg = [""]
+comment = "The displacement measured at 293K is the only absolute value \
+shown. Nicklow and Young 1966 measured the slope of the displacement \
+against temperature from 100 to 290K by X-ray diffraction: the phonons \
+soften by 3% over that range, as thermal expansion predicts. Near 290K \
+their slope is 2% below that of Al_sg225.ncmat and 6% above that of the \
+force constants fitted at 80K. Near 100K it is 7% below that of \
+Al_sg225.ncmat, and within 1% of that of the force constants fitted at \
+80K."
 xmin = 2
 xmax = 400
 
@@ -381,6 +402,75 @@ def plot_msd( plt, cs ):
                f'Theta_D(0) {theta0( shells( t ) ):.1f}K' )
     print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.5f}, Butt '
            f'et al. {butt[0] / b:.5f}({butt[1] / b:.5f}) Aa^2' )
+
+def debye_msd( th, T ):
+    # msd (Aa^2) at T of a Debye model with Debye temperature th (NCrystal).
+    return NC.debyeIsotropicMSD( debye_temperature = th, temperature = T,
+                                 mass = mass )
+
+def slope( msd, T, d = 5.0 ):
+    # dmsd/dT (Aa^2/K) at T of a curve, with its phonon spectrum fixed.
+    return ( msd( T + d ) - msd( T - d ) ) / ( 2 * d )
+
+def theta_slope( msd, T ):
+    # Theta_M' of Nicklow and Young (Eq. 11): the Debye temperature of the
+    # Debye model with the same dmsd/dT at T (at fixed volume).
+    s = slope( msd, T )
+    return brentq( lambda th: slope( lambda t: debye_msd( th, t ), T ) - s,
+                   100, 2000 )
+
+def plot_debyewaller( plt, cs ):
+    # Changes of the msd with temperature: Theta_M' of the curves against
+    # Nicklow and Young (top), and the msd from 4.2K against that of the
+    # Theta of Flinn and McManus (bottom).
+    ny, fl = table( dw_slope_file ), table( dw_change_file )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ),
+                             layout = 'constrained' )
+    T = np.linspace( 60, 320, 27 )
+    for ( lbl, _, msd, _, _ ), st in zip( cs, compare.styles(
+            [ c[0] for c in cs ] ), strict = True ):
+        axs[0].plot( T, [ theta_slope( msd, t ) for t in T ], label = lbl,
+                     **st )
+        th = [ theta_slope( msd, t ) for t in ny[:, 0] ]
+        print( f"{lbl}: Theta_M' at", ' '.join(
+            f'{t:g}K {x:.1f}K' for t, x in zip( ny[:, 0], th, strict = True ) ),
+               '; Nicklow and Young/curve-1', ' '.join(
+                   f'{100 * ( y / x - 1 ):+.1f}%' for y, x in zip(
+                       ny[:, 2], th, strict = True ) ) )
+        axs[1].plot( np.linspace( 4.2, 420, 60 ), [
+            msd( t ) - msd( 4.2 ) for t in np.linspace( 4.2, 420, 60 ) ],
+                     label = lbl, **st )
+        print( f'{lbl}: msd(T)-msd(4.2K) at', ' '.join(
+            f'{t:g}K {msd( t ) - msd( 4.2 ):.5f}' for t in fl[1:, 0] ), 'Aa^2' )
+    axs[0].errorbar( ny[:, 0], ny[:, 2], ny[:, 3], fmt = 'o', ms = 4,
+                     mfc = 'none', color = 'k', capsize = 3, label =
+                     compare.measured( 'Nicklow and Young 1966 (Fig. 4)' ) )
+    print( 'Nicklow and Young: Theta_M\' at', ' '.join(
+        f'{t:g}K {y:.1f}({e:.1f})K' for t, _, y, e in ny ) )
+    def dmsd( th, t ):
+        return debye_msd( th, t ) - debye_msd( fl[0, 2], fl[0, 0] )
+    d = np.array( [ dmsd( th, t ) for t, _, th, _ in fl ] )
+    lo = np.array( [ dmsd( th + e, t ) for t, _, th, e in fl ] )
+    hi = np.array( [ dmsd( th - e, t ) for t, _, th, e in fl ] )
+    axs[1].errorbar( fl[:, 0], d, [ d - lo, hi - d ], fmt = 's', ms = 4,
+                     mfc = 'none', color = 'k', capsize = 3, label =
+                     compare.measured( 'Flinn and McManus 1963 (Fig. 1)' ) )
+    print( 'Flinn and McManus: msd(T)-msd(4.2K) at', ' '.join(
+        f'{t:g}K {x:.5f} ({a:.5f} to {b:.5f})' for t, x, a, b in zip(
+            fl[1:, 0], d[1:], lo[1:], hi[1:], strict = True ) ), 'Aa^2' )
+    axs[0].set_xlim( 50, 330 )
+    axs[0].set_ylim( 370, 420 )
+    axs[0].set_xlabel( 'Temperature [K]' )
+    axs[0].set_ylabel( "Debye temperature of dmsd/dT [K]\n(Theta_M' of "
+                       'Nicklow and Young)' )
+    axs[0].legend( frameon = False, fontsize = 7, ncols = 2,
+                   loc = 'lower left' )
+    axs[1].set_xlim( 0, 420 )
+    axs[1].set_ylim( 0, None )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_ylabel( 'msd(T) - msd(4.2K) [Aa^2]' )
+    axs[1].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'debyewaller.svg' )
 
 def plot_heatcapacity( plt, cs ):
     # Debye temperatures of the lattice heat capacity below 25K against Berg
@@ -681,8 +771,12 @@ def datalib():
                             ' of cubic elements', 'Acta Crystallographica A44'
                             ' (1988) 396-398', 1988,
                             '10.1107/S0108767387011929' ),
-        'Debye-Waller factor of aluminium at 293 K, the recommended value of'
-        ' Table 1 of the publication, from diffraction measurements.',
+        'Debye-Waller factor of aluminium at 293 K, the value recommended in'
+        ' Table 1 of the publication from three diffraction measurements'
+        ' (Table 2), corrected for thermal diffuse scattering (with rare'
+        ' exceptions among the elements compiled). Shown as the only absolute'
+        ' value: Flinn and McManus 1963 and Nicklow and Young 1966 measured'
+        ' changes between temperatures.',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
                               'b_AA2' : [ butt[0] ],
                               'b_err_AA2' : [ butt[1] ] } ] )
@@ -694,6 +788,7 @@ def main():
     plot_vdos( plt, cs )
     plot_heatcapacity( plt, cs )
     plot_msd( plt, cs )
+    plot_debyewaller( plt, cs )
     entropies( cs )
     epithermal()
     bragg()
