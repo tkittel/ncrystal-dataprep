@@ -27,8 +27,10 @@
 # Tanaka 2015). Also, for comparisons, in output/: the proposed file
 # (Al_sg225.ncmat), with the VDOS of the force constants fitted to the
 # dispersion measured at 300K by Gilat and Nicklow 1966, the file with that
-# of their fit at 80K (Al_sg225_gn80.ncmat), and the file with the curve of
-# own DFPT (Al_sg225_dfpt.ncmat, scripts/dft.py).
+# of their fit at 80K (Al_sg225_gn80.ncmat), the file with that of the force
+# constants Kresch et al. 2008 fitted at 300K (Al_sg225_kresch300.ncmat),
+# and the file with the curve of own DFPT (Al_sg225_dfpt.ncmat,
+# scripts/dft.py).
 
 import csv
 import functools
@@ -118,6 +120,67 @@ below the one of the measured Debye-Waller factor, B=0.86(1)Aa^2
 https://doi.org/10.1107/S0108767387011929).
 """
 
+vdos_kresch = """
+The VDOS curve was calculated for NCrystal from the force constants of
+the 8-neighbour Born-von Karman model fitted to the phonon density of
+states measured by inelastic neutron scattering at 300K, Table II of:
+
+   "Phonons in aluminum at high temperatures studied by inelastic neutron
+    scattering"
+   M. Kresch, M. Lucas, O. Delaire, J. Y. Y. Lin and B. Fultz, Phys. Rev.
+   B 77 (2008) 024301
+   https://doi.org/10.1103/PhysRevB.77.024301
+
+It describes the phonons at room temperature: the mean squared
+displacement at 293K (0.0107Aa^2) is 2% below the one of the measured
+Debye-Waller factor, B=0.86(1)Aa^2 (N. M. Butt et al., Acta Cryst. A44
+(1988) 396, https://doi.org/10.1107/S0108767387011929). The phonons are
+stiffer at low temperatures: below 20K the heat capacity of this curve is
+4 to 7% above the measured one.
+"""
+
+# M. Kresch et al., Phys. Rev. B 77 (2008) 024301, Table II: force constants
+# (N/m) of Born-von Karman models fitted to the phonon DOS measured at 10,
+# 150, 300, 525 and 775K, in the order 1xx 1xy 1zz 2xx 2yy 3xx 3xy 3yy 3yz
+# 4xx 4xy 4zz 5xx 5xy 5yy 5zz 6xx 6xy 7xx 7xy 7xz 7yy 7yz 7zz 8xx 8yy
+# (neighbours (110), (200), (211), (220), (310), (222), (321), (400) in units
+# a/2). Shells 4 to 8 are the same at 10, 150 and 300K, and not used at 525
+# and 775K.
+kresch_far = [ 0.273, -0.051, 0.324, 0.469, 0.090, 0.229, 0.199, 0.144,
+               -0.110, -0.061, 0.032, 0.016, -0.088, 0.011, -0.105, -0.536,
+               -0.117 ]
+kresch = { 10 : [ 10.112, 11.148, -1.356, 2.454, -0.532, -0.634, -0.185,
+                  -0.298, -0.149, *kresch_far ],
+           150 : [ 9.708, 10.697, -1.201, 2.408, -0.508, -0.636, -0.301,
+                   -0.183, -0.147, *kresch_far ],
+           300 : [ 9.708, 10.378, -2.059, 2.224, -0.367, -0.635, -0.294,
+                   -0.181, -0.148, *kresch_far ],
+           525 : [ 10.542, 9.232, -3.370, 1.972, -0.148, -0.707, -0.301,
+                   -0.225, -0.151, *[ 0.0 ] * 17 ],
+           775 : [ 10.112, 8.970, -3.463, 1.956, -0.144, -0.706, -0.299,
+                   -0.222, -0.151, *[ 0.0 ] * 17 ] }
+
+def kresch_shells( t ):
+    # Force constant matrices (N/m) of the model of Kresch et al. at t (K).
+    c = kresch[t]
+    return [ bvk.shell( ( 1, 1, 0 ), xx = c[0], xy = c[1], zz = c[2] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c[3], yy = c[4] ),
+             bvk.shell( ( 2, 1, 1 ), xx = c[5], xy = c[6], yy = c[7],
+                        yz = c[8] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c[9], xy = c[10], zz = c[11] ),
+             bvk.shell( ( 3, 1, 0 ), xx = c[12], xy = c[13], yy = c[14],
+                        zz = c[15] ),
+             bvk.shell( ( 2, 2, 2 ), xx = c[16], xy = c[17] ),
+             bvk.shell( ( 3, 2, 1 ), xx = c[18], xy = c[19], xz = c[20],
+                        yy = c[21], yz = c[22], zz = c[23] ),
+             bvk.shell( ( 4, 0, 0 ), xx = c[24], yy = c[25] ) ]
+
+@functools.cache
+def kresch_model( t, n = 64 ):
+    # Mesh energies and weights of the model of Kresch et al. at t (K), on an
+    # n^3 mesh (as gilat_model).
+    return bvk.mesh_energies( kresch_shells( t ), mass, 'fcc', n, n // 8, 4 )
+
 def gilat_shells( t ):
     # Force constant matrices (N/m) of the model of Gilat and Nicklow at t
     # (80 or 300K), from input/gilat1966_table1.csv (dyn/cm, components in
@@ -168,6 +231,10 @@ def main():
     E, g = bvk.curve( gilat_model( 80, 192 ) )
     matutils.write_ncmat( compose( vdos_gilat80, ( E[0], E[-1] ), g ),
                           fn.replace( '.ncmat', '_gn80.ncmat' ),
+                          where = 'output' )
+    E, g = bvk.curve( kresch_model( 300, 192 ) )
+    matutils.write_ncmat( compose( vdos_kresch, ( E[0], E[-1] ), g ),
+                          fn.replace( '.ncmat', '_kresch300.ncmat' ),
                           where = 'output' )
     egrid, dens = phonons.ncmat_vdos( matutils.subdir( 'output' )
                                       / 'vdos_qe.txt' )

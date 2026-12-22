@@ -31,7 +31,6 @@
 # section at eV energies.
 
 import csv
-import functools
 
 import bvk
 import NCrystal as NC
@@ -45,26 +44,9 @@ fn = produce.fn
 mass = produce.mass
 
 
-# M. Kresch et al., Phys. Rev. B 77 (2008) 024301, Table II: force constants
-# (N/m) of Born-von Karman models fitted to the phonon DOS measured at 10,
-# 150, 300, 525 and 775K, in the order 1xx 1xy 1zz 2xx 2yy 3xx 3xy 3yy 3yz
-# 4xx 4xy 4zz 5xx 5xy 5yy 5zz 6xx 6xy 7xx 7xy 7xz 7yy 7yz 7zz 8xx 8yy
-# (neighbours (110), (200), (211), (220), (310), (222), (321), (400) in units
-# a/2). Shells 4 to 8 are the same at 10, 150 and 300K, and not used at 525
-# and 775K.
-kresch_far = [ 0.273, -0.051, 0.324, 0.469, 0.090, 0.229, 0.199, 0.144,
-               -0.110, -0.061, 0.032, 0.016, -0.088, 0.011, -0.105, -0.536,
-               -0.117 ]
-kresch = { 10 : [ 10.112, 11.148, -1.356, 2.454, -0.532, -0.634, -0.185,
-                  -0.298, -0.149, *kresch_far ],
-           150 : [ 9.708, 10.697, -1.201, 2.408, -0.508, -0.636, -0.301,
-                   -0.183, -0.147, *kresch_far ],
-           300 : [ 9.708, 10.378, -2.059, 2.224, -0.367, -0.635, -0.294,
-                   -0.181, -0.148, *kresch_far ],
-           525 : [ 10.542, 9.232, -3.370, 1.972, -0.148, -0.707, -0.301,
-                   -0.225, -0.151, *[ 0.0 ] * 17 ],
-           775 : [ 10.112, 8.970, -3.463, 1.956, -0.144, -0.706, -0.299,
-                   -0.222, -0.151, *[ 0.0 ] * 17 ] }
+kresch = produce.kresch
+shells = produce.kresch_shells
+model = produce.kresch_model
 
 # Kresch et al., Table I: phonon entropy (kB/atom, +-0.03) from the DOS
 # measured at each temperature.
@@ -82,25 +64,6 @@ butt = ( 0.86, 0.01 )
 # temperatures).
 dw_slope_file = 'nicklow1966_fig4.csv'
 dw_change_file = 'flinn1963_fig1.csv'
-
-def shells( t ):
-    c = kresch[t]
-    return [ bvk.shell( ( 1, 1, 0 ), xx = c[0], xy = c[1], zz = c[2] ),
-             bvk.shell( ( 2, 0, 0 ), xx = c[3], yy = c[4] ),
-             bvk.shell( ( 2, 1, 1 ), xx = c[5], xy = c[6], yy = c[7],
-                        yz = c[8] ),
-             bvk.shell( ( 2, 2, 0 ), xx = c[9], xy = c[10], zz = c[11] ),
-             bvk.shell( ( 3, 1, 0 ), xx = c[12], xy = c[13], yy = c[14],
-                        zz = c[15] ),
-             bvk.shell( ( 2, 2, 2 ), xx = c[16], xy = c[17] ),
-             bvk.shell( ( 3, 2, 1 ), xx = c[18], xy = c[19], xz = c[20],
-                        yy = c[21], yz = c[22], zz = c[23] ),
-             bvk.shell( ( 4, 0, 0 ), xx = c[24], yy = c[25] ) ]
-
-@functools.cache
-def model( t ):
-    # Mesh energies and weights of the model at t (K).
-    return bvk.mesh_energies( shells( t ), mass, 'fcc', 64, 8, 4 )
 
 def sears_msd( T ):
     # msd (Aa^2) of the model of V. F. Sears and S. A. Shelley, Acta Cryst.
@@ -131,6 +94,15 @@ reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 \
 at 80K: closer to the measured heat capacity up to 100K (2% high to 4% \
 low, where Al_sg225.ncmat is 1 to 19% high), but the mean squared \
 displacement at room temperature is 7% low."
+extra = true
+
+[[datafile]]
+file = "Al_sg225_kresch300.ncmat"
+label = "force constants of Kresch et al."
+reason = "Phonons of the force constants fitted by Kresch et al. 2008 to \
+the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to \
+50K (Al_sg225.ncmat up to 19%), mean squared displacement at room \
+temperature 2% low."
 extra = true
 
 [[datafile]]
@@ -340,6 +312,9 @@ def files():
                matutils.subdir( 'input' ) / fn ),
              ( compare.proposed( 'Gilat and Nicklow 1966, 300K model' ),
                matutils.subdir( 'output' ) / fn ),
+             ( compare.candidate( 'Kresch et al. 2008, 300K model' ),
+               matutils.subdir( 'output' )
+               / fn.replace( '.ncmat', '_kresch300.ncmat' ) ),
              ( compare.candidate( 'own DFPT (PBE)' ), matutils.subdir(
                  'output' ) / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
 
@@ -354,9 +329,7 @@ def curves():
             lambda t, c = ( E, g ): compare.cv( *c, t ),
             lambda t, c = ( E, g ): compare.entropy( *c, t ) ) )
     gn80 = compare.candidate( 'Gilat and Nicklow 1966, 80K model' )
-    for lbl, Ew in ( ( gn80, produce.gilat_model( 80 ) ),
-                     ( compare.candidate( 'Kresch et al. 2008, 300K model' ),
-                       model( 300 ) ) ):
+    for lbl, Ew in ( ( gn80, produce.gilat_model( 80 ) ), ):
         c = bvk.vdos( Ew, 0.2 )
         out.append( ( lbl, c, lambda t, Ew = Ew: bvk.msd( Ew, mass, t ),
                       lambda t, Ew = Ew: mesh_cv( Ew, t ),
@@ -629,7 +602,7 @@ def plot_xs_cold( plt ):
         if t == 300:
             ax.plot( NC.ekin2wl( Ez ), xsz, 's', ms = 3, color = f'C{i}',
                      label = 'Zhitarev 1981, 295K' )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', '-.', ':' ),
                                    strict = True ):
             m = NC.load( f'{f};temp={t}K' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -660,7 +633,7 @@ def plot_xs( plt ):
             E, xs, _ = compare.exfor( s )
             ax.plot( NC.ekin2wl( E ), xs, 'o', ms = 3, color = f'C{i+2}',
                      label = lbl )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', '-.', ':' ),
                                    strict = True ):
             m = NC.load( f'{f};temp=293.15K{cfg}' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, lw = 1, color = 'k',
@@ -679,7 +652,7 @@ def plot_xs( plt ):
         t = cols['TEMP']
         ax.plot( NC.ekin2wl( E ), xs, 'o', ms = 3, color = f'C{i}',
                  label = f'Steyerl and Vonach 1972, {t:g}K' )
-        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', '-.', ':' ),
                                    strict = True ):
             m = NC.load( f'{f};temp={t}K' )
             ax.plot( wl, compare.total_xs( m, wl ), ls, lw = 1,
@@ -697,7 +670,8 @@ def datalib():
     d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
     d.mkdir( parents = True, exist_ok = True )
     ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
-    for f in ( 'Al_sg225_gn80.ncmat', 'Al_sg225_dfpt.ncmat' ):
+    for f in ( 'Al_sg225_gn80.ncmat', 'Al_sg225_kresch300.ncmat',
+               'Al_sg225_dfpt.ncmat' ):
         compare.export_datafile( f )
     def ref( authors, title, publication, year, doi ):
         return { 'authors' : authors, 'title' : title,

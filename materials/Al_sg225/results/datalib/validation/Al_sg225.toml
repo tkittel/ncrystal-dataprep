@@ -8,6 +8,12 @@ reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 at 80K
 extra = true
 
 [[datafile]]
+file = "Al_sg225_kresch300.ncmat"
+label = "force constants of Kresch et al."
+reason = "Phonons of the force constants fitted by Kresch et al. 2008 to the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to 50K (Al_sg225.ncmat up to 19%), mean squared displacement at room temperature 2% low."
+extra = true
+
+[[datafile]]
 file = "Al_sg225_dfpt.ncmat"
 label = "DFPT"
 reason = "Phonons from DFPT (PBE): heat capacity below 20K within 5% of the measured one, but the mean squared displacement at room temperature is 7% low."

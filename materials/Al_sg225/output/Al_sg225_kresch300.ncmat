@@ -1,0 +1,74 @@
+NCMAT v8
+#
+# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 933K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers,
+#     New York, Cubic closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008460
+#    https://www.crystallography.net/cod/9008460.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012428.html
+#    https://www.crystallography.net/cod/9011602.html
+#    https://www.crystallography.net/cod/9012002.html
+#    https://www.materialsproject.org/materials/mp-134
+#
+# The VDOS curve was calculated for NCrystal from the force constants of
+# the 8-neighbour Born-von Karman model fitted to the phonon density of
+# states measured by inelastic neutron scattering at 300K, Table II of:
+#
+#    "Phonons in aluminum at high temperatures studied by inelastic neutron
+#     scattering"
+#    M. Kresch, M. Lucas, O. Delaire, J. Y. Y. Lin and B. Fultz, Phys. Rev.
+#    B 77 (2008) 024301
+#    https://doi.org/10.1103/PhysRevB.77.024301
+#
+# It describes the phonons at room temperature: the mean squared
+# displacement at 293K (0.0107Aa^2) is 2% below the one of the measured
+# Debye-Waller factor, B=0.86(1)Aa^2 (N. M. Butt et al., Acta Cryst. A44
+# (1988) 396, https://doi.org/10.1107/S0108767387011929). The phonons are
+# stiffer at low temperatures: below 20K the heat capacity of this curve is
+# 4 to 7% above the measured one.
+#
+@CELL
+  cubic 4.04958
+@SPACEGROUP
+  225
+@ATOMSITES
+  Al 0 0 0
+@DYNINFO
+  element Al
+  fraction 1
+  type vdos
+  vdos_egrid 0.00029249595223053 0.039096958948148
+  vdos_density .005502043 .0144306 .0287027 .0467485 .07019822 .09719522
+     .1295961 .1661406 .2065946 .2521581 .3018803 .3559875 .4130608 .4757192
+     .5420607 .6142137 .6862686 .766135 .8489826 .9341096 1.026067 1.118107
+     1.219114 1.319705 1.425822 1.536708 1.6489 1.769326 1.887865 2.018133
+     2.143276 2.278035 2.416144 2.563711 2.715164 2.861749 3.016033 3.19157
+     3.344405 3.515089 3.685818 3.867076 4.093724 4.300794 4.471516 4.673039
+     4.904419 5.111761 5.35185 5.59268 5.874258 6.117057 6.3512 6.663601 6.964251
+     7.303144 7.501225 7.948151 8.288764 8.610071 8.963931 9.43894 9.877458
+     10.23942 10.73328 11.23398 11.78542 12.28799 12.93796 13.47601 14.21365
+     14.90021 15.68546 16.5612 17.40303 18.38978 19.5 20.62035 21.91917 23.42001
+     25.05654 26.93205 29.26118 31.88676 35.33539 40.06269 48.81796 67.11301
+     66.14724 64.4224 63.02035 62.12315 61.41222 60.7474 60.14282 59.60271
+     59.05528 58.50602 58.09453 57.53047 56.9949 56.75165 56.27669 55.80646
+     55.60604 55.42253 55.33151 55.38853 55.36724 55.64622 56.26836 57.20031
+     58.9121 63.32844 61.71468 53.74708 49.68566 46.78351 44.893 42.83966 41.36958
+     40.0604 38.76486 37.60177 36.65248 35.56759 34.8496 33.93956 33.19569
+     32.41197 31.82195 31.05537 30.42912 29.83016 29.16961 28.59698 28.02652
+     27.40075 26.73682 26.29074 25.40631 24.27311 23.81761 23.7524 23.63068
+     23.61764 23.43795 23.48263 23.30487 23.34859 23.23435 23.15175 22.98511
+     22.99114 22.92642 22.80107 22.6564 22.54627 22.36876 22.24679 22.04899
+     21.90746 21.65314 21.25199 20.9612 20.55497 20.06059 19.66305 19.98064
+     21.68768 25.73646 30.52186 36.16972 44.21874 53.96175 57.29371 60.52374
+     64.33511 68.4962 72.96256 78.59713 85.93971 70.45659 58.53631 51.75791
+     46.60999 42.13566 38.42138 35.07276 31.97459 28.91578 26.22674 23.51403
+     20.73949 18.01712 15.10177 11.88429 7.305385 2.860761 0

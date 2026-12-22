@@ -19,6 +19,14 @@
   of the 80K force constants of Gilat and Nicklow, near 100K it is that
   of the 80K force constants (1%) and 7% below that of the proposed
   curve.
+- Alternative at room temperature: the 300K force constants of Kresch et
+  al. 2008, fitted to a measured phonon DOS
+  (`output/Al_sg225_kresch300.ncmat`). Its msd at 293K is 1.6% below Butt
+  et al. (0.01072), its slope near 290K is that of Nicklow and Young
+  (0.0%), its entropy at 298K 0.13 J/(K mol) above the measured one, and
+  its heat capacity 2 to 7% high below 20K, 8% at 30 to 50K and 2% at
+  100K. Its single crystal cross section is 3.1% below that of Grabcev et
+  al. (proposed curve 2.3%). A decision for the maintainer.
 - The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is no longer the
   proposed file. It is close to the low temperature models (msd 0.01011).
 - Al approaches the free atom cross section from below at eV energies
