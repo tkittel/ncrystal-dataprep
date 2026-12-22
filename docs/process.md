@@ -374,11 +374,28 @@ so far:
   `extra`, or a further plot with its own `title`, can be clearer.
 - Other candidate data files go in as `[[datafile]]` marked extra, with a
   reason saying where they do better or worse.
-- Validation files are written for the proposed data file as final, so
-  that what the maintainer reviews is what gets published. Their texts
-  name sources (e.g. "phonondb"), never the review ("current", "old",
-  "new", "proposed"). The curves of the file being replaced appear only in
-  the builds made for the review.
+
+## Naming things
+
+Texts on the website, in READMEs, reports and messages to the maintainer
+must be clear to a reader who knows nothing of the review or of when they
+were written:
+
+- Name data files by their file names (e.g. Al_sg225.ncmat), versions by
+  their numbers (e.g. NCrystal 4.4.6), and curves and data by their source
+  (e.g. "phonondb mp-1143", "Lodziana and Parlinski 2003", "EXFOR
+  31743002").
+- Never use words whose meaning depends on when, where or by whom they are
+  read: "current", "today's", "old", "new", "now", "latest", "this file",
+  "here", "above".
+- Website texts describe the data file as published. They say nothing
+  about the review, the candidates considered or what changed. Validation
+  files are written for the proposed data file as final, so that what the
+  maintainer reviews is what gets published. The curves of the file being
+  replaced appear only in the builds made for the review.
+- In reports and messages to the maintainer, "proposed" and "replaced" are
+  fine, each with the name of what is meant (e.g. "the VDOS of phonondb
+  mp-1143, proposed for Al2O3_sg167_Corundum.ncmat").
 
 ## Before an NCrystal release
 

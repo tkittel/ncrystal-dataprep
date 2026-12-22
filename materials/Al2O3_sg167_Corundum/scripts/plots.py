@@ -311,10 +311,11 @@ validation = f"""\
 file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 label = "Materials Project"
 reason = "VDOS from the force constants of the Materials Project (PBE, \
-mp-1143), for comparison: heat capacity as this file from 60K on, lower \
-from 10 to 40K, but further from the measured phonon dispersion (no \
-non-analytic term, so the longitudinal optical modes near Gamma are too \
-low, longitudinal acoustic branch along Gamma-Z 20 to 30% soft)."
+mp-1143), for comparison: heat capacity as Al2O3_sg167_Corundum.ncmat \
+from 60K on, lower from 10 to 40K, but further from the measured phonon \
+dispersion (no non-analytic term, so the longitudinal optical modes near \
+Gamma are too low, longitudinal acoustic branch along Gamma-Z 20 to 30% \
+soft)."
 extra = true
 
 [[plot]]
@@ -387,17 +388,18 @@ cfg = [""]
 no_data_reason = "The measured spectrum of corundum we know of (Loong \
 1999) is published only as a figure."
 comment = "The phonon dispersion plot compares the calculations behind \
-the phonon spectra of this file and of the Materials Project data file \
-with measured branches."
+the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of \
+Al2O3_sg167_Corundum_mp.ncmat (Materials Project) with measured branches."
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
 comment = "Measured at 20K, against the branches of the calculations \
-behind the phonon spectra of this file (phonondb, mp-1143) and of the \
-Materials Project data file. xi is along the reciprocal vectors of the \
-rhombohedral cell, as in the measurement."
+behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, \
+mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is \
+along the reciprocal vectors of the rhombohedral cell, as in the \
+measurement."
 
 [[plot.data]]
 literature = "schober1993_al2o3"

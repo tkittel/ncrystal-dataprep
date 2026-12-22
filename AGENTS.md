@@ -236,6 +236,11 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   maintainer are about a page at most and contain everything needed,
   never "see file X": the maintainer may not be able to open files on the
   agent's machine.
+- Name things so that any reader understands them at any time: file
+  names, version numbers and sources, never "current", "today's", "old",
+  "new", "now", "latest", "this file", "here" or "above". This holds for
+  messages to the maintainer too (details in "Naming things" of
+  [process.md](docs/process.md)).
 - When reporting results to the maintainer, show the relevant plots (e.g.
   VDOS curves, validation) in the conversation, not just numbers: one
   material per message, all its facts in that message, and candidate
