@@ -164,8 +164,10 @@ decides nothing.
    - For anisotropic sites, also derive the VDOS per principal axis of the
      `uij` into `output/` (not used in the data files yet, as NCMAT has
      no format for it: keep them ready for a quick rerun once it has).
-   - Large calculations (more than about an hour on 4 cores) are left for
-     later: note in `open.json` what is needed.
+   - When no candidate fits the measurements, an own calculation is part
+     of the work: run it without asking when it takes up to a few hours on
+     4 cores. Larger ones are left for later: note in `open.json` what is
+     needed.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included),
      per element where the data allow:
@@ -190,7 +192,8 @@ decides nothing.
        sum rules).
    - NCrystal extends a VDOS below its first point as E^2. Check that this
      holds there (not for the bending modes of layered materials), and
-     start the grid low enough.
+     start the grid low enough that the part below it carries little of
+     the msd (which weighs modes as 1/E^2), not just few modes.
    - Layered materials: DFT without van der Waals terms gets the interlayer
      distance and modes badly wrong. Use a functional with them or the
      measured cell, and check the interlayer modes against measured
@@ -249,9 +252,18 @@ decides nothing.
      interest (VDOS from the velocity autocorrelation, with a
      machine-learned potential validated against DFT phonons) is an
      option. Its curves are then one more candidate, judged as above.
-   - Measured data only shown in figures can be digitised from the PDF
-     with `fetch.digitised` (traced automatically, with provenance). Say
-     so in the README, and in `open.json`. Never digitise by eye.
+   - Measured data only shown in figures: first look for other
+     publications that tabulate the same kind of data (other measurements,
+     later papers, reviews), and ask for them as in "Standing rules".
+     Otherwise they can be digitised from the PDF with `fetch.digitised`
+     (traced automatically, with provenance). Say so in the README, and in
+     `open.json`. Never digitise by eye.
+   - **Propose** only a candidate that agrees with the measurements within
+     their uncertainties, Cv above the measured Cp included. Curves spliced
+     from different sources or adjusted by hand are never the proposal:
+     ask about them in `open.json`. If no candidate agrees, say so, and
+     try an own calculation (above) before falling back to the least bad
+     one.
 
 6. **Produce** the data file with `scripts/produce.py`, using
    `NCMATComposer`, from `input/` and `output/` only. Missing composer
@@ -326,12 +338,21 @@ decides nothing.
   NCrystal itself hands its report to the manager, who reviews it and
   files it in `proposals/`. Agents never write outside their material's
   folder.
+- Tables taken from publications are transcribed with all their rows
+  and digits as printed, checked against the page images, and listed in
+  the report (publication, page, table). Check them for typos (e.g.
+  second differences of smooth columns), and say which values look odd.
+  Workers can not start subagents: the manager has every table
+  transcribed again independently and compares the two before the
+  material goes to the maintainer.
 - Never read values off figures, unless there is no other way (then
   digitise them with `fetch.digitised`, and say so in the README, and in
   `questions` of `open.json` for the maintainer).
 - A new VDOS is a decision for the maintainer. Until it is taken, the
-  data file keeps the old curves, and the proposed ones stay in
-  `output/` and in the plots and README.
+  data file in `results/` keeps the old curves, and the proposed data
+  file is `output/<name>.ncmat` (as in `materials/Al2O3_sg167_Corundum`).
+  The validation files are written for that proposed file as the data
+  file of the material, never as an extra `[[datafile]]`.
 - Every crystalline file cites its Materials Project entry. Keep existing
   references, and when a file has none, look for the matching entry (same
   compound and structure, marked `[with H->D]` and similar as for COD

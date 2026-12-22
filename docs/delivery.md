@@ -19,7 +19,10 @@ details in this repository (name the material folder).
   (`validation/README.md` and `docs/design.md` there). Files are copied
   over unchanged. A material with several plots gives each a `title`.
   Check them with `./devel/bin/ncdatalibtool check` in a copy of
-  ncrystal-datalib.
+  ncrystal-datalib. It can fail on entries there that the files make
+  obsolete (e.g. `_temporary_max_shown` in
+  `devel/pypath/ncdatalib/cli.py`): name them in the report, for the
+  agent of ncrystal-datalib.
 - **New kinds of data** (e.g. heat capacities, VDOS for comparison): data
   in `results/datalib/` and a short proposal for formats and plots in
   `docs/dataprep_proposals/<topic>.md` there, rather than changes to the code of the
