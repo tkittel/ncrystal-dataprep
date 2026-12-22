@@ -1,0 +1,16 @@
+# Chen and Trucano, Acta Cryst. A34 (1978) 979, Table 1 (p. 980): mean
+# squared displacements of graphite at 300K in the basal plane (U11) and
+# along c (U33), with the Debye temperatures of the publication. X-ray rows:
+# charge density refinements of Chen, Trucano and Stewart (Acta Cryst. A33
+# (1977) 823) on small natural single crystals, without and with extinction
+# corrections, per site. Ludsteck (1972): from his Debye temperatures of
+# 300-1150K. Young and Koppel (1965): from a model frequency spectrum fitted
+# to heat capacities. Esd in the last digits in brackets.
+# Columns: source, site, U11 (Aa^2), theta11 (K), U33 (Aa^2), theta33 (K).
+source,site,U11,theta11,U33,theta33
+Chen 1977 no extinction,C1,0.0030(2),1330(60),0.0137(4),533(8)
+Chen 1977 no extinction,C2,0.0033(2),1240(60),0.0138(4),531(8)
+Chen 1977 with extinction,C1,0.0030(2),1330(60),0.0140(3),527(6)
+Chen 1977 with extinction,C2,0.0033(1),1240(30),0.0140(3),527(6)
+Ludsteck 1972,,0.0031(6),1300(+210-110),0.0090(20),670(+100-70)
+Young and Koppel 1965,,0.0032,1266,0.0098,642

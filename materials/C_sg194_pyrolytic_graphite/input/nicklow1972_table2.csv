@@ -1,0 +1,14 @@
+# Nicklow, Wakabayashi and Smith, Phys. Rev. B 5 (1972) 4951, Table II (p.
+# 4957): force constants of the fourth-neighbour axially symmetric model
+# fitted to their phonon frequencies of pyrolytic graphite (neighbours of
+# an atom A with atoms above and below it: n = 1, 2, 3 in the basal plane at
+# a/sqrt(3), a and 2a/sqrt(3), n = 4 at c/2 along c, with a = 2.45 and
+# c = 6.70 Aa, Fig. 7), phi_r radial, phi_t tangential, with the
+# uncertainty in percent.
+# Columns: neighbour, phi_r, its uncertainty, phi_t, its uncertainty (1e5
+# dyn/cm = 100 N/m, %).
+n,phi_r,phi_r_err,phi_t,phi_t_err
+1,3.62,25,1.99,3
+2,1.33,30,-0.520,3
+3,-0.037,100,0.288,3
+4,0.058,2,0.0077,5

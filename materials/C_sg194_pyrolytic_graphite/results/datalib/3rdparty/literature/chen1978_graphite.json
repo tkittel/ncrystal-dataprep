@@ -1,0 +1,19 @@
+{
+ "id": "chen1978_graphite",
+ "reference": {
+  "authors": ["R.Chen", "P.Trucano"],
+  "title": "Comparisons of atomic thermal motions for graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
+  "publication": "Acta Crystallographica A34 (1978) 979-982",
+  "year": 1978,
+  "doi": "10.1107/S0567739478002004"
+ },
+ "origin": "Mean squared displacement (Ueq = (2 U11 + U33)/3, mean of the two sites) of C in graphite at 300 K, from the X-ray charge density refinement with extinction corrections of Chen, Trucano and Stewart (Acta Cryst. A33 (1977) 823) on small natural single crystals, as given in Table 1 of the publication (U11 0.0030 and 0.0033, U33 0.0140 Aa2). Left out: the refinement without extinction corrections (U33 2% lower), the neutron refinement of Trucano and Chen 1975 (U11 fixed, temperature not stated), and values derived from Debye temperatures.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0],
+   "msd_AA2": [0.00677]
+  }
+ ]
+}

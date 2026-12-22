@@ -1,4 +1,163 @@
 {
+ "C_sg194_pyrolytic_graphite.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-22",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "chen1978_table1.csv": {
+  "doi": "10.1107/S0567739478002004",
+  "note": "values transcribed from the table",
+  "origin": "R. Chen and P. Trucano, Acta Cryst. A34 (1978) 979",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567739478002004"
+ },
+ "cod_1200017.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "compared",
+  "origin": "Crystallography Open Database entry 1200017",
+  "retrieved": "2026-12-22",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1200017.html"
+ },
+ "cod_9000046.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "compared",
+  "origin": "Crystallography Open Database entry 9000046",
+  "retrieved": "2026-12-22",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9000046.html"
+ },
+ "cod_9008569.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "compared",
+  "origin": "Crystallography Open Database entry 9008569",
+  "retrieved": "2026-12-22",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008569.html"
+ },
+ "cod_9011577.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Trucano and Chen 1975 (neutron), structure and uij of the file",
+  "origin": "Crystallography Open Database entry 9011577",
+  "retrieved": "2026-12-22",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011577.html"
+ },
+ "desorbo1953_table1.csv": {
+  "doi": "10.1063/1.1698640",
+  "note": "values transcribed from the table",
+  "origin": "W. DeSorbo and W. W. Tyler, J. Chem. Phys. 21 (1953) 1660",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1698640"
+ },
+ "exfor_11359002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11359002",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/113/11359.json"
+ },
+ "exfor_11361002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11361002",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/113/11361.json"
+ },
+ "exfor_11782002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11782002",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/117/11782.json"
+ },
+ "exfor_13733003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 13733003",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13733.json"
+ },
+ "exfor_13761003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 13761003",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13761.json"
+ },
+ "exfor_14181002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 14181002",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/141/14181.json"
+ },
+ "exfor_21016002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21016002",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/210/21016.json"
+ },
+ "exfor_21149003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21149003",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/211/21149.json"
+ },
+ "exfor_23721003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 23721003",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/237/23721.json"
+ },
+ "exfor_23721004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 23721004",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/237/23721.json"
+ },
+ "exfor_23721005.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 23721005",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/237/23721.json"
+ },
+ "janaf_C-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "graphite",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/C-002.txt"
+ },
+ "ludsteck1972_table1.csv": {
+  "doi": "10.1107/S0567739472000130",
+  "note": "values transcribed from the table",
+  "origin": "A. Ludsteck, Acta Cryst. A28 (1972) 59",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567739472000130"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
@@ -6,5 +165,45 @@
   "retrieved": "2026-12-17",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-48"
+ },
+ "mp-48.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-48",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-48"
+ },
+ "mp-48_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (pheasy), at its relaxed cell, VDOS and uij candidate",
+  "origin": "Materials Project phonons of mp-48",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-48"
+ },
+ "nicklow1972_table2.csv": {
+  "doi": "10.1103/PhysRevB.5.4951",
+  "note": "values transcribed from the table",
+  "origin": "R. Nicklow, N. Wakabayashi and H. G. Smith, Phys. Rev. B 5 (1972) 4951",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.5.4951"
+ },
+ "nicklow1972_table3.csv": {
+  "doi": "10.1103/PhysRevB.5.4951",
+  "note": "values transcribed from the table",
+  "origin": "R. Nicklow, N. Wakabayashi and H. G. Smith, Phys. Rev. B 5 (1972) 4951",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.5.4951"
+ },
+ "trucano1975_table2.csv": {
+  "doi": "10.1038/258136a0",
+  "note": "values transcribed from the table",
+  "origin": "P. Trucano and R. Chen, Nature 258 (1975) 136",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1038/258136a0"
  }
 }
