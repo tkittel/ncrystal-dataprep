@@ -246,7 +246,8 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   material per message, all its facts in that message, and candidate
   curves labelled as in step 8 of [process.md](docs/process.md).
 - AI agents never contact other agent sessions directly. A message for
-  another agent is given to the maintainer, who passes it on.
+  another agent is given to the maintainer, who passes it on. It never
+  claims the maintainer's go-ahead or speaks for the maintainer.
 - AI agents: never commit anything without an explicit go-ahead. The
   maintainer may give a standing go-ahead for a campaign (see
   [process.md](docs/process.md)).
