@@ -286,8 +286,10 @@ decides nothing.
    `validation/README.md` of ncrystal-datalib. Choose the data as in
    "Choosing validation data" below.
 
-8. **Summary** for the website: `results/summary.md`, at most 10 lines
-   of prose shown at the top of the page of the data file. The main ideas
+8. **Summary** for the website: `results/summary.md`, one or two
+   paragraphs of prose (at most 1000 characters, about 10 lines) shown at
+   the top of the page of the data file (`compare.export_validation` puts
+   it in the validation file). The main ideas
    and decisions: where the structure, `uij` and VDOS come from, what the
    file suits and its main limits. Written as the website texts ("Naming
    things").

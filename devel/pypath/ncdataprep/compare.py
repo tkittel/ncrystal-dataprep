@@ -350,6 +350,26 @@ def export_literature( ident, reference, origin, quantity, series, *,
     f.write_text( _fmt_json( obj ) + '\n' )
     print( 'Wrote', f.relative_to( paths.repo ) )
 
+def export_validation( filename, text ):
+    # Writes validation/<name>.toml for ncrystal-datalib (text: its plots
+    # etc.), with the summary of results/summary.md at the top if there is
+    # one (one or two paragraphs, at most 1000 characters).
+    f = matutils.subdir( 'results' ) / 'summary.md'
+    if f.exists():
+        paras = [ ' '.join( p.split() ) for p in f.read_text().split( '\n\n' )
+                  if p.strip() ]
+        s = '\n\n'.join( paras )
+        if len( paras ) > 2 or len( s ) > 1000 or '"""' in s:
+            raise SystemExit( f'{f}: at most two paragraphs and 1000'
+                              f' characters (has {len( paras )} and'
+                              f' {len( s )})' )
+        v = '.'.join( NC.__version__.split( '.' )[:3] )
+        text = ( f'summary = """\n{s}\n"""\nsummary_ncrystal = "{v}"\n\n'
+                 + text )
+    out = _datalib( 'validation' ) / filename.replace( '.ncmat', '.toml' )
+    out.write_text( text )
+    print( 'Wrote', out.relative_to( paths.repo ) )
+
 def export_datafile( filename ):
     # Copies a data file in output/ to validation/datafiles/ of
     # ncrystal-datalib, for [[datafile]] in validation plots.

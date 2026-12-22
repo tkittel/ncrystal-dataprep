@@ -530,9 +530,7 @@ def export_dispersion():
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the Materials Project data file.
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    ( d / 'datafiles' ).mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
+    compare.export_validation( fn, validation )
     compare.export_datafile( fn.replace( '.ncmat', '_mp.ncmat' ) )
     export_dispersion()
     def ref( authors, title, publication, year, doi ):
