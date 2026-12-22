@@ -123,7 +123,7 @@ def changelog_patch( mats ):
         _git( 'rm', '-q', '--cached', _changelog )
         ( paths.ncsrc / _changelog ).unlink()
 
-BRANCH = 'tk_dataprep_incoming' # the delivery branch (see AGENTS.md)
+BRANCH = 'tk_dataprep_incoming' # the delivery branch, named only here
 _website = '.github/workflows/website.yml'
 _sizes = 'devel/pypath/ncdatalib/repochecks.py'
 _tmpmsg = """TEMPORARY, never adopt: no website CI on this branch

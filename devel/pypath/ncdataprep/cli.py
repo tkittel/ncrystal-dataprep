@@ -64,7 +64,8 @@ def main():
                     help = 'fetch the NCrystal sources again' )
     s.add_argument( '--versions', help = (
         'instead create build/venv-<hash>/ with the versions recorded in this'
-        ' versions_<script>.json of a material' ) )
+        ' versions_<script>.json of a material (NCrystal from'
+        ' ncrystal/ncrystal.toml, with the recorded patches)' ) )
     s = sub.add_parser( 'tools', help = ( 'install external tools (e.g. '
                                           'Quantum ESPRESSO) from '
                                           'conda-forge' ) )

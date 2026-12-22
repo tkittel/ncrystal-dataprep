@@ -3,7 +3,7 @@
 From ncrystal-dataprep. Investigations of NCrystal's built-in element data
 (`ncrystal_core/src/atomdb/NCAtomDB.cc`), one report per element, for the
 maintainer to decide on changes. The Ca and Xe changes are agreed, and are
-now in NCrystal (tk_volatile).
+now in the NCrystal development branch.
 
 | Element | Recommendation | Report |
 | --- | --- | --- |

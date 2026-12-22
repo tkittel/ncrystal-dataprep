@@ -178,8 +178,8 @@ def run( force = False ):
         d.mkdir( parents = True, exist_ok = True )
         ( d / 'ncrystal.patch' ).write_text( patch )
         ( d / 'nctest.json' ).write_text( json.dumps(
-            { 'key' : keys[m.name], 'ncrystal_commit' : commit,
-              'updated_logs' : files, 'failures' : bad }, indent = 1 ) + '\n' )
+            { 'key' : keys[m.name], 'updated_logs' : files,
+              'failures' : bad }, indent = 1 ) + '\n' )
         _commit( m.name )
         print( f'{m.name}: {len(files)} reference log(s) updated'
                + ( f', FAILURES: {" ".join(bad)}' if bad else '' ) )

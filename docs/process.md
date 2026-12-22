@@ -380,6 +380,33 @@ so far:
   "new", "proposed"). The curves of the file being replaced appear only in
   the builds made for the review.
 
+## Before an NCrystal release
+
+Everything here must be rerunnable mechanically with the NCrystal named in
+`ncrystal/ncrystal.toml`. Before an NCrystal release (e.g. 5.0.0), once its
+development has settled:
+
+1. Revisit every pin: update it, or keep it with a reason.
+   - `ncrystal/ncrystal.toml`: the NCrystal to use.
+   - `ncrystal/patches/`: drop the patches now in NCrystal.
+   - `devel/reqs/requirements.txt` (minimum versions) and
+     `devel/reqs/tools.yml` (external tools, and its review date).
+   - `old_versions` in `material.toml`: rerun with current versions, or
+     keep the reason.
+   - Fixed choices of remote data in the scripts of the materials (e.g.
+     phonondb entries, COD and Materials Project IDs, EXFOR subentries):
+     look for newer or corrected versions (see UPSTREAM_ERRORS.md).
+2. `ncdataprep setup --update` and `ncdataprep tools`, then
+   `ncdataprep run --full` (all materials, slow scripts too, which can take
+   hours) and `ncdataprep nctest`.
+3. Review `git diff`. Every change must have a known cause (new versions,
+   refetched remote data). A changed data file in `results/` is explained
+   in the README of its material, or its cause fixed. Fetched inputs
+   changed only cosmetically (e.g. the date lines of COD files) are
+   restored with `git checkout`.
+4. `ncdataprep check` passes, and the maintainer gets a report of what
+   changed and why, before the next delivery.
+
 ## Review by the manager
 
 Before committing a material: rerun its scripts (`run --full` if

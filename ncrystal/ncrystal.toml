@@ -1,5 +1,6 @@
 # The NCrystal used to produce the data files: a git repository, and a
 # branch, tag or full commit ID. "ncdataprep setup" builds it with the
-# patches in patches/ applied.
+# patches in patches/ applied. The only committed place naming a branch of
+# NCrystal (see AGENTS.md).
 repo = "https://github.com/tkittel/ncrystal"
 ref = "tk_volatile"

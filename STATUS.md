@@ -7,7 +7,7 @@ and `open.json` of each material).
 
 ## Awaiting the maintainer
 
-- `tk_dataprep_incoming` of ncrystal-datalib holds only the temporary CI
+- The delivery branch of ncrystal-datalib holds only the temporary CI
   commit until materials are signed off.
 - To do later (asked for by the maintainer): review the first header
   line of every data file (the title on the website of ncrystal-datalib)
@@ -26,7 +26,7 @@ and `open.json` of each material).
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
   are in.
-- NCrystal patches: none. All earlier ones are now in tk_volatile.
+- NCrystal patches: none. All earlier ones are now in the NCrystal development branch.
 - To do (tools): NCrystal gets heat capacity from a VDOS (`VDOSEval`) and
   new queries. Then replace our own `cv`, `entropy`, `cv_file` and
   `entropy_file` in `ncdataprep/compare.py` (used by the plots of 45

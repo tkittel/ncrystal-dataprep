@@ -162,8 +162,10 @@ def setup( *, update = False ):
 
 def setup_pinned( versions_file ):
     # Creates build/venv-<hash>/ with the Python packages and the NCrystal
-    # (commit and patches) recorded in a versions_<script>.json of a
-    # material, for rerunning it with those versions.
+    # patches recorded in a versions_<script>.json of a material, for
+    # rerunning it with those versions. NCrystal itself is the one of
+    # ncrystal/ncrystal.toml: no commit is recorded, as history may be
+    # rewritten.
     vf = paths.repo / versions_file if not str( versions_file ).startswith(
         '/' ) else versions_file
     v = json.loads( vf.read_text() )
@@ -180,10 +182,16 @@ def setup_pinned( versions_file ):
             *( f'{k}=={x}' for k, x in v['packages'].items() ) ] )
     nc = v['ncrystal']
     src = venv / 'ncrystal-src'
-    _fetch( src, nc['repo'], nc['commit'] )
+    cfg = tomllib.loads( paths.ncrystal_cfg.read_text() )
+    _fetch( src, cfg['repo'], cfg['ref'] )
     version = _install_ncrystal( venv, src, [
         ( n, _patch_by_hash( n, h ) ) for n, h in nc['patches'].items() ] )
-    st = { **nc, 'version' : version, 'pinned_from' : str(
+    if version != nc['version']:
+        print( f'WARNING: recorded with NCrystal {nc["version"]}, using'
+               f' {version}' )
+    st = { **nc, 'repo' : cfg['repo'], 'ref' : cfg['ref'],
+           'commit' : _git( src, 'rev-parse', 'HEAD', capture = True ),
+           'version' : version, 'pinned_from' : str(
         vf.relative_to( paths.repo ) if vf.is_relative_to( paths.repo )
         else vf ), 'packages_installed' : _today() }
     ( venv / 'ncdataprep_state.json' ).write_text( json.dumps( st, indent = 1 )

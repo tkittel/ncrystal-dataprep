@@ -76,7 +76,6 @@ def versions():
     return { 'python' : platform.python_version(),
              'system' : f'{platform.system()} {platform.machine()}',
              'ncrystal' : { k : nc.get(k) for k in ( 'version', 'repo',
-                                                     'ref', 'commit',
                                                      'patches' ) },
              'packages' : pkgs,
              **( { 'pinned_from' : nc['pinned_from'] }

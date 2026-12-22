@@ -170,8 +170,8 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
 ## Relation to NCrystal and ncrystal-datalib
 
 - Read the `AGENTS.md` of both repositories before working with them.
-- The NCrystal development branch (now `tk_volatile`, set in
-  `ncrystal/ncrystal.toml`) is only read: never commit to, rebase or push
+- The NCrystal development branch (set in `ncrystal/ncrystal.toml`) is
+  only read: never commit to, rebase or push
   it. Others force-push it, so a local copy can be stale or rewritten at
   any time: fetch it with a forced refspec (`git fetch origin
   +<branch>:refs/remotes/origin/<branch>`) before relying on it.
@@ -184,9 +184,8 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   discussed with the maintainer in detail and handed over for adoption:
   in `ncrystal/patches/` here when needed to make data files, and in the
   ncrystal-datalib repository (see [delivery.md](docs/delivery.md)).
-- Results go to ncrystal-datalib on the delivery branch (now
-  `tk_dataprep_incoming`, set in `devel/pypath/ncdataprep/deliver.py`,
-  rebuilt from its `main` by `ncdataprep deliver`), never on other
+- Results go to ncrystal-datalib on the delivery branch (set in
+  `devel/pypath/ncdataprep/deliver.py`, rebuilt from its `main` by `ncdataprep deliver`), never on other
   branches there.
 
 ## Conventions
@@ -204,7 +203,9 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   the ones it was made with (`output/versions_<script>.json`, and
   `output/tools_<script>.lock` for external tools), so it can be rerun with
   them (`setup --versions`, `tools --lock`, selected with
-  `$NCDATAPREP_VENV` and `$NCDATAPREP_TOOLS`). `run` refuses a `.venv/` or
+  `$NCDATAPREP_VENV` and `$NCDATAPREP_TOOLS`). NCrystal is recorded by
+  version number and patches only: it is always the one named in
+  `ncrystal/ncrystal.toml`. `run` refuses a `.venv/` or
   `build/tools/env` older than 30 days, and `check` refuses pins in
   `tools.yml` not reviewed for 90 days, and outputs made with older
   versions unless `material.toml` has an `old_versions` reason.
@@ -220,8 +221,12 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   public. Assume the maintainer can get any paper: when one is needed, ask
   for it (in `papers_wanted` of the material's `open.json`) rather than
   making do without it.
-- Never refer to commit hashes in commit messages or in texts. They only
-  appear in the version records written by `record_versions`.
+- Never put commit hashes or names of feature branches in committed files
+  or commit messages: history may be rewritten. The only exceptions are
+  the ref in `ncrystal/ncrystal.toml` and the delivery branch in
+  `deliver.py`. Everything must be rerunnable mechanically with the
+  NCrystal that `ncrystal/ncrystal.toml` names (see "Before an NCrystal
+  release" in [process.md](docs/process.md)).
 - The marker word for work-in-progress notes (as in NCrystal) is not used
   here.
 - All prose (messages to the maintainer, commit messages, READMEs, docs,
