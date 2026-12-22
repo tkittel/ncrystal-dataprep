@@ -374,6 +374,11 @@ so far:
   `extra`, or a further plot with its own `title`, can be clearer.
 - Other candidate data files go in as `[[datafile]]` marked extra, with a
   reason saying where they do better or worse.
+- Validation files are written for the proposed data file as final, so
+  that what the maintainer reviews is what gets published. Their texts
+  name sources (e.g. "phonondb"), never the review ("current", "old",
+  "new", "proposed"). The curves of the file being replaced appear only in
+  the builds made for the review.
 
 ## Review by the manager
 

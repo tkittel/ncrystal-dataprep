@@ -265,8 +265,8 @@ divide_by 5):
   Schober et al. (20K, `schober1993_al2o3`, one series per direction,
   with errors), and the branches of phonondb and of the Materials Project
   (`togo_phonondb_mp1143_al2o3`, `materialsproject_mp1143_al2o3`, 70 kB
-  each), tied to their data files with `vdos_of_datafile`. The current
-  file has digitised curves without force constants, so no branches. The
+  each), tied to the proposed file (`vdos_of_cfg`) and to the Materials
+  Project data file. The
   calculated branches are at steps of 0.01 in xi, followed through
   crossings by eigenvector overlap (phonopy's band connection): the
   largest second difference along a branch is 0.09 THz (phonondb) and
@@ -275,9 +275,12 @@ divide_by 5):
   lines. The acoustic points at xi 0.05 and 0.1 are kept, with a note on
   the wave vector resolution in their origin. This is the plot that shows
   the evidence for phonondb against MP.
-- `[[datafile]]` extra: the proposed file, as
-  `Al2O3_sg167_Corundum_phonondb.ncmat`, and the Materials Project one, as
-  `Al2O3_sg167_Corundum_mp.ncmat` (now with a full header).
+- `[[datafile]]` extra: the Materials Project file, as
+  `Al2O3_sg167_Corundum_mp.ncmat`.
+
+These files are written for the proposed data file (phonondb) as final:
+the curves of the file of NCrystal 4.4.6 are shown only in the builds
+made for the review.
 
 `ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
 files in a clone of ncrystal-datalib.

@@ -116,7 +116,7 @@ file = "Al_sg225_gn80.ncmat"
 label = "force constants at 80K"
 reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 \
 at 80K: closer to the measured heat capacity up to 100K (2% high to 4% \
-low, where the proposed curve is 1 to 19% high), but the mean squared \
+low, where the curve of this file is 1 to 19% high), but the mean squared \
 displacement at room temperature is 7% low."
 extra = true
 

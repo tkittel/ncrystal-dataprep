@@ -308,19 +308,10 @@ validation = f"""\
 # X-ray diffraction.
 
 [[datafile]]
-file = "{fn.replace( '.ncmat', '_phonondb.ncmat' )}"
-label = "phonondb"
-reason = "VDOS from phonondb (PBEsol, mp-1143), proposed: harmonic heat \
-capacity 8 to 11% above the measured one from 30 to 100K (the current \
-curves 15 to 42%), and msd of Al at room temperature 4 to 22% above the \
-X-ray values (the current curves 18 to 38%)."
-extra = true
-
-[[datafile]]
 file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 label = "Materials Project"
 reason = "VDOS from the force constants of the Materials Project (PBE, \
-mp-1143), for comparison: heat capacity as phonondb from 60K on, lower \
+mp-1143), for comparison: heat capacity as this file from 60K on, lower \
 from 10 to 40K, but further from the measured phonon dispersion (no \
 non-analytic term, so the longitudinal optical modes near Gamma are too \
 low, longitudinal acoustic branch along Gamma-Z 20 to 30% soft)."
@@ -396,17 +387,17 @@ cfg = [""]
 no_data_reason = "The measured spectrum of corundum we know of (Loong \
 1999) is published only as a figure."
 comment = "The phonon dispersion plot compares the calculations behind \
-the phonondb and Materials Project curves with measured branches."
+the phonon spectra of this file and of the Materials Project data file \
+with measured branches."
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
-comment = "Measured at 20K against the calculations behind the curves of \
-the phonondb and Materials Project data files. The curves of the current \
-file were digitised from a figure of the phonon spectra, without force \
-constants, so it has no branches here. xi is along the reciprocal vectors \
-of the rhombohedral cell, as in the measurement."
+comment = "Measured at 20K, against the branches of the calculations \
+behind the phonon spectra of this file (phonondb, mp-1143) and of the \
+Materials Project data file. xi is along the reciprocal vectors of the \
+rhombohedral cell, as in the measurement."
 
 [[plot.data]]
 literature = "schober1993_al2o3"
@@ -417,7 +408,7 @@ line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap: the largest second difference along a \
 branch is under 0.1 THz, and the curves were checked by eye."
-vdos_of_datafile = "{fn.replace( '.ncmat', '_phonondb.ncmat' )}"
+vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "materialsproject_mp1143_al2o3"
@@ -475,8 +466,8 @@ def export_dispersion():
               ' supercell of the hexagonal cell, with the non-analytic term'
               ' from Born charges), entry mp-1143,'
               f' https://mdr.nims.go.jp/datasets/{phonondb_uuid}, the same'
-              ' calculation as the phonon spectra of the data file'
-              ' Al2O3_sg167_Corundum_phonondb.ncmat',
+              ' calculation as the phonon spectra of'
+              ' Al2O3_sg167_Corundum.ncmat',
               'https://mdr.nims.go.jp/datasets/' + phonondb_uuid ),
             ( 'mp', 'materialsproject_mp1143_al2o3', {
                 'authors' : [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen',
@@ -508,13 +499,11 @@ def export_dispersion():
             calculated = True )
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, measured data and the
-    # proposed data file.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, measured data and the Materials Project data file.
     d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
     ( d / 'datafiles' ).mkdir( parents = True, exist_ok = True )
     ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
-    ( d / 'datafiles' / fn.replace( '.ncmat', '_phonondb.ncmat' ) ).write_text(
-        out( fn ).read_text() )
     compare.export_datafile( fn.replace( '.ncmat', '_mp.ncmat' ) )
     export_dispersion()
     def ref( authors, title, publication, year, doi ):
