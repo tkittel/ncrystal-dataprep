@@ -83,7 +83,8 @@ materials/<name>/
   input/          # files from others, unchanged, with input/provenance.json
   output/         # results of slow scripts (small enough to commit)
   results/        # the final data files, files for ncrystal-datalib (in
-                  # datalib/), and plots for the README (in plots/)
+                  # datalib/), summary.md for the website, and plots for
+                  # the README (in plots/)
 ```
 
 `material.toml`:
@@ -244,7 +245,7 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
 - When reporting results to the maintainer, show the relevant plots (e.g.
   VDOS curves, validation) in the conversation, not just numbers: one
   material per message, all its facts in that message, and candidate
-  curves labelled as in step 8 of [process.md](docs/process.md).
+  curves labelled as in step 9 of [process.md](docs/process.md).
 - AI agents never contact other agent sessions directly. A message for
   another agent is given to the maintainer, who passes it on. It never
   claims the maintainer's go-ahead or speaks for the maintainer.

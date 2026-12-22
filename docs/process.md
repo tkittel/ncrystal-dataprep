@@ -168,7 +168,8 @@ decides nothing.
      more candidate (force constants, per-axis VDOS and dispersion on one
      footing): run it without asking when it takes up to a few hours on 4
      cores. Larger ones are left for later: note in `open.json` what is
-     needed.
+     needed. It is judged against the measurements like every other
+     candidate, and never preferred for being our own.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included),
      per element where the data allow:
@@ -285,7 +286,13 @@ decides nothing.
    `validation/README.md` of ncrystal-datalib. Choose the data as in
    "Choosing validation data" below.
 
-8. **README** of the material, sections: Summary (what changed and why,
+8. **Summary** for the website: `results/summary.md`, at most 10 lines
+   of prose shown at the top of the page of the data file. The main ideas
+   and decisions: where the structure, `uij` and VDOS come from, what the
+   file suits and its main limits. Written as the website texts ("Naming
+   things").
+
+9. **README** of the material, sections: Summary (what changed and why,
    in a few lines), Review of the existing file, Sources, Structure,
    Dynamics, Validation, Open issues. Plots as SVG (small) or PNG.
    Curves of VDOS candidates (in VDOS, msd and heat capacity plots) are
@@ -297,7 +304,7 @@ decides nothing.
    other candidates: thin dashed, measured: black. This is for the plots
    made here, not for the website.
 
-9. **Report** to the manager (worker) or maintainer (manager): what
+10. **Report** to the manager (worker) or maintainer (manager): what
    changed, the diff of the data file, plots, decisions taken, decisions
    needed, papers wanted, proposed changes to tooling or docs.
    To the maintainer: one material per message, with all its facts (never
