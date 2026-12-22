@@ -6,11 +6,6 @@
    "need": "tables of the dispersion or the Born-von Karman force constants, for a VDOS curve to replace the Debye model"
   },
   {
-   "search": "Wyckoff 1963 Crystal Structures",
-   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed., Interscience, New York (1963)",
-   "need": "the source of a=5.025 Aa at 300K of Ba (COD 9008529, the cell of the file), 0.24% larger than Hirst et al. 1956 (5.013 Aa)"
-  },
-  {
    "search": "Neutron scattering lengths and cross sections of the barium isotopes, Koester Knopf Waschkowski",
    "publication": "L. Koester, K. Knopf and W. Waschkowski, \"Neutron scattering lengths and cross sections of the barium isotopes\", Z. Phys. A 322 (1985) 105-113, https://doi.org/10.1007/BF01412022",
    "need": "any epithermal total or free scattering cross section of natural Ba (EXFOR 21992 has only isotopes), to test the Ba scattering cross section of NCrystal: the natural Ba sets in EXFOR (Havens 1952, Bollinger 1958) are 1.8 to 3.9 times too high for pure Ba",
