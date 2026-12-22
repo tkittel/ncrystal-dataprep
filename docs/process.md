@@ -330,9 +330,17 @@ decides nothing.
   [FILE_NAMES.md](../FILE_NAMES.md).
 - Mistakes found in COD, AMCSD, Materials Project or other sources go into
   [UPSTREAM_ERRORS.md](../UPSTREAM_ERRORS.md), with the evidence.
-- Papers we need but do not have go into `papers_wanted` of the
-  material's `open.json`, with what we need from them. Meanwhile, go on
-  with what is possible.
+- Papers we need but do not have: first look for a legal free copy and
+  download it (open-access article, arXiv, OSTI and other government
+  reports, NIST J. Res., e-periodica, an author manuscript on a university
+  page), into the scratch folder, never into this repository. No shadow
+  libraries, no bulk downloads from publishers. Only papers with no such
+  copy go into `papers_wanted` of the material's `open.json`, with what we
+  need from them. Meanwhile, go on with what is possible.
+- Search for measurements of every quantity that is plotted, over the
+  whole range of temperatures and energies of the plots, in the
+  literature (Crossref, OpenAlex) and EXFOR, not only in the papers at
+  hand.
 - A publication used but not read, or used only as quoted by others,
   always gets an entry in `papers_wanted`. The README may explain it, but
   never instead of the entry.

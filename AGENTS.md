@@ -219,9 +219,10 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
 - Papers (PDFs) are never committed: they are only used to check things.
   Cite the publication itself (authors, journal, year, DOI), never where a
   copy, notes or extracted tables are kept, nor anything else that is not
-  public. Assume the maintainer can get any paper: when one is needed, ask
-  for it (in `papers_wanted` of the material's `open.json`) rather than
-  making do without it.
+  public. When a paper is needed, download a legal free copy if there is
+  one (outside this repository), else ask the maintainer for it (in
+  `papers_wanted` of the material's `open.json`) rather than making do
+  without it.
 - Never put commit hashes or branch names in commit messages or committed
   files, as history may be rewritten. The only places a branch name is
   written are the files that set it: `ncrystal/ncrystal.toml` (the
