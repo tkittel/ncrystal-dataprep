@@ -1,22 +1,18 @@
 # Validation of C_sg194_pyrolytic_graphite.ncmat against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
-# the heat capacity and the displacements from X-ray diffraction.
-
-[[datafile]]
-file = "C_sg194_pyrolytic_graphite_hybrid.ncmat"
-label = "Nicklow model below 20 meV"
-reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their measured phonons) below 20 meV and of ENDF/B-VIII.0 above 40 meV: heat capacity closer to the measurements below 50K and msd at 300K as measured by X-ray diffraction, but above the measured heat capacity at 50 to 300K."
+# the heat capacity, the displacements from X-ray diffraction and the
+# phonons measured by inelastic neutron scattering.
 
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_nicklow.ncmat"
 label = "Nicklow model"
-reason = "VDOS of the force model of Nicklow et al. 1972, for comparison: heat capacity close to the measurements below 50K, but 13% low at 300K (in-plane modes too stiff)."
+reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their measured phonons), for comparison: interlayer modes as measured and heat capacity within 14% of the measurements below 50K, but 13.7% low at 300K (in-plane modes too stiff)."
 extra = true
 
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_mp.ncmat"
 label = "Materials Project"
-reason = "VDOS from the force constants of mp-48 of the Materials Project (PBE, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer modes far too soft (heat capacity 40 to 70% high at 15 to 30K)."
+reason = "VDOS from the force constants of mp-48 of the Materials Project (PBE, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer modes far too soft (heat capacity 40 to 70% high at 13 to 30K)."
 extra = true
 
 [[plot]]
@@ -28,7 +24,7 @@ xmin = 3e-4
 xmax = 3e-3
 ymin = 0.2
 ymax = 10
-comment = "Measured minus calculated is about 0.3 to 0.4 barn at all temperatures, so the rise with temperature (inelastic scattering) is described, and the excess is not: small angle scattering from pores and coherent inelastic effects are candidates. Above 1.6 meV the measurement already shows the first Bragg edge, smeared by its resolution."
+comment = "Measured minus calculated is about 0.2 to 0.5 barn at all temperatures, so the rise with temperature (inelastic scattering) is described, and the excess is not: small angle scattering from pores and coherent inelastic effects are candidates. Above 1.6 meV the measurement already shows the first Bragg edge, smeared by its resolution."
 
 [[plot.data]]
 exfor = "11782002"
@@ -96,7 +92,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite."
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite, up to 300K. The phonon spectrum of the data file gives a Cv 5 to 13% above the measured Cp from 25 to 70K and 1.5 to 5% above from 75 to 300K (where the points scatter by about 2%): it is somewhat too soft there."
 xmin = 10
 xmax = 300
 
@@ -111,7 +107,7 @@ title = "displacements"
 cfg = [""]
 xmin = 5
 xmax = 1000
-comment = "Ueq of the X-ray refinement at 300K. Graphite is very anisotropic (U33 about 4.5 times U11 at 300K): the README of the material in ncrystal-dataprep compares U11 and U33 separately, also with changes measured up to 2150K."
+comment = "Ueq of the X-ray refinement at 293K. Graphite is very anisotropic (U33 about 4.5 times U11 at 293K): the README of the material in ncrystal-dataprep compares U11 and U33 separately, also with changes measured up to 2150K."
 
 [[plot.data]]
 literature = "chen1978_graphite"
@@ -121,25 +117,36 @@ element = "C"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured spectrum of graphite was checked: the dispersion plot compares the calculations with the measured slopes of the acoustic branches."
+no_data_reason = "No measured spectrum of graphite with tabulated values is known to us: the dispersion plot compares the calculation behind the spectrum with the measured phonons."
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-comment = "The phonons measured by Nicklow et al. 1972 are only in a figure: shown are the branches of their force model fitted to them, of mp-48 (Materials Project), and the slopes of the acoustic branches near Gamma from the measured elastic constants. mp-48 has the c axis 5% too long and the interlayer modes much too soft."
+comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima (the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too long and the interlayer modes much too soft."
+
+[[plot.data]]
+literature = "nicklow1972_graphite"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_graphite"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap, checked by eye."
+vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "nicklow1972_graphite_model"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap, checked by eye."
 vdos_of_datafile = "C_sg194_pyrolytic_graphite_nicklow.ncmat"
+extra = true
 
 [[plot.data]]
 literature = "materialsproject_mp48_graphite"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap, checked by eye."
 vdos_of_datafile = "C_sg194_pyrolytic_graphite_mp.ncmat"
+extra = true
 
 [[plot.data]]
 literature = "nicklow1972_graphite_sound"

@@ -25,11 +25,12 @@
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (also per axis), heat capacity against DeSorbo and Tyler (1953) and
 # NIST-JANAF, displacements per axis against X-ray and neutron diffraction,
-# phonon dispersion of the force model of Nicklow et al. (1972) and of the
-# Materials Project, total cross sections against EXFOR. Also a check of
-# the uij with independent structure factors, and the files for
-# ncrystal-datalib.
+# phonon dispersion of the candidates with force constants against the
+# phonons measured by Nicklow et al. (1972, digitised from their Fig. 6),
+# total cross sections against EXFOR. Also a check of the uij with
+# independent structure factors, and the files for ncrystal-datalib.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -40,9 +41,7 @@ from produce import fn
 from ncdataprep import compare, matutils, plots, review
 
 OLD = compare.old( 'ENDF/B-VIII.0 crystalline graphite' )
-NEW = compare.proposed( f'Nicklow et al. 1972 model below '
-                        f'{produce.E1*1e3:g} meV, ENDF/B-VIII.0 above '
-                        f'{produce.E2*1e3:g} meV' )
+NEW = compare.proposed( 'own DFPT, LDA (Quantum ESPRESSO)' )
 NICK = compare.candidate( 'force model of Nicklow et al. 1972' )
 MP = compare.candidate( 'Materials Project mp-48 (PBE, pheasy)' )
 cifs = ( ( 'COD 9011577 (Trucano 1975, neutron)', 'cod_9011577.cif' ),
@@ -60,7 +59,7 @@ def out( f ):
 def dyn():
     # (label, file) of the VDOS candidates.
     return ( ( OLD, matutils.subdir( 'results' ) / fn ),
-             ( NEW, out( fn.replace( '.ncmat', '_hybrid.ncmat' ) ) ),
+             ( NEW, out( fn ) ),
              ( NICK, out( fn.replace( '.ncmat', '_nicklow.ncmat' ) ) ),
              ( MP, out( fn.replace( '.ncmat', '_mp.ncmat' ) ) ) )
 
@@ -105,7 +104,8 @@ def plot_vdos():
     ins.set_xlim( 0, 30 )
     ins.set_ylim( 0, 6 )
     ins.tick_params( labelsize = 6 )
-    for key, lbl, c in ( ( 'nicklow', 'force model of Nicklow et al.', 'C0' ),
+    for key, lbl, c in ( ( 'dfpt', 'own DFPT', 'C3' ),
+                         ( 'nicklow', 'force model of Nicklow et al.', 'C0' ),
                          ( 'mp', 'mp-48', 'C2' ) ):
         E, cur = review.read_curves( out( f'vdos_{key}.txt' ) )
         axs[1].plot( 1e3 * E, cur['C_c'], color = c, lw = 1,
@@ -153,6 +153,8 @@ def plot_heatcapacity():
     axs[0].fill_between( [ 12, 30, 60, 310 ], [ -3, -3, -0.1, -0.1 ],
                          [ 3, 3, 0.1, 0.1 ], color = '0.85', lw = 0 )
     axs[0].set_xscale( 'log' )
+    axs[0].set_xticks( [ 20, 50, 100, 200 ], [ '20', '50', '100', '200' ] )
+    axs[0].set_xticks( [], minor = True )
     axs[0].set_xlim( 12, 310 )
     axs[0].set_ylim( -50, 70 )
     axs[0].set_ylabel( 'Cv / Cp - 1 [%]' )
@@ -188,7 +190,7 @@ def ludsteck():
 
 def plot_msd():
     # U11 and U33 of the force models (phonopy) and of the data files (msd
-    # of the VDOS with the measured shape), against the X-ray values at 300K
+    # of the VDOS with the measured shape), against the X-ray values at 293K
     # and the changes from 300K measured by Ludsteck (added to them).
     plt = plots.plt()
     fig, axs = plt.subplots( 1, 2, figsize = ( 7.6, 4.8 ),
@@ -203,7 +205,8 @@ def plot_msd():
         axs[0].plot( T, 3 * m / ( 2 + r ), **st )
         axs[1].plot( T, 3 * r * m / ( 2 + r ), label = lbl + ' (file shape)',
                      **st )
-    for key, lbl, c in ( ( 'nicklow', 'Nicklow et al. model, phonopy', 'C0' ),
+    for key, lbl, c in ( ( 'dfpt', 'own DFPT, phonopy', 'C3' ),
+                         ( 'nicklow', 'Nicklow et al. model, phonopy', 'C0' ),
                          ( 'mp', 'mp-48, phonopy', 'C2' ) ):
         d = phon()[key]['msd_axes']
         for ax, k in zip( axs, ( 'U11', 'U33' ), strict = True ):
@@ -211,9 +214,9 @@ def plot_msd():
                      ls = ':', label = lbl if k == 'U33' else None )
     x11 = np.mean( [ v[0] for v in u.values() ] )
     x33 = np.mean( [ v[2] for v in u.values() ] )
-    lab = compare.measured( 'X-ray 300K, Chen 1978 (Table 1)' )
-    axs[0].errorbar( [ 300 ], [ x11 ], [ 0.0002 ], fmt = 'ko', ms = 3 )
-    axs[1].errorbar( [ 300 ], [ x33 ], [ 0.0003 ], fmt = 'ko', ms = 3,
+    lab = compare.measured( 'X-ray 293K, Chen 1977 (as quoted in Chen 1978)' )
+    axs[0].errorbar( [ 293 ], [ x11 ], [ 0.0002 ], fmt = 'ko', ms = 3 )
+    axs[1].errorbar( [ 293 ], [ x33 ], [ 0.0003 ], fmt = 'ko', ms = 3,
                      label = lab )
     axs[1].errorbar( [ 293 ], [ 0.0165 ], [ 0.002 ], fmt = 'ks', ms = 3,
                      mfc = 'none', label = compare.measured(
@@ -229,7 +232,7 @@ def plot_msd():
                                                   [ h33 - d33 ] ],
                          fmt = 'k^', ms = 3, mfc = 'none',
                          label = compare.measured(
-                             'X-ray at 300K + change from 300K, Ludsteck '
+                             'X-ray at 293K + change from 300K, Ludsteck '
                              '1972' ) if i == 0 else None )
     axs[0].set_ylabel( 'U11 (in the basal plane) [Aa^2]' )
     axs[1].set_ylabel( 'U33 (along c) [Aa^2]' )
@@ -252,49 +255,95 @@ def sound( density = 2.26 ):
     return { r[0] : ( float( r[3] ) * 1e10 / ( density * 1e3 ) )**0.5 * 1e-3
              for r in rows }
 
+def fig6():
+    # Points digitised from Fig. 6 of Nicklow et al. (1972): rows with
+    # direction ('Gamma-A' or 'basal'), branch, marker, xi, frequency (THz)
+    # and half widths (xi, THz, or None).
+    f = inp( 'nicklow1972_fig6.csv' )
+    rows = csv.DictReader( line for line in f.read_text().splitlines()
+                           if not line.startswith( '#' ) )
+    def num( x ):
+        return float( x ) if x else None
+    return [ dict( r, xi = float( r['xi'] ),
+                   f = float( r['frequency_THz'] ),
+                   dxi = num( r['xi_halfwidth'] ),
+                   df = num( r['frequency_halfwidth_THz'] ) ) for r in rows ]
+
+# Markers of the branches of Fig. 6 in the plots (as in the figure where it
+# can be told: circles along [001] longitudinal, triangles transverse).
+BRANCH_MARKERS = { 'LA' : 'o', 'LO' : 'o', 'LA/LO' : 'o', 'TA' : '^',
+                   'TO' : '^', 'TA/TO' : '^', 'L' : 's', 'TA_perp' : 'v',
+                   'TO_perp' : 'D' }
+BRANCH_COLOURS = { 'LA' : 'k', 'LO' : '0.45', 'LA/LO' : 'k', 'TA' : 'k',
+                   'TO' : '0.45', 'TA/TO' : 'k', 'L' : 'k', 'TA_perp' : 'k',
+                   'TO_perp' : '0.45' }
+
 def plot_dispersion():
-    # Branches along Gamma-A, Gamma-M and Gamma-K of the force model and of
-    # mp-48, with the slopes of the acoustic branches from the measured
-    # elastic constants and the TO mode along c at Gamma measured by Nicklow
-    # et al. (about 1.35 THz).
+    # Branches along Gamma-A, Gamma-M and Gamma-K of the candidates with
+    # force constants, against the phonons measured by Nicklow et al.
+    # (digitised from Fig. 6, those in the basal plane shown on Gamma-M),
+    # the slopes of the acoustic branches from the measured elastic
+    # constants, and the true TO mode along c at Gamma (about 1.35 THz).
     plt = plots.plt()
     d = phon()
-    fig, axs = plt.subplots( 2, 3, figsize = ( 7.6, 6.0 ),
+    fig, axs = plt.subplots( 2, 3, figsize = ( 7.6, 6.6 ),
                              layout = 'constrained', sharey = 'row',
                              width_ratios = ( 1, 1, 2 / 3 ) )
     v = sound()
     rl = { 'Gamma-A' : 1 / 6.711, 'Gamma-M' : 2 / ( 3**0.5 * 2.464 ),
            'Gamma-K' : 2 / ( 3**0.5 * 2.464 ) * 3**0.5 }  # |hkl| in 1/Aa
+    pts = fig6()
+    seen = set()
     for row, ymax in enumerate( ( 52, 8 ) ):
         for ax, name in zip( axs[row], ( 'Gamma-A', 'Gamma-M',
-                                                  'Gamma-K' ), strict = True ):
-            for key, c, lbl in ( ( 'nicklow', 'C0', 'Nicklow et al. model' ),
+                                         'Gamma-K' ), strict = True ):
+            for key, c, lbl in ( ( 'dfpt', 'C3', 'own DFPT (LDA)' ),
+                                 ( 'nicklow', 'C0', 'Nicklow et al. model' ),
                                  ( 'mp', 'C2', 'mp-48' ) ):
                 b = d[key]['bands'][name]
                 for i, f in enumerate( b['branches'] ):
                     ax.plot( b['xi'], f, color = c, lw = 0.8,
+                             ls = '-' if key == 'dfpt' else '--',
                              label = lbl if i == 0 and name == 'Gamma-A'
-                             else None )
+                             and row == 0 else None )
             xi = np.linspace( 0, 0.15, 10 )
             k = xi * rl[name]   # 1/Aa (without 2pi)
             for cc in ( ( 'C33', 'C44' ) if name == 'Gamma-A' else
                         ( 'C11', 'C66' ) ):
-                ax.plot( xi, v[cc] * 1e3 * 1e10 * k * 1e-12, 'k--', lw = 0.8,
+                ax.plot( xi, v[cc] * 1e3 * 1e10 * k * 1e-12, 'k:', lw = 0.8,
                          label = compare.measured(
                              'sound velocities (C33, C44; C11, C66)' )
                          if cc == 'C33' and row == 0 else None )
+            want = { 'Gamma-A' : 'Gamma-A', 'Gamma-M' : 'basal' }.get( name )
+            for p in pts:
+                if p['direction'] != want:
+                    continue
+                br = p['branch']
+                lab = None
+                if row == 0 and br not in seen:
+                    seen.add( br )
+                    lab = compare.measured( f'Nicklow 1972 Fig. 6: {br}' )
+                ax.errorbar( [ p['xi'] ], [ p['f'] ],
+                             xerr = p['dxi'] and [ p['dxi'] ],
+                             yerr = p['df'] and [ p['df'] ],
+                             fmt = BRANCH_MARKERS[br], ms = 3.5,
+                             color = BRANCH_COLOURS[br], mfc = 'none',
+                             mew = 0.8, elinewidth = 0.7, label = lab )
             if name == 'Gamma-A':
-                ax.plot( [ 0 ], [ 1.35 ], 'ko', ms = 4,
+                ax.plot( [ 0 ], [ 1.35 ], 'k*', ms = 6,
                          label = compare.measured( 'TO along c at Gamma, '
-                                                   'Nicklow 1972 (text)' )
+                                                   'corrected (text)' )
                          if row == 0 else None )
             ax.set_ylim( 0, ymax )
             ax.set_xlim( 0, d['nicklow']['bands'][name]['xi'][-1] )
-            ax.set_title( name, fontsize = 8 )
+            ax.set_title( name + ( ' (measured: basal plane)'
+                                   if name == 'Gamma-M' else '' ),
+                          fontsize = 8 )
             ax.set_xlabel( 'xi' )
     axs[0][0].set_ylabel( 'Frequency [THz]' )
     axs[1][0].set_ylabel( 'Frequency [THz], below 8 THz' )
-    axs[0][0].legend( frameon = False, fontsize = 6, loc = 'center right' )
+    fig.legend( frameon = False, fontsize = 6, loc = 'outside lower center',
+                ncol = 3 )
     plots.save( fig, 'dispersion.svg' )
 
 def exfor_xs( s, cfg = '' ):
@@ -395,25 +444,52 @@ def summary():
                + ', '.join( f'{3 * r * x / ( 2 + r ):.4f}' for x in m ) )
     print( 'Sound velocities from the measured elastic constants (km/s):',
            { k : round( x, 2 ) for k, x in sound().items() } )
+    for k, r in phon().items():
+        print( f'{k}: elastic constants from the acoustic branches at xi'
+               ' 0.01 (1e11 dyn/cm2): ' + ', '.join(
+                   f'{c} {x:.3g}' for c, x in elastic( r ).items() )
+               + '; along c at Gamma and A (THz): ' + ', '.join(
+                   f'{x:.3f}' for x in interlayer( r ) ) )
+
+def elastic( r, density = 2.26 ):
+    # C11, C66 (Gamma-M) and C33, C44 (Gamma-A) of a candidate, 1e11
+    # dyn/cm2, from the slopes of its acoustic branches at xi 0.01 (the
+    # three lowest along Gamma-A, the second and third lowest along
+    # Gamma-M, the lowest being the bending branch).
+    a, c = r['cell'][0], r['cell'][2]
+    out = {}
+    for name, b, names in ( ( 'Gamma-A', 1 / c, ( 'C44', 'C44', 'C33' ) ),
+                            ( 'Gamma-M', 2 / ( 3**0.5 * a ),
+                              ( None, 'C66', 'C11' ) ) ):
+        d = r['bands'][name]
+        i = d['xi'].index( 0.01 )
+        f = sorted( br[i] for br in d['branches'] )
+        for n, x in zip( names, f, strict = False ):
+            if n:
+                v = x * 1e12 / ( 0.01 * b * 1e10 )   # m/s
+                out[n] = density * 1e3 * v**2 / 1e10
+    return out
+
+def interlayer( r ):
+    # Frequencies along c (Gamma-A): at Gamma the shear (TO) and
+    # compression (LO) modes, at A the two lowest distinct frequencies.
+    d = r['bands']['Gamma-A']
+    f0 = sorted( br[0] for br in d['branches'] )
+    fa = sorted( { round( br[-1], 3 ) for br in d['branches'] } )
+    return [ f0[3], f0[5], fa[0], fa[1] ]
 
 validation = f"""\
 # Validation of {fn} against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
-# the heat capacity and the displacements from X-ray diffraction.
-
-[[datafile]]
-file = "{fn.replace( '.ncmat', '_hybrid.ncmat' )}"
-label = "Nicklow model below 20 meV"
-reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their \
-measured phonons) below 20 meV and of ENDF/B-VIII.0 above 40 meV: heat \
-capacity closer to the measurements below 50K and msd at 300K as measured \
-by X-ray diffraction, but above the measured heat capacity at 50 to 300K."
+# the heat capacity, the displacements from X-ray diffraction and the
+# phonons measured by inelastic neutron scattering.
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_nicklow.ncmat' )}"
 label = "Nicklow model"
-reason = "VDOS of the force model of Nicklow et al. 1972, for comparison: \
-heat capacity close to the measurements below 50K, but 13% low at 300K \
+reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their \
+measured phonons), for comparison: interlayer modes as measured and heat \
+capacity within 14% of the measurements below 50K, but 13.7% low at 300K \
 (in-plane modes too stiff)."
 extra = true
 
@@ -422,7 +498,7 @@ file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 label = "Materials Project"
 reason = "VDOS from the force constants of mp-48 of the Materials Project \
 (PBE, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer \
-modes far too soft (heat capacity 40 to 70% high at 15 to 30K)."
+modes far too soft (heat capacity 40 to 70% high at 13 to 30K)."
 extra = true
 
 [[plot]]
@@ -434,7 +510,7 @@ xmin = 3e-4
 xmax = 3e-3
 ymin = 0.2
 ymax = 10
-comment = "Measured minus calculated is about 0.3 to 0.4 barn at all \
+comment = "Measured minus calculated is about 0.2 to 0.5 barn at all \
 temperatures, so the rise with temperature (inelastic scattering) is \
 described, and the excess is not: small angle scattering from pores and \
 coherent inelastic effects are candidates. Above 1.6 meV the measurement \
@@ -515,7 +591,10 @@ cfg = [""]
 comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: \
 where it does, the phonon energies are too low. Below 50K Cv comes from \
 the interlayer and bending modes, which set the displacements along c. \
-The measurements are on polycrystalline Acheson graphite."
+The measurements are on polycrystalline Acheson graphite, up to 300K. \
+The phonon spectrum of the data file gives a Cv 5 to 13% above the \
+measured Cp from 25 to 70K and 1.5 to 5% above from 75 to 300K (where \
+the points scatter by about 2%): it is somewhat too soft there."
 xmin = 10
 xmax = 300
 
@@ -530,8 +609,8 @@ title = "displacements"
 cfg = [""]
 xmin = 5
 xmax = 1000
-comment = "Ueq of the X-ray refinement at 300K. Graphite is very \
-anisotropic (U33 about 4.5 times U11 at 300K): the README of the \
+comment = "Ueq of the X-ray refinement at 293K. Graphite is very \
+anisotropic (U33 about 4.5 times U11 at 293K): the README of the \
 material in ncrystal-dataprep compares U11 and U33 separately, also \
 with changes measured up to 2150K."
 
@@ -543,19 +622,31 @@ element = "C"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured spectrum of graphite was checked: the \
-dispersion plot compares the calculations with the measured slopes of \
-the acoustic branches."
+no_data_reason = "No measured spectrum of graphite with tabulated values \
+is known to us: the dispersion plot compares the calculation behind the \
+spectrum with the measured phonons."
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-comment = "The phonons measured by Nicklow et al. 1972 are only in a \
-figure: shown are the branches of their force model fitted to them, of \
-mp-48 (Materials Project), and the slopes of the acoustic branches near \
-Gamma from the measured elastic constants. mp-48 has the c axis 5% too \
+comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite \
+(digitised from their Fig. 6), against the branches of the calculation \
+behind the VDOS of {fn} (DFPT, LDA), of their force model and of \
+mp-48. The sample is a powder in the basal plane: its in-plane phonons \
+are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima \
+(the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too \
 long and the interlayer modes much too soft."
+
+[[plot.data]]
+literature = "nicklow1972_graphite"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_graphite"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap, checked by eye."
+vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "nicklow1972_graphite_model"
@@ -563,6 +654,7 @@ line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap, checked by eye."
 vdos_of_datafile = "{fn.replace( '.ncmat', '_nicklow.ncmat' )}"
+extra = true
 
 [[plot.data]]
 literature = "materialsproject_mp48_graphite"
@@ -570,6 +662,7 @@ line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap, checked by eye."
 vdos_of_datafile = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
+extra = true
 
 [[plot.data]]
 literature = "nicklow1972_graphite_sound"
@@ -584,11 +677,27 @@ NICKLOW = ref( [ 'R.Nicklow', 'N.Wakabayashi', 'H.G.Smith' ],
                'Physical Review B 5 (1972) 4951-4962', 1972,
                '10.1103/PhysRevB.5.4951' )
 
+OWN = { 'authors' : [ 'NCrystal developers' ], 'title' : 'Phonons of graphite,'
+        ' DFPT calculation for C_sg194_pyrolytic_graphite.ncmat',
+        'publication' : 'ncrystal-dataprep (materials/'
+        'C_sg194_pyrolytic_graphite)', 'year' : 2026,
+        'url' : 'https://github.com/tkittel/ncrystal-dataprep' }
+
 def export_dispersion():
-    # Branches of the force model and of mp-48 (one series per branch, no
-    # labels), and lines of the measured sound velocities near Gamma.
+    # Branches of the candidates with force constants (one series per
+    # branch, no labels), the phonons digitised from Fig. 6 of Nicklow et
+    # al. (one series per branch, labelled), and lines of the measured sound
+    # velocities near Gamma.
     d = phon()
     for key, ident, r, origin, extra in (
+            ( 'dfpt', 'ncrystal_dataprep_dfpt_graphite', OWN,
+              'Phonon branches of graphite calculated with phonopy from the'
+              ' force constants of a DFPT calculation (Quantum ESPRESSO,'
+              ' LDA, SG15 pseudopotential, cell relaxed in LDA: a = '
+              f'{d["dfpt"]["cell"][0]:.4f}, c = {d["dfpt"]["cell"][2]:.4f}'
+              ' Aa), the calculation behind the VDOS of the data file',
+              { 'terms' : 'Apache-2.0', 'stated_at' :
+                'https://github.com/tkittel/ncrystal-dataprep' } ),
             ( 'nicklow', 'nicklow1972_graphite_model', NICKLOW,
               'Phonon branches of graphite calculated with phonopy from the'
               ' fourth-neighbour axially symmetric force model of Table II'
@@ -618,6 +727,35 @@ def export_dispersion():
             ' through crossings by the overlap of the eigenvectors at'
             ' neighbouring wave vectors.', 'dispersion', series,
             calculated = True, **extra )
+    pts = fig6()
+    series = []
+    for direc, name in ( ( 'Gamma-A', 'Gamma-A' ), ( 'basal', 'Gamma-M' ) ):
+        for br in dict.fromkeys( p['branch'] for p in pts
+                                 if p['direction'] == direc ):
+            sel = sorted( ( p for p in pts if p['direction'] == direc
+                            and p['branch'] == br ), key = lambda p: p['xi'] )
+            ser = { 'direction' : name, 'branch' : br,
+                    'xi' : [ p['xi'] for p in sel ],
+                    'frequency_THz' : [ p['f'] for p in sel ] }
+            if any( p['df'] for p in sel ):
+                ser['frequency_err_THz'] = [ p['df'] or 0.0 for p in sel ]
+            series.append( ser )
+    compare.export_literature(
+        'nicklow1972_graphite', NICKLOW,
+        'Phonon frequencies of pyrolytic graphite (c axes aligned within'
+        ' about 0.4 deg, a axes random) measured by inelastic neutron'
+        ' scattering, digitised from Fig. 6 of the publication (by a script'
+        ' from the page scan, frequencies to about 0.02 THz). Along [001]'
+        ' (Gamma-A): LA, LO, TA, TO, the TA and TO as uncorrected positions'
+        ' of the intensity maxima (the true TO at Gamma is about 1.35 THz,'
+        ' the point 1.49). In the basal plane (shown on Gamma-M, as plotted'
+        ' in the publication; the direction in the plane is not defined'
+        ' for this sample): TA_perp and TO_perp (displacements along c) and'
+        ' L, the longitudinal branches (LA and LO, not separated in the'
+        ' figure). Uncertainties: half the vertical bar where the figure'
+        ' has one, else 0. Left out: the horizontal bars (widths of the'
+        ' neutron groups in xi) and a point at M near 14 THz.',
+        'dispersion', series )
     v = sound()
     rl = { 'Gamma-A' : 1 / 6.711, 'Gamma-M' : 2 / ( 3**0.5 * 2.464 ),
            'Gamma-K' : 2 / 2.464 }
@@ -646,7 +784,7 @@ def datalib():
     d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
     ( d / 'datafiles' ).mkdir( parents = True, exist_ok = True )
     ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
-    for k in ( 'hybrid', 'nicklow', 'mp' ):
+    for k in ( 'nicklow', 'mp' ):
         compare.export_datafile( fn.replace( '.ncmat', f'_{k}.ncmat' ) )
     export_dispersion()
     T, cp = produce.desorbo()
@@ -671,15 +809,16 @@ def datalib():
             ' phonon-spectrum data', 'Acta Crystallographica A34 (1978)'
             ' 979-982', 1978, '10.1107/S0567739478002004' ),
         'Mean squared displacement (Ueq = (2 U11 + U33)/3, mean of the two'
-        ' sites) of C in graphite at 300 K, from the X-ray charge density'
-        ' refinement with extinction corrections of Chen, Trucano and'
-        ' Stewart (Acta Cryst. A33 (1977) 823) on small natural single'
-        ' crystals, as given in Table 1 of the publication (U11 0.0030 and'
-        ' 0.0033, U33 0.0140 Aa2). Left out: the refinement without'
-        ' extinction corrections (U33 2% lower), the neutron refinement of'
-        ' Trucano and Chen 1975 (U11 fixed, temperature not stated), and'
-        ' values derived from Debye temperatures.',
-        'msd', [ { 'temperatures_K' : [ 300.0 ], 'msd_AA2' : [ round(
+        ' sites) of C in graphite, from the X-ray charge density refinement'
+        ' with extinction corrections of Chen, Trucano and Stewart (Acta'
+        ' Cryst. A33 (1977) 823, Mo K-alpha, natural single crystal, 293 K,'
+        ' no correction for thermal diffuse scattering), as given in Table 1'
+        ' of the publication at "300 K" (U11 0.0030 and 0.0033, U33 0.0140'
+        ' Aa2). Left out: the refinement without extinction corrections (U33'
+        ' 1 to 2% lower), the neutron refinement of Trucano and Chen 1975'
+        ' (U11 fixed, temperature not stated), and values derived from Debye'
+        ' temperatures.',
+        'msd', [ { 'temperatures_K' : [ 293.0 ], 'msd_AA2' : [ round(
             produce.ueq(), 5 ) ] } ] )
 
 def main():

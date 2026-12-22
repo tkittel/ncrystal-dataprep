@@ -24,8 +24,11 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the force constants of the Materials Project (VDOS
-# and uij candidate), the NIST-JANAF table, EXFOR total cross sections, and
-# tables of publications (transcribed as printed, in CSV files).
+# and uij candidate), the SG15 pseudopotential of C (own DFPT), the
+# NIST-JANAF table, EXFOR total cross sections, and tables of publications
+# (transcribed as printed, in CSV files). Keeps the entries of the inputs
+# written once by others: the Materials Project note of ncdataprep
+# mpsearch and the points digitised from Fig. 6 of Nicklow et al. (1972).
 
 import json
 
@@ -87,9 +90,10 @@ trucano = """\
 # Trucano and Chen, Nature 258 (1975) 136, Table 2 (p. 137): neutron
 # diffraction on a small natural single crystal (temperature not stated),
 # four refinements (in P-1 with free positions and with the layers planar,
-# in P2_1/m, and in P6_3/mmc). U11 was not refined but fixed at
-# 0.0031 Aa^2 (from Ludsteck 1972), U22 = U11, U12 = U11/2, U13 = U23 = 0.
-# C1 at 0,0,1/4 and C2 at 1/3,2/3,1/4 in P6_3/mmc.
+# in P2_1/m, and in P6_3/mmc: the table heads the first column P1, the text
+# says P-1, with a centre of symmetry at the origin). U11 was not refined
+# but fixed at 0.0031 Aa^2 (from Ludsteck 1972), U22 = U11, U12 = U11/2,
+# U13 = U23 = 0. C1 at 0,0,1/4 and C2 at 1/3,2/3,1/4 in P6_3/mmc.
 # Columns: refinement, R (%), U11 (Aa^2, fixed), U33 of C1, U33 of C2
 # (Aa^2, esd in brackets).
 refinement,R,U11,U33_C1,U33_C2
@@ -188,12 +192,13 @@ exfor_sets = (
 
 def main():
     p = fetch.Provenance()
-    # keep the entry of the note written by ncdataprep mpsearch:
+    # keep the entries of the inputs written once by others:
     pf = p.d / 'provenance.json'
     if pf.exists():
         old = json.loads( pf.read_text() )
-        if 'materialsproject.md' in old:
-            p.entries['materialsproject.md'] = old['materialsproject.md']
+        for k in ( 'materialsproject.md', 'nicklow1972_fig6.csv' ):
+            if k in old:
+                p.entries[k] = old[k]
     fetch.upstream_ncmat( p, 'C_sg194_pyrolytic_graphite.ncmat' )
     for c, note in (
             ( 9011577, 'Trucano and Chen 1975 (neutron), structure and uij '
@@ -204,6 +209,7 @@ def main():
     fetch.mp_cif( p, 48, note = 'DFT, compared' )
     fetch.mp_force_constants( p, 48, note = ( 'DFT (pheasy), at its relaxed '
                                               'cell, VDOS and uij candidate' ) )
+    fetch.sg15( p, 'C' )
     fetch.janaf( p, 'C-002', note = 'graphite' )
     fetch.exfor( p, exfor_sets )
     tables( p )

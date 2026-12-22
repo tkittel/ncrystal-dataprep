@@ -1,0 +1,124 @@
+NCMAT v8
+#
+# Graphite (C, hexagonal, SG-194 / P6_3/mmc)
+#
+# Suitable for pyrolytic graphite and HOPG (e.g. monochromators, analysers
+# and filters, used as single crystals with large mosaicity) and, as a
+# powder, for polycrystalline graphite (e.g. nuclear graphite in reactors).
+# Real samples have stacking faults, turbostratic disorder and pores, which
+# are not modelled: pores in polycrystalline graphite add small angle
+# scattering at long wavelengths.
+#
+# Structure converted from:
+#
+#    "Structure of graphite by neutron diffraction"
+#    Trucano, P. and Chen, R. [Nature 258, 1975]
+#    DOI: https://dx.doi.org/10.1038/258136a0
+#    Crystallography Open Database entry 9011577
+#    https://www.crystallography.net/cod/9011577.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9000046.html
+#    https://www.crystallography.net/cod/9008569.html
+#    https://www.materialsproject.org/materials/mp-48
+#
+# The VDOS curve was calculated for NCrystal with density functional
+# perturbation theory (DFPT) in Quantum ESPRESSO 7.6 [1], with the LDA
+# functional, which binds the layers (relaxed cell a=2.4632Aa, c=6.6466Aa),
+# and an SG15 pseudopotential [2] (80 Ry cutoff), with a k-point mesh of
+# 12x12x4, force constants from a q-point grid of 6x6x2, and Phonopy [3]. Its
+# interlayer modes at Gamma and A are within 11% of those measured by Nicklow
+# et al. [4] (compression modes 5 to 7% low, shear modes 7 to 11% high). Its
+# harmonic heat capacity differs from the measured one [5] by -7% at 20K, +12%
+# at 30K, +12% at 60K, +2.9% at 100K and +2.0% at 300K: above the measured Cp
+# from 25 to 300K, so the spectrum is somewhat too soft there. Its mean
+# squared displacement at 293K is 0.0073Aa^2 (Ueq of [6]: 0.0068Aa^2).
+#
+# The anisotropic displacements (uij) have the shape of those of the X-ray
+# charge density refinement at 293K with extinction corrections of Chen,
+# Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen and
+# Trucano [6] (U11 0.0030 and 0.0033Aa^2, U33 0.0140Aa^2, anisotropy 1.7).
+# Only the shape is used, the magnitudes follow from the VDOS curve. The
+# neutron refinement of the structure (Trucano and Chen) fixed U11.
+#
+# In graphite U33/U11 rises with temperature (2.8 at 20K, 6.2 at 300K and 8.0
+# at 1000K in a DFPT calculation with the LDA functional made for NCrystal),
+# while the file has one shape: at the same msd, its U33 is 21% too high at
+# 20K and 12% too low at 1000K if the calculation is right.
+#
+# The magic comment below makes NCrystal treat single crystals of this
+# material as layered crystals, rotated around the c axis:
+# NCRYSTALMATCFG[lcaxis=0,0,1]
+#
+# References:
+#  [1]: Giannozzi, P. et al., "Advanced capabilities for materials modelling with
+#       Quantum ESPRESSO", Journal of Physics: Condensed Matter 29 (2017) 465901,
+#       https://doi.org/10.1088/1361-648X/aa8f79
+#  [2]: Schlipf, M. and Gygi, F., "Optimization algorithm for the generation of
+#       ONCV pseudopotentials", Computer Physics Communications 196 (2015) 36,
+#       https://doi.org/10.1016/j.cpc.2015.05.011
+#  [3]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [4]: Nicklow, R., Wakabayashi, N. and Smith, H. G., "Lattice dynamics of
+#       pyrolytic graphite", Physical Review B 5 (1972) 4951,
+#       https://doi.org/10.1103/PhysRevB.5.4951
+#  [5]: DeSorbo, W. and Tyler, W. W., "The specific heat of graphite from 13
+#       to 300K", Journal of Chemical Physics 21 (1953) 1660,
+#       https://doi.org/10.1063/1.1698640
+#  [6]: Chen, R. and Trucano, P., "Comparisons of atomic thermal motions for
+#       graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
+#       Acta Crystallographica A 34 (1978) 979,
+#       https://doi.org/10.1107/S0567739478002004
+#
+@CELL
+  lengths 2.464 !! 6.711
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  C 0 0 1/4 uij 0.003 0.003 0.014 0.0015 0 0
+  C 1/3 2/3 1/4 uij 0.0033 0.0033 0.014 0.00165 0 0
+@DYNINFO
+  element C
+  fraction 1
+  type vdos
+  vdos_egrid 0.0005 0.202
+  vdos_density .0014824 .0037666 .0065694 .0098118 .012955 .016282 .020249
+     .023953 .027365 .031176 .036762 .042146 .047016 .051247 .055765 .060988
+     .065647 .071859 .077129 .082776 .089788 .096141 .10386 .11388 .12546 .13718
+     .15468 .18899 .21393 .18701 .16489 .15355 .15045 .14984 .14555 .14635 .14447
+     .13642 .13981 .14828 .14264 .13619 .14344 .14014 .14005 .14687 .148 .13685
+     .13929 .15007 .14979 .14296 .14814 .14776 .14376 .15233 .15892 .15012 .14405
+     .15431 .16315 .15379 .1552 .16353 .15421 .15289 .1776 .16612 .15191 .16499
+     .17812 .16405 .16762 .18428 .16551 .15944 .19849 .18202 .16386 .18419 .19304
+     .17572 .18772 .20602 .17845 .1768 .22028 .19929 .18216 .21073 .21045 .19134
+     .21887 .22866 .19445 .20791 .25045 .21261 .21868 .24791 .22386 .23092 .26711
+     .2408 .24198 .26452 .26974 .27459 .27746 .28828 .30367 .31068 .34546 .368
+     .39529 .50918 .488 .36659 .25129 .19746 .18744 .17576 .17482 .14231 .14871
+     .14908 .14207 .12607 .1296 .12052 .13209 .13435 .14673 .14292 .16494 .18574
+     .17595 .18998 .21031 .21713 .23191 .24842 .24762 .27529 .30268 .30555 .32692
+     .36066 .39275 .43073 .50494 .55482 .58682 .59106 .50682 .46631 .44767 .42273
+     .41369 .3968 .38306 .3904 .37694 .3656 .36245 .36273 .36442 .34353 .35525
+     .34391 .34936 .34946 .32612 .35035 .34264 .32913 .34348 .33111 .33647 .34409
+     .32311 .33327 .35068 .32409 .332 .3488 .32626 .34278 .34282 .32668 .35506
+     .34367 .33134 .35633 .35228 .3448 .35064 .36362 .35798 .35148 .37722 .36918
+     .36376 .39045 .37656 .38649 .4056 .39285 .41336 .42998 .42584 .39595 .27186
+     .14499 .11205 .12555 .12 .10409 .12856 .11694 .10296 .13129 .10612 .11624
+     .11689 .11228 .11638 .10993 .11887 .10805 .11619 .11195 .11238 .11294 .11087
+     .11459 .10729 .1168 .10706 .11336 .11214 .10744 .11191 .087765 .079718
+     .079294 .077365 .082682 .079247 .084 .082071 .085459 .084471 .087624 .086588
+     .089788 .089082 .091671 .092094 .093035 .095765 .094353 .099059 .096894
+     .10118 .10014 .10358 .10315 .10565 .10715 .10762 .11064 .10998 .11468 .11247
+     .11802 .11548 .12127 .11953 .12391 .12367 .12673 .12744 .13082 .13059 .13544
+     .13431 .13911 .13958 .14278 .14456 .14814 .14979 .15384 .15793 .16184 .17045
+     .18471 .19727 .16871 .14711 .13228 .12819 .13242 .12405 .13845 .12193 .14122
+     .12315 .14118 .12626 .14071 .12932 .13986 .13374 .13576 .1424 .12734 .15407
+     .12028 .16005 .1232 .15313 .13788 .13925 .15501 .15054 .22353 .21572 .21689
+     .23821 .23256 .27233 .27656 .30376 .30362 .29652 .31967 .31115 .33609 .34428
+     .35449 .38993 .38744 .44485 .44805 .52565 .56094 .73694 1 .98824 .82635
+     .76424 .71529 .67576 .63718 .59624 .56094 .52424 .49412 .46687 .44052 .42466
+     .39986 .39435 .36979 .37148 .34922 .35186 .33732 .33374 .33111 .31981 .32442
+     .31431r2 .31454 .30776 .3112 .30998 .30748 .3112 .31224 .31289 .31746 .32268
+     .32838 .33539 .32061 .276 .26908 .27995 .29435 .31299 .33798 .37384 .43153
+     .55341 .77741 .61929 .13736 .0048471 1.9139e-05 0

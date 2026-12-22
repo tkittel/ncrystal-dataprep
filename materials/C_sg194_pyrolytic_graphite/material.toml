@@ -1,9 +1,9 @@
 stdlib = [ "C_sg194_pyrolytic_graphite.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "dft.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 39
-changelog = """C_sg194_pyrolytic_graphite.ncmat: anisotropic uij added (shape \
-from the X-ray refinement at 300K quoted by Chen and Trucano 1978), \
-mp-48 added, header rewritten (sources with references, uses, and the \
-known deficits of the VDOS at low energies)."""
+changelog = """C_sg194_pyrolytic_graphite.ncmat: anisotropic uij added \
+(shape from the X-ray refinement at 293K of Chen, Trucano and Stewart \
+1977), Materials Project mp-48 cited, header rewritten (sources with \
+references, uses, and the known deficits of the VDOS at low energies)."""
 nctest_reason = "uij added for release 5.0.0"

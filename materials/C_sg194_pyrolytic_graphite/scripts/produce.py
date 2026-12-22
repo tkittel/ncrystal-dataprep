@@ -23,14 +23,16 @@
 
 
 # Writes C_sg194_pyrolytic_graphite.ncmat: structure of Trucano and Chen
-# (1975, COD 9011577), the VDOS curve of the earlier file (ENDF/B-VIII.0),
-# and the shape of the displacements (uij) from the X-ray refinement at
-# 300K quoted by Chen and Trucano (1978). Also, in output/ and only for
-# comparisons, files with the VDOS of the force model of Nicklow et al.
-# (1972), of the Materials Project (mp-48), and of the earlier curve with
-# the part below 20 meV from the force model (hybrid).
+# (1975, COD 9011577) and the shape of the displacements (uij) from the
+# X-ray refinement at 293K of Chen, Trucano and Stewart (1977) as quoted by
+# Chen and Trucano (1978). In results/ with the VDOS curve of the stdlib
+# file (ENDF/B-VIII.0), in output/ with the proposed one, of the own DFPT
+# (LDA). Also, in output/ and only for comparisons, files with the VDOS of
+# the force model of Nicklow et al. (1972) and of the Materials Project
+# (mp-48).
 
 import csv
+import json
 import textwrap
 
 import numpy as np
@@ -42,8 +44,6 @@ fn = 'C_sg194_pyrolytic_graphite.ncmat'
 hall = 488   # spglib, P6_3/mmc
 cell = { 'a' : 2.464, 'b' : 2.464, 'c' : 6.711, 'alpha' : 90, 'beta' : 90,
          'gamma' : 120 }
-# Hybrid: force model below E1, earlier curve above E2, linear in between.
-E1, E2 = 0.020, 0.040
 
 def chen():
     # Table 1 of Chen and Trucano (1978): rows (source, site) -> (U11, U33),
@@ -91,20 +91,6 @@ def curves( key, emin = 0.0005 ):
     return review.ncmat_curves( matutils.subdir( 'output' )
                                 / f'vdos_{key}.txt', [ 'C' ], emin = emin )
 
-def hybrid( old ):
-    # Curve of the force model below E1 and the earlier curve above E2,
-    # each normalised, blended linearly in between, on a grid of 0.5 meV
-    # from 0.5 meV.
-    E = np.arange( 1, 401 ) * 0.0005
-    gf = np.interp( E, *compare.full_curve( *old['C'] ), right = 0.0 )
-    gn = np.interp( E, *compare.full_curve( *curves( 'nicklow' )['C'] ),
-                    right = 0.0 )
-    w = np.clip( ( E - E1 ) / ( E2 - E1 ), 0.0, 1.0 )
-    g = ( 1 - w ) * gn + w * gf
-    n = np.nonzero( g > 0 )[0].max() + 1
-    return { 'C' : ( ( float( E[0] ), float( E[n-1] ) ),
-                     [ float( f'{x:.5g}' ) for x in g[:n] / g[:n].max() ] ) }
-
 header = """
 Graphite (C, hexagonal, SG-194 / P6_3/mmc)
 
@@ -131,17 +117,17 @@ This crystal structure is also compatible with structure obtained from:
 
 DYNAMICS
 WRAP The anisotropic displacements (uij) have the shape of those of the
-X-ray charge density refinement at 300K with extinction corrections of
+X-ray charge density refinement at 293K with extinction corrections of
 Chen, Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen
 and Trucano [CHEN] (U11 {u11a} and {u11b}Aa^2, U33 {u33}Aa^2, anisotropy
 {an:.1f}). Only the shape is used, the magnitudes follow from the VDOS curve.
 The neutron refinement of the structure (Trucano and Chen) fixed U11.
 
 WRAP In graphite U33/U11 rises with temperature ({r20:.1f} at 20K, {r300:.1f}
-at 300K and {r1000:.1f} at 1000K in the force model of Nicklow et al.
-[DISP]), while the file has one shape: at the same msd, its U33 is
-{d20:.0%} too high at 20K and {d1000:.0%} too low at 1000K if the model
-is right.
+at 300K and {r1000:.1f} at 1000K in a DFPT calculation with the LDA
+functional made for NCrystal), while the file has one shape: at the same
+msd, its U33 is {d20:.0%} too high at 20K and {d1000:.0%} too low at 1000K
+if the calculation is right.
 
 The magic comment below makes NCrystal treat single crystals of this
 material as layered crystals, rotated around the c axis:
@@ -160,6 +146,21 @@ are too stiff. Its mean squared displacement
 at 293K, {msd}Aa^2, is {dm:.0%} below the Ueq of [CHEN] ({ueq:.4f}Aa^2).
 """
 
+dyn_new = """\
+WRAP The VDOS curve was calculated for NCrystal with density functional
+perturbation theory (DFPT) in {code} [QE], with the LDA functional, which
+binds the layers (relaxed cell a={ra:.4f}Aa, c={rc:.4f}Aa), and an SG15
+pseudopotential [SG15] (80 Ry cutoff), with a k-point mesh of {kgrid}, force
+constants from a q-point grid of {qgrid}, and Phonopy [PHONOPY]. Its
+interlayer modes at Gamma and A are within 11% of those measured by Nicklow
+et al. [DISP] (compression modes 5 to 7% low, shear modes 7 to 11% high).
+Its harmonic heat capacity differs from the measured one [CP] by
+{c20:+.0%} at 20K, {c30:+.0%} at 30K, {c60:+.0%} at 60K, {c100:+.1%} at
+100K and {c300:+.1%} at 300K: above the measured Cp from 25 to 300K, so
+the spectrum is somewhat too soft there. Its mean squared displacement at
+293K is {msd}Aa^2 (Ueq of [CHEN]: {ueq:.4f}Aa^2).
+"""
+
 dyn_cand = """\
 WRAP For comparisons only: VDOS curve {what}. Its harmonic heat capacity
 differs from the measured one [CP] by {c20:+.0%} at 20K, {c42:+.0%} at
@@ -175,11 +176,7 @@ their phonon dispersion of pyrolytic graphite, calculated with Phonopy
     'mp' : """\
 calculated with Phonopy [PHONOPY] from the force constants of mp-48 of the
 Materials Project [MP] (PBE, pheasy, c = 7.08Aa, without van der Waals
-binding)""",
-    'hybrid' : f"""\
-of the force model of Nicklow et al. [DISP] (calculated with Phonopy
-[PHONOPY]) below {E1*1e3:g} meV and of ENDF/B-VIII.0 [ENDF] above
-{E2*1e3:g} meV, blended linearly in between""" }
+binding)""" }
 
 references = {
     'CHEN' : """\
@@ -199,6 +196,14 @@ https://doi.org/10.1063/1.1698640""",
 Brown, D. A. et al., "ENDF/B-VIII.0: The 8th major release of the
 nuclear reaction data library", Nuclear Data Sheets 148 (2018) 1,
 https://doi.org/10.1016/j.nds.2018.02.001""",
+    'QE' : """\
+Giannozzi, P. et al., "Advanced capabilities for materials modelling with
+Quantum ESPRESSO", Journal of Physics: Condensed Matter 29 (2017) 465901,
+https://doi.org/10.1088/1361-648X/aa8f79""",
+    'SG15' : """\
+Schlipf, M. and Gygi, F., "Optimization algorithm for the generation of
+ONCV pseudopotentials", Computer Physics Communications 196 (2015) 36,
+https://doi.org/10.1016/j.cpc.2015.05.011""",
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
  Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
@@ -220,16 +225,16 @@ def text( dyn ):
         refs += [ f' [{i}]: {lines[0]}',
                   *( f'      {x}' for x in lines[1:] ) ]
     return t.replace( 'REFERENCES', '\n'.join( refs ) ).replace(
-        '{u11a}', f'{u["C1"][0]:g}' ).replace(
-        '{u11b}', f'{u["C2"][0]:g}' ).replace(
-        '{u33}', f'{u["C1"][2]:g}' ).replace(
+        '{u11a}', f'{u["C1"][0]:.4f}' ).replace(
+        '{u11b}', f'{u["C2"][0]:.4f}' ).replace(
+        '{u33}', f'{u["C1"][2]:.4f}' ).replace(
         '{an:.1f}', f'{anisotropy( u["C1"] ):.1f}' ).format(
         **shape_numbers() )
 
 def shape_numbers():
-    # U33/U11 of the force model at 20, 300 and 1000K, and the relative
-    # error of U33 with the measured shape at the same Ueq at 20 and 1000K.
-    m = review.phonopy_results( 'nicklow' )['msd_axes']
+    # U33/U11 of the own DFPT at 20, 300 and 1000K, and the relative error
+    # of U33 with the measured shape at the same Ueq at 20 and 1000K.
+    m = review.phonopy_results( 'dfpt' )['msd_axes']
     T = m['temperatures']
     r = { t : m['C1']['U33'][T.index( t )] / m['C1']['U11'][T.index( t )]
           for t in ( 20, 300, 1000 ) }
@@ -284,21 +289,30 @@ def wrapped( t ):
 
 def write( c, dyn, filename, where, **kw ):
     m = float( msd( c )['C'] )
-    c20, c42, c100, c300 = cv_excess( c, ( 20, 42, 100, 300 ) )
-    d = dyn.format( c20 = c20, c42 = c42, c100 = c100, c300 = c300,
+    c20, c30, c42, c60, c100, c300 = cv_excess(
+        c, ( 20, 30, 42, 60, 100, 300 ) )
+    d = dyn.format( c20 = c20, c30 = c30, c42 = c42, c60 = c60,
+                    c100 = c100, c300 = c300,
                     msd = f'{m:.4f}', ueq = ueq(), dm = 1 - m / ueq(), **kw )
     comp = review.with_curves( composer( wrapped( text( d ) ) ), c )
     return matutils.write_ncmat( comp, filename, where = where )
 
+def dft():
+    # Settings and relaxed cell of the own DFPT (dft.py), for the header.
+    d = json.loads( ( matutils.subdir( 'output' ) / 'dft.json' ).read_text() )
+    return { 'code' : d['code'], 'ra' : d['relaxed_cell_aa'][0],
+             'rc' : d['relaxed_cell_aa'][1],
+             'kgrid' : 'x'.join( str( n ) for n in d['kgrid'] ),
+             'qgrid' : 'x'.join( str( n ) for n in d['qgrid'] ) }
+
 def candidate_curves():
-    # VDOS curves of the candidates other than the earlier one.
-    old = review.old_curves( matutils.subdir( 'input' ) / fn )
-    return { 'nicklow' : curves( 'nicklow' ), 'mp' : curves( 'mp' ),
-             'hybrid' : hybrid( old ) }
+    # VDOS curves of the candidates not proposed (ENDF/B-VIII.0 aside).
+    return { 'nicklow' : curves( 'nicklow' ), 'mp' : curves( 'mp' ) }
 
 def main():
     old = review.old_curves( matutils.subdir( 'input' ) / fn )
     write( old, dyn_old, fn, 'results' )
+    write( curves( 'dfpt' ), dyn_new, fn, 'output', **dft() )
     for k, c in candidate_curves().items():
         write( c, dyn_cand, fn.replace( '.ncmat', f'_{k}.ncmat' ), 'output',
                what = ' '.join( what[k].split() ) )

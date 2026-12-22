@@ -1,0 +1,21 @@
+{
+ "code": "Quantum ESPRESSO 7.6",
+ "functional": "LDA (Perdew-Zunger)",
+ "pseudopotential": "C_ONCV_PBE-1.2.upf (SG15), used with LDA",
+ "ecutwfc_ry": 80.0,
+ "smearing": "Marzari-Vanderbilt 0.04 Ry",
+ "kgrid": [
+  12,
+  12,
+  4
+ ],
+ "qgrid": [
+  6,
+  6,
+  2
+ ],
+ "relaxed_cell_aa": [
+  2.46316,
+  6.64662
+ ]
+}

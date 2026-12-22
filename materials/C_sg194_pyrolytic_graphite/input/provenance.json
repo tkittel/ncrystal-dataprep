@@ -1,4 +1,12 @@
 {
+ "C_ONCV_PBE-1.2.upf": {
+  "doi": "10.1016/j.cpc.2015.05.011",
+  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
+  "origin": "SG15 ONCV pseudopotentials",
+  "retrieved": "2026-12-22",
+  "terms": "CC-BY-SA-4.0",
+  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/C_ONCV_PBE-1.2.upf"
+ },
  "C_sg194_pyrolytic_graphite.ncmat": {
   "licence_stated_at": "https://github.com/mctools/ncrystal",
   "origin": "NCrystal standard data library, before the changes made here",
@@ -181,6 +189,14 @@
   "retrieved": "2026-12-22",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-48"
+ },
+ "nicklow1972_fig6.csv": {
+  "doi": "10.1103/PhysRevB.5.4951",
+  "note": "points digitised from Fig. 6 (traced from the page scan by a script, not by eye), see the header of the file",
+  "origin": "R. Nicklow, N. Wakabayashi and H. G. Smith, Phys. Rev. B 5 (1972) 4951",
+  "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.5.4951"
  },
  "nicklow1972_table2.csv": {
   "doi": "10.1103/PhysRevB.5.4951",

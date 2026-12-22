@@ -1,0 +1,70 @@
+{
+ "id": "nicklow1972_graphite",
+ "reference": {
+  "authors": ["R.Nicklow", "N.Wakabayashi", "H.G.Smith"],
+  "title": "Lattice dynamics of pyrolytic graphite",
+  "publication": "Physical Review B 5 (1972) 4951-4962",
+  "year": 1972,
+  "doi": "10.1103/PhysRevB.5.4951"
+ },
+ "origin": "Phonon frequencies of pyrolytic graphite (c axes aligned within about 0.4 deg, a axes random) measured by inelastic neutron scattering, digitised from Fig. 6 of the publication (by a script from the page scan, frequencies to about 0.02 THz). Along [001] (Gamma-A): LA, LO, TA, TO, the TA and TO as uncorrected positions of the intensity maxima (the true TO at Gamma is about 1.35 THz, the point 1.49). In the basal plane (shown on Gamma-M, as plotted in the publication; the direction in the plane is not defined for this sample): TA_perp and TO_perp (displacements along c) and L, the longitudinal branches (LA and LO, not separated in the figure). Uncertainties: half the vertical bar where the figure has one, else 0. Left out: the horizontal bars (widths of the neutron groups in xi) and a point at M near 14 THz.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "xi": [0.0995, 0.1994, 0.3023, 0.3995],
+   "frequency_THz": [0.637, 1.087, 1.645, 2.194]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "LA/LO",
+   "xi": [0.4982],
+   "frequency_THz": [2.64]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "LO",
+   "xi": [0.0012, 0.1019, 0.2005, 0.2995, 0.3973],
+   "frequency_THz": [3.764, 3.792, 3.646, 3.345, 3.025]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "xi": [0.2993, 0.3956],
+   "frequency_THz": [0.616, 0.841]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "TA/TO",
+   "xi": [0.4977],
+   "frequency_THz": [1.034]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "TO",
+   "xi": [0.0003, 0.1028, 0.2005, 0.3018, 0.3967],
+   "frequency_THz": [1.488, 1.489, 1.408, 1.333, 1.153]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "L",
+   "xi": [0.0087, 0.0107, 0.0118, 0.0141, 0.0162, 0.0164, 0.0199, 0.0248, 0.03, 0.0407, 0.0418, 0.045, 0.0498, 0.058, 0.0754, 0.0844, 0.092],
+   "frequency_THz": [1.993, 1.78, 1.466, 2.985, 2.458, 2.0, 2.968, 2.983, 3.148, 6.016, 5.007, 6.023, 6.019, 7.039, 10.0, 10.013, 12.009]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "TA_perp",
+   "xi": [0.0201, 0.0403, 0.0605, 0.0801, 0.0998, 0.1196, 0.1461, 0.1997, 0.2513, 0.2923, 0.3468, 0.3913, 0.4293],
+   "frequency_THz": [0.115, 0.274, 0.467, 0.669, 0.968, 1.246, 1.799, 3.052, 4.636, 6.54, 8.547, 10.332, 11.736],
+   "frequency_err_THz": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.456, 0.0, 0.0, 0.0, 0.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "TO_perp",
+   "xi": [0.0492, 0.099, 0.1489, 0.1981, 0.2396, 0.2978, 0.3615, 0.4031, 0.4321],
+   "frequency_THz": [3.813, 3.906, 4.223, 4.858, 5.835, 7.54, 10.033, 11.028, 12.536]
+  }
+ ]
+}

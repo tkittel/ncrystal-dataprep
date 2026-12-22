@@ -1,0 +1,19 @@
+{
+ "ncrystal": {
+  "patches": {},
+  "repo": "https://github.com/tkittel/ncrystal",
+  "version": "4.4.7"
+ },
+ "packages": {
+  "matplotlib": "3.11.2",
+  "mp-api": "0.47.3",
+  "numpy": "2.5.5",
+  "phonopy": "4.14.0",
+  "pymatgen": "2026.10.24",
+  "scipy": "1.18.1",
+  "spglib": "2.8.0"
+ },
+ "python": "3.13.18",
+ "system": "Linux x86_64",
+ "tools_lock": "tools_dft.lock"
+}

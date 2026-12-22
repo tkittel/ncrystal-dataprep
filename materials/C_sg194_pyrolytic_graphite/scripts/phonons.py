@@ -22,8 +22,9 @@
 ################################################################################
 
 
-# Phonons of graphite from force constants: the Materials Project (mp-48,
-# pheasy) and the force model of Nicklow et al. (1972). For each: VDOS of
+# Phonons of graphite from force constants: the own DFPT (LDA, from
+# output/dfpt_fc.tar.xz of dft.py), the Materials Project (mp-48, pheasy)
+# and the force model of Nicklow et al. (1972). For each: VDOS of
 # C, VDOS per principal axis of each site, and of each site and of C
 # projected on the c axis and on the basal plane (output/vdos_<key>.txt),
 # displacements (uij) at several temperatures, msd per axis against
@@ -31,11 +32,13 @@
 
 import itertools
 import json
+import tarfile
+import tempfile
 
 import nicklow
 import numpy as np
 
-from ncdataprep import matutils, phonons
+from ncdataprep import matutils, phonons, qe
 
 sites = { 'C1' : ( 0, 0, 0.25 ), 'C2' : ( 1 / 3, 2 / 3, 0.25 ) }
 TEMPS = ( 20, 50, 100, 200, 293.15, 300, 500, 700, 1000, 1150, 1500, 1750,
@@ -115,9 +118,20 @@ def bands( ph ):
                 for a, b in itertools.pairwise( f ) ) ) }
     return out
 
+def dfpt_model():
+    # Phonopy object of the force constants of the own DFPT (dft.py).
+    out = matutils.subdir( 'output' )
+    q = json.loads( ( out / 'dft.json' ).read_text() )['qgrid']
+    with tempfile.TemporaryDirectory() as d:
+        with tarfile.open( out / 'dfpt_fc.tar.xz' ) as t:
+            t.extractall( d, filter = 'data' )
+        return qe.phonopy_from_fc( d, q )
+
 def candidates():
     # (key, title, phonopy object) of the calculations with force constants.
-    return [ ( 'mp', 'Graphite, mp-48 (Materials Project, pheasy)',
+    return [ ( 'dfpt', 'Graphite, own DFPT (Quantum ESPRESSO, LDA)',
+               dfpt_model() ),
+             ( 'mp', 'Graphite, mp-48 (Materials Project, pheasy)',
                phonons.load_mp( matutils.subdir( 'input' )
                                 / 'mp-48_force_constants.json.xz' ) ),
              ( 'nicklow', 'Graphite, force model of Nicklow et al. (1972)',
