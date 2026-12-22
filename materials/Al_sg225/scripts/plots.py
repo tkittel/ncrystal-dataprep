@@ -109,7 +109,7 @@ def sears_msd( T ):
 # measurements. The files of the other candidates are shown on request.
 validation = f"""\
 # Validation of {fn} against measured total cross sections, heat
-# capacities and Debye-Waller factors.
+# capacities, entropies and Debye-Waller factors.
 
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
@@ -206,6 +206,25 @@ gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
 literature = "giauque1941_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy of a phonon spectrum at a temperature tests the \
+phonon energies at that temperature (no Cp - Cv correction is needed). \
+Al_sg225.ncmat describes the phonons near room temperature: its entropy is \
+within 0.1% of the measured one at 300K and 1.5% at 200K, but 6% high at \
+100K and 12% at 50K, as the phonons of Al stiffen on cooling. The phonons \
+of the force constants fitted at 80K are within 1% at 50 to 100K, and 2.6% \
+low at 300K."
+xmin = 30
+xmax = 310
+
+[[plot.data]]
+literature = "giauque1941_al_entropy"
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
@@ -639,6 +658,23 @@ def datalib():
         'heat_capacity', [ { 'temperatures_K' : T,
                              'cp_J_per_K_mol' : [ float( f'{x*4.184:.4g}' )
                                                   for x in c ] } ] )
+    T, *_, S = table( 'giauque1941_table3.csv' ).T
+    keep = T >= 30
+    compare.export_literature(
+        'giauque1941_al_entropy', ref( [ 'W.F.Giauque', 'P.F.Meads' ], 'The'
+                                       ' Heat Capacities and Entropies of'
+                                       ' Aluminum and Copper from 15 to 300 K',
+                                       'Journal of the American Chemical'
+                                       ' Society 63 (1941) 1897-1901', 1941,
+                                       '10.1021/ja01852a027' ),
+        'Entropy of single crystal aluminium (99.944%), from the heat capacity'
+        ' measured by calorimetry, as smoothed in Table III of the'
+        ' publication, converted from cal/(K mol) with 1 cal = 4.184 J. Only'
+        ' from 30 K: below, the values are printed to 0.001 cal/(K mol), and'
+        ' the electronic entropy is 38% of the total at 20 K.',
+        'entropy', [ { 'temperatures_K' : T[keep],
+                       's_J_per_K_mol' : [ float( f'{x*4.184:.4g}' )
+                                           for x in S[keep] ] } ] )
     compare.export_literature(
         'butt1988_al', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature factors'

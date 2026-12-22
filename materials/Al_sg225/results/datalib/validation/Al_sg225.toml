@@ -1,5 +1,5 @@
 # Validation of Al_sg225.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors.
+# capacities, entropies and Debye-Waller factors.
 
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
@@ -89,6 +89,19 @@ gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
 literature = "giauque1941_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy of a phonon spectrum at a temperature tests the phonon energies at that temperature (no Cp - Cv correction is needed). Al_sg225.ncmat describes the phonons near room temperature: its entropy is within 0.1% of the measured one at 300K and 1.5% at 200K, but 6% high at 100K and 12% at 50K, as the phonons of Al stiffen on cooling. The phonons of the force constants fitted at 80K are within 1% at 50 to 100K, and 2.6% low at 300K."
+xmin = 30
+xmax = 310
+
+[[plot.data]]
+literature = "giauque1941_al_entropy"
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
