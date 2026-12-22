@@ -221,10 +221,11 @@ came from OCLIMAX, `decision` is `phonondb`, `file` or `open` (rule in
   public. Assume the maintainer can get any paper: when one is needed, ask
   for it (in `papers_wanted` of the material's `open.json`) rather than
   making do without it.
-- Never put commit hashes or names of feature branches in committed files
-  or commit messages: history may be rewritten. The only exceptions are
-  the ref in `ncrystal/ncrystal.toml` and the delivery branch in
-  `deliver.py`. Everything must be rerunnable mechanically with the
+- Never put commit hashes or branch names in commit messages or committed
+  files, as history may be rewritten. The only places a branch name is
+  written are the files that set it: `ncrystal/ncrystal.toml` (the
+  NCrystal development branch) and `deliver.py` (the delivery branch).
+  Commit messages never name a branch. Everything must be rerunnable mechanically with the
   NCrystal that `ncrystal/ncrystal.toml` names (see "Before an NCrystal
   release" in [process.md](docs/process.md)).
 - The marker word for work-in-progress notes (as in NCrystal) is not used
