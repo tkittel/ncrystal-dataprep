@@ -50,7 +50,7 @@ M = np.array( [ [ 2, 1, 1 ], [ -1, 1, 1 ], [ -1, -2, 1 ] ] ) / 3
 directions = { 'Gamma-Z' : ( 1, 1, 1 ), 'Gamma-A' : ( 0, 1, 0 ),
                'Gamma-D' : ( 1, 0, 1 ) }
 tables = { 5 : 'Gamma-Z', 6 : 'Gamma-Z', 7 : 'Gamma-Z', 8 : 'Gamma-A',
-           9 : 'Gamma-A', 10 : 'Gamma-D' }
+           9 : 'Gamma-A', 10 : 'Gamma-D', 11 : 'Gamma-D' }
 
 def info( s ):
     # The structure with sites s.
@@ -63,7 +63,7 @@ def info( s ):
 
 def measured():
     # Rows (table, representation, xi, branch, THz, error) of Schober et al.
-    with ( matutils.subdir( 'input' ) / 'schober1993_tables5-10.csv'
+    with ( matutils.subdir( 'input' ) / 'schober1993_tables5-11.csv'
           ).open() as f:
         return [ ( int( r['table'] ), r['rep'], float( r['xi'] ),
                    int( r['branch'] ), float( r['nu'] ), float( r['err'] ) )
@@ -121,6 +121,37 @@ def dispersion( ph ):
             out[name][f'{xi:.2f}'] = [ round( float( x ), 4 ) for x in f ]
     return out
 
+def bands( ph ):
+    # Dense branches (THz) along the measured directions, xi 0 to 0.5 in
+    # steps of 0.01 (rhombohedral, as Schober et al.), followed through
+    # crossings by the eigenvector overlap of neighbouring wave vectors
+    # (phonopy's band connection). Also, per direction, the largest step and
+    # second difference of any branch, and the number of steps at which
+    # following the branches changed the order of the frequencies.
+    Ah, _ = hex_setting( ph, sites_schober )
+    recip = np.linalg.inv( Ah ).T
+    xi = np.round( np.arange( 0, 0.5001, 0.01 ), 2 )
+    out = {}
+    for name, hr in directions.items():
+        hh = np.linalg.solve( M, np.outer( xi, hr ).T ).T
+        q = ( hh @ recip ) @ ph.primitive.cell.T
+        ph.run_band_structure( [ q ], is_band_connection = True )
+        f = np.array( ph.band_structure.frequencies[0] )
+        d2 = np.abs( np.diff( f, 2, axis = 0 ) )
+        out[name] = {
+            'xi' : xi.tolist(),
+            'branches' : [ [ round( float( x ), 3 ) for x in b ]
+                           for b in f.T ],
+            'max_step' : float( np.abs( np.diff( f, axis = 0 ) ).max() ),
+            'max_second_difference' : float( d2.max() ),
+            'xi_max_second_difference' : float( xi[1:-1][
+                np.unravel_index( d2.argmax(), d2.shape )[0]] ),
+            'reordered_steps' : int( sum(
+                not np.array_equal( np.argsort( a, kind = 'stable' ),
+                                    np.argsort( b, kind = 'stable' ) )
+                for a, b in itertools.pairwise( f ) ) ) }
+    return out
+
 def compare_dispersion( disp ):
     # For each measured frequency: the nearest calculated one at its wave
     # vector, and for the acoustic branches (branches 1 of Tables 5, 7, 8,
@@ -167,6 +198,7 @@ def main():
         disp = dispersion( ph )
         res[key]['dispersion'] = disp
         res[key]['schober'] = compare_dispersion( disp )
+        res[key]['bands'] = bands( ph )
     for key, title in ( ( 'phonondb', 'Al2O3 from phonondb mp-1143 (PBEsol)' ),
                         ( 'mp', 'Al2O3 from the force constants of mp-1143 '
                           '(Materials Project, pheasy)' ) ):

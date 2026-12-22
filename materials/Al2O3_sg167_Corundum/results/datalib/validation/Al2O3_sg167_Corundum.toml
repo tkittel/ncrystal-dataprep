@@ -8,6 +8,12 @@ label = "phonondb"
 reason = "VDOS from phonondb (PBEsol, mp-1143), proposed: harmonic heat capacity 8 to 11% above the measured one from 30 to 100K (the current curves 15 to 42%), and msd of Al at room temperature 4 to 22% above the X-ray values (the current curves 18 to 38%)."
 extra = true
 
+[[datafile]]
+file = "Al2O3_sg167_Corundum_mp.ncmat"
+label = "Materials Project"
+reason = "VDOS from the force constants of the Materials Project (PBE, mp-1143), for comparison: heat capacity as phonondb from 60K on, lower from 10 to 40K, but further from the measured phonon dispersion (no non-analytic term, so the longitudinal optical modes near Gamma are too low, longitudinal acoustic branch along Gamma-Z 20 to 30% soft)."
+extra = true
+
 [[plot]]
 kind = "total_xs"
 title = "single crystals"
@@ -72,3 +78,25 @@ kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "The measured spectrum of corundum we know of (Loong 1999) is published only as a figure."
+comment = "The phonon dispersion plot compares the calculations behind the phonondb and Materials Project curves with measured branches."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
+comment = "Measured at 20K against the calculations behind the curves of the phonondb and Materials Project data files. The curves of the current file were digitised from a figure of the phonon spectra, without force constants, so it has no branches here. xi is along the reciprocal vectors of the rhombohedral cell, as in the measurement."
+
+[[plot.data]]
+literature = "schober1993_al2o3"
+
+[[plot.data]]
+literature = "togo_phonondb_mp1143_al2o3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is under 0.1 THz, and the curves were checked by eye."
+vdos_of_datafile = "Al2O3_sg167_Corundum_phonondb.ncmat"
+
+[[plot.data]]
+literature = "materialsproject_mp1143_al2o3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.15 THz, at an avoided crossing near 19 THz, and the curves were checked by eye."
+vdos_of_datafile = "Al2O3_sg167_Corundum_mp.ncmat"

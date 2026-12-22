@@ -88,10 +88,10 @@ Triage claims, checked:
   and 200K. Some subscript digits of the scan were settled with the
   smoothing functions of the paper (eqs. 1, 2).
 - H. Schober, D. Strauch, B. Dorner, Z. Phys. B 92, 273 (1993),
-  https://doi.org/10.1007/BF01308745. Read. Tables 5 to 10: phonon
+  https://doi.org/10.1007/BF01308745. Read. Tables 5 to 11: phonon
   frequencies measured at 20K by inelastic neutron scattering along
-  Gamma-Z, Gamma-A, Gamma-D (in `input/`, Table 10 branches 1 and 2 only).
-  Errors in brackets, else 0.3 THz (their convention). The wave vector
+  Gamma-Z, Gamma-A, Gamma-D (all values in `input/`). Errors in
+  brackets, else 0.3 THz (their convention). The wave vector
   resolution is poor (text), which raises the measured acoustic
   frequencies near Gamma, so the acoustic comparison uses xi 0.15 to 0.25.
 - NIST-JANAF Al-096: Cp and S.
@@ -144,7 +144,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.4, +1.2% | 0.1% |
 | S at 298.15K [J/(K mol atoms)] | 11.55 | 10.61 | 10.59 | 10.19 (JANAF) |
 | acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.070(14) (2.4) | Schober, 20K, 21 values |
-| optical above 8.5 THz: calculated/measured-1 (rms) | | -0.9% (1.9%) | -0.9% (3.0%) | 258 values |
+| optical above 8.5 THz: calculated/measured-1 (rms) | | -0.9% (1.9%) | -1.0% (3.0%) | 364 values |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -182,11 +182,16 @@ Where the candidates differ by more than the measurement uncertainty:
 
 ![Dispersion](results/plots/dispersion.svg)
 
+(The same as the dispersion plot for ncrystal-datalib, see Validation,
+kept here so that it can be reviewed before the website is built.)
+
 Against the dispersion measured at 20K, phonondb is better than MP:
 the longitudinal acoustic branch of MP along Gamma-Z is 20 to 30% too
-soft at xi up to 0.3 (visible in the plot), its acoustic branches do not
+soft at xi up to 0.2 (visible in the plot), its acoustic branches do not
 scale as one (chi^2/n 2.4 against 0.3) and its optical modes scatter
-more (rms 3.0% against 1.9%). Both are 5 to 7% too soft in the acoustic
+more (rms 3.0% against 1.9%). MP has no non-analytic term (no Born
+charges), so its highest longitudinal optical modes near Gamma are 4 to 5
+THz below the measured ones. Both are 5 to 7% too soft in the acoustic
 branches, which fits their Cv being 8 to 11% above Cp at 30 to 100K.
 Why MP's Cv is lower than phonondb's at 10 to 30K is not clear from the
 measured branches.
@@ -253,9 +258,26 @@ divide_by 5):
   1000K (thermal expansion, anharmonicity).
 - msd: Kirfel and Eichhorn (MUSY, 295K) and Lewis et al. (293K), per
   element.
-- vdos: no data (Loong 1999 is a figure only).
+- vdos: no data (Loong 1999 is a figure only). Its comment points to
+  the dispersion plot.
+- dispersion (Gamma-Z, Gamma-A, Gamma-D, xi in reciprocal units of the
+  rhombohedral cell, as Schober et al.): all values of Tables 5 to 11 of
+  Schober et al. (20K, `schober1993_al2o3`, one series per direction,
+  with errors), and the branches of phonondb and of the Materials Project
+  (`togo_phonondb_mp1143_al2o3`, `materialsproject_mp1143_al2o3`, 70 kB
+  each), tied to their data files with `vdos_of_datafile`. The current
+  file has digitised curves without force constants, so no branches. The
+  calculated branches are at steps of 0.01 in xi, followed through
+  crossings by eigenvector overlap (phonopy's band connection): the
+  largest second difference along a branch is 0.09 THz (phonondb) and
+  0.15 THz (MP, at an avoided crossing near 19 THz), against 0.22 and 0.28
+  THz when frequencies are sorted instead. Checked by eye, then drawn as
+  lines. The acoustic points at xi 0.05 and 0.1 are kept, with a note on
+  the wave vector resolution in their origin. This is the plot that shows
+  the evidence for phonondb against MP.
 - `[[datafile]]` extra: the proposed file, as
-  `Al2O3_sg167_Corundum_phonondb.ncmat`.
+  `Al2O3_sg167_Corundum_phonondb.ncmat`, and the Materials Project one, as
+  `Al2O3_sg167_Corundum_mp.ncmat` (now with a full header).
 
 `ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
 files in a clone of ncrystal-datalib.

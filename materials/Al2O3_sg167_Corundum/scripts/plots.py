@@ -161,27 +161,21 @@ def plot_msd():
                      tmax = 600 )
 
 def plot_dispersion():
-    # Calculated frequencies along the three directions against those
-    # measured at 20K (Schober et al. 1993, Tables 5-10).
+    # Calculated branches (xi in steps of 0.01, followed through crossings)
+    # along the three directions against the frequencies measured at 20K
+    # (Schober et al. 1993, Tables 5-11).
     plt = plots.plt()
     d = json.loads( out( 'phonons.json' ).read_text() )
     meas = d['phonondb']['schober']['rows']
-    dirs = { 'Gamma-Z' : ( 5, 6, 7 ), 'Gamma-A' : ( 8, 9 ),
-             'Gamma-D' : ( 10, ) }
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 4.4 ), sharey = True,
                              layout = 'constrained' )
     for ax, ( name, tabs ) in zip( axs, dirs.items(), strict = True ):
         for ( lbl, key ), st in zip( ( ( NEW, 'phonondb' ), ( MP, 'mp' ) ),
                                      compare.styles( [ NEW, MP ] ),
                                      strict = True ):
-            disp = d[key]['dispersion'][name]
-            xi = np.array( [ float( x ) for x in disp ] )
-            f = np.array( list( disp.values() ) )
-            for i in range( f.shape[1] ):
-                # acoustic modes from 0 at Gamma (no Gamma point computed)
-                x0, f0 = ( ( [ 0.0 ], [ 0.0 ] ) if i < 3 else ( [], [] ) )
-                ax.plot( [ *x0, *xi ], [ *f0, *f[:, i] ],
-                         label = lbl if i == 0 else None,
+            b = d[key]['bands'][name]
+            for i, f in enumerate( b['branches'] ):
+                ax.plot( b['xi'], f, label = lbl if i == 0 else None,
                          **{ **st, 'lw' : 0.8 } )
         r = [ x for x in meas if x[0] in tabs ]
         ax.errorbar( [ x[2] for x in r ], [ x[4] for x in r ],
@@ -216,6 +210,18 @@ def plot_dispersion():
                f'(xi 0.15-0.25) {100 * s["acoustic_mean_rel"]:+.1f}% '
                f'+- {100 * s["acoustic_sem_rel"]:.1f}% '
                f'({s["acoustic_n"]} values)' )
+        for name, b in d[key]['bands'].items():
+            print( f'{key} {name}: {len( b["branches"] )} branches of '
+                   f'{len( b["xi"] )} points, largest step '
+                   f'{b["max_step"]:.3f} THz, largest second difference '
+                   f'{b["max_second_difference"]:.3f} THz (xi '
+                   f'{b["xi_max_second_difference"]:.2f}), order changed at '
+                   f'{b["reordered_steps"]} steps' )
+
+phonondb_uuid = '085cd23e-52cd-43fa-8d44-27371dcc82d5'
+# Tables of Schober et al. by direction.
+dirs = { 'Gamma-Z' : ( 5, 6, 7 ), 'Gamma-A' : ( 8, 9 ),
+         'Gamma-D' : ( 10, 11 ) }
 
 exfor_sets = ( ( '31743002', 'Cantargi 2015' ),
                ( '13761006', 'Harvey 1977, thick' ),
@@ -310,6 +316,16 @@ curves 15 to 42%), and msd of Al at room temperature 4 to 22% above the \
 X-ray values (the current curves 18 to 38%)."
 extra = true
 
+[[datafile]]
+file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
+label = "Materials Project"
+reason = "VDOS from the force constants of the Materials Project (PBE, \
+mp-1143), for comparison: heat capacity as phonondb from 60K on, lower \
+from 10 to 40K, but further from the measured phonon dispersion (no \
+non-analytic term, so the longitudinal optical modes near Gamma are too \
+low, longitudinal acoustic branch along Gamma-Z 20 to 30% soft)."
+extra = true
+
 [[plot]]
 kind = "total_xs"
 title = "single crystals"
@@ -379,7 +395,117 @@ title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "The measured spectrum of corundum we know of (Loong \
 1999) is published only as a figure."
+comment = "The phonon dispersion plot compares the calculations behind \
+the phonondb and Materials Project curves with measured branches."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
+comment = "Measured at 20K against the calculations behind the curves of \
+the phonondb and Materials Project data files. The curves of the current \
+file were digitised from a figure of the phonon spectra, without force \
+constants, so it has no branches here. xi is along the reciprocal vectors \
+of the rhombohedral cell, as in the measurement."
+
+[[plot.data]]
+literature = "schober1993_al2o3"
+
+[[plot.data]]
+literature = "togo_phonondb_mp1143_al2o3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is under 0.1 THz, and the curves were checked by eye."
+vdos_of_datafile = "{fn.replace( '.ncmat', '_phonondb.ncmat' )}"
+
+[[plot.data]]
+literature = "materialsproject_mp1143_al2o3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is 0.15 THz, at an avoided crossing near 19 THz, and the curves were \
+checked by eye."
+vdos_of_datafile = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 """
+
+def export_dispersion():
+    # Literature data for the dispersion plot: Schober et al. (all branches
+    # of a direction in one series) and the dense branches of phonondb and
+    # of the Materials Project (one series per branch).
+    T = 20.0
+    rows = json.loads( out( 'phonons.json' ).read_text()
+                       )['phonondb']['schober']['rows']
+    series = []
+    for name, tabs in dirs.items():
+        r = sorted( ( x for x in rows if x[0] in tabs ),
+                    key = lambda x: ( x[2], x[4] ) )
+        series.append( { 'temperature_K' : T, 'direction' : name,
+                         'xi' : [ x[2] for x in r ],
+                         'frequency_THz' : [ x[4] for x in r ],
+                         'frequency_err_THz' : [ x[5] for x in r ] } )
+    compare.export_literature(
+        'schober1993_al2o3', {
+            'authors' : [ 'H.Schober', 'D.Strauch', 'B.Dorner' ],
+            'title' : 'Lattice dynamics of sapphire (Al2O3)',
+            'publication' : 'Zeitschrift fuer Physik B 92 (1993) 273-283',
+            'year' : 1993, 'doi' : '10.1007/BF01308745' },
+        'Phonon frequencies of a single crystal of sapphire measured at 20 K'
+        ' by inelastic neutron scattering (triple-axis spectrometers IN1 and'
+        ' IN3 at the ILL), all values of Tables 5 to 11 of the publication,'
+        ' along Gamma-Z [xi,xi,xi], Gamma-A [0,xi,0] and Gamma-D [xi,0,xi]'
+        ' in reciprocal units of the rhombohedral cell (all branches of a'
+        ' direction in one series). Uncertainties as given in brackets,'
+        ' else 0.3 THz, as stated in the publication. Nothing is left out,'
+        ' but the publication notes a poor wave vector resolution, which'
+        ' can raise the acoustic frequencies at the smallest xi (0.05 and'
+        ' 0.1), and signals near 17.5 to 20 THz of spurious origin.',
+        'dispersion', series )
+    d = json.loads( out( 'phonons.json' ).read_text() )
+    for key, ident, ref, origin, stated_at in (
+            ( 'phonondb', 'togo_phonondb_mp1143_al2o3', {
+                'authors' : [ 'A.Togo' ],
+                'title' : 'First-principles phonon calculations with'
+                ' phonopy and phono3py',
+                'publication' : 'Journal of the Physical Society of Japan 92'
+                ' (2023) 012001', 'year' : 2023,
+                'doi' : '10.7566/JPSJ.92.012001' },
+              'Phonon branches of corundum calculated with phonopy from the'
+              ' force constants of phonondb (A. Togo, PBEsol, 2x2x1'
+              ' supercell of the hexagonal cell, with the non-analytic term'
+              ' from Born charges), entry mp-1143,'
+              f' https://mdr.nims.go.jp/datasets/{phonondb_uuid}, the same'
+              ' calculation as the phonon spectra of the data file'
+              ' Al2O3_sg167_Corundum_phonondb.ncmat',
+              'https://mdr.nims.go.jp/datasets/' + phonondb_uuid ),
+            ( 'mp', 'materialsproject_mp1143_al2o3', {
+                'authors' : [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen',
+                              'W.D.Richards', 'S.Dacek', 'S.Cholia',
+                              'D.Gunter', 'D.Skinner', 'G.Ceder',
+                              'K.A.Persson' ],
+                'title' : 'Commentary: The Materials Project: A materials'
+                ' genome approach to accelerating materials innovation',
+                'publication' : 'APL Materials 1 (2013) 011002',
+                'year' : 2013, 'doi' : '10.1063/1.4812323' },
+              'Phonon branches of corundum calculated with phonopy from the'
+              ' force constants of the Materials Project (PBE, pheasy, 3x3x3'
+              ' supercell of the rhombohedral cell, no non-analytic term, so'
+              ' the longitudinal optical modes near Gamma are too low),'
+              ' entry mp-1143, https://www.materialsproject.org/materials/'
+              'mp-1143, the same calculation as the phonon spectra of the'
+              ' data file Al2O3_sg167_Corundum_mp.ncmat',
+              'https://next-gen.materialsproject.org/about/terms' ) ):
+        series = [ { 'direction' : name, 'xi' : b['xi'],
+                     'frequency_THz' : [ x + 0.0 for x in f ] }
+                   for name, b in d[key]['bands'].items()
+                   for f in b['branches'] ]
+        compare.export_literature(
+            ident, ref, origin + ', along the directions of Schober et al.'
+            ' 1993 (reciprocal units of the rhombohedral cell), xi in steps'
+            ' of 0.01, one series per branch, followed through crossings by'
+            ' the overlap of the eigenvectors at neighbouring wave vectors.',
+            'dispersion', series, terms = 'CC-BY-4.0', stated_at = stated_at,
+            calculated = True )
 
 def datalib():
     # Files for ncrystal-datalib: validation plots, measured data and the
@@ -389,6 +515,8 @@ def datalib():
     ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
     ( d / 'datafiles' / fn.replace( '.ncmat', '_phonondb.ncmat' ) ).write_text(
         out( fn ).read_text() )
+    compare.export_datafile( fn.replace( '.ncmat', '_mp.ncmat' ) )
+    export_dispersion()
     def ref( authors, title, publication, year, doi ):
         return { 'authors' : authors, 'title' : title,
                  'publication' : publication, 'year' : year, 'doi' : doi }

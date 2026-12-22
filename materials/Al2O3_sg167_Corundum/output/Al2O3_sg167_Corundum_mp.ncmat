@@ -1,7 +1,63 @@
 NCMAT v8
 #
-# As output/Al2O3_sg167_Corundum.ncmat, with the VDOS curves from the
-# force constants of mp-1143 of the Materials Project.
+# Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 2327K (NIST-JANAF).
+#
+# Structure converted from:
+#
+#    "Accurate structure analysis with synchrotron radiation.
+#     The electron density in Al2O3 and Cu2O"
+#    Kirfel, A. and Eichhorn, K. [Acta Crystallographica A 46, 1990]
+#    DOI: https://dx.doi.org/10.1107/S0108767389012596
+#    Crystallography Open Database entry 9007498
+#    https://www.crystallography.net/cod/9007498.html
+#    (cell from their synchrotron data at 295K, positions from their
+#     refinement MULSF of the X-ray data of Lewis et al. [1])
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2300448.html
+#    https://www.crystallography.net/cod/2101056.html
+#    https://www.crystallography.net/cod/9007496.html
+#    https://www.crystallography.net/cod/9007634.html
+#    https://www.crystallography.net/cod/9008081.html
+#    https://www.materialsproject.org/materials/mp-1143
+#
+# The VDOS curves were calculated with Phonopy [2] from the force
+# constants of mp-1143 of the Materials Project [3] (PBE, pheasy), which have
+# no non-analytic term (no Born charges), so the longitudinal optical modes
+# near Gamma are too low. Their harmonic heat capacity is above the measured
+# one [4] by 8% at 100K and 1.2% at 298K, and below it from 10 to 30K. The
+# longitudinal acoustic branch along Gamma-Z is 20 to 30% softer than measured
+# at 20K [5]. The mean squared displacements at 293K are 0.0029Aa^2 (Al)
+# and 0.0033Aa^2 (O), while X-ray diffraction at room temperature gives 0.0024
+# (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2 [1] (Al) and 0.0029 to
+# 0.0034Aa^2 (O).
+#
+# The shape of the anisotropic displacements (uij) of O is from the
+# refinement MUSY of the synchrotron X-ray data at 295K of Kirfel and
+# Eichhorn (Table 6). Only the shape is used, the magnitudes follow from the
+# VDOS curves. Al has no uij, as it is nearly isotropic there (anisotropy
+# 0.02, O 0.47).
+#
+# References:
+#  [1]: Lewis, J., Schwarzenbach, D. and Flack, H. D., "Electric field
+#       gradients and charge density in corundum, alpha-Al2O3", Acta
+#       Crystallographica A 38 (1982) 733,
+#       https://doi.org/10.1107/S0567739482001478
+#  [2]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [3]: Materials Project, phonons of Al2O3 (mp-1143):
+#       https://www.materialsproject.org/materials/mp-1143
+#  [4]: Ditmars, D. A. et al., "Enthalpy and heat-capacity standard
+#       reference material: synthetic sapphire (alpha-Al2O3) from 10 to
+#       2250K", J. Res. Natl. Bur. Stand. 87 (1982) 159,
+#       https://doi.org/10.6028/jres.087.012
+#  [5]: Schober, H., Strauch, D. and Dorner, B., "Lattice dynamics of
+#       sapphire (Al2O3)", Zeitschrift fuer Physik B 92 (1993) 273,
+#       https://doi.org/10.1007/BF01308745
 #
 @CELL
   lengths 4.757 !! 12.9877

@@ -327,20 +327,24 @@ def _datalib( *parts ):
 
 def export_literature( ident, reference, origin, quantity, series, *,
                        calculated = False, internal_note = None,
-                       terms = 'publication-values' ):
+                       terms = 'publication-values', stated_at = None ):
     # Data from a publication for validation plots in ncrystal-datalib
     # (3rdparty/literature/<ident>.json, format in its literature.py):
     # reference (authors, title, publication, year, doi or url), what was
     # measured or calculated and how (origin), quantity and series (values
-    # as published, in the units of the quantity).
+    # as published, in the units of the quantity). stated_at: where the
+    # terms are stated (licence_stated_at, needed e.g. for CC-BY).
     obj = { 'id' : ident, 'reference' : reference, 'origin' : origin,
             'terms' : terms }
+    if stated_at:
+        obj['licence_stated_at'] = stated_at
     if internal_note:
         obj['internal_note'] = internal_note
     obj['quantity'] = quantity
     if calculated:
         obj['calculated'] = True
-    obj['series'] = [ { k : _plain( v ) if hasattr( v, '__len__' ) else v
+    obj['series'] = [ { k : _plain( v ) if hasattr( v, '__len__' )
+                        and not isinstance( v, str ) else v
                         for k, v in s.items() } for s in series ]
     f = _datalib( '3rdparty', 'literature' ) / f'{ident}.json'
     f.write_text( _fmt_json( obj ) + '\n' )

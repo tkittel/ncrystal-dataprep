@@ -160,6 +160,19 @@ temperature gives 0.0024 (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2
 [LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).
 """
 
+dyn_mp = """\
+WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
+constants of mp-1143 of the Materials Project [MP] (PBE, pheasy), which have
+no non-analytic term (no Born charges), so the longitudinal optical modes
+near Gamma are too low. Their harmonic heat capacity is above the measured
+one [CP] by {c100:.0%} at 100K and {c298:.1%} at 298K, and below it from 10
+to 30K. The longitudinal acoustic branch along Gamma-Z is 20 to 30% softer
+than measured at 20K [DISP]. The mean squared displacements at 293K are
+{mal}Aa^2 (Al) and {mo}Aa^2 (O), while X-ray diffraction at room
+temperature gives 0.0024 (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2
+[LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).
+"""
+
 references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
@@ -177,6 +190,9 @@ Lewis, J., Schwarzenbach, D. and Flack, H. D., "Electric field
 gradients and charge density in corundum, alpha-Al2O3", Acta
 Crystallographica A 38 (1982) 733,
 https://doi.org/10.1107/S0567739482001478""",
+    'MP' : """\
+Materials Project, phonons of Al2O3 (mp-1143):
+https://www.materialsproject.org/materials/mp-1143""",
     'DISP' : """\
 Schober, H., Strauch, D. and Dorner, B., "Lattice dynamics of
 sapphire (Al2O3)", Zeitschrift fuer Physik B 92 (1993) 273,
@@ -222,12 +238,8 @@ def main():
     old = review.old_curves( matutils.subdir( 'input' ) / fn )
     write( old, dyn_old, fn, 'results' )
     write( curves( 'phonondb' ), dyn_new, fn, 'output' )
-    mp = curves( 'mp' )
-    comp = review.with_curves( composer(
-        'As output/Al2O3_sg167_Corundum.ncmat, with the VDOS curves from the\n'
-        'force constants of mp-1143 of the Materials Project.' ), mp )
-    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_mp.ncmat' ),
-                          where = 'output' )
+    write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
+           'output' )
 
 if __name__ == '__main__':
     main()
