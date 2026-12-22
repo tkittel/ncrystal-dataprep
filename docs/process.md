@@ -316,9 +316,11 @@ decides nothing.
 - A material goes into a patch for NCrystal or ncrystal-datalib only after
   the maintainer has signed off on it.
 - A material is discussed with the maintainer only once all the papers its
-  worker requested are in. A request for "any measurement of X" counts as
-  done only when it names a real publication that has been obtained, or
-  when the maintainer drops it.
+  worker requested are in, or the maintainer has deferred or dropped them.
+  A request for "any measurement of X" counts as done only when it names a
+  real publication that has been obtained, or when the maintainer drops
+  it. A deferred request stays in `open.json`, and the material goes ahead
+  without it: its README says what is open because of it.
 - A material is ready for review by the maintainer (`ready_for_review`
   in `material.toml`) only when its `papers_wanted` is empty, a worker has
   checked it again against the current version of this file and brought
