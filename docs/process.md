@@ -169,7 +169,10 @@ decides nothing.
      footing): run it without asking when it takes up to a few hours on 4
      cores. Larger ones are left for later: note in `open.json` what is
      needed. It is judged against the measurements like every other
-     candidate, and never preferred for being our own.
+     candidate, and never preferred for being our own. It gets a section
+     "Own calculation" in the README of the material, saying how it was
+     done in enough detail to reproduce it, and ncrystal-datalib cites it
+     by the URL of that section.
    - **Choose between candidates with measured data**, not by which
      calculation looks best. For each candidate (the old curves included),
      per element where the data allow:
