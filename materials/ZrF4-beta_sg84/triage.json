@@ -47,4 +47,39 @@
     { "data": "low-temperature Cp table, 5 to 307 K, and polymorph of the sample", "source": "Westrum 1965, J. Chem. Eng. Data 10, 140", "access": "paper" },
     { "data": "isotropic displacement parameters at 293 K (X-ray, Zr 0.0029, F 0.0074 to 0.0106 Aa^2), anisotropic ones perhaps in the paper", "source": "COD 2108041, Papiernik et al. 1982", "access": "paper" },
     { "data": "no inelastic neutron or Raman spectra of crystalline ZrF4 found (Crossref searches)", "source": "none", "access": "open" }
-  ] }
+  ],
+  "oclimax": {
+    "same_force_constants": "Yes, without NAC. File grids from 1.75 (Zr, step 0.4375 meV) and 2.25 meV (F, step 0.375 meV). Against the phonopy partial DOS of phonondb mp-561384 without NAC (25x25x27 mesh, 21^3 identical, positive modes, averaged over the file's bins, smoothed 1 meV FWHM), above the grid start: mean energy Zr file 31.31 against 31.43 meV (-0.4%), F 39.12 against 39.24 meV (-0.3%). Zr gap edges and top (2% of max) 63.42, 67.28, 78.62 against 63.43, 67.52, 78.72 meV, F top 79.61 against 79.48 meV. Peaks agree on the file grid (Zr 14.44, 24.06, 26.69, 28.87, 31.94, 34.56, 39.37, 42.87, 45.94, 61.69, 73.50, F 24.00, 26.25, 31.87, 39.37, 42.75, 46.12, 52.50, 61.50, 73.50, 76.50 meV in both). An offset fits better than a scale: rms over the maximum unshifted Zr 0.020, F 0.026, best offset +0.13 meV for both (0.30 and 0.35 steps, rms 0.011, 0.015), best scale 1.0032, 1.0022 (rms 0.012, 0.017). So the file is low by about a third of its step, not half: with +0.13 meV (file+offset) the mean energies agree within 0.1%. phonondb has no Born charges. With those of the Materials Project pheasy document of mp-561384 (and its epsilon 2.89, 2.88), mapped onto the phonondb cell, the curves differ much more (rms 0.087, 0.086, Zr gap 59.3 to 62.9 meV, Zr mean 30.52 meV, -2.6%), and the imaginary modes drop from 1.95% to 0.18% of all modes (lowest -17.4 to -2.9 meV): the 1x1x2 supercell leaves the interpolation to the zone boundary in a and b to the dipole term. The file was made without NAC.",
+    "checks": [
+      {
+        "data": "Cp at 20, 30, 50, 100 K, 1.180, 3.879, 12.80, 42.09 J/(K mol ZrF4), against harmonic Cv (file 1.782, 4.467, 13.34, 42.66, file+offset 1.725, 4.365, 13.16, 42.40, phonondb with NAC 1.752, 4.638, 13.95, 43.42, without NAC 1.775, 4.416, 13.21, 42.44, phonopy 21^3 and 25x25x27 within 0.3%)",
+        "source": "Westrum, J. Chem. Eng. Data 10 (1965) 140, Table II (adiabatic calorimetry, smoothed), also NIST-JANAF F-144",
+        "file": "+51, +15.2, +4.2, +1.3% (file+offset +46, +12.6, +2.8, +0.7%)",
+        "phonondb": "+48, +19.6, +9.0, +3.2% (without NAC +50, +13.8, +3.2, +0.8%)",
+        "uncertainty": "Cp 2% near 10 K, 0.1% above 35 K. But the sample was monoclinic beta-ZrF4 (made at 973 K and sublimed, stated monoclinic), not the tetragonal alpha form of the file, so Cv above Cp proves nothing here. Materials Project pheasy phonons put Cv of beta (mp-1194272) above alpha (mp-561384) by 65, 32, 8.4, 2.8% at these temperatures, more than the gaps between the curves"
+      },
+      {
+        "data": "S at 100 and 298.15 K, 22.91 and 104.60 J/(K mol ZrF4) (JANAF 22.93, 104.70), against harmonic S (file 24.31, 106.08, file+offset 24.01, 105.57, phonondb with NAC 25.06, 107.30, without NAC 24.18, 105.76)",
+        "source": "Westrum, J. Chem. Eng. Data 10 (1965) 140, Table II (adiabatic calorimetry, smoothed), also NIST-JANAF F-144",
+        "file": "+6.1, +1.4% (file+offset +4.8, +0.9%)",
+        "phonondb": "+9.4, +2.6% (without NAC +5.5, +1.1%)",
+        "uncertainty": "below 0.1%, but for beta-ZrF4: Materials Project pheasy phonons give S of beta 8.0 and 2.9% above alpha at 100 and 298.15 K. Dilation also raises the measured S"
+      },
+      {
+        "data": "Ueq at room temperature (temperature not stated, COD 2108041 gives 293 K), Zr 0.00291(13), F 0.0074 to 0.0106 (multiplicity-weighted mean 0.00861) Aa^2, against msd at 293 K in NCrystal (file Zr 0.00813, F 0.01216, file+offset 0.00769, 0.01181, phonondb curves on a grid from the file's grid start with NAC 0.0074, 0.0116, without NAC 0.0078, 0.0117 at 25x25x27, 21^3 within 5%)",
+        "source": "Papiernik, Mercurio and Frit, Acta Cryst. B38 (1982) 2347, Tableau 1 (Beq, single-crystal X-ray, R 0.030)",
+        "file": "Zr +179%, F +41% (file+offset +164%, +37%)",
+        "phonondb": "Zr +154%, F +35% (without NAC +168%, +36%)",
+        "uncertainty": "esd 4% (Zr). No absorption correction (muR 0.6): a Monte Carlo transmission of the sphere, fitted in sin^2(theta)/lambda^2 over the 1 to 40 deg measured, gives B low by only 0.03 Aa^2 (U 0.0004). Static disorder would only raise Ueq. The phonondb msd depends on the low-energy part: Zr 0.0055 to 0.0101 Aa^2 for grids from 4.1 down to 0.5 meV (E^2 below), so the 4 to 10% gap between the curves is not significant"
+      },
+      {
+        "data": "inelastic spectra, measured dispersion, Raman",
+        "source": "none found for alpha-ZrF4 (Crossref and OpenAlex searches). The DTIC report of Phifer, Gosztola and Angell 1988 on the Raman spectrum of alpha-zirconium fluoride (doi:10.21236/ADA204008) could not be fetched. Raman tests only the Gamma g modes, which the file and phonondb share",
+        "file": "-",
+        "phonondb": "-",
+        "uncertainty": "-"
+      }
+    ],
+    "decision": "open",
+    "summary": "The file has the force constants of the current phonondb entry without NAC (mean energies within 0.4%, 0.13 meV low), and both inherit its instability. No measurement on alpha-ZrF4 separates them. The calorimetry of Westrum 1965 (behind NIST-JANAF F-144) is of monoclinic beta-ZrF4: there the file's Cv is 1.3% above Cp at 100 K, phonondb with NAC 3.2%, without NAC 0.8%, but Materials Project phonons put beta 2.8% above alpha, more than these gaps. The X-ray Ueq of Papiernik et al. 1982 are far below both curves (Zr: file +179%, phonondb +154%), which shows both are too soft, but the gap between them is within the low-energy uncertainty of the unstable phonondb msd. Missing: a low-temperature Cp of tetragonal alpha-ZrF4 (30 to 100 K, where the file and phonondb with NAC differ by 3.7 to 1.8%), or inelastic spectra. Both curves fail the Ueq by a factor 2.5 to 2.8 for Zr, so the triage's plan to replace them (stable phonons) matters more than this choice."
+  } }
