@@ -1,11 +1,17 @@
 summary = """
-Corundum (alpha-Al2O3, trigonal, SG-167), stable from 0K to its melting point at 2327K. The structure is the refinement of Kirfel and Eichhorn (1990) of synchrotron X-ray data at 295K (COD 9007498). The anisotropic displacements of O have the shape of their refinement, while Al is close to isotropic and has none. The VDOS curves of Al and O are those of phonondb entry mp-1143 (DFT, PBEsol), as calculated. Their phonons agree with those measured by Schober et al. (1993) to within 5%, and their heat capacity is 1.3% above the measured one at room temperature. The phonons are slightly too soft at low temperatures: the heat capacity is 8 to 11% too high at 50 to 100K.
+Corundum (alpha-Al2O3, trigonal, SG-167), stable from 0K to its melting point at 2327K. The structure is the refinement of Kirfel and Eichhorn (1990) of synchrotron X-ray data at 295K (COD 9007498). The anisotropic displacements of O have the shape of their refinement, while Al is close to isotropic and has none. The VDOS curves of Al and O are those of phonondb entry mp-1143 (DFT, PBEsol), as calculated. Their phonons agree with those measured by Schober et al. (1993) to within 5%, and their heat capacity is 1.3% above the measured one at room temperature. The phonons are slightly too soft: the heat capacity is 8 to 11% too high at 50 to 100K, and the mean energy of the measured neutron-weighted phonon spectrum (Loong 1999) is 4% above that of the curves.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Al2O3_sg167_Corundum.ncmat against measured total cross
-# sections of single crystals, the heat capacity and the displacements from
-# X-ray diffraction.
+# sections of single crystals, the heat capacity, the entropy and the
+# displacements from X-ray diffraction.
+
+[[datafile]]
+file = "Al2O3_sg167_Corundum_dfpt.ncmat"
+label = "DFPT (LDA)"
+reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with the non-analytic term), for comparison: closest to the measured phonons, with the heat capacity within 1.3% of the measured one from 10 to 300K (Al2O3_sg167_Corundum.ncmat: up to 11% above it), the measured branches within 0.3% on average and the mean energy of the measured spectrum within 1.1%. But its displacements are 3 to 4% below those of Al2O3_sg167_Corundum.ncmat, and its single crystal cross section is 4 to 8% below the measured one from 0.03 to 1 eV."
+extra = true
 
 [[datafile]]
 file = "Al2O3_sg167_Corundum_mp.ncmat"
@@ -40,7 +46,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Above 500K the curves differ by under 1.5%, and Cp exceeds them by up to 4.5% at 1000K (thermal expansion, anharmonicity), so the plot stops there."
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Above 500K the curves differ by under 1.5%, and Cp exceeds them by up to 5% at 1000K (thermal expansion, anharmonicity), so the plot stops there."
 xmin = 5
 xmax = 500
 
@@ -50,11 +56,25 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot]]
-kind = "msd"
-title = "displacements"
+kind = "entropy"
+title = "entropy"
 cfg = [""]
+comment = "Entropy integrated from the measured heat capacity (Furukawa et al. 1956). A curve above the data has phonon energies that are too low: Al2O3_sg167_Corundum.ncmat is 4 to 11% high from 30 to 300K. At high temperature the measured entropy also holds thermal expansion and anharmonicity, which the harmonic curves lack (0.6 to 2.4% below the data at 1200K)."
+xmin = 30
+xmax = 1200
+
+[[plot.data]]
+literature = "furukawa1956_al2o3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Al"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn and Lewis et al. at room temperature (17% apart), and Ishizawa et al. at 296, 873 and 1173K (isotropic). The values of Ishizawa et al. are 10 to 12% above Al2O3_sg167_Corundum.ncmat at all three temperatures: they show that the rise with temperature is harmonic up to 1173K, but not the scale."
 xmin = 5
-xmax = 600
+xmax = 1200
 
 [[plot.data]]
 literature = "kirfel1990_al2o3_al"
@@ -65,6 +85,18 @@ literature = "lewis1982_al2o3_al"
 element = "Al"
 
 [[plot.data]]
+literature = "ishizawa2006_al2o3_al"
+element = "Al"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn and Lewis et al. at room temperature (20% apart), and Ishizawa et al. at 296, 873 and 1173K (isotropic). The values of Ishizawa et al. are 11 to 14% above Al2O3_sg167_Corundum.ncmat at all three temperatures, like those of Al."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
 literature = "kirfel1990_al2o3_o"
 element = "O"
 
@@ -72,12 +104,16 @@ element = "O"
 literature = "lewis1982_al2o3_o"
 element = "O"
 
+[[plot.data]]
+literature = "ishizawa2006_al2o3_o"
+element = "O"
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "The measured spectrum of corundum we know of (Loong 1999) is published only as a figure."
-comment = "The phonon dispersion plot compares the calculations behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project) with measured branches."
+no_data_reason = "The measured spectrum of corundum (Loong 1999, 10K) is neutron-weighted, which these plots cannot show for a compound."
+comment = "Weighted by the neutron cross sections, the measured spectrum (Loong 1999) has a mean energy 4% above that of Al2O3_sg167_Corundum.ncmat. The measured branches are in the phonon dispersion plot."
 
 [[plot]]
 kind = "dispersion"

@@ -6,5 +6,6 @@ close to isotropic and has none. The VDOS curves of Al and O are those
 of phonondb entry mp-1143 (DFT, PBEsol), as calculated. Their phonons
 agree with those measured by Schober et al. (1993) to within 5%, and
 their heat capacity is 1.3% above the measured one at room temperature.
-The phonons are slightly too soft at low temperatures: the heat
-capacity is 8 to 11% too high at 50 to 100K.
+The phonons are slightly too soft: the heat capacity is 8 to 11% too
+high at 50 to 100K, and the mean energy of the measured neutron-weighted
+phonon spectrum (Loong 1999) is 4% above that of the curves.

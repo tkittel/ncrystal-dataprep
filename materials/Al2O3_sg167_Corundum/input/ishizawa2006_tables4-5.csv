@@ -1,0 +1,13 @@
+# Ishizawa, Kondo, Hibino, Igarashi, Nakamura and Saho, Annual Report of the
+# Ceramics Research Laboratory, Nagoya Institute of Technology 6 (2006) 12,
+# Tables 4 and 5 (p. 16): displacements of Al and O by single crystal X-ray
+# diffraction at 23C (after heating), 300, 600 and 900C, and at 1900C
+# quoted from Ishizawa et al., Acta Cryst. B36 (1980) 228. No unit printed
+# (Aa^2, as the values at 23C show). Esd in the last digits in brackets.
+# Empty: not reported. Al at 0,0,z, O at x,0,1/4 (U12 = U22/2 for O).
+T_C,Al_U11,Al_U33,Al_U12,Al_Uiso,O_U11,O_U22,O_U33,O_U12,O_U13,O_U23,O_Uiso
+23,0.00305(7),0.00370(8),0.00152(3),0.00327(6),0.00358(8),0.00380(10),0.00430(10),0.00190(5),0.00035(3),0.00070(7),0.00387(6)
+300,0.0071(2),0.0059(2),0.00356(12),0.0067(2),0.0078(3),0.0081(3),0.0065(3),0.00405(17),0.00064(10),0.0013(2),0.0074(2)
+600,0.00832(19),0.00866(19),0.00416(10),0.00843(16),0.0087(2),0.0089(3),0.0095(2),0.00446(14),0.00091(8),0.00181(15),0.00902(17)
+900,0.0108(2),0.0122(2),0.00540(11),0.01126(19),0.0108(3),0.0117(3),0.0132(3),0.00586(17),0.00114(10),0.0023(2),0.0118(2)
+1900,0.0299(22),0.0255(22),,0.0285,0.0282(28),0.0290(37),0.0275(33),,,0.0046(24),0.0281

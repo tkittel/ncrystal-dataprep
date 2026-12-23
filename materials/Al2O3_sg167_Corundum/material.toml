@@ -1,5 +1,5 @@
 stdlib = [ "Al2O3_sg167_Corundum.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "dft.py" ]
 quick = [ "produce.py", "labels.py", "plots.py" ]
 patchid = 38
 changelog = """Al2O3_sg167_Corundum.ncmat: uij of O added (shape from the \

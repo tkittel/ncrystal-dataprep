@@ -22,10 +22,11 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves, heat capacity against Ditmars et al. (1982) and NIST-JANAF, msd
-# against the X-ray displacements, phonon dispersion against Schober et al.
-# (1993), total cross sections against EXFOR. Also a check of the uij with
-# independent structure factors, and the files for ncrystal-datalib.
+# curves, heat capacity against Ditmars et al. (1982) and NIST-JANAF, entropy
+# against Furukawa et al. (1956), msd against the X-ray displacements, phonon
+# dispersion against Schober et al. (1993), neutron-weighted DOS against
+# Loong (1999), total cross sections against EXFOR. Also a check of the uij
+# with independent structure factors, and the files for ncrystal-datalib.
 
 import json
 
@@ -40,6 +41,9 @@ elements = ( 'Al', 'O' )
 OLD = compare.old( 'Lodziana and Parlinski 2003, Fig. 5' )
 NEW = compare.proposed( 'phonondb mp-1143 (PBEsol)' )
 MP = compare.candidate( 'Materials Project mp-1143 (pheasy)' )
+DFPT = compare.candidate( 'own DFPT (LDA)' )
+fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
+fn_dfpt = fn.replace( '.ncmat', '_dfpt.ncmat' )
 # U12 of O in COD 9007498 and 9007496 is U11/2, where the site symmetry
 # (and the printed U11, U22) give U22/2 (see README.md): fixed here.
 cod_u12 = { 'cod_9007498.cif' : ( '0.00146', '0.001625' ),
@@ -58,6 +62,30 @@ ueq = ( ( 'Kirfel 1990, synchrotron (MUSY, Ueq)', 295,
           { 'Al' : 0.00243, 'O' : 0.00285 } ),
         ( 'Lewis 1982, Mo and Ag (Ueq)', 293,
           { 'Al' : 0.00285, 'O' : 0.00343 } ) )
+# Rows of Ishizawa et al. (2006) used: 23C (after heating), 600 and 900C.
+# Left out: 300C (called an artefact in the publication: the adhesive of the
+# mount gave powder rings) and 1900C (quoted from Ishizawa et al. 1980).
+ishizawa_used = ( 23, 600, 900 )
+
+def ishizawa():
+    # (T in K, {element: Uiso}) of the rows used of Ishizawa et al. (2006).
+    out = []
+    for line in inp( 'ishizawa2006_tables4-5.csv' ).read_text().splitlines():
+        if line.startswith( ( '#', 'T_C' ) ):
+            continue
+        p = line.split( ',' )
+        if int( p[0] ) in ishizawa_used:
+            out.append( ( int( p[0] ) + 273.15, {
+                'Al' : float( p[4].split( '(' )[0] ),
+                'O' : float( p[11].split( '(' )[0] ) } ) )
+    return out
+
+def furukawa():
+    # T, Cp and S (per mol of Al2O3) of Furukawa et al. (1956), Table 5.
+    T, cp, _, S, _ = np.loadtxt( inp( 'furukawa1956_table5.csv' ),
+                                 delimiter = ',', comments = '#',
+                                 skiprows = 8, unpack = True )
+    return T, cp, S
 
 def inp( f ):
     return matutils.subdir( 'input' ) / f
@@ -69,7 +97,7 @@ def dyn():
     # (label, file) of the VDOS candidates.
     return ( ( OLD, matutils.subdir( 'results' ) / fn ),
              ( NEW, out( fn ) ),
-             ( MP, out( fn.replace( '.ncmat', '_mp.ncmat' ) ) ) )
+             ( MP, out( fn_mp ) ), ( DFPT, out( fn_dfpt ) ) )
 
 def cif( f ):
     t = inp( f ).read_text()
@@ -154,11 +182,103 @@ def plot_thermo():
 
 def plot_msd():
     ph = review.phonopy_results()['elements']
-    review.plot_msd( dyn(), elements,
-                     [ ( compare.measured( lbl ), t, u ) for lbl, t, u in ueq ],
+    meas = [ ( compare.measured( lbl ), t, u ) for lbl, t, u in ueq ] + [
+        ( compare.measured( f'Ishizawa 2006, {t:.0f}K (Uiso)' ), t, u )
+        for t, u in ishizawa() ]
+    review.plot_msd( dyn(), elements, meas,
                      [ ( 'phonopy, phonondb force constants', 293,
                          { e : v['msd'] for e, v in ph.items() } ) ],
-                     tmax = 600 )
+                     tmax = 1200 )
+    for lbl, t, u in meas:
+        print( f'{lbl}: ' + ', '.join(
+            f'{e} {u[e]:.5f} ' + ' '.join(
+                f'{v[e] / u[e] - 1:+.0%}' for v in
+                ( review.msd_at( f, t ) for _, f in dyn() ) )
+            for e in elements ) + ' (curves in the order of dyn() / measured'
+               ' - 1)' )
+
+def plot_entropy():
+    # Harmonic entropy of the candidates against Furukawa et al. (1956), per
+    # mol of atoms, and their ratio. Printed: the ratio and the mean change
+    # of the phonon energies (dln E) the measured entropy implies
+    # (compare.softening, meaningful from about 200K). NIST-JANAF as a check.
+    plt = plots.plt()
+    T, _, S = furukawa()
+    S = S / 5
+    sel = T >= 20
+    Tj, _, Sj = compare.janaf( 'Al-096', tmin = 100, tmax = 1200 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ lb for lb, _ in dyn() ] ), strict = True ):
+        s = compare.entropy_file( f, T[sel] )
+        axs[0].plot( T[sel], s, label = lbl, **st )
+        r = s / S[sel] - 1
+        axs[1].plot( T[sel], 100 * r, **st )
+        c = { e : compare.full_vdos( f, e ) for e in elements }
+        d = sum( fractions[e] * compare.softening(
+            *c[e], T[sel], S[sel] ) for e in elements )
+        print( f'{lbl}: S/S(Furukawa 1956)-1 and dlnE: ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}% {100 * y:+.1f}%'
+            for t, x, y in zip( T[sel], r, d, strict = True )
+            if t in ( 20, 30, 50, 100, 200, 298.16, 500, 800, 1000,
+                      1200 ) ) )
+    print( 'NIST-JANAF S / Furukawa 1956 S - 1: ' + ', '.join(
+        f'{t:g}K {s / np.interp( t, T, 5 * S ) - 1:+.4f}'
+        for t, s in zip( Tj, Sj, strict = True )
+        if t in ( 100, 200, 298.15, 500, 1000, 1200 ) ) )
+    axs[0].plot( T[sel], S[sel], 'ko', ms = 2, label = compare.measured(
+        'Furukawa 1956 (calorimetry)' ) )
+    axs[0].plot( Tj, Sj / 5, 'k+', ms = 4, label = 'NIST-JANAF (check)' )
+    axs[0].set_yscale( 'log' )
+    axs[0].set_ylabel( 'Entropy [J/(K mol atoms)]' )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'S / S(Furukawa) - 1 [%]' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xscale( 'log' )
+    axs[1].set_xlim( 20, 1200 )
+    plots.save( fig, 'entropy.svg' )
+
+def plot_loong():
+    # Neutron-weighted DOS (compare.neutron_weighted, Gaussian FWHM 4 meV as
+    # an assumed resolution) of the candidates against the generalized DOS
+    # of Loong (1999, Fig. 7, digitised), each scaled to the area of the
+    # data over the energies measured. Printed: mean energy over that range
+    # and rms difference relative to the mean of the data.
+    plt = plots.plt()
+    E, g = np.loadtxt( inp( 'loong1999_fig7.csv' ), delimiter = ',',
+                       comments = '#', skiprows = 12, unpack = True )
+    Ef = np.linspace( 0, 130, 1301 )
+    rng = ( Ef >= E.min() ) & ( Ef <= E.max() )
+    area = np.trapezoid( g, E )
+    mean = np.trapezoid( g * E, E ) / area
+    print( f'Loong 1999: {len( E )} points, {E.min():.1f} to {E.max():.1f} '
+           f'meV, mean energy {mean:.1f} meV' )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ lb for lb, _ in dyn() ] ), strict = True ):
+        c = { e : compare.full_vdos( f, e ) for e in elements }
+        nw = compare.neutron_weighted( c, fractions, Ef, 4.0 )
+        nw *= area / np.trapezoid( nw[rng], Ef[rng] )
+        axs[0].plot( Ef, nw, label = lbl, **st )
+        at = np.interp( E, Ef, nw )
+        axs[1].plot( E, at - g, **{ **st, 'marker' : 'o', 'ms' : 2 } )
+        m = np.trapezoid( nw[rng] * Ef[rng], Ef[rng] ) / area
+        rms = np.sqrt( np.mean( ( at - g )**2 ) ) / np.mean( g )
+        print( f'{lbl}: mean energy {m:.1f} meV ({m / mean - 1:+.1%}), rms '
+               f'difference {rms:.0%} of the mean' )
+    axs[0].plot( E, g, 'ko', ms = 2.5, mfc = 'none', label = compare.measured(
+        'Loong 1999, 10K (digitised)' ) )
+    axs[0].set_ylabel( 'Neutron-weighted DOS\n[arb. units]' )
+    axs[0].set_ylim( 0, 1.6 * g.max() )
+    axs[0].legend( frameon = False, fontsize = 6, loc = 'upper left' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Calculated - measured' )
+    axs[1].set_xlabel( 'Energy [meV]' )
+    axs[1].set_xlim( 0, 130 )
+    plots.save( fig, 'loong.svg' )
 
 def plot_dispersion():
     # Calculated branches (xi in steps of 0.01, followed through crossings)
@@ -166,13 +286,14 @@ def plot_dispersion():
     # (Schober et al. 1993, Tables 5-11).
     plt = plots.plt()
     d = json.loads( out( 'phonons.json' ).read_text() )
+    d['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )
     meas = d['phonondb']['schober']['rows']
+    cands = ( ( NEW, 'phonondb' ), ( MP, 'mp' ), ( DFPT, 'dfpt' ) )
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 4.4 ), sharey = True,
                              layout = 'constrained' )
     for ax, ( name, tabs ) in zip( axs, dirs.items(), strict = True ):
-        for ( lbl, key ), st in zip( ( ( NEW, 'phonondb' ), ( MP, 'mp' ) ),
-                                     compare.styles( [ NEW, MP ] ),
-                                     strict = True ):
+        for ( lbl, key ), st in zip( cands, compare.styles(
+                [ c[0] for c in cands ] ), strict = True ):
             b = d[key]['bands'][name]
             for i, f in enumerate( b['branches'] ):
                 ax.plot( b['xi'], f, label = lbl if i == 0 else None,
@@ -190,7 +311,7 @@ def plot_dispersion():
     fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
                 'center', ncols = 2, frameon = False, fontsize = 7 )
     plots.save( fig, 'dispersion.svg' )
-    for key in ( 'phonondb', 'mp' ):
+    for _, key in cands:
         s = d[key]['schober']
         # optical: measured above 8.5 THz against the nearest mode. Acoustic:
         # weighted mean of measured/calculated, and chi^2/n about it.
@@ -304,11 +425,24 @@ def summary():
 
 validation = f"""\
 # Validation of {fn} against measured total cross
-# sections of single crystals, the heat capacity and the displacements from
-# X-ray diffraction.
+# sections of single crystals, the heat capacity, the entropy and the
+# displacements from X-ray diffraction.
 
 [[datafile]]
-file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
+file = "{fn_dfpt}"
+label = "DFPT (LDA)"
+reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with \
+the non-analytic term), for comparison: closest to the measured phonons, \
+with the heat capacity within 1.3% of the measured one from 10 to 300K \
+(Al2O3_sg167_Corundum.ncmat: up to 11% above it), the measured branches \
+within 0.3% on average and the mean energy of the measured spectrum \
+within 1.1%. But its displacements are 3 to 4% below those of \
+Al2O3_sg167_Corundum.ncmat, and its single crystal cross section is 4 to \
+8% below the measured one from 0.03 to 1 eV."
+extra = true
+
+[[datafile]]
+file = "{fn_mp}"
 label = "Materials Project"
 reason = "VDOS from the force constants of the Materials Project (PBE, \
 mp-1143), for comparison: heat capacity as Al2O3_sg167_Corundum.ncmat \
@@ -348,7 +482,7 @@ title = "heat capacity"
 cfg = [""]
 comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: \
 where it does, the phonon energies are too low. Above 500K the curves \
-differ by under 1.5%, and Cp exceeds them by up to 4.5% at 1000K (thermal \
+differ by under 1.5%, and Cp exceeds them by up to 5% at 1000K (thermal \
 expansion, anharmonicity), so the plot stops there."
 xmin = 5
 xmax = 500
@@ -359,11 +493,35 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot]]
-kind = "msd"
-title = "displacements"
+kind = "entropy"
+title = "entropy"
 cfg = [""]
+comment = "Entropy integrated from the measured heat capacity (Furukawa et \
+al. 1956). A curve above the data has phonon energies that are too low: \
+Al2O3_sg167_Corundum.ncmat is 4 to 11% high from 30 to 300K. At high \
+temperature the measured entropy also holds thermal expansion and \
+anharmonicity, which the harmonic curves lack (0.6 to 2.4% below the data \
+at 1200K)."
+xmin = 30
+xmax = 1200
+
+[[plot.data]]
+literature = "furukawa1956_al2o3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Al"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn and \
+Lewis et al. at room temperature (17% apart), and Ishizawa et al. at 296, \
+873 and 1173K (isotropic). The values of Ishizawa et al. are 10 to 12% \
+above Al2O3_sg167_Corundum.ncmat at all three temperatures: they show \
+that the rise with temperature is harmonic up to 1173K, but not the \
+scale."
 xmin = 5
-xmax = 600
+xmax = 1200
 
 [[plot.data]]
 literature = "kirfel1990_al2o3_al"
@@ -374,6 +532,22 @@ literature = "lewis1982_al2o3_al"
 element = "Al"
 
 [[plot.data]]
+literature = "ishizawa2006_al2o3_al"
+element = "Al"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn and \
+Lewis et al. at room temperature (20% apart), and Ishizawa et al. at 296, \
+873 and 1173K (isotropic). The values of Ishizawa et al. are 11 to 14% \
+above Al2O3_sg167_Corundum.ncmat at all three temperatures, like those \
+of Al."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
 literature = "kirfel1990_al2o3_o"
 element = "O"
 
@@ -381,15 +555,20 @@ element = "O"
 literature = "lewis1982_al2o3_o"
 element = "O"
 
+[[plot.data]]
+literature = "ishizawa2006_al2o3_o"
+element = "O"
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "The measured spectrum of corundum we know of (Loong \
-1999) is published only as a figure."
-comment = "The phonon dispersion plot compares the calculations behind \
-the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of \
-Al2O3_sg167_Corundum_mp.ncmat (Materials Project) with measured branches."
+no_data_reason = "The measured spectrum of corundum (Loong 1999, 10K) is \
+neutron-weighted, which these plots cannot show for a compound."
+comment = "Weighted by the neutron cross sections, the measured spectrum \
+(Loong 1999) has a mean energy 4% above that of \
+Al2O3_sg167_Corundum.ncmat. The measured branches are in the phonon \
+dispersion plot."
 
 [[plot]]
 kind = "dispersion"
@@ -531,7 +710,8 @@ def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the Materials Project data file.
     compare.export_validation( fn, validation )
-    compare.export_datafile( fn.replace( '.ncmat', '_mp.ncmat' ) )
+    compare.export_datafile( fn_mp )
+    compare.export_datafile( fn_dfpt )
     export_dispersion()
     def ref( authors, title, publication, year, doi ):
         return { 'authors' : authors, 'title' : title,
@@ -551,6 +731,44 @@ def datalib():
         ' 100 to 350 K. Values above 1020 K are left out.',
         'heat_capacity', [ { 'temperatures_K' : T,
                              'cp_J_per_K_mol' : cp } ] )
+    T, _, S = furukawa()
+    keep = T >= 15
+    compare.export_literature(
+        'furukawa1956_al2o3_entropy', ref(
+            [ 'G.T.Furukawa', 'T.B.Douglas', 'R.E.McCoskey',
+              'D.C.Ginnings' ], 'Thermal properties of aluminum oxide from 0'
+            ' to 1200 K', 'Journal of Research of the National Bureau of'
+            ' Standards 57 (1956) 67-82', 1956, '10.6028/jres.057.008' ),
+        'Entropy of synthetic sapphire (alpha-Al2O3), per mol of Al2O3, from'
+        ' Table 5 of the publication (smoothed values, 15 to 1200 K), the'
+        ' integral of Cp/T of their own adiabatic (13 to 380 K) and drop'
+        ' (273 to 1173 K) calorimetry, with a Debye function below 13 K.'
+        ' Rows below 15 K are left out (mostly the extrapolation). NIST-JANAF'
+        ' (Al-096), based on later calorimetry of the same material, agrees'
+        ' within 0.03% from 200 to 1200 K.',
+        'entropy', [ { 'temperatures_K' : T[keep].tolist(),
+                       's_J_per_K_mol' : S[keep].tolist() } ] )
+    ish = { 'authors' : [ 'N.Ishizawa', 'S.Kondo', 'H.Hibino',
+                          'S.Igarashi', 'M.Nakamura', 'R.Saho' ],
+            'title' : 'Development of high-temperature single-crystal X-ray'
+            ' diffraction system for electron density distribution analyses',
+            'publication' : 'Annual Report of the Ceramics Research'
+            ' Laboratory, Nagoya Institute of Technology 6 (2006) 12-18',
+            'year' : 2006,
+            'url' : 'http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf' }
+    for el in elements:
+        compare.export_literature(
+            f'ishizawa2006_al2o3_{el.lower()}', ish,
+            f'Mean squared displacement (Uiso) of {el} in a sphere of'
+            ' corundum, from single crystal X-ray diffraction (Mo Ka) at'
+            ' 23 C (after heating), 600 C and 900 C in a hot gas stream,'
+            ' Tables 4 and 5 of the publication (no correction for thermal'
+            ' diffuse scattering or extinction mentioned). The value at 23 C'
+            ' is 35% (Al) and 36% (O) above Kirfel and Eichhorn 1990. Left'
+            ' out: 300 C (called an artefact of poor data in the publication)'
+            ' and 1900 C (quoted from Ishizawa et al. 1980).',
+            'msd', [ { 'temperatures_K' : [ t for t, _ in ishizawa() ],
+                       'msd_AA2' : [ u[el] for _, u in ishizawa() ] } ] )
     kirfel = ref( [ 'A.Kirfel', 'K.Eichhorn' ], 'Accurate structure analysis'
                   ' with synchrotron radiation. The electron density in Al2O3'
                   ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
@@ -587,8 +805,10 @@ def main():
     plot_vdos()
     plot_heatcapacity()
     plot_thermo()
+    plot_entropy()
     plot_msd()
     plot_dispersion()
+    plot_loong()
     plot_exfor()
     summary()
     datalib()

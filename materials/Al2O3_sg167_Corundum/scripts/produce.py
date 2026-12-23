@@ -26,9 +26,10 @@
 # earlier file, and the shape of the displacements (uij) of O from the
 # synchrotron refinement (MUSY) of that paper. Also output/ with the
 # proposed dynamics (VDOS curves of phonondb) and, for comparisons only,
-# those of the Materials Project.
+# those of the Materials Project and of the own DFPT (scripts/dft.py).
 
 import csv
+import json
 import textwrap
 
 import numpy as np
@@ -173,6 +174,21 @@ temperature gives 0.0024 (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2
 [LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).
 """
 
+dyn_dfpt = """\
+WRAP The VDOS curves were calculated for NCrystal with Phonopy [PHONOPY] from
+Density Functional Perturbation Theory (DFPT) as implemented in Quantum
+ESPRESSO {qe}, with the LDA functional and norm-conserving pseudopotentials
+(cutoff {ecut:g} Ry for the relaxed cell, volume {vrel:.1%} below the
+measured one at 295K, and {ecut_ph:g} Ry for the phonons), with a {k} k-point
+mesh, force constants from a {q} q-point grid, and the non-analytic term
+from the calculated Born charges and dielectric tensor. Their harmonic heat
+capacity differs from the measured one [CP] by {c100:+.1%} at 100K and
+{c298:+.1%} at 298K. The mean squared
+displacements at 293K are {mal}Aa^2 (Al) and {mo}Aa^2 (O), while X-ray
+diffraction at room temperature gives 0.0024 (Kirfel and Eichhorn, MUSY)
+to 0.0029Aa^2 [LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).
+"""
+
 references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
@@ -227,11 +243,23 @@ def wrapped( t ):
             for par in t.split( '\n\n' ) ]
     return '\n\n'.join( out ) + ( '\n' if t.endswith( '\n' ) else '' )
 
-def write( c, dyn, filename, where ):
+def dfpt_settings():
+    # Settings and results of the own DFPT (output/dfpt.json) for dyn_dfpt.
+    d = json.loads( ( matutils.subdir( 'output' ) / 'dfpt.json'
+                     ).read_text() )['dft']
+    v0 = np.linalg.det( review._lattice( cell ) ) / 3
+    return { 'qe' : d['code'].split()[-1], 'ecut' : d['ecutwfc_ry'],
+             'ecut_ph' : d['ecutwfc_dfpt_ry'],
+             'vrel' : 1 - d['volume_aa3'] / v0,
+             'k' : 'x'.join( str( n ) for n in d['kgrid'] ),
+             'q' : 'x'.join( str( n ) for n in d['qgrid'] ) }
+
+def write( c, dyn, filename, where, **kw ):
     m = msd( c )
     c100, c298 = cv_excess( c, ( 100, 298.15 ) )
     comp = review.with_curves( composer( text( wrapped( dyn.format(
-        c100 = c100, c298 = c298, mal = m['Al'], mo = m['O'] ) ) ) ), c )
+        c100 = c100, c298 = c298, mal = m['Al'], mo = m['O'], **kw ) ) ) ),
+                               c )
     matutils.write_ncmat( comp, filename, where = where )
 
 def main():
@@ -240,6 +268,8 @@ def main():
     write( curves( 'phonondb' ), dyn_new, fn, 'output' )
     write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
            'output' )
+    write( curves( 'dfpt' ), dyn_dfpt, fn.replace( '.ncmat', '_dfpt.ncmat' ),
+           'output', **dfpt_settings() )
 
 if __name__ == '__main__':
     main()

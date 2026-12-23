@@ -1,0 +1,120 @@
+NCMAT v8
+#
+# Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 2327K (NIST-JANAF).
+#
+# Structure converted from:
+#
+#    "Accurate structure analysis with synchrotron radiation.
+#     The electron density in Al2O3 and Cu2O"
+#    Kirfel, A. and Eichhorn, K. [Acta Crystallographica A 46, 1990]
+#    DOI: https://dx.doi.org/10.1107/S0108767389012596
+#    Crystallography Open Database entry 9007498
+#    https://www.crystallography.net/cod/9007498.html
+#    (cell from their synchrotron data at 295K, positions from their
+#     refinement MULSF of the X-ray data of Lewis et al. [1])
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2300448.html
+#    https://www.crystallography.net/cod/2101056.html
+#    https://www.crystallography.net/cod/9007496.html
+#    https://www.crystallography.net/cod/9007634.html
+#    https://www.crystallography.net/cod/9008081.html
+#    https://www.materialsproject.org/materials/mp-1143
+#
+# The VDOS curves were calculated for NCrystal with Phonopy [2] from
+# Density Functional Perturbation Theory (DFPT) as implemented in Quantum
+# ESPRESSO 7.6, with the LDA functional and norm-conserving pseudopotentials
+# (cutoff 130 Ry for the relaxed cell, volume 2.4% below the measured one at
+# 295K, and 100 Ry for the phonons), with a 3x3x3 k-point mesh, force
+# constants from a 3x3x3 q-point grid, and the non-analytic term from the
+# calculated Born charges and dielectric tensor. Their harmonic heat capacity
+# differs from the measured one [3] by +0.3% at 100K and -1.1% at 298K. The
+# mean squared displacements at 293K are 0.0028Aa^2 (Al) and 0.0032Aa^2 (O),
+# while X-ray diffraction at room temperature gives 0.0024 (Kirfel and
+# Eichhorn, MUSY) to 0.0029Aa^2 [1] (Al) and 0.0029 to 0.0034Aa^2 (O).
+#
+# The shape of the anisotropic displacements (uij) of O is from the
+# refinement MUSY of the synchrotron X-ray data at 295K of Kirfel and
+# Eichhorn (Table 6). Only the shape is used, the magnitudes follow from the
+# VDOS curves. Al has no uij, as it is nearly isotropic there (anisotropy
+# 0.02, O 0.47).
+#
+# References:
+#  [1]: Lewis, J., Schwarzenbach, D. and Flack, H. D., "Electric field
+#       gradients and charge density in corundum, alpha-Al2O3", Acta
+#       Crystallographica A 38 (1982) 733,
+#       https://doi.org/10.1107/S0567739482001478
+#  [2]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [3]: Ditmars, D. A. et al., "Enthalpy and heat-capacity standard
+#       reference material: synthetic sapphire (alpha-Al2O3) from 10 to
+#       2250K", J. Res. Natl. Bur. Stand. 87 (1982) 159,
+#       https://doi.org/10.6028/jres.087.012
+#
+@CELL
+  lengths 4.757 !! 12.9877
+  angles 90 90 120
+@SPACEGROUP
+  167:h
+@ATOMSITES
+  Al 0 0 .35218
+  O .30625 0 1/4 uij 0.00265 0.00288 0.0031 0.00144 0.00033 0.00066
+@DYNINFO
+  element Al
+  fraction 2/5
+  type vdos
+  vdos_egrid 0.002 0.1125
+  vdos_density .00082565 .0011342 .0017332 .002349 .0028714 .0040272 .0046835
+     .0058104 .0069572 .0079682 .0095161 .010908 .012572 .014156 .015953 .017918
+     .019867 .022075 .024912 .026788 .029599 .03288 .034703 .038913 .041929
+     .045078 .049751 .052635 .057375 .062048 .065529 .071826 .076434 .081439
+     .088697 .093503 .10073 .10829 .11472 .12373 .13212 .1407 .15131 .16271 .17328
+     .18687 .20255 .21661 .23689 .26029 .29085 .33941 .37355 .40736 .46337 .45542
+     .38979 .38913 .44382 .46967 .44282 .46569 .50348 .59794 .70766 .7587 .74909
+     .61783 .58502 .56414 .54425 .67053 .95326 1 .88167 .9347 .89261 .7302 .49287
+     .37952 .30507 .23981 .21399 .24332 .31531 .43255 .47862 .47962 .48094 .56248
+     .5933 .63043 .66059 .62711 .63673 .70335 .73351 .69771 .823 .90786 .7998
+     .7882 .82466 .81903 .69771 .66722 .65661 .6354 .55254 .55552 .54524 .49619
+     .4183 .38681 .38316 .3941 .46105 .55187 .54127 .41863 .39244 .4004 .42194
+     .44249 .47498 .48823 .51243 .54292 .5817 .60623 .59065 .54226 .69804 .75141
+     .70302 .6586 .61651 .51243 .45277 .41266 .36062 .37554 .38648 .38847 .38515
+     .32406 .29635 .29277 .27362 .25562 .25588 .28107 .2883 .25853 .26324 .33344
+     .29297 .21475 .20597 .22446 .18213 .12284 .11684 .18585 .20375 .20162 .20527
+     .19258 .18207 .17454 .09294 .032705 .013964 .0058436 .0083759 .012801 .018638
+     .026235 .036062 .048956 .067252 .1067 .18058 .17739 .2177 .13331 .075439
+     .053795 .059761 .071031 .082731 .094995 .10812 .12244 .13865 .15767 .1829
+     .19804 .17246 .15618 .1467 .13938 .13301 .12711 .12141 .11581 .11014 .10434
+     .09831 .091879 .084919 .07703 .067418 .056911 .046868 .037123 .027272 .017388
+     .007123 .00073583 5.1144e-06 0
+@DYNINFO
+  element O
+  fraction 3/5
+  type vdos
+  vdos_egrid 0.002 0.1125
+  vdos_density .00030916 .00042423 .00064766 .00087696 .00107 .0014991 .0017401
+     .0021547 .002576 .0029407 .0035045 .0040075 .0046049 .0051708 .005808
+     .0065018 .0071809 .0079459 .0089352 .0095619 .01052 .011633 .012199 .013626
+     .014592 .015586 .017135 .017973 .019466 .020924 .021903 .023873 .025194
+     .026577 .028757 .029994 .032006 .034102 .035695 .038105 .040243 .042339
+     .044938 .047726 .050073 .053196 .056864 .059652 .064158 .069084 .075393
+     .085768 .091406 .095934 .10323 .099057 .087026 .089751 .0987 .10249 .097946
+     .098596 .10027 .11004 .11974 .11702 .11123 .095955 .089017 .085056 .085014
+     .10677 .15053 .16244 .16169 .18028 .17621 .14731 .10574 .08799 .077824 .06703
+     .067135 .091742 .1467 .214 .23831 .26116 .32446 .48459 .4781 .40516 .36952
+     .33305 .32802 .37896 .40096 .37644 .46971 .50493 .39908 .35297 .35883 .37183
+     .34249 .32362 .31042 .29575 .27206 .30078 .30455 .28464 .26011 .26326 .27751
+     .29239 .36177 .46846 .46217 .35192 .33578 .3144 .29365 .29491 .31922 .34416
+     .38986 .38818 .36491 .35946 .33305 .28568 .36449 .42339 .41354 .39908 .3951
+     .32656 .27269 .23685 .24439 .29009 .30308 .28715 .2861 .26703 .25571 .26242
+     .2576 .25571 .26766 .30916 .3297 .28904 .30078 .42423 .41815 .33871 .3318
+     .36659 .34437 .297 .34416 .55544 .53762 .51729 .5152 .44414 .37518 .30979
+     .14659 .044729 .025424 .026975 .041123 .059359 .081597 .10864 .14161 .18332
+     .24272 .38923 .7533 .86313 1 .34311 .15999 .1178 .11752 .124 .1305 .13739
+     .14502 .15389 .16493 .17935 .20021 .20895 .16732 .14066 .12457 .11241 .10247
+     .093922 .086397 .079564 .073255 .067323 .061643 .05611 .050597 .044833
+     .038399 .031733 .025613 .01991 .014366 .0090107 .0036407 .0003733 2.5865e-06
+     0

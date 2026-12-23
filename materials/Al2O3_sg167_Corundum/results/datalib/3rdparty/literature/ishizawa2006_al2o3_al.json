@@ -1,0 +1,19 @@
+{
+ "id": "ishizawa2006_al2o3_al",
+ "reference": {
+  "authors": ["N.Ishizawa", "S.Kondo", "H.Hibino", "S.Igarashi", "M.Nakamura", "R.Saho"],
+  "title": "Development of high-temperature single-crystal X-ray diffraction system for electron density distribution analyses",
+  "publication": "Annual Report of the Ceramics Research Laboratory, Nagoya Institute of Technology 6 (2006) 12-18",
+  "year": 2006,
+  "url": "http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf"
+ },
+ "origin": "Mean squared displacement (Uiso) of Al in a sphere of corundum, from single crystal X-ray diffraction (Mo Ka) at 23 C (after heating), 600 C and 900 C in a hot gas stream, Tables 4 and 5 of the publication (no correction for thermal diffuse scattering or extinction mentioned). The value at 23 C is 35% (Al) and 36% (O) above Kirfel and Eichhorn 1990. Left out: 300 C (called an artefact of poor data in the publication) and 1900 C (quoted from Ishizawa et al. 1980).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [296.15, 873.15, 1173.15],
+   "msd_AA2": [0.00327, 0.00843, 0.01126]
+  }
+ ]
+}

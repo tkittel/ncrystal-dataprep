@@ -20,6 +20,16 @@
 - **Proposed** (`output/Al2O3_sg167_Corundum.ncmat`): the curves of
   phonondb mp-1143 (PBEsol) as they are. Cv +11% at 50K, +8.2% at 100K,
   +1.3% at 298K. Acoustic phonons 5% softer than measured at 20K.
+- **Own DFPT** (LDA, `output/Al2O3_sg167_Corundum_dfpt.ncmat`, extra
+  file): closest to the measurements that depend only on the phonons. Cv
+  within 1.3% from 10 to 300K, optical modes +0.3% (rms 1.3%), acoustic
+  3% soft, mean energy of the measured neutron-weighted DOS within 1.1%.
+  Against: msd 3 to 4% below phonondb, and the single crystal cross
+  section from 0.03 to 1 eV 4 to 8% above it. Whether it should replace
+  phonondb is an open question.
+- **New validation data**: entropy (Furukawa et al. 1956), msd up to
+  1173K (Ishizawa et al. 2006), neutron-weighted DOS (Loong 1999,
+  digitised, README only).
 
 ## Review of the existing file
 
@@ -94,18 +104,49 @@ Triage claims, checked:
   brackets, else 0.3 THz (their convention). The wave vector
   resolution is poor (text), which raises the measured acoustic
   frequencies near Gamma, so the acoustic comparison uses xi 0.15 to 0.25.
-- NIST-JANAF Al-096: Cp and S.
+- NIST-JANAF Al-096 (table of December 1979): Cp and S, an evaluation
+  (Cp from the equations of Ditmars et al. for SRM 720, based on adiabatic
+  calorimetry from 8.6 to 371K and enthalpies to 1173K and above). Used as
+  a check only.
+- G. T. Furukawa, T. B. Douglas, R. E. McCoskey, D. C. Ginnings, J. Res.
+  Natl. Bur. Stand. 57, 67 (1956), https://doi.org/10.6028/jres.057.008.
+  Read. Table 5: Cp, H and S of synthetic sapphire from 0 to 1200K,
+  smoothed from their own adiabatic (13 to 380K) and drop (273 to 1173K)
+  calorimetry, with a Debye function below 13K. In `input/`. Its S is
+  within 0.03% of NIST-JANAF from 200 to 1200K (0.2% at 100K).
+- N. Ishizawa, S. Kondo, H. Hibino, S. Igarashi, M. Nakamura, R. Saho,
+  Annu. Rep. Ceram. Res. Lab. Nagoya Inst. Technol. 6, 12 (2006),
+  http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf. Read (text in
+  Japanese, tables in English). Tables 4 and 5: Uij and Uiso of Al and O
+  of a sphere by single crystal X-ray diffraction at 23C (after heating),
+  300, 600 and 900C, and 1900C quoted from Ishizawa et al. 1980. In
+  `input/`. Used: 23, 600 and 900C. Left out: 300C, whose bump the
+  authors call an artefact (powder rings of the adhesive of the mount),
+  and 1900C (not their measurement, near the melting point). No
+  correction for thermal diffuse scattering or extinction is mentioned:
+  their Uiso at 23C is 35% above MUSY and 13 to 15% above Lewis et al.
+- C.-K. Loong, J. Eur. Ceram. Soc. 19, 2241 (1999),
+  https://doi.org/10.1016/S0955-2219(99)00110-7. Read (preprint, OSTI
+  report 10941). Fig. 7: generalized (neutron-weighted) DOS of a sample
+  at 10K (HRMECS at IPNS), arbitrary units. Digitised from the page scan
+  by a script: 77 markers from 13 to 119 meV (`input/loong1999_fig7.csv`,
+  see its header). Sample form, incident energy and resolution are not
+  given.
 - EXFOR 31743002 (Cantargi 2015, single crystal, 293K), 13761006 (Harvey
   1977, single crystal, thick direction), 14302002 (Mildner 1993, sapphire
   filters). 13761007 (the thin direction of the same crystal) is not kept:
   it is much noisier, with points down to 1/100 of the others near 6 meV.
 
 Not checked (no decision depends on them): Mildner et al., J. Appl.
-Cryst. 26, 438 (1993), behind EXFOR 14302002. Loong, J. Eur. Ceram. Soc.
-19, 2241 (1999), measured phonon spectrum in a figure only. Elastic
-constants and thermal expansion of sapphire (the acoustic branches of
-Schober et al. serve instead of elastic constants, and Cp - Cv only
-matters above 400K, see Dynamics).
+Cryst. 26, 438 (1993), behind EXFOR 14302002. Fugate and Swenson, J.
+Appl. Phys. 40, 3034 (1969), Cp from 2 to 25K. Kondo et al., Jpn. J.
+Appl. Phys. 47, 616 (2008), the journal version of the experiment of
+Ishizawa et al. 2006. Held but not used: D. G. Archer, J. Phys. Chem.
+Ref. Data 22, 1441 (1993), an evaluation within 0.1% of NIST-JANAF, and
+the elastic constants of W. E. Tefft, J. Res. Natl. Bur. Stand. 70A, 277
+(1966) (the acoustic branches of Schober et al. serve instead).
+No measured total cross section of a polycrystal or powder of corundum
+was found in EXFOR or the literature.
 
 ## Structure
 
@@ -134,17 +175,20 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 
 ![VDOS](results/plots/vdos.svg)
 
-| | old file | proposed (phonondb) | MP | measured |
-| --- | --- | --- | --- | --- |
-| msd Al at 295K [Aa^2] | 0.00336 | 0.00296 | 0.00292 | 0.00243 (MUSY), 0.00285 (Lewis, 293K) |
-| msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00336 | 0.00285 (MUSY), 0.00343 (Lewis, 293K) |
-| mean energy Al, O [meV] | 49.8, 62.6 | 53.1, 65.5 | 53.2, 65.5 | |
-| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | -11, -7, -1% | accuracy 10% at 10K |
-| Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +8.6, +8.1% | 1%, 0.1% |
-| Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.4, +1.2% | 0.1% |
-| S at 298.15K [J/(K mol atoms)] | 11.55 | 10.61 | 10.59 | 10.19 (JANAF) |
-| acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.070(14) (2.4) | Schober, 20K, 21 values |
-| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.9% (4.3%) | 364 values |
+| | old file | proposed (phonondb) | MP | own DFPT | measured |
+| --- | --- | --- | --- | --- | --- |
+| msd Al at 295K [Aa^2] | 0.00336 | 0.00296 | 0.00292 | 0.00283 | 0.00243 (MUSY), 0.00285 (Lewis, 293K), 0.00327 (Ishizawa, 296K) |
+| msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00336 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
+| msd/Ishizawa-1 at 873, 1173K, Al and O | +3, +3%, -8, -7% | -11, -11%, -11, -10% | -12, -13%, -12, -11% | -15, -16%, -15, -14% | |
+| mean energy Al, O [meV] | 49.8, 62.6 | 53.1, 65.5 | 53.2, 65.5 | 54.7, 67.4 | |
+| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | -11, -7, -1% | -0.5, +1.1, +1.1% | accuracy 10% at 10K |
+| Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +8.6, +8.1% | +1.3, +0.3% | 1%, 0.1% |
+| Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.4, +1.2% | -0.7, -1.1% | 0.1% |
+| S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +4.7, +8.9, +3.9% | +2.3, +1.0, -0.5% | |
+| S/S(Furukawa)-1 at 1000, 1200K | +3.6, +2.6% | -0.1, -0.6% | -0.2, -0.7% | -2.1, -2.4% | |
+| neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.3%, 48% | -4.0%, 35% | -4.0%, 35% | -1.1%, 16% | 66.8 meV |
+| acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.070(14) (2.4) | 1.033(13) (0.14) | Schober, 20K, 21 values |
+| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.9% (4.3%) | +0.3% (1.3%) | 364 values |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -158,6 +202,7 @@ Per element (Cv in J/(K mol atoms) of each element):
 | --- | --- | --- | --- | --- | --- | --- |
 | old file | 0.700 | 0.245 | 4.77 | 2.26 | 18.21 | 15.55 |
 | proposed | 0.499 | 0.225 | 3.95 | 2.00 | 17.56 | 14.96 |
+| own DFPT | 0.452 | 0.207 | 3.68 | 1.85 | 17.23 | 14.56 |
 
 The excess of the old curves is mostly from Al (40% above the proposed
 at 50K, O 9%). The msd says the same: Al of the old file is 38% above
@@ -178,12 +223,46 @@ Where the candidates differ by more than the measurement uncertainty:
 
 ![Thermodynamics against NIST-JANAF](results/plots/thermo.svg)
 
+![Entropy](results/plots/entropy.svg)
+
+The entropy of Furukawa et al. is their measured Cp integrated from 0K,
+so it tells the same as the heat capacity, summed over all lower
+temperatures: phonondb is 10 to 11% high from 40 to 100K, the own DFPT
+within 2.7% at all temperatures up to 300K. Above 500K all harmonic
+curves fall below the data (by 0.6 to 2.4% at 1200K), as the measured
+entropy holds thermal expansion and anharmonicity. The own DFPT falls
+most, being the stiffest. NIST-JANAF is shown only as a check: it agrees
+with Furukawa et al. within 0.03% from 200 to 1200K and 0.2% at 100K.
+
 ![msd](results/plots/msd.svg)
+
+Ishizawa et al. (2006) give isotropic displacements at 296, 873 and
+1173K. All harmonic curves have a near constant ratio to them from 296
+to 1173K (within 3% for each curve and element), so the rise with
+temperature is harmonic. Their scale is high: at 296K they are 35% above
+MUSY and 13 to 15% above Lewis et al., so they do not decide between
+candidates. At room temperature the own DFPT is 1% (Al) and 5% (O) below
+Lewis et al. and 16% and 14% above MUSY, phonondb 3% above and 1% below
+Lewis et al.
+
+![Neutron-weighted phonon spectrum](results/plots/loong.svg)
+
+The generalized DOS measured by Loong (1999, 10K, HRMECS) is digitised
+from Fig. 7 of the preprint (see Sources). The curves are weighted by
+the bound scattering cross section over the mass of each element (no
+Debye-Waller factor, which the paper does not mention), broadened by a
+Gaussian of 4 meV FWHM and scaled to the area of the data from 13 to 119
+meV. The resolution is not given: with 2 to 8 meV the rms differences
+change but keep their order (own DFPT 14 to 26%, phonondb and MP 25 to
+46%). The two peaks near 49 and 95 meV are at higher energies than in
+phonondb and MP (about 45 and 90 meV), and match the own DFPT within
+about 2 meV. The data are in arbitrary units without a published scale,
+so only shape and energies count.
 
 ![Dispersion](results/plots/dispersion.svg)
 
-(The same as the dispersion plot for ncrystal-datalib, see Validation,
-kept here so that it can be reviewed before the website is built.)
+(The dispersion plot for ncrystal-datalib, see Validation, plus the own
+DFPT, which is shown only here.)
 
 Against the dispersion measured at 20K, phonondb is better than MP:
 the longitudinal acoustic branch of MP along Gamma-Z is 20 to 30% too
@@ -216,6 +295,74 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
   2.5% and 0.4%. Below 30 meV the proposed curve is closer (see
   Validation).
 
+Own DFPT (LDA, see Own calculation), extra file
+`output/Al2O3_sg167_Corundum_dfpt.ncmat`, against phonondb:
+
+- Heat capacity: within 1.3% of Cp from 10 to 300K (phonondb up to 11%
+  high). At 200 to 298K it is 0.7 to 1.1% below Cp, about the size of
+  Cp - Cv expected there (alpha_V^2 B V T is about 0.6% at 298K with
+  typical values for corundum, not checked against measured data).
+- Dispersion: optical modes +0.3% (rms 1.3%), acoustic 3.3(13)% soft
+  with chi^2/n 0.14 (phonondb -2.3%, rms 2.9%, and 5.4(13)%).
+- Neutron-weighted DOS: mean energy 1.1% below Loong's, rms difference
+  16% of the mean (phonondb 4.0% and 35%).
+- Against: the msd at 295K is 3 to 4% below phonondb (further from Lewis
+  et al., closer to MUSY), and the total cross section of Cantargi from
+  0.03 to 1 eV is 4 to 8% above it (phonondb 2 to 2.6%, see Validation).
+  Without Bragg scattering, that cross section above 30 meV mainly
+  follows exp(-2W): the smaller msd of the stiffer curves keeps more
+  scattering elastic, which a single crystal does not see.
+
+On the measurements that depend only on the phonon spectrum (Cv, S,
+dispersion, spectrum) the own DFPT is the closest of all four candidates.
+Whether it should replace phonondb in the proposed file is an open
+question (see `open.json`).
+
+## Own calculation
+
+The phonons of `output/Al2O3_sg167_Corundum_dfpt.ncmat` come from
+`scripts/dft.py` (slow script, about 4 hours on 4 cores), run with
+`ncdataprep run Al2O3_sg167_Corundum --full`:
+
+- Code: Quantum ESPRESSO 7.6 (pw.x, ph.x, q2r.x, ld1.x, conda-forge build,
+  versions in `output/tools_dft.lock`), and phonopy for the analysis.
+- Functional: LDA (Perdew-Zunger), chosen as it is stiffer than PBEsol
+  (phonondb) and PBE (Materials Project).
+- Pseudopotentials: scalar relativistic norm-conserving
+  (Troullier-Martins), generated by the script with ld1.x of the same QE
+  from the inputs in it, for the same functional. Al: 3s, 3p projectors,
+  radii 1.40 and 1.50 bohr, nonlinear core correction (radius 0.7 bohr),
+  local part from the all-electron potential (radius 1.4 bohr). O: 2s,
+  2p projectors, radii 1.35 and 1.45 bohr. Checks: the excitation
+  energies of three excited or ionised configurations are within 0.7
+  mRy (Al) and two within 1.8 mRy (O) of the all-electron ones, fcc Al
+  relaxes to a = 3.980 Aa (larger radii gave up to 4.017 Aa), and O
+  radii smaller by 0.2 bohr change the relaxed volume of corundum by
+  0.006%.
+- Cell: the 10-atom rhombohedral cell, relaxed (vc-relax, cell and
+  positions, 130 Ry): a = 4.7214, c = 12.8733 Aa (hexagonal axes), 0.75%
+  and 0.88% below the measured cell at 295K, volume 2.4% below. Al z =
+  0.35202, O x = 0.30585 (measured 0.35218, 0.30625). Residual pressure
+  -0.3 kbar, forces below 1e-3 Ry/bohr.
+- Convergence (at the measured cell): pressure changes by 0.9 kbar from
+  130 to 160 Ry (0.04% in volume), the largest force by under 3e-5
+  Ry/bohr from 70 Ry on. k-grid 3x3x3 against 4x4x4 and 6x6x6 (110 Ry):
+  pressure within 0.13 kbar, relaxed volume within 0.004% of 4x4x4. DFPT at 100 Ry: frequencies at Gamma within 0.11%
+  of those at 130 Ry, dielectric tensor within 0.2% of a 4x4x4 k-grid.
+- DFPT: q-grid 3x3x3 (6 irreducible wave vectors, tr2_ph 1e-16),
+  dielectric tensor and Born charges at Gamma. Force constants with q2r.x
+  twice: with the dipole part removed (`x.fc`, as matdyn.x would use them)
+  and without the dielectric data, kept for phonopy (`x_nonac.fc`), which
+  adds the non-analytic term itself (Gonze) from the Born charges and the
+  dielectric tensor. Both, with the SCF input, are in
+  `output/dfpt_fc.tar.xz`.
+- q-grid check: a direct DFPT at Z (1/2, 1/2, 1/2, not on the 3x3x3
+  grid) gives frequencies within 0.6% (rms 0.25%, at most 0.04 THz) of
+  those interpolated from the 3x3x3 force constants.
+- Analysis: as for the other candidates (`scripts/phonons.py`, phonopy
+  mesh of about 80 Aa, msd and uij at 293.15K), giving
+  `output/vdos_dfpt.txt` and `output/dfpt.json`.
+
 ## Validation
 
 ![Total cross sections](results/plots/exfor.svg)
@@ -224,8 +371,10 @@ Measured over calculated (bragg=0, 293K, median per range):
 
 | Set | 1-3 meV | 3-10 meV | 10-30 meV | 30-100 meV | 0.1-0.3 eV | 0.3-1 eV | 1-10 eV |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cantargi 31743002, old | 0.926 | 0.904 | 0.940 | 0.975 | 0.969 | 1.004 | 1.00 |
-| Cantargi, proposed | 0.948 | 0.928 | 0.960 | 1.026 | 0.999 | 1.021 | 1.00 |
+| Cantargi 31743002, old | 0.926 | 0.904 | 0.940 | 0.974 | 0.965 | 1.000 | 1.00 |
+| Cantargi, proposed | 0.948 | 0.928 | 0.960 | 1.026 | 0.999 | 1.021 | 1.01 |
+| Cantargi, MP | 0.949 | 0.932 | 0.969 | 1.042 | 1.009 | 1.024 | 1.01 |
+| Cantargi, own DFPT | 0.961 | 0.947 | 0.985 | 1.081 | 1.044 | 1.037 | 1.01 |
 | Cantargi, typical error | 3.9% | 2.6% | 2.0% | 1.3% | 0.5% | 0.3% | 0.3% |
 | Harvey 13761006, old | 1.04 | 0.96 | 1.00 | 1.02 | 1.07 | 1.10 | 1.04 |
 | Mildner 14302002, old | 0.84 | 0.69 | 0.61 | 0.76 | 0.78 | 0.96 | |
@@ -240,7 +389,8 @@ evidence for or against a VDOS. Neutron-electron scattering is under 1%
 at 1 to 10 eV and neglected.
 Harvey's sets are about 10% above Cantargi from 0.1 to 1 eV and much
 noisier. The proposed curve is up to 5% below the old one from 10 meV to
-1 eV.
+1 eV, the own DFPT up to 9% (stiffer phonons, smaller msd, so more of
+the scattering stays elastic and is not seen without Bragg peaks).
 
 `results/datalib/validation/Al2O3_sg167_Corundum.toml` (from the file of
 ncrystal-datalib, which had 13761006, 14302002 and 31743002 with
@@ -254,12 +404,19 @@ divide_by 5):
   (Mildner et al. 1993) is not held to see why. 13761007 left out (see
   Sources).
 - heat_capacity: Ditmars et al. 1982, gamma [0, 0], up to 500K. Above,
-  the curves differ by under 1.5% and Cp exceeds them by up to 4.5% at
+  the curves differ by under 1.5% and Cp exceeds them by up to 5% at
   1000K (thermal expansion, anharmonicity).
-- msd: Kirfel and Eichhorn (MUSY, 295K) and Lewis et al. (293K), per
-  element.
-- vdos: no data (Loong 1999 is a figure only). Its comment points to
-  the dispersion plot.
+- entropy: Furukawa et al. 1956 (`furukawa1956_al2o3_entropy`, 15 to
+  1200K, gamma [0, 0]), shown from 30 to 1200K. Below 30K the entropy is
+  too small to tell candidates apart, and the published values there lean
+  on the Debye extrapolation below 13K. NIST-JANAF agrees within 0.03%
+  from 200K on and is not shown (an evaluation of later measurements).
+- msd, one plot per element (all in one would show 7 curves and data
+  sets, over the limit of 6): Kirfel and Eichhorn (MUSY, 295K), Lewis et
+  al. (293K) and Ishizawa et al. 2006 (296, 873 and 1173K), up to 1200K.
+- vdos: no data. The measured spectrum (Loong 1999) is neutron-weighted,
+  which the plot can not show for a compound: compared in Dynamics
+  above, and the comment says so.
 - dispersion (Gamma-Z, Gamma-A, Gamma-D, xi in reciprocal units of the
   rhombohedral cell, as Schober et al.): all values of Tables 5 to 11 of
   Schober et al. (20K, `schober1993_al2o3`, one series per table, i.e.
@@ -275,8 +432,10 @@ divide_by 5):
   lines. The acoustic points at xi 0.05 and 0.1 are kept, with a note on
   the wave vector resolution in their origin. This is the plot that shows
   the evidence for phonondb against MP.
-- `[[datafile]]` extra: the Materials Project file, as
-  `Al2O3_sg167_Corundum_mp.ncmat`.
+- `[[datafile]]` extra: the own DFPT file (`Al2O3_sg167_Corundum_dfpt.ncmat`)
+  and the Materials Project file (`Al2O3_sg167_Corundum_mp.ncmat`). The
+  dispersion plot shows only published calculations, so the branches of
+  the own DFPT are compared in Dynamics.
 
 These files are written for the proposed data file (phonondb) as final:
 the curves of the file of NCrystal 4.4.6 are shown only in the builds
@@ -407,6 +566,8 @@ eigenvector overlap, and are wrong for MP near Gamma.
 
 ## Open issues
 
-- Replace the VDOS by phonondb (see `open.json`).
+- Replace the VDOS by phonondb, or by the own DFPT (see `open.json`).
+- The neutron-weighted DOS of Loong (1999) can only be shown here until
+  ncrystal-datalib can plot it for a compound.
 - COD 9007496 and 9007498: U12 of O is U11/2, it should be U22/2 (for
   UPSTREAM_ERRORS.md).
