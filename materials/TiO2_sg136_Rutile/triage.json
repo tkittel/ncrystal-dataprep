@@ -74,5 +74,138 @@
   { "data": "neutron-weighted DOS at 300 and 1373K (figures only, digitised in this folder)", "source": "Lan et al. 2015, arXiv:1502.04667", "access": "open" },
   { "data": "coherent scattering length of Ti (from six Ti compounds)", "source": "EXFOR 22241002 (Koester et al. 1993)", "access": "open" },
   { "data": "total cross section: none usable. Searched (all processes) TIO2|TI-O2|RUTILE|TITAN.*OXID and 22-TI-CMP. Guber 2011 TiO2 transmissions (EXFOR 14324007, 14324008, from 10.3 eV, converted as -ln(T)/n with n from the stated mass and area) give only 0.54-0.61 of NCrystal's free cross section at 10-1000 eV for both thicknesses, and the stated mass, area and thickness imply 4.48 g/cm3, above the X-ray density 4.25: unusable below the keV range. Dunning 1935 (EXFOR 12634020): one thermal point, 11.9 b, unspecified TiO2 sample and normalisation.", "source": "EXFOR", "access": "open" }
- ]
+ ],
+ "oclimax": {
+  "same_force_constants": "Not for Ti, close for O. Compared with the converged phonopy partial DOS of phonondb mp-2657 (Gaussian sums over irreducible Gamma-centred meshes 31x31x49 to 51x51x81, sigma 0.35 to 0.2 meV, identical), above the grid start of the file (4.50 meV, step 0.750 meV). O matches phonondb without NAC: upper edge (1% of the maximum) 102.7 against 103.5 meV (with NAC 98.8), top peak 87.7 against 88.1 (with NAC 86.4), peaks 24.7, 34.5, 45.7, 55.5, 57.0, 64.5 against 25.4, 35.3, 46.5, 55.8, 57.6, 65.0 meV, mean energy 51.39 against 52.10 meV (-1.4%, with NAC 52.25). So the 2018 curves were made without NAC. Ti does not match: mean 29.46 against 31.43 meV (-6.3%, with NAC 31.64), median 25.5 against 28.5 meV, (shifted by half a step) 30.5% of the curve below 12 meV against 26.7%, peaks 9.0, 18.7, 24.0, 31.5 against 9.5, 24.3, 31.4, 41.4, 63.5 meV, and the total DOS has 15% more modes at 4.5-15 meV. Fits to phonondb without NAC (rms difference of the normalised curves over the file's maximum, phonondb broadened by 0.5 meV): O unchanged 3.6%, best offset +0.362 meV 1.32% (half a step, +0.375 meV: 1.33%), best scale 1.0065 1.59%. Ti unchanged 4.3%, offset +0.49 meV 3.2%, scale 1.026 3.7%. The offset fits better and is half the grid step. Shifted up by 0.375 meV the O mean is 0.65% low and the Ti mean 5.1% low: the Ti (TA) modes of the file are softer than those of the current entry (Ti msd at 295 K 0.0167 against 0.0115-0.0125 Aa^2), so not the same force constants.",
+  "checks": [
+   {
+    "data": "Cv/Cp-1 at 100 K, Cp 18.502 J/(K mol TiO2) (file: its curves with E^2 below the grid start, as in NCrystal. phonondb: phonopy mode sums with NAC, meshes 21x21x33 to 41x41x65, identical, without NAC 20.69)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+19.4% (22.08)",
+    "phonondb": "+12.2% (20.75)",
+    "uncertainty": "about 0.3% (the smoothed Cp curves agree within about 0.3% above 77 K, table text)"
+   },
+   {
+    "data": "Cv/Cp-1 at 200 K, Cp 42.012 J/(K mol)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+7.9% (45.34)",
+    "phonondb": "+5.4% (44.28)",
+    "uncertainty": "about 0.3% (the smoothed Cp curves agree within about 0.3% above 77 K, table text)"
+   },
+   {
+    "data": "Cv/Cp-1 at 298.15 K, Cp 55.103 J/(K mol) (dilation makes the harmonic Cv lower than Cp, so both excesses are understated)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+4.4% (57.51)",
+    "phonondb": "+3.1% (56.79)",
+    "uncertainty": "about 0.3% (the smoothed Cp curves agree within about 0.3% above 77 K, table text)"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 K, S 10.142 J/(K mol)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text), S from polynomial integration of Cp",
+    "file": "+47.1% (14.92)",
+    "phonondb": "+28.1% (12.99)",
+    "uncertainty": "not stated (integral of the Cp curve, Shomate's data up to 2% higher near 52 K)"
+   },
+   {
+    "data": "harmonic S/S-1 at 298.15 K, S 50.292(170) J/(K mol)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+16.7% (58.68)",
+    "phonondb": "+10.4% (55.53)",
+    "uncertainty": "0.34%"
+   },
+   {
+    "data": "harmonic H(T)-H(0) ratio-1 at 100 and 298.15 K, 686 and 8636 J/mol (from H-H(298.15) of the table)",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+34.9%, +10.1% (925, 9510)",
+    "phonondb": "+21.0%, +6.6% (830, 9205)",
+    "uncertainty": "not stated"
+   },
+   {
+    "data": "msd/Ueq-1 of Ti at 295 K, Ueq = (2 U11 + U33)/3 = 0.00607(26), 0.00607(37), 0.00517(17) Aa^2 (e.s.d. from those of U11 and U33). File: NCrystal. phonondb: phonopy thermal_displacement_matrices with NAC, meshes 25x25x39 to 41x41x65, freq_min 0.3 to 0.05 THz, not converged (soft TA modes near the M-A line, 8 slightly imaginary modes), 0.0115 to 0.0123, the triage found 0.0125 at 64x64x99",
+    "source": "Howard, Sabine and Dickson, Acta Cryst. B 47 (1991) 462, https://doi.org/10.1107/S010876819100335X, Table 3 (room temperature, 295 K per its Table 5): neutron powder (Howard et al.), neutron single crystal (Gonschorek and Feld 1982), neutron TOF powder (Burdett et al. 1987)",
+    "file": "+175%, +175%, +222% (0.01667)",
+    "phonondb": "+89 to +106%, +122 to +142% (0.0115-0.0125)",
+    "uncertainty": "4%, 6%, 3% statistical, the studies differ by 17%. Static disorder could only raise the measured values"
+   },
+   {
+    "data": "msd/Ueq-1 of O at 295 K, Ueq 0.00463(9), 0.00497(22), 0.00527(7) Aa^2 (phonondb: converged, same for all meshes and freq_min)",
+    "source": "Howard, Sabine and Dickson, Acta Cryst. B 47 (1991) 462, https://doi.org/10.1107/S010876819100335X, Table 3 (room temperature, 295 K per its Table 5): neutron powder (Howard et al.), neutron single crystal (Gonschorek and Feld 1982), neutron TOF powder (Burdett et al. 1987)",
+    "file": "+25%, +17%, +10% (0.00581)",
+    "phonondb": "+13%, +6%, -0.4% (0.00525)",
+    "uncertainty": "2%, 4%, 1.3% statistical, the studies differ by 14%"
+   },
+   {
+    "data": "msd/Ueq-1 at 300 K, Ti 0.00622(4), O 0.00518(8) Aa^2 (synthetic crystal), natural hydrous crystal Ti 0.0063(2), O 0.00528(7). Table 3 of Howard et al. 1991 has three more X-ray studies, Ti 0.0056 to 0.0062, O 0.0045 to 0.0055",
+    "source": "Swope, Smyth and Larson, Am. Mineral. 80 (1995) 448, https://doi.org/10.2138/am-1995-5-604, Table 2 (single-crystal X-ray)",
+    "file": "Ti +173%, O +14% (0.01695, 0.00588)",
+    "phonondb": "Ti +88 to +101%, O +3% (0.0117-0.0125, 0.00531)",
+    "uncertainty": "0.6% (Ti), 1.5% (O) statistical, X-ray (no TDS correction stated)"
+   },
+   {
+    "data": "msd/Ueq-1 at 15 K (zero point), Ti 0.00117(15), O 0.00293(7) Aa^2. Any harmonic curve gives Ti at least hbar^2/(2M<E>), 0.0014 Aa^2 for the phonondb mean energy, so the measured Ti value is low",
+    "source": "Burdett, Hughbanks, Miller, Richardson and Smith, J. Am. Chem. Soc. 109 (1987) 3639, https://doi.org/10.1021/ja00246a021, Table II (neutron TOF powder)",
+    "file": "Ti +144%, O +5% (0.00286, 0.00308)",
+    "phonondb": "Ti +109%, O +2.4% (0.00245, 0.00300)",
+    "uncertainty": "13% (Ti), 2.4% (O) statistical"
+   },
+   {
+    "data": "msd/Ueq-1 at 24 K, Ti 0.0006(5), O 0.0029(3) Aa^2, natural hydrous rutile (4.5 wt% other oxides)",
+    "source": "Swope, Smyth and Larson, Am. Mineral. 80 (1995) 448, https://doi.org/10.2138/am-1995-5-604, Table 2 (single-crystal neutron)",
+    "file": "Ti +407%, O +7% (0.00304, 0.00310)",
+    "phonondb": "Ti +323%, O +3% (0.00254, 0.00300)",
+    "uncertainty": "80% (Ti), 10% (O), Ti below the harmonic lower bound"
+   },
+   {
+    "data": "first peak of the neutron-weighted DOS at 300 K, 14 meV (text). Calculated: sigma/M weighted sum of the curves, maximum between 6 and 20 meV after 1.0 and 2.5 meV FWHM broadening",
+    "source": "Lan et al., Phys. Rev. B 92 (2015) 054304, https://doi.org/10.1103/PhysRevB.92.054304 (inelastic neutron scattering, ARCS)",
+    "file": "9.1, 9.2 meV",
+    "phonondb": "10.6, 10.4 meV (without NAC 9.7)",
+    "uncertainty": "not stated (no value in the text beyond '14 meV')"
+   },
+   {
+    "data": "TA energies at 300 K at X and Z, 12.75(13) and 15.29(29) meV (3.084(31) and 3.697(69) THz). phonondb: phonopy with NAC at the points",
+    "source": "Traylor, Smith, Nicklow and Wilkinson, Phys. Rev. B 3 (1971) 3457, https://doi.org/10.1103/PhysRevB.3.3457, Table V (inelastic neutron scattering)",
+    "file": "- (a DOS has no dispersion, its Ti TA peak at 9.0 meV is below that of phonondb)",
+    "phonondb": "-35%, -32% (8.25, 10.47 meV)",
+    "uncertainty": "1%, 2%"
+   },
+   {
+    "data": "Cv/Cp-1 at 100, 200, 298.15 K, file+offset: curves and grid start shifted up by 0.375 meV (half the grid step), E^2 below",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+17.5%, +7.2%, +4.0% (21.75, 45.05, 57.31)",
+    "phonondb": "+12.2%, +5.4%, +3.1%",
+    "uncertainty": "about 0.3% (the smoothed Cp curves agree within about 0.3% above 77 K, table text)"
+   },
+   {
+    "data": "harmonic S/S-1 at 100 and 298.15 K, file+offset",
+    "source": "NIST-JANAF O-043, rutile, https://janaf.nist.gov/tables/O-043.html (Cp below 300 K from the calorimetry of Sandin and Keesom 0.3-20 K, Dugdale et al. 12-270 K and Shomate 52-298 K, Dugdale's curve adopted below 80 K, per the table text)",
+    "file": "+42.1%, +15.0% (14.41, 57.84)",
+    "phonondb": "+28.1%, +10.4%",
+    "uncertainty": "not stated (100 K), 0.34% (298.15 K)"
+   },
+   {
+    "data": "msd/Ueq-1 at 295 K, file+offset, Ti and O against Howard et al. (neutron powder), Ueq Ti 0.00607(26), O 0.00463(9) Aa^2",
+    "source": "Howard, Sabine and Dickson, Acta Cryst. B 47 (1991) 462, https://doi.org/10.1107/S010876819100335X, Table 3 (room temperature, 295 K per its Table 5): neutron powder (Howard et al.), neutron single crystal (Gonschorek and Feld 1982), neutron TOF powder (Burdett et al. 1987)",
+    "file": "Ti +152%, O +22% (0.01532, 0.00564)",
+    "phonondb": "Ti +89 to +106%, O +13%",
+    "uncertainty": "4% (Ti), 2% (O) statistical"
+   },
+   {
+    "data": "msd/Ueq-1 at 15 K, file+offset, Ti 0.00117(15), O 0.00293(7) Aa^2",
+    "source": "Burdett et al., J. Am. Chem. Soc. 109 (1987) 3639, https://doi.org/10.1021/ja00246a021, Table II",
+    "file": "Ti +136%, O +4% (0.00276, 0.00305)",
+    "phonondb": "Ti +109%, O +2.4%",
+    "uncertainty": "13% (Ti), 2.4% (O) statistical"
+   },
+   {
+    "data": "first peak of the neutron-weighted DOS at 300 K, 14 meV, file+offset",
+    "source": "Lan et al., Phys. Rev. B 92 (2015) 054304, https://doi.org/10.1103/PhysRevB.92.054304",
+    "file": "9.4, 9.6 meV",
+    "phonondb": "10.6, 10.4 meV",
+    "uncertainty": "not stated"
+   }
+  ],
+  "decision": "phonondb",
+  "summary": "Both curves are too soft, as the TA modes of rutile stiffen anharmonically at room temperature, but every measurement lies on the phonondb side, far beyond its uncertainty. Harmonic Cv exceeds the JANAF Cp (calorimetric, about 0.3%) by 19.4, 7.9 and 4.4% at 100, 200 and 298.15 K for the file, 12.2, 5.4 and 3.1% for phonondb, and S at 298.15 K by 16.7% against 10.4% (uncertainty 0.34%). The Ti msd at 295 K is 2.7-3.2 times the neutron Ueq (0.0052-0.0061 Aa^2, three studies) for the file (0.0167) and 1.9-2.4 times for phonondb (0.0115-0.0125), O 0.0058 and 0.0052 against 0.0046-0.0053. X-ray Ueq at 300 K, the 15 K neutron O value and the first INS peak (measured 14 meV, file 9.2, phonondb 10.4-10.6) point the same way. Shifting the file up by half its grid step changes little (Cv +17.5% at 100 K, Ti msd 0.0153). The file differs from the current entry in its Ti modes and lacks NAC, so phonondb with NAC is the physical choice, though still too soft (TA at X and Z 32-35% below Traylor et al. 1971)."
+ }
 }
