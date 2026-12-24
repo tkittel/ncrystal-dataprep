@@ -7,7 +7,7 @@
   "year": 1974,
   "doi": "10.1088/0022-3719/7/15/011"
  },
- "origin": "Phonon frequencies of a single crystal of MgF2 measured at room temperature by inelastic neutron scattering (triple-axis spectrometer IN2 at the ILL), together with those of Kahn et al. (1968), as shown in Fig. 4 of the publication (the symbols of Kahn et al. are not told apart from the others), along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units, one series per direction and representation (from the symbol, named as in the caption of the figure, Lambda1, Lambda4 and Lambda5 being \"not polarised\"). Digitised from the figure (about 0.015 THz), with 8 of the 123 symbols unclear (square or round). The publication gives the accuracy of its own points as better than 3% apart from the lowest acoustic frequencies. At the zone centre (Gamma), the frequencies of Table 4 of the publication rather than the points of the figure: Raman (Porto et al. 1967), infrared (Barker 1964, transverse and longitudinal optical modes) and neutron (this publication), one series per representation and method. Room temperature taken as 293K.",
+ "origin": "Phonon frequencies of a single crystal of MgF2 measured at room temperature by inelastic neutron scattering (triple-axis spectrometer IN2 at the ILL), together with those of Kahn et al. (1968), as shown in Fig. 4 of the publication (the symbols of Kahn et al. are not told apart from the others), along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units, one series per direction and representation (from the symbol, named as in the caption of the figure, Lambda1, Lambda4 and Lambda5 being \"not polarised\"). Digitised from the figure (about 0.015 THz), with 8 of the 123 symbols unclear (square or round). The publication gives the accuracy of its own points as better than 3% apart from the lowest acoustic frequencies. At the zone centre (Gamma), the frequencies of Table 4 of the publication rather than the points of the figure: infrared (Barker 1964, transverse and longitudinal optical modes) and neutron (this publication), one series per representation and method (the Raman frequencies of the table are those of Porto et al. 1967, kept as a data set of their own). Room temperature taken as 293K.",
  "terms": "publication-values",
  "quantity": "dispersion",
  "series": [
@@ -99,14 +99,6 @@
    "temperature_K": 293.0,
    "direction": "Gamma",
    "branch": "B1g",
-   "method": "Raman",
-   "xi": [0.0],
-   "frequency_THz": [2.76]
-  },
-  {
-   "temperature_K": 293.0,
-   "direction": "Gamma",
-   "branch": "B1g",
    "method": "neutron",
    "xi": [0.0],
    "frequency_THz": [2.68]
@@ -131,14 +123,6 @@
    "temperature_K": 293.0,
    "direction": "Gamma",
    "branch": "Eg",
-   "method": "Raman",
-   "xi": [0.0],
-   "frequency_THz": [8.85]
-  },
-  {
-   "temperature_K": 293.0,
-   "direction": "Gamma",
-   "branch": "Eg",
    "method": "neutron",
    "xi": [0.0],
    "frequency_THz": [8.77]
@@ -158,22 +142,6 @@
    "method": "IR",
    "xi": [0.0],
    "frequency_THz": [11.97]
-  },
-  {
-   "temperature_K": 293.0,
-   "direction": "Gamma",
-   "branch": "A1g",
-   "method": "Raman",
-   "xi": [0.0],
-   "frequency_THz": [12.3]
-  },
-  {
-   "temperature_K": 293.0,
-   "direction": "Gamma",
-   "branch": "B2g",
-   "method": "Raman",
-   "xi": [0.0],
-   "frequency_THz": [15.45]
   },
   {
    "temperature_K": 293.0,

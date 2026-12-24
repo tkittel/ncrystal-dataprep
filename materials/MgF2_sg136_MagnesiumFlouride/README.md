@@ -136,6 +136,12 @@ longer exists.
   ultrasonic, neutron) (`input/almairac1974_table*.csv`), and Fig. 4
   (measured dispersion at room temperature, with the points of Kahn et al.
   1968, digitised: `input/almairac1974_fig4.csv`, see Digitising).
+- S. P. S. Porto, P. A. Fleury, T. C. Damen, Phys. Rev. 154 (1967) 522,
+  Table I: Raman frequencies at room temperature
+  (`input/porto1967_table1.csv`), B1g 92, Eg 295, A1g 410 and B2g 515
+  1/cm. Table 4 of Almairac and Benoit quotes them as 2.76, 8.85, 12.30
+  and 15.45 THz, converted with 1/cm = 0.03 THz: 0.002 to 0.011 THz above
+  the exact conversion (2.758, 8.844, 12.291, 15.439 THz).
 - EXFOR 21660011 and 21660023: L. Koester, K. Knopf, W. Waschkowski, Z.
   Phys. A 292 (1979) 95, MgF2 powder, per formula unit. A full search of
   the EXFOR JSON for Mg and F compound targets found no other MgF2 total
@@ -462,8 +468,9 @@ files:
   NCrystal reports another one.
 - dispersion: Almairac and Benoit 1974 (Fig. 4, room temperature,
   digitised, without its points at Gamma) against the branches of the
-  Materials Project and of phonondb. At Gamma the Raman, infrared and
-  neutron frequencies of Table 4, and the ultrasonic sound velocities of
+  Materials Project and of phonondb. At Gamma the infrared and neutron
+  frequencies of Table 4, the Raman ones of Porto et al. 1967 (Table I,
+  in 1/cm, not as quoted in Table 4), and the ultrasonic sound velocities of
   Table 5 (Aleksandrov et al. 1969; the neutron omega/q of the table are
   left out). The own DFPT branches are compared in this README only.
 
@@ -548,6 +555,8 @@ the same points.
   https://doi.org/10.1021/ja01180a068
 - R. Almairac, C. Benoit, J. Phys. C 7 (1974) 2614,
   https://doi.org/10.1088/0022-3719/7/15/011
+- S. P. S. Porto, P. A. Fleury, T. C. Damen, Phys. Rev. 154 (1967) 522,
+  https://doi.org/10.1103/PhysRev.154.522
 - R. Kahn, J. P. Trotin, D. Cribier, C. Benoit, Neutron Inelastic
   Scattering vol. 1 (IAEA, Vienna, 1968) 289 (as cited by Almairac and
   Benoit)

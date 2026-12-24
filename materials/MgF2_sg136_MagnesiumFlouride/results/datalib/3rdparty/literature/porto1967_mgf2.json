@@ -1,0 +1,47 @@
+{
+ "id": "porto1967_mgf2",
+ "reference": {
+  "authors": ["S.P.S.Porto", "P.A.Fleury", "T.C.Damen"],
+  "title": "Raman spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2",
+  "publication": "Physical Review 154 (1967) 522-526",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.154.522"
+ },
+ "origin": "Frequencies of the Raman-active phonons of a single crystal of MgF2 at the zone centre at room temperature (taken as 293 K), Table I of the publication, one series per representation.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "B1g",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [92.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [295.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1g",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [410.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "B2g",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [515.0]
+  }
+ ]
+}

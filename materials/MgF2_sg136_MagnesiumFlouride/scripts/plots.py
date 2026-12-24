@@ -877,6 +877,9 @@ km/s), {sv_soft[3]:.0%} too fast, and phonondb \
 literature = "almairac1974_mgf2"
 
 [[plot.data]]
+literature = "porto1967_mgf2"
+
+[[plot.data]]
 literature = "almairac1974_mgf2_sound"
 
 [[plot.data]]
@@ -1027,8 +1030,7 @@ def export_dispersion():
                              'frequency_THz' : [ x[2] for x in p ] } )
     gamma = {}
     for r in rows( 'almairac1974_table4.csv' ):
-        for col, method in ( ( 'Raman (Porto et al 1967)', 'Raman' ),
-                             ( 'Infrared (Barker 1964)', 'IR' ),
+        for col, method in ( ( 'Infrared (Barker 1964)', 'IR' ),
                              ( 'Neutrons', 'neutron' ) ):
             if r[col]:
                 gamma.setdefault( ( r['Assignment'], method ), [] ).append(
@@ -1052,10 +1054,11 @@ def export_dispersion():
         ' publication gives the accuracy of its own points as better than 3%'
         ' apart from the lowest acoustic frequencies. At the zone centre'
         ' (Gamma), the frequencies of Table 4 of the publication rather than'
-        ' the points of the figure: Raman (Porto et al. 1967), infrared'
-        ' (Barker 1964, transverse and longitudinal optical modes) and'
-        ' neutron (this publication), one series per representation and'
-        ' method. Room temperature taken as 293K.',
+        ' the points of the figure: infrared (Barker 1964, transverse and'
+        ' longitudinal optical modes) and neutron (this publication), one'
+        ' series per representation and method (the Raman frequencies of'
+        ' the table are those of Porto et al. 1967, kept as a data set of'
+        ' their own). Room temperature taken as 293K.',
         'dispersion', series )
     for key, ident, reference, origin, stated_at in (
             ( 'phonondb', 'togo_phonondb_mp1249_mgf2', ref(
@@ -1093,6 +1096,35 @@ def export_dispersion():
             ' crossings by the overlap of the eigenvectors at neighbouring'
             ' wave vectors.', 'dispersion', series, terms = 'CC-BY-4.0',
             stated_at = stated_at, calculated = True )
+
+def porto():
+    # {representation: wavenumber (1/cm)} of MgF2 of Porto et al. (1967,
+    # Table I), and, printed, the difference to the Raman column of Table 4
+    # of Almairac and Benoit (1974, THz).
+    res = { r['symmetry'] : float( r['MgF2'] )
+            for r in rows( 'porto1967_table1.csv' ) }
+    alm = { r['Assignment'] : float( r['Raman (Porto et al 1967)'] )
+            for r in rows( 'almairac1974_table4.csv' )
+            if r['Raman (Porto et al 1967)'] }
+    c = 299792458e2 * 1e-12   # THz per 1/cm
+    print( 'Raman, Porto 1967 (1/cm, THz) against Almairac 1974 Table 4'
+           ' (THz): ' + ', '.join(
+               f'{k} {v:g} {c * v:.3f} {alm[k]:.2f}' for k, v in res.items() ) )
+    return res
+
+def export_porto():
+    compare.export_literature(
+        'porto1967_mgf2', ref(
+            [ 'S.P.S.Porto', 'P.A.Fleury', 'T.C.Damen' ], 'Raman spectra of'
+            ' TiO2, MgF2, ZnF2, FeF2, and MnF2', 'Physical Review 154 (1967)'
+            ' 522-526', 1967, '10.1103/PhysRev.154.522' ),
+        'Frequencies of the Raman-active phonons of a single crystal of MgF2'
+        ' at the zone centre at room temperature (taken as 293 K), Table I'
+        ' of the publication, one series per representation.',
+        'dispersion', [ { 'temperature_K' : 293.0, 'direction' : 'Gamma',
+                          'branch' : k, 'method' : 'Raman', 'xi' : [ 0.0 ],
+                          'wavenumber_invcm' : [ v ] }
+                        for k, v in porto().items() ] )
 
 def export_sound():
     # Sound velocities of Table 5 of Almairac and Benoit (1974), ultrasonic
@@ -1214,6 +1246,7 @@ def datalib():
     export_msd()
     export_barker()
     export_dispersion()
+    export_porto()
     export_sound()
     export_uij()
 
