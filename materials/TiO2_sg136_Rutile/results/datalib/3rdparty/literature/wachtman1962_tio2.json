@@ -7,14 +7,14 @@
   "year": 1962,
   "doi": "10.6028/jres.066A.047"
  },
- "origin": "Sound velocities of rutile at room temperature along [100] (Gamma-X), [110] (Gamma-M) and [001] (Gamma-Z), from the elastic constants of the publication as quoted in Table I of Traylor et al., Phys. Rev. B 3 (1971) 3457 (C11, C12, C33, C44, C66 = 266.0, 173.3, 469.9, 123.9, 188.6 GPa, with their uncertainties), and the density of TiO2_sg136_Rutile.ncmat (4.249 g/cm3): rho v^2 = C11, C66 and C44 along [100], (C11+C12)/2+C66, (C11-C12)/2 and C44 along [110], C33 and C44 along [001]. u is the polarisation of the transverse modes.",
+ "origin": "Sound velocities of rutile at room temperature along [100] (Gamma-X), [110] (Gamma-M) and [001] (Gamma-Z), from the elastic constants of a single crystal (from resonance frequencies) in Table 5 of the publication (C11 266.0(66), C12 173.3(71), C33 469.9(81), C44 123.9(7), C66 188.6(50) GPa, with standard deviations), and the density it used (4.250 g/cm3): rho v^2 = C11, C66 and C44 along [100], (C11+C12)/2+C66, (C11-C12)/2 and C44 along [110], C33 and C44 along [001]. u is the polarisation of the transverse modes.",
  "terms": "publication-values",
  "quantity": "sound_velocity",
  "series": [
   {
    "direction": "Gamma-X",
    "branch": "LA",
-   "velocity_m_per_s": 7912,
+   "velocity_m_per_s": 7911,
    "velocity_err_m_per_s": 98,
    "method": "elastic constants"
   },
@@ -28,42 +28,42 @@
   {
    "direction": "Gamma-X",
    "branch": "TA, u along [001]",
-   "velocity_m_per_s": 5400,
+   "velocity_m_per_s": 5399,
    "velocity_err_m_per_s": 15,
    "method": "elastic constants"
   },
   {
    "direction": "Gamma-M",
    "branch": "LA",
-   "velocity_m_per_s": 9802,
+   "velocity_m_per_s": 9801,
    "velocity_err_m_per_s": 84,
    "method": "elastic constants"
   },
   {
    "direction": "Gamma-M",
    "branch": "TA, u along [1-10]",
-   "velocity_m_per_s": 3303,
+   "velocity_m_per_s": 3302,
    "velocity_err_m_per_s": 173,
    "method": "elastic constants"
   },
   {
    "direction": "Gamma-M",
    "branch": "TA, u along [001]",
-   "velocity_m_per_s": 5400,
+   "velocity_m_per_s": 5399,
    "velocity_err_m_per_s": 15,
    "method": "elastic constants"
   },
   {
    "direction": "Gamma-Z",
    "branch": "LA",
-   "velocity_m_per_s": 10516,
+   "velocity_m_per_s": 10515,
    "velocity_err_m_per_s": 91,
    "method": "elastic constants"
   },
   {
    "direction": "Gamma-Z",
    "branch": "TA (doubly degenerate)",
-   "velocity_m_per_s": 5400,
+   "velocity_m_per_s": 5399,
    "velocity_err_m_per_s": 15,
    "method": "elastic constants"
   }

@@ -1,0 +1,29 @@
+# Reference: J. B. Wachtman, Jr., W. E. Tefft, and D. G. Lam, Jr., "Elastic Constants of Rutile (TiO2)", J. Res. Natl. Bur. Stand. A. Phys. Chem. Vol. 66A, No. 6, 465-471 (November-December 1962)
+# Table 5, p. 470
+# Caption: Elastic parameters of rutile
+# Units as printed (table heading): "cij in 10¹² dyne/cm²" and "sij in 10⁻¹³ cm²/dyne". No separate unit is printed for the last three (compressibility) rows; they are sums of sij.
+# Column headings as printed: "Bridgman a", "Dayal and Appalanarasimham b", "Vick and Hollander c", "Verma recalculated by Birch d", "Present work e"
+# Footnote a: Measured statically. Present adiabatic values calculated from Bridgmen's isothermal values.
+# Footnote b: cij computed from spectroscopic observations. sij computed by matrix inversion.
+# Footnote c: Diagonal cij computed from pulse velocity measurements. c12 and c13 computed using Bridgman's linear compressibilities, sij by matrix inversion.
+# Footnote d: cij computed from pulse velocity measurements, sij by matrix inversion.
+# Footnote e: sij computed from resonance frequency measurements, cij by matrix inversion as explained in the text. The values for the linear and volume compressibilities given in the last three rows are not exactly the same as would be obtained by direct computation from the sij above, because the weighting is different for a combination of constants than for a single constant. The deviations shown for the present values are standard deviations for the compliances and constants obtained from least squares calculations.
+# Notes: --- marks a dashed (empty) cell in print. "Bridgmen's" is as printed.
+# Related note (p. 471, not part of table): unpublished values by Gilman and Chick, c33=4.75×10¹² and c44=1.23×10¹² dynes/cm².
+# Note (not part of the table; section 4, p. 468): "The density value of 4.250 g/cm3 reported by Swanson and Tatge [24] was used."
+parameter,Bridgman_a,Dayal_Appalanarasimham_b,Vick_Hollander_c,Verma_Birch_d,present_work_e
+c11,---,3.005,2.48±.08,2.73,2.660±.066
+c33,---,1.9,4.52±.08,4.84,4.699±.081
+c44,---,1.324,1.20±.03,1.25,1.239±.007
+c66,---,1.761,1.6±.1,1.94,1.886±.050
+c12,---,1.76,2.0±.1,1.76,1.733±.071
+c13,---,1.36,1.4±.1,1.49,1.362±.081
+s11,---,5.8,11.8,6.55,6.788±.015
+s33,---,8.9,2.7,2.59,2.592±.011
+s44,---,7.6,8.3,8.00,8.072±.048
+s66,---,5.7,6.2,5.16,5.302±.140
+s12,---,-2.2,-9.0,-3.76,-4.017±.069
+s13,---,-2.5,-0.86,-0.86,-0.799±.034
+s11+s12+s13,1.89,---,---,1.93,1.965±.069
+s33+2s13,1.04,---,---,0.87,0.994±.067
+2s11+s33+2s12+4s13,4.82,---,---,4.73,4.911±.166

@@ -128,14 +128,19 @@ Review findings, checked:
   compressibility, 110 to 550K, from which (Cp-Cv)/Cp = 0.37% (110K),
   1.14% (300K), 2.13% (550K).
 - Traylor et al. 1971, Tables I and V (`input/traylor1971_tables1-5.csv`):
-  elastic constants (Table I, quoted from J. B. Wachtman, W. E. Tefft, D.
-  G. Lam, J. Res. NBS 66A, 465 (1962), not read: `open.json`) and the
-  energies at Gamma, X, M, Z (THz). The Raman and infrared energies of
-  Table V are quoted from others.
+  elastic constants (Table I, quoted from Wachtman et al. 1962, identical
+  to their Table 5) and the energies at Gamma, X, M, Z (THz). The Raman
+  and infrared energies of Table V are quoted from others.
+- J. B. Wachtman, W. E. Tefft, D. G. Lam, J. Res. NBS 66A, 465 (1962),
+  Table 5 (`input/wachtman1962_table5.csv`): elastic constants of a single
+  crystal at room temperature from resonance frequencies, with standard
+  deviations, and the density they used (4.250 g/cm3, p. 468). The other
+  columns (Bridgman, Dayal and Appalanarasimham, Vick and Hollander, Verma)
+  are older studies, not used.
 - S. P. S. Porto, P. A. Fleury, T. C. Damen, Phys. Rev. 154, 522 (1967),
-  Table I: the four Raman-active modes at room temperature (143, 447,
-  612, 826 1/cm, typed into `plots.py`), within 1% of the neutron values
-  of Traylor et al.
+  Table I (`input/porto1967_table1.csv`): the four Raman-active modes at
+  room temperature (143, 447, 612, 826 1/cm), within 1% of the neutron
+  values of Traylor et al.
 - B. Wehinger, A. Bosak, P. T. Jochym, Phys. Rev. B 93, 014303 (2016):
   inelastic X-ray scattering of the TA modes, 20 to 295K. Fig. 1 (vector
   drawing, read from the PDF) replots all points of Traylor et al. at 300K
@@ -513,9 +518,9 @@ or against a VDOS, even if they were measured.
   calculated: a decision, see `open.json`), the energies at Gamma of
   Table V of Traylor et al. (neutrons, in `traylor1971_tio2`) and of Porto
   et al. 1967 (Raman, `porto1967_tio2`), and sound velocities from the
-  elastic constants of Wachtman et al. as quoted by Traylor et al. and the
-  density of the data file (`wachtman1962_tio2`, `direction_ends` the zone
-  boundary points). The mapped branches have slopes 1.45 to 1.67 times
+  elastic constants of Wachtman et al. and the density they used, 4.250
+  g/cm3 (`wachtman1962_tio2`, `direction_ends` the zone boundary
+  points). The mapped branches have slopes 1.45 to 1.67 times
   the measured velocities (2.4 for TA along [110] polarised along
   [1-10]), unscaled phonondb within 5% except that mode (1.58) and TA
   along [100] polarised along [010] (1.12). Branches at steps of 0.01 in
@@ -536,8 +541,7 @@ al. 2002 and Dugdale et al. 1954 not held), msd and uij between 15 and
 295K (Restori et al. 1987, 100K, not held), the dispersion of optical
 branches at low temperature, infrared energies at Gamma (only quoted by
 Traylor et al. and Porto et al., from Eagles 1964, not held), elastic
-constants other than those quoted by Traylor et al., any total cross
-section.
+constants against temperature, any total cross section.
 
 `ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
 files in a clone of ncrystal-datalib.

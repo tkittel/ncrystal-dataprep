@@ -755,9 +755,11 @@ def traylor_gamma():
                           float( m.group( 1 ) ), float( m.group( 2 ) ) ) )
     return out
 
-# Raman-active modes at Gamma (1/cm), measured at room temperature (Porto,
-# Fleury and Damen 1967, Table I).
-porto_raman = { 'B1g' : 143, 'Eg' : 447, 'A1g' : 612, 'B2g' : 826 }
+def porto_raman():
+    # Raman-active modes at Gamma of TiO2 (1/cm), measured at room
+    # temperature (Table I of Porto, Fleury and Damen 1967): {label: value}.
+    return { r['symmetry'] : int( r['TiO2'] )
+             for r in rows( 'porto1967_table1.csv' ) }
 
 def gamma_modes():
     # The optical modes at Gamma of phonondb (TO, no LO-TO splitting at
@@ -778,15 +780,23 @@ def gamma_modes():
         for lbl, v, _ in traylor_gamma() ) )
     print( 'Gamma, measured (Porto 1967, Raman) [meV]: ' + ', '.join(
         f'{lbl} {1e3 * phonons.THZ2EV * 0.0299792458 * v:.2f}'
-        for lbl, v in porto_raman.items() ) )
+        for lbl, v in porto_raman().items() ) )
+
+# Density (g/cm3) used by Wachtman et al. 1962 (p. 468, from Swanson and
+# Tatge), also for the sound velocities from their elastic constants.
+wachtman_density = 4.250
 
 def elastic_constants():
-    # Elastic constants (GPa, with esd) at room temperature, of Wachtman et
-    # al. 1962 as quoted in Table I of Traylor et al. 1971.
-    t = ( matutils.subdir( 'input' ) / 'traylor1971_tables1-5.csv'
-          ).read_text()
-    return { k : ( 100 * float( v ), 100 * float( e ) ) for k, v, e
-             in re.findall( r'(C\d\d)=([\d.]+)\+-([\d.]+)', t ) }
+    # Elastic constants (GPa, with standard deviations) at room temperature
+    # of Wachtman et al. 1962 ("present work" of their Table 5, printed in
+    # 1e12 dyn/cm2 = 100 GPa), as {'C11': (value, esd), ...}.
+    out = {}
+    for r in rows( 'wachtman1962_table5.csv' ):
+        if re.fullmatch( 'c[1-6][1-6]', r['parameter'] ):
+            v, e = r['present_work_e'].split( '±' )
+            out['C' + r['parameter'][1:]] = ( 100 * float( v ),
+                                              100 * float( e ) )
+    return out
 
 # Acoustic modes near Gamma: direction, branch (u: polarisation), rho v^2 as
 # a sum of elastic constants with weights (tetragonal 4/mmm).
@@ -806,11 +816,10 @@ direction_ends = { 'Gamma-X' : ( 0.5, 0, 0 ), 'Gamma-M' : ( 0.5, 0.5, 0 ),
 
 def sound_velocities():
     # Sound velocities (m/s, with esd) from the elastic constants and the
-    # density of the data file: [(direction, branch, v, esd, rho v^2 in
+    # density of Wachtman et al.: [(direction, branch, v, esd, rho v^2 in
     # GPa)].
     C = elastic_constants()
-    rho = 1e3 * NC.createInfo( str( matutils.subdir( 'output' ) / fn )
-                               ).density
+    rho = 1e3 * wachtman_density
     out = []
     for d, b, w in acoustic_modes:
         c = sum( x * C[k][0] for k, x in w.items() )
@@ -980,16 +989,18 @@ def export_zone_centre():
         'dispersion', [ { 'direction' : 'Gamma', 'branch' : lbl,
                           'method' : 'Raman', 'xi' : [ 0 ],
                           'wavenumber_invcm' : [ v ] }
-                        for lbl, v in porto_raman.items() ] )
-    rho = NC.createInfo( str( matutils.subdir( 'output' ) / fn ) ).density
+                        for lbl, v in porto_raman().items() ] )
+    C = elastic_constants()
     compare.export_literature(
         'wachtman1962_tio2', refs['wachtman1962'], 'Sound velocities of'
         ' rutile at room temperature along [100] (Gamma-X), [110] (Gamma-M)'
-        ' and [001] (Gamma-Z), from the elastic constants of the publication'
-        ' as quoted in Table I of Traylor et al., Phys. Rev. B 3 (1971) 3457'
-        ' (C11, C12, C33, C44, C66 = 266.0, 173.3, 469.9, 123.9, 188.6 GPa,'
-        ' with their uncertainties), and the density of TiO2_sg136_Rutile.ncmat'
-        f' ({rho:.3f} g/cm3): rho v^2 = C11, C66 and C44 along [100],'
+        ' and [001] (Gamma-Z), from the elastic constants of a single'
+        ' crystal (from resonance frequencies) in Table 5 of the'
+        ' publication (' + ', '.join(
+            f'{k} {C[k][0]:.1f}({10 * C[k][1]:.0f})' for k in
+            ( 'C11', 'C12', 'C33', 'C44', 'C66' ) ) + ' GPa, with standard'
+        f' deviations), and the density it used ({wachtman_density:.3f}'
+        ' g/cm3): rho v^2 = C11, C66 and C44 along [100],'
         ' (C11+C12)/2+C66, (C11-C12)/2 and C44 along [110], C33 and C44'
         ' along [001]. u is the polarisation of the transverse modes.',
         'sound_velocity', [ { 'direction' : d, 'branch' : b,
