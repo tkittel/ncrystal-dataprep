@@ -112,7 +112,7 @@ element = "O"
 kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
-comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn at 295K (synchrotron, corrected for thermal diffuse scattering), Ishizawa et al. at 296, 873 and 1173K, and Lewis et al. at room temperature (on request). The curves have the shape of the refinement of Kirfel and Eichhorn, scaled to the mean squared displacement of the phonon spectrum of O. All values are for the position 0,x,1/4 (x = 0.30625), where U12 = U11/2 and U23 = U13/2. At room temperature the diagonal components of Ishizawa et al. are 32 to 39% above those of Kirfel and Eichhorn, and those of Lewis et al. 18 to 23%. In all three U33 is the largest, 7 to 13% above U11."
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn at 295K (synchrotron, corrected for thermal diffuse scattering), Ishizawa et al. at 296, 873 and 1173K, and Lewis et al. at room temperature (on request). The curves have the shape of the refinement of Kirfel and Eichhorn, scaled to the mean squared displacement of the phonon spectrum of O. At room temperature the diagonal components of Ishizawa et al. are 32 to 39% above those of Kirfel and Eichhorn, and those of Lewis et al. 18 to 23%. In all three U33 is the largest, 12 to 20% above U11."
 xmin = 5
 xmax = 1200
 max_shown = 12
@@ -140,7 +140,7 @@ comment = "Weighted by the neutron cross sections, the measured spectrum (Loong 
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
-direction_ends = { "Gamma-Z" = [0, 0, 1.5], "Gamma-A" = [-0.5, 0.5, 0.5], "Gamma-D" = [0.5, -0.5, 1] }
+direction_vectors = { "Gamma-Z" = [0, 0, 3], "Gamma-A" = [-1, 1, 1], "Gamma-D" = [1, -1, 2] }
 comment = "Measured at 20K, against the branches of the calculations behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is along the reciprocal vectors of the rhombohedral cell, as in the measurement. Lines from the zone centre: sound velocities from the elastic constants of Tefft (1966) at 298K. Near the zone centre phonondb gives them within -4 to +3%, and the Materials Project within -1 to +14%, apart from the longitudinal wave along Gamma-Z (28% slow). The DFPT behind Al2O3_sg167_Corundum_dfpt.ncmat (branches not shown) gives them within -3 to +4%."
 
 [[plot.data]]

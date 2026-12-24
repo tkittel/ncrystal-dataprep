@@ -7,29 +7,29 @@
   "year": 1982,
   "doi": "10.1107/S0567739482001478"
  },
- "origin": "Anisotropic displacements of O in sapphire at room temperature (taken as 293 K), from the refinement f2 of Mo and Ag X-ray data on single crystal spheres (Table 3 of the publication, no correction for thermal diffuse scattering mentioned). The publication prints U11, U22, U33 and U13 for O at x,0,1/4 (U12 = U22/2, U23 = 2 U13). The values are given for the position 0,x,1/4 (x = 0.30625) of the same site, where U11 and U22 of the publication swap, U13 is -U23 and U23 is -U13 of the publication, U12 = U11/2 and U23 = U13/2 (checked with structure factors). Shown: U11, U22, U33 and U13. The diagonal components are 18 to 23% above those of Kirfel and Eichhorn 1990.",
+ "origin": "Anisotropic displacements of O in sapphire at room temperature (taken as 293 K), from the refinement f2 of Mo and Ag X-ray data on single crystal spheres (Table 3 of the publication, no correction for thermal diffuse scattering mentioned). The publication prints U11, U22, U33 and U13 for O at x,0,1/4 (U12 = U22/2, U23 = 2 U13): shown are U11, U22, U33 and U23 = 2 U13. The diagonal components are 18 to 23% above those of Kirfel and Eichhorn 1990.",
  "terms": "publication-values",
  "quantity": "uij",
  "series": [
   {
    "site": "O",
-   "position": [0.0, 0.30625, 0.25],
+   "position": [0.30625, 0.0, 0.25],
    "component": "U11",
-   "temperatures_K": [293.0],
-   "uij_AA2": [0.00341],
-   "uij_err_AA2": [3e-05]
-  },
-  {
-   "site": "O",
-   "position": [0.0, 0.30625, 0.25],
-   "component": "U22",
    "temperatures_K": [293.0],
    "uij_AA2": [0.00327],
    "uij_err_AA2": [3e-05]
   },
   {
    "site": "O",
-   "position": [0.0, 0.30625, 0.25],
+   "position": [0.30625, 0.0, 0.25],
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00341],
+   "uij_err_AA2": [3e-05]
+  },
+  {
+   "site": "O",
+   "position": [0.30625, 0.0, 0.25],
    "component": "U33",
    "temperatures_K": [293.0],
    "uij_AA2": [0.00365],
@@ -37,10 +37,10 @@
   },
   {
    "site": "O",
-   "position": [0.0, 0.30625, 0.25],
-   "component": "U13",
+   "position": [0.30625, 0.0, 0.25],
+   "component": "U23",
    "temperatures_K": [293.0],
-   "uij_AA2": [-0.00094],
+   "uij_AA2": [0.00094],
    "uij_err_AA2": [4e-05]
   }
  ]

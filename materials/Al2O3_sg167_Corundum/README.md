@@ -253,22 +253,21 @@ Lewis et al.
 ![uij of O](results/plots/uij.svg)
 
 uij of O as NCrystal gives them (the shape of MUSY scaled to the msd of
-the VDOS), at its position 0,x,1/4 (x = 0.30625), where U11 and U22 of the
-position x,0,1/4 of the data file swap and U13 = -U23, U23 = -U13. The
-measured uij are moved there (`plots.o_uij_shown`): Kirfel 1990 MUSY,
-Lewis 1982 and Ishizawa 2006 (23, 600 and 900C, all six components
-printed, at O x = 0.694 with the structure shifted by 0,0,1/2). Checked
-with structure factors: F^2 of the moved uij in NCrystal against an
-independent sum at the position of each source agree to 1.4e-13, and
-differ by 1.2 to 2.3 with U13 and U23 negated there. Ishizawa's printed
-U12 and U13 obey U12 = U22/2 and U13 = U23/2 within 1e-5. At 295K,
-proposed (phonondb) over measured - 1 for U11, U22, U33, U13: MUSY +19%
-for all (same shape), Lewis 0, -4, +1, -17%, Ishizawa (296K) -10, -12,
--14, +13%. Against Ishizawa the diagonal components stay 8 to 14% low
-at 873 and 1173K: no sign of anharmonic growth of any component. Own
-DFPT is 4 to 5% below phonondb, MP 1%. The measured
-shapes agree on U33 being largest (7 to 13% above U11), less on U13
-(23%, 28% and 18% of U11 in MUSY, Lewis and Ishizawa).
+the VDOS), at the position x,0,1/4 listed in the data file, against
+Kirfel 1990 MUSY, Lewis 1982 and Ishizawa 2006 (23, 600 and 900C, all six
+components printed, at O x = 0.694 with the structure shifted by 0,0,1/2,
+which leaves the uij unchanged at x = 0.306: `plots.o_uij_shown`). Checked
+with structure factors: F^2 of the data file with the uij of each source
+in NCrystal against an independent sum at the position of the source
+agree to 1.4e-13, and differ by 1.2 to 2.3 with U13 and U23 negated there.
+Ishizawa's printed U12 and U13 obey U12 = U22/2 and U13 = U23/2 within
+1e-5. At 295K, proposed (phonondb) over measured - 1 for U11, U22, U33,
+U23: MUSY +19% for all (same shape), Lewis -4, 0, +1, -17%, Ishizawa
+(296K) -12, -10, -14, +13%. Against Ishizawa the diagonal components stay
+8 to 14% low at 873 and 1173K: no sign of anharmonic growth of any
+component. Own DFPT is 4 to 5% below phonondb, MP 1%. The measured shapes
+agree on U33 being largest (12 to 20% above U11), less on U23 (25%, 29%
+and 20% of U11 in MUSY, Lewis and Ishizawa).
 
 ![Neutron-weighted phonon spectrum](results/plots/loong.svg)
 
@@ -442,8 +441,8 @@ divide_by 5):
 - uij (O only, Al has no uij in the data file): Kirfel and Eichhorn
   (MUSY, 295K), Ishizawa et al. 2006 (296, 873 and 1173K) and Lewis et
   al. (293K, `extra`, as 4 curves and 12 series would be over the
-  maximum of 15), components U11, U22, U33 and U13 at the position
-  0,x,1/4 for which NCrystal gives the uij (see Dynamics), up to 1200K,
+  maximum of 15), components U11, U22, U33 and U23 at the position
+  x,0,1/4 of the data file (`"position"`), up to 1200K,
   `max_shown` 12. Not used: COD 1000032 (Rietveld, O U11 0.0021(71)),
   2300375 (O tensor not positive definite), 9007634 (odd uij), 9007635
   (Ishizawa et al. 1980 at 2170K, publication not held), Kirfel IAMSY
@@ -467,7 +466,8 @@ divide_by 5):
   the wave vector resolution in their origin. This is the plot that shows
   the evidence for phonondb against MP.
 - dispersion, sound velocities (`tefft1966_al2o3_sound`, lines from the
-  zone centre, `direction_ends` at xi 0.5 in hexagonal indices): from
+  zone centre, `direction_vectors` at xi 1 in hexagonal indices: Gamma-Z
+  0,0,3, Gamma-A -1,1,1, Gamma-D 1,-1,2): from
   Tefft's compliances at 298.2K inverted to c_ij (c11 497.4, c33 499.4,
   c44 147.4, c12 164.0, c13 112.3 GPa, |c14| 23.6 GPa) with the density of
   the data file (3.991 g/cm^3, Tefft gives none), Christoffel equation
@@ -493,9 +493,6 @@ divide_by 5):
   | Gamma-D TA (Sigma'2) | 6762(9) | -0.7% | +8.0% | -0.8% |
   | Gamma-D qTA (Sigma'1) | 6953(7) | -4.4% | -1.4% | -3.4% |
   | Gamma-D qLA (Sigma'1) | 10393(21) | -1.9% | +1.1% | +1.4% |
-
-  The website draws these lines too shallow (a known bug of
-  ncrystal-datalib, by the xi of the direction end, here 0.5).
 - `[[datafile]]` extra: the own DFPT file (`Al2O3_sg167_Corundum_dfpt.ncmat`)
   and the Materials Project file (`Al2O3_sg167_Corundum_mp.ncmat`). The
   dispersion plot shows only published calculations, so the branches of

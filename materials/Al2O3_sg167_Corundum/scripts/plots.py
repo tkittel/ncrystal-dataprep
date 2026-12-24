@@ -199,8 +199,8 @@ def plot_msd():
                ' - 1)' )
 
 # uij of O compared on the website: the independent components at the
-# position of O for which NCrystal gives them (sites_o()).
-uij_shown = ( 'U11', 'U22', 'U33', 'U13' )
+# position of O listed in the data file.
+uij_shown = ( 'U11', 'U22', 'U33', 'U23' )
 uij_names = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
 # Ishizawa et al. (2006, Table 3) have O at x,0,1/4 with x = 0.69364 and Al
 # at 0,0,z with z = 0.352, i.e. the structure of the data file shifted by
@@ -254,18 +254,18 @@ def o_uij():
                ( 1 - x, 0, 0.25 ), ( 0, 0, 0.5 ), ish ) )
 
 def sites_o( f, temp = 295 ):
-    # Position and uij (Aa^2, CIF convention) of the O site of a data file,
-    # as NCrystal gives them.
+    # uij (Aa^2, CIF convention) of O of a data file as NCrystal gives them,
+    # at the position listed in the data file.
     i = NC.createInfo( f'{f};temp={temp}K' )
     s, = next( a for a in i.atominfos
                if a.atomData.displayLabel() == 'O' ).sites
-    return s['position'], s['uij']
+    return tuple( move_op( s['position'], produce.sites['O'] ) @ s['uij'] )
 
-def moved( u, e, pos, target, shift ):
-    # uij and esd of O at pos (esd of U11, U22, U33, U13 as in o_uij) moved
-    # to target, a position of the same orbit once the origin is shifted by
-    # shift, by the operation of the space group of the data file which maps
-    # one to the other.
+def move_op( pos, target, shift = ( 0, 0, 0 ) ):
+    # Linear map of uij (CIF convention) of a site at pos to target, a
+    # position of the same orbit once the origin is shifted by shift, by the
+    # operation of the space group of the data file which maps one to the
+    # other.
     import spglib
     N = np.diag( np.linalg.norm( np.linalg.inv( review._lattice(
         produce.cell ) ), axis = 1 ) )
@@ -281,7 +281,12 @@ def moved( u, e, pos, target, shift ):
                         [ v[4], v[5], v[2] ] ] )
         S = Ni @ R @ N @ U @ N @ R.T @ Ni
         return np.array( [ S[0,0], S[1,1], S[2,2], S[0,1], S[0,2], S[1,2] ] )
-    M = np.array( [ tf( v ) for v in np.eye( 6 ) ] ).T
+    return np.array( [ tf( v ) for v in np.eye( 6 ) ] ).T
+
+def moved( u, e, pos, target, shift ):
+    # uij and esd of O at pos (esd of U11, U22, U33, U13 as in o_uij) moved
+    # to target (as move_op).
+    M = move_op( pos, target, shift )
     # (uij from U11, U22, U33, U13 at x,0,1/4)
     J = np.array( [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ],
                     [ 0, 0.5, 0, 0 ], [ 0, 0, 0, 1 ], [ 0, 0, 0, 2 ] ] )
@@ -291,19 +296,21 @@ def moved( u, e, pos, target, shift ):
 
 @functools.cache
 def o_uij_shown():
-    # o_uij() moved to the position of O for which NCrystal gives the uij of
-    # the data file: (position, [(ident, label, [(T, uij, esd)])]). Checked:
+    # o_uij() moved to the position of O listed in the data file (no change
+    # but for Ishizawa et al., unchanged too): (position, [(ident, label,
+    # [(T, uij, esd)])]). Checked:
     # the relations of the site there, and the squared structure factors of
     # the moved uij in NCrystal against an independent sum with the uij at
     # the position of the source (also with U13 and U23 negated there, to
     # show that the check is sensitive to them).
-    target, _ = sites_o( out( fn ) )
+    target = tuple( produce.sites['O'] )
     al = ( 'Al', produce.sites['Al'], review._isotropic_uij( out( fn ) ) )
     res = []
     for ident, lbl, pos, shift, rows in o_uij():
         mv = []
         for T, u, e in rows:
             m, me = moved( u, e, pos, target, shift )
+            assert np.allclose( m, u, atol = 1e-12 )
             assert np.allclose( review._site_average(
                 m, target, produce.cell, produce.hall, 12 ), m, atol = 1e-9 )
             o = f'  O {target[0]:g} {target[1]:g} {target[2]:g} uij ' + \
@@ -324,13 +331,13 @@ def o_uij_shown():
     return target, res
 
 def plot_uij():
-    # uij of O (at the position NCrystal gives them) of the candidates
+    # uij of O (at the position listed in the data file) of the candidates
     # against temperature, with the measured ones. Printed: the candidates
     # against the measurements at 295K, and the measurements against each
     # other.
     plt = plots.plt()
     target, meas = o_uij_shown()
-    print( f'uij of O shown at {target} (NCrystal), components '
+    print( f'uij of O shown at {target}, components '
            + ', '.join( uij_shown ) )
     T = np.linspace( 5, 1200, 48 )
     idx = [ uij_names.index( c ) for c in uij_shown ]
@@ -339,16 +346,16 @@ def plot_uij():
     axs = axs.flatten()
     for ( lbl, f ), st in zip( dyn(), compare.styles(
             [ lb for lb, _ in dyn() ] ), strict = True ):
-        u = np.array( [ sites_o( f, t )[1] for t in T ] )
+        u = np.array( [ sites_o( f, t ) for t in T ] )
         for ax, k in zip( axs, idx, strict = True ):
             ax.plot( T, u[:, k], label = lbl if ax is axs[0] else None,
                      **st )
-        u295 = sites_o( f )[1]
+        u295 = sites_o( f )
         print( f'{lbl}: uij of O at 295K ' + ', '.join(
             f'{uij_names[k]} {u295[k]:.5f}' for k in idx ) )
         for _, ml, rows in meas:
             for t, m, _ in rows:
-                c = sites_o( f, t )[1]
+                c = sites_o( f, t )
                 print( f'  / {ml} {t:g}K - 1: ' + ', '.join(
                     f'{uij_names[k]} {c[k] / m[k] - 1:+.0%}' for k in idx ) )
     for ( _, ml, rows ), mk in zip( meas, 'osd', strict = True ):
@@ -538,9 +545,10 @@ sound_reps = { 'Gamma-Z' : ( 'Lambda1', 'Lambda3' ),
 # by Schober et al. along Gamma-A and Gamma-D fits better
 # (sound_velocities() prints both signs).
 s14_sign = -1
-# Ends (xi = 0.5) of the directions of Schober et al., hexagonal indices.
-direction_ends = { 'Gamma-Z' : ( 0, 0, 1.5 ), 'Gamma-A' : ( -0.5, 0.5, 0.5 ),
-                   'Gamma-D' : ( 0.5, -0.5, 1 ) }
+# Wave vectors at xi = 1 along the directions of Schober et al., hexagonal
+# indices (as direction_vectors on the website).
+direction_vectors = { 'Gamma-Z' : ( 0, 0, 3 ), 'Gamma-A' : ( -1, 1, 1 ),
+                      'Gamma-D' : ( 1, -1, 2 ) }
 
 def tefft():
     # Elastic compliances (s11, s33, s44, s12, s13, s14 in 1e-12 m^2/N) and
@@ -684,8 +692,8 @@ def sound_velocities():
 def export_sound():
     # Literature data: sound_velocities(), one series per mode (one for the
     # two transverse modes along Gamma-Z).
-    for name, e in direction_ends.items():
-        assert np.allclose( direction_hex( name ), e )
+    for name, e in direction_vectors.items():
+        assert np.allclose( direction_hex( name, 1 ), e )
     series = []
     for name, lbl, _, v, e in sound_velocities():
         x = { 'temperature_K' : 298.2, 'direction' : name, 'branch' : lbl,
@@ -947,11 +955,10 @@ comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn at \
 al. at 296, 873 and 1173K, and Lewis et al. at room temperature (on \
 request). The curves have the shape of the refinement of Kirfel and \
 Eichhorn, scaled to the mean squared displacement of the phonon spectrum \
-of O. All values are for the position 0,x,1/4 (x = 0.30625), where U12 = \
-U11/2 and U23 = U13/2. At room temperature the diagonal components of \
+of O. At room temperature the diagonal components of \
 Ishizawa et al. are 32 to 39% above those of Kirfel and Eichhorn, and \
-those of Lewis et al. 18 to 23%. In all three U33 is the largest, 7 to 13% \
-above U11."
+those of Lewis et al. 18 to 23%. In all three U33 is the largest, 12 to \
+20% above U11."
 xmin = 5
 xmax = 1200
 max_shown = 12
@@ -984,8 +991,8 @@ dispersion plot."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
-direction_ends = {{ "Gamma-Z" = [0, 0, 1.5], "Gamma-A" = [-0.5, 0.5, 0.5], \
-"Gamma-D" = [0.5, -0.5, 1] }}
+direction_vectors = {{ "Gamma-Z" = [0, 0, 3], "Gamma-A" = [-1, 1, 1], \
+"Gamma-D" = [1, -1, 2] }}
 comment = "Measured at 20K, against the branches of the calculations \
 behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, \
 mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is \
@@ -1148,17 +1155,11 @@ ishizawa_ref = {
     'url' : 'http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf' }
 
 def export_uij():
-    # Literature data for the uij plot: the measured uij of O moved to the
-    # position for which NCrystal gives them (o_uij_shown), one series per
+    # Literature data for the uij plot: the measured uij of O at the
+    # position listed in the data file (o_uij_shown), one series per
     # component of uij_shown.
     target, meas = o_uij_shown()
     pos = [ float( f'{x:.6g}' ) for x in target ]
-    sx = f'{target[1]:g}'
-    moved_txt = ( ' The values are given for the position 0,x,1/4 (x = ' + sx
-                  + ') of the same site, where U11 and U22 of the'
-                  ' publication swap, U13 is -U23 and U23 is -U13 of the'
-                  ' publication, U12 = U11/2 and U23 = U13/2 (checked with'
-                  ' structure factors). Shown: U11, U22, U33 and U13.' )
     origins = {
         'kirfel1990_al2o3_uij' : ( kirfel_ref, 'Anisotropic displacements of'
             ' O in sapphire at 295 K, from the refinement MUSY of synchrotron'
@@ -1166,7 +1167,7 @@ def export_uij():
             ' publication, corrected for thermal diffuse scattering), the'
             ' best of their four refinements. The publication prints U11,'
             ' U22, U33 and U23 for O at x,0,1/4 (U12 = U22/2, U13 = U23/2).'
-            + moved_txt + ' Left out: the refinement IAMSY of the same data'
+            ' Left out: the refinement IAMSY of the same data'
             ' (within 1%), and the refits of the data of Lewis et al. 1982'
             ' (IAMLSF, MULSF), which is shown separately.' ),
         'lewis1982_al2o3_uij' : ( lewis_ref, 'Anisotropic displacements of O'
@@ -1174,9 +1175,10 @@ def export_uij():
             ' refinement f2 of Mo and Ag X-ray data on single crystal'
             ' spheres (Table 3 of the publication, no correction for thermal'
             ' diffuse scattering mentioned). The publication prints U11, U22,'
-            ' U33 and U13 for O at x,0,1/4 (U12 = U22/2, U23 = 2 U13).'
-            + moved_txt + ' The diagonal components are 18 to 23% above'
-            ' those of Kirfel and Eichhorn 1990.' ),
+            ' U33 and U13 for O at x,0,1/4 (U12 = U22/2, U23 = 2 U13):'
+            ' shown are U11, U22, U33 and U23 = 2 U13. The diagonal'
+            ' components are 18 to 23% above those of Kirfel and Eichhorn'
+            ' 1990.' ),
         'ishizawa2006_al2o3_uij' : ( ishizawa_ref, 'Anisotropic displacements'
             ' of O in a sphere of corundum, from single crystal X-ray'
             ' diffraction (Mo Ka) at 23 C (after heating), 600 C and 900 C in'
@@ -1186,7 +1188,9 @@ def export_uij():
             ' = 0.694 and Al at 0,0,0.352 (the structure of the data file'
             ' shifted by 0,0,1/2), with U12 = U22/2 and U13 = U23/2 within'
             ' 0.00001 square angstrom: U12 and U13 are taken from U22 and'
-            ' U23.' + moved_txt + ' The diagonal components at 23 C are 32'
+            ' U23. The uij are the same at O 0.306,0,1/4 of the structure'
+            ' without the shift (checked with structure factors). The'
+            ' diagonal components at 23 C are 32'
             ' to 39% above those of Kirfel and Eichhorn 1990. Left out: 300'
             ' C (called an artefact of poor data in the publication) and'
             ' 1900 C (quoted from Ishizawa et al. 1980).' ) }
