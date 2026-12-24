@@ -325,6 +325,11 @@ decides nothing.
 
 - A material goes into a patch for NCrystal or ncrystal-datalib only after
   the maintainer has signed off on it.
+- Until a material is ready for review, preparing it is the manager's
+  job: fixes to its texts, plots and data (e.g. a claim that does not
+  hold) are made without asking, and the maintainer sees them at review.
+  Brought to the maintainer early: choices between candidates or methods,
+  new needs from ncrystal-datalib, papers, and expensive computations.
 - A material is discussed with the maintainer only once all the papers its
   worker requested are in, or the maintainer has deferred or dropped them.
   A request for "any measurement of X" counts as done only when it names a
