@@ -1,0 +1,20 @@
+{
+ "id": "janaf_c002_graphite_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table C-002 (carbon, graphite)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of graphite from 350 to 3000 K, from table C-002 of NIST-JANAF, with S(298.15 K) = 5.740 J/(K mol) from CODATA, based on the heat capacity of DeSorbo and Tyler (1953) from 13 to 300 K. Above 298.15 K the table rests on drop calorimetry (McDonald 1965, 341 to 1723 K, and West and Ishihara 1965, 1191 to 2576 K) and pulse heating (Cezairliyan and Righini 1975, 1500 to 3000 K), with a stated uncertainty of Cp of 3% to 2000 K and 3 to 5% above. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [350.0, 400.0, 450.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0, 1700.0, 1800.0, 1900.0, 2000.0, 2100.0, 2200.0, 2300.0, 2400.0, 2500.0, 2600.0, 2700.0, 2800.0, 2900.0, 3000.0],
+   "s_J_per_K_mol": [7.242, 8.713, 10.19, 11.66, 14.53, 17.26, 19.83, 22.22, 24.46, 26.55, 28.51, 30.35, 32.08, 33.72, 35.27, 36.74, 38.15, 39.49, 40.77, 42.0, 43.18, 44.31, 45.41, 46.46, 47.48, 48.47, 49.43, 50.35, 51.25]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "pavlov2020_graphite",
+ "reference": {
+  "authors": ["T.R.Pavlov", "M.Lestak", "M.R.Wenman", "L.Vlahovic", "D.Robba", "A.Cambriani", "D.Staicu", "E.Dahms", "M.Ernstberger", "M.Brown", "M.R.Bradford", "R.J.M.Konings", "R.W.Grimes"],
+  "title": "Examining the thermal properties of unirradiated nuclear grade graphite between 750 and 2500 K",
+  "publication": "Journal of Nuclear Materials 538 (2020) 152176",
+  "year": 2020,
+  "doi": "10.1016/j.jnucmat.2020.152176"
+ },
+ "origin": "Specific heat of unirradiated IM1-24 nuclear graphite (Gilsocarbon filler) measured by continuous wave laser surface heating from 1647 to 2488 K, in two orthogonal directions of the sample (Tables A1 and A2 of the publication, no difference between them), converted from J/(kg K) with 12.011 g/mol. Uncertainty 20% at two standard deviations (shown as 10%). Left out: the specific heats of Tables A3 and A4, which come from a model.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [1647.0, 1935.0, 1935.0, 1980.0, 1996.0, 2016.0, 2043.0, 2182.0, 2267.0, 2370.0, 2488.0],
+   "cp_J_per_K_mol": [22.58, 22.21, 22.72, 23.13, 23.7, 23.18, 23.21, 22.9, 23.54, 24.86, 24.86],
+   "cp_err_J_per_K_mol": [2.258, 2.221, 2.272, 2.313, 2.37, 2.318, 2.321, 2.29, 2.354, 2.486, 2.486]
+  }
+ ]
+}

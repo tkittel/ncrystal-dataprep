@@ -1,0 +1,21 @@
+{
+ "id": "razouk2021_graphite",
+ "reference": {
+  "authors": ["R.Razouk", "O.Beaumont", "J.Hameury", "B.Hay"],
+  "title": "Towards accurate measurements of specific heat of solids by drop calorimetry up to 3000 C",
+  "publication": "Thermal Science and Engineering Progress 26 (2021) 101130",
+  "year": 2021,
+  "doi": "10.1016/j.tsep.2021.101130"
+ },
+ "origin": "Specific heat of the isotropic graphite IG210 from 1277 to 2877 K: the derivative of a fit to enthalpy increments measured by drop calorimetry (Table 10 of the publication), digitised from Fig. 9 (marker centres from the vector graphics), converted from J/(g K) with 12.011 g/mol. The fit makes the points a straight line. Stated uncertainty: below 5%, taken as 5%.",
+ "terms": "publication-values",
+ "internal_note": "Digitised by a script, see input/razouk2021_fig9.csv of the C_sg194_pyrolytic_graphite material.",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [1277.0, 1478.0, 1677.0, 1877.0, 2077.0, 2278.0, 2477.0, 2677.0, 2877.0],
+   "cp_J_per_K_mol": [21.39, 22.1, 22.83, 23.54, 24.27, 24.99, 25.71, 26.43, 27.15],
+   "cp_err_J_per_K_mol": [1.069, 1.105, 1.141, 1.177, 1.213, 1.249, 1.285, 1.321, 1.357]
+  }
+ ]
+}

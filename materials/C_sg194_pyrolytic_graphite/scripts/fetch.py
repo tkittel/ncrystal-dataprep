@@ -24,11 +24,12 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the force constants of the Materials Project (VDOS
-# and uij candidate), the SG15 pseudopotential of C (own DFPT), the
-# NIST-JANAF table, EXFOR total cross sections, and tables of publications
-# (transcribed as printed, in CSV files). Keeps the entries of the inputs
-# written once by others: the Materials Project note of ncdataprep
-# mpsearch and the points digitised from Fig. 6 of Nicklow et al. (1972).
+# and uij candidate), the NIST-JANAF table, EXFOR total cross sections, and
+# tables of publications (transcribed as printed, in CSV files). Keeps the
+# entries of the inputs written once by others: the Materials Project note
+# of ncdataprep mpsearch and the points digitised from figures (see the
+# headers of the files). The pseudopotential of the own DFPT is made by
+# dft.py when it runs.
 
 import json
 
@@ -44,6 +45,73 @@ desorbo = """\
 # Columns: mean temperature (K), temperature step of the measurement (K),
 # Cp (cal/(g-atom K), thermochemical calorie 4.184 J).
 T,dT,Cp
+"""
+
+# W. DeSorbo and W. W. Tyler, J. Chem. Phys. 21 (1953) 1660, Table II.
+desorbo2 = """\
+# DeSorbo and Tyler, J. Chem. Phys. 21 (1953) 1660, Table II (p. 1662):
+# thermodynamic functions of graphite from the smooth curve through the
+# measured specific heats of Table I. Values as printed. Cp at 225 K is
+# probably a misprint: the H - H0 and S of the table rise from 200 to 250 K
+# as for a Cp of 1.41 there (Simpson's rule), as do the measured points of
+# Table I (1.398 at 225.30 K).
+# Columns: T (K), Cp, H - H0 (cal/g-atom), (H - H0)/T, S, -(F - H0)/T
+# (cal/(g-atom K), thermochemical calorie 4.184 J).
+T,Cp,H-H0,(H-H0)/T,S,-(F-H0)/T
+13,0.0080,0.0421,0.0032,0.0041,0.0009
+15,0.0102,0.0592,0.0039,0.0056,0.0017
+25,0.0300,0.2478,0.0099,0.0154,0.0055
+50,0.1210,2.0226,0.0404,0.0629,0.0225
+75,0.2501,6.5963,0.0879,0.1346,0.0467
+100,0.3963,14.674,0.1468,0.2275,0.0807
+125,0.5723,26.714,0.2137,0.3346,0.1209
+150,0.7718,43.456,0.2897,0.4563,0.1666
+175,0.9804,65.339,0.3733,0.5925,0.2192
+200,1.180,92.460,0.4623,0.7384,0.2761
+225,1.461,124.895,0.5551,0.8916,0.3365
+250,1.629,162.846,0.6514,1.0510,0.3995
+275,1.843,206.232,0.7500,1.2157,0.4658
+298.16,2.038,251.183,0.8424,1.3718,0.5294
+300,2.053,254.946,0.8498,1.3846,0.5348
+"""
+
+# T. R. Pavlov et al., J. Nucl. Mater. 538 (2020) 152176, Tables A1, A2.
+pavlov = """\
+# Pavlov, Lestak, Wenman, Vlahovic, Robba, Cambriani, Staicu, Dahms,
+# Ernstberger, Brown, Bradford, Konings and Grimes, J. Nucl. Mater. 538
+# (2020) 152176, Tables A1 (p. 19) and A2 (p. 20) of the author manuscript:
+# specific heat of unirradiated IM1-24 nuclear graphite (Gilsocarbon filler,
+# Dungeness B billet) measured by continuous wave laser surface heating
+# (CLASH), in two orthogonal sample directions (Table A1 perpendicular,
+# Table A2 parallel). No uncertainty column: the figures give 20% (two
+# standard deviations). Rows in printed order. Left out: Tables A3 and A4
+# (750 to 1420 K), whose specific heats come from a model.
+# Columns: table, temperature (K), specific heat (J/(kg K)).
+table,T,cp
+A1,1980,1925.6
+A1,2370,2069.6
+A1,2488,2069.6
+A1,2016,1930.3
+A1,2267,1959.5
+A1,1647,1880.0
+A1,1935,1849.2
+A1,2043,1932.0
+A1,2182,1906.7
+A2,1935,1891.4
+A2,1996,1973.3
+"""
+
+# S. Picard, D. T. Burns and P. Roger, Rapport BIPM-2006/01, Eq. (17).
+picard = """\
+# Picard, Burns and Roger, Rapport BIPM-2006/01 (2006), Eq. (17) (p. 25):
+# specific heat of ultra-pure polycrystalline graphite (Carbone Lorraine,
+# bulk density 1.78 g/cm3) measured by adiabatic calorimetry at 19 to 25 C,
+# corrected for impurities: cp = a + b (T - T0), with the combined standard
+# uncertainty of cp.
+# Columns: a (J/(kg K)), b (J/(kg K^2)), T0 (K), uncertainty (J/(kg K)),
+# lowest and highest temperature (K).
+a,b,T0,u,Tmin,Tmax
+710.6,3.0,295.15,0.7,292.15,298.15
 """
 
 # A. Ludsteck, Acta Cryst. A28 (1972) 59, Table 1.
@@ -178,10 +246,43 @@ def tables( p ):
             ( 'nicklow1972_table3.csv', nicklow_elastic,
               '10.1103/PhysRevB.5.4951',
               'R. Nicklow, N. Wakabayashi and H. G. Smith, Phys. Rev. B 5 '
-              '(1972) 4951' ) ):
+              '(1972) 4951' ),
+            ( 'desorbo1953_table2.csv', desorbo2, '10.1063/1.1698640',
+              'W. DeSorbo and W. W. Tyler, J. Chem. Phys. 21 (1953) 1660' ),
+            ( 'pavlov2020_tables_a1_a2.csv', pavlov,
+              '10.1016/j.jnucmat.2020.152176',
+              'T. R. Pavlov et al., J. Nucl. Mater. 538 (2020) 152176' ) ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',
                note = 'values transcribed from the table' ).write_text( text )
+    url = ( 'https://www.bipm.org/utils/common/pdf/rapportBIPM/'
+            'RapportBIPM-2006-01.pdf' )
+    p.add( 'picard2006_eq17.csv', origin = 'S. Picard, D. T. Burns and P.'
+           ' Roger, Rapport BIPM-2006/01 (2006)', url = url,
+           terms = 'publication-values',
+           note = 'values transcribed from Eq. (17)' ).write_text( picard )
+
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    for fn, origin, doi, fig, how, date in (
+            ( 'nicklow1972_fig6.csv', 'R. Nicklow, N. Wakabayashi and H. G.'
+              ' Smith, Phys. Rev. B 5 (1972) 4951', '10.1103/PhysRevB.5.4951',
+              'Fig. 6', 'traced from the page scan by a script, not by eye',
+              '2026-12-22' ),
+            ( 'alqasir2021_fig4.csv', 'I. I. Al-Qasir et al., Ann. Nucl.'
+              ' Energy 161 (2021) 108437', '10.1016/j.anucene.2021.108437',
+              'Fig. 4', 'marker band of the PGA series traced from the page'
+              ' image of the author manuscript by a script', '2026-12-23' ),
+            ( 'razouk2021_fig9.csv', 'R. Razouk, O. Beaumont, J. Hameury and'
+              ' B. Hay, Therm. Sci. Eng. Prog. 26 (2021) 101130',
+              '10.1016/j.tsep.2021.101130', 'Fig. 9', 'marker centres'
+              ' extracted from the vector graphics of the PDF by a script',
+              '2026-12-23' ) ):
+        f = p.add( fn, origin = origin, url = f'https://doi.org/{doi}',
+                   doi = doi, terms = 'publication-values', retrieved = date,
+                   note = ( f'points digitised from {fig} ({how}), see the'
+                            ' header of the file' ) )
+        assert f.exists(), f
 
 exfor_sets = (
     # polycrystalline graphites:
@@ -196,7 +297,7 @@ def main():
     pf = p.d / 'provenance.json'
     if pf.exists():
         old = json.loads( pf.read_text() )
-        for k in ( 'materialsproject.md', 'nicklow1972_fig6.csv' ):
+        for k in ( 'materialsproject.md', ):
             if k in old:
                 p.entries[k] = old[k]
     fetch.upstream_ncmat( p, 'C_sg194_pyrolytic_graphite.ncmat' )
@@ -209,10 +310,10 @@ def main():
     fetch.mp_cif( p, 48, note = 'DFT, compared' )
     fetch.mp_force_constants( p, 48, note = ( 'DFT (pheasy), at its relaxed '
                                               'cell, VDOS and uij candidate' ) )
-    fetch.sg15( p, 'C' )
     fetch.janaf( p, 'C-002', note = 'graphite' )
     fetch.exfor( p, exfor_sets )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

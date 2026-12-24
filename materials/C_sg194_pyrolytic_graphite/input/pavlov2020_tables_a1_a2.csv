@@ -1,0 +1,22 @@
+# Pavlov, Lestak, Wenman, Vlahovic, Robba, Cambriani, Staicu, Dahms,
+# Ernstberger, Brown, Bradford, Konings and Grimes, J. Nucl. Mater. 538
+# (2020) 152176, Tables A1 (p. 19) and A2 (p. 20) of the author manuscript:
+# specific heat of unirradiated IM1-24 nuclear graphite (Gilsocarbon filler,
+# Dungeness B billet) measured by continuous wave laser surface heating
+# (CLASH), in two orthogonal sample directions (Table A1 perpendicular,
+# Table A2 parallel). No uncertainty column: the figures give 20% (two
+# standard deviations). Rows in printed order. Left out: Tables A3 and A4
+# (750 to 1420 K), whose specific heats come from a model.
+# Columns: table, temperature (K), specific heat (J/(kg K)).
+table,T,cp
+A1,1980,1925.6
+A1,2370,2069.6
+A1,2488,2069.6
+A1,2016,1930.3
+A1,2267,1959.5
+A1,1647,1880.0
+A1,1935,1849.2
+A1,2043,1932.0
+A1,2182,1906.7
+A2,1935,1891.4
+A2,1996,1973.3

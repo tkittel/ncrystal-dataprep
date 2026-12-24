@@ -1,7 +1,14 @@
+summary = """
+Graphite (hexagonal, SG-194), ideal AB stacking, for oriented pyrolytic crystals (monochromators, filters) and, with a lower density set by the user, polycrystalline reactor graphite up to about 2000K. The structure is the neutron refinement of Trucano and Chen (1975, COD 9011577), with anisotropic displacements of the shape of the X-ray refinement at 293K (U33/U11 = 4.5 at all temperatures).
+
+The VDOS is from a DFPT calculation (Quantum ESPRESSO, LDA) made for NCrystal. None of the phonon spectra compared fits all measurements: this one is within -1 to +6% of the measured heat capacity at 100 to 300K but 6 to 14% high at 24 to 70K, and its mean squared displacement is 22% above the measured one at 293K.
+"""
+summary_ncrystal = "4.4.7"
+
 # Validation of C_sg194_pyrolytic_graphite.ncmat against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
-# the heat capacity, the displacements from X-ray diffraction and the
-# phonons measured by inelastic neutron scattering.
+# heat capacities to 3000K, entropies, displacements from diffraction, the
+# VDOS and the phonons measured by inelastic neutron scattering.
 
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_nicklow.ncmat"
@@ -92,7 +99,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite, up to 300K. The phonon spectrum of the data file gives a Cv 5 to 13% above the measured Cp from 25 to 70K and 1.5 to 5% above from 75 to 300K (where the points scatter by about 2%): it is somewhat too soft there."
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite (DeSorbo and Tyler) and on an ultra-pure graphite near room temperature (Picard et al., 1.5% higher: graphites differ by about that much). This file is 14% below Cp at 15K, 6 to 14% above it at 24 to 70K (its compression modes are 5 to 7% low) and within -1 to +6% at 100 to 300K."
 xmin = 10
 xmax = 300
 
@@ -101,29 +108,100 @@ literature = "desorbo1953_graphite"
 gamma = [2.5e-5, 2.5e-5]
 gamma_reference = "10.1103/PhysRevB.5.4951"
 
+[[plot.data]]
+literature = "picard2006_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.from_vdos]]
+vdos = [ { literature = "alqasir2021_graphite", element = "C" } ]
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity, high temperatures"
+cfg = [""]
+comment = "Graphite in reactors. Above about 500K phonon spectra of graphite from different calculations give Cv within 1% of each other, so these data can not tell them apart: Cp exceeds Cv by Cp - Cv (thermal expansion) and by anharmonic terms, and the graphites measured differ by more than that (nuclear graphites IM1-24 and IG210 3 to 11% below NIST-JANAF at 1300 to 2200K). NIST-JANAF is an evaluation of drop calorimetry and pulse heating, shown as calculated. This file is 1.8% below it at 500K and 5.1% at 2000K."
+xmin = 300
+xmax = 3000
+
+[[plot.data]]
+literature = "janaf_c002_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.data]]
+literature = "pavlov2020_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.data]]
+literature = "razouk2021_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The calorimetric entropy integrates Cp/T from 0K, so it tests the phonon energies up to each temperature, without a Cp - Cv correction near room temperature. This file gives 1.5 to 4.7% more than measured at 50 to 300K (uncertainty 0.4% at 298K)."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "desorbo1953_graphite_entropy"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.from_vdos]]
+vdos = [ { literature = "alqasir2021_graphite", element = "C" } ]
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy, high temperatures"
+cfg = [""]
+comment = "NIST-JANAF (an evaluation of calorimetry, shown as calculated). Above room temperature the harmonic entropy falls below the measured one as the phonons soften with thermal expansion: phonon spectra from different calculations differ by under 1% above 1000K. This file: +0.3% at 500K, -2.1% at 2000K."
+xmin = 300
+xmax = 3000
+
+[[plot.data]]
+literature = "janaf_c002_graphite_entropy"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
 [[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
+comment = "Ueq of the X-ray refinement at 293K, and on request the rise measured by neutron diffraction up to 2150K (Ludsteck) added to it, which is too low as thermal diffuse scattering was not removed. Graphite is very anisotropic (measured U33 about 4.5 times U11 at 293K), and the plot shows only Ueq. C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq at 293K: its displacements along c are too large (U33 0.025 against 0.014 Aa^2), as its bending modes near Gamma are too low."
 xmin = 5
-xmax = 1000
-comment = "Ueq of the X-ray refinement at 293K. Graphite is very anisotropic (U33 about 4.5 times U11 at 293K): the README of the material in ncrystal-dataprep compares U11 and U33 separately, also with changes measured up to 2150K."
+xmax = 2200
 
 [[plot.data]]
 literature = "chen1978_graphite"
 element = "C"
 
+[[plot.data]]
+literature = "ludsteck1972_graphite"
+element = "C"
+extra = true
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured spectrum of graphite with tabulated values is known to us: the dispersion plot compares the calculation behind the spectrum with the measured phonons."
+comment = "Measured on the nuclear graphite PGA by inelastic neutron scattering, with the resolution deconvolved. Its low-energy part is too high (its heat capacity is 20 to 30% above the measured Cp at 13 to 50K), so the position of the first peak (interlayer modes, 15.3 meV) is the clearest test: 14.5 meV in this file."
+
+[[plot.data]]
+literature = "alqasir2021_graphite"
+element = "C"
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima (the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too long and the interlayer modes much too soft."
+comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima (the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too long and the interlayer modes much too soft. The DFPT bending branch is too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
 literature = "nicklow1972_graphite"

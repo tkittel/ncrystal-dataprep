@@ -12,17 +12,25 @@
   references, and the measured deficits of the VDOS. The `lcaxis` comment
   is kept.
 - Proposed (`output/C_sg194_pyrolytic_graphite.ncmat`): the same file with
-  the VDOS of an own DFPT calculation (Quantum ESPRESSO, LDA, cell relaxed
-  in LDA, `scripts/dft.py`). **No candidate agrees with the measurements
-  within their uncertainties**, this one included: its Cv is above the
-  measured Cp by 5 to 13% at 25 to 70 K and by 1.5 to 5% at 75 to 300 K
-  (Cv can not exceed Cp), and its msd at 293 K is 7% above the X-ray Ueq.
-  It is proposed as the least bad: the ENDF/B-VIII.0 curve is 25 to 42%
-  low in Cv below 25 K and 13% low in msd at 293 K, the force model of
-  Nicklow et al. is 13 to 15% low in Cv at 200 to 300 K, and mp-48 is 40
-  to 70% high below 30 K. Above 500 K the DFPT, ENDF/B-VIII.0 and mp-48
-  curves agree within 0.4% in Cv. A decision for the maintainer
-  (`open.json`).
+  the VDOS of an own DFPT calculation (Quantum ESPRESSO, LDA, PAW
+  pseudopotential made for LDA, `scripts/dft.py`, see Own calculation).
+  **No candidate agrees with the measurements within their uncertainties**,
+  this one included: its Cv is above the measured Cp by 6 to 14% at 24 to
+  70 K (Cv can not exceed Cp), and its msd at 293 K is 22% above the
+  X-ray Ueq (U33 78% high, from its bending branch near Gamma). It is
+  proposed as the least bad: closest in Cv below 20 K and at 100 to 300 K
+  (-1 to +6%), and with ENDF/B-VIII.0 in the rise of the cross section
+  below the Bragg cut-off from 300 to 1020 K. The ENDF/B-VIII.0 curve is
+  7 to 42% low in Cv below 60 K and 13% low in msd, the force model of
+  Nicklow et al. is best in msd (-2%) but 13 to 15% low in Cv at 200 to
+  300 K, and mp-48 is 40 to 70% high below 30 K. Above 500 K the DFPT,
+  ENDF/B-VIII.0 and mp-48 agree within 1% in Cv. A decision for the
+  maintainer (`open.json`).
+- New measurements compared: Cp at 292 to 298 K (Picard et al.) and 1277
+  to 2877 K (Pavlov et al., Razouk et al.), the entropy of DeSorbo and
+  Tyler, the VDOS of nuclear graphite by inelastic neutron scattering
+  (Al-Qasir et al. 2021, digitised), and the displacements of Ludsteck up
+  to 2150 K in the validation.
 - A hybrid VDOS (force model of Nicklow et al. below 20 meV,
   ENDF/B-VIII.0 above 40 meV) is not proposed: its Cv is above the
   measured Cp by 8% at 60 K and by 1.3 to 1.7% at 100 to 300 K.
@@ -115,14 +123,76 @@ Read for this material:
   doi:10.1016/0029-554X(75)90284-0 (abstract, tables, the measurement):
   pyrolytic graphite as a tunable filter, transmission only in figures.
   Nothing on structure or dynamics.
+- DeSorbo and Tyler, Table II (p. 1662): Cp, H - H0 and S smoothed from
+  13 to 300 K, S(298.16 K) = 1.372(5) cal/(K mol), 0.004 of it
+  extrapolated below 13 K. Cp at 225 K is printed as 1.461, but the H
+  and S of the table rise from 200 to 250 K as for 1.41 (Simpson's rule),
+  as do the points of Table I (1.398 at 225.3 K): a misprint, noted in
+  `input/desorbo1953_table2.csv`. Only S is used.
+- Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem. Ref.
+  Data Monograph 9 (1998), table C-002 (text p. 550): S(298.15 K) from
+  CODATA, based on the Cp of DeSorbo and Tyler. Cp above 298 K fitted to
+  drop calorimetry (McDonald, J. Chem. Eng. Data 10 (1965) 243, 341 to
+  1723 K, and West and Ishihara 1965, 1191 to 2576 K) and pulse heating
+  (Cezairliyan and Righini 1975, 1500 to 3000 K), within 3% to 2000 K
+  and 3 to 5% above. So S and Cp of the table rest on calorimetry, but
+  it is an evaluation: shown as calculated.
+- Picard, Burns and Roger, Rapport BIPM-2006/01 (2006) (all): adiabatic
+  calorimetry of ultra-pure polycrystalline graphite (Carbone Lorraine,
+  1.78 g/cm³) at 19 to 25 °C: cp = 710.6 + 3.0 (T - 295.15 K) J/(kg K),
+  standard uncertainty 0.7 (Eq. 17). 1.5% above NIST-JANAF and DeSorbo
+  and Tyler: their Table 5 lists graphites from 639 (Ceylon natural) to
+  716 J/(kg K) near 22 °C, so graphites differ by about 1.5% at room
+  temperature, more than the uncertainty of each measurement.
+- Pavlov et al., J. Nucl. Mater. 538 (2020) 152176,
+  doi:10.1016/j.jnucmat.2020.152176 (author manuscript, the parts on cp):
+  laser surface heating of unirradiated IM1-24 nuclear graphite, 1647 to
+  2488 K in two directions (Tables A1, A2), 20% at two standard
+  deviations. 3 to 11% below NIST-JANAF. Tables A3, A4 (750 to 1420 K)
+  hold cp from a model: left out.
+- Razouk, Beaumont, Hameury and Hay, Therm. Sci. Eng. Prog. 26 (2021)
+  101130, doi:10.1016/j.tsep.2021.101130 (all): drop calorimetry of the
+  isotropic graphite IG210 from 1300 to 3000 K. cp only as the derivative
+  of a fit (Fig. 9, a straight line, digitised from the vector graphics),
+  uncertainty a few percent (below 5%). 7% below NIST-JANAF at 1300 K,
+  2.6% above at 2900 K.
+- Al-Qasir et al., Ann. Nucl. Energy 161 (2021) 108437,
+  doi:10.1016/j.anucene.2021.108437 (author manuscript, all): VDOS of the
+  nuclear graphites PGA and G347A at room temperature by inelastic
+  neutron scattering (ARCS, incident 30, 130 and 300 meV), corrected for
+  multiphonon and multiple scattering, resolution deconvolved, in Fig. 4
+  only. Single element, so this is the VDOS (incoherent approximation).
+  PGA (9 times the sample mass, drawn on top) is digitised, G347A agrees
+  with it except at 110 to 150 meV. The same method and G347A data as
+  Al-Qasir et al., Carbon 168 (2020) 42, doi:10.1016/j.carbon.2020.05.027
+  (Fig. 4(a)). Its low-energy part is too high for a VDOS: Cv 20 to 30%
+  above Cp at 13 to 50 K, S 4.7% above at 298 K. The position of the
+  interlayer peak (15.3 meV) is the robust test.
+- Hawari, Ann. Nucl. Energy 135 (2019) 106940,
+  doi:10.1016/j.anucene.2019.106940 (all): a generalised DOS of nuclear
+  graphite (SEQUOIA) in Fig. 5, poorer resolution and corrections not
+  stated: superseded by Al-Qasir et al. 2021.
+- Csonka et al., Phys. Rev. B 79 (2009) 155107,
+  doi:10.1103/PhysRevB.79.155107 (arXiv copy, tables): lattice constants
+  and bulk moduli of diamond for LDA and PBE (3.532 and 3.569 Å, 467 and
+  434 GPa), the reference for the pseudopotential test (Own calculation).
+- Read and not used: Mittal et al., Solid State Commun. 332 (2021) 114324
+  (calculation only), Mohr et al., Phys. Rev. B 76 (2007) 035439 (in-plane
+  branches by inelastic X-ray scattering, figures only, see below), Dean
+  et al., Phys. Rev. B 82 (2010) 014533 (CaC6), Okita et al.,
+  Radioisotopes 73 (2024) 233 (molecular dynamics), Tran et al., J. Chem.
+  Phys. 144 (2016) 204120 (per-solid values only in the supplement).
 
 Tables in `input/` (via `scripts/fetch.py`, terms publication-values):
-Table I of DeSorbo and Tyler, Table 1 of Ludsteck, Table 1 of Chen and
-Trucano, Table 2 of Trucano and Chen, Tables II and III of Nicklow et al.,
-and the points digitised from Fig. 6 of Nicklow et al. Also COD 9011577,
-9000046, 9008569, 1200017, mp-48 (CIF and pheasy force constants), the
-SG15 pseudopotential of C, NIST-JANAF C-002, and 11 EXFOR subentries.
-phonondb has no graphite (P6_3/mmc) entry (only mp-990448, P6/mmm).
+Tables I and II of DeSorbo and Tyler, Table 1 of Ludsteck, Table 1 of
+Chen and Trucano, Table 2 of Trucano and Chen, Tables II and III of
+Nicklow et al., Tables A1 and A2 of Pavlov et al., Eq. (17) of Picard et
+al., and the points digitised from Fig. 6 of Nicklow et al., Fig. 4 of
+Al-Qasir et al. 2021 and Fig. 9 of Razouk et al. Also COD 9011577,
+9000046, 9008569, 1200017, mp-48 (CIF and pheasy force constants),
+NIST-JANAF C-002, and 11 EXFOR subentries. phonondb has no graphite
+(P6_3/mmc) entry (only mp-990448, P6/mmm). The pseudopotential of the own
+calculation is not kept: `scripts/dft.py` makes it when it runs.
 
 Fig. 6 of Nicklow et al. was digitised once from the page scan with
 `devel/pypath/ncdataprep/digitise.py` (axes calibrated on the tick marks,
@@ -146,14 +216,24 @@ held:
   against the 0.40 of pyrolytic graphite used here. Not asked for: C44 of
   the DFPT (0.76) is above both values.
 - Dolling and Brockhouse, Phys. Rev. 128 (1962) 1120 (branches along c,
-  superseded by Nicklow et al.), and inelastic neutron spectra of
-  graphite powders (figures only). Not asked for.
+  superseded by Nicklow et al.), and Rols et al., Phys. Rev. Lett. 85
+  (2000) 5222 (generalised DOS of a graphite powder, figure only). Not
+  asked for: Al-Qasir et al. 2021 has the same kind of data.
 - DeSorbo and Nichols, J. Phys. Chem. Solids 6 (1958) 352 (Cp from 1 to
   20 K): would test the lowest phonons below 13 K. Not asked for: the
   candidates already differ at 13 to 20 K.
-- Cp measured above 300 K (needed to compare Cv up to 2000 K with
-  measurements rather than NIST-JANAF): not asked for, as the candidates
-  differ by under 0.4% there, less than Cp - Cv.
+- Cp above 300 K: the measurements behind NIST-JANAF (McDonald 1965,
+  Cezairliyan and Righini 1975, Cezairliyan and Miiller, Int. J.
+  Thermophys. 6 (1985) 285) and the evaluation of Butland and Maddison,
+  J. Nucl. Mater. 49 (1973) 45. Not asked for: above 500 K the candidates
+  differ in Cv by under 1%, less than Cp - Cv and the spread of the
+  graphites measured (Validation).
+- Measured displacements away from 293 K: Metzger, J. Appl. Cryst. 19
+  (1986) 200 (U33 of HOPG against temperature, X-ray, with a TDS
+  correction) and Hsieh and Colella, Solid State Commun. 63 (1987) 47
+  (U33 from 4.2 to 296 K): asked for in `open.json`, they would test
+  the displacements along c at low and high temperatures, which only the
+  biased changes of Ludsteck do now.
 
 ## Structure
 
@@ -190,110 +270,214 @@ Disorder of the samples:
 
 ### Own calculation
 
-`scripts/dft.py` (slow, about 4 hours on 4 cores): Quantum ESPRESSO 7.6,
-SG15 pseudopotential (PBE) used with LDA, 80 Ry, Marzari-Vanderbilt
-smearing 0.04 Ry, 12x12x4 k-points, cell relaxed in LDA, DFPT on a 6x6x2
-q-grid, force constants to phonopy (`output/dfpt_fc.tar.xz`, read by
-`scripts/phonons.py`).
+`scripts/dft.py` (slow, about 3 hours on 4 cores), Quantum ESPRESSO 7.6
+(pw.x, ph.x, q2r.x, ld1.x), phonopy for everything after the force
+constants (`scripts/phonons.py`).
 
-Functional, by the measured c (6.711, 6.706 at 293 K) and interlayer
-modes (relaxed at 80 Ry, 12x12x4 k-points):
+- Functional: LDA (Perdew-Zunger), chosen by the measured c, C33, C44 and
+  interlayer modes among those that work in DFPT (below).
+- Pseudopotential: PAW, made with ld1.x for LDA from the generation
+  input of pslibrary 1.0.0 (Dal Corso, Comput. Mater. Sci. 95 (2014) 337,
+  in `C.pbe-n-kjpaw_psl.1.0.0.UPF` of SSSP 1.3.0, Materials Cloud Archive
+  2023.65), with only the functional changed: 2s and 2p channels with two
+  projectors each, nonlinear core correction. `dft.py` downloads the
+  archive into a temporary folder, checks the file by its sha256 and
+  makes the pseudopotential in `build/`: nothing of it is kept here.
+- Tests of the pseudopotential: ld1.x against the all-electron atom in
+  four configurations (2s2 2p2, 2s1 2p3, 2s2 2p1, 2s1 2p2): total energy
+  differences within 1e-4 Ry, eigenvalues within 2.3e-4 Ry. The same
+  recipe for LDA and PBE on diamond: a = 3.5348 and 3.5720 Å against the
+  all-electron 3.532 and 3.569 Å of Csonka et al., Phys. Rev. B 79 (2009)
+  155107 (+0.08%). Bulk moduli from an equation of state (not in
+  `dft.py`): 466 and 434 GPa against 467 and 434.
+- Settings: 60 Ry for the wave functions, 480 Ry for the density,
+  k-points 12x12x4 (Gamma included) with Marzari-Vanderbilt smearing 0.04
+  Ry, conv_thr 1e-12, tr2_ph 1e-16. 24x24x6 k-points would take about 15
+  hours, so the smearing was chosen to reproduce them (below).
+- Cell: vc-relax from the measured cell, a = 2.4470, c = 6.6105 Å
+  (measured at 293 K 2.461, 6.706: -0.6% and -1.4%, about -1% in c
+  against the cell near 0 K). 24x24x6 k-points with 0.02 Ry give 6.6071.
+- DFPT on a 6x6x2 q-grid (14 irreducible points), q2r.x with the
+  acoustic sum rule (crystal), force constants read by phonopy
+  (`output/dfpt_fc.tar.xz`), VDOS and per-axis VDOS (`output/vdos_dfpt.txt`)
+  as for the other candidates.
 
-| | a (Å) | c (Å) | interlayer modes |
+Choice of functional (60 Ry, 12x12x4 k-points, 0.02 Ry, cell relaxed
+with each; vdW-DF2-B86R modes at the cell relaxed at 80 Ry; modes in THz,
+shear and compression of the layers):
+
+| | a, c (Å) | Gamma shear, compression | A shear, compression |
 |---|---|---|---|
-| LDA | 2.463 | 6.625 to 6.647 | stable, close to measured |
-| PBE | 2.463 | 7.504 | (layers hardly bound) |
-| rVV10 | 2.467 | 6.707 | imaginary in DFPT (-1.1 THz at Gamma) |
-| vdW-DF2-B86R | 2.462 | 6.620 | imaginary in DFPT and in frozen phonons |
-| vdW-DF-optB86b | 2.462 | 6.610 | not run |
-| vdW-DF2-C09 | 2.462 | 6.530 | not run |
-| LDA at the measured cell | | 6.711 | compression mode at Gamma 3.05 THz (own cell 3.40, both at 12x12x4 k-points, 0.02 Ry) |
+| LDA, DFPT | 2.447, 6.588 | 1.15, 3.43 | 0.74, 2.56 |
+| LDA, frozen phonons | | 1.16, 3.45 | |
+| vdW-DF2-B86R, DFPT, density 480 / 640 / 800 Ry | 2.465, 6.614 (2.465, 6.642 at 80 Ry) | 1.18 / 1.64 / 1.82, 3.78 / 4.10 / 4.14 | 0.80 / 1.39 / 1.61, 2.69 / 3.13 / 3.19 |
+| vdW-DF2-B86R, frozen phonons, 480 / 640 / 800 / 960 Ry | | 1.18 / 1.13 / 1.14 / 1.13, 3.79 / 3.91 / 3.88 / 3.88 | |
+| rVV10, DFPT | 2.470, 6.682 | 0.23, 4.59 | imaginary (-0.80), 3.56 |
+| measured | 2.461, 6.706 (293 K) | 1.35, 3.76 | 1.03, 2.64 |
 
-Convergence, interlayer modes at Gamma (shear TO, compression LO):
-k-points 12x12x4 against 18x18x4 with 0.04 Ry smearing within 1%. With
-0.02 Ry, 16x16 to 24x24 in-plane scatter by ±3% (12x12 is 10% low).
-kz 4 against 6 and 8: no change. Cut-off 80 against 100 Ry: compression
-mode -1%, shear mode -6%, with the error of the acoustic sum rule at
-Gamma (0.62 THz at 80 Ry, 0.42 at 100 Ry). So the shear modes and C44
-may be somewhat lower at a higher cut-off. q-grid: direct DFPT at
-q = (1/4, 0, 0) and (1/4, 0, 1/4), off the 6x6x2 grid, against the
-interpolated force constants: all 12 modes within 0.7% (bending and
-interlayer modes interpolated 0.5 to 0.7% high, the others within 0.3%).
+The vdW functionals use pseudopotentials made with the same recipe for
+their semilocal parts (ld1.x 'sla+pw+b86r' and 'sla+pw+rw86+pbc', tested
+like the LDA one), with the nonlocal correlation added by pw.x and ph.x.
+vdW-DF2-B86R gives the better c and compression modes, and its pw.x
+forces (frozen phonons, layers displaced by 0.01 Å) converge with the
+density cut-off. But its DFPT does not: ph.x drifts away from the frozen
+phonons as the density grid gets finer, and the acoustic modes at Gamma
+before the sum rule move from -0.9 to +1.4 THz. rVV10 is unstable in
+DFPT. So neither can give force constants by DFPT here, and LDA is used.
+vdW-DF2-B86R by finite displacements (phonopy and pw.x supercells) is the
+obvious next step (`open.json`).
+
+Convergence (LDA, at the cell relaxed with 12x12x4 k-points, THz):
+
+| | Gamma shear, compression | A shear, compression |
+|---|---|---|
+| 60 / 80 / 100 Ry (12x12x4) | 1.146 / 1.151 / 1.154, 3.428 / 3.436 / 3.436 | 0.737 / 0.742 / 0.740, 2.557 / 2.558 / 2.558 |
+| k 12x12x4 / 18x18x6 / 24x24x6 (0.02 Ry) | 1.146 / 1.328 / 1.337, 3.428 / 3.564 / 3.606 | 0.737 / 0.920 / 0.957, 2.557 / 2.570 / 2.563 |
+| smearing 0.01 Ry (24x24x6) | 1.290, 3.559 | 0.891, 2.561 |
+| 12x12x4, 0.04 / 0.05 Ry | 1.323 / 1.342, 3.604 / 3.664 | 0.927 / 0.950, 2.565 / 2.560 |
+| 16x16x4, 0.03 Ry | 1.374, 3.647 | 0.973, 2.570 |
+
+The cut-off is converged within 0.7%. The interlayer modes depend on
+the k-points and the smearing (graphite is a semimetal): from 18x18x6 to
+24x24x6 within 1.2% at Gamma and 4% at A, and 0.01 Ry smearing lowers
+them by 1.3 to 7%. 12x12x4 with 0.04 Ry (used) is within 1.1% of
+24x24x6 with 0.02 Ry at Gamma and 3.2% at A. So the shear modes are
+known to about 5%, the compression modes to about 2%. q-grid (6x6x2):
+the interpolated branches follow the measured ones within 6% from xi =
+0.12 in the basal plane and along c, but the bending branch is too low
+below xi = 0.1 (Against the measurements), so the in-plane grid is too
+coarse there. Not yet checked by direct DFPT at q off the grid.
 
 Against the measurements:
 
 | | DFPT | Nicklow model | mp-48 | measured |
 |---|---|---|---|---|
-| a, c (Å) | 2.463, 6.647 | 2.45, 6.70 (fixed) | 2.460, 7.079 (CIF: 7.80) | 2.461, 6.706 (293 K) |
-| C33, C44 (1e11 dyn/cm²) | 3.23, 0.76 | 3.69, 0.49 | 1.42, 0.15 | 3.65(10), 0.40(4) |
-| C11, C66 | 108, 43 | 142, 45 | 110, 43 | 106(2), 44(2) |
-| TO, LO along c at Gamma (THz) | 1.45, 3.49 | 1.40, 3.82 | 0.87, 2.28 | 1.35 (corrected), 3.76 |
-| TA/TO, LA/LO at A (THz) | 1.14, 2.52 | 0.99, 2.71 | 0.57, 1.60 | 1.03 (uncorrected), 2.64 |
+| a, c (Å) | 2.447, 6.610 | 2.45, 6.70 (fixed) | 2.460, 7.079 (CIF: 7.80) | 2.461, 6.706 (293 K) |
+| C33, C44 (1e11 dyn/cm²) | 3.09, 0.395 | 3.69, 0.49 | 1.42, 0.15 | 3.65(10), 0.40(4) |
+| C11, C66 | 111, 43 | 142, 45 | 110, 43 | 106(2), 44(2) |
+| TO, LO along c at Gamma (THz) | 1.30, 3.51 | 1.40, 3.82 | 0.87, 2.28 | 1.35 (corrected), 3.76 |
+| TA/TO, LA/LO at A (THz) | 0.91, 2.50 | 0.99, 2.71 | 0.57, 1.60 | 1.03 (uncorrected), 2.64 |
+| first VDOS peak (meV) | 14.5 | 16.0 | 9.5 | 15.3 (Al-Qasir et al., INS) |
 
 Measured elastic constants: Seldin by sound velocity, in Table III of
-Nicklow et al. Measured modes: Fig. 6 of Nicklow et al. (digitised).
-The DFPT branches follow the measured TA_perp (bending) branch in the
-basal plane, and the in-plane LA and TA slopes, while the compression
-modes (LO along c, TO_perp near Gamma) are 5 to 8% low. In-plane, the
-DFPT is close to mp-48 and to the ENDF/B-VIII.0 curve above 25 meV
-(`results/plots/vdos.svg`), while the force model of Nicklow et al. is
-much stiffer there (in-plane optical modes not measured by them).
+Nicklow et al. Measured modes: Fig. 6 of Nicklow et al. (digitised). The
+DFPT gives C44 and the shear modes within 4% (TA at A 12% low), the
+compression modes 5 to 7% low and C33 15% low. In-plane it follows C11,
+C66 and the measured in-plane branches. The bending branch (TA_perp, in
+the basal plane, polarised along c) is within 6% of the measured one from
+xi = 0.12 to 0.43, but too low near Gamma: by 61% at xi = 0.02, 46% at
+0.04, 32% at 0.06, 19% at 0.08 and 15% at 0.10. There its slope should be
+set by C44, which the 6x6 in-plane q-grid can not separate from the
+bending stiffness (the first grid point is xi = 1/6), so this is a limit
+of the q-grid, which raises U33 (below). The force model of Nicklow et
+al. follows the bending branch, but its in-plane optical modes (not
+measured by them) are much stiffer than all calculations
+(`results/plots/vdos.svg`).
 
 ### Candidates
 
 All with the `uij` shape of the file. Cv against DeSorbo and Tyler (γT
-removed), msd against the X-ray Ueq at 293 K (0.00677 Å²):
+removed, all points), msd against the X-ray Ueq at 293 K (0.00677 Å²):
 
-| | msd 293 K | Cv/Cp-1: 13-20 K | 25-60 K | 60-100 K | 100-300 K | 300 K |
+| | msd 293 K | Cv/Cp-1: 13-20 K | 24-60 K | 60-100 K | 100-300 K | 300 K |
 |---|---|---|---|---|---|---|
-| ENDF/B-VIII.0 (`results/`) | 0.00587 | -42 to -33% | -25 to -8% | -6 to -3% | -4 to +3% | +0.8% |
-| DFPT (proposed) | 0.00726 | -21 to -7% | +5 to +13% | +4 to +12% | +1.4 to +8% | +2.0% |
-| Nicklow model | 0.00661 | -26 to -14% | -3 to +7% | -1 to +8% | -15 to +1% | -13.7% |
-| mp-48 | 0.00985 | +40 to +59% | +26 to +65% | +9 to +28% | +1 to +11% | +1.4% |
+| ENDF/B-VIII.0 (`results/`) | 0.00587 | -42 to -28% | -25 to -7% | -6 to -3% | -4 to +3% | +0.8% |
+| DFPT (proposed) | 0.00827 | -14 to +5% | +6 to +14% | +2 to +11% | -1 to +6% | -0.2% |
+| Nicklow model | 0.00661 | -26 to -8% | -3 to +7% | -1 to +8% | -15 to +1% | -13.7% |
+| mp-48 | 0.00985 | +40 to +68% | +26 to +70% | +9 to +28% | +1 to +11% | +1.4% |
 
 The points of DeSorbo and Tyler scatter by about 2% from point to
 point above 60 K (e.g. ENDF/B-VIII.0 +2.6% at 184 K, +0.3% at 190 K),
-more than their stated 0.1%.
+more than their stated 0.1%. Picard et al. measured 1.5% more at 292 to
+298 K on a purer graphite: the spread between graphites.
 
-- Low temperatures (the lowest phonons, and the displacements along c):
-  the DFPT is closest below 25 K, the force model of Nicklow et al. at 25
-  to 100 K. The DFPT is above Cp at 25 to 70 K by up to 13%: its
-  compression modes are too soft (C33 12% low, first VDOS peak at 14.5
-  meV against 16 meV in the force model). The ENDF/B-VIII.0 curve has
-  that peak at 20 meV, far too stiff.
-- Room temperature (crystals): msd at 293 K DFPT +7%, Nicklow -2%,
-  ENDF/B-VIII.0 -13%. Per axis (phonopy, C1): DFPT U11 0.0026, U33
-  0.0161, Nicklow 0.0026, 0.0144, mp-48 0.0044, 0.0221, measured 0.0030
-  to 0.0033, 0.0140. Cv at 300 K: ENDF/B-VIII.0 +0.8%, DFPT +2.0%,
-  Nicklow -13.7%.
+Entropy against DeSorbo and Tyler (Table II, ±0.005 cal/(K mol) at 298
+K, 0.4%), S/S-1 at 50, 100, 200 and 298 K:
+
+| | 50 K | 100 K | 200 K | 298 K |
+|---|---|---|---|---|
+| ENDF/B-VIII.0 | -23.5% | -9.9% | -3.2% | -1.2% |
+| DFPT | +3.8% | +4.7% | +2.3% | +1.5% |
+| Nicklow model | -5.0% | +0.2% | -5.5% | -9.2% |
+| mp-48 | +43.9% | +24.1% | +10.6% | +6.8% |
+| measured VDOS (Al-Qasir et al.) | +20.3% | +14.4% | +7.0% | +4.7% |
+
+Above 300 K (Cv against NIST-JANAF Cp, which includes Cp - Cv, about
+0.5% at 300 K and 1 to 2% at 2000 K): DFPT -1.8% at 500 K, -2.8% at
+1000 K, -5.1% at 2000 K. ENDF/B-VIII.0 and mp-48 within 1% of it from 500
+K, the Nicklow model 4 to 8% lower at 500 to 1000 K. The measured Cp of
+nuclear graphites (Pavlov et al., IM1-24, 1647 to 2488 K, and Razouk et
+al., IG210, 1277 to 2877 K) lie 3 to 11% below NIST-JANAF up to 2500 K,
+and Razouk et al. 2.6% above it at 2877 K. So above 500 K the calorimetry
+can not tell the candidates apart: harmonic Cv can be compared with it
+only below about 500 K, where Cp - Cv (under 1%) is smaller than the
+differences between candidates.
+
+Total cross sections (all candidates with the same structure and `uij`
+shape):
+
+- Below the Bragg cut-off (Palevsky, polycrystalline, 300 to 1020 K), the
+  inelastic cross section: measured - calculated at 300 K is 0.24 (mp-48)
+  to 0.31 b (Nicklow), mostly small angle scattering of the sample. Its
+  rise from 300 K to 478, 720 and 1020 K is followed within 0.20, 0.10,
+  -0.02 b by the DFPT, 0.21, 0.13, 0.03 b by ENDF/B-VIII.0, 0.17, 0.04,
+  -0.12 b by mp-48, and only 0.26, 0.22, 0.18 b by the Nicklow model (too
+  stiff).
+- Above the cut-off, polycrystalline samples at room temperature (Neill,
+  Harvey 1982): the candidates differ by under 1% (the DFPT 0.5% lower at
+  2 to 10 meV than ENDF/B-VIII.0 and the Nicklow model, by its larger msd).
+- Pyrolytic samples with c along the beam (Harvey 1977, Egelstaff, with
+  `bragg=0`): all candidates far below (20 to 95%), as these samples
+  scatter more than an ideal crystal (Validation).
+
+Per site and axis at 293 K (phonopy): DFPT U11 0.0030, U33 0.0249,
+Nicklow 0.0026, 0.0144, mp-48 0.0044, 0.0221, measured (X-ray) 0.0030 to
+0.0033, 0.0140. The DFPT U33 is 78% too high, from its bending branch
+near Gamma. Its U33/U11 is 3.0 at 20 K, 8.3 at 293 K and 10.5 at 1000 K
+(file: 4.5). The rise of U33 from 300 to 1150 K measured by Ludsteck,
+0.022 (0.017 to 0.028) Å², is below all: Nicklow 0.038, mp-48 0.060,
+DFPT 0.069 per axis. His method lowers the rise (TDS), so this is weak
+evidence. U11 rises as in the calculations (0.0054 measured, 0.0058
+DFPT, 0.0049 Nicklow).
+
+- Low temperatures (filters at 77 K, cold sources): the DFPT is closest
+  below 20 K, the Nicklow model at 24 to 100 K. The DFPT is above Cp at
+  24 to 70 K by up to 14%: its compression modes are 5 to 7% low (first
+  VDOS peak 14.5 against 15.3 meV measured), and its bending branch near
+  Gamma is too low. ENDF/B-VIII.0 has that peak at 20 meV, far too stiff.
+- Room temperature (crystals, Bragg scattering): msd at 293 K DFPT +22%,
+  Nicklow -2%, ENDF/B-VIII.0 -13%. With the shape of the file, U33 is
+  0.0171 (DFPT), 0.0137 (Nicklow) and 0.0121 Å² (ENDF/B-VIII.0) against
+  0.0140 measured: the intensities of the 002, 004, 006 and 008
+  reflections are 1, 4, 9 and 16% low with the DFPT, 1, 3, 6 and 11% high
+  with ENDF/B-VIII.0, and within 2% with the Nicklow model. Cv and S at 100 to 300 K: DFPT and ENDF/B-VIII.0 within
+  about 2%, Nicklow 9 to 15% low.
 - High temperatures (reactor): Cv of the DFPT, ENDF/B-VIII.0 and mp-48
-  within 0.4% at 500 to 2000 K (below NIST-JANAF Cp by 0.4% at 500 K and
-  4.9% at 2000 K, which includes Cp - Cv). The rise of U33 from 300 to
-  1150 K measured by Ludsteck, 0.022 (0.017 to 0.028) Å², is below all:
-  ENDF/B-VIII.0 0.029, Nicklow 0.034, DFPT 0.038 (with the file shape),
-  and DFPT 0.043 per axis. His method lowers the rise (TDS), so this is
-  weak evidence. U11 rises as in the calculations (0.0054 measured,
-  0.0047 DFPT).
-- Per axis: the DFPT gives U33/U11 = 2.8 at 20 K, 6.2 at 300 K and 8.0
-  at 1000 K, the file has 4.5: at the same msd U33 is 21% too high at
-  20 K and 12% too low at 1000 K.
-- Low energies: all VDOS rise slower than E² below 5 meV (bending modes),
-  as the T² law of Cp at 13 to 54 K implies. The curves start at 0.5 meV
-  (DFPT, Nicklow, mp-48) and 1 meV (ENDF/B-VIII.0).
+  within 1% at 500 to 2000 K, and the inelastic cross section below the
+  cut-off of the DFPT and ENDF/B-VIII.0 follows Palevsky up to 1020 K.
+- Low energies: all VDOS rise slower than E² below 5 meV (bending
+  modes), as the T² law of Cp at 13 to 54 K implies. The curves start at
+  0.5 meV (DFPT, Nicklow, mp-48) and 1 meV (ENDF/B-VIII.0).
 
 Choice: none agrees within the uncertainties. The DFPT is proposed as the
-least bad: it is the closest below 25 K, second in msd at 293 K after the
-force model of Nicklow et al. (whose in-plane modes are far too stiff,
-Cv 13 to 15% low at 200 to 300 K), and it equals ENDF/B-VIII.0 at high
-temperatures. Against it: Cv above Cp by up to 13% at 25 to 70 K and
-1.5 to 5% at 75 to 300 K (ENDF/B-VIII.0: -42 to -3% below 100 K, and
-+0.4 to +0.8% at 200 to 300 K). A splice (force model of Nicklow et al.
-below about 20 meV, DFPT above) would mainly fix the compression modes,
-but the force model is itself 7.5% above Cp at 50 to 70 K, so it was not
-made. One file serves both uses: the candidates do not differ in Cv above
-500 K, and the one `uij` shape is the limit for reactors (Open issues).
+least bad. It is the closest in Cv below 20 K and at 100 to 300 K, in the
+entropy above 100 K together with ENDF/B-VIII.0, and in the inelastic
+cross section below the Bragg cut-off from 300 to 1020 K, and it equals
+ENDF/B-VIII.0 at high temperatures. Against it: msd +22% at 293 K (U33
+from the bending branch near Gamma), which lowers the Bragg intensities
+of high 00l orders, and Cv up to 14% above Cp at 24 to 70 K. ENDF/B-VIII.0
+is 7 to 42% low in Cv below 60 K and 13% low in msd. The Nicklow model
+is best in msd and at 24 to 100 K, but its in-plane modes are far too
+stiff (Cv 13 to 15% low at 200 to 300 K, inelastic cross section rising
+too slowly with temperature). A splice (Nicklow model below about 20 meV,
+DFPT above) would combine the measured low-energy modes with the
+calculated in-plane ones, but was not made (a last resort): a DFPT on a
+12x12x2 q-grid (about 4 times the cost) should fix the bending branch
+near Gamma (`open.json`). One file serves both uses: the candidates do not
+differ in Cv above 500 K, and the one `uij` shape is the limit for
+reactors (Open issues).
 
-Plots: `results/plots/vdos.svg`, `results/plots/heatcapacity.svg`,
+Plots: `results/plots/vdos.svg`, `results/plots/heatcapacity.svg`, `results/plots/entropy.svg`,
 `results/plots/msd.svg`, `results/plots/dispersion.svg`,
 `results/plots/xs.svg`, `results/plots/structures.svg`.
 
@@ -320,32 +504,54 @@ the review. From the existing plots:
   4000 b), 20311002 (glassy carbon with H), 23721002 (two cross sections
   in one table), and Bowman 2008 (14232002, 003: granular samples, 10 b
   of small angle scattering).
-- New: heat capacity (DeSorbo and Tyler, all points, 10 to 300 K, γ of
-  Nicklow et al.), msd (X-ray Ueq at 293 K), dispersion (the measured
-  phonons of Nicklow et al., digitised, with labels of the branches, the
-  DFPT branches tied to the data file, the Nicklow model and mp-48 tied
-  to their data files on request, and the measured sound velocities near
-  Gamma), vdos (no measured data with values).
-- The DFPT branches are literature data with a reference to the
-  ncrystal-dataprep repository and terms Apache-2.0, as there is no
-  publication: see `open.json`.
+- Heat capacity to 300 K: DeSorbo and Tyler (all points, γ of Nicklow et
+  al.) and Picard et al. (292 to 298 K, 1.5% higher, a purer graphite),
+  with the Cv of the measured VDOS of Al-Qasir et al. on request.
+- Heat capacity, 300 to 3000 K (new plot): Pavlov et al. (IM1-24) and
+  Razouk et al. (IG210), with NIST-JANAF as calculated (an evaluation).
+  How far Cv can be compared: Cp - Cv is about 0.5% at 300 K and 1 to 2%
+  at 2000 K (from the thermal expansion and bulk modulus), while the
+  candidates differ in Cv by under 1% above 500 K, and the measured
+  graphites lie 3 to 11% below NIST-JANAF at 1300 to 2500 K (Razouk +2.6%
+  at 2900 K). So above about 500 K the plot tells nothing between the
+  candidates. It shows the expected order: harmonic Cv below Cp
+  (NIST-JANAF) by 0.4% at 500 K, 2.3% at 1000 K, 4.9% at 2000 K and 8% at
+  3000 K, more than Cp - Cv alone, the rest being anharmonic and other
+  terms (vacancies near 3000 K).
+- Entropy (new): DeSorbo and Tyler, Table II, from 50 K (below, the part
+  extrapolated under 13 K is over 6%), and NIST-JANAF from 350 to 3000 K
+  as calculated (its S(298 K) rests on DeSorbo and Tyler). Plots in
+  `results/plots/entropy.svg`.
+- msd: the X-ray Ueq at 293 K, and on request Ludsteck's rise from 300 K
+  added to it at 1150, 1750 and 2150 K (too low: TDS not removed).
+- vdos: the measured VDOS of PGA (Al-Qasir et al. 2021, digitised).
+- dispersion: the measured phonons of Nicklow et al. (digitised), with
+  labels of the branches, the DFPT branches tied to the data file, the
+  Nicklow model and mp-48 tied to their data files on request, and the
+  measured sound velocities near Gamma.
+- The DFPT branches are literature data citing the section Own
+  calculation of this README by its URL, with terms Apache-2.0, as there
+  is no publication.
 
 Per-axis displacements cannot be shown on the website (msd plots are per
 element): the msd plot comment points here, `results/plots/msd.svg` has
-them. Heat capacity above 300 K: no measurement is held (NIST-JANAF is
-an evaluation), and the candidates differ by under 0.4% there.
+them. Each plot shows at most 6 curves and series by default, so no
+`max_shown` is set.
 
 Checked with `ncdatalibtool check -n biome` on a clone of ncrystal-datalib
-with these files copied in: passes once the entries of this material in
-`_temporary_max_shown` (cli.py) are removed, which are no longer needed.
+with these files copied in.
 
 ## Open issues
 
-- No candidate agrees with Cp within its uncertainties (Dynamics).
-- One `uij` shape for all temperatures: U33/U11 is 2.8 at 20 K, 6.2 at
-  300 K and 8.0 at 1000 K in the DFPT, so at the same msd U33 is 21% too
-  high at 20 K and 12% too low at 1000 K. Per-axis VDOS in NCrystal would
-  fix it (curves ready in `output/`).
+- No candidate agrees with the measurements within their uncertainties
+  (Dynamics).
+- One `uij` shape for all temperatures: U33/U11 is 2.8 at 20 K, 5.5 at
+  300 K and 7.0 at 1000 K with the Nicklow model (3.0, 8.3 and 10.5 in the
+  DFPT, whose U33 is too high), so at the same msd U33 is 21% too high at
+  20 K and 10% too low at 1000 K. Per-axis VDOS in NCrystal would fix it
+  (curves ready in `output/`).
+- The DFPT bending branch near Gamma (U33 78% too high at 293 K): a
+  12x12x2 q-grid, or vdW-DF2-B86R by finite displacements (`open.json`).
 - NCrystal's incoherent approximation and the pores of real samples: the
   cross section below the Bragg cut-off is 0.1 to 0.6 b above all
   candidates at 300 to 1020 K (Palevsky).

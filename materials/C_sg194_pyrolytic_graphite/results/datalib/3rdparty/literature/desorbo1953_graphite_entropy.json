@@ -1,0 +1,19 @@
+{
+ "id": "desorbo1953_graphite_entropy",
+ "reference": {
+  "authors": ["W.DeSorbo", "W.W.Tyler"],
+  "title": "The specific heat of graphite from 13 to 300 K",
+  "publication": "Journal of Chemical Physics 21 (1953) 1660-1663",
+  "year": 1953,
+  "doi": "10.1063/1.1698640"
+ },
+ "origin": "Entropy of high-purity polycrystalline Acheson graphite (grade CS), from the smooth curve through the measured specific heats, as in Table II of the publication, converted with 1 cal = 4.184 J. S(298.16 K) = 1.372(5) cal/(K mol), of which 0.004 is extrapolated below 13 K. Only from 50 K: below, that extrapolation is more than 6% of the entropy.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 275.0, 298.16, 300.0],
+   "s_J_per_K_mol": [0.2632, 0.5632, 0.9519, 1.4, 1.909, 2.479, 3.089, 3.73, 4.397, 5.086, 5.74, 5.793]
+  }
+ ]
+}

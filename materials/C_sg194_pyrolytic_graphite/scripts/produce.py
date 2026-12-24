@@ -124,10 +124,11 @@ and Trucano [CHEN] (U11 {u11a} and {u11b}Aa^2, U33 {u33}Aa^2, anisotropy
 The neutron refinement of the structure (Trucano and Chen) fixed U11.
 
 WRAP In graphite U33/U11 rises with temperature ({r20:.1f} at 20K, {r300:.1f}
-at 300K and {r1000:.1f} at 1000K in a DFPT calculation with the LDA
-functional made for NCrystal), while the file has one shape: at the same
-msd, its U33 is {d20:.0%} too high at 20K and {d1000:.0%} too low at 1000K
-if the calculation is right.
+at 300K and {r1000:.1f} at 1000K with the force model of Nicklow et al.
+[DISP], which follows their measured phonons along c and the bending
+branch), while the file has one shape: at the same msd, its U33 is
+{d20:.0%} too high at 20K and {d1000:.0%} too low at 1000K if the model is
+right.
 
 The magic comment below makes NCrystal treat single crystals of this
 material as layered crystals, rotated around the c axis:
@@ -149,16 +150,18 @@ at 293K, {msd}Aa^2, is {dm:.0%} below the Ueq of [CHEN] ({ueq:.4f}Aa^2).
 dyn_new = """\
 WRAP The VDOS curve was calculated for NCrystal with density functional
 perturbation theory (DFPT) in {code} [QE], with the LDA functional, which
-binds the layers (relaxed cell a={ra:.4f}Aa, c={rc:.4f}Aa), and an SG15
-pseudopotential [SG15] (80 Ry cutoff), with a k-point mesh of {kgrid}, force
-constants from a q-point grid of {qgrid}, and Phonopy [PHONOPY]. Its
-interlayer modes at Gamma and A are within 11% of those measured by Nicklow
-et al. [DISP] (compression modes 5 to 7% low, shear modes 7 to 11% high).
-Its harmonic heat capacity differs from the measured one [CP] by
+binds the layers (relaxed cell a={ra:.4f}Aa, c={rc:.4f}Aa), a PAW
+pseudopotential made for LDA with the recipe of pslibrary 1.0.0 [PSL]
+(60 Ry cutoff), a k-point mesh of {kgrid}, force constants from a q-point
+grid of {qgrid}, and Phonopy [PHONOPY]. How it was done: [OWN]. Against
+the phonons measured by Nicklow et al. [DISP]: interlayer shear modes
+within 4% (12% low at A), compression modes 5 to 7% low, in-plane branches
+close, but the bending branch too low near Gamma (by 15 to 61% below
+xi=0.1, a limit of the q-point grid), which raises the displacements
+along c. Its harmonic heat capacity differs from the measured one [CP] by
 {c20:+.0%} at 20K, {c30:+.0%} at 30K, {c60:+.0%} at 60K, {c100:+.1%} at
-100K and {c300:+.1%} at 300K: above the measured Cp from 25 to 300K, so
-the spectrum is somewhat too soft there. Its mean squared displacement at
-293K is {msd}Aa^2 (Ueq of [CHEN]: {ueq:.4f}Aa^2).
+100K and {c300:+.1%} at 300K. Its mean squared displacement at 293K is
+{msd}Aa^2 (Ueq of [CHEN]: {ueq:.4f}Aa^2).
 """
 
 dyn_cand = """\
@@ -200,13 +203,17 @@ https://doi.org/10.1016/j.nds.2018.02.001""",
 Giannozzi, P. et al., "Advanced capabilities for materials modelling with
 Quantum ESPRESSO", Journal of Physics: Condensed Matter 29 (2017) 465901,
 https://doi.org/10.1088/1361-648X/aa8f79""",
-    'SG15' : """\
-Schlipf, M. and Gygi, F., "Optimization algorithm for the generation of
-ONCV pseudopotentials", Computer Physics Communications 196 (2015) 36,
-https://doi.org/10.1016/j.cpc.2015.05.011""",
+    'PSL' : """\
+Dal Corso, A., "Pseudopotentials periodic table: From H to Pu",
+Computational Materials Science 95 (2014) 337,
+https://doi.org/10.1016/j.commatsci.2014.07.043""",
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
  Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+    'OWN' : """\
+Section "Own calculation" of the README of C_sg194_pyrolytic_graphite in
+ncrystal-dataprep:
+https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/materials/C_sg194_pyrolytic_graphite/README.md#own-calculation""",
     'MP' : """\
 Materials Project, phonons of C (mp-48):
 https://www.materialsproject.org/materials/mp-48""" }
@@ -232,9 +239,10 @@ def text( dyn ):
         **shape_numbers() )
 
 def shape_numbers():
-    # U33/U11 of the own DFPT at 20, 300 and 1000K, and the relative error
-    # of U33 with the measured shape at the same Ueq at 20 and 1000K.
-    m = review.phonopy_results( 'dfpt' )['msd_axes']
+    # U33/U11 of the force model of Nicklow et al. at 20, 300 and 1000K, and
+    # the relative error of U33 with the measured shape at the same Ueq at 20
+    # and 1000K.
+    m = review.phonopy_results( 'nicklow' )['msd_axes']
     T = m['temperatures']
     r = { t : m['C1']['U33'][T.index( t )] / m['C1']['U11'][T.index( t )]
           for t in ( 20, 300, 1000 ) }

@@ -1,18 +1,18 @@
 {
- "C_ONCV_PBE-1.2.upf": {
-  "doi": "10.1016/j.cpc.2015.05.011",
-  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
-  "origin": "SG15 ONCV pseudopotentials",
-  "retrieved": "2026-12-22",
-  "terms": "CC-BY-SA-4.0",
-  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/C_ONCV_PBE-1.2.upf"
- },
  "C_sg194_pyrolytic_graphite.ncmat": {
   "licence_stated_at": "https://github.com/mctools/ncrystal",
   "origin": "NCrystal standard data library, before the changes made here",
   "retrieved": "2026-12-22",
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
+ },
+ "alqasir2021_fig4.csv": {
+  "doi": "10.1016/j.anucene.2021.108437",
+  "note": "points digitised from Fig. 4 (marker band of the PGA series traced from the page image of the author manuscript by a script), see the header of the file",
+  "origin": "I. I. Al-Qasir et al., Ann. Nucl. Energy 161 (2021) 108437",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/j.anucene.2021.108437"
  },
  "chen1978_table1.csv": {
   "doi": "10.1107/S0567739478002004",
@@ -59,6 +59,14 @@
   "note": "values transcribed from the table",
   "origin": "W. DeSorbo and W. W. Tyler, J. Chem. Phys. 21 (1953) 1660",
   "retrieved": "2026-12-22",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1698640"
+ },
+ "desorbo1953_table2.csv": {
+  "doi": "10.1063/1.1698640",
+  "note": "values transcribed from the table",
+  "origin": "W. DeSorbo and W. W. Tyler, J. Chem. Phys. 21 (1953) 1660",
+  "retrieved": "2026-12-23",
   "terms": "publication-values",
   "url": "https://doi.org/10.1063/1.1698640"
  },
@@ -213,6 +221,29 @@
   "retrieved": "2026-12-22",
   "terms": "publication-values",
   "url": "https://doi.org/10.1103/PhysRevB.5.4951"
+ },
+ "pavlov2020_tables_a1_a2.csv": {
+  "doi": "10.1016/j.jnucmat.2020.152176",
+  "note": "values transcribed from the table",
+  "origin": "T. R. Pavlov et al., J. Nucl. Mater. 538 (2020) 152176",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/j.jnucmat.2020.152176"
+ },
+ "picard2006_eq17.csv": {
+  "note": "values transcribed from Eq. (17)",
+  "origin": "S. Picard, D. T. Burns and P. Roger, Rapport BIPM-2006/01 (2006)",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://www.bipm.org/utils/common/pdf/rapportBIPM/RapportBIPM-2006-01.pdf"
+ },
+ "razouk2021_fig9.csv": {
+  "doi": "10.1016/j.tsep.2021.101130",
+  "note": "points digitised from Fig. 9 (marker centres extracted from the vector graphics of the PDF by a script), see the header of the file",
+  "origin": "R. Razouk, O. Beaumont, J. Hameury and B. Hay, Therm. Sci. Eng. Prog. 26 (2021) 101130",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/j.tsep.2021.101130"
  },
  "trucano1975_table2.csv": {
   "doi": "10.1038/258136a0",

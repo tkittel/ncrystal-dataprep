@@ -1,0 +1,24 @@
+# DeSorbo and Tyler, J. Chem. Phys. 21 (1953) 1660, Table II (p. 1662):
+# thermodynamic functions of graphite from the smooth curve through the
+# measured specific heats of Table I. Values as printed. Cp at 225 K is
+# probably a misprint: the H - H0 and S of the table rise from 200 to 250 K
+# as for a Cp of 1.41 there (Simpson's rule), as do the measured points of
+# Table I (1.398 at 225.30 K).
+# Columns: T (K), Cp, H - H0 (cal/g-atom), (H - H0)/T, S, -(F - H0)/T
+# (cal/(g-atom K), thermochemical calorie 4.184 J).
+T,Cp,H-H0,(H-H0)/T,S,-(F-H0)/T
+13,0.0080,0.0421,0.0032,0.0041,0.0009
+15,0.0102,0.0592,0.0039,0.0056,0.0017
+25,0.0300,0.2478,0.0099,0.0154,0.0055
+50,0.1210,2.0226,0.0404,0.0629,0.0225
+75,0.2501,6.5963,0.0879,0.1346,0.0467
+100,0.3963,14.674,0.1468,0.2275,0.0807
+125,0.5723,26.714,0.2137,0.3346,0.1209
+150,0.7718,43.456,0.2897,0.4563,0.1666
+175,0.9804,65.339,0.3733,0.5925,0.2192
+200,1.180,92.460,0.4623,0.7384,0.2761
+225,1.461,124.895,0.5551,0.8916,0.3365
+250,1.629,162.846,0.6514,1.0510,0.3995
+275,1.843,206.232,0.7500,1.2157,0.4658
+298.16,2.038,251.183,0.8424,1.3718,0.5294
+300,2.053,254.946,0.8498,1.3846,0.5348

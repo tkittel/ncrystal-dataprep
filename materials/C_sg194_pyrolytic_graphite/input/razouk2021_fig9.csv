@@ -1,0 +1,20 @@
+# Razouk, Beaumont, Hameury and Hay, Therm. Sci. Eng. Prog. 26 (2021) 101130,
+# Fig. 9 (open access, CC-BY-NC-ND): specific heat of the isotropic graphite
+# IG210 (Toyo Tanso) from 1273 to 2873 K, the derivative of a fit to the
+# enthalpy increments measured by drop calorimetry from 1032 to 2728 C into
+# a calorimeter at 25 C (Table 10). Stated uncertainty: a few percent (below
+# 5%), with large corrections of the sample temperature.
+# Digitised by a script from the vector graphics of the page: centres of the
+# square markers, axes from the major tick marks (residuals below 0.3 K and
+# 0.0003 J/(g K)).
+# Columns: temperature (K), specific heat (J/(g K)).
+T_K,cp_J_per_g_K
+1277.1,1.7805
+1477.6,1.8402
+1677.4,1.9005
+1877.2,1.9602
+2077.0,2.0205
+2277.6,2.0802
+2477.4,2.1404
+2677.2,2.2001
+2877.0,2.2604

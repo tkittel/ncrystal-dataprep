@@ -66,6 +66,57 @@ def dyn():
 def phon():
     return json.loads( out( 'phonons.json' ).read_text() )
 
+def table( f ):
+    # Rows of a CSV file of input/ (comment lines skipped), as dicts.
+    return list( csv.DictReader( line for line in inp( f ).read_text()
+                                 .splitlines() if not line.startswith( '#' ) ) )
+
+MOLAR = 12.011e-3   # kg/mol
+
+def desorbo_smooth():
+    # Table II of DeSorbo and Tyler: T, Cp and S (J/(K mol)).
+    r = table( 'desorbo1953_table2.csv' )
+    return ( np.array( [ float( x['T'] ) for x in r ] ),
+             4.184 * np.array( [ float( x['Cp'] ) for x in r ] ),
+             4.184 * np.array( [ float( x['S'] ) for x in r ] ) )
+
+def pavlov():
+    # {table: (T, Cp in J/(K mol))} of Pavlov et al. (Tables A1, A2).
+    r = table( 'pavlov2020_tables_a1_a2.csv' )
+    return { t : tuple( np.array( v ) for v in zip( *sorted(
+        ( float( x['T'] ), MOLAR * float( x['cp'] ) ) for x in r
+        if x['table'] == t ), strict = True ) ) for t in ( 'A1', 'A2' ) }
+
+def razouk():
+    # T and Cp (J/(K mol)) digitised from Fig. 9 of Razouk et al.
+    r = table( 'razouk2021_fig9.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             1e3 * MOLAR * np.array( [ float( x['cp_J_per_g_K'] )
+                                       for x in r ] ) )
+
+def picard():
+    # T, Cp and its uncertainty (J/(K mol)) of Eq. (17) of Picard et al.,
+    # at the ends and the middle of the range measured.
+    r = table( 'picard2006_eq17.csv' )[0]
+    a, b, t0, u, t1, t2 = ( float( r[k] ) for k in ( 'a', 'b', 'T0', 'u',
+                                                       'Tmin', 'Tmax' ) )
+    T = np.array( [ t1, t0, t2 ] )
+    return T, MOLAR * ( a + b * ( T - t0 ) ), MOLAR * u * np.ones( 3 )
+
+def alqasir():
+    # Energies (meV) and the measured VDOS (1/meV) of Al-Qasir et al.
+    r = table( 'alqasir2021_fig4.csv' )
+    return ( np.array( [ float( x['E_meV'] ) for x in r ] ),
+             np.array( [ float( x['pdos_per_meV'] ) for x in r ] ) )
+
+def alqasir_curve():
+    # The measured VDOS as a curve from E=0 (eV, normalised), as E^2 below
+    # the first point, for heat capacities and entropies.
+    E, g = alqasir()
+    x = np.linspace( E[0], E[-1], 400 )
+    return compare.full_curve( ( 1e-3 * E[0], 1e-3 * E[-1] ),
+                               np.interp( x, E, g ) )
+
 def structures():
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),
                            'old file', [ ( lbl, inp( f ).read_text(), None,
@@ -92,6 +143,10 @@ def plot_vdos():
                                strict = True ):
         E, g = compare.full_vdos( f, 'C' )
         axs[0].plot( 1e3 * E, g, label = lbl, **st )
+    Em, gm = alqasir()
+    axs[0].plot( Em, 1e3 * gm, 'k.', ms = 2, label = compare.measured(
+        'Al-Qasir et al. 2021, nuclear graphite PGA, room temperature (INS,'
+        ' digitised)' ) )
     axs[0].set_ylabel( 'VDOS [1/eV]' )
     axs[0].set_xlim( 0, 210 )
     fig.legend( *axs[0].get_legend_handles_labels(), frameon = False,
@@ -101,6 +156,7 @@ def plot_vdos():
                              strict = True ):
         E, g = compare.full_vdos( f, 'C' )
         ins.plot( 1e3 * E, g, **st )
+    ins.plot( Em, 1e3 * gm, 'k.', ms = 2 )
     ins.set_xlim( 0, 30 )
     ins.set_ylim( 0, 6 )
     ins.tick_params( labelsize = 6 )
@@ -125,11 +181,13 @@ def plot_vdos():
 def plot_heatcapacity():
     # Cv of the candidates against Cp of DeSorbo and Tyler (lattice part,
     # gamma T removed), all measured points, and against NIST-JANAF up to
-    # 2500K. Printed: Cv/Cp-1 at a few points.
+    # 3000K, with the measurements above room temperature (Picard et al.,
+    # Pavlov et al., Razouk et al.) against NIST-JANAF too. Printed: Cv/Cp-1
+    # at a few points.
     plt = plots.plt()
     T, cp = produce.desorbo()
     cpl = cp - produce.GAMMA * T
-    jT, jcp, _ = compare.janaf( 'C-002', tmax = 2500 )
+    jT, jcp, _ = compare.janaf( 'C-002', tmax = 3000 )
     fig, axs = plt.subplots( 1, 2, figsize = ( 7.6, 4.6 ),
                              layout = 'constrained' )
     labels = [ lbl for lbl, _ in dyn() ]
@@ -145,7 +203,24 @@ def plot_heatcapacity():
                       200.81, 300.57 ) ) + '; (NIST-JANAF) ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( jT[jT >= 100], rj,
                                                         strict = True )
-            if t in ( 298.15, 500, 1000, 1500, 2000 ) ) )
+            if t in ( 298.15, 500, 1000, 1500, 2000, 3000 ) ) )
+    def jan( t ):
+        return np.interp( t, jT, jcp )
+    for ( t, c ), mk, lbl in (
+            ( picard()[:2], 'D', 'Picard et al. 2006 (BIPM), 292-298K' ),
+            ( pavlov()['A1'], 'o', 'Pavlov et al. 2020, IM1-24, Table A1' ),
+            ( pavlov()['A2'], 's', 'Pavlov et al. 2020, IM1-24, Table A2' ),
+            ( razouk(), '^', 'Razouk et al. 2021, IG210 (fit, digitised)' ) ):
+        axs[1].plot( t, 100 * ( c / jan( t ) - 1 ), 'k' + mk, ms = 3,
+                     mfc = 'none', label = compare.measured( lbl ) )
+        print( f'{lbl}: measured/NIST-JANAF-1 ' + ', '.join(
+            f'{x:g}K {100 * ( y / jan( x ) - 1 ):+.1f}%' for x, y in zip(
+                t, c, strict = True ) ) )
+    Ts, cps, _ = desorbo_smooth()
+    m = Ts >= 100
+    axs[1].plot( Ts[m], 100 * ( cps[m] / jan( Ts[m] ) - 1 ), 'k+', ms = 4,
+                 label = compare.measured( 'DeSorbo and Tyler 1953, Table II'
+                                           ' (smoothed)' ) )
     for ax in axs:
         ax.axhline( 0, color = 'k', lw = 0.5 )
         ax.set_xlabel( 'Temperature [K]' )
@@ -163,9 +238,62 @@ def plot_heatcapacity():
     fig.legend( frameon = False, fontsize = 6, loc = 'outside lower center',
                 ncol = 2 )
     axs[1].set_ylim( -15, 5 )
-    axs[1].set_title( 'NIST-JANAF C-002 (evaluation, Cp - Cv not removed)',
-                      fontsize = 7 )
+    axs[1].set_xlim( 100, 3000 )
+    axs[1].set_ylabel( 'Cv / Cp(NIST-JANAF) - 1, measured Cp / NIST-JANAF -'
+                       ' 1 [%]', fontsize = 7 )
+    axs[1].set_title( 'Against NIST-JANAF C-002 (evaluation, Cp - Cv not'
+                      ' removed)', fontsize = 7 )
     plots.save( fig, 'heatcapacity.svg' )
+
+def plot_entropy():
+    # Harmonic entropy of the candidates and of the measured VDOS (Al-Qasir
+    # et al.) against the calorimetric entropy of DeSorbo and Tyler (Table
+    # II, from 50K) and NIST-JANAF (to 3000K), electronic part gamma T
+    # removed. Printed: S/S-1 at a few temperatures.
+    plt = plots.plt()
+    T, _, S = desorbo_smooth()
+    m = T >= 50
+    T, S = T[m], S[m] - produce.GAMMA * T[m]
+    jT, _, jS = compare.janaf( 'C-002', tmin = 100, tmax = 3000 )
+    jS = jS - produce.GAMMA * jT
+    fig, axs = plt.subplots( 1, 2, figsize = ( 7.6, 4.4 ),
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in dyn() ]
+    meas = compare.measured( 'VDOS of Al-Qasir et al. 2021 (INS, PGA)' )
+    curves = [ ( lbl, lambda t, f = f: compare.entropy_file( f, t ) )
+               for lbl, f in dyn() ]
+    curves.append( ( meas, lambda t: np.array(
+        [ compare.entropy( *alqasir_curve(), x ) for x in t ] ) ) )
+    for ( lbl, fs ), st in zip( curves, [ *compare.styles( labels ),
+            { 'color' : 'k', 'lw' : 0.8, 'ls' : ':' } ], strict = True ):
+        r = fs( T ) / S - 1
+        rj = fs( jT ) / jS - 1
+        axs[0].plot( T, 100 * r, marker = 'o', ms = 2, label = lbl, **st )
+        axs[1].plot( jT, 100 * rj, **st )
+        print( f'{lbl}: S/S-1 (DeSorbo, Table II) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True )
+            if t in ( 50, 100, 200, 298.16 ) ) + '; (NIST-JANAF) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( jT, rj, strict = True )
+            if t in ( 298.15, 500, 1000, 2000, 3000 ) ) )
+    for ax in axs:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+        ax.set_xlabel( 'Temperature [K]' )
+    # S(298.16K) to 0.005 cal/(K mol) (0.4%), 0.004 of it extrapolated
+    # below 13K:
+    axs[0].fill_between( T, -100 * 0.005 * 4.184 / S, 100 * 0.005 * 4.184 / S,
+                         color = '0.85', lw = 0 )
+    axs[0].set_xlim( 50, 300 )
+    axs[0].set_ylim( -30, 30 )
+    axs[0].set_ylabel( 'S / S(measured) - 1 [%]' )
+    axs[0].set_title( compare.measured( 'DeSorbo and Tyler 1953, Table II' ),
+                      fontsize = 7 )
+    axs[1].set_ylim( -8, 8 )
+    axs[1].set_xlim( 100, 3000 )
+    axs[1].set_title( 'NIST-JANAF C-002 (evaluation of calorimetry)',
+                      fontsize = 7 )
+    fig.legend( *axs[0].get_legend_handles_labels(), frameon = False,
+                fontsize = 6, loc = 'outside lower center', ncol = 2 )
+    plots.save( fig, 'entropy.svg' )
 
 def ludsteck():
     # Changes of U33 and U11 (Aa^2) between the temperatures of Table 1 of
@@ -397,6 +525,16 @@ def plot_exfor():
                     ( '21149003', 'Egelstaff 1957, oriented, c along beam' ) ):
         E, y, *_ = compare.exfor( s )
         axs[1].plot( E, y, '.', ms = 2, label = compare.measured( lbl ) )
+        cfg = ';bragg=0' if s in ( '13761003', '21149003' ) else ''
+        for clbl, f in dyn():
+            xs = ( NC.createScatter( f'{f}{cfg}' ).xsect( ekin = E )
+                   + NC.createAbsorption( f ).xsect( ekin = E ) )
+            r = [ f'{lo:g}-{hi:g}eV {np.median( xs[m] / y[m] ) - 1:+.1%}'
+                  for lo, hi in ( ( 0.002, 0.01 ), ( 0.01, 0.1 ),
+                                  ( 0.1, 1.0 ) )
+                  for m in [ ( lo <= E ) & ( hi > E ) ] if m.sum() > 2 ]
+            print( f'{lbl} ({s}{cfg}), {clbl}: calculated/measured - 1'
+                   f' (median) ' + ', '.join( r ) )
     e = np.geomspace( 1e-4, 1.0, 400 )
     for ( lbl, f ), st in zip( dyn(), compare.styles( labels ),
                                strict = True ):
@@ -481,8 +619,8 @@ def interlayer( r ):
 validation = f"""\
 # Validation of {fn} against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
-# the heat capacity, the displacements from X-ray diffraction and the
-# phonons measured by inelastic neutron scattering.
+# heat capacities to 3000K, entropies, displacements from diffraction, the
+# VDOS and the phonons measured by inelastic neutron scattering.
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_nicklow.ncmat' )}"
@@ -591,10 +729,11 @@ cfg = [""]
 comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: \
 where it does, the phonon energies are too low. Below 50K Cv comes from \
 the interlayer and bending modes, which set the displacements along c. \
-The measurements are on polycrystalline Acheson graphite, up to 300K. \
-The phonon spectrum of the data file gives a Cv 5 to 13% above the \
-measured Cp from 25 to 70K and 1.5 to 5% above from 75 to 300K (where \
-the points scatter by about 2%): it is somewhat too soft there."
+The measurements are on polycrystalline Acheson graphite (DeSorbo and \
+Tyler) and on an ultra-pure graphite near room temperature (Picard et \
+al., 1.5% higher: graphites differ by about that much). This file is \
+14% below Cp at 15K, 6 to 14% above it at 24 to 70K (its compression \
+modes are 5 to 7% low) and within -1 to +6% at 100 to 300K."
 xmin = 10
 xmax = 300
 
@@ -603,28 +742,120 @@ literature = "desorbo1953_graphite"
 gamma = [2.5e-5, 2.5e-5]
 gamma_reference = "10.1103/PhysRevB.5.4951"
 
+[[plot.data]]
+literature = "picard2006_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.from_vdos]]
+vdos = [ {{ literature = "alqasir2021_graphite", element = "C" }} ]
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity, high temperatures"
+cfg = [""]
+comment = "Graphite in reactors. Above about 500K phonon spectra of \
+graphite from different calculations give Cv within 1% of each other, so \
+these data can not tell them apart: Cp exceeds Cv by Cp - Cv (thermal \
+expansion) and by anharmonic terms, and the graphites measured differ by \
+more than that \
+(nuclear graphites IM1-24 and IG210 3 to 11% below NIST-JANAF at 1300 \
+to 2200K). NIST-JANAF is an evaluation of drop calorimetry and pulse \
+heating, shown as calculated. This file is 1.8% below it at 500K and \
+5.1% at 2000K."
+xmin = 300
+xmax = 3000
+
+[[plot.data]]
+literature = "janaf_c002_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.data]]
+literature = "pavlov2020_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.data]]
+literature = "razouk2021_graphite"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The calorimetric entropy integrates Cp/T from 0K, so it \
+tests the phonon energies up to each temperature, without a Cp - Cv \
+correction near room temperature. This file gives 1.5 to 4.7% more \
+than measured at 50 to 300K (uncertainty 0.4% at 298K)."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "desorbo1953_graphite_entropy"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
+[[plot.from_vdos]]
+vdos = [ {{ literature = "alqasir2021_graphite", element = "C" }} ]
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy, high temperatures"
+cfg = [""]
+comment = "NIST-JANAF (an evaluation of calorimetry, shown as \
+calculated). Above room temperature the harmonic entropy falls below \
+the measured one as the phonons soften with thermal expansion: phonon \
+spectra from different calculations differ by under 1% above 1000K. This \
+file: +0.3% at 500K, \
+-2.1% at 2000K."
+xmin = 300
+xmax = 3000
+
+[[plot.data]]
+literature = "janaf_c002_graphite_entropy"
+gamma = [2.5e-5, 2.5e-5]
+gamma_reference = "10.1103/PhysRevB.5.4951"
+
 [[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
+comment = "Ueq of the X-ray refinement at 293K, and on request the rise \
+measured by neutron diffraction up to 2150K (Ludsteck) added to it, which \
+is too low as thermal diffuse scattering was not removed. Graphite is \
+very anisotropic (measured U33 about 4.5 times U11 at 293K), and the \
+plot shows only Ueq. C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq \
+at 293K: its displacements along c are too large (U33 0.025 against \
+0.014 Aa^2), as its bending modes near Gamma are too low."
 xmin = 5
-xmax = 1000
-comment = "Ueq of the X-ray refinement at 293K. Graphite is very \
-anisotropic (U33 about 4.5 times U11 at 293K): the README of the \
-material in ncrystal-dataprep compares U11 and U33 separately, also \
-with changes measured up to 2150K."
+xmax = 2200
 
 [[plot.data]]
 literature = "chen1978_graphite"
 element = "C"
 
+[[plot.data]]
+literature = "ludsteck1972_graphite"
+element = "C"
+extra = true
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured spectrum of graphite with tabulated values \
-is known to us: the dispersion plot compares the calculation behind the \
-spectrum with the measured phonons."
+comment = "Measured on the nuclear graphite PGA by inelastic neutron \
+scattering, with the resolution deconvolved. Its low-energy part is too \
+high (its heat capacity is 20 to 30% above the measured Cp at 13 to \
+50K), so the position of the first peak (interlayer modes, 15.3 meV) is \
+the clearest test: 14.5 meV in this file."
+
+[[plot.data]]
+literature = "alqasir2021_graphite"
+element = "C"
 
 [[plot]]
 kind = "dispersion"
@@ -636,7 +867,8 @@ behind the VDOS of {fn} (DFPT, LDA), of their force model and of \
 mp-48. The sample is a powder in the basal plane: its in-plane phonons \
 are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima \
 (the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too \
-long and the interlayer modes much too soft."
+long and the interlayer modes much too soft. The DFPT bending branch is \
+too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
 literature = "nicklow1972_graphite"
@@ -681,7 +913,8 @@ OWN = { 'authors' : [ 'NCrystal developers' ], 'title' : 'Phonons of graphite,'
         ' DFPT calculation for C_sg194_pyrolytic_graphite.ncmat',
         'publication' : 'ncrystal-dataprep (materials/'
         'C_sg194_pyrolytic_graphite)', 'year' : 2026,
-        'url' : 'https://github.com/tkittel/ncrystal-dataprep' }
+        'url' : 'https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/'
+        'materials/C_sg194_pyrolytic_graphite/README.md#own-calculation' }
 
 def export_dispersion():
     # Branches of the candidates with force constants (one series per
@@ -693,9 +926,11 @@ def export_dispersion():
             ( 'dfpt', 'ncrystal_dataprep_dfpt_graphite', OWN,
               'Phonon branches of graphite calculated with phonopy from the'
               ' force constants of a DFPT calculation (Quantum ESPRESSO,'
-              ' LDA, SG15 pseudopotential, cell relaxed in LDA: a = '
+              ' LDA, PAW pseudopotential made with the pslibrary 1.0.0'
+              ' recipe, cell relaxed in LDA: a = '
               f'{d["dfpt"]["cell"][0]:.4f}, c = {d["dfpt"]["cell"][2]:.4f}'
-              ' Aa), the calculation behind the VDOS of the data file',
+              ' Aa), the calculation behind the VDOS of the data file. How'
+              ' it was done: the section Own calculation of the reference',
               { 'terms' : 'Apache-2.0', 'stated_at' :
                 'https://github.com/tkittel/ncrystal-dataprep' } ),
             ( 'nicklow', 'nicklow1972_graphite_model', NICKLOW,
@@ -781,12 +1016,11 @@ def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the data files of the other
     # candidates.
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    ( d / 'datafiles' ).mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
+    compare.export_validation( fn, validation )
     for k in ( 'nicklow', 'mp' ):
         compare.export_datafile( fn.replace( '.ncmat', f'_{k}.ncmat' ) )
     export_dispersion()
+    datalib_more()
     T, cp = produce.desorbo()
     compare.export_literature(
         'desorbo1953_graphite', ref(
@@ -821,11 +1055,164 @@ def datalib():
         'msd', [ { 'temperatures_K' : [ 293.0 ], 'msd_AA2' : [ round(
             produce.ueq(), 5 ) ] } ] )
 
+def datalib_more():
+    # Literature data added for the heat capacity above room temperature,
+    # the entropy, the displacements above room temperature and the VDOS.
+    def r4( x ):
+        return [ float( f'{v:.4g}' ) for v in x ]
+    janaf_ref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+                  ' Thermochemical Tables, Fourth Edition, table C-002'
+                  ' (carbon, graphite)', 'publication' : 'Journal of Physical'
+                  ' and Chemical Reference Data, Monograph 9 (1998)',
+                  'year' : 1998, 'doi' : '10.18434/T42S31' }
+    jT, jcp, jS = compare.janaf( 'C-002', tmin = 300, tmax = 3000 )
+    jT, jcp, jS = jT[1:], jcp[1:], jS[1:]   # from 350K (300K: DeSorbo)
+    behind = ( ' Above 298.15 K the table rests on drop calorimetry (McDonald'
+               ' 1965, 341 to 1723 K, and West and Ishihara 1965, 1191 to 2576'
+               ' K) and pulse heating (Cezairliyan and Righini 1975, 1500 to'
+               ' 3000 K), with a stated uncertainty of Cp of 3% to 2000 K and'
+               ' 3 to 5% above. An evaluation, so shown as calculated.' )
+    compare.export_literature(
+        'janaf_c002_graphite', janaf_ref, 'Heat capacity of graphite from 350'
+        ' to 3000 K, from table C-002 of NIST-JANAF.' + behind,
+        'heat_capacity', [ { 'temperatures_K' : r4( jT ),
+                             'cp_J_per_K_mol' : r4( jcp ) } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_c002_graphite_entropy', janaf_ref, 'Entropy of graphite from'
+        ' 350 to 3000 K, from table C-002 of NIST-JANAF, with S(298.15 K) ='
+        ' 5.740 J/(K mol) from CODATA, based on the heat capacity of DeSorbo'
+        ' and Tyler (1953) from 13 to 300 K.' + behind, 'entropy',
+        [ { 'temperatures_K' : r4( jT ), 's_J_per_K_mol' : r4( jS ) } ],
+        calculated = True )
+    T, _, S = desorbo_smooth()
+    m = T >= 50
+    compare.export_literature(
+        'desorbo1953_graphite_entropy', ref(
+            [ 'W.DeSorbo', 'W.W.Tyler' ], 'The specific heat of graphite from'
+            ' 13 to 300 K', 'Journal of Chemical Physics 21 (1953)'
+            ' 1660-1663', 1953, '10.1063/1.1698640' ),
+        'Entropy of high-purity polycrystalline Acheson graphite (grade CS),'
+        ' from the smooth curve through the measured specific heats, as in'
+        ' Table II of the publication, converted with 1 cal = 4.184 J.'
+        ' S(298.16 K) = 1.372(5) cal/(K mol), of which 0.004 is extrapolated'
+        ' below 13 K. Only from 50 K: below, that extrapolation is more than'
+        ' 6% of the entropy.', 'entropy',
+        [ { 'temperatures_K' : [ float( x ) for x in T[m] ],
+            's_J_per_K_mol' : r4( S[m] ) } ] )
+    t, c, u = picard()
+    compare.export_literature(
+        'picard2006_graphite', { 'authors' : [ 'S.Picard', 'D.T.Burns',
+                                               'P.Roger' ],
+                                 'title' : 'Measurement of the specific heat'
+                                 ' capacity of graphite', 'publication' :
+                                 'Rapport BIPM-2006/01 (2006)', 'year' : 2006,
+                                 'url' : 'https://www.bipm.org/utils/common/'
+                                 'pdf/rapportBIPM/RapportBIPM-2006-01.pdf' },
+        'Specific heat of ultra-pure polycrystalline graphite (Carbone'
+        ' Lorraine, 1.78 g/cm3) measured by adiabatic calorimetry from 292 to'
+        ' 298 K, corrected for impurities: the linear fit of Eq. (17) of the'
+        ' report at its ends and middle, with its standard uncertainty (0.1%).'
+        ' It lies 1.5% above DeSorbo and Tyler: graphites differ by about'
+        ' that much at room temperature (Table 5 of the report).',
+        'heat_capacity', [ { 'temperatures_K' : [ float( x ) for x in t ],
+                             'cp_J_per_K_mol' : r4( c ),
+                             'cp_err_J_per_K_mol' : r4( u ) } ] )
+    pv = pavlov()
+    t = np.concatenate( [ pv['A1'][0], pv['A2'][0] ] )
+    c = np.concatenate( [ pv['A1'][1], pv['A2'][1] ] )
+    o = np.argsort( t, kind = 'stable' )
+    compare.export_literature(
+        'pavlov2020_graphite', ref(
+            [ 'T.R.Pavlov', 'M.Lestak', 'M.R.Wenman', 'L.Vlahovic',
+              'D.Robba', 'A.Cambriani', 'D.Staicu', 'E.Dahms',
+              'M.Ernstberger', 'M.Brown', 'M.R.Bradford', 'R.J.M.Konings',
+              'R.W.Grimes' ], 'Examining the thermal properties of'
+            ' unirradiated nuclear grade graphite between 750 and 2500 K',
+            'Journal of Nuclear Materials 538 (2020) 152176', 2020,
+            '10.1016/j.jnucmat.2020.152176' ),
+        'Specific heat of unirradiated IM1-24 nuclear graphite (Gilsocarbon'
+        ' filler) measured by continuous wave laser surface heating from 1647'
+        ' to 2488 K, in two orthogonal directions of the sample (Tables A1'
+        ' and A2 of the publication, no difference between them), converted'
+        ' from J/(kg K) with 12.011 g/mol. Uncertainty 20% at two standard'
+        ' deviations (shown as 10%). Left out: the specific heats of Tables'
+        ' A3 and A4, which come from a model.', 'heat_capacity',
+        [ { 'temperatures_K' : [ float( x ) for x in t[o] ],
+            'cp_J_per_K_mol' : r4( c[o] ),
+            'cp_err_J_per_K_mol' : r4( 0.1 * c[o] ) } ] )
+    t, c = razouk()
+    compare.export_literature(
+        'razouk2021_graphite', ref(
+            [ 'R.Razouk', 'O.Beaumont', 'J.Hameury', 'B.Hay' ], 'Towards'
+            ' accurate measurements of specific heat of solids by drop'
+            ' calorimetry up to 3000 C', 'Thermal Science and Engineering'
+            ' Progress 26 (2021) 101130', 2021, '10.1016/j.tsep.2021.101130' ),
+        'Specific heat of the isotropic graphite IG210 from 1277 to 2877 K:'
+        ' the derivative of a fit to enthalpy increments measured by drop'
+        ' calorimetry (Table 10 of the publication), digitised from Fig. 9'
+        ' (marker centres from the vector graphics), converted from J/(g K)'
+        ' with 12.011 g/mol. The fit makes the points a straight line.'
+        ' Stated uncertainty: below 5%, taken as 5%.', 'heat_capacity',
+        [ { 'temperatures_K' : r4( t ), 'cp_J_per_K_mol' : r4( c ),
+            'cp_err_J_per_K_mol' : r4( 0.05 * c ) } ],
+        internal_note = 'Digitised by a script, see'
+        ' input/razouk2021_fig9.csv of the C_sg194_pyrolytic_graphite'
+        ' material.' )
+    E, g = alqasir()
+    compare.export_literature(
+        'alqasir2021_graphite', ref(
+            [ 'I.I.Al-Qasir', 'Y.Q.Cheng', 'J.Lin', 'A.A.Campbell', 'G.Sala',
+              'K.Ramic', 'F.F.Islam', 'A.Qteish', 'B.J.Marsden',
+              'D.L.Abernathy', 'M.B.Stone' ], 'Neutron thermalization in'
+            ' nuclear graphite: A modern story of a classic moderator',
+            'Annals of Nuclear Energy 161 (2021) 108437', 2021,
+            '10.1016/j.anucene.2021.108437' ),
+        'Phonon density of states of the nuclear graphite PGA (1.70 g/cm3)'
+        ' at room temperature from inelastic neutron scattering (ARCS,'
+        ' incident energies 30, 130 and 300 meV), corrected for multiphonon'
+        ' and multiple scattering, with the instrument resolution'
+        ' deconvolved, in the incoherent approximation. Graphite has one'
+        ' element, so this is its VDOS. Digitised from Fig. 4 of the'
+        ' publication (the PGA series, drawn on top of the G347A one, which'
+        ' agrees with it except at 110 to 150 meV). Its low-energy part is'
+        ' too high for a VDOS: the heat capacity it gives is 20 to 30% above'
+        ' the calorimetric one at 13 to 50 K.', 'dos',
+        [ { 'temperature_K' : 296.0, 'energy_meV' : r4( E ),
+            'dos' : r4( g ) } ],
+        internal_note = 'Digitised by a script from the page image of the'
+        ' author manuscript, see input/alqasir2021_fig4.csv of the'
+        ' C_sg194_pyrolytic_graphite material.' )
+    x = produce.ueq()
+    rows = [ r for r in ludsteck() if r[0] == 300 ]
+    compare.export_literature(
+        'ludsteck1972_graphite', ref(
+            [ 'A.Ludsteck' ], 'Bestimmung der Aenderung der Gitterkonstanten'
+            ' und des anisotropen Debye-Waller-Faktors von Graphit mittels'
+            ' Neutronenbeugung im Temperaturbereich von 25 C bis 1850 C',
+            'Acta Crystallographica A28 (1972) 59-65', 1972,
+            '10.1107/S0567739472000130' ),
+        'Mean squared displacement of C in polycrystalline Iso-AMT graphite'
+        ' at 1150, 1750 and 2150 K: Ueq at 293 K of the X-ray refinement of'
+        ' Chen, Trucano and Stewart (1977) plus the rise from 300 K measured'
+        ' by neutron diffraction (002, 004 and 110 reflections), (2 dU11 +'
+        ' dU33)/3, from the effective Debye temperatures of Table 1 of the'
+        ' publication (with its Debye model), uncertainties from their'
+        ' extremes. The thermal diffuse scattering under the reflections is'
+        ' not removed, which lowers the measured rise by an unknown amount.',
+        'msd', [ { 'temperatures_K' : [ r[1] for r in rows ],
+                   'msd_AA2' : r4( [ x + ( 2 * r[5] + r[2] ) / 3
+                                     for r in rows ] ),
+                   'msd_err_AA2' : r4( [ 0.5 * ( ( 2 * ( r[7] - r[6] )
+                                                   + r[4] - r[3] ) / 3 )
+                                         for r in rows ] ) } ] )
+
 def main():
     structures()
     check_uij()
     plot_vdos()
     plot_heatcapacity()
+    plot_entropy()
     plot_msd()
     plot_dispersion()
     plot_exfor()
