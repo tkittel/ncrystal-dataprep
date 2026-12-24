@@ -3,20 +3,49 @@
 ## Summary
 
 - **Cell corrected**: c=3.0519 instead of 3.0159 Aa (a misprint in Table 1
-  of the cited paper, copied by COD 9007534). a=4.6213 Aa is kept. Volume +1.2%,
-  density from 3.212 to 3.175 g/cm3, Bragg edges of reflections with l>0
-  up to 1.2% longer in wavelength (e.g. (101) from 5.051 to 5.093 Aa).
+  of the cited paper, copied by COD 9007534). a=4.6213 Aa is kept. Volume
+  +1.2%, density from 3.212 to 3.175 g/cm3, Bragg edges of reflections with
+  l>0 up to 1.2% longer in wavelength (e.g. (101) from 5.051 to 5.093 Aa).
 - **uij added** for both sites: shapes of the displacements at 293K from
   phonondb (PBEsol phonons of mp-1249). The single crystal neutron uij of
-  Vidal-Valat et al. (1979) have the same shapes.
+  Vidal-Valat et al. (1979) at 300K have the same shapes.
 - F listed at (.3028,.3028,0) as in the CIF, instead of (.1972,.8028,1/2).
 - Header: notes the cell fix, adds journal and mineral name, drops the
-  dead phonondb address and the tool name, keeps the "also compatible"
-  entries (checked).
-- VDOS curves unchanged (checked against phonondb, JANAF heat capacities,
-  measured msd and the single crystal cross sections of Barker et al.
-  2008).
-- The file name misspells Fluoride. It is kept (renaming needs aliases).
+  dead phonondb address, the tool name and COD 1526229 (a structure at 1.7
+  GPa) from the compatible list, and gives the heat capacity and msd of
+  the VDOS against measurements.
+- **VDOS curves unchanged** in `results/` (phonondb 2018 and OCLIMAX).
+  Too soft at low energies: Cv is 9 to 11% above the measured Cp of Todd
+  (1949) from 54 to 80K, and S(298K) 2.6% above it.
+- **Proposed** (`output/MgF2_sg136_MagnesiumFlouride.ncmat`): the VDOS of
+  the force constants of the Materials Project (mp-1249, pheasy), the
+  least bad candidate. Closest to the measured entropy (S(298K) -0.2%)
+  and dispersion (mean -0.6%), heat capacity +1 to +4% from 54 to 115K
+  and -1.5% at 296K, single crystal cross sections at 293K between the
+  two kinds of measurement (0.45 to 2 nm: within 4% of the monochromatic
+  data, 1% above to 7% below the time of flight data, which are 3 to 8%
+  above the former), msd at 300K F +8% and Mg +24% against neutron diffraction, F
+  +3% and Mg -1% against lattice dynamics fitted to the measured phonons.
+  Against: no Born charges (no LO-TO splitting), the soft [110] shear
+  wave 34% too fast, and cross sections at 373 and 523K 3 to 6% low above
+  1 nm (4.4.7: 0 to 4%).
+- **Own DFPT** (LDA, semicore Mg, with Born charges,
+  `output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat`, extra file): best
+  sound velocities (0 to +6%) and LO-TO splitting, but at its relaxed
+  volume (2.5% below the measured one) Cv is 2 to 3% above Cp at 54 to
+  80K and 2 to 3% below it above 150K, S(298K) is 2.2% low, and its
+  single crystal cross sections are within 1% of the Materials Project
+  at 293K and 1% further from the data at 373 and 523K. Not proposed.
+- All candidates share one limitation: at 77K the measured cross section
+  above 0.3 nm is 25 to 32% below them. The coherent inelastic scattering
+  is treated in the incoherent approximation, which overestimates it for
+  neutrons slower than sound.
+- **New validation data**: Cp (Todd 1949), S(298K), msd at 52 and 300K
+  (Vidal-Valat et al. 1979, Vidal et al. 1981, Baur 1976, lattice dynamics
+  of Galtier), single crystal cross sections at 77 to 523K (Barker et al.
+  2008, digitised), zone centre frequencies and sound velocities (Almairac
+  and Benoit 1974, README only) and their measured dispersion (Fig. 4,
+  digitised).
 
 ## Review of the existing file
 
@@ -31,7 +60,7 @@ of MgF2:
 | NBS Circular 539 vol. IV (1955), 27C | 4.623 | 3.052 | 0.6602 | |
 | COD 9007434 (Baur 1956) | 4.625 | 3.052 | 0.6599 | 0.303 |
 | COD 9009075 (Wyckoff 1963) | 4.623 | 3.052 | 0.6602 | 0.303 |
-| COD 1526229 (Haines et al. 2001) | 4.5967 | 3.0376 | 0.6608 | 0.3018 |
+| COD 1526229 (Haines et al. 2001, 1.7 GPa) | 4.5967 | 3.0376 | 0.6608 | 0.3018 |
 | Baur 1976, X-ray | 4.6213 | 3.0519 | 0.6604 | 0.30293 |
 | Vidal et al. 1981, X-ray, 300K | 4.628 | 3.045 | 0.6580 | 0.3032 |
 | Simoni et al. 2025, neutron, sintered, RT | 4.6389 | 3.0420 | 0.6558 | 0.3024 |
@@ -51,9 +80,10 @@ of MgF2:
 4. Simoni et al. 2025 (Rietveld of neutron powder data) give a density of
    3.17 g/cm3 for their MgF2.
 
-COD 1526229 (high pressure study, no pressure given in the entry) has a
-cell 0.5% smaller than the others. It is kept in the "also compatible"
-list, as are mp-1249 and the two COD entries with c=3.052.
+COD 1526229 (Haines et al. 2001) is their refinement at 1.7 GPa (Table
+I of the paper, not stated in the entry), hence its cell 0.5% smaller
+than the others: dropped from the "also compatible" list. mp-1249 and the
+two COD entries with c=3.052 stay.
 
 Other header points: the phase range 0 to 1536K agrees with NIST-JANAF
 (melting at 1536K). The phonondb address
@@ -69,25 +99,60 @@ longer exists.
   https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5.
   The repository has moved to UUID addresses, so `scripts/fetch.py` has
   its own fetch for it (see Open issues).
-- NIST-JANAF table F-072 (MgF2, crystal), Cp per mol of MgF2.
+- Materials Project force constants of mp-1249 (VASP, PBE, fitted with
+  pheasy on a 3x3x4 supercell, no Born charges, CC BY 4.0), fetched with
+  its API (`fetch.mp_force_constants`).
+- NIST-JANAF table F-072 (MgF2, crystal), Cp and S per mol of MgF2. Its
+  values below 298K come from Todd (1949).
+- S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115, Table I: Cp of a MgF2
+  powder from 54 to 296K, adiabatic calorimetry, accuracy 0.3%, and the
+  entropy at 298.16K, 13.68(7) cal/(K mol), of which 0.54 is extrapolated
+  below 51K (`input/todd1949_table1.csv`).
+- G. Vidal-Valat, J.-P. Vidal, C. M. E. Zeyen, K. Kurki-Suonio, Acta
+  Cryst. B 35 (1979) 1584: single crystal neutron diffraction (D9, ILL) at
+  300 and 52K, Tables 3 and 4 (uij, x, extinction for three extinction
+  models) and Table 9 (principal msd, with the X-ray values of Niederauer
+  and Gottlicher 1970 and Baur and Khan 1971, and the lattice dynamics of
+  Galtier 1978) (`input/vidalvalat1979_*.csv`). Extinction is strong (y
+  down to 0.47), and the Ueq depend on its model: their model (1), the
+  authors' result (with a third of the model range in its errors),
+  gives the largest values, model (3) (as good a fit) 5 to 14% less,
+  model (2) (rejected, worst fit) 18 to 77% less. Thermal diffuse
+  scattering is negligible there (0.01%).
+- J. P. Vidal, G. Vidal-Valat, M. Galtier, K. Kurki-Suonio, Acta Cryst. A
+  37 (1981) 826, Table 2: X-ray uij at 300K (values typed into
+  `scripts/plots.py`).
+- W. H. Baur, Acta Cryst. B 32 (1976) 2200, Table 4: X-ray beta at room
+  temperature (typed into `scripts/plots.py`).
+- J. G. Barker, D. F. R. Mildner, J. A. Rodriguez, P. Thiyagarajan, J.
+  Appl. Cryst. 41 (2008) 1003: total cross sections of single crystals,
+  Fig. 2 (time of flight, 293 and 77K) and Fig. 3 (monochromatic beams,
+  77, 293, 373 and 523K), digitised (`input/barker2008_fig*.csv`, see
+  Digitising). Table 3 gives the mean Sigma/lambda above 0.8 nm, A =
+  6.32(13) (293K) and 1.49(7) 1/(m nm) (77K), and Table 2 N = 3.071 MgF2
+  per barn and metre.
+- R. Almairac, C. Benoit, J. Phys. C 7 (1974) 2614, Table 4 (zone centre
+  frequencies: Raman, infrared, neutron) and Table 5 (sound velocities:
+  ultrasonic, neutron) (`input/almairac1974_table*.csv`), and Fig. 4
+  (measured dispersion at room temperature, with the points of Kahn et al.
+  1968, digitised: `input/almairac1974_fig4.csv`, see Digitising).
 - EXFOR 21660011 and 21660023: L. Koester, K. Knopf, W. Waschkowski, Z.
-  Phys. A 292, 95 (1979), MgF2 powder, per formula unit. A full search of
+  Phys. A 292 (1979) 95, MgF2 powder, per formula unit. A full search of
   the EXFOR JSON for Mg and F compound targets found no other MgF2 total
   cross sections.
 - H. E. Swanson, R. K. Fuyat, G. M. Ugrinic, NBS Circular 539, vol. IV, 33
   (1955), https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v4.pdf
-- M. Simoni et al., "Thermal neutron cross sections of aluminum and
-  magnesium fluorides and quantum kinetic energy of fluorine", J. Chem.
-  Phys. 163, 164503 (2025), https://doi.org/10.1063/5.0294270 (CC BY-NC-ND):
-  cell (Table II) and msd of F from 10 to 370K (Table VI, values typed into
-  `scripts/plots.py`). Their cross sections are only in figures (not used).
+- Left out: M. Simoni et al., J. Chem. Phys. 163 (2025) 164503
+  (https://doi.org/10.1063/5.0294270): their msd of F (Table VI) is from
+  Rietveld refinements of a sintered MgF2-AlF3 composite, and the table
+  does not say which phase. Their cell (Table II) is in the table above.
 
 ## Structure
 
 COD 9007534 with c=3.0519 Aa, F at (.3028,.3028,0) as in the CIF. The
 Bragg cross sections of the new file agree with those of the entries with
-c=3.052 (COD 9007434, 9009075), and the old file stands out at the
-reflections with l>0:
+c=3.052 (COD 9007434, 9009075, mean difference 0.96%, 1.0% for mp-1249),
+and the old file stands out at the reflections with l>0 (1.85%):
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -99,21 +164,27 @@ imaginary modes (`scripts/phonons.py`):
 | --- | --- | --- | --- | --- | --- |
 | F (.3028,.3028,0) | 0.00955 | 0.007054 | -0.003984 | 0.0135 [1-10], 0.0071 [001], 0.0056 [110] | 0.91 |
 | Mg (0,0,0) | 0.006431 | 0.004991 | -0.0005882 | 0.0070 [1-10], 0.0058 [110], 0.0050 [001] | 0.34 |
-| F, neutron (Vidal et al. 1981) | 0.0087(2) | 0.0062(2) | -0.0034(2) | 0.0121 [1-10], 0.0062 [001], 0.0053 [110] | 0.86 |
-| Mg, neutron (Vidal et al. 1981) | 0.0053(3) | 0.0036(3) | -0.0004(2) | 0.0057 [1-10], 0.0049 [110], 0.0036 [001] | 0.44 |
+| F, neutron, 300K (Vidal-Valat et al. 1979) | 0.0087(2) | 0.0062(2) | -0.0034(2) | 0.0121 [1-10], 0.0062 [001], 0.0053 [110] | 0.86 |
+| Mg, neutron, 300K | 0.0053(3) | 0.0036(3) | -0.0004(2) | 0.0057 [1-10], 0.0049 [110], 0.0036 [001] | 0.44 |
+| F, neutron, 52K | 0.0041(2) | 0.0030(2) | -0.0005(2) | 0.0046 [1-10], 0.0036 [110], 0.0030 [001] | 0.43 |
+| Mg, neutron, 52K | 0.0023(3) | 0.0020(3) | +0.0003(2) | 0.0026 [110], 0.0020 [1-10], 0.0020 [001] | 0.27 |
 | F, COD 9007534 (X-ray) | 0.01287 | 0.01101 | -0.00281 | 0.0157 [1-10], 0.0110 [001], 0.0101 [110] | 0.46 |
 | Mg, COD 9007534 (X-ray) | 0.00844 | 0.00751 | -0.00065 | 0.0091 [1-10], 0.0078 [110], 0.0075 [001] | 0.19 |
 
 Both sites are well above `matutils.ANISO_THRESHOLD` (0.05). F moves most
 perpendicular to its short (apical) bond to Mg along [110]. The single
-crystal neutron uij of Vidal-Valat et al. (1979, quoted in Table 2 of
-Vidal et al. 1981, whose X-ray uij at 300K agree with them) have the same
-shapes: eigenvalues over Ueq 1.54, 0.79, 0.67 for F (phonondb 1.55, 0.81,
-0.64) and 1.21, 1.04, 0.76 for Mg (1.18, 0.97, 0.84), with the same sign of
-U12. The lattice dynamics of the same paper (shell model fitted to
+crystal neutron uij of Vidal-Valat et al. (1979) at 300K (also in Table 2
+of Vidal et al. 1981, whose X-ray uij at 300K agree with them) have the
+same shapes: eigenvalues over Ueq 1.54, 0.79, 0.67 for F (phonondb 1.55,
+0.81, 0.64) and 1.21, 1.04, 0.76 for Mg (1.18, 0.97, 0.84), with the same
+sign of U12. At 52K the measured shapes are much rounder (F 1.24, 0.97,
+0.81, Mg U12 of the other sign), as zero point motion is nearly isotropic.
+NCrystal uses one shape at all temperatures, so the 293K shape of the file
+exaggerates the anisotropy at low temperatures, a limitation of the
+format. The lattice dynamics in Vidal et al. (1981, shell model fitted to
 inelastic neutron data) gives Mg 0.0066, 0.0046, -0.0006 and F 0.0065,
-0.0068, -0.0034 Aa^2 (U11, U33, U12, the text of its appendix prints +0.0006
-for Mg U12).
+0.0068, -0.0034 Aa^2 (U11, U33, U12, the text of its appendix prints
++0.0006 for Mg U12).
 
 The uij of COD 9007534 come from the beta of Table 1 of Baur and Khan
 (1971), a re-refinement of hk0 film data (49 reflections, R=6.2%): only
@@ -123,137 +194,363 @@ Baur (1976) refined isotropic ellipsoids (F U11=0.0104, U33=0.0101, U12=0,
 Mg 0.0077, 0.0075, 0) from other X-ray data. Neither can set the shapes,
 so the phonondb shapes are kept.
 The choice hardly matters for cross sections: uij of phonondb, of the CIF,
-or none change the Bragg cross section by at most 0.03 barn/atom (about
+or none change the Bragg cross section by at most 0.035 barn/atom (about
 1%):
 
 ![uij compared](results/plots/uij.svg)
 
 The uij belong to the listed positions: `check_uij` in `scripts/plots.py`
 compares the structure factors of NCrystal (d>0.6 Aa) with an independent
-sum over all 6 atoms with transformed uij. They agree to 2e-8. Listing F
-at (.1972,.8028,1/2) needs U12 negated (with the same uij, F^2(110)
-changes from 1.642 to 1.724 barn).
+sum over all 6 atoms with transformed uij (939 reflections, d>0.5 Aa).
+They agree to 6e-9, while U12 of F negated gives deviations up to 9.
+Listing F at (.1972,.8028,1/2) needs U12 negated.
 
 ## Dynamics
 
-The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry, analysed here with phonopy
-(Born charges included). The file has a little more F weight below 20 meV:
+### Candidates
 
-| | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
-| --- | --- | --- | --- | --- | --- |
-| Mg | 0.00614 | 0.00614 | 0.00595 Aa^2 | 42.06 | 42.44 meV |
-| F | 0.00945 | 0.00891 | 0.00872 Aa^2 | 37.45 | 37.80 meV |
+| Label | VDOS from | File |
+| --- | --- | --- |
+| NCrystal 4.4.7 | phonondb of 2018 (PBEsol) with OCLIMAX (K. Ramic) | `results/` (curves unchanged) |
+| phonondb | phonondb mp-1249 now (PBEsol, Born charges), phonopy | `output/..._phonondb.ncmat` |
+| Materials Project | force constants of mp-1249 (PBE, pheasy, no Born charges), phonopy | `output/MgF2_sg136_MagnesiumFlouride.ncmat` (proposed) |
+| own DFPT | Quantum ESPRESSO, LDA, Born charges (see Own calculation), phonopy | `output/..._dfpt.ncmat` |
 
-(msd from NCrystal for the curves, and directly from phonopy.) The phonopy
-column (mesh 17x17x27) is not converged: extrapolated in 1/mesh (up to
-49x49x73) it gives Mg 0.00613, F 0.00889 Aa^2, so the file's F is 6% high.
+All files have the same structure and uij shapes. The phonopy analysis
+(`scripts/phonons.py`, mesh 17x17x27, no imaginary modes) gives the VDOS,
+the uij, the frequencies at Gamma, the sound velocities (from the
+acoustic branch of the right polarisation at 0.01 1/Aa) and the branches
+along the measured directions.
 
 ![VDOS](results/plots/vdos.svg)
 
-VDOS per principal axis of the displacements (`output/vdos_phonondb.txt`,
-for a future format, the msd from each curve reproduces the eigenvalues of
-phonopy):
+VDOS per principal axis of the displacements of phonondb
+(`output/vdos_phonondb.txt`, for a future format, the msd from each curve
+reproduces the eigenvalues of phonopy):
 
 ![VDOS per axis](results/plots/vdos_axes.svg)
 
-Measured displacements disagree with each other. The single crystal Ueq of
-Vidal et al. (1981) at 300K (neutron: F 0.0079, Mg 0.0047, X-ray: F
-0.0079, Mg 0.0049 Aa^2) are 18% (F) and 22-24% (Mg) below the msd of the
-file at 300K (F 0.0096, Mg 0.0063), those of Baur (1976, X-ray: F 0.0103,
-Mg 0.0076) 9% and 24% above. The msd of F from the Rietveld refinements of
-Simoni et al. (neutron
-diffraction on a sintered MgF2-AlF3 composite, 10 to 370K, Table VI does
-not say which phase) is close to both curves from 200K up: the
-file is 2-3% off at 200 to 280K and 6-8% high at 320 and 370K, the
-phonondb curve 4-9% low at 200 to 280K and within 1% at 320 and 370K
-(0.0089 Aa^2 at 280K: file 0.0091, phonondb 0.0086). Below 200K the
-measured values stay well above the zero point motion, as usual for
-Rietveld displacements. The X-ray Ueq of the COD entries are much larger:
+### Against the measurements
 
-![msd](results/plots/msd.svg)
+Single crystal total cross sections first (what lenses, prisms and
+windows of MgF2 depend on), then Bragg intensities (msd), then the
+thermodynamics and phonons. Ratios are measured over calculated.
 
-The single crystal total cross sections of Barker et al. (2008) test the
-one-phonon scattering directly: above 0.654 nm (twice d(110)) there is no
-Bragg scattering, and Sigma/lambda is about constant. Their mean of
-Sigma/lambda for lambda>=0.8nm (Table 3, A divided by N=3.071 MgF2 per barn
-m of Table 2) is 2.058(42) barn/nm per MgF2 at 293K and 0.485(23) at 77K,
-of which absorption is 0.457. The file gives 1.938 at 293K (0.8 to 2.0 nm,
-6% low) and 0.601 at 77K (0.8 to 1.5 nm, 24% high), the phonondb curves
-1.915 and 0.598. At 293K the model needs about 8% more inelastic
-scattering: a softer, not a stiffer VDOS. Barker et al. find the same with
-a Debye model (610K gives 5.06 instead of 6.32 1/(m nm), 520K fits). Their
-fitted curve (Table 3, eq. 7) is within -8 to +6% of the model from 0.15
-to 1.5 nm at 293K. At 77K the measurement leaves 0.03(2) barn/nm for
-inelastic and incoherent scattering, the model about 0.07 for each, and
-the model is 0.03-0.04 barn/atom above the fit from 0.3 to 1.5 nm. That
-is about the incoherent cross section of Mg (0.08 b, 0.027 barn/atom),
-which is poorly known (0.08(6) b, V. F. Sears, Neutron News 3 (1992) 26):
+| | 4.4.7 | phonondb | Materials Project | own DFPT |
+| --- | --- | --- | --- | --- |
+| 293K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 0.999 / 0.973 | 1.045 / 1.012 | 1.118 / 1.070 | 1.102 / 1.062 |
+| 293K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.930 / 0.948 / 0.990 / 1.045 | 0.954 / 0.964 / 1.003 / 1.057 | 0.986 / 0.987 / 1.023 / 1.076 | 0.989 / 0.994 / 1.032 / 1.087 |
+| 293K, monochromatic, 0.45-0.65 / 0.65-0.9 / 0.9-1.5 / 1.5-2 nm | 0.920 / 0.964 / 0.969 / 0.945 | 0.935 / 0.977 / 0.981 / 0.956 | 0.957 / 0.996 / 0.998 / 0.971 | 0.964 / 1.005 / 1.008 / 0.982 |
+| 373K, monochromatic, same bins | 0.953 / 1.003 / 1.016 / 1.032 | 0.967 / 1.016 / 1.028 / 1.043 | 0.988 / 1.034 / 1.045 / 1.059 | 0.997 / 1.045 / 1.057 / 1.072 |
+| 523K, monochromatic, same bins | 0.834 / 0.914 / 1.000 / 1.040 | 0.846 / 0.925 / 1.011 / 1.051 | 0.862 / 0.940 / 1.026 / 1.065 | 0.870 / 0.950 / 1.038 / 1.078 |
+| 77K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 1.303 / 1.072 | 1.361 / 1.115 | 1.451 / 1.178 | 1.430 / 1.155 |
+| 77K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.685 / 0.673 / 0.743 / 0.816 | 0.698 / 0.679 / 0.748 / 0.820 | 0.714 / 0.688 / 0.755 / 0.827 | 0.709 / 0.685 / 0.753 / 0.825 |
+| Powder, 1.26 and 5.19 eV (Koester) | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 |
+| msd at 300K, Mg / F [Aa^2] (neutron 0.0047(3) / 0.0079(2), Galtier 0.0059 / 0.0083) | 0.0063 / 0.0096 | 0.0063 / 0.0091 | 0.0058 / 0.0086 | 0.0056 / 0.0088 |
+| msd at 52K, Mg / F [Aa^2] (neutron 0.0022(3) / 0.0037(2), Galtier 0.0027 / 0.0037) | 0.0027 / 0.0039 | 0.0027 / 0.0038 | 0.0026 / 0.0037 | 0.0025 / 0.0037 |
+| Cv/Cp - 1 at 54 / 62 / 80 / 115K | +10.8 / +11.1 / +9.2 / +5.4% | +7.4 / +8.1 / +7.0 / +4.0% | +1.2 / +3.1 / +3.8 / +2.3% | +2.4 / +3.1 / +2.0 / -0.8% |
+| Cv/Cp - 1 at 156 / 206 / 256 / 296K | +2.5 / +0.9 / -0.6 / -0.9% | +1.6 / +0.3 / -1.0 / -1.3% | +0.6 / -0.3 / -1.4 / -1.5% | -2.4 / -2.6 / -3.2 / -3.0% |
+| S(298.16K), J/(K mol MgF2) (Todd 57.24(29)) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.15 (-0.2%) | 55.97 (-2.2%) |
+| Sound velocities, 8 waves (ultrasonic) | not known | -0.7 to -4.2% | -6.2 to +5.1%, [110] shear [1-10] +34% | 0.0 to +6.3%, [110] shear [1-10] +6.3% |
+| Gamma, B1g / B1u / Eg (neutron 2.68 / 6.30 / 8.77 THz) | not known | 2.45 / 5.95 / 8.67 | 2.83 / 6.95 / 8.78 | 2.19 / 6.08 / 9.12 |
+| Dispersion, 127 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | -0.6 / 5.4% | +2.5 / 6.4% |
+| Same, 48 points from 1 to 4 THz | not known | +5.3 / 6.8% | -1.8 / 6.7% | +4.2 / 9.3% |
+| LO along a, highest (infrared 18.51 THz) | not known | 18.28 | none (no Born charges) | 19.02 |
 
-![Barker et al. 2008](results/plots/xs_barker.svg)
+The 4.4.7 curves come from an earlier version of the phonondb calculation
+and behave like it, with a little more F weight below 20 meV (msd of F
+6% higher). Sound velocities, Gamma frequencies and branches of 4.4.7 are
+not known (only its VDOS is).
 
-The curves are kept: the cross sections at 293K, the heat capacities and
-the msd of Simoni et al. favour neither a stiffer VDOS (as the Ueq of
-Vidal et al. would need) nor the phonondb curves. The file
-`output/MgF2_sg136_MagnesiumFlouride.ncmat` has the phonondb curves
-instead, for comparison.
+Notes on the comparison:
 
-## Validation
+- At 293K the two kinds of measurement of Barker et al. differ: the time
+  of flight data (SAND) have A = 6.32(13), the monochromatic ones about
+  5.8 1/(m nm) above 0.8 nm (squares of Fig. 3, scatter 5.1 to 6.3). The
+  candidates are between them (Sigma/lambda at 1 nm: 4.4.7 6.15,
+  phonondb 6.07, Materials Project 5.97, own DFPT 5.91 1/(m nm)). For 50
+  mm of MgF2 at 1 nm and 293K this is a transmission of 0.735, 0.738,
+  0.742 and 0.744, against 0.729 (time of flight) and 0.74 to 0.76
+  (monochromatic). At 77K all give 0.910 to 0.912.
+- Thermal neutrons (time of flight, 0.1-0.3 nm): at 293K 4.4.7 is within 3%
+  of the data, phonondb 1 to 5%, the own DFPT 6 to 10% and the Materials
+  Project 7 to 12% below them. At 77K the data are 7 to 45% above all
+  curves. Barker et al. saw no Bragg dips and fit this part with an extra
+  lambda^-4 term meant for anharmonic effects in the Debye-Waller factor.
+  The cause is not clear (unresolved Bragg dips in the coarse 0.03 nm bins
+  at 77K are possible), so these wavelengths weigh less than the cold ones.
+- At 77K absorption alone (1.40 1/(m nm) at 1 nm, dotted line) is close to
+  the measured 1.49(7). The curves add 0.37 more (at 1.5 nm: incoherent
+  elastic of Mg 0.17, inelastic 0.21), the measurements 0.09(7). The
+  incoherent approximation for the coherent inelastic scattering is the
+  likely cause, as one-phonon coherent scattering of neutrons slower than
+  sound (below 0.05 to 0.15 nm^-1 in velocity, here all of them) is
+  nearly forbidden. The incoherent cross section of Mg (0.08(6) b) is
+  also poorly known. This is shared by all candidates.
+- At 523K the measured Sigma/lambda is flat from 0.6 to 1.6 nm, while all
+  curves fall with the wavelength: 14 to 16% above the data at 0.45-0.65
+  nm, 4 to 7% below at 1.5-2 nm.
+- The msd measured by diffraction scatter far more than the candidates
+  differ: at 300K from 0.0047 (neutron, strong extinction) to 0.0082 Aa^2
+  (old X-ray film data) for Mg. The lattice dynamics of Galtier (1978,
+  fitted to the measured phonons) is closest to the Materials Project
+  (Mg -1%, F +3%) and the own DFPT (Mg -5%, F +5%). For Bragg intensities
+  the differences between candidates are small: the powder Bragg cross
+  section of the Materials Project is 0.4 to 0.9% above 4.4.7 from 3 to
+  6.5 Aa at 293K, 1 to 3% from 1.5 to 3 Aa, and 3 to 9% from 0.6 to 1.5
+  Aa. The own DFPT is within 0.3% of the Materials Project there.
+- Heat capacity: Cv must stay below Cp, by about 1% at 300K (Cp-Cv) and less
+  below. 4.4.7 and phonondb are too soft below 150K. The Materials Project
+  is 1 to 4% above Cp from 54 to 115K, still too soft, but by much less. The
+  own DFPT is 2 to 3% above Cp from 54 to 80K and 2 to 3% below it above
+  150K (too stiff there). JANAF (from Todd below 298K) gives the same
+  (`thermo.svg`).
+- Sound velocities: phonondb is 1 to 4% soft in all eight waves, the
+  Materials Project has the soft shear wave along [110] (2.81 km/s,
+  polarised along [1-10], set by C11-C12) 34% too fast and the others
+  within -6 to +5%, the own DFPT all within 0 to +6%.
+- Dispersion (Almairac and Benoit, room temperature): the nearest branch
+  is an optimistic match, but the trend is clear. phonondb is 4 to 5%
+  soft, the own DFPT 2 to 4% stiff on average (with the B1g branch 20%
+  low), the Materials Project within 1 to 2%. The lowest branch along
+  Gamma-M (Sigma3, the [110] shear wave) is above the measured points in
+  the Materials Project, as its sound velocity.
+- Own DFPT: at its relaxed volume (2.5% below the measured one) the modes
+  above 8 THz are 1 to 7% stiff and the soft B1g mode (2.19 THz, measured
+  2.68 to 2.76) 20% low: the B1g mode of rutile-type crystals softens under
+  compression. Its Cv is thus 2 to 3% above Cp at 54 to 80K and 2 to 3%
+  below it above 150K, where Cv should be about 1% below. Phonons at the
+  measured volume may fix much of this (not done).
 
-Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
-3). At 100, 200 and 298K the file is +7.0%, +1.1% and -1.0% off, the
-phonondb curves +5.3%, +0.5% and -1.3%. Above, the difference grows with
-Cp-Cv and anharmonicity:
+![Dispersion](results/plots/dispersion.svg)
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-Total cross sections of Koester et al. 1979 (MgF2 powder, divided by 3):
-2.3(1) barn per formula at 0.676 meV (model 2.17, -6%, 1.3 sigma), and
-10.68(3) and 10.71(2) barn at 1.26 and 5.19 eV (model 10.67). The
-temperature is not given (room temperature assumed). Old and new file
-agree there:
+![Heat capacity and entropy against NIST-JANAF](results/plots/thermo.svg)
+
+![msd](results/plots/msd.svg)
+
+![Barker et al. 2008](results/plots/xs_barker.svg)
+
+Powder cross sections of Koester et al. (1979, divided by 3): 10.68(3)
+and 10.71(2) barn per formula at 1.26 and 5.19 eV, within 0.4% of all
+candidates. Their 2.3(1) barn at 0.676 meV is 6 to 9% above the curves,
+but the sample held water (their measured absorption, 0.12 b, is 50%
+above that of MgF2), so it is an extra data set:
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
-Old and new file at 293.15 and 77K: the Bragg edges with l>0 move, the
-rest is unchanged:
+Old and proposed file at 293.15 and 77K: the Bragg edges with l>0 move,
+the inelastic part changes by 1 to 3%:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the validation plot
-definition with the two EXFOR sets, the JANAF Cp per mol of atoms, and the
-phonondb VDOS curves.
+### Choice
+
+No candidate is within the uncertainties everywhere. The Materials
+Project and the own DFPT are close. The Materials Project is the least
+bad (entropy, dispersion, 373 and 523K), and proposed:
+
+- Cross sections: at 293K the time of flight data are 3 to 8% above the
+  monochromatic ones. From 0.65 to 1.5 nm all candidates are between them
+  or within 1% of them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above
+  them. From 0.3 to 0.65 nm all are above both, the Materials Project
+  and the own DFPT by 1 to 4%, 4.4.7 by 5 to 8%. At 373K 4.4.7 is closest (within 5%), the Materials
+  Project within 6%, the own DFPT 7%. At 77K and 523K all are off alike
+  (incoherent approximation, harmonic model). So the cross sections
+  hardly pick a candidate. Bragg intensities differ by under 1% above 3
+  Aa, and by up to 9% from 0.6 to 1.5 Aa (4.4.7 against the others).
+- Heat capacity, where the data are accurate (0.3%): none is within
+  that. Cv/Cp-1 from 54 to 296K: Materials Project +3.9 to -1.5%, own
+  DFPT +3.1 to -3.2% (too low above 150K, where Cp-Cv is under 1%),
+  phonondb +8.1 to -1.3%, 4.4.7 +11.1 to -0.9%. S(298K), within 0.5%:
+  Materials Project -0.2%, own DFPT -2.2%, phonondb +1.4%, 4.4.7 +2.6%.
+- Phonons: the Materials Project fits the dispersion best on average
+  (-0.6%, rms 5.4%). Against it: no LO-TO splitting and the soft [110]
+  shear wave 34% fast (the lowest Gamma-M branch above the measured
+  points), where the own DFPT is within 6%.
+- Shared by all: the coherent inelastic scattering in the incoherent
+  approximation (25 to 32% too much at 77K above 0.3 nm), one uij shape at
+  all temperatures, and no anharmonicity (523K).
+
+Splicing is not needed. Phonons of the own DFPT at the measured volume may
+beat all candidates (stiffer B1g, softer high modes), at about 2 more hours
+of DFPT.
+
+## Own calculation
+
+The phonons of `output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat` come from
+`scripts/dft.py` (slow script, about 2 hours on 4 cores), run with
+`ncdataprep run MgF2_sg136_MagnesiumFlouride --full`:
+
+- Code: Quantum ESPRESSO 7.6 (pw.x, ph.x, q2r.x, ld1.x, conda-forge build,
+  versions in `output/tools_dft.lock`), and phonopy for the analysis.
+- Functional: LDA (Perdew-Zunger). PBEsol (phonondb) is soft against the
+  measurements (Cv 7 to 8% above Cp at 54 to 80K, sound velocities 1 to
+  4% low, B1g and B1u 9 and 6% low), and LDA binds more.
+- Pseudopotentials: scalar relativistic norm-conserving
+  (Troullier-Martins), generated by the script with ld1.x of the same QE
+  from the inputs in it, for the same functional and for the ions (Mg2+,
+  F-). Mg: 2s and 2p semicore states as valence, radii 1.10 bohr, local
+  part from the all-electron potential (radius 1.0 bohr). F: 2s and 2p,
+  radii 1.10 and 1.20 bohr, local radius 1.1 bohr. Checks with ld1.x
+  test configurations: excitation energies within 0.9 and 5.9 mRy (Mg)
+  and 2.4, 0.6 and 0.04 mRy (F) of the all-electron ones. Valence-only Mg
+  (3s, 3p, with a nonlinear core correction) was rejected: the pressure
+  at the measured cell went from -33 to -66 kbar with its radii. With
+  semicore Mg, three Mg and three F radii sets give -20 to -37 kbar, a
+  spread of about 0.5% in volume.
+- Convergence of the relaxation (SCF at the measured cell): pressure
+  -34.3, -27.4 and -26.4 kbar at 200, 300 and 400 Ry, so 400 Ry (about 1
+  kbar, 0.1% in volume). k-grids 3x3x5, 4x4x6 and 6x6x9 give the same
+  pressure to 0.01 kbar, so 3x3x5.
+- Convergence of the phonons (at the relaxed cell, forces after moving
+  one F by 0.01 Aa, which give a column of force constants): 150 Ry is
+  within 0.4% of 200 Ry (largest force), 120 Ry 1.8%, so 150 Ry. A 2x2x3
+  k-grid is 3% off 3x3x5, so 3x3x5. Dielectric tensor at 150 Ry: 2.016
+  and 2.049 (3x3x5), 2.021 and 2.065 (2x2x3).
+- Cell: relaxed (vc-relax, cell and positions, 400 Ry, residual pressure
+  under 0.1 kbar): a = 4.5775, c = 3.0338 Aa, 0.95% and 0.59% below the
+  measured cell at room temperature (Baur and Khan 1971), 0.8% and 0.3%
+  below the one at 52K (Vidal-Valat et al.), volume 2.5% below. F x =
+  0.30311 (measured 0.3028 and 0.30293).
+- DFPT (150 Ry, at the relaxed cell and positions, tr2_ph 1e-16): q-grid
+  2x2x3 (6 irreducible wave vectors), dielectric tensor (2.016 and 2.049)
+  and Born charges
+  (Mg 1.95 and 2.04, F -0.97 and -1.02 along a and c, with off-diagonal
+  terms 0.03 and 0.19) at Gamma. Before the acoustic sum rule the
+  acoustic modes at Gamma are at 1.0 to 1.06 THz. q2r.x (zasr crystal)
+  and phonopy impose it. Force constants with q2r.x twice: with the dipole
+  part removed (`x.fc`) and without the dielectric data, kept for phonopy
+  (`x_nonac.fc`), which adds the non-analytic term itself from the Born
+  charges and the dielectric tensor. Both, with the SCF input, are in
+  `output/dfpt_fc.tar.xz`.
+- q-grid check: a direct DFPT at A (1/2, 1/2, 1/2, not on the 2x2x3 grid)
+  gives frequencies within 0.8% (rms 0.33%, at most 0.065 THz) of those
+  interpolated from the force constants. A 3x3x4 q-grid at 200 Ry would
+  have taken about a day.
+- Analysis: as for the other candidates (`scripts/phonons.py`), giving
+  `output/vdos_dfpt.txt` and `output/dfpt.json`.
+
+## Validation
+
+`results/datalib/validation/MgF2_sg136_MagnesiumFlouride.toml` (new, for
+the proposed file), with the phonondb and own DFPT files as extra data
+files:
+
+- total_xs, single crystals, time of flight (Barker et al. 2008, Fig. 2,
+  293 and 77K, `bragg=0` curves). Nothing left out.
+- total_xs, single crystals, monochromatic (Fig. 3, closed symbols, 293,
+  373 and 523K, 77K extra). The open symbols of Fig. 3 are the points of
+  Fig. 2.
+- total_xs, powders: Koester et al. 1979 (EXFOR 21660011, 21660023 with
+  water extra). No other MgF2 total cross sections are in EXFOR.
+- heat_capacity: Todd 1949, 54 to 296K. No measurement below 54K was
+  found. NIST-JANAF is from Todd below 298K and is not shown.
+- entropy: Todd 1949, S(298.16K), one point.
+- msd of Mg and of F: Vidal-Valat et al. 1979 (neutrons, 52 and 300K),
+  lattice dynamics of Galtier 1978 (from their Table 9), Vidal et al. 1981
+  and Baur 1976 (X-rays, 300K and room temperature), Baur and Khan 1971
+  (extra, no extinction correction).
+- vdos: no measured phonon spectrum of MgF2 was found.
+- dispersion: Almairac and Benoit 1974 (Fig. 4, room temperature,
+  digitised) against the branches of the Materials Project and of
+  phonondb. The own DFPT branches are compared in this README only.
+- Not in a datalib format, compared in this README only: frequencies at
+  Gamma (Table 4 of Almairac and Benoit), sound velocities (Table 5) and
+  the uij shapes (Vidal-Valat et al.).
+
+## Digitising
+
+Figs. 2 and 3 of Barker et al. (2008) were digitised from the raster
+images of the PDF (250 dpi) by a script, not by eye. Axes were calibrated
+on the frame, grid lines and tick marks (residuals at most 0.005 1/m and
+0.0012 nm). Marker centres were found by template matching of each symbol
+shape (square, disk, diamond, triangle), with the fit lines and the frame
+masked, in passes that mask the markers already found. Overlays of the
+found centres on the figures were checked. Centres are good to about 1.5
+pixels (Fig. 2: 0.003 nm and 0.02 1/m). Fig. 2: 49 points at 293K and 45
+at 77K. Missing are markers hidden by the fit lines or by other markers
+(one at 77K near 0.75 nm, a few at 293K from 0.2 to 0.35 nm). Fig. 3:
+closed symbols only (the open ones are the data of Fig. 2): 13 at 293K, 4
+at 77K, 6 at 373K, 5 at 523K. The triangle at 2.0 nm (523K) is hidden by
+the frame, the lower square at 0.8 nm is good to about 0.1 1/(m nm). As a
+check, the mean Sigma/lambda above 0.8 nm of the Fig. 2 points is 6.32
+(293K) and 1.49 (77K), the A of the text, 6.32(13) and 1.49(7). Error bars
+were not digitised. The headers of `input/barker2008_fig*.csv` give the
+details.
+
+Fig. 4 of Almairac and Benoit (1974) was digitised the same way from the
+page image (250 dpi). Axes were calibrated on the tick marks (residuals
+at most 0.0008 in xi and 0.013 THz). Markers were found by template
+matching with the frame and the line at Gamma masked, then classed as
+filled or open from their interior, and as square or round from their
+corners (filled) or the bulge and length of their sides (open). An
+overlay of the classes on the figure was checked. 132 markers were
+found, centres good to about 1 pixel (0.0015 in xi, 0.015 THz). 12 have
+an unclear shape (`symbol_unsure` in the file), mostly where a curve
+crosses them or on the frame. Markers hidden by others near xi=0 in the
+acoustic branches are missing. The symbols of Kahn et al. differ from
+the others only by a small stroke and are not told apart. Fig. 5 shows
+the same points.
+
+## Upstream errors
+
+- Baur and Khan (1971), Table 1, and COD 9007534: c=3.0159 Aa for
+  c=3.0519 Aa (see the review above).
+- Vidal-Valat et al. (1979), Table 3: U11 of F for model (2) at 300K is
+  printed 0.074(3), for 0.0074 (as in Table 9). Kept as printed in
+  `input/vidalvalat1979_tables3-4.csv`.
+- Vidal-Valat et al. (1979), Table 9, 52K, lattice dynamics of Galtier,
+  Mg: U parallel 0.0027, U perpendicular 0.0024, Uz 0.0023 give a mean of
+  0.0025, not the printed 0.0027, and 1/2(U perpendicular - U parallel)
+  is printed +0.0002, which needs the two swapped. Which entry is wrong is
+  not clear.
 
 ## Open issues
 
-- The single crystal Ueq of Vidal et al. (1981) are 18-25% below the
-  msd of the file, the cross sections of Barker et al. (2008) at 293K 6%
-  above it. The temperature of the neutron data (Vidal-Valat et al. 1979)
-  is not given in the 1981 paper. Measured dispersion (Almairac 1975,
-  Kahn et al. 1968) could test the VDOS further.
+- All candidates overestimate the 77K cross section of single crystals
+  above 0.3 nm by 25 to 32% (the incoherent approximation of the coherent
+  inelastic scattering, and the poorly known incoherent cross section of
+  Mg). Better cold neutron cross sections need a coherent one-phonon
+  model, not another VDOS.
+- The representations of the digitised dispersion are those of the
+  symbols. 12 of 132 symbols are unclear (square or round), and the
+  points of Kahn et al. (1968) are not told apart from the others.
+  Labelling the calculated branches by representation would allow a
+  branch by branch comparison.
 - Renaming the file to MgF2_sg136_MagnesiumFluoride.ncmat (with an alias).
 - The misprint of c (paper and COD 9007534, possibly AMCSD 0009407)
   could be reported.
-- Single crystal transmission at 293 and 77K (Barker et al. 2008) is not
-  in EXFOR, and only in figures (their Figs. 2, 3, 5).
 
 ## References
 
-- W. H. Baur, A. A. Khan, Acta Cryst. B 27, 2133 (1971),
+- W. H. Baur, A. A. Khan, Acta Cryst. B 27 (1971) 2133,
   https://doi.org/10.1107/S0567740871005466
-- W. H. Baur, Acta Cryst. B 32, 2200 (1976),
+- W. H. Baur, Acta Cryst. B 32 (1976) 2200,
   https://doi.org/10.1107/S0567740876007371
-- J. P. Vidal, G. Vidal-Valat, M. Galtier, K. Kurki-Suonio, Acta Cryst. A
-  37, 826 (1981), https://doi.org/10.1107/S0567739481001824 (Table 2: X-ray,
-  neutron and lattice dynamics uij)
-- G. Vidal-Valat, J. P. Vidal, C. M. E. Zeyen, K. Kurki-Suonio, Acta Cryst.
-  B 35, 1584 (1979), https://doi.org/10.1107/S0567740879007184 (not read)
-- J. G. Barker, D. F. R. Mildner, J. A. Rodriguez, P. Thiyagarajan, J.
-  Appl. Cryst. 41, 1003 (2008), https://doi.org/10.1107/S0021889808032858
-- W. H. Baur, Acta Cryst. 9, 515 (1956),
+- W. H. Baur, Acta Cryst. 9 (1956) 515,
   https://doi.org/10.1107/S0365110X56001388
-- J. Haines et al., Phys. Rev. B 64, 134110 (2001),
-  https://doi.org/10.1103/PhysRevB.64.134110
-- L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292, 95 (1979).
+- G. Vidal-Valat, J.-P. Vidal, C. M. E. Zeyen, K. Kurki-Suonio, Acta
+  Cryst. B 35 (1979) 1584, https://doi.org/10.1107/S0567740879007184
+- J. P. Vidal, G. Vidal-Valat, M. Galtier, K. Kurki-Suonio, Acta Cryst. A
+  37 (1981) 826, https://doi.org/10.1107/S0567739481001824
+- J. G. Barker, D. F. R. Mildner, J. A. Rodriguez, P. Thiyagarajan, J.
+  Appl. Cryst. 41 (2008) 1003, https://doi.org/10.1107/S0021889808032858
+- S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115,
+  https://doi.org/10.1021/ja01180a068
+- R. Almairac, C. Benoit, J. Phys. C 7 (1974) 2614,
+  https://doi.org/10.1088/0022-3719/7/15/011
+- R. Kahn, J. P. Trotin, D. Cribier, C. Benoit, Neutron Inelastic
+  Scattering vol. 1 (IAEA, Vienna, 1968) 289 (as cited by Almairac and
+  Benoit)
+- J. Haines, J. M. Leger, F. Gorelli, D. D. Klug, J. S. Tse, Z. Q. Li,
+  Phys. Rev. B 64 (2001) 134110, https://doi.org/10.1103/PhysRevB.64.134110
+- L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292 (1979) 95,
+  https://doi.org/10.1007/BF01434635
+- M. Simoni et al., J. Chem. Phys. 163 (2025) 164503,
+  https://doi.org/10.1063/5.0294270
 - A. Togo, phonondb, mp-1249,
   https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
+- Materials Project, mp-1249,
+  https://www.materialsproject.org/materials/mp-1249

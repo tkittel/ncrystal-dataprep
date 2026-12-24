@@ -1,0 +1,19 @@
+{
+ "id": "baurkhan1971_mgf2_mg",
+ "reference": {
+  "authors": ["W.H.Baur", "A.A.Khan"],
+  "title": "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other rutile-type structures",
+  "publication": "Acta Crystallographica B27 (1971) 2133-2139",
+  "year": 1971,
+  "doi": "10.1107/S0567740871005466"
+ },
+ "origin": "Mean squared displacement (Ubar) of Mg in MgF2 at room temperature, from X-ray diffraction on a single crystal, as given in Table 9 of G. Vidal-Valat et al., Acta Cryst. B35 (1979) 1584 (at 300 K). No correction for extinction.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0],
+   "msd_AA2": [0.0082]
+  }
+ ]
+}

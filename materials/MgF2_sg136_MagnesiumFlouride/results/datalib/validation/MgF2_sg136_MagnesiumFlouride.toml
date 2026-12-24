@@ -1,15 +1,180 @@
-# Validation of MgF2_sg136_MagnesiumFlouride.ncmat against measured total cross sections.
+summary = """
+Magnesium fluoride (MgF2, sellaite, tetragonal, SG-136), stable up to its melting point at 1536K. The structure is the X-ray refinement of Baur and Khan (1971), with c=3.0519Aa (their Table 1 misprints it as 3.0159Aa). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-1249), which agree with neutron diffraction at 300K. The VDOS curves come from the force constants of the Materials Project (mp-1249, PBE), without LO-TO splitting.
+
+Their heat capacity is 1 to 4% above the measured one from 54 to 115K, the entropy at 298K within 0.2%. At room temperature the single crystal cross section for cold neutrons is within 4% of monochromatic data and up to 7% below time of flight data, which are 3 to 8% higher. At 77K it is 25 to 32% too high above 0.3nm, as coherent inelastic scattering is treated in the incoherent approximation. The displacements are above neutron diffraction values (Mg 24%, F 8%), close to lattice dynamics fitted to measured phonons.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of MgF2_sg136_MagnesiumFlouride.ncmat against the total cross
+# sections of single crystals and powders, the heat capacity, the entropy,
+# the displacements from neutron and X-ray diffraction and the phonon
+# dispersion.
+
+[[datafile]]
+file = "MgF2_sg136_MagnesiumFlouride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, with Born charges), for comparison: as the curves of NCrystal 4.4.7, which come from an earlier version of the same calculation, its heat capacity is 7 to 8% above the measured one from 54 to 80K, as the calculated acoustic and low optical phonons are 1 to 11% softer than measured."
+extra = true
+
+[[datafile]]
+file = "MgF2_sg136_MagnesiumFlouride_dfpt.ncmat"
+label = "DFPT (LDA)"
+reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with the non-analytic term), for comparison: its sound velocities are within 0 to 6% of the measured ones (the soft shear wave along [110] 6% fast, in MgF2_sg136_MagnesiumFlouride.ncmat 34%), but at its relaxed volume, 2.5% below the measured one, the soft B1g mode is 20% low, the next two 4 to 5% low and the modes above 8 THz 1 to 7% high, so its heat capacity is 2 to 3% above the measured one from 54 to 80K and 2 to 3% below it above 150K, and its entropy at 298K is 2.2% low. Its cross sections and displacements are close to those of MgF2_sg136_MagnesiumFlouride.ncmat."
+extra = true
 
 [[plot]]
 kind = "total_xs"
-cfg = ["", "temp=77K"]
+title = "single crystals, 293K and 77K, time of flight"
+cfg = ["bragg=0", "temp=77K;bragg=0"]
+comment = "Time of flight transmission of single crystals (Barker et al., digitised): compare them with the curves without Bragg scattering. At 77K the measured cross section above 0.3 nm is about 30% below the curve: the curves treat coherent inelastic scattering in the incoherent approximation, which overestimates it for neutrons slower than sound. Below 0.2 nm the measurements include some Bragg scattering of the crystals."
+xmin = 2e-4
+xmax = 0.1
 
 [[plot.data]]
-exfor = "21660023"
+literature = "barker2008_mgf2_tof"
 divide_by = 3
-note = "powder"
+note = "single crystal"
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals, 77K to 523K, monochromatic"
+cfg = ["bragg=0", "temp=373K;bragg=0", "temp=523K;bragg=0"]
+extra_cfg = ["temp=77K;bragg=0"]
+comment = "Monochromatic beams (wavelength spread 15%) through single crystals (Barker et al., digitised): compare them with the curves without Bragg scattering. At 293K they are 3 to 8% below the time of flight data."
+xmin = 2e-4
+xmax = 0.02
+
+[[plot.data]]
+literature = "barker2008_mgf2_mono"
+divide_by = 3
+note = "single crystal"
+extra_temperatures = [77]
+
+[[plot]]
+kind = "total_xs"
+title = "powders"
+cfg = [""]
+comment = "Powder of Koester et al. at 0.68 meV and at 1.26 and 5.19 eV. The value at 0.68 meV is raised by water in the powder (its measured absorption is 50% above that of MgF2)."
+xmin = 1e-4
 
 [[plot.data]]
 exfor = "21660011"
 divide_by = 3
 note = "powder"
+
+[[plot.data]]
+exfor = "21660023"
+divide_by = 3
+note = "powder, with water"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "A harmonic heat capacity (Cv) cannot exceed the measured Cp: Cp-Cv is about 1% at 300K and less below."
+xmin = 20
+xmax = 320
+
+[[plot.data]]
+literature = "todd1949_mgf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy at 298.16K from the measured heat capacity of Todd (54 to 296K), of which 0.54 cal/(K mol), or 4%, is extrapolated below 51K."
+xmin = 20
+xmax = 320
+
+[[plot.data]]
+literature = "todd1949_mgf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Mg"
+cfg = [""]
+comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., corrected for strong extinction, values 10% lower or 30 to 75% lower with other extinction models) and X-rays (the older ones without correction for extinction), and the lattice dynamics of Galtier (1978), fitted to the measured phonons."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "galtier1978_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "baur1976_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_mg"
+element = "Mg"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., corrected for strong extinction, values 10% lower or 20 to 40% lower with other extinction models) and X-rays (the older ones without correction for extinction), and the lattice dynamics of Galtier (1978), fitted to the measured phonons."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "galtier1978_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "baur1976_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_f"
+element = "F"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of MgF2 was found."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
+comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (Materials Project) and of MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell."
+
+[[plot.data]]
+literature = "almairac1974_mgf2"
+
+[[plot.data]]
+literature = "materialsproject_mp1249_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp1249_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.05 THz, and the curves were checked by eye."
+vdos_of_datafile = "MgF2_sg136_MagnesiumFlouride_phonondb.ncmat"

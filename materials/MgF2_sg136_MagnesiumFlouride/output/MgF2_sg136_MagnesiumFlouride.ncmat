@@ -1,6 +1,60 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Magnesium Fluoride (MgF2, sellaite, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to 1536K.
+#
+# Structure converted from:
+#
+#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
+#     rutile-type structures"
+#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+#    DOI: https://dx.doi.org/10.1107/S0567740871005466
+#    Crystallography Open Database entry 9007534
+#    https://www.crystallography.net/cod/9007534.html
+#
+# The paper (Table 1) and that entry have c=3.0159Aa, a misprint: c=3.0519Aa
+# is used, as in Table 5 of the paper and in W. H. Baur, Acta Cryst. B 32
+# (1976) 2200. COD 9007434 and 9009075 (c=3.052Aa) and the NBS powder pattern
+# (a=4.623Aa, c=3.052Aa at 27C, H. E. Swanson et al., NBS Circular 539, vol.
+# IV, 1955) agree with it.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9007434.html
+#    https://www.crystallography.net/cod/9009075.html
+#    https://www.materialsproject.org/materials/mp-1249
+#
+# The VDOS curves were calculated with Phonopy [1] from the force
+# constants of mp-1249 of the Materials Project [2] (pheasy), which have no
+# non-analytic term (no Born charges), so the longitudinal optical modes near
+# Gamma are too low. Their harmonic heat capacity differs from the measured
+# one [3] by +2.5% at 60K and +2.9% at 100K, and their entropy at 298K by
+# -0.2%. The mean squared displacements at 300K are 0.0058Aa^2 (Mg) and
+# 0.0086Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047
+# (Mg) and 0.0079Aa^2 (F) [4], and older X-ray refinements up to 0.008 (Mg)
+# and 0.012Aa^2 (F).
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy [1] for 293K, from the PBEsol phonon calculation of mp-1249
+# in phonondb [5]. They agree with the shapes measured by neutron
+# diffraction at 300K [4]. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of MgF2 (mp-1249):
+#       https://www.materialsproject.org/materials/mp-1249
+#  [3]: Todd, S. S., "Heat capacities at low temperatures and entropies of
+#       magnesium and calcium fluorides", J. Am. Chem. Soc. 71 (1949) 4115,
+#       https://doi.org/10.1021/ja01180a068
+#  [4]: Vidal-Valat, G., Vidal, J.-P., Zeyen, C. M. E. and Kurki-Suonio,
+#       K., "Neutron diffraction study of magnesium fluoride single
+#       crystals", Acta Crystallographica B 35 (1979) 1584,
+#       https://doi.org/10.1107/S0567740879007184
+#  [5]: phonondb of A. Togo, MgF2 (mp-1249):
+#       https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
 #
 @CELL
   lengths 4.6213 !! 3.0519
@@ -14,39 +68,37 @@ NCMAT v8
   element F
   fraction 2/3
   type vdos
-  vdos_egrid 0.002 0.0765
-  vdos_density .0022157 .0034495 .0049725 .0067785 .0088729 .011303 .013979
-     .017085 .020477 .024165 .028283 .032818 .037615 .04291 .048624 .054993
-     .063565 .080026 .09675 .11326 .13083 .15043 .17279 .19966 .23678 .29122
-     .34993 .4249 .54862 .66763 .67811 .69279 .70878 .746 .71429 .55125 .48362
-     .45242 .40079 .37195 .38847 .55806 .94731 1 .87837 .65033 .50275 .46186
-     .47733 .53735 .57641 .63984 .66553 .69174 .66317 .54076 .44535 .42595 .41311
-     .3903 .37038 .3751 .40472 .38191 .32949 .28624 .23405 .1941 .46946 .79135
-     .6346 .57955 .53054 .55649 .57877 .66553 .75125 .70799 .67811 .62228 .54758
-     .49332 .46055 .4055 .36592 .32529 .28545 .30642 .34679 .38585 .46658 .40315
-     .32398 .42857 .59083 .56094 .56592 .6713 .68676 .5481 .48467 .43067 .31769
-     .30275 .27392 .29436 .36514 .50328 .60262 .53604 .43303 .35858 .31035 .27208
-     .23651 .19782 .15062 .1454 .25691 .66815 .8637 .46684 .3599 .31376 .27706
-     .22773 .19444 .17237 .15552 .14183 .1303 .12031 .11148 .10356 .09633 .089646
-     .083381 .077457 .071796 .066291 .060865 .055465 .049961 .04422 .038008
-     .030931 .02178 .0077798 .0003426 0
+  vdos_egrid 0.002 0.072
+  vdos_density .0014026 .0021883 .003171 .0043312 .0056299 .007184 .0088831
+     .010883 .013052 .015571 .018232 .021184 .024416 .028052 .031905 .036277
+     .041061 .046558 .052554 .060887 .078139 .097251 .11604 .13684 .16061 .19338
+     .25 .32316 .4342 .54827 .60346 .59935 .60996 .64286 .58268 .4329 .36818
+     .35736 .32857 .31212 .32684 .35779 .50952 1 .80173 .44762 .39805 .40433
+     .40736 .40238 .42749 .49719 .58983 .6197 .61082 .53139 .45433 .42468 .40411
+     .3961 .37532 .35519 .37576 .38442 .28658 .20121 .1639 .13835 .14584 .29632
+     .5013 .66537 .57554 .51494r2 .56234 .59935 .6132 .59632 .51299 .42965 .37576
+     .33182 .29762 .27316 .25844 .25216 .22922 .24113 .29913 .36082 .36277 .27576
+     .28203 .47056 .4987 .46364 .47532 .55152 .6171 .4632 .3355 .30714 .29264
+     .24199 .21883 .20639 .23074 .25433 .29632 .39567 .45758 .39632 .35087 .30087
+     .2539 .21667 .19182 .19567 .30952 .62749 .46688 .29805 .24481 .22316 .20591
+     .19115 .1863 .18879 .20067 .23506 .28377 .2355 .15307 .11219 .084004 .058853
+     .028961 .0032143 2.0175e-05 0
 @DYNINFO
   element Mg
   fraction 1/3
   type vdos
-  vdos_egrid 0.002 0.077
-  vdos_density .0024919 .0038809 .0055907 .0076165 .0099631 .012686 .015685
-     .019162 .022958 .027088 .031703 .036779 .042178 .048131 .054592 .061721
-     .069289 .077711 .08694 .097139 .10844 .12153 .13733 .15808 .17958 .20602
-     .23373 .26765 .32187 .37379 .37633 .38117 .3754 .37886 .36848 .31611 .2988
-     .29603 .27457 .25658 .25358 .26188 .26996 .27342 .29972 .34287 .32603 .3258
-     .35625 .41324 .46147 .53553 .59252 .62898 .62783 .52353 .47993 .49008 .48016
-     .44047 .41463 .40471 .41924 .38348 .33041 .30018 .25911 .221 .20752 .22215
-     .23743 .24135 .23166 .25473 .25888 .28196 .29488 .27434 .26581 .26719 .26834
-     .28542 .31818 .30295 .29603 .30711 .33318 .40309 .49354 .5413 .59022 .4767
-     .38163 .49654 .64952 .65551 .72843 .91463 1 .87333 .80388 .76327 .58768
-     .54292 .47093 .45155 .52492 .69151 .8198 .75519 .63821 .54569 .49077 .44647
-     .39663 .31634 .19455 .13366 .17289 .47554 .68136 .36987 .29995 .27896 .26488
-     .24619 .23235 .22222 .21345 .20538 .19772 .19024 .18286 .17552 .16811 .16066
-     .15307 .14532 .13736 .12914 .12058 .11154 .10189 .091347 .079488 .065413
-     .046447 .016571 .00072058 1.2529e-06 0
+  vdos_egrid 0.002 0.072
+  vdos_density .0020024 .0031212 .0045173 .006165 .0080039 .010194 .012582
+     .015381 .018401 .021895 .02555 .029591 .033995 .038858 .043963 .049698
+     .055867 .062836 .070191 .078369 .087249 .097338 .10842 .12107 .13549 .15596
+     .19289 .24072 .31454 .37939 .39971 .40019 .40697 .42463 .4031 .32954 .29688
+     .30656 .28914 .27655 .27994 .27172 .28139 .2976 .29059 .31986 .36366 .39366
+     .41447 .43044 .4706 .55383 .67868 .7503 .73651 .624 .52238 .55771 .56908
+     .58553 .53375 .48076 .47399 .46238 .35906 .27825 .23424 .20486 .21568 .23566
+     .24462 .2693 .27559 .2797 .28454 .3068 .32083 .3293 .32761 .29567 .2676
+     .25913 .2555r2 .26083 .27317 .29615 .3218 .3835 .51053 .60174 .55117 .41737
+     .42028 .64675 .72441 .72296 .75054 .84926 1 .92572 .74135 .7232 .70167 .56351
+     .48415 .451 .49141 .50278 .54029 .66054 .73409 .63344 .56521 .49262 .42149
+     .35955 .29035 .22086 .27607 .5986 .49165 .34987 .31382 .30317 .29978 .29954
+     .30825 .32567 .35809 .42947 .54125 .4856 .32954 .24728 .18819 .13387 .067965
+     .0081781 5.7706e-05 0

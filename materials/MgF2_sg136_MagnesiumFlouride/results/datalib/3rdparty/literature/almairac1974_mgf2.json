@@ -1,0 +1,99 @@
+{
+ "id": "almairac1974_mgf2",
+ "reference": {
+  "authors": ["R.Almairac", "C.Benoit"],
+  "title": "Lattice dynamics of magnesium fluoride",
+  "publication": "Journal of Physics C 7 (1974) 2614-2626",
+  "year": 1974,
+  "doi": "10.1088/0022-3719/7/15/011"
+ },
+ "origin": "Phonon frequencies of a single crystal of MgF2 measured at room temperature by inelastic neutron scattering (triple-axis spectrometer IN2 at the ILL), together with those of Kahn et al. (1968) and, at Gamma, the infrared and Raman frequencies of Barker (1964) and Porto et al. (1967), as shown in Fig. 4 of the publication (the symbols of Kahn et al. are not told apart from the others), along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units, one series per direction and representation (from the symbol, named as in the caption of the figure, Lambda1, Lambda4 and Lambda5 being \"not polarised\"). Points at Gamma of the left panel of the figure are under Gamma-M. Digitised from the figure (about 0.015 THz), with 12 of the 132 symbols unclear (square or round). The publication gives the accuracy of its own points as better than 3% apart from the lowest acoustic frequencies. Room temperature taken as 293K.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma1",
+   "xi": [0.0, 0.097, 0.146, 0.172, 0.199, 0.248, 0.272, 0.298, 0.341, 0.388, 0.396, 0.449, 0.454, 0.497, 0.497],
+   "frequency_THz": [9.053, 2.48, 3.613, 8.472, 4.59, 5.313, 7.169, 5.653, 5.44, 4.52, 6.503, 6.489, 3.698, 3.457, 6.503]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma2",
+   "xi": [0.0, 0.0, 0.148, 0.18, 0.184, 0.199, 0.249, 0.347, 0.498, 0.5],
+   "frequency_THz": [6.29, 8.741, 5.95, 2.239, 5.766, 3.712, 3.004, 3.925, 8.798, 4.548]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma3",
+   "xi": [0.0, 0.0, 0.047, 0.098, 0.098, 0.1, 0.149, 0.2, 0.247, 0.298, 0.299, 0.299, 0.35, 0.398, 0.398, 0.399, 0.5],
+   "frequency_THz": [2.692, 7.324, 7.296, 2.99, 7.239, 0.865, 1.304, 1.757, 6.928, 6.644, 2.565, 4.619, 7.48, 3.202, 5.426, 6.276, 6.007]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma4",
+   "xi": [0.1, 0.248, 0.299],
+   "frequency_THz": [1.233, 8.826, 5.157]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta1",
+   "xi": [0.052, 0.101, 0.103, 0.151, 0.152, 0.153, 0.2, 0.25, 0.302, 0.303, 0.401, 0.402, 0.452, 0.503],
+   "frequency_THz": [2.749, 1.148, 2.805, 2.154, 1.701, 3.032, 2.961, 3.344, 3.627, 4.321, 5.469, 3.882, 6.021, 4.038]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta2",
+   "xi": [0.036, 0.05, 0.057, 0.1, 0.149, 0.2, 0.252, 0.3, 0.351, 0.401, 0.452, 0.501],
+   "frequency_THz": [0.383, 0.44, 0.567, 0.936, 1.446, 1.956, 2.366, 2.763, 3.202, 3.613, 3.868, 4.25]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta3",
+   "xi": [0.203, 0.302, 0.302, 0.402, 0.428, 0.452, 0.453, 0.501],
+   "frequency_THz": [2.352, 3.216, 4.534, 7.509, 7.154, 7.863, 6.97, 6.46]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta4",
+   "xi": [0.101, 0.103, 0.151, 0.202, 0.251, 0.3, 0.401, 0.45],
+   "frequency_THz": [8.769, 6.134, 6.021, 8.954, 5.667, 5.426, 8.727, 4.619]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "Lambda1",
+   "xi": [0.044, 0.092, 0.145, 0.194, 0.284, 0.387, 0.451, 0.5],
+   "frequency_THz": [1.264, 2.513, 3.747, 5.01, 7.01, 8.983, 9.99, 10.458]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "Lambda3 and Lambda2",
+   "xi": [0.0, 0.048, 0.101, 0.15, 0.201, 0.25, 0.252, 0.301, 0.349, 0.451, 0.5],
+   "frequency_THz": [2.697, 2.754, 2.91, 3.279, 3.804, 4.315, 6.343, 7.408, 5.251, 7.11, 6.741]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "Lambda4",
+   "xi": [0.101, 0.152, 0.215, 0.3, 0.451, 0.492],
+   "frequency_THz": [6.939, 7.762, 9.025, 10.515, 11.253, 10.77]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "Lambda5",
+   "xi": [0.0, 0.0, 0.0, 0.05, 0.091, 0.121, 0.146, 0.188, 0.201, 0.217, 0.229, 0.25, 0.286, 0.301, 0.325, 0.349, 0.423, 0.46, 0.498, 0.5],
+   "frequency_THz": [6.315, 7.337, 8.812, 8.812, 1.25, 9.252, 2.016, 6.925, 2.853, 3.009, 6.755, 3.534, 3.988, 4.258, 9.394, 4.939, 8.599, 8.245, 6.911, 6.202]
+  }
+ ]
+}

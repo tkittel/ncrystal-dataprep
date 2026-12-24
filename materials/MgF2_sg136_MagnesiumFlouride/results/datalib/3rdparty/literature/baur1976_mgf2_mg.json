@@ -1,0 +1,19 @@
+{
+ "id": "baur1976_mgf2_mg",
+ "reference": {
+  "authors": ["W.H.Baur"],
+  "title": "Rutile-type compounds. V. Refinement of MnO2 and MgF2",
+  "publication": "Acta Crystallographica B32 (1976) 2200-2204",
+  "year": 1976,
+  "doi": "10.1107/S0567740876007371"
+ },
+ "origin": "Mean squared displacement (Ueq) of Mg in MgF2 at room temperature (taken as 293 K), from the anisotropic beta of X-ray diffraction (Mo Ka) on a single crystal, Table 4 of the publication, with a=4.6213 and c=3.0519 Aa.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00761]
+  }
+ ]
+}

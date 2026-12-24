@@ -1,0 +1,20 @@
+{
+ "id": "galtier1978_mgf2_mg",
+ "reference": {
+  "authors": ["G.Vidal-Valat", "J.-P.Vidal", "C.M.E.Zeyen", "K.Kurki-Suonio"],
+  "title": "Neutron diffraction study of magnesium fluoride single crystals",
+  "publication": "Acta Crystallographica B35 (1979) 1584-1590",
+  "year": 1979,
+  "doi": "10.1107/S0567740879007184"
+ },
+ "origin": "Mean squared displacement (Ubar) of Mg in MgF2 at 52 and 300 K from the lattice dynamics of M. Galtier (1978, a model fitted to the measured phonons), as given in Table 9 of the publication. The printed 52 K values of Mg are not consistent with each other: their mean is 0.0025, not 0.0027.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [52.0, 300.0],
+   "msd_AA2": [0.0027, 0.0059]
+  }
+ ]
+}

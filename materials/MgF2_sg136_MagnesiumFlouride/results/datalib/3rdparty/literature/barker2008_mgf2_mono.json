@@ -1,0 +1,35 @@
+{
+ "id": "barker2008_mgf2_mono",
+ "reference": {
+  "authors": ["J.G.Barker", "D.F.R.Mildner", "J.A.Rodriguez", "P.Thiyagarajan"],
+  "title": "Neutron transmission of single-crystal magnesium fluoride",
+  "publication": "Journal of Applied Crystallography 41 (2008) 1003-1008",
+  "year": 2008,
+  "doi": "10.1107/S0021889808032858"
+ },
+ "origin": "Total cross section of single crystals of MgF2 with monochromatic beams (wavelength spread 15%) on SANS instruments and a perfect crystal diffractometer of the NCNR, at 77, 293, 373 and 523 K, Fig. 3 of the publication (closed symbols). Digitised from the figure of the publication. The measured attenuation coefficients Sigma (1/m) are given as cross sections per MgF2, Sigma/N with N = 3.071 MgF2 per barn and metre (Table 2 of the publication).",
+ "terms": "publication-values",
+ "quantity": "total_xs",
+ "series": [
+  {
+   "temperature_K": 77.0,
+   "energy_eV": [0.0032722, 0.0008148, 0.0003631, 0.0002045],
+   "xs_barn": [0.2962, 0.4995, 0.7053, 1.1123]
+  },
+  {
+   "temperature_K": 293.0,
+   "energy_eV": [0.0142021, 0.0032722, 0.0022723, 0.001275, 0.001275, 0.000818, 0.000818, 0.0005653, 0.0005235, 0.0003631, 0.0003195, 0.0002045, 0.0002045],
+   "xs_barn": [1.1397, 1.0993, 1.2932, 1.5764, 1.6516, 1.7952, 1.9971, 2.3245, 2.4064, 2.6081, 2.988, 3.3527, 3.7056]
+  },
+  {
+   "temperature_K": 373.0,
+   "energy_eV": [0.0022723, 0.0012782, 0.0008148, 0.0005235, 0.0003191, 0.0002045],
+   "xs_barn": [1.7558, 2.2661, 2.7228, 3.3833, 4.1659, 5.3624]
+  },
+  {
+   "temperature_K": 523.0,
+   "energy_eV": [0.0022952, 0.0012782, 0.0008197, 0.0005235, 0.0003191],
+   "xs_barn": [2.319, 3.1401, 4.0962, 5.0627, 6.5646]
+  }
+ ]
+}

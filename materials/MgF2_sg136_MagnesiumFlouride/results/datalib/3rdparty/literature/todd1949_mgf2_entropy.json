@@ -1,0 +1,20 @@
+{
+ "id": "todd1949_mgf2_entropy",
+ "reference": {
+  "authors": ["S.S.Todd"],
+  "title": "Heat capacities at low temperatures and entropies of magnesium and calcium fluorides",
+  "publication": "Journal of the American Chemical Society 71 (1949) 4115-4116",
+  "year": 1949,
+  "doi": "10.1021/ja01180a068"
+ },
+ "origin": "Entropy of MgF2 at 298.16 K per mol of MgF2, 13.68(7) cal/(K mol) (converted with 1 cal = 4.1840 J), the integral of Cp/T of the measured heat capacity (54 to 296 K), of which 0.54 cal/(K mol) is extrapolated below 51 K with Debye and Einstein functions.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [57.24],
+   "s_err_J_per_K_mol": [0.29]
+  }
+ ]
+}

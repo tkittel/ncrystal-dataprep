@@ -1,38 +1,9 @@
 {
- "papers_wanted": [
-  {
-   "search": "Neutron diffraction study of magnesium fluoride single crystals, Vidal-Valat Vidal Zeyen Kurki-Suonio",
-   "publication": "G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584, doi:10.1107/S0567740879007184",
-   "need": "temperature of the neutron measurement (its uij are quoted in Table 2 of J. P. Vidal et al., Acta Cryst. A 37 (1981) 826, doi:10.1107/S0567739481001824)"
-  },
-  {
-   "search": "Neutron transmission of single-crystal magnesium fluoride, Barker Mildner Rodriguez Thiyagarajan",
-   "publication": "J.G. Barker et al., J. Appl. Cryst. 41 (2008) 1003, doi:10.1107/S0021889808032858",
-   "need": "single crystal total cross sections at 293 and 77K in numbers: only in figures (Figs. 2, 3, 5), Table 3 has only the long-wavelength slopes and a fit"
-  },
-  {
-   "search": "Lattice dynamics of magnesium fluoride, Almairac Benoit",
-   "publication": "M. Almairac and C. Benoit, J. Phys. C 7 (1974) 2614-2629, doi:10.1088/0022-3719/7/15/011",
-   "need": "measured phonon dispersion and lattice dynamics of MgF2, to check the VDOS curves (the neutron Ueq of Vidal-Valat et al. 1979 are 16% (F) and 23% (Mg) below the msd of the file at 293K)"
-  },
-  {
-   "search": "Thermal neutron scattering parameters for light nuclei (A=12 to 27), Koester Knopf Waschkowski",
-   "publication": "L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292 (1979) 95, doi:10.1007/BF01434635 (EXFOR 21660011, 21660023)",
-   "need": "temperature and sample of the MgF2 powder total cross sections used for validation (room temperature assumed)"
-  },
-  {
-   "search": "X-ray diffraction and theoretical studies of the high-pressure structures and phase transitions in magnesium fluoride, Haines Léger Gorelli Klug Tse Li",
-   "publication": "J. Haines et al., Phys. Rev. B 64 (2001) 134110, doi:10.1103/PhysRevB.64.134110 (COD 1526229)",
-   "need": "pressure of the structure in COD 1526229 (not given in the entry, cell 0.5% smaller), which is kept in the compatible list"
-  },
-  {
-   "search": "Heat Capacities at Low Temperatures and Entropies of Magnesium and Calcium Fluorides, Todd",
-   "publication": "S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115-4116, doi:10.1021/ja01180a068",
-   "need": "measured Cp of MgF2 from 54 to 296 K (the low-temperature data of NIST-JANAF F-072): the harmonic Cv of the file's VDOS is 7% above the JANAF Cp at 100 K, which needs checking against the measured points",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "MgF2: uij shapes from phonondb (used), confirmed by the neutron uij of Vidal-Valat et al. 1979. Measured Ueq 18-24% below the msd of the VDOS, but the long-wavelength cross section of Barker et al. 2008 is 6% above the model at 293K: curves kept."
+  "MgF2: replace the VDOS curves of 4.4.7 (phonondb 2018 with OCLIMAX) by those of the Materials Project force constants (output/MgF2_sg136_MagnesiumFlouride.ncmat)? For: harmonic Cv/Cp-1 against Todd 1949 +1.2% at 54K, +3.9% at 71K, +2.3% at 115K, -1.5% at 296K (4.4.7: +10.8%, +10.4%, +5.4%, -0.9%), S(298K) -0.2% (4.4.7 +2.6%), measured dispersion (Almairac and Benoit 1974) -0.6% on average (rms 5.4%), single crystal cross sections of Barker et al. 2008 at 293K from 0.3 to 0.65 nm 1 to 4% high (4.4.7 5 to 8%), at 0.65 to 2 nm similar. Against: no LO-TO splitting, the [110] shear wave 34% fast, cross sections at 373K up to 6% low above 1 nm (4.4.7 up to 3%), and at 293K 7 to 12% low at 0.1 to 0.3 nm (4.4.7 within 3%). The changelog in material.toml includes the change. If no, its VDOS part goes.",
+  "MgF2: the own DFPT (LDA, output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat) is close to the Materials Project in cross sections and has the best sound velocities (0 to +6%) and LO-TO splitting, but at its relaxed volume (2.5% small) its B1g mode is 20% low, its modes above 8 THz 1 to 7% high, Cv 2 to 3% below Cp above 150K and S(298K) 2.2% low. Should it be repeated at the measured volume (about 2 hours on 4 cores), which may make it the best candidate?",
+  "MgF2: the uij shapes are those of phonondb at 293K in all files. The neutron uij at 52K (Vidal-Valat et al. 1979) are much rounder (F anisotropy 0.43 against 0.91). Is one shape at all temperatures acceptable for now, as a limitation of the format?",
+  "MgF2: rename the file to MgF2_sg136_MagnesiumFluoride.ncmat (with the old name as an alias)?"
  ]
 }

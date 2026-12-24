@@ -1,0 +1,46 @@
+# J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. Thiyagarajan,
+# J. Appl. Cryst. 41 (2008) 1003, doi:10.1107/S0021889808032858,
+# Fig. 3 (p. 1005): total cross section normalised by the wavelength,
+# Sigma/lambda (1/(m nm)), closed symbols only (monochromatic beam
+# measurements, wavelength spread 15%): squares at 293 K (NG3 and NG7
+# SANS, 0.5 to 2.0 nm, and the perfect crystal diffractometer at 0.24 nm),
+# circles at 77 K (8 m SANS, in a cryostat), diamonds at 373 K and
+# triangles at 523 K (NG7 SANS, 50.8 mm). The figure does not say which
+# instrument each square is from. The open symbols are the data of Fig. 2.
+# Digitised from the raster image of the PDF (250 dpi) by a script, not by
+# eye: axes calibrated on the tick marks of the bottom and left edges
+# (residuals at most 0.0012 nm and 0.007), marker centres by template
+# matching of each symbol shape with the fit lines and the frame masked.
+# Centres good to about 1.5 pixels (0.005 nm, 0.03), except the lower
+# square at 0.8 nm, whose lower edge is under a dashed line (good to about
+# 0.1). Missing: the triangle at 2.0 nm (hidden by the frame and the
+# 523 K line).
+T_K,wavelength_nm,Sigma_over_lambda_per_m_per_nm
+77,0.500,1.819
+77,1.002,1.531
+77,1.501,1.443
+77,2.000,1.708
+293,0.240,14.583
+293,0.500,6.752
+293,0.600,6.619
+293,0.801,6.044
+293,0.801,6.332
+293,1.000,5.513
+293,1.000,6.133
+293,1.203,5.934
+293,1.250,5.912
+293,1.501,5.336
+293,1.600,5.735
+293,2.000,5.148
+293,2.000,5.690
+373,0.600,8.987
+373,0.800,8.699
+373,1.002,8.345
+373,1.250,8.312
+373,1.601,7.991
+373,2.000,8.234
+523,0.597,11.929
+523,0.800,12.054
+523,0.999,12.592
+523,1.250,12.438
+523,1.601,12.592

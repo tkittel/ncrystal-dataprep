@@ -1,0 +1,85 @@
+# G. Vidal-Valat, J.-P. Vidal, C. M. E. Zeyen and K. Kurki-Suonio, Acta
+# Cryst. B35 (1979) 1584, Tables 3 (300 K) and 4 (52 K) (p. 1586): refined
+# parameters of a MgF2 single crystal from neutron diffraction (D9 at the
+# ILL, 0.5894 Aa), isotropic extinction and anisotropic thermal motion, for
+# three extinction models: (1) variable g (Type I), (3) variables g and r
+# (Types I, II, P), (2) variable r (Type II). Model (1) is the result of
+# the authors (p. 1589). U in Aa^2 (U11 = U22, printed "U11 = U22"), g and
+# r/lambda x1e4, esd in the last digits. Mg at 0,0,0 and F at x,x,0. F
+# U11 of model (2) at 300 K is printed 0.074(3), a misprint for 0.0074
+# (Table 9): kept as printed. Empty cells left out.
+row_label,model,value,esd,T_K
+R,Model (1),0.010,,300
+R,Model (3),0.010,,300
+R,Model (2),0.012,,300
+Rw,Model (1),0.014,,300
+Rw,Model (3),0.013,,300
+Rw,Model (2),0.015,,300
+x,Model (1),0.3032,2,300
+x,Model (3),0.3032,1,300
+x,Model (2),0.3031,2,300
+Mg U11,Model (1),0.0053,3,300
+Mg U11,Model (3),0.0050,3,300
+Mg U11,Model (2),0.0038,3,300
+Mg U33,Model (1),0.0036,3,300
+Mg U33,Model (3),0.0033,3,300
+Mg U33,Model (2),0.0023,3,300
+Mg U12,Model (1),-0.0004,2,300
+Mg U12,Model (3),-0.0005,2,300
+Mg U12,Model (2),-0.0006,2,300
+F U11,Model (1),0.0087,2,300
+F U11,Model (3),0.0084,2,300
+F U11,Model (2),0.074,3,300
+F U33,Model (1),0.0062,2,300
+F U33,Model (3),0.0058,2,300
+F U33,Model (2),0.0048,2,300
+F U12,Model (1),-0.0034,2,300
+F U12,Model (3),-0.0033,2,300
+F U12,Model (2),-0.0033,2,300
+g,Model (1),0.78,3,300
+g,Model (3),0.58,6,300
+r/λ,Model (3),12,1,300
+r/λ,Model (2),1.59,8,300
+Scale factor,Model (1),7.50,5,300
+Scale factor,Model (3),7.46,5,300
+Scale factor,Model (2),7.25,6,300
+Lowest y,Model (1),0.47,,300
+Lowest y,Model (3),0.49,,300
+Lowest y,Model (2),0.58,,300
+R,Model (1),0.012,,52
+R,Model (3),0.012,,52
+R,Model (2),0.013,,52
+Rw,Model (1),0.016,,52
+Rw,Model (3),0.016,,52
+Rw,Model (2),0.018,,52
+x,Model (1),0.3031,2,52
+x,Model (3),0.3030,2,52
+x,Model (2),0.3030,2,52
+Mg U11,Model (1),0.0023,3,52
+Mg U11,Model (3),0.0020,4,52
+Mg U11,Model (2),0.0006,4,52
+Mg U33,Model (1),0.0020,3,52
+Mg U33,Model (3),0.0016,4,52
+Mg U33,Model (2),0.0004,4,52
+Mg U12,Model (1),0.0003,2,52
+Mg U12,Model (3),0.0003,3,52
+Mg U12,Model (2),0.0001,3,52
+F U11,Model (1),0.0041,2,52
+F U11,Model (3),0.0038,3,52
+F U11,Model (2),0.0026,3,52
+F U33,Model (1),0.0030,2,52
+F U33,Model (3),0.0026,3,52
+F U33,Model (2),0.0014,3,52
+F U12,Model (1),-0.0005,2,52
+F U12,Model (3),-0.0005,2,52
+F U12,Model (2),-0.0004,2,52
+g,Model (1),0.72,4,52
+g,Model (3),0.58,8,52
+r/λ,Model (3),9,2,52
+r/λ,Model (2),1.32,8,52
+Scale factor,Model (1),7.46,7,52
+Scale factor,Model (3),7.41,7,52
+Scale factor,Model (2),7.13,6,52
+Lowest y,Model (1),0.48,,52
+Lowest y,Model (3),0.50,,52
+Lowest y,Model (2),0.61,,52

@@ -23,31 +23,40 @@ NCMAT v8
 #
 #    https://www.crystallography.net/cod/9007434.html
 #    https://www.crystallography.net/cod/9009075.html
-#    https://www.crystallography.net/cod/1526229.html
 #    https://www.materialsproject.org/materials/mp-1249
 #
-# The VDOS curves were calculated using Phonopy[1] input files from[2] and
-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+# The VDOS curves were calculated using Phonopy [1] input files from
+# phonondb [2] and OCLIMAX [3] software by Kemal Ramic from
+# ESS Spallation Physics group. Their harmonic heat capacity is above the
+# measured one [4] by 11% at 60K and 6% at 100K. The mean squared
+# displacements at 300K are 0.0063Aa^2 (Mg) and 0.0096Aa^2 (F), while neutron
+# diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [5].
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy [1] for 293K, from the PBEsol phonon calculation of mp-1249
+# in phonondb [6]. They agree with the shapes measured by neutron
+# diffraction at 300K [5]. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
 #  [2]: Kyoto University database of phonon calculations (phonondb), files
 #       for MgF2 (mp-1249) of its version of 2018-04-17. A later version is
-#       at:
-#     https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
+#       at: https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
 #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
-#
-# The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy for 293K, from the PBEsol phonon calculation of mp-1249 in the
-# later version of phonondb [2]. They agree with the shapes measured by
-# neutron diffraction (G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584,
-# as quoted in J. P. Vidal et al., Acta Cryst. A 37 (1981) 826). Only the
-# shapes are used, the magnitudes of the displacements follow from the VDOS
-# curves.
+#  [4]: Todd, S. S., "Heat capacities at low temperatures and entropies of
+#       magnesium and calcium fluorides", J. Am. Chem. Soc. 71 (1949) 4115,
+#       https://doi.org/10.1021/ja01180a068
+#  [5]: Vidal-Valat, G., Vidal, J.-P., Zeyen, C. M. E. and Kurki-Suonio,
+#       K., "Neutron diffraction study of magnesium fluoride single
+#       crystals", Acta Crystallographica B 35 (1979) 1584,
+#       https://doi.org/10.1107/S0567740879007184
+#  [6]: phonondb of A. Togo, MgF2 (mp-1249):
+#       https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
 #
 @CELL
   lengths 4.6213 !! 3.0519

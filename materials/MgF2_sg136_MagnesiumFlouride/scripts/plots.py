@@ -21,217 +21,162 @@
 ##                                                                            ##
 ################################################################################
 
+# Plots for the README: Bragg cross sections of the structures compared, VDOS
+# curves (also per principal axis of the displacements), heat capacity
+# against Todd (1949), heat capacity and entropy against NIST-JANAF, msd
+# against neutron and X-ray diffraction, single crystal cross sections
+# against Barker et al. (2008), powder cross sections against EXFOR, and
+# zone centre frequencies, sound velocities and the dispersion against
+# Almairac and Benoit (1974). Also a check of the uij with independent
+# structure factors, and the files for ncrystal-datalib.
 
-# Plots for the README: Bragg cross sections of the structures compared and
-# of the uij choices, VDOS curves (of the file, and from phonondb, also per
-# principal axis of the displacements), msd, heat capacity and single
-# crystal total cross sections against measurements, and total cross
-# sections of the old and new file. Also a check of the uij orientation with
-# independent structure factors, and the validation data for
-# ncrystal-datalib.
-
+import csv
+import itertools
 import json
 
 import NCrystal as NC
 import numpy as np
+import produce
+from produce import fn, fractions
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
-fn = 'MgF2_sg136_MagnesiumFlouride.ncmat'
-janaf_table = 'F-072'
-fractions = { 'Mg' : 1 / 3, 'F' : 2 / 3 }
-exfor_sets = ( '21660023', '21660011' )
-a, c = 4.6213, 3.0519
+elements = ( 'Mg', 'F' )
+OLD = compare.old( 'phonondb 2018 and OCLIMAX (Ramic)' )
+NEW = compare.proposed( 'Materials Project mp-1249 (pheasy)' )
+PDB = compare.candidate( 'phonondb mp-1249 (PBEsol)' )
+DFPT = compare.candidate( 'own DFPT (LDA)' )
+fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+fn_dfpt = fn.replace( '.ncmat', '_dfpt.ncmat' )
+cifs = ( ( 'COD 9007434 (Baur 1956)', 'cod_9007434.cif' ),
+         ( 'COD 9009075 (Wyckoff 1963)', 'cod_9009075.cif' ),
+         ( 'COD 1526229 (Haines et al. 2001, 1.7 GPa)', 'cod_1526229.cif' ),
+         ( 'mp-1249 (relaxed)', 'mp-1249.cif' ) )
+# Atoms of MgF2 per barn and metre in the crystals of Barker et al. (2008,
+# Table 2: N=3.071 MgF2 per b and m).
+barker_N = 3 * 3.071
+# Ueq (Aa^2) of the X-ray refinements of J. P. Vidal, G. Vidal-Valat, M.
+# Galtier and K. Kurki-Suonio, Acta Cryst. A37 (1981) 826, Table 2 (300K),
+# from U11=U22 and U33, and of W. H. Baur, Acta Cryst. B32 (1976) 2200
+# (Table 4, beta11 and beta33 x1e4, room temperature taken as 293K).
+vidal1981 = { 'Mg' : ( 2 * 0.0054 + 0.0039 ) / 3,
+              'F' : ( 2 * 0.0084 + 0.0069 ) / 3 }
+baur1976 = { el : ( 2e-4 * b11 * 4.6213**2 + 1e-4 * b33 * 3.0519**2 )
+             / ( 6 * np.pi**2 ) for el, ( b11, b33 ) in
+             ( ( 'Mg', ( 71, 158 ) ), ( 'F', ( 96, 215 ) ) ) }
+phonondb_uuid = '1c3552f6-be5d-42a4-a73d-ee485ca5ddc5'
+directions = ( 'Gamma-M', 'Gamma-X', 'Gamma-Z' )
+exfor_sets = ( ( '21660011', 'Koester 1979, powder' ),
+               ( '21660023', 'Koester 1979, powder, with water' ) )
 
-def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+def inp( f ):
+    return matutils.subdir( 'input' ) / f
 
-def vdos_files():
-    # The VDOS candidates (the new file has the curves of the old one).
-    return ( ( compare.old( 'phonondb 2018 and OCLIMAX (Ramic), also in the '
-                            'new file' ), files()[1][1] ),
-             ( compare.candidate( 'phonondb (PBEsol, current version)' ),
-               files()[2][1] ) )
+def out( f ):
+    return matutils.subdir( 'output' ) / f
 
-# Displacements (Aa^2) of J. P. Vidal, G. Vidal-Valat, M. Galtier and K.
-# Kurki-Suonio, Acta Cryst. A 37 (1981) 826, Table 2: X-ray (300K) and
-# neutron (G. Vidal-Valat et al., Acta Cryst. B 35 (1979) 1584, temperature
-# not given there) values, as U11=U22, U33, U12 of Mg (0,0,0) and F (x,x,0).
-vidal = { 'X-ray' : { 'Mg' : ( 0.0054, 0.0039, -0.0005 ),
-                      'F' : ( 0.0084, 0.0069, -0.0033 ) },
-          'neutron' : { 'Mg' : ( 0.0053, 0.0036, -0.0004 ),
-                        'F' : ( 0.0087, 0.0062, -0.0034 ) } }
+def dyn():
+    # (label, file) of the VDOS candidates.
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( NEW, out( fn ) ),
+             ( PDB, out( fn_pdb ) ), ( DFPT, out( fn_dfpt ) ) )
 
-# Isotropic X-ray displacements of W. H. Baur, Acta Cryst. B 32 (1976) 2200,
-# Table 4 (beta11, beta33 x1e4, beta12=0), with a=4.6213, c=3.0519Aa.
-baur1976 = { 'Mg' : ( 71, 158 ), 'F' : ( 96, 215 ) }
+def rows( f ):
+    # Rows (dicts) of a CSV file of input/ (comments left out).
+    return list( csv.DictReader( line for line in inp( f ).read_text()
+                                 .splitlines() if not line.startswith( '#' ) ) )
 
-def ueq( u11, u33 ):
-    return ( 2 * u11 + u33 ) / 3
+def todd():
+    # T (K) and Cp (J/(K mol MgF2)) of Todd (1949), without the extrapolated
+    # row.
+    return produce.todd()
 
-def baur1976_ueq( el ):
-    b11, b33 = baur1976[el]
-    return ueq( 1e-4 * b11 * a**2 / ( 2 * np.pi**2 ),
-                1e-4 * b33 * c**2 / ( 2 * np.pi**2 ) )
+def table9( model ):
+    # {T: {element: (Ubar, esd)}} (Aa^2) of a column of Table 9 of
+    # Vidal-Valat et al. (1979), esd 0 where none is printed.
+    res = {}
+    for r in rows( 'vidalvalat1979_table9.csv' ):
+        el, _, q = r['row_label'].partition( ' ' )
+        if q == 'Ubar' and r['model'] == model:
+            e = 1e-4 * float( r['esd'] ) if r['esd'] else 0.0
+            res.setdefault( float( r['T_K'] ), {} )[el] = ( float(
+                r['value'] ), e )
+    return res
 
-def load( f, cfg = '' ):
-    return NC.load( f'{f};temp=293.15K{cfg}' )
+def barker( fig ):
+    # {T: (wavelength (nm), Sigma (1/m))} of a figure of Barker et al.
+    # (fig2: Sigma, fig3: Sigma/lambda, converted to Sigma).
+    out = {}
+    for r in rows( f'barker2008_{fig}.csv' ):
+        wl = float( r['wavelength_nm'] )
+        v = float( r.get( 'Sigma_per_m' ) or wl * float(
+            r['Sigma_over_lambda_per_m_per_nm'] ) )
+        out.setdefault( float( r['T_K'] ), [] ).append( ( wl, v ) )
+    return { t : ( np.array( [ x[0] for x in sorted( v ) ] ),
+                   np.array( [ x[1] for x in sorted( v ) ] ) )
+             for t, v in out.items() }
 
-def read_curves():
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
-    keys = f.read_text().splitlines()[2].split()[3:]
-    data = np.loadtxt( f )
-    return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
+def structures():
+    s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),
+                           'old file (COD 9007534, c=3.0159)',
+                           [ ( lbl, inp( f ), None ) for lbl, f in cifs ] )
+    review.print_distances( s, ( ( 'Mg', 'F', 6 ), ) )
+    review.plot_structures( s, 2, 'MgF2', wl = np.linspace( 0.5, 7.0, 651 ) )
 
-def sites():
-    return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
-                       .read_text() )['sites']
-
-def plot_structures( plt ):
-    inp = matutils.subdir( 'input' )
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
-    old = load( inp / fn, ';comp=bragg' )
-    cif = lambda n: plots.bragg_from_cif( inp / n, new.info ) # noqa: E731
-    curves = [
-        ( 'new file', new, '-' ),
-        ( 'old file, COD 9007534 (c=3.0159)', old, '-' ),
-        ( 'COD 9007434 (Baur 1956)', cif( 'cod_9007434.cif' ), ':' ),
-        ( 'COD 9009075 (Wyckoff 1963)', cif( 'cod_9009075.cif' ), '--' ),
-        ( 'COD 1526229 (Haines et al. 2001)', cif( 'cod_1526229.cif' ),
-          '--' ),
-        ( 'mp-1249 (DFT)', cif( 'mp-1249.cif' ), '--' ) ]
-    wl = np.linspace( 0.5, 7.0, 2601 )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
-    for lbl, m, ls in curves:
-        ax.plot( wl, m.scatter.xsect( wl = wl ), ls, lw = 1, label = lbl )
-    ax.set_xlabel( 'Neutron wavelength [Aa]' )
-    ax.set_ylabel( 'Bragg cross section [barn/atom]' )
-    ax.set_title( 'MgF2 at 293.15 K, structures compared' )
-    ax.set_xlim( 0.5, 7.0 )
-    ax.legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'structures.svg' )
+def check_uij():
+    def flip( el, u ):
+        return [ *u[:3], -u[3], *u[4:] ] if el == 'F' else u
+    review.check_uij( matutils.subdir( 'results' ) / fn, produce.site_list(),
+                      produce.hall, flip, 'U12 of F negated' )
 
 def with_uij( uij ):
-    # The new file with other uij (None: isotropic).
+    # The results file with other uij (None: isotropic), Bragg only.
     c = NC.NCMATComposer( matutils.subdir( 'results' ) / fn )
-    c.set_atomsites( [ ( lbl, *pos, *( [ u ] if u else [] ) )
-                       for lbl, pos, u in ( ( 'Mg', ( 0, 0, 0 ), uij['Mg'] ),
-                                            ( 'F', ( 0.3028, 0.3028, 0 ),
-                                              uij['F'] ) ) ] )
+    c.set_atomsites( [ ( el, *p, *( [ uij[el] ] if uij[el] else [] ) )
+                       for el, p in produce.sites.items() ] )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
-def plot_uij( plt ):
+def plot_uij():
     # Bragg cross sections with the uij of phonondb (file), of COD 9007534
     # (X-ray) and without uij.
+    plt = plots.plt()
     cifu = { 'Mg' : [ 0.00844, 0.00844, 0.00751, -0.00065, 0, 0 ],
              'F' : [ 0.01287, 0.01287, 0.01101, -0.00281, 0, 0 ] }
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     wl = np.linspace( 0.5, 7.0, 2601 )
-    ref = new.scatter.xsect( wl = wl )
+    ref = with_uij( { s[0] : s[4] for s in produce.site_list() }
+                    ).scatter.xsect( wl = wl )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
+    axs[0].plot( wl, ref, lw = 1, label = 'file (uij of phonondb)' )
     for i, ( lbl, u ) in enumerate( (
             ( 'uij of COD 9007534 (X-ray)', cifu ),
             ( 'no uij', { 'Mg' : None, 'F' : None } ) ) ):
         xs = with_uij( u ).scatter.xsect( wl = wl )
         axs[0].plot( wl, xs, lw = 1, color = f'C{i+1}', label = lbl )
         axs[1].plot( wl, xs - ref, lw = 1, color = f'C{i+1}', label = lbl )
+        print( f'Bragg, {lbl}: max |difference| to the file '
+               f'{np.abs( xs - ref ).max():.3f} barn/atom' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[0].set_title( 'MgF2 at 293.15 K, uij compared' )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( 'Difference to the file [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
 
-def check_uij():
-    # Structure factors of the new file against an independent calculation
-    # from the listed sites and uij (scaled to the msd as NCrystal does),
-    # for the listed F position and for another one of its orbit (d>0.6Aa).
-    info = NC.createInfo( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
-                          ';dcutoff=0.6' )
-    si = info.structure_info
-    abc = np.array( [ si['a'], si['b'], si['c'] ] )
-    ad = { a.atomData.displayLabel() : a for a in info.atominfos }
-    ph = sites()
-    ops = [ ( np.array( R ), np.array( t ) ) for R, t in _ops() ]
+def plot_vdos():
+    review.plot_vdos( [ ( lbl, { e : compare.full_vdos( f, e )
+                                 for e in elements } )
+                        for lbl, f in dyn() ], fractions, 0.085 )
 
-    def f2( hkl, fpos, flip ):
-        q = np.asarray( hkl ) / abc
-        F = 0.0
-        for lbl, pos in ( ( 'Mg', ( 0, 0, 0 ) ), ( 'F', fpos ) ):
-            u = [ float( f'{x:.4g}' ) for x in ph[lbl]['uij'] ]
-            if flip and lbl == 'F':
-                u[3] = -u[3]
-            U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
-                            [ u[4], u[5], u[2] ] ] )
-            U *= ad[lbl].msd / ( np.trace( U ) / 3 )
-            b = ad[lbl].atomData.coherentScatLenFM() / 10
-            seen = []
-            for R, t in ops:
-                p = ( R @ np.asarray( pos ) + t ) % 1.0
-                if any( np.allclose( p, s ) for s in seen ):
-                    continue
-                seen.append( p )
-                F += b * np.exp( 2j * np.pi * np.dot( hkl, p )
-                                 - 2 * np.pi**2 * q @ R @ U @ R.T @ q )
-        return abs( F )**2
-
-    for lbl, fpos, flip in ( ( 'F as listed (.3028,.3028,0)',
-                               ( 0.3028, 0.3028, 0 ), False ),
-                             ( 'F at (.1972,.8028,1/2), same uij',
-                               ( 0.1972, 0.8028, 0.5 ), False ),
-                             ( 'F at (.1972,.8028,1/2), U12 negated',
-                               ( 0.1972, 0.8028, 0.5 ), True ) ):
-        dev = max( abs( f2( hkl, fpos, flip ) / h.f2 - 1 )
-                   for h in info.hklObjects()
-                   for hkl in zip( h.h, h.k, h.l, strict = True ) )
-        h = next( info.hklObjects() )
-        hkl = ( int( h.h[0] ), int( h.k[0] ), int( h.l[0] ) )
-        print( f'uij check, {lbl}: max deviation of F^2 {dev:.1e}, F^2'
-               f'{hkl} = {f2( hkl, fpos, flip ):.4f} (file {h.f2:.4f}) barn' )
-
-def _ops():
-    # Symmetry operations of P4_2/mnm (as in input/mp-1249.cif).
-    out = []
-    for s in ( 'x,y,z', '-x,-y,-z', '-y+h,x+h,z+h', 'y+h,-x+h,-z+h',
-               '-x,-y,z', 'x,y,-z', 'y+h,-x+h,z+h', '-y+h,x+h,-z+h',
-               'x+h,-y+h,-z+h', '-x+h,y+h,z+h', '-y,-x,-z', 'y,x,z',
-               '-x+h,y+h,-z+h', 'x+h,-y+h,z+h', 'y,x,-z', '-y,-x,z' ):
-        R, t = [], []
-        for e in s.split( ',' ):
-            R.append( [ -1 if f'-{v}' in e else ( 1 if v in e else 0 )
-                        for v in 'xyz' ] )
-            t.append( 0.5 if 'h' in e else 0.0 )
-        out.append( ( R, t ) )
-    return out
-
-def plot_vdos( plt ):
-    E, ph = read_curves()
-    f = matutils.subdir( 'results' ) / fn
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
-                             layout = 'constrained' )
-    ( lo, _ ), ( lc, _ ) = vdos_files()
-    so, sc = compare.styles( [ lo, lc ] )
-    for ax, el in zip( axs, ( 'F', 'Mg' ), strict = True ):
-        Ef, gf = compare.full_vdos( f, el )
-        ax.plot( 1e3 * Ef, gf / 1e3, label = lo, **so )
-        ax.plot( 1e3 * E, ph[el] / 1e3, label = lc, **sc )
-        ax.set_ylabel( 'VDOS [1/meV]' )
-        ax.set_title( el, loc = 'left' )
-        ax.legend( frameon = False, fontsize = 8 )
-        ax.set_ylim( 0, None )
-    axs[1].set_xlabel( 'Energy [meV]' )
-    axs[1].set_xlim( 0, 80 )
-    plots.save( fig, 'vdos.svg' )
-
-def plot_vdos_axes( plt ):
-    E, ph = read_curves()
-    st = sites()
+def plot_vdos_axes():
+    # VDOS of phonondb (source of the uij shapes) per principal axis of the
+    # displacements of each site.
+    plt = plots.plt()
+    f = out( 'vdos_phonondb.txt' )
+    keys = f.read_text().splitlines()[2].split()[3:]
+    d = np.loadtxt( f )
+    E, ph = d[:,0], dict( zip( keys, d[:,1:].T, strict = True ) )
+    st = review.phonopy_results()['sites']
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     for ax, ( lbl, title ) in zip( axs, ( ( 'F', 'F at (.3028,.3028,0)' ),
@@ -245,158 +190,180 @@ def plot_vdos_axes( plt ):
                 f'{em:.1f} meV' ) )
         ax.plot( 1e3 * E, ph[lbl] / 1e3, 'k:', lw = 1, label = 'average' )
         ax.set_ylabel( 'VDOS per axis [1/meV]' )
-        ax.set_title( title, loc = 'left' )
+        ax.set_title( f'{title}, phonondb', loc = 'left' )
         ax.legend( frameon = False, fontsize = 7 )
         ax.set_ylim( 0, None )
     axs[1].set_xlabel( 'Energy [meV]' )
     axs[1].set_xlim( 0, 80 )
     plots.save( fig, 'vdos_axes.svg' )
 
-def msd_at( f, t ):
-    info = NC.createInfo( f'{f};temp={t}K' )
-    return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
-
-def plot_msd( plt ):
-    # msd against the Rietveld refinements of M. Simoni et al., J. Chem.
-    # Phys. 163 (2025) 164503, Table VI (u2 from neutron diffraction on a
-    # sintered MgF2-AlF3 composite, phase not stated), the single crystal
-    # Ueq of Vidal et al. 1981 (X-ray at 300K and neutron, plotted at 300K)
-    # and Baur 1976 (X-ray, room temperature, plotted at 293K), and the Ueq
-    # of the COD entries.
-    simoni = ( ( 10, 56 ), ( 50, 52 ), ( 100, 56 ), ( 150, 64 ), ( 200, 72 ),
-               ( 250, 81 ), ( 280, 89 ), ( 320, 96 ), ( 370, 108 ) )
-    T = np.linspace( 10, 600, 60 )
-    vf = vdos_files()
-    msd = [ [ msd_at( f, t ) for t in T ] for _, f in vf ]
-    points = (
-        ( 'Vidal et al. 1981, neutron (Vidal-Valat et al. 1979)', 300,
-          lambda el: ueq( *vidal['neutron'][el][:2] ), 'o' ),
-        ( 'Vidal et al. 1981, X-ray', 300,
-          lambda el: ueq( *vidal['X-ray'][el][:2] ), 'd' ),
-        ( 'Baur 1976, X-ray', 293, baur1976_ueq, 'v' ),
-        ( 'COD 9007534 (Baur and Khan 1971), X-ray', 293,
-          lambda el: { 'Mg' : 0.00813, 'F' : 0.01225 }[el], 's' ),
-        ( 'COD 9007434 (Baur 1956), X-ray', 293,
-          lambda el: { 'Mg' : 0.00887, 'F' : 0.01267 }[el], '^' ) )
-    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 4.0 ),
-                             layout = 'constrained', sharey = True )
-    for k, ( ax, el ) in enumerate( zip( axs, ( 'F', 'Mg' ), strict = True ) ):
-        last = k == 1
-        for ( lbl, _ ), m, st in zip( vf, msd, compare.styles(
-                [ lb for lb, _ in vf ] ), strict = True ):
-            ax.plot( T, [ x[el] for x in m ], label = lbl if last else None,
-                     **st )
-        if el == 'F':
-            ax.errorbar( [ s[0] for s in simoni ],
-                         [ 1e-4 * s[1] for s in simoni ], 2e-4, fmt = 'o',
-                         ms = 3, color = 'k', label = compare.measured(
-                             'Simoni et al. 2025, neutron powder' ) )
-        for lbl, t, f, mk in points:
-            ax.plot( [ t ], [ f( el ) ], mk, ms = 5, mfc = 'none',
-                     color = 'k', label = ( compare.measured( lbl ) if last
-                                            else None ) )
-        ax.set_title( el, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 600 )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
-                fontsize = 6 )
-    plots.save( fig, 'msd.svg' )
-    for lbl, t, f, _ in points[:3]:
-        print( f'{lbl}: Ueq Mg {f( "Mg" ):.5f}, F {f( "F" ):.5f} Aa^2, '
-               'msd of the file at that T: ' + ', '.join(
-                   f'{el} {v:.5f}' for el, v in msd_at( vf[0][1], t )
-                   .items() ) )
-    for lbl, u in vidal.items():
-        for el, ( u11, u33, u12 ) in u.items():
-            e = ( u11 - u12, u11 + u12, u33 )
-            print( f'{lbl} uij {el}: eigenvalues [1-10] {e[0]:.4f}, [110] '
-                   f'{e[1]:.4f}, [001] {e[2]:.4f}, anisotropy '
-                   f'{matutils.anisotropy( e ):.2f}' )
-
-# Single crystal MgF2 of J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and
-# P. Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003: Table 3 (fit of eq. 7,
-# Sigma = A lambda + Sigma_fa (1 - exp(-(B/lambda^2 + D/lambda^4))), lambda in
-# nm, A in 1/(m nm), Sigma_fa in 1/m, B in 1e-3 nm^2, D in 1e-5 nm^4), and
-# N = 3.071 MgF2 per (barn m) (Table 2). A is the mean Sigma/lambda of the
-# data with lambda >= 0.8nm. Wavelength ranges of the data from the text.
-barker = { 293 : { 'A' : ( 6.32, 0.13 ), 'fa' : 32.8, 'B' : 3.68, 'D' : 0.72,
-                   'wl' : ( 0.15, 2.0 ) },
-           77 : { 'A' : ( 1.49, 0.07 ), 'fa' : 32.8, 'B' : 0.35, 'D' : 2.85,
-                  'wl' : ( 0.1, 1.5 ) } }
-barker_N = 3.071
-
-def barker_fit( T, wl ):
-    # Fit of Barker et al. in barn/atom (wl in nm).
-    p = barker[T]
-    s = p['A'][0] * wl + p['fa'] * ( 1 - np.exp(
-        -( 1e-3 * p['B'] / wl**2 + 1e-5 * p['D'] / wl**4 ) ) )
-    return s / barker_N / 3
-
-def plot_barker( plt ):
-    # Total cross sections without Bragg scattering (single crystal) of the
-    # VDOS candidates against the fits of Barker et al. 2008 (black), and
-    # Sigma/lambda at long wavelengths against their A (with its error).
-    fig, axs = plt.subplots( 2, 2, figsize = ( 6.4, 5.6 ),
+def plot_heatcapacity():
+    # Cv of the candidates against Cp of Todd (1949), per mol of atoms, and
+    # Cv/Cp-1 with the stated accuracy (0.3%). Printed: Cv/Cp-1.
+    plt = plots.plt()
+    T, cp = todd()
+    cp = cp / 3
+    Tc = np.linspace( 20, 320, 300 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
                              layout = 'constrained' )
-    vf = vdos_files()
-    sts = compare.styles( [ lb for lb, _ in vf ] )
-    for row, T in zip( axs, ( 293, 77 ), strict = True ):
-        p = barker[T]
-        wl = np.linspace( 0.1, 2.0, 400 )
-        wlm = np.linspace( p['wl'][0], p['wl'][1], 300 )
-        for ( lbl, f ), st in zip( vf, sts, strict = True ):
-            m = NC.load( f'{f};temp={T}K;bragg=0' )
-            xs = compare.total_xs( m, 10 * wl )
-            row[0].plot( wl, xs, label = lbl if T == 77 else None, **st )
-            sel = wl >= 0.6
-            row[1].plot( wl[sel], xs[sel] / wl[sel], **st )
-            lw = wl[ wl >= 0.8 ][ wl[ wl >= 0.8 ] <= p['wl'][1] ]
-            sl = np.mean( compare.total_xs( m, 10 * lw ) / lw ) * 3
-            am, ae = ( x / barker_N for x in p['A'] )
-            print( f'{T}K, {lbl}: mean sigma/lambda for {lw[0]:.1f}-'
-                   f'{lw[-1]:.1f}nm {sl:.3f} barn/nm per MgF2 (Barker et al.'
-                   f' {am:.3f}+-{ae:.3f})' )
-        row[0].plot( wlm, barker_fit( T, wlm ), 'k', lw = 1,
-                     label = None if T != 77 else compare.measured(
-                         'Barker et al. 2008, single crystal: fit of Table 3'
-                         ' (left), A for lambda>=0.8nm (right)' ) )
-        A, dA = ( x / barker_N / 3 for x in p['A'] )
-        row[1].plot( [ 0.8, p['wl'][1] ], [ A, A ], 'k', lw = 1 )
-        row[1].fill_between( [ 0.8, p['wl'][1] ], A - dA, A + dA,
-                             color = '0.8', lw = 0 )
-        row[0].set_title( f'{T}K', loc = 'left' )
-        row[0].set_ylabel( 'Total cross section [barn/atom]' )
-        row[0].set_xlim( 0.1, 2.0 )
-        row[0].set_ylim( 0, None )
-        row[1].set_ylabel( 'Cross section / wavelength\n'
-                           '[barn/(atom nm)]' )
-        row[1].set_xlim( 0.6, 2.0 )
-        row[1].set_ylim( 0, None )
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ lb for lb, _ in dyn() ] ), strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = lbl, **st )
+        r = compare.cv_file( f, T ) / cp - 1
+        axs[1].plot( T, 100 * r, marker = 'o', ms = 2.5, **st )
+        print( f'{lbl}: Cv/Cp-1 ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True )
+            if np.isclose( t, [ 54.22, 62.12, 71.12, 80.02, 95.3, 115.0,
+                                156.3, 206.0, 256.2, 296.5 ],
+                           atol = 0.6 ).any() ) )
+    axs[0].plot( T, cp, 'ko', ms = 2.5, label = compare.measured(
+        'Cp, Todd 1949 (powder)' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].fill_between( [ 50, 300 ], -0.3, 0.3, color = '0.85', lw = 0 )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 20, 320 )
+    plots.save( fig, 'heatcapacity.svg' )
+
+def plot_thermo():
+    review.plot_thermo( dyn(), 'F-072', 3, 1500,
+                        ( 100, 200, 298.15, 500, 1000, 1500 ) )
+    S, dS = produce.todd_s298
+    for lbl, f in dyn():
+        s = 3 * compare.entropy_file( f, [ 298.16 ] )[0]
+        print( f'{lbl}: S(298.16K) {s:.2f} J/(K mol MgF2), Todd 1949 '
+               f'{S:.2f}({100 * dS:.0f}), {s / S - 1:+.1%}' )
+
+def plot_msd():
+    # msd of the candidates against the Ueq of single crystal diffraction,
+    # and the lattice dynamics of Galtier (1978, in Table 9 of Vidal-Valat
+    # et al.).
+    vv = table9( 'Model (1)' )
+    meas = [ ( compare.measured( f'Vidal-Valat 1979, neutron, {t:g}K' ), t,
+               { e : u[0] for e, u in v.items() } )
+             for t, v in vv.items() ]
+    meas += [
+        ( compare.measured( 'Vidal 1981, X-ray, 300K' ), 300, vidal1981 ),
+        ( compare.measured( 'Baur 1976, X-ray, RT' ), 293, baur1976 ),
+        ( compare.measured( 'Baur and Khan 1971, X-ray' ), 300,
+          { e : u[0] for e, u in
+            table9( 'Baur & Khan (1971) (X-ray)' )[300].items() } ) ]
+    calc = [ ( f'Galtier 1978, lattice dynamics, {t:g}K', t,
+               { e : u[0] for e, u in v.items() } )
+             for t, v in table9( 'Galtier (1978)' ).items() ]
+    review.plot_msd( dyn(), elements, meas, calc, tmax = 600 )
+    for lbl, t, u in meas + calc:
+        print( f'{lbl}: ' + ', '.join(
+            f'{e} {u[e]:.5f} ' + ' '.join(
+                f'{v[e] / u[e] - 1:+.0%}' for v in
+                ( review.msd_at( f, t ) for _, f in dyn() ) )
+            for e in elements ) + ' (curves in the order of dyn() / data'
+               ' - 1)' )
+
+def xs_per_m( f, T, wl ):
+    # Sigma (1/m) of a data file without Bragg scattering at T (K),
+    # wavelengths in nm, for the crystals of Barker et al.
+    m = NC.load( f'{f};temp={T}K;bragg=0' )
+    return barker_N * compare.total_xs( m, 10 * wl )
+
+def plot_barker():
+    # Sigma/lambda of the candidates (no Bragg scattering) against the single
+    # crystals of Barker et al. (Fig. 2: time of flight at 293 and 77K, open
+    # symbols, Fig. 3: monochromatic beams, closed). Printed: mean ratio
+    # measured/calculated in wavelength bins.
+    plt = plots.plt()
+    f2, f3 = barker( 'fig2' ), barker( 'fig3' )
+    wl = np.linspace( 0.25, 2.0, 351 )
+    fig, axs = plt.subplots( 2, 2, figsize = ( 6.4, 6.0 ),
+                             layout = 'constrained' )
+    bins = ( 0.1, 0.2, 0.3, 0.45, 0.65, 0.9, 1.5, 2.01 )
+    for ax, T in zip( axs.flat, ( 77, 293, 373, 523 ), strict = True ):
+        ymax = 0.0
+        for ( lbl, f ), st in zip( dyn(), compare.styles(
+                [ lb for lb, _ in dyn() ] ), strict = True ):
+            y = xs_per_m( f, T, wl ) / wl
+            ymax = max( ymax, 1.25 * y[ wl >= 0.3 ].max() )
+            ax.plot( wl, y, label = lbl if T == 77 else None, **st )
+            for name, d, src in ( ( 'Fig. 2', f2, 'time of flight' ),
+                                  ( 'Fig. 3', f3, 'monochromatic' ) ):
+                if T not in d:
+                    continue
+                w, s = d[T]
+                r = s / xs_per_m( f, T, w )
+                print( f'{T}K, {name} ({src}) / {lbl}: ' + ', '.join(
+                    f'{lo:g}-{hi:g}nm {r[( w >= lo ) & ( w < hi )].mean():.3f}'
+                    for lo, hi in itertools.pairwise( bins )
+                    if ( ( w >= lo ) & ( w < hi ) ).any() ) )
+        for d, mk, lbl in ( ( f2, 'o', 'Barker 2008, time of flight '
+                              '(Fig. 2)' ),
+                            ( f3, 's', 'Barker 2008, monochromatic '
+                              '(Fig. 3)' ) ):
+            if T in d:
+                w, s = d[T]
+                ax.plot( w, s / w, mk, ms = 2.5, color = 'k',
+                         mfc = 'none' if mk == 'o' else 'k',
+                         label = compare.measured( lbl ) if T == 293
+                         else None )
+        # absorption alone (0.0822 b per MgF2 at 0.1798 nm):
+        ax.axhline( barker_N / 3 * 0.0822 / 0.1798, color = '0.6', lw = 0.5,
+                    ls = ':' )
+        ax.set_title( f'{T}K', loc = 'left' )
+        ax.set_xlim( 0.25, 2.0 )
+        ax.set_ylim( 0, ymax )
+    for ax in axs[:,0]:
+        ax.set_ylabel( 'Sigma / wavelength [1/(m nm)]' )
     for ax in axs[1]:
         ax.set_xlabel( 'Neutron wavelength [nm]' )
-    fig.legend( loc = 'outside lower center', frameon = False, fontsize = 6 )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
     plots.save( fig, 'xs_barker.svg' )
 
-def plot_cv():
-    _, dev = compare.plot_cv( files()[1:], janaf_table, 1536, natoms = 3 )
-    for lbl, d in dev.items():
-        print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15K:',
-               ' '.join( f'{x:+.3f}' for x in d[:3] ) )
+def plot_exfor():
+    # Powder cross sections of Koester et al. (1979, EXFOR, per MgF2)
+    # against the candidates at 293K.
+    plt = plots.plt()
+    E = np.geomspace( 1e-4, 10, 800 )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ lb for lb, _ in dyn() ] ), strict = True ):
+        m = NC.load( f'{f};temp=293.15K' )
+        ax.plot( E, compare.total_xs( m, NC.ekin2wl( E ) ), label = lbl,
+                 **st )
+        for s, _ in exfor_sets:
+            e, xs, _ = compare.exfor( s )
+            print( f'EXFOR {s} / {lbl}: ' + ', '.join(
+                f'{x:g}eV {y / 3 / compare.total_xs( m, NC.ekin2wl( x ) ):.3f}'
+                for x, y in zip( e, xs, strict = True ) ) )
+    for ( s, lbl ), mk in zip( exfor_sets, 'os', strict = True ):
+        e, xs, cols = compare.exfor( s )
+        ax.errorbar( e, xs / 3, np.asarray( cols['DATA-ERR'] ) / 3, fmt = mk,
+                     ms = 4, color = 'k', mfc = 'none',
+                     label = compare.measured( f'{lbl} ({s}), /3' ) )
+    ax.set_xscale( 'log' )
+    ax.set_xlabel( 'Neutron energy [eV]' )
+    ax.set_ylabel( 'Total cross section [barn/atom]' )
+    ax.set_xlim( E[0], E[-1] )
+    ax.set_ylim( 0, None )
+    ax.legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'xs_exfor.svg' )
 
-def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
-    wl = np.linspace( 0.3, 8.0, 1600 )
+def plot_xs():
+    # Total cross sections of the old and proposed file, polycrystal and
+    # without Bragg scattering, at 293.15 and 77K.
+    plt = plots.plt()
+    wl = np.linspace( 0.3, 8.0, 1540 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
+    files = ( ( 'NCrystal 4.4.7 file', inp( fn ) ),
+              ( 'proposed file', out( fn ) ) )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '-', '--' ), strict = True ):
-            m = NC.load( f'{f};temp={t}' )
-            axs[0].plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
-                         lw = 1, label = f'{lbl}, {t}' )
-            m = NC.load( f'{f};temp={t};bragg=0' )
-            axs[1].plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
+        for ( lbl, f ), ls in zip( files, ( '--', '-' ), strict = True ):
+            for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
+                m = NC.load( f'{f};temp={t}{cfg}' )
+                ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
                          lw = 1, label = f'{lbl}, {t}' )
     axs[0].set_title( 'Polycrystal', loc = 'left' )
     axs[1].set_title( 'Without Bragg scattering (single crystal off Bragg '
@@ -409,90 +376,574 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def plot_xs_exfor( plt ):
-    # Against the MgF2 powder measurements of Koester et al. 1979 (EXFOR,
-    # per formula unit).
-    E = np.geomspace( 1e-4, 10, 800 )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
-    for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
-        m = NC.load( f'{f};temp=293.15K' )
-        ax.plot( E, m.scatter.xsect( ekin = E ) + m.absorption.xsect(
-            ekin = E ), ls, lw = 1, label = f'{lbl}, 293.15K' )
-    for s in exfor_sets:
-        e, xs, cols = compare.exfor( s )
-        ax.errorbar( e, xs / 3, np.asarray( cols['DATA-ERR'] ) / 3,
-                     fmt = 'o', ms = 4, color = 'k' )
-    ax.plot( [], [], 'ko', ms = 4, label = 'Koester et al. 1979 (EXFOR '
-             '21660023, 21660011), divided by 3' )
-    ax.set_xscale( 'log' )
-    ax.set_xlabel( 'Neutron energy [eV]' )
-    ax.set_ylabel( 'Total cross section [barn/atom]' )
-    ax.set_xlim( E[0], E[-1] )
-    ax.set_ylim( 0, None )
-    ax.legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'xs_exfor.svg' )
+def zone_centre():
+    # Frequencies at Gamma and sound velocities of the force constants
+    # (output/phonons.json, output/dfpt.json) against Almairac and Benoit
+    # (1974, Tables 4 and 5), printed.
+    t4 = rows( 'almairac1974_table4.csv' )
+    t5 = rows( 'almairac1974_table5.csv' )
+    res = { k : review.phonopy_results( k ) for k in ( 'phonondb', 'mp' ) }
+    res['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )
+    meas = {}
+    for r in t4:
+        v = [ r[k] for k in ( 'Raman (Porto et al 1967)',
+                              'Infrared (Barker 1964)', 'Neutrons' ) if r[k] ]
+        meas.setdefault( r['Assignment'].split()[0], [] ).append(
+            ( r['Assignment'], v[0] if v else '' ) )
+    print( 'Gamma (THz), measured (Table 4, Raman/IR/neutron):',
+           ', '.join( f'{a} {v}' for x in meas.values() for a, v in x ) )
+    for k, v in res.items():
+        print( f'{k}: Gamma ' + ', '.join( f'{lbl} {f:.2f}' for lbl, f in
+                                           v['gamma']['modes'] )
+               + '; LO ' + ', '.join(
+                   f'{d} ' + ' '.join( f'{f:.2f}' for f in x )
+                   for d, x in v['gamma']['lo'].items() ) )
+    for i, r in enumerate( t5 ):
+        u = float( r['Ultrasonic measurements (Aleksandrov 1969)']
+                   .split( '+-' )[0] )
+        print( f"sound {r['Wave propagation']} {r['Polarization']}: "
+               f'ultrasonic {u:.3f} km/s, ' + ', '.join(
+                   f"{k} {v['sound'][i][2] / u - 1:+.1%}"
+                   for k, v in res.items() ) )
+
+def dispersion():
+    # Points of Almairac and Benoit (1974, Fig. 4): {direction: [(label,
+    # xi, f (THz), unsure)]}.
+    res = {}
+    for r in rows( 'almairac1974_fig4.csv' ):
+        res.setdefault( r['direction'], [] ).append(
+            ( r['representation'], float( r['xi'] ),
+              float( r['frequency_THz'] ), r['symbol_unsure'] == '1' ) )
+    return res
+
+def calc_bands():
+    # {key: bands} of the calculations (output/phonons.json, dfpt.json).
+    res = { k : review.phonopy_results( k )['bands']
+            for k in ( 'phonondb', 'mp' ) }
+    res['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )['bands']
+    return res
+
+def plot_dispersion():
+    # Branches of the calculations against the points of Almairac and Benoit
+    # (1974, Fig. 4), and, printed, the mean and rms of f/f_calc-1 against
+    # the nearest calculated branch at the xi of each point above 1 THz (an
+    # optimistic measure, as a point can be matched to the wrong branch).
+    plt = plots.plt()
+    meas = dispersion()
+    calc = calc_bands()
+    lbl = { 'phonondb' : PDB, 'mp' : NEW, 'dfpt' : DFPT }
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.2 ), sharey = True,
+                             layout = 'constrained' )
+    four = ( OLD, NEW, PDB, DFPT )
+    sts = dict( zip( four, compare.styles( four ), strict = True ) )
+    for ax, dn in zip( axs, directions, strict = True ):
+        for k, b in calc.items():
+            st = sts[lbl[k]]
+            for i, f in enumerate( b[dn]['branches'] ):
+                ax.plot( b[dn]['xi'], f, lw = 0.8, color = st['color'],
+                         ls = st.get( 'ls', '-' ),
+                         label = lbl[k] if i == 0 and dn == directions[0]
+                         else None )
+        reps = sorted( { r[0] for r in meas[dn] } )
+        for rep, mk in zip( reps, 'sodv', strict = False ):
+            p = [ r for r in meas[dn] if r[0] == rep ]
+            ax.plot( [ r[1] for r in p ], [ r[2] for r in p ], mk,
+                     ms = 4, mfc = 'none', mec = 'k',
+                     label = f'{rep} (measured)' )
+        ax.set_title( dn, fontsize = 9 )
+        ax.set_xlim( 0, 0.5 )
+        ax.set_xlabel( 'xi [r.l.u.]' )
+        ax.legend( [ h for h in ax.get_lines() if 'measured' in
+                     h.get_label() ], [ h.get_label() for h in ax.get_lines()
+                                        if 'measured' in h.get_label() ],
+                   frameon = False, fontsize = 6, loc = 'upper left',
+                   ncols = 2 )
+    calc_lines = [ h for h in axs[0].get_lines()
+                   if h.get_label() in lbl.values() ]
+    fig.legend( calc_lines, [ h.get_label() for h in calc_lines ],
+                loc = 'outside upper center', ncols = 3, frameon = False,
+                fontsize = 7 )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].set_ylim( 0, 21 )
+    plots.save( fig, 'dispersion.svg' )
+    for k, b in calc.items():
+        dev = { dn : [] for dn in directions }
+        for dn in directions:
+            xi = np.array( b[dn]['xi'] )
+            br = np.array( b[dn]['branches'] )
+            for _, x, f, _u in meas[dn]:
+                if f < 1.0:
+                    continue
+                fc = np.array( [ np.interp( x, xi, y ) for y in br ] )
+                dev[dn].append( f / fc[np.abs( fc - f ).argmin()] - 1 )
+        allv = np.concatenate( [ dev[dn] for dn in directions ] )
+        low = np.concatenate( [ [ v for v, ( _, _, f, _u ) in zip(
+            dev[dn], ( m for m in meas[dn] if m[2] >= 1.0 ), strict = True )
+                                  if f < 4.0 ] for dn in directions ] )
+        print( f'dispersion {k}: below 4 THz mean {low.mean():+.1%} rms '
+               f'{np.sqrt( ( low**2 ).mean() ):.1%} ({len( low )} points)' )
+        print( f'dispersion {k}: f/f_calc-1 mean {allv.mean():+.1%} rms '
+               f'{np.sqrt( ( allv**2 ).mean() ):.1%} ({len( allv )} points); '
+               + ', '.join( f'{dn} {np.mean( dev[dn] ):+.1%}/'
+                            f'{np.sqrt( np.mean( np.square( dev[dn] ) ) ):.1%}'
+                            for dn in directions ) )
+
+def summary():
+    review.summary( [ ( 'old file (NCrystal stdlib)', inp( fn ) ),
+                      *( ( lbl, f ) for lbl, f in dyn() ) ], elements )
+    review.phonopy_summary( ( 'phonondb', 'mp' ) )
+    d = json.loads( out( 'dfpt.json' ).read_text() )
+    print( 'own DFPT: cell', d['cell'], 'check at A (direct, '
+           'interpolated):', d['check_A'] )
+
+bands_d2 = { k : max( review.phonopy_results( k )['bands'][dn]
+                      ['max_second_difference'] for dn in directions )
+             for k in ( 'phonondb', 'mp' ) }
 
 validation = f"""\
-# Validation of {fn} against measured total cross sections.
+# Validation of {fn} against the total cross
+# sections of single crystals and powders, the heat capacity, the entropy,
+# the displacements from neutron and X-ray diffraction and the phonon
+# dispersion.
+
+[[datafile]]
+file = "{fn_pdb}"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, \
+with Born charges), for comparison: as the curves of NCrystal 4.4.7, which \
+come from an earlier version of the same calculation, its heat capacity is \
+7 to 8% above the measured one from 54 to 80K, as the calculated acoustic \
+and low optical phonons are 1 to 11% softer than measured."
+extra = true
+
+[[datafile]]
+file = "{fn_dfpt}"
+label = "DFPT (LDA)"
+reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with \
+the non-analytic term), for comparison: its sound velocities are within \
+0 to 6% of the measured ones (the soft shear wave along [110] 6% fast, \
+in {fn} 34%), but at its relaxed volume, 2.5% below \
+the measured one, the soft B1g mode is 20% low, the next two 4 to 5% low \
+and the modes above 8 THz 1 to 7% high, so its heat capacity is 2 to 3% \
+above the measured one from 54 to 80K and 2 to 3% below it above 150K, \
+and its entropy at 298K is 2.2% low. Its cross sections and \
+displacements are close to those of {fn}."
+extra = true
 
 [[plot]]
 kind = "total_xs"
-cfg = ["", "temp=77K"]
+title = "single crystals, 293K and 77K, time of flight"
+cfg = ["bragg=0", "temp=77K;bragg=0"]
+comment = "Time of flight transmission of single crystals (Barker et al., \
+digitised): compare them with the curves without Bragg scattering. At 77K \
+the measured cross section above 0.3 nm is about 30% below the curve: the \
+curves treat coherent inelastic scattering in the incoherent approximation, \
+which overestimates it for neutrons slower than sound. Below 0.2 nm the \
+measurements include some Bragg scattering of the crystals."
+xmin = 2e-4
+xmax = 0.1
 
 [[plot.data]]
-exfor = "21660023"
+literature = "barker2008_mgf2_tof"
 divide_by = 3
-note = "powder"
+note = "single crystal"
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals, 77K to 523K, monochromatic"
+cfg = ["bragg=0", "temp=373K;bragg=0", "temp=523K;bragg=0"]
+extra_cfg = ["temp=77K;bragg=0"]
+comment = "Monochromatic beams (wavelength spread 15%) through single \
+crystals (Barker et al., digitised): compare them with the curves without \
+Bragg scattering. At 293K they are 3 to 8% below the time of flight \
+data."
+xmin = 2e-4
+xmax = 0.02
+
+[[plot.data]]
+literature = "barker2008_mgf2_mono"
+divide_by = 3
+note = "single crystal"
+extra_temperatures = [77]
+
+[[plot]]
+kind = "total_xs"
+title = "powders"
+cfg = [""]
+comment = "Powder of Koester et al. at 0.68 meV and at 1.26 and 5.19 eV. \
+The value at 0.68 meV is raised by water in the powder (its measured \
+absorption is 50% above that of MgF2)."
+xmin = 1e-4
 
 [[plot.data]]
 exfor = "21660011"
 divide_by = 3
 note = "powder"
+
+[[plot.data]]
+exfor = "21660023"
+divide_by = 3
+note = "powder, with water"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "A harmonic heat capacity (Cv) cannot exceed the measured Cp: \
+Cp-Cv is about 1% at 300K and less below."
+xmin = 20
+xmax = 320
+
+[[plot.data]]
+literature = "todd1949_mgf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy at 298.16K from the measured heat capacity of Todd \
+(54 to 296K), of which 0.54 cal/(K mol), or 4%, is extrapolated below \
+51K."
+xmin = 20
+xmax = 320
+
+[[plot.data]]
+literature = "todd1949_mgf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Mg"
+cfg = [""]
+comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., \
+corrected for strong extinction, values 10% lower or 30 to 75% lower with \
+other extinction models) and X-rays (the older ones without correction for \
+extinction), and the lattice dynamics of Galtier (1978), fitted to the \
+measured phonons."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "galtier1978_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "baur1976_mgf2_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_mg"
+element = "Mg"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., \
+corrected for strong extinction, values 10% lower or 20 to 40% lower with \
+other extinction models) and X-rays (the older ones without correction for \
+extinction), and the lattice dynamics of Galtier (1978), fitted to the \
+measured phonons."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "galtier1978_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "baur1976_mgf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_f"
+element = "F"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of MgF2 was found."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
+comment = "Measured at room temperature, against the branches of the \
+calculations behind the phonon spectra of {fn} \
+(Materials Project) and of {fn_pdb} (phonondb). xi is along \
+(xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the \
+tetragonal cell."
+
+[[plot.data]]
+literature = "almairac1974_mgf2"
+
+[[plot.data]]
+literature = "materialsproject_mp1249_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is {bands_d2['mp']:.2f} THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp1249_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is {bands_d2['phonondb']:.2f} THz, and the curves were checked by \
+eye."
+vdos_of_datafile = "{fn_pdb}"
 """
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'MgF2' )
-    E, ph = read_curves()
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    d.mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     'mp-1249, https://mdr.nims.go.jp/datasets/1c3552f6-'
-                     'be5d-42a4-a73d-ee485ca5ddc5, partial DOS with phonopy '
-                     'in ncrystal-dataprep (materials/MgF2_sg136_'
-                     'MagnesiumFlouride)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in ( 'Mg', 'F' ) ] )
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
 
-def summary():
-    for lbl, f in files():
-        info = NC.createInfo( f'{f};temp=293.15K' )
-        msd = ', '.join( f'{a.atomData.displayLabel()} {a.msd:.5f}'
-                         for a in info.atominfos )
-        print( f'{lbl}: density {info.density:.4f} g/cm3, msd at 293.15K'
-               f' [Aa^2]: {msd}' )
-    for el in fractions:
-        for lbl, f in files()[1:]:
-            E, g = compare.full_vdos( f, el )
-            print( f'{el}, {lbl}: mean energy '
-                   f'{1e3 * np.trapezoid( E * g, E ):.2f} meV' )
+VV = ref( [ 'G.Vidal-Valat', 'J.-P.Vidal', 'C.M.E.Zeyen',
+            'K.Kurki-Suonio' ], 'Neutron diffraction study of magnesium'
+          ' fluoride single crystals', 'Acta Crystallographica B35 (1979)'
+          ' 1584-1590', 1979, '10.1107/S0567740879007184' )
+
+def export_msd():
+    vv, gal = table9( 'Model (1)' ), table9( 'Galtier (1978)' )
+    bk = table9( 'Baur & Khan (1971) (X-ray)' )[300]
+    vidal = ref( [ 'J.P.Vidal', 'G.Vidal-Valat', 'M.Galtier',
+                   'K.Kurki-Suonio' ], 'X-ray study of the charge'
+                 ' distribution in MgF2', 'Acta Crystallographica A37 (1981)'
+                 ' 826-837', 1981, '10.1107/S0567739481001824' )
+    baur = ref( [ 'W.H.Baur' ], 'Rutile-type compounds. V. Refinement of'
+                ' MnO2 and MgF2', 'Acta Crystallographica B32 (1976)'
+                ' 2200-2204', 1976, '10.1107/S0567740876007371' )
+    bkref = ref( [ 'W.H.Baur', 'A.A.Khan' ], 'Rutile-type compounds. IV.'
+                 ' SiO2, GeO2 and a comparison with other rutile-type'
+                 ' structures', 'Acta Crystallographica B27 (1971)'
+                 ' 2133-2139', 1971, '10.1107/S0567740871005466' )
+    for el in elements:
+        e = el.lower()
+        T = sorted( vv )
+        compare.export_literature(
+            f'vidalvalat1979_mgf2_{e}', VV,
+            f'Mean squared displacement (Ubar) of {el} in MgF2 at 52 and'
+            ' 300 K, from neutron diffraction on a single crystal (D9 at the'
+            ' ILL), Table 9 of the publication, their model (1) (isotropic'
+            ' extinction of type I, strong: y down to 0.47). Other extinction'
+            ' models of the publication give values 10% lower (model 3) or'
+            ' much lower (model 2, worse fit).',
+            'msd', [ { 'temperatures_K' : T,
+                       'msd_AA2' : [ vv[t][el][0] for t in T ],
+                       'msd_err_AA2' : [ vv[t][el][1] for t in T ] } ] )
+        T = sorted( gal )
+        compare.export_literature(
+            f'galtier1978_mgf2_{e}', VV,
+            f'Mean squared displacement (Ubar) of {el} in MgF2 at 52 and'
+            ' 300 K from the lattice dynamics of M. Galtier (1978, a model'
+            ' fitted to the measured phonons), as given in Table 9 of the'
+            ' publication.' + ( ' The printed 52 K values of Mg are not'
+                                ' consistent with each other: their mean is'
+                                ' 0.0025, not 0.0027.' if el == 'Mg'
+                                else '' ),
+            'msd', [ { 'temperatures_K' : T,
+                       'msd_AA2' : [ gal[t][el][0] for t in T ] } ],
+            calculated = True )
+        compare.export_literature(
+            f'vidal1981_mgf2_{e}', vidal,
+            f'Mean squared displacement (Ueq) of {el} in MgF2 at 300 K, from'
+            ' the anisotropic displacements (U11, U33) of X-ray diffraction'
+            ' (Mo Ka) on a single crystal sphere, Table 2 of the publication,'
+            ' corrected for extinction and thermal diffuse scattering.',
+            'msd', [ { 'temperatures_K' : [ 300.0 ],
+                       'msd_AA2' : [ round( vidal1981[el], 5 ) ] } ] )
+        compare.export_literature(
+            f'baur1976_mgf2_{e}', baur,
+            f'Mean squared displacement (Ueq) of {el} in MgF2 at room'
+            ' temperature (taken as 293 K), from the anisotropic beta of'
+            ' X-ray diffraction (Mo Ka) on a single crystal, Table 4 of the'
+            ' publication, with a=4.6213 and c=3.0519 Aa.',
+            'msd', [ { 'temperatures_K' : [ 293.0 ],
+                       'msd_AA2' : [ round( baur1976[el], 5 ) ] } ] )
+        compare.export_literature(
+            f'baurkhan1971_mgf2_{e}', bkref,
+            f'Mean squared displacement (Ubar) of {el} in MgF2 at room'
+            ' temperature, from X-ray diffraction on a single crystal, as'
+            ' given in Table 9 of G. Vidal-Valat et al., Acta Cryst. B35'
+            ' (1979) 1584 (at 300 K). No correction for extinction.',
+            'msd', [ { 'temperatures_K' : [ 300.0 ],
+                       'msd_AA2' : [ bk[el][0] ] } ] )
+
+def export_barker():
+    br = ref( [ 'J.G.Barker', 'D.F.R.Mildner', 'J.A.Rodriguez',
+                'P.Thiyagarajan' ], 'Neutron transmission of single-crystal'
+              ' magnesium fluoride', 'Journal of Applied Crystallography 41'
+              ' (2008) 1003-1008', 2008, '10.1107/S0021889808032858' )
+    def series( d ):
+        return [ { 'temperature_K' : t,
+                   'energy_eV' : [ round( float( x ), 7 ) for x in
+                                   NC.wl2ekin( 10 * w ) ],
+                   'xs_barn' : [ round( float( x ), 4 ) for x in
+                                 s / ( barker_N / 3 ) ] }
+                 for t, ( w, s ) in sorted( d.items() ) ]
+    common = ( ' Digitised from the figure of the publication. The measured'
+               ' attenuation coefficients Sigma (1/m) are given as cross'
+               ' sections per MgF2, Sigma/N with N = 3.071 MgF2 per barn and'
+               ' metre (Table 2 of the publication).' )
+    compare.export_literature(
+        'barker2008_mgf2_tof', br,
+        'Total cross section of single crystals of MgF2 (prisms, 108 to'
+        ' 127 mm thick) by time of flight transmission: SAND at IPNS at'
+        ' 293 K and DCS at the NCNR at 77 K, Fig. 2 of the publication.'
+        + common, 'total_xs', series( barker( 'fig2' ) ) )
+    compare.export_literature(
+        'barker2008_mgf2_mono', br,
+        'Total cross section of single crystals of MgF2 with monochromatic'
+        ' beams (wavelength spread 15%) on SANS instruments and a perfect'
+        ' crystal diffractometer of the NCNR, at 77, 293, 373 and 523 K,'
+        ' Fig. 3 of the publication (closed symbols).' + common,
+        'total_xs', series( barker( 'fig3' ) ) )
+
+def export_dispersion():
+    # Literature data for the dispersion plot: the points of Almairac and
+    # Benoit (one series per direction and representation) and the branches
+    # of phonondb and of the Materials Project (one series per branch).
+    series = []
+    for dn, pts in dispersion().items():
+        for rep in sorted( { p[0] for p in pts } ):
+            p = sorted( ( x for x in pts if x[0] == rep ),
+                        key = lambda x: ( x[1], x[2] ) )
+            series.append( { 'temperature_K' : 293.0, 'direction' : dn,
+                             'branch' : rep,
+                             'xi' : [ x[1] for x in p ],
+                             'frequency_THz' : [ x[2] for x in p ] } )
+    compare.export_literature(
+        'almairac1974_mgf2', ref(
+            [ 'R.Almairac', 'C.Benoit' ], 'Lattice dynamics of magnesium'
+            ' fluoride', 'Journal of Physics C 7 (1974) 2614-2626', 1974,
+            '10.1088/0022-3719/7/15/011' ),
+        'Phonon frequencies of a single crystal of MgF2 measured at room'
+        ' temperature by inelastic neutron scattering (triple-axis'
+        ' spectrometer IN2 at the ILL), together with those of Kahn et al.'
+        ' (1968) and, at Gamma, the infrared and Raman frequencies of Barker'
+        ' (1964) and Porto et al. (1967), as shown in Fig. 4 of the'
+        ' publication (the symbols of Kahn et al. are not told apart from'
+        ' the others), along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal'
+        ' lattice units, one series per direction and representation (from'
+        ' the symbol, named as in the caption of the figure, Lambda1,'
+        ' Lambda4 and Lambda5 being "not polarised"). Points at Gamma of the'
+        ' left panel of the figure are under Gamma-M. Digitised from the'
+        ' figure (about 0.015 THz), with 12 of the 132 symbols unclear'
+        ' (square or round). The publication gives the accuracy of its own'
+        ' points as better than 3% apart from the lowest acoustic'
+        ' frequencies. Room temperature taken as 293K.',
+        'dispersion', series )
+    for key, ident, reference, origin, stated_at in (
+            ( 'phonondb', 'togo_phonondb_mp1249_mgf2', ref(
+                [ 'A.Togo' ], 'First-principles phonon calculations with'
+                ' phonopy and phono3py', 'Journal of the Physical Society of'
+                ' Japan 92 (2023) 012001', 2023, '10.7566/JPSJ.92.012001' ),
+              'Phonon branches of MgF2 calculated with phonopy from the force'
+              ' constants of phonondb (A. Togo, PBEsol, with the non-analytic'
+              ' term from Born charges), entry mp-1249,'
+              f' https://mdr.nims.go.jp/datasets/{phonondb_uuid}, the same'
+              f' calculation as the phonon spectra of {fn_pdb}',
+              f'https://mdr.nims.go.jp/datasets/{phonondb_uuid}' ),
+            ( 'mp', 'materialsproject_mp1249_mgf2', ref(
+                [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen', 'W.D.Richards',
+                  'S.Dacek', 'S.Cholia', 'D.Gunter', 'D.Skinner', 'G.Ceder',
+                  'K.A.Persson' ], 'Commentary: The Materials Project: A'
+                ' materials genome approach to accelerating materials'
+                ' innovation', 'APL Materials 1 (2013) 011002', 2013,
+                '10.1063/1.4812323' ),
+              'Phonon branches of MgF2 calculated with phonopy from the force'
+              ' constants of the Materials Project (PBE, pheasy, no'
+              ' non-analytic term, so the longitudinal optical modes near'
+              ' Gamma are too low), entry mp-1249,'
+              ' https://www.materialsproject.org/materials/mp-1249, the same'
+              f' calculation as the phonon spectra of {fn}',
+              'https://next-gen.materialsproject.org/about/terms' ) ):
+        series = [ { 'direction' : dn, 'xi' : b['xi'],
+                     'frequency_THz' : [ x + 0.0 for x in f ] }
+                   for dn, b in review.phonopy_results( key )['bands'].items()
+                   for f in b['branches'] ]
+        compare.export_literature(
+            ident, reference, origin + ', along (xi,xi,0) (Gamma-M), (xi,0,0)'
+            ' (Gamma-X) and (0,0,xi) (Gamma-Z) as Almairac and Benoit 1974,'
+            ' xi in steps of 0.01, one series per branch, followed through'
+            ' crossings by the overlap of the eigenvectors at neighbouring'
+            ' wave vectors.', 'dispersion', series, terms = 'CC-BY-4.0',
+            stated_at = stated_at, calculated = True )
+
+def datalib():
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, measured data and the other data files.
+    compare.export_validation( fn, validation )
+    compare.export_datafile( fn_pdb )
+    compare.export_datafile( fn_dfpt )
+    todd_ref = ref( [ 'S.S.Todd' ], 'Heat capacities at low temperatures'
+                    ' and entropies of magnesium and calcium fluorides',
+                    'Journal of the American Chemical Society 71 (1949)'
+                    ' 4115-4116', 1949, '10.1021/ja01180a068' )
+    T, cp = todd()
+    compare.export_literature(
+        'todd1949_mgf2', todd_ref,
+        'Heat capacity of MgF2 (powder) per mol of MgF2 from 54 to 296 K by'
+        ' adiabatic calorimetry, Table I of the publication (converted from'
+        ' cal with 1 cal = 4.1840 J). Stated accuracy 0.3%. The extrapolated'
+        ' value at 298.16 K is left out.',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : [ round( x, 3 )
+                                                  for x in cp ] } ] )
+    S, dS = produce.todd_s298
+    compare.export_literature(
+        'todd1949_mgf2_entropy', todd_ref,
+        'Entropy of MgF2 at 298.16 K per mol of MgF2, 13.68(7) cal/(K mol)'
+        ' (converted with 1 cal = 4.1840 J), the integral of Cp/T of the'
+        ' measured heat capacity (54 to 296 K), of which 0.54 cal/(K mol) is'
+        ' extrapolated below 51 K with Debye and Einstein functions.',
+        'entropy', [ { 'temperatures_K' : [ 298.16 ],
+                       's_J_per_K_mol' : [ round( S, 2 ) ],
+                       's_err_J_per_K_mol' : [ round( dS, 2 ) ] } ] )
+    export_msd()
+    export_barker()
+    export_dispersion()
 
 def main():
-    plt = plots.plt()
-    plot_structures( plt )
-    plot_uij( plt )
+    structures()
     check_uij()
-    plot_vdos( plt )
-    plot_vdos_axes( plt )
-    plot_msd( plt )
-    plot_barker( plt )
-    plot_cv()
-    plot_xs( plt )
-    plot_xs_exfor( plt )
-    export()
+    plot_uij()
+    plot_vdos()
+    plot_vdos_axes()
+    plot_heatcapacity()
+    plot_thermo()
+    plot_msd()
+    plot_barker()
+    plot_exfor()
+    plot_xs()
+    zone_centre()
+    plot_dispersion()
     summary()
+    datalib()
 
 if __name__ == '__main__':
     main()

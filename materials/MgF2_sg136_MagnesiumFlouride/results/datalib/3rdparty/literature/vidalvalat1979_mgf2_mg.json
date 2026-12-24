@@ -1,0 +1,20 @@
+{
+ "id": "vidalvalat1979_mgf2_mg",
+ "reference": {
+  "authors": ["G.Vidal-Valat", "J.-P.Vidal", "C.M.E.Zeyen", "K.Kurki-Suonio"],
+  "title": "Neutron diffraction study of magnesium fluoride single crystals",
+  "publication": "Acta Crystallographica B35 (1979) 1584-1590",
+  "year": 1979,
+  "doi": "10.1107/S0567740879007184"
+ },
+ "origin": "Mean squared displacement (Ubar) of Mg in MgF2 at 52 and 300 K, from neutron diffraction on a single crystal (D9 at the ILL), Table 9 of the publication, their model (1) (isotropic extinction of type I, strong: y down to 0.47). Other extinction models of the publication give values 10% lower (model 3) or much lower (model 2, worse fit).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [52.0, 300.0],
+   "msd_AA2": [0.0022, 0.0047],
+   "msd_err_AA2": [0.00030000000000000003, 0.00030000000000000003]
+  }
+ ]
+}

@@ -6,9 +6,49 @@
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
  },
+ "almairac1974_fig4.csv": {
+  "doi": "10.1088/0022-3719/7/15/011",
+  "note": "points digitised from Fig. 4, traced from the raster image of the PDF by a script, not by eye, see the header of the file",
+  "origin": "R. Almairac and C. Benoit, J. Phys. C 7 (1974) 2614",
+  "retrieved": "2026-12-24",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0022-3719/7/15/011"
+ },
+ "almairac1974_table4.csv": {
+  "doi": "10.1088/0022-3719/7/15/011",
+  "note": "values transcribed from the table",
+  "origin": "R. Almairac and C. Benoit, J. Phys. C 7 (1974) 2614",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0022-3719/7/15/011"
+ },
+ "almairac1974_table5.csv": {
+  "doi": "10.1088/0022-3719/7/15/011",
+  "note": "values transcribed from the table",
+  "origin": "R. Almairac and C. Benoit, J. Phys. C 7 (1974) 2614",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0022-3719/7/15/011"
+ },
+ "barker2008_fig2.csv": {
+  "doi": "10.1107/S0021889808032858",
+  "note": "points digitised from Fig. 2, traced from the raster image of the PDF by a script, not by eye, see the header of the file",
+  "origin": "J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0021889808032858"
+ },
+ "barker2008_fig3.csv": {
+  "doi": "10.1107/S0021889808032858",
+  "note": "points digitised from Fig. 3 (closed symbols), traced from the raster image of the PDF by a script, not by eye, see the header of the file",
+  "origin": "J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0021889808032858"
+ },
  "cod_1526229.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
-  "note": "Haines et al. 2001, high pressure study",
+  "note": "Haines et al. 2001, at 1.7 GPa, compared",
   "origin": "Crystallography Open Database entry 1526229",
   "retrieved": "2026-12-12",
   "terms": "CC0-1.0",
@@ -43,7 +83,7 @@
   "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
   "note": "Koester et al. 1979, MgF2 powder",
   "origin": "EXFOR subentry 21660011",
-  "retrieved": "2026-12-12",
+  "retrieved": "2026-12-23",
   "terms": "CC-BY-4.0",
   "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/216/21660.json"
  },
@@ -52,7 +92,7 @@
   "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
   "note": "Koester et al. 1979, MgF2 powder",
   "origin": "EXFOR subentry 21660023",
-  "retrieved": "2026-12-12",
+  "retrieved": "2026-12-23",
   "terms": "CC-BY-4.0",
   "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/216/21660.json"
  },
@@ -72,11 +112,43 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-1249"
  },
+ "mp-1249_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, compared",
+  "origin": "Materials Project phonons of mp-1249",
+  "retrieved": "2026-12-23",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1249"
+ },
  "phonondb_mp-1249_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5",
   "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-1249",
   "retrieved": "2026-12-12",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5"
+ },
+ "todd1949_table1.csv": {
+  "doi": "10.1021/ja01180a068",
+  "note": "values transcribed from the table",
+  "origin": "S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/ja01180a068"
+ },
+ "vidalvalat1979_table9.csv": {
+  "doi": "10.1107/S0567740879007184",
+  "note": "values transcribed from the table",
+  "origin": "G. Vidal-Valat, J.-P. Vidal, C. M. E. Zeyen and K. Kurki-Suonio, Acta Cryst. B35 (1979) 1584",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567740879007184"
+ },
+ "vidalvalat1979_tables3-4.csv": {
+  "doi": "10.1107/S0567740879007184",
+  "note": "values transcribed from the table",
+  "origin": "G. Vidal-Valat, J.-P. Vidal, C. M. E. Zeyen and K. Kurki-Suonio, Acta Cryst. B35 (1979) 1584",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567740879007184"
  }
 }
