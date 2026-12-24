@@ -373,15 +373,19 @@ def plot_msd():
                 ncol = 2 )
     plots.save( fig, 'msd.svg' )
 
-# Sound velocities (km/s) along c (LA from C33, TA from C44) and in the
-# basal plane (LA from C11, TA from C66) of the measured elastic constants
-# (Table III of Nicklow et al.), for the slopes of the acoustic branches.
+# Sound velocities and their uncertainties (km/s) along c (LA from C33, TA
+# from C44) and in the basal plane (LA from C11, TA from C66) of the
+# measured elastic constants (Table III of Nicklow et al.), for the slopes
+# of the acoustic branches.
 def sound( density = 2.26 ):
     rows = [ line.split( ',' ) for line in inp( 'nicklow1972_table3.csv' )
              .read_text().splitlines() if line[:1] == 'C' and line[1:2]
              .isdigit() ]
-    return { r[0] : ( float( r[3] ) * 1e10 / ( density * 1e3 ) )**0.5 * 1e-3
-             for r in rows }
+    out = {}
+    for r in rows:
+        v = ( float( r[3] ) * 1e10 / ( density * 1e3 ) )**0.5 * 1e-3
+        out[r[0]] = ( v, 0.5 * v * float( r[4] ) / float( r[3] ) )
+    return out
 
 def fig6():
     # Points digitised from Fig. 6 of Nicklow et al. (1972): rows with
@@ -396,6 +400,11 @@ def fig6():
                    f = float( r['frequency_THz'] ),
                    dxi = num( r['xi_halfwidth'] ),
                    df = num( r['frequency_halfwidth_THz'] ) ) for r in rows ]
+
+# Energies (meV) of the B2g and E2g optical modes at Gamma measured by Mohr
+# et al. (2007, inelastic X-ray scattering, text of Section III).
+MOHR = ( 107.6, 196.0 )
+MEV_PER_THZ = 4.135667696
 
 # Markers of the branches of Fig. 6 in the plots (as in the figure where it
 # can be told: circles along [001] longitudinal, triangles transverse).
@@ -438,7 +447,8 @@ def plot_dispersion():
             k = xi * rl[name]   # 1/Aa (without 2pi)
             for cc in ( ( 'C33', 'C44' ) if name == 'Gamma-A' else
                         ( 'C11', 'C66' ) ):
-                ax.plot( xi, v[cc] * 1e3 * 1e10 * k * 1e-12, 'k:', lw = 0.8,
+                ax.plot( xi, v[cc][0] * 1e3 * 1e10 * k * 1e-12, 'k:',
+                         lw = 0.8,
                          label = compare.measured(
                              'sound velocities (C33, C44; C11, C66)' )
                          if cc == 'C33' and row == 0 else None )
@@ -461,6 +471,11 @@ def plot_dispersion():
                 ax.plot( [ 0 ], [ 1.35 ], 'k*', ms = 6,
                          label = compare.measured( 'TO along c at Gamma, '
                                                    'corrected (text)' )
+                         if row == 0 else None )
+                ax.plot( [ 0, 0 ], [ e / MEV_PER_THZ for e in MOHR ],
+                         'kD', ms = 4, mfc = 'none',
+                         label = compare.measured( 'Mohr 2007 (IXS): B2g, '
+                                                   'E2g at Gamma' )
                          if row == 0 else None )
             ax.set_ylim( 0, ymax )
             ax.set_xlim( 0, d['nicklow']['bands'][name]['xi'][-1] )
@@ -580,8 +595,15 @@ def summary():
         m = [ review.msd_at( f, t )['C'] for t in ( 300, 1150, 2150 ) ]
         print( f'{lbl}: U33 with the shape of the file at 300, 1150, 2150K: '
                + ', '.join( f'{3 * r * x / ( 2 + r ):.4f}' for x in m ) )
+    for lbl, f in dyn():
+        for t in ( 293.15, 300 ):
+            info = NC.createInfo( f'{f};temp={t}K' )
+            st = info.atominfos[0].sites
+            print( f'{lbl}: U11, U33 of the sites at {t:g}K (NCrystal): '
+                   + ', '.join( f'{x["uij"][0]:.4f} {x["uij"][2]:.4f}'
+                                for x in st ) )
     print( 'Sound velocities from the measured elastic constants (km/s):',
-           { k : round( x, 2 ) for k, x in sound().items() } )
+           { k : round( x[0], 2 ) for k, x in sound().items() } )
     for k, r in phon().items():
         print( f'{k}: elastic constants from the acoustic branches at xi'
                ' 0.01 (1e11 dyn/cm2): ' + ', '.join(
@@ -620,7 +642,8 @@ validation = f"""\
 # Validation of {fn} against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
 # heat capacities to 3000K, entropies, displacements from diffraction, the
-# VDOS and the phonons measured by inelastic neutron scattering.
+# VDOS and the phonons measured by inelastic neutron and X-ray scattering,
+# and sound velocities.
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_nicklow.ncmat' )}"
@@ -827,9 +850,10 @@ cfg = [""]
 comment = "Ueq of the X-ray refinement at 293K, and on request the rise \
 measured by neutron diffraction up to 2150K (Ludsteck) added to it, which \
 is too low as thermal diffuse scattering was not removed. Graphite is \
-very anisotropic (measured U33 about 4.5 times U11 at 293K), and the \
-plot shows only Ueq. C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq \
-at 293K: its displacements along c are too large (U33 0.025 against \
+very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot \
+shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. \
+C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq at 293K: the phonons of \
+its calculation give too large displacements along c (U33 0.025 against \
 0.014 Aa^2), as its bending modes near Gamma are too low."
 xmin = 5
 xmax = 2200
@@ -841,6 +865,39 @@ element = "C"
 [[plot.data]]
 literature = "ludsteck1972_graphite"
 element = "C"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements"
+cfg = [""]
+comment = "U11 (in the basal plane) and U33 (along c) of the two sites, \
+against the X-ray refinement at 293K (U11 0.0030 and 0.0033, U33 0.0140 \
+Aa^2) and, on request, U33 of the neutron refinement of Trucano and Chen \
+(0.016 and 0.017 Aa^2, temperature not stated, U11 not refined). \
+NCrystal scales the uij shape of the file, that of the X-ray refinement, \
+to the mean squared displacement of the VDOS, so at 293K both components \
+are 21 to 24% above the X-ray values (U33 0.0174 and 0.0169 Aa^2). On \
+request, the displacements per direction from the phonons of the DFPT \
+calculation behind the VDOS: U11 0.0030 as measured, but U33 0.025 Aa^2. \
+The excess is along c: the bending branch of the calculation, \
+interpolated from a 6x6x2 grid of wave vectors, is too low near Gamma \
+(see the phonon dispersion)."
+xmin = 5
+xmax = 500
+max_shown = 8
+max_shown_reason = "Two sites with U11 and U33 each: four curves and \
+the four measured values."
+
+[[plot.data]]
+literature = "chen1978_graphite_uij"
+
+[[plot.data]]
+literature = "trucano1975_graphite_uij"
+extra = true
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_graphite_uij"
 extra = true
 
 [[plot]]
@@ -861,14 +918,20 @@ element = "C"
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
+direction_ends = {{ "Gamma-A" = [0, 0, 0.5], "Gamma-M" = [0.5, 0, 0], \
+"Gamma-K" = [{1 / 3!r}, {1 / 3!r}, 0] }}
 comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite \
 (digitised from their Fig. 6), against the branches of the calculation \
 behind the VDOS of {fn} (DFPT, LDA), of their force model and of \
 mp-48. The sample is a powder in the basal plane: its in-plane phonons \
-are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima \
-(the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too \
-long and the interlayer modes much too soft. The DFPT bending branch is \
-too low near Gamma (below xi = 0.1)."
+are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima. \
+At Gamma: the TO mode along [001] corrected for resolution (1.35 THz), \
+and the B2g and E2g optical modes measured by inelastic X-ray \
+scattering (Mohr et al., 107.6 and 196.0 meV, DFPT 109 to 110 and 197 \
+meV, the force model of Nicklow et al. 172 meV for B2g). Lines from \
+Gamma: sound velocities from the measured elastic constants. mp-48 has \
+the c axis 5% too long and the interlayer modes much too soft. The DFPT \
+bending branch is too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
 literature = "nicklow1972_graphite"
@@ -898,6 +961,9 @@ extra = true
 
 [[plot.data]]
 literature = "nicklow1972_graphite_sound"
+
+[[plot.data]]
+literature = "mohr2007_graphite"
 """
 
 def ref( authors, title, publication, year, doi ):
@@ -975,6 +1041,8 @@ def export_dispersion():
             if any( p['df'] for p in sel ):
                 ser['frequency_err_THz'] = [ p['df'] or 0.0 for p in sel ]
             series.append( ser )
+    series.append( { 'direction' : 'Gamma', 'branch' : 'TO', 'method' :
+                     'neutron', 'xi' : [ 0.0 ], 'frequency_THz' : [ 1.35 ] } )
     compare.export_literature(
         'nicklow1972_graphite', NICKLOW,
         'Phonon frequencies of pyrolytic graphite (c axes aligned within'
@@ -989,28 +1057,125 @@ def export_dispersion():
         ' L, the longitudinal branches (LA and LO, not separated in the'
         ' figure). Uncertainties: half the vertical bar where the figure'
         ' has one, else 0. Left out: the horizontal bars (widths of the'
-        ' neutron groups in xi) and a point at M near 14 THz.',
+        ' neutron groups in xi) and a point at M near 14 THz. At Gamma: the'
+        ' TO mode along [001] (the E2g shear mode of the layers) after'
+        ' correction for the resolution and the spread of the c axes, about'
+        ' 1.35 THz (text and appendix of the publication).',
         'dispersion', series )
     v = sound()
-    rl = { 'Gamma-A' : 1 / 6.711, 'Gamma-M' : 2 / ( 3**0.5 * 2.464 ),
-           'Gamma-K' : 2 / 2.464 }
-    xi = [ 0.0, 0.05, 0.1 ]
-    series = [ { 'direction' : n, 'xi' : xi, 'frequency_THz' : [ round(
-                     v[c] * 1e3 * 1e10 * x * rl[n] * 1e-12, 4 ) for x in xi ] }
+    series = [ { 'direction' : n, 'branch' : br, 'velocity_m_per_s' : round(
+                     1e3 * v[c][0] ), 'velocity_err_m_per_s' : round(
+                     1e3 * v[c][1] ), 'method' : 'elastic constants' }
                for n, cs in ( ( 'Gamma-A', ( 'C33', 'C44' ) ),
                               ( 'Gamma-M', ( 'C11', 'C66' ) ),
                               ( 'Gamma-K', ( 'C11', 'C66' ) ) )
-               for c in cs ]
+               for br, c in zip( ( 'LA', 'TA' ), cs, strict = True ) ]
     compare.export_literature(
         'nicklow1972_graphite_sound', NICKLOW,
-        'Acoustic branches near Gamma from the elastic constants measured by'
-        ' the velocity of sound (E. S. Seldin, Table III of the publication:'
-        ' C11 106, C33 3.65, C44 0.40, C66 44 in 1e11 dyn/cm2) and a density'
-        ' of 2.26 g/cm3: frequency = v xi |b|, along c LA (C33) and TA'
-        ' (C44), in the basal plane LA (C11) and TA (C66). Only near'
-        ' Gamma (xi up to 0.1), where the branches are linear: the bending'
-        ' branch in the basal plane is not.', 'dispersion', series,
-        calculated = True )
+        'Sound velocities of pyrolytic graphite from the elastic constants'
+        ' measured by the velocity of sound (E. S. Seldin, Table III of the'
+        ' publication: C11 106(2), C33 3.65(10), C44 0.40(4), C66 44(2) in'
+        ' 1e11 dyn/cm2), v = (C/density)^(1/2) with a density of 2.26 g/cm3'
+        ' (that of the samples measured is not given): along c LA (C33) and'
+        ' TA (C44), in the basal plane LA (C11) and TA (C66, polarised in'
+        ' the plane), the same along Gamma-M and Gamma-K (hexagonal'
+        ' symmetry). Uncertainties from those of the elastic constants. The'
+        ' bending branch in the basal plane (polarised along c) is linear'
+        ' only very close to Gamma, with the velocity of C44.',
+        'sound_velocity', series )
+    compare.export_literature(
+        'mohr2007_graphite', ref(
+            [ 'M.Mohr', 'J.Maultzsch', 'E.Dobardzic', 'S.Reich',
+              'I.Milosevic', 'M.Damnjanovic', 'A.Bosak', 'M.Krisch',
+              'C.Thomsen' ], 'Phonon dispersion of graphite by inelastic'
+            ' x-ray scattering', 'Physical Review B 76 (2007) 035439', 2007,
+            '10.1103/PhysRevB.76.035439' ),
+        'Energies of the optical modes at the zone centre of graphite'
+        ' measured by inelastic X-ray scattering (ESRF ID28, resolution 3.0'
+        ' meV) on a single crystal grain of a natural graphite flake, as'
+        ' stated in the text: the in-plane E2g mode at 196.0 meV (1581'
+        ' cm^-1) and the out-of-plane B2g mode at 107.6 meV (868 cm^-1).'
+        ' The measured branches away from Gamma are shown in figures only.',
+        'dispersion', [ { 'direction' : 'Gamma', 'branch' : b, 'xi' : [ 0.0 ],
+                          'energy_meV' : [ e ] }
+                        for b, e in zip( ( 'B2g', 'E2g' ), MOHR,
+                                         strict = True ) ],
+        internal_note = 'Values from the text of the arXiv version'
+        ' (0705.2418v1), Section III.' )
+
+def esd( x ):
+    # Value and esd of a number written as 0.0140(3).
+    v, _, e = x.rstrip( ')' ).partition( '(' )
+    n = len( v.split( '.' )[1] )
+    return float( v ), round( int( e ) * 10**-n, n )
+
+def export_uij():
+    # U11 and U33 of each site: the X-ray refinement with extinction
+    # corrections at 293K (Table 1 of Chen and Trucano 1978), U33 of the
+    # neutron refinement in P6_3/mmc of Trucano and Chen 1975, and those of
+    # the phonons of the DFPT calculation (phonopy, up to 500K).
+    pos = { s : [ float( x ) for x in p ] for s, p in produce.sites.items() }
+    rows = { r['site'] : r for r in table( 'chen1978_table1.csv' )
+             if r['source'] == 'Chen 1977 with extinction' }
+    series = [ { 'site' : 'C', 'position' : pos[s], 'component' : c,
+                 'temperatures_K' : [ 293.0 ], 'uij_AA2' : [ esd( r[c] )[0] ],
+                 'uij_err_AA2' : [ esd( r[c] )[1] ] }
+               for s, r in rows.items() for c in ( 'U11', 'U33' ) ]
+    compare.export_literature(
+        'chen1978_graphite_uij', ref(
+            [ 'R.Chen', 'P.Trucano' ], 'Comparisons of atomic thermal motions'
+            ' for graphite at 300 K based on X-ray, neutron, and'
+            ' phonon-spectrum data', 'Acta Crystallographica A34 (1978)'
+            ' 979-982', 1978, '10.1107/S0567739478002004' ),
+        'Anisotropic displacements U11 (in the basal plane) and U33 (along'
+        ' c) of the two sites of C in graphite, 0,0,1/4 and 1/3,2/3,1/4,'
+        ' from the X-ray charge density refinement with extinction'
+        ' corrections of Chen, Trucano and Stewart (Acta Cryst. A33 (1977)'
+        ' 823, Mo K-alpha, natural single crystal, 293 K, no correction for'
+        ' thermal diffuse scattering), as given in Table 1 of the'
+        ' publication at "300 K", with their esd. U22 = U11, U12 = U11/2'
+        ' and U13 = U23 = 0 by symmetry. Left out: the refinement without'
+        ' extinction corrections (U33 0.0137 and 0.0138), and values'
+        ' derived from Debye temperatures (Ludsteck 1972) or from a model'
+        ' phonon spectrum (Young and Koppel 1965).', 'uij', series )
+    t = table( 'trucano1975_table2.csv' )
+    r, = [ x for x in t if x['refinement'] == 'P6_3/mmc' ]
+    compare.export_literature(
+        'trucano1975_graphite_uij', ref(
+            [ 'P.Trucano', 'R.Chen' ], 'Structure of graphite by neutron'
+            ' diffraction', 'Nature 258 (1975) 136-137', 1975,
+            '10.1038/258136a0' ),
+        'U33 (along c) of the two sites of C in graphite, 0,0,1/4 and'
+        ' 1/3,2/3,1/4, from single crystal neutron diffraction on a natural'
+        ' crystal, refinement in P6_3/mmc of Table 2 of the publication,'
+        ' with their esd (the other refinements, of lower symmetry, give'
+        ' 0.016 to 0.017). U11 was not refined but fixed at 0.0031 Aa2, so'
+        ' it is left out. Extinction was neglected. The temperature is not'
+        ' stated: the Debye temperatures given for U33 (490 and 470 K)'
+        ' correspond to about 290 to 295 K in the Debye model, so the'
+        ' values are shown at 293 K.', 'uij',
+        [ { 'site' : 'C', 'position' : pos[s], 'component' : 'U33',
+            'temperatures_K' : [ 293.0 ],
+            'uij_AA2' : [ esd( r[f'U33_{s}'] )[0] ],
+            'uij_err_AA2' : [ esd( r[f'U33_{s}'] )[1] ] } for s in pos ] )
+    m = phon()['dfpt']['msd_axes']
+    sel = [ i for i, x in enumerate( m['temperatures'] ) if x <= 500 ]
+    compare.export_literature(
+        'ncrystal_dataprep_dfpt_graphite_uij', OWN,
+        'Anisotropic displacements U11 (in the basal plane) and U33 (along'
+        ' c) of the two sites of C in graphite, 0,0,1/4 and 1/3,2/3,1/4,'
+        ' calculated with phonopy from the force constants of the DFPT'
+        ' calculation (Quantum ESPRESSO, LDA) behind the VDOS of the data'
+        ' file, from the phonons of each direction (modes below 0.05 THz'
+        ' left out), up to 500 K. How it was done: the section Own'
+        ' calculation of the reference.', 'uij',
+        [ { 'site' : 'C', 'position' : pos[s], 'component' : c,
+            'temperatures_K' : [ float( m['temperatures'][i] )
+                                 for i in sel ],
+            'uij_AA2' : [ round( m[s][c][i], 5 ) for i in sel ] }
+          for s in pos for c in ( 'U11', 'U33' ) ],
+        calculated = True, terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
@@ -1020,6 +1185,7 @@ def datalib():
     for k in ( 'nicklow', 'mp' ):
         compare.export_datafile( fn.replace( '.ncmat', f'_{k}.ncmat' ) )
     export_dispersion()
+    export_uij()
     datalib_more()
     T, cp = produce.desorbo()
     compare.export_literature(

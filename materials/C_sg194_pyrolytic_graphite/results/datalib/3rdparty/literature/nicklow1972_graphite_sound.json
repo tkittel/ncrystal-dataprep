@@ -7,40 +7,51 @@
   "year": 1972,
   "doi": "10.1103/PhysRevB.5.4951"
  },
- "origin": "Acoustic branches near Gamma from the elastic constants measured by the velocity of sound (E. S. Seldin, Table III of the publication: C11 106, C33 3.65, C44 0.40, C66 44 in 1e11 dyn/cm2) and a density of 2.26 g/cm3: frequency = v xi |b|, along c LA (C33) and TA (C44), in the basal plane LA (C11) and TA (C66). Only near Gamma (xi up to 0.1), where the branches are linear: the bending branch in the basal plane is not.",
+ "origin": "Sound velocities of pyrolytic graphite from the elastic constants measured by the velocity of sound (E. S. Seldin, Table III of the publication: C11 106(2), C33 3.65(10), C44 0.40(4), C66 44(2) in 1e11 dyn/cm2), v = (C/density)^(1/2) with a density of 2.26 g/cm3 (that of the samples measured is not given): along c LA (C33) and TA (C44), in the basal plane LA (C11) and TA (C66, polarised in the plane), the same along Gamma-M and Gamma-K (hexagonal symmetry). Uncertainties from those of the elastic constants. The bending branch in the basal plane (polarised along c) is linear only very close to Gamma, with the velocity of C44.",
  "terms": "publication-values",
- "quantity": "dispersion",
- "calculated": true,
+ "quantity": "sound_velocity",
  "series": [
   {
    "direction": "Gamma-A",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 0.2994, 0.5988]
+   "branch": "LA",
+   "velocity_m_per_s": 4019,
+   "velocity_err_m_per_s": 55,
+   "method": "elastic constants"
   },
   {
    "direction": "Gamma-A",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 0.0991, 0.1982]
+   "branch": "TA",
+   "velocity_m_per_s": 1330,
+   "velocity_err_m_per_s": 67,
+   "method": "elastic constants"
   },
   {
    "direction": "Gamma-M",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 5.0745, 10.1491]
+   "branch": "LA",
+   "velocity_m_per_s": 21657,
+   "velocity_err_m_per_s": 204,
+   "method": "elastic constants"
   },
   {
    "direction": "Gamma-M",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 3.2694, 6.5388]
+   "branch": "TA",
+   "velocity_m_per_s": 13953,
+   "velocity_err_m_per_s": 317,
+   "method": "elastic constants"
   },
   {
    "direction": "Gamma-K",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 8.7894, 17.5788]
+   "branch": "LA",
+   "velocity_m_per_s": 21657,
+   "velocity_err_m_per_s": 204,
+   "method": "elastic constants"
   },
   {
    "direction": "Gamma-K",
-   "xi": [0.0, 0.05, 0.1],
-   "frequency_THz": [0.0, 5.6628, 11.3256]
+   "branch": "TA",
+   "velocity_m_per_s": 13953,
+   "velocity_err_m_per_s": 317,
+   "method": "elastic constants"
   }
  ]
 }

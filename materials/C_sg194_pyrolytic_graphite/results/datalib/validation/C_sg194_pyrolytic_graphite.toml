@@ -8,7 +8,8 @@ summary_ncrystal = "4.4.7"
 # Validation of C_sg194_pyrolytic_graphite.ncmat against measured total cross
 # sections (polycrystalline graphite at 300 to 1020K, pyrolytic graphite),
 # heat capacities to 3000K, entropies, displacements from diffraction, the
-# VDOS and the phonons measured by inelastic neutron scattering.
+# VDOS and the phonons measured by inelastic neutron and X-ray scattering,
+# and sound velocities.
 
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_nicklow.ncmat"
@@ -174,7 +175,7 @@ gamma_reference = "10.1103/PhysRevB.5.4951"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Ueq of the X-ray refinement at 293K, and on request the rise measured by neutron diffraction up to 2150K (Ludsteck) added to it, which is too low as thermal diffuse scattering was not removed. Graphite is very anisotropic (measured U33 about 4.5 times U11 at 293K), and the plot shows only Ueq. C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq at 293K: its displacements along c are too large (U33 0.025 against 0.014 Aa^2), as its bending modes near Gamma are too low."
+comment = "Ueq of the X-ray refinement at 293K, and on request the rise measured by neutron diffraction up to 2150K (Ludsteck) added to it, which is too low as thermal diffuse scattering was not removed. Graphite is very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq at 293K: the phonons of its calculation give too large displacements along c (U33 0.025 against 0.014 Aa^2), as its bending modes near Gamma are too low."
 xmin = 5
 xmax = 2200
 
@@ -185,6 +186,27 @@ element = "C"
 [[plot.data]]
 literature = "ludsteck1972_graphite"
 element = "C"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements"
+cfg = [""]
+comment = "U11 (in the basal plane) and U33 (along c) of the two sites, against the X-ray refinement at 293K (U11 0.0030 and 0.0033, U33 0.0140 Aa^2) and, on request, U33 of the neutron refinement of Trucano and Chen (0.016 and 0.017 Aa^2, temperature not stated, U11 not refined). NCrystal scales the uij shape of the file, that of the X-ray refinement, to the mean squared displacement of the VDOS, so at 293K both components are 21 to 24% above the X-ray values (U33 0.0174 and 0.0169 Aa^2). On request, the displacements per direction from the phonons of the DFPT calculation behind the VDOS: U11 0.0030 as measured, but U33 0.025 Aa^2. The excess is along c: the bending branch of the calculation, interpolated from a 6x6x2 grid of wave vectors, is too low near Gamma (see the phonon dispersion)."
+xmin = 5
+xmax = 500
+max_shown = 8
+max_shown_reason = "Two sites with U11 and U33 each: four curves and the four measured values."
+
+[[plot.data]]
+literature = "chen1978_graphite_uij"
+
+[[plot.data]]
+literature = "trucano1975_graphite_uij"
+extra = true
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_graphite_uij"
 extra = true
 
 [[plot]]
@@ -201,7 +223,8 @@ element = "C"
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima (the true TO at Gamma is about 1.35 THz). mp-48 has the c axis 5% too long and the interlayer modes much too soft. The DFPT bending branch is too low near Gamma (below xi = 0.1)."
+direction_ends = { "Gamma-A" = [0, 0, 0.5], "Gamma-M" = [0.5, 0, 0], "Gamma-K" = [0.3333333333333333, 0.3333333333333333, 0] }
+comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima. At Gamma: the TO mode along [001] corrected for resolution (1.35 THz), and the B2g and E2g optical modes measured by inelastic X-ray scattering (Mohr et al., 107.6 and 196.0 meV, DFPT 109 to 110 and 197 meV, the force model of Nicklow et al. 172 meV for B2g). Lines from Gamma: sound velocities from the measured elastic constants. mp-48 has the c axis 5% too long and the interlayer modes much too soft. The DFPT bending branch is too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
 literature = "nicklow1972_graphite"
@@ -228,3 +251,6 @@ extra = true
 
 [[plot.data]]
 literature = "nicklow1972_graphite_sound"
+
+[[plot.data]]
+literature = "mohr2007_graphite"

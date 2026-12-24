@@ -1,0 +1,45 @@
+{
+ "id": "ncrystal_dataprep_dfpt_graphite_uij",
+ "reference": {
+  "authors": ["NCrystal developers"],
+  "title": "Phonons of graphite, DFPT calculation for C_sg194_pyrolytic_graphite.ncmat",
+  "publication": "ncrystal-dataprep (materials/C_sg194_pyrolytic_graphite)",
+  "year": 2026,
+  "url": "https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/materials/C_sg194_pyrolytic_graphite/README.md#own-calculation"
+ },
+ "origin": "Anisotropic displacements U11 (in the basal plane) and U33 (along c) of the two sites of C in graphite, 0,0,1/4 and 1/3,2/3,1/4, calculated with phonopy from the force constants of the DFPT calculation (Quantum ESPRESSO, LDA) behind the VDOS of the data file, from the phonons of each direction (modes below 0.05 THz left out), up to 500 K. How it was done: the section Own calculation of the reference.",
+ "terms": "Apache-2.0",
+ "licence_stated_at": "https://github.com/tkittel/ncrystal-dataprep",
+ "quantity": "uij",
+ "calculated": true,
+ "series": [
+  {
+   "site": "C",
+   "position": [0.0, 0.0, 0.25],
+   "component": "U11",
+   "temperatures_K": [20.0, 50.0, 100.0, 200.0, 293.15, 300.0, 500.0],
+   "uij_AA2": [0.00165, 0.00176, 0.00197, 0.00247, 0.003, 0.00304, 0.00431]
+  },
+  {
+   "site": "C",
+   "position": [0.0, 0.0, 0.25],
+   "component": "U33",
+   "temperatures_K": [20.0, 50.0, 100.0, 200.0, 293.15, 300.0, 500.0],
+   "uij_AA2": [0.00511, 0.00685, 0.01024, 0.01769, 0.02494, 0.02548, 0.04143]
+  },
+  {
+   "site": "C",
+   "position": [0.3333333333333333, 0.6666666666666666, 0.25],
+   "component": "U11",
+   "temperatures_K": [20.0, 50.0, 100.0, 200.0, 293.15, 300.0, 500.0],
+   "uij_AA2": [0.00165, 0.00175, 0.00197, 0.00247, 0.003, 0.00304, 0.00431]
+  },
+  {
+   "site": "C",
+   "position": [0.3333333333333333, 0.6666666666666666, 0.25],
+   "component": "U33",
+   "temperatures_K": [20.0, 50.0, 100.0, 200.0, 293.15, 300.0, 500.0],
+   "uij_AA2": [0.0051, 0.00684, 0.01022, 0.01766, 0.02489, 0.02543, 0.04135]
+  }
+ ]
+}

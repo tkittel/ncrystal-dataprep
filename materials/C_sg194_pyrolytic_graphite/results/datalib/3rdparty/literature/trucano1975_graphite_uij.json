@@ -1,0 +1,31 @@
+{
+ "id": "trucano1975_graphite_uij",
+ "reference": {
+  "authors": ["P.Trucano", "R.Chen"],
+  "title": "Structure of graphite by neutron diffraction",
+  "publication": "Nature 258 (1975) 136-137",
+  "year": 1975,
+  "doi": "10.1038/258136a0"
+ },
+ "origin": "U33 (along c) of the two sites of C in graphite, 0,0,1/4 and 1/3,2/3,1/4, from single crystal neutron diffraction on a natural crystal, refinement in P6_3/mmc of Table 2 of the publication, with their esd (the other refinements, of lower symmetry, give 0.016 to 0.017). U11 was not refined but fixed at 0.0031 Aa2, so it is left out. Extinction was neglected. The temperature is not stated: the Debye temperatures given for U33 (490 and 470 K) correspond to about 290 to 295 K in the Debye model, so the values are shown at 293 K.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "C",
+   "position": [0.0, 0.0, 0.25],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.016],
+   "uij_err_AA2": [0.002]
+  },
+  {
+   "site": "C",
+   "position": [0.3333333333333333, 0.6666666666666666, 0.25],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.017],
+   "uij_err_AA2": [0.002]
+  }
+ ]
+}

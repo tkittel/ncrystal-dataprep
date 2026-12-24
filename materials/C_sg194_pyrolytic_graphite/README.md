@@ -176,9 +176,15 @@ Read for this material:
   doi:10.1103/PhysRevB.79.155107 (arXiv copy, tables): lattice constants
   and bulk moduli of diamond for LDA and PBE (3.532 and 3.569 Å, 467 and
   434 GPa), the reference for the pseudopotential test (Own calculation).
+- Mohr et al., Phys. Rev. B 76 (2007) 035439,
+  doi:10.1103/PhysRevB.76.035439 (arXiv version, the parts on graphite):
+  inelastic X-ray scattering on a grain of a natural graphite flake,
+  in-plane branches in figures only. Their own zone-centre energies in the
+  text: E2g 196.0 meV and B2g 107.6 meV (other zone-centre values there are
+  quoted from others, not used). DFPT 197.4 to 197.6 and 109.3 to 110.0
+  meV, the force model of Nicklow et al. 172 meV for B2g.
 - Read and not used: Mittal et al., Solid State Commun. 332 (2021) 114324
-  (calculation only), Mohr et al., Phys. Rev. B 76 (2007) 035439 (in-plane
-  branches by inelastic X-ray scattering, figures only, see below), Dean
+  (calculation only), Dean
   et al., Phys. Rev. B 82 (2010) 014533 (CaC6), Okita et al.,
   Radioisotopes 73 (2024) 233 (molecular dynamics), Tran et al., J. Chem.
   Phys. 144 (2016) 204120 (per-solid values only in the supplement).
@@ -206,10 +212,10 @@ each kind of marker was read.
 Publications with phonon energies or measured spectra of graphite, not
 held:
 
-- Maultzsch et al., Phys. Rev. Lett. 92 (2004) 075501, and Mohr et al.,
-  Phys. Rev. B 76 (2007) 035439 (inelastic X-ray scattering, in-plane
-  branches up to 200 meV): would test the in-plane optical modes of the
-  calculations. Not asked for: Cv above 300 K (where those modes count)
+- Maultzsch et al., Phys. Rev. Lett. 92 (2004) 075501 (inelastic X-ray
+  scattering, in-plane branches up to 200 meV), and tables of the in-plane
+  branches of Mohr et al. (figures only): would test the in-plane optical
+  modes of the calculations. Not asked for: Cv above 300 K (where those modes count)
   is the same within 0.4% for DFPT, ENDF/B-VIII.0 and mp-48.
 - Bosak et al., Phys. Rev. B 75 (2007) 153408 (elastic constants of
   single crystals by inelastic X-ray scattering): C44 of a single crystal,
@@ -346,7 +352,10 @@ known to about 5%, the compression modes to about 2%. q-grid (6x6x2):
 the interpolated branches follow the measured ones within 6% from xi =
 0.12 in the basal plane and along c, but the bending branch is too low
 below xi = 0.1 (Against the measurements), so the in-plane grid is too
-coarse there. Not yet checked by direct DFPT at q off the grid.
+coarse there. Checked by direct DFPT (ph.x, same settings) at q off
+the grid: at (0.05,0,0) the bending branch is 0.715 THz, interpolated
+0.22 THz (the other 11 branches within 3%), at (0.25,0,0) all branches
+agree within 0.7% (4.77 against 4.80 THz for the lowest).
 
 Against the measurements:
 
@@ -527,19 +536,37 @@ the review. From the existing plots:
 - vdos: the measured VDOS of PGA (Al-Qasir et al. 2021, digitised).
 - dispersion: the measured phonons of Nicklow et al. (digitised), with
   labels of the branches, the DFPT branches tied to the data file, the
-  Nicklow model and mp-48 tied to their data files on request, and the
-  measured sound velocities near Gamma.
+  Nicklow model and mp-48 tied to their data files on request. At Gamma
+  (zone-centre energies): the corrected TO along c of Nicklow et al. (1.35
+  THz, neutron) and E2g and B2g of Mohr et al. (IXS). Sound velocities
+  (LA, TA along Gamma-A, Gamma-M and Gamma-K) from the elastic constants of
+  Seldin in Table III of Nicklow et al., with a density of 2.26 g/cm³.
+- uij (U11 and U33 of both sites, 5 to 500 K): the X-ray refinement with
+  extinction corrections (Chen and Trucano 1978, Table 1), on request U33
+  of the P6_3/mmc neutron refinement of Trucano and Chen (U11 was fixed,
+  temperature not stated: shown at 293 K, as its Debye temperatures 490
+  and 470 K give 290 to 295 K in the Debye model), and on request U11 and
+  U33 of the DFPT phonons (phonopy, `msd_axes` of `output/phonons.json`),
+  as calculated. NCrystal scales the shape of the file to the msd, so at
+  293 K the DFPT file gives U11 0.0037 and 0.0040, U33 0.0174 and 0.0169
+  Å² (21 to 24% above the X-ray values), the Nicklow model 0.0030, 0.0032,
+  0.0139, 0.0135 and mp-48 0.0044, 0.0047, 0.0207, 0.0201 (ENDF/B-VIII.0:
+  0.0026, 0.0028, 0.0123, 0.0120). Left out: the Ludsteck and Young and
+  Koppel rows of Table 1 of Chen and Trucano (from Debye temperatures and
+  a model), and Ludsteck's rise above 300 K (in the msd plot), so that the
+  range stays where the 293 K values can be read. `max_shown` 8 (four
+  curves, four measured values).
 - The DFPT branches are literature data citing the section Own
   calculation of this README by its URL, with terms Apache-2.0, as there
   is no publication.
 
-Per-axis displacements cannot be shown on the website (msd plots are per
-element): the msd plot comment points here, `results/plots/msd.svg` has
-them. Each plot shows at most 6 curves and series by default, so no
-`max_shown` is set.
+`results/plots/msd.svg` also has the per-axis displacements of the force
+models up to 2200 K. All other plots show at most 6 curves and series by
+default, so no other `max_shown` is set.
 
-Checked with `ncdatalibtool check -n biome` on a clone of ncrystal-datalib
-with these files copied in.
+Checked with `ncdatalibtool check` (biome after `npm ci` in `web/`) and
+`ncdatalibtool sitedata` on a clone of ncrystal-datalib with these files
+copied in.
 
 ## Open issues
 

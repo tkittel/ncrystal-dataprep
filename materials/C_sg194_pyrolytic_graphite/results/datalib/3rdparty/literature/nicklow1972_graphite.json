@@ -7,7 +7,7 @@
   "year": 1972,
   "doi": "10.1103/PhysRevB.5.4951"
  },
- "origin": "Phonon frequencies of pyrolytic graphite (c axes aligned within about 0.4 deg, a axes random) measured by inelastic neutron scattering, digitised from Fig. 6 of the publication (by a script from the page scan, frequencies to about 0.02 THz). Along [001] (Gamma-A): LA, LO, TA, TO, the TA and TO as uncorrected positions of the intensity maxima (the true TO at Gamma is about 1.35 THz, the point 1.49). In the basal plane (shown on Gamma-M, as plotted in the publication; the direction in the plane is not defined for this sample): TA_perp and TO_perp (displacements along c) and L, the longitudinal branches (LA and LO, not separated in the figure). Uncertainties: half the vertical bar where the figure has one, else 0. Left out: the horizontal bars (widths of the neutron groups in xi) and a point at M near 14 THz.",
+ "origin": "Phonon frequencies of pyrolytic graphite (c axes aligned within about 0.4 deg, a axes random) measured by inelastic neutron scattering, digitised from Fig. 6 of the publication (by a script from the page scan, frequencies to about 0.02 THz). Along [001] (Gamma-A): LA, LO, TA, TO, the TA and TO as uncorrected positions of the intensity maxima (the true TO at Gamma is about 1.35 THz, the point 1.49). In the basal plane (shown on Gamma-M, as plotted in the publication; the direction in the plane is not defined for this sample): TA_perp and TO_perp (displacements along c) and L, the longitudinal branches (LA and LO, not separated in the figure). Uncertainties: half the vertical bar where the figure has one, else 0. Left out: the horizontal bars (widths of the neutron groups in xi) and a point at M near 14 THz. At Gamma: the TO mode along [001] (the E2g shear mode of the layers) after correction for the resolution and the spread of the c axes, about 1.35 THz (text and appendix of the publication).",
  "terms": "publication-values",
  "quantity": "dispersion",
  "series": [
@@ -65,6 +65,13 @@
    "branch": "TO_perp",
    "xi": [0.0492, 0.099, 0.1489, 0.1981, 0.2396, 0.2978, 0.3615, 0.4031, 0.4321],
    "frequency_THz": [3.813, 3.906, 4.223, 4.858, 5.835, 7.54, 10.033, 11.028, 12.536]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "TO",
+   "method": "neutron",
+   "xi": [0.0],
+   "frequency_THz": [1.35]
   }
  ]
 }

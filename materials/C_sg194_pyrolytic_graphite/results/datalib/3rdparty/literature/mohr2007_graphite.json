@@ -1,0 +1,28 @@
+{
+ "id": "mohr2007_graphite",
+ "reference": {
+  "authors": ["M.Mohr", "J.Maultzsch", "E.Dobardzic", "S.Reich", "I.Milosevic", "M.Damnjanovic", "A.Bosak", "M.Krisch", "C.Thomsen"],
+  "title": "Phonon dispersion of graphite by inelastic x-ray scattering",
+  "publication": "Physical Review B 76 (2007) 035439",
+  "year": 2007,
+  "doi": "10.1103/PhysRevB.76.035439"
+ },
+ "origin": "Energies of the optical modes at the zone centre of graphite measured by inelastic X-ray scattering (ESRF ID28, resolution 3.0 meV) on a single crystal grain of a natural graphite flake, as stated in the text: the in-plane E2g mode at 196.0 meV (1581 cm^-1) and the out-of-plane B2g mode at 107.6 meV (868 cm^-1). The measured branches away from Gamma are shown in figures only.",
+ "terms": "publication-values",
+ "internal_note": "Values from the text of the arXiv version (0705.2418v1), Section III.",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "B2g",
+   "xi": [0.0],
+   "energy_meV": [107.6]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "E2g",
+   "xi": [0.0],
+   "energy_meV": [196.0]
+  }
+ ]
+}
