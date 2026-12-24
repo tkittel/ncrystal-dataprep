@@ -70,13 +70,11 @@ directions = ( 'Gamma-M', 'Gamma-X', 'Gamma-Z' )
 exfor_sets = ( ( '21660011', 'Koester 1979, powder' ),
                ( '21660023', 'Koester 1979, powder, with water' ) )
 # Directions of Table 5 of Almairac and Benoit (1974) as in the dispersion
-# plot, with their ends (reciprocal lattice units).
-sound_dirs = { '[001]' : ( 'Gamma-Z', [ 0, 0, 0.5 ] ),
-               '[100]' : ( 'Gamma-X', [ 0.5, 0, 0 ] ),
-               '[110]' : ( 'Gamma-M', [ 0.5, 0.5, 0 ] ) }
-# Position (1/2-x,1/2+x,1/2) for which NCrystal gives the uij of the F site
-# (and the website draws them): U12 there is minus that at (x,x,0).
-f_pos = ( 0.1972, 0.8028, 0.5 )
+# plot, with the wave vector at xi=1 (reciprocal lattice units, xi as in
+# Fig. 4: 0.5 at Z, X and M).
+sound_dirs = { '[001]' : ( 'Gamma-Z', [ 0, 0, 1 ] ),
+               '[100]' : ( 'Gamma-X', [ 1, 0, 0 ] ),
+               '[110]' : ( 'Gamma-M', [ 1, 1, 0 ] ) }
 uij_comps = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
 
 def inp( f ):
@@ -114,8 +112,8 @@ def table9( model ):
 
 def table34( model ):
     # {T: {(element, component): (U, esd)}} (Aa^2) of a model of Tables 3
-    # and 4 of Vidal-Valat et al. (1979), U12 of F for f_pos. F U11 of model
-    # (2) at 300K is printed 0.074 for 0.0074 (Table 9): fixed.
+    # and 4 of Vidal-Valat et al. (1979), F at (x,x,0). F U11 of model (2)
+    # at 300K is printed 0.074 for 0.0074 (Table 9): fixed.
     res = {}
     for r in rows( 'vidalvalat1979_tables3-4.csv' ):
         el, _, c = r['row_label'].partition( ' ' )
@@ -125,8 +123,7 @@ def table34( model ):
         if ( el, c, model, r['T_K'] ) == ( 'F', 'U11', 'Model (2)', '300' ):
             v /= 10
         res.setdefault( float( r['T_K'] ), {} )[( el, c )] = (
-            -v if ( el, c ) == ( 'F', 'U12' ) else v,
-            1e-4 * float( r['esd'] ) )
+            v, 1e-4 * float( r['esd'] ) )
     return res
 
 def extinction_range( el ):
@@ -152,18 +149,19 @@ def cod9007534_uij():
     return res
 
 def model_uij( t ):
-    # {(element, component): U} (Aa^2) of the proposed file at t (K), as
-    # NCrystal gives them for its sites (as drawn on the website).
+    # {(element, component): U} (Aa^2) of the proposed file at t (K) for the
+    # sites as listed: their uij scaled to the msd of the VDOS, checked
+    # against those NCrystal gives for a symmetry image (U12 up to sign).
     info = NC.createInfo( f'{out( fn )};temp={t}K' )
+    msd = review.msd_at( out( fn ), t )
+    q = { ai.atomData.displayLabel() : s['uij'] for ai, ( s, ) in
+          zip( info.atominfos, info._query( 'sites' ), strict = True ) }
     res = {}
-    for ai, ( s, ) in zip( info.atominfos, info._query( 'sites' ),
-                           strict = True ):
-        el = ai.atomData.displayLabel()
-        if el == 'F' and not np.allclose( s['position'], f_pos ):
-            raise SystemExit( f"NCrystal gives the F site at {s['position']},"
-                              f' not {f_pos}: check the sign of U12' )
-        res.update( { ( el, c ) : u for c, u in zip( uij_comps, s['uij'],
-                                                     strict = True ) } )
+    for el, *_, u0 in produce.site_list():
+        u = np.array( u0 ) * msd[el] / ( sum( u0[:3] ) / 3 )
+        assert np.allclose( np.abs( u ), np.abs( q[el] ), rtol = 1e-6 )
+        res.update( zip( ( ( el, c ) for c in uij_comps ), u,
+                         strict = True ) )
     return res
 
 def sound_vs( key ):
@@ -582,12 +580,15 @@ sv_soft = next( x for x in sv_mp if x[:2] == ( '[110]', '[1-10]' ) )
 sv_mp_rest = [ x[3] for x in sv_mp if x is not sv_soft ]
 sv_pdb = [ x[3] for x in sound_vs( 'phonondb' ) ]
 assert max( sv_pdb ) < 0
-ends = ', '.join( f'"{d}" = {e}' for d, e in sorted( sound_dirs.values() ) )
+vectors = ', '.join( f'"{d}" = {v}'
+                     for d, v in sorted( sound_dirs.values() ) )
 uij_calc = { t : model_uij( t ) for t in ( 52, 300 ) }
 uij_vv = table34( 'Model (1)' )
 
 def uij_comment( el ):
-    # Comment of the uij plot of an element.
+    # Comment of the uij plot of an element (U12 of curve and data checked
+    # to agree in sign at 300K).
+    assert uij_calc[300][( el, 'U12' )] * uij_vv[300][( el, 'U12' )][0] > 0
     def calc( c, t ):
         return f'{uij_calc[t][( el, c )]:.4f}'
     def meas( c, t ):
@@ -617,9 +618,7 @@ def uij_comment( el ):
                  f' they give {calc( "U11", 52 )}, {calc( "U33", 52 )} and'
                  f' {calc( "U12", 52 )} Å², measured {meas( "U11", 52 )},'
                  f' {meas( "U33", 52 )} and {meas( "U12", 52 )}: the measured'
-                 ' displacements are rounder at 52 K. U12 is for F'
-                 ' at (0.1972, 0.8028, 1/2), and has the other sign at (x, x,'
-                 ' 0).' )
+                 ' displacements are rounder at 52 K.' )
 
 validation = f"""\
 # Validation of {fn} against the total cross
@@ -863,7 +862,7 @@ no_data_reason = "No measured phonon spectrum of MgF2 was found."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
-direction_ends = {{ {ends} }}
+direction_vectors = {{ {vectors} }}
 comment = "Measured at room temperature, against the branches of the \
 calculations behind the phonon spectra of {fn} \
 (Materials Project) and of {fn_pdb} (phonondb). xi is along \
@@ -1156,17 +1155,15 @@ def export_sound():
 
 def export_uij():
     # uij against the temperature, one data set per source and site: U11 (=
-    # U22), U33 and U12 as measured (U13 = U23 = 0 by symmetry), U12 of F
-    # for f_pos (the website draws the uij of that position).
+    # U22), U33 and U12 as measured (U13 = U23 = 0 by symmetry), F with its
+    # position as listed in the data file, (x,x,0) as published (the website
+    # gives the uij of the file at the position of the data).
     vv = table34( 'Model (1)' )
     bk = cod9007534_uij()
-    f_note = ( ' U12 is given for F at (0.1972, 0.8028, 1/2), where its sign'
-               ' is the opposite of that for F at (x, x, 0) of the'
-               ' publication.' )
     for el in elements:
         e = el.lower()
-        pos = { 'position' : list( f_pos ) } if el == 'F' else {}
-        note = f_note if el == 'F' else ''
+        pos = ( { 'position' : list( produce.sites[el] ) } if el == 'F'
+                else {} )
         def one( comp, temps, values, errs = None, el = el, pos = pos ):
             s = { 'site' : el, **pos, 'component' : comp,
                   'temperatures_K' : temps, 'uij_AA2' : values }
@@ -1182,7 +1179,7 @@ def export_uij():
             ' extinction of type I, strong: y down to 0.47). Other extinction'
             ' models of the publication give U11 and U33 up to'
             f' {-100 * extinction_range( el )[0][0]:.0f}% lower (model 3) or'
-            ' much lower (model 2, worse fit).' + note,
+            ' much lower (model 2, worse fit).',
             'uij', [ one( c, T, [ vv[t][( el, c )][0] for t in T ],
                           [ vv[t][( el, c )][1] for t in T ] )
                      for c in ( 'U11', 'U33', 'U12' ) ] )
@@ -1212,10 +1209,9 @@ def export_uij():
             ' room temperature (taken as 293 K), from a refinement of X-ray'
             ' film data (hk0 reflections) without correction for extinction,'
             ' as given in COD 9007534 from Table 1 of the publication. U33 is'
-            ' left out: it was not refined.' + note,
+            ' left out: it was not refined.',
             'uij', [ one( 'U11', [ 293.0 ], [ u[0] ] ),
-                     one( 'U12', [ 293.0 ], [ -u[3] if el == 'F'
-                                              else u[3] ] ) ] )
+                     one( 'U12', [ 293.0 ], [ u[3] ] ) ] )
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:

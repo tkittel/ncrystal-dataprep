@@ -180,7 +180,7 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of F"
 cfg = [""]
-comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 3 to 13% or 15 to 53% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11, U33 and U12 of 0.0094, 0.0069 and 0.0039 Å², measured 0.0087(2), 0.0062(2) and 0.0034(2). At 52 K they give 0.0041, 0.0030 and 0.0017 Å², measured 0.0041(2), 0.0030(2) and 0.0005(2): the measured displacements are rounder at 52 K. U12 is for F at (0.1972, 0.8028, 1/2), and has the other sign at (x, x, 0)."
+comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 3 to 13% or 15 to 53% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11, U33 and U12 of 0.0094, 0.0069 and -0.0039 Å², measured 0.0087(2), 0.0062(2) and -0.0034(2). At 52 K they give 0.0041, 0.0030 and -0.0017 Å², measured 0.0041(2), 0.0030(2) and -0.0005(2): the measured displacements are rounder at 52 K."
 xmin = 5
 xmax = 600
 
@@ -209,7 +209,7 @@ no_data_reason = "No measured phonon spectrum of MgF2 was found."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
-direction_ends = { "Gamma-M" = [0.5, 0.5, 0], "Gamma-X" = [0.5, 0, 0], "Gamma-Z" = [0, 0, 0.5] }
+direction_vectors = { "Gamma-M" = [1, 1, 0], "Gamma-X" = [1, 0, 0], "Gamma-Z" = [0, 0, 1] }
 comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (Materials Project) and of MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone centre: Raman, infrared and neutron frequencies, the infrared ones with the longitudinal optical modes (up to 18.75 THz), which the Materials Project lacks (no Born charges). Lines from the zone centre: ultrasonic sound velocities. The Materials Project gives them within -6% to +5%, apart from the shear wave along [110] polarised along [1-10] (2.81 km/s), 34% too fast, and phonondb 1 to 4% too slow."
 
 [[plot.data]]

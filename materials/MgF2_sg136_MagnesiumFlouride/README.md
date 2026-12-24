@@ -468,10 +468,8 @@ files:
 - uij of Mg and of F (U11, U33, U12): Vidal-Valat et al. 1979 (neutrons,
   52 and 300K, model (1) of Tables 3 and 4), with Vidal et al. 1981 and
   Baur 1976 (X-rays, U11 and U33) and Baur and Khan 1971 (U11 and U12, from
-  COD 9007534) extra. U12 of F is given for (.1972,.8028,1/2), the position
-  of the site that NCrystal reports and the website draws (negated from
-  the published (x,x,0)): `model_uij` in `scripts/plots.py` stops if
-  NCrystal reports another one.
+  COD 9007534) extra. F is given at (x,x,0), as published and as listed in
+  the data file.
 - dispersion: Almairac and Benoit 1974 (Fig. 4, room temperature,
   digitised, without its points at Gamma) against the branches of the
   Materials Project and of phonondb. At Gamma the infrared and neutron
