@@ -526,6 +526,202 @@ phonondb_uuid = '085cd23e-52cd-43fa-8d44-27371dcc82d5'
 # Tables of Schober et al. by direction.
 dirs = { 'Gamma-Z' : ( 5, 6, 7 ), 'Gamma-A' : ( 8, 9 ),
          'Gamma-D' : ( 10, 11 ) }
+# Labels of the representations of the acoustic modes along each direction
+# (Table 2 of Schober et al.): polarised in the plane through the direction
+# and the c axis (or along the direction, Gamma-Z: LA), and polarised along
+# the 2-fold axis perpendicular to it (Gamma-Z: TA).
+sound_reps = { 'Gamma-Z' : ( 'Lambda1', 'Lambda3' ),
+               'Gamma-A' : ( 'Sigma1', 'Sigma2' ),
+               'Gamma-D' : ( "Sigma'1", "Sigma'2" ) }
+# Sign of s14 of Tefft (1966) in the axes of the data file (x along a, z
+# along c): negative, as all calculations show, and as the slow TA measured
+# by Schober et al. along Gamma-A and Gamma-D fits better
+# (sound_velocities() prints both signs).
+s14_sign = -1
+# Ends (xi = 0.5) of the directions of Schober et al., hexagonal indices.
+direction_ends = { 'Gamma-Z' : ( 0, 0, 1.5 ), 'Gamma-A' : ( -0.5, 0.5, 0.5 ),
+                   'Gamma-D' : ( 0.5, -0.5, 1 ) }
+
+def tefft():
+    # Elastic compliances (s11, s33, s44, s12, s13, s14 in 1e-12 m^2/N) and
+    # their standard deviations, at 298.2K, from Tefft (1966, Table 1), whose
+    # first row is printed as 273.2K but is at 25C (text p. 279).
+    line = next( x for x in inp( 'tefft1966_table1.csv' ).read_text()
+                 .splitlines() if x.startswith( '273.2,' ) )
+    v = [ x.split( '±' ) for x in line.split( ',' )[1:] ]
+    return ( np.array( [ float( a ) for a, _ in v ] ),
+             np.array( [ float( b ) for _, b in v ] ) )
+
+def christoffel( s, n, rho ):
+    # Phase velocities (m/s, ascending) and polarisations (columns) of plane
+    # waves along n (cartesian, x along a, z along c) from compliances s (as
+    # tefft(), s14 as in these axes) and density rho (kg/m^3).
+    s11, s33, s44, s12, s13, s14 = s * 1e-12
+    S = np.array( [ [ s11, s12, s13, s14, 0, 0 ], [ s12, s11, s13, -s14, 0, 0 ],
+                    [ s13, s13, s33, 0, 0, 0 ], [ s14, -s14, 0, s44, 0, 0 ],
+                    [ 0, 0, 0, 0, s44, 2 * s14 ],
+                    [ 0, 0, 0, 0, 2 * s14, 2 * ( s11 - s12 ) ] ] )
+    C = np.linalg.inv( S )
+    vo = ( ( 0, 5, 4 ), ( 5, 1, 3 ), ( 4, 3, 2 ) )   # Voigt index of ij
+    n = np.asarray( n ) / np.linalg.norm( n )
+    G = np.array( [ [ sum( C[vo[i][j], vo[k][m]] * n[j] * n[m]
+                           for j in range( 3 ) for m in range( 3 ) )
+                      for k in range( 3 ) ] for i in range( 3 ) ] )
+    w, e = np.linalg.eigh( G )
+    return np.sqrt( w / rho ), e
+
+def hex_cart( hh ):
+    # Cartesian wave vector (1/Aa, no 2pi) of hexagonal indices hh.
+    return np.asarray( hh, dtype = float ) @ np.linalg.inv(
+        review._lattice( produce.cell ) )
+
+def direction_hex( name, xi = 0.5 ):
+    # Hexagonal indices of xi along a direction of Schober et al.
+    from phonons import M, directions
+    return np.linalg.solve( M, xi * np.array( directions[name],
+                                              dtype = float ) )
+
+def sound_modes( s, name, rho ):
+    # (label, LA or TA, velocity) of the acoustic modes along a direction,
+    # from christoffel(), labelled by sound_reps (ascending within a label).
+    n = hex_cart( direction_hex( name ) )
+    v, e = christoffel( s, n, rho )
+    nn = n / np.linalg.norm( n )
+    axes = [ np.array( [ np.cos( a ), np.sin( a ), 0 ] )
+             for a in np.radians( ( 0, 60, 120 ) ) ]
+    ax = [ u for u in axes if abs( u @ nn ) < 1e-9 ]
+    out = []
+    for i in range( 3 ):
+        odd = name != 'Gamma-Z' and abs( e[:, i] @ ax[0] ) > 1 - 1e-9
+        lt = 'LA' if abs( e[:, i] @ nn ) > 0.7 else 'TA'
+        lbl = sound_reps[name][1 if odd or ( name == 'Gamma-Z' and
+                                              lt == 'TA' ) else 0]
+        out.append( ( lbl, lt, float( v[i] ) ) )
+    return sorted( out, key = lambda x: ( x[0], x[2] ) )
+
+def calc_velocities( key ):
+    # Velocities (m/s) of the acoustic branches of a calculation near Gamma
+    # along each direction, (4 v(0.01) - v(0.02))/3 with v = nu/k: {name:
+    # [(label or None, velocity)]}, labelled by output/branch_labels.json
+    # where it has them (ascending within a label, or overall).
+    d = json.loads( out( 'dfpt.json' if key == 'dfpt' else 'phonons.json' )
+                    .read_text() )
+    b = d['bands'] if key == 'dfpt' else d[key]['bands']
+    labels = json.loads( out( 'branch_labels.json' ).read_text() ).get( key )
+    res = {}
+    for name in dirs:
+        xi = np.array( b[name]['xi'] )
+        f = np.array( b[name]['branches'] )
+        i1, i2 = ( int( np.argmin( abs( xi - x ) ) ) for x in ( 0.01, 0.02 ) )
+        k1, k2 = ( np.linalg.norm( hex_cart( direction_hex( name, xi[i] ) ) )
+                   for i in ( i1, i2 ) )
+        ac = np.argsort( f[:, i1] )[:3]
+        lb = [ labels[name]['branches'][i]['label'] if labels else None
+               for i in ac ]
+        v = 100 * ( 4 * f[ac, i1] / k1 - f[ac, i2] / k2 ) / 3
+        res[name] = sorted( zip( lb, v.tolist(), strict = True ),
+                            key = lambda x: ( x[0] or '', x[1] ) )
+    return res
+
+def sound_velocities():
+    # Sound velocities of Tefft (1966) at 298.2K along the directions of
+    # Schober et al., with the density of the data file: [(direction,
+    # label, LA or TA, velocity, error)], errors from the standard
+    # deviations of the compliances (taken as independent). Printed: the
+    # calculations against them, and the velocities with s14 of the other
+    # sign.
+    s, ds = tefft()
+    s = s * [ 1, 1, 1, 1, 1, s14_sign ]
+    rho = 1e3 * NC.createInfo( out( fn ) ).density
+    print( f'Tefft 1966 at 298.2K, density {rho:.1f} kg/m^3 (data file)' )
+    res = []
+    for name in dirs:
+        m = sound_modes( s, name, rho )
+        dv = np.zeros( 3 )
+        for j in range( 6 ):
+            sj = s.copy()
+            sj[j] += ds[j]
+            dv += ( np.array( [ x[2] for x in sound_modes( sj, name, rho ) ] )
+                    - [ x[2] for x in m ] )**2
+        flip = sound_modes( s * [ 1, 1, 1, 1, 1, -1 ], name, rho )
+        for ( lbl, lt, v ), e, ( _, _, vf ) in zip( m, np.sqrt( dv ), flip,
+                                                     strict = True ):
+            res.append( ( name, lbl, lt, v, float( e ) ) )
+            print( f'  {name} {lbl} ({lt}): {v:.0f} +- {e:.0f} m/s'
+                   f' (s14 of the other sign: {vf:.0f}, {vf / v - 1:+.1%})' )
+    for key in ( 'phonondb', 'mp', 'dfpt' ):
+        c = calc_velocities( key )
+        rel = []
+        for name in dirs:
+            meas = [ x for x in res if x[0] == name ]
+            if c[name][0][0] is None:
+                pairs = zip( sorted( meas, key = lambda x: x[3] ),
+                             [ x[1] for x in c[name] ], strict = True )
+            else:
+                pairs = zip( meas, [ x[1] for x in c[name] ], strict = True )
+                assert [ x[1] for x in meas ] == [ x[0] for x in c[name] ]
+            for mm, vc in pairs:
+                rel.append( ( vc / mm[3] - 1, f'{name} {mm[1]} ({mm[2]})' ) )
+        print( f'{key} / Tefft 1966 - 1: ' + ', '.join(
+            f'{w} {r:+.1%}' for r, w in rel ) )
+    # Schober et al.: lowest branch along Gamma-A and Gamma-D (Tables 8 and
+    # 10) against the slow TA of the elastic constants, for both signs.
+    rows = json.loads( out( 'phonons.json' ).read_text()
+                       )['phonondb']['schober']['rows']
+    for sg in ( 1, -1 ):
+        r = []
+        for name, t in ( ( 'Gamma-A', 8 ), ( 'Gamma-D', 10 ) ):
+            vt = min( x[2] for x in sound_modes(
+                s * [ 1, 1, 1, 1, 1, sg ], name, rho ) )
+            x = next( x for x in rows if x[0] == t and x[2] == 0.1
+                      and x[3] == 1 )
+            k = np.linalg.norm( hex_cart( direction_hex( name, 0.1 ) ) )
+            r.append( f'{name} {x[4] / ( vt * k / 100 ):.3f}' )
+        print( f'Schober 1993 at xi 0.1 / slow TA of Tefft 1966 (s14 of sign'
+               f' {sg * s14_sign:+d}): ' + ', '.join( r ) )
+    return res
+
+def export_sound():
+    # Literature data: sound_velocities(), one series per mode (one for the
+    # two transverse modes along Gamma-Z).
+    for name, e in direction_ends.items():
+        assert np.allclose( direction_hex( name ), e )
+    series = []
+    for name, lbl, _, v, e in sound_velocities():
+        x = { 'temperature_K' : 298.2, 'direction' : name, 'branch' : lbl,
+              'velocity_m_per_s' : round( v ),
+              'velocity_err_m_per_s' : round( e ),
+              'method' : 'elastic constants' }
+        if x not in series:
+            series.append( x )
+    compare.export_literature(
+        'tefft1966_al2o3_sound', ref(
+            [ 'W.E.Tefft' ], 'Elastic constants of synthetic single crystal'
+            ' corundum', 'Journal of Research of the National Bureau of'
+            ' Standards 70A (1966) 277-280', 1966, '10.6028/jres.070A.024' ),
+        'Sound velocities (phase velocities) of corundum at 298.2 K from'
+        ' the elastic compliances of Table 1 of the publication (resonance'
+        ' of single crystal rods, first row, printed as 273.2 K but at'
+        ' 25 C as the text says), inverted to elastic constants, with the'
+        ' density 3.991 g/cm^3 of the cell of Kirfel and Eichhorn 1990'
+        ' (295 K), along the directions of Schober et al. 1993: Gamma-Z'
+        ' [xi,xi,xi], Gamma-A [0,xi,0] and Gamma-D [xi,0,xi] in reciprocal'
+        ' units of the rhombohedral cell. s14 is taken as -0.491e-12 m^2/N'
+        ' (c14 = +23.6 GPa) in axes with x along the a axis and z along the'
+        ' c axis of the hexagonal cell with Al at 0,0,0.352 and O at'
+        ' 0.306,0,1/4. The calculations of phonon branches shown with these'
+        ' data agree with this sign, as do the slowest branches measured by'
+        ' Schober et al. 1993 along Gamma-A and Gamma-D at xi 0.1 (1% and 12%'
+        ' above, against 5% below and 28% above with the other sign, which'
+        ' changes the velocities along Gamma-A and Gamma-D by 5 to 13%, but'
+        ' not those along Gamma-Z). Each wave is labelled by its representation'
+        ' as in Schober et al.: along Gamma-Z Lambda1 is longitudinal and'
+        ' Lambda3 the two transverse waves, along Gamma-A and Gamma-D the'
+        ' faster Sigma1 (Sigma\'1) wave is quasi-longitudinal, the slower'
+        ' quasi-transverse, and Sigma2 (Sigma\'2) is transverse, polarised'
+        ' along the 2-fold axis. Errors from the standard deviations of the'
+        ' compliances, taken as independent.',
+        'sound_velocity', series )
 
 exfor_sets = ( ( '31743002', 'Cantargi 2015' ),
                ( '13761006', 'Harvey 1977, thick' ),
@@ -788,14 +984,24 @@ dispersion plot."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
+direction_ends = {{ "Gamma-Z" = [0, 0, 1.5], "Gamma-A" = [-0.5, 0.5, 0.5], \
+"Gamma-D" = [0.5, -0.5, 1] }}
 comment = "Measured at 20K, against the branches of the calculations \
 behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, \
 mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is \
 along the reciprocal vectors of the rhombohedral cell, as in the \
-measurement."
+measurement. Lines from the zone centre: sound velocities from the \
+elastic constants of Tefft (1966) at 298K. Near the zone centre phonondb \
+gives them within -4 to +3%, and the Materials Project within -1 to +14%, \
+apart from the longitudinal wave along Gamma-Z (28% slow). The DFPT \
+behind Al2O3_sg167_Corundum_dfpt.ncmat (branches not shown) gives them \
+within -3 to +4%."
 
 [[plot.data]]
 literature = "schober1993_al2o3"
+
+[[plot.data]]
+literature = "tefft1966_al2o3_sound"
 
 [[plot.data]]
 literature = "togo_phonondb_mp1143_al2o3"
@@ -1004,6 +1210,7 @@ def datalib():
     compare.export_datafile( fn_dfpt )
     export_dispersion()
     export_uij()
+    export_sound()
     T, cp = ditmars()
     compare.export_literature(
         'ditmars1982_al2o3', ref(

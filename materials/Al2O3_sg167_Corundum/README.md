@@ -142,9 +142,14 @@ Cryst. 26, 438 (1993), behind EXFOR 14302002. Fugate and Swenson, J.
 Appl. Phys. 40, 3034 (1969), Cp from 2 to 25K. Kondo et al., Jpn. J.
 Appl. Phys. 47, 616 (2008), the journal version of the experiment of
 Ishizawa et al. 2006. Held but not used: D. G. Archer, J. Phys. Chem.
-Ref. Data 22, 1441 (1993), an evaluation within 0.1% of NIST-JANAF, and
-the elastic constants of W. E. Tefft, J. Res. Natl. Bur. Stand. 70A, 277
-(1966) (the acoustic branches of Schober et al. serve instead).
+Ref. Data 22, 1441 (1993), an evaluation within 0.1% of NIST-JANAF.
+- W. E. Tefft, J. Res. Natl. Bur. Stand. 70A, 277 (1966),
+  https://doi.org/10.6028/jres.070A.024. Read. Table 1: elastic
+  compliances from 0 to 900K (resonance of rods, measured from 80K), in
+  `input/`. The first row is printed as 273.2K but is at 25C (text p.
+  279, see UPSTREAM_ERRORS.md). No density and no axis convention given
+  (they refer to Wachtman et al. 1960). Used at 298.2K for sound
+  velocities (see Validation).
 No measured total cross section of a polycrystal or powder of corundum
 was found in EXFOR or the literature.
 
@@ -461,6 +466,36 @@ divide_by 5):
   lines. The acoustic points at xi 0.05 and 0.1 are kept, with a note on
   the wave vector resolution in their origin. This is the plot that shows
   the evidence for phonondb against MP.
+- dispersion, sound velocities (`tefft1966_al2o3_sound`, lines from the
+  zone centre, `direction_ends` at xi 0.5 in hexagonal indices): from
+  Tefft's compliances at 298.2K inverted to c_ij (c11 497.4, c33 499.4,
+  c44 147.4, c12 164.0, c13 112.3 GPa, |c14| 23.6 GPa) with the density of
+  the data file (3.991 g/cm^3, Tefft gives none), Christoffel equation
+  along the three directions, waves labelled by representation from their
+  polarisation (along the 2-fold axis normal to the plane of the
+  direction and c: Sigma2, Sigma'2). The sign of s14 depends on the
+  axes: in those of the data file (x along a, z along c) it is negative
+  (c14 = +23.6 GPa). All three calculations need that sign: with s14
+  positive phonondb would be off by -9 to +13% instead of -4 to +3%. The
+  slow TA of Schober et al. at xi 0.1 is 1% (Gamma-A) and 12% (Gamma-D)
+  above the elastic value with this sign, -5% and +28% with the other.
+  Gamma-Z does not depend on the sign. Velocities (m/s) and calculated /
+  elastic - 1 near Gamma (from xi 0.01 and 0.02), labels matched for
+  phonondb and MP, by order for the own DFPT (no labels):
+
+  | Direction, wave | Tefft | phonondb | MP | own DFPT |
+  | --- | --- | --- | --- | --- |
+  | Gamma-Z LA (Lambda1) | 11186(16) | -2.9% | -27.6% | -0.1% |
+  | Gamma-Z TA (Lambda3) | 6078(4) | -1.0% | -1.0% | +4.0% |
+  | Gamma-A qTA (Sigma1) | 6157(4) | -3.7% | +9.7% | -0.4% |
+  | Gamma-A TA (Sigma2) | 6158(7) | +2.8% | +14.2% | +0.9% |
+  | Gamma-A qLA (Sigma1) | 11274(18) | -3.1% | +3.5% | -0.7% |
+  | Gamma-D TA (Sigma'2) | 6762(9) | -0.7% | +8.0% | -0.8% |
+  | Gamma-D qTA (Sigma'1) | 6953(7) | -4.4% | -1.4% | -3.4% |
+  | Gamma-D qLA (Sigma'1) | 10393(21) | -1.9% | +1.1% | +1.4% |
+
+  The website draws these lines too shallow (a known bug of
+  ncrystal-datalib, by the xi of the direction end, here 0.5).
 - `[[datafile]]` extra: the own DFPT file (`Al2O3_sg167_Corundum_dfpt.ncmat`)
   and the Materials Project file (`Al2O3_sg167_Corundum_mp.ncmat`). The
   dispersion plot shows only published calculations, so the branches of

@@ -140,10 +140,14 @@ comment = "Weighted by the neutron cross sections, the measured spectrum (Loong 
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
-comment = "Measured at 20K, against the branches of the calculations behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is along the reciprocal vectors of the rhombohedral cell, as in the measurement."
+direction_ends = { "Gamma-Z" = [0, 0, 1.5], "Gamma-A" = [-0.5, 0.5, 0.5], "Gamma-D" = [0.5, -0.5, 1] }
+comment = "Measured at 20K, against the branches of the calculations behind the phonon spectra of Al2O3_sg167_Corundum.ncmat (phonondb, mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is along the reciprocal vectors of the rhombohedral cell, as in the measurement. Lines from the zone centre: sound velocities from the elastic constants of Tefft (1966) at 298K. Near the zone centre phonondb gives them within -4 to +3%, and the Materials Project within -1 to +14%, apart from the longitudinal wave along Gamma-Z (28% slow). The DFPT behind Al2O3_sg167_Corundum_dfpt.ncmat (branches not shown) gives them within -3 to +4%."
 
 [[plot.data]]
 literature = "schober1993_al2o3"
+
+[[plot.data]]
+literature = "tefft1966_al2o3_sound"
 
 [[plot.data]]
 literature = "togo_phonondb_mp1143_al2o3"
