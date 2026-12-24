@@ -1,0 +1,47 @@
+{
+ "id": "kirfel1990_al2o3_uij",
+ "reference": {
+  "authors": ["A.Kirfel", "K.Eichhorn"],
+  "title": "Accurate structure analysis with synchrotron radiation. The electron density in Al2O3 and Cu2O",
+  "publication": "Acta Crystallographica A46 (1990) 271-284",
+  "year": 1990,
+  "doi": "10.1107/S0108767389012596"
+ },
+ "origin": "Anisotropic displacements of O in sapphire at 295 K, from the refinement MUSY of synchrotron X-ray data on a single crystal sphere (Table 6 of the publication, corrected for thermal diffuse scattering), the best of their four refinements. The publication prints U11, U22, U33 and U23 for O at x,0,1/4 (U12 = U22/2, U13 = U23/2). The values are given for the position 0,x,1/4 (x = 0.30625) of the same site, where U11 and U22 of the publication swap, U13 is -U23 and U23 is -U13 of the publication, U12 = U11/2 and U23 = U13/2 (checked with structure factors). Shown: U11, U22, U33 and U13. Left out: the refinement IAMSY of the same data (within 1%), and the refits of the data of Lewis et al. 1982 (IAMLSF, MULSF), which is shown separately.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "position": [0.0, 0.30625, 0.25],
+   "component": "U11",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.00288],
+   "uij_err_AA2": [3e-05]
+  },
+  {
+   "site": "O",
+   "position": [0.0, 0.30625, 0.25],
+   "component": "U22",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.00265],
+   "uij_err_AA2": [3e-05]
+  },
+  {
+   "site": "O",
+   "position": [0.0, 0.30625, 0.25],
+   "component": "U33",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.0031],
+   "uij_err_AA2": [4e-05]
+  },
+  {
+   "site": "O",
+   "position": [0.0, 0.30625, 0.25],
+   "component": "U13",
+   "temperatures_K": [295.0],
+   "uij_AA2": [-0.00066],
+   "uij_err_AA2": [2e-05]
+  }
+ ]
+}

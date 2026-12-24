@@ -109,6 +109,27 @@ literature = "ishizawa2006_al2o3_o"
 element = "O"
 
 [[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn at 295K (synchrotron, corrected for thermal diffuse scattering), Ishizawa et al. at 296, 873 and 1173K, and Lewis et al. at room temperature (on request). The curves have the shape of the refinement of Kirfel and Eichhorn, scaled to the mean squared displacement of the phonon spectrum of O. All values are for the position 0,x,1/4 (x = 0.30625), where U12 = U11/2 and U23 = U13/2. At room temperature the diagonal components of Ishizawa et al. are 32 to 39% above those of Kirfel and Eichhorn, and those of Lewis et al. 18 to 23%. In all three U33 is the largest, 7 to 13% above U11."
+xmin = 5
+xmax = 1200
+max_shown = 12
+max_shown_reason = "A curve and a series of each data set shown for each of the four independent components of the uij of O."
+
+[[plot.data]]
+literature = "kirfel1990_al2o3_uij"
+
+[[plot.data]]
+literature = "ishizawa2006_al2o3_uij"
+
+[[plot.data]]
+literature = "lewis1982_al2o3_uij"
+note = "no correction for thermal diffuse scattering"
+extra = true
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]

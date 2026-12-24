@@ -245,6 +245,26 @@ candidates. At room temperature the own DFPT is 1% (Al) and 5% (O) below
 Lewis et al. and 16% and 14% above MUSY, phonondb 3% above and 1% below
 Lewis et al.
 
+![uij of O](results/plots/uij.svg)
+
+uij of O as NCrystal gives them (the shape of MUSY scaled to the msd of
+the VDOS), at its position 0,x,1/4 (x = 0.30625), where U11 and U22 of the
+position x,0,1/4 of the data file swap and U13 = -U23, U23 = -U13. The
+measured uij are moved there (`plots.o_uij_shown`): Kirfel 1990 MUSY,
+Lewis 1982 and Ishizawa 2006 (23, 600 and 900C, all six components
+printed, at O x = 0.694 with the structure shifted by 0,0,1/2). Checked
+with structure factors: F^2 of the moved uij in NCrystal against an
+independent sum at the position of each source agree to 1.4e-13, and
+differ by 1.2 to 2.3 with U13 and U23 negated there. Ishizawa's printed
+U12 and U13 obey U12 = U22/2 and U13 = U23/2 within 1e-5. At 295K,
+proposed (phonondb) over measured - 1 for U11, U22, U33, U13: MUSY +19%
+for all (same shape), Lewis 0, -4, +1, -17%, Ishizawa (296K) -10, -12,
+-14, +13%. Against Ishizawa the diagonal components stay 8 to 14% low
+at 873 and 1173K: no sign of anharmonic growth of any component. Own
+DFPT is 4 to 5% below phonondb, MP 1%. The measured
+shapes agree on U33 being largest (7 to 13% above U11), less on U13
+(23%, 28% and 18% of U11 in MUSY, Lewis and Ishizawa).
+
 ![Neutron-weighted phonon spectrum](results/plots/loong.svg)
 
 The generalized DOS measured by Loong (1999, 10K, HRMECS) is digitised
@@ -414,6 +434,15 @@ divide_by 5):
 - msd, one plot per element (all in one would show 7 curves and data
   sets, over the limit of 6): Kirfel and Eichhorn (MUSY, 295K), Lewis et
   al. (293K) and Ishizawa et al. 2006 (296, 873 and 1173K), up to 1200K.
+- uij (O only, Al has no uij in the data file): Kirfel and Eichhorn
+  (MUSY, 295K), Ishizawa et al. 2006 (296, 873 and 1173K) and Lewis et
+  al. (293K, `extra`, as 4 curves and 12 series would be over the
+  maximum of 15), components U11, U22, U33 and U13 at the position
+  0,x,1/4 for which NCrystal gives the uij (see Dynamics), up to 1200K,
+  `max_shown` 12. Not used: COD 1000032 (Rietveld, O U11 0.0021(71)),
+  2300375 (O tensor not positive definite), 9007634 (odd uij), 9007635
+  (Ishizawa et al. 1980 at 2170K, publication not held), Kirfel IAMSY
+  (same data as MUSY) and MULSF, IAMLSF (refits of the data of Lewis).
 - vdos: no data. The measured spectrum (Loong 1999) is neutron-weighted,
   which the plot can not show for a compound: compared in Dynamics
   above, and the comment says so.

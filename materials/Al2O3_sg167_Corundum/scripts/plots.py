@@ -28,6 +28,7 @@
 # Loong (1999), total cross sections against EXFOR. Also a check of the uij
 # with independent structure factors, and the files for ncrystal-datalib.
 
+import functools
 import json
 
 import NCrystal as NC
@@ -196,6 +197,188 @@ def plot_msd():
                 ( review.msd_at( f, t ) for _, f in dyn() ) )
             for e in elements ) + ' (curves in the order of dyn() / measured'
                ' - 1)' )
+
+# uij of O compared on the website: the independent components at the
+# position of O for which NCrystal gives them (sites_o()).
+uij_shown = ( 'U11', 'U22', 'U33', 'U13' )
+uij_names = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
+# Ishizawa et al. (2006, Table 3) have O at x,0,1/4 with x = 0.69364 and Al
+# at 0,0,z with z = 0.352, i.e. the structure of the data file shifted by
+# (0,0,1/2), an operation of the normaliser of R-3c.
+ishizawa_o_x = 0.69364
+
+def esd( s, scale = 1.0 ):
+    # Value and esd of a text like 0.00358(8), times scale.
+    v, _, e = s.rstrip( ')' ).partition( '(' )
+    d = len( v.partition( '.' )[2] )
+    return scale * float( v ), scale * ( int( e ) * 10.0**-d if e else 0.0 )
+
+def o_uij():
+    # Measured uij of O (CIF convention, Aa^2) at the position given by each
+    # source, the components not printed from the relations of the site
+    # x,0,1/4 (U12 = U22/2, U23 = 2 U13): [(ident, label, position, origin
+    # shift to the data file, [(T, uij, esd)])], esd of U11, U22, U33, U13.
+    def full( u11, u22, u33, u13 = None, u23 = None ):
+        # (uij, esd) from (value, esd) pairs.
+        u13 = u13 or ( u23[0] / 2, u23[1] / 2 )
+        p = ( u11, u22, u33, u13 )
+        return ( u11[0], u22[0], u33[0], u22[0] / 2, u13[0], 2 * u13[0] ), \
+            tuple( x[1] for x in p )
+    lines = [ x for x in inp( 'lewis1982_table3.csv' ).read_text()
+              .splitlines() if x.startswith( 'O,' ) ]
+    p = lines[0].split( ',' )
+    lewis = full( *( esd( x ) for x in p[2:5] ), u13 = esd( p[5] ) )
+    r = next( x.split( ',' ) for x in inp( 'kirfel1990_table6.csv' )
+              .read_text().splitlines() if x.startswith( 'MUSY,' ) )
+    kirfel = full( *( esd( x, 1e-5 ) for x in r[5:8] ),
+                   u23 = esd( r[8], 1e-5 ) )
+    ish = []
+    for line in inp( 'ishizawa2006_tables4-5.csv' ).read_text().splitlines():
+        if line.startswith( ( '#', 'T_C' ) ):
+            continue
+        p = line.split( ',' )
+        if int( p[0] ) in ishizawa_used:
+            # (printed U12 and U13 agree with the relations within 1e-5)
+            u, e = full( *( esd( x ) for x in p[5:8] ), u23 = esd( p[10] ) )
+            assert abs( esd( p[8] )[0] - u[3] ) < 1.1e-5
+            assert abs( esd( p[9] )[0] - u[4] ) < 1.1e-5
+            ish.append( ( int( p[0] ) + 273.15, u, e ) )
+    # (positions with the x of the data file, for the check of o_uij_shown)
+    x = produce.sites['O'][0]
+    assert abs( 1 - x - ishizawa_o_x ) < 1e-3
+    return ( ( 'kirfel1990_al2o3_uij', 'Kirfel 1990, synchrotron (MUSY)',
+               ( x, 0, 0.25 ), ( 0, 0, 0 ), [ ( 295.0, *kirfel ) ] ),
+             ( 'lewis1982_al2o3_uij', 'Lewis 1982, Mo and Ag',
+               ( x, 0, 0.25 ), ( 0, 0, 0 ), [ ( 293.0, *lewis ) ] ),
+             ( 'ishizawa2006_al2o3_uij', 'Ishizawa 2006',
+               ( 1 - x, 0, 0.25 ), ( 0, 0, 0.5 ), ish ) )
+
+def sites_o( f, temp = 295 ):
+    # Position and uij (Aa^2, CIF convention) of the O site of a data file,
+    # as NCrystal gives them.
+    i = NC.createInfo( f'{f};temp={temp}K' )
+    s, = next( a for a in i.atominfos
+               if a.atomData.displayLabel() == 'O' ).sites
+    return s['position'], s['uij']
+
+def moved( u, e, pos, target, shift ):
+    # uij and esd of O at pos (esd of U11, U22, U33, U13 as in o_uij) moved
+    # to target, a position of the same orbit once the origin is shifted by
+    # shift, by the operation of the space group of the data file which maps
+    # one to the other.
+    import spglib
+    N = np.diag( np.linalg.norm( np.linalg.inv( review._lattice(
+        produce.cell ) ), axis = 1 ) )
+    Ni = np.linalg.inv( N )
+    sym = spglib.get_symmetry_from_database( produce.hall )
+    R = next( R for R, t in zip( sym['rotations'], sym['translations'],
+                                 strict = True )
+              for d in [ R @ np.asarray( pos ) + t + shift
+                         - np.asarray( target ) ]
+              if np.allclose( d - np.round( d ), 0, atol = 1e-6 ) )
+    def tf( v ):
+        U = np.array( [ [ v[0], v[3], v[4] ], [ v[3], v[1], v[5] ],
+                        [ v[4], v[5], v[2] ] ] )
+        S = Ni @ R @ N @ U @ N @ R.T @ Ni
+        return np.array( [ S[0,0], S[1,1], S[2,2], S[0,1], S[0,2], S[1,2] ] )
+    M = np.array( [ tf( v ) for v in np.eye( 6 ) ] ).T
+    # (uij from U11, U22, U33, U13 at x,0,1/4)
+    J = np.array( [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ],
+                    [ 0, 0.5, 0, 0 ], [ 0, 0, 0, 1 ], [ 0, 0, 0, 2 ] ] )
+    assert np.allclose( J @ np.asarray( u )[[ 0, 1, 2, 4 ]], u )
+    return tuple( M @ u ), tuple( np.sqrt( ( M @ J )**2
+                                           @ np.asarray( e )**2 ) )
+
+@functools.cache
+def o_uij_shown():
+    # o_uij() moved to the position of O for which NCrystal gives the uij of
+    # the data file: (position, [(ident, label, [(T, uij, esd)])]). Checked:
+    # the relations of the site there, and the squared structure factors of
+    # the moved uij in NCrystal against an independent sum with the uij at
+    # the position of the source (also with U13 and U23 negated there, to
+    # show that the check is sensitive to them).
+    target, _ = sites_o( out( fn ) )
+    al = ( 'Al', produce.sites['Al'], review._isotropic_uij( out( fn ) ) )
+    res = []
+    for ident, lbl, pos, shift, rows in o_uij():
+        mv = []
+        for T, u, e in rows:
+            m, me = moved( u, e, pos, target, shift )
+            assert np.allclose( review._site_average(
+                m, target, produce.cell, produce.hall, 12 ), m, atol = 1e-9 )
+            o = f'  O {target[0]:g} {target[1]:g} {target[2]:g} uij ' + \
+                ' '.join( f'{x:.8g}' for x in m )
+            t = out( fn ).read_text().splitlines()
+            k = next( i for i, x in enumerate( t ) if x.startswith( '  O ' ) )
+            t[k] = o
+            v = f'uijcheck_{ident}_{T:g}.ncmat'
+            NC.registerInMemoryFileData( v, '\n'.join( t ) + '\n' )
+            for txt, uu in ( ( 'as given', u ), ( 'U13, U23 negated',
+                                                   ( *u[:4], -u[4], -u[5] ) ) ):
+                dev, n = compare.check_uij( v, [ al, ( 'O', pos, uu ) ],
+                                            produce.hall )
+                print( f'uij check, {lbl} {T:g}K, {txt}: max deviation of F^2'
+                       f' {dev:.1e} ({n} hkl)' )
+            mv.append( ( T, m, me ) )
+        res.append( ( ident, lbl, mv ) )
+    return target, res
+
+def plot_uij():
+    # uij of O (at the position NCrystal gives them) of the candidates
+    # against temperature, with the measured ones. Printed: the candidates
+    # against the measurements at 295K, and the measurements against each
+    # other.
+    plt = plots.plt()
+    target, meas = o_uij_shown()
+    print( f'uij of O shown at {target} (NCrystal), components '
+           + ', '.join( uij_shown ) )
+    T = np.linspace( 5, 1200, 48 )
+    idx = [ uij_names.index( c ) for c in uij_shown ]
+    fig, axs = plt.subplots( 2, 2, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    axs = axs.flatten()
+    for ( lbl, f ), st in zip( dyn(), compare.styles(
+            [ lb for lb, _ in dyn() ] ), strict = True ):
+        u = np.array( [ sites_o( f, t )[1] for t in T ] )
+        for ax, k in zip( axs, idx, strict = True ):
+            ax.plot( T, u[:, k], label = lbl if ax is axs[0] else None,
+                     **st )
+        u295 = sites_o( f )[1]
+        print( f'{lbl}: uij of O at 295K ' + ', '.join(
+            f'{uij_names[k]} {u295[k]:.5f}' for k in idx ) )
+        for _, ml, rows in meas:
+            for t, m, _ in rows:
+                c = sites_o( f, t )[1]
+                print( f'  / {ml} {t:g}K - 1: ' + ', '.join(
+                    f'{uij_names[k]} {c[k] / m[k] - 1:+.0%}' for k in idx ) )
+    for ( _, ml, rows ), mk in zip( meas, 'osd', strict = True ):
+        for ax, k in zip( axs, idx, strict = True ):
+            ax.errorbar( [ r[0] for r in rows ], [ r[1][k] for r in rows ],
+                         yerr = [ r[2][k] for r in rows ], fmt = mk, ms = 4,
+                         mfc = 'none', color = 'k', lw = 0.6, label =
+                         compare.measured( ml ) if ax is axs[0] else None )
+        print( f'{ml}: ' + '; '.join( f'{t:g}K ' + ', '.join(
+            f'{uij_names[k]} {m[k]:.5f}({e[k]:.5f})' for k in idx )
+            for t, m, e in rows ) )
+    ref = meas[0][2][0][1]
+    for _, ml, rows in meas[1:]:
+        print( f'{ml} {rows[0][0]:g}K / Kirfel 1990 - 1: ' + ', '.join(
+            f'{uij_names[k]} {rows[0][1][k] / ref[k] - 1:+.0%}'
+            for k in idx ) )
+    for _, ml, rows in meas:
+        print( f'{ml}: U33/U11 ' + ', '.join(
+            f'{t:g}K {m[2] / m[0]:.2f}' for t, m, _ in rows ) )
+    for ax, c in zip( axs, uij_shown, strict = True ):
+        ax.set_title( f'O {c}', loc = 'left' )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+        ax.set_xlim( 0, 1200 )
+    for ax in axs[2:]:
+        ax.set_xlabel( 'Temperature [K]' )
+    for ax in axs[::2]:
+        ax.set_ylabel( 'uij [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'uij.svg' )
 
 def plot_entropy():
     # Harmonic entropy of the candidates against Furukawa et al. (1956), per
@@ -560,6 +743,37 @@ literature = "ishizawa2006_al2o3_o"
 element = "O"
 
 [[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "X-ray diffraction of single crystals: Kirfel and Eichhorn at \
+295K (synchrotron, corrected for thermal diffuse scattering), Ishizawa et \
+al. at 296, 873 and 1173K, and Lewis et al. at room temperature (on \
+request). The curves have the shape of the refinement of Kirfel and \
+Eichhorn, scaled to the mean squared displacement of the phonon spectrum \
+of O. All values are for the position 0,x,1/4 (x = 0.30625), where U12 = \
+U11/2 and U23 = U13/2. At room temperature the diagonal components of \
+Ishizawa et al. are 32 to 39% above those of Kirfel and Eichhorn, and \
+those of Lewis et al. 18 to 23%. In all three U33 is the largest, 7 to 13% \
+above U11."
+xmin = 5
+xmax = 1200
+max_shown = 12
+max_shown_reason = "A curve and a series of each data set shown for each \
+of the four independent components of the uij of O."
+
+[[plot.data]]
+literature = "kirfel1990_al2o3_uij"
+
+[[plot.data]]
+literature = "ishizawa2006_al2o3_uij"
+
+[[plot.data]]
+literature = "lewis1982_al2o3_uij"
+note = "no correction for thermal diffuse scattering"
+extra = true
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -706,6 +920,82 @@ def export_dispersion():
             'dispersion', series, terms = 'CC-BY-4.0', stated_at = stated_at,
             calculated = True )
 
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+kirfel_ref = ref( [ 'A.Kirfel', 'K.Eichhorn' ], 'Accurate structure analysis'
+                  ' with synchrotron radiation. The electron density in Al2O3'
+                  ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
+                  1990, '10.1107/S0108767389012596' )
+lewis_ref = ref( [ 'J.Lewis', 'D.Schwarzenbach', 'H.D.Flack' ], 'Electric'
+                 ' field gradients and charge density in corundum,'
+                 ' alpha-Al2O3', 'Acta Crystallographica A38 (1982) 733-739',
+                 1982, '10.1107/S0567739482001478' )
+ishizawa_ref = {
+    'authors' : [ 'N.Ishizawa', 'S.Kondo', 'H.Hibino', 'S.Igarashi',
+                  'M.Nakamura', 'R.Saho' ],
+    'title' : 'Development of high-temperature single-crystal X-ray'
+    ' diffraction system for electron density distribution analyses',
+    'publication' : 'Annual Report of the Ceramics Research Laboratory,'
+    ' Nagoya Institute of Technology 6 (2006) 12-18', 'year' : 2006,
+    'url' : 'http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf' }
+
+def export_uij():
+    # Literature data for the uij plot: the measured uij of O moved to the
+    # position for which NCrystal gives them (o_uij_shown), one series per
+    # component of uij_shown.
+    target, meas = o_uij_shown()
+    pos = [ float( f'{x:.6g}' ) for x in target ]
+    sx = f'{target[1]:g}'
+    moved_txt = ( ' The values are given for the position 0,x,1/4 (x = ' + sx
+                  + ') of the same site, where U11 and U22 of the'
+                  ' publication swap, U13 is -U23 and U23 is -U13 of the'
+                  ' publication, U12 = U11/2 and U23 = U13/2 (checked with'
+                  ' structure factors). Shown: U11, U22, U33 and U13.' )
+    origins = {
+        'kirfel1990_al2o3_uij' : ( kirfel_ref, 'Anisotropic displacements of'
+            ' O in sapphire at 295 K, from the refinement MUSY of synchrotron'
+            ' X-ray data on a single crystal sphere (Table 6 of the'
+            ' publication, corrected for thermal diffuse scattering), the'
+            ' best of their four refinements. The publication prints U11,'
+            ' U22, U33 and U23 for O at x,0,1/4 (U12 = U22/2, U13 = U23/2).'
+            + moved_txt + ' Left out: the refinement IAMSY of the same data'
+            ' (within 1%), and the refits of the data of Lewis et al. 1982'
+            ' (IAMLSF, MULSF), which is shown separately.' ),
+        'lewis1982_al2o3_uij' : ( lewis_ref, 'Anisotropic displacements of O'
+            ' in sapphire at room temperature (taken as 293 K), from the'
+            ' refinement f2 of Mo and Ag X-ray data on single crystal'
+            ' spheres (Table 3 of the publication, no correction for thermal'
+            ' diffuse scattering mentioned). The publication prints U11, U22,'
+            ' U33 and U13 for O at x,0,1/4 (U12 = U22/2, U23 = 2 U13).'
+            + moved_txt + ' The diagonal components are 18 to 23% above'
+            ' those of Kirfel and Eichhorn 1990.' ),
+        'ishizawa2006_al2o3_uij' : ( ishizawa_ref, 'Anisotropic displacements'
+            ' of O in a sphere of corundum, from single crystal X-ray'
+            ' diffraction (Mo Ka) at 23 C (after heating), 600 C and 900 C in'
+            ' a hot gas stream, Table 5 of the publication (no correction for'
+            ' thermal diffuse scattering or extinction mentioned). The'
+            ' publication prints all six components for O at x,0,1/4 with x'
+            ' = 0.694 and Al at 0,0,0.352 (the structure of the data file'
+            ' shifted by 0,0,1/2), with U12 = U22/2 and U13 = U23/2 within'
+            ' 0.00001 square angstrom: U12 and U13 are taken from U22 and'
+            ' U23.' + moved_txt + ' The diagonal components at 23 C are 32'
+            ' to 39% above those of Kirfel and Eichhorn 1990. Left out: 300'
+            ' C (called an artefact of poor data in the publication) and'
+            ' 1900 C (quoted from Ishizawa et al. 1980).' ) }
+    for ident, _, rows in meas:
+        series = []
+        for c in uij_shown:
+            k = uij_names.index( c )
+            series.append( {
+                'site' : 'O', 'position' : pos, 'component' : c,
+                'temperatures_K' : [ r[0] for r in rows ],
+                'uij_AA2' : [ float( f'{r[1][k]:.6g}' ) for r in rows ],
+                'uij_err_AA2' : [ float( f'{r[2][k]:.2g}' ) for r in rows ] } )
+        r, origin = origins[ident]
+        compare.export_literature( ident, r, origin, 'uij', series )
+
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the Materials Project data file.
@@ -713,9 +1003,7 @@ def datalib():
     compare.export_datafile( fn_mp )
     compare.export_datafile( fn_dfpt )
     export_dispersion()
-    def ref( authors, title, publication, year, doi ):
-        return { 'authors' : authors, 'title' : title,
-                 'publication' : publication, 'year' : year, 'doi' : doi }
+    export_uij()
     T, cp = ditmars()
     compare.export_literature(
         'ditmars1982_al2o3', ref(
@@ -748,14 +1036,7 @@ def datalib():
         ' within 0.03% from 200 to 1200 K.',
         'entropy', [ { 'temperatures_K' : T[keep].tolist(),
                        's_J_per_K_mol' : S[keep].tolist() } ] )
-    ish = { 'authors' : [ 'N.Ishizawa', 'S.Kondo', 'H.Hibino',
-                          'S.Igarashi', 'M.Nakamura', 'R.Saho' ],
-            'title' : 'Development of high-temperature single-crystal X-ray'
-            ' diffraction system for electron density distribution analyses',
-            'publication' : 'Annual Report of the Ceramics Research'
-            ' Laboratory, Nagoya Institute of Technology 6 (2006) 12-18',
-            'year' : 2006,
-            'url' : 'http://www.crl.nitech.ac.jp/ar/2006/02ishizawa0319.pdf' }
+    ish = ishizawa_ref
     for el in elements:
         compare.export_literature(
             f'ishizawa2006_al2o3_{el.lower()}', ish,
@@ -769,14 +1050,7 @@ def datalib():
             ' and 1900 C (quoted from Ishizawa et al. 1980).',
             'msd', [ { 'temperatures_K' : [ t for t, _ in ishizawa() ],
                        'msd_AA2' : [ u[el] for _, u in ishizawa() ] } ] )
-    kirfel = ref( [ 'A.Kirfel', 'K.Eichhorn' ], 'Accurate structure analysis'
-                  ' with synchrotron radiation. The electron density in Al2O3'
-                  ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
-                  1990, '10.1107/S0108767389012596' )
-    lewis = ref( [ 'J.Lewis', 'D.Schwarzenbach', 'H.D.Flack' ], 'Electric'
-                 ' field gradients and charge density in corundum,'
-                 ' alpha-Al2O3', 'Acta Crystallographica A38 (1982) 733-739',
-                 1982, '10.1107/S0567739482001478' )
+    kirfel, lewis = kirfel_ref, lewis_ref
     for el, uk, ul in ( ( 'Al', 0.00243, 0.00285 ),
                         ( 'O', 0.00285, 0.00343 ) ):
         compare.export_literature(
@@ -807,6 +1081,7 @@ def main():
     plot_thermo()
     plot_entropy()
     plot_msd()
+    plot_uij()
     plot_dispersion()
     plot_loong()
     plot_exfor()
