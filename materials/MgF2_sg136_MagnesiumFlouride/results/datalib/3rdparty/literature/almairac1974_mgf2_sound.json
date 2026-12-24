@@ -1,0 +1,79 @@
+{
+ "id": "almairac1974_mgf2_sound",
+ "reference": {
+  "authors": ["R.Almairac", "C.Benoit"],
+  "title": "Lattice dynamics of magnesium fluoride",
+  "publication": "Journal of Physics C 7 (1974) 2614-2626",
+  "year": 1974,
+  "doi": "10.1088/0022-3719/7/15/011"
+ },
+ "origin": "Sound velocities of MgF2 at room temperature (taken as 293 K), from the ultrasonic measurements of Aleksandrov et al. (1969) as given in Table 5 of the publication, along [001] (Gamma-Z), [100] (Gamma-X) and [110] (Gamma-M), one series per wave, with the polarisation of the transverse waves (TA) in its label. The neutron values of the table (omega/q at a tenth of the zone) are left out.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "LA",
+   "velocity_m_per_s": 8022,
+   "velocity_err_m_per_s": 4,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "TA [100]",
+   "velocity_m_per_s": 4212,
+   "velocity_err_m_per_s": 2,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 6632,
+   "velocity_err_m_per_s": 2,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 4218,
+   "velocity_err_m_per_s": 1,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 5477,
+   "velocity_err_m_per_s": 2,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 8134,
+   "velocity_err_m_per_s": 4,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2810,
+   "velocity_err_m_per_s": 1,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 4213,
+   "velocity_err_m_per_s": 2,
+   "method": "ultrasound"
+  }
+ ]
+}

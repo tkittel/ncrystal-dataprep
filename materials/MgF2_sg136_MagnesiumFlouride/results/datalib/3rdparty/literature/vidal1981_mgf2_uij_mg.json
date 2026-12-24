@@ -1,0 +1,27 @@
+{
+ "id": "vidal1981_mgf2_uij_mg",
+ "reference": {
+  "authors": ["J.P.Vidal", "G.Vidal-Valat", "M.Galtier", "K.Kurki-Suonio"],
+  "title": "X-ray study of the charge distribution in MgF2",
+  "publication": "Acta Crystallographica A37 (1981) 826-837",
+  "year": 1981,
+  "doi": "10.1107/S0567739481001824"
+ },
+ "origin": "Anisotropic displacements U11 (= U22) and U33 of Mg in MgF2 at 300 K, from X-ray diffraction (Mo Ka) on a single crystal sphere, Table 2 of the publication, corrected for extinction and thermal diffuse scattering.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Mg",
+   "component": "U11",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0054]
+  },
+  {
+   "site": "Mg",
+   "component": "U33",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0039]
+  }
+ ]
+}

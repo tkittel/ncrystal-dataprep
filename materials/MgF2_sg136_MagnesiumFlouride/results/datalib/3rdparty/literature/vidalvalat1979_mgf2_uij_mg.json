@@ -1,0 +1,36 @@
+{
+ "id": "vidalvalat1979_mgf2_uij_mg",
+ "reference": {
+  "authors": ["G.Vidal-Valat", "J.-P.Vidal", "C.M.E.Zeyen", "K.Kurki-Suonio"],
+  "title": "Neutron diffraction study of magnesium fluoride single crystals",
+  "publication": "Acta Crystallographica B35 (1979) 1584-1590",
+  "year": 1979,
+  "doi": "10.1107/S0567740879007184"
+ },
+ "origin": "Anisotropic displacements of Mg in MgF2 at 52 and 300 K, from neutron diffraction on a single crystal (D9 at the ILL), Tables 3 and 4 of the publication, their model (1) (isotropic extinction of type I, strong: y down to 0.47). Other extinction models of the publication give U11 and U33 up to 20% lower (model 3) or much lower (model 2, worse fit).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Mg",
+   "component": "U11",
+   "temperatures_K": [52.0, 300.0],
+   "uij_AA2": [0.0023, 0.0053],
+   "uij_err_AA2": [0.00030000000000000003, 0.00030000000000000003]
+  },
+  {
+   "site": "Mg",
+   "component": "U33",
+   "temperatures_K": [52.0, 300.0],
+   "uij_AA2": [0.002, 0.0036],
+   "uij_err_AA2": [0.00030000000000000003, 0.00030000000000000003]
+  },
+  {
+   "site": "Mg",
+   "component": "U12",
+   "temperatures_K": [52.0, 300.0],
+   "uij_AA2": [0.0003, -0.0004],
+   "uij_err_AA2": [0.0002, 0.0002]
+  }
+ ]
+}

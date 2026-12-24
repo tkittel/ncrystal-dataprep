@@ -40,12 +40,12 @@
   above 0.3 nm is 25 to 32% below them. The coherent inelastic scattering
   is treated in the incoherent approximation, which overestimates it for
   neutrons slower than sound.
-- **New validation data**: Cp (Todd 1949), S(298K), msd at 52 and 300K
-  (Vidal-Valat et al. 1979, Vidal et al. 1981, Baur 1976, lattice dynamics
-  of Galtier), single crystal cross sections at 77 to 523K (Barker et al.
-  2008, digitised), zone centre frequencies and sound velocities (Almairac
-  and Benoit 1974, README only) and their measured dispersion (Fig. 4,
-  digitised).
+- **New validation data**: Cp (Todd 1949), S(298K), msd and uij at 52 and
+  300K (Vidal-Valat et al. 1979, Vidal et al. 1981, Baur 1976, Baur and
+  Khan 1971, msd also from the lattice dynamics of Galtier), single crystal
+  cross sections at 77 to 523K (Barker et al. 2008, digitised), zone
+  centre frequencies, sound velocities (Almairac and Benoit 1974) and
+  their measured dispersion (Fig. 4, digitised).
 
 ## Review of the existing file
 
@@ -453,12 +453,19 @@ files:
   and Baur 1976 (X-rays, 300K and room temperature), Baur and Khan 1971
   (extra, no extinction correction).
 - vdos: no measured phonon spectrum of MgF2 was found.
+- uij of Mg and of F (U11, U33, U12): Vidal-Valat et al. 1979 (neutrons,
+  52 and 300K, model (1) of Tables 3 and 4), with Vidal et al. 1981 and
+  Baur 1976 (X-rays, U11 and U33) and Baur and Khan 1971 (U11 and U12, from
+  COD 9007534) extra. U12 of F is given for (.1972,.8028,1/2), the position
+  of the site that NCrystal reports and the website draws (negated from
+  the published (x,x,0)): `model_uij` in `scripts/plots.py` stops if
+  NCrystal reports another one.
 - dispersion: Almairac and Benoit 1974 (Fig. 4, room temperature,
-  digitised) against the branches of the Materials Project and of
-  phonondb. The own DFPT branches are compared in this README only.
-- Not in a datalib format, compared in this README only: frequencies at
-  Gamma (Table 4 of Almairac and Benoit), sound velocities (Table 5) and
-  the uij shapes (Vidal-Valat et al.).
+  digitised, without its points at Gamma) against the branches of the
+  Materials Project and of phonondb. At Gamma the Raman, infrared and
+  neutron frequencies of Table 4, and the ultrasonic sound velocities of
+  Table 5 (Aleksandrov et al. 1969; the neutron omega/q of the table are
+  left out). The own DFPT branches are compared in this README only.
 
 ## Digitising
 

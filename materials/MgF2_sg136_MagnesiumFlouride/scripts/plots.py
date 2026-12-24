@@ -59,15 +59,25 @@ barker_N = 3 * 3.071
 # Galtier and K. Kurki-Suonio, Acta Cryst. A37 (1981) 826, Table 2 (300K),
 # from U11=U22 and U33, and of W. H. Baur, Acta Cryst. B32 (1976) 2200
 # (Table 4, beta11 and beta33 x1e4, room temperature taken as 293K).
-vidal1981 = { 'Mg' : ( 2 * 0.0054 + 0.0039 ) / 3,
-              'F' : ( 2 * 0.0084 + 0.0069 ) / 3 }
+vidal1981_u = { 'Mg' : ( 0.0054, 0.0039 ), 'F' : ( 0.0084, 0.0069 ) }
+vidal1981 = { el : ( 2 * u11 + u33 ) / 3
+              for el, ( u11, u33 ) in vidal1981_u.items() }
+baur1976_beta = { 'Mg' : ( 71, 158 ), 'F' : ( 96, 215 ) }
 baur1976 = { el : ( 2e-4 * b11 * 4.6213**2 + 1e-4 * b33 * 3.0519**2 )
-             / ( 6 * np.pi**2 ) for el, ( b11, b33 ) in
-             ( ( 'Mg', ( 71, 158 ) ), ( 'F', ( 96, 215 ) ) ) }
+             / ( 6 * np.pi**2 ) for el, ( b11, b33 ) in baur1976_beta.items() }
 phonondb_uuid = '1c3552f6-be5d-42a4-a73d-ee485ca5ddc5'
 directions = ( 'Gamma-M', 'Gamma-X', 'Gamma-Z' )
 exfor_sets = ( ( '21660011', 'Koester 1979, powder' ),
                ( '21660023', 'Koester 1979, powder, with water' ) )
+# Directions of Table 5 of Almairac and Benoit (1974) as in the dispersion
+# plot, with their ends (reciprocal lattice units).
+sound_dirs = { '[001]' : ( 'Gamma-Z', [ 0, 0, 0.5 ] ),
+               '[100]' : ( 'Gamma-X', [ 0.5, 0, 0 ] ),
+               '[110]' : ( 'Gamma-M', [ 0.5, 0.5, 0 ] ) }
+# Position (1/2-x,1/2+x,1/2) for which NCrystal gives the uij of the F site
+# (and the website draws them): U12 there is minus that at (x,x,0).
+f_pos = ( 0.1972, 0.8028, 0.5 )
+uij_comps = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
 
 def inp( f ):
     return matutils.subdir( 'input' ) / f
@@ -101,6 +111,75 @@ def table9( model ):
             res.setdefault( float( r['T_K'] ), {} )[el] = ( float(
                 r['value'] ), e )
     return res
+
+def table34( model ):
+    # {T: {(element, component): (U, esd)}} (Aa^2) of a model of Tables 3
+    # and 4 of Vidal-Valat et al. (1979), U12 of F for f_pos. F U11 of model
+    # (2) at 300K is printed 0.074 for 0.0074 (Table 9): fixed.
+    res = {}
+    for r in rows( 'vidalvalat1979_tables3-4.csv' ):
+        el, _, c = r['row_label'].partition( ' ' )
+        if r['model'] != model or c not in uij_comps:
+            continue
+        v = float( r['value'] )
+        if ( el, c, model, r['T_K'] ) == ( 'F', 'U11', 'Model (2)', '300' ):
+            v /= 10
+        res.setdefault( float( r['T_K'] ), {} )[( el, c )] = (
+            -v if ( el, c ) == ( 'F', 'U12' ) else v,
+            1e-4 * float( r['esd'] ) )
+    return res
+
+def extinction_range( el ):
+    # Lowest and highest U/U(model 1) - 1 of U11 and U33 of an element at 52
+    # and 300K, for models (3) and (2) of Vidal-Valat et al. (1979).
+    m1 = table34( 'Model (1)' )
+    res = []
+    for model in ( 'Model (3)', 'Model (2)' ):
+        r = [ u[( el, c )][0] / m1[t][( el, c )][0] - 1
+              for t, u in table34( model ).items() for c in ( 'U11', 'U33' ) ]
+        res.append( ( min( r ), max( r ) ) )
+    return res
+
+def cod9007534_uij():
+    # {element: uij} of COD 9007534 (Baur and Khan 1971), U12 of F for the
+    # position of the CIF, (x,x,0).
+    lines = inp( 'cod_9007534.cif' ).read_text().splitlines()
+    i = lines.index( '_atom_site_aniso_U_23' ) + 1
+    res = {}
+    while len( p := lines[i].split() ) == 7:
+        res[p[0]] = [ float( x ) for x in p[1:] ]
+        i += 1
+    return res
+
+def model_uij( t ):
+    # {(element, component): U} (Aa^2) of the proposed file at t (K), as
+    # NCrystal gives them for its sites (as drawn on the website).
+    info = NC.createInfo( f'{out( fn )};temp={t}K' )
+    res = {}
+    for ai, ( s, ) in zip( info.atominfos, info._query( 'sites' ),
+                           strict = True ):
+        el = ai.atomData.displayLabel()
+        if el == 'F' and not np.allclose( s['position'], f_pos ):
+            raise SystemExit( f"NCrystal gives the F site at {s['position']},"
+                              f' not {f_pos}: check the sign of U12' )
+        res.update( { ( el, c ) : u for c, u in zip( uij_comps, s['uij'],
+                                                     strict = True ) } )
+    return res
+
+def sound_vs( key ):
+    # [(propagation, polarisation, ultrasonic velocity (km/s), calculated /
+    # measured - 1)] of Table 5 of Almairac and Benoit (1974) against the
+    # force constants of key (output/phonons.json, or dfpt for dfpt.json).
+    res = ( json.loads( out( 'dfpt.json' ).read_text() ) if key == 'dfpt'
+            else review.phonopy_results( key ) )
+    vs = []
+    for r, s in zip( rows( 'almairac1974_table5.csv' ), res['sound'],
+                     strict = True ):
+        u = float( r['Ultrasonic measurements (Aleksandrov 1969)']
+                   .split( '+-' )[0] )
+        vs.append( ( r['Wave propagation'], r['Polarization'], u,
+                     s[2] / u - 1 ) )
+    return vs
 
 def barker( fig ):
     # {T: (wavelength (nm), Sigma (1/m))} of a figure of Barker et al.
@@ -139,8 +218,7 @@ def plot_uij():
     # Bragg cross sections with the uij of phonondb (file), of COD 9007534
     # (X-ray) and without uij.
     plt = plots.plt()
-    cifu = { 'Mg' : [ 0.00844, 0.00844, 0.00751, -0.00065, 0, 0 ],
-             'F' : [ 0.01287, 0.01287, 0.01101, -0.00281, 0, 0 ] }
+    cifu = cod9007534_uij()
     wl = np.linspace( 0.5, 7.0, 2601 )
     ref = with_uij( { s[0] : s[4] for s in produce.site_list() }
                     ).scatter.xsect( wl = wl )
@@ -381,7 +459,6 @@ def zone_centre():
     # (output/phonons.json, output/dfpt.json) against Almairac and Benoit
     # (1974, Tables 4 and 5), printed.
     t4 = rows( 'almairac1974_table4.csv' )
-    t5 = rows( 'almairac1974_table5.csv' )
     res = { k : review.phonopy_results( k ) for k in ( 'phonondb', 'mp' ) }
     res['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )
     meas = {}
@@ -398,13 +475,10 @@ def zone_centre():
                + '; LO ' + ', '.join(
                    f'{d} ' + ' '.join( f'{f:.2f}' for f in x )
                    for d, x in v['gamma']['lo'].items() ) )
-    for i, r in enumerate( t5 ):
-        u = float( r['Ultrasonic measurements (Aleksandrov 1969)']
-                   .split( '+-' )[0] )
-        print( f"sound {r['Wave propagation']} {r['Polarization']}: "
-               f'ultrasonic {u:.3f} km/s, ' + ', '.join(
-                   f"{k} {v['sound'][i][2] / u - 1:+.1%}"
-                   for k, v in res.items() ) )
+    sv = { k : sound_vs( k ) for k in res }
+    for i, ( d, p, u, _ ) in enumerate( sv['mp'] ):
+        print( f'sound {d} {p}: ultrasonic {u:.3f} km/s, ' + ', '.join(
+            f'{k} {v[i][3]:+.1%}' for k, v in sv.items() ) )
 
 def dispersion():
     # Points of Almairac and Benoit (1974, Fig. 4): {direction: [(label,
@@ -500,11 +574,59 @@ bands_d2 = { k : max( review.phonopy_results( k )['bands'][dn]
                       ['max_second_difference'] for dn in directions )
              for k in ( 'phonondb', 'mp' ) }
 
+# Numbers for the comments of the validation plots: sound velocities of
+# the Materials Project and phonondb against the ultrasonic ones, and uij at
+# 52 and 300K of the proposed file and of Vidal-Valat et al. (1979).
+sv_mp = sound_vs( 'mp' )
+sv_soft = next( x for x in sv_mp if x[:2] == ( '[110]', '[1-10]' ) )
+sv_mp_rest = [ x[3] for x in sv_mp if x is not sv_soft ]
+sv_pdb = [ x[3] for x in sound_vs( 'phonondb' ) ]
+assert max( sv_pdb ) < 0
+ends = ', '.join( f'"{d}" = {e}' for d, e in sorted( sound_dirs.values() ) )
+uij_calc = { t : model_uij( t ) for t in ( 52, 300 ) }
+uij_vv = table34( 'Model (1)' )
+
+def uij_comment( el ):
+    # Comment of the uij plot of an element.
+    def calc( c, t ):
+        return f'{uij_calc[t][( el, c )]:.4f}'
+    def meas( c, t ):
+        u, e = uij_vv[t][( el, c )]
+        return f'{u:.4f}({round( 1e4 * e )})'
+    ( lo3, hi3 ), ( lo2, hi2 ) = extinction_range( el )
+    s = ( 'Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat'
+          ' et al., corrected for strong extinction: the other extinction'
+          ' models of the publication give U11 and U33'
+          f' {-100 * hi3:.0f} to {-100 * lo3:.0f}% or {-100 * hi2:.0f} to'
+          f' {-100 * lo2:.0f}% lower), and X-rays at room temperature (extra).'
+          f' The curves have the shape of the uij of {fn} at all'
+          ' temperatures, scaled to the msd of its phonon spectrum.' )
+    if el == 'Mg':
+        r = uij_calc[52][( el, 'U11' )] / uij_calc[52][( el, 'U33' )]
+        rm = uij_vv[52][( el, 'U11' )][0] / uij_vv[52][( el, 'U33' )][0]
+        return s + ( f' At 300 K they give U11 {calc( "U11", 300 )} and U33'
+                     f' {calc( "U33", 300 )} Å², measured'
+                     f' {meas( "U11", 300 )} and {meas( "U33", 300 )}. At 52'
+                     f' K the measured shape is rounder (U11/U33 {rm:.2f},'
+                     f' against {r:.2f}) and U12 is {meas( "U12", 52 )},'
+                     f' against {calc( "U12", 52 )}.' )
+    return s + ( f' At 300 K they give U11, U33 and U12 of'
+                 f' {calc( "U11", 300 )}, {calc( "U33", 300 )} and'
+                 f' {calc( "U12", 300 )} Å², measured {meas( "U11", 300 )},'
+                 f' {meas( "U33", 300 )} and {meas( "U12", 300 )}. At 52 K'
+                 f' they give {calc( "U11", 52 )}, {calc( "U33", 52 )} and'
+                 f' {calc( "U12", 52 )} Å², measured {meas( "U11", 52 )},'
+                 f' {meas( "U33", 52 )} and {meas( "U12", 52 )}: the measured'
+                 ' displacements are rounder at 52 K. U12 is for F'
+                 ' at (0.1972, 0.8028, 1/2), and has the other sign at (x, x,'
+                 ' 0).' )
+
 validation = f"""\
 # Validation of {fn} against the total cross
 # sections of single crystals and powders, the heat capacity, the entropy,
-# the displacements from neutron and X-ray diffraction and the phonon
-# dispersion.
+# the displacements (msd and uij) from neutron and X-ray diffraction, and
+# the phonon dispersion with the frequencies at the zone centre and the
+# sound velocities.
 
 [[datafile]]
 file = "{fn_pdb}"
@@ -682,6 +804,52 @@ element = "F"
 extra = true
 
 [[plot]]
+kind = "uij"
+title = "anisotropic displacements of Mg"
+cfg = [""]
+comment = "{uij_comment( 'Mg' )}"
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_uij_mg"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_uij_mg"
+extra = true
+
+[[plot.data]]
+literature = "baur1976_mgf2_uij_mg"
+extra = true
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_uij_mg"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F"
+cfg = [""]
+comment = "{uij_comment( 'F' )}"
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "vidalvalat1979_mgf2_uij_f"
+
+[[plot.data]]
+literature = "vidal1981_mgf2_uij_f"
+extra = true
+
+[[plot.data]]
+literature = "baur1976_mgf2_uij_f"
+extra = true
+
+[[plot.data]]
+literature = "baurkhan1971_mgf2_uij_f"
+extra = true
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -691,14 +859,25 @@ no_data_reason = "No measured phonon spectrum of MgF2 was found."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
+direction_ends = {{ {ends} }}
 comment = "Measured at room temperature, against the branches of the \
 calculations behind the phonon spectra of {fn} \
 (Materials Project) and of {fn_pdb} (phonondb). xi is along \
 (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the \
-tetragonal cell."
+tetragonal cell. At the zone centre: Raman, infrared and neutron \
+frequencies, the infrared ones with the longitudinal optical modes (up to \
+18.75 THz), which the Materials Project lacks (no Born charges). Lines from \
+the zone centre: ultrasonic sound velocities. The Materials Project gives \
+them within {min( sv_mp_rest ):+.0%} to {max( sv_mp_rest ):+.0%}, apart \
+from the shear wave along [110] polarised along [1-10] ({sv_soft[2]:.2f} \
+km/s), {sv_soft[3]:.0%} too fast, and phonondb \
+{-100 * max( sv_pdb ):.0f} to {-100 * min( sv_pdb ):.0f}% too slow."
 
 [[plot.data]]
 literature = "almairac1974_mgf2"
+
+[[plot.data]]
+literature = "almairac1974_mgf2_sound"
 
 [[plot.data]]
 literature = "materialsproject_mp1249_mgf2"
@@ -727,20 +906,24 @@ VV = ref( [ 'G.Vidal-Valat', 'J.-P.Vidal', 'C.M.E.Zeyen',
           ' fluoride single crystals', 'Acta Crystallographica B35 (1979)'
           ' 1584-1590', 1979, '10.1107/S0567740879007184' )
 
+VIDAL = ref( [ 'J.P.Vidal', 'G.Vidal-Valat', 'M.Galtier', 'K.Kurki-Suonio' ],
+             'X-ray study of the charge distribution in MgF2',
+             'Acta Crystallographica A37 (1981) 826-837', 1981,
+             '10.1107/S0567739481001824' )
+BAUR = ref( [ 'W.H.Baur' ], 'Rutile-type compounds. V. Refinement of MnO2'
+            ' and MgF2', 'Acta Crystallographica B32 (1976) 2200-2204', 1976,
+            '10.1107/S0567740876007371' )
+BK = ref( [ 'W.H.Baur', 'A.A.Khan' ], 'Rutile-type compounds. IV. SiO2, GeO2'
+          ' and a comparison with other rutile-type structures',
+          'Acta Crystallographica B27 (1971) 2133-2139', 1971,
+          '10.1107/S0567740871005466' )
+ALMAIRAC = ref( [ 'R.Almairac', 'C.Benoit' ], 'Lattice dynamics of magnesium'
+                ' fluoride', 'Journal of Physics C 7 (1974) 2614-2626', 1974,
+                '10.1088/0022-3719/7/15/011' )
+
 def export_msd():
     vv, gal = table9( 'Model (1)' ), table9( 'Galtier (1978)' )
     bk = table9( 'Baur & Khan (1971) (X-ray)' )[300]
-    vidal = ref( [ 'J.P.Vidal', 'G.Vidal-Valat', 'M.Galtier',
-                   'K.Kurki-Suonio' ], 'X-ray study of the charge'
-                 ' distribution in MgF2', 'Acta Crystallographica A37 (1981)'
-                 ' 826-837', 1981, '10.1107/S0567739481001824' )
-    baur = ref( [ 'W.H.Baur' ], 'Rutile-type compounds. V. Refinement of'
-                ' MnO2 and MgF2', 'Acta Crystallographica B32 (1976)'
-                ' 2200-2204', 1976, '10.1107/S0567740876007371' )
-    bkref = ref( [ 'W.H.Baur', 'A.A.Khan' ], 'Rutile-type compounds. IV.'
-                 ' SiO2, GeO2 and a comparison with other rutile-type'
-                 ' structures', 'Acta Crystallographica B27 (1971)'
-                 ' 2133-2139', 1971, '10.1107/S0567740871005466' )
     for el in elements:
         e = el.lower()
         T = sorted( vv )
@@ -769,7 +952,7 @@ def export_msd():
                        'msd_AA2' : [ gal[t][el][0] for t in T ] } ],
             calculated = True )
         compare.export_literature(
-            f'vidal1981_mgf2_{e}', vidal,
+            f'vidal1981_mgf2_{e}', VIDAL,
             f'Mean squared displacement (Ueq) of {el} in MgF2 at 300 K, from'
             ' the anisotropic displacements (U11, U33) of X-ray diffraction'
             ' (Mo Ka) on a single crystal sphere, Table 2 of the publication,'
@@ -777,7 +960,7 @@ def export_msd():
             'msd', [ { 'temperatures_K' : [ 300.0 ],
                        'msd_AA2' : [ round( vidal1981[el], 5 ) ] } ] )
         compare.export_literature(
-            f'baur1976_mgf2_{e}', baur,
+            f'baur1976_mgf2_{e}', BAUR,
             f'Mean squared displacement (Ueq) of {el} in MgF2 at room'
             ' temperature (taken as 293 K), from the anisotropic beta of'
             ' X-ray diffraction (Mo Ka) on a single crystal, Table 4 of the'
@@ -785,7 +968,7 @@ def export_msd():
             'msd', [ { 'temperatures_K' : [ 293.0 ],
                        'msd_AA2' : [ round( baur1976[el], 5 ) ] } ] )
         compare.export_literature(
-            f'baurkhan1971_mgf2_{e}', bkref,
+            f'baurkhan1971_mgf2_{e}', BK,
             f'Mean squared displacement (Ubar) of {el} in MgF2 at room'
             ' temperature, from X-ray diffraction on a single crystal, as'
             ' given in Table 9 of G. Vidal-Valat et al., Acta Cryst. B35'
@@ -825,10 +1008,16 @@ def export_barker():
 
 def export_dispersion():
     # Literature data for the dispersion plot: the points of Almairac and
-    # Benoit (one series per direction and representation) and the branches
-    # of phonondb and of the Materials Project (one series per branch).
+    # Benoit (Fig. 4: one series per direction and representation, without
+    # those at Gamma, Table 4: one series per representation and method at
+    # Gamma) and the branches of phonondb and of the Materials Project (one
+    # series per branch).
     series = []
-    for dn, pts in dispersion().items():
+    n = unsure = 0
+    for dn, allpts in dispersion().items():
+        pts = [ x for x in allpts if x[1] > 0 ]
+        n += len( pts )
+        unsure += sum( x[3] for x in pts )
         for rep in sorted( { p[0] for p in pts } ):
             p = sorted( ( x for x in pts if x[0] == rep ),
                         key = lambda x: ( x[1], x[2] ) )
@@ -836,26 +1025,37 @@ def export_dispersion():
                              'branch' : rep,
                              'xi' : [ x[1] for x in p ],
                              'frequency_THz' : [ x[2] for x in p ] } )
+    gamma = {}
+    for r in rows( 'almairac1974_table4.csv' ):
+        for col, method in ( ( 'Raman (Porto et al 1967)', 'Raman' ),
+                             ( 'Infrared (Barker 1964)', 'IR' ),
+                             ( 'Neutrons', 'neutron' ) ):
+            if r[col]:
+                gamma.setdefault( ( r['Assignment'], method ), [] ).append(
+                    float( r[col] ) )
+    series += [ { 'temperature_K' : 293.0, 'direction' : 'Gamma',
+                  'branch' : b, 'method' : m, 'xi' : [ 0.0 ] * len( f ),
+                  'frequency_THz' : sorted( f ) }
+                for ( b, m ), f in gamma.items() ]
     compare.export_literature(
-        'almairac1974_mgf2', ref(
-            [ 'R.Almairac', 'C.Benoit' ], 'Lattice dynamics of magnesium'
-            ' fluoride', 'Journal of Physics C 7 (1974) 2614-2626', 1974,
-            '10.1088/0022-3719/7/15/011' ),
+        'almairac1974_mgf2', ALMAIRAC,
         'Phonon frequencies of a single crystal of MgF2 measured at room'
         ' temperature by inelastic neutron scattering (triple-axis'
         ' spectrometer IN2 at the ILL), together with those of Kahn et al.'
-        ' (1968) and, at Gamma, the infrared and Raman frequencies of Barker'
-        ' (1964) and Porto et al. (1967), as shown in Fig. 4 of the'
-        ' publication (the symbols of Kahn et al. are not told apart from'
-        ' the others), along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal'
-        ' lattice units, one series per direction and representation (from'
-        ' the symbol, named as in the caption of the figure, Lambda1,'
-        ' Lambda4 and Lambda5 being "not polarised"). Points at Gamma of the'
-        ' left panel of the figure are under Gamma-M. Digitised from the'
-        ' figure (about 0.015 THz), with 12 of the 132 symbols unclear'
-        ' (square or round). The publication gives the accuracy of its own'
-        ' points as better than 3% apart from the lowest acoustic'
-        ' frequencies. Room temperature taken as 293K.',
+        ' (1968), as shown in Fig. 4 of the publication (the symbols of Kahn'
+        ' et al. are not told apart from the others), along (xi,xi,0),'
+        ' (xi,0,0) and (0,0,xi) in reciprocal lattice units, one series per'
+        ' direction and representation (from the symbol, named as in the'
+        ' caption of the figure, Lambda1, Lambda4 and Lambda5 being "not'
+        ' polarised"). Digitised from the figure (about 0.015 THz), with'
+        f' {unsure} of the {n} symbols unclear (square or round). The'
+        ' publication gives the accuracy of its own points as better than 3%'
+        ' apart from the lowest acoustic frequencies. At the zone centre'
+        ' (Gamma), the frequencies of Table 4 of the publication rather than'
+        ' the points of the figure: Raman (Porto et al. 1967), infrared'
+        ' (Barker 1964, transverse and longitudinal optical modes) and'
+        ' neutron (this publication), one series per representation and'
+        ' method. Room temperature taken as 293K.',
         'dispersion', series )
     for key, ident, reference, origin, stated_at in (
             ( 'phonondb', 'togo_phonondb_mp1249_mgf2', ref(
@@ -894,6 +1094,93 @@ def export_dispersion():
             ' wave vectors.', 'dispersion', series, terms = 'CC-BY-4.0',
             stated_at = stated_at, calculated = True )
 
+def export_sound():
+    # Sound velocities of Table 5 of Almairac and Benoit (1974), ultrasonic
+    # only, one series per direction and branch.
+    series = []
+    for r in rows( 'almairac1974_table5.csv' ):
+        v, e = ( 1e3 * float( x ) for x in
+                 r['Ultrasonic measurements (Aleksandrov 1969)'].split( '+-' ) )
+        d, pol = r['Wave propagation'], r['Polarization']
+        series.append( { 'temperature_K' : 293.0,
+                         'direction' : sound_dirs[d][0],
+                         'branch' : 'LA' if pol == d else f'TA {pol}',
+                         'velocity_m_per_s' : round( v ),
+                         'velocity_err_m_per_s' : round( e ),
+                         'method' : 'ultrasound' } )
+    compare.export_literature(
+        'almairac1974_mgf2_sound', ALMAIRAC,
+        'Sound velocities of MgF2 at room temperature (taken as 293 K), from'
+        ' the ultrasonic measurements of Aleksandrov et al. (1969) as given'
+        ' in Table 5 of the publication, along [001] (Gamma-Z), [100]'
+        ' (Gamma-X) and [110] (Gamma-M), one series per wave, with the'
+        ' polarisation of the transverse waves (TA) in its label. The neutron'
+        ' values of the table (omega/q at a tenth of the zone) are left out.',
+        'sound_velocity', series )
+
+def export_uij():
+    # uij against the temperature, one data set per source and site: U11 (=
+    # U22), U33 and U12 as measured (U13 = U23 = 0 by symmetry), U12 of F
+    # for f_pos (the website draws the uij of that position).
+    vv = table34( 'Model (1)' )
+    bk = cod9007534_uij()
+    f_note = ( ' U12 is given for F at (0.1972, 0.8028, 1/2), where its sign'
+               ' is the opposite of that for F at (x, x, 0) of the'
+               ' publication.' )
+    for el in elements:
+        e = el.lower()
+        pos = { 'position' : list( f_pos ) } if el == 'F' else {}
+        note = f_note if el == 'F' else ''
+        def one( comp, temps, values, errs = None, el = el, pos = pos ):
+            s = { 'site' : el, **pos, 'component' : comp,
+                  'temperatures_K' : temps, 'uij_AA2' : values }
+            if errs:
+                s['uij_err_AA2'] = errs
+            return s
+        T = sorted( vv )
+        compare.export_literature(
+            f'vidalvalat1979_mgf2_uij_{e}', VV,
+            f'Anisotropic displacements of {el} in MgF2 at 52 and 300 K, from'
+            ' neutron diffraction on a single crystal (D9 at the ILL), Tables'
+            ' 3 and 4 of the publication, their model (1) (isotropic'
+            ' extinction of type I, strong: y down to 0.47). Other extinction'
+            ' models of the publication give U11 and U33 up to'
+            f' {-100 * extinction_range( el )[0][0]:.0f}% lower (model 3) or'
+            ' much lower (model 2, worse fit).' + note,
+            'uij', [ one( c, T, [ vv[t][( el, c )][0] for t in T ],
+                          [ vv[t][( el, c )][1] for t in T ] )
+                     for c in ( 'U11', 'U33', 'U12' ) ] )
+        compare.export_literature(
+            f'vidal1981_mgf2_uij_{e}', VIDAL,
+            f'Anisotropic displacements U11 (= U22) and U33 of {el} in MgF2 at'
+            ' 300 K, from X-ray diffraction (Mo Ka) on a single crystal'
+            ' sphere, Table 2 of the publication, corrected for extinction and'
+            ' thermal diffuse scattering.',
+            'uij', [ one( c, [ 300.0 ], [ u ] ) for c, u in
+                     zip( ( 'U11', 'U33' ), vidal1981_u[el], strict = True ) ] )
+        b11, b33 = baur1976_beta[el]
+        compare.export_literature(
+            f'baur1976_mgf2_uij_{e}', BAUR,
+            f'Anisotropic displacements U11 (= U22) and U33 of {el} in MgF2 at'
+            ' room temperature (taken as 293 K), from X-ray diffraction (Mo'
+            ' Ka) on a single crystal, converted from beta11 and beta33 of'
+            ' Table 4 of the publication with a=4.6213 and c=3.0519 Aa.',
+            'uij', [ one( c, [ 293.0 ], [ round(
+                1e-4 * b * L**2 / ( 2 * np.pi**2 ), 5 ) ] )
+                     for c, b, L in ( ( 'U11', b11, 4.6213 ),
+                                      ( 'U33', b33, 3.0519 ) ) ] )
+        u = bk[el]
+        compare.export_literature(
+            f'baurkhan1971_mgf2_uij_{e}', BK,
+            f'Anisotropic displacements U11 (= U22) and U12 of {el} in MgF2 at'
+            ' room temperature (taken as 293 K), from a refinement of X-ray'
+            ' film data (hk0 reflections) without correction for extinction,'
+            ' as given in COD 9007534 from Table 1 of the publication. U33 is'
+            ' left out: it was not refined.' + note,
+            'uij', [ one( 'U11', [ 293.0 ], [ u[0] ] ),
+                     one( 'U12', [ 293.0 ], [ -u[3] if el == 'F'
+                                              else u[3] ] ) ] )
+
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the other data files.
@@ -927,6 +1214,8 @@ def datalib():
     export_msd()
     export_barker()
     export_dispersion()
+    export_sound()
+    export_uij()
 
 def main():
     structures()
