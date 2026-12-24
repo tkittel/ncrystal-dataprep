@@ -1,0 +1,20 @@
+{
+ "id": "burdett1987_tio2_o",
+ "reference": {
+  "authors": ["J.K.Burdett", "T.Hughbanks", "G.J.Miller", "J.W.Richardson", "J.V.Smith"],
+  "title": "Structural-electronic relationships in inorganic solids: powder neutron diffraction studies of the rutile and anatase polymorphs of titanium dioxide at 15 and 295 K",
+  "publication": "Journal of the American Chemical Society 109 (1987) 3639-3646",
+  "year": 1987,
+  "doi": "10.1021/ja00246a021"
+ },
+ "origin": "Mean squared displacement (Ueq, from U11 and U33) of O in rutile, from neutron time-of-flight powder diffraction at 15 and 295 K, Table II of the publication. Ti scatters neutrons weakly (b = -3.4 fm), so its value at 15 K, below the zero-point motion of any of the calculations, is uncertain beyond its stated error.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [15.0, 295.0],
+   "msd_AA2": [0.002933, 0.005267],
+   "msd_err_AA2": [7.5e-05, 7.5e-05]
+  }
+ ]
+}

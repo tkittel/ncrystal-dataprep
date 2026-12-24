@@ -6,9 +6,17 @@
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
  },
+ "burdett1987_table2.csv": {
+  "doi": "10.1021/ja00246a021",
+  "note": "values transcribed from the tables",
+  "origin": "J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson and J. V. Smith, J. Am. Chem. Soc. 109 (1987) 3639",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/ja00246a021"
+ },
  "cod_1534781.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
-  "note": "Seki et al. 1984, listed by the old file, compared",
+  "note": "Seki et al. 1984, the refinement at 790K, listed by the old file, compared",
   "origin": "Crystallography Open Database entry 1534781",
   "retrieved": "2026-12-13",
   "terms": "CC0-1.0",
@@ -46,6 +54,14 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9015662.html"
  },
+ "howard1991_table3.csv": {
+  "doi": "10.1107/S010876819100335X",
+  "note": "values transcribed from the tables",
+  "origin": "C. J. Howard, T. M. Sabine and F. Dickson, Acta Cryst. B47 (1991) 462",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S010876819100335X"
+ },
  "janaf_O-043.txt": {
   "doi": "10.18434/T42S31",
   "note": "rutile",
@@ -53,6 +69,14 @@
   "retrieved": "2026-12-13",
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/O-043.txt"
+ },
+ "kirby1967_table4.csv": {
+  "doi": "10.6028/jres.071a.041",
+  "note": "values transcribed from the tables",
+  "origin": "R. K. Kirby, J. Res. Natl. Bur. Stand. 71A (1967) 363",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.6028/jres.071a.041"
  },
  "lan2015_fig2a_300K.txt": {
   "doi": "10.1103/PhysRevB.92.054304",
@@ -78,6 +102,14 @@
   "terms": "publication-values",
   "url": "https://arxiv.org/pdf/1502.04667v2"
  },
+ "mitsuhashi1980_table1.csv": {
+  "doi": "10.2109/jcersj1950.88.1018_305",
+  "note": "values transcribed from the tables",
+  "origin": "T. Mitsuhashi and Y. Takahashi, J. Ceram. Assoc. Japan 88 (1980) 305",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.2109/jcersj1950.88.1018_305"
+ },
  "mp-2657.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
@@ -101,5 +133,45 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388"
+ },
+ "seki1984_table3.csv": {
+  "doi": "10.2109/jcersj1950.92.1064_219",
+  "note": "values transcribed from the tables",
+  "origin": "H. Seki, N. Ishizawa, N. Mizutani and M. Kato, J. Ceram. Assoc. Japan 92 (1984) 219",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.2109/jcersj1950.92.1064_219"
+ },
+ "swope1995_table2.csv": {
+  "doi": "10.2138/am-1995-5-604",
+  "note": "values transcribed from the tables",
+  "origin": "R. J. Swope, J. R. Smyth and A. C. Larson, Am. Mineral. 80 (1995) 448",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.2138/am-1995-5-604"
+ },
+ "traylor1971_tables1-5.csv": {
+  "doi": "10.1103/PhysRevB.3.3457",
+  "note": "values transcribed from the tables",
+  "origin": "J. G. Traylor, H. G. Smith, R. M. Nicklow and M. K. Wilkinson, Phys. Rev. B 3 (1971) 3457",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.3.3457"
+ },
+ "wehinger2016_fig1.csv": {
+  "doi": "10.1103/PhysRevB.93.014303",
+  "note": "points digitised from Fig. 1, by a script, not by eye, see the header of the file",
+  "origin": "B. Wehinger, A. Bosak and P. T. Jochym, Phys. Rev. B 93 (2016) 014303",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.93.014303"
+ },
+ "wehinger2016_fig5.csv": {
+  "doi": "10.1103/PhysRevB.93.014303",
+  "note": "points digitised from Fig. 5, by a script, not by eye, see the header of the file",
+  "origin": "B. Wehinger, A. Bosak and P. T. Jochym, Phys. Rev. B 93 (2016) 014303",
+  "retrieved": "2026-12-23",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.93.014303"
  }
 }

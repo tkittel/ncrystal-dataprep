@@ -1,0 +1,32 @@
+# Traylor, Smith, Nicklow and Wilkinson, Phys. Rev. B 3 (1971) 3457, Table V
+# (p. 3465): phonon frequencies (THz) at 300 K by inelastic neutron
+# scattering, at Gamma (with the optical values, R: Raman, I: infrared) and
+# the corresponding modes at X, M and Z, one row per printed row, labels as
+# printed (G for Gamma, B1u2 for B1u with superscript 2), the frequency
+# after a colon. Esd after +-. NF: not found, NA: not active, DNA: does not
+# apply. The printed footnote marks are left out. Rows 16 to 18: acoustic
+# modes, with LA or TA as printed.
+row,gamma_label,mulliken,optical,neutron,X,M,Z
+1,G4+,B2g,R:24.78,24.72+-0.25,X1:25.38+-0.25,M12:23.26+-0.23,NF
+2,G5+,Eu(LO),I:24.18,25.24+-0.34,X1:24.38+-0.25,M12:23.26+-0.23,DNA
+3,G1-,A2u(LO),I:24.33,NF,DNA,DNA,NF
+4,G2+,A2g,NA,NF,NF,NF,NF
+5,G1+,A1g,R:18.36,18.30+-0.46,NF,NF,NF
+6,G5+,Eu(TO),I:15.00,14.81+-0.15,NF,NF,NF
+7,G5-,Eg,R:13.41,13.339+-0.181,X2:13.528+-0.135,M9+:13.522+-0.135,Z2:12.312+-0.123
+8,G5+,Eu(LO),I:13.74,12.853+-0.129,X1:11.756+-0.118,M9+:9.442+-0.094,DNA
+9,G4-,B1u2,NA,12.182+-0.122,X2:9.033+-0.09,M56:9.398+-0.094,NF
+10,G5+,Eu(TO),I:11.64,NF,NF,NF,NF
+11,G5+,Eu(LO),I:11.19,11.232+-0.112,X1:9.130+-0.125,M9+:7.811+-0.078,DNA
+12,G5+,Eu(TO),I:5.49,5.661+-0.075,X1:8.071+-0.081,M9+:9.442+-0.133,Z4:9.720+-0.097
+13,G1-,A2u(TO),I:5.01,5.177+-0.052,X2:9.033+-0.090,M56:9.398+-0.094,DNA
+14,G3+,B1g,R:4.29,4.246+-0.094,X1:8.071+-0.081,M9+:7.811+-0.078,Z3:9.040+-0.090
+15,G4-,B1u,NA,3.389+-0.057,X2:3.084+-0.031,M56:3.058+-0.056,Z1:12.397+-0.124
+16,G5+,Eu,NA,0,X1:5.821+-0.058(LA),M9+:2.936+-0.070(LA),DNA
+17,G5+,Eu,NA,0,X1:5.821+-0.058(TA),M9+:2.936+-0.070(TA),Z2:3.697+-0.069(TA)
+18,G1-,A2u,NA,0,X2:3.084+-0.031(TA),M56:3.058+-0.056(TA),Z1:12.397+-0.124(LA)
+# Table I (p. 3459), physical properties at room temperature: cell (Aa) and
+# elastic constants (1e12 dyn/cm^2, from other studies).
+# a=4.59373, c=2.95812, u=0.3056
+# C11=2.660+-0.066, C12=1.733+-0.071, C13=1.362+-0.081, C33=4.699+-0.081,
+# C44=1.239+-0.007, C66=1.886+-0.050

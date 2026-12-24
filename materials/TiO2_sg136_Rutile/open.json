@@ -1,6 +1,28 @@
 {
- "papers_wanted": [],
+ "papers_wanted": [
+  {
+   "search": "Heat capacity and entropy of rutile and nepheline de Ligny Richet Westrum Roux",
+   "publication": "D. de Ligny, P. Richet, E. F. Westrum Jr and J. Roux, Phys. Chem. Miner. 29 (2002) 267-272, doi:10.1007/s00269-001-0229-z",
+   "need": "the adiabatic Cp of rutile from about 10 to 380 K and S(298.15 K), the measurement for the heat capacity and entropy plots below 80 K (free copy at Deep Blue, refused by its bot check)",
+   "open_access": false
+  },
+  {
+   "search": "The effect of particle size on the heat capacity of titanium dioxide Dugdale Morrison Patterson",
+   "publication": "J. S. Dugdale, J. A. Morrison and D. Patterson, Proc. R. Soc. A 224 (1954) 228-235, doi:10.1098/rspa.1954.0153",
+   "need": "the Cp of coarse rutile from 12 to 290 K, a second low temperature measurement (behind NIST-JANAF O-043 below 80 K)",
+   "open_access": false
+  },
+  {
+   "search": "Charge density in rutile TiO2 Restori Schwarzenbach Schneider",
+   "publication": "R. Restori, D. Schwarzenbach and J. R. Schneider, Acta Crystallogr. B 43 (1987) 251-257, doi:10.1107/S0108768187097921",
+   "need": "the refined Uij of Ti and O at 100 K (gamma-ray and X-ray), a third low temperature msd between Burdett et al. at 15 K and Howard et al. at 295 K",
+   "open_access": false
+  }
+ ],
  "questions": [
-  "Rutile: scaled-TA VDOS (Ti msd 0.0060, measured 0.0061) or unscaled phonondb (0.0119)? Old curves give 0.0166. MD at 300K with a universal machine-learned potential (MACE-MP-0b3, about 4 h) gets the TA band and Ti msd without a fit, but its optical modes are 4% soft: a candidate, not proposed. Its tools are pip installed (`build/tools/mlip`), not yet pinned in `tools.yml`: adopt?"
+  "Rutile: adopt the TA-scaled phonondb curves (output/TiO2_sg136_Rutile.ncmat)? For: Ti msd at 295K within 1% of Howard et al. 1991 and Swope et al. 1995 (old file +175%, unscaled phonondb +97%, harmonic DFT generally 2 to 3 times too large), entropy within 1.7% of NIST-JANAF from 200 to 1500K, polycrystal Bragg at 1 Aa +3.6% against a file with the mean measured msd (old -11%, unscaled -5%). Against: an adjustment (one factor 1.50 from the zone boundary energies at X and Z, one upper end fitted to S at 298.15K), O msd 2 to 16% below the four measurements (Bragg at 0.5 Aa +9.5% against their mean), Cv 2.5% above Cp from 160 to 300K and 6% below at 80K, acoustic elastic constants twice the measured ones, and the soft TA dip at (1/2,1/2,1/4) kept (0.8 meV against 9.1 measured at 20K). The MD at 300K with MACE-MP-0b3 needs no fit and also gets the Ti msd (+4%), but O +14 to +26% and Cv +5 to +10% at 100 to 300K. Its tools are pip installed (build/tools/mlip), not pinned in tools.yml: adopt?",
+  "Rutile: the dispersion plot of ncrystal-datalib shows the phonondb branches with the energy map of the proposed curves as calculated literature data (togo_phonondb_mp2657_tio2_ta_scaled, reference A. Togo, tied by vdos_of_cfg to the proposed file). It is our transformation of a published calculation: acceptable, or show only the unscaled branches?",
+  "Rutile: the Traylor et al. 1971 points (300K, all branches) are read from the vector drawing of Fig. 1 of Wehinger et al. 2016, which replots them, rather than from Traylor's own Figs. 5 and 6 (within 0.6% of Traylor's Table V at X and M). Wehinger's Fig. 5 (TA energies at 20 to 295K) is a raster image, digitised by colour by a script. Both as input/ CSV with 'publication-values': acceptable?",
+  "Rutile: the own DFPT (scripts/dft.py) has not run, as the shared cores were taken. Should it still run (about 6 hours on 4 cores, q-grid 3x3x4 chosen to keep it short, checked off the grid at two points), given that published LDA DFPT (Wehinger et al.) puts the soft TA mode at 4.5 meV against 9.1 measured, so it cannot replace the proposal?"
  ]
 }

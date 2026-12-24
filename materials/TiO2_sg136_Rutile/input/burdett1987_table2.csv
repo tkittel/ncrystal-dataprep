@@ -1,0 +1,11 @@
+# Burdett, Hughbanks, Miller, Richardson and Smith, J. Am. Chem. Soc. 109
+# (1987) 3639, Table II (p. 3641): rutile, neutron time-of-flight powder
+# diffraction at 295 and 15 K, U in 1e-3 Aa^2, O at x,x,0. U22=U11,
+# U13=U23=0. Esd in the last digits in brackets. Cells of Table I (p. 3640,
+# neutron values scaled by 0.99748): 4.59308, 2.95889 Aa (295 K) and
+# 4.58666, 2.95407 Aa (15 K).
+T_K,site,U11,U33,U12,x
+295,Ti,5.5(2),4.5(3),-0.3(3),
+295,O,5.7(1),4.4(1),-1.9(1),0.30476(6)
+15,Ti,1.2(2),1.1(2),-0.2(2),
+15,O,3.1(1),2.6(1),-0.9(1),0.30469(6)

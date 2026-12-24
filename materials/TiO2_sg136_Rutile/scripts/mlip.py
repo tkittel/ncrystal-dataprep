@@ -48,7 +48,7 @@ import subprocess
 import urllib.request
 
 import numpy as np
-from phonons import cell, info, sites, zone_boundary
+from phonons import bands, cell, elastic, info, sites, zone_boundary
 
 from ncdataprep import matutils, paths, phonons
 
@@ -221,6 +221,8 @@ def md( key ):
     ph, rms = tdep( chunks, ph0, symbols )
     res = analyse( ph )
     res['zone_boundary_meV'] = zone_boundary( ph )
+    res['bands'] = bands( ph )
+    res['elastic_GPa'] = elastic( ph )
     pos = np.concatenate( [ c['snap_positions'] for c in chunks ] )
     sel = { el : np.array( symbols ) == el for el in dict.fromkeys( symbols ) }
     du = pos - pos.mean( axis = 0 )

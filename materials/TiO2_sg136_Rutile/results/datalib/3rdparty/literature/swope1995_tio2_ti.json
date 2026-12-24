@@ -1,0 +1,20 @@
+{
+ "id": "swope1995_tio2_ti",
+ "reference": {
+  "authors": ["R.J.Swope", "J.R.Smyth", "A.C.Larson"],
+  "title": "H in rutile-type compounds: I. Single-crystal neutron and X-ray diffraction study of H in rutile",
+  "publication": "American Mineralogist 80 (1995) 448-453",
+  "year": 1995,
+  "doi": "10.2138/am-1995-5-604"
+ },
+ "origin": "Mean squared displacement (Ueq, from U11 and U33) of Ti in rutile, from single crystal X-ray diffraction of synthetic rutile at 300 K (Uiso of Table 2 of the publication). Left out: the natural crystal (Al, Nb and Cr on the Ti site) and its neutron refinement at 24 K, whose Ti values are smaller than their errors.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0],
+   "msd_AA2": [0.00622],
+   "msd_err_AA2": [4e-05]
+  }
+ ]
+}

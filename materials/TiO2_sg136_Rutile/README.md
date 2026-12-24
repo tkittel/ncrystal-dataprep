@@ -22,9 +22,18 @@
 - **Proposed** (`output/TiO2_sg136_Rutile.ncmat`, a decision for the
   maintainer): phonondb curves with the transverse acoustic (TA) energies
   scaled up by 1.50, the ratio of measured to calculated TA energies at
-  the zone boundary. It reproduces the measured msd (Ti 0.0060, O 0.0045
-  Aa^2), entropy (within 1.3% in phonon energy, 100-1000K) and heat
-  capacity (within 3%).
+  the zone boundary. Ti msd 0.0060 Aa^2 (measured 0.0061 to 0.0066 at room
+  temperature), O 0.0045 (measured 0.0046 to 0.0054), entropy within 1.7%
+  of NIST-JANAF from 200 to 1500K (10% low at 100K), Cv 2.5% above the
+  measured Cp of Mitsuhashi and Takahashi from 160 to 300K and 6% below at
+  80K. The scaling also doubles the elastic constants of the acoustic
+  modes, and keeps the soft dip of the TA branch near (1/2,1/2,1/4).
+- **Measurements added**: msd from 15 to 1280K (Howard, Burdett, Swope,
+  Seki), Cp 80 to 1100K (Mitsuhashi and Takahashi), the thermal expansion
+  term Cp-Cv (Kirby), and the dispersion at 300K (Traylor) and of the TA
+  modes at 20 to 295K (Wehinger), all in `results/datalib/`. No total cross
+  sections of rutile exist (the EXFOR entries labelled TiO2 are Ti metal).
+- **Own DFPT** (`scripts/dft.py`, LDA or PBEsol): not run yet.
 
 ## Review of the existing file
 
@@ -92,10 +101,56 @@ Review findings, checked:
 - T. Lan et al., Phys. Rev. B 92, 054304 (2015) (arXiv 1502.04667): the
   measured DOS (peak of the TA modes at 14 meV, read from the text). Their
   Table II repeats the TA energies of Traylor et al. (within 0.3%).
+- H. Seki, N. Ishizawa, N. Mizutani, M. Kato, J. Ceram. Assoc. Japan 92,
+  219 (1984), Table 3 (`input/seki1984_table3.csv`): cell, O x and U of
+  Ti and O at 300 to 1280K, single crystal X-ray. COD 1534781 is its 790K
+  column. The captions of its Tables 1 and 2 are swapped (TiO2 and SnO2,
+  `UPSTREAM_ERRORS.md`).
+- J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson, J. V.
+  Smith, J. Am. Chem. Soc. 109, 3639 (1987), Table II
+  (`input/burdett1987_table2.csv`): neutron powder at 15 and 295K. Ti
+  scatters neutrons weakly (b = -3.4 fm): its 15K value (0.0012 Aa^2) is
+  below the zero-point msd of every calculation (0.0018 to 0.0029).
+- Howard et al. 1991, Table 3, and Swope et al. 1995, Table 2 (synthetic
+  crystal, X-ray, 300K), transcribed (`input/howard1991_table3.csv`,
+  `input/swope1995_table2.csv`). Swope's natural crystal and its neutron
+  refinement at 24K (Ti values below their errors) are left out.
+- T. Mitsuhashi, Y. Takahashi, J. Ceram. Assoc. Japan 88, 305 (1980),
+  Table 1 (`input/mitsuhashi1980_table1.csv`): Cp of a Verneuil crystal,
+  80 to 1100K, laser-flash, reproducibility 0.5% below 800K. Below 130K 1
+  to 2% above the older adiabatic data (stated). It agrees with NIST-JANAF
+  within 0.7% from 200 to 1100K (JANAF 1.9% lower at 100K).
+- R. K. Kirby, J. Res. NBS 71A, 363 (1967), Table 4
+  (`input/kirby1967_table4.csv`): expansion, volume and adiabatic
+  compressibility, 110 to 550K, from which (Cp-Cv)/Cp = 0.37% (110K),
+  1.14% (300K), 2.13% (550K).
+- Traylor et al. 1971, Tables I and V (`input/traylor1971_tables1-5.csv`):
+  elastic constants (Table I, quoted from other studies) and the energies
+  at Gamma, X, M, Z (THz).
+- B. Wehinger, A. Bosak, P. T. Jochym, Phys. Rev. B 93, 014303 (2016):
+  inelastic X-ray scattering of the TA modes, 20 to 295K. Fig. 1 (vector
+  drawing, read from the PDF) replots all points of Traylor et al. at 300K
+  (350 points, within 0.6% of Table V at X and M) and adds IXS at 295K
+  along Gamma-Z and M-A (`input/wehinger2016_fig1.csv`). Fig. 5 (raster)
+  gives the TA energies at Z, (1/2,1/2,1/4) and (0,1/4,0) against
+  temperature and along Gamma-Z at 100 and 20K
+  (`input/wehinger2016_fig5.csv`). Both digitised by a script, not by eye.
+  At 20K: 12.99 meV (Z), 9.14 (1/2,1/2,1/4), 8.46 (0,1/4,0). Their LDA
+  DFPT gives 9.9 and 4.5 meV at the first two (p. 2).
+- Not used: E. P. Meagher and G. A. Lager 1979 at high temperature (COD
+  9004142-4): O at 25C is 50% above the other studies. de Ligny et al.
+  2002 (Cp 10 to 380K), Dugdale et al. 1954 (Cp 12 to 290K) and Restori et
+  al. 1987 (U at 100K) are not held (`open.json`).
 - EXFOR: no total cross sections of TiO2. Searched (all processes) for
   `TIO2|TI-O2|RUTILE|TITAN.*OXID` and `22-TI-CMP`: Dunning 1935
   (12634020, one thermal point of an unspecified TiO2 sample) and Guber
-  2011 (14324007, 14324008, transmission above 10 eV) only.
+  2011 (14324007, 14324008, transmission above 10 eV) only. The Guber
+  samples labelled TiO2 have densities 4.48 and 4.46 g/cm3 (mass per area
+  over thickness), those of Ti metal (4.506), not rutile (4.25), and
+  their cross sections per TiO2 are 0.54 to 0.61 of those expected, as
+  for Ti metal counted as TiO2 (0.596): mislabelled
+  (`UPSTREAM_ERRORS.md`).
+  So no total_xs plot.
 
 ## Structure
 
@@ -116,13 +171,61 @@ negated the deviation is 930.
 
 ## Dynamics
 
-| | old file | proposed | phonondb | MP | measured |
+### Candidates against measurements
+
+Six candidates: the old file (phonondb 2018 and OCLIMAX), phonondb
+(mp-2657, PBEsol, unscaled), the Materials Project (mp-2657, PBE, many
+imaginary modes, compared only), the own DFPT (not run yet, see Own
+calculation), MD at 300K with MACE-MP-0b3 (effective harmonic) and the proposed file
+(phonondb with the TA energies scaled by 1.50). Deviations from the
+measurements, in the order of their weight in simulations:
+
+| | old | proposed x1.5 | phonondb | MD 300K | measured |
 | --- | --- | --- | --- | --- | --- |
-| msd Ti at 293K [Aa^2] | 0.0166 | 0.0060 | 0.0119 | 0.0199 | 0.0061 (Howard), 0.0062 (Swope) |
-| msd O at 293K [Aa^2] | 0.0058 | 0.0045 | 0.0053 | 0.0054 | 0.0046 (Howard), 0.0052 (Swope) |
-| mean energy Ti, O [meV] | 29.1, 51.4 | 34.0, 53.0 | 31.5, 52.2 | 31.7, 52.2 | |
-| S at 298.15K [J/(K mol atoms)] | 19.56 | 16.76 | 18.51 | | 16.76 (JANAF) |
-| phonon energies from S, 100-1000K | +6 to +12% | -1.3 to +0.3% | +4 to +8% | | |
+| msd Ti 295K, Howard / Swope | +175% / +172% | -0% / -1% | +97% / +96% | +4% / +3% | 0.00607(14), 0.00622(4) |
+| msd O 295K, Howard / Swope | +25% / +14% | -2% / -11% | +14% / +3% | +26% / +14% | 0.00463(7), 0.00518(8) |
+| msd Ti, O 15K (Burdett) | +146%, +5% | +58%, -3% | +111%, +2% | +68%, +7% | 0.0012(1), 0.0029(1) |
+| msd Ti, O 520-1280K (Seki) | +186 to +205%, +0 to +11% | +2 to +8%, -16 to -25% | +105 to +118%, -10 to 0% | +6 to +12%, +1 to +11% | X-ray |
+| Bragg 0.5 / 1.0 Aa, 293K | -20% / -11% | +9.5% / +3.6% | -8% / -5.5% | -9% / -4% | +-7% / +-3% (O spread) |
+| Cv/Cp-1 80, 100K (Mitsuhashi) | +23%, +17% | -6.1%, -1.8% | +13%, +10% | +10%, +10% | about -0.3% expected |
+| Cv/Cp-1 200, 298K | +7.2%, +4.4% | +2.4%, +2.2% | +4.7%, +3.1% | +7.2%, +4.9% | -0.7%, -1.1% expected |
+| S/S(JANAF)-1 100, 298K | +47%, +17% | -10%, 0% (fitted) | +28%, +10% | +8%, +8% | |
+| TA at 20K: Z, P, D [meV] | | 15.7, 0.8, 8.9 | 10.5, 0.6, 5.9 | not analysed | 12.99, 9.14, 8.46 |
+| rho v^2 [100], [110], [001] [GPa] | | 263/528/627, 261/280/874, 262/262/1161 | 117/235/278, 116/124/389, 116/116/516 | not analysed | 124/189/266, 46/124/408, 124/124/470 |
+
+(P = (1/2,1/2,1/4), D = (0,1/4,0). Expected Cv/Cp-1 from the thermal
+expansion of Kirby 1967. Bragg: polycrystal against a file with the mean
+measured msd, see Validation. rho v^2: the three acoustic modes at xi
+0.01, against the elastic constants of Table I of Traylor et al.)
+
+No candidate agrees with all measurements within their uncertainties:
+
+- msd of Ti (Debye-Waller factors, elastic incoherent scattering): only
+  the proposed file and the MD are within the spread of the measurements
+  at room temperature (Howard, Swope, Seki: 0.0061 to 0.0066 Aa^2). The
+  harmonic calculations (phonondb, MP) are 2 to 3 times too large, as
+  their TA modes are far too soft. Burdett's 15K value is below
+  the zero-point msd of all of them, and Ti scatters neutrons weakly.
+- msd of O (most of the Bragg scattering): measurements spread from
+  0.0046 to 0.0054 Aa^2. Unscaled phonondb is within it, the proposed
+  file is 2 to 16% below it, the MD up to 26% above.
+- Heat capacity: the proposed file is 3% too high from 160 to 300K, and
+  6% too low at 80K (the 1.5 scaling also stiffens the acoustic modes
+  near Gamma, whose elastic constants become twice the measured ones).
+  The others are 3 to 23% too high.
+- Dispersion: the soft TA branch along Gamma-Z and M-A (minimum at
+  (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.3 at 295K, while
+  harmonic PBEsol gives an almost unstable 0.6 meV there and LDA (Wehinger
+  et al.) 4.5 meV. Scaling the energies keeps that dip (0.8 meV).
+
+Proposed: the x1.5 file, the only candidate within the measurements for
+both the Ti msd and the entropy from 200 to 1500K, at the cost of O msd 2
+to 16% low (Bragg intensities at 0.5 Aa 9.5% high against the mean of
+the measurements), Cv 2.5% high from 160 to
+300K and 6% low at 80K. The MD is the only candidate without a fit and
+gets the Ti msd too, but its O msd and Cv are further off. The scaling is
+an adjustment, made because no harmonic calculation gets the anharmonic
+TA modes: a decision for the maintainer (`open.json`).
 
 The Ti msd of phonondb is not converged: with its 8 imaginary modes it
 depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
@@ -263,6 +366,39 @@ closer there. The effective force constants are for 300K: the msd above
 room temperature (plots) is extrapolated with them, while the TA modes
 stiffen further with temperature.
 
+## Own calculation
+
+`scripts/dft.py` (slow, Quantum ESPRESSO 7.6 DFPT with the non-analytic
+term) has not been run yet, so there is no
+`output/TiO2_sg136_Rutile_dfpt.ncmat`. Its plan:
+
+- Functional: LDA (Perdew-Zunger) or PBEsol, chosen by the softest TA
+  energy, at (1/2,1/2,1/4), measured at 20K (9.14 meV, Wehinger et al.
+  2016), each at its own relaxed cell (vc-relax). PBE is not tried: it is
+  softer than PBEsol, and PBE and PW91 make rutile unstable (Wehinger et
+  al., Materials Project: 748 imaginary modes). Expected: LDA, still too
+  soft (Wehinger et al. find 4.5 meV there with LDA, phonondb 0.6 meV
+  with PBEsol).
+- Pseudopotentials: GBRV ultrasoft (K. F. Garrity, J. W. Bennett, K. M.
+  Rabe, D. Vanderbilt, Comput. Mater. Sci. 81, 446 (2014)) for each
+  functional, Ti v1.4 (3s, 3p semicore), O v1.2, downloaded by `dft.py`
+  from www.physics.rutgers.edu/gbrv (GPL, so not in the repository) and
+  checked by SHA-256.
+- Cutoffs 50 and 400 Ry, k-grid 4x4x6. A first scan at the measured cell
+  (LDA, 1 core, repeated by `dft.py` as `scan`): 40, 50, 60, 80 Ry give
+  total energies within 4.4 mRy and pressures within 2.6 kbar (0.1% in
+  volume); 4x4x6 is within 0.08 mRy and 0.05 kbar of 6x6x9 (3x3x4: 1
+  mRy). `dft.py` also compares the frequencies at (1/2,1/2,1/4) with
+  65/520 Ry and a 6x6x9 k-grid.
+- DFPT on a 3x3x4 q-grid (9 irreducible wave vectors), Born charges and
+  dielectric tensor, force constants with and without the dipole part
+  (q2r.x), phonopy with its own non-analytic term, as for Al2O3. Check of
+  the q-grid: direct DFPT at (1/2,1/2,1/4) and (0,1/4,0), both off the
+  grid and on the soft branch.
+- Analysis as for the other candidates (`scripts/phonons.py`), giving
+  `output/vdos_dfpt.txt`, `output/dfpt.json` and, by `produce.py`, the
+  data file. `plots.py` and `results/datalib/` include it once it exists.
+
 ## Validation
 
 Neutron-weighted DOS at 300K measured by Lan et al. 2015 (ARCS,
@@ -293,13 +429,81 @@ curves (above) put the TA band 1 meV low, are closest over 0-65 meV (0.26,
 Lan et al. puts it 1.5 meV high. The digitised curves are reproducible to 0.1 meV (one pixel)
 and agree with the peak positions marked in the figures (14.2, 13.8 meV).
 
-No measured total cross sections (EXFOR). Old, new and proposed file at
-293.15 and 77K (absorption by Ti dominates at long wavelengths):
+No measured total cross sections (EXFOR, see Sources). Old, delivered
+and proposed file at 293.15 and 77K (absorption by Ti dominates at long
+wavelengths):
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity and the phonondb VDOS curves.
+In simulations the candidates differ mostly through the msd (Debye-Waller
+factors of the Bragg peaks, elastic incoherent scattering of Ti) and the
+inelastic part. Polycrystal Bragg cross section at 293K against a file
+with the mean measured msd (Ti 0.00602, O 0.00513 Aa^2, the mean of
+Howard, Burdett, Swope and Seki at room temperature, phonondb uij shapes,
+`set_dyninfo_msd`, `plots.bragg_check`):
+
+| | 0.5 Aa | 0.8 Aa | 1.0 Aa | 1.4 Aa | 1.8 Aa |
+| --- | --- | --- | --- | --- | --- |
+| old file | -19.8% | -13.9% | -11.0% | -7.0% | -4.9% |
+| proposed (x1.5) | +9.5% | +5.3% | +3.6% | +1.9% | +1.2% |
+| phonondb, unscaled | -8.3% | -6.5% | -5.5% | -3.3% | -2.3% |
+| MD at 300K | -9.2% | -5.6% | -4.0% | -2.2% | -1.4% |
+| measured, O -10%, +10% | +7.9%, -6.8% | +4.4%, -4.1% | +3.1%, -2.9% | +1.6%, -1.6% | +1.0%, -1.0% |
+
+The spread of the measured O msd (0.0046 to 0.0054 Aa^2 at room
+temperature) alone gives 7 to 8% at 0.5 Aa: Bragg intensities are known
+no better than that. The proposed file is +9.5% against the mean, as its
+O msd (0.0045) is below all measurements (2% below Howard's 0.0046).
+Without Bragg scattering, the scattering cross section at 6 Aa is 1.300
+b/atom (proposed), 1.331 (unscaled), 1.334 (MD) and 1.345 (old): within
+3.5%. NCrystal treats the inelastic scattering in the incoherent
+approximation, for both Ti and O (O scatters almost only coherently), so
+cross sections of single crystals at low energies are weak evidence for
+or against a VDOS, even if they were measured.
+
+### ncrystal-datalib
+
+`results/datalib/` (written for the proposed file as final):
+
+- heat_capacity: Mitsuhashi and Takahashi 1980 (80 to 1100K, measured,
+  divide_by 3, gamma [0, 0]) and NIST-JANAF O-043 (an evaluation, so
+  calculated), 20 to 600K. Above 600K the candidates differ by under 1%,
+  and Cp exceeds them by the expansion term (2.1% at 550K).
+- entropy: NIST-JANAF O-043 (calculated), 50 to 1500K.
+- msd, one plot per element (4 data sets each): Howard 1991 (295K),
+  Burdett 1987 (15 and 295K), Swope 1995 (300K), Seki 1984 (300 to
+  1280K), all Ueq = (2 U11 + U33)/3 with errors from the published esd,
+  5 to 1300K.
+- vdos: no data. The measured spectrum (Lan et al. 2015) is
+  neutron-weighted, which the plot cannot show for a compound: compared
+  above, and `no_data_reason` says so.
+- dispersion (Gamma-X, Gamma-M, Gamma-Z, M-A, reciprocal units of the
+  tetragonal cell): Traylor et al. 1971 (INS 300K, all branches as
+  points, from Fig. 1 of Wehinger et al.), Wehinger et al. 2016 (IXS TA
+  modes at 295 and 20K, 100K as `extra_temperatures`), the branches of
+  phonondb (`togo_phonondb_mp2657_tio2`, tied to the unscaled data file)
+  and the same branches with the energy map of the proposed curves
+  (`togo_phonondb_mp2657_tio2_ta_scaled`, tied to `vdos_of_cfg = ""`,
+  calculated: a decision, see `open.json`). Branches at steps of 0.01 in
+  xi, followed through crossings by phonopy's band connection, largest
+  second difference along a branch 0.45 meV (1.5 meV along M-A at the
+  imaginary dip, 2.0 meV after the energy map), checked by eye, drawn as
+  lines. No labels of branches (Traylor et al. label only the zone
+  boundary points of Table V).
+- `[[datafile]]` extra: the own DFPT (`TiO2_sg136_Rutile_dfpt.ncmat`), the
+  unscaled phonondb curves (`TiO2_sg136_Rutile_unscaled.ncmat`) and the
+  MD at 300K (`TiO2_sg136_Rutile_md300K.ncmat`). The dispersion plot can
+  only show published calculations, so the branches of the own DFPT and
+  of the MD are only in the dispersion plot of this README.
+- No total_xs plot (no data).
+
+What the plots miss: low temperature heat capacity below 80K (de Ligny et
+al. 2002 and Dugdale et al. 1954 not held), msd of Ti between 15 and 295K
+(Restori et al. 1987, 100K, not held), the dispersion of optical branches
+at low temperature, any total cross section.
+
+`ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
+files in a clone of ncrystal-datalib.
 
 ## Open issues
 

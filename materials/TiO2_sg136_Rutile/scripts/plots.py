@@ -23,16 +23,24 @@
 
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Ti-O distances, VDOS curves (of the file, of phonondb, of
-# the Materials Project and the proposed ones), heat capacity and entropy
-# against NIST-JANAF, msd against the measured displacements, and total
-# cross sections of the old, new and proposed file, neutron-weighted DOS
-# against the measured ones of Lan et al. 2015. Also a check of the uij
-# orientation with independent structure factors, and the validation data
-# for ncrystal-datalib. The curves of the molecular dynamics (scripts/mlip.py)
-# are compared too, and the harmonic phonons of the potentials with phonondb.
+# the Materials Project, of the own DFPT and the proposed ones), heat
+# capacity against Mitsuhashi and Takahashi 1980 and NIST-JANAF, entropy
+# against NIST-JANAF, msd against the measured displacements (15 to
+# 1280K), phonon dispersion against inelastic neutron and X-ray scattering,
+# and total cross sections of the old, new and proposed file,
+# neutron-weighted DOS against the measured ones of Lan et al. 2015. Also a
+# check of the uij orientation with independent structure factors, and the
+# validation data for ncrystal-datalib. The curves of the molecular
+# dynamics (scripts/mlip.py) are compared too, and the harmonic phonons of
+# the potentials with phonondb.
+
+import json
+import math
+import re
 
 import NCrystal as NC
 import numpy as np
+import phonons as rutile
 import produce
 from produce import fn
 
@@ -53,11 +61,57 @@ cifs = ( ( 'COD 9004141 (Meagher 1979, X-ray)', 'cod_9004141.cif' ),
          ( 'mp-2657 (relaxed)', 'mp-2657.cif' ) )
 ref_index = 3
 bonds = ( ( 'Ti', 'O', 6 ), )
-# Ueq (Aa^2) of the CIF files (Howard 1991 with the columns of its uij in
-# the right order, see UPSTREAM_ERRORS.md):
-measured = ( ( 'Meagher 1979 (Ueq)', 298, { 'Ti' : 0.00532, 'O' : 0.0076 } ),
-             ( 'Howard 1991 (Ueq)', 295, { 'Ti' : 0.00607, 'O' : 0.00463 } ),
-             ( 'Swope 1995 (Ueq)', 300, { 'Ti' : 0.0062, 'O' : 0.0052 } ) )
+# Ueq (Aa^2) of the CIF file of Meagher and Lager (1979), for the README
+# only (its O is 50% above the other studies):
+meagher = ( 'Meagher 1979 (X-ray, COD 9004141)', 298,
+            { 'Ti' : 0.00532, 'O' : 0.0076 } )
+
+def rows( f ):
+    # Rows (dicts of strings) of a CSV table of input/ (# lines skipped).
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / f ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    return [ dict( zip( keys, ln.split( ',' ), strict = True ) )
+             for ln in lines[1:] ]
+
+def num( v, scale = 1.0 ):
+    # Value and esd of a printed number like -0.00747(7) (esd None if not
+    # printed), times scale.
+    m = re.fullmatch( r'(-?\d*\.?(\d*))(?:\((\d+)\))?', v )
+    e = m.group( 3 ) and int( m.group( 3 ) ) * 10.0**-len( m.group( 2 ) )
+    return float( m.group( 1 ) ) * scale, e and e * scale
+
+def ueq( u11, u33 ):
+    # Ueq = (2 U11 + U33)/3 of a tetragonal site and its esd, from (value,
+    # esd) of U11 and U33.
+    return ( ( 2 * u11[0] + u33[0] ) / 3,
+             math.hypot( 2 * u11[1], u33[1] ) / 3 )
+
+def measured_msd():
+    # Measured Ueq (Aa^2): [(key, label, temperatures, {element: [(Ueq,
+    # esd)]})].
+    out = []
+    h = { r['site'] : ueq( num( r['U11'], 1e-3 ), num( r['U33'], 1e-3 ) )
+          for r in rows( 'howard1991_table3.csv' ) }
+    out.append( ( 'howard1991', 'Howard 1991 (neutron powder)', [ 295.0 ],
+                  { e : [ h[e] ] for e in elements } ) )
+    b = sorted( rows( 'burdett1987_table2.csv' ),
+                key = lambda r: float( r['T_K'] ) )
+    out.append( ( 'burdett1987', 'Burdett 1987 (neutron powder)',
+                  sorted( { float( r['T_K'] ) for r in b } ),
+                  { e : [ ueq( num( r['U11'], 1e-3 ), num( r['U33'], 1e-3 ) )
+                          for r in b if r['site'] == e ]
+                    for e in elements } ) )
+    sw = { r['site'] : num( r['Uiso'] )
+           for r in rows( 'swope1995_table2.csv' ) }
+    out.append( ( 'swope1995', 'Swope 1995 (X-ray)', [ 300.0 ],
+                  { e : [ sw[e] ] for e in elements } ) )
+    sk = rows( 'seki1984_table3.csv' )
+    out.append( ( 'seki1984', 'Seki 1984 (X-ray)',
+                  [ float( r['T_K'] ) for r in sk ],
+                  { e : [ ueq( num( r[f'{e}_U11'] ), num( r[f'{e}_U33'] ) )
+                          for r in sk ] for e in elements } ) )
+    return out
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
@@ -66,24 +120,34 @@ ALT1 = compare.candidate( 'phonondb (PBEsol, current), unscaled' )
 ALT2 = compare.candidate( 'Materials Project (mp-2657, PBE)' )
 MD = compare.candidate( 'MD at 300K (MACE-MP-0b3), effective harmonic' )
 MDV = compare.candidate( 'MD at 300K (MACE-MP-0b3), velocity autocorrelation' )
+DFPT = compare.candidate( 'own DFPT (Quantum ESPRESSO, LDA)' )
 
 def files():
+    # (label, file) of the data files compared (those which exist: the own
+    # DFPT comes from a slow script).
     out = matutils.subdir( 'output' )
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
-             ( 'proposed (phonondb, TA scaled)', out / fn ),
-             ( 'phonondb not scaled', out / fn.replace(
-                 '.ncmat', '_unscaled.ncmat' ) ),
-             ( 'MD at 300K', out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
+    fs = ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
+           ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
+           ( 'proposed (phonondb, TA scaled)', out / fn ),
+           ( 'phonondb not scaled',
+             out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
+           ( 'MD at 300K', out / fn.replace( '.ncmat', '_md300K.ncmat' ) ),
+           ( 'own DFPT', out / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
+    return tuple( x for x in fs if x[1].exists() )
 
 def dyn():
-    # (label, file) of the VDOS curves compared in the msd and thermo plots.
+    # (label, file) of the VDOS curves compared in the msd and thermo plots
+    # (those which exist).
     out = matutils.subdir( 'output' )
-    return ( ( OLD, matutils.subdir( 'input' ) / fn ),
-             ( NEW, out / fn ),
-             ( ALT1,
-               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
-             ( MD, out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
+    fs = ( ( OLD, matutils.subdir( 'input' ) / fn ),
+           ( NEW, out / fn ),
+           ( ALT1, out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
+           ( MD, out / fn.replace( '.ncmat', '_md300K.ncmat' ) ),
+           ( DFPT, out / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
+    return tuple( x for x in fs if x[1].exists() )
+
+def have_dfpt():
+    return ( matutils.subdir( 'output' ) / 'dfpt.json' ).exists()
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -276,10 +340,13 @@ def msd_at( f, t ):
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
 def plot_msd( plt ):
-    T = np.linspace( 5, 1000, 60 )
+    # msd of the candidates against the measured Ueq, and the deviations
+    # printed at each measured temperature.
+    T = np.linspace( 5, 1300, 80 )
     msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
     ph = produce.phonopy_results()['elements']
-    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
+    meas = measured_msd()
+    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.4 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
         for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
@@ -287,17 +354,212 @@ def plot_msd( plt ):
             ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'k', ms = 5,
                  label = 'phonopy msd from phonondb force constants' )
-        for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
-            ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
-                     color = 'k',
-                     label = compare.measured( lbl ) )
+        for ( _, lbl, ts, u ), mk in zip( meas, 'osdv', strict = True ):
+            ax.errorbar( ts, [ v for v, _ in u[e] ],
+                         yerr = [ x or 0.0 for _, x in u[e] ], fmt = mk,
+                         ms = 4, mfc = 'none', color = 'k', lw = 0.8,
+                         label = compare.measured( lbl ) )
+        lbl, t, u = meagher
+        ax.plot( [ t ], [ u[e] ], '^', ms = 4, mfc = 'none', color = '0.5',
+                 label = compare.measured( lbl ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
     axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 6 )
+    axs[0].set_ylim( 0, 0.035 )
+    axs[0].legend( frameon = False, fontsize = 5.5 )
     plots.save( fig, 'msd.svg' )
+    for key, _, ts, u in meas:
+        for e in elements:
+            print( f'msd of {e}, {key}: ' + '; '.join(
+                f'{t:g}K {v:.5f}: ' + ', '.join(
+                    f'{lbl.split( ": " )[-1][:14]} '
+                    f'{msd_at( f, t )[e] / v - 1:+.0%}' for lbl, f in dyn() )
+                for t, ( v, _ ) in zip( ts, u[e], strict = True ) ) )
+
+def mitsuhashi():
+    # T (K) and Cp (J/(K mol TiO2)) of Mitsuhashi and Takahashi 1980.
+    r = rows( 'mitsuhashi1980_table1.csv' )
+    return ( np.array( [ float( x['T'] ) for x in r ] ),
+             np.array( [ float( x['Cp'] ) for x in r ] ) )
+
+def cp_minus_cv():
+    # T (K) and (Cp - Cv)/Cp = T V beta^2 / (K_T Cp) from Table 4 of Kirby
+    # 1967 (K_T = K_S + T V beta^2 / Cp).
+    r = rows( 'kirby1967_table4.csv' )
+    T = np.array( [ float( x['T'] ) for x in r ] )
+    v = np.array( [ float( x['V'] ) for x in r ] ) * 1e-6
+    b = np.array( [ float( x['beta'] ) for x in r ] ) * 1e-6
+    ks = np.array( [ float( x['Ks'] ) for x in r ] ) * 1e-12
+    cp = np.array( [ float( x['Cp'] ) for x in r ] ) * 4.184
+    d = T * v * b**2 / ( ks + T * v * b**2 / cp )
+    return T, d / cp
+
+def plot_cp( plt ):
+    # Cv of the candidates against the Cp of Mitsuhashi and Takahashi 1980
+    # and of NIST-JANAF, with the Cp - Cv of Kirby 1967.
+    T, cp = mitsuhashi()
+    Tj, cpj, _ = compare.janaf( janaf_table, tmin = 100, tmax = 1100 )
+    Tk, dk = cp_minus_cv()
+    Tc = np.linspace( 20, 1100, 200 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles( [ lb for lb, _
+                                                        in dyn() ] ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = lbl, **st )
+        d = compare.cv_file( f, T ) / ( cp / 3 ) - 1
+        axs[1].plot( T, d, marker = 'o', ms = 2.5, **st )
+        print( f'{lbl}: Cv/Cp-1 (Mitsuhashi) ' + ', '.join(
+            f'{t:g}K {x:+.3f}' for t, x in zip( T, d, strict = True )
+            if t in ( 80, 100, 120, 160, 200, 298.15, 400, 500, 700,
+                      1000 ) ) )
+    axs[0].plot( T, cp / 3, 'ko', ms = 3, label = compare.measured(
+        'Cp, Mitsuhashi 1980' ) )
+    axs[0].plot( Tj, cpj / 3, 's', ms = 3, mfc = 'none', color = 'k',
+                 label = 'Cp, NIST-JANAF O-043 (evaluation)' )
+    axs[1].plot( Tk, -dk, 'k-', lw = 1.2, label = 'Cv/Cp - 1 expected from'
+                 ' the thermal expansion (Kirby 1967)' )
+    axs[1].plot( Tj, cpj / np.interp( Tj, T, cp ) - 1, 's', ms = 3,
+                 mfc = 'none', color = 'k',
+                 label = 'Cp of NIST-JANAF / Cp of Mitsuhashi - 1' )
+    for t, x in zip( Tk, dk, strict = True ):
+        if t in ( 110, 300, 550 ):
+            print( f'(Cp-Cv)/Cp at {t:g}K: {x:.4f} (Kirby 1967)' )
+    for t, c in zip( Tj, cpj, strict = True ):
+        print( f'NIST-JANAF/Mitsuhashi-1 at {t:g}K: '
+               f'{c / np.interp( t, T, cp ) - 1:+.3f}' )
+    axs[0].set_ylabel( 'Heat capacity [J/(K mol atoms)]' )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv / Cp(Mitsuhashi) - 1' )
+    axs[1].set_ylim( -0.15, 0.25 )
+    axs[1].legend( frameon = False, fontsize = 6.5 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 1100 )
+    plots.save( fig, 'heatcapacity.svg' )
+
+def dfpt_results():
+    return json.loads( ( matutils.subdir( 'output' ) / 'dfpt.json'
+                        ).read_text() )
+
+def mapped_energy():
+    # The map of phonon energies (meV) of phonondb to those of the proposed
+    # VDOS curves (produce.stretch).
+    s = produce.ta_scale()
+    lo, hi = 1e3 * produce.e1, 1e3 * produce.taper( s )
+    def f( e ):
+        # negative (imaginary) energies kept
+        return np.where( ( e > 0 ) & ( e < hi ), np.interp(
+            e, ( 0, lo, hi ), ( 0, s * lo, hi ) ), e )
+    return f
+
+def calculated_bands():
+    # {label: bands (see phonons.bands)}: phonondb, its branches mapped as
+    # the proposed curves, the MD at 300K and the own DFPT.
+    pdb = produce.phonopy_results()['bands']
+    f = mapped_energy()
+    mapped = { k : { **v, 'branches' : [ [ round( float( x ), 3 )
+                                           for x in f( np.array( b ) ) ]
+                                         for b in v['branches'] ] }
+               for k, v in pdb.items() }
+    out = { NEW : mapped, ALT1 : pdb }
+    md = json.loads( ( matutils.subdir( 'output' ) / 'mlip.json'
+                     ).read_text() )['md_300K']
+    if 'bands' in md:
+        out[MD] = md['bands']
+    if have_dfpt():
+        out[DFPT] = dfpt_results()['bands']
+    return out
+
+def measured_dispersion():
+    # Measured phonon energies (meV): [(label, {direction: (xi, E)})].
+    r1 = rows( 'wehinger2016_fig1.csv' )
+    r5 = rows( 'wehinger2016_fig5.csv' )
+    def sel( rs, src ):
+        out = {}
+        for r in rs:
+            if r['source'].startswith( src ):
+                x, y = out.setdefault( r['direction'], ( [], [] ) )
+                x.append( float( r['xi'] ) )
+                y.append( float( r['energy_meV'] ) )
+        return out
+    t100 = [ r for r in r5 if r['panel'] == 'b' and r['temperature_K']
+             == '100' ]
+    # Fig. 5a at 20K: Z, (1/2,1/2,1/4) on M-A, (0,1/4,0) on Gamma-X
+    where = { 'Z' : ( 'Gamma-Z', 0.5 ), '1/2 1/2 1/4' : ( 'M-A', 0.25 ),
+              '0 1/4 0' : ( 'Gamma-X', 0.25 ) }
+    t20 = {}
+    for r in r5:
+        if r['panel'] == 'a' and float( r['temperature_K'] ) < 21:
+            d, x = where[r['q']]
+            t20[d] = ( [ x ], [ float( r['energy_meV'] ) ] )
+    return [ ( 'Traylor 1971, INS 300K', sel( r1, 'INS' ) ),
+             ( 'Wehinger 2016, IXS 295K', sel( r1, 'IXS' ) ),
+             ( 'Wehinger 2016, IXS 100K', { 'Gamma-Z' : (
+                 [ float( r['xi'] ) for r in t100 ],
+                 [ float( r['energy_meV'] ) for r in t100 ] ) } ),
+             ( 'Wehinger 2016, IXS 20K', t20 ) ]
+
+def plot_dispersion( plt ):
+    # Branches of phonondb, of the proposed mapping of it, of the MD at 300K
+    # (effective harmonic) and of the own DFPT against the measured ones,
+    # all energies (top) and the low ones (bottom).
+    calc = calculated_bands()
+    meas = measured_dispersion()
+    dirs = list( rutile.directions )
+    fig, axs = plt.subplots( 2, len( dirs ), figsize = ( 9.0, 7.0 ),
+                             sharey = 'row', layout = 'constrained' )
+    sts = compare.styles( list( calc ) )
+    for row, ymax in ( ( 0, 110 ), ( 1, 30 ) ):
+        for ax, d in zip( axs[row], dirs, strict = True ):
+            for ( lbl, b ), st in zip( calc.items(), sts, strict = True ):
+                for i, br in enumerate( b[d]['branches'] ):
+                    ax.plot( b[d]['xi'], br, label = lbl if i == 0 else None,
+                             **st )
+            for ( lbl, m ), mk in zip( meas, '^osD', strict = True ):
+                if d in m:
+                    ax.plot( *m[d], mk, ms = 3, mfc = 'none', color = 'k',
+                             lw = 0, label = compare.measured( lbl ) )
+            ax.set_xlim( 0, 0.5 )
+            ax.set_ylim( 0, ymax )
+            ax.set_title( d, loc = 'left', fontsize = 9 )
+            ax.set_xlabel( 'xi' )
+        axs[row][0].set_ylabel( 'Energy [meV]' )
+    h, lab = axs[1][2].get_legend_handles_labels()
+    uniq = dict( zip( lab, h, strict = True ) )
+    axs[1][0].legend( uniq.values(), uniq.keys(), frameon = False,
+                      fontsize = 6, loc = 'upper left' )
+    plots.save( fig, 'dispersion.svg' )
+    # elastic constants (rho v^2, GPa) of the acoustic modes near Gamma
+    el = { NEW : { k : [ x * produce.ta_scale()**2 for x in v ] for k, v in
+                   produce.phonopy_results()['elastic_GPa']['0.01'].items() },
+           ALT1 : produce.phonopy_results()['elastic_GPa']['0.01'] }
+    md = json.loads( ( matutils.subdir( 'output' ) / 'mlip.json'
+                     ).read_text() )['md_300K']
+    if 'elastic_GPa' in md:
+        el[MD] = md['elastic_GPa']['0.01']
+    if have_dfpt():
+        el[DFPT] = dfpt_results()['elastic_GPa']['0.01']
+    for d, m in rutile.elastic_measured.items():
+        print( f'rho v^2 [{d}] (GPa): measured ' + '/'.join(
+            f'{x:.0f}' for x in m ) + '; ' + ', '.join(
+                f'{lbl.split( ": " )[-1][:12]} ' + '/'.join(
+                    f'{x:.0f}' for x in v[d] ) for lbl, v in el.items() ) )
+    # lowest energies at the measured wave vectors of the TA modes
+    for lbl, m in meas:
+        for d, ( xs, es ) in m.items():
+            if lbl.startswith( 'Traylor' ):
+                continue
+            for x, e in zip( xs, es, strict = True ):
+                print( f'TA {d} xi={x:g}, {lbl}: {e:.2f} meV; ' + ', '.join(
+                    f'{c.split( ": " )[-1][:12]} {lowest( b[d], x ):.2f}'
+                    for c, b in calc.items() ) )
+
+def lowest( band, x ):
+    # Lowest energy of the branches of band (see phonons.bands) at xi=x.
+    return min( float( np.interp( x, band['xi'], br ) )
+                for br in band['branches'] )
 
 def plot_xs( plt ):
     # Total cross sections of the old, new and proposed file, at 293.15 and
@@ -322,6 +584,36 @@ def plot_xs( plt ):
         ax.set_ylim( 0, None )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+
+def bragg_check():
+    # Polycrystal Bragg cross sections at 293.15K against those of a file
+    # with the mean measured msd at room temperature (and O +-10%).
+    wl = np.array( [ 0.5, 0.8, 1.0, 1.4, 1.8 ] )
+    rt = [ ( u, ts ) for _, _, ts, u in measured_msd() ]
+    mean = { e : float( np.mean( [ next( v for ( v, _ ), t in zip(
+        u[e], ts, strict = True ) if t > 290 ) for u, ts in rt ] ) )
+             for e in elements }
+    def bragg( m ):
+        c = produce.composer( '' )
+        for e in elements:
+            c.set_dyninfo_msd( e, m[e], temperature = 293.15 )
+        return NC.createScatter( c.register_as( 'tio2_msd_ref.ncmat' )
+                                 + ';temp=293.15K;comp=bragg' ).xsect(
+                                     wl = wl )
+    ref = bragg( mean )
+    print( 'Bragg at ' + ', '.join( f'{x:g}' for x in wl ) + ' Aa against'
+           ' the mean measured msd (' + ', '.join(
+               f'{e} {v:.5f}' for e, v in mean.items() ) + '):' )
+    for lbl, f in [ *files()[:1], *files()[2:] ]:
+        b = NC.createScatter( f'{f};temp=293.15K;comp=bragg' ).xsect(
+            wl = wl )
+        print( f'  {lbl}: ' + ' '.join( f'{x / y - 1:+.3f}'
+                                        for x, y in zip( b, ref,
+                                                         strict = True ) ) )
+    for k in ( 0.9, 1.1 ):
+        b = bragg( { 'Ti' : mean['Ti'], 'O' : k * mean['O'] } )
+        print( f'  measured, O x{k:g}: ' + ' '.join(
+            f'{x / y - 1:+.3f}' for x, y in zip( b, ref, strict = True ) ) )
 
 def summary():
     for lbl, f in files():
@@ -389,16 +681,6 @@ def gamma_modes( mapped ):
         print( f'Gamma {lbl}: phonondb {e:.2f} meV, mapped {em:.2f} meV, '
                f'measured {m:.2f} meV' )
 
-def export_vdos():
-    E, ph = read_curves( 'phonondb' )
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
     sel = T <= 1500
@@ -410,10 +692,383 @@ def plot_thermo():
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 1000, 1500 ) ) )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'TiO2' )
-    export_vdos()
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+refs = {
+    'howard1991' : ref( [ 'C.J.Howard', 'T.M.Sabine', 'F.Dickson' ],
+                        'Structural and thermal parameters for rutile and'
+                        ' anatase', 'Acta Crystallographica B47 (1991)'
+                        ' 462-468', 1991, '10.1107/S010876819100335X' ),
+    'burdett1987' : ref( [ 'J.K.Burdett', 'T.Hughbanks', 'G.J.Miller',
+                           'J.W.Richardson', 'J.V.Smith' ],
+                         'Structural-electronic relationships in inorganic'
+                         ' solids: powder neutron diffraction studies of the'
+                         ' rutile and anatase polymorphs of titanium dioxide'
+                         ' at 15 and 295 K', 'Journal of the American'
+                         ' Chemical Society 109 (1987) 3639-3646', 1987,
+                         '10.1021/ja00246a021' ),
+    'swope1995' : ref( [ 'R.J.Swope', 'J.R.Smyth', 'A.C.Larson' ],
+                       'H in rutile-type compounds: I. Single-crystal neutron'
+                       ' and X-ray diffraction study of H in rutile',
+                       'American Mineralogist 80 (1995) 448-453', 1995,
+                       '10.2138/am-1995-5-604' ),
+    'seki1984' : ref( [ 'H.Seki', 'N.Ishizawa', 'N.Mizutani', 'M.Kato' ],
+                      'High temperature structures of the rutile-type'
+                      ' oxides, TiO2 and SnO2', 'Journal of the Ceramic'
+                      ' Association, Japan 92 (1984) 219-223', 1984,
+                      '10.2109/jcersj1950.92.1064_219' ),
+    'mitsuhashi1980' : ref( [ 'T.Mitsuhashi', 'Y.Takahashi' ],
+                            'Measurement and analysis of high-temperature'
+                            ' heat capacity of rutile', 'Journal of the'
+                            ' Ceramic Association, Japan 88 (1980) 305-311',
+                            1980, '10.2109/jcersj1950.88.1018_305' ),
+    'janaf' : ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables,'
+                   ' Fourth Edition, table O-043 (titanium oxide, rutile)',
+                   'Journal of Physical and Chemical Reference Data,'
+                   ' Monograph 9 (1998)', 1998, '10.18434/T42S31' ),
+    'traylor1971' : ref( [ 'J.G.Traylor', 'H.G.Smith', 'R.M.Nicklow',
+                           'M.K.Wilkinson' ], 'Lattice dynamics of rutile',
+                         'Physical Review B 3 (1971) 3457-3472', 1971,
+                         '10.1103/PhysRevB.3.3457' ),
+    'wehinger2016' : ref( [ 'B.Wehinger', 'A.Bosak', 'P.T.Jochym' ],
+                          'Soft phonon modes in rutile TiO2', 'Physical'
+                          ' Review B 93 (2016) 014303', 2016,
+                          '10.1103/PhysRevB.93.014303' ),
+    'togo' : ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
+                  ' phonopy and phono3py', 'Journal of the Physical Society'
+                  ' of Japan 92 (2023) 012001', 2023,
+                  '10.7566/JPSJ.92.012001' ) }
+
+msd_origin = {
+    'howard1991' : 'neutron powder diffraction at room temperature (taken'
+    ' as 295 K), their own refinement in Table 3 of the publication (the'
+    ' other rows of that table quote earlier studies).',
+    'burdett1987' : 'neutron time-of-flight powder diffraction at 15 and'
+    ' 295 K, Table II of the publication. Ti scatters'
+    ' neutrons weakly (b = -3.4 fm), so its value at 15 K, below the'
+    ' zero-point motion of any of the calculations, is uncertain beyond its'
+    ' stated error.',
+    'swope1995' : 'single crystal X-ray diffraction of synthetic rutile at'
+    ' 300 K (Uiso of Table 2 of the publication). Left out: the natural'
+    ' crystal (Al, Nb and Cr on the Ti site) and its neutron refinement at'
+    ' 24 K, whose Ti values are smaller than their errors.',
+    'seki1984' : 'single crystal X-ray diffraction (Mo Ka, sphere of 0.25'
+    ' mm, absorption and isotropic extinction corrected) of a Verneuil'
+    ' crystal from 300 to 1280 K, Table 3 of the publication (no correction'
+    ' for thermal diffuse scattering mentioned). X-ray values of O next to'
+    ' Ti are less reliable than neutron ones: at 300 K O is 17% above'
+    ' Howard et al. 1991.' }
+
+def export_msd():
+    for key, _, ts, u in measured_msd():
+        for e in elements:
+            compare.export_literature(
+                f'{key}_tio2_{e.lower()}', refs[key],
+                f'Mean squared displacement (Ueq, from U11 and U33) of {e} in'
+                f' rutile, from {msd_origin[key]}', 'msd', [ {
+                    'temperatures_K' : ts,
+                    'msd_AA2' : [ round( v, 6 ) for v, _ in u[e] ],
+                    'msd_err_AA2' : [ round( x, 6 ) for _, x in u[e] ] } ] )
+
+def export_thermo():
+    T, cp = mitsuhashi()
+    compare.export_literature(
+        'mitsuhashi1980_tio2', refs['mitsuhashi1980'],
+        'Heat capacity of a Verneuil single crystal of rutile (99.99%), per'
+        ' mol of TiO2, by laser-flash calorimetry from 80 to 1100 K, smoothed'
+        ' values of Table 1 of the publication. Stated reproducibility 0.5%'
+        ' below 800 K and 1% above. Below 130 K the values are 1 to 2% above'
+        ' the earlier adiabatic calorimetry (as stated in the publication).',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ] )
+    jT, jcp, jS = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    behind = ( ' An evaluation of calorimetry (adiabatic below room'
+               ' temperature, drop calorimetry above), so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'janaf_o043_tio2', refs['janaf'], 'Heat capacity of rutile per mol'
+        ' of TiO2, from 100 to 1500 K, from table O-043 of NIST-JANAF.'
+        + behind, 'heat_capacity', [ { 'temperatures_K' : jT.tolist(),
+                                       'cp_J_per_K_mol' : jcp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_o043_tio2_entropy', refs['janaf'], 'Entropy of rutile per'
+        ' mol of TiO2, from 100 to 1500 K, from table O-043 of NIST-JANAF.'
+        + behind, 'entropy', [ { 'temperatures_K' : jT.tolist(),
+                                 's_J_per_K_mol' : jS.tolist() } ],
+        calculated = True )
+
+def export_dispersion():
+    meas = measured_dispersion()
+    temps = ( 300.0, 295.0, 100.0, 20.0 )
+    series = { 'traylor1971' : [], 'wehinger2016' : [] }
+    for ( lbl, m ), t in zip( meas, temps, strict = True ):
+        key = 'traylor1971' if lbl.startswith( 'Traylor' ) else 'wehinger2016'
+        for d, ( x, y ) in m.items():
+            series[key].append( { 'temperature_K' : t, 'direction' : d,
+                                  'xi' : x, 'energy_meV' : y } )
+    compare.export_literature(
+        'traylor1971_tio2', refs['traylor1971'], 'Phonon energies of a'
+        ' single crystal of rutile at 300 K by inelastic neutron scattering,'
+        ' along Gamma-X [xi,0,0],'
+        ' Gamma-M [xi,xi,0] and Gamma-Z [0,0,xi] in reciprocal units of the'
+        ' tetragonal cell, all branches as points. The publication shows'
+        ' them only in figures (Figs. 5 and 6, values at the zone boundary in'
+        ' Table V): read from the vector drawing of Fig. 1 of Wehinger,'
+        ' Bosak and Jochym, Phys. Rev. B 93 (2016) 014303, which replots'
+        ' them (marker centres, not by eye). At X and M they agree with'
+        ' Table V within 0.6%.', 'dispersion', series['traylor1971'] )
+    compare.export_literature(
+        'wehinger2016_tio2', refs['wehinger2016'], 'Energies of the'
+        ' transverse acoustic (TA) phonons of a single crystal of rutile by'
+        ' inelastic X-ray scattering (ID28 at the ESRF, 3 meV resolution):'
+        ' at 295 K along Gamma-Z [0,0,xi] and M-A [1/2,1/2,xi] (Fig. 1 of'
+        ' the publication, read from its vector drawing), at 100 K along'
+        ' Gamma-Z (Fig. 5b) and at 20 K at Z, (1/2,1/2,1/4) and (0,1/4,0)'
+        ' (Fig. 5a), both digitised from the image by a script, not by eye.'
+        ' Other temperatures of Fig. 5a (50 to 250 K) are left out: the TA'
+        ' energies rise almost linearly with temperature in between.',
+        'dispersion', series['wehinger2016'] )
+    series = []
+    for d, b in produce.phonopy_results()['bands'].items():
+        series += [ { 'direction' : d, 'xi' : b['xi'],
+                      'energy_meV' : [ x + 0.0 for x in br ] }
+                    for br in b['branches'] ]
+    compare.export_literature(
+        f'togo_phonondb_mp{mpid}_tio2', refs['togo'], 'Phonon branches of'
+        ' rutile calculated with phonopy from the force constants of'
+        ' phonondb (A. Togo, PBEsol, 2x2x4 supercell, with the non-analytic'
+        f' term from Born charges), entry mp-{mpid},'
+        f' https://mdr.nims.go.jp/datasets/{uuid}, the calculation behind'
+        ' the phonon spectra of TiO2_sg136_Rutile_unscaled.ncmat (imaginary'
+        ' energies given as negative), along'
+        ' Gamma-X, Gamma-M, Gamma-Z and M-A (reciprocal units of the'
+        ' tetragonal cell), xi in steps of 0.01, one series per branch,'
+        ' followed through crossings by the overlap of the eigenvectors at'
+        ' neighbouring wave vectors.', 'dispersion', series,
+        terms = 'CC-BY-4.0',
+        stated_at = f'https://mdr.nims.go.jp/datasets/{uuid}',
+        calculated = True )
+
+def export_mapped():
+    # The branches of phonondb with the energy map of the proposed curves.
+    series = []
+    for d, b in calculated_bands()[NEW].items():
+        series += [ { 'direction' : d, 'xi' : b['xi'],
+                      'energy_meV' : [ x + 0.0 for x in br ] }
+                    for br in b['branches'] ]
+    s = produce.ta_scale()
+    e2 = 1e3 * produce.taper( s )
+    compare.export_literature(
+        f'togo_phonondb_mp{mpid}_tio2_ta_scaled', refs['togo'], 'The'
+        f' phonon branches of togo_phonondb_mp{mpid}_tio2 (phonondb,'
+        ' PBEsol) with the map of phonon energies which turns the phonon'
+        ' spectra of phonondb into those of TiO2_sg136_Rutile.ncmat: energies'
+        f' E below {1e3 * produce.e1:g} meV become {s:g} E, linearly to no'
+        f' change at {e2:.1f} meV, and higher ones are kept (as are the'
+        ' imaginary ones, given as negative). The factor is the mean ratio'
+        ' of the measured to the calculated transverse acoustic energies at'
+        ' X and Z (Traylor et al. 1971), and the upper end was fitted to'
+        ' the entropy of NIST-JANAF at 298.15 K.', 'dispersion', series,
+        terms = 'CC-BY-4.0',
+        stated_at = f'https://mdr.nims.go.jp/datasets/{uuid}',
+        calculated = True )
+
+def datalib():
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, measured data and the data files of the other
+    # candidates.
+    compare.export_validation( fn, validation if have_dfpt() else re.sub(
+        r'\[\[datafile\]\]\nfile = "[^"]*_dfpt.ncmat".*?\n\n', '',
+        validation, flags = re.S ) )
+    for f in ( '_dfpt', '_unscaled', '_md300K' ) if have_dfpt() else (
+            '_unscaled', '_md300K' ):
+        compare.export_datafile( fn.replace( '.ncmat', f'{f}.ncmat' ) )
+    export_msd()
+    export_thermo()
+    export_dispersion()
+    export_mapped()
+
+validation = f"""\
+# Validation of {fn} against the measured heat capacity,
+# entropy, displacements from diffraction and phonon dispersion. There are
+# no measured total cross sections of rutile (EXFOR).
+
+[[datafile]]
+file = "{fn.replace( '.ncmat', '_dfpt.ncmat' )}"
+label = "DFPT (LDA)"
+reason = "DFPTREASON"
+extra = true
+
+[[datafile]]
+file = "{fn.replace( '.ncmat', '_unscaled.ncmat' )}"
+label = "phonondb, unscaled"
+reason = "The phonon spectra of phonondb (PBEsol, mp-{mpid}) before the \
+transverse acoustic energies are scaled up for {fn}: the \
+displacements of Ti are twice those measured, and the heat capacity is 10% \
+above the measured one at 100K."
+extra = true
+
+[[datafile]]
+file = "{fn.replace( '.ncmat', '_md300K.ncmat' )}"
+label = "MD at 300K"
+reason = "Effective harmonic phonon spectra of molecular dynamics at 300K \
+with the machine-learned potential MACE-MP-0b3: the transverse acoustic \
+energies and the displacements of Ti agree with the measured ones without \
+a fit, but the optical modes are 4% too soft, so the displacements of O \
+are 10 to 26% above the measured ones and the heat capacity 5 to 10% \
+above it from 100 to 300K."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Cv of the phonon spectra against the measured Cp. Cv should lie \
+below Cp by the thermal expansion term, 0.4% at 110K and 1.1% at 300K (Kirby \
+1967). {fn} is 6% below the measurement of Mitsuhashi and Takahashi at 80K \
+and 2 to 2.5% above it from 160 to 300K, where they state a reproducibility \
+of 0.5% (below 130K their values are 1 to 2% above older calorimetry). \
+NIST-JANAF agrees with them within 0.7% from 200 to 1100K."
+xmin = 20
+xmax = 600
+
+[[plot.data]]
+literature = "mitsuhashi1980_tio2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_o043_tio2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of NIST-JANAF (from calorimetry). The upper end of the \
+scaling of the transverse acoustic energies in {fn} was fitted to it at \
+298.15K, so only the other temperatures test it: 10% low at 100K, 1.7% low \
+at 200K, within 1.1% from 300 to 1500K."
+xmin = 50
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_o043_tio2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ti"
+cfg = [""]
+comment = "Ueq of Ti from diffraction, 0.0052 (Burdett et al.) to 0.0066 \
+Aa^2 (Seki et al.) at room temperature. {fn} is within 1% of Howard et al. \
+and Swope et al., and 2 to 8% above Seki et al. from 520 to 1280K. The value \
+of Burdett et al. at 15K is below the zero-point motion of all calculations \
+(0.0018 Aa^2 or more): Ti scatters neutrons weakly. Harmonic calculations \
+without scaling give about twice the measured values."
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "howard1991_tio2_ti"
+element = "Ti"
+
+[[plot.data]]
+literature = "burdett1987_tio2_ti"
+element = "Ti"
+
+[[plot.data]]
+literature = "swope1995_tio2_ti"
+element = "Ti"
+
+[[plot.data]]
+literature = "seki1984_tio2_ti"
+element = "Ti"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from diffraction, 0.0046 (Howard et al.) to 0.0054 Aa^2 \
+(Seki et al.) at room temperature. {fn} is 2 to 16% below these, and 16 to \
+25% below Seki et al. from 520 to 1280K, where the unscaled phonondb curves \
+agree within 10%. O gives most of the Bragg intensities at short \
+wavelengths: the spread of its measured values, about 10%, makes them \
+uncertain by about 7% at 0.5 Aa."
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "howard1991_tio2_o"
+element = "O"
+
+[[plot.data]]
+literature = "burdett1987_tio2_o"
+element = "O"
+
+[[plot.data]]
+literature = "swope1995_tio2_o"
+element = "O"
+
+[[plot.data]]
+literature = "seki1984_tio2_o"
+element = "O"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The measured spectrum of rutile (Lan et al. 2015, 300 and \
+1373K) is neutron-weighted, which these plots cannot show for a compound."
+comment = "The measured neutron-weighted spectrum (Lan et al. 2015, 300K) \
+has its first peak, of the transverse acoustic modes, at 14 meV. {fn} puts \
+it at 17 meV, harmonic calculations without scaling at 10 to 10.5 meV. The \
+measured branches are in the phonon dispersion plot."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-M", "Gamma-Z", "M-A"]
+comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K \
+(X-rays, the transverse acoustic modes), against the branches of phonondb \
+(mp-{mpid}, PBEsol) behind the unscaled curves, and the same branches with \
+the map of energies that gives the spectra of {fn}. The map brings the \
+energies at X and Z to the measured ones, but keeps the dip of the soft \
+branch near (1/2,1/2,1/4) (M-A at xi 0.25), which phonondb puts near 0 meV \
+and the measurements at 9 to 11 meV: an anharmonic mode, stiffening with \
+temperature. xi is along the reciprocal vectors of the tetragonal cell, from \
+Gamma (from M along M-A)."
+
+[[plot.data]]
+literature = "traylor1971_tio2"
+
+[[plot.data]]
+literature = "wehinger2016_tio2"
+extra_temperatures = [100]
+
+[[plot.data]]
+literature = "togo_phonondb_mp{mpid}_tio2_ta_scaled"
+line = true
+line_reason = "The branches of togo_phonondb_mp{mpid}_tio2 with the map \
+of energies, whose kinks give second differences along a branch of up to \
+0.9 meV (2.0 meV along M-A, at the dip), and the curves were checked by \
+eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp{mpid}_tio2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is 0.45 meV, except 1.5 meV along M-A, where the lowest branch dips \
+to imaginary energies near xi 0.3, and the curves were checked by eye."
+vdos_of_datafile = "{fn.replace( '.ncmat', '_unscaled.ncmat' )}"
+"""
 
 def plot_ins( plt ):
     # Neutron-weighted DOS of the curves against those measured at 300K by
@@ -482,12 +1137,15 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
+    plot_cp( plt )
     plot_msd( plt )
+    plot_dispersion( plt )
     plot_ins( plt )
     plot_mlip( plt )
     plot_xs( plt )
-    export()
+    bragg_check()
     summary()
+    datalib()
 
 if __name__ == '__main__':
     main()

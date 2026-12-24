@@ -1,0 +1,46 @@
+# TA phonon energies of rutile (IXS) from the raster image of Fig. 5
+# of B. Wehinger, A. Bosak and P. T. Jochym, Phys. Rev. B 93 (2016)
+# 014303 (https://doi.org/10.1103/PhysRevB.93.014303). Panel a:
+# against temperature (K) at three wave vectors, panel b: along
+# Gamma-Z (xi in units of c*) at 295, 100 and 20 K. q: wave vector in
+# reciprocal units of the tetragonal cell. Marker centres
+# found by colour, axes calibrated by the tick marks of the image.
+# Digitised by a script, not by eye. pixels: marker area. Markers
+# hidden by others are missing (b: xi 0.1 at 100 and 295 K, Z at 100 K).
+panel,q,temperature_K,xi,energy_meV,pixels
+a,0 1/4 0,20.1,,8.461,33
+a,0 1/4 0,122.5,,8.824,33
+a,0 1/4 0,200.0,,9.032,41
+a,0 1/4 0,249.8,,9.196,38
+a,1/2 1/2 1/4,20.2,,9.144,114
+a,1/2 1/2 1/4,50.2,,9.305,125
+a,1/2 1/2 1/4,75.0,,9.398,106
+a,1/2 1/2 1/4,105.1,,9.758,108
+a,1/2 1/2 1/4,122.7,,9.932,116
+a,1/2 1/2 1/4,200.0,,10.429,114
+a,1/2 1/2 1/4,249.9,,10.623,116
+a,1/2 1/2 1/4,295.0,,10.986,123
+a,Z,20.2,,12.989,94
+a,Z,50.0,,13.121,94
+a,Z,74.9,,13.159,99
+a,Z,105.1,,13.358,98
+a,Z,122.6,,13.59,94
+a,Z,200.0,,14.142,98
+a,Z,250.0,,14.499,97
+a,Z,294.9,,14.608,91
+b,Gamma-Z,20,0.5,13.063,32
+b,Gamma-Z,100,0.1504,8.578,103
+b,Gamma-Z,100,0.2,9.455,104
+b,Gamma-Z,100,0.2499,9.882,106
+b,Gamma-Z,100,0.2997,10.367,106
+b,Gamma-Z,100,0.3501,10.912,105
+b,Gamma-Z,100,0.3999,11.975,104
+b,Gamma-Z,100,0.4498,13.038,105
+b,Gamma-Z,295,0.1502,9.028,78
+b,Gamma-Z,295,0.2001,10.183,94
+b,Gamma-Z,295,0.2499,10.76,96
+b,Gamma-Z,295,0.2997,11.367,95
+b,Gamma-Z,295,0.35,12.121,94
+b,Gamma-Z,295,0.3999,13.142,93
+b,Gamma-Z,295,0.4499,14.228,93
+b,Gamma-Z,295,0.4998,14.649,94

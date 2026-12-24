@@ -67,11 +67,20 @@ This crystal structure is also compatible with structure obtained from:
 COMPATIBLE
 
 DYNAMICS
+UIJ
+"""
+
+uij_phonondb = """\
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
 current version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves.
-"""
+the displacements follow from the VDOS curves."""
+
+uij_dfpt = """\
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the same DFPT calculation as the VDOS curves. Only
+the shapes are used, the magnitudes of the displacements follow from the
+VDOS curves."""
 
 dyn_old = """\
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
@@ -141,23 +150,28 @@ def phonopy_results():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                        .read_text() )['phonondb']
 
+def dfpt_results():
+    return json.loads( ( matutils.subdir( 'output' ) / 'dfpt.json' )
+                       .read_text() )
+
 def uij( site ):
     # Rounded to 4 digits, with the zeros of the site symmetry exact.
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
              for u in site['uij'] ]
 
-def site_list( with_uij = True ):
-    # (element, x, y, z[, uij]) of the sites.
-    ph = phonopy_results()['sites']
+def site_list( with_uij = True, res = None ):
+    # (element, x, y, z[, uij]) of the sites, uij of phonondb or of the
+    # phonopy results res.
+    ph = ( res or phonopy_results() )['sites']
     return [ ( lbl, *p, *( [ uij( ph[lbl] ) ] if with_uij else [] ) )
              for lbl, p in sites.items() ]
 
-def composer( text, with_uij = True ):
+def composer( text, with_uij = True, res = None ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
                          *text.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg( **cell, spacegroup = spacegroup )
-    comp.set_atomsites( site_list( with_uij ) )
+    comp.set_atomsites( site_list( with_uij, res ) )
     return comp
 
 def curves( name = 'phonondb' ):
@@ -220,9 +234,10 @@ def with_old_curves( comp ):
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     return comp
 
-def text( dyn ):
+def text( dyn, uij = uij_phonondb ):
     return header.replace( 'COMPATIBLE', '\n'.join(
-        f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
+        f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn ).replace(
+            'UIJ', uij )
 
 dyn_md = """\
 The VDOS curves are effective harmonic phonons at 300K: force constants
@@ -271,6 +286,57 @@ def write_md():
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_md300K.ncmat' ),
                           where = 'output' )
 
+dyn_dfpt = """\
+The VDOS curves were calculated for NCrystal with Phonopy [1] from Density
+Functional Perturbation Theory (DFPT) as implemented in Quantum ESPRESSO
+{qe}, with the {fu} functional and GBRV ultrasoft pseudopotentials [2]
+(cutoffs {e0:g} and {e1:g} Ry, relaxed cell a={a:.4f}Aa and c={c:.4f}Aa,
+volume {dv:.1%} below the measured one at 15K [3]), a {k} k-point mesh,
+force constants from a {q} q-point grid, and the non-analytic term from
+the calculated Born charges and dielectric tensor. The transverse acoustic
+modes are too soft, as in other harmonic calculations of rutile [4]:
+measured at 20K at 12.99meV (Z) and 9.14meV (1/2,1/2,1/4) [4], calculated
+at {z:.2f}meV and {p:.2f}meV. The mean squared displacements at 293K are
+{mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron diffraction [5] gives
+0.0061Aa^2 and 0.0046Aa^2.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Garrity, K. F., Bennett, J. W., Rabe, K. M. and Vanderbilt, D.,
+      "Pseudopotentials for high-throughput DFT calculations",
+      Computational Materials Science 81 (2014) 446,
+      https://doi.org/10.1016/j.commatsci.2013.08.053
+ [3]: Burdett, J. K. et al., "Structural-electronic relationships in
+      inorganic solids: powder neutron diffraction studies of the rutile
+      and anatase polymorphs of titanium dioxide at 15 and 295 K", J. Am.
+      Chem. Soc. 109 (1987) 3639, https://doi.org/10.1021/ja00246a021
+ [4]: Wehinger, B., Bosak, A. and Jochym, P. T., "Soft phonon modes in
+      rutile TiO2", Physical Review B 93 (2016) 014303,
+      https://doi.org/10.1103/PhysRevB.93.014303
+ [5]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+"""
+
+def write_dfpt():
+    # output/ file with the curves and uij of the own DFPT (scripts/dft.py).
+    d = dfpt_results()
+    s = d['dft']
+    c = curves( 'dfpt' )
+    m = msd( with_curves( composer( '', res = d ), c ) )
+    v15 = 4.58666**2 * 2.95407 # Burdett et al. 1987, Table I
+    comp = with_curves( composer( text( dyn_dfpt.format(
+        qe = s['code'].split()[-1], fu = s['functional'], e0 = s['ecut_ry'][0],
+        e1 = s['ecut_ry'][1], a = s['a'], c = s['c'],
+        dv = 1 - s['a']**2 * s['c'] / v15,
+        k = 'x'.join( str( n ) for n in s['kgrid'] ),
+        q = 'x'.join( str( n ) for n in s['qgrid'] ), z = d['ta_meV']['Z'],
+        p = d['ta_meV']['P'], mti = m['Ti'], mo = m['O'] ), uij_dfpt ),
+                                  res = d ), c )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_dfpt.ncmat' ),
+                          where = 'output' )
+
 def main():
     m = msd( with_old_curves( composer( '' ) ) )
     comp = with_old_curves( composer( text( dyn_old.format(
@@ -295,6 +361,8 @@ def main():
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_unscaled.ncmat' ),
                           where = 'output' )
     write_md()
+    if ( matutils.subdir( 'output' ) / 'dfpt.json' ).exists():
+        write_dfpt()
 
 if __name__ == '__main__':
     main()

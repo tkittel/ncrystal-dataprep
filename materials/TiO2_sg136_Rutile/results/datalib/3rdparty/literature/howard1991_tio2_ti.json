@@ -1,0 +1,20 @@
+{
+ "id": "howard1991_tio2_ti",
+ "reference": {
+  "authors": ["C.J.Howard", "T.M.Sabine", "F.Dickson"],
+  "title": "Structural and thermal parameters for rutile and anatase",
+  "publication": "Acta Crystallographica B47 (1991) 462-468",
+  "year": 1991,
+  "doi": "10.1107/S010876819100335X"
+ },
+ "origin": "Mean squared displacement (Ueq, from U11 and U33) of Ti in rutile, from neutron powder diffraction at room temperature (taken as 295 K), their own refinement in Table 3 of the publication (the other rows of that table quote earlier studies).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.006067],
+   "msd_err_AA2": [0.00026]
+  }
+ ]
+}

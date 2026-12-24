@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o043_tio2_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-043 (titanium oxide, rutile)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of rutile per mol of TiO2, from 100 to 1500 K, from table O-043 of NIST-JANAF. An evaluation of calorimetry (adiabatic below room temperature, drop calorimetry above), so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+   "s_J_per_K_mol": [10.142, 30.807, 50.292, 50.633, 67.671, 82.201, 94.712, 105.638, 115.311, 123.977, 131.822, 138.986, 145.577, 151.683, 157.37, 162.691]
+  }
+ ]
+}

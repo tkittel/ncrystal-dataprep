@@ -1,0 +1,20 @@
+{
+ "id": "seki1984_tio2_o",
+ "reference": {
+  "authors": ["H.Seki", "N.Ishizawa", "N.Mizutani", "M.Kato"],
+  "title": "High temperature structures of the rutile-type oxides, TiO2 and SnO2",
+  "publication": "Journal of the Ceramic Association, Japan 92 (1984) 219-223",
+  "year": 1984,
+  "doi": "10.2109/jcersj1950.92.1064_219"
+ },
+ "origin": "Mean squared displacement (Ueq, from U11 and U33) of O in rutile, from single crystal X-ray diffraction (Mo Ka, sphere of 0.25 mm, absorption and isotropic extinction corrected) of a Verneuil crystal from 300 to 1280 K, Table 3 of the publication (no correction for thermal diffuse scattering mentioned). X-ray values of O next to Ti are less reliable than neutron ones: at 300 K O is 17% above Howard et al. 1991.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0, 520.0, 630.0, 790.0, 940.0, 1145.0, 1280.0],
+   "msd_AA2": [0.005433, 0.0084, 0.010033, 0.0125, 0.0152, 0.0189, 0.021867],
+   "msd_err_AA2": [7.5e-05, 7.5e-05, 9.4e-05, 0.000149, 0.000149, 0.000167, 0.000224]
+  }
+ ]
+}
