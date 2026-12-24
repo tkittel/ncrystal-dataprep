@@ -658,10 +658,14 @@ title = "single crystals, 293K and 77K, time of flight"
 cfg = ["bragg=0", "temp=77K;bragg=0"]
 comment = "Time of flight transmission of single crystals (Barker et al., \
 digitised): compare them with the curves without Bragg scattering. At 77K \
-the measured cross section above 0.3 nm is about 30% below the curve: the \
-curves treat coherent inelastic scattering in the incoherent approximation, \
-which overestimates it for neutrons slower than sound. Below 0.2 nm the \
-measurements include some Bragg scattering of the crystals."
+the measured cross section above 0.3 nm is 25 to 32% below the curve, and \
+little above absorption alone. The incoherent elastic scattering of Mg in \
+the curves (incoherent cross section 0.08(6) b) is already larger than all \
+the scattering measured, so the treatment of coherent inelastic scattering \
+in the incoherent approximation cannot explain the difference alone: a \
+smaller incoherent cross section of Mg or a smaller absorption (5% of it \
+would be enough at 1 nm) can. Below 0.2 nm the measurements include some \
+Bragg scattering of the crystals."
 xmin = 2e-4
 xmax = 0.1
 

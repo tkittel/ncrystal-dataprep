@@ -37,9 +37,10 @@
   single crystal cross sections are within 1% of the Materials Project
   at 293K and 1% further from the data at 373 and 523K. Not proposed.
 - All candidates share one limitation: at 77K the measured cross section
-  above 0.3 nm is 25 to 32% below them. The coherent inelastic scattering
-  is treated in the incoherent approximation, which overestimates it for
-  neutrons slower than sound.
+  above 0.3 nm is 25 to 32% below them. The incoherent elastic scattering
+  of Mg alone is larger than all the scattering measured, so the
+  incoherent approximation for the coherent inelastic scattering cannot
+  be the only cause (see Cross sections).
 - **New validation data**: Cp (Todd 1949), S(298K), msd and uij at 52 and
   300K (Vidal-Valat et al. 1979, Vidal et al. 1981, Baur 1976, Baur and
   Khan 1971, msd also from the lattice dynamics of Galtier), single crystal
@@ -285,14 +286,19 @@ Notes on the comparison:
   lambda^-4 term meant for anharmonic effects in the Debye-Waller factor.
   The cause is not clear (unresolved Bragg dips in the coarse 0.03 nm bins
   at 77K are possible), so these wavelengths weigh less than the cold ones.
-- At 77K absorption alone (1.40 1/(m nm) at 1 nm, dotted line) is close to
-  the measured 1.49(7). The curves add 0.37 more (at 1.5 nm: incoherent
-  elastic of Mg 0.17, inelastic 0.21), the measurements 0.09(7). The
-  incoherent approximation for the coherent inelastic scattering is the
-  likely cause, as one-phonon coherent scattering of neutrons slower than
-  sound (below 0.05 to 0.15 nm^-1 in velocity, here all of them) is
-  nearly forbidden. The incoherent cross section of Mg (0.08(6) b) is
-  also poorly known. This is shared by all candidates.
+- At 77K absorption alone (Sigma/lambda 1.40 1/(m nm), dotted line) is
+  close to the measured 1.49(7) (A of Barker et al., the mean above 0.8
+  nm). In Sigma (time of flight, proposed file) from 0.5 to 1.5 nm, the
+  measurements exceed absorption by 0.01 to 0.16 1/m, the curves by 0.41
+  to 0.56: incoherent elastic scattering of Mg 0.25 (0.08(6) b) and
+  inelastic scattering 0.16 to 0.31. The incoherent elastic part alone
+  is larger than all the scattering measured, so the incoherent
+  approximation for the coherent inelastic scattering cannot explain the
+  difference alone. Possible further causes: a smaller incoherent cross
+  section of Mg (the data allow at most about 0.03 b if the inelastic
+  part were zero) or a smaller absorption (5% is 0.07 1/m at 1 nm, the
+  uncertainty of the absorption cross section of Mg, 0.063(3) b), or the
+  measurement. This is shared by all candidates.
 - At 523K the measured Sigma/lambda is flat from 0.6 to 1.6 nm, while all
   curves fall with the wavelength: 14 to 16% above the data at 0.45-0.65
   nm, 4 to 7% below at 1.5-2 nm.
@@ -375,8 +381,8 @@ bad (entropy, dispersion, 373 and 523K), and proposed:
   (-0.6%, rms 5.4%). Against it: no LO-TO splitting and the soft [110]
   shear wave 34% fast (the lowest Gamma-M branch above the measured
   points), where the own DFPT is within 6%.
-- Shared by all: the coherent inelastic scattering in the incoherent
-  approximation (25 to 32% too much at 77K above 0.3 nm), one uij shape at
+- Shared by all: 25 to 32% too much at 77K above 0.3 nm (incoherent
+  approximation, incoherent cross section of Mg or absorption), one uij shape at
   all temperatures, and no anharmonicity (523K).
 
 Splicing is not needed. Phonons of the own DFPT at the measured volume may
@@ -524,10 +530,11 @@ the same points.
 ## Open issues
 
 - All candidates overestimate the 77K cross section of single crystals
-  above 0.3 nm by 25 to 32% (the incoherent approximation of the coherent
-  inelastic scattering, and the poorly known incoherent cross section of
-  Mg). Better cold neutron cross sections need a coherent one-phonon
-  model, not another VDOS.
+  above 0.3 nm by 25 to 32%. The incoherent elastic scattering of Mg
+  alone exceeds all the scattering measured, so the incoherent cross
+  section of Mg or the absorption cross sections are suspect, besides the
+  incoherent approximation of the coherent inelastic scattering. Another
+  VDOS cannot fix it.
 - The representations of the digitised dispersion are those of the
   symbols. 12 of 132 symbols are unclear (square or round), and the
   points of Kahn et al. (1968) are not told apart from the others.
