@@ -918,8 +918,8 @@ element = "C"
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-direction_ends = {{ "Gamma-A" = [0, 0, 0.5], "Gamma-M" = [0.5, 0, 0], \
-"Gamma-K" = [{1 / 3!r}, {1 / 3!r}, 0] }}
+direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
+"Gamma-K" = [1, 1, 0] }}
 comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite \
 (digitised from their Fig. 6), against the branches of the calculation \
 behind the VDOS of {fn} (DFPT, LDA), of their force model and of \

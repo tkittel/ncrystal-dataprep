@@ -223,7 +223,7 @@ element = "C"
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K"]
-direction_ends = { "Gamma-A" = [0, 0, 0.5], "Gamma-M" = [0.5, 0, 0], "Gamma-K" = [0.3333333333333333, 0.3333333333333333, 0] }
+direction_vectors = { "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], "Gamma-K" = [1, 1, 0] }
 comment = "Phonons measured by Nicklow et al. 1972 on pyrolytic graphite (digitised from their Fig. 6), against the branches of the calculation behind the VDOS of C_sg194_pyrolytic_graphite.ncmat (DFPT, LDA), of their force model and of mp-48. The sample is a powder in the basal plane: its in-plane phonons are shown on Gamma-M. TA and TO along [001] are the uncorrected maxima. At Gamma: the TO mode along [001] corrected for resolution (1.35 THz), and the B2g and E2g optical modes measured by inelastic X-ray scattering (Mohr et al., 107.6 and 196.0 meV, DFPT 109 to 110 and 197 meV, the force model of Nicklow et al. 172 meV for B2g). Lines from Gamma: sound velocities from the measured elastic constants. mp-48 has the c axis 5% too long and the interlayer modes much too soft. The DFPT bending branch is too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
