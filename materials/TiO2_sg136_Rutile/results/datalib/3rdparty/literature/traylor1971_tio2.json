@@ -7,7 +7,7 @@
   "year": 1971,
   "doi": "10.1103/PhysRevB.3.3457"
  },
- "origin": "Phonon energies of a single crystal of rutile at 300 K by inelastic neutron scattering, along Gamma-X [xi,0,0], Gamma-M [xi,xi,0] and Gamma-Z [0,0,xi] in reciprocal units of the tetragonal cell, all branches as points. The publication shows them only in figures (Figs. 5 and 6, values at the zone boundary in Table V): read from the vector drawing of Fig. 1 of Wehinger, Bosak and Jochym, Phys. Rev. B 93 (2016) 014303, which replots them (marker centres, not by eye). At X and M they agree with Table V within 0.6%.",
+ "origin": "Phonon energies of a single crystal of rutile at 300 K by inelastic neutron scattering, along Gamma-X [xi,0,0], Gamma-M [xi,xi,0] and Gamma-Z [0,0,xi] in reciprocal units of the tetragonal cell, all branches as points. The publication shows them only in figures (Figs. 5 and 6, values at the zone boundary in Table V): read from the vector drawing of Fig. 1 of Wehinger, Bosak and Jochym, Phys. Rev. B 93 (2016) 014303, which replots them (marker centres, not by eye). At X and M they agree with Table V within 0.6%. The energies at Gamma, labelled with their symmetry, are those of Table V (the second B1u mode, printed with a superscript 2, as \"B1u 2\").",
  "terms": "publication-values",
  "quantity": "dispersion",
  "series": [
@@ -28,6 +28,114 @@
    "direction": "Gamma-X",
    "xi": [0.0924, 0.1009, 0.1505, 0.2, 0.2512, 0.3007, 0.3502, 0.4014, 0.4526, 0.5, 0.0941, 0.101, 0.1522, 0.2001, 0.2513, 0.3009, 0.3522, 0.4017, 0.4496, 0.0514, 0.0857, 0.101, 0.1165, 0.149, 0.2019, 0.2515, 0.301, 0.3506, 0.4018, 0.4513, 0.5, 0.0005, 0.05, 0.1029, 0.1507, 0.2002, 0.2479, 0.3025, 0.3503, 0.4015, 0.4526, 0.0006, 0.0501, 0.0996, 0.1508, 0.2021, 0.2516, 0.3028, 0.3523, 0.4019, 0.4531, 0.5, 0.0007, 0.0519, 0.1031, 0.151, 0.2005, 0.2517, 0.303, 0.3508, 0.4004, 0.4516, 0.5, 0.0008, 0.0537, 0.1015, 0.1493, 0.2005, 0.2501, 0.3014, 0.3509, 0.4004, 0.4533, 0.5, 0.0015, 0.0509, 0.1004, 0.1516, 0.1994, 0.2505, 0.3016, 0.3493, 0.4004, 0.4516, 0.5, 0.0, 0.0494, 0.0988, 0.15, 0.0, 0.0494, 0.1006, 0.1501, 0.1978, 0.249, 0.3002, 0.3513, 0.4008, 0.4503, 0.4998, 0.0, 0.0478, 0.0973, 0.1468, 0.198, 0.2492, 0.2986, 0.3499, 0.3993, 0.4488, 0.5, 0.0001, 0.1, 0.3498, 0.0001, 0.1008, 0.1988, 0.3004, 0.4017, 0.5],
    "energy_meV": [4.732, 4.661, 6.498, 8.262, 9.534, 10.592, 11.157, 11.722, 12.357, 12.781, 5.791, 6.498, 9.18, 11.51, 14.617, 17.51, 19.982, 21.536, 22.948, 4.588, 7.413, 7.907, 9.744, 12.002, 14.757, 18.005, 20.406, 22.241, 23.583, 24.218, 24.148, 14.051, 13.697, 13.768, 13.909, 13.697, 13.345, 13.487, 13.345, 13.203, 12.991, 17.51, 17.793, 18.57, 19.559, 20.688, 22.171, 23.865, 25.773, 28.102, 30.714, 33.398, 21.325, 21.253, 21.888, 23.089, 24.643, 26.407, 28.525, 30.785, 32.834, 34.952, 37.493, 23.372, 24.078, 24.924, 26.407, 28.102, 29.797, 32.409, 34.104, 35.587, 35.516, 33.54, 46.532, 46.673, 46.815, 45.967, 44.907, 43.848, 41.871, 39.753, 37.001, 36.787, 37.918, 50.415, 50.626, 50.839, 50.697, 53.239, 52.887, 52.887, 52.252, 51.616, 50.84, 49.991, 49.569, 49.215, 49.003, 48.863, 55.145, 55.428, 55.71, 55.358, 56.275, 55.851, 56.416, 56.91, 56.698, 56.629, 56.275, 75.42, 76.968, 75.607, 101.037, 100.7, 101.899, 103.937, 104.301, 105.291]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "B2g",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [24.72],
+   "frequency_err_THz": [0.25]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eu(LO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [25.24],
+   "frequency_err_THz": [0.34]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "A1g",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [18.3],
+   "frequency_err_THz": [0.46]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eu(TO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [14.81],
+   "frequency_err_THz": [0.15]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [13.339],
+   "frequency_err_THz": [0.181]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eu(LO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [12.853],
+   "frequency_err_THz": [0.129]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "B1u 2",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [12.182],
+   "frequency_err_THz": [0.122]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eu(LO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [11.232],
+   "frequency_err_THz": [0.112]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "Eu(TO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [5.661],
+   "frequency_err_THz": [0.075]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "A2u(TO)",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [5.177],
+   "frequency_err_THz": [0.052]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "B1g",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [4.246],
+   "frequency_err_THz": [0.094]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "B1u",
+   "method": "neutron",
+   "xi": [0],
+   "frequency_THz": [3.389],
+   "frequency_err_THz": [0.057]
   }
  ]
 }

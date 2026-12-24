@@ -1,0 +1,43 @@
+{
+ "id": "porto1967_tio2",
+ "reference": {
+  "authors": ["S.P.S.Porto", "P.A.Fleury", "T.C.Damen"],
+  "title": "Raman spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2",
+  "publication": "Physical Review 154 (1967) 522-526",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.154.522"
+ },
+ "origin": "Energies of the four Raman-active phonon modes at the zone centre of a single crystal of rutile at room temperature, by polarised Raman scattering, Table I of the publication (instrumental width about 5 1/cm).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "B1g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [143]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [447]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A1g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [612]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [826]
+  }
+ ]
+}

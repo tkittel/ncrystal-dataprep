@@ -30,9 +30,12 @@
   modes, and keeps the soft dip of the TA branch near (1/2,1/2,1/4).
 - **Measurements added**: msd from 15 to 1280K (Howard, Burdett, Swope,
   Seki), Cp 80 to 1100K (Mitsuhashi and Takahashi), the thermal expansion
-  term Cp-Cv (Kirby), and the dispersion at 300K (Traylor) and of the TA
-  modes at 20 to 295K (Wehinger), all in `results/datalib/`. No total cross
-  sections of rutile exist (the EXFOR entries labelled TiO2 are Ti metal).
+  term Cp-Cv (Kirby), the dispersion at 300K (Traylor) and of the TA
+  modes at 20 to 295K (Wehinger), uij of both sites (Howard, Burdett,
+  Swope, Seki), energies at Gamma (Traylor, Raman of Porto) and sound
+  velocities (elastic constants of Wachtman), all in `results/datalib/`.
+  No total cross sections of rutile exist (the EXFOR entries labelled TiO2
+  are Ti metal).
 - **Own DFPT** (`scripts/dft.py`, LDA or PBEsol): not run yet.
 
 ## Review of the existing file
@@ -125,8 +128,14 @@ Review findings, checked:
   compressibility, 110 to 550K, from which (Cp-Cv)/Cp = 0.37% (110K),
   1.14% (300K), 2.13% (550K).
 - Traylor et al. 1971, Tables I and V (`input/traylor1971_tables1-5.csv`):
-  elastic constants (Table I, quoted from other studies) and the energies
-  at Gamma, X, M, Z (THz).
+  elastic constants (Table I, quoted from J. B. Wachtman, W. E. Tefft, D.
+  G. Lam, J. Res. NBS 66A, 465 (1962), not read: `open.json`) and the
+  energies at Gamma, X, M, Z (THz). The Raman and infrared energies of
+  Table V are quoted from others.
+- S. P. S. Porto, P. A. Fleury, T. C. Damen, Phys. Rev. 154, 522 (1967),
+  Table I: the four Raman-active modes at room temperature (143, 447,
+  612, 826 1/cm, typed into `plots.py`), within 1% of the neutron values
+  of Traylor et al.
 - B. Wehinger, A. Bosak, P. T. Jochym, Phys. Rev. B 93, 014303 (2016):
   inelastic X-ray scattering of the TA modes, 20 to 295K. Fig. 1 (vector
   drawing, read from the PDF) replots all points of Traylor et al. at 300K
@@ -474,6 +483,23 @@ or against a VDOS, even if they were measured.
   Burdett 1987 (15 and 295K), Swope 1995 (300K), Seki 1984 (300 to
   1280K), all Ueq = (2 U11 + U33)/3 with errors from the published esd,
   5 to 1300K.
+- uij, one plot per site, 5 to 1300K: U11, U33 and U12 of the same four
+  studies (12 series per plot, `max_shown` 15). The website takes the uij
+  of NCrystal at the position NCrystal lists for the site, for O
+  (1/2-x,1/2+x,1/2) rather than the x,x,0 of the data file and the
+  publications, so `plots.py` transforms the measured uij there (U12 of O
+  changes sign) and gives that position. Proposed file against the
+  measurements (Aa^2):
+
+  | | U11, U33, U12 at 295-300K | at 1280K (Seki) |
+  | --- | --- | --- |
+  | Ti, proposed | 0.0070, 0.0042, -0.0002 | 0.0291, 0.0173, -0.0009 |
+  | Ti, measured | 0.0055-0.0075, 0.0045-0.0050, -0.0001 to -0.0004 | 0.0266, 0.0184, -0.0006 |
+  | O, proposed | 0.0049, 0.0039, 0.0020 | 0.0176, 0.0142, 0.0072 |
+  | O, measured | 0.0052-0.0060, 0.0035-0.0047, 0.0016-0.0020 | 0.0237, 0.0182, 0.0086 |
+
+  The phonondb shape of Ti (U33/U11 0.60) is flatter than measured (0.66
+  to 0.82).
 - vdos: no data. The measured spectrum (Lan et al. 2015) is
   neutron-weighted, which the plot cannot show for a compound: compared
   above, and `no_data_reason` says so.
@@ -484,7 +510,15 @@ or against a VDOS, even if they were measured.
   phonondb (`togo_phonondb_mp2657_tio2`, tied to the unscaled data file)
   and the same branches with the energy map of the proposed curves
   (`togo_phonondb_mp2657_tio2_ta_scaled`, tied to `vdos_of_cfg = ""`,
-  calculated: a decision, see `open.json`). Branches at steps of 0.01 in
+  calculated: a decision, see `open.json`), the energies at Gamma of
+  Table V of Traylor et al. (neutrons, in `traylor1971_tio2`) and of Porto
+  et al. 1967 (Raman, `porto1967_tio2`), and sound velocities from the
+  elastic constants of Wachtman et al. as quoted by Traylor et al. and the
+  density of the data file (`wachtman1962_tio2`, `direction_ends` the zone
+  boundary points). The mapped branches have slopes 1.45 to 1.67 times
+  the measured velocities (2.4 for TA along [110] polarised along
+  [1-10]), unscaled phonondb within 5% except that mode (1.58) and TA
+  along [100] polarised along [010] (1.12). Branches at steps of 0.01 in
   xi, followed through crossings by phonopy's band connection, largest
   second difference along a branch 0.45 meV (1.5 meV along M-A at the
   imaginary dip, 2.0 meV after the energy map), checked by eye, drawn as
@@ -498,9 +532,12 @@ or against a VDOS, even if they were measured.
 - No total_xs plot (no data).
 
 What the plots miss: low temperature heat capacity below 80K (de Ligny et
-al. 2002 and Dugdale et al. 1954 not held), msd of Ti between 15 and 295K
-(Restori et al. 1987, 100K, not held), the dispersion of optical branches
-at low temperature, any total cross section.
+al. 2002 and Dugdale et al. 1954 not held), msd and uij between 15 and
+295K (Restori et al. 1987, 100K, not held), the dispersion of optical
+branches at low temperature, infrared energies at Gamma (only quoted by
+Traylor et al. and Porto et al., from Eagles 1964, not held), elastic
+constants other than those quoted by Traylor et al., any total cross
+section.
 
 `ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
 files in a clone of ncrystal-datalib.

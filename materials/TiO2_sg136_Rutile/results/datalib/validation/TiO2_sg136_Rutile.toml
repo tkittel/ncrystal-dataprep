@@ -6,8 +6,9 @@ So scaled, the displacements of Ti agree with diffraction at room temperature (0
 summary_ncrystal = "4.4.7"
 
 # Validation of TiO2_sg136_Rutile.ncmat against the measured heat capacity,
-# entropy, displacements from diffraction and phonon dispersion. There are
-# no measured total cross sections of rutile (EXFOR).
+# entropy, displacements from diffraction, phonon dispersion, energies at
+# the zone centre and sound velocities. There are no measured total cross
+# sections of rutile (EXFOR).
 
 [[datafile]]
 file = "TiO2_sg136_Rutile_unscaled.ncmat"
@@ -101,6 +102,50 @@ literature = "seki1984_tio2_o"
 element = "O"
 
 [[plot]]
+kind = "uij"
+title = "anisotropic displacements of Ti"
+cfg = [""]
+comment = "U11 (= U22), U33 and U12 of Ti at 0,0,0 from diffraction. TiO2_sg136_Rutile.ncmat takes the shape from phonondb (U33/U11 = 0.60) and scales it to the displacements of its phonon spectrum: at 295K it gives U11, U33 = 0.0070, 0.0042 Aa^2, against 0.0055 to 0.0075 and 0.0045 to 0.0050 measured (U33/U11 from 0.66 to 0.82), and at 1280K 0.0291, 0.0173 against 0.0266, 0.0184 (Seki et al.). U12 is small: -0.0002 Aa^2 at 295K, against -0.0001 to -0.0004 measured."
+xmin = 5
+xmax = 1300
+max_shown = 15
+max_shown_reason = "The three components of each of the four measurements: their spread at room temperature is the main uncertainty."
+
+[[plot.data]]
+literature = "howard1991_tio2_ti_uij"
+
+[[plot.data]]
+literature = "burdett1987_tio2_ti_uij"
+
+[[plot.data]]
+literature = "swope1995_tio2_ti_uij"
+
+[[plot.data]]
+literature = "seki1984_tio2_ti_uij"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "U11 (= U22), U33 and U12 of O from diffraction, at the position 1/2-x,1/2+x,1/2 of its site, where U12 is positive (negative at x,x,0). At 295K TiO2_sg136_Rutile.ncmat gives U11, U33, U12 = 0.0049, 0.0039, 0.0020 Aa^2, against 0.0052 to 0.0060, 0.0035 to 0.0047 and 0.0016 to 0.0020 measured, and at 1280K 0.0176, 0.0142, 0.0072 against 0.0237, 0.0182, 0.0086 (Seki et al., X-ray)."
+xmin = 5
+xmax = 1300
+max_shown = 15
+max_shown_reason = "The three components of each of the four measurements: their spread at room temperature is the main uncertainty."
+
+[[plot.data]]
+literature = "howard1991_tio2_o_uij"
+
+[[plot.data]]
+literature = "burdett1987_tio2_o_uij"
+
+[[plot.data]]
+literature = "swope1995_tio2_o_uij"
+
+[[plot.data]]
+literature = "seki1984_tio2_o_uij"
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -111,7 +156,8 @@ comment = "The measured neutron-weighted spectrum (Lan et al. 2015, 300K) has it
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-M", "Gamma-Z", "M-A"]
-comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K (X-rays, the transverse acoustic modes), against the branches of phonondb (mp-2657, PBEsol) behind the unscaled curves, and the same branches with the map of energies that gives the spectra of TiO2_sg136_Rutile.ncmat. The map brings the energies at X and Z to the measured ones, but keeps the dip of the soft branch near (1/2,1/2,1/4) (M-A at xi 0.25), which phonondb puts near 0 meV and the measurements at 9 to 11 meV: an anharmonic mode, stiffening with temperature. xi is along the reciprocal vectors of the tetragonal cell, from Gamma (from M along M-A)."
+direction_ends = { "Gamma-X" = [0.5, 0, 0], "Gamma-M" = [0.5, 0.5, 0], "Gamma-Z" = [0, 0, 0.5] }
+comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K (X-rays, the transverse acoustic modes), against the branches of phonondb (mp-2657, PBEsol) behind the unscaled curves, and the same branches with the map of energies that gives the spectra of TiO2_sg136_Rutile.ncmat. The map brings the energies at X and Z to the measured ones, but keeps the dip of the soft branch near (1/2,1/2,1/4) (M-A at xi 0.25), which phonondb puts near 0 meV and the measurements at 9 to 11 meV: an anharmonic mode, stiffening with temperature. At the zone centre (start of the path), neutron and Raman energies agree within 1%. The map raises B1u to 14.2 meV (measured 14.0) and B1g to 21.7 meV (17.6), while A2u (TO) and Eu (TO) stay at 11.6 and 17.2 meV (21.4 and 23.4). Above 44 meV the energies of phonondb are kept: Eg within 1%, A1g and B2g 3% low. Sound velocities from the elastic constants (short lines): the phonondb branches are within 5% of them, except two transverse modes polarised in the plane, 12% (along [100]) and 58% (along [110]) faster. The map makes all of them 1.45 to 2.4 times too fast. xi is along the reciprocal vectors of the tetragonal cell, from Gamma (from M along M-A)."
 
 [[plot.data]]
 literature = "traylor1971_tio2"
@@ -119,6 +165,12 @@ literature = "traylor1971_tio2"
 [[plot.data]]
 literature = "wehinger2016_tio2"
 extra_temperatures = [100]
+
+[[plot.data]]
+literature = "porto1967_tio2"
+
+[[plot.data]]
+literature = "wachtman1962_tio2"
 
 [[plot.data]]
 literature = "togo_phonondb_mp2657_tio2_ta_scaled"

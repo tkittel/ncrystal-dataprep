@@ -113,6 +113,91 @@ def measured_msd():
                           for r in sk ] for e in elements } ) )
     return out
 
+# uij tables (input/, their unit in Aa^2, temperature if not in the table),
+# all for Ti at 0,0,0 and O at x,x,0 with U22=U11, U13=U23=0.
+uij_tables = ( ( 'howard1991', 'howard1991_table3.csv', 1e-3, 295.0 ),
+               ( 'burdett1987', 'burdett1987_table2.csv', 1e-3, None ),
+               ( 'swope1995', 'swope1995_table2.csv', 1.0, 300.0 ),
+               ( 'seki1984', 'seki1984_table3.csv', 1.0, None ) )
+uij_shown = ( 'U11', 'U33', 'U12' )
+
+def ncrystal_site( el ):
+    # Position (as NCrystal gives the site of el, and its uij there) and the
+    # matrix R of the operation of the space group taking the published
+    # position (0,0,0 or x,x,0) there.
+    import spglib
+    p0 = np.array( next( p for e, *p, _ in produce.site_list() if e == el ) )
+    info = NC.createInfo( str( matutils.subdir( 'output' ) / fn ) )
+    s, = next( a.sites for a in info.atominfos
+               if a.atomData.displayLabel() == el )
+    p = np.array( s['position'] )
+    sym = spglib.get_symmetry_from_database( hall )
+    R = next( R for R, t in zip( sym['rotations'], sym['translations'],
+                                 strict = True )
+              if np.allclose( ( d := R @ p0 + t - p ), np.round( d ),
+                              atol = 1e-6 ) )
+    return p, R
+
+def measured_uij():
+    # Measured U11, U33, U12 (Aa^2, with esd) at the positions of the sites
+    # as NCrystal gives them (U' = R U R^T, which works directly on the CIF
+    # uij here, as a = b): [(key, {element: (position, temperatures,
+    # {component: [(value, esd)]})})].
+    out = []
+    for key, f, scale, t in uij_tables:
+        rs = rows( f )
+        if 'site' not in rs[0]:
+            # (one row per temperature, columns per element)
+            rs = [ { 'T_K' : r['T_K'], 'site' : e,
+                     **{ c : r[f'{e}_{c}'] for c in uij_shown } }
+                   for r in rs for e in elements ]
+        d = {}
+        for e in elements:
+            p, R = ncrystal_site( e )
+            sel = sorted( ( r for r in rs if r['site'] == e ),
+                          key = lambda r: float( r.get( 'T_K', t ) ) )
+            comps = { c : [] for c in uij_shown }
+            for r in sel:
+                u = { c : num( r[c], scale ) for c in uij_shown }
+                U = np.array( [ [ u['U11'][0], u['U12'][0], 0 ],
+                                [ u['U12'][0], u['U11'][0], 0 ],
+                                [ 0, 0, u['U33'][0] ] ] )
+                Ut = R @ U @ R.T
+                for c, ( i, j ) in zip( uij_shown, ( ( 0, 0 ), ( 2, 2 ),
+                                                     ( 0, 1 ) ),
+                                        strict = True ):
+                    comps[c].append( ( float( Ut[i, j] ) + 0.0, u[c][1] ) )
+            d[e] = ( [ round( float( x ), 4 ) + 0.0 for x in p ],
+                     [ float( r.get( 'T_K', t ) ) for r in sel ], comps )
+        out.append( ( key, d ) )
+    return out
+
+def model_uij( f, el, ts ):
+    # uij (U11, U22, U33, U12, U13, U23) of the site of el at temperatures,
+    # as NCrystal makes them from the data file f.
+    out = []
+    for t in ts:
+        info = NC.createInfo( f'{f};temp={t}K' )
+        s, = next( a.sites for a in info.atominfos
+                   if a.atomData.displayLabel() == el )
+        out.append( s['uij'] )
+    return out
+
+def print_uij():
+    # Measured U11, U33, U12 against those of the data files compared (those
+    # with uij).
+    idx = { 'U11' : 0, 'U33' : 2, 'U12' : 3 }
+    for key, d in measured_uij():
+        for e, ( p, ts, comps ) in d.items():
+            for k, t in enumerate( ts ):
+                calc = [ ( lbl.split( ': ' )[-1][:14], u ) for lbl, f in dyn()
+                         for u in model_uij( f, e, [ t ] ) if u ]
+                print( f'uij of {e} at {p}, {key} {t:g}K: measured '
+                       + ' '.join( f'{v[k][0]:.5f}' for v in comps.values() )
+                       + ''.join( f'; {lbl} ' + ' '.join(
+                           f'{u[idx[c]]:.5f}' for c in uij_shown )
+                                  for lbl, u in calc ) )
+
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
 NEW = compare.proposed( 'phonondb, TA modes scaled x1.5' )
@@ -656,30 +741,101 @@ def summary():
            + f'), taper to {1e3 * e2:.1f} meV; mapped TA energies: '
            + ', '.join( f'{k} {1e3 * f( 1e-3 * v[0] ):.2f}'
                         for k, v in zb.items() ) )
-    gamma_modes( f )
+    gamma_modes()
 
-# Lowest optical modes at Gamma (THz), measured at 300K by inelastic neutron
-# scattering (Traylor et al. 1971, Table V). Eu: the TO mode.
-traylor_gamma = { 'B1u' : 3.389, 'B1g' : 4.246, 'A2u' : 5.177, 'Eu' : 5.661 }
+def traylor_gamma():
+    # Energies at Gamma measured at 300K by inelastic neutron scattering
+    # (Table V of Traylor et al. 1971): [(label as printed, THz, esd)], the
+    # second B1u mode (printed B1u with superscript 2) as "B1u 2".
+    out = []
+    for r in rows( 'traylor1971_tables1-5.csv' ):
+        m = re.fullmatch( r'([\d.]+)\+-([\d.]+)', r['neutron'] )
+        if m:
+            out.append( ( r['mulliken'].replace( 'B1u2', 'B1u 2' ),
+                          float( m.group( 1 ) ), float( m.group( 2 ) ) ) )
+    return out
 
-def gamma_modes( mapped ):
-    # The lowest optical modes at Gamma of phonondb (TO, no LO-TO splitting
-    # at q=0) against Traylor et al., also as mapped by the proposed curves.
+# Raman-active modes at Gamma (1/cm), measured at room temperature (Porto,
+# Fleury and Damen 1967, Table I).
+porto_raman = { 'B1g' : 143, 'Eg' : 447, 'A1g' : 612, 'B2g' : 826 }
+
+def gamma_modes():
+    # The optical modes at Gamma of phonondb (TO, no LO-TO splitting at
+    # q=0), also as mapped by the proposed curves, and the measured ones.
     from ncdataprep import phonons
+    mapped = mapped_energy()
     ph = phonons.load( matutils.subdir( 'input' )
                        / 'phonondb_mp-2657_phonopy_params.yaml.xz' )
     ph.run_irreps( [ 0, 0, 0 ] )
     ir = ph.irreps
-    seen = set()
     for b, lbl in zip( ir.band_indices, ir._ir_labels, strict = True ):
-        if lbl not in traylor_gamma or lbl in seen:
-            continue
-        seen.add( lbl )
-        e = 1e3 * phonons.THZ2EV * float( ir.frequencies[b[0]] )
-        m = 1e3 * phonons.THZ2EV * traylor_gamma[lbl]
-        em = 1e3 * mapped( 1e-3 * e )
-        print( f'Gamma {lbl}: phonondb {e:.2f} meV, mapped {em:.2f} meV, '
-               f'measured {m:.2f} meV' )
+        if lbl:
+            e = 1e3 * phonons.THZ2EV * float( ir.frequencies[b[0]] )
+            print( f'Gamma {lbl}: phonondb {e:.2f} meV, mapped '
+                   f'{mapped( e ):.2f} meV' )
+    print( 'Gamma, measured (Traylor 1971, neutrons) [meV]: ' + ', '.join(
+        f'{lbl} {1e3 * phonons.THZ2EV * v:.2f}'
+        for lbl, v, _ in traylor_gamma() ) )
+    print( 'Gamma, measured (Porto 1967, Raman) [meV]: ' + ', '.join(
+        f'{lbl} {1e3 * phonons.THZ2EV * 0.0299792458 * v:.2f}'
+        for lbl, v in porto_raman.items() ) )
+
+def elastic_constants():
+    # Elastic constants (GPa, with esd) at room temperature, of Wachtman et
+    # al. 1962 as quoted in Table I of Traylor et al. 1971.
+    t = ( matutils.subdir( 'input' ) / 'traylor1971_tables1-5.csv'
+          ).read_text()
+    return { k : ( 100 * float( v ), 100 * float( e ) ) for k, v, e
+             in re.findall( r'(C\d\d)=([\d.]+)\+-([\d.]+)', t ) }
+
+# Acoustic modes near Gamma: direction, branch (u: polarisation), rho v^2 as
+# a sum of elastic constants with weights (tetragonal 4/mmm).
+acoustic_modes = (
+    ( 'Gamma-X', 'LA', { 'C11' : 1 } ),
+    ( 'Gamma-X', 'TA, u along [010]', { 'C66' : 1 } ),
+    ( 'Gamma-X', 'TA, u along [001]', { 'C44' : 1 } ),
+    ( 'Gamma-M', 'LA', { 'C11' : 0.5, 'C12' : 0.5, 'C66' : 1 } ),
+    ( 'Gamma-M', 'TA, u along [1-10]', { 'C11' : 0.5, 'C12' : -0.5 } ),
+    ( 'Gamma-M', 'TA, u along [001]', { 'C44' : 1 } ),
+    ( 'Gamma-Z', 'LA', { 'C33' : 1 } ),
+    ( 'Gamma-Z', 'TA (doubly degenerate)', { 'C44' : 1 } ) )
+
+# Ends of the directions from Gamma (reciprocal lattice units).
+direction_ends = { 'Gamma-X' : ( 0.5, 0, 0 ), 'Gamma-M' : ( 0.5, 0.5, 0 ),
+                   'Gamma-Z' : ( 0, 0, 0.5 ) }
+
+def sound_velocities():
+    # Sound velocities (m/s, with esd) from the elastic constants and the
+    # density of the data file: [(direction, branch, v, esd, rho v^2 in
+    # GPa)].
+    C = elastic_constants()
+    rho = 1e3 * NC.createInfo( str( matutils.subdir( 'output' ) / fn )
+                               ).density
+    out = []
+    for d, b, w in acoustic_modes:
+        c = sum( x * C[k][0] for k, x in w.items() )
+        e = math.hypot( *( x * C[k][1] for k, x in w.items() ) )
+        v = math.sqrt( 1e9 * c / rho )
+        out.append( ( d, b, v, v * e / ( 2 * c ), c ) )
+    return out
+
+def print_velocities():
+    # Measured sound velocities against those of the acoustic branches of
+    # phonondb near Gamma (rho v^2 at xi=0.01, sorted per direction), also
+    # with the energy map of the proposed curves (x1.5 there).
+    el = produce.phonopy_results()['elastic_GPa']['0.01']
+    s = produce.ta_scale()
+    keys = { 'Gamma-X' : '100', 'Gamma-M' : '110', 'Gamma-Z' : '001' }
+    vs = sound_velocities()
+    for d, k in keys.items():
+        meas = sorted( ( c, v, b ) for dd, b, v, _, c in vs if dd == d )
+        calc = sorted( el[k] )
+        if d == 'Gamma-Z':
+            meas.insert( 0, meas[0] )
+        print( f'Sound velocities along {d}: ' + ', '.join(
+            f'{b} {v:.0f} m/s (phonondb {math.sqrt( x / c ):.2f}, mapped '
+            f'{s * math.sqrt( x / c ):.2f} times)'
+            for ( c, v, b ), x in zip( meas, calc, strict = True ) ) )
 
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
@@ -736,6 +892,14 @@ refs = {
                           'Soft phonon modes in rutile TiO2', 'Physical'
                           ' Review B 93 (2016) 014303', 2016,
                           '10.1103/PhysRevB.93.014303' ),
+    'porto1967' : ref( [ 'S.P.S.Porto', 'P.A.Fleury', 'T.C.Damen' ],
+                       'Raman spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2',
+                       'Physical Review 154 (1967) 522-526', 1967,
+                       '10.1103/PhysRev.154.522' ),
+    'wachtman1962' : ref( [ 'J.B.Wachtman', 'W.E.Tefft', 'D.G.Lam' ],
+                          'Elastic constants of rutile (TiO2)', 'Journal of'
+                          ' Research of the National Bureau of Standards'
+                          ' 66A (1962) 465', 1962, '10.6028/jres.066A.047' ),
     'togo' : ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
                   ' phonopy and phono3py', 'Journal of the Physical Society'
                   ' of Japan 92 (2023) 012001', 2023,
@@ -771,6 +935,68 @@ def export_msd():
                     'temperatures_K' : ts,
                     'msd_AA2' : [ round( v, 6 ) for v, _ in u[e] ],
                     'msd_err_AA2' : [ round( x, 6 ) for _, x in u[e] ] } ] )
+
+uij_origin = {
+    'howard1991' : 'neutron powder diffraction at room temperature (taken'
+    ' as 295 K), their own refinement in Table 3 of the publication.',
+    'burdett1987' : 'neutron time-of-flight powder diffraction at 15 and'
+    ' 295 K, Table II of the publication. Ti scatters neutrons weakly (b ='
+    ' -3.4 fm), so its values are less certain than those of O.',
+    'swope1995' : 'single crystal X-ray diffraction of synthetic rutile at'
+    ' 300 K, Table 2 of the publication. Left out: the natural crystal (Al,'
+    ' Nb and Cr on the Ti site) and its neutron refinement at 24 K, whose'
+    ' Ti values are smaller than their errors.',
+    'seki1984' : 'single crystal X-ray diffraction (Mo Ka, sphere of 0.25'
+    ' mm, absorption and isotropic extinction corrected) of a Verneuil'
+    ' crystal from 300 to 1280 K, Table 3 of the publication (no correction'
+    ' for thermal diffuse scattering mentioned). X-ray values of O next to'
+    ' Ti are less reliable than neutron ones: at 300 K U11 and U33 of O are'
+    ' 15 and 23% above Howard et al. 1991.' }
+
+def export_uij():
+    for key, d in measured_uij():
+        for e, ( p, ts, comps ) in d.items():
+            where = ( 'Ti at 0,0,0' if e == 'Ti' else 'O at x,x,0, here'
+                      f' given for the position {p[0]:g},{p[1]:g},{p[2]:g}'
+                      ' of the same site (1/2-x,1/2+x,1/2), where U12 has'
+                      ' the opposite sign' )
+            compare.export_literature(
+                f'{key}_tio2_{e.lower()}_uij', refs[key],
+                f'Anisotropic displacements U11 (= U22), U33 and U12 (U13 ='
+                f' U23 = 0) of {e} in rutile, published for {where}, from'
+                f' {uij_origin[key]}', 'uij', [ {
+                    'site' : e, 'position' : p, 'component' : c,
+                    'temperatures_K' : ts,
+                    'uij_AA2' : [ round( v, 6 ) + 0.0 for v, _ in u ],
+                    'uij_err_AA2' : [ round( x, 6 ) for _, x in u ] }
+                                                   for c, u in comps.items() ] )
+
+def export_zone_centre():
+    compare.export_literature(
+        'porto1967_tio2', refs['porto1967'], 'Energies of the four'
+        ' Raman-active phonon modes at the zone centre of a single crystal'
+        ' of rutile at room temperature, by polarised Raman scattering,'
+        ' Table I of the publication (instrumental width about 5 1/cm).',
+        'dispersion', [ { 'direction' : 'Gamma', 'branch' : lbl,
+                          'method' : 'Raman', 'xi' : [ 0 ],
+                          'wavenumber_invcm' : [ v ] }
+                        for lbl, v in porto_raman.items() ] )
+    rho = NC.createInfo( str( matutils.subdir( 'output' ) / fn ) ).density
+    compare.export_literature(
+        'wachtman1962_tio2', refs['wachtman1962'], 'Sound velocities of'
+        ' rutile at room temperature along [100] (Gamma-X), [110] (Gamma-M)'
+        ' and [001] (Gamma-Z), from the elastic constants of the publication'
+        ' as quoted in Table I of Traylor et al., Phys. Rev. B 3 (1971) 3457'
+        ' (C11, C12, C33, C44, C66 = 266.0, 173.3, 469.9, 123.9, 188.6 GPa,'
+        ' with their uncertainties), and the density of TiO2_sg136_Rutile.ncmat'
+        f' ({rho:.3f} g/cm3): rho v^2 = C11, C66 and C44 along [100],'
+        ' (C11+C12)/2+C66, (C11-C12)/2 and C44 along [110], C33 and C44'
+        ' along [001]. u is the polarisation of the transverse modes.',
+        'sound_velocity', [ { 'direction' : d, 'branch' : b,
+                              'velocity_m_per_s' : round( v ),
+                              'velocity_err_m_per_s' : round( e ),
+                              'method' : 'elastic constants' }
+                            for d, b, v, e, _ in sound_velocities() ] )
 
 def export_thermo():
     T, cp = mitsuhashi()
@@ -809,6 +1035,10 @@ def export_dispersion():
         for d, ( x, y ) in m.items():
             series[key].append( { 'temperature_K' : t, 'direction' : d,
                                   'xi' : x, 'energy_meV' : y } )
+    series['traylor1971'] += [
+        { 'temperature_K' : 300.0, 'direction' : 'Gamma', 'branch' : lbl,
+          'method' : 'neutron', 'xi' : [ 0 ], 'frequency_THz' : [ v ],
+          'frequency_err_THz' : [ e ] } for lbl, v, e in traylor_gamma() ]
     compare.export_literature(
         'traylor1971_tio2', refs['traylor1971'], 'Phonon energies of a'
         ' single crystal of rutile at 300 K by inelastic neutron scattering,'
@@ -819,7 +1049,10 @@ def export_dispersion():
         ' Table V): read from the vector drawing of Fig. 1 of Wehinger,'
         ' Bosak and Jochym, Phys. Rev. B 93 (2016) 014303, which replots'
         ' them (marker centres, not by eye). At X and M they agree with'
-        ' Table V within 0.6%.', 'dispersion', series['traylor1971'] )
+        ' Table V within 0.6%. The energies at Gamma, labelled with their'
+        ' symmetry, are those of Table V (the second B1u mode, printed'
+        ' with a superscript 2, as "B1u 2").', 'dispersion',
+        series['traylor1971'] )
     compare.export_literature(
         'wehinger2016_tio2', refs['wehinger2016'], 'Energies of the'
         ' transverse acoustic (TA) phonons of a single crystal of rutile by'
@@ -887,14 +1120,20 @@ def datalib():
             '_unscaled', '_md300K' ):
         compare.export_datafile( fn.replace( '.ncmat', f'{f}.ncmat' ) )
     export_msd()
+    export_uij()
     export_thermo()
     export_dispersion()
+    export_zone_centre()
     export_mapped()
+
+ends = ', '.join( f'"{d}" = [{", ".join( f"{x:g}" for x in e )}]'
+                  for d, e in direction_ends.items() )
 
 validation = f"""\
 # Validation of {fn} against the measured heat capacity,
-# entropy, displacements from diffraction and phonon dispersion. There are
-# no measured total cross sections of rutile (EXFOR).
+# entropy, displacements from diffraction, phonon dispersion, energies at
+# the zone centre and sound velocities. There are no measured total cross
+# sections of rutile (EXFOR).
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_dfpt.ncmat' )}"
@@ -1020,6 +1259,62 @@ literature = "seki1984_tio2_o"
 element = "O"
 
 [[plot]]
+kind = "uij"
+title = "anisotropic displacements of Ti"
+cfg = [""]
+comment = "U11 (= U22), U33 and U12 of Ti at 0,0,0 from diffraction. {fn} \
+takes the shape from phonondb (U33/U11 = 0.60) and scales it to the \
+displacements of its phonon spectrum: at 295K it gives U11, U33 = 0.0070, \
+0.0042 Aa^2, against 0.0055 to 0.0075 and 0.0045 to 0.0050 measured (U33/U11 \
+from 0.66 to 0.82), and at 1280K 0.0291, 0.0173 against 0.0266, 0.0184 (Seki \
+et al.). U12 is small: -0.0002 Aa^2 at 295K, against -0.0001 to -0.0004 \
+measured."
+xmin = 5
+xmax = 1300
+max_shown = 15
+max_shown_reason = "The three components of each of the four measurements: \
+their spread at room temperature is the main uncertainty."
+
+[[plot.data]]
+literature = "howard1991_tio2_ti_uij"
+
+[[plot.data]]
+literature = "burdett1987_tio2_ti_uij"
+
+[[plot.data]]
+literature = "swope1995_tio2_ti_uij"
+
+[[plot.data]]
+literature = "seki1984_tio2_ti_uij"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "U11 (= U22), U33 and U12 of O from diffraction, at the position \
+1/2-x,1/2+x,1/2 of its site, where U12 is positive (negative at x,x,0). At \
+295K {fn} gives U11, U33, U12 = 0.0049, 0.0039, 0.0020 Aa^2, against 0.0052 \
+to 0.0060, 0.0035 to 0.0047 and 0.0016 to 0.0020 measured, and at 1280K \
+0.0176, 0.0142, 0.0072 against 0.0237, 0.0182, 0.0086 (Seki et al., X-ray)."
+xmin = 5
+xmax = 1300
+max_shown = 15
+max_shown_reason = "The three components of each of the four measurements: \
+their spread at room temperature is the main uncertainty."
+
+[[plot.data]]
+literature = "howard1991_tio2_o_uij"
+
+[[plot.data]]
+literature = "burdett1987_tio2_o_uij"
+
+[[plot.data]]
+literature = "swope1995_tio2_o_uij"
+
+[[plot.data]]
+literature = "seki1984_tio2_o_uij"
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -1034,6 +1329,7 @@ measured branches are in the phonon dispersion plot."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-M", "Gamma-Z", "M-A"]
+direction_ends = {{ {ends} }}
 comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K \
 (X-rays, the transverse acoustic modes), against the branches of phonondb \
 (mp-{mpid}, PBEsol) behind the unscaled curves, and the same branches with \
@@ -1041,8 +1337,16 @@ the map of energies that gives the spectra of {fn}. The map brings the \
 energies at X and Z to the measured ones, but keeps the dip of the soft \
 branch near (1/2,1/2,1/4) (M-A at xi 0.25), which phonondb puts near 0 meV \
 and the measurements at 9 to 11 meV: an anharmonic mode, stiffening with \
-temperature. xi is along the reciprocal vectors of the tetragonal cell, from \
-Gamma (from M along M-A)."
+temperature. At the zone centre (start of the path), neutron and Raman \
+energies agree within 1%. The map raises B1u to 14.2 meV (measured 14.0) \
+and B1g to 21.7 meV (17.6), while A2u (TO) and Eu (TO) stay at 11.6 and \
+17.2 meV (21.4 and 23.4). Above 44 meV the energies of phonondb are kept: \
+Eg within 1%, A1g and B2g 3% low. Sound velocities from the elastic \
+constants (short lines): the phonondb branches are within 5% of them, \
+except two transverse modes polarised in the plane, 12% (along [100]) and \
+58% (along [110]) faster. The map makes all of them 1.45 to 2.4 times too \
+fast. xi is along the reciprocal vectors of the tetragonal cell, from Gamma \
+(from M along M-A)."
 
 [[plot.data]]
 literature = "traylor1971_tio2"
@@ -1050,6 +1354,12 @@ literature = "traylor1971_tio2"
 [[plot.data]]
 literature = "wehinger2016_tio2"
 extra_temperatures = [100]
+
+[[plot.data]]
+literature = "porto1967_tio2"
+
+[[plot.data]]
+literature = "wachtman1962_tio2"
 
 [[plot.data]]
 literature = "togo_phonondb_mp{mpid}_tio2_ta_scaled"
@@ -1144,6 +1454,8 @@ def main():
     plot_mlip( plt )
     plot_xs( plt )
     bragg_check()
+    print_uij()
+    print_velocities()
     summary()
     datalib()
 

@@ -1,0 +1,39 @@
+{
+ "id": "burdett1987_tio2_ti_uij",
+ "reference": {
+  "authors": ["J.K.Burdett", "T.Hughbanks", "G.J.Miller", "J.W.Richardson", "J.V.Smith"],
+  "title": "Structural-electronic relationships in inorganic solids: powder neutron diffraction studies of the rutile and anatase polymorphs of titanium dioxide at 15 and 295 K",
+  "publication": "Journal of the American Chemical Society 109 (1987) 3639-3646",
+  "year": 1987,
+  "doi": "10.1021/ja00246a021"
+ },
+ "origin": "Anisotropic displacements U11 (= U22), U33 and U12 (U13 = U23 = 0) of Ti in rutile, published for Ti at 0,0,0, from neutron time-of-flight powder diffraction at 15 and 295 K, Table II of the publication. Ti scatters neutrons weakly (b = -3.4 fm), so its values are less certain than those of O.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Ti",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U11",
+   "temperatures_K": [15.0, 295.0],
+   "uij_AA2": [0.0012, 0.0055],
+   "uij_err_AA2": [0.0002, 0.0002]
+  },
+  {
+   "site": "Ti",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U33",
+   "temperatures_K": [15.0, 295.0],
+   "uij_AA2": [0.0011, 0.0045],
+   "uij_err_AA2": [0.0002, 0.0003]
+  },
+  {
+   "site": "Ti",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U12",
+   "temperatures_K": [15.0, 295.0],
+   "uij_AA2": [-0.0002, -0.0003],
+   "uij_err_AA2": [0.0002, 0.0003]
+  }
+ ]
+}

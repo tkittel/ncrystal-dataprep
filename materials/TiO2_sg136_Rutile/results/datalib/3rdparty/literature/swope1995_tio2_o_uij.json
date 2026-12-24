@@ -1,0 +1,39 @@
+{
+ "id": "swope1995_tio2_o_uij",
+ "reference": {
+  "authors": ["R.J.Swope", "J.R.Smyth", "A.C.Larson"],
+  "title": "H in rutile-type compounds: I. Single-crystal neutron and X-ray diffraction study of H in rutile",
+  "publication": "American Mineralogist 80 (1995) 448-453",
+  "year": 1995,
+  "doi": "10.2138/am-1995-5-604"
+ },
+ "origin": "Anisotropic displacements U11 (= U22), U33 and U12 (U13 = U23 = 0) of O in rutile, published for O at x,x,0, here given for the position 0.1949,0.8051,0.5 of the same site (1/2-x,1/2+x,1/2), where U12 has the opposite sign, from single crystal X-ray diffraction of synthetic rutile at 300 K, Table 2 of the publication. Left out: the natural crystal (Al, Nb and Cr on the Ti site) and its neutron refinement at 24 K, whose Ti values are smaller than their errors.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "position": [0.1949, 0.8051, 0.5],
+   "component": "U11",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0054],
+   "uij_err_AA2": [0.0001]
+  },
+  {
+   "site": "O",
+   "position": [0.1949, 0.8051, 0.5],
+   "component": "U33",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0047],
+   "uij_err_AA2": [0.0001]
+  },
+  {
+   "site": "O",
+   "position": [0.1949, 0.8051, 0.5],
+   "component": "U12",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.00163],
+   "uij_err_AA2": [0.00015]
+  }
+ ]
+}
