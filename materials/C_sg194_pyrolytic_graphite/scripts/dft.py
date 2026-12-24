@@ -60,7 +60,7 @@ UPF = 'C.pbe-n-kjpaw_psl.1.0.0.UPF'
 UPF_SHA256 = ( '9900d1efd50b9848e31849f39094b333'
                '48486b400ee51e0f3922f716137cf3d7' )
 DFT = 'PZ'   # LDA (Perdew-Zunger), for ld1.x and pw.x
-KGRID, QGRID = ( 12, 12, 4 ), ( 6, 6, 2 )
+KGRID, QGRID = ( 12, 12, 4 ), ( 12, 12, 2 )
 SYSTEM = { 'ecutwfc' : 60.0, 'ecutrho' : 480.0, 'occupations' : 'smearing',
            'smearing' : 'mv', 'degauss' : 0.04 }
 # Diamond for the test of the recipe: ld1.x name and pw.x input_dft.
