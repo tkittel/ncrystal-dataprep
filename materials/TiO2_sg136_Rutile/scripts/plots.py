@@ -121,28 +121,16 @@ uij_tables = ( ( 'howard1991', 'howard1991_table3.csv', 1e-3, 295.0 ),
                ( 'seki1984', 'seki1984_table3.csv', 1.0, None ) )
 uij_shown = ( 'U11', 'U33', 'U12' )
 
-def ncrystal_site( el ):
-    # Position (as NCrystal gives the site of el, and its uij there) and the
-    # matrix R of the operation of the space group taking the published
-    # position (0,0,0 or x,x,0) there.
-    import spglib
-    p0 = np.array( next( p for e, *p, _ in produce.site_list() if e == el ) )
-    info = NC.createInfo( str( matutils.subdir( 'output' ) / fn ) )
-    s, = next( a.sites for a in info.atominfos
-               if a.atomData.displayLabel() == el )
-    p = np.array( s['position'] )
-    sym = spglib.get_symmetry_from_database( hall )
-    R = next( R for R, t in zip( sym['rotations'], sym['translations'],
-                                 strict = True )
-              if np.allclose( ( d := R @ p0 + t - p ), np.round( d ),
-                              atol = 1e-6 ) )
-    return p, R
+def listed_position( el ):
+    # Position of the site of el as listed in the data file (that of the
+    # publications: 0,0,0 or x,x,0).
+    return [ float( x ) for e, *p, _ in produce.site_list() if e == el
+             for x in p ]
 
 def measured_uij():
-    # Measured U11, U33, U12 (Aa^2, with esd) at the positions of the sites
-    # as NCrystal gives them (U' = R U R^T, which works directly on the CIF
-    # uij here, as a = b): [(key, {element: (position, temperatures,
-    # {component: [(value, esd)]})})].
+    # Measured U11, U33, U12 (Aa^2, with esd) at the listed positions:
+    # [(key, {element: (position, temperatures, {component: [(value,
+    # esd)]})})].
     out = []
     for key, f, scale, t in uij_tables:
         rs = rows( f )
@@ -153,34 +141,45 @@ def measured_uij():
                    for r in rs for e in elements ]
         d = {}
         for e in elements:
-            p, R = ncrystal_site( e )
             sel = sorted( ( r for r in rs if r['site'] == e ),
                           key = lambda r: float( r.get( 'T_K', t ) ) )
-            comps = { c : [] for c in uij_shown }
-            for r in sel:
-                u = { c : num( r[c], scale ) for c in uij_shown }
-                U = np.array( [ [ u['U11'][0], u['U12'][0], 0 ],
-                                [ u['U12'][0], u['U11'][0], 0 ],
-                                [ 0, 0, u['U33'][0] ] ] )
-                Ut = R @ U @ R.T
-                for c, ( i, j ) in zip( uij_shown, ( ( 0, 0 ), ( 2, 2 ),
-                                                     ( 0, 1 ) ),
-                                        strict = True ):
-                    comps[c].append( ( float( Ut[i, j] ) + 0.0, u[c][1] ) )
-            d[e] = ( [ round( float( x ), 4 ) + 0.0 for x in p ],
-                     [ float( r.get( 'T_K', t ) ) for r in sel ], comps )
+            d[e] = ( listed_position( e ),
+                     [ float( r.get( 'T_K', t ) ) for r in sel ],
+                     { c : [ num( r[c], scale ) for r in sel ]
+                       for c in uij_shown } )
         out.append( ( key, d ) )
     return out
 
 def model_uij( f, el, ts ):
-    # uij (U11, U22, U33, U12, U13, U23) of the site of el at temperatures,
-    # as NCrystal makes them from the data file f.
+    # uij (U11, U22, U33, U12, U13, U23) of the site of el at its listed
+    # position and at temperatures, as NCrystal makes them from the data
+    # file f (NCrystal gives them at its own representative position p:
+    # U = R^-1 U_p R^-T, with the operation (R, t) taking the listed
+    # position to p, which acts directly on the CIF uij here as a = b).
+    import spglib
+    p0 = np.array( listed_position( el ) )
+    sym = spglib.get_symmetry_from_database( hall )
     out = []
     for t in ts:
         info = NC.createInfo( f'{f};temp={t}K' )
         s, = next( a.sites for a in info.atominfos
                    if a.atomData.displayLabel() == el )
-        out.append( s['uij'] )
+        if s['uij'] is None:
+            out.append( None )
+            continue
+        p = np.array( s['position'] )
+        R = next( R for R, tr in zip( sym['rotations'], sym['translations'],
+                                      strict = True )
+                  if np.allclose( ( d := R @ p0 + tr - p ), np.round( d ),
+                                  atol = 1e-6 ) )
+        u = s['uij']
+        U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                        [ u[4], u[5], u[2] ] ] )
+        Ri = np.linalg.inv( R )
+        U = Ri @ U @ Ri.T
+        out.append( [ float( U[i, j] ) + 0.0 for i, j in
+                      ( ( 0, 0 ), ( 1, 1 ), ( 2, 2 ), ( 0, 1 ), ( 0, 2 ),
+                        ( 1, 2 ) ) ] )
     return out
 
 def print_uij():
@@ -810,9 +809,10 @@ acoustic_modes = (
     ( 'Gamma-Z', 'LA', { 'C33' : 1 } ),
     ( 'Gamma-Z', 'TA (doubly degenerate)', { 'C44' : 1 } ) )
 
-# Ends of the directions from Gamma (reciprocal lattice units).
-direction_ends = { 'Gamma-X' : ( 0.5, 0, 0 ), 'Gamma-M' : ( 0.5, 0.5, 0 ),
-                   'Gamma-Z' : ( 0, 0, 0.5 ) }
+# Wave vectors at xi = 1 of the directions from Gamma (reciprocal lattice
+# units: xi runs to 0.5 at X, M and Z).
+direction_vectors = { 'Gamma-X' : ( 1, 0, 0 ), 'Gamma-M' : ( 1, 1, 0 ),
+                      'Gamma-Z' : ( 0, 0, 1 ) }
 
 def sound_velocities():
     # Sound velocities (m/s, with esd) from the elastic constants and the
@@ -965,14 +965,11 @@ uij_origin = {
 def export_uij():
     for key, d in measured_uij():
         for e, ( p, ts, comps ) in d.items():
-            where = ( 'Ti at 0,0,0' if e == 'Ti' else 'O at x,x,0, here'
-                      f' given for the position {p[0]:g},{p[1]:g},{p[2]:g}'
-                      ' of the same site (1/2-x,1/2+x,1/2), where U12 has'
-                      ' the opposite sign' )
+            where = 'Ti at 0,0,0' if e == 'Ti' else 'O at x,x,0'
             compare.export_literature(
                 f'{key}_tio2_{e.lower()}_uij', refs[key],
                 f'Anisotropic displacements U11 (= U22), U33 and U12 (U13 ='
-                f' U23 = 0) of {e} in rutile, published for {where}, from'
+                f' U23 = 0) of {e} in rutile, for {where}, from'
                 f' {uij_origin[key]}', 'uij', [ {
                     'site' : e, 'position' : p, 'component' : c,
                     'temperatures_K' : ts,
@@ -1138,7 +1135,7 @@ def datalib():
     export_mapped()
 
 ends = ', '.join( f'"{d}" = [{", ".join( f"{x:g}" for x in e )}]'
-                  for d, e in direction_ends.items() )
+                  for d, e in direction_vectors.items() )
 
 validation = f"""\
 # Validation of {fn} against the measured heat capacity,
@@ -1302,11 +1299,11 @@ literature = "seki1984_tio2_ti_uij"
 kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
-comment = "U11 (= U22), U33 and U12 of O from diffraction, at the position \
-1/2-x,1/2+x,1/2 of its site, where U12 is positive (negative at x,x,0). At \
-295K {fn} gives U11, U33, U12 = 0.0049, 0.0039, 0.0020 Aa^2, against 0.0052 \
-to 0.0060, 0.0035 to 0.0047 and 0.0016 to 0.0020 measured, and at 1280K \
-0.0176, 0.0142, 0.0072 against 0.0237, 0.0182, 0.0086 (Seki et al., X-ray)."
+comment = "U11 (= U22), U33 and U12 of O at x,x,0 from diffraction. At 295K \
+{fn} gives U11, U33, U12 = 0.0049, 0.0039, -0.0020 Aa^2, against 0.0052 to \
+0.0060, 0.0035 to 0.0047 and -0.0016 to -0.0020 measured, and at 1280K \
+0.0176, 0.0142, -0.0072 against 0.0237, 0.0182, -0.0086 (Seki et al., \
+X-ray)."
 xmin = 5
 xmax = 1300
 max_shown = 15
@@ -1340,7 +1337,7 @@ measured branches are in the phonon dispersion plot."
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-M", "Gamma-Z", "M-A"]
-direction_ends = {{ {ends} }}
+direction_vectors = {{ {ends} }}
 comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K \
 (X-rays, the transverse acoustic modes), against the branches of phonondb \
 (mp-{mpid}, PBEsol) behind the unscaled curves, and the same branches with \

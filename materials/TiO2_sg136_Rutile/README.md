@@ -489,19 +489,16 @@ or against a VDOS, even if they were measured.
   1280K), all Ueq = (2 U11 + U33)/3 with errors from the published esd,
   5 to 1300K.
 - uij, one plot per site, 5 to 1300K: U11, U33 and U12 of the same four
-  studies (12 series per plot, `max_shown` 15). The website takes the uij
-  of NCrystal at the position NCrystal lists for the site, for O
-  (1/2-x,1/2+x,1/2) rather than the x,x,0 of the data file and the
-  publications, so `plots.py` transforms the measured uij there (U12 of O
-  changes sign) and gives that position. Proposed file against the
-  measurements (Aa^2):
+  studies (12 series per plot, `max_shown` 15), at the positions listed
+  in the data file and the publications (Ti 0,0,0, O x,x,0). Proposed file
+  against the measurements (Aa^2):
 
   | | U11, U33, U12 at 295-300K | at 1280K (Seki) |
   | --- | --- | --- |
   | Ti, proposed | 0.0070, 0.0042, -0.0002 | 0.0291, 0.0173, -0.0009 |
   | Ti, measured | 0.0055-0.0075, 0.0045-0.0050, -0.0001 to -0.0004 | 0.0266, 0.0184, -0.0006 |
-  | O, proposed | 0.0049, 0.0039, 0.0020 | 0.0176, 0.0142, 0.0072 |
-  | O, measured | 0.0052-0.0060, 0.0035-0.0047, 0.0016-0.0020 | 0.0237, 0.0182, 0.0086 |
+  | O, proposed | 0.0049, 0.0039, -0.0020 | 0.0176, 0.0142, -0.0072 |
+  | O, measured | 0.0052-0.0060, 0.0035-0.0047, -0.0016 to -0.0020 | 0.0237, 0.0182, -0.0086 |
 
   The phonondb shape of Ti (U33/U11 0.60) is flatter than measured (0.66
   to 0.82).
@@ -519,8 +516,8 @@ or against a VDOS, even if they were measured.
   Table V of Traylor et al. (neutrons, in `traylor1971_tio2`) and of Porto
   et al. 1967 (Raman, `porto1967_tio2`), and sound velocities from the
   elastic constants of Wachtman et al. and the density they used, 4.250
-  g/cm3 (`wachtman1962_tio2`, `direction_ends` the zone boundary
-  points). The mapped branches have slopes 1.45 to 1.67 times
+  g/cm3 (`wachtman1962_tio2`, `direction_vectors` the wave vectors at
+  xi = 1). The mapped branches have slopes 1.45 to 1.67 times
   the measured velocities (2.4 for TA along [110] polarised along
   [1-10]), unscaled phonondb within 5% except that mode (1.58) and TA
   along [100] polarised along [010] (1.12). Branches at steps of 0.01 in
