@@ -26,6 +26,7 @@ import datetime
 import io
 import json
 import os
+import re
 import shutil
 import time
 import urllib.error
@@ -42,19 +43,37 @@ _exfor = 'https://raw.githubusercontent.com/IAEA-NDS/exfor_json/main/'
 _exfor_browse = 'https://github.com/IAEA-NDS/exfor_json/blob/main/'
 
 class Provenance:
-    # Collects the entries of input/provenance.json while fetching.
+    # Collects the entries of input/provenance.json while fetching. A file
+    # fetched again with the same content (COD revision lines aside) keeps
+    # its old bytes and its old retrieval date, so that rerunning a fetch
+    # script changes nothing when the sources did not change.
+
+    _volatile = re.compile( rb'^#\$(Date|Revision|URL):.*$', re.M )
 
     def __init__( self ):
         self.d = matutils.subdir( 'input', create = True )
         self.entries = {}
+        f = self.d / 'provenance.json'
+        self.old = json.loads( f.read_text() ) if f.is_file() else {}
+        self.before = {}
 
     def add( self, filename, *, origin, url, terms, **kw ):
         e = dict( origin = origin, url = url, terms = terms, **kw )
         e.setdefault( 'retrieved', datetime.date.today().isoformat() )
         self.entries[filename] = e
-        return self.d / filename
+        f = self.d / filename
+        if f.is_file() and f.stat().st_size < 50_000_000:
+            self.before[filename] = f.read_bytes()
+        return f
 
     def write( self ):
+        for fn, old in self.before.items():
+            f, prev = self.d / fn, self.old.get( fn, {} )
+            if ( f.is_file() and 'retrieved' in prev
+                 and self._volatile.sub( b'', f.read_bytes() )
+                 == self._volatile.sub( b'', old ) ):
+                f.write_bytes( old )
+                self.entries[fn]['retrieved'] = prev['retrieved']
         f = self.d / 'provenance.json'
         f.write_text( json.dumps( self.entries, indent = 1, sort_keys = True,
                                   ensure_ascii = False ) + '\n' )
