@@ -32,7 +32,15 @@ Used through `ncdataprep.qe` (DFPT phonons). The QE 6.7 of Ubuntu 24.04
 crashes reading UPF v2 files ("buffer overflow detected").
 
 Runs use all cores (MPI) and happen in `build/qe/<name>/`. An interrupted
-run resumes when the script is run again.
+run resumes when the script is run again, as long as its directory
+(`tmp/` included) is kept: to start afresh, remove the whole directory.
+The scratch of ph.x is removed after a finished run.
+
+Only one such run at a time: two on the same cores take longer than one
+after the other. Scripts with QE runs (and other runs on all cores, such
+as molecular dynamics) are started through one shared lock, e.g. with
+`flock <lockfile> ./devel/bin/ncdataprep run <name> --script dft.py`,
+which waits for the run before it.
 
 Pseudopotentials: SG15 ONCV (PBE, norm-conserving, CC BY-SA 4.0), fetched
 into `input/` with `fetch.sg15`. Check the cutoff for each element: SG15

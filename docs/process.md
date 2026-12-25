@@ -195,6 +195,11 @@ decides nothing.
        constants with many of them are unreliable (small ones of bending
        modes near Gamma in layered materials are numerical: impose the
        sum rules).
+
+     Weigh the checks by what matters in simulations: the total cross
+     section, and the Bragg intensities (through the msd), come first.
+     The other checks still count, and their plots stay wherever they help
+     to judge the candidates.
    - NCrystal extends a VDOS below its first point as E^2. Check that this
      holds there (not for the bending modes of layered materials), and
      start the grid low enough that the part below it carries little of
