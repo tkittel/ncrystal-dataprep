@@ -5,9 +5,10 @@
 - **Structure unchanged** (Meagher and Lager 1979, COD 9004141, X-ray
   single crystal at 25C: a=4.593, c=2.959 Aa, O at x,x,0 with x=0.3051),
   now written with the representative O position of the CIF file.
-- **uij added** for both sites (Ti anisotropy 0.50, O 0.87), shapes at
-  293K from phonondb (mp-2657, PBEsol). Bragg cross sections change by
-  0.34% on average.
+- **uij added** for both sites (Ti anisotropy 0.46, O 0.90), shapes at
+  293K from the own DFPT calculation (LDA, the one behind the proposed
+  VDOS curves, see Own calculation). Bragg cross sections change by 0.35%
+  on average.
 - **Header**: phase range corrected ("873 to 2000K" -> 0 to the melting
   point at 2130K), COD 1534781 (a high temperature cell) dropped from the
   compatible entries, COD 9001681 and 9007531 added, dead phonondb address,
@@ -57,7 +58,7 @@
 | COD 1534781 (Seki et al. 1984, high temperature study) | 4.6107 2.9732 | 63.21 | 4.197 | 1.955-1.991 | 2.01% |
 | mp-2657 (relaxed) | 4.5998 2.9592 | 62.61 | 4.236 | 1.952-1.980 | 0.68% |
 | phonondb mp-2657 (PBEsol) | 4.5991 2.9443 | 62.28 | | | |
-| new file | 4.593 2.959 | 62.42 | 4.249 | 1.947-1.982 | 0.16% (0.39% without uij) |
+| new file | 4.593 2.959 | 62.42 | 4.249 | 1.947-1.982 | 0.17% (0.39% without uij) |
 
 All room temperature refinements agree within 0.05% in a and c, so the
 structure is kept. The old file listed O as .1949 .8051 1/2, an equivalent
@@ -180,9 +181,10 @@ Review findings, checked:
 ![Structures compared](results/plots/structures.svg)
 
 **uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
-the VDOS), from phonopy at 293K, of phonondb (in the delivered file, in
-`TiO2_sg136_Rutile_tascaled.ncmat` and `_unscaled`) and of the own DFPT
-(in the proposed file):
+the VDOS), from phonopy at 293K, of phonondb (in
+`TiO2_sg136_Rutile_tascaled.ncmat`, `_unscaled` and `_md300K`) and of the
+own DFPT (in the delivered and the proposed file, closer to the measured
+shapes):
 
 | Site | U11=U22, U33, U12 (U13=U23=0) | msd per axis | Anisotropy | Measured (Howard 1991) |
 | --- | --- | --- | --- | --- |
@@ -195,7 +197,7 @@ The shapes agree with the measured ones (same signs of U12, smallest
 displacement of Ti along c, of O along the Ti-O bond [110]). U33/U11 of
 Ti is 0.60 (phonondb) and 0.65 (DFPT), against 0.66 to 0.82 measured.
 `compare.check_uij` (d>0.5 Aa, 884 hkl) agrees to 1e-13. With U12 of O
-negated the deviation is 7.9.
+negated the deviation is 9.2.
 
 ## Dynamics
 
@@ -362,7 +364,8 @@ c=2.959 Aa), O position relaxed:
   smooth curves and uij. The curves of the velocities are spiky (only the
   16 wave vectors of the supercell) and miss the E^2 start, so the data
   file `output/TiO2_sg136_Rutile_md300K.ncmat` (`produce.py`) has the
-  effective harmonic ones (structure and uij as in results/).
+  effective harmonic ones (structure as in results/, uij shapes of
+  phonondb).
 
 Lowest (TA) energies at the zone boundary [meV]:
 

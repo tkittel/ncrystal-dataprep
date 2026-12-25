@@ -23,13 +23,14 @@
 
 # Writes TiO2_sg136_Rutile.ncmat: structure of Meagher and Lager (1979, COD
 # 9004141) with its representative positions, VDOS curves of the earlier
-# file, and shapes of the displacements (uij) from phonondb
-# (scripts/phonons.py). Also output/ with the proposed file: VDOS curves
-# and uij shapes of the own DFPT calculation (scripts/dft.py, which must
-# have been run), and the other candidates: the VDOS curves of phonondb
-# with the transverse acoustic (TA) energies scaled to the measured ones,
-# without that scaling, and the effective harmonic curves at 300K from
-# molecular dynamics with a machine-learned potential (scripts/mlip.py).
+# file, and shapes of the displacements (uij) from the own DFPT calculation
+# (scripts/dft.py, which must have been run). Also output/ with the
+# proposed file (VDOS curves and uij shapes of the own DFPT) and the other
+# candidates, with the uij shapes of phonondb (scripts/phonons.py): the
+# VDOS curves of phonondb with the transverse acoustic (TA) energies scaled
+# to the measured ones, without that scaling, and the effective harmonic
+# curves at 300K from molecular dynamics with a machine-learned potential
+# (scripts/mlip.py).
 
 import json
 import textwrap
@@ -77,6 +78,13 @@ The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
 current version of phonondb [2]. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves."""
+
+uij_dfpt_old = """\
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from a DFPT calculation for NCrystal with Quantum
+ESPRESSO (LDA functional, GBRV ultrasoft pseudopotentials, cell relaxed in
+LDA). Only the shapes are used, the magnitudes of the displacements follow
+from the VDOS curves."""
 
 uij_dfpt = """\
 The shapes of the anisotropic displacements (uij) were calculated with
@@ -375,9 +383,10 @@ def write_dfpt():
     matutils.write_ncmat( comp, fn, where = 'output' )
 
 def main():
+    d = dfpt_results()
     m = msd( with_old_curves( composer( '' ) ) )
     comp = with_old_curves( composer( text( dyn_old.format(
-        mti = m['Ti'], mo = m['O'] ) ) ) )
+        mti = m['Ti'], mo = m['O'] ), uij_dfpt_old ), res = d ) )
     matutils.write_ncmat( comp, fn )
     s = ta_scale()
     e2 = taper( s )

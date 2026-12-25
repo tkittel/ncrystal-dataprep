@@ -314,7 +314,8 @@ def check_uij():
     # listed sites and uij (operations of spglib), also with U12 of O
     # negated (to show that the check is sensitive to it).
     f = matutils.subdir( 'results' ) / fn
-    s = [ ( el, p, u ) for el, *p, u in produce.site_list() ]
+    s = [ ( el, p, u ) for el, *p, u in produce.site_list(
+        res = produce.dfpt_results() ) ]
     flip = [ ( el, p, u[:3] + [ -x for x in u[3:] ] if el == 'O' else u )
              for el, p, u in s ]
     for lbl, ss in ( ( 'as listed', s ), ( 'U12 of O negated', flip ) ):

@@ -44,9 +44,10 @@ NCMAT v8
 #       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
-# current version of phonondb [2]. Only the shapes are used, the magnitudes of
-# the displacements follow from the VDOS curves.
+# Phonopy for 293K, from a DFPT calculation for NCrystal with Quantum
+# ESPRESSO (LDA functional, GBRV ultrasoft pseudopotentials, cell relaxed in
+# LDA). Only the shapes are used, the magnitudes of the displacements follow
+# from the VDOS curves.
 #
 @CELL
   lengths 4.593 !! 2.959
@@ -54,8 +55,8 @@ NCMAT v8
 @SPACEGROUP
   136
 @ATOMSITES
-  O .3051 .3051 0 uij 0.005548 0.005548 0.004483 -0.002258 0 0
-  Ti 0 0 0 uij 0.01357 0.01357 0.008092 -0.0004298 0 0
+  O .3051 .3051 0 uij 0.005463 0.005463 0.004278 -0.002292 0 0
+  Ti 0 0 0 uij 0.008157 0.008157 0.005268 -0.0004055 0 0
 @DYNINFO
   element O
   fraction 2/3
