@@ -328,8 +328,10 @@ decides nothing.
 - Until a material is ready for review, preparing it is the manager's
   job: fixes to its texts, plots and data (e.g. a claim that does not
   hold) are made without asking, and the maintainer sees them at review.
-  Brought to the maintainer early: choices between candidates or methods,
-  new needs from ncrystal-datalib, papers, and expensive computations.
+  So is the choice of the proposed candidate: the material goes to review
+  with the best candidate proposed and the others shown, and the
+  maintainer decides there. Brought to the maintainer early: new needs
+  from ncrystal-datalib, papers, and expensive computations.
 - A material is discussed with the maintainer only once all the papers its
   worker requested are in, or the maintainer has deferred or dropped them.
   A request for "any measurement of X" counts as done only when it names a
