@@ -92,7 +92,13 @@ class Run:
             subprocess.run( cmd, cwd = self.dir, stdout = fh, check = True,
                             stderr = subprocess.STDOUT,
                             env = dict( os.environ, OMP_NUM_THREADS = '1' ) )
-        return self._parse_version( fout.read_text() )
+        out = fout.read_text()
+        if prog == 'ph.x' and 'JOB DONE' in out:
+            # Scratch of ph.x, needed only to recover an interrupted run (the
+            # results are in the dynamical matrix files). The SCF data stay
+            # for further ph.x runs.
+            shutil.rmtree( self.dir / 'tmp' / '_ph0', ignore_errors = True )
+        return self._parse_version( out )
 
     def _parse_version( self, out ):
         m = re.search( r'Program PWSCF v\.(\S+)', out )
