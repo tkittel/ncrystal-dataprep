@@ -1,7 +1,49 @@
 NCMAT v8
 #
-# As output/TiO2_sg136_Rutile.ncmat, with the VDOS curves of
-# phonondb not scaled.
+# Rutile (TiO2, titanium dioxide, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 2130K (NIST-JANAF).
+#
+# Structure converted from:
+#
+#    "Polyhedral thermal expansion in the TiO2 polymorphs: Refinement of the
+#     crystal structure of rutile and brookite at high temperature"
+#    Meagher, E. P. and Lager, G. A. [The Canadian Mineralogist 17, 1979]
+#    (sample at 25C)
+#    Crystallography Open Database entry 9004141
+#    https://www.crystallography.net/cod/9004141.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9001681.html
+#    https://www.crystallography.net/cod/9007531.html
+#    https://www.materialsproject.org/materials/mp-2657
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2657 in phonondb [2]. The calculated transverse acoustic
+# modes are too soft (8 imaginary modes on the mesh, energies at the zone
+# boundary about 1.5 times below those measured at 300K [3]), so that the
+# mean squared displacements at 293K are 0.0119Aa^2 (Ti) and 0.0053Aa^2 (O),
+# while neutron diffraction [4] gives 0.0061Aa^2 and 0.0046Aa^2.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
+#       (mp-2657):
+#     https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+#  [3]: Traylor, J. G., Smith, H. G., Nicklow, R. M. and Wilkinson, M. K.,
+#       "Lattice Dynamics of Rutile", Physical Review B 3 (1971) 3457,
+#       https://doi.org/10.1103/PhysRevB.3.3457
+#  [4]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+#       thermal parameters for rutile and anatase", Acta Crystallographica B
+#       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
+# current version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 4.593 !! 2.959

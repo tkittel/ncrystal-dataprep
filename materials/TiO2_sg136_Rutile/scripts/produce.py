@@ -24,13 +24,15 @@
 # Writes TiO2_sg136_Rutile.ncmat: structure of Meagher and Lager (1979, COD
 # 9004141) with its representative positions, VDOS curves of the earlier
 # file, and shapes of the displacements (uij) from phonondb
-# (scripts/phonons.py). Also output/ with the proposed dynamics: the VDOS
-# curves of phonondb with the transverse acoustic (TA) energies scaled to
-# the measured ones, and (for comparisons only) without that scaling, and
-# the effective harmonic curves at 300K from molecular dynamics with a
-# machine-learned potential (scripts/mlip.py).
+# (scripts/phonons.py). Also output/ with the proposed file: VDOS curves
+# and uij shapes of the own DFPT calculation (scripts/dft.py, which must
+# have been run), and the other candidates: the VDOS curves of phonondb
+# with the transverse acoustic (TA) energies scaled to the measured ones,
+# without that scaling, and the effective harmonic curves at 300K from
+# molecular dynamics with a machine-learned potential (scripts/mlip.py).
 
 import json
+import textwrap
 
 import NCrystal as NC
 import numpy as np
@@ -138,6 +140,28 @@ References:
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-043,
       https://doi.org/10.18434/T42S31
  [6]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+"""
+
+dyn_unscaled = """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2657 in phonondb [2]. The calculated transverse acoustic
+modes are too soft (8 imaginary modes on the mesh, energies at the zone
+boundary about 1.5 times below those measured at 300K [3]), so that the
+mean squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O),
+while neutron diffraction [4] gives 0.0061Aa^2 and 0.0046Aa^2.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), TiO2
+      (mp-2657):
+    https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+ [3]: Traylor, J. G., Smith, H. G., Nicklow, R. M. and Wilkinson, M. K.,
+      "Lattice Dynamics of Rutile", Physical Review B 3 (1971) 3457,
+      https://doi.org/10.1103/PhysRevB.3.3457
+ [4]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
       thermal parameters for rutile and anatase", Acta Crystallographica B
       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
 """
@@ -293,12 +317,15 @@ Functional Perturbation Theory (DFPT) as implemented in Quantum ESPRESSO
 (cutoffs {e0:g} and {e1:g} Ry, relaxed cell a={a:.4f}Aa and c={c:.4f}Aa,
 volume {dv:.1%} below the measured one at 15K [3]), a {k} k-point mesh,
 force constants from a {q} q-point grid, and the non-analytic term from
-the calculated Born charges and dielectric tensor. The transverse acoustic
-modes are too soft, as in other harmonic calculations of rutile [4]:
-measured at 20K at 12.99meV (Z) and 9.14meV (1/2,1/2,1/4) [4], calculated
-at {z:.2f}meV and {p:.2f}meV. The mean squared displacements at 293K are
-{mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron diffraction [5] gives
-0.0061Aa^2 and 0.0046Aa^2.
+the calculated Born charges and dielectric tensor. {fu} was chosen over
+PBEsol because its softest transverse acoustic energy, at (1/2,1/2,1/4),
+is closer to the one measured at 20K [4] (by DFPT at that wave vector
+{p0:.1f}meV against {p1:.1f}meV, measured 9.14meV). The transverse
+acoustic modes are still too soft, as in other harmonic calculations of
+rutile [4]: measured at 20K at 12.99meV (Z) and 9.14meV (1/2,1/2,1/4)
+[4], {z:.2f}meV and {p:.2f}meV in these curves. The mean squared
+displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron
+diffraction [5] gives 0.0061Aa^2 and 0.0046Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -319,23 +346,33 @@ References:
       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
 """
 
+def rewrapped( t ):
+    # The first paragraph of t (with numbers filled in) wrapped again.
+    p, rest = t.split( '\n\n', 1 )
+    return textwrap.fill( ' '.join( p.split() ), 75 ) + '\n\n' + rest
+
 def write_dfpt():
-    # output/ file with the curves and uij of the own DFPT (scripts/dft.py).
+    # The proposed file in output/: curves and uij of the own DFPT
+    # (scripts/dft.py).
+    if not ( matutils.subdir( 'output' ) / 'dfpt.json' ).exists():
+        raise SystemExit( 'output/dfpt.json missing: run scripts/dft.py'
+                          ' (slow) for the proposed file' )
     d = dfpt_results()
     s = d['dft']
     c = curves( 'dfpt' )
     m = msd( with_curves( composer( '', res = d ), c ) )
     v15 = 4.58666**2 * 2.95407 # Burdett et al. 1987, Table I
-    comp = with_curves( composer( text( dyn_dfpt.format(
+    comp = with_curves( composer( text( rewrapped( dyn_dfpt.format(
         qe = s['code'].split()[-1], fu = s['functional'], e0 = s['ecut_ry'][0],
         e1 = s['ecut_ry'][1], a = s['a'], c = s['c'],
         dv = 1 - s['a']**2 * s['c'] / v15,
         k = 'x'.join( str( n ) for n in s['kgrid'] ),
-        q = 'x'.join( str( n ) for n in s['qgrid'] ), z = d['ta_meV']['Z'],
-        p = d['ta_meV']['P'], mti = m['Ti'], mo = m['O'] ), uij_dfpt ),
+        q = 'x'.join( str( n ) for n in s['qgrid'] ),
+        p0 = s['tests'][s['functional']]['ta_meV']['P'],
+        p1 = s['tests']['PBEsol']['ta_meV']['P'], z = d['ta_meV']['Z'],
+        p = d['ta_meV']['P'], mti = m['Ti'], mo = m['O'] ) ), uij_dfpt ),
                                   res = d ), c )
-    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_dfpt.ncmat' ),
-                          where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 def main():
     m = msd( with_old_curves( composer( '' ) ) )
@@ -354,15 +391,14 @@ def main():
         s = s, e1 = 1e3 * e1, e2 = 1e3 * e2, sd = f'{sdev:.1%}',
         sd0 = f'{sdev0:.0%}', mti = m['Ti'], mo = m['O'], mti0 = m0['Ti'],
         mo0 = m0['O'] ) ) ), c )
-    matutils.write_ncmat( comp, fn, where = 'output' )
-    comp = with_curves( composer(
-        'As output/TiO2_sg136_Rutile.ncmat, with the VDOS curves of\n'
-        'phonondb not scaled.' ), c0 )
+    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_tascaled.ncmat' ),
+                          where = 'output' )
+    comp = with_curves( composer( text( dyn_unscaled.format(
+        mti = m0['Ti'], mo = m0['O'] ) ) ), c0 )
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_unscaled.ncmat' ),
                           where = 'output' )
     write_md()
-    if ( matutils.subdir( 'output' ) / 'dfpt.json' ).exists():
-        write_dfpt()
+    write_dfpt()
 
 if __name__ == '__main__':
     main()

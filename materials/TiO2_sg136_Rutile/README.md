@@ -16,18 +16,27 @@
 - **VDOS curves unchanged** (policy of this batch), but they are wrong:
   msd of Ti 0.0166 Aa^2 at 293K against 0.0061 measured, and the measured
   entropy implies phonon energies 6-12% higher.
-- **Candidate from molecular dynamics** at 300K with a machine-learned
-  potential (`output/TiO2_sg136_Rutile_md300K.ncmat`): TA band and Ti msd
-  as measured without a fit, but optical modes 4% too soft (Dynamics).
 - **Proposed** (`output/TiO2_sg136_Rutile.ncmat`, a decision for the
-  maintainer): phonondb curves with the transverse acoustic (TA) energies
-  scaled up by 1.50, the ratio of measured to calculated TA energies at
-  the zone boundary. Ti msd 0.0060 Aa^2 (measured 0.0061 to 0.0066 at room
-  temperature), O 0.0045 (measured 0.0046 to 0.0054), entropy within 1.7%
-  of NIST-JANAF from 200 to 1500K (10% low at 100K), Cv 2.5% above the
-  measured Cp of Mitsuhashi and Takahashi from 160 to 300K and 6% below at
-  80K. The scaling also doubles the elastic constants of the acoustic
-  modes, and keeps the soft dip of the TA branch near (1/2,1/2,1/4).
+  maintainer): VDOS curves and uij shapes of the own DFPT calculation
+  (Quantum ESPRESSO, LDA, see Own calculation), not fitted to any
+  measurement. Polycrystal Bragg cross sections at 293K within 2.0% of
+  those with the mean measured msd (0.5 to 1.8 Aa), msd of O 0.0051 Aa^2
+  (measured 0.0046 to 0.0054), sound velocities 1 to 8% above those from
+  the measured elastic constants (two transverse modes 15 and 29%), Cv
+  2.5 to 4% above the value expected from the measured Cp from 80 to
+  300K, energies at the zone centre of the Raman-active modes within 6%.
+  Its weak point: msd of Ti 0.0073 Aa^2, 20% above Howard et al. and
+  Swope et al. at room temperature and up to 31% above Seki et al. at
+  1280K, as its transverse acoustic (TA) energies are 10 to 23% below
+  those measured at 300K (anharmonic modes, see Dynamics).
+- **Other candidates** (`output/`): phonondb with the TA energies scaled
+  up by 1.50 (`TiO2_sg136_Rutile_tascaled.ncmat`: fits the Ti msd and the
+  entropy, but O msd 2 to 25% low, Bragg at 0.5 Aa 9.5% high, sound
+  velocities 1.45 to 2.4 times too fast), phonondb unscaled
+  (`TiO2_sg136_Rutile_unscaled.ncmat`, Ti msd twice the measured one) and
+  molecular dynamics at 300K with a machine-learned potential
+  (`TiO2_sg136_Rutile_md300K.ncmat`: TA band and Ti msd as measured, but
+  optical modes 4% too soft, O msd 10 to 26% high).
 - **Measurements added**: msd from 15 to 1280K (Howard, Burdett, Swope,
   Seki), Cp 80 to 1100K (Mitsuhashi and Takahashi), the thermal expansion
   term Cp-Cv (Kirby), the dispersion at 300K (Traylor) and of the TA
@@ -36,7 +45,6 @@
   velocities (elastic constants of Wachtman), all in `results/datalib/`.
   No total cross sections of rutile exist (the EXFOR entries labelled TiO2
   are Ti metal).
-- **Own DFPT** (`scripts/dft.py`, LDA or PBEsol): not run yet.
 
 ## Review of the existing file
 
@@ -71,8 +79,9 @@ Review findings, checked:
   et al. 2015 measured it at 14 meV at 300K. The TA energies at X and Z
   are 8.25 and 10.47 meV against 12.75(13) and 15.29(29) meV measured
   (Traylor et al. 1971, Table V).
-- Bragg too low at short wavelengths: the stdlib file gives 15% less Bragg
-  scattering at 0.8-1 Aa (293K) than the proposed file.
+- Bragg too low at short wavelengths: the stdlib file gives 10 to 13%
+  less Bragg scattering at 0.8-1 Aa (293K) than the proposed file, and 11
+  to 14% less than a file with the mean measured msd.
 - Wrong phase range: confirmed. NIST-JANAF (table O-043) has rutile as
   the crystal from 0K to the melting point at 2130K.
 
@@ -171,80 +180,106 @@ Review findings, checked:
 ![Structures compared](results/plots/structures.svg)
 
 **uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
-the VDOS), from phonopy at 293K:
+the VDOS), from phonopy at 293K, of phonondb (in the delivered file, in
+`TiO2_sg136_Rutile_tascaled.ncmat` and `_unscaled`) and of the own DFPT
+(in the proposed file):
 
 | Site | U11=U22, U33, U12 (U13=U23=0) | msd per axis | Anisotropy | Measured (Howard 1991) |
 | --- | --- | --- | --- | --- |
-| Ti (2a, mmm) | 0.01357, 0.008092, -0.0004298 | [001] 0.0081, [110] 0.0131, [1-10] 0.0140 | 0.50 | 0.0068, 0.0046, -0.0004 |
-| O (4f, m2m) | 0.005548, 0.004483, -0.002258 | [110] 0.0033, [001] 0.0045, [1-10] 0.0078 | 0.87 | 0.0052, 0.0035, -0.0020 |
+| Ti (2a, mmm), phonondb | 0.01357, 0.008092, -0.0004298 | [001] 0.0081, [110] 0.0131, [1-10] 0.0140 | 0.50 | 0.0068, 0.0046, -0.0004 |
+| Ti, own DFPT | 0.008157, 0.005268, -0.0004055 | [001] 0.0053, [110] 0.0078, [1-10] 0.0086 | 0.46 | |
+| O (4f, m2m), phonondb | 0.005548, 0.004483, -0.002258 | [110] 0.0033, [001] 0.0045, [1-10] 0.0078 | 0.87 | 0.0052, 0.0035, -0.0020 |
+| O, own DFPT | 0.005463, 0.004278, -0.002292 | [110] 0.0032, [001] 0.0043, [1-10] 0.0078 | 0.90 | |
 
 The shapes agree with the measured ones (same signs of U12, smallest
-displacement of Ti along c, of O along the Ti-O bond [110]).
-`compare.check_uij` (d>0.5 Aa, 954 hkl) agrees to 1e-12. With U12 of O
-negated the deviation is 930.
+displacement of Ti along c, of O along the Ti-O bond [110]). U33/U11 of
+Ti is 0.60 (phonondb) and 0.65 (DFPT), against 0.66 to 0.82 measured.
+`compare.check_uij` (d>0.5 Aa, 884 hkl) agrees to 1e-13. With U12 of O
+negated the deviation is 7.9.
 
 ## Dynamics
 
 ### Candidates against measurements
 
-Six candidates: the old file (phonondb 2018 and OCLIMAX), phonondb
-(mp-2657, PBEsol, unscaled), the Materials Project (mp-2657, PBE, many
-imaginary modes, compared only), the own DFPT (not run yet, see Own
-calculation), MD at 300K with MACE-MP-0b3 (effective harmonic) and the proposed file
-(phonondb with the TA energies scaled by 1.50). Deviations from the
+Six candidates: the old file (phonondb 2018 and OCLIMAX), the proposed
+file (own DFPT, LDA, see Own calculation), phonondb (mp-2657, PBEsol)
+with the TA energies scaled by 1.50 ("x1.5") and unscaled, the Materials
+Project (mp-2657, PBE, many imaginary modes, compared only) and MD at
+300K with MACE-MP-0b3 (effective harmonic). Deviations from the
 measurements, in the order of their weight in simulations:
 
-| | old | proposed x1.5 | phonondb | MD 300K | measured |
-| --- | --- | --- | --- | --- | --- |
-| msd Ti 295K, Howard / Swope | +175% / +172% | -0% / -1% | +97% / +96% | +4% / +3% | 0.00607(14), 0.00622(4) |
-| msd O 295K, Howard / Swope | +25% / +14% | -2% / -11% | +14% / +3% | +26% / +14% | 0.00463(7), 0.00518(8) |
-| msd Ti, O 15K (Burdett) | +146%, +5% | +58%, -3% | +111%, +2% | +68%, +7% | 0.0012(1), 0.0029(1) |
-| msd Ti, O 520-1280K (Seki) | +186 to +205%, +0 to +11% | +2 to +8%, -16 to -25% | +105 to +118%, -10 to 0% | +6 to +12%, +1 to +11% | X-ray |
-| Bragg 0.5 / 1.0 Aa, 293K | -20% / -11% | +9.5% / +3.6% | -8% / -5.5% | -9% / -4% | +-7% / +-3% (O spread) |
-| Cv/Cp-1 80, 100K (Mitsuhashi) | +23%, +17% | -6.1%, -1.8% | +13%, +10% | +10%, +10% | about -0.3% expected |
-| Cv/Cp-1 200, 298K | +7.2%, +4.4% | +2.4%, +2.2% | +4.7%, +3.1% | +7.2%, +4.9% | -0.7%, -1.1% expected |
-| S/S(JANAF)-1 100, 298K | +47%, +17% | -10%, 0% (fitted) | +28%, +10% | +8%, +8% | |
-| TA at 20K: Z, P, D [meV] | | 15.7, 0.8, 8.9 | 10.5, 0.6, 5.9 | not analysed | 12.99, 9.14, 8.46 |
-| rho v^2 [100], [110], [001] [GPa] | | 263/528/627, 261/280/874, 262/262/1161 | 117/235/278, 116/124/389, 116/116/516 | not analysed | 124/189/266, 46/124/408, 124/124/470 |
+| | old | proposed (DFPT) | x1.5 | phonondb | MD 300K | measured |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bragg 0.5 / 1.0 Aa, 293K | -20% / -11% | -2.0% / -1.2% | +9.5% / +3.6% | -8% / -5.5% | -9% / -4% | +-7% / +-3% (O spread) |
+| msd O 295K, Howard / Swope | +25% / +14% | +11% / +1% | -2% / -11% | +14% / +3% | +26% / +14% | 0.00463(7), 0.00518(8) |
+| msd Ti 295K, Howard / Swope | +175% / +172% | +21% / +20% | -0% / -1% | +97% / +96% | +4% / +3% | 0.00607(14), 0.00622(4) |
+| msd Ti, O 15K (Burdett) | +146%, +5% | +74%, -0% | +58%, -3% | +111%, +2% | +68%, +7% | 0.0012(1), 0.0029(1) |
+| msd Ti, O 520-1280K (Seki) | +186 to +205%, +0 to +11% | +24 to +31%, -3 to -12% | +2 to +8%, -16 to -25% | +105 to +118%, -10 to 0% | +6 to +12%, +1 to +11% | X-ray |
+| Cv/Cp-1 80, 100K (Mitsuhashi) | +23%, +17% | +3.7%, +3.1% | -6.1%, -1.8% | +13%, +10% | +10%, +10% | about -0.3% expected |
+| Cv/Cp-1 200, 298K | +7.2%, +4.4% | +1.6%, +1.4% | +2.4%, +2.2% | +4.7%, +3.1% | +7.2%, +4.9% | -0.7%, -1.1% expected |
+| S/S(JANAF)-1 100, 298K | +47%, +17% | +7.7%, +3.5% | -10%, 0% (fitted) | +28%, +10% | +8%, +8% | |
+| TA at 20K: Z, P, D [meV] | | 12.1, 8.6, 8.7 | 15.7, 0.8, 8.9 | 10.5, 0.6, 5.9 | not analysed | 12.99, 9.14, 8.46 |
+| TA at 300K: X, Z [meV] | | 11.5, 12.1 | 12.4, 15.7 | 8.3, 10.5 | 13.0, 13.7 | 12.75, 15.29 |
+| rho v^2 [100], [110], [001] [GPa] | | 125/250/297, 78/125/469, 130/130/546 | 263/528/627, 261/280/874, 262/262/1161 | 117/235/278, 116/124/389, 116/116/516 | not analysed | 124/189/266, 46/124/408, 124/124/470 |
 
 (P = (1/2,1/2,1/4), D = (0,1/4,0). Expected Cv/Cp-1 from the thermal
 expansion of Kirby 1967. Bragg: polycrystal against a file with the mean
 measured msd, see Validation. rho v^2: the three acoustic modes at xi
-0.01, against the elastic constants of Table I of Traylor et al.)
+0.01, against the elastic constants of Wachtman et al. 1962. TA of the
+harmonic calculations: the same at 20 and 300K.)
 
 No candidate agrees with all measurements within their uncertainties:
 
-- msd of Ti (Debye-Waller factors, elastic incoherent scattering): only
-  the proposed file and the MD are within the spread of the measurements
-  at room temperature (Howard, Swope, Seki: 0.0061 to 0.0066 Aa^2). The
-  harmonic calculations (phonondb, MP) are 2 to 3 times too large, as
-  their TA modes are far too soft. Burdett's 15K value is below
-  the zero-point msd of all of them, and Ti scatters neutrons weakly.
-- msd of O (most of the Bragg scattering): measurements spread from
-  0.0046 to 0.0054 Aa^2. Unscaled phonondb is within it, the proposed
-  file is 2 to 16% below it, the MD up to 26% above.
-- Heat capacity: the proposed file is 3% too high from 160 to 300K, and
-  6% too low at 80K (the 1.5 scaling also stiffens the acoustic modes
-  near Gamma, whose elastic constants become twice the measured ones).
-  The others are 3 to 23% too high.
+- Bragg intensities (most of the scattering at short wavelengths, set by
+  the msd of O, as Ti scatters weakly, b = -3.4 fm against 5.8 fm): the
+  proposed file is within 2.0% of the intensities with the mean measured
+  msd, inside the spread of the measurements (7% at 0.5 Aa). The x1.5
+  file is 9.5% high at 0.5 Aa, the others 8 to 20% low.
+- msd of O: measurements spread from 0.0046 to 0.0054 Aa^2 at room
+  temperature. The proposed file (0.0051) and unscaled phonondb are
+  within it, the x1.5 file is 2 to 16% below it (25% below Seki at
+  1280K), the MD up to 26% above.
+- msd of Ti (Debye-Waller factor of its incoherent elastic scattering,
+  2.9 b per Ti): the x1.5 file (fitted) and the MD are within the spread
+  of the measurements at room temperature (Howard, Swope, Seki: 0.0061 to
+  0.0066 Aa^2). The proposed file is 12 to 21% above them and 24 to 31%
+  above Seki from 520 to 1280K, phonondb and MP 2 to 3 times. These
+  displacements are set by the TA modes: scaling them by 1.5 halves the
+  Ti msd of phonondb (0.0119 to 0.0060 Aa^2) but lowers that of O by
+  only 14%. Burdett's 15K value is below the zero-point msd of all of
+  them, and Ti scatters neutrons weakly.
+- Heat capacity: the proposed file is 2.5 to 4% above the expected Cv
+  from 80 to 300K (from Mitsuhashi's Cp and Kirby's expansion term), the
+  x1.5 file 6% too low at 80K and 3% too high from 160 to 300K, the
+  others 3 to 23% too high.
 - Dispersion: the soft TA branch along Gamma-Z and M-A (minimum at
-  (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.3 at 295K, while
-  harmonic PBEsol gives an almost unstable 0.6 meV there and LDA (Wehinger
-  et al.) 4.5 meV. Scaling the energies keeps that dip (0.8 meV).
+  (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.3 at 295K. The DFPT
+  (LDA) has 8.6 meV there (7.8 by direct DFPT, see Own calculation),
+  harmonic PBEsol (phonondb) an almost unstable 0.6 meV, and the x1.5
+  file keeps that dip (0.8 meV). At the zone boundary the DFPT is 10% (X)
+  and 21% (Z) below the energies measured at 300K, 7% below at Z at 20K.
+- Sound velocities: the DFPT is 1 to 8% above those from the elastic
+  constants, except the transverse modes polarised in the plane, 15%
+  (along [100]) and 29% (along [110], the soft mode with rho v^2 =
+  (C11-C12)/2), unscaled phonondb within 5% except those two (12 and
+  58%). The x1.5 scaling makes all of them 1.45 to 2.4 times too fast.
 
-Proposed: the x1.5 file, the only candidate within the measurements for
-both the Ti msd and the entropy from 200 to 1500K, at the cost of O msd 2
-to 16% low (Bragg intensities at 0.5 Aa 9.5% high against the mean of
-the measurements), Cv 2.5% high from 160 to
-300K and 6% low at 80K. The MD is the only candidate without a fit and
-gets the Ti msd too, but its O msd and Cv are further off. The scaling is
-an adjustment, made because no harmonic calculation gets the anharmonic
-TA modes: a decision for the maintainer (`open.json`).
+Proposed: the own DFPT. It has no fit to any measurement, is the closest
+candidate for the Bragg intensities and the sound velocities, within the
+measurements for the msd of O, and within 4% of the expected Cv from 80
+to 300K (the x1.5 file within 6%). Its cost: the msd of Ti 20% high at
+room temperature (and up to 31% at 1280K), the TA energies 10 to 23% low
+at 300K, and the first peak of the neutron-weighted DOS 2 meV below the
+measured one (Validation). The x1.5 file fits the Ti msd and the
+entropy, but by an adjustment of one factor and one taper, at the cost
+of O (Bragg at 0.5 Aa 9.5% high), and with elastic constants twice the
+measured ones. The MD needs no fit and gets the Ti msd, but its O msd
+and Cv are further off. A decision for the maintainer (`open.json`).
 
 The Ti msd of phonondb is not converged: with its 8 imaginary modes it
 depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
 64x64x99, and 0.0125 and still rising at 0.05 THz). O converges at
-0.0052-0.0053 Aa^2.
+0.0052-0.0053 Aa^2. The DFPT has no imaginary modes.
 
 (MP: phonopy msd of the force constants, with many imaginary modes.)
 
@@ -259,20 +294,23 @@ NCrystal extrapolates them as E^2 with a high density, and their Ti
 modes are softer than those of the current phonondb. The current
 phonondb curves are better, but still too soft: their TA modes are 1.46
 (Z) to 1.55 (X) times below those measured at 300K, and so are the lowest
-optical modes at Gamma, except B1g (Traylor et al., Table V):
+optical modes at Gamma, except B1g (Traylor et al., Table V). The DFPT
+is closer, but its polar modes A2u (TO) and Eu (TO) are still 25 and 30%
+low:
 
 | Gamma mode [meV] | B1u | B1g | A2u (TO) | Eu (TO) |
 | --- | --- | --- | --- | --- |
 | phonondb | 9.48 | 17.29 | 7.71 | 11.84 |
-| proposed (mapped) | 14.22 | 21.74 | 11.56 | 17.20 |
+| x1.5 (mapped) | 14.22 | 21.74 | 11.56 | 17.20 |
+| own DFPT (LDA) | 12.35 | 16.63 | 16.04 | 16.48 |
 | measured at 300K | 14.02(24) | 17.56(39) | 21.41(22) | 23.41(31) |
- These modes are
-strongly anharmonic: they soften to instability on expansion in
-quasiharmonic calculations, but stiffen with temperature in
+
+These modes are strongly anharmonic: they soften to instability on
+expansion in quasiharmonic calculations, but stiffen with temperature in
 measurements and in molecular dynamics (Lan et al. 2015), so a harmonic
 0K calculation underestimates them.
 
-The proposed curves (`produce.py`) map the phonondb energies E below
+The x1.5 curves (`produce.py`) map the phonondb energies E below
 e1=11 meV (the TA modes: the highest TA energy at the zone boundary is
 10.9 meV at A) to 1.50 E (the mean of the ratios at X and Z), linearly
 between e1 and e2, and unchanged above e2. Only e2 is fitted, to the
@@ -285,11 +323,10 @@ at 100K). The mapped TA energies at X and Z are 12.4 and 15.7 meV
 
 The mapping is crude: it compresses the modes between 16.5 and 43.8 meV
 by 17% (B1g at Gamma ends 24% too high, A2u and Eu stay 26-46% low), and
-the first peak of the neutron-weighted DOS (broadened by 1.5
-meV) is at 16.8 meV instead of the measured 14 meV. With a scale of 1.33
-(the ratio of the measured to the calculated peak) the taper must extend
-to 95 meV and Ti gets 0.0072 Aa^2. `output/TiO2_sg136_Rutile_unscaled.ncmat`
-has the phonondb curves without scaling.
+the first peak of the neutron-weighted DOS is at 17.1 meV instead of the
+measured 14 meV. With a scale of 1.33 (the ratio of the measured to the
+calculated peak) the taper must extend to 95 meV and Ti gets 0.0072
+Aa^2.
 
 ### Molecular dynamics with a machine-learned potential (candidate)
 
@@ -353,22 +390,22 @@ Aa^2) agree with Howard 1991 (0.0068, 0.0046, -0.0004), unlike phonondb
 (0.0136, 0.0081). O: 0.0061, 0.0048, -0.0026 (measured 0.0052, 0.0035,
 -0.0020).
 
-| | old file | proposed (x1.5) | phonondb | MD (MACE-MP-0b3) | measured |
-| --- | --- | --- | --- | --- | --- |
-| first DOS peak, 1.0 / 2.5 meV FWHM [meV] | 9.1 / 9.2 | 17.1 / 17.1 | 10.6 / 10.4 | 13.2 / 13.2 (velocities: 12.1 / 12.4) | 14.0 / 14.1 (Lan) |
-| msd Ti at 293K [Aa^2] | 0.0166 | 0.0060 | 0.0119 | 0.0063 | 0.0061, 0.0062 |
-| msd O at 293K [Aa^2] | 0.0058 | 0.0045 | 0.0053 | 0.0058 | 0.0046, 0.0052 |
-| phonon energies from S, 100-1000K | +6 to +12% | -1.3 to +0.3% | +4 to +8% | +1 to +7% | (JANAF) |
-| Cv/Cp-1 at 100K, 298K | +0.19, +0.04 | +0.00, +0.02 | +0.12, +0.03 | +0.13, +0.05 | |
-| area of difference, 0-26 meV (Ei=30meV) | 0.73 | 0.40 | 0.68 | 0.49 (velocities: 0.45) | |
-| area of difference, 0-65 meV (Ei=75meV) | 0.31 | 0.29 | 0.30 | 0.26 (velocities: 0.20) | |
+| | old file | proposed (DFPT) | x1.5 | phonondb | MD (MACE-MP-0b3) | measured |
+| --- | --- | --- | --- | --- | --- | --- |
+| first DOS peak, 1.0 / 2.5 meV FWHM [meV] | 9.1 / 9.2 | 12.1 / 12.0 | 17.1 / 17.1 | 10.6 / 10.4 | 13.2 / 13.2 (velocities: 12.1 / 12.4) | 14.0 / 14.1 (Lan) |
+| msd Ti at 293K [Aa^2] | 0.0166 | 0.0073 | 0.0060 | 0.0119 | 0.0063 | 0.0061, 0.0062 |
+| msd O at 293K [Aa^2] | 0.0058 | 0.0051 | 0.0045 | 0.0053 | 0.0058 | 0.0046, 0.0052 |
+| phonon energies from S, 100-1000K | +6 to +12% | +1.0 to +2.5% | -1.3 to +0.3% | +4 to +8% | +1 to +7% | (JANAF) |
+| Cv/Cp-1 at 100K, 298K | +0.19, +0.04 | +0.05, +0.01 | +0.00, +0.02 | +0.12, +0.03 | +0.13, +0.05 | |
+| area of difference, 0-26 meV (Ei=30meV) | 0.73 | 0.52 | 0.40 | 0.68 | 0.49 (velocities: 0.45) | |
+| area of difference, 0-65 meV (Ei=75meV) | 0.31 | 0.28 | 0.29 | 0.30 | 0.26 (velocities: 0.20) | |
 
 (Area of the absolute difference of the curves with area 1, see
 Validation. First peak: maximum of the broadened neutron-weighted DOS
-between 6 and 20 meV.)
+between 6 and 20 meV. Cv/Cp-1 against NIST-JANAF.)
 
-What agrees: the MD puts the TA band at 13.2 meV (measured 14.0, proposed
-17.1), gives the measured Ti msd and Ti uij without any fit, and is
+What agrees: the MD puts the TA band at 13.2 meV (measured 14.0, DFPT
+12.1, x1.5 17.1), gives the measured Ti msd and Ti uij without any fit, and is
 closest to the whole measured spectrum (0-65 meV). What does not: the
 optical modes of the potential are about 4% softer than phonondb (O mean
 energy 50.2 against 52.2 meV), so the entropy still implies phonon
@@ -382,36 +419,67 @@ stiffen further with temperature.
 
 ## Own calculation
 
-`scripts/dft.py` (slow, Quantum ESPRESSO 7.6 DFPT with the non-analytic
-term) has not been run yet, so there is no
-`output/TiO2_sg136_Rutile_dfpt.ncmat`. Its plan:
+`scripts/dft.py` (slow, about 6 hours on 4 cores): Quantum ESPRESSO 7.6
+DFPT with the non-analytic term, analysed with phonopy as the other
+candidates (`scripts/phonons.py`). It writes `output/dfpt.json`,
+`output/vdos_dfpt.txt` and `output/dfpt_fc.tar.xz` (force constants of
+q2r.x with and without the dipole part, SCF input with the relaxed cell),
+from which `produce.py` writes the proposed file.
 
-- Functional: LDA (Perdew-Zunger) or PBEsol, chosen by the softest TA
-  energy, at (1/2,1/2,1/4), measured at 20K (9.14 meV, Wehinger et al.
-  2016), each at its own relaxed cell (vc-relax). PBE is not tried: it is
-  softer than PBEsol, and PBE and PW91 make rutile unstable (Wehinger et
-  al., Materials Project: 748 imaginary modes). Expected: LDA, still too
-  soft (Wehinger et al. find 4.5 meV there with LDA, phonondb 0.6 meV
-  with PBEsol).
 - Pseudopotentials: GBRV ultrasoft (K. F. Garrity, J. W. Bennett, K. M.
-  Rabe, D. Vanderbilt, Comput. Mater. Sci. 81, 446 (2014)) for each
-  functional, Ti v1.4 (3s, 3p semicore), O v1.2, downloaded by `dft.py`
-  from www.physics.rutgers.edu/gbrv (GPL, so not in the repository) and
+  Rabe, D. Vanderbilt, Comput. Mater. Sci. 81, 446 (2014)), Ti v1.4 (3s,
+  3p semicore), O v1.2, downloaded by `dft.py` from
+  www.physics.rutgers.edu/gbrv (GPL, so not in the repository) and
   checked by SHA-256.
-- Cutoffs 50 and 400 Ry, k-grid 4x4x6. A first scan at the measured cell
-  (LDA, 1 core, repeated by `dft.py` as `scan`): 40, 50, 60, 80 Ry give
-  total energies within 4.4 mRy and pressures within 2.6 kbar (0.1% in
-  volume); 4x4x6 is within 0.08 mRy and 0.05 kbar of 6x6x9 (3x3x4: 1
-  mRy). `dft.py` also compares the frequencies at (1/2,1/2,1/4) with
-  65/520 Ry and a 6x6x9 k-grid.
+- Cutoffs 50 and 400 Ry, k-grid 4x4x6. Scan at the measured cell (LDA):
+  40, 50, 60, 80 Ry give total energies within 4.4 mRy and pressures
+  within 2.6 kbar (0.1% in volume), 4x4x6 is within 0.08 mRy and 0.05
+  kbar of 6x6x9 (3x3x4: 1 mRy).
+- Functional: LDA (Perdew-Zunger) or PBEsol, each at its own relaxed cell
+  (vc-relax), chosen by the softest TA energy, at (1/2,1/2,1/4), measured
+  at 9.14 meV at 20K (Wehinger et al. 2016). By DFPT at that wave vector:
+  LDA 7.78 meV, PBEsol 2.80 meV, so LDA. PBE is not tried: it is softer
+  than PBEsol, and PBE and PW91 make rutile unstable (Wehinger et al.,
+  Materials Project: 748 imaginary modes). Relaxed LDA cell: a = 4.5510,
+  c = 2.9202 Aa, O at x = 0.3039 (measured at 15K: 4.5867, 2.9541 Aa,
+  Burdett et al., volume 2.7% smaller, as usual for LDA). PBEsol: 4.5917,
+  2.9399 Aa.
+- Convergence of the soft mode at (1/2,1/2,1/4) (LDA): 65/520 Ry changes
+  the energies by at most 0.016 meV. A 6x6x9 k-grid lowers the TA energy
+  from 7.78 to 6.82 meV, and changes the other modes there by at most
+  0.05 meV: the softest mode is not converged in the k-grid, and a
+  denser grid would make it softer still (measured 9.14 meV).
 - DFPT on a 3x3x4 q-grid (9 irreducible wave vectors), Born charges and
-  dielectric tensor, force constants with and without the dipole part
-  (q2r.x), phonopy with its own non-analytic term, as for Al2O3. Check of
-  the q-grid: direct DFPT at (1/2,1/2,1/4) and (0,1/4,0), both off the
-  grid and on the soft branch.
-- Analysis as for the other candidates (`scripts/phonons.py`), giving
-  `output/vdos_dfpt.txt`, `output/dfpt.json` and, by `produce.py`, the
-  data file. `plots.py` and `results/datalib/` include it once it exists.
+  dielectric tensor (epsilon_inf 7.55 in the plane, 8.94 along c; Born
+  charges of Ti 6.36 and 7.69, of O -3.18 and -3.85 along the diagonal),
+  force constants with and without the dipole part (q2r.x), phonopy with
+  its own non-analytic term, as for Al2O3. No imaginary modes on the mesh
+  (19x19x27).
+- Check of the q-grid, direct DFPT against the interpolation at two wave
+  vectors off the grid on the soft branch: at (0,1/4,0) all 18 modes
+  within 0.17 meV, at (1/2,1/2,1/4) within 0.20 meV except the TA mode,
+  8.57 meV interpolated against 7.78 direct (+0.80 meV). The interpolated
+  curves are 10% stiffer than the DFPT at the softest point.
+- Branches along Gamma-X, Gamma-M, Gamma-Z and M-A: largest second
+  difference 0.18 to 0.31 meV, smooth by eye (dispersion plot).
+
+Results against the measurements (see Dynamics for the tables):
+
+- Energies at Gamma (TO, without the non-analytic term) against Raman
+  (Porto et al. 1967) and neutrons (Traylor et al. 1971, Table V): B1g
+  16.63 meV (17.73 Raman, -6%), Eg 57.59 (55.42, +4%), A1g 75.86 (75.88,
+  0%), B2g 101.56 (102.41, -1%), B1u 12.35 (14.02, -12%), the second B1u
+  48.64 (50.38, -3%), Eu (TO) 60.41 (61.25, -1%), and the polar soft modes
+  A2u (TO) 16.04 (21.41, -25%) and Eu (TO) 16.48 (23.41, -30%).
+- Zone boundary (lowest energies): X 11.49, Z 12.11, M 9.72, R 12.02, A
+  12.15 meV, against 12.75, 15.29 and 12.14 to 12.65 measured at 300K
+  (Traylor et al.) and 12.99 at Z at 20K (Wehinger et al.).
+- Sound velocities (rho v^2 at xi 0.01 against the elastic constants of
+  Wachtman et al.): velocities 1.01 to 1.08 times the measured ones,
+  except TA along [100] polarised along [010] (1.15) and TA along [110]
+  polarised along [1-10] (1.29).
+- msd at 293K: Ti 0.0073, O 0.0051 Aa^2 (measured 0.0061 to 0.0066 and
+  0.0046 to 0.0054).
 
 ## Validation
 
@@ -429,23 +497,26 @@ of their Fig. 2(b):
 | measured, Ei=75meV / 30meV | 14.2 / 13.3 (flat top 13-14) | 26.6, 37, 50 |
 | old file | 9.2 | 24.5, 35.5, 46.5 |
 | phonondb, MP (unscaled) | 10.4, 9.6 | about the same as the old file |
-| proposed | 17.1 | 28, 37, 46.5 |
+| proposed (own DFPT) | 12.0 / 12.1 | 25.1, 35.8, 48.4 |
+| x1.5 | 17.1 | 28, 37, 46.5 |
 | AIMD at 300K (Lan) | 15.5 | |
 | MD at 300K (MACE-MP-0b3), effective harmonic | 13.2 | 23.7, 34.4, 47.2 |
 
-All harmonic calculations put the TA band 4-5 meV too low, and most other
-features 2-4 meV too low. The proposed curves put the TA band 3-4 meV too
-high. Below 26 meV the proposed curves are closest to the measurement
-(area of the absolute difference 0.40, against 0.68-0.74), while over
-0-65 meV the harmonic ones are equally far (0.29-0.31). The anharmonic MD
+The PBEsol and PBE calculations put the TA band 4-5 meV too low, and most
+other features 2-4 meV too low. The DFPT (LDA) puts the TA band 2 meV
+low and the next three peaks 1.2 to 1.6 meV low. The x1.5 curves put the
+TA band 3 meV too high. Below 26 meV the x1.5 curves are closest to the
+measurement (area of the absolute difference 0.40, DFPT 0.52, the other
+harmonic ones 0.68-0.74), while over 0-65 meV the harmonic ones are
+about equally far (0.28-0.31). The anharmonic MD
 curves (above) put the TA band 1 meV low, are closest over 0-65 meV (0.26,
 0.20 from the velocities) but not below 26 meV (0.49, 0.45). The AIMD of
 Lan et al. puts it 1.5 meV high. The digitised curves are reproducible to 0.1 meV (one pixel)
 and agree with the peak positions marked in the figures (14.2, 13.8 meV).
 
 No measured total cross sections (EXFOR, see Sources). Old, delivered
-and proposed file at 293.15 and 77K (absorption by Ti dominates at long
-wavelengths):
+and proposed (DFPT) file at 293.15 and 77K (absorption by Ti dominates
+at long wavelengths):
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -459,18 +530,20 @@ Howard, Burdett, Swope and Seki at room temperature, phonondb uij shapes,
 | | 0.5 Aa | 0.8 Aa | 1.0 Aa | 1.4 Aa | 1.8 Aa |
 | --- | --- | --- | --- | --- | --- |
 | old file | -19.8% | -13.9% | -11.0% | -7.0% | -4.9% |
-| proposed (x1.5) | +9.5% | +5.3% | +3.6% | +1.9% | +1.2% |
+| proposed (own DFPT) | -2.0% | -1.5% | -1.2% | -0.7% | -0.5% |
+| x1.5 | +9.5% | +5.3% | +3.6% | +1.9% | +1.2% |
 | phonondb, unscaled | -8.3% | -6.5% | -5.5% | -3.3% | -2.3% |
 | MD at 300K | -9.2% | -5.6% | -4.0% | -2.2% | -1.4% |
 | measured, O -10%, +10% | +7.9%, -6.8% | +4.4%, -4.1% | +3.1%, -2.9% | +1.6%, -1.6% | +1.0%, -1.0% |
 
 The spread of the measured O msd (0.0046 to 0.0054 Aa^2 at room
 temperature) alone gives 7 to 8% at 0.5 Aa: Bragg intensities are known
-no better than that. The proposed file is +9.5% against the mean, as its
-O msd (0.0045) is below all measurements (2% below Howard's 0.0046).
-Without Bragg scattering, the scattering cross section at 6 Aa is 1.300
-b/atom (proposed), 1.331 (unscaled), 1.334 (MD) and 1.345 (old): within
-3.5%. NCrystal treats the inelastic scattering in the incoherent
+no better than that. The proposed file is -2.0% against the mean (its O
+msd 0.0051, Ti 0.0073), the x1.5 file +9.5%, as its O msd (0.0045) is
+below all measurements (2% below Howard's 0.0046). Without Bragg
+scattering, the scattering cross section at 6 Aa is 1.204 b/atom
+(proposed), 1.189 (x1.5), 1.224 (unscaled), 1.221 (MD) and 1.244 (old):
+within 4.5%. NCrystal treats the inelastic scattering in the incoherent
 approximation, for both Ti and O (O scatters almost only coherently), so
 cross sections of single crystals at low energies are weak evidence for
 or against a VDOS, even if they were measured.
@@ -495,13 +568,13 @@ or against a VDOS, even if they were measured.
 
   | | U11, U33, U12 at 295-300K | at 1280K (Seki) |
   | --- | --- | --- |
-  | Ti, proposed | 0.0070, 0.0042, -0.0002 | 0.0291, 0.0173, -0.0009 |
+  | Ti, proposed | 0.0083, 0.0054, -0.0004 | 0.0348, 0.0224, -0.0017 |
   | Ti, measured | 0.0055-0.0075, 0.0045-0.0050, -0.0001 to -0.0004 | 0.0266, 0.0184, -0.0006 |
-  | O, proposed | 0.0049, 0.0039, -0.0020 | 0.0176, 0.0142, -0.0072 |
+  | O, proposed | 0.0056, 0.0044, -0.0023 | 0.0206, 0.0162, -0.0087 |
   | O, measured | 0.0052-0.0060, 0.0035-0.0047, -0.0016 to -0.0020 | 0.0237, 0.0182, -0.0086 |
 
-  The phonondb shape of Ti (U33/U11 0.60) is flatter than measured (0.66
-  to 0.82).
+  The DFPT shape of Ti (U33/U11 0.65) is a little flatter than measured
+  (0.66 to 0.82), and its size 20% too large.
 - vdos: no data. The measured spectrum (Lan et al. 2015) is
   neutron-weighted, which the plot cannot show for a compound: compared
   above, and `no_data_reason` says so.
@@ -509,28 +582,29 @@ or against a VDOS, even if they were measured.
   tetragonal cell): Traylor et al. 1971 (INS 300K, all branches as
   points, from Fig. 1 of Wehinger et al.), Wehinger et al. 2016 (IXS TA
   modes at 295 and 20K, 100K as `extra_temperatures`), the branches of
-  phonondb (`togo_phonondb_mp2657_tio2`, tied to the unscaled data file)
-  and the same branches with the energy map of the proposed curves
-  (`togo_phonondb_mp2657_tio2_ta_scaled`, tied to `vdos_of_cfg = ""`,
-  calculated: a decision, see `open.json`), the energies at Gamma of
-  Table V of Traylor et al. (neutrons, in `traylor1971_tio2`) and of Porto
-  et al. 1967 (Raman, `porto1967_tio2`), and sound velocities from the
-  elastic constants of Wachtman et al. and the density they used, 4.250
-  g/cm3 (`wachtman1962_tio2`, `direction_vectors` the wave vectors at
-  xi = 1). The mapped branches have slopes 1.45 to 1.67 times
-  the measured velocities (2.4 for TA along [110] polarised along
-  [1-10]), unscaled phonondb within 5% except that mode (1.58) and TA
-  along [100] polarised along [010] (1.12). Branches at steps of 0.01 in
-  xi, followed through crossings by phonopy's band connection, largest
-  second difference along a branch 0.45 meV (1.5 meV along M-A at the
-  imaginary dip, 2.0 meV after the energy map), checked by eye, drawn as
-  lines. No labels of branches (Traylor et al. label only the zone
-  boundary points of Table V).
-- `[[datafile]]` extra: the own DFPT (`TiO2_sg136_Rutile_dfpt.ncmat`), the
-  unscaled phonondb curves (`TiO2_sg136_Rutile_unscaled.ncmat`) and the
-  MD at 300K (`TiO2_sg136_Rutile_md300K.ncmat`). The dispersion plot can
-  only show published calculations, so the branches of the own DFPT and
-  of the MD are only in the dispersion plot of this README.
+  the own DFPT (`ncrystal_dataprep_dfpt_tio2`, calculated, reference the
+  section Own calculation of this README, tied to `vdos_of_cfg = ""`),
+  the branches of phonondb with the energy map of the x1.5 curves
+  (`togo_phonondb_mp2657_tio2_ta_scaled`, tied to
+  `TiO2_sg136_Rutile_tascaled.ncmat`) and without it
+  (`togo_phonondb_mp2657_tio2`, tied to the unscaled data file, `extra`
+  to keep 6 series in the default view), the energies at Gamma of Table V
+  of Traylor et al. (neutrons, in `traylor1971_tio2`) and of Porto et al.
+  1967 (Raman, `porto1967_tio2`), and sound velocities from the elastic
+  constants of Wachtman et al. and the density they used, 4.250 g/cm3
+  (`wachtman1962_tio2`, `direction_vectors` the wave vectors at xi = 1).
+  The DFPT branches have slopes 1.01 to 1.08 times the measured
+  velocities, except the two transverse modes polarised in the plane
+  (1.15, 1.29), the mapped branches 1.45 to 2.4 times. Branches at steps
+  of 0.01 in xi, followed through crossings by phonopy's band connection,
+  largest second difference along a branch 0.31 meV (DFPT), 0.45 meV
+  (phonondb, 1.5 meV along M-A at the imaginary dip, 2.0 meV after the
+  energy map), checked by eye, drawn as lines. No labels of branches
+  (Traylor et al. label only the zone boundary points of Table V).
+- `[[datafile]]` extra: the x1.5 curves (`TiO2_sg136_Rutile_tascaled.ncmat`),
+  the unscaled phonondb curves (`TiO2_sg136_Rutile_unscaled.ncmat`) and
+  the MD at 300K (`TiO2_sg136_Rutile_md300K.ncmat`). The branches of the
+  MD are only in the dispersion plot of this README.
 - No total_xs plot (no data).
 
 What the plots miss: low temperature heat capacity below 80K (de Ligny et
@@ -540,25 +614,32 @@ branches at low temperature, infrared energies at Gamma (only quoted by
 Traylor et al. and Porto et al., from Eagles 1964, not held), elastic
 constants against temperature, any total cross section.
 
-`ncdatalibtool fetch` and `ncdatalibtool check -n biome` pass with these
-files in a clone of ncrystal-datalib.
+`ncdatalibtool check data parse` passes with these files in a clone of
+ncrystal-datalib.
 
 ## Open issues
 
-- Decision: replace the VDOS curves by the proposed ones (empirical scaling
-  of the TA modes, justified by their measured anharmonic stiffening).
-- No candidate matches all measurements. The MD with a machine-learned
-  potential (Dynamics) gets the TA band and the Ti msd right without a
-  fit, but its optical modes are 4% too soft (entropy, O msd). A hybrid
-  (MD below about 20 meV, phonondb above) or MD with a potential closer
-  to DFT for the optical modes could be tried. MD at 1373K against the
-  measured DOS of Lan et al. was not done.
+- Decision: replace the VDOS curves and uij by those of the own DFPT
+  (proposed), or by the x1.5 curves (fitted Ti msd and entropy, O 2 to
+  25% low, sound velocities far too fast), or keep the old ones.
+- No candidate matches all measurements. The TA modes are anharmonic,
+  and no harmonic calculation gets them: the DFPT is 10 to 23% too soft
+  at 300K, so its Ti msd is 20 to 31% too large. The MD with a
+  machine-learned potential (Dynamics) gets the TA band and the Ti msd
+  right without a fit, but its optical modes are 4% too soft (entropy, O
+  msd). MD with a potential closer to DFT for the optical modes, or DFPT
+  force constants renormalised at 300K, could be tried. MD at 1373K
+  against the measured DOS of Lan et al. was not done.
+- The softest DFPT mode, at (1/2,1/2,1/4), is not converged in the k-grid
+  (6.8 meV with 6x6x9 against 7.8 with 4x4x6), and the q-grid
+  interpolation puts it at 8.6 meV: the proposed curves are 10% stiffer
+  there than the DFPT itself, by chance closer to the measurement.
 - The dispersion of Traylor et al. 1971 is only in figures (Figs. 5, 6),
   so the TA modes are checked at X, Z and M only. Their tables (said to
   be available from the authors) were never published.
 - The TA energy at M is ambiguous (phonondb has two low branches, 6.7 and
   8.5 meV, Traylor et al. LA and TA at 12.14 and TA at 12.65 meV), so
-  only X and Z are used.
+  only X and Z are used for the x1.5 scaling.
 
 ## References
 
@@ -579,3 +660,11 @@ files in a clone of ncrystal-datalib.
   https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
   (2020), https://doi.org/10.1021/acs.jctc.0c00569
+- B. Wehinger, A. Bosak, P. T. Jochym, Phys. Rev. B 93, 014303 (2016),
+  https://doi.org/10.1103/PhysRevB.93.014303
+- J. B. Wachtman, W. E. Tefft, D. G. Lam, J. Res. NBS 66A, 465 (1962),
+  https://doi.org/10.6028/jres.066A.047
+- K. F. Garrity, J. W. Bennett, K. M. Rabe, D. Vanderbilt, Comput. Mater.
+  Sci. 81, 446 (2014), https://doi.org/10.1016/j.commatsci.2013.08.053
+- P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017),
+  https://doi.org/10.1088/1361-648X/aa8f79 (Quantum ESPRESSO)

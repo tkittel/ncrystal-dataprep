@@ -22,8 +22,9 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared (also
-# without uij), Ti-O distances, VDOS curves (of the file, of phonondb, of
-# the Materials Project, of the own DFPT and the proposed ones), heat
+# without uij), Ti-O distances, VDOS curves (of the file, of the proposed
+# own DFPT, of phonondb with and without scaling, of the Materials
+# Project), heat
 # capacity against Mitsuhashi and Takahashi 1980 and NIST-JANAF, entropy
 # against NIST-JANAF, msd against the measured displacements (15 to
 # 1280K), phonon dispersion against inelastic neutron and X-ray scattering,
@@ -199,39 +200,34 @@ def print_uij():
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
-NEW = compare.proposed( 'phonondb, TA modes scaled x1.5' )
+NEW = compare.proposed( 'own DFPT (Quantum ESPRESSO, LDA)' )
+SCALED = compare.candidate( 'phonondb, TA modes scaled x1.5' )
 ALT1 = compare.candidate( 'phonondb (PBEsol, current), unscaled' )
 ALT2 = compare.candidate( 'Materials Project (mp-2657, PBE)' )
 MD = compare.candidate( 'MD at 300K (MACE-MP-0b3), effective harmonic' )
 MDV = compare.candidate( 'MD at 300K (MACE-MP-0b3), velocity autocorrelation' )
-DFPT = compare.candidate( 'own DFPT (Quantum ESPRESSO, LDA)' )
 
 def files():
-    # (label, file) of the data files compared (those which exist: the own
-    # DFPT comes from a slow script).
+    # (label, file) of the data files compared.
     out = matutils.subdir( 'output' )
-    fs = ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-           ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
-           ( 'proposed (phonondb, TA scaled)', out / fn ),
-           ( 'phonondb not scaled',
-             out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
-           ( 'MD at 300K', out / fn.replace( '.ncmat', '_md300K.ncmat' ) ),
-           ( 'own DFPT', out / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
-    return tuple( x for x in fs if x[1].exists() )
+    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
+             ( 'delivered file (old VDOS)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (own DFPT, LDA)', out / fn ),
+             ( 'phonondb, TA scaled x1.5',
+               out / fn.replace( '.ncmat', '_tascaled.ncmat' ) ),
+             ( 'phonondb not scaled',
+               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
+             ( 'MD at 300K', out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
 
 def dyn():
-    # (label, file) of the VDOS curves compared in the msd and thermo plots
-    # (those which exist).
+    # (label, file) of the VDOS curves compared in the msd and thermo plots.
     out = matutils.subdir( 'output' )
-    fs = ( ( OLD, matutils.subdir( 'input' ) / fn ),
-           ( NEW, out / fn ),
-           ( ALT1, out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
-           ( MD, out / fn.replace( '.ncmat', '_md300K.ncmat' ) ),
-           ( DFPT, out / fn.replace( '.ncmat', '_dfpt.ncmat' ) ) )
-    return tuple( x for x in fs if x[1].exists() )
-
-def have_dfpt():
-    return ( matutils.subdir( 'output' ) / 'dfpt.json' ).exists()
+    return ( ( OLD, matutils.subdir( 'input' ) / fn ),
+             ( NEW, out / fn ),
+             ( SCALED, out / fn.replace( '.ncmat', '_tascaled.ncmat' ) ),
+             ( ALT1, out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ),
+             ( MD, out / fn.replace( '.ncmat', '_md300K.ncmat' ) ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -333,6 +329,7 @@ def plot_vdos( plt ):
     Ev, va = read_curves( 'mlip_md300K' )
     old = matutils.subdir( 'input' ) / fn
     prop = files()[2][1]
+    scaled = files()[3][1]
     fr = produce.fractions
     n = len( elements ) + 1
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.0 * n ), sharex = True,
@@ -345,6 +342,8 @@ def plot_vdos( plt ):
                 ( ALT1, ( E, ph[e] ) ),
                 ( NEW,
                   compare.full_vdos( prop, e ) ),
+                ( SCALED,
+                  compare.full_vdos( scaled, e ) ),
                 ( ALT2,
                   ( Em, mp[e] ) ),
                 ( MD, ( Et, td[e] ) ),
@@ -539,21 +538,20 @@ def mapped_energy():
     return f
 
 def calculated_bands():
-    # {label: bands (see phonons.bands)}: phonondb, its branches mapped as
-    # the proposed curves, the MD at 300K and the own DFPT.
+    # {label: bands (see phonons.bands)}: the own DFPT (proposed), phonondb
+    # with its branches mapped as the scaled curves, phonondb, the MD at
+    # 300K.
     pdb = produce.phonopy_results()['bands']
     f = mapped_energy()
     mapped = { k : { **v, 'branches' : [ [ round( float( x ), 3 )
                                            for x in f( np.array( b ) ) ]
                                          for b in v['branches'] ] }
                for k, v in pdb.items() }
-    out = { NEW : mapped, ALT1 : pdb }
+    out = { NEW : dfpt_results()['bands'], SCALED : mapped, ALT1 : pdb }
     md = json.loads( ( matutils.subdir( 'output' ) / 'mlip.json'
                      ).read_text() )['md_300K']
     if 'bands' in md:
         out[MD] = md['bands']
-    if have_dfpt():
-        out[DFPT] = dfpt_results()['bands']
     return out
 
 def measured_dispersion():
@@ -586,8 +584,9 @@ def measured_dispersion():
              ( 'Wehinger 2016, IXS 20K', t20 ) ]
 
 def plot_dispersion( plt ):
-    # Branches of phonondb, of the proposed mapping of it, of the MD at 300K
-    # (effective harmonic) and of the own DFPT against the measured ones,
+    # Branches of the own DFPT (proposed), of phonondb and its scaled
+    # mapping, of the MD at 300K (effective harmonic) against the measured
+    # ones,
     # all energies (top) and the low ones (bottom).
     calc = calculated_bands()
     meas = measured_dispersion()
@@ -616,15 +615,15 @@ def plot_dispersion( plt ):
                       fontsize = 6, loc = 'upper left' )
     plots.save( fig, 'dispersion.svg' )
     # elastic constants (rho v^2, GPa) of the acoustic modes near Gamma
-    el = { NEW : { k : [ x * produce.ta_scale()**2 for x in v ] for k, v in
-                   produce.phonopy_results()['elastic_GPa']['0.01'].items() },
+    el = { NEW : dfpt_results()['elastic_GPa']['0.01'],
+           SCALED : { k : [ x * produce.ta_scale()**2 for x in v ] for k, v
+                      in produce.phonopy_results()['elastic_GPa']['0.01']
+                      .items() },
            ALT1 : produce.phonopy_results()['elastic_GPa']['0.01'] }
     md = json.loads( ( matutils.subdir( 'output' ) / 'mlip.json'
                      ).read_text() )['md_300K']
     if 'elastic_GPa' in md:
         el[MD] = md['elastic_GPa']['0.01']
-    if have_dfpt():
-        el[DFPT] = dfpt_results()['elastic_GPa']['0.01']
     for d, m in rutile.elastic_measured.items():
         print( f'rho v^2 [{d}] (GPa): measured ' + '/'.join(
             f'{x:.0f}' for x in m ) + '; ' + ', '.join(
@@ -760,10 +759,40 @@ def porto_raman():
     return { r['symmetry'] : int( r['TiO2'] )
              for r in rows( 'porto1967_table1.csv' ) }
 
-def gamma_modes():
-    # The optical modes at Gamma of phonondb (TO, no LO-TO splitting at
-    # q=0), also as mapped by the proposed curves, and the measured ones.
+def dfpt_gamma():
+    # Optical modes at Gamma of the own DFPT (TO, without the non-analytic
+    # term): [(label, meV)], from the force constants in output/.
+    import pathlib
+    import tarfile
+    import tempfile
+
+    import dft
+
     from ncdataprep import phonons
+    with tempfile.TemporaryDirectory() as tmp:
+        d = pathlib.Path( tmp )
+        ( d / 'nonac' ).mkdir()
+        with tarfile.open( matutils.subdir( 'output' ) / 'dfpt_fc.tar.xz'
+                           ) as tf:
+            for m, dest in ( ( 'x.fc', 'x.fc' ), ( 'x_nonac.fc',
+                                                   'nonac/x.fc' ),
+                             ( 'scf.in', 'scf.in' ) ):
+                ( d / dest ).write_bytes( tf.extractfile( m ).read() )
+        ph, _ = dft.load( d )
+    ph.nac_params = None
+    ph.run_irreps( [ 0, 0, 0 ] )
+    ir = ph.irreps
+    return [ ( lbl, 1e3 * phonons.THZ2EV * float( ir.frequencies[b[0]] ) )
+             for b, lbl in zip( ir.band_indices, ir._ir_labels, strict = True )
+             if lbl ]
+
+def gamma_modes():
+    # The optical modes at Gamma of the own DFPT and of phonondb (TO, no
+    # LO-TO splitting at q=0), also as mapped by the scaled curves, and the
+    # measured ones.
+    from ncdataprep import phonons
+    print( 'Gamma, own DFPT [meV]: ' + ', '.join(
+        f'{lbl} {e:.2f}' for lbl, e in dfpt_gamma() ) )
     mapped = mapped_energy()
     ph = phonons.load( matutils.subdir( 'input' )
                        / 'phonondb_mp-2657_phonopy_params.yaml.xz' )
@@ -830,9 +859,11 @@ def sound_velocities():
 
 def print_velocities():
     # Measured sound velocities against those of the acoustic branches of
-    # phonondb near Gamma (rho v^2 at xi=0.01, sorted per direction), also
-    # with the energy map of the proposed curves (x1.5 there).
+    # the own DFPT and phonondb near Gamma (rho v^2 at xi=0.01, sorted per
+    # direction), also with the energy map of the scaled curves (x1.5
+    # there).
     el = produce.phonopy_results()['elastic_GPa']['0.01']
+    ed = dfpt_results()['elastic_GPa']['0.01']
     s = produce.ta_scale()
     keys = { 'Gamma-X' : '100', 'Gamma-M' : '110', 'Gamma-Z' : '001' }
     vs = sound_velocities()
@@ -842,9 +873,10 @@ def print_velocities():
         if d == 'Gamma-Z':
             meas.insert( 0, meas[0] )
         print( f'Sound velocities along {d}: ' + ', '.join(
-            f'{b} {v:.0f} m/s (phonondb {math.sqrt( x / c ):.2f}, mapped '
-            f'{s * math.sqrt( x / c ):.2f} times)'
-            for ( c, v, b ), x in zip( meas, calc, strict = True ) ) )
+            f'{b} {v:.0f} m/s (DFPT {math.sqrt( y / c ):.2f}, phonondb '
+            f'{math.sqrt( x / c ):.2f}, mapped {s * math.sqrt( x / c ):.2f}'
+            ' times)' for ( c, v, b ), x, y in zip(
+                meas, calc, sorted( ed[k] ), strict = True ) ) )
 
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
@@ -1093,10 +1125,43 @@ def export_dispersion():
         stated_at = f'https://mdr.nims.go.jp/datasets/{uuid}',
         calculated = True )
 
-def export_mapped():
-    # The branches of phonondb with the energy map of the proposed curves.
+OWN = { 'authors' : [ 'NCrystal developers' ], 'title' : 'Phonons of rutile,'
+        f' DFPT calculation for {fn}', 'publication' : 'ncrystal-dataprep'
+        ' (materials/TiO2_sg136_Rutile)', 'year' : 2026,
+        'url' : 'https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/'
+        'materials/TiO2_sg136_Rutile/README.md#own-calculation' }
+
+def export_dfpt():
+    # The branches of the own DFPT, behind the proposed curves.
+    d = dfpt_results()
+    s = d['dft']
     series = []
-    for d, b in calculated_bands()[NEW].items():
+    for name, b in d['bands'].items():
+        series += [ { 'direction' : name, 'xi' : b['xi'],
+                      'energy_meV' : [ x + 0.0 for x in br ] }
+                    for br in b['branches'] ]
+    compare.export_literature(
+        'ncrystal_dataprep_dfpt_tio2', OWN, 'Phonon branches of rutile'
+        ' calculated with phonopy from the force constants of a DFPT'
+        f' calculation (Quantum ESPRESSO, {s["functional"]}, GBRV ultrasoft'
+        f' pseudopotentials, cell relaxed in {s["functional"]}: a ='
+        f' {s["a"]:.4f}, c = {s["c"]:.4f} Aa, force constants from a'
+        f' {"x".join( str( n ) for n in s["qgrid"] )} q-point grid, with the'
+        ' non-analytic term from the calculated Born charges and dielectric'
+        f' tensor), the calculation behind the VDOS of {fn}. How it was'
+        ' done: the section Own calculation of the reference. Along'
+        ' Gamma-X, Gamma-M, Gamma-Z and M-A (reciprocal units of the'
+        ' tetragonal cell), xi in steps of 0.01, one series per branch,'
+        ' followed through crossings by the overlap of the eigenvectors at'
+        ' neighbouring wave vectors.', 'dispersion', series,
+        terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep',
+        calculated = True )
+
+def export_mapped():
+    # The branches of phonondb with the energy map of the scaled curves.
+    series = []
+    for d, b in calculated_bands()[SCALED].items():
         series += [ { 'direction' : d, 'xi' : b['xi'],
                       'energy_meV' : [ x + 0.0 for x in br ] }
                     for br in b['branches'] ]
@@ -1106,7 +1171,8 @@ def export_mapped():
         f'togo_phonondb_mp{mpid}_tio2_ta_scaled', refs['togo'], 'The'
         f' phonon branches of togo_phonondb_mp{mpid}_tio2 (phonondb,'
         ' PBEsol) with the map of phonon energies which turns the phonon'
-        ' spectra of phonondb into those of TiO2_sg136_Rutile.ncmat: energies'
+        ' spectra of phonondb into those of TiO2_sg136_Rutile_tascaled.ncmat:'
+        ' energies'
         f' E below {1e3 * produce.e1:g} meV become {s:g} E, linearly to no'
         f' change at {e2:.1f} meV, and higher ones are kept (as are the'
         ' imaginary ones, given as negative). The factor is the mean ratio'
@@ -1121,11 +1187,8 @@ def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the data files of the other
     # candidates.
-    compare.export_validation( fn, validation if have_dfpt() else re.sub(
-        r'\[\[datafile\]\]\nfile = "[^"]*_dfpt.ncmat".*?\n\n', '',
-        validation, flags = re.S ) )
-    for f in ( '_dfpt', '_unscaled', '_md300K' ) if have_dfpt() else (
-            '_unscaled', '_md300K' ):
+    compare.export_validation( fn, validation )
+    for f in ( '_tascaled', '_unscaled', '_md300K' ):
         compare.export_datafile( fn.replace( '.ncmat', f'{f}.ncmat' ) )
     export_msd()
     export_uij()
@@ -1133,6 +1196,7 @@ def datalib():
     export_dispersion()
     export_zone_centre()
     export_mapped()
+    export_dfpt()
 
 ends = ', '.join( f'"{d}" = [{", ".join( f"{x:g}" for x in e )}]'
                   for d, e in direction_vectors.items() )
@@ -1144,18 +1208,23 @@ validation = f"""\
 # sections of rutile (EXFOR).
 
 [[datafile]]
-file = "{fn.replace( '.ncmat', '_dfpt.ncmat' )}"
-label = "DFPT (LDA)"
-reason = "DFPTREASON"
+file = "{fn.replace( '.ncmat', '_tascaled.ncmat' )}"
+label = "phonondb, TA x1.5"
+reason = "The phonon spectra of phonondb (PBEsol, mp-{mpid}) with the \
+transverse acoustic energies scaled up by 1.50, to the energies measured at \
+X and Z, and the scaling tapered to fit the measured entropy at 298.15K: \
+the displacements of Ti agree with the measured ones, but those of O are 2 \
+to 25% below them, and the sound velocities are 1.45 to 2.4 times those \
+from the elastic constants."
 extra = true
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_unscaled.ncmat' )}"
 label = "phonondb, unscaled"
-reason = "The phonon spectra of phonondb (PBEsol, mp-{mpid}) before the \
-transverse acoustic energies are scaled up for {fn}: the \
-displacements of Ti are twice those measured, and the heat capacity is 10% \
-above the measured one at 100K."
+reason = "The phonon spectra of phonondb (PBEsol, mp-{mpid}): the \
+transverse acoustic modes are too soft, so the displacements of Ti are \
+twice those measured, and the heat capacity is 10% above the measured one \
+at 100K."
 extra = true
 
 [[datafile]]
@@ -1175,10 +1244,11 @@ title = "heat capacity"
 cfg = [""]
 comment = "Cv of the phonon spectra against the measured Cp. Cv should lie \
 below Cp by the thermal expansion term, 0.4% at 110K and 1.1% at 300K (Kirby \
-1967). {fn} is 6% below the measurement of Mitsuhashi and Takahashi at 80K \
-and 2 to 2.5% above it from 160 to 300K, where they state a reproducibility \
-of 0.5% (below 130K their values are 1 to 2% above older calorimetry). \
-NIST-JANAF agrees with them within 0.7% from 200 to 1100K."
+1967). {fn} is 3.7% above the measurement of Mitsuhashi and Takahashi at \
+80K, 3.1% at 100K and 1.4% at 300K, so 2.5 to 4% above the Cv this implies \
+from 80 to 300K, and 1.6% at 550K. They state a reproducibility of 0.5% \
+(below 130K their values are 1 to 2% above older calorimetry). NIST-JANAF \
+agrees with them within 0.7% from 200 to 1100K."
 xmin = 20
 xmax = 600
 
@@ -1196,10 +1266,9 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of NIST-JANAF (from calorimetry). The upper end of the \
-scaling of the transverse acoustic energies in {fn} was fitted to it at \
-298.15K, so only the other temperatures test it: 10% low at 100K, 1.7% low \
-at 200K, within 1.1% from 300 to 1500K."
+comment = "Entropy of NIST-JANAF (from calorimetry). {fn} is 7.7% above it \
+at 100K, 3.5% at 298.15K and within 2.2% from 500 to 1500K: the entropy \
+implies phonon energies 1 to 2.5% above those of {fn}."
 xmin = 50
 xmax = 1500
 
@@ -1213,11 +1282,14 @@ kind = "msd"
 title = "displacements of Ti"
 cfg = [""]
 comment = "Ueq of Ti from diffraction, 0.0052 (Burdett et al.) to 0.0066 \
-Aa^2 (Seki et al.) at room temperature. {fn} is within 1% of Howard et al. \
-and Swope et al., and 2 to 8% above Seki et al. from 520 to 1280K. The value \
-of Burdett et al. at 15K is below the zero-point motion of all calculations \
-(0.0018 Aa^2 or more): Ti scatters neutrons weakly. Harmonic calculations \
-without scaling give about twice the measured values."
+Aa^2 (Seki et al.) at room temperature. {fn} is 20% above Howard et al. \
+and Swope et al., and 24 to 31% above Seki et al. from 520 to 1280K: its \
+transverse acoustic energies are 10 to 23% below those measured at 300K \
+(phonon dispersion), and these modes set the displacements of Ti (raising \
+them by 1.5 in the phonondb curves halves them). The value of Burdett et al. \
+at 15K is below the zero-point motion of all calculations (0.0018 Aa^2 or \
+more): Ti scatters neutrons weakly. The PBEsol calculation of phonondb gives \
+about twice the measured values."
 xmin = 5
 xmax = 1300
 
@@ -1242,11 +1314,13 @@ kind = "msd"
 title = "displacements of O"
 cfg = [""]
 comment = "Ueq of O from diffraction, 0.0046 (Howard et al.) to 0.0054 Aa^2 \
-(Seki et al.) at room temperature. {fn} is 2 to 16% below these, and 16 to \
-25% below Seki et al. from 520 to 1280K, where the unscaled phonondb curves \
-agree within 10%. O gives most of the Bragg intensities at short \
-wavelengths: the spread of its measured values, about 10%, makes them \
-uncertain by about 7% at 0.5 Aa."
+(Seki et al.) at room temperature. {fn} is between these (11% above Howard \
+et al., 4% below Seki et al.), equal to Burdett et al. at 15K, and 3 to 12% \
+below Seki et al. from 520 to 1280K. O gives most of the Bragg intensities \
+at short wavelengths: those of {fn} are 2.0% below those of the mean \
+measured displacements at 0.5 Aa and 1.2% below at 1 Aa, while the spread \
+of the measured values of O, about 10%, makes them uncertain by about 7% at \
+0.5 Aa."
 xmin = 5
 xmax = 1300
 
@@ -1271,12 +1345,11 @@ kind = "uij"
 title = "anisotropic displacements of Ti"
 cfg = [""]
 comment = "U11 (= U22), U33 and U12 of Ti at 0,0,0 from diffraction. {fn} \
-takes the shape from phonondb (U33/U11 = 0.60) and scales it to the \
-displacements of its phonon spectrum: at 295K it gives U11, U33 = 0.0070, \
-0.0042 Aa^2, against 0.0055 to 0.0075 and 0.0045 to 0.0050 measured (U33/U11 \
-from 0.66 to 0.82), and at 1280K 0.0291, 0.0173 against 0.0266, 0.0184 (Seki \
-et al.). U12 is small: -0.0002 Aa^2 at 295K, against -0.0001 to -0.0004 \
-measured."
+takes the shape from the calculation of its phonon spectrum (U33/U11 = \
+0.65): at 295K it gives U11, U33, U12 = 0.0083, 0.0054, -0.0004 Aa^2, \
+against 0.0055 to 0.0075, 0.0045 to 0.0050 and -0.0001 to -0.0004 measured \
+(U33/U11 from 0.66 to 0.82), and at 1280K 0.0348, 0.0224 against 0.0266, \
+0.0184 (Seki et al.)."
 xmin = 5
 xmax = 1300
 max_shown = 15
@@ -1300,9 +1373,9 @@ kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
 comment = "U11 (= U22), U33 and U12 of O at x,x,0 from diffraction. At 295K \
-{fn} gives U11, U33, U12 = 0.0049, 0.0039, -0.0020 Aa^2, against 0.0052 to \
+{fn} gives U11, U33, U12 = 0.0056, 0.0044, -0.0023 Aa^2, against 0.0052 to \
 0.0060, 0.0035 to 0.0047 and -0.0016 to -0.0020 measured, and at 1280K \
-0.0176, 0.0142, -0.0072 against 0.0237, 0.0182, -0.0086 (Seki et al., \
+0.0206, 0.0162, -0.0087 against 0.0237, 0.0182, -0.0086 (Seki et al., \
 X-ray)."
 xmin = 5
 xmax = 1300
@@ -1330,8 +1403,8 @@ no_data_reason = "The measured spectrum of rutile (Lan et al. 2015, 300 and \
 1373K) is neutron-weighted, which these plots cannot show for a compound."
 comment = "The measured neutron-weighted spectrum (Lan et al. 2015, 300K) \
 has its first peak, of the transverse acoustic modes, at 14 meV. {fn} puts \
-it at 17 meV, harmonic calculations without scaling at 10 to 10.5 meV. The \
-measured branches are in the phonon dispersion plot."
+it at 12 meV, the PBEsol calculation of phonondb at 10.5 meV. The measured \
+branches are in the phonon dispersion plot."
 
 [[plot]]
 kind = "dispersion"
@@ -1339,22 +1412,22 @@ title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-M", "Gamma-Z", "M-A"]
 direction_vectors = {{ {ends} }}
 comment = "Measured at 300K (neutrons, all branches) and at 295, 100 and 20K \
-(X-rays, the transverse acoustic modes), against the branches of phonondb \
-(mp-{mpid}, PBEsol) behind the unscaled curves, and the same branches with \
-the map of energies that gives the spectra of {fn}. The map brings the \
-energies at X and Z to the measured ones, but keeps the dip of the soft \
-branch near (1/2,1/2,1/4) (M-A at xi 0.25), which phonondb puts near 0 meV \
-and the measurements at 9 to 11 meV: an anharmonic mode, stiffening with \
-temperature. At the zone centre (start of the path), neutron and Raman \
-energies agree within 1%. The map raises B1u to 14.2 meV (measured 14.0) \
-and B1g to 21.7 meV (17.6), while A2u (TO) and Eu (TO) stay at 11.6 and \
-17.2 meV (21.4 and 23.4). Above 44 meV the energies of phonondb are kept: \
-Eg within 1%, A1g and B2g 3% low. Sound velocities from the elastic \
-constants (short lines): the phonondb branches are within 5% of them, \
-except two transverse modes polarised in the plane, 12% (along [100]) and \
-58% (along [110]) faster. The map makes all of them 1.45 to 2.4 times too \
-fast. xi is along the reciprocal vectors of the tetragonal cell, from Gamma \
-(from M along M-A)."
+(X-rays, the transverse acoustic modes), against the branches of the DFPT \
+calculation behind {fn}, of phonondb (mp-{mpid}, PBEsol) and of phonondb \
+with the map of energies of {fn.replace( '.ncmat', '_tascaled.ncmat' )}. \
+The transverse acoustic energies of {fn} are too low: at the zone boundary \
+10% (X) and 21% (Z) below the neutron energies at 300K, and 7% at Z and 6% \
+at (1/2,1/2,1/4) (M-A at xi 0.25) below the X-ray energies at 20K. These \
+modes are anharmonic and stiffen with temperature, which a harmonic \
+calculation cannot follow. At the zone centre (start of the path) the \
+Raman-active modes are within 6% (B1g, Eg, A1g, B2g at 16.6, 57.6, 75.9 \
+and 101.6 meV against 17.7, 55.4, 75.9 and 102.4), while the polar modes \
+A2u (TO) and Eu (TO) are 25 and 30% low (16.0 and 16.5 meV against 21.4 \
+and 23.4) and B1u 12% low (12.3 against 14.0). Sound velocities from the \
+elastic constants (short lines): those of {fn} are 1 to 8% faster, except \
+two transverse modes polarised in the plane, 15% (along [100]) and 29% \
+(along [110]) faster. xi is along the reciprocal vectors of the tetragonal \
+cell, from Gamma (from M along M-A)."
 
 [[plot.data]]
 literature = "traylor1971_tio2"
@@ -1370,13 +1443,21 @@ literature = "porto1967_tio2"
 literature = "wachtman1962_tio2"
 
 [[plot.data]]
+literature = "ncrystal_dataprep_dfpt_tio2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is 0.31 meV, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
 literature = "togo_phonondb_mp{mpid}_tio2_ta_scaled"
 line = true
 line_reason = "The branches of togo_phonondb_mp{mpid}_tio2 with the map \
 of energies, whose kinks give second differences along a branch of up to \
 0.9 meV (2.0 meV along M-A, at the dip), and the curves were checked by \
 eye."
-vdos_of_cfg = ""
+vdos_of_datafile = "{fn.replace( '.ncmat', '_tascaled.ncmat' )}"
 
 [[plot.data]]
 literature = "togo_phonondb_mp{mpid}_tio2"
@@ -1386,6 +1467,7 @@ crossings by eigenvector overlap: the largest second difference along a \
 branch is 0.45 meV, except 1.5 meV along M-A, where the lowest branch dips \
 to imaginary energies near xi 0.3, and the curves were checked by eye."
 vdos_of_datafile = "{fn.replace( '.ncmat', '_unscaled.ncmat' )}"
+extra = true
 """
 
 def plot_ins( plt ):
@@ -1398,6 +1480,9 @@ def plot_ins( plt ):
     inp, out = matutils.subdir( 'input' ), matutils.subdir( 'output' )
     cs = ( ( OLD, { e : compare.full_vdos( inp / fn, e ) for e in elements } ),
            ( NEW, { e : compare.full_vdos( out / fn, e ) for e in elements } ),
+           ( SCALED, { e : compare.full_vdos(
+               out / fn.replace( '.ncmat', '_tascaled.ncmat' ), e )
+                       for e in elements } ),
            ( ALT1, { e : ( E1, ph[e] ) for e in elements } ),
            ( ALT2, { e : ( Em, mp[e] ) for e in elements } ),
            *( ( lb, { e : ( E, g[e] ) for e in elements } ) for lb, ( E, g )

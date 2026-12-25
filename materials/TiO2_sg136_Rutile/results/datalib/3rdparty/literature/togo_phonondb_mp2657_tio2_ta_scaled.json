@@ -7,7 +7,7 @@
   "year": 2023,
   "doi": "10.7566/JPSJ.92.012001"
  },
- "origin": "The phonon branches of togo_phonondb_mp2657_tio2 (phonondb, PBEsol) with the map of phonon energies which turns the phonon spectra of phonondb into those of TiO2_sg136_Rutile.ncmat: energies E below 11 meV become 1.5 E, linearly to no change at 43.8 meV, and higher ones are kept (as are the imaginary ones, given as negative). The factor is the mean ratio of the measured to the calculated transverse acoustic energies at X and Z (Traylor et al. 1971), and the upper end was fitted to the entropy of NIST-JANAF at 298.15 K.",
+ "origin": "The phonon branches of togo_phonondb_mp2657_tio2 (phonondb, PBEsol) with the map of phonon energies which turns the phonon spectra of phonondb into those of TiO2_sg136_Rutile_tascaled.ncmat: energies E below 11 meV become 1.5 E, linearly to no change at 43.8 meV, and higher ones are kept (as are the imaginary ones, given as negative). The factor is the mean ratio of the measured to the calculated transverse acoustic energies at X and Z (Traylor et al. 1971), and the upper end was fitted to the entropy of NIST-JANAF at 298.15 K.",
  "terms": "CC-BY-4.0",
  "licence_stated_at": "https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388",
  "quantity": "dispersion",

@@ -1,0 +1,119 @@
+NCMAT v8
+#
+# Rutile (TiO2, titanium dioxide, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 2130K (NIST-JANAF).
+#
+# Structure converted from:
+#
+#    "Polyhedral thermal expansion in the TiO2 polymorphs: Refinement of the
+#     crystal structure of rutile and brookite at high temperature"
+#    Meagher, E. P. and Lager, G. A. [The Canadian Mineralogist 17, 1979]
+#    (sample at 25C)
+#    Crystallography Open Database entry 9004141
+#    https://www.crystallography.net/cod/9004141.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9001681.html
+#    https://www.crystallography.net/cod/9007531.html
+#    https://www.materialsproject.org/materials/mp-2657
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2657 in phonondb [2]. The calculated transverse acoustic
+# (TA) modes are too soft: at the zone boundary (X and Z) they are on
+# average 1.50 times below those measured at 300K [3], as expected for
+# these strongly anharmonic modes [4]. Phonon energies below 11meV (the TA
+# modes) are therefore scaled up by 1.50, tapering linearly to no change at
+# 43.8meV, where the taper is chosen to reproduce the measured entropy at
+# 298.15K [5]. From 100 to 1000K the entropy then implies phonon energies
+# within 1.3% of the curves (instead of up to 8% higher), and the
+# mean squared displacements at 293K are 0.0060Aa^2 (Ti) and 0.0045Aa^2 (O)
+# (instead of 0.0119Aa^2 and 0.0053Aa^2). Neutron diffraction [6] gives
+# 0.0061Aa^2 and 0.0046Aa^2.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
+#       (mp-2657):
+#     https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+#  [3]: Traylor, J. G., Smith, H. G., Nicklow, R. M. and Wilkinson, M. K.,
+#       "Lattice Dynamics of Rutile", Physical Review B 3 (1971) 3457,
+#       https://doi.org/10.1103/PhysRevB.3.3457
+#  [4]: Lan, T. et al., "Phonon quarticity induced by changes in phonon-
+#       tracked hybridization during lattice expansion and its stabilization
+#       of rutile TiO2", Physical Review B 92 (2015) 054304,
+#       https://doi.org/10.1103/PhysRevB.92.054304
+#  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-043,
+#       https://doi.org/10.18434/T42S31
+#  [6]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+#       thermal parameters for rutile and anatase", Acta Crystallographica B
+#       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
+# current version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+@CELL
+  lengths 4.593 !! 2.959
+  angles 90 90 90
+@SPACEGROUP
+  136
+@ATOMSITES
+  O .3051 .3051 0 uij 0.005548 0.005548 0.004483 -0.002258 0 0
+  Ti 0 0 0 uij 0.01357 0.01357 0.008092 -0.0004298 0 0
+@DYNINFO
+  element O
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.003 0.099994871794872
+  vdos_density .00023129 .00030939 .00040251 .00051159 .00064661 .00078475
+     .00092563 .001165 .0014295 .0017197 .0019545 .0021763 .0023865 .0026032
+     .0027954 .0029425 .0031251 .0033254 .0035485 .0038327 .0041341 .0044425
+     .0046778 .0049548 .0054023 .0060403 .0070455 .0090369 .012338 .013869 .013268
+     .013734 .014354 .015239 .017013 .019062 .021388 .024468 .032608 .045024
+     .055486 .065864 .076836 .089275 .10333 .12105 .14494 .19335 .30341 .39411
+     .39268 .39923 .32607 .24965 .24267 .27156 .26244 .25347 .258 .2611 .25928
+     .23912 .23169 .2379 .27432 .33335 .38285 .43161 .43575 .42393 .40864 .38153
+     .35811 .35168 .29043 .21146 .2147 .23938 .25559 .27371 .28191 .29819 .28408
+     .24814 .25511 .29555 .31749 .3373 .35027 .36068 .38158 .33364 .26193 .22641
+     .21376 .21315 .20135 .19555 .18807 .14805 .1212 .10705 .10175 .11486 .18378
+     .41657 1 .83091 .41104 .43981 .61733 .63118 .37097 .18427 .14461 .1541 .16436
+     .17231 .18054 .18965 .19979 .21087 .22331 .23908 .2489 .22181 .19631 .1848
+     .17756 .18416 .19214 .17816 .15783 .13968 .12313 .10942 .098493 .089629
+     .082258 .075964 .070321 .06176 .034146 .0071848 .00011156 4.7771e-08
+     4.4367e-13 8.2549e-20 2.9736e-28 2.0361e-38 2.6208e-50 6.3058e-64 3.3368e-56
+     1.4088e-43 1.129e-32 1.7395e-23 5.2679e-16 3.2473e-10 4.3415e-06 .0014504
+     .020398 .061384 .085862 .094626 .10446 .1168 .1342 .1598 .18514 .18612 .16276
+     .15064 .14566 .1434 .14262 .14268 .14319 .14387 .14444 .14458 .14349 .14152
+     .14103 .1426 .14707 .15697 .17172 .17843 .18343 .18737 .18209 .13939 .10579
+     .053272 .0042333 1.569e-05 0
+@DYNINFO
+  element Ti
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.003 0.099494845360825
+  vdos_density .0075041 .0099889 .012896 .016254 .020731 .026219 .032881 .048257
+     .067997 .092921 .11989 .15076 .1874 .23046 .26956 .29995 .33218 .3698 .41776
+     .49402 .56662 .61508 .63909 .65242 .65517 .6859 .74902 .88747 1 .92133 .89425
+     .86188 .6211 .26998 .14421 .14249 .15094 .15711 .16438 .1751 .1815 .1926
+     .20514 .21834 .23247 .24901 .27497 .31264 .39055 .44151 .41163 .39927 .3479
+     .27851 .25688 .27378 .30441 .31089 .31328 .32216 .33121 .33735 .33432 .33898
+     .34309 .33937 .33179 .33276 .319 .339 .37145 .33365 .27948 .25623 .24665
+     .25247 .29691 .34794 .35156 .37154 .38374 .3751 .33564 .26868 .23596 .21325
+     .17716 .15416 .15459 .1517 .15038 .14667 .15376 .16036 .17638 .20146 .22005
+     .24254 .25509 .22277 .1997 .18797 .1829 .18892 .20971 .24222 .27591 .23289
+     .2217 .24667 .22325 .19962 .1989 .20269 .20756 .2137 .22083 .22859 .23676
+     .24544 .25497 .26628 .275 .24388 .20097 .12497 .07191 .052258 .04178 .036335
+     .034848 .029287 .02217 .016849 .013252 .010817 .0089874 .0074648 .0061127
+     .0048504 .0035978 .002223 .00084202 .00010914 1.1178e-06 3.6203e-10
+     2.7526e-15 4.3918e-22 1.3966e-30 8.6074e-41 1.0123e-52 2.2493e-66 2.097e-58
+     1.0284e-45 9.7984e-35 1.846e-25 7.0302e-18 5.5912e-12 9.8387e-08 4.4164e-05
+     .00086029 .0034529 .0069607 .010495 .014501 .019214 .02516 .032518 .038785
+     .041124 .041546 .042922 .044757 .046625 .048354 .049824 .050957 .051726
+     .052061 .051598 .049077 .044596 .041473 .039697 .038922 .039192 .041013
+     .045166 .049581 .05171 .049684 .033479 .020294 .0066339 .00023951 0
