@@ -1,27 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Lithium nitride (Li3N): heat capacity from 5 to 350 K and thermochemical properties to 1086 K, Osborne Flotow",
-   "publication": "Osborne and Flotow, J. Chem. Thermodyn. 10 (1978) 675, doi:10.1016/0021-9614(78)90109-X",
-   "need": "measured low temperature heat capacity of Li3N, to check the VDOS curves below 298K"
-  },
-  {
-   "search": "Is there an N3− ion in the crystal structure of the ionic conductor lithium nitride (Li3N)?, Schulz Schwarz",
-   "publication": "H. Schulz, K. H. Schwarz, Acta Cryst. A 34 (1978) 999, doi:10.1107/S0567739478002041",
-   "need": "displacements of Li and N at room temperature, better than the 18 reflections of Kawada et al. 1986"
-  },
-  {
-   "search": "CRC Handbook of Chemistry and Physics, lithium nitride",
-   "publication": "CRC Handbook of Chemistry and Physics, physical constants of inorganic compounds (edition quoted by WebElements)",
-   "need": "melting point of Li3N (813C, 1086K), used for the phase range, only seen as quoted by WebElements"
-  },
-  {
-   "search": "Anharmonic lattice dynamics of superionic lithium nitride, Krenzer Kim Tolborg Morgan Walsh",
-   "publication": "G. Krenzer, C.-E. Kim, K. Tolborg, B. J. Morgan, A. Walsh, J. Mater. Chem. A 10 (2022) 2295, doi:10.1039/D1TA07631K",
-   "need": "how the unstable B2g mode (Li2 along c) of harmonic DFT behaves with anharmonicity at room temperature, and any phonon DOS or msd of Li and N, to judge the VDOS curves (Li msd twice the measured one) and the uij of Li2. Licensed CC BY, but the full text could not be fetched here",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Li3N: old curves kept, no uij (phonondb unstable), mp-2251 dropped."
  ]

@@ -78,7 +78,7 @@ The phonopy column (mesh 25x25x25) is not converged: extrapolated in
 ![msd](results/plots/msd.svg)
 
 No measured displacements could be read (the neutron study of Forsyth et
-al. 1989 is in open.json). The curves are kept.
+al. 1989 was not read). The curves are kept.
 `output/SrF2_sg225_StrontiumFluoride.ncmat` has the phonondb curves
 instead, for comparison.
 

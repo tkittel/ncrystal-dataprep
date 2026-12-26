@@ -230,7 +230,7 @@ Validation data for ncrystal-datalib: the phonondb VDOS curves
 
 - VDOS of Bose et al. (file) or of phonondb: decision for the maintainer.
   The measured Ueq of Maslen et al. do not decide (Y favours the file, O
-  phonondb). A calorimetric S(298K) would settle it (open.json).
+  phonondb). A calorimetric S(298K) would settle it (not asked for).
   The measured neutron-weighted VDOS of Bose et al. (Fig. 2 only) could
   be digitised, but it mostly shows O, where the candidates differ less.
 - uij shapes from phonondb (used, as for the whole series) or the

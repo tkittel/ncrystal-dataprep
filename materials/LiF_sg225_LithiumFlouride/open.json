@@ -1,52 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "An X-ray determination of the thermal parameters for LiF, Howard Khadake",
-   "publication": "C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296, doi:10.1107/S0567739474000623",
-   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower) This paper fits X-ray data of LiF with B 1.011 (Li) and 0.683 (F) Aa^2, i.e. msd 0.0128 and 0.0087 Aa^2 (temperature not in the abstract, presumably room temperature)."
-  },
-  {
-   "search": "Reinvestigation of the bound coherent neutron scattering lengths of lithium and its isotopes using neutron Bragg powder diffraction and neutron interferometry, Gehlhaar Fischer Lemmel Brix Kautenburger Hansen Peterson Kohlmann",
-   "publication": "F. Gehlhaar, H. E. Fischer, H. Lemmel, K. Brix, R. Kautenburger, T. C. Hansen, V. K. Peterson and H. Kohlmann, J. Phys.: Condens. Matter 37 (2025) 235703, doi:10.1088/1361-648X/add3a6",
-   "need": "any measurement of the Debye-Waller factors (B or msd) of Li and F in LiF at room temperature, e.g. a single crystal X-ray or neutron study: msd to check the VDOS curves (file: Li 0.0120, F 0.0088 Aa^2 at 293K, phonondb 5-13% lower) This paper refines neutron powder diffraction intensities of 6LiF, 7LiF and natural LiF; the abstract does not say whether displacement parameters are given."
-  },
-  {
-   "search": "Straumanis Ievins Karlsons 1939",
-   "publication": "M. Straumanis, A. Ievins, K. Karlsons (1939), as cited in NBS Circular 539, vol. I (LiF section)",
-   "need": "precision cell of LiF (4.0262 Aa at 25C), quoted in the header only via NBS Circular 539: to cite it directly, with its unit"
-  },
-  {
-   "search": "Determination of Crystal Densities by the Temperature of Flotation Method. Density and Lattice Constant of Lithium Fluoride, Hutchison Johnston",
-   "publication": "Hutchison and Johnston, J. Am. Chem. Soc. 62 (1940) 3165, doi:10.1021/ja01868a075",
-   "need": "cell of LiF (4.0255 Aa at 25C, as quoted in NBS Circular 539), which the kX reading of COD 9008667 matches (UPSTREAM_ERRORS.md)"
-  },
-  {
-   "search": "Moeller 1937",
-   "publication": "Moeller (1937), as cited in NBS Circular 539, vol. I (LiF section)",
-   "need": "cell of LiF (4.0286 Aa at 25C), compared only as quoted by NBS"
-  },
-  {
-   "search": "Wyckoff 1963 Crystal Structures",
-   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008667)",
-   "need": "the LiF cell of the book (4.0173) and its unit: a kX value taken as Aa, as listed in UPSTREAM_ERRORS.md? The book was not checked"
-  },
-  {
-   "search": "The Slow Neutron Cross Sections of Indium, Gold, Silver, Antimony, Lithium, and Mercury as Measured with a Neutron Beam Spectrometer, Havens Rainwater",
-   "publication": "W. W. Havens and J. Rainwater, Phys. Rev. 70 (1946) 154, doi:10.1103/PhysRev.70.154 (EXFOR 11139)",
-   "need": "transmissions of LiF powder in Al used for validation (EXFOR has them digitised from figures, with a less certain cross section scale): sample details, and why the thick and thin samples disagree above 0.5 eV"
-  },
-  {
-   "search": null,
-   "publication": null,
-   "need": "any total cross section measurement of LiF in the thermal range (Li-7 enriched, to see the scattering): a better validation than Havens and Rainwater 1946. Searched in December 2026 (Crossref, OpenAlex): nothing found."
-  },
-  {
-   "search": "Compilation of temperature factors of cubic compounds, Butt Bashir Khan",
-   "publication": "N. M. Butt, J. Bashir and M. N. Khan, Acta Cryst. A49 (1993) 171-174, doi:10.1107/S0108767392006974",
-   "need": "recommended room temperature B of Li and F in LiF (the compilation covers 52 diatomic cubic compounds, X-ray, neutron and gamma-ray), with the measurements behind them: to check the msd of the VDOS curves (file at 293 K: Li 0.0120, F 0.0088 Aa^2, phonopy on phonondb mp-1138: 0.0114, 0.0078)",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "LiF, NaF: shell model VDOS fitted to measured dispersion (Dolling 1968, Buyers 1967) in `output/`. NaF: fits entropy within 0.7% (file 2-3% soft), msd 10-13% lower: adopt? LiF: about as good as the file: keep?",
   "LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting (LO up to 80 and 50 meV, the files stop at 76 and 43 meV), with msd 5-12% lower. Switch to them? Both are in `output/` for comparison."

@@ -1,29 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Structural and thermal properties of the monoclinic Lu2SiO5 single crystal: evaluation as a new laser matrix, Cong Zhang Wang Boughton",
-   "publication": "H. Cong, H. Zhang, J. Wang, W. Yu, J. Fan, X. Cheng, S. Sun, J. Zhang, Q. Lu, C. Jiang and R. I. Boughton, Structural and thermal properties of the monoclinic Lu2SiO5 single crystal: evaluation as a new laser matrix, J. Appl. Cryst. 42 (2009) 284-294, https://doi.org/10.1107/S0021889809004269",
-   "need": "The measured specific heat from 293 to 673 K (table or numbers in the text) and the temperature of the 139.54 J/(K mol) of the abstract, to compare with the harmonic Cv of the VDOS (file 145.9, phonondb 144.5 J/(K mol) at 298 K, which can not exceed Cp).",
-   "open_access": false
-  },
-  {
-   "search": null,
-   "publication": null,
-   "need": "Any calorimetric heat capacity of Lu2SiO5 below room temperature (none found on Crossref, and no NIST-JANAF table), to test the low-energy VDOS: harmonic Cv at 100 K is 66.9 J/(K mol) for the file and 63.9 for phonondb."
-  },
-  {
-   "search": "Lu2SiO5 by single-crystal X-ray and neutron diffraction, Gustafsson Klintenberg Derenzo Weber Thomas",
-   "publication": "T. Gustafsson, M. Klintenberg, S. E. Derenzo, M. J. Weber and J. O. Thomas, Lu2SiO5 by single-crystal X-ray and neutron diffraction, Acta Cryst. C 57 (2001) 668-669, https://doi.org/10.1107/S0108270101005352",
-   "need": "The Ueq or uij of its X-ray refinement (COD 2012009 holds only the neutron block) and how extinction and absorption were handled in the neutron refinement (crystal 5.6 x 2.8 x 2.8 mm, small U11 for every site). The neutron Ueq at 293 K agree with phonondb (file 18 to 30% above), the X-ray Ueq of Cong et al. 2009 agree with the file (phonondb 20 to 32% below): this would show which set is biased and so decide between the OCLIMAX curves and phonondb.",
-   "open_access": false
-  },
-  {
-   "search": "Theoretical prediction and experimental determination of the low lattice thermal conductivity of Lu2SiO5, Tian Sun Wang Wang",
-   "publication": "Z. Tian, L. Sun, J. Wang and J. Wang, Theoretical prediction and experimental determination of the low lattice thermal conductivity of Lu2SiO5, J. Eur. Ceram. Soc. 35 (2015) 1923-1932, https://doi.org/10.1016/j.jeurceramsoc.2015.01.001",
-   "need": "Measured sound velocities or elastic moduli of Lu2SiO5 (indexed with sound velocity, elastic constants and Debye temperature: check that they are measured, not calculated) and any measured Cp. The E^2 extension of the file below 4.5 meV is 2.2 times the Debye level of phonondb mp-16969, i.e. a mean sound velocity 23% lower, so a measured one decides between the OCLIMAX curves and phonondb.",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "NCrystal models Lu absorption as 1/v, but the Lu-176 resonance at 0.141 eV makes the measured total cross section of natural Lu 39% larger than NCrystal at 50 meV and 9 times larger at 0.14 eV (EXFOR 21025.004, 14018.002). This also concerns Lu2O3. Should the headers of the Lu files warn about it, or is a non-1/v absorption model wanted in NCrystal?"
  ]

@@ -1,32 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Structural Investigations of Lu2O3 as Single Crystal and Polycrystalline Transparent Ceramic, Guzik Pejchal Yoshikawa Ito Goto Siczek Lis Boulon",
-   "publication": "Guzik et al., Cryst. Growth Des. 14 (2014) 3327-3334, doi:10.1021/cg500225v",
-   "need": "refined coordinates of their single crystals (a=10.364 and 10.403 Aa), to replace the DFT positions"
-  },
-  {
-   "search": "Structure and thermal expansion of Lu2O3 and Yb2O3 up to the melting points, Pavlik Ushakov Navrotsky Benmore Weber",
-   "publication": "A. Pavlik et al., J. Nucl. Mater. 495 (2017) 385, doi:10.1016/j.jnucmat.2017.08.031",
-   "need": "their room temperature cell and positions (COD 1548517, cited by the old file, is their 1123K block, as its CIF says, with negative Uiso)"
-  },
-  {
-   "search": "Brunner Widder 1964 Helvetica Physica Acta",
-   "publication": "J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964) 224, report EIR-123 (1967)",
-   "need": "sample and O subtraction of the total cross sections of Lu from Lu2O3 powders (EXFOR 21025004), used for the header note on the Lu-176 resonance"
-  },
-  {
-   "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
-   "publication": "R. L. Zimmerman, L. Q. Amaral and R. Fulfaro et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5",
-   "need": "sample and O subtraction of the total cross sections of Lu from Lu2O3 powders (EXFOR 30224021), used for the header note on the Lu-176 resonance"
-  },
-  {
-   "search": "The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides, Konings Benes Kovacs Manara Sedmidubsky Gorokhov Iorish Yungman Shenyavskaya Osina",
-   "publication": "R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
-   "need": "Lu2O3 (Table 88 and text): melting point 2762(15) K and absence of a C to B transition (upper limit of the phase in the header), Cp above 298.15 K and S(298.15 K), used by this folder but not among the papers obtained",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Lu2O3: DFT positions until the refined positions of Guzik et al. 2014 (Table 2, two single crystals, with Ueq) are used. The CSD 428012 CIF of Zeler et al. 2014 was dropped by the maintainer (not obtainable, adds little for a cubic structure).",
   "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?",

@@ -1,22 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "An X-ray diffraction and magnetic susceptibility study of TmxY2-xO3, Blanusa Mitric Rodic Szytula Slaski",
-   "publication": "J. Blanusa, M. Mitric, D. Rodic, A. Szytula, M. Slaski, J. Magn. Magn. Mater. 213 (2000) 75, doi:10.1016/S0304-8853(99)00797-0 (COD 1520870)",
-   "need": "cell used (a=10.4908 Aa), taken from COD: temperature, method and quality of the refinement of the x=2 sample, whose positions (Tm(8b)-O 0.03 Aa short) were replaced by DFT ones"
-  },
-  {
-   "search": "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm, Zimmerman Amaral Fulfaro Mattos Abreu Stasiulevicius",
-   "publication": "R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5 (EXFOR 30224013)",
-   "need": "sample, O subtraction and paramagnetic scattering in their analysis of the Tm total cross section, which the header quotes (about 25 barn above the 1/v absorption plus free scattering at 25 meV)"
-  },
-  {
-   "search": "The Thermodynamic Properties of the f-Elements and their Compounds. Part 2. The Lanthanide and Actinide Oxides, Konings Benes Kovacs Manara Sedmidubsky Gorokhov Iorish Yungman Shenyavskaya Osina",
-   "publication": "R. J. M. Konings, O. Benes, A. Kovacs, D. Manara, D. Sedmidubsky, L. Gorokhov, V. S. Iorish, V. Yungman, E. Shenyavskaya and E. Osina, J. Phys. Chem. Ref. Data 43 (2014) 013101, doi:10.1063/1.4825256",
-   "need": "Table 88 and the Tm2O3 section, used in the README and scripts/plots.py but not obtained: C to H transition 2588(30)K, melting 2682K, Cp fit above 298.15K and S(298.15K) 139.7 J/(K mol), and their sources",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Tm2O3: DFT positions (used), or the refined ones of COD 1520870?",
   "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?",

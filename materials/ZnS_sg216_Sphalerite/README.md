@@ -94,8 +94,7 @@ At 298.15K the entropy of the file is 29.70 J/(K mol atoms), of phonondb
 1.4% too soft, phonondb 0.3% too stiff. At higher temperatures both
 become too stiff, as expected from thermal expansion. Cv/Cp-1 at 298K is
 -0.017 (file) and -0.019 (phonondb). The curves are kept. Measured
-Debye-Waller factors (Moss et al. 1980) could not be read
-(open.json).
+Debye-Waller factors (Moss et al. 1980) were not read.
 
 ## Validation
 
@@ -111,7 +110,7 @@ the phonondb VDOS curves.
 ## Open issues
 
 - Measured displacements (Moss, McMullan and Koetzle 1980) to check the
-  msd of the curves (open.json).
+  msd of the curves (not read).
 
 ## References
 

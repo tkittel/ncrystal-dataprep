@@ -1,36 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Anharmonicity of lattice vibrations in zinc by elastic neutron scattering, Merisalo Larsen",
-   "publication": "Merisalo and Larsen, Acta Cryst. A 33 (1977) 351-354, doi:10.1107/S0567739477000965",
-   "need": "neutron U11, U33 of Zn at 295K (U33/U11 2.25-2.55, as quoted by Nuss et al. 2010), to check the X-ray values of J. Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309"
-  },
-  {
-   "search": "On antisymmetric atomic vibrations in zinc, Merisalo Larsen",
-   "publication": "Merisalo and Larsen, Acta Cryst. A 35 (1979) 325-327, doi:10.1107/S056773947900067X",
-   "need": "neutron U11, U33 of Zn at 295K (U33/U11 2.25-2.55, as quoted by Nuss et al. 2010), to check the X-ray values of J. Nuss et al., Z. Anorg. Allg. Chem. 636 (2010) 309"
-  },
-  {
-   "search": "Wyckoff 1963 Crystal Structures",
-   "publication": "R. W. G. Wyckoff, Crystal Structures, vol. 1, 2nd ed. (1963) (COD 9008522, AMCSD 0011200)",
-   "need": "source and temperature of the cell used (a=2.6648, c=4.9467 Aa, no temperature given)"
-  },
-  {
-   "search": "Phonon States of Elements. Electron States and Fermi Surfaces of Alloys, Landolt-Börnstein III/13a",
-   "publication": "Landolt-Börnstein, Group III, vol. 13A (1981), ed. K.-H. Hellwege, J. L. Olsen, doi:10.1007/b19988",
-   "need": "the Born-von Karman curve of Zn (Fig. 7 of the Zn section), digitised for the VDOS of the file: its source and temperature (the header reference is not yet reviewed)"
-  },
-  {
-   "search": "Phonons in zinc at 80 K, Almqvist Stedman",
-   "publication": "L. Almqvist and R. Stedman, J. Phys. F 1 (1971) 785, doi:10.1088/0305-4608/1/6/312",
-   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared) This paper has the phonon frequencies of Zn at 80K along all symmetry lines (neutron crystal spectrometer), as dispersion curves and in tables."
-  },
-  {
-   "search": "Phonon dispersion curves for zinc, McDonald Elcombe Pryor",
-   "publication": "D. L. McDonald, M. M. Elcombe and A. W. Pryor, J. Phys. C 2 (1969) 1857, doi:10.1088/0022-3719/2/10/320",
-   "need": "measured phonon dispersion of Zn (inelastic neutron scattering), in tables: to judge new VDOS curves (not yet compared) This paper measures all branches along the three major axes of Zn (triple-axis) and fits a 17-constant force model; the abstract does not give the temperature or say whether tables are given."
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Zn: take the produced file (old VDOS with the measured uij of Nuss 2010, unpark), or scale the curves by 0.978 (JANAF entropy without its electronic part, msd 5-8% low)?"
  ]

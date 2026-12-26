@@ -1,44 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Inelastic Neutron Spectra and the Vibrational Modes of the Hydrogen Layer in Alkali and Alkaline-Earth Hydroxides, Pelah Krebs Imry",
-   "publication": "I. Pelah, K. Krebs and Y. Imry, J. Chem. Phys. 43 (1965) 1864, doi:10.1063/1.1697043",
-   "need": "any inelastic neutron scattering study (measured VDOS or spectra) of Ca(OH)2 and Mg(OH)2: to validate new dynamics (all phonon calculations found are unstable, the curves of the files give 2-5x the measured H msd) This paper presents measured INS spectra of Ca(OH)2, Ca(OD)2 and Mg(OH)2 (and LiOH), with emphasis on the vibrations of the hydrogen layer."
-  },
-  {
-   "search": "Inelastic neutron scattering study of proton dynamics in Ca(OH)2 at 20 K, Baddour-Hadjean Fillaux Floquet Belushkin Natkaniec Desgranges Grebille",
-   "publication": "R. Baddour-Hadjean, F. Fillaux, N. Floquet, S. Belushkin, I. Natkaniec, L. Desgranges and D. Grebille, Chem. Phys. 197 (1995) 81, doi:10.1016/0301-0104(95)00155-H",
-   "need": "any inelastic neutron scattering study (measured VDOS or spectra) of Ca(OH)2 and Mg(OH)2: to validate new dynamics (all phonon calculations found are unstable, the curves of the files give 2-5x the measured H msd) This paper has INS spectra of Ca(OH)2 at 20K (powder, and an oriented single crystal), with a band assignment and an anharmonic model of the OH and lattice modes."
-  },
-  {
-   "search": "Low-Temperature Structure and Dynamics of Brucite, Chakoumakos Loong Schultz",
-   "publication": "B. C. Chakoumakos, C.-K. Loong and A. J. Schultz, J. Phys. Chem. B 101 (1997) 9458, doi:10.1021/jp972225a",
-   "need": "any inelastic neutron scattering study (measured VDOS or spectra) of Ca(OH)2 and Mg(OH)2: to validate new dynamics (all phonon calculations found are unstable, the curves of the files give 2-5x the measured H msd) This paper has the INS vibrational spectrum of H in Mg(OH)2 at 15K (OH libration 47.5 meV, stretch 461.8 meV, broad lattice features), and Mg(OD)2 structures from 15 to 300K."
-  },
-  {
-   "search": "Static compression and H disorder in brucite, Mg(OH)2, to 11 GPa: a powder neutron diffraction study, Catti Ferraris Hull Pavese",
-   "publication": "M. Catti, G. Ferraris, S. Hull, A. Pavese, Phys. Chem. Minerals 22 (1995) 200, doi:10.1007/BF00202300",
-   "need": "temperature of the ambient pressure refinement (COD 9006330)"
-  },
-  {
-   "search": "Crystal structure and profile fitting of Mg(OD)2 by time-of-flight neutron diffraction, Partin O'Keeffe Von Dreele",
-   "publication": "D. E. Partin, M. O'Keeffe and R. B. Von Dreele, J. Appl. Cryst. 27 (1994) 581, doi:10.1107/S0021889893008672",
-   "need": "D positions and anisotropic displacements of Mg(OD)2 (neutron TOF) and the temperature: its COD entry 6000566 has no atom sites. A second neutron source of the uij shapes, and the D site model (on or off the 3-fold axis).",
-   "open_access": false
-  },
-  {
-   "search": "H/D isotope effects in brucite at low temperatures, Chakoumakos Horita Garlea",
-   "publication": "B. C. Chakoumakos, J. Horita and V. O. Garlea, Am. Mineral. 98 (2013) 1, doi:10.2138/am.2013.4202",
-   "need": "displacement parameters of Mg(OH)2 and Mg(OD)2 at several low temperatures (neutron): the dynamic part of the msd per site against the VDOS, and the static part of the Mg and O Ueq of Desgranges et al. 1996.",
-   "open_access": false
-  },
-  {
-   "search": "High-temperature neutron diffraction study of deuterated brucite, Xu Zhao Hickmott Lane Vogel Zhang Daemen",
-   "publication": "H. Xu, Y. Zhao, D. D. Hickmott, N. J. Lane, S. C. Vogel, J. Zhang and L. L. Daemen, Phys. Chem. Minerals 40 (2013) 799, doi:10.1007/s00269-013-0614-4",
-   "need": "displacement parameters of Mg(OD)2 from room temperature up to dehydration (neutron): msd against the VDOS above 293 K, and the temperature range of the phase.",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Ca(OH)2, Mg(OH)2: measured Ueq at two temperatures give the dynamic msd: old curves give H 5-8x (Ca(OH)2) and 2.2-3.0x (Mg(OH)2), metal and O 1.7-2.1x. All phonon calculations unstable. The Mg(OH)2 phonondb curves gain little for H, so the old ones are kept. Mg(OH)2: Catti cell and positions with the uij of Desgranges 1996: accept the mix? Both need a stable calculation or INS data.",
   "Mg(OH)2: keep the old VDOS curves, or use the phonondb curves (`output/MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat`) as an interim replacement (better for Mg and O, not for H)?"

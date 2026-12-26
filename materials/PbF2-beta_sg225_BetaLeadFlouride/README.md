@@ -39,7 +39,7 @@ which matches the synthetic material: apparently a kX value given as Aa,
 like the LiF and NaF entries of the same book (listed in
 UPSTREAM_ERRORS.md, book not checked). Koto et al. studied the anion
 disorder up to the superionic phase. Their 6.002 Aa (1% above) is
-probably at high temperature (paper not read, open.json). Neither
+probably at high temperature (paper not read). Neither
 is listed as compatible any more. Achary and Tyagi give the cell of their
 synthetic PbF2 used as end member of a series. The measurement
 temperature was not checked (room temperature for such powder studies).
@@ -106,7 +106,7 @@ at a cell 0.8% smaller than measured. But the JANAF entropy of beta is not
 calorimetric: it is derived from the alpha table and transition data, and
 its Cp comes from enthalpy data at 321 to 1164K (Linsey 1970). Above 500K the differences grow quickly towards the superionic
 transition. No measured Debye-Waller factors could be read (Koto et al.
-1980, open.json). The curves are kept.
+1980, not read). The curves are kept.
 
 ## Validation
 
@@ -122,7 +122,7 @@ curves.
 ## Open issues
 
 - Measured displacements of Pb and F (Koto et al. 1980) to check the msd
-  of the curves (open.json).
+  of the curves (not read).
 - Renaming the file to PbF2-beta_sg225_BetaLeadFluoride.ncmat
   (FILE_NAMES.md).
 

@@ -224,7 +224,7 @@ Cp of Justice et al. 1969 (`results/datalib/`).
 ## Open issues
 
 - Positions from DFT: the refined coordinates of Zeler et al. (deposited
-  CIF) would replace them (open.json).
+  CIF) would replace them (not asked for).
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176): only noted in the header. A tabulated absorption
   would need a change in NCrystal.
