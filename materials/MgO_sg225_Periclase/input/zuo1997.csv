@@ -1,0 +1,13 @@
+# J. M. Zuo, M. O'Keeffe, P. Rez and J. C. H. Spence, Phys. Rev. Lett. 78
+# (1997) 4777: Debye-Waller factors B (Aa^2) of Mg and O in MgO at room
+# temperature, from convergent beam electron diffraction (low orders) with
+# the X-ray structure factors of Lawrence (1973) from (511) up. Text p.
+# 4777, and Table II (p. 4779) for the experimental structure factors
+# (Expt.) and the multipole model fitted to them (m = 9, n = 6). Text p.
+# 4779: "The averaged Debye-Waller factor is 0.319 A^2, slightly larger
+# than 0.308(3) obtained from thermodynamic measurement". Uncertainties of
+# the last digits in brackets.
+where,B_Mg_AA2,B_O_AA2,note
+text p. 4777,0.305(2),0.340(3),Bav = 0.319
+Table II Expt.,0.306,0.340,
+"Table II m = 9, n = 6",0.306,0.339,

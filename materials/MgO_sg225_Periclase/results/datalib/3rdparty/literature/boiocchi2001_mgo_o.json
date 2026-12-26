@@ -1,0 +1,19 @@
+{
+ "id": "boiocchi2001_mgo_o",
+ "reference": {
+  "authors": ["M.Boiocchi", "F.Caucia", "M.Merli", "D.Prella", "L.Ungaretti"],
+  "title": "Crystal-chemical reasons for the immiscibility of periclase and wustite under lithospheric P,T conditions",
+  "publication": "European Journal of Mineralogy 13 (2001) 871-881",
+  "year": 2001,
+  "doi": "10.1127/0935-1221/2001/0013/0871"
+ },
+ "origin": "Mean squared displacement Uiso of O in MgO from a refinement of X-ray diffraction data on a single crystal, as given in COD 9005513. The CIF gives neither the temperature (taken as room temperature, 293 K) nor uncertainties.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00456]
+  }
+ ]
+}

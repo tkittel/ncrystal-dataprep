@@ -1,0 +1,20 @@
+{
+ "id": "tsirelson1998_mgo_electron_o",
+ "reference": {
+  "authors": ["V.G.Tsirelson", "A.S.Avilov", "Yu.A.Abramov", "E.L.Belokoneva", "R.Kitaneh", "D.Feil"],
+  "title": "X-ray and electron diffraction study of MgO",
+  "publication": "Acta Crystallographica B54 (1998) 8-17",
+  "year": 1998,
+  "doi": "10.1107/S0108768197008963"
+ },
+ "origin": "Mean squared displacement U of O in MgO from electron diffraction on thin films, refined over the high-order reflections, text of p. 11 of the publication. Room temperature taken as 293 K.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0044],
+   "msd_err_AA2": [0.0002]
+  }
+ ]
+}

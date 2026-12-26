@@ -1,0 +1,39 @@
+{
+ "id": "sangster1970_mgo_lo",
+ "reference": {
+  "authors": ["M.J.L.Sangster", "G.Peckham", "D.H.Saunderson"],
+  "title": "Lattice dynamics of magnesium oxide",
+  "publication": "Journal of Physics C 3 (1970) 1026-1036",
+  "year": 1970,
+  "doi": "10.1088/0022-3719/3/5/017"
+ },
+ "origin": "Frequencies of the longitudinal optical (LO) phonons of a single crystal of MgO (28 cm^3) measured at room temperature (taken as 293 K) by inelastic neutron scattering (triple-axis spectrometer at DIDO, Harwell, with a hot source), Table 1 of the publication, along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a, one series per direction. The other branches, measured by Peckham (1967), are not tabulated there.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [19.82, 18.07, 16.78, 16.61],
+   "frequency_err_THz": [0.25, 0.15, 0.2, 0.2]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LO",
+   "xi": [0.1, 0.2, 0.4, 0.6, 0.7, 0.8, 0.9, 0.97, 1.0],
+   "frequency_THz": [21.0, 20.87, 19.05, 16.16, 15.18, 14.3, 13.56, 13.42, 13.29],
+   "frequency_err_THz": [0.2, 0.1, 0.15, 0.15, 0.1, 0.2, 0.2, 0.07, 0.2]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.05, 0.1, 0.2, 0.3, 0.4],
+   "frequency_THz": [22.12, 21.73, 20.72, 19.87, 18.4],
+   "frequency_err_THz": [0.2, 0.25, 0.2, 0.2, 0.15]
+  }
+ ]
+}

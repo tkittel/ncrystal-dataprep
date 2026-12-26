@@ -1,0 +1,20 @@
+{
+ "id": "janaf_mg008_mgo_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Mg-008 (magnesium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of periclase per mol of MgO, from 100 to 1500 K, from table Mg-008 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+   "s_J_per_K_mol": [2.548, 14.096, 26.924, 27.154, 38.678, 48.523, 57.006, 64.42, 70.996, 76.902, 82.262, 87.171, 91.701, 95.908, 99.839, 103.528]
+  }
+ ]
+}

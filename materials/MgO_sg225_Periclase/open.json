@@ -1,14 +1,12 @@
-{ "papers_wanted": [
-    { "search": "Charge density of MgO: implications of precise new measurements for theory, Zuo O'Keeffe Rez Spence",
-      "publication": "J. M. Zuo, M. O'Keeffe, P. Rez and J. C. H. Spence, \"Charge density of MgO: implications of precise new measurements for theory\", Phys. Rev. Lett. 78 (1997) 4777-4780, doi:10.1103/PhysRevLett.78.4777",
-      "need": "Debye-Waller factors of Mg and O at room temperature (precise, TDS-free), to choose between the file VDOS (msd 0.0049 Aa^2) and phonondb (0.0041)",
-      "open_access": false },
-    { "search": "X-ray and electron diffraction study of MgO, Tsirelson Avilov Abramov Belokoneva Kitaneh Feil",
-      "publication": "V. G. Tsirelson, A. S. Avilov, Yu. A. Abramov, E. L. Belokoneva, R. Kitaneh and D. Feil, \"X-ray and electron diffraction study of MgO\", Acta Cryst. B54 (1998) 8-17, doi:10.1107/S0108768197008963",
-      "need": "Debye-Waller factors of Mg and O and their temperature, as a second precise msd measurement",
-      "open_access": false },
-    { "search": "Lattice dynamics of magnesium oxide, Sangster Peckham Saunderson",
-      "publication": "M. J. L. Sangster, G. Peckham and D. H. Saunderson, \"Lattice dynamics of magnesium oxide\", J. Phys. C: Solid State Phys. 3 (1970) 1026-1036, doi:10.1088/0022-3719/3/5/017",
-      "need": "measured phonon dispersion (tabulated frequencies) to check the acoustic branches, which set the low-energy VDOS and msd",
-      "open_access": false } ],
-  "questions": [] }
+{
+ "papers_wanted": [
+  { "search": "On the heat capacity of crystalline magnesium oxide, Barron Berg Morrison",
+    "publication": "T. H. K. Barron, W. T. Berg and J. A. Morrison, \"On the heat capacity of crystalline magnesium oxide\", Proc. R. Soc. A 250 (1959) 70-83, doi:10.1098/rspa.1959.0051",
+    "need": "tabulated Cp of a single crystal from 3 to 270K. Decision: which of shell model D, the Materials Project and phonondb, by Cp at 20 to 100K (Cv at 50K: 0.857, 0.878 and 0.951 J/(K mol MgO)). NIST-JANAF uses it but tabulates Cp only from 100K. Giauque and Archibald, J. Am. Chem. Soc. 59 (1937) 561, doi:10.1021/ja01282a039 (Cp from 20K) would serve the same decision. With 0 papers, shell model D is proposed on NIST-JANAF from 100K, the sound velocities and the LO frequencies",
+    "open_access": false }
+ ],
+ "questions": [
+  "MgO: replace the VDOS curves by those of the breathing shell model D of Sangster et al. 1970 (output/MgO_sg225_Periclase.ncmat)? It gives the measured sound velocities within 0.1% and LO frequencies within 0.9 THz, Cv/Cp(NIST-JANAF)-1 +2.2% at 100K, msd at 293K 5 to 6% below the measurements. Alternatives: Materials Project (Cv +3.4%, C44 shear waves 4.5% slow, no LO-TO splitting), phonondb (Cv +7.7%). Cross sections below the Bragg cut-off at 293K: 4 to 6% below NCrystal 4.4.6 with any of them.",
+  "MgO: one VDOS of room temperature phonons for all temperatures. At 77K (cooled filters) the phonons are about 0.9% harder. Acceptable, or is a separate low temperature file wanted?"
+ ]
+}

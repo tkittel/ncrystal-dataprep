@@ -1,0 +1,106 @@
+NCMAT v8
+#
+# Magnesium Oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 3105K.
+#
+# Structure converted from:
+#
+#    "Effects of temperature and pressure on the cell dimension and X-ray
+#     temperature factors of periclase"
+#    Hazen, R. M. [American Mineralogist 61, 266-271, 1976]
+#    Crystallography Open Database entry 9000490 (AMCSD 0000501, T = 24C)
+#    https://www.crystallography.net/cod/9000490.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1011117.html
+#    https://www.crystallography.net/cod/9005513.html
+#    https://www.crystallography.net/cod/9007058.html
+#    https://www.crystallography.net/cod/9000493.html
+#    https://www.materialsproject.org/materials/mp-1265
+#
+# The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
+# calculation of mp-1265 in phonondb [2] (with the non-analytic term), whose
+# shear waves set by C44 are 4.5% slower than those of the measured elastic
+# constants. Their harmonic heat capacity differs from that of NIST-JANAF [3]
+# by +7.7% at 100K and +0.2% at 298.15K, and their entropy at 298.15K by
+# +3.4%. Their mean squared displacements at 293K are 0.0041 (Mg) and
+# 0.0041Aa^2 (O).
+#
+# X-ray and electron diffraction on single crystals at room temperature give
+# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [4], and other
+# high-order refinements agree within 0.0003Aa^2 [5].
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: phonondb of A. Togo, MgO (mp-1265):
+#       https://mdr.nims.go.jp/datasets/ff262e33-6acb-4d33-b084-7764a54eca35
+#  [3]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
+#       https://doi.org/10.18434/T42S31
+#  [4]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
+#       density of MgO: implications of precise new measurements for theory",
+#       Phys. Rev. Lett. 78 (1997) 4777,
+#       https://doi.org/10.1103/PhysRevLett.78.4777
+#  [5]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
+#       Kitaneh, R. and Feil, D., "X-ray and electron diffraction study of
+#       MgO", Acta Cryst. B 54 (1998) 8,
+#       https://doi.org/10.1107/S0108768197008963
+#
+@CELL
+  cubic 4.211
+@SPACEGROUP
+  225
+@ATOMSITES
+  Mg 0 0 0
+  O 1/2 1/2 1/2
+@DYNINFO
+  element Mg
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.087
+  vdos_density .00040131 .00073048 .00097709 .0013302 .0018444 .0022133 .0027874
+     .0034241 .004144 .0047047 .0057281 .0065194 .0072959 .0086925 .0095032
+     .010747 .012111 .013473 .01472 .0166 .018266 .019456 .022029 .023858 .025747
+     .028098 .030909 .032842 .03555 .039149 .041559 .044742 .048342 .052402
+     .055422 .059929 .064242 .068987 .073821 .079146 .084322 .090153 .09704 .10366
+     .11078 .11841 .12731 .13585 .14569 .15618 .16823 .18028 .19411 .20943 .22698
+     .24557 .26685 .29124 .31965 .35341 .39343 .44385 .51078 .61892 .75844 .82865
+     .91938 1 .90763 .71352 .6097 .54425 .4965 .45947 .42898 .40384 .38227 .36308
+     .34613 .33006 .3134 .29719 .28782 .2783 .26744 .26432 .28826 .28767 .26699
+     .25762 .2609 .27428 .30671 .37751 .47434 .56656 .60806 .62308 .527 .41812
+     .38108 .48029 .5328 .44028 .3552 .28588 .23963 .22207 .20036 .17864 .16377
+     .14076 .12311 .10922 .097575 .08755 .07864 .070519 .063855 .058426 .053354
+     .04852 .044058 .04019 .037097 .034925 .033735 .033408 .03369 .033036 .032634
+     .036799 .041633 .046601 .051569 .055273 .057459 .058828 .059646 .060077
+     .060181 .060048 .059691 .059155 .058486 .057668 .056746 .055719 .054589
+     .053369 .05206 .050677 .049204 .047672 .046051 .04434 .042555 .040681 .038718
+     .036635 .034449 .032114 .029615 .026923 .023963 .020646 .016748 .011627
+     .0038926 .00014607 0
+@DYNINFO
+  element O
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.087
+  vdos_density .00031322 .00056946 .00075987 .0010322 .0014267 .0017061 .002143
+     .0026208 .0031605 .0035675 .0043249 .0048947 .0054433 .0064502 .006997
+     .0078659 .0087914 .009708 .010515 .011755 .012823 .013509 .015174 .016245
+     .017358 .018705 .02035 .021359 .022828 .024827 .02596 .027588 .02934 .031375
+     .032578 .03472 .03656 .038577 .040488 .042612 .044488 .046576 .049089 .051212
+     .05346 .055672 .058397 .06052 .063122 .065528 .068413 .07066 .073421 .076022
+     .079013 .081525 .084215 .086887 .089701 .092585 .095081 .097859 .10007 .10269
+     .10442 .10832 .11998 .126 .10855 .08802 .076854 .069174 .063511 .059352
+     .055707 .053035 .050911 .048982 .047673 .046682 .045762 .045213 .045019
+     .045797 .092692 .30649 .65457 .78181 .79313 .80375 .81667 .83136 .86002
+     .91895 .96638 .97823 .9324 .87047 .77845 .70678 .78588 .90816 1 .98443 .88568
+     .68519 .53707 .51637 .50239 .49213 .47301 .43196 .39108 .34843 .30189 .24934
+     .18652 .11 .074075 .11216 .17731 .23978 .29765 .35073 .39869 .44116 .47885
+     .51354 .54097 .48062 .39444 .36011 .3387 .32154 .29747 .26084 .23589 .21801
+     .20368 .19147 .18103 .17192 .16367 .1562 .14934 .14298 .13704 .13141 .12607
+     .12092 .11593 .11108 .10632 .10161 .096956 .092285 .087595 .082853 .078039
+     .07312 .068059 .062821 .057353 .051601 .045443 .038719 .031074 .021341
+     .0070855 .00026491 0

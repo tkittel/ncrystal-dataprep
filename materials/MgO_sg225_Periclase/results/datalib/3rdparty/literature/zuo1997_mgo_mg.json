@@ -1,0 +1,20 @@
+{
+ "id": "zuo1997_mgo_mg",
+ "reference": {
+  "authors": ["J.M.Zuo", "M.O'Keeffe", "P.Rez", "J.C.H.Spence"],
+  "title": "Charge density of MgO: implications of precise new measurements for theory",
+  "publication": "Physical Review Letters 78 (1997) 4777-4780",
+  "year": 1997,
+  "doi": "10.1103/PhysRevLett.78.4777"
+ },
+ "origin": "Debye-Waller factor B of Mg in MgO at room temperature (taken as 293 K), from convergent beam electron diffraction on a single crystal (low-order reflections) together with the X-ray structure factors of Lawrence (1973) from (511) up, text of p. 4777 of the publication (Table II gives the same within 0.001 Aa^2).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.305],
+   "b_err_AA2": [0.002]
+  }
+ ]
+}

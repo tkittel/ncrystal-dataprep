@@ -1,0 +1,19 @@
+{
+ "id": "merli2002_mgo_mg",
+ "reference": {
+  "authors": ["M.Merli", "A.Pavese", "M.Ranzini"],
+  "title": "Study of the electron density in MgO, (Mg0.963Fe0.037)O and Cu2O by the maximum entropy method and multipole refinements: comparison between methods",
+  "publication": "Physics and Chemistry of Minerals 29 (2002) 455-464",
+  "year": 2002,
+  "doi": "10.1007/s00269-002-0253-7"
+ },
+ "origin": "Mean squared displacement Uiso of Mg in MgO from a refinement of X-ray diffraction data on a single crystal, as given in COD 9007058. The CIF gives neither the temperature (taken as room temperature, 293 K) nor uncertainties.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0041]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+stdlib = [ "MgO_sg225_Periclase.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 41
+changelog = """MgO_sg225_Periclase.ncmat: header updated (title, phase range, structure \
+reference, OCLIMAX authors, phonondb address, heat capacity and mean squared \
+displacements of the VDOS against measurements), O written at 1/2,1/2,1/2 as in \
+the CIF."""

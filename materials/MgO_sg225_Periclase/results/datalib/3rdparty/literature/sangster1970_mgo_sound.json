@@ -1,0 +1,64 @@
+{
+ "id": "sangster1970_mgo_sound",
+ "reference": {
+  "authors": ["M.J.L.Sangster", "G.Peckham", "D.H.Saunderson"],
+  "title": "Lattice dynamics of magnesium oxide",
+  "publication": "Journal of Physics C 3 (1970) 1026-1036",
+  "year": 1970,
+  "doi": "10.1088/0022-3719/3/5/017"
+ },
+ "origin": "Sound velocities of MgO at room temperature (taken as 293 K) from the measured elastic constants given in Table 4 of the publication (C11 = 289.17, C12 = 87.96, C44 = 154.61 GPa), as v = sqrt(C/rho) with the density 3.585 g/cm^3 of a = 4.211 Aa, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 8981,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 6567,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 9784,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 5297,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 6567,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 10037,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 5752,
+   "method": "elastic constants"
+  }
+ ]
+}

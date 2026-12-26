@@ -1,0 +1,20 @@
+{
+ "id": "sasaki1979_mgo_o",
+ "reference": {
+  "authors": ["S.Sasaki", "K.Fujino", "Y.Takeuchi"],
+  "title": "X-ray determination of electron-density distributions in oxides, MgO, MnO, CoO, and NiO, and atomic scattering factors of their constituent atoms",
+  "publication": "Proceedings of the Japan Academy, Series B 55 (1979) 43-48",
+  "year": 1979,
+  "doi": "10.2183/pjab.55.43"
+ },
+ "origin": "Debye-Waller factor B of O in MgO at 23.5 C from X-ray diffraction (Mo Ka) on a sphere of a synthetic single crystal, p. 44 of the publication. Not corrected for thermal diffuse scattering, which lowers B.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [296.65],
+   "b_AA2": [0.362],
+   "b_err_AA2": [0.008]
+  }
+ ]
+}

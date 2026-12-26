@@ -1,0 +1,20 @@
+{
+ "id": "tsirelson1998_mgo_o",
+ "reference": {
+  "authors": ["V.G.Tsirelson", "A.S.Avilov", "Yu.A.Abramov", "E.L.Belokoneva", "R.Kitaneh", "D.Feil"],
+  "title": "X-ray and electron diffraction study of MgO",
+  "publication": "Acta Crystallographica B54 (1998) 8-17",
+  "year": 1998,
+  "doi": "10.1107/S0108768197008963"
+ },
+ "origin": "Mean squared displacement U of O in MgO at 293 K from X-ray diffraction on a single crystal (Mo Ka), refined over the high-order reflections, Table 2 of the publication (kappa model; Table 1 gives the same with larger uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0042],
+   "msd_err_AA2": [0.0001]
+  }
+ ]
+}

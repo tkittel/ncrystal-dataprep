@@ -1,0 +1,43 @@
+{
+ "subentry": "11026035",
+ "title": "Total neutron cross sections at 1.44 eV",
+ "authors": [
+  "L.A.Rayburn",
+  "E.O.Wollen"
+ ],
+ "references": [
+  "(J,NP,61,381,1965)",
+  "(P,ORNL-1164,34,195204)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.44
+   ],
+   [
+    7.8
+   ],
+   [
+    0.2
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "Activation detector foils, 18 parts lead to 1 part indium, counted using Geiger counter. BF3 detector used as beam monitor.",
+  "exp-year": "",
+  "err-analys": "Standard errors.",
+  "facility": "",
+  "inc-source": "Collimated neutron beams passed through Al scattering blocks.",
+  "status": ""
+ }
+}
