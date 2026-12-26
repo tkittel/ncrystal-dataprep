@@ -1,0 +1,83 @@
+{
+ "subentry": "21278021",
+ "title": "-The thermal neutron cross sections of Hf,Br,V,Se,Mo and Bi -.",
+ "authors": [
+  "P.A.Egelstaff"
+ ],
+ "references": [
+  "(R,AERE-N/R-1147,195304)",
+  "(P,AERE-N/R-1131,195304)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MEV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.67e-09,
+    1.87e-09,
+    1.96e-09,
+    2.08e-09,
+    2.12e-09,
+    2.28e-09,
+    2.45e-09,
+    3.12e-09,
+    3.33e-09,
+    3.6e-09,
+    3.93e-09,
+    4.24e-09,
+    4.75e-09,
+    5.42e-09
+   ],
+   [
+    1.0,
+    1.1,
+    4.4,
+    7.35,
+    7.58,
+    6.35,
+    6.4,
+    4.64,
+    4.4,
+    4.8,
+    7.07,
+    7.81,
+    7.7,
+    7.6
+   ],
+   [
+    null,
+    null,
+    0.2,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "Corrected for in scattering.",
+  "detector": "Scintillation detector of area 0.02 m**2.",
+  "err-analys": "Statistical errors derived from a nomogram given in appendix.",
+  "facility": "Slow chopper.",
+  "inc-source": "Reactor neutrons.",
+  "method": "Time of flight, described in AERE-N/R-1131. Distance from sample to detector was 3 meters. Also pile oscillator for independent measurements of absorption cross sections.",
+  "status": "Corresponds to graphs in AERE-N/R-1131.",
+  "sample": "Bismuth powder."
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "subentry": "22716006",
+ "title": ".Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead and of its isotopes",
+ "authors": [
+  "L.Koester",
+  "W.Waschkowski",
+  "L.V.Mitsyna",
+  "G.S.Samosvat",
+  "P.Prokofjevs",
+  "J.Tambergs"
+ ],
+ "references": [
+  "(J,PR/C,51,3363,1995)",
+  "(J,KSO,,(6/45),48,1990)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19,
+    18.6,
+    128.0,
+    1970.0
+   ],
+   [
+    9.256,
+    9.282,
+    9.283,
+    9.162,
+    8.29
+   ],
+   [
+    0.005,
+    0.005,
+    0.01,
+    0.005,
+    0.005
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "ASSUM1",
+    "ASSUM1-ERR",
+    "ASSUM2",
+    "ASSUM2-ERR",
+    "ASSUM3",
+    "ASSUM3-ERR",
+    "ASSUM4",
+    "ASSUM4-ERR",
+    "MISC",
+    "MISC-ERR"
+   ],
+   "units": [
+    "FERMI",
+    "FERMI",
+    "FERMI",
+    "FERMI",
+    "MB",
+    "MB",
+    "MB",
+    "MB",
+    "MB",
+    "MB"
+   ],
+   "data": [
+    [
+     8.532
+    ],
+    [
+     0.002
+    ],
+    [
+     9.75
+    ],
+    [
+     0.1
+    ],
+    [
+     33.8
+    ],
+    [
+     0.7
+    ],
+    [
+     8.4
+    ],
+    [
+     1.0
+    ],
+    [
+     2.9
+    ],
+    [
+     0.1
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "err-analys": "Errors not specified",
+  "facility": "FRM research reactor (open pool, 4 MW thermal power) of the Technical University of Munich.",
+  "inc-source": "Neutrons from a radial beam tube",
+  "inc-spect": ".For the use of low neutron energies a set of continu- ously rotating disks of resonance detectors selected 1.26 eV (Rh) and 5.19 eV (Ag). Neutron beams in a tangential tube have been obtained by resonance scattering on targets of W (18.6 eV), Co (128 eV), and of 63Cu (1970 eV) near the surface of the reactor core.",
+  "method": "Method of transmission measurements",
+  "rel-ref": "W.Waschkowski,L.Koester,Z.Naturforsch.Teil A31,115,1976 Details of neutron source for 1.26eV(Rh), 5.19eV(Ag). Details of neutron source for 18.6eV (W), 128eV (Co) Details of neutron source for 1970eV (Cu-63). L.Koester, W.Waschkowski,J.Meier. Auxiliary results for 1970eV : 11.198+-0.003 b (Pb), 8.292+-0.003b (Bi) Values for ASSUM1 Value MISC",
+  "status": "From Table III of PR/C,51,(6),3363,1995",
+  "assumed": "Poterntial scattering radius For thermal En. ASSUM1 - ASSUM4 are from Table II of main reference",
+  "misc-col": "83-BI-209(N,EL)83-BI-209 - Schwinger cross section at 1.26 eV",
+  "sample": "Natural Bi ."
+ }
+}

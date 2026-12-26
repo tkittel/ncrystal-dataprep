@@ -1,47 +1,9 @@
 {
- "papers_wanted": [
-  {
-   "search": "Keinert Kaefer Mattes, Evaluation of coherent and incoherent thermal neutron scattering cross-sections for polycrystalline bismuth, Kerntechnik 1992",
-   "publication": "J. Keinert, S. Käfer and M. Mattes, \"Evaluation of coherent and incoherent thermal neutron scattering cross-sections for polycrystalline bismuth\", Kerntechnik 57 (1992) 233-236, https://doi.org/10.1515/kern-1992-570412",
-   "need": "How the VDOS of the data file was obtained (model, force constants or measured data behind it, temperature), to judge it against measurements. The file cites it as 1987.",
-   "open_access": false
-  },
-  {
-   "search": "Wei Dubceac Petrukhina Dikarev, From a volatile molecular precursor to twin-free single crystals of bismuth, Chem Commun 2019",
-   "publication": "Z. Wei, C. Dubceac, M. A. Petrukhina and E. V. Dikarev, \"From a volatile molecular precursor to twin-free single crystals of bismuth\", Chemical Communications 55 (2019) 5717-5719, https://doi.org/10.1039/C9CC02820J",
-   "need": "The only measured uij of Bi (COD 7123351 at 100 K, 7123352 at 298 K): how absorption (mu 124 /mm) was corrected and how reliable the ADPs are, as their anisotropy differs between the two temperatures (0.39 against 0.16) while Ueq scales as expected.",
-   "open_access": false
-  },
-  {
-   "search": "Diaz-Sanchez Romero Gonze, Phonon band structure and interatomic force constants for bismuth: crucial role of spin-orbit interaction, Phys Rev B 2007",
-   "publication": "L. E. Díaz-Sánchez, A. H. Romero and X. Gonze, \"Phonon band structure and interatomic force constants for bismuth: Crucial role of spin-orbit interaction\", Physical Review B 76 (2007) 104302, https://doi.org/10.1103/PhysRevB.76.104302",
-   "need": "Tabulated interatomic force constants (or phonon DOS) with spin-orbit coupling, for an independent VDOS, msd and uij shape, as neither phonondb nor the Materials Project has Bi phonons.",
-   "open_access": false
-  },
-  {
-   "search": "Yarnell Warren Wenzel Koenig, Phonon dispersion curves in bismuth, IBM Journal of Research and Development 1964",
-   "publication": "J. L. Yarnell, J. L. Warren, R. G. Wenzel and S. H. Koenig, \"Phonon Dispersion Curves in Bismuth\", IBM Journal of Research and Development 8 (1964) 234-240, https://doi.org/10.1147/rd.83.0234",
-   "need": "Measured phonon frequencies (tables) and any force-constant model fitted to them, to test the VDOS of the file, in particular its low-energy part.",
-   "open_access": false
-  },
-  {
-   "search": "Cetas Holste Swenson, Heat capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y, Phys Rev 1969",
-   "publication": "T. C. Cetas, J. C. Holste and C. A. Swenson, \"Heat Capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y\", Physical Review 182 (1969) 679-685, https://doi.org/10.1103/PhysRev.182.679",
-   "need": "Tabulated heat capacity of Bi from 1 to 30 K, to test the low-energy part of the VDOS (the file gives 7.42 J/(K mol) at 20 K, a Debye model of 119 K gives 6.74).",
-   "open_access": false
-  },
-  {
-   "search": "Anderson, The heat capacities of bismuth and bismuth trioxide at low temperatures, J Am Chem Soc 1930",
-   "publication": "C. T. Anderson, \"The heat capacities of bismuth and bismuth trioxide at low temperatures\", Journal of the American Chemical Society 52 (1930) 2720-2723, https://doi.org/10.1021/ja01370a019",
-   "need": "Tabulated heat capacity of Bi up to room temperature (about 100, 200, 298 K) and the entropy at 298 K, to compare with the harmonic Cv and entropy of the VDOS (NIST-JANAF has no Bi table).",
-   "open_access": false
-  },
-  {
-   "search": "Koester Waschkowski Mitsyna Samosvat Prokofjevs Tambergs, Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead, Phys Rev C 1995",
-   "publication": "L. Koester, W. Waschkowski, L. V. Mitsyna, G. S. Samosvat, P. Prokofjevs and J. Tambergs, \"Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead and its isotopes\", Physical Review C 51 (1995) 3363-3371, https://doi.org/10.1103/PhysRevC.51.3363",
-   "need": "How the free cross section of Bi at eV energies (9.256 b at 1.26 eV, EXFOR 22716006) relates to b_coh 8.532 fm (neutron-electron and other terms), as NCrystal gives 2.1% less above 0.1 eV.",
-   "open_access": false
-  }
- ],
- "questions": []
+ "papers_wanted": [],
+ "questions": [
+  "Bi: adopt the VDOS of output/Bi_sg166.ncmat, the curve of Keinert et al. 1992 above 3.0meV with the Debye limit of the measured heat capacity (120K at 0K, Cetas et al. 1969) below 2.1meV, joined by a straight line (2.1meV fitted to the heat capacity from 1 to 30K, 1.9% rms)? For: msd 0.0186 Aa^2 at 298K and 0.0064 at 100K against the X-ray Ueq 0.01890(12) and 0.00636(14) of Wei et al. 2019 (-1.6%, +0.8%, not fitted), where the curve of NCrystal 4.4.6 gives +18% and +20% and a heat capacity 83% too high at 2K. Against: the construction is ours (no publication has this curve), and with its smaller msd the inelastic cross section of single crystals at 80K is 7 to 16% lower, further below Grabcev et al. 1979 (measured 1.18 to 1.59 times the curve, 0.99 to 1.34 times that of NCrystal 4.4.6, possibly residual Bragg scattering). Alternatives shown: a Debye model of 105.0K (msd right, heat capacity +54% at 1K, -28% at 8K) and Smith's 4NN force constants (12.7% rms from the measured phonons, msd +29%).",
+  "Bi: uij shape from Wei et al. 2019 at 298K (U33/U11 0.845) rather than 100K (0.657), chosen because the same absorption error weighs three times less on the larger displacements of 298K. The coherent elastic cross section changes by 0.13% rms (0.33% at most) with the 298K shape and 0.48% (1.52%) with the 100K one. A neutron measurement (Fischer, Sosnowska and Szymanski 1978, J. Phys. C 11, 1043) exists and was not checked, as no decision depends on it. Agreed?",
+  "Bi: below the Bragg cut-off NCrystal's incoherent approximation gives 2.0 times the inelastic cross section measured by Hughes and Palevsky 1953 at 300K (1.6 at 100K, 1.8 at 500K), whatever the VDOS (all candidates within 6%). The header, summary and validation comment say so and advise measured cross sections for Bi filters of cold neutrons. Is that enough for release 5.0.0, or is a change in NCrystal (coherent inelastic scattering, or a correction for coherent scatterers below the cut-off) wanted?",
+  "Bi: ncrystal-datalib can not read EXFOR 30528008 (Grabcev et al. 1979, single crystal at 297 and 80K in one subentry, two DATA columns), 22104004 (column EN-RSL-FW) and 22716006 (ASSUM and MISC columns), so they are left out of the validation plots. Support for these wanted? Also no entropy plot: the only measured entropy of Bi at hand is a difference (Anderson 1930, S(298.1K) - S(56.2K) = 38.95 J/(K mol), proposed curve 38.40), which the entropy plot can not show."
+ ]
 }

@@ -1,0 +1,12 @@
+stdlib = [ "Bi_sg166.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 40
+changelog = """Bi_sg166.ncmat: VDOS below 3meV replaced by the Debye limit \
+of the measured heat capacity (Debye temperature 120K at 0K), which brings \
+the mean squared displacement within 2% of the measured one at 100 and \
+298K (was 18 to 20% above it), uij added (shape from the single crystal \
+X-ray refinement of Wei et al. 2019 at 298K), phase range, VDOS reference \
+and mp-23152 added, header updated (it states the limit of the incoherent \
+approximation below the Bragg cut-off)."""
+nctest_reason = "new low-energy VDOS and uij for release 5.0.0"

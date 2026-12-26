@@ -1,0 +1,20 @@
+{
+ "id": "keinert1992_bi",
+ "reference": {
+  "authors": ["J.Keinert", "S.Kaefer", "M.Mattes"],
+  "title": "Evaluation of coherent and incoherent thermal neutron scattering cross-sections for polycrystalline bismuth",
+  "publication": "Kerntechnik 57 (1992) 233-236",
+  "year": 1992,
+  "doi": "10.1515/kern-1992-570412"
+ },
+ "origin": "Mean squared displacement of bismuth from the Debye-Waller integrals I_DW/M of the table of the publication (1/(eV u)), calculated there from their phonon spectrum, converted with msd = hbar^2/(2 u) I_DW/M. The same spectrum, as tabulated and with an E^2 low-energy end, gives 12 to 13% more: their integral apparently leaves out the spectrum below about 0.4 meV.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [77.0, 293.6, 500.0],
+   "msd_AA2": [0.005332, 0.01947, 0.03308]
+  }
+ ]
+}

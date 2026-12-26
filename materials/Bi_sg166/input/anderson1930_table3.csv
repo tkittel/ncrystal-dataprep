@@ -1,0 +1,8 @@
+# Anderson, J. Am. Chem. Soc. 52 (1930) 2720, Table III, column Bi:
+# entropy (cal/(K mol)) from 0 to 56.2K (extrapolated with a Debye
+# function of 147K), from 56.2 to 298.1K (graphical integration of the
+# measured Cp), and S298 (uncertainty 0.3).
+part,s_cal_per_K_mol
+extrapolated 0-56.2K,3.13
+measured 56.2-298.1K,9.31
+S298,12.4

@@ -1,0 +1,106 @@
+NCMAT v8
+#
+# Bismuth (Bi, trigonal, SG-166 / R-3m)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 544.55K (271.4C [1]).
+#
+# Structure converted from:
+#
+#    "The crystal structure of Bi and of solid solutions
+#     of Pb, Sn, Sb and Te in Bi"
+#    Cucka, P. and Barrett, C.S. [Acta Crystallographica 15, 1962]
+#    DOI: https://dx.doi.org/10.1107/S0365110X62002297
+#    Crystallography Open Database entry 2310889
+#    https://www.crystallography.net/cod/2310889.html
+#    (room temperature)
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/5000215.html
+#    https://www.crystallography.net/cod/7123351.html
+#    https://www.crystallography.net/cod/7123352.html
+#    https://www.crystallography.net/cod/9008576.html
+#    https://www.materialsproject.org/materials/mp-23152
+#
+# The VDOS curve above 3.0meV is that of [2], an average of the phonon spectra
+# compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe,
+# 1987). Below 2.1meV it is the Debye limit of the heat capacity measured from
+# 1 to 2K (Debye temperature 120K at 0K [3]), joined to it by a straight line,
+# with 2.1meV fitted to the heat capacity measured from 1 to 30K [3] (within
+# 1.9% rms, 5% at most). The curve of [2] alone is linear in E below 2meV and
+# twice that limit there, which puts the heat capacity 31% above the measured
+# one at 5K and the mean squared displacement 18% above the measured one at
+# 298K. With the Debye limit, the mean squared displacement is 0.0186Aa^2 at
+# 298K and 0.0064Aa^2 at 100K, against 0.01890(12) and 0.00636(14)Aa^2 from
+# single crystal X-ray diffraction [1], which were not used to make the curve.
+# The harmonic heat capacity is within 4% of that measured from 60 to 298K [4]
+# (Cp - Cv is about 1%). The force constant models of [5], fitted to the
+# phonons measured along the trigonal axis [6], are 13 to 15% (rms) from the
+# phonons measured in the other directions, with mean squared displacements 26
+# to 32% above the measured ones.
+#
+# The shape of the anisotropic displacements (uij) is from the single crystal
+# X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
+# the magnitudes follow from the VDOS curve. Their refinement at 100K gives
+# 0.657, but there the displacements are three times smaller, so the same
+# error from the strong absorption (transmission 0.4 to 5%) changes the shape
+# three times more. The uij change the coherent elastic cross section at 293K
+# by 0.1% rms (0.3% at most), with the shape of 100K by 0.5% (1.5%).
+#
+# Bi scatters almost only coherently, but NCrystal treats inelastic scattering
+# in the incoherent approximation. Below the Bragg cut-off (7.9Aa), where only
+# inelastic scattering and absorption remain, the total cross section of
+# polycrystals measured at 300K [7] is 0.54 to 0.98b from 9.2 to 21.8Aa,
+# against 0.76 to 1.40b from NCrystal, so the calculated inelastic part is 2.0
+# times the measured one (1.6 at 100K, 1.8 at 500K). All VDOS curves compared,
+# including the force constants of [5] and a Debye model, give the same within
+# 6%: the excess comes from the approximation, not from the VDOS. For Bi
+# filters of cold neutrons, use measured cross sections.
+#
+# References:
+#  [1]: "From a volatile molecular precursor to twin-free single crystals
+#       of bismuth", Wei, Z., Dubceac, C., Petrukhina, M. A. and Dikarev,
+#       E. V., Chemical Communications 55 (2019) 5717,
+#       https://doi.org/10.1039/C9CC02820J (COD 7123351, 7123352)
+#  [2]: "Evaluation of coherent and incoherent thermal neutron
+#       scattering cross-sections for polycrystalline bismuth"
+#       Keinert, J., Kaefer, S. and Mattes, M., Kerntechnik 57 (1992) 233,
+#       https://doi.org/10.1515/kern-1992-570412
+#  [3]: "Heat capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y"
+#       Cetas, T. C., Holste, J. C. and Swenson, C. A., Physical Review
+#       182 (1969) 679, https://doi.org/10.1103/PhysRev.182.679
+#  [4]: "The heat capacities of bismuth and bismuth trioxide at low
+#       temperatures", Anderson, C. T., Journal of the American Chemical
+#       Society 52 (1930) 2720, https://doi.org/10.1021/ja01370a019
+#  [5]: "Lattice dynamics of bismuth", Smith, H. G., Los Alamos Scientific
+#       Laboratory report LA-3773 (1967), https://doi.org/10.2172/4497956
+#  [6]: "Phonon dispersion curves in bismuth", Yarnell, J. L., Warren, J. L.,
+#       Wenzel, R. G. and Koenig, S. H., IBM Journal of Research and
+#       Development 8 (1964) 234, https://doi.org/10.1147/rd.83.0234
+#  [7]: "Formation of the long-lived Bi-210 isomer", Hughes, D. J. and
+#       Palevsky, H., Physical Review 92 (1953) 1206,
+#       https://doi.org/10.1103/PhysRev.92.1206 (EXFOR 12243002, 12243005)
+#
+@CELL
+  lengths 4.546 !! 11.862
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  Bi 0 0 .23389 uij 0.019928667133333 0.019928667133333 0.01684 0.0099643335666667 0 0
+@DYNINFO
+  element Bi
+  fraction 1
+  type vdos
+  vdos_egrid 0.0002 0.0176
+  vdos_density .108522 .434089 .9767 1.73636 2.71306 3.9068 5.31759 6.94542
+     8.7903 10.8522 20.0512 36.2243 52.3975 68.5706 84.7438 101.589 118.248
+     125.829 123.711 116.304 109.562 102.881 95.7031 91.2609 88.2805 86.7409
+     88.4219 94.4621 99.9038 98.3938 91.6435 79.1916 67.7125 56.7657 46.4243
+     37.6371 31.3369 27.7051 24.4127 22.5068 21.3814 20.9659 20.9751 21.7128
+     22.958 24.559 28.0908 32.3508 38.1783 46.988 58.8139 76.3474 98.5226 120.785
+     141.758 161.524 184.257 200.248 200.452 194.314 167.458 145.81 120.662
+     100.124 82.7713 65.9385 51.4978 39.0541 30.3619 23.0654 18.7326 15.6511
+     13.6285 12.2524 10.9787 9.70648 8.84535 7.94023 6.78885 5.71154 4.858 4.00556
+     3.18669 2.38081 1.671 .989943 .372985 0

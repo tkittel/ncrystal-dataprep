@@ -1,0 +1,161 @@
+{
+ "subentry": "30528008",
+ "title": "Total thermal neutron cross-sections of Al,Si,Cu,Zn,Ge, Pb and Bi single crystals.",
+ "authors": [
+  "B.Grabcev",
+  "S.Todireanu",
+  "V.Cioca"
+ ],
+ "references": [
+  "(J,JAC,12,399,1979)",
+  "(P,INDC(SEC)-61,305,197710)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA      1",
+   "DATA-ERR  1",
+   "DATA      2",
+   "DATA-ERR  2"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.00226,
+    0.00269,
+    0.00353,
+    0.004,
+    0.00492,
+    0.00554,
+    0.00687,
+    0.00793,
+    0.00873,
+    0.00992,
+    0.0128,
+    0.0157,
+    0.0198,
+    0.0244,
+    0.0332,
+    0.037,
+    0.0524,
+    0.0835
+   ],
+   [
+    0.81,
+    0.85,
+    1.0,
+    1.15,
+    1.21,
+    1.65,
+    1.4,
+    1.4,
+    1.4,
+    1.6,
+    2.1,
+    2.7,
+    2.6,
+    3.8,
+    3.5,
+    3.8,
+    6.3,
+    5.5
+   ],
+   [
+    0.05,
+    0.06,
+    0.05,
+    0.08,
+    0.1,
+    0.15,
+    0.15,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   [
+    0.32,
+    0.34,
+    0.33,
+    0.33,
+    0.36,
+    0.42,
+    0.45,
+    0.46,
+    0.55,
+    0.51,
+    0.72,
+    1.05,
+    1.05,
+    1.5,
+    1.95,
+    1.92,
+    2.7,
+    3.55
+   ],
+   [
+    0.04,
+    0.03,
+    0.03,
+    0.02,
+    0.03,
+    0.05,
+    0.03,
+    0.03,
+    0.03,
+    0.05,
+    0.06,
+    0.08,
+    0.1,
+    0.1,
+    0.04,
+    0.03,
+    0.03,
+    0.03
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP      1",
+    "TEMP      2"
+   ],
+   "units": [
+    "K",
+    "K"
+   ],
+   "data": [
+    [
+     297.0
+    ],
+    [
+     80.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "exp-year": "",
+  "err-analys": "Standard deviation is given.",
+  "facility": "",
+  "inc-source": "VVR-S reactor.",
+  "method": "Transmission measurement. In order to remove coherent effects, the measurements were repeated several times after slight reorientation of the sample in the neutron beam.",
+  "monitor": "Absolute, transmission measurement.",
+  "status": "Numerical data from B.Grabcev as priv.comm.,79/11/26.",
+  "sample": "Single crystal"
+ }
+}

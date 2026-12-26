@@ -1,0 +1,96 @@
+NCMAT v8
+#
+# Bismuth (Bi, trigonal, SG-166 / R-3m)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 544.55K (271.4C [1]).
+#
+# Structure converted from:
+#
+#    "The crystal structure of Bi and of solid solutions
+#     of Pb, Sn, Sb and Te in Bi"
+#    Cucka, P. and Barrett, C.S. [Acta Crystallographica 15, 1962]
+#    DOI: https://dx.doi.org/10.1107/S0365110X62002297
+#    Crystallography Open Database entry 2310889
+#    https://www.crystallography.net/cod/2310889.html
+#    (room temperature)
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/5000215.html
+#    https://www.crystallography.net/cod/7123351.html
+#    https://www.crystallography.net/cod/7123352.html
+#    https://www.crystallography.net/cod/9008576.html
+#    https://www.materialsproject.org/materials/mp-23152
+#
+# The VDOS curve was calculated for NCrystal from the fourth-neighbour axially
+# symmetric force constant model of [2] (Table 13), fitted to the phonons
+# measured along the trigonal axis [3], on a 48^3 mesh in histogram bins of
+# 0.1meV, from 1meV. Its phonon energies are 12.7% (rms) from those measured
+# along the trigonal axis and the two directions in the basal plane at 75K
+# [2,3], up to 39% too low for the longitudinal acoustic branch along the
+# binary axis. The mean squared displacement is 0.0239Aa^2 at 298K, against
+# 0.01890(12)Aa^2 measured [1], and the heat capacity is 61% above the
+# measured one at 4K [4].
+#
+# The shape of the anisotropic displacements (uij) is from the single crystal
+# X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
+# the magnitudes follow from the VDOS curve. Their refinement at 100K gives
+# 0.657, but there the displacements are three times smaller, so the same
+# error from the strong absorption (transmission 0.4 to 5%) changes the shape
+# three times more. The uij change the coherent elastic cross section at 293K
+# by 0.1% rms (0.3% at most), with the shape of 100K by 0.5% (1.5%).
+#
+# Bi scatters almost only coherently, but NCrystal treats inelastic scattering
+# in the incoherent approximation. Below the Bragg cut-off (7.9Aa), where only
+# inelastic scattering and absorption remain, the total cross section of
+# polycrystals measured at 300K [5] is 0.54 to 0.98b from 9.2 to 21.8Aa,
+# against 0.83 to 1.48b from NCrystal, so the calculated inelastic part is 2.2
+# times the measured one (1.9 at 100K, 2.0 at 500K). All VDOS curves compared,
+# including the force constants of [2] and a Debye model, give the same within
+# 6%: the excess comes from the approximation, not from the VDOS. For Bi
+# filters of cold neutrons, use measured cross sections.
+#
+# References:
+#  [1]: "From a volatile molecular precursor to twin-free single crystals
+#       of bismuth", Wei, Z., Dubceac, C., Petrukhina, M. A. and Dikarev,
+#       E. V., Chemical Communications 55 (2019) 5717,
+#       https://doi.org/10.1039/C9CC02820J (COD 7123351, 7123352)
+#  [2]: "Lattice dynamics of bismuth", Smith, H. G., Los Alamos Scientific
+#       Laboratory report LA-3773 (1967), https://doi.org/10.2172/4497956
+#  [3]: "Phonon dispersion curves in bismuth", Yarnell, J. L., Warren, J. L.,
+#       Wenzel, R. G. and Koenig, S. H., IBM Journal of Research and
+#       Development 8 (1964) 234, https://doi.org/10.1147/rd.83.0234
+#  [4]: "Heat capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y"
+#       Cetas, T. C., Holste, J. C. and Swenson, C. A., Physical Review
+#       182 (1969) 679, https://doi.org/10.1103/PhysRev.182.679
+#  [5]: "Formation of the long-lived Bi-210 isomer", Hughes, D. J. and
+#       Palevsky, H., Physical Review 92 (1953) 1206,
+#       https://doi.org/10.1103/PhysRev.92.1206 (EXFOR 12243002, 12243005)
+#
+@CELL
+  lengths 4.546 !! 11.862
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  Bi 0 0 .23389 uij 0.019928667133333 0.019928667133333 0.01684 0.0099643335666667 0 0
+@DYNINFO
+  element Bi
+  fraction 1
+  type vdos
+  vdos_egrid 0.00105 0.01355
+  vdos_density .02253583 .02297342 .03008424 .03522591 .04069577 .04693141
+     .05404223 .06235642 .0708894 .08117274 .09112789 .09922328 .1178208 .127776
+     .1439667 .1658462 .1844437 .1997593 .2425336 .2711957 .3211902 .3745761
+     .4904277 .5387813 .592386 .7519965 .7478394 .7041899 .8153375 .9135762 1
+     .9538344 .7621704 .6605404 .6094519 .5089159 .3924078 .3572913 .3188929
+     .3249097 .3302702 .3772016 .5202932 .5549721 .3268789 .2538016 .2100427
+     .1777705 .1557816 .1345586 .1203369 .09736353 .09375342 .08478285 .06979543
+     .06268461 .05633957 .04693141 .04168034 .03489771 .03019363 .02428618
+     .01859753 .0117055 .001859753 0r17 .02045728 .04616563 .06421617 .08018816
+     .09342523 .111804 .1286511 .1434198 .1631113 .1833497 .2100427 .2410021
+     .2716333 .3138606 .4115523 .4236954 .4523575 .4737994 .4664698 .4914123
+     .4967728 .510885 .5207308 .5390001 .5487365 .4948036 .425774 .4232578
+     .5138387 .6224702 .8586588 .958976 .9502243 .881304 .8582212 .8634723
+     .8944317 .6986107 .4614375 .3625424 .2696642 .1824746 .02078547 0

@@ -1,0 +1,20 @@
+{
+ "id": "wei2019_bi",
+ "reference": {
+  "authors": ["Z.Wei", "C.Dubceac", "M.A.Petrukhina", "E.V.Dikarev"],
+  "title": "From a volatile molecular precursor to twin-free single crystals of bismuth",
+  "publication": "Chemical Communications 55 (2019) 5717-5719",
+  "year": 2019,
+  "doi": "10.1039/C9CC02820J"
+ },
+ "origin": "Equivalent isotropic displacement Ueq of bismuth from single crystal X-ray diffraction (Mo K alpha, absorption corrected numerically, transmission 0.4 to 5%) at 100 and 298 K, from the CIF files of the publication (COD 7123351 and 7123352).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [100.0, 298.0],
+   "msd_AA2": [0.00636, 0.0189],
+   "msd_err_AA2": [0.00014, 0.00012]
+  }
+ ]
+}

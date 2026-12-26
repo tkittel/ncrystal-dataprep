@@ -1,0 +1,44 @@
+{
+ "id": "smith1967_bi",
+ "reference": {
+  "authors": ["H.G.Smith"],
+  "title": "Lattice dynamics of bismuth",
+  "publication": "Los Alamos Scientific Laboratory report LA-3773 (1967)",
+  "year": 1967,
+  "doi": "10.2172/4497956",
+  "url": "https://www.osti.gov/servlets/purl/4497956"
+ },
+ "origin": "Phonon frequencies of a bismuth single crystal at 75 K along the binary axis (Gamma-K-X) and along Gamma-X in a mirror plane, measured by inelastic neutron scattering (triple-axis spectrometer), from Tables 8 and 9 of the publication, converted from 1e13 rad/s, labelled by representation as there.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma1",
+   "xi": [0.0, 0.0, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.8, 0.9, 1.0, 1.0, 1.0],
+   "frequency_THz": [2.228, 3.024, 1.098, 1.496, 1.671, 2.849, 1.639, 2.944, 1.48, 2.992, 1.273, 2.928, 1.146, 2.785, 2.674, 0.9549, 2.658, 3.024]
+  },
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma2",
+   "xi": [0.0, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.6, 0.6, 0.6, 0.8, 0.8, 0.9, 1.0, 1.0, 1.0],
+   "frequency_THz": [2.228, 0.5252, 0.7162, 0.6366, 0.8435, 2.865, 0.9549, 0.8913, 0.939, 2.865, 1.019, 2.865, 0.8913, 0.7958, 1.035, 2.865]
+  },
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-X",
+   "branch": "sigma1",
+   "xi": [0.0, 0.0, 0.1, 0.2, 0.2, 0.3, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.6, 0.7, 0.8, 0.8, 0.8, 0.8, 0.9, 0.9, 1.0, 1.0, 1.0, 1.0],
+   "frequency_THz": [2.228, 3.024, 2.387, 2.674, 2.992, 1.21, 0.5889, 1.448, 2.913, 2.976, 0.7321, 1.528, 2.944, 0.8276, 1.464, 2.897, 2.944, 1.337, 0.939, 1.162, 2.849, 3.024, 1.05, 2.944, 0.9549, 1.035, 2.865, 3.024]
+  },
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-X",
+   "branch": "sigma2",
+   "xi": [0.0, 0.2, 0.4, 0.4, 0.6, 0.6, 0.8, 0.8, 1.0, 1.0],
+   "frequency_THz": [2.228, 2.515, 0.6366, 2.626, 0.748, 2.674, 0.7799, 2.69, 0.7958, 2.658]
+  }
+ ]
+}

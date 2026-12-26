@@ -1,0 +1,43 @@
+{
+ "id": "yarnell1964_bi",
+ "reference": {
+  "authors": ["J.L.Yarnell", "J.L.Warren", "R.G.Wenzel", "S.H.Koenig"],
+  "title": "Phonon dispersion curves in bismuth",
+  "publication": "IBM Journal of Research and Development 8 (1964) 234-240",
+  "year": 1964,
+  "doi": "10.1147/rd.83.0234"
+ },
+ "origin": "Phonon frequencies of a bismuth single crystal along the trigonal axis (Gamma-T) at 75 and 300 K, measured by inelastic neutron scattering (triple-axis spectrometer), from Table 1 of the publication, converted from 1e13 rad/s. Branches T (TA and TO, doubly degenerate) and L (LA and LO). Their longitudinal phonons along the binary axis are left out (the polarisation was uncertain there, Smith 1967 measured that direction again).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-T",
+   "branch": "T",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.8, 0.9, 0.9, 1.0, 1.0],
+   "frequency_THz": [2.228, 2.26, 2.403, 2.562, 0.5634, 2.722, 0.6923, 2.849, 0.8324, 2.992, 0.9597, 2.992, 1.058, 3.04, 1.124, 3.056, 1.162, 3.04]
+  },
+  {
+   "temperature_K": 75.0,
+   "direction": "Gamma-T",
+   "branch": "L",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.8, 0.9, 0.9, 1.0, 1.0],
+   "frequency_THz": [3.024, 3.008, 3.056, 3.135, 0.9899, 3.199, 1.218, 3.247, 1.405, 3.263, 1.566, 3.279, 1.655, 3.263, 1.767, 3.231, 1.798, 3.247]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-T",
+   "branch": "T",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.8, 0.9, 0.9, 1.0, 1.0],
+   "frequency_THz": [2.165, 2.244, 2.403, 2.562, 0.573, 2.722, 0.7003, 2.833, 0.8276, 2.928, 0.9549, 2.96, 1.05, 2.976, 1.098, 3.04, 1.114, 3.008]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-T",
+   "branch": "L",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.8, 0.9, 0.9, 1.0, 1.0],
+   "frequency_THz": [2.992, 3.008, 2.976, 3.072, 0.9868, 3.135, 1.225, 3.183, 1.401, 3.263, 1.544, 3.215, 1.655, 3.199, 1.751, 3.167, 1.798, 3.215]
+  }
+ ]
+}

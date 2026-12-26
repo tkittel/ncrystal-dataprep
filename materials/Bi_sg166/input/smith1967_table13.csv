@@ -1,0 +1,17 @@
+# Smith, LA-3773 (1967), Table 13: force constants of the
+# fourth-neighbour axially symmetric model of Bi, in 1e4 dyn/cm, with
+# their standard deviations (empty where the value was fixed by the
+# constraints of the model).
+constant,value,error,fixed
+1K11,-0.046,0.008,
+1K22,2.981,0.008,
+1K23,2.360,0.008,
+1K33,1.878,,yes
+2K11,-0.689,0.003,
+2K22,0.021,0.003,
+2K23,0.422,0.004,
+2K33,0.210,,yes
+A3,0.114,0.005,
+B3,-0.002,,yes
+A4,-0.032,0.001,
+B4,0.337,,yes

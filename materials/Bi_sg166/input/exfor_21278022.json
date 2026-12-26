@@ -1,0 +1,80 @@
+{
+ "subentry": "21278022",
+ "title": "-The thermal neutron cross sections of Hf,Br,V,Se,Mo and Bi -.",
+ "authors": [
+  "P.A.Egelstaff"
+ ],
+ "references": [
+  "(R,AERE-N/R-1147,195304)",
+  "(P,AERE-N/R-1131,195304)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MEV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    8.7e-10,
+    9.18e-10,
+    9.73e-10,
+    1.03e-09,
+    1.09e-09,
+    1.16e-09,
+    1.19e-09,
+    1.27e-09,
+    1.35e-09,
+    1.44e-09,
+    1.54e-09,
+    1.66e-09,
+    8.35e-08
+   ],
+   [
+    0.902,
+    0.778,
+    0.842,
+    0.951,
+    0.972,
+    0.905,
+    0.865,
+    0.904,
+    0.968,
+    0.992,
+    1.02,
+    1.08,
+    9.25
+   ],
+   [
+    0.027,
+    0.023,
+    0.025,
+    0.029,
+    0.029,
+    0.027,
+    0.026,
+    0.027,
+    0.029,
+    0.03,
+    0.031,
+    0.032,
+    0.3
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "Corrected for in scattering.",
+  "detector": "Scintillation detector of area 0.02 m**2.",
+  "err-analys": "Statistical errors derived from a nomogram given in appendix.",
+  "facility": "Slow chopper.",
+  "inc-source": "Reactor neutrons.",
+  "method": "Time of flight, described in AERE-N/R-1131. Distance from sample to detector was 3 meters. Also pile oscillator for independent measurements of absorption cross sections.",
+  "status": "Corresponds to graphs in AERE-N/R-1131.",
+  "sample": "Cast bismuth metal blocks."
+ }
+}

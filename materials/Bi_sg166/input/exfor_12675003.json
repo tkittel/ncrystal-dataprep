@@ -1,0 +1,97 @@
+{
+ "subentry": "12675003",
+ "title": "SINGLE-CRYSTAL FILTERS FOR ATENUATING EPITHERMAL NEUTRONS AND GAMMA RAYS IN REACTOR BEAMS",
+ "authors": [
+  "B.M.Rustad",
+  "J.Als-Nielsen",
+  "A.Bahnsen",
+  "C.J.Christiansen",
+  "A.Neilsen"
+ ],
+ "references": [
+  "(J,RSI,36,48,6501)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "ANGSTROM",
+   "B"
+  ],
+  "data": [
+   [
+    3.45,
+    3.6,
+    3.8,
+    4.0,
+    4.3,
+    4.5,
+    4.65,
+    4.85,
+    5.0,
+    5.35,
+    5.5,
+    5.85,
+    6.2,
+    6.5,
+    6.85,
+    7.2,
+    7.55,
+    7.85,
+    8.15,
+    9.05,
+    10.7,
+    12.0
+   ],
+   [
+    0.9,
+    0.55,
+    0.95,
+    0.8,
+    0.5,
+    0.45,
+    0.3,
+    0.6,
+    0.35,
+    0.65,
+    0.4,
+    0.4,
+    0.35,
+    0.3,
+    0.4,
+    0.35,
+    0.3,
+    0.3,
+    0.35,
+    0.35,
+    0.35,
+    0.35
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP"
+   ],
+   "units": [
+    "DEG-K"
+   ],
+   "data": [
+    [
+     77.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "err-analys": "NO INFORMATION",
+  "facility": ". AT BNL GRAPHITE REACTOR",
+  "inc-source": "",
+  "method": "DIFFRACTION",
+  "sample": "TWO CRYSTALS GROWN FROM 99.999 PERCENT PURE BI-209",
+  "status": "DATA READ OFF FROM CURVE"
+ }
+}

@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Bismuth (Bi, trigonal, SG-166 / R-3m)
+#
+# Under usual conditions this phase exists from 0 to the melting point at
+# 544.55K (271.4C [1]).
+#
+# Structure converted from:
+#
+#    "The crystal structure of Bi and of solid solutions
+#     of Pb, Sn, Sb and Te in Bi"
+#    Cucka, P. and Barrett, C.S. [Acta Crystallographica 15, 1962]
+#    DOI: https://dx.doi.org/10.1107/S0365110X62002297
+#    Crystallography Open Database entry 2310889
+#    https://www.crystallography.net/cod/2310889.html
+#    (room temperature)
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/5000215.html
+#    https://www.crystallography.net/cod/7123351.html
+#    https://www.crystallography.net/cod/7123352.html
+#    https://www.crystallography.net/cod/9008576.html
+#    https://www.materialsproject.org/materials/mp-23152
+#
+# The Debye temperature of 105.0K is fitted to the mean squared displacement
+# measured at 298K by single crystal X-ray diffraction [1] (0.01890(12)Aa^2).
+# At 100K it gives 0.0065Aa^2 (measured 0.00636(14)Aa^2). The Debye
+# temperature from the heat capacity measured from 1 to 2K is 120K [2], so the
+# heat capacity of this model is 46% above the measured one at 2K.
+#
+# The shape of the anisotropic displacements (uij) is from the single crystal
+# X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
+# the magnitudes follow from the VDOS curve. Their refinement at 100K gives
+# 0.657, but there the displacements are three times smaller, so the same
+# error from the strong absorption (transmission 0.4 to 5%) changes the shape
+# three times more. The uij change the coherent elastic cross section at 293K
+# by 0.1% rms (0.3% at most), with the shape of 100K by 0.5% (1.5%).
+#
+# Bi scatters almost only coherently, but NCrystal treats inelastic scattering
+# in the incoherent approximation. Below the Bragg cut-off (7.9Aa), where only
+# inelastic scattering and absorption remain, the total cross section of
+# polycrystals measured at 300K [3] is 0.54 to 0.98b from 9.2 to 21.8Aa,
+# against 0.79 to 1.47b from NCrystal, so the calculated inelastic part is 2.1
+# times the measured one (1.8 at 100K, 2.0 at 500K). All VDOS curves compared,
+# including the force constants of [4] and a Debye model, give the same within
+# 6%: the excess comes from the approximation, not from the VDOS. For Bi
+# filters of cold neutrons, use measured cross sections.
+#
+# References:
+#  [1]: "From a volatile molecular precursor to twin-free single crystals
+#       of bismuth", Wei, Z., Dubceac, C., Petrukhina, M. A. and Dikarev,
+#       E. V., Chemical Communications 55 (2019) 5717,
+#       https://doi.org/10.1039/C9CC02820J (COD 7123351, 7123352)
+#  [2]: "Heat capacities from 1 to 30 K of Zn, Cd, Sn, Bi, and Y"
+#       Cetas, T. C., Holste, J. C. and Swenson, C. A., Physical Review
+#       182 (1969) 679, https://doi.org/10.1103/PhysRev.182.679
+#  [3]: "Formation of the long-lived Bi-210 isomer", Hughes, D. J. and
+#       Palevsky, H., Physical Review 92 (1953) 1206,
+#       https://doi.org/10.1103/PhysRev.92.1206 (EXFOR 12243002, 12243005)
+#  [4]: "Lattice dynamics of bismuth", Smith, H. G., Los Alamos Scientific
+#       Laboratory report LA-3773 (1967), https://doi.org/10.2172/4497956
+#
+@CELL
+  lengths 4.546 !! 11.862
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  Bi 0 0 .23389 uij 0.019928667133333 0.019928667133333 0.01684 0.0099643335666667 0 0
+@DYNINFO
+  element Bi
+  fraction 1
+  type vdosdebye
+  debye_temp 105

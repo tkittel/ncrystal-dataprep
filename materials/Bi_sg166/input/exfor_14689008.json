@@ -1,0 +1,40 @@
+{
+ "subentry": "14689008",
+ "title": "Production of Low Energy Neutrons by Filtering through Graphite",
+ "authors": [
+  "H.L.Anderson",
+  "E.Fermi",
+  "L.Marshall"
+ ],
+ "references": [
+  "(J,PR,70,815,1946)"
+ ],
+ "data": {
+  "heads": [
+   "EN-DUMMY",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.0253,
+    0.0015516
+   ],
+   [
+    6.68,
+    1.03
+   ]
+  ]
+ },
+ "conditions": {
+  "comment": "Compiler's comment: 1 eV is approximately equal 11600 K or 1 K = 0.0862 meV. This ratio was used to convert temperatures into neutron energies. Therefore, 18 K neutron temperature is 1.5516 meV (0.0015516 eV).",
+  "detector": "A BF3 proportional counter.",
+  "facility": "The graphite chain reacting pile.",
+  "method": "Neutrons of energy much lower than thermal were produced by filtering a beam of thermal neutrons through a block of graphite 23 cm long. In such a block, Bragg scattering removes the neutrons whose wave-length is less than the largest Bragg wave-length in graphite, 6.69 angstroms. Measurement of the boron absorption of the filtered neutrons showed that they had an effective wavelength of 7.15 angstroms which corresponds to neutron temperatures around 18 Kelvin. The whole assembly was isolated from stray thermal neutrons by the cadmium shield. A cadmium plate could be inserted above the graphite filter in order to measure the background. In all measurements the small background observed with this cadmium plate in place was always subtracted. Measurements by the transmission method were made of the total cross sections of a number of substances with and without the 23-cm long graphite filter.",
+  "sample": "Bi, 76.39 g/cm2.",
+  "status": "Table I, page 816."
+ }
+}
