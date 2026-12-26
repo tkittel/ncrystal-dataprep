@@ -71,7 +71,9 @@ def symmetrised_uij( u, pos, cell, hall ):
     # uij (CIF convention) of a site at pos averaged over its site symmetry
     # (operations of spglib's hall_number), rounded to 4 digits, and averaged
     # again so that the relations of the site symmetry (e.g. U12=U22/2) hold
-    # after the rounding, with its zeros exact.
+    # after the rounding, with its zeros exact. For source values given with
+    # fewer digits (e.g. U12 of 0.00996 against U11 of 0.01993), write the
+    # source digits instead, keeping the relations by hand.
     return _site_average( _site_average( u, pos, cell, hall, 4 ), pos, cell,
                           hall, 8 )
 
