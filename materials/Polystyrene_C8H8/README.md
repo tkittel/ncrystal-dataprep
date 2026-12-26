@@ -26,7 +26,7 @@ of NCrystal 4.4.6:
 
 The file was made by `ncrystal_hfg2ncmat --spec=5xCHaro+1xCHali+1xCH2
 --formula=C8H8 --density=1.0`, which is right for the styrene unit
--CH2-CH(C6H5)- (triage: NCrystal 4.4.7 reproduces its data to 5e-7). The
+-CH2-CH(C6H5)- (triage: NCrystal 4.4.6 reproduces its data to 5e-7). The
 header says that the density varies and is much lower for foams, so the
 file is meant for the solid. But 1.0 g/cm3 matches no solid polystyrene:
 

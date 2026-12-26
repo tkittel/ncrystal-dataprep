@@ -29,7 +29,7 @@
 # header for the validation plots (Ba_sg229_debye.ncmat), the VDOS of the
 # force constants Buchenau et al. (1984) fitted at 293K
 # (Ba_sg229_buchenau.ncmat), the curve of own DFPT (Ba_sg229_dfpt.ncmat,
-# scripts/dft.py), and the VDOS curve of the file in NCrystal 4.4.7 (Oli
+# scripts/dft.py), and the VDOS curve of the file in NCrystal 4.4.6 (Oli
 # 1988, Ba_sg229_oli.ncmat).
 
 import csv
@@ -193,7 +193,7 @@ average 4.5% above those measured at 295K by Mizuki et al. (Phys. Rev. B
 """
 
 dyn_oli = f"""
-The VDOS curve "at 295K" is that of the file of NCrystal 4.4.7, digitised
+The VDOS curve "at 295K" is that of the file of NCrystal 4.4.6, digitised
 from a calculation (pseudopotential theory) of:
 
    "Microscopic theory of the phonon frequencies in bcc barium"

@@ -82,7 +82,7 @@ def structures():
              ( 'COD 2100188 (Caspi 2005)', inp( 'cod_2100188.cif' ), None ),
              ( 'mp-6930 (relaxed)', inp( 'mp-6930.cif' ), None ) )
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),
-                           f'NCrystal {matutils.ncsrc_version()} file', cifs )
+                           f'NCrystal {matutils.release_version()} file', cifs )
     review.print_distances( s, ( ( 'Si', 'O', 4 ), ) )
     review.plot_structures( s, 2, name )
 
@@ -333,7 +333,7 @@ def plot_exfor():
     plots.save( fig, 'xs_exfor.svg' )
 
 def plot_xs():
-    review.plot_xs( ( ( f'NCrystal {matutils.ncsrc_version()} file',
+    review.plot_xs( ( ( f'NCrystal {matutils.release_version()} file',
                         inp( fn ), '--' ),
                       ( 'proposed file', out( fn ), '-' ) ),
                     ( 293.15, 77 ) )
@@ -425,7 +425,7 @@ def plot_dispersion():
                '3.84, 6.21, 6.53, 7.95, 10.44, 10.68)' )
 
 def summary():
-    review.summary( [ ( f'NCrystal {matutils.ncsrc_version()} file',
+    review.summary( [ ( f'NCrystal {matutils.release_version()} file',
                         inp( fn ) ), *dyn() ], elements )
     review.phonopy_summary( ( 'phonondb', 'mp' ) )
     for k in ( 'phonondb', 'mp' ):

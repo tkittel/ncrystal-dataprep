@@ -28,7 +28,7 @@ extra = true
 [[datafile]]
 file = "Ba_sg229_oli.ncmat"
 label = "calculation of Oli 1988"
-reason = "The curve of NCrystal 4.4.7, digitised from a calculation: mean squared displacement at 293 K 1.9 times that of Ba_sg229.ncmat, and entropy 8% above the measured one at 298 K."
+reason = "The curve of NCrystal 4.4.6, digitised from a calculation: mean squared displacement at 293 K 1.9 times that of Ba_sg229.ncmat, and entropy 8% above the measured one at 298 K."
 extra = true
 
 [[plot]]

@@ -442,7 +442,7 @@ def plot_xs():
     wl = np.linspace( 0.3, 8.0, 1540 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
-    files = ( ( 'NCrystal 4.4.7 file', inp( fn ) ),
+    files = ( ( 'NCrystal 4.4.6 file', inp( fn ) ),
               ( 'proposed file', out( fn ) ) )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
         for ( lbl, f ), ls in zip( files, ( '--', '-' ), strict = True ):
@@ -665,7 +665,7 @@ extra = true
 file = "{fn_pdb}"
 label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, \
-with Born charges), for comparison: as the curves of NCrystal 4.4.7, which \
+with Born charges), for comparison: as the curves of NCrystal 4.4.6, which \
 come from an earlier version of the same calculation, its heat capacity is \
 7 to 8% above the measured one from 54 to 80K, as the calculated acoustic \
 and low optical phonons are 1 to 11% softer than measured."

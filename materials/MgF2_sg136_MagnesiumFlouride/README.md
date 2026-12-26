@@ -224,7 +224,7 @@ Listing F at (.1972,.8028,1/2) needs U12 negated.
 
 | Label | VDOS from | File |
 | --- | --- | --- |
-| NCrystal 4.4.7 | phonondb of 2018 (PBEsol) with OCLIMAX (K. Ramic) | `results/` (curves unchanged) |
+| NCrystal 4.4.6 | phonondb of 2018 (PBEsol) with OCLIMAX (K. Ramic) | `results/` (curves unchanged) |
 | phonondb | phonondb mp-1249 now (PBEsol, Born charges), phonopy | `output/..._phonondb.ncmat` |
 | Materials Project | force constants of mp-1249 (PBE, pheasy, no Born charges), phonopy | `output/..._mp.ncmat` |
 | own DFPT, relaxed | Quantum ESPRESSO, LDA, Born charges, at the relaxed cell (see Own calculation), phonopy | `output/..._dfpt.ncmat` |
@@ -250,7 +250,7 @@ Single crystal total cross sections first (what lenses, prisms and
 windows of MgF2 depend on), then Bragg intensities (msd), then the
 thermodynamics and phonons. Ratios are measured over calculated.
 
-| | 4.4.7 | phonondb | Materials Project | own DFPT, relaxed | own DFPT, measured (proposed) |
+| | 4.4.6 | phonondb | Materials Project | own DFPT, relaxed | own DFPT, measured (proposed) |
 | --- | --- | --- | --- | --- | --- |
 | 293K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 0.999 / 0.973 | 1.045 / 1.012 | 1.118 / 1.070 | 1.102 / 1.062 | 1.093 / 1.050 |
 | 293K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.930 / 0.948 / 0.990 / 1.045 | 0.954 / 0.964 / 1.003 / 1.057 | 0.986 / 0.987 / 1.023 / 1.076 | 0.989 / 0.994 / 1.032 / 1.087 | 0.975 / 0.979 / 1.016 / 1.070 |
@@ -271,9 +271,9 @@ thermodynamics and phonons. Ratios are measured over calculated.
 | Same, 48 points from 1 to 4 THz | not known | +5.3 / 6.8% | -1.8 / 6.7% | +4.2 / 9.3% | +1.7 / 3.6% |
 | LO along a, highest (infrared 18.51 THz) | not known | 18.28 | none (no Born charges) | 19.02 | 18.40 |
 
-The 4.4.7 curves come from an earlier version of the phonondb calculation
+The 4.4.6 curves come from an earlier version of the phonondb calculation
 and behave like it, with a little more F weight below 20 meV (msd of F
-6% higher). Sound velocities, Gamma frequencies and branches of 4.4.7 are
+6% higher). Sound velocities, Gamma frequencies and branches of 4.4.6 are
 not known (only its VDOS is).
 
 Notes on the comparison:
@@ -281,13 +281,13 @@ Notes on the comparison:
 - At 293K the two kinds of measurement of Barker et al. differ: the time
   of flight data (SAND) have A = 6.32(13), the monochromatic ones about
   5.8 1/(m nm) above 0.8 nm (squares of Fig. 3, scatter 5.1 to 6.3). The
-  candidates are between them (Sigma/lambda at 1 nm: 4.4.7 6.15,
+  candidates are between them (Sigma/lambda at 1 nm: 4.4.6 6.15,
   phonondb 6.07, Materials Project 5.97, own DFPT 5.91 at the relaxed and
   6.00 at the measured cell, in 1/(m nm)). For 50 mm of MgF2 at 1 nm and
   293K this is a transmission of 0.735, 0.738, 0.742, 0.744 and 0.741,
   against 0.729 (time of flight) and 0.74 to 0.76 (monochromatic). At 77K
   all give 0.910 to 0.912.
-- Thermal neutrons (time of flight, 0.1-0.3 nm): at 293K 4.4.7 is within 3%
+- Thermal neutrons (time of flight, 0.1-0.3 nm): at 293K 4.4.6 is within 3%
   of the data, phonondb 1 to 5%, the own DFPT 5 to 9% (measured cell) and
   6 to 10% (relaxed) and the Materials Project 7 to 12% below them. At 77K the data are 7 to 45% above all
   curves. Barker et al. saw no Bragg dips and fit this part with an extra
@@ -317,13 +317,13 @@ Notes on the comparison:
   (Mg -1%, F +3%) and the own DFPT (measured cell Mg -2%, F +6%, relaxed
   Mg -5%, F +5%). For Bragg intensities
   the differences between candidates are small: the powder Bragg cross
-  section of the Materials Project is 0.4 to 0.9% above 4.4.7 from 3 to
+  section of the Materials Project is 0.4 to 0.9% above 4.4.6 from 3 to
   6.5 Aa at 293K, 1 to 3% from 1.5 to 3 Aa, and 3 to 9% from 0.6 to 1.5
   Aa. The own DFPT at the measured cell is 0.3 to 1.5% below the
-  Materials Project from 0.6 to 3 Aa, and 4 to 8% above 4.4.7 from 0.6
+  Materials Project from 0.6 to 3 Aa, and 4 to 8% above 4.4.6 from 0.6
   to 1 Aa.
 - Heat capacity: Cv must stay below Cp, by about 1% at 300K (Cp-Cv) and less
-  below. 4.4.7 and phonondb are too soft below 150K. The Materials Project
+  below. 4.4.6 and phonondb are too soft below 150K. The Materials Project
   is 1 to 4% above Cp from 54 to 115K, still too soft, but by much less. The
   own DFPT at the measured cell is 3 to 5% above Cp from 54 to 115K and
   as the Materials Project above 150K (+0.7 to -1.6%). At the relaxed
@@ -389,12 +389,12 @@ measured cell is proposed:
   From 0.65 to 1.5 nm all candidates are between them or within 1% of
   them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above them. From 0.3
   to 0.65 nm all are above both, the own DFPT and the Materials Project
-  by 1 to 5%, 4.4.7 by 5 to 8%. At 373K 4.4.7 is closest (within 5%), the
+  by 1 to 5%, 4.4.6 by 5 to 8%. At 373K 4.4.6 is closest (within 5%), the
   others within 4 to 7%. At 77K and 523K all are off alike (incoherent
   approximation, harmonic model). The proposed file and the Materials
   Project are within 1% of each other above 0.3 nm (2% below), so the
   cross sections do not pick between them. Bragg intensities differ by under 1.5%
-  between them, and by up to 8% from 0.6 to 1.5 Aa against 4.4.7.
+  between them, and by up to 8% from 0.6 to 1.5 Aa against 4.4.6.
 - Displacements: both within the scatter of the measurements, close to
   the lattice dynamics of Galtier (Mg -2 and -1%, F +6 and +3%).
 - Phonons: the own DFPT at the measured cell fits the measured dispersion
@@ -403,7 +403,7 @@ measured cell is proposed:
   and the LO-TO splitting, which the Materials Project lacks.
 - Heat capacity, where the data are accurate (0.3%): none is within
   that. Cv/Cp-1 from 54 to 115K: Materials Project +1.2 to +3.9%, own
-  DFPT at the measured cell +2.6 to +5.1%, phonondb +4.0 to +8.1%, 4.4.7
+  DFPT at the measured cell +2.6 to +5.1%, phonondb +4.0 to +8.1%, 4.4.6
   +5.4 to +11.1%. Above 150K the Materials Project and the proposed file
   agree (+0.7 to -1.6%). S(298K), within 0.5%: proposed +0.2%, Materials
   Project -0.2%. The Materials Project is better here by 1 to 2% from 54

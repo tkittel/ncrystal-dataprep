@@ -67,6 +67,13 @@ def ncsrc_version():
     # development snapshot).
     return ( paths.ncsrc / 'VERSION' ).read_text().strip()
 
+def release_version():
+    # The NCrystal release the data files are compared with ("the file of
+    # NCrystal 4.4.6"). Apart from the format, the files of ncsrc_version()
+    # give the same cross sections, within 1% for CaSiO3, Lu2SiO5 and
+    # Y2SiO5 (positions rounded in the conversion to @ATOMSITES).
+    return '4.4.6'
+
 def versions():
     nc = ncsetup.state() or {}
     pkgs = {}

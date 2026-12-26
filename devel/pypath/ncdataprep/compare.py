@@ -204,7 +204,7 @@ def neutron_weighted( curves, fractions, E, fwhm ):
 # NCrystal version), proposed(...) and candidate(...), drawn with
 # style(label), and measured(...) for data points.
 def old( desc ):
-    return f'NCrystal {matutils.ncsrc_version()} stdlib: {desc}'
+    return f'NCrystal {matutils.release_version()} stdlib: {desc}'
 
 def proposed( desc ):
     return f'NEW, PROPOSED: {desc}'

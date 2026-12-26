@@ -5,7 +5,7 @@
 - **Data file** (`results/Ba_sg229.ncmat`, unchanged from the earlier
   work): Debye model of 89.6K fitted to the Debye-Waller factors that Peng
   et al. 1996 calculated from a spectrum of the phonons measured by Mizuki
-  et al. 1985. It replaces the VDOS curve of NCrystal 4.4.7 (Oli 1988,
+  et al. 1985. It replaces the VDOS curve of NCrystal 4.4.6 (Oli 1988,
   calculated, digitised), whose msd at 293K is 1.9 times too large.
 - **Proposed, not applied:** a VDOS calculated here from the
   seventh-neighbour force constants that Mizuki et al. 1985 fitted to the
@@ -55,7 +55,7 @@ meV. The header named the Debye temperature of 89.6K from Peng et al.
 
 The review found the dynamics clearly wrong:
 
-| | file of NCrystal 4.4.7 | Debye model (`results/`) | proposal | reference |
+| | file of NCrystal 4.4.6 | Debye model (`results/`) | proposal | reference |
 | --- | --- | --- | --- | --- |
 | msd at 280K [Aa^2] | 0.0674 | 0.0371 | 0.0351 | 0.0371 (Peng et al. 1996, calculated) |
 | msd at 293K [Aa^2] | 0.0706 | 0.0388 | 0.0367 | 0.0385 (Sears and Shelley 1991, calculated) |
@@ -135,7 +135,7 @@ impure samples). JANAF agrees with Alcock et al. below 300K (S(298.15K)
   4.429, f_2 0.471, typed into `scripts/plots.py`), from a spectrum of the
   force constants of Mizuki et al. 1985.
 - B. A. Oli, ICTP report IC/88/322 (1988): the calculation behind the
-  curve of NCrystal 4.4.7.
+  curve of NCrystal 4.4.6.
 - Y. Chen, PhD thesis, Iowa State University (1986),
   https://doi.org/10.31274/rtd-180813-11893: LDA puts the cell of bcc Ba
   4% below the measured one (Table 1), hence PBE for the own calculation.
@@ -180,7 +180,7 @@ Aa) with a small inelastic part. Candidates (all from
 | force constants of Buchenau et al. (293K) | 0.0345 | +6.6%, +3.5% | 12.7% | -0.7% | +27%, +3.9% |
 | force constants of Buchenau et al. (100K) | 0.0313 | | 13.8% | -2.0% | +15%, -1.3% |
 | own DFPT (PBE, a relaxed) | 0.0331 | +11%, +5.8% | 8.9% | +0.1% | +30%, +7.0% |
-| NCrystal 4.4.7 (Oli 1988) | 0.0706 | -50%, -38% | | +8.4% | +143%, +34% |
+| NCrystal 4.4.6 (Oli 1988) | 0.0706 | -50%, -38% | | +8.4% | +143%, +34% |
 
 Bragg cross sections are relative to the proposal (polycrystal, neutron
 wavelength 1 and 2 Aa), the dispersion rms is over the 71 frequencies
@@ -279,7 +279,7 @@ Trade-offs:
   follow from their force constants (see Open issues).
 - Inelastic scattering: without Bragg scattering the total cross sections
   of the candidates fitted to measured phonons differ by at most 2.1% (the
-  DFPT by 3.4%, the curve of NCrystal 4.4.7 by 22%). All use the
+  DFPT by 3.4%, the curve of NCrystal 4.4.6 by 22%). All use the
   incoherent approximation, though 96% of the scattering of Ba is
   coherent. How large its error is for Ba is not known: no cross section
   of Ba has been measured off Bragg peaks. At 293K inelastic scattering is
@@ -397,7 +397,7 @@ the proposal (total cross sections of Koester et al., heat capacity,
 entropy, msd against Peng et al., VDOS without data, dispersion against
 Mizuki et al.), with the Debye model and the DFPT curve as data files,
 and on request the force constants of Buchenau et al. and the curve of
-NCrystal 4.4.7. Literature data: `koester1985_ba`, `roberts1957_ba`,
+NCrystal 4.4.6. Literature data: `koester1985_ba`, `roberts1957_ba`,
 `furukawa1970_ba`, `rakhmenkulov1976_ba`, `alcock1993_ba_entropy`,
 `peng1996_ba` (calculated), `mizuki1985_ba`, and the branches of the
 force constants `mizuki1985_ba_bvk` and `buchenau1984_ba_293k`

@@ -106,7 +106,7 @@ def _compare( m, f, outdir ):
 
     from . import compare, matutils, plots
     old, new, lbl = _files( m, f )
-    vold = f'NCrystal {matutils.ncsrc_version()}'
+    vold = f'NCrystal {matutils.release_version()}'
     temps = m.report_temps
     plt = plots.plt()
     infos = [ NC.createInfo( f'{p};temp={temps[0]}K' ) for p in ( old, new ) ]

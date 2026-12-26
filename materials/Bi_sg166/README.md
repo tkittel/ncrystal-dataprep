@@ -23,7 +23,7 @@ changes:
   matches), "Structure converted from:", and a statement of the incoherent
   approximation limit below the Bragg cut-off, with numbers.
 - Format: NCMAT v8 with `@ATOMSITES` (NCrystal 4.4.6 has v5 with the six
-  positions listed), as in the NCrystal 4.4.7 sources.
+  positions listed), as in the NCrystal development sources.
 
 `results/Bi_sg166.ncmat` has the same header changes and uij with the
 VDOS curve of NCrystal 4.4.6, until the VDOS is decided.

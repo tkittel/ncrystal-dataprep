@@ -95,7 +95,7 @@ gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
 dyn_phonondb = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the PBEsol
 phonon calculation of mp-1249 in phonondb [PHONONDB] (a later version than
-that of the curves of NCrystal 4.4.7). Their harmonic heat capacity is above the
+that of the curves of NCrystal 4.4.6). Their harmonic heat capacity is above the
 measured one [CP] by {c60:.0%} at 60K and {c100:.0%} at 100K. The mean
 squared displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while
 neutron diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2

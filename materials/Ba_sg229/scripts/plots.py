@@ -24,7 +24,7 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS of the candidates (proposed: force constants of Mizuki et al. 1985;
 # the Debye model of results/, the force constants of Buchenau et al. 1984
-# at 293 and 100K, own DFPT, and the curve of NCrystal 4.4.7), their phonon
+# at 293 and 100K, own DFPT, and the curve of NCrystal 4.4.6), their phonon
 # branches against the energies measured by Mizuki et al., Debye
 # temperatures, heat capacity against Roberts 1957, Furukawa and Ishihara
 # 1970 and Rakhmenkulov et al. 1976, msd against Peng et al. 1996 and Sears
@@ -689,7 +689,7 @@ extra = true
 [[datafile]]
 file = "Ba_sg229_oli.ncmat"
 label = "calculation of Oli 1988"
-reason = "The curve of NCrystal 4.4.7, digitised from a calculation: mean \
+reason = "The curve of NCrystal 4.4.6, digitised from a calculation: mean \
 squared displacement at 293 K 1.9 times that of {fn}, and entropy 8% \
 above the measured one at 298 K."
 extra = true

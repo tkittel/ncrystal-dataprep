@@ -20,7 +20,7 @@ extra = true
 [[datafile]]
 file = "MgF2_sg136_MagnesiumFlouride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, with Born charges), for comparison: as the curves of NCrystal 4.4.7, which come from an earlier version of the same calculation, its heat capacity is 7 to 8% above the measured one from 54 to 80K, as the calculated acoustic and low optical phonons are 1 to 11% softer than measured."
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, with Born charges), for comparison: as the curves of NCrystal 4.4.6, which come from an earlier version of the same calculation, its heat capacity is 7 to 8% above the measured one from 54 to 80K, as the calculated acoustic and low optical phonons are 1 to 11% softer than measured."
 extra = true
 
 [[datafile]]

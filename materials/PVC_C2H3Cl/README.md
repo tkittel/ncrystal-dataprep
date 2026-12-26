@@ -27,7 +27,7 @@ Changes of `results/PVC_C2H3Cl.ncmat` against PVC_C2H3Cl.ncmat of NCrystal
 
 The file was made by `ncrystal_hfg2ncmat --spec=1xCH2+1xCHali
 --formula=C2H3Cl --density=1.3`, right for the repeat unit -CH2-CHCl-
-(triage: NCrystal 4.4.7 reproduces its data to 5e-6). Its header says that
+(triage: NCrystal 4.4.6 reproduces its data to 5e-6). Its header says that
 the density "can vary from 1.1g/cm3 to 1.45g/cm3, where higher density
 materials are more rigid". That is the range of commercial PVC in Titow,
 PVC Technology (1984), p. 1186, as quoted by Wikipedia: rigid 1.3 to 1.45,
