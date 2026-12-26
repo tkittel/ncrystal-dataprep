@@ -1,10 +1,7 @@
 {
- "papers_wanted": [
-  {
-   "search": null,
-   "publication": null,
-   "need": "the companion article on the ORNL polystyrene evaluation of ENDF/B-VIII.1 (H and C partial DOS from CASTEP DFPT and OCLIMAX, peak weights fitted to VISION S(Q,w) and RPI transmissions), announced in Nobre et al., Nucl. Data Sheets 210 (2026) 1: the fitted curves, the measured VISION spectra and how they compare at low energy, to decide whether to replace the functional-group H VDOS and the 400 K Debye model of C"
-  }
- ],
- "questions": []
+ "papers_wanted": [],
+ "questions": [
+  "Polystyrene_C8H8: density 1.05 g/cm3 proposed, the middle of the 1.04 to 1.065 g/cm3 reported for solid atactic polystyrene (Gaur and Wunderlich 1982, also their samples at 1.04, 1.047 and 1.051) and within 0.6% of the RPI plates of Fritz et al. 2023 (1.0460 and 1.0435 g/cm3). NCrystal 4.4.6 has 1.0 g/cm3, 4 to 6% too low for any solid grade. Alternative: 1.045 g/cm3, the RPI plates, which also validate the cross sections. Agreed on 1.05?",
+  "Polystyrene_C8H8: the fix keeps the dynamics of ncrystal_hfg2ncmat (H from functional groups, C as a 400 K Debye solid, harmonic Cv 1.7 to 2.3 times the measured Cp of Gaur and Wunderlich 1982). The RPI cross sections agree within 0.6% from 10 meV to 19 eV, but are 3.6 to 5.4% above the file below 2 meV. The ORNL evaluation of ENDF/B-VIII.1 (H and C in polystyrene, fitted to VISION spectra and the same RPI data) is the obvious candidate for a full pass, together with the Debye model of C shared by the polymer files (STATUS.md). Proposed: keep the dynamics in this quick fix. Agreed?"
+ ]
 }

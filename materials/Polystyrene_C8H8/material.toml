@@ -1,0 +1,9 @@
+stdlib = [ "Polystyrene_C8H8.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 44
+changelog = """Polystyrene_C8H8.ncmat: density of solid atactic polystyrene, 1.05 \
+instead of 1.0g/cm3 (macroscopic cross sections +5%), header updated (title \
+with formula and state, sources of the density and of the hydrogen VDOS, \
+the Debye model of carbon, comparison with measured cross sections)."""
+nctest_reason = "density of solid polystyrene for release 5.0.0"
