@@ -1,0 +1,10 @@
+stdlib = [ "PVC_C2H3Cl.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 45
+changelog = """PVC_C2H3Cl.ncmat: density of amorphous PVC without additives, 1.41 \
+instead of 1.3g/cm3 (macroscopic cross sections +8.5%), header updated \
+(title with formula and state, what the composition describes, sources of \
+the densities and of the hydrogen VDOS, the Debye model of carbon and \
+chlorine)."""
+nctest_reason = "density of PVC without additives for release 5.0.0"

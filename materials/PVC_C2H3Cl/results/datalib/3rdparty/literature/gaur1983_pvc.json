@@ -1,0 +1,19 @@
+{
+ "id": "gaur1983_pvc",
+ "reference": {
+  "authors": ["U.Gaur", "B.B.Wunderlich", "B.Wunderlich"],
+  "title": "Heat Capacity and Other Thermodynamic Properties of Linear Macromolecules. VII. Other Carbon Backbone Polymers",
+  "publication": "Journal of Physical and Chemical Reference Data 12 (1983) 29-63",
+  "year": 1983,
+  "doi": "10.1063/1.555677"
+ },
+ "origin": "Heat capacity of amorphous poly(vinyl chloride) per mol of C2H3Cl, recommended in Table 31 of the publication from the adiabatic calorimetry of Chang (1977, 0.1%) on largely amorphous samples: the values at 100, 200 and 298.15 K only.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15],
+   "cp_J_per_K_mol": [26.82, 43.03, 59.03]
+  }
+ ]
+}
