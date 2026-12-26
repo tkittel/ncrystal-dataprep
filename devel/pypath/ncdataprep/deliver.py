@@ -179,6 +179,28 @@ def _fetched( datalib ):
     st = _dl( datalib, 'status', '--porcelain', '-uall', '--', '3rdparty' )
     return [ datalib / ln[3:] for ln in st.splitlines() ]
 
+_unused_code = '''
+import sys
+sys.path.insert( 0, sys.argv[1] )
+from ncdatalib import defs
+m = [ defs.load_file( f ) for f in defs.files() ]
+for k, s in defs.sources.items():
+    for i in sorted( set( s.cached_ids() ) - set( defs.data_ids( m, k ) ) ):
+        print( s.cache_path( i ) )
+'''
+
+def _removed_unused( datalib ):
+    # Removes the data sets in 3rdparty/ of ncrystal-datalib which no
+    # validation definition refers to any more (e.g. a material no longer
+    # shows them): returns their paths.
+    out = subprocess.run( [ 'python3', '-c', _unused_code,
+                            str( datalib / 'devel' / 'pypath' ) ],
+                          check = True, cwd = datalib, capture_output = True,
+                          text = True ).stdout.split()
+    for f in out:
+        pathlib.Path( f ).unlink()
+    return [ pathlib.Path( f ) for f in out ]
+
 def _commit( datalib, files, msg, trailer ):
     if trailer:
         msg += f'\n\nAssisted-by: {trailer}'
@@ -281,6 +303,7 @@ def deliver( datalib, push = False, trailer = None ):
             msg = [ f'{m.name}: validation data from ncrystal-dataprep', '',
                     'The data file is unchanged.' ]
         files += _copytree( m.dir / 'results' / 'datalib', datalib, done )
+        files += _removed_unused( datalib )
         files += _fetched( datalib )
         if not files:
             continue
