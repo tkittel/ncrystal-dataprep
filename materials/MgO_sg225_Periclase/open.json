@@ -1,12 +1,6 @@
 {
- "papers_wanted": [
-  { "search": "On the heat capacity of crystalline magnesium oxide, Barron Berg Morrison",
-    "publication": "T. H. K. Barron, W. T. Berg and J. A. Morrison, \"On the heat capacity of crystalline magnesium oxide\", Proc. R. Soc. A 250 (1959) 70-83, doi:10.1098/rspa.1959.0051",
-    "need": "tabulated Cp of a single crystal from 3 to 270K. Decision: which of shell model D, the Materials Project and phonondb, by Cp at 20 to 100K (Cv at 50K: 0.857, 0.878 and 0.951 J/(K mol MgO)). NIST-JANAF uses it but tabulates Cp only from 100K. Giauque and Archibald, J. Am. Chem. Soc. 59 (1937) 561, doi:10.1021/ja01282a039 (Cp from 20K) would serve the same decision. With 0 papers, shell model D is proposed on NIST-JANAF from 100K, the sound velocities and the LO frequencies",
-    "open_access": false }
- ],
+ "papers_wanted": [],
  "questions": [
-  "MgO: replace the VDOS curves by those of the breathing shell model D of Sangster et al. 1970 (output/MgO_sg225_Periclase.ncmat)? It gives the measured sound velocities within 0.1% and LO frequencies within 0.9 THz, Cv/Cp(NIST-JANAF)-1 +2.2% at 100K, msd at 293K 5 to 6% below the measurements. Alternatives: Materials Project (Cv +3.4%, C44 shear waves 4.5% slow, no LO-TO splitting), phonondb (Cv +7.7%). Cross sections below the Bragg cut-off at 293K: 4 to 6% below NCrystal 4.4.6 with any of them.",
-  "MgO: one VDOS of room temperature phonons for all temperatures. At 77K (cooled filters) the phonons are about 0.9% harder. Acceptable, or is a separate low temperature file wanted?"
+  "MgO: replace the VDOS curves by those of the breathing shell model D of Sangster et al. 1970 (output/MgO_sg225_Periclase.ncmat)? It gives the measured sound velocities within 0.1% and LO frequencies within 0.9 THz, Cv/Cp-1 against the measurements of Barron et al. 1959 of +4.0% at 20K, +2.7% at 50K and +2.2% at 100K, msd at 293K 5 to 6% below the diffraction measurements. Alternatives: Materials Project (+4.0%, +5.2%, +3.5%, C44 shear waves 4.5% slow, no LO-TO splitting), phonondb (+12.2%, +14.0%, +7.8%). Cross sections below the Bragg cut-off at 293K: 4 to 6% below NCrystal 4.4.6 with any of them."
  ]
 }

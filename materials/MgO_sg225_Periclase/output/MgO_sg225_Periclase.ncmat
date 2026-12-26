@@ -27,15 +27,18 @@ NCMAT v8
 # and dielectric constants, at a=4.211Aa. It gives the sound velocities of the
 # measured elastic constants within 0.2%, and the longitudinal optical
 # frequencies measured by neutrons within 0.9THz. Below 3meV the curves follow
-# the E^2 law of sound waves. Their harmonic heat capacity differs from that
-# of NIST-JANAF [2] by +2.2% at 100K and -1.0% at 298.15K (where Cp exceeds Cv
-# by about 1.4%), and their entropy at 298.15K by +0.5%. Their mean squared
-# displacements at 293K are 0.0038 (Mg) and 0.0041Aa^2 (O). The curves
-# describe the phonons at room temperature.
+# the E^2 law of sound waves. Their harmonic heat capacity differs from the
+# measured one [2] by +4.0% at 20K, +2.7% at 50K and +2.2% at 100K, and from
+# that of NIST-JANAF [3] by -1.0% at 298.15K (where Cp exceeds Cv by about
+# 1%), and their entropy at 298.15K by +0.5%. The curves describe the phonons
+# at room temperature: below 30K their heat capacity is 4% high, as their
+# Debye temperature (934K, that of the elastic constants at room temperature)
+# is below the 946K measured at 0K [2]. Their mean squared displacements at
+# 293K are 0.0038 (Mg) and 0.0041Aa^2 (O).
 #
 # X-ray and electron diffraction on single crystals at room temperature give
-# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [3], and other
-# high-order refinements agree within 0.0003Aa^2 [4].
+# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [4], and other
+# high-order refinements agree within 0.0003Aa^2 [5].
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).
@@ -44,13 +47,16 @@ NCMAT v8
 #  [1]: Sangster, M. J. L., Peckham, G. and Saunderson, D. H., "Lattice
 #       dynamics of magnesium oxide", J. Phys. C: Solid State Phys. 3 (1970)
 #       1026, https://doi.org/10.1088/0022-3719/3/5/017
-#  [2]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
+#  [2]: Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
+#       of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
+#       https://doi.org/10.1098/rspa.1959.0051
+#  [3]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
 #       https://doi.org/10.18434/T42S31
-#  [3]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
+#  [4]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
 #       density of MgO: implications of precise new measurements for theory",
 #       Phys. Rev. Lett. 78 (1997) 4777,
 #       https://doi.org/10.1103/PhysRevLett.78.4777
-#  [4]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
+#  [5]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
 #       Kitaneh, R. and Feil, D., "X-ray and electron diffraction study of
 #       MgO", Acta Cryst. B 54 (1998) 8,
 #       https://doi.org/10.1107/S0108768197008963

@@ -1,7 +1,7 @@
 summary = """
 Magnesium oxide (periclase, rock salt structure), stable up to its melting point at 3105K. The structure is the X-ray refinement of Hazen (1976) at 24C. The VDOS curves come from the breathing shell model D of Sangster et al. (1970), fitted to phonons measured by neutrons and to the elastic and dielectric constants. It gives the measured sound velocities within 0.1% and the longitudinal optical frequencies within 0.9THz.
 
-The displacements at 293K are 5 to 6% below the mean of four diffraction measurements, with O 8% above Mg (measured 9%). The heat capacity is within 2.2% of NIST-JANAF from 100 to 300K. The PBEsol phonons of phonondb have shear waves 4.5% too slow, equal displacements of Mg and O, and a heat capacity 7.7% above NIST-JANAF at 100K. Those of the Materials Project lack the splitting of the optical modes and give a heat capacity 3.4% above it at 100K. No measured cross section below the Bragg cut-off (0.49nm), where MgO is used as a filter, was found.
+The heat capacity is 4.0% above that measured by Barron et al. at 20K, 2.7% at 50K and 2.2% at 100K. The displacements at 293K are 5 to 6% below the mean of four diffraction measurements, with O 8% above Mg (measured 9%). The PBEsol phonons of phonondb have shear waves 4.5% too slow, equal displacements of Mg and O, and a heat capacity 14% high at 50K. Those of the Materials Project lack the splitting of the optical modes and give 5.2% at 50K. No measured cross section below the Bragg cut-off (0.49nm), where MgO is used as a filter, was found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,13 +13,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "MgO_sg225_Periclase_mp.ncmat"
 label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project (pheasy, mp-1265, no Born charges). Its displacements at 293K (0.0039 and 0.0040 Aa^2 for Mg and O) and heat capacity are close to those of MgO_sg225_Periclase.ncmat, but its shear waves set by C44 are 4.5% slower than those of the measured elastic constants, and without the non-analytic term its longitudinal optical modes near the zone centre are up to 9 THz too low."
+reason = "VDOS from the force constants of the Materials Project (pheasy, mp-1265, no Born charges). Its displacements at 293K (0.0039 and 0.0040 Aa^2 for Mg and O) are close to those of MgO_sg225_Periclase.ncmat, and so is its heat capacity below 30K, but it is 5.2% above the measured one at 50K (MgO_sg225_Periclase.ncmat: +2.7%). Its shear waves set by C44 are 4.5% slower than those of the measured elastic constants, and without the non-analytic term its longitudinal optical modes near the zone centre are up to 9 THz too low."
 extra = true
 
 [[datafile]]
 file = "MgO_sg225_Periclase_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1265, with Born charges). Its shear waves set by C44 are 4.5% slower than those of the measured elastic constants, so its heat capacity is 7.7% above that of NIST-JANAF at 100K (MgO_sg225_Periclase.ncmat: +2.2%), and Mg and O have the same displacements at 293K (0.0041 Aa^2), while diffraction gives Mg 8% below O."
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1265, with Born charges). Its shear waves set by C44 are 4.5% slower than those of the measured elastic constants, so its heat capacity is 14.0% above the measured one at 50K (MgO_sg225_Periclase.ncmat: +2.7%), and Mg and O have the same displacements at 293K (0.0041 Aa^2), while diffraction gives Mg 8% below O."
 extra = true
 
 [[plot]]
@@ -44,9 +44,14 @@ note = "powder"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of NIST-JANAF (an evaluation of calorimetry). MgO_sg225_Periclase.ncmat is +2.2% from it at 100K and -1.0% at 298.15K, where Cp exceeds the harmonic Cv by about 1.4%: the curves describe the phonons at room temperature, which are about 1% softer than those at 100K (thermal expansion). The Materials Project gives +3.4% at 100K and phonondb +7.7%. Both have shear waves 4.5% slower than those of the measured elastic constants (see the phonon dispersion)."
-xmin = 20
+comment = "Heat capacity of a single crystal measured by Barron et al. from 9.8 to 270K, and of NIST-JANAF (an evaluation of calorimetry, from Barron et al. below 270K). MgO_sg225_Periclase.ncmat is +4.0% from the measurements at 20K, +2.7% at 50K and +2.2% at 100K, and -1.0% from NIST-JANAF at 298.15K, where Cp exceeds the harmonic Cv by about 1%. The curves describe the phonons at room temperature: their Debye temperature (934K, that of the measured elastic constants at room temperature) is below the 946K that Barron et al. derive at 0K, so Cv is 4% high below 30K. The Materials Project gives +4.0%, +5.2% and +3.5% at 20, 50 and 100K, phonondb +12.2%, +14.0% and +7.8%. Both have shear waves 4.5% slower than those of the measured elastic constants (see the phonon dispersion)."
+xmin = 5
 xmax = 320
+
+[[plot.data]]
+literature = "barron1959_mgo"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_mg008_mgo"

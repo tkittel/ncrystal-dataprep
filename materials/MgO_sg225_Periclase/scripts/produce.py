@@ -83,9 +83,10 @@ dyn_old = """\
 WRAP The VDOS curves were calculated using Phonopy [PHONOPY] input files from
 phonondb [PHONONDB2018] (without the non-analytic term) and OCLIMAX
 [OCLIMAX] software by Kemal Ramic from ESS Spallation Physics group. Their
-harmonic heat capacity differs from that of NIST-JANAF [JANAF] by
-{c100:+.1%} at 100K and {c298:+.1%} at 298.15K. Their mean squared
-displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
+harmonic heat capacity differs from the measured one [BBM] by {c20:+.0%} at
+20K, {c50:+.0%} at 50K and {c100:+.1%} at 100K, and from that of NIST-JANAF
+[JANAF] by {c298:+.1%} at 298.15K. Their mean squared displacements at 293K
+are {mmg} (Mg) and {mo}Aa^2 (O).
 
 WRAP MEASURED
 """
@@ -99,11 +100,14 @@ elastic and dielectric constants, at a=4.211Aa. It gives the sound
 velocities of the measured elastic constants within 0.2%, and the
 longitudinal optical frequencies measured by neutrons within {lo:.1f}THz.
 Below {emin:g}meV the curves follow the E^2 law of sound waves. Their
-harmonic heat capacity differs from that of NIST-JANAF [JANAF] by
-{c100:+.1%} at 100K and {c298:+.1%} at 298.15K (where Cp exceeds Cv by
-about 1.4%), and their entropy at 298.15K by {s298:+.1%}. Their mean
-squared displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O). The curves
-describe the phonons at room temperature.
+harmonic heat capacity differs from the measured one [BBM] by {c20:+.1%} at
+20K, {c50:+.1%} at 50K and {c100:+.1%} at 100K, and from that of NIST-JANAF
+[JANAF] by {c298:+.1%} at 298.15K (where Cp exceeds Cv by about 1%), and
+their entropy at 298.15K by {s298:+.1%}. The curves describe the phonons at
+room temperature: below 30K their heat capacity is 4% high, as their Debye
+temperature ({theta:.0f}K, that of the elastic constants at room
+temperature) is below the 946K measured at 0K [BBM]. Their mean squared
+displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
 
 WRAP MEASURED
 """
@@ -113,7 +117,8 @@ WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the PBEsol
 phonon calculation of mp-1265 in phonondb [PHONONDB] (with the
 non-analytic term), whose shear waves set by C44 are 4.5% slower than
 those of the measured elastic constants. Their harmonic heat capacity
-differs from that of NIST-JANAF [JANAF] by {c100:+.1%} at 100K and
+differs from the measured one [BBM] by {c20:+.1%} at 20K, {c50:+.1%} at 50K
+and {c100:+.1%} at 100K, and from that of NIST-JANAF [JANAF] by
 {c298:+.1%} at 298.15K, and their entropy at 298.15K by {s298:+.1%}. Their
 mean squared displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
 
@@ -125,8 +130,10 @@ WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
 constants of mp-1265 of the Materials Project [MP] (pheasy), which have no
 non-analytic term (no Born charges), so the longitudinal optical modes near
 Gamma are up to 9THz below those measured by neutrons. Their harmonic heat
-capacity differs from that of NIST-JANAF [JANAF] by {c100:+.1%} at 100K
-and {c298:+.1%} at 298.15K, and their entropy at 298.15K by {s298:+.1%}.
+capacity differs from the measured one [BBM] by {c20:+.1%} at 20K,
+{c50:+.1%} at 50K and {c100:+.1%} at 100K, and from that of NIST-JANAF
+[JANAF] by {c298:+.1%} at 298.15K, and their entropy at 298.15K by
+{s298:+.1%}.
 Their mean squared displacements at 293K are {mmg} (Mg) and {mo}Aa^2
 (O).
 
@@ -156,6 +163,10 @@ https://www.materialsproject.org/materials/mp-1265""",
 Sangster, M. J. L., Peckham, G. and Saunderson, D. H., "Lattice
 dynamics of magnesium oxide", J. Phys. C: Solid State Phys. 3 (1970)
 1026, https://doi.org/10.1088/0022-3719/3/5/017""",
+    'BBM' : """\
+Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
+of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
+https://doi.org/10.1098/rspa.1959.0051""",
     'JANAF' : """\
 NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
 https://doi.org/10.18434/T42S31""",
@@ -208,6 +219,26 @@ def janaf_ratio( c, t, col ):
     return 2 * sum( fractions[el] * f( *compare.full_curve( *v ), t )
                     for el, v in c.items() ) / ref - 1
 
+def barron_ratio( c, t ):
+    # Harmonic Cv of curves c over that of Table 2 of Barron et al. (Cp
+    # minus Cp-Cv, per mol of MgO) - 1 at t.
+    rows = csv.DictReader(
+        line for line in ( matutils.subdir( 'input' )
+                           / 'barron1959_table2.csv' ).read_text()
+        .splitlines() if not line.startswith( '#' ) )
+    r = next( r for r in rows if float( r['T'] ) == t )
+    cv = 4.184 * ( float( r['Cp'].strip( '()' ) )
+                   - float( r['CpCv'] or 0 ) )
+    return 2 * sum( fractions[el] * compare.cv( *compare.full_curve( *v ), t )
+                    for el, v in c.items() ) / cv - 1
+
+def debye_temperature( c, t = 2.0 ):
+    # Apparent Debye temperature (K) of curves c at t (low temperature
+    # limit).
+    cv = sum( fractions[el] * compare.cv( *compare.full_curve( *v ), t )
+              for el, v in c.items() )
+    return t * ( 12 * np.pi**4 / 5 * 8.314462618 / cv )**( 1 / 3 )
+
 def table1():
     # Rows of Table 1 of Sangster et al. (LO frequencies, THz).
     return list( csv.DictReader(
@@ -231,7 +262,9 @@ def lo_deviations( model = 'D' ):
 def write( c, dyn, filename, where, **kw ):
     m = review.msd( review.with_curves( composer( '' ), c ), 293 )
     txt = dyn.replace( 'MEASURED', measured ).format(
-        c100 = janaf_ratio( c, 100, 1 ), c298 = janaf_ratio( c, 298.15, 1 ),
+        c20 = barron_ratio( c, 20 ), c50 = barron_ratio( c, 50 ),
+        c100 = barron_ratio( c, 100 ), c298 = janaf_ratio( c, 298.15, 1 ),
+        theta = debye_temperature( c ),
         s298 = janaf_ratio( c, 298.15, 2 ), mmg = m['Mg'], mo = m['O'], **kw )
     comp = review.with_curves( composer( wrapped( text(
         txt.rstrip( '\n' ) ) ) ), c )

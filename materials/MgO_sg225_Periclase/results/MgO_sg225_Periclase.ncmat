@@ -23,12 +23,13 @@ NCMAT v8
 # The VDOS curves were calculated using Phonopy [1] input files from phonondb
 # [2] (without the non-analytic term) and OCLIMAX [3] software by Kemal Ramic
 # from ESS Spallation Physics group. Their harmonic heat capacity differs from
-# that of NIST-JANAF [4] by +13.0% at 100K and +0.7% at 298.15K. Their mean
-# squared displacements at 293K are 0.0049 (Mg) and 0.0049Aa^2 (O).
+# the measured one [4] by +137% at 20K, +43% at 50K and +13.0% at 100K, and
+# from that of NIST-JANAF [5] by +0.7% at 298.15K. Their mean squared
+# displacements at 293K are 0.0049 (Mg) and 0.0049Aa^2 (O).
 #
 # X-ray and electron diffraction on single crystals at room temperature give
-# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [5], and other
-# high-order refinements agree within 0.0003Aa^2 [6].
+# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [6], and other
+# high-order refinements agree within 0.0003Aa^2 [7].
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).
@@ -43,13 +44,16 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
-#  [4]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
+#  [4]: Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
+#       of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
+#       https://doi.org/10.1098/rspa.1959.0051
+#  [5]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
 #       https://doi.org/10.18434/T42S31
-#  [5]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
+#  [6]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
 #       density of MgO: implications of precise new measurements for theory",
 #       Phys. Rev. Lett. 78 (1997) 4777,
 #       https://doi.org/10.1103/PhysRevLett.78.4777
-#  [6]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
+#  [7]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
 #       Kitaneh, R. and Feil, D., "X-ray and electron diffraction study of
 #       MgO", Acta Cryst. B 54 (1998) 8,
 #       https://doi.org/10.1107/S0108768197008963

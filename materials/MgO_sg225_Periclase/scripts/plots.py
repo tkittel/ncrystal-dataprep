@@ -171,45 +171,75 @@ def plot_vdos():
                for lbl, f in dyn() ]
     review.plot_vdos( curves, fractions, 0.095 )
 
+CAL = 4.184 # J per thermochemical calorie
+
+def barron():
+    # Measured T (K) and Cp (J/(K mol MgO)) of the Appendix of Barron et al.
+    r = rows( 'barron1959_appendix.csv' )
+    return ( np.array( [ float( x['T'] ) for x in r ] ),
+             CAL * np.array( [ float( x['Cp'] ) for x in r ] ) )
+
+def barron_cv():
+    # {T: Cv (J/(K mol MgO))} of Table 2 of Barron et al., Cp minus Cp-Cv
+    # (not printed below 75K, where it is below 0.1%).
+    return { float( x['T'] ) : CAL * ( float( x['Cp'].strip( '()' ) )
+                                       - float( x['CpCv'] or 0 ) )
+             for x in rows( 'barron1959_table2.csv' ) }
+
+def barron_ratio( f, t ):
+    # Harmonic Cv of data file f over Cv of Table 2 of Barron et al. - 1.
+    return 2 * compare.cv_file( f, [ t ] )[0] / barron_cv()[t] - 1
+
 def plot_heatcapacity():
-    # Cv of the candidates per mol of atoms from 5 to 320K against Cp of
-    # NIST-JANAF, and Cv/Cp-1. Printed: Cv/Cp-1 at the temperatures of
-    # the table, and Cv at 20, 50 and 75K, for comparisons with
-    # measurements below 100K.
+    # Cv of the candidates per mol of atoms from 5 to 320K against the
+    # measured Cp of Barron et al. and Cp of NIST-JANAF, and Cv/Cp-1 at the
+    # measured points. Printed: Cv/Cv(Barron et al., Table 2)-1 at its
+    # temperatures, Cv/Cp(NIST-JANAF)-1, and apparent Debye temperatures at
+    # 2K (Barron et al.: 946(4)K at 0K).
     plt = plots.plt()
     T, cp, _ = compare.janaf( janaf_table, tmin = 50, tmax = 400 )
     cp = cp / 2
+    Tb, cpb = barron()
+    cpb = cpb / 2
     Tc = np.linspace( 5, 320, 316 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
                              layout = 'constrained' )
+    t2 = [ t for t in barron_cv() if t >= 10 ]
     for ( lbl, f ), st in zip( dyn(), compare.styles(
             [ lb for lb, _ in dyn() ] ), strict = True ):
         axs[0].plot( Tc, compare.cv_file( f, Tc ), label = lbl, **st )
+        axs[1].plot( Tb, 100 * ( compare.cv_file( f, Tb ) / cpb - 1 ),
+                     **{ **st, 'ls' : 'none', 'marker' : 'o', 'ms' : 2 } )
         r = compare.cv_file( f, T ) / cp - 1
-        axs[1].plot( T, 100 * r, marker = 'o', ms = 3, **st )
-        print( f'{lbl}: Cv/Cp(NIST-JANAF)-1 ' + ', '.join(
-            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) )
-            + '; Cv [J/(K mol MgO)] ' + ', '.join(
-                f'{t:g}K {2 * c:.3f}' for t, c in zip(
-                    ( 20, 50, 75 ), compare.cv_file( f, [ 20, 50, 75 ] ),
-                    strict = True ) ) )
+        theta = 2 * ( 12 * np.pi**4 / 5 * 8.314462618
+                      / compare.cv_file( f, [ 2.0 ] )[0] )**( 1 / 3 )
+        print( f'{lbl}: Cv/Cv(Barron et al.)-1 ' + ', '.join(
+            f'{t:g}K {barron_ratio( f, t ):+.1%}' for t in t2 )
+            + '; Cv/Cp(NIST-JANAF)-1 ' + ', '.join(
+                f'{t:g}K {x:+.1%}' for t, x in zip( T, r, strict = True ) )
+            + f'; Debye temperature at 2K {theta:.0f}K' )
+    axs[0].plot( Tb, cpb, 'ks', ms = 2.5, mfc = 'none',
+                 label = compare.measured( 'Cp, Barron et al. 1959' ) )
     axs[0].plot( T, cp, 'ko', ms = 3, label = compare.measured(
         'Cp, NIST-JANAF Mg-008 (evaluation of calorimetry)' ) )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
-    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_ylabel( 'Cv / Cp(Barron et al.) - 1 [%]' )
     axs[1].set_xlabel( 'Temperature [K]' )
     axs[1].set_xlim( 0, 320 )
+    axs[1].set_ylim( -5, 20 )
     plots.save( fig, 'heatcapacity.svg' )
 
 def shell_table():
     # Numbers of the shell models of Sangster et al. (VDOS of
     # output/vdos_sangster<key>.txt) and of the other calculations for the
-    # README: msd at 300K, Cv/Cp-1 and S/S-1 against NIST-JANAF, and Cv at
-    # 50K.
+    # README: msd at 300K, Cv/Cp-1 and S/S-1 against NIST-JANAF, and Cv
+    # against that of Barron et al. at 20 and 50K (mesh sums, so not lower,
+    # where the meshes of A to C and E to G are too coarse).
     T, cp, S = compare.janaf( janaf_table )
+    cvb = barron_cv()
     def at( arr, t ):
         return arr[np.argmin( np.abs( T - t ) )]
     sh = shell()
@@ -231,7 +261,9 @@ def shell_table():
             for t in ( 100, 200, 298.15 ) ) + ', S/S-1 ' + ' '.join(
                 f'{t:g}K {tot( compare.entropy, t ) / at( S, t ) - 1:+.1%}'
                 for t in ( 100, 298.15 ) )
-              + f', Cv(50K) {tot( compare.cv, 50 ):.3f} J/(K mol MgO)' )
+              + ', Cv/Cv(Barron et al.)-1 ' + ' '.join(
+                  f'{t:g}K {tot( compare.cv, t ) / cvb[t] - 1:+.1%}'
+                  for t in ( 20.0, 50.0 ) ) )
 
 def plot_thermo():
     review.plot_thermo( dyn(), janaf_table, 2, 1500,
@@ -602,12 +634,29 @@ def export_janaf():
             [ { 'temperatures_K' : T.tolist(), k : v.tolist() } ],
             calculated = True )
 
+BARRON = ref( [ 'T.H.K.Barron', 'W.T.Berg', 'J.A.Morrison' ], 'On the heat'
+              ' capacity of crystalline magnesium oxide', 'Proceedings of the'
+              ' Royal Society of London A 250 (1959) 70-83', 1959,
+              '10.1098/rspa.1959.0051' )
+
+def export_barron():
+    T, cp = barron()
+    compare.export_literature(
+        'barron1959_mgo', BARRON, 'Heat capacity Cp of a single crystal of'
+        ' MgO (adiabatic calorimetry) from 9.8 to 270 K, per mol of MgO,'
+        ' Appendix of the publication (all 125 measured points, in printed'
+        ' order), converted from cal/(K mol) with the thermochemical calorie'
+        ' of 4.184 J.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(), 'cp_J_per_K_mol' : [
+            float( f'{x:.5g}' ) for x in cp ] } ] )
+
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_mp )
     compare.export_datafile( fn_pdb )
     export_janaf()
+    export_barron()
     export_msd()
     export_cod_msd()
     export_dispersion()
@@ -643,6 +692,11 @@ def numbers():
              'rayburn' : xr[0] / 2 / compare.total_xs(
                  poly, NC.ekin2wl( er[0] ) ) - 1, 'zp' : zp,
              'cv': { k : ( cvr( k, 100 ), cvr( k, 298.15 ) ) for k in f },
+             'cvb' : { k : tuple( barron_ratio( f[k], t )
+                                  for t in ( 20.0, 50.0, 100.0 ) )
+                       for k in f },
+             'theta' : 2 * ( 12 * np.pi**4 / 5 * 8.314462618 / compare.cv_file(
+                 f['new'], [ 2.0 ] )[0] )**( 1 / 3 ),
              's' : { k : ( sr( k, 100 ), sr( k, 298.15 ) ) for k in f },
              'msd' : msd, 'meas' : mean_meas, 'sound' : {
                  k : svdev( k ) for k in ( 'shellD', 'mp', 'phonondb' ) },
@@ -654,6 +708,7 @@ def validation():
     n = numbers()
     msd = n['msd']
     cod = { k : cod_uiso( c ) for k, _, c in cod_uiso_sources }
+    b = n['cvb']
     d2 = { k : max( b['max_second_difference'] for b in v.values() )
            for k, v in calc_bands().items() }
     def m( k, el ):
@@ -671,8 +726,10 @@ file = "{fn_mp}"
 label = "Materials Project"
 reason = "VDOS from the force constants of the Materials Project (pheasy, \
 mp-1265, no Born charges). Its displacements at 293K ({m( 'mp', 'Mg' )} and \
-{m( 'mp', 'O' )} Aa^2 for Mg and O) and heat capacity are close to those of \
-{fn}, but its shear waves set by C44 are {100 * abs( n['c44']['mp'] ):.1f}% \
+{m( 'mp', 'O' )} Aa^2 for Mg and O) are close to those of {fn}, and so is its \
+heat capacity below 30K, but it is {b['mp'][1]:.1%} above the measured one at \
+50K ({fn}: {b['new'][1]:+.1%}). Its shear waves set by C44 are \
+{100 * abs( n['c44']['mp'] ):.1f}% \
 slower than those of the measured elastic constants, and without the \
 non-analytic term its longitudinal optical modes near the zone centre are up \
 to {n['lo']['mp']:.0f} THz too low."
@@ -684,8 +741,8 @@ label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1265, with \
 Born charges). Its shear waves set by C44 are \
 {100 * abs( n['c44']['phonondb'] ):.1f}% slower than those of the measured \
-elastic constants, so its heat capacity is {n['cv']['pdb'][0]:.1%} above that \
-of NIST-JANAF at 100K ({fn}: {n['cv']['new'][0]:+.1%}), and Mg and O have the \
+elastic constants, so its heat capacity is {b['pdb'][1]:.1%} above the \
+measured one at 50K ({fn}: {b['new'][1]:+.1%}), and Mg and O have the \
 same displacements at 293K ({m( 'pdb', 'Mg' )} Aa^2), while diffraction gives \
 Mg {100 * ( 1 - n['meas']['Mg'] / n['meas']['O'] ):.0f}% below O."
 extra = true
@@ -720,16 +777,27 @@ note = "powder"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of NIST-JANAF (an evaluation of calorimetry). {fn} \
-is {n['cv']['new'][0]:+.1%} from it at 100K and {n['cv']['new'][1]:+.1%} at \
-298.15K, where Cp exceeds the harmonic Cv by about 1.4%: the curves describe \
-the phonons at room temperature, which are about 1% softer than those at 100K \
-(thermal expansion). The Materials Project gives {n['cv']['mp'][0]:+.1%} at \
-100K and phonondb {n['cv']['pdb'][0]:+.1%}. Both have shear waves \
+comment = "Heat capacity of a single crystal measured by Barron et al. from \
+9.8 to 270K, and of NIST-JANAF (an evaluation of calorimetry, from Barron et \
+al. below 270K). {fn} is {b['new'][0]:+.1%} from the measurements at 20K, \
+{b['new'][1]:+.1%} at 50K and {b['new'][2]:+.1%} at 100K, and \
+{n['cv']['new'][1]:+.1%} from NIST-JANAF at 298.15K, where Cp exceeds the \
+harmonic Cv by about 1%. The curves describe the phonons at room \
+temperature: their Debye temperature ({n['theta']:.0f}K, that of the measured \
+elastic constants at room temperature) is below the 946K that Barron et al. \
+derive at 0K, so Cv is 4% high below 30K. The Materials Project gives \
+{b['mp'][0]:+.1%}, {b['mp'][1]:+.1%} and {b['mp'][2]:+.1%} at 20, 50 and \
+100K, phonondb {b['pdb'][0]:+.1%}, {b['pdb'][1]:+.1%} and \
+{b['pdb'][2]:+.1%}. Both have shear waves \
 {100 * abs( n['c44']['phonondb'] ):.1f}% slower than those of the measured \
 elastic constants (see the phonon dispersion)."
-xmin = 20
+xmin = 5
 xmax = 320
+
+[[plot.data]]
+literature = "barron1959_mgo"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_mg008_mgo"

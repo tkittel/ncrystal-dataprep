@@ -23,14 +23,14 @@ NCMAT v8
 # The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
 # calculation of mp-1265 in phonondb [2] (with the non-analytic term), whose
 # shear waves set by C44 are 4.5% slower than those of the measured elastic
-# constants. Their harmonic heat capacity differs from that of NIST-JANAF [3]
-# by +7.7% at 100K and +0.2% at 298.15K, and their entropy at 298.15K by
-# +3.4%. Their mean squared displacements at 293K are 0.0041 (Mg) and
-# 0.0041Aa^2 (O).
+# constants. Their harmonic heat capacity differs from the measured one [3] by
+# +12.2% at 20K, +14.0% at 50K and +7.8% at 100K, and from that of NIST-JANAF
+# [4] by +0.2% at 298.15K, and their entropy at 298.15K by +3.4%. Their mean
+# squared displacements at 293K are 0.0041 (Mg) and 0.0041Aa^2 (O).
 #
 # X-ray and electron diffraction on single crystals at room temperature give
-# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [4], and other
-# high-order refinements agree within 0.0003Aa^2 [5].
+# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [5], and other
+# high-order refinements agree within 0.0003Aa^2 [6].
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).
@@ -40,13 +40,16 @@ NCMAT v8
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
 #  [2]: phonondb of A. Togo, MgO (mp-1265):
 #       https://mdr.nims.go.jp/datasets/ff262e33-6acb-4d33-b084-7764a54eca35
-#  [3]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
+#  [3]: Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
+#       of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
+#       https://doi.org/10.1098/rspa.1959.0051
+#  [4]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
 #       https://doi.org/10.18434/T42S31
-#  [4]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
+#  [5]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
 #       density of MgO: implications of precise new measurements for theory",
 #       Phys. Rev. Lett. 78 (1997) 4777,
 #       https://doi.org/10.1103/PhysRevLett.78.4777
-#  [5]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
+#  [6]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
 #       Kitaneh, R. and Feil, D., "X-ray and electron diffraction study of
 #       MgO", Acta Cryst. B 54 (1998) 8,
 #       https://doi.org/10.1107/S0108768197008963
