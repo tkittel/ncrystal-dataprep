@@ -754,9 +754,10 @@ where it does, the phonon energies are too low. Below 50K Cv comes from \
 the interlayer and bending modes, which set the displacements along c. \
 The measurements are on polycrystalline Acheson graphite (DeSorbo and \
 Tyler) and on an ultra-pure graphite near room temperature (Picard et \
-al., 1.5% higher: graphites differ by about that much). This file is \
-14% below Cp at 15K, 6 to 14% above it at 24 to 70K (its compression \
-modes are 5 to 7% low) and within -1 to +6% at 100 to 300K."
+al., 1.5% higher: graphites differ by about that much). {fn} is \
+up to 16% below Cp at 13 to 20K, 5 to 14% above it at 24 to 70K (its \
+compression modes are 5 to 7% low) and within -1 to +6% at 100 to \
+300K."
 xmin = 10
 xmax = 300
 
@@ -785,7 +786,7 @@ expansion) and by anharmonic terms, and the graphites measured differ by \
 more than that \
 (nuclear graphites IM1-24 and IG210 3 to 11% below NIST-JANAF at 1300 \
 to 2200K). NIST-JANAF is an evaluation of drop calorimetry and pulse \
-heating, shown as calculated. This file is 1.8% below it at 500K and \
+heating, shown as calculated. {fn} is 1.8% below it at 500K and \
 5.1% at 2000K."
 xmin = 300
 xmax = 3000
@@ -811,7 +812,7 @@ title = "entropy"
 cfg = [""]
 comment = "The calorimetric entropy integrates Cp/T from 0K, so it \
 tests the phonon energies up to each temperature, without a Cp - Cv \
-correction near room temperature. This file gives 1.5 to 4.7% more \
+correction near room temperature. {fn} gives 1.4 to 4.6% more \
 than measured at 50 to 300K (uncertainty 0.4% at 298K)."
 xmin = 50
 xmax = 300
@@ -832,9 +833,8 @@ cfg = [""]
 comment = "NIST-JANAF (an evaluation of calorimetry, shown as \
 calculated). Above room temperature the harmonic entropy falls below \
 the measured one as the phonons soften with thermal expansion: phonon \
-spectra from different calculations differ by under 1% above 1000K. This \
-file: +0.3% at 500K, \
--2.1% at 2000K."
+spectra from different calculations differ by under 1% above 1000K. \
+{fn}: +0.3% at 500K, -2.1% at 2000K."
 xmin = 300
 xmax = 3000
 
@@ -852,8 +852,8 @@ measured by neutron diffraction up to 2150K (Ludsteck) added to it, which \
 is too low as thermal diffuse scattering was not removed. Graphite is \
 very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot \
 shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. \
-C_sg194_pyrolytic_graphite.ncmat is 22% above Ueq at 293K: the phonons of \
-its calculation give too large displacements along c (U33 0.025 against \
+C_sg194_pyrolytic_graphite.ncmat is 16% above Ueq at 293K: the phonons of \
+its calculation give too large displacements along c (U33 0.020 against \
 0.014 Aa^2), as its bending modes near Gamma are too low."
 xmin = 5
 xmax = 2200
@@ -877,12 +877,14 @@ Aa^2) and, on request, U33 of the neutron refinement of Trucano and Chen \
 (0.016 and 0.017 Aa^2, temperature not stated, U11 not refined). \
 NCrystal scales the uij shape of the file, that of the X-ray refinement, \
 to the mean squared displacement of the VDOS, so at 293K both components \
-are 21 to 24% above the X-ray values (U33 0.0174 and 0.0169 Aa^2). On \
+are 14 to 18% above the X-ray values (U33 0.0165 and 0.0160 Aa^2). On \
 request, the displacements per direction from the phonons of the DFPT \
-calculation behind the VDOS: U11 0.0030 as measured, but U33 0.025 Aa^2. \
-The excess is along c: the bending branch of the calculation, \
-interpolated from a 6x6x2 grid of wave vectors, is too low near Gamma \
-(see the phonon dispersion)."
+calculation behind the VDOS: U11 0.0027, 10 to 18% below the measured \
+values, but U33 0.020 Aa^2, 44% above. The \
+excess is along c: the bending branch of the calculation, interpolated \
+from a 12x12x2 grid of wave vectors, is 11 to 37% too low below xi = 0.1 \
+(see the phonon dispersion), and modes below 1 meV give a quarter of \
+its U33."
 xmin = 5
 xmax = 500
 max_shown = 8
@@ -908,7 +910,7 @@ comment = "Measured on the nuclear graphite PGA by inelastic neutron \
 scattering, with the resolution deconvolved. Its low-energy part is too \
 high (its heat capacity is 20 to 30% above the measured Cp at 13 to \
 50K), so the position of the first peak (interlayer modes, 15.3 meV) is \
-the clearest test: 14.5 meV in this file."
+the clearest test: 14.5 meV in {fn}."
 
 [[plot.data]]
 literature = "alqasir2021_graphite"
@@ -931,7 +933,7 @@ scattering (Mohr et al., 107.6 and 196.0 meV, DFPT 109 to 110 and 197 \
 meV, the force model of Nicklow et al. 172 meV for B2g). Lines from \
 Gamma: sound velocities from the measured elastic constants. mp-48 has \
 the c axis 5% too long and the interlayer modes much too soft. The DFPT \
-bending branch is too low near Gamma (below xi = 0.1)."
+bending branch is 11 to 37% too low near Gamma (below xi = 0.1)."
 
 [[plot.data]]
 literature = "nicklow1972_graphite"
@@ -1166,7 +1168,7 @@ def export_uij():
         ' c) of the two sites of C in graphite, 0,0,1/4 and 1/3,2/3,1/4,'
         ' calculated with phonopy from the force constants of the DFPT'
         ' calculation (Quantum ESPRESSO, LDA) behind the VDOS of the data'
-        ' file, from the phonons of each direction (modes below 0.05 THz'
+        ' file, from the phonons of each direction (modes below 0.01 THz'
         ' left out), up to 500 K. How it was done: the section Own'
         ' calculation of the reference.', 'uij',
         [ { 'site' : 'C', 'position' : pos[s], 'component' : c,

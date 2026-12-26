@@ -7,6 +7,7 @@ anisotropic displacements of the shape of the X-ray refinement at 293K
 
 The VDOS is from a DFPT calculation (Quantum ESPRESSO, LDA) made for
 NCrystal. None of the phonon spectra compared fits all measurements: this
-one is within -1 to +6% of the measured heat capacity at 100 to 300K but 6
-to 14% high at 24 to 70K, and its mean squared displacement is 22% above
-the measured one at 293K.
+one is within -1 to +6% of the measured heat capacity at 100 to 300K but 5
+to 14% high at 24 to 70K, and its mean squared displacement is 16% above
+the measured one at 293K (along c, from bending modes near Gamma that are
+too soft), so the 00l Bragg intensities are up to 12% low.

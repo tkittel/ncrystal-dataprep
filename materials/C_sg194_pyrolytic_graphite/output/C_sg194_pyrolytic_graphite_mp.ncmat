@@ -37,10 +37,10 @@ NCMAT v8
 # Only the shape is used, the magnitudes follow from the VDOS curve. The
 # neutron refinement of the structure (Trucano and Chen) fixed U11.
 #
-# In graphite U33/U11 rises with temperature (2.8 at 20K, 5.5 at 300K and 7.0
+# In graphite U33/U11 rises with temperature (2.8 at 20K, 6.3 at 300K and 8.2
 # at 1000K with the force model of Nicklow et al. [5], which follows their
 # measured phonons along c and the bending branch), while the file has one
-# shape: at the same msd, its U33 is 21% too high at 20K and 10% too low at
+# shape: at the same msd, its U33 is 20% too high at 20K and 13% too low at
 # 1000K if the model is right.
 #
 # The magic comment below makes NCrystal treat single crystals of this

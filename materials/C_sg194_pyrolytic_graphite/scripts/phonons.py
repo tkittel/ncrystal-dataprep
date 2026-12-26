@@ -65,10 +65,12 @@ def add_axis_curves( res ):
 def msd_axes( ph, temps ):
     # msd (Aa^2) of each site along c and in the basal plane (U33, U11) at
     # the temperatures, from phonopy's thermal displacement matrices.
-    ph.run_mesh( phonons.mesh_numbers( ph ), with_eigenvectors = True,
+    # Fine mesh: the bending modes near Gamma carry much of U33, which
+    # converges only from about 67x67x21 on (and 0.01 THz cut).
+    ph.run_mesh( phonons.mesh_numbers( ph, 140 ), with_eigenvectors = True,
                  is_mesh_symmetry = False, is_gamma_center = True )
     ph.run_thermal_displacement_matrices( temperatures = list( temps ),
-                                          freq_min = 0.05 )
+                                          freq_min = 0.01 )
     U = ph.thermal_displacement_matrices.thermal_displacement_matrices
     out = {}
     uc = ph.unitcell

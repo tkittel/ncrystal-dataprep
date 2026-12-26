@@ -156,9 +156,10 @@ pseudopotential made for LDA with the recipe of pslibrary 1.0.0 [PSL]
 grid of {qgrid}, and Phonopy [PHONOPY]. How it was done: [OWN]. Against
 the phonons measured by Nicklow et al. [DISP]: interlayer shear modes
 within 4% (12% low at A), compression modes 5 to 7% low, in-plane branches
-close, but the bending branch too low near Gamma (by 15 to 61% below
-xi=0.1, a limit of the q-point grid), which raises the displacements
-along c. Its harmonic heat capacity differs from the measured one [CP] by
+close, but the bending branch too low near Gamma (by 11 to 37% below
+xi=0.1, 13% at the first point of the q-point grid, xi=1/12), which
+raises the displacements along c. Its harmonic heat capacity differs
+from the measured one [CP] by
 {c20:+.0%} at 20K, {c30:+.0%} at 30K, {c60:+.0%} at 60K, {c100:+.1%} at
 100K and {c300:+.1%} at 300K. Its mean squared displacement at 293K is
 {msd}Aa^2 (Ueq of [CHEN]: {ueq:.4f}Aa^2).
