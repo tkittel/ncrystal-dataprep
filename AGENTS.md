@@ -59,7 +59,7 @@ other sources (reported later, all at once).
 ./devel/bin/ncdataprep nctest          # NCrystal tests with the data files (signed off first): patches with reference log updates
 ./devel/bin/ncdataprep report          # build/report/report.pdf: all materials, for review (needs Chrome or Chromium)
 ./devel/bin/ncdataprep exfor LIF 3-LI-CMP   # search all of EXFOR (regexes, all must match; --update, --process, --emax)
-./devel/bin/ncdataprep deliver DIR     # rebuild the delivery branch in a checkout of ncrystal-datalib (signed-off materials only)
+./devel/bin/ncdataprep deliver DIR     # rebuild the delivery branch in a checkout of ncrystal-datalib (discussed NCrystal patches, signed-off materials)
 ```
 
 - `setup` builds NCrystal from sources in `build/` (git-ignored, like

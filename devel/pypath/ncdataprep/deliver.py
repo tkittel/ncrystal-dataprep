@@ -242,10 +242,11 @@ def _verify( datalib, commit, stage ):
 def deliver( datalib, push = False, trailer = None ):
     # Rebuilds the delivery branch of a checkout of ncrystal-datalib from its
     # main (see docs/delivery.md): a temporary commit removing the website
-    # workflow, our NCrystal patches, the proposals, one commit per material
-    # signed off by the maintainer (data file patch in order of patchid, then
-    # validation data), and the CHANGELOG patch. Verified, and pushed only
-    # with push=True.
+    # workflow, our NCrystal patches (one commit each, delivered once
+    # discussed, without waiting for materials), the proposals, one commit
+    # per material signed off by the maintainer (data file patch in order
+    # of patchid, then validation data), and the CHANGELOG patch. Verified,
+    # and pushed only with push=True.
     from . import nctest
     datalib = pathlib.Path( datalib ).resolve()
     pdir = datalib / 'wasm' / 'patches'
@@ -261,9 +262,9 @@ def deliver( datalib, push = False, trailer = None ):
     unch = sorted( ( m for m in materials.load()
                      if m.patchid is None and m.unchanged and m.signed_off ),
                    key = lambda m: m.name )
-    if not mats and not unch:
-        raise SystemExit( 'No material signed off by the maintainer: nothing'
-                          ' to deliver' )
+    if not mats and not unch and not ncsetup.patch_files():
+        raise SystemExit( 'No NCrystal patch and no material signed off by'
+                          ' the maintainer: nothing to deliver' )
     _check_discussed()
     keys = nctest.current_keys()
     patches = { m.name : _material_patch( m, keys[m.name] ) for m in mats }
@@ -273,15 +274,12 @@ def deliver( datalib, push = False, trailer = None ):
         f'\n\nAssisted-by: {trailer}' if trailer else '' ) )
     if list( pdir.glob( '0[89]*.patch' ) ):
         raise SystemExit( 'ncrystal-datalib main already has our patches' )
-    tools = []
     for p in ncsetup.patch_files():
+        # One commit per patch, with the description at its top:
         shutil.copyfile( p, pdir / p.name )
-        tools.append( pdir / p.name )
-    if tools:
-        _commit( datalib, tools, 'NCrystal patches from ncrystal-dataprep\n\n'
-                 'Changes to NCrystal tools and tests needed by the data files'
-                 ' (in\nncrystal-dataprep: ncrystal/patches/):\n'
-                 + ''.join( f'- {p.name}\n' for p in tools ).rstrip(),
+        descr = p.read_text().split( '\ndiff --git ', 1 )[0].strip()
+        _commit( datalib, [ pdir / p.name ], f'{p.name}: {descr}\n\n'
+                 'NCrystal patch from ncrystal-dataprep (ncrystal/patches/).',
                  trailer )
     done = set()
     prop = _copytree( paths.repo / 'proposals',

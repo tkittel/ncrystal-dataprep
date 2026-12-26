@@ -1,8 +1,10 @@
 # Delivery of results
 
-What leaves this repository, and how. Only materials the maintainer has
-signed off on are delivered, and they are discussed with the maintainer
-only once all their papers are in (see Standing rules in
+What leaves this repository, and how. Our NCrystal patches are delivered
+as soon as the maintainer has discussed them and `nctest` has run with
+them. Materials are delivered only once the maintainer has signed off on
+them, and they are discussed with the maintainer only once all their
+papers are in (see Standing rules in
 [process.md](process.md)).
 
 ## To ncrystal-datalib
@@ -79,21 +81,22 @@ signs off on it, it gets `signed_off = "<date>"`. Then:
 ```
 
 `deliver` rebuilds the delivery branch (`deliver.BRANCH`) of the checkout
-from the `main` of ncrystal-datalib (nothing to deliver while no material
-is signed off), with one commit per material in total,
-never one per delivery: a temporary commit removing the website workflow
-(see its message), our NCrystal patches, the proposals, one commit per
-material (data file patch in order of patchid, then materials with only
-validation data), and the CHANGELOG patch, all for the signed-off
-materials. Commit messages are made from
-`changelog` and describe the files as they are now. Patches above the size
-limit of ncrystal-datalib get an entry in its `repochecks.py` in the same
-commit. It then verifies that the patches, applied to the NCrystal sources,
-give exactly the tree tested by `nctest` up to the last signed-off
-material, runs `ncdevtool check` of
-NCrystal on it and the checks of ncrystal-datalib, and shows the commits
-and the changes against the remote branch. Read them before `--push`
-(force push with lease). Agents add `--assisted-by "<agent> <email>"`.
+from the `main` of ncrystal-datalib, with one commit per patch or material
+in total, never one per delivery: a temporary commit removing the website
+workflow (see its message), one commit per NCrystal patch (with the
+description at its top, delivered without waiting for any material), the
+proposals, one commit per material (data file patch in order of patchid,
+then materials with only validation data), and the CHANGELOG patch, all
+for the signed-off materials. Commit messages are made from `changelog`
+and describe the files as they are now. Patches above the size limit of
+ncrystal-datalib get an entry in its `repochecks.py` in the same commit.
+It then verifies that the patches, applied to the NCrystal sources, give
+exactly the tree tested by `nctest` up to the last signed-off material (or
+up to our NCrystal patches if none is signed off), runs `ncdevtool check`
+of NCrystal on it and the checks of ncrystal-datalib, and shows the
+commits and the changes against the remote branch. Read them before
+`--push` (force push with lease).
+Agents add `--assisted-by "<agent> <email>"`.
 
 The maintainer must have discussed every NCrystal patch in detail before
 it goes on the branch (and to a lesser degree changes to ncrystal-datalib
