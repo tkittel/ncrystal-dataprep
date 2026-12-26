@@ -1,0 +1,8 @@
+# Buchenau, Heiroth, Schober, Evers and Oehlinger, Phys. Rev. B 30 (1984)
+# 3502, Table I (p. 3502): elastic constants of Ba (GPa) from the slopes of
+# the measured branches, and c11 calculated from c', c44 and the bulk
+# modulus. The rows of Sr left out. Columns: substance, T (K), c' and
+# error, c44 and error, c11 (neutrons) and error, c11 (calc).
+substance,T,cprime,cprime_err,c44,c44_err,c11_neutrons,c11_neutrons_err,c11_calc
+Ba,100,2.7,0.2,11.8,1,,,13.0
+Ba,293,2.29,0.1,9.5,0.5,10,3,12.6

@@ -1,5 +1,9 @@
 stdlib = [ "Ba_sg229.ncmat" ]
-slow = [ "fetch.py" ]
+slow = [ "fetch.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
-changelog = """Ba_sg229.ncmat: Debye model (89.6K) fitted to the Debye-Waller factors of Peng et al. 1996 instead of a calculated VDOS curve whose mean squared displacement was 1.8 times too large, header updated."""
-nctest_reason = "new dynamics (Debye model from measured Debye-Waller factors) for release 5.0.0"
+changelog = """Ba_sg229.ncmat: Debye model (89.6K) fitted to the \
+Debye-Waller factors that Peng et al. 1996 calculated from the measured \
+phonon dispersion, instead of a calculated VDOS curve whose mean squared \
+displacement was 1.9 times too large, header updated."""
+nctest_reason = """new dynamics (Debye model fitted to Debye-Waller \
+factors from the measured phonon dispersion) for release 5.0.0"""

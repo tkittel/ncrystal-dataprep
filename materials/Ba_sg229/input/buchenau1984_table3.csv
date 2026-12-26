@@ -1,0 +1,13 @@
+# Buchenau, Heiroth, Schober, Evers and Oehlinger, Phys. Rev. B 30 (1984)
+# 3502, Table III (p. 3503): Born-von Karman constants of bcc Ba (N/m) at
+# 100 and 293K, fitted to time-of-flight spectra of polycrystals. The row
+# printed as 2xy can only be 2yy for a (100) bond (axially symmetric
+# model).
+constant,T100K,T293K
+1xx,2.70,2.43
+1xy,2.93,2.81
+2xx,1.53,2.31
+2xy,0.73,0.92
+3xx,-0.24,-0.40
+3zz,0.01,-0.09
+3xy,-0.25,-0.31

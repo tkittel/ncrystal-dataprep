@@ -1,0 +1,19 @@
+{
+ "id": "alcock1993_ba_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Entropy of barium from 10 to 298.15 K, as adopted in Table 6-4 of the publication, from fits to the heat capacities measured by Roberts 1957 (1.5 to 20 K) and Furukawa and Ishihara 1970 (18 to 370 K, without their anomaly at 57 K).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15],
+   "s_J_per_K_mol": [0.6334, 1.998, 4.0692, 6.5058, 9.0208, 11.487, 13.854, 16.102, 18.225, 22.108, 25.55, 28.629, 31.418, 33.956, 38.437, 42.305, 45.71, 48.757, 51.517, 54.045, 56.381, 58.557, 60.598, 62.352]
+  }
+ ]
+}

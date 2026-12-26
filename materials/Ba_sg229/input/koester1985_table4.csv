@@ -1,0 +1,18 @@
+# Koester, Knopf and Waschkowski, Z. Phys. A 322 (1985) 105, Table 4 (p.
+# 110), rows 1 to 3 (BaF2 single crystals): cross sections per Ba atom
+# (barn) at epithermal energies, with the cross section of F (7.28 barn)
+# subtracted. Errors as printed (last digit). The rows of BaCO3 and of the
+# enriched isotopes left out.
+row,quantity,E_eV,value,err
+1,total cross section per Ba atom (sigma_t/atom),1.26,3.48,0.06
+1,total cross section per Ba atom (sigma_t/atom),5.19,3.47,0.06
+1,total cross section per Ba atom (sigma_t/atom),18.8,3.49,0.06
+1,total cross section per Ba atom (sigma_t/atom),132,3.46,0.05
+2,free atom scattering cross section (sigma_s free),1.26,3.32,0.07
+2,free atom scattering cross section (sigma_s free),5.19,3.39,0.07
+2,free atom scattering cross section (sigma_s free),18.8,3.44,0.06
+2,free atom scattering cross section (sigma_s free),132,3.44,0.05
+3,bound atom scattering cross section (sigma_s),1.26,3.29,0.07
+3,bound atom scattering cross section (sigma_s),5.19,3.35,0.07
+3,bound atom scattering cross section (sigma_s),18.8,3.40,0.06
+3,bound atom scattering cross section (sigma_s),132,3.40,0.05

@@ -1,10 +1,57 @@
 {
+ "Ba_ONCV_PBE-1.2.upf": {
+  "doi": "10.1016/j.cpc.2015.05.011",
+  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
+  "origin": "SG15 ONCV pseudopotentials",
+  "retrieved": "2026-12-25",
+  "terms": "CC-BY-SA-4.0",
+  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Ba_ONCV_PBE-1.2.upf"
+ },
  "Ba_sg229.ncmat": {
   "licence_stated_at": "https://github.com/mctools/ncrystal",
   "origin": "NCrystal standard data library, before the changes made here",
   "retrieved": "2026-12-13",
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
+ },
+ "acwf_ae_pbe_ba.json": {
+  "doi": "10.24435/materialscloud:s4-3h",
+  "origin": "ACWF verification data (Bosoni et al., Nat. Rev. Phys. 6 (2024) 45, https://doi.org/10.1038/s42254-023-00655-3), file ACWF-verification-data-and-scripts/reference-dataset/results-unaries-verification-PBE-v1-AE-average.json of the archive (sha256 b92255790ce222c6d6f429e907819cb6e8903b4bcd2592609d9d34ec4feb9242), Ba entries only (volume per atom in Aa^3, bulk modulus in eV/Aa^3)",
+  "retrieved": "2026-12-25",
+  "terms": "CC-BY-4.0",
+  "url": "https://archive.materialscloud.org/records/yf0rj-w3r97/files/ACWF-verification-data-and-scripts.zip?download=1"
+ },
+ "alcock1993_table6-14.csv": {
+  "doi": "10.1063/1.555935",
+  "note": "values transcribed from the table",
+  "origin": "C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.555935"
+ },
+ "alcock1993_table6-4.csv": {
+  "doi": "10.1063/1.555935",
+  "note": "values transcribed from the table",
+  "origin": "C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.555935"
+ },
+ "buchenau1984_table1.csv": {
+  "doi": "10.1103/PhysRevB.30.3502",
+  "note": "values transcribed from the table",
+  "origin": "U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger, Phys. Rev. B 30 (1984) 3502",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.30.3502"
+ },
+ "buchenau1984_table3.csv": {
+  "doi": "10.1103/PhysRevB.30.3502",
+  "note": "values transcribed from the table",
+  "origin": "U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger, Phys. Rev. B 30 (1984) 3502",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.30.3502"
  },
  "cod_9008528.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
@@ -38,6 +85,14 @@
   "terms": "CC-BY-4.0",
   "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/113/11361.json"
  },
+ "furukawa1970_table6.csv": {
+  "doi": "10.6028/NBS.RPT.10326",
+  "note": "values transcribed from the table",
+  "origin": "G. T. Furukawa and S. Ishihara, NBS Report 10326 (National Bureau of Standards, 1970), chapter 2",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport10326.pdf"
+ },
  "janaf_Ba-002.txt": {
   "doi": "10.18434/T42S31",
   "note": "Cp of crystalline Ba",
@@ -46,6 +101,30 @@
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/Ba-002.txt"
  },
+ "koester1985_table4.csv": {
+  "doi": "10.1007/BF01412022",
+  "note": "values transcribed from the table",
+  "origin": "L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 322 (1985) 105",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1007/BF01412022"
+ },
+ "mizuki1985_table1.csv": {
+  "doi": "10.1103/PhysRevB.32.666",
+  "note": "values transcribed from the table",
+  "origin": "J. Mizuki, Y. Chen, K.-M. Ho and C. Stassis, Phys. Rev. B 32 (1985) 666",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.32.666"
+ },
+ "mizuki1985_table2.csv": {
+  "doi": "10.1103/PhysRevB.32.666",
+  "note": "values transcribed from the table",
+  "origin": "J. Mizuki, Y. Chen, K.-M. Ho and C. Stassis, Phys. Rev. B 32 (1985) 666",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.32.666"
+ },
  "mp-122.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
@@ -53,5 +132,13 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-122"
+ },
+ "roberts1957_table1.csv": {
+  "doi": "10.1088/0370-1301/70/8/302",
+  "note": "values transcribed from the table",
+  "origin": "L. M. Roberts, Proc. Phys. Soc. B 70 (1957) 738",
+  "retrieved": "2026-12-25",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0370-1301/70/8/302"
  }
 }

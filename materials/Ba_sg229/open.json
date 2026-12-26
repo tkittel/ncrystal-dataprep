@@ -1,18 +1,14 @@
 {
  "papers_wanted": [
   {
-   "search": "Phonon dispersion curves of bcc Ba, Mizuki Chen Ho Stassis",
-   "publication": "J. Mizuki et al., Phys. Rev. B 32 (1985) 666, doi:10.1103/PhysRevB.32.666 (measured phonon dispersion of Ba)",
-   "need": "tables of the dispersion or the Born-von Karman force constants, for a VDOS curve to replace the Debye model"
-  },
-  {
-   "search": "Neutron scattering lengths and cross sections of the barium isotopes, Koester Knopf Waschkowski",
-   "publication": "L. Koester, K. Knopf and W. Waschkowski, \"Neutron scattering lengths and cross sections of the barium isotopes\", Z. Phys. A 322 (1985) 105-113, https://doi.org/10.1007/BF01412022",
-   "need": "any epithermal total or free scattering cross section of natural Ba (EXFOR 21992 has only isotopes), to test the Ba scattering cross section of NCrystal: the natural Ba sets in EXFOR (Havens 1952, Bollinger 1958) are 1.8 to 3.9 times too high for pure Ba",
+   "search": "Rakhmenkulov Frolov Paukov heat capacity barium 13-300 K",
+   "publication": "F. S. Rakhmenkulov, G. I. Frolov and I. E. Paukov, Zh. Fiz. Khim. 50 (1976) 1628 (Russ. J. Phys. Chem. 50 (1976) 988)",
+   "need": "used only as quoted by Alcock et al. 1993 (Table 6-14, smoothed heat capacities of Ba from 12 to 300K, measured from 13K, the measured values were deposited as VINITI 735-76). Their Cp is 2.2% above that of Furukawa and Ishihara 1970 at 298K. No decision depends on it",
    "open_access": false
   }
  ],
  "questions": [
-  "Ba, B4C, CaSiO3, Cu2O: dynamics replaced (see rows above and each README). The old curves with the new structures are in `output/`. Cu2O uses an empirical scaling of the calculation: or the unscaled MP curves (in `output/`, msd larger)?"
+  "Ba: adopt the VDOS of the force constants of Mizuki et al. 1985 (output/Ba_sg229.ncmat: dispersion within 2.5%, msd at 293K 0.0367 Aa^2, entropy at 298K 1.3% high), or keep the Debye model of results/ (msd 0.0388 Aa^2, 5.7% larger, Bragg cross section 5.5% lower at 1 Aa)? The validation plots for ncrystal-datalib are written for the proposal.",
+  "Ba: Table II of Mizuki et al. 1985 prints (C11-C12)/2 = 0.04247e12 dyn/cm^2, but their force constants give 0.0333e12 (C11 and C44 agree). The files use the force constants. Agreed?"
  ]
 }

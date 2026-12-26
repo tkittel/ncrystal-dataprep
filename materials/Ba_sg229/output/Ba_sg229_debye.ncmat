@@ -1,0 +1,46 @@
+NCMAT v8
+#
+# Barium (Ba, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 1000K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008529
+#    https://www.crystallography.net/cod/9008529.html
+#
+# That entry has a=5.025Aa at 300K. Entry 9012729 (Hirst et al. 1956) has
+# a=5.013Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012729.html
+#
+# The Debye temperature of 89.6K is fitted to the Debye-Waller factor of Ba
+# at 280K that L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan (Acta
+# Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X)
+# calculated from a phonon density of states compiled from the force
+# constants of:
+#
+#    "Phonon dispersion curves of bcc Ba"
+#    J. Mizuki, Y. Chen, K.-M. Ho and C. Stassis, Phys. Rev. B 32 (1985) 666
+#    https://doi.org/10.1103/PhysRevB.32.666
+#
+# The mean squared displacement at 293K is 0.0388Aa^2.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.025
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ba 0 0 0
+@DYNINFO
+  element Ba
+  fraction 1
+  type vdosdebye
+  debye_temp 89.6

@@ -1,0 +1,20 @@
+{
+ "id": "peng1996_ba",
+ "reference": {
+  "authors": ["L.-M.Peng", "G.Ren", "S.L.Dudarev", "M.J.Whelan"],
+  "title": "Debye-Waller factors and absorptive scattering factors of elemental crystals",
+  "publication": "Acta Crystallographica A52 (1996) 456-470",
+  "year": 1996,
+  "doi": "10.1107/S010876739600089X"
+ },
+ "origin": "Debye-Waller factor B of barium, calculated from the phonon density of states of Sears and Shelley 1991 (from the force constants fitted by Mizuki et al. 1985 to the phonon dispersion measured at room temperature), from Table 1 of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [85, 90, 110, 120, 130, 140, 160, 170, 180, 190, 210, 220, 230, 240, 260, 270, 280],
+   "b_AA2": [0.8961, 0.9488, 1.1591, 1.2641, 1.3691, 1.4739, 1.6833, 1.7878, 1.8922, 1.9965, 2.2046, 2.3085, 2.4121, 2.5157, 2.7222, 2.8251, 2.9279]
+  }
+ ]
+}

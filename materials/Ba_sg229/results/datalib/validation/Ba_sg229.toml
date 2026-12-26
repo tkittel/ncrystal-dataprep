@@ -1,0 +1,126 @@
+summary = """
+Barium in its bcc structure (Wyckoff 1963, COD 9008529, a=5.025Aa at 300K), stable from 0 to 1000K. The VDOS is calculated from the force constants that Mizuki et al. (1985) fitted to the phonon dispersion they measured on single crystals at 295K, the only measured dispersion of Ba: its branches are within 2.5% (rms) of the measured energies. No Debye-Waller factor or phonon spectrum of Ba has been measured, so the Bragg intensities rest on these phonons. Other fits to measured phonons give mean squared displacements within 6% at room temperature, a DFPT calculation (PBE) 10% less.
+
+The phonons of Ba stiffen on cooling, which no single VDOS can follow: below 20K the heat capacity is 11 to 47% too high, while the Debye-Waller factor there is set by zero point motion and changes little. Near room temperature the entropy agrees within 1.3%. Inelastic scattering uses the incoherent approximation, although Ba scatters almost only coherently.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ba_sg229.ncmat against measured total cross sections, heat
+# capacities, entropies and phonon dispersion, and calculated Debye-Waller
+# factors.
+
+[[datafile]]
+file = "Ba_sg229_debye.ncmat"
+label = "Debye model"
+reason = "Debye model of 89.6 K, fitted to the Debye-Waller factors that Peng et al. 1996 calculated from a phonon spectrum of the force constants of Mizuki et al. 1985: mean squared displacement at 293 K 6% above that of Ba_sg229.ncmat (Bragg peaks 5.5% weaker at 1 Aa), and no phonon dispersion."
+
+[[datafile]]
+file = "Ba_sg229_dfpt.ncmat"
+label = "DFPT"
+reason = "Phonons from DFPT (PBE, harmonic, relaxed cell 0.38% larger than at 5 K): entropy at 298 K within 0.1% of the measured one, and a Debye temperature at 0 K of 113 K (110.5(1.8) K from the heat capacity), but phonon energies on average 4.5% above those measured at 295 K (8.9% rms, Ba_sg229.ncmat 2.5%), and so a mean squared displacement at 293 K 10% smaller (Bragg peaks 11% stronger at 1 Aa). Settings converged further would lower the phonon energies by 1 to 2%."
+
+[[datafile]]
+file = "Ba_sg229_buchenau.ncmat"
+label = "force constants of Buchenau et al."
+reason = "Phonons of the force constants Buchenau et al. 1984 fitted to time-of-flight spectra of polycrystals at 293 K: closer to the measured heat capacity and entropy, but 12.7% (rms) from the phonon energies measured on single crystals (Ba_sg229.ncmat 2.5%), and a mean squared displacement at 293 K 6% smaller."
+extra = true
+
+[[datafile]]
+file = "Ba_sg229_oli.ncmat"
+label = "calculation of Oli 1988"
+reason = "The curve of NCrystal 4.4.7, digitised from a calculation: mean squared displacement at 293 K 1.9 times that of Ba_sg229.ncmat, and entropy 8% above the measured one at 298 K."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=20K"]
+comment = "No total cross section of barium metal has been measured at thermal energies: the only set in EXFOR (Havens 1952, subentry 11361007) is 2.4 to 3.9 times the cross section of barium, from a sample which cannot have been pure barium. Koester et al. 1985 measured single crystals of BaF2 and give the cross section per Ba atom. Ba_sg229.ncmat is within one standard deviation at 1.26 and 5.19 eV, and 2 to 2.3 below at 18.8 and 132 eV, where resonance scattering of barium adds to the cross section."
+xmin = 1e-4
+xmax = 200
+
+[[plot.data]]
+literature = "koester1985_ba"
+note = "BaF2 single crystals, per Ba atom"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The phonons of barium stiffen on cooling, so the heat capacity of a phonon spectrum of room temperature is too high at low temperatures: Ba_sg229.ncmat is 11% above the measured values at 20 K and 47% at 10 K. The measurements differ by 12% at 20 K. Near room temperature the measured Cp is 9% above Cv of all the phonon spectra, much more than the difference of Cp and Cv from thermal expansion (about 1%)."
+xmin = 1.5
+xmax = 300
+
+[[plot.data]]
+literature = "roberts1957_ba"
+gamma = [2.2e-03, 3.2e-03]
+gamma_reference = "10.1088/0370-1301/70/8/302"
+
+[[plot.data]]
+literature = "furukawa1970_ba"
+gamma = [2.2e-03, 3.2e-03]
+gamma_reference = "10.1088/0370-1301/70/8/302"
+
+[[plot.data]]
+literature = "rakhmenkulov1976_ba"
+gamma = [2.2e-03, 3.2e-03]
+gamma_reference = "10.1088/0370-1301/70/8/302"
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy of a phonon spectrum at a temperature tests the phonon energies at that temperature. Ba_sg229.ncmat is 1.3% above the measured entropy at 298 K, 5.6% at 100 K and 27% at 20 K, as the phonons of barium stiffen on cooling (the entropy gives Debye temperatures of 96 K at 298 K and 101 K from 20 to 100 K)."
+xmin = 10
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1993_ba_entropy"
+gamma = [2.2e-03, 3.2e-03]
+gamma_reference = "10.1088/0370-1301/70/8/302"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "No Debye-Waller factor of barium has been measured. Peng et al. 1996 calculated B from the phonon spectrum of Sears and Shelley 1991, made from the same force constants as Ba_sg229.ncmat (Mizuki et al. 1985), yet 5.4% above it at 280 K: the coefficients of Sears and Shelley describe a softer spectrum."
+xmin = 2
+xmax = 400
+
+[[plot.data]]
+literature = "peng1996_ba"
+element = "Ba"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No phonon spectrum of barium has been measured: Buchenau et al. 1984 measured time-of-flight spectra of polycrystals, but give only the force constants fitted to them."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+comment = "Measured on single crystals at 295 K by Mizuki et al. 1985, against the branches of their force constants, behind Ba_sg229.ncmat (within 2.5% rms, 4% for L along [xi,0,0]), and on request those of Buchenau et al. 1984, fitted to spectra of polycrystals (12.7% rms, 23% for L along [xi,0,0]). xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 14
+max_shown_reason = "The seven measured branches and the seven branches of the force constants fitted to them."
+
+[[plot.data]]
+literature = "mizuki1985_ba"
+
+[[plot.data]]
+literature = "mizuki1985_ba_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Mizuki et al. (T1 the lower one)."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "buchenau1984_ba_293k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Mizuki et al. (T1 the lower one)."
+vdos_of_datafile = "Ba_sg229_buchenau.ncmat"
+extra = true

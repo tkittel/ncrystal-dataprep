@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Barium (Ba, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 1000K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008529
+#    https://www.crystallography.net/cod/9008529.html
+#
+# That entry has a=5.025Aa at 300K. Entry 9012729 (Hirst et al. 1956) has
+# a=5.013Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012729.html
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# third-neighbour Born-von Karman model fitted to neutron time-of-flight
+# spectra of polycrystals at 293K, Table III of:
+#
+#    "Lattice dynamics of strontium and barium"
+#    U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger,
+#    Phys. Rev. B 30 (1984) 3502
+#    https://doi.org/10.1103/PhysRevB.30.3502
+#
+# The component printed as 2xy is used as 2yy (2xy is zero by symmetry). The
+# branches are 12.7% (rms) from the phonon energies measured on single
+# crystals by Mizuki et al. (Phys. Rev. B 32 (1985) 666,
+# https://doi.org/10.1103/PhysRevB.32.666), the longitudinal one along
+# [xi,0,0] up to 41% too high. The mean squared displacement at 293K is
+# 0.0345Aa^2.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.025
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ba 0 0 0
+@DYNINFO
+  element Ba
+  fraction 1
+  type vdos
+  vdos_egrid 7.3767435371224e-05 0.0098602471946202
+  vdos_density .02757326 .07817473 .1532184 .2554314 .3701685 .5184378 .6941795
+     .8825462 1.122625 1.350686 1.651668 1.901343 2.264542 2.593906 2.945289
+     3.362624 3.778344 4.200528 4.693514 5.155189 5.716754 6.264685 6.851399
+     7.452961 7.963722 8.665275 9.50126 10.04798 10.74357 11.46704 12.45958
+     13.15426 14.09842 14.80694 15.92522 16.87887 17.84363 18.37702 19.989
+     20.88013 21.91064 23.37626 24.31567 25.60616 26.92604 28.72022 29.69448
+     30.97315 32.65472 34.2974 36.01734 37.74971 38.93445 41.45301 43.61695
+     44.97835 47.45994 50.42401 51.83783 54.73908 57.61882 60.9776 63.72503
+     67.63579 71.44211 76.5168 83.08065 92.76543 96.04473 98.67358 100.8531
+     102.8341 104.1943 107.2011 109.0703 112.0377 113.4813 117.3751 118.7973
+     122.4281 124.6814 128.0692 130.6311 134.6901 137.9967 141.3837 145.4104
+     150.5643 154.8104 158.6061 164.2272 169.5076 176.2407 179.4272 155.8658
+     146.3616 140.8305 135.2203 130.8839 128.3211 125.685 124.7597 121.1447
+     121.0241 119.3089 118.8086 118.4083 116.8649 117.4821 117.8678 116.529
+     118.1616 117.7665 117.5647 119.585 119.6237 121.9454 122.3833 125.1275
+     126.2589 129.4614 131.2709 136.0288 139.4946 145.429 158.7505 163.5621
+     160.5722 161.0512 159.2971 156.8463 156.1789 155.983 153.4011 153.2439
+     152.7379 152.2297 150.8903 151.319 148.9457 149.887 148.2356 147.3533
+     148.0667 147.4582 147.0054 144.9791 147.2529 145.167 145.0765 145.8148
+     145.4213 143.4675 144.5947 144.5267 144.2584 144.4556 143.4892 144.2455
+     143.9611 142.4097 143.6088 143.2274 143.1757 142.8654 141.5952 141.4336
+     140.5545 140.2766 138.6929 138.9094 137.7976 137.6198 138.6993 148.8156
+     155.9067 159.2001 165.9227 171.8729 182.0085 192.4674 202.6289 214.2642
+     226.5589 243.6013 274.0051 293.0223 229.5808 198.3626 179.6556 163.001
+     149.7109 136.062 123.7641 111.2432 97.70427 82.96622 64.16226 35.85291 0

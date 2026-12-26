@@ -1,0 +1,38 @@
+{
+ "BM_fit_data": {
+  "Ba-X/BCC": {
+   "E0": 0,
+   "bulk_deriv": 2.8840072318055476,
+   "bulk_modulus_ev_ang3": 0.05422004947419794,
+   "min_volume": 63.30541055553059,
+   "residuals": 0
+  },
+  "Ba-X/Diamond": {
+   "E0": 0,
+   "bulk_deriv": 7.996263226425349,
+   "bulk_modulus_ev_ang3": 0.05141047271414212,
+   "min_volume": 113.16998237960502,
+   "residuals": 0
+  },
+  "Ba-X/FCC": {
+   "E0": 0,
+   "bulk_deriv": 2.5000111009088277,
+   "bulk_modulus_ev_ang3": 0.050412019046658846,
+   "min_volume": 64.11404100611098,
+   "residuals": 0
+  },
+  "Ba-X/SC": {
+   "E0": 0,
+   "bulk_deriv": 3.5566085570354455,
+   "bulk_modulus_ev_ang3": 0.04566433727118768,
+   "min_volume": 61.60561802807037,
+   "residuals": 0
+  }
+ },
+ "num_atoms_in_sim_cell": {
+  "Ba-X/BCC": 1,
+  "Ba-X/Diamond": 2,
+  "Ba-X/FCC": 1,
+  "Ba-X/SC": 1
+ }
+}

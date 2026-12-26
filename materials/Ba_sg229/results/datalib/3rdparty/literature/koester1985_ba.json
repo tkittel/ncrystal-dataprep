@@ -1,0 +1,20 @@
+{
+ "id": "koester1985_ba",
+ "reference": {
+  "authors": ["L.Koester", "K.Knopf", "W.Waschkowski"],
+  "title": "Neutron scattering lengths and cross sections of the barium isotopes",
+  "publication": "Zeitschrift fur Physik A 322 (1985) 105-113",
+  "year": 1985,
+  "doi": "10.1007/BF01412022"
+ },
+ "origin": "Total cross section of natural barium per atom, from transmission measurements on BaF2 single crystals at room temperature, with the cross section of fluorine (7.28 barn, assumed constant) subtracted. From Table 4 (row 1) of the publication.",
+ "terms": "publication-values",
+ "quantity": "total_xs",
+ "series": [
+  {
+   "energy_eV": [1.26, 5.19, 18.8, 132.0],
+   "xs_barn": [3.48, 3.47, 3.49, 3.46],
+   "xs_err_barn": [0.06, 0.06, 0.06, 0.05]
+  }
+ ]
+}

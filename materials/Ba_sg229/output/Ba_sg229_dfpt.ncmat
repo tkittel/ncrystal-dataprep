@@ -1,0 +1,54 @@
+NCMAT v8
+#
+# Barium (Ba, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 1000K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008529
+#    https://www.crystallography.net/cod/9008529.html
+#
+# That entry has a=5.025Aa at 300K. Entry 9012729 (Hirst et al. 1956) has
+# a=5.013Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012729.html
+#
+# The VDOS curve was calculated for NCrystal with Density Functional
+# Perturbation Theory (DFPT) as implemented in Quantum ESPRESSO 7.6, with
+# the PBE functional and an SG15 norm-conserving pseudopotential (50 Ry
+# cutoff, Marzari-Vanderbilt smearing of 0.01 Ry), for the relaxed cell
+# (a=5.0188Aa), with a 16x16x16 k-point mesh and force constants from a
+# 6x6x6 q-point grid. The mean squared displacement at 293K is 0.0331Aa^2.
+# Converged further, the soft phonon modes would be about 2% lower and the
+# mean squared displacement up to 4% larger. The phonon energies are on
+# average 4.5% above those measured at 295K by Mizuki et al. (Phys. Rev. B
+# 32 (1985) 666, https://doi.org/10.1103/PhysRevB.32.666).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.025
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ba 0 0 0
+@DYNINFO
+  element Ba
+  fraction 1
+  type vdos
+  vdos_egrid 0.0005 0.0096
+  vdos_density .002818 .0040544 .0056361 .0072823 .0094694 .01168 .014384
+     .017395 .020585 .024514 .028418 .033167 .038231 .043741 .050272 .056973 .065
+     .073673 .083435 .094966 .10755 .12299 .14126 .16401 .19609 .25415 .32782
+     .35034 .36395 .37857 .39184 .4051 .41769 .42857 .43844 .44762 .45442 .46156
+     .46769 .47279 .47891 .48469 .49014 .49694 .50374 .5102 .49456 .44864 .42245
+     .40782 .39966 .39524 .39456 .3983 .40578 .41769 .43435 .45816 .49218 .54558
+     .63741 .67381 .66497 .65612 .60544 .54558 .5119 .48878 .47211 .45986 .4517
+     .44728 .44694 .45102 .46054 .47653 .50102 .5381 .59456 .69048 .89864 1 .87483
+     .80476 .76327 .73673 .72381 .6585 .21129 .0065714 1.0235e-05 0

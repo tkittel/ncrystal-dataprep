@@ -1,0 +1,19 @@
+{
+ "id": "rakhmenkulov1976_ba",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Heat capacity of barium measured from 13 to 300 K by F. S. Rakhmenkulov, G. I. Frolov and I. E. Paukov (Zhurnal Fizicheskoi Khimii 50 (1976) 1628), as the smoothed values listed in Table 6-14 of the publication (the measured values were deposited, VINITI 735-76, and not seen there). Above 100 K they are higher than those of Furukawa and Ishihara 1970, by 2% at 298 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [12.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 100.0, 110.0, 130.0, 150.0, 170.0, 190.0, 210.0, 230.0, 250.0, 270.0, 290.0, 298.15, 300.0],
+   "cp_J_per_K_mol": [3.356, 5.51, 9.071, 12.221, 14.719, 16.631, 18.179, 19.443, 20.468, 21.284, 21.912, 22.393, 22.761, 23.087, 23.389, 23.66, 23.92, 24.35, 24.67, 25.23, 25.74, 26.18, 26.6, 26.98, 27.31, 27.65, 28.08, 28.53, 28.72, 28.77]
+  }
+ ]
+}
