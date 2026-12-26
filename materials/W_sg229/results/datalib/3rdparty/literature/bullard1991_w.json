@@ -1,0 +1,20 @@
+{
+ "id": "bullard1991_w",
+ "reference": {
+  "authors": ["B.R.Bullard", "J.G.Mullen", "G.Schupp"],
+  "title": "Mossbauer line-shape parameters for 183W and 191Ir in metallic tungsten and iridium",
+  "publication": "Physical Review B 43 (1991) 7405-7415",
+  "year": 1991,
+  "doi": "10.1103/PhysRevB.43.7405"
+ },
+ "origin": "Mean squared displacement along a direction of the atoms of tungsten metal from 80 to 1067 K, from the recoilless fraction f of the 46.48 keV gamma rays of 183W measured by Mossbauer transmission spectroscopy (Table II of the publication, without corrections for thermal expansion). Converted with f = exp(-k^2 msd), k = E/(hbar c) = 23.555 1/Aa. The table gives f/(1+alpha), and f with the internal conversion coefficient alpha = 8.76(10) that the authors fitted with a Debye model (with corrections for thermal expansion, the point at 1067 K left out). The errors combine those of f and the 1.0% of 1+alpha (which shifts all values by the same 1.8e-5 Aa^2).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [80.0, 297.0, 373.0, 469.0, 572.0, 621.0, 669.0, 770.0, 869.0, 968.0, 1067.0],
+   "msd_AA2": [0.0008213, 0.002176, 0.002657, 0.00336, 0.004079, 0.004449, 0.004803, 0.00555, 0.006332, 0.007033, 0.007942],
+   "msd_err_AA2": [1.932e-05, 1.943e-05, 2.007e-05, 2.182e-05, 2.533e-05, 1.954e-05, 2.117e-05, 2.006e-05, 2.208e-05, 2.051e-05, 2.365e-05]
+  }
+ ]
+}

@@ -22,14 +22,14 @@
 ################################################################################
 
 # Writes results/W_sg229.ncmat: the cell of Wyckoff (1963, COD 9008558) and
-# the VDOS curve of NCrystal 4.4.7 (digitised from Crocombette et al.
+# the VDOS curve of NCrystal 4.4.6 (digitised from Crocombette et al.
 # 2015), with the header brought up to date. Also output/, for
 # comparisons: the proposed file (W_sg229.ncmat), with the VDOS of the
 # force constants that Larose and Brockhouse (1976) fitted to the phonons
 # measured at 22C and the elastic constants (their fit C b), the VDOS of
 # the force constants of Chen and Brockhouse 1964 (W_sg229_chen.ncmat), of
 # the Materials Project phonons of mp-91 (W_sg229_mp.ncmat,
-# scripts/phonons.py), and the curve of NCrystal 4.4.7 with a header for
+# scripts/phonons.py), and the curve of NCrystal 4.4.6 with a header for
 # the validation plots (W_sg229_crocombette.ncmat).
 
 import csv
@@ -76,6 +76,10 @@ ref_butt = """\
 N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 (1988) 396, https://doi.org/10.1107/S0108767387011929"""
 
+ref_bullard = """\
+B. R. Bullard, J. G. Mullen and G. Schupp, Phys. Rev. B 43 (1991) 7405,
+https://doi.org/10.1103/PhysRevB.43.7405"""
+
 ref_white = """\
 G. K. White and S. J. Collocott, J. Phys. Chem. Ref. Data 13 (1984) 1251,
 https://doi.org/10.1063/1.555728"""
@@ -89,11 +93,13 @@ Brockhouse, and to the elastic constants (Table 2, fit C b) of:
 {ref_larose}
 
 The mean squared displacement at 293K is {{msd}}Aa^2 (B={{b}}Aa^2), and up
-to 5% less for the other fits of the same publication. The value measured by
-diffraction is B=0.18(1)Aa^2 ({ref_butt}).
-The entropy is {{s298}}% above the measured one (NIST-JANAF) at 298K, and
-the heat capacity is within {{cvmax}}% of the recommended values from 10
-to 300K ({ref_white}).
+to 5% less for the other fits of the same publication. That measured by
+Mossbauer spectroscopy of 183W from 80 to 1067K ({ref_bullard}) is
+{{mbelow}}% higher at 297K (B={{bmb}}Aa^2) and rises faster on heating, to
+{{mb968}}% above the curve at 968K. Diffraction gave B=0.18(1)Aa^2 at 293K
+({ref_butt}). The entropy is {{s298}}% above the measured one (NIST-JANAF)
+at 298K, and the heat capacity is within {{cvmax}}% of the recommended
+values from 10 to 300K ({ref_white}).
 """
 
 dyn_chen = f"""
@@ -141,8 +147,9 @@ It is the phonon density of states of an embedded atom potential of W
 22.7meV, where the force constants fitted to the measured phonon dispersion
 in [1] reach 27.5meV. The mean squared
 displacement at 293K is {{msd}}Aa^2 (B={{b}}Aa^2), {{x}}% above that of
-the force constants fitted to the measured phonon dispersion in [1].
-The value measured by diffraction is B=0.18(1)Aa^2 ({ref_butt}).
+the force constants fitted to the measured phonon dispersion in [1], and
+{{xmb}}% above that measured by Mossbauer spectroscopy of 183W at 297K
+(B={{bmb}}Aa^2, {ref_bullard}).
 
 [1]:
 {ref_larose}
@@ -200,13 +207,16 @@ def write( dyn, name, set_dyn, where = 'output', **kw ):
 
 # Numbers quoted in the headers (printed by scripts/plots.py): msd at 293K
 # (Aa^2), B (Aa^2), entropy at 298K against NIST-JANAF (%), heat capacity
-# against White and Collocott (%), cell of mp-91.
+# against White and Collocott (%), cell of mp-91, and the msd measured by
+# Bullard et al. 1991 (B at 297K, curve below it at 297K and 968K, in %).
 quoted = { 'larose' : { 'msd' : '0.00210', 'b' : '0.166', 's298' : '0.9',
-                        'cvmax' : '5.6' },
+                        'cvmax' : '5.6', 'bmb' : '0.172', 'mbelow' : '2.4',
+                        'mb968' : '4.8' },
            'chen' : { 'msd' : '0.00199', 'c10' : '17' },
            'mp' : { 'msd' : '0.00210', 'amp' : '3.1556', 'damp' : '0.3',
                     's298' : '1.7' },
-           'old' : { 'msd' : '0.00277', 'b' : '0.219', 'x' : '32' } }
+           'old' : { 'msd' : '0.00277', 'b' : '0.219', 'x' : '32',
+                     'xmb' : '29', 'bmb' : '0.172' } }
 
 def main():
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )

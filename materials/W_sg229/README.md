@@ -3,7 +3,7 @@
 ## Summary
 
 - **Data file** (`results/W_sg229.ncmat`): the cell and the VDOS curve of
-  NCrystal 4.4.7, with the header brought up to date (title, phase range,
+  NCrystal 4.4.6, with the header brought up to date (title, phase range,
   sources, the method of the curve). The curve, digitised from Fig. 2 of
   Crocombette et al. 2015, is the phonon spectrum of an embedded atom
   potential, about 20% too soft: its msd at 293K (0.00277 Aa^2) is 21%
@@ -13,18 +13,22 @@
   constants that Larose and Brockhouse 1976 fitted to the phonons of W
   measured at 22C (their own and those of Chen and Brockhouse 1964) and to
   the elastic constants (fit C b of their Table 2, `output/W_sg229.ncmat`).
-  msd at 293.15K 0.00210 Aa^2 (B=0.166 Aa^2), 8% below the B=0.18(1)
-  Aa^2 recommended by Butt et al. 1988 (1.4 standard deviations), 3% above
-  the model of Sears and Shelley 1991. Bragg cross sections at 293K 5.3%
+  msd at 293.15K 0.00210 Aa^2 (B=0.166 Aa^2). Against the msd from the
+  Mossbauer recoilless fraction of 183W of Bullard et al. 1991 (80 to
+  1067K, about 1%): 2.3% below at 297K, 1 to 3% below from 80 to 669K.
+  Bragg cross sections at 293K 5.3%
   above the curve of `results/` at 1 Aa and 13% at 0.6 Aa. Heat capacity
   within 5.6% of the recommended values (White and Collocott 1984) from 10
   to 300K, entropy 0.9% above NIST-JANAF at 298K. A decision for the
   maintainer (see Open issues).
-- All spectra fitted to measured phonons, and the Materials Project
-  phonons of mp-91, give msd at 293K from 0.00198 to 0.00210 Aa^2, 8 to
-  13% below Butt et al. Which is right decides the Bragg intensities to
-  about 1.5% at 1 Aa and 3% at 0.6 Aa. The measurements of Bullard et al.
-  1991 (80 to 1067K) would settle it (asked for, see Open issues).
+- Settled by Bullard et al. 1991: their msd at 297K, 0.002176(19) Aa^2
+  (B=0.172 Aa^2), is 2.3% above the proposal and 6% below the B=0.18(1)
+  Aa^2 recommended by Butt et al. 1988 (within its error). So the spectrum
+  of the measured dispersion is kept, not scaled to Butt et al. (that would
+  be 8%, 7 standard deviations of Bullard et al. away). The remaining 2.3%
+  makes the Bragg peaks 0.4% too strong at 1 Aa and 0.9% at 0.6 Aa at
+  297K. On heating the measured msd rises 2.4% faster than the harmonic
+  curve from 297 to 968K (4.8% above it at 968K).
 - Total cross sections cannot tell the candidates apart: inelastic
   scattering is 0.64 barn of 14.7 barn at 1 Aa, and the candidates differ
   by at most 0.1% in the total (3.2% without Bragg scattering). Havens et
@@ -37,15 +41,15 @@
   against 522 GPa of the force constants fitted to the elastic constants).
   Not proposed.
 - No own DFPT: the measured dispersion already fixes the spectrum to about
-  1%, and the open question (8% between the dispersion and the measured
-  B) is one of measurements.
+  1%, and the measured msd of Bullard et al. agrees within 1 to 3% up to
+  669K.
 - Inputs: the tables of the publications used are in `input/` (written by
   `scripts/fetch.py`, transcribed as printed and checked against the page
   images). Nothing was digitised.
 
 ## Review of the existing file
 
-The header of NCrystal 4.4.7 cites Wyckoff 1963 for the cell twice (as
+The header of NCrystal 4.4.6 cites Wyckoff 1963 for the cell twice (as
 AMCSD 0011236 and as COD 9008558, the same entry), and the VDOS as
 digitised by T. Kittelmann (engauge) from Fig. 2 of J.-P. Crocombette, P.
 Notargiacomo and M.-C. Marinica, J. Phys.: Condens. Matter 27 (2015)
@@ -60,10 +64,10 @@ the paper states no temperature for the curve.
 
 Numbers of the review (scripts/plots.py):
 
-| | file of NCrystal 4.4.7 | proposal | reference |
+| | file of NCrystal 4.4.6 | proposal | reference |
 | --- | --- | --- | --- |
 | largest phonon energy [meV] | 22.6 | 27.4 | 27.5 (force constants of the measured dispersion) |
-| msd at 293K [Aa^2] | 0.00277 | 0.00210 | 0.00228(13) (Butt et al. 1988), 0.00204 (Sears and Shelley 1991, calculated) |
+| msd at 293K [Aa^2] | 0.00277 | 0.00210 | 0.002176(19) at 297K (Bullard et al. 1991), 0.00228(13) (Butt et al. 1988), 0.00204 (Sears and Shelley 1991, calculated) |
 | entropy at 100K, 298.15K | +35%, +14% | +3.2%, +0.9% | NIST-JANAF W-002 |
 | Cv at 20K, 100K | +61%, +16% | +4.3%, +1.7% | White and Collocott 1984 |
 | Bragg at 293K, 1 Aa and 0.6 Aa | -5.0%, -11.6% | | relative to the proposal |
@@ -103,6 +107,21 @@ fixed in `results/W_sg229.ncmat`.
   (1988) 396, https://doi.org/10.1107/S0108767387011929: B=0.18(1) Aa^2
   at 293K, recommended from three diffraction studies (Table 1,
   `input/butt1988_table1.csv`).
+- B. R. Bullard, J. G. Mullen and G. Schupp, Phys. Rev. B 43 (1991)
+  7405, https://doi.org/10.1103/PhysRevB.43.7405: recoilless fraction f
+  of the 46.48 keV transition of 183W in W metal from 80 to 1067K
+  (Mossbauer transmission, Table II, `input/bullard1991_table2.csv`,
+  checked against the page), without corrections for thermal expansion.
+  They print f/(1+alpha) and f with alpha = 8.76(10), the internal
+  conversion coefficient they fitted with a Debye model including a
+  correction for thermal expansion (their eq. 9, Grueneisen parameter
+  1.62, the point at 1067K left out, Theta_M = 336.5(7)K). The f of Raj
+  and Puri 1969, calculated from neutron phonon data, give alpha = 8.84 at
+  80K and 8.73 at 297K, a check of the scale. No B or msd is printed:
+  converted with f = exp(-k^2 <u_x^2>), k = E/(hbar c) = 23.555 1/Aa for
+  E = 46.48 keV. The 1.0% error of 1+alpha shifts all msd by the same
+  1.8e-5 Aa^2 (0.8% at 297K, 2.3% at 80K), combined in quadrature with the
+  errors of f. Mass of 183W against natural W (0.5%): negligible.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: coefficients of their
   Debye-Waller factor model for W (Table 1, `input/sears1991_tables.csv`),
@@ -185,26 +204,55 @@ wrong, and their msd matches only by compensation.
 
 ![Dispersion](results/plots/dispersion.svg)
 
-msd: Butt et al. 1988 recommend B=0.18(1) Aa^2 at 293K. All spectra fitted
-to measured phonons give 8 to 13% less, as does the model of Sears and
-Shelley 1991 (made from the spectrum of Higuera et al. 1985). Sears and
-Shelley note that the B compiled by Butt et al. have an average estimated
-error of 7% (absorption, extinction and thermal diffuse scattering are
-hard to correct for), and that the differences to their model are largely
-random in magnitude and sign. The thermodynamics point the other way: the
-entropy at 298K gives a Debye temperature of 317.8K, the proposal 313.9K,
-so if anything the proposal is 1.2% too soft. A msd 8% larger would need
-phonon energies 4% lower than those measured at 22C. The measurements of
-Bullard et al. 1991 (80 to 1067K, about 1%) and Paakkari 1974 (77 and
-296K) were not available and would decide this.
+msd: Bullard et al. 1991 (Mossbauer, 183W, about 1%) against the
+candidates (curve / measured):
+
+| T [K] | 80 | 297 | 373 | 469 | 572 | 669 | 770 | 869 | 968 | 1067 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| measured msd [1e-3 Aa^2] | 0.821 | 2.176 | 2.657 | 3.360 | 4.079 | 4.803 | 5.550 | 6.332 | 7.033 | 7.942 |
+| proposed (fit C b) | 0.968 | 0.977 | 0.992 | 0.979 | 0.978 | 0.969 | 0.964 | 0.952 | 0.954 | 0.931 |
+| fit A (Chen and Brockhouse) | 0.929 | 0.924 | 0.938 | 0.924 | 0.924 | 0.915 | 0.910 | 0.899 | 0.901 | 0.879 |
+| Materials Project mp-91 | 0.969 | 0.978 | 0.994 | 0.980 | 0.980 | 0.971 | 0.965 | 0.954 | 0.956 | 0.932 |
+| Crocombette et al. 2015 | 1.201 | 1.288 | 1.312 | 1.296 | 1.298 | 1.286 | 1.280 | 1.265 | 1.268 | 1.237 |
+
+(621K: proposal 0.973.) This settles the question of the first pass
+(proposal 8% below the B=0.18(1) Aa^2 of Butt et al. 1988 at 293K):
+Bullard et al. give B=0.172 Aa^2 at 297K (about 0.170 at 293K), 2.3%
+above the proposal and 6% below Butt et al., within the error of Butt et
+al. Sears and Shelley note that the B compiled by Butt et al. have an
+average estimated error of 7% (absorption, extinction and thermal diffuse
+scattering are hard to correct for). The model of Sears and Shelley 1991
+is 5% below Bullard et al. at 293K. So the proposal stays as fitted to the
+measured dispersion, unscaled. Scaling it by 2.3% (phonon energies 1.1%
+lower) would be within the 0.8% of the fit near H and the 0.8% systematic
+error of Bullard et al. at 297K, and would change the Bragg cross sections
+by 0.4% at 1 Aa: not done, as the entropy points the other way (proposal
+1.2% too soft in its Debye temperature from the entropy at 298K). The
+Debye temperatures from the msd show where the two differ: the measured
+msd gives 335 to 338K from 297 to 572K (mean 336.0K, as the 336.5(7)K of
+Bullard et al. with their correction for thermal expansion), the proposal
+338.4K, so the low frequencies, which the msd weights most, are about 1%
+too stiff.
+
+Raj and Puri 1969 (Phys. Lett. 29A (1969) 510, not read), as quoted by
+Bullard et al., calculated f(297K)=0.2977 from neutron phonon data, msd
+0.002184 Aa^2, 0.4% above Bullard et al. and 9% above fit A.
 
 ![msd](results/plots/msd.svg)
 
 Debye temperatures from the entropy of NIST-JANAF fall from 323K at 100K
-to 318K at 298K and 307K at 1000K: the phonons soften on heating, by
-about 2% from 298 to 1000K (the proposal: 313.9K and 313.5K). At 1000K
-the proposal therefore underestimates the msd by about 4% (Bragg
-intensities about 2% too high at 1 Aa).
+to 318K at 298K and 307K at 1000K: the phonons soften on heating (the
+proposal: 313.9K and 313.5K). Bullard et al. measure it directly: their
+Debye temperature from the msd falls from 335.2K at 297K to 331.4K at 968K
+(1.1%) and 327.3K at 1067K. So the measured msd rises 2.4% faster than
+the harmonic curve of the proposal from 297 to 968K: at 968K it is 4.8%
+above the proposal (the first pass estimated 4% from the entropy), and
+7.4% at 1067K, a point Bullard et al. left out of their fit (chi^2 rose
+sharply). Bragg peaks of the proposal are therefore 2.2% too strong at 1
+Aa and 4.1% at 0.6 Aa at 968K, 3.7% and 6.6% at 1067K (from the
+temperature at which the proposal has the measured msd). Bullard et al.
+remove most of this with a correction for thermal expansion (their eq. 9,
+Fig. 6), which a fixed spectrum cannot follow.
 
 ![Debye temperatures](results/plots/debye.svg)
 
@@ -222,15 +270,16 @@ Trade-offs:
 - Bragg intensities: the spectra fitted to measured phonons span 5% in
   the msd at 293K (fits A to C b), 0.9% in the Bragg cross section at 1
   Aa and 2.2% at 0.6 Aa. Fit C b uses all the measured phonons and the
-  elastic constants and gives the largest msd of them, closest to Butt
-  et al. If Butt et al. are right, every candidate overestimates the Bragg
-  peaks, by about 1.5% at 1 Aa and 3% at 0.6 Aa.
+  elastic constants and gives the largest msd of them, 2.3% below Bullard
+  et al. at 297K (Bragg peaks 0.4% too strong at 1 Aa). Fit A is 7.6%
+  below.
 - Heat capacity and entropy: fit A matches the entropy best (within 0.6%
   from 100 to 298K) but has 17% too little heat capacity at 10K and the
   largest misfit near H. Fit C b is 3.2% high in entropy at 100K and 0.9%
   at 298K. Both are well within what matters for Bragg scattering.
 - Anharmonicity: one harmonic spectrum of room temperature is used at all
-  temperatures. The softening of 2% from 298 to 1000K is not followed.
+  temperatures. The softening on heating is not followed: the measured
+  msd is 4.8% above the proposal at 968K (2.3% at 297K).
   At low temperatures the Debye-Waller factor is set by zero point motion,
   where all fitted spectra agree within 2%.
 - Inelastic scattering uses the incoherent approximation, though 65% of
@@ -240,13 +289,14 @@ Trade-offs:
 
 So the proposal is fit C b (`output/W_sg229.ncmat`). Fit A
 (`output/W_sg229_chen.ncmat`) would be the alternative with the best
-entropy near room temperature, at 5% less msd.
+entropy near room temperature, at 5% less msd (7 to 12% below Bullard et
+al.).
 
-DFPT: not done. A harmonic PBE calculation would add a further estimate,
-not settle the gap to the measured B, since the spectrum is already fixed
-by the measured dispersion (fits within 1% near H). Cost, for comparison:
-one atom per cell with semicore states, 6x6x6 q-grid, about 4 to 8 hours
-on 4 cores, as for Ba.
+DFPT: not done. The spectrum is fixed by the measured dispersion (fits
+within 1% near H) and agrees with the msd of Bullard et al. within 1 to 3%
+up to 669K: a harmonic PBE calculation would add nothing that decides.
+Cost, for comparison: one atom per cell with semicore states, 6x6x6
+q-grid, about 4 to 8 hours on 4 cores, as for Ba.
 
 ## Validation
 
@@ -268,9 +318,11 @@ Delivered to ncrystal-datalib (`results/datalib/`): validation plots for
 the proposal (total cross sections, heat capacity, entropy, msd, VDOS
 without data, dispersion), with the force constants of Chen and
 Brockhouse as a data file shown by default, and on request the curve of
-NCrystal 4.4.7 and the Materials Project phonons. Literature data:
+NCrystal 4.4.6 and the Materials Project phonons. Literature data:
 `white1984_w` and `janaf_w002_w_entropy` (evaluations, shown as
-calculated), `butt1988_w`, `sears1991_w` (calculated), `larose1976_w`,
+calculated), `bullard1991_w` (msd from the Mossbauer recoilless
+fraction, 80 to 1067K), `butt1988_w`, `sears1991_w` (calculated),
+`larose1976_w`,
 and the branches `larose1976_w_bvk`, `chen1964_w_bvk` and
 `materialsproject_mp91_w` (calculated). EXFOR 31581002 (Kim et al. 2003)
 is no longer shown. Checked with `ncdatalibtool check` in a copy of
@@ -280,9 +332,9 @@ ncrystal-datalib.
 
 - Proposal (fit C b of Larose and Brockhouse 1976) or the curve of
   `results/`: for the maintainer (see Dynamics).
-- The msd at 293K of every spectrum fitted to measured phonons is 8 to
-  13% below the B recommended by Butt et al. 1988. Bullard et al. 1991
-  is asked for (Paakkari 1974 is used as quoted by Butt et al.).
+- Settled: the msd of the proposal is 2.3% below that of Bullard et al.
+  1991 at 297K, and the B of Butt et al. 1988 is 6% above Bullard et al.,
+  within its error. No paper is wanted.
 - Only a few frequencies of the dispersion are printed. The full
   dispersion is in Fig. 1 of Larose and Brockhouse (not digitised) and in
   Chen and Brockhouse 1964 (not asked for: 12 frequencies only). Higuera

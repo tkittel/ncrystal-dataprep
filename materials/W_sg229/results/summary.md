@@ -1,14 +1,16 @@
 Tungsten in its bcc structure (Wyckoff 1963, COD 9008558, a=3.16469Aa),
 stable from 0 to 3680K. The VDOS is calculated from the force constants
-that Larose and Brockhouse (1976) fitted to the phonons measured at 22C
-and to the elastic constants. Its mean squared displacement at 293K is
-0.00210Aa^2 (B=0.166Aa^2), 8% below the value measured by diffraction
-(B=0.18(1)Aa^2, Butt et al. 1988), so the Bragg peaks may be up to 1.5%
-too strong at 1Aa and 3% at 0.6Aa. Heat capacity within 5.6% of the
-recommended values from 10 to 300K, entropy within 0.9% at 298K.
+that Larose and Brockhouse (1976) fitted to the phonons measured at 22C and
+to the elastic constants. Its mean squared displacement is 1 to 3% below
+that measured by Mossbauer spectroscopy of 183W from 80 to 669K (Bullard et
+al. 1991): Bragg peaks 0.4% too strong at 1Aa and 293K. Heat capacity
+within 5.6% of the recommended values from 10 to 300K, entropy within 0.9%
+at 298K. The spectrum of an embedded atom potential (Crocombette et al.
+2015) gives 29% more msd and 14% more entropy at 298K, the force constants
+of Chen and Brockhouse (1964) 8% less msd.
 
-Absorption and Bragg scattering dominate: inelastic scattering is 0.64 of
-14.7 barn at 1Aa, so total cross sections hardly depend on the phonons.
-One harmonic spectrum is used at all temperatures: the phonons soften by
-about 2% from 300 to 1000K. Inelastic scattering uses the incoherent
-approximation, although 65% of the scattering of W is coherent.
+Inelastic scattering is 0.64 of 14.7 barn at 1Aa. One harmonic
+spectrum is used at all temperatures: the measured msd rises to 4.8% above
+it at 968K (Bragg peaks 2.2% too strong at 1Aa). Inelastic scattering uses
+the incoherent approximation, although 65% of the scattering of W is
+coherent.

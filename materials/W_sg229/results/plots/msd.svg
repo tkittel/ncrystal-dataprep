@@ -669,6 +669,41 @@ L 457.79976 64.741124
 " clip-path="url(#p8669a59a96)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #2ca02c"/>
    </g>
    <g id="LineCollection_1">
+    <path d="M 79.543311 206.746876 
+L 79.543311 205.94348 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 160.015516 178.586424 
+L 160.015516 177.778726 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 188.19933 168.605863 
+L 188.19933 167.771208 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 223.799937 154.017821 
+L 223.799937 153.110455 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 261.996422 139.138848 
+L 261.996422 138.085858 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 280.167565 131.326907 
+L 280.167565 130.514496 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 297.967868 124.003626 
+L 297.967868 123.123257 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 335.422674 108.463323 
+L 335.422674 107.629225 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 372.135799 92.238284 
+L 372.135799 91.320396 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 408.848925 77.636441 
+L 408.848925 76.783687 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    <path d="M 445.562051 58.807625 
+L 445.562051 57.824327 
+" clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+   </g>
+   <g id="LineCollection_2">
     <path d="M 158.532158 178.659296 
 L 158.532158 173.393277 
 " clip-path="url(#p8669a59a96)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
@@ -694,6 +729,29 @@ z
     </g>
    </g>
    <g id="line2d_18">
+    <defs>
+     <path id="m1221d3124a" d="M -0 2.12132 
+L 2.12132 0 
+L 0 -2.12132 
+L -2.12132 -0 
+z
+" style="stroke: #000000; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p8669a59a96)">
+     <use xlink:href="#m1221d3124a" x="79.543311" y="206.345178" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="160.015516" y="178.182575" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="188.19933" y="168.188536" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="223.799937" y="153.564138" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="261.996422" y="138.612353" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="280.167565" y="130.920701" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="297.967868" y="123.563441" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="335.422674" y="108.046274" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="372.135799" y="91.77934" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="408.848925" y="77.210064" style="stroke: #000000; stroke-linejoin: miter"/>
+     <use xlink:href="#m1221d3124a" x="445.562051" y="58.315976" style="stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_19">
     <defs>
      <path id="md37606f9d8" d="M 0 2 
 C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
@@ -732,16 +790,16 @@ L 457.79976 3.00024
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="legend_1">
-    <g id="line2d_19">
+    <g id="line2d_20">
      <path d="M 56.176138 13.63149 
 L 63.176138 13.63149 
 L 70.176138 13.63149 
 " style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_15">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="16.08149" transform="rotate(-0 75.776138 16.08149)">NCrystal 4.4.7 stdlib: Crocombette et al. 2015 (embedded atom potential)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="16.08149" transform="rotate(-0 75.776138 16.08149)">NCrystal 4.4.6 stdlib: Crocombette et al. 2015 (embedded atom potential)</text>
     </g>
-    <g id="line2d_20">
+    <g id="line2d_21">
      <path d="M 56.176138 25.601217 
 L 63.176138 25.601217 
 L 70.176138 25.601217 
@@ -750,7 +808,7 @@ L 70.176138 25.601217
     <g id="text_16">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="28.051217" transform="rotate(-0 75.776138 28.051217)">NEW, PROPOSED: force constants of Larose and Brockhouse 1976 (fit C b, 22C)</text>
     </g>
-    <g id="line2d_21">
+    <g id="line2d_22">
      <path d="M 56.176138 37.570943 
 L 63.176138 37.570943 
 L 70.176138 37.570943 
@@ -759,7 +817,7 @@ L 70.176138 37.570943
     <g id="text_17">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="40.020943" transform="rotate(-0 75.776138 40.020943)">not proposed: force constants of Chen and Brockhouse 1964</text>
     </g>
-    <g id="line2d_22">
+    <g id="line2d_23">
      <path d="M 56.176138 49.54067 
 L 63.176138 49.54067 
 L 70.176138 49.54067 
@@ -768,7 +826,7 @@ L 70.176138 49.54067
     <g id="text_18">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="51.99067" transform="rotate(-0 75.776138 51.99067)">not proposed: Materials Project mp-91 (DFT, pheasy)</text>
     </g>
-    <g id="line2d_23">
+    <g id="line2d_24">
      <g>
       <use xlink:href="#m5c73d4ad7a" x="63.176138" y="61.510396" style="fill-opacity: 0; stroke: #000000; stroke-linejoin: miter"/>
      </g>
@@ -776,19 +834,33 @@ L 70.176138 49.54067
     <g id="text_19">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="63.960396" transform="rotate(-0 75.776138 63.960396)">model of Sears and Shelley 1991 (calculated)</text>
     </g>
-    <g id="LineCollection_2">
+    <g id="LineCollection_3">
      <path d="M 63.176138 76.980123 
 L 63.176138 69.980123 
 " style="fill: none; stroke: #000000; stroke-width: 1.5"/>
     </g>
-    <g id="line2d_24"/>
-    <g id="line2d_25">
+    <g id="line2d_25"/>
+    <g id="line2d_26">
      <g>
-      <use xlink:href="#md37606f9d8" x="63.176138" y="73.480123" style="stroke: #000000"/>
+      <use xlink:href="#m1221d3124a" x="63.176138" y="73.480123" style="stroke: #000000; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_20">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="75.930123" transform="rotate(-0 75.776138 75.930123)">MEASURED: Butt et al. 1988 (B, 293 K)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="75.930123" transform="rotate(-0 75.776138 75.930123)">MEASURED: Bullard et al. 1991 (Mossbauer, 183W)</text>
+    </g>
+    <g id="LineCollection_4">
+     <path d="M 63.176138 88.949849 
+L 63.176138 81.949849 
+" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
+    </g>
+    <g id="line2d_27"/>
+    <g id="line2d_28">
+     <g>
+      <use xlink:href="#md37606f9d8" x="63.176138" y="85.449849" style="stroke: #000000"/>
+     </g>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.776138" y="87.899849" transform="rotate(-0 75.776138 87.899849)">MEASURED: Butt et al. 1988 (B, 293 K)</text>
     </g>
    </g>
   </g>

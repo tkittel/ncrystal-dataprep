@@ -27,9 +27,13 @@ NCMAT v8
 #    https://doi.org/10.1139/p76-215
 #
 # The mean squared displacement at 293K is 0.00210Aa^2 (B=0.166Aa^2), and up
-# to 5% less for the other fits of the same publication. The value measured
-# by diffraction is B=0.18(1)Aa^2 (N. M. Butt, J. Bashir, B. T. M. Willis
-# and G. Heger, Acta Cryst. A44 (1988) 396,
+# to 5% less for the other fits of the same publication. That measured by
+# Mossbauer spectroscopy of 183W from 80 to 1067K (B. R. Bullard, J. G.
+# Mullen and G. Schupp, Phys. Rev. B 43 (1991) 7405,
+# https://doi.org/10.1103/PhysRevB.43.7405) is 2.4% higher at 297K
+# (B=0.172Aa^2) and rises faster on heating, to 4.8% above the curve at
+# 968K. Diffraction gave B=0.18(1)Aa^2 at 293K (N. M. Butt, J. Bashir, B. T.
+# M. Willis and G. Heger, Acta Cryst. A44 (1988) 396,
 # https://doi.org/10.1107/S0108767387011929). The entropy is 0.9% above the
 # measured one (NIST-JANAF) at 298K, and the heat capacity is within 5.6% of
 # the recommended values from 10 to 300K (G. K. White and S. J. Collocott,

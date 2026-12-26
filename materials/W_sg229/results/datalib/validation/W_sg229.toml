@@ -1,13 +1,13 @@
 summary = """
-Tungsten in its bcc structure (Wyckoff 1963, COD 9008558, a=3.16469Aa), stable from 0 to 3680K. The VDOS is calculated from the force constants that Larose and Brockhouse (1976) fitted to the phonons measured at 22C and to the elastic constants. Its mean squared displacement at 293K is 0.00210Aa^2 (B=0.166Aa^2), 8% below the value measured by diffraction (B=0.18(1)Aa^2, Butt et al. 1988), so the Bragg peaks may be up to 1.5% too strong at 1Aa and 3% at 0.6Aa. Heat capacity within 5.6% of the recommended values from 10 to 300K, entropy within 0.9% at 298K.
+Tungsten in its bcc structure (Wyckoff 1963, COD 9008558, a=3.16469Aa), stable from 0 to 3680K. The VDOS is calculated from the force constants that Larose and Brockhouse (1976) fitted to the phonons measured at 22C and to the elastic constants. Its mean squared displacement is 1 to 3% below that measured by Mossbauer spectroscopy of 183W from 80 to 669K (Bullard et al. 1991): Bragg peaks 0.4% too strong at 1Aa and 293K. Heat capacity within 5.6% of the recommended values from 10 to 300K, entropy within 0.9% at 298K. The spectrum of an embedded atom potential (Crocombette et al. 2015) gives 29% more msd and 14% more entropy at 298K, the force constants of Chen and Brockhouse (1964) 8% less msd.
 
-Absorption and Bragg scattering dominate: inelastic scattering is 0.64 of 14.7 barn at 1Aa, so total cross sections hardly depend on the phonons. One harmonic spectrum is used at all temperatures: the phonons soften by about 2% from 300 to 1000K. Inelastic scattering uses the incoherent approximation, although 65% of the scattering of W is coherent.
+Inelastic scattering is 0.64 of 14.7 barn at 1Aa. One harmonic spectrum is used at all temperatures: the measured msd rises to 4.8% above it at 968K (Bragg peaks 2.2% too strong at 1Aa). Inelastic scattering uses the incoherent approximation, although 65% of the scattering of W is coherent.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of W_sg229.ncmat against measured total cross sections and Debye-Waller
-# factor, evaluated heat capacities and entropies, and the phonon
-# dispersion measured at 22 C.
+# Validation of W_sg229.ncmat against measured total cross sections, mean squared
+# displacements and Debye-Waller factor, evaluated heat capacities and
+# entropies, and the phonon dispersion measured at 22 C.
 
 [[datafile]]
 file = "W_sg229_chen.ncmat"
@@ -17,7 +17,7 @@ reason = "Phonons of the force constants that Chen and Brockhouse 1964 fitted to
 [[datafile]]
 file = "W_sg229_crocombette.ncmat"
 label = "embedded atom potential (Crocombette et al.)"
-reason = "The curve of NCrystal 4.4.7, digitised from Crocombette et al. 2015: the phonon spectrum of an embedded atom potential, which ends at 22.7 meV, where the force constants fitted to the measured phonons reach 27.5 meV. Mean squared displacement at 293 K 32% above that of W_sg229.ncmat and 21% above the measured one (Bragg peaks 5% weaker at 1 Aa, 12% at 0.6 Aa), entropy 14% above NIST-JANAF at 298 K."
+reason = "The curve of NCrystal 4.4.6, digitised from Crocombette et al. 2015: the phonon spectrum of an embedded atom potential, which ends at 22.7 meV, where the force constants fitted to the measured phonons reach 27.5 meV. Mean squared displacement 29% above the one measured by Bullard et al. 1991 at 297 K and 20 to 31% above from 80 to 1067 K (Bragg peaks 5% weaker than those of W_sg229.ncmat at 1 Aa, 12% at 0.6 Aa), entropy 14% above NIST-JANAF at 298 K."
 extra = true
 
 [[datafile]]
@@ -78,9 +78,13 @@ gamma_reference = "10.1063/1.555728"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 0.18(1) Aa^2 at 293 K from three diffraction studies. All phonon spectra fitted to the measured phonons give 8 to 13% less (W_sg229.ncmat 8%, 1.4 standard deviations), as does the model of Sears and Shelley 1991 (from the phonon spectrum of Higuera et al. 1985)."
+comment = "Bullard et al. 1991 measured the recoilless fraction f of the 46.48 keV gamma rays of 183W in tungsten from 80 to 1067 K, converted to msd with f = exp(-k^2 msd) (errors about 1%, mostly from their internal conversion coefficient). W_sg229.ncmat is 2.3% below at 297 K and 1 to 3% below from 80 to 669 K, so its Bragg peaks are 0.4% too strong at 1 Aa and 297 K. On heating the measured msd rises 2.4% faster than the harmonic curve from 297 to 968 K (4.8% above it at 968 K: Bragg peaks 2.2% too strong at 1 Aa, 4.1% at 0.6 Aa), and is 7.4% above at 1067 K, a point the authors left out of their fit. B = 0.18(1) Aa^2 of Butt et al. 1988 (three diffraction studies) is 6% above Bullard et al., within its error. The force constants of Chen and Brockhouse give 7 to 12% less than Bullard et al."
 xmin = 2
 xmax = 1100
+
+[[plot.data]]
+literature = "bullard1991_w"
+element = "W"
 
 [[plot.data]]
 literature = "butt1988_w"

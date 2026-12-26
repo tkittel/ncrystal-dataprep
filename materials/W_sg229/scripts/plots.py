@@ -25,10 +25,11 @@
 # VDOS of the candidates (proposed: force constants of Larose and
 # Brockhouse 1976, fit C b; the force constants of Chen and Brockhouse
 # 1964, the Materials Project phonons of mp-91, and the curve of NCrystal
-# 4.4.7), their phonon branches against the frequencies printed by Larose
+# 4.4.6), their phonon branches against the frequencies printed by Larose
 # and Brockhouse, heat capacity against White and Collocott 1984, Debye
-# temperatures from the entropy of NIST-JANAF, msd against Butt et al. 1988
-# and the model of Sears and Shelley 1991, and total cross sections against
+# temperatures from the entropy of NIST-JANAF, msd against Bullard et al.
+# 1991 (Mossbauer), Butt et al. 1988 and the model of Sears and Shelley
+# 1991, and total cross sections against
 # EXFOR. Also the validation plots and data for ncrystal-datalib. Prints the
 # numbers quoted in the README and the headers.
 
@@ -97,6 +98,30 @@ def butt():
     # B (Aa^2) at 293K and its error, from Table 1 of Butt et al.
     v = table( 'butt1988_table1.csv' )[0]['B_AA2']
     return float( v.split( '(' )[0] ), 0.01
+
+def paren( v ):
+    # Value and error of a number printed as 0.0847(3).
+    x, d = v.rstrip( ')' ).split( '(' )
+    dec = len( x.split( '.' )[1] ) if '.' in x else 0
+    return float( x ), float( d ) * 10.0**-dec
+
+# Wave number (1/Aa) of the 46.48 keV gamma rays of 183W (Bullard et al.
+# 1991, p. 7411), k = E/(hbar c) with hbar c = 1973.27 eV Aa.
+k_bullard = 46.48e3 / 1973.2698
+alpha_bullard = ( 8.76, 0.10 )
+
+def bullard():
+    # msd (Aa^2) of W from the recoilless fraction f of Table II of Bullard
+    # et al. 1991 (measured, without corrections for thermal expansion, f
+    # with their alpha = 8.76(10)): f = exp(-k^2 msd). Errors: those of f
+    # and the 1.0% of 1+alpha, in quadrature (the latter shifts all points
+    # by the same 1.8e-5 Aa^2). Returns T, msd, error.
+    rows = table( 'bullard1991_table2.csv' )
+    T = np.array( [ float( r['T_K'] ) for r in rows ] )
+    f, df = np.array( [ paren( r['f_alpha_8.76'] ) for r in rows ] ).T
+    k2 = k_bullard**2
+    da = alpha_bullard[1] / ( 1 + alpha_bullard[0] )
+    return T, -np.log( f ) / k2, np.hypot( df / f, da ) / k2
 
 def sears_msd( T ):
     # msd (Aa^2) of the model of Sears and Shelley 1991, eqs. 14 and 15 with
@@ -279,6 +304,18 @@ def plot_msd( plt, cs ):
                f'Aa^2, B(293.15K) {8 * np.pi**2 * msd( 293.15 ):.3f} Aa^2,'
                f' at 293K {m / ( b / ( 8 * np.pi**2 ) ):.3f} x Butt et al.,'
                f' {m / sears_msd( 293 ):.3f} x Sears and Shelley' )
+    tb, ub, dub = bullard()
+    for lbl, _, msd, _, _ in cs:
+        print( f'{lbl}: msd / Bullard et al. at', ' '.join(
+            f'{t:g}K {msd( t ) / u:.3f}' for t, u in zip( tb, ub,
+                                                         strict = True ) ) )
+    print( 'Bullard et al.: msd', ' '.join(
+        f'{t:g}K {u:.6f}({du:.6f})' for t, u, du in zip( tb, ub, dub,
+                                                        strict = True ) ),
+           f'Aa^2, B(297K) {8 * np.pi**2 * ub[1]:.4f} Aa^2, k {k_bullard:.4f}'
+           ' 1/Aa' )
+    ax.errorbar( tb, ub, dub, fmt = 'kD', ms = 3, label = compare.measured(
+        'Bullard et al. 1991 (Mossbauer, 183W)' ) )
     ax.errorbar( [ 293 ], [ b / ( 8 * np.pi**2 ) ],
                  [ db / ( 8 * np.pi**2 ) ], fmt = 'ko', ms = 4,
                  label = compare.measured( 'Butt et al. 1988 (B, 293 K)' ) )
@@ -550,9 +587,9 @@ branch_reason = ( 'Branches are labelled by their polarisation, fixed by'
                   ' (two equal branches) across it, and along [xi,xi,0] T1'
                   ' along [1,-1,0] and T2 along [0,0,1].' )
 validation = f"""\
-# Validation of {fn} against measured total cross sections and Debye-Waller
-# factor, evaluated heat capacities and entropies, and the phonon
-# dispersion measured at 22 C.
+# Validation of {fn} against measured total cross sections, mean squared
+# displacements and Debye-Waller factor, evaluated heat capacities and
+# entropies, and the phonon dispersion measured at 22 C.
 
 [[datafile]]
 file = "W_sg229_chen.ncmat"
@@ -567,12 +604,13 @@ stronger at 1 Aa, 2.2% at 0.6 Aa)."
 [[datafile]]
 file = "W_sg229_crocombette.ncmat"
 label = "embedded atom potential (Crocombette et al.)"
-reason = "The curve of NCrystal 4.4.7, digitised from Crocombette et al. \
+reason = "The curve of NCrystal 4.4.6, digitised from Crocombette et al. \
 2015: the phonon spectrum of an embedded atom potential, which ends at 22.7 \
 meV, where the force constants fitted to the measured phonons reach 27.5 meV. \
-Mean squared displacement at 293 K 32% above that of W_sg229.ncmat and 21% \
-above the measured one (Bragg peaks 5% weaker at 1 Aa, 12% at 0.6 Aa), \
-entropy 14% above NIST-JANAF at 298 K."
+Mean squared displacement 29% above the one measured by Bullard et al. 1991 \
+at 297 K and 20 to 31% above from 80 to 1067 K (Bragg peaks 5% weaker than \
+those of W_sg229.ncmat at 1 Aa, 12% at 0.6 Aa), entropy 14% above NIST-JANAF \
+at 298 K."
 extra = true
 
 [[datafile]]
@@ -655,12 +693,23 @@ gamma_reference = "{white_doi}"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 0.18(1) Aa^2 at 293 K from three \
-diffraction studies. All phonon spectra fitted to the measured phonons give 8 \
-to 13% less (W_sg229.ncmat 8%, 1.4 standard deviations), as does the model of \
-Sears and Shelley 1991 (from the phonon spectrum of Higuera et al. 1985)."
+comment = "Bullard et al. 1991 measured the recoilless fraction f of the \
+46.48 keV gamma rays of 183W in tungsten from 80 to 1067 K, converted to msd \
+with f = exp(-k^2 msd) (errors about 1%, mostly from their internal \
+conversion coefficient). W_sg229.ncmat is 2.3% below at 297 K and 1 to 3% \
+below from 80 to 669 K, so its Bragg peaks are 0.4% too strong at 1 Aa and \
+297 K. On heating the measured msd rises 2.4% faster than the harmonic curve \
+from 297 to 968 K (4.8% above it at 968 K: Bragg peaks 2.2% too strong at 1 \
+Aa, 4.1% at 0.6 Aa), and is 7.4% above at 1067 K, a point the authors left \
+out of their fit. B = 0.18(1) Aa^2 of Butt et al. 1988 (three diffraction \
+studies) is 6% above Bullard et al., within its error. The force constants of \
+Chen and Brockhouse give 7 to 12% less than Bullard et al."
 xmin = 2
 xmax = 1100
+
+[[plot.data]]
+literature = "bullard1991_w"
+element = "W"
 
 [[plot.data]]
 literature = "butt1988_w"
@@ -798,6 +847,26 @@ def datalib():
         ' exceptions among the elements compiled).',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ b ],
                               'b_err_AA2' : [ db ] } ] )
+    tb, ub, dub = bullard()
+    compare.export_literature(
+        'bullard1991_w', ref( [ 'B.R.Bullard', 'J.G.Mullen', 'G.Schupp' ],
+                              'Mossbauer line-shape parameters for 183W and'
+                              ' 191Ir in metallic tungsten and iridium',
+                              'Physical Review B 43 (1991) 7405-7415', 1991,
+                              '10.1103/PhysRevB.43.7405' ),
+        'Mean squared displacement along a direction of the atoms of'
+        ' tungsten metal from 80 to 1067 K, from the recoilless fraction f'
+        ' of the 46.48 keV gamma rays of 183W measured by Mossbauer'
+        ' transmission spectroscopy (Table II of the publication, without'
+        ' corrections for thermal expansion). Converted with f ='
+        ' exp(-k^2 msd), k = E/(hbar c) = 23.555 1/Aa. The table gives'
+        ' f/(1+alpha), and f with the internal conversion coefficient alpha'
+        ' = 8.76(10) that the authors fitted with a Debye model (with'
+        ' corrections for thermal expansion, the point at 1067 K left out).'
+        ' The errors combine those of f and the 1.0% of 1+alpha (which'
+        ' shifts all values by the same 1.8e-5 Aa^2).',
+        'msd', [ { 'temperatures_K' : tb, 'msd_AA2' : r4( ub ),
+                   'msd_err_AA2' : r4( dub ) } ] )
     ts = np.array( [ 10, 20, 50, 77, 100, 150, 200, 293, 400, 600, 800,
                      1000 ], dtype = float )
     compare.export_literature(
