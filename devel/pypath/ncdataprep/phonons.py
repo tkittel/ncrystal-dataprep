@@ -95,6 +95,31 @@ def _uvw_label( v ):
             return ''.join( str( int( x ) ) for x in r )
     return None
 
+def _lattice_axes( evals, V, A ):
+    # Within a degenerate pair of principal axes (e.g. U11 = U22) any
+    # direction is principal: choose a lattice direction with small indices
+    # (A: cell vectors as columns), so that the axes keep their names.
+    V = V.copy()
+    if evals.max() - evals.min() <= 1e-6 * abs( evals ).max():
+        return evals, np.linalg.qr( A )[0] * np.sign( np.diag(
+            np.linalg.qr( A )[1] ) )
+    for i in range( 2 ):
+        if abs( evals[i + 1] - evals[i] ) > 1e-6 * abs( evals ).max():
+            continue
+        P = V[:, i:i + 2] @ V[:, i:i + 2].T
+        cands = sorted( ( abs( u ) + abs( v ) + abs( w ), ( u, v, w ) )
+                        for u in range( -2, 3 ) for v in range( -2, 3 )
+                        for w in range( -2, 3 ) if ( u, v, w ) != ( 0, 0, 0 ) )
+        for _, uvw in cands:
+            d = A @ np.asarray( uvw, dtype = float )
+            d /= np.linalg.norm( d )
+            if np.linalg.norm( P @ d - d ) < 1e-6:
+                k = 2 if i == 0 else 0
+                V[:, i] = d
+                V[:, i + 1] = np.cross( V[:, k], d )
+                break
+    return evals, V
+
 def match_setting( ph, info, tol = 0.03 ):
     # Rotation R (a signed permutation of the axes, for cubic cells) and shift
     # t such that R @ p + t are the positions in the unit cell of phonopy of
@@ -211,7 +236,7 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
         k = int( np.argmin( np.linalg.norm( df - np.round( df ), axis = 1 ) ) )
         Uc = Rot.T @ Ucart[k] @ Rot
         U = Ninv @ Ainv @ Uc @ Ainv.T @ Ninv
-        evals, V = np.linalg.eigh( Uc )
+        evals, V = _lattice_axes( *np.linalg.eigh( Uc ), A )
         axes = []
         for i in range( 3 ):
             w, msd = msd_along( k, Rot @ V[:, i] )
