@@ -348,6 +348,8 @@ reviewed like any other material.
 
 - A material goes into a patch for NCrystal or ncrystal-datalib only after
   the maintainer has signed off on it.
+- Housekeeping (stale entries, outdated texts across folders) is done at
+  once and without asking, not postponed.
 - Until a material is ready for review, preparing it is the manager's
   job: fixes to its texts, plots and data (e.g. a claim that does not
   hold) are made without asking, and the maintainer sees them at review.
