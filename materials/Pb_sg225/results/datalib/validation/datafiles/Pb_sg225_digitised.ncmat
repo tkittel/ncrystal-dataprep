@@ -1,0 +1,73 @@
+NCMAT v8
+#
+# Lead (Pb, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 600K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008477
+#    https://www.crystallography.net/cod/9008477.html
+#
+# That entry (also AMCSD 0011154) has a=4.9505Aa. Entry 9012004 (Straumanis
+# 1949) has a=4.95004Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012004.html
+#    https://www.materialsproject.org/materials/mp-20483
+#
+# The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+# software from Figure 1 of:
+#
+#    "Phonon density states in lead"
+#    G. Gilat, Solid State Commun. 3 (1965) 101
+#    https://doi.org/10.1016/0038-1098(65)90232-2
+#
+# a calculation with the force constants of a Born-von Karman model with
+# eight neighbour shells, fitted to the phonon dispersion measured at 100K
+# by B. N. Brockhouse et al. (Phys. Rev. 128 (1962) 1099). Its mean phonon
+# energy is 4% above that of force constants fitted to the frequencies
+# measured at 80K by R. Stedman et al. (Phys. Rev. 162 (1967) 545 and 549).
+# The mean squared displacement at 293K is 0.0237Aa^2, 23% below the
+# measured 0.0306Aa^2 (N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger,
+# Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 4.9505
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pb 0 0 0
+@DYNINFO
+  element Pb
+  fraction 1
+  type vdos
+  vdos_egrid 0.00115759 0.009508775
+  vdos_density .0164391 .0181779 .0199167 .0216544 .0233835 .0251126 .0271535
+     .0294455 .0317376 .0340888 .0364649 .0393493 .0424824 .0457834 .0493122
+     .0530308 .0570704 .0617238 .0679636 .0747084 .0815044 .0876863 .0927762
+     .0978193 .102803 .10762 .112296 .116971 .121615 .126248 .13088 .135817
+     .140959 .146116 .151544 .156972 .1624 .167828 .17328 .178882 .184485 .190087
+     .196044 .201944 .2078 .213656 .219441 .225181 .230922 .237807 .244212 .257336
+     .26893 .275729 .280483 .285393 .290365 .294779 .299166 .303451 .307731
+     .313047 .318963 .324406 .329822 .33587 .342121 .349071 .356138 .363206
+     .370273 .377377 .38413 .390445 .397156 .40433 .412464 .423265 .433924 .445808
+     .458005 .470884 .484576 .498943 .514505 .531324 .549019 .567523 .589175
+     .621986 .66547 .710365 .811791 .889547 .950323 1 .99666 .949965 .893265
+     .827317 .774241 .740664 .703412 .678256 .659688 .64419 .633014 .622798
+     .610811 .599484 .585728 .5704 .550908 .493581 .338902 .309655 .298163 .293106
+     .295199 .298034 .302045 .306482 .311756 .317229 .322798 .328661 .334754
+     .341194 .347812 .354184 .360098 .366013 .373411 .381009 .38881 .396628
+     .404753 .4134 .424471 .435573 .446986 .458596 .471098 .485188 .496609 .486217
+     .443675 .416312 .394476 .377196 .35971 .343876 .32938 .31694 .305284 .298375
+     .292217 .28678 .283478 .280972 .281158 .28599 .291337 .296723 .302464 .311616
+     .331082 .355731 .38227 .492122 .552212 .643331 .677196 .704118 .73493 .773232
+     .803954 .824915 .833375 .83183 .818769 .814565 .822175 .81453 .76559 .712565
+     .553025 .420122 .408556 .403396 .401582 .400044 .397945 .394919 .389989
+     .383703 .376817 .36704 .354115 .325522 .250927 .00160974 0

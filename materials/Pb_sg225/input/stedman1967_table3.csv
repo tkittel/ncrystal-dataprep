@@ -1,0 +1,31 @@
+# Stedman, Almqvist and Nilsson, Phys. Rev. 162 (1967) 549, Table III (p.
+# 557): heat capacity of Pb (J/(K mol)). C_calc: harmonic heat capacity of
+# their frequency distribution at 80K. Cp-Ce: heat capacity at constant
+# pressure without the electronic part, calculated (anharmonic correction
+# from the measured frequency shifts) and measured (van der Hoeven and
+# Keesom 1965 at 4K, NBS tables at 10K, Meads et al. 1941 from 15 to 300K,
+# Douglas and Dever 1954 at 400 and 500K). Ce: electronic heat capacity
+# adopted there. Cv-Ce: at constant volume, from the measured values with
+# Cp-Cv from expansion and compressibility data, and calculated. Theta:
+# effective Debye temperature (K) of Cv-Ce calc. Blank cells are blank as
+# printed.
+T,C_calc,Cp-Ce_calc,Cp-Ce_expt,Ce,Cv-Ce_expt,Cv-Ce_calc,Theta_calc
+0,,,,,,,103.5
+4,0.13,0.13,0.13,0.01,0.13,0.13,98.0
+10,2.92,2.93,2.78,0.03,2.78,2.93,85.2
+15,7.06,7.07,7.18,0.05,7.18,7.06,87.2
+20,10.93,10.95,10.94,0.07,10.92,10.92,89.2
+25,14.05,14.08,13.99,0.07,13.95,14.03,90.5
+30,16.38,16.43,16.43,0.07,16.36,16.36,91.2
+35,18.11,18.18,18.21,0.07,18.12,18.08,92.1
+40,19.41,19.50,19.50,0.07,19.38,19.37,92.8
+50,21.14,21.28,21.26,0.08,21.07,21.09,94
+60,22.20,22.39,22.34,0.09,22.09,22.13,95
+80,23.33,23.60,23.56,0.12,23.18,23.24,97
+100,23.89,24.25,24.27,0.15,23.78,23.78,98
+150,24.46,25.02,25.04,0.22,24.28,24.28,
+200,24.66,25.42,25.57,0.30,24.50,24.42,
+250,24.76,25.72,25.99,0.37,24.62,24.45,
+300,24.81,25.97,26.40,0.45,24.69,24.45,
+400,24.86,,26.85,0.60,24.56,24.37,
+500,24.89,,27.67,0.75,24.61,24.27,

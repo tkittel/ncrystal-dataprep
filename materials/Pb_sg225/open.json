@@ -1,23 +1,45 @@
 {
  "papers_wanted": [
   {
-   "search": "Dispersion Relations for Phonons in Lead at 80 and 300 K, Stedman Almqvist Nilsson Raunio",
-   "publication": "R. Stedman, L. Almqvist, G. Nilsson and G. Raunio, \"Dispersion Relations for Phonons in Lead at 80 and 300 K\", Phys. Rev. 162 (1967) 545-548, https://doi.org/10.1103/PhysRev.162.545",
-   "need": "Tabulated phonon frequencies or force constants of lead at 300 K (and 80 K), to calculate a room-temperature VDOS: the file's VDOS gives an msd at 293 K 11 to 23% below measurement and models.",
+   "search": "Lisher The Debye-Waller factor of lead from 296 to 550 K, Acta Cryst 1976",
+   "publication": "E. J. Lisher, \"The Debye-Waller factor of lead from 296 to 550 K\", Acta Cryst. A32 (1976) 506-509, https://doi.org/10.1107/S0567739476001101",
+   "need": "Measured B of lead at 296K and above, and their temperature dependence: decides whether the msd at 293K of the proposal (0.0272 Aa^2, phonons measured at 80K scaled to the measured entropy) or the 0.0306(9) Aa^2 recommended by Butt et al. 1988 (11% higher) is right, and whether the msd grows faster with temperature than a quasi-harmonic VDOS allows",
    "open_access": false
   },
   {
-   "search": "Phonon-Frequency Distributions and Heat Capacities of Aluminum and Lead, Stedman Almqvist Nilsson",
-   "publication": "R. Stedman, L. Almqvist and G. Nilsson, \"Phonon-Frequency Distributions and Heat Capacities of Aluminum and Lead\", Phys. Rev. 162 (1967) 549-557, https://doi.org/10.1103/PhysRev.162.549",
-   "need": "The frequency distribution of lead at 80 and 300 K (tables if any) and its comparison with heat capacities: the DOS behind the msd model of Sears and Shelley 1991, to choose and validate a new VDOS.",
+   "search": "Day Mullen Shukla Anharmonic contribution to the Debye-Waller factor for copper, silver, and lead, Phys Rev B 1995",
+   "publication": "J. T. Day, J. G. Mullen and R. C. Shukla, \"Anharmonic contribution to the Debye-Waller factor for copper, silver, and lead\", Phys. Rev. B 52 (1995) 168-176, https://doi.org/10.1103/PhysRevB.52.168 (erratum Phys. Rev. B 54 (1996) 15548)",
+   "need": "Measured and calculated anharmonic terms of the Debye-Waller factor of lead: decides whether the 10 to 13% between the msd at 293K of the proposal and Butt et al. 1988 can be anharmonic (then Butt et al. is right and no VDOS can match both msd and entropy), or must be an error of the diffraction data",
    "open_access": false
   },
   {
-   "search": "Phonon density states in lead, Gilat, Solid State Communications 1965",
-   "publication": "G. Gilat, \"Phonon density states in lead\", Solid State Commun. 3 (1965) 101-103, https://doi.org/10.1016/0038-1098(65)90232-2",
-   "need": "The source of the file's VDOS (Fig. 1, digitised by hand): which force constants and temperature the calculated curve is for, to explain why it is stiffer than the 80 K DOS of Stedman et al. 1967.",
+   "search": "Meads Forsythe Giauque heat capacities and entropies of silver and lead from 15 to 300 K, J Am Chem Soc 1941",
+   "publication": "P. F. Meads, W. R. Forsythe and W. F. Giauque, \"The Heat Capacities and Entropies of Silver and Lead from 15 to 300K\", J. Am. Chem. Soc. 63 (1941) 1902-1905, https://doi.org/10.1021/ja01852a028",
+   "need": "used only as quoted by Stedman et al. 1967 (Table III, Cp from 15 to 300K, with the 10K value from NBS tables they do not identify), the heat capacities of the validation. No decision depends on it",
+   "open_access": false
+  },
+  {
+   "search": "van der Hoeven Keesom specific heat of lead and lead alloys between 0.4 and 4.2 K, Phys Rev 1965",
+   "publication": "B. J. C. van der Hoeven and P. H. Keesom, \"Specific Heat of Lead and Lead Alloys Between 0.4 and 4.2K\", Phys. Rev. 137 (1965) A103-A107, https://doi.org/10.1103/PhysRev.137.A103",
+   "need": "used only as quoted by Stedman et al. 1967 (Table III, Cp at 4K, and the electronic heat capacity at low temperatures). No decision depends on it",
+   "open_access": false
+  },
+  {
+   "search": "Douglas Dever heat content of lead from 0 to 900 C, J Am Chem Soc 1954",
+   "publication": "T. B. Douglas and J. L. Dever, \"Heat Content of Lead from 0 to 900 C, and the Heat of Fusion\", J. Am. Chem. Soc. 76 (1954) 4824-4826, https://doi.org/10.1021/ja01648a015",
+   "need": "used only as quoted by Stedman et al. 1967 (Table III, Cp at 400 and 500K, and Cp 26.49 J/(K mol) at 300K, against 26.85 of Meads et al.). No decision depends on it",
+   "open_access": false
+  },
+  {
+   "search": "Brockhouse Arase Caglioti Rao Woods Crystal dynamics of lead dispersion curves at 100 K, Phys Rev 1962",
+   "publication": "B. N. Brockhouse, T. Arase, G. Caglioti, K. R. Rao and A. D. B. Woods, \"Crystal Dynamics of Lead. I. Dispersion Curves at 100K\", Phys. Rev. 128 (1962) 1099-1111, https://doi.org/10.1103/PhysRev.128.1099",
+   "need": "used only as quoted by Gilat 1965 (the dispersion at 100K behind his force constants and the VDOS of NCrystal 4.4.7). No decision depends on it: the frequencies at 80K of Stedman et al. 1967 are used instead",
    "open_access": false
   }
  ],
- "questions": []
+ "questions": [
+  "Pb: adopt the VDOS of the force constants fitted to the phonon frequencies at 80K of Stedman et al. 1967, scaled by 0.967 to the measured entropy at 298K (output/Pb_sg225.ncmat: msd at 293K 0.0272 Aa^2, 11% below Butt et al. 1988, Bragg 12.6% weaker than NCrystal 4.4.7 at 1 Aa)? Alternatives: scaled to Butt et al. (output/Pb_sg225_butt.ncmat, msd 0.0306 Aa^2 but entropy 2.3% too high at 298K and phonons 9% below those measured at 80K), or unscaled (output/Pb_sg225_80k.ncmat, best heat capacity from 15 to 50K, msd 0.0254 Aa^2). The validation plots for ncrystal-datalib are written for the proposal.",
+  "Pb: the f_-2 of Sears and Shelley 1991 for Pb (4.439) is 6% above the moment of the distribution of Stedman et al. at 80K that they cite (4.19 from the fit to Table I, which reproduces the low-frequency formula and C_calc of Stedman et al.). Their msd, and B of Peng et al. 1996, are 5% higher for it. Not confirmed as a misprint (they may have used the figures). Worth noting upstream?",
+  "Pb: EXFOR 11782007 (Palevsky et al. 1955, a private communication) is left out of the validation: at 296K it is no more than the absorption cross section of lead below 0.25 meV, and has no Bragg edge. Agreed?"
+ ]
 }

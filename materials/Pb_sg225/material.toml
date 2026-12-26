@@ -1,0 +1,7 @@
+stdlib = [ "Pb_sg225.ncmat" ]
+slow = [ "fetch.py", "fit.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Pb_sg225.ncmat: header updated (title, phase range, \
+structure source cited once, compatible COD and Materials Project \
+entries, source of the VDOS curve), site written as 0 0 0 as in the CIF \
+(equivalent)."""

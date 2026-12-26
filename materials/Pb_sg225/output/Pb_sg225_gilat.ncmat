@@ -1,0 +1,72 @@
+NCMAT v8
+#
+# Lead (Pb, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 600K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008477
+#    https://www.crystallography.net/cod/9008477.html
+#
+# That entry (also AMCSD 0011154) has a=4.9505Aa. Entry 9012004 (Straumanis
+# 1949) has a=4.95004Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012004.html
+#    https://www.materialsproject.org/materials/mp-20483
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# Born-von Karman model with eight neighbour shells, Table 1 of:
+#
+#    "Phonon density states in lead"
+#    G. Gilat, Solid State Commun. 3 (1965) 101
+#    https://doi.org/10.1016/0038-1098(65)90232-2
+#
+# fitted to the phonon dispersion measured at 100K by B. N. Brockhouse et
+# al. (Phys. Rev. 128 (1962) 1099). Its frequencies are 8.1% (rms) from
+# those at 80K of Stedman et al. (Phys. Rev. 162 (1967) 549, Table I), 3.0%
+# higher on average. The mean squared displacement at 293K is 0.0233Aa^2.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 4.9505
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pb 0 0 0
+@DYNINFO
+  element Pb
+  fraction 1
+  type vdos
+  vdos_egrid 7.0351284681542e-05 0.0094036217190994
+  vdos_density .01546219 .0392909 .08726605 .1333349 .1984667 .2875331 .3759642
+     .4948959 .6074733 .7543641 .9193647 1.089131 1.283362 1.492207 1.7324
+     1.974182 2.262351 2.550837 2.87512 3.235198 3.606926 4.017098 4.473973
+     4.933921 5.4608 6.017756 6.610827 7.333843 7.97976 8.768437 9.50808 10.42692
+     11.49995 12.71288 13.49118 14.70634 16.20416 17.29869 19.00896 20.53156
+     22.13338 23.89893 25.76233 27.36775 29.04985 30.97606 33.19636 35.12903
+     36.7299 39.06924 41.02923 43.64044 44.77299 46.94998 49.17569 51.46801
+     53.52861 55.93637 58.41064 60.33494 62.02275 64.27896 66.03985 68.51232
+     70.57197 71.80238 75.55767 76.90246 80.09975 83.18403 87.3405 92.44418
+     93.65405 94.82748 95.85381 96.17227 96.89676 99.03394 101.0641 105.6128
+     106.3316 109.1339 111.2969 113.0021 114.2049 118.5699 119.3016 122.5433
+     126.027 128.6123 131.2418 134.6449 138.1688 142.132 146.9195 150.947 156.289
+     159.9296 167.9412 174.5208 180.6484 192.4362 201.6486 215.7226 231.5208
+     262.0755 303.141 312.6759 315.919 320.7062 287.9203 257.4978 241.4676
+     229.5477 221.587 213.4732 209.8693 203.9885 199.805 195.6864 188.9775
+     179.4331 169.8902 139.3487 100.7283 92.67146 94.27105 95.60991 97.16269
+     99.41255 100.6095 103.4374 104.5319 106.1989 108.8201 110.4088 112.6258
+     115.5656 117.6215 120.8341 121.9827 125.3174 128.8115 131.2515 134.6812
+     138.5446 142.4826 146.7967 152.3275 157.96 163.8534 157.916 136.0029 125.9376
+     117.5702 111.7209 107.9354 101.0761 97.57869 95.31824 92.24784 90.65502
+     89.85183 88.4183 89.90267 91.05831 93.30519 96.35866 101.0897 107.7524
+     115.9842 139.7883 176.1215 206.8256 217.0264 236.2893 237.1162 251.3906
+     281.4101 270.0876 263.6519 259.88 263.8383 270.0333 262.4014 175.5793
+     140.8186 134.1016 130.0383 127.0729 128.3404 131.1804 127.3203 125.3378
+     121.8403 118.7937 116.7433 113.7102 98.45643 0

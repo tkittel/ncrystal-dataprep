@@ -1,0 +1,33 @@
+# Gilat, Solid State Commun. 3 (1965) 101, Table 1 (p. 102): force constants
+# (dyn/cm) of the general Born-von Karman model with eight neighbour shells
+# fitted to the phonon dispersion of Pb measured at 100K by Brockhouse et
+# al. (Phys. Rev. 128 (1962) 1099). Columns: position of the neighbour (in
+# units of a/2), symbol and component as printed, value. The symbol of the
+# last component of the seventh shell is hand-written (zeta).
+position,symbol,value
+"1/2 a(1,1,0)","alpha_1 <x,x>",3970
+"1/2 a(1,1,0)","beta_1 <z,z>",-1110
+"1/2 a(1,1,0)","gamma_1 <x,y>",4990
+"1/2 a(2,0,0)","alpha_2 <x,x>",1540
+"1/2 a(2,0,0)","beta_2 <y,y>",387
+"1/2 a(2,1,1)","alpha_3 <x,x>",-126
+"1/2 a(2,1,1)","beta_3 <y,y>",13
+"1/2 a(2,1,1)","gamma_3 <y,z>",5
+"1/2 a(2,1,1)","delta_3 <x,y>",-77
+"1/2 a(2,2,0)","alpha_4 <x,x>",736
+"1/2 a(2,2,0)","beta_4 <z,z>",127
+"1/2 a(2,2,0)","gamma_4 <x,y>",616
+"1/2 a(3,1,0)","alpha_5 <x,x>",-362
+"1/2 a(3,1,0)","beta_5 <y,y>",-450
+"1/2 a(3,1,0)","gamma_5 <z,z>",-482
+"1/2 a(3,1,0)","delta_5 <x,y>",63
+"1/2 a(2,2,2)","alpha_6 <x,x>",2
+"1/2 a(2,2,2)","beta_6 <x,y>",4
+"1/2 a(3,2,1)","alpha_7 <x,x>",-11
+"1/2 a(3,2,1)","beta_7 <y,y>",108
+"1/2 a(3,2,1)","gamma_7 <z,z>",33
+"1/2 a(3,2,1)","delta_7 <y,z>",75
+"1/2 a(3,2,1)","epsilon_7 <z,x>",-62
+"1/2 a(3,2,1)","zeta_7 <x,y>",17
+"1/2 a(4,0,0)","alpha_8 <x,x>",620
+"1/2 a(4,0,0)","beta_8 <y,y>",467

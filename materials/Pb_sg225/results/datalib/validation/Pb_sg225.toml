@@ -1,0 +1,178 @@
+summary = """
+Lead in its fcc structure (Wyckoff 1963, COD 9008477, a=4.9505Aa), stable from 0 to 600K. The VDOS comes from force constants of a Born-von Karman model fitted to the phonon frequencies that Stedman et al. (1967) measured on single crystals at 80K (2.0% rms), with the phonon energies lowered by 3.3% so that the entropy matches the measured one at 298K: lead softens on heating (the measured frequency shifts give 2.6% from 80 to 300K). Its mean squared displacement at 293K is 0.0272Aa^2, 11% below the value recommended by Butt et al. (1988). A softer spectrum matching that value would give an entropy 2.3% too high.
+
+No single spectrum follows the stiffening on cooling: the heat capacity is 5% too high at 20K and 17% at 10K, while Debye-Waller factors at low temperatures change little. Inelastic scattering uses the incoherent approximation, although lead scatters almost only coherently, so cross sections below the Bragg cut-off and of single crystals are approximate.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Pb_sg225.ncmat against measured total cross sections, heat
+# capacities, Debye-Waller factors and phonon dispersion, and entropies of
+# an evaluation.
+
+[[datafile]]
+file = "Pb_sg225_butt.ncmat"
+label = "scaled to Butt et al."
+reason = "The phonon energies of Pb_sg225.ncmat scaled by 0.942 to the mean squared displacement measured at 293 K (Butt et al. 1988, 0.0306 Aa^2): Bragg peaks 11% weaker at 1 Aa, but an entropy 2.3% above the measured one at 298 K and a heat capacity 35% too high at 10 K."
+
+[[datafile]]
+file = "Pb_sg225_80k.ncmat"
+label = "fit at 80 K, unscaled"
+reason = "Phonons of the force constants fitted to the phonon frequencies measured at 80 K (Stedman et al. 1967), without the scaling to room temperature: heat capacity within 1% of the measured one from 15 to 50 K, but entropy 1.3% low at 298 K and a mean squared displacement at 293 K 6.5% below that of Pb_sg225.ncmat."
+extra = true
+
+[[datafile]]
+file = "Pb_sg225_digitised.ncmat"
+label = "Gilat 1965, digitised"
+reason = "The curve of NCrystal 4.4.7, digitised from a calculation with force constants fitted to the phonon dispersion at 100 K: mean phonon energy 4% above that of the force constants fitted to the frequencies measured at 80 K, entropy 3% below the measured one at 298 K, and a mean squared displacement at 293 K 23% below the measured one (Bragg peaks 14% stronger at 1 Aa than Pb_sg225.ncmat)."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "polycrystals"
+cfg = [""]
+comment = "Thick samples of cast lead have large grains, which weakens Bragg scattering (extinction): below 0.1 eV, Havens 1947 and 1952 are 44% below Pb_sg225.ncmat (median), Kanda et al. 1976 (block and pellets) 27%, and Muhrer et al. 2007 (blocks of 3.8 and 7.6 cm) 4% from 5 to 30 meV. The total cross section of a polycrystal hardly depends on the phonons: Bragg and inelastic scattering change in opposite ways (all the curves within 0.1% of each other against Muhrer et al. from 30 to 100 meV). Above 0.1 eV most measurements are 2 to 3% above Pb_sg225.ncmat, Havens 1952 2% below and Kanda et al. 6 to 11% below."
+xmin = 1e-3
+xmax = 100
+
+[[plot.data]]
+exfor = "14141002"
+note = "blocks"
+
+[[plot.data]]
+exfor = "32912002"
+
+[[plot.data]]
+exfor = "20603006"
+
+[[plot.data]]
+exfor = "11361009"
+note = "thick sample"
+
+[[plot.data]]
+exfor = "14692003"
+note = "thick sample"
+extra = true
+
+[[plot.data]]
+exfor = "20756002"
+note = "thick sample (block)"
+extra = true
+
+[[plot.data]]
+exfor = "20756006"
+note = "thick sample (pellets)"
+extra = true
+
+
+[[plot.data]]
+exfor = "11947005"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals"
+cfg = ["bragg=0"]
+comment = "Single crystals away from Bragg peaks test the inelastic scattering and so the phonons, within the limits of the incoherent approximation (lead scatters almost only coherently). Below the Bragg cut-off (2.5 meV) Zhitarev et al. 1981 are 3 to 16% above Pb_sg225.ncmat (1 to 14% above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. and 8% above the curve of NCrystal 4.4.7. Harvey et al. 1977 (orientation not given) are above all curves."
+xmin = 1e-4
+xmax = 1
+
+[[plot.data]]
+exfor = "30528007"
+note = "single crystal, 297 K"
+
+[[plot.data]]
+exfor = "41323008"
+note = "single crystal, 295 K"
+
+[[plot.data]]
+exfor = "13761010"
+note = "single crystal, orientation not given"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The phonons of lead stiffen on cooling, so a phonon spectrum of room temperature gives too high a heat capacity at low temperatures: Pb_sg225.ncmat is 5% above the measured values at 15 and 20 K and 17% at 10 K (the unscaled fit to the phonons at 80 K, on request, 1% from 15 to 50 K). Above 100 K, Cp exceeds Cv by thermal expansion (Cp - Cv is 1.71 J/(K mol) at 300 K, from expansion and compressibility data in the source): Cv of Pb_sg225.ncmat is within 0.8% of Cv derived so from the measured values."
+xmin = 2
+xmax = 500
+
+[[plot.data]]
+literature = "stedman1967_pb_cp"
+gamma_reason = "The values are Cp - Ce as compiled by Stedman et al. 1967, the electronic part already removed."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy of a phonon spectrum at a temperature tests the phonon energies at that temperature. The phonon energies of Pb_sg225.ncmat are scaled to match the measured entropy at 298 K: it is 2.3% above it at 100 K and 2.1% below at 600 K, as the phonons of lead soften on heating. The electronic entropy (0.5 J/(K mol) at 298 K from the electronic heat capacity of Stedman et al. 1967) is within the range of gamma."
+xmin = 100
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_pb002_entropy"
+gamma = [1.5e-03, 3.0e-03]
+gamma_reason = "From 1.5e-3 (free electrons, the electronic heat capacity adopted by Stedman et al. 1967 above 50 K) to 3.0e-3 (the low temperature value, Ce of Stedman et al. at 10 K, raised by the electron-phonon interaction, which fades above the Debye temperature)."
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "The only measured Debye-Waller factor of lead is the value recommended by Butt et al. 1988 at 293 K, 0.0306(9) Aa^2: Pb_sg225.ncmat is 11% below it, and no phonon spectrum matches it and the measured entropy (the curve scaled to Butt et al. has an entropy 2.3% too high at 298 K). Peng et al. 1996 (calculated from the frequency distribution of Stedman et al. at 80 K) are 1% below Pb_sg225.ncmat at 293 K."
+xmin = 2
+xmax = 600
+
+[[plot.data]]
+literature = "butt1988_pb"
+element = "Pb"
+
+[[plot.data]]
+literature = "peng1996_pb"
+element = "Pb"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No phonon spectrum of lead has been measured as such: the frequency distributions of Stedman et al. 1967, calculated from their measured dispersion at 80 K, are given only as figures. By the formula they give for the low-frequency part, 3.2% of the modes lie below 2.6 meV: 3.4% in Pb_sg225.ncmat, scaled to room temperature, and 3.0% in the unscaled fit."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Measured on single crystals at 80 K by Stedman et al. 1967, against the branches of Pb_sg225.ncmat: force constants fitted to these frequencies (2.0% rms, unscaled branches on request), with the energies scaled by 0.967 to the entropy at 298 K (3.8% rms, -3.3% on average). Measured frequencies at 300 K are given only as figures, on average about 2.6% lower. On request the force constants of Gilat 1965, behind the curve of NCrystal 4.4.7 (8.1% rms). xi is along [0,0,xi], [0,xi,xi] and [xi,xi,xi] in reciprocal units of the cubic cell (X at xi=1, K at 0.75, L at 0.5)."
+max_shown = 10
+max_shown_reason = "The three directions of measured data and the seven branches of Pb_sg225.ncmat."
+
+[[plot.data]]
+literature = "stedman1967_pb_80k"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_bvk_pb"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [0,xi,xi] T1 along [1,0,0] and T2 along [0,1,-1] (T2 the lower one up to K)."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "ncrystal_dataprep_bvk_pb_80k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [0,xi,xi] T1 along [1,0,0] and T2 along [0,1,-1] (T2 the lower one up to K)."
+vdos_of_datafile = "Pb_sg225_80k.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "gilat1965_pb_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [0,xi,xi] T1 along [1,0,0] and T2 along [0,1,-1] (T2 the lower one up to K)."
+extra = true
+
+# EXFOR data which is not used:
+# - 11782007 (Palevsky et al. 1955, cold neutrons at 109, 296 and 573 K): a
+#   private communication, at 296 K 1.98 b at 0.18 meV, no more than the
+#   absorption cross section of lead alone (2.0 b), and no Bragg edge.
+# - 22104002 (Koester et al. 1988) and 22716005 (Koester et al. 1995),
+#   within 2% of 20603006 at 1.26 and 5.19 eV: columns which ncdatalibtool
+#   does not read (EN-RSL-FW, ASSUM1 to ASSUM4).
+# - 20756003, 20756004, 20756005: liquid lead.

@@ -1,0 +1,30 @@
+{
+ "id": "stedman1967_pb_80k",
+ "reference": {
+  "authors": ["R.Stedman", "L.Almqvist", "G.Nilsson"],
+  "title": "Phonon-frequency distributions and heat capacities of aluminum and lead",
+  "publication": "Physical Review 162 (1967) 549-557",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.162.549"
+ },
+ "origin": "Phonon energies of lead at 80 K measured by inelastic neutron scattering on single crystals (Stedman, Almqvist and Nilsson, Phys. Rev. 162 (1967) 545): the values printed in italics (measured) in Table I, at the wave vectors on the symmetry lines. Frequencies in 10^10 rad/s converted to meV (1e10 rad/s = 6.582 meV/1000). The table gives the three frequencies of each wave vector by size, without branches. xi is along [0,0,xi], [0,xi,xi] and [xi,xi,xi] in reciprocal units of the cubic cell (X at xi=1, K at 0.75, L at 0.5).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma-X",
+   "xi": [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8, 0.8, 0.8, 0.9, 0.9, 0.9, 1.0, 1.0, 1.0],
+   "energy_meV": [1.8035, 1.0334, 1.0334, 3.6465, 2.0339, 2.0339, 5.2394, 2.9422, 2.9422, 6.5887, 3.7321, 3.7321, 7.6023, 4.3113, 4.3113, 8.3725, 4.5812, 4.5812, 8.9912, 4.6206, 4.6206, 9.1557, 4.4758, 4.4758, 8.6621, 4.1665, 4.1665, 7.7932, 3.7913, 3.7913]
+  },
+  {
+   "direction": "Gamma-K-X",
+   "xi": [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8, 0.8, 0.8, 0.9, 0.9, 0.9],
+   "energy_meV": [2.8566, 1.5139, 0.8228, 5.3842, 2.9027, 1.5336, 7.0034, 4.1007, 2.2182, 7.6879, 5.3842, 3.1726, 8.5765, 6.5031, 3.8769, 8.9122, 7.5234, 4.4363, 8.1223, 7.9775, 4.8905, 8.537, 6.3386, 4.9761, 8.4119, 4.93, 4.0612]
+  },
+  {
+   "direction": "Gamma-L",
+   "xi": [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5],
+   "energy_meV": [3.4424, 1.2243, 1.2243, 6.4834, 2.363, 2.363, 8.0368, 3.1068, 3.1068, 8.7213, 3.3766, 3.3766, 9.1162, 3.6465, 3.6465]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "subentry": "22104002",
+ "title": "-Experimental study on the electric polarizability of the neutron.",
+ "authors": [
+  "L.Koester",
+  "W.Waschkowski",
+  "J.Meier"
+ ],
+ "references": [
+  "(J,ZP/A,329,229,1988)",
+  "(J,APP/B,37,282,1988)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "EN-RSL-FW",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19,
+    18.8,
+    132.0,
+    1970.0,
+    143000.0
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    80.0,
+    20000.0
+   ],
+   [
+    11.233,
+    11.252,
+    11.258,
+    11.258,
+    11.197,
+    9.44
+   ],
+   [
+    0.005,
+    0.005,
+    0.01,
+    0.005,
+    0.003,
+    0.04
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "BF3-counters were used. No other details given.",
+  "err-analys": "No details given.",
+  "facility": "FRM research reactor with 4 MW thermal power.",
+  "inc-source": "Neutrons at energies 1.26, 5.19, 18.8, 132 keV were obtained with the help of resonance filters. Neutrons of 1970 eV were obtained by the double resonance scattering technique. A foil of Cu-63 in a tangential beam tube served as a resonance scatterer near the reactor core. The emerging 1970 eV neutrons were, after a flight path of 7 m, scattered again by a Se-80 scatterer. Primarily scattered neutrons of other energies were suppressed by a filter combination of Sc, B4C and Co. .Neutrons of 143 keV energy were produced by filtering the fission neutron beam of the converter facility at the reactor with a silicon filter.",
+  "method": ".Transmission measurements. Filtered neutron beams",
+  "sample": ".Samples of lead and bismuth were used. No other details given.",
+  "status": ".Data taken from main reference. Data taken from Table 2 of main reference."
+ }
+}

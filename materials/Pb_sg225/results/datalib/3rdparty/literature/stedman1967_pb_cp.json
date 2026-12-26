@@ -1,0 +1,19 @@
+{
+ "id": "stedman1967_pb_cp",
+ "reference": {
+  "authors": ["R.Stedman", "L.Almqvist", "G.Nilsson"],
+  "title": "Phonon-frequency distributions and heat capacities of aluminum and lead",
+  "publication": "Physical Review 162 (1967) 549-557",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.162.549"
+ },
+ "origin": "Heat capacity of lead at constant pressure with the electronic part removed (Cp - Ce), as compiled in Table III (experimental column) from measurements of van der Hoeven and Keesom 1965 (4 K), the tables of the National Bureau of Standards (10 K), Meads et al. 1941 (15 to 300 K) and Douglas and Dever 1954 (400 and 500 K). Ce, from the same table, is 0.01 to 0.75 J/(K mol): 1.5e-3 T above 50 K (free electrons), more at low temperatures.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [4.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 50.0, 60.0, 80.0, 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0],
+   "cp_J_per_K_mol": [0.13, 2.78, 7.18, 10.94, 13.99, 16.43, 18.21, 19.5, 21.26, 22.34, 23.56, 24.27, 25.04, 25.57, 25.99, 26.4, 26.85, 27.67]
+  }
+ ]
+}

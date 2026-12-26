@@ -1,0 +1,112 @@
+{
+ "subentry": "30528007",
+ "title": "Total thermal neutron cross-sections of Al,Si,Cu,Zn,Ge, Pb and Bi single crystals.",
+ "authors": [
+  "B.Grabcev",
+  "S.Todireanu",
+  "V.Cioca"
+ ],
+ "references": [
+  "(J,JAC,12,399,1979)",
+  "(P,INDC(SEC)-61,305,197710)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.00226,
+    0.00269,
+    0.00353,
+    0.004,
+    0.00492,
+    0.00554,
+    0.00687,
+    0.00793,
+    0.00873,
+    0.00992,
+    0.0128,
+    0.0157,
+    0.0198,
+    0.0244,
+    0.0332,
+    0.037,
+    0.0524,
+    0.0835
+   ],
+   [
+    1.4,
+    1.4,
+    1.4,
+    1.5,
+    1.9,
+    1.9,
+    2.2,
+    2.5,
+    2.5,
+    2.9,
+    3.4,
+    3.8,
+    5.6,
+    5.0,
+    5.2,
+    5.6,
+    6.6,
+    7.9
+   ],
+   [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP"
+   ],
+   "units": [
+    "K"
+   ],
+   "data": [
+    [
+     297.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "exp-year": "",
+  "err-analys": "Standard deviation is given.",
+  "facility": "",
+  "inc-source": "VVR-S reactor.",
+  "method": "Transmission measurement. In order to remove coherent effects, the measurements were repeated several times after slight reorientation of the sample in the neutron beam.",
+  "monitor": "Absolute, transmission measurement.",
+  "status": "Numerical data from B.Grabcev as priv.comm.,79/11/26.",
+  "sample": "Single crystal at room temperature."
+ }
+}

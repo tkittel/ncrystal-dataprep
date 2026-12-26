@@ -1,0 +1,78 @@
+NCMAT v8
+#
+# Lead (Pb, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 600K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008477
+#    https://www.crystallography.net/cod/9008477.html
+#
+# That entry (also AMCSD 0011154) has a=4.9505Aa. Entry 9012004 (Straumanis
+# 1949) has a=4.95004Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012004.html
+#    https://www.materialsproject.org/materials/mp-20483
+#
+# The VDOS curve was calculated for NCrystal from the force constants of a
+# Born-von Karman model with 12 neighbour shells, fitted to the phonon
+# frequencies of lead at 80K of Table I of:
+#
+#    "Phonon-frequency distributions and heat capacities of aluminum and
+#     lead"
+#    R. Stedman, L. Almqvist and G. Nilsson, Phys. Rev. 162 (1967) 549
+#    https://doi.org/10.1103/PhysRev.162.549
+#
+# (measured by inelastic neutron scattering on single crystals, Phys. Rev.
+# 162 (1967) 545, and interpolated by them over the zone). The model is
+# within 2.0% (rms) of their 435 frequencies.
+#
+# The curve describes the phonons at 80K. The mean squared displacement at
+# 293K is 0.0254Aa^2, 17% below the measured 0.0306Aa^2 (N. M. Butt, J.
+# Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 4.9505
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pb 0 0 0
+@DYNINFO
+  element Pb
+  fraction 1
+  type vdos
+  vdos_egrid 6.7587646395493e-05 0.0090342154015309
+  vdos_density .01973221 .05280296 .1039524 .1738419 .2548652 .3573846 .4731322
+     .6163286 .7713201 .9365636 1.133445 1.330326 1.571081 1.806435 2.085111
+     2.367755 2.667597 2.997423 3.325705 3.712412 4.103639 4.485496 4.926991
+     5.372784 5.897397 6.3616 6.919062 7.454698 7.984492 8.686804 9.229936
+     9.943052 10.67821 11.43179 12.01427 12.94169 13.67299 14.60603 15.32906
+     16.48401 17.14762 18.55897 19.67158 20.59117 21.86759 23.20045 23.94069
+     25.52235 27.25581 28.71247 30.04632 31.68057 34.1612 35.70318 37.37248
+     39.45792 41.97384 44.32274 46.45669 49.3032 51.81646 55.11461 58.57183
+     61.28583 64.97631 69.44461 72.86997 77.65685 81.80469 87.44149 93.68877
+     99.31345 107.0912 116.0196 126.6517 140.5032 161.3846 198.6617 264.4738
+     214.9637 196.3871 187.5841 181.0606 177.41 173.8627 174.0199 177.7314
+     179.7174 181.622 185.6127 188.593 190.3749 195.2075 198.7369 204.5963
+     210.6856 217.6672 227.7267 241.8076 269.6283 310.7107 258.2517 242.3608
+     233.3092 227.9336 220.2951 216.4301 212.5064 207.7143 202.9008 202.5667
+     187.5785 174.5629 164.3352 157.7107 151.2042 146.6522 142.6741 138.5591
+     135.6608 131.2942 130.3287 126.5642 125.2245 122.6777 120.9928 118.631
+     117.0764 116.6984 115.2756 113.2433 112.6453 110.9544 109.9777 107.3741
+     106.0175 101.2623 94.48192 93.77167 94.08882 94.14107 93.20528 93.00145
+     94.29099 93.06396 93.70366 92.27191 93.35763 92.3956 91.57743 91.82557
+     91.95609 90.45688 90.76025 91.18003 89.90658 88.50262 87.53254 88.29449
+     85.36663 83.28185 78.49497 74.59703 74.39243 72.35351 72.36409 72.92145
+     72.98494 73.16485 76.02216 77.24975 79.54971 81.71915 86.42489 89.98772
+     95.34253 101.3746 109.7279 119.7637 132.3006 150.3299 179.6156 218.2387
+     252.7487 294.9911 367.8455 507.5152 500.0051 495.1229 494.7666 323.7865
+     274.7253 254.4913 246.2051 243.884 229.5057 195.6413 169.5903 45.09263 0
