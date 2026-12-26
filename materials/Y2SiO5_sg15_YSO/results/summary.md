@@ -1,14 +1,16 @@
 Yttrium oxyorthosilicate in its X2 form (C2/c), the form of crystals grown
-from the melt, as used for lasers and scintillators. The cell is the
-measured one of Maksimov et al. (1970, COD 1542007), within 0.2% in
-volume of the powder cell quoted by O'Bryan et al. (1988) and 0.55% of a
-single crystal refinement (Leonyuk et al. 1999). The DFT cell of the
-Materials Project is 4.4% larger, which made the density 4.2% too low.
-Positions are from a DFT calculation (PBEsol, phonondb), within 0.033Aa
-of those of Leonyuk et al.
+from the melt, used in lasers and scintillators. The cell is the
+measured one of Maksimov et al. (1970, COD 1542007), within 0.2% in volume
+of the powder cell quoted by O'Bryan et al. (1988). The positions are from
+DFT (phonondb, PBEsol), within 0.033Aa of the single crystal refinement of
+Leonyuk et al. (1999), as Maksimov et al. give only three decimals, and the
+shapes of the displacements (uij) belong to them. No neutron cross section
+of Y2SiO5 is known.
 
-The VDOS curves are from an earlier DFT calculation with the larger cell.
-Their mean squared displacements at room temperature are 24 to 37% above
-the X-ray values of Leonyuk et al., those of the later phonondb
-calculation 0 to 11% above. Heat capacities above 470K do not decide
-between them, and none was found below.
+The VDOS curves were made with phonopy from the same calculation. Their
+displacements at 293K are 11% (Y), 0% (Si) and 10% (O) above the X-ray
+ones of Leonyuk et al. Their heat capacity is above the one measured by
+Serrano et al. (2026) up to 250K, by 30% at 20K and 8% at 44K: the lowest
+phonon energies are somewhat too low. Curves made with OCLIMAX from the
+same calculation are further off (displacements 24 to 37% above, heat
+capacity 79% above at 20K).

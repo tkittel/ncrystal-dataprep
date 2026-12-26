@@ -24,12 +24,13 @@
 
 # Writes KOH_sg4_PotassiumHydroxide.ncmat: the measured room temperature
 # structure, P2_1/m with H disordered over the two sides of the mirror
-# plane: cell and positions of K and O of Jacobs et al. (1985, X-ray), H
-# from the neutron study of KOD of Mach et al. (1987). VDOS curves of the
-# file in NCrystal 4.4.6, and shapes of the displacements (uij) from
-# phonondb (scripts/phonons.py). Also candidates in output/ (not proposed,
-# shown on the validation page): H ordered (P2_1, as proposed by Ibers et
-# al. 1960), and the VDOS curves of phonondb instead.
+# plane: cell, positions and shapes of the displacements (uij) of K and O
+# of Jacobs et al. (1985, X-ray), H from the neutron study of KOD of Mach
+# et al. (1987), with the uij shape of phonondb (scripts/phonons.py). VDOS
+# curves of the file in NCrystal 4.4.6 (phonondb through OCLIMAX). Also
+# candidates in output/ (shown on the validation page): H ordered (P2_1,
+# as proposed by Ibers et al. 1960), and the VDOS curves of phonondb made
+# with phonopy.
 
 import json
 
@@ -49,6 +50,12 @@ cell = { 'a' : 3.957, 'b' : 3.995, 'c' : 5.742, 'alpha' : 90,
          'beta' : 103.93, 'gamma' : 90 }
 pos_k = ( 0.1718, 0.25, 0.2876 )
 pos_o = ( 0.3194, 0.25, 0.7699 )
+# Table 3: U (Aa^2, CIF convention) of K and O at 294K, with their
+# uncertainties (U12=U23=0 on the mirror plane).
+jacobs_u = { 'K' : { 'U11' : ( 0.0218, 0.0002 ), 'U22' : ( 0.0199, 0.0002 ),
+                     'U33' : ( 0.0327, 0.0002 ), 'U13' : ( 0.0085, 0.0002 ) },
+             'O' : { 'U11' : ( 0.0242, 0.0008 ), 'U22' : ( 0.0263, 0.0009 ),
+                     'U33' : ( 0.041, 0.001 ), 'U13' : ( 0.0058, 0.0008 ) } }
 
 # B. Mach, H. Jacobs and W. Schaefer, Z. Anorg. Allg. Chem. 553 (1987) 187,
 # Table 3: KOD at 300K (neutron powder diffraction, P2_1/m, R=5.6%), cell
@@ -77,9 +84,11 @@ Potassium hydroxide (KOH, monoclinic, SG-11 / P2_1/m)
 
 Under usual conditions this phase exists from 227 to 517K. Below 227K, H
 orders antiferroelectrically (P2_1/a, doubled cell), and above 517K KOH is
-cubic up to the melting point at 679K.
+cubic up to the melting point at 679K. The name of this file gives space
+group 4 (P2_1) of the model with ordered H of Ibers et al. [2].
 
-Structure (cell and positions of K and O) converted from:
+Structure (cell, and positions and anisotropic displacements of K and O)
+converted from:
 
    "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzuechtung
     und roentgenographische Strukturbestimmung an der bei Raumtemperatur
@@ -88,31 +97,41 @@ Structure (cell and positions of K and O) converted from:
    1985]
    DOI: https://dx.doi.org/10.1002/zaac.19855311217
 
-That paper has the cell at 294K (single crystal X-ray diffraction). X-rays
-do not locate H. H is disordered over two positions on either side of the
-mirror plane through K and O, each half occupied, as found by neutron
-diffraction on KOD at 300K [1]. H is placed at the O-D vector of [1]
-(O-H 0.964Aa, O-H...O 3.35Aa). Ordered H (P2_1, as proposed by Ibers et
-al. [2] from infrared spectra) fits the neutron data worse (R=7.9%
-against 5.6%) [1].
-NCrystal does not model thermal expansion: the volume grows by 6.2% from
-227 to 498K (Table 4 of that paper).
+Jacobs et al. measured at 294K by single crystal X-ray diffraction, which
+does not locate H. H is disordered over two positions on either side of
+the mirror plane through K and O, each half occupied, as found by neutron
+diffraction on KOD at 300K [1]. H is placed at the O-D vector of [1] (O-H
+0.964Aa, O-O 3.35Aa). Ordered H (P2_1, as proposed by Ibers et al. [2]
+from infrared spectra) fits the neutron data worse (R=7.9% against 5.6%)
+[1]. NCrystal does not model thermal expansion: the volume grows by 6.2%
+from 227 to 498K (Jacobs et al.).
 
-The VDOS curves were calculated using Phonopy[3] input files from[4] and
-OCLIMAX[5] software by Kemal Ramic from ESS Spallation Physics group.
-They are of harmonic phonons of a DFT structure with ordered H. Their
-mean squared displacements of K and O at 294K are 6 and 8% below those
-of the X-ray study of the structure, and within the uncertainties of
-those of [1]. They reproduce the measured heat capacity [6] within
-8% from 50 to 140K, but are too stiff above, as the motion of H becomes
-strongly anharmonic (26% less heat capacity than measured at 298K).
+The Materials Project entry of KOH is a DFT structure with ordered H
+(P2_1), with 8.7% less volume than measured (density 2.315g/cm3):
 
-The shapes of the anisotropic displacements (uij) were calculated with
-Phonopy for 293K, from the PBEsol phonon calculation of mp-626716 in the
-later version of phonondb [4] (relative to the lattice vectors of its
-cell, with beta=111.05, in the setting of the file, H mirrored to the
-listed position). Only the shapes are used, the magnitudes of the
-displacements follow from the VDOS curves.
+   https://www.materialsproject.org/materials/mp-626716
+
+The VDOS curves were calculated by Kemal Ramic (ESS Spallation Physics
+group) with OCLIMAX [5] from the Phonopy [3] files of the PBEsol phonon
+calculation of mp-626716 (ordered H) in phonondb [4]. Phonopy gives 25 to
+32% smaller mean squared displacements on the same force constants: the
+curves have more weight at low energy. Their displacements of K and O at
+294K are 6 and 8% below those of Jacobs et al., and within the
+uncertainties of those of [1]. Their heat capacity is above the measured
+one [6] from 20 to 77K (by up to 45% near 29K), which a harmonic heat
+capacity can not be: the lowest phonon energies are too low. It is within
+8% from 53 to 140K, and 26% below at 298K, as the reorientation of OH is
+not harmonic.
+
+The shapes of the anisotropic displacements (uij) of K and O are those
+measured by Jacobs et al. (at 294K). The DFT phonons of [4] would make
+U33 of K and O 24 and 31% smaller than measured and give O its largest
+displacement along a instead of nearly along c (changing the Bragg cross
+sections by 0.4% on average). Those of H were calculated with Phonopy for
+293K from [4] (relative to the lattice vectors of its cell, with
+beta=111.05, in the setting of this file, mirrored to the listed
+position). Only the shapes are used, the magnitudes of the displacements
+follow from the VDOS curves.
 
 References:
  [1]: B. Mach, H. Jacobs and W. Schaefer, "Bindungsverhaeltnisse in
@@ -121,12 +140,12 @@ References:
  [2]: J. A. Ibers, J. Kumamoto and R. G. Snyder, "Structure of Potassium
       Hydroxide: An X-Ray and Infrared Study", J. Chem. Phys. 33 (1960)
       1164, https://doi.org/10.1063/1.1731351
- [3]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
- [4]: Kyoto University database of phonon calculations (phonondb), files
-      for KOH (mp-626716) of its version of 2018-04-17. A later version is
-      at:
-    https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483
+ [3]: A. Togo and I. Tanaka, "First principles phonon calculations in
+      materials science", Scr. Mater. 108 (2015) 1,
+      https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [4]: A. Togo, phonondb, PBEsol calculation of KOH (mp-626716), version
+      of 2018-04-17, with the same force constants as:
+      https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483
  [5]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
@@ -148,17 +167,25 @@ def mirrored( u ):
     # The tensor of the mirror image (y -> -y): U12 and U23 negated.
     return [ *u[:3], -u[3], u[4], -u[5] ]
 
-def sites( ordered = False ):
+def measured_uij( el ):
+    # U11 U22 U33 U12 U13 U23 of Jacobs et al. (U12=U23=0 on the mirror).
+    u = { k : v[0] for k, v in jacobs_u[el].items() }
+    return [ u['U11'], u['U22'], u['U33'], 0.0, u['U13'], 0.0 ]
+
+def sites( ordered = False, dft_uij = False ):
     # (element, x, y, z, [occupancy,] uij). K and O lie on the mirror plane
-    # (site symmetry m): U12=U23=0 there. The H of phonondb is on the side
-    # y>1/4 (as H of the ordered candidate), the listed H of the disordered
-    # structure on the other.
+    # (site symmetry m): U12=U23=0 there. Their uij are measured, or with
+    # dft_uij those of phonondb (U12, U23 of 7e-5 to 4e-4 Aa^2 set to 0).
+    # The H of phonondb is on the side y>1/4 (as H of the ordered
+    # candidate), the listed H of the disordered structure on the other.
     ph = { el : rounded( v['uij'] ) for el, v in phonondb_uij().items() }
-    if ordered:
-        return [ ( 'K', *pos_k, ph['K'] ), ( 'O', *pos_o, ph['O'] ),
-                 ( 'H', pos_h[0], 0.5 - pos_h[1], pos_h[2], ph['H'] ) ]
     onm = lambda u: [ *u[:3], 0.0, u[4], 0.0 ] # noqa: E731
-    return [ ( 'K', *pos_k, onm( ph['K'] ) ), ( 'O', *pos_o, onm( ph['O'] ) ),
+    u = { el : onm( ph[el] ) if dft_uij else measured_uij( el )
+          for el in ( 'K', 'O' ) }
+    if ordered:
+        return [ ( 'K', *pos_k, u['K'] ), ( 'O', *pos_o, u['O'] ),
+                 ( 'H', pos_h[0], 0.5 - pos_h[1], pos_h[2], ph['H'] ) ]
+    return [ ( 'K', *pos_k, u['K'] ), ( 'O', *pos_o, u['O'] ),
              ( 'H', *pos_h, 0.5, mirrored( ph['H'] ) ) ]
 
 def composer( text, ordered = False ):
@@ -185,9 +212,9 @@ def main():
                      ' proposed by Ibers et al. 1960).', ordered = True )
     set_vdos_old( comp )
     matutils.write_ncmat( comp, fn_ordered, where = 'output' )
-    comp = composer( 'As KOH_sg4_PotassiumHydroxide.ncmat, with the VDOS '
-                     'curves of phonondb (PBEsol)\ninstead (see '
-                     'scripts/phonons.py).' )
+    comp = composer( 'As KOH_sg4_PotassiumHydroxide.ncmat, with VDOS curves '
+                     'made with Phonopy from\nthe phonondb calculation of '
+                     'mp-626716 (PBEsol) instead of OCLIMAX.' )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'K', 'O', 'H' ):

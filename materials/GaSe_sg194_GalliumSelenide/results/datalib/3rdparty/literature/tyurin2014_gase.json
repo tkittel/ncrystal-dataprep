@@ -1,0 +1,20 @@
+{
+ "id": "tyurin2014_gase",
+ "reference": {
+  "authors": ["A.V.Tyurin", "K.S.Gavrichev", "A.V.Khoroshilov", "V.P.Zlomanov"],
+  "title": "Heat capacity and thermodynamic functions of GaSe from 300 to 700 K",
+  "publication": "Inorganic Materials 50 (2014) 233",
+  "year": 2014,
+  "doi": "10.1134/S0020168514030157"
+ },
+ "origin": "Heat capacity Cp of epsilon-GaSe per mol of GaSe, smoothed values of the table of the publication (spline fit by the IVTANTERMO program): below 300 K from adiabatic calorimetry (Tyurin et al., Russ. J. Phys. Chem. 78 (2004) 1539), above from differential scanning calorimetry (accuracy 3%). Smoothed values of measurements, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15, 300, 310, 320, 330, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 700],
+   "cp_J_per_K_mol": [1.208, 3.1, 5.122, 7.236, 9.403, 11.58, 13.74, 15.84, 19.74, 23.24, 26.37, 29.16, 31.63, 33.81, 35.71, 37.36, 38.79, 40.01, 41.06, 41.96, 42.72, 43.39, 43.97, 44.49, 44.97, 45.42, 45.82, 46.2, 46.55, 46.87, 47.18, 47.46, 47.69, 47.73, 47.99, 48.25, 48.5, 48.74, 49.25, 49.8, 50.4, 51.09, 51.86, 52.67, 53.5, 54.33, 55.12, 55.86, 56.56, 57.23, 57.89, 58.56, 59.27, 60.03, 61.77]
+  }
+ ]
+}

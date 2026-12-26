@@ -6,7 +6,8 @@ changelog = """KOH_sg4_PotassiumHydroxide.ncmat: measured room temperature \
 structure instead of a DFT one: cell and positions of K and O of Jacobs et \
 al. 1985 (density from 2.315 to 2.115), H half occupied on both sides of \
 the mirror plane as found by neutron diffraction of KOD (space group \
-P2_1/m instead of P2_1), uij added from phonondb, phase range corrected \
+P2_1/m instead of P2_1), uij added (measured shapes for K and O, phonondb \
+for H), phase range corrected \
 (227 to 517K, was 0 to 500K), header updated (with notes on the measured \
 displacements and the heat capacity)."""
 nctest_reason = "measured room temperature structure and uij for release 5.0.0"

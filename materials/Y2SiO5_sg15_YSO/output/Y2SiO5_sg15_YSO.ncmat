@@ -1,6 +1,74 @@
 NCMAT v8
 #
-# As Y2SiO5_sg15_YSO.ncmat, with the VDOS curves of phonondb (PBEsol) instead.
+# Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
+#
+# Under usual conditions this phase exists from 0 to 2343K (the melting
+# point [3]). It is the form of crystals grown from the melt, metastable
+# below about 1460K [4], where the X1 form (P2_1/c) is stable.
+#
+# Lattice parameters of:
+#
+#    "Crystal structure of yttrium oxyorthosilicate Y2O3 SiO2 and Y2SiO5.
+#     Dual function of yttrium"
+#    Maksimov, B. A., Ilyukhin, V. V., Kharitonov, Yu. A. and Belov, N. V.
+#    [Kristallografiya 15, 1970]
+#    Crystallography Open Database entry 1542007
+#    https://www.crystallography.net/cod/1542007.html
+#
+# (a=10.41Aa, b=6.721Aa, c=12.49Aa, beta=102.65 in the setting I2/a of that
+# entry). Its cell is within 0.2% in volume of the powder cell of undoped
+# Y2SiO5 at 25C quoted by O'Bryan et al. [5]. The atomic positions are those
+# of the PBEsol calculation of mp-3520 in phonondb [2] (whose cell is 0.6%
+# smaller in volume) rather than those of that entry, which have three
+# decimals and no displacements or R factor. They are within 0.033Aa of
+# those of a single crystal X-ray refinement of Cr-doped Y2SiO5 [4] (with
+# y=0.03458 for Y1: the 0.3458 printed there does not give its distances),
+# and the shapes of the displacements below belong to them. With them, the
+# Bragg cross sections (without uij) agree with those of COD 1542007 within
+# 0.6% on average, and with the measured positions of [4] in the same cell
+# within 0.5%.
+#
+# The Materials Project entry of this structure:
+#
+#    https://www.materialsproject.org/materials/mp-3520
+#
+# (its DFT cell is 0.7% larger in volume than the one used here).
+#
+# The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
+# calculation of mp-3520 in phonondb [2]. Their mean squared displacements
+# at 293K are 11% (Y), 0% (Si) and 10% (O) above those of the X-ray
+# refinement [4]. Their heat capacity is above the one measured by Serrano
+# et al. [6] up to 250K (by 81% at 10K, 30% at 20K, 8% at 44K, 1.5% at
+# 250K): the lowest phonon energies are somewhat too low.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: A. Togo, phonondb, PBEsol calculation of Y2SiO5 (mp-3520), version
+#       of 2018-04-17, with the same force constants as:
+#     https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b
+#  [3]: C. D. Brandle, A. J. Valentino and G. W. Berkstresser, "Czochralski
+#       growth of rare-earth orthosilicates (Ln2SiO5)", J. Cryst. Growth 79
+#       (1986) 308, https://doi.org/10.1016/0022-0248(86)90454-9
+#  [4]: N. I. Leonyuk, E. L. Belokoneva, G. Bocelli, L. Righi, E. V.
+#       Shvanskii, R. V. Henrykhson, N. V. Kulman and D. E. Kozhbakhteeva,
+#       "Crystal growth and structural refinements of the Y2SiO5, Y2Si2O7
+#       and LaBSiO5 single crystals", Cryst. Res. Technol. 34 (1999) 1175,
+#       https://doi.org/10/frh8ws (short form of the DOI
+#       10.1002/(SICI)1521-4079(199911)34:9<1175::AID-CRAT1175>3.0.CO;2-2)
+#  [5]: H. M. O'Bryan, P. K. Gallagher and G. W. Berkstresser, "Thermal
+#       expansion of Y2SiO5 single crystals", J. Am. Ceram. Soc. 71 (1988)
+#       C42, https://doi.org/10.1111/j.1151-2916.1988.tb05779.x
+#  [6]: D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B.
+#       Fang, Y. Le Coq and S. Seidelin, "From heat capacity to coherence in
+#       ultranarrow-linewidth solid-state optical emitters at subkelvin
+#       temperatures", Phys. Rev. Applied 25 (2026) 044032,
+#       https://doi.org/10.1103/vj7j-jp9y
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy [1] for 293K from the calculation of [2]. Only the shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 14.402 6.721 10.41

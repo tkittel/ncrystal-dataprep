@@ -93,12 +93,7 @@ white = (
 # entropy of KOH (J/(K mol)) adopted from the data of White et al.
 gurvich_s = ( ( 100, 24.071 ), ( 200, 54.935 ), ( 298.15, 81.250 ) )
 
-# H. Jacobs et al. 1985 (the structure reference), Table 3: U (Aa^2, CIF
-# convention) of K and O at 294K, with their uncertainties (U12=U23=0).
-jacobs_u = { 'K' : { 'U11' : ( 0.0218, 0.0002 ), 'U22' : ( 0.0199, 0.0002 ),
-                     'U33' : ( 0.0327, 0.0002 ), 'U13' : ( 0.0085, 0.0002 ) },
-             'O' : { 'U11' : ( 0.0242, 0.0008 ), 'U22' : ( 0.0263, 0.0009 ),
-                     'U33' : ( 0.041, 0.001 ), 'U13' : ( 0.0058, 0.0008 ) } }
+jacobs_u = produce.jacobs_u
 
 # B. Mach et al. 1987, Table 3: B (Aa^2) of K, O and D in KOD at 300K
 # (neutron powder diffraction, isotropic).
@@ -111,7 +106,8 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'candidate, H ordered (P2_1)', out( produce.fn_ordered ) ),
-             ( 'candidate, VDOS of phonondb', out( produce.fn_phonondb ) ) )
+             ( 'candidate, phonondb with phonopy',
+               out( produce.fn_phonondb ) ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -143,6 +139,8 @@ def structures():
               for s in produce.sites() ]
     return [ ( 'new file (P2_1/m, H disordered)', new, '-' ),
              ( 'new file without uij', variant( plain, '11:b' ), '-.' ),
+             ( 'new file with the uij of phonondb for K and O', variant(
+                 produce.sites( dft_uij = True ), '11:b' ), '-.' ),
              ( 'H ordered (P2_1, candidate)', load(
                  out( produce.fn_ordered ), ';comp=bragg' ), '--' ),
              ( 'DFT positions of mp-626716 in the cell of the new file',
@@ -185,7 +183,7 @@ def plot_structures( plt, structs ):
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( wl[0], wl[-1] )
     plots.save( fig, 'structures.svg' )
-    for lbl, m, _ in structs[:5:4]:
+    for lbl, m, _ in structs[:6:5]:
         hkl = sorted( m.info.hklObjects(), key = lambda h: -h.d )[:3]
         print( f'{lbl}: first Bragg edges at ' + ', '.join(
             f'({h.h[0]}{h.k[0]}{h.l[0]}) {2 * h.d:.3f}' for h in hkl ) + ' Aa' )
@@ -237,14 +235,16 @@ def check_uij():
             print( f'uij check, {f.name}, {lbl}: max deviation of F^2 '
                    f'{dev:.1e} ({n} hkl, d>0.5Aa)' )
 
-def scaled_uij( f, el, t ):
-    # The uij of a site of a data file as NCrystal uses them at temperature
-    # t: scaled to Ueq = msd of the element.
+def scaled_uij( f, el, t, dft_uij = False ):
+    # The uij of a site of a data file (or with dft_uij those of phonondb)
+    # as NCrystal uses them at temperature t: scaled to Ueq = msd of the
+    # element.
     info = NC.createInfo( f'{f};temp={t}K' )
     A = compare.lattice( info )
     N = np.diag( np.linalg.norm( np.linalg.inv( A ), axis = 1 ) )
     ai = next( a for a in info.atominfos if a.atomData.displayLabel() == el )
-    u = next( s[-1] for s in produce.sites() if s[0] == el )
+    u = next( s[-1] for s in produce.sites( dft_uij = dft_uij )
+              if s[0] == el )
     U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
                     [ u[4], u[5], u[2] ] ] )
     k = ai.msd / ( np.trace( A @ N @ U @ N @ A.T ) / 3 )
@@ -260,8 +260,10 @@ def ueq( el ):
 
 def print_uij():
     for el in ( 'K', 'O' ):
-        for lbl, f in files()[1::2]:
-            v = scaled_uij( f, el, 294 )
+        for lbl, f, dft in ( *( ( *x, False ) for x in files()[1::2] ),
+                             ( 'new file with the uij of phonondb',
+                               files()[1][1], True ) ):
+            v = scaled_uij( f, el, 294, dft )
             print( f'{el}, {lbl} at 294K: ' + ' '.join(
                 f'{k} {v[k]:.4f}' for k in jacobs_u[el] ) + ' Aa^2' )
         print( f'{el}, Jacobs et al. 1985 at 294K: ' + ' '.join(
@@ -278,10 +280,10 @@ def plot_vdos( plt ):
     tot = [ 0.0, 0.0, 0.0 ]
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'later version)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file: phonondb '
+                 'mp-626716 (PBEsol), OCLIMAX (Ramic)' )
+        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb mp-626716 '
+                 '(PBEsol), phonopy' )
         ax.plot( 1e3 * Ea, afe[e] / 1e3, ':', lw = 1, label = 'phonondb, '
                  'mp-642817 (low temperature phase)' )
         tot[0] = tot[0] + np.interp( Ea, Ef, gf, right = 0.0 ) / 3
@@ -290,8 +292,9 @@ def plot_vdos( plt ):
         ax.set_title( e, loc = 'left' )
         ax.set_xlim( 0, 500 if e == 'H' else 150 )
     Em, gm, _ = compare.mp_phonon_dos( 642817 )
-    for g, lbl, ls in zip( tot, ( 'file', 'phonondb', 'phonondb, '
-                                  'mp-642817' ), ( '-', '-', ':' ),
+    for g, lbl, ls in zip( tot, ( 'file', 'phonondb mp-626716, phonopy',
+                                  'phonondb mp-642817, phonopy' ),
+                           ( '-', '-', ':' ),
                            strict = True ):
         axs[-1].plot( 1e3 * Ea, g / 1e3, ls, lw = 1, label = lbl )
     axs[-1].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
@@ -411,10 +414,6 @@ def plot_xs( plt ):
                f'{x[0]:.3f} {x[1]:.3f} barn/atom' )
 
 validation = """
-# Validation of KOH_sg4_PotassiumHydroxide.ncmat against measured heat
-# capacities, entropies and displacements. No measured neutron cross
-# sections of KOH were found.
-
 [[datafile]]
 file = "KOH_sg4_PotassiumHydroxide_ordered.ncmat"
 label = "H ordered (P2_1)"
@@ -429,13 +428,14 @@ extra = true
 
 [[datafile]]
 file = "KOH_sg4_PotassiumHydroxide_phonondb.ncmat"
-label = "VDOS of phonondb"
-reason = "The VDOS curves of the later PBEsol calculation of phonondb \
-(mp-626716) instead of those of the 2018 calculation: mean squared \
-displacements at 294 K 25% (K) and 32% (O) below the measured ones \
-(KOH_sg4_PotassiumHydroxide.ncmat: 6 and 8% below), and heat capacities and \
-entropies further below the measured ones above 60 K (entropy at 298 K 16% \
-low, against 11%)."
+label = "phonondb mp-626716 (PBEsol), phonopy"
+reason = "VDOS curves made with phonopy from the phonondb calculation \
+(PBEsol, mp-626716) whose curves made with OCLIMAX are those of \
+KOH_sg4_PotassiumHydroxide.ncmat. Their heat capacity is closer to the \
+measured one from 25 to 64 K (at most 15% above it, against 45%), but 4 to \
+12% below it from 68 to 150 K (KOH_sg4_PotassiumHydroxide.ncmat: within \
+8%), and their mean squared displacements at 294 K are 25% (K) and 32% (O) \
+below the measured ones (KOH_sg4_PotassiumHydroxide.ncmat: 6 and 8%)."
 extra = true
 
 [[plot]]
@@ -443,12 +443,13 @@ kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = "The heat capacity of White et al. 1988 (sample with 2.8 mass% \
-carbonate). The VDOS curves are of harmonic phonons of a DFT structure with \
-ordered H: their Cv is too high below 50 K (by up to 45% near 29 K), within \
-8% of the measured Cp from 53 to 140 K, and 26% below above the transition to \
-the antiferroelectric phase at 226.7 K. The reorientation of OH and Cp - Cv \
-are not in a harmonic model. The VDOS of phonondb (on request) fits better \
-below 80 K, but is 8 to 12% below from 100 to 150 K."
+carbonate). A harmonic Cv can not exceed the measured Cp, but that of \
+KOH_sg4_PotassiumHydroxide.ncmat does from 20 to 77 K, by up to 45% near \
+29 K and 11% at 48 K: its lowest phonon energies are too low. It is within \
+8% of Cp from 53 to 140 K, and 26% below above the transition at 226.7 K \
+(antiferroelectric below), as the reorientation of OH and Cp - Cv are not in \
+a harmonic model. The phonopy curves of phonondb (on request) are above Cp \
+only from 27 to 44 K (by up to 15%), and 4 to 12% below it from 68 to 150 K."
 xmin = 10
 xmax = 345
 
@@ -463,8 +464,9 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy evaluated by Gurvich et al. 1997 from the heat \
 capacity of White et al. 1988. KOH_sg4_PotassiumHydroxide.ncmat is 4.9% above \
-at 100 K, 3.1% below at 200 K and 10.7% below at 298 K, the VDOS of phonondb \
-(on request) 6.4, 9.7 and 15.6% below."
+at 100 K (a harmonic entropy above the measured one needs a Cv above Cp below \
+that temperature), 3.1% below at 200 K and 10.7% below at 298 K, the phonopy \
+curves of phonondb (on request) 6.4, 9.7 and 15.6% below."
 xmin = 10
 xmax = 300
 
@@ -482,8 +484,8 @@ comment = "Isotropic displacements from neutron diffraction of KOD at 300 K \
 the uncertainties of all three (K 0.023 against 0.027(6), O 0.028 against \
 0.030(8), H 0.035 against 0.033(9) Aa^2), and 6% (K) and 8% (O) below the \
 equivalent isotropic displacements of the X-ray study of KOH at 294 K (Jacobs \
-et al. 1985, 0.0245 and 0.0308 Aa^2). The VDOS of phonondb (on request) is 25 \
-to 32% below those."
+et al. 1985, 0.0245 and 0.0308 Aa^2). The phonopy curves of phonondb (on \
+request) are 25 to 32% below those."
 xmin = 10
 xmax = 520
 
@@ -505,10 +507,10 @@ kind = "uij"
 title = "anisotropic displacements of K"
 cfg = [""]
 comment = "Anisotropic displacements of K at 294 K from single crystal X-ray \
-diffraction (Jacobs et al. 1985). The shapes of the uij of \
-KOH_sg4_PotassiumHydroxide.ncmat come from DFT phonons (phonondb) and are \
-nearly isotropic: U11 6% and U22 15% above, but U33 24% below the measured \
-0.0327 Aa^2. The uij change the Bragg cross sections by 0.2% on average."
+diffraction (Jacobs et al. 1985). KOH_sg4_PotassiumHydroxide.ncmat has their \
+shape, scaled to the msd of its VDOS, 6% below. The shape of the DFT phonons \
+of phonondb (harmonic, H ordered) would make U33 24% too small (0.025 against \
+0.033 Aa^2) and change the Bragg cross sections by 0.4% on average."
 xmin = 10
 xmax = 520
 
@@ -520,11 +522,11 @@ kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
 comment = "Anisotropic displacements of O at 294 K from single crystal X-ray \
-diffraction (Jacobs et al. 1985). The shapes of the uij of \
-KOH_sg4_PotassiumHydroxide.ncmat come from DFT phonons (phonondb), with the \
-largest displacement along a (U11 0.034 against 0.024 Aa^2 measured) where \
-the measured one is along c (U33 0.041 against 0.028 Aa^2). The uij change \
-the Bragg cross sections by 0.2% on average."
+diffraction (Jacobs et al. 1985). KOH_sg4_PotassiumHydroxide.ncmat has their \
+shape, scaled to the msd of its VDOS, 8% below. The shape of the DFT phonons \
+of phonondb (harmonic, H ordered) would give O its largest displacement along \
+a, not c: U11 0.034 against 0.024 Aa^2 measured, U33 0.028 against 0.041 \
+Aa^2 measured."
 xmin = 10
 xmax = 520
 
@@ -536,8 +538,9 @@ kind = "uij"
 title = "off-diagonal displacements"
 cfg = [""]
 comment = "U13 of K and O at 294 K from single crystal X-ray diffraction \
-(Jacobs et al. 1985): KOH_sg4_PotassiumHydroxide.ncmat has the measured value \
-of K within 4%, and 70% more than the measured value of O."
+(Jacobs et al. 1985), whose shapes KOH_sg4_PotassiumHydroxide.ncmat has \
+(scaled to the msd of its VDOS, 6 and 8% below). The DFT phonons of phonondb \
+would give O 70% more than measured."
 xmin = 10
 xmax = 520
 

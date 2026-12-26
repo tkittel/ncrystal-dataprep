@@ -1,18 +1,47 @@
 summary = """
-Gallium selenide in its beta polytype (2H), one of several stackings of Se-Ga-Ga-Se layers (grown crystals are mostly reported as epsilon). The structure is the single crystal X-ray refinement of Benazeth et al. (1988) at 293K: a=3.750Aa, c=15.995Aa, with pairs of Ga at 2.44Aa inside each layer. The electron diffraction entry COD 1530863 (Tatarinova et al. 1956) has Ga and Se swapped, which changes the (002) and (008) intensities by factors of 2 and 3.4. The compilation of Wyckoff (COD 9008968) has the right sites but Ga-Ga at 2.32Aa (Bragg cross sections 4% apart on average).
+Gallium selenide in its beta polytype (2H), one of several stackings of Se-Ga-Ga-Se layers. The structure is the single crystal X-ray refinement of Benazeth et al. (1988) at 293K, with pairs of Ga at 2.44Aa inside each layer. COD 1530863 (Tatarinova et al. 1956) has Ga and Se swapped, which changes the (002) and (008) intensities by factors of 2 and 3.4. Grown crystals are mostly epsilon, whose peaks, with the same layers, differ several times in strength: this file does not suit them.
 
-The VDOS curves are those of phonondb (PBEsol) processed with OCLIMAX. Their first point (2.25meV) is too high, which adds weight at low energy: the displacements at 293K are 1.3 times the Beq measured by Benazeth et al., and about 16% above those of phonopy on the same force constants. By phonondb the sites move 1.5 to 1.7 times more along c, but the file has no uij.
+The VDOS curves were made with phonopy from phonondb (PBEsol), and the anisotropic displacements (1.5 to 1.7 times larger along c) from the same calculation. The displacements at 293K are 1.1 times the Beq of Benazeth et al., so Bragg intensities are 5% too low at d=1Aa if those are right. The heat capacity is above the measured one (Tyurin et al., epsilon) below 200K, by 23% at 20K: the lowest phonon energies are somewhat too low. Curves made with OCLIMAX from the same calculation are further off.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of GaSe_sg194_GalliumSelenide.ncmat against measured displacements. No total cross
-# section of GaSe is in EXFOR.
+[[datafile]]
+file = "GaSe_sg194_GalliumSelenide_oclimax.ncmat"
+label = "phonondb mp-1943 (PBEsol), OCLIMAX"
+reason = "VDOS curves made by K. Ramic with OCLIMAX from the same phonondb calculation as those of GaSe_sg194_GalliumSelenide.ncmat (made with phonopy). Their first point (2.25 meV) is too high, and NCrystal extends them below it as E^2, so they have more weight at low energies: displacements at 293 K 1.29 (Ga) and 1.31 (Se) times the measured ones (GaSe_sg194_GalliumSelenide.ncmat: 1.10 and 1.12), so Bragg cross sections 4.5% lower at 2 Aa and 12% lower at 1 Aa, and a heat capacity 31% above the measured one at 20 K (GaSe_sg194_GalliumSelenide.ncmat: 23%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Smoothed heat capacity of epsilon-GaSe (Tyurin et al. 2014, adiabatic calorimetry below 300 K), whose layers are those of beta-GaSe, stacked otherwise. A harmonic Cv can not exceed the measured Cp, but that of GaSe_sg194_GalliumSelenide.ncmat does below about 200 K, by 23% at 20 K, 6% at 50 K and 3% at 100 K: its lowest phonon energies are somewhat too low. The curves made with OCLIMAX (on request) are further above (31%, 8% and 3.5%)."
+xmin = 10
+xmax = 700
+
+[[plot.data]]
+literature = "tyurin2014_gase"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of epsilon-GaSe evaluated by Tyurin et al. 2014 from their heat capacity. GaSe_sg194_GalliumSelenide.ncmat is 3.3% above it at 298 K, as if its phonon energies were 5% too low on average, the curves made with OCLIMAX (on request) 4.4%. Above 400 K the measured heat capacity, by calorimetry with 3% accuracy, rises well above the harmonic one."
+xmin = 10
+xmax = 700
+
+[[plot.data]]
+literature = "tyurin2014_gase_entropy"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Beq of Ga and Se at 293 K from single crystal X-ray diffraction (Benazeth et al. 1988). The phonon spectra of GaSe_sg194_GalliumSelenide.ncmat give 1.29 (Ga) and 1.31 (Se) times these values: too much weight at low energy, where NCrystal extends them below their first point (2.25 meV) as E^2. On the same force constants, phonopy gives displacements about 16% smaller."
+comment = "Beq of Ga and Se at 293 K from single crystal X-ray diffraction (Benazeth et al. 1988), which errors of the absorption correction may have lowered. GaSe_sg194_GalliumSelenide.ncmat gives 1.10 (Ga) and 1.12 (Se) times these values, so Bragg intensities 1% too low at d = 2 Aa and 5% at 1 Aa, if the measured values are right. The curves made with OCLIMAX (on request) give 1.29 and 1.31 times them (4% and 14% too low)."
 xmin = 5
 xmax = 400
 
@@ -28,4 +57,4 @@ element = "Se"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of GaSe in tabulated form was found."
+no_data_reason = "No measured phonon spectrum of GaSe was found, only phonon energies at the zone centre and along some directions (dispersion)."

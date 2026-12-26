@@ -26,12 +26,26 @@
 # Materials Project for the ordered structure of the file (mp-626716) and
 # for the antiferroelectric low temperature phase (mp-642817), the phonons
 # of phonondb for both, and the phonon DOS of the Materials Project for the
-# latter (it has none for mp-626716). COD has no structure of KOH at room
-# temperature, and EXFOR no measurements of it (see README.md). The
-# structure (Jacobs et al. 1985, Mach et al. 1987) and the heat capacities
-# (White et al. 1988) are typed into the scripts.
+# latter (it has none for mp-626716), and the files of mp-626716 in the
+# version of phonondb of 2018-04-17 (those of the VDOS curves of the file,
+# kept by the WMD group). COD has no structure of KOH at room temperature,
+# and EXFOR no measurements of it (see README.md). The structure (Jacobs et
+# al. 1985, Mach et al. 1987) and the heat capacities (White et al. 1988)
+# are typed into the scripts.
 
 from ncdataprep import fetch
+
+def phonondb_2018( p, name, note ):
+    # The files of an entry of phonondb of 2018-04-17 (VASP inputs,
+    # FORCE_SETS, BORN), as archived in https://github.com/WMD-group/phonondb.
+    fn = f'materials-id-{name}.tar.lzma'
+    url = ( 'https://raw.githubusercontent.com/WMD-group/phonondb/HEAD/'
+            f'phonon_db_tarred/{fn}' )
+    p.add( f'phonondb_2018_{fn}', origin = (
+        'phonondb (A. Togo), version 2018-04-17, as archived by the WMD group'
+        ' (Imperial College London)' ), url = url, terms = 'CC-BY-4.0',
+           licence_stated_at = 'https://github.com/WMD-group/phonondb',
+           note = note ).write_bytes( fetch.download( url ) )
 
 def main():
     p = fetch.Provenance()
@@ -43,6 +57,8 @@ def main():
                     note = 'uij used' )
     fetch.phonondb( p, 642817, 'ad6fbcd4-551a-4424-8329-e8fcbf9c9eba',
                     note = 'for comparison' )
+    phonondb_2018( p, '626716-kho-p2-1-4', 'source of the VDOS curves of '
+                   'the file, compared with the NIMS entry' )
     fetch.mp_phonon_dos( p, 642817, note = ( 'DFT (VASP, pheasy), at its '
                                              'relaxed cell' ) )
     p.write()

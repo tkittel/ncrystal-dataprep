@@ -14,6 +14,14 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/1530863.html"
  },
+ "cod_2105478.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "epsilon polytype (Cenzual et al. 1991), compared",
+  "origin": "Crystallography Open Database entry 2105478",
+  "retrieved": "2026-12-26",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2105478.html"
+ },
  "cod_9008968.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
   "note": "Wyckoff 1963",
@@ -29,5 +37,21 @@
   "retrieved": "2026-12-26",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-1943"
+ },
+ "phonondb_2018_materials-id-1943-gase-p6-3-mmc-194.tar.lzma": {
+  "licence_stated_at": "https://github.com/WMD-group/phonondb",
+  "note": "source of the VDOS curves of NCrystal 4.4.6, compared with the NIMS entry",
+  "origin": "phonondb (A. Togo), version 2018-04-17, as archived by the WMD group (Imperial College London)",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://raw.githubusercontent.com/WMD-group/phonondb/HEAD/phonon_db_tarred/materials-id-1943-gase-p6-3-mmc-194.tar.lzma"
+ },
+ "phonondb_mp-1943_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/34b3f880-e8f4-4236-9073-ad313db19812",
+  "note": "uij used, VDOS of the candidates",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-1943",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/34b3f880-e8f4-4236-9073-ad313db19812"
  }
 }

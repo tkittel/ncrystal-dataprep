@@ -1,10 +1,11 @@
 stdlib = [ "GaSe_sg194_GalliumSelenide.ncmat" ]
-slow = [ "fetch.py" ]
+slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 43
 changelog = """GaSe_sg194_GalliumSelenide.ncmat: Ga and Se on their sites (they were \
 swapped, as in the cited COD entry 1530863), with the cell and positions of \
 the single crystal study of Benazeth et al. 1988 at 293K (c 15.92 to \
-15.995Aa, density -0.5%), header updated (title with the polytype, \
-references, a note that the VDOS curves give too large displacements)."""
+15.995Aa, density -0.5%), uij added from phonondb, header updated (title \
+with the polytype, decomposition temperature, references, notes on the \
+displacements and heat capacity against measured ones)."""
 nctest_reason = "Ga and Se sites corrected for release 5.0.0"

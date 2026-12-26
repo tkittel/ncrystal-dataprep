@@ -1,7 +1,7 @@
 NCMAT v8
 #
-# As KOH_sg4_PotassiumHydroxide.ncmat, with the VDOS curves of phonondb (PBEsol)
-# instead (see scripts/phonons.py).
+# As KOH_sg4_PotassiumHydroxide.ncmat, with VDOS curves made with Phonopy from
+# the phonondb calculation of mp-626716 (PBEsol) instead of OCLIMAX.
 #
 @CELL
   lengths 3.957 3.995 5.742
@@ -10,8 +10,8 @@ NCMAT v8
   11:b
 @ATOMSITES
   H .4274 .1799 .9313 uij 0.02645 0.02416 0.02563 0.0004882 0.009046 0.001257
-  K .1718 1/4 .2876 uij 0.01739 0.01722 0.01878 0 0.006614 0
-  O .3194 1/4 .7699 uij 0.02353 0.01691 0.01968 0 0.006837 0
+  K .1718 1/4 .2876 uij 0.0218 0.0199 0.0327 0 0.0085 0
+  O .3194 1/4 .7699 uij 0.0242 0.0263 0.041 0 0.0058 0
 @ATOMOCCUPANCIES
   H 1/2
 @DYNINFO

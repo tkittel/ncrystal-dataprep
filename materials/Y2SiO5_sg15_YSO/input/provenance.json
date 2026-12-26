@@ -38,6 +38,14 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-3520"
  },
+ "phonondb_2018_materials-id-3520-y2sio5-c2-c-15.tar.lzma": {
+  "licence_stated_at": "https://github.com/WMD-group/phonondb",
+  "note": "source of the VDOS curves of NCrystal 4.4.6, compared with the NIMS entry",
+  "origin": "phonondb (A. Togo), version 2018-04-17, as archived by the WMD group (Imperial College London)",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://raw.githubusercontent.com/WMD-group/phonondb/HEAD/phonon_db_tarred/materials-id-3520-y2sio5-c2-c-15.tar.lzma"
+ },
  "phonondb_mp-3520_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b",
   "note": "positions and uij used",
@@ -45,5 +53,13 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b"
+ },
+ "serrano2026_fig2.txt": {
+  "doi": "10.1103/vj7j-jp9y",
+  "note": "specific heat of Eu(0.1%):Y2SiO5 from 2 to 250 K (relaxation calorimetry), traced from the vector markers of Fig. 2 of the arXiv version (v3) by scripts/serrano_fig2.py",
+  "origin": "D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B. Fang, Y. Le Coq and S. Seidelin, Phys. Rev. Applied 25 (2026) 044032, Fig. 2",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://arxiv.org/pdf/2504.21422v3"
  }
 }
