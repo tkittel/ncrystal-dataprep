@@ -59,25 +59,26 @@ the file is, and by the effect of anisotropic `uij`):
   the file unchanged instead. SrF2 waits for this.
 - Triage for release 5.0.0 (`triage.json` of each material, see
   `docs/process.md`): findings concerning several files:
-  - NCrystal's element data against measured epithermal cross sections
-    (Al, Ca and Xe investigated in full, see
-    [proposals/element_data](proposals/element_data/README.md); the other
-    claims still need correcting for the neutron-electron term, which these
-    measurements contain and NCrystal does not, about +1% for Al and Ca and
-    +2.3% for Pb at eV energies):
-    He about 11% too high (Kaiser 1979 b, discrepant with the world
-    average), Ti 2 to 7% too high, Bi 2% too low (perhaps the
-    neutron-electron term, Pb and Tl likewise), Ge 2% too low, Zr 1.0 to 1.4% too high (Koester 1981), Si 1.0 to 1.3%
-    too low (Koester 1979, EXFOR 20857.018). S 1 to 2% too low (Waschkowski and
-    Koester 1976, EXFOR 20603.004), not settled. Sn: all cold-neutron data are
-    0.81 to 0.88 of the model, Knopf 1997 even below its 1/v absorption
-    alone (0.626 b, Sears; Mughabghab 2006: 0.603(9) b), not settled. Li-6: b 2.00 fm
-    against 2.27(2) fm (Gehlhaar et al. 2025), matters for enriched Li. Ga 4 to 5% too
-    low, Mg capture 5% low, Ni and V 2 to 3% (within uncertainties). For Nb the measurements
-    disagree (0 to 8% above NCrystal). Th 4 to 6%
-    too high already at 0.01 to 1 eV (four of five metal sets). Th and
-    Cl scattering also falls with energy (resonance interference), which
-    NCrystal does not model, so this check needs care above about 1 eV.
+  - NCrystal's element data (all Sears 1992), audited in December 2026
+    against newer values, EXFOR (corrected for the neutron-electron term)
+    and ENDF/B-VIII.0 (Al, Ca and Xe in full in
+    [proposals/element_data](proposals/element_data/README.md)). For the
+    maintainer to decide, not yet written up as proposals:
+    - Values: He b 3.0985 fm (Haun 2020, total -9.8%), Ti (Koester 1993:
+      abs 6.43 b, b -3.370 fm, sigma_inc 2.56 b), V sigma_inc 4.96 b, Cu
+      (b 7.689 fm, sigma_inc 0.50 b), N b 9.26 fm, Mg sigma_inc 0.050 b,
+      Be abs 8.27 mb (Be filters +7% at 20 to 77 K), Rb sigma_inc 0 (Koester
+      1981), Dy abs 943 b (Dy-164 2650 b), Tm abs 105 b. Unsettled: Th b,
+      Ga and Ba absorption, Ho and Eu b, Pd b, 157Gd absorption.
+    - Absorption is not 1/v below a few eV for Cd, Gd, Sm, Eu, Lu, Dy, In,
+      Hf, Ir, Rh, Er (and above 0.3 eV Au, Ag, Tm, W, Th, Sr, Kr, Xe):
+      stdlib Lu2O3 and Lu2SiO5 (-16% at 5 Aa, x3.5 at 0.1 eV), Dy2O3, HfO2,
+      Tm2O3 and others change. Needs tabulated absorption in NCrystal.
+    - Coherent scattering uses only the real part of b: wrong for Gd, Sm,
+      and their isotopes, 113Cd and 10B (|b(E)|^2 needed).
+    - Earlier claims for Si, S, Bi, Pb and Tl here were explained by the
+      neutron-electron term and are withdrawn. Sn's cold-neutron gap is
+      not explained by its absorption (still open).
   - The 15 polymer files other than polyethylene treat C, N, O and Cl as
     Debye solids at 400 K (the default of `ncrystal_hfg2ncmat`): heat
     capacity 1.4 to 2.4 times the measured one (ATHAS tables), and still
