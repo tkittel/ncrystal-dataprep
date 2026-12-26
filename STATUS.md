@@ -5,6 +5,24 @@ maintainer. The state of each material, its papers wanted and its
 questions for the maintainer: `ncdataprep status` (from `material.toml`
 and `open.json` of each material).
 
+## Focus of release 5.0.0
+
+Agreed with the maintainer (chosen from the triage by use, by how wrong
+the file is, and by the effect of anisotropic `uij`):
+
+- Focus materials: C_sg194_pyrolytic_graphite, Bi_sg166,
+  MgO_sg225_Periclase, Pb_sg225, TiO2_sg136_Rutile, W_sg229, Ba_sg229,
+  Al2O3_sg167_Corundum, Si_sg227, Al_sg225, SiO2-alpha_sg154_AlphaQuartz.
+- Quick fixes (see `docs/process.md`): KOH_sg4_PotassiumHydroxide,
+  Ca_sg229_Calcium-gamma, Rb_sg229, K_sg229, Y2SiO5_sg15_YSO,
+  MgF2_sg136_MagnesiumFlouride, GaSe_sg194_GalliumSelenide (sites
+  swapped), BO3H3_sg2_BoricAcid (density), Polystyrene_C8H8 (density),
+  PVC_C2H3Cl (density, rigid or plasticised PVC to decide).
+- Left out for now: Polyethylene_CH2 (coherent effects), new hydrogen
+  materials (hydroxides, hydrides, the dynamics of boric acid),
+  LiquidWaterH2O_T293.6K (ENDF kernel), and files with only small
+  problems.
+
 ## Awaiting the maintainer
 
 - The delivery branch of ncrystal-datalib holds only the temporary CI
@@ -37,8 +55,7 @@ and `open.json` of each material).
   Where only the header changes, the tools should keep the data lines of
   the file unchanged instead. SrF2 waits for this.
 - Triage for release 5.0.0 (`triage.json` of each material, see
-  `docs/process.md`): findings concerning several files, for the ranked
-  shortlist to the maintainer:
+  `docs/process.md`): findings concerning several files:
   - NCrystal's element data against measured epithermal cross sections
     (Al, Ca and Xe investigated in full, see
     [proposals/element_data](proposals/element_data/README.md); the other

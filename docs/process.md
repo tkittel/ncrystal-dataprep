@@ -40,8 +40,10 @@ was done and why.
 
 ## Triage for release 5.0.0
 
-Release 5.0.0 curates only some materials (roughly 25): those with
-suspected problems, and those with strongly anisotropic sites. To choose
+Release 5.0.0 curates only some materials: the focus list and the quick
+fixes in [STATUS.md](../STATUS.md), chosen from the triage by how much a
+material is used, how wrong its file is, and how much anisotropic `uij`
+change its cross sections. To choose
 them, each data file of the standard library (void excepted) is triaged
 by its own subagent of the manager, which writes
 `materials/<name>/triage.json` (format in [AGENTS.md](../AGENTS.md)).
@@ -98,6 +100,17 @@ beyond their uncertainties, `file` where they favour the file, `open`
 where there are none or they do not decide (then the papers that would
 decide go in `papers_wanted`). An msd difference to phonopy alone
 decides nothing.
+
+## Quick fixes
+
+A quick fix corrects a large but simple error of a data file (cell,
+density or positions) and brings its header up to
+[ncmat_style.md](ncmat_style.md), from sources already held or freely
+available. No re-evaluation of the dynamics (a known problem of the VDOS
+is stated in the header and README), no paper hunts. Everything else it
+changes in the data file against the file of NCrystal 4.4.6 is listed in
+the README and the report. Otherwise it follows the steps below, and is
+reviewed like any other material.
 
 ## Steps
 
@@ -320,11 +333,16 @@ decides nothing.
    ncrystal-datalib that is needed (the maintainer asks for it). Then:
    what changed, the diff of the data file, plots, decisions taken,
    decisions needed, papers wanted, proposed changes to tooling or docs.
-   The manager sends this to the maintainer before building a preview of
-   the website (which takes long), not after.
-   To the maintainer: one material per message, with all its facts (never
-   "as reported earlier"), the plots shown in the conversation, and the
-   case for the proposed VDOS made from the measurements above.
+   To the maintainer: when a material is ready for review, the manager
+   says so, with at most one or two sentences of highlights. The
+   maintainer says when to hear about it. Only then does the manager send
+   the review: one material per message, with the preview zip of its
+   validation page (the website built with only its data file, plus the
+   curves of the file of NCrystal 4.4.6). Beside it, in the message: what
+   changed against the file of NCrystal 4.4.6, the decisions needed, and
+   anything else the maintainer should know, with all its facts (never
+   "as reported earlier"). Zips are sent when the maintainer can view
+   them.
 
 ## Standing rules
 
@@ -348,6 +366,12 @@ decides nothing.
   checked it again against the current version of this file and brought
   it up to date, and its questions for the maintainer are in `open.json`.
   It is signed off (`signed_off`) only after that.
+- The maintainer approves a material from its validation page on the
+  website alone. So the page (summary, data file header, validation plots
+  and their comments) carries the case: the measurements that decide, the
+  proposed file, and the main alternatives that lost, clearly labelled,
+  with the summary saying with numbers why each lost. Variants of one
+  candidate, intermediate steps and checks stay in the README.
 - Never rename a data file: add misspelt names to
   [FILE_NAMES.md](../FILE_NAMES.md).
 - Mistakes found in COD, AMCSD, Materials Project or other sources go into
@@ -363,16 +387,13 @@ decides nothing.
   whole range of temperatures and energies of the plots, in the
   literature (Crossref, OpenAlex) and EXFOR, not only in the papers at
   hand.
-- A publication used but not read, or used only as quoted by others,
-  always gets an entry in `papers_wanted`. The README may explain it, but
-  never instead of the entry.
-- Don't drop a paper request just to save downloads. If a request looks
-  superseded, say so when the material is discussed, rather than
-  removing it quietly.
-- Ask for a new paper only when a decision depends on it and the papers
-  and data already held can not settle it, and say which decision. Papers
-  that would only add detail go under "not checked" in the report, not
-  into `papers_wanted`.
+- Papers wanted: none by default. Most materials need no new papers
+  (about 500 are held already). Ask for a paper only when a decision
+  depends on it and the papers and data held can not settle it, and say
+  which decision. A publication used only as quoted by others is named as
+  such in the README and gets no entry. Papers that would only add detail
+  go under "not checked" in the report. An existing entry that fails this
+  test is removed and listed in the report, never removed quietly.
 - The outcome of every costly investigation goes into a report in this
   repository, never only in a message. A worker writes it in its
   material's README. An investigation that concerns several materials or
