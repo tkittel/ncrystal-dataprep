@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_k_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Entropy of crystalline potassium from 5 to 298.15 K, the values adopted in Table 4.5 of the publication from the calorimetry of Filby and Martin 1965 below 20 K, of Krier, Craig and Wallace 1957 from 20 to 70 K and of Douglas et al. 1952 above, including the electronic part (gamma = 1.83(15) mJ/(K^2 mol), section 4.6 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+   "s_J_per_K_mol": [0.1356, 1.063, 2.8209, 5.1126, 7.6541, 10.241, 12.762, 15.174, 17.459, 19.612, 23.542, 27.034, 30.166, 32.994, 35.57, 37.935, 40.122, 42.156, 44.057, 45.843, 47.527, 49.12, 50.634, 52.076, 53.453, 54.773, 56.04, 57.26, 58.438, 59.576, 60.68, 61.753, 62.797, 63.815, 64.628]
+  }
+ ]
+}

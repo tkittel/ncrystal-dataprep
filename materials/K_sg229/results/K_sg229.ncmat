@@ -12,12 +12,12 @@ NCMAT v8
 #    Crystallography Open Database entry 9011970
 #    https://www.crystallography.net/cod/9011970.html
 #
-# That entry has a=5.328Aa at zero pressure: the molar volume of K at 296K
-# (45.55cm3/mol, M. S. Anderson and C. A. Swenson, Phys. Rev. B 28 (1983)
-# 5395) used in that paper. The thermal expansion measured in [2] gives
-# a=5.3269Aa at 293.15K. NCrystal does not model thermal expansion: from
-# 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa, Barrett 1956, entry
-# 9011007 below).
+# That entry has a=5.328Aa at zero pressure: the cell of the molar volume
+# of K at 297K used in that paper, 45.557cm3/mol (M. S. Anderson and C. A.
+# Swenson, Phys. Rev. B 28 (1983) 5395, from the thermal expansion of [2]).
+# [2] gives a=5.3269Aa at 293.15K. NCrystal does not model thermal
+# expansion: from 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa,
+# Barrett 1956, entry 9011007 below).
 #
 # This crystal structure is also compatible with structure obtained from:
 #

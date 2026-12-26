@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_k",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline potassium from 5 to 298.15 K, the values adopted in Table 4.5 of the publication from the calorimetry of Filby and Martin 1965 below 20 K, of Krier, Craig and Wallace 1957 from 20 to 70 K and of Douglas et al. 1952 above, including the electronic part (gamma = 1.83(15) mJ/(K^2 mol), section 4.6 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+   "cp_J_per_K_mol": [0.4463, 2.7711, 6.237, 9.794, 12.956, 15.391, 17.3, 18.799, 19.97, 20.883, 22.174, 23.131, 23.76, 24.246, 24.645, 24.984, 25.278, 25.539, 25.774, 25.991, 26.193, 26.387, 26.575, 26.762, 26.95, 27.143, 27.343, 27.554, 27.778, 28.018, 28.277, 28.558, 28.862, 29.193, 29.485]
+  }
+ ]
+}

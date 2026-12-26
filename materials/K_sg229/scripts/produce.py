@@ -24,9 +24,10 @@
 
 # Writes results/K_sg229.ncmat: the room temperature cell of Liu (1986,
 # COD 9011970) instead of the 78K one, and the VDOS curve of the file in
-# NCrystal 4.4.6 (Landolt-Boernstein). Also the proposed file in output/:
-# that curve with its energies scaled by the mean shift of the phonons
-# measured at 299K by Buyers and Cowley (1969).
+# NCrystal 4.4.6 (Landolt-Boernstein). Also a candidate in output/ (not
+# proposed, shown on the validation page): that curve with its energies
+# scaled by the mean shift of the phonons measured at 299K by Buyers and
+# Cowley (1969).
 
 import bvk
 import NCrystal as NC
@@ -35,6 +36,7 @@ import numpy as np
 from ncdataprep import matutils
 
 fn = 'K_sg229.ncmat'
+fn_scaled = 'K_sg229_scaled.ncmat'
 a = 5.328
 mass = 39.098
 
@@ -84,12 +86,12 @@ Structure converted from:
    Crystallography Open Database entry 9011970
    https://www.crystallography.net/cod/9011970.html
 
-That entry has a=5.328Aa at zero pressure: the molar volume of K at 296K
-(45.55cm3/mol, M. S. Anderson and C. A. Swenson, Phys. Rev. B 28 (1983)
-5395) used in that paper. The thermal expansion measured in [2] gives
-a=5.3269Aa at 293.15K. NCrystal does not model thermal expansion: from
-78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa, Barrett 1956, entry
-9011007 below).
+That entry has a=5.328Aa at zero pressure: the cell of the molar volume
+of K at 297K used in that paper, 45.557cm3/mol (M. S. Anderson and C. A.
+Swenson, Phys. Rev. B 28 (1983) 5395, from the thermal expansion of [2]).
+[2] gives a=5.3269Aa at 293.15K. NCrystal does not model thermal
+expansion: from 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa,
+Barrett 1956, entry 9011007 below).
 
 This crystal structure is also compatible with structure obtained from:
 
@@ -174,7 +176,7 @@ def main():
     comp = composer( vdos_new.format( scale = scale ) )
     comp.set_dyninfo_vdos( 'K', ( scale * e0, scale * e1 ),
                            di.vdosOrigDensity() )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_scaled, where = 'output' )
 
 if __name__ == '__main__':
     main()

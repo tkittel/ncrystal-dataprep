@@ -24,8 +24,8 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the heat capacity from the NIST-JANAF tables and the
-# total cross sections of Joki et al. 1955 from EXFOR. phonondb and the
-# Materials Project have no phonons of K (see README.md).
+# total cross sections of Joki et al. 1955 from EXFOR. phonondb has no
+# phonons of K, those of the Materials Project are not used (see README.md).
 
 from ncdataprep import fetch
 

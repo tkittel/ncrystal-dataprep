@@ -26,8 +26,9 @@
 # VDOS curve, heat capacity against NIST-JANAF, heat capacity and entropy
 # against the tables of Alcock et al. 1994 (with the phonon softening at
 # higher temperatures they imply, and the msd it gives), and total cross
-# sections (old and new file, and against EXFOR). Also the validation data
-# for ncrystal-datalib.
+# sections (old and new file, and against EXFOR). Also the files for
+# ncrystal-datalib: validation plots, data from publications and the data
+# file of the scaled candidate.
 
 import bvk
 import NCrystal as NC
@@ -95,17 +96,17 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def vdos_curves():
-    # VDOS curves compared (label, (E, g)): old, proposed, candidates.
+    # VDOS curves compared (label, (E, g)): kept, candidates.
     old = compare.full_vdos( matutils.subdir( 'input' ) / fn )
-    new = compare.full_vdos( matutils.subdir( 'output' ) / fn )
+    new = compare.full_vdos( matutils.subdir( 'output' ) / produce.fn_scaled )
     s_ent = float( np.exp( compare.softening( *old, [ 298.15 ],
                                               [ alcock_S[-1] ],
                                               alcock['gamma'] )[0] ) )
     cow = bvk.vdos( produce.cowley_model(), 0.05 )
-    return ( ( compare.old( 'Landolt-Boernstein' ), old ),
-             ( compare.proposed( f'old curve, energies x{produce.scale:g} '
-                                 '(phonons measured at 299K)' ), new ),
-             ( compare.candidate( f'old curve, energies x{s_ent:.3f} '
+    return ( ( compare.old( 'Landolt-Boernstein, kept' ), old ),
+             ( compare.candidate( f'kept curve, energies x{produce.scale:g} '
+                                  '(phonons measured at 299K)' ), new ),
+             ( compare.candidate( f'kept curve, energies x{s_ent:.3f} '
                                   '(entropy at 298.15K)' ),
                ( old[0] * s_ent, old[1] / s_ent ) ),
              ( compare.candidate( 'force constants at 9K of Cowley et al. '
@@ -203,8 +204,8 @@ def plot_msd( plt, cs ):
 
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
-        f'proposed (energies x{produce.scale:g})', matutils.subdir(
-            'output' ) / fn ) ), janaf_table, tmelt )
+        f'candidate (energies x{produce.scale:g})', matutils.subdir(
+            'output' ) / produce.fn_scaled ) ), janaf_table, tmelt )
     for lbl, x in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 250, 298.15K:',
                ' '.join( f'{v:+.3f}' for v in x[:4] ) )
@@ -258,20 +259,148 @@ def plot_xs_exfor( plt ):
     print( f'Joki et al.: data/model below 1 eV: mean {r[sel].mean():.3f},'
            f' std {r[sel].std():.3f} ({sel.sum()} points)' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table )
-    compare.export_cp(
-        f'alcock1994_{el}', alcock_T, alcock_cp,
-        origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
-                     '"Thermodynamic properties of the group IA elements", '
-                     'J. Phys. Chem. Ref. Data 23 (1994) 385, '
-                     f'{alcock["table"]} (adopted values)' ),
-        url = alcock['url'], doi = alcock['doi'],
-        terms = 'publication-values',
-        note = ( f'Cp of crystalline {el}, including the electronic part '
-                   f'(gamma={1e3 * alcock["gamma"]:g} mJ/(K^2 mol) in the '
-                   'same review)' ) )
+validation = """
+# Validation of K_sg229.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[datafile]]
+file = "K_sg229_scaled.ncmat"
+label = "phonon energies x0.88"
+reason = "The phonon spectrum of K_sg229.ncmat with all energies scaled by \
+0.88, the mean ratio of the phonon energies Buyers and Cowley 1969 measured \
+at 299 K and 9 K: entropy within 0.8% of the evaluated one at 298 K \
+(K_sg229.ncmat 4.2% below), mean squared displacement at 293 K 0.168 Aa^2 \
+(K_sg229.ncmat 0.130 Aa^2, measured 0.152(25) Aa^2), but entropy 12% too high \
+at 50 K and heat capacity 29% too high at 10 K. The shifts of the measured \
+phonons range from 2 to 24%, so the shape of the spectrum at room temperature \
+is not known."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=77K"]
+comment = "The only measured total cross sections of potassium in the thermal \
+range, Joki et al. 1955 (EXFOR has no sample description or temperature), are \
+9% above K_sg229.ncmat from 0.02 to 10 eV (mean ratio 1.089 below 1 eV, \
+scatter 1.6%). The offset is the same where absorption is 45% and 7% of the \
+total, and the phonon spectrum changes the curve by less than 0.1% there \
+(energies scaled by 0.88), so it is probably from the sample: Na and Rb \
+measured in the same work are 7.5% above and 13% below. The Bragg edges (the \
+last one at 7.535 Aa, 1.44 meV) are below the energies measured."
+xmin = 1e-3
+xmax = 12
+
+[[plot.data]]
+exfor = "11443003"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of \
+potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to \
+100 K (12% below at 5 K). Above, the measured Cp exceeds the harmonic Cv by \
+thermal expansion and anharmonicity (Cp - Cv is about 2.6 J/(K mol) at 298 K, \
+9% of Cp), so the heat capacity can not test the phonon spectra near room \
+temperature: the entropy plot does."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_k"
+gamma = [1.68e-03, 1.98e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. \
+K_sg229.ncmat, from phonons measured at 9 K, is within 2.5% of the evaluated \
+entropy from 20 to 100 K, but 2.9% below at 200 K and 4.2% at 298 K: the \
+phonons of potassium soften on heating, by 10.7% in energy at 298 K by the \
+entropy, by 12% on average in the phonons Buyers and Cowley 1969 measured at \
+299 K. The spectrum scaled by 0.88 (on request) fits at 298 K but is too soft \
+below 200 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_k_entropy"
+gamma = [1.68e-03, 1.98e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 12(2) Aa^2 at 293 K from two X-ray \
+studies, a mean squared displacement of 0.152(25) Aa^2. K_sg229.ncmat gives \
+0.130 Aa^2, 15% less (0.9 standard deviations), as expected of phonons \
+measured at 9 K. The spectrum scaled by 0.88 (on request) gives 0.168 Aa^2."
+xmin = 2
+xmax = 337
+
+[[plot.data]]
+literature = "butt1988_k"
+element = "K"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of potassium was found: those \
+in the literature are calculated from force constants fitted to phonons \
+measured by neutron scattering."
+"""
+
+def ref( authors, title, publication, year, doi = None, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year }
+    if doi:
+        r['doi'] = doi
+    if url:
+        r['url'] = url
+    return r
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, data from publications
+    # and the data file of the scaled candidate.
+    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_datafile( produce.fn_scaled )
+    aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
+                ' properties of the group IA elements', 'Journal of Physical'
+                ' and Chemical Reference Data 23 (1994) 385', 1994,
+                alcock['doi'], alcock['url'] )
+    origin = ( ' of crystalline potassium from 5 to 298.15 K, the values'
+               f' adopted in {alcock["table"]} of the publication from the'
+               ' calorimetry of Filby and Martin 1965 below 20 K, of Krier,'
+               ' Craig and Wallace 1957 from 20 to 70 K and of Douglas et al.'
+               ' 1952 above, including the electronic part (gamma ='
+               ' 1.83(15) mJ/(K^2 mol), section 4.6 there). An evaluation,'
+               ' so shown as calculated.' )
+    compare.export_literature(
+        'alcock1994_k', aref, 'Heat capacity Cp' + origin, 'heat_capacity',
+        [ { 'temperatures_K' : alcock_T, 'cp_J_per_K_mol' : alcock_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'alcock1994_k_entropy', aref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
+        calculated = True )
+    compare.export_literature(
+        'butt1988_k', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
+                             'G.Heger' ], 'Compilation of temperature factors'
+                           ' of cubic elements', 'Acta Crystallographica A44'
+                           ' (1988) 396-398', 1988,
+                           '10.1107/S0108767387011929' ),
+        'Debye-Waller factor of potassium at 293 K, the value recommended in'
+        ' Table 1 of the publication from two X-ray diffraction studies'
+        ' (Krishna Kumar and Viswamitra 1971, Bednarz and Field 1982).',
+        'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
+                              'b_AA2' : [ float( butt[0] ) ],
+                              'b_err_AA2' : [ float( butt[1] ) ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -294,7 +423,7 @@ def main():
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

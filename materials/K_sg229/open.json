@@ -1,28 +1,6 @@
 {
- "papers_wanted": [
-  {
-   "search": "Experimental compressions for sodium, potassium, and rubidium metals to 20 kbar from 4.2 to 300 K, Anderson Swenson",
-   "publication": "M. S. Anderson and C. A. Swenson, Phys. Rev. B 28 (1983) 5395, doi:10.1103/PhysRevB.28.5395",
-   "need": "the molar volume of K at 296K (45.55 cm3/mol) behind the cell of the file (a=5.328 Aa, COD 9011970), known only as quoted by Liu 1986"
-  },
-  {
-   "search": "Debye-Waller factor of potassium, Krishna Kumar Viswamitra",
-   "publication": "S. Krishna Kumar and M. A. Viswamitra, Phys. Lett. A 37 (1971) 143, doi:10.1016/0375-9601(71)90097-1",
-   "need": "measured B of K near room temperature: one of the two X-ray studies behind B=12(2) Aa^2 of Butt et al. 1988 (17% uncertain), to check the msd of the VDOS curves"
-  },
-  {
-   "search": "An X-ray diffraction study of potassium, Bednarz Field",
-   "publication": "B. Bednarz and D. W. Field, Acta Cryst. A38 (1982) 3, doi:10.1107/S0567739482000023",
-   "need": "measured B of K near room temperature: one of the two X-ray studies behind B=12(2) Aa^2 of Butt et al. 1988 (17% uncertain), to check the msd of the VDOS curves"
-  },
-  {
-   "search": "Joki Miller Evans 1955 IDO-16276",
-   "publication": "E. G. Joki, L. G. Miller and J. E. Evans, report IDO-16276 (1955), also Phys. Rev. 99 (1955) 610 (abstract), EXFOR 11443003/4",
-   "need": "sample description (purity, form, temperature) of the total cross sections of K and Rb, 9% above (K) and 13% below (Rb) the model: to tell whether the offsets come from the samples (not described in EXFOR)"
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "K, Rb: the VDOS curves are too stiff at room temperature. The measured entropies (Alcock et al. 1994) give phonon energies 11% (K) and 7% (Rb) lower at 298K, and msd 24% and 15% larger. K: Buyers and Cowley 1969 measure phonons 12% softer at 299K, curve x0.88 in `output/` (or x0.899 from the entropy). Rb: curve from the 205K force constants of Copley and Brockhouse 1973 in `output/`. Adopt?",
-  "K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are 9% above (K) and 13% below (Rb) the model, so they are left out of the validation plots."
+  "K_sg229: the quick fix keeps the VDOS curve of NCrystal 4.4.6 (phonons at 9K, Landolt-Boernstein). It fits the entropy of Alcock et al. 1994 within 2.5% from 20 to 100K, but at 298K the entropy implies phonon energies 10.7% lower, and its msd at 293K (0.130 Aa^2) is 15% below Butt et al. 1988 (0.152(25) Aa^2, 0.9 standard deviations). The curve with energies scaled by 0.88 (the mean shift Buyers and Cowley 1969 measured at 299K) fits the entropy at 298K within 0.8% and gives 0.168 Aa^2, but its entropy is 12% too high at 50K and its Cv 29% too high at 10K. Proposed: keep the 4.4.6 curve now, and settle a room temperature VDOS for K, Rb and Na together in a full pass. Or adopt the scaled curve now?"
  ]
 }

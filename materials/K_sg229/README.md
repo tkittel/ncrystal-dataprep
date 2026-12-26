@@ -1,31 +1,36 @@
 # K_sg229
 
+A quick fix (see `docs/process.md`): the cell, and the header.
+
 ## Summary
 
-- **Cell corrected** to room temperature: a=5.328 Aa (Liu 1986, COD
-  9011970, zero pressure, the molar volume of Anderson and Swenson 1983 at
-  296K) instead of 5.247 Aa, the cell at 78K (Barrett 1956, via Wyckoff
-  1963, COD 9008540). Volume +4.7%, density from 0.8989
-  to 0.8585 g/cm3, Bragg edges 1.5% longer in wavelength (e.g. (110) from
-  7.420 to 7.535 Aa).
-- Header: cell source and temperatures, melting point 337K (Alcock et
-  al. 1994, was 330K), VDOS reference with a DOI address (ISBNs dropped),
-  tool name dropped, notes on thermal expansion, on the phonon softening at
-  room temperature, and that the site is isotropic (no uij).
-- VDOS curve unchanged (msd at 293.15K 0.1299 Aa^2). It agrees with the
-  9K force constant model of Cowley et al. 1966 and reproduces the
-  measured heat capacity at low temperatures, but measured entropies show
-  that at room temperature the phonons are about 11% softer, and the
-  phonons measured at 299K (Buyers and Cowley 1969) are 12% softer on
-  average. The measured B at 293K (Butt et al. 1988) gives a msd of
-  0.152(25) Aa^2.
-- **Proposed** (`output/K_sg229.ncmat`, not applied): the same curve with
-  its energies scaled by 0.88 (the measured shift at 299K). msd at
-  293.15K 0.1676 Aa^2 (+29%, within 1 sigma of Butt et al.), entropy at
-  298K within 2% in phonon energies, but too soft below 200K.
-- Header (since the first delivery): the source of the cell (the 296K
-  molar volume used by Liu), the thermal expansion of Schouten and Swenson
-  1974, the measured phonon shifts and Debye-Waller factor.
+Changes of `results/K_sg229.ncmat` against K_sg229.ncmat of NCrystal 4.4.6:
+
+- **Cell** a=5.328 Aa (COD 9011970, Liu 1986, the molar volume of K at
+  297K, 45.557 cm3/mol, of Anderson and Swenson 1983) instead of 5.247 Aa,
+  the X-ray cell at 78K (Barrett 1956, via Wyckoff 1963, COD 9008540).
+  Volume +4.7%, density from 0.8989 to 0.8585 g/cm3, so all cross
+  sections per volume 4.5% lower. Bragg edges 1.5% longer in wavelength
+  ((110) from 7.420 to 7.535 Aa). Cross sections per atom change only at
+  the edges.
+- **Header**: title with "bcc", melting point 337K (Alcock et al. 1994,
+  was 330K), the structure reference with its DOI and the source of the
+  cell, the dead tool name dropped, COD 9011970 moved from the compatible
+  list to the structure reference and COD 9011007 (Barrett 1956) added,
+  the Materials Project address with `www.`, the VDOS reference with a
+  DOI address (ISBNs dropped), notes on thermal expansion, on the phonon
+  softening at room temperature with the measured Debye-Waller factor,
+  and that the site is isotropic (no uij), with four references.
+- Data lines: VDOS curve unchanged (same numbers, reformatted by
+  `NCMATComposer`). No uij (cubic site).
+
+Not changed: the VDOS curve (phonons at 9K). Measured entropies show that
+at room temperature the phonons are about 11% softer, and the msd at
+293.15K (0.130 Aa^2) is 15% below the measured 0.152(25) Aa^2 (Butt et
+al. 1988, 0.9 standard deviations). A curve with energies scaled by 0.88
+is shown as an extra candidate on the validation page. A room temperature
+VDOS is left for a full pass of K, Rb and Na together (question in
+`open.json`).
 
 ## Review of the existing file
 
@@ -38,7 +43,7 @@ room temperature by default, the cell should be that at room temperature:
 | Source | T | a [Aa] |
 | --- | --- | --- |
 | COD 9011005 (Barrett 1956, Acta Cryst. 9, 671) | 5K | 5.225 |
-| COD 9011007 (Barrett 1956), 9008540 (Wyckoff 1963, old file) | 78K | 5.247 |
+| COD 9011007 (Barrett 1956), 9008540 (Wyckoff 1963, NCrystal 4.4.6) | 78K | 5.247 |
 | COD 9011970 (Liu 1986, J. Phys. Chem. Solids 47, 1067), zero pressure | 296K | 5.328 |
 | Schouten and Swenson 1974 (dilatometry), molar volume of Table I | 78K, 293.15K, 300K | 5.2503, 5.3269, 5.3298 |
 | Pearson's Handbook (Villars and Calvert 1985), adopted by Alcock et al. 1994 (Table 1.1) | 298K | 5.3298 |
@@ -47,28 +52,34 @@ room temperature by default, the cell should be that at room temperature:
 Liu 1986 (one of a series of COD entries up to 40 GPa, measured at
 23(2)C) is used: a COD entry with a DOI. Its zero pressure cell is not
 an X-ray measurement: Liu normalised the compression data with V0=45.55
-cm3/mol of Anderson and Swenson (Phys. Rev. B 28 (1983) 5395), and 5.328
-Aa is the cell of that volume (p. 1069 of the paper). Schouten and
-Swenson 1974 measured the thermal expansion of K from 2 to 320K and give
-the molar volume (Table I, scaled to pycnometric densities at 300K).
-Converted with a=(2V/NA)^(1/3), it gives 45.55 cm3/mol at 296K, and
-a=5.3269 Aa at 293.15K, 0.02% below the file (immaterial, the cell is
-kept). The 298K value of Pearson's Handbook adopted by Alcock et al.
-(5.3298) is their 300K value. From 78 to 298.15K the cell grows by 1.50%
-(the README said 1.58%, from Barrett's 78K X-ray cell, which is 0.06%
-below the dilatometric 5.2503 Aa). The new density, 0.8585 g/cm3, agrees
-with the handbook value of about 0.86 g/cm3 near room temperature (old
-file 0.8989).
+cm3/mol "according to Anderson and Swenson" (p. 1069), and 5.328 Aa is
+the cell of that volume. Anderson and Swenson (Phys. Rev. B 28 (1983)
+5395, footnote of their table of the K isotherms) give V0(297K, P=0) =
+45.557 cm3/mol, from Schouten and Swenson 1974, a density of 0.8583
+g/cm3 and a=5.3286 Aa (a=(2V/NA)^(1/3)). Schouten and Swenson measured
+the thermal expansion of K from 2 to 320K (Table I, molar volumes scaled
+to pycnometric densities at 300K): a=5.3269 Aa at 293.15K, 0.02% below
+the file (immaterial, the cell is kept). The 298K value of Pearson's
+Handbook adopted by Alcock et al. (5.3298) is their 300K value. From 78
+to 298.15K the cell grows by 1.50% (Barrett's 78K X-ray cell is 0.06%
+below the dilatometric 5.2503 Aa). The density of the file, 0.8585
+g/cm3, agrees with the handbook value of about 0.86 g/cm3 near room
+temperature (NCrystal 4.4.6: 0.8989).
 
 Other header points: K melts at 336.6K (adopted by Alcock et al. from six
 studies, NIST-JANAF 336.35K), the file said 330K. "Structure converted
 with ncrystal_onlinedb2ncmat" names a tool which no longer exists. The
-Materials Project address is now with `www.` (as fetched). COD 9008540
-is replaced by the original paper (9011007) in the compatible list.
+Materials Project address is written with `www.` (as fetched). COD
+9011007 (Barrett 1956, the paper behind COD 9008540) is listed as
+compatible, with the cell at 78K stated in the header.
 
 ## Sources
 
 - COD 9011970, 9008540, 9011007, 9011005 (CC0), mp-58 (CC BY 4.0).
+- M. S. Anderson and C. A. Swenson, "Experimental compressions for
+  sodium, potassium, and rubidium metals to 20 kbar from 4.2 to 300 K",
+  Phys. Rev. B 28 (1983) 5395, https://doi.org/10.1103/PhysRevB.28.5395:
+  V0(297K) of K (and V0(295K) of Rb), checked against the page.
 - L.-G. Liu, "Compression and polymorphism of potassium to 400 kbar", J.
   Phys. Chem. Solids 47 (1986) 1067,
   https://doi.org/10.1016/0022-3697(86)90073-9 (COD 9011970).
@@ -89,7 +100,10 @@ is replaced by the original paper (9011007) in the compatible list.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation of
   temperature factors of cubic elements", Acta Cryst. A44 (1988) 396,
   https://doi.org/10.1107/S0108767387011929: recommended measured B of K
-  at 293K, 12(2) Aa^2, from two X-ray studies (Table 1).
+  at 293K, 12(2) Aa^2, from the two X-ray studies of Krishna Kumar and
+  Viswamitra (Phys. Lett. A 37 (1971) 143) and Bednarz and Field (Acta
+  Cryst. A38 (1982) 3), not read in detail: with 17% uncertainty the
+  value does not decide between the curves below.
 - V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
   crystals", Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: model B fitted to the VDOS
@@ -120,8 +134,8 @@ is replaced by the original paper (9011007) in the compatible list.
   set of K total cross sections in the thermal range.
 - Phonons: phonondb has no entry for K (the NIMS Materials Data
   Repository and the archived listing of the Kyoto phonondb were searched,
-  elemental metals such as Al are absent too). The Materials Project now
-  has force constants for mp-58 (pheasy, 3x3x3 primitive supercell, a
+  elemental metals such as Al are absent too). The Materials Project has
+  force constants for mp-58 (pheasy, 3x3x3 primitive supercell, a
   5.216 Aa, no imaginary modes): msd 0.174 Aa^2 at 293.15K, but with 2 to
   4 times the file's weight below 2 meV, likely from the small supercell,
   so not evidence for a softer curve. Own DFT was not done (see Open
@@ -150,11 +164,13 @@ more low energy modes (msd at 293.15K +8%).
 At room temperature the phonons of K are softer (anharmonicity and
 thermal expansion). Buyers and Cowley 1969 measured 29 phonons at 299K:
 on average 12.4% below their energies at 9K (median 12.5%, from 1.9% for
-the lowest N phonon to 23.5%, most 8 to 20%). Candidates:
+the lowest N phonon to 23.5%, most 8 to 20%). Curves compared (this quick
+fix keeps the first, see `docs/process.md`):
 
-- OLD: the Landolt-Boernstein curve.
-- PROPOSED: that curve with its energies scaled by 0.88 (the mean
-  measured shift, rounded), in `output/K_sg229.ncmat`.
+- the Landolt-Boernstein curve of NCrystal 4.4.6 (kept).
+- that curve with its energies scaled by 0.88 (the mean measured shift,
+  rounded), in `output/K_sg229_scaled.ncmat`, shown as an extra data file
+  on the validation page.
 - that curve scaled by 0.899, to match the entropy at 298.15K (an
   empirical fix).
 - model A of Cowley et al. (9K).
@@ -171,84 +187,93 @@ the measurements imply at each temperature, bottom panel):
 
 | T [K] | 10 | 30 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T)-1, old | -2.9% | -1.0% | -1.5% | -3.2% | -7.4% | -14.3% |
-| energies from entropy, old | -0.3% | -0.7% | -1.2% | -2.6% | -6.2% | -10.7% |
-| energies from entropy, proposed (x0.88) | +1.3% | +7.4% | +9.5% | +9.6% | +6.5% | +2.0% |
+| Cv/(Cp-gamma T)-1, NCrystal 4.4.6 | -2.9% | -1.0% | -1.5% | -3.2% | -7.4% | -14.3% |
+| energies from entropy, NCrystal 4.4.6 | -0.3% | -0.7% | -1.2% | -2.6% | -6.2% | -10.7% |
+| energies from entropy, x0.88 | +1.3% | +7.4% | +9.5% | +9.6% | +6.5% | +2.0% |
 | energies from entropy, x0.899 | +1.0% | +6.1% | +7.8% | +7.6% | +4.4% | -0.1% |
 | energies from entropy, Cowley et al. model A | 0.0% | -0.1% | -0.4% | -1.8% | -5.4% | -9.9% |
 
-The old curve and model A fit the measurements at low temperatures (as
-expected for 9K phonons, with model A even better, within 0.6% in Cv at 10K
-where the old curve is 3% low). At room temperature they are 10-11% too
-stiff. The proposed curve is 2% too soft at 298K by the entropy (the
-shift of Buyers and Cowley is an unweighted mean of selected phonons),
-and 7-10% too soft from 30 to 200K.
+The curve of NCrystal 4.4.6 and model A fit the measurements at low
+temperatures (as expected for 9K phonons, with model A even better,
+within 0.6% in Cv at 10K where the curve of the file is 3% low). At room
+temperature they are 10-11% too stiff. The x0.88 curve is 2% too soft at
+298K by the entropy (the shift of Buyers and Cowley is an unweighted mean
+of selected phonons), and 7-10% too soft from 30 to 200K.
 
 msd against the measured Debye-Waller factor of Butt et al. 1988
 (B=12(2) Aa^2 at 293K, the mean of two X-ray studies), and the model of
 Sears and Shelley 1991 (fitted to the 9K VDOS of Cowley et al., not
-independent of the old curve):
+independent of the curve of the file):
 
 ![msd](results/plots/msd.svg)
 
 | msd at 293.15K [Aa^2] | |
 | --- | --- |
-| old | 0.1298 |
-| proposed (x0.88) | 0.1676 |
+| NCrystal 4.4.6 (kept) | 0.1298 |
+| x0.88 | 0.1676 |
 | x0.899 (entropy at 298.15K) | 0.1607 |
 | model A of Cowley et al. | 0.1401 |
 | model of Sears and Shelley (293K) | 0.1349 |
 | measured, Butt et al. (B/8pi^2) | 0.152(25) |
 
-The measured value lies between the old and the proposed curve, within
-one standard deviation of both: with 17% uncertainty it cannot decide.
-For the proposal: the measured phonon shifts and entropy both show that
-the phonons at room temperature are 11-12% softer than the old curve.
-Against: a single scaled curve is too soft at low temperatures (the old
-one is right there), and the shape of the 299K spectrum is not known
-(the shifts vary from 2 to 24% between phonons). The curve is kept until
-the maintainer decides (see Open issues).
+The measured value lies between the kept and the x0.88 curve, within one
+standard deviation of both: with 17% uncertainty it cannot decide. For a
+softer curve: the measured phonon shifts and entropy both show that the
+phonons at room temperature are 11-12% softer. Against: a single scaled
+curve is too soft at low temperatures (the kept one is right there), and
+the shape of the 299K spectrum is not known (the shifts vary from 2 to
+24% between phonons). Re-evaluating the dynamics is outside a quick fix:
+the curve is kept (see Open issues).
 
 ## Validation
 
-Heat capacity: Cv against Cp of NIST-JANAF (K-002, only 100, 200, 250,
-298.15 and 300K): -3.8%, -8.8%, -11.7% and -15.9% at 100, 200, 250 and
-298.15K (proposed curve: -2.7%, -8.6%, -11.5% and -15.8%). Cp-Cv of K is
-large (about 2.6 J/(K mol) at 298K from its expansion and
-compressibility), so Cv cannot test the curves there (the entropy above
-does):
+On the validation page (`results/datalib/`):
 
-![Heat capacity](results/plots/heatcapacity.svg)
+- total cross sections of Joki et al. 1955 (EXFOR 11443003, 0.02 to 10
+  eV), 9% above the file (mean 1.089, scatter 0.016 below 1 eV), with
+  steps between parts of the data. In this range the cross section hardly
+  depends on the VDOS (the x0.88 curve changes it by less than 0.1%), and
+  the offset is the same where absorption is 45% and 7% of the total, so
+  it is probably from the sample (not described in EXFOR, the report
+  IDO-16276 was not found). Na and Rb of the same work are 7.5% above and
+  13% below. Shown with this comment, as the only measurement. The Bragg
+  edges are below the energies measured.
+- heat capacity (Cp) and entropy adopted by Alcock et al. 1994 (Table
+  4.5, 5 to 298.15K, an evaluation, shown as calculated), with the
+  electronic part gamma=1.83(15) mJ/(K^2 mol) subtracted.
+- the Debye-Waller factor of Butt et al. 1988 at 293K.
+- the VDOS (no measured spectrum).
+- the x0.88 curve as an extra data file (on request).
 
-Total cross sections: Joki et al. 1955 (0.02 to 10 eV) are 9% above the
-file (mean 1.089, scatter 0.016 below 1 eV), with steps between parts of
-the data. In this range the cross section hardly depends on the VDOS (a
-curve with 11% lower energies changes it by less than 0.1%), and the
-scattering and absorption cross sections of K are well known, so the
-offset is probably from the sample (not described in EXFOR). The data
-are not used for a validation plot in ncrystal-datalib:
+Missing: Bragg edge or diffraction data that test the cell (none found),
+total cross sections of a described sample, measured Debye-Waller
+factors at other temperatures, and the phonon dispersion measured at 9
+and 299K (Cowley et al. 1966, Buyers and Cowley 1969) with the branches
+of the force constants.
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
-Old and new file at 293.15 and 77K: the Bragg edges move, the rest only
-through the density per atom (absorption dominates beyond the edges):
+Heat capacity against NIST-JANAF (K-002, 100 to 300K): -3.8%, -8.8%,
+-11.7% and -15.9% at 100, 200, 250 and 298.15K (x0.88: -2.7%, -8.6%,
+-11.5% and -15.8%). Cp-Cv of K is large (about 2.6 J/(K mol) at 298K
+from its expansion and compressibility), so Cv cannot test the curves
+there (the entropy does):
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+The files of NCrystal 4.4.6 and of `results/` at 293.15 and 77K: the
+Bragg edges move by 1.5%, the cross sections per atom are otherwise the
+same (same VDOS):
 
 ![Cross sections](results/plots/xs.svg)
-
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp (K-002)
-and the Cp table of Alcock et al. 1994 (in the same format, id
-`alcock1994_K`, with gamma in its note). No VDOS curves of other sources,
-and no validation plot definition (see above).
 
 ## Open issues
 
 - The VDOS curve is too stiff for room temperature (phonon energies 11%
   too high by the entropy, 12% by the phonons measured at 299K). Options:
-  keep it (done, with a note in the header), the proposed curve scaled by
-  0.88 (`output/K_sg229.ncmat`), the curve scaled to the entropy at 293K
-  (0.899), or own DFT at the room temperature cell (which would miss the
-  intrinsic anharmonicity). A decision for the maintainer, together with
-  Rb_sg229.
-- More precise measured Debye-Waller factors of K near room temperature
-  (the B of Butt et al. has 17% uncertainty, and its sources, Kumar and
-  Viswamitra 1971 and Bednarz and Field 1982, are not read).
+  keep it (done, with a note in the header), the curve scaled by 0.88
+  (`output/K_sg229_scaled.ncmat`), the curve scaled to the entropy at
+  293K (0.899), or own DFT at the room temperature cell (which would miss
+  the intrinsic anharmonicity). Proposed: keep it in this quick fix, and
+  settle the room temperature VDOS of K, Rb and Na together in a full
+  pass (question in `open.json`).

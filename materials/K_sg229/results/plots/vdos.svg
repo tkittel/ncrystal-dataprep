@@ -409,7 +409,7 @@ L 384.466965 172.846255
 L 386.94902 202.240593 
 L 389.431074 209.020463 
 L 389.431074 209.020463 
-" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="line2d_18">
     <path d="M 44.425513 209.020463 
@@ -513,7 +513,7 @@ L 391.653831 173.594982
 L 394.188344 202.380921 
 L 396.722858 209.020463 
 L 396.722858 209.020463 
-" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
+" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #2ca02c"/>
    </g>
    <g id="line2d_19">
     <path d="M 45.407283 209.020463 
@@ -687,7 +687,7 @@ L 434.188192 182.410507
 L 436.151732 193.500974 
 L 438.115272 208.948835 
 L 438.115272 208.948835 
-" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #2ca02c"/>
+" clip-path="url(#pfaafdbc2f1)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #ff7f0e"/>
    </g>
    <g id="patch_3">
     <path d="M 44.425513 209.020463 
@@ -717,31 +717,31 @@ L 64.725513 13.63149
 " style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_18">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="16.08149" transform="rotate(-0 70.325513 16.08149)">NCrystal 4.4.7 stdlib: Landolt-Boernstein</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="16.08149" transform="rotate(-0 70.325513 16.08149)">NCrystal 4.4.7 stdlib: Landolt-Boernstein, kept</text>
     </g>
     <g id="line2d_21">
      <path d="M 50.725513 25.601217 
 L 57.725513 25.601217 
 L 64.725513 25.601217 
-" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linecap: square"/>
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="28.051217" transform="rotate(-0 70.325513 28.051217)">NEW, PROPOSED: old curve, energies x0.88 (phonons measured at 299K)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="28.051217" transform="rotate(-0 70.325513 28.051217)">not proposed: kept curve, energies x0.88 (phonons measured at 299K)</text>
     </g>
     <g id="line2d_22">
      <path d="M 50.725513 37.570943 
 L 57.725513 37.570943 
 L 64.725513 37.570943 
-" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #2ca02c"/>
     </g>
     <g id="text_20">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="40.020943" transform="rotate(-0 70.325513 40.020943)">not proposed: old curve, energies x0.899 (entropy at 298.15K)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="40.020943" transform="rotate(-0 70.325513 40.020943)">not proposed: kept curve, energies x0.899 (entropy at 298.15K)</text>
     </g>
     <g id="line2d_23">
      <path d="M 50.725513 49.54067 
 L 57.725513 49.54067 
 L 64.725513 49.54067 
-" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #2ca02c"/>
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #ff7f0e"/>
     </g>
     <g id="text_21">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.325513" y="51.99067" transform="rotate(-0 70.325513 51.99067)">not proposed: force constants at 9K of Cowley et al. 1966 (model A)</text>
