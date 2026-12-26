@@ -1,10 +1,10 @@
 stdlib = [ "MgF2_sg136_MagnesiumFlouride.ncmat" ]
-slow = [ "fetch.py", "phonons.py", "dft.py" ]
+slow = [ "fetch.py", "phonons.py", "dft.py", "dft_measured.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 3
 changelog = """MgF2_sg136_MagnesiumFlouride.ncmat: lattice parameter c corrected \
 (3.0159 to 3.0519Aa, two digits were swapped in the cited paper and COD \
 entry), anisotropic displacements (uij) added from phonondb, VDOS curves \
-from the force constants of the Materials Project (heat capacity closer to \
-the measured one below 150K), header updated."""
+from our own DFPT calculation at the measured cell (closer to the measured \
+heat capacity, entropy and phonon dispersion), header updated."""
 nctest_reason = "c corrected, uij added and VDOS curves replaced for release 5.0.0"

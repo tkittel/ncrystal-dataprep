@@ -18,24 +18,30 @@
   Too soft at low energies: Cv is 9 to 11% above the measured Cp of Todd
   (1949) from 54 to 80K, and S(298K) 2.6% above it.
 - **Proposed** (`output/MgF2_sg136_MagnesiumFlouride.ncmat`): the VDOS of
-  the force constants of the Materials Project (mp-1249, pheasy), the
-  least bad candidate. Closest to the measured entropy (S(298K) -0.2%)
-  and dispersion (mean -0.6%), heat capacity +1 to +4% from 54 to 115K
-  and -1.5% at 296K, single crystal cross sections at 293K between the
-  two kinds of measurement (0.45 to 2 nm: within 4% of the monochromatic
-  data, 1% above to 7% below the time of flight data, which are 3 to 8%
-  above the former), msd at 300K F +8% and Mg +24% against neutron diffraction, F
-  +3% and Mg -1% against lattice dynamics fitted to the measured phonons.
-  Against: no Born charges (no LO-TO splitting), the soft [110] shear
-  wave 34% too fast, and cross sections at 373 and 523K 3 to 6% low above
-  1 nm (4.4.7: 0 to 4%).
-- **Own DFPT** (LDA, semicore Mg, with Born charges,
-  `output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat`, extra file): best
-  sound velocities (0 to +6%) and LO-TO splitting, but at its relaxed
-  volume (2.5% below the measured one) Cv is 2 to 3% above Cp at 54 to
-  80K and 2 to 3% below it above 150K, S(298K) is 2.2% low, and its
-  single crystal cross sections are within 1% of the Materials Project
-  at 293K and 1% further from the data at 373 and 523K. Not proposed.
+  our own DFPT (LDA, semicore Mg, with Born charges) at the measured cell,
+  where the LDA gives -26 kbar (see Own calculation). Best against the
+  measured phonons: dispersion mean +2.1%, rms 3.6% (Materials Project
+  -0.6%, 5.4%), sound velocities within -0.5 to +2.5% apart from the soft
+  [110] shear wave (+8%, Materials Project +34%), B1g at 2.64 THz
+  (measured 2.68 to 2.76) and the LO-TO splitting (highest LO 18.40 THz,
+  infrared 18.51). Single crystal cross sections at 293K within 1% of the
+  Materials Project above 0.3 nm (0.45 to 2 nm: 1 to 5% above the monochromatic data,
+  2% above to 7% below the time of flight data), S(298K) +0.2%, msd at
+  300K Mg +23% and F +12% against neutron diffraction, Mg -2% and F +6%
+  against lattice dynamics fitted to the measured phonons. Against: Cv 3
+  to 5% above the measured Cp of Todd (1949) from 54 to 115K (Materials
+  Project 1 to 4%), so still too soft at low energies, and cross sections
+  at 373 and 523K 2 to 6% low above 1 nm, as for all candidates.
+- **Materials Project** (mp-1249, pheasy,
+  `output/MgF2_sg136_MagnesiumFlouride_mp.ncmat`, extra file): closest to
+  the heat capacity (+1 to +4% from 54 to 115K) and cross sections within
+  1% of the proposed file, but no Born charges (no LO-TO splitting), the
+  soft [110] shear wave 34% too fast and the dispersion rms 5.4%.
+- **Own DFPT at the relaxed cell** (`output/..._dfpt.ncmat`, extra
+  file): at the LDA volume, 2.5% below the measured one, the B1g mode is
+  20% low and the modes above 8 THz 1 to 7% high, so Cv is 2 to 3% below
+  Cp above 150K and S(298K) 2.2% low. The same calculation at the measured
+  cell fixes this.
 - All candidates share one limitation: at 77K the measured cross section
   above 0.3 nm is 25 to 32% below them. The incoherent elastic scattering
   of Mg alone is larger than all the scattering measured, so the
@@ -56,7 +62,7 @@ rutile-type structures", Acta Cryst. B 27, 2133 (1971). Its c is not that
 of MgF2:
 
 | Source | a [Aa] | c [Aa] | c/a | F x |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | COD 9007534 (old file) | 4.6213 | 3.0159 | 0.6526 | 0.3028 |
 | NBS Circular 539 vol. IV (1955), 27C | 4.623 | 3.052 | 0.6602 | |
 | COD 9007434 (Baur 1956) | 4.625 | 3.052 | 0.6599 | 0.303 |
@@ -220,8 +226,9 @@ Listing F at (.1972,.8028,1/2) needs U12 negated.
 | --- | --- | --- |
 | NCrystal 4.4.7 | phonondb of 2018 (PBEsol) with OCLIMAX (K. Ramic) | `results/` (curves unchanged) |
 | phonondb | phonondb mp-1249 now (PBEsol, Born charges), phonopy | `output/..._phonondb.ncmat` |
-| Materials Project | force constants of mp-1249 (PBE, pheasy, no Born charges), phonopy | `output/MgF2_sg136_MagnesiumFlouride.ncmat` (proposed) |
-| own DFPT | Quantum ESPRESSO, LDA, Born charges (see Own calculation), phonopy | `output/..._dfpt.ncmat` |
+| Materials Project | force constants of mp-1249 (PBE, pheasy, no Born charges), phonopy | `output/..._mp.ncmat` |
+| own DFPT, relaxed | Quantum ESPRESSO, LDA, Born charges, at the relaxed cell (see Own calculation), phonopy | `output/..._dfpt.ncmat` |
+| own DFPT, measured | the same at the measured cell (see Own calculation), phonopy | `output/MgF2_sg136_MagnesiumFlouride.ncmat` (proposed) |
 
 All files have the same structure and uij shapes. The phonopy analysis
 (`scripts/phonons.py`, mesh 17x17x27, no imaginary modes) gives the VDOS,
@@ -243,26 +250,26 @@ Single crystal total cross sections first (what lenses, prisms and
 windows of MgF2 depend on), then Bragg intensities (msd), then the
 thermodynamics and phonons. Ratios are measured over calculated.
 
-| | 4.4.7 | phonondb | Materials Project | own DFPT |
-| --- | --- | --- | --- | --- |
-| 293K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 0.999 / 0.973 | 1.045 / 1.012 | 1.118 / 1.070 | 1.102 / 1.062 |
-| 293K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.930 / 0.948 / 0.990 / 1.045 | 0.954 / 0.964 / 1.003 / 1.057 | 0.986 / 0.987 / 1.023 / 1.076 | 0.989 / 0.994 / 1.032 / 1.087 |
-| 293K, monochromatic, 0.45-0.65 / 0.65-0.9 / 0.9-1.5 / 1.5-2 nm | 0.920 / 0.964 / 0.969 / 0.945 | 0.935 / 0.977 / 0.981 / 0.956 | 0.957 / 0.996 / 0.998 / 0.971 | 0.964 / 1.005 / 1.008 / 0.982 |
-| 373K, monochromatic, same bins | 0.953 / 1.003 / 1.016 / 1.032 | 0.967 / 1.016 / 1.028 / 1.043 | 0.988 / 1.034 / 1.045 / 1.059 | 0.997 / 1.045 / 1.057 / 1.072 |
-| 523K, monochromatic, same bins | 0.834 / 0.914 / 1.000 / 1.040 | 0.846 / 0.925 / 1.011 / 1.051 | 0.862 / 0.940 / 1.026 / 1.065 | 0.870 / 0.950 / 1.038 / 1.078 |
-| 77K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 1.303 / 1.072 | 1.361 / 1.115 | 1.451 / 1.178 | 1.430 / 1.155 |
-| 77K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.685 / 0.673 / 0.743 / 0.816 | 0.698 / 0.679 / 0.748 / 0.820 | 0.714 / 0.688 / 0.755 / 0.827 | 0.709 / 0.685 / 0.753 / 0.825 |
-| Powder, 1.26 and 5.19 eV (Koester) | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 |
-| msd at 300K, Mg / F [Aa^2] (neutron 0.0047(3) / 0.0079(2), Galtier 0.0059 / 0.0083) | 0.0063 / 0.0096 | 0.0063 / 0.0091 | 0.0058 / 0.0086 | 0.0056 / 0.0088 |
-| msd at 52K, Mg / F [Aa^2] (neutron 0.0022(3) / 0.0037(2), Galtier 0.0027 / 0.0037) | 0.0027 / 0.0039 | 0.0027 / 0.0038 | 0.0026 / 0.0037 | 0.0025 / 0.0037 |
-| Cv/Cp - 1 at 54 / 62 / 80 / 115K | +10.8 / +11.1 / +9.2 / +5.4% | +7.4 / +8.1 / +7.0 / +4.0% | +1.2 / +3.1 / +3.8 / +2.3% | +2.4 / +3.1 / +2.0 / -0.8% |
-| Cv/Cp - 1 at 156 / 206 / 256 / 296K | +2.5 / +0.9 / -0.6 / -0.9% | +1.6 / +0.3 / -1.0 / -1.3% | +0.6 / -0.3 / -1.4 / -1.5% | -2.4 / -2.6 / -3.2 / -3.0% |
-| S(298.16K), J/(K mol MgF2) (Todd 57.24(29)) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.15 (-0.2%) | 55.97 (-2.2%) |
-| Sound velocities, 8 waves (ultrasonic) | not known | -0.7 to -4.2% | -6.2 to +5.1%, [110] shear [1-10] +34% | 0.0 to +6.3%, [110] shear [1-10] +6.3% |
-| Gamma, B1g / B1u / Eg (neutron 2.68 / 6.30 / 8.77 THz) | not known | 2.45 / 5.95 / 8.67 | 2.83 / 6.95 / 8.78 | 2.19 / 6.08 / 9.12 |
-| Dispersion, 127 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | -0.6 / 5.4% | +2.5 / 6.4% |
-| Same, 48 points from 1 to 4 THz | not known | +5.3 / 6.8% | -1.8 / 6.7% | +4.2 / 9.3% |
-| LO along a, highest (infrared 18.51 THz) | not known | 18.28 | none (no Born charges) | 19.02 |
+| | 4.4.7 | phonondb | Materials Project | own DFPT, relaxed | own DFPT, measured (proposed) |
+| --- | --- | --- | --- | --- | --- |
+| 293K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 0.999 / 0.973 | 1.045 / 1.012 | 1.118 / 1.070 | 1.102 / 1.062 | 1.093 / 1.050 |
+| 293K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.930 / 0.948 / 0.990 / 1.045 | 0.954 / 0.964 / 1.003 / 1.057 | 0.986 / 0.987 / 1.023 / 1.076 | 0.989 / 0.994 / 1.032 / 1.087 | 0.975 / 0.979 / 1.016 / 1.070 |
+| 293K, monochromatic, 0.45-0.65 / 0.65-0.9 / 0.9-1.5 / 1.5-2 nm | 0.920 / 0.964 / 0.969 / 0.945 | 0.935 / 0.977 / 0.981 / 0.956 | 0.957 / 0.996 / 0.998 / 0.971 | 0.964 / 1.005 / 1.008 / 0.982 | 0.949 / 0.989 / 0.992 / 0.966 |
+| 373K, monochromatic, same bins | 0.953 / 1.003 / 1.016 / 1.032 | 0.967 / 1.016 / 1.028 / 1.043 | 0.988 / 1.034 / 1.045 / 1.059 | 0.997 / 1.045 / 1.057 / 1.072 | 0.980 / 1.027 / 1.038 / 1.053 |
+| 523K, monochromatic, same bins | 0.834 / 0.914 / 1.000 / 1.040 | 0.846 / 0.925 / 1.011 / 1.051 | 0.862 / 0.940 / 1.026 / 1.065 | 0.870 / 0.950 / 1.038 / 1.078 | 0.856 / 0.935 / 1.021 / 1.060 |
+| 77K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 1.303 / 1.072 | 1.361 / 1.115 | 1.451 / 1.178 | 1.430 / 1.155 | 1.419 / 1.157 |
+| 77K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.685 / 0.673 / 0.743 / 0.816 | 0.698 / 0.679 / 0.748 / 0.820 | 0.714 / 0.688 / 0.755 / 0.827 | 0.709 / 0.685 / 0.753 / 0.825 | 0.708 / 0.685 / 0.753 / 0.825 |
+| Powder, 1.26 and 5.19 eV (Koester) | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 |
+| msd at 300K, Mg / F [Aa^2] (neutron 0.0047(3) / 0.0079(2), Galtier 0.0059 / 0.0083) | 0.0063 / 0.0096 | 0.0063 / 0.0091 | 0.0058 / 0.0086 | 0.0056 / 0.0088 | 0.0058 / 0.0088 |
+| msd at 52K, Mg / F [Aa^2] (neutron 0.0022(3) / 0.0037(2), Galtier 0.0027 / 0.0037) | 0.0027 / 0.0039 | 0.0027 / 0.0038 | 0.0026 / 0.0037 | 0.0025 / 0.0037 | 0.0026 / 0.0038 |
+| Cv/Cp - 1 at 54 / 62 / 80 / 115K | +10.8 / +11.1 / +9.2 / +5.4% | +7.4 / +8.1 / +7.0 / +4.0% | +1.2 / +3.1 / +3.8 / +2.3% | +2.4 / +3.1 / +2.0 / -0.8% | +3.4 / +4.8 / +4.7 / +2.6% |
+| Cv/Cp - 1 at 156 / 206 / 256 / 296K | +2.5 / +0.9 / -0.6 / -0.9% | +1.6 / +0.3 / -1.0 / -1.3% | +0.6 / -0.3 / -1.4 / -1.5% | -2.4 / -2.6 / -3.2 / -3.0% | +0.7 / -0.3 / -1.4 / -1.6% |
+| S(298.16K), J/(K mol MgF2) (Todd 57.24(29)) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.15 (-0.2%) | 55.97 (-2.2%) | 57.33 (+0.2%) |
+| Sound velocities, 8 waves (ultrasonic) | not known | -0.7 to -4.2% | -6.2 to +5.1%, [110] shear [1-10] +34% | 0.0 to +6.3%, [110] shear [1-10] +6.3% | -0.5 to +2.5%, [110] shear [1-10] +8.3% |
+| Gamma, B1g / B1u / Eg (neutron 2.68 / 6.30 / 8.77 THz) | not known | 2.45 / 5.95 / 8.67 | 2.83 / 6.95 / 8.78 | 2.19 / 6.08 / 9.12 | 2.64 / 6.06 / 8.73 |
+| Dispersion, 127 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | -0.6 / 5.4% | +2.5 / 6.4% | +2.1 / 3.6% |
+| Same, 48 points from 1 to 4 THz | not known | +5.3 / 6.8% | -1.8 / 6.7% | +4.2 / 9.3% | +1.7 / 3.6% |
+| LO along a, highest (infrared 18.51 THz) | not known | 18.28 | none (no Born charges) | 19.02 | 18.40 |
 
 The 4.4.7 curves come from an earlier version of the phonondb calculation
 and behave like it, with a little more F weight below 20 meV (msd of F
@@ -275,13 +282,14 @@ Notes on the comparison:
   of flight data (SAND) have A = 6.32(13), the monochromatic ones about
   5.8 1/(m nm) above 0.8 nm (squares of Fig. 3, scatter 5.1 to 6.3). The
   candidates are between them (Sigma/lambda at 1 nm: 4.4.7 6.15,
-  phonondb 6.07, Materials Project 5.97, own DFPT 5.91 1/(m nm)). For 50
-  mm of MgF2 at 1 nm and 293K this is a transmission of 0.735, 0.738,
-  0.742 and 0.744, against 0.729 (time of flight) and 0.74 to 0.76
-  (monochromatic). At 77K all give 0.910 to 0.912.
+  phonondb 6.07, Materials Project 5.97, own DFPT 5.91 at the relaxed and
+  6.00 at the measured cell, in 1/(m nm)). For 50 mm of MgF2 at 1 nm and
+  293K this is a transmission of 0.735, 0.738, 0.742, 0.744 and 0.741,
+  against 0.729 (time of flight) and 0.74 to 0.76 (monochromatic). At 77K
+  all give 0.910 to 0.912.
 - Thermal neutrons (time of flight, 0.1-0.3 nm): at 293K 4.4.7 is within 3%
-  of the data, phonondb 1 to 5%, the own DFPT 6 to 10% and the Materials
-  Project 7 to 12% below them. At 77K the data are 7 to 45% above all
+  of the data, phonondb 1 to 5%, the own DFPT 5 to 9% (measured cell) and
+  6 to 10% (relaxed) and the Materials Project 7 to 12% below them. At 77K the data are 7 to 45% above all
   curves. Barker et al. saw no Bragg dips and fit this part with an extra
   lambda^-4 term meant for anharmonic effects in the Debye-Waller factor.
   The cause is not clear (unresolved Bragg dips in the coarse 0.03 nm bins
@@ -306,33 +314,47 @@ Notes on the comparison:
   differ: at 300K from 0.0047 (neutron, strong extinction) to 0.0082 Aa^2
   (old X-ray film data) for Mg. The lattice dynamics of Galtier (1978,
   fitted to the measured phonons) is closest to the Materials Project
-  (Mg -1%, F +3%) and the own DFPT (Mg -5%, F +5%). For Bragg intensities
+  (Mg -1%, F +3%) and the own DFPT (measured cell Mg -2%, F +6%, relaxed
+  Mg -5%, F +5%). For Bragg intensities
   the differences between candidates are small: the powder Bragg cross
   section of the Materials Project is 0.4 to 0.9% above 4.4.7 from 3 to
   6.5 Aa at 293K, 1 to 3% from 1.5 to 3 Aa, and 3 to 9% from 0.6 to 1.5
-  Aa. The own DFPT is within 0.3% of the Materials Project there.
+  Aa. The own DFPT at the measured cell is 0.3 to 1.5% below the
+  Materials Project from 0.6 to 3 Aa, and 4 to 8% above 4.4.7 from 0.6
+  to 1 Aa.
 - Heat capacity: Cv must stay below Cp, by about 1% at 300K (Cp-Cv) and less
   below. 4.4.7 and phonondb are too soft below 150K. The Materials Project
   is 1 to 4% above Cp from 54 to 115K, still too soft, but by much less. The
-  own DFPT is 2 to 3% above Cp from 54 to 80K and 2 to 3% below it above
+  own DFPT at the measured cell is 3 to 5% above Cp from 54 to 115K and
+  as the Materials Project above 150K (+0.7 to -1.6%). At the relaxed
+  cell it is 2 to 3% above Cp from 54 to 80K and 2 to 3% below it above
   150K (too stiff there). JANAF (from Todd below 298K) gives the same
   (`thermo.svg`).
 - Sound velocities: phonondb is 1 to 4% soft in all eight waves, the
   Materials Project has the soft shear wave along [110] (2.81 km/s,
   polarised along [1-10], set by C11-C12) 34% too fast and the others
-  within -6 to +5%, the own DFPT all within 0 to +6%.
+  within -6 to +5%, the own DFPT at the measured cell within -0.5 to
+  +2.5% apart from that shear wave (+8%), at the relaxed cell all within
+  0 to +6%.
 - Dispersion (Almairac and Benoit, room temperature): the nearest branch
   is an optimistic match, but the trend is clear. phonondb is 4 to 5%
-  soft, the own DFPT 2 to 4% stiff on average (with the B1g branch 20%
-  low), the Materials Project within 1 to 2%. The lowest branch along
+  soft, the own DFPT at the relaxed cell 2 to 4% stiff on average (with
+  the B1g branch 20% low), the Materials Project within 1 to 2% on
+  average but with a larger scatter (rms 5.4%). The own DFPT at the
+  measured cell is 2% soft on average with the smallest scatter (rms
+  3.6%, 1.7% soft and rms 3.6% from 1 to 4 THz). The lowest branch along
   Gamma-M (Sigma3, the [110] shear wave) is above the measured points in
   the Materials Project, as its sound velocity.
 - Own DFPT: at its relaxed volume (2.5% below the measured one) the modes
   above 8 THz are 1 to 7% stiff and the soft B1g mode (2.19 THz, measured
   2.68 to 2.76) 20% low: the B1g mode of rutile-type crystals softens under
   compression. Its Cv is thus 2 to 3% above Cp at 54 to 80K and 2 to 3%
-  below it above 150K, where Cv should be about 1% below. Phonons at the
-  measured volume may fix much of this (not done).
+  below it above 150K, where Cv should be about 1% below. At the measured
+  cell (with the LDA at -26 kbar) B1g is at 2.64 THz, the modes above 8
+  THz drop by 1 to 6% (Eg 8.73, B2g 15.02, highest LO 18.40 THz, against
+  8.85, 15.45 and 18.51 measured), Cv above 150K is +0.7 to -1.6% of Cp
+  (Cp-Cv is about 1% at 300K), and S(298K) is +0.2%. Cv from 54 to 115K rises to 3
+  to 5% above Cp: the low modes are now slightly too soft.
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -359,41 +381,47 @@ the inelastic part changes by 1 to 3%:
 
 ### Choice
 
-No candidate is within the uncertainties everywhere. The Materials
-Project and the own DFPT are close. The Materials Project is the least
-bad (entropy, dispersion, 373 and 523K), and proposed:
+No candidate is within the uncertainties everywhere. The own DFPT at the
+measured cell is proposed:
 
-- Cross sections: at 293K the time of flight data are 3 to 8% above the
-  monochromatic ones. From 0.65 to 1.5 nm all candidates are between them
-  or within 1% of them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above
-  them. From 0.3 to 0.65 nm all are above both, the Materials Project
-  and the own DFPT by 1 to 4%, 4.4.7 by 5 to 8%. At 373K 4.4.7 is closest (within 5%), the Materials
-  Project within 6%, the own DFPT 7%. At 77K and 523K all are off alike
-  (incoherent approximation, harmonic model). So the cross sections
-  hardly pick a candidate. Bragg intensities differ by under 1% above 3
-  Aa, and by up to 9% from 0.6 to 1.5 Aa (4.4.7 against the others).
+- Cross sections, what matters most for lenses, prisms and windows: at
+  293K the time of flight data are 3 to 8% above the monochromatic ones.
+  From 0.65 to 1.5 nm all candidates are between them or within 1% of
+  them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above them. From 0.3
+  to 0.65 nm all are above both, the own DFPT and the Materials Project
+  by 1 to 5%, 4.4.7 by 5 to 8%. At 373K 4.4.7 is closest (within 5%), the
+  others within 4 to 7%. At 77K and 523K all are off alike (incoherent
+  approximation, harmonic model). The proposed file and the Materials
+  Project are within 1% of each other above 0.3 nm (2% below), so the
+  cross sections do not pick between them. Bragg intensities differ by under 1.5%
+  between them, and by up to 8% from 0.6 to 1.5 Aa against 4.4.7.
+- Displacements: both within the scatter of the measurements, close to
+  the lattice dynamics of Galtier (Mg -2 and -1%, F +6 and +3%).
+- Phonons: the own DFPT at the measured cell fits the measured dispersion
+  best (rms 3.6% against 5.4 to 6.4%), gets the B1g mode, the sound
+  velocities (the [110] shear wave 8% fast, the Materials Project 34%)
+  and the LO-TO splitting, which the Materials Project lacks.
 - Heat capacity, where the data are accurate (0.3%): none is within
-  that. Cv/Cp-1 from 54 to 296K: Materials Project +3.9 to -1.5%, own
-  DFPT +3.1 to -3.2% (too low above 150K, where Cp-Cv is under 1%),
-  phonondb +8.1 to -1.3%, 4.4.7 +11.1 to -0.9%. S(298K), within 0.5%:
-  Materials Project -0.2%, own DFPT -2.2%, phonondb +1.4%, 4.4.7 +2.6%.
-- Phonons: the Materials Project fits the dispersion best on average
-  (-0.6%, rms 5.4%). Against it: no LO-TO splitting and the soft [110]
-  shear wave 34% fast (the lowest Gamma-M branch above the measured
-  points), where the own DFPT is within 6%.
+  that. Cv/Cp-1 from 54 to 115K: Materials Project +1.2 to +3.9%, own
+  DFPT at the measured cell +2.6 to +5.1%, phonondb +4.0 to +8.1%, 4.4.7
+  +5.4 to +11.1%. Above 150K the Materials Project and the proposed file
+  agree (+0.7 to -1.6%). S(298K), within 0.5%: proposed +0.2%, Materials
+  Project -0.2%. The Materials Project is better here by 1 to 2% from 54
+  to 115K, the one point against the proposed file.
 - Shared by all: 25 to 32% too much at 77K above 0.3 nm (incoherent
-  approximation, incoherent cross section of Mg or absorption), one uij shape at
-  all temperatures, and no anharmonicity (523K).
+  approximation, incoherent cross section of Mg or absorption), one uij
+  shape at all temperatures, and no anharmonicity (523K).
 
-Splicing is not needed. Phonons of the own DFPT at the measured volume may
-beat all candidates (stiffer B1g, softer high modes), at about 2 more hours
-of DFPT.
+Splicing is not needed.
 
 ## Own calculation
 
-The phonons of `output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat` come from
-`scripts/dft.py` (slow script, about 2 hours on 4 cores), run with
-`ncdataprep run MgF2_sg136_MagnesiumFlouride --full`:
+Two DFPT calculations, the same but for the cell. The phonons of the
+proposed `output/MgF2_sg136_MagnesiumFlouride.ncmat` come from
+`scripts/dft_measured.py` (at the measured cell), those of
+`output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat` from `scripts/dft.py`
+(at the relaxed cell). Both are slow scripts, about 2 hours each on 4
+cores, run with `ncdataprep run MgF2_sg136_MagnesiumFlouride --full`:
 
 - Code: Quantum ESPRESSO 7.6 (pw.x, ph.x, q2r.x, ld1.x, conda-forge build,
   versions in `output/tools_dft.lock`), and phonopy for the analysis.
@@ -443,12 +471,24 @@ The phonons of `output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat` come from
   have taken about a day.
 - Analysis: as for the other candidates (`scripts/phonons.py`), giving
   `output/vdos_dfpt.txt` and `output/dfpt.json`.
+- At the measured cell (`scripts/dft_measured.py`, same pseudopotentials,
+  cutoffs and grids): the cell of the data file (a = 4.6213, c = 3.0519
+  Aa), where the LDA gives a pressure of -26.1 kbar (at 400 Ry), with the
+  position of F relaxed there at fixed cell (relax, 400 Ry): x = 0.30317
+  (measured 0.3028 and 0.30293). DFPT at 150 Ry as above: dielectric
+  tensor 2.011 and 2.044, no imaginary modes. A direct DFPT at A gives
+  frequencies within 0.9% (at most 0.068 THz) of the interpolated ones.
+  Outputs: `output/vdos_dfpt_measured.txt`, `output/dfpt_measured.json`
+  and `output/dfpt_measured_fc.tar.xz`. Calculating phonons at the
+  measured volume instead of the relaxed one is a common way to correct
+  the overbinding of the LDA (here 2.5% in volume): the bonds then have
+  their measured lengths, at the cost of a residual pressure.
 
 ## Validation
 
 `results/datalib/validation/MgF2_sg136_MagnesiumFlouride.toml` (new, for
-the proposed file), with the phonondb and own DFPT files as extra data
-files:
+the proposed file), with the Materials Project, phonondb and own DFPT
+(relaxed cell) files as extra data files:
 
 - total_xs, single crystals, time of flight (Barker et al. 2008, Fig. 2,
   293 and 77K, `bragg=0` curves). Nothing left out.
@@ -472,11 +512,12 @@ files:
   the data file.
 - dispersion: Almairac and Benoit 1974 (Fig. 4, room temperature,
   digitised, without its points at Gamma) against the branches of the
-  Materials Project and of phonondb. At Gamma the infrared and neutron
+  own DFPT at the measured cell, the Materials Project and phonondb. At Gamma the infrared and neutron
   frequencies of Table 4, the Raman ones of Porto et al. 1967 (Table I,
   in 1/cm, not as quoted in Table 4), and the ultrasonic sound velocities of
   Table 5 (Aleksandrov et al. 1969; the neutron omega/q of the table are
-  left out). The own DFPT branches are compared in this README only.
+  left out). The branches of the own DFPT at the relaxed cell are
+  compared in this README only.
 
 ## Digitising
 

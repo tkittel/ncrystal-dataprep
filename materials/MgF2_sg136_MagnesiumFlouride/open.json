@@ -1,8 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "MgF2: replace the VDOS curves of 4.4.7 (phonondb 2018 with OCLIMAX) by those of the Materials Project force constants (output/MgF2_sg136_MagnesiumFlouride.ncmat)? For: harmonic Cv/Cp-1 against Todd 1949 +1.2% at 54K, +3.9% at 71K, +2.3% at 115K, -1.5% at 296K (4.4.7: +10.8%, +10.4%, +5.4%, -0.9%), S(298K) -0.2% (4.4.7 +2.6%), measured dispersion (Almairac and Benoit 1974) -0.6% on average (rms 5.4%), single crystal cross sections of Barker et al. 2008 at 293K from 0.3 to 0.65 nm 1 to 4% high (4.4.7 5 to 8%), at 0.65 to 2 nm similar. Against: no LO-TO splitting, the [110] shear wave 34% fast, cross sections at 373K up to 6% low above 1 nm (4.4.7 up to 3%), and at 293K 7 to 12% low at 0.1 to 0.3 nm (4.4.7 within 3%). The changelog in material.toml includes the change. If no, its VDOS part goes.",
-  "MgF2: the own DFPT (LDA, output/MgF2_sg136_MagnesiumFlouride_dfpt.ncmat) is close to the Materials Project in cross sections and has the best sound velocities (0 to +6%) and LO-TO splitting, but at its relaxed volume (2.5% small) its B1g mode is 20% low, its modes above 8 THz 1 to 7% high, Cv 2 to 3% below Cp above 150K and S(298K) 2.2% low. Should it be repeated at the measured volume (about 2 hours on 4 cores), which may make it the best candidate?",
   "MgF2: the uij shapes are those of phonondb at 293K in all files. The neutron uij at 52K (Vidal-Valat et al. 1979) are much rounder (F anisotropy 0.43 against 0.91). Is one shape at all temperatures acceptable for now, as a limitation of the format?",
   "MgF2: rename the file to MgF2_sg136_MagnesiumFluoride.ncmat (with the old name as an alias)?"
  ]

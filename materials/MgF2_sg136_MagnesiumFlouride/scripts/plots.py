@@ -43,11 +43,13 @@ from ncdataprep import compare, matutils, plots, review
 
 elements = ( 'Mg', 'F' )
 OLD = compare.old( 'phonondb 2018 and OCLIMAX (Ramic)' )
-NEW = compare.proposed( 'Materials Project mp-1249 (pheasy)' )
+NEW = compare.proposed( 'own DFPT (LDA), measured cell' )
+MP = compare.candidate( 'Materials Project mp-1249 (pheasy)' )
 PDB = compare.candidate( 'phonondb mp-1249 (PBEsol)' )
-DFPT = compare.candidate( 'own DFPT (LDA)' )
+DFPT = compare.candidate( 'own DFPT (LDA), relaxed cell' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_dfpt = fn.replace( '.ncmat', '_dfpt.ncmat' )
+fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 cifs = ( ( 'COD 9007434 (Baur 1956)', 'cod_9007434.cif' ),
          ( 'COD 9009075 (Wyckoff 1963)', 'cod_9009075.cif' ),
          ( 'COD 1526229 (Haines et al. 2001, 1.7 GPa)', 'cod_1526229.cif' ),
@@ -86,7 +88,13 @@ def out( f ):
 def dyn():
     # (label, file) of the VDOS candidates.
     return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( NEW, out( fn ) ),
-             ( PDB, out( fn_pdb ) ), ( DFPT, out( fn_dfpt ) ) )
+             ( MP, out( fn_mp ) ), ( PDB, out( fn_pdb ) ),
+             ( DFPT, out( fn_dfpt ) ) )
+
+def dfpt_keys():
+    # Keys of the own DFPT results (output/<key>.json): at the measured cell
+    # (proposed) and at the relaxed one.
+    return ( 'dfpt_measured', 'dfpt' )
 
 def rows( f ):
     # Rows (dicts) of a CSV file of input/ (comments left out).
@@ -167,9 +175,10 @@ def model_uij( t ):
 def sound_vs( key ):
     # [(propagation, polarisation, ultrasonic velocity (km/s), calculated /
     # measured - 1)] of Table 5 of Almairac and Benoit (1974) against the
-    # force constants of key (output/phonons.json, or dfpt for dfpt.json).
-    res = ( json.loads( out( 'dfpt.json' ).read_text() ) if key == 'dfpt'
-            else review.phonopy_results( key ) )
+    # force constants of key (output/phonons.json, or output/<key>.json for
+    # the own DFPT).
+    res = ( json.loads( out( f'{key}.json' ).read_text() )
+            if key in dfpt_keys() else review.phonopy_results( key ) )
     vs = []
     for r, s in zip( rows( 'almairac1974_table5.csv' ), res['sound'],
                      strict = True ):
@@ -458,7 +467,8 @@ def zone_centre():
     # (1974, Tables 4 and 5), printed.
     t4 = rows( 'almairac1974_table4.csv' )
     res = { k : review.phonopy_results( k ) for k in ( 'phonondb', 'mp' ) }
-    res['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )
+    for k in dfpt_keys():
+        res[k] = json.loads( out( f'{k}.json' ).read_text() )
     meas = {}
     for r in t4:
         v = [ r[k] for k in ( 'Raman (Porto et al 1967)',
@@ -492,7 +502,8 @@ def calc_bands():
     # {key: bands} of the calculations (output/phonons.json, dfpt.json).
     res = { k : review.phonopy_results( k )['bands']
             for k in ( 'phonondb', 'mp' ) }
-    res['dfpt'] = json.loads( out( 'dfpt.json' ).read_text() )['bands']
+    for k in dfpt_keys():
+        res[k] = json.loads( out( f'{k}.json' ).read_text() )['bands']
     return res
 
 def plot_dispersion():
@@ -503,11 +514,12 @@ def plot_dispersion():
     plt = plots.plt()
     meas = dispersion()
     calc = calc_bands()
-    lbl = { 'phonondb' : PDB, 'mp' : NEW, 'dfpt' : DFPT }
+    lbl = { 'phonondb' : PDB, 'mp' : MP, 'dfpt' : DFPT,
+            'dfpt_measured' : NEW }
     fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.2 ), sharey = True,
                              layout = 'constrained' )
-    four = ( OLD, NEW, PDB, DFPT )
-    sts = dict( zip( four, compare.styles( four ), strict = True ) )
+    lbls = tuple( lb for lb, _ in dyn() )
+    sts = dict( zip( lbls, compare.styles( lbls ), strict = True ) )
     for ax, dn in zip( axs, directions, strict = True ):
         for k, b in calc.items():
             st = sts[lbl[k]]
@@ -533,7 +545,7 @@ def plot_dispersion():
     calc_lines = [ h for h in axs[0].get_lines()
                    if h.get_label() in lbl.values() ]
     fig.legend( calc_lines, [ h.get_label() for h in calc_lines ],
-                loc = 'outside upper center', ncols = 3, frameon = False,
+                loc = 'outside upper center', ncols = 4, frameon = False,
                 fontsize = 7 )
     axs[0].set_ylabel( 'Frequency [THz]' )
     axs[0].set_ylim( 0, 21 )
@@ -564,20 +576,30 @@ def summary():
     review.summary( [ ( 'old file (NCrystal stdlib)', inp( fn ) ),
                       *( ( lbl, f ) for lbl, f in dyn() ) ], elements )
     review.phonopy_summary( ( 'phonondb', 'mp' ) )
-    d = json.loads( out( 'dfpt.json' ).read_text() )
-    print( 'own DFPT: cell', d['cell'], 'check at A (direct, '
-           'interpolated):', d['check_A'] )
+    for k in dfpt_keys():
+        d = json.loads( out( f'{k}.json' ).read_text() )
+        print( f'own DFPT ({k}): cell', d['cell'], 'pressure (kbar)',
+               d['dft'].get( 'pressure_kbar', 0 ), 'atoms',
+               d['dft']['atoms'], 'check at A (direct, interpolated):',
+               d['check_A'] )
 
 bands_d2 = { k : max( review.phonopy_results( k )['bands'][dn]
                       ['max_second_difference'] for dn in directions )
              for k in ( 'phonondb', 'mp' ) }
+bands_d2['dfpt_measured'] = max(
+    b['max_second_difference'] for b in json.loads(
+        out( 'dfpt_measured.json' ).read_text() )['bands'].values() )
 
 # Numbers for the comments of the validation plots: sound velocities of
-# the Materials Project and phonondb against the ultrasonic ones, and uij at
-# 52 and 300K of the proposed file and of Vidal-Valat et al. (1979).
-sv_mp = sound_vs( 'mp' )
-sv_soft = next( x for x in sv_mp if x[:2] == ( '[110]', '[1-10]' ) )
-sv_mp_rest = [ x[3] for x in sv_mp if x is not sv_soft ]
+# the proposed file, the Materials Project and phonondb against the
+# ultrasonic ones, and uij at 52 and 300K of the proposed file and of
+# Vidal-Valat et al. (1979).
+def soft_wave( vs ):
+    return next( x for x in vs if x[:2] == ( '[110]', '[1-10]' ) )
+sv_new = sound_vs( 'dfpt_measured' )
+sv_soft = soft_wave( sv_new )
+sv_new_rest = [ x[3] for x in sv_new if x is not sv_soft ]
+sv_mp_soft = soft_wave( sound_vs( 'mp' ) )[3]
 sv_pdb = [ x[3] for x in sound_vs( 'phonondb' ) ]
 assert max( sv_pdb ) < 0
 vectors = ', '.join( f'"{d}" = {v}'
@@ -628,6 +650,18 @@ validation = f"""\
 # sound velocities.
 
 [[datafile]]
+file = "{fn_mp}"
+label = "Materials Project"
+reason = "VDOS from the force constants of the Materials Project (PBE, \
+pheasy, mp-1249, no Born charges). Its single crystal cross sections and \
+displacements are within 1 to 3% of those of {fn}, and its heat capacity \
+is closer to the measured one from 54 to 115K (1 to 4% above it, against \
+3 to 5%), but it fits the measured dispersion less well (rms 5.4% against \
+3.6%), its shear wave along [110] is {sv_mp_soft:.0%} too fast, and it has \
+no splitting of the longitudinal optical modes."
+extra = true
+
+[[datafile]]
 file = "{fn_pdb}"
 label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, \
@@ -639,16 +673,12 @@ extra = true
 
 [[datafile]]
 file = "{fn_dfpt}"
-label = "DFPT (LDA)"
-reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with \
-the non-analytic term), for comparison: its sound velocities are within \
-0 to 6% of the measured ones (the soft shear wave along [110] 6% fast, \
-in {fn} 34%), but at its relaxed volume, 2.5% below \
-the measured one, the soft B1g mode is 20% low, the next two 4 to 5% low \
-and the modes above 8 THz 1 to 7% high, so its heat capacity is 2 to 3% \
-above the measured one from 54 to 80K and 2 to 3% below it above 150K, \
-and its entropy at 298K is 2.2% low. Its cross sections and \
-displacements are close to those of {fn}."
+label = "DFPT (LDA), relaxed cell"
+reason = "VDOS from the same DFPT calculation as {fn}, but at the cell \
+relaxed with the LDA, with a volume 2.5% below the measured one: there \
+the soft B1g mode is 20% low and the modes above 8 THz are 1 to 7% high, \
+so the heat capacity is 2 to 3% below the measured one above 150K and \
+the entropy at 298K 2.2% low."
 extra = true
 
 [[plot]]
@@ -864,17 +894,19 @@ title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
 direction_vectors = {{ {vectors} }}
 comment = "Measured at room temperature, against the branches of the \
-calculations behind the phonon spectra of {fn} \
-(Materials Project) and of {fn_pdb} (phonondb). xi is along \
-(xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the \
-tetragonal cell. At the zone centre: Raman, infrared and neutron \
-frequencies, the infrared ones with the longitudinal optical modes (up to \
-18.75 THz), which the Materials Project lacks (no Born charges). Lines from \
-the zone centre: ultrasonic sound velocities. The Materials Project gives \
-them within {min( sv_mp_rest ):+.0%} to {max( sv_mp_rest ):+.0%}, apart \
-from the shear wave along [110] polarised along [1-10] ({sv_soft[2]:.2f} \
-km/s), {sv_soft[3]:.0%} too fast, and phonondb \
-{-100 * max( sv_pdb ):.0f} to {-100 * min( sv_pdb ):.0f}% too slow."
+calculations behind the phonon spectra of {fn} (own DFPT \
+at the measured cell), {fn_mp} (Materials Project) and \
+{fn_pdb} (phonondb). xi is along (xi,xi,0), (xi,0,0) and \
+(0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone \
+centre: Raman, infrared and neutron frequencies, the infrared ones with \
+the longitudinal optical modes (up to 18.75 THz), which the Materials \
+Project lacks (no Born charges). Lines from the zone centre: ultrasonic \
+sound velocities. The calculation of {fn} gives them within \
+{min( sv_new_rest ):+.0%} to {max( sv_new_rest ):+.0%}, apart from the \
+shear wave along [110] polarised along [1-10] ({sv_soft[2]:.2f} km/s), \
+{sv_soft[3]:.0%} too fast (the Materials Project {sv_mp_soft:.0%}), and \
+phonondb {-100 * max( sv_pdb ):.0f} to {-100 * min( sv_pdb ):.0f}% too \
+slow."
 
 [[plot.data]]
 literature = "almairac1974_mgf2"
@@ -886,12 +918,21 @@ literature = "porto1967_mgf2"
 literature = "almairac1974_mgf2_sound"
 
 [[plot.data]]
+literature = "ncrystal_dataprep_dfpt_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through \
+crossings by eigenvector overlap: the largest second difference along a \
+branch is {bands_d2['dfpt_measured']:.2f} THz, and the curves were checked \
+by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
 literature = "materialsproject_mp1249_mgf2"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
 crossings by eigenvector overlap: the largest second difference along a \
 branch is {bands_d2['mp']:.2f} THz, and the curves were checked by eye."
-vdos_of_cfg = ""
+vdos_of_datafile = "{fn_mp}"
 
 [[plot.data]]
 literature = "togo_phonondb_mp1249_mgf2"
@@ -906,6 +947,12 @@ vdos_of_datafile = "{fn_pdb}"
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title,
              'publication' : publication, 'year' : year, 'doi' : doi }
+
+OWN = { 'authors' : [ 'NCrystal developers' ], 'title' : 'Phonons of MgF2,'
+        f' DFPT calculation for {fn}', 'publication' : 'ncrystal-dataprep'
+        ' (materials/MgF2_sg136_MagnesiumFlouride)', 'year' : 2026,
+        'url' : 'https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/'
+        'materials/MgF2_sg136_MagnesiumFlouride/README.md#own-calculation' }
 
 VV = ref( [ 'G.Vidal-Valat', 'J.-P.Vidal', 'C.M.E.Zeyen',
             'K.Kurki-Suonio' ], 'Neutron diffraction study of magnesium'
@@ -1016,8 +1063,8 @@ def export_dispersion():
     # Literature data for the dispersion plot: the points of Almairac and
     # Benoit (Fig. 4: one series per direction and representation, without
     # those at Gamma, Table 4: one series per representation and method at
-    # Gamma) and the branches of phonondb and of the Materials Project (one
-    # series per branch).
+    # Gamma) and the branches of the own DFPT at the measured cell, of
+    # phonondb and of the Materials Project (one series per branch).
     series = []
     n = unsure = 0
     for dn, allpts in dispersion().items():
@@ -1086,19 +1133,33 @@ def export_dispersion():
               ' non-analytic term, so the longitudinal optical modes near'
               ' Gamma are too low), entry mp-1249,'
               ' https://www.materialsproject.org/materials/mp-1249, the same'
-              f' calculation as the phonon spectra of {fn}',
+              f' calculation as the phonon spectra of {fn_mp}',
               'https://next-gen.materialsproject.org/about/terms' ) ):
-        series = [ { 'direction' : dn, 'xi' : b['xi'],
-                     'frequency_THz' : [ x + 0.0 for x in f ] }
-                   for dn, b in review.phonopy_results( key )['bands'].items()
-                   for f in b['branches'] ]
-        compare.export_literature(
-            ident, reference, origin + ', along (xi,xi,0) (Gamma-M), (xi,0,0)'
-            ' (Gamma-X) and (0,0,xi) (Gamma-Z) as Almairac and Benoit 1974,'
-            ' xi in steps of 0.01, one series per branch, followed through'
-            ' crossings by the overlap of the eigenvectors at neighbouring'
-            ' wave vectors.', 'dispersion', series, terms = 'CC-BY-4.0',
-            stated_at = stated_at, calculated = True )
+        export_bands( review.phonopy_results( key )['bands'], ident,
+                      reference, origin, 'CC-BY-4.0', stated_at )
+    d = json.loads( out( 'dfpt_measured.json' ).read_text() )
+    export_bands(
+        d['bands'], 'ncrystal_dataprep_dfpt_mgf2', OWN,
+        'Phonon branches of MgF2 calculated with phonopy from the force'
+        ' constants of a DFPT calculation (Quantum ESPRESSO, LDA,'
+        ' norm-conserving pseudopotentials, with the non-analytic term from'
+        ' the calculated Born charges and dielectric tensor) at the measured'
+        f' cell (a = {d["cell"][0]:.4f}, c = {d["cell"][2]:.4f} Aa), the'
+        f' calculation behind the phonon spectra of {fn}. How it was done:'
+        ' the section Own calculation of the reference', 'Apache-2.0',
+        'https://github.com/tkittel/ncrystal-dataprep' )
+
+def export_bands( bands, ident, reference, origin, terms, stated_at ):
+    series = [ { 'direction' : dn, 'xi' : b['xi'],
+                 'frequency_THz' : [ x + 0.0 for x in f ] }
+               for dn, b in bands.items() for f in b['branches'] ]
+    compare.export_literature(
+        ident, reference, origin + ', along (xi,xi,0) (Gamma-M), (xi,0,0)'
+        ' (Gamma-X) and (0,0,xi) (Gamma-Z) as Almairac and Benoit 1974,'
+        ' xi in steps of 0.01, one series per branch, followed through'
+        ' crossings by the overlap of the eigenvectors at neighbouring'
+        ' wave vectors.', 'dispersion', series, terms = terms,
+        stated_at = stated_at, calculated = True )
 
 def porto():
     # {representation: wavenumber (1/cm)} of MgF2 of Porto et al. (1967,
@@ -1217,6 +1278,7 @@ def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, measured data and the other data files.
     compare.export_validation( fn, validation )
+    compare.export_datafile( fn_mp )
     compare.export_datafile( fn_pdb )
     compare.export_datafile( fn_dfpt )
     todd_ref = ref( [ 'S.S.Todd' ], 'Heat capacities at low temperatures'

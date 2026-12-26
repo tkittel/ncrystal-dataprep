@@ -186,16 +186,12 @@ def check_A( r, ph ):
              'interpolated' : [ round( float( v ), 4 ) for v in
                                 sorted( ph.qpoints.frequencies[0] ) ] }
 
-def main():
-    pp = pseudos()
-    a, c, x = CELL
-    rel = qe.Run( 'MgF2_sg136_MagnesiumFlouride', cell = np.diag( [ a, a, c ] ),
-                  pseudos = pp, atoms = atoms( x ), kpts = KGRID,
-                  system = { 'ecutwfc' : ECUT } )
-    rel.relax()
-    r = qe.Run( 'MgF2_sg136_MagnesiumFlouride_ph', cell = rel.cell,
-                pseudos = pp, atoms = relaxed_atoms( rel.dir ), kpts = KGRID,
-                system = { 'ecutwfc' : ECUT_PH } )
+def dfpt( name, cell, atms, tag = '', extra = None ):
+    # DFPT on QGRID for the cell (vectors, Aa) and atoms given, analysed as
+    # the other candidates. Writes output/dfpt{tag}.json, vdos_dfpt{tag}.txt
+    # and dfpt{tag}_fc.tar.xz.
+    r = qe.Run( name, cell = cell, pseudos = pseudos(), atoms = atms,
+                kpts = KGRID, system = { 'ecutwfc' : ECUT_PH } )
     r.dfpt( QGRID )
     q2r_without_nac( r.dir )
     ph, nac = load( r.dir, QGRID )
@@ -209,12 +205,13 @@ def main():
     res['bands'] = bands( ph )
     res['check_A'] = check_A( r, ph )
     out = matutils.subdir( 'output', create = True )
-    with tarfile.open( out / 'dfpt_fc.tar.xz', 'w:xz' ) as tf:
-        for f, name in ( ( 'x.fc', 'x.fc' ), ( 'nonac/x.fc', 'x_nonac.fc' ),
-                         ( 'scf.in', 'scf.in' ) ):
-            tf.add( r.dir / f, arcname = name )
-    phonons.write_curves( out / 'vdos_dfpt.txt', res,
-                          'MgF2, own DFPT (Quantum ESPRESSO, LDA)' )
+    with tarfile.open( out / f'dfpt{tag}_fc.tar.xz', 'w:xz' ) as tf:
+        for f, n in ( ( 'x.fc', 'x.fc' ), ( 'nonac/x.fc', 'x_nonac.fc' ),
+                      ( 'scf.in', 'scf.in' ) ):
+            tf.add( r.dir / f, arcname = n )
+    what = ' at the measured cell' if tag else ''
+    phonons.write_curves( out / f'vdos_dfpt{tag}.txt', res,
+                          f'MgF2, own DFPT (Quantum ESPRESSO, LDA){what}' )
     del res['curves']
     res['dft'] = {
         'code' : f'Quantum ESPRESSO {r.version}', 'functional' : 'LDA (PZ)',
@@ -226,9 +223,20 @@ def main():
         'atoms' : [ [ e, *( round( v, 6 ) for v in p ) ]
                     for e, *p in r.atoms ],
         'epsilon_inf' : np.round( nac.epsilon, 4 ).tolist(),
-        'born' : np.round( nac.borns, 4 ).tolist() }
-    ( out / 'dfpt.json' ).write_text( json.dumps( res, indent = 1 ) + '\n' )
-    matutils.record_versions( out, tools = True )
+        'born' : np.round( nac.borns, 4 ).tolist(), **( extra or {} ) }
+    ( out / f'dfpt{tag}.json' ).write_text( json.dumps( res, indent = 1 )
+                                            + '\n' )
+
+def main():
+    # At the cell and positions relaxed with ECUT.
+    a, c, x = CELL
+    rel = qe.Run( 'MgF2_sg136_MagnesiumFlouride', cell = np.diag( [ a, a, c ] ),
+                  pseudos = pseudos(), atoms = atoms( x ), kpts = KGRID,
+                  system = { 'ecutwfc' : ECUT } )
+    rel.relax()
+    dfpt( 'MgF2_sg136_MagnesiumFlouride_ph', rel.cell,
+          relaxed_atoms( rel.dir ) )
+    matutils.record_versions( matutils.subdir( 'output' ), tools = True )
 
 if __name__ == '__main__':
     main()

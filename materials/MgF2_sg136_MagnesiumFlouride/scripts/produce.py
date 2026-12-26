@@ -26,8 +26,10 @@
 # (1971, COD 9007534) with c=3.0519 instead of its 3.0159 (a misprint),
 # VDOS curves of the earlier file, and shapes of the displacements (uij)
 # from phonondb (scripts/phonons.py). Also output/ with the proposed
-# dynamics (VDOS curves of the Materials Project) and, for comparisons
-# only, those of phonondb and of the own DFPT (scripts/dft.py).
+# dynamics (VDOS curves of the own DFPT at the measured cell,
+# scripts/dft_measured.py) and, for comparisons only, those of the
+# Materials Project, of phonondb and of the own DFPT at the relaxed cell
+# (scripts/dft.py).
 
 import csv
 import json
@@ -125,6 +127,21 @@ Their harmonic heat capacity differs from the measured one [CP] by
 {s298:+.1%}. The mean squared displacements at 300K are {mmg}Aa^2 (Mg) and
 {mf}Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047
 (Mg) and 0.0079Aa^2 (F) [VV].
+"""
+
+dyn_dfpt_measured = """\
+WRAP The VDOS curves were calculated for NCrystal with Phonopy [PHONOPY] from
+Density Functional Perturbation Theory (DFPT) as implemented in Quantum
+ESPRESSO {qe}, with the LDA functional and norm-conserving pseudopotentials,
+at the measured cell of this file (where the LDA gives a pressure of
+{p:.0f} kbar), with the position of F relaxed there (x={x:.4f}, cutoff
+{ecut:g} Ry) and {ecut_ph:g} Ry for the phonons, with a {k} k-point mesh,
+force constants from a {q} q-point grid, and the non-analytic term from the
+calculated Born charges and dielectric tensor. Their harmonic heat capacity
+differs from the measured one [CP] by {c60:+.1%} at 60K and {c100:+.1%} at
+100K, and their entropy at 298K by {s298:+.1%}. The mean squared
+displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while neutron
+diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
 """
 
 references = {
@@ -226,16 +243,20 @@ def wrapped( t ):
             for par in t.split( '\n\n' ) ]
     return '\n\n'.join( out ) + ( '\n' if t.endswith( '\n' ) else '' )
 
-def dfpt_settings():
-    # Settings and results of the own DFPT (output/dfpt.json) for dyn_dfpt.
-    d = json.loads( ( matutils.subdir( 'output' ) / 'dfpt.json'
+def dfpt_settings( tag = '' ):
+    # Settings and results of an own DFPT (output/dfpt{tag}.json) for
+    # dyn_dfpt and dyn_dfpt_measured.
+    d = json.loads( ( matutils.subdir( 'output' ) / f'dfpt{tag}.json'
                      ).read_text() )['dft']
     v0 = cell['a']**2 * cell['c']
-    return { 'qe' : d['code'].split()[-1], 'ecut' : d['ecutwfc_ry'],
-             'ecut_ph' : d['ecutwfc_dfpt_ry'],
-             'vrel' : 1 - d['volume_aa3'] / v0,
-             'k' : 'x'.join( str( n ) for n in d['kgrid'] ),
-             'q' : 'x'.join( str( n ) for n in d['qgrid'] ) }
+    res = { 'qe' : d['code'].split()[-1], 'ecut' : d['ecutwfc_ry'],
+            'ecut_ph' : d['ecutwfc_dfpt_ry'],
+            'vrel' : 1 - d['volume_aa3'] / v0,
+            'k' : 'x'.join( str( n ) for n in d['kgrid'] ),
+            'q' : 'x'.join( str( n ) for n in d['qgrid'] ) }
+    if tag:
+        res.update( p = d['pressure_kbar'], x = d['atoms'][2][1] )
+    return res
 
 def write( c, dyn, filename, where, **kw ):
     m = review.msd( review.with_curves( composer( '' ), c ), 300 )
@@ -248,7 +269,10 @@ def write( c, dyn, filename, where, **kw ):
 def main():
     old = review.old_curves( matutils.subdir( 'input' ) / fn )
     write( old, dyn_old, fn, 'results' )
-    write( curves( 'mp' ), dyn_mp, fn, 'output' )
+    write( curves( 'dfpt_measured' ), dyn_dfpt_measured, fn, 'output',
+           **dfpt_settings( '_measured' ) )
+    write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
+           'output' )
     write( curves( 'phonondb' ), dyn_phonondb,
            fn.replace( '.ncmat', '_phonondb.ncmat' ), 'output' )
     write( curves( 'dfpt' ), dyn_dfpt, fn.replace( '.ncmat', '_dfpt.ncmat' ),

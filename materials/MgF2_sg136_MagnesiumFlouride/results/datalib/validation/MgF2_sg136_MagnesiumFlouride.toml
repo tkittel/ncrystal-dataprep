@@ -1,7 +1,7 @@
 summary = """
-Magnesium fluoride (MgF2, tetragonal, SG-136), stable up to its melting point at 1536K. The structure is the X-ray refinement of Baur and Khan (1971), with c=3.0519Aa (their Table 1 misprints it as 3.0159Aa). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-1249), which agree with neutron diffraction at 300K. The VDOS curves come from the force constants of the Materials Project (mp-1249, PBE), without LO-TO splitting.
+Magnesium fluoride (MgF2, tetragonal, SG-136), stable up to its melting point at 1536K. The structure is the X-ray refinement of Baur and Khan (1971), with c=3.0519Aa (their Table 1 misprints it as 3.0159Aa). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-1249), which agree with neutron diffraction at 300K. The VDOS curves come from our own DFPT calculation (LDA) at the measured cell.
 
-Their heat capacity is 1 to 4% above the measured one from 54 to 115K, the entropy at 298K within 0.2%. At room temperature the single crystal cross section for cold neutrons is within 4% of monochromatic data and up to 7% below time of flight data. At 77K it is 25 to 32% too high above 0.3nm, more than the incoherent approximation can explain: the incoherent cross section of Mg or the absorption may be too high. Displacements are above neutron diffraction values (Mg 24%, F 8%), close to lattice dynamics fitted to measured phonons.
+It fits the measured dispersion within 3.6% (rms), with the LO-TO splitting, and the entropy at 298K within 0.2%. Its heat capacity is 3 to 5% above the measured one from 54 to 115K. At room temperature the single crystal cross section for cold neutrons is within 5% of monochromatic data and up to 7% below time of flight data. At 77K it is 25 to 32% too high above 0.3nm, more than the incoherent approximation can explain: the incoherent cross section of Mg or the absorption may be too high.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,6 +12,12 @@ summary_ncrystal = "4.4.7"
 # sound velocities.
 
 [[datafile]]
+file = "MgF2_sg136_MagnesiumFlouride_mp.ncmat"
+label = "Materials Project"
+reason = "VDOS from the force constants of the Materials Project (PBE, pheasy, mp-1249, no Born charges). Its single crystal cross sections and displacements are within 1 to 3% of those of MgF2_sg136_MagnesiumFlouride.ncmat, and its heat capacity is closer to the measured one from 54 to 115K (1 to 4% above it, against 3 to 5%), but it fits the measured dispersion less well (rms 5.4% against 3.6%), its shear wave along [110] is 34% too fast, and it has no splitting of the longitudinal optical modes."
+extra = true
+
+[[datafile]]
 file = "MgF2_sg136_MagnesiumFlouride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, with Born charges), for comparison: as the curves of NCrystal 4.4.7, which come from an earlier version of the same calculation, its heat capacity is 7 to 8% above the measured one from 54 to 80K, as the calculated acoustic and low optical phonons are 1 to 11% softer than measured."
@@ -19,8 +25,8 @@ extra = true
 
 [[datafile]]
 file = "MgF2_sg136_MagnesiumFlouride_dfpt.ncmat"
-label = "DFPT (LDA)"
-reason = "VDOS from our own DFPT calculation (Quantum ESPRESSO, LDA, with the non-analytic term), for comparison: its sound velocities are within 0 to 6% of the measured ones (the soft shear wave along [110] 6% fast, in MgF2_sg136_MagnesiumFlouride.ncmat 34%), but at its relaxed volume, 2.5% below the measured one, the soft B1g mode is 20% low, the next two 4 to 5% low and the modes above 8 THz 1 to 7% high, so its heat capacity is 2 to 3% above the measured one from 54 to 80K and 2 to 3% below it above 150K, and its entropy at 298K is 2.2% low. Its cross sections and displacements are close to those of MgF2_sg136_MagnesiumFlouride.ncmat."
+label = "DFPT (LDA), relaxed cell"
+reason = "VDOS from the same DFPT calculation as MgF2_sg136_MagnesiumFlouride.ncmat, but at the cell relaxed with the LDA, with a volume 2.5% below the measured one: there the soft B1g mode is 20% low and the modes above 8 THz are 1 to 7% high, so the heat capacity is 2 to 3% below the measured one above 150K and the entropy at 298K 2.2% low."
 extra = true
 
 [[plot]]
@@ -157,7 +163,7 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of Mg"
 cfg = [""]
-comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 6 to 20% or 28 to 80% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11 0.0063 and U33 0.0049 Å², measured 0.0053(3) and 0.0036(3). At 52 K the measured shape is rounder (U11/U33 1.15, against 1.29) and U12 is 0.0003(2), against -0.0003."
+comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 6 to 20% or 28 to 80% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11 0.0062 and U33 0.0048 Å², measured 0.0053(3) and 0.0036(3). At 52 K the measured shape is rounder (U11/U33 1.15, against 1.29) and U12 is 0.0003(2), against -0.0003."
 xmin = 5
 xmax = 600
 
@@ -180,7 +186,7 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of F"
 cfg = [""]
-comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 3 to 13% or 15 to 53% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11, U33 and U12 of 0.0094, 0.0069 and -0.0039 Å², measured 0.0087(2), 0.0062(2) and -0.0034(2). At 52 K they give 0.0041, 0.0030 and -0.0017 Å², measured 0.0041(2), 0.0030(2) and -0.0005(2): the measured displacements are rounder at 52 K."
+comment = "Single crystal diffraction: neutrons at 52 and 300 K (Vidal-Valat et al., corrected for strong extinction: the other extinction models of the publication give U11 and U33 3 to 13% or 15 to 53% lower), and X-rays at room temperature (extra). The curves have the shape of the uij of MgF2_sg136_MagnesiumFlouride.ncmat at all temperatures, scaled to the msd of its phonon spectrum. At 300 K they give U11, U33 and U12 of 0.0097, 0.0071 and -0.0040 Å², measured 0.0087(2), 0.0062(2) and -0.0034(2). At 52 K they give 0.0041, 0.0031 and -0.0017 Å², measured 0.0041(2), 0.0030(2) and -0.0005(2): the measured displacements are rounder at 52 K."
 xmin = 5
 xmax = 600
 
@@ -210,7 +216,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
 direction_vectors = { "Gamma-M" = [1, 1, 0], "Gamma-X" = [1, 0, 0], "Gamma-Z" = [0, 0, 1] }
-comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (Materials Project) and of MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone centre: Raman, infrared and neutron frequencies, the infrared ones with the longitudinal optical modes (up to 18.75 THz), which the Materials Project lacks (no Born charges). Lines from the zone centre: ultrasonic sound velocities. The Materials Project gives them within -6% to +5%, apart from the shear wave along [110] polarised along [1-10] (2.81 km/s), 34% too fast, and phonondb 1 to 4% too slow."
+comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (own DFPT at the measured cell), MgF2_sg136_MagnesiumFlouride_mp.ncmat (Materials Project) and MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone centre: Raman, infrared and neutron frequencies, the infrared ones with the longitudinal optical modes (up to 18.75 THz), which the Materials Project lacks (no Born charges). Lines from the zone centre: ultrasonic sound velocities. The calculation of MgF2_sg136_MagnesiumFlouride.ncmat gives them within -1% to +3%, apart from the shear wave along [110] polarised along [1-10] (2.81 km/s), 8% too fast (the Materials Project 34%), and phonondb 1 to 4% too slow."
 
 [[plot.data]]
 literature = "almairac1974_mgf2"
@@ -222,10 +228,16 @@ literature = "porto1967_mgf2"
 literature = "almairac1974_mgf2_sound"
 
 [[plot.data]]
-literature = "materialsproject_mp1249_mgf2"
+literature = "ncrystal_dataprep_dfpt_mgf2"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
 vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "materialsproject_mp1249_mgf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
+vdos_of_datafile = "MgF2_sg136_MagnesiumFlouride_mp.ncmat"
 
 [[plot.data]]
 literature = "togo_phonondb_mp1249_mgf2"
