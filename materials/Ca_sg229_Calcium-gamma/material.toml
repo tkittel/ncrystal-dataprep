@@ -2,6 +2,11 @@ stdlib = [ "Ca_sg229_Calcium-gamma.ncmat" ]
 slow = [ "fetch.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 9
-changelog = """Ca_sg229_Calcium-gamma.ncmat: lattice parameter of the bcc phase at 740K (4.38 to 4.480Aa, density -6.5%: the cited value was implausibly small), header updated."""
+changelog = """Ca_sg229_Calcium-gamma.ncmat: lattice parameter of the bcc phase at 740K \
+(4.38 to 4.480Aa, density -6.5%: the cited value was smaller than the cell \
+of fcc Ca at room temperature), header updated (phase named beta-Ca, phase \
+range 716 to 1115K with a note to use the file there, thermal expansion, \
+origin of the Debye temperature and its check against measured \
+entropies)."""
 report_temps = [ 740, 1000 ]
 nctest_reason = "lattice parameter of the bcc phase corrected for release 5.0.0"

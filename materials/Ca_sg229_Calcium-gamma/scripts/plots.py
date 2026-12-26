@@ -26,9 +26,10 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # Debye temperatures from the measured entropies (Alcock et al. 1993,
 # NIST-JANAF) and from the Debye-Waller factors of Peng et al. 1996, VDOS
-# curves (Debye model of the file, proposed from force constants), msd,
+# curves (Debye model of the file, candidates from force constants), msd,
 # heat capacity, and total cross sections of the old and new file. Also the
-# validation data for ncrystal-datalib.
+# files for ncrystal-datalib: validation plots, data from publications and
+# the data file of the candidate from force constants.
 
 import bvk
 import NCrystal as NC
@@ -139,12 +140,13 @@ def plot_debye( plt, th_file ):
     return tha
 
 def vdos_curves( th_file ):
-    # VDOS curves compared (label, (E, g)): old, proposed, candidate.
-    return ( ( compare.old( f'Debye model, {th_file:.1f}K' ),
+    # VDOS curves compared (label, (E, g)): kept, candidates.
+    return ( ( compare.old( f'Debye model, {th_file:.1f}K, kept' ),
                compare.debye_vdos( th_file ) ),
-             ( compare.proposed( 'force constants of Heiroth et al. 1986 '
-                                 '(726K)' ),
-               compare.full_vdos( matutils.subdir( 'output' ) / fn ) ),
+             ( compare.candidate( 'force constants of Heiroth et al. 1986 '
+                                  '(726K)' ),
+               compare.full_vdos( matutils.subdir( 'output' )
+                                  / produce.fn_heiroth ) ),
              ( compare.candidate( 'force constants of Heiroth et al. 1986 '
                                   '(750K)' ),
                bvk.vdos( produce.model( 750 ), 0.05 ) ) )
@@ -263,22 +265,109 @@ def plot_xs( plt ):
                    loc = 'upper left' )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, tmin = ttrans, tmax = tmelt, note = (
-        'Cp of crystalline beta-Ca (bcc), from the transition at '
-        f'{ttrans:g}K to the melting point (the table also has the '
-        'metastable phase below)' ) )
-    compare.export_cp( f'alcock1993_{el}_beta', alcock_T, alcock_cp,
-        origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
-                   '"Thermodynamic properties of the group IIA elements", '
-                   f'J. Phys. Chem. Ref. Data 22 (1993) 1, {alcock["table"]}'
-                   ' (adopted values)' ),
-        url = alcock['url'], doi = alcock['doi'],
-        terms = 'publication-values',
-        note = ( 'Cp of crystalline beta-Ca (bcc), including the electronic'
-                 ' part (gamma of alpha-Ca: '
-                 f'{1e3 * alcock["gamma"]:g} mJ/(K^2 mol))' ) )
+validation = """
+# Validation of Ca_sg229_Calcium-gamma.ncmat against evaluated heat
+# capacities and entropies of beta-Ca. No total cross sections of bcc Ca
+# were found.
+
+[[datafile]]
+file = "Ca_sg229_Calcium-gamma_heiroth.ncmat"
+label = "force constants at 726 K"
+reason = "A phonon spectrum from the force constants Heiroth et al. 1986 \
+fitted to the phonons of bcc Ca they measured at 726 K, instead of the Debye \
+model with 180.7 K: the same mean squared displacement within 0.2% from 740 \
+to 1100 K, but entropies 2.8% (716 K) to 5.0% (1115 K) below the evaluated \
+ones, where the Debye model is within 0.4% at 716 and 800 K and 2.3% below at \
+1115 K. Total cross sections at 800 K differ by less than 0.4% below 4 Aa and \
+by 1.5% at 8 Aa."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = ["temp=800K"]
+comment = "The values adopted by Alcock et al. 1993 for beta-Ca from drop \
+calorimetry (enthalpy increments of Ditmars 1989 up to 1050 K), less an \
+electronic part taken from alpha-Ca. The NIST-JANAF table (1985), from the \
+data of Jauch 1946, rises to 43 J/(K mol) at the melting point, against 35 in \
+Alcock et al. Above the transition at 716 K the measured Cp exceeds the \
+harmonic Cv of any phonon spectrum by thermal expansion and anharmonicity (Cv \
+is at most 3R, 24.9 J/(K mol)), so the heat capacity can not test the phonon \
+spectrum at these temperatures: the entropy plot does."
+xmin = 700
+xmax = 1120
+
+[[plot.data]]
+literature = "alcock1993_ca_beta"
+gamma = [1.94e-03, 2.04e-03]
+gamma_reason = "The electronic heat capacity coefficient of fcc alpha-Ca, \
+1.99(5) mJ/(K^2 mol) (Alcock et al. 1993, section 4.7): none is known for bcc \
+beta-Ca."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = ["temp=800K"]
+comment = "The entropy at a temperature tests the phonon energies there. The \
+Debye model of 180.7 K (from the phonons Heiroth et al. 1986 measured at 726 \
+K) is within 0.4% of the evaluated entropy of beta-Ca at 716 and 800 K, 1.4% \
+below at 1000 K and 2.3% at 1115 K: there it implies a Debye temperature of \
+168 K and a mean squared displacement 16% larger than in the file. Part of it \
+may be the electronic part, not measured for beta-Ca. The spectrum of the \
+force constants of Heiroth et al. (on request) has the same mean squared \
+displacement but entropies 2.8 to 5.0% too low."
+xmin = 700
+xmax = 1120
+
+[[plot.data]]
+literature = "alcock1993_ca_beta_entropy"
+gamma = [1.94e-03, 2.04e-03]
+gamma_reason = "The electronic heat capacity coefficient of fcc alpha-Ca, \
+1.99(5) mJ/(K^2 mol) (Alcock et al. 1993, section 4.7): none is known for bcc \
+beta-Ca."
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of bcc calcium was found: \
+Heiroth et al. 1986 measured phonon dispersion curves at 726 and 750 K."
+"""
+
+def ref( authors, title, publication, year, doi = None, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year }
+    if doi:
+        r['doi'] = doi
+    if url:
+        r['url'] = url
+    return r
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, data from publications
+    # and the data file of the candidate from force constants.
+    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_datafile( produce.fn_heiroth )
+    aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
+                ' properties of the group IIA elements', 'Journal of Physical'
+                ' and Chemical Reference Data 22 (1993) 1', 1993,
+                alcock['doi'], alcock['url'] )
+    origin = ( ' of crystalline beta-Ca (bcc), from the transition at 716 K'
+               f' to the melting point at 1115 K, the values of'
+               f' {alcock["table"]} of the publication (its equation 4-6, from'
+               ' the drop calorimetry of Ditmars 1989 up to 1050 K and'
+               ' extrapolated between those data and the data of Jauch 1946'
+               ' above), including the electronic part. An evaluation, so'
+               ' shown as calculated.' )
+    compare.export_literature(
+        'alcock1993_ca_beta', aref, 'Heat capacity Cp' + origin,
+        'heat_capacity',
+        [ { 'temperatures_K' : alcock_T, 'cp_J_per_K_mol' : alcock_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'alcock1993_ca_beta_entropy', aref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -303,7 +392,7 @@ def main():
     plot_msd( plt, th_file, tha, cs )
     plot_cv( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

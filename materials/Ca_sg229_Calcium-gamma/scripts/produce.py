@@ -25,9 +25,9 @@
 
 # Writes results/Ca_sg229_Calcium-gamma.ncmat: the cell of Bernstein and
 # Smith (1959, COD 9011034) at 740K, and the Debye temperature of the file
-# in NCrystal 4.4.6 (from Peng et al. 1996). Also the proposed file in
-# output/: a VDOS curve from the force constants of Heiroth et al. (1986) at
-# 726K instead.
+# in NCrystal 4.4.6 (from Peng et al. 1996). Also a candidate in output/
+# (not proposed, shown on the validation page): a VDOS curve from the force
+# constants of Heiroth et al. (1986) at 726K instead.
 
 import functools
 
@@ -38,6 +38,7 @@ import numpy as np
 from ncdataprep import matutils
 
 fn = 'Ca_sg229_Calcium-gamma.ncmat'
+fn_heiroth = 'Ca_sg229_Calcium-gamma_heiroth.ncmat'
 a = 4.480
 mass = 40.078
 
@@ -66,11 +67,11 @@ def zone_boundary( t ):
     return bvk.energies( shells( t ), mass, q ) / 4.135667696
 
 header = """
-Calcium (beta-Ca, called gamma-Ca in older literature, bcc, cubic,
-SG-229 / Im-3m)
+Calcium (beta-Ca, bcc, cubic, SG-229 / Im-3m)
 
 Under usual conditions this phase exists from 716 to 1115K. Use it at
-these temperatures (e.g. temp=800K), not at the default of 293.15K.
+these temperatures (e.g. temp=800K), not at the default of 293.15K. It is
+called gamma-Ca in older literature.
 
 Structure converted from:
 
@@ -81,8 +82,10 @@ Structure converted from:
    Crystallography Open Database entry 9011034
    https://www.crystallography.net/cod/9011034.html
 
-That entry has a=4.480Aa at 467C (740K). NCrystal does not model thermal
-expansion: at 888K the cell is 0.2% larger (entry 9012732 below).
+That entry has a=4.480(5)Aa at 467C (740K). NCrystal does not model
+thermal expansion: with the coefficient measured in that paper,
+3.36(16)e-5/K from 740 to 876K, a is 1.3% larger at 1115K. Entry 9012732
+below has a=4.488Aa at 888K, 0.3% below that expansion.
 
 This crystal structure is also compatible with structure obtained from:
 
@@ -150,7 +153,7 @@ def main():
             f'740K {bvk.msd( model( t ), mass, 740 ):.5f} Aa^2' )
     comp = composer( dyn_new )
     comp.set_dyninfo_vdos( 'Ca', *bvk.curve( model( 726 ) ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_heiroth, where = 'output' )
 
 if __name__ == '__main__':
     main()

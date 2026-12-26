@@ -1,0 +1,21 @@
+{
+ "id": "alcock1993_ca_beta_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1",
+  "year": 1993,
+  "doi": "10.1063/1.555935",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555935.pdf"
+ },
+ "origin": "Entropy of crystalline beta-Ca (bcc), from the transition at 716 K to the melting point at 1115 K, the values of Table 4-10 of the publication (its equation 4-6, from the drop calorimetry of Ditmars 1989 up to 1050 K and extrapolated between those data and the data of Jauch 1946 above), including the electronic part. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [716, 800, 900, 1000, 1100, 1115],
+   "s_J_per_K_mol": [68.78, 72.11, 75.71, 79.05, 82.25, 82.72]
+  }
+ ]
+}

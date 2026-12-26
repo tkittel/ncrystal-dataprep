@@ -1,31 +1,39 @@
 # Ca_sg229_Calcium-gamma
 
+A quick fix (see `docs/process.md`): the cell, and the header.
+
 ## Summary
 
-- **Cell corrected**: a=4.480 Aa at 740K (Bernstein and Smith 1959, COD
-  9011034) instead of 4.38 Aa "at 773K" (Wyckoff 1963, COD 9008530).
-  The old cell gave 42.01 Aa^3 per atom, less than fcc Ca at room
-  temperature (43.63), which is not possible for the high temperature
-  phase. Volume +7.0%, density from 1.5840 to 1.4803 g/cm3, Bragg edges
-  2.3% longer in wavelength ((110) from 6.1943 to 6.3357 Aa).
-- Header: the phase is named beta-Ca (gamma-Ca in older literature),
-  phase range 716 to 1115K with a note to use the file at those
-  temperatures, cell source and temperature, the origin of the Debye
-  temperature stated correctly, and its check against measured
-  entropies. The claim that the structure is compatible with COD 9011034
-  and 9012732 was false for the old cell (2.3% and 2.5% larger), and is
-  true now.
-- Dynamics unchanged: Debye model with 180.7K (msd 0.0824 Aa^2 at 740K).
-  It reproduces the measured entropy of beta-Ca within 1.2% in Debye
-  temperature from 716 to 800K. The header now names its origin: B of
-  Peng et al. 1996 (Table 14, in the paper, not a supplement), from the
-  VDOS that Sears and Shelley 1991 compiled from the phonons of Heiroth
-  et al. 1986, measured at 726K.
-- **Proposed** (`output/Ca_sg229_Calcium-gamma.ncmat`, not applied): a
-  VDOS curve from the force constants of Heiroth et al. at 726K. Same msd
-  as the file within 0.2% at 740K, with the low transverse modes and the
-  cut-off (20.4 meV) of the measured phonons. The measured entropy
-  implies phonon energies 8% lower than this curve at 716K.
+Changes of `results/Ca_sg229_Calcium-gamma.ncmat` against
+Ca_sg229_Calcium-gamma.ncmat of NCrystal 4.4.6:
+
+- **Cell** a=4.480(5) Aa at 740K (Bernstein and Smith, Acta Cryst. 12
+  (1959) 419, COD 9011034) instead of 4.38 Aa "at 773K" (Wyckoff 1963,
+  COD 9008530). That cell gave 42.01 Aa^3 per atom, less than fcc Ca at
+  room temperature (43.63), which is not possible for the high
+  temperature phase. Volume +7.0%, density from 1.5840 to 1.4803 g/cm3,
+  so cross sections per volume 6.5% lower. Bragg edges 2.3% longer in
+  wavelength ((110) from 6.1943 to 6.3357 Aa). Cross sections per atom
+  change only at the edges.
+- **Header**: the phase named beta-Ca (gamma-Ca in older literature),
+  phase range 716 to 1115K (was "roughly 700K to 1100K") with a note to
+  use the file at those temperatures, cell source with DOI, temperature
+  and uncertainty, the thermal expansion measured by Bernstein and Smith
+  (a 1.3% larger at 1115K), the origin of the Debye temperature stated
+  correctly (Table 14 of Peng et al. 1996, not a supplement, from the
+  phonons of Heiroth et al. 1986 at 726K) and its check against the
+  entropies of Alcock et al. 1993, the site isotropic, four references.
+  The claim that the structure is compatible with COD 9011034 and 9012732
+  was false for the cell of NCrystal 4.4.6 (2.3% and 2.5% larger), and is
+  true for 4.480 Aa.
+- Data lines: Debye temperature unchanged (180.7036K, msd 0.0824 Aa^2 at
+  740K). No uij (cubic site).
+
+Not changed: the Debye model. A VDOS curve from the force constants of
+Heiroth et al. at 726K (`output/Ca_sg229_Calcium-gamma_heiroth.ncmat`)
+is shown as an extra data file on the validation page: the same msd, but
+entropies 2.8 to 5.0% below the evaluated ones, where the Debye model is
+within 0.4% at 716 and 800K (question in `open.json`).
 
 ## Review of the existing file
 
@@ -35,7 +43,7 @@ measured near that temperature are much larger:
 
 | Source | T | a [Aa] | volume per atom [Aa^3] |
 | --- | --- | --- | --- |
-| COD 9008530 (Wyckoff 1963), old file | 773K | 4.38 | 42.01 |
+| COD 9008530 (Wyckoff 1963), NCrystal 4.4.6 | 773K | 4.38 | 42.01 |
 | COD 9011034 (Bernstein and Smith 1959, Acta Cryst. 12, 419) | 740K | 4.480 | 44.96 |
 | Pearson's Handbook (Villars and Calvert 1985), adopted in Alcock et al. 1993 (Table 1-1) | 716K | 4.48 | 44.96 |
 | COD 9012732 (Schottmiller et al. 1958, J. Phys. Chem. 62, 1446) | 888K | 4.488 | 45.20 |
@@ -47,19 +55,23 @@ A bcc cell at 773K smaller than the fcc cell at room temperature (by
 and the volume of the bcc phase at the transition is close to that of
 the fcc phase. The value 4.38 is probably a digit error for 4.48 (the
 book was not checked, noted in UPSTREAM_ERRORS.md). Bernstein and Smith
+(read) give a0(467C)=4.480(5) Aa for bcc Ca of 99.9% purity
+(distilled), from back-reflection photographs, and a linear expansion
+coefficient of 33.6(16)e-6/K from 467 to 603C (from the (211)
+reflection). They saw the transition at about 450 to 460C. Bernstein and Smith
 is used: a COD entry with a DOI and a stated temperature, in agreement
 with the review. Schottmiller et al. used Ca with hydrogen (their hcp
 phase was later shown to be a solution of hydrogen in Ca, Alcock et al.
-1993, section 4.4.1), but their bcc cell at 888K agrees (0.2% larger, as
-expected from thermal expansion).
+1993, section 4.4.1). Their bcc cell at 888K is 0.2% larger, 0.3% less
+than the expansion of Bernstein and Smith gives (4.502 Aa).
 
 Phase: Ca is fcc (alpha) up to 716K, bcc (beta) from 716K to the melting
 point at 1115K (Alcock et al. 1993, adopted from the best studies of
 pure Ca). The file said "roughly 700K to 1100K". Older studies
 (Schottmiller et al. 1958, and Wyckoff 1963, whose COD entry names the
 phase "Calcium-gamma") had an hcp beta phase and called the bcc phase
-gamma, hence the name of the file (added to FILE_NAMES.md as
-inconsistent, not renamed). The title now gives both names.
+gamma, hence the name of the file (in FILE_NAMES.md as inconsistent, not
+renamed). The header gives both names.
 
 The Debye temperature, 180.7036K, was said to be "derived from the
 Debye-waller factor at 293K compiled in the supplement of Acta Cryst.,
@@ -69,7 +81,7 @@ bcc Ca at 75 to 295K, with B(293K)=2.5996 Aa^2: not in a supplement),
 calculated from phonon densities of states compiled by Sears and Shelley
 1991. Fitting a Debye model to the bcc values gives 180.8K at 280K, so
 the file uses the bcc column (the fcc column gives 206.6K, close to the
-206.5K of the fcc file of NCrystal 1). The header now says so. Sears and
+206.5K of the fcc file of NCrystal 1). The header says so. Sears and
 Shelley took the density of states of bcc Ca from Heiroth et al. 1986
 (their Table 1, ref. l): phonons of bcc Ca measured at 726K on a
 polycrystal, analysed with a Born-von Karman model.
@@ -112,8 +124,8 @@ polycrystal, analysed with a Born-von Karman model.
   mp-21 in the Materials Project are not of bcc Ca: they were calculated
   for a tetragonal cell (I4/mmm, 40.5 Aa^3 per atom) and have some
   imaginary modes, probably as bcc Ca is not stable in DFT at 0K. No
-  tabulated VDOS of bcc Ca is available: the proposed curve is calculated
-  here from the force constants of Heiroth et al.
+  tabulated VDOS of bcc Ca is available: the candidate curve is
+  calculated from the force constants of Heiroth et al.
 
 ## Structure
 
@@ -163,11 +175,11 @@ VDOS they used. The 750K set gives a 4% smaller msd:
 
 | Curve | mean energy [meV] | cut-off [meV] | msd 740K [Aa^2] | msd 1100K [Aa^2] |
 | --- | --- | --- | --- | --- |
-| old (Debye, 180.7K) | 11.68 | 15.57 | 0.0824 | 0.1224 |
-| proposed (Heiroth et al. 726K) | 13.21 | 20.40 | 0.0825 | 0.1226 |
+| NCrystal 4.4.6 (Debye, 180.7K, kept) | 11.68 | 15.57 | 0.0824 | 0.1224 |
+| Heiroth et al. 726K (candidate) | 13.21 | 20.40 | 0.0825 | 0.1226 |
 | Heiroth et al. 750K | 13.35 | 20.23 | 0.0793 | 0.1178 |
 
-The proposed curve has the msd of the file (both come from the same
+The candidate curve has the msd of the file (both come from the same
 measurement) with the spectrum of the measured phonons: 38% of the modes
 are above the Debye cut-off, and 23% below 9 meV (Debye model 19%). The
 measured entropy of Alcock et al. implies phonon energies 7.7% lower than
@@ -186,29 +198,47 @@ which give the msd of the file within 1.1% and 0.5% (same VDOS):
 
 ![msd](results/plots/msd.svg)
 
-Decision for the maintainer: apply the proposed curve (measured shape,
-same msd) or keep the Debye model.
+Entropy of the two files against the review (without gamma T):
+
+| T [K] | 716 | 800 | 1000 | 1115 |
+| --- | --- | --- | --- | --- |
+| Debye model 180.7K | +0.4% | -0.2% | -1.4% | -2.3% |
+| Heiroth et al. 726K | -2.8% | -3.3% | -4.3% | -5.0% |
+
+The entropy favours the Debye model, the shape of the measured phonons
+favours the curve. A quick fix does not re-evaluate the dynamics: the
+Debye model is kept (question in `open.json`).
 
 ## Validation
 
-Heat capacity: Cv of a Debye model at these temperatures is 3R (24.9
-J/(K mol)), while the measured Cp of beta-Ca is 30 to 35 (Alcock et al.)
-or 31.5 to 43 J/(K mol) (JANAF), from Cp-Cv, anharmonicity, the
-electronic part and vacancies. This does not test the Debye temperature
-(the entropy above does):
+On the validation page (`results/datalib/`), at 800K:
+
+- heat capacity (Cp) and entropy of beta-Ca adopted by Alcock et al.
+  1993 (Table 4-10, 716 to 1115K, an evaluation, shown as calculated),
+  with an electronic part gamma T from alpha-Ca (1.99(5) mJ/(K^2 mol),
+  none is known for beta-Ca) subtracted.
+- the VDOS (no measured spectrum, only dispersion curves).
+- the curve of Heiroth et al. as an extra data file (on request).
+
+Heat capacity: Cv of any phonon spectrum at these temperatures is about
+3R (24.9 J/(K mol)), while the measured Cp of beta-Ca is 30 to 35
+(Alcock et al.) or 31.5 to 43 J/(K mol) (JANAF), from Cp-Cv,
+anharmonicity, the electronic part and vacancies. This does not test the
+phonons (the entropy does):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-Total cross sections of the old and new file at 740 and 1000K: the Bragg
-edges move by 2.3%, and the cross sections per atom beyond them are
-unchanged:
+Total cross sections of the files of NCrystal 4.4.6 and of `results/` at
+740 and 1000K: the Bragg edges move by 2.3%, and the cross sections per
+atom beyond them are unchanged:
 
 ![Cross sections](results/plots/xs.svg)
 
-No measured cross sections of bcc Ca exist in EXFOR, so there is no
-validation plot definition. Delivered to ncrystal-datalib
-(`results/datalib/`): the JANAF Cp (Ca-003, 716 to 1115K) and the Cp of
-beta-Ca of Alcock et al. 1993 (id `alcock1993_Ca_beta`).
+Missing: any neutron data of bcc Ca (no total cross sections in EXFOR
+above room temperature, no diffraction or Bragg edge data), and a
+measured Debye-Waller factor of bcc Ca (those of Peng et al. are
+calculated, below the phase range), so no msd plot. The dispersion
+curves of Heiroth et al. are figures only.
 
 ## Open issues
 
@@ -216,10 +246,8 @@ beta-Ca of Alcock et al. 1993 (id `alcock1993_Ca_beta`).
   header says to use the file at 716 to 1115K. A default temperature in
   the file (`@TEMPERATURE` with `default 740`, which no file of the
   library uses yet) would make that automatic: a decision for the
-  maintainer.
-- Proposal: VDOS curve from the 726K force constants of Heiroth et al.
-  1986 instead of the Debye model (same msd).
-- The temperature dependence of the cell of bcc Ca (Bernstein and Smith
-  1959 give expansion coefficients, the paper was not read), to state
-  the cell at other temperatures.
+  maintainer (question in `open.json`).
+- VDOS: the Debye model is kept. The curve from the 726K force constants
+  of Heiroth et al. 1986 has the same msd but entropies 3 to 5% too low
+  (question in `open.json`).
 - The file name uses the older name of the phase (FILE_NAMES.md).
