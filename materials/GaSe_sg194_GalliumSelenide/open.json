@@ -1,49 +1,7 @@
 {
- "papers_wanted": [
-  {
-   "search": "Affinement sur monocristal de la structure du polytype 2H du seleniure de gallium GaSe forme beta, Benazeth Dung Guittard Laruelle",
-   "publication": "S. Benazeth, Nguyen Huy Dung, M. Guittard, P. Laruelle, Acta Crystallographica C 44 (1988) 234-236, https://doi.org/10.1107/S0108270187010102",
-   "need": "Cell, positions (which site is Ga) and anisotropic displacements with temperature of beta-GaSe (P6_3/mmc, the polytype of the file), to replace the 1956 electron diffraction structure with Ga and Se swapped, and for uij.",
-   "open_access": false
-  },
-  {
-   "search": "Crystal structure and interatomic distances in GaSe, Kuhn Chevy Chevalier",
-   "publication": "A. Kuhn, A. Chevy, R. Chevalier, physica status solidi (a) 31 (1975) 469-475, https://doi.org/10.1002/pssa.2210310216",
-   "need": "Structure and any displacement parameters of epsilon-GaSe, and which polytype grown crystals have, for the choice of polytype.",
-   "open_access": false
-  },
-  {
-   "search": "Heat capacity and thermodynamic functions of GaSe from 300 to 700 K, Tyurin Gavrichev Khoroshilov Zlomanov",
-   "publication": "A. V. Tyurin, K. S. Gavrichev, A. V. Khoroshilov, V. P. Zlomanov, Inorganic Materials 50 (2014) 233-236, https://doi.org/10.1134/S0020168514030157",
-   "need": "Tabulated Cp of GaSe from 300 K, to check the harmonic Cv of the VDOS (and any reference it gives for Cp below 300 K).",
-   "open_access": false
-  },
-  {
-   "search": "Phonon densities of states of GaS and GaSe layer crystals, Korshunov Aldzhanov Mamedov Kerimov",
-   "publication": "V. A. Korshunov, M. A. Aldzhanov, K. K. Mamedov, T. G. Kerimov, physica status solidi (b) 119 (1983), issue 1, https://doi.org/10.1002/pssb.2221190160",
-   "need": "Measured Cp of GaSe below 300 K (tables), and the phonon DOS derived from it, to settle the 16% msd difference between the file and phonondb.",
-   "open_access": false
-  },
-  {
-   "search": "Lattice dynamics of GaSe, Jandl Brebner Powell",
-   "publication": "S. Jandl, J. L. Brebner, B. M. Powell, Physical Review B 13 (1976) 686-693, https://doi.org/10.1103/PhysRevB.13.686",
-   "need": "Phonon dispersion of GaSe by inelastic neutron scattering (tabulated frequencies if any), above all the low-energy and interlayer modes which set the msd and its anisotropy, to check the phonondb VDOS.",
-   "open_access": false
-  },
-  {
-   "search": "Heat capacity of gallium and thallium selenides, Mamedov Kerimov Kostryukov",
-   "publication": "K. K. Mamedov, I. G. Kerimov, V. N. Kostryukov, et al., Fiz. Tekh. Poluprovodn. 1 (1967) 441 (English: Soviet Physics Semiconductors 1 (1967)), no DOI on Crossref (cited by Tyurin et al., Inorg. Mater. 50 (2014) 233)",
-   "need": "Tabulated Cp of GaSe below 300 K, as a second measurement for the same decision (the file's Cv is 1.4 to 23% above phonondb at 50 to 10 K).",
-   "open_access": false
-  },
-  {
-   "search": "Low-temperature specific heat of GaS, GaSe, and GaTe, Aldzhanov",
-   "publication": "M. A. Aldzhanov, Soviet Journal of Low Temperature Physics 15 (1989) 41-42, https://doi.org/10.1063/10.0032099",
-   "need": "Measured Cp of GaSe at the lowest temperatures (tables, or the source of the data analysed), where the file and phonondb differ most (+23% at 10 K).",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "Which GaSe polytype should the file describe: beta (P6_3/mmc, as the file and mp-1943 now) or epsilon (P-6m2, COD 2105478, commonly reported for grown crystals)? The file name says sg194."
+  "GaSe_sg194_GalliumSelenide: the file name (sg194) fixes the beta polytype (2H, P6_3/mmc), which the fix keeps, with the single crystal structure of Benazeth et al. 1988 at 293K. Grown crystals are mostly reported as the epsilon polytype (P-6m2, Kuhn, Chevy and Chevalier 1975), often with many stacking faults. Proposed: keep beta in this file, and add an epsilon file later only if users ask for it. Agreed?",
+  "GaSe_sg194_GalliumSelenide: the fix keeps the VDOS curves (phonondb mp-1943 through OCLIMAX). Their first point (2.25 meV) is too high, and the E^2 extension below it gives displacements at 293K of Ga 0.0170 and Se 0.0161 Aa^2: 1.29 and 1.31 times the Beq of Benazeth et al. 1988 (X-ray, 293K), and about 16% above phonopy on the same force constants. Proposed: keep them in this quick fix, and replace them by phonondb curves made with phonopy (with uij of both sites, anisotropy 0.46 and 0.57) in a full pass, judged against the heat capacities of Korshunov et al. 1983, Aldzhanov 1989 and Tyurin et al. 2014 (all held). Agreed?"
  ]
 }

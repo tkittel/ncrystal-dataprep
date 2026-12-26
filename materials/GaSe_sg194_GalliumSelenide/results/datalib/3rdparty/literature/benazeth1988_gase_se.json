@@ -1,0 +1,19 @@
+{
+ "id": "benazeth1988_gase_se",
+ "reference": {
+  "authors": ["S.Benazeth", "Nguyen-Huy Dung", "M.Guittard", "P.Laruelle"],
+  "title": "Affinement sur monocristal de la structure du polytype 2H du seleniure de gallium GaSe forme beta",
+  "publication": "Acta Crystallographica C44 (1988) 234-236",
+  "year": 1988,
+  "doi": "10.1107/S0108270187010102"
+ },
+ "origin": "Equivalent isotropic displacement Beq of Se in beta-GaSe at 293 K, from Table 1 of the publication: single crystal X-ray diffraction (Mo Ka, 119 reflexions, R 0.057), corrected for absorption and extinction, from anisotropic displacements which are not printed. No uncertainty is given.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.97]
+  }
+ ]
+}
