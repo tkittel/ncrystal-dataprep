@@ -27,16 +27,16 @@
 # for the antiferroelectric low temperature phase (mp-642817), the phonons
 # of phonondb for both, and the phonon DOS of the Materials Project for the
 # latter (it has none for mp-626716). COD has no structure of KOH at room
-# temperature, and EXFOR no measurements of it (see README.md). The cell
-# (Ibers et al. 1960) and the heat capacities (White et al. 1988) are
-# typed into the scripts.
+# temperature, and EXFOR no measurements of it (see README.md). The
+# structure (Jacobs et al. 1985, Mach et al. 1987) and the heat capacities
+# (White et al. 1988) are typed into the scripts.
 
 from ncdataprep import fetch
 
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'KOH_sg4_PotassiumHydroxide.ncmat' )
-    fetch.mp_cif( p, 626716, note = 'DFT, ordered H, positions used' )
+    fetch.mp_cif( p, 626716, note = 'DFT, ordered H, compared' )
     fetch.mp_cif( p, 642817, note = ( 'DFT, low temperature phase '
                                       '(antiferroelectric, P2_1/a)' ) )
     fetch.phonondb( p, 626716, '15bda656-6f71-49e4-9965-8a5b80497483',

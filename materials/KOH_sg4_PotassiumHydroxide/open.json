@@ -1,34 +1,8 @@
 {
- "papers_wanted": [
-  {
-   "search": "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzüchtung und röntgenographische Strukturbestimmung an der bei Raumtemperatur stabilen Modifikation, Jacobs Kockelkorn Tacke",
-   "publication": "H. Jacobs, J. Kockelkorn, Th. Tacke, Z. Anorg. Allg. Chem. 531 (1985) 119, doi:10.1002/zaac.19855311217",
-   "need": "atomic positions of KOH at room temperature (the file has DFT positions, O-O 3.06 Aa against 3.33-3.35 measured)"
-  },
-  {
-   "search": "Bindungsverhältnisse in kristallinen Phasen von Kaliumdeuterohydroxid, KOD, Mach Jacobs Schäfer",
-   "publication": "B. Mach, H. Jacobs, W. Schäfer, Z. Anorg. Allg. Chem. 553 (1987) 187, doi:10.1002/zaac.19875531022",
-   "need": "neutron positions and displacements of KOD at 300 and 100K: H(D) ordered or disordered, msd of D to check the VDOS"
-  },
-  {
-   "search": "Low temperature phase transition in KOH and KOD, Bastow Elcombe Howard",
-   "publication": "T. J. Bastow, M. M. Elcombe, C. J. Howard, Solid State Commun. 59 (1986) 257, doi:10.1016/0038-1098(86)90403-5",
-   "need": "cells at 293 and 77K and the low temperature structure"
-  },
-  {
-   "search": "Structure of Potassium Hydroxide: An X-Ray and Infrared Study, Ibers Kumamoto Snyder",
-   "publication": "J. A. Ibers, J. Kumamoto, R. G. Snyder, J. Chem. Phys. 33 (1960) 1164, doi:10.1063/1.1731351",
-   "need": "cell used (a=3.95, b=4.00, c=5.73 Aa, beta=103.6, room temperature) and the choice of P2_1 (H ordered) on infrared evidence: only the abstract was read"
-  },
-  {
-   "search": "Thermodynamic characterization of the low-temperature phase transformations in KOH and KOD, White Perrott Britten Van Oort",
-   "publication": "M. A. White et al., J. Chem. Phys. 89 (1988) 4346, doi:10.1063/1.454819",
-   "need": "measured Cp of KOH (17-342K), used and delivered to ncrystal-datalib as tabulated by Gurvich et al. 1997: to check against the original"
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "KOH: H ordered as in the file (P2_1, after Ibers et al.), or disordered over two positions (P2_1/m, as later studies find)? The latter changes Bragg by about 8% and needs a rename to KOH_sg11 (with an alias).",
-  "KOH: DFT positions in the measured cell give O-O 3.06 Aa (measured 3.33-3.35). Measured positions are wanted (papers wanted).",
-  "KOH: VDOS of the file kept: too soft below 50K, within 8% of the measured Cp from 50 to 140K, 26% low at 298K (OH reorientation). The phonondb curves are stiffer (msd 26% smaller) and no better overall."
+  "KOH_sg4_PotassiumHydroxide: proposed is the measured structure, P2_1/m with H half occupied on either side of the mirror plane (neutron diffraction of KOD at 300K, Mach et al. 1987: R=5.6% against 7.9% for ordered H, and Jacobs et al. 1985 and Gurvich et al. 1997 give P2_1/m too). It uses `@ATOMOCCUPANCIES`, new in the standard library, and the file name then gives SG 4 for a file of SG 11 (proposal for FILE_NAMES.md: KOH_sg11_PotassiumHydroxide.ncmat). The alternative, H ordered in P2_1 as Ibers et al. 1960 proposed (output/KOH_sg4_PotassiumHydroxide_ordered.ncmat, an extra data file on the validation page), changes the Bragg cross sections by 3.1% on average and keeps the space group of the name. Agreed to P2_1/m?",
+  "KOH_sg4_PotassiumHydroxide: the shapes of the uij are from DFT phonons (phonondb). Against the measured U of Jacobs et al. 1985 at 294K they miss the large U33 of K and O (24 and 31% below) and give O its largest displacement along a. The uij change Bragg by 0.2% on average. Proposed: use the measured U of K and O as shapes (and phonondb for H) in a full pass, as a quick fix does not add new uij. Or now?",
+  "KOH_sg4_PotassiumHydroxide: the VDOS curves of NCrystal 4.4.6 are kept: their msd at 294K are within 8% of the measured ones (K 0.0231 against 0.0245, O 0.0283 against 0.0308 Aa^2), those of the later phonondb calculation 25 to 32% below. Both are 26% below the measured heat capacity above 227K, where OH reorients, which a harmonic VDOS cannot give. Proposed: keep them."
  ]
 }

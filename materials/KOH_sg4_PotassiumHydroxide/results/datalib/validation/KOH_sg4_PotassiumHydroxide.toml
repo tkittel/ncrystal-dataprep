@@ -1,0 +1,108 @@
+summary = """
+Potassium hydroxide in its room temperature phase (227 to 517K). Cell and positions of K and O from single crystal X-ray diffraction at 294K (Jacobs et al. 1985). H is disordered over the two sides of a mirror plane (P2_1/m, half occupied), as neutron diffraction of KOD at 300K found (Mach et al. 1987, R=5.6%). H ordered (P2_1, Ibers et al. 1960) fits those data worse (R=7.9%) and changes Bragg scattering by 3%. DFT positions in this cell would make the O-O bond 3.06 instead of 3.35Aa and change Bragg scattering by 20%. The density is 2.115 g/cm3.
+
+The VDOS curves are of DFT phonons with ordered H. Their mean squared displacements are within 8% of those measured at room temperature, those of a later DFT calculation 25 to 32% too small. They fit the heat capacity within 8% from 53 to 140K but are 26% low above 227K, where OH reorients. The shapes of the displacements are from DFT, U33 of K and O is 24 and 31% below the measured values.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of KOH_sg4_PotassiumHydroxide.ncmat against measured heat
+# capacities, entropies and displacements. No measured neutron cross
+# sections of KOH were found.
+
+[[datafile]]
+file = "KOH_sg4_PotassiumHydroxide_ordered.ncmat"
+label = "H ordered (P2_1)"
+reason = "H ordered on one side of the mirror plane through K and O (space group P2_1), as Ibers et al. 1960 proposed from infrared spectra, with the same cell and positions. Mach et al. 1987 refined both models against neutron diffraction of KOD at 300 K: R = 5.6% with H disordered (P2_1/m), 7.9% ordered, with an implausibly large displacement of D. The Bragg cross sections differ by 3.1% on average from 0.5 to 12 Aa. The heat capacity, entropy and displacement plots do not change."
+extra = true
+
+[[datafile]]
+file = "KOH_sg4_PotassiumHydroxide_phonondb.ncmat"
+label = "VDOS of phonondb"
+reason = "The VDOS curves of the later PBEsol calculation of phonondb (mp-626716) instead of those of the 2018 calculation: mean squared displacements at 294 K 25% (K) and 32% (O) below the measured ones (KOH_sg4_PotassiumHydroxide.ncmat: 6 and 8% below), and heat capacities and entropies further below the measured ones above 60 K (entropy at 298 K 16% low, against 11%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The heat capacity of White et al. 1988 (sample with 2.8 mass% carbonate). The VDOS curves are of harmonic phonons of a DFT structure with ordered H: their Cv is too high below 50 K (by up to 45% near 29 K), within 8% of the measured Cp from 53 to 140 K, and 26% below above the transition to the antiferroelectric phase at 226.7 K. The reorientation of OH and Cp - Cv are not in a harmonic model. The VDOS of phonondb (on request) fits better below 80 K, but is 8 to 12% below from 100 to 150 K."
+xmin = 10
+xmax = 345
+
+[[plot.data]]
+literature = "white1988_koh"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy evaluated by Gurvich et al. 1997 from the heat capacity of White et al. 1988. KOH_sg4_PotassiumHydroxide.ncmat is 4.9% above at 100 K, 3.1% below at 200 K and 10.7% below at 298 K, the VDOS of phonondb (on request) 6.4, 9.7 and 15.6% below."
+xmin = 10
+xmax = 300
+
+[[plot.data]]
+literature = "gurvich1997_koh_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements"
+cfg = [""]
+comment = "Isotropic displacements from neutron diffraction of KOD at 300 K (Mach et al. 1987), with D for H. KOH_sg4_PotassiumHydroxide.ncmat is within the uncertainties of all three (K 0.023 against 0.027(6), O 0.028 against 0.030(8), H 0.035 against 0.033(9) Aa^2), and 6% (K) and 8% (O) below the equivalent isotropic displacements of the X-ray study of KOH at 294 K (Jacobs et al. 1985, 0.0245 and 0.0308 Aa^2). The VDOS of phonondb (on request) is 25 to 32% below those."
+xmin = 10
+xmax = 520
+
+[[plot.data]]
+literature = "mach1987_kod_k"
+element = "K"
+
+[[plot.data]]
+literature = "mach1987_kod_o"
+element = "O"
+
+[[plot.data]]
+literature = "mach1987_kod_d"
+element = "H"
+note = "D in KOD"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of K"
+cfg = [""]
+comment = "Anisotropic displacements of K at 294 K from single crystal X-ray diffraction (Jacobs et al. 1985). The shapes of the uij of KOH_sg4_PotassiumHydroxide.ncmat come from DFT phonons (phonondb) and are nearly isotropic: U11 6% and U22 15% above, but U33 24% below the measured 0.0327 Aa^2. The uij change the Bragg cross sections by 0.2% on average."
+xmin = 10
+xmax = 520
+
+[[plot.data]]
+literature = "jacobs1985_koh_uij_k"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "Anisotropic displacements of O at 294 K from single crystal X-ray diffraction (Jacobs et al. 1985). The shapes of the uij of KOH_sg4_PotassiumHydroxide.ncmat come from DFT phonons (phonondb), with the largest displacement along a (U11 0.034 against 0.024 Aa^2 measured) where the measured one is along c (U33 0.041 against 0.028 Aa^2). The uij change the Bragg cross sections by 0.2% on average."
+xmin = 10
+xmax = 520
+
+[[plot.data]]
+literature = "jacobs1985_koh_uij_o"
+
+[[plot]]
+kind = "uij"
+title = "off-diagonal displacements"
+cfg = [""]
+comment = "U13 of K and O at 294 K from single crystal X-ray diffraction (Jacobs et al. 1985): KOH_sg4_PotassiumHydroxide.ncmat has the measured value of K within 4%, and 70% more than the measured value of O."
+xmin = 10
+xmax = 520
+
+[[plot.data]]
+literature = "jacobs1985_koh_uij13"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of KOH was found."

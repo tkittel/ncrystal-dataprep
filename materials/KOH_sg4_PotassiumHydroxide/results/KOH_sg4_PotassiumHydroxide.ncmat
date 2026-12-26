@@ -1,61 +1,79 @@
 NCMAT v8
 #
-# Potassium Hydroxide (KOH, monoclinic, SG-4 / P2_1)
+# Potassium hydroxide (KOH, monoclinic, SG-11 / P2_1/m)
 #
 # Under usual conditions this phase exists from 227 to 517K. Below 227K, H
 # orders antiferroelectrically (P2_1/a, doubled cell), and above 517K KOH is
 # cubic up to the melting point at 679K.
 #
-# Lattice parameters (room temperature) of:
+# Structure (cell and positions of K and O) converted from:
 #
-#    "Structure of Potassium Hydroxide: An X-Ray and Infrared Study"
-#    Ibers, J. A., Kumamoto, J. and Snyder, R. G. [J. Chem. Phys. 33, 1960]
-#    DOI: https://dx.doi.org/10.1063/1.1731351
+#    "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzuechtung
+#     und roentgenographische Strukturbestimmung an der bei Raumtemperatur
+#     stabilen Modifikation"
+#    Jacobs, H., Kockelkorn, J. and Tacke, Th. [Z. Anorg. Allg. Chem. 531,
+#    1985]
+#    DOI: https://dx.doi.org/10.1002/zaac.19855311217
 #
-# with the atomic positions of the DFT calculation of the Materials Project:
+# That paper has the cell at 294K (single crystal X-ray diffraction). X-rays
+# do not locate H. H is disordered over two positions on either side of the
+# mirror plane through K and O, each half occupied, as found by neutron
+# diffraction on KOD at 300K [1]. H is placed at the O-D vector of [1]
+# (O-H 0.964Aa, O-H...O 3.35Aa). Ordered H (P2_1, as proposed by Ibers et
+# al. [2] from infrared spectra) fits the neutron data worse (R=7.9%
+# against 5.6%) [1].
+# NCrystal does not model thermal expansion: the volume grows by 6.2% from
+# 227 to 498K (Table 4 of that paper).
 #
-#    https://www.materialsproject.org/materials/mp-626716
-#
-# In this structure the H atoms are ordered along the zigzag chains of O,
-# as proposed by Ibers et al. Later studies find them disordered at room
-# temperature, over two positions related by a mirror plane (P2_1/m). This
-# changes the Bragg cross sections by about 8% on average.
-#
-# The VDOS curves were calculated using Phonopy[1] input files from[2] and
-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-#
-# References:
-#  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for KOH (mp-626716) of its version of 2018-04-17. A later version is
-#       at:
-#     https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483
-#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
-#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
-#       Chemical Theory and Computation 16 (2020) 5212,
-#       https://doi.org/10.1021/acs.jctc.0c00569
-#
-# The VDOS curves are of harmonic phonons of the ordered structure. They
-# reproduce the measured heat capacity within 8% from 50 to 140K, but are
-# too stiff above, as the motion of H becomes strongly anharmonic (26% less
-# heat capacity than measured at 298K).
+# The VDOS curves were calculated using Phonopy[3] input files from[4] and
+# OCLIMAX[5] software by Kemal Ramic from ESS Spallation Physics group.
+# They are of harmonic phonons of a DFT structure with ordered H. Their
+# mean squared displacements of K and O at 294K are 6 and 8% below those
+# of the X-ray study of the structure, and within the uncertainties of
+# those of [1]. They reproduce the measured heat capacity [6] within
+# 8% from 50 to 140K, but are too stiff above, as the motion of H becomes
+# strongly anharmonic (26% less heat capacity than measured at 298K).
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-626716 in the
-# later version of phonondb [2] (relative to the lattice vectors of its
-# cell, with beta=111.05). Only the shapes are used, the magnitudes of the
+# later version of phonondb [4] (relative to the lattice vectors of its
+# cell, with beta=111.05, in the setting of the file, H mirrored to the
+# listed position). Only the shapes are used, the magnitudes of the
 # displacements follow from the VDOS curves.
 #
+# References:
+#  [1]: B. Mach, H. Jacobs and W. Schaefer, "Bindungsverhaeltnisse in
+#       kristallinen Phasen von Kaliumdeuterohydroxid, KOD", Z. Anorg.
+#       Allg. Chem. 553 (1987) 187, https://doi.org/10.1002/zaac.19875531022
+#  [2]: J. A. Ibers, J. Kumamoto and R. G. Snyder, "Structure of Potassium
+#       Hydroxide: An X-Ray and Infrared Study", J. Chem. Phys. 33 (1960)
+#       1164, https://doi.org/10.1063/1.1731351
+#  [3]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [4]: Kyoto University database of phonon calculations (phonondb), files
+#       for KOH (mp-626716) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483
+#  [5]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+#       Chemical Theory and Computation 16 (2020) 5212,
+#       https://doi.org/10.1021/acs.jctc.0c00569
+#  [6]: M. A. White, A. Perrott, D. Britten and M. J. M. van Oort,
+#       "Thermodynamic characterization of the low-temperature phase
+#       transformations in KOH and KOD", J. Chem. Phys. 89 (1988) 4346,
+#       https://doi.org/10.1063/1.454819
+#
 @CELL
-  lengths 3.95 4 5.73
-  angles 90 103.6 90
+  lengths 3.957 3.995 5.742
+  angles 90 103.93 90
 @SPACEGROUP
-  4:b
+  11:b
 @ATOMSITES
-  H .4666 .4016 .9362 uij 0.02645 0.02416 0.02563 -0.0004882 0.009046 -0.001257
-  K .1428 .2583 .278 uij 0.01739 0.01722 0.01878 6.964e-05 0.006614 0.0001807
-  O .3861 .2395 .7943 uij 0.02353 0.01691 0.01968 -0.0001284 0.006837 -0.0003685
+  H .4274 .1799 .9313 uij 0.02645 0.02416 0.02563 0.0004882 0.009046 0.001257
+  K .1718 1/4 .2876 uij 0.01739 0.01722 0.01878 0 0.006614 0
+  O .3194 1/4 .7699 uij 0.02353 0.01691 0.01968 0 0.006837 0
+@ATOMOCCUPANCIES
+  H 1/2
 @DYNINFO
   element H
   fraction 1/3

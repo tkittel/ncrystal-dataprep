@@ -1,0 +1,20 @@
+{
+ "id": "mach1987_kod_d",
+ "reference": {
+  "authors": ["B.Mach", "H.Jacobs", "W.Schaefer"],
+  "title": "Bindungsverhaeltnisse in kristallinen Phasen von Kaliumdeuterohydroxid, KOD",
+  "publication": "Zeitschrift fuer anorganische und allgemeine Chemie 553 (1987) 187",
+  "year": 1987,
+  "doi": "10.1002/zaac.19875531022"
+ },
+ "origin": "Isotropic Debye-Waller factor B of D in KOD at 300 K, from neutron powder diffraction (P2_1/m, D half occupied on two positions, R = 5.6%), Table 3 of the publication. D in KOD for H in KOH: the displacements of D in its librations and stretching are smaller than those of H.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [300],
+   "b_AA2": [2.6],
+   "b_err_AA2": [0.7]
+  }
+ ]
+}

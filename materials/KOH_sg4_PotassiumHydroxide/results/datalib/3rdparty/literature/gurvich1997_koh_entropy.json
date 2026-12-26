@@ -1,0 +1,20 @@
+{
+ "id": "gurvich1997_koh_entropy",
+ "reference": {
+  "authors": ["L.V.Gurvich", "G.A.Bergman", "L.N.Gorokhov", "V.S.Iorish", "V.Ya.Leonidov", "V.S.Yungman"],
+  "title": "Thermodynamic properties of alkali metal hydroxides. Part II. Potassium, rubidium, and cesium hydroxides",
+  "publication": "Journal of Physical and Chemical Reference Data 26 (1997) 1031",
+  "year": 1997,
+  "doi": "10.1063/1.555996"
+ },
+ "origin": "Entropy of crystalline KOH per mol of KOH at 100, 200 and 298.15 K (Table 10 of the publication), evaluated from the heat capacity of White et al. 1988 with the transition at 226.7 K. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100, 200, 298.15],
+   "s_J_per_K_mol": [24.071, 54.935, 81.25]
+  }
+ ]
+}

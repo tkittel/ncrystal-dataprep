@@ -23,13 +23,14 @@
 
 
 # Phonons of KOH in phonondb (PBEsol, with Born charges): for the ordered
-# structure of the data file (mp-626716), VDOS per element and per principal
-# axis of the displacements of each site, and the displacements (uij) at
-# 293K. For the antiferroelectric low temperature phase (mp-642817), VDOS
-# per element, for comparison. phonondb has another origin and hand than
-# the setting used here (found by phonons.match_setting), and its own cell
-# (beta 111 instead of 103.6 degrees): the uij are given relative to its
-# lattice vectors.
+# DFT structure (mp-626716, sites below: its positions, in the cell of
+# Ibers et al. 1960), VDOS per element and per principal axis of the
+# displacements of each site, and the displacements (uij) at 293K. For the
+# antiferroelectric low temperature phase (mp-642817), VDOS per element,
+# for comparison. phonondb has another origin and hand than the setting
+# used here (found by phonons.match_setting), and its own cell (beta 111
+# instead of 103.6 degrees): the uij are given relative to its lattice
+# vectors.
 
 import json
 

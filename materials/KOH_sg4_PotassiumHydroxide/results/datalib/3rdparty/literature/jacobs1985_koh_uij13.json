@@ -1,0 +1,29 @@
+{
+ "id": "jacobs1985_koh_uij13",
+ "reference": {
+  "authors": ["H.Jacobs", "J.Kockelkorn", "Th.Tacke"],
+  "title": "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzuechtung und roentgenographische Strukturbestimmung an der bei Raumtemperatur stabilen Modifikation",
+  "publication": "Zeitschrift fuer anorganische und allgemeine Chemie 531 (1985) 119",
+  "year": 1985,
+  "doi": "10.1002/zaac.19855311217"
+ },
+ "origin": "Anisotropic displacements U13 of K and O of KOH at 294 K, from single crystal X-ray diffraction (MoKa, P2_1/m, R = 0.047), Table 3 of the publication (U12 = U23 = 0 by the site symmetry).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "K",
+   "component": "U13",
+   "temperatures_K": [294],
+   "uij_AA2": [0.0085],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "O",
+   "component": "U13",
+   "temperatures_K": [294],
+   "uij_AA2": [0.0058],
+   "uij_err_AA2": [0.0008]
+  }
+ ]
+}
