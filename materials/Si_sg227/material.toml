@@ -2,7 +2,11 @@ stdlib = [ "Si_sg227.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 42
-changelog = """Si_sg227.ncmat: header updated (title and phase range, Wyckoff \
-reference with its COD address, mp-149 as compatible, year and authors of \
-the VDOS paper, and the mean squared displacement, heat capacity and \
-entropy of the VDOS against measurements)."""
+changelog = """Si_sg227.ncmat: VDOS calculated from the Born-von Karman \
+force constants that Flensburg and Stewart 1999 fitted to the measured \
+phonons (was digitised from a PBEsol calculation of Liu et al. 2014), \
+which brings the mean squared displacement at 293K within 4% of the \
+measured one (was 19% above it) and the heat capacity within -2 to +4% from \
+30 to 300K (was 33% above it at 30K), header updated (title and phase range, Wyckoff reference \
+with its COD address, mp-149 as compatible, the VDOS against \
+measurements)."""

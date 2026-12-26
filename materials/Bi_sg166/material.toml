@@ -2,8 +2,9 @@ stdlib = [ "Bi_sg166.ncmat" ]
 slow = [ "fetch.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 40
-changelog = """Bi_sg166.ncmat: VDOS below 3meV replaced by the Debye limit \
-of the measured heat capacity (Debye temperature 120K at 0K), which brings \
+changelog = """Bi_sg166.ncmat: VDOS below 3meV replaced by an E^2 curve \
+below 2.1meV, as the heat capacity measured from 1 to 2K requires (Debye \
+temperature 120K), joined to the measured VDOS by a straight line, which brings \
 the mean squared displacement within 2% of the measured one at 100 and \
 298K (was 18 to 20% above it), uij added (shape from the single crystal \
 X-ray refinement of Wei et al. 2019 at 298K), phase range, VDOS reference \

@@ -25,20 +25,21 @@ NCMAT v8
 #
 # The VDOS curve above 3.0meV is that of [2], an average of the phonon spectra
 # compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe,
-# 1987). Below 2.1meV it is the Debye limit of the heat capacity measured from
-# 1 to 2K (Debye temperature 120K at 0K [3]), joined to it by a straight line,
-# with 2.1meV fitted to the heat capacity measured from 1 to 30K [3] (within
-# 1.9% rms, 5% at most). The curve of [2] alone is linear in E below 2meV and
-# twice that limit there, which puts the heat capacity 31% above the measured
-# one at 5K and the mean squared displacement 18% above the measured one at
-# 298K. With the Debye limit, the mean squared displacement is 0.0186Aa^2 at
-# 298K and 0.0064Aa^2 at 100K, against 0.01890(12) and 0.00636(14)Aa^2 from
-# single crystal X-ray diffraction [1], which were not used to make the curve.
-# The harmonic heat capacity is within 4% of that measured from 60 to 298K [4]
-# (Cp - Cv is about 1%). The force constant models of [5], fitted to the
-# phonons measured along the trigonal axis [6], are 13 to 15% (rms) from the
-# phonons measured in the other directions, with mean squared displacements 26
-# to 32% above the measured ones.
+# 1987). Below 2.1meV it follows E^2, as the heat capacity measured from 1 to
+# 2K requires (Debye temperature 120K at 0K [3]), and a straight line joins
+# the two parts between 2.1 and 3.0meV. The point 2.1meV gives the best fit to
+# the heat capacity measured from 1 to 30K [3] (within 1.9% rms, 5% at most).
+# The curve of [2] alone is linear in E below 2meV and twice the E^2 limit
+# there, which puts the heat capacity 31% above the measured one at 5K and the
+# mean squared displacement 18% above the measured one at 298K. With the E^2
+# limit, the mean squared displacement is 0.0186Aa^2 at 298K and 0.0064Aa^2 at
+# 100K, against 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray
+# diffraction [1], which were not used to make the curve. The harmonic heat
+# capacity is within 4% of that measured from 60 to 298K [4] (Cp - Cv is about
+# 1%). The force constant models of [5], fitted to the phonons measured along
+# the trigonal axis [6], are 13 to 15% (rms) from the phonons measured in the
+# other directions, with mean squared displacements 26 to 32% above the
+# measured ones.
 #
 # The shape of the anisotropic displacements (uij) is from the single crystal
 # X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
@@ -88,7 +89,7 @@ NCMAT v8
 @SPACEGROUP
   166:h
 @ATOMSITES
-  Bi 0 0 .23389 uij 0.019928667133333 0.019928667133333 0.01684 0.0099643335666667 0 0
+  Bi 0 0 .23389 uij 0.01993 0.01993 0.01684 0.009965 0 0
 @DYNINFO
   element Bi
   fraction 1

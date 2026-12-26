@@ -128,6 +128,9 @@ measurement of the displacements of Bi exists (Fischer, Sosnowska and
 Szymanski, J. Phys. C 11 (1978) 1043,
 https://doi.org/10.1088/0022-3719/11/6/011) and was not checked.
 
+In the file the uij are those of the CIF at 298 K, with U12 = 0.009965
+(CIF 0.00996(6)) so that U12 = U11/2 holds with the digits of U11.
+
 With the proposed VDOS, the file gives U11 0.01961, U33 0.01657 Aa^2 at
 298 K (Wei et al. 0.01993, 0.01684) and 0.00676, 0.00571 at 100 K
 (0.00718, 0.00472).
@@ -214,8 +217,20 @@ Total cross sections (`scripts/plots.py`, input EXFOR files):
   4NN 2.15, 1.85, 2.00). This is the incoherent approximation for a
   coherent scatterer (sigma_inc about 0.008 b): in a polycrystal below the
   cut-off, coherent one-phonon scattering is limited by momentum
-  conservation, which the incoherent approximation ignores. From 6.7 to
-  7.9 Aa at 300 K the calculated total is 15 to 25% above the measured one.
+  conservation, which the incoherent approximation ignores.
+- The sample of Hughes and Palevsky did not scatter as a powder. At the
+  edge of the 012 reflection (6.56 Aa) the polycrystal curve rises by
+  7.4 b, their cross section by 0.15 b at 300 K and 0.35 b at 100 K. From
+  4.5 to 6.4 Aa they measured 1.0 to 2.1 b, against 5 to 9.5 b for a
+  polycrystal (and 0.3 to 0.8 b without Bragg scattering), and from 6.6
+  to 7.9 Aa, where only the weak 003 and 101 reflections remain, 9 to 25%
+  below the polycrystal curve. So their sample was a single crystal or a
+  few large grains (EXFOR gives no sample details, and the paper, about
+  the absorption cross section, is not held). Below the cut-off this makes
+  no difference in NCrystal, and the single crystal of Rustad et al. shows
+  the same excess. Egelstaff 1953 (powder, shot, cast) shows the full
+  Bragg scattering. The plot is titled "cold neutrons" and its comment says
+  this.
 - Single crystals (bragg=0 curves): Rustad et al. 1965 (EXFOR 12675002,
   297 K) below 1.3 meV 0.55 to 0.70 b against 0.71 to 0.87 b (same limit),
   above 2 meV peaks from Bragg reflections of the crystals. At 77 K

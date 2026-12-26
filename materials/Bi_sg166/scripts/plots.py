@@ -554,7 +554,7 @@ branch_reason = ( 'Branches are labelled by their representation, found from'
 # extrapolation below 56K, see README.md). msd and uij: Wei et al. 2019,
 # and the msd from the Debye-Waller integrals of Keinert et al. 1992. VDOS:
 # none measured as numbers. Dispersion: Yarnell et al. 1964 and Smith 1967,
-# against the branches of Smith's 4NN model (on request).
+# against the branches of Smith's 4NN model (extra).
 validation = f"""\
 # Validation of {fn} against measured total cross sections, heat
 # capacities, displacements and phonon dispersion.
@@ -582,7 +582,7 @@ extra = true
 
 [[plot]]
 kind = "total_xs"
-title = "polycrystals, cold neutrons"
+title = "cold neutrons"
 cfg = ["", "temp=100K"]
 extra_cfg = ["temp=500K"]
 comment = "Below the Bragg cut-off at 7.9 Aa only inelastic scattering and \
@@ -593,10 +593,18 @@ and Palevsky 1953 at 300 K from 9.2 to 21.8 Aa (0.76 to 1.40 b against \
 0.54 to 0.98 b), 1.6 times at 100 K and 1.8 times at 500 K. All the VDOS \
 curves compared (the curve of Keinert et al. 1992 alone, a Debye model, \
 the force constants of Smith 1967) give the same within 6%, so the excess \
-comes from the approximation, not from the VDOS. Above the cut-off, from \
-6.7 to 7.9 Aa at 300 K, the calculated cross section is 15 to 25% above \
-the measured one. Egelstaff 1953 measured powder, shot and cast blocks, \
-which scatter more (cast samples can add small angle scattering)."
+comes from the approximation, not from the VDOS. The sample of Hughes and \
+Palevsky did not scatter as a powder: at the edge of the 012 reflection \
+(6.6 Aa), where the curve of a polycrystal rises by 7.4 b, their cross \
+section rises by only 0.15 b at 300 K (0.35 b at 100 K), so it was a \
+single crystal or a few large grains. Their values from 4.5 to 6.4 Aa \
+(1.0 to 2.1 b) are therefore far below the curves (5 to 9.5 b), and from \
+6.6 to 7.9 Aa, where only the weak 003 and 101 reflections add to the \
+curves, 9 to 25% below them. Below the cut-off the grain size makes no \
+difference in NCrystal, and single crystals show the same excess there \
+(Rustad et al. 1965, plot of single crystals). Egelstaff 1953 measured \
+powder, shot and cast blocks, which scatter as polycrystals (cast samples \
+can add small angle scattering)."
 xmin = 1e-4
 xmax = 0.1
 
@@ -633,8 +641,8 @@ higher energies Bragg reflections of the crystals add peaks. At 77 K the \
 lowest measured values, 0.30 to 0.35 b from 1.2 to 2.1 meV, are 15 to 35% \
 above the curve, as the smaller inelastic cross section there makes any \
 such contribution relatively larger. The measurements of Grabcev et al. \
-1979 at 297 and 80 K (EXFOR 30528008) are in one subentry with two \
-temperatures, which can not be shown yet."
+1979 at 297 and 80 K (EXFOR 30528008) are not in the plot, as both \
+temperatures are in one subentry."
 xmin = 5e-4
 xmax = 0.1
 
@@ -657,14 +665,13 @@ cfg = [""]
 comment = "Above 0.3 eV the cross section is 2.1 and 2.3% below the precise \
 measurements of Waschkowski and Koester 1976 at 1.26 and 5.19 eV (9.257 \
 and 9.283 b, against 9.07 b), as are those of Koester et al. 1988 and 1995 \
-(EXFOR 22104004, 22716006, with columns which can not be shown yet). \
-NCrystal takes \
-the free cross section from the coherent scattering length of Bi, measured \
-at zero momentum transfer where it includes the neutron-electron \
-scattering, which the free cross section at these energies lacks (Koester \
-et al. derive the neutron-electron scattering length from this \
-difference, Koester et al. 1995). Above 100 eV resonances of Bi change \
-the cross section."
+(EXFOR 22104004, 22716006, not in the plot as their extra columns are not \
+read). NCrystal takes the free cross section from the coherent scattering \
+length of Bi, measured at zero momentum transfer where it includes the \
+neutron-electron scattering, which the free cross section at these energies \
+lacks (Koester et al. derive the neutron-electron scattering length from this \
+difference, Koester et al. 1995). Above 100 eV resonances of Bi change the \
+cross section."
 xmin = 0.05
 xmax = 200
 
@@ -696,14 +703,15 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Below 2.1 meV the VDOS of {fn} is the Debye limit of the heat \
-capacity measured from 1 to 2 K (Debye temperature 120 K at 0 K), joined \
-by a straight line to the curve of Keinert et al. 1992 at 3.0 meV, with \
-2.1 meV fitted to these heat capacities from 1 to 30 K: within 5% there \
-(1.9% rms). The curve of Keinert et al. alone, linear in E below 2 meV, \
-gives 83% too much at 2 K and 31% at 5 K. From 60 to 298 K {fn} is \
-within 4% of Anderson 1930 (whose values scatter by about 2%), and Cp - Cv \
-is about 1% at 298 K."
+comment = "Below 2.1 meV the VDOS of {fn} follows E^2, as the heat \
+capacity measured from 1 to 2 K requires (Debye temperature 120 K at \
+0 K). Above 3.0 meV it is the curve of Keinert et al. 1992, which near \
+2 meV is twice that limit, and a straight line joins the two. The point \
+2.1 meV gives the best fit to the heat capacities from 1 to 30 K: within \
+5% there (1.9% rms). The curve of Keinert et al. alone, linear in E below 2 \
+meV, gives 83% too much at 2 K and 31% at 5 K. From 60 to 298 K {fn} is within \
+4% of Anderson 1930 (whose values scatter by about 2%), and Cp - Cv is about \
+1% at 298 K."
 xmin = 1
 xmax = 300
 
@@ -747,10 +755,8 @@ comment = "The shape of the uij of {fn} is that measured by Wei et al. \
 2019 at 298 K (U33/U11 0.845), where it agrees by construction within \
 2%. At 100 K they measured 0.657, but there the displacements are three \
 times smaller, so the same error from the strong absorption (transmission \
-0.4 to 5%) changes the shape three times more. A neutron measurement of \
-the displacements of Bi (Fischer, Sosnowska and Szymanski 1978) was not \
-checked. The shape changes the coherent elastic cross section at 293 K by \
-0.1% rms (with that of 100 K by 0.5%)."
+0.4 to 5%) changes the shape three times more. The shape changes the coherent \
+elastic cross section at 293 K by 0.1% rms (with that of 100 K by 0.5%)."
 xmin = 1
 xmax = 540
 
@@ -771,13 +777,12 @@ title = "phonon dispersion"
 directions = ["Gamma-T", "Gamma-K-X", "Gamma-X"]
 comment = "Phonons measured on single crystals by inelastic neutron \
 scattering along the trigonal axis (Gamma-T, Yarnell et al. 1964, at 75 K \
-and on request 300 K, about 1.5% lower), along the binary axis \
-(Gamma-K-X) and along Gamma-X in a mirror plane (Smith 1967, 75 K). On \
-request, the branches of the fourth-neighbour axially symmetric model \
-that Smith fitted to the trigonal ones: within 4.1% (rms) of these, but \
-15.9% and 14.7% from those along Gamma-K-X and Gamma-X. z is the reduced \
-wave vector of the publications: q = z times half the first reciprocal \
-lattice vector along the direction."
+and 300 K, about 1.5% lower), along the binary axis (Gamma-K-X) and along \
+Gamma-X in a mirror plane (Smith 1967, 75 K). Also the branches of the \
+fourth-neighbour axially symmetric model that Smith fitted to the trigonal \
+ones: within 4.1% (rms) of these, but 15.9% and 14.7% from those along \
+Gamma-K-X and Gamma-X. z is the reduced wave vector of the publications: q = z \
+times half the first reciprocal lattice vector along the direction."
 
 [[plot.data]]
 literature = "yarnell1964_bi"

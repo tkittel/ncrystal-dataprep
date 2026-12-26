@@ -197,7 +197,9 @@ def d2( key ):
     return max( b['max_second_difference']
                 for b in P.calc_bands()[key].values() )
 
-def validation( q, xs ):
+def validation( q, xs, bragg, ent ):
+    lo = xs_text( xs, ( '10943002', '10943003' ) )
+    rt = xs_text( xs, ( '10943004', '13733004' ) )
     line = ( 'Branches at steps of 0.01 in xi, followed through crossings by'
              ' eigenvector overlap: the largest second difference along a'
              ' branch is {:.2f} THz, and the curves were checked by eye.' )
@@ -207,27 +209,31 @@ def validation( q, xs ):
 # diffraction, and the phonon dispersion.
 
 [[datafile]]
-file = "{P.fn_liu}"
-label = "NCrystal 4.4.6 (PBEsol)"
-reason = "The phonon spectrum of NCrystal 4.4.6, digitised from a PBEsol \
-calculation of Liu et al. 2014: too soft at low energies, with a mean squared \
-displacement at 293K {q['liu']['dmsd']}% above the measured one, a heat \
-capacity {q['liu']['cv100']}% above the measured one at 100K and \
-{q['liu']['cv30']}% at 30K, and an entropy at 298K {q['liu']['s']}% high."
-
-[[datafile]]
 file = "{P.fn_pdb}"
-label = "phonondb (PBEsol)"
+label = "phonondb mp-149 (PBEsol)"
 reason = "Phonon spectrum from the force constants of phonondb (PBEsol, \
 mp-149): its transverse acoustic branches are {q['phonondb']['ta']}% below \
 the measured ones (rms), so the mean squared displacement at 293K is \
-{q['phonondb']['dmsd']}% above the measured one, and the heat capacity \
-{q['phonondb']['cv30']}% above it at 30K."
+{q['phonondb']['dmsd']}% above the measured one, the heat capacity \
+{q['phonondb']['cv30']}% above it at 30K, and the entropy at 298K \
+{q['phonondb']['s']}% high. The raw single crystal cross sections from 12meV \
+to 0.3eV are closer to it, but only because the same measurements are 8 to \
+11% above all curves above 5eV (see the plots of single crystals)."
+
+[[datafile]]
+file = "{P.fn_liu}"
+label = "Liu et al. 2014 (PBEsol)"
+reason = "Phonon spectrum digitised from a PBEsol calculation of Liu et al. \
+2014 (one of the three volumes of their Figure 6): the same as phonondb \
+within 2%, too soft at low energies, with a mean squared displacement at \
+293K {q['liu']['dmsd']}% above the measured one, a heat capacity \
+{q['liu']['cv100']}% above the measured one at 100K and {q['liu']['cv30']}% \
+at 30K, and an entropy at 298K {q['liu']['s']}% high."
 extra = true
 
 [[datafile]]
 file = "{P.fn_mp}"
-label = "Materials Project (PBE)"
+label = "Materials Project mp-149 (PBE)"
 reason = "Phonon spectrum from the force constants of the Materials Project \
 (PBE, pheasy, mp-149): its transverse acoustic branches are {q['mp']['ta']}% \
 below the measured ones (rms), so the mean squared displacement at 293K is \
@@ -239,17 +245,17 @@ extra = true
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Measured by Nilsson and Nelin 1972 at 300 K (80 K on request), and \
-the Raman frequency of Parker et al. 1967, against the branches of the force \
-constants behind {fn} (Flensburg and Stewart 1999) and of the DFT \
-calculations of phonondb and the Materials Project. xi is along [xi,0,0], \
-[xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The \
-transverse acoustic branches of {fn} are within {q['bvk']['ta']}% (rms) of \
-the measured ones, those of phonondb and the Materials Project \
-{q['phonondb']['ta']} and {q['mp']['ta']}% below them (12 to 13% at the X \
-point), and their optical frequency at the zone centre is 2% below the Raman \
-frequency. The phonon spectrum of NCrystal 4.4.6 comes from a published \
-figure, without branches."
+comment = "Measured by Nilsson and Nelin 1972 at 300 K and 80 K, and the Raman \
+frequency of Parker et al. 1967, against the branches of the force constants \
+behind {fn} (Flensburg and Stewart 1999) and of the DFT calculations of \
+phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and \
+[xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic \
+branches of {fn} are within {q['bvk']['ta']}% (rms) of the measured ones, \
+those of phonondb and the Materials Project {q['phonondb']['ta']} and \
+{q['mp']['ta']}% below them (12 to 13% at the X point), and their optical \
+frequency at the zone centre is 2% below the Raman frequency. The phonon \
+spectrum of Liu et al. 2014 is digitised from a published figure, without \
+branches."
 
 [[plot.data]]
 literature = "nilsson1972_si"
@@ -286,9 +292,12 @@ spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et \
 al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the \
 value of their lattice dynamics. At 293 K {fn} gives {q['bvk']['msd']} Aa^2, \
 {q['bvk']['dmsd']}% above the value of Butt et al. and {q['bvk']['dspk']}% \
-above that of Spackman, NCrystal 4.4.6 gives {q['liu']['msd']} Aa^2 \
-({q['liu']['dmsd']}% and {q['liu']['dspk']}% above), phonondb and the \
-Materials Project {q['phonondb']['msd']} Aa^2."
+above that of Spackman, phonondb and the Materials Project \
+{q['phonondb']['msd']} Aa^2 ({q['phonondb']['dmsd']}% and \
+{q['phonondb']['dspk']}% above), Liu et al. 2014 {q['liu']['msd']} Aa^2. \
+With the larger displacements of these calculations the Bragg cross \
+section at 293 K would be {bragg[1.0]:.0f}% lower at 1 Aa and \
+{bragg[0.5]:.0f}% lower at 0.5 Aa."
 xmin = 2
 xmax = 900
 
@@ -316,9 +325,9 @@ comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at \
 most 0.1% up to 300 K). {fn} is {q['bvk']['cvlo']} to +{q['bvk']['cvhi']}% \
 from the measured values from 30 to 300 K: its force constants describe the \
 phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. \
-NCrystal 4.4.6 is {q['liu']['cv100']}% above the measured values at 100 K and \
-{q['liu']['cv30']}% at 30 K, phonondb and the Materials Project \
-{q['phonondb']['cv100']} and {q['phonondb']['cv30']}%."
+phonondb and the Materials Project are {q['phonondb']['cv100']}% above the \
+measured values at 100 K and {q['phonondb']['cv30']}% at 30 K, Liu et al. \
+2014 {q['liu']['cv100']} and {q['liu']['cv30']}%."
 xmin = 5
 xmax = 310
 
@@ -330,12 +339,15 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy at 298.15 K from the measured heat capacity of Flubacher \
-et al. 1959, and the evaluation of NIST-JANAF. {fn} gives the measured value \
-at 298.15 K, NCrystal 4.4.6 is {q['liu']['s']}% above it, phonondb and the \
-Materials Project {q['phonondb']['s']}%. Above room temperature the harmonic \
-entropy falls below the measured one (4% at 1000 K in phonon energies), as \
-the phonons soften on heating."
+comment = "Entropy at 298.15 K from the heat capacity measured by Flubacher \
+et al. 1959, and from 100 to 1000 K that of the NIST-JANAF evaluation. {fn} \
+gives the measured value at 298.15 K, phonondb and the Materials Project are \
+{q['phonondb']['s']}% above it, Liu et al. 2014 {q['liu']['s']}%. On heating \
+the phonons soften, which no fixed phonon spectrum follows: at \
+{ent['T']} K the entropy of {fn} is {ent['bvk']:.1f}% below NIST-JANAF, as \
+for phonon energies {ent['shift']:.0f}% too high. The softer DFT curves come \
+closer there by accident: they are {ent['dft500']} above NIST-JANAF at \
+500 K."
 xmin = 50
 xmax = 1000
 
@@ -361,14 +373,18 @@ Debye-Waller factors test it instead."
 kind = "total_xs"
 title = "single crystals at 21 and 77 K"
 cfg = ["temp=21K;bragg=0", "temp=77K;bragg=0"]
-comment = "Single crystal of Brugger et al. 1979 (28.8 cm long): compare with \
+comment = "Single crystal of Brugger et al. 1979 (28.8 cm long), against \
 the curves without Bragg scattering (bragg=0), in which coherent inelastic \
-scattering is treated in the incoherent approximation. Above 5 eV, where the \
-curves no longer depend on the phonons, the measured values are 10% above all \
-curves. From 12 meV to 1 eV they are {xs['10943002']['bvk']:+.0f}% (21 K) and \
-{xs['10943003']['bvk']:+.0f}% (77 K) above {fn}, and \
-{xs['10943002']['liu']:+.0f}% and {xs['10943003']['liu']:+.0f}% from NCrystal \
-4.4.6: relative to the measurement above 5 eV, {fn} is closer by 3 to 5%."
+scattering is treated in the incoherent approximation. From 12 meV to 1 eV \
+the measured values are {lo['bvk']} above {fn} at 21 and 77 K, and \
+within {lo['dft']} of the DFT curves (phonondb, Materials Project, Liu et al. \
+2014). But the same measurements are {lo['ep']} above all curves above \
+5 eV, where the curves no longer depend on the phonons, and this excess is \
+in the scattering: below 20 meV at 21 K, where absorption makes almost all \
+of the cross section, they agree with all curves. Scaled to that level, \
+the scattering of {fn} is within {lo['sbvk']:.0f}% of the measured one \
+from 40 meV to 1 eV, those of the DFT curves up to {lo['sdft']:.0f}% \
+below it."
 xmin = 2e-3
 xmax = 40
 
@@ -385,17 +401,20 @@ kind = "total_xs"
 title = "single crystals at room temperature"
 cfg = ["bragg=0"]
 extra_cfg = ["temp=868K;bragg=0"]
-comment = "Single crystals, compared with the curves without Bragg scattering \
+comment = "Single crystals, against the curves without Bragg scattering \
 (bragg=0), in which coherent inelastic scattering is treated in the \
-incoherent approximation. Above 5 eV, where the curves no longer depend on \
-the phonons, Brugger et al. 1979 (298 K) and Harvey and Mook 1982 are 11% and \
-8% above all curves. From 12 meV to 1 eV they are \
-{xs['10943004']['bvk']:+.0f}% and {xs['13733004']['bvk']:+.0f}% above {fn}, \
-with a flat ratio (spread 2 to 3%), and {xs['10943004']['liu']:+.0f}% and \
-{xs['13733004']['liu']:+.0f}% from NCrystal 4.4.6, whose ratio dips by 8% \
-near 50 meV (spread 4%). The rod of Aizawa et al. 1985 and the crystal of \
+incoherent approximation. From 12 meV to 1 eV Brugger et al. 1979 (298 K) \
+and Harvey and Mook 1982 are {rt['bvk']} above {fn}, and within \
+{rt['dft']} of the DFT curves (phonondb, Materials Project, Liu et al. 2014). \
+But the same measurements are {rt['ep']} above all curves above 5 eV, where \
+the curves no longer depend on the phonons, and this excess is in the \
+scattering (see the plot at 21 and 77 K). Scaled to that level, the scattering \
+of {fn} is within {rt['sbvk']:.0f}% of the measured one from 40 meV to 1 eV, a \
+flat ratio, while those of the DFT curves fall up to {rt['sdft']:.0f}% below \
+it near 50 to 150 meV. Other measurements above 5 eV are only 1 to 3% above \
+the curves (plot above 1 eV). The rod of Aizawa et al. 1985 and the crystal of \
 Grabcev et al. 1979 are 10 to 25% below the other measurements at 25 meV to \
-0.3 eV. On request: Aizawa et al. at 868 K."
+0.3 eV. Aizawa et al. also measured at 868 K."
 xmin = 2e-3
 xmax = 40
 
@@ -461,17 +480,64 @@ exfor = "41382007"
 '''
 
 def xs_ratios():
-    # Mean measured/calculated-1 (%) of the single crystals from 12meV to
-    # 1eV: {subentry: {key: value}}.
+    # Single crystals: mean measured/calculated-1 (%) from 12meV to 1eV
+    # (key), from 5 to 40eV ('ep', the same for all curves within 0.1%),
+    # and the lowest and highest measured/calculated-1 (%) of the
+    # scattering from 40meV to 1eV relative to that at 5 to 40eV
+    # ('s' + key): {subentry: {key: value}}.
     out = {}
-    files = { 'liu' : P.out( P.fn_liu ), 'bvk' : P.out( fn ) }
+    files = { 'liu' : P.out( P.fn_liu ), 'bvk' : P.out( fn ),
+              'pdb' : P.out( P.fn_pdb ), 'mp' : P.out( P.fn_mp ) }
     for sub, T, _ in P.crystals:
         E, s, _ = compare.exfor( sub )
         sel = ( E >= 0.012 ) & ( E < 1 )
+        ep = ( E >= 5 ) & ( E < 40 )
         out[sub] = { k : 100 * np.expm1( np.log(
             s[sel] / P.crystal_xs( f, T, E[sel] ) ).mean() )
                      for k, f in files.items() }
+        out[sub]['ep'] = 100 * np.expm1( np.log(
+            s[ep] / P.crystal_xs( files['bvk'], T, E[ep] ) ).mean() )
+        for k, f in files.items():
+            r = 100 * ( np.array( P.scattering_ratio( sub, T, f )[0] ) - 1 )
+            out[sub][f's{k}'] = ( r.min(), r.max() )
     return out
+
+def xs_text( xs, subs ):
+    # Numbers for the comments of the plots of single crystals subs.
+    def rng( key, i ):
+        return min( xs[s][key][i] for s in subs )
+    dft = max( abs( xs[s][k] ) for s in subs for k in ( 'liu', 'pdb', 'mp' ) )
+    ep = sorted( { f'{xs[s]["ep"]:.0f}' for s in subs }, key = float )
+    return { 'dft' : f'{dft:.0f}%',
+             'bvk' : ' and '.join( f'{xs[s]["bvk"]:.0f}%' for s in subs ),
+             'ep' : ' to '.join( ep ) + '%',
+             'sbvk' : max( abs( xs[s]['sbvk'][i] ) for s in subs
+                           for i in ( 0, 1 ) ),
+             'sdft' : -min( rng( k, 0 ) for k in ( 'sliu', 'spdb', 'smp' ) ) }
+
+def bragg_change():
+    # Change (%, positive: lower) of the Bragg cross section at 293.15K with
+    # the curve of phonondb instead of the proposed one, at 0.5 and 1 Aa.
+    import NCrystal as NC
+    x = { k : NC.createScatter( f'{f};temp=293.15K;comp=coh_elas' ).xsect(
+        wl = [ 0.5, 1.0 ] ) for k, f in ( ( 'bvk', P.out( fn ) ),
+                                          ( 'pdb', P.out( P.fn_pdb ) ) ) }
+    return { w : 100 * ( 1 - p / b ) for w, p, b in zip(
+        ( 0.5, 1.0 ), x['pdb'], x['bvk'], strict = True ) }
+
+def entropy_numbers():
+    # Entropy against NIST-JANAF at 1000K (proposed, %, and the shift of its
+    # phonon energies that it implies, %) and of the DFT curves at 500K.
+    Tj, _, Sj = compare.janaf( 'Si-001' )
+    def dev( f, t ):
+        return 100 * ( compare.entropy_file( f, [ t ] )[0]
+                       / Sj[ Tj == t ][0] - 1 )
+    E, g = compare.full_vdos( P.out( fn ) )
+    shift = 100 * -compare.softening( E, g, [ 1000.0 ],
+                                      [ Sj[ Tj == 1000 ][0] ] )[0]
+    d = [ dev( P.out( f ), 500 ) for f in ( P.fn_liu, P.fn_pdb, P.fn_mp ) ]
+    return { 'T' : 1000, 'bvk' : -dev( P.out( fn ), 1000 ), 'shift' : shift,
+             'dft500' : f'{min( d ):.1f} to {max( d ):.1f}%' }
 
 def main():
     cs = produce.curves()
@@ -479,7 +545,8 @@ def main():
     for k in ( 'bvk', 'phonondb', 'mp' ):
         rms, _ = produce.ta_rms( k )
         q[k]['ta'] = f'{rms:.0f}' if k != 'bvk' else f'{rms:.1f}'
-    compare.export_validation( fn, validation( q, xs_ratios() ) )
+    compare.export_validation( fn, validation(
+        q, xs_ratios(), bragg_change(), entropy_numbers() ) )
     for f in ( P.fn_liu, P.fn_pdb, P.fn_mp ):
         compare.export_datafile( f )
     export_thermo()

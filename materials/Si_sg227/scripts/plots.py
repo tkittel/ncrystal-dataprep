@@ -30,6 +30,8 @@
 # material. Numbers quoted in README.md and the validation texts are
 # printed.
 
+import itertools
+
 import NCrystal as NC
 import numpy as np
 import produce
@@ -254,6 +256,25 @@ def crystal_xs( f, T, E ):
     ab = NC.createAbsorption( f'{f};temp={T}K' )
     return sc.xsect( ekin = E ) + ab.xsect( ekin = E )
 
+# Bins (eV) of the measured over calculated scattering of single crystals,
+# from where scattering dominates the cross section at 21K to 1eV.
+SCAT_BINS = ( 0.04, 0.08, 0.15, 0.3, 0.6, 1.0 )
+
+def scattering_ratio( sub, T, f ):
+    # Measured over calculated scattering (total minus absorption) of a
+    # single crystal (no Bragg scattering), relative to its mean from 5 to
+    # 40eV, where it no longer depends on the phonons: geometric means in
+    # SCAT_BINS, and that mean itself.
+    en, s, _ = compare.exfor( sub )
+    ab = NC.createAbsorption( f'{f};temp={T}K' ).xsect( ekin = en )
+    r = ( s - ab ) / ( crystal_xs( f, T, en ) - ab )
+    def mean( lo, hi ):
+        sel = ( en >= lo ) & ( en < hi )
+        return np.exp( np.log( r[sel] ).mean() )
+    lvl = mean( 5, 40 )
+    return [ mean( lo, hi ) / lvl
+             for lo, hi in itertools.pairwise( SCAT_BINS ) ], lvl
+
 def plot_crystals():
     # Measured over calculated total cross sections of single crystals,
     # without Bragg scattering, and the printed means of the log of the
@@ -276,6 +297,10 @@ def plot_crystals():
                    f' {100 * np.expm1( np.log( r[th] ).mean() ):+.1f}% (sd'
                    f' {100 * np.log( r[th] ).std():.1f}%), 5-40eV'
                    f' {100 * np.expm1( np.log( r[ep] ).mean() ):+.1f}%' )
+            sr, lvl = scattering_ratio( sub, T, f )
+            print( f'  scattering measured/calculated relative to 5-40eV'
+                   f' ({lvl:.3f}), 40meV-1eV bins: ' + ' '.join(
+                       f'{100 * ( x - 1 ):+.1f}%' for x in sr ) )
         ax.axhline( 1, color = 'k', lw = 0.5 )
         ax.set_xscale( 'log' )
         ax.set_title( title, fontsize = 9 )

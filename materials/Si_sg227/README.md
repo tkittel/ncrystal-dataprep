@@ -30,7 +30,14 @@
   coherent elastic (Bragg) cross section rises by 6% at 1 Aa and 13% at
   0.5 Aa (smaller Debye-Waller damping), the inelastic
   one falls by 8 to 15% from 0.5 to 6 Aa (incoherent approximation), at
-  20K by 4 to 33% (long wavelengths most).
+  20K by 4 to 33% (long wavelengths most). The comment of the msd plot
+  gives the Bragg change against phonondb (6% at 1 Aa, 13% at 0.5 Aa).
+- **Single crystal cross sections**: in raw numbers the DFT curves are
+  closer (within 2% from 12 meV to 1 eV, the proposal 5 to 9% below the
+  data), but the same data are 8 to 11% above all curves above 5 eV.
+  Scaled to that level, the scattering of the proposal is flat within 4%
+  from 40 meV to 1 eV, the DFT curves fall up to 15% below (see
+  Validation). The choice stays with the proposal.
 - **Not proposed**: phonondb and the Materials Project (mp-149), whose TA
   branches are 9.4 and 9.5% below the measured ones (12 to 13% at X), with
   msd 21% above Butt et al. and Cv 7% above Cp at 100K and 39 to 40% at
@@ -183,23 +190,44 @@ high resolution Larson et al. 1976 +3%, Alexandrov et al. 2003 +1%). From
 | Brugger 298K | +8.6% (sd 2.4%) | +1.6% (sd 4.1%) | +10.9% |
 | Harvey and Mook 293K | +6.4% (sd 3.1%) | -0.1% (sd 4.4%) | +8.0% |
 
-The PBEsol curve of NCrystal 4.4.6 is closer in mean, but against the same
-measurement above 5 eV, which is common to all curves, the proposal is
-closer (2 to 5% below the offset, against 7 to 8%), and at room
-temperature its ratio is flatter (sd 2.4 to 3.1% against 4.1 to 4.4%): the
-too soft VDOS compensates the offset of the measurements in the mean. The
-coherent inelastic scattering of Si is treated in the incoherent
-approximation in all curves, so these cross sections cannot settle the
-choice alone. Aizawa et al. (1985, a rod) and Grabcev et al. (1979) are 10
+In raw numbers the DFT curves (Liu et al., phonondb and the Materials
+Project alike, within 2%) are closer from 12 meV to 1 eV. But the same
+measurements are 8 to 11% above all curves above 5 eV, and this excess is
+in the scattering, not in the normalisation of the transmission: at 21 K
+below 20 meV, where absorption is 97% of the cross section, they agree
+with all curves (0.99 to 1.00), which a thickness error of 10% would not
+allow. The measured scattering (total minus the absorption of NCrystal)
+over the calculated one, relative to its mean from 5 to 40 eV, in bins
+from 40 meV to 1 eV (`scripts/plots.py`):
+
+| set | proposal | NCrystal 4.4.6 (Liu et al.) | phonondb |
+|---|---|---|---|
+| Brugger 21K | -3.6 to +0.9% | -10.0 to -2.2% | -10.2 to -2.3% |
+| Brugger 77K | -2.2 to +2.1% | -11.1 to -3.2% | -11.9 to -3.4% |
+| Brugger 298K | -1.9 to -0.8% | -12.9 to -2.5% | -14.4 to -2.7% |
+| Harvey and Mook 293K | -4.2 to -0.5% | -13.4 to -2.5% | -14.7 to -2.7% |
+
+So scaled to its own level above 5 eV, the scattering of the proposal is
+flat within 4%, while the DFT curves fall 10 to 15% below it near 50 to
+150 meV: their raw agreement comes from a too soft VDOS (more inelastic
+scattering) compensating the excess of these measurements. Below 40 meV
+the scattering is a small part of the total and the incoherent
+approximation is poor for a single crystal, so that range is not used.
+This is stated in the comments of the website plots and in the summary,
+which also say where the raw data favour the DFT curves. The coherent
+inelastic scattering of Si is treated in the incoherent approximation in
+all curves. Aizawa et al. (1985, a rod) and Grabcev et al. (1979) are 10
 to 25% below the other measurements from 25 meV to 0.3 eV.
 
 ![polycrystal](results/plots/xs.svg)
 
 Datalib files (`results/datalib/`): the proposal as the data file of the
-material, the curve of NCrystal 4.4.6 as a data file shown by default,
-phonondb and the Materials Project on request. Plots:
+material, phonondb as a data file shown by default, the Materials Project
+and the curve of NCrystal 4.4.6 (labelled by its source, "Liu et al. 2014
+(PBEsol)", as the website shows the file being replaced only in review
+builds) as extra data files. Plots:
 
-- dispersion: Nilsson and Nelin at 300K (80K on request), Raman, branches
+- dispersion: Nilsson and Nelin at 300K (80K extra), Raman, branches
   of the proposal, phonondb and the Materials Project. The curve of
   NCrystal 4.4.6 has no branches (digitised VDOS).
 - msd: Butt et al., Spackman, Baisheng et al., Flensburg and Stewart
@@ -213,7 +241,7 @@ phonondb and the Materials Project on request. Plots:
 - vdos: no measured data in numbers (Kim et al. 2015 has figures only, and
   Si scatters coherently), with a reason.
 - total_xs: single crystals at 21 and 77K, single crystals at room
-  temperature (868K on request), powders, above 1 eV. EXFOR 13759002
+  temperature (868K extra), powders, above 1 eV. EXFOR 13759002
   (Harvey and Larson, 5910 points) is left out: too large for the
   repository (150 kB).
 

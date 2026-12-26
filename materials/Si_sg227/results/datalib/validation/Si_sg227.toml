@@ -1,7 +1,7 @@
 summary = """
-Silicon in its diamond structure (Wyckoff 1963, COD 9008565), stable up to its melting point at 1685K. The VDOS comes from the force constants that Flensburg and Stewart (1999) fitted to the measured phonons, the Raman frequency and the elastic constants. Its transverse acoustic branches are within 1.2% (rms) of the phonons measured by Nilsson and Nelin (1972), where PBEsol and PBE calculations are 9 to 10% too low.
+Silicon in its diamond structure (Wyckoff 1963, COD 9008565), stable up to 1685K. The VDOS comes from the force constants that Flensburg and Stewart 1999 fitted to the measured phonons, the Raman frequency and the elastic constants. Its transverse acoustic branches are within 1.2% (rms) of those measured by Nilsson and Nelin 1972. It gives the measured mean squared displacement at 293K within 4%, the measured entropy at 298K, and the heat capacity within -2 to +4% from 30 to 300K.
 
-It gives the measured mean squared displacement at 293K within 4% (the calculations: 17 to 21% too large), the measured entropy at 298K, and the heat capacity within -2 to +4% from 30 to 300K. Coherent inelastic scattering is treated in the incoherent approximation: the total cross sections of single crystals are 5 to 9% above the curves from 12meV to 1eV, and 8 to 11% above them where the phonons no longer matter (above 5eV).
+DFT curves (phonondb mp-149, Materials Project, Liu et al. 2014) are too soft (branches 9% low): their displacement at 293K is 19 to 21% too large (Bragg cross section 6% lower at 1Aa), their heat capacity 33 to 40% too high at 30K. The raw cross sections of single crystals from 12meV to 1eV are closer to them (within 2%, this file 5 to 9% below), but the same measurements are 8 to 11% above all curves above 5eV, where phonons do not matter. Scaled to that level, this file fits their scattering within 4%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -10,19 +10,19 @@ summary_ncrystal = "4.4.7"
 # diffraction, and the phonon dispersion.
 
 [[datafile]]
-file = "Si_sg227_liu.ncmat"
-label = "NCrystal 4.4.6 (PBEsol)"
-reason = "The phonon spectrum of NCrystal 4.4.6, digitised from a PBEsol calculation of Liu et al. 2014: too soft at low energies, with a mean squared displacement at 293K 19% above the measured one, a heat capacity 8% above the measured one at 100K and 33% at 30K, and an entropy at 298K 5.3% high."
+file = "Si_sg227_phonondb.ncmat"
+label = "phonondb mp-149 (PBEsol)"
+reason = "Phonon spectrum from the force constants of phonondb (PBEsol, mp-149): its transverse acoustic branches are 9% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, the heat capacity 39% above it at 30K, and the entropy at 298K 4.7% high. The raw single crystal cross sections from 12meV to 0.3eV are closer to it, but only because the same measurements are 8 to 11% above all curves above 5eV (see the plots of single crystals)."
 
 [[datafile]]
-file = "Si_sg227_phonondb.ncmat"
-label = "phonondb (PBEsol)"
-reason = "Phonon spectrum from the force constants of phonondb (PBEsol, mp-149): its transverse acoustic branches are 9% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, and the heat capacity 39% above it at 30K."
+file = "Si_sg227_liu.ncmat"
+label = "Liu et al. 2014 (PBEsol)"
+reason = "Phonon spectrum digitised from a PBEsol calculation of Liu et al. 2014 (one of the three volumes of their Figure 6): the same as phonondb within 2%, too soft at low energies, with a mean squared displacement at 293K 19% above the measured one, a heat capacity 8% above the measured one at 100K and 33% at 30K, and an entropy at 298K 5.3% high."
 extra = true
 
 [[datafile]]
 file = "Si_sg227_mp.ncmat"
-label = "Materials Project (PBE)"
+label = "Materials Project mp-149 (PBE)"
 reason = "Phonon spectrum from the force constants of the Materials Project (PBE, pheasy, mp-149): its transverse acoustic branches are 10% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, and the heat capacity 40% above it at 30K."
 extra = true
 
@@ -30,7 +30,7 @@ extra = true
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Measured by Nilsson and Nelin 1972 at 300 K (80 K on request), and the Raman frequency of Parker et al. 1967, against the branches of the force constants behind Si_sg227.ncmat (Flensburg and Stewart 1999) and of the DFT calculations of phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic branches of Si_sg227.ncmat are within 1.2% (rms) of the measured ones, those of phonondb and the Materials Project 9 and 10% below them (12 to 13% at the X point), and their optical frequency at the zone centre is 2% below the Raman frequency. The phonon spectrum of NCrystal 4.4.6 comes from a published figure, without branches."
+comment = "Measured by Nilsson and Nelin 1972 at 300 K and 80 K, and the Raman frequency of Parker et al. 1967, against the branches of the force constants behind Si_sg227.ncmat (Flensburg and Stewart 1999) and of the DFT calculations of phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic branches of Si_sg227.ncmat are within 1.2% (rms) of the measured ones, those of phonondb and the Materials Project 9 and 10% below them (12 to 13% at the X point), and their optical frequency at the zone centre is 2% below the Raman frequency. The phonon spectrum of Liu et al. 2014 is digitised from a published figure, without branches."
 
 [[plot.data]]
 literature = "nilsson1972_si"
@@ -61,7 +61,7 @@ vdos_of_datafile = "Si_sg227_mp.ncmat"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Room temperature values from diffraction: B recommended by Butt et al. 1988, X-rays (Spackman 1986, measured at 293 to 298 K, which alone spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the value of their lattice dynamics. At 293 K Si_sg227.ncmat gives 0.00593 Aa^2, 4% above the value of Butt et al. and 1% above that of Spackman, NCrystal 4.4.6 gives 0.00677 Aa^2 (19% and 15% above), phonondb and the Materials Project 0.00688 Aa^2."
+comment = "Room temperature values from diffraction: B recommended by Butt et al. 1988, X-rays (Spackman 1986, measured at 293 to 298 K, which alone spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the value of their lattice dynamics. At 293 K Si_sg227.ncmat gives 0.00593 Aa^2, 4% above the value of Butt et al. and 1% above that of Spackman, phonondb and the Materials Project 0.00688 Aa^2 (21% and 17% above), Liu et al. 2014 0.00677 Aa^2. With the larger displacements of these calculations the Bragg cross section at 293 K would be 6% lower at 1 Aa and 13% lower at 0.5 Aa."
 xmin = 2
 xmax = 900
 
@@ -85,7 +85,7 @@ element = "Si"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at most 0.1% up to 300 K). Si_sg227.ncmat is -2 to +4% from the measured values from 30 to 300 K: its force constants describe the phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. NCrystal 4.4.6 is 8% above the measured values at 100 K and 33% at 30 K, phonondb and the Materials Project 7 and 39%."
+comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at most 0.1% up to 300 K). Si_sg227.ncmat is -2 to +4% from the measured values from 30 to 300 K: its force constants describe the phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. phonondb and the Materials Project are 7% above the measured values at 100 K and 39% at 30 K, Liu et al. 2014 8 and 33%."
 xmin = 5
 xmax = 310
 
@@ -97,7 +97,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy at 298.15 K from the measured heat capacity of Flubacher et al. 1959, and the evaluation of NIST-JANAF. Si_sg227.ncmat gives the measured value at 298.15 K, NCrystal 4.4.6 is 5.3% above it, phonondb and the Materials Project 4.7%. Above room temperature the harmonic entropy falls below the measured one (4% at 1000 K in phonon energies), as the phonons soften on heating."
+comment = "Entropy at 298.15 K from the heat capacity measured by Flubacher et al. 1959, and from 100 to 1000 K that of the NIST-JANAF evaluation. Si_sg227.ncmat gives the measured value at 298.15 K, phonondb and the Materials Project are 4.7% above it, Liu et al. 2014 5.3%. On heating the phonons soften, which no fixed phonon spectrum follows: at 1000 K the entropy of Si_sg227.ncmat is 2.0% below NIST-JANAF, as for phonon energies 4% too high. The softer DFT curves come closer there by accident: they are 2.5 to 3.0% above NIST-JANAF at 500 K."
 xmin = 50
 xmax = 1000
 
@@ -119,7 +119,7 @@ no_data_reason = "No measured phonon spectrum of silicon was found in numbers: t
 kind = "total_xs"
 title = "single crystals at 21 and 77 K"
 cfg = ["temp=21K;bragg=0", "temp=77K;bragg=0"]
-comment = "Single crystal of Brugger et al. 1979 (28.8 cm long): compare with the curves without Bragg scattering (bragg=0), in which coherent inelastic scattering is treated in the incoherent approximation. Above 5 eV, where the curves no longer depend on the phonons, the measured values are 10% above all curves. From 12 meV to 1 eV they are +5% (21 K) and +6% (77 K) above Si_sg227.ncmat, and +1% and +1% from NCrystal 4.4.6: relative to the measurement above 5 eV, Si_sg227.ncmat is closer by 3 to 5%."
+comment = "Single crystal of Brugger et al. 1979 (28.8 cm long), against the curves without Bragg scattering (bragg=0), in which coherent inelastic scattering is treated in the incoherent approximation. From 12 meV to 1 eV the measured values are 5% and 6% above Si_sg227.ncmat at 21 and 77 K, and within 1% of the DFT curves (phonondb, Materials Project, Liu et al. 2014). But the same measurements are 10% above all curves above 5 eV, where the curves no longer depend on the phonons, and this excess is in the scattering: below 20 meV at 21 K, where absorption makes almost all of the cross section, they agree with all curves. Scaled to that level, the scattering of Si_sg227.ncmat is within 4% of the measured one from 40 meV to 1 eV, those of the DFT curves up to 12% below it."
 xmin = 2e-3
 xmax = 40
 
@@ -136,7 +136,7 @@ kind = "total_xs"
 title = "single crystals at room temperature"
 cfg = ["bragg=0"]
 extra_cfg = ["temp=868K;bragg=0"]
-comment = "Single crystals, compared with the curves without Bragg scattering (bragg=0), in which coherent inelastic scattering is treated in the incoherent approximation. Above 5 eV, where the curves no longer depend on the phonons, Brugger et al. 1979 (298 K) and Harvey and Mook 1982 are 11% and 8% above all curves. From 12 meV to 1 eV they are +9% and +6% above Si_sg227.ncmat, with a flat ratio (spread 2 to 3%), and +2% and -0% from NCrystal 4.4.6, whose ratio dips by 8% near 50 meV (spread 4%). The rod of Aizawa et al. 1985 and the crystal of Grabcev et al. 1979 are 10 to 25% below the other measurements at 25 meV to 0.3 eV. On request: Aizawa et al. at 868 K."
+comment = "Single crystals, against the curves without Bragg scattering (bragg=0), in which coherent inelastic scattering is treated in the incoherent approximation. From 12 meV to 1 eV Brugger et al. 1979 (298 K) and Harvey and Mook 1982 are 9% and 6% above Si_sg227.ncmat, and within 2% of the DFT curves (phonondb, Materials Project, Liu et al. 2014). But the same measurements are 8 to 11% above all curves above 5 eV, where the curves no longer depend on the phonons, and this excess is in the scattering (see the plot at 21 and 77 K). Scaled to that level, the scattering of Si_sg227.ncmat is within 4% of the measured one from 40 meV to 1 eV, a flat ratio, while those of the DFT curves fall up to 15% below it near 50 to 150 meV. Other measurements above 5 eV are only 1 to 3% above the curves (plot above 1 eV). The rod of Aizawa et al. 1985 and the crystal of Grabcev et al. 1979 are 10 to 25% below the other measurements at 25 meV to 0.3 eV. Aizawa et al. also measured at 868 K."
 xmin = 2e-3
 xmax = 40
 

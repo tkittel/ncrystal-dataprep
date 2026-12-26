@@ -3,6 +3,8 @@ slow = [ "fetch.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 2
 ready_for_review = "2026-12-20"
-changelog = """Al_sg225.ncmat: header updated (one more compatible \
-structure, note that a DFPT calculation confirms the VDOS curve). Data \
-unchanged."""
+changelog = """Al_sg225.ncmat: VDOS calculated from the force constants \
+that Gilat and Nicklow 1966 fitted to the phonon dispersion measured at \
+300K, which brings the mean squared displacement at 293K within 0.2% of \
+the measured one (was 10% below it), header updated (one more compatible \
+structure, the limits of the curve at low and high temperatures)."""

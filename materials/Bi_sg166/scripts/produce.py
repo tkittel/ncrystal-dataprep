@@ -48,8 +48,10 @@ z = 0.23389
 
 # Wei et al. 2019, COD 7123352 (298K) and 7123351 (100K): U11 U22 U33 U12 U13
 # U23 (Aa^2) of the site at (2/3, 1/3, z'), equivalent to (0, 0, z) by a
-# centring translation, so the same uij.
-wei_uij = { 298 : ( 0.01993, 0.01993, 0.01684, 0.00996, 0.0, 0.0 ),
+# centring translation, so the same uij. U12 = U11/2 by the site symmetry:
+# at 298K the CIF has U12 0.00996(6), here 0.009965 so that the relation
+# holds with the digits of U11 (symmetrised_uij then keeps the values).
+wei_uij = { 298 : ( 0.01993, 0.01993, 0.01684, 0.009965, 0.0, 0.0 ),
             100 : ( 0.00718, 0.00718, 0.00472, 0.00359, 0.0, 0.0 ) }
 wei_ueq = { 298 : ( 0.01890, 0.00012 ), 100 : ( 0.00636, 0.00014 ) }
 
@@ -207,17 +209,18 @@ diffraction [WEI].
 dyn_proposed = """\
 WRAP The VDOS curve above 3.0meV is that of [KEINERT], an average of the
 phonon spectra compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum
-Karlsruhe, 1987). Below 2.1meV it is the Debye limit of the heat capacity
-measured from 1 to 2K (Debye temperature 120K at 0K [CETAS]), joined to it
-by a straight line, with 2.1meV fitted to the heat capacity measured from 1
-to 30K [CETAS] (within {crms}% rms, {cmax}% at most). The curve of
-[KEINERT] alone is linear in E below 2meV and twice that limit there, which
-puts the heat capacity {c5k}% above the measured one at 5K and the mean
-squared displacement {m298k}% above the measured one at 298K. With the Debye
-limit, the mean squared displacement is {m298}Aa^2 at 298K and {m100}Aa^2
-at 100K, against 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray
-diffraction [WEI], which were not used to make the curve. The harmonic heat
-capacity is within {amax}% of that measured from 60 to 298K [ANDERSON] (Cp
+Karlsruhe, 1987). Below 2.1meV it follows E^2, as the heat capacity measured
+from 1 to 2K requires (Debye temperature 120K at 0K [CETAS]), and a straight
+line joins the two parts between 2.1 and 3.0meV. The point 2.1meV gives the
+best fit to the heat capacity measured from 1 to 30K [CETAS] (within
+{crms}% rms, {cmax}% at most). The curve of [KEINERT] alone is linear in E
+below 2meV and twice the E^2 limit there, which puts the heat capacity
+{c5k}% above the measured one at 5K and the mean squared displacement
+{m298k}% above the measured one at 298K. With the E^2 limit, the mean
+squared displacement is {m298}Aa^2 at 298K and {m100}Aa^2 at 100K, against
+0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray diffraction
+[WEI], which were not used to make the curve. The harmonic heat capacity is
+within {amax}% of that measured from 60 to 298K [ANDERSON] (Cp
 - Cv is about 1%). The force constant models of [SMITH], fitted to the
 phonons measured along the trigonal axis [YARNELL], are 13 to 15% (rms)
 from the phonons measured in the other directions, with mean squared

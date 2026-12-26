@@ -34,8 +34,8 @@
   (`output/Al_sg225_kresch300.ncmat`). Its msd at 293K is 1.6% below Butt
   et al. (0.01072), its slope near 290K is that of Nicklow and Young
   (0.0%), its entropy at 298K 0.13 J/(K mol) above the measured one, and
-  its heat capacity 2 to 7% high below 20K, 8% at 30 to 50K and 2% at
-  100K. Its single crystal cross section is 3.1% below that of Grabcev et
+  its heat capacity 1 to 7% high below 21K, 8 to 11% at 30 to 50K and 2%
+  at 100K. Its single crystal cross section is 3.1% below that of Grabcev et
   al. (proposed curve 2.3%). Its better heat capacity at low temperatures
   does not come from better phonons at 300K: its sound velocities give a
   Debye temperature of 425.6K, that measured at 0K (427.7K), while the
@@ -207,7 +207,7 @@ curve is:
 | GN 80K | 0.983 | 0.974 | 0.952 | 0.930 | 0.934 |
 | Kresch 300K | 1.020 | 1.012 | 0.987 | 0.965 | 0.971 |
 
-- The measured spectrum softens by 3.3% from 10 to 300K, as the
+- The measured spectrum softens by 3.2% from 10 to 300K, as the
   dispersion of Stedman and Nilsson does (2.5% at 80 to 300K).
 - But it is 1.7% softer at 10K than GN 80K and 2.5% softer at 300K
   than GN 300K, both fitted to dispersion measured on single crystals.
@@ -455,9 +455,14 @@ Total cross sections (EXFOR), median of data over model:
 | Zhitarev 1981, 295K | 0.998 | 0.993 | 0.998 |
 | Grabcev et al. 1979, single crystal, Bragg off | 1.053 | 1.023 | 1.048 |
 
+Against Grabcev et al. (1.0 to 4.5 Aa), Kresch 300K gives 1.031 and GN 80K
+1.048.
+
 Below the Bragg cut-off, Palevsky et al. are 5% above Zhitarev and all
-models at 100 and 300K. At 800K the curves miss anharmonicity and thermal
-expansion:
+models at 100 and 300K (1 to 9% point by point). At 800K they are 4 to
+14% above: the curves miss anharmonicity and thermal expansion. Within
+about 0.1 Aa of the cut-off the measured edge is smeared by the
+resolution (up to a factor 1.8 between data and curves):
 
 ![Cold neutrons](results/plots/xs_cold.svg)
 
@@ -477,13 +482,19 @@ The validation plots of ncrystal-datalib also compare the heat capacity
 with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up to
 310K, with the electronic part of Phillips subtracted, the msd with Butt
 et al. 1988, Chipman 1960 and McDonald 1967 up to 900K, the VDOS with
-Kresch et al. 2008 (300K, other temperatures on request, from 8 meV),
-and the dispersion with Stedman and Nilsson 1966 (300K, 80K on request)
-against the branches of GN 300K, Kresch 300K and GN 80K (on request),
+Kresch et al. 2008 (300K, the other temperatures as extra series, from
+8 meV), and the dispersion with Stedman and Nilsson 1966 (300K, 80K
+extra) against the branches of GN 300K, Kresch 300K and GN 80K (extra),
 each tied to its data file. The own DFPT can not be in that plot: its
 branches have no publication to cite, so they are only in the README
-plot. The plots show the files with the 80K force constants of Gilat
-and Nicklow, of Kresch et al. and with own DFPT on request. The slopes of Nicklow and
+plot. The files with the 80K force constants of Gilat and Nicklow, of
+Kresch et al. and with own DFPT are extra data files, labelled by source
+("Gilat and Nicklow 1966, 80K", "Kresch et al. 2008, 300K", "DFPT
+(Quantum ESPRESSO, PBE)"), with reasons giving their numbers. The
+summary says with numbers why each lost, the comments of the cold
+neutron and single crystal plots give the numbers below, and the header
+of the proposed file warns that above room temperature it underestimates
+the msd (11% at 485K, 32% at 863K). The slopes of Nicklow and
 Young 1966 have no format there yet: the `comment` of the msd plot gives
 the numbers and points to the README of the material. The heat capacity
 plot stops at room temperature, where Cp is 4.1% above Cv. NIST-JANAF is

@@ -120,10 +120,10 @@ def sears_msd( T ):
 # Nicklow and Young have no format in ncrystal-datalib yet (README plot),
 # and Flinn and McManus are left out (no TDS correction, scatter beyond
 # their error bars). VDOS: all temperatures of Kresch et al., 300K by
-# default. Dispersion: Stedman and Nilsson (300K, 80K on request) against
-# the models with force constants that are data files (the own DFPT has no
+# default. Dispersion: Stedman and Nilsson (300K, 80K extra) against the
+# models with force constants that are data files (the own DFPT has no
 # publication to cite, so it is only in the README plot). The files of the
-# other candidates are shown on request.
+# other candidates are extra.
 line_reason = ( 'Each branch is computed from the force constants at steps'
                 ' of 0.01 in xi, smooth by construction.' )
 branch_reason = ( 'Branches are labelled by their polarisation, fixed by'
@@ -139,35 +139,50 @@ validation = f"""\
 
 [[datafile]]
 file = "Al_sg225_gn80.ncmat"
-label = "force constants at 80K"
+label = "Gilat and Nicklow 1966, 80K"
 reason = "Phonons of the force constants fitted by Gilat and Nicklow 1966 \
-at 80K: closer to the measured heat capacity up to 100K (2% high to 4% \
-low, where Al_sg225.ncmat is 1 to 19% high), but the mean squared \
-displacement at room temperature is 7% low."
+to the dispersion measured at 80K: heat capacity within 2% of the measured \
+one from 2 to 21K and 1 to 4% low from 20 to 100K (Al_sg225.ncmat 15 to \
+19% high below 21K, 1 to 12% from 30 to 100K), but the mean squared \
+displacement at 293K is 7% low and the entropy at 300K 2.6% low."
 extra = true
 
 [[datafile]]
 file = "Al_sg225_kresch300.ncmat"
-label = "force constants of Kresch et al."
+label = "Kresch et al. 2008, 300K"
 reason = "Phonons of the force constants fitted by Kresch et al. 2008 to \
-the phonon spectrum measured at 300K: heat capacity 4 to 8% high up to \
-50K (Al_sg225.ncmat up to 19%), mean squared displacement at room \
-temperature 2% low, and further from the phonon dispersion measured at \
-300K (3.1% rms, Al_sg225.ncmat 1.8%)."
+the phonon spectrum measured on a polycrystal at 300K: mean squared \
+displacement at 293K 1.6% low (Al_sg225.ncmat 0.2% high), heat capacity 1 \
+to 7% high below 21K and up to 11% at 30 to 50K (Al_sg225.ncmat 15 to 19% \
+and 9 to 12%), but 3.1% (rms) from the phonon dispersion measured at 300K \
+(Al_sg225.ncmat 1.8%), with the transverse branch at the X point 5% low."
 extra = true
 
 [[datafile]]
 file = "Al_sg225_dfpt.ncmat"
-label = "DFPT"
-reason = "Phonons from DFPT (PBE): heat capacity below 20K within 5% of \
-the measured one, but the mean squared displacement at room temperature is \
-7% low."
+label = "DFPT (Quantum ESPRESSO, PBE)"
+reason = "Phonons calculated for NCrystal with DFPT in Quantum ESPRESSO \
+7.6 (PBE functional, SG15 norm-conserving pseudopotential): heat capacity \
+within 6.5% of the measured one from 2 to 100K, but the mean squared \
+displacement at 293K is 7% low and the entropy at 300K 2.4% low. Its \
+branches are 2.1% below the dispersion measured at 300K (mean, 3.7% rms) \
+and close to that measured at 80K: the phonons at low temperatures."
 extra = true
 
 [[plot]]
 kind = "total_xs"
 title = "cold neutrons at 100, 300 and 800K"
 cfg = ["temp=100K", "temp=300K", "temp=800K"]
+comment = "Below the Bragg cut-off at 4.68 Aa only inelastic and \
+incoherent scattering and absorption remain. There Palevsky et al. 1955 \
+are 1 to 9% above Al_sg225.ncmat at 100 and 300 K, and Zhitarev 1981 at \
+293 K within 1.5% (rms). At 800 K Palevsky et al. are 4 to 14% above, as \
+the cell and the phonon spectrum of a data file are those of room \
+temperature, while thermal expansion and anharmonic softening raise the \
+inelastic scattering (and move the cut-off to longer wavelengths). The \
+other data files give the same within 1%. The measured Bragg edges are \
+smeared by the wavelength resolution: next to the cut-off measured and \
+calculated values differ by up to a factor 1.8."
 max_shown = 7
 max_shown_reason = "One measured series for each temperature."
 
@@ -181,6 +196,14 @@ exfor = "41323002"
 kind = "total_xs"
 title = "polycrystals and a single crystal"
 cfg = ["", "bragg=0"]
+comment = "The single crystal of Grabcev et al. 1979 is compared with the \
+curves without Bragg scattering (bragg=0): from 1.0 to 4.5 Aa it is 2.3% \
+above Al_sg225.ncmat (median of measured over calculated), 3.1% above \
+Kresch et al. 2008, and 4.8% above Gilat and Nicklow 1966, 80K and DFPT, \
+whose smaller displacements give less inelastic scattering. The \
+polycrystal of Brown and Bollinger 1958 is 4 to 10% above the curve from \
+0.3 to 3.9 Aa (median), with Bragg peaks up to 34% higher (texture) and \
+edges smeared by the resolution."
 xmin = 1e-07
 xmax = 10
 ymin = 0.3
@@ -224,8 +247,14 @@ exfor = "21017004"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K \
-(thermal expansion, Giauque and Meads 1941), so the plot stops at room \
+comment = "The phonons of Al stiffen by about 3% on cooling, so the heat \
+capacity of Al_sg225.ncmat, made for room temperature, is 15 to 19% above \
+the measured one below 21 K, 9 to 12% at 30 to 50 K and 1% at 100 K. That \
+of Gilat and Nicklow 1966, 80K is within 2% below 21 K and 1 to 4% low \
+from 20 to 100 K, that of Kresch et al. 2008, 300K 1 to 7% high below \
+21 K and up to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. \
+Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal \
+expansion, Giauque and Meads 1941), so the plot stops at room \
 temperature."
 xmin = 2
 xmax = 310
@@ -253,9 +282,9 @@ comment = "The entropy of a phonon spectrum at a temperature tests the \
 phonon energies at that temperature (no Cp - Cv correction is needed). \
 Al_sg225.ncmat describes the phonons near room temperature: its entropy is \
 within 0.1% of the measured one at 300K and 1.5% at 200K, but 6% high at \
-100K and 12% at 50K, as the phonons of Al stiffen on cooling. The phonons \
-of the force constants fitted at 80K are within 1% at 50 to 100K, and 2.6% \
-low at 300K."
+100K and 12% at 50K, as the phonons of Al stiffen on cooling. Gilat and \
+Nicklow 1966, 80K is within 1% at 50 to 100K, and 2.6% low at 300K, DFPT \
+2.4% low at 300K, and Kresch et al. 2008, 300K 0.4% high at 300K."
 xmin = 30
 xmax = 310
 
@@ -276,9 +305,10 @@ phonon spectrum: Al_sg225.ncmat is 11% below them at 485 K and 32% \
 at 863 K, from anharmonicity and thermal expansion. Nicklow and \
 Young 1966 measured the slope of the displacement against temperature \
 from 100 to 290 K by X-ray diffraction: near 290 K it is 2% below that of \
-Al_sg225.ncmat and 6% above that of the force constants fitted at 80 K. \
-Near 100 K it is 7% below that of Al_sg225.ncmat, and within 1% of that \
-of the force constants fitted at 80 K."
+Al_sg225.ncmat and 6% above that of Gilat and Nicklow 1966, 80K. Near \
+100 K it is 7% below that of Al_sg225.ncmat, and within 1% of that of \
+Gilat and Nicklow 1966, 80K. At 293 K Kresch et al. 2008, 300K is 1.6% \
+below Butt et al., Gilat and Nicklow 1966, 80K and DFPT 7% below."
 xmin = 2
 xmax = 900
 
@@ -300,9 +330,13 @@ title = "phonon spectrum"
 cfg = [""]
 comment = "Measured on a polycrystal by Kresch et al. 2008 (digitised \
 from a figure), with the instrument resolution (1.2 meV) not removed, and \
-only from 8 meV (below, it was not measured). The spectrum softens by 2.5% \
-from 10 to 300 K. Al_sg225.ncmat describes the phonons at room \
-temperature."
+only from 8 meV (below, it was not measured). The spectrum softens by 3.2% \
+from 10 to 300 K. At 300 K its mean energy above 8 meV is 2.5% below that \
+of Al_sg225.ncmat (broadened by the resolution), 1.3% below that of \
+Kresch et al. 2008, 300K (fitted to it), and 4 to 5% below those of \
+Gilat and Nicklow 1966, 80K and DFPT. As Al scatters coherently, the \
+scale of a spectrum measured on a polycrystal is less certain than that \
+of the dispersion measured on a single crystal."
 
 [[plot.data]]
 literature = "kresch2008_al"
@@ -313,14 +347,16 @@ extra_temperatures = [10, 150, 525, 775]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Measured at 300 K (80 K on request) by Stedman and Nilsson \
-1966, digitised from a figure, against the branches of the force \
-constants behind Al_sg225.ncmat (Gilat and Nicklow 1966, 300 K) and the \
-other data files. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in \
-reciprocal units of the cubic cell. At 300 K the measured energies are \
-within 1.8% (rms) of the branches of Al_sg225.ncmat, and within 3.1% of \
-those of Kresch et al., whose transverse branch is 5% low at the X \
-point."
+comment = "Measured at 300 K and 80 K by Stedman and Nilsson 1966, \
+digitised from a figure, against the branches of the force constants \
+behind Al_sg225.ncmat (Gilat and Nicklow 1966, 300 K) and the other data \
+files with force constants. xi is along [xi,0,0], [xi,xi,0] and \
+[xi,xi,xi] in reciprocal units of the cubic cell. At 300 K the measured \
+energies are within 1.8% (rms) of the branches of Al_sg225.ncmat, 3.1% of \
+those of Kresch et al. 2008, 300K, whose transverse branch is 5% low at \
+the X point, and 3.1% of those of Gilat and Nicklow 1966, 80K (2.4% low \
+on average). The branches of the DFPT calculation (2.1% low at 300 K, \
+3.7% rms) have no publication to cite, so they are not shown."
 
 [[plot.data]]
 literature = "stedman1966_al"
