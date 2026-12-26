@@ -44,7 +44,10 @@ the file is, and by the effect of anisotropic `uij`):
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
   are in.
-- NCrystal patches: none. All earlier ones are now in the NCrystal development branch.
+- NCrystal patches: 080100 (app_fillhkl without space group, with uij) and
+  080300 (latticecells with occupancies), both discussed. A third, for the
+  sabcache test (Al2O3 with uij), is held: in its agreed form it would
+  fail the test stages before the Al2O3 data file.
 - To do (tools): NCrystal gets heat capacity from a VDOS (`VDOSEval`) and
   new queries. Then replace our own `cv`, `entropy`, `cv_file` and
   `entropy_file` in `ncdataprep/compare.py` (used by the plots of 45

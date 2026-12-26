@@ -1,0 +1,38 @@
+tests: app_fillhkl groups planes without space group also with uij
+
+The test of HKL families without space group removes the space group of
+stdlib files and calls calculateHKLPlanes directly. With uij on a site
+this hits the assertion that uij need the space group (they can not be
+applied at the positions without it), which is correct: NCMAT data and
+Info objects with uij always have one. So data files with uij (Al2O3 in
+the standard library of release 5.0.0) made the test crash. The test now
+gives the atoms their isotropic msd only, as the grouping into families
+it tests does not depend on the uij.
+
+diff --git a/tests/src/app_fillhkl/main.cc b/tests/src/app_fillhkl/main.cc
+index 9a75d6f6..e513be0f 100644
+--- a/tests/src/app_fillhkl/main.cc
++++ b/tests/src/app_fillhkl/main.cc
+@@ -175,12 +175,21 @@ namespace {
+   {
+     NC::StructureInfo si = info.getStructureInfo();
+     si.spacegroup = 0;
++    //Without a space group, uij can not be applied at the positions, so the
++    //atoms get their isotropic msd only (the grouping into families tested
++    //here does not depend on the uij):
++    NC::AtomInfoList atoms;
++    for ( auto& ai : info.getAtomInfos() ) {
++      NC::AtomInfo::AtomPositions pos = ai.unitCellPositions();
++      atoms.emplace_back( ai.indexedAtomData(), std::move(pos),
++                          ai.debyeTemp(), ai.msd(), ai.occupancy() );
++    }
+     NC::FillHKLCfg cfg;
+     cfg.dcutoff = dcutoff;
+     cfg.max_buffered_points = nbuf;
+     cfg.merge_tolerance = merge_tolerance;
+     FamMap res;
+-    const auto l = NC::calculateHKLPlanes( si, info.getAtomInfos(), cfg );
++    const auto l = NC::calculateHKLPlanes( si, atoms, cfg );
+     nc_assert_always( l.type() == NC::HKLInfoType::ExplicitHKLs );
+     for ( auto i : NC::ncrange( l.size() ) ) {
+       const NC::HKLInfo& e = l[i];
