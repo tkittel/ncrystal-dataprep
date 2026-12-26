@@ -282,11 +282,11 @@ ncrystal-datalib.
   `results/`: for the maintainer (see Dynamics).
 - The msd at 293K of every spectrum fitted to measured phonons is 8 to
   13% below the B recommended by Butt et al. 1988. Bullard et al. 1991
-  and Paakkari 1974 are asked for.
+  is asked for (Paakkari 1974 is used as quoted by Butt et al.).
 - Only a few frequencies of the dispersion are printed. The full
   dispersion is in Fig. 1 of Larose and Brockhouse (not digitised) and in
-  Chen and Brockhouse 1964 (asked for). Higuera et al. 1985 measured W in
-  the Ta-W system (asked for).
+  Chen and Brockhouse 1964 (not asked for: 12 frequencies only). Higuera
+  et al. 1985 measured W in the Ta-W system (not asked for).
 - The heat capacity plot shows only evaluations (White and Collocott,
   NIST-JANAF). Measured values: Clusius and Franzosini 1959 (open access,
   but the publisher's site blocks automated downloads).

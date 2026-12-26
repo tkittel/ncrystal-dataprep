@@ -164,7 +164,8 @@ Review findings, checked:
 - Not used: E. P. Meagher and G. A. Lager 1979 at high temperature (COD
   9004142-4): O at 25C is 50% above the other studies. de Ligny et al.
   2002 (Cp 10 to 380K), Dugdale et al. 1954 (Cp 12 to 290K) and Restori et
-  al. 1987 (U at 100K) are not held (`open.json`).
+  al. 1987 (U at 100K) are not held, and not asked for: NIST-JANAF covers
+  the heat capacity, and no decision depends on them.
 - EXFOR: no total cross sections of TiO2. Searched (all processes) for
   `TIO2|TI-O2|RUTILE|TITAN.*OXID` and `22-TI-CMP`: Dunning 1935
   (12634020, one thermal point of an unspecified TiO2 sample) and Guber

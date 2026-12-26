@@ -5,30 +5,6 @@
    "publication": "B. R. Bullard, J. G. Mullen and G. Schupp, Phys. Rev. B 43 (1991) 7405, https://doi.org/10.1103/PhysRevB.43.7405",
    "need": "Debye-Waller factors of W from 80 to 1067K (about 1%). Decides the msd of the proposal: every spectrum fitted to the measured phonons gives B at 293K 8 to 13% below the 0.18(1) Aa^2 of Butt et al. 1988 (proposal 0.166 Aa^2). Also tests the softening on heating (2% from 298 to 1000K in the entropy), and would go into the msd validation plot",
    "open_access": false
-  },
-  {
-   "search": "Paakkari Debye-Waller factor tungsten X-ray Acta Crystallographica A30 1974 83",
-   "publication": "T. Paakkari, Acta Cryst. A30 (1974) 83, https://doi.org/10.1107/S0567739474000131",
-   "need": "B of W at 77 and 296K, one of the three studies behind the value of Butt et al. 1988 (used only as quoted by them). Same decision as Bullard et al. 1991",
-   "open_access": false
-  },
-  {
-   "search": "Chen Brockhouse lattice vibrations of tungsten Solid State Communications 1964",
-   "publication": "S. H. Chen and B. N. Brockhouse, Solid State Commun. 2 (1964) 73, https://doi.org/10.1016/0038-1098(64)90043-2",
-   "need": "The measured phonon frequencies of W at room temperature, for the dispersion plot (only 12 frequencies of W are printed in Larose and Brockhouse 1976), and the force constants of their fit (fit A, used only as quoted in Table 2 of Larose and Brockhouse)",
-   "open_access": false
-  },
-  {
-   "search": "Higuera Brotzen Smith Wakabayashi phonon dispersion in the Ta-W system Physical Review B 1985",
-   "publication": "B. J. Higuera, F. R. Brotzen, H. G. Smith and N. Wakabayashi, Phys. Rev. B 31 (1985) 730, https://doi.org/10.1103/PhysRevB.31.730",
-   "need": "Used only as quoted by Sears and Shelley 1991 (their spectrum of W). If it prints frequencies or force constants of pure W, a further measured dispersion for the dispersion plot and another candidate spectrum",
-   "open_access": false
-  },
-  {
-   "search": "Clusius Franzosini tungsten heat capacity Zeitschrift fuer Naturforschung 14a 1959",
-   "publication": "K. Clusius and P. Franzosini, Z. Naturforsch. 14a (1959) 99, https://doi.org/10.1515/zna-1959-0201",
-   "need": "Measured heat capacities of W, behind the values of White and Collocott 1984 at 25 to 300K (used only as quoted by them), so that the heat capacity plot can show measurements, not only evaluations. Open access, but the publisher's site blocks automated downloads. No decision depends on it",
-   "open_access": true
   }
  ],
  "questions": [

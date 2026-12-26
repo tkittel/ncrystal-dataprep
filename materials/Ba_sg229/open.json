@@ -1,12 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Rakhmenkulov Frolov Paukov heat capacity barium 13-300 K",
-   "publication": "F. S. Rakhmenkulov, G. I. Frolov and I. E. Paukov, Zh. Fiz. Khim. 50 (1976) 1628 (Russ. J. Phys. Chem. 50 (1976) 988)",
-   "need": "used only as quoted by Alcock et al. 1993 (Table 6-14, smoothed heat capacities of Ba from 12 to 300K, measured from 13K, the measured values were deposited as VINITI 735-76). Their Cp is 2.2% above that of Furukawa and Ishihara 1970 at 298K. No decision depends on it",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Ba: adopt the VDOS of the force constants of Mizuki et al. 1985 (output/Ba_sg229.ncmat: dispersion within 2.5%, msd at 293K 0.0367 Aa^2, entropy at 298K 1.3% high), or keep the Debye model of results/ (msd 0.0388 Aa^2, 5.7% larger, Bragg cross section 5.5% lower at 1 Aa)? The validation plots for ncrystal-datalib are written for the proposal.",
   "Ba: Table II of Mizuki et al. 1985 prints (C11-C12)/2 = 0.04247e12 dyn/cm^2, but their force constants give 0.0333e12 (C11 and C44 agree). The files use the force constants. Agreed?"

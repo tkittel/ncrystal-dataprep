@@ -1,24 +1,5 @@
 {
- "papers_wanted": [
-  {
-   "search": "Heat capacity and entropy of rutile and nepheline de Ligny Richet Westrum Roux",
-   "publication": "D. de Ligny, P. Richet, E. F. Westrum Jr and J. Roux, Phys. Chem. Miner. 29 (2002) 267-272, doi:10.1007/s00269-001-0229-z",
-   "need": "the adiabatic Cp of rutile from about 10 to 380 K and S(298.15 K), the measurement for the heat capacity and entropy plots below 80 K (free copy at Deep Blue, refused by its bot check)",
-   "open_access": false
-  },
-  {
-   "search": "The effect of particle size on the heat capacity of titanium dioxide Dugdale Morrison Patterson",
-   "publication": "J. S. Dugdale, J. A. Morrison and D. Patterson, Proc. R. Soc. A 224 (1954) 228-235, doi:10.1098/rspa.1954.0153",
-   "need": "the Cp of coarse rutile from 12 to 290 K, a second low temperature measurement (behind NIST-JANAF O-043 below 80 K)",
-   "open_access": false
-  },
-  {
-   "search": "Charge density in rutile TiO2 Restori Schwarzenbach Schneider",
-   "publication": "R. Restori, D. Schwarzenbach and J. R. Schneider, Acta Crystallogr. B 43 (1987) 251-257, doi:10.1107/S0108768187097921",
-   "need": "the refined Uij of Ti and O at 100 K (gamma-ray and X-ray), a third low temperature msd between Burdett et al. at 15 K and Howard et al. at 295 K",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
   "Rutile: adopt the curves and uij of the own DFPT (LDA, output/TiO2_sg136_Rutile.ncmat)? For: no fit to any measurement, polycrystal Bragg at 0.5 to 1.8 Aa within 2.0% of a file with the mean measured msd (old -20 to -5%, x1.5 +9.5 to +1.2%), O msd 0.0051 Aa^2 within the measurements (0.0046 to 0.0054), sound velocities 1 to 8% above those from the elastic constants (two in-plane TA modes 15 and 29%), Cv 2.5 to 4% above the expected one from 80 to 300K, Raman-active modes at Gamma within 6%. Against: Ti msd 0.0073 Aa^2, 20% above Howard et al. 1991 and Swope et al. 1995 and up to 31% above Seki et al. at 1280K, TA energies 10 to 23% below those measured at 300K, polar modes A2u and Eu (TO) 25 and 30% low, the softest TA mode not converged in the k-grid (6.8 meV with 6x6x9 against 7.8 with 4x4x6, 8.6 in the interpolated curves, measured 9.14 at 20K). Alternatives: the TA-scaled phonondb curves (output/TiO2_sg136_Rutile_tascaled.ncmat: Ti msd and entropy fitted, O msd 2 to 25% low, sound velocities 1.45 to 2.4 times too fast) and the MD at 300K with MACE-MP-0b3 (no fit, Ti msd +4%, but O +14 to +26% and Cv +5 to +10% at 100 to 300K, tools pip installed, not pinned in tools.yml).",
   "Rutile: the dispersion plot of ncrystal-datalib shows the own DFPT branches as calculated data with a reference to the section Own calculation of the README of this repository (ncrystal_dataprep_dfpt_tio2, as for graphite), and the phonondb branches with the energy map of the x1.5 curves (togo_phonondb_mp2657_tio2_ta_scaled, reference A. Togo, tied to TiO2_sg136_Rutile_tascaled.ncmat), our transformation of a published calculation: acceptable?",

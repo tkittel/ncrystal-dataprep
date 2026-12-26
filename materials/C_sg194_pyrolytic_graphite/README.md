@@ -241,9 +241,9 @@ held:
 - Measured displacements away from 293 K: Metzger, J. Appl. Cryst. 19
   (1986) 200 (U33 of HOPG against temperature, X-ray, with a TDS
   correction) and Hsieh and Colella, Solid State Commun. 63 (1987) 47
-  (U33 from 4.2 to 296 K): asked for in `open.json`, they would test
-  the displacements along c at low and high temperatures, which only the
-  biased changes of Ludsteck do now.
+  (U33 from 4.2 to 296 K): not asked for, they would test the
+  displacements along c at low and high temperatures, which only the
+  biased changes of Ludsteck do now, but the choice rests on 293 K.
 
 ## Structure
 
