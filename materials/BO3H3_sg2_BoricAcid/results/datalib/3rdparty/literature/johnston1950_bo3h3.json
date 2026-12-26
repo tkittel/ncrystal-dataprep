@@ -1,0 +1,19 @@
+{
+ "id": "johnston1950_bo3h3",
+ "reference": {
+  "authors": ["H.L.Johnston", "E.C.Kerr"],
+  "title": "Low Temperature Heat Capacities of Inorganic Solids. I. The Heat Capacity of Boric Acid from 16 to 296 K. Description of The Ohio State University Solid Calorimeters",
+  "publication": "Journal of the American Chemical Society 72 (1950) 4733-4738",
+  "year": 1950,
+  "doi": "10.1021/ja01166a107"
+ },
+ "origin": "Heat capacity of crystalline boric acid (recrystallised, 0.7992 mol) per mol of B(OH)3, measured by calorimetry, from Table I of the publication, converted from cal/(K mol) with 1 cal = 4.184 J (the publication takes 1 cal = 4.1833 international joules, the same within 0.01%). The point at 217.01 K is 3% above its neighbours, as printed.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [16.72, 18.53, 20.0, 21.82, 24.02, 25.84, 27.71, 30.49, 31.14, 33.54, 34.32, 36.74, 37.17, 39.79, 40.98, 43.44, 48.46, 50.54, 54.27, 57.49, 60.41, 62.47, 67.45, 72.81, 78.5, 83.54, 88.1, 93.85, 99.23, 106.84, 116.42, 126.18, 136.59, 146.02, 152.97, 166.68, 176.46, 186.36, 196.18, 198.02, 208.71, 217.01, 219.64, 232.39, 245.33, 256.65, 267.68, 277.62, 284.84, 291.66, 301.34],
+   "cp_J_per_K_mol": [1.879, 2.787, 3.318, 4.243, 5.255, 6.64, 7.054, 8.489, 8.765, 9.987, 10.48, 11.77, 11.92, 13.32, 13.68, 15.04, 17.7, 18.68, 20.64, 22.05, 23.57, 24.39, 26.09, 28.11, 29.96, 31.5, 33.04, 34.41, 35.6, 37.59, 40.15, 42.26, 44.64, 46.82, 48.49, 51.67, 53.76, 55.81, 58.03, 58.24, 60.63, 64.52, 63.22, 66.07, 68.91, 72.22, 74.35, 76.86, 78.32, 79.91, 82.05]
+  }
+ ]
+}

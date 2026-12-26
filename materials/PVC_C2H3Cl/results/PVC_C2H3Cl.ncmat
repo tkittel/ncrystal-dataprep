@@ -19,7 +19,7 @@ NCMAT v8
 # aliphatic CH groups, each averaged over DFT calculations of crystals of
 # amino acids [3], which contain no chlorine. Carbon and chlorine are Debye
 # solids with a Debye temperature of 400K (the default of the tool). This
-# gives a heat capacity 1.35 to 1.58 times the measured one from 100 to
+# gives a heat capacity 1.35 to 1.65 times the measured one from 100 to
 # 298K [1], but Debye temperatures of 800K (C) and 400 to 600K (Cl) change
 # the total cross section by at most 0.45% above 1meV. No measured total
 # cross section or inelastic spectrum of PVC was found.
@@ -33,9 +33,9 @@ NCMAT v8
 #       Other Thermodynamic Properties of Linear Macromolecules. VII. Other
 #       Carbon Backbone Polymers", J. Phys. Chem. Ref. Data 12 (1983) 29,
 #       https://doi.org/10.1063/1.555677
-#  [2]: W. V. Titow, "PVC Technology", Elsevier Applied Science Publishers
-#       (1984), p. 1186, as quoted in the article "Polyvinyl chloride" of
-#       Wikipedia.
+#  [2]: The article "Polyvinyl chloride" of Wikipedia (retrieved December
+#       2026), which cites W. V. Titow, "PVC Technology", Elsevier Applied
+#       Science Publishers (1984), p. 1186, for these values.
 #  [3]: G. Romanelli, D. Onorati, P. Ulpiani, S. Cancelli, E. Perelli-Cippo,
 #       J. I. Marquez Damian, S. C. Capelli, G. Croci, A. Muraro, M.
 #       Tardocchi, G. Gorini, C. Andreani and R. Senesi, "Thermal neutron

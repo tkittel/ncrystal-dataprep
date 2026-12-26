@@ -1,0 +1,19 @@
+{
+ "id": "gaur1982_ps",
+ "reference": {
+  "authors": ["U.Gaur", "B.Wunderlich"],
+  "title": "Heat Capacity and Other Thermodynamic Properties of Linear Macromolecules. V. Polystyrene",
+  "publication": "Journal of Physical and Chemical Reference Data 11 (1982) 313-325",
+  "year": 1982,
+  "doi": "10.1063/1.555663"
+ },
+ "origin": "Heat capacity of amorphous (atactic) polystyrene per mol of C8H8 units, recommended in Table 3 of the publication: averages of the measurements on several samples, smoothed by fitted equations (eq. 3 to 5K, eq. 4 from 10 to 220 K, eq. 5 from 230 K to the glass transition at 373 K), from 2 K to 373 K (the rows of the glass).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.0, 3.0, 4.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 373.0],
+   "cp_J_per_K_mol": [0.04477, 0.1622, 0.4058, 0.8215, 3.33, 7.03, 10.77, 14.26, 17.47, 23.13, 28.01, 32.37, 36.38, 40.17, 43.81, 47.37, 50.88, 54.38, 57.89, 61.43, 65.01, 68.65, 72.36, 76.14, 80.01, 83.97, 88.03, 92.19, 96.01, 100.2, 104.4, 108.9, 113.4, 114.8, 118.0, 122.6, 126.5, 127.4, 132.2, 137.0, 141.9, 146.8, 151.8, 156.8, 161.8, 163.4]
+  }
+ ]
+}

@@ -11,16 +11,18 @@ NCMAT v8
 #    Zachariasen, W. H. [Acta Crystallographica 7, 1954]
 #    DOI: https://dx.doi.org/10.1107/S0365110X54000886
 #
-# and the positions, and the anisotropic displacements (uij) of B and O,
-# from neutron diffraction on D3(11B)O3, with D taken as H:
+# and the positions and anisotropic displacements (uij) from neutron
+# diffraction on D3(11B)O3, with D taken as H:
 #
 #    "A Neutron Diffraction Study of Orthoboric Acid D3 11BO3"
 #    Craven, B. M. and Sabine, T. M. [Acta Crystallographica 20, 1966]
 #    DOI: https://dx.doi.org/10.1107/S0365110X66000446
 #
 # Only the shape of the uij is used, the magnitudes of the displacements
-# follow from the VDOS curves. H is given no uij. The cell agrees within
-# 0.25% in volume with that measured at 296K by [2] (273.4Aa^3).
+# follow from the VDOS curves. H takes the uij of D: at room temperature
+# both are dominated by the motion of the molecules (the O-H modes add about
+# 0.004Aa^2 more to H than to D). The cell agrees within 0.25% in volume
+# with that measured at 296K by [2] (273.4Aa^3).
 #
 # This crystal structure is also compatible with structure obtained from the
 # entries below (at 105K and relaxed by DFT, with cells 4% and 9% smaller,
@@ -43,7 +45,9 @@ NCMAT v8
 # Zachariasen, and are too stiff: the mean squared displacements they give
 # at 293K (B 0.0185, O 0.0236, H 0.0348Aa^2) are 0.45, 0.45 and 0.58
 # of those measured by Craven and Sabine (B 0.041, O 0.053, D 0.060Aa^2,
-# and 2.4 to 3.2 times larger normal to the layers than in them).
+# and 2.4 to 3.2 times larger normal to the layers than in them). With the
+# measured values, Bragg cross sections at 293K would be lower by a factor
+# 2.1 at 1Aa and 1.26 at 3Aa.
 #
 # References:
 #  [1]: M. A. Lonappan, "Thermal Expansion of Boric Acid", Proc. Indian
@@ -61,12 +65,12 @@ NCMAT v8
 @ATOMSITES
   B .3052 .7575 .2382 uij 0.03508 0.02914 0.05539 0.01717 0.01449 0.01459
   B .6464 .4263 .2556 uij 0.02604 0.0249 0.0794 0.01319 0.01411 0.01128
-  H .0496 .4775 .2432
-  H .2654 .012 .2439
-  H .3476 .3849 .2505
-  H .6047 .8008 .2562
-  H .6863 .1671 .2478
-  H .8983 .7213 .2523
+  H .0496 .4775 .2432 uij 0.0349 0.03818 0.1063 0.02115 0.005147 0
+  H .2654 .012 .2439 uij 0.03543 0.03449 0.1052 0.02024 0.02211 0.01673
+  H .3476 .3849 .2505 uij 0.03472 0.03836 0.1079 0.02296 0.02078 0.01965
+  H .6047 .8008 .2562 uij 0.03703 0.04039 0.1163 0.02223 0.01792 0.008753
+  H .6863 .1671 .2478 uij 0.04819 0.04555 0.0995 0.03272 0.02593 0.01401
+  H .8983 .7213 .2523 uij 0.03508 0.03522 0.1258 0.02151 0.03374 0.02645
   O .1777 .8507 .2352 uij 0.03082 0.03006 0.08801 0.01663 0.02135 0.007392
   O .2132 .5362 .2479 uij 0.03348 0.0284 0.09294 0.01844 0.01373 0.01478
   O .4268 .302 .2561 uij 0.02764 0.02748 0.09027 0.01356 0.02517 0.01731

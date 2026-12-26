@@ -1,0 +1,23 @@
+# Johnston and Kerr, J. Am. Chem. Soc. 72 (1950) 4733, Table II (p. 4736):
+# thermodynamic functions of boric acid (H3BO3) from the heat capacities
+# of Table I (graphical integration, Debye T^3 below 17K with theta 167.8K,
+# 0.18 cal/(mol deg) of the entropy at 298.16K extrapolated below 17K, an
+# uncertainty of 0.1 cal/(mol deg) there). Without a possible frozen-in
+# disorder entropy of 0.69 cal/(mol deg) (p. 4736). Only T, Cp and S.
+# 1 cal = 4.1833 international joules.
+# Columns: T (K), Cp (cal/(mol deg)), S (cal/(mol deg)).
+T,Cp,S
+17,0.480,0.176
+25,1.370,0.517
+50,4.418,2.400
+75,6.888,4.702
+100,8.585,6.927
+125,10.025,9.002
+150,11.42,10.95
+175,12.80,12.82
+200,14.04,14.61
+225,15.36,16.34
+250,16.76,18.03
+275,18.16,19.69
+298.16,19.44,21.21
+300,19.54,21.33

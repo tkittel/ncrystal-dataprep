@@ -30,13 +30,21 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9014010.html"
  },
- "janaf_B-056.txt": {
-  "doi": "10.18434/T42S31",
-  "note": "boric acid, crystal",
-  "origin": "NIST-JANAF Thermochemical Tables (1998)",
-  "retrieved": "2026-12-16",
+ "johnston1950_table1.csv": {
+  "doi": "10.1021/ja01166a107",
+  "note": "values transcribed from the table",
+  "origin": "H. L. Johnston and E. C. Kerr, J. Am. Chem. Soc. 72 (1950) 4733",
+  "retrieved": "2026-12-26",
   "terms": "publication-values",
-  "url": "https://janaf.nist.gov/tables/B-056.txt"
+  "url": "https://doi.org/10.1021/ja01166a107"
+ },
+ "johnston1950_table2.csv": {
+  "doi": "10.1021/ja01166a107",
+  "note": "values transcribed from the table",
+  "origin": "H. L. Johnston and E. C. Kerr, J. Am. Chem. Soc. 72 (1950) 4733",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/ja01166a107"
  },
  "mp-23791.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
@@ -45,5 +53,23 @@
   "retrieved": "2026-12-12",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-23791"
+ },
+ "wu2022_100K.cif": {
+  "doi": "10.1002/anie.202200599",
+  "licence_stated_at": "https://doi.org/10.1002/anie.202200599",
+  "note": "X-ray, 100K",
+  "origin": "Supporting information of Z. Wu et al., Angew. Chem. Int. Ed. 61 (2022) e202200599",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9305524.1/ANIE-61-0-s001.cif"
+ },
+ "wu2022_296K.cif": {
+  "doi": "10.1002/anie.202200599",
+  "licence_stated_at": "https://doi.org/10.1002/anie.202200599",
+  "note": "X-ray, 296K",
+  "origin": "Supporting information of Z. Wu et al., Angew. Chem. Int. Ed. 61 (2022) e202200599",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9305524.1/ANIE-61-0-s005.cif"
  }
 }

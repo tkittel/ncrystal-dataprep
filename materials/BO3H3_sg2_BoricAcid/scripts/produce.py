@@ -24,9 +24,9 @@
 
 # Writes results/BO3H3_sg2_BoricAcid.ncmat: the room temperature cell of
 # Zachariasen (1954), the positions and the shapes of the displacements
-# (uij) of B and O of the neutron study of Craven and Sabine (1966, on D3
-# 11BO3, with D taken as H, which gets no uij), and the VDOS curves of the
-# data file of NCrystal 4.4.6.
+# (uij) of all atoms of the neutron study of Craven and Sabine (1966, on D3
+# 11BO3, with D taken as H), and the VDOS curves of the data file of
+# NCrystal 4.4.6.
 
 import numpy as np
 
@@ -71,16 +71,18 @@ Structure from two studies at room temperature, the cell from:
    Zachariasen, W. H. [Acta Crystallographica 7, 1954]
    DOI: https://dx.doi.org/10.1107/S0365110X54000886
 
-and the positions, and the anisotropic displacements (uij) of B and O,
-from neutron diffraction on D3(11B)O3, with D taken as H:
+and the positions and anisotropic displacements (uij) from neutron
+diffraction on D3(11B)O3, with D taken as H:
 
    "A Neutron Diffraction Study of Orthoboric Acid D3 11BO3"
    Craven, B. M. and Sabine, T. M. [Acta Crystallographica 20, 1966]
    DOI: https://dx.doi.org/10.1107/S0365110X66000446
 
 Only the shape of the uij is used, the magnitudes of the displacements
-follow from the VDOS curves. H is given no uij. The cell agrees within
-0.25% in volume with that measured at 296K by [2] (273.4Aa^3).
+follow from the VDOS curves. H takes the uij of D: at room temperature
+both are dominated by the motion of the molecules (the O-H modes add about
+0.004Aa^2 more to H than to D). The cell agrees within 0.25% in volume
+with that measured at 296K by [2] (273.4Aa^3).
 
 This crystal structure is also compatible with structure obtained from the
 entries below (at 105K and relaxed by DFT, with cells 4% and 9% smaller,
@@ -103,7 +105,9 @@ These curves were calculated at a cell 6.5% smaller than that of
 Zachariasen, and are too stiff: the mean squared displacements they give
 at 293K (B {b}, O {o}, H {h}Aa^2) are {rb}, {ro} and {rh}
 of those measured by Craven and Sabine (B {mb}, O {mo}, D {md}Aa^2,
-and {an} times larger normal to the layers than in them).
+and {an} times larger normal to the layers than in them). With the
+measured values, Bragg cross sections at 293K would be lower by a factor
+{br}.
 
 References:
  [1]: M. A. Lonappan, "Thermal Expansion of Boric Acid", Proc. Indian
@@ -152,7 +156,7 @@ def measured_msd():
 def cif_aniso( f ):
     # Cell (a, b, c, alpha, beta, gamma) and uij (11 22 33 12 13 23) per
     # label of the anisotropic sites of a CIF file.
-    lines = f.read_text().splitlines()
+    lines = [ ln.strip() for ln in f.read_text().splitlines() ]
     cell = tuple( float( next( ln.split()[1] for ln in lines
                                if ln.startswith( f'_cell_{k} ' ) )
                          .split( '(' )[0] )
@@ -184,13 +188,12 @@ def directions( f, normal ):
     return { e : np.mean( v, axis = 0 ) for e, v in out.items() }
 
 def site_list():
-    # (element, x, y, z[, uij]) of the sites: uij of B and O only.
+    # (element, x, y, z, uij) of the sites (H with the uij of D).
     out = []
     for lbl, v in craven.items():
         p = tuple( x * 1e-4 for x in v[:3] )
-        u = () if element( lbl ) == 'H' else ( review.symmetrised_uij(
-            craven_uij( lbl ), p, cell, hall ), )
-        out.append( ( element( lbl ), *p, *u ) )
+        out.append( ( element( lbl ), *p, review.symmetrised_uij(
+            craven_uij( lbl ), p, cell, hall ) ) )
     return out
 
 def composer( text ):
@@ -199,12 +202,41 @@ def composer( text ):
 def old():
     return review.old_curves( matutils.subdir( 'input' ) / fn )
 
+def scaled_curves( target, temp = 293 ):
+    # The VDOS curves of old(), each scaled in energy so that the msd of its
+    # element at temp is target[element] (Aa^2), and the scale factors.
+    from scipy.optimize import brentq
+    curves = old()
+    def msd_el( el, s ):
+        c = dict( curves )
+        c[el] = ( tuple( np.asarray( curves[el][0] ) * s ), curves[el][1] )
+        m = review.with_curves( composer( '' ), c ).load(
+            f'temp={temp}K;comp=bragg' ).info
+        return next( a.msd for a in m.atominfos
+                     if a.atomData.displayLabel() == el )
+    s = { el : brentq( lambda x, el = el: msd_el( el, x ) - target[el], 0.2,
+                       3.0, xtol = 1e-5 ) for el in curves }
+    return { el : ( tuple( np.asarray( v[0] ) * s[el] ), v[1] )
+             for el, v in curves.items() }, s
+
+def bragg_factors( wl, temp = 293 ):
+    # Bragg cross sections of the file over those with the curves scaled to
+    # the msd of Craven and Sabine, at wavelengths wl (Aa).
+    mm = measured_msd()
+    c, _ = scaled_curves( { e : v[0] for e, v in mm.items() }, temp )
+    cfg = f'temp={temp}K;comp=bragg'
+    f, m = ( review.with_curves( composer( '' ), x ).load( cfg ).scatter
+             for x in ( old(), c ) )
+    return f.xsect( wl = wl ) / m.xsect( wl = wl )
+
 def text():
     comp = review.with_curves( composer( '' ), old() )
     m = review.msd( comp )
     mm = measured_msd()
     an = sorted( v[2] / v[1] for v in mm.values() )
+    br = bragg_factors( np.array( [ 1.0, 3.0 ] ) )
     return header.format(
+        br = f'{br[0]:.1f} at 1Aa and {br[1]:.2f} at 3Aa',
         b = m['B'], o = m['O'], h = m['H'],
         rb = f'{float( m["B"] ) / mm["B"][0]:.2f}',
         ro = f'{float( m["O"] ) / mm["O"][0]:.2f}',

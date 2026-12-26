@@ -1,19 +1,17 @@
 summary = """
-Orthoboric acid, B(OH)3: layers of molecules held by hydrogen bonds. It loses water from about 373K. The structure is that at room temperature: the cell of Zachariasen (1954, X-ray), confirmed within 0.25% in volume at 296K by Wu et al. (2022), with the positions and the shapes of the displacements of B and O of the neutron study of Craven and Sabine (1966) on D3BO3. The structure at 105K (Gajhede et al. 1986) has a 4.1% smaller volume, mostly from a smaller layer spacing, and would make macroscopic cross sections 4% too high at room temperature. B and O move 2.4 to 3.2 times more normal to the layers than in them. H has no uij.
+Orthoboric acid, B(OH)3: layers of molecules held by hydrogen bonds, losing water from about 373K. The structure is that at room temperature: the cell of Zachariasen (1954), within 0.25% in volume of Wu et al. (2022, 296K), with the positions and the shapes of the displacements (uij) of the neutron study of Craven and Sabine (1966) on D3BO3, D taken as H. All atoms move 2.4 to 3.2 times more normal to the layers than in them. The 105K structure (Gajhede et al. 1986) is 4.1% denser.
 
-The VDOS curves are from DFT with dispersion corrections (Bezerra da Silva et al. 2018) at a cell 6.5% smaller than at room temperature, and too stiff: their displacements at 293K are 0.45 (B, O) and 0.58 (H) of the measured ones, and the evaluated entropy implies phonon energies 7% lower at 298K. No other phonon calculation of boric acid was found.
+The VDOS curves (DFT of Bezerra da Silva et al. 2018, at a cell 6.5% smaller) are too stiff: their msd at 293K are 0.45 (B, O) and 0.58 (H) of Craven and Sabine, so Bragg cross sections are 1.3 (3 Aa) to 2.1 (1 Aa) times too high. The heat capacity is 11 to 13% below the calorimetry of Johnston and Kerr (1950) from 100 to 300K, and 30% below at 20K. No other phonon calculation and no measured total cross section were found.
 """
 summary_ncrystal = "4.4.7"
-
-# Validation of BO3H3_sg2_BoricAcid.ncmat against measured displacements and evaluated heat
-# capacities and entropies. No total cross section of boric acid is in
-# EXFOR, and absorption by boron dominates below a few eV.
 
 [[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Ueq of B, O and D (for H) from the neutron study of Craven and Sabine 1966 (D3 11BO3, room temperature). The phonon spectra of BO3H3_sg2_BoricAcid.ncmat give 0.45 (B), 0.45 (O) and 0.58 (H) of these values: they were calculated at a cell 6.5% smaller, and the interlayer modes are too stiff. An X-ray study at 296 K (Wu et al. 2022) gives B and O 20% smaller than Craven and Sabine. All atoms move 2.4 to 3.2 times more normal to the layers than in them."
+comment = "Ueq of B, O and D (for H) from the neutron study of Craven and Sabine 1966 (D3 11BO3, room temperature), and of B and O from X-ray studies at 100 and 296 K (Wu et al. 2022) and at 105 K (Gajhede et al. 1986, COD 9007675). The phonon spectra of BO3H3_sg2_BoricAcid.ncmat give 0.45 (B), 0.45 (O) and 0.58 (H) of Craven and Sabine, 0.56 (B) and 0.56 (O) of Wu et al. at 296 K, 0.42 (B) and 0.45 (O) of Wu et al. at 100 K, and 0.80 (B) and 0.77 (O) of Gajhede et al. at 105 K: they were calculated at a cell 6.5% smaller, and the modes normal to the layers are too stiff. The two studies near 100 K differ by a factor 1.7. With the msd of Craven and Sabine, Bragg cross sections at 293 K would be 2.1 times lower at 1 Aa and 1.26 times at 3 Aa. All atoms move 2.4 to 3.2 times more normal to the layers than in them (uij of the file, those of D for H). On request: COD 7134159 (X-ray, given as 167(90) K, with the volume of the structure at 105 K)."
+max_shown = 8
+max_shown_reason = "Four studies of B and O at 100 to 296 K: their spread is part of the case."
 xmin = 5
 xmax = 400
 
@@ -30,16 +28,42 @@ literature = "craven1966_bo3h3_h"
 element = "H"
 note = "D in D3BO3"
 
+[[plot.data]]
+literature = "wu2022_bo3h3_b"
+element = "B"
+
+[[plot.data]]
+literature = "wu2022_bo3h3_o"
+element = "O"
+
+[[plot.data]]
+literature = "gajhede1986_bo3h3_b"
+element = "B"
+
+[[plot.data]]
+literature = "gajhede1986_bo3h3_o"
+element = "O"
+
+[[plot.data]]
+literature = "cod7134159_bo3h3_b"
+element = "B"
+extra = true
+
+[[plot.data]]
+literature = "cod7134159_bo3h3_o"
+element = "O"
+extra = true
+
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF from 100 K (an evaluation of calorimetry). The harmonic heat capacity of BO3H3_sg2_BoricAcid.ncmat is 11 to 13% below it from 100 to 400 K. Part of this is the difference of Cp and Cv, large in boric acid (volume expansion 2.6e-4/K near room temperature, Lonappan 1955), so the heat capacity is a weaker test than the displacements."
+comment = "Calorimetry of Johnston and Kerr 1950, 16.7 to 301 K. The harmonic heat capacity of BO3H3_sg2_BoricAcid.ncmat is 12% below it at 100 K, 11% at 200 K and 13% at 298 K. Part of this is the difference of Cp and Cv, large in boric acid (volume expansion 2.6e-4/K near room temperature, Lonappan 1955), so the heat capacity is a weaker test than the displacements. Johnston and Kerr see a broad excess from about 20 to 150 K, which they relate to disorder of the hydrogen bonds."
 xmin = 10
-xmax = 400
+xmax = 310
 
 [[plot.data]]
-literature = "janaf_b056_bo3h3"
+literature = "johnston1950_bo3h3"
 divide_by = 7
 gamma = [0, 0]
 
@@ -47,12 +71,12 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF from 100 K. The entropy of BO3H3_sg2_BoricAcid.ncmat is below it at all temperatures: the entropy implies phonon energies 3% (100 K) to 9% (400 K) lower than those of BO3H3_sg2_BoricAcid.ncmat."
+comment = "Entropy from the calorimetry of Johnston and Kerr 1950, 17 to 300 K. The entropy of BO3H3_sg2_BoricAcid.ncmat is below it at all temperatures: the measured entropy implies phonon energies 3% (100 K) to 7% (298 K) lower than those of BO3H3_sg2_BoricAcid.ncmat."
 xmin = 10
-xmax = 400
+xmax = 310
 
 [[plot.data]]
-literature = "janaf_b056_bo3h3_entropy"
+literature = "johnston1950_bo3h3_entropy"
 divide_by = 7
 gamma = [0, 0]
 

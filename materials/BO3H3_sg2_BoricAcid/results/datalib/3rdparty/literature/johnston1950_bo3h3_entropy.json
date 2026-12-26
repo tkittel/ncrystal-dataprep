@@ -1,0 +1,19 @@
+{
+ "id": "johnston1950_bo3h3_entropy",
+ "reference": {
+  "authors": ["H.L.Johnston", "E.C.Kerr"],
+  "title": "Low Temperature Heat Capacities of Inorganic Solids. I. The Heat Capacity of Boric Acid from 16 to 296 K. Description of The Ohio State University Solid Calorimeters",
+  "publication": "Journal of the American Chemical Society 72 (1950) 4733-4738",
+  "year": 1950,
+  "doi": "10.1021/ja01166a107"
+ },
+ "origin": "Entropy of crystalline boric acid per mol of B(OH)3, from the heat capacities measured by calorimetry (Debye T^3 law below 17 K, 0.18 cal/(K mol) of the 21.21 cal/(K mol) at 298.16 K), from Table II of the publication, converted from cal/(K mol) with 1 cal = 4.184 J (the publication takes 1 cal = 4.1833 international joules, the same within 0.01%). Without a disorder entropy of the hydrogen bonds (0.69 cal/(K mol) if frozen in, discussed in the publication).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [17.0, 25.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 275.0, 298.16, 300.0],
+   "s_J_per_K_mol": [0.7364, 2.163, 10.04, 19.67, 28.98, 37.66, 45.81, 53.64, 61.13, 68.37, 75.44, 82.38, 88.74, 89.24]
+  }
+ ]
+}

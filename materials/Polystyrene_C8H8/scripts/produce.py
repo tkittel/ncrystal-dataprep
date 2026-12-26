@@ -24,7 +24,9 @@
 
 # Writes results/Polystyrene_C8H8.ncmat: the dynamics of the data file of
 # NCrystal 4.4.6 (made by ncrystal_hfg2ncmat), with the density of solid
-# atactic polystyrene.
+# atactic polystyrene. Also output/Polystyrene_C8H8_RPI.ncmat, the same
+# with the composition of the plates measured at RPI, for the validation
+# page.
 
 import NCrystal as NC
 import numpy as np
@@ -37,6 +39,10 @@ fn = 'Polystyrene_C8H8.ncmat'
 # Table 1 at 1.04, 1.047 and 1.051 g/cm3. RPI samples of D. Fritz et al.
 # (EXFOR 14813006 to 14813009): 1.0460 and 1.0435 g/cm3.
 density = 1.05
+# The plates of Fritz et al. 2023 (EXFOR): composition CH1.04, densities
+# 1.0460 and 1.0435 g/cm3.
+fn_rpi = 'Polystyrene_C8H8_RPI.ncmat'
+density_rpi = 1.045
 
 header = """
 Polystyrene ((C8H8)n, amorphous solid)
@@ -86,6 +92,20 @@ References:
       https://doi.org/10.1088/1361-648X/abfc13
 """
 
+header_rpi = """
+Polystyrene ((C8H8)n, amorphous solid), composition CH1.04
+
+Polystyrene_C8H8.ncmat with the composition of the plates of polystyrene
+measured at RPI [1], CH1.04, and the mean of their densities, {density}g/cm3
+(1.0460 and 1.0435g/cm3): to compare with their total cross sections. Not
+for other uses.
+
+References:
+ [1]: D. Fritz et al., "Total thermal neutron cross section measurements of
+      hydrogen dense polymers from 0.0005-20 eV", Ann. Nucl. Energy 183
+      (2023) 109651, https://doi.org/10.1016/j.anucene.2022.109651
+"""
+
 def composer( text, dens = density ):
     # The dynamics of the data file of NCrystal 4.4.6, numbers unchanged.
     info = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
@@ -120,14 +140,28 @@ def measured( sub ):
     n = cols['THICKNESS'] * mass_ratio
     return E, -np.log( T ) / n, np.asarray( cols['ERR-T'] ) / T / n
 
-def file_xs( E, temp = 293.15 ):
-    # Total cross section per CH1.04 unit (barn) of the dynamics of the file.
-    c = composer( '' )
+def composer_rpi( text ):
+    # The dynamics of the file with the composition of the RPI plates.
+    c = composer( text, density_rpi )
     c.set_fraction( 'C', 1 / ( 1 + h_per_c ) )
     c.set_fraction( 'H', h_per_c / ( 1 + h_per_c ) )
-    m = c.load( f'temp={temp}K' )
+    return c
+
+def file_xs( E, temp = 293.15 ):
+    # Total cross section per CH1.04 unit (barn) of the dynamics of the file.
+    m = composer_rpi( '' ).load( f'temp={temp}K' )
     wl = NC.ekin2wl( E )
     return ( 1 + h_per_c ) * compare.total_xs( m, wl )
+
+def gaur():
+    # Heat capacity of amorphous polystyrene per mol of C8H8 units (J/(K
+    # mol)) recommended by Gaur and Wunderlich 1982, Table 3: T and Cp from
+    # 0.1 to 373K (Tg).
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / 'gaur1982_table3.csv'
+                             ).read_text().splitlines()
+              if not ln.startswith( '#' ) ][1:]
+    T, cp = np.loadtxt( lines, delimiter = ',' ).T
+    return T[T > 0], cp[T > 0]
 
 ranges = ( ( 10e-3, 19.0 ), ( 2e-3, 10e-3 ), ( 0.0, 2e-3 ) )
 
@@ -151,10 +185,9 @@ def ranges_text( r ):
 def text():
     r = ratios()
     rng = ranges_text( r )
-    T = [ 100, 200, 298.15 ]
-    # Cp of amorphous polystyrene per C8H8 unit (J/(K mol)), Gaur and
-    # Wunderlich 1982, Table 3, at T.
-    cp = np.array( [ 47.37, 83.97, 126.5 ] )
+    T, cp = gaur()
+    sel = ( T >= 100 ) & ( T <= 298.15 )
+    T, cp = T[sel], cp[sel]
     cv = 16 * compare.cv_file( matutils.subdir( 'input' ) / fn, T )
     q = cv / cp
     return header.format( density = density, r1 = rng[0], r2 = rng[1],
@@ -168,9 +201,11 @@ def main():
                + ', '.join( f'{a * 1e3:g}-{b * 1e3:g} meV {x:.3f}'
                             for ( a, b ), x in zip( ranges, v,
                                                      strict = True ) ) )
-    print( 'Cv of the file per C8H8 unit at 100, 200, 298.15K:',
-           np.round( cv, 1 ), 'J/(K mol), Cp of Gaur and Wunderlich', cp )
+    print( 'Cv of the file per C8H8 unit over Cp of Gaur and Wunderlich,'
+           ' 100 to 298.15K:', np.round( cv / cp, 3 ) )
     matutils.write_ncmat( composer( t ), fn )
+    matutils.write_ncmat( composer_rpi( header_rpi.format(
+        density = density_rpi ) ), fn_rpi, where = 'output' )
 
 if __name__ == '__main__':
     main()

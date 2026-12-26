@@ -69,9 +69,9 @@ References:
       Other Thermodynamic Properties of Linear Macromolecules. VII. Other
       Carbon Backbone Polymers", J. Phys. Chem. Ref. Data 12 (1983) 29,
       https://doi.org/10.1063/1.555677
- [2]: W. V. Titow, "PVC Technology", Elsevier Applied Science Publishers
-      (1984), p. 1186, as quoted in the article "Polyvinyl chloride" of
-      Wikipedia.
+ [2]: The article "Polyvinyl chloride" of Wikipedia (retrieved December
+      2026), which cites W. V. Titow, "PVC Technology", Elsevier Applied
+      Science Publishers (1984), p. 1186, for these values.
  [3]: G. Romanelli, D. Onorati, P. Ulpiani, S. Cancelli, E. Perelli-Cippo,
       J. I. Marquez Damian, S. C. Capelli, G. Croci, A. Muraro, M.
       Tardocchi, G. Gorini, C. Andreani and R. Senesi, "Thermal neutron
@@ -112,11 +112,22 @@ def stiffer( temp = 293.15 ):
         out[cl] = compare.total_xs( m, wl ) / ref - 1
     return E, out
 
+def gaur():
+    # Heat capacity of amorphous (glassy) PVC per mol of C2H3Cl units (J/(K
+    # mol)) recommended by Gaur et al. 1983, Table 31: T and Cp from 5 to
+    # 354K (Tg).
+    rows = [ ln.split( ',' ) for ln in ( matutils.subdir( 'input' )
+                                         / 'gaur1983_table31.csv'
+                                         ).read_text().splitlines()
+             if not ln.startswith( '#' ) ][1:]
+    T, cp = np.array( [ ( float( t ), float( c ) ) for t, c, ph in rows
+                        if ph == 'glass' and float( t ) > 0 ] ).T
+    return T, cp
+
 def text():
-    T = [ 100, 200, 298.15 ]
-    # Cp of amorphous PVC per C2H3Cl unit (J/(K mol)), Gaur et al. 1983,
-    # Table 31, at T.
-    cp = np.array( [ 26.82, 43.03, 59.03 ] )
+    T, cp = gaur()
+    sel = ( T >= 100 ) & ( T <= 298.15 )
+    T, cp = T[sel], cp[sel]
     cv = 6 * compare.cv_file( matutils.subdir( 'input' ) / fn, T )
     q = cv / cp
     _, d = stiffer()
@@ -127,8 +138,8 @@ def text():
 
 def main():
     t, cv, cp, d = text()
-    print( 'Cv of the file per C2H3Cl unit at 100, 200, 298.15K:',
-           np.round( cv, 1 ), 'J/(K mol), Cp of Gaur et al.', cp )
+    print( 'Cv of the file per C2H3Cl unit over Cp of Gaur et al., 100 to'
+           ' 298.15K:', np.round( cv / cp, 3 ) )
     for cl, v in d.items():
         print( f'C at 800K, Cl at {cl}K over the file, from 1 meV: '
                f'{100 * v.min():+.2f} to {100 * v.max():+.2f}%' )

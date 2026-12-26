@@ -7,13 +7,13 @@
   "year": 1983,
   "doi": "10.1063/1.555677"
  },
- "origin": "Heat capacity of amorphous poly(vinyl chloride) per mol of C2H3Cl, recommended in Table 31 of the publication from the adiabatic calorimetry of Chang (1977, 0.1%) on largely amorphous samples: the values at 100, 200 and 298.15 K only.",
+ "origin": "Heat capacity of amorphous poly(vinyl chloride) per mol of C2H3Cl, recommended in Table 31 of the publication from the adiabatic calorimetry of Chang (1977) on an annealed sample (sample 119), extrapolated from 340 K to the glass transition at 354 K: the rows of the glass, 5 to 354 K (the row at 310 K is printed with a line through it, its value is consistent with the rows around it).",
  "terms": "publication-values",
  "quantity": "heat_capacity",
  "series": [
   {
-   "temperatures_K": [100.0, 200.0, 298.15],
-   "cp_J_per_K_mol": [26.82, 43.03, 59.03]
+   "temperatures_K": [5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 354.0],
+   "cp_J_per_K_mol": [0.382, 0.5969, 0.8528, 1.144, 1.466, 1.812, 2.564, 3.37, 4.208, 5.059, 5.913, 7.999, 9.95, 13.38, 16.28, 18.77, 20.99, 23.05, 24.98, 26.82, 28.59, 30.29, 31.94, 33.56, 35.15, 36.73, 38.31, 39.88, 41.45, 43.03, 44.61, 46.21, 47.79, 49.37, 50.99, 52.63, 54.29, 54.81, 55.95, 57.64, 59.03, 59.35, 61.11, 62.94, 64.88, 66.96, 68.85, 69.62]
   }
  ]
 }

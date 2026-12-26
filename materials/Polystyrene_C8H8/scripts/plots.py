@@ -24,7 +24,8 @@
 
 # Plots for the README: the total cross sections measured at RPI against
 # the file, and the effect of a stiffer carbon. Also the validation data
-# for ncrystal-datalib.
+# for ncrystal-datalib: the RPI cross sections, with the file of their
+# composition, and the heat capacity of Gaur and Wunderlich 1982.
 
 import NCrystal as NC
 import numpy as np
@@ -78,7 +79,19 @@ def composition():
         f'{e:g}eV {x:.4f}' for e, x in zip( E, r, strict = True ) ) )
     return r
 
-def datalib( r ):
+def heat_capacity():
+    # Harmonic Cv of the file over the Cp of Gaur and Wunderlich 1982 at
+    # some temperatures, per C8H8 unit.
+    T, cp = produce.gaur()
+    t = np.array( [ 5.0, 10.0, 20.0, 30.0, 50.0, 100.0, 200.0, 298.15, 373.0 ] )
+    c = np.interp( t, T, cp )
+    assert np.all( np.isin( t, T ) )
+    q = 16 * compare.cv_file( matutils.subdir( 'results' ) / fn, t ) / c
+    print( 'Cv of the file over Cp of Gaur and Wunderlich: ' + ', '.join(
+        f'{a:g}K {b:.3f}' for a, b in zip( t, q, strict = True ) ) )
+    return dict( zip( t.tolist(), q.tolist(), strict = True ) )
+
+def datalib( r, q ):
     ref = { 'authors' : [ 'D.Fritz', 'Y.Danon', 'K.Ramic', 'C.W.Chapman',
                           'J.M.Brown', 'G.Arbanas', 'M.Rapp', 'T.H.Trumbull',
                           'M.Zerkle', 'J.Holmes', 'P.Brain', 'A.Ney',
@@ -98,8 +111,9 @@ def datalib( r ):
             f' {mod} moderator) at 293 K by time of flight transmission at the'
             ' RPI linac, as -ln(T)/n from the transmission T and its total'
             f' uncertainty in EXFOR {sub} (unchanged otherwise), with n of'
-            ' EXFOR (from the mass and area of the plate and the molar mass'
-            ' of CH, 13.019 g/mol).',
+            ' EXFOR, from the mass and area of the plate and the molar mass'
+            ' of CH, 13.019 g/mol (per CH1.04 unit, 13.059 g/mol, n is 0.31%'
+            ' lower).',
             'total_xs', [ { 'temperature_K' : 293.0,
                             'energy_eV' : [ float( x ) for x in E ],
                             'xs_barn' : [ float( f'{x:.5g}' ) for x in xs ],
@@ -107,36 +121,87 @@ def datalib( r ):
                                               for x in err ] } ],
             terms = 'CC-BY-4.0',
             stated_at = 'https://github.com/IAEA-NDS/exfor_json/blob/main/' )
+    gw = { 'authors' : [ 'U.Gaur', 'B.Wunderlich' ],
+           'title' : ( 'Heat Capacity and Other Thermodynamic Properties of'
+                       ' Linear Macromolecules. V. Polystyrene' ),
+           'publication' : ( 'Journal of Physical and Chemical Reference'
+                             ' Data 11 (1982) 313-325' ),
+           'year' : 1982, 'doi' : '10.1063/1.555663' }
+    T, cp = produce.gaur()
+    sel = T >= 2
+    compare.export_literature(
+        'gaur1982_ps', gw, 'Heat capacity of amorphous (atactic) polystyrene'
+        ' per mol of C8H8 units, recommended in Table 3 of the publication:'
+        ' averages of the measurements on several samples, smoothed by'
+        ' fitted equations (eq. 3 to 5K, eq. 4 from 10 to 220 K, eq. 5 from'
+        ' 230 K to the glass transition at 373 K), from 2 K to 373 K (the'
+        ' rows of the glass).', 'heat_capacity',
+        [ { 'temperatures_K' : [ float( x ) for x in T[sel] ],
+            'cp_J_per_K_mol' : [ float( x ) for x in cp[sel] ] } ] )
+    compare.export_datafile( produce.fn_rpi )
     rng = produce.ranges_text( produce.ratios() )
+    per_atom = round( ( 1 + produce.h_per_c ) * produce.mass_ratio, 4 )
     data = ''.join( f"""
 [[plot.data]]
 literature = "fritz2023_ps_{sub}"
-divide_by = 2
+divide_by = {per_atom}
+note = "per atom of CH1.04"
 """ for sub, *_ in produce.rpi )
     compare.export_validation( fn, f"""\
-# Validation of {fn} against total cross sections measured at RPI.
+[[datafile]]
+file = "{produce.fn_rpi}"
+label = "composition of the RPI plates, CH1.04"
+reason = "{fn} with the composition of the polystyrene plates measured at \
+RPI (CH1.04 instead of CH): the curve to compare with their cross sections. \
+Per atom its cross section is {100 * ( r[2] * 2 / per_atom - 1 ):.1f}% \
+above that of {fn} at 1 eV."
 
 [[plot]]
 kind = "total_xs"
 title = "total cross section"
 cfg = [""]
 comment = "Polystyrene plates measured at RPI (Fritz et al. 2023), two \
-thicknesses and two moderators, per CH unit (shown per atom). The plates \
-have the composition CH1.04, so their cross section per CH unit is expected \
-{100 * ( r[2] - 1 ):.1f}% above that of pure polystyrene at 1 eV and \
-{100 * ( r[1] - 1 ):.1f}% at 25 meV. Against {fn} with that composition, \
-the measurements are within {rng[0]} from 10 meV to 19 eV, {rng[1]} lower \
-from 2 to 10 meV, and {rng[2]} higher below 2 meV. Cross sections per atom \
-do not test the density: that of {fn}, {produce.density} g/cm3, is within \
-0.6% of the plates (1.0460 and 1.0435 g/cm3)."
+thicknesses and two moderators. The plates have the composition CH1.04, so \
+their cross sections are shown per atom of CH1.04 (EXFOR gives them per CH \
+unit, from the molar mass of CH: divided by {per_atom}), with the curve of \
+{fn} for that composition. Against that curve the measurements are within \
+{rng[0]} from 10 meV to 19 eV, {rng[1]} lower from 2 to 10 meV, and \
+{rng[2]} higher below 2 meV, perhaps because the file has too few low \
+energy modes (see the heat capacity). The evaluation of polystyrene in \
+ENDF/B-VIII.1 (Nobre et al. 2025: H and C, phonons from DFT fitted to \
+inelastic spectra measured on VISION and to these RPI data) is reported to \
+agree with them very well, so they do not test it independently. Cross \
+sections per atom do not test the density: that of {fn}, \
+{produce.density} g/cm3, is within 0.6% of the plates (1.0460 and 1.0435 \
+g/cm3)."
 xmin = 3e-4
 xmax = 20
-{data}""" )
+{data}
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of amorphous polystyrene recommended by Gaur and \
+Wunderlich 1982 (averages of several calorimetric studies). The harmonic \
+heat capacity of {fn} is {q[100.0]:.1f} times it at 100 K, \
+{q[200.0]:.1f} at 200 K and {q[298.15]:.1f} at 298 K: carbon has a Debye \
+temperature of 400 K, far too soft for the bonds of the chains, while it \
+changes the cross section by less than 1% above 1 meV. Below 30 K the \
+file has too few low energy modes: its heat capacity is {q[5.0]:.2f} of the \
+measured one at 5 K, {q[10.0]:.2f} at 10 K and {q[20.0]:.2f} at 20 K."
+xmin = 2
+xmax = 373
+
+[[plot.data]]
+literature = "gaur1982_ps"
+divide_by = 16
+gamma = [0, 0]
+""" )
 
 def main():
     plot_rpi()
     stiff_carbon()
-    datalib( composition() )
+    datalib( composition(), heat_capacity() )
 
 if __name__ == '__main__':
     main()

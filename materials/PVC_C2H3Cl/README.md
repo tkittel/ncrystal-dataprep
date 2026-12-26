@@ -17,9 +17,11 @@ Changes of `results/PVC_C2H3Cl.ncmat` against PVC_C2H3Cl.ncmat of NCrystal
   without additives, the glass transition, the densities of amorphous and
   crystalline PVC and of commercial grades with their sources (the range
   of 1.1 to 1.45 g/cm3 was given without source, and its line had 81
-  characters), what the H VDOS is, that C and Cl are 400K Debye solids
-  with the consequences, and full references (Romanelli et al. was cited
-  as "G. Romanelli, et. al." without volume or article number).
+  characters), what the H VDOS is, that C and Cl have a Debye temperature
+  of 400K with the consequences, and full references (Romanelli et al. was
+  cited as "G. Romanelli, et. al." without volume or article number). The
+  source of the densities of commercial grades is cited as Wikipedia, with
+  Titow 1984 as its source.
 - Data lines: unchanged (same numbers, reformatted by `NCMATComposer`,
   e.g. fraction 2/6 written as 1/3 and debye_temp 400.0 as 400).
 
@@ -62,16 +64,22 @@ question in `open.json`, with the alternatives.
 - U. Gaur, B. B. Wunderlich and B. Wunderlich, J. Phys. Chem. Ref. Data
   12 (1983) 29, https://doi.org/10.1063/1.555677: densities (Table 1,
   checked against the page image), glass transition 354K, recommended Cp
-  of amorphous PVC (Table 31: 26.82, 43.03 and 59.03 J/(K mol) per C2H3Cl
-  unit at 100, 200 and 298.15K, typed into `scripts/produce.py` and checked
-  against the page).
+  of amorphous PVC (Table 31, p. 52: all 53 rows, 0 to 380K, per C2H3Cl
+  unit, transcribed into `scripts/fetch.py` and checked twice against the
+  page image). Recommended from the adiabatic calorimetry of Chang (1977)
+  on the annealed sample 119, extrapolated from 340 to 354K. Checks: the
+  increments of the enthalpy column agree with the integral of Cp within
+  0.5%, and the second differences of Cp are smooth. The row at 310K is
+  printed with a line through it, but its values agree with the rows
+  around it (enthalpy increment within 0.12%), so it is kept.
 - A. Arbe et al., J. Chem. Phys. 117 (2002) 1336,
   https://doi.org/10.1063/1.1485283: melt density of their PVC (p. 1337).
   Their neutron data (backscattering, spin echo) are above the glass
   transition and give no msd for the file.
 - W. V. Titow, PVC Technology (1984), p. 1186, as quoted in the article
-  "Polyvinyl chloride" of Wikipedia: densities of commercial PVC (not
-  seen).
+  "Polyvinyl chloride" of Wikipedia (its table of properties, checked in
+  December 2026): densities of commercial PVC. The book was not seen, so
+  the header cites Wikipedia, with Titow as its source.
 - G. Romanelli et al., J. Phys.: Condens. Matter 33 (2021) 285901,
   https://doi.org/10.1088/1361-648X/abfc13: the functional group VDOS of
   `ncrystal_hfg2ncmat`.
@@ -79,10 +87,13 @@ question in `open.json`, with the alternatives.
 ## Dynamics
 
 Kept as they are (quick fix). The H VDOS is the sum of the CH2 and
-aliphatic CH groups of amino acids (without chlorine), C and Cl are Debye
-solids at 400K. Harmonic Cv of the file per C2H3Cl unit: 40.5, 67.8 and
-79.8 J/(K mol) at 100, 200 and 298.15K, 1.51, 1.58 and 1.35 times the
-measured Cp. Debye temperatures of 800K for C and 400, 500 or 600K for Cl
+aliphatic CH groups of amino acids (without chlorine), C and Cl have a
+Debye temperature of 400K. Harmonic Cv of the file per C2H3Cl unit: 40.5,
+67.8 and 79.8 J/(K mol) at 100, 200 and 298.15K, 1.51, 1.58 and 1.35
+times the measured Cp (1.35 to 1.65 from 100 to 298K, highest at 150K).
+Below 50K the file has too little heat capacity: 0.04, 0.07, 0.16 and 0.30
+of the measured one at 5, 10, 20 and 30K, so too few modes below a few
+meV. Debye temperatures of 800K for C and 400, 500 or 600K for Cl
 change the total cross section at 293.15K from 1 meV to 10 eV by -0.33 to
 +0.20%, -0.40 to +0.24% and -0.45 to +0.28%. The Debye model is shared by
 the polymer files made with `ncrystal_hfg2ncmat` (STATUS.md). ENDF/B-VIII.0
@@ -93,13 +104,13 @@ and VIII.1 have no PVC (triage).
 No measured total cross section, inelastic spectrum or H msd of PVC was
 found (EXFOR searched in the triage: the only PVC entries are a foil used
 as a Cl target at MeV energies). On the validation page
-(`results/datalib/`): the heat capacity of Gaur et al. 1983 at 100, 200 and
-298.15K, which shows the Debye model of C and Cl to be too soft (needed
-also because the website wants at least one plot, and C and Cl have no
-VDOS curve for a "vdos" plot).
+(`results/datalib/`): the heat capacity of Gaur et al. 1983 from 5K to the
+glass transition at 354K (the rows of the glass of Table 31), which shows
+the Debye model of C and Cl to be too soft above 70K and the file to lack
+low energy modes below 50K. The comment also says that no cross section
+was found, as the website shows no cross section plot without data.
 
-Missing: the whole Table 31 (0 to 380K), to be transcribed for a full pass
-of the dynamics. The total cross section of natural Cl (EXFOR 11317003,
+The total cross section of natural Cl (EXFOR 11317003,
 Brugger 1956) tests the element data of Cl, not PVC (triage: within 2%
 below 3 eV).
 

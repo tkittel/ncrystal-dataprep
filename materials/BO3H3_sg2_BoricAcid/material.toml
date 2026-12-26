@@ -4,7 +4,7 @@ quick = [ "produce.py", "plots.py" ]
 patchid = 37
 changelog = """BO3H3_sg2_BoricAcid.ncmat: room temperature structure (cell of \
 Zachariasen 1954, positions of the neutron study of Craven and Sabine 1966) \
-instead of the one at 105K (density -4.1%), uij of B and O from Craven and \
-Sabine, header updated (loss of water from about 373K, references, a note \
+instead of the one at 105K (density -4.1%), uij of all atoms from Craven \
+and Sabine (those of D for H), header updated (loss of water from about 373K, references, a note \
 that the VDOS curves are too stiff)."""
-nctest_reason = "room temperature structure and uij of B and O for release 5.0.0"
+nctest_reason = "room temperature structure and uij of all atoms for release 5.0.0"
