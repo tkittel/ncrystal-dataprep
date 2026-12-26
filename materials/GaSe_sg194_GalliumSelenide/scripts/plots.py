@@ -49,10 +49,10 @@ oclimax = matutils.subdir( 'output' ) / produce.fn_oclimax
 # Inorganic Materials 50 (2014) 233, table on p. 235: smoothed Cp and S
 # (J/(K mol GaSe)) of epsilon-GaSe, below 300K from the adiabatic
 # calorimetry of Tyurin et al. 2004, above from their DSC. Taken from the
-# text layer of the PDF (pdftotext), not typed. Checks: second differences
-# of Cp smooth (largest step from the linear interpolation of neighbours
-# 0.2 J/(K mol), at 60K, where the step size changes), H(298.15K) from Cp
-# within 0.03% of the table, Phi = S - H/T within 0.07% in every row.
+# text layer of the PDF (pdftotext), checked against the page image. Checks:
+# second differences of Cp smooth (largest step from the linear interpolation of
+# neighbours 0.2 J/(K mol), at 60K, where the step size changes), H(298.15K)
+# from Cp within 0.03% of the table, Phi = S - H/T within 0.07% in every row.
 tyurin_T = ( 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120,
              130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250,
              260, 270, 280, 290, 298.15, 300, 310, 320, 330, 340, 360, 380,

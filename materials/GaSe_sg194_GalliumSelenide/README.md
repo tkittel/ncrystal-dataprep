@@ -122,8 +122,8 @@ not have (Crossref).
   (read): smoothed Cp, S, Phi and H of epsilon-GaSe from 15 to 700K (table
   on p. 235), below 300K from their adiabatic calorimetry of 2004 (Russ.
   J. Phys. Chem. 78 (2004) 1539), above from DSC (3%). Cp and S taken
-  from the text layer of the PDF with pdftotext (not typed and not
-  transcribed by Sonnet): second differences of Cp smooth, H(298.15K)
+  from the text layer of the PDF with pdftotext and checked digit for
+  digit against the page image (all 55 rows agree): second differences of Cp smooth, H(298.15K)
   from Cp within 0.03% of the table, Phi = S - H/T within 0.07% in every
   row. They are in `scripts/plots.py`.
 - V. V. Korshunov et al. 1983 and S. A. Aldzhanov 1989 (held): heat
@@ -249,6 +249,4 @@ at 293.15 and 20K:
 - VDOS curves made with OCLIMAX (`results/`) or with phonopy (proposed),
   question in `open.json`. Both have a Cv above the measured Cp below
   200K.
-- Tyurin et al. was taken from the text layer of the PDF, not
-  transcribed by Sonnet (see Sources).
 
