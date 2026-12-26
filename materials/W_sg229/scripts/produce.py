@@ -97,9 +97,9 @@ to 5% less for the other fits of the same publication. That measured by
 Mossbauer spectroscopy of 183W from 80 to 1067K ({ref_bullard}) is
 {{mbelow}}% higher at 297K (B={{bmb}}Aa^2) and rises faster on heating, to
 {{mb968}}% above the curve at 968K. Diffraction gave B=0.18(1)Aa^2 at 293K
-({ref_butt}). The entropy is {{s298}}% above the measured one (NIST-JANAF)
-at 298K, and the heat capacity is within {{cvmax}}% of the recommended
-values from 10 to 300K ({ref_white}).
+({ref_butt}). The entropy is {{s298}}% above that of NIST-JANAF (an
+evaluation) at 298K, and the heat capacity is within {{cvmax}}% of the
+recommended values from 10 to 300K ({ref_white}).
 """
 
 dyn_chen = f"""
@@ -128,7 +128,7 @@ The mean squared displacement at 293K is {msd}Aa^2. The L phonons along
 [xi,0,0] are 7 to 14% below those measured near H by Larose and Brockhouse
 (Can. J. Phys. 54 (1976) 1819), the heat capacity is 10% above the
 recommended values at 30K and 16% below at 10K, and the entropy is {s298}%
-above the measured one (NIST-JANAF) at 298K.
+above that of NIST-JANAF at 298K.
 """
 
 dyn_old = f"""

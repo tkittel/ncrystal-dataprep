@@ -34,10 +34,11 @@ NCMAT v8
 # within 2.0% (rms) of their 435 frequencies.
 #
 # The phonons of lead soften on heating. The energies of the curve are
-# scaled by 0.967 so that its entropy matches the measured one at 298.15K
-# (NIST-JANAF, table Pb-002, https://doi.org/10.18434/T42S31, with the
-# electronic part of [1] removed). The frequency shifts measured in [1] give
-# a mean softening of 2.6% from 80 to 300K.
+# scaled by 0.967 so that its entropy at 298.15K matches that of NIST-JANAF,
+# table Pb-002, https://doi.org/10.18434/T42S31 (with the electronic part of
+# [1] removed), which the heat capacities measured from 4 to 298K compiled
+# in [1] give within 0.2%. The frequency shifts measured in [1] give a mean
+# softening of 2.6% from 80 to 300K.
 #
 # The mean squared displacement at 296K is 0.0275Aa^2, 1.9% below the
 # 0.0280(6)Aa^2 measured by neutron powder diffraction (E. J. Lisher, Acta

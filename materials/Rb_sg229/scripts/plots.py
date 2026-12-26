@@ -164,7 +164,7 @@ def plot_vdos( plt, cs ):
 
 def plot_thermo( plt, cs ):
     # Cv of the curves against Cp-gamma*T of Alcock et al., and the mean
-    # shift of the phonon energies implied by the measured entropy.
+    # shift of the phonon energies implied by the evaluated entropy.
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.4 ), sharex = True,
@@ -214,6 +214,62 @@ def plot_msd( plt, cs ):
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
+
+def tradeoff():
+    # Printed: msd, and Bragg cross sections at 1 and 2Aa, of the file and
+    # of the 205K candidate against the kept curve with its energies scaled
+    # to the entropy of Alcock et al. at each temperature (an estimate of
+    # the phonons at that temperature).
+    old = compare.full_vdos( matutils.subdir( 'input' ) / fn )
+    info = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    di = info.dyninfos[0]
+    ( e0, e1 ), dens = di.vdosOrigEgrid(), list( di.vdosOrigDensity() )
+    wl = np.array( [ 1.0, 2.0 ] )
+    def scaled_file( s, t ):
+        c = produce.composer( '', '' )
+        c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), dens )
+        return NC.directMultiCreate( c.create_ncmat(),
+                                     f'temp={t}K;comp=bragg' )
+    f205 = matutils.subdir( 'output' ) / produce.fn_205
+    for t in ( 20, 80, 150, 200, 250, 298.15 ):
+        S = np.interp( t, alcock_T, alcock_S )
+        se = float( np.exp( compare.softening( *old, [ t ], [ S ],
+                                               alcock['gamma'] )[0] ) )
+        ms = { 'file' : scaled_file( 1.0, t ),
+               '205K' : NC.load( f'{f205};temp={t}K;comp=bragg' ),
+               'entropy' : scaled_file( se, t ) }
+        ref = ms['entropy'].scatter.xsect( wl = wl )
+        print( f'T={t:g}K: energies from entropy x{se:.3f}; msd file'
+               f' {ms["file"].info.atominfos[0].msd:.4f}, 205K'
+               f' {ms["205K"].info.atominfos[0].msd:.4f}, from entropy'
+               f' {ms["entropy"].info.atominfos[0].msd:.4f} Aa^2; Bragg at 1,'
+               ' 2Aa against the curve from entropy:', ' '.join(
+                   f'{k} ' + ' '.join( f'{100 * ( x / y - 1 ):+.1f}%'
+                                       for x, y in zip(
+                                           ms[k].scatter.xsect( wl = wl ),
+                                           ref, strict = True ) )
+                   for k in ( 'file', '205K' ) ) )
+
+def joki_incoherent():
+    # Printed: Joki et al. against the file with the incoherent cross
+    # section of Rb set to 0 (Koester et al. 1981, EXFOR 21842), instead of
+    # the estimate of 0.5 b in NCrystal.
+    E, xs, _ = compare.exfor( exfor_joki )
+    f = matutils.subdir( 'results' ) / fn
+    info = NC.createInfo( str( f ) )
+    a = info.atominfos[0].atomData
+    db = ( f';atomdb=Rb:{a.averageMassAMU()}u:{a.coherentScatLenFM()}fm:0b:'
+           f'{a.captureXS()}b' )
+    for lbl, cfg in ( ( 'file', '' ), ( 'sigma_inc 0', db ) ):
+        m = NC.load( f'{f};temp=293.15K{cfg}' )
+        tot = lambda e, m = m: ( m.scatter.xsect( ekin = e ) # noqa: E731
+                                 + m.absorption.xsect( ekin = e ) )
+        r = xs / tot( E )
+        print( f'Joki et al. against the {lbl}: mean below 1 eV'
+               f' {r[E < 1].mean():.3f}, 1 to 5 eV {r[E >= 1].mean():.3f};'
+               f' scattering at 1 meV {m.scatter.xsect( ekin = 1e-3 ):.3f} b,'
+               f' at 1 eV {m.scatter.xsect( ekin = 1.0 ):.3f} b, total at 1 meV'
+               f' {tot( 1e-3 ):.3f} b' )
 
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
@@ -273,10 +329,8 @@ def plot_xs_exfor( plt ):
            f' std {r[sel].std():.3f} ({sel.sum()} points)' )
 
 validation = """
-# Validation of Rb_sg229.ncmat against evaluated heat capacities and
-# entropies. The only total cross sections of rubidium in the thermal range
-# (Joki et al. 1955, EXFOR 11443004) are left out: 13% below the file and
-# below the free atom scattering cross section of Rb (6.6 b) above 1 eV.
+# Validation of Rb_sg229.ncmat against measured total cross sections, and
+# evaluated heat capacities and entropies.
 
 [[datafile]]
 file = "Rb_sg229_205K.ncmat"
@@ -284,10 +338,36 @@ label = "force constants at 205 K"
 reason = "Phonons of the force constants Copley and Brockhouse 1973 fitted to \
 the phonons they measured at 205 K: entropy within 0.5% of the evaluated one \
 at 298 K (Rb_sg229.ncmat 2.3% below), mean squared displacement at 293 K \
-0.213 Aa^2 (Rb_sg229.ncmat 0.176 Aa^2), but entropy 7% too high at 50 K and \
-heat capacity 18% too high at 10 K. Fewer phonons were measured at 205 K, \
-with larger errors."
-extra = true
+0.213 Aa^2 (Rb_sg229.ncmat 0.176 Aa^2), and Bragg cross sections 20% below \
+those of Rb_sg229.ncmat at 1 and 2 Aa wavelength at 293 K (18% and 13% at 80 \
+K). But entropy 7% too high at 50 K and heat capacity 18% too high at 10 K. \
+Scaled to the evaluated entropy at each temperature, the spectrum of \
+Rb_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 6% above this \
+spectrum at 298 K and 28% above at 80 K. Fewer phonons were measured at 205 \
+K, with larger errors."
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=77K"]
+comment = "The only measured total cross sections of rubidium in the thermal \
+range, Joki et al. 1955 (EXFOR has no sample description or temperature), are \
+13% below Rb_sg229.ncmat from 0.02 to 5 eV (mean ratio 0.865 below 1 eV, \
+scatter 3%), with the same offset where absorption is 6% and under 1% of \
+the total (potassium of the same work is 9% above). The phonon spectrum \
+changes the curve by less than 0.1% there. About half of the offset may come \
+from the element data of NCrystal: its incoherent cross section of Rb, 0.5 \
+b, is an estimate (Sears 1992), while Koester et al. 1981 measured about 0 b \
+(free coherent cross section 6.26(4) b at 1.26 eV). With 0 b, scattering is \
+7% lower (6.17 b at 1 eV) and Joki et al. are 7% below, a rest probably \
+from the sample. The Bragg \
+edges (the last one at 8.061 Aa, 1.26 meV) are below the energies measured."
+xmin = 1e-3
+xmax = 6
+
+[[plot.data]]
+exfor = "11443004"
 
 [[plot]]
 kind = "heat_capacity"
@@ -295,7 +375,7 @@ title = "heat capacity"
 cfg = [""]
 comment = "The values adopted by Alcock et al. 1994 from the calorimetry of \
 rubidium, less the electronic part. Rb_sg229.ncmat is within 3.1% from 20 to \
-100 K, and 8% above at 10 K. Above, the measured Cp exceeds the harmonic Cv \
+100 K, and 8% above at 10 K. Above, Cp exceeds the harmonic Cv \
 by thermal expansion and anharmonicity (Cv of all the spectra is 18% below Cp \
 at 298 K), so the heat capacity can not test the phonon spectra near room \
 temperature: the entropy plot does."
@@ -316,7 +396,7 @@ Rb_sg229.ncmat, from phonons measured at 120 K, is within 2.6% of the \
 evaluated entropy from 50 to 200 K (0.0% at 150 K), 2.3% below at 298 K, \
 where it implies phonon energies 7% lower, and 7% above at 20 K. The phonons \
 of rubidium soften on heating. The spectrum of the force constants at 205 K \
-(on request) fits at 298 K but is too soft below 200 K."
+fits within 0.5% at 298 K but is too soft below 250 K, 7% above at 50 K."
 xmin = 5
 xmax = 300
 
@@ -385,9 +465,11 @@ def main():
     plot_vdos( plt, cs )
     plot_thermo( plt, cs )
     plot_msd( plt, cs )
+    tradeoff()
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
+    joki_incoherent()
     datalib()
     summary()
 

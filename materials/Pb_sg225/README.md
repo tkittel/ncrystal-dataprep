@@ -6,15 +6,18 @@
   NCrystal 4.4.6 (curve digitised from Fig. 1 of Gilat 1965), with an
   updated header. Its msd at 296K is 0.0239 Aa^2, 15% below the value
   measured by neutron diffraction by Lisher 1976 (0.0280(6) Aa^2), and its
-  entropy is 3.0% below the measured one at 298K.
+  entropy is 3.0% below NIST-JANAF at 298K.
 - **Proposed, not applied** (`output/Pb_sg225.ncmat`): a VDOS calculated
   here from a Born-von Karman model with 12 neighbour shells (41 force
   constants), fitted to all 435 phonon frequencies at 80K of Table I of
   Stedman, Almqvist and Nilsson 1967 (2.0% rms, the accuracy they state),
   with the phonon energies scaled by 0.967 so that the harmonic entropy
-  matches the measured one at 298.15K (NIST-JANAF, electronic part of
-  Stedman et al. removed). The frequency shifts measured by Stedman et al.
-  from 80 to 300K give 2.6%, the entropy 3.4%.
+  matches that of NIST-JANAF at 298.15K (electronic part of Stedman et
+  al. removed). NIST-JANAF is an evaluation: the measured Cp - Ce
+  compiled by Stedman et al. (4 to 300K), integrated, give its entropy
+  at 298.15K within 0.2% (64.42 against 64.29 J/(K mol)). The
+  frequency shifts measured by Stedman et al. from 80 to 300K give 2.6%,
+  the entropy 3.4%.
 - msd at 296K: proposal 0.0275 Aa^2, 1.9% below Lisher 1976 (neutron
   powder diffraction, B 2.21(5) Aa^2, 0.9 of his stated accuracy). At
   293K the proposal (0.0272) is 11% below the value recommended by Butt et
@@ -68,7 +71,7 @@ fit to Stedman et al.
 | Bragg at 293.15K, 1 Aa, against the proposal | +14.4% | +16.2% | +6.7% | | -11.2% | |
 | total without Bragg at 293.15K and 4 Aa, against the proposal | -9.2% | -10.3% | -4.5% | | +8.6% | |
 | entropy at 298.15K [J/(K mol)] | 62.39 (-3.0%) | 62.45 (-2.9%) | 63.44 (-1.3%) | 64.27 (0.0%) | 65.75 (+2.3%) | 64.29 (NIST-JANAF minus 0.50 electronic) |
-| entropy at 100K, against the measured one | -2.7% | -2.5% | +0.1% | +2.3% | +6.2% | NIST-JANAF |
+| entropy at 100K, against NIST-JANAF | -2.7% | -2.5% | +0.1% | +2.3% | +6.2% | NIST-JANAF |
 | Cv at 10K against Cp - Ce | -6.4% | -6.6% | +7.3% | +16.9% | +35.1% | Stedman et al. 1967, Table III |
 | Cv at 20K against Cp - Ce | -5.3% | -4.9% | +0.6% | +4.9% | +12.6% | |
 | Cv at 300K against Cv - Ce | +0.5% | +0.5% | +0.5% | +0.6% | +0.6% | |
@@ -176,15 +179,15 @@ beta_1 = -1110 and beta_5 = -450 were confirmed.
 ## Dynamics
 
 Pb is strongly anharmonic: its phonons soften by 2.6% from 80 to 300K
-(Stedman et al., measured shifts), and the measured entropy implies 3.4%
-at 298K, 5.6% at 400K and 10.3% at 600K against the fit at 80K (with the
-electronic entropy of Table III of Stedman et al., 0.50 J/(K mol) at
-298K). With gamma T (gamma 3.0e-3 J/(K^2 mol), the low temperature value, Ce
-of Table III at 10K) the
-electronic entropy would be 0.89 J/(K mol) and the softening 1.8%, but
-the low temperature gamma is enhanced by the electron-phonon interaction,
-which fades above the Debye temperature, as Stedman et al. assume (Ce
-1.5e-3 T above 50K). Plot: `results/plots/softening.svg`.
+(Stedman et al., measured shifts), and the entropy of NIST-JANAF implies
+3.4% at 298K, 5.6% at 400K and 10.3% at 600K against the fit at 80K (with
+the electronic entropy of Table III of Stedman et al., 0.50 J/(K mol) at
+298K). With gamma T (gamma 3.0e-3 J/(K^2 mol), the low temperature value,
+Ce of Table III at 10K) the electronic entropy would be 0.89 J/(K mol) and
+the softening 1.8%, but the low temperature gamma is enhanced by the
+electron-phonon interaction, which fades above the Debye temperature, as
+Stedman et al. assume (Ce 1.5e-3 T above 50K). Plot:
+`results/plots/softening.svg`.
 
 A single VDOS cannot follow this, so the temperature it is made for is a
 choice. Lead is mostly used near room temperature (shielding, collimators,
@@ -222,12 +225,14 @@ Table III) above 30K, 2.2% above at 10K, and its weight below 2.6 meV
 
 The moments of the fit at 80K against Sears and Shelley 1991 (nu_m 2.22
 THz): <(nu_m/nu)^2> 4.19 against 4.439, <nu_m/nu> 1.81 against 1.836,
-<(nu/nu_m)^2> 0.459 against 0.456. Both come from the same distribution
-of Stedman et al. at 80K, but f_-2 of Sears and Shelley is 6% higher,
-which is why their msd (0.0268 at 293K, Peng et al. 1996 0.0269) is 5%
-above that of the fit at 80K, and about equal to the proposal. Not
-confirmed as a misprint: their value may come from a reading of the
-figures of Stedman et al.
+<(nu/nu_m)^2> 0.459 against 0.456. Both come from the same distribution of
+Stedman et al. at 80K, but f_-2 of Sears and Shelley is 6% higher, which
+is why their msd (0.0268 at 293K, Peng et al. 1996 0.0269) is 5% above
+that of the fit at 80K (Peng et al. 5.9%), and about equal to the
+proposal. So Peng et al. are left out of the validation plots, where they
+would look like support for the proposal: the comment of the msd plot says
+why. Not confirmed as a misprint: their value may come from a reading of
+the figures of Stedman et al.
 
 msd: `results/plots/msd.svg`. At 296K Lisher 1976 gives 0.0280(6) Aa^2
 (B 2.21(5) Aa^2): the proposal (0.02747) is 1.9% below, within his stated
@@ -343,10 +348,14 @@ Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
 - Muhrer et al. below the Bragg cut-off (3.8 and 7.6 cm blocks) are 10 to
   27% below the proposal, not used for the choice (thick samples).
 
-ncrystal-datalib: `results/datalib/` (validation/Pb_sg225.toml, nine
+ncrystal-datalib: `results/datalib/` (validation/Pb_sg225.toml, eight
 literature sets, three data files) with plots of total cross sections
-(polycrystals, single crystals), heat capacity, entropy, msd, VDOS (no
-data) and dispersion. Checked in a clone with `ncdatalibtool check`.
+(polycrystals, single crystals), heat capacity (up to 100K, where Cp -
+Cv becomes larger than the differences between the curves), entropy,
+msd, VDOS (no data) and dispersion. Website texts name the curve of
+NCrystal 4.4.6 by its source ("Gilat 1965, digitised"), and the Bragg
+cross sections they quote are at a given wavelength, unless they name
+reflections by d-spacing. Checked in a clone with `ncdatalibtool check`.
 EXFOR 22104002 and 22716005 have columns that ncdatalibtool does not
 read (EN-RSL-FW, ASSUM1 to ASSUM4) and are left out there.
 

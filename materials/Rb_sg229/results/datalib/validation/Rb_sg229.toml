@@ -1,26 +1,35 @@
 summary = """
-Rubidium in its bcc structure, stable from 0 to 312K. The cell, a=5.700Aa, was measured by X-ray diffraction at 297K (Kelly and Pearson 1955, COD 9012876, a second sample 5.697Aa). The cell at 78K (Barrett 1956, a=5.605Aa) is 1.7% smaller and would make the density 5.2% too high at room temperature. The site is cubic, so displacements are isotropic.
+Rubidium in its bcc structure, stable from 0 to 312K. The cell, a=5.700Aa, was measured by X-ray diffraction at 297K (Kelly and Pearson 1955, COD 9012876). The cell at 78K (Barrett 1956, a=5.605Aa) would make the density 5.2% too high at room temperature.
 
-The VDOS is that of Copley and Brockhouse (1973) from force constants fitted to phonons measured at 120K. It fits the evaluated entropy within 2.6% from 50 to 200K, but its phonons soften on heating: at 298K the entropy implies phonon energies 7% lower. The force constants fitted at 205K fit the entropy at 298K but are too soft below 200K. No measured Debye-Waller factor of rubidium was found, and the only thermal cross sections (Joki et al. 1955) are below the free atom scattering cross section.
+The VDOS of Copley and Brockhouse (1973) comes from force constants fitted to phonons measured at 120K. It fits the evaluated entropy within 2.6% from 50 to 200K, but at 298K the entropy implies phonon energies 7% lower. Their force constants at 205K fit the entropy at 298K and give Bragg cross sections 20% lower at 293K (1Aa wavelength), but are too soft below 250K. Estimated from the entropy, the file gives Bragg cross sections 18% too high at 298K and 5% too low at 80K, the 205K spectrum 6% and 22% too low. No measured Debye-Waller factor was found. Joki et al. (1955) are 13% below the file, and 7% below with the incoherent cross section of Rb measured by Koester et al. (1981), about 0 instead of 0.5b.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Rb_sg229.ncmat against evaluated heat capacities and
-# entropies. The only total cross sections of rubidium in the thermal range
-# (Joki et al. 1955, EXFOR 11443004) are left out: 13% below the file and
-# below the free atom scattering cross section of Rb (6.6 b) above 1 eV.
+# Validation of Rb_sg229.ncmat against measured total cross sections, and
+# evaluated heat capacities and entropies.
 
 [[datafile]]
 file = "Rb_sg229_205K.ncmat"
 label = "force constants at 205 K"
-reason = "Phonons of the force constants Copley and Brockhouse 1973 fitted to the phonons they measured at 205 K: entropy within 0.5% of the evaluated one at 298 K (Rb_sg229.ncmat 2.3% below), mean squared displacement at 293 K 0.213 Aa^2 (Rb_sg229.ncmat 0.176 Aa^2), but entropy 7% too high at 50 K and heat capacity 18% too high at 10 K. Fewer phonons were measured at 205 K, with larger errors."
-extra = true
+reason = "Phonons of the force constants Copley and Brockhouse 1973 fitted to the phonons they measured at 205 K: entropy within 0.5% of the evaluated one at 298 K (Rb_sg229.ncmat 2.3% below), mean squared displacement at 293 K 0.213 Aa^2 (Rb_sg229.ncmat 0.176 Aa^2), and Bragg cross sections 20% below those of Rb_sg229.ncmat at 1 and 2 Aa wavelength at 293 K (18% and 13% at 80 K). But entropy 7% too high at 50 K and heat capacity 18% too high at 10 K. Scaled to the evaluated entropy at each temperature, the spectrum of Rb_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 6% above this spectrum at 298 K and 28% above at 80 K. Fewer phonons were measured at 205 K, with larger errors."
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=77K"]
+comment = "The only measured total cross sections of rubidium in the thermal range, Joki et al. 1955 (EXFOR has no sample description or temperature), are 13% below Rb_sg229.ncmat from 0.02 to 5 eV (mean ratio 0.865 below 1 eV, scatter 3%), with the same offset where absorption is 6% and under 1% of the total (potassium of the same work is 9% above). The phonon spectrum changes the curve by less than 0.1% there. About half of the offset may come from the element data of NCrystal: its incoherent cross section of Rb, 0.5 b, is an estimate (Sears 1992), while Koester et al. 1981 measured about 0 b (free coherent cross section 6.26(4) b at 1.26 eV). With 0 b, scattering is 7% lower (6.17 b at 1 eV) and Joki et al. are 7% below, a rest probably from the sample. The Bragg edges (the last one at 8.061 Aa, 1.26 meV) are below the energies measured."
+xmin = 1e-3
+xmax = 6
+
+[[plot.data]]
+exfor = "11443004"
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values adopted by Alcock et al. 1994 from the calorimetry of rubidium, less the electronic part. Rb_sg229.ncmat is within 3.1% from 20 to 100 K, and 8% above at 10 K. Above, the measured Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cv of all the spectra is 18% below Cp at 298 K), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of rubidium, less the electronic part. Rb_sg229.ncmat is within 3.1% from 20 to 100 K, and 8% above at 10 K. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cv of all the spectra is 18% below Cp at 298 K), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
 xmin = 2
 xmax = 300
 
@@ -33,7 +42,7 @@ gamma_reference = "10.1063/1.555945"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Rb_sg229.ncmat, from phonons measured at 120 K, is within 2.6% of the evaluated entropy from 50 to 200 K (0.0% at 150 K), 2.3% below at 298 K, where it implies phonon energies 7% lower, and 7% above at 20 K. The phonons of rubidium soften on heating. The spectrum of the force constants at 205 K (on request) fits at 298 K but is too soft below 200 K."
+comment = "The entropy at a temperature tests the phonon energies there. Rb_sg229.ncmat, from phonons measured at 120 K, is within 2.6% of the evaluated entropy from 50 to 200 K (0.0% at 150 K), 2.3% below at 298 K, where it implies phonon energies 7% lower, and 7% above at 20 K. The phonons of rubidium soften on heating. The spectrum of the force constants at 205 K fits within 0.5% at 298 K but is too soft below 250 K, 7% above at 50 K."
 xmin = 5
 xmax = 300
 

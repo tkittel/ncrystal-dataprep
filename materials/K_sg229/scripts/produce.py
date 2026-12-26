@@ -127,12 +127,16 @@ The VDOS curve was taken from:
 
 It agrees with the force constant model fitted to the phonons measured at
 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966)
-487, and reproduces the measured heat capacities and entropies of [1] at
-low temperatures. At room temperature the phonons are softer
-(anharmonicity and thermal expansion): their energies are about 11%
+487, and reproduces the heat capacities and entropies evaluated in [1]
+at low temperatures. At room temperature the phonons are softer
+(anharmonicity and thermal expansion): their energies are about 10%
 lower by the entropies of [1], and 12% lower on average when measured at
 299K [3]. The measured Debye-Waller factor at 293K, B=12(2)Aa^2 [4], gives
-a mean squared displacement of 0.15(3)Aa^2, this curve 0.130Aa^2.
+a mean squared displacement of 0.15(3)Aa^2, this curve 0.130Aa^2. With
+its energies scaled by 0.88, the curve would fit the entropy at 298K and
+give 0.168Aa^2, with Bragg cross sections 26% lower at 293K (1 and 2Aa
+wavelength), but would be too soft below 200K (Bragg cross sections 23%
+lower at 77K and 1Aa).
 """
 
 vdos_new = """

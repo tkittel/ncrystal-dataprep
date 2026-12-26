@@ -140,7 +140,7 @@ The site is cubic (m-3m): displacements are isotropic, no uij.
 
 The file keeps its Debye model (180.7K), which is from measured phonons
 of bcc Ca (through Peng et al. 1996, see above). It is checked against
-the measured entropies of beta-Ca: as S changes by -3R per unit change of
+the evaluated entropies of beta-Ca: as S changes by -3R per unit change of
 the mean ln(E) of the phonons, the entropy (without the electronic part
 gamma T, with gamma of alpha-Ca) gives a Debye temperature at each
 temperature, including the softening from anharmonicity and thermal
@@ -182,7 +182,7 @@ VDOS they used. The 750K set gives a 4% smaller msd:
 The candidate curve has the msd of the file (both come from the same
 measurement) with the spectrum of the measured phonons: 38% of the modes
 are above the Debye cut-off, and 23% below 9 meV (Debye model 19%). The
-measured entropy of Alcock et al. implies phonon energies 7.7% lower than
+evaluated entropy of Alcock et al. implies phonon energies 7.7% lower than
 this curve at 716K, 9.3% at 800K and 16% at 1115K (Debye model: +1.1%,
 -0.5% and -7.4%). Near 716K the 705K force constants of fcc Ca
 (Ca_sg225) fall short by 5.8% too, so most of this is not specific to
@@ -213,18 +213,19 @@ Debye model is kept (question in `open.json`).
 
 On the validation page (`results/datalib/`), at 800K:
 
-- heat capacity (Cp) and entropy of beta-Ca adopted by Alcock et al.
-  1993 (Table 4-10, 716 to 1115K, an evaluation, shown as calculated),
+- entropy of beta-Ca adopted by Alcock et al. 1993 (Table 4-10, 716 to
+  1115K, an evaluation, shown as calculated),
   with an electronic part gamma T from alpha-Ca (1.99(5) mJ/(K^2 mol),
   none is known for beta-Ca) subtracted.
 - the VDOS (no measured spectrum, only dispersion curves).
 - the curve of Heiroth et al. as an extra data file (on request).
 
-Heat capacity: Cv of any phonon spectrum at these temperatures is about
-3R (24.9 J/(K mol)), while the measured Cp of beta-Ca is 30 to 35
-(Alcock et al.) or 31.5 to 43 J/(K mol) (JANAF), from Cp-Cv,
-anharmonicity, the electronic part and vacancies. This does not test the
-phonons (the entropy does):
+Heat capacity (README only, left out of the validation page): Cv of any
+phonon spectrum at these temperatures is about 3R (24.9 J/(K mol)),
+while Cp of beta-Ca is 30 to 35 (Alcock et al.) or 31.5 to 43 J/(K mol)
+(JANAF), from Cp-Cv, anharmonicity, the electronic part and vacancies.
+Without the electronic part, Cv of all curves is 13 to 24% below Cp of
+Alcock et al. This does not test the phonons (the entropy does):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -234,8 +235,8 @@ atom beyond them are unchanged:
 
 ![Cross sections](results/plots/xs.svg)
 
-Missing: any neutron data of bcc Ca (no total cross sections in EXFOR
-above room temperature, no diffraction or Bragg edge data), and a
+Missing: any neutron cross sections of bcc Ca (no total cross sections
+in EXFOR above room temperature, no diffraction or Bragg edge data), and a
 measured Debye-Waller factor of bcc Ca (those of Peng et al. are
 calculated, below the phase range), so no msd plot. The dispersion
 curves of Heiroth et al. are figures only.
@@ -244,9 +245,10 @@ curves of Heiroth et al. are figures only.
 
 - NCrystal uses 293.15K by default, where this phase does not exist. The
   header says to use the file at 716 to 1115K. A default temperature in
-  the file (`@TEMPERATURE` with `default 740`, which no file of the
-  library uses yet) would make that automatic: a decision for the
-  maintainer (question in `open.json`).
+  the file (`@TEMPERATURE` with `default 740` or `default 800`, NCMAT v7
+  and later, which no file of the library uses yet) would make that
+  automatic: a decision for the maintainer (question in `open.json`,
+  with what NCMAT supports).
 - VDOS: the Debye model is kept. The curve from the 726K force constants
   of Heiroth et al. 1986 has the same msd but entropies 3 to 5% too low
   (question in `open.json`).

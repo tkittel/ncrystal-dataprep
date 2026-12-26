@@ -22,6 +22,12 @@ NCMAT v8
 #    https://www.crystallography.net/cod/9012879.html
 #    https://www.crystallography.net/cod/9011009.html
 #
+# The Materials Project entry of bcc Rb is relaxed to an 8-atom cell
+# slightly distorted from bcc (space group Im-3m only at a tolerance of
+# 0.1Aa, P1 at 0.01Aa, a=5.738Aa from its volume):
+#
+#    https://www.materialsproject.org/materials/mp-70
+#
 # The VDOS curve at 120K was taken from:
 #
 #    Landolt-Boernstein - Group III Condensed Matter, Volume 13A (1981)
@@ -32,10 +38,14 @@ NCMAT v8
 # It is the distribution calculated in [2] from force constants fitted to
 # the phonons measured at 120K.
 #
-# The measured entropies of [1] show that the phonon energies of this curve
-# are right near 150K, about 3% too low from 20 to 60K, and about 7% too
-# high at room temperature (anharmonicity and thermal expansion), where the
-# mean squared displacement is about 15% larger than from this curve.
+# The entropies evaluated in [1] show that the phonon energies of this
+# curve are right near 150K, about 3% too low from 20 to 60K, and about 7%
+# too high at room temperature (anharmonicity and thermal expansion), where
+# the mean squared displacement is about 15% larger than from this curve.
+# The curve of the force constants at 205K of [2] fits the entropy at 298K
+# and gives Bragg cross sections 20% lower at 293K (1 and 2Aa wavelength),
+# but is too soft below 250K (Bragg cross sections 18% lower at 80K and
+# 1Aa).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

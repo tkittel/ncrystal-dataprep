@@ -22,10 +22,16 @@ NCMAT v8
 #    https://www.crystallography.net/cod/9012879.html
 #    https://www.crystallography.net/cod/9011009.html
 #
+# The Materials Project entry of bcc Rb is relaxed to an 8-atom cell
+# slightly distorted from bcc (space group Im-3m only at a tolerance of
+# 0.1Aa, P1 at 0.01Aa, a=5.738Aa from its volume):
+#
+#    https://www.materialsproject.org/materials/mp-70
+#
 # The VDOS curve was calculated for NCrystal from the force constants fitted
 # in [2] to the phonons measured at 205K (Table 2 there).
 #
-# The measured entropies of [1] imply phonon energies within 1.5% of those
+# The entropies evaluated in [1] imply phonon energies within 1.5% of those
 # of this curve from 280 to 298K, but 4% higher at 200K and 7 to 8% higher
 # from 30 to 120K, where the curve is too soft.
 #

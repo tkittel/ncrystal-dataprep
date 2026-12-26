@@ -28,10 +28,10 @@ NCMAT v8
 # The Debye temperature of 180.7K is derived from the Debye-Waller factor
 # of bcc Ca at 293K tabulated in [1] (Table 14), calculated there from the
 # phonon density of states of bcc Ca compiled in [2], from the phonons
-# measured at 726K in [4]. The measured entropies of beta-Ca [3] correspond
-# to Debye temperatures of 183K at 716K, 180K at 800K and 169K at 1100K
-# (where the mean squared displacement is then about 15% larger than with
-# 180.7K).
+# measured at 726K in [4]. The entropies of beta-Ca evaluated in [3]
+# correspond to Debye temperatures of 183K at 716K, 180K at 800K and 168K
+# at 1115K (where the mean squared displacement is then about 16% larger
+# than with 180.7K).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

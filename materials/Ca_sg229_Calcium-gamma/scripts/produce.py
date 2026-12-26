@@ -115,10 +115,10 @@ dyn_old = """
 The Debye temperature of 180.7K is derived from the Debye-Waller factor
 of bcc Ca at 293K tabulated in [1] (Table 14), calculated there from the
 phonon density of states of bcc Ca compiled in [2], from the phonons
-measured at 726K in [4]. The measured entropies of beta-Ca [3] correspond
-to Debye temperatures of 183K at 716K, 180K at 800K and 169K at 1100K
-(where the mean squared displacement is then about 15% larger than with
-180.7K).
+measured at 726K in [4]. The entropies of beta-Ca evaluated in [3]
+correspond to Debye temperatures of 183K at 716K, 180K at 800K and 168K
+at 1115K (where the mean squared displacement is then about 16% larger
+than with 180.7K).
 """
 
 dyn_new = """
@@ -126,8 +126,8 @@ The VDOS curve was calculated for NCrystal from the force constants fitted
 in [4] to the phonons measured at 726K (Table II there). Its mean squared
 displacement is within 1% of that of a Debye model with 180.7K, derived
 in [1] (Table 14) from a VDOS compiled in [2] from the same measurement.
-The force constants fitted at 750K [4] give 4% less. The measured
-entropies of beta-Ca [3] imply phonon energies 8% lower than those of
+The force constants fitted at 750K [4] give 4% less. The entropies of
+beta-Ca evaluated in [3] imply phonon energies 8% lower than those of
 this curve at 716K and 16% lower at 1115K. Near 716K the force constants
 of fcc Ca fitted at 705K in [4] fall short by 6% too, so most of this is
 not specific to this curve.

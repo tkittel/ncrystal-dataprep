@@ -19,18 +19,19 @@ Changes of `results/K_sg229.ncmat` against K_sg229.ncmat of NCrystal 4.4.6:
   list to the structure reference and COD 9011007 (Barrett 1956) added,
   the Materials Project address with `www.`, the VDOS reference with a
   DOI address (ISBNs dropped), notes on thermal expansion, on the phonon
-  softening at room temperature with the measured Debye-Waller factor,
-  and that the site is isotropic (no uij), with four references.
+  softening at room temperature with the measured Debye-Waller factor
+  and the Bragg cross sections of the curve scaled by 0.88, and that the site is isotropic (no uij), with four references.
 - Data lines: VDOS curve unchanged (same numbers, reformatted by
   `NCMATComposer`). No uij (cubic site).
 
-Not changed: the VDOS curve (phonons at 9K). Measured entropies show that
-at room temperature the phonons are about 11% softer, and the msd at
-293.15K (0.130 Aa^2) is 15% below the measured 0.152(25) Aa^2 (Butt et
-al. 1988, 0.9 standard deviations). A curve with energies scaled by 0.88
-is shown as an extra candidate on the validation page. A room temperature
-VDOS is left for a full pass of K, Rb and Na together (question in
-`open.json`).
+Not changed: the VDOS curve (phonons at 9K). The evaluated entropies of
+Alcock et al. 1994 show that at room temperature the phonons are about 10%
+softer, and the msd at 293.15K (0.130 Aa^2) is 15% below the measured
+0.152(25) Aa^2 (Butt et al. 1988, 0.9 standard deviations). A curve with
+energies scaled by 0.88 is shown as the alternative on the validation page
+(by default), with the trade-off in numbers: it is better above about
+200K, the kept curve below (see Dynamics). The choice is a decision for
+the maintainer (`open.json`).
 
 ## Review of the existing file
 
@@ -225,6 +226,29 @@ the shape of the 299K spectrum is not known (the shifts vary from 2 to
 24% between phonons). Re-evaluating the dynamics is outside a quick fix:
 the curve is kept (see Open issues).
 
+Trade-off by temperature (`tradeoff` in `scripts/plots.py`): the kept
+curve scaled at each temperature to the entropy of Alcock et al. serves
+as an estimate of the phonons there, and the Bragg cross sections of the
+two curves at 1 and 2 Aa wavelength are compared with it. The total
+cross section of a polycrystal changes by at most 0.2% between the two
+curves (Bragg and inelastic scattering compensate), so the Bragg
+cross section is what matters.
+
+| T [K] | 20 | 80 | 150 | 200 | 250 | 298.15 |
+| --- | --- | --- | --- | --- | --- | --- |
+| energies from the entropy | x0.995 | x0.980 | x0.958 | x0.940 | x0.921 | x0.899 |
+| msd, kept / x0.88 / from entropy [Aa^2] | 0.0131 / 0.0158 / 0.0132 | 0.0366 / 0.0469 / 0.0381 | 0.0670 / 0.0863 / 0.0729 | 0.0889 / 0.1146 / 0.1005 | 0.1109 / 0.1430 / 0.1308 | 0.1321 / 0.1704 / 0.1635 |
+| Bragg at 1 Aa, kept | +0.5% | +4.0% | +9.6% | +14.5% | +20.5% | +28.2% |
+| Bragg at 1 Aa, x0.88 | -12.7% | -19.5% | -16.7% | -13.7% | -9.8% | -4.8% |
+| Bragg at 2 Aa, kept | +0.2% | +2.3% | +7.8% | +13.2% | +19.7% | +27.7% |
+| Bragg at 2 Aa, x0.88 | -4.8% | -12.7% | -14.6% | -12.9% | -9.6% | -4.8% |
+
+The kept curve is better below about 200K, the x0.88 curve above, and
+NCrystal uses 293.15K by default. The estimate weighs the phonons by
+the entropy (mean ln E), the msd by 1/E^2, so it is rough: at 293K the
+measured msd (0.152(25) Aa^2) lies between the curves, within its 17%
+uncertainty.
+
 ## Validation
 
 On the validation page (`results/datalib/`):
@@ -239,11 +263,13 @@ On the validation page (`results/datalib/`):
   13% below. Shown with this comment, as the only measurement. The Bragg
   edges are below the energies measured.
 - heat capacity (Cp) and entropy adopted by Alcock et al. 1994 (Table
-  4.5, 5 to 298.15K, an evaluation, shown as calculated), with the
+  4.5, 5 to 298.15K, an evaluation, shown as calculated, and named
+  "evaluated" in the texts), with the
   electronic part gamma=1.83(15) mJ/(K^2 mol) subtracted.
 - the Debye-Waller factor of Butt et al. 1988 at 293K.
 - the VDOS (no measured spectrum).
-- the x0.88 curve as an extra data file (on request).
+- the x0.88 curve as a data file shown by default, with the trade-off
+  in numbers in the summary, its reason and the comments.
 
 Missing: Bragg edge or diffraction data that test the cell (none found),
 total cross sections of a described sample, measured Debye-Waller
@@ -269,11 +295,11 @@ same (same VDOS):
 
 ## Open issues
 
-- The VDOS curve is too stiff for room temperature (phonon energies 11%
+- The VDOS curve is too stiff for room temperature (phonon energies 10%
   too high by the entropy, 12% by the phonons measured at 299K). Options:
   keep it (done, with a note in the header), the curve scaled by 0.88
   (`output/K_sg229_scaled.ncmat`), the curve scaled to the entropy at
   293K (0.899), or own DFT at the room temperature cell (which would miss
   the intrinsic anharmonicity). Proposed: keep it in this quick fix, and
   settle the room temperature VDOS of K, Rb and Na together in a full
-  pass (question in `open.json`).
+  pass (question in `open.json`, with the trade-off by temperature).

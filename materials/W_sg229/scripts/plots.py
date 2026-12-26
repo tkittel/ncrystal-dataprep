@@ -598,19 +598,20 @@ reason = "Phonons of the force constants that Chen and Brockhouse 1964 fitted \
 to the dispersion they measured at room temperature, without the elastic \
 constants: entropy within 0.6% of NIST-JANAF from 100 to 298 K, but heat \
 capacity 17% below the recommended one at 10 K, and a mean squared \
-displacement at 293 K 5% below that of W_sg229.ncmat (Bragg peaks 0.9% \
-stronger at 1 Aa, 2.2% at 0.6 Aa)."
+displacement at 293 K 5% below that of W_sg229.ncmat and 8% below the one \
+measured by Bullard et al. 1991 at 297 K (Bragg cross section 0.9% higher \
+than that of W_sg229.ncmat at 1 Aa wavelength, 2.2% at 0.6 Aa)."
 
 [[datafile]]
 file = "W_sg229_crocombette.ncmat"
 label = "embedded atom potential (Crocombette et al.)"
-reason = "The curve of NCrystal 4.4.6, digitised from Crocombette et al. \
-2015: the phonon spectrum of an embedded atom potential, which ends at 22.7 \
+reason = "A curve digitised from Fig. 2 of Crocombette et al. 2015: the \
+phonon spectrum of an embedded atom potential, which ends at 22.7 \
 meV, where the force constants fitted to the measured phonons reach 27.5 meV. \
 Mean squared displacement 29% above the one measured by Bullard et al. 1991 \
-at 297 K and 20 to 31% above from 80 to 1067 K (Bragg peaks 5% weaker than \
-those of W_sg229.ncmat at 1 Aa, 12% at 0.6 Aa), entropy 14% above NIST-JANAF \
-at 298 K."
+at 297 K and 20 to 31% above from 80 to 1067 K (Bragg cross section 5% \
+lower than that of W_sg229.ncmat at 1 Aa wavelength, 12% at 0.6 Aa), \
+entropy 14% above NIST-JANAF at 298 K."
 extra = true
 
 [[datafile]]
@@ -619,7 +620,7 @@ label = "Materials Project mp-91"
 reason = "Phonons from DFT (Materials Project, pheasy): mean squared \
 displacement at 293 K within 0.1% of W_sg229.ncmat, but L phonons along \
 [xi,0,0] 7 to 14% below those measured near H, and heat capacity 10% above \
-the recommended one at 30 K."
+the recommended one at 30 K and 16% below at 10 K."
 extra = true
 
 [[plot]]
@@ -629,11 +630,15 @@ cfg = [""]
 extra_cfg = ["bragg=0", "temp=20K"]
 comment = "Absorption is most of the cross section of tungsten (18.3 barn at \
 25 meV), and Bragg and incoherent elastic scattering most of the rest: at 1 \
-Aa inelastic scattering is 0.64 barn of 14.7 barn. So the phonon spectra \
-change the total by at most 0.1%, through the Bragg peaks. Below 0.1 eV, \
-Havens et al. 1947 and Schmunk et al. 1960 scatter by up to 6 and 8% around \
-the curve. Above 0.1 eV they are 5 to 6% higher, from the tails of the \
-resonances of the isotopes (4.15 eV and above), which are not modelled. Not \
+Aa wavelength inelastic scattering is 0.64 barn of the total 14.7 barn. So \
+the phonon spectra change the total by at most 0.1%, through the Bragg peaks. \
+Below 0.1 eV, Havens et al. 1947 and Schmunk et al. 1960 scatter by up to 6 \
+and 8% around the curve. Above 0.1 eV they are 5 to 6% higher, from the tails \
+of the resonances of the isotopes (4.15 eV and above), which are not \
+modelled. Knopf and Waschkowski 1987 are 7% below the curve at 0.57 meV and \
+6% above at 1.26 eV, Mezentseva et al. 2006 (on request, no uncertainty \
+given) 12% above at 1.25 meV: these test absorption and the free atom cross \
+section, not the phonons. Not \
 shown: Antonov et al. 1978 (EXFOR 41584004, 20(1) barn at 25.3 meV, \
 extrapolated as 1/v from 4.5 to 82 m/s) and Kim et al. 2003 (EXFOR 31581002, \
 uncertainties of 9 to 17 barn)."
@@ -697,13 +702,15 @@ comment = "Bullard et al. 1991 measured the recoilless fraction f of the \
 46.48 keV gamma rays of 183W in tungsten from 80 to 1067 K, converted to msd \
 with f = exp(-k^2 msd) (errors about 1%, mostly from their internal \
 conversion coefficient). W_sg229.ncmat is 2.3% below at 297 K and 1 to 3% \
-below from 80 to 669 K, so its Bragg peaks are 0.4% too strong at 1 Aa and \
-297 K. On heating the measured msd rises 2.4% faster than the harmonic curve \
-from 297 to 968 K (4.8% above it at 968 K: Bragg peaks 2.2% too strong at 1 \
-Aa, 4.1% at 0.6 Aa), and is 7.4% above at 1067 K, a point the authors left \
-out of their fit. B = 0.18(1) Aa^2 of Butt et al. 1988 (three diffraction \
-studies) is 6% above Bullard et al., within its error. The force constants of \
-Chen and Brockhouse give 7 to 12% less than Bullard et al."
+below from 80 to 669 K, so its Bragg cross section at 297 K is 0.4% too \
+high at 1 Aa wavelength. On heating the measured msd rises 2.4% faster than \
+the harmonic curve from 297 to 968 K (4.8% above it at 968 K: Bragg cross \
+section 2.2% too high at 1 Aa wavelength, 4.1% at 0.6 Aa), and is 7.4% \
+above at 1067 K, a point the authors left out of their fit. B = 0.18(1) \
+Aa^2 of Butt et al. 1988 (three diffraction studies) is 6% above Bullard et \
+al., within its error. The force constants of \
+Chen and Brockhouse give 7 to 12% less than Bullard et al., the Materials \
+Project mp-91 (on request) the same as W_sg229.ncmat within 0.2%."
 xmin = 2
 xmax = 1100
 
@@ -732,12 +739,13 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
 comment = "Larose and Brockhouse 1976 printed only the L phonons near H (Fig. \
-3) and the position of the L phonon of 3.00 THz (Fig. 2) measured at 22 C: \
-the other frequencies were deposited, not printed. W_sg229.ncmat has the \
-force constants of their fit to these, the phonons of Chen and Brockhouse \
-1964 and the elastic constants (within 0.8% on average of the printed \
-points), on request those of Chen and Brockhouse (2.7% above near H) and the \
-Materials Project (11% below near H). xi is along [xi,0,0], [xi,xi,0] and \
+3) and the position of the L phonon of 3.00 THz (Fig. 2) measured at 22 C. \
+Their other frequencies, and those of Chen (1964, a thesis) used in the same \
+fit, are only in a deposited table, so they are not shown. W_sg229.ncmat has \
+the force constants of their fit to all these phonons and the elastic \
+constants (within 0.8% on average of the printed points), on request those \
+of Chen and Brockhouse 1964 (2.7% above near H) and the Materials Project \
+mp-91 (11% below near H). xi is along [xi,0,0], [xi,xi,0] and \
 [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at \
 0.5)."
 max_shown = 9
@@ -879,7 +887,8 @@ def datalib():
         ' coefficients of its Table 1 for W (nu_m 6.74 THz, T_m 323 K, alpha'
         ' 1.872, f_-2 2.652, f_-1 1.483, f_2 0.551), fitted to the phonon'
         ' spectrum of Higuera, Brotzen, Smith and Wakabayashi, Physical'
-        ' Review B 31 (1985) 730. Calculated here at the temperatures given'
+        ' Review B 31 (1985) 730. Calculated from these coefficients at the'
+        ' temperatures given'
         ' (B = 0.161 Aa^2 at 293 K, as in Table 2 of the publication).',
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )

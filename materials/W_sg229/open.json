@@ -1,7 +1,7 @@
 {
  "papers_wanted": [],
  "questions": [
-  "W: adopt the VDOS of fit C b of Larose and Brockhouse 1976 (output/W_sg229.ncmat: msd 1 to 3% below the Mossbauer values of Bullard et al. 1991 from 80 to 669K, 2.3% at 297K, Bragg cross sections 5.3% above the curve of NCrystal 4.4.7 at 1 Aa and 13% at 0.6 Aa, Cv within 5.6% from 10 to 300K, entropy +0.9% at 298K)? Alternative: fit A (Chen and Brockhouse 1964, output/W_sg229_chen.ncmat), best entropy near room temperature (-0.6%) but msd 7 to 12% below Bullard et al. and 17% too little Cv at 10K. The validation plots for ncrystal-datalib are written for fit C b.",
+  "W: adopt the VDOS of fit C b of Larose and Brockhouse 1976 (output/W_sg229.ncmat: msd 1 to 3% below the Mossbauer values of Bullard et al. 1991 from 80 to 669K, 2.3% at 297K, Bragg cross sections 5.3% above the curve of NCrystal 4.4.6 at 1 Aa and 13% at 0.6 Aa, Cv within 5.6% from 10 to 300K, entropy +0.9% at 298K)? Alternative: fit A (Chen and Brockhouse 1964, output/W_sg229_chen.ncmat), best entropy near room temperature (-0.6%) but msd 7 to 12% below Bullard et al. and 17% too little Cv at 10K. The validation plots for ncrystal-datalib are written for fit C b.",
   "W: digitise the dispersion of Fig. 1 of Larose and Brockhouse 1976 for the dispersion plot (only the L phonons near H and at 3 THz are printed as numbers, their Table 1 was deposited)? Not done, as the force constants are printed and the msd agrees with Bullard et al. 1991 within 1 to 3%.",
   "W: the heat capacity plot shows the recommended values of White and Collocott 1984 and the entropy of NIST-JANAF as calculated (evaluations, as for TiO2 and graphite). Agreed, or shown as measured as for Ba (Alcock et al. 1993)?"
  ]

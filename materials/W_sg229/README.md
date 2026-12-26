@@ -337,7 +337,11 @@ ncrystal-datalib.
   within its error. No paper is wanted.
 - Only a few frequencies of the dispersion are printed. The full
   dispersion is in Fig. 1 of Larose and Brockhouse (not digitised) and in
-  Chen and Brockhouse 1964 (not asked for: 12 frequencies only). Higuera
+  their deposited Table 1, which also lists the frequencies of Chen's
+  thesis (S. H. Chen 1964, McMaster University, unpublished) used in fit
+  C. Chen and Brockhouse 1964 (Solid State Commun. 2, 73) is not
+  held and not asked for: the msd of Bullard et al. decides. The comment
+  of the dispersion plot says why these phonons are not shown. Higuera
   et al. 1985 measured W in the Ta-W system (not asked for).
 - The heat capacity plot shows only evaluations (White and Collocott,
   NIST-JANAF). Measured values: Clusius and Franzosini 1959 (open access,

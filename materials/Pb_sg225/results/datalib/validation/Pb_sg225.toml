@@ -1,7 +1,7 @@
 summary = """
-Lead in its fcc structure (Wyckoff 1963, COD 9008477, a=4.9505Aa), stable from 0 to 600K. The VDOS comes from force constants fitted to the phonon frequencies measured by Stedman et al. (1967) at 80K (2.0% rms), with the energies lowered by 3.3% so that the entropy matches the measured one at 298K. Its mean squared displacement at 296K is 1.9% below the neutron diffraction value of Lisher (1976), within its accuracy. The digitised curve of Gilat (1965) in NCrystal 4.4.6 is 15% below, with Bragg peaks 14% too strong at 1Aa. A spectrum matching the 11% higher value recommended by Butt et al. (1988) is 10% above Lisher, with an entropy 2.3% too high.
+Lead in its fcc structure (Wyckoff 1963, COD 9008477, a=4.9505Aa), stable from 0 to 600K. The VDOS comes from force constants fitted to the phonon frequencies measured by Stedman et al. (1967) at 80K, its energies lowered by 3.3% so that the entropy matches NIST-JANAF at 298K. Its mean squared displacement at 296K is 1.9% below the neutron diffraction value of Lisher (1976), within error. The digitised curve of Gilat (1965) is 15% below Lisher, with a Bragg cross section 14% higher at 1Aa wavelength. Scaled to the 0.0306Aa^2 at 293K recommended by Butt et al. (1988), 11% above Pb_sg225.ncmat, the curve is 10% above Lisher, with an entropy 2.3% too high.
 
-Lead is strongly anharmonic: the measured displacement exceeds the calculated one by 14% at 396K and 44% at 550K, and the heat capacity is 5% too high at 20K and 17% at 10K. Inelastic scattering uses the incoherent approximation, although lead scatters almost only coherently, so cross sections below the Bragg cut-off are approximate.
+Lead is strongly anharmonic: the measured displacement exceeds the calculated one by 14% at 396K and 44% at 550K, and the heat capacity is 5% too high at 20K and 17% at 10K. Inelastic scattering uses the incoherent approximation, though lead scatters almost only coherently, so cross sections below the Bragg cut-off are approximate.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,18 +12,18 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Pb_sg225_butt.ncmat"
 label = "scaled to Butt et al."
-reason = "The phonon energies of Pb_sg225.ncmat scaled by 0.942 to the mean squared displacement recommended at 293 K by Butt et al. 1988 (0.0306 Aa^2): Bragg peaks 11% weaker at 1 Aa, but a displacement 10% above the one measured by Lisher 1976 at 296 K, an entropy 2.3% above the measured one at 298 K and a heat capacity 35% too high at 10 K."
+reason = "The phonon energies of Pb_sg225.ncmat scaled by 0.942 to the mean squared displacement recommended at 293 K by Butt et al. 1988 (0.0306 Aa^2): Bragg cross section 11% lower at 1 Aa wavelength, but a displacement 10% above the one measured by Lisher 1976 at 296 K, an entropy 2.3% above NIST-JANAF at 298 K and a heat capacity 35% too high at 10 K."
 
 [[datafile]]
 file = "Pb_sg225_80k.ncmat"
 label = "fit at 80 K, unscaled"
-reason = "Phonons of the force constants fitted to the phonon frequencies measured at 80 K (Stedman et al. 1967), without the scaling to room temperature: heat capacity within 1% of the measured one from 15 to 50 K, but entropy 1.3% low at 298 K and a mean squared displacement at 296 K 8% below the one measured by Lisher 1976."
+reason = "Phonons of the force constants fitted to the phonon frequencies measured at 80 K (Stedman et al. 1967), without the scaling to room temperature: heat capacity within 1% of the measured one from 15 to 50 K, but entropy 1.3% below NIST-JANAF at 298 K and a mean squared displacement at 296 K 8% below the one measured by Lisher 1976."
 extra = true
 
 [[datafile]]
 file = "Pb_sg225_digitised.ncmat"
 label = "Gilat 1965, digitised"
-reason = "The curve of NCrystal 4.4.6, digitised from a calculation with force constants fitted to the phonon dispersion at 100 K: mean phonon energy 4% above that of the force constants fitted to the frequencies measured at 80 K, entropy 3% below the measured one at 298 K, and a mean squared displacement at 296 K 15% below the one measured by Lisher 1976 (Bragg peaks 14% stronger at 1 Aa than Pb_sg225.ncmat)."
+reason = "A curve digitised from Fig. 1 of Gilat 1965, a calculation with force constants fitted to the phonon dispersion at 100 K: mean phonon energy 4% above that of the force constants fitted to the frequencies measured at 80 K, entropy 3% below NIST-JANAF at 298 K, and a mean squared displacement at 296 K 15% below the one measured by Lisher 1976 (Bragg cross section 14% higher at 1 Aa wavelength than Pb_sg225.ncmat)."
 extra = true
 
 [[plot]]
@@ -72,7 +72,7 @@ extra = true
 kind = "total_xs"
 title = "single crystals"
 cfg = ["bragg=0"]
-comment = "Single crystals away from Bragg peaks test the inelastic scattering and so the phonons, within the limits of the incoherent approximation (lead scatters almost only coherently). Below the Bragg cut-off (2.5 meV) Zhitarev et al. 1981 are 3 to 16% above Pb_sg225.ncmat (1 to 14% above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. and 8% above the curve of NCrystal 4.4.6. Harvey et al. 1977 (orientation not given) are above all curves."
+comment = "Single crystals away from Bragg peaks test the inelastic scattering and so the phonons, within the limits of the incoherent approximation (lead scatters almost only coherently). Below the Bragg cut-off (2.5 meV) Zhitarev et al. 1981 are 3 to 16% above Pb_sg225.ncmat (1 to 14% above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. and 8% above the digitised curve of Gilat 1965. Harvey et al. 1977 (orientation not given) are above all curves."
 xmin = 1e-4
 xmax = 1
 
@@ -92,9 +92,9 @@ note = "single crystal, orientation not given"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The phonons of lead stiffen on cooling, so a phonon spectrum of room temperature gives too high a heat capacity at low temperatures: Pb_sg225.ncmat is 5% above the measured values at 15 and 20 K and 17% at 10 K (the unscaled fit to the phonons at 80 K, on request, 1% from 15 to 50 K). Above 100 K, Cp exceeds Cv by thermal expansion (Cp - Cv is 1.71 J/(K mol) at 300 K, from expansion and compressibility data in the source): Cv of Pb_sg225.ncmat is within 0.8% of Cv derived so from the measured values."
+comment = "The phonons of lead stiffen on cooling, so a phonon spectrum of room temperature gives too high a heat capacity at low temperatures: Pb_sg225.ncmat is 5% above the measured values at 15 and 20 K and 17% at 10 K (the unscaled fit to the phonons at 80 K, on request, 1% from 15 to 50 K). The plot ends at 100 K: above, Cp exceeds Cv by thermal expansion by more than the curves differ (Cp - Cv is 0.49 J/(K mol) at 100 K and 1.71 J/(K mol) at 300 K, from expansion and compressibility data in the source, against at most 0.25 J/(K mol) between the curves at 100 K). Cv of Pb_sg225.ncmat is within 0.8% of Cv derived so from the measured values from 100 to 300 K. Integrated from 4 to 298 K, the measured values give the entropy of NIST-JANAF within 0.2%."
 xmin = 2
-xmax = 500
+xmax = 100
 
 [[plot.data]]
 literature = "stedman1967_pb_cp"
@@ -104,7 +104,7 @@ gamma_reason = "The values are Cp - Ce as compiled by Stedman et al. 1967, the e
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy of a phonon spectrum at a temperature tests the phonon energies at that temperature. The phonon energies of Pb_sg225.ncmat are scaled to match the measured entropy at 298 K: it is 2.3% above it at 100 K and 2.1% below at 600 K, as the phonons of lead soften on heating. The electronic entropy (0.5 J/(K mol) at 298 K from the electronic heat capacity of Stedman et al. 1967) is within the range of gamma."
+comment = "The entropy of a phonon spectrum at a temperature tests the phonon energies at that temperature. The phonon energies of Pb_sg225.ncmat are scaled to match the entropy of NIST-JANAF (an evaluation of calorimetry) at 298 K, which the heat capacities measured from 4 to 298 K give within 0.2%. It is 2.3% above NIST-JANAF at 100 K and 2.1% below at 600 K, as the phonons of lead soften on heating. The electronic entropy (0.5 J/(K mol) at 298 K from the electronic heat capacity of Stedman et al. 1967) is within the range of gamma."
 xmin = 100
 xmax = 600
 
@@ -117,7 +117,7 @@ gamma_reason = "From 1.5e-3 (free electrons, the electronic heat capacity adopte
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Lisher 1976 measured lead powder by neutron diffraction from 296 to 550 K (shown with the correction for thermal diffuse scattering by the anisotropic method he uses, the other methods within 1%). At 296 K Pb_sg225.ncmat is 1.9% below it, within the stated accuracy of 2.3%, and the curve scaled to Butt et al. 10% above. The 0.0306(9) Aa^2 at 293 K recommended by Butt et al. 1988 is the average of Lisher and three X-ray studies. Above room temperature the measured values rise much faster than a phonon spectrum allows, as lead is strongly anharmonic: 14% above Pb_sg225.ncmat at 396 K and 44% at 550 K (Bragg peaks at 1 Aa 23% and a factor 2.4 too strong). Gamma-ray diffraction on a single crystal (Day, Mullen and Shukla 1995, changes from room temperature only, in figures) shows the same: their fitted parameters give a rise of 0.036 Aa^2 from 296 to 507 K, Lisher 0.037, Pb_sg225.ncmat 0.020. No measurement below room temperature gives absolute values. Peng et al. 1996 (calculated from the frequency distribution of Stedman et al. at 80 K) are 1% below Pb_sg225.ncmat at 293 K."
+comment = "Lisher 1976 measured lead powder by neutron diffraction from 296 to 550 K (shown with the correction for thermal diffuse scattering by the anisotropic method he uses, the other methods within 1%). At 296 K Pb_sg225.ncmat is 1.9% below it, within the stated accuracy of 2.3%, and the curve scaled to Butt et al. 10% above. The 0.0306(9) Aa^2 at 293 K recommended by Butt et al. 1988 is the average of Lisher and three X-ray studies. Above room temperature the measured values rise much faster than a phonon spectrum allows, as lead is strongly anharmonic: 14% above Pb_sg225.ncmat at 396 K and 44% at 550 K (reflections with d = 1 Aa 23% and a factor 2.4 too strong). Gamma-ray diffraction on a single crystal (Day, Mullen and Shukla 1995, changes from room temperature only, in figures) shows the same: their fitted parameters give a rise of 0.036 Aa^2 from 296 to 507 K, Lisher 0.037, Pb_sg225.ncmat 0.020. No measurement below room temperature gives absolute values. Not shown: Peng et al. 1996, calculated with the model of Sears and Shelley 1991 for the frequency distribution of Stedman et al. at 80 K. At 293 K they are 5.9% above the unscaled force constants fitted to the same frequencies, as the moment f_-2 that Sears and Shelley give for Pb (4.439) is 6% above that of the force constants (4.19)."
 xmin = 2
 xmax = 600
 
@@ -127,10 +127,6 @@ element = "Pb"
 
 [[plot.data]]
 literature = "butt1988_pb"
-element = "Pb"
-
-[[plot.data]]
-literature = "peng1996_pb"
 element = "Pb"
 
 [[plot]]
@@ -143,7 +139,7 @@ no_data_reason = "No phonon spectrum of lead has been measured as such: the freq
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Measured on single crystals at 80 K by Stedman et al. 1967, against the branches of Pb_sg225.ncmat: force constants fitted to these frequencies (2.0% rms, unscaled branches on request), with the energies scaled by 0.967 to the entropy at 298 K (3.8% rms, -3.3% on average). Measured frequencies at 300 K are given only as figures, on average about 2.6% lower. On request the force constants of Gilat 1965, behind the curve of NCrystal 4.4.6 (8.1% rms). xi is along [0,0,xi], [0,xi,xi] and [xi,xi,xi] in reciprocal units of the cubic cell (X at xi=1, K at 0.75, L at 0.5)."
+comment = "Measured on single crystals at 80 K by Stedman et al. 1967, against the branches of Pb_sg225.ncmat: force constants fitted to these frequencies (2.0% rms, unscaled branches on request), with the energies scaled by 0.967 to the entropy at 298 K (3.8% rms, -3.3% on average). Measured frequencies at 300 K are given only as figures, on average about 2.6% lower. On request the force constants of Gilat 1965, behind his digitised curve (8.1% rms). xi is along [0,0,xi], [0,xi,xi] and [xi,xi,xi] in reciprocal units of the cubic cell (X at xi=1, K at 0.75, L at 0.5)."
 max_shown = 10
 max_shown_reason = "The three directions of measured data and the seven branches of Pb_sg225.ncmat."
 

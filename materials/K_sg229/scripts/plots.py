@@ -146,7 +146,7 @@ def plot_vdos( plt, cs ):
 
 def plot_thermo( plt, cs ):
     # Cv of the curves against Cp-gamma*T of Alcock et al., and the mean
-    # shift of the phonon energies implied by the measured entropy.
+    # shift of the phonon energies implied by the evaluated entropy.
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.4 ), sharex = True,
@@ -201,6 +201,40 @@ def plot_msd( plt, cs ):
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
+
+def tradeoff():
+    # Printed: msd, and Bragg cross sections at 1 and 2Aa, of the file and
+    # of the candidate x0.88 against the kept curve with its energies
+    # scaled to the entropy of Alcock et al. at each temperature (an
+    # estimate of the phonons at that temperature).
+    old = compare.full_vdos( matutils.subdir( 'input' ) / fn )
+    info = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    di = info.dyninfos[0]
+    ( e0, e1 ), dens = di.vdosOrigEgrid(), list( di.vdosOrigDensity() )
+    wl = np.array( [ 1.0, 2.0 ] )
+    def load( s, t ):
+        c = produce.composer( '' )
+        c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), dens )
+        return NC.directMultiCreate( c.create_ncmat(),
+                                     f'temp={t}K;comp=bragg' )
+    for t in ( 20, 80, 150, 200, 250, 298.15 ):
+        S = np.interp( t, alcock_T, alcock_S )
+        se = float( np.exp( compare.softening( *old, [ t ], [ S ],
+                                               alcock['gamma'] )[0] ) )
+        ms = { k : load( s, t ) for k, s in ( ( 'file', 1.0 ),
+                                             ( 'x0.88', produce.scale ),
+                                             ( 'entropy', se ) ) }
+        ref = ms['entropy'].scatter.xsect( wl = wl )
+        print( f'T={t:g}K: energies from entropy x{se:.3f}; msd file'
+               f' {ms["file"].info.atominfos[0].msd:.4f}, x0.88'
+               f' {ms["x0.88"].info.atominfos[0].msd:.4f}, from entropy'
+               f' {ms["entropy"].info.atominfos[0].msd:.4f} Aa^2; Bragg at 1,'
+               ' 2Aa against the curve from entropy:', ' '.join(
+                   f'{k} ' + ' '.join( f'{100 * ( x / y - 1 ):+.1f}%'
+                                       for x, y in zip(
+                                           ms[k].scatter.xsect( wl = wl ),
+                                           ref, strict = True ) )
+                   for k in ( 'file', 'x0.88' ) ) )
 
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
@@ -270,11 +304,14 @@ reason = "The phonon spectrum of K_sg229.ncmat with all energies scaled by \
 0.88, the mean ratio of the phonon energies Buyers and Cowley 1969 measured \
 at 299 K and 9 K: entropy within 0.8% of the evaluated one at 298 K \
 (K_sg229.ncmat 4.2% below), mean squared displacement at 293 K 0.168 Aa^2 \
-(K_sg229.ncmat 0.130 Aa^2, measured 0.152(25) Aa^2), but entropy 12% too high \
-at 50 K and heat capacity 29% too high at 10 K. The shifts of the measured \
-phonons range from 2 to 24%, so the shape of the spectrum at room temperature \
-is not known."
-extra = true
+(K_sg229.ncmat 0.130 Aa^2, measured 0.152(25) Aa^2), and Bragg cross \
+sections 26% below those of K_sg229.ncmat at 1 and 2 Aa wavelength at 293 K \
+(23% and 14% at 77 K). But entropy 12% too high at 50 K and heat capacity 29% \
+too high at 10 K. Scaled to the evaluated entropy at each temperature, the \
+spectrum of K_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 5% \
+above this spectrum at 298 K and 24% above at 80 K. The shifts of the \
+measured phonons range from 2 to 24%, so the shape of the spectrum at room \
+temperature is not known."
 
 [[plot]]
 kind = "total_xs"
@@ -287,7 +324,9 @@ range, Joki et al. 1955 (EXFOR has no sample description or temperature), are \
 scatter 1.6%). The offset is the same where absorption is 45% and 7% of the \
 total, and the phonon spectrum changes the curve by less than 0.1% there \
 (energies scaled by 0.88), so it is probably from the sample: Na and Rb \
-measured in the same work are 7.5% above and 13% below. The Bragg edges (the \
+measured in the same work are 7.5% above and 13% below (7% with the \
+incoherent cross section of Rb measured by Koester et al. 1981). The Bragg \
+edges (the \
 last one at 7.535 Aa, 1.44 meV) are below the energies measured."
 xmin = 1e-3
 xmax = 12
@@ -301,7 +340,7 @@ title = "heat capacity"
 cfg = [""]
 comment = "The values adopted by Alcock et al. 1994 from the calorimetry of \
 potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to \
-100 K (12% below at 5 K). Above, the measured Cp exceeds the harmonic Cv by \
+100 K (12% below at 5 K). Above, Cp exceeds the harmonic Cv by \
 thermal expansion and anharmonicity (Cp - Cv is about 2.6 J/(K mol) at 298 K, \
 9% of Cp), so the heat capacity can not test the phonon spectra near room \
 temperature: the entropy plot does."
@@ -320,10 +359,11 @@ cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
 K_sg229.ncmat, from phonons measured at 9 K, is within 2.5% of the evaluated \
 entropy from 20 to 100 K, but 2.9% below at 200 K and 4.2% at 298 K: the \
-phonons of potassium soften on heating, by 10.7% in energy at 298 K by the \
+phonons of potassium soften on heating, by 10% in energy at 298 K by the \
 entropy, by 12% on average in the phonons Buyers and Cowley 1969 measured at \
-299 K. The spectrum scaled by 0.88 (on request) fits at 298 K but is too soft \
-below 200 K."
+299 K. The spectrum scaled by 0.88 fits within 0.8% at 298 K but is too soft \
+below 200 K: 12% above at 50 K. Near 200 K both are 6% off in phonon energy \
+by the entropy, in opposite directions."
 xmin = 5
 xmax = 300
 
@@ -339,7 +379,12 @@ cfg = [""]
 comment = "Butt et al. 1988 recommend B = 12(2) Aa^2 at 293 K from two X-ray \
 studies, a mean squared displacement of 0.152(25) Aa^2. K_sg229.ncmat gives \
 0.130 Aa^2, 15% less (0.9 standard deviations), as expected of phonons \
-measured at 9 K. The spectrum scaled by 0.88 (on request) gives 0.168 Aa^2."
+measured at 9 K. The spectrum scaled by 0.88 gives 0.168 Aa^2 (0.6 standard \
+deviations above), and Bragg cross sections 26% lower at 1 and 2 Aa \
+wavelength at 293 K. Scaled to the evaluated entropy at 298 K, the spectrum \
+of K_sg229.ncmat gives 0.164 Aa^2: its Bragg cross sections at 1 and 2 Aa \
+wavelength are then 28% too high, those of the spectrum scaled by 0.88 5% \
+too low. At 80 K the same estimate gives 4% too high and 20% too low."
 xmin = 2
 xmax = 337
 
@@ -420,6 +465,7 @@ def main():
     plot_vdos( plt, cs )
     plot_thermo( plt, cs )
     plot_msd( plt, cs )
+    tradeoff()
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )

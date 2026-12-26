@@ -1,32 +1,21 @@
 summary = """
-Calcium in its bcc phase (beta-Ca, called gamma-Ca in older literature), stable from 716 to 1115K: use it at these temperatures. The cell, a=4.480(5)Aa, was measured by X-ray diffraction at 740K (Bernstein and Smith 1959, COD 9011034). The value a=4.38Aa quoted by Wyckoff (1963) for 773K is 2.2% smaller and made the density 7% too high. At 888K Schottmiller et al. (1958) measured 4.488Aa, 0.3% below the value from the thermal expansion Bernstein and Smith measured.
+Calcium in its bcc phase (beta-Ca, called gamma-Ca in older literature), stable from 716 to 1115K: use it at these temperatures. The cell, a=4.480(5)Aa, was measured by X-ray diffraction at 740K (Bernstein and Smith 1959, COD 9011034). The value a=4.38Aa quoted by Wyckoff (1963) for 773K is 2.2% smaller and would make the density 7% too high. At 888K Schottmiller et al. (1958) measured 4.488Aa, 0.3% below the value from the thermal expansion Bernstein and Smith measured.
 
-The Debye model of 180.7K comes from the phonons Heiroth et al. (1986) measured at 726K. It fits the evaluated entropy within 0.4% at 716 and 800K and is 2.3% below at 1115K, where the mean squared displacement is then about 16% too small. A spectrum from the force constants of Heiroth et al. has the same mean squared displacement but entropies 3 to 5% too low. No neutron data of bcc calcium were found.
+The Debye model of 180.7K comes from the phonons Heiroth et al. (1986) measured at 726K. It fits the evaluated entropy within 0.4% at 716 and 800K and is 2.3% below at 1115K, where the mean squared displacement is then about 16% too small. A spectrum from the force constants of Heiroth et al. has the same mean squared displacement but entropies 3 to 5% too low. No neutron cross sections or Debye-Waller factors of bcc calcium were found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Ca_sg229_Calcium-gamma.ncmat against evaluated heat
-# capacities and entropies of beta-Ca. No total cross sections of bcc Ca
-# were found.
+# Validation of Ca_sg229_Calcium-gamma.ncmat against evaluated entropies
+# of beta-Ca. No total cross sections of bcc Ca were found. The heat
+# capacity is left out: in the phase range Cv of any phonon spectrum is
+# about 3R, 13 to 24% below the evaluated Cp less the electronic part,
+# so it tests nothing.
 
 [[datafile]]
 file = "Ca_sg229_Calcium-gamma_heiroth.ncmat"
 label = "force constants at 726 K"
 reason = "A phonon spectrum from the force constants Heiroth et al. 1986 fitted to the phonons of bcc Ca they measured at 726 K, instead of the Debye model with 180.7 K: the same mean squared displacement within 0.2% from 740 to 1100 K, but entropies 2.8% (716 K) to 5.0% (1115 K) below the evaluated ones, where the Debye model is within 0.4% at 716 and 800 K and 2.3% below at 1115 K. Total cross sections at 800 K differ by less than 0.4% below 4 Aa and by 1.5% at 8 Aa."
 extra = true
-
-[[plot]]
-kind = "heat_capacity"
-title = "heat capacity"
-cfg = ["temp=800K"]
-comment = "The values adopted by Alcock et al. 1993 for beta-Ca from drop calorimetry (enthalpy increments of Ditmars 1989 up to 1050 K), less an electronic part taken from alpha-Ca. The NIST-JANAF table (1985), from the data of Jauch 1946, rises to 43 J/(K mol) at the melting point, against 35 in Alcock et al. Above the transition at 716 K the measured Cp exceeds the harmonic Cv of any phonon spectrum by thermal expansion and anharmonicity (Cv is at most 3R, 24.9 J/(K mol)), so the heat capacity can not test the phonon spectrum at these temperatures: the entropy plot does."
-xmin = 700
-xmax = 1120
-
-[[plot.data]]
-literature = "alcock1993_ca_beta"
-gamma = [1.94e-03, 2.04e-03]
-gamma_reason = "The electronic heat capacity coefficient of fcc alpha-Ca, 1.99(5) mJ/(K^2 mol) (Alcock et al. 1993, section 4.7): none is known for bcc beta-Ca."
 
 [[plot]]
 kind = "entropy"

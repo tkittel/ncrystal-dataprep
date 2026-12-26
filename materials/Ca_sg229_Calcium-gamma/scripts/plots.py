@@ -24,7 +24,7 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# Debye temperatures from the measured entropies (Alcock et al. 1993,
+# Debye temperatures from the evaluated entropies (Alcock et al. 1993,
 # NIST-JANAF) and from the Debye-Waller factors of Peng et al. 1996, VDOS
 # curves (Debye model of the file, candidates from force constants), msd,
 # heat capacity, and total cross sections of the old and new file. Also the
@@ -105,7 +105,7 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def plot_debye( plt, th_file ):
-    # Debye temperatures from the measured entropies of beta-Ca, and from
+    # Debye temperatures from the evaluated entropies of beta-Ca, and from
     # the B factors of Peng et al. (msd = B/8pi^2).
     Tj, _, Sj = janaf_beta()
     tha = compare.debye_from_entropy( alcock_T, alcock_S, alcock['gamma'] )
@@ -266,9 +266,11 @@ def plot_xs( plt ):
     plots.save( fig, 'xs.svg' )
 
 validation = """
-# Validation of Ca_sg229_Calcium-gamma.ncmat against evaluated heat
-# capacities and entropies of beta-Ca. No total cross sections of bcc Ca
-# were found.
+# Validation of Ca_sg229_Calcium-gamma.ncmat against evaluated entropies
+# of beta-Ca. No total cross sections of bcc Ca were found. The heat
+# capacity is left out: in the phase range Cv of any phonon spectrum is
+# about 3R, 13 to 24% below the evaluated Cp less the electronic part,
+# so it tests nothing.
 
 [[datafile]]
 file = "Ca_sg229_Calcium-gamma_heiroth.ncmat"
@@ -281,28 +283,6 @@ ones, where the Debye model is within 0.4% at 716 and 800 K and 2.3% below at \
 1115 K. Total cross sections at 800 K differ by less than 0.4% below 4 Aa and \
 by 1.5% at 8 Aa."
 extra = true
-
-[[plot]]
-kind = "heat_capacity"
-title = "heat capacity"
-cfg = ["temp=800K"]
-comment = "The values adopted by Alcock et al. 1993 for beta-Ca from drop \
-calorimetry (enthalpy increments of Ditmars 1989 up to 1050 K), less an \
-electronic part taken from alpha-Ca. The NIST-JANAF table (1985), from the \
-data of Jauch 1946, rises to 43 J/(K mol) at the melting point, against 35 in \
-Alcock et al. Above the transition at 716 K the measured Cp exceeds the \
-harmonic Cv of any phonon spectrum by thermal expansion and anharmonicity (Cv \
-is at most 3R, 24.9 J/(K mol)), so the heat capacity can not test the phonon \
-spectrum at these temperatures: the entropy plot does."
-xmin = 700
-xmax = 1120
-
-[[plot.data]]
-literature = "alcock1993_ca_beta"
-gamma = [1.94e-03, 2.04e-03]
-gamma_reason = "The electronic heat capacity coefficient of fcc alpha-Ca, \
-1.99(5) mJ/(K^2 mol) (Alcock et al. 1993, section 4.7): none is known for bcc \
-beta-Ca."
 
 [[plot]]
 kind = "entropy"
@@ -359,11 +339,6 @@ def datalib():
                ' extrapolated between those data and the data of Jauch 1946'
                ' above), including the electronic part. An evaluation, so'
                ' shown as calculated.' )
-    compare.export_literature(
-        'alcock1993_ca_beta', aref, 'Heat capacity Cp' + origin,
-        'heat_capacity',
-        [ { 'temperatures_K' : alcock_T, 'cp_J_per_K_mol' : alcock_cp } ],
-        calculated = True )
     compare.export_literature(
         'alcock1993_ca_beta_entropy', aref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],

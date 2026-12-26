@@ -116,16 +116,18 @@ within {{rms}}% (rms) of their 435 frequencies.
 
 dyn_proposed = fit_text + f"""
 The phonons of lead soften on heating. The energies of the curve are
-scaled by {{scale}} so that its entropy matches the measured one at 298.15K
-({ref_janaf}, with the electronic part of [1] removed). The frequency
-shifts measured in [1] give a mean softening of 2.6% from 80 to 300K.
+scaled by {{scale}} so that its entropy at 298.15K matches that of
+{ref_janaf} (with the electronic part of [1] removed), which the heat
+capacities measured from 4 to 298K compiled in [1] give within 0.2%. The
+frequency shifts measured in [1] give a mean softening of 2.6% from 80 to
+300K.
 
 The mean squared displacement at 296K is {{msd}}Aa^2, {{dlis}}% below the
 {{mlis}}Aa^2 measured by neutron powder diffraction ({ref_lisher}). At
 293K it is {{msd293}}Aa^2, {{dbutt}}% below the {{mbutt}}Aa^2 recommended by
 {ref_butt}, an average of that measurement and three X-ray studies. Above
-room temperature the
-measured displacement rises faster than any VDOS curve allows, as lead is
+room temperature
+the measured displacement rises faster than any VDOS curve allows, as lead is
 strongly anharmonic: it is {{d396}}% above this curve at 396K and {{d550}}% at
 550K. The heat capacity of this curve is {{c10}}% above the measured one
 at 10K, as the phonons are stiffer at low temperatures.
@@ -145,7 +147,7 @@ The energies of the curve are scaled by {{scale}} so that the mean squared
 displacement at 293K is the {{mbutt}}Aa^2 recommended by {ref_butt}. At
 296K it is then {{dlis}}% above the {{mlis}}Aa^2 measured by neutron powder
 diffraction ({ref_lisher}), and its entropy at 298.15K is {{sbutt}}% above
-the measured one ({ref_janaf}).
+that of {ref_janaf}.
 """
 
 dyn_gilat = f"""
@@ -297,7 +299,7 @@ def vdos( c, s = 1.0 ):
 # below Butt et al. at 293K (%), Lisher above the curve at 396 and 550K
 # (%), rms and mean deviation of the frequencies from Table I of Stedman et
 # al. (%, for the old curve the mean phonon energy against the fit at 80K),
-# entropy at 298.15K above the measured one (%) when scaled to Butt et al.,
+# entropy at 298.15K above NIST-JANAF (%) when scaled to Butt et al.,
 # heat capacity at 10K against the measured one (%).
 quoted = { 'proposed' : { 'msd' : '0.0275', 'dlis' : '1.9',
                           'msd293' : '0.0272', 'dbutt' : '11',

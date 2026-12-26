@@ -40,6 +40,7 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import butt_B, butt_dB, electronic_entropy, fn, mass, table
+from scipy.interpolate import PchipInterpolator
 
 from ncdataprep import compare, matutils, plots
 
@@ -259,6 +260,12 @@ def plot_heatcapacity( plt, cs ):
                                for t, c, d in zip( Tj, cpj, cpt,
                                                    strict = True )
                                if t in ( 100, 200, 300 ) ) )
+    t = np.linspace( Ts[0], 298.15, 30001 )
+    sm = cps[0] / 3 + np.trapezoid( PchipInterpolator( Ts, cps )( t ) / t, t )
+    sj = janaf()[2][janaf()[0] == 298.15][0] - electronic_entropy( 298.15 )
+    print( f'entropy at 298.15K from Cp - Ce of Stedman et al. (T^3 below'
+           f' {Ts[0]:g}K, pchip above): {sm:.2f} J/(K mol), NIST-JANAF minus'
+           f' Ce {sj:.2f}, {100 * ( sm / sj - 1 ):+.1f}%' )
     axs[0].set_xscale( 'log' )
     axs[0].set_yscale( 'log' )
     axs[0].set_ylim( 3e-2, 40 )
@@ -380,6 +387,12 @@ def plot_msd( plt, cs ):
         print( f'msd rise from 296 to {t}K: Lisher'
                f' {np.interp( t, TL, ml ) - ml[0]:.4f}, Day et al. (Table I)'
                f' {day_msd( t ) - day_msd( 296 ):.4f}, proposal {dp:.4f} Aa^2' )
+    rows = table( 'peng1996_table1_pb.csv' )
+    mp = next( float( r['B'] ) for r in rows if float( r['T'] ) == 293 ) / (
+        8 * np.pi**2 )
+    print( f'Peng et al. 1996 at 293K: msd {mp:.5f} Aa^2,', ', '.join(
+        f'{100 * ( mp / msd( 293 ) - 1 ):+.1f}% against {lbl}'
+        for ( lbl, _, msd, _, _ ) in cs[1:3] ) )
     print( f'Day et al. (Table I) at 296K: {day_msd( 296 ):.4f} Aa^2, harmonic'
            ' term alone', ' '.join( f'{day_msd( 296, th, 0, 0 ):.4f}'
                                     for th in ( 73, 83, 93 ) ),
@@ -678,12 +691,6 @@ REF_LISHER = { 'authors' : [ 'E.J.Lisher' ],
                'title' : 'The Debye-Waller factor of lead from 296 to 550 K',
                'publication' : 'Acta Crystallographica A32 (1976) 506-509',
                'year' : 1976, 'doi' : '10.1107/S0567739476001101' }
-REF_PENG = { 'authors' : [ 'L.-M.Peng', 'G.Ren', 'S.L.Dudarev',
-                           'M.J.Whelan' ],
-             'title' : 'Debye-Waller factors and absorptive scattering'
-             ' factors of elemental crystals', 'publication' : 'Acta'
-             ' Crystallographica A52 (1996) 456-470', 'year' : 1996,
-             'doi' : '10.1107/S010876739600089X' }
 REF_JANAF = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
               ' Thermochemical Tables, Fourth Edition, table Pb-002 (lead,'
               ' crystal)', 'publication' : 'Journal of Physical and Chemical'
@@ -760,19 +767,6 @@ def export_literature():
         ' 550 K.', 'debye_waller_b',
         [ { 'temperatures_K' : TL.tolist(), 'b_AA2' : BL.tolist(),
             'b_err_AA2' : [ produce.lisher_dB ] * len( TL ) } ] )
-    rows = table( 'peng1996_table1_pb.csv' )
-    compare.export_literature(
-        'peng1996_pb', REF_PENG, 'Debye-Waller factor B of lead from 30 to'
-        ' 600 K, Table 1 of the deposited supplement (IUCr deposit ZH0008),'
-        ' calculated with the model of Sears and Shelley (Acta Cryst. A47'
-        ' (1991) 441) for the frequency distribution of Stedman et al. 1967'
-        ' at 80 K. Values below 30 K are left out: there the table jumps'
-        ' between the formulas for low and high temperatures (0.2027 Aa^2'
-        ' at 20 K, 0.1833 at 25 K).', 'debye_waller_b',
-        [ { 'temperatures_K' : [ float( r['T'] ) for r in rows
-                                 if float( r['T'] ) >= 30 ],
-            'b_AA2' : [ float( r['B'] ) for r in rows
-                        if float( r['T'] ) >= 30 ] } ], calculated = True )
     q, w, m = stedman_all()
     series = []
     for name, ( _, _, _, qk ) in directions.items():
@@ -834,9 +828,9 @@ file = "Pb_sg225_butt.ncmat"
 label = "scaled to Butt et al."
 reason = "The phonon energies of Pb_sg225.ncmat scaled by {sb_rel} to the \
 mean squared displacement recommended at 293 K by Butt et al. 1988 (0.0306 \
-Aa^2): Bragg peaks 11% weaker at 1 Aa, but a displacement 10% above the one \
-measured by Lisher 1976 at 296 K, an entropy 2.3% above the measured one at \
-298 K and a heat capacity 35% too high at 10 K."
+Aa^2): Bragg cross section 11% lower at 1 Aa wavelength, but a displacement \
+10% above the one measured by Lisher 1976 at 296 K, an entropy 2.3% above \
+NIST-JANAF at 298 K and a heat capacity 35% too high at 10 K."
 
 [[datafile]]
 file = "Pb_sg225_80k.ncmat"
@@ -844,19 +838,19 @@ label = "fit at 80 K, unscaled"
 reason = "Phonons of the force constants fitted to the phonon frequencies \
 measured at 80 K (Stedman et al. 1967), without the scaling to room \
 temperature: heat capacity within 1% of the measured one from 15 to 50 K, but \
-entropy 1.3% low at 298 K and a mean squared displacement at 296 K 8% below \
-the one measured by Lisher 1976."
+entropy 1.3% below NIST-JANAF at 298 K and a mean squared displacement at 296 \
+K 8% below the one measured by Lisher 1976."
 extra = true
 
 [[datafile]]
 file = "Pb_sg225_digitised.ncmat"
 label = "Gilat 1965, digitised"
-reason = "The curve of NCrystal 4.4.6, digitised from a calculation with \
+reason = "A curve digitised from Fig. 1 of Gilat 1965, a calculation with \
 force constants fitted to the phonon dispersion at 100 K: mean phonon energy \
 4% above that of the force constants fitted to the frequencies measured at 80 \
-K, entropy 3% below the measured one at 298 K, and a mean squared \
-displacement at 296 K 15% below the one measured by Lisher 1976 (Bragg peaks \
-14% stronger at 1 Aa than Pb_sg225.ncmat)."
+K, entropy 3% below NIST-JANAF at 298 K, and a mean squared displacement at \
+296 K 15% below the one measured by Lisher 1976 (Bragg cross section 14% \
+higher at 1 Aa wavelength than Pb_sg225.ncmat)."
 extra = true
 
 [[plot]]
@@ -920,9 +914,9 @@ approximation (lead scatters almost only coherently). Below the Bragg cut-off \
 above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 \
 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at \
 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: \
-on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. \
-and 8% above the curve of NCrystal 4.4.6. Harvey et al. 1977 (orientation not \
-given) are above all curves."
+on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et \
+al. and 8% above the digitised curve of Gilat 1965. Harvey et al. 1977 \
+(orientation not given) are above all curves."
 xmin = 1e-4
 xmax = 1
 
@@ -946,11 +940,15 @@ comment = "The phonons of lead stiffen on cooling, so a phonon spectrum of \
 room temperature gives too high a heat capacity at low temperatures: \
 Pb_sg225.ncmat is 5% above the measured values at 15 and 20 K and 17% at 10 K \
 (the unscaled fit to the phonons at 80 K, on request, 1% from 15 to 50 K). \
-Above 100 K, Cp exceeds Cv by thermal expansion (Cp - Cv is 1.71 J/(K mol) at \
-300 K, from expansion and compressibility data in the source): Cv of \
-Pb_sg225.ncmat is within 0.8% of Cv derived so from the measured values."
+The plot ends at 100 K: above, Cp exceeds Cv by thermal expansion by more \
+than the curves differ (Cp - Cv is 0.49 J/(K mol) at 100 K and 1.71 J/(K mol) \
+at 300 K, from expansion and compressibility data in the source, against at \
+most 0.25 J/(K mol) between the curves at 100 K). Cv of Pb_sg225.ncmat is \
+within 0.8% of Cv derived so from the measured values from 100 to 300 K. \
+Integrated from 4 to 298 K, the measured values give the entropy of NIST-JANAF \
+within 0.2%."
 xmin = 2
-xmax = 500
+xmax = 100
 
 [[plot.data]]
 literature = "stedman1967_pb_cp"
@@ -963,8 +961,10 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy of a phonon spectrum at a temperature tests the phonon \
 energies at that temperature. The phonon energies of Pb_sg225.ncmat are \
-scaled to match the measured entropy at 298 K: it is 2.3% above it at 100 K \
-and 2.1% below at 600 K, as the phonons of lead soften on heating. The \
+scaled to match the entropy of NIST-JANAF (an evaluation of calorimetry) at \
+298 K, which the heat capacities measured from 4 to 298 K give within 0.2%. \
+It is 2.3% above NIST-JANAF at 100 K and 2.1% below at 600 K, as the phonons \
+of lead soften on heating. The \
 electronic entropy (0.5 J/(K mol) at 298 K from the electronic heat capacity \
 of Stedman et al. 1967) is within the range of gamma."
 xmin = 100
@@ -990,14 +990,17 @@ curve scaled to Butt et al. 10% above. The 0.0306(9) Aa^2 at 293 K \
 recommended by Butt et al. 1988 is the average of Lisher and three X-ray \
 studies. Above room temperature the measured values rise much faster than a \
 phonon spectrum allows, as lead is strongly anharmonic: 14% above \
-Pb_sg225.ncmat at 396 K and 44% at 550 K (Bragg peaks at 1 Aa 23% and a \
-factor 2.4 too strong). Gamma-ray diffraction on a single \
+Pb_sg225.ncmat at 396 K and 44% at 550 K (reflections with d = 1 Aa 23% and \
+a factor 2.4 too strong). Gamma-ray diffraction on a single \
 crystal (Day, Mullen and Shukla 1995, changes from room temperature only, in \
 figures) shows the same: their fitted parameters give a rise of 0.036 Aa^2 \
 from 296 to 507 K, Lisher 0.037, Pb_sg225.ncmat 0.020. No measurement below \
-room temperature gives absolute values. Peng et al. 1996 (calculated from the \
-frequency distribution of Stedman et al. at 80 K) are 1% below \
-Pb_sg225.ncmat at 293 K."
+room temperature gives absolute values. Not shown: Peng et al. 1996, \
+calculated with the model of Sears and Shelley 1991 for the frequency \
+distribution of Stedman et al. at 80 K. At 293 K they are 5.9% above the \
+unscaled force constants fitted to the same frequencies, as the moment f_-2 \
+that Sears and Shelley give for Pb (4.439) is 6% above that of the force \
+constants (4.19)."
 xmin = 2
 xmax = 600
 
@@ -1007,10 +1010,6 @@ element = "Pb"
 
 [[plot.data]]
 literature = "butt1988_pb"
-element = "Pb"
-
-[[plot.data]]
-literature = "peng1996_pb"
 element = "Pb"
 
 [[plot]]
@@ -1032,8 +1031,8 @@ against the branches of Pb_sg225.ncmat: force constants fitted to these \
 frequencies ({rms80}% rms, unscaled branches on request), with the energies \
 scaled by {se} to the entropy at 298 K ({rmsp}% rms, {meanp}% on average). \
 Measured frequencies at 300 K are given only as figures, on average about \
-2.6% lower. On request the force constants of Gilat 1965, behind the curve of \
-NCrystal 4.4.6 ({rmsg}% rms). {dirs}."
+2.6% lower. On request the force constants of Gilat 1965, behind his \
+digitised curve ({rmsg}% rms). {dirs}."
 max_shown = 10
 max_shown_reason = "The three directions of measured data and the seven \
 branches of Pb_sg225.ncmat."
