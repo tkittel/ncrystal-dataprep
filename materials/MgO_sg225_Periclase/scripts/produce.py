@@ -46,7 +46,7 @@ sites = [ ( 'Mg', 0, 0, 0 ), ( 'O', 0.5, 0.5, 0.5 ) ]
 emin_shell = 0.003
 
 header = """
-Magnesium Oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
+Magnesium oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 3105K.
 
@@ -94,10 +94,11 @@ WRAP MEASURED
 dyn_shell = """\
 WRAP The VDOS curves were calculated for NCrystal on a 120x120x120 mesh from the
 breathing shell model D of Sangster et al. [SPS] (Table 3: rigid Mg, O with
-a shell that can also change its radius), fitted to the phonons measured
-by inelastic neutron scattering at room temperature and to the measured
-elastic and dielectric constants, at a=4.211Aa. It gives the sound
-velocities of the measured elastic constants within 0.2%, and the
+a shell that can also change its radius) at a=4.211Aa. Its parameters
+follow from the measured elastic and dielectric constants and infrared
+dispersion frequency, except two, fitted to the phonons measured by
+inelastic neutron scattering at room temperature. It gives the sound
+velocities of the measured elastic constants within {sound:.1%}, and the
 longitudinal optical frequencies measured by neutrons within {lo:.1f}THz.
 Below {emin:g}meV the curves follow the E^2 law of sound waves. Their
 harmonic heat capacity differs from the measured one [BBM] by {c20:+.1%} at
@@ -259,6 +260,33 @@ def lo_deviations( model = 'D' ):
         out.append( fc - float( r['experiment_THz'] ) )
     return np.array( out )
 
+def elastic_velocities( rho = None ):
+    # Sound velocities (km/s) of the measured elastic constants of Table 4
+    # of Sangster et al. (1e12 dyn/cm2 = 100 GPa), with the density rho
+    # (kg/m3, by default from the cell and the standard atomic weights):
+    # [(direction, polarisation, v)] as in phonons.py.
+    r = next( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' )
+                           / 'sangster1970_table4.csv' ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+    c11, c12, c44 = ( 100e9 * float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
+    if rho is None:
+        rho = ( 4 * ( 24.305 + 15.999 ) * 1.66053906660e-27
+                / ( 1e-10 * cell['a'] )**3 )
+    v = { ( '[100]', '[100]' ) : c11, ( '[100]', '[010]' ) : c44,
+          ( '[110]', '[110]' ) : ( c11 + c12 + 2 * c44 ) / 2,
+          ( '[110]', '[1-10]' ) : ( c11 - c12 ) / 2,
+          ( '[110]', '[001]' ) : c44,
+          ( '[111]', '[111]' ) : ( c11 + 2 * c12 + 4 * c44 ) / 3,
+          ( '[111]', '[1-10]' ) : ( c11 - c12 + c44 ) / 3 }
+    return [ ( d, p, np.sqrt( c / rho ) / 1e3 ) for ( d, p ), c in v.items() ]
+
+def sound_deviation( calc, rho = None ):
+    # Largest relative deviation of the sound velocities calc (as
+    # elastic_velocities) from those of the measured elastic constants.
+    return max( ( x[2] / v - 1 for x, ( _, _, v ) in zip(
+        calc, elastic_velocities( rho ), strict = True ) ), key = abs )
+
 def write( c, dyn, filename, where, **kw ):
     m = review.msd( review.with_curves( composer( '' ), c ), 293 )
     txt = dyn.replace( 'MEASURED', measured ).format(
@@ -275,7 +303,10 @@ def main():
     write( old, dyn_old, fn, 'results' )
     write( curves( 'sangsterD', emin_shell ), dyn_shell, fn, 'output',
            emin = 1e3 * emin_shell,
-           lo = np.abs( lo_deviations() ).max() )
+           lo = np.abs( lo_deviations() ).max(),
+           sound = abs( sound_deviation( json.loads(
+               ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+               .read_text() )['models']['D']['sound'] ) ) )
     write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
            'output' )
     write( curves( 'phonondb' ), dyn_phonondb,

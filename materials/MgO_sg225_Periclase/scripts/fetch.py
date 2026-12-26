@@ -300,6 +300,22 @@ T,Cp,CpCv
 270,8.322,0.077
 """
 
+barker = """\
+# J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. Thiyagarajan, J.
+# Appl. Cryst. 41 (2008) 1003, Table 3 (p. 1007): parameters of the Freund
+# model of the total cross section of single crystal filters, eq. (7):
+# Sigma = A lambda + Sigma_fa [1 - exp(-B/lambda^2 - D/lambda^4)], in 1/m
+# for lambda in nm (A in 1/(m nm), Sigma_fa in 1/m, B in 1e-3 nm^2, D in
+# 1e-5 nm^4). Those of MgO at 77K are taken from P. Thiyagarajan, R.
+# K. Crawford and D. F. R. Mildner, J. Appl. Cryst. 31 (1998) 841
+# (transmission of a single crystal, pulsed source), not held, so the
+# wavelengths of the measurement are not known. Table 2 (p. 1005): N, the
+# number of MgO per b m, and A_abs (1/(m nm)), the part of A from
+# absorption.
+material,T_K,A,Sigma_fa,B,D,N,A_abs
+MgO,77,2.62(24),38.4(2),1.3(1),0,5.357(2),1.88(9)
+"""
+
 def tables( p ):
     sangster = ( 'M. J. L. Sangster, G. Peckham and D. H. Saunderson, J. '
                  'Phys. C 3 (1970) 1026', '10.1088/0022-3719/3/5/017' )
@@ -321,7 +337,11 @@ def tables( p ):
             ( 'barron1959_table2.csv', barron_t2, barron ),
             ( 'sasaki1979.csv', sasaki, ( 'S. Sasaki, K. Fujino and Y. '
                                           'Takeuchi, Proc. Japan Acad. B 55 '
-                                          '(1979) 43', '10.2183/pjab.55.43' ) )
+                                          '(1979) 43', '10.2183/pjab.55.43' ) ),
+            ( 'barker2008_table3.csv', barker,
+              ( 'J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. '
+                'Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003',
+                '10.1107/S0021889808032858' ) )
             ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',

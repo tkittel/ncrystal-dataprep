@@ -1,18 +1,18 @@
 summary = """
-Magnesium oxide (periclase, rock salt structure), stable up to its melting point at 3105K. The structure is the X-ray refinement of Hazen (1976) at 24C. The VDOS curves come from the breathing shell model D of Sangster et al. (1970), fitted to phonons measured by neutrons and to the elastic and dielectric constants. It gives the measured sound velocities within 0.1% and the longitudinal optical frequencies within 0.9THz.
+Magnesium oxide (periclase, rock salt structure), stable up to its melting point at 3105 K. Structure: X-ray refinement of Hazen (1976) at 24C. The VDOS curves come from the breathing shell model D of Sangster et al. (1970), set by the elastic and dielectric constants with two parameters fitted to phonons measured by neutrons. It gives the measured sound velocities within 0.1% and the longitudinal optical frequencies within 0.9 THz, a heat capacity 4.0% above that of Barron et al. at 20 K, 2.7% at 50 K and 2.2% at 100 K, and displacements at 293 K 5 to 6% below the mean of four diffraction studies.
 
-The heat capacity is 4.0% above that measured by Barron et al. at 20K, 2.7% at 50K and 2.2% at 100K. The displacements at 293K are 5 to 6% below the mean of four diffraction measurements, with O 8% above Mg (measured 9%). The PBEsol phonons of phonondb have shear waves 4.5% too slow, equal displacements of Mg and O, and a heat capacity 14% high at 50K. Those of the Materials Project lack the splitting of the optical modes and give 5.2% at 50K. No measured cross section below the Bragg cut-off (0.49nm), where MgO is used as a filter, was found.
+Curves calculated by K. Ramic with OCLIMAX from phonondb input files of 2018 give heat capacities +137%, +43% and +13%, displacements 22% (Mg) and 11% (O) high, and cross sections below the Bragg cut-off (0.49 nm) 4 to 6% higher at 293 K, 1 to 2% at 77 K. A fit to a cooled MgO filter (Thiyagarajan et al. 1998) is 7 to 17% above all these curves at 77 K.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of MgO_sg225_Periclase.ncmat against the total cross sections of a single crystal
-# and a powder, the heat capacity and entropy, the displacements of Mg and O
-# from diffraction on single crystals, and the measured longitudinal optical
-# phonons and sound velocities.
+# and of Rayburn and Wollan, the heat capacity and entropy, the displacements
+# of Mg and O from diffraction on single crystals, and the measured
+# longitudinal optical phonons and sound velocities.
 
 [[datafile]]
 file = "MgO_sg225_Periclase_mp.ncmat"
-label = "Materials Project"
+label = "Materials Project (PBE)"
 reason = "VDOS from the force constants of the Materials Project (pheasy, mp-1265, no Born charges). Its displacements at 293K (0.0039 and 0.0040 Aa^2 for Mg and O) are close to those of MgO_sg225_Periclase.ncmat, and so is its heat capacity below 30K, but it is 5.2% above the measured one at 50K (MgO_sg225_Periclase.ncmat: +2.7%). Its shear waves set by C44 are 4.5% slower than those of the measured elastic constants, and without the non-analytic term its longitudinal optical modes near the zone centre are up to 9 THz too low."
 extra = true
 
@@ -26,7 +26,7 @@ extra = true
 kind = "total_xs"
 title = "single crystal and powder"
 cfg = ["", "bragg=0"]
-comment = "Single crystal of Harvey and Smith (time of flight at ORELA), and a powder of Rayburn and Wollan at 1.44 eV. Below 1 eV the crystal lies between the curves with and without Bragg scattering, as a crystal reflects some neutrons at all wavelengths shorter than 0.49 nm (twice the largest d-spacing), so it does not test the phonons. From 1 to 10 eV it agrees with the polycrystal curve within 0.4% on average, and the value of Rayburn and Wollan is 9% above it. No measured cross section of MgO at wavelengths longer than 0.49 nm (below the Bragg cut-off, where MgO is used as a filter) was found in EXFOR."
+comment = "Single crystal of Harvey and Smith (time of flight at ORELA), and the value of Rayburn and Wollan at 1.44 eV (form of the sample not stated). Below 1 eV the crystal lies between the curves with and without Bragg scattering, as a crystal reflects some neutrons at all wavelengths shorter than 0.49 nm (twice the largest d-spacing), so it does not test the phonons. From 1 to 10 eV it agrees with the polycrystal curve within 0.4% on average, and the value of Rayburn and Wollan is 9% above it, beyond its uncertainty of 3%. Their values of other samples at 1.44 eV also differ from NCrystal by more than their uncertainties (Al2O3 and Si 7% and 9% above, SiO2 and Mg 1% and 2% below), so the difference does not point to the curve. No measured cross section of MgO at wavelengths longer than 0.49 nm (below the Bragg cut-off, where MgO is used as a filter) is in EXFOR. Thiyagarajan et al. (1998) measured a single crystal filter at 77 and 300 K. Their data are not shown, but the fit at 77 K that Barker et al. (2008) quote from them is 7 to 17% above MgO_sg225_Periclase.ncmat without Bragg scattering from 0.5 to 1.4 nm, and the excess grows with the wavelength, like absorption. At 77 K all four curves are within 2% of each other there (at 293 K within 6%), so this fit does not tell them apart."
 xmin = 1e-3
 xmax = 100
 
@@ -38,7 +38,7 @@ note = "single crystal"
 [[plot.data]]
 exfor = "11026035"
 divide_by = 2
-note = "powder"
+note = "form of the sample not stated"
 
 [[plot]]
 kind = "heat_capacity"
@@ -154,7 +154,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Longitudinal optical phonons measured by neutrons at room temperature (Sangster et al.), against the branches of the calculations behind MgO_sg225_Periclase.ncmat (shell model D of Sangster et al., fitted to the phonons measured by Peckham and to the elastic and dielectric constants), MgO_sg225_Periclase_mp.ncmat (Materials Project) and MgO_sg225_Periclase_phonondb.ncmat (phonondb). xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the measured elastic constants. Shell model D gives them within 0.1%, the Materials Project within 4.5% and phonondb within 4.5%. Shell model D gives the measured LO frequencies within 0.9 THz, phonondb within 1.4 THz and the Materials Project within 8.9 THz."
+comment = "Longitudinal optical phonons measured by neutrons at room temperature (Sangster et al.), against the branches of the calculations behind MgO_sg225_Periclase.ncmat (shell model D of Sangster et al., set by the measured elastic and dielectric constants, with two parameters fitted to the phonons measured by neutrons), MgO_sg225_Periclase_mp.ncmat (Materials Project) and MgO_sg225_Periclase_phonondb.ncmat (phonondb). The other branches measured by Peckham (1967) are not shown: they are not tabulated by Sangster et al., who plot only some of them, and the paper of Peckham was not available. xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the measured elastic constants. Shell model D gives them within 0.1%, the Materials Project within 4.5% and phonondb within 4.5%. Shell model D gives the measured LO frequencies within 0.9 THz, phonondb within 1.4 THz and the Materials Project within 8.9 THz."
 
 [[plot.data]]
 literature = "sangster1970_mgo_lo"

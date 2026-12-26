@@ -43,7 +43,7 @@ from ncdataprep import compare, matutils, plots, review
 elements = ( 'Mg', 'O' )
 OLD = compare.old( 'phonondb 2018 and OCLIMAX' )
 NEW = compare.proposed( 'shell model D, Sangster et al. 1970' )
-MP = compare.candidate( 'Materials Project mp-1265 (pheasy)' )
+MP = compare.candidate( 'Materials Project mp-1265 (PBE, pheasy)' )
 PDB = compare.candidate( 'phonondb mp-1265 (PBEsol)' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
@@ -112,19 +112,10 @@ def measured_msd():
              ( 'Sasaki et al. 1979, X-ray', 296.65, b( s, 'B' ) ) )
 
 def elastic_velocities():
-    # Sound velocities (km/s) of the measured elastic constants of Table 4
-    # of Sangster et al. (1e12 dyn/cm2 = 100 GPa), with the density of the
-    # data file: [(direction, polarisation, v)] as in phonons.py.
-    r = rows( 'sangster1970_table4.csv' )[0]
-    c11, c12, c44 = ( 100e9 * float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
-    rho = 1e3 * NC.createInfo( str( out( fn ) ) ).density
-    v = { ( '[100]', '[100]' ) : c11, ( '[100]', '[010]' ) : c44,
-          ( '[110]', '[110]' ) : ( c11 + c12 + 2 * c44 ) / 2,
-          ( '[110]', '[1-10]' ) : ( c11 - c12 ) / 2,
-          ( '[110]', '[001]' ) : c44,
-          ( '[111]', '[111]' ) : ( c11 + 2 * c12 + 4 * c44 ) / 3,
-          ( '[111]', '[1-10]' ) : ( c11 - c12 + c44 ) / 3 }
-    return [ ( d, p, np.sqrt( c / rho ) / 1e3 ) for ( d, p ), c in v.items() ]
+    # Sound velocities (km/s) of the measured elastic constants, with the
+    # density of the data file: [(direction, polarisation, v)].
+    return produce.elastic_velocities(
+        1e3 * NC.createInfo( str( out( fn ) ) ).density )
 
 def sound_all():
     # {key: [(direction, polarisation, v)]} of the calculations.
@@ -344,6 +335,74 @@ def plot_exfor():
                 for lo, hi in ( ( 0.017, 0.05 ), ( 0.05, 0.2 ), ( 0.2, 1 ),
                                 ( 1, 10 ), ( 10, 100 ) ) )
                    + f'; EXFOR 11026035 {rr:.3f}' )
+
+def thiyagarajan( wl_nm ):
+    # Total cross section (b per MgO) of a single crystal of MgO at 77K, of
+    # the fit of Thiyagarajan et al. (1998) quoted by Barker et al. (2008),
+    # and the part of its linear term that absorption gives.
+    r = { k : value( v )[0] for k, v in rows( 'barker2008_table3.csv' )[0]
+          .items() if k != 'material' }
+    lam = np.asarray( wl_nm )
+    sig = ( r['A'] * lam + r['Sigma_fa'] * ( 1 - np.exp(
+        -r['B'] * 1e-3 / lam**2 - r['D'] * 1e-5 / lam**4 ) ) )
+    return sig / r['N'], r['A_abs'] * lam / r['N']
+
+cold_wl = np.array( [ 0.5, 0.6, 0.8, 1.0, 1.2, 1.4 ] )
+
+def cold_ratios():
+    # {key: fit/curve - 1 at cold_wl} for the curves without Bragg
+    # scattering at 77K, and the largest difference of the candidates to
+    # the NCrystal 4.4.6 file there, at 77 and 293.15K.
+    fit, _ = thiyagarajan( cold_wl )
+    files = dict( zip( ( 'old', 'new', 'mp', 'pdb' ), ( x for _, x in dyn() ),
+                       strict = True ) )
+    def xs( f, t ):
+        return 2 * compare.total_xs( NC.load( f'{f};temp={t}K;bragg=0' ),
+                                     10 * cold_wl )
+    res = { k : fit / xs( f, 77 ) - 1 for k, f in files.items() }
+    res['spread'] = { t : max( np.abs( xs( f, t ) / xs( files['old'], t )
+                                       - 1 ).max() for f in files.values() )
+                      for t in ( 77, 293.15 ) }
+    res['abs'] = { k : np.min( 2 * NC.load( f'{f};temp=77K;bragg=0' )
+                               .absorption.xsect( wl = 10 * cold_wl )
+                               / xs( f, 77 ) ) for k, f in files.items() }
+    return res
+
+def plot_cold():
+    # Total cross sections at 77K without Bragg scattering, per MgO, from
+    # 0.2 to 1.5 nm, against the fit of Thiyagarajan et al. (1998). Printed:
+    # the ratios at cold_wl.
+    plt = plots.plt()
+    wl = np.linspace( 0.2, 1.5, 300 )
+    fig, ax = plt.subplots( figsize = ( 6.4, 4.0 ), layout = 'constrained' )
+    lbls = [ lb for lb, _ in dyn() ]
+    for i, ( ( lbl, f ), st ) in enumerate( zip( dyn(), compare.styles(
+            lbls ), strict = True ) ):
+        for t, ls in ( ( 77, '-' ), ( 293.15, ':' ) )[:2 if i < 2 else 1]:
+            m = NC.load( f'{f};temp={t}K;bragg=0' )
+            ax.plot( wl, 2 * compare.total_xs( m, 10 * wl ),
+                     label = f'{lbl}, {t:g}K', **{ **st, 'ls' : ls } )
+    fit, absorb = thiyagarajan( wl )
+    ax.plot( wl, fit, color = 'k', ls = '--', label = compare.measured(
+        'fit of Thiyagarajan et al. 1998, single crystal at 77K (range of the'
+        ' data not known)' ) )
+    ax.plot( wl, absorb, color = 'grey', ls = '-.',
+             label = 'absorption (Barker et al. 2008, Table 2)' )
+    ax.axvline( 0.486, color = 'grey', lw = 0.5 )
+    ax.set_xlabel( 'Wavelength [nm]' )
+    ax.set_ylabel( 'Total cross section [barn per MgO]' )
+    ax.set_xlim( wl[0], wl[-1] )
+    ax.set_ylim( 0, 2 )
+    ax.legend( frameon = False, fontsize = 5, ncols = 2 )
+    plots.save( fig, 'xs_cold.svg' )
+    r = cold_ratios()
+    for k, lbl in zip( ( 'old', 'new', 'mp', 'pdb' ), lbls, strict = True ):
+        print( f'Thiyagarajan fit / {lbl} (bragg=0, 77K) - 1: ' + ', '.join(
+            f'{w:g}nm {x:+.1%}' for w, x in zip( cold_wl, r[k],
+                                                  strict = True ) ) )
+    print( 'largest difference of the candidates to NCrystal 4.4.6 at 0.5 to'
+           ' 1.4nm (bragg=0): ' + ', '.join(
+               f'{t:g}K {x:.1%}' for t, x in r['spread'].items() ) )
 
 def plot_dispersion():
     # Branches of shell model D, the Materials Project and phonondb against
@@ -702,7 +761,8 @@ def numbers():
                  k : svdev( k ) for k in ( 'shellD', 'mp', 'phonondb' ) },
              'c44' : { k : sv[k][1][2] / ev[1][2] - 1
                        for k in ( 'mp', 'phonondb' ) },
-             'lo' : { k : np.abs( v ).max() for k, v in lo.items() } }
+             'lo' : { k : np.abs( v ).max() for k, v in lo.items() },
+             'cold' : cold_ratios() }
 
 def validation():
     n = numbers()
@@ -717,13 +777,13 @@ def validation():
         return f'{msd[k][el] / n["meas"][el] - 1:+.0%}'
     return f'''\
 # Validation of {fn} against the total cross sections of a single crystal
-# and a powder, the heat capacity and entropy, the displacements of Mg and O
-# from diffraction on single crystals, and the measured longitudinal optical
-# phonons and sound velocities.
+# and of Rayburn and Wollan, the heat capacity and entropy, the displacements
+# of Mg and O from diffraction on single crystals, and the measured
+# longitudinal optical phonons and sound velocities.
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project"
+label = "Materials Project (PBE)"
 reason = "VDOS from the force constants of the Materials Project (pheasy, \
 mp-1265, no Born charges). Its displacements at 293K ({m( 'mp', 'Mg' )} and \
 {m( 'mp', 'O' )} Aa^2 for Mg and O) are close to those of {fn}, and so is its \
@@ -752,14 +812,25 @@ kind = "total_xs"
 title = "single crystal and powder"
 cfg = ["", "bragg=0"]
 comment = "Single crystal of Harvey and Smith (time of flight at ORELA), and \
-a powder of Rayburn and Wollan at 1.44 eV. Below 1 eV the crystal lies \
+the value of Rayburn and Wollan at 1.44 eV (form of the sample not stated). \
+Below 1 eV the crystal lies \
 between the curves with and without Bragg scattering, as a crystal reflects \
 some neutrons at all wavelengths shorter than 0.49 nm (twice the largest \
 d-spacing), so it does not test the phonons. From 1 to 10 eV it agrees with \
 the polycrystal curve within {n['harvey']:.1%} on average, and the value of \
-Rayburn and Wollan is {n['rayburn']:.0%} above it. No measured cross section \
-of MgO at wavelengths longer than 0.49 nm (below the Bragg cut-off, where MgO \
-is used as a filter) was found in EXFOR."
+Rayburn and Wollan is {n['rayburn']:.0%} above it, beyond its uncertainty of \
+3%. Their values of other samples at 1.44 eV also differ from NCrystal by more \
+than their uncertainties (Al2O3 and Si 7% and 9% above, SiO2 and Mg 1% and 2% \
+below), so the difference does not point to the curve. No measured cross \
+section of MgO at wavelengths longer than 0.49 nm (below the Bragg cut-off, \
+where MgO is used as a filter) is in EXFOR. Thiyagarajan et al. (1998) \
+measured a single crystal filter at 77 and 300 K. Their data are not shown, \
+but the fit at 77 K that Barker et al. (2008) quote from them is \
+{100 * n['cold']['new'].min():.0f} to {100 * n['cold']['new'].max():.0f}% \
+above {fn} without Bragg scattering from 0.5 to 1.4 nm, and the excess grows \
+with the wavelength, like absorption. At 77 K all four curves are within \
+{n['cold']['spread'][77]:.0%} of each other there (at 293 K within \
+{n['cold']['spread'][293.15]:.0%}), so this fit does not tell them apart."
 xmin = 1e-3
 xmax = 100
 
@@ -771,7 +842,7 @@ note = "single crystal"
 [[plot.data]]
 exfor = "11026035"
 divide_by = 2
-note = "powder"
+note = "form of the sample not stated"
 
 [[plot]]
 kind = "heat_capacity"
@@ -925,9 +996,12 @@ direction_vectors = {{ "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], \
 "Gamma-L" = [1, 1, 1] }}
 comment = "Longitudinal optical phonons measured by neutrons at room \
 temperature (Sangster et al.), against the branches of the calculations \
-behind {fn} (shell model D of Sangster et al., fitted to the phonons measured \
-by Peckham and to the elastic and dielectric constants), {fn_mp} (Materials \
-Project) and {fn_pdb} (phonondb). xi is along (xi,0,0), (xi,xi,0) and \
+behind {fn} (shell model D of Sangster et al., set by the measured elastic \
+and dielectric constants, with two parameters fitted to the phonons measured \
+by neutrons), {fn_mp} (Materials Project) and {fn_pdb} (phonondb). The other \
+branches measured by Peckham (1967) are not shown: they are not tabulated by \
+Sangster et al., who plot only some of them, and the paper of Peckham was not \
+available. xi is along (xi,0,0), (xi,xi,0) and \
 (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities \
 of the measured elastic constants. Shell model D gives them within \
 {100 * abs( n['sound']['shellD'] ):.1f}%, the Materials Project within \
@@ -979,6 +1053,7 @@ def main():
     plot_msd()
     plot_xs()
     plot_exfor()
+    plot_cold()
     plot_dispersion()
     summary()
     datalib()

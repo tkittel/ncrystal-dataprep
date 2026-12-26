@@ -1,6 +1,6 @@
 NCMAT v8
 #
-# Magnesium Oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
+# Magnesium oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
 #
 # Under usual conditions this phase exists from 0 to 3105K.
 #
@@ -22,10 +22,11 @@ NCMAT v8
 #
 # The VDOS curves were calculated for NCrystal on a 120x120x120 mesh from the
 # breathing shell model D of Sangster et al. [1] (Table 3: rigid Mg, O with a
-# shell that can also change its radius), fitted to the phonons measured by
-# inelastic neutron scattering at room temperature and to the measured elastic
-# and dielectric constants, at a=4.211Aa. It gives the sound velocities of the
-# measured elastic constants within 0.2%, and the longitudinal optical
+# shell that can also change its radius) at a=4.211Aa. Its parameters follow
+# from the measured elastic and dielectric constants and infrared dispersion
+# frequency, except two, fitted to the phonons measured by inelastic neutron
+# scattering at room temperature. It gives the sound velocities of the
+# measured elastic constants within 0.1%, and the longitudinal optical
 # frequencies measured by neutrons within 0.9THz. Below 3meV the curves follow
 # the E^2 law of sound waves. Their harmonic heat capacity differs from the
 # measured one [2] by +4.0% at 20K, +2.7% at 50K and +2.2% at 100K, and from

@@ -13,12 +13,18 @@
   address replaced by its entry in the NIMS Materials Data Repository (the
   Kyoto address is dead), the heat capacity and msd of the VDOS against
   measurements, measured msd. O written at 1/2,1/2,1/2 as in the CIF
-  (0,0,1/2 is the same orbit). **VDOS curves unchanged** (phonondb 2018
-  and OCLIMAX).
+  (0,0,1/2 is the same orbit). **VDOS curves unchanged** (calculated by
+  K. Ramic with Phonopy and OCLIMAX from phonondb input files of
+  2018-04-17, without the non-analytic term): Cv/Cp-1 against Barron et
+  al. +137% at 20K, +43% at 50K, +13.0% at 100K, msd at 293K 0.00488 (Mg)
+  and 0.00487 Aa^2 (O), 22% and 11% above the mean of four diffraction
+  measurements. Title "Magnesium oxide" (was "Magnesium Oxide").
 - **Proposed** (`output/MgO_sg225_Periclase.ncmat`): VDOS of the breathing
-  shell model D of Sangster, Peckham and Saunderson (1970), fitted to the
-  phonons measured by neutrons (Peckham 1967) and to the elastic and
-  dielectric constants, calculated here on a 120^3 mesh. It gives the
+  shell model D of Sangster, Peckham and Saunderson (1970), calculated on
+  a 120^3 mesh. Its parameters follow from the measured elastic and
+  dielectric constants and the infrared dispersion frequency, except two
+  fitted to the phonons measured by neutrons (Peckham 1967 and the LO
+  phonons of Sangster et al., their Table 2, N = 2). It gives the
   sound velocities of the measured elastic constants within 0.1%, the LO
   frequencies of Sangster et al. within 0.9 THz (rms 0.43), Cv/Cp-1
   against the measurements of Barron et al. (1959) of +4.1% at 10K, +4.0%
@@ -30,8 +36,13 @@
 - Total cross section below the Bragg cut-off at 293K, against NCrystal
   4.4.6: -5.9% at 0.5 nm, -4.1% at 1 nm. At 77K -2.0% and -1.2%. The
   other candidates give nearly the same (Materials Project -6.1%,
-  phonondb -4.5% at 0.5 nm and 293K). No measurement of it was found.
-- **Materials Project** (mp-1265, pheasy, `output/..._mp.ncmat`, extra
+  phonondb -4.5% at 0.5 nm and 293K). None of these measurements is in
+  EXFOR. Thiyagarajan, Crawford and Mildner (J. Appl. Cryst. 31 (1998)
+  841) measured a single crystal filter at 77 and 300K (not held, asked
+  for in `papers_wanted`). Their fit at 77K, quoted by Barker et al.
+  (2008), is 7 to 17% above all candidates from 0.5 to 1.4 nm
+  (`xs_cold.svg`), where the candidates differ by 2% at most.
+- **Materials Project** (mp-1265, PBE, pheasy, `output/..._mp.ncmat`, extra
   file): Cv/Cp-1 +4.0% at 20K, +5.2% at 50K, +3.5% at 100K, msd Mg 0.00394, O 0.00398 (ratio 1.01), C44
   shear waves 4.5% slow, no LO-TO splitting (LO up to 8.9 THz low).
 - **phonondb** (mp-1265, PBEsol, with Born charges,
@@ -45,7 +56,8 @@
   270K, confirms D: from 40 to 270K its Cv is within 2.9% of it (+2.7% at
   50K, Materials Project +5.2%, phonondb +14.0%), and below 30K 4% high
   like the Materials Project, as expected for room temperature phonons
-  (see Choice). No papers are wanted.
+  (see Choice). Thiyagarajan et al. (1998) is not held: it would not
+  decide between the candidates (see Sources).
 
 ## Review of the existing file
 
@@ -53,7 +65,7 @@
   range.
 - Structure "converted from the cif file of the entry 0000501 in the
   AMCSD" without an address, Hazen reference without title. COD 9000490 is
-  the same entry (AMCSD 0000501, 24C, a=4.211 Aa), now cited with title
+  the same entry (AMCSD 0000501, 24C, a=4.211 Aa), cited with title
   and journal. The publication has no DOI.
 - Compatible entries COD 1011117 (Wyckoff 1925, 4.211 Aa), COD 9000493
   (Hazen, 300C, 4.225 Aa) and mp-1265 are kept. COD 9005513 (Boiocchi et
@@ -65,7 +77,7 @@
   were fetched and agree as well (not added to the list).
 - Reference [3] (OCLIMAX) lists Kolesnikov as an author: Crossref for
   doi:10.1021/acs.jctc.0c00569 gives Cheng and Ramirez-Cuesta only.
-- Reference [2] (phonondb, Kyoto address) is dead. phonondb is now in the
+- Reference [2] (phonondb, Kyoto address) is dead. phonondb is in the
   NIMS Materials Data Repository (entry
   ff262e33-6acb-4d33-b084-7764a54eca35).
 - O given at 0,0,1/2 instead of the 1/2,1/2,1/2 of the CIF (same 4b
@@ -128,22 +140,61 @@
     (COD 9000500) Uiso of Mg is 0.00127 Aa^2, below the zero-point msd of
     every calculation (0.00214 or more), and another mount at 23C (COD
     9000501) gives 0.0055/0.0071, against 0.0040/0.0044 of the measurements
-    above.
+    listed first.
 - Total cross sections in EXFOR: 13761005 (Harvey and Smith 1977, ORELA,
   single crystal, per MgO), 13761004 (another crystal, same work, about
   3.40 b per atom at 1 to 50 eV, 5% below the free atom value and not
   consistent with 13761005: left out), 11026035 (Rayburn and Wollan 1965,
-  7.8(2) b per MgO at 1.44 eV). No MgO measurement below the Bragg cut-off
-  was found. EXFOR 21660021, named in the triage as a probable MgO value at
+  7.8(2) b per MgO at 1.44 eV, 8.8% above the curves, form of the sample
+  not stated in EXFOR). The same work (EXFOR 11026, Nucl. Phys. 61 (1965)
+  381, measured in 1952) gives, against the NCrystal 4.4.6 files at 293K
+  and 1.44 eV, Al2O3 15.1 b (+7.2%), Si 2.22 b (+8.7%), SiO2 9.4 b
+  (-1.4%), Mg 3.35 b (-2.3%), Al 1.45 b (+1.7%) and Fe 11.69 b (+1.3%),
+  with uncertainties of 1 to 3%, so its values scatter by -2 to +9%
+  beyond them, and its O value of 4.0(2) b comes from the pairs Mg/MgO,
+  Al/Al2O3, Si/SiO2 and Fe/Fe2O3. The single crystal of Harvey and Smith
+  agrees with the curves within 0.4% from 1 to 10 eV. Water taken up by
+  the MgO sample would also raise the value: 0.03 H per MgO adds 9%.
+  These comparisons were made once with the NCrystal 4.4.6 files and
+  `ncdataprep exfor`, not by the scripts. No MgO measurement below the
+  Bragg cut-off is in EXFOR (searched MGO, MG-O, 12-MG-OXI, 12-MG-CMP,
+  PERICLASE). EXFOR 21660021, named in the triage as a probable MgO value at
   0.51 meV, is magnesium metal: Koester, Knopf and Waschkowski, Z. Phys. A
   292 (1979) 95, Table 4, row Mg (Debye temperature 330K). It was dropped.
-- Not checked: Thiyagarajan et al. (1998), cross sections of MgO filters
-  at cold energies. Below the Bragg cut-off the coherent one-phonon
-  scattering is treated in the incoherent approximation, which dominates
-  the uncertainty there (see Choice), so it would not decide between
-  candidates that agree within 1.7%. Also not checked: Peckham (1967), the
-  measured dispersion of all branches (model D is fitted to it), and
-  Giauque and Archibald, J. Am. Chem. Soc. 59 (1937) 561,
+- P. Thiyagarajan, R. K. Crawford, D. F. R. Mildner, J. Appl. Cryst. 31
+  (1998) 841, https://doi.org/10.1107/S0021889898005858: transmission of
+  a single crystal MgO filter at 77 and 300K on a pulsed source. Not held
+  and closed (the IUCr copy is not reachable). Not asked for: the
+  candidates differ by at most 2% at 77K, so it would not decide. Barker, Mildner, Rodriguez and Thiyagarajan, J. Appl.
+  Cryst. 41 (2008) 1003, https://doi.org/10.1107/S0021889808032858 (free
+  copy at https://www.ncnr.nist.gov/programs/sans/pdf/publications/0747.pdf),
+  quote its fit at 77K in their Table 3 (Freund model, A = 2.62(24) 1/(m
+  nm), Sigma_fa = 38.4(2) 1/m, B = 1.3(1)e-3 nm^2, D = 0) with N = 5.357
+  MgO per b m and the absorption part of A, 1.88(9), in Table 2
+  (`input/barker2008_table3.csv`). They note that A is 40% above
+  absorption and suggest impurities (0.001 at% of B would do). The fit
+  is 7% (0.5 nm) to 17% (1.4 nm) above shell model D without Bragg
+  scattering at 77K, and 5 to 16% above the curves of NCrystal 4.4.6,
+  the excess growing with the wavelength like absorption. The candidates
+  differ from each other by 2% at most there at 77K, and by 6% at 293K
+  (NCrystal 4.4.6 against the others), so only the 300K data could
+  test that difference. The wavelength range of the measurement is not
+  given by Barker et al. The fit is not a measurement, so it is in the
+  README plot `xs_cold.svg` and the comment of the total cross sections,
+  not in the validation plots.
+- G. Peckham, Proc. Phys. Soc. 90 (1967) 657,
+  https://doi.org/10.1088/0370-1328/90/3/312: the measured dispersion of the
+  acoustic and transverse optical branches, two parameters of model D
+  being fitted to it and to the LO phonons. Not held. Sangster et al. show
+  some of these points only in their Fig. 2 ("certain measured points are
+  omitted"), as symbols on a scanned figure, which `fetch.digitised`
+  (curves only) can not read. So the dispersion plot shows the LO phonons
+  of Table 1 and the sound velocities of the measured elastic constants
+  only. Asking for Peckham (1967) is a decision for the maintainer: model
+  D reproduces the sound velocities within 0.1% and the LO phonons within
+  0.9 THz, so the transverse branches near the zone boundary are what it
+  would add.
+- Not checked: Giauque and Archibald, J. Am. Chem. Soc. 59 (1937) 561,
   doi:10.1021/ja01282a039, and Parks and Kelley (1926), Cp from 20 and 90K
   to room temperature (Barron et al., Fig. 2, find them within about 1%).
 
@@ -219,8 +270,8 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
 
 ### Choice
 
-- Shell model D: it is fitted to the measured phonons, elastic and
-  dielectric constants, and it is the model Sangster et al. compare with
+- Shell model D: it is set by the measured elastic and dielectric
+  constants, with two parameters fitted to the measured phonons, and it is the model Sangster et al. compare with
   the heat capacity of Barron et al. (Debye temperatures, their Fig. 4,
   good agreement). Against Barron et al. it is +4.0% at 20K, +2.7% at
   50K and +2.2% at 100K, the Materials Project +4.0%, +5.2% and +3.5%,
@@ -243,16 +294,19 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   by thermal expansion alone up to 270K, so most of the stiffening on
   cooling is explicit anharmonicity. Cp-Cv is 0.9% at 270K (Barron et al.,
   Table 2), about 1% at 298K, where D gives -1.0% against NIST-JANAF.
-- Low temperatures: phonons 1.5% harder (the Debye temperatures above)
+- Low temperatures: phonons 1.5% harder (the Debye temperatures of the
+  previous point)
   change the total cross section of D below the Bragg cut-off at 77K by
   -0.1% (scattering alone -0.4 to -0.6% from 0.5 to 1 nm), and at 293K by
   -1.5%. So one VDOS of room temperature phonons serves both, and no
   separate low temperature file is proposed.
 - Incoherent approximation: Mg and O scatter almost only coherently. Below
   the Bragg cut-off the inelastic scattering is coherent, and NCrystal
-  treats it as incoherent. That error is not known here and could exceed
-  the 1.7% spread between the candidates. A measurement below the cut-off
-  would test the approximation rather than the VDOS.
+  treats it as incoherent. That error is not known and could exceed the
+  1.7% spread between the candidates. A measurement below the cut-off
+  would test the approximation rather than the VDOS. The fit of
+  Thiyagarajan et al. at 77K is 7 to 17% above all candidates, which
+  differ by 2% at most there (see Sources).
 - msd: all candidates are within 2 to 9% of the measured mean, which is
   about the spread of the measurements (thermal diffuse scattering,
   extinction). The ratio O/Mg favours D (1.08) over the DFT candidates
@@ -269,8 +323,10 @@ file), with the Materials Project and phonondb files as extra data files:
 
 - total_xs: Harvey and Smith 1977 (EXFOR 13761005, single crystal, /2)
   and Rayburn and Wollan 1965 (EXFOR 11026035, /2), cfg "" and
-  "bragg=0", 293K. Missing: any measurement below the Bragg cut-off, and
-  at 77K. EXFOR 13761004 left out (see Sources).
+  "bragg=0", 293K. The comment explains the value of Rayburn and Wollan
+  (9% above) and gives the fit of Thiyagarajan et al. at 77K. Missing:
+  any measurement below the Bragg cut-off, and at 77K. EXFOR 13761004
+  left out (see Sources).
 - heat_capacity: Barron et al. 1959 (125 points, 9.8 to 270K) and
   NIST-JANAF Mg-008 (100 to 1500K, from Barron et al. below 270K), plot
   from 5 to 320K. Missing: measurements below 9.8K (Table 2 of Barron et
@@ -285,17 +341,19 @@ file), with the Materials Project and phonondb files as extra data files:
   velocities of the measured elastic constants (Table 4), against the
   branches of shell model D, the Materials Project and phonondb. Missing:
   the measured acoustic and transverse optical branches (Peckham 1967, not
-  tabulated in the publication held).
+  held, see Sources), said so in the comment.
 
 README plots in `results/plots/`: `structures.svg`, `vdos.svg`,
 `heatcapacity.svg` (Cv from 5 to 320K against Barron et al. and
-NIST-JANAF, with Cv/Cp-1 at the measured points), `thermo.svg`, `msd.svg`, `xs.svg` (NCrystal 4.4.6 file against the
-proposed one, 293 and 77K), `xs_exfor.svg`, `dispersion.svg`.
+NIST-JANAF, with Cv/Cp-1 at the measured points), `thermo.svg`,
+`msd.svg`, `xs.svg` (NCrystal 4.4.6 file against the proposed one, 293
+and 77K), `xs_exfor.svg`, `xs_cold.svg` (single crystal curves at 77K
+against the fit of Thiyagarajan et al., and 293K), `dispersion.svg`.
 
-If the maintainer adopts the shell model, `material.toml` needs a new
-`changelog` ("new VDOS curves from the breathing shell model D of Sangster
-et al. 1970, header updated") and `nctest_reason` ("new VDOS curves for
-release 5.0.0").
+The `changelog` of `material.toml` describes `results/`, which keeps the
+curves of NCrystal 4.4.6 until the maintainer decides. If the shell model
+is adopted, `produce.py` writes it to `results/`, and `changelog` and
+`nctest_reason` become those given in the question of `open.json`.
 
 ## Upstream errors
 
@@ -310,6 +368,8 @@ release 5.0.0").
 ## Open issues
 
 - The incoherent approximation below the Bragg cut-off (see Choice).
+- No measured cross section below the Bragg cut-off held, only the fit
+  of Thiyagarajan et al. (1998) at 77K.
 - One VDOS for all temperatures: about 1.5% too soft below 77K (Cv 4%
   high below 30K), which changes the total cross section at 77K by 0.1%.
 
