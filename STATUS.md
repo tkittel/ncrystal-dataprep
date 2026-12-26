@@ -34,8 +34,8 @@ the file is, and by the effect of anisotropic `uij`):
   the crystalline files without one. For 28 files without a material
   folder, the matching entries are in `materials/<name>/input/
   materialsproject.md` (`ncdataprep mpsearch`): their workers add them.
-  Zn (parked): mp-79 matches, to add when it is taken up again. Ba and Rb:
-  no bcc entry (see their READMEs).
+  Zn (parked): mp-79 matches, to add when it is taken up again. Ba: no bcc
+  entry (see its README). Rb cites mp-70, a distorted P1 cell.
 - Reading pilot: Al_sg225 (proposed VDOS) and Al2O3_sg167_Corundum (O
   uij and header, phonondb VDOS proposed, questions in its `open.json`)
   are done, with validation plots of the new kinds of ncrystal-datalib,
