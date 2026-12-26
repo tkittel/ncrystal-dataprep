@@ -55,7 +55,7 @@ def main():
     res['dft'] = {
         'code' : f'Quantum ESPRESSO {r.version}', 'functional' : 'PBE',
         'pseudopotential' : 'Zn_ONCV_PBE-1.2.upf (SG15)',
-        'ecutwfc_ry' : ECUT, 'smearing' : 'Methfessel-Paxton 0.02 Ry',
+        'ecutwfc_ry' : ECUT, 'smearing' : 'Marzari-Vanderbilt 0.02 Ry',
         'kgrid' : list( KGRID ), 'qgrid' : list( QGRID ),
         'cell_aa' : [ A, C ] }
     ( out / 'phonons.json' ).write_text( json.dumps( res, indent = 1 )

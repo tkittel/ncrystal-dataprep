@@ -61,7 +61,7 @@ def main():
     res['dft'] = {
         'code' : f'Quantum ESPRESSO {r.version}', 'functional' : 'PBE',
         'pseudopotential' : 'Al_ONCV_PBE-1.2.upf (SG15)',
-        'ecutwfc_ry' : ECUT, 'smearing' : 'Methfessel-Paxton 0.02 Ry',
+        'ecutwfc_ry' : ECUT, 'smearing' : 'Marzari-Vanderbilt 0.02 Ry',
         'kgrid' : list( KGRID ), 'qgrid' : list( QGRID ),
         'a_relaxed_aa' : round( float( np.linalg.norm( cell[0] ) )
                                 * 2**0.5, 5 ) }

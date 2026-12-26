@@ -90,7 +90,7 @@ while the material is parked.
 ## Own DFPT calculation
 
 `scripts/dft.py`: Quantum ESPRESSO, PBE, SG15 pseudopotential (80 Ry),
-Methfessel-Paxton smearing 0.02 Ry, 12x12x7 k-points, 6x6x4 q-grid (21
+Marzari-Vanderbilt smearing 0.02 Ry, 12x12x7 k-points, 6x6x4 q-grid (21
 irreducible q-points), at the measured cell (a=2.6648, c=4.9467 Aa), as
 PBE does not reproduce c/a of Zn. The dynamical matrices and inputs are
 kept in `output/dfpt_dyn.tar.xz`, so the analysis can be redone without

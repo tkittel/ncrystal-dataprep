@@ -72,7 +72,7 @@
   "functional": "PBE",
   "pseudopotential": "Al_ONCV_PBE-1.2.upf (SG15)",
   "ecutwfc_ry": 80.0,
-  "smearing": "Methfessel-Paxton 0.02 Ry",
+  "smearing": "Marzari-Vanderbilt 0.02 Ry",
   "kgrid": [
    16,
    16,
