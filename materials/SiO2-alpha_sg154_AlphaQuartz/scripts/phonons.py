@@ -26,11 +26,13 @@
 # P3_121) and from the force constants of the Materials Project (mp-6930,
 # VASP and pheasy, PBE): VDOS per element, and per principal axis of the
 # displacements of each site and the displacements (uij) at 293K, in the
-# setting of Antao et al. (2008).
+# setting of Antao et al. (2008), and the branches along the directions
+# measured by Strauch and Dorner (1993).
 
 import json
 
 import NCrystal as NC
+import numpy as np
 
 from ncdataprep import matutils, phonons
 
@@ -48,6 +50,35 @@ def info():
         c.set_dyninfo_debyetemp( el, 300 )
     return NC.directMultiCreate( c.create_ncmat() ).info
 
+# Directions of the measured dispersion (Strauch and Dorner 1993, Tables 1
+# to 4): (0,0,xi) to A, and along a twofold axis (the real space a axis)
+# through K to M, (2xi,-xi,0) in reciprocal lattice units (K at xi=1/3, M at
+# xi=1/2, as their q=[xi,0,0] in units of 4pi/a). The same in the cells of
+# phonondb and of the Materials Project (hexagonal, gamma=120, so that a is
+# a twofold axis in both hands).
+DIRECTIONS = { 'Gamma-A' : ( 0, 0, 1 ), 'Gamma-K-M' : ( 2, -1, 0 ) }
+
+def bands( ph ):
+    # Branches (THz) along DIRECTIONS, xi 0 to 0.5 in steps of 0.01,
+    # followed through crossings by the eigenvector overlap of neighbouring
+    # wave vectors (phonopy's band connection), and per direction the largest
+    # second difference of any branch.
+    c = np.asarray( ph.primitive.cell )
+    assert abs( np.dot( c[0], c[1] ) / np.dot( c[0], c[0] ) + 0.5 ) < 1e-3
+    xi = np.round( np.arange( 0, 0.5001, 0.01 ), 2 )
+    out = {}
+    for name, h in DIRECTIONS.items():
+        q = np.outer( xi, h )
+        ph.run_band_structure( [ q ], is_band_connection = True )
+        f = np.array( ph.band_structure.frequencies[0] )
+        out[name] = {
+            'xi' : xi.tolist(),
+            'branches' : [ [ round( float( x ), 3 ) for x in b ]
+                           for b in f.T ],
+            'max_second_difference' : round( float(
+                np.abs( np.diff( f, 2, axis = 0 ) ).max() ), 4 ) }
+    return out
+
 def main():
     inp = matutils.subdir( 'input' )
     out = matutils.subdir( 'output', create = True )
@@ -59,6 +90,9 @@ def main():
         rot, shift = phonons.match_setting( ph, info(), tol = 0.05 )
         res[key] = phonons.analyse( ph, temperature = 293.0, sites = sites,
                                     rotation = rot, shift = shift )
+        res[key]['cell'] = [ round( float( x ), 5 ) for x in
+                             np.linalg.norm( ph.unitcell.cell, axis = 1 ) ]
+        res[key]['bands'] = bands( ph )
     for key, title in ( ( 'phonondb', 'SiO2 from phonondb mp-7000 (PBEsol)' ),
                         ( 'mp', 'SiO2 from the force constants of mp-6930 '
                           '(Materials Project, pheasy)' ) ):

@@ -1,0 +1,19 @@
+{
+ "id": "hemingway1987_sio2",
+ "reference": {
+  "authors": ["B.S.Hemingway"],
+  "title": "Quartz: heat capacities from 340 to 1000 K and revised values for the thermodynamic properties",
+  "publication": "American Mineralogist 72 (1987) 273-279",
+  "year": 1987,
+  "url": "https://www.minsocam.org/ammin/AM72/AM72_273.pdf"
+ },
+ "origin": "Heat capacity of quartz (NBS SRM 1654, powder) per mol of SiO2 by differential scanning calorimetry, series 1 to 3 of Table 2 of the publication (340 to 597 K). The series at higher temperatures, up to the transition to beta-quartz at 847 K, are left out: there Cp - Cv is larger than the differences between harmonic phonon spectra.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [340.3, 350.1, 359.9, 369.6, 379.4, 389.2, 399.0, 408.8, 418.6, 428.4, 438.3, 448.3, 458.3, 468.2, 478.2, 488.1, 498.1, 508.0, 518.0, 527.9, 537.9, 546.9, 528.5, 538.4, 548.4, 558.3, 568.3, 578.2, 588.1, 597.1, 537.9, 547.8, 557.8, 567.8, 577.7, 587.7, 596.6, 587.7, 597.6, 587.7, 597.6],
+   "cp_J_per_K_mol": [48.78, 49.48, 50.24, 50.93, 51.68, 52.41, 53.06, 53.76, 54.44, 55.1, 55.72, 56.3, 56.86, 57.56, 58.28, 58.88, 59.54, 60.18, 60.93, 61.76, 62.26, 62.93, 61.83, 62.0, 62.17, 62.68, 63.46, 63.94, 64.44, 64.88, 62.03, 62.5, 62.94, 63.51, 63.96, 64.52, 65.08, 64.74, 65.19, 64.93, 65.37]
+  }
+ ]
+}

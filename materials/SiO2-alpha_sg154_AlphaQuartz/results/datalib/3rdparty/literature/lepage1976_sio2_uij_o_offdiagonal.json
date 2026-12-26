@@ -1,0 +1,33 @@
+{
+ "id": "lepage1976_sio2_uij_o_offdiagonal",
+ "reference": {
+  "authors": ["Y.Le Page", "G.Donnay"],
+  "title": "Refinement of the crystal structure of low-quartz",
+  "publication": "Acta Crystallographica B32 (1976) 2456-2459",
+  "year": 1976,
+  "doi": "10.1107/S0567740876007966"
+ },
+ "origin": "Anisotropic displacements of O in alpha-quartz (U12, U13, U23), at a position equivalent to that of the data file by a shift of c/3. X-ray diffraction on a single crystal at room temperature (taken as 293 K), as given in Table I of A. F. Wright and M. S. Lehmann, J. Solid State Chem. 36 (1981) 371.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0092]
+  },
+  {
+   "site": "O",
+   "component": "U13",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.0029]
+  },
+  {
+   "site": "O",
+   "component": "U23",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.0046]
+  }
+ ]
+}

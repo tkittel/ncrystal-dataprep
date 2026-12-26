@@ -1,0 +1,28 @@
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (printed p. 17), columns Quartz, SiO2: smoothed specific heat Cp (J/(g
+# K)) and enthalpy H-H0 (J/g) from 10 to 300K, from Anderson (1936) and
+# Westrum (1955, as in Lord and Morrow 1957). Stated accuracy at best about
+# 1% up to 20K and 0.2% above 40K.
+T (K),Cp (J/(g K)),H-H0 (J/g)
+10,0.0007,0.001
+15,.0040,.012
+20,.0113,.049
+25,.0221,.131
+30,.0353,.273
+40,.0653,.773
+50,.0969,1.583
+60,.129,2.71
+70,.162,4.17
+80,.195,5.95
+90,.228,8.07
+100,.261,10.51
+120,.325,16.37
+140,.385,23.48
+160,.441,31.75
+180,.494,41.1
+200,.543,51.5
+220,.588,62.8
+240,.631,75.0
+260,.671,88.0
+280,.709,101.8
+300,.745,116.4

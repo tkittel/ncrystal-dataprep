@@ -1,0 +1,62 @@
+{
+ "subentry": "11586002",
+ "title": "Neutron crystal spectrometer with range extended to subthermal energies",
+ "authors": [
+  "B.M.Rustad",
+  "E.Melkonian",
+  "W.W.Havens Jr",
+  "T.I.Taylor",
+  "F.T.Gould",
+  "J.A.Moore"
+ ],
+ "references": [
+  "(J,RSI,36,887,1965)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    8e-10,
+    1.4e-09,
+    1.7e-09,
+    2.5e-09,
+    3.2e-09,
+    5e-09,
+    9e-09,
+    2.7e-08,
+    5e-08,
+    1.05e-07,
+    3e-07,
+    1e-06,
+    3e-06
+   ],
+   [
+    2.2,
+    1.8,
+    1.65,
+    1.55,
+    1.35,
+    1.2,
+    1.15,
+    1.95,
+    3.15,
+    5.1,
+    7.8,
+    8.9,
+    9.4
+   ]
+  ]
+ },
+ "conditions": {
+  "status": "",
+  "facility": "crystal spectrometer",
+  "sample": "blocks of quartz cut from a single crystal."
+ }
+}

@@ -1,32 +1,8 @@
 {
- "papers_wanted": [
-  {
-   "search": "State-of-the-art high-resolution powder X-ray diffraction (HRPXRD) illustrated with Rietveld structure refinement of quartz, sodalite, tremolite, and meionite, Antao Hassan Wang Lee Toby",
-   "publication": "S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby, Can. Mineral. 46 (2008) 1501, doi:10.3749/canmin.46.5.1501 (COD 9013321)",
-   "need": "structure used and its Ueq (Si 0.0062, O 0.0109 Aa^2), taken from COD 9013321: temperature and refinement"
-  },
-  {
-   "search": "An X-ray study of the temperature dependence of the quartz structure, Kihara",
-   "publication": "K. Kihara, Eur. J. Mineral. 2 (1990) 63, doi:10.1127/ejm/2/1/0063 (COD 9005017)",
-   "need": "uij and Ueq at 298K (Si 0.0067, O 0.0126 Aa^2), quoted in the header and compared with the uij shapes, taken from COD 9005017"
-  },
-  {
-   "search": "Modulation of quartz-like GeO2 structure by Si substitution: an X-ray diffraction study of Ge1-xSixO2 (0 ≤ x < 0.2) flux-grown single crystals, Lignie Granier Armand Haines Papet",
-   "publication": "A. Lignie, D. Granier, P. Armand, J. Haines, P. Papet, J. Appl. Cryst. 45 (2012) 272, doi:10.1107/S0021889812003081 (COD 2300370)",
-   "need": "Ueq at 298K (Si 0.0069, O 0.0124 Aa^2) compared, taken from COD 2300370: is it pure SiO2 (the title covers Ge1-xSixO2 with x<0.2)?"
-  },
-  {
-   "search": "The structure of quartz at 25 and 590 C determined by neutron diffraction, Wright Lehmann",
-   "publication": "A. F. Wright, M. S. Lehmann, J. Solid State Chem. 36 (1981) 371, doi:10.1016/0022-4596(81)90449-7",
-   "need": "neutron uij of Si and O of alpha-quartz at 25 C (not in COD, only the 590 C beta-quartz entry 1100019 is): the only neutron check of the uij shapes, all COD values being X-ray",
-   "open_access": false
-  },
-  {
-   "search": "Lattice dynamics of alpha-quartz. I. Experiment, Strauch Dorner",
-   "publication": "D. Strauch, B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149, doi:10.1088/0953-8984/5/34/003",
-   "need": "measured dispersion of the acoustic and lowest optic branches (below about 20 meV), tabulated: the file has 2.1% of its modes below 9.5 meV against 3.7% for phonondb mp-7000, which decides its msd (3 to 5% below phonondb)",
-   "open_access": false
-  }
- ],
- "questions": []
+ "papers_wanted": [],
+ "questions": [
+  "The VDOS of NCrystal 4.4.6 (VASP, Phonopy and OCLIMAX) is kept and proposed with uij shapes from phonondb: its heat capacity is within -5.5 to +6% of NBS Monograph 21 from 20 to 300K and its entropy at 298.15K 1.5% below CODATA, while phonondb and the Materials Project are 19 to 29% above Cp at 20K and 4 to 6% high in entropy. Agree?",
+  "Below 15K the heat capacity of the kept VDOS is too high (+29% at 15K, +115% at 10K), as the curves start at 9.5 meV and NCrystal extrapolates them as E^2. Only an own DFPT (about half a day to a day on 4 cores) would fix this. Accept the limitation, or run the DFPT?",
+  "The force constants of the Materials Project for mp-6930 changed with the phonon document of 2026-12-24 and now give an unstable acoustic branch (198 imaginary modes, to -1.60 THz). Should refetches of Materials Project inputs of other materials be checked for such changes?"
+ ]
 }

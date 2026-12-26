@@ -1,0 +1,27 @@
+# A. F. Wright and M. S. Lehmann, J. Solid State Chem. 36 (1981) 371,
+# Table I (p. 375), room temperature (25C) columns: neutron diffraction on
+# a single crystal (this work) and the X-ray refinement of Le Page and
+# Donnay (1976) as quoted there. Same origin as Kihara (1990). Uij in Aa^2.
+# O x of this work is printed with a stray parenthesis, "(0.4136(1)".
+Parameter,This work,Le Page and Donnay (1)
+Si x,0.4701(1),0.46987(9)
+Si B,,
+Si U11,0.0056(2),0.0066(1)
+Si U22,0.0039(2),0.0051(2)
+Si U33,0.0052(2),0.0060(1)
+Si U12,1/2 U22,1/2 U22
+Si U13,1/2 U23,1/2 U23
+Si U23,-0.0006(2),-0.0003(1)
+O x,0.4136(1),0.4141(2)
+O y,0.2676(1),0.2681(2)
+O z,0.1191(1),0.1188(1)
+O U11,0.0137(2),0.0156(4)
+O U22,0.0093(2),0.0115(3)
+O U33,0.0109(1),0.0119(3)
+O U12,0.0078(1),0.0092(3)
+O U13,-0.0030(1),-0.0029(3)
+O U23,-0.0048(1),-0.0046(2)
+R %,1.9,1.6
+"a (A) (footnote, room temperature)",4.9134,4.9134
+"c (A) (footnote, room temperature)",5.4052,5.4052
+"Space group (footnote, room temperature)",P3_2 21,P3_2 21

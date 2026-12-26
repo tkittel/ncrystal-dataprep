@@ -24,39 +24,62 @@ NCMAT v8
 #    https://www.crystallography.net/cod/5000035.html
 #    https://www.materialsproject.org/materials/mp-6930
 #
-# The VDOS curves were calculated using VASP DFT[1], with Phonopy[2] and
-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
-# start at 9.5meV, below which NCrystal extrapolates them as E^2. The mean
-# squared displacements at 293K are 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while
-# single-crystal X-ray diffraction [4] gives Ueq of 0.0067Aa^2 and 0.0126Aa^2
-# at 298K, and the measured entropy [5] implies phonon energies within 4% of
-# the curves from 100 to 800K.
+# The VDOS curves were calculated using VASP DFT [1], with Phonopy [2] and
+# OCLIMAX [3] software by Kemal Ramic from ESS Spallation Physics group. They
+# start at 9.5meV, below which NCrystal extrapolates them as E^2. Their
+# harmonic heat capacity is within -5% to +6% of the measured one [4] from 20
+# to 300K, but 29% above it at 15K and 115% above it at 10K, where the
+# extrapolation gives too many low energy phonons. Their entropy at 298.15K is
+# 1.5% below the measured one [5]. The mean squared displacements at 293K are
+# 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while single crystal diffraction at room
+# temperature gives 0.0051 to 0.0078Aa^2 (Si) and 0.0104 to 0.0134Aa^2 (O),
+# with 0.0067Aa^2 and 0.0126Aa^2 by X-rays corrected for thermal diffuse
+# scattering at 298K [6].
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy [2] for 293K, from the PBEsol phonon calculation of mp-7000 (the
+# other hand, P3_121, inverted) in phonondb [7]. The spread of their principal
+# values over the mean is 0.39 (Si) and 1.10 (O), against 0.36 and 0.99 by
+# X-ray diffraction at 298K [6]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+# NCrystal treats inelastic scattering in the incoherent approximation, which
+# is poor for a single crystal of quartz, a coherent scatterer: without Bragg
+# scattering (bragg=0), the total cross section of single crystals measured by
+# Rustad et al. [8] is within -6% to +11% of the calculated one from 1meV to
+# 0.3eV, that of Harvey and Smith [9] 5% to 20% above it from 1.5meV to 0.3eV
+# (after removing its offset of 3.7% above the free cross section at 3 to
+# 100eV).
 #
 # References:
 #  [1]: Kresse, G. and Furthmuller, J., "Efficient iterative schemes for ab
 #       initio total-energy calculations using a plane-wave basis set",
 #       Physical Review B 54 (1996) 11169,
 #       https://doi.org/10.1103/PhysRevB.54.11169
-#  [2]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
-#  [4]: Kihara, K., "An X-ray study of the temperature dependence of the
+#  [4]: Corruccini, R. J. and Gniewek, J. J., "Specific heats and enthalpies
+#       of technical solids at low temperatures", NBS Monograph 21 (1960),
+#       Table 4, https://doi.org/10.6028/NBS.MONO.21
+#  [5]: CODATA (1976), 41.46(20)J/(K mol), as given by Hemingway, B. S.,
+#       "Quartz: heat capacities from 340 to 1000 K and revised values for
+#       the thermodynamic properties", American Mineralogist 72 (1987) 273
+#  [6]: Kihara, K., "An X-ray study of the temperature dependence of the
 #       quartz structure", European Journal of Mineralogy 2 (1990) 63,
 #       https://doi.org/10.1127/ejm/2/1/0063
-#  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
-#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-037,
-#       https://doi.org/10.18434/T42S31
-#  [6]: Kyoto University database of phonon calculations (phonondb), SiO2
-#       (mp-7000):
-#     https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
-#
-# The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy for 293K, from the PBEsol phonon calculation of mp-7000 (the other
-# hand, P3_121, inverted) in phonondb [6]. Only the shapes are used, the
-# magnitudes of the displacements follow from the VDOS curves.
+#  [7]: phonondb of A. Togo, SiO2 (mp-7000):
+#       https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
+#  [8]: Rustad, B. M., Melkonian, E., Havens Jr., W. W., Taylor, T. I.,
+#       Gould, F. T. and Moore, J. A., "Neutron crystal spectrometer with
+#       range extended to subthermal energies", Review of Scientific
+#       Instruments 36 (1965) 887, https://doi.org/10.1063/1.1719779, EXFOR
+#       11586002
+#  [9]: Harvey, J. A. and Smith, H., ORELA (1998), EXFOR 14225002
 #
 @CELL
   lengths 4.913437 !! 5.405118

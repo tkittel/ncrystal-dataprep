@@ -2,141 +2,364 @@
 
 ## Summary
 
+What changed against the file of NCrystal 4.4.6 (`results/` and the
+proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
+
 - **Structure unchanged** (Antao et al. 2008, COD 9013321, X-ray powder:
-  a=4.9134, c=5.4051 Aa), now written with the representative positions
-  of the CIF file (Si .47 0 2/3 instead of the equivalent 0 .47 1/3).
-- **uij added** for both sites (Si anisotropy 0.39, O 1.10), shapes at
-  293K from phonondb (mp-7000, PBEsol, the other hand P3_121, inverted).
-  They agree with the measured ones (Kihara 1990). Mean difference of the
-  Bragg cross sections to the CIF file 0.37% (old file 0.62%).
-- **Header**: phase range corrected ("0 to 850K" -> 0 to 847K, NIST-JANAF),
-  COD 2100188 dropped from the compatible entries, COD 9005017, 9000775,
-  2300370 and mp-6930 added, all five Antao authors, Kresse and
-  Furthmuller reference completed, OCLIMAX authors fixed, a note on how
-  the VDOS curves compare with measurements.
-- **VDOS curves unchanged**: they are good. msd 0.0061 (Si) and 0.0119
-  (O) Aa^2 at 293K against Ueq 0.0067 and 0.0126 (Kihara, 298K), and the
-  JANAF entropy implies phonon energies within -0.3 to -3.8% of the curves
-  from 100 to 800K (the deviation grows towards the transition, where
-  quartz is strongly anharmonic).
-- **Nothing proposed**: phonondb and Materials Project curves are no
-  better (+1 to +3%, the other sign).
+  a=4.9134, c=5.4051 Aa), written with the representative positions of
+  the CIF file (Si .47 0 2/3 instead of the equivalent 0 .47 1/3, O
+  .4146 .2678 .78543).
+- **uij added** for both sites: shapes at 293K from phonondb (mp-7000,
+  PBEsol, the other hand P3_121, inverted), magnitudes from the VDOS.
+  Anisotropy 0.39 (Si) and 1.10 (O), against 0.29 to 0.36 and 0.98 to 1.09
+  measured by Kihara (1990) from 298 to 838K. Without Bragg scattering the
+  cross section drops by 0.2 to 2% below 0.3 eV (orientation averaged
+  Debye-Waller factor). Bragg cross sections change by up to 0.05
+  barn/atom (rms 1.3%).
+- **VDOS curves unchanged** (VASP, Phonopy and OCLIMAX, K. Ramic). They
+  beat phonondb and the Materials Project on the heat capacity (-5.5 to
+  +6% from 20 to 300K, against +1 to +29% and +1 to +19%) and the entropy
+  (-1.5%, against +5.5% and +4.3%). Their msd are 8% (Si) and 5% (O)
+  below Kihara (1990) at 298K, within the spread of the room temperature
+  refinements. Below 15K their heat capacity is too high (+29% at 15K,
+  +115% at 10K): the curves start at 9.5 meV, and the E^2 extrapolation
+  below gives too many low energy phonons.
+- **Header**: phase range 0 to 847K (was 850K, NIST-JANAF O-037), COD
+  2100188 removed from the compatible entries (quartz refined along as a
+  side phase in a paper on aragonite), COD 9005017, 9000775, 2300370 and
+  mp-6930 added, all five Antao authors, references completed (Kresse and
+  Furthmuller, Togo and Tanaka, OCLIMAX has two authors, not three), the
+  heat capacity, entropy, msd and uij against measurements, and the limit
+  of the incoherent approximation for single crystals with numbers.
+- **New validation data**: single crystal total cross sections (Harvey
+  and Smith, ORELA, Rustad et al. 1965), free and epithermal cross
+  sections (Waschkowski and Koester 1976, Rayburn and Wollan 1965,
+  vitreous silica of Blostein and Dawidowski as extra), Cp from 10 to
+  300K (NBS Monograph 21) and 340 to 597K (Hemingway 1987), S(298.15K)
+  (CODATA as given by Hemingway), msd and uij from 298 to 838K (Kihara
+  1990) and at room temperature (Wright and Lehmann 1981, Le Page and
+  Donnay 1976, Levien et al. 1980, Lignie et al. 2012), and the measured
+  dispersion at 20K (Strauch and Dorner 1993) against the branches of
+  phonondb and the Materials Project.
+- **Not proposed**: phonondb (mp-7000) and the Materials Project
+  (mp-6930), as extra data files on the validation page.
 
 ## Review of the existing file
 
 | Source | a, c [Aa] | V [Aa^3] | Density | Si-O [Aa] | Bragg, mean diff. to COD 9013321 |
 | --- | --- | --- | --- | --- | --- |
-| COD 9013321 (Antao 2008, X-ray powder), old file | 4.9134 5.4051 | 113.01 | 2.6486 | 1.605-1.611 | |
+| COD 9013321 (Antao 2008, X-ray powder), file of NCrystal 4.4.6 | 4.9134 5.4051 | 113.01 | 2.6486 | 1.605-1.611 | 0.62% (no uij) |
 | COD 9005017 (Kihara 1990, X-ray, 298K) | 4.9137 5.4047 | 113.01 | 2.6486 | 1.605-1.613 | 0.34% |
 | COD 9000775 (Levien et al. 1980, X-ray, 1 atm) | 4.916 5.4054 | 113.13 | 2.6457 | 1.605-1.614 | 0.21% |
 | COD 2300370 (Lignie et al. 2012, X-ray, 298K) | 4.9164 5.4084 | 113.21 | 2.6439 | 1.607-1.613 | 0.45% |
 | COD 5000035 (Will et al. 1988, synchrotron powder) | 4.9124 5.4039 | 112.93 | 2.6504 | 1.605-1.611 | 0.64% |
 | COD 2100188 (Caspi et al. 2005) | 4.9143 5.4058 | 113.06 | 2.6474 | 1.601-1.605 | 1.07% |
 | mp-6930 (relaxed) | 4.9166 5.4316 | 113.71 | 2.6324 | 1.611-1.616 | 0.72% |
-| new file | 4.9134 5.4051 | 113.01 | 2.6486 | 1.605-1.611 | 0.37% (0.62% old file, no uij) |
+| file with uij | 4.9134 5.4051 | 113.01 | 2.6486 | 1.605-1.611 | 0.37% |
 
 All room temperature refinements agree within 0.2% in volume, so the
-structure is kept. COD 2100188 (listed as compatible) is from a paper on
-aragonite ("On the structure of aragonite"). Its Si-O distances are 0.3%
-short and it deviates most, so it is dropped. COD 9005017 and 9000775 use
-an origin shifted by c/3. NCrystal loads them in permissive mode for the
-comparison (`plots.bragg_from_cif(..., permissive=True)`).
+structure is kept. COD 2100188 (listed as compatible in NCrystal 4.4.6)
+is quartz refined along with aragonite in Caspi et al., "On the structure
+of aragonite", with Si-O 0.3% short. It deviates most and is removed. COD
+9005017 and 9000775 use an origin shifted by c/3 and are loaded in
+permissive mode for the comparison.
 
-Review finding, checked: the phase range was wrong. NIST-JANAF (table
-O-037) has the alpha-beta transition at 847K.
+Left out of the displacement comparisons:
+
+- COD 9011493 (Glinnemann et al. 1992, Z. Kristallogr. 198, P3_121, in a
+  pressure cell at room pressure): Ueq of Si 0.0044 Aa^2, 35% below
+  Kihara.
+- COD 9013321 (Antao et al. 2008, the structure used): powder data, no
+  temperature stated, and U23 of Si +0.00055 Aa^2, the opposite sign to
+  all single crystal refinements.
+- COD 5000035 (Will et al. 1988): no displacements.
+- COD 2100188: a side phase.
+
+The phase range was wrong: NIST-JANAF (table O-037) has the alpha-beta
+transition at 847K.
 
 ## Sources
 
-- COD 9013321: S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby,
-  Can. Mineral. 46, 1501 (2008). Structure used. Uiso Si 0.0062, O 0.0109
-  Aa^2 (Ueq from its uij 0.0064, 0.0110).
-- COD 9005017: K. Kihara, Eur. J. Mineral. 2, 63 (1990), single crystal at
-  298K. Ueq Si 0.0067, O 0.0126 Aa^2.
-- COD 9000775: L. Levien, C. T. Prewitt, D. J. Weidner, Am. Mineral. 65,
-  920 (1980).
-- COD 2300370: A. Lignie et al., J. Appl. Cryst. 45, 272 (2012), SiO2 end
-  member at 298K. Ueq Si 0.0069, O 0.0124 Aa^2.
-- COD 5000035: G. Will, M. Bellotto, W. Parrish, M. Hart, J. Appl. Cryst.
-  21, 182 (1988).
-- COD 2100188: E. N. Caspi et al., Acta Cryst. B 61, 129 (2005),
-  https://doi.org/10.1107/S0108768105005240.
-- mp-6930 (CC BY 4.0): CIF, and force constants (pheasy, PBE): msd Si
-  0.0066, O 0.0129 Aa^2 at 293K. Not fully stable: imaginary modes down
-  to -0.30 THz near Gamma on meshes of 16 and finer, and with these
-  excluded and a Debye patch below the msd is Si 0.0064, O 0.0127.
-- phonondb mp-7000 (A. Togo, PBEsol, CC BY 4.0, P3_121):
+- COD 9013321 (structure used), 9005017, 9000775, 2300370, 5000035 and
+  2100188, compared (`structures.svg`).
+- phonondb mp-7000 (A. Togo, PBEsol, CC BY 4.0, P3_121, with Born
+  charges),
   https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d.
   Mesh 19x19x15, 12 slightly imaginary modes (lowest -0.43 THz). Mapped
-  onto the P3_221 setting of the file with `phonons.match_setting`
-  (inversion). msd Si 0.0062, O 0.0124 Aa^2 at 293K.
-- NIST-JANAF table O-037 (quartz): Cp and S.
+  onto the P3_221 setting of the file by inversion. Gives the uij shapes,
+  and a candidate VDOS.
+- Materials Project mp-6930 (PBE, pheasy force constants, CC BY 4.0, no
+  Born charges), CIF and force constants. The phonon document was updated
+  on 2026-12-24. The force constants retrieved on 2026-12-26 differ from
+  those retrieved on 2026-12-13 (rms 0.017, largest 0.28 eV/Aa^2, two
+  fetches agree exactly), and now give an unstable in-plane acoustic
+  branch: 198 imaginary modes on 19x19x15 (lowest -1.60 THz, e.g. -1.52
+  THz at (0.1,0,0)), against none before. The current ones are used, with
+  the imaginary modes left out of the VDOS. The earlier ones had the
+  lowest branch along Gamma-A 27 to 34% above the data of Strauch and
+  Dorner from xi=0.2 to 0.4, the current ones 14 to 17%. Other materials
+  with inputs from the Materials Project could change in the same way on
+  a refetch.
+- NIST-JANAF table O-037 (quartz): Cp and S, an evaluation, shown in
+  `thermo.svg` only.
+- Tables transcribed from the publications (`input/*.csv`, each checked
+  against the page): Kihara (1990) Tables 1 and 3, Wright and Lehmann
+  (1981) Table I, Levien et al. (1980) Table 3, NBS Monograph 21 Table 4
+  (quartz column), Hemingway (1987) Table 2, Strauch and Dorner (1993)
+  Tables 1 to 4. The sign of b23 of Si at 773K in Kihara's Table 3 is
+  faint on the page: -2(2), as in COD 9005022 of the same refinement.
+- EXFOR 14225002, 11586002, 20603002, 11026013 and 31503002.
+- Used as quoted only: Le Page and Donnay (1976), uij at room temperature
+  as given in Table I of Wright and Lehmann (1981). The measured heat
+  capacities behind NBS Monograph 21 (C. T. Anderson 1936, E. F. Westrum
+  1955 as given by R. C. Lord and J. C. Morrow 1957) were not checked: the
+  smoothed values of the compilation are used.
 
 ## Structure
 
 ![Structures compared](results/plots/structures.svg)
 
-**uij** (Aa^2, CIF convention, U11 U22 U33 U12 U13 U23), from phonopy at
-293K, against Kihara 1990:
+uij (Aa^2, CIF convention, U11 U22 U33 U12 U13 U23) of the file (phonondb
+at 293K, scaled to the msd of the VDOS in the validation plots) and
+measured. Kihara, Wright and Lehmann and Levien et al. use the same
+representative sites as the file (their origin shifted by c/3).
 
-| Site | phonondb | Kihara 1990 (298K) | Anisotropy |
+| Site | Source | uij | Anisotropy |
 | --- | --- | --- | --- |
-| Si (3a, .2.) | 0.00674 0.00494 0.00627 0.00247 -0.00010 -0.00020 | 0.00734 0.00560 0.00666 0.00280 -0.00017 -0.00035 | 0.39 |
-| O (6c, 1) | 0.01619 0.01171 0.01255 0.00949 -0.00337 -0.00526 | 0.01642 0.01193 0.01258 0.00936 -0.00303 -0.00478 | 1.10 |
+| Si | phonondb, 293K | 0.00674 0.00494 0.00627 0.00247 -0.00010 -0.00020 | 0.39 |
+| Si | Kihara 1990, X-rays, 298K | 0.00734 0.00560 0.00666 0.00280 -0.00017 -0.00035 | 0.36 |
+| Si | Wright and Lehmann 1981, neutrons, 298K | 0.0056 0.0039 0.0052 0.00195 -0.0003 -0.0006 | 0.49 |
+| Si | Le Page and Donnay 1976, X-rays | 0.0066 0.0051 0.0060 0.00255 -0.00015 -0.0003 | 0.35 |
+| Si | Levien et al. 1980, X-rays | 0.00854 0.00716 0.00725 0.00358 -0.00001 -0.00002 | 0.24 |
+| Si | Lignie et al. 2012, X-rays, 298K | 0.00752 0.00582 0.0068 0.00291 -0.00008 -0.00015 | 0.33 |
+| O | phonondb, 293K | 0.01619 0.01171 0.01255 0.00949 -0.00337 -0.00526 | 1.10 |
+| O | Kihara 1990, X-rays, 298K | 0.01642 0.01193 0.01258 0.00936 -0.00303 -0.00478 | 0.99 |
+| O | Wright and Lehmann 1981, neutrons, 298K | 0.0137 0.0093 0.0109 0.0078 -0.0030 -0.0048 | 1.18 |
+| O | Le Page and Donnay 1976, X-rays | 0.0156 0.0115 0.0119 0.0092 -0.0029 -0.0046 | 1.03 |
+| O | Levien et al. 1980, X-rays | 0.01745 0.01322 0.01229 0.00973 -0.00291 -0.00408 | 0.84 |
+| O | Lignie et al. 2012, X-rays, 298K | 0.0162 0.0118 0.0125 0.0094 -0.0029 -0.0044 | 0.97 |
 
-`compare.check_uij` (d>0.5 Aa, 1869 hkl) agrees to 5e-13. With U13 and
-U23 of O negated (the other hand) the deviation is 230.
+Kihara's b^ij (x1e4) and Levien's beta_ij were converted with U_ij =
+beta_ij / (2 pi^2 a*_i a*_j), which reproduces COD 9005017 and 9005022.
+`compare.check_uij` (1806 hkl, d>0.5 Aa) agrees to 1e-13. With U13 and
+U23 of O negated (the other hand) the deviation of F^2 is 6.2.
+
+![Bragg cross sections with other uij](results/plots/uij.svg)
+
+With the uij shapes of Kihara or of Wright and Lehmann instead of those
+of phonondb the Bragg cross section changes by at most 0.01 barn/atom
+(rms 0.15%), without uij by up to 0.05 barn/atom (rms 1.3%).
 
 ## Dynamics
 
-| | old file | phonondb | MP | measured |
-| --- | --- | --- | --- | --- |
-| msd Si at 293K [Aa^2] | 0.0061 | 0.0062 | 0.0066 | 0.0067 (Kihara), 0.0069 (Lignie), 0.0064 (Antao) |
-| msd O at 293K [Aa^2] | 0.0119 | 0.0124 | 0.0129 | 0.0126 (Kihara), 0.0124 (Lignie), 0.0110 (Antao) |
-| mean energy Si, O [meV] | 75.1, 68.7 | 73.6, 65.3 | 73.6, 65.4 | |
-| phonon energies from S, 100-800K | -0.3 to -3.8% | +1.3 to +3.0% | +1.1 to +2.9% | |
+### Candidates
+
+- The VDOS of the file (VASP, Phonopy and OCLIMAX, K. Ramic), from 9.5
+  meV.
+- phonondb mp-7000 (`output/..._phonondb.ncmat`).
+- Materials Project mp-6930 (`output/..._mp.ncmat`).
+- Force constants fitted to the measured dispersion (BvK): not
+  applicable, `bvk.py` handles monatomic cubic crystals only, and quartz
+  has 9 atoms and 27 branches.
+- No measured phonon spectrum of quartz in numerical form was found.
 
 ![VDOS](results/plots/vdos.svg)
 
-![Heat capacity and entropy](results/plots/thermo.svg)
+### Against the measurements
+
+At 293K unless stated, per atom:
+
+| | file | phonondb | Materials Project |
+| --- | --- | --- | --- |
+| Harvey and Smith / curve (bragg=0), 1.5-4 meV | 1.248 | 1.182 | 1.197 |
+| same, 4-10 meV | 1.185 | 1.145 | 1.159 |
+| same, 10-30 meV | 1.213 | 1.173 | 1.195 |
+| same, 30-100 meV | 1.100 | 1.063 | 1.083 |
+| same, 0.1-0.3 eV | 1.088 | 1.067 | 1.079 |
+| same, 3-100 eV | 1.037 | 1.037 | 1.037 |
+| Rustad et al. / curve (bragg=0), 1.5-4 meV | 1.064 | 1.007 | 1.020 |
+| same, 4-10 meV | 0.976 | 0.942 | 0.954 |
+| same, 10-30 meV | 0.943 | 0.909 | 0.928 |
+| same, 30-100 meV | 0.979 | 0.945 | 0.963 |
+| same, 0.1-0.3 eV | 0.990 | 0.965 | 0.978 |
+| Waschkowski and Koester / curve, 1.26 and 5.19 eV | 1.008 | 1.008 | 1.008 |
+| Rayburn and Wollan / curve, 1.44 eV | 0.986 | 0.986 | 0.986 |
+| msd Si [Aa^2] (Kihara 298K: 0.00673) | 0.00611 | 0.00628 | 0.00602 |
+| msd O [Aa^2] (Kihara 298K: 0.01263) | 0.01187 | 0.01248 | 0.01226 |
+| Kihara / curve - 1 at 298K, Si and O | +8%, +5% | +5%, 0% | +10%, +2% |
+| Kihara / curve - 1 at 597K, Si and O | +6%, +6% | +3%, +1% | +8%, +3% |
+| Kihara / curve - 1 at 838K, Si and O | +23%, +37% | +19%, +30% | +25%, +32% |
+| Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +46% | +50% |
+| same, 15K | +29% | +35% | +27% |
+| same, 20K | +6.2% | +29% | +19% |
+| same, 30K | -4.2% | +19.5% | +11.9% |
+| same, 50K | -4.7% | +11.8% | +7.7% |
+| same, 100K | -1.3% | +7.4% | +6.2% |
+| same, 200K | -1.2% | +3.3% | +2.9% |
+| same, 300K | -2.0% | +1.0% | +0.8% |
+| Cv/Cp - 1, Hemingway, 340 to 597K | -1.8 to -4.6% | +0.2 to -3.6% | +0.1 to -3.6% |
+| S(298.15K) [J/(K mol SiO2)] (CODATA 41.46(20)) | 40.82 (-1.5%) | 43.72 (+5.5%) | 43.25 (+4.3%) |
+| dispersion, f/f_calc - 1, mean and rms (234 points) | | +2.9%, 5.9% | +2.0%, 5.7% |
+| lowest branch at A [THz] (measured 1.90) | | 1.37 | 1.81 |
+| lowest branch along Gamma-A, xi=0.1 to 0.4 | | -11 to -23% | +2 to +17% |
+| imaginary modes, 19x19x15 | | 12 (to -0.43 THz) | 198 (to -1.60 THz) |
+
+The force constants behind the VDOS of the file are not available, so
+its dispersion can not be compared.
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+Cp - Cv = T V beta^2 K_T, with V and the volume expansion beta from the
+cells of Kihara (1990, Table 1) and K_T = 37.1 GPa (acoustic value given
+by Levien et al. 1980), is 0.77% of Cp at 298K, 1.15% at 400K, 1.58% at
+500K and 2.43% at 600K. From 500K it exceeds the spread of the
+candidates (1.4% at 500K), and all of them fall 1.5 to 5% below
+Hemingway's data as the heat capacity rises towards the transition.
+
+![Heat capacity and entropy against NIST-JANAF](results/plots/thermo.svg)
 
 ![msd](results/plots/msd.svg)
 
-The old curves (VASP, Phonopy and OCLIMAX) start at 9.5 meV, below which
-NCrystal extrapolates them as E^2. They are slightly stiffer than the
-measured entropy implies, and the phonondb and MP curves slightly softer,
-by similar amounts. The msd of all three are within 10% of the X-ray Ueq.
-No reason to change the curves. `output/` has data files with the
-phonondb and MP curves, for the comparisons only.
+At room temperature the single crystal refinements spread from 0.0051 to
+0.0078 Aa^2 (Si) and 0.0104 to 0.0134 Aa^2 (O). The neutron values of
+Wright and Lehmann are lowest (strong extinction, corrected, and no
+correction for thermal diffuse scattering), those of Levien et al.
+highest. Kihara corrected for thermal diffuse scattering. The rise of
+Kihara's values above 700K is anharmonic (the alpha-beta transition at
+847K), which no harmonic curve follows.
+
+![Dispersion](results/plots/dispersion.svg)
+
+Measured points are matched to the nearest calculated branch at the same
+xi (optimistic, as a point can be matched to the wrong branch). The
+optical modes at Gamma: measured 3.84 (E), 6.21, 6.53 and 7.95 (E) THz,
+phonondb 3.60, 5.76 and 7.44, the Materials Project 4.23, 4.92 and 7.32
+THz.
+
+### Choice
+
+The VDOS of the file is kept and proposed with the uij of phonondb.
+
+- Cross sections: the three candidates agree within 6% without Bragg
+  scattering, and within 0.5% with it above 1 eV. The single crystal
+  data do not tell them apart: Harvey and Smith are 5 to 20% above all
+  of them below 0.3 eV once their offset of 3.7% at 3 to 100 eV is
+  removed, Rustad et al. are within -9 to +6% of all three. The two
+  measurements differ from each other by up to 25%. NCrystal treats
+  inelastic scattering in the incoherent approximation, which for a
+  coherent scatterer like quartz misses the coherent one phonon
+  scattering of a single crystal, so differences of 10 to 20% are
+  expected.
+- msd: all three are within the spread of the measurements (0 to 9%
+  below Kihara at 298K).
+- Heat capacity and entropy decide: phonondb and the Materials Project
+  are 8 to 29% above Cp from 20 to 50K and their entropies 4 to 6% high.
+  Their lowest phonons are too soft (the lowest branch of phonondb along
+  Gamma-A is 11 to 28% low) or unstable (the Materials Project). The file
+  is within -5.5 to +6% from 20 to 300K and 1.5% low in entropy.
+- Against the file: Cv above Cp at 10 and 15K (+115%, +29%), from the
+  E^2 extrapolation below 9.5 meV, and 4 to 5.5% below Cp from 30 to 50K.
+
+A DFPT calculation of our own (LDA at the measured cell, as for MgF2)
+could give a VDOS from 0 meV with a matching dispersion, about half a day
+to a day on 4 cores. It was not run: it would mainly fix the heat
+capacity below 20K, which matters little for neutron scattering, and the
+cross sections of single crystals are limited by the incoherent
+approximation, not by the VDOS.
 
 ## Validation
 
-No measured total cross sections compared. Old and new file at 293.15
-and 77K:
+`results/datalib/validation/SiO2-alpha_sg154_AlphaQuartz.toml`, for the
+proposed file, with phonondb and the Materials Project as extra data
+files:
 
-![Cross sections](results/plots/xs.svg)
+- total_xs, single crystals (bragg=0): Harvey and Smith (ORELA, EXFOR
+  14225002, sample named Si2O3 in EXFOR, no temperature stated) and Rustad
+  et al. 1965 (11586002), 1 meV to 10 eV. No measurement of a single
+  crystal at other temperatures was found.
+- total_xs, epithermal: Waschkowski and Koester 1976 (20603002, 1.26 and
+  5.19 eV), Rayburn and Wollan 1965 (11026013, 1.44 eV), vitreous silica
+  (Blostein and Dawidowski, 31503002) extra. No measurement on quartz
+  powder was found, so the Bragg edges are not tested.
+- heat_capacity: NBS Monograph 21 (10 to 300K) and Hemingway 1987 (340 to
+  597K, series 1 to 3), xmax 500K where Cp - Cv exceeds the spread of the
+  candidates. No values below 10K.
+- entropy: CODATA S(298.15K) as given by Hemingway, one point.
+- msd of Si and of O: Kihara (298 to 838K), Wright and Lehmann, Levien et
+  al., Lignie et al. (room temperature), Le Page and Donnay extra. No
+  refinement below 298K was found.
+- uij of Si (U11, U22, U33, U23, `max_shown` 8), of O split into diagonal
+  and off-diagonal: Kihara, the others extra.
+- vdos: no measured spectrum (`no_data_reason`).
+- dispersion: Strauch and Dorner 1993 (20K, Gamma-A and Gamma-K-M) against
+  the branches of phonondb and the Materials Project. The 14 T2 branches
+  along Gamma-K-M are not seen in the measurement.
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity and the phonondb VDOS curves.
+![Cross sections against EXFOR](results/plots/xs_exfor.svg)
+
+![Cross sections at 293.15 and 77K](results/plots/xs.svg)
+
+## Upstream errors
+
+- Wright and Lehmann (1981), Table I: x of O ("This work") printed
+  "(0.4136(1)", a stray parenthesis, for 0.4136(1).
+- EXFOR 14225002: the sample is given as "Si2O3 single crystal" (quartz,
+  SiO2). Its cross section is 3.7% above NCrystal from 3 to 100 eV, where
+  the precise value of Waschkowski and Koester (EXFOR 20603002) is 0.8%
+  above NCrystal: a normalisation offset of about 3%.
+- EXFOR 11026013: author given as "E.O.Wollen" (E. O. Wollan).
+- Materials Project mp-6930: the force constants of the phonon document
+  updated on 2026-12-24 give an unstable acoustic branch (198 imaginary
+  modes on 19x19x15, to -1.60 THz), those of the earlier document none.
 
 ## Open issues
 
-None.
+- The VDOS of the file starts at 9.5 meV, and the E^2 extrapolation
+  below gives Cv 29% above Cp at 15K and 115% at 10K. Only an own DFPT
+  would fix this (see Choice).
+- The single crystal cross sections (Harvey and Smith, Rustad et al.)
+  differ from each other by up to 25%, and from the curves by up to 20%,
+  from the incoherent approximation.
 
 ## References
 
 - S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby, Can. Mineral.
-  46, 1501 (2008), https://doi.org/10.3749/canmin.46.5.1501, COD 9013321.
-- K. Kihara, Eur. J. Mineral. 2, 63 (1990),
+  46 (2008) 1501, https://doi.org/10.3749/canmin.46.5.1501, COD 9013321.
+- K. Kihara, Eur. J. Mineral. 2 (1990) 63,
   https://doi.org/10.1127/ejm/2/1/0063, COD 9005017.
-- L. Levien, C. T. Prewitt, D. J. Weidner, Am. Mineral. 65, 920 (1980),
-  COD 9000775.
+- A. F. Wright, M. S. Lehmann, J. Solid State Chem. 36 (1981) 371,
+  https://doi.org/10.1016/0022-4596(81)90449-7
+- Y. Le Page, G. Donnay, Acta Cryst. B 32 (1976) 2456,
+  https://doi.org/10.1107/S0567740876007966 (as quoted by Wright and
+  Lehmann).
+- L. Levien, C. T. Prewitt, D. J. Weidner, Am. Mineral. 65 (1980) 920,
+  https://www.minsocam.org/ammin/AM65/AM65_920.pdf, COD 9000775.
 - A. Lignie, D. Granier, P. Armand, J. Haines, P. Papet, J. Appl. Cryst.
-  45, 272 (2012), https://doi.org/10.1107/S0021889812003081, COD 2300370.
-- G. Will, M. Bellotto, W. Parrish, M. Hart, J. Appl. Cryst. 21, 182
-  (1988), https://doi.org/10.1107/S0021889887011567, COD 5000035.
+  45 (2012) 272, https://doi.org/10.1107/S0021889812003081, COD 2300370.
+- G. Will, M. Bellotto, W. Parrish, M. Hart, J. Appl. Cryst. 21 (1988)
+  182, https://doi.org/10.1107/S0021889887011567, COD 5000035.
+- E. N. Caspi, B. Pokroy, P. L. Lee, J. P. Quintana, E. Zolotoyabko, Acta
+  Cryst. B 61 (2005) 129, https://doi.org/10.1107/S0108768105005240, COD
+  2100188.
+- R. J. Corruccini, J. J. Gniewek, NBS Monograph 21 (1960),
+  https://doi.org/10.6028/NBS.MONO.21
+- B. S. Hemingway, Am. Mineral. 72 (1987) 273,
+  https://www.minsocam.org/ammin/AM72/AM72_273.pdf
+- D. Strauch, B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149,
+  https://doi.org/10.1088/0953-8984/5/34/003
+- B. M. Rustad, E. Melkonian, W. W. Havens, T. I. Taylor, F. T. Gould, J.
+  A. Moore, Rev. Sci. Instrum. 36 (1965) 887,
+  https://doi.org/10.1063/1.1719779, EXFOR 11586002.
+- J. A. Harvey, H. Smith, ORELA (1998), EXFOR 14225002.
+- W. Waschkowski, L. Koester, Z. Naturforsch. A 31 (1976) 115, EXFOR
+  20603002.
+- L. A. Rayburn, E. O. Wollan, Nucl. Phys. 61 (1965) 381, EXFOR 11026013.
+- J. J. Blostein, J. Dawidowski (1999), EXFOR 31503002.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-037.
 - A. Togo, phonondb, mp-7000,
   https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
-- Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
-  (2020), https://doi.org/10.1021/acs.jctc.0c00569
+- A. Jain et al., APL Mater. 1 (2013) 011002,
+  https://doi.org/10.1063/1.4812323, mp-6930.
+- Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
+  5212, https://doi.org/10.1021/acs.jctc.0c00569

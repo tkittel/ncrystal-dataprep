@@ -1,0 +1,19 @@
+{
+ "id": "corruccini1960_sio2",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Heat capacity of quartz (SiO2) per mol of SiO2 from 10 to 300 K, smoothed values of Table 4 of the publication (J/(g K), multiplied by 60.0843 g/mol) from the measurements of C. T. Anderson (1936) and of E. F. Westrum (1955, as given by R. C. Lord and J. C. Morrow, 1957). Stated accuracy at best about 1% up to 20 K and 0.2% above 40 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "cp_J_per_K_mol": [0.0421, 0.2403, 0.679, 1.3279, 2.121, 3.9235, 5.8222, 7.7509, 9.7337, 11.7164, 13.6992, 15.682, 19.5274, 23.1325, 26.4972, 29.6816, 32.6258, 35.3296, 37.9132, 40.3166, 42.5998, 44.7628]
+  }
+ ]
+}

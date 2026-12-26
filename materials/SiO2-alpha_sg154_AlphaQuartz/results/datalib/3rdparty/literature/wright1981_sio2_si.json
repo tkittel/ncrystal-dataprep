@@ -1,0 +1,19 @@
+{
+ "id": "wright1981_sio2_si",
+ "reference": {
+  "authors": ["A.F.Wright", "M.S.Lehmann"],
+  "title": "The structure of quartz at 25 and 590°C determined by neutron diffraction",
+  "publication": "Journal of Solid State Chemistry 36 (1981) 371-380",
+  "year": 1981,
+  "doi": "10.1016/0022-4596(81)90449-7"
+ },
+ "origin": "Mean squared displacement (Ueq, trace/3) of Si in alpha-quartz. Neutron diffraction on a single crystal at 25 C (D9 at the ILL), Table I of the publication, with strong extinction (corrected) and no correction for thermal diffuse scattering, both of which can lower the displacements.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00509]
+  }
+ ]
+}

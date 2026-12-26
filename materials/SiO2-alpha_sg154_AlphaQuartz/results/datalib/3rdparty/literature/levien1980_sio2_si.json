@@ -1,0 +1,19 @@
+{
+ "id": "levien1980_sio2_si",
+ "reference": {
+  "authors": ["L.Levien", "C.T.Prewitt", "D.J.Weidner"],
+  "title": "Structure and elastic properties of quartz at pressure",
+  "publication": "American Mineralogist 65 (1980) 920-930",
+  "year": 1980,
+  "url": "https://www.minsocam.org/ammin/AM65/AM65_920.pdf"
+ },
+ "origin": "Mean squared displacement (Ueq, trace/3) of Si in alpha-quartz. X-ray diffraction on a single crystal at 1 atm and room temperature (taken as 293 K), converted from the beta_ij (x1e2) of Table 3 of the publication with its cell at 1 atm (a = 4.916, c = 5.4054 Aa).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0078]
+  }
+ ]
+}

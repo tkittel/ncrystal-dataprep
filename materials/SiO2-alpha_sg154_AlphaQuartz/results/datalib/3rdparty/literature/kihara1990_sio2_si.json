@@ -1,0 +1,19 @@
+{
+ "id": "kihara1990_sio2_si",
+ "reference": {
+  "authors": ["K.Kihara"],
+  "title": "An X-ray study of the temperature dependence of the quartz structure",
+  "publication": "European Journal of Mineralogy 2 (1990) 63-78",
+  "year": 1990,
+  "doi": "10.1127/ejm/2/1/0063"
+ },
+ "origin": "Mean squared displacement (Ueq, trace/3) of Si in alpha-quartz. X-ray diffraction (Mo Ka) on a natural single crystal, from 298 to 838 K, corrected for extinction and for thermal diffuse scattering, converted from the b^ij (x1e4) of Table 3 of the publication with the cells of its Table 1. The sign of b23 of Si at 773 K is faint on the page: -2(2) as in COD 9005022 of the same refinement.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0, 398.0, 498.0, 597.0, 697.0, 773.0, 813.0, 838.0],
+   "msd_AA2": [0.00673, 0.00877, 0.01042, 0.01257, 0.01481, 0.01674, 0.01864, 0.02014]
+  }
+ ]
+}

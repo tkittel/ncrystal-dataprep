@@ -1,0 +1,43 @@
+{
+ "id": "kihara1990_sio2_uij_si",
+ "reference": {
+  "authors": ["K.Kihara"],
+  "title": "An X-ray study of the temperature dependence of the quartz structure",
+  "publication": "European Journal of Mineralogy 2 (1990) 63-78",
+  "year": 1990,
+  "doi": "10.1127/ejm/2/1/0063"
+ },
+ "origin": "Anisotropic displacements of Si in alpha-quartz (U11, U22, U33, U23), at a position equivalent to that of the data file by a shift of c/3. X-ray diffraction (Mo Ka) on a natural single crystal, from 298 to 838 K, corrected for extinction and for thermal diffuse scattering, converted from the b^ij (x1e4) of Table 3 of the publication with the cells of its Table 1. The sign of b23 of Si at 773 K is faint on the page: -2(2) as in COD 9005022 of the same refinement.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Si",
+   "component": "U11",
+   "temperatures_K": [298.0, 398.0, 498.0, 597.0, 697.0, 773.0, 813.0, 838.0],
+   "uij_AA2": [0.00734, 0.00966, 0.01145, 0.01371, 0.01639, 0.01853, 0.02058, 0.02237],
+   "uij_err_AA2": [0.00018, 0.00018, 0.00018, 0.00019, 0.00028, 0.00028, 0.00028, 0.00038]
+  },
+  {
+   "site": "Si",
+   "component": "U22",
+   "temperatures_K": [298.0, 398.0, 498.0, 597.0, 697.0, 773.0, 813.0, 838.0],
+   "uij_AA2": [0.0056, 0.00745, 0.00905, 0.01084, 0.01257, 0.01422, 0.01616, 0.01812],
+   "uij_err_AA2": [0.00028, 0.00028, 0.00018, 0.00019, 0.00028, 0.00037, 0.00038, 0.00038]
+  },
+  {
+   "site": "Si",
+   "component": "U33",
+   "temperatures_K": [298.0, 398.0, 498.0, 597.0, 697.0, 773.0, 813.0, 838.0],
+   "uij_AA2": [0.00666, 0.00845, 0.00995, 0.01221, 0.01418, 0.01602, 0.01771, 0.01851],
+   "uij_err_AA2": [0.0003, 0.0003, 0.00015, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003]
+  },
+  {
+   "site": "Si",
+   "component": "U23",
+   "temperatures_K": [298.0, 398.0, 498.0, 597.0, 697.0, 773.0, 813.0, 838.0],
+   "uij_AA2": [-0.00035, -0.00023, -0.00035, -0.00012, -0.00012, -0.00024, 0.00047, 0.00036],
+   "uij_err_AA2": [0.00023, 0.00023, 0.00012, 0.00023, 0.00024, 0.00024, 0.00024, 0.00024]
+  }
+ ]
+}

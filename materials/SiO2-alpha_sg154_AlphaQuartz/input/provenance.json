@@ -8,7 +8,7 @@
  },
  "cod_2100188.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
-  "note": "Caspi et al. 2005, compared",
+  "note": "Caspi et al. 2005, quartz refined along in a study of aragonite, compared",
   "origin": "Crystallography Open Database entry 2100188",
   "retrieved": "2026-12-13",
   "terms": "CC0-1.0",
@@ -54,6 +54,61 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9013321.html"
  },
+ "corruccini1960_quartz.csv": {
+  "doi": "10.6028/NBS.MONO.21",
+  "note": "values transcribed from the table",
+  "origin": "R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960)",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.6028/NBS.MONO.21"
+ },
+ "exfor_11026013.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11026013",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/110/11026.json"
+ },
+ "exfor_11586002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11586002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/115/11586.json"
+ },
+ "exfor_14225002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 14225002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/142/14225.json"
+ },
+ "exfor_20603002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 20603002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/206/20603.json"
+ },
+ "exfor_31503002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 31503002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/315/31503.json"
+ },
+ "hemingway1987_table2.csv": {
+  "note": "values transcribed from the table",
+  "origin": "B. S. Hemingway, Am. Mineral. 72 (1987) 273",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM72/AM72_273.pdf"
+ },
  "janaf_O-037.txt": {
   "doi": "10.18434/T42S31",
   "note": "quartz",
@@ -61,6 +116,29 @@
   "retrieved": "2026-12-13",
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/O-037.txt"
+ },
+ "kihara1990_table1.csv": {
+  "doi": "10.1127/ejm/2/1/0063",
+  "note": "values transcribed from the table",
+  "origin": "K. Kihara, Eur. J. Mineral. 2 (1990) 63",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1127/ejm/2/1/0063"
+ },
+ "kihara1990_table3.csv": {
+  "doi": "10.1127/ejm/2/1/0063",
+  "note": "values transcribed from the table",
+  "origin": "K. Kihara, Eur. J. Mineral. 2 (1990) 63",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1127/ejm/2/1/0063"
+ },
+ "levien1980_table3.csv": {
+  "note": "values transcribed from the table",
+  "origin": "L. Levien, C. T. Prewitt and D. J. Weidner, Am. Mineral. 65 (1980) 920",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM65/AM65_920.pdf"
  },
  "mp-6930.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
@@ -74,7 +152,7 @@
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT (VASP, pheasy), at its relaxed cell",
   "origin": "Materials Project phonons of mp-6930",
-  "retrieved": "2026-12-13",
+  "retrieved": "2026-12-26",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-6930"
  },
@@ -85,5 +163,45 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d"
+ },
+ "strauch1993_table1.csv": {
+  "doi": "10.1088/0953-8984/5/34/003",
+  "note": "values transcribed from the table",
+  "origin": "D. Strauch and B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0953-8984/5/34/003"
+ },
+ "strauch1993_table2.csv": {
+  "doi": "10.1088/0953-8984/5/34/003",
+  "note": "values transcribed from the table",
+  "origin": "D. Strauch and B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0953-8984/5/34/003"
+ },
+ "strauch1993_table3.csv": {
+  "doi": "10.1088/0953-8984/5/34/003",
+  "note": "values transcribed from the table",
+  "origin": "D. Strauch and B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0953-8984/5/34/003"
+ },
+ "strauch1993_table4.csv": {
+  "doi": "10.1088/0953-8984/5/34/003",
+  "note": "values transcribed from the table",
+  "origin": "D. Strauch and B. Dorner, J. Phys.: Condens. Matter 5 (1993) 6149",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1088/0953-8984/5/34/003"
+ },
+ "wright1981_table1.csv": {
+  "doi": "10.1016/0022-4596(81)90449-7",
+  "note": "values transcribed from the table",
+  "origin": "A. F. Wright and M. S. Lehmann, J. Solid State Chem. 36 (1981) 371",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0022-4596(81)90449-7"
  }
 }

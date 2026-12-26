@@ -1,6 +1,11 @@
 NCMAT v8
 #
-# Comparison only: VDOS curves of output/vdos_phonondb.txt.
+# Alpha-quartz with the VDOS curves of phonondb, for comparison with
+# SiO2-alpha_sg154_AlphaQuartz.ncmat: the curves were calculated with Phonopy
+# from the PBEsol phonons of mp-7000 in phonondb (A. Togo,
+# https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d). The 12
+# imaginary modes on the 19x19x15 mesh (down to -0.43 THz) are left out.
+# Structure and uij as in SiO2-alpha_sg154_AlphaQuartz.ncmat.
 #
 @CELL
   lengths 4.913437 !! 5.405118

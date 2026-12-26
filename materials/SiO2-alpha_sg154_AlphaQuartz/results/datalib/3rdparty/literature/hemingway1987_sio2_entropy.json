@@ -1,0 +1,20 @@
+{
+ "id": "hemingway1987_sio2_entropy",
+ "reference": {
+  "authors": ["B.S.Hemingway"],
+  "title": "Quartz: heat capacities from 340 to 1000 K and revised values for the thermodynamic properties",
+  "publication": "American Mineralogist 72 (1987) 273-279",
+  "year": 1987,
+  "url": "https://www.minsocam.org/ammin/AM72/AM72_273.pdf"
+ },
+ "origin": "Entropy of quartz at 298.15 K per mol of SiO2, 41.46(20) J/(K mol), the value recommended by CODATA (1976) as given in the publication, based on the low temperature heat capacity of E. F. Westrum.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [41.46],
+   "s_err_J_per_K_mol": [0.2]
+  }
+ ]
+}

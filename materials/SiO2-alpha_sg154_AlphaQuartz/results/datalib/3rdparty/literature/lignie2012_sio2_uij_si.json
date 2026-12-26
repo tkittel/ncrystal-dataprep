@@ -1,0 +1,39 @@
+{
+ "id": "lignie2012_sio2_uij_si",
+ "reference": {
+  "authors": ["A.Lignie", "D.Granier", "P.Armand", "J.Haines", "P.Papet"],
+  "title": "Modulation of quartz-like GeO2 structure by Si substitution: an X-ray diffraction study of Ge1-xSixO2 (0 <= x < 0.2) flux-grown single crystals",
+  "publication": "Journal of Applied Crystallography 45 (2012) 272-278",
+  "year": 2012,
+  "doi": "10.1107/S0021889812003081"
+ },
+ "origin": "Anisotropic displacements of Si in alpha-quartz (U11, U22, U33, U23), at a position equivalent to that of the data file by a shift of c/3. X-ray diffraction (Mo Ka) at 298 K on a hydrothermal single crystal of SiO2, measured as the reference of the study, from COD 2300370.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Si",
+   "component": "U11",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.00752]
+  },
+  {
+   "site": "Si",
+   "component": "U22",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.00582]
+  },
+  {
+   "site": "Si",
+   "component": "U33",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0068]
+  },
+  {
+   "site": "Si",
+   "component": "U23",
+   "temperatures_K": [298.0],
+   "uij_AA2": [-0.00015]
+  }
+ ]
+}
