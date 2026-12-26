@@ -22,13 +22,13 @@
 ################################################################################
 
 # Writes results/Pb_sg225.ncmat: the cell of Wyckoff (1963, COD 9008477)
-# and the VDOS curve of the file of NCrystal 4.4.7 (digitised from Gilat
+# and the VDOS curve of the file of NCrystal 4.4.6 (digitised from Gilat
 # 1965), with an updated header. Also output/, for comparisons: the
 # proposed file (Pb_sg225.ncmat), with the VDOS of force constants fitted
 # to the phonon frequencies of Stedman et al. (1967) at 80K
 # (scripts/fit.py), its energies scaled to the measured entropy at
 # 298.15K, the same VDOS unscaled (Pb_sg225_80k.ncmat), scaled to the
-# measured msd at 293K of Butt et al. (1988) (Pb_sg225_butt.ncmat), and
+# msd at 293K recommended by Butt et al. (1988) (Pb_sg225_butt.ncmat), and
 # the VDOS of the force constants of Gilat (1965) (Pb_sg225_gilat.ncmat),
 # and a copy of results/Pb_sg225.ncmat (Pb_sg225_digitised.ncmat).
 
@@ -51,6 +51,12 @@ mass = 207.2
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 # (1988) 396, Table 1: recommended B of Pb at 293K, 2.42(7) Aa^2.
 butt_B, butt_dB = 2.42, 0.07
+
+# E. J. Lisher, Acta Cryst. A32 (1976) 506, Table 1: B of Pb measured by
+# neutron powder diffraction from 296 to 550K (+-0.05 Aa^2), the column
+# corrected for thermal diffuse scattering by the anisotropic method of
+# Walker and Chipman (1972), which Lisher uses for his analysis.
+lisher_col, lisher_dB = 'B_aWC', 0.05
 
 structure = """
 Lead (Pb, fcc, cubic, SG-225 / Fm-3m)
@@ -91,6 +97,9 @@ ref_gilat = """\
 ref_butt = """N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst.
 A44 (1988) 396, https://doi.org/10.1107/S0108767387011929"""
 
+ref_lisher = """E. J. Lisher, Acta Cryst. A32 (1976) 506,
+https://doi.org/10.1107/S0567739476001101"""
+
 ref_janaf = 'NIST-JANAF, table Pb-002, https://doi.org/10.18434/T42S31'
 
 fit_text = f"""
@@ -111,11 +120,15 @@ scaled by {{scale}} so that its entropy matches the measured one at 298.15K
 ({ref_janaf}, with the electronic part of [1] removed). The frequency
 shifts measured in [1] give a mean softening of 2.6% from 80 to 300K.
 
-The mean squared displacement at 293K is {{msd}}Aa^2, {{dbutt}}% below the
-measured {{mbutt}}Aa^2 ({ref_butt}). No VDOS curve matches both: scaled
-to that displacement, the entropy at 298.15K would be {{sbutt}}% above
-the measured one. The heat capacity of this curve is {{c10}}% above the
-measured one at 10K, as the phonons are stiffer at low temperatures.
+The mean squared displacement at 296K is {{msd}}Aa^2, {{dlis}}% below the
+{{mlis}}Aa^2 measured by neutron powder diffraction ({ref_lisher}). At
+293K it is {{msd293}}Aa^2, {{dbutt}}% below the {{mbutt}}Aa^2 recommended by
+{ref_butt}, an average of that measurement and three X-ray studies. Above
+room temperature the
+measured displacement rises faster than any VDOS curve allows, as lead is
+strongly anharmonic: it is {{d396}}% above this curve at 396K and {{d550}}% at
+550K. The heat capacity of this curve is {{c10}}% above the measured one
+at 10K, as the phonons are stiffer at low temperatures.
 
 References:
  [1]: R. Stedman, L. Almqvist and G. Nilsson, Phys. Rev. 162 (1967) 549
@@ -123,15 +136,16 @@ References:
 
 dyn_80k = fit_text + f"""
 The curve describes the phonons at 80K. The mean squared displacement
-at 293K is {{msd}}Aa^2, {{dbutt}}% below the measured {{mbutt}}Aa^2
-({ref_butt}).
+at 296K is {{msd}}Aa^2, {{dlis}}% below the {{mlis}}Aa^2 measured by neutron
+powder diffraction ({ref_lisher}).
 """
 
 dyn_butt = fit_text + f"""
 The energies of the curve are scaled by {{scale}} so that the mean squared
-displacement at 293K is the measured {{mbutt}}Aa^2 ({ref_butt}). Its
-entropy at 298.15K is then {{sbutt}}% above the measured one
-({ref_janaf}).
+displacement at 293K is the {{mbutt}}Aa^2 recommended by {ref_butt}. At
+296K it is then {{dlis}}% above the {{mlis}}Aa^2 measured by neutron powder
+diffraction ({ref_lisher}), and its entropy at 298.15K is {{sbutt}}% above
+the measured one ({ref_janaf}).
 """
 
 dyn_gilat = f"""
@@ -158,8 +172,8 @@ eight neighbour shells, fitted to the phonon dispersion measured at 100K
 by B. N. Brockhouse et al. (Phys. Rev. 128 (1962) 1099). Its mean phonon
 energy is {{mean}}% above that of force constants fitted to the frequencies
 measured at 80K by R. Stedman et al. (Phys. Rev. 162 (1967) 545 and 549).
-The mean squared displacement at 293K is {{msd}}Aa^2, {{dbutt}}% below the
-measured {{mbutt}}Aa^2 ({ref_butt}).
+The mean squared displacement at 296K is {{msd}}Aa^2, {{dlis}}% below the
+{{mlis}}Aa^2 measured by neutron powder diffraction ({ref_lisher}).
 """
 
 def composer( text ):
@@ -175,6 +189,12 @@ def table( name ):
     lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
     return list( csv.DictReader( r for r in lines
                                  if not r.startswith( '#' ) ) )
+
+def lisher():
+    # T (K) and B (Aa^2) of Table 1 of Lisher (1976), column lisher_col.
+    rows = table( 'lisher1976_table1.csv' )
+    return ( np.array( [ float( r['T'] ) for r in rows ] ),
+             np.array( [ float( r[lisher_col] ) for r in rows ] ) )
 
 def fc():
     # Results of scripts/fit.py.
@@ -271,21 +291,27 @@ def vdos( c, s = 1.0 ):
     return lambda comp: comp.set_dyninfo_vdos( 'Pb', ( s * E[0], s * E[-1] ),
                                                g )
 
-# Numbers quoted in the headers (printed by scripts/plots.py): msd at 293K
-# (Aa^2), its difference to Butt et al. (%), rms and mean deviation of the
-# frequencies from Table I of Stedman et al. (%, for the old curve the mean
-# phonon energy against the fit at 80K), entropy at 298.15K above the
-# measured one (%) when scaled to Butt et al., heat capacity at 10K against
-# the measured one (%).
-quoted = { 'proposed' : { 'msd' : '0.0272', 'dbutt' : '11', 'sbutt' : '2.3',
-                          'c10' : '17' },
-           '80k' : { 'msd' : '0.0254', 'dbutt' : '17' },
-           'butt' : { 'sbutt' : '2.3' },
+# Numbers quoted in the headers (printed by scripts/plots.py): msd at 296K
+# (Aa^2, at 293K for the force constants of Gilat, and msd293), its
+# difference to Lisher (%, below or above as the text says), the curve
+# below Butt et al. at 293K (%), Lisher above the curve at 396 and 550K
+# (%), rms and mean deviation of the frequencies from Table I of Stedman et
+# al. (%, for the old curve the mean phonon energy against the fit at 80K),
+# entropy at 298.15K above the measured one (%) when scaled to Butt et al.,
+# heat capacity at 10K against the measured one (%).
+quoted = { 'proposed' : { 'msd' : '0.0275', 'dlis' : '1.9',
+                          'msd293' : '0.0272', 'dbutt' : '11',
+                          'd396' : '14', 'd550' : '44', 'c10' : '17' },
+           '80k' : { 'msd' : '0.0257', 'dlis' : '8' },
+           'butt' : { 'dlis' : '10', 'sbutt' : '2.3' },
            'gilat' : { 'msd' : '0.0233', 'rms' : '8.1', 'mean' : '3.0' },
-           'old' : { 'msd' : '0.0237', 'dbutt' : '23', 'mean' : '4' } }
+           'old' : { 'msd' : '0.0239', 'dlis' : '15', 'mean' : '4' } }
 
 def main():
     mbutt = f'{butt_B / ( 8 * np.pi**2 ):.4f}'
+    T, B = lisher()
+    mlis = ( f'{B[T == 296][0] / ( 8 * np.pi**2 ):.4f}'
+             f'({round( 1e4 * lisher_dB / ( 8 * np.pi**2 ) )})' )
     rms = f"{100 * fc()['fit']['rms']:.1f}"
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     di = old.dyninfos[0]
@@ -293,17 +319,18 @@ def main():
             '.ncmat', '_digitised.ncmat' ), 'output' ) ):
         write( dyn_old, name, lambda c: c.set_dyninfo_vdos(
             'Pb', di.vdosOrigEgrid(), list( di.vdosOrigDensity() ) ),
-               where = where, mbutt = mbutt, **quoted['old'] )
+               where = where, mbutt = mbutt, mlis = mlis,
+               **quoted['old'] )
     se, sb = scale_entropy(), scale_butt()
     print( f'scale factors: entropy {se}, Butt et al. {sb}' )
     write( dyn_proposed, fn, vdos( curve( 'stedman' ), se ), rms = rms,
-           scale = se, mbutt = mbutt, **quoted['proposed'] )
+           scale = se, mbutt = mbutt, mlis = mlis, **quoted['proposed'] )
     write( dyn_80k, fn.replace( '.ncmat', '_80k.ncmat' ),
-           vdos( curve( 'stedman' ) ), rms = rms, mbutt = mbutt,
+           vdos( curve( 'stedman' ) ), rms = rms, mlis = mlis,
            **quoted['80k'] )
     write( dyn_butt, fn.replace( '.ncmat', '_butt.ncmat' ),
            vdos( curve( 'stedman' ), sb ), rms = rms, scale = sb,
-           mbutt = mbutt, **quoted['butt'] )
+           mbutt = mbutt, mlis = mlis, **quoted['butt'] )
     write( dyn_gilat, fn.replace( '.ncmat', '_gilat.ncmat' ),
            vdos( curve( 'gilat' ) ), **quoted['gilat'] )
 

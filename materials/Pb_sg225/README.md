@@ -3,10 +3,10 @@
 ## Summary
 
 - **Data file** (`results/Pb_sg225.ncmat`): the cell and VDOS curve of
-  NCrystal 4.4.7 (curve digitised from Fig. 1 of Gilat 1965), with an
-  updated header. Its msd at 293.15K is 0.0237 Aa^2, 23% below the value
-  recommended by Butt et al. 1988 (0.0306(9) Aa^2), and its entropy is 3.0%
-  below the measured one at 298K.
+  NCrystal 4.4.6 (curve digitised from Fig. 1 of Gilat 1965), with an
+  updated header. Its msd at 296K is 0.0239 Aa^2, 15% below the value
+  measured by neutron diffraction by Lisher 1976 (0.0280(6) Aa^2), and its
+  entropy is 3.0% below the measured one at 298K.
 - **Proposed, not applied** (`output/Pb_sg225.ncmat`): a VDOS calculated
   here from a Born-von Karman model with 12 neighbour shells (41 force
   constants), fitted to all 435 phonon frequencies at 80K of Table I of
@@ -15,13 +15,19 @@
   matches the measured one at 298.15K (NIST-JANAF, electronic part of
   Stedman et al. removed). The frequency shifts measured by Stedman et al.
   from 80 to 300K give 2.6%, the entropy 3.4%.
-- msd at 293.15K: proposal 0.0272 Aa^2, 11% (3.9 standard deviations)
-  below Butt et al., 1.6% above the model of Sears and Shelley 1991. No
-  VDOS curve matches both Butt et al. and the entropy: scaled to Butt et
-  al. (`output/Pb_sg225_butt.ncmat`) the entropy at 298K is 2.3% too high
-  (1.5 J/(K mol)). The gap is a decision for the maintainer (see Open
-  issues), and the two papers that bear on it are wanted.
-- Bragg cross sections at 293.15K, against the proposal: NCrystal 4.4.7
+- msd at 296K: proposal 0.0275 Aa^2, 1.9% below Lisher 1976 (neutron
+  powder diffraction, B 2.21(5) Aa^2, 0.9 of his stated accuracy). At
+  293K the proposal (0.0272) is 11% below the value recommended by Butt et
+  al. 1988 (0.0306(9) Aa^2), which is the average of Lisher and three X-ray
+  studies. Scaled to Butt et al. (`output/Pb_sg225_butt.ncmat`) the msd is
+  10.5% above Lisher at 296K and the entropy at 298K 2.3% too high: the
+  measurements favour the proposal.
+- Above room temperature the measured msd rises much faster than any
+  single VDOS allows (Lisher, and the gamma-ray data of Day, Mullen and
+  Shukla 1995, which agree on the rise within 2%): Lisher is 14% above
+  the proposal at 396K and 44% at 550K. Day et al. find the departure
+  from the quasi-harmonic model significant from about 420K.
+- Bragg cross sections at 293.15K, against the proposal: NCrystal 4.4.6
   +14.4% at 1 Aa and +6.8% at 2 Aa, scaled to Butt et al. -11.2% and
   -6.0%. At 20K all candidates are within 2% at 1 Aa.
 - Total cross sections hardly separate the candidates: in polycrystals
@@ -52,11 +58,13 @@ the force constants of Gilat are 3.0% too high on average (8.1% rms, up
 to 25%), and their elastic constant c' is 8.7 GPa against 5.2 GPa of the
 fit to Stedman et al.
 
-| | NCrystal 4.4.7 | Gilat 1965 force constants | fit at 80K | proposal | scaled to Butt et al. | reference |
+| | NCrystal 4.4.6 | Gilat 1965 force constants | fit at 80K | proposal | scaled to Butt et al. | reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | msd at 20K [Aa^2] | 0.00243 | 0.00240 | 0.00256 | 0.00268 | 0.00293 | |
 | msd at 80K [Aa^2] | 0.00668 | 0.00657 | 0.00717 | 0.00765 | 0.00859 | |
 | msd at 293.15K [Aa^2] | 0.02367 | 0.02326 | 0.02544 | 0.02721 | 0.03065 | 0.0306(9) (Butt et al. 1988), 0.0268 (Sears and Shelley 1991, calculated) |
+| msd at 296K against Lisher 1976 | -14.6% | -16.1% | -8.2% | -1.9% | +10.5% | 0.0280(6) (neutron powder diffraction) |
+| msd at 396K, 550K against Lisher 1976 | -24%, -40% | -25%, -41% | -18%, -35% | -12%, -30% | -1%, -22% | 0.0419, 0.0732 |
 | Bragg at 293.15K, 1 Aa, against the proposal | +14.4% | +16.2% | +6.7% | | -11.2% | |
 | total without Bragg at 293.15K and 4 Aa, against the proposal | -9.2% | -10.3% | -4.5% | | +8.6% | |
 | entropy at 298.15K [J/(K mol)] | 62.39 (-3.0%) | 62.45 (-2.9%) | 63.44 (-1.3%) | 64.27 (0.0%) | 65.75 (+2.3%) | 64.29 (NIST-JANAF minus 0.50 electronic) |
@@ -96,11 +104,45 @@ dynamics are added (docs/ncmat_style.md).
 - G. Gilat, Solid State Commun. 3 (1965) 101,
   https://doi.org/10.1016/0038-1098(65)90232-2: force constants of the
   eight-shell model (Table 1, p. 102, `input/gilat1965_table1.csv`), and
-  the curve of NCrystal 4.4.7 (Fig. 1).
+  the curve of NCrystal 4.4.6 (Fig. 1).
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, https://doi.org/10.1107/S0108767387011929: recommended B of
-  Pb at 293K, 2.42(7) Aa^2 (Table 1), from a compilation of diffraction
-  measurements.
+  Pb at 293K, 2.42(7) Aa^2 (Table 1), the average of the four studies of
+  lead in Table 2: X-ray diffraction by Chipman and Paskin 1959, Chipman
+  1960 and Alexopoulos et al. 1965, and the neutron data of Lisher (dated
+  1978 there, see below). The single values are only in a deposited
+  supplement. If the average is unweighted, the three X-ray studies give
+  about 2.49 Aa^2, 13% above Lisher.
+- E. J. Lisher, Acta Cryst. A32 (1976) 506,
+  https://doi.org/10.1107/S0567739476001101: B of a lead powder (150 um,
+  99.999%) by neutron diffraction (1.3649 Aa, ten reflexions, 222 left
+  out) at 296, 396, 445, 495 and 550K, from Wilson plots, before and after
+  correction for thermal diffuse scattering (TDS) by four methods, and
+  calculated from his anharmonic pair potential (Table 1, p. 507,
+  `input/lisher1976_table1.csv`), accurate to 0.05 Aa^2. The TDS
+  correction raises B by about 6%, the methods differ by less than 1%.
+  The column used is the one corrected by the anisotropic method of
+  Walker and Chipman 1972, which Lisher uses for his analysis and which
+  suits an elastically anisotropic metal: the isotropic corrections give
+  0.01 to 0.03 Aa^2 less, the approximate anisotropic one 0.01 more. He
+  states that a neutron powder measurement avoids the uncertain atomic
+  form factors and the extinction of X-ray data. The can had a gradient
+  of 10K at 550K.
+- J. T. Day, J. G. Mullen and R. C. Shukla, Phys. Rev. B 52 (1995) 168,
+  https://doi.org/10.1103/PhysRevB.52.168: Debye-Waller factors of Cu, Ag
+  and a Pb single crystal (200, 400, 600) from 82 to 507K by Mossbauer
+  gamma-ray diffraction, with the elastic fraction measured, so free of
+  TDS. Only changes relative to room temperature are measured (their Y,
+  in figures only). Table I (p. 173, `input/day1995_table1.csv`) gives the
+  parameters of their Eq. 2, msd = 3 hbar^2 T/(M k_B Theta^2) + m2 T^2 +
+  m3 T^3, for Pb Theta 83(10)K, m2 61(16)e-9 Aa^2/K^2, m3 3.8(3)e-11
+  Aa^2/K^3. The text (p. 173) says that Pb departs significantly from
+  their quasi-harmonic model (Grueneisen constant 2.69, expansion 29e-6/K)
+  from about 420K (70% of the melting point), with Y 24% beyond it at
+  507K, and finds no non-Gaussian term. The erratum (Phys. Rev. B 54
+  (1996) 15548) is not held. The m2 of Pb, 16 times that of Ag, is
+  printed so in table and text, and is consistent with Lisher (see
+  Dynamics), so it is not a misprint.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: coefficients of the msd model
   of Pb (Table 1: nu_m 2.22 THz, T_m 107K, f_-2 4.439, f_2 0.456), from
@@ -161,11 +203,12 @@ unchanged from materials/Ba_sg229, on a 128^3 mesh):
   temperatures (heat capacity within 1% from 15 to 50K, +7% at 10K, where
   phonons stiffen further), entropy 1.3% low at 298K.
 - Scaled to Butt et al. (`output/Pb_sg225_butt.ncmat`, factor 0.911):
-  msd 0.0306 Aa^2 at 293K, but entropy 2.3% high at 298K and 6.2% at
-  100K, and phonon energies 9% below those measured at 80K.
+  msd 0.0306 Aa^2 at 293K, but 10.5% above Lisher at 296K, entropy 2.3%
+  high at 298K and 6.2% at 100K, and phonon energies 9% below those
+  measured at 80K.
 - Force constants of Gilat 1965 (`output/Pb_sg225_gilat.ncmat`): as the
-  curve of NCrystal 4.4.7.
-- NCrystal 4.4.7 (`results/Pb_sg225.ncmat`, copy in
+  curve of NCrystal 4.4.6.
+- NCrystal 4.4.6 (`results/Pb_sg225.ncmat`, copy in
   `output/Pb_sg225_digitised.ncmat`).
 
 Dispersion: `results/plots/dispersion.svg`. The fit at 80K is within 2.0%
@@ -186,17 +229,39 @@ above that of the fit at 80K, and about equal to the proposal. Not
 confirmed as a misprint: their value may come from a reading of the
 figures of Stedman et al.
 
-msd: `results/plots/msd.svg`. The proposal is 11% below Butt et al. at
-293K. Quasi-harmonic softening consistent with the entropy cannot close
-this gap: to reach 0.0306 Aa^2 the energies must be 9% below those at
-80K, three times the measured shift. What is left (10 to 13%) would have
-to be explicit anharmonic terms of the Debye-Waller factor beyond the
-quasi-harmonic one (large in Pb, see Day, Mullen and Shukla 1995, wanted)
-or a systematic error of the diffraction data (the single sources behind
-Butt et al. are not given there: Lisher 1976, wanted, is a candidate).
-The model of Sears and Shelley (from the same 80K distribution) is 12%
-below Butt et al. too, and Butt et al. themselves note measured B 7 to 20%
-above that model for several soft metals, Pb among them.
+msd: `results/plots/msd.svg`. At 296K Lisher 1976 gives 0.0280(6) Aa^2
+(B 2.21(5) Aa^2): the proposal (0.02747) is 1.9% below, within his stated
+accuracy (2.3%), the fit at 80K 8.2% below, NCrystal 4.4.6 14.6% below,
+the model of Sears and Shelley 3.4% below, and the curve scaled to Butt et
+al. 10.5% above. Butt et al. (0.0306(9) at 293K) is 9.5% above Lisher.
+Their value averages Lisher with three X-ray studies of 1959 to 1965,
+which must then lie near 2.49 Aa^2: the gap between the proposal and Butt
+et al. is a gap between the neutron and the X-ray data, which Lisher
+already noted (his pair potential differs from that of the X-ray data of
+Chipman 1960). The neutron value is preferred: no extinction, no form
+factors, TDS corrected with an anisotropic model, and it agrees with the
+entropy. So the proposal stays scaled to the entropy, and the choice
+between it and a curve scaled to Butt et al. is settled.
+
+Above room temperature the measured msd rises much faster than a
+harmonic VDOS allows. Lisher is above the proposal by 2, 14, 25, 36 and
+44% at 296, 396, 445, 495 and 550K. The rise from 296 to 507K is 0.0366
+Aa^2 by Lisher and 0.0358 by the parameters of Day et al. (Table I),
+against 0.0195 of the proposal, and from 296 to 550K 0.0452 and 0.0443
+against 0.0235: the two independent measurements agree within 2%, and
+the anharmonic part is as large as the harmonic one at 550K. This
+supports the printed m2 of Day et al. (with m2 ten times smaller the rise
+to 507K would be 0.0265). Day et al. call the departure from their
+quasi-harmonic model significant from about 420K. The absolute values of
+their Eq. 2 (0.0365 Aa^2 at 296K) are not a measurement: they rest on
+Theta 83(10)K, whose harmonic term alone ranges from 0.0240 to 0.0390 Aa^2
+at 296K for Theta 93 and 73K. No single VDOS can follow this. Scaled to
+the msd at 550K the energies would have to drop by about 17% against the
+proposal, far beyond the entropy (2.1% low at 600K). The proposal is
+made for room temperature, where lead is mostly used. For hot lead the
+Bragg peaks come out too strong, by exp(Q^2 times the missing msd): at 1
+Aa by 23% at 396K and a factor 2.4 at 550K, at 2 Aa by 5% and 25% (2% and
+0.5% at 296K), and the inelastic part too weak.
 
 Heat capacity: `results/plots/heatcapacity.svg`. Above 100K Cp - Ce
 exceeds Cv by thermal expansion (Cp - Cv 1.71 J/(K mol) at 300K in Table
@@ -264,21 +329,21 @@ Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
   3% above, Havens 1952 2% below, Kanda et al. 6 to 11% below (not a
   matter of the phonons, see triage).
 - Single crystals against bragg=0: Grabcev et al. 1979 at 297K on average
-  1% below the proposal, 8% above NCrystal 4.4.7, 8% below the curve
+  1% below the proposal, 8% above NCrystal 4.4.6, 8% below the curve
   scaled to Butt et al. (8 to 11% below the proposal from 2 to 4 meV, 0
   to 8% above from 5 to 25 meV, 9 to 13% below from 33 to 84 meV).
   Zhitarev et al. 1981 (0.19 to 0.48 meV, 295K) 3 to 16% above the
   proposal, 1 to 14% above the curve scaled to Butt et al. Harvey et al.
   1977 (orientation not given) are 20 to 47% above all candidates below
   0.1 eV (medians), with Bragg peaks.
-- Palevsky et al. 1955 (EXFOR 11782007, a private communication, cold
+- Palevsky et al. 1955 (EXFOR 11782007, unpublished, cold
   neutrons at 109, 296 and 573K) is not used: at 296K it gives 1.98 b at
   0.18 meV and 1.72 b at 0.22 meV, no more than the absorption cross
   section of Pb alone (2.0 and 1.8 b), and no Bragg edge at 2.5 meV.
 - Muhrer et al. below the Bragg cut-off (3.8 and 7.6 cm blocks) are 10 to
   27% below the proposal, not used for the choice (thick samples).
 
-ncrystal-datalib: `results/datalib/` (validation/Pb_sg225.toml, eight
+ncrystal-datalib: `results/datalib/` (validation/Pb_sg225.toml, nine
 literature sets, three data files) with plots of total cross sections
 (polycrystals, single crystals), heat capacity, entropy, msd, VDOS (no
 data) and dispersion. Checked in a clone with `ncdatalibtool check`.
@@ -291,9 +356,11 @@ None. No values were read off figures.
 
 ## Open issues
 
-- Choice of the proposal (msd at 293K 0.0272 Aa^2, entropy matched)
-  against a curve scaled to Butt et al. (0.0306 Aa^2, entropy 2.3% too
-  high). See open.json.
-- Lisher 1976 and Day, Mullen and Shukla 1995 are wanted for that choice.
+- Adoption of the proposal (see open.json). The choice against a curve
+  scaled to Butt et al. is settled by Lisher 1976 (see Dynamics).
+- Lead above about 400K: no single VDOS follows the anharmonic msd
+  (Lisher 44% above the proposal at 550K).
+- Butt et al. 1988 date Lisher's paper 1978 (Table 2 and references), it
+  appeared in 1976.
 - Sears and Shelley 1991: f_-2 for Pb 6% above the moment of the
   frequency distribution they cite.

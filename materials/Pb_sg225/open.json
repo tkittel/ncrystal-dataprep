@@ -1,21 +1,8 @@
 {
- "papers_wanted": [
-  {
-   "search": "Lisher The Debye-Waller factor of lead from 296 to 550 K, Acta Cryst 1976",
-   "publication": "E. J. Lisher, \"The Debye-Waller factor of lead from 296 to 550 K\", Acta Cryst. A32 (1976) 506-509, https://doi.org/10.1107/S0567739476001101",
-   "need": "Measured B of lead at 296K and above, and their temperature dependence: decides whether the msd at 293K of the proposal (0.0272 Aa^2, phonons measured at 80K scaled to the measured entropy) or the 0.0306(9) Aa^2 recommended by Butt et al. 1988 (11% higher) is right, and whether the msd grows faster with temperature than a quasi-harmonic VDOS allows",
-   "open_access": false
-  },
-  {
-   "search": "Day Mullen Shukla Anharmonic contribution to the Debye-Waller factor for copper, silver, and lead, Phys Rev B 1995",
-   "publication": "J. T. Day, J. G. Mullen and R. C. Shukla, \"Anharmonic contribution to the Debye-Waller factor for copper, silver, and lead\", Phys. Rev. B 52 (1995) 168-176, https://doi.org/10.1103/PhysRevB.52.168 (erratum Phys. Rev. B 54 (1996) 15548)",
-   "need": "Measured and calculated anharmonic terms of the Debye-Waller factor of lead: decides whether the 10 to 13% between the msd at 293K of the proposal and Butt et al. 1988 can be anharmonic (then Butt et al. is right and no VDOS can match both msd and entropy), or must be an error of the diffraction data",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "Pb: adopt the VDOS of the force constants fitted to the phonon frequencies at 80K of Stedman et al. 1967, scaled by 0.967 to the measured entropy at 298K (output/Pb_sg225.ncmat: msd at 293K 0.0272 Aa^2, 11% below Butt et al. 1988, Bragg 12.6% weaker than NCrystal 4.4.7 at 1 Aa)? Alternatives: scaled to Butt et al. (output/Pb_sg225_butt.ncmat, msd 0.0306 Aa^2 but entropy 2.3% too high at 298K and phonons 9% below those measured at 80K), or unscaled (output/Pb_sg225_80k.ncmat, best heat capacity from 15 to 50K, msd 0.0254 Aa^2). The validation plots for ncrystal-datalib are written for the proposal.",
+  "Pb: adopt the VDOS of the force constants fitted to the phonon frequencies at 80K of Stedman et al. 1967, scaled by 0.967 to the measured entropy at 298K (output/Pb_sg225.ncmat)? Its msd at 296K is 1.9% below the neutron diffraction value of Lisher 1976 (0.0280(6) Aa^2), Bragg 12.6% weaker than NCrystal 4.4.6 at 1 Aa. The curve scaled to Butt et al. 1988 (output/Pb_sg225_butt.ncmat) is 10.5% above Lisher, with an entropy 2.3% too high: Butt et al. average Lisher with three X-ray studies. The unscaled fit (output/Pb_sg225_80k.ncmat) has the best heat capacity from 15 to 50K, but msd 8% below Lisher. Above about 400K no single VDOS follows the anharmonic msd (Lisher 44% above the proposal at 550K, confirmed by Day et al. 1995): the proposal is made for room temperature. The validation plots for ncrystal-datalib are written for the proposal.",
   "Pb: the f_-2 of Sears and Shelley 1991 for Pb (4.439) is 6% above the moment of the distribution of Stedman et al. at 80K that they cite (4.19 from the fit to Table I, which reproduces the low-frequency formula and C_calc of Stedman et al.). Their msd, and B of Peng et al. 1996, are 5% higher for it. Not confirmed as a misprint (they may have used the figures). Worth noting upstream?",
-  "Pb: EXFOR 11782007 (Palevsky et al. 1955, a private communication) is left out of the validation: at 296K it is no more than the absorption cross section of lead below 0.25 meV, and has no Bragg edge. Agreed?"
+  "Pb: EXFOR 11782007 (Palevsky et al. 1955, unpublished) is left out of the validation: at 296K it is no more than the absorption cross section of lead below 0.25 meV, and has no Bragg edge. Agreed?"
  ]
 }

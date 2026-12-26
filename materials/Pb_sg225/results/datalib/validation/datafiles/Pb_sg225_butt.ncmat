@@ -34,11 +34,13 @@ NCMAT v8
 # within 2.0% (rms) of their 435 frequencies.
 #
 # The energies of the curve are scaled by 0.911 so that the mean squared
-# displacement at 293K is the measured 0.0306Aa^2 (N. M. Butt, J. Bashir, B.
-# T. M. Willis and G. Heger, Acta Cryst. A44 (1988) 396,
-# https://doi.org/10.1107/S0108767387011929). Its entropy at 298.15K is then
-# 2.3% above the measured one (NIST-JANAF, table Pb-002,
-# https://doi.org/10.18434/T42S31).
+# displacement at 293K is the 0.0306Aa^2 recommended by N. M. Butt, J.
+# Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929. At 296K it is then 10% above
+# the 0.0280(6)Aa^2 measured by neutron powder diffraction (E. J. Lisher,
+# Acta Cryst. A32 (1976) 506, https://doi.org/10.1107/S0567739476001101),
+# and its entropy at 298.15K is 2.3% above the measured one (NIST-JANAF,
+# table Pb-002, https://doi.org/10.18434/T42S31).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

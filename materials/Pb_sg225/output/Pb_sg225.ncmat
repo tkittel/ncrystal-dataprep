@@ -39,13 +39,17 @@ NCMAT v8
 # electronic part of [1] removed). The frequency shifts measured in [1] give
 # a mean softening of 2.6% from 80 to 300K.
 #
-# The mean squared displacement at 293K is 0.0272Aa^2, 11% below the
-# measured 0.0306Aa^2 (N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger,
-# Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929). No
-# VDOS curve matches both: scaled to that displacement, the entropy at
-# 298.15K would be 2.3% above the measured one. The heat capacity of this
-# curve is 17% above the measured one at 10K, as the phonons are stiffer at
-# low temperatures.
+# The mean squared displacement at 296K is 0.0275Aa^2, 1.9% below the
+# 0.0280(6)Aa^2 measured by neutron powder diffraction (E. J. Lisher, Acta
+# Cryst. A32 (1976) 506, https://doi.org/10.1107/S0567739476001101). At 293K
+# it is 0.0272Aa^2, 11% below the 0.0306Aa^2 recommended by N. M. Butt, J.
+# Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929, an average of that measurement
+# and three X-ray studies. Above room temperature the measured displacement
+# rises faster than any VDOS curve allows, as lead is strongly anharmonic:
+# it is 14% above this curve at 396K and 44% at 550K. The heat capacity of
+# this curve is 17% above the measured one at 10K, as the phonons are
+# stiffer at low temperatures.
 #
 # References:
 #  [1]: R. Stedman, L. Almqvist and G. Nilsson, Phys. Rev. 162 (1967) 549

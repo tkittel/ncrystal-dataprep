@@ -1,0 +1,20 @@
+{
+ "id": "lisher1976_pb",
+ "reference": {
+  "authors": ["E.J.Lisher"],
+  "title": "The Debye-Waller factor of lead from 296 to 550 K",
+  "publication": "Acta Crystallographica A32 (1976) 506-509",
+  "year": 1976,
+  "doi": "10.1107/S0567739476001101"
+ },
+ "origin": "Debye-Waller factor B of lead from 296 to 550 K, measured by neutron powder diffraction (Wilson plots of ten reflexions), Table 1, the column corrected for thermal diffuse scattering by the anisotropic method of Walker and Chipman (1972), which the author uses for his analysis. The isotropic corrections give B 0.01 to 0.03 Aa^2 lower, the approximate anisotropic one 0.01 higher, and B before the correction is 6% lower. Accurate to 0.05 Aa^2 as stated there. The can had a gradient of 10 K at 550 K.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [296.0, 396.0, 445.0, 495.0, 550.0],
+   "b_AA2": [2.21, 3.31, 4.08, 4.91, 5.78],
+   "b_err_AA2": [0.05, 0.05, 0.05, 0.05, 0.05]
+  }
+ ]
+}

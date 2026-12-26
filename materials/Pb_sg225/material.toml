@@ -3,5 +3,6 @@ slow = [ "fetch.py", "fit.py" ]
 quick = [ "produce.py", "plots.py" ]
 changelog = """Pb_sg225.ncmat: header updated (title, phase range, \
 structure source cited once, compatible COD and Materials Project \
-entries, source of the VDOS curve), site written as 0 0 0 as in the CIF \
-(equivalent)."""
+entries, source of the VDOS curve and its mean squared displacement, 15% \
+below the one measured by neutron diffraction), site written as 0 0 0 as in \
+the CIF (equivalent)."""

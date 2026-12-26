@@ -25,11 +25,12 @@
 # VDOS of the candidates (proposed: force constants fitted to the
 # frequencies of Stedman et al. 1967 at 80K, scaled to the measured entropy
 # at 298.15K; the same unscaled and scaled to the msd of Butt et al. 1988,
-# the force constants of Gilat 1965, and the curve of NCrystal 4.4.7),
+# the force constants of Gilat 1965, and the curve of NCrystal 4.4.6),
 # heat capacity against the measured values compiled by Stedman et al. and
 # NIST-JANAF, the softening of the phonons from the entropy and from the
-# measured frequency shifts, msd against Butt et al. and the model of Sears
-# and Shelley 1991, phonon branches against the frequencies of Stedman et
+# measured frequency shifts, msd against Lisher 1976, Butt et al. and the
+# model of Sears and Shelley 1991 (and the anharmonic terms of Day, Mullen
+# and Shukla 1995), phonon branches against the frequencies of Stedman et
 # al., total cross sections, and measured ones from EXFOR. Also the
 # validation plots and data for ncrystal-datalib. Prints the numbers quoted
 # in the README and the headers.
@@ -109,6 +110,15 @@ def sears_msd( T ):
     y = np.asarray( T ) / 107
     J = 2 * 4.439 * y + 1 / ( 6 * y ) - 0.456 / ( 360 * y**3 )
     return 39.904 * J / ( 207.2 * 2.22 ) / ( 8 * np.pi**2 )
+
+def day_msd( T, theta = 83.0, m2 = 61e-9, m3 = 3.8e-11 ):
+    # msd (Aa^2) of Eq. 2 of J. T. Day, J. G. Mullen and R. C. Shukla, Phys.
+    # Rev. B 52 (1995) 168, with the parameters of Pb of their Table I
+    # (input/day1995_table1.csv). Their data are changes relative to room
+    # temperature, so only differences of this function are measured.
+    hb2 = 3 * 1.054571817e-34**2 / ( mass * 1.66053907e-27 * 1.380649e-23 )
+    T = np.asarray( T, dtype = float )
+    return 1e20 * hb2 * T / theta**2 + m2 * T**2 + m3 * T**3
 
 def stedman_points():
     # Measured (italic) frequencies of Table I on the symmetry lines:
@@ -334,6 +344,12 @@ def plot_msd( plt, cs ):
     ax.errorbar( [ 293 ], [ mb ], [ butt_dB / ( 8 * np.pi**2 ) ], fmt = 'ko',
                  ms = 4, label = compare.measured( 'B / (8 pi^2), Butt et al.'
                                                    ' 1988' ) )
+    TL, BL = produce.lisher()
+    ml = BL / ( 8 * np.pi**2 )
+    dml = produce.lisher_dB / ( 8 * np.pi**2 )
+    ax.errorbar( TL, ml, dml, fmt = 'kD', ms = 3.5,
+                 mfc = 'none', label = compare.measured(
+                     'B / (8 pi^2), Lisher 1976 (neutrons, TDS corrected)' ) )
     ts = np.array( [ 50, 100, 200, 293, 400, 500 ] )
     ax.plot( ts, sears_msd( ts ), 'ks', ms = 4, mfc = 'none',
              label = 'model of Sears and Shelley 1991 (calculated)' )
@@ -345,6 +361,29 @@ def plot_msd( plt, cs ):
     plots.save( fig, 'msd.svg' )
     print( f'Butt et al.: msd {mb:.5f}({butt_dB / ( 8 * np.pi**2 ):.5f}) Aa^2;'
            f' Sears and Shelley at 293K: msd {sears_msd( 293 ):.5f} Aa^2' )
+    print( 'Lisher 1976: msd', ' '.join(
+        f'{t:g}K {m:.5f}' for t, m in zip( TL, ml, strict = True ) ),
+           f'(+-{dml:.5f}) Aa^2; Butt et al. at 293K'
+           f' {100 * ( mb / ml[0] - 1 ):+.1f}% against Lisher at 296K;'
+           ' Sears and Shelley at 296K'
+           f' {100 * ( sears_msd( 296 ) / ml[0] - 1 ):+.1f}%' )
+    for ( lbl, _, msd, _, _ ) in cs:
+        print( f'{lbl}: msd against Lisher 1976 at', ' '.join(
+            f'{t:g}K {100 * ( msd( t ) / m - 1 ):+.1f}%'
+            for t, m in zip( TL, ml, strict = True ) ),
+               '; Lisher above the curve at', ' '.join(
+                   f'{t:g}K {100 * ( m / msd( t ) - 1 ):+.0f}%'
+                   for t, m in zip( TL, ml, strict = True ) ),
+               f'; at 296K {msd( 296 ):.5f} Aa^2' )
+    for t in ( 396, 507, 550 ):
+        dp = cs[1][2]( t ) - cs[1][2]( 296 )
+        print( f'msd rise from 296 to {t}K: Lisher'
+               f' {np.interp( t, TL, ml ) - ml[0]:.4f}, Day et al. (Table I)'
+               f' {day_msd( t ) - day_msd( 296 ):.4f}, proposal {dp:.4f} Aa^2' )
+    print( f'Day et al. (Table I) at 296K: {day_msd( 296 ):.4f} Aa^2, harmonic'
+           ' term alone', ' '.join( f'{day_msd( 296, th, 0, 0 ):.4f}'
+                                    for th in ( 73, 83, 93 ) ),
+           '(Theta 73, 83, 93K)' )
 
 def branches( shells, name, xi, s = 1.0 ):
     # Energies (meV) of the branches of a force constant model along a
@@ -547,7 +586,7 @@ def ratio( f, sub, cfg = '', temp = None ):
 def plot_xs_cold( plt ):
     # Below the Bragg cut-off: Palevsky 1955 at 109, 296 and 573K and
     # Zhitarev 1981 (single crystal, 295K), Muhrer 2007 (blocks, room
-    # temperature), against the files of NCrystal 4.4.7 and the proposal.
+    # temperature), against the files of NCrystal 4.4.6 and the proposal.
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ), sharex = True,
                              layout = 'constrained' )
     E, xs, cols = compare.exfor( '11782007' )
@@ -635,6 +674,10 @@ REF_BUTT = { 'authors' : [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
              'title' : 'Compilation of temperature factors of cubic'
              ' elements', 'publication' : 'Acta Crystallographica A44 (1988)'
              ' 396-398', 'year' : 1988, 'doi' : '10.1107/S0108767387011929' }
+REF_LISHER = { 'authors' : [ 'E.J.Lisher' ],
+               'title' : 'The Debye-Waller factor of lead from 296 to 550 K',
+               'publication' : 'Acta Crystallographica A32 (1976) 506-509',
+               'year' : 1976, 'doi' : '10.1107/S0567739476001101' }
 REF_PENG = { 'authors' : [ 'L.-M.Peng', 'G.Ren', 'S.L.Dudarev',
                            'M.J.Whelan' ],
              'title' : 'Debye-Waller factors and absorptive scattering'
@@ -696,11 +739,27 @@ def export_literature():
                        's_J_per_K_mol' : Sj[keep] } ], calculated = True )
     compare.export_literature(
         'butt1988_pb', REF_BUTT, 'Debye-Waller factor B of lead at 293 K,'
-        ' the value recommended in Table 1 from a compilation of X-ray,'
-        ' neutron and gamma-ray diffraction measurements.',
+        ' the value recommended in Table 1, the average of the four studies'
+        ' of lead listed in Table 2: X-ray diffraction by Chipman and Paskin'
+        ' 1959, Chipman 1960 and Alexopoulos et al. 1965, and the neutron'
+        ' diffraction of Lisher (Acta Cryst. A32 (1976) 506, dated 1978'
+        ' there).',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
                               'b_AA2' : [ butt_B ],
                               'b_err_AA2' : [ butt_dB ] } ] )
+    TL, BL = produce.lisher()
+    compare.export_literature(
+        'lisher1976_pb', REF_LISHER, 'Debye-Waller factor B of lead from 296'
+        ' to 550 K, measured by neutron powder diffraction (Wilson plots of'
+        ' ten reflexions), Table 1, the column corrected for thermal diffuse'
+        ' scattering by the anisotropic method of Walker and Chipman (1972),'
+        ' which the author uses for his analysis. The isotropic corrections'
+        ' give B 0.01 to 0.03 Aa^2 lower, the approximate anisotropic one'
+        ' 0.01 higher, and B before the correction is 6% lower. Accurate to'
+        ' 0.05 Aa^2 as stated there. The can had a gradient of 10 K at'
+        ' 550 K.', 'debye_waller_b',
+        [ { 'temperatures_K' : TL.tolist(), 'b_AA2' : BL.tolist(),
+            'b_err_AA2' : [ produce.lisher_dB ] * len( TL ) } ] )
     rows = table( 'peng1996_table1_pb.csv' )
     compare.export_literature(
         'peng1996_pb', REF_PENG, 'Debye-Waller factor B of lead from 30 to'
@@ -774,8 +833,9 @@ VALIDATION = """\
 file = "Pb_sg225_butt.ncmat"
 label = "scaled to Butt et al."
 reason = "The phonon energies of Pb_sg225.ncmat scaled by {sb_rel} to the \
-mean squared displacement measured at 293 K (Butt et al. 1988, 0.0306 Aa^2): \
-Bragg peaks 11% weaker at 1 Aa, but an entropy 2.3% above the measured one at \
+mean squared displacement recommended at 293 K by Butt et al. 1988 (0.0306 \
+Aa^2): Bragg peaks 11% weaker at 1 Aa, but a displacement 10% above the one \
+measured by Lisher 1976 at 296 K, an entropy 2.3% above the measured one at \
 298 K and a heat capacity 35% too high at 10 K."
 
 [[datafile]]
@@ -784,19 +844,19 @@ label = "fit at 80 K, unscaled"
 reason = "Phonons of the force constants fitted to the phonon frequencies \
 measured at 80 K (Stedman et al. 1967), without the scaling to room \
 temperature: heat capacity within 1% of the measured one from 15 to 50 K, but \
-entropy 1.3% low at 298 K and a mean squared displacement at 293 K 6.5% below \
-that of Pb_sg225.ncmat."
+entropy 1.3% low at 298 K and a mean squared displacement at 296 K 8% below \
+the one measured by Lisher 1976."
 extra = true
 
 [[datafile]]
 file = "Pb_sg225_digitised.ncmat"
 label = "Gilat 1965, digitised"
-reason = "The curve of NCrystal 4.4.7, digitised from a calculation with \
+reason = "The curve of NCrystal 4.4.6, digitised from a calculation with \
 force constants fitted to the phonon dispersion at 100 K: mean phonon energy \
 4% above that of the force constants fitted to the frequencies measured at 80 \
 K, entropy 3% below the measured one at 298 K, and a mean squared \
-displacement at 293 K 23% below the measured one (Bragg peaks 14% stronger at \
-1 Aa than Pb_sg225.ncmat)."
+displacement at 296 K 15% below the one measured by Lisher 1976 (Bragg peaks \
+14% stronger at 1 Aa than Pb_sg225.ncmat)."
 extra = true
 
 [[plot]]
@@ -861,7 +921,7 @@ above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 \
 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at \
 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: \
 on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. \
-and 8% above the curve of NCrystal 4.4.7. Harvey et al. 1977 (orientation not \
+and 8% above the curve of NCrystal 4.4.6. Harvey et al. 1977 (orientation not \
 given) are above all curves."
 xmin = 1e-4
 xmax = 1
@@ -922,14 +982,28 @@ interaction, which fades above the Debye temperature)."
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "The only measured Debye-Waller factor of lead is the value \
-recommended by Butt et al. 1988 at 293 K, 0.0306(9) Aa^2: Pb_sg225.ncmat is \
-11% below it, and no phonon spectrum matches it and the measured entropy (the \
-curve scaled to Butt et al. has an entropy 2.3% too high at 298 K). Peng et \
-al. 1996 (calculated from the frequency distribution of Stedman et al. at 80 \
-K) are 1% below Pb_sg225.ncmat at 293 K."
+comment = "Lisher 1976 measured lead powder by neutron diffraction from 296 \
+to 550 K (shown with the correction for thermal diffuse scattering by the \
+anisotropic method he uses, the other methods within 1%). At 296 K \
+Pb_sg225.ncmat is 1.9% below it, within the stated accuracy of 2.3%, and the \
+curve scaled to Butt et al. 10% above. The 0.0306(9) Aa^2 at 293 K \
+recommended by Butt et al. 1988 is the average of Lisher and three X-ray \
+studies. Above room temperature the measured values rise much faster than a \
+phonon spectrum allows, as lead is strongly anharmonic: 14% above \
+Pb_sg225.ncmat at 396 K and 44% at 550 K (Bragg peaks at 1 Aa 23% and a \
+factor 2.4 too strong). Gamma-ray diffraction on a single \
+crystal (Day, Mullen and Shukla 1995, changes from room temperature only, in \
+figures) shows the same: their fitted parameters give a rise of 0.036 Aa^2 \
+from 296 to 507 K, Lisher 0.037, Pb_sg225.ncmat 0.020. No measurement below \
+room temperature gives absolute values. Peng et al. 1996 (calculated from the \
+frequency distribution of Stedman et al. at 80 K) are 1% below \
+Pb_sg225.ncmat at 293 K."
 xmin = 2
 xmax = 600
+
+[[plot.data]]
+literature = "lisher1976_pb"
+element = "Pb"
 
 [[plot.data]]
 literature = "butt1988_pb"
@@ -959,7 +1033,7 @@ frequencies ({rms80}% rms, unscaled branches on request), with the energies \
 scaled by {se} to the entropy at 298 K ({rmsp}% rms, {meanp}% on average). \
 Measured frequencies at 300 K are given only as figures, on average about \
 2.6% lower. On request the force constants of Gilat 1965, behind the curve of \
-NCrystal 4.4.7 ({rmsg}% rms). {dirs}."
+NCrystal 4.4.6 ({rmsg}% rms). {dirs}."
 max_shown = 10
 max_shown_reason = "The three directions of measured data and the seven \
 branches of Pb_sg225.ncmat."
@@ -990,8 +1064,8 @@ branch_reason = "{branch}"
 extra = true
 
 # EXFOR data which is not used:
-# - 11782007 (Palevsky et al. 1955, cold neutrons at 109, 296 and 573 K): a
-#   private communication, at 296 K 1.98 b at 0.18 meV, no more than the
+# - 11782007 (Palevsky et al. 1955, cold neutrons at 109, 296 and 573 K):
+#   unpublished, at 296 K 1.98 b at 0.18 meV, no more than the
 #   absorption cross section of lead alone (2.0 b), and no Bragg edge.
 # - 22104002 (Koester et al. 1988) and 22716005 (Koester et al. 1995),
 #   within 2% of 20603006 at 1.26 and 5.19 eV: columns which ncdatalibtool

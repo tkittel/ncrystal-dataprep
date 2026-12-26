@@ -1,0 +1,14 @@
+# Lisher, Acta Cryst. A32 (1976) 506, Table 1 (p. 507): Debye-Waller factor
+# B (Aa^2) of Pb from Wilson plots of neutron powder diffraction (1.3649 Aa,
+# ten reflexions, 222 left out), accurate to +-0.05 Aa^2 as stated there.
+# B_a0: before correction for thermal diffuse scattering (TDS). B_ap_as:
+# TDS corrected with the isotropic models of Paskin (1959) and Suortti
+# (1967), one column as printed. B_aWC and B_aAWC: corrected with the
+# anisotropic method of Walker and Chipman (1972), full and approximate.
+# B_calc: calculated from the anharmonic pair potential fitted there. T in K.
+T,B_a0,B_ap_as,B_aWC,B_aAWC,B_calc
+296,2.06,2.19,2.21,2.22,2.21
+396,3.13,3.29,3.31,3.32,3.35
+445,3.82,4.07,4.08,4.09,4.03
+495,4.64,4.89,4.91,4.93,4.83
+550,5.46,5.75,5.78,5.79,5.86

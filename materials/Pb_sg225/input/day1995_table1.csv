@@ -1,0 +1,11 @@
+# Day, Mullen and Shukla, Phys. Rev. B 52 (1995) 168, Table I (p. 173):
+# parameters of the Debye-Waller factor from gamma-ray diffraction on single
+# crystals (Cu and Ag 82K to 1086 and 1211K, Pb 82 to 507K), as printed,
+# uncertainties in the last digits in brackets. Model (Eq. 2): <u_Q^2> =
+# 3 hbar^2 T/(M k_B Theta^2) + m2 T^2 + m3 T^3. m4(h00) is the anisotropic
+# term of Eq. 3. Units: Theta K, m2 Aa^2/K^2, m3 Aa^2/K^3, m4 Aa^4/K^3. The
+# m2 of Pb is printed so in the table and in the text (p. 173).
+crystal,Theta,m2,m3,m4_h00
+Cu,312(3),4.1(1)e-9,5(6)e-13,2(3)e-13
+Ag,214(4),38(10)e-10,7.4(9)e-12,1(2)e-12
+Pb,83(10),61(16)e-9,3.8(3)e-11,4(6)e-12

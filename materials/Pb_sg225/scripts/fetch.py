@@ -329,6 +329,42 @@ T,B
 600.0,4.2112
 ''' )
 
+LISHER = ( '10.1107/S0567739476001101', (
+    'E. J. Lisher, Acta Cryst. A32 (1976) 506' ) )
+DAY = ( '10.1103/PhysRevB.52.168', (
+    'J. T. Day, J. G. Mullen and R. C. Shukla, Phys. Rev. B 52 (1995) 168' ) )
+
+TABLES['lisher1976_table1.csv'] = ( *LISHER, '''\
+# Lisher, Acta Cryst. A32 (1976) 506, Table 1 (p. 507): Debye-Waller factor
+# B (Aa^2) of Pb from Wilson plots of neutron powder diffraction (1.3649 Aa,
+# ten reflexions, 222 left out), accurate to +-0.05 Aa^2 as stated there.
+# B_a0: before correction for thermal diffuse scattering (TDS). B_ap_as:
+# TDS corrected with the isotropic models of Paskin (1959) and Suortti
+# (1967), one column as printed. B_aWC and B_aAWC: corrected with the
+# anisotropic method of Walker and Chipman (1972), full and approximate.
+# B_calc: calculated from the anharmonic pair potential fitted there. T in K.
+T,B_a0,B_ap_as,B_aWC,B_aAWC,B_calc
+296,2.06,2.19,2.21,2.22,2.21
+396,3.13,3.29,3.31,3.32,3.35
+445,3.82,4.07,4.08,4.09,4.03
+495,4.64,4.89,4.91,4.93,4.83
+550,5.46,5.75,5.78,5.79,5.86
+''' )
+
+TABLES['day1995_table1.csv'] = ( *DAY, '''\
+# Day, Mullen and Shukla, Phys. Rev. B 52 (1995) 168, Table I (p. 173):
+# parameters of the Debye-Waller factor from gamma-ray diffraction on single
+# crystals (Cu and Ag 82K to 1086 and 1211K, Pb 82 to 507K), as printed,
+# uncertainties in the last digits in brackets. Model (Eq. 2): <u_Q^2> =
+# 3 hbar^2 T/(M k_B Theta^2) + m2 T^2 + m3 T^3. m4(h00) is the anisotropic
+# term of Eq. 3. Units: Theta K, m2 Aa^2/K^2, m3 Aa^2/K^3, m4 Aa^4/K^3. The
+# m2 of Pb is printed so in the table and in the text (p. 173).
+crystal,Theta,m2,m3,m4_h00
+Cu,312(3),4.1(1)e-9,5(6)e-13,2(3)e-13
+Ag,214(4),38(10)e-10,7.4(9)e-12,1(2)e-12
+Pb,83(10),61(16)e-9,3.8(3)e-11,4(6)e-12
+''' )
+
 def tables( p ):
     # Tables of publications, transcribed as printed (see the headers).
     for fn, ( doi, origin, text ) in TABLES.items():

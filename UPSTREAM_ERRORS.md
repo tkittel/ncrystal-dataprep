@@ -124,3 +124,4 @@ entry, what is wrong, the evidence, and the material where it was found.
 | EXFOR 14225002 (Harvey and Smith, quartz single crystal) | Sample given as "Si2O3 single crystal". The cross section is 3.7% above the free-atom value at 3 to 100 eV, where phonons no longer matter | Free-atom cross sections of Si and O; other epithermal sets (EXFOR 20603002, 11026013) agree with it within 1.4% | SiO2-alpha_sg154_AlphaQuartz |
 | EXFOR 11026013 (Rayburn and Wollan, quartz) | Author given as "E.O.Wollen" | E. O. Wollan | SiO2-alpha_sg154_AlphaQuartz |
 | EXFOR 21660021 (Koester et al., MgO) | Target given as an Mg compound | Koester et al., Z. Phys. A 292 (1979) 95, Table 4, gives the value for Mg metal | MgO_sg225_Periclase |
+| N. M. Butt et al., Acta Cryst. A44 (1988) 396, Table 2 and references (Pb) | Lisher, Acta Cryst. A32, 506 cited as 1978 | Volume A32 of Acta Cryst. is of 1976 (doi:10.1107/S0567739476001101) | Pb_sg225 |
