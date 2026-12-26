@@ -138,6 +138,20 @@ class Run:
                                 for line in m.group(1).splitlines() ] )
         return self.cell
 
+    def relax_atoms( self ):
+        # Relaxes the atoms at a fixed cell (relax) and updates them. Returns
+        # the pressure (kbar) of the final structure.
+        inp = self._pw_input( 'relax' ).replace(
+            '&cell\n  press_conv_thr = 0.1\n/\n', '' )
+        out = self._exe( 'pw.x', inp, 'relax' )
+        fin = out[ out.rindex( 'Begin final coordinates' ): ]
+        n = len( self.atoms )
+        m = re.search( r'ATOMIC_POSITIONS \(crystal\)\s*\n((?:.*\n){'
+                       + str( n ) + '})', fin )
+        self.atoms = [ ( s[0], *( float( x ) for x in s[1:4] ) ) for s in
+                       ( line.split() for line in m.group(1).splitlines() ) ]
+        return float( re.findall( r'P= *(\S+)', out )[-1] )
+
     def dfpt( self, qgrid ):
         # SCF, DFPT on a q-grid, and real space force constants (x.fc).
         self._exe( 'pw.x', self._pw_input( 'scf' ), 'scf' )
