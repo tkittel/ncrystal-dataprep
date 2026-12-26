@@ -24,8 +24,9 @@
 
 # Writes results/BO3H3_sg2_BoricAcid.ncmat: the room temperature cell of
 # Zachariasen (1954), the positions and the shapes of the displacements
-# (uij) of the neutron study of Craven and Sabine (1966, on D3 11BO3, with D
-# taken as H), and the VDOS curves of the earlier file.
+# (uij) of B and O of the neutron study of Craven and Sabine (1966, on D3
+# 11BO3, with D taken as H, which gets no uij), and the VDOS curves of the
+# data file of NCrystal 4.4.6.
 
 import numpy as np
 
@@ -61,7 +62,8 @@ craven = { 'B1' : ( 6464, 4263, 2556, 147, 135, 387, 73, 74, 58 ),
 header = """
 Boric acid, B(OH)3 (orthoboric acid, sassolite, triclinic, SG-2 / P-1)
 
-Under usual conditions this phase exists until 444K.
+Under usual conditions this phase exists up to about 373K, where it starts
+to lose water and turn into metaboric acid [1] (it melts at about 444K).
 
 Structure from two studies at room temperature, the cell from:
 
@@ -69,15 +71,16 @@ Structure from two studies at room temperature, the cell from:
    Zachariasen, W. H. [Acta Crystallographica 7, 1954]
    DOI: https://dx.doi.org/10.1107/S0365110X54000886
 
-and the positions and the anisotropic displacements (uij) from neutron
-diffraction on D3(11B)O3, with D taken as H:
+and the positions, and the anisotropic displacements (uij) of B and O,
+from neutron diffraction on D3(11B)O3, with D taken as H:
 
    "A Neutron Diffraction Study of Orthoboric Acid D3 11BO3"
    Craven, B. M. and Sabine, T. M. [Acta Crystallographica 20, 1966]
    DOI: https://dx.doi.org/10.1107/S0365110X66000446
 
 Only the shape of the uij is used, the magnitudes of the displacements
-follow from the VDOS curves.
+follow from the VDOS curves. H is given no uij. The cell agrees within
+0.25% in volume with that measured at 296K by [2] (273.4Aa^3).
 
 This crystal structure is also compatible with structure obtained from the
 entries below (at 105K and relaxed by DFT, with cells 4% and 9% smaller,
@@ -92,15 +95,23 @@ software from Figure 9 of:
    "Vibrational Properties of Bulk Boric Acid 2A and 3T Polymorphs and Their
     Two-Dimensional Layers: Measurements and Density Functional Theory
     Calculations"
-   Bezerra da Silva, M., et al., The Journal of Physical Chemistry A 2018
-   122 (5), 1312-1325, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
+   Bezerra da Silva, M., Santos, R. C. R., Freire, P. T. C., Caetano,
+   E. W. S. and Freire, V. N., The Journal of Physical Chemistry A 122
+   (2018) 1312, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
 
-These curves were calculated at a cell 6.5% smaller than the one above, and
-are too stiff: the mean squared displacements they give at 293K (B {b},
-O {o}, H {h}Aa^2) are {rb}, {ro} and {rh} of those measured
-by Craven and Sabine (B {mb}, O {mo}, D {md}Aa^2, and {an} times
-larger normal to the layers than in them). At 105K, they are {gb} (B) and
-{go} (O) of the values of the X-ray study at 105K (COD 9007675).
+These curves were calculated at a cell 6.5% smaller than that of
+Zachariasen, and are too stiff: the mean squared displacements they give
+at 293K (B {b}, O {o}, H {h}Aa^2) are {rb}, {ro} and {rh}
+of those measured by Craven and Sabine (B {mb}, O {mo}, D {md}Aa^2,
+and {an} times larger normal to the layers than in them).
+
+References:
+ [1]: M. A. Lonappan, "Thermal Expansion of Boric Acid", Proc. Indian
+      Acad. Sci. A 42 (1955) 10, https://doi.org/10.1007/BF03053556
+ [2]: Z. Wu, J. C. Roldao, F. Rauch, A. Friedrich, M. Ferger, F. Wuerthner,
+      J. Gierschner and T. B. Marder, "Pure Boric Acid Does Not Show
+      Room-Temperature Phosphorescence (RTP)", Angew. Chem. Int. Ed. 61
+      (2022) e202200599, https://doi.org/10.1002/anie.202200599
 """
 
 def element( lbl ):
@@ -173,12 +184,13 @@ def directions( f, normal ):
     return { e : np.mean( v, axis = 0 ) for e, v in out.items() }
 
 def site_list():
-    # (element, x, y, z, uij) of the sites.
+    # (element, x, y, z[, uij]) of the sites: uij of B and O only.
     out = []
     for lbl, v in craven.items():
         p = tuple( x * 1e-4 for x in v[:3] )
-        out.append( ( element( lbl ), *p, review.symmetrised_uij(
-            craven_uij( lbl ), p, cell, hall ) ) )
+        u = () if element( lbl ) == 'H' else ( review.symmetrised_uij(
+            craven_uij( lbl ), p, cell, hall ), )
+        out.append( ( element( lbl ), *p, *u ) )
     return out
 
 def composer( text ):
@@ -190,19 +202,15 @@ def old():
 def text():
     comp = review.with_curves( composer( '' ), old() )
     m = review.msd( comp )
-    m105 = review.msd( comp, 105 )
     mm = measured_msd()
     an = sorted( v[2] / v[1] for v in mm.values() )
-    g = directions( matutils.subdir( 'input' ) / 'cod_9007675.cif', 2 )
     return header.format(
         b = m['B'], o = m['O'], h = m['H'],
         rb = f'{float( m["B"] ) / mm["B"][0]:.2f}',
         ro = f'{float( m["O"] ) / mm["O"][0]:.2f}',
         rh = f'{float( m["H"] ) / mm["H"][0]:.2f}',
         mb = f'{mm["B"][0]:.3f}', mo = f'{mm["O"][0]:.3f}',
-        md = f'{mm["H"][0]:.3f}', an = f'{an[0]:.1f}-{an[-1]:.1f}',
-        gb = f'{float( m105["B"] ) / g["B"][0]:.2f}',
-        go = f'{float( m105["O"] ) / g["O"][0]:.2f}' )
+        md = f'{mm["H"][0]:.3f}', an = f'{an[0]:.1f} to {an[-1]:.1f}' )
 
 def main():
     for e, ( q, inpl, norm ) in measured_msd().items():

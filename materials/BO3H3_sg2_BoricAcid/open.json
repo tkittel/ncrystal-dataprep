@@ -1,39 +1,7 @@
 {
- "papers_wanted": [
-  {
-   "search": "Nuclear quantum dynamics of boric acid as probed by a thermal-to-epithermal neutron station, Dziedzic-Kocurek Silarski Drużbicki Grabowski Krzystyniak",
-   "publication": "K. Dziedzic-Kocurek, M. Silarski, K. Drużbicki, P. Grabowski and M. Krzystyniak, Sci. Rep. 15 (2025) 45447, doi:10.1038/s41598-025-29342-2",
-   "need": "any inelastic neutron spectrum of H3BO3 (e.g. TOSCA), or a modern diffraction study of its displacements at several temperatures: to check the VDOS (msd 0.45 of the measured at 293K, 0.8 at 105K) and the factor 4 growth of the measured msd from 105 to 293K This paper compares ab initio spectra with the measured TOSCA INS spectrum of 11B-enriched H3BO3 at 10K (mode energies in Table 2), and gives VESUVIO momentum widths and kinetic energies of H, B and O at room temperature and a measured total cross section."
-  },
-  {
-   "search": "Boric acid, Parker",
-   "publication": "S. F. Parker, Boric acid, INS spectrum measured on TOSCA (ISIS INS database), STFC eData (2015), doi:10.5286/edata/101 (related to Inorg. Chem. 54 (2015) 2213)",
-   "need": "any inelastic neutron spectrum of H3BO3 (e.g. TOSCA), or a modern diffraction study of its displacements at several temperatures: to check the VDOS (msd 0.45 of the measured at 293K, 0.8 at 105K) and the factor 4 growth of the measured msd from 105 to 293K This dataset has the measured TOSCA spectrum of 11B-enriched B(OH)3 as a data file (CC BY 4.0)."
-  },
-  {
-   "search": "Electron density of orthoboric acid determined by X-ray diffraction at 105 K and ab initio calculations, Gajhede Larsen Rettrup",
-   "publication": "M. Gajhede, S. Larsen, S. Rettrup, Acta Cryst. B 42 (1986) 545, doi:10.1107/S0108768186097720 (COD 9007675)",
-   "need": "structure and uij of B and O at 105K, taken from COD 9007675 (old file, msd comparison at 105K in the header), and the O1 Uiso (0.123 in COD, taken as a typo for 0.0123)"
-  },
-  {
-   "search": "Boric acid as supramolecular graphite, Das Yadava Reddy Saha",
-   "publication": "Das et al., Chem. Commun. 61 (2025) 17649, doi:10.1039/d4cc05586a (COD 7134159)",
-   "need": "temperature of the measurement (COD gives 167(90)K, its volume equals that at 105K) and the uij of B and O used in the msd comparison, taken from COD"
-  },
-  {
-   "search": "Pure Boric Acid Does Not Show Room-Temperature Phosphorescence (RTP), Wu Roldao Rauch Friedrich Ferger Würthner Gierschner Marder",
-   "publication": "Z. Wu, J. C. Roldao, F. Rauch, A. Friedrich, M. Ferger, F. Würthner, J. Gierschner and T. B. Marder, Angew. Chem. Int. Ed. 61 (2022) e202200599, doi:10.1002/anie.202200599",
-   "need": "uij of B and O at 100 and 296K (single crystal X-ray, CIF files in the supporting information, CC BY 4.0). Its 296K cell (V 273.4 Aa^3) confirms the room temperature structure and its uij shapes agree with Craven and Sabine, but its 100K Ueq are 1.7-1.8 times those of Gajhede et al. at 105K: the msd of the file are 0.43-0.45 of these at 100K and 0.56 at 296K",
-   "open_access": true
-  },
-  {
-   "search": "Low Temperature Heat Capacities of Inorganic Solids. I. The Heat Capacity of Boric Acid from 16 to 296 K, Johnston Kerr",
-   "publication": "H. L. Johnston and E. C. Kerr, J. Am. Chem. Soc. 72 (1950) 4733-4738, doi:10.1021/ja01166a107",
-   "need": "measured Cp of H3BO3 from 16 to 296K (tables). NIST-JANAF B-056 starts at 100K, where the Cv of the VDOS is already 12% below its Cp: the Cp below 100K tests the soft interlayer modes, where the VDOS is too stiff",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "Boric acid: phase range to 444K (melting) or to about 373K (dehydration, Lonappan 1955)? COD 9014010 and 7134159 dropped from the compatible list (Bragg 11-12% off)."
+  "BO3H3_sg2_BoricAcid: the proposed file adds uij to the 6 B and O sites (none in NCrystal 4.4.6), with the shapes of the neutron study of Craven and Sabine 1966 at room temperature: anisotropy 0.8 to 1.6, B and O moving 2.4 to 3.2 times more normal to the layers than in them (Wu et al. 2022 confirm the shapes at 296K by X-ray, per the triage). The 6 H sites get no uij, as in NCrystal 4.4.6 (the D sites of Craven and Sabine are as anisotropic, but the dynamics of H are left for a full pass). Bragg cross sections change by 2.6% on average from 0.5 to 6 Aa, mostly from the room temperature cell. Proposed: keep the uij of B and O. Or drop them, so that the quick fix changes only the structure?",
+  "BO3H3_sg2_BoricAcid: the VDOS curves (DFT of Bezerra da Silva et al. 2018 at a cell 6.5% smaller) are kept although too stiff: msd at 293K 0.45 (B, O) and 0.58 (H) of Craven and Sabine 1966, Cv 11 to 13% below the Cp of NIST-JANAF, entropy implying phonon energies 3% (100K) to 9% (400K) lower. No other phonon calculation exists (no phonondb entry, no Materials Project phonons). A better VDOS needs DFT with dispersion corrections at the room temperature cell (28 atoms), checked against the TOSCA spectrum (Parker 2015, open data) and the Cp of Johnston and Kerr 1950 (held). Proposed: keep the curves in this quick fix, with the note in the header. Agreed?"
  ]
 }

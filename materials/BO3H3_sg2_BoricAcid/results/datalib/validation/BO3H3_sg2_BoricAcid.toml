@@ -1,0 +1,63 @@
+summary = """
+Orthoboric acid, B(OH)3: layers of molecules held by hydrogen bonds. It loses water from about 373K. The structure is that at room temperature: the cell of Zachariasen (1954, X-ray), confirmed within 0.25% in volume at 296K by Wu et al. (2022), with the positions and the shapes of the displacements of B and O of the neutron study of Craven and Sabine (1966) on D3BO3. The structure at 105K (Gajhede et al. 1986) has a 4.1% smaller volume, mostly from a smaller layer spacing, and would make macroscopic cross sections 4% too high at room temperature. B and O move 2.4 to 3.2 times more normal to the layers than in them. H has no uij.
+
+The VDOS curves are from DFT with dispersion corrections (Bezerra da Silva et al. 2018) at a cell 6.5% smaller than at room temperature, and too stiff: their displacements at 293K are 0.45 (B, O) and 0.58 (H) of the measured ones, and the evaluated entropy implies phonon energies 7% lower at 298K. No other phonon calculation of boric acid was found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of BO3H3_sg2_BoricAcid.ncmat against measured displacements and evaluated heat
+# capacities and entropies. No total cross section of boric acid is in
+# EXFOR, and absorption by boron dominates below a few eV.
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Ueq of B, O and D (for H) from the neutron study of Craven and Sabine 1966 (D3 11BO3, room temperature). The phonon spectra of BO3H3_sg2_BoricAcid.ncmat give 0.45 (B), 0.45 (O) and 0.58 (H) of these values: they were calculated at a cell 6.5% smaller, and the interlayer modes are too stiff. An X-ray study at 296 K (Wu et al. 2022) gives B and O 20% smaller than Craven and Sabine. All atoms move 2.4 to 3.2 times more normal to the layers than in them."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "craven1966_bo3h3_b"
+element = "B"
+
+[[plot.data]]
+literature = "craven1966_bo3h3_o"
+element = "O"
+
+[[plot.data]]
+literature = "craven1966_bo3h3_h"
+element = "H"
+note = "D in D3BO3"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF from 100 K (an evaluation of calorimetry). The harmonic heat capacity of BO3H3_sg2_BoricAcid.ncmat is 11 to 13% below it from 100 to 400 K. Part of this is the difference of Cp and Cv, large in boric acid (volume expansion 2.6e-4/K near room temperature, Lonappan 1955), so the heat capacity is a weaker test than the displacements."
+xmin = 10
+xmax = 400
+
+[[plot.data]]
+literature = "janaf_b056_bo3h3"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF from 100 K. The entropy of BO3H3_sg2_BoricAcid.ncmat is below it at all temperatures: the entropy implies phonon energies 3% (100 K) to 9% (400 K) lower than those of BO3H3_sg2_BoricAcid.ncmat."
+xmin = 10
+xmax = 400
+
+[[plot.data]]
+literature = "janaf_b056_bo3h3_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum per element of boric acid was found: the inelastic neutron spectrum measured on TOSCA (Parker, STFC eData 2015) weighs the modes by their neutron cross sections, mostly H."

@@ -25,9 +25,9 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # distances, the VDOS curves, heat capacity and entropy against NIST-JANAF,
 # msd against the measured displacements (mean, in the layers and normal to
-# them), and total cross sections of the old and new file. Also a check of
-# the uij with independent structure factors, an estimate of how H would
-# differ from the measured D, and the validation data for ncrystal-datalib.
+# them), and total cross sections of the data file of NCrystal 4.4.6 and
+# of the proposed one. Also a check of the uij with independent structure
+# factors, and the validation data for ncrystal-datalib.
 
 import numpy as np
 import produce
@@ -51,10 +51,10 @@ def measured():
 
 def files():
     # (label, file, line style) of the data files.
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn,
-               '--' ),
-             ( 'new file (old VDOS)', matutils.subdir( 'results' ) / fn,
-               '-' ) )
+    return ( ( compare.old( '105K structure' ),
+               matutils.subdir( 'input' ) / fn, '--' ),
+             ( compare.proposed( 'room temperature structure' ),
+               matutils.subdir( 'results' ) / fn, '-' ) )
 
 def gajhede():
     # Text of COD 9007675 with the Uiso of O1 fixed: 0.123 for 0.0123 (its
@@ -72,12 +72,15 @@ def structures():
                None ),
              ( 'COD 7134159 (X-ray, 167(90)K)', inp / 'cod_7134159.cif', None ),
              ( 'mp-23791 (relaxed)', inp / 'mp-23791.cif', None ) )
-    return review.structures( matutils.subdir( 'results' ) / fn, inp / fn,
-                              'old file (Gajhede 1986, 105K)', cifs )
+    s = review.structures( matutils.subdir( 'results' ) / fn, inp / fn,
+                           compare.old( 'Gajhede 1986, 105K' ), cifs )
+    return [ ( compare.proposed( 'Zachariasen 1954, Craven 1966' ),
+               *s[0][1:] ),
+             *s[1:] ]
 
 def plot_directions( meas, tmax = 450 ):
-    # msd of the old VDOS in the layers and normal to them (scaled by the uij
-    # shapes of the new file, as NCrystal does), against the measured ones,
+    # msd of the VDOS curves in the layers and normal to them (scaled by the uij
+    # measured shapes, as NCrystal does), against the measured ones,
     # with the in-plane U of Zachariasen 1954 (B = 2.37 Aa^2 for B and O, at
     # room temperature).
     plt = plots.plt()
@@ -119,7 +122,7 @@ def ratios( meas ):
     for lbl, t, u in meas:
         m = review.msd_at( matutils.subdir( 'input' ) / fn, t )
         sh = produce.measured_msd()
-        print( f'old VDOS / {lbl.removeprefix( "MEASURED: " )} at {t}K: '
+        print( f'VDOS curves / {lbl.removeprefix( "MEASURED: " )} at {t}K: '
                + ', '.join(
                    f'{e} ' + ' '.join(
                        f'{m[e] * s / v:.2f}' for s, v in zip(
@@ -127,23 +130,137 @@ def ratios( meas ):
                            u[e], strict = True ) )
                    for e in elements if e in u ) + ' (mean, in, normal)' )
 
-def h_vs_d( T = 293 ):
-    # Estimate of the msd of H minus that of D (Aa^2), from the O-H modes
-    # alone (external modes give both nearly the same msd): measured bands
-    # of H3BO3 (Bezerra da Silva et al. 2018, Table 2): B-O-H bending normal
-    # to the layers 881 cm-1, in the layers 1196 cm-1, O-H stretching 3217
-    # cm-1, each taken as moving H alone, D at 1/sqrt(2) of the energies.
-    c = 1.239841984e-1 # meV per cm-1
-    hb = 2.0901 # hbar^2/(2 amu) in meV Aa^2
-    def msd( E, M ):
-        return hb / ( M * E ) / np.tanh( E / ( 2 * compare.KB * 1e3 * T ) )
-    out = []
-    for wn in ( 1196, 3217, 881 ):
-        E = wn * c
-        out.append( msd( E, 1.008 ) - msd( E / np.sqrt( 2 ), 2.014 ) )
-    inl, norm = ( out[0] + out[1] ) / 2, out[2]
-    print( f'H minus D at {T}K (estimate): in the layers {inl:.4f}, normal '
-           f'{norm:.4f}, mean {( 2 * inl + norm ) / 3:.4f} Aa^2' )
+def xs_ratios():
+    # Total cross section per atom of the proposed file over that of
+    # NCrystal 4.4.6, and the macroscopic one.
+    wl = np.array( [ 0.5, 1.0, 1.8, 4.0, 6.0, 8.0 ] )
+    for t in ( 293.15, 20 ):
+        old, new = ( compare.total_xs( review.load( f, '', t ), wl )
+                     for _, f, _ in files() )
+        print( f'total cross section per atom, proposed / NCrystal 4.4.6 at'
+               f' {t:g}K: ' + ', '.join( f'{w:g}Aa {r:.3f}' for w, r
+                                         in zip( wl, new / old,
+                                                 strict = True ) ) )
+
+def datalib( meas ):
+    ref = { 'janaf' : {
+        'authors' : [ 'M.W.Chase' ],
+        'title' : ( 'NIST-JANAF Thermochemical Tables, Fourth Edition, table'
+                    ' B-056 (boric acid, crystal)' ),
+        'publication' : ( 'Journal of Physical and Chemical Reference Data,'
+                          ' Monograph 9 (1998)' ),
+        'year' : 1998, 'doi' : '10.18434/T42S31' },
+            'craven' : {
+        'authors' : [ 'B.M.Craven', 'T.M.Sabine' ],
+        'title' : ( 'A neutron diffraction study of orthoboric acid'
+                    ' D3 11BO3' ),
+        'publication' : 'Acta Crystallographica 20 (1966) 214-219',
+        'year' : 1966, 'doi' : '10.1107/S0365110X66000446' } }
+    T, cp, S = compare.janaf( 'B-056', tmin = 100, tmax = 400 )
+    behind = ( ' An evaluation of calorimetry (Johnston and Kerr 1950 below'
+               ' room temperature), so shown as calculated.' )
+    compare.export_literature(
+        'janaf_b056_bo3h3', ref['janaf'], 'Heat capacity of crystalline boric'
+        ' acid per mol of B(OH)3, from 100 to 400 K, from table B-056 of'
+        ' NIST-JANAF.' + behind, 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(), 'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_b056_bo3h3_entropy', ref['janaf'], 'Entropy of crystalline'
+        ' boric acid per mol of B(OH)3, from 100 to 400 K, from table B-056 of'
+        ' NIST-JANAF.' + behind, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    crav = meas[-1][2]
+    for e, name in ( ( 'B', 'boron' ), ( 'O', 'oxygen' ), ( 'H', None ) ):
+        compare.export_literature(
+            f'craven1966_bo3h3_{e.lower()}', ref['craven'],
+            ( f'Equivalent isotropic displacement Ueq of {name}' if name else
+              'Equivalent isotropic displacement Ueq of deuterium' )
+            + ' in D3 11BO3 (93% D), mean over its sites, from the'
+            ' anisotropic displacements of Table 3 of the publication'
+            ' (single crystal neutron diffraction, temperature not stated,'
+            ' presumably room temperature, R 0.13, no extinction'
+            ' correction).', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( float( crav[e][0] ), 4 ) ] } ] )
+    m = review.msd_at( matutils.subdir( 'results' ) / fn, 293 )
+    r = { e : m[e] / crav[e][0] for e in elements }
+    cv = 7 * compare.cv_file( matutils.subdir( 'results' ) / fn, T )
+    q = cv / cp
+    compare.export_validation( fn, f"""\
+# Validation of {fn} against measured displacements and evaluated heat
+# capacities and entropies. No total cross section of boric acid is in
+# EXFOR, and absorption by boron dominates below a few eV.
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Ueq of B, O and D (for H) from the neutron study of Craven and \
+Sabine 1966 (D3 11BO3, room temperature). The phonon spectra of {fn} give \
+{r['B']:.2f} (B), {r['O']:.2f} (O) and {r['H']:.2f} (H) of these values: \
+they were calculated at a cell 6.5% smaller, and the interlayer modes are \
+too stiff. An X-ray study at 296 K (Wu et al. 2022) gives B and O 20% \
+smaller than Craven and Sabine. All atoms move 2.4 to 3.2 times more normal \
+to the layers than in them."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "craven1966_bo3h3_b"
+element = "B"
+
+[[plot.data]]
+literature = "craven1966_bo3h3_o"
+element = "O"
+
+[[plot.data]]
+literature = "craven1966_bo3h3_h"
+element = "H"
+note = "D in D3BO3"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF from 100 K (an evaluation of calorimetry). The harmonic \
+heat capacity of {fn} is {100 * ( 1 - q.max() ):.0f} to \
+{100 * ( 1 - q.min() ):.0f}% below it from 100 to 400 K. Part of this is \
+the difference of Cp and Cv, large in boric acid (volume expansion 2.6e-4/K \
+near room temperature, Lonappan 1955), so the heat capacity is a weaker test \
+than the displacements."
+xmin = 10
+xmax = 400
+
+[[plot.data]]
+literature = "janaf_b056_bo3h3"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF from 100 K. The entropy of {fn} is below it at all \
+temperatures: the entropy implies phonon energies 3% (100 K) to 9% (400 K) \
+lower than those of {fn}."
+xmin = 10
+xmax = 400
+
+[[plot.data]]
+literature = "janaf_b056_bo3h3_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum per element of boric acid \
+was found: the inelastic neutron spectrum measured on TOSCA (Parker, STFC \
+eData 2015) weighs the modes by their neutron cross sections, mostly H."
+""" )
 
 def main():
     s = structures()
@@ -164,10 +281,10 @@ def main():
                                       for lbl, t, u in meas ], tmax = 450 )
     plot_directions( meas )
     ratios( meas )
-    h_vs_d()
     review.plot_xs( list( files() ), ( 293.15, 20 ) )
-    compare.export_janaf( 'B-056', natoms = 7, formula = 'B(OH)3' )
+    xs_ratios()
     review.summary( [ ( lbl, f ) for lbl, f, _ in files() ], elements )
+    datalib( meas )
 
 if __name__ == '__main__':
     main()

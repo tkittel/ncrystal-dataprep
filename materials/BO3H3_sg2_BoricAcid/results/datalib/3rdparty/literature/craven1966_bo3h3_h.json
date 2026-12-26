@@ -1,0 +1,19 @@
+{
+ "id": "craven1966_bo3h3_h",
+ "reference": {
+  "authors": ["B.M.Craven", "T.M.Sabine"],
+  "title": "A neutron diffraction study of orthoboric acid D3 11BO3",
+  "publication": "Acta Crystallographica 20 (1966) 214-219",
+  "year": 1966,
+  "doi": "10.1107/S0365110X66000446"
+ },
+ "origin": "Equivalent isotropic displacement Ueq of deuterium in D3 11BO3 (93% D), mean over its sites, from the anisotropic displacements of Table 3 of the publication (single crystal neutron diffraction, temperature not stated, presumably room temperature, R 0.13, no extinction correction).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0599]
+  }
+ ]
+}
