@@ -132,7 +132,9 @@ the mean squared displacement is about 15% larger than from this curve.
 The curve of the force constants at 205K of [2] fits the entropy at 298K
 and gives Bragg cross sections 20% lower at 293K (1 and 2Aa wavelength),
 but is too soft below 250K (Bragg cross sections 18% lower at 80K and
-1Aa).
+1Aa). The phonons measured at 205K in [2] are on average 6.9% below the
+branches of the force constants behind this curve, more than the
+entropies of [1] imply at 200K (about 2%).
 """
 
 vdos_new = """

@@ -87,9 +87,12 @@ note (every crystalline file cites its Materials Project entry).
 - J. R. D. Copley and B. N. Brockhouse, "Crystal dynamics of rubidium. I.
   Measurements and harmonic analysis", Can. J. Phys. 51 (1973) 657,
   https://doi.org/10.1139/p73-087: phonons measured at 12, 85, 120 and
-  205K (Table 1), and force constants of four-neighbour fits at each
-  temperature (Table 2, typed into `scripts/produce.py`, checked against
-  the page image). Their VDOS curves (12 and 120K) are only in a figure.
+  205K (Table 1, a scanned page: transcribed into
+  `input/copley1973_table1.csv`, each row read twice and spot-checked
+  against the page images, values kept as printed), and force constants
+  of four-neighbour fits at each temperature (Table 2, typed into
+  `scripts/produce.py`, checked against the page image). Their VDOS
+  curves (12 and 120K) are only in a figure.
 - V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
   crystals", Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: a model of the Debye-Waller
@@ -177,10 +180,15 @@ Phonon energies implied by the entropy, relative to each curve:
 | 120K curve scaled to the entropy at 298.15K | +3.7% | +9.7% | +8.1% | +5.1% | +1.2% | 0.0% |
 
 The 120K curve is right near 150K, close to the temperature of its force
-constants. The 205K curve is not right at 205K, but near room
-temperature: it is 4% softer than the entropy implies at 200K, so the fit
-at 205K (fewer phonons measured, with larger errors) has softer modes
-than the crystal. Extrapolating it further makes it 4% too soft at 298K.
+constants. The 205K curve is not right at 205K by the entropy, but near
+room temperature: it is 4% softer than the entropy implies at 200K. Yet
+it fits the phonons measured at 205K within 2.0% rms (see the dispersion
+below), so the phonons measured at 205K are softer than the entropy
+implies there: by the mean ln(E) of the force constants, 5.4% below
+those at 120K, against 1.9% from the entropy at 200K. Fewer phonons were
+measured at 205K, with larger errors, and the entropy weighs all modes,
+so the two do not settle which is right. Extrapolating the 205K curve
+further makes it 4% too soft at 298K.
 At 298.15K the 205K curve is within 1.4%, as close as the empirical
 scaling of the 120K curve, with the shape of measured phonons:
 
@@ -193,6 +201,36 @@ scaling of the 120K curve, with the shape of measured phonons:
 | 205K extrapolated to 293K | 0.2367 |
 | 120K curve scaled to the entropy at 298.15K | 0.2029 |
 | model of Sears and Shelley 1991 (from the 120K distribution) | 0.1680 |
+
+Phonon dispersion (`plot_dispersion` in `scripts/plots.py`): the
+frequencies of Table 1 of Copley and Brockhouse at 120 and 205K against
+the branches of their force constants at 120K (behind the kept curve)
+and 205K (behind the candidate), along the three symmetry axes and two
+lines off them (from H to N along [zeta,zeta,1], from N through P to N
+along [1/2,1/2,zeta]). The polarisations of the printed branches are
+fixed by symmetry on all five lines (checked as eigenvectors). Repeats
+of a measurement at a symmetry point (asterisk in the table, 20 rows at
+each temperature, 17 at 205K) count once:
+
+![Dispersion](results/plots/dispersion.svg)
+
+Branches over measured frequencies minus 1, mean (rms), all lines:
+
+| Measured at | 12K (37 points) | 85K (31) | 120K (94) | 205K (29) |
+| --- | --- | --- | --- | --- |
+| force constants at 120K | -3.6% (4.5%) | -1.0% (3.0%) | +0.1% (2.1%) | +6.9% (7.6%) |
+| force constants at 205K | -8.8% (9.4%) | -6.9% (7.6%) | -5.9% (7.6%) | +0.6% (2.0%) |
+
+The measured phonons soften on heating: by 3.7% from 12 to 120K and by
+6.9% from 120 to 205K at the measured points (mean ln(E) of the force
+constants: +2.1% at 12K, +0.5% at 85K and -5.4% at 205K against 120K).
+The entropy implies +3.0% at 20K, +2.3% at 80K and -1.9% at 200K against
+the 120K curve: it agrees at 12K, but implies less softening from 85 to
+205K than the phonons. At 205K the kept curve gives Bragg cross sections
+24% above those of the 205K curve (1 Aa wavelength), which matches the
+phonons there. Off the symmetry axes (26 points at 120K, 3 at 12K, none
+at 85 and 205K) the 120K branches are within 1.5% rms. The median error
+of the measured frequencies is 2.4%.
 
 The model of Sears and Shelley (and the B of Peng et al. 1996, from the
 same VDOS) rests on the 120K distribution, so it is not an independent
@@ -248,14 +286,14 @@ On the validation page (`results/datalib/`):
 - the VDOS (no measured spectrum).
 - the 205K curve as a data file shown by default, with the trade-off in
   numbers in the summary, its reason and the comments.
+- the phonon dispersion of Copley and Brockhouse 1973 in three plots:
+  along the symmetry axes at 120K (the force constants at 120K by
+  default, the data at 12, 85 and 205K and the force constants at 205K
+  on request) and at 205K (the reverse), and off the axes at 120K.
 
 Missing: any total cross section of a described Rb sample, Bragg edge or
 diffraction data that test the cell, a measured Debye-Waller factor (none
-found, so no msd plot), and the phonon dispersion measured at 12 to 205K
-(Copley and Brockhouse 1973) with the branches of the force constants:
-Table 1 of the paper (measured frequencies at 12, 85, 120 and 205K) is a
-scanned page without a text layer, to be transcribed as in
-docs/process.md before a dispersion plot can be made.
+found, so no msd plot).
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
@@ -277,7 +315,9 @@ same (same VDOS):
 - The VDOS curve is too stiff for room temperature (phonon energies 7%
   too high at 298K, from evaluated entropies). Options: keep it (done,
   with a note in the header), the 205K curve of Copley and Brockhouse
-  (right entropy near room temperature, too soft below 200K), or scale
+  (right entropy near room temperature, too soft below 200K by the
+  entropy, but fitting the phonons measured at 205K, where the kept
+  curve is 6.9% too stiff), or scale
   the 120K curve to the entropy at 293K (empirical). Proposed: keep it in
   this quick fix, and settle the room temperature VDOS of K, Rb and Na
   together in a full pass (question in `open.json`).

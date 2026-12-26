@@ -30,6 +30,8 @@
 # ncrystal-datalib: validation plots, data from publications and the data
 # file of the 205K candidate.
 
+import csv
+
 import bvk
 import NCrystal as NC
 import numpy as np
@@ -43,6 +45,35 @@ mass = 85.468
 janaf_table = 'Rb-002'
 tmelt = 312.45
 exfor_joki = '11443004'
+THZ = 4.135667696 # meV per THz
+
+# Directions of Table 1 of Copley and Brockhouse 1973, as named here: the
+# start (units 2pi/a), q per unit of zeta, the largest zeta and the
+# polarisations of the printed branches, fixed by symmetry along each line
+# (checked as eigenvectors of the dynamical matrix). Along [zeta,zeta,0],
+# T1 (the lower one) along [1,-1,0], T2 along [0,0,1]. Along [zeta,zeta,1]
+# from H to N, and along [1/2,1/2,zeta] from N through P (zeta=0.5) to
+# another N (zeta=1). The labels Lambda and pi are those of the table.
+directions = {
+    'Gamma-H' : ( ( 0, 0, 0 ), ( 0, 0, 1 ), 1.0,
+                  ( ( 'L', ( 0, 0, 1 ) ), ( 'T', ( 1, 0, 0 ) ) ) ),
+    'Gamma-N' : ( ( 0, 0, 0 ), ( 1, 1, 0 ), 0.5,
+                  ( ( 'L', ( 1, 1, 0 ) ), ( 'T1', ( 1, -1, 0 ) ),
+                    ( 'T2', ( 0, 0, 1 ) ) ) ),
+    'Gamma-P-H' : ( ( 0, 0, 0 ), ( 1, 1, 1 ), 1.0,
+                    ( ( 'L', ( 1, 1, 1 ) ), ( 'T', ( 1, -1, 0 ) ) ) ),
+    'H-N' : ( ( 0, 0, 1 ), ( 1, 1, 0 ), 0.5,
+              ( ( 'Lambda', ( 1, 1, 0 ) ), ( 'pi1', ( 1, -1, 0 ) ),
+                ( 'pi2', ( 0, 0, 1 ) ) ) ),
+    'N-P-N' : ( ( 0.5, 0.5, 0 ), ( 0, 0, 1 ), 1.0,
+                ( ( 'Lambda', ( 0, 0, 1 ) ), ( 'pi', ( 1, 1, 0 ) ) ) ) }
+table_directions = { '[00ζ]' : 'Gamma-H', '[ζζ0]' : 'Gamma-N',
+                     '[ζζζ]' : 'Gamma-P-H', '[ζζ1]' : 'H-N',
+                     '[½½ζ]' : 'N-P-N' }
+table_branches = { 'Λ' : 'Lambda', 'π' : 'pi', 'π1' : 'pi1', 'π2' : 'pi2' }
+principal = ( 'Gamma-H', 'Gamma-N', 'Gamma-P-H' )
+off_axis = ( 'H-N', 'N-P-N' )
+copley_T = ( 12, 85, 120, 205 )
 
 # C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
 # the group IA elements", J. Phys. Chem. Ref. Data 23 (1994) 385, Table 5.5
@@ -271,6 +302,127 @@ def joki_incoherent():
                f' at 1 eV {m.scatter.xsect( ekin = 1.0 ):.3f} b, total at 1 meV'
                f' {tot( 1e-3 ):.3f} b' )
 
+def copley():
+    # Measured frequencies of Table 1 of Copley and Brockhouse: {(T,
+    # direction, branch): (zeta, nu, error, first)} (THz). first is False
+    # for the repeats of a measurement at a symmetry point (asterisk, same
+    # value and error), so that each counts once in statistics.
+    path = matutils.subdir( 'input' ) / 'copley1973_table1.csv'
+    with path.open( encoding = 'utf-8' ) as f:
+        rows = list( csv.DictReader( ln for ln in f
+                                     if not ln.startswith( '#' ) ) )
+    res, seen = {}, set()
+    for r in rows:
+        if not r['nu_THz']:
+            continue
+        k = ( int( r['T_K'] ), table_directions[r['direction']],
+              table_branches.get( r['branch'], r['branch'] ) )
+        dup = ( r['T_K'], r['nu_THz'], r['err_THz'] )
+        first = not ( r['asterisk'] and dup in seen )
+        if r['asterisk']:
+            seen.add( dup )
+        res.setdefault( k, [] ).append( [ float( r['zeta'] ),
+                                          float( r['nu_THz'] ),
+                                          float( r['err_THz'] ), first ] )
+    return { k : tuple( np.array( v ).T ) for k, v in res.items() }
+
+def bvk_branches( shells, name, xi ):
+    # Energies (meV) of the branches of a force constant model along a
+    # direction at xi: {label: array}. Each polarisation of directions is an
+    # eigenvector of the dynamical matrix there (checked), so its energy is
+    # hbar sqrt(e.D.e).
+    q0, v, _, pol = directions[name]
+    rs, phis = bvk.neighbours( shells )
+    q = np.asarray( q0, dtype = float ) + np.outer( xi, v )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    res = {}
+    for lbl, p in pol:
+        e = np.array( p, dtype = float ) / np.linalg.norm( p )
+        De = D @ e
+        lam = De @ e
+        assert np.allclose( De, np.outer( lam, e ), atol = 1e-9 * D.max() )
+        res[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
+    return res
+
+def dispersion_models():
+    # Label, temperature and function (direction, xi) -> branches (meV) of
+    # the force constants of Copley and Brockhouse behind the kept curve and
+    # the 205K candidate.
+    return [ ( compare.old( 'force constants at 120K (kept curve)' ), 120,
+               lambda n, x: bvk_branches( produce.shells( 120 ), n, x ) ),
+             ( compare.candidate( 'force constants at 205K' ), 205,
+               lambda n, x: bvk_branches( produce.shells( 205 ), n, x ) ) ]
+
+def dispersion_stats( meas, f, T, names ):
+    # calculated/measured-1 at the measured points of a temperature along
+    # some directions (each measurement once): {(direction, branch): array}.
+    return { ( n, b ) : f( n, x[m == 1] )[b] / THZ / y[m == 1] - 1
+             for ( t, n, b ), ( x, y, _, m ) in meas.items()
+             if t == T and n in names and m.any() }
+
+def plot_dispersion( plt ):
+    # Branches of the force constants at 120 and 205K against the
+    # frequencies measured at 120 and 205K. Printed: mean and rms of
+    # calculated/measured-1 of each model at each temperature.
+    meas = copley()
+    models = dispersion_models()
+    names = list( directions )
+    fig, axs = plt.subplots( 1, len( names ), figsize = ( 9.6, 4.4 ),
+                             sharey = True, layout = 'constrained',
+                             width_ratios = [ directions[n][2] for n in
+                                              names ] )
+    for ax, name in zip( axs, names, strict = True ):
+        xmax = directions[name][2]
+        xi = np.linspace( 0, xmax, 201 )
+        for ( lbl, _, f ), st in zip( models, compare.styles(
+                [ m[0] for m in models ] ), strict = True ):
+            for i, y in enumerate( f( name, xi ).values() ):
+                ax.plot( xi, y / THZ, label = lbl if i == 0 else None,
+                         **{ **st, 'lw' : min( st.get( 'lw', 1 ), 1.2 ) } )
+        for T, mk, col in ( ( 120, 'o', 'k' ), ( 205, 's', 'C3' ) ):
+            first = True
+            for ( t, n, _ ), ( x, y, dy, _ ) in meas.items():
+                if t == T and n == name:
+                    ax.errorbar( x, y, dy, fmt = mk, ms = 2.5, color = col,
+                                 mfc = 'none', mew = 0.7, elinewidth = 0.6,
+                                 label = compare.measured(
+                                     f'Copley and Brockhouse 1973, {T}K' )
+                                 if first else None )
+                    first = False
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( 'zeta' )
+    axs[0].set_ylabel( 'Phonon frequency [THz]' )
+    axs[0].set_ylim( 0, 1.7 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    for lbl, _, f in models:
+        for T in copley_T:
+            for what, nm in ( ( 'all', names ), ( 'symmetry axes',
+                                                   principal ),
+                              ( 'off the axes', off_axis ) ):
+                r = dispersion_stats( meas, f, T, nm )
+                if not r:
+                    continue
+                a = np.concatenate( list( r.values() ) )
+                print( f'{lbl} against {T}K, {what}: mean'
+                       f' {100 * a.mean():+.1f}% rms'
+                       f' {100 * np.sqrt( ( a**2 ).mean() ):.1f}% largest'
+                       f' {100 * a[np.argmax( abs( a ) )]:+.0f}%'
+                       f' ({len( a )} points)' )
+            r = dispersion_stats( meas, f, T, names )
+            print( '   by branch:', ' '.join(
+                f'{n} {b} {100 * v.mean():+.1f}%' for ( n, b ), v in
+                r.items() ) )
+    e = np.concatenate( [ d / y for x, y, d, m in meas.values() ] )
+    npts = { T : sum( int( v[3].sum() ) for k, v in meas.items()
+                      if k[0] == T ) for T in copley_T }
+    print( f'Copley and Brockhouse: median error {100 * np.median( e ):.1f}%'
+           ' of the frequency, points (each once) by temperature:', ' '.join(
+               f'{T}K {n}' for T, n in npts.items() ) )
+
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
         'candidate (205K force constants)', matutils.subdir( 'output' )
@@ -344,7 +496,8 @@ K). But entropy 7% too high at 50 K and heat capacity 18% too high at 10 K. \
 Scaled to the evaluated entropy at each temperature, the spectrum of \
 Rb_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 6% above this \
 spectrum at 298 K and 28% above at 80 K. Fewer phonons were measured at 205 \
-K, with larger errors."
+K, with larger errors, but those fit them within 2.0% rms, where the force \
+constants at 120 K behind Rb_sg229.ncmat are 6.9% above them on average."
 
 [[plot]]
 kind = "total_xs"
@@ -406,6 +559,104 @@ gamma = [2.56e-03, 2.66e-03]
 gamma_reference = "10.1063/1.555945"
 
 [[plot]]
+kind = "dispersion"
+title = "phonon dispersion at 120 K"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+comment = "Measured on single crystals at 120 K by Copley and Brockhouse \
+1973 (corrected for resolution, median error 2.4%), against the branches of \
+the force constants they fitted to them, behind the phonon spectrum of \
+Rb_sg229.ncmat: 2.3% rms, mean -0.1% (68 points). On request their data at \
+12, 85 and 205 K, where these branches are on average 3.6% and 1.0% below \
+and 6.9% above the data: the phonons soften on heating. On request also \
+the force constants at 205 K, 6.7% below the data at 120 K. xi is along \
+[0,0,xi], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H \
+at xi=1, N at 0.5, P at 0.5)."
+
+[[plot.data]]
+literature = "copley1973_rb"
+extra_temperatures = [12, 85, 205]
+
+[[plot.data]]
+literature = "copley1973_rb_120k_bvk"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "copley1973_rb_205k_bvk"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_datafile = "Rb_sg229_205K.ncmat"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion at 205 K"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+comment = "Measured at 205 K by Copley and Brockhouse 1973 (fewer phonons, \
+larger errors), against the branches of the force constants they fitted to \
+them, behind the phonon spectrum of Rb_sg229_205K.ncmat: 2.0% rms, mean \
++0.6% (29 points). Those of the force constants at 120 K (on request) are \
+6.9% above these data (7.6% rms). By the mean logarithm of the phonon \
+energies, which the entropy tests, the force constants at 205 K are 5.4% \
+below those at 120 K, while the evaluated entropy implies 1.9% at 200 K. \
+On request the data at 12, 85 and 120 K, where the branches at 205 K are on \
+average 8.8%, 6.9% and 6.7% below the data. xi as in the plot at 120 K."
+
+[[plot.data]]
+literature = "copley1973_rb"
+extra_temperatures = [12, 85, 120]
+
+[[plot.data]]
+literature = "copley1973_rb_205k_bvk"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_datafile = "Rb_sg229_205K.ncmat"
+
+[[plot.data]]
+literature = "copley1973_rb_120k_bvk"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_cfg = ""
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion off the symmetry axes"
+directions = ["H-N", "N-P-N"]
+comment = "Measured at 120 K by Copley and Brockhouse 1973 along \
+[xi,xi,1] from H to N and [1/2,1/2,xi] from N through P (xi=0.5) to \
+another N (xi=1), in reciprocal units of the cubic cell, against the \
+branches of their force constants at 120 K, behind the phonon spectrum of \
+Rb_sg229.ncmat: 1.5% rms, mean +0.6% (26 points). On request three points \
+at 12 K (2.9% above the branches) and the force constants at 205 K (3.9% \
+below the data at 120 K). No data at 85 and 205 K. Lambda and pi are the \
+labels of the publication."
+
+[[plot.data]]
+literature = "copley1973_rb_off"
+extra_temperatures = [12]
+
+[[plot.data]]
+literature = "copley1973_rb_120k_bvk_off"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "copley1973_rb_205k_bvk_off"
+line = true
+line_reason = "{line_reason}"
+branch_reason = "{branch_reason}"
+vdos_of_datafile = "Rb_sg229_205K.ncmat"
+extra = true
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -413,6 +664,22 @@ no_data_reason = "No measured phonon spectrum of rubidium was found: those in \
 the literature are calculated from force constants fitted to phonons measured \
 by neutron scattering."
 """
+
+line_reason = ( 'Each branch is computed from the force constants at steps'
+                ' of 0.01 in xi, smooth by construction.' )
+branch_reason = ( 'Branches are labelled as in Table 1 of the publication,'
+                  ' by their polarisation, fixed by symmetry along each'
+                  ' line (checked as eigenvectors of the dynamical matrix):'
+                  ' L along the wave vector, T across it (two equal'
+                  ' branches), along [xi,xi,0] T1 along [1,-1,0] and T2'
+                  ' along [0,0,1], along [xi,xi,1] Lambda along [1,1,0], pi1'
+                  ' along [1,-1,0] and pi2 along [0,0,1], along'
+                  ' [1/2,1/2,xi] Lambda along [0,0,1] and pi along [1,1,0].'
+                  ' The labels agree with the measured frequencies within'
+                  ' 2.3% on average at 120 K.' )
+
+def r4( y ):
+    return [ float( f'{v:.4g}' ) for v in y ]
 
 def ref( authors, title, publication, year, doi = None, url = None ):
     r = { 'authors' : authors, 'title' : title, 'publication' : publication,
@@ -426,7 +693,9 @@ def ref( authors, title, publication, year, doi = None, url = None ):
 def datalib():
     # Files for ncrystal-datalib: validation plots, data from publications
     # and the data file of the 205K candidate.
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_validation( fn, validation.lstrip( '\n' ).replace(
+        '{line_reason}', line_reason ).replace(
+            '{branch_reason}', branch_reason ) )
     compare.export_datafile( produce.fn_205 )
     aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
                 ' properties of the group IA elements', 'Journal of Physical'
@@ -446,6 +715,49 @@ def datalib():
         'alcock1994_rb_entropy', aref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
         calculated = True )
+    cref = ref( [ 'J.R.D.Copley', 'B.N.Brockhouse' ], 'Crystal dynamics of'
+                ' rubidium. I. Measurements and harmonic analysis', 'Canadian'
+                ' Journal of Physics 51 (1973) 657-675', 1973,
+                '10.1139/p73-087' )
+    meas = copley()
+    lines = { 'copley1973_rb' : ( principal, '[xi,0,0], [xi,xi,0] and'
+                                  ' [xi,xi,xi]' ),
+              'copley1973_rb_off' : ( off_axis, '[xi,xi,1] (H to N) and'
+                                      ' [1/2,1/2,xi] (N through P to N)' ) }
+    for ident, ( names, along ) in lines.items():
+        compare.export_literature(
+            ident, cref,
+            'Phonon frequencies of rubidium single crystals at 12, 85, 120'
+            ' and 205 K, measured by inelastic neutron scattering'
+            ' (triple-axis spectrometer) and corrected for the instrumental'
+            f' resolution, along {along} in reciprocal units of the cubic'
+            ' cell, from Table 1 of the publication, with its branch labels'
+            ' (Lambda and pi spelled out). Frequencies at symmetry points are'
+            ' given for each branch which ends there, as in the table.',
+            'dispersion', [ { 'temperature_K' : float( t ), 'direction' : n,
+                              'branch' : b, 'xi' : [ float( v ) for v in x ],
+                              'frequency_THz' : [ float( v ) for v in y ],
+                              'frequency_err_THz' : [ float( v )
+                                                      for v in dy ] }
+                            for ( t, n, b ), ( x, y, dy, _ ) in meas.items()
+                            if n in names ] )
+        for _, t, f in dispersion_models():
+            series = []
+            for name in names:
+                xmax = directions[name][2]
+                xi = np.round( np.arange( round( 100 * xmax ) + 1 ) / 100, 2 )
+                series += [ { 'temperature_K' : float( t ), 'direction' : name,
+                              'branch' : b, 'xi' : [ float( v ) for v in xi ],
+                              'energy_meV' : r4( y ) }
+                            for b, y in f( name, xi ).items() ]
+            compare.export_literature(
+                ident.replace( '_rb', f'_rb_{t}k_bvk' ), cref,
+                'Phonon branches of rubidium calculated from the'
+                ' fourth-neighbour Born-von Karman model fitted by Copley and'
+                f' Brockhouse to the phonons they measured at {t} K (force'
+                ' constants of Table 2 of the publication), along'
+                f' {along} in reciprocal units of the cubic cell, at steps of'
+                ' 0.01 in xi.', 'dispersion', series, calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -469,6 +781,7 @@ def main():
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
+    plot_dispersion( plt )
     joki_incoherent()
     datalib()
     summary()
