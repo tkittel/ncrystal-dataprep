@@ -1,0 +1,90 @@
+summary = """
+Yttrium oxyorthosilicate in its X2 form (C2/c), the form of crystals grown from the melt, as used for lasers and scintillators. The cell is the measured one of Maksimov et al. (1970, COD 1542007), within 0.2% in volume of the powder cell quoted by O'Bryan et al. (1988) and 0.55% of a single crystal refinement (Leonyuk et al. 1999). The DFT cell of the Materials Project is 4.4% larger, which made the density 4.2% too low. Positions are from a DFT calculation (PBEsol, phonondb), within 0.033Aa of those of Leonyuk et al.
+
+The VDOS curves are from an earlier DFT calculation with the larger cell. Their mean squared displacements at room temperature are 24 to 37% above the X-ray values of Leonyuk et al., those of the later phonondb calculation 0 to 11% above. Heat capacities above 470K do not decide between them, and none was found below.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Y2SiO5_sg15_YSO.ncmat against measured displacements and
+# heat capacities. No measured neutron cross sections of Y2SiO5 were
+# found.
+
+[[datafile]]
+file = "Y2SiO5_sg15_YSO_phonondb.ncmat"
+label = "VDOS of phonondb"
+reason = "The VDOS curves of the later PBEsol calculation of phonondb (mp-3520) instead of those of an earlier PBE calculation with a 4.4% larger cell: mean squared displacements at 293 K 11% (Y), 0% (Si) and 10% (O) above those of the X-ray refinement of Leonyuk et al. 1999 (Y2SiO5_sg15_YSO.ncmat: 37, 24 and 34% above). Heat capacities above 470 K within 0.5% of those of Y2SiO5_sg15_YSO.ncmat. Not proposed: the measured displacements are from one X-ray study of a Cr-doped crystal with strong absorption, and no measured heat capacity below 470 K tests the curves."
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements of Y and Si"
+cfg = [""]
+comment = "Beq of the sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). Y2SiO5_sg15_YSO.ncmat is 37% above for Y (0.0070 against 0.0051 Aa^2, mean of the two sites) and 24% for Si (0.0060 against 0.0048(6) Aa^2). The VDOS of phonondb (on request) is 11% above and on the measured value."
+xmin = 10
+xmax = 1500
+
+[[plot.data]]
+literature = "leonyuk1999_yso_y1"
+element = "Y"
+note = "site Y1"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_y2"
+element = "Y"
+note = "site Y2"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_si"
+element = "Si"
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements of O"
+cfg = [""]
+comment = "Beq of the five O sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). Their mean, 0.0080 Aa^2, is 34% below the msd of Y2SiO5_sg15_YSO.ncmat (0.0107 Aa^2) and 10% below that of the VDOS of phonondb (on request)."
+xmin = 10
+xmax = 1500
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o1"
+element = "O"
+note = "site O1"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o2"
+element = "O"
+note = "site O2"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o3"
+element = "O"
+note = "site O3"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o4"
+element = "O"
+note = "site O4"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o5"
+element = "O"
+note = "site O5"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The fit of Sun et al. 2009 to laser flash measurements on a sintered polycrystal from 473 to 1173 K. Cv of the VDOS curves is 4% above it at 473 K, where Cp must exceed Cv, so the low end of the fit is doubtful, within 0.1% at 673 K and 3 and 5% below at 873 and 1073 K (Cp - Cv and anharmonicity). The VDOS of phonondb (on request) is within 0.5% of these curves above 470 K: the measurement can not decide between them."
+xmin = 300
+xmax = 1200
+
+[[plot.data]]
+literature = "sun2009_yso"
+divide_by = 8
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Y2SiO5 was found."

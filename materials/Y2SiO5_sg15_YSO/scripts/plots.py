@@ -27,12 +27,14 @@
 # phonondb and of the Materials Project), msd, heat capacity against the
 # measured fit of Sun et al. 2009, and total cross sections of the old and
 # new file. Also a check of the uij orientation with independent
-# structure factors, and the validation data for ncrystal-datalib.
+# structure factors, and the files for ncrystal-datalib: validation plots,
+# data from publications and the data file of the phonondb candidate.
 
 import json
 
 import NCrystal as NC
 import numpy as np
+import produce
 from produce import cell, fn, sites
 
 from ncdataprep import compare, matutils, plots
@@ -46,7 +48,24 @@ fractions = { 'Y' : 2 / 8, 'Si' : 1 / 8, 'O' : 5 / 8 }
 sun_fit = ( 177.48, 29.68e-3, -59.2e5 )
 sun_range = ( 473, 1173 )
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic), kept' )
-ALT1 = compare.candidate( 'phonondb (PBEsol, current)' )
+ALT1 = compare.candidate( 'phonondb (PBEsol, later version)' )
+
+# N. I. Leonyuk et al., Cryst. Res. Technol. 34 (1999) 1175, Tables 4 and
+# 5: Cr:Y2SiO5 at room temperature (single crystal X-ray, B2/b, R=4.77%).
+# Cell and positions in B 1 1 2/b, converted to C 1 2/c 1 by (x, 1/2-z, y)
+# (a, -c, b and an origin shift), with y=0.03458 for Y1 (printed 0.3458,
+# which does not give the distances of their Table 6), and Beq (Aa^2, the
+# leading decimal points are missing in the table: 39 is 0.39).
+leonyuk_cell = { 'a' : 14.371, 'b' : 6.710, 'c' : 10.388, 'alpha' : 90,
+                 'beta' : 122.17, 'gamma' : 90 }
+leonyuk = ( ( 'Y1', ( .46301, .03458, .7449 ), ( 0.39, 0.01 ) ),
+            ( 'Y2', ( .35843, .16502, .3772 ), ( 0.42, 0.02 ) ),
+            ( 'Si', ( .3185, .1925, .9102 ), ( 0.38, 0.05 ) ),
+            ( 'O1', ( .4826, .1031, .4032 ), ( 0.36, 0.13 ) ),
+            ( 'O2', ( .3806, .1801, .7150 ), ( 0.7, 0.2 ) ),
+            ( 'O3', ( .2040, .1751, .8538 ), ( 0.6, 0.1 ) ),
+            ( 'O4', ( .2996, .0636, .0662 ), ( 0.7, 0.1 ) ),
+            ( 'O5', ( .0887, .1410, .4998 ), ( 0.8, 0.2 ) ) )
 old_positions = ( ( 'Y', .036959, .255706, .467598 ),
                   ( 'Y', .1426405, .3819525, .837488 ),
                   ( 'Si', .181775, .090107, .305678 ),
@@ -59,8 +78,8 @@ old_positions = ( ( 'Y', .036959, .255706, .467598 ),
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+             ( 'candidate, VDOS of phonondb', matutils.subdir( 'output' )
+               / produce.fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -85,6 +104,15 @@ def variant( positions, uij = True ):
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
+def leonyuk_structure():
+    new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    c = NC.NCMATComposer()
+    c.set_cellsg( **leonyuk_cell, spacegroup = '15:b1' )
+    c.set_atomsites( [ ( lbl.rstrip( '12345' ), x, 0.5 - z, y )
+                       for lbl, ( x, y, z ), _ in leonyuk ] )
+    c.transfer_dyninfo_objects( new, strict = True )
+    return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
+
 def structures():
     # (label, loaded material, line style) of the new and old file, of the
     # cell of COD 1542007 with the positions of the old file, and of the CIF
@@ -103,7 +131,9 @@ def structures():
                variant( old_positions, uij = False ), '--' ),
              ( 'COD 1001838 (Michel et al. 1967)',
                cif( 'cod_1001838.cif' ), ':' ),
-             ( 'mp-3520 (current relaxation)', cif( 'mp-3520.cif' ), '--' ) ]
+             ( 'mp-3520 (current relaxation)', cif( 'mp-3520.cif' ), '--' ),
+             ( 'Leonyuk et al. 1999 (Cr:Y2SiO5, X-ray)', leonyuk_structure(),
+               ':' ) ]
 
 def print_distances( structs ):
     for lbl, m, _ in structs:
@@ -216,8 +246,21 @@ def plot_msd( plt ):
     for ax, e in zip( axs, elements, strict = True ):
         for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
             ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
+        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4, mfc = 'none',
                  label = 'phonondb (phonopy)' )
+        bs = [ b for lbl, _, b in leonyuk if lbl.rstrip( '12345' ) == e ]
+        ax.errorbar( [ 293 ] * len( bs ), [ b / ( 8 * np.pi**2 )
+                                            for b, _ in bs ],
+                     [ db / ( 8 * np.pi**2 ) for _, db in bs ], fmt = 'o',
+                     ms = 3, color = 'k', capsize = 2, label =
+                     compare.measured( 'Beq of the sites, Leonyuk et al. '
+                                       '1999 (X-ray)' ) )
+        m = np.mean( [ b for b, _ in bs ] ) / ( 8 * np.pi**2 )
+        print( f'{e}: msd at 293.15K ' + ', '.join(
+            f'{lbl} {msd_at( f, 293.15 )[e]:.5f}' for lbl, f in files()[1:] )
+            + f', Leonyuk et al. mean of the sites {m:.5f} ('
+            + ' '.join( f'{b / ( 8 * np.pi**2 ):.5f}' for b, _ in bs )
+            + ') Aa^2' )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1500 )
@@ -238,7 +281,7 @@ def plot_cp( plt ):
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     dyn = ( ( OLD, matutils.subdir( 'results' ) / fn ),
-            ( ALT1, matutils.subdir( 'output' ) / fn ) )
+            ( ALT1, matutils.subdir( 'output' ) / produce.fn_phonondb ) )
     for ( lbl, f ), st in zip( dyn, compare.styles( [ lb for lb, _ in dyn ] ),
                                strict = True ):
         axs[0].plot( T, 8 * compare.cv_file( f, T ), label = f'Cv, {lbl}',
@@ -282,16 +325,157 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+validation = """
+# Validation of Y2SiO5_sg15_YSO.ncmat against measured displacements and
+# heat capacities. No measured neutron cross sections of Y2SiO5 were
+# found.
+
+[[datafile]]
+file = "Y2SiO5_sg15_YSO_phonondb.ncmat"
+label = "VDOS of phonondb"
+reason = "The VDOS curves of the later PBEsol calculation of phonondb \
+(mp-3520) instead of those of an earlier PBE calculation with a 4.4% larger \
+cell: mean squared displacements at 293 K 11% (Y), 0% (Si) and 10% (O) above \
+those of the X-ray refinement of Leonyuk et al. 1999 (Y2SiO5_sg15_YSO.ncmat: \
+37, 24 and 34% above). Heat capacities above 470 K within 0.5% of those of \
+Y2SiO5_sg15_YSO.ncmat. Not proposed: the measured displacements are from one \
+X-ray study of a Cr-doped crystal with strong absorption, and no measured \
+heat capacity below 470 K tests the curves."
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements of Y and Si"
+cfg = [""]
+comment = "Beq of the sites of Cr-doped Y2SiO5 at room temperature from \
+single crystal X-ray diffraction (Leonyuk et al. 1999). Y2SiO5_sg15_YSO.ncmat \
+is 37% above for Y (0.0070 against 0.0051 Aa^2, mean of the two sites) and \
+24% for Si (0.0060 against 0.0048(6) Aa^2). The VDOS of phonondb (on request) \
+is 11% above and on the measured value."
+xmin = 10
+xmax = 1500
+
+[[plot.data]]
+literature = "leonyuk1999_yso_y1"
+element = "Y"
+note = "site Y1"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_y2"
+element = "Y"
+note = "site Y2"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_si"
+element = "Si"
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements of O"
+cfg = [""]
+comment = "Beq of the five O sites of Cr-doped Y2SiO5 at room temperature \
+from single crystal X-ray diffraction (Leonyuk et al. 1999). Their mean, \
+0.0080 Aa^2, is 34% below the msd of Y2SiO5_sg15_YSO.ncmat (0.0107 Aa^2) and \
+10% below that of the VDOS of phonondb (on request)."
+xmin = 10
+xmax = 1500
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o1"
+element = "O"
+note = "site O1"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o2"
+element = "O"
+note = "site O2"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o3"
+element = "O"
+note = "site O3"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o4"
+element = "O"
+note = "site O4"
+
+[[plot.data]]
+literature = "leonyuk1999_yso_o5"
+element = "O"
+note = "site O5"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The fit of Sun et al. 2009 to laser flash measurements on a \
+sintered polycrystal from 473 to 1173 K. Cv of the VDOS curves is 4% above it \
+at 473 K, where Cp must exceed Cv, so the low end of the fit is doubtful, \
+within 0.1% at 673 K and 3 and 5% below at 873 and 1073 K (Cp - Cv and \
+anharmonicity). The VDOS of phonondb (on request) is within 0.5% of these \
+curves above 470 K: the measurement can not decide between them."
+xmin = 300
+xmax = 1200
+
+[[plot.data]]
+literature = "sun2009_yso"
+divide_by = 8
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Y2SiO5 was found."
+"""
+
+def ref( authors, title, publication, year, doi = None, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year }
+    if doi:
+        r['doi'] = doi
+    if url:
+        r['url'] = url
+    return r
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, data from publications
+    # and the data file of the phonondb candidate.
+    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_datafile( produce.fn_phonondb )
+    lref = ref( [ 'N.I.Leonyuk', 'E.L.Belokoneva', 'G.Bocelli', 'L.Righi',
+                  'E.V.Shvanskii', 'R.V.Henrykhson', 'N.V.Kulman',
+                  'D.E.Kozhbakhteeva' ], 'Crystal growth and structural'
+                ' refinements of the Y2SiO5, Y2Si2O7 and LaBSiO5 single'
+                ' crystals', 'Crystal Research and Technology 34 (1999)'
+                ' 1175', 1999, '10.1002/(SICI)1521-4079(199911)34:9<1175::'
+                'AID-CRAT1175>3.0.CO;2-2' )
+    for lbl, _, ( b, db ) in leonyuk:
+        compare.export_literature(
+            f'leonyuk1999_yso_{lbl.lower()}', lref, f'Equivalent isotropic'
+            f' Debye-Waller factor Beq of site {lbl} of Cr-doped Y2SiO5 (X2'
+            ' form) at room temperature, from single crystal X-ray'
+            ' diffraction (MoKa, absorption corrected, R = 4.77%), Table 5'
+            ' of the publication, where the leading decimal points of the'
+            f' column are missing ({round( 100 * b ):d} for {b:g}).',
+            'debye_waller_b', [ { 'temperatures_K' : [ 293 ],
+                                  'b_AA2' : [ b ], 'b_err_AA2' : [ db ] } ] )
+    T = list( range( 473, 1174, 50 ) )
+    compare.export_literature(
+        'sun2009_yso', ref( [ 'Z.Sun', 'M.Li', 'Y.Zhou' ], 'Thermal'
+                            ' properties of single-phase Y2SiO5', 'Journal'
+                            ' of the European Ceramic Society 29 (2009) 551',
+                            2009, '10.1016/j.jeurceramsoc.2008.07.026' ),
+        'Heat capacity Cp of Y2SiO5 per mol of Y2SiO5 from 473 to 1173 K,'
+        ' from their fit (Eq. 4, Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2'
+        ' J/(K mol)) to laser flash measurements against graphite on a'
+        ' sintered polycrystal (98% dense, 3 mol% LiYO2 added), whose'
+        ' points are only in a figure. Values of a fit, so shown as'
+        ' calculated.', 'heat_capacity',
+        [ { 'temperatures_K' : T,
+            'cp_J_per_K_mol' : [ round( float( sun_cp( t ) ), 2 )
+                                 for t in T ] } ], calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -327,7 +511,7 @@ def main():
     plot_msd( plt )
     plot_cp( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

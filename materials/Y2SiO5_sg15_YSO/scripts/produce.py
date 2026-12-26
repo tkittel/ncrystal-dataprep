@@ -26,7 +26,8 @@
 # 1542007, converted to the setting C2/c) with the positions of the PBEsol
 # relaxation of mp-3520 in phonondb, VDOS curves of the earlier file, and
 # shapes of the displacements (uij) from phonondb (scripts/phonons.py).
-# Also output/ with the VDOS curves of phonondb instead, for comparisons only.
+# Also a candidate in output/ (not proposed, shown on the validation page):
+# the VDOS curves of phonondb instead.
 
 import json
 
@@ -35,6 +36,7 @@ import NCrystal as NC
 from ncdataprep import matutils, phonons
 
 fn = 'Y2SiO5_sg15_YSO.ncmat'
+fn_phonondb = 'Y2SiO5_sg15_YSO_phonondb.ncmat'
 # COD 1542007 (I2/a: a=10.41, b=6.721, c=12.49, beta=102.65) as C2/c:
 cell = { 'a' : 14.402, 'b' : 6.721, 'c' : 10.410, 'alpha' : 90,
          'beta' : 122.201, 'gamma' : 90 }
@@ -43,9 +45,9 @@ labels = ( 'Y1', 'Y2', 'Si', 'O1', 'O2', 'O3', 'O4', 'O5' )
 header = """
 Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
 
-Under usual conditions this phase exists from 0 to 2343K. It is the form
-of crystals grown from the melt, metastable at room temperature, where the
-X1 form (P2_1/c) is stable.
+Under usual conditions this phase exists from 0 to 2343K (the melting
+point [4]). It is the form of crystals grown from the melt, metastable
+below about 1460K [5], where the X1 form (P2_1/c) is stable.
 
 Lattice parameters of:
 
@@ -60,14 +62,21 @@ Lattice parameters of:
 entry), with the atomic positions of the PBEsol calculation of mp-3520 in
 the later version of phonondb [2], whose cell is 0.6% smaller in volume.
 With these positions, the Bragg cross sections (without uij) agree with
-those of that entry within 0.6% on average.
+those of that entry within 0.6% on average. They are within 0.033Aa of
+those of a single crystal X-ray refinement of Cr-doped Y2SiO5 [5] (with
+y=0.03458 for Y1: the 0.3458 printed there does not give its distances),
+whose cell is 0.55% smaller in volume.
 
 This crystal structure is also compatible with structure obtained from:
 
    https://www.materialsproject.org/materials/mp-3520
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
-OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group,
+for an earlier PBE structure with a 4.4% larger cell. Their mean squared
+displacements at 293K are 37% (Y), 24% (Si) and 34% (O) above those of
+the X-ray refinement [5], those of the later PBEsol calculation [2] 11%,
+0% and 10% above.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -80,6 +89,14 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: C. D. Brandle, A. J. Valentino and G. W. Berkstresser, "Czochralski
+      growth of rare-earth orthosilicates (Ln2SiO5)", J. Cryst. Growth 79
+      (1986) 308, https://doi.org/10.1016/0022-0248(86)90454-9
+ [5]: N. I. Leonyuk, E. L. Belokoneva, G. Bocelli, L. Righi, E. V.
+      Shvanskii, R. V. Henrykhson, N. V. Kulman and D. E. Kozhbakhteeva,
+      "Crystal growth and structural refinements of the Y2SiO5, Y2Si2O7
+      and LaBSiO5 single crystals", Cryst. Res. Technol. 34 (1999) 1175,
+      DOI 10.1002/(SICI)1521-4079(199911)34:9<1175::AID-CRAT1175>3.0.CO;2-2
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-3520 in the
@@ -111,14 +128,14 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( 'As Y2SiO5_sg15_YSO.ncmat, with the VDOS curves of '
+                     'phonondb (PBEsol) instead.' )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Y', 'Si', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

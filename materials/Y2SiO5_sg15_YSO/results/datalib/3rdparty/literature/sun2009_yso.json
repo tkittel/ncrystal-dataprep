@@ -1,0 +1,20 @@
+{
+ "id": "sun2009_yso",
+ "reference": {
+  "authors": ["Z.Sun", "M.Li", "Y.Zhou"],
+  "title": "Thermal properties of single-phase Y2SiO5",
+  "publication": "Journal of the European Ceramic Society 29 (2009) 551",
+  "year": 2009,
+  "doi": "10.1016/j.jeurceramsoc.2008.07.026"
+ },
+ "origin": "Heat capacity Cp of Y2SiO5 per mol of Y2SiO5 from 473 to 1173 K, from their fit (Eq. 4, Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(K mol)) to laser flash measurements against graphite on a sintered polycrystal (98% dense, 3 mol% LiYO2 added), whose points are only in a figure. Values of a fit, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [473, 523, 573, 623, 673, 723, 773, 823, 873, 923, 973, 1023, 1073, 1123, 1173],
+   "cp_J_per_K_mol": [165.06, 171.36, 176.46, 180.72, 184.38, 187.61, 190.52, 193.17, 195.62, 197.93, 200.11, 202.19, 204.18, 206.12, 207.99]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "leonyuk1999_yso_si",
+ "reference": {
+  "authors": ["N.I.Leonyuk", "E.L.Belokoneva", "G.Bocelli", "L.Righi", "E.V.Shvanskii", "R.V.Henrykhson", "N.V.Kulman", "D.E.Kozhbakhteeva"],
+  "title": "Crystal growth and structural refinements of the Y2SiO5, Y2Si2O7 and LaBSiO5 single crystals",
+  "publication": "Crystal Research and Technology 34 (1999) 1175",
+  "year": 1999,
+  "doi": "10.1002/(SICI)1521-4079(199911)34:9<1175::AID-CRAT1175>3.0.CO;2-2"
+ },
+ "origin": "Equivalent isotropic Debye-Waller factor Beq of site Si of Cr-doped Y2SiO5 (X2 form) at room temperature, from single crystal X-ray diffraction (MoKa, absorption corrected, R = 4.77%), Table 5 of the publication, where the leading decimal points of the column are missing (38 for 0.38).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293],
+   "b_AA2": [0.38],
+   "b_err_AA2": [0.05]
+  }
+ ]
+}
