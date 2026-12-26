@@ -1,0 +1,131 @@
+summary = """
+Tungsten in its bcc structure (Wyckoff 1963, COD 9008558, a=3.16469Aa), stable from 0 to 3680K. The VDOS is calculated from the force constants that Larose and Brockhouse (1976) fitted to the phonons measured at 22C and to the elastic constants. Its mean squared displacement at 293K is 0.00210Aa^2 (B=0.166Aa^2), 8% below the value measured by diffraction (B=0.18(1)Aa^2, Butt et al. 1988), so the Bragg peaks may be up to 1.5% too strong at 1Aa and 3% at 0.6Aa. Heat capacity within 5.6% of the recommended values from 10 to 300K, entropy within 0.9% at 298K.
+
+Absorption and Bragg scattering dominate: inelastic scattering is 0.64 of 14.7 barn at 1Aa, so total cross sections hardly depend on the phonons. One harmonic spectrum is used at all temperatures: the phonons soften by about 2% from 300 to 1000K. Inelastic scattering uses the incoherent approximation, although 65% of the scattering of W is coherent.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of W_sg229.ncmat against measured total cross sections and Debye-Waller
+# factor, evaluated heat capacities and entropies, and the phonon
+# dispersion measured at 22 C.
+
+[[datafile]]
+file = "W_sg229_chen.ncmat"
+label = "force constants of Chen and Brockhouse"
+reason = "Phonons of the force constants that Chen and Brockhouse 1964 fitted to the dispersion they measured at room temperature, without the elastic constants: entropy within 0.6% of NIST-JANAF from 100 to 298 K, but heat capacity 17% below the recommended one at 10 K, and a mean squared displacement at 293 K 5% below that of W_sg229.ncmat (Bragg peaks 0.9% stronger at 1 Aa, 2.2% at 0.6 Aa)."
+
+[[datafile]]
+file = "W_sg229_crocombette.ncmat"
+label = "embedded atom potential (Crocombette et al.)"
+reason = "The curve of NCrystal 4.4.7, digitised from Crocombette et al. 2015: the phonon spectrum of an embedded atom potential, which ends at 22.7 meV, where the force constants fitted to the measured phonons reach 27.5 meV. Mean squared displacement at 293 K 32% above that of W_sg229.ncmat and 21% above the measured one (Bragg peaks 5% weaker at 1 Aa, 12% at 0.6 Aa), entropy 14% above NIST-JANAF at 298 K."
+extra = true
+
+[[datafile]]
+file = "W_sg229_mp.ncmat"
+label = "Materials Project mp-91"
+reason = "Phonons from DFT (Materials Project, pheasy): mean squared displacement at 293 K within 0.1% of W_sg229.ncmat, but L phonons along [xi,0,0] 7 to 14% below those measured near H, and heat capacity 10% above the recommended one at 30 K."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "thermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=20K"]
+comment = "Absorption is most of the cross section of tungsten (18.3 barn at 25 meV), and Bragg and incoherent elastic scattering most of the rest: at 1 Aa inelastic scattering is 0.64 barn of 14.7 barn. So the phonon spectra change the total by at most 0.1%, through the Bragg peaks. Below 0.1 eV, Havens et al. 1947 and Schmunk et al. 1960 scatter by up to 6 and 8% around the curve. Above 0.1 eV they are 5 to 6% higher, from the tails of the resonances of the isotopes (4.15 eV and above), which are not modelled. Not shown: Antonov et al. 1978 (EXFOR 41584004, 20(1) barn at 25.3 meV, extrapolated as 1/v from 4.5 to 82 m/s) and Kim et al. 2003 (EXFOR 31581002, uncertainties of 9 to 17 barn)."
+xmin = 3e-4
+xmax = 3
+
+[[plot.data]]
+exfor = "12184002"
+
+[[plot.data]]
+exfor = "11634007"
+
+[[plot.data]]
+exfor = "22045007"
+
+[[plot.data]]
+exfor = "41491002"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The recommended values of White and Collocott 1984 are an evaluation: below 25 K the fit of Triplett et al. 1973 (representative within 5% at 10 K and 2% at 20 K), up to 300 K an analysis of the measurements of Clusius and Franzosini 1959 and DeSorbo 1958. W_sg229.ncmat is within 5.6% from 10 to 300 K. The force constants fitted without the elastic constants (Chen and Brockhouse 1964) give 17% too little at 10 K. Above room temperature Cp rises above any harmonic Cv (Cp - Cv is 0.15 J/(K mol) at 300 K and 0.66 J/(K mol) at 1000 K)."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "white1984_w"
+gamma = [9.50e-04, 1.07e-03]
+gamma_reference = "10.1063/1.555728"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. W_sg229.ncmat is 3.2% above NIST-JANAF at 100 K, 0.9% at 298 K and 0.8% below at 1000 K: the Debye temperatures from the entropy fall from 323 K at 100 K to 307 K at 1000 K, as the phonons soften on heating."
+xmin = 20
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_w002_w_entropy"
+gamma = [9.50e-04, 1.07e-03]
+gamma_reference = "10.1063/1.555728"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.18(1) Aa^2 at 293 K from three diffraction studies. All phonon spectra fitted to the measured phonons give 8 to 13% less (W_sg229.ncmat 8%, 1.4 standard deviations), as does the model of Sears and Shelley 1991 (from the phonon spectrum of Higuera et al. 1985)."
+xmin = 2
+xmax = 1100
+
+[[plot.data]]
+literature = "butt1988_w"
+element = "W"
+
+[[plot.data]]
+literature = "sears1991_w"
+element = "W"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of tungsten was found: those in the literature are calculated from force constants fitted to the measured dispersion."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+comment = "Larose and Brockhouse 1976 printed only the L phonons near H (Fig. 3) and the position of the L phonon of 3.00 THz (Fig. 2) measured at 22 C: the other frequencies were deposited, not printed. W_sg229.ncmat has the force constants of their fit to these, the phonons of Chen and Brockhouse 1964 and the elastic constants (within 0.8% on average of the printed points), on request those of Chen and Brockhouse (2.7% above near H) and the Materials Project (11% below near H). xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 9
+max_shown_reason = "The two measured series and the seven branches of the force constants of W_sg229.ncmat."
+
+[[plot.data]]
+literature = "larose1976_w"
+
+[[plot.data]]
+literature = "larose1976_w_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1]."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "chen1964_w_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1]."
+vdos_of_datafile = "W_sg229_chen.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "materialsproject_mp91_w"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, checked by eye to be smooth."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1]."
+vdos_of_datafile = "W_sg229_mp.ncmat"
+extra = true

@@ -1,0 +1,55 @@
+NCMAT v8
+#
+# Tungsten (W, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3680K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008558
+#    https://www.crystallography.net/cod/9008558.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9006486.html
+#    https://www.materialsproject.org/materials/mp-91
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# Materials Project phonons of mp-91 (DFT, VASP and pheasy, at the relaxed
+# cell a=3.1556Aa, 0.3% below the measured one):
+#
+#    https://www.materialsproject.org/materials/mp-91
+#
+# The mean squared displacement at 293K is 0.00210Aa^2. The L phonons along
+# [xi,0,0] are 7 to 14% below those measured near H by Larose and Brockhouse
+# (Can. J. Phys. 54 (1976) 1819), the heat capacity is 10% above the
+# recommended values at 30K and 16% below at 10K, and the entropy is 1.7%
+# above the measured one (NIST-JANAF) at 298K.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 3.16469
+@SPACEGROUP
+  229
+@ATOMSITES
+  W 0 0 0
+@DYNINFO
+  element W
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.028550476190476
+  vdos_density .0021658 .0028847 .0034171 .0042065 .0049229 .0060124 .0069577
+     .0080274 .0090464 .010315 .011816 .013325 .014867 .016327 .018184 .020091
+     .022454 .024527 .026982 .029237 .032048 .034809 .038151 .04141 .045265
+     .048988 .053242 .057546 .062305 .067405 .072852 .078798 .084992 .091874
+     .098839 .10672 .11459 .12338 .13226 .14179 .15207 .16252 .17413 .18599 .19884
+     .2126 .2272 .2432 .26028 .27877 .29892 .32065 .34411 .36965 .39693 .4262
+     .45829 .49486 .54196 .61153 .64776 .65431 .66153 .67139 .68433 .70116 .7228
+     .75133 .80564 .91459 .91625 .85158 .82836 .83333 .83582 .72098 .62653 .59403
+     .50912 .4335 .39146 .36211 .3393 .31891 .29776 .28226 .27479 .27562 .28715
+     .31459 .3704 .48358 .63002 .70788 .7733 .85738 1 .90216 .58242 .42289 .32139
+     .23922 .1592 .060091 .0035348 1.0572e-05 0

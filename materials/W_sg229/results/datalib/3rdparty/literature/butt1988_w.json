@@ -1,0 +1,20 @@
+{
+ "id": "butt1988_w",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "B.T.M.Willis", "G.Heger"],
+  "title": "Compilation of temperature factors of cubic elements",
+  "publication": "Acta Crystallographica A44 (1988) 396-398",
+  "year": 1988,
+  "doi": "10.1107/S0108767387011929"
+ },
+ "origin": "Debye-Waller factor of tungsten at 293 K, the value recommended in Table 1 of the publication from three diffraction measurements (Table 2), corrected for thermal diffuse scattering (with rare exceptions among the elements compiled).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.18],
+   "b_err_AA2": [0.01]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "sears1991_w",
+ "reference": {
+  "authors": ["V.F.Sears", "S.A.Shelley"],
+  "title": "Debye-Waller factor for elemental crystals",
+  "publication": "Acta Crystallographica A47 (1991) 441-446",
+  "year": 1991,
+  "doi": "10.1107/S0108767391002970"
+ },
+ "origin": "Debye-Waller factor B of tungsten from the model of the publication (eqs. 14 and 15, with f_-1 below T = 0.2 T_m), with the coefficients of its Table 1 for W (nu_m 6.74 THz, T_m 323 K, alpha 1.872, f_-2 2.652, f_-1 1.483, f_2 0.551), fitted to the phonon spectrum of Higuera, Brotzen, Smith and Wakabayashi, Physical Review B 31 (1985) 730. Calculated here at the temperatures given (B = 0.161 Aa^2 at 293 K, as in Table 2 of the publication).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 20.0, 50.0, 77.0, 100.0, 150.0, 200.0, 293.0, 400.0, 600.0, 800.0, 1000.0],
+   "b_AA2": [0.04795, 0.04852, 0.05251, 0.05959, 0.06856, 0.09039, 0.1142, 0.1608, 0.2158, 0.3202, 0.4252, 0.5305]
+  }
+ ]
+}

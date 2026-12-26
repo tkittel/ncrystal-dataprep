@@ -1,0 +1,74 @@
+NCMAT v8
+#
+# Tungsten (W, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3680K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008558
+#    https://www.crystallography.net/cod/9008558.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9006486.html
+#    https://www.materialsproject.org/materials/mp-91
+#
+# The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+# software from Fig. 2 of:
+#
+#    "Effect of the variation of the electronic density of states of
+#     zirconium and tungsten on their respective thermal conductivity
+#     evolution with temperature"
+#    J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica,
+#    J. Phys.: Condens. Matter 27 (2015) 165501
+#    https://doi.org/10.1088/0953-8984/27/16/165501
+#
+# It is the phonon density of states of an embedded atom potential of W
+# (Marinica et al., J. Phys.: Condens. Matter 25 (2013) 395502). It ends at
+# 22.7meV, where the force constants fitted to the measured phonon
+# dispersion in [1] reach 27.5meV. The mean squared displacement at 293K is
+# 0.00277Aa^2 (B=0.219Aa^2), 32% above that of the force constants fitted to
+# the measured phonon dispersion in [1]. The value measured by diffraction
+# is B=0.18(1)Aa^2 (N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger,
+# Acta Cryst. A44 (1988) 396, https://doi.org/10.1107/S0108767387011929).
+#
+# [1]:
+#    "Lattice vibrations in tungsten at 22 C studied by neutron scattering"
+#    A. Larose and B. N. Brockhouse, Can. J. Phys. 54 (1976) 1819
+#    https://doi.org/10.1139/p76-215
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 3.16469
+@SPACEGROUP
+  229
+@ATOMSITES
+  W 0 0 0
+@DYNINFO
+  element W
+  fraction 1
+  type vdos
+  vdos_egrid 0.0043216486367601 0.022719524261825
+  vdos_density .0101232 .0106726 .0112219 .0117713 .0123206 .01287 .0137012
+     .014817 .0159328 .0169083 .0176627 .0184171 .0191714 .0199258 .0208968
+     .022024 .0231511 .0242783 .0254054 .0262972 .0271617 .0280262 .0288907
+     .0301908 .0322817 .0343725 .0361933 .037844 .0394947 .0408034 .0419572
+     .0431111 .0448462 .0468532 .0488602 .0509592 .0531709 .0553827 .0578469
+     .0607227 .0635985 .0664451 .0681503 .0698556 .0715974 .0753734 .0791494
+     .0829254 .0867013 .0898169 .0927909 .0957649 .099457 .10464 .109823 .114727
+     .119604 .124523 .130037 .13555 .141239 .147541 .153997 .160713 .167429
+     .175785 .186076 .195625 .204629 .215631 .227534 .241537 .255596 .270479
+     .288007 .307803 .330597 .357823 .392835 .428167 .47862 .533955 .602948
+     .693166 .779083 .876573 .95458 .995439 1 .984201 .952981 .911956 .874782
+     .838143 .80706 .773017 .745801 .724059 .708034 .694877 .681772 .66824 .654367
+     .638154 .615735 .586958 .555114 .522993 .491376 .463629 .442637 .424899
+     .408618 .394621 .383561 .376408 .369704 .365996 .36497 .366525 .373129
+     .383969 .398185 .419085 .449694 .483974 .529851 .588045 .643678 .702483
+     .761529 .823197 .854896 .858506 .836259 .766754 .67909 .572288 .471922
+     .349923 .2528 .172083 .107368 .0621739 .0362051 .0214826 .0117393 .00678491
+     .00186939 0

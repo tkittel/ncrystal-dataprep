@@ -1,17 +1,40 @@
 {
  "papers_wanted": [
   {
-   "search": "Crocombette Notargiacomo Marinica, Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature, J Phys Condens Matter 2015",
-   "publication": "J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica, \"Effect of the variation of the electronic density of states of zirconium and tungsten on their respective thermal conductivity evolution with temperature\", Journal of Physics: Condensed Matter 27 (2015) 165501, https://doi.org/10.1088/0953-8984/27/16/165501",
-   "need": "What the W curve of Fig. 2, digitised for the VDOS of the file, is: method (empirical potential, which one, or DFT), temperature, and the energy axis with its units. The digitised curve ends at 22.7 meV and its peaks lie 1.22 to 1.27 times below those of DFT and of the measured dispersion (maximum near 27.9 meV), so the msd at 293 K is 21% above diffraction. Is the curve itself soft, or was the axis calibration of the digitisation wrong?",
+   "search": "Bullard Mullen Schupp Debye-Waller factor tungsten gamma-ray diffraction Physical Review B 1991",
+   "publication": "B. R. Bullard, J. G. Mullen and G. Schupp, Phys. Rev. B 43 (1991) 7405, https://doi.org/10.1103/PhysRevB.43.7405",
+   "need": "Debye-Waller factors of W from 80 to 1067K (about 1%). Decides the msd of the proposal: every spectrum fitted to the measured phonons gives B at 293K 8 to 13% below the 0.18(1) Aa^2 of Butt et al. 1988 (proposal 0.166 Aa^2). Also tests the softening on heating (2% from 298 to 1000K in the entropy), and would go into the msd validation plot",
    "open_access": false
   },
   {
-   "search": "Lattice vibrations in tungsten at 22 C studied by neutron scattering, Larose Brockhouse, Canadian Journal of Physics 1976",
-   "publication": "A. Larose and B. N. Brockhouse, \"Lattice vibrations in tungsten at 22 °C studied by neutron scattering\", Canadian Journal of Physics 54 (1976) 1819-1823, https://doi.org/10.1139/p76-215",
-   "need": "Tabulated Born-von Karman force constants (or phonon frequencies) of W at room temperature, to compute a measured VDOS and msd without digitising, and to confirm the Materials Project pheasy phonons of mp-91 (maximum 27.8 meV, msd 0.00207 Aa^2 at 293 K) as the replacement for the too soft VDOS of the file.",
+   "search": "Paakkari Debye-Waller factor tungsten X-ray Acta Crystallographica A30 1974 83",
+   "publication": "T. Paakkari, Acta Cryst. A30 (1974) 83, https://doi.org/10.1107/S0567739474000131",
+   "need": "B of W at 77 and 296K, one of the three studies behind the value of Butt et al. 1988 (used only as quoted by them). Same decision as Bullard et al. 1991",
    "open_access": false
+  },
+  {
+   "search": "Chen Brockhouse lattice vibrations of tungsten Solid State Communications 1964",
+   "publication": "S. H. Chen and B. N. Brockhouse, Solid State Commun. 2 (1964) 73, https://doi.org/10.1016/0038-1098(64)90043-2",
+   "need": "The measured phonon frequencies of W at room temperature, for the dispersion plot (only 12 frequencies of W are printed in Larose and Brockhouse 1976), and the force constants of their fit (fit A, used only as quoted in Table 2 of Larose and Brockhouse)",
+   "open_access": false
+  },
+  {
+   "search": "Higuera Brotzen Smith Wakabayashi phonon dispersion in the Ta-W system Physical Review B 1985",
+   "publication": "B. J. Higuera, F. R. Brotzen, H. G. Smith and N. Wakabayashi, Phys. Rev. B 31 (1985) 730, https://doi.org/10.1103/PhysRevB.31.730",
+   "need": "Used only as quoted by Sears and Shelley 1991 (their spectrum of W). If it prints frequencies or force constants of pure W, a further measured dispersion for the dispersion plot and another candidate spectrum",
+   "open_access": false
+  },
+  {
+   "search": "Clusius Franzosini tungsten heat capacity Zeitschrift fuer Naturforschung 14a 1959",
+   "publication": "K. Clusius and P. Franzosini, Z. Naturforsch. 14a (1959) 99, https://doi.org/10.1515/zna-1959-0201",
+   "need": "Measured heat capacities of W, behind the values of White and Collocott 1984 at 25 to 300K (used only as quoted by them), so that the heat capacity plot can show measurements, not only evaluations. Open access, but the publisher's site blocks automated downloads. No decision depends on it",
+   "open_access": true
   }
  ],
- "questions": []
+ "questions": [
+  "W: adopt the VDOS of fit C b of Larose and Brockhouse 1976 (output/W_sg229.ncmat: msd at 293K 0.00210 Aa^2, Bragg cross sections 5.3% above the curve of NCrystal 4.4.7 at 1 Aa and 13% at 0.6 Aa, Cv within 5.6% from 10 to 300K, entropy +0.9% at 298K)? Alternative: fit A (Chen and Brockhouse 1964, output/W_sg229_chen.ncmat), best entropy near room temperature (-0.6%) but 5% less msd and 17% too little Cv at 10K. The validation plots for ncrystal-datalib are written for fit C b.",
+  "W: all spectra fitted to measured phonons give B at 293K 8 to 13% below the 0.18(1) Aa^2 of Butt et al. 1988, while the entropy suggests if anything 1% stiffer phonons. Keep the spectrum of the measured dispersion (proposed), or scale it to Butt et al. (phonon energies 4% lower)? Bullard et al. 1991 would decide (asked for).",
+  "W: digitise the dispersion of Fig. 1 of Larose and Brockhouse 1976 for the dispersion plot (only the L phonons near H and at 3 THz are printed as numbers, their Table 1 was deposited)? Not done, as the force constants are printed. Chen and Brockhouse 1964 may have the frequencies as numbers (asked for).",
+  "W: the heat capacity plot shows the recommended values of White and Collocott 1984 and the entropy of NIST-JANAF as calculated (evaluations, as for TiO2 and graphite). Agreed, or shown as measured as for Ba (Alcock et al. 1993)?"
+ ]
 }

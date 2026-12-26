@@ -1,0 +1,52 @@
+{
+ "subentry": "41491002",
+ "title": " A Setup with a Mechanical Chopper for Monochromating Neutrons and Shortening a Neutron Flux from a Pulsed Neutron Source",
+ "authors": [
+  "Zh.V.Mezentseva",
+  "A.P.Sirotin",
+  "Yu.V.Grigoriev",
+  "H.Faikov-Stanczyk"
+ ],
+ "references": [
+  "(J,PTE,,(5),27,2006)",
+  "(J,IET,49,(5),617,2006)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "EN-RSL",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "PER-CENT",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.00125
+   ],
+   [
+    0.26
+   ],
+   [
+    94.1
+   ],
+   [
+    1.0
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "SNM-18 counter placed at 1.6m distance from chopper.",
+  "err-analys": "Errors are not specified.",
+  "facility": "Reactor IBR-2. Spectrometric setup consist of two rotor-type mechanical neutron choppers with dc motors, an electronic system for stabilizing the rotation of rotors and phasing the moment of opening slits along a neutron beam with a neutron pulse,collimators, and neutron detectors. The angular rotational velocity of rotors changes from 0 to 6000 rpm, their synchronization with the neutron pulse is provided with accuracy of 10 microsec  at minimum time of opening slits along the neutron beam of 20 microsec.",
+  "inc-source": "IBR-2 Reactor. Neutron beam collimated by mirror neutron guide.",
+  "method": "Time-Of-Flight, Flight path 32.6m",
+  "sample": "Metallic sample of natural tungsten of thickness 0.00184 atom/b.",
+  "comment": "There are several misprints in the text of article, page 33. The energy units are \"meV\", but not \"MeV\". It was confirmed  by the author - Zh.Mezentseva (22.03.2007).",
+  "status": "Text, p.33 of J,PTE,,(5),27,2006 ."
+ }
+}

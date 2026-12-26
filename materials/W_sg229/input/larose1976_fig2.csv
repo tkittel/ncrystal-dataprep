@@ -1,0 +1,11 @@
+# Larose and Brockhouse, Can. J. Phys. 54 (1976) 1819, Fig. 2 (p. 1821):
+# position xi (with error and width 2Gamma, reciprocal units) of the
+# [0 0 xi]L phonon of 3.00 THz, from constant-energy scans at the
+# positions aQ/2pi of the panels, printed in the figure (none for panels e
+# and f). b and c are focused, g is below their acceptance.
+panel,aQ_over_2pi,zeta,zeta_unc,two_Gamma_zeta,peak_position_printed
+a,"(0,0,2+zeta)",0.189,0.006,0.057,2.189
+b,"(1,1,2+zeta)",0.181,0.004,0.032,2.181
+c,"(2,2,2+zeta)",0.174,0.005,0.042,2.174
+d,"(-1,-1,4-zeta)",0.1945,0.006,0.056,3.8055
+g,"(0,0,2-zeta)",0.1935,0.007,0.065,1.8065

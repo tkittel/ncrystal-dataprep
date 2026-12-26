@@ -1,0 +1,49 @@
+{
+ "subentry": "41584004",
+ "title": " Investigation of total and nonelastic cross-sections in the interactions of titanium, molybdenum, tungsten, vanadium with low energy neutrons at gravitation spectrometer.",
+ "authors": [
+  "A.V.Antonov",
+  "A.I.Isakov",
+  "I.V.Meshkov",
+  "A.D.Perekrestenko",
+  "A.A.Tikhomirov"
+ ],
+ "references": [
+  "(J,KSF,,(9),43,1978)",
+  "(J,SPL,,(9),39,1978)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.0253
+   ],
+   [
+    20.0
+   ],
+   [
+    1.0
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "Corrections are made on the refraction of neutron waves in the sample . For background - about 50%.",
+  "err-analys": "Errors are not specified",
+  "facility": "Neutron spectrometer installed at the reactor IRT-2000",
+  "method": "Flight base is 6 m Transmission - for total c-s.",
+  "monitor": "No information",
+  "rel-ref": "Experimental details of spectrometer.",
+  "analysis": "Total c-s for 2200 m/c neutrons was defined by  1/V extrapolation of measured c-s for neutrons of 4.5-82. m/s .",
+  "sample": "Polycrystalline sample of 99.98 %  chemical purity, thickness is 3.58E-02 gram/cm2 +-3%, at 297 K temperature.",
+  "status": "Text, page 45 of J.Krat.Soob.Fiz.,(9),43,1978"
+ }
+}

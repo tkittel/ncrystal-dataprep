@@ -1,0 +1,5 @@
+stdlib = [ "W_sg229.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """W_sg229.ncmat: header updated (title, phase range, sources, the \
+method of the VDOS curve)."""

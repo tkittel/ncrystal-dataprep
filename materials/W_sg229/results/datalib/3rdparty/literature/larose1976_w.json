@@ -1,0 +1,30 @@
+{
+ "id": "larose1976_w",
+ "reference": {
+  "authors": ["A.Larose", "B.N.Brockhouse"],
+  "title": "Lattice vibrations in tungsten at 22 C studied by neutron scattering",
+  "publication": "Canadian Journal of Physics 54 (1976) 1819-1823",
+  "year": 1976,
+  "doi": "10.1139/p76-215"
+ },
+ "origin": "Phonon frequencies of the longitudinal branch along [0,0,xi] of tungsten single crystals at 22 C, measured by inelastic neutron scattering (triple-axis spectrometer), as printed in the figures of the publication: near H from constant-Q scans (Fig. 3, with errors), and the wave vector of the phonon of 3.00 THz from constant-energy scans at four positions in reciprocal space (Fig. 2, panels a to d, xi = 0.174(5) to 0.1945(60)). The other measured frequencies were deposited and not printed. xi in reciprocal units of the cubic cell.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.15,
+   "direction": "Gamma-H",
+   "branch": "L",
+   "xi": [0.84, 0.86, 0.88, 0.9, 0.92, 0.94, 0.96, 0.98],
+   "frequency_THz": [5.67, 5.58, 5.51, 5.48, 5.43, 5.39, 5.44, 5.35],
+   "frequency_err_THz": [0.07, 0.09, 0.08, 0.07, 0.09, 0.07, 0.06, 0.06]
+  },
+  {
+   "temperature_K": 295.15,
+   "direction": "Gamma-H",
+   "branch": "L",
+   "xi": [0.189, 0.181, 0.174, 0.1945],
+   "frequency_THz": [3.0, 3.0, 3.0, 3.0]
+  }
+ ]
+}

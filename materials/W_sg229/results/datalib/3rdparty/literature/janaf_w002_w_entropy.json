@@ -1,0 +1,20 @@
+{
+ "id": "janaf_w002_w_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table W-002 (tungsten, crystal)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of tungsten from 100 to 1000 K, from table W-002 of NIST-JANAF (S(298.15 K) = 32.66 J/(K mol)). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 250.0, 298.15, 300.0, 350.0, 400.0, 450.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [9.612, 23.273, 28.431, 32.66, 32.81, 36.583, 39.893, 42.842, 45.502, 50.163, 54.172, 57.703, 60.87, 63.75]
+  }
+ ]
+}

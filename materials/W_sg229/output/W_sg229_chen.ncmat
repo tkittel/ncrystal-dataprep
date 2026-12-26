@@ -1,0 +1,73 @@
+NCMAT v8
+#
+# Tungsten (W, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3680K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, body centered
+#     cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008558
+#    https://www.crystallography.net/cod/9008558.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9006486.html
+#    https://www.materialsproject.org/materials/mp-91
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# third-neighbour Born-von Karman model that S. H. Chen and B. N. Brockhouse
+# (Solid State Commun. 2 (1964) 73,
+# https://doi.org/10.1016/0038-1098(64)90043-2) fitted to the phonon
+# dispersion they measured at room temperature, as listed in Table 2 (fit A)
+# of:
+#
+#    "Lattice vibrations in tungsten at 22 C studied by neutron scattering"
+#    A. Larose and B. N. Brockhouse, Can. J. Phys. 54 (1976) 1819
+#    https://doi.org/10.1139/p76-215
+#
+# The mean squared displacement at 293K is 0.00199Aa^2. Without the elastic
+# constants in the fit, the heat capacity is 17% below the recommended
+# values at 10K (G. K. White and S. J. Collocott, J. Phys. Chem. Ref. Data
+# 13 (1984) 1251, https://doi.org/10.1063/1.555728).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 3.16469
+@SPACEGROUP
+  229
+@ATOMSITES
+  W 0 0 0
+@DYNINFO
+  element W
+  fraction 1
+  type vdos
+  vdos_egrid 0.00021150590859661 0.028271289782413
+  vdos_density .00288856 .008630455 .01606321 .02722997 .04093302 .05470652
+     .07630027 .09669632 .11984 .1474927 .1757795 .2098434 .2436959 .283396
+     .3245756 .3620212 .4183833 .4573789 .5223715 .5580558 .6336868 .6844479
+     .7468338 .8222534 .8809757 .9737971 1.041326 1.121818 1.190968 1.285269
+     1.378794 1.470524 1.563698 1.65983 1.780128 1.88859 1.975846 2.106007
+     2.225671 2.345124 2.47916 2.56631 2.770904 2.854144 3.042817 3.169772 3.33752
+     3.477968 3.596786 3.814027 3.93281 4.181438 4.316073 4.500483 4.761898
+     4.962019 5.079604 5.260738 5.544662 5.784272 6.080349 6.160665 6.413097
+     6.670426 7.017687 7.234576 7.542313 7.683395 8.092302 8.514807 8.624467
+     8.995682 9.464545 9.541127 10.02394 10.26344 10.74587 11.02757 11.56463
+     11.88481 12.28973 12.74796 13.21851 13.60051 14.07106 14.5526 14.97986
+     15.48709 16.27855 16.89336 17.08207 17.76348 18.54988 19.18127 19.84138
+     20.39271 21.12711 22.053 22.6182 23.37155 24.40221 25.35846 26.13629 26.98972
+     28.22842 28.8973 30.38477 31.23714 32.5198 34.05602 35.12127 36.71255
+     37.90531 39.77565 41.37437 42.98573 45.31852 46.99501 49.34545 51.957
+     54.09978 57.61075 60.79359 63.9231 68.45543 73.76799 81.76232 88.84789
+     91.92326 94.86378 98.80962 103.9291 110.656 121.1561 123.9881 125.0605
+     125.1574 126.4462 126.4033 127.8103 126.5199 111.7361 102.8338 97.3869
+     92.89163 89.374 86.37293 83.86742 81.43116 79.13215 77.17209 75.67405
+     73.76084 71.99121 70.40574 68.67028 67.30994 65.36774 63.53371 61.82992
+     60.1926 44.89869 33.50226 30.44772 28.65146 28.17886 28.28591 28.76274
+     30.2507 32.17603 35.64455 39.87172 44.75493 49.41834 54.94634 60.20944
+     67.46775 76.06411 85.96694 102.348 127.0132 131.7432 140.3192 136.7166
+     102.3976 83.08571 71.90346 63.30823 56.32721 50.35846 45.30503 40.31923
+     36.31865 32.01145 27.76625 23.7172 19.46862 14.61471 7.838849 0
