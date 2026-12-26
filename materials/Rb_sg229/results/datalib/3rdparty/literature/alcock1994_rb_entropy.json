@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_rb_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Entropy of crystalline rubidium from 5 to 298.15 K, the values adopted in Table 5.5 of the publication from the calorimetry of Martin 1970 below 3 K and of Filby and Martin 1965 above, including the electronic part (gamma = 2.61(5) mJ/(K^2 mol), section 5.6 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+   "s_J_per_K_mol": [0.5299, 3.1748, 7.0091, 11.118, 15.042, 18.63, 21.871, 24.806, 27.478, 29.927, 34.274, 38.039, 41.354, 44.314, 46.988, 49.429, 51.673, 53.755, 55.698, 57.521, 59.239, 60.865, 62.407, 63.876, 65.279, 66.623, 67.914, 69.16, 70.359, 71.523, 72.655, 73.757, 74.833, 75.89, 76.741]
+  }
+ ]
+}

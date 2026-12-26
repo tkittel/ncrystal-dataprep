@@ -12,8 +12,8 @@ NCMAT v8
 #    Crystallography Open Database entry 9012876
 #    https://www.crystallography.net/cod/9012876.html
 #
-# That entry has a=5.700Aa at 297K (another sample of the same paper:
-# 5.697Aa), in agreement with the a=5.699Aa at 298K adopted in [1].
+# That entry has a=5.700Aa, measured at 297K (another sample of the same
+# paper: 5.697Aa, and 5.710Aa at 291K in earlier work quoted there).
 # NCrystal does not model thermal expansion: at 78K the cell is 1.7% smaller
 # (a=5.605Aa, Barrett 1956, entry 9011009 below).
 #

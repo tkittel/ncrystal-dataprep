@@ -24,9 +24,9 @@
 
 # Writes results/Rb_sg229.ncmat: the room temperature cell of Kelly and
 # Pearson (1955, COD 9012876) instead of the 78K one, and the VDOS curve of
-# the file in NCrystal 4.4.6 (Landolt-Boernstein, 120K). Also the proposed
-# file in output/: the VDOS from the force constants of Copley and
-# Brockhouse (1973) at 205K instead.
+# the file in NCrystal 4.4.6 (Landolt-Boernstein, 120K). Also a candidate
+# in output/ (not proposed, shown on the validation page): the VDOS from the
+# force constants of Copley and Brockhouse (1973) at 205K instead.
 
 import functools
 
@@ -37,6 +37,7 @@ import numpy as np
 from ncdataprep import matutils
 
 fn = 'Rb_sg229.ncmat'
+fn_205 = 'Rb_sg229_205K.ncmat'
 a = 5.700
 mass = 85.468
 
@@ -80,8 +81,8 @@ Structure converted from:
    Crystallography Open Database entry 9012876
    https://www.crystallography.net/cod/9012876.html
 
-That entry has a=5.700Aa at 297K (another sample of the same paper:
-5.697Aa), in agreement with the a=5.699Aa at 298K adopted in [1].
+That entry has a=5.700Aa, measured at 297K (another sample of the same
+paper: 5.697Aa, and 5.710Aa at 291K in earlier work quoted there).
 NCrystal does not model thermal expansion: at 78K the cell is 1.7% smaller
 (a=5.605Aa, Barrett 1956, entry 9011009 below).
 
@@ -155,7 +156,7 @@ def main():
             f'{v:.3f}' for v in zone_boundary( t ).ravel() ), 'THz' )
     comp = composer( vdos_new, check_new )
     comp.set_dyninfo_vdos( 'Rb', *bvk.curve( model( 205 ) ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_205, where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -26,8 +26,9 @@
 # VDOS curve, heat capacity against NIST-JANAF, heat capacity and entropy
 # against the tables of Alcock et al. 1994 (with the phonon softening at
 # higher temperatures they imply, and the msd it gives), and total cross
-# sections (old and new file, and against EXFOR). Also the validation data
-# for ncrystal-datalib.
+# sections (old and new file, and against EXFOR). Also the files for
+# ncrystal-datalib: validation plots, data from publications and the data
+# file of the 205K candidate.
 
 import bvk
 import NCrystal as NC
@@ -93,21 +94,21 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def vdos_curves( s_ext ):
-    # VDOS curves compared (label, (E, g)): old, proposed, candidates (s_ext:
+    # VDOS curves compared (label, (E, g)): kept, candidates (s_ext:
     # energy scale of the extrapolation to 293K).
     old = compare.full_vdos( matutils.subdir( 'input' ) / fn )
-    new = compare.full_vdos( matutils.subdir( 'output' ) / fn )
+    new = compare.full_vdos( matutils.subdir( 'output' ) / produce.fn_205 )
     s_ent = float( np.exp( compare.softening( *old, [ 298.15 ],
                                               [ alcock_S[-1] ],
                                               alcock['gamma'] )[0] ) )
     return ( ( compare.old( 'Landolt-Boernstein, 120K curve of Copley and '
-                            'Brockhouse 1973' ), old ),
-             ( compare.proposed( 'force constants at 205K of Copley and '
-                                 'Brockhouse 1973' ), new ),
+                            'Brockhouse 1973, kept' ), old ),
+             ( compare.candidate( 'force constants at 205K of Copley and '
+                                  'Brockhouse 1973' ), new ),
              ( compare.candidate( f'205K curve, energies x{s_ext:.3f} '
                                   '(extrapolated to 293K)' ),
                scaled( new, s_ext ) ),
-             ( compare.candidate( f'old curve, energies x{s_ent:.3f} '
+             ( compare.candidate( f'120K curve, energies x{s_ent:.3f} '
                                   '(entropy at 298.15K)' ),
                scaled( old, s_ent ) ) )
 
@@ -150,7 +151,7 @@ def plot_vdos( plt, cs ):
     x, g = bvk.vdos( produce.model( 120 ), 0.03 )
     ax.plot( 1e3 * x, g / 1e3, ':', color = 'k', lw = 0.8,
              label = 'force constants at 120K of Copley and Brockhouse 1973'
-             ' (as the old curve)' )
+             ' (as the kept curve)' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, None )
@@ -216,8 +217,8 @@ def plot_msd( plt, cs ):
 
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
-        'proposed (205K force constants)', matutils.subdir( 'output' )
-        / fn ) ), janaf_table, tmelt )
+        'candidate (205K force constants)', matutils.subdir( 'output' )
+        / produce.fn_205 ) ), janaf_table, tmelt )
     for lbl, x in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 250, 298.15K:',
                ' '.join( f'{v:+.3f}' for v in x[:4] ) )
@@ -271,20 +272,100 @@ def plot_xs_exfor( plt ):
     print( f'Joki et al.: data/model below 1 eV: mean {r[sel].mean():.3f},'
            f' std {r[sel].std():.3f} ({sel.sum()} points)' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table )
-    compare.export_cp(
-        f'alcock1994_{el}', alcock_T, alcock_cp,
-        origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
-                     '"Thermodynamic properties of the group IA elements", '
-                     'J. Phys. Chem. Ref. Data 23 (1994) 385, '
-                     f'{alcock["table"]} (adopted values)' ),
-        url = alcock['url'], doi = alcock['doi'],
-        terms = 'publication-values',
-        note = ( f'Cp of crystalline {el}, including the electronic part '
-                   f'(gamma={1e3 * alcock["gamma"]:g} mJ/(K^2 mol) in the '
-                   'same review)' ) )
+validation = """
+# Validation of Rb_sg229.ncmat against evaluated heat capacities and
+# entropies. The only total cross sections of rubidium in the thermal range
+# (Joki et al. 1955, EXFOR 11443004) are left out: 13% below the file and
+# below the free atom scattering cross section of Rb (6.6 b) above 1 eV.
+
+[[datafile]]
+file = "Rb_sg229_205K.ncmat"
+label = "force constants at 205 K"
+reason = "Phonons of the force constants Copley and Brockhouse 1973 fitted to \
+the phonons they measured at 205 K: entropy within 0.5% of the evaluated one \
+at 298 K (Rb_sg229.ncmat 2.3% below), mean squared displacement at 293 K \
+0.213 Aa^2 (Rb_sg229.ncmat 0.176 Aa^2), but entropy 7% too high at 50 K and \
+heat capacity 18% too high at 10 K. Fewer phonons were measured at 205 K, \
+with larger errors."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of \
+rubidium, less the electronic part. Rb_sg229.ncmat is within 3.1% from 20 to \
+100 K, and 8% above at 10 K. Above, the measured Cp exceeds the harmonic Cv \
+by thermal expansion and anharmonicity (Cv of all the spectra is 18% below Cp \
+at 298 K), so the heat capacity can not test the phonon spectra near room \
+temperature: the entropy plot does."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_rb"
+gamma = [2.56e-03, 2.66e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. \
+Rb_sg229.ncmat, from phonons measured at 120 K, is within 2.6% of the \
+evaluated entropy from 50 to 200 K (0.0% at 150 K), 2.3% below at 298 K, \
+where it implies phonon energies 7% lower, and 7% above at 20 K. The phonons \
+of rubidium soften on heating. The spectrum of the force constants at 205 K \
+(on request) fits at 298 K but is too soft below 200 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_rb_entropy"
+gamma = [2.56e-03, 2.66e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of rubidium was found: those in \
+the literature are calculated from force constants fitted to phonons measured \
+by neutron scattering."
+"""
+
+def ref( authors, title, publication, year, doi = None, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year }
+    if doi:
+        r['doi'] = doi
+    if url:
+        r['url'] = url
+    return r
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, data from publications
+    # and the data file of the 205K candidate.
+    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_datafile( produce.fn_205 )
+    aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
+                ' properties of the group IA elements', 'Journal of Physical'
+                ' and Chemical Reference Data 23 (1994) 385', 1994,
+                alcock['doi'], alcock['url'] )
+    origin = ( ' of crystalline rubidium from 5 to 298.15 K, the values'
+               f' adopted in {alcock["table"]} of the publication from the'
+               ' calorimetry of Martin 1970 below 3 K and of Filby and Martin'
+               ' 1965 above, including the electronic part (gamma ='
+               ' 2.61(5) mJ/(K^2 mol), section 5.6 there). An evaluation, so'
+               ' shown as calculated.' )
+    compare.export_literature(
+        'alcock1994_rb', aref, 'Heat capacity Cp' + origin, 'heat_capacity',
+        [ { 'temperatures_K' : alcock_T, 'cp_J_per_K_mol' : alcock_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'alcock1994_rb_entropy', aref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -307,7 +388,7 @@ def main():
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

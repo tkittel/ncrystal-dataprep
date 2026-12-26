@@ -2,5 +2,9 @@ stdlib = [ "Rb_sg229.ncmat" ]
 slow = [ "fetch.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 7
-changelog = """Rb_sg229.ncmat: lattice parameter of room temperature (5.605 to 5.700Aa, density -4.9%: the cited value was at 78K), header updated."""
+changelog = """Rb_sg229.ncmat: lattice parameter of room temperature (5.605 to \
+5.700Aa, density -4.9%: the cited value was at 78K), header updated (title, \
+source of the cell, melting point 312K, the VDOS identified as that of \
+Copley and Brockhouse 1973, notes on thermal expansion and on the phonon \
+softening at room temperature)."""
 nctest_reason = "room temperature lattice parameter for release 5.0.0"

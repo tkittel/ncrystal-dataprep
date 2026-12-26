@@ -1,29 +1,36 @@
 # Rb_sg229
 
+A quick fix (see `docs/process.md`): the cell, and the header.
+
 ## Summary
 
-- **Cell corrected** to room temperature: a=5.700 Aa at 297K (Kelly and
+Changes of `results/Rb_sg229.ncmat` against Rb_sg229.ncmat of NCrystal
+4.4.6:
+
+- **Cell** a=5.700 Aa, measured by X-ray diffraction at 297K (Kelly and
   Pearson 1955, COD 9012876) instead of 5.605 Aa, the cell at 78K
-  (Barrett 1956, via Wyckoff 1963, COD 9008550). Volume +5.2%, density
-  from 1.6120 to 1.5327 g/cm3, Bragg edges 1.7% longer in wavelength
-  (e.g. (110) from 7.927 to 8.061 Aa).
-- Header rewritten in the usual style: name, melting point 312K (none
-  before), structure reference with DOI, compatible entries, full
-  reference of the VDOS source (the old one named an AMCSD entry and the
-  Wyckoff book only), notes on thermal expansion, on the temperature
-  dependence of the phonons, and that the site is isotropic (no uij).
-- VDOS curve (120K) unchanged (msd at 293.15K 0.1761 Aa^2). It is the
-  distribution of Copley and Brockhouse 1973 from force constants fitted
-  at 120K (reproduced here from their Table 2). Measured entropies show
-  that it is right near 150K, and that at room temperature the phonons
-  are about 7% softer, with a msd about 15% larger.
-- **Proposed** (`output/Rb_sg229.ncmat`, not applied): the VDOS from the
-  force constants Copley and Brockhouse fitted at 205K. Its entropy
-  matches the measured one within 1.4% in phonon energies at 280-298K
-  (old curve: 7.1% too stiff), msd at 293.15K 0.2131 Aa^2 (+21%). It is
-  too soft below 200K (see Dynamics).
-- Header: the VDOS curve is identified as that of Copley and Brockhouse
-  1973.
+  (Barrett 1956, via Wyckoff 1963, AMCSD 0011228, COD 9008550). Volume
+  +5.2%, density from 1.6120 to 1.5327 g/cm3, so all cross sections per
+  volume 4.9% lower. Bragg edges 1.7% longer in wavelength ((110) from
+  7.927 to 8.061 Aa). Cross sections per atom change only at the edges.
+- **Header** rewritten in the usual style: title with formula and space
+  group (was "Rubidium (bcc)"), melting point 312K (no phase range
+  before), the structure reference with its DOI and the cell temperature,
+  compatible COD entries, the VDOS reference with a DOI address (ISBNs and
+  the note on an ignored 12K curve dropped) and identified as the 120K
+  distribution of Copley and Brockhouse 1973, notes on thermal expansion,
+  on the phonon softening at room temperature, and that the site is
+  isotropic (no uij), with two references.
+- Data lines: VDOS curve unchanged (same numbers, reformatted by
+  `NCMATComposer`). No uij (cubic site).
+
+Not changed: the VDOS curve (120K). Measured entropies show that it is
+right near 150K, and that at room temperature the phonons are about 7%
+softer. The VDOS of the force constants at 205K of Copley and Brockhouse
+is shown as an extra candidate on the validation page. A room temperature
+VDOS is left for a full pass of K, Rb and Na together (question in
+`open.json`). The total cross sections of Joki et al. 1955 shown on the
+validation page of NCrystal 4.4.6 are left out (see Validation).
 
 ## Review of the existing file
 
@@ -36,7 +43,7 @@ should be that at room temperature:
 | Source | T | a [Aa] |
 | --- | --- | --- |
 | COD 9011008 (Barrett 1956, Acta Cryst. 9, 671) | 5K | 5.585 |
-| COD 9011009 (Barrett 1956), 9008550 (Wyckoff 1963, old file) | 78K | 5.605 |
+| COD 9011009 (Barrett 1956), 9008550 (Wyckoff 1963, NCrystal 4.4.6) | 78K | 5.605 |
 | COD 9012874, 9012877, 9012880 (Kelly and Pearson 1955, Can. J. Phys. 33, 17) | 77K | 5.612, 5.609, 5.607 |
 | COD 9012876, 9012879 (Kelly and Pearson 1955), two samples | 297K | 5.700, 5.697 |
 | Pearson's Handbook (Villars and Calvert 1985), adopted by Alcock et al. 1994 (Table 1.1) | 298K | 5.699 |
@@ -50,18 +57,21 @@ copied by COD). Their two samples agree to 0.05% at 297K, and to 0.1%
 with Barrett at 77-78K. Both expand by 1.56% in a from 77 to 297K (K:
 1.50% from 78 to 298K, see K_sg229). The 5.699 Aa of Pearson's Handbook
 (Pearson is a co-author of the paper) is probably the mean of the two,
-not an independent value. Hume-Rothery and Lonsdale (quoted in Table I)
+not an independent value, and so is the molar volume Anderson and
+Swenson (Phys. Rev. B 28 (1983) 5395) give for 295K, 55.74 cm3/mol
+(a=5.699 Aa), which cites Kelly and Pearson and the handbook.
+Hume-Rothery and Lonsdale (quoted in Table I)
 had 5.710 Aa at 291K, 0.2% larger. COD 9012876 is used: a COD entry with
 a DOI, measured near room temperature, in agreement with the other
-sample. The new density, 1.5327 g/cm3, agrees with the handbook value of
-1.53 g/cm3 near room temperature (old file 1.6120). The "transition at ~180K" of the
+sample. The density of the file, 1.5327 g/cm3, agrees with the handbook
+value of 1.53 g/cm3 near room temperature (NCrystal 4.4.6: 1.6120). The "transition at ~180K" of the
 title is in the resistivity, without a change of crystal structure
 (abstract of the paper): Rb is bcc from 0K to melting (Alcock et al.
 1994).
 
 Other header points: the file had no phase range. Rb melts at 312.45K
 (adopted by Alcock et al., NIST-JANAF 312.65K). The Materials Project
-entry of bcc Rb (mp-70) is now a slightly distorted 8-atom cell (P1 at a
+entry of bcc Rb (mp-70) is a slightly distorted 8-atom cell (P1 at a
 symmetry tolerance of 0.01 Aa, Im-3m at 0.1 Aa), so it is not listed as
 compatible.
 
@@ -130,17 +140,19 @@ measured zone boundary phonons (Table 1 of the paper):
 | 120K: model, measured [THz] | 1.325, 1.32 | 1.488, 1.465 |
 | 205K: model, measured [THz] | 1.257, 1.24 | 1.422, 1.41 |
 
-Candidates for room temperature, all judged against the measured
-entropies of Alcock et al. 1994 (no measured msd of Rb exists, see Open
-issues):
+Curves for room temperature, all judged against the measured entropies
+of Alcock et al. 1994 (no measured msd of Rb was found). This quick fix
+keeps the first (see `docs/process.md`):
 
-- OLD: the 120K curve.
-- PROPOSED: the VDOS from the force constants fitted at 205K (the highest
-  temperature measured, Rb melts at 312K), in `output/Rb_sg229.ncmat`.
+- the 120K curve of NCrystal 4.4.6 (kept).
+- the VDOS from the force constants fitted at 205K (the highest
+  temperature measured, Rb melts at 312K), in
+  `output/Rb_sg229_205K.ncmat`, shown as an extra data file on the
+  validation page.
 - the 205K curve with energies scaled by 0.949, extrapolating the change
   of the mean phonon energy of the models from 120 to 205K (-5.0%) to
   293K.
-- the old curve with energies scaled by 0.932, to match the entropy at
+- the 120K curve with energies scaled by 0.932, to match the entropy at
   298.15K (an empirical fix).
 
 ![VDOS](results/plots/vdos.svg)
@@ -156,27 +168,27 @@ Phonon energies implied by the entropy, relative to each curve:
 
 | T [K] | 10 | 50 | 120 | 200 | 280 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| old (120K) | +1.5% | +3.1% | +1.1% | -2.0% | -5.9% | -7.1% |
-| proposed (205K) | +3.6% | +8.4% | +6.7% | +3.7% | -0.2% | -1.4% |
+| NCrystal 4.4.6 (120K) | +1.5% | +3.1% | +1.1% | -2.0% | -5.9% | -7.1% |
+| 205K | +3.6% | +8.4% | +6.7% | +3.7% | -0.2% | -1.4% |
 | 205K extrapolated to 293K | +5.3% | +13.3% | +11.9% | +8.9% | +5.0% | +3.8% |
-| old scaled to the entropy at 298.15K | +3.7% | +9.7% | +8.1% | +5.1% | +1.2% | 0.0% |
+| 120K curve scaled to the entropy at 298.15K | +3.7% | +9.7% | +8.1% | +5.1% | +1.2% | 0.0% |
 
-The old curve is right near 150K, close to the temperature of its force
+The 120K curve is right near 150K, close to the temperature of its force
 constants. The 205K curve is not right at 205K, but near room
 temperature: it is 4% softer than the entropy implies at 200K, so the fit
 at 205K (fewer phonons measured, with larger errors) has softer modes
 than the crystal. Extrapolating it further makes it 4% too soft at 298K.
-At 298.15K the proposed curve is within 1.4%, as close as the empirical
-scaling of the old curve, with the shape of measured phonons:
+At 298.15K the 205K curve is within 1.4%, as close as the empirical
+scaling of the 120K curve, with the shape of measured phonons:
 
 ![msd](results/plots/msd.svg)
 
 | msd at 293.15K [Aa^2] | |
 | --- | --- |
-| old | 0.1761 |
-| proposed (205K) | 0.2131 |
+| NCrystal 4.4.6 (kept) | 0.1761 |
+| 205K | 0.2131 |
 | 205K extrapolated to 293K | 0.2367 |
-| old scaled to the entropy at 298.15K | 0.2029 |
+| 120K curve scaled to the entropy at 298.15K | 0.2029 |
 | model of Sears and Shelley 1991 (from the 120K distribution) | 0.1680 |
 
 The model of Sears and Shelley (and the B of Peng et al. 1996, from the
@@ -184,51 +196,65 @@ same VDOS) rests on the 120K distribution, so it is not an independent
 check. Against the proposal: Copley and Brockhouse note that the factor
 Q^2 exp(-BQ^2/8pi^2) of their intensities peaks at Q=2.6(2pi/a) at 205K,
 which implies B=8pi^2/Q^2, i.e. a msd of about 0.12 Aa^2 (5% uncertain
-from the two digits). The old curve gives 0.123 at 205K, the proposed one
+from the two digits). The 120K curve gives 0.123 at 205K, the 205K one
 0.149. They do not say how B was obtained (probably from a model), so
-this is a weak check. For: the entropy, a measurement, at room
-temperature. The 205K curve gives the right entropy at room temperature
-with phonons as measured, but it is too soft at low temperatures, where
-the old one is better. A decision for the maintainer (see Open issues).
+this is a weak check. For the 205K curve: the entropy, a measurement, at
+room temperature, with phonons as measured. Against: it is too soft at
+low temperatures, where the 120K curve is better. Re-evaluating the
+dynamics is outside a quick fix: the curve is kept (see Open issues).
 
 ## Validation
 
-Heat capacity: Cv against Cp of NIST-JANAF (Rb-002, only 100, 200, 250,
-298.15 and 300K): -4.1%, -9.6%, -13.3% and -19.9% at 100, 200, 250 and
-298.15K (proposed curve: the same within 0.2%). Most of it is Cp-Cv
-(thermal expansion, as for K), which Cv cannot test (the entropy above
-does):
+On the validation page (`results/datalib/`):
 
-![Heat capacity](results/plots/heatcapacity.svg)
+- heat capacity (Cp) and entropy adopted by Alcock et al. 1994 (Table
+  5.5, 5 to 298.15K, an evaluation, shown as calculated), with the
+  electronic part gamma=2.61(5) mJ/(K^2 mol) subtracted.
+- the VDOS (no measured spectrum).
+- the 205K curve as an extra data file (on request).
 
-Total cross sections: Joki et al. 1955 (0.02 to 5 eV) are 13% below the
-file (mean 0.865, scatter 0.030 below 1 eV), and also below the free atom
-scattering cross section of Rb (6.6 b) at the higher energies. In this
-range the cross section hardly depends on the VDOS, and the scattering
-cross section of Rb is well known, so the offset is probably from the
-sample (not described in EXFOR). The data are not used for a validation
-plot in ncrystal-datalib:
+Left out: the total cross sections of Joki et al. 1955 (EXFOR 11443004,
+0.02 to 5 eV, on the validation page of NCrystal 4.4.6). They are 13%
+below the file (mean 0.865, scatter 0.030 below 1 eV), and below the free
+atom scattering cross section of Rb (6.6 b) at the higher energies. In
+this range the cross section hardly depends on the VDOS, and the
+scattering cross section of Rb is well known, so the offset is from the
+sample (not described in EXFOR). The EXFOR cache of 11443004 in
+ncrystal-datalib is then unused (its check fails until it is removed,
+which `ncdataprep deliver` does).
+
+Missing: any total cross section of a described Rb sample, Bragg edge or
+diffraction data that test the cell, a measured Debye-Waller factor (none
+found, so no msd plot), and the phonon dispersion measured at 12 to 205K
+(Copley and Brockhouse 1973) with the branches of the force constants.
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
-Old and new file at 293.15 and 77K: the Bragg edges move, the rest only
-through the density per atom:
+Heat capacity against NIST-JANAF (Rb-002, 100 to 300K): -4.1%, -9.6%,
+-13.3% and -19.9% at 100, 200, 250 and 298.15K (205K curve: the same
+within 0.2%). Most of it is Cp-Cv (thermal expansion, as for K), which
+Cv cannot test (the entropy does):
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+The files of NCrystal 4.4.6 and of `results/` at 293.15 and 77K: the
+Bragg edges move by 1.7%, the cross sections per atom are otherwise the
+same (same VDOS):
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp (Rb-002)
-and the Cp table of Alcock et al. 1994 (in the same format, id
-`alcock1994_Rb`, with gamma in its note). No VDOS curves of other
-sources, and no validation plot definition (see above).
-
 ## Open issues
 
-- The VDOS curve is too stiff for room temperature (phonon energies 7% too
-  high, msd 15% too low at 298K, from measured entropies). Options: keep
-  it (done, with a note in the header), the proposed 205K curve of Copley
-  and Brockhouse (right entropy near room temperature, too soft below
-  200K), or scale the old curve to the entropy at 293K (empirical). A
-  decision for the maintainer, together with K_sg229.
-- Any measured Debye-Waller factor of Rb (open.json): the only
-  values found (Sears and Shelley 1991, Peng et al. 1996) are calculated
-  from the 120K curve.
+- The VDOS curve is too stiff for room temperature (phonon energies 7%
+  too high at 298K, from measured entropies). Options: keep it (done,
+  with a note in the header), the 205K curve of Copley and Brockhouse
+  (right entropy near room temperature, too soft below 200K), or scale
+  the 120K curve to the entropy at 293K (empirical). Proposed: keep it in
+  this quick fix, and settle the room temperature VDOS of K, Rb and Na
+  together in a full pass (question in `open.json`).
+- No measured Debye-Waller factor of Rb was found (searched in December
+  2026, Crossref and OpenAlex): the only values (Sears and Shelley 1991,
+  Peng et al. 1996) are calculated from the 120K curve. Copley 1973
+  (Can. J. Phys. 51, 2564, anharmonic calculations of the phonon
+  self-energy and the heat capacity) was not read in detail: a
+  calculation, it would not decide between the curves.

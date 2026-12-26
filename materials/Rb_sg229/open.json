@@ -1,24 +1,7 @@
 {
- "papers_wanted": [
-  {
-   "search": null,
-   "publication": null,
-   "need": "any measured Debye-Waller factor (B or msd) of Rb near room temperature: to check the msd of the VDOS curve (a 120K distribution, msd 0.176 Aa^2 at 293K). Searched in December 2026 (Crossref, OpenAlex): nothing found."
-  },
-  {
-   "search": "Joki Miller Evans 1955 IDO-16276",
-   "publication": "E. G. Joki, L. G. Miller and J. E. Evans, report IDO-16276 (1955), also Phys. Rev. 99 (1955) 610 (abstract), EXFOR 11443003/4",
-   "need": "sample description (purity, form, temperature) of the total cross sections of K and Rb, 9% above (K) and 13% below (Rb) the model: to tell whether the offsets come from the samples (not described in EXFOR)"
-  },
-  {
-   "search": "Copley Crystal dynamics of rubidium II anharmonic calculations of the phonon self-energy and the heat capacity",
-   "publication": "J. R. D. Copley, \"Crystal Dynamics of Rubidium. II. Anharmonic Calculations of the Phonon Self-Energy and the Heat Capacity\", Can. J. Phys. 51 (1973) 2564, https://doi.org/10.1139/p73-334",
-   "need": "calculated anharmonic phonon shifts and heat capacity of Rb up to room temperature (tables, if any): to choose the room temperature VDOS (120K curve, 205K force constants or a scaled curve) and its msd at 293K, as no measured Debye-Waller factor of Rb is known",
-   "open_access": false
-  }
- ],
+ "papers_wanted": [],
  "questions": [
-  "K, Rb: the VDOS curves are too stiff at room temperature. The measured entropies (Alcock et al. 1994) give phonon energies 11% (K) and 7% (Rb) lower at 298K, and msd 24% and 15% larger. K: Buyers and Cowley 1969 measure phonons 12% softer at 299K, curve x0.88 in `output/` (or x0.899 from the entropy). Rb: curve from the 205K force constants of Copley and Brockhouse 1973 in `output/`. Adopt?",
-  "K, Rb: Joki et al. 1955 (EXFOR 11443003/4), the only cross sections, are 9% above (K) and 13% below (Rb) the model, so they are left out of the validation plots."
+  "Rb_sg229: the quick fix keeps the VDOS curve of NCrystal 4.4.6 (force constants of Copley and Brockhouse 1973 at 120K). It fits the entropy of Alcock et al. 1994 within 2.6% from 50 to 200K, but at 298K the entropy implies phonon energies 7.1% lower (msd at 293K 0.176 Aa^2). The curve of their 205K force constants fits the entropy at 298K within 0.5% (msd 0.213 Aa^2), but its entropy is 7% too high at 50K and its Cv 18% too high at 10K. No measured Debye-Waller factor of Rb was found to decide. Proposed: keep the 4.4.6 curve now, and settle a room temperature VDOS for K, Rb and Na together in a full pass. Or adopt the 205K curve now?",
+  "Rb_sg229: the only thermal total cross sections of Rb (Joki et al. 1955, EXFOR 11443004, shown on the validation page of NCrystal 4.4.6) are 13% below the file and below the free atom scattering cross section of Rb (6.6 b) above 1 eV, so they are left out of the validation page (no total cross section plot). Agreed?"
  ]
 }

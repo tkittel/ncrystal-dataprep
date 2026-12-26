@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_rb",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline rubidium from 5 to 298.15 K, the values adopted in Table 5.5 of the publication from the calorimetry of Martin 1970 below 3 K and of Filby and Martin 1965 above, including the electronic part (gamma = 2.61(5) mJ/(K^2 mol), section 5.6 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+   "cp_J_per_K_mol": [1.555, 6.883, 12.258, 16.139, 18.834, 20.465, 21.563, 22.373, 22.991, 23.477, 24.181, 24.654, 24.991, 25.261, 25.521, 25.697, 25.904, 26.117, 26.325, 26.525, 26.716, 26.9, 27.081, 27.261, 27.448, 27.646, 27.861, 28.1, 28.369, 28.675, 29.025, 29.385, 29.838, 30.427, 31.031]
+  }
+ ]
+}
