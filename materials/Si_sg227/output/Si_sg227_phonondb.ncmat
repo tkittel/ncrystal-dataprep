@@ -1,0 +1,62 @@
+NCMAT v8
+#
+# Silicon (Si, diamond, cubic, SG-227 / Fd-3m)
+#
+# Under usual conditions this phase exists from 0 to 1685K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008565
+#    https://www.crystallography.net/cod/9008565.html
+#
+# That entry (AMCSD 0011243) has a=5.4307Aa at 300K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-149
+#
+# The VDOS curve was calculated for NCrystal with phonopy from the force
+# constants of phonondb (A. Togo, PBEsol, entry mp-149,
+# https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac), at
+# the relaxed cell (a=5.4346Aa). Its transverse acoustic branches are 9%
+# below the measured phonon frequencies (rms), so the mean squared
+# displacement (msd) at 293K, 0.00688Aa^2, is 21% above the measured one,
+# the heat capacity is 7% above the measured one at 100K and 39% at 30K, and
+# the entropy at 298.15K is 4.7% above the measured one.
+#
+# Measurements: the phonon frequencies at 300K are those of G. Nilsson and
+# G. Nelin, Phys. Rev. B 6 (1972) 3777,
+# https://doi.org/10.1103/PhysRevB.6.3777, the msd at 293K is 0.0057(1)Aa^2
+# (B=0.45(1)Aa^2, N. M. Butt et al., Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929), and the heat capacity and
+# entropy are those of P. Flubacher, A. J. Leadbetter and J. A. Morrison,
+# Phil. Mag. 4 (1959) 273, https://doi.org/10.1080/14786435908233340.
+#
+# The site is cubic (-43m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.4307
+@SPACEGROUP
+  227:1
+@ATOMSITES
+  Si 0 0 0
+@DYNINFO
+  element Si
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.0645
+  vdos_density .0010746 .0016919 .0024201 .0033378 .0043952 .005599 .0070373
+     .0086096 .010411 .012488 .014756 .017388 .020373 .023694 .027598 .032086
+     .037273 .043569 .051244 .060986 .074708 .10364 .17177 .19818 .20737 .21751
+     .22938 .24431 .26593 .33502 .43799 .40679 .33378 .28383 .25636 .23751 .22335
+     .21215 .20297 .19502 .18804 .18153 .1755 .17043 .16871 .17512 .16909 .12268
+     .078746 .034842 .022335 .023388 .024833 .026364 .02799 .029722 .031569
+     .033541 .035656 .037914 .040316 .0429 .045675 .04867 .051885 .055359 .059129
+     .063225 .067703 .072612 .078038 .084077 .090871 .09866 .10766 .11866 .13273
+     .15359 .19579 .21474 .1599 .12517 .10182 .083914 .075014 .073799 .080478
+     .099617 .11292 .11933 .12498 .12947 .13292 .13569 .1378 .13943 .14077 .14057
+     .13187 .12344 .11818 .11407 .11053 .10727 .10411 .10115 .098182 .095301
+     .095789 .27407 .77971 .77751 .70565 .71617 .75378 .84766 1 .50584 .23368
+     .16727 .12478 .087761 .042498 .0042459 2.1636e-05 0

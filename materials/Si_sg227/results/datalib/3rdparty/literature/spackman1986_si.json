@@ -1,0 +1,20 @@
+{
+ "id": "spackman1986_si",
+ "reference": {
+  "authors": ["C.Flensburg", "R.F.Stewart"],
+  "title": "Lattice dynamical Debye-Waller factor for silicon",
+  "publication": "Physical Review B 60 (1999) 284-291",
+  "year": 1999,
+  "doi": "10.1103/PhysRevB.60.284"
+ },
+ "origin": "Mean squared displacement of silicon from X-ray diffraction (Ag and Mo K alpha), 0.005866(14) Aa^2, of M. A. Spackman, Acta Cryst. A42 (1986) 271, as quoted on p. 290 of the publication, for structure factors measured at 293 to 298 K (shown at 293 K: that range alone spreads the value by 0.000099 Aa^2).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.005866],
+   "msd_err_AA2": [1.4e-05]
+  }
+ ]
+}

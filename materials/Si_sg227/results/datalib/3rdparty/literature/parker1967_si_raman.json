@@ -1,0 +1,23 @@
+{
+ "id": "parker1967_si_raman",
+ "reference": {
+  "authors": ["C.Flensburg", "R.F.Stewart"],
+  "title": "Lattice dynamical Debye-Waller factor for silicon",
+  "publication": "Physical Review B 60 (1999) 284-291",
+  "year": 1999,
+  "doi": "10.1103/PhysRevB.60.284"
+ },
+ "origin": "Frequency of the Raman-active optical phonon of silicon at the zone centre at 300 K, 15.595(15) THz, measured by J. H. Parker, D. W. Feldman and M. Ashkin, Phys. Rev. 155 (1967) 712, as quoted on p. 286 of the publication.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "method": "Raman",
+   "xi": [0.0],
+   "frequency_THz": [15.595],
+   "frequency_err_THz": [0.015]
+  }
+ ]
+}

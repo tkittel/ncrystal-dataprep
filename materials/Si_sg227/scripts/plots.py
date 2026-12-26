@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Plots for the README: VDOS curves, phonon dispersion against Nilsson and
+# Nelin (1972), msd against diffraction, heat capacity against Flubacher et
+# al. (1959), heat capacity and entropy against NIST-JANAF, single crystal
+# cross sections against EXFOR (measured over calculated), and polycrystal
+# cross sections of the files compared. Also the files for
+# ncrystal-datalib, with the proposed file as the data file of the
+# material. Numbers quoted in README.md and the validation texts are
+# printed.
+
+import NCrystal as NC
+import numpy as np
+import produce
+from produce import fn
+
+from ncdataprep import compare, matutils, plots, review
+
+OLD = compare.old( 'Liu et al. 2014 (PBEsol), digitised' )
+NEW = compare.proposed( 'force constants of Flensburg and Stewart 1999' )
+PDB = compare.candidate( 'phonondb mp-149 (PBEsol)' )
+MP = compare.candidate( 'Materials Project mp-149 (PBE, pheasy)' )
+fn_liu = fn.replace( '.ncmat', '_liu.ncmat' )
+fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
+phonondb_uuid = '634c64a4-2849-47ae-9011-f53d1cf6bcac'
+DIRECTIONS = ( 'Gamma-X', 'Gamma-K-X', 'Gamma-L' )
+
+# msd (Aa^2) at room temperature: N. M. Butt et al., Acta Cryst. A44 (1988)
+# 396, Table 1 (B 0.45(1) Aa^2 at 293K, recommended), and as quoted by
+# Flensburg and Stewart (1999, p. 284 and 290): M. A. Spackman, Acta Cryst.
+# A42 (1986) 271 (X-rays, 0.005866(14) Aa^2, structure factors measured at
+# 293 to 298K) and Z. Baisheng et al., Acta Cryst. A46 (1990) 435 (neutron
+# powder diffraction, B 0.45(2) Aa^2 at 284K). Lattice dynamics of
+# Flensburg and Stewart: 0.005941(21) Aa^2 at 293K.
+butt = ( 293.0, 0.45, 0.01 )
+spackman = ( 293.0, 0.005866, 0.000014 )
+baisheng = ( 284.0, 0.45, 0.02 )
+fs_msd = ( 293.0, 0.005941, 0.000021 )
+B2U = 1 / ( 8 * np.pi**2 )
+
+# Single crystal total cross sections (EXFOR subentry, temperature K,
+# label).
+crystals = ( ( '10943002', 21.0, 'Brugger et al. 1979, 21K' ),
+             ( '10943003', 77.0, 'Brugger et al. 1979, 77K' ),
+             ( '10943004', 298.0, 'Brugger et al. 1979, 298K' ),
+             ( '13733004', 293.0, 'Harvey and Mook 1982, room temperature' ) )
+
+def out( f ):
+    return matutils.subdir( 'output' ) / f
+
+def dyn():
+    # (label, file) of the VDOS candidates.
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( NEW, out( fn ) ),
+             ( PDB, out( fn_pdb ) ), ( MP, out( fn_mp ) ) )
+
+def calc_bands():
+    res = produce.phonopy_results()
+    return { k : res[k]['bands'] for k in ( 'bvk', 'phonondb', 'mp' ) }
+
+BAND_LABEL = { 'bvk' : NEW, 'phonondb' : PDB, 'mp' : MP }
+
+def nilsson_points():
+    # Measured phonons of Nilsson and Nelin at 300K along the directions:
+    # {direction: [(label, xi, nu)]}, and those at 80K (Table II).
+    def direction( q ):
+        q = np.asarray( q )
+        if q[1] == 0 and q[2] == 0:
+            return 'Gamma-X', q[0]
+        if q[2] == 0 and q[0] == q[1]:
+            return 'Gamma-K-X', q[0]
+        if q[0] == q[1] == q[2]:
+            return 'Gamma-L', q[0]
+        return None, None
+    pts = { 300 : {}, 80 : {} }
+    for lbl, q, nu, _e in produce.measured_phonons():
+        d, x = direction( q )
+        if d:
+            pts[300].setdefault( d, [] ).append( ( lbl, x, nu ) )
+    for r in produce.table( 'nilsson1972_table2.csv' ):
+        q = [ float( r[k] ) for k in ( 'qx', 'qy', 'qz' ) ]
+        d, x = direction( q )
+        if d and r['nu80 (THz)'] != '...':
+            pts[80].setdefault( d, [] ).append( ( r['branch'], x,
+                                                  float( r['nu80 (THz)'] ) ) )
+    return pts
+
+def plot_vdos():
+    curves = [ ( lbl, { 'Si' : compare.full_vdos( f ) } ) for lbl, f in dyn() ]
+    review.plot_vdos( curves, { 'Si' : 1.0 }, 0.068 )
+
+def plot_dispersion():
+    plt = plots.plt()
+    pts = nilsson_points()
+    calc = calc_bands()
+    lbls = [ lb for lb, _ in dyn() ]
+    sts = dict( zip( lbls, compare.styles( lbls ), strict = True ) )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.2 ), sharey = True,
+                             layout = 'constrained',
+                             width_ratios = ( 1, 1, 0.5 ) )
+    for ax, dn in zip( axs, DIRECTIONS, strict = True ):
+        for k, b in calc.items():
+            st = sts[BAND_LABEL[k]]
+            for i, f in enumerate( b[dn]['branches'] ):
+                ax.plot( b[dn]['xi'], f, color = st['color'],
+                         lw = st['lw'] * 0.7, ls = st.get( 'ls', '-' ),
+                         label = BAND_LABEL[k] if i == 0 and dn == 'Gamma-X'
+                         else None )
+        for T, mk in ( ( 300, 'o' ), ( 80, 's' ) ):
+            p = pts[T].get( dn, [] )
+            ax.plot( [ x[1] for x in p ], [ x[2] for x in p ], mk, ms = 4,
+                     mfc = 'none', mec = 'k',
+                     label = compare.measured( f'Nilsson and Nelin 1972, {T}K' )
+                     if dn == 'Gamma-X' else None )
+        if dn == 'Gamma-X':
+            ax.plot( [ 0 ], [ produce.raman ], 'k^', ms = 5,
+                     label = compare.measured( 'Raman, Parker et al. 1967' ) )
+        ax.set_title( dn, fontsize = 9 )
+        ax.set_xlim( 0, calc['bvk'][dn]['xi'][-1] )
+        ax.set_xlabel( 'xi [r.l.u.]' )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].set_ylim( 0, 16.5 )
+    fig.legend( loc = 'outside lower center', ncols = 3, frameon = False,
+                fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    res = produce.phonopy_results()
+    for k in ( 'bvk', 'phonondb', 'mp' ):
+        rms, mean = produce.ta_rms( k )
+        d = produce.deviations( k )
+        allv = np.array( [ x for _, _, x in d ] )
+        tax = { lbl : nu / f - 1 for ( lbl, q, nu, _ ), f in zip(
+            produce.measured_phonons(), res[k]['at_measured'], strict = True )
+            for f in [ min( f, key = lambda v: abs( v - nu ) ) ]
+            if q == [ 1.0, 0.0, 0.0 ] and lbl == 'Delta5(A)' }
+        print( f'dispersion {k}: TA rms {rms:.1f}% (mean {mean:+.1f}%), all'
+               f' {len( allv )} points nu_meas/nu_calc-1 rms'
+               f' {100 * np.sqrt( ( allv**2 ).mean() ):.1f}%, TA(X) measured'
+               f' 4.51 THz, {100 * tax["Delta5(A)"]:+.1f}%, Gamma'
+               f' {res[k]["gamma_THz"]} THz (Raman {produce.raman})' )
+
+def msd_curve( f, T ):
+    return np.array( [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
+                       for t in T ] )
+
+def plot_msd():
+    plt = plots.plt()
+    fig, axs = plt.subplots( 1, 2, figsize = ( 8.0, 3.8 ),
+                             layout = 'constrained', width_ratios = ( 1.4, 1 ) )
+    T = np.linspace( 5, 900, 80 )
+    Tz = np.linspace( 270, 310, 9 )
+    files = dyn()
+    for ( lbl, f ), st in zip( files, compare.styles( [ lb for lb, _
+                                                        in files ] ),
+                               strict = True ):
+        axs[0].plot( T, msd_curve( f, T ), label = lbl, **st )
+        axs[1].plot( Tz, msd_curve( f, Tz ), **st )
+    for ax in axs:
+        for ( t, b, db ), mk, lbl in (
+                ( butt, 'o', 'Butt et al. 1988 (compilation)' ),
+                ( baisheng, 'v', 'Baisheng et al. 1990 (neutron powder)' ) ):
+            ax.errorbar( [ t ], [ b * B2U ], [ db * B2U ], fmt = mk, ms = 5,
+                         mfc = 'none', color = 'k', capsize = 2,
+                         label = compare.measured( lbl ) if ax is axs[0]
+                         else None )
+        ax.errorbar( [ spackman[0] + 2.5 ], [ spackman[1] ], [ 0.000099 ],
+                     fmt = 'd', ms = 5, mfc = 'none', color = 'k',
+                     capsize = 2, label = compare.measured(
+                         'Spackman 1986 (X-rays, 293 to 298K)' )
+                     if ax is axs[0] else None )
+        ax.plot( [ fs_msd[0] ], [ fs_msd[1] ], 's', ms = 4, color = 'C0',
+                 label = 'Flensburg and Stewart 1999 (lattice dynamics)'
+                 if ax is axs[0] else None )
+        ax.set_xlabel( 'Temperature [K]' )
+    axs[0].set_xlim( 0, 900 )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_xlim( 270, 310 )
+    axs[1].set_title( 'near room temperature', fontsize = 9 )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'msd.svg' )
+    for lbl, f in files:
+        m = msd_curve( f, [ 20, 293.0 ] )
+        db, ds = m[1] / ( butt[1] * B2U ) - 1, m[1] / spackman[1] - 1
+        print( f'msd {lbl}: {m[1]:.5f} at 293K ({100 * db:+.1f}% against'
+               f' Butt, {100 * ds:+.1f}% against Spackman), {m[0]:.5f}'
+               ' at 20K' )
+
+def plot_heatcapacity():
+    plt = plots.plt()
+    T, cp = produce.flubacher()
+    Tc = np.linspace( 5, 310, 300 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    files = dyn()
+    for ( lbl, f ), st in zip( files, compare.styles( [ lb for lb, _
+                                                        in files ] ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        d = compare.cv_file( f, T ) / cp - 1
+        axs[1].plot( T, 100 * d, marker = 'o', ms = 2, label = lbl, **st )
+        sel = ( T >= 30 ) & ( T <= 300 )
+        at = { t : 100 * d[np.abs( T - t ).argmin()]
+               for t in ( 20, 30, 40, 50, 100, 200, 298 ) }
+        print( f'Cv/Cp-1 {lbl}: ' + ', '.join(
+            f'{t}K {v:+.1f}%' for t, v in at.items() )
+            + f'; 30-300K range {100 * d[sel].min():+.1f} to'
+            f' {100 * d[sel].max():+.1f}%' )
+    axs[0].plot( T, cp, 'ko', ms = 2, mfc = 'none', label = compare.measured(
+        'Cp, Flubacher et al. 1959' ) )
+    axs[0].set_ylabel( 'Heat capacity [J/(K mol)]' )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylim( -10, 60 )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 310 )
+    plots.save( fig, 'heatcapacity.svg' )
+    s, ds = produce.flubacher_s298()
+    for lbl, f in files:
+        v = compare.entropy_file( f, [ 298.15 ] )[0]
+        print( f'S(298.15K) {lbl}: {v:.3f} J/(K mol),'
+               f' {100 * ( v / s - 1 ):+.1f}%'
+               f' against Flubacher {s:.3f}({1000 * ds:.0f})' )
+
+def plot_thermo():
+    review.plot_thermo( dyn(), 'Si-001', 1, 1600,
+                        ( 100, 200, 298.15, 500, 1000, 1500 ) )
+
+def crystal_xs( f, T, E ):
+    sc = NC.createScatter( f'{f};temp={T}K;comp=inelas,incoh_elas' )
+    ab = NC.createAbsorption( f'{f};temp={T}K' )
+    return sc.xsect( ekin = E ) + ab.xsect( ekin = E )
+
+def plot_crystals():
+    # Measured over calculated total cross sections of single crystals,
+    # without Bragg scattering, and the printed means of the log of the
+    # ratio from 12meV to 1eV (phonons) and from 5 to 40eV (free atoms).
+    plt = plots.plt()
+    fig, axs = plt.subplots( 2, 2, figsize = ( 8.0, 6.0 ), sharex = True,
+                             sharey = True, layout = 'constrained' )
+    files = dyn()
+    sts = compare.styles( [ lb for lb, _ in files ] )
+    for ax, ( sub, T, title ) in zip( axs.flat, crystals, strict = True ):
+        E, s, _ = compare.exfor( sub )
+        sel = ( E >= 0.003 ) & ( E <= 40 )
+        E, s = E[sel], s[sel]
+        for ( lbl, f ), st in zip( files, sts, strict = True ):
+            r = s / crystal_xs( f, T, E )
+            ax.plot( E, r, label = lbl, **st )
+            th = ( E >= 0.012 ) & ( E < 1 )
+            ep = ( E >= 5 ) & ( E < 40 )
+            print( f'xs {sub} {T:g}K {lbl}: measured/calculated 12meV-1eV'
+                   f' {100 * np.expm1( np.log( r[th] ).mean() ):+.1f}% (sd'
+                   f' {100 * np.log( r[th] ).std():.1f}%), 5-40eV'
+                   f' {100 * np.expm1( np.log( r[ep] ).mean() ):+.1f}%' )
+        ax.axhline( 1, color = 'k', lw = 0.5 )
+        ax.set_xscale( 'log' )
+        ax.set_title( title, fontsize = 9 )
+        ax.set_ylim( 0.8, 1.3 )
+    for ax in axs[1]:
+        ax.set_xlabel( 'Neutron energy [eV]' )
+    for ax in axs[:, 0]:
+        ax.set_ylabel( 'measured / calculated' )
+    h, lb = axs[0, 0].get_legend_handles_labels()
+    fig.legend( h, lb, loc = 'outside lower center', ncols = 2,
+                frameon = False, fontsize = 7 )
+    plots.save( fig, 'xs_crystals.svg' )
+
+def plot_xs():
+    review.plot_xs( [ ( OLD, matutils.subdir( 'results' ) / fn, '-' ),
+                      ( NEW, out( fn ), '--' ) ], ( 20, 293.15 ) )
+    wl = np.array( [ 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0 ] )
+    for t in ( 20, 293.15 ):
+        o, n = ( NC.createScatter( f'{f};temp={t}K;comp=coh_elas'
+                                   ).xsect( wl = wl )
+                 for f in ( matutils.subdir( 'results' ) / fn, out( fn ) ) )
+        print( f'coherent elastic {t:g}K, proposed/old-1 at ' + ', '.join(
+            f'{w:g}Aa {100 * ( b / a - 1 ):+.1f}%' for w, a, b
+            in zip( wl, o, n, strict = True ) ) )
+        o, n = ( NC.createScatter( f'{f};temp={t}K;comp=inelas'
+                                   ).xsect( wl = wl )
+                 for f in ( matutils.subdir( 'results' ) / fn, out( fn ) ) )
+        print( f'inelastic {t:g}K, proposed/old-1 at ' + ', '.join(
+            f'{w:g}Aa {100 * ( b / a - 1 ):+.1f}%' for w, a, b
+            in zip( wl, o, n, strict = True ) ) )
+
+def checks():
+    c = produce.phonopy_results()['bvk']['checks']
+    t2 = { r['n'] : float( r['nu_D A (THz)'] )
+           for r in produce.table( 'flensburg1999_table2.csv' ) }
+    print( 'nu_D(n) model/Flensburg-Stewart-1 (%): ' + ', '.join(
+        f'{n} {100 * ( v / t2[n] - 1 ):+.2f}' for n, v in c['nu_D_THz'].items()
+        if n in t2 ) )
+    print( f'B(293K) {c["B_293K"]} (Flensburg and Stewart 0.4691), msd'
+           f' {c["msd_293K"]}' )
+    t3 = { r['force constant'] : float( r['dB/dP (m A^2/N)'] )
+           for r in produce.table( 'flensburg1999_table3.csv' ) }
+    d = c['dB_dP_AA2_per_Nm_mesh32']
+    print( 'dB/dP model against Table III: ' + ', '.join(
+        f'{k} {d[k]:+.4f}/{t3[k]:+.4f}' for k in t3 ) )
+    print( 'phonopy against the dynamical matrix:',
+           produce.phonopy_results()['bvk']['phonopy_vs_dynamical_matrix_THz'],
+           'THz' )
+
+def main():
+    checks()
+    plot_vdos()
+    plot_dispersion()
+    plot_msd()
+    plot_heatcapacity()
+    plot_thermo()
+    plot_crystals()
+    plot_xs()
+    import datalib
+    datalib.main()
+
+if __name__ == '__main__':
+    main()

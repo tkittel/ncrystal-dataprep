@@ -1,0 +1,20 @@
+{
+ "id": "flubacher1959_si_entropy",
+ "reference": {
+  "authors": ["P.Flubacher", "A.J.Leadbetter", "J.A.Morrison"],
+  "title": "The heat capacity of pure silicon and germanium and properties of their vibrational frequency spectra",
+  "publication": "Philosophical Magazine 4 (1959) 273-294",
+  "year": 1959,
+  "doi": "10.1080/14786435908233340"
+ },
+ "origin": "Entropy of silicon at 298.15 K, 4.497(9) cal/(K g atom) (converted with 1 cal = 4.1840 J), Table 5 of the publication, from the measured heat capacity.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [18.815],
+   "s_err_J_per_K_mol": [0.038]
+  }
+ ]
+}

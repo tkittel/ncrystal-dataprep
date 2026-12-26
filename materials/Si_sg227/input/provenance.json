@@ -1,4 +1,187 @@
 {
+ "Si_sg227.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-26",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008565.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011243), cited by the data file, used",
+  "origin": "Crystallography Open Database entry 9008565",
+  "retrieved": "2026-12-26",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008565.html"
+ },
+ "exfor_10779002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 10779002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/107/10779.json"
+ },
+ "exfor_10943002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 10943002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/109/10943.json"
+ },
+ "exfor_10943003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 10943003",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/109/10943.json"
+ },
+ "exfor_10943004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 10943004",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/109/10943.json"
+ },
+ "exfor_11145005.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11145005",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/111/11145.json"
+ },
+ "exfor_11595002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11595002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/115/11595.json"
+ },
+ "exfor_13733004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 13733004",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13733.json"
+ },
+ "exfor_20857018.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 20857018",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/208/20857.json"
+ },
+ "exfor_22007002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 22007002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/220/22007.json"
+ },
+ "exfor_22007003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 22007003",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/220/22007.json"
+ },
+ "exfor_30469002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30469002",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/304/30469.json"
+ },
+ "exfor_30528003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30528003",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/305/30528.json"
+ },
+ "exfor_41382007.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 41382007",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/413/41382.json"
+ },
+ "flensburg1999_table1.csv": {
+  "doi": "10.1103/PhysRevB.60.284",
+  "note": "values transcribed from the table",
+  "origin": "C. Flensburg and R. F. Stewart, Phys. Rev. B 60 (1999) 284",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.60.284"
+ },
+ "flensburg1999_table2.csv": {
+  "doi": "10.1103/PhysRevB.60.284",
+  "note": "values transcribed from the table",
+  "origin": "C. Flensburg and R. F. Stewart, Phys. Rev. B 60 (1999) 284",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.60.284"
+ },
+ "flensburg1999_table3.csv": {
+  "doi": "10.1103/PhysRevB.60.284",
+  "note": "values transcribed from the table",
+  "origin": "C. Flensburg and R. F. Stewart, Phys. Rev. B 60 (1999) 284",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.60.284"
+ },
+ "flubacher1959_appendix_si.csv": {
+  "doi": "10.1080/14786435908233340",
+  "note": "values transcribed from the table",
+  "origin": "P. Flubacher, A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1080/14786435908233340"
+ },
+ "flubacher1959_table2_si.csv": {
+  "doi": "10.1080/14786435908233340",
+  "note": "values transcribed from the table",
+  "origin": "P. Flubacher, A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1080/14786435908233340"
+ },
+ "flubacher1959_table3_si.csv": {
+  "doi": "10.1080/14786435908233340",
+  "note": "values transcribed from the table",
+  "origin": "P. Flubacher, A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1080/14786435908233340"
+ },
+ "flubacher1959_table5_si.csv": {
+  "doi": "10.1080/14786435908233340",
+  "note": "values transcribed from the table",
+  "origin": "P. Flubacher, A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1080/14786435908233340"
+ },
+ "janaf_Si-001.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline Si",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Si-001.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
@@ -6,5 +189,45 @@
   "retrieved": "2026-12-17",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-149"
+ },
+ "mp-149.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-149",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-149"
+ },
+ "mp-149_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-149",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-149"
+ },
+ "nilsson1972_table1.csv": {
+  "doi": "10.1103/PhysRevB.6.3777",
+  "note": "values transcribed from the table",
+  "origin": "G. Nilsson and G. Nelin, Phys. Rev. B 6 (1972) 3777",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.6.3777"
+ },
+ "nilsson1972_table2.csv": {
+  "doi": "10.1103/PhysRevB.6.3777",
+  "note": "values transcribed from the table",
+  "origin": "G. Nilsson and G. Nelin, Phys. Rev. B 6 (1972) 3777",
+  "retrieved": "2026-12-26",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.6.3777"
+ },
+ "phonondb_mp-149_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac",
+  "note": "DFT (VASP, PBEsol), at its relaxed cell",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-149",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac"
  }
 }

@@ -1,0 +1,21 @@
+{
+ "id": "flensburg1999_si",
+ "reference": {
+  "authors": ["C.Flensburg", "R.F.Stewart"],
+  "title": "Lattice dynamical Debye-Waller factor for silicon",
+  "publication": "Physical Review B 60 (1999) 284-291",
+  "year": 1999,
+  "doi": "10.1103/PhysRevB.60.284"
+ },
+ "origin": "Mean squared displacement of silicon at 293 K, 0.005941(21) Aa^2 (B = 0.4691(16) Aa^2), from the frequency distribution of their sixth-neighbour Born-von Karman model fitted to the measured phonons, the model behind the phonon spectrum of Si_sg227.ncmat.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.005941],
+   "msd_err_AA2": [2.1e-05]
+  }
+ ]
+}

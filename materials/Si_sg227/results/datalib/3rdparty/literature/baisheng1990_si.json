@@ -1,0 +1,20 @@
+{
+ "id": "baisheng1990_si",
+ "reference": {
+  "authors": ["C.Flensburg", "R.F.Stewart"],
+  "title": "Lattice dynamical Debye-Waller factor for silicon",
+  "publication": "Physical Review B 60 (1999) 284-291",
+  "year": 1999,
+  "doi": "10.1103/PhysRevB.60.284"
+ },
+ "origin": "Debye-Waller factor B of silicon at 284 K, 0.45(2) Aa^2, from neutron powder diffraction by Z. Baisheng, Y. Jilian, J. Lan and Y. Chuntang, Acta Cryst. A46 (1990) 435, as quoted on p. 284 of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [284.0],
+   "b_AA2": [0.45],
+   "b_err_AA2": [0.02]
+  }
+ ]
+}

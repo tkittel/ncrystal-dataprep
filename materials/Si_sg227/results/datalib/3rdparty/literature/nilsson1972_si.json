@@ -1,0 +1,113 @@
+{
+ "id": "nilsson1972_si",
+ "reference": {
+  "authors": ["G.Nilsson", "G.Nelin"],
+  "title": "Study of the homology between silicon and germanium by thermal-neutron spectrometry",
+  "publication": "Physical Review B 6 (1972) 3777-3786",
+  "year": 1972,
+  "doi": "10.1103/PhysRevB.6.3777"
+ },
+ "origin": "Phonon frequencies of a single crystal of silicon measured by inelastic neutron scattering (triple-axis spectrometer) at 300 K, Tables I and II of the publication, and at 80 K, Table II, along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (the reduced wave vector of the publication), one series per temperature, direction and branch, labelled as published. The point at (0.7,0.4,0) of Table II, off these directions, is left out.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "Delta1",
+   "xi": [0.4],
+   "frequency_THz": [6.02]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "Delta5(A)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.07, 2.02, 2.82, 3.47, 3.94, 4.22, 4.38, 4.47, 4.5, 4.51]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "X1",
+   "xi": [1.0],
+   "frequency_THz": [12.44]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda1(0)",
+   "xi": [0.4],
+   "frequency_THz": [13.4]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda3(A)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.54, 2.63, 3.19, 3.37, 3.41]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma2",
+   "xi": [0.5],
+   "frequency_THz": [14.39]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma3(0)",
+   "xi": [0.6],
+   "frequency_THz": [11.92]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma3(A)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.53, 2.91, 4.12, 5.16, 6.03, 6.66, 6.76, 6.23, 5.16, 4.51]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma4",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.22, 2.28, 3.15, 3.8, 4.24, 4.49, 4.54, 4.57, 4.53, 4.51]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "Delta1",
+   "xi": [0.4],
+   "frequency_THz": [6.06]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "X1",
+   "xi": [1.0],
+   "frequency_THz": [12.51]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "X3",
+   "xi": [1.0],
+   "frequency_THz": [4.56]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "L3",
+   "xi": [0.5],
+   "frequency_THz": [3.43]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda3(A)",
+   "xi": [0.4],
+   "frequency_THz": [3.39]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Flubacher, Leadbetter and Morrison, Phil. Mag. 4 (1959) 273, Table 3
+# (p. 284), silicon column: coefficients of the low temperature expansions
+# of Cv (a T^3 + b T^5 + c T^7) and of the frequency spectrum, and the
+# Debye temperatures at 0K.
+quantity,units,Silicon
+a,cal g atom^-1 deg^-4,1.73+-0.04x10^-6
+b,cal g atom^-1 deg^-6,5+-5x10^-10
+c,cal g atom^-1 deg^-8,6.0+-1.4x10^-12
+alpha,sec^3,3.71+-0.08x10^-39
+beta,sec^5,9+-9x10^-65
+gamma,sec^7,4.4+-1.0x10^-89
+Theta_0 (previous work),deg,658
+Theta_0 (present work),deg,645+-5
+Theta(elastic),deg,647.8

@@ -1,0 +1,487 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+# Files for ncrystal-datalib (results/datalib/), with the proposed data
+# file (output/Si_sg227.ncmat) as the data file of the material: the
+# validation plots, the literature data sets and the other data files.
+
+import numpy as np
+import plots as P
+import produce
+from produce import fn
+
+from ncdataprep import compare
+
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+FS = ref( [ 'C.Flensburg', 'R.F.Stewart' ], 'Lattice dynamical Debye-Waller'
+          ' factor for silicon', 'Physical Review B 60 (1999) 284-291', 1999,
+          '10.1103/PhysRevB.60.284' )
+NILSSON = ref( [ 'G.Nilsson', 'G.Nelin' ], 'Study of the homology between'
+               ' silicon and germanium by thermal-neutron spectrometry',
+               'Physical Review B 6 (1972) 3777-3786', 1972,
+               '10.1103/PhysRevB.6.3777' )
+FLUBACHER = ref( [ 'P.Flubacher', 'A.J.Leadbetter', 'J.A.Morrison' ],
+                 'The heat capacity of pure silicon and germanium and'
+                 ' properties of their vibrational frequency spectra',
+                 'Philosophical Magazine 4 (1959) 273-294', 1959,
+                 '10.1080/14786435908233340' )
+BUTT = ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis', 'G.Heger' ],
+            'Compilation of temperature factors of cubic elements',
+            'Acta Crystallographica A44 (1988) 396-398', 1988,
+            '10.1107/S0108767387011929' )
+JANAF = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
+             ' Edition, table Si-001 (silicon, crystal)', 'Journal of'
+             ' Physical and Chemical Reference Data, Monograph 9 (1998)',
+             1998, '10.18434/T42S31' )
+TOGO = ref( [ 'A.Togo' ], 'First-principles phonon calculations with phonopy'
+            ' and phono3py', 'Journal of the Physical Society of Japan 92'
+            ' (2023) 012001', 2023, '10.7566/JPSJ.92.012001' )
+MPREF = ref( [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen', 'W.D.Richards',
+               'S.Dacek', 'S.Cholia', 'D.Gunter', 'D.Skinner', 'G.Ceder',
+               'K.A.Persson' ], 'Commentary: The Materials Project: A'
+             ' materials genome approach to accelerating materials'
+             ' innovation', 'APL Materials 1 (2013) 011002', 2013,
+             '10.1063/1.4812323' )
+
+def export_thermo():
+    T, cp = produce.flubacher()
+    compare.export_literature(
+        'flubacher1959_si', FLUBACHER,
+        'Heat capacity of pure silicon (single crystal pieces, 5 to 10'
+        ' ohm cm) from 7.7 to 288 K by adiabatic calorimetry, Appendix I of'
+        ' the publication (converted from cal with 1 cal = 4.1840 J), sorted'
+        ' by temperature. The scatter below 20 K (up to 6%) is as printed.',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : [ round( x, 5 )
+                                                  for x in cp ] } ] )
+    s, ds = produce.flubacher_s298()
+    compare.export_literature(
+        'flubacher1959_si_entropy', FLUBACHER,
+        'Entropy of silicon at 298.15 K, 4.497(9) cal/(K g atom) (converted'
+        ' with 1 cal = 4.1840 J), Table 5 of the publication, from the'
+        ' measured heat capacity.', 'entropy',
+        [ { 'temperatures_K' : [ 298.15 ], 's_J_per_K_mol' : [ round( s, 3 ) ],
+            's_err_J_per_K_mol' : [ round( ds, 3 ) ] } ] )
+    Tj, _, Sj = compare.janaf( 'Si-001' )
+    keep = ( Tj >= 100 ) & ( Tj <= 1000 )
+    compare.export_literature(
+        'janaf_si001_entropy', JANAF, 'Entropy of crystalline silicon from'
+        ' 100 K to 1000 K, from table Si-001 of NIST-JANAF, an evaluation of'
+        ' calorimetry, so shown as calculated.', 'entropy',
+        [ { 'temperatures_K' : Tj[keep], 's_J_per_K_mol' : Sj[keep] } ],
+        calculated = True )
+
+def export_msd():
+    t, b, db = P.butt
+    compare.export_literature(
+        'butt1988_si', BUTT, 'Debye-Waller factor B of silicon at 293 K,'
+        ' the value recommended in Table 1 from a compilation of X-ray,'
+        ' neutron and gamma-ray diffraction measurements.',
+        'debye_waller_b', [ { 'temperatures_K' : [ t ], 'b_AA2' : [ b ],
+                              'b_err_AA2' : [ db ] } ] )
+    t, u, du = P.spackman
+    compare.export_literature(
+        'spackman1986_si', FS, 'Mean squared displacement of silicon from'
+        ' X-ray diffraction (Ag and Mo K alpha), 0.005866(14) Aa^2, of M. A.'
+        ' Spackman, Acta Cryst. A42 (1986) 271, as quoted on p. 290 of the'
+        ' publication, for structure factors measured at 293 to 298 K (shown'
+        ' at 293 K: that range alone spreads the value by 0.000099 Aa^2).',
+        'msd', [ { 'temperatures_K' : [ t ], 'msd_AA2' : [ u ],
+                   'msd_err_AA2' : [ du ] } ] )
+    t, b, db = P.baisheng
+    compare.export_literature(
+        'baisheng1990_si', FS, 'Debye-Waller factor B of silicon at 284 K,'
+        ' 0.45(2) Aa^2, from neutron powder diffraction by Z. Baisheng, Y.'
+        ' Jilian, J. Lan and Y. Chuntang, Acta Cryst. A46 (1990) 435, as'
+        ' quoted on p. 284 of the publication.', 'debye_waller_b',
+        [ { 'temperatures_K' : [ t ], 'b_AA2' : [ b ],
+            'b_err_AA2' : [ db ] } ] )
+    t, u, du = P.fs_msd
+    compare.export_literature(
+        'flensburg1999_si', FS, 'Mean squared displacement of silicon at'
+        ' 293 K, 0.005941(21) Aa^2 (B = 0.4691(16) Aa^2), from the frequency'
+        ' distribution of their sixth-neighbour Born-von Karman model fitted'
+        ' to the measured phonons, the model behind the phonon spectrum of'
+        f' {fn}.', 'msd', [ { 'temperatures_K' : [ t ], 'msd_AA2' : [ u ],
+                              'msd_err_AA2' : [ du ] } ], calculated = True )
+
+def export_dispersion():
+    pts = P.nilsson_points()
+    series = []
+    for T, bydir in pts.items():
+        for dn, p in bydir.items():
+            for lbl in sorted( { x[0] for x in p } ):
+                q = sorted( ( x for x in p if x[0] == lbl ),
+                            key = lambda x: x[1] )
+                series.append( { 'temperature_K' : float( T ), 'direction' : dn,
+                                 'branch' : lbl, 'xi' : [ x[1] for x in q ],
+                                 'frequency_THz' : [ x[2] for x in q ] } )
+    compare.export_literature(
+        'nilsson1972_si', NILSSON,
+        'Phonon frequencies of a single crystal of silicon measured by'
+        ' inelastic neutron scattering (triple-axis spectrometer) at 300 K,'
+        ' Tables I and II of the publication, and at 80 K, Table II, along'
+        ' [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the'
+        ' cubic cell (the reduced wave vector of the publication), one series'
+        ' per temperature, direction and branch, labelled as published. The'
+        ' point at (0.7,0.4,0) of Table II, off these directions, is left'
+        ' out.', 'dispersion', series )
+    compare.export_literature(
+        'parker1967_si_raman', FS,
+        'Frequency of the Raman-active optical phonon of silicon at the zone'
+        ' centre at 300 K, 15.595(15) THz, measured by J. H. Parker, D. W.'
+        ' Feldman and M. Ashkin, Phys. Rev. 155 (1967) 712, as quoted on'
+        ' p. 286 of the publication.', 'dispersion',
+        [ { 'temperature_K' : 300.0, 'direction' : 'Gamma', 'method' : 'Raman',
+            'xi' : [ 0.0 ], 'frequency_THz' : [ produce.raman ],
+            'frequency_err_THz' : [ 0.015 ] } ] )
+    calc = P.calc_bands()
+    for key, ident, reference, origin, terms, stated_at in (
+            ( 'bvk', 'flensburg1999_si_bvk', FS,
+              'Phonon branches of silicon from the force constants of the'
+              ' sixth-neighbour Born-von Karman model of the publication'
+              ' (Table I), fitted to measured phonon frequencies, the Raman'
+              ' frequency and the elastic constants, at a = 5.4307 Aa, the'
+              f' model behind the phonon spectrum of {fn}',
+              'publication-values', None ),
+            ( 'phonondb', 'togo_phonondb_mp149_si', TOGO,
+              'Phonon branches of silicon calculated with phonopy from the'
+              ' force constants of phonondb (A. Togo, PBEsol), entry mp-149,'
+              f' https://mdr.nims.go.jp/datasets/{P.phonondb_uuid}, the same'
+              f' calculation as the phonon spectrum of {P.fn_pdb}',
+              'CC-BY-4.0',
+              f'https://mdr.nims.go.jp/datasets/{P.phonondb_uuid}' ),
+            ( 'mp', 'materialsproject_mp149_si', MPREF,
+              'Phonon branches of silicon calculated with phonopy from the'
+              ' force constants of the Materials Project (PBE, pheasy), entry'
+              ' mp-149, https://www.materialsproject.org/materials/mp-149,'
+              f' the same calculation as the phonon spectrum of {P.fn_mp}',
+              'CC-BY-4.0',
+              'https://next-gen.materialsproject.org/about/terms' ) ):
+        series = [ { 'direction' : dn, 'xi' : b['xi'],
+                     'frequency_THz' : [ x + 0.0 for x in f ] }
+                   for dn, b in calc[key].items() for f in b['branches'] ]
+        compare.export_literature(
+            ident, reference, origin + ', along [xi,0,0] (Gamma-X), [xi,xi,0]'
+            ' (Gamma-K-X) and [xi,xi,xi] (Gamma-L) in reciprocal units of the'
+            ' cubic cell, xi in steps of 0.01, one series per branch, followed'
+            ' through crossings by the overlap of the eigenvectors at'
+            ' neighbouring wave vectors.', 'dispersion', series,
+            terms = terms, stated_at = stated_at, calculated = True )
+
+def d2( key ):
+    # Largest second difference (THz) of the branches of a calculation.
+    return max( b['max_second_difference']
+                for b in P.calc_bands()[key].values() )
+
+def validation( q, xs ):
+    line = ( 'Branches at steps of 0.01 in xi, followed through crossings by'
+             ' eigenvector overlap: the largest second difference along a'
+             ' branch is {:.2f} THz, and the curves were checked by eye.' )
+    return f'''\
+# Validation of {fn} against the total cross sections of single crystals and
+# powders, the heat capacity, the entropy, the Debye-Waller factors from
+# diffraction, and the phonon dispersion.
+
+[[datafile]]
+file = "{P.fn_liu}"
+label = "NCrystal 4.4.6 (PBEsol)"
+reason = "The phonon spectrum of NCrystal 4.4.6, digitised from a PBEsol \
+calculation of Liu et al. 2014: too soft at low energies, with a mean squared \
+displacement at 293K {q['liu']['dmsd']}% above the measured one, a heat \
+capacity {q['liu']['cv100']}% above the measured one at 100K and \
+{q['liu']['cv30']}% at 30K, and an entropy at 298K {q['liu']['s']}% high."
+
+[[datafile]]
+file = "{P.fn_pdb}"
+label = "phonondb (PBEsol)"
+reason = "Phonon spectrum from the force constants of phonondb (PBEsol, \
+mp-149): its transverse acoustic branches are {q['phonondb']['ta']}% below \
+the measured ones (rms), so the mean squared displacement at 293K is \
+{q['phonondb']['dmsd']}% above the measured one, and the heat capacity \
+{q['phonondb']['cv30']}% above it at 30K."
+extra = true
+
+[[datafile]]
+file = "{P.fn_mp}"
+label = "Materials Project (PBE)"
+reason = "Phonon spectrum from the force constants of the Materials Project \
+(PBE, pheasy, mp-149): its transverse acoustic branches are {q['mp']['ta']}% \
+below the measured ones (rms), so the mean squared displacement at 293K is \
+{q['mp']['dmsd']}% above the measured one, and the heat capacity \
+{q['mp']['cv30']}% above it at 30K."
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Measured by Nilsson and Nelin 1972 at 300 K (80 K on request), and \
+the Raman frequency of Parker et al. 1967, against the branches of the force \
+constants behind {fn} (Flensburg and Stewart 1999) and of the DFT \
+calculations of phonondb and the Materials Project. xi is along [xi,0,0], \
+[xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The \
+transverse acoustic branches of {fn} are within {q['bvk']['ta']}% (rms) of \
+the measured ones, those of phonondb and the Materials Project \
+{q['phonondb']['ta']} and {q['mp']['ta']}% below them (12 to 13% at the X \
+point), and their optical frequency at the zone centre is 2% below the Raman \
+frequency. The phonon spectrum of NCrystal 4.4.6 comes from a published \
+figure, without branches."
+
+[[plot.data]]
+literature = "nilsson1972_si"
+extra_temperatures = [80]
+
+[[plot.data]]
+literature = "parker1967_si_raman"
+
+[[plot.data]]
+literature = "flensburg1999_si_bvk"
+line = true
+line_reason = "{line.format( d2( 'bvk' ) )}"
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp149_si"
+line = true
+line_reason = "{line.format( d2( 'phonondb' ) )}"
+vdos_of_datafile = "{P.fn_pdb}"
+
+[[plot.data]]
+literature = "materialsproject_mp149_si"
+line = true
+line_reason = "{line.format( d2( 'mp' ) )}"
+vdos_of_datafile = "{P.fn_mp}"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Room temperature values from diffraction: B recommended by Butt et \
+al. 1988, X-rays (Spackman 1986, measured at 293 to 298 K, which alone \
+spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et \
+al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the \
+value of their lattice dynamics. At 293 K {fn} gives {q['bvk']['msd']} Aa^2, \
+{q['bvk']['dmsd']}% above the value of Butt et al. and {q['bvk']['dspk']}% \
+above that of Spackman, NCrystal 4.4.6 gives {q['liu']['msd']} Aa^2 \
+({q['liu']['dmsd']}% and {q['liu']['dspk']}% above), phonondb and the \
+Materials Project {q['phonondb']['msd']} Aa^2."
+xmin = 2
+xmax = 900
+
+[[plot.data]]
+literature = "butt1988_si"
+element = "Si"
+
+[[plot.data]]
+literature = "spackman1986_si"
+element = "Si"
+
+[[plot.data]]
+literature = "baisheng1990_si"
+element = "Si"
+
+[[plot.data]]
+literature = "flensburg1999_si"
+element = "Si"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at \
+most 0.1% up to 300 K). {fn} is {q['bvk']['cvlo']} to +{q['bvk']['cvhi']}% \
+from the measured values from 30 to 300 K: its force constants describe the \
+phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. \
+NCrystal 4.4.6 is {q['liu']['cv100']}% above the measured values at 100 K and \
+{q['liu']['cv30']}% at 30 K, phonondb and the Materials Project \
+{q['phonondb']['cv100']} and {q['phonondb']['cv30']}%."
+xmin = 5
+xmax = 310
+
+[[plot.data]]
+literature = "flubacher1959_si"
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy at 298.15 K from the measured heat capacity of Flubacher \
+et al. 1959, and the evaluation of NIST-JANAF. {fn} gives the measured value \
+at 298.15 K, NCrystal 4.4.6 is {q['liu']['s']}% above it, phonondb and the \
+Materials Project {q['phonondb']['s']}%. Above room temperature the harmonic \
+entropy falls below the measured one (4% at 1000 K in phonon energies), as \
+the phonons soften on heating."
+xmin = 50
+xmax = 1000
+
+[[plot.data]]
+literature = "flubacher1959_si_entropy"
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_si001_entropy"
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of silicon was found in \
+numbers: those measured by inelastic neutron scattering are published as \
+figures, and as silicon scatters coherently they are not the phonon spectrum \
+without corrections. The measured phonon dispersion, heat capacity and \
+Debye-Waller factors test it instead."
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals at 21 and 77 K"
+cfg = ["temp=21K;bragg=0", "temp=77K;bragg=0"]
+comment = "Single crystal of Brugger et al. 1979 (28.8 cm long): compare with \
+the curves without Bragg scattering (bragg=0), in which coherent inelastic \
+scattering is treated in the incoherent approximation. Above 5 eV, where the \
+curves no longer depend on the phonons, the measured values are 10% above all \
+curves. From 12 meV to 1 eV they are {xs['10943002']['bvk']:+.0f}% (21 K) and \
+{xs['10943003']['bvk']:+.0f}% (77 K) above {fn}, and \
+{xs['10943002']['liu']:+.0f}% and {xs['10943003']['liu']:+.0f}% from NCrystal \
+4.4.6: relative to the measurement above 5 eV, {fn} is closer by 3 to 5%."
+xmin = 2e-3
+xmax = 40
+
+[[plot.data]]
+exfor = "10943002"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "10943003"
+note = "single crystal"
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals at room temperature"
+cfg = ["bragg=0"]
+extra_cfg = ["temp=868K;bragg=0"]
+comment = "Single crystals, compared with the curves without Bragg scattering \
+(bragg=0), in which coherent inelastic scattering is treated in the \
+incoherent approximation. Above 5 eV, where the curves no longer depend on \
+the phonons, Brugger et al. 1979 (298 K) and Harvey and Mook 1982 are 11% and \
+8% above all curves. From 12 meV to 1 eV they are \
+{xs['10943004']['bvk']:+.0f}% and {xs['13733004']['bvk']:+.0f}% above {fn}, \
+with a flat ratio (spread 2 to 3%), and {xs['10943004']['liu']:+.0f}% and \
+{xs['13733004']['liu']:+.0f}% from NCrystal 4.4.6, whose ratio dips by 8% \
+near 50 meV (spread 4%). The rod of Aizawa et al. 1985 and the crystal of \
+Grabcev et al. 1979 are 10 to 25% below the other measurements at 25 meV to \
+0.3 eV. On request: Aizawa et al. at 868 K."
+xmin = 2e-3
+xmax = 40
+
+[[plot.data]]
+exfor = "10943004"
+note = "single crystal, 298 K"
+
+[[plot.data]]
+exfor = "13733004"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "22007002"
+note = "rod"
+
+[[plot.data]]
+exfor = "30528003"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "22007003"
+note = "rod"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "powders"
+cfg = [""]
+comment = "Powders (Adib et al. 1976 in a perspex container, 13% above the \
+curves everywhere), the Christiansen filter values of Koester et al. 1979, \
+and early data read from curves of BNL-325."
+
+[[plot.data]]
+exfor = "30469002"
+note = "powder"
+
+[[plot.data]]
+exfor = "20857018"
+note = "powder"
+
+[[plot.data]]
+exfor = "11595002"
+
+[[plot.data]]
+exfor = "11145005"
+
+[[plot]]
+kind = "total_xs"
+title = "above 1 eV"
+cfg = [""]
+comment = "Above 1 eV the cross section no longer depends on the phonons: the \
+curves tend to the free atom cross section from the bound coherent scattering \
+length of silicon. The high resolution measurement of Larson et al. 1976 is \
+3% above them at 5 to 200 eV, that of Alexandrov et al. 2003 1%."
+xmin = 1
+xmax = 200
+
+[[plot.data]]
+exfor = "10779002"
+
+[[plot.data]]
+exfor = "41382007"
+'''
+
+def xs_ratios():
+    # Mean measured/calculated-1 (%) of the single crystals from 12meV to
+    # 1eV: {subentry: {key: value}}.
+    out = {}
+    files = { 'liu' : P.out( P.fn_liu ), 'bvk' : P.out( fn ) }
+    for sub, T, _ in P.crystals:
+        E, s, _ = compare.exfor( sub )
+        sel = ( E >= 0.012 ) & ( E < 1 )
+        out[sub] = { k : 100 * np.expm1( np.log(
+            s[sel] / P.crystal_xs( f, T, E[sel] ) ).mean() )
+                     for k, f in files.items() }
+    return out
+
+def main():
+    cs = produce.curves()
+    q = { k : produce.numbers( c ) for k, c in cs.items() }
+    for k in ( 'bvk', 'phonondb', 'mp' ):
+        rms, _ = produce.ta_rms( k )
+        q[k]['ta'] = f'{rms:.0f}' if k != 'bvk' else f'{rms:.1f}'
+    compare.export_validation( fn, validation( q, xs_ratios() ) )
+    for f in ( P.fn_liu, P.fn_pdb, P.fn_mp ):
+        compare.export_datafile( f )
+    export_thermo()
+    export_msd()
+    export_dispersion()

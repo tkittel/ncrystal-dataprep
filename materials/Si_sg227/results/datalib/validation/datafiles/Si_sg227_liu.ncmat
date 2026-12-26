@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Silicon (Si, diamond, cubic, SG-227 / Fd-3m)
+#
+# Under usual conditions this phase exists from 0 to 1685K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008565
+#    https://www.crystallography.net/cod/9008565.html
+#
+# That entry (AMCSD 0011243) has a=5.4307Aa at 300K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-149
+#
+# The VDOS curve was digitised with the engauge digitizer software from one
+# of the three curves (calculated at three volumes, with the PBEsol
+# functional) of Figure 6 of:
+#
+#    "Thermal expansion anomaly regulated by entropy"
+#    Z.-K. Liu, Y. Wang and S. Shang, Sci. Rep. 4 (2014) 7043
+#    https://doi.org/10.1038/srep07043
+#
+# It is too soft at low energies: the mean squared displacement (msd) at
+# 293K, 0.00677Aa^2, is 19% above the measured one, the heat capacity is 8%
+# above the measured one at 100K and 33% at 30K, and the entropy at 298.15K
+# is 5.3% above the measured one.
+#
+# Measurements: the phonon frequencies at 300K are those of G. Nilsson and
+# G. Nelin, Phys. Rev. B 6 (1972) 3777,
+# https://doi.org/10.1103/PhysRevB.6.3777, the msd at 293K is 0.0057(1)Aa^2
+# (B=0.45(1)Aa^2, N. M. Butt et al., Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929), and the heat capacity and
+# entropy are those of P. Flubacher, A. J. Leadbetter and J. A. Morrison,
+# Phil. Mag. 4 (1959) 273, https://doi.org/10.1080/14786435908233340.
+#
+# The site is cubic (-43m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.4307
+@SPACEGROUP
+  227:1
+@ATOMSITES
+  Si 0 0 0
+@DYNINFO
+  element Si
+  fraction 1
+  type vdos
+  vdos_egrid 0.0036920759485739 0.062149945134327
+  vdos_density .0035953 .00432814 .00506097 .00582205 .0068353 .00789585
+     .00896154 .0100555 .0113158 .0126527 .0139923 .0154801 .0172048 .0189005
+     .0205964 .0225374 .0249541 .0275406 .0301519 .0330486 .0363929 .0397432
+     .0436944 .0482983 .0529036 .0583764 .064959 .0731028 .0833569 .09807 .129743
+     .176931 .208731 .216511 .219194 .222176 .225494 .230326 .234711 .241282
+     .248536 .256613 .26885 .293386 .345082 .39065 .391125 .379346 .3659 .337422
+     .305365 .282562 .267157 .255833 .246971 .239395 .23479 .23073 .225854 .222862
+     .220625 .21893 .218082 .21598 .214941 .214065 .216463 .224803 .227257 .199525
+     .144743 .0849356 .0385901 .0225609 .0220409 .0231273 .0238936 .0249325
+     .0258365 .0269684 .0280858 .0292148 .0304388 .0316708 .0329348 .0342036
+     .0356334 .0372156 .0387534 .0402678 .0419764 .0435383 .0459555 .0479349
+     .0495281 .0520314 .0543341 .0567294 .0593492 .0622349 .0651641 .0683311
+     .0716077 .0751074 .0785998 .0824495 .0865847 .0912765 .0962289 .101373
+     .107162 .113565 .120807 .128998 .138308 .150439 .167284 .195589 .227794
+     .220188 .18384 .153901 .136804 .12297 .110287 .0989335 .0882451 .0801582
+     .0757573 .0747557 .0771857 .084534 .0988547 .115547 .125266 .127005 .12776
+     .129502 .133577 .13715 .139653 .142629 .14516 .146538 .148223 .149386 .150055
+     .150827 .149678 .145059 .13526 .12814 .123958 .121108 .117473 .113667 .111366
+     .109756 .106496 .10334 .102002 .101516 .0977271 .095234 .0943005 .0932852
+     .0916576 .11918 .311958 .647762 .825089 .802954 .756891 .750584 .761082
+     .780313 .811477 .857791 .935643 1 .847694 .507772 .305918 .2367 .1963 .166318
+     .140791 .11751 .0933721 .0633747 0

@@ -1,0 +1,72 @@
+NCMAT v8
+#
+# Silicon (Si, diamond, cubic, SG-227 / Fd-3m)
+#
+# Under usual conditions this phase exists from 0 to 1685K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008565
+#    https://www.crystallography.net/cod/9008565.html
+#
+# That entry (AMCSD 0011243) has a=5.4307Aa at 300K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-149
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# sixth-neighbour Born-von Karman model fitted to the phonon dispersion
+# measured by neutron scattering, the Raman frequency and the elastic
+# constants, Table I of:
+#
+#    "Lattice dynamical Debye-Waller factor for silicon"
+#    C. Flensburg and R. F. Stewart, Phys. Rev. B 60 (1999) 284
+#    https://doi.org/10.1103/PhysRevB.60.284
+#
+# Its transverse acoustic branches are within 1.2% (rms) of the measured
+# phonon frequencies. The mean squared displacement (msd) at 293K is
+# 0.00593Aa^2, 4% above the measured one and 1% above that of X-ray
+# diffraction (M. A. Spackman, Acta Cryst. A42 (1986) 271). The heat
+# capacity is -2 to +4% from the measured one from 30 to 300K (the
+# transverse acoustic phonons stiffen by about 1% from 300 to 80K), and the
+# entropy at 298.15K, 18.82J/mol/K, equals the measured one,
+# 18.82(4)J/mol/K.
+#
+# Measurements: the phonon frequencies at 300K are those of G. Nilsson and
+# G. Nelin, Phys. Rev. B 6 (1972) 3777,
+# https://doi.org/10.1103/PhysRevB.6.3777, the msd at 293K is 0.0057(1)Aa^2
+# (B=0.45(1)Aa^2, N. M. Butt et al., Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929), and the heat capacity and
+# entropy are those of P. Flubacher, A. J. Leadbetter and J. A. Morrison,
+# Phil. Mag. 4 (1959) 273, https://doi.org/10.1080/14786435908233340.
+#
+# The site is cubic (-43m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 5.4307
+@SPACEGROUP
+  227:1
+@ATOMSITES
+  Si 0 0 0
+@DYNINFO
+  element Si
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.0655
+  vdos_density .00061624 .00093557 .0013986 .0018814 .0025103 .0031856 .0039888
+     .0049218 .0059338 .0071838 .0084665 .010077 .011735 .013754 .015971 .018505
+     .021529 .024888 .029055 .033866 .039914 .047612 .057973 .075361 .12371 .17019
+     .18265 .1939 .20696 .22216 .24064 .26521 .30232 .37208 .36881 .28308 .24261
+     .21787 .19983 .18557 .17397 .16418 .15576 .14845 .1421 .13703 .13342 .13299
+     .13686 .14124 .13041 .097509 .07244 .046916 .025009 .023222 .024716 .026349
+     .028101 .029983 .03201 .034175 .036512 .039029 .041753 .044691 .047869
+     .051297 .055026 .059072 .063488 .068325 .073634 .079527 .086082 .093557
+     .10223 .11271 .1262 .14674 .18875 .19691 .14296 .11065 .088144 .070198
+     .058548 .049811 .049751 .063196 .087199 .10017 .10644 .11186 .11649 .12053
+     .1238 .12646 .12732 .1177 .10713 .10095 .096306 .092526 .089261 .086426
+     .083883 .081615 .079691 .086942 .17861 .32105 .51143 .69115 .56804 .5433
+     .61168 .88832 1 .54107 .22277 .15696 .12405 .096735 .064613 .01604 .00030997
+     0

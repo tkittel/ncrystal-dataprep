@@ -1,0 +1,20 @@
+{
+ "id": "janaf_si001_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Si-001 (silicon, crystal)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline silicon from 100 K to 1000 K, from table Si-001 of NIST-JANAF, an evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [3.833, 11.665, 18.82, 18.943, 25.032, 30.11, 34.44, 38.212, 41.562, 44.579, 47.329]
+  }
+ ]
+}
