@@ -43,7 +43,7 @@ was done and why.
 Release 5.0.0 curates only some materials: the focus list and the quick
 fixes in [STATUS.md](../STATUS.md), chosen from the triage by how much a
 material is used, how wrong its file is, and how much anisotropic `uij`
-change its cross sections. To choose
+changes its cross sections. To choose
 them, each data file of the standard library (void excepted) is triaged
 by its own subagent of the manager, which writes
 `materials/<name>/triage.json` (format in [AGENTS.md](../AGENTS.md)).
