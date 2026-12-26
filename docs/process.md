@@ -89,7 +89,8 @@ by file, never for all at once, and only by measurements. A per-file
 subagent adds `oclimax` to `triage.json` (format in
 [AGENTS.md](../AGENTS.md)): whether the file and the current phonondb
 entry agree above the grid start of the file (a sign of the same force
-constants, as the 2018 entries can not be fetched), and every measured
+constants; the 2018 entries are archived at github.com/WMD-group/phonondb,
+which settles it directly), and every measured
 check at or below room temperature (Cp, entropy, `uij` or msd, inelastic
 spectra, dispersion), each for both curves with its uncertainty. A
 harmonic Cv above the measured Cp is wrong. Measured displacements can
