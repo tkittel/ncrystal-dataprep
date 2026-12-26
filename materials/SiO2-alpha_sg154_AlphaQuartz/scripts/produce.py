@@ -81,11 +81,17 @@ extrapolation gives too many low energy phonons. Their entropy at 298.15K is
 are {msi}Aa^2 (Si) and {mo}Aa^2 (O), while single crystal diffraction
 at room temperature gives {sirange}Aa^2 (Si) and {orange}Aa^2 (O), with
 {kihara_si:.4f}Aa^2 and {kihara_o:.4f}Aa^2 by X-rays corrected for thermal
-diffuse scattering at 298K [6].
+diffuse scattering at 298K [6]. The PBEsol phonons of mp-7000 in phonondb
+[7] give mean squared displacements closer to those of [6] at 298K (Si
+{pdb_si:+.1%} and O {pdb_o:+.1%}, against {f_si:+.1%} and {f_o:+.1%}),
+but a heat capacity {pdb20:.0%} above the measured one at 20K and
+{pdb50:.0%} above it at 50K, and an entropy at 298.15K {pdb_s:.1%} above
+the measured one: their lowest phonons are too soft.
 
 The shapes of the anisotropic displacements (uij) were calculated with
-Phonopy [2] for 293K, from the PBEsol phonon calculation of mp-7000 (the
-other hand, P3_121, inverted) in phonondb [7]. The spread of their
+Phonopy [2] for 293K from the PBEsol phonon calculation of mp-7000 in
+phonondb [7]. That calculation is of the mirror image of the structure
+(P3_121), so its uij were mapped onto P3_221 by inversion. The spread of their
 principal values over the mean is {an_si:.2f} (Si) and {an_o:.2f} (O),
 against {an_k_si:.2f} and {an_k_o:.2f} by X-ray diffraction at 298K [6].
 Only the shapes are used,
@@ -300,6 +306,12 @@ def text():
     k298 = kihara()[298]
     ru_lo, ru_hi, ha_lo, ha_hi, ha_off = single_crystal(
         c.load( 'temp=293.15K;bragg=0' ) )
+    pdb = matutils.subdir( 'output' ) / fn.replace( '.ncmat',
+                                                     '_phonondb.ncmat' )
+    rp = compare.cv_file( pdb, T ) / cp - 1
+    k298u = { el : ueq( u ) for el, u in k298.items() }
+    def dmsd( f, el ):
+        return review.msd_at( f, 298 )[el] / k298u[el] - 1
     return wrapped( header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).format(
             cvlo = r[sel].min(), cvhi = r[sel].max(),
@@ -311,7 +323,12 @@ def text():
             an_k_si = anisotropy( k298['Si'] ),
             an_k_o = anisotropy( k298['O'] ),
             ru_lo = ru_lo, ru_hi = ru_hi, ha_lo = ha_lo, ha_hi = ha_hi,
-            ha_off = ha_off ) )
+            ha_off = ha_off, pdb_si = dmsd( pdb, 'Si' ),
+            pdb_o = dmsd( pdb, 'O' ), f_si = dmsd( f, 'Si' ),
+            f_o = dmsd( f, 'O' ), pdb20 = rp[ T == 20 ][0],
+            pdb50 = rp[ T == 50 ][0],
+            pdb_s = 3 * compare.entropy_file( pdb, [ 298.15 ] )[0]
+            / codata_s298[0] - 1 ) )
 
 def wrapped( t ):
     # Paragraphs of prose (no indented lines) filled to 77 characters.
@@ -343,12 +360,13 @@ def candidate( key ):
                            f' Structure and uij as in {fn}.' ) ), c ) )
 
 def main():
-    c = review.with_curves( composer( text() ), old() )
-    matutils.write_ncmat( c, fn )
-    matutils.write_ncmat( c, fn, where = 'output' )
+    # The candidates first: the header of the main file quotes phonondb.
     for key in ( 'phonondb', 'mp' ):
         f, c = candidate( key )
         matutils.write_ncmat( c, f, where = 'output' )
+    c = review.with_curves( composer( text() ), old() )
+    matutils.write_ncmat( c, fn )
+    matutils.write_ncmat( c, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

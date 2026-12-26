@@ -10,7 +10,8 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
   the CIF file (Si .47 0 2/3 instead of the equivalent 0 .47 1/3, O
   .4146 .2678 .78543).
 - **uij added** for both sites: shapes at 293K from phonondb (mp-7000,
-  PBEsol, the other hand P3_121, inverted), magnitudes from the VDOS.
+  PBEsol, calculated for the mirror image P3_121 and mapped onto P3_221 by
+  inversion), magnitudes from the VDOS.
   Anisotropy 0.39 (Si) and 1.10 (O), against 0.29 to 0.36 and 0.98 to 1.09
   measured by Kihara (1990) from 298 to 838K. Without Bragg scattering the
   cross section drops by 0.2 to 2% below 0.3 eV (orientation averaged
@@ -19,11 +20,18 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
 - **VDOS curves unchanged** (VASP, Phonopy and OCLIMAX, K. Ramic). They
   beat phonondb and the Materials Project on the heat capacity (-5.5 to
   +6% from 20 to 300K, against +1 to +29% and +1 to +19%) and the entropy
-  (-1.5%, against +5.5% and +4.3%). Their msd are 8% (Si) and 5% (O)
-  below Kihara (1990) at 298K, within the spread of the room temperature
-  refinements. Below 15K their heat capacity is too high (+29% at 15K,
-  +115% at 10K): the curves start at 9.5 meV, and the E^2 extrapolation
-  below gives too many low energy phonons.
+  (-1.5%, against +5.5% and +4.3%), which decide. phonondb is as close or
+  closer on the msd (Kihara 1990 at 298K: Si -5%, O 0%, against -8% and
+  -5%, mean of the five room temperature refinements: -2% and +4%,
+  against -5% and -1%, while the refinements spread over 40% and 24%) and
+  on the single crystal cross sections at 1.5 to 4 meV (measured/curve
+  1.01 against 1.06 for Rustad et al., 1.14 against 1.20 for Harvey and
+  Smith), but these do not decide (see Choice). Below 15K the heat
+  capacity of the kept curves is too high (+29% at 15K, +115% at 10K):
+  the curves start at 9.5 meV, and the E^2 extrapolation below gives too
+  many low energy phonons. Cooled quartz filters are not affected: at 77K
+  the three candidates give single crystal cross sections within 1.3%
+  below 5 meV, where absorption is 81% or more of the total.
 - **Header**: phase range 0 to 847K (was 850K, NIST-JANAF O-037), COD
   2100188 removed from the compatible entries (quartz refined along as a
   side phase in a paper on aragonite), COD 9005017, 9000775, 2300370 and
@@ -92,12 +100,12 @@ transition at 847K.
   Born charges), CIF and force constants. The phonon document was updated
   on 2026-12-24. The force constants retrieved on 2026-12-26 differ from
   those retrieved on 2026-12-13 (rms 0.017, largest 0.28 eV/Aa^2, two
-  fetches agree exactly), and now give an unstable in-plane acoustic
+  fetches agree exactly), and give an unstable in-plane acoustic
   branch: 198 imaginary modes on 19x19x15 (lowest -1.60 THz, e.g. -1.52
-  THz at (0.1,0,0)), against none before. The current ones are used, with
-  the imaginary modes left out of the VDOS. The earlier ones had the
+  THz at (0.1,0,0)), against none before. Those of 2026-12-26 are used, with
+  the imaginary modes left out of the VDOS. Those of 2026-12-13 had the
   lowest branch along Gamma-A 27 to 34% above the data of Strauch and
-  Dorner from xi=0.2 to 0.4, the current ones 14 to 17%. Other materials
+  Dorner from xi=0.2 to 0.4, those of 2026-12-26 14 to 17%. Other materials
   with inputs from the Materials Project could change in the same way on
   a refetch.
 - NIST-JANAF table O-037 (quartz): Cp and S, an evaluation, shown in
@@ -108,7 +116,17 @@ transition at 847K.
   (quartz column), Hemingway (1987) Table 2, Strauch and Dorner (1993)
   Tables 1 to 4. The sign of b23 of Si at 773K in Kihara's Table 3 is
   faint on the page: -2(2), as in COD 9005022 of the same refinement.
-- EXFOR 14225002, 11586002, 20603002, 11026013 and 31503002.
+- EXFOR 14225002, 11586002, 20603002, 11026013 and 31503002. EXFOR
+  13761008 (Harvey 1977, "Si2O3 single crystal") holds the same values as
+  14225002 from 6 meV up, so it is not used.
+- Searched in EXFOR for cooled quartz (QUARTZ, SIO2, SI-O, 14-SI-OXI,
+  14-SI-CMP, any process): none. B. M. Rustad, J. Als-Nielsen, A.
+  Bahnsen, C. J. Christensen, A. Nielsen, Rev. Sci. Instrum. 36 (1965) 48,
+  https://doi.org/10.1063/1.1719323, measured single crystals of quartz
+  at room temperature and 77K from 0.7 meV to 2 eV. Not held, no free copy
+  found (closed at the publisher, OpenAlex lists no repository copy), and
+  not asked for: at 77K the candidates differ by at most 1.3% below 5 meV
+  (absorption 81% or more of the total), so it would not decide.
 - Used as quoted only: Le Page and Donnay (1976), uij at room temperature
   as given in Table I of Wright and Lehmann (1981). The measured heat
   capacities behind NBS Monograph 21 (C. T. Anderson 1936, E. F. Westrum
@@ -142,7 +160,7 @@ representative sites as the file (their origin shifted by c/3).
 Kihara's b^ij (x1e4) and Levien's beta_ij were converted with U_ij =
 beta_ij / (2 pi^2 a*_i a*_j), which reproduces COD 9005017 and 9005022.
 `compare.check_uij` (1806 hkl, d>0.5 Aa) agrees to 1e-13. With U13 and
-U23 of O negated (the other hand) the deviation of F^2 is 6.2.
+U23 of O negated (the mirror image) the deviation of F^2 is 6.2.
 
 ![Bragg cross sections with other uij](results/plots/uij.svg)
 
@@ -177,7 +195,10 @@ At 293K unless stated, per atom:
 | same, 30-100 meV | 1.100 | 1.063 | 1.083 |
 | same, 0.1-0.3 eV | 1.088 | 1.067 | 1.079 |
 | same, 3-100 eV | 1.037 | 1.037 | 1.037 |
+| same, divided by that offset, 1.5-4 meV | 1.20 | 1.14 | 1.15 |
+| same, divided by that offset, 4 meV-0.3 eV | 1.12 | 1.09 | 1.10 |
 | Rustad et al. / curve (bragg=0), 1.5-4 meV | 1.064 | 1.007 | 1.020 |
+| same, 4 meV-0.3 eV | 0.973 | 0.941 | 0.955 |
 | same, 4-10 meV | 0.976 | 0.942 | 0.954 |
 | same, 10-30 meV | 0.943 | 0.909 | 0.928 |
 | same, 30-100 meV | 0.979 | 0.945 | 0.963 |
@@ -187,8 +208,10 @@ At 293K unless stated, per atom:
 | msd Si [Aa^2] (Kihara 298K: 0.00673) | 0.00611 | 0.00628 | 0.00602 |
 | msd O [Aa^2] (Kihara 298K: 0.01263) | 0.01187 | 0.01248 | 0.01226 |
 | Kihara / curve - 1 at 298K, Si and O | +8%, +5% | +5%, 0% | +10%, +2% |
+| curve / mean of the five refinements at room temperature - 1, Si and O | -5%, -1% | -2%, +4% | -6%, +2% |
 | Kihara / curve - 1 at 597K, Si and O | +6%, +6% | +3%, +1% | +8%, +3% |
 | Kihara / curve - 1 at 838K, Si and O | +23%, +37% | +19%, +30% | +25%, +32% |
+| apparent Debye temperature below 5K [K] | 401 | 491 to 499 | 469 to 479 |
 | Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +46% | +50% |
 | same, 15K | +29% | +35% | +27% |
 | same, 20K | +6.2% | +29% | +19% |
@@ -203,9 +226,19 @@ At 293K unless stated, per atom:
 | lowest branch at A [THz] (measured 1.90) | | 1.37 | 1.81 |
 | lowest branch along Gamma-A, xi=0.1 to 0.4 | | -11 to -23% | +2 to +17% |
 | imaginary modes, 19x19x15 | | 12 (to -0.43 THz) | 198 (to -1.60 THz) |
+| single crystal (bragg=0) / file - 1 at 77K, 0.5-5 meV | | +1.3% at most | +1.0% at most |
 
 The force constants behind the VDOS of the file are not available, so
 its dispersion can not be compared.
+
+Below 5K the heat capacity follows the T^3 law of the acoustic phonons
+(below about 2 meV). For the kept curves these are the E^2 extrapolation
+below 9.5 meV, with an apparent Debye temperature of 401K, against 491 and
+469K for phonondb and the Materials Project. No measurement below 10K was
+found. As a guide only, Barker et al. (J. Appl. Cryst. 41 (2008) 1003,
+Table 2) give 580(20)K for quartz, from Striefler and Barsch (1975, not
+checked): Cv of the kept curves would then be about (580/401)^3 = 3 times
+the measured one below 5K, phonondb 1.6 times.
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -238,34 +271,51 @@ THz.
 
 ### Choice
 
-The VDOS of the file is kept and proposed with the uij of phonondb.
+The VDOS of the file is kept and proposed with the uij of phonondb. The
+checks were weighed as in docs/process.md: cross sections and msd first,
+but only where they tell the candidates apart beyond the spread of the
+measurements.
 
 - Cross sections: the three candidates agree within 6% without Bragg
-  scattering, and within 0.5% with it above 1 eV. The single crystal
-  data do not tell them apart: Harvey and Smith are 5 to 20% above all
-  of them below 0.3 eV once their offset of 3.7% at 3 to 100 eV is
-  removed, Rustad et al. are within -9 to +6% of all three. The two
-  measurements differ from each other by up to 25%. NCrystal treats
+  scattering, and within 0.5% with it above 1 eV. At 1.5 to 4 meV
+  phonondb is closer to both single crystals (Rustad et al. 1.01 against
+  1.06, Harvey and Smith 1.14 against 1.20 once their offset of 3.7% at 3
+  to 100 eV is removed). From 4 meV to 0.3 eV the file is closer to Rustad
+  et al. (0.97 against 0.94) and phonondb to Harvey and Smith (1.09
+  against 1.12). The two measurements differ from each other by up to
+  25%, four times the spread of the candidates, and NCrystal treats
   inelastic scattering in the incoherent approximation, which for a
-  coherent scatterer like quartz misses the coherent one phonon
-  scattering of a single crystal, so differences of 10 to 20% are
-  expected.
-- msd: all three are within the spread of the measurements (0 to 9%
-  below Kihara at 298K).
-- Heat capacity and entropy decide: phonondb and the Materials Project
-  are 8 to 29% above Cp from 20 to 50K and their entropies 4 to 6% high.
-  Their lowest phonons are too soft (the lowest branch of phonondb along
-  Gamma-A is 11 to 28% low) or unstable (the Materials Project). The file
-  is within -5.5 to +6% from 20 to 300K and 1.5% low in entropy.
-- Against the file: Cv above Cp at 10 and 15K (+115%, +29%), from the
-  E^2 extrapolation below 9.5 meV, and 4 to 5.5% below Cp from 30 to 50K.
+  coherent scatterer like quartz misses the coherent one phonon scattering
+  of a single crystal. So they do not decide.
+- msd: phonondb is closer to Kihara at 298K (Si -5%, O 0%, against -8% and
+  -5%), the file closer to the mean of the five room temperature
+  refinements for O (-1% against +4%) and phonondb for Si (-2% against
+  -5%). The refinements spread from -24% to +16% (Si) and -18% to +6% (O)
+  around Kihara, so they do not decide either.
+- Heat capacity and entropy decide. A harmonic Cv can not exceed the
+  measured Cp. phonondb exceeds it by 46% at 10K, 29% at 20K, 12% at 50K,
+  6% at 120K and 1.0% at 300K (Cp - Cv 0.8% at 298K), and its entropy at
+  298.15K is 5.5% high (uncertainty 0.5%). The Materials Project is +19%,
+  +8% and +4.3%. Their lowest phonons are too soft (the lowest branch of
+  phonondb along Gamma-A is 11 to 28% low) or unstable (the Materials
+  Project). The file is within -5.5 to +6% from 20 to 300K and 1.5% low
+  in entropy, as expected of phonons that soften on heating.
+- Against the file: Cv above Cp at 10 to 20K (+115% at 10K, +29% at 15K,
+  +6% at 20K), from the E^2 extrapolation below 9.5 meV, and 4 to 5.5%
+  below Cp from 30 to 50K. Cooled quartz filters are not affected: at 77K
+  the candidates give single crystal cross sections within 1.3% below 5
+  meV, where absorption is 81% or more of the total.
+
+So the evidence does not favour a switch to phonondb, and none is
+prepared.
 
 A DFPT calculation of our own (LDA at the measured cell, as for MgF2)
 could give a VDOS from 0 meV with a matching dispersion, about half a day
 to a day on 4 cores. It was not run: it would mainly fix the heat
-capacity below 20K, which matters little for neutron scattering, and the
-cross sections of single crystals are limited by the incoherent
-approximation, not by the VDOS.
+capacity below 20K, which matters little for neutron scattering (at 77K
+the candidates differ by 1.3% at most below 5 meV), and the cross sections
+of single crystals are limited by the incoherent approximation, not by
+the VDOS.
 
 ## Validation
 
@@ -275,15 +325,17 @@ files:
 
 - total_xs, single crystals (bragg=0): Harvey and Smith (ORELA, EXFOR
   14225002, sample named Si2O3 in EXFOR, no temperature stated) and Rustad
-  et al. 1965 (11586002), 1 meV to 10 eV. No measurement of a single
-  crystal at other temperatures was found.
+  et al. 1965 (11586002), 1 meV to 10 eV. Single crystals at 77K were
+  measured by Rustad et al. (Rev. Sci. Instrum. 36 (1965) 48), not held
+  (see Sources), none in EXFOR.
 - total_xs, epithermal: Waschkowski and Koester 1976 (20603002, 1.26 and
   5.19 eV), Rayburn and Wollan 1965 (11026013, 1.44 eV), vitreous silica
   (Blostein and Dawidowski, 31503002) extra. No measurement on quartz
   powder was found, so the Bragg edges are not tested.
 - heat_capacity: NBS Monograph 21 (10 to 300K) and Hemingway 1987 (340 to
   597K, series 1 to 3), xmax 500K where Cp - Cv exceeds the spread of the
-  candidates. No values below 10K.
+  candidates. No measurement below 10K was found. The comment also gives
+  the single crystal cross sections at 77K (cooled filters).
 - entropy: CODATA S(298.15K) as given by Hemingway, one point.
 - msd of Si and of O: Kihara (298 to 838K), Wright and Lehmann, Levien et
   al., Lignie et al. (room temperature), Le Page and Donnay extra. No
@@ -320,6 +372,9 @@ files:
 - The single crystal cross sections (Harvey and Smith, Rustad et al.)
   differ from each other by up to 25%, and from the curves by up to 20%,
   from the incoherent approximation.
+- Single crystals at 77K (Rustad, Als-Nielsen et al. 1965) not held: they
+  would test absorption and the incoherent approximation at 77K, not the
+  choice of VDOS (candidates within 1.3%).
 
 ## References
 

@@ -1,15 +1,15 @@
-Alpha-quartz, stable up to 847 K. The structure is the X-ray powder
-refinement of Antao et al. (2008), the phonon spectra are the VASP, Phonopy
-and OCLIMAX calculation of K. Ramic (ESS), and the shapes of the uij come
-from phonondb (PBEsol). The heat capacity is within 6% of NBS Monograph 21
-from 20 to 300 K, the entropy at 298.15 K 1.5% below CODATA, and the msd at
-298 K 8% (Si) and 5% (O) below the X-ray values of Kihara (1990). Below 15 K
-the heat capacity is too high.
+Alpha-quartz, stable up to 847 K. Structure: X-ray powder refinement of
+Antao et al. (2008). Phonon spectra: VASP, Phonopy and OCLIMAX calculation
+of K. Ramic (ESS), uij shapes from phonondb (PBEsol). Heat capacity and
+entropy decide (Cv may not exceed Cp): these spectra are within -5% to +6%
+of NBS Monograph 21 from 20 to 300 K and 1.5% below CODATA at 298.15 K,
+phonondb +29% at 20 K, +12% at 50 K and +5.5% (Materials Project +19%, +8%,
++4.3%). Below 15 K the heat capacity is too high (+115% at 10 K): the
+spectra start at 9.5 meV.
 
-The spectra of phonondb and the Materials Project have too many low energy
-phonons (the lowest branch of phonondb is 28% low at A, the Materials
-Project has an unstable acoustic branch): their heat capacities are 29% and
-19% above the data at 20 K, their entropies 5.5% and 4.3% high. NCrystal
-treats inelastic scattering as incoherent, which is poor for single
-crystals of quartz: below 0.3 eV their measured cross sections differ from
-the curves by -6% to +20%.
+Other data do not decide. At 298 K the msd are 5% (Si) and 1% (O) below the
+mean of five diffraction studies (phonondb -2%, +4%), which spread over 40%
+and 24%. Single crystal cross sections at 1.5 to 4 meV are closer to
+phonondb (measured/curve 1.01 against 1.06, Rustad et al.), above 4 meV to
+phonondb in one of two data sets, which differ by up to 25%. At 77 K (cooled
+filters) the three spectra give cross sections within 1.3% below 5 meV.

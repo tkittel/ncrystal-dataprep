@@ -7,7 +7,7 @@
   "year": 2023,
   "doi": "10.7566/JPSJ.92.012001"
  },
- "origin": "Phonon branches of alpha-quartz calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol, with the non-analytic term from Born charges, at its relaxed cell, a = 4.960 and c = 5.454 Aa), entry mp-7000 (the other hand, P3_121), https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d, the same calculation as the phonon spectra of SiO2-alpha_sg154_AlphaQuartz_phonondb.ncmat, along (0,0,xi) (Gamma-A) and (2xi,-xi,0) (Gamma-K-M) in reciprocal lattice units, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
+ "origin": "Phonon branches of alpha-quartz calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol, with the non-analytic term from Born charges, at its relaxed cell, a = 4.960 and c = 5.454 Aa), entry mp-7000 (the mirror image, P3_121), https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d, the same calculation as the phonon spectra of SiO2-alpha_sg154_AlphaQuartz_phonondb.ncmat, along (0,0,xi) (Gamma-A) and (2xi,-xi,0) (Gamma-K-M) in reciprocal lattice units, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
  "terms": "CC-BY-4.0",
  "licence_stated_at": "https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d",
  "quantity": "dispersion",

@@ -1,7 +1,7 @@
 summary = """
-Alpha-quartz, stable up to 847 K. The structure is the X-ray powder refinement of Antao et al. (2008), the phonon spectra are the VASP, Phonopy and OCLIMAX calculation of K. Ramic (ESS), and the shapes of the uij come from phonondb (PBEsol). The heat capacity is within 6% of NBS Monograph 21 from 20 to 300 K, the entropy at 298.15 K 1.5% below CODATA, and the msd at 298 K 8% (Si) and 5% (O) below the X-ray values of Kihara (1990). Below 15 K the heat capacity is too high.
+Alpha-quartz, stable up to 847 K. Structure: X-ray powder refinement of Antao et al. (2008). Phonon spectra: VASP, Phonopy and OCLIMAX calculation of K. Ramic (ESS), uij shapes from phonondb (PBEsol). Heat capacity and entropy decide (Cv may not exceed Cp): these spectra are within -5% to +6% of NBS Monograph 21 from 20 to 300 K and 1.5% below CODATA at 298.15 K, phonondb +29% at 20 K, +12% at 50 K and +5.5% (Materials Project +19%, +8%, +4.3%). Below 15 K the heat capacity is too high (+115% at 10 K): the spectra start at 9.5 meV.
 
-The spectra of phonondb and the Materials Project have too many low energy phonons (the lowest branch of phonondb is 28% low at A, the Materials Project has an unstable acoustic branch): their heat capacities are 29% and 19% above the data at 20 K, their entropies 5.5% and 4.3% high. NCrystal treats inelastic scattering as incoherent, which is poor for single crystals of quartz: below 0.3 eV their measured cross sections differ from the curves by -6% to +20%.
+Other data do not decide. At 298 K the msd are 5% (Si) and 1% (O) below the mean of five diffraction studies (phonondb -2%, +4%), which spread over 40% and 24%. Single crystal cross sections at 1.5 to 4 meV are closer to phonondb (measured/curve 1.01 against 1.06, Rustad et al.), above 4 meV to phonondb in one of two data sets, which differ by up to 25%. At 77 K (cooled filters) the three spectra give cross sections within 1.3% below 5 meV.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,13 +13,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "SiO2-alpha_sg154_AlphaQuartz_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the phonons of phonondb (mp-7000, PBEsol, at a cell 1% larger than the measured one). Its lowest phonons are too soft: the lowest branch at A is at 1.37 THz, against 1.90 THz measured, so its heat capacity is 29% above the measured one at 20 K, 12% above at 50 K and 7% above at 100 K, and its entropy at 298.15 K 5.5% above the CODATA value (SiO2-alpha_sg154_AlphaQuartz.ncmat: +6%, -5%, -1% and -1.5%). Its msd at 293 K are 3% (Si) and 5% (O) larger, and its cross sections without Bragg scattering up to 6% lower."
+reason = "VDOS from the phonons of phonondb (mp-7000, PBEsol, at a cell 1% larger than the measured one). Its lowest phonons are too soft: the lowest branch at A is at 1.37 THz, against 1.90 THz measured, so its heat capacity is 29% above the measured one at 20 K, 12% above at 50 K and 7% above at 100 K, and its entropy at 298.15 K 5.5% above the CODATA value (SiO2-alpha_sg154_AlphaQuartz.ncmat: +6%, -5%, -1% and -1.5%). Its msd at 293 K are 3% (Si) and 5% (O) larger, closer to Kihara (1990), and its cross sections without Bragg scattering up to 6% higher, closer to the single crystals at 1.5 to 4 meV."
 extra = true
 
 [[datafile]]
 file = "SiO2-alpha_sg154_AlphaQuartz_mp.ncmat"
-label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project (mp-6930, PBE, pheasy, retrieved in December 2026), which have an unstable transverse acoustic branch in the basal plane (198 imaginary modes on a 19x19x15 mesh, down to -1.6 THz, left out of the VDOS). Its heat capacity is 19% above the measured one at 20 K, 8% above at 50 K and 6% above at 100 K, and its entropy at 298.15 K 4.3% above the CODATA value. Its msd at 293 K are within 3% of those of SiO2-alpha_sg154_AlphaQuartz.ncmat, and its cross sections without Bragg scattering up to 4% lower."
+label = "Materials Project (PBE)"
+reason = "VDOS from the force constants of the Materials Project (mp-6930, PBE, pheasy, retrieved in December 2026), which have an unstable transverse acoustic branch in the basal plane (198 imaginary modes on a 19x19x15 mesh, down to -1.6 THz, left out of the VDOS). Its heat capacity is 19% above the measured one at 20 K, 8% above at 50 K and 6% above at 100 K, and its entropy at 298.15 K 4.3% above the CODATA value. Its msd at 293 K are -1% (Si) and +3% (O) from those of SiO2-alpha_sg154_AlphaQuartz.ncmat, and its cross sections without Bragg scattering up to 5% higher."
 extra = true
 
 [[plot]]
@@ -27,7 +27,7 @@ kind = "total_xs"
 title = "single crystals"
 cfg = ["bragg=0"]
 extra_cfg = [""]
-comment = "Single crystals, to compare with the curves without Bragg scattering. NCrystal treats inelastic scattering in the incoherent approximation, which is poor for single crystals of a coherent scatterer such as quartz. From 1.5 meV to 0.3 eV the data of Harvey and Smith are 5 to 20% above the curve once their offset is removed (3.7% above the free cross section at 3 to 100 eV, where the curve is within 1% of the precise value of Waschkowski and Koester), those of Rustad et al. -6% to +11% from 1 meV to 0.3 eV. The two measurements differ by more than the curves of SiO2-alpha_sg154_AlphaQuartz.ncmat, phonondb and the Materials Project (extra), which agree within 6%. The uij of SiO2-alpha_sg154_AlphaQuartz.ncmat lower the curve by 0.2 to 2% below 0.3 eV."
+comment = "Single crystals, to compare with the curves without Bragg scattering. NCrystal treats inelastic scattering in the incoherent approximation, which is poor for single crystals of a coherent scatterer such as quartz. From 1.5 meV to 0.3 eV the data of Harvey and Smith are 5 to 20% above the curve once their offset is removed (3.7% above the free cross section at 3 to 100 eV, where the curve is within 1% of the precise value of Waschkowski and Koester), those of Rustad et al. -6% to +11% from 1 meV to 0.3 eV. The two measurements differ by more than the curves of SiO2-alpha_sg154_AlphaQuartz.ncmat, phonondb and the Materials Project (extra), which agree within 6%, so they do not decide between them. From 1.5 to 4 meV phonondb is closer to both (measured/curve 1.01 against 1.06 for Rustad et al., 1.14 against 1.20 for Harvey and Smith), from 4 meV to 0.3 eV SiO2-alpha_sg154_AlphaQuartz.ncmat is closer to Rustad et al. (0.97 against 0.94) and phonondb to Harvey and Smith (1.09 against 1.12). The uij of SiO2-alpha_sg154_AlphaQuartz.ncmat lower the curve by 0.2 to 2% below 0.3 eV."
 xmin = 5e-4
 xmax = 10
 
@@ -67,7 +67,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Smoothed values of NBS Monograph 21 (from the measurements of Anderson 1936 and Westrum 1955, accuracy at best 1% up to 20 K and 0.2% above 40 K) and DSC data of Hemingway (1987). A harmonic heat capacity (Cv) cannot exceed the measured Cp: Cp-Cv is 0.8% at 298 K and 1.6% at 500 K (thermal expansion of Kihara 1990, bulk modulus of Levien et al. 1980). The plot stops at 500 K, where Cp-Cv becomes larger than the differences between the curves (1.4%). Above it all curves fall 1.5 to 5% below the data, as the heat capacity rises towards the transition to beta-quartz at 847 K. The curve is within -5% to +6% of the data from 20 to 300 K, but +29% at 15 K and +115% at 10 K, where the E^2 extrapolation of the phonon spectra below 9.5 meV is too high. phonondb and the Materials Project (extra) are +29% and +19% at 20 K, +12% and +8% at 50 K: their lowest phonons are too soft. No values below 10 K are shown (none in the compilation)."
+comment = "Smoothed values of NBS Monograph 21 (from the measurements of Anderson 1936 and Westrum 1955, accuracy at best 1% up to 20 K and 0.2% above 40 K) and DSC data of Hemingway (1987). A harmonic heat capacity (Cv) cannot exceed the measured Cp: Cp-Cv is 0.8% at 298 K and 1.6% at 500 K (thermal expansion of Kihara 1990, bulk modulus of Levien et al. 1980). The plot stops at 500 K, where Cp-Cv becomes larger than the differences between the curves (1.4%). Above it all curves fall 1.5 to 5% below the data, as the heat capacity rises towards the transition to beta-quartz at 847 K. The curve is within -5% to +6% of the data from 20 to 300 K, but +29% at 15 K and +115% at 10 K, where the E^2 extrapolation of the phonon spectra below 9.5 meV is too high. phonondb and the Materials Project (extra) are +29% and +19% at 20 K, +12% and +8% at 50 K: their lowest phonons are too soft. At 15 and 10 K they are +35% and +46%, and +27% and +50%. The measurements behind NBS Monograph 21 start at 10 K, and no measurement of crystalline quartz below 10 K was found. At 77 K the phonon spectra hardly matter for cooled quartz filters: below 5 meV absorption makes up 81% or more of the cross section of a single crystal, and the three curves differ by at most 1.3%."
 xmin = 10
 xmax = 500
 
@@ -98,7 +98,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Single crystal diffraction: X-rays from 298 to 838 K (Kihara, corrected for thermal diffuse scattering, which lowers uncorrected values), neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for thermal diffuse scattering) and X-rays at room temperature. At 298 K the curve is 8% below Kihara (phonondb -5.2%, the Materials Project -9.1%, extra), within the spread of the measurements. Near the transition to beta-quartz at 847 K the measured displacements rise faster than any harmonic curve. No refinement below 298 K was found."
+comment = "Single crystal diffraction: X-rays from 298 to 838 K (Kihara, corrected for thermal diffuse scattering, which lowers uncorrected values), neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for thermal diffuse scattering) and X-rays at room temperature. At 298 K the curve is 8% below Kihara (phonondb -5.2%, the Materials Project -9.1%, extra). The refinements at room temperature spread from -24% to +16% around Kihara, and against their mean the curve is -5%, phonondb -2% and the Materials Project -6%, so the displacements do not decide between them. Near the transition to beta-quartz at 847 K the measured displacements rise faster than any harmonic curve. No refinement below 298 K was found."
 xmin = 5
 xmax = 850
 
@@ -128,7 +128,7 @@ element = "Si"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Single crystal diffraction: X-rays from 298 to 838 K (Kihara, corrected for thermal diffuse scattering, which lowers uncorrected values), neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for thermal diffuse scattering) and X-rays at room temperature. At 298 K the curve is 5% below Kihara (phonondb +0.3%, the Materials Project -1.5%, extra), within the spread of the measurements. Near the transition to beta-quartz at 847 K the measured displacements rise faster than any harmonic curve. No refinement below 298 K was found."
+comment = "Single crystal diffraction: X-rays from 298 to 838 K (Kihara, corrected for thermal diffuse scattering, which lowers uncorrected values), neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for thermal diffuse scattering) and X-rays at room temperature. At 298 K the curve is 5% below Kihara (phonondb +0.3%, the Materials Project -1.5%, extra). The refinements at room temperature spread from -18% to +6% around Kihara, and against their mean the curve is -1%, phonondb +4% and the Materials Project +2%, so the displacements do not decide between them. Near the transition to beta-quartz at 847 K the measured displacements rise faster than any harmonic curve. No refinement below 298 K was found."
 xmin = 5
 xmax = 850
 

@@ -45,7 +45,7 @@ name = 'Alpha-quartz'
 elements = ( 'Si', 'O' )
 KEEP = compare.proposed( 'VDOS of VASP, Phonopy and OCLIMAX (Ramic)' )
 PDB = compare.candidate( 'phonondb mp-7000 (PBEsol)' )
-MP = compare.candidate( 'Materials Project mp-6930 (pheasy)' )
+MP = compare.candidate( 'Materials Project mp-6930 (PBE, pheasy)' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 phonondb_uuid = 'ee371b43-32fd-4451-a705-f02fe8f2fb2d'
@@ -482,6 +482,46 @@ def facts():
                     for e, *_, u in ( ( s[0], s[4] )
                                       for s in produce.site_list() ) }
     d['k298'] = k298
+    files = { 'file' : out( fn ), 'pdb' : out( fn_pdb ), 'mp' : out( fn_mp ) }
+    # Single crystals: measured/curve at 1.5 to 4meV and 4meV to 0.3eV
+    # (Harvey and Smith divided by their offset at 3 to 100eV).
+    d['sc_bins'] = {}
+    for key, f in files.items():
+        m = NC.load( f'{f};temp=293.15K;bragg=0' )
+        off = produce.exfor_ratio( m, '14225002', 3, 100 )
+        d['sc_bins'][key] = { ( s, lo ) : produce.exfor_ratio(
+            m, s, lo, hi ) / ( off if s == '14225002' else 1 )
+            for s in ( '11586002', '14225002' )
+            for lo, hi in ( ( 0.0015, 0.004 ), ( 0.004, 0.3 ) ) }
+    # Largest relative difference of the cross sections without Bragg
+    # scattering to those of the proposed file, at 293.15K (0.5meV to
+    # 10eV) and at 77K below 5meV, with the share of absorption there.
+    d['xs'] = {}
+    for t, emax in ( ( 293.15, 10.0 ), ( 77.0, 0.005 ) ):
+        E = np.geomspace( 5e-4, emax, 200 )
+        ref = NC.load( f'{out( fn )};temp={t}K;bragg=0' )
+        x0 = ref.scatter.xsect( E ) + ref.absorption.xsect( E )
+        for key in ( 'pdb', 'mp' ):
+            m = NC.load( f'{files[key]};temp={t}K;bragg=0' )
+            r = ( m.scatter.xsect( E ) + m.absorption.xsect( E ) ) / x0 - 1
+            d['xs'][key, t] = float( r[np.abs( r ).argmax()] )
+        d['xs']['absorption', t] = float( ( ref.absorption.xsect( E )
+                                            / x0 ).min() )
+    m0 = review.msd_at( out( fn ), 293 )
+    d['msd_rel'] = { key : { e : review.msd_at( f, 293 )[e] / m0[e] - 1
+                             for e in elements }
+                     for key, f in files.items() if key != 'file' }
+    # Room temperature refinements: their range relative to Kihara at 298K,
+    # and each curve against their mean.
+    rt = produce.room_temperature_ueq()
+    d['rt_range'] = { e : ( min( v[e] for v in rt.values() )
+                            / produce.ueq( k298[e] ) - 1,
+                            max( v[e] for v in rt.values() )
+                            / produce.ueq( k298[e] ) - 1 )
+                      for e in elements }
+    d['rt_mean'] = { key : { e : review.msd_at( f, 298 )[e] / np.mean(
+        [ v[e] for v in rt.values() ] ) - 1 for e in elements }
+                     for key, f in files.items() }
     return d
 
 def pct( x, digits = 0 ):
@@ -499,6 +539,9 @@ def validation( d ):
     n_mp, f_mp = d['imag']['mp']
     mesh = 'x'.join( str( x ) for x in d['mesh'] )
     u, k = d['uij298'], d['k298']
+    def sc( key, sub, lo ):
+        return f"{d['sc_bins'][key][sub, lo]:.2f}"
+    xs, mr = d['xs'], d['msd_rel']
     def uij( e, comps ):
         idx = [ uij_comps.index( c ) for c in comps ]
         return ( ', '.join( f'{u[e][i]:.4f}' for i in idx ) + ' Å², measured '
@@ -519,22 +562,26 @@ measured, so its heat capacity is {rel( cv['pdb'][20] )} the measured one \\
 at 20 K, {rel( cv['pdb'][50] )} at 50 K and {rel( cv['pdb'][100] )} at \\
 100 K, and its entropy at 298.15 K {rel( d['s']['pdb'], 1 )} the CODATA \\
 value ({fn}: {at( 'file', 20 )}, {at( 'file', 50 )}, {at( 'file', 100 )} \\
-and {pct( d['s']['file'], 1 )}). Its msd at 293 K are 3% (Si) and 5% (O) \\
-larger, and its cross sections without Bragg scattering up to 6% lower."
+and {pct( d['s']['file'], 1 )}). Its msd at 293 K are \\
+{100 * mr['pdb']['Si']:.0f}% (Si) and {100 * mr['pdb']['O']:.0f}% (O) \\
+larger, closer to Kihara (1990), and its cross sections without Bragg \\
+scattering up to {100 * xs['pdb', 293.15]:.0f}% higher, closer to the single \\
+crystals at 1.5 to 4 meV."
 extra = true
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project"
+label = "Materials Project (PBE)"
 reason = "VDOS from the force constants of the Materials Project (mp-6930, \\
 PBE, pheasy, retrieved in December 2026), which have an unstable transverse \\
 acoustic branch in the basal plane ({n_mp} imaginary modes on a {mesh} \\
 mesh, down to {f_mp:.1f} THz, left out of the VDOS). Its heat capacity is \\
 {rel( cv['mp'][20] )} the measured one at 20 K, {rel( cv['mp'][50] )} at \\
 50 K and {rel( cv['mp'][100] )} at 100 K, and its entropy at 298.15 K \\
-{rel( d['s']['mp'], 1 )} the CODATA value. Its msd at 293 K are within 3% \\
-of those of {fn}, and its cross sections without Bragg scattering up to 4% \\
-lower."
+{rel( d['s']['mp'], 1 )} the CODATA value. Its msd at 293 K are \\
+{pct( mr['mp']['Si'] )} (Si) and {pct( mr['mp']['O'] )} (O) from those of \\
+{fn}, and its cross sections without Bragg scattering up to \\
+{100 * xs['mp', 293.15]:.0f}% higher."
 extra = true
 
 [[plot]]
@@ -552,8 +599,18 @@ where the curve is within 1% of the precise value of Waschkowski and \\
 Koester), those of Rustad et al. {pct( ru_lo )} to {pct( ru_hi )} from 1 meV \\
 to 0.3 eV. \\
 The two measurements differ by more than the curves of {fn}, phonondb and \\
-the Materials Project (extra), which agree within 6%. The uij of {fn} lower \\
-the curve by 0.2 to 2% below 0.3 eV."
+the Materials Project (extra), which agree within \\
+{100 * max( abs( xs['pdb', 293.15] ), abs( xs['mp', 293.15] ) ):.0f}%, so \\
+they do not decide between them. From 1.5 to 4 meV phonondb is closer to both \\
+(measured/curve {sc( 'pdb', '11586002', 0.0015 )} against \\
+{sc( 'file', '11586002', 0.0015 )} for Rustad et al., \\
+{sc( 'pdb', '14225002', 0.0015 )} against \\
+{sc( 'file', '14225002', 0.0015 )} for Harvey and Smith), from 4 meV to 0.3 \\
+eV {fn} is closer to Rustad et al. ({sc( 'file', '11586002', 0.004 )} against \\
+{sc( 'pdb', '11586002', 0.004 )}) and phonondb to Harvey and Smith \\
+({sc( 'pdb', '14225002', 0.004 )} against \\
+{sc( 'file', '14225002', 0.004 )}). The uij of {fn} lower the curve by 0.2 \\
+to 2% below 0.3 eV."
 xmin = 5e-4
 xmax = 10
 
@@ -614,7 +671,14 @@ transition to beta-quartz at 847 K. The curve is within \\
 extrapolation of the phonon spectra below 9.5 meV is too high. phonondb and \\
 the Materials Project (extra) are {at( 'pdb', 20 )} and {at( 'mp', 20 )} at \\
 20 K, {at( 'pdb', 50 )} and {at( 'mp', 50 )} at 50 K: their lowest phonons \\
-are too soft. No values below 10 K are shown (none in the compilation)."
+are too soft. At 15 and 10 K they are {at( 'pdb', 15 )} and \\
+{at( 'pdb', 10 )}, and {at( 'mp', 15 )} and {at( 'mp', 10 )}. The \\
+measurements behind NBS Monograph 21 start at 10 K, and no measurement of \\
+crystalline quartz below 10 K was found. At 77 K the phonon spectra hardly \\
+matter for cooled quartz filters: below 5 meV absorption makes up \\
+{100 * xs['absorption', 77.0]:.0f}% or more of the cross section of a single \\
+crystal, and the three curves differ by at most \\
+{100 * max( abs( xs['pdb', 77.0] ), abs( xs['mp', 77.0] ) ):.1f}%."
 xmin = 10
 xmax = 500
 
@@ -656,8 +720,13 @@ neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for \\
 thermal diffuse scattering) and X-rays at room temperature. At 298 K the \\
 curve is {rel( d['msd298']['file']['Si'] )} Kihara (phonondb \\
 {pct( d['msd298']['pdb']['Si'], 1 )}, the Materials Project \\
-{pct( d['msd298']['mp']['Si'], 1 )}, extra), within the spread of the \\
-measurements. \\
+{pct( d['msd298']['mp']['Si'], 1 )}, extra). The refinements at room \\
+temperature spread from {pct( d['rt_range']['Si'][0] )} to \\
+{pct( d['rt_range']['Si'][1] )} around Kihara, and against their mean the \\
+curve is {pct( d['rt_mean']['file']['Si'] )}, phonondb \\
+{pct( d['rt_mean']['pdb']['Si'] )} and the Materials Project \\
+{pct( d['rt_mean']['mp']['Si'] )}, so the displacements do not decide \\
+between them. \\
 Near the transition to beta-quartz at 847 K the measured displacements rise \\
 faster than any harmonic curve. No refinement below 298 K was found."
 xmin = 5
@@ -674,8 +743,13 @@ neutrons at 298 K (Wright and Lehmann, strong extinction, not corrected for \\
 thermal diffuse scattering) and X-rays at room temperature. At 298 K the \\
 curve is {rel( d['msd298']['file']['O'] )} Kihara (phonondb \\
 {pct( d['msd298']['pdb']['O'], 1 )}, the Materials Project \\
-{pct( d['msd298']['mp']['O'], 1 )}, extra), within the spread of the \\
-measurements. \\
+{pct( d['msd298']['mp']['O'], 1 )}, extra). The refinements at room \\
+temperature spread from {pct( d['rt_range']['O'][0] )} to \\
+{pct( d['rt_range']['O'][1] )} around Kihara, and against their mean the \\
+curve is {pct( d['rt_mean']['file']['O'] )}, phonondb \\
+{pct( d['rt_mean']['pdb']['O'] )} and the Materials Project \\
+{pct( d['rt_mean']['mp']['O'] )}, so the displacements do not decide \\
+between them. \\
 Near the transition to beta-quartz at 847 K the measured displacements rise \\
 faster than any harmonic curve. No refinement below 298 K was found."
 xmin = 5
@@ -967,7 +1041,7 @@ def export_dispersion():
               'Phonon branches of alpha-quartz calculated with phonopy from'
               ' the force constants of phonondb (A. Togo, PBEsol, with the'
               ' non-analytic term from Born charges, at its relaxed cell, a ='
-              ' 4.960 and c = 5.454 Aa), entry mp-7000 (the other hand,'
+              ' 4.960 and c = 5.454 Aa), entry mp-7000 (the mirror image,'
               f' P3_121), https://mdr.nims.go.jp/datasets/{phonondb_uuid},'
               f' the same calculation as the phonon spectra of {fn_pdb}',
               f'https://mdr.nims.go.jp/datasets/{phonondb_uuid}' ),

@@ -25,7 +25,7 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (Antao et al. 2008 used), the phonons of phonondb (of
-# the other hand, P3_121) and the force constants of the Materials Project
+# the mirror image, P3_121) and the force constants of the Materials Project
 # (VDOS curves and uij), the NIST-JANAF table of quartz, measured total
 # cross sections from EXFOR, and tables of publications (transcribed):
 # displacements, heat capacities and the phonon dispersion.

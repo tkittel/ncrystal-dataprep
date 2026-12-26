@@ -22,7 +22,7 @@
 ################################################################################
 
 
-# Phonons of alpha-quartz from phonondb (mp-7000, PBEsol, the other hand
+# Phonons of alpha-quartz from phonondb (mp-7000, PBEsol, the mirror image
 # P3_121) and from the force constants of the Materials Project (mp-6930,
 # VASP and pheasy, PBE): VDOS per element, and per principal axis of the
 # displacements of each site and the displacements (uij) at 293K, in the

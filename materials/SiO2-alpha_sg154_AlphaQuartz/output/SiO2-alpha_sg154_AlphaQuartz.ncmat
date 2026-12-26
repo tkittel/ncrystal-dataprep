@@ -34,14 +34,19 @@ NCMAT v8
 # 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while single crystal diffraction at room
 # temperature gives 0.0051 to 0.0078Aa^2 (Si) and 0.0104 to 0.0134Aa^2 (O),
 # with 0.0067Aa^2 and 0.0126Aa^2 by X-rays corrected for thermal diffuse
-# scattering at 298K [6].
+# scattering at 298K [6]. The PBEsol phonons of mp-7000 in phonondb [7] give
+# mean squared displacements closer to those of [6] at 298K (Si -5.2% and O
+# +0.3%, against -7.8% and -4.7%), but a heat capacity 29% above the measured
+# one at 20K and 12% above it at 50K, and an entropy at 298.15K 5.5% above the
+# measured one: their lowest phonons are too soft.
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy [2] for 293K, from the PBEsol phonon calculation of mp-7000 (the
-# other hand, P3_121, inverted) in phonondb [7]. The spread of their principal
-# values over the mean is 0.39 (Si) and 1.10 (O), against 0.36 and 0.99 by
-# X-ray diffraction at 298K [6]. Only the shapes are used, the magnitudes of
-# the displacements follow from the VDOS curves.
+# Phonopy [2] for 293K from the PBEsol phonon calculation of mp-7000 in
+# phonondb [7]. That calculation is of the mirror image of the structure
+# (P3_121), so its uij were mapped onto P3_221 by inversion. The spread of
+# their principal values over the mean is 0.39 (Si) and 1.10 (O), against 0.36
+# and 0.99 by X-ray diffraction at 298K [6]. Only the shapes are used, the
+# magnitudes of the displacements follow from the VDOS curves.
 #
 # NCrystal treats inelastic scattering in the incoherent approximation, which
 # is poor for a single crystal of quartz, a coherent scatterer: without Bragg
