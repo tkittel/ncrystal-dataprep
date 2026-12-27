@@ -262,7 +262,7 @@ def deliver( datalib, push = False, trailer = None ):
     unch = sorted( ( m for m in materials.load()
                      if m.patchid is None and m.unchanged and m.signed_off ),
                    key = lambda m: m.name )
-    if not mats and not unch and not ncsetup.patch_files():
+    if not mats and not unch and not ncsetup.base_patches():
         raise SystemExit( 'No NCrystal patch and no material signed off by'
                           ' the maintainer: nothing to deliver' )
     _check_discussed()
@@ -274,13 +274,15 @@ def deliver( datalib, push = False, trailer = None ):
         f'\n\nAssisted-by: {trailer}' if trailer else '' ) )
     if list( pdir.glob( '0[89]*.patch' ) ):
         raise SystemExit( 'ncrystal-datalib main already has our patches' )
-    for p in ncsetup.patch_files():
+    def ourpatch( p ):
         # One commit per patch, with the description at its top:
         shutil.copyfile( p, pdir / p.name )
         descr = p.read_text().split( '\ndiff --git ', 1 )[0].strip()
         _commit( datalib, [ pdir / p.name ], f'{p.name}: {descr}\n\n'
                  'NCrystal patch from ncrystal-dataprep (ncrystal/patches/).',
                  trailer )
+    for p in ncsetup.base_patches():
+        ourpatch( p )
     done = set()
     prop = _copytree( paths.repo / 'proposals',
                       datalib / 'docs' / 'dataprep_proposals', done )
@@ -292,7 +294,7 @@ def deliver( datalib, push = False, trailer = None ):
     for m in mats + unch:
         files = []
         if m.patchid is not None:
-            f = pdir / f'09{m.patchid:04d}-{m.name}.patch'
+            f = pdir / f'09{m.patchid:03d}0-{m.name}.patch'
             f.write_text( patches[m.name] )
             files += [ f, *_allow_size( datalib, f.relative_to( datalib ) ) ]
             msg = [ f'{m.name}: data file from ncrystal-dataprep', '',
@@ -303,11 +305,13 @@ def deliver( datalib, push = False, trailer = None ):
         files += _copytree( m.dir / 'results' / 'datalib', datalib, done )
         files += _removed_unused( datalib )
         files += _fetched( datalib )
-        if not files:
-            continue
-        msg += [ '', f'Details: materials/{m.name}/README.md in '
-                 'ncrystal-dataprep.' ]
-        _commit( datalib, files, '\n'.join( msg ), trailer )
+        if files:
+            msg += [ '', f'Details: materials/{m.name}/README.md in '
+                     'ncrystal-dataprep.' ]
+            _commit( datalib, files, '\n'.join( msg ), trailer )
+        if m.patchid is not None:
+            for p in ncsetup.material_patches( m ):
+                ourpatch( p )
     if mats:
         f = pdir / '099900-stdlib-changelog.patch'
         f.write_text( changelog_patch( mats ) )

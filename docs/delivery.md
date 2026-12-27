@@ -31,14 +31,19 @@ details in this repository (name the material folder).
   website. Changes to that code are discussed with the maintainer first.
 - **Updated data files** of the standard library: as NCrystal patches in
   `wasm/patches/` there (see its `README.md`), one per material, named
-  `09NNNN-<name>.patch`, with `NNNN` the `patchid` of the material
-  (assigned in order, never reused). Each changes the data
+  `09NNN0-<name>.patch`, with `NNN` the `patchid` of the material
+  (assigned in order, never reused, 1 to 989). Each changes the data
   files of that material and the reference logs of the NCrystal tests they
-  affect (see below), and applies on top of those with lower numbers.
+  affect (see below), and applies on top of those with lower numbers. The
+  numbers are spaced out, so that a patch can follow one material: see
+  below. Name order is the same in any locale (equal-length numbers).
 - **Changes to NCrystal tools** needed here (e.g. features of
   `NCMATComposer`): the patches in `ncrystal/patches/` of this repository,
   named `08NN00-<topic>.patch`, copied over unchanged (so they come before
-  the data files). Written and tested to NCrystal's own standards (read its
+  the data files). A patch which only makes sense with the new data file of
+  a material (e.g. a test using it) is named `09NNNx-<topic>.patch` (`x`
+  from 1 to 9), so that it applies right after the data patch `09NNN0-` of
+  material `NNN`, and is delivered with that material. Written and tested to NCrystal's own standards (read its
   `AGENTS.md`), each with a description for its adoption at the top.
 - **CHANGELOG**: each changed data file gets a CHANGELOG entry (in
   `docs/changes_for_changelog_stdlib.txt`), all in one last patch,
@@ -54,9 +59,9 @@ alone is used by about 50). The standard library is adopted into NCrystal
 in one go, once all of it is done, but each material patch carries the
 reference log updates its data files cause, so that it is complete and its
 diffs can be reviewed on their own. `ncdataprep nctest` makes them: in a
-worktree of NCrystal (`build/nctest/`) it applies our tool patches and the
+worktree of NCrystal (`build/nctest/`) it applies our `08` patches and the
 CHANGELOG patch of the signed-off materials, then the data files of each
-material with a `patchid`, the signed-off ones first, each group in order
+material with a `patchid` (with its `09NNNx-` patches), the signed-off ones first, each group in order
 of `patchid` (so the delivered tree is one of the tested stages). It
 excludes them from `tests/scripts/refnc4d4.py` (the test of unchanged
 physics since 4.4.6) if the physics changes, runs all tests, and copies

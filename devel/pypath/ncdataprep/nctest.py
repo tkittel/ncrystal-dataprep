@@ -151,7 +151,7 @@ def run( force = False ):
         print( 'All NCrystal test results are up to date' )
         return
     _setup_worktree( commit )
-    for p in ncsetup.patch_files():
+    for p in ncsetup.base_patches():
         _apply( p.read_text() )
     signed = [ m for m in mats if m.signed_off ]
     if signed:
@@ -159,6 +159,11 @@ def run( force = False ):
     _commit( 'base' )
     redo = False
     for m in mats:
+        # Our patches going with the material (applied after its data patch
+        # when delivered, the same tree in the end):
+        for p in ncsetup.material_patches( m ):
+            _apply( p.read_text() )
+        _commit( f'{m.name} patches' )
         if not redo and m not in todo:
             _apply( stored( m )['patch'] )
             _commit( m.name )

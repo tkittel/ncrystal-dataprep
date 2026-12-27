@@ -261,6 +261,16 @@ def check():
                 errors.append( f'patchid {m.patchid} of both {m.name} '
                                f'and {ids[m.patchid]}' )
             ids[m.patchid] = m.name
+            if not 1 <= m.patchid <= 989:
+                # Data patches are 09NNN0- (099900- is the CHANGELOG):
+                errors.append( f'{m.name}: patchid must be 1 to 989' )
+    for p in ncsetup.patch_files():
+        n = ncsetup.patch_material( p )
+        if n is None and not p.name.startswith( '08' ):
+            errors.append( f'{p}: our NCrystal patches are named 08NN00- or,'
+                           ' going with a material, 09NNNx- (x not 0)' )
+        elif n is not None and n not in ids:
+            errors.append( f'{p}: no material with patchid {n}' )
     _ruff( errors )
     days = ncsetup.age_days( tools.reviewed() )
     if days > tools.MAX_REVIEW_AGE_DAYS:

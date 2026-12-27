@@ -27,6 +27,7 @@ import datetime
 import hashlib
 import json
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,18 @@ def _git( src, *args, capture = False ):
 
 def patch_files():
     return sorted( paths.ncrystal_patches.glob( '*.patch' ) )
+
+def patch_material( p ):
+    # The patchid of the material a patch goes with (named 09NNNx-, x not 0,
+    # applied right after the data patch 09NNN0- of material NNN), or None.
+    m = re.match( r'09(\d{3})[1-9]-', p.name )
+    return int( m.group( 1 ) ) if m else None
+
+def base_patches():
+    return [ p for p in patch_files() if patch_material( p ) is None ]
+
+def material_patches( m ):
+    return [ p for p in patch_files() if patch_material( p ) == m.patchid ]
 
 def _sha( data ):
     return hashlib.sha256( data ).hexdigest()
