@@ -1,0 +1,16 @@
+{
+ "key": "7cd25da6850f408e6e96a3993eb939348179f7edbea254f7d23e23060eace140",
+ "updated_logs": [
+  "tests/scripts/refnc4d4.py",
+  "tests/scripts/refnc4d4.log",
+  "tests/src/app_lc/test.log",
+  "tests/scripts/ncmatmisc.log",
+  "tests/scripts/mmccli.log",
+  "tests/scripts/mmcscenario.log",
+  "tests/scripts/ncmat2hkl.log"
+ ],
+ "failures": [
+  "sb_nctestapps_testfillhkl",
+  "sb_nctestpy_testsabcache"
+ ]
+}

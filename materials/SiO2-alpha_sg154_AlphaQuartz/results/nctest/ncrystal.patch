@@ -1,8 +1,8 @@
 diff --git a/data/SiO2-alpha_sg154_AlphaQuartz.ncmat b/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
-index 1b36b76..776c91a 100644
+index 1b36b76..779b586 100644
 --- a/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
 +++ b/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
-@@ -1,35 +1,62 @@
+@@ -1,35 +1,90 @@
  NCMAT v8
  #
 -# Alpha-Quartz (SiO2, trigonal, SG-154 / P3_221)
@@ -38,49 +38,80 @@ index 1b36b76..776c91a 100644
 +#    https://www.crystallography.net/cod/5000035.html
 +#    https://www.materialsproject.org/materials/mp-6930
  #
- # The VDOS curves were calculated using VASP DFT[1], with Phonopy[2] and
+-# The VDOS curves were calculated using VASP DFT[1], with Phonopy[2] and
 -# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-+# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
-+# start at 9.5meV, below which NCrystal extrapolates them as E^2. The mean
-+# squared displacements at 293K are 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while
-+# single-crystal X-ray diffraction [4] gives Ueq of 0.0067Aa^2 and 0.0126Aa^2
-+# at 298K, and the measured entropy [5] implies phonon energies within 4% of
-+# the curves from 100 to 800K.
++# The VDOS curves were calculated using VASP DFT [1], with Phonopy [2] and
++# OCLIMAX [3] software by Kemal Ramic from ESS Spallation Physics group. They
++# start at 9.5meV, below which NCrystal extrapolates them as E^2. Their
++# harmonic heat capacity is within -5% to +6% of the measured one [4] from 20
++# to 300K, but 29% above it at 15K and 115% above it at 10K, where the
++# extrapolation gives too many low energy phonons. Their entropy at 298.15K is
++# 1.5% below the measured one [5]. The mean squared displacements at 293K are
++# 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while single crystal diffraction at room
++# temperature gives 0.0051 to 0.0078Aa^2 (Si) and 0.0104 to 0.0134Aa^2 (O),
++# with 0.0067Aa^2 and 0.0126Aa^2 by X-rays corrected for thermal diffuse
++# scattering at 298K [6]. The PBEsol phonons of mp-7000 in phonondb [7] give
++# mean squared displacements closer to those of [6] at 298K (Si -5.2% and O
++# +0.3%, against -7.8% and -4.7%), but a heat capacity 29% above the measured
++# one at 20K and 12% above it at 50K, and an entropy at 298.15K 5.5% above the
++# measured one: their lowest phonons are too soft.
  #
- # References:
+-# References:
 -#  [1]: G. Kresse and J. Furthm"uller, Phys. Rev. B 54 , 11 169 (1996.)
-+#  [1]: Kresse, G. and Furthmuller, J., "Efficient iterative schemes for ab
-+#       initio total-energy calculations using a plane-wave basis set",
-+#       Physical Review B 54 (1996) 11169,
-+#       https://doi.org/10.1103/PhysRevB.54.11169
- #  [2]: "First principles phonon calculations in materials science",
+-#  [2]: "First principles phonon calculations in materials science",
 -#       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
 -#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
 -#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
 -#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
-+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
++# The shapes of the anisotropic displacements (uij) were calculated with
++# Phonopy [2] for 293K from the PBEsol phonon calculation of mp-7000 in
++# phonondb [7]. That calculation is of the mirror image of the structure
++# (P3_121), so its uij were mapped onto P3_221 by inversion. The spread of
++# their principal values over the mean is 0.39 (Si) and 1.10 (O), against 0.36
++# and 0.99 by X-ray diffraction at 298K [6]. Only the shapes are used, the
++# magnitudes of the displacements follow from the VDOS curves.
++#
++# NCrystal treats inelastic scattering in the incoherent approximation, which
++# is poor for a single crystal of quartz, a coherent scatterer: without Bragg
++# scattering (bragg=0), the total cross section of single crystals measured by
++# Rustad et al. [8] is within -6% to +11% of the calculated one from 1meV to
++# 0.3eV, that of Harvey and Smith [9] 5% to 20% above it from 1.5meV to 0.3eV
++# (after removing its offset of 3.7% above the free cross section at 3 to
++# 100eV).
+ #
++# References:
++#  [1]: Kresse, G. and Furthmuller, J., "Efficient iterative schemes for ab
++#       initio total-energy calculations using a plane-wave basis set",
++#       Physical Review B 54 (1996) 11169,
++#       https://doi.org/10.1103/PhysRevB.54.11169
++#  [2]: Togo, A. and Tanaka, I., "First principles phonon calculations in
++#       materials science", Scripta Materialia 108 (2015) 1,
++#       https://doi.org/10.1016/j.scriptamat.2015.07.021
 +#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 +#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +#       Chemical Theory and Computation 16 (2020) 5212,
 +#       https://doi.org/10.1021/acs.jctc.0c00569
-+#  [4]: Kihara, K., "An X-ray study of the temperature dependence of the
++#  [4]: Corruccini, R. J. and Gniewek, J. J., "Specific heats and enthalpies
++#       of technical solids at low temperatures", NBS Monograph 21 (1960),
++#       Table 4, https://doi.org/10.6028/NBS.MONO.21
++#  [5]: CODATA (1976), 41.46(20)J/(K mol), as given by Hemingway, B. S.,
++#       "Quartz: heat capacities from 340 to 1000 K and revised values for
++#       the thermodynamic properties", American Mineralogist 72 (1987) 273
++#  [6]: Kihara, K., "An X-ray study of the temperature dependence of the
 +#       quartz structure", European Journal of Mineralogy 2 (1990) 63,
 +#       https://doi.org/10.1127/ejm/2/1/0063
-+#  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
-+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-037,
-+#       https://doi.org/10.18434/T42S31
-+#  [6]: Kyoto University database of phonon calculations (phonondb), SiO2
-+#       (mp-7000):
-+#     https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
- #
-+# The shapes of the anisotropic displacements (uij) were calculated with
-+# Phonopy for 293K, from the PBEsol phonon calculation of mp-7000 (the other
-+# hand, P3_121, inverted) in phonondb [6]. Only the shapes are used, the
-+# magnitudes of the displacements follow from the VDOS curves.
++#  [7]: phonondb of A. Togo, SiO2 (mp-7000):
++#       https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
++#  [8]: Rustad, B. M., Melkonian, E., Havens Jr., W. W., Taylor, T. I.,
++#       Gould, F. T. and Moore, J. A., "Neutron crystal spectrometer with
++#       range extended to subthermal energies", Review of Scientific
++#       Instruments 36 (1965) 887, https://doi.org/10.1063/1.1719779, EXFOR
++#       11586002
++#  [9]: Harvey, J. A. and Smith, H., ORELA (1998), EXFOR 14225002
  #
  @CELL
    lengths 4.913437 !! 5.405118
-@@ -37,83 +64,82 @@ NCMAT v8
+@@ -37,83 +92,82 @@ NCMAT v8
  @SPACEGROUP
    154
  @ATOMSITES
@@ -241,7 +272,7 @@ index 1b36b76..776c91a 100644
 +     .00074339 .000305948 .000106016 3.08376e-05 7.48141e-06 1.50928e-06
 +     2.52656e-07 3.50454e-08 4.01116e-09 3.81517e-10 1.68709e-11 0
 diff --git a/tests/scripts/n2endf_bad.log b/tests/scripts/n2endf_bad.log
-index e25dcce..7a70286 100644
+index e25dcce..02c30bc 100644
 --- a/tests/scripts/n2endf_bad.log
 +++ b/tests/scripts/n2endf_bad.log
 @@ -212,9 +212,9 @@ NCrystal: Designated incoherent: Si
@@ -249,7 +280,7 @@ index e25dcce..7a70286 100644
  NCrystal WARNING: The extracted kernel for "Si" would normally cover energies up to Emax=5eV with the provided cfg-string but a value of Emax=1eV was enforced.
  NCrystal: >>> alpha points: 280, alpha range: (0, 197.6)
 -NCrystal: >>> beta points: 357, beta range: (0, 39.74)
-+NCrystal: >>> beta points: 357, beta range: (0, 39.59)
++NCrystal: >>> beta points: 358, beta range: (0, 39.59)
  NCrystal: >>> alpha points: 280, alpha range: (0, 197.6)
 -NCrystal: >>> beta points: 364, beta range: (0, 39.59)
 +NCrystal: >>> beta points: 367, beta range: (0, 39.74)
@@ -261,7 +292,7 @@ index e25dcce..7a70286 100644
  NCrystal WARNING: The extracted kernel for "Si" would normally cover energies up to Emax=5eV with the provided cfg-string but a value of Emax=1eV was enforced.
  NCrystal: >>> alpha points: 280, alpha range: (0, 197.6)
 -NCrystal: >>> beta points: 357, beta range: (0, 39.74)
-+NCrystal: >>> beta points: 357, beta range: (0, 39.59)
++NCrystal: >>> beta points: 358, beta range: (0, 39.59)
  NCrystal: >>> alpha points: 280, alpha range: (0, 197.6)
 -NCrystal: >>> beta points: 364, beta range: (0, 39.59)
 +NCrystal: >>> beta points: 367, beta range: (0, 39.74)
@@ -269,7 +300,7 @@ index e25dcce..7a70286 100644
  NCrystal: >>> Interpolating T=293.15K for Si
  NCrystal: >> Prepare elastic approximations
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 20baa41..1e5078e 100644
+index 3e84adb..f064eb4 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -97,7 +97,7 @@ Rb_sg229.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
@@ -288,7 +319,7 @@ index 20baa41..1e5078e 100644
 -All 96 compared files identical.
 +All 95 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 36a607f..a1d8d7a 100755
+index a81758c..78c58c1 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -300,16 +331,3 @@ index 36a607f..a1d8d7a 100755
      'TiO2_sg141_Anatase.ncmat':
      'uij and header for release 5.0.0',
      'Li3N_sg191_LithiumNitride.ncmat':
-diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
-index 5ae30e8..335acc5 100644
---- a/tests/src/app_fillhkl/test.log
-+++ b/tests/src/app_fillhkl/test.log
-@@ -75,7 +75,7 @@ stdlib::CaSiO3_sg2_Wollastonite.ncmat;dcutoff=0.3 fraction=0.0001: 28500 of 3085
- stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.25 (without space group) fraction=0.0001: 1531 of 25006 planes kept, omitted/fraction=0.93
- fillhkl_p1.ncmat;dcutoff=0.8: 4313 planes, |F|^2 as calculated directly: yes
- stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.4: 442 planes, |F|^2 as calculated directly: yes
--stdlib::SiO2-alpha_sg154_AlphaQuartz.ncmat;dcutoff=0.4: 690 planes, |F|^2 as calculated directly: yes
-+stdlib::SiO2-alpha_sg154_AlphaQuartz.ncmat;dcutoff=0.4: 691 planes, |F|^2 as calculated directly: yes
- uij_AlphaQuartz.ncmat;dcutoff=0.4: 691 planes, |F|^2 as calculated directly: yes
- stdlib::UO2_sg225_UraniumDioxide.ncmat;dcutoff=0.3: 188 planes, |F|^2 as calculated directly: yes
- stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calculated directly: yes

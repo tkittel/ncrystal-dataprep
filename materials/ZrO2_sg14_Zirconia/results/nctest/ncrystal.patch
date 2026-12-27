@@ -153,7 +153,7 @@ index 6c3f345..a048fe5 100644
 +     .00355807 .00307544 .00274372 .00245415 .00224384 .00188931 .00152261
 +     .00129153 .000935747 .000446726 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 3d4a5c9..02b0b20 100644
+index c562bb3..f9f43c8 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -127,7 +127,7 @@ ZnS_sg216_Sphalerite.ncmat: excluded (more precise lattice parameter for release
@@ -166,7 +166,7 @@ index 3d4a5c9..02b0b20 100644
  void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
  All 101 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 0e5c8ae..f9c0c96 100755
+index f9ad5f9..a110db4 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -94,7 +94,7 @@ excluded_files = {

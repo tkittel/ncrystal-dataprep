@@ -1,8 +1,8 @@
 diff --git a/data/Rb_sg229.ncmat b/data/Rb_sg229.ncmat
-index c1b9687..4e7a7b1 100644
+index c1b9687..9e67296 100644
 --- a/data/Rb_sg229.ncmat
 +++ b/data/Rb_sg229.ncmat
-@@ -1,52 +1,82 @@
+@@ -1,52 +1,94 @@
  NCMAT v8
  #
 -# Rubidium (bcc)
@@ -29,8 +29,8 @@ index c1b9687..4e7a7b1 100644
 +#    Crystallography Open Database entry 9012876
 +#    https://www.crystallography.net/cod/9012876.html
 +#
-+# That entry has a=5.700Aa at 297K (another sample of the same paper:
-+# 5.697Aa), in agreement with the a=5.699Aa at 298K adopted in [1].
++# That entry has a=5.700Aa, measured at 297K (another sample of the same
++# paper: 5.697Aa, and 5.710Aa at 291K in earlier work quoted there).
 +# NCrystal does not model thermal expansion: at 78K the cell is 1.7% smaller
 +# (a=5.605Aa, Barrett 1956, entry 9011009 below).
 +#
@@ -38,6 +38,12 @@ index c1b9687..4e7a7b1 100644
 +#
 +#    https://www.crystallography.net/cod/9012879.html
 +#    https://www.crystallography.net/cod/9011009.html
++#
++# The Materials Project entry of bcc Rb is relaxed to an 8-atom cell
++# slightly distorted from bcc (space group Im-3m only at a tolerance of
++# 0.1Aa, P1 at 0.01Aa, a=5.738Aa from its volume):
++#
++#    https://www.materialsproject.org/materials/mp-70
 +#
 +# The VDOS curve at 120K was taken from:
 +#
@@ -49,10 +55,16 @@ index c1b9687..4e7a7b1 100644
 +# It is the distribution calculated in [2] from force constants fitted to
 +# the phonons measured at 120K.
 +#
-+# The measured entropies of [1] show that the phonon energies of this curve
-+# are right near 150K, about 3% too low from 20 to 60K, and about 7% too
-+# high at room temperature (anharmonicity and thermal expansion), where the
-+# mean squared displacement is about 15% larger than from this curve.
++# The entropies evaluated in [1] show that the phonon energies of this
++# curve are right near 150K, about 3% too low from 20 to 60K, and about 7%
++# too high at room temperature (anharmonicity and thermal expansion), where
++# the mean squared displacement is about 15% larger than from this curve.
++# The curve of the force constants at 205K of [2] fits the entropy at 298K
++# and gives Bragg cross sections 20% lower at 293K (1 and 2Aa wavelength),
++# but is too soft below 250K (Bragg cross sections 18% lower at 80K and
++# 1Aa). The phonons measured at 205K in [2] are on average 6.9% below the
++# branches of the force constants behind this curve, more than the
++# entropies of [1] imply at 200K (about 2%).
 +#
 +# The site is cubic (m-3m), so its displacements are isotropic (no uij).
 +#
@@ -123,7 +135,7 @@ index c1b9687..4e7a7b1 100644
 +     .895034 .765056 .705688 .64632 .592242 .556677 .521112 .486084 .455361
 +     .424637 .393914 .361744 .329574 .297405 .256397 .214284 .172171 .072361 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index cd4fcde..7391be0 100644
+index c3d16c9..7c21ef7 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -93,7 +93,7 @@ Polylactide_C3H4O2.ncmat: identical
@@ -142,7 +154,7 @@ index cd4fcde..7391be0 100644
 -All 118 compared files identical.
 +All 117 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index e7972a8..f5ccf63 100755
+index e5c2076..2b6ed2d 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

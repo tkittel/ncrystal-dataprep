@@ -1,0 +1,312 @@
+diff --git a/data/KOH_sg4_PotassiumHydroxide.ncmat b/data/KOH_sg4_PotassiumHydroxide.ncmat
+index 04ce479..c7b98b7 100644
+--- a/data/KOH_sg4_PotassiumHydroxide.ncmat
++++ b/data/KOH_sg4_PotassiumHydroxide.ncmat
+@@ -1,109 +1,159 @@
+ NCMAT v8
+ #
+-# Potassium hydroxide (KOH, monoclinic, SG-4 / P2_1)
++# Potassium hydroxide (KOH, monoclinic, SG-11 / P2_1/m)
+ #
+-# Under usual conditions this phase exists from 0 to 500K.
++# Under usual conditions this phase exists from 227 to 517K. Below 227K, H
++# orders antiferroelectrically (P2_1/a, doubled cell), and above 517K KOH is
++# cubic up to the melting point at 679K. The name of this file gives space
++# group 4 (P2_1) of the model with ordered H of Ibers et al. [2].
+ #
+-# Structure converted with NCrystal.cifutils from:
++# Structure (cell, and positions and anisotropic displacements of K and O)
++# converted from:
++#
++#    "Hydroxide des Natriums, Kaliums und Rubidiums: Einkristallzuechtung
++#     und roentgenographische Strukturbestimmung an der bei Raumtemperatur
++#     stabilen Modifikation"
++#    Jacobs, H., Kockelkorn, J. and Tacke, Th. [Z. Anorg. Allg. Chem. 531,
++#    1985]
++#    DOI: https://dx.doi.org/10.1002/zaac.19855311217
++#
++# Jacobs et al. measured at 294K by single crystal X-ray diffraction, which
++# does not locate H. H is disordered over two positions on either side of
++# the mirror plane through K and O, each half occupied, as found by neutron
++# diffraction on KOD at 300K [1]. H is placed at the O-D vector of [1] (O-H
++# 0.964Aa, O-O 3.35Aa). Ordered H (P2_1, as proposed by Ibers et al. [2]
++# from infrared spectra) fits the neutron data worse (R=7.9% against 5.6%)
++# [1]. NCrystal does not model thermal expansion: the volume grows by 6.2%
++# from 227 to 498K (Jacobs et al.).
++#
++# The Materials Project entry of KOH is a DFT structure with ordered H
++# (P2_1), with 8.7% less volume than measured (density 2.315g/cm3):
+ #
+-#    The Materials Project
+ #    https://www.materialsproject.org/materials/mp-626716
+ #
+-# This crystal structure is compatible with the structure reported by: James
+-# A. Ibers, Junji Kumamoto, and Robert G. Snyder , "Structure of Potassium
+-# Hydroxide: An X-Ray and Infrared Study", The Journal of Chemical Physics 33,
+-# 1164-1170 (1960) https://doi.org/10.1063/1.1731351
++# The VDOS curves were calculated by Kemal Ramic (ESS Spallation Physics
++# group) with OCLIMAX [5] from the Phonopy [3] files of the PBEsol phonon
++# calculation of mp-626716 (ordered H) in phonondb [4]. Phonopy gives 25 to
++# 32% smaller mean squared displacements on the same force constants: the
++# curves have more weight at low energy. Their displacements of K and O at
++# 294K are 6 and 8% below those of Jacobs et al., and within the
++# uncertainties of those of [1]. Their heat capacity is above the measured
++# one [6] from 20 to 77K (by up to 45% near 29K), which a harmonic heat
++# capacity can not be: the lowest phonon energies are too low. It is within
++# 8% from 53 to 140K, and 26% below at 298K, as the reorientation of OH is
++# not harmonic.
+ #
+-# The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++# The shapes of the anisotropic displacements (uij) of K and O are those
++# measured by Jacobs et al. (at 294K). The DFT phonons of [4] would make
++# U33 of K and O 24 and 31% smaller than measured and give O its largest
++# displacement along a instead of nearly along c (changing the Bragg cross
++# sections by 0.4% on average). Those of H were calculated with Phonopy for
++# 293K from [4] (relative to the lattice vectors of its cell, with
++# beta=111.05, in the setting of this file, mirrored to the listed
++# position). Only the shapes are used, the magnitudes of the displacements
++# follow from the VDOS curves.
+ #
+ # References:
+-#  [1]: "First principles phonon calculations in materials science",
+-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#  [2]: Kyoto University database of phonon calculations.
+-#       Files for KOH taken from:
+-#       http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d626/mp-626716.html
+-#  [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#       of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#       Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++#  [1]: B. Mach, H. Jacobs and W. Schaefer, "Bindungsverhaeltnisse in
++#       kristallinen Phasen von Kaliumdeuterohydroxid, KOD", Z. Anorg.
++#       Allg. Chem. 553 (1987) 187, https://doi.org/10.1002/zaac.19875531022
++#  [2]: J. A. Ibers, J. Kumamoto and R. G. Snyder, "Structure of Potassium
++#       Hydroxide: An X-Ray and Infrared Study", J. Chem. Phys. 33 (1960)
++#       1164, https://doi.org/10.1063/1.1731351
++#  [3]: A. Togo and I. Tanaka, "First principles phonon calculations in
++#       materials science", Scr. Mater. 108 (2015) 1,
++#       https://doi.org/10.1016/j.scriptamat.2015.07.021
++#  [4]: A. Togo, phonondb, PBEsol calculation of KOH (mp-626716), version
++#       of 2018-04-17, with the same force constants as:
++#       https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483
++#  [5]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#  [6]: M. A. White, A. Perrott, D. Britten and M. J. M. van Oort,
++#       "Thermodynamic characterization of the low-temperature phase
++#       transformations in KOH and KOD", J. Chem. Phys. 89 (1988) 4346,
++#       https://doi.org/10.1063/1.454819
+ #
+ @CELL
+-  lengths 3.9092 3.97746 5.50725
+-  angles 90 109.975 90
++  lengths 3.957 3.995 5.742
++  angles 90 103.93 90
+ @SPACEGROUP
+-  4:b
++  11:b
+ @ATOMSITES
+-  H .46660881 .40161473 .93624027
+-  K .14280099 .25829552 .27803776
+-  O .38612037 .23951175 .79434111
++  H .4274 .1799 .9313 uij 0.02645 0.02416 0.02563 0.0004882 0.009046 0.001257
++  K .1718 1/4 .2876 uij 0.0218 0.0199 0.0327 0 0.0085 0
++  O .3194 1/4 .7699 uij 0.0242 0.0263 0.041 0 0.0058 0
++@ATOMOCCUPANCIES
++  H 1/2
+ @DYNINFO
+-  element  K
++  element H
+   fraction 1/3
+-  type     vdos
+-  vdos_egrid .0029999 0.413985966097561
+-  vdos_density .0400678 .0563346 .0789443 .109321 .142516 .212184 .408146
+-   .555845 .71345 .817642 1 .987163 .547834 .433111 .659628 .676983 .270742
+-   .32621 .328468 .268066 .158236 .0429713 .0318657 .02559 .0170485 .0109414
+-   .011665 .00888663 .0141184 .022235 .0206983 .0247934 .0352103 .0249146
+-   .0129665 .0106462 .00777238 .00128495 4.34371e-05 3.71025e-09 0r53
+-   2.62298e-16 2.18642e-12 2.45766e-09 3.78284e-07 8.78636e-06 4.66858e-05
+-   9.60626e-05 9.1777e-05 6.62942e-05 6.46498e-05 7.29216e-05 5.96166e-05
+-   6.63142e-05 6.08399e-05 4.98164e-05 8.37667e-05 8.0428e-05 .000149815
+-   .000227795 .000205023 .000220648 .000282191 .000295917 .000330078 .000407906
+-   .000551345 .000707103 .000725717 .000590495 .000394028 .000188068 6.66697e-05
+-   4.47309e-05 7.16592e-05 5.61606e-05 4.70805e-05 7.16487e-05 5.44401e-05
+-   4.9381e-05 7.74059e-05 7.3606e-05 7.75718e-05 8.17038e-05 9.45421e-05
+-   .000111991 .000137917 .000147668 .000100862 4.22451e-05 1.06894e-05
+-   1.32252e-06 6.25292e-08 9.84649e-10 4.88026e-12 0r225 9.16888e-16 1.58719e-14
+-   1.97423e-13 1.97957e-12 1.61576e-11 1.07576e-10 5.85711e-10 2.61594e-09
+-   9.62187e-09 2.92954e-08 7.43373e-08 1.58678e-07 2.8861e-07 4.55237e-07
+-   6.37454e-07 8.15539e-07 9.83496e-07 1.1494e-06 1.32533e-06 1.516e-06
+-   1.71191e-06 1.88854e-06 2.01301e-06 2.05685e-06 2.00824e-06 1.87318e-06
+-   1.66724e-06 1.40861e-06 1.11874e-06 8.24757e-07 5.56561e-07 3.38798e-07
+-   1.83332e-07 8.69645e-08 3.57146e-08 1.25664e-08 3.7567e-09 9.4803e-10
+-   2.00978e-10 0
++  type vdos
++  vdos_egrid 0.0029999 0.41398596609756
++  vdos_density .0036452 .00490563 .0063857 .00845887 .0103376 .0141038 .0223026
++     .0259329 .0262739 .0215737 .0241946 .0304663 .0200097 .0211747 .0459846
++     .042426 .02314 .0537335 .0622226 .0585466 .0390539 .0234631 .0267494 .0288052
++     .0191453 .0160579 .0176301 .0133367 .0179835 .0355036 .0414207 .0678968
++     .0838856 .0533835 .0337612 .0267279 .0192446 .00389726 .000139152 1.18871e-08
++     0r53 1.85999e-12 1.55014e-08 1.74071e-05 .00266156 .0593502 .271114 .470793
++     .402619 .254288 .226122 .227626 .18393 .180749 .181076 .13322 .217742 .394676
++     .886603 1 .753297 .65214 .689579 .624835 .607842 .691214 .812835 .928412
++     .930935 .715942 .464299 .285924 .149316 .105922 .165826 .143365 .114201
++     .167764 .14214 .124111 .184192 .175275 .181916 .203988 .222181 .261778
++     .320266 .367882 .299503 .156751 .0471912 .00637289 .000311278 4.953e-06
++     2.46558e-08 0r225 9.25164e-10 1.53338e-08 1.8811e-07 1.86343e-06 1.49891e-05
++     9.80565e-05 .000522673 .0022753 .00811255 .0237781 .0575688 .115884 .195728
++     .28107 .349847 .388003 .397895 .394016 .392314 .403029 .429781 .470941
++     .520015 .565316 .591174 .582389 .531239 .443056 .335284 .229445 .14181
++     .0789905 .0394426 .0174954 .00681408 .00230234 .000667535 .000164597
++     3.42772e-05 0
+ @DYNINFO
+-  element  O
++  element K
+   fraction 1/3
+-  type     vdos
+-  vdos_egrid .0029999 0.413985966097561
+-  vdos_density .0273127 .0374014 .0516389 .0668415 .0819437 .114561 .203185
+-   .256769 .271009 .204923 .213846 .205893 .151319 .199029 .533788 .533657
+-   .441003 .908887 1 .973669 .649946 .346735 .310818 .276197 .183757 .160073
+-   .159952 .12797 .172496 .294742 .316018 .537974 .714942 .437428 .253584 .19106
+-   .132881 .0259966 .000920911 7.86685e-08 0r53 1.22755e-14 1.02305e-10
+-   1.14882e-07 1.75646e-05 .00039154 .00178595 .00309178 .0026208 .0016313
+-   .00146091 .00144256 .00117964 .00112795 .00117048 .000830983 .00121281
+-   .000999734 .00131291 .00220698 .00203394 .00223541 .0029708 .00302914
+-   .00341201 .0045832 .0062856 .00804189 .00873557 .00765142 .00530707 .00255658
+-   .000979942 .000632079 .000977593 .000854875 .000684026 .00100371 .000856169
+-   .000756196 .00112512 .00106858 .00112118 .00128134 .00140462 .00167539
+-   .0020684 .00242379 .00203032 .001087 .000330579 4.47851e-05 2.18951e-06
+-   3.48484e-08 1.73493e-10 0r225 2.4644e-11 4.08348e-10 5.00901e-09 4.96159e-08
+-   3.99065e-07 2.61031e-06 1.39118e-05 6.05498e-05 .000215838 .000632434
+-   .00153056 .00307922 .00519673 .00745409 .00926233 .0102464 .0104686 .0103132
+-   .010201 .0103988 .0109963 .0119475 .013087 .0141266 .0146871 .0144049
+-   .0130997 .0109054 .00824625 .00564353 .00349041 .00194633 .000973105
+-   .00043218 .000168517 5.69937e-05 1.65379e-05 4.08049e-06 8.50211e-07 0
++  type vdos
++  vdos_egrid 0.0029999 0.41398596609756
++  vdos_density .0400678 .0563346 .0789443 .109321 .142516 .212184 .408146
++     .555845 .71345 .817642 1 .987163 .547834 .433111 .659628 .676983 .270742
++     .32621 .328468 .268066 .158236 .0429713 .0318657 .02559 .0170485 .0109414
++     .011665 .00888663 .0141184 .022235 .0206983 .0247934 .0352103 .0249146
++     .0129665 .0106462 .00777238 .00128495 4.34371e-05 3.71025e-09 0r53
++     2.62298e-16 2.18642e-12 2.45766e-09 3.78284e-07 8.78636e-06 4.66858e-05
++     9.60626e-05 9.1777e-05 6.62942e-05 6.46498e-05 7.29216e-05 5.96166e-05
++     6.63142e-05 6.08399e-05 4.98164e-05 8.37667e-05 8.0428e-05 .000149815
++     .000227795 .000205023 .000220648 .000282191 .000295917 .000330078 .000407906
++     .000551345 .000707103 .000725717 .000590495 .000394028 .000188068 6.66697e-05
++     4.47309e-05 7.16592e-05 5.61606e-05 4.70805e-05 7.16487e-05 5.44401e-05
++     4.9381e-05 7.74059e-05 7.3606e-05 7.75718e-05 8.17038e-05 9.45421e-05
++     .000111991 .000137917 .000147668 .000100862 4.22451e-05 1.06894e-05
++     1.32252e-06 6.25292e-08 9.84649e-10 4.88026e-12 0r225 9.16888e-16 1.58719e-14
++     1.97423e-13 1.97957e-12 1.61576e-11 1.07576e-10 5.85711e-10 2.61594e-09
++     9.62187e-09 2.92954e-08 7.43373e-08 1.58678e-07 2.8861e-07 4.55237e-07
++     6.37454e-07 8.15539e-07 9.83496e-07 1.1494e-06 1.32533e-06 1.516e-06
++     1.71191e-06 1.88854e-06 2.01301e-06 2.05685e-06 2.00824e-06 1.87318e-06
++     1.66724e-06 1.40861e-06 1.11874e-06 8.24757e-07 5.56561e-07 3.38798e-07
++     1.83332e-07 8.69645e-08 3.57146e-08 1.25664e-08 3.7567e-09 9.4803e-10
++     2.00978e-10 0
+ @DYNINFO
+-  element  H
++  element O
+   fraction 1/3
+-  type     vdos
+-  vdos_egrid .0029999 0.413985966097561
+-  vdos_density .0036452 .00490563 .0063857 .00845887 .0103376 .0141038 .0223026
+-   .0259329 .0262739 .0215737 .0241946 .0304663 .0200097 .0211747 .0459846
+-   .042426 .02314 .0537335 .0622226 .0585466 .0390539 .0234631 .0267494 .0288052
+-   .0191453 .0160579 .0176301 .0133367 .0179835 .0355036 .0414207 .0678968
+-   .0838856 .0533835 .0337612 .0267279 .0192446 .00389726 .000139152 1.18871e-08
+-   0r53 1.85999e-12 1.55014e-08 1.74071e-05 .00266156 .0593502 .271114 .470793
+-   .402619 .254288 .226122 .227626 .18393 .180749 .181076 .13322 .217742 .394676
+-   .886603 1 .753297 .65214 .689579 .624835 .607842 .691214 .812835 .928412
+-   .930935 .715942 .464299 .285924 .149316 .105922 .165826 .143365 .114201
+-   .167764 .14214 .124111 .184192 .175275 .181916 .203988 .222181 .261778
+-   .320266 .367882 .299503 .156751 .0471912 .00637289 .000311278 4.953e-06
+-   2.46558e-08 0r225 9.25164e-10 1.53338e-08 1.8811e-07 1.86343e-06 1.49891e-05
+-   9.80565e-05 .000522673 .0022753 .00811255 .0237781 .0575688 .115884 .195728
+-   .28107 .349847 .388003 .397895 .394016 .392314 .403029 .429781 .470941
+-   .520015 .565316 .591174 .582389 .531239 .443056 .335284 .229445 .14181
+-   .0789905 .0394426 .0174954 .00681408 .00230234 .000667535 .000164597
+-   3.42772e-05 0
++  type vdos
++  vdos_egrid 0.0029999 0.41398596609756
++  vdos_density .0273127 .0374014 .0516389 .0668415 .0819437 .114561 .203185
++     .256769 .271009 .204923 .213846 .205893 .151319 .199029 .533788 .533657
++     .441003 .908887 1 .973669 .649946 .346735 .310818 .276197 .183757 .160073
++     .159952 .12797 .172496 .294742 .316018 .537974 .714942 .437428 .253584 .19106
++     .132881 .0259966 .000920911 7.86685e-08 0r53 1.22755e-14 1.02305e-10
++     1.14882e-07 1.75646e-05 .00039154 .00178595 .00309178 .0026208 .0016313
++     .00146091 .00144256 .00117964 .00112795 .00117048 .000830983 .00121281
++     .000999734 .00131291 .00220698 .00203394 .00223541 .0029708 .00302914
++     .00341201 .0045832 .0062856 .00804189 .00873557 .00765142 .00530707 .00255658
++     .000979942 .000632079 .000977593 .000854875 .000684026 .00100371 .000856169
++     .000756196 .00112512 .00106858 .00112118 .00128134 .00140462 .00167539
++     .0020684 .00242379 .00203032 .001087 .000330579 4.47851e-05 2.18951e-06
++     3.48484e-08 1.73493e-10 0r225 2.4644e-11 4.08348e-10 5.00901e-09 4.96159e-08
++     3.99065e-07 2.61031e-06 1.39118e-05 6.05498e-05 .000215838 .000632434
++     .00153056 .00307922 .00519673 .00745409 .00926233 .0102464 .0104686 .0103132
++     .010201 .0103988 .0109963 .0119475 .013087 .0141266 .0146871 .0144049
++     .0130997 .0109054 .00824625 .00564353 .00349041 .00194633 .000973105
++     .00043218 .000168517 5.69937e-05 1.65379e-05 4.08049e-06 8.50211e-07 0
+diff --git a/tests/scripts/atomsites.log b/tests/scripts/atomsites.log
+index 4dbfd9a..dbd9ec2 100644
+--- a/tests/scripts/atomsites.log
++++ b/tests/scripts/atomsites.log
+@@ -1,4 +1,4 @@
+-Checked 110 materials: 264 sites expanding to 1800 positions
++Checked 110 materials: 264 sites expanding to 1802 positions
+ Al_sg225.ncmat (setting 225):
+   Al   (0, 0, 0) multiplicity 4
+ Al2O3_sg167_Corundum.ncmat (setting 167:h):
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 988ca7f..cb4187a 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -44,7 +44,7 @@ HfO2_sg14_HafniumOxide.ncmat: excluded (refined cell, positions and uij for rele
+ Ho2O3_sg206_HolmiumOxide.ncmat: excluded (uij added for release 5.0.0)
+ KBr_sg225_PotassiumBromide.ncmat: identical
+ KF_sg225_PotassiumFlouride.ncmat: identical
+-KOH_sg4_PotassiumHydroxide.ncmat: identical
++KOH_sg4_PotassiumHydroxide.ncmat: excluded (measured room temperature structure and uij for release 5.0.0)
+ K_sg229.ncmat: excluded (room temperature lattice parameter for release 5.0.0)
+ Kapton_C22H10N2O5.ncmat: identical
+ Kr_Gas_STP.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 86 compared files identical.
++All 85 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index 2b45337..84f74b2 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'KOH_sg4_PotassiumHydroxide.ncmat':
++    'measured room temperature structure and uij for release 5.0.0',
+     'PVC_C2H3Cl.ncmat':
+     'density of PVC without additives for release 5.0.0',
+     'Polystyrene_C8H8.ncmat':
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 9fbe324..4630966 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -243,10 +243,10 @@ Validating VDOS regularisation of stdlib::KOH_sg4_PotassiumHydroxide.ncmat / H:
+   density: [0.0036452, 0.003696298542595, 0.00374739708519, .., 2.77121622e-06, 1.38159921e-06, 0]
+ Validating VDOS regularisation of stdlib::KOH_sg4_PotassiumHydroxide.ncmat / O:
+   egrid [meV]: 2.9999 .. 413.9862 (10139 points)
+-  density: [0.0273127, 0.02772170158412, 0.02813070316825, .., 6.8737193091e-08, 3.4269159961e-08, 0]
++  density: [0.0273127, 0.02772170158412, 0.02813070316825, .., 6.873719309e-08, 3.426915996e-08, 0]
+ Validating VDOS regularisation of stdlib::KOH_sg4_PotassiumHydroxide.ncmat / K:
+   egrid [meV]: 2.9999 .. 413.9862 (10139 points)
+-  density: [0.0400678, 0.04072726524018, 0.04138673048037, .., 1.624851195e-11, 8.1007505557e-12, 0]
++  density: [0.0400678, 0.04072726524018, 0.04138673048037, .., 1.6248511949e-11, 8.1007505555e-12, 0]
+ Validating VDOS regularisation of stdlib::K_sg229.ncmat / K:
+   egrid [meV]: 0.6464 .. 9.9877777777778 (2082 points)
+   density: [0.00432642, 0.004414376864533, 0.004502333729066, .., 0.0021601718067, 5.345636737e-07, 0]

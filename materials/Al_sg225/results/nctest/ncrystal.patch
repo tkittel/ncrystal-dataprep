@@ -108,10 +108,10 @@ index a5d1e1e..a78460f 100644
 +     .386357 .362131 .337836 .313452 .289068 .261524 .233749 .20274 .16795 .125961
 +     .0770796 .0135243 0
 diff --git a/tests/scripts/cfgstr.log b/tests/scripts/cfgstr.log
-index b957f40..04a85b2 100644
+index 1adffe9..3dde7e2 100644
 --- a/tests/scripts/cfgstr.log
 +++ b/tests/scripts/cfgstr.log
-@@ -723,14 +723,14 @@ Caught expected NCBadInput('Syntax error - invalid value "warm" provided for par
+@@ -738,14 +738,14 @@ Caught expected NCBadInput('Syntax error - invalid value "warm" provided for par
  generateCfgStrDoc("print") output redirected OK
  cfgstr: data_name='stdlib::Al_sg225.ncmat' textdata_name='Al_sg225.ncmat' pars=[] vdoslux=3
  cfgstr+params: data_name='stdlib::Al_sg225.ncmat' textdata_name='Al_sg225.ncmat' pars=[['temp', 20.0], ['vdoslux', 5]] vdoslux=5
@@ -676,7 +676,7 @@ index 000087b..83f4914 100644
  CPP>  }
  CPP>}
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 16e2aa1..ef4cb19 100644
+index 9127ef4..bdae2f0 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -73,7 +73,7 @@ STDOUT># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
@@ -758,7 +758,7 @@ index 16e2aa1..ef4cb19 100644
  STDOUT>    2  -6   2  1     0.6104971554       0.67356405
  STDOUT>   -2   6  -2  1     0.6104971554       0.67356405
  STDOUT>    2  -6  -2  1     0.6104971554       0.67356405
-@@ -4206,7 +4210,7 @@ OUTFILE># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
+@@ -4211,7 +4215,7 @@ OUTFILE># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
  OUTFILE># orighdr : #
  OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 933K.
  OUTFILE># orighdr : #
@@ -767,7 +767,7 @@ index 16e2aa1..ef4cb19 100644
  OUTFILE># orighdr : #
  OUTFILE># orighdr : #    "Second edition. Interscience Publishers,
  OUTFILE># orighdr : #     New York, Cubic closest packed, ccp, structure"
-@@ -4216,12 +4220,12 @@ OUTFILE># orighdr : #    https://www.crystallography.net/cod/9008460.html
+@@ -4221,12 +4225,12 @@ OUTFILE># orighdr : #    https://www.crystallography.net/cod/9008460.html
  OUTFILE># orighdr : #
  OUTFILE># orighdr : # This crystal structure is also compatible with structure obtained from:
  OUTFILE># orighdr : #
@@ -786,7 +786,7 @@ index 16e2aa1..ef4cb19 100644
  OUTFILE>   -6   2  -2  1     0.6104971554       0.67356405
  OUTFILE>    6  -2  -2  1     0.6104971554       0.67356405
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index a536085..6bdae6b 100644
+index b9b5146..a552275 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -122,7 +122,7 @@ Space group setting preserved by laz: 225

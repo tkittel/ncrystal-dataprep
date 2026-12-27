@@ -1,0 +1,1096 @@
+diff --git a/data/C_sg194_pyrolytic_graphite.ncmat b/data/C_sg194_pyrolytic_graphite.ncmat
+index 2e14856..483b0ba 100644
+--- a/data/C_sg194_pyrolytic_graphite.ncmat
++++ b/data/C_sg194_pyrolytic_graphite.ncmat
+@@ -1,65 +1,99 @@
+ NCMAT v8
+ #
+-# Pyrolytic Graphite (HOPG if used as single crystal, suitable to model large
+-# mosaicity graphite monochromators or analysers).
++# Graphite (C, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0014675 in the AMCSD.
+-# Additional reference: Trucano P, Chen R, Nature, vol. 258, p. 136-137, 1975.
+-#                       https://www.crystallography.net/cod/9011577.html
++# Suitable for pyrolytic graphite and HOPG (e.g. monochromators, analysers
++# and filters, used as single crystals with large mosaicity) and, as a
++# powder, for polycrystalline graphite (e.g. nuclear graphite in reactors).
++# Real samples have stacking faults, turbostratic disorder and pores, which
++# are not modelled: pores in polycrystalline graphite add small angle
++# scattering at long wavelengths.
+ #
+-# The VDOS is the same as used to generate the scattering kernels shipped with
+-# the ENDF/B-VIII release (extracted from the file tsl-crystalline-graphite.leapr).
++# Structure converted from:
+ #
+-# With the addition of a VDOS curve in NCrystal v2.0.0 and atomic displacements
+-# based on VDOS in v2.6.0, the performance is in general very good. However, the
+-# resulting inelastic cross sections at long wavelengths seems to still be too
+-# low when comparing with (some) measurements, which one can speculate as being
+-# a sign that the incoherent approximation is not very good for this strongly
+-# coherently scattering material, and that there are strong coherent effects in
+-# single-phonon scattering. This might be solved in the future by adding support
+-# for coherent scattering kernels. The experimental data used for comparison was
+-# R.B.Walton, et al. (1960, EXFOR id 11359002) and P.A.Egelstaff (1957, EXFOR id
+-# 21149003). Additionally, part of the remaining discrepancy might also be
+-# attributed to density fluctuations in the experimentally studied materials,
+-# leading to a SANS contribution to the measured cross section at long
+-# wavelengths.
++#    "Structure of graphite by neutron diffraction"
++#    Trucano, P. and Chen, R. [Nature 258, 1975]
++#    DOI: https://dx.doi.org/10.1038/258136a0
++#    Crystallography Open Database entry 9011577
++#    https://www.crystallography.net/cod/9011577.html
+ #
+-# Finally here is "magic comment" which ensures that NCrystal will model this as
+-# an anisotropic layered crystal, rotated around the third lattice axis:
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9000046.html
++#    https://www.crystallography.net/cod/9008569.html
++#    https://www.materialsproject.org/materials/mp-48
++#
++# The VDOS curve is that of the crystalline graphite of the ENDF/B-VIII.0
++# thermal scattering library [1] (file tsl-crystalline-graphite.leapr). Its
++# harmonic heat capacity differs from the measured one [2] by -3.7% at 100K
++# and +0.8% at 300K, but by -33% at 20K and -17% at 42K, as its lowest phonons
++# (interlayer and bending modes) are too stiff. Its mean squared displacement
++# at 293K, 0.0059Aa^2, is 13% below the Ueq of [3] (0.0068Aa^2).
++#
++# The anisotropic displacements (uij) have the shape of those of the X-ray
++# charge density refinement at 293K with extinction corrections of Chen,
++# Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen and
++# Trucano [3] (U11 0.0030 and 0.0033Aa^2, U33 0.0140Aa^2, anisotropy 1.7).
++# Only the shape is used, the magnitudes follow from the VDOS curve. The
++# neutron refinement of the structure (Trucano and Chen) fixed U11.
++#
++# In graphite U33/U11 rises with temperature (2.8 at 20K, 6.3 at 300K and 8.2
++# at 1000K with the force model of Nicklow et al. [4], which follows their
++# measured phonons along c and the bending branch), while the file has one
++# shape: at the same msd, its U33 is 20% too high at 20K and 13% too low at
++# 1000K if the model is right.
++#
++# The magic comment below makes NCrystal treat single crystals of this
++# material as layered crystals, rotated around the c axis:
+ # NCRYSTALMATCFG[lcaxis=0,0,1]
+ #
++# References:
++#  [1]: Brown, D. A. et al., "ENDF/B-VIII.0: The 8th major release of the
++#       nuclear reaction data library", Nuclear Data Sheets 148 (2018) 1,
++#       https://doi.org/10.1016/j.nds.2018.02.001
++#  [2]: DeSorbo, W. and Tyler, W. W., "The specific heat of graphite from 13
++#       to 300K", Journal of Chemical Physics 21 (1953) 1660,
++#       https://doi.org/10.1063/1.1698640
++#  [3]: Chen, R. and Trucano, P., "Comparisons of atomic thermal motions for
++#       graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
++#       Acta Crystallographica A 34 (1978) 979,
++#       https://doi.org/10.1107/S0567739478002004
++#  [4]: Nicklow, R., Wakabayashi, N. and Smith, H. G., "Lattice dynamics of
++#       pyrolytic graphite", Physical Review B 5 (1972) 4951,
++#       https://doi.org/10.1103/PhysRevB.5.4951
++#
+ @CELL
+   lengths 2.464 !! 6.711
+   angles 90 90 120
+ @SPACEGROUP
+   194
+ @ATOMSITES
+-  C 0 0 1/4
+-  C 1/3 2/3 1/4
++  C 0 0 1/4 uij 0.003 0.003 0.014 0.0015 0 0
++  C 1/3 2/3 1/4 uij 0.0033 0.0033 0.014 0.00165 0 0
+ @DYNINFO
+   element C
+   fraction 1
+   type vdos
+-  vdos_egrid .001 .2
++  vdos_egrid 0.001 0.2
+   vdos_density .00309353 .00794698 .0141481 .0208237 .0283104 .0362997 .0423721
+-    .0495059 .056153 .0642826 .071264 .0806098 .0893965 .102372 .115595 .130668
+-    .152203 .179365 .219154 .273286 .218029 .200013 .190266 .184251 .182032
+-    .17833 .175926 .179949 .177758 .176972 .180969 .181485 .18296 .18523 .189594
+-    .192805 .19599 .196178 .202293 .205029 .207887 .214359 .215189 .219913
+-    .228341 .226387 .236094 .241831 .24696 .25506 .265063 .272429 .281992 .29391
+-    .311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931
+-    .174114 .163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915
+-    .285801 .326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167
+-    .45512 .428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238
+-    .379749 .382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139
+-    .37844 .385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231
+-    .137091 .133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644
+-    .129636 .127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012
+-    .0973327 .0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097
+-    .119976 .120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359
+-    .152492 .159142 .166635 .172798 .185415 .205184 .189264 .150803 .149006
+-    .148597 .152717 .154729 .151346 .155224 .156941 .157002 .155699 .161196
+-    .158282 .163972 .154623 .143037 .171981 .188703 .621008 .859091 .770705
+-    .753829 .806613 1 .959911 .637302 .531013 .476125 .43781 .417543 .400867
+-    .38582 .370983 .367645 .36121 .359361 .361592 .359231 .361276 .366002
+-    .369424 .380428 .397168 .420602 .450652 .505492 .711627 .926181 .384246 0
++     .0495059 .056153 .0642826 .071264 .0806098 .0893965 .102372 .115595 .130668
++     .152203 .179365 .219154 .273286 .218029 .200013 .190266 .184251 .182032
++     .17833 .175926 .179949 .177758 .176972 .180969 .181485 .18296 .18523 .189594
++     .192805 .19599 .196178 .202293 .205029 .207887 .214359 .215189 .219913
++     .228341 .226387 .236094 .241831 .24696 .25506 .265063 .272429 .281992 .29391
++     .311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931 .174114
++     .163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915 .285801
++     .326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167 .45512
++     .428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238 .379749
++     .382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139 .37844
++     .385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231 .137091
++     .133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644 .129636
++     .127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012 .0973327
++     .0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097 .119976
++     .120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359 .152492 .159142
++     .166635 .172798 .185415 .205184 .189264 .150803 .149006 .148597 .152717
++     .154729 .151346 .155224 .156941 .157002 .155699 .161196 .158282 .163972
++     .154623 .143037 .171981 .188703 .621008 .859091 .770705 .753829 .806613 1
++     .959911 .637302 .531013 .476125 .43781 .417543 .400867 .38582 .370983 .367645
++     .36121 .359361 .361592 .359231 .361276 .366002 .369424 .380428 .397168
++     .420602 .450652 .505492 .711627 .926181 .384246 0
+diff --git a/tests/scripts/mmccli.log b/tests/scripts/mmccli.log
+index 549dfb6..e72110a 100644
+--- a/tests/scripts/mmccli.log
++++ b/tests/scripts/mmccli.log
+@@ -600,8 +600,8 @@ separately as desired.
+     What:   100000 neutrons at a wavelength which is 99% of the Bragg threshold
+             of PG, uniformly illuminating a PG filled sphere whose diameter is 2
+             times the mean free path length between scatterings.
+-    Output: geomcfg="sphere;r=0.01175035"
+-            srccfg="circular;z=-0.01175035;r=0.01175035;wl=6.64389;n=1e5"
++    Output: geomcfg="sphere;r=0.0120051"
++            srccfg="circular;z=-0.0120051;r=0.0120051;wl=6.64389;n=1e5"
+ 
+ Full syntax
+ -----------
+@@ -1049,8 +1049,8 @@ separately as desired.
+     What:   100000 neutrons at a wavelength which is 99% of the Bragg threshold
+             of PG, uniformly illuminating a PG filled sphere whose diameter is 2
+             times the mean free path length between scatterings.
+-    Output: geomcfg="sphere;r=0.01175035"
+-            srccfg="circular;z=-0.01175035;r=0.01175035;wl=6.64389;n=1e5"
++    Output: geomcfg="sphere;r=0.0120051"
++            srccfg="circular;z=-0.0120051;r=0.0120051;wl=6.64389;n=1e5"
+ 
+ Full syntax
+ -----------
+diff --git a/tests/scripts/mmcscenario.log b/tests/scripts/mmcscenario.log
+index 39bb2cd..fd39308 100644
+--- a/tests/scripts/mmcscenario.log
++++ b/tests/scripts/mmcscenario.log
+@@ -481,6 +481,6 @@ Testing scenario: "gasmix::air/0.9relhumidity" + "1.8Aa on 10cm slab"
+   override_n set => Appending ";n=2e5" to src_cfg
+ 
+ Testing scenario: "C_sg194_pyrolytic_graphite.ncmat" + "0.99BT on 2mfp 1e5 times"
+-  decoded geomcfg="sphere;r=0.01175035"
+-  decoded srccfg="circular;z=-0.01175035;r=0.01175035;wl=6.64389;n=1e5"
++  decoded geomcfg="sphere;r=0.0120051"
++  decoded srccfg="circular;z=-0.0120051;r=0.0120051;wl=6.64389;n=1e5"
+   override_n set => Appending ";n=2e5" to src_cfg
+diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
+index 87ac924..ef1820a 100644
+--- a/tests/scripts/ncmat2hkl.log
++++ b/tests/scripts/ncmat2hkl.log
+@@ -3448,34 +3448,68 @@ OUTFILE># orighdr : (note the ncrystalmatcfg statement is disabled in this
+ OUTFILE># orighdr :  reproduction by adding "<disable>" around it)
+ OUTFILE># orighdr :
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Pyrolytic Graphite (HOPG if used as single crystal, suitable to model large
+-OUTFILE># orighdr : # mosaicity graphite monochromators or analysers).
++OUTFILE># orighdr : # Graphite (C, hexagonal, SG-194 / P6_3/mmc)
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Crystal structure was converted from the cif file of the entry 0014675 in the AMCSD.
+-OUTFILE># orighdr : # Additional reference: Trucano P, Chen R, Nature, vol. 258, p. 136-137, 1975.
+-OUTFILE># orighdr : #                       https://www.crystallography.net/cod/9011577.html
++OUTFILE># orighdr : # Suitable for pyrolytic graphite and HOPG (e.g. monochromators, analysers
++OUTFILE># orighdr : # and filters, used as single crystals with large mosaicity) and, as a
++OUTFILE># orighdr : # powder, for polycrystalline graphite (e.g. nuclear graphite in reactors).
++OUTFILE># orighdr : # Real samples have stacking faults, turbostratic disorder and pores, which
++OUTFILE># orighdr : # are not modelled: pores in polycrystalline graphite add small angle
++OUTFILE># orighdr : # scattering at long wavelengths.
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # The VDOS is the same as used to generate the scattering kernels shipped with
+-OUTFILE># orighdr : # the ENDF/B-VIII release (extracted from the file tsl-crystalline-graphite.leapr).
++OUTFILE># orighdr : # Structure converted from:
++OUTFILE># orighdr : #
++OUTFILE># orighdr : #    "Structure of graphite by neutron diffraction"
++OUTFILE># orighdr : #    Trucano, P. and Chen, R. [Nature 258, 1975]
++OUTFILE># orighdr : #    DOI: https://dx.doi.org/10.1038/258136a0
++OUTFILE># orighdr : #    Crystallography Open Database entry 9011577
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9011577.html
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # This crystal structure is also compatible with structure obtained from:
++OUTFILE># orighdr : #
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9000046.html
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9008569.html
++OUTFILE># orighdr : #    https://www.materialsproject.org/materials/mp-48
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # The VDOS curve is that of the crystalline graphite of the ENDF/B-VIII.0
++OUTFILE># orighdr : # thermal scattering library [1] (file tsl-crystalline-graphite.leapr). Its
++OUTFILE># orighdr : # harmonic heat capacity differs from the measured one [2] by -3.7% at 100K
++OUTFILE># orighdr : # and +0.8% at 300K, but by -33% at 20K and -17% at 42K, as its lowest phonons
++OUTFILE># orighdr : # (interlayer and bending modes) are too stiff. Its mean squared displacement
++OUTFILE># orighdr : # at 293K, 0.0059Aa^2, is 13% below the Ueq of [3] (0.0068Aa^2).
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # With the addition of a VDOS curve in NCrystal v2.0.0 and atomic displacements
+-OUTFILE># orighdr : # based on VDOS in v2.6.0, the performance is in general very good. However, the
+-OUTFILE># orighdr : # resulting inelastic cross sections at long wavelengths seems to still be too
+-OUTFILE># orighdr : # low when comparing with (some) measurements, which one can speculate as being
+-OUTFILE># orighdr : # a sign that the incoherent approximation is not very good for this strongly
+-OUTFILE># orighdr : # coherently scattering material, and that there are strong coherent effects in
+-OUTFILE># orighdr : # single-phonon scattering. This might be solved in the future by adding support
+-OUTFILE># orighdr : # for coherent scattering kernels. The experimental data used for comparison was
+-OUTFILE># orighdr : # R.B.Walton, et al. (1960, EXFOR id 11359002) and P.A.Egelstaff (1957, EXFOR id
+-OUTFILE># orighdr : # 21149003). Additionally, part of the remaining discrepancy might also be
+-OUTFILE># orighdr : # attributed to density fluctuations in the experimentally studied materials,
+-OUTFILE># orighdr : # leading to a SANS contribution to the measured cross section at long
+-OUTFILE># orighdr : # wavelengths.
++OUTFILE># orighdr : # The anisotropic displacements (uij) have the shape of those of the X-ray
++OUTFILE># orighdr : # charge density refinement at 293K with extinction corrections of Chen,
++OUTFILE># orighdr : # Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen and
++OUTFILE># orighdr : # Trucano [3] (U11 0.0030 and 0.0033Aa^2, U33 0.0140Aa^2, anisotropy 1.7).
++OUTFILE># orighdr : # Only the shape is used, the magnitudes follow from the VDOS curve. The
++OUTFILE># orighdr : # neutron refinement of the structure (Trucano and Chen) fixed U11.
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Finally here is "magic comment" which ensures that NCrystal will model this as
+-OUTFILE># orighdr : # an anisotropic layered crystal, rotated around the third lattice axis:
++OUTFILE># orighdr : # In graphite U33/U11 rises with temperature (2.8 at 20K, 6.3 at 300K and 8.2
++OUTFILE># orighdr : # at 1000K with the force model of Nicklow et al. [4], which follows their
++OUTFILE># orighdr : # measured phonons along c and the bending branch), while the file has one
++OUTFILE># orighdr : # shape: at the same msd, its U33 is 20% too high at 20K and 13% too low at
++OUTFILE># orighdr : # 1000K if the model is right.
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # The magic comment below makes NCrystal treat single crystals of this
++OUTFILE># orighdr : # material as layered crystals, rotated around the c axis:
+ OUTFILE># orighdr : # NCRYSTAL<disable>MATCFG[lcaxis=0,0,1]
+ OUTFILE># orighdr : #
++OUTFILE># orighdr : # References:
++OUTFILE># orighdr : #  [1]: Brown, D. A. et al., "ENDF/B-VIII.0: The 8th major release of the
++OUTFILE># orighdr : #       nuclear reaction data library", Nuclear Data Sheets 148 (2018) 1,
++OUTFILE># orighdr : #       https://doi.org/10.1016/j.nds.2018.02.001
++OUTFILE># orighdr : #  [2]: DeSorbo, W. and Tyler, W. W., "The specific heat of graphite from 13
++OUTFILE># orighdr : #       to 300K", Journal of Chemical Physics 21 (1953) 1660,
++OUTFILE># orighdr : #       https://doi.org/10.1063/1.1698640
++OUTFILE># orighdr : #  [3]: Chen, R. and Trucano, P., "Comparisons of atomic thermal motions for
++OUTFILE># orighdr : #       graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
++OUTFILE># orighdr : #       Acta Crystallographica A 34 (1978) 979,
++OUTFILE># orighdr : #       https://doi.org/10.1107/S0567739478002004
++OUTFILE># orighdr : #  [4]: Nicklow, R., Wakabayashi, N. and Smith, H. G., "Lattice dynamics of
++OUTFILE># orighdr : #       pyrolytic graphite", Physical Review B 5 (1972) 4951,
++OUTFILE># orighdr : #       https://doi.org/10.1103/PhysRevB.5.4951
++OUTFILE># orighdr : #
+ OUTFILE>#
+ OUTFILE>#
+ OUTFILE># ncrystal_embedded_cfg : NCRYSTALMATCFG[lcaxis=0,0,1]
+@@ -3500,45 +3534,11 @@ OUTFILE># average_mass 12.011036903187 [average atomic g/mol]
+ OUTFILE>#
+ OUTFILE># sigma_coh 5.5504799463874 [barn/atom]
+ OUTFILE># sigma_inc 0.001 [barn/atom]
+-OUTFILE># sigma_abs 0.0035 [barn/atom]
+-OUTFILE>#
+-OUTFILE># formula C
+-OUTFILE># nformula_per_unitcell 4
+-OUTFILE># debye_temperature 859.8915079053 [kelvin, weighted by sigma_b]
+-OUTFILE>#
+-OUTFILE># column_h  1
+-OUTFILE># column_k  2
+-OUTFILE># column_l  3
+-OUTFILE># column_j  4  multiplicity
+-OUTFILE># column_d  5  [d-spacing in Aa]
+-OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
+-OUTFILE># unit_F2 barn
+-OUTFILE>#
+-OUTFILE>#   h   k   l  j                d               F2
+-OUTFILE>    0   0   2  2           3.3555      6.923239089
+-OUTFILE>    1   0   0  6      2.133886595      0.419793938
+-OUTFILE>    1   0   1 12      2.033560847      1.252923589
+-OUTFILE>    1   0   2 12      1.800625813     0.4112489824
+-OUTFILE>    0   0   4  2          1.67775      6.509016166
+-OUTFILE>    1   0   3 12      1.544052143      1.202435896
+-OUTFILE>    1   0   4 12      1.318907779     0.3866436273
+-OUTFILE>    2  -1   0  6            1.232      6.067183408
+-OUTFILE>    2  -1   2 12      1.156511704      5.943685166
+-OUTFILE>    1   0   5 12       1.13613966      1.107481873
+-OUTFILE>    0   0   6  2           1.1185       5.87298264
+-OUTFILE>    2   0   0  6      1.066943297     0.3603982139
+-OUTFILE>    2   0   1 12      1.053709621      1.075650177
+-OUTFILE>    2   0   2 12      1.016780424     0.3530622653
+-OUTFILE>    2  -1   4 12     0.9930250321      5.588069736
+-OUTFILE>    1   0   6 12     0.9906594411     0.3488624476
+-OUTFILE>    2   0   3 12     0.9630158454      1.032305877
+-OUTFILE>    2   0   4 12     0.9003129067      0.331938268
+-OUTFILE>    1   0   7 12     0.8745073809     0.9789233028
+-OUTFILE>   <<<SNIPPED 1287 LINES, MD5=55ac1ffad948b8e70a006da5f32ac51e>>>
+-OUTFILE>   11  -1  28 24     0.1547003517   0.000443935551
+-OUTFILE>    4  -2  42 12     0.1546670723  0.0004420908172
+-OUTFILE>   15  -3   4 24     0.1545573861  0.0004360565124
+-OUTFILE>   15  -6  14 24      0.154476888  0.0004316723956
++OUTFILE><<<SNIPPED 1898 LINES, MD5=dcbb4e5f836d2b8af0bce25c7ca04d89>>>
++OUTFILE>   23 -10   2 24     0.1067738504  0.0005509462713
++OUTFILE>   22  -5   2 24     0.1067738504  0.0005509462713
++OUTFILE>   23 -10   4 24     0.1066120485  0.0004847701177
++OUTFILE>   22  -5   4 24     0.1066120485  0.0004847701177
+ ================================================================================================================================
+ 
+ ====================================================================================================
+@@ -3550,7 +3550,7 @@ OUTFILE>   15  -6  14 24      0.154476888  0.0004316723956
+ ====================================================================================================
+ 
+ 
+-NCrystal: Normalising provided HKL list with 1310 entries
++NCrystal: Normalising provided HKL list with 1887 entries
+ ----------------------------------------------------------------------------------------------------
+ ------------------------------------   NCrystal Material Info   ------------------------------------
+ ----------------------------------------------------------------------------------------------------
+@@ -3589,26 +3589,26 @@ Dynamic info for C (100%):
+ ----------------------------------------------------------------------------------------------------
+ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+-HKL planes (d_lower = 0.154477 Aa, d_upper = inf Aa):
++HKL planes (d_lower = 0.106612 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   2     3.3555    2     6.92324     (0,0,2)
+-  1   0   0    2.13389    6    0.419794     (1,0,0) (1,-1,0) (0,1,0)
+-  1   0   1    2.03356   12     1.25292     (1,0,1) (1,0,-1) (1,-1,1) (1,-1,-1) (0,1,1) (0,1,-1)
+-  1   0   2    1.80063   12    0.411249     (1,0,2) (1,0,-2) (1,-1,2) (1,-1,-2) (0,1,2) (0,1,-2)
+-  0   0   4    1.67775    2     6.50902     (0,0,4)
+-  1   0   3    1.54405   12     1.20244     (1,0,3) (1,0,-3) (1,-1,3) (1,-1,-3) (0,1,3) (0,1,-3)
+-  1   0   4    1.31891   12    0.386644     (1,0,4) (1,0,-4) (1,-1,4) (1,-1,-4) (0,1,4) (0,1,-4)
+-  2  -1   0      1.232    6     6.06718     (2,-1,0) (1,1,0) (1,-2,0)
+-  2  -1   2    1.15651   12     5.94369     (2,-1,2) (2,-1,-2) (1,1,2) (1,1,-2) (1,-2,2) (1,-2,-2)
+-  1   0   5    1.13614   12     1.10748     (1,0,5) (1,0,-5) (1,-1,5) (1,-1,-5) (0,1,5) (0,1,-5)
+-  0   0   6     1.1185    2     5.87298     (0,0,6)
+-  2   0   0    1.06694    6    0.360398     (2,0,0) (2,-2,0) (0,2,0)
+-  2   0   1    1.05371   12     1.07565     (2,0,1) (2,0,-1) (2,-2,1) (2,-2,-1) (0,2,1) (0,2,-1)
+- <<<SNIPPED 1293 LINES, MD5=8491dc8217dc373f6d7a6e4b398ee5e5>>>
+- 11  -1  28     0.1547   24 0.000443936     (11,-1,28) (11,-1,-28) (11,-10,28) (11,-10,-28) (10,1,28) (10,1,-28) (10,-11,28) (10,-11,-28) (1,10,28) (1,10,-28) (1,-11,28) (1,-11,-28)
+-  4  -2  42   0.154667   12 0.000442091     (4,-2,42) (4,-2,-42) (2,2,42) (2,2,-42) (2,-4,42) (2,-4,-42)
+- 15  -3   4   0.154557   24 0.000436057     (15,-3,4) (15,-3,-4) (15,-12,4) (15,-12,-4) (12,3,4) (12,3,-4) (12,-15,4) (12,-15,-4) (3,12,4) (3,12,-4) (3,-15,4) (3,-15,-4)
+- 15  -6  14   0.154477   24 0.000431672     (15,-6,14) (15,-6,-14) (15,-9,14) (15,-9,-14) (9,6,14) (9,6,-14) (9,-15,14) (9,-15,-14) (6,9,14) (6,9,-14) (6,-15,14) (6,-15,-14)
++  0   0   2     3.3555    2     6.77264     (0,0,2)
++  1   0   0    2.13389    6    0.432372     (1,0,0) (1,-1,0) (0,1,0)
++  1   0   1    2.03356   12     1.27961     (1,0,1) (1,0,-1) (1,-1,1) (1,-1,-1) (0,1,1) (0,1,-1)
++  1   0   2    1.80063   12    0.413577     (1,0,2) (1,0,-2) (1,-1,2) (1,-1,-2) (0,1,2) (0,1,-2)
++  0   0   4    1.67775    2     5.96089     (0,0,4)
++  1   0   3    1.54405   12     1.17668     (1,0,3) (1,0,-3) (1,-1,3) (1,-1,-3) (0,1,3) (0,1,-3)
++  1   0   4    1.31891   12    0.361949     (1,0,4) (1,0,-4) (1,-1,4) (1,-1,-4) (0,1,4) (0,1,-4)
++  2  -1   0      1.232    6     6.58285     (2,-1,0) (1,1,0) (1,-2,0)
++  2  -1   2    1.15651   12     6.30857     (2,-1,2) (2,-1,-2) (1,1,2) (1,1,-2) (1,-2,2) (1,-2,-2)
++  1   0   5    1.13614   12    0.994991     (1,0,5) (1,0,-5) (1,-1,5) (1,-1,-5) (0,1,5) (0,1,-5)
++  0   0   6     1.1185    2     4.81837     (0,0,6)
++  2   0   0    1.06694    6    0.405566     (2,0,0) (2,-2,0) (0,2,0)
++  2   0   1    1.05371   12     1.18915     (2,0,1) (2,0,-1) (2,-2,1) (2,-2,-1) (0,2,1) (0,2,-1)
++ <<<SNIPPED 1870 LINES, MD5=9f86d9146557c07156fa48f5a49548cd>>>
++ 23 -10   2   0.106774   24 0.000550946     (23,-10,2) (23,-10,-2) (23,-13,2) (23,-13,-2) (13,10,2) (13,10,-2) (13,-23,2) (13,-23,-2) (10,13,2) (10,13,-2) (10,-23,2) (10,-23,-2)
++ 22  -5   2   0.106774   24 0.000550946     (22,-5,2) (22,-5,-2) (22,-17,2) (22,-17,-2) (17,5,2) (17,5,-2) (17,-22,2) (17,-22,-2) (5,17,2) (5,17,-2) (5,-22,2) (5,-22,-2)
++ 23 -10   4   0.106612   24  0.00048477     (23,-10,4) (23,-10,-4) (23,-13,4) (23,-13,-4) (13,10,4) (13,10,-4) (13,-23,4) (13,-23,-4) (10,13,4) (10,13,-4) (10,-23,4) (10,-23,-4)
++ 22  -5   4   0.106612   24  0.00048477     (22,-5,4) (22,-5,-4) (22,-17,4) (22,-17,-4) (17,5,4) (17,5,-4) (17,-22,4) (17,-22,-4) (5,17,4) (5,17,-4) (5,-22,4) (5,-22,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -3620,11 +3620,11 @@ HKL planes (d_lower = 0.154477 Aa, d_upper = inf Aa):
+ ====================================================================================================
+ 
+ 
+-PowderBragg(nplanes=1232;2dmax=6.711Aa;max_contrib=7.41279barn)
++PowderBragg(nplanes=1707;2dmax=6.711Aa;max_contrib=7.25154barn)
+ XS max-abs-diff converted laz vs. original < 1e-07?: yes
+ ProcComposition(2 components, oriented)
+    |-- LCBragg(nplanesets=129;dmin=0.400386Aa;dmax=3.3555Aa;mos=0.174533radians;lcaxis=(0,0,1))
+-   \-- PowderBragg(nplanes=1103;2dmax=0.797782Aa;max_contrib=0.349301barn)
++   \-- PowderBragg(nplanes=1578;2dmax=0.797782Aa;max_contrib=0.504017barn)
+ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
+ 
+ ====================================================================================================
+@@ -3652,34 +3652,68 @@ OUTFILE># orighdr : (note the ncrystalmatcfg statement is disabled in this
+ OUTFILE># orighdr :  reproduction by adding "<disable>" around it)
+ OUTFILE># orighdr :
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Pyrolytic Graphite (HOPG if used as single crystal, suitable to model large
+-OUTFILE># orighdr : # mosaicity graphite monochromators or analysers).
++OUTFILE># orighdr : # Graphite (C, hexagonal, SG-194 / P6_3/mmc)
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Crystal structure was converted from the cif file of the entry 0014675 in the AMCSD.
+-OUTFILE># orighdr : # Additional reference: Trucano P, Chen R, Nature, vol. 258, p. 136-137, 1975.
+-OUTFILE># orighdr : #                       https://www.crystallography.net/cod/9011577.html
++OUTFILE># orighdr : # Suitable for pyrolytic graphite and HOPG (e.g. monochromators, analysers
++OUTFILE># orighdr : # and filters, used as single crystals with large mosaicity) and, as a
++OUTFILE># orighdr : # powder, for polycrystalline graphite (e.g. nuclear graphite in reactors).
++OUTFILE># orighdr : # Real samples have stacking faults, turbostratic disorder and pores, which
++OUTFILE># orighdr : # are not modelled: pores in polycrystalline graphite add small angle
++OUTFILE># orighdr : # scattering at long wavelengths.
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # The VDOS is the same as used to generate the scattering kernels shipped with
+-OUTFILE># orighdr : # the ENDF/B-VIII release (extracted from the file tsl-crystalline-graphite.leapr).
++OUTFILE># orighdr : # Structure converted from:
++OUTFILE># orighdr : #
++OUTFILE># orighdr : #    "Structure of graphite by neutron diffraction"
++OUTFILE># orighdr : #    Trucano, P. and Chen, R. [Nature 258, 1975]
++OUTFILE># orighdr : #    DOI: https://dx.doi.org/10.1038/258136a0
++OUTFILE># orighdr : #    Crystallography Open Database entry 9011577
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9011577.html
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # This crystal structure is also compatible with structure obtained from:
++OUTFILE># orighdr : #
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9000046.html
++OUTFILE># orighdr : #    https://www.crystallography.net/cod/9008569.html
++OUTFILE># orighdr : #    https://www.materialsproject.org/materials/mp-48
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # The VDOS curve is that of the crystalline graphite of the ENDF/B-VIII.0
++OUTFILE># orighdr : # thermal scattering library [1] (file tsl-crystalline-graphite.leapr). Its
++OUTFILE># orighdr : # harmonic heat capacity differs from the measured one [2] by -3.7% at 100K
++OUTFILE># orighdr : # and +0.8% at 300K, but by -33% at 20K and -17% at 42K, as its lowest phonons
++OUTFILE># orighdr : # (interlayer and bending modes) are too stiff. Its mean squared displacement
++OUTFILE># orighdr : # at 293K, 0.0059Aa^2, is 13% below the Ueq of [3] (0.0068Aa^2).
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # With the addition of a VDOS curve in NCrystal v2.0.0 and atomic displacements
+-OUTFILE># orighdr : # based on VDOS in v2.6.0, the performance is in general very good. However, the
+-OUTFILE># orighdr : # resulting inelastic cross sections at long wavelengths seems to still be too
+-OUTFILE># orighdr : # low when comparing with (some) measurements, which one can speculate as being
+-OUTFILE># orighdr : # a sign that the incoherent approximation is not very good for this strongly
+-OUTFILE># orighdr : # coherently scattering material, and that there are strong coherent effects in
+-OUTFILE># orighdr : # single-phonon scattering. This might be solved in the future by adding support
+-OUTFILE># orighdr : # for coherent scattering kernels. The experimental data used for comparison was
+-OUTFILE># orighdr : # R.B.Walton, et al. (1960, EXFOR id 11359002) and P.A.Egelstaff (1957, EXFOR id
+-OUTFILE># orighdr : # 21149003). Additionally, part of the remaining discrepancy might also be
+-OUTFILE># orighdr : # attributed to density fluctuations in the experimentally studied materials,
+-OUTFILE># orighdr : # leading to a SANS contribution to the measured cross section at long
+-OUTFILE># orighdr : # wavelengths.
++OUTFILE># orighdr : # The anisotropic displacements (uij) have the shape of those of the X-ray
++OUTFILE># orighdr : # charge density refinement at 293K with extinction corrections of Chen,
++OUTFILE># orighdr : # Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen and
++OUTFILE># orighdr : # Trucano [3] (U11 0.0030 and 0.0033Aa^2, U33 0.0140Aa^2, anisotropy 1.7).
++OUTFILE># orighdr : # Only the shape is used, the magnitudes follow from the VDOS curve. The
++OUTFILE># orighdr : # neutron refinement of the structure (Trucano and Chen) fixed U11.
+ OUTFILE># orighdr : #
+-OUTFILE># orighdr : # Finally here is "magic comment" which ensures that NCrystal will model this as
+-OUTFILE># orighdr : # an anisotropic layered crystal, rotated around the third lattice axis:
++OUTFILE># orighdr : # In graphite U33/U11 rises with temperature (2.8 at 20K, 6.3 at 300K and 8.2
++OUTFILE># orighdr : # at 1000K with the force model of Nicklow et al. [4], which follows their
++OUTFILE># orighdr : # measured phonons along c and the bending branch), while the file has one
++OUTFILE># orighdr : # shape: at the same msd, its U33 is 20% too high at 20K and 13% too low at
++OUTFILE># orighdr : # 1000K if the model is right.
++OUTFILE># orighdr : #
++OUTFILE># orighdr : # The magic comment below makes NCrystal treat single crystals of this
++OUTFILE># orighdr : # material as layered crystals, rotated around the c axis:
+ OUTFILE># orighdr : # NCRYSTAL<disable>MATCFG[lcaxis=0,0,1]
+ OUTFILE># orighdr : #
++OUTFILE># orighdr : # References:
++OUTFILE># orighdr : #  [1]: Brown, D. A. et al., "ENDF/B-VIII.0: The 8th major release of the
++OUTFILE># orighdr : #       nuclear reaction data library", Nuclear Data Sheets 148 (2018) 1,
++OUTFILE># orighdr : #       https://doi.org/10.1016/j.nds.2018.02.001
++OUTFILE># orighdr : #  [2]: DeSorbo, W. and Tyler, W. W., "The specific heat of graphite from 13
++OUTFILE># orighdr : #       to 300K", Journal of Chemical Physics 21 (1953) 1660,
++OUTFILE># orighdr : #       https://doi.org/10.1063/1.1698640
++OUTFILE># orighdr : #  [3]: Chen, R. and Trucano, P., "Comparisons of atomic thermal motions for
++OUTFILE># orighdr : #       graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
++OUTFILE># orighdr : #       Acta Crystallographica A 34 (1978) 979,
++OUTFILE># orighdr : #       https://doi.org/10.1107/S0567739478002004
++OUTFILE># orighdr : #  [4]: Nicklow, R., Wakabayashi, N. and Smith, H. G., "Lattice dynamics of
++OUTFILE># orighdr : #       pyrolytic graphite", Physical Review B 5 (1972) 4951,
++OUTFILE># orighdr : #       https://doi.org/10.1103/PhysRevB.5.4951
++OUTFILE># orighdr : #
+ OUTFILE>#
+ OUTFILE>#
+ OUTFILE># ncrystal_embedded_cfg : NCRYSTALMATCFG[lcaxis=0,0,1]
+@@ -3704,45 +3738,11 @@ OUTFILE># average_mass 12.011036903187 [average atomic g/mol]
+ OUTFILE>#
+ OUTFILE># sigma_coh 5.5504799463874 [barn/atom]
+ OUTFILE># sigma_inc 0.001 [barn/atom]
+-OUTFILE># sigma_abs 0.0035 [barn/atom]
+-OUTFILE>#
+-OUTFILE># formula C
+-OUTFILE># nformula_per_unitcell 4
+-OUTFILE># debye_temperature 859.8915079053 [kelvin, weighted by sigma_b]
+-OUTFILE>#
+-OUTFILE># column_h  1
+-OUTFILE># column_k  2
+-OUTFILE># column_l  3
+-OUTFILE># column_j  4  multiplicity
+-OUTFILE># column_d  5  [d-spacing in Aa]
+-OUTFILE># column_F2 6  [norm of scattering factor |F|^2 in barn]
+-OUTFILE># unit_F2 barn
+-OUTFILE>#
+-OUTFILE>#   h   k   l  j                d               F2
+-OUTFILE>    0   0   2  1           3.3555      6.923239089
+-OUTFILE>    0   0  -2  1           3.3555      6.923239089
+-OUTFILE>    1   0   0  1      2.133886595      0.419793938
+-OUTFILE>   -1   0   0  1      2.133886595      0.419793938
+-OUTFILE>    1  -1   0  1      2.133886595      0.419793938
+-OUTFILE>   -1   1   0  1      2.133886595      0.419793938
+-OUTFILE>    0   1   0  1      2.133886595      0.419793938
+-OUTFILE>    0  -1   0  1      2.133886595      0.419793938
+-OUTFILE>    1   0   1  1      2.033560847      1.252923589
+-OUTFILE>   -1   0  -1  1      2.033560847      1.252923589
+-OUTFILE>    1   0  -1  1      2.033560847      1.252923589
+-OUTFILE>   -1   0   1  1      2.033560847      1.252923589
+-OUTFILE>    1  -1   1  1      2.033560847      1.252923589
+-OUTFILE>   -1   1  -1  1      2.033560847      1.252923589
+-OUTFILE>    1  -1  -1  1      2.033560847      1.252923589
+-OUTFILE>   -1   1   1  1      2.033560847      1.252923589
+-OUTFILE>    0   1   1  1      2.033560847      1.252923589
+-OUTFILE>    0  -1  -1  1      2.033560847      1.252923589
+-OUTFILE>    0   1  -1  1      2.033560847      1.252923589
+-OUTFILE>    <<<SNIPPED 25033 LINES, MD5=ba8cf90eb8c664e15c1b77785638b8a2>>>
+-OUTFILE>    6 -15  14  1      0.154476888  0.0004316723956
+-OUTFILE>   -6  15 -14  1      0.154476888  0.0004316723956
+-OUTFILE>    6 -15 -14  1      0.154476888  0.0004316723956
+-OUTFILE>   -6  15  14  1      0.154476888  0.0004316723956
++OUTFILE><<<SNIPPED 38015 LINES, MD5=a26e17d4bcb85f4e954e700dae285973>>>
++OUTFILE>    5 -22   4  1     0.1066120485  0.0004847701177
++OUTFILE>   -5  22  -4  1     0.1066120485  0.0004847701177
++OUTFILE>    5 -22  -4  1     0.1066120485  0.0004847701177
++OUTFILE>   -5  22   4  1     0.1066120485  0.0004847701177
+ ================================================================================================================================
+ 
+ ====================================================================================================
+@@ -3754,7 +3754,7 @@ OUTFILE>   -6  15  14  1      0.154476888  0.0004316723956
+ ====================================================================================================
+ 
+ 
+-NCrystal: Trimming and normalising provided HKL list from 25056 to 1310 entries
++NCrystal: Trimming and normalising provided HKL list from 38004 to 1887 entries
+ ----------------------------------------------------------------------------------------------------
+ ------------------------------------   NCrystal Material Info   ------------------------------------
+ ----------------------------------------------------------------------------------------------------
+@@ -3793,26 +3793,26 @@ Dynamic info for C (100%):
+ ----------------------------------------------------------------------------------------------------
+ HKL info type: SymEqvGroup
+ ----------------------------------------------------------------------------------------------------
+-HKL planes (d_lower = 0.154477 Aa, d_upper = inf Aa):
++HKL planes (d_lower = 0.106612 Aa, d_upper = inf Aa):
+   H   K   L  d_hkl[Aa] Mult. FSquared[barn] Expanded-HKL-list (+sign flips)
+-  0   0   2     3.3555    2     6.92324     (0,0,2)
+-  1   0   0    2.13389    6    0.419794     (1,0,0) (1,-1,0) (0,1,0)
+-  1   0   1    2.03356   12     1.25292     (1,0,1) (1,0,-1) (1,-1,1) (1,-1,-1) (0,1,1) (0,1,-1)
+-  1   0   2    1.80063   12    0.411249     (1,0,2) (1,0,-2) (1,-1,2) (1,-1,-2) (0,1,2) (0,1,-2)
+-  0   0   4    1.67775    2     6.50902     (0,0,4)
+-  1   0   3    1.54405   12     1.20244     (1,0,3) (1,0,-3) (1,-1,3) (1,-1,-3) (0,1,3) (0,1,-3)
+-  1   0   4    1.31891   12    0.386644     (1,0,4) (1,0,-4) (1,-1,4) (1,-1,-4) (0,1,4) (0,1,-4)
+-  2  -1   0      1.232    6     6.06718     (2,-1,0) (1,1,0) (1,-2,0)
+-  2  -1   2    1.15651   12     5.94369     (2,-1,2) (2,-1,-2) (1,1,2) (1,1,-2) (1,-2,2) (1,-2,-2)
+-  1   0   5    1.13614   12     1.10748     (1,0,5) (1,0,-5) (1,-1,5) (1,-1,-5) (0,1,5) (0,1,-5)
+-  0   0   6     1.1185    2     5.87298     (0,0,6)
+-  2   0   0    1.06694    6    0.360398     (2,0,0) (2,-2,0) (0,2,0)
+-  2   0   1    1.05371   12     1.07565     (2,0,1) (2,0,-1) (2,-2,1) (2,-2,-1) (0,2,1) (0,2,-1)
+- <<<SNIPPED 1293 LINES, MD5=8491dc8217dc373f6d7a6e4b398ee5e5>>>
+- 11  -1  28     0.1547   24 0.000443936     (11,-1,28) (11,-1,-28) (11,-10,28) (11,-10,-28) (10,1,28) (10,1,-28) (10,-11,28) (10,-11,-28) (1,10,28) (1,10,-28) (1,-11,28) (1,-11,-28)
+-  4  -2  42   0.154667   12 0.000442091     (4,-2,42) (4,-2,-42) (2,2,42) (2,2,-42) (2,-4,42) (2,-4,-42)
+- 15  -3   4   0.154557   24 0.000436057     (15,-3,4) (15,-3,-4) (15,-12,4) (15,-12,-4) (12,3,4) (12,3,-4) (12,-15,4) (12,-15,-4) (3,12,4) (3,12,-4) (3,-15,4) (3,-15,-4)
+- 15  -6  14   0.154477   24 0.000431672     (15,-6,14) (15,-6,-14) (15,-9,14) (15,-9,-14) (9,6,14) (9,6,-14) (9,-15,14) (9,-15,-14) (6,9,14) (6,9,-14) (6,-15,14) (6,-15,-14)
++  0   0   2     3.3555    2     6.77264     (0,0,2)
++  1   0   0    2.13389    6    0.432372     (1,0,0) (1,-1,0) (0,1,0)
++  1   0   1    2.03356   12     1.27961     (1,0,1) (1,0,-1) (1,-1,1) (1,-1,-1) (0,1,1) (0,1,-1)
++  1   0   2    1.80063   12    0.413577     (1,0,2) (1,0,-2) (1,-1,2) (1,-1,-2) (0,1,2) (0,1,-2)
++  0   0   4    1.67775    2     5.96089     (0,0,4)
++  1   0   3    1.54405   12     1.17668     (1,0,3) (1,0,-3) (1,-1,3) (1,-1,-3) (0,1,3) (0,1,-3)
++  1   0   4    1.31891   12    0.361949     (1,0,4) (1,0,-4) (1,-1,4) (1,-1,-4) (0,1,4) (0,1,-4)
++  2  -1   0      1.232    6     6.58285     (2,-1,0) (1,1,0) (1,-2,0)
++  2  -1   2    1.15651   12     6.30857     (2,-1,2) (2,-1,-2) (1,1,2) (1,1,-2) (1,-2,2) (1,-2,-2)
++  1   0   5    1.13614   12    0.994991     (1,0,5) (1,0,-5) (1,-1,5) (1,-1,-5) (0,1,5) (0,1,-5)
++  0   0   6     1.1185    2     4.81837     (0,0,6)
++  2   0   0    1.06694    6    0.405566     (2,0,0) (2,-2,0) (0,2,0)
++  2   0   1    1.05371   12     1.18915     (2,0,1) (2,0,-1) (2,-2,1) (2,-2,-1) (0,2,1) (0,2,-1)
++ <<<SNIPPED 1870 LINES, MD5=9f86d9146557c07156fa48f5a49548cd>>>
++ 23 -10   2   0.106774   24 0.000550946     (23,-10,2) (23,-10,-2) (23,-13,2) (23,-13,-2) (13,10,2) (13,10,-2) (13,-23,2) (13,-23,-2) (10,13,2) (10,13,-2) (10,-23,2) (10,-23,-2)
++ 22  -5   2   0.106774   24 0.000550946     (22,-5,2) (22,-5,-2) (22,-17,2) (22,-17,-2) (17,5,2) (17,5,-2) (17,-22,2) (17,-22,-2) (5,17,2) (5,17,-2) (5,-22,2) (5,-22,-2)
++ 23 -10   4   0.106612   24  0.00048477     (23,-10,4) (23,-10,-4) (23,-13,4) (23,-13,-4) (13,10,4) (13,10,-4) (13,-23,4) (13,-23,-4) (10,13,4) (10,13,-4) (10,-23,4) (10,-23,-4)
++ 22  -5   4   0.106612   24  0.00048477     (22,-5,4) (22,-5,-4) (22,-17,4) (22,-17,-4) (17,5,4) (17,5,-4) (17,-22,4) (17,-22,-4) (5,17,4) (5,17,-4) (5,-22,4) (5,-22,-4)
+ ----------------------------------------------------------------------------------------------------
+ 
+ ====================================================================================================
+@@ -3824,11 +3824,11 @@ HKL planes (d_lower = 0.154477 Aa, d_upper = inf Aa):
+ ====================================================================================================
+ 
+ 
+-PowderBragg(nplanes=1232;2dmax=6.711Aa;max_contrib=7.41279barn)
++PowderBragg(nplanes=1707;2dmax=6.711Aa;max_contrib=7.25154barn)
+ XS max-abs-diff converted lau vs. original < 1e-07?: yes
+ ProcComposition(2 components, oriented)
+    |-- LCBragg(nplanesets=129;dmin=0.400386Aa;dmax=3.3555Aa;mos=0.174533radians;lcaxis=(0,0,1))
+-   \-- PowderBragg(nplanes=1103;2dmax=0.797782Aa;max_contrib=0.349301barn)
++   \-- PowderBragg(nplanes=1578;2dmax=0.797782Aa;max_contrib=0.504017barn)
+ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
+ ============= CLI >>--format laz stdlib::unknown_file.ncmat --override-prec=10<< ====================
+ Caught expected NCFileNotFound('Requested factory "stdlib" can not provide data: "unknown_file.ncmat".')
+diff --git a/tests/scripts/ncmatmisc.log b/tests/scripts/ncmatmisc.log
+index 3fca8e1..fcb67b2 100644
+--- a/tests/scripts/ncmatmisc.log
++++ b/tests/scripts/ncmatmisc.log
+@@ -178,69 +178,103 @@ vdos_density .013232 .0141193 .0150065 .0158938 .0167811 .0176684 .0185557
+ ---------------------------------------- orig ----------------------------------------
+ NCMAT v8
+ #
+-# Pyrolytic Graphite (HOPG if used as single crystal, suitable to model large
+-# mosaicity graphite monochromators or analysers).
++# Graphite (C, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0014675 in the AMCSD.
+-# Additional reference: Trucano P, Chen R, Nature, vol. 258, p. 136-137, 1975.
+-#                       https://www.crystallography.net/cod/9011577.html
++# Suitable for pyrolytic graphite and HOPG (e.g. monochromators, analysers
++# and filters, used as single crystals with large mosaicity) and, as a
++# powder, for polycrystalline graphite (e.g. nuclear graphite in reactors).
++# Real samples have stacking faults, turbostratic disorder and pores, which
++# are not modelled: pores in polycrystalline graphite add small angle
++# scattering at long wavelengths.
+ #
+-# The VDOS is the same as used to generate the scattering kernels shipped with
+-# the ENDF/B-VIII release (extracted from the file tsl-crystalline-graphite.leapr).
++# Structure converted from:
++#
++#    "Structure of graphite by neutron diffraction"
++#    Trucano, P. and Chen, R. [Nature 258, 1975]
++#    DOI: https://dx.doi.org/10.1038/258136a0
++#    Crystallography Open Database entry 9011577
++#    https://www.crystallography.net/cod/9011577.html
++#
++# This crystal structure is also compatible with structure obtained from:
+ #
+-# With the addition of a VDOS curve in NCrystal v2.0.0 and atomic displacements
+-# based on VDOS in v2.6.0, the performance is in general very good. However, the
+-# resulting inelastic cross sections at long wavelengths seems to still be too
+-# low when comparing with (some) measurements, which one can speculate as being
+-# a sign that the incoherent approximation is not very good for this strongly
+-# coherently scattering material, and that there are strong coherent effects in
+-# single-phonon scattering. This might be solved in the future by adding support
+-# for coherent scattering kernels. The experimental data used for comparison was
+-# R.B.Walton, et al. (1960, EXFOR id 11359002) and P.A.Egelstaff (1957, EXFOR id
+-# 21149003). Additionally, part of the remaining discrepancy might also be
+-# attributed to density fluctuations in the experimentally studied materials,
+-# leading to a SANS contribution to the measured cross section at long
+-# wavelengths.
++#    https://www.crystallography.net/cod/9000046.html
++#    https://www.crystallography.net/cod/9008569.html
++#    https://www.materialsproject.org/materials/mp-48
+ #
+-# Finally here is "magic comment" which ensures that NCrystal will model this as
+-# an anisotropic layered crystal, rotated around the third lattice axis:
++# The VDOS curve is that of the crystalline graphite of the ENDF/B-VIII.0
++# thermal scattering library [1] (file tsl-crystalline-graphite.leapr). Its
++# harmonic heat capacity differs from the measured one [2] by -3.7% at 100K
++# and +0.8% at 300K, but by -33% at 20K and -17% at 42K, as its lowest phonons
++# (interlayer and bending modes) are too stiff. Its mean squared displacement
++# at 293K, 0.0059Aa^2, is 13% below the Ueq of [3] (0.0068Aa^2).
++#
++# The anisotropic displacements (uij) have the shape of those of the X-ray
++# charge density refinement at 293K with extinction corrections of Chen,
++# Trucano and Stewart (Acta Cryst. A33 (1977) 823), as given by Chen and
++# Trucano [3] (U11 0.0030 and 0.0033Aa^2, U33 0.0140Aa^2, anisotropy 1.7).
++# Only the shape is used, the magnitudes follow from the VDOS curve. The
++# neutron refinement of the structure (Trucano and Chen) fixed U11.
++#
++# In graphite U33/U11 rises with temperature (2.8 at 20K, 6.3 at 300K and 8.2
++# at 1000K with the force model of Nicklow et al. [4], which follows their
++# measured phonons along c and the bending branch), while the file has one
++# shape: at the same msd, its U33 is 20% too high at 20K and 13% too low at
++# 1000K if the model is right.
++#
++# The magic comment below makes NCrystal treat single crystals of this
++# material as layered crystals, rotated around the c axis:
+ # NCRYSTALMATCFG[lcaxis=0,0,1]
+ #
++# References:
++#  [1]: Brown, D. A. et al., "ENDF/B-VIII.0: The 8th major release of the
++#       nuclear reaction data library", Nuclear Data Sheets 148 (2018) 1,
++#       https://doi.org/10.1016/j.nds.2018.02.001
++#  [2]: DeSorbo, W. and Tyler, W. W., "The specific heat of graphite from 13
++#       to 300K", Journal of Chemical Physics 21 (1953) 1660,
++#       https://doi.org/10.1063/1.1698640
++#  [3]: Chen, R. and Trucano, P., "Comparisons of atomic thermal motions for
++#       graphite at 300 K based on X-ray, neutron, and phonon-spectrum data",
++#       Acta Crystallographica A 34 (1978) 979,
++#       https://doi.org/10.1107/S0567739478002004
++#  [4]: Nicklow, R., Wakabayashi, N. and Smith, H. G., "Lattice dynamics of
++#       pyrolytic graphite", Physical Review B 5 (1972) 4951,
++#       https://doi.org/10.1103/PhysRevB.5.4951
++#
+ @CELL
+   lengths 2.464 !! 6.711
+   angles 90 90 120
+ @SPACEGROUP
+   194
+ @ATOMSITES
+-  C 0 0 1/4
+-  C 1/3 2/3 1/4
++  C 0 0 1/4 uij 0.003 0.003 0.014 0.0015 0 0
++  C 1/3 2/3 1/4 uij 0.0033 0.0033 0.014 0.00165 0 0
+ @DYNINFO
+   element C
+   fraction 1
+   type vdos
+-  vdos_egrid .001 .2
++  vdos_egrid 0.001 0.2
+   vdos_density .00309353 .00794698 .0141481 .0208237 .0283104 .0362997 .0423721
+-    .0495059 .056153 .0642826 .071264 .0806098 .0893965 .102372 .115595 .130668
+-    .152203 .179365 .219154 .273286 .218029 .200013 .190266 .184251 .182032
+-    .17833 .175926 .179949 .177758 .176972 .180969 .181485 .18296 .18523 .189594
+-    .192805 .19599 .196178 .202293 .205029 .207887 .214359 .215189 .219913
+-    .228341 .226387 .236094 .241831 .24696 .25506 .265063 .272429 .281992 .29391
+-    .311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931
+-    .174114 .163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915
+-    .285801 .326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167
+-    .45512 .428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238
+-    .379749 .382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139
+-    .37844 .385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231
+-    .137091 .133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644
+-    .129636 .127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012
+-    .0973327 .0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097
+-    .119976 .120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359
+-    .152492 .159142 .166635 .172798 .185415 .205184 .189264 .150803 .149006
+-    .148597 .152717 .154729 .151346 .155224 .156941 .157002 .155699 .161196
+-    .158282 .163972 .154623 .143037 .171981 .188703 .621008 .859091 .770705
+-    .753829 .806613 1 .959911 .637302 .531013 .476125 .43781 .417543 .400867
+-    .38582 .370983 .367645 .36121 .359361 .361592 .359231 .361276 .366002
+-    .369424 .380428 .397168 .420602 .450652 .505492 .711627 .926181 .384246 0
++     .0495059 .056153 .0642826 .071264 .0806098 .0893965 .102372 .115595 .130668
++     .152203 .179365 .219154 .273286 .218029 .200013 .190266 .184251 .182032
++     .17833 .175926 .179949 .177758 .176972 .180969 .181485 .18296 .18523 .189594
++     .192805 .19599 .196178 .202293 .205029 .207887 .214359 .215189 .219913
++     .228341 .226387 .236094 .241831 .24696 .25506 .265063 .272429 .281992 .29391
++     .311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931 .174114
++     .163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915 .285801
++     .326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167 .45512
++     .428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238 .379749
++     .382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139 .37844
++     .385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231 .137091
++     .133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644 .129636
++     .127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012 .0973327
++     .0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097 .119976
++     .120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359 .152492 .159142
++     .166635 .172798 .185415 .205184 .189264 .150803 .149006 .148597 .152717
++     .154729 .151346 .155224 .156941 .157002 .155699 .161196 .158282 .163972
++     .154623 .143037 .171981 .188703 .621008 .859091 .770705 .753829 .806613 1
++     .959911 .637302 .531013 .476125 .43781 .417543 .400867 .38582 .370983 .367645
++     .36121 .359361 .361592 .359231 .361276 .366002 .369424 .380428 .397168
++     .420602 .450652 .505492 .711627 .926181 .384246 0
+ ---------------------------------------- packed ----------------------------------------
+ NCMAT v8
+ #NCRYSTALMATCFG[lcaxis=0,0,1]
+@@ -250,35 +284,35 @@ angles 90 90 120
+ @SPACEGROUP
+ 194
+ @ATOMSITES
+-C 0 0 1/4
+-C 1/3 2/3 1/4
++C 0 0 1/4 uij 0.003 0.003 0.014 0.0015 0 0
++C 1/3 2/3 1/4 uij 0.0033 0.0033 0.014 0.00165 0 0
+ @DYNINFO
+ element C
+ fraction 1
+ type vdos
+-vdos_egrid .001 .2
++vdos_egrid 0.001 0.2
+ vdos_density .00309353 .00794698 .0141481 .0208237 .0283104 .0362997 .0423721
+ .0495059 .056153 .0642826 .071264 .0806098 .0893965 .102372 .115595 .130668
+ .152203 .179365 .219154 .273286 .218029 .200013 .190266 .184251 .182032
+ .17833 .175926 .179949 .177758 .176972 .180969 .181485 .18296 .18523 .189594
+ .192805 .19599 .196178 .202293 .205029 .207887 .214359 .215189 .219913
+ .228341 .226387 .236094 .241831 .24696 .25506 .265063 .272429 .281992 .29391
+-.311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931
+-.174114 .163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915
+-.285801 .326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167
+-.45512 .428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238
+-.379749 .382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139
+-.37844 .385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231
+-.137091 .133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644
+-.129636 .127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012
+-.0973327 .0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097
+-.119976 .120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359
+-.152492 .159142 .166635 .172798 .185415 .205184 .189264 .150803 .149006
+-.148597 .152717 .154729 .151346 .155224 .156941 .157002 .155699 .161196
+-.158282 .163972 .154623 .143037 .171981 .188703 .621008 .859091 .770705
+-.753829 .806613 1 .959911 .637302 .531013 .476125 .43781 .417543 .400867
+-.38582 .370983 .367645 .36121 .359361 .361592 .359231 .361276 .366002
+-.369424 .380428 .397168 .420602 .450652 .505492 .711627 .926181 .384246 0
++.311849 .337053 .369871 .456491 .506091 .40162 .230909 .202774 .18931 .174114
++.163587 .152437 .144301 .152529 .174171 .198147 .226285 .252915 .285801
++.326294 .386921 .484573 .641818 .674101 .615264 .524236 .480167 .45512
++.428462 .422442 .413551 .401039 .396001 .392968 .38571 .384238 .379749
++.382103 .376636 .378938 .376893 .372721 .369655 .382403 .383139 .37844
++.385972 .400144 .406228 .427897 .447305 .474171 .52221 .282231 .137091
++.133718 .130441 .130065 .130931 .126409 .128377 .122807 .130644 .129636
++.127476 .128087 .126488 .12789 .125484 .0873798 .0920572 .0960012 .0973327
++.0975992 .100134 .102128 .10631 .106026 .111238 .113677 .115097 .119976
++.120118 .122706 .130783 .130849 .134766 .142561 .1443 .148359 .152492 .159142
++.166635 .172798 .185415 .205184 .189264 .150803 .149006 .148597 .152717
++.154729 .151346 .155224 .156941 .157002 .155699 .161196 .158282 .163972
++.154623 .143037 .171981 .188703 .621008 .859091 .770705 .753829 .806613 1
++.959911 .637302 .531013 .476125 .43781 .417543 .400867 .38582 .370983 .367645
++.36121 .359361 .361592 .359231 .361276 .366002 .369424 .380428 .397168
++.420602 .450652 .505492 .711627 .926181 .384246 0
+ ---------------------------------------- orig ----------------------------------------
+ NCMAT v5
+ # bla bla NCRYSTALMATCFG[temp=300
+diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
+index 41e09c6..111d39c 100644
+--- a/tests/scripts/refnc4d4.log
++++ b/tests/scripts/refnc4d4.log
+@@ -17,7 +17,7 @@ BeF2_sg152_Beryllium_Fluoride.ncmat: excluded (uij added for release 5.0.0)
+ BeO_sg186.ncmat: identical
+ Be_sg194.ncmat: identical
+ Bi_sg166.ncmat: identical
+-C_sg194_pyrolytic_graphite.ncmat: identical
++C_sg194_pyrolytic_graphite.ncmat: excluded (uij added for release 5.0.0)
+ C_sg227_Diamond.ncmat: identical
+ CaCO3_sg62_Aragonite.ncmat: excluded (uij and setting for release 5.0.0)
+ CaF2_sg225_CalciumFlouride.ncmat: identical
+@@ -130,4 +130,4 @@ ZrO2_sg137_Zirconia.ncmat: identical
+ ZrO2_sg14_Zirconia.ncmat: excluded (refined cell and uij for release 5.0.0)
+ Zr_sg194.ncmat: identical
+ void.ncmat: excluded (state of matter (gas) declared for release 5.0.0)
+-All 91 compared files identical.
++All 90 compared files identical.
+diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
+index c332568..94c752f 100755
+--- a/tests/scripts/refnc4d4.py
++++ b/tests/scripts/refnc4d4.py
+@@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
+ #Stdlib files deliberately changed since 4.4.6 must be added here (with the
+ #reason) to be excluded from the comparison:
+ excluded_files = {
++    'C_sg194_pyrolytic_graphite.ncmat':
++    'uij added for release 5.0.0',
+     'Al2O3_sg167_Corundum.ncmat':
+     'uij and header for release 5.0.0',
+     'BO3H3_sg2_BoricAcid.ncmat':
+diff --git a/tests/src/app_lc/test.log b/tests/src/app_lc/test.log
+index 2316f78..75dfa72 100644
+--- a/tests/src/app_lc/test.log
++++ b/tests/src/app_lc/test.log
+@@ -1,30 +1,30 @@
+ ----------------- Testing cfg "C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.5;mos=4deg;dir1=@crys_hkl:0,0,1@lab:0,0,1;dir2=@crys_hkl:0,1,0@lab:0,1,0;lcaxis=0,0,1;bkgd=0;lcmode=-1"
+-xs@8.18042eV (0.1 Aa): 0.033914
+-xs@0.908936eV (0.3 Aa): 0.35375
+-xs@0.327217eV (0.5 Aa): 0.99793
+-xs@0.166947eV (0.7 Aa): 2.2272
+-xs@0.100993eV (0.9 Aa): 2.3781
+-xs@0.0676068eV (1.1 Aa): 3.6713
+-xs@0.0484049eV (1.3 Aa): 3.5884
+-xs@0.0363574eV (1.5 Aa): 4.8301
+-xs@0.028306eV (1.7 Aa): 2.8004
+-xs@0.0226604eV (1.9 Aa): 0.18868
+-xs@0.0185497eV (2.1 Aa): 4.2071
+-xs@0.0154639eV (2.3 Aa): 5.0396
+-xs@0.0130887eV (2.5 Aa): 1.7315
+-xs@0.0112214eV (2.7 Aa): 0.0070736
+-xs@0.00972702eV (2.9 Aa): 0.62042
+-xs@0.0085124eV (3.1 Aa): 0.76202
+-xs@0.00751187eV (3.3 Aa): 7.2072
+-xs@0.00667789eV (3.5 Aa): 4.3222
++xs@8.18042eV (0.1 Aa): 0.036007
++xs@0.908936eV (0.3 Aa): 0.3734
++xs@0.327217eV (0.5 Aa): 1.0728
++xs@0.166947eV (0.7 Aa): 2.2755
++xs@0.100993eV (0.9 Aa): 2.5359
++xs@0.0676068eV (1.1 Aa): 3.8316
++xs@0.0484049eV (1.3 Aa): 3.5672
++xs@0.0363574eV (1.5 Aa): 4.9728
++xs@0.028306eV (1.7 Aa): 2.9841
++xs@0.0226604eV (1.9 Aa): 0.18947
++xs@0.0185497eV (2.1 Aa): 4.4571
++xs@0.0154639eV (2.3 Aa): 4.6626
++xs@0.0130887eV (2.5 Aa): 1.5904
++xs@0.0112214eV (2.7 Aa): 0.0071784
++xs@0.00972702eV (2.9 Aa): 0.63887
++xs@0.0085124eV (3.1 Aa): 0.78485
++xs@0.00751187eV (3.3 Aa): 7.334
++xs@0.00667789eV (3.5 Aa): 4.3631
+ xs@0.00597547eV (3.7 Aa): 0
+ xs@0.00537832eV (3.9 Aa): 0
+ xs@0.0048664eV (4.1 Aa): 0
+-xs@0.00442424eV (4.3 Aa): 0.55443
+-xs@0.00403971eV (4.5 Aa): 14.551
+-xs@0.00370322eV (4.7 Aa): 65.443
+-xs@0.00340709eV (4.9 Aa): 40.986
+-xs@0.00314511eV (5.1 Aa): 2.7037
++xs@0.00442424eV (4.3 Aa): 0.54237
++xs@0.00403971eV (4.5 Aa): 14.234
++xs@0.00370322eV (4.7 Aa): 64.019
++xs@0.00340709eV (4.9 Aa): 40.094
++xs@0.00314511eV (5.1 Aa): 2.6449
+ xs@0.00291222eV (5.3 Aa): 0
+ xs@0.00270427eV (5.5 Aa): 0
+ xs@0.00251783eV (5.7 Aa): 0
+@@ -39,51 +39,51 @@ xs@0.00153508eV (7.3 Aa): 0
+ xs@0.0014543eV (7.5 Aa): 0
+ xs@0.00137973eV (7.7 Aa): 0
+ xs@0.00131075eV (7.9 Aa): 0
+-xs@0.00363272eV (4.74539 Aa): 70.576
++xs@0.00363272eV (4.74539 Aa): 69.041
+ scatter: (0.00921635,0.707078,0.707076)=89.9999deg de=0 
+ scatter: (-0.0396386,0.706552,0.70655)=89.9999deg de=0 
+ scatter: (0.0108445,0.707066,0.707064)=89.9999deg de=0 
+ scatter: (0.0615375,0.705768,0.705766)=89.9999deg de=0 
+ scatter: (-0.0169455,0.707006,0.707004)=89.9999deg de=0 
+-xs@0.0145309eV (2.37269 Aa): 9.3998
++xs@0.0145309eV (2.37269 Aa): 8.6814
+ scatter: (-0.013046,0.707051,0.707043)=89.9997deg de=0 
+ scatter: (0.0114136,0.707065,0.707057)=89.9997deg de=0 
+ scatter: (0.0155441,0.707025,0.707017)=89.9997deg de=0 
+ scatter: (0.0581153,0.705916,0.705908)=89.9997deg de=0 
+ scatter: (-0.0588109,0.705887,0.705879)=89.9997deg de=0 
+-xs@0.0326943eV (1.5818 Aa): 7.6832
+-scatter: (-0.00319771,0.707101,0.707105)=90.0002deg de=0 
++xs@0.0326943eV (1.5818 Aa): 7.3632
++scatter: (0.521082,-0.68646,-0.507195)=97.2824deg de=0 
+ scatter: (0.0326413,0.706728,0.706732)=90.0002deg de=0 
+ scatter: (0.953716,-0.0944974,0.285476)=105.586deg de=0 
+ scatter: (0.597751,-0.642173,0.479904)=142.507deg de=0 
+ scatter: (0.958628,-0.150309,-0.241741)=86.2931deg de=0 
+ ----------------- Testing cfg "C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.5;mos=4deg;dir1=@crys_hkl:0,0,1@lab:0,0,1;dir2=@crys_hkl:0,1,0@lab:0,1,0;lcaxis=0,0,1;bkgd=0;lcmode=0"
+-xs@8.18042eV (0.1 Aa): 0.034215
+-xs@0.908936eV (0.3 Aa): 0.317
+-xs@0.327217eV (0.5 Aa): 0.77227
+-xs@0.166947eV (0.7 Aa): 1.5799
+-xs@0.100993eV (0.9 Aa): 2.7096
+-xs@0.0676068eV (1.1 Aa): 2.8104
+-xs@0.0484049eV (1.3 Aa): 2.9125
+-xs@0.0363574eV (1.5 Aa): 3.5813
+-xs@0.028306eV (1.7 Aa): 4.6802
+-xs@0.0226604eV (1.9 Aa): 3.9321
+-xs@0.0185497eV (2.1 Aa): 3.9268
+-xs@0.0154639eV (2.3 Aa): 5.552
+-xs@0.0130887eV (2.5 Aa): 3.0092
+-xs@0.0112214eV (2.7 Aa): 1.4963
+-xs@0.00972702eV (2.9 Aa): 2.2904
+-xs@0.0085124eV (3.1 Aa): 1.3939
+-xs@0.00751187eV (3.3 Aa): 1.6446
+-xs@0.00667789eV (3.5 Aa): 3.89
+-xs@0.00597547eV (3.7 Aa): 0.46034
++xs@8.18042eV (0.1 Aa): 0.03628
++xs@0.908936eV (0.3 Aa): 0.33163
++xs@0.327217eV (0.5 Aa): 0.81781
++xs@0.166947eV (0.7 Aa): 1.6508
++xs@0.100993eV (0.9 Aa): 2.7562
++xs@0.0676068eV (1.1 Aa): 2.725
++xs@0.0484049eV (1.3 Aa): 2.8501
++xs@0.0363574eV (1.5 Aa): 3.5063
++xs@0.028306eV (1.7 Aa): 4.874
++xs@0.0226604eV (1.9 Aa): 3.9512
++xs@0.0185497eV (2.1 Aa): 4.0525
++xs@0.0154639eV (2.3 Aa): 5.1643
++xs@0.0130887eV (2.5 Aa): 2.8604
++xs@0.0112214eV (2.7 Aa): 1.5049
++xs@0.00972702eV (2.9 Aa): 2.3035
++xs@0.0085124eV (3.1 Aa): 1.4216
++xs@0.00751187eV (3.3 Aa): 1.6731
++xs@0.00667789eV (3.5 Aa): 3.9509
++xs@0.00597547eV (3.7 Aa): 0.47014
+ xs@0.00537832eV (3.9 Aa): 0
+ xs@0.0048664eV (4.1 Aa): 0
+-xs@0.00442424eV (4.3 Aa): 0.55443
+-xs@0.00403971eV (4.5 Aa): 14.551
+-xs@0.00370322eV (4.7 Aa): 65.443
+-xs@0.00340709eV (4.9 Aa): 40.986
+-xs@0.00314511eV (5.1 Aa): 2.7037
++xs@0.00442424eV (4.3 Aa): 0.54237
++xs@0.00403971eV (4.5 Aa): 14.234
++xs@0.00370322eV (4.7 Aa): 64.019
++xs@0.00340709eV (4.9 Aa): 40.094
++xs@0.00314511eV (5.1 Aa): 2.6449
+ xs@0.00291222eV (5.3 Aa): 0
+ xs@0.00270427eV (5.5 Aa): 0
+ xs@0.00251783eV (5.7 Aa): 0
+@@ -98,51 +98,51 @@ xs@0.00153508eV (7.3 Aa): 0
+ xs@0.0014543eV (7.5 Aa): 0
+ xs@0.00137973eV (7.7 Aa): 0
+ xs@0.00131075eV (7.9 Aa): 0
+-xs@0.00363272eV (4.74539 Aa): 70.576
++xs@0.00363272eV (4.74539 Aa): 69.041
+ scatter: (-0.0175692,0.706999,0.706997)=89.9999deg de=0 
+ scatter: (0.0321399,0.706743,0.70674)=89.9999deg de=0 
+ scatter: (-0.0490587,0.706256,0.706254)=89.9999deg de=0 
+ scatter: (0.0495815,0.706238,0.706236)=89.9999deg de=0 
+ scatter: (-0.0080694,0.707085,0.707083)=89.9999deg de=0 
+-xs@0.0145309eV (2.37269 Aa): 9.3785
++xs@0.0145309eV (2.37269 Aa): 8.6764
+ scatter: (0.9401,0.141417,-0.310182)=71.3777deg de=0 
+ scatter: (0.0325422,0.706736,0.706728)=89.9997deg de=0 
+ scatter: (-0.0486297,0.706274,0.706266)=89.9997deg de=0 
+ scatter: (-0.60715,-0.222742,-0.762728)=67.553deg de=0 
+ scatter: (-0.0637554,0.705672,0.705664)=89.9997deg de=0 
+-xs@0.0326943eV (1.5818 Aa): 6.2729
++xs@0.0326943eV (1.5818 Aa): 5.8578
+ scatter: (-0.0549599,0.706036,0.70604)=90.0002deg de=0 
+ scatter: (0.611594,-0.421179,-0.669747)=79.8769deg de=0 
+ scatter: (0.00296817,0.707102,0.707106)=90.0002deg de=0 
+ scatter: (0.0573685,0.70594,0.705944)=90.0002deg de=0 
+ scatter: (0.544061,-0.471856,0.693794)=145.511deg de=0 
+ ----------------- Testing cfg "C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.5;mos=4deg;dir1=@crys_hkl:0,0,1@lab:0,0,1;dir2=@crys_hkl:0,1,0@lab:0,1,0;lcaxis=0,0,1;bkgd=0;lcmode=20"
+-xs@8.18042eV (0.1 Aa): 0.034215
+-xs@0.908936eV (0.3 Aa): 0.31701
+-xs@0.327217eV (0.5 Aa): 0.77228
+-xs@0.166947eV (0.7 Aa): 1.5799
+-xs@0.100993eV (0.9 Aa): 2.7096
+-xs@0.0676068eV (1.1 Aa): 2.8105
+-xs@0.0484049eV (1.3 Aa): 2.9125
+-xs@0.0363574eV (1.5 Aa): 3.5814
+-xs@0.028306eV (1.7 Aa): 4.6802
+-xs@0.0226604eV (1.9 Aa): 3.9322
+-xs@0.0185497eV (2.1 Aa): 3.9268
+-xs@0.0154639eV (2.3 Aa): 5.552
+-xs@0.0130887eV (2.5 Aa): 3.0092
+-xs@0.0112214eV (2.7 Aa): 1.4964
+-xs@0.00972702eV (2.9 Aa): 2.2904
+-xs@0.0085124eV (3.1 Aa): 1.3939
+-xs@0.00751187eV (3.3 Aa): 1.6447
+-xs@0.00667789eV (3.5 Aa): 3.89
+-xs@0.00597547eV (3.7 Aa): 0.46034
++xs@8.18042eV (0.1 Aa): 0.03628
++xs@0.908936eV (0.3 Aa): 0.33164
++xs@0.327217eV (0.5 Aa): 0.81782
++xs@0.166947eV (0.7 Aa): 1.6508
++xs@0.100993eV (0.9 Aa): 2.7562
++xs@0.0676068eV (1.1 Aa): 2.725
++xs@0.0484049eV (1.3 Aa): 2.8501
++xs@0.0363574eV (1.5 Aa): 3.5064
++xs@0.028306eV (1.7 Aa): 4.874
++xs@0.0226604eV (1.9 Aa): 3.9512
++xs@0.0185497eV (2.1 Aa): 4.0525
++xs@0.0154639eV (2.3 Aa): 5.1643
++xs@0.0130887eV (2.5 Aa): 2.8604
++xs@0.0112214eV (2.7 Aa): 1.505
++xs@0.00972702eV (2.9 Aa): 2.3034
++xs@0.0085124eV (3.1 Aa): 1.4216
++xs@0.00751187eV (3.3 Aa): 1.6731
++xs@0.00667789eV (3.5 Aa): 3.951
++xs@0.00597547eV (3.7 Aa): 0.47014
+ xs@0.00537832eV (3.9 Aa): 0
+ xs@0.0048664eV (4.1 Aa): 0
+-xs@0.00442424eV (4.3 Aa): 0.55443
+-xs@0.00403971eV (4.5 Aa): 14.551
+-xs@0.00370322eV (4.7 Aa): 65.443
+-xs@0.00340709eV (4.9 Aa): 40.986
+-xs@0.00314511eV (5.1 Aa): 2.7037
++xs@0.00442424eV (4.3 Aa): 0.54237
++xs@0.00403971eV (4.5 Aa): 14.234
++xs@0.00370322eV (4.7 Aa): 64.019
++xs@0.00340709eV (4.9 Aa): 40.094
++xs@0.00314511eV (5.1 Aa): 2.6449
+ xs@0.00291222eV (5.3 Aa): 0
+ xs@0.00270427eV (5.5 Aa): 0
+ xs@0.00251783eV (5.7 Aa): 0
+@@ -157,19 +157,19 @@ xs@0.00153508eV (7.3 Aa): 0
+ xs@0.0014543eV (7.5 Aa): 0
+ xs@0.00137973eV (7.7 Aa): 0
+ xs@0.00131075eV (7.9 Aa): 0
+-xs@0.00363272eV (4.74539 Aa): 70.576
++xs@0.00363272eV (4.74539 Aa): 69.041
+ scatter: (-0.00713343,0.70709,0.707088)=89.9999deg de=0 
+ scatter: (-0.0178517,0.706995,0.706993)=89.9999deg de=0 
+ scatter: (0.0359646,0.70665,0.706648)=89.9999deg de=0 
+ scatter: (0.0145714,0.707033,0.707031)=89.9999deg de=0 
+ scatter: (-0.0444924,0.706408,0.706405)=89.9999deg de=0 
+-xs@0.0145309eV (2.37269 Aa): 9.3785
++xs@0.0145309eV (2.37269 Aa): 8.6765
+ scatter: (0.906404,0.142239,0.397743)=100.409deg de=0 
+ scatter: (0.0106346,0.707071,0.707063)=89.9997deg de=0 
+ scatter: (-0.0330246,0.706725,0.706717)=89.9997deg de=0 
+ scatter: (0.932784,0.0927835,0.348288)=100.409deg de=0 
+ scatter: (-0.00764483,0.70709,0.707082)=89.9997deg de=0 
+-xs@0.0326943eV (1.5818 Aa): 6.2729
++xs@0.0326943eV (1.5818 Aa): 5.8578
+ scatter: (-0.561304,-0.530062,0.635588)=145.511deg de=0 
+ scatter: (-0.553521,-0.451356,-0.699923)=79.8769deg de=0 
+ scatter: (-0.0487543,0.706264,0.706268)=90.0002deg de=0 

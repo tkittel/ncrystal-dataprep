@@ -217,10 +217,10 @@ index a4e58c3..2e86a36 100644
 +     .0261142 .0243865 .020171 .0148757 .00983523 .00585049 .00313441 .00151026
 +     .000652191 .000251226 0
 diff --git a/tests/scripts/detect.log b/tests/scripts/detect.log
-index e665672..31c4217 100644
+index e665672..8beb123 100644
 --- a/tests/scripts/detect.log
 +++ b/tests/scripts/detect.log
-@@ -1,17 +1,21 @@
+@@ -1,17 +1,23 @@
  CaO2H2_sg164_CalciumHydroxide.ncmat;temp=3000K
 -NCrystal WARNING: VDOS expansion could only reach Emax=2.57569eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=3.08645eV and not the target Emax=5eV
@@ -234,7 +234,9 @@ index e665672..31c4217 100644
 +NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=0.733318eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=0.142505eV and not the target Emax=5eV
++NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
     ['coh_elas', 'incoh_elas', 'inelas']
++NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
 +NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
     cohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;incoh_elas=0;inelas=0;sans=0;temp=5000
     incohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;coh_elas=0;inelas=0;sans=0;temp=5000
@@ -246,7 +248,7 @@ index e665672..31c4217 100644
     cohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;incoh_elas=0;inelas=0;sans=0;temp=2000;vdoslux=1
     incohelas: CaO2H2_sg164_CalciumHydroxide.ncmat;coh_elas=0;inelas=0;sans=0;temp=2000;vdoslux=1
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 7b0a7f6..fac05da 100644
+index 05c165a..d43c52b 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -22,7 +22,7 @@ C_sg227_Diamond.ncmat: identical
@@ -265,7 +267,7 @@ index 7b0a7f6..fac05da 100644
 -All 95 compared files identical.
 +All 94 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 83f2a70..2f86409 100755
+index d163063..67b41f9 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -277,6 +279,22 @@ index 83f2a70..2f86409 100755
      'SiO2-alpha_sg154_AlphaQuartz.ncmat':
      'uij and header for release 5.0.0',
      'TiO2_sg141_Anatase.ncmat':
+diff --git a/tests/scripts/scatcomps.log b/tests/scripts/scatcomps.log
+index 11f8766..7051302 100644
+--- a/tests/scripts/scatcomps.log
++++ b/tests/scripts/scatcomps.log
+@@ -15,7 +15,10 @@ Al_sg225.ncmat;comp=inelas,coh_elas;lux=2
+     E=0.1eV total=1.37764b sum=1.37764b
+     E=1eV total=1.39496b sum=1.39496b
+ CaO2H2_sg164_CalciumHydroxide.ncmat;temp=5000K
+-NCrystal WARNING: VDOS expansion could only reach Emax=0.471238eV and not the target Emax=5eV
++NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
++NCrystal WARNING: VDOS expansion could only reach Emax=0.733318eV and not the target Emax=5eV
++NCrystal WARNING: VDOS expansion could only reach Emax=0.142505eV and not the target Emax=5eV
++NCrystal WARNING: VDOS expansion could only reach Emax=1.27455eV and not the target Emax=5eV
+   detect: ['coh_elas', 'incoh_elas', 'inelas']
+ phases<0.5*Al_sg225.ncmat;vdoslux=1&0.5*Cu_sg225.ncmat>;lux=2
+   detect: ['coh_elas', 'incoh_elas', 'inelas']
 diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
 index db7e6ca..43c0b0f 100644
 --- a/tests/scripts/vdosregularise.log
@@ -295,17 +313,17 @@ index db7e6ca..43c0b0f 100644
    egrid [meV]: 16.9994 .. 61.519567774936 (2049 points)
    density: [0.0183823, 0.01842099995343, 0.01845969990687, .., 3.1393531105e-05, 7.7134003624e-08, 0]
 diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
-index 335acc5..5faa059 100644
+index f0b432a..19c77f1 100644
 --- a/tests/src/app_fillhkl/test.log
 +++ b/tests/src/app_fillhkl/test.log
 @@ -100,8 +100,8 @@ stdlib::Y3Al5O12_sg230_YAG.ncmat: eps=0.01 -> dcutoff=189mAa (actual/eps=1)
  stdlib::Y3Al5O12_sg230_YAG.ncmat: eps=0.001 -> dcutoff=152mAa (actual/eps=0.9)
  stdlib::GaN_sg186_GalliumNitride.ncmat: eps=0.01 -> dcutoff=184mAa (actual/eps=1)
  stdlib::GaN_sg186_GalliumNitride.ncmat: eps=0.001 -> dcutoff=150mAa (actual/eps=0.9)
--stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=386mAa (actual/eps=1)
--stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=312mAa (actual/eps=0.9)
-+stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=332mAa (actual/eps=1)
-+stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=256mAa (actual/eps=1)
- stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.01 -> dcutoff=281mAa (actual/eps=1)
- stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.001 -> dcutoff=227mAa (actual/eps=0.9)
+-stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=391mAa (actual/eps=1.1)
+-stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=316mAa (actual/eps=0.9)
++stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.01 -> dcutoff=343mAa (actual/eps=1)
++stdlib::CaO2H2_sg164_CalciumHydroxide.ncmat: eps=0.001 -> dcutoff=262mAa (actual/eps=0.9)
+ stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.01 -> dcutoff=285mAa (actual/eps=1)
+ stdlib::CaH2_sg62_CalciumHydride.ncmat: eps=0.001 -> dcutoff=229mAa (actual/eps=0.9)
  fillhkl_ganuij.ncmat: eps=0.01 -> dcutoff=146mAa (actual/eps=1)

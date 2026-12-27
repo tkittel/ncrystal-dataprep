@@ -172,7 +172,7 @@ index 27acfdf..a95f4d5 100644
 +     .0900101 .0438021 .0296973 .023902 .0185502 .0134662 .00933479 .00546959
 +     .00197257 .000321688 1.98476e-05 0
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 87b651c..226016b 100644
+index 2f63ece..026bf67 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -40,7 +40,7 @@ GaSe_sg194_GalliumSelenide.ncmat: identical
@@ -185,7 +185,7 @@ index 87b651c..226016b 100644
  KBr_sg225_PotassiumBromide.ncmat: identical
  KF_sg225_PotassiumFlouride.ncmat: identical
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 80bad8d..1fb2872 100755
+index 88c8089..6bec491 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -84,7 +84,7 @@ excluded_files = {

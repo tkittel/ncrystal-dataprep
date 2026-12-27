@@ -177,7 +177,7 @@ index 8c2b920..b366295 100644
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 6e98341..927f166 100644
+index 9118237..304d71e 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -111,7 +111,7 @@ TiO2_sg136_Rutile.ncmat: identical
@@ -196,7 +196,7 @@ index 6e98341..927f166 100644
 -All 112 compared files identical.
 +All 111 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index 1f55e79..08392c1 100755
+index d6c72bf..1f08703 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

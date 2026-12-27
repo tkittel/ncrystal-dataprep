@@ -188,7 +188,7 @@ index 0a855ad..9ea9551 100644
 +     .120994 .129678 .110295 .0930193 .0977009 .103554 .0853092 .0519849 .025996
 +     .0126614 .00597941 .00229059 0
 diff --git a/tests/scripts/fillhkl.log b/tests/scripts/fillhkl.log
-index 04a114d..0ddc2bb 100644
+index 5dc0111..c7a9f13 100644
 --- a/tests/scripts/fillhkl.log
 +++ b/tests/scripts/fillhkl.log
 @@ -78,5 +78,5 @@ GaSe_sg194_GalliumSelenide.ncmat: 1124 symmetry families (max |h|,|k|,|l| = 52),
@@ -197,9 +197,9 @@ index 04a114d..0ddc2bb 100644
  MgH2_sg136_MagnesiumHydride.ncmat    dcutoff=0.2: 7018 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
 -SiO2-beta_sg180_BetaQuartz.ncmat     dcutoff=0.22: 16088 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
 +SiO2-beta_sg180_BetaQuartz.ncmat     dcutoff=0.22: 15938 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
- CaH2_sg62_CalciumHydride.ncmat       dcutoff=0.2: 25954 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
+ CaH2_sg62_CalciumHydride.ncmat       dcutoff=0.2: 25653 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 1e5078e..7b0a7f6 100644
+index f064eb4..05c165a 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -98,7 +98,7 @@ Rubber_C5H8.ncmat: identical
@@ -212,7 +212,7 @@ index 1e5078e..7b0a7f6 100644
  Sn_sg141.ncmat: identical
  SrF2_sg225_StrontiumFluoride.ncmat: identical
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index a1d8d7a..83f2a70 100755
+index 78c58c1..d163063 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -90,7 +90,7 @@ excluded_files = {

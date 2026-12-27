@@ -1,8 +1,8 @@
 diff --git a/data/K_sg229.ncmat b/data/K_sg229.ncmat
-index d46bb25..d260690 100644
+index d46bb25..4e78165 100644
 --- a/data/K_sg229.ncmat
 +++ b/data/K_sg229.ncmat
-@@ -1,55 +1,84 @@
+@@ -1,55 +1,88 @@
  NCMAT v8
  #
 -# Potassium (K, cubic, SG-229 / Im-3m)
@@ -25,12 +25,12 @@ index d46bb25..d260690 100644
 +#    Crystallography Open Database entry 9011970
 +#    https://www.crystallography.net/cod/9011970.html
 +#
-+# That entry has a=5.328Aa at zero pressure: the molar volume of K at 296K
-+# (45.55cm3/mol, M. S. Anderson and C. A. Swenson, Phys. Rev. B 28 (1983)
-+# 5395) used in that paper. The thermal expansion measured in [2] gives
-+# a=5.3269Aa at 293.15K. NCrystal does not model thermal expansion: from
-+# 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa, Barrett 1956, entry
-+# 9011007 below).
++# That entry has a=5.328Aa at zero pressure: the cell of the molar volume
++# of K at 297K used in that paper, 45.557cm3/mol (M. S. Anderson and C. A.
++# Swenson, Phys. Rev. B 28 (1983) 5395, from the thermal expansion of [2]).
++# [2] gives a=5.3269Aa at 293.15K. NCrystal does not model thermal
++# expansion: from 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa,
++# Barrett 1956, entry 9011007 below).
  #
  # This crystal structure is also compatible with structure obtained from:
  #
@@ -48,12 +48,16 @@ index d46bb25..d260690 100644
 +#
 +# It agrees with the force constant model fitted to the phonons measured at
 +# 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966)
-+# 487, and reproduces the measured heat capacities and entropies of [1] at
-+# low temperatures. At room temperature the phonons are softer
-+# (anharmonicity and thermal expansion): their energies are about 11%
++# 487, and reproduces the heat capacities and entropies evaluated in [1]
++# at low temperatures. At room temperature the phonons are softer
++# (anharmonicity and thermal expansion): their energies are about 10%
 +# lower by the entropies of [1], and 12% lower on average when measured at
 +# 299K [3]. The measured Debye-Waller factor at 293K, B=12(2)Aa^2 [4], gives
-+# a mean squared displacement of 0.15(3)Aa^2, this curve 0.130Aa^2.
++# a mean squared displacement of 0.15(3)Aa^2, this curve 0.130Aa^2. With
++# its energies scaled by 0.88, the curve would fit the entropy at 298K and
++# give 0.168Aa^2, with Bragg cross sections 26% lower at 293K (1 and 2Aa
++# wavelength), but would be too soft below 200K (Bragg cross sections 23%
++# lower at 77K and 1Aa).
  #
 -# VDOS curve was taken from:
 +# The site is cubic (m-3m), so its displacements are isotropic (no uij).
@@ -136,7 +140,7 @@ index 9840ca8..8c2b920 100644
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index 5d3a2cb..cd4fcde 100644
+index 3330383..c3d16c9 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -45,7 +45,7 @@ Ho2O3_sg206_HolmiumOxide.ncmat: identical
@@ -155,7 +159,7 @@ index 5d3a2cb..cd4fcde 100644
 -All 119 compared files identical.
 +All 118 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index f22e7eb..e7972a8 100755
+index 3709be6..e5c2076 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles

@@ -1,14 +1,16 @@
 diff --git a/data/BO3H3_sg2_BoricAcid.ncmat b/data/BO3H3_sg2_BoricAcid.ncmat
-index b077c75..c789002 100644
+index b077c75..87b5140 100644
 --- a/data/BO3H3_sg2_BoricAcid.ncmat
 +++ b/data/BO3H3_sg2_BoricAcid.ncmat
-@@ -1,118 +1,129 @@
+@@ -1,118 +1,143 @@
  NCMAT v8
  #
 -# Orthoboric acid, B(OH)3 (triclinic, SG-2, P -1)
 +# Boric acid, B(OH)3 (orthoboric acid, sassolite, triclinic, SG-2 / P-1)
  #
- # Under usual conditions this phase exists until 444K.
+-# Under usual conditions this phase exists until 444K.
++# Under usual conditions this phase exists up to about 373K, where it starts
++# to lose water and turn into metaboric acid [1] (it melts at about 444K).
  #
 -# Atoms per unit cell: 4xB+12xH+12xO
 +# Structure from two studies at room temperature, the cell from:
@@ -25,7 +27,7 @@ index b077c75..c789002 100644
 -#   DOI: https://dx.doi.org/10.1107/S0108768186097720
 -#   Crystallography Open Database entry 9007675
 -#   https://www.crystallography.net/cod/9007675.html
-+# and the positions and the anisotropic displacements (uij) from neutron
++# and the positions and anisotropic displacements (uij) from neutron
 +# diffraction on D3(11B)O3, with D taken as H:
  #
 -# Structure was verified with spglib to be self-consistent and is also
@@ -38,7 +40,10 @@ index b077c75..c789002 100644
 -#   https://www.crystallography.net/cod/7134159.html
 -#   https://www.materialsproject.org/materials/mp-23791
 +# Only the shape of the uij is used, the magnitudes of the displacements
-+# follow from the VDOS curves.
++# follow from the VDOS curves. H takes the uij of D: at room temperature
++# both are dominated by the motion of the molecules (the O-H modes add about
++# 0.004Aa^2 more to H than to D). The cell agrees within 0.25% in volume
++# with that measured at 296K by [2] (273.4Aa^3).
 +#
 +# This crystal structure is also compatible with structure obtained from the
 +# entries below (at 105K and relaxed by DFT, with cells 4% and 9% smaller,
@@ -58,15 +63,25 @@ index b077c75..c789002 100644
 +#    "Vibrational Properties of Bulk Boric Acid 2A and 3T Polymorphs and Their
 +#     Two-Dimensional Layers: Measurements and Density Functional Theory
 +#     Calculations"
-+#    Bezerra da Silva, M., et al., The Journal of Physical Chemistry A 2018
-+#    122 (5), 1312-1325, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
++#    Bezerra da Silva, M., Santos, R. C. R., Freire, P. T. C., Caetano,
++#    E. W. S. and Freire, V. N., The Journal of Physical Chemistry A 122
++#    (2018) 1312, DOI: https://dx.doi.org/10.1021/acs.jpca.7b10083
 +#
-+# These curves were calculated at a cell 6.5% smaller than the one above, and
-+# are too stiff: the mean squared displacements they give at 293K (B 0.0185,
-+# O 0.0236, H 0.0348Aa^2) are 0.45, 0.45 and 0.58 of those measured
-+# by Craven and Sabine (B 0.041, O 0.053, D 0.060Aa^2, and 2.4-3.2 times
-+# larger normal to the layers than in them). At 105K, they are 0.79 (B) and
-+# 0.77 (O) of the values of the X-ray study at 105K (COD 9007675).
++# These curves were calculated at a cell 6.5% smaller than that of
++# Zachariasen, and are too stiff: the mean squared displacements they give
++# at 293K (B 0.0185, O 0.0236, H 0.0348Aa^2) are 0.45, 0.45 and 0.58
++# of those measured by Craven and Sabine (B 0.041, O 0.053, D 0.060Aa^2,
++# and 2.4 to 3.2 times larger normal to the layers than in them). With the
++# measured values, Bragg cross sections at 293K would be lower by a factor
++# 2.1 at 1Aa and 1.26 at 3Aa.
++#
++# References:
++#  [1]: M. A. Lonappan, "Thermal Expansion of Boric Acid", Proc. Indian
++#       Acad. Sci. A 42 (1955) 10, https://doi.org/10.1007/BF03053556
++#  [2]: Z. Wu, J. C. Roldao, F. Rauch, A. Friedrich, M. Ferger, F. Wuerthner,
++#       J. Gierschner and T. B. Marder, "Pure Boric Acid Does Not Show
++#       Room-Temperature Phosphorescence (RTP)", Angew. Chem. Int. Ed. 61
++#       (2022) e202200599, https://doi.org/10.1002/anie.202200599
  #
  @CELL
 -  lengths 6.3472 7.0187 7.035
@@ -222,7 +237,7 @@ index b077c75..c789002 100644
 +     .0101605 .00979687 .010605 .0114131 .0122213 .0148124 .0196564 .0201194
 +     .0192388 .018129 .0168215 .0128201 .00881866 0
 diff --git a/tests/scripts/fillhkl.log b/tests/scripts/fillhkl.log
-index 0ddc2bb..44b8068 100644
+index c7a9f13..1919ede 100644
 --- a/tests/scripts/fillhkl.log
 +++ b/tests/scripts/fillhkl.log
 @@ -76,7 +76,7 @@ Large tetragonal cell: 4087 symmetry families (max |h|,|k|,|l| = 132), 3617 fami
@@ -233,9 +248,9 @@ index 0ddc2bb..44b8068 100644
 +BO3H3_sg2_BoricAcid.ncmat            dcutoff=0.25: 14727 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
  MgH2_sg136_MagnesiumHydride.ncmat    dcutoff=0.2: 7018 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
  SiO2-beta_sg180_BetaQuartz.ncmat     dcutoff=0.22: 15938 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
- CaH2_sg62_CalciumHydride.ncmat       dcutoff=0.2: 25954 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
+ CaH2_sg62_CalciumHydride.ncmat       dcutoff=0.2: 25653 planes (0 with F2<1e-4 barn) agree with independent F2 calculation
 diff --git a/tests/scripts/refnc4d4.log b/tests/scripts/refnc4d4.log
-index de55daf..29edf0f 100644
+index 9b5d2d1..3065a60 100644
 --- a/tests/scripts/refnc4d4.log
 +++ b/tests/scripts/refnc4d4.log
 @@ -8,7 +8,7 @@ Al_sg225.ncmat: identical (incl. inelastic)
@@ -243,7 +258,7 @@ index de55daf..29edf0f 100644
  Au_sg225.ncmat: identical
  B4C_sg166_BoronCarbide.ncmat: identical
 -BO3H3_sg2_BoricAcid.ncmat: identical
-+BO3H3_sg2_BoricAcid.ncmat: excluded (room temperature structure and uij for release 5.0.0)
++BO3H3_sg2_BoricAcid.ncmat: excluded (room temperature structure and uij of all atoms for release 5.0.0)
  BaF2_sg225_BariumFluoride.ncmat: identical
  BaO_sg225_BariumOxide.ncmat: identical
  Ba_sg229.ncmat: identical
@@ -254,7 +269,7 @@ index de55daf..29edf0f 100644
 -All 93 compared files identical.
 +All 92 compared files identical.
 diff --git a/tests/scripts/refnc4d4.py b/tests/scripts/refnc4d4.py
-index bda193f..41c2b29 100755
+index 0598a6d..03e9af5 100755
 --- a/tests/scripts/refnc4d4.py
 +++ b/tests/scripts/refnc4d4.py
 @@ -33,6 +33,8 @@ from NCrystalDev.datasrc import browseFiles
@@ -262,7 +277,7 @@ index bda193f..41c2b29 100755
  #reason) to be excluded from the comparison:
  excluded_files = {
 +    'BO3H3_sg2_BoricAcid.ncmat':
-+    'room temperature structure and uij for release 5.0.0',
++    'room temperature structure and uij of all atoms for release 5.0.0',
      'MgO2H2_sg164_MagnesiumHydroxide.ncmat':
      'uij and header for release 5.0.0',
      'CaO2H2_sg164_CalciumHydroxide.ncmat':
