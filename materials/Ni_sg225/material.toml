@@ -1,0 +1,9 @@
+stdlib = [ "Ni_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 49
+changelog = """Ni_sg225.ncmat: header updated (title, phase range, structure \
+source cited once, compatible COD and Materials Project entries, \
+ferromagnetism, source of the VDOS curve (Kresch et al. 2007) and its \
+deficit: mean squared displacement 10% above the measured one). Data lines \
+unchanged."""

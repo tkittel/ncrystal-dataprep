@@ -1,0 +1,65 @@
+{
+ "subentry": "41323003",
+ "title": " Interaction cross sections of certain metals with cold neutrons",
+ "authors": [
+  "V.E.Zhitarev",
+  "A.M.Motorin",
+  "S.B.Stepanov"
+ ],
+ "references": [
+  "(J,SJA,50,325,1981)",
+  "(J,AE,50,350,1981)"
+ ],
+ "data": {
+  "heads": [
+   "WVE-LN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "ANGSTROM",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.6
+   ],
+   [
+    40.3,
+    43.5,
+    45.5,
+    48.3,
+    50.8,
+    53.1,
+    57.1,
+    61.0
+   ],
+   [
+    1.4,
+    1.5,
+    1.4,
+    1.5,
+    1.9,
+    1.6,
+    1.5,
+    1.0
+   ]
+  ]
+ },
+ "conditions": {
+  "err-analys": ". Sample thickness error < 1.%. No information given",
+  "facility": "",
+  "inc-spect": "Wave-length resolution DELTA-LAMBDA/LAMBDA ~= 0.03",
+  "method": "",
+  "sample": ".Nickel polycrystal, purity 99.96 % , thickness 2 mm, density 8.90 gram/cm3. Sample temperature 22+-3 deg C.",
+  "status": "Table 1."
+ }
+}

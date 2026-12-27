@@ -1,0 +1,86 @@
+summary = """
+Nickel in its fcc structure (Wyckoff 1963, COD 9008476, a=3.52387Aa), stable from 0 to 1728K and ferromagnetic below 631K. Magnetic scattering is not included: at most 2% of the Bragg intensity. The site is cubic, so displacements are isotropic. The VDOS was digitised from the phonon density of states measured by Kresch et al. (2007), at a temperature not known. It is too soft: the mean squared displacement at 293K, 0.0051Aa^2, is 10% above the 0.0047(1)Aa^2 recommended by Butt et al. (1988), and the heat capacity at 100K is 3.7% above NIST-JANAF, less the electronic part. Energies scaled by 1.05 would fit the displacement, with Bragg cross sections at 293K 3.2% higher at 1Aa wavelength and 1.1% at 2Aa, and total cross sections changed by at most 0.3%.
+
+The measured total cross sections spread by about 10%. The more consistent sets are 1 to 4% below the curve from 0.01 to 1eV, and within 1% at 3 to 10eV.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ni_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+comment = "The measurements spread by about 10%. Allen et al. 1954, Palevsky 1954 and Gatti et al. 1954 are 1 to 4% below Ni_sg225.ncmat from 0.01 to 1 eV, Brown and Bollinger 1958 8 to 12% below. Merrison and Wiblin 1952 is 9% above at 1 to 3 eV and within 1% at 3 to 10 eV, where the cross section is nearly the free scattering plus absorption of the element data. Magnetic scattering (Ni is ferromagnetic below 631 K) is not included: at most 2% of the nuclear Bragg intensity, less in the total cross section. Shown on request: Havens and Rainwater 1951 (4 to 20% below), Malik et al. 1970, Zhitarev et al. 1981, and the fine powder of Adib et al. 1979, up to twice the curve below the Bragg cut-off from small-angle scattering."
+xmin = 1e-4
+xmax = 10
+
+[[plot.data]]
+exfor = "11762002"
+
+[[plot.data]]
+exfor = "11355002"
+
+[[plot.data]]
+exfor = "21070002"
+
+[[plot.data]]
+exfor = "11468003"
+
+[[plot.data]]
+exfor = "21282003"
+
+[[plot.data]]
+exfor = "11732004"
+extra = true
+
+[[plot.data]]
+exfor = "10501015"
+extra = true
+
+[[plot.data]]
+exfor = "41323003"
+extra = true
+
+[[plot.data]]
+exfor = "30776005"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table Ni-001 (an evaluation), less the electronic part. At 100 K Cv of Ni_sg225.ncmat is 3.7% above Cp: its phonons are too soft. Above, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the magnetic heat capacity, which rises to the Curie point at 631 K (not shown)."
+xmin = 2
+xmax = 500
+
+[[plot.data]]
+literature = "janaf_ni001_ni"
+gamma = [6.8e-03, 7.3e-03]
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), with a margin for the spread of the measurements. It includes a magnetic part."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the mean phonon energies there: NIST-JANAF, less the electronic part, implies phonon energies 2 to 3% above those of Ni_sg225.ncmat from 100 to 300 K, a lower bound, as the magnetic entropy is not removed."
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "janaf_ni001_ni_entropy"
+gamma = [6.8e-03, 7.3e-03]
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), with a margin for the spread of the measurements. It includes a magnetic part."
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.37(1) Aa^2 at 293 K, the mean of diffraction measurements, a mean squared displacement of 0.0047(1) Aa^2. Ni_sg225.ncmat gives 0.0051 Aa^2, 10% more: its phonons are too soft. With the energies scaled by 1.05, Bragg cross sections at 293 K would be 3.2% higher at 1 Aa and 1.1% at 2 Aa."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1988_ni"
+element = "Ni"
