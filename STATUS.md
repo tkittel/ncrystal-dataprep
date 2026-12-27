@@ -149,10 +149,7 @@ the file is, and by the effect of anisotropic `uij`):
   - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
     too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
     calibration.
-- Tools: shared helpers for Born-von Karman VDOS (`bvk.py`, 5 copies), the
-  rock salt shell model (2 copies), elastic constants, and two-temperature
-  msd fits belong in `devel/pypath/ncdataprep/`. `digitise` should take
-  non-JPEG images and a target colour. The entropy panel of
+- Tools: `digitise` should take non-JPEG images and a target colour. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.

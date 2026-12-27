@@ -34,11 +34,10 @@
 import csv
 import json
 
-import bvk
 import bvk_diamond as bd
 import numpy as np
 
-from ncdataprep import matutils, phonons
+from ncdataprep import bvk, matutils, phonons
 
 MASS = 28.0855
 A = 5.4307 # Aa, the cell of the data file

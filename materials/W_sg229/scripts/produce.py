@@ -36,10 +36,9 @@ import csv
 import functools
 import textwrap
 
-import bvk
 import NCrystal as NC
 
-from ncdataprep import matutils, phonons
+from ncdataprep import bvk, matutils, phonons
 
 fn = 'W_sg229.ncmat'
 a = 3.16469

@@ -26,7 +26,6 @@
 # springs: positive for a stiff first shell), so that M w^2 is an
 # eigenvalue of sum_n Phi_n (1 - cos q.r_n). Energies at chosen q, and the
 # VDOS (histogram on a regular mesh) and msd (sum over the same mesh).
-# Shared by the materials with such tables (identical copies).
 
 import itertools
 

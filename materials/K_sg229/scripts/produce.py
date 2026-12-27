@@ -29,11 +29,10 @@
 # scaled by the mean shift of the phonons measured at 299K by Buyers and
 # Cowley (1969).
 
-import bvk
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 fn = 'K_sg229.ncmat'
 fn_scaled = 'K_sg229_scaled.ncmat'

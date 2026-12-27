@@ -212,10 +212,10 @@ compares the Bragg cross sections.
 
 - Shell models A to G of Sangster et al. (1970), Table 3, calculated with
   `scripts/breathing.py` (written for MgO: rigid ion Mg, O with a shell
-  that can also change its radius, Ewald sums of `scripts/rocksalt.py`,
-  copied from LiF). `scripts/bvk.py` (of Ba) is for one atom per cell and
+  that can also change its radius, Ewald sums of `ncdataprep.rocksalt`,
+  shared with LiF and NaF). `ncdataprep.bvk` is for one atom per cell and
   does not apply. Checks: for models without breathing (D'=B', G2
-  infinite) it equals `rocksalt.py` within 4e-14 THz, and it gives the
+  infinite) it equals `ncdataprep.rocksalt` within 4e-14 THz, and it gives the
   frequencies Sangster et al. print for models D, F and G in Table 1
   within 0.1 THz. `scripts/shellmodel.py` sums over a Gamma-centred mesh
   reduced by the 48 operations of m-3m (120^3 for D, 60^3 for the others,

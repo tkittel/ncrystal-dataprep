@@ -133,7 +133,7 @@ calculated from their Born-von Karman fit to the phonons measured at
 to 19.4 meV and NCrystal extends it as E^2 below.
 
 The force constants of Stassis et al. (Table II) were used to calculate
-the VDOS again (`scripts/bvk.py`: 64^3 q points with a 4 times finer mesh
+the VDOS again (`ncdataprep.bvk`: 64^3 q points with a 4 times finer mesh
 near q=0, histogram). They reproduce the measured phonons at X (3.64 and
 4.63 THz against 3.63(6) and 4.52(8)) and give a mean phonon energy of
 13.61 meV (file 13.59) and a cut-off at 19.2 meV. Below 7.3 meV they give

@@ -36,10 +36,9 @@ import csv
 import functools
 import json
 
-import bvk
 import NCrystal as NC
 
-from ncdataprep import matutils, phonons
+from ncdataprep import bvk, matutils, phonons
 
 fn = 'Al_sg225.ncmat'
 mass = 26.9815

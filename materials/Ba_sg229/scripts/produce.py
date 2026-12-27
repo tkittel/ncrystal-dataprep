@@ -37,12 +37,11 @@ import functools
 import json
 import textwrap
 
-import bvk
 import NCrystal as NC
 import numpy as np
 from scipy.optimize import brentq
 
-from ncdataprep import matutils, phonons
+from ncdataprep import bvk, matutils, phonons
 
 fn = 'Ba_sg229.ncmat'
 a = 5.025

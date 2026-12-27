@@ -32,12 +32,11 @@
 
 import csv
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Rb_sg229.ncmat'
 el = 'Rb'

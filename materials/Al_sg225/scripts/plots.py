@@ -35,13 +35,12 @@ import functools
 import tarfile
 import tempfile
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils, plots, qe
+from ncdataprep import bvk, compare, matutils, plots, qe
 
 fn = produce.fn
 mass = produce.mass

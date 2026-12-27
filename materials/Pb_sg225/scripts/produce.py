@@ -37,12 +37,11 @@ import functools
 import json
 import textwrap
 
-import bvk
 import NCrystal as NC
 import numpy as np
 from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils
+from ncdataprep import bvk, compare, matutils
 
 fn = 'Pb_sg225.ncmat'
 a = 4.9505

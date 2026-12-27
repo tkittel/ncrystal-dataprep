@@ -32,11 +32,12 @@
 # of the primitive cell). A breathing shell moves the part of it nearest a
 # neighbour along the bond, so it adds to the radial stretch of its bonds.
 # Without breathing (G infinite) and with D'=B' this is the shell model of
-# rocksalt.py (checked in shellmodel.py). Coulomb terms with the Ewald
-# sums of rocksalt.py.
+# ncdataprep.rocksalt (checked in shellmodel.py). Coulomb terms with the
+# Ewald sums of ncdataprep.rocksalt.
 
 import numpy as np
-import rocksalt
+
+from ncdataprep import rocksalt
 
 E2 = rocksalt.E2
 

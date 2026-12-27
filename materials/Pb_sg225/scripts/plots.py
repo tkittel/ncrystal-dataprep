@@ -35,14 +35,13 @@
 # validation plots and data for ncrystal-datalib. Prints the numbers quoted
 # in the README and the headers.
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 from produce import butt_B, butt_dB, electronic_entropy, fn, mass, table
 from scipy.interpolate import PchipInterpolator
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 out = matutils.subdir( 'output' )
 inp = matutils.subdir( 'input' )

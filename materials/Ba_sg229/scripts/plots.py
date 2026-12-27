@@ -37,13 +37,12 @@ import functools
 import tarfile
 import tempfile
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn, mass, peng_B, peng_T, table, theta_from_msd
 
-from ncdataprep import compare, matutils, plots, qe
+from ncdataprep import bvk, compare, matutils, plots, qe
 
 out = matutils.subdir( 'output' )
 exfor_havens = '11361007'

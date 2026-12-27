@@ -174,7 +174,7 @@ kept. No uij: the site is cubic (m-3m), so displacements are isotropic.
 ## Dynamics
 
 Candidates, all as VDOS in NCrystal (`scripts/produce.py`,
-`scripts/plots.py`, and `scripts/bvk.py` for the force constant models:
+`scripts/plots.py`, and `ncdataprep.bvk` for the force constant models:
 64^3 q points with a 4 times finer mesh near q=0, and 192^3 for the curves
 of the data files, against the noise of the histogram):
 

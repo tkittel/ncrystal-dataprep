@@ -156,7 +156,7 @@ The site is cubic (m-3m): displacements are isotropic, no uij.
 The VDOS curve is from Landolt-Boernstein III/13a (1981), which does not
 say how it was made. It agrees with model A of Cowley et al. 1966, force
 constants fitted to the phonons measured at 9K (their Table II, with a
-Born-von Karman model on a fine q-mesh, `scripts/bvk.py`): mean phonon
+Born-von Karman model on a fine q-mesh, `ncdataprep.bvk`): mean phonon
 energy 6.43 against 6.46 meV, cut-off 10.0 meV, the measured zone
 boundary phonons reproduced (H 2.208, N 0.531, 1.506, 2.418, P 1.801 THz
 against 2.21, 0.53, 1.50, 2.40, 1.78 measured). The model has somewhat

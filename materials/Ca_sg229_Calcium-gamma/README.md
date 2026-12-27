@@ -165,7 +165,7 @@ for 740K, so the value of the file is kept.
 
 The Debye model is a simplification: a bcc metal has low transverse
 modes. The force constants of Heiroth et al. 1986 (Table II) were used to
-calculate a VDOS curve (`scripts/bvk.py`: 64^3 q points with a 4 times
+calculate a VDOS curve (`ncdataprep.bvk`: 64^3 q points with a 4 times
 finer mesh near q=0, histogram). The 726K set reproduces their Fig. 4 (H
 4.94, N 1.32, 2.98 and 4.80, P 3.29 THz) and gives f_-2=5.234 with nu_m
 4.97 THz, against 5.220 in the model of Sears and Shelley, so it is the

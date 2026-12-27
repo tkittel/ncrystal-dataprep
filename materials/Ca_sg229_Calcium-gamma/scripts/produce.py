@@ -31,11 +31,10 @@
 
 import functools
 
-import bvk
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 fn = 'Ca_sg229_Calcium-gamma.ncmat'
 fn_heiroth = 'Ca_sg229_Calcium-gamma_heiroth.ncmat'

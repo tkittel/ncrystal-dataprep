@@ -30,11 +30,10 @@
 
 import functools
 
-import bvk
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 fn = 'Rb_sg229.ncmat'
 fn_205 = 'Rb_sg229_205K.ncmat'

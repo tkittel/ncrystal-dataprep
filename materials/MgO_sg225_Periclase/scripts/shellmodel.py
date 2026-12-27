@@ -38,10 +38,9 @@ import json
 import breathing
 import NCrystal as NC
 import numpy as np
-import rocksalt
 from scipy.optimize import linear_sum_assignment
 
-from ncdataprep import matutils, phonons
+from ncdataprep import matutils, phonons, rocksalt
 
 a = 4.211
 KB = 8.617333262e-5 # [eV/K]

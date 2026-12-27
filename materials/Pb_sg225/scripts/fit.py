@@ -35,11 +35,10 @@ import csv
 import itertools
 import json
 
-import bvk
 import numpy as np
 from scipy.optimize import least_squares
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 NSHELLS = 12
 mass = 207.2

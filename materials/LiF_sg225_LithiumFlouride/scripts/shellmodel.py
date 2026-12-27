@@ -23,16 +23,15 @@
 
 
 
-# Phonons of the shell model II of G. Dolling, H. G. Smith, R. M. Nicklow,
-# P. R. Vijayaraghavan and M. K. Wilkinson, Phys. Rev. 168 (1968) 970,
-# fitted to their inelastic neutron scattering data of 7LiF at 298K
-# (parameters from their Table III), with rocksalt.py: frequencies at the
-# symmetry points (7Li, to check against their Table IV), VDOS per element
-# and msd (natural Li). Also phonondb at the same points.
+# Phonons of the shell model II of G. Dolling, H. G. Smith, R. M. Nicklow, P. R.
+# Vijayaraghavan and M. K. Wilkinson, Phys. Rev. 168 (1968) 970, fitted to their
+# inelastic neutron scattering data of 7LiF at 298K (parameters from their Table
+# III), with ncdataprep.rocksalt: frequencies at the symmetry points (7Li, to
+# check against their Table IV), VDOS per element and msd (natural Li). Also
+# phonondb at the same points.
 
-import rocksalt
 
-from ncdataprep import matutils
+from ncdataprep import matutils, rocksalt
 
 # Table III, model II (A2, B2: F-F forces, Li rigid), with the lattice
 # parameter of 7LiF at 25C of J. Thewlis, Acta Cryst. 8 (1955) 36.

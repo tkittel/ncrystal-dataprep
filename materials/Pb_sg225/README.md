@@ -198,7 +198,7 @@ proposal is scaled to 298K. The scaling by entropy (0.967) and by the
 measured frequency shifts (0.974) differ by 0.7%. The entropy is preferred
 as it is a direct measurement of the spectrum at that temperature.
 
-Candidates (all VDOS curves from force constants via `scripts/bvk.py`,
+Candidates (all VDOS curves from force constants via `ncdataprep.bvk`,
 unchanged from materials/Ba_sg229, on a 128^3 mesh):
 
 - **Proposal** (`output/Pb_sg225.ncmat`): fit at 80K scaled by 0.967.

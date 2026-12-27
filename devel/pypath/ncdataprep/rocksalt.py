@@ -32,8 +32,7 @@
 # shells, ionic charge Z (e), and per ion the electrical polarisability alpha
 # (units of v) and the short-range polarisability d (e). An ion with alpha=0
 # is rigid. Cores and shells are point charges, with Ewald sums for the
-# Coulomb terms. The same file is in the scripts of LiF and NaF (to become a
-# module of ncdataprep).
+# Coulomb terms.
 
 import json
 
@@ -41,7 +40,7 @@ import NCrystal as NC
 import numpy as np
 from scipy.special import erfc
 
-from ncdataprep import matutils, phonons
+from . import matutils, phonons
 
 E2 = 14.3996454784 # e^2/(4 pi epsilon0) [eV Aa]
 # sqrt(eV/(Aa^2 u)) in THz (angular frequency to frequency)

@@ -22,19 +22,20 @@
 ################################################################################
 
 # Born-von Karman model of the diamond structure (two atoms per primitive
-# cell, an extension of bvk.py, which has monatomic cubic lattices only),
-# from the force constants of Flensburg and Stewart (Phys. Rev. B 60 (1999)
-# 284, Table I, sixth neighbours, in N/m, as springs: positive for a stiff
-# first shell), in the notation of Herman (1959). Positions are in units of
-# a/4, with atom A at the origin and the atoms B at odd coordinates with a
-# sum of 3 modulo 4 (B at (1,1,1)). Energies at chosen q from the dynamical
+# cell, an extension of ncdataprep.bvk, which has monatomic cubic lattices
+# only), from the force constants of Flensburg and Stewart (Phys. Rev. B 60
+# (1999) 284, Table I, sixth neighbours, in N/m, as springs: positive for a
+# stiff first shell), in the notation of Herman (1959). Positions are in
+# units of a/4, with atom A at the origin and the atoms B at odd coordinates
+# with a sum of 3 modulo 4 (B at (1,1,1)). Energies at chosen q from the dynamical
 # matrix, and force constants for phonopy (for the VDOS, the displacements
 # and the branches, as for the DFT phonons).
 
 import itertools
 
 import numpy as np
-from bvk import AMU, HBAR, MEV
+
+from ncdataprep.bvk import AMU, HBAR, MEV
 
 # The representative neighbour of each shell and the components of its
 # matrix (row-major, 'name' or '-name'). The assignment of the symbols of

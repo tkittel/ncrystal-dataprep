@@ -30,12 +30,11 @@
 # ncrystal-datalib: validation plots, data from publications and the data
 # file of the scaled candidate.
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'K_sg229.ncmat'
 el = 'K'

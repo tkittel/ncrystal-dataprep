@@ -177,7 +177,7 @@ of phonondb the Bragg cross section changes by at most 0.01 barn/atom
 - phonondb mp-7000 (`output/..._phonondb.ncmat`).
 - Materials Project mp-6930 (`output/..._mp.ncmat`).
 - Force constants fitted to the measured dispersion (BvK): not
-  applicable, `bvk.py` handles monatomic cubic crystals only, and quartz
+  applicable, `ncdataprep.bvk` handles monatomic cubic crystals only, and quartz
   has 9 atoms and 27 branches.
 - No measured phonon spectrum of quartz in numerical form was found.
 

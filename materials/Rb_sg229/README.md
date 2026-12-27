@@ -136,7 +136,7 @@ The site is cubic (m-3m): displacements are isotropic, no uij.
 The VDOS curve is the one at 120K of Landolt-Boernstein III/13a (1981).
 It is the distribution of Copley and Brockhouse 1973 from their force
 constants fitted at 120K: the constants of their Table 2, with a
-Born-von Karman model on a fine q-mesh (`scripts/bvk.py`), give the same
+Born-von Karman model on a fine q-mesh (`ncdataprep.bvk`), give the same
 curve (mean phonon energy 3.883 against 3.887 meV, first moment 0.939
 THz as in the paper, dotted line below). The models reproduce the
 measured zone boundary phonons (Table 1 of the paper):

@@ -23,17 +23,16 @@
 
 
 
-# Phonons of the shell model VI of W. J. L. Buyers, Phys. Rev. 153 (1967)
-# 923, fitted to his inelastic neutron scattering data of NaF at room
-# temperature (parameters from his Table III), with rocksalt.py: frequencies
-# at the symmetry points, at the wave vectors of his Table V (to check
-# against the model values there) and at those of the measured frequencies
-# in his text, VDOS per element and msd. Also phonondb at the same points.
+# Phonons of the shell model VI of W. J. L. Buyers, Phys. Rev. 153 (1967) 923,
+# fitted to his inelastic neutron scattering data of NaF at room temperature
+# (parameters from his Table III), with ncdataprep.rocksalt: frequencies at
+# the symmetry points, at the wave vectors of his Table V (to check against the
+# model values there) and at those of the measured frequencies in his text, VDOS
+# per element and msd. Also phonondb at the same points.
 
 import numpy as np
-import rocksalt
 
-from ncdataprep import matutils
+from ncdataprep import matutils, rocksalt
 
 # Table III, model VI (A2, B2: F-F forces), polarisabilities given in Aa^3,
 # here in units of v. With a=4.62Aa (not the measured 4.634Aa) the model

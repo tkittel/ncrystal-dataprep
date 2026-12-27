@@ -31,13 +31,12 @@
 # files for ncrystal-datalib: validation plots, data from publications and
 # the data file of the candidate from force constants.
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Ca_sg229_Calcium-gamma.ncmat'
 el = 'Ca'

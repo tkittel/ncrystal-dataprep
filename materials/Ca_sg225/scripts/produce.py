@@ -30,11 +30,10 @@
 
 import functools
 
-import bvk
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 fn = 'Ca_sg225.ncmat'
 a = 5.5884

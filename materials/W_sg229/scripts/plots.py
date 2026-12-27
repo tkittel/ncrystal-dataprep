@@ -35,13 +35,12 @@
 
 import functools
 
-import bvk
 import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn, mass, table
 
-from ncdataprep import compare, matutils, phonons, plots
+from ncdataprep import bvk, compare, matutils, phonons, plots
 
 out = matutils.subdir( 'output' )
 inp = matutils.subdir( 'input' )
