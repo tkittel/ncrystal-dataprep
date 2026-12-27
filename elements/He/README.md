@@ -11,9 +11,9 @@ for He4.
   doi:10.1103/PhysRevLett.124.012501). With it the world average is
   3.0993(25) fm.
 - Total cross sections of He gas: Rorer et al. 1969 (0.19 to 6.2 eV) are
-  0.90 of the old value, and match the new one to 1%. The same data match
+  0.90 of the cross section with 3.26548 fm, and match 3.0982 fm to 1%. The same data match
   NCrystal for Ne (+0.5%) and Ar (-2.6%). Genin et al. 1963 (2 to 25 meV)
-  scatter around the new value.
+  scatter around 3.0982 fm.
 - Bound sigma_s 1.188(5) b (Haddock et al. 2019,
   doi:10.1103/PhysRevC.100.064002) gives b 3.075 fm. Mughabghab 2018 has
   3.13(3) fm.

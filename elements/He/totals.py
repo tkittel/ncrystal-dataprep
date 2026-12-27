@@ -21,9 +21,10 @@
 ##                                                                            ##
 ################################################################################
 
-# Total cross section of He_Gas_STP with the old and the new scattering
-# length of He, against measured totals of He gas (EXFOR, in the csv files
-# here). Writes totals.svg next to this script.
+# Total cross section of He_Gas_STP with the scattering lengths of He of
+# Sears 1992 and of Haun et al. 2020, against measured totals of He gas
+# (EXFOR, in the csv files of this folder). Writes totals.svg next to this
+# script.
 
 import pathlib
 

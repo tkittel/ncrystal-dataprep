@@ -85,8 +85,8 @@ a.axvspan( 8.15, 8.45, color = '#257de0', alpha = 0.18, lw = 0 )
 a.axvline( 8.3, color = '#257de0', lw = 1.2 )
 top = len( data ) - 0.3
 a.text( 7.5, top, 'Sears 1992: 7.6(8)', ha = 'right', va = 'bottom' )
-a.text( 8.5, top, 'new: 8.3(2)', ha = 'left', va = 'bottom',
-        color = '#1757ac' )
+a.text( 8.5, top, '8.3(2): 1986, 2016, 2019', ha = 'left',
+        va = 'bottom', color = '#1757ac' )
 a.set_xlabel( '9Be thermal (2200 m/s) capture cross section (mb)' )
 a.set_xlim( 4.5, 11.5 )
 a.set_ylim( -0.7, len( data ) + 0.6 )
