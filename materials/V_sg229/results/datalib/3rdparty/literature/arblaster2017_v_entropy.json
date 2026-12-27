@@ -1,0 +1,20 @@
+{
+ "id": "arblaster2017_v_entropy",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "Thermodynamic Properties of Vanadium",
+  "publication": "Journal of Phase Equilibria and Diffusion 38 (2017) 51-64",
+  "year": 2017,
+  "doi": "10.1007/s11669-016-0514-7"
+ },
+ "origin": "Entropy of vanadium from 6 to 298.15 K, the selected values of Table 17 of the publication (with the electronic part), from an evaluation of calorimetry, so shown as calculated. Copied from the text layer of the PDF of the publisher.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [6.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "s_J_per_K_mol": [0.0603, 0.107, 0.185, 0.292, 0.437, 0.623, 1.129, 1.833, 2.761, 3.876, 5.107, 6.405, 7.739, 9.087, 10.434, 11.769, 13.084, 14.373, 15.633, 16.862, 18.056, 19.217, 20.34, 21.426, 22.476, 23.492, 24.477, 25.43, 26.354, 27.251, 28.123, 28.97, 29.644]
+  }
+ ]
+}

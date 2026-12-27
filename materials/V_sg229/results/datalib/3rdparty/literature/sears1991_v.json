@@ -1,0 +1,20 @@
+{
+ "id": "sears1991_v",
+ "reference": {
+  "authors": ["V.F.Sears", "S.A.Shelley"],
+  "title": "Debye-Waller factor for elemental crystals",
+  "publication": "Acta Crystallographica A47 (1991) 441-446",
+  "year": 1991,
+  "doi": "10.1107/S0108767391002970"
+ },
+ "origin": "Debye-Waller factor B of vanadium from the model of the publication (eqs. 14 and 15, with f_-1 + (pi^2/3) alpha y^2 below T = 0.2 T_m), with the coefficients of its Table 1 for V (nu_m 8.10 THz, T_m 389 K, alpha 5.424, f_-2 3.845, f_-1 1.655, f_2 0.506), fitted to the phonon spectrum of Page, Proceedings of the Physical Society 91 (1967) 76. Calculated from these coefficients at the temperatures given (B = 0.581 Aa^2 at 293 K, 0.58(2) in Table 2 of the publication).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 20.0, 50.0, 77.0, 100.0, 150.0, 200.0, 293.0, 400.0, 600.0, 800.0, 1000.0],
+   "b_AA2": [0.1612, 0.1646, 0.1886, 0.2277, 0.2459, 0.3262, 0.4127, 0.5812, 0.7803, 1.157, 1.537, 1.918]
+  }
+ ]
+}

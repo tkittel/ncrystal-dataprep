@@ -1,0 +1,97 @@
+{
+ "subentry": "20369004",
+ "title": "-The scattering cross-section of 92-u-235 between 0.025 ev and 1 eV.-",
+ "authors": [
+  "H.Ceulemans",
+  "F.Poortmans"
+ ],
+ "references": [
+  "(C,70HELSINKI,1,461,197006)",
+  "(W,CEULEMANS,197102)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "EN-RSL",
+   "DATA",
+   "DATA-ERR",
+   "FLAG"
+  ],
+  "units": [
+   "MEV",
+   "MEV",
+   "B",
+   "B",
+   "NO-DIM"
+  ],
+  "data": [
+   [
+    2.524e-08,
+    3.575e-08,
+    4.135e-08,
+    6.942e-08,
+    1.005e-07,
+    3.95e-07,
+    6.604e-07,
+    7.63e-07,
+    1.003e-06
+   ],
+   [
+    5e-11,
+    8e-11,
+    1e-10,
+    2e-10,
+    4e-10,
+    3e-09,
+    7e-09,
+    8e-09,
+    1e-08
+   ],
+   [
+    10.08,
+    9.06,
+    8.8,
+    7.93,
+    7.41,
+    6.12,
+    5.85,
+    5.78,
+    5.76
+   ],
+   [
+    0.06,
+    0.1,
+    0.04,
+    0.04,
+    0.04,
+    0.09,
+    0.08,
+    0.19,
+    0.09
+   ],
+   [
+    null,
+    1.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1.0,
+    null
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": ".The third plus higher contamination in the neutrons of the desired energy is less than 1 per cent. .with high statistical accuracy the total cross-section was measured as a check on local thickness fluctuations, and the conclusion is that the local thickness is lower than the average thickness by (1 +- 0.5) per cent. .A simple yet reliable correction for the fraction of the number of fission neutrons was made using the high and low channel and a thin cd-shield around the sample.",
+  "detector": "Scattering and fission neutrons detected in a scattering chamber equipped with he-3 proportional counters. .The axes of the He3 proportional counters are parallel to the incident beam and scattering neutrons between 15 degrees and 165 degrees angles can be detected. .fission counts in high energy channels used for correcting for fission counts in the low channel, see correction.",
+  "err-analys": ".The experimental standard deviation is about 1 per- cent. the errors of the cross section represents two standard deviations for the 2nd series of experiments consisting of a scan between 0.8 ev and 0.025 ev. .for the 1st series experiments between 0.02 ev and 0.2 ev, the measurement was repeated a large number of times such that the variance of the mean was less than 0.5 per cent at each point. .Energy resolution based on the systematic error of the crystal spectrometer. the relative values of the energies were about ten times more accurate. .the data error estimates are the results of a statistical analysis on the raw transmission data.",
+  "facility": "Crystal spectrometer with a silicon single crystal (111).",
+  "inc-source": "THE BR2 REACTOR OF SCK/CEN, MOL.",
+  "inc-spect": ".From the (111) planes of a silicon single crystal, the second order diffraction is forbidden and third plus higher order contamination amounted to less than 1 per cent. .the neutron beam had a diameter of about 0.20 cm and covered only part of the sample surface.",
+  "method": "The diffraction on the (111) planes of a silicon crystal.",
+  "status": ".Data taken from private communication and from helsinki conference proceedings. .TAKEN FROM PRIV.COMM. CEULEMANS, LETTER TO NDCC 731220",
+  "flag": "SAMPLE THICKNESS 6.936E21 AT/B.",
+  "sample": ".DIAMETER 3.002 CM, THICKNESS 2.070E22 AT/B (SEE FLAG)."
+ }
+}

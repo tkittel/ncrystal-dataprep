@@ -1,0 +1,10 @@
+stdlib = [ "V_sg229.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 56
+changelog = """V_sg229.ncmat: header updated (title, phase range 0 to \
+2201K, use for normalisation, structure reference in the usual form, COD \
+9012770 and Materials Project mp-146 as compatible entries, full author list \
+and title of the VDOS reference, notes that the VDOS has too many modes at \
+low energies against the measured heat capacity and entropy, with numbers, \
+and that this hardly changes the total cross section). Data unchanged."""

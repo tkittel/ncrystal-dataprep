@@ -1,0 +1,61 @@
+{
+ "subentry": "11653002",
+ "title": "Resonant scattering of slow neutrons.",
+ "authors": [
+  "B.N.Brockhouse"
+ ],
+ "references": [
+  "(J,CJP,31,432,1953)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    2.1e-08,
+    3.25e-08,
+    4.1e-08,
+    5.05e-08,
+    6.68e-08,
+    8.54e-08,
+    9.95e-08,
+    1.17e-07,
+    1.67e-07,
+    2.83e-07,
+    6.3e-07,
+    9.07e-07,
+    1.23e-06,
+    4.53e-06
+   ],
+   [
+    11.04,
+    9.7,
+    9.17,
+    8.78,
+    8.36,
+    7.94,
+    7.35,
+    7.46,
+    6.96,
+    6.65,
+    6.23,
+    6.18,
+    5.79,
+    5.27
+   ]
+  ]
+ },
+ "conditions": {
+  "analysis": "The counting rate with a specimen was compared with that from a vanadium standard scatterer. The background counting rate was taken with an empty sample holder in position and subtracted from the counting rates of the specimen and the standard.",
+  "detector": "An annular bank of six BF3 (enriched in B10) counters which surrounded the scattering chamber. A thin BF3 counter monitored the neutron beam and all counting rates were normalized to a common beam intensity.",
+  "facility": "",
+  "rel-ref": "- description of spectrometer",
+  "status": "Data from author in pdf-files; resonance parameters from the text of CJP,31,432,1953"
+ }
+}
