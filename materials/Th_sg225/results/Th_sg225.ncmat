@@ -1,0 +1,78 @@
+NCMAT v8
+#
+# Thorium (Th, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1633K (then bcc up to
+# the melting point, 2023K) [1].
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Cubic closest
+#     packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008485
+#    https://www.crystallography.net/cod/9008485.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-37
+#
+# The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+# software from Figure 4 (dashed curve) of:
+#
+#    "Phonon density of states in aluminium, calcium, lead and thorium"
+#    V. A. Korshunov, Izvestiya Akademii Nauk SSSR, Metally (1985), no. 3,
+#    p. 205
+#
+# How that curve was obtained, and for which temperature, is not known.
+# Its phonon energies are too low below room temperature: by the
+# heat capacities and entropies measured in [2], by 4.0 to 4.3% at 50 to
+# 100K, and its harmonic heat capacity exceeds the measured one by 17.5%
+# at 20K, 6.7% at 30K and 3.1% at 50K (the electronic part, not removed,
+# would widen these gaps). Its mean squared displacement at 293K,
+# 0.0103Aa^2, is 12% above that of a model fitted to the phonon density of
+# states from the measured dispersion (0.0092Aa^2, V. F. Sears and S. A.
+# Shelley, Acta Cryst. A47 (1991) 441). With its energies scaled by 1.044
+# to fit the entropy at 100K it gives 0.0094Aa^2, and Bragg cross sections
+# at 293K 9%, 7% and 5% higher at 0.5, 0.8 and 1Aa wavelength. Total cross
+# sections change by less than 0.2%.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: J. K. Fink, M. G. Chasanov and L. Leibowitz, "Thermophysical
+#       properties of thorium and uranium systems for use in reactor
+#       safety analysis", report ANL-CEN-RSD-77-1 (1977),
+#       https://doi.org/10.2172/5291605
+#  [2]: R. E. Skochdopole, "Low temperature heat capacities of thorium,
+#       gadolinium and erbium", thesis, Iowa State College (1954),
+#       https://doi.org/10.31274/rtd-180813-14191
+#
+@CELL
+  cubic 5.0843
+@SPACEGROUP
+  225
+@ATOMSITES
+  Th 0 0 0
+@DYNINFO
+  element  Th
+  fraction 1
+  type     vdos
+  vdos_egrid .00417094 .0145288
+  vdos_density .104866 .111224 .117582 .12394 .130298 .136735 .144324 .153799
+    .165926 .178053 .192325 .20872 .226611 .250733 .274855 .298607 .315861
+    .324674 .331214 .337754 .344278 .350737 .357196 .363655 .369711 .374774
+    .379838 .384902 .389966 .394754 .399254 .403754 .408255 .412149 .415558
+    .418968 .422377 .424535 .426448 .42836 .430273 .431752 .433062 .434371
+    .435267 .433527 .431787 .430047 .428307 .426567 .425617 .424872 .423557
+    .420427 .417297 .414168 .41346 .413182 .412367 .406117 .399868 .39252
+    .383994 .375468 .368369 .361528 .354686 .348411 .342313 .336214 .332998
+    .331399 .332711 .33453 .337767 .341004 .343862 .340423 .333085 .325766
+    .318538 .31131 .304082 .297788 .291971 .286319 .281063 .275806 .27055 .26629
+    .262284 .258277 .25489 .251396 .24724 .243085 .239061 .235406 .23175 .228366
+    .225843 .223321 .220799 .2176 .213418 .208168 .202986 .198039 .193092
+    .187836 .182305 .176957 .17426 .178241 .190248 .207977 .226662 .246645
+    .272078 .29633 .328374 .358715 .400388 .44872 .519214 .613898 .734609
+    .890313 1 .922675 .776243 .625314 .517337 .357086 .196787 .18625 .175663
+    .165588 .155542 .145363 .135151 .121333 .106874 .0913897 .073894 .0563983
+    .0382215 .0211783 .0095229 0

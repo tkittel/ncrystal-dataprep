@@ -1,0 +1,19 @@
+{
+ "id": "skochdopole1954_th_entropy",
+ "reference": {
+  "authors": ["R.E.Skochdopole"],
+  "title": "Low temperature heat capacities of thorium, gadolinium and erbium",
+  "publication": "Thesis, Iowa State College (1954)",
+  "year": 1954,
+  "doi": "10.31274/rtd-180813-14191"
+ },
+ "origin": "Entropy of thorium metal (adiabatic calorimetry), smoothed values of Table 4 of the thesis, converted from cal/(K g-atom) with 1 cal = 4.184 J. The same measurements as Griffel and Skochdopole, J. Am. Chem. Soc. 75 (1953) 5250.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [20, 50, 100, 150, 200, 250, 298.16],
+   "s_J_per_K_mol": [1.7154, 11.5897, 25.6688, 35.3966, 42.7396, 48.6306, 53.3878]
+  }
+ ]
+}

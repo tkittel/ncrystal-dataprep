@@ -1,0 +1,58 @@
+summary = """
+Thorium in its fcc structure, stable from 0 to 1633K, with a=5.0843Aa (Wyckoff 1963, COD 9008485). The site is cubic, so displacements are isotropic.
+
+The VDOS was digitised from a figure of Korshunov (1985), whose origin and temperature are not known. Against the calorimetry of Skochdopole (1954) it is too soft at low temperatures: its harmonic heat capacity is 17.5% too high at 20K and 3% at 50K, and the entropy implies phonon energies 4.0 to 4.3% too low at 50 to 100K. Its mean squared displacement at 293K, 0.0103Aa^2, is 12% above models from the measured dispersion (0.0092Aa^2). With energies scaled by 1.044 to fit the entropy at 100K, Bragg cross sections at 293K would be 9% higher at 0.5Aa and 5% at 1Aa wavelength, while total cross sections change by less than 0.2%. The measured total cross sections of Th metal are 3 to 7% below the file from 0.01 to 1eV, which points to the element data rather than to the phonons.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Th_sg225.ncmat against measured total cross sections, heat
+# capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+cfg = [""]
+extra_cfg = ["temp=77K"]
+comment = "Total cross sections of thorium metal. The four most recent sets lie 3 to 7% below Th_sg225.ncmat from 0.01 to 1 eV (medians of the ratio 0.93 to 0.97, Kobayashi 1982 0.94 to 1.00) and 8 to 9% below at 1 to 3 eV, where absorption is small. The phonon spectrum changes the curve by less than 0.2% there, so the offset points to the element data of NCrystal (bound scattering cross section 13.36 b), not to this data file. The Bragg edges (the last one at 5.87 Aa, 2.4 meV) are below the energies measured."
+xmin = 1e-3
+xmax = 10
+
+[[plot.data]]
+exfor = "10956002"
+
+[[plot.data]]
+exfor = "10973002"
+
+[[plot.data]]
+exfor = "21964002"
+
+[[plot.data]]
+exfor = "21759002"
+extra = true
+
+[[plot.data]]
+exfor = "12247002"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured on thorium metal by Skochdopole 1954 (smoothed values). The phonon spectrum of Th_sg225.ncmat, digitised from a figure of Korshunov 1985, is too soft at low temperatures: its harmonic heat capacity exceeds the measured one by 17.5% at 20 K, 6.7% at 30 K and 3.1% at 50 K, before the electronic part is removed. Above 100 K, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the electronic part, so the heat capacity can not test the spectrum there."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "skochdopole1954_th"
+gamma_reason = "The measurements give no electronic heat capacity coefficient (Skochdopole assumed it negligible from 18 to 28 K), and none from another source was checked. Removing it would lower the measured values and widen the gap to the harmonic curve at low temperatures."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. The phonon energies of Th_sg225.ncmat are too low by 4.0% at 50 K and 4.3% at 100 K by the measured entropy (no electronic part removed, which would make the gap larger). With its energies scaled by 1.044 (the entropy at 100 K), the mean squared displacement at 293 K would be 0.0094 Aa^2 instead of 0.0103 Aa^2 (models from the measured dispersion: 0.0092 Aa^2), and Bragg cross sections at 293 K 9%, 7% and 5% higher at 0.5, 0.8 and 1 Aa wavelength."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "skochdopole1954_th_entropy"
+gamma_reason = "The measurements give no electronic heat capacity coefficient (Skochdopole assumed it negligible from 18 to 28 K), and none from another source was checked. Removing it would lower the measured values and widen the gap to the harmonic curve at low temperatures."
