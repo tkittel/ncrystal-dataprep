@@ -939,7 +939,7 @@ index d56f973..0e86ab2 100644
  SCBragg(nfamilies=11;dmin=1.51041Aa;dmax=3.47871Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
 diff --git a/tests/scripts/plot.log b/tests/scripts/plot.log
-index 360591a..545d2ad 100644
+index b71f248..64ee891 100644
 --- a/tests/scripts/plot.log
 +++ b/tests/scripts/plot.log
 @@ -127,6 +127,7 @@ CALLING ResultOf[plt.gca(..)].set_ylabel('Cross section per atom (barn)')
