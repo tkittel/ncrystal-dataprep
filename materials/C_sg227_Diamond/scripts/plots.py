@@ -41,11 +41,23 @@ from ncdataprep import compare, matutils, plots, review
 R = 8.314462618
 CAL = 4.184
 
-# W. DeSorbo, J. Chem. Phys. 21 (1953) 876, Table II: smoothed Cp at
-# 298.16K (1.4615 cal/(g-atom K)), and the entropy at 298.16K from the
-# abstract and Table III (0.568(5) cal/(g-atom K)).
-desorbo = { 'T' : 298.16, 'cp' : 1.4615 * CAL, 'S' : 0.568 * CAL,
-            'S_err' : 0.005 * CAL }
+# W. DeSorbo, J. Chem. Phys. 21 (1953) 876, Table II: smoothed Cp and S
+# (cal/(g-atom K)) of his calorimetry, checked against the page. Rows below
+# 40 K left out: the paper calls its data below about 30 K of heuristic
+# value only (p. 876), and prints the 25 and 30 K rows in parentheses. It
+# states an inaccuracy of perhaps 5% at 70 K and about 30% at 40 K, and the
+# entropy at 298.16 K as 0.568(5) cal/(g-atom K) (abstract).
+desorbo_T = [ 40, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150,
+              160, 170, 175, 180, 190, 200, 210, 220, 225, 230, 240, 250, 260,
+              270, 275, 280, 290, 298.16, 300 ]
+desorbo_cp = [ 0.0034, 0.0054, 0.0089, 0.0154, 0.0203, 0.0262, 0.0418,
+               0.0590, 0.0820, 0.1120, 0.1295, 0.1481, 0.1899, 0.2391,
+               0.2941, 0.3516, 0.3829, 0.4156, 0.4842, 0.5584, 0.6382,
+               0.7223, 0.7653, 0.8078, 0.8953, 0.9884, 1.0859, 1.1829,
+               1.2319, 1.2810, 1.3790, 1.4615, 1.4805 ]
+desorbo_TS = [ 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 298.16, 300 ]
+desorbo_S = [ 0.0032, 0.0083, 0.0192, 0.0393, 0.0722, 0.1202, 0.1828, 0.2601,
+              0.3524, 0.4596, 0.5684, 0.5775 ]
 
 # COD 2300702 (Houben et al., J. Appl. Cryst. 56 (2023) 633): Uiso of C
 # from neutron powder diffraction (time of flight, Rietveld) at 293K. COD
@@ -103,14 +115,26 @@ def plot_msd():
                'Aa^2' )
 
 def plot_thermo():
-    dev = compare.plot_thermo( files(), [ desorbo['T'] ], [ desorbo['cp'] ],
-                               [ desorbo['S'] ], 'DeSorbo 1953', 320 )
-    for lbl, ( dc, ds ) in dev.items():
-        S = compare.entropy_file( dict( files() )[lbl], [ desorbo['T'] ] )[0]
-        print( f'{lbl}: at 298.16K Cv/Cp-1 {dc[0]:+.4f}, S {S:.4f} against '
-               f'{desorbo["S"]:.4f}({desorbo["S_err"]:.4f}) J/(K mol) '
-               f'({S / desorbo["S"] - 1:+.4f}), phonon energies from entropy '
-               f'{100 * ds[0]:+.2f}%' )
+    # Cv and entropy against DeSorbo 1953 at the rows with both (plot), and
+    # Cv/Cp-1 at all rows (printed).
+    cp = dict( zip( desorbo_T, desorbo_cp, strict = True ) )
+    TS = np.asarray( desorbo_TS, dtype = float )
+    dev = compare.plot_thermo( files(), TS, CAL * np.array( [ cp[t] for t in
+                                                             desorbo_TS ] ),
+                               CAL * np.asarray( desorbo_S ),
+                               'DeSorbo 1953 (smoothed)', 320 )
+    for lbl, ( _, ds ) in dev.items():
+        print( f'{lbl}: phonon energies from entropy at',
+               ', '.join( f'{t:g}K {100 * x:+.2f}%' for t, x in
+                          zip( TS, ds, strict = True ) ) )
+        S = compare.entropy_file( dict( files() )[lbl], [ 298.16 ] )[0]
+        print( f'  S at 298.16K {S:.4f} against {CAL * 0.5684:.4f} J/(K mol)'
+               f' ({S / ( CAL * 0.5684 ) - 1:+.4f})' )
+    T = np.asarray( desorbo_T, dtype = float )
+    for lbl, f in files():
+        r = compare.cv_file( f, T ) / ( CAL * np.asarray( desorbo_cp ) ) - 1
+        print( f'{lbl}: Cv/Cp-1 at', ', '.join(
+            f'{t:g}K {x:+.3f}' for t, x in zip( T, r, strict = True ) ) )
     T = [ 20, 30, 50, 100, 200 ]
     c = { lbl : compare.cv_file( f, T ) for lbl, f in files() }
     a, b = c.values()
@@ -210,11 +234,17 @@ element = "C"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "DeSorbo 1953 at 298 K (smoothed): the harmonic heat capacity of \
-C_sg227_Diamond.ncmat is 2.0% below it. Cp - Cv of diamond is below 0.1% \
-there, so the phonon spectrum is slightly too stiff, as the entropy also \
-shows. The Materials Project spectrum is 1.6% above, which a harmonic heat \
-capacity can not be. The full table (25 to 300 K) is not yet included."
+comment = "DeSorbo 1953, smoothed, from 40 K (the publication calls its \
+data below about 30 K of heuristic value only, and states an inaccuracy of \
+perhaps 5% at 70 K and about 30% at 40 K). The harmonic heat capacity of \
+C_sg227_Diamond.ncmat is within 1.3% of it from 90 to 130 K and 1.2 to 2.4% \
+below from 140 to 300 K (2.0% at 298 K). Cp - Cv of diamond is below 0.1% \
+there, so the phonon spectrum is slightly too stiff at room temperature, as \
+the entropy also shows. At 50 to 70 K it is 15 to 23% above, more than the \
+stated inaccuracy: the heat capacity there comes from the modes below about \
+40 meV, where the curve is extended as E^2 (1.1% of the modes). The \
+Materials Project spectrum is 1.4 to 2.8% above from 110 to 300 K and 8 to \
+10% above at 60 to 70 K, which a harmonic heat capacity can not be."
 xmin = 5
 xmax = 300
 
@@ -226,9 +256,11 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "DeSorbo 1953 at 298 K, from the measured heat capacity: \
-C_sg227_Diamond.ncmat is 2.3% below it, which corresponds to phonon \
-energies 0.2% too high on average."
+comment = "DeSorbo 1953, from the measured heat capacity, 50 to 300 K: \
+C_sg227_Diamond.ncmat is 2.3% below it at 298 K, which corresponds to \
+phonon energies 0.2% too high on average. The Materials Project spectrum is \
+1.1% above (energies 0.1% too low). Below 150 K the entropy is less than \
+0.3 J/(K mol) and tests little."
 xmin = 5
 xmax = 300
 
@@ -255,21 +287,23 @@ def datalib():
     dref = ref( [ 'W.DeSorbo' ], 'Specific heat of diamond at low '
                 'temperatures', 'The Journal of Chemical Physics 21 (1953) '
                 '876-880', 1953, '10.1063/1.1699050' )
-    origin = ( ' of diamond (about 80 g of fragmented boart) at 298.16 K, from'
-               ' adiabatic calorimetry from 20 to 300 K' )
+    origin = ( ' of diamond (about 80 g of fragmented boart), from adiabatic'
+               ' calorimetry from 20 to 300 K, as smoothed in Table II of the'
+               ' publication, converted from cal/(g-atom K) with 1 cal ='
+               ' 4.184 J. The rows at 25 and 30 K are left out: the'
+               ' publication calls its data below about 30 K of heuristic'
+               ' value only, and states an inaccuracy of perhaps 5% at 70 K'
+               ' and about 30% at 40 K.' )
+    j = lambda v: [ float( f'{CAL * x:.5g}' ) for x in v ] # noqa: E731
     compare.export_literature(
-        'desorbo1953_diamond', dref, 'Heat capacity Cp' + origin + ', the '
-        'smoothed value of Table II of the publication (1.4615 cal/(g-atom '
-        'K)).', 'heat_capacity', [ { 'temperatures_K' : [ desorbo['T'] ],
-                                     'cp_J_per_K_mol' : [ round(
-                                         desorbo['cp'], 4 ) ] } ] )
+        'desorbo1953_diamond', dref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : desorbo_T,
+                             'cp_J_per_K_mol' : j( desorbo_cp ) } ] )
     compare.export_literature(
-        'desorbo1953_diamond_entropy', dref, 'Entropy' + origin + ', '
-        '0.568(5) cal/(g-atom K) (abstract and Table III of the '
-        'publication).', 'entropy', [ {
-            'temperatures_K' : [ desorbo['T'] ],
-            's_J_per_K_mol' : [ round( desorbo['S'], 4 ) ],
-            's_err_J_per_K_mol' : [ round( desorbo['S_err'], 4 ) ] } ] )
+        'desorbo1953_diamond_entropy', dref, 'Entropy' + origin + ' The'
+        ' abstract gives 0.568(5) cal/(g-atom K) at 298.16 K.', 'entropy',
+        [ { 'temperatures_K' : desorbo_TS, 's_J_per_K_mol' : j( desorbo_S ) }
+          ] )
     compare.export_literature(
         'houben2023_diamond', ref( [ 'A.Houben', 'Y.Meinerzhagen',
                                      'N.Nachtigall', 'P.Jacobs',

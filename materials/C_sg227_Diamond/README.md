@@ -46,10 +46,14 @@ claims were checked:
 - COD 9008564 (Wyckoff 1963, used), 9012290, 9011997, 2300702 (CC0), mp-66
   structure and phonon DOS (pheasy, CC BY 4.0, Materials Project).
 - W. DeSorbo, "Specific heat of diamond at low temperatures", J. Chem.
-  Phys. 21 (1953) 876, https://doi.org/10.1063/1.1699050: Cp at 298.16K
-  (1.4615 cal/(g-atom K), Table II) and the entropy at 298.16K (0.568(5)
-  cal/(g-atom K), abstract and Table III), typed into `scripts/plots.py`
-  and checked against the page.
+  Phys. 21 (1953) 876, https://doi.org/10.1063/1.1699050: Table II
+  (smoothed Cp from 40 to 300K, S from 50 to 300K, cal/(g-atom K)),
+  transcribed and checked against the page, typed into `scripts/plots.py`
+  and converted with 1 cal = 4.184 J. The rows at 25 and 30K are left
+  out: the paper calls its data below about 30K of heuristic value only
+  (p. 876) and prints them in parentheses. It states an inaccuracy of
+  perhaps 5% at 70K and about 30% at 40K, and the entropy at 298.16K as
+  0.568(5) cal/(g-atom K) (abstract).
 - A. Houben, Y. Meinerzhagen, N. Nachtigall, P. Jacobs and R. Dronskowski,
   "POWTEX visits POWGEN", J. Appl. Cryst. 56 (2023) 633,
   https://doi.org/10.1107/S1600576723002819: Uiso 0.001710(4) Aa^2 of
@@ -84,7 +88,7 @@ pheasy, at a=3.5551 Aa) and the measurements:
 | msd at 293.15K | 0.001807 Aa^2 | 0.001812 Aa^2 | 0.001710(4) Aa^2 (Houben et al. 2023) |
 | msd at 20K | 0.001596 Aa^2 | 0.001618 Aa^2 | |
 | Cv/Cp - 1 at 298.16K | -1.95% | +1.59% | Cp 6.1149 J/(K mol) (DeSorbo 1953) |
-| S at 298.16K | 2.323 (-2.3%) | 2.404 (+1.2%) | 2.377(21) J/(K mol) |
+| S at 298.16K | 2.323 (-2.3%) | 2.404 (+1.1%) | 2.378 J/(K mol) (Table II) |
 
 ![msd](results/plots/msd.svg)
 
@@ -95,10 +99,25 @@ alpha about 1.0e-6/K and K_T about 443 GPa), so a harmonic Cv above the
 measured Cp is wrong: the Materials Project curve is slightly too soft at
 room temperature, the kept curve slightly too stiff. The entropy differences
 correspond to mean phonon energies 0.2% too high (kept) and 0.1% too low
-(Materials Project): both are close. Spot checks against Table II of
-DeSorbo (smoothed): the kept curve is +0.7% at 100K (Cp 0.2469 J/(K mol))
-and -1.3% at 200K (2.336 J/(K mol)). DeSorbo gives his data as 5% uncertain
-at 70K and 30% at 40K.
+(Materials Project): both are close.
+
+Against all of Table II of DeSorbo (smoothed, from 40K), Cv/Cp - 1:
+
+| T [K] | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 150 | 200 | 250 | 298.16 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kept (Xie et al. 1999) | -0.069 | +0.151 | +0.225 | +0.156 | +0.055 | -0.013 | +0.008 | -0.020 | -0.013 | -0.015 | -0.019 |
+| Materials Project mp-66 | -0.252 | -0.019 | +0.096 | +0.076 | +0.013 | -0.029 | +0.008 | +0.016 | +0.028 | +0.025 | +0.016 |
+
+From 140 to 300K the kept curve is 1.2 to 2.4% below the measured Cp and
+the Materials Project 1.4 to 2.8% above (from 110K), as at 298K. At 50 to
+70K the kept curve is 15 to 23% above, more than the stated inaccuracy (5%
+at 70K): Cv there comes from the modes below about 40 meV, where NCrystal
+extends the curve as E^2 (1.1% of the modes, against 0.92% for a Debye
+model with the Debye temperature of 2242K that DeSorbo gives at 60K). The
+Materials Project curve, 8 to 10% above at 60 and 70K, does better there.
+The 40K row (30% inaccuracy) decides nothing. This low energy part carries
+little of the msd (within 1.4% of the Materials Project at all
+temperatures), so cross sections hardly depend on it.
 
 The curve starts at 40.5 meV, below which NCrystal uses E^2. This part
 (1.1% of the modes, 1.07% for the Materials Project) is softer than the
@@ -124,18 +143,20 @@ On the validation page (`results/datalib/`):
   scattering, which NCrystal leaves out, adds about 0.2% at these energies
   (2 Z |b_ne| / b, `docs/sources.md`).
 - msd: Houben et al. 2023 at 293K.
-- heat capacity and entropy: DeSorbo 1953 at 298.16K.
+- heat capacity and entropy: DeSorbo 1953, Table II (Cp from 40 to 300K,
+  S from 50 to 300K).
 - the Materials Project VDOS as an extra data file, with its reason.
 - the VDOS (no measured spectrum in numbers).
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
-Missing: the heat capacity of DeSorbo from 25 to 300K (Table I or II of the
-paper, to be transcribed), thermal total cross sections of bulk diamond
-(none in EXFOR), and measured displacements at other temperatures.
+Missing: heat capacities below 40K (those of DeSorbo are of heuristic
+value only there), thermal total cross sections of bulk diamond (none in
+EXFOR), and measured displacements at other temperatures.
 `ncdatalibtool check -n biome` passes in a clone with these files.
 
 ## Open issues
 
-- The tables of DeSorbo 1953 (Table I, measured Cp from 20 to 300K, or
-  Table II, smoothed, 25 to 300K) are wanted for the heat capacity plot.
+- The heat capacity at 50 to 70K (15 to 23% above DeSorbo 1953) points to
+  too many modes in the E^2 extension below 40.5 meV. Not changed in a
+  header-only pass: the effect on cross sections is small.

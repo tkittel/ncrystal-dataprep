@@ -7,14 +7,13 @@
   "year": 1953,
   "doi": "10.1063/1.1699050"
  },
- "origin": "Entropy of diamond (about 80 g of fragmented boart) at 298.16 K, from adiabatic calorimetry from 20 to 300 K, 0.568(5) cal/(g-atom K) (abstract and Table III of the publication).",
+ "origin": "Entropy of diamond (about 80 g of fragmented boart), from adiabatic calorimetry from 20 to 300 K, as smoothed in Table II of the publication, converted from cal/(g-atom K) with 1 cal = 4.184 J. The rows at 25 and 30 K are left out: the publication calls its data below about 30 K of heuristic value only, and states an inaccuracy of perhaps 5% at 70 K and about 30% at 40 K. The abstract gives 0.568(5) cal/(g-atom K) at 298.16 K.",
  "terms": "publication-values",
  "quantity": "entropy",
  "series": [
   {
-   "temperatures_K": [298.16],
-   "s_J_per_K_mol": [2.3765],
-   "s_err_J_per_K_mol": [0.0209]
+   "temperatures_K": [50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 298.16, 300],
+   "s_J_per_K_mol": [0.013389, 0.034727, 0.080333, 0.16443, 0.30208, 0.50292, 0.76484, 1.0883, 1.4744, 1.923, 2.3782, 2.4163]
   }
  ]
 }

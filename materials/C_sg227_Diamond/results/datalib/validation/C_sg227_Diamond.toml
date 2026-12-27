@@ -48,7 +48,7 @@ element = "C"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "DeSorbo 1953 at 298 K (smoothed): the harmonic heat capacity of C_sg227_Diamond.ncmat is 2.0% below it. Cp - Cv of diamond is below 0.1% there, so the phonon spectrum is slightly too stiff, as the entropy also shows. The Materials Project spectrum is 1.6% above, which a harmonic heat capacity can not be. The full table (25 to 300 K) is not yet included."
+comment = "DeSorbo 1953, smoothed, from 40 K (the publication calls its data below about 30 K of heuristic value only, and states an inaccuracy of perhaps 5% at 70 K and about 30% at 40 K). The harmonic heat capacity of C_sg227_Diamond.ncmat is within 1.3% of it from 90 to 130 K and 1.2 to 2.4% below from 140 to 300 K (2.0% at 298 K). Cp - Cv of diamond is below 0.1% there, so the phonon spectrum is slightly too stiff at room temperature, as the entropy also shows. At 50 to 70 K it is 15 to 23% above, more than the stated inaccuracy: the heat capacity there comes from the modes below about 40 meV, where the curve is extended as E^2 (1.1% of the modes). The Materials Project spectrum is 1.4 to 2.8% above from 110 to 300 K and 8 to 10% above at 60 to 70 K, which a harmonic heat capacity can not be."
 xmin = 5
 xmax = 300
 
@@ -60,7 +60,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "DeSorbo 1953 at 298 K, from the measured heat capacity: C_sg227_Diamond.ncmat is 2.3% below it, which corresponds to phonon energies 0.2% too high on average."
+comment = "DeSorbo 1953, from the measured heat capacity, 50 to 300 K: C_sg227_Diamond.ncmat is 2.3% below it at 298 K, which corresponds to phonon energies 0.2% too high on average. The Materials Project spectrum is 1.1% above (energies 0.1% too low). Below 150 K the entropy is less than 0.3 J/(K mol) and tests little."
 xmin = 5
 xmax = 300
 
