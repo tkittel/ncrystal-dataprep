@@ -69,13 +69,17 @@ the file is, and by the effect of anisotropic `uij`):
     and ENDF/B-VIII.0 (Al, Ca and Xe in full in
     [proposals/element_data](proposals/element_data/README.md)). For the
     maintainer to decide, not yet written up as proposals:
+    - Evidence per element goes to `elements/` (He and Be so far). To do:
+      the same for Al, Ca and Xe, and every other value differing from
+      Sears 1992, so that all are presented alike.
     - He: b 3.0982 fm (Haun 2020), agreed, as NCrystal patch 080400.
+    - Be: abs 8.3 mb, agreed. sigma_inc (0.0018 or 0.004 b) and b (7.79 or
+      7.77 fm) still open.
     - Ti: proposed abs 6.43 b, bound sigma_s 4.02 b (sigma_inc 2.53 b),
       b -3.438 fm kept (Koester 1993 for the first two, Bauspiess 1978).
       Waits for the papers of Joki 1961 and Schmunk 1960 (their samples).
-    - Be and Rb: being assessed in full (measurements, samples,
-      corrections) before anything else. The quick audit gave Be abs
-      8.27 mb (Be filters +7% at 20 to 77 K) and Rb sigma_inc 0.
+    - Rb: proposed sigma_inc 0 (Koester 1981, Copley and Rowe < 0.1 b).
+      Waits for the paper of Koester 1981.
     - Tabled until NCrystal has energy-dependent cross sections: V
       sigma_inc 4.96 b, Cu (b 7.689 fm, sigma_inc 0.50 b), N b 9.26 fm, Mg
       sigma_inc 0.050 b (all 1 to 2%, not certain), Dy abs 943 b (Dy-164
