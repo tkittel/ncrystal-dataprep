@@ -151,7 +151,9 @@ the file is, and by the effect of anisotropic `uij`):
     calibration.
 - Tools: `digitise` should take non-JPEG images and a target colour.
   `compare.exfor` should read EXFOR tables with EN-MIN and EN-MAX
-  columns (Th_sg225 has its own reader). In a datalib clone, `ncdatalibtool
+  columns (Th_sg225 has its own reader, Koester 1987 for Ge is checked in
+  its plots.py only) and with two DATA columns (EXFOR 23721002, left out
+  for diamond). In a datalib clone, `ncdatalibtool
   fetch` does not refresh codes.json after a checkout unless the cached
   EXFOR files are removed, and literature ids can not have hyphens. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
