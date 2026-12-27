@@ -39,10 +39,26 @@ patch `080500-atomdb-beryllium-absorption.patch`). Sears 1992 had 7.6(8) mb.
   higher than NCrystal 4.4.6, from impurities of the Be samples of the
   1950s to 1980s.
 
+Incoherent cross section: kept at 0.0018 b, as in Sears 1992. Mughabghab
+2018 has 0.004(1) b, which would raise the totals of Be below the Bragg
+cut-off by 9% (5 Aa) and 6% (8 Aa) at 20 K.
+
+- Glaettli et al. 1987 (doi:10.1007/BF01292403) measured the spin
+  dependence of 9Be directly, by pseudomagnetic precession, which
+  impurities other than hydrogen can not affect: b+ - b- = +0.24(7) fm,
+  sigma_inc 0.0017(10) b. Hydrogen would lower the value, but only if its
+  relaxation time matched that of 9Be. The error is mostly from the
+  Korringa constant of Be.
+- 0.004(1) b is from Scherm and Schmatz 1964 (doi:10.1515/zna-1964-0310):
+  the scattering of Be of 99.98% purity (BeO up to 3000 ppm) below the
+  Bragg cut-off at low temperature, rising from 4.1 mb at 6.7 Aa to 6.2 mb
+  at 11.3 Aa from BeO inclusions, extrapolated to 4(1) mb at zero
+  wavelength. The authors call it an upper limit of the spin-incoherent
+  cross section, as it includes impurities (by their estimate, 0.2 at% O
+  gives about 10 mb).
+- Mughabghab's own b+ 7.87(4) and b- 7.63(4) fm give 0.0017 b.
+
 Open:
 
-- sigma_inc: 0.0018(9) b (Sears, from Glaettli et al. 1987) or 0.004(1) b
-  (Mughabghab 2018, contradicting his own b+ and b-). At 20 K below the
-  Bragg cut-off it matters as much as the absorption.
 - b: 7.79 fm, or 7.77(2) fm from the epithermal totals of Koester and
   Waschkowski 1973 and Harvey et al. 1982 (-0.5% on Bragg peaks).
