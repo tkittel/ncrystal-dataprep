@@ -351,8 +351,8 @@ def datalib():
                 ' and Chemical Reference Data 23 (1994) 385', 1994,
                 alcock['doi'], alcock['url'] )
     origin = ( ' of crystalline sodium from 5 to 298.15 K, the values'
-               ' adopted in Table 3.9 of the publication (rows chosen in'
-               ' ncrystal-dataprep) from the calorimetry in the literature,'
+               ' adopted in Table 3.9 of the publication (a selection of its'
+               ' rows) from the calorimetry in the literature,'
                ' including the electronic part (gamma = 1.36(4) mJ/(K^2'
                ' mol), section 3.6 there). Below 50 K the samples contain a'
                ' small part of the close-packed low temperature phase. An'

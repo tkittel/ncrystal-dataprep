@@ -44,7 +44,8 @@ cal = 4.184
 
 # R. E. Skochdopole, thesis, Iowa State College (1954), Table 3 (smoothed
 # Cp and Cv of Th, cal/(K g-atom), rows chosen here) and Table 4 (entropy,
-# all rows), read from the page images.
+# rows to 298.16K), read from the page images. Cv at 150K is printed 5.894,
+# as at 145K: probably a misprint for about 5.926 (neighbouring rows).
 skoch_T = [ 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 150, 200,
             250, 298.16 ]
 skoch_cp = [ 1.106, 1.801, 2.397, 2.910, 3.355, 3.733, 4.048, 4.529, 4.878,
@@ -286,7 +287,7 @@ def datalib():
                ' Skochdopole, J. Am. Chem. Soc. 75 (1953) 5250.' )
     compare.export_literature(
         'skochdopole1954_th', r, 'Heat capacity Cp' + origin.format(
-            3, ' (rows chosen in ncrystal-dataprep)' ), 'heat_capacity',
+            3, ' (a selection of its rows)' ), 'heat_capacity',
         [ { 'temperatures_K' : skoch_T, 'cp_J_per_K_mol' :
             [ round( cal * x, 4 ) for x in skoch_cp ] } ] )
     compare.export_literature(
