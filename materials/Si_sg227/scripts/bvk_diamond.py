@@ -27,9 +27,9 @@
 # (1999) 284, Table I, sixth neighbours, in N/m, as springs: positive for a
 # stiff first shell), in the notation of Herman (1959). Positions are in
 # units of a/4, with atom A at the origin and the atoms B at odd coordinates
-# with a sum of 3 modulo 4 (B at (1,1,1)). Energies at chosen q from the dynamical
-# matrix, and force constants for phonopy (for the VDOS, the displacements
-# and the branches, as for the DFT phonons).
+# with a sum of 3 modulo 4 (B at (1,1,1)). Energies at chosen q from the
+# dynamical matrix, and force constants for phonopy (for the VDOS, the
+# displacements and the branches, as for the DFT phonons).
 
 import itertools
 
