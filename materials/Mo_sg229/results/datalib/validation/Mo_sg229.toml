@@ -1,0 +1,86 @@
+summary = """
+Molybdenum in its bcc structure (Wyckoff 1963, COD 9008543, a=3.1473Aa), stable from 0 to 2896K. The VDOS was read off the spectrum at 296K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Powell et al. 1977. Its heat capacity and entropy agree with NIST-JANAF within 1.1% from 100 to 298K once the electronic part is removed.
+
+Its msd at 293K is 12% below the measured B=0.25(2)Aa^2 (1.5 standard deviations). Phonons 6.5% softer, which match it, would lower the Bragg cross section by 2.8% at 1Aa wavelength (6.6% at 0.6Aa), but change the total cross section by less than 0.2%.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Mo_sg229.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal neutrons"
+cfg = [""]
+comment = "Bragg scattering makes up most of the cross section of molybdenum below 0.1 eV (4.9 of 7.7 barn at 1.8 Aa wavelength), absorption most of the rest. At 1 Aa inelastic scattering is 0.98 barn of the total 6.9 barn. Kropff Moreno et al. 1978 are 2 to 3% lower than the curve from 5 meV to 10 eV, Levin et al. 1951 agree within 0.3% from 0.1 to 1 eV, Meaze et al. 2007 are 6% lower at 16 to 100 meV and 2% higher from 1 to 10 eV, Wang et al. 2008 are 4 to 10% lower. Egelstaff and Taylor 1950 are 3% higher in the Bragg region and 13 to 14% higher from 0.1 to 8 eV. Over 10 eV the resonances of the isotopes are not modelled. Shown on request: Egelstaff 1953 (1.2 to 5.7 meV) and Salama and Mazher 1984 (metal sheets, 8 to 14% lower than the curve from 5 meV to 2 eV)."
+
+[[plot.data]]
+exfor = "30413002"
+
+[[plot.data]]
+exfor = "11915002"
+
+[[plot.data]]
+exfor = "31594002"
+
+[[plot.data]]
+exfor = "31603002"
+
+[[plot.data]]
+exfor = "21376005"
+
+[[plot.data]]
+exfor = "21278015"
+extra = true
+
+[[plot.data]]
+exfor = "30795002"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF gives Cp of molybdenum from 100 K, with the electronic part (gamma = 2.0 mJ/(K^2 mol) at low temperatures, Kittel, subtracted in the plot). Mo_sg229.ncmat is within 1.1% of Cp - gamma T from 100 to 298 K. No measurements at lower temperatures are shown. Over 300 K, Cp - Cv grows larger than these differences, so the plot ends at 300 K."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_mo002_mo"
+gamma = [2.0e-3, 2.0e-3]
+gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Less the electronic part, the entropies of NIST-JANAF imply phonon energies within 0.2% of those of Mo_sg229.ncmat from 100 to 298 K."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_mo002_mo_entropy"
+gamma = [2.0e-3, 2.0e-3]
+gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "B = 0.25(2) Aa^2 of Butt et al. 1988 at 293 K is 14% higher than that of Mo_sg229.ncmat (0.220 Aa^2), 1.5 times its error. The model of Sears and Shelley 1991, fitted to the phonon spectrum of the same force constants (Powell et al. 1977), agrees within 0.2% at 293 K. Phonons 6.5% softer, which match Butt et al., would lower the Bragg cross section by 2.8% at 1 Aa wavelength (6.6% at 0.6 Aa)."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1988_mo"
+element = "Mo"
+
+[[plot.data]]
+literature = "sears1991_mo"
+element = "Mo"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of molybdenum is shown: the spectra in the sources of Mo_sg229.ncmat are calculated from force constants fitted to the measured dispersion."

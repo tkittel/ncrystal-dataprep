@@ -1,0 +1,104 @@
+{
+ "subentry": "21278015",
+ "title": "-The thermal neutron cross sections of Hf,Br,V,Se,Mo and Bi -.",
+ "authors": [
+  "P.A.Egelstaff"
+ ],
+ "references": [
+  "(R,AERE-N/R-1147,195304)",
+  "(P,AERE-N/R-1131,195304)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MEV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.18e-09,
+    1.3e-09,
+    1.44e-09,
+    1.44e-09,
+    1.61e-09,
+    1.61e-09,
+    1.8e-09,
+    1.8e-09,
+    2.03e-09,
+    3.31e-09,
+    3.47e-09,
+    3.6e-09,
+    3.77e-09,
+    3.89e-09,
+    4.1e-09,
+    4.28e-09,
+    4.5e-09,
+    4.65e-09,
+    4.93e-09,
+    5.13e-09,
+    5.67e-09
+   ],
+   [
+    11.6,
+    11.8,
+    10.9,
+    12.0,
+    9.5,
+    10.0,
+    9.7,
+    9.9,
+    9.1,
+    7.1,
+    7.2,
+    7.2,
+    7.4,
+    7.8,
+    9.6,
+    11.7,
+    12.6,
+    13.0,
+    12.8,
+    12.7,
+    11.9
+   ],
+   [
+    0.8,
+    0.7,
+    0.5,
+    0.5,
+    0.4,
+    0.4,
+    0.4,
+    0.3,
+    0.3,
+    0.355,
+    0.36,
+    0.36,
+    0.37,
+    0.39,
+    0.48,
+    0.585,
+    0.63,
+    0.65,
+    0.64,
+    0.635,
+    0.595
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "Corrected for in scattering.",
+  "detector": "Scintillation detector of area 0.02 m**2.",
+  "err-analys": "Statistical errors derived from a nomogram given in appendix.",
+  "facility": "Slow chopper.",
+  "inc-source": "Reactor neutrons.",
+  "method": "Time of flight, described in AERE-N/R-1131. Distance from sample to detector was 3 meters. Also pile oscillator for independent measurements of absorption cross sections.",
+  "status": "Corresponds to graphs in AERE-N/R-1131. From NEUDADA, original data from Egelstaff, December 1954.",
+  "sample": "Rolled Sheet Metal. Metal plate from 0.0010 to 0.0025 eV and metal powder from 0.0025 to 0.0060 eV."
+ }
+}

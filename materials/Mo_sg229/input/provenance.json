@@ -1,4 +1,99 @@
 {
+ "Mo_sg229.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "butt1988_table1.csv": {
+  "doi": "10.1107/S0108767387011929",
+  "note": "values transcribed from the publication",
+  "origin": "N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44 (1988) 396",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0108767387011929"
+ },
+ "cod_9008543.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, cited by the file, used",
+  "origin": "Crystallography Open Database entry 9008543",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008543.html"
+ },
+ "cod_9012432.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Jette and Foote 1935, 298K",
+  "origin": "Crystallography Open Database entry 9012432",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012432.html"
+ },
+ "exfor_11915002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11915002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/119/11915.json"
+ },
+ "exfor_21278015.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21278015",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/212/21278.json"
+ },
+ "exfor_21376005.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21376005",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/213/21376.json"
+ },
+ "exfor_30413002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30413002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/304/30413.json"
+ },
+ "exfor_30795002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30795002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/307/30795.json"
+ },
+ "exfor_31594002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 31594002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/315/31594.json"
+ },
+ "exfor_31603002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 31603002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/316/31603.json"
+ },
+ "janaf_Mo-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline Mo",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Mo-002.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
@@ -6,5 +101,21 @@
   "retrieved": "2026-12-17",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-129"
+ },
+ "mp-129.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-129",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-129"
+ },
+ "sears1991_tables.csv": {
+  "doi": "10.1107/S0108767391002970",
+  "note": "values transcribed from the publication",
+  "origin": "V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0108767391002970"
  }
 }

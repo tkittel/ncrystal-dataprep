@@ -1,0 +1,20 @@
+{
+ "id": "janaf_mo002_mo",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Mo-002 (molybdenum, crystal)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity of molybdenum from 100 to 298.15 K, from table Mo-002 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 250.0, 298.15, 300.0],
+   "cp_J_per_K_mol": [13.495, 21.507, 23.074, 23.933, 23.958]
+  }
+ ]
+}

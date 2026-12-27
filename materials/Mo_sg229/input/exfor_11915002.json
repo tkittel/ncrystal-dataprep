@@ -1,0 +1,64 @@
+{
+ "subentry": "11915002",
+ "title": "SURVEY OF NEUTRON CROSS SECTIONS OF ELEMENTS AND ISOTOPES.",
+ "authors": [
+  "M.Levin",
+  "L.J.Rainwater",
+  "W.W.Havens Jr"
+ ],
+ "references": [
+  "(P,CU-94,5,5103)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.108,
+    0.119,
+    0.132,
+    0.146,
+    0.151,
+    0.164,
+    0.184,
+    0.209,
+    0.239,
+    0.278,
+    0.325,
+    0.39,
+    0.472,
+    0.581,
+    0.74,
+    0.97
+   ],
+   [
+    7.8,
+    5.79,
+    6.22,
+    6.7,
+    7.3,
+    6.67,
+    6.4,
+    6.38,
+    6.35,
+    6.35,
+    6.3,
+    6.35,
+    6.22,
+    6.1,
+    6.02,
+    5.99
+   ]
+  ]
+ },
+ "conditions": {
+  "status": "",
+  "facility": "SLOW NEUTRON VELOCITY SPECTROMETER"
+ }
+}

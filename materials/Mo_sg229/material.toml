@@ -1,0 +1,10 @@
+stdlib = [ "Mo_sg229.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 54
+changelog = """Mo_sg229.ncmat: header updated (title, phase range 0 to \
+2896K, structure reference in the usual form, Materials Project mp-129 as a \
+compatible entry, source of the lattice parameter, VDOS reference with its \
+chapter, figure and DOI and the force constants it comes from, notes that \
+its msd is 12% below the measured Debye-Waller factor and on the effect on \
+Bragg scattering, with numbers). Data unchanged."""

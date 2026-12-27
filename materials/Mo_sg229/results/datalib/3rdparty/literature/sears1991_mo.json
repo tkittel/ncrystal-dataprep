@@ -1,0 +1,20 @@
+{
+ "id": "sears1991_mo",
+ "reference": {
+  "authors": ["V.F.Sears", "S.A.Shelley"],
+  "title": "Debye-Waller factor for elemental crystals",
+  "publication": "Acta Crystallographica A47 (1991) 441-446",
+  "year": 1991,
+  "doi": "10.1107/S0108767391002970"
+ },
+ "origin": "Debye-Waller factor B of molybdenum from the model of the publication (eqs. 14 and 15, with f_-1 + (pi^2/3) alpha y^2 below T = 0.2 T_m), with the coefficients of its Table 1 for Mo (nu_m 7.96 THz, T_m 382 K, alpha 1.841, f_-2 2.607, f_-1 1.461, f_2 0.578), fitted to the phonon spectrum of Powell, Martel and Woods, Canadian Journal of Physics 55 (1977) 1601. Calculated from these coefficients at the temperatures given (B = 0.220 Aa^2 at 293 K, 0.220(7) in Table 2 of the publication).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 20.0, 50.0, 77.0, 100.0, 150.0, 200.0, 293.0, 400.0, 600.0, 800.0, 1000.0],
+   "b_AA2": [0.07656, 0.07721, 0.08176, 0.08788, 0.09991, 0.1278, 0.1587, 0.2201, 0.2935, 0.4334, 0.5747, 0.7165]
+  }
+ ]
+}

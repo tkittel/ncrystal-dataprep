@@ -1,0 +1,80 @@
+NCMAT v8
+#
+# Molybdenum (Mo, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 2896K [1].
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Body centered cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008543
+#    https://www.crystallography.net/cod/9008543.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-129
+#
+# The lattice parameter, a=3.1473Aa, agrees with the room temperature value of
+# E. R. Jette and F. Foote, J. Chem. Phys. 3 (1935) 605, 3.1410kX (3.1473Aa,
+# Crystallography Open Database entry 9012432).
+#
+# The VDOS curve is the phonon spectrum at 296K shown in Fig. 4 of:
+#
+#    "Mo", H. R. Schober and P. H. Dederichs, in Landolt-Boernstein, Group
+#    III Condensed Matter, Volume 13A (1981) 86-92
+#    DOI: https://dx.doi.org/10.1007/10201666_27
+#
+# calculated there from the Born-von Karman fit of [2] to the phonons measured
+# by inelastic neutron scattering at 296K. It was read off that figure (no
+# table is given) from 2.5THz (10.34meV), below which NCrystal extends it as
+# E^2. Its mean squared displacement at 293K, 0.00278Aa^2 (B=0.220Aa^2), is 12%
+# below the measured B=0.25(2)Aa^2 [3] (1.5 standard deviations). Phonons 6.5%
+# softer, which match it, would lower the Bragg cross section by 2.8% at 1Aa
+# wavelength (6.6% at 0.6Aa), but change the total cross section by less than
+# 0.2%. Its harmonic heat capacity is within 1.1% of the measured Cp [1] less
+# the electronic part (gamma=2.0mJ/(K^2 mol) at low temperatures [4]) from 100
+# to 298K, and the measured entropy [1] less the electronic part implies phonon
+# energies within 0.2% of those of the curve.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: NIST-JANAF Thermochemical Tables, table Mo-002,
+#       https://janaf.nist.gov/tables/Mo-002.html
+#  [2]: B. M. Powell, P. Martel and A. D. B. Woods, "Phonon properties of
+#       niobium, molybdenum, and their alloys", Can. J. Phys. 55 (1977)
+#       1601, https://doi.org/10.1139/p77-204
+#  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [4]: C. Kittel, "Introduction to Solid State Physics", 8th edition,
+#       Wiley (2005), chapter 6, table 2
+#
+@CELL
+  cubic 3.1473
+@SPACEGROUP
+  229
+@ATOMSITES
+  Mo 0 0 0
+@DYNINFO
+  element  Mo
+  fraction 1
+  type     vdos
+  vdos_egrid 0.010339169155 0.03337556358807
+  vdos_density .0395798 .041158 .0427361 .0448824 .0472496 .0492696 .0508478
+    .0524259 .054004 .0555822 .0578547 .0602219 .0625891 .0649563 .0673236
+    .0696908 .072058 .0744252 .0767924 .0797593 .0829156 .0860719 .0892282
+    .0923845 .0955407 .098697 .102579 .106525 .11047 .114415 .118361 .122306
+    .126315 .131049 .135783 .141149 .146673 .153017 .160118 .16722 .174322
+    .181423 .19004 .19872 .209009 .220056 .233313 .249883 .269673 .313072
+    .356471 .370043 .377934 .383173 .386329 .389927 .394662 .399396 .405709
+    .412021 .418902 .426004 .4338 .44248 .451538 .462585 .473632 .487457 .50166
+    .519651 .540167 .56548 .600988 .63773 .708487 .867699 .735625 .703788
+    .697287 .695708 .694187 .692894 .633707 .578515 .524859 .482817 .447309
+    .420322 .408486 .397155 .391632 .386108 .374272 .360858 .350726 .343625
+    .312361 .235438 .228751 .228483r2 .236532 .248368 .269357 .304077 .335955
+    .347002 .358049 .373736 .390306 .408644 .428371 .44854 .469845 .49115
+    .514822 .538494 .574097 .614339 .661873 .78739 1 .434391 .319617 .262792
+    .21387 .109081 0
