@@ -58,7 +58,18 @@ cut-off by 9% (5 Aa) and 6% (8 Aa) at 20 K.
   gives about 10 mb).
 - Mughabghab's own b+ 7.87(4) and b- 7.63(4) fm give 0.0017 b.
 
-Open:
+Coherent scattering length: kept at 7.79(1) fm, as in Sears 1992 (from an
+unpublished transmission measurement, Waschkowski et al. 1978, recommended
+by Koester et al. 1991).
 
-- b: 7.79 fm, or 7.77(2) fm from the epithermal totals of Koester and
-  Waschkowski 1973 and Harvey et al. 1982 (-0.5% on Bragg peaks).
+- The totals at 0.5 to 10 eV of Koester and Waschkowski 1973 (6.149 b) and
+  Harvey et al. 1982 (6.149 to 6.151 b), corrected for capture, the
+  neutron-electron scattering length and binding, give 7.770 fm (7.774 to
+  7.776 fm with the binding of the Be_sg194 model). Mughabghab 2018 has
+  7.778(3) fm from the same data, uncorrected.
+- 7.77(2) fm, with the error mostly from the unknown BeO content of the
+  samples (sintered Be has up to 1.5 wt%), is 1.3 sigma from 7.79 fm.
+  It would lower Bragg peaks by 0.5%, and no measured data of Be can
+  tell the two apart.
+- Other direct values are far less precise: Bragg diffraction 7.74(10) fm
+  (Wilkinson 1961), older ones 7.57 to 8.9 fm. No interferometry.
