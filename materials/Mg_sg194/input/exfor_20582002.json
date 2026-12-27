@@ -1,0 +1,71 @@
+{
+ "subentry": "20582002",
+ "title": " Measurement of total cross-sections for very cold neutrons",
+ "authors": [
+  "A.Steyerl"
+ ],
+ "references": [
+  "(P,EANDC(E)-150S,41,197210)"
+ ],
+ "data": {
+  "heads": [
+   "EN-DUMMY",
+   "DATA      1",
+   "DATA-ERR  1",
+   "DATA      2",
+   "DATA-ERR  2"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.0005
+   ],
+   [
+    4.388
+   ],
+   [
+    0.026666
+   ],
+   [
+    1.78
+   ],
+   [
+    0.016666
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP      2"
+   ],
+   "units": [
+    "K"
+   ],
+   "data": [
+    [
+     120.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "correction": ".No details.",
+  "detector": "Time-of-flight spectrometer for ultracold neutrons in the energy range from 0.3 micro-eV to 0.5 milli-eV and temperature range 100.< T < 5900 K.",
+  "err-analys": "Standard deviation.",
+  "facility": "FRM research reactor. Glass chopper",
+  "inc-source": "",
+  "inc-spect": ".Ultra cold neutrons from a vertical curved guide tube, length 11 m, curvature 35 m.",
+  "method": "Time of flight. Resolution about 10%.",
+  "rel-ref": "Experim. details; Values for gold and aluminium and copper Graphite results given in a description of a neutron bottle. Experim.  details",
+  "status": "From text on p.41 of EANDC(E)-150, Supplement .Values in text at EANDC(E)-150,41,1972",
+  "comment": ".Deviations from the 1/v dependence of homogeneous substances, possibly due to coherent scattering from semiperiodic density fluctuations. The value at 100 m/s is derived from data with neutron velocities greater than 50 m/sec.",
+  "sample": ".Magnesium single crystal (purity 99.995%, density 1.735 g/cm3)."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "pathak1981_mg",
+ "reference": {
+  "authors": ["P.D.Pathak", "R.J.Desai"],
+  "title": "Thermal properties of some H.C.P. metals. II. Debye-Waller factors of zinc, cadmium and magnesium",
+  "publication": "physica status solidi (a) 64 (1981) 741-745",
+  "year": 1981,
+  "doi": "10.1002/pssa.2210640240"
+ },
+ "origin": "Debye-Waller factor B of magnesium at 300 K, measured by X-ray diffraction (300 and 600 reflexions), from Table 2 of the publication, where B along a and along c are equal at 300 K. The uncertainty is the accuracy stated there (1 to 2%). The table goes on to 900 K.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [300],
+   "b_AA2": [1.278],
+   "b_err_AA2": [0.026]
+  }
+ ]
+}

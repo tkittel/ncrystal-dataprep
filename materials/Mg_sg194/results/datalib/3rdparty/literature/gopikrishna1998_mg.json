@@ -1,0 +1,19 @@
+{
+ "id": "gopikrishna1998_mg",
+ "reference": {
+  "authors": ["N.Gopi Krishna", "D.B.Sirdeshmukh"],
+  "title": "Compilation of temperature factors of hexagonal close packed elements",
+  "publication": "Acta Crystallographica A54 (1998) 513-514",
+  "year": 1998,
+  "doi": "10.1107/S0108767398004176"
+ },
+ "origin": "Debye-Waller factor B of magnesium at room temperature (295(3) K), the mean (2 B_a + B_c)/3 of the values recommended in Table 1 of the publication (B_a 1.34, B_c 1.58 Aa^2, corrected for thermal diffuse scattering) from X-ray diffraction studies. No uncertainty is given.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [295],
+   "b_AA2": [1.42]
+  }
+ ]
+}

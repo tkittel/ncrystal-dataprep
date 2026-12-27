@@ -1,0 +1,87 @@
+summary = """
+Magnesium in its hcp structure, stable from 0 to 923K, with the cell measured at 25C by Straumanis 1949 (a=3.2093Aa, c=5.2103Aa) as given by Wyckoff 1963 (COD 9008506). Materials Project mp-153 gives the same structure.
+
+The VDOS of Landolt-Boernstein (290K) gives a heat capacity within 1% of NIST-JANAF at 100K (electronic part removed) and agrees with Materials Project phonons (mean energy 3% higher). Its mean squared displacement at 300K (B=1.25Aa^2) is 2% below the X-ray value of Pathak and Desai 1981 (1.278Aa^2), and the value recommended by Gopi Krishna and Sirdeshmukh 1998 (1.42Aa^2 at 295K) is 15% above. Displacements are taken as isotropic: measured and calculated ones differ by at most 18% between the plane and c, which changes cross sections by under 0.3%. Total cross sections agree with Koester and Knopf 1979 within 0.3% at 1.26 and 5.19eV.
+"""
+summary_ncrystal = "4.4.7"
+
+
+# Validation of Mg_sg194.ncmat against measured total cross sections and
+# Debye-Waller factors, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0"]
+comment = "Koester and Knopf 1979 measured 3.421(40) and 3.417(40) barn at 1.26 and 5.19 eV, within 0.3% of Mg_sg194.ncmat. Rainwater et al. 1948 agree within 1% from 0.1 to 10 eV (median) and are 5% below from 0.02 to 0.1 eV, Rayburn and Wollan 1965 are 2.3% below at 1.44 eV. Singh et al. 1974 (shown on request) are 5 to 8% above at 4 to 14 eV, above all others."
+xmin = 1e-3
+xmax = 70
+
+[[plot.data]]
+exfor = "21660014"
+
+[[plot.data]]
+exfor = "11145004"
+
+[[plot.data]]
+exfor = "11026008"
+
+[[plot.data]]
+exfor = "10500008"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "below the Bragg cut-off"
+cfg = ["temp=298K"]
+extra_cfg = ["temp=101K", "temp=781K"]
+comment = "Below the last Bragg edge (2.65 meV) only absorption and inelastic scattering remain, so the cross section there tests the phonon spectrum. Palevsky 1955 (shown at 298 K, and on request at 101 and 781 K): at 298 K within 3% of Mg_sg194.ncmat but for the first point (+11%), at 101 K 4 to 20% above, at 781 K 4 to 12% above. The capture cross section of Mg in NCrystal (0.063 barn at 25.3 meV) is 5% below the value recommended by Mughabghab 2006 (0.0666(11) barn), which explains part of the excess at 101 K."
+xmin = 3e-4
+xmax = 3e-3
+
+[[plot.data]]
+exfor = "11782003"
+extra_temperatures = [101, 781]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF from 100 K, less the electronic part (Alcock et al. 1993). Mg_sg194.ncmat is 0.7% above it at 100 K, 2.0% below at 200 K and 3.8% below at 298 K: towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity."
+xmin = 20
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_mg002_mg"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF, less the electronic part (Alcock et al. 1993). Mg_sg194.ncmat, from phonons at 290 K, is 2.0% above it at 100 K and within 0.6% at 200 and 298 K."
+xmin = 20
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_mg002_mg_entropy"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "X-ray Debye-Waller factors near room temperature: Pathak and Desai 1981 give B = 1.278 Aa^2 at 300 K, equal along a and c, 2% above Mg_sg194.ncmat. Gopi Krishna and Sirdeshmukh 1998 recommend B = 1.42 Aa^2 at 295 K (1.34 along a, 1.58 along c), 15% above. The heat capacity at 100 K leaves little room for a softer phonon spectrum."
+xmin = 5
+xmax = 923
+
+[[plot.data]]
+literature = "pathak1981_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "gopikrishna1998_mg"
+element = "Mg"

@@ -1,0 +1,8 @@
+stdlib = [ "Mg_sg194.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 57
+changelog = """Mg_sg194.ncmat: header updated (phase range, source of the \
+cell, compatible structures with addresses incl. Materials Project mp-153, \
+section of Landolt-Boernstein of the VDOS, msd and heat capacity against \
+measured values, note on isotropic displacements). Data unchanged."""
