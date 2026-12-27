@@ -1,0 +1,20 @@
+{
+ "id": "janaf_fe004_fe_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Fe-004 (iron, crystal)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of iron from 100 to 298.15 K, from table Fe-004 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 250.0, 298.15, 300.0],
+   "s_J_per_K_mol": [6.065, 17.949, 23.018, 27.321, 27.476]
+  }
+ ]
+}

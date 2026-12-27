@@ -1,0 +1,12 @@
+stdlib = [ "Fe_sg229_Iron-alpha.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 53
+changelog = """Fe_sg229_Iron-alpha.ncmat: header updated (title, phase \
+range 0 to 1184K, ferromagnetism and the magnetic scattering not modelled, \
+with numbers, title and authors of the source of the lattice parameter, \
+Materials Project mp-13 as a compatible entry, full author list of the \
+validation reference, agreement with the measured Debye-Waller factor and \
+entropy, with numbers, reference added to the remark on ENDF/B-VIII.0), comment \
+on the lattice parameter corrected (four decimals, not five). Data \
+unchanged."""

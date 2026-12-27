@@ -1,0 +1,121 @@
+summary = """
+Alpha-iron (bcc), stable from 0 to 1184K, with the lattice parameter at 300K of Seki and Nagata 2005 (a=2.8676Aa). The VDOS was digitised from the spectrum of the force constants fitted by Minkiewicz et al. 1967 to the measured phonons. Its msd at 293K is 2.8% below the measured B=0.35(1)Aa^2. Can be used to model low-carbon steel.
+
+Iron is ferromagnetic up to 1042K. Magnetic scattering is not modelled: the magnetic Bragg scattering adds about 8% to the (110) peak for unpolarised neutrons, and below the Bragg cut-off the measured cross section is 12 to 19% higher than the calculated one from 1023 to 1143K (Palevsky and Hughes 1953, Sato et al. 2023).
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Fe_sg229_Iron-alpha.ncmat against measured total cross
+# sections and Debye-Waller factor, and evaluated heat capacities and
+# entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal neutrons"
+cfg = [""]
+comment = "Coherent elastic (Bragg) scattering makes up most of the cross section of iron below 0.1 eV (10.3 of 14.1 barn at 1.8 Aa wavelength). Below the Bragg cut-off at 4.06 Aa (5.0 meV) absorption, inelastic and incoherent scattering remain. Harvey et al. 1982 agree within 1.4% from 0.1 to 1 eV and are 2.2% higher from 1 to 5.7 eV. In the Bragg region their median is 8% lower than the curve, that of Havens and Rainwater 1951 4.5% higher, that of Vinhas et al. 1967 (powder of 1 micron grains) 3 to 7% higher, and that of Santisteban et al. 2001 1.3% higher: the heights of the Bragg edges depend on texture and extinction in the samples. Vinhas et al. agree within 0.1% from 50 to 145 meV and are 1.3% higher below the cut-off. Palevsky and Hughes 1953 (300 K) agree within 0.7% below the cut-off. Magnetic Bragg scattering (about 8% of the (110) peak) is not modelled."
+
+[[plot.data]]
+exfor = "13733005"
+
+[[plot.data]]
+exfor = "11714003"
+
+[[plot.data]]
+exfor = "11732014"
+
+[[plot.data]]
+exfor = "11732016"
+extra = true
+
+[[plot.data]]
+exfor = "30177002"
+
+
+[[plot.data]]
+literature = "santisteban2001_fe"
+
+[[plot]]
+kind = "total_xs"
+title = "below the Bragg cut-off, 100 to 1100 K"
+cfg = ["temp=100K", "temp=300K", "temp=1100K"]
+comment = "Palevsky and Hughes 1953 measured iron below the Bragg cut-off at 100, 300 and 1100 K. They agree with the curves within 1.4% at 100 and 300 K. At 1100 K, over the Curie point (1042 K), they are 19% higher: the paramagnetic scattering, and the scattering by spin waves at lower temperatures, are not modelled."
+
+[[plot.data]]
+exfor = "11714004"
+
+[[plot.data]]
+exfor = "11714003"
+
+[[plot.data]]
+exfor = "11714002"
+
+[[plot]]
+kind = "total_xs"
+title = "293 to 1143 K"
+cfg = ["temp=293K", "temp=773K", "temp=1143K"]
+extra_cfg = ["temp=573K", "temp=673K", "temp=873K", "temp=923K", "temp=973K",
+             "temp=1023K", "temp=1073K"]
+comment = "Sato et al. 2023 measured iron powder from 293 to 1143 K by wavelength-resolved transmission. Below the Bragg cut-off they are 4% higher than the curve at 293 K, and 12 to 17% higher from 1023 to 1143 K, as the magnetic scattering, which is not modelled, grows towards and beyond the Curie point (1042 K). In the Bragg region they are 6 to 8% lower at all temperatures."
+xmin = 0.002
+xmax = 0.1
+
+[[plot.data]]
+literature = "sato2023_fe"
+extra_temperatures = [573, 673, 873, 923, 973, 1023, 1073]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF gives Cp of iron from 100 K, with the electronic part (gamma = 4.98 mJ/(K^2 mol) at low temperatures, Kittel, subtracted in the plot) and the magnetic part. Fe_sg229_Iron-alpha.ncmat is 2.1% higher than Cp - gamma T at 100 K, 1.9% lower at 200 K and 4.2% lower at 298 K, where Cp - Cv and the magnetic part add to Cp. No measurements at lower temperatures are shown. Over 300 K, Cp - Cv and the magnetic part grow larger than these differences, so the plot ends at 300 K."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_fe004_fe"
+gamma = [4.98e-3, 4.98e-3]
+gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Less the electronic part, the entropies of NIST-JANAF imply phonon energies 1.1 to 1.2% higher than those of Fe_sg229_Iron-alpha.ncmat at 100 to 200 K, and equal to them at 298 K, where the magnetic part of the entropy adds."
+xmin = 50
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_fe004_fe_entropy"
+gamma = [4.98e-3, 4.98e-3]
+gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "B = 0.35(1) Aa^2 of Butt et al. 1988 at 293 K is 2.9% higher than that of Fe_sg229_Iron-alpha.ncmat (0.340 Aa^2), within its error. The model of Sears and Shelley 1991, fitted to the phonon spectrum of Minkiewicz et al. 1967 (the source of the curve of Fe_sg229_Iron-alpha.ncmat), is 1.1% lower at 293 K."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1988_fe"
+element = "Fe"
+
+[[plot.data]]
+literature = "sears1991_fe"
+element = "Fe"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of iron is shown: the partial spectrum of 57Fe of Toellner et al. 1997 (nuclear resonant inelastic scattering), against which the curve was validated, is not among the data used."
+
+# EXFOR data which is not used:
+# - 31794002 and 31794003 (Vinhas et al. 1981): as coded in EXFOR, a
+#   factor of 9 to 12 below all other data. Read as wavelengths (Aa) in the
+#   EN column and cross sections in units of 10 barn, their medians are
+#   1.005 and 1.058 of the curve: coding errors, left out until corrected.
+# - 11732002: Havens and Rainwater 1951 from 174 eV to 335 keV, the
+#   resonances of iron, out of the range of the plots.

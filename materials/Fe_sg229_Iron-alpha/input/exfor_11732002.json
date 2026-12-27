@@ -1,0 +1,91 @@
+{
+ "subentry": "11732002",
+ "title": "Slow Neutron Velocity Spectrometer Studies. IV. Au, Ag, Br, Fe, Co, Ni, Zn",
+ "authors": [
+  "W.W.Havens Jr",
+  "L.J.Rainwater"
+ ],
+ "references": [
+  "(J,PR,83,1123,1951)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    334546.56,
+    25585.843,
+    8636.095,
+    4115.558,
+    2428.938,
+    1564.315,
+    1150.012,
+    864.489,
+    656.856,
+    530.849,
+    430.399,
+    357.658,
+    303.369,
+    261.731,
+    225.093,
+    197.165,
+    174.385
+   ],
+   [
+    4.319,
+    4.538,
+    6.679,
+    8.139,
+    7.457,
+    8.017,
+    8.82,
+    9.453,
+    8.966,
+    8.698,
+    12.178,
+    13.881,
+    13.102,
+    11.837,
+    11.326,
+    9.355,
+    11.034
+   ],
+   [
+    0.487,
+    0.414,
+    0.535,
+    0.56,
+    0.56,
+    0.608,
+    0.535,
+    0.657,
+    0.608,
+    0.608,
+    0.633,
+    0.779,
+    0.681,
+    0.681,
+    0.706,
+    0.608,
+    0.73
+   ]
+  ]
+ },
+ "conditions": {
+  "comment": "Compiler's comment: Plots were digitized vs. neutron time of flight in  microsec/meter and converted to energy by compiler using the relation E = (72.3/t)**2 eV which gives the neutron energy for a timing t, microsec/meter from. Formula was taken from Phys. Rev. 71, 165 (1947) and verified using the method of visual inspection. Transmission data are more reliable, while cross section scale is less obvious.",
+  "facility": "The Columbia University slow neutron velocity spectrometer.",
+  "analysis": "Outside resonances, the cross section from the experimental transmission T by using the formula T=exp(-n sigma), where n is the number of atoms per cm2 in the sample. In the thermal region cross section: sigma = 11.2 + 0.33*E**(-1/2).",
+  "err-analys": "No details on sources of uncertainties.",
+  "method": "",
+  "sample": "9.93 g/cm2.",
+  "status": "Fig. 9, page 1130; values converted by compiler as described under the compiler's comment."
+ }
+}
