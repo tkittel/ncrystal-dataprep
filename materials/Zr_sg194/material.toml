@@ -1,0 +1,9 @@
+stdlib = [ "Zr_sg194.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 61
+changelog = """Zr_sg194.ncmat: header updated (phase range, compatible \
+structure Materials Project mp-131, origin of the VDOS (embedded atom \
+potential of Mendelev and Ackland 2007), its deficit: heat capacity at \
+100K 2.8% above NIST-JANAF, msd 6% above a model from the measured \
+dispersion, note on isotropic displacements). Data unchanged."""

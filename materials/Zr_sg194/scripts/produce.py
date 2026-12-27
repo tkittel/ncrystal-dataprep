@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+
+
+################################################################################
+##                                                                            ##
+##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
+##                                                                            ##
+##  Copyright 2015-2026 NCrystal developers                                   ##
+##                                                                            ##
+##  Licensed under the Apache License, Version 2.0 (the "License");           ##
+##  you may not use this file except in compliance with the License.          ##
+##  You may obtain a copy of the License at                                   ##
+##                                                                            ##
+##      http://www.apache.org/licenses/LICENSE-2.0                            ##
+##                                                                            ##
+##  Unless required by applicable law or agreed to in writing, software       ##
+##  distributed under the License is distributed on an "AS IS" BASIS,         ##
+##  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  ##
+##  See the License for the specific language governing permissions and       ##
+##  limitations under the License.                                            ##
+##                                                                            ##
+################################################################################
+
+
+# Writes Zr_sg194.ncmat: the header rewritten, the data lines as in the
+# file of NCrystal 4.4.6 (structure of Wyckoff 1963, COD 9008523, and the
+# VDOS curve digitised from Crocombette et al. 2015).
+
+from ncdataprep import matutils
+
+fn = 'Zr_sg194.ncmat'
+
+header = """
+Zirconium (Zr, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+
+Under usual conditions this phase exists from 0 to 1135K.
+
+Structure converted from:
+
+   "Second edition. Interscience Publishers, New York, New York
+    Hexagonal closest packed, hcp, structure"
+   Wyckoff R W G (1963)
+   Crystallography Open Database entry 9008523
+   https://www.crystallography.net/cod/9008523.html
+   (also AMCSD entry 0011201)
+
+This crystal structure is also compatible with structure obtained from:
+
+   https://www.materialsproject.org/materials/mp-131
+
+The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+software from Figure 1 of:
+
+   "Effect of the variation of the electronic density of states of
+    zirconium and tungsten on their respective thermal conductivity
+    evolution with temperature"
+   J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica,
+   J. Phys.: Condens. Matter 27 (2015) 165501
+   https://doi.org/10.1088/0953-8984/27/16/165501
+
+It is the phonon density of states of an embedded atom potential of Zr
+(no. 2 of M. I. Mendelev and G. J. Ackland, Phil. Mag. Lett. 87 (2007) 349,
+https://doi.org/10.1080/09500830701191393), and is somewhat too soft: at
+100K its heat capacity, 19.15J/(K mol), is 2.9% above Cp of NIST-JANAF,
+which a harmonic heat capacity can not exceed. Its mean squared
+displacement at 293K is 0.00767Aa^2 (B=0.606Aa^2), 6% above that of the
+model of V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
+from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
+2632, https://doi.org/10.1103/PhysRevB.18.2632.
+
+The site (-6m2) allows different displacements in the basal plane and
+along c. No measured values were found, and they are taken as isotropic
+(no uij).
+"""
+
+def main():
+    # Only the header changes: the data lines stay as in NCrystal 4.4.6.
+    src = matutils.subdir( 'input' ) / fn
+    matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+
+if __name__ == '__main__':
+    main()

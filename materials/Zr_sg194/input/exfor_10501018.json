@@ -1,0 +1,46 @@
+{
+ "subentry": "10501018",
+ "title": "Factors in the precision of slow neutron capture cross section measurements using a simple Moxon-Rae detector",
+ "authors": [
+  "S.S.Malik",
+  "G.Brunhart",
+  "F.J.Shore",
+  "V.L.Sailor"
+ ],
+ "references": [
+  "(J,NIM,86,83,1970)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.033,
+    0.075,
+    0.115,
+    0.27
+   ],
+   [
+    6.17,
+    6.35,
+    6.35,
+    6.38
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "Data have been corrected for multiple scattering, self absorption, detector dead-time and background effects. This data is also corrected for hafnium impurity",
+  "detector": "Moxon-Rae detector",
+  "err-analys": "Total error estimated to be at most 1.0%.",
+  "facility": "Crystal spectrometer at BNL high flux beam reactor",
+  "inc-source": "Monoenergetic neutrons selected by Bragg reflection from several elements.",
+  "method": "associated particle gammas.",
+  "status": "F.J.Shore, 1975/7/8."
+ }
+}
