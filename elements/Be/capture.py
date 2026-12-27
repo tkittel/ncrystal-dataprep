@@ -93,7 +93,7 @@ a.text( 8.5, top, '8.3(2): weighted mean of Conneely 1986,\n'
         'Firestone 2016 and Wallner 2019', ha = 'left', va = 'bottom',
         color = '#1757ac' )
 a.set_xlabel( '9Be thermal (2200 m/s) capture cross section (mb)' )
-a.set_xlim( 4.5, 11.5 )
+a.set_xlim( 4.5, 12.6 )
 a.set_ylim( -0.7, len( data ) + 1.2 )
 a.set_title( 'Filled: element-specific methods,'
              ' open: absorption of the whole sample' )
