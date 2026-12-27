@@ -69,12 +69,18 @@ the file is, and by the effect of anisotropic `uij`):
     and ENDF/B-VIII.0 (Al, Ca and Xe in full in
     [proposals/element_data](proposals/element_data/README.md)). For the
     maintainer to decide, not yet written up as proposals:
-    - Values: He b 3.0985 fm (Haun 2020, total -9.8%), Ti (Koester 1993:
-      abs 6.43 b, b -3.370 fm, sigma_inc 2.56 b), V sigma_inc 4.96 b, Cu
-      (b 7.689 fm, sigma_inc 0.50 b), N b 9.26 fm, Mg sigma_inc 0.050 b,
-      Be abs 8.27 mb (Be filters +7% at 20 to 77 K), Rb sigma_inc 0 (Koester
-      1981), Dy abs 943 b (Dy-164 2650 b), Tm abs 105 b. Unsettled: Th b,
-      Ga and Ba absorption, Ho and Eu b, Pd b, 157Gd absorption.
+    - He: b 3.0982 fm (Haun 2020), agreed, as NCrystal patch 080400.
+    - Ti: proposed abs 6.43 b, bound sigma_s 4.02 b (sigma_inc 2.53 b),
+      b -3.438 fm kept (Koester 1993 for the first two, Bauspiess 1978).
+      Waits for the papers of Joki 1961 and Schmunk 1960 (their samples).
+    - Be and Rb: being assessed in full (measurements, samples,
+      corrections) before anything else. The quick audit gave Be abs
+      8.27 mb (Be filters +7% at 20 to 77 K) and Rb sigma_inc 0.
+    - Tabled until NCrystal has energy-dependent cross sections: V
+      sigma_inc 4.96 b, Cu (b 7.689 fm, sigma_inc 0.50 b), N b 9.26 fm, Mg
+      sigma_inc 0.050 b (all 1 to 2%, not certain), Dy abs 943 b (Dy-164
+      2650 b), Tm abs 105 b. Unsettled: Th b, Ga and Ba absorption, Ho and
+      Eu b, Pd b, 157Gd absorption.
     - Absorption is not 1/v below a few eV for Cd, Gd, Sm, Eu, Lu, Dy, In,
       Hf, Ir, Rh, Er (and above 0.3 eV Au, Ag, Tm, W, Th, Sr, Kr, Xe):
       stdlib Lu2O3 and Lu2SiO5 (-16% at 5 Aa, x3.5 at 0.1 eV), Dy2O3, HfO2,
