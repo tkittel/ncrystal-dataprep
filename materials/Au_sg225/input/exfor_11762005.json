@@ -1,0 +1,67 @@
+{
+ "subentry": "11762005",
+ "title": "SLOW NEUTRON CROSS SECTIONS OF GOLD, SILVER, INDIUM, NICKEL, AND NICKEL OXIDE.",
+ "authors": [
+  "R.G.Allen",
+  "T.E.Stephenson",
+  "C.P.Stanford",
+  "S.Bernstein"
+ ],
+ "references": [
+  "(J,PR,96,1297,5412)",
+  "(R,TID-14868,5306)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    5.11e-09,
+    6.69e-09,
+    9.09e-09,
+    1.28e-08,
+    1.31e-08,
+    1.33e-08,
+    1.36e-08,
+    1.37e-08,
+    1.41e-08,
+    1.44e-08,
+    1.45e-08,
+    2.05e-08,
+    2.67e-08,
+    3.64e-08,
+    5.24e-08,
+    8.18e-08
+   ],
+   [
+    223.8,
+    195.0,
+    164.5,
+    140.9,
+    138.9,
+    139.2,
+    139.5,
+    139.9,
+    139.2,
+    135.2,
+    133.5,
+    115.7,
+    102.5,
+    90.5,
+    75.4,
+    63.5
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "",
+  "facility": "",
+  "status": "LARGE CURVES REC'D IN PRIVATE COMM.,ALLEN,54/3."
+ }
+}

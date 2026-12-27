@@ -1,0 +1,132 @@
+{
+ "subentry": "20823002",
+ "title": " Precision neutron total cross section measurements on gold and cobalt in the 40micro-eV to 5 milli-eV range",
+ "authors": [
+  "W.Dilg",
+  "W.Mannhart",
+  "E.Steichele",
+  "P.Arnold"
+ ],
+ "references": [
+  "(J,ZP,264,427,1973)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MILLI-EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.0399,
+    0.0471,
+    0.0564,
+    0.0688,
+    0.0856,
+    0.1094,
+    0.1445,
+    0.2,
+    0.294,
+    0.473,
+    1.454,
+    1.669,
+    1.936,
+    2.272,
+    2.608,
+    2.858,
+    3.025,
+    3.145,
+    3.272,
+    3.407,
+    3.55
+   ],
+   [
+    2460.0,
+    2246.0,
+    2077.0,
+    1890.6,
+    1699.2,
+    1486.7,
+    1299.4,
+    1104.4,
+    907.8,
+    716.7,
+    408.5,
+    382.7,
+    355.1,
+    326.5,
+    304.9,
+    291.7,
+    283.5,
+    278.4,
+    272.6,
+    267.3,
+    261.3
+   ],
+   [
+    19.0,
+    13.0,
+    11.0,
+    9.3,
+    7.7,
+    6.6,
+    5.7,
+    5.0,
+    4.1,
+    3.3,
+    1.2,
+    0.7,
+    0.6,
+    0.4,
+    0.3,
+    0.4,
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.9
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "ERR-1",
+    "ERR-2",
+    "ERR-3"
+   ],
+   "units": [
+    "PER-CENT",
+    "PER-CENT",
+    "PER-CENT"
+   ],
+   "data": [
+    [
+     0.03
+    ],
+    [
+     0.03
+    ],
+    [
+     0.04
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "detector": "1 inch. diam. for integral flux monitor. 2 inch. diam., 20cm active length for neutron",
+  "facility": "Three synchronized choppers, consisting of Al cylinders (350mm diam., 160mm high) with vertical axes, inner walls coated with 0.5mm Cd, two vertical slits 30mm in width, driven by synchronous motor with 200-8500 rpm. For measurements between 0.03 and 0.4 milli-eV the duty cycle was 1050 rpm.",
+  "inc-source": "Garching FMR. Total flux at end of 150m flight tube - 2.5*10**6 neutrons/(cm**2, sec).",
+  "method": "Guide tube of 150m with x-sec. of 14cm*2.5cm and radius of curvature of 35000m, coated with Ni inside. Energy calibration by Bragg cutoff breaks in transmission on Pb, Si, Be, Fe and Mg. Accuracy in calibration overall +-2*10-3 angstrom. For the low energy part of the experiment the flight path (vertical) was 10.96+-0.01m.",
+  "rel-ref": "- description of high resolution  TOF diffractrometer.",
+  "correction": "Background and deadtime. For vertical flight path deceleration due to gravity (0.8%) and neutron refraction. For absorption (0.2%). For flux variation (0.5-1.%)",
+  "err-analys": "The error includes both statistics and the uncertainty of the incoherence. Additional errors due to: Uncertainty in the inelastic scattering and Breit-Wigner correction are 0.03% Uncertainty in  wavelength measurement (0.03%), experimental uncertainties of sample thickness",
+  "sample": "Two samples (chemical purity) 99.999% 0.88 and 1.00mm thick. (5.1271 +- 0.0025)x10**(-3) and (5.8505+-0.0012)x10**(-3) atoms/barn. 28mm actual and 20mm active diam.",
+  "status": "Tbl.2 from Zeitschrift fuer Phys.,264(1973)427"
+ }
+}

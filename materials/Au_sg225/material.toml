@@ -1,0 +1,9 @@
+stdlib = [ "Au_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 47
+changelog = """Au_sg225.ncmat: header updated (title, phase range, structure \
+source cited once, compatible COD and Materials Project entries, source of \
+the VDOS curve (Table 4 of Landolt-Boernstein, Lynn et al. 1973) with checks \
+against calorimetry and the measured Debye-Waller factor, missing 4.9eV \
+resonance). Data lines unchanged."""

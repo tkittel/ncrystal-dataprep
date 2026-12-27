@@ -1,0 +1,20 @@
+{
+ "id": "arblaster2016_au",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "Thermodynamic Properties of Gold",
+  "publication": "Journal of Phase Equilibria and Diffusion 37 (2016) 229-245",
+  "year": 2016,
+  "doi": "10.1007/s11669-016-0449-z"
+ },
+ "origin": "Heat capacity Cp of gold from 5 to 298.15 K, the values selected in Table 17 of the publication from the calorimetry of samples of at least 99.999% purity, including the electronic part (gamma = 0.689(1) mJ/(K^2 mol), Table 1 there, where the measured values range from 0.676 to 0.740). An assessment, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 273.15, 280, 290, 298.15],
+   "cp_J_per_K_mol": [0.057, 0.433, 1.468, 3.168, 5.212, 7.322, 9.331, 11.174, 12.82, 14.252, 16.566, 18.307, 19.617, 20.616, 21.392, 22.003, 22.496, 22.897, 23.229, 23.508, 23.746, 23.95, 24.126, 24.283, 24.421, 24.544, 24.653, 24.751, 24.841, 24.926, 25.007, 25.081, 25.103, 25.15, 25.217, 25.271]
+  }
+ ]
+}

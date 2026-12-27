@@ -1,0 +1,111 @@
+summary = """
+Gold in its fcc structure (Wyckoff 1963, COD 9008463, a=4.07825Aa), stable from 0 to 1337K. The site is cubic, so displacements are isotropic. The VDOS is Table 4 of Landolt-Boernstein (1981), calculated from force constants fitted to phonons measured at 296K (Lynn et al. 1973). Its heat capacity is within 1.7% of the calorimetric values selected by Arblaster (2016), less the electronic part, from 10 to 100K, and the entropy implies phonon energies within 0.8% up to 298K. The mean squared displacement at 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray diffraction (1.2 standard deviations). Materials Project phonons (mp-81, DFT) are 7% softer and give 0.0093Aa^2.
+
+Absorption makes 90 to 100% of the total cross section below 0.1eV, where the measurements are 0 to 2% below the curve. Absorption is taken as 1/v, so the resonance of Au-197 at 4.9eV is missing: measured totals are 6 to 18% higher at 0.3 to 1eV, and up to twice the curve at 1 to 3eV.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Au_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor, and assessed heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and cold neutrons"
+cfg = [""]
+extra_cfg = ["temp=77K"]
+comment = "Absorption is 90 to 100% of the total cross section of gold below 0.1 eV, so these data test mostly the absorption cross section (98.65 b at 2200 m/s, as 1/v): the precise measurement of Dilg et al. 1973 is 0.9% below Au_sg225.ncmat (98.68(12) b at 2200 m/s derived there), the other sets 0 to 2% below. From about 0.3 eV the measurements rise above the curve, by 6 to 18% up to 1 eV and by factors 1.3 to 2 at 1 to 3 eV: NCrystal takes the absorption as 1/v and misses the resonance of Au-197 at 4.9 eV. Shown on request: further sets below 0.1 eV, 0 to 4% below the curve, and those of Landon and Sailor 1954 and Wood et al. 1955 in the resonance region."
+xmin = 1e-6
+xmax = 10
+
+[[plot.data]]
+exfor = "20823002"
+
+[[plot.data]]
+exfor = "11211004"
+
+[[plot.data]]
+exfor = "30166002"
+
+[[plot.data]]
+exfor = "21017014"
+
+[[plot.data]]
+exfor = "30165002"
+
+[[plot.data]]
+exfor = "21178004"
+extra = true
+
+[[plot.data]]
+exfor = "40109005"
+extra = true
+
+[[plot.data]]
+exfor = "11762005"
+extra = true
+
+[[plot.data]]
+exfor = "11198003"
+extra = true
+
+[[plot.data]]
+exfor = "20105007"
+extra = true
+
+[[plot.data]]
+exfor = "21323002"
+extra = true
+
+[[plot.data]]
+exfor = "30164002"
+extra = true
+
+[[plot.data]]
+exfor = "30232002"
+extra = true
+
+[[plot.data]]
+exfor = "12029005"
+extra = true
+
+[[plot.data]]
+exfor = "12241002"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values selected by Arblaster 2016 from the calorimetry of gold, less the electronic part. Au_sg225.ncmat is within 1.7% from 10 to 100 K. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 2.4% at 298 K), so the entropy tests the phonons there."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2016_au"
+gamma = [6.76e-04, 7.40e-04]
+gamma_reference = "10.1007/s11669-016-0449-z"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the mean phonon energies there: the values selected by Arblaster 2016, less the electronic part, imply phonon energies within 0.8% of those of Au_sg225.ncmat from 10 to 298 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2016_au_entropy"
+gamma = [6.76e-04, 7.40e-04]
+gamma_reference = "10.1007/s11669-016-0449-z"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.57(4) Aa^2 at 293 K, the mean of X-ray diffraction measurements, a mean squared displacement of 0.0072(5) Aa^2. Au_sg225.ncmat gives 0.0078 Aa^2, 8% more (1.2 standard deviations)."
+xmin = 2
+xmax = 1337
+
+[[plot.data]]
+literature = "butt1988_au"
+element = "Au"

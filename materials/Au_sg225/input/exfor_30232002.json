@@ -1,0 +1,63 @@
+{
+ "subentry": "30232002",
+ "title": "The total cross section of gold measured with a crystal spectrometer and quartz filters",
+ "authors": [
+  "R.Fulfaro"
+ ],
+ "references": [
+  "(P,INDC-6,15,197006)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.0093,
+    0.0104,
+    0.0114,
+    0.0134,
+    0.0153,
+    0.0172,
+    0.0201,
+    0.0231
+   ],
+   [
+    158.8,
+    158.9,
+    155.7,
+    135.8,
+    127.3,
+    126.1,
+    114.9,
+    106.9
+   ],
+   [
+    2.9,
+    3.5,
+    3.8,
+    1.8,
+    1.2,
+    2.0,
+    1.4,
+    1.1
+   ]
+  ]
+ },
+ "conditions": {
+  "err-analys": "No information given",
+  "facility": "Crystal spectrometer with quartz filters",
+  "inc-source": "Reactor",
+  "method": "Transmission",
+  "monitor": "Absolute",
+  "part-det": "neutrons",
+  "status": "Data from privcom Fulfaro  5/1970"
+ }
+}
