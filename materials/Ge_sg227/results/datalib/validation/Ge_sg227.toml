@@ -1,0 +1,101 @@
+summary = """
+Germanium with the cell of Wyckoff (1963, a=5.65735Aa), within 0.01% of precision measurements at 298K. The site is cubic, so displacements are isotropic.
+
+The VDOS was measured by neutron spectrometry at 80K (Nelin and Nilsson 1972). Its mean squared displacement at 293K, 0.00692Aa^2, is 4% below the 0.00722(13)Aa^2 recommended by Butt et al. (1988), and its entropy at 298K implies phonon energies 1.1% above those of the heat capacity of Flubacher et al. (1959). The phonons of the Materials Project (mp-32) lost: they give 0.00840Aa^2 (16% too high) and phonon energies 5% too low. Total cross sections of single crystals are 0 to 8% above. Above 1eV the scattering is 1.9% below the measured free atom value, about half of it from neutron-electron scattering, which NCrystal leaves out.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ge_sg227.ncmat against measured total cross sections,
+# displacements and entropy.
+
+[[datafile]]
+file = "Ge_sg227_mp.ncmat"
+label = "Materials Project mp-32"
+reason = "The phonon spectrum of the Materials Project (mp-32, pheasy, DFT at a cell 0.3% larger than measured): softer than Ge_sg227.ncmat, with 22% of the modes below 10 meV (12%), a mean squared displacement at 293 K of 0.00840 Aa^2, 16% above the measured 0.00722(13) Aa^2 (Ge_sg227.ncmat 0.00692 Aa^2, 4% below), and an entropy at 298 K which implies phonon energies 5% too low (Ge_sg227.ncmat 1% too high)."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals"
+cfg = ["bragg=0"]
+extra_cfg = [""]
+comment = "Single crystals at room temperature, against Ge_sg227.ncmat without Bragg scattering (as for a crystal off its Bragg reflections). From 5 meV to 1 eV Suetomi et al. 1985 agree on average (mean ratio 1.004, 80% of the points within 0.93 to 1.06), the other three sets are 5 to 8% above. At the longest wavelengths (Zhitarev et al. 1981, 13 to 21 Aa) absorption dominates."
+xmin = 1e-4
+xmax = 2
+
+[[plot.data]]
+exfor = "22036002"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "30528006"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "30668003"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "30231002"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "41323006"
+note = "single crystal"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "polycrystals"
+cfg = [""]
+extra_cfg = ["temp=77K"]
+comment = "Polycrystalline rods and powders at room temperature. The rod of Suetomi et al. 1985 is 11% below Ge_sg227.ncmat on average from 5 meV to 1 eV (5 to 17%), with the Bragg edges at the right energies: a rod of large grains can show texture and extinction. Maayouf et al. 1983 are 15% above, and twice the curve below 4 meV, near the Bragg cut-off (1.92 meV). The powders of Suetomi et al. 1985 and of Salama et al. 1983 are erratic, from 0.1 to 1.0 of the curve, and shown on request only."
+xmin = 1e-3
+xmax = 2
+
+[[plot.data]]
+exfor = "22036004"
+note = "rod"
+
+[[plot.data]]
+exfor = "30668002"
+
+[[plot.data]]
+exfor = "22036003"
+note = "powders"
+extra = true
+
+[[plot.data]]
+exfor = "30905002"
+note = "powder"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.57(1) Aa^2 at 293 K from three X-ray studies, a mean squared displacement of 0.00722(13) Aa^2. Ge_sg227.ncmat, from the phonon spectrum measured at 80 K, gives 0.00692 Aa^2, 4% less, as expected of phonons that soften slightly on heating. The phonons of the Materials Project give 16% more."
+xmin = 2
+xmax = 1200
+
+[[plot.data]]
+literature = "butt1988_ge"
+element = "Ge"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at 298 K from the heat capacity measured by Flubacher et al. 1959 from 2 to 300 K: Ge_sg227.ncmat is 0.9% below it, which corresponds to phonon energies 1.1% too high on average at room temperature. The heat capacities themselves are not yet included."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "flubacher1959_ge_entropy"
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The phonon spectrum of Ge_sg227.ncmat is the one Nelin and Nilsson 1972 measured at 80 K (digitised from a figure): no measured spectrum in numbers was found."

@@ -1,0 +1,49 @@
+{
+ "subentry": "22046018",
+ "title": " Neutron interactions with germanium isotopes and amorphous and crystalline GeO2",
+ "authors": [
+  "L.Koester",
+  "K.Knopf",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "(J,ZP/A,327,129,1987)"
+ ],
+ "data": {
+  "heads": [
+   "EN-MIN",
+   "EN-MAX",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26
+   ],
+   [
+    5.19
+   ],
+   [
+    8.53
+   ],
+   [
+    0.02
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": ".Rotating resonance detector for epithermal energies. No other details given.",
+  "err-analys": "No details given.",
+  "facility": "FRM research reactor",
+  "inc-source": "En mean = 0.57 milli-eV for measurements of coherent scattering lengths and total cross sections. Epithermal neutron En = 1.26,5.19 eV selected by rotating resonance techniques.",
+  "method": "Christiansen filter technique for the measure- ments at En = 0.57 milli-eV. .Rotating resonance-techniques for epithermal neutrons.",
+  "sample": ".Elemental and oxide samples were used, according to the table below. D = density (g/cm3 at room tempera- ture), CF = Christiansen filter measurements, TR = transmission measurements. 1.  Ge, monocrystal; D=5.328+/-0.002 g/cm3 (TR: 0.00057; 1.2; 5.2 eV) 2.  Ge, polycrystal; D=5.325+/-0.002 g/cm3 (TR: 0.00057; 1.2; 5.2 eV) 3.  Ge, pulverized pc.; D=5.286+/-0.007 g/cm3 (CF) 4.  Ge, cryst. powder; D=5.212+/-0.006 g/cm3 (CF; TR: 0.00057; 1.2; 5.2 eV) 5.  GeO2, hexagonal, metallic purity 4N, D=4.038+/- 0.005 g/cm3, and purity 5N, D=4.222+/-0.001 g/cm3, (TR: 0.00057;, 1.2; 5.2 eV) 6.  GeO2, amorphous, D=3.627+/-0.003 g/cm3, (CF; TR:0.00057 eV) 7.  GeO2, crystallized at 1350 K, D=4.258+/- 0.003 g/cm3, (CF; TR: 0.00057; 1.2; 5.2 eV) 8.  GeO2, tetragonal, D=6.055+/-0.002 g/cm3, (TR: 0.00057 eV) 9.  Ge, cryst. powder, enriched in Ge-73, (CF; TR: 0.00057; 1.2; 5.2 eV) 10. GeO2, cryst. powder, enriched in mass numbers 70, 72 and 74, (CF; TR:  0.00057; 1.2; 5.2 eV)",
+  "status": "From the text on p.134 of Z.Phys.A327(1987)129"
+ }
+}

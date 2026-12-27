@@ -1,0 +1,9 @@
+stdlib = [ "Ge_sg227.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 68
+changelog = """Ge_sg227.ncmat: header updated (title, melting point 1211K, \
+the Wyckoff reference with its COD address and the precision cells it \
+agrees with, mp-32 as compatible, the VDOS measured at 80K against the \
+measured displacement and entropy, the epithermal scattering cross section \
+against Koester et al. 1987). Data unchanged."""
