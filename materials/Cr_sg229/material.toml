@@ -1,0 +1,10 @@
+stdlib = [ "Cr_sg229.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 52
+changelog = """Cr_sg229.ncmat: header updated (title, phase range 0 to \
+2135K, antiferromagnetism below 311.5K not modelled, structure reference in \
+the usual form, COD 5000220 and Materials Project mp-90 as compatible \
+entries, source of the lattice parameter, VDOS reference with its chapter, \
+table and DOI and the force constants it comes from, its agreement with the \
+measured Debye-Waller factor and entropy, with numbers). Data unchanged."""

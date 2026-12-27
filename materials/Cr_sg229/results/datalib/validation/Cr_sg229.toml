@@ -1,0 +1,77 @@
+summary = """
+Chromium in its bcc structure (Wyckoff 1963, COD 9008531, a=2.8839Aa, as measured by Swanson et al. 1955), stable from 0 to 2135K. The VDOS is the spectrum at 300K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Shaw and Muhlestein 1971. Its msd at 293K matches the measured B=0.26(1)Aa^2 within 2.3%, and the evaluated entropy (Arblaster 2025) implies phonon energies within 1.2% from 50 to 298K.
+
+Below the Neel point at 311.5K chromium is antiferromagnetic: magnetic scattering is not modelled. Absorption and incoherent scattering make up most of the cross section below the Bragg cut-off at 4.08Aa.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Cr_sg229.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal neutrons"
+cfg = [""]
+comment = "Below the Bragg cut-off at 4.08 Aa, absorption and incoherent elastic scattering make up most of the cross section of chromium (6.8 and 1.8 barn at 4 Aa wavelength). At 1 Aa inelastic scattering is 0.66 barn of the total 5.0 barn. Kropff Moreno et al. 1976 (at 20 C) are 3.4% higher than the curve from 5 to 100 meV and 1 to 2% from 0.1 to 28 eV, and up to 36% higher below 5 meV, rising towards their lowest energy (0.13 meV). Salama et al. 1973 agree within 1.2% from 5 to 100 meV and are 4.6% lower from 0.1 to 1 eV. Li et al. 2024 (0.3 to 30 eV) and Koester et al. 1978 (1.26 and 5.19 eV) agree within 1%: they test the free atom cross section, not the phonons."
+xmin = 1e-4
+xmax = 30
+
+[[plot.data]]
+exfor = "30311002"
+
+[[plot.data]]
+exfor = "30468002"
+
+[[plot.data]]
+exfor = "32927002"
+
+[[plot.data]]
+exfor = "20813008"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The selected values of Arblaster 2025 are an evaluation of calorimetry, with the electronic part (gamma = 1.42 mJ/(K^2 mol) at low temperatures, subtracted in the plot). Cr_sg229.ncmat is 5 to 7% higher than Cp - gamma T from 50 to 80 K, 3.5% at 100 K, and 4.1% lower at 298 K, where Cp - Cv and the magnetic part (Neel point 311.5 K) add to Cp. At 10 K it is 17% lower: the measured Debye temperature at the lowest temperatures is 600 K. From room temperature on, Cp - Cv grows larger than these differences, so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2025_cr"
+gamma = [1.42e-3, 1.42e-3]
+gamma_reference = "10.1007/s11669-024-01144-5"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Less the electronic part, the selected entropies of Arblaster 2025 imply phonon energies within 1.2% of those of Cr_sg229.ncmat from 50 to 298 K."
+xmin = 20
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2025_cr_entropy"
+gamma = [1.42e-3, 1.42e-3]
+gamma_reference = "10.1007/s11669-024-01144-5"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "B = 0.26(1) Aa^2 of Butt et al. 1988 at 293 K is 2.3% below that of Cr_sg229.ncmat (0.266 Aa^2), within its error. The model of Sears and Shelley 1991, fitted to the phonon spectrum of the same force constants (Shaw and Muhlestein 1971), is 1.1% lower at 293 K."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1988_cr"
+element = "Cr"
+
+[[plot.data]]
+literature = "sears1991_cr"
+element = "Cr"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of chromium is shown: the spectra in the sources of Cr_sg229.ncmat are calculated from force constants fitted to the measured dispersion."

@@ -1,0 +1,20 @@
+{
+ "id": "arblaster2025_cr_entropy",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "Thermodynamic Properties of Chromium",
+  "publication": "Journal of Phase Equilibria and Diffusion 46 (2025) 8-19",
+  "year": 2025,
+  "doi": "10.1007/s11669-024-01144-5"
+ },
+ "origin": "Entropy of chromium from 5 to 298.15 K, the selected values of Table 2 of the publication (with the electronic part), from an evaluation of calorimetry, so shown as calculated. Copied from the text layer of the PDF of the publisher.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "s_J_per_K_mol": [0.00748, 0.0177, 0.0333, 0.0562, 0.0887, 0.135, 0.301, 0.6, 1.058, 1.678, 2.44, 3.32, 4.286, 5.311, 6.372, 7.456, 8.549, 9.639, 10.719, 11.784, 12.83, 13.853, 14.855, 15.838, 16.8, 17.741, 18.659, 19.554, 20.428, 21.281, 22.114, 22.929, 23.58]
+  }
+ ]
+}
