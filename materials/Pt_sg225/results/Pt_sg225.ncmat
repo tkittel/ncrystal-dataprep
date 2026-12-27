@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Platinum (Pt, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 2041K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008480
+#    https://www.crystallography.net/cod/9008480.html
+#
+# That entry (also AMCSD 0011157) has a=3.9231Aa. Entry 9012957 (Owen and
+# Yates 1933) has 3.9158kX (3.9237Aa) at 18C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012957.html
+#    https://www.materialsproject.org/materials/mp-126
+#
+# The VDOS curve is that of Fig. 3 (0.85 to 5.92THz) of:
+#
+#    "Pt", H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
+#    Condensed Matter, Volume 13A (1981) 117
+#    DOI: https://dx.doi.org/10.1007/10201666_33
+#
+# calculated from the force constants (sixth neighbour model) fitted to the
+# phonons measured at 90K by D. H. Dutton, B. N. Brockhouse and A. P.
+# Miiller, Can. J. Phys. 50 (1972) 2915. The phonons soften by about 2% from
+# 90 to 473K. NCrystal extends the curve below 0.85THz as E^2. Its mean
+# squared displacement at 293K, 0.0044Aa^2, is 8% above the 0.0041(3)Aa^2
+# measured by X-ray diffraction (B=0.32(2)Aa^2 [1], 1.4 standard deviations).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# Scattering lengths are taken as constant, so the interference with the
+# resonance of Pt-195 at 11.9eV is missing: measured total cross sections are
+# 3 to 7% lower at 4.8 to 6.3eV and rise above them from 8eV.
+#
+# References:
+#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 3.9231
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pt 0 0 0
+@DYNINFO
+  element  Pt
+  fraction 1
+  type     vdos
+  vdos_egrid 0.0035153175127 0.024472018069181
+  vdos_density .0334117 .0368611 .0403105 .0437599 .0472093 .0506586 .054108
+    .0585719 .0631711 .0677703 .0723695 .0769687 .0815679 .0870463 .0927953
+    .0985443 .104293 .110042 .115791 .12154 .127289 .133038 .139463 .146295
+    .152044 .158401 .1653 .171049 .177339 .184238 .192219 .19932 .205069 .212847
+    .22049 .227389 .235235 .243283 .251332 .25938 .267699 .276898 .286096
+    .295295 .304493 .314435 .324919 .336417 .348591 .361306 .375104 .38951
+    .404458 .421704 .440034 .45958 .483455 .509968 .539863 .578888 .628059
+    .693597 .816896 1 .799758 .731541 .706921 .691974 .679462 .668775 .661877
+    .655722 .650379 .648079 .646456 .6449 .636852 .606889 .557448 .535602 .51592
+    .498673 .485755 .473581 .462083 .451599 .441657 .432458 .425154 .417579
+    .40838 .400061 .390389 .375442 .362118 .349876 .339528 .329924 .320725
+    .311527 .302329 .293198 .285149 .276492 .267294 .258095 .249438 .241389
+    .232259 .222587 .212239 .200876 .189378 .17788 .166382 .157251 .153802
+    .158266 .170034 .19763 .234153 .274192 .313286 .355355 .401482 .46587
+    .555192 .572801 .594647 .614667 .633064 .652611 .671075 .688322 .705569
+    .722816 .740063 .75528 .710574 .556501 .477233 .419405 .374563 .335876
+    .300435 .26939 .240781 .213389 .186943 .15901 .129859 .097665 .0627653
+    .027054 .00865729 0

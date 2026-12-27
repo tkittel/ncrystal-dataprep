@@ -1,0 +1,43 @@
+summary = """
+Platinum in its fcc structure (Wyckoff 1963, COD 9008480, a=3.9231Aa), stable from 0 to 2041K. The site is cubic, so displacements are isotropic. The VDOS is the 90K curve of Landolt-Boernstein (1981), calculated from force constants fitted to phonons measured at 90K (Dutton et al. 1972). Its mean squared displacement at 293K, 0.0044Aa^2, is 8% above the 0.0041(3)Aa^2 recommended by Butt et al. (1988), 1.4 standard deviations. Materials Project phonons (mp-126, DFT) and the model of Sears and Shelley (1991), from another measured density of states, both give 0.0047Aa^2.
+
+Total cross sections below 0.06eV are 1 to 4% below the curve, and 0 to 5% below at 3 to 4.6eV. The scattering length is taken as constant, so the interference with the resonance of Pt-195 at 11.9eV is missing: measured totals are 3 to 7% lower at 4.8 to 6.3eV and rise above the curve from 8eV.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Pt_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = ["", "bragg=0"]
+comment = "Duggal and Thaper 1962 (from 2 meV, below the Bragg cut-off at 4 meV, to 0.06 eV) are 1 to 4% below Pt_sg225.ncmat, and Havens et al. 1947 0 to 5% below at 3 to 4.6 eV. Above, the measurements dip 3 to 7% below the curve at 4.8 to 6.3 eV and rise above it from 8 eV: the scattering length is taken as constant, so the interference with the resonance of Pt-195 at 11.9 eV is missing. Shown on request: Seth et al. 1958 and Carter 1955 in the resonance region."
+xmin = 1e-3
+xmax = 10
+
+[[plot.data]]
+exfor = "31092003"
+
+[[plot.data]]
+exfor = "12184003"
+
+[[plot.data]]
+exfor = "11879002"
+extra = true
+
+[[plot.data]]
+exfor = "11897006"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.32(2) Aa^2 at 293 K, the mean of X-ray diffraction measurements, a mean squared displacement of 0.0041(3) Aa^2. Pt_sg225.ncmat gives 0.0044 Aa^2, 8% more (1.4 standard deviations). Its phonons are from force constants fitted at 90 K, and soften by about 2% up to 473 K."
+xmin = 2
+xmax = 2041
+
+[[plot.data]]
+literature = "butt1988_pt"
+element = "Pt"

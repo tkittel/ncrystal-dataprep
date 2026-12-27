@@ -1,0 +1,8 @@
+stdlib = [ "Pt_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 51
+changelog = """Pt_sg225.ncmat: header updated (title, phase range, structure \
+source cited once, compatible COD and Materials Project entries, source of \
+the VDOS curve (Landolt-Boernstein, Dutton et al. 1972, 90K) and its mean \
+squared displacement, 8% above the measured one). Data lines unchanged."""
