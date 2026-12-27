@@ -7,14 +7,14 @@
   "year": 1963,
   "doi": "10.1098/rspa.1963.0118"
  },
- "origin": "Debye-Waller factor B of the oxygen atoms of UO2 at 20 C, from neutron diffraction on a small crystal of fused UO2 (O/U 2.000(5)), Table 2 of the publication (fluorite structure with isotropic temperature factors).",
+ "origin": "Debye-Waller factor B of the oxygen atoms of UO2 from 20 to 1087 C, from neutron diffraction on a small crystal of fused UO2 (O/U 2.000(5)), Table 2 of the publication (fluorite structure with isotropic temperature factors, and from 325 C the O atoms displaced along the body diagonals), with the standard deviations of the refinement.",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [
   {
-   "temperatures_K": [293.15],
-   "b_AA2": [0.49],
-   "b_err_AA2": [0.06]
+   "temperatures_K": [293.15, 486.15, 598.15, 728.15, 881.15, 1036.15, 1181.15, 1268.15, 1360.15],
+   "b_AA2": [0.49, 0.75, 0.88, 1.05, 1.26, 1.55, 1.78, 1.86, 2.09],
+   "b_err_AA2": [0.06, 0.03, 0.03, 0.03, 0.03, 0.07, 0.06, 0.1, 0.1]
   }
  ]
 }

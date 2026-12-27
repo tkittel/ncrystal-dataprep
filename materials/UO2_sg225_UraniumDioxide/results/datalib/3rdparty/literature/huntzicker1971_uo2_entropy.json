@@ -1,0 +1,19 @@
+{
+ "id": "huntzicker1971_uo2_entropy",
+ "reference": {
+  "authors": ["J.J.Huntzicker", "E.F.Westrum"],
+  "title": "The magnetic transition, heat capacity, and thermodynamic properties of uranium dioxide from 5 to 350 K",
+  "publication": "The Journal of Chemical Thermodynamics 3 (1971) 61-76",
+  "year": 1971,
+  "doi": "10.1016/S0021-9614(71)80067-8"
+ },
+ "origin": "Entropy of UO2 per mol of UO2, measured by adiabatic calorimetry, as smoothed in Table 2 of the publication, converted from cal/(K mol) with 1 cal = 4.184 J. The row at 30 K, in the antiferromagnetic transition at 30.44 K, is left out. The values include the magnetic part (transition, magnons and an excess up to about 120 K) and that of the crystal-field levels of U4+ (0.38 cal/(K mol) at 300 K).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 273.15, 280, 290, 298.15, 300, 350],
+   "s_J_per_K_mol": [0.0071128, 0.072383, 0.31631, 0.9163, 2.0794, 8.1714, 9.5604, 10.929, 12.293, 15.05, 17.845, 20.673, 23.522, 26.376, 29.234, 32.087, 34.928, 37.752, 40.551, 43.317, 46.049, 48.744, 51.392, 53.99, 56.547, 59.053, 61.509, 63.919, 66.283, 68.601, 70.877, 71.588, 73.107, 75.295, 77.027, 77.442, 87.588]
+  }
+ ]
+}

@@ -44,8 +44,8 @@ checked:
   with each are in ncrystal-extra (Apache-2.0), from which the 300K file is
   taken (`input/UO2_sg225_UraniumOxide_vdos300K.ncmat`).
 - Magnetism: U4+ moments order antiferromagnetically below 30.4K
-  (Huntzicker and Westrum 1971, title checked, value not checked against
-  the page). Above, the paramagnetic scattering of the U ions remains.
+  (Huntzicker and Westrum 1971: 30.44K, abstract and p. 66, checked
+  against the page). Above, the paramagnetic scattering of the U ions remains.
   NCrystal has no magnetic scattering.
 - Anharmonicity: Willis 1963 found the O atoms displaced along <111> from
   about 600K (325C) upwards, which an isotropic harmonic model can not
@@ -61,8 +61,11 @@ checked:
 - B. T. M. Willis, "Neutron diffraction studies of the actinide oxides II.
   Thermal motions of the atoms in uranium dioxide and thorium dioxide
   between room temperature and 1100 C", Proc. R. Soc. A 274 (1963) 134,
-  https://doi.org/10.1098/rspa.1963.0118: Table 2 (page 138), B of U
-  0.31(4) Aa^2 and of O 0.49(6) Aa^2 at 20C, checked against the page.
+  https://doi.org/10.1098/rspa.1963.0118: Table 2 (page 138), B of U and
+  O with standard deviations at nine temperatures from 20 to 1087C (0.31(4)
+  and 0.49(6) Aa^2 at 20C), transcribed and checked against the page. From
+  325C the refinement also displaces O along <111> (relaxation parameter
+  0.007 to 0.016).
 - J. K. Fink, M. G. Chasanov and L. Leibowitz, "Thermophysical properties
   of thorium and uranium systems for use in reactor safety analysis",
   report ANL-CEN-RSD-77-1 (1977), https://doi.org/10.2172/5291605: melting
@@ -70,7 +73,16 @@ checked:
 - CODATA Key Values for Thermodynamics (J. D. Cox, D. D. Wagman and V. A.
   Medvedev, 1989): standard entropy 77.03(20) J/(K mol).
 - J. J. Huntzicker and E. F. Westrum, J. Chem. Thermodyn. 3 (1971) 61,
-  https://doi.org/10.1016/S0021-9614(71)80067-8: Neel temperature 30.44K.
+  https://doi.org/10.1016/S0021-9614(71)80067-8: Neel temperature 30.44K,
+  Table 2 (smoothed Cp and S from 5 to 350K, cal/(K mol UO2)), transcribed
+  and checked against the page, converted with 1 cal = 4.184 J. The 30K
+  row (in the transition, Cp printed in parentheses, no S) is left out.
+  Their resolution of Cp (pp. 69 to 73): magnons below TN, an excess from
+  TN to about 120K (short-range magnetic order, coupling of the U4+
+  triplet to the lattice), and above 120K harmonic lattice (from the
+  dispersion of Dolling et al.), crystal-field part (0.38 cal/(K mol) at
+  300K) and Cp - Cv (Grueneisen parameter 2.1, expansivity
+  25.4e-6/K at 298K) within 1% of the measured Cp.
 - EXFOR (EXFOR of 2026-09-08): `ncdataprep exfor
   'UO2|U-O2|URANIUM.?DIOX|URANIUM OXIDE' --process '' --emax 1` (134
   subentries, nearly all of Pu or U isotopes in oxide samples) and
@@ -98,21 +110,59 @@ paper and the measurements:
 | mean energy U, O | 17.4, 46.2 meV | 18.6, 46.5 meV | |
 | msd U at 293.15K | 0.00272 Aa^2 (-31%) | 0.00249 Aa^2 (-37%) | 0.0039(5) Aa^2 (Willis 1963) |
 | msd O at 293.15K | 0.00605 Aa^2 (-3%) | 0.00600 Aa^2 (-3%) | 0.0062(8) Aa^2 (Willis 1963) |
-| S + R ln3 at 298.15K | 77.25 J/(K mol) (+0.3%) | 75.72 J/(K mol) (-1.7%) | 77.03(20) J/(K mol) (CODATA) |
-| Cv at 298.15K | 61.77 J/(K mol) | 61.50 J/(K mol) | Cp 63.6 J/(K mol) (Fink et al.) |
+| S + R ln3 at 298.15K | 77.25 J/(K mol) (+0.3%) | 75.72 J/(K mol) (-1.7%) | 77.03 J/(K mol) (Huntzicker and Westrum, as CODATA 77.03(20)) |
+| Cv at 298.15K | 61.77 J/(K mol) | 61.50 J/(K mol) | Cp 63.60 J/(K mol) (Huntzicker and Westrum, Fink et al. 63.6) |
 | scattering at 293.15K, 1 meV | | -1.7% | |
 
 ![msd](results/plots/msd.svg)
 
+msd against all of Table 2 of Willis 1963, as file/measured (with the
+standard deviation of the measurement):
+
+| T [C] | 20 | 213 | 325 | 455 | 608 | 763 | 908 | 995 | 1087 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| U, 600K curves | 0.69(13) | 0.93(5) | 0.85(4) | 0.86(3) | 0.80(3) | 0.88(4) | 0.83(3) | 0.81(4) | 0.81(4) |
+| U, 300K curves | 0.64 | 0.85 | 0.77 | 0.79 | 0.73 | 0.80 | 0.76 | 0.74 | 0.74 |
+| O, 600K curves | 0.98(12) | 0.97(4) | 1.00(3) | 1.00(3) | 1.00(2) | 0.96(5) | 0.95(3) | 0.97(5) | 0.93(5) |
+
+O agrees within 3% up to 608C. U is below the measurement at every
+temperature, by 7 to 31% (1.4 to 8 standard deviations), 15% at 325C
+(598K, about the temperature of the curves). This holds over the whole
+table, not only at 20C. The data file keeps the curves of 600K and the
+cell of room temperature at all temperatures, so far above 600K it misses
+the further softening and expansion: the ratios there (U 0.81 to 0.88, O
+0.93 to 0.97) are lower bounds of what curves for those temperatures would
+give, not a test of the 600K curves. From 325C the B of O comes from a
+refinement with O displaced along <111>, so it is not a plain isotropic
+msd. The U deficit is not changed in a header-only pass: the header gives
+the 20C values, and the deficit is stated here and on the validation page.
+
+![Heat capacity and entropy](results/plots/thermo.svg)
+
+Heat capacity and entropy against Table 2 of Huntzicker and Westrum 1971
+(per mol UO2. The plot is per mol of atoms, its entropy less R ln3 per mol
+UO2 from 120K only):
+
+| T [K] | 10 | 20 | 35 | 50 | 80 | 120 | 200 | 298.15 | 350 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cv/Cp - 1, 600K curves | -0.712 | -0.694 | -0.444 | -0.188 | -0.044 | -0.002 | -0.005 | -0.029 | -0.045 |
+| Cv/Cp - 1, 300K curves | -0.744 | -0.735 | -0.496 | -0.242 | -0.079 | -0.022 | -0.014 | -0.033 | -0.048 |
+| (S + R ln3)/S - 1, 600K curves | | | | | | +0.019 | +0.010 | +0.003 | -0.002 |
+| (S + R ln3)/S - 1, 300K curves | | | | | | -0.016 | -0.015 | -0.017 | -0.020 |
+
+Below 120K the measured Cp is mostly magnetic (magnons, the transition at
+30.44K, the excess to about 120K): the deficit of the harmonic Cv there
+says nothing about the phonons. Above 120K Huntzicker and Westrum account
+for Cp within 1% by lattice, crystal-field (2.5% of Cp at 300K) and Cp -
+Cv (about 1.6% at 300K from their Grueneisen parameter and expansivity)
+parts, so a harmonic Cv about 4% below Cp is expected at 300K. Both sets
+of curves are within 1 to 2% of that, which this split can not resolve.
 The entropy adds R ln3 (9.13 J/(K mol)) for the triplet ground state of
-the U4+ ion, which carries the magnetic order and no phonon entropy. Cp - Cv
-at 298K is about 1.3 J/(K mol) (T V beta^2 K_T, alpha about 1e-5/K, K_T
-about 207 GPa), so the harmonic Cv of the kept curves is within about 1% of
-the measured Cp. The curves at 300K give an entropy 1.7% too low (phonons too stiff) and
-are further from the U msd of Willis, so the curves at 600K stay.
-The U msd of Willis is 2.4 sigma above both. This is stated in the header,
-not changed: only one measurement at 20C was found among the sources held,
-and its B of U carries 13% uncertainty.
+U4+, released by the magnetic order and the excess heat capacity, and
+leaves out the small entropy of the excited crystal-field levels. With it
+the 600K curves are 0.3% above at 298K and the 300K curves 1.7% below,
+which favours the 600K curves, as the U msd does. Neither comparison
+tests the 600K curves at 600K: the measurements stop at 350K.
 
 ## Validation
 
@@ -129,22 +179,20 @@ On the validation page (`results/datalib/`):
 - the powder of Adib et al. 1982 on request: 23% below above 0.1 eV and
   erratic below, while their U metal (30636002) is 1.5% below free U atoms
   above 0.1 eV. The powder normalisation is in doubt.
-- msd: Willis 1963 at 20C, for U and O.
+- msd: Willis 1963 from 20 to 1087C, for U and O.
+- heat capacity and entropy: Huntzicker and Westrum 1971 from 5 to 350K
+  (per mol UO2, divided by 3), with comments on the magnetic and
+  crystal-field parts and R ln3.
 - the curves at 300K as an extra data file, with their reason.
 - the VDOS (the measured spectra are only in figures).
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
-Missing: the msd of Willis at higher temperatures (Table 2, 20 to 1087C),
-the heat capacity and entropy from 5 to 350K (Huntzicker and Westrum 1971),
-and heat capacity on the page (NCrystal gives the harmonic Cv per atom
-only, and the magnetic and Schottky parts of UO2 are large below 50K).
+Missing: heat capacities and entropies above 350K (where the 600K curves
+apply), and a measured phonon spectrum in numbers.
 `ncdatalibtool check -n biome` passes in a clone with these files.
 
 ## Open issues
 
-- Table 2 of Willis 1963 (page 138: temperature, B of U, B of O, with
-  standard deviations, 20 to 1087C) is wanted for the msd plot. Above about
-  600K the O values include the anharmonic displacements.
-- The smoothed heat capacity and entropy of Huntzicker and Westrum 1971
-  (5 to 350K) would allow an entropy plot with the magnetic part shown.
+- The msd of U is 7 to 31% below Willis 1963 at all his temperatures,
+  15% at 598K. A new VDOS is outside a header-only pass.

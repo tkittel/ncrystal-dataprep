@@ -27,10 +27,10 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curves at 600K (the file) and 300K of Noguere et al. 2020, msd
-# against Willis 1963, the heat capacity and entropy at 298.15K, and
-# total cross sections against EXFOR. Also the files for ncrystal-datalib:
-# validation plots, data from publications and the data file with the
-# curves at 300K.
+# against Willis 1963 (20 to 1087C), heat capacity and entropy against
+# Huntzicker and Westrum 1971, and total cross sections against EXFOR. Also
+# the files for ncrystal-datalib: validation plots, data from publications
+# and the data file with the curves at 300K.
 
 import NCrystal as NC
 import numpy as np
@@ -41,9 +41,36 @@ from ncdataprep import compare, matutils, plots, review
 R = 8.314462618
 
 # B. T. M. Willis, Proc. R. Soc. A 274 (1963) 134, Table 2 (crystal G,
-# neutron diffraction): B of U and O at 20C (Aa^2), with their standard
-# deviations.
-willis = { 'U' : ( 0.31, 0.04 ), 'O' : ( 0.49, 0.06 ) }
+# neutron diffraction, checked against the page): temperature (C), B of U
+# and O (Aa^2), each with its standard deviation. From 325C the refinement
+# also displaces O along <111> (relaxation parameter of the table).
+willis_C = [ 20, 213, 325, 455, 608, 763, 908, 995, 1087 ]
+willis_B = { 'U' : ( [ 0.31, 0.38, 0.51, 0.61, 0.79, 0.85, 1.02, 1.13, 1.21 ],
+                     [ 0.04, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.05,
+                       0.05 ] ),
+             'O' : ( [ 0.49, 0.75, 0.88, 1.05, 1.26, 1.55, 1.78, 1.86, 2.09 ],
+                     [ 0.06, 0.03, 0.03, 0.03, 0.03, 0.07, 0.06, 0.10,
+                       0.10 ] ) }
+willis = { e : ( v[0][0], v[1][0] ) for e, v in willis_B.items() }
+
+# J. J. Huntzicker and E. F. Westrum, J. Chem. Thermodyn. 3 (1971) 61,
+# Table 2 (smoothed, checked against the page): Cp and S of UO2 (cal/(K
+# mol UO2)). The 30 K row, in the magnetic transition (Cp printed in
+# parentheses, no S), is left out. Rows of 273.15 and 298.15 K (printed at
+# the end) put in order.
+CAL = 4.184
+huntz_T = [ 5, 10, 15, 20, 25, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120,
+            130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250,
+            260, 270, 273.15, 280, 290, 298.15, 300, 350 ]
+huntz_cp = [ 0.0059, 0.0636, 0.277, 0.807, 1.84, 2.37, 2.63, 2.93, 3.27, 3.98,
+             4.71, 5.43, 6.14, 6.83, 7.51, 8.17, 8.80, 9.41, 9.98, 10.52,
+             11.02, 11.49, 11.92, 12.32, 12.70, 13.05, 13.38, 13.69, 13.99,
+             14.27, 14.53, 14.61, 14.79, 15.02, 15.20, 15.24, 16.23 ]
+huntz_S = [ 0.0017, 0.0173, 0.0756, 0.219, 0.497, 1.953, 2.285, 2.612, 2.938,
+            3.597, 4.265, 4.941, 5.622, 6.304, 6.987, 7.669, 8.348, 9.023,
+            9.692, 10.353, 11.006, 11.650, 12.283, 12.904, 13.515, 14.114,
+            14.701, 15.277, 15.842, 16.396, 16.940, 17.11, 17.473, 17.996,
+            18.41, 18.509, 20.934 ]
 
 # Cp of UO2 at 298.15K, 63.6 J/(K mol), recommended by J. K. Fink, M. G.
 # Chasanov and L. Leibowitz, report ANL-CEN-RSD-77-1 (1977),
@@ -85,26 +112,67 @@ def plot_vdos():
             print( f'{lbl}, {e}: mean phonon energy '
                    f'{1e3 * np.trapezoid( E * g, E ):.2f} meV' )
 
-def plot_msd():
+def plot_msd( plt ):
+    # msd of U and O of the files against Willis 1963 at all temperatures.
     b = 8 * np.pi**2
-    review.plot_msd( files(), [ 'U', 'O' ], [ ( compare.measured(
-        'Willis 1963 (neutron, 20C)' ), 293, { e : v[0] / b for e, v
-                                               in willis.items() } ) ],
-                     tmax = 1500 )
-    for e, ( x, dx ) in willis.items():
-        print( f'Willis 1963, {e}: msd {x / b:.5f}({dx / b:.5f}) Aa^2' )
+    T = np.linspace( 5, 1400, 60 )
+    Tw = np.asarray( willis_C, dtype = float ) + 273.15
+    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.8 ),
+                             layout = 'constrained' )
+    lbls = [ lb for lb, _ in files() ]
+    msd = [ [ review.msd_at( f, t ) for t in T ] for _, f in files() ]
+    for ax, e in zip( axs, ( 'U', 'O' ), strict = True ):
+        for lbl, m, st in zip( lbls, msd, compare.styles( lbls ),
+                               strict = True ):
+            ax.plot( T, [ v[e] for v in m ], label = lbl if e == 'O'
+                     else None, **st )
+        B, dB = ( np.asarray( x ) for x in willis_B[e] )
+        ax.errorbar( Tw, B / b, dB / b, fmt = 'o', ms = 4, mfc = 'none',
+                     color = 'k', capsize = 2, label = compare.measured(
+                         'Willis 1963 (neutron, single crystal)' ) if e == 'O'
+                     else None )
+        ax.set_title( e, loc = 'left' )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.set_xlim( 0, T[-1] )
+        ax.set_ylim( 0, None )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'msd.svg' )
     for lbl, f in files():
         for t in ( 20, 293.15, 600 ):
             m = review.msd_at( f, t )
-            print( f'{lbl}: msd at {t}K: U {m["U"]:.5f}, O {m["O"]:.5f} Aa^2'
-                   + ( ' (against Willis 1963: ' + ', '.join(
-                       f'{e} {m[e] / ( willis[e][0] / b ) - 1:+.3f}'
-                       for e in ( 'U', 'O' ) ) + ')' if t == 293.15
-                       else '' ) )
+            print( f'{lbl}: msd at {t}K: U {m["U"]:.5f}, O {m["O"]:.5f} Aa^2' )
+        for e in ( 'U', 'O' ):
+            B, dB = willis_B[e]
+            r = [ ( review.msd_at( f, t )[e] * b / x, d / x ) for t, x, d
+                  in zip( Tw, B, dB, strict = True ) ]
+            print( f'  {e}: file/Willis 1963 at', ', '.join(
+                f'{t:g}C {x:.3f}({d:.3f})' for t, ( x, d ) in zip(
+                    willis_C, r, strict = True ) ) )
 
 def thermo():
-    # Harmonic entropy and Cv per mol of UO2 at 298.15K, and the entropy
-    # with R ln 3 added for the triplet ground state of U4+.
+    # Harmonic Cv and entropy against Huntzicker and Westrum 1971 per mol of
+    # atoms (plot, the entropy less R ln3 per mol UO2 from 120 K only), and
+    # per mol UO2 (printed).
+    T = np.asarray( huntz_T, dtype = float )
+    cp = CAL * np.asarray( huntz_cp )
+    S = CAL * np.asarray( huntz_S )
+    sm = np.where( T >= 120, S - R * np.log( 3 ), np.nan )
+    compare.plot_thermo( files(), T, cp / 3, sm / 3, 'Huntzicker and Westrum'
+                         ' 1971 (with magnetic and crystal-field parts, S'
+                         ' less R ln3 from 120 K)', 360 )
+    for lbl, f in files():
+        cv = 3 * compare.cv_file( f, T )
+        s = 3 * compare.entropy_file( f, T )
+        print( f'{lbl}: per mol UO2, Cv/Cp-1 at', ', '.join(
+            f'{t:g}K {x / y - 1:+.3f}' for t, x, y in zip( T, cv, cp,
+                                                         strict = True )
+            if t in ( 10, 20, 25, 35, 50, 80, 120, 200, 298.15, 350 ) ) )
+        print( '  (S + R ln3)/S - 1 at', ', '.join(
+            f'{t:g}K {( x + R * np.log( 3 ) ) / y - 1:+.4f}' for t, x, y in
+            zip( T, s, S, strict = True ) if t in ( 120, 200, 298.15,
+                                                   350 ) ) )
     for lbl, f in files():
         s = 3 * compare.entropy_file( f, [ 298.15 ] )[0]
         cv = 3 * compare.cv_file( f, [ 298.15 ] )[0]
@@ -181,16 +249,18 @@ def plot_xs_exfor( plt ):
 
 validation = """
 # Validation of UO2_sg225_UraniumDioxide.ncmat against measured total cross
-# sections and displacements.
+# sections, displacements, heat capacity and entropy.
 
 [[datafile]]
 file = "UO2_sg225_UraniumDioxide_300K.ncmat"
 label = "Noguere et al. 2020, 300 K"
 reason = "The phonon spectra Noguere et al. 2020 derived at 300 K, instead of \
 those at 600 K: the mean squared displacement of U at 293 K is 8% smaller \
-(0.00249 against 0.00272 Aa^2), further below the measured 0.0039(5) Aa^2, \
-that of O 1% smaller, and the scattering cross section at 293 K changes by \
-less than 2%."
+(0.00249 against 0.00272 Aa^2), further below the measured 0.0039(5) Aa^2 \
+(0.73 to 0.85 of the values of Willis 1963 from 213 to 1087 C), that of O 1% \
+smaller, the entropy at 298 K (with R ln3 for the magnetic ground state) \
+1.7% below the measured one, and the scattering cross section at 293 K \
+changes by less than 2%."
 extra = true
 
 [[plot]]
@@ -232,12 +302,7 @@ extra = true
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Willis 1963 measured the displacements of U and O by neutron \
-diffraction on a single crystal from 20 to 1087 C. At 20 C: O 0.0062(8) \
-Aa^2, as UO2_sg225_UraniumDioxide.ncmat (0.00605 Aa^2), and U 0.0039(5) \
-Aa^2, against 0.00272 Aa^2 (31% less, 2.4 standard deviations). The phonon \
-spectra at 300 K of Noguere et al. 2020 give 0.00249 Aa^2 for U. The \
-higher temperatures of the table are not yet included."
+comment = "COMMENT_MSD"
 xmin = 2
 xmax = 1500
 
@@ -250,6 +315,32 @@ literature = "willis1963_uo2_o"
 element = "O"
 
 [[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "COMMENT_CP"
+xmin = 5
+xmax = 350
+
+[[plot.data]]
+literature = "huntzicker1971_uo2"
+divide_by = 3
+gamma_reason = "GAMMA_REASON"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "COMMENT_S"
+xmin = 5
+xmax = 350
+
+[[plot.data]]
+literature = "huntzicker1971_uo2_entropy"
+divide_by = 3
+gamma_reason = "GAMMA_REASON"
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -259,8 +350,59 @@ spectra at 600 K. The measured spectra of Pang et al. 2014 and of Noguere et \
 al. are only in figures."
 """
 
+comments = {
+    'COMMENT_MSD' : """Willis 1963 measured the displacements of U and O
+    by neutron diffraction on a single crystal from 20 to 1087 C (293 to
+    1360 K). O agrees with UO2_sg225_UraniumDioxide.ncmat within 3% from
+    20 to 608 C and is 3 to 8% above it at higher temperatures. U is above
+    it at all temperatures: the file gives 0.69(13) of the measured value
+    at 20 C, 0.85(4) at 325 C (598 K, about the temperature of its phonon
+    spectra), and 0.80 to 0.93 elsewhere (1.4 to 8 standard deviations).
+    The phonon spectra at 300 K of Noguere et al. 2020 give 8% less for U.
+    The file uses the phonon spectra of 600 K and the cell of room
+    temperature at all temperatures, so it can not follow the further
+    softening and thermal expansion far above 600 K. From 325 C the
+    refinement also displaces O along the body diagonals (anharmonic
+    motion), so B of O is not a plain isotropic displacement there.""",
+    'COMMENT_CP' : """Huntzicker and Westrum 1971 (smoothed, per mol of
+    UO2, divided by 3). The measured heat capacity of UO2 is not all from
+    phonons. Below the antiferromagnetic transition at 30.44 K (its row at
+    30 K left out, peak 391 cal/(K mol)) magnons add to it. From there to
+    about 120 K the publication finds a large excess, which it ascribes to
+    magnetic short-range order and coupling of the U4+ ions to the lattice.
+    Above, the crystal-field levels of U4+ add 0.38 cal/(K mol) at 300 K
+    (2.5% of Cp). So the harmonic heat capacity of
+    UO2_sg225_UraniumDioxide.ncmat is far below at low temperatures (by 71%
+    at 10 to 25 K, 19% at 50 K), which says nothing about its phonons.
+    Above 120 K the publication accounts for the measured Cp within 1% by
+    phonons from the measured dispersion, the crystal-field part and Cp -
+    Cv (about 1.6% at 300 K): a harmonic heat capacity about 4% below Cp at
+    300 K. UO2_sg225_UraniumDioxide.ncmat is 0.2 to 0.5% below at 120 to
+    200 K and 2.9% below at 298 K, consistent within the 1 to 2% such a
+    split allows. At these temperatures the heat capacity is close to its
+    classical limit: the phonon spectra at 300 K of Noguere et al. 2020,
+    rather than those at 600 K, give 0.4% less at 298 K.""",
+    'COMMENT_S' : """Huntzicker and Westrum 1971 (per mol of UO2, divided
+    by 3). The measured entropy includes that of the magnetic ground state
+    of U4+, a triplet according to the publication: R ln3 per mol of UO2
+    (3.0 J/(K mol) per atom) once disordered, expected to be released by the
+    magnetic transition at 30.44 K and the excess heat capacity up to about
+    120 K. So the harmonic entropy of the phonons is expected to be below
+    the measured one by about that much. With R ln3 added,
+    UO2_sg225_UraniumDioxide.ncmat is 1.9% above the measured entropy at
+    120 K, 1.0% at 200 K and 0.3% at 298 K, and the phonon spectra at 300
+    K of Noguere et al. 2020 1.6 to 2.0% below. The crystal-field levels
+    add a little more entropy near room temperature, not subtracted.""",
+    'GAMMA_REASON' : """UO2 is an insulator: its heat capacity beyond the
+    phonons, from magnetic order and the crystal-field levels of U4+, is
+    not of the form gamma T, so nothing is subtracted.""",
+}
+
 def datalib():
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    text = validation.lstrip( '\n' )
+    for k, v in comments.items():
+        text = text.replace( k, ' '.join( v.split() ) )
+    compare.export_validation( fn, text )
     compare.export_datafile( fn300 )
     wref = { 'authors' : [ 'B.T.M.Willis' ], 'title' : 'Neutron '
              'diffraction studies of the actinide oxides II. Thermal motions '
@@ -268,21 +410,44 @@ def datalib():
              'room temperature and 1100 C', 'publication' : 'Proceedings of '
              'the Royal Society of London A 274 (1963) 134-144', 'year' :
              1963, 'doi' : '10.1098/rspa.1963.0118' }
+    T = [ t + 273.15 for t in willis_C ]
     for e, name in ( ( 'U', 'uranium' ), ( 'O', 'oxygen' ) ):
         compare.export_literature(
             f'willis1963_uo2_{e.lower()}', wref, f'Debye-Waller factor B of '
-            f'the {name} atoms of UO2 at 20 C, from neutron diffraction on a '
-            'small crystal of fused UO2 (O/U 2.000(5)), Table 2 of the '
-            'publication (fluorite structure with isotropic temperature '
-            'factors).', 'debye_waller_b', [ {
-                'temperatures_K' : [ 293.15 ], 'b_AA2' : [ willis[e][0] ],
-                'b_err_AA2' : [ willis[e][1] ] } ] )
+            f'the {name} atoms of UO2 from 20 to 1087 C, from neutron '
+            'diffraction on a small crystal of fused UO2 (O/U 2.000(5)), '
+            'Table 2 of the publication (fluorite structure with isotropic '
+            'temperature factors, and from 325 C the O atoms displaced along '
+            'the body diagonals), with the standard deviations of the '
+            'refinement.', 'debye_waller_b', [ {
+                'temperatures_K' : T, 'b_AA2' : willis_B[e][0],
+                'b_err_AA2' : willis_B[e][1] } ] )
+    href = { 'authors' : [ 'J.J.Huntzicker', 'E.F.Westrum' ], 'title' :
+             'The magnetic transition, heat capacity, and thermodynamic '
+             'properties of uranium dioxide from 5 to 350 K', 'publication' :
+             'The Journal of Chemical Thermodynamics 3 (1971) 61-76',
+             'year' : 1971, 'doi' : '10.1016/S0021-9614(71)80067-8' }
+    origin = ( ' of UO2 per mol of UO2, measured by adiabatic calorimetry, as'
+               ' smoothed in Table 2 of the publication, converted from'
+               ' cal/(K mol) with 1 cal = 4.184 J. The row at 30 K, in the'
+               ' antiferromagnetic transition at 30.44 K, is left out. The'
+               ' values include the magnetic part (transition, magnons and'
+               ' an excess up to about 120 K) and that of the crystal-field'
+               ' levels of U4+ (0.38 cal/(K mol) at 300 K).' )
+    j = lambda v: [ float( f'{CAL * x:.5g}' ) for x in v ] # noqa: E731
+    compare.export_literature(
+        'huntzicker1971_uo2', href, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : huntz_T,
+                             'cp_J_per_K_mol' : j( huntz_cp ) } ] )
+    compare.export_literature(
+        'huntzicker1971_uo2_entropy', href, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : huntz_T, 's_J_per_K_mol' : j( huntz_S ) } ] )
 
 def main():
     plt = plots.plt()
     plot_structures()
     plot_vdos()
-    plot_msd()
+    plot_msd( plt )
     thermo()
     plot_xs_exfor( plt )
     adib_metal()

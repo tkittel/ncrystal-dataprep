@@ -6,12 +6,12 @@ The VDOS curves are those Noguere et al. (2020) derived from inelastic neutron s
 summary_ncrystal = "4.4.7"
 
 # Validation of UO2_sg225_UraniumDioxide.ncmat against measured total cross
-# sections and displacements.
+# sections, displacements, heat capacity and entropy.
 
 [[datafile]]
 file = "UO2_sg225_UraniumDioxide_300K.ncmat"
 label = "Noguere et al. 2020, 300 K"
-reason = "The phonon spectra Noguere et al. 2020 derived at 300 K, instead of those at 600 K: the mean squared displacement of U at 293 K is 8% smaller (0.00249 against 0.00272 Aa^2), further below the measured 0.0039(5) Aa^2, that of O 1% smaller, and the scattering cross section at 293 K changes by less than 2%."
+reason = "The phonon spectra Noguere et al. 2020 derived at 300 K, instead of those at 600 K: the mean squared displacement of U at 293 K is 8% smaller (0.00249 against 0.00272 Aa^2), further below the measured 0.0039(5) Aa^2 (0.73 to 0.85 of the values of Willis 1963 from 213 to 1087 C), that of O 1% smaller, the entropy at 298 K (with R ln3 for the magnetic ground state) 1.7% below the measured one, and the scattering cross section at 293 K changes by less than 2%."
 extra = true
 
 [[plot]]
@@ -43,7 +43,7 @@ extra = true
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Willis 1963 measured the displacements of U and O by neutron diffraction on a single crystal from 20 to 1087 C. At 20 C: O 0.0062(8) Aa^2, as UO2_sg225_UraniumDioxide.ncmat (0.00605 Aa^2), and U 0.0039(5) Aa^2, against 0.00272 Aa^2 (31% less, 2.4 standard deviations). The phonon spectra at 300 K of Noguere et al. 2020 give 0.00249 Aa^2 for U. The higher temperatures of the table are not yet included."
+comment = "Willis 1963 measured the displacements of U and O by neutron diffraction on a single crystal from 20 to 1087 C (293 to 1360 K). O agrees with UO2_sg225_UraniumDioxide.ncmat within 3% from 20 to 608 C and is 3 to 8% above it at higher temperatures. U is above it at all temperatures: the file gives 0.69(13) of the measured value at 20 C, 0.85(4) at 325 C (598 K, about the temperature of its phonon spectra), and 0.80 to 0.93 elsewhere (1.4 to 8 standard deviations). The phonon spectra at 300 K of Noguere et al. 2020 give 8% less for U. The file uses the phonon spectra of 600 K and the cell of room temperature at all temperatures, so it can not follow the further softening and thermal expansion far above 600 K. From 325 C the refinement also displaces O along the body diagonals (anharmonic motion), so B of O is not a plain isotropic displacement there."
 xmin = 2
 xmax = 1500
 
@@ -54,6 +54,32 @@ element = "U"
 [[plot.data]]
 literature = "willis1963_uo2_o"
 element = "O"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Huntzicker and Westrum 1971 (smoothed, per mol of UO2, divided by 3). The measured heat capacity of UO2 is not all from phonons. Below the antiferromagnetic transition at 30.44 K (its row at 30 K left out, peak 391 cal/(K mol)) magnons add to it. From there to about 120 K the publication finds a large excess, which it ascribes to magnetic short-range order and coupling of the U4+ ions to the lattice. Above, the crystal-field levels of U4+ add 0.38 cal/(K mol) at 300 K (2.5% of Cp). So the harmonic heat capacity of UO2_sg225_UraniumDioxide.ncmat is far below at low temperatures (by 71% at 10 to 25 K, 19% at 50 K), which says nothing about its phonons. Above 120 K the publication accounts for the measured Cp within 1% by phonons from the measured dispersion, the crystal-field part and Cp - Cv (about 1.6% at 300 K): a harmonic heat capacity about 4% below Cp at 300 K. UO2_sg225_UraniumDioxide.ncmat is 0.2 to 0.5% below at 120 to 200 K and 2.9% below at 298 K, consistent within the 1 to 2% such a split allows. At these temperatures the heat capacity is close to its classical limit: the phonon spectra at 300 K of Noguere et al. 2020, rather than those at 600 K, give 0.4% less at 298 K."
+xmin = 5
+xmax = 350
+
+[[plot.data]]
+literature = "huntzicker1971_uo2"
+divide_by = 3
+gamma_reason = "UO2 is an insulator: its heat capacity beyond the phonons, from magnetic order and the crystal-field levels of U4+, is not of the form gamma T, so nothing is subtracted."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Huntzicker and Westrum 1971 (per mol of UO2, divided by 3). The measured entropy includes that of the magnetic ground state of U4+, a triplet according to the publication: R ln3 per mol of UO2 (3.0 J/(K mol) per atom) once disordered, expected to be released by the magnetic transition at 30.44 K and the excess heat capacity up to about 120 K. So the harmonic entropy of the phonons is expected to be below the measured one by about that much. With R ln3 added, UO2_sg225_UraniumDioxide.ncmat is 1.9% above the measured entropy at 120 K, 1.0% at 200 K and 0.3% at 298 K, and the phonon spectra at 300 K of Noguere et al. 2020 1.6 to 2.0% below. The crystal-field levels add a little more entropy near room temperature, not subtracted."
+xmin = 5
+xmax = 350
+
+[[plot.data]]
+literature = "huntzicker1971_uo2_entropy"
+divide_by = 3
+gamma_reason = "UO2 is an insulator: its heat capacity beyond the phonons, from magnetic order and the crystal-field levels of U4+, is not of the form gamma T, so nothing is subtracted."
 
 [[plot]]
 kind = "vdos"

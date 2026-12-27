@@ -1,0 +1,19 @@
+{
+ "id": "huntzicker1971_uo2",
+ "reference": {
+  "authors": ["J.J.Huntzicker", "E.F.Westrum"],
+  "title": "The magnetic transition, heat capacity, and thermodynamic properties of uranium dioxide from 5 to 350 K",
+  "publication": "The Journal of Chemical Thermodynamics 3 (1971) 61-76",
+  "year": 1971,
+  "doi": "10.1016/S0021-9614(71)80067-8"
+ },
+ "origin": "Heat capacity Cp of UO2 per mol of UO2, measured by adiabatic calorimetry, as smoothed in Table 2 of the publication, converted from cal/(K mol) with 1 cal = 4.184 J. The row at 30 K, in the antiferromagnetic transition at 30.44 K, is left out. The values include the magnetic part (transition, magnons and an excess up to about 120 K) and that of the crystal-field levels of U4+ (0.38 cal/(K mol) at 300 K).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 273.15, 280, 290, 298.15, 300, 350],
+   "cp_J_per_K_mol": [0.024686, 0.2661, 1.159, 3.3765, 7.6986, 9.9161, 11.004, 12.259, 13.682, 16.652, 19.707, 22.719, 25.69, 28.577, 31.422, 34.183, 36.819, 39.371, 41.756, 44.016, 46.108, 48.074, 49.873, 51.547, 53.137, 54.601, 55.982, 57.279, 58.534, 59.706, 60.794, 61.128, 61.881, 62.844, 63.597, 63.764, 67.906]
+  }
+ ]
+}
