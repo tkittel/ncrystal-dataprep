@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ti002_ti_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ti-002 (titanium, alpha)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of alpha-titanium from 100 to 1100 K, from table Ti-002 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 250.0, 298.15, 300.0, 350.0, 400.0, 450.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0],
+   "s_J_per_K_mol": [8.261, 21.227, 26.414, 30.759, 30.915, 34.882, 38.423, 41.62, 44.534, 49.683, 54.134, 58.039, 61.561, 64.848, 68.006]
+  }
+ ]
+}

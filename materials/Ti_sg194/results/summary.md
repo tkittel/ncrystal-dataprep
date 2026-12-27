@@ -1,0 +1,3 @@
+Titanium in its alpha (hcp) structure, stable from 0 to 1166K, with the cell of Wyckoff 1963 (COD 9008517, a=2.950Aa, c=4.686Aa), as in two later COD entries. Materials Project mp-46 gives the same structure.
+
+The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). Its heat capacity at 100K is 0.5% below Cp of NIST-JANAF, which also contains the electronic part, so the curve is slightly soft at low temperatures, as the phonons of titanium stiffen on cooling. No measured anisotropic displacements were found, and the site is taken as isotropic. The phonons of Materials Project mp-46 have imaginary modes and can not settle it. Total cross sections of Joki et al. 1961 agree within 2% (median) below 1eV.

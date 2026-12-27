@@ -1,9 +1,104 @@
 {
+ "Ti_sg194.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008517.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011195), structure of the file",
+  "origin": "Crystallography Open Database entry 9008517",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008517.html"
+ },
+ "cod_9016190.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "compared",
+  "origin": "Crystallography Open Database entry 9016190",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9016190.html"
+ },
+ "cod_9017383.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "compared",
+  "origin": "Crystallography Open Database entry 9017383",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9017383.html"
+ },
+ "exfor_11634002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11634002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/116/11634.json"
+ },
+ "exfor_11635004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11635004",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/116/11635.json"
+ },
+ "exfor_12747002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 12747002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/127/12747.json"
+ },
+ "exfor_22241011.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 22241011",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/222/22241.json"
+ },
+ "exfor_31581003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 31581003",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/315/31581.json"
+ },
+ "janaf_Ti-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline alpha-Ti",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Ti-002.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of Ti_sg194.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-46"
+ },
+ "mp-46.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-46",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-46"
+ },
+ "mp-46_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-46",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-46"
  }

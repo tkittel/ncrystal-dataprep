@@ -1,0 +1,48 @@
+{
+ "subentry": "12747002",
+ "title": "MEASUREMENT OF THE TOTAL CROSS SECTION OF TITANIUM WITH NEUTRONS OF 6-8 M/S",
+ "authors": [
+  "P.Gabriel",
+  "J.M.Robson"
+ ],
+ "references": [
+  "(J,CJP,60,632,8205)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MICRO-EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.214,
+    0.242,
+    0.286
+   ],
+   [
+    2800.0,
+    2350.0,
+    1870.0
+   ],
+   [
+    600.0,
+    500.0,
+    450.0
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "DATA CORRECTED FOR AVERAGE ANGLE OF INCIDENCE OF NEUTRONS AND FOR REFRACTION OF NEUTRONS WITHIN THE TI FOIL.",
+  "detector": "",
+  "err-analys": "UNCERTAINTY INCLUDES LESS THAN ONE PERCENT FOR IMPURITIES AND UNCERTAINTY IN FLIGHT PATH AND TIME RESOLUTION",
+  "facility": "NRU REACTOR",
+  "method": "52 CM FLIGHT PATH",
+  "status": "APPROVED BY J.M.ROBSON, 82/11/8."
+ }
+}

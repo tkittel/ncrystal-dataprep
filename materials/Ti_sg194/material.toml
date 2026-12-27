@@ -1,0 +1,8 @@
+stdlib = [ "Ti_sg194.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 59
+changelog = """Ti_sg194.ncmat: header updated (phase range, compatible \
+structures with addresses incl. Materials Project mp-46, full reference of \
+the VDOS source, temperature of its phonons, heat capacity against \
+NIST-JANAF, note on isotropic displacements). Data unchanged."""

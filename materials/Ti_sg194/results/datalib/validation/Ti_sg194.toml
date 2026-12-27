@@ -1,0 +1,59 @@
+summary = """
+Titanium in its alpha (hcp) structure, stable from 0 to 1166K, with the cell of Wyckoff 1963 (COD 9008517, a=2.950Aa, c=4.686Aa), as in two later COD entries. Materials Project mp-46 gives the same structure.
+
+The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). Its heat capacity at 100K is 0.5% below Cp of NIST-JANAF, which also contains the electronic part, so the curve is slightly soft at low temperatures, as the phonons of titanium stiffen on cooling. No measured anisotropic displacements were found, and the site is taken as isotropic. The phonons of Materials Project mp-46 have imaginary modes and can not settle it. Total cross sections of Joki et al. 1961 agree within 2% (median) below 1eV.
+"""
+summary_ncrystal = "4.4.7"
+
+
+# Validation of Ti_sg194.ncmat against measured total cross sections and
+# evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+cfg = [""]
+extra_cfg = ["bragg=0"]
+comment = "Schmunk et al. 1960 show the Bragg edges, and are 4 to 6% above Ti_sg194.ncmat below 0.1 eV, where absorption is a large part of the total. Joki et al. 1961 agree below 0.1 eV and are 2 to 4% below from 0.1 to 50 eV, Koester et al. 1993 (degassed metal, uncertainties 0.006 barn) 6 to 7% below at 1.26 to 18.6 eV. Far above the phonon energies, structure and phonons hardly matter. Kim et al. 2003 (shown on request) scatter from 12% below to 3 times above."
+xmin = 1e-3
+xmax = 50
+
+[[plot.data]]
+exfor = "11634002"
+
+[[plot.data]]
+exfor = "11635004"
+
+[[plot.data]]
+exfor = "22241011"
+
+[[plot.data]]
+exfor = "31581003"
+extra = true
+
+# EXFOR data which is not used:
+# - 12747002 (Gabriel and Robson 1982): three points with ultracold neutrons
+#   (0.2 to 0.3 micro-eV), 2 to 32% above with about 20% errors.
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF from 100 K (its studies scatter by up to 2.5% below 360 K). The values include the electronic part. Ti_sg194.ncmat, from phonons at 295 K, is 0.5% below at 100 K, close to the value that includes the electronic part: as the phonons of titanium stiffen on cooling, the curve is somewhat soft at low temperatures. Towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity."
+xmin = 20
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_ti002_ti"
+gamma_reason = "No evaluated electronic heat capacity coefficient of titanium was at hand, so the values include the electronic part."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF, including the electronic part. Ti_sg194.ncmat is 3.4% below at 298 K."
+xmin = 20
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_ti002_ti_entropy"
+gamma_reason = "No evaluated electronic heat capacity coefficient of titanium was at hand, so the values include the electronic part."
