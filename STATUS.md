@@ -162,9 +162,12 @@ the file is, and by the effect of anisotropic `uij`):
 - For ncrystal-datalib: EXFOR 11732002 (Fe-alpha) and 30591003 and
   30591004 (Nb) are no longer shown by the validation of their materials,
   so its check fails until they are removed from `3rdparty/exfor/`.
-- Tables typed from the PDF text layer, to check against the page:
-  Arblaster (V Table 17, Nb Table 15, Cr Table 2, Au 2016 Table 17), Furukawa 1968 Table 4
-  (Ag), Skochdopole 1954 Tables 3 and 4 (Th), Alcock 1994 Table 3.9 (Na).
+- Tables of the quick passes typed from the PDF text layer were checked
+  value by value against the page images: all match. Tables wanted for a
+  fuller validation (papers held): DeSorbo 1953 (diamond Cp), Flubacher
+  et al. 1959 Table 2 (Ge Cp), Willis 1963 Table 2 (UO2 B to 1087C),
+  Huntzicker and Westrum 1971 (UO2 Cp and S), Pathak and Desai 1981 Table
+  2 (Mg B to 900K), Furukawa et al. 1974 Table 10 (Pt Cp and S).
 - The phonons of the Materials Project for Ti (mp-46) and Zr (mp-131)
   have imaginary modes (8 and 54, also after symmetrising the force
   constants), so their msd and uij are not usable. The triage of both
