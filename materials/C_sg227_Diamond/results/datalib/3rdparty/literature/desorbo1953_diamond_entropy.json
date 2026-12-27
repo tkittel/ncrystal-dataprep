@@ -1,0 +1,20 @@
+{
+ "id": "desorbo1953_diamond_entropy",
+ "reference": {
+  "authors": ["W.DeSorbo"],
+  "title": "Specific heat of diamond at low temperatures",
+  "publication": "The Journal of Chemical Physics 21 (1953) 876-880",
+  "year": 1953,
+  "doi": "10.1063/1.1699050"
+ },
+ "origin": "Entropy of diamond (about 80 g of fragmented boart) at 298.16 K, from adiabatic calorimetry from 20 to 300 K, 0.568(5) cal/(g-atom K) (abstract and Table III of the publication).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [2.3765],
+   "s_err_J_per_K_mol": [0.0209]
+  }
+ ]
+}

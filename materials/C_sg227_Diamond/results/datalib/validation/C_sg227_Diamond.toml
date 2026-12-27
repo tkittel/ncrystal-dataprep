@@ -1,0 +1,75 @@
+summary = """
+Diamond, metastable under usual conditions, with the cell of Wyckoff (1963, a=3.56679Aa), within 0.01% of precision measurements at 293 to 298K. The site is cubic, so displacements are isotropic.
+
+The VDOS was digitised from a DFT calculation (Xie et al. 1999). It agrees with the phonons of the Materials Project (mp-66): both give a mean squared displacement of 0.00181Aa^2 at 293K, 6% above the neutron powder value of Houben et al. 2023 (0.00171Aa^2, a second refinement gave 0.00050Aa^2). Its heat capacity at 298K is 2.0% below that measured by DeSorbo (1953), its entropy 2.3% below. The Materials Project curve lost: its heat capacity at 298K is 1.6% above the measured one, which a harmonic heat capacity can not exceed. Total cross sections of carbon above 1eV agree within 1%.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of C_sg227_Diamond.ncmat against measured total cross sections,
+# displacements, heat capacity and entropy.
+
+[[datafile]]
+file = "C_sg227_Diamond_mp.ncmat"
+label = "Materials Project mp-66"
+reason = "The phonon spectrum of the Materials Project (mp-66, pheasy, DFT): the same mean squared displacement at 293 K as C_sg227_Diamond.ncmat (0.00181 Aa^2), but its heat capacity at 298 K is 1.6% above the measured one, which a harmonic heat capacity can not exceed, and its entropy 1.1% above."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "epithermal neutrons"
+cfg = [""]
+comment = "Bulk diamond has no measured total cross sections in EXFOR at thermal energies (those of nanodiamond powders are dominated by small angle scattering and hydrogen). Above 1 eV the phonons no longer matter, and the cross sections of other forms of carbon test the scattering length: the diamond dust of Rayburn and Wollan 1965 is 0.4% above C_sg227_Diamond.ncmat at 1.44 eV, Havens 1952 0.2% above and Simpson et al. 1964 0.6% below on average from 1 to 100 eV. Neutron-electron scattering, which NCrystal leaves out, adds about 0.2% at these energies."
+xmin = 0.5
+xmax = 1000
+
+[[plot.data]]
+exfor = "11026005"
+note = "diamond dust"
+
+[[plot.data]]
+exfor = "11361002"
+
+[[plot.data]]
+exfor = "11020003"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "The only measured value found: Houben et al. 2023 refined 0.00171 Aa^2 at 293 K from neutron powder diffraction, 5% below C_sg227_Diamond.ncmat (0.00181 Aa^2). A second refinement of the same sample (other detector data, COD 2300703) gave 0.00050(3) Aa^2, so the uncertainty is far larger than the 0.000004 Aa^2 stated."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "houben2023_diamond"
+element = "C"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "DeSorbo 1953 at 298 K (smoothed): the harmonic heat capacity of C_sg227_Diamond.ncmat is 2.0% below it. Cp - Cv of diamond is below 0.1% there, so the phonon spectrum is slightly too stiff, as the entropy also shows. The Materials Project spectrum is 1.6% above, which a harmonic heat capacity can not be. The full table (25 to 300 K) is not yet included."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "desorbo1953_diamond"
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "DeSorbo 1953 at 298 K, from the measured heat capacity: C_sg227_Diamond.ncmat is 2.3% below it, which corresponds to phonon energies 0.2% too high on average."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "desorbo1953_diamond_entropy"
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of diamond in numbers was found: the phonon dispersion was measured by Warren et al. 1967, and the spectra derived from it are only in figures."

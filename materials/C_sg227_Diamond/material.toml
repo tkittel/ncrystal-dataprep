@@ -1,0 +1,8 @@
+stdlib = [ "C_sg227_Diamond.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 67
+changelog = """C_sg227_Diamond.ncmat: header updated (title, phase note, the \
+Wyckoff reference with its COD address and the precision cells it agrees \
+with, mp-66 as compatible, authors of the VDOS paper, the VDOS against the \
+measured displacement, heat capacity and entropy). Data unchanged."""

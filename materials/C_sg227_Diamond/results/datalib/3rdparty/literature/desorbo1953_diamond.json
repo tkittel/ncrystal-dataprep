@@ -1,0 +1,19 @@
+{
+ "id": "desorbo1953_diamond",
+ "reference": {
+  "authors": ["W.DeSorbo"],
+  "title": "Specific heat of diamond at low temperatures",
+  "publication": "The Journal of Chemical Physics 21 (1953) 876-880",
+  "year": 1953,
+  "doi": "10.1063/1.1699050"
+ },
+ "origin": "Heat capacity Cp of diamond (about 80 g of fragmented boart) at 298.16 K, from adiabatic calorimetry from 20 to 300 K, the smoothed value of Table II of the publication (1.4615 cal/(g-atom K)).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "cp_J_per_K_mol": [6.1149]
+  }
+ ]
+}

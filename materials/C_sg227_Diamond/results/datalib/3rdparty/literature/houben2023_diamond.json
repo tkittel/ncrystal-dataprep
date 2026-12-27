@@ -1,0 +1,21 @@
+{
+ "id": "houben2023_diamond",
+ "reference": {
+  "authors": ["A.Houben", "Y.Meinerzhagen", "N.Nachtigall", "P.Jacobs", "R.Dronskowski"],
+  "title": "POWTEX visits POWGEN",
+  "publication": "Journal of Applied Crystallography 56 (2023) 633-642",
+  "year": 2023,
+  "doi": "10.1107/S1600576723002819"
+ },
+ "origin": "Isotropic displacement Uiso of C in diamond powder at 293 K, from a Rietveld refinement of neutron time-of-flight data (POWTEX detector at POWGEN), as in Crystallography Open Database entry 2300702. The refinement of other data of the same sample (entry 2300703, Uiso 0.00050(3) Aa^2, and a cell 0.14% larger than all other measurements) is left out.",
+ "terms": "CC0-1.0",
+ "licence_stated_at": "https://www.crystallography.net/cod/",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00171],
+   "msd_err_AA2": [4e-06]
+  }
+ ]
+}
