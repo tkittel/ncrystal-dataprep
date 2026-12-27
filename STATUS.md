@@ -44,6 +44,9 @@ the file is, and by the effect of anisotropic `uij`):
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
   are in.
+- New materials surveyed: NAC, YBCO, Fe3C, LiFePO4, YIG and Fe3O4. Cd metal
+  dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
+  so it waits for tabulated absorption in NCrystal.
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
   080200 (uij errors name the site, a space group not fitting the uij is
   BadInput) and 080300 (latticecells with occupancies), all discussed. A
