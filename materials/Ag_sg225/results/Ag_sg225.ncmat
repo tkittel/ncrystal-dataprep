@@ -1,0 +1,92 @@
+NCMAT v8
+#
+# Silver (Ag, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1235K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Cubic closest
+#     packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008459
+#    https://www.crystallography.net/cod/9008459.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-124
+#
+# The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+# software from Figure 6 of:
+#
+#    "Revisiting the revised Ag-Pt phase diagram"
+#    G. L. W. Hart, L. J. Nelson, R. R. Vanfleet, B. J. Campbell, M. H. F.
+#    Sluiter, J. H. Neethling, E. J. Olivier, S. Allies, C. I. Lang, B.
+#    Meredig and C. Wolverton, Acta Materialia 124 (2017) 325
+#    DOI: https://dx.doi.org/10.1016/j.actamat.2016.10.053
+#
+# It is a calculation at 0K (density functional theory, PBE functional),
+# at a=4.1594Aa, 1.8% above the measured cell. Its phonon energies are too
+# low: by the heat capacities and entropies evaluated in [1], by 4.5% at
+# 50K and 7 to 8% from 100 to 298K, and its harmonic heat capacity exceeds
+# the measured one by 27 to 34% from 5 to 25K and by 11% at 50K. Its mean
+# squared displacement at 293K, 0.0109Aa^2, is 9% above that of the
+# measured Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2). With its
+# energies scaled by 1.070 to fit the entropy at 298K it gives 0.0095Aa^2,
+# and Bragg cross sections at 293K 15%, 11% and 8% higher at 0.5, 0.8 and
+# 1Aa wavelength. Total cross sections change by less than 0.1% (absorption
+# dominates).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal models absorption as proportional to 1/v: the resonance of Ag-109
+# at 5.19eV, which raises the measured total cross section by up to 5% at
+# 0.1 to 0.3eV and by 10 to 20% at 0.6 to 1eV, is not included.
+#
+# References:
+#  [1]: G. T. Furukawa, W. G. Saba and M. L. Reilly, "Critical analysis of
+#       the heat-capacity data of the literature and evaluation of
+#       thermodynamic properties of copper, silver, and gold from 0 to 300
+#       K", NSRDS-NBS 18 (1968), https://doi.org/10.6028/NBS.NSRDS.18
+#  [2]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 4.0862
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ag 0 0 0
+@DYNINFO
+  element  Ag
+  fraction 1
+  type     vdos
+  vdos_egrid 0.00052039106190946 0.020295251414469
+  vdos_density .00274907 .0048563 .00372493 .000951321 .000243358 .000200615
+    .000157873 .000115131 .0060174 .0118653 .00745539 .00714304 .00750692
+    .00444959 .00323194 .00522845 .0124436 .024682 .0236716 .0156604 .0136588
+    .0121413 .0135549 .0136048 .0100927 .0232529 .0354073 .0346778 .0434456
+    .0426393 .0322194 .0259912 .0232745 .0259176 .0299485 .0366437 .052165
+    .0584808 .0600406 .0638966 .0658608 .0569898 .0471553 .0391438 .0565192
+    .0742944 .078436 .0941165 .0871803 .07953 .0912955 .0911176 .0759351
+    .0683732 .0772428 .11229 .121809 .117429 .126111 .126744 .116763 .0991412
+    .118097 .13465 .140272 .142801 .153963 .169097 .163535 .162042 .193139
+    .194996 .151376 .182274 .206015 .202647 .210804 .215819 .217074 .214398
+    .239483 .268384 .28725 .275017 .269535 .291612 .301664 .311542 .322169
+    .356123 .396017 .405278 .400617 .401237 .463032 .497616 .51043 .523704
+    .600915 .646514 .614928 .551847 .535262 .503186 .595693 .722797 .627986
+    .557308 .550482 .573306 .636942 .677886 .680275 .649584 .597911 .5756
+    .662083 .682614 .653475 .628494 .648492 .670747 .659443 .682419 .708844
+    .644525 .58171 .657273 .73632 .705872 .678098 .682794 .674788 .655949
+    .658433 .666347 .688735 .70421 .62007 .591215 .570505 .552303 .520804
+    .489492 .48214 .48135 .447101 .437463 .426753 .394412 .404998 .408748
+    .384383 .392423 .393949 .406211 .433656 .364747 .33302 .348389 .390406
+    .385732 .354467 .336252 .31653 .351597 .350431 .28212 .313506 .313963 .29655
+    .313075 .294275 .2478 .219812 .217783 .239288 .219894 .210431 .199 .171725
+    .158355 .16544 .197956 .266715 .324173 .327714 .333233 .36677 .424545
+    .583661 .622218 .656777 .639609 .692356 .807153 .851684 .820288 .799597
+    .890546 .862063 .868488 1 .938946 .856472 .717357 .663651 .646461 .555812
+    .475688 .435498 .412036 .365726 .317685 .306438 .257764 .210934 .170075
+    .121634 .0794426 .0350507 .0105436 .00391376 .00240628 .00169875 .00094794
+    .00070276 .000516426 0

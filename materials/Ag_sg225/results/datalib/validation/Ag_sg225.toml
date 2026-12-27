@@ -1,0 +1,70 @@
+summary = """
+Silver in its fcc structure, stable from 0 to 1235K, with a=4.0862Aa (Wyckoff 1963, COD 9008459). The site is cubic, so displacements are isotropic.
+
+The VDOS is a calculation at 0K with the PBE functional (Hart et al. 2017), at a lattice parameter 1.8% above the measured one, and is too soft. Against the evaluated calorimetry of Furukawa et al. (1968) its harmonic heat capacity is 27 to 34% too high from 5 to 25K, and its entropy implies phonon energies 7 to 8% too low from 100 to 298K. Its mean squared displacement at 293K, 0.0109Aa^2, is 9% above the measured 0.0100(3)Aa^2 (Butt et al. 1988). With energies scaled by 1.070 to fit the entropy at 298K, Bragg cross sections at 293K would be 15% higher at 0.5Aa and 8% at 1Aa wavelength. Total cross sections are dominated by absorption, which NCrystal models as 1/v, so the Ag-109 resonance at 5.19eV is missing (measured cross sections 10 to 20% higher at 0.6 to 1eV).
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ag_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+cfg = [""]
+extra_cfg = ["temp=77K"]
+comment = "Absorption is 85 to 95% of the total cross section below 0.1 eV, and the phonon spectrum changes it by less than 0.1%, so these data test the element data only. There Allen 1954 and Shin 2018 agree with Ag_sg225.ncmat within 1 to 2% (Havens 1946 is 4 to 7% below). Above 0.1 eV the resonance of Ag-109 at 5.19 eV, which NCrystal does not model (absorption proportional to 1/v), raises the measured cross sections: by up to 5% at 0.1 to 0.3 eV, 10 to 20% at 0.6 to 1 eV and 30 to 40% at 1 to 2 eV."
+xmin = 1e-3
+xmax = 10
+
+[[plot.data]]
+exfor = "11762003"
+
+[[plot.data]]
+exfor = "11139004"
+
+[[plot.data]]
+exfor = "31550002"
+
+[[plot.data]]
+exfor = "11947002"
+
+[[plot.data]]
+exfor = "30852002"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values selected by Furukawa et al. 1968 from the calorimetry of silver, less the electronic part. The phonon spectrum of Ag_sg225.ncmat, a calculation at 0 K with the PBE functional at a lattice parameter 1.8% above the measured one, is too soft: its harmonic heat capacity exceeds the measured one by 27 to 34% from 5 to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity can not do. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the entropy plot is the better test there."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1968_ag"
+gamma = [6.38e-04, 6.52e-04]
+gamma_reference = "10.6028/NBS.NSRDS.18"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Ag_sg225.ncmat is above the evaluated entropy at all temperatures: its phonon energies are too low by 4.5% at 50 K, 7.2% at 100 K, 7.6% at 200 K and 6.8% at 298 K. With its energies scaled by 1.070 (the entropy at 298 K), its Bragg cross sections at 293 K would be 15%, 11% and 8% higher at 0.5, 0.8 and 1 Aa wavelength."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1968_ag_entropy"
+gamma = [6.38e-04, 6.52e-04]
+gamma_reference = "10.6028/NBS.NSRDS.18"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.79(2) Aa^2 at 293 K from several diffraction studies, a mean squared displacement of 0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as expected from its too soft phonon spectrum. Scaled to the evaluated entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the measurement), and a model fitted to the phonon density of states from the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2."
+xmin = 2
+xmax = 1235
+
+[[plot.data]]
+literature = "butt1988_ag"
+element = "Ag"

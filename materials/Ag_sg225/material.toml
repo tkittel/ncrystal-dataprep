@@ -1,0 +1,9 @@
+stdlib = [ "Ag_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 62
+changelog = """Ag_sg225.ncmat: header updated (title, phase range 0 to 1235K, \
+structure reference in the usual form with its address, Materials Project \
+entry mp-124, full author list of the VDOS reference, notes that the VDOS \
+is a 0K PBE calculation and too soft, with numbers, and on the missing \
+Ag-109 resonance). Data unchanged."""
