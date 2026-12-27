@@ -1,0 +1,9 @@
+stdlib = [ "Pd_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 50
+changelog = """Pd_sg225.ncmat: header updated (title with the name spelt \
+right, phase range, structure source cited once, compatible COD and \
+Materials Project entries, source of the VDOS curve (Landolt-Boernstein, \
+Miiller and Brockhouse 1971, 296K), missing resonance near 2.9eV). Data \
+lines unchanged."""

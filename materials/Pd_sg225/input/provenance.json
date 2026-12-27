@@ -1,9 +1,88 @@
 {
+ "Pd_sg225.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008478.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011155), used",
+  "origin": "Crystallography Open Database entry 9008478",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008478.html"
+ },
+ "cod_9009820.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ellner 1981",
+  "origin": "Crystallography Open Database entry 9009820",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009820.html"
+ },
+ "cod_9012962.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Owen and Yates 1933, 18C, in kX",
+  "origin": "Crystallography Open Database entry 9012962",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012962.html"
+ },
+ "exfor_11926003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11926003",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/119/11926.json"
+ },
+ "exfor_11926004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11926004",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/119/11926.json"
+ },
+ "exfor_21143002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21143002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/211/21143.json"
+ },
+ "exfor_30828003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30828003",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/308/30828.json"
+ },
+ "exfor_31092002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 31092002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/310/31092.json"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of Pd_sg225.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2"
+ },
+ "mp-2.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-2"
  }

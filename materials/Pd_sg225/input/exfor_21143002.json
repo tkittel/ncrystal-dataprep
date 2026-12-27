@@ -1,0 +1,102 @@
+{
+ "subentry": "21143002",
+ "title": " Total cross section of Pd",
+ "authors": [
+  "G.Richter",
+  "E.Bagge"
+ ],
+ "references": [
+  "(J,AKE,9,307,196409)",
+  "(C,63KRLSRH,,112,196310)",
+  "(J,NWS,50,397,1963)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    1.2e-06,
+    1.4e-06,
+    1.6e-06,
+    1.8e-06,
+    2e-06,
+    2.5e-06,
+    2.63e-06,
+    2.71e-06,
+    2.82e-06,
+    2.86e-06,
+    2.88e-06,
+    2.91e-06,
+    2.94e-06,
+    2.97e-06,
+    3e-06,
+    3.09e-06,
+    3.2e-06,
+    3.39e-06,
+    4e-06,
+    5e-06,
+    6e-06,
+    7e-06,
+    8e-06,
+    9e-06,
+    1e-05
+   ],
+   [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.2,
+    5.6,
+    6.8,
+    8.3,
+    10.7,
+    12.5,
+    13.2,
+    12.2,
+    9.7,
+    6.6,
+    5.8,
+    5.1,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "EN-RSL"
+   ],
+   "units": [
+    "MICROSEC/M"
+   ],
+   "data": [
+    [
+     0.2
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "detector": "30 cm thick.",
+  "facility": "A time-of-flight spectrometer with a flight path up to 60 m has been installed at the Research Reactor Geesthocht.",
+  "inc-source": "",
+  "method": "Time of flight.",
+  "sample": ".Natural Pd.",
+  "status": "Data from NEUDADA"
+ }
+}

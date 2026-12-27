@@ -1,0 +1,69 @@
+NCMAT v8
+#
+# Palladium (Pd, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1828K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008478
+#    https://www.crystallography.net/cod/9008478.html
+#
+# That entry (also AMCSD 0011155) has a=3.8898Aa. Entry 9012962 (Owen and
+# Yates 1933) has 3.8824kX (3.8902Aa) at 18C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9009820.html
+#    https://www.crystallography.net/cod/9012962.html
+#    https://www.materialsproject.org/materials/mp-2
+#
+# The VDOS curve is the 296K curve of Fig. 4 (2.73 to 6.96THz) of:
+#
+#    "Pd", H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
+#    Condensed Matter, Volume 13A (1981) 112
+#    DOI: https://dx.doi.org/10.1007/10201666_32
+#
+# calculated from the force constants fitted to the phonons measured at 296K
+# by A. P. Miiller and B. N. Brockhouse, Can. J. Phys. 49 (1971) 704. The
+# same chapter has curves at 120 and 853K. NCrystal extends it below 2.73THz
+# as E^2 (11% of the modes), as the values of Table 4 of the chapter also
+# follow. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the
+# 0.0057(8)Aa^2 measured by diffraction (B=0.45(6)Aa^2 [1]).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# Scattering lengths are taken as constant and absorption as 1/v, so the
+# resonance near 2.9eV is missing (measured total cross sections up to 2.8
+# times higher there).
+#
+# References:
+#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 3.8898
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pd 0 0 0
+@DYNINFO
+  element  Pd
+  fraction 1
+  type     vdos
+  vdos_egrid 0.011283590222294 0.028773155066851
+  vdos_density .314201 .329304 .344408 .359512 .375924 .39596 .415996 .436031
+    .460409 .497233 .534056 .61239 .671327 .683136 .694944 .706752 .718557
+    .730358 .74216 .753756 .763404 .773052 .782701 .792223 .800395 .808567
+    .814883 .819764 .824024 .8257 .827375 .826121 .824232 .730503 .673728
+    .640923 .610093 .583243 .556392 .535119 .514509 .494293 .481612 .470638
+    .459663 .448689 .437715 .426741 .415766 .404792 .392691 .379206 .365722
+    .351944 .338063 .324181 .308741 .292515 .275536 .254836 .234137 .212494
+    .192413 .193877 .246486 .300506 .359951 .434717 .521432 .623015 .687458
+    .70993 .735306 .760682 .786058 .814278 .845834 .87739 .908946 .940502
+    .970734 1 .759147 .614491 .528835 .449934 .373563 .300203 .150757 .131618
+    .107273 .0717718 .0240157 0

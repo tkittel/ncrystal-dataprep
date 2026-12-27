@@ -1,0 +1,45 @@
+summary = """
+Palladium in its fcc structure (Wyckoff 1963, COD 9008478, a=3.8898Aa), stable from 0 to 1828K. The site is cubic, so displacements are isotropic. The VDOS is the 296K curve of Landolt-Boernstein (1981), calculated from force constants fitted to phonons measured at 296K (Miiller and Brockhouse 1971). Below 11.3meV (11% of the modes) NCrystal extends it as E^2, as the values tabulated with the curve also follow. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the 0.0057(8)Aa^2 recommended by Butt et al. (1988).
+
+Total cross sections from 2meV to 0.1eV agree within 3%. From 0.3 to 2.5eV the measurements disagree, from 15% below to 15% above the curve. Scattering lengths are taken as constant and absorption as 1/v, so the resonance near 2.9eV is missing, where measured totals reach 2.8 times the curve.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Pd_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor.
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0"]
+comment = "Duggal and Thaper 1962 and Teich et al. 1967 are within 3% of Pd_sg225.ncmat from 2 meV to 0.1 eV (7% below at 5 to 10 meV, near the Bragg cut-off at 4.1 meV, for Teich). From 0.3 to 2.5 eV the sets disagree: Teich et al. 1967 is 12 to 15% below, Richter and Bagge 1964 2 to 7% below, Meaze and Kim 2011 7 to 15% above. Scattering lengths are taken as constant and absorption as 1/v, so the resonance near 2.9 eV is missing, where the measurements reach 2.8 times the curve."
+xmin = 1e-3
+xmax = 10
+
+[[plot.data]]
+exfor = "31092002"
+
+[[plot.data]]
+exfor = "11926003"
+
+[[plot.data]]
+exfor = "11926004"
+
+[[plot.data]]
+exfor = "21143002"
+
+[[plot.data]]
+exfor = "30828003"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.45(6) Aa^2 at 293 K, the mean of X-ray diffraction measurements, a mean squared displacement of 0.0057(8) Aa^2. Pd_sg225.ncmat gives 0.0055 Aa^2, 3% less."
+xmin = 2
+xmax = 1828
+
+[[plot.data]]
+literature = "butt1988_pd"
+element = "Pd"
