@@ -1,0 +1,140 @@
+{
+ "subentry": "30591003",
+ "title": "The total neutron cross-section of Nb-93 below 2 eV at different temperatures",
+ "authors": [
+  "M.Adib",
+  "A.Abdel-Kawy",
+  "R.M.Maayouf",
+  "M.Mostafa",
+  "M.Fayek",
+  "I.Hamouda"
+ ],
+ "references": [
+  "(R,INDC(EGY)-2,198109)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.0051,
+    0.00498,
+    0.00487,
+    0.00476,
+    0.00465,
+    0.00455,
+    0.00445,
+    0.00435,
+    0.00426,
+    0.00417,
+    0.00408,
+    0.00399,
+    0.00391,
+    0.00384,
+    0.00376,
+    0.00368,
+    0.00361,
+    0.00354,
+    0.00347,
+    0.00341,
+    0.00334,
+    0.00328,
+    0.00322,
+    0.00316,
+    0.0031,
+    0.00304,
+    0.00299,
+    0.00294,
+    0.00289,
+    0.00283,
+    0.00279,
+    0.00274,
+    0.00269,
+    0.00265,
+    0.0026,
+    0.00256,
+    0.00252,
+    0.00248,
+    0.00243,
+    0.00239,
+    0.00236,
+    0.00232
+   ],
+   [
+    9.15,
+    9.47,
+    9.51,
+    9.5,
+    9.83,
+    9.9,
+    9.98,
+    10.13,
+    10.18,
+    10.56,
+    10.85,
+    10.88,
+    10.45,
+    10.15,
+    8.96,
+    7.38,
+    6.25,
+    5.52,
+    5.05,
+    5.5,
+    5.45,
+    5.37,
+    5.55,
+    5.65,
+    5.74,
+    5.76,
+    5.65,
+    5.75,
+    5.7,
+    5.85,
+    6.05,
+    6.27,
+    6.05,
+    6.25,
+    6.3,
+    6.37,
+    6.5,
+    6.69,
+    6.96,
+    6.8,
+    6.9,
+    6.95
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "TEMP"
+   ],
+   "units": [
+    "K"
+   ],
+   "data": [
+    [
+     425.0
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "detector": "He-3 detector",
+  "err-analys": "No information",
+  "facility": "2 types of spectrometers, one has a rotor of pertinax 160 mm in diam., with a straight slit of 1*25 mm2 and the other one has a rotor of the same dimensions but with a cigar-shaped slit.",
+  "inc-source": "Thermal reactor  ET-RR-1",
+  "method": "",
+  "monitor": "Transmission measurement, absolute",
+  "sample": "Natural Nb powder (metal), thickness 7.336E-2 atom/b, spec.pure",
+  "status": "Numerical data of total cross sections from priv.comm. M.Adib, others from rept. INDC(EGY)-2, p.4-6"
+ }
+}

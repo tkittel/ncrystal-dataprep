@@ -1,4 +1,6 @@
 {
- "papers_wanted": [],
- "questions": []
+  "papers_wanted": [],
+  "questions": [
+    "Nb_sg229.ncmat: the VDOS (Landolt-Boernstein Table 5, resampled so that its sharp peaks are trimmed by up to 5%) is probably a few % too soft: msd at 293K 7% over B=0.49(2) of Butt et al. 1988 (1.7 sigma), harmonic Cv equal to the total Cp at 50 to 120K and 4.6 to 7.8% over Cp - gamma T (Arblaster 2017). Phonons 3.6% stiffer would raise the Bragg cross section by 3.0% at 1 Aa (5.9% at 0.6 Aa), the total by less than 0.3%. Proposal: keep (stated in the header with numbers) and re-evaluate the dynamics later. Keep or re-evaluate?"
+  ]
 }

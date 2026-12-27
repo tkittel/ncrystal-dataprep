@@ -1,0 +1,20 @@
+{
+ "id": "arblaster2017_nb",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "The Thermodynamic Properties of Niobium",
+  "publication": "Journal of Phase Equilibria and Diffusion 38 (2017) 707-722",
+  "year": 2017,
+  "doi": "10.1007/s11669-017-0557-4"
+ },
+ "origin": "Heat capacity of niobium from 10 to 298.15 K, the selected values of Table 15 of the publication (with the electronic part), from an evaluation of calorimetry, so shown as calculated. Copied from the text layer of the PDF of the publisher.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "cp_J_per_K_mol": [0.223, 0.517, 0.974, 1.718, 2.694, 5.118, 7.798, 10.373, 12.643, 14.544, 16.089, 17.377, 18.447, 19.339, 20.094, 20.698, 21.222, 21.678, 22.073, 22.42, 22.727, 23.004, 23.254, 23.473, 23.665, 23.834, 23.98, 24.109, 24.222, 24.322, 24.412, 24.481]
+  }
+ ]
+}
