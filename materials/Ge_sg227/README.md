@@ -54,7 +54,11 @@ checked:
   frequency spectra", Phil. Mag. 4 (1959) 273,
   https://doi.org/10.1080/14786435908233340: Table 5, entropy of Ge at
   298.15K, 7.432(15) cal/(g atom K), checked against the page (CODATA
-  gives 31.09(15) J/(K mol)).
+  gives 31.09(15) J/(K mol)), and Table 2 (p. 279), smoothed Cp from 2.5
+  to 300K and Cp - Cv from 90K, transcribed and checked against the page,
+  converted with 1 cal = 4.184 J. Stated accuracy 2% at the lowest
+  temperatures, 0.5% from 10 to 20K, 0.2% above 20K. The samples (rods of
+  59 ohm cm) have a negligible electronic heat capacity: no gamma T.
 - L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 327 (1987) 129: free
   atom scattering cross section 8.53(2) b at 1.26 and 5.19 eV, from EXFOR
   22046018 (its EN-MIN/EN-MAX columns are not read by `compare.exfor`, so
@@ -97,10 +101,27 @@ The curve measured at 80K is about 1% stiffer than the phonons at room
 temperature, as expected of the thermal softening of Ge, and gives a msd
 4% below the X-ray value (about 3 sigma). This is a small deficit, stated in
 the header. The Materials Project phonons are clearly too soft (DFT at a
-cell 0.3% too large). Cv of the kept curve at 20, 50, 100, 200 and 298.15K:
-0.92, 6.20, 13.74, 20.78 and 22.90 J/(K mol). A comparison with the
-measured heat capacity from 2 to 300K needs Table 2 of Flubacher et al. (see
-Open issues).
+cell 0.3% too large).
+
+Heat capacity against Table 2 of Flubacher et al., as Cv/(Cp - (Cp - Cv))
+- 1 with their Cp - Cv (`results/plots/heatcapacity.svg`):
+
+| T [K] | 2.5 | 5 | 10 | 20 | 50 | 100 | 200 | 300 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kept (Nelin and Nilsson, 80K) | +0.198 | +0.135 | +0.037 | +0.012 | +0.002 | -0.005 | -0.011 | -0.016 |
+| Materials Project mp-32 | +0.818 | +0.786 | +0.681 | +0.380 | +0.100 | +0.043 | +0.006 | -0.008 |
+
+The kept curve is within 1.3% from 15 to 220K and 1.4 to 1.6% below from
+240 to 300K, consistent with the entropy (phonon energies 1.1% too high at
+298K, as expected of a spectrum measured at 80K: Flubacher et al. find
+the apparent Debye temperature falling with temperature above about a
+third of the Debye temperature, an anharmonic effect). At 2.5 to 10K it is 20 to 4% above (stated
+accuracy 2% at the lowest temperatures): Cv there comes from the modes
+below about 2 meV, under the first point of the curve (3.77 meV), where
+NCrystal extends it as E^2. This part carries little of the msd. The
+Materials Project curve is far too soft below 100K.
+
+![Heat capacity](results/plots/heatcapacity.svg)
 
 ## Validation
 
@@ -117,7 +138,8 @@ On the validation page (`results/datalib/`):
   1.92 meV). The
   powders of Suetomi et al. (0.70, from 0.09 to 0.95) and of Salama et al.
   (0.75) are erratic: on request.
-- msd: Butt et al. 1988 at 293K. Entropy: Flubacher et al. 1959 at 298.15K.
+- msd: Butt et al. 1988 at 293K. Heat capacity: Flubacher et al. 1959,
+  Table 2, 2.5 to 300K. Entropy: Flubacher et al. 1959 at 298.15K.
 - the Materials Project VDOS as an extra data file, with its reason.
 - the VDOS (no measured spectrum in numbers).
 
@@ -132,11 +154,10 @@ lengths of NCrystal (b_coh 8.185 fm, sigma_inc 0.18 b), outside the scope
 of a data file. Not on the page, since the EXFOR entry has no plain energy
 column.
 
-Missing: the heat capacity from 2 to 300K (Flubacher et al. Table 2), the
-temperature dependence of the msd, and a measured VDOS in numbers.
+Missing: the temperature dependence of the msd, and a measured VDOS in
+numbers.
 `ncdatalibtool check -n biome` passes in a clone with these files.
 
 ## Open issues
 
-- Table 2 of Flubacher et al. 1959 (smoothed Cp of Ge from 2.5 to 300K,
-  page 279) is wanted for the heat capacity plot.
+None for a header-only pass.

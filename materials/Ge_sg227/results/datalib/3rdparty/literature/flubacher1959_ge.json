@@ -1,0 +1,19 @@
+{
+ "id": "flubacher1959_ge",
+ "reference": {
+  "authors": ["P.Flubacher", "A.J.Leadbetter", "J.A.Morrison"],
+  "title": "The heat capacity of pure silicon and germanium and properties of their vibrational frequency spectra",
+  "publication": "Philosophical Magazine 4 (1959) 273-294",
+  "year": 1959,
+  "doi": "10.1080/14786435908233340"
+ },
+ "origin": "Heat capacity Cp of germanium (rods of 59 ohm cm, electronic part negligible), measured by adiabatic calorimetry from 2.5 to 300 K, as smoothed in Table 2 of the publication, converted from cal/(g atom K) with 1 cal = 4.184 J. Stated accuracy 2% at the lowest temperatures, 0.5% from 10 to 20 K and 0.2% above. Table 2 also gives Cp - Cv, from 0.001 cal/(g atom K) at 90 K to 0.023 at 300 K (0.4% of Cp).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.5, 5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300],
+   "cp_J_per_K_mol": [0.0005912, 0.0050166, 0.058325, 0.321, 0.9096, 1.7322, 2.6426, 3.5694, 4.4643, 6.1881, 7.8617, 9.4935, 11.046, 12.506, 13.816, 16.058, 17.828, 19.192, 20.238, 21.058, 21.715, 22.251, 22.69, 23.058, 23.389]
+  }
+ ]
+}
