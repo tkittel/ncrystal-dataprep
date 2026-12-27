@@ -155,7 +155,16 @@ the file is, and by the effect of anisotropic `uij`):
   its plots.py only) and with two DATA columns (EXFOR 23721002, left out
   for diamond), or energies in other units than eV (local helpers in the
   plots.py of Mg, Sc, Ti, Y and Zr). The datalib check fails on EXFOR
-  files not shown, so a dropped subentry is kept as extra data.
+  files not shown, so a dropped subentry is kept as extra data. Also not
+  read: energies in micro-eV or keV, wavelength columns (WVE-LN), and
+  cross sections in a column not called DATA (local code in the plots.py
+  of the bcc metals).
+- For ncrystal-datalib: EXFOR 11732002 (Fe-alpha) and 30591003 and
+  30591004 (Nb) are no longer shown by the validation of their materials,
+  so its check fails until they are removed from `3rdparty/exfor/`.
+- Tables typed from the PDF text layer, to check against the page:
+  Arblaster (V Table 17, Nb Table 15, Cr Table 2), Furukawa 1968 Table 4
+  (Ag), Skochdopole 1954 Tables 3 and 4 (Th), Alcock 1994 Table 3.9 (Na).
 - The phonons of the Materials Project for Ti (mp-46) and Zr (mp-131)
   have imaginary modes (8 and 54, also after symmetrising the force
   constants), so their msd and uij are not usable. The triage of both
