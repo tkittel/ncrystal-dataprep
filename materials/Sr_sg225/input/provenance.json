@@ -1,9 +1,48 @@
 {
+ "Sr_sg225.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008484.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011161), structure of the file",
+  "origin": "Crystallography Open Database entry 9008484",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008484.html"
+ },
+ "cod_9012726.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Hirst, King and Kanda 1956, 298K",
+  "origin": "Crystallography Open Database entry 9012726",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012726.html"
+ },
+ "janaf_Sr-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline (alpha) Sr",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Sr-002.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of Sr_sg225.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-76"
+ },
+ "mp-76.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-76",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-76"
  }

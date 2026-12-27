@@ -1,0 +1,9 @@
+stdlib = [ "Sr_sg225.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 63
+changelog = """Sr_sg225.ncmat: header updated (title, phase range 0 to 820K, \
+structure reference in the usual form with its address, COD 9012726 and \
+Materials Project entry mp-76 as compatible, the VDOS reference with its \
+figure and DOI address, notes on the site position, the heat capacity and \
+entropy, and the part of the VDOS below its grid). Data unchanged."""
