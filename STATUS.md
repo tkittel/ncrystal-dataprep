@@ -27,9 +27,15 @@ the file is, and by the effect of anisotropic `uij`):
 
 - The delivery branch of ncrystal-datalib holds only the temporary CI
   commit until materials are signed off.
-- To do later (asked for by the maintainer): review the first header
-  line of every data file (the title on the website of ncrystal-datalib)
-  for correctness and consistency.
+- Titles (first header line, the description on the website of
+  ncrystal-datalib): reviewed in `docs/titles.md`, 83 of 134 to change.
+  Questions 1 to 4 there (capitalisation, phase prefixes, mineral or
+  systematic name first, mineral names) decide most of them. Clear
+  errors independent of those: ZrF4-beta is the alpha phase, the Lu2SiO5
+  title is not a name, UO2 is titled Uraninite, misspellings (Paladium,
+  Thalium, dixoide, MagnesiumHydride, MagnesiumDeuteride in the rework
+  too). The reworked titles of B4C and aragonite run onto a second line,
+  which the website cuts.
 - To do (asked for by the maintainer): Materials Project references for
   the crystalline files without one. For 28 files without a material
   folder, the matching entries are in `materials/<name>/input/
