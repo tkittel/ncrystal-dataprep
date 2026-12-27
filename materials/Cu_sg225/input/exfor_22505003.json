@@ -1,0 +1,84 @@
+{
+ "subentry": "22505003",
+ "title": "Total cross sections of Er and Cu (at 300deg(K) and 77deg(K)).",
+ "authors": [
+  "K.Knorr"
+ ],
+ "references": [
+  "(P,EANDC(E)-066,29,1966)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    9.58e-10,
+    1.184e-09,
+    1.405e-09,
+    1.618e-09,
+    1.828e-09,
+    2.064e-09
+   ],
+   [
+    19.72,
+    17.84,
+    16.34,
+    15.31,
+    14.35,
+    13.53
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "EN-NRM",
+    "MONIT"
+   ],
+   "units": [
+    "EV",
+    "B"
+   ],
+   "data": [
+    [
+     0.0253
+    ],
+    [
+     97.8
+    ]
+   ]
+  },
+  {
+   "heads": [
+    "TEMP",
+    "DATA-ERR"
+   ],
+   "units": [
+    "K",
+    "PER-CENT"
+   ],
+   "data": [
+    [
+     77.0
+    ],
+    [
+     1.5
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "err-analys": "Errors are not specified",
+  "facility": "Mechanical velocity selector",
+  "method": "Time-of-flight, transmission measurements",
+  "monitor": "The specific energy of the neutrons was found by comparison with cross sections of Au foils (1/v extrapolation from 97.8 b for 25.3 meV)",
+  "sample": "Metal foil of 2.70 g/cm2 and specified purity of 99.98%",
+  "status": "From Tbl. 2.3 of EANDC(E)-066,29,1966"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "subentry": "20965004",
+ "title": "-NEUTRON TOTAL CROSS SECTIONS OF SC, V, CU AND RH AT MICRO-EV ENERGIES-.",
+ "authors": [
+  "W.Dilg",
+  "W.Mannhart"
+ ],
+ "references": [
+  "(J,ZP,266,157,7402)",
+  "(R,JINR-D3-7991,7404)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "KEV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    7.99e-09,
+    8.64e-09,
+    9.36e-09,
+    1.018e-08,
+    1.11e-08,
+    1.215e-08,
+    1.334e-08,
+    1.471e-08,
+    1.63e-08,
+    1.815e-08,
+    2.032e-08,
+    2.29e-08,
+    2.6e-08,
+    2.97e-08,
+    3.43e-08,
+    3.99e-08,
+    4.71e-08,
+    5.65e-08,
+    6.88e-08,
+    8.56e-08,
+    1.094e-07,
+    1.445e-07,
+    2.001e-07,
+    2.94e-07,
+    4.73e-07
+   ],
+   [
+    220.1,
+    211.9,
+    202.2,
+    192.1,
+    185.4,
+    179.1,
+    169.5,
+    160.7,
+    154.6,
+    144.4,
+    137.4,
+    129.0,
+    121.5,
+    111.5,
+    105.0,
+    98.1,
+    90.9,
+    80.8,
+    73.9,
+    66.7,
+    59.6,
+    52.6,
+    43.7,
+    36.7,
+    28.7
+   ],
+   [
+    14.0,
+    14.0,
+    12.0,
+    12.0,
+    10.0,
+    10.0,
+    9.0,
+    9.0,
+    8.0,
+    8.0,
+    8.0,
+    7.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    5.0,
+    5.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    5.0
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "B-10 F(3) COUNTER.",
+  "facility": "FRM REACTOR.",
+  "inc-source": "",
+  "method": "TIME OF FLIGHT, CHOPPER COVERS ENERGY RANGE FROM 5 TO 350 METERS/SEC WITH PATH LENGTH OF 10.91 M. DUTY CYCLE PERIOD 1.16 SECS. RESOLUTION 5 PERCENT NEARLY INDEPENDANT OF VELOCITY. CHANNEL WIDTH 1.1 MILLI-SEC.",
+  "status": "RECOMPILED FROM NEUDADA. DATA FROM PRIVATE COMM. OF DILG, 14/5/74.",
+  "correction": ".CORRECTED FOR INCOHERENT ELASTIC IN-SCATTERING AND THERMAL INELASTIC SCATTERING.",
+  "comment": ".TOTAL CROSS SECTION FITTED BY THE EXPRESSION SIG = A/(SQRT(E)) + B WHERE A = 0.615+-0.002 AND B = 0.59",
+  "err-analys": ".TOTAL ERROR GIVEN, STATISTICAL ERROR 0.4 TO 0.8 PERCENT, VELOCITY ERROR 0.3 PERCENT AT 350 M/S AND 0.15 PERCENT AT 40 M/S.",
+  "sample": ".CIRCULAR METALLIC SAMPLE, 28MM DIAMETER, THICKNESS 0.007055+-0.000015 ATOMS/B, PURITY 99.999 PERCENT."
+ }
+}

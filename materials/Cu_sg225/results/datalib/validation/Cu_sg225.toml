@@ -1,0 +1,107 @@
+summary = """
+Copper in its fcc structure (Wyckoff 1963, COD 9008468, a=3.61496Aa), stable from 0 to 1358K. The site is cubic, so displacements are isotropic. The VDOS was digitised from Nicklow et al. (1967): a calculation from force constants fitted to phonons measured at 298K. Its mean squared displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 recommended by Butt et al. (1988). Against NIST-JANAF, less the electronic part, its heat capacity is 0.8% high at 100K, and the entropy implies phonon energies within 1.1% from 100 to 400K. Materials Project phonons (mp-30, DFT) give 0.0065Aa^2.
+
+Total cross sections of polycrystals agree within the spread of the measurements, between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off at 4.7meV, at 300 and 77K. Single crystals of Harvey et al. (1982) are 0 to 17% above the curve without Bragg diffraction, their powder 9% above at all energies.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Cu_sg225.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[plot]]
+kind = "total_xs"
+title = "polycrystals"
+cfg = [""]
+extra_cfg = ["temp=77K"]
+comment = "Kropff et al. 1977, Havens et al. 1948 and Skoy et al. 2002 lie between 5% below and 3% above Cu_sg225.ncmat from 0.02 to 10 eV. Below the Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% above at all energies to 10 eV (where the cross section hardly depends on the phonons), likely a normalisation offset."
+xmin = 5e-6
+xmax = 10
+
+[[plot.data]]
+exfor = "30362002"
+
+[[plot.data]]
+exfor = "11795002"
+
+[[plot.data]]
+exfor = "31579004"
+
+[[plot.data]]
+exfor = "20965004"
+
+[[plot.data]]
+exfor = "22505002"
+
+[[plot.data]]
+exfor = "22505003"
+extra = true
+
+[[plot.data]]
+exfor = "41323004"
+extra = true
+
+[[plot.data]]
+exfor = "30776010"
+extra = true
+
+[[plot.data]]
+exfor = "11791002"
+extra = true
+
+[[plot.data]]
+exfor = "13733008"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "single crystals"
+cfg = ["bragg=0"]
+comment = "Single crystals of Harvey et al. 1982, compared with a curve without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where the crystal reflects. Their powder (on request in the plot of polycrystals) is 9% above at all energies, which suggests a normalisation offset of the same kind."
+xmin = 3e-3
+xmax = 2
+
+[[plot.data]]
+exfor = "13733006"
+note = "single crystal"
+
+[[plot.data]]
+exfor = "13733007"
+note = "single crystal"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table Cu-001 (an evaluation), less the electronic part. At 100 K Cv of Cu_sg225.ncmat is 0.8% above Cp: its phonons (298 K) are slightly too soft there. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 2.6% at 298 K and 5.6% at 600 K), so the entropy tests the phonons there."
+xmin = 2
+xmax = 800
+
+[[plot.data]]
+literature = "janaf_cu001_cu"
+gamma = [6.87e-04, 7.01e-04]
+gamma_reference = "10.1063/1.555728"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the mean phonon energies there: NIST-JANAF, less the electronic part, implies phonon energies within 1.1% of those of Cu_sg225.ncmat from 100 to 400 K (0.2% at 298 K), and 2.9% lower at 600 K, where the phonons soften."
+xmin = 5
+xmax = 800
+
+[[plot.data]]
+literature = "janaf_cu001_cu_entropy"
+gamma = [6.87e-04, 7.01e-04]
+gamma_reference = "10.1063/1.555728"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 0.57(1) Aa^2 at 293 K, the mean of diffraction measurements corrected for thermal diffuse scattering, a mean squared displacement of 0.0072(1) Aa^2. Cu_sg225.ncmat gives 0.0069 Aa^2, 5% less."
+xmin = 2
+xmax = 1358
+
+[[plot.data]]
+literature = "butt1988_cu"
+element = "Cu"

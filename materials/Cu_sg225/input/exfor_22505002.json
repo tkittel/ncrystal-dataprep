@@ -1,0 +1,73 @@
+{
+ "subentry": "22505002",
+ "title": "Total cross sections of Er and Cu (at 300deg(K) and 77deg(K)).",
+ "authors": [
+  "K.Knorr"
+ ],
+ "references": [
+  "(P,EANDC(E)-066,29,1966)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "MEV",
+   "B",
+   "PER-CENT"
+  ],
+  "data": [
+   [
+    3.48e-10,
+    4.97e-10,
+    6.63e-10,
+    9.58e-10,
+    1.618e-09
+   ],
+   [
+    34.23,
+    27.96,
+    24.23,
+    20.21,
+    15.68
+   ],
+   [
+    3.0,
+    3.0,
+    3.0,
+    1.5,
+    1.5
+   ]
+  ]
+ },
+ "common": [
+  {
+   "heads": [
+    "EN-NRM",
+    "MONIT"
+   ],
+   "units": [
+    "EV",
+    "B"
+   ],
+   "data": [
+    [
+     0.0253
+    ],
+    [
+     97.8
+    ]
+   ]
+  }
+ ],
+ "conditions": {
+  "err-analys": "Errors are not specified",
+  "facility": "Mechanical velocity selector",
+  "method": "Time-of-flight, transmission measurements",
+  "monitor": "The specific energy of the neutrons was found by comparison with cross sections of Au foils (1/v extrapolation from 97.8 b for 25.3 meV)",
+  "sample": "Metal foil of 2.70 g/cm2 and specified purity of 99.98%",
+  "status": "From Tbl. 2.3 of EANDC(E)-066,29,1966"
+ }
+}
