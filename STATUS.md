@@ -153,7 +153,13 @@ the file is, and by the effect of anisotropic `uij`):
   `compare.exfor` should read EXFOR tables with EN-MIN and EN-MAX
   columns (Th_sg225 has its own reader, Koester 1987 for Ge is checked in
   its plots.py only) and with two DATA columns (EXFOR 23721002, left out
-  for diamond). In a datalib clone, `ncdatalibtool
+  for diamond), or energies in other units than eV (local helpers in the
+  plots.py of Mg, Sc, Ti, Y and Zr). The datalib check fails on EXFOR
+  files not shown, so a dropped subentry is kept as extra data.
+- The phonons of the Materials Project for Ti (mp-46) and Zr (mp-131)
+  have imaginary modes (8 and 54, also after symmetrising the force
+  constants), so their msd and uij are not usable. The triage of both
+  quotes other numbers (Ti msd 0.00663 against 0.00880 Aa^2 now). In a datalib clone, `ncdatalibtool
   fetch` does not refresh codes.json after a checkout unless the cached
   EXFOR files are removed, and literature ids can not have hyphens. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
