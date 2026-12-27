@@ -64,9 +64,10 @@ the file is, and by the effect of anisotropic `uij`):
     and ENDF/B-VIII.0 (Al, Ca and Xe in full in
     [proposals/element_data](proposals/element_data/README.md)). For the
     maintainer to decide, not yet written up as proposals:
-    - Evidence per element goes to `elements/` (He and Be so far). To do:
-      the same for Al, Ca and Xe, and every other value differing from
-      Sears 1992, so that all are presented alike.
+    - Evidence per element is in `elements/`: Al, Be, Ca, He and Xe, all
+      the values differing from Sears 1992 (Fix 1 of `NCAtomDB.cc` adds
+      Tc, Pm, Ra and Pa with the values of Sears). Ti and Rb follow once
+      decided.
     - He: b 3.0982 fm (Haun 2020), agreed, as NCrystal patch 080400.
     - Be: abs 8.3 mb, agreed, as NCrystal patch 080500. sigma_inc kept at
       0.0018 b (Glaettli 1987, 0.004 b of Mughabghab is an upper limit).
