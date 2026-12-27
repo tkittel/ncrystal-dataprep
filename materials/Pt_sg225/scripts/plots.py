@@ -24,7 +24,8 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curve (with the phonons of the Materials Project), the msd against the
+# VDOS curve (with the phonons of the Materials Project), heat capacity and
+# entropy against the evaluation of Furukawa et al. 1974, the msd against the
 # measured Debye-Waller factor, and total cross sections against EXFOR. Also
 # the files for ncrystal-datalib: validation plots and data from
 # publications.
@@ -47,6 +48,24 @@ butt = ( 0.32, 0.02 )
 # of the Debye-Waller factor fitted to a measured phonon DOS (M, nu_m in THz,
 # T_m in K, f_-2, f_2).
 sears = ( 195.08, 5.15, 247, 3.874, 0.490 )
+
+# G. T. Furukawa, M. L. Reilly and J. S. Gallagher, J. Phys. Chem. Ref. Data
+# 3 (1974) 163, Table 10 (selected values of Cp and S of Pt, J/(K mol), rows
+# chosen here, checked against the page), and the selected electronic heat
+# capacity coefficient (6.55(5) mJ/(K^2 mol), p. 185). Stated uncertainty of
+# Cp: 1% at 1 K, 0.4% at 50 K, 0.3% at 300 K.
+furukawa = { 'doi' : '10.1063/1.3253137', 'gamma' : 6.55e-3,
+             'gamma_err' : 0.05e-3 }
+furukawa_T = [ 2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70,
+               80, 90, 100, 120, 140, 160, 180, 200, 225, 250, 275, 298.15 ]
+furukawa_cp = [ 0.0143, 0.0358, 0.0720, 0.133, 0.228, 0.370, 0.687, 1.542,
+                2.776, 4.287, 5.939, 7.609, 9.223, 10.73, 13.34, 15.43,
+                17.10, 18.45, 19.55, 21.22, 22.40, 23.26, 23.89, 24.40,
+                24.90, 25.31, 25.65, 25.92 ]
+furukawa_S = [ 0.0135, 0.0294, 0.0501, 0.0784, 0.118, 0.171, 0.285, 0.590,
+               1.060, 1.697, 2.481, 3.383, 4.373, 5.424, 7.620, 9.839, 12.01,
+               14.11, 16.11, 19.83, 23.20, 26.25, 29.02, 31.57, 34.47, 37.12,
+               39.55, 41.63 ]
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
 # those shown on request.
@@ -104,6 +123,23 @@ def plot_vdos( plt ):
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
+
+def thermo():
+    # Cv and entropy of the file against the evaluation of Furukawa et al.
+    # 1974, electronic part removed (printed).
+    T = np.asarray( furukawa_T, dtype = float )
+    g = furukawa['gamma']
+    dev = compare.plot_thermo( [ ( label(), data_file() ) ], T,
+                               np.asarray( furukawa_cp ) - g * T,
+                               np.asarray( furukawa_S ) - g * T,
+                               'Furukawa et al. 1974, less gamma T', 300 )
+    dc, ds = dev[label()]
+    for t, c, x in zip( T, dc, ds, strict = True ):
+        print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {c:+.3f}, phonon energies from '
+               f'entropy {100 * x:+.1f}%' )
+    m = compare.scaled_msd( data_file(), [ 293.15 ], [ np.exp( ds[-1] ) ] )
+    print( f'msd at 293.15K with the energies scaled by {np.exp( ds[-1] ):.4f}'
+           f' (entropy at 298.15K): {m[0]:.6f} Aa^2' )
 
 def sears_msd( T ):
     # msd (Aa^2) of the model of Sears and Shelley 1991, eqs. 14 and 15,
@@ -175,7 +211,7 @@ def plot_xs_exfor( plt ):
 
 validation = """
 # Validation of Pt_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor.
+# Debye-Waller factor, and evaluated heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -209,7 +245,54 @@ xmax = 2041
 [[plot.data]]
 literature = "butt1988_pt"
 element = "Pt"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "COMMENT_CP"
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1974_pt"
+gamma = [6.50e-03, 6.60e-03]
+gamma_reference = "10.1063/1.3253137"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "COMMENT_S"
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1974_pt_entropy"
+gamma = [6.50e-03, 6.60e-03]
+gamma_reference = "10.1063/1.3253137"
 """
+
+comments = {
+    'COMMENT_CP' : """The values selected by Furukawa et al. 1974 from the
+    calorimetry of platinum, less the electronic part gamma T (gamma =
+    6.55(5) mJ/(K^2 mol)). Their stated uncertainty of Cp is 1% at 1 K,
+    0.4% at 50 K and 0.3% at 300 K. The harmonic heat capacity of
+    Pt_sg225.ncmat is 2 to 4% above it from 2 to 35 K, 2% from 50 to 100
+    K and 1% from 160 to 298 K. A harmonic heat capacity can not exceed the
+    measured one, so the phonon spectrum is slightly too soft, most clearly
+    at low temperatures, where gamma T is well known. Towards room
+    temperature, gamma T (which includes the electron-phonon enhancement
+    measured at low temperatures) may overstate the electronic part, so the
+    excess of 1% there is less certain.""",
+    'COMMENT_S' : """The entropy at a temperature tests the phonon
+    energies there. Pt_sg225.ncmat is above the evaluated entropy, less
+    gamma T, at all temperatures: its phonon energies are too low by 0.6%
+    at 50 K, 1.4% at 100 K, 2.1% at 200 K and 2.4% at 298 K (with the same
+    caveat on gamma T towards room temperature). With its energies scaled
+    by 1.024, its mean squared displacement at 293 K would be 0.0042 Aa^2,
+    4% above the 0.0041(3) Aa^2 of Butt et al. 1988 rather than 8%.""",
+}
 
 def ref( authors, title, publication, year, doi = None, url = None ):
     r = { 'authors' : authors, 'title' : title, 'publication' : publication,
@@ -223,7 +306,10 @@ def ref( authors, title, publication, year, doi = None, url = None ):
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    text = validation.lstrip( '\n' )
+    for k, v in comments.items():
+        text = text.replace( k, ' '.join( v.split() ) )
+    compare.export_validation( fn, text )
     compare.export_literature(
         'butt1988_pt', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature'
@@ -235,6 +321,29 @@ def datalib():
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
                               'b_AA2' : [ butt[0] ],
                               'b_err_AA2' : [ butt[1] ] } ] )
+    fref = ref( [ 'G.T.Furukawa', 'M.L.Reilly', 'J.S.Gallagher' ], 'Critical'
+                ' analysis of heat-capacity data and evaluation of'
+                ' thermodynamic properties of ruthenium, rhodium, palladium,'
+                ' iridium, and platinum from 0 to 300 K. A survey of the'
+                ' literature data on osmium', 'Journal of Physical and'
+                ' Chemical Reference Data 3 (1974) 163-209', 1974,
+                furukawa['doi'] )
+    origin = ( ' of platinum from 2 to 298.15 K, selected values of Table 10'
+               ' of the publication (a selection of its rows), from its'
+               ' critical analysis of the calorimetry in the literature,'
+               ' including the electronic part (gamma = 6.55(5) mJ/(K^2 mol),'
+               ' p. 185 there). Stated uncertainty of Cp: 1% at 1 K, 0.4% at'
+               ' 50 K, 0.3% at 300 K. An evaluation, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'furukawa1974_pt', fref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : furukawa_T,
+                             'cp_J_per_K_mol' : furukawa_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'furukawa1974_pt_entropy', fref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : furukawa_T, 's_J_per_K_mol' : furukawa_S } ],
+        calculated = True )
 
 def summary():
     for t in ( 293.15, 100, 20 ):
@@ -250,6 +359,7 @@ def main():
     plt = plots.plt()
     plot_structures()
     plot_vdos( plt )
+    thermo()
     plot_msd( plt )
     plot_xs_exfor( plt )
     datalib()

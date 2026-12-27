@@ -33,9 +33,19 @@ Changes against Pt_sg225.ncmat of NCrystal 4.4.6:
   1.4 standard deviations), 6.3% below the Sears and Shelley model (from
   the DOS of Ohrlich and Drexel 1968) and 6.4% below mp-126 pheasy phonons
   (0.004696). Mean energies: file 15.06 meV, mp-126 15.19 meV.
-- Heat capacity: triage reports Cv within 1 to 4% of Furukawa et al. 1974
-  from 10 to 298K. Not checked: the held copy has no text layer, and the
-  table needs transcription.
+- Heat capacity and entropy against Furukawa, Reilly and Gallagher 1974
+  (Table 10, 28 rows from 2 to 298.15K, less gamma T with their selected
+  gamma 6.55(5) mJ/(K^2 mol), p. 185): Cv/(Cp - gamma T) - 1 is +0.023,
+  +0.022, +0.038, +0.042, +0.018, +0.018, +0.008 and +0.009 at 2, 10,
+  20, 25, 50, 100, 200 and 298.15K (stated uncertainty of Cp 1% at 1K,
+  0.4% at 50K, 0.3% at 300K). The entropy gives phonon energies too low
+  by 0.6, 1.4, 2.1 and 2.4% at 50, 100, 200 and 298.15K. Scaled by 1.0239
+  (the entropy at 298.15K), the msd at 293.15K is 0.004197 Aa^2, 3.6%
+  above Butt et al. 1988. The curve is thus slightly too soft. Caveat:
+  gamma includes the electron-phonon enhancement measured at low
+  temperatures, which fades towards room temperature, so gamma T may
+  remove too much there and the 1% excess near 298K is less certain than
+  the 2 to 4% below 35K.
 - Havens et al. 1947: the cross sections of EXFOR 12184003 are 3 to 5%
   above those from the transmissions of 12184009 (as triage found). The
   validation page shows 12184003.
@@ -50,6 +60,9 @@ Changes against Pt_sg225.ncmat of NCrystal 4.4.6:
 - D. H. Dutton, B. N. Brockhouse and A. P. Miiller, Can. J. Phys. 50
   (1972) 2915: the phonons and force constants behind the curve (not
   read).
+- G. T. Furukawa, M. L. Reilly and J. S. Gallagher, J. Phys. Chem. Ref.
+  Data 3 (1974) 163, https://doi.org/10.1063/1.3253137: Table 10 (Cp and
+  S, selected values), gamma 6.55(5) mJ/(K^2 mol) (p. 185).
 - N. M. Butt et al., Acta Cryst. A44 (1988) 396,
   https://doi.org/10.1107/S0108767387011929: B=0.32(2) Aa^2 at 293K.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
@@ -68,13 +81,13 @@ to 473K.
 
 ## Validation
 
-`results/plots/xs_exfor.svg`, `msd.svg`, `vdos.svg`. On the validation
-page: total cross sections (Duggal and Thaper 1962, Havens et al. 1947,
-with bragg=0, Seth et al. 1958 and Carter 1955 on request), msd against
-Butt et al. 1988.
+`results/plots/xs_exfor.svg`, `msd.svg`, `vdos.svg`, `thermo.svg`. On the
+validation page: total cross sections (Duggal and Thaper 1962, Havens et
+al. 1947, with bragg=0, Seth et al. 1958 and Carter 1955 on request), msd
+against Butt et al. 1988, heat capacity and entropy from 2 to 298.15K
+against Furukawa et al. 1974 (an evaluation, shown as calculated), less
+gamma T.
 
 ## Open issues
 
-- Heat capacity not validated: needs Furukawa, Reilly and Gallagher 1974
-  (J. Phys. Chem. Ref. Data 3, 163), Table 10, transcribed.
 - Interference with the 11.9eV resonance missing (NCrystal feature).

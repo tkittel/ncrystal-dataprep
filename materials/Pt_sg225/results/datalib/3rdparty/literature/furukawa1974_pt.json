@@ -1,0 +1,20 @@
+{
+ "id": "furukawa1974_pt",
+ "reference": {
+  "authors": ["G.T.Furukawa", "M.L.Reilly", "J.S.Gallagher"],
+  "title": "Critical analysis of heat-capacity data and evaluation of thermodynamic properties of ruthenium, rhodium, palladium, iridium, and platinum from 0 to 300 K. A survey of the literature data on osmium",
+  "publication": "Journal of Physical and Chemical Reference Data 3 (1974) 163-209",
+  "year": 1974,
+  "doi": "10.1063/1.3253137"
+ },
+ "origin": "Heat capacity Cp of platinum from 2 to 298.15 K, selected values of Table 10 of the publication (a selection of its rows), from its critical analysis of the calorimetry in the literature, including the electronic part (gamma = 6.55(5) mJ/(K^2 mol), p. 185 there). Stated uncertainty of Cp: 1% at 1 K, 0.4% at 50 K, 0.3% at 300 K. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 225, 250, 275, 298.15],
+   "cp_J_per_K_mol": [0.0143, 0.0358, 0.072, 0.133, 0.228, 0.37, 0.687, 1.542, 2.776, 4.287, 5.939, 7.609, 9.223, 10.73, 13.34, 15.43, 17.1, 18.45, 19.55, 21.22, 22.4, 23.26, 23.89, 24.4, 24.9, 25.31, 25.65, 25.92]
+  }
+ ]
+}

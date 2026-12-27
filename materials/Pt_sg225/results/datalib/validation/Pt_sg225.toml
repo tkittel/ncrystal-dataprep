@@ -6,7 +6,7 @@ Total cross sections below 0.06eV are 1 to 4% below the curve, and 0 to 5% below
 summary_ncrystal = "4.4.7"
 
 # Validation of Pt_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor.
+# Debye-Waller factor, and evaluated heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -41,3 +41,29 @@ xmax = 2041
 [[plot.data]]
 literature = "butt1988_pt"
 element = "Pt"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values selected by Furukawa et al. 1974 from the calorimetry of platinum, less the electronic part gamma T (gamma = 6.55(5) mJ/(K^2 mol)). Their stated uncertainty of Cp is 1% at 1 K, 0.4% at 50 K and 0.3% at 300 K. The harmonic heat capacity of Pt_sg225.ncmat is 2 to 4% above it from 2 to 35 K, 2% from 50 to 100 K and 1% from 160 to 298 K. A harmonic heat capacity can not exceed the measured one, so the phonon spectrum is slightly too soft, most clearly at low temperatures, where gamma T is well known. Towards room temperature, gamma T (which includes the electron-phonon enhancement measured at low temperatures) may overstate the electronic part, so the excess of 1% there is less certain."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1974_pt"
+gamma = [6.50e-03, 6.60e-03]
+gamma_reference = "10.1063/1.3253137"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Pt_sg225.ncmat is above the evaluated entropy, less gamma T, at all temperatures: its phonon energies are too low by 0.6% at 50 K, 1.4% at 100 K, 2.1% at 200 K and 2.4% at 298 K (with the same caveat on gamma T towards room temperature). With its energies scaled by 1.024, its mean squared displacement at 293 K would be 0.0042 Aa^2, 4% above the 0.0041(3) Aa^2 of Butt et al. 1988 rather than 8%."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1974_pt_entropy"
+gamma = [6.50e-03, 6.60e-03]
+gamma_reference = "10.1063/1.3253137"
