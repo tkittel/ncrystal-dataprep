@@ -163,11 +163,10 @@ the file is, and by the effect of anisotropic `uij`):
   30591004 (Nb) are no longer shown by the validation of their materials,
   so its check fails until they are removed from `3rdparty/exfor/`.
 - Tables of the quick passes typed from the PDF text layer were checked
-  value by value against the page images: all match. Tables wanted for a
-  fuller validation (papers held): DeSorbo 1953 (diamond Cp), Flubacher
-  et al. 1959 Table 2 (Ge Cp), Willis 1963 Table 2 (UO2 B to 1087C),
-  Huntzicker and Westrum 1971 (UO2 Cp and S), Pathak and Desai 1981 Table
-  2 (Mg B to 900K), Furukawa et al. 1974 Table 10 (Pt Cp and S).
+  value by value against the page images: all match. Six more tables
+  were transcribed and added to the validation of Pt, diamond, Ge, UO2
+  and Mg. UO2: the msd of U is 7 to 31% below Willis 1963 at all nine
+  temperatures, which its header does not yet say (it quotes 20C only).
 - The phonons of the Materials Project for Ti (mp-46) and Zr (mp-131)
   have imaginary modes (8 and 54, also after symmetrising the force
   constants), so their msd and uij are not usable. The triage of both
