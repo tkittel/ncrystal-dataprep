@@ -1,0 +1,85 @@
+diff --git a/data/UO2_sg225_UraniumDioxide.ncmat b/data/UO2_sg225_UraniumDioxide.ncmat
+index b2feb9d..26f20fc 100644
+--- a/data/UO2_sg225_UraniumDioxide.ncmat
++++ b/data/UO2_sg225_UraniumDioxide.ncmat
+@@ -1,28 +1,62 @@
+ NCMAT v8
+ #
+-# Uraninite (UO2)
++# Uranium Dioxide (UO2, uraninite, cubic, SG-225 / Fm-3m)
+ #
+-# Crystal structure converted from the cif file of the entry 0011728 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 239-444, 1963.
+-#                       https://www.crystallography.net/cod/9009049.html
++# Under usual conditions this phase exists from 0 to 3138K. Below 30.4K the
++# magnetic moments of the U ions order antiferromagnetically [1].
+ #
+-# VDOS curves at 600K taken from (NB: for other temperatures see below!):
++# Structure converted from:
+ #
+-#     "Combining density functional theory and Monte Carlo neutron transport
+-#      calculations to study the phonon density of states of UO2 up to 1675 K
+-#      by inelastic neutron scattering"
+-#     G. Noguere, J. P. Scotta, S. Xu, A. Filhol, J. Ollivier, E. Farhi,
+-#     Y. Calzavarra, S. Rols, B. Fak, J.-M. Zanotti, and Q. Berrod
+-#     Phys. Rev. B 102, 134312 - Published 30 October 2020
+-#     https://doi.org/10.1103/PhysRevB.102.134312
++#    "Second edition. Interscience Publishers, New York, New York
++#     Fluorite structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9009049
++#    https://www.crystallography.net/cod/9009049.html
+ #
+-# The paper above provided VDOS curves at 300K, 350K, 420K, 600K, 900K, 1200K,
+-# and 1675K. Most users will likely get decent performance for materials at most
+-# temperatures, from simply using the VDOS in the present file. But for those
+-# wishing slightly more realism, files with specific VDOS for all the listed
+-# temperatures are also available at:
++# That entry (AMCSD 0011728) has a=5.4682Aa, 0.06% below the 5.47127(8)Aa
++# of stoichiometric UO2 at 20C (G. Leinders et al., J. Nucl. Mater. 459
++# (2015) 135, https://doi.org/10.1016/j.jnucmat.2015.01.029).
+ #
+-# https://github.com/mctools/ncrystal-extra/tree/HEAD/data/validated
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.materialsproject.org/materials/mp-1597
++#
++# The VDOS curves are those at 600K of:
++#
++#    "Combining density functional theory and Monte Carlo neutron transport
++#     calculations to study the phonon density of states of UO2 up to 1675 K
++#     by inelastic neutron scattering"
++#    G. Noguere, J. P. Scotta, S. Xu, A. Filhol, J. Ollivier, E. Farhi,
++#    Y. Calzavarra, S. Rols, B. Fak, J.-M. Zanotti and Q. Berrod
++#    Phys. Rev. B 102 (2020) 134312
++#    DOI: https://dx.doi.org/10.1103/PhysRevB.102.134312
++#
++# The paper gives curves at 300, 350, 420, 600, 900, 1200 and 1675K. Data
++# files with each of them are at:
++#
++#    https://github.com/mctools/ncrystal-extra/tree/HEAD/data/validated
++#
++# With the curves at 300K, the mean squared displacement (msd) of U at 293K
++# is 8% lower (0.00249 against 0.00272Aa^2), and cross sections at 293K
++# change by less than 2%. The msd measured at 293K are 0.0039(5)Aa^2 for U
++# and 0.0062(8)Aa^2 for O [2] (0.00272 and 0.00605Aa^2 with the curves at
++# 600K).
++#
++# NCrystal leaves out the magnetic scattering of neutrons by the U ions
++# (paramagnetic, and magnetic Bragg peaks below 30.4K). The total cross
++# section of sintered UO2 measured at room temperature is 7% above the
++# calculated one below the Bragg cut-off (2.05meV), and 1% below it from
++# there to 82meV (C. Rodriguez et al. 1967, EXFOR 30168002).
++#
++# Both sites are cubic (m-3m and -43m), so their harmonic displacements are
++# isotropic (no uij). Above about 600K the O atoms are displaced along <111>
++# (anharmonic motion [2]), which NCMAT can not describe.
++#
++# References:
++#  [1]: J. J. Huntzicker and E. F. Westrum, J. Chem. Thermodyn. 3 (1971) 61,
++#       https://doi.org/10.1016/S0021-9614(71)80067-8
++#  [2]: B. T. M. Willis, Proc. R. Soc. A 274 (1963) 134,
++#       https://doi.org/10.1098/rspa.1963.0118
+ #
+ @CELL
+   cubic 5.4682

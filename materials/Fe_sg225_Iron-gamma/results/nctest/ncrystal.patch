@@ -1,0 +1,72 @@
+diff --git a/data/Fe_sg225_Iron-gamma.ncmat b/data/Fe_sg225_Iron-gamma.ncmat
+index 35dc62c..f74c7cd 100644
+--- a/data/Fe_sg225_Iron-gamma.ncmat
++++ b/data/Fe_sg225_Iron-gamma.ncmat
+@@ -1,31 +1,53 @@
+ NCMAT v8
+ #
+-# Gamma-iron (austenite, fcc Fe)
++# Gamma-iron (Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# In pure iron and at atmospheric pressure, the gamma phase of iron forms at
+-# 1180K, but might exist at lower temperatures in impure alloys.
++# In pure iron at atmospheric pressure this phase exists only from 1184 to
++# 1665K [1]. It can exist at lower temperatures in alloys (e.g. austenitic
++# steels). The cell and the VDOS curve below are those of pure gamma-iron at
++# high temperature, while NCrystal uses 293.15K unless a temperature is
++# given: at 293.15K the mean squared displacement is 0.0071Aa^2, at 1300K
++# 0.0304Aa^2. Use e.g. temp=1300K for pure gamma-iron.
+ #
+-# Crystal structure (225, fcc) is well known and available from many
+-# sources. The only parameter to determine is the lattice parameter, which affects
+-# d-spacings and material density. We use the temperature-dependent
+-# parameterisation found in (evaluated at 1300K):
++# The crystal structure (fcc, Fe at (0,0,0)) is well known. The lattice
++# parameter, a=3.658Aa, is that at 1300K by the formula of:
+ #
+ #    "Lattice Constant of Iron and Austenite Including Its Supersaturation
+-#     Phase of Carbon", Ichiro SEKI, Kazuhiro NAGATA,
+-#     ISIJ International, 2005, Volume 45, Issue 12, Pages 1789-1794
+-#     https://doi.org/10.2355/isijinternational.45.1789
++#     Phase of Carbon"
++#    I. Seki and K. Nagata, ISIJ International 45 (2005) 1789
++#    DOI: https://dx.doi.org/10.2355/isijinternational.45.1789
++#
++# a=3.5519Aa+8.1593e-5Aa/K*T, fitted from 1183 to 1550K. NCrystal does not
++# model thermal expansion: the formula gives 3.649Aa at 1184K and 3.688Aa at
++# 1665K.
+ #
+ # This crystal structure is also compatible with structure obtained from:
+ #
+-#   https://www.crystallography.net/cod/9012706.html
+-#   https://www.crystallography.net/cod/9012714.html
++#    https://www.crystallography.net/cod/9012706.html
++#    https://www.crystallography.net/cod/9012714.html
++#    https://www.materialsproject.org/materials/mp-150
++#
++# (the two COD entries, at 1189 and 1661K, have cells 0.2 to 0.3% smaller,
++# probably in kX units).
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 2 of:
+ #
+ #    "Lattice dynamics of gamma-Fe"
+-#    J. Zarestky and C. Stassis
+-#    Phys. Rev. B 35, 4500 - Published 15 March 1987
++#    J. Zarestky and C. Stassis, Physical Review B 35 (1987) 4500
++#    DOI: https://dx.doi.org/10.1103/PhysRevB.35.4500
++#
++# It is calculated from force constants fitted to the phonons measured by
++# inelastic neutron scattering at 1428K (some were also measured at 1227
++# and 1640K, with no anomaly in their temperature dependence). NCrystal
++# does not include magnetic scattering by the Fe moments.
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# References:
++#  [1]: NIST-JANAF Thermochemical Tables, table Fe-005, M. W. Chase, J.
++#       Phys. Chem. Ref. Data Monograph 9 (1998),
++#       https://janaf.nist.gov/tables/Fe-005.html
+ #
+ @CELL
+   #Value calculated (to four decimals) as 3.5519+8.1593e-5*T with T=1300

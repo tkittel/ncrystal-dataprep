@@ -1,0 +1,59 @@
+diff --git a/data/Zr_sg194.ncmat b/data/Zr_sg194.ncmat
+index e70e20f..c19d072 100644
+--- a/data/Zr_sg194.ncmat
++++ b/data/Zr_sg194.ncmat
+@@ -1,18 +1,46 @@
+ NCMAT v8
+ #
+-# Zirconium (hcp)
++# Zirconium (Zr, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011201 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008523.html
++# Under usual conditions this phase exists from 0 to 1135K.
++#
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008523
++#    https://www.crystallography.net/cod/9008523.html
++#    (also AMCSD entry 0011201)
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.materialsproject.org/materials/mp-131
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 1 of:
+ #
+-#   "Effect of the variation of the electronic density of states of zirconium and
+-#    tungsten on their respective thermal conductivity evolution with temperature"
+-#   Jean-Paul Crocombette et al 2015 J. Phys.: Condens. Matter 27 165501
+-#   https://doi.org/10.1088/0953-8984/27/16/165501
++#    "Effect of the variation of the electronic density of states of
++#     zirconium and tungsten on their respective thermal conductivity
++#     evolution with temperature"
++#    J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica,
++#    J. Phys.: Condens. Matter 27 (2015) 165501
++#    https://doi.org/10.1088/0953-8984/27/16/165501
++#
++# It is the phonon density of states of an embedded atom potential of Zr
++# (no. 2 of M. I. Mendelev and G. J. Ackland, Phil. Mag. Lett. 87 (2007) 349,
++# https://doi.org/10.1080/09500830701191393), and is somewhat too soft: at
++# 100K its heat capacity, 19.15J/(K mol), is 2.9% above Cp of NIST-JANAF,
++# which a harmonic heat capacity can not exceed. Its mean squared
++# displacement at 293K is 0.00767Aa^2 (B=0.606Aa^2), 6% above that of the
++# model of V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
++# https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
++# from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
++# 2632, https://doi.org/10.1103/PhysRevB.18.2632.
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. No measured values were found, and they are taken as isotropic
++# (no uij).
+ #
+ @CELL
+   lengths 3.232 !! 5.147

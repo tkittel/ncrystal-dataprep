@@ -1,0 +1,77 @@
+diff --git a/data/Pt_sg225.ncmat b/data/Pt_sg225.ncmat
+index aba6f19..1f32873 100644
+--- a/data/Pt_sg225.ncmat
++++ b/data/Pt_sg225.ncmat
+@@ -1,19 +1,48 @@
+ NCMAT v8
+ #
+-# Platinum (fcc)
++# Platinum (Pt, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011157 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008480.html
++# Under usual conditions this phase exists from 0 to 2041K.
+ #
+-# VDOS curve at 90K taken from:
++# Structure converted from:
+ #
+-#    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#    States of Elements. Electron States and Fermi Surfaces of Alloys
+-#    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    "Second edition. Interscience Publishers, New York, New York, Cubic
++#     closest packed, ccp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008480
++#    https://www.crystallography.net/cod/9008480.html
++#
++# That entry (also AMCSD 0011157) has a=3.9231Aa. Entry 9012957 (Owen and
++# Yates 1933) has 3.9158kX (3.9237Aa) at 18C.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012957.html
++#    https://www.materialsproject.org/materials/mp-126
++#
++# The VDOS curve is that of Fig. 3 (0.85 to 5.92THz) of:
++#
++#    "Pt", H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
++#    Condensed Matter, Volume 13A (1981) 117
++#    DOI: https://dx.doi.org/10.1007/10201666_33
++#
++# calculated from the force constants (sixth neighbour model) fitted to the
++# phonons measured at 90K by D. H. Dutton, B. N. Brockhouse and A. P.
++# Miiller, Can. J. Phys. 50 (1972) 2915. The phonons soften by about 2% from
++# 90 to 473K. NCrystal extends the curve below 0.85THz as E^2. Its mean
++# squared displacement at 293K, 0.0044Aa^2, is 8% above the 0.0041(3)Aa^2
++# measured by X-ray diffraction (B=0.32(2)Aa^2 [1], 1.4 standard deviations).
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# Scattering lengths are taken as constant, so the interference with the
++# resonance of Pt-195 at 11.9eV is missing: measured total cross sections are
++# 3 to 7% lower at 4.8 to 6.3eV and rise above them from 8eV.
++#
++# References:
++#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
++#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
++#       396, https://doi.org/10.1107/S0108767387011929
+ #
+ @CELL
+   cubic 3.9231
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 58937c8..47ab5ce 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 31 lines of output
++  -> 29 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

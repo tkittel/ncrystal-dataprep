@@ -1,0 +1,78 @@
+diff --git a/data/Mg_sg194.ncmat b/data/Mg_sg194.ncmat
+index f6d2d26..511453b 100644
+--- a/data/Mg_sg194.ncmat
++++ b/data/Mg_sg194.ncmat
+@@ -1,19 +1,53 @@
+ NCMAT v8
+ #
+-# Magnesium (hcp).
++# Magnesium (Mg, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure converted from the cif file of the entry 0011183 in the AMCSD.
+-# Additonal reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                      https://www.crystallography.net/cod/9008506.html
++# Under usual conditions this phase exists from 0 to 923K.
+ #
+-# VDOS curve at 290K taken from:
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008506
++#    https://www.crystallography.net/cod/9008506.html
++#    (also AMCSD entry 0011183)
++#
++# Its cell is that measured at 25C by M. E. Straumanis, J. Appl. Phys. 20
++# (1949) 726, https://doi.org/10.1063/1.1698520 (a=3.20280kX, c=5.19983kX).
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012001.html
++#    https://www.materialsproject.org/materials/mp-153
++#
++# The VDOS curve at 290K was taken from the Mg section (H. R. Schober and
++# P. H. Dederichs, pp. 82-86, https://doi.org/10.1007/10201666_26) of:
+ #
+ #    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+ #    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+ #    States of Elements. Electron States and Fermi Surfaces of Alloys
+ #    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    https://doi.org/10.1007/b19988
++#
++# Its mean squared displacement at 300K is 0.0159Aa^2 (B=1.25Aa^2), 2% below
++# the X-ray value of [1] (B=1.278Aa^2). The value recommended in [2] for 295K
++# (B=1.42Aa^2) is 15% above the curve. Its heat capacity is within 1% of that
++# of NIST-JANAF at 100K (with the electronic part removed).
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. They are taken as isotropic (no uij): [1] found them equal at
++# 300K, [2] recommends 18% larger along c, and the phonons of the Materials
++# Project (mp-153) give 5% smaller along c.
++#
++# References:
++#  [1]: P. D. Pathak and R. J. Desai, "Thermal properties of some H.C.P.
++#       metals. II. Debye-Waller factors of zinc, cadmium and magnesium",
++#       phys. stat. sol. (a) 64 (1981) 741,
++#       https://doi.org/10.1002/pssa.2210640240
++#  [2]: N. Gopi Krishna and D. B. Sirdeshmukh, "Compilation of temperature
++#       factors of hexagonal close packed elements", Acta Cryst. A54 (1998)
++#       513, https://doi.org/10.1107/S0108767398004176
+ #
+ @CELL
+   lengths 3.20927 !! 5.21033
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index b058195..6bac7c7 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 23 lines of output
++  -> 24 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

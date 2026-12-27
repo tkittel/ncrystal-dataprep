@@ -1,0 +1,85 @@
+diff --git a/data/Cr_sg229.ncmat b/data/Cr_sg229.ncmat
+index 6b79d9d..e95ef17 100644
+--- a/data/Cr_sg229.ncmat
++++ b/data/Cr_sg229.ncmat
+@@ -1,19 +1,56 @@
+ NCMAT v8
+ #
+-# Chromium (bcc)
++# Chromium (Cr, bcc, cubic, SG-229 / Im-3m)
+ #
+-# Crystal structure converted from the cif file of the entry 0011209 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008531.html
++# Under usual conditions this phase exists from 0 to 2135K [1]. Below its Neel
++# point at 311.5K [1] chromium is antiferromagnetic (an incommensurate spin
++# density wave): NCrystal does not model magnetic scattering.
+ #
+-# VDOS curve at 300K taken from:
++# Structure converted from:
+ #
+-#    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#    States of Elements. Electron States and Fermi Surfaces of Alloys
+-#    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    "Second edition. Interscience Publishers, New York, New York
++#     Body centered cubic, bcc, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008531
++#    https://www.crystallography.net/cod/9008531.html
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/5000220.html
++#    https://www.materialsproject.org/materials/mp-90
++#
++# The lattice parameter, a=2.8839Aa, is that of the powder pattern of H. E.
++# Swanson, N. T. Gilfrich and G. M. Ugrinic, NBS Circular 539 (1955),
++# Crystallography Open Database entry 5000220.
++#
++# The VDOS curve is the phonon spectrum at 300K tabulated in Table 3 of:
++#
++#    "Cr", H. R. Schober and P. H. Dederichs, in Landolt-Boernstein, Group
++#    III Condensed Matter, Volume 13A (1981) 39-43
++#    DOI: https://dx.doi.org/10.1007/10201666_13
++#
++# calculated there from the fourth neighbour Born-von Karman fit of [2] to the
++# phonons measured by inelastic neutron scattering at 300K. It is taken from
++# 2.5THz (10.34meV), below which NCrystal extends it as E^2. Its mean squared
++# displacement at 293K, 0.00337Aa^2 (B=0.266Aa^2), agrees with the measured
++# B=0.26(1)Aa^2 [3], and from 50 to 298K the measured entropy [1], less the
++# electronic part (gamma=1.42mJ/(K^2 mol) [1]), implies phonon energies within
++# 1.2% of those of the curve. Its harmonic heat capacity exceeds the measured
++# Cp [1] by up to 3.7% (at 70K) from 50 to 135K, a sign that the phonons are a
++# few % stiffer there than at 300K.
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# References:
++#  [1]: J. W. Arblaster, "Thermodynamic Properties of Chromium", J. Phase
++#       Equilib. Diffus. 46 (2025) 8,
++#       https://doi.org/10.1007/s11669-024-01144-5
++#  [2]: W. M. Shaw and L. D. Muhlestein, "Investigation of the Phonon
++#       Dispersion Relations of Chromium by Inelastic Neutron Scattering",
++#       Phys. Rev. B 4 (1971) 969, https://doi.org/10.1103/PhysRevB.4.969
++#  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
++#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
++#       396, https://doi.org/10.1107/S0108767387011929
+ #
+ @CELL
+   cubic 2.8839
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 47ab5ce..2a9828c 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 29 lines of output
++  -> 27 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

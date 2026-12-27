@@ -1,0 +1,79 @@
+diff --git a/data/Pd_sg225.ncmat b/data/Pd_sg225.ncmat
+index b8b58c6..4e7f3b8 100644
+--- a/data/Pd_sg225.ncmat
++++ b/data/Pd_sg225.ncmat
+@@ -1,20 +1,49 @@
+ NCMAT v8
+ #
+-# Paladium (fcc)
++# Palladium (Pd, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# Crystal struture converted from the cif file of the entry 0011155 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008478.html
++# Under usual conditions this phase exists from 0 to 1828K.
+ #
+-# VDOS curve at 296K taken from (note: reference also has VDOS at 120K and 853K
+-# available):
++# Structure converted from:
+ #
+-#    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#    States of Elements. Electron States and Fermi Surfaces of Alloys
+-#    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    "Second edition. Interscience Publishers, New York, New York, Cubic
++#     closest packed, ccp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008478
++#    https://www.crystallography.net/cod/9008478.html
++#
++# That entry (also AMCSD 0011155) has a=3.8898Aa. Entry 9012962 (Owen and
++# Yates 1933) has 3.8824kX (3.8902Aa) at 18C.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9009820.html
++#    https://www.crystallography.net/cod/9012962.html
++#    https://www.materialsproject.org/materials/mp-2
++#
++# The VDOS curve is the 296K curve of Fig. 4 (2.73 to 6.96THz) of:
++#
++#    "Pd", H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
++#    Condensed Matter, Volume 13A (1981) 112
++#    DOI: https://dx.doi.org/10.1007/10201666_32
++#
++# calculated from the force constants fitted to the phonons measured at 296K
++# by A. P. Miiller and B. N. Brockhouse, Can. J. Phys. 49 (1971) 704. The
++# same chapter has curves at 120 and 853K. NCrystal extends it below 2.73THz
++# as E^2 (11% of the modes), as the values of Table 4 of the chapter also
++# follow. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the
++# 0.0057(8)Aa^2 measured by diffraction (B=0.45(6)Aa^2 [1]).
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# Scattering lengths are taken as constant and absorption as 1/v, so the
++# resonance near 2.9eV is missing (measured total cross sections up to 2.8
++# times higher there).
++#
++# References:
++#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
++#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
++#       396, https://doi.org/10.1107/S0108767387011929
+ #
+ @CELL
+   cubic 3.8898
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 8c2b920..58937c8 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 33 lines of output
++  -> 31 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

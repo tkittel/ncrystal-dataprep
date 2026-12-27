@@ -1,0 +1,83 @@
+diff --git a/data/Au_sg225.ncmat b/data/Au_sg225.ncmat
+index 63c26eb..7ffe5d8 100644
+--- a/data/Au_sg225.ncmat
++++ b/data/Au_sg225.ncmat
+@@ -1,19 +1,54 @@
+ NCMAT v8
+ #
+-# Gold (Au, fcc)
++# Gold (Au, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# Converted from the cif file of the entry 0011140 in the AMCSD
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008463.html
++# Under usual conditions this phase exists from 0 to 1337K.
+ #
+-# VDOS curve taken from:
++# Structure converted from:
+ #
+-#    Landolt-B"ornstein - Group III Condensed Matter, Volume 13A 1981
+-#    Metals: Phonon States. Electron States and Fermi Surfaces * Phonon
+-#    States of Elements. Electron States and Fermi Surfaces of Alloys
+-#    Editors: K.-H. Hellwege, J. L. Olsen
+-#    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
+-#    DOI: 10.1007/b19988
++#    "Second edition. Interscience Publishers, New York, New York, Cubic
++#     closest packed, ccp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008463
++#    https://www.crystallography.net/cod/9008463.html
++#
++# That entry (also AMCSD 0011140) has a=4.07825Aa. Entry 9012430 (Jette and
++# Foote 1935) has 4.0704kX (4.0786Aa) at 25C.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012430.html
++#    https://www.crystallography.net/cod/9013035.html
++#    https://www.materialsproject.org/materials/mp-81
++#
++# The VDOS curve is Table 4 (0.75 to 4.65THz) of:
++#
++#    "Au", H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
++#    Condensed Matter, Volume 13A (1981) 18
++#    DOI: https://dx.doi.org/10.1007/10201666_5
++#
++# calculated from the force constants (fourth neighbour general model) fitted
++# to the phonons measured at 296K by J. W. Lynn, H. G. Smith and R. M.
++# Nicklow, Phys. Rev. B 8 (1973) 3493. NCrystal extends it below 0.75THz as
++# E^2. Its harmonic heat capacity is within 1.7% of the assessed calorimetric
++# one less the electronic part from 10 to 100K, and the entropy implies phonon
++# energies within 0.8% of it up to 298K [1]. Its mean squared displacement at
++# 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray
++# diffraction (B=0.57(4)Aa^2 [2], 1.2 standard deviations).
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# Absorption is taken as 1/v, which misses the resonance of Au-197 at 4.9eV:
++# measured total cross sections are 6 to 18% higher at 0.3 to 1eV, and 1.3
++# to 2 times higher at 1 to 3eV.
++#
++# References:
++#  [1]: J. W. Arblaster, "Thermodynamic Properties of Gold", J. Phase
++#       Equilib. Diffus. 37 (2016) 229,
++#       https://doi.org/10.1007/s11669-016-0449-z
++#  [2]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
++#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
++#       396, https://doi.org/10.1107/S0108767387011929
+ #
+ @CELL
+   cubic 4.07825
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index b366295..8c2b920 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 35 lines of output
++  -> 33 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

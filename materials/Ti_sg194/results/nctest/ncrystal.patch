@@ -1,0 +1,219 @@
+diff --git a/data/Ti_sg194.ncmat b/data/Ti_sg194.ncmat
+index 67db779..9baca18 100644
+--- a/data/Ti_sg194.ncmat
++++ b/data/Ti_sg194.ncmat
+@@ -1,18 +1,42 @@
+ NCMAT v8
+ #
+-# Titanium (hcp)
++# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008517.html
++# Under usual conditions this phase exists from 0 to 1166K.
++#
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008517
++#    https://www.crystallography.net/cod/9008517.html
++#    (also AMCSD entry 0011195)
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9016190.html
++#    https://www.crystallography.net/cod/9017383.html
++#    https://www.materialsproject.org/materials/mp-46
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 5 of:
+ #
+-#   "Lattice dynamics of hcp Ti",
+-#   C. Stassis, D. Arch, B. N. Harmon, and N. Wakabayashi
+-#   Phys. Rev. B 19, 181 - Published 1 January 1979
+-#   https://doi.org/10.1103/PhysRevB.19.181
++#    "Lattice dynamics of hcp Ti"
++#    C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi
++#    Phys. Rev. B 19 (1979) 181
++#    https://doi.org/10.1103/PhysRevB.19.181
++#
++# It is the frequency distribution of the force constants fitted there to
++# the phonon dispersion measured by neutron scattering at 295K. The phonons
++# of Ti stiffen on cooling, so the curve is somewhat soft at low
++# temperatures: at 100K its heat capacity (14.26J/(K mol)) almost equals Cp
++# of NIST-JANAF (14.33J/(K mol)), which also contains the electronic part.
++# Its mean squared displacement at 293K is 0.00668Aa^2 (B=0.527Aa^2).
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. No measured values were found, and they are taken as isotropic
++# (no uij).
+ #
+ @CELL
+   lengths 2.95 !! 4.686
+diff --git a/tests/scripts/inmemfilespy.log b/tests/scripts/inmemfilespy.log
+index 7a596c5..2606a67 100644
+--- a/tests/scripts/inmemfilespy.log
++++ b/tests/scripts/inmemfilespy.log
+@@ -77,19 +77,43 @@ NCMAT v2
+ =======> Ti_sg194.ncmat:
+ NCMAT v8
+ #
+-# Titanium (hcp)
++# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008517.html
++# Under usual conditions this phase exists from 0 to 1166K.
++#
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008517
++#    https://www.crystallography.net/cod/9008517.html
++#    (also AMCSD entry 0011195)
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9016190.html
++#    https://www.crystallography.net/cod/9017383.html
++#    https://www.materialsproject.org/materials/mp-46
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 5 of:
+ #
+-#   "Lattice dynamics of hcp Ti",
+-#   C. Stassis, D. Arch, B. N. Harmon, and N. Wakabayashi
+-#   Phys. Rev. B 19, 181 - Published 1 January 1979
+-#   https://doi.org/10.1103/PhysRevB.19.181
++#    "Lattice dynamics of hcp Ti"
++#    C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi
++#    Phys. Rev. B 19 (1979) 181
++#    https://doi.org/10.1103/PhysRevB.19.181
++#
++# It is the frequency distribution of the force constants fitted there to
++# the phonon dispersion measured by neutron scattering at 295K. The phonons
++# of Ti stiffen on cooling, so the curve is somewhat soft at low
++# temperatures: at 100K its heat capacity (14.26J/(K mol)) almost equals Cp
++# of NIST-JANAF (14.33J/(K mol)), which also contains the electronic part.
++# Its mean squared displacement at 293K is 0.00668Aa^2 (B=0.527Aa^2).
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. No measured values were found, and they are taken as isotropic
++# (no uij).
+ #
+ @CELL
+   lengths 2.95 !! 4.686
+diff --git a/tests/scripts/textdataenc.log b/tests/scripts/textdataenc.log
+index 78c8462..007ea21 100644
+--- a/tests/scripts/textdataenc.log
++++ b/tests/scripts/textdataenc.log
+@@ -6,19 +6,43 @@
+ === Printing line by line ===
+ NCMAT v8
+ #
+-# Titanium (hcp)
++# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008517.html
++# Under usual conditions this phase exists from 0 to 1166K.
++#
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008517
++#    https://www.crystallography.net/cod/9008517.html
++#    (also AMCSD entry 0011195)
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9016190.html
++#    https://www.crystallography.net/cod/9017383.html
++#    https://www.materialsproject.org/materials/mp-46
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 5 of:
+ #
+-#   "Lattice dynamics of hcp Ti",
+-#   C. Stassis, D. Arch, B. N. Harmon, and N. Wakabayashi
+-#   Phys. Rev. B 19, 181 - Published 1 January 1979
+-#   https://doi.org/10.1103/PhysRevB.19.181
++#    "Lattice dynamics of hcp Ti"
++#    C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi
++#    Phys. Rev. B 19 (1979) 181
++#    https://doi.org/10.1103/PhysRevB.19.181
++#
++# It is the frequency distribution of the force constants fitted there to
++# the phonon dispersion measured by neutron scattering at 295K. The phonons
++# of Ti stiffen on cooling, so the curve is somewhat soft at low
++# temperatures: at 100K its heat capacity (14.26J/(K mol)) almost equals Cp
++# of NIST-JANAF (14.33J/(K mol)), which also contains the electronic part.
++# Its mean squared displacement at 293K is 0.00668Aa^2 (B=0.527Aa^2).
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. No measured values were found, and they are taken as isotropic
++# (no uij).
+ #
+ @CELL
+   lengths 2.95 !! 4.686
+@@ -65,19 +89,43 @@ NCMAT v8
+ === Printing .rawData ===
+ NCMAT v8
+ #
+-# Titanium (hcp)
++# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008517.html
++# Under usual conditions this phase exists from 0 to 1166K.
++#
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York
++#     Hexagonal closest packed, hcp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008517
++#    https://www.crystallography.net/cod/9008517.html
++#    (also AMCSD entry 0011195)
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9016190.html
++#    https://www.crystallography.net/cod/9017383.html
++#    https://www.materialsproject.org/materials/mp-46
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 5 of:
+ #
+-#   "Lattice dynamics of hcp Ti",
+-#   C. Stassis, D. Arch, B. N. Harmon, and N. Wakabayashi
+-#   Phys. Rev. B 19, 181 - Published 1 January 1979
+-#   https://doi.org/10.1103/PhysRevB.19.181
++#    "Lattice dynamics of hcp Ti"
++#    C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi
++#    Phys. Rev. B 19 (1979) 181
++#    https://doi.org/10.1103/PhysRevB.19.181
++#
++# It is the frequency distribution of the force constants fitted there to
++# the phonon dispersion measured by neutron scattering at 295K. The phonons
++# of Ti stiffen on cooling, so the curve is somewhat soft at low
++# temperatures: at 100K its heat capacity (14.26J/(K mol)) almost equals Cp
++# of NIST-JANAF (14.33J/(K mol)), which also contains the electronic part.
++# Its mean squared displacement at 293K is 0.00668Aa^2 (B=0.527Aa^2).
++#
++# The site (-6m2) allows different displacements in the basal plane and
++# along c. No measured values were found, and they are taken as isotropic
++# (no uij).
+ #
+ @CELL
+   lengths 2.95 !! 4.686

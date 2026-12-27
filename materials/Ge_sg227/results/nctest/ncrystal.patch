@@ -1,0 +1,66 @@
+diff --git a/data/Ge_sg227.ncmat b/data/Ge_sg227.ncmat
+index 1a99f69..8f492c4 100644
+--- a/data/Ge_sg227.ncmat
++++ b/data/Ge_sg227.ncmat
+@@ -1,18 +1,52 @@
+ NCMAT v8
+ #
+-# Germanium (Ge)
++# Germanium (Ge, diamond, cubic, SG-227 / Fd-3m)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011245 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008567.html
++# Under usual conditions this phase exists from 0 to 1211K.
+ #
+-# The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008567
++#    https://www.crystallography.net/cod/9008567.html
++#
++# That entry (AMCSD 0011245) has a=5.65735Aa, within 0.01% of precision
++# measurements at 298K (the first three entries below). The site is written
++# as (0,0,1/2), equivalent to (0,0,0) of the entry.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9011050.html
++#    https://www.crystallography.net/cod/9011629.html
++#    https://www.crystallography.net/cod/9011999.html
++#    https://www.materialsproject.org/materials/mp-32
++#
++# The VDOS curve was digitised by T. Kittelmann with the engauge digitizer
+ # software from Figure 3 of:
+ #
+-#   "Phonon Density of States in Germanium at 80 K Measured by Neutron Spectrometry"
+-#   G. Nelin and G. Nilsson
+-#   Phys. Rev. B 5, 3151 - Published 15 April 1972
+-#   https://doi.org/10.1103/PhysRevB.5.3151
++#    "Phonon Density of States in Germanium at 80 K Measured by Neutron
++#     Spectrometry"
++#    G. Nelin and G. Nilsson
++#    Phys. Rev. B 5 (1972) 3151
++#    DOI: https://dx.doi.org/10.1103/PhysRevB.5.3151
++#
++# The curve, measured at 80K, is used at all temperatures. Its mean squared
++# displacement (msd) at 293K, 0.00692Aa^2, is 4% below the measured
++# 0.00722(13)Aa^2 (B=0.57(1)Aa^2, N. M. Butt et al., Acta Cryst. A44 (1988)
++# 396, https://doi.org/10.1107/S0108767387011929), and its entropy at 298K
++# implies phonon energies 1.1% higher than the measured one (P. Flubacher,
++# A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273,
++# https://doi.org/10.1080/14786435908233340). The phonons of the Materials
++# Project (mp-32) are softer: msd 0.00840Aa^2 at 293K, 16% above the
++# measured one.
++#
++# Above 1eV the scattering cross section, 8.37b, is 1.9% below the measured
++# free atom value of 8.53(2)b (L. Koester, K. Knopf and W. Waschkowski,
++# Z. Phys. A 327 (1987) 129). About 1% of this is from neutron-electron
++# scattering, which NCrystal leaves out.
++#
++# The site is cubic (-43m), so its displacements are isotropic (no uij).
+ #
+ @CELL
+   cubic 5.65735

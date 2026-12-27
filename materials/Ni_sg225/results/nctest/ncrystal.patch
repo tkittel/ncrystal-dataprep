@@ -1,0 +1,67 @@
+diff --git a/data/Ni_sg225.ncmat b/data/Ni_sg225.ncmat
+index a84ac5b..c8b5abf 100644
+--- a/data/Ni_sg225.ncmat
++++ b/data/Ni_sg225.ncmat
+@@ -1,22 +1,53 @@
+ NCMAT v8
+ #
+-# Nickel (fcc)
++# Nickel (Ni, fcc, cubic, SG-225 / Fm-3m)
+ #
+-# Crystal structure was converted from the cif file of the entry 0011153 in the AMCSD.
+-# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
+-#                       https://www.crystallography.net/cod/9008476.html
++# Under usual conditions this phase exists from 0 to 1728K. It is
++# ferromagnetic below 631K: magnetic scattering is not included.
+ #
+-# Cross sections were validated against measurements by R.G.Allen, et al. (1954,
+-# EXFOR id 11762002) and H.Palevsky (1954, EXFOR id 11355002).
++# Structure converted from:
++#
++#    "Second edition. Interscience Publishers, New York, New York, Cubic
++#     closest packed, ccp, structure"
++#    Wyckoff R W G (1963)
++#    Crystallography Open Database entry 9008476
++#    https://www.crystallography.net/cod/9008476.html
++#
++# That entry (also AMCSD 0011153) has a=3.52387Aa. Entry 9012427 (Jette and
++# Foote 1935) has 3.5168kX (3.5239Aa) at 25C.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9012427.html
++#    https://www.crystallography.net/cod/9013024.html
++#    https://www.materialsproject.org/materials/mp-23
+ #
+ # The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
+ # software from Figure 4 of:
+ #
+-#    "Neutron scattering measurements of phonons in nickel at elevated temperatures"
+-#    M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin, and B. Fultz
+-#    Phys. Rev. B 75, 104301 - Published 9 March 2007
++#    "Neutron scattering measurements of phonons in nickel at elevated
++#     temperatures"
++#    M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz
++#    Phys. Rev. B 75 (2007) 104301
+ #    https://doi.org/10.1103/PhysRevB.75.104301
+ #
++# a phonon density of states measured by inelastic neutron scattering (the
++# figure has curves from 10 to 1275K, the one used is not known). The curve
++# is too soft: its mean squared displacement at 293K, 0.00515Aa^2, is 10%
++# above the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]), and its
++# harmonic heat capacity at 100K is 3.7% above that of NIST-JANAF (table
++# Ni-001) less the electronic part. With its energies scaled by 1.05 to fit
++# the measured displacement, Bragg cross sections at 293K would be 3.2% higher
++# at 1Aa wavelength and 1.1% at 2Aa, and total cross sections change by at
++# most 0.3%.
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++# References:
++#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
++#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
++#       396, https://doi.org/10.1107/S0108767387011929
++#
+ @CELL
+   cubic 3.52387
+ @SPACEGROUP
