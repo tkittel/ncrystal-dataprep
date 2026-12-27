@@ -149,7 +149,11 @@ the file is, and by the effect of anisotropic `uij`):
   - W and Zr: VDOS both digitised from Crocombette et al. 2015, and both
     too soft (W msd 21% above Butt et al. 1988). Perhaps the axis
     calibration.
-- Tools: `digitise` should take non-JPEG images and a target colour. The entropy panel of
+- Tools: `digitise` should take non-JPEG images and a target colour.
+  `compare.exfor` should read EXFOR tables with EN-MIN and EN-MAX
+  columns (Th_sg225 has its own reader). In a datalib clone, `ncdatalibtool
+  fetch` does not refresh codes.json after a checkout unless the cached
+  EXFOR files are removed, and literature ids can not have hyphens. The entropy panel of
   `compare.plot_thermo` is only valid at high temperature.
 - Proposals for ncrystal-datalib (in `proposals/`): heat capacity plots
   and VDOS comparison plots.
