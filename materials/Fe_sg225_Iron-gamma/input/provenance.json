@@ -1,9 +1,48 @@
 {
+ "Fe_sg225_Iron-gamma.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9012706.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Basinski, Hume-Rothery and Sutton 1955, 1189K",
+  "origin": "Crystallography Open Database entry 9012706",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012706.html"
+ },
+ "cod_9012714.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Basinski, Hume-Rothery and Sutton 1955, 1661K",
+  "origin": "Crystallography Open Database entry 9012714",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9012714.html"
+ },
+ "janaf_Fe-005.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of gamma-Fe",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Fe-005.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of Fe_sg225_Iron-gamma.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-150"
+ },
+ "mp-150.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-150",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-150"
  }

@@ -1,0 +1,10 @@
+stdlib = [ "Fe_sg225_Iron-gamma.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 65
+changelog = """Fe_sg225_Iron-gamma.ncmat: header updated (title with cubic and \
+space group, phase range 1184 to 1665K with a note that the cell and VDOS \
+are those of pure gamma-iron at high temperature while NCrystal defaults to \
+293.15K, the formula of the cell with its range, Materials Project entry \
+mp-150, the VDOS reference with its DOI address and the temperature of the \
+measurement). Data unchanged."""

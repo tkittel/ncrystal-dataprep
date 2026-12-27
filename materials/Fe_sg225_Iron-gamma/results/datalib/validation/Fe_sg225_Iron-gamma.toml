@@ -1,0 +1,14 @@
+summary = """
+Pure gamma-iron (austenite) in its fcc structure, which at atmospheric pressure exists only from 1184 to 1665K (NIST-JANAF). The lattice parameter, a=3.658Aa, is that at 1300K by the formula of Seki and Nagata (2005), and the VDOS comes from force constants fitted to phonons measured at 1428K (Zarestky and Stassis 1987). The site is cubic, so displacements are isotropic.
+
+NCrystal uses 293.15K unless a temperature is given, where pure gamma-iron does not exist: the mean squared displacement is then 0.0071Aa^2 instead of 0.0304Aa^2 at 1300K. For pure gamma-iron give a temperature in its range. For austenitic steels at room temperature the cell would be about 2% smaller (3.576Aa by the formula extrapolated to 293K, real steels depend on their composition). No measured displacements, total cross sections or phonon spectra of gamma-iron were found to test the file. Magnetic scattering is not included.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Fe_sg225_Iron-gamma.ncmat: no measurements to compare with.
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of gamma-iron was found: the spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from force constants fitted to phonons measured at 1428 K (Zarestky and Stassis 1987). No total cross sections or displacements of gamma-iron were found either."

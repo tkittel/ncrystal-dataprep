@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Fe_sg225_Iron-gamma.ncmat has its cell for 1300 K and a VDOS measured above 1184 K (pure gamma-Fe exists from 1184 to 1665 K), but the default temperature of 293.15 K. Should it get \"@TEMPERATURE default 1300\" (msd 0.0304 Aa^2 instead of 0.0071), or keep 293.15 K for users who take it for austenitic steels at room temperature?"
+  "Fe_sg225_Iron-gamma.ncmat has its cell for 1300K (formula of Seki and Nagata 2005) and a VDOS from phonons measured at 1428K, while pure gamma-Fe exists only from 1184 to 1665K, but NCrystal uses 293.15K unless told otherwise. The header of results/ says so (msd 0.0071 Aa^2 at 293.15K, 0.0304 at 1300K), and the data are unchanged. Proposed: add \"@TEMPERATURE default 1300\" in a later pass (physics change: msd and Bragg intensities at the default temperature, nctest), as pure gamma-Fe only exists hot and the cell is that at 1300K. Against: users who take the file for austenitic steels at room temperature would silently get 1300K dynamics (with a cell 2.2% too large for 293K in any case). Add the default temperature, or keep 293.15K with the note?"
  ]
 }
