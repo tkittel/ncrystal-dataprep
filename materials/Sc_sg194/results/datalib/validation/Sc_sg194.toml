@@ -1,0 +1,50 @@
+summary = """
+Scandium in its hcp structure, stable from 0 to 1610K, with the cell of Spedding et al. 1956 (COD 9010985, a=3.309Aa, c=5.2733Aa). The neutron single-crystal cell of Saw et al. 1983 and Materials Project mp-67 agree.
+
+The VDOS of Landolt-Boernstein (295K, from the dispersion measured by Wakabayashi et al. 1971) gives a mean squared displacement at 300K (B=0.75Aa^2) 10% above the neutron value of Saw et al. 1983 (0.68(2)Aa^2) and, at 295K, 2% above the X-ray value recommended by Gopi Krishna and Sirdeshmukh 1998 (0.72(1)Aa^2). Saw et al. found displacements 13% larger along c than in the plane, the X-ray study 1%. The site is taken as isotropic, which changes cross sections by under 0.05%. Total cross sections agree with Wilson 1967 within 2% from 0.02 to 6eV.
+"""
+summary_ncrystal = "4.4.7"
+
+
+# Validation of Sc_sg194.ncmat against measured total cross sections and
+# Debye-Waller factors.
+
+[[plot]]
+kind = "total_xs"
+cfg = [""]
+comment = "Wilson 1967 agrees within 2% from 0.02 to 2.5 eV and is 1 to 2% below from 2.5 to 6 eV, where interference with the resonances of Sc, which NCrystal does not describe, sets in. Dilg and Mannhart 1974 measured at micro-eV energies, where absorption dominates: within 3%. Koester et al. 1993 (5 to 6% below at 1.26 and 5.19 eV) used metal with 3.3 wt% W and 2.2 wt% Ta from the containers, and Pattenden 1955 (shown on request, per Sc atom from Sc2O3 powder, below 0.13 eV with the Bragg edges of the oxide) is from 3% below to 11% above at 0.02 to 6 eV."
+xmin = 1e-05
+xmax = 10
+
+[[plot.data]]
+exfor = "10488003"
+
+[[plot.data]]
+exfor = "20965002"
+
+[[plot.data]]
+exfor = "22241010"
+
+[[plot.data]]
+exfor = "21280002"
+extra = true
+
+[[plot.data]]
+exfor = "21280003"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Room temperature Debye-Waller factors: Saw et al. 1983 measured B = 0.68(2) Aa^2 by neutron diffraction on a single crystal (in the basal plane 0.0083(2) Aa^2, along c 0.0094(3) Aa^2), Gopi Krishna and Sirdeshmukh 1998 recommend B = 0.72(1) Aa^2 from X-ray diffraction. Sc_sg194.ncmat is 10% above the first and 2% above the second. Phonon energies about 5% higher would match the neutron value."
+xmin = 5
+xmax = 1610
+
+[[plot.data]]
+literature = "saw1983_sc"
+element = "Sc"
+
+[[plot.data]]
+literature = "gopikrishna1998_sc"
+element = "Sc"

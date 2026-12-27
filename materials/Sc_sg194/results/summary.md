@@ -1,0 +1,3 @@
+Scandium in its hcp structure, stable from 0 to 1610K, with the cell of Spedding et al. 1956 (COD 9010985, a=3.309Aa, c=5.2733Aa). The neutron single-crystal cell of Saw et al. 1983 and Materials Project mp-67 agree.
+
+The VDOS of Landolt-Boernstein (295K, from the dispersion measured by Wakabayashi et al. 1971) gives a mean squared displacement at 300K (B=0.75Aa^2) 10% above the neutron value of Saw et al. 1983 (0.68(2)Aa^2) and, at 295K, 2% above the X-ray value recommended by Gopi Krishna and Sirdeshmukh 1998 (0.72(1)Aa^2). Saw et al. found displacements 13% larger along c than in the plane, the X-ray study 1%. The site is taken as isotropic, which changes cross sections by under 0.05%. Total cross sections agree with Wilson 1967 within 2% from 0.02 to 6eV.

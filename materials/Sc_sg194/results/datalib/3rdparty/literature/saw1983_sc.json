@@ -1,0 +1,20 @@
+{
+ "id": "saw1983_sc",
+ "reference": {
+  "authors": ["C.K.Saw", "B.J.Beaudry", "C.Stassis"],
+  "title": "Location of deuterium in alpha-scandium",
+  "publication": "Physical Review B 27 (1983) 7013-7017",
+  "year": 1983,
+  "doi": "10.1103/PhysRevB.27.7013"
+ },
+ "origin": "Isotropic Debye-Waller factor B of pure scandium at room temperature (300 K in the figures of the publication), measured by neutron diffraction on a single crystal (40 reflexions), from Table II of the publication. The mean squared displacements there are 0.0083(2) Aa^2 in the basal plane and 0.0094(3) Aa^2 along c.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [300],
+   "b_AA2": [0.68],
+   "b_err_AA2": [0.02]
+  }
+ ]
+}
