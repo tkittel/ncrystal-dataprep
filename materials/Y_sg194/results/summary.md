@@ -1,0 +1,3 @@
+Yttrium in its hcp structure, stable from 0 to 1751K, with the cell of Spedding et al. 1956 (COD 9010984, a=3.6474Aa, c=5.7306Aa). Materials Project mp-112 gives the same structure.
+
+The VDOS of Landolt-Boernstein (295K, from the dispersion measured by Sinha et al. 1970) gives a mean squared displacement at 295K (B=0.88Aa^2) 8% above the X-ray value recommended by Gopi Krishna and Sirdeshmukh 1998 (0.82(2)Aa^2). Their displacements along c are 4% smaller than in the plane, so the site is taken as isotropic (cross sections change by under 0.05%). Total cross sections agree within 1% (median) from 4meV to 1eV (Rustad et al. 1954, Schmunk et al. 1960).

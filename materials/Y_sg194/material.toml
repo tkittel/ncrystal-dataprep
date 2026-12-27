@@ -1,0 +1,9 @@
+stdlib = [ "Y_sg194.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 60
+changelog = """Y_sg194.ncmat: header updated (phase range, structure \
+credited to Spedding et al. 1956, which Wyckoff 1963 reproduces, compatible \
+structures with addresses incl. Materials Project mp-112, section of \
+Landolt-Boernstein of the VDOS, msd against measured values, note on \
+isotropic displacements). Data unchanged."""
