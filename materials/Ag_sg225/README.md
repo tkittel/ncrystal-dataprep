@@ -51,8 +51,8 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 - G. T. Furukawa, W. G. Saba and M. L. Reilly, NSRDS-NBS 18 (1968),
   https://doi.org/10.6028/NBS.NSRDS.18: selected Cp and S of silver from 1
   to 300K (Table 4, 18 rows typed into `scripts/plots.py`, checked against
-  the page), electronic coefficient gamma=0.645(7) mJ/(K^2 mol) (section
-  4.2). An evaluation of the calorimetry in the literature.
+  the page), selected electronic coefficient gamma=0.650(5) mJ/(K^2 mol)
+  (Fig. 3). An evaluation of the calorimetry in the literature.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, https://doi.org/10.1107/S0108767387011929: recommended
   B=0.79(2) Aa^2 at 293K (Table 1).
@@ -82,7 +82,7 @@ Against Furukawa et al. (electronic part removed):
 
 | T [K] | 5 | 10 | 20 | 30 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T)-1 | +28.9% | +31.0% | +31.4% | +22.4% | +10.8% | +3.0% | -1.2% | -3.0% |
+| Cv/(Cp-gamma T)-1 | +29.1% | +31.0% | +31.4% | +22.4% | +10.8% | +3.0% | -1.2% | -3.0% |
 | phonon energies from entropy | +0.0% | +0.1% | +0.7% | +2.0% | +4.5% | +7.2% | +7.6% | +6.8% |
 
 A harmonic Cv above the measured Cp is wrong, and it is so up to 150K.

@@ -41,10 +41,10 @@ mass = 107.87
 
 # G. T. Furukawa, W. G. Saba and M. L. Reilly, NSRDS-NBS 18 (1968), Table 4
 # (selected values of Cp and S of Ag, J/(K mol), rows chosen here, checked
-# against the page), and the electronic heat capacity coefficient adopted
-# in section 4.2 (0.645(7) mJ/(K^2 mol)).
-furukawa = { 'doi' : '10.6028/NBS.NSRDS.18', 'gamma' : 0.645e-3,
-             'gamma_err' : 0.007e-3 }
+# against the page), and the selected electronic heat capacity coefficient
+# of their Fig. 3 (0.650(5) mJ/(K^2 mol)).
+furukawa = { 'doi' : '10.6028/NBS.NSRDS.18', 'gamma' : 0.650e-3,
+             'gamma_err' : 0.005e-3 }
 furukawa_T = [ 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 120,
                150, 200, 250, 298.15 ]
 furukawa_cp = [ 0.0243, 0.183, 0.670, 1.647, 3.066, 4.774, 8.419, 11.66,
@@ -217,7 +217,7 @@ xmax = 300
 
 [[plot.data]]
 literature = "furukawa1968_ag"
-gamma = [6.38e-04, 6.52e-04]
+gamma = [6.45e-04, 6.55e-04]
 gamma_reference = "10.6028/NBS.NSRDS.18"
 
 [[plot]]
@@ -230,7 +230,7 @@ xmax = 300
 
 [[plot.data]]
 literature = "furukawa1968_ag_entropy"
-gamma = [6.38e-04, 6.52e-04]
+gamma = [6.45e-04, 6.55e-04]
 gamma_reference = "10.6028/NBS.NSRDS.18"
 
 [[plot]]
@@ -294,10 +294,10 @@ def datalib():
                 ' and gold from 0 to 300 K', 'NSRDS-NBS 18 (1968)', 1968,
                 furukawa['doi'] )
     origin = ( ' of silver from 5 to 298.15 K, selected values of Table 4 of'
-               ' the publication (rows chosen in ncrystal-dataprep), from'
+               ' the publication (a selection of its rows), from'
                ' its critical analysis of the calorimetry in the literature,'
-               ' including the electronic part (gamma = 0.645(7) mJ/(K^2'
-               ' mol), section 4.2 there). An evaluation, so shown as'
+               ' including the electronic part (gamma = 0.650(5) mJ/(K^2'
+               ' mol), Fig. 3 there). An evaluation, so shown as'
                ' calculated.' )
     compare.export_literature(
         'furukawa1968_ag', fref, 'Heat capacity Cp' + origin,
