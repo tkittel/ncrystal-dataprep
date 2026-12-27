@@ -44,8 +44,10 @@ the file is, and by the effect of anisotropic `uij`):
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
   are in.
-- NCrystal patches: 080100 (app_fillhkl without space group, with uij) and
-  080300 (latticecells with occupancies), both discussed. A third, for the
+- NCrystal patches: 080100 (app_fillhkl without space group, with uij),
+  080200 (uij errors name the site, a space group not fitting the uij is
+  BadInput) and 080300 (latticecells with occupancies), all discussed. A
+  fourth, for the
   sabcache test (Al2O3 with uij), is held: in its agreed form it would
   fail the test stages before the Al2O3 data file.
 - To do (tools): NCrystal gets heat capacity from a VDOS (`VDOSEval`) and
