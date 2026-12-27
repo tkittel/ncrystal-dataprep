@@ -124,6 +124,7 @@ def changelog_patch( mats ):
         ( paths.ncsrc / _changelog ).unlink()
 
 BRANCH = 'tk_dataprep_incoming' # the delivery branch, named only here
+DATALIB_REPO = 'https://github.com/tkittel/ncrystal-datalib'
 _website = '.github/workflows/website.yml'
 _sizes = 'devel/pypath/ncdatalib/repochecks.py'
 _tmpmsg = """TEMPORARY, never adopt: no website CI on this branch
@@ -266,7 +267,7 @@ def deliver( datalib, push = False, trailer = None ):
         raise SystemExit( 'No NCrystal patch and no material signed off by'
                           ' the maintainer: nothing to deliver' )
     _check_discussed()
-    keys = nctest.current_keys()
+    keys = nctest.current_keys( fetch = True )
     patches = { m.name : _material_patch( m, keys[m.name] ) for m in mats }
     _dl( datalib, 'checkout', '-q', '-B', BRANCH, 'origin/main' )
     _dl( datalib, 'rm', '-q', _website )

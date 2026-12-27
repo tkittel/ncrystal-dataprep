@@ -59,19 +59,20 @@ alone is used by about 50). The standard library is adopted into NCrystal
 in one go, once all of it is done, but each material patch carries the
 reference log updates its data files cause, so that it is complete and its
 diffs can be reviewed on their own. `ncdataprep nctest` makes them: in a
-worktree of NCrystal (`build/nctest/`) it applies our `08` patches and the
-CHANGELOG patch of the signed-off materials, then the data files of each
-material with a `patchid` (with its `09NNNx-` patches), the signed-off ones first, each group in order
-of `patchid` (so the delivered tree is one of the tested stages). It
-excludes them from `tests/scripts/refnc4d4.py` (the test of unchanged
-physics since 4.4.6) if the physics changes, runs all tests, and copies
-the output of each test whose log differs over its reference log.
-The result (data, exclusion and logs, as a diff on top of the earlier
-materials) goes to `results/nctest/` of the material.
-Read the log changes and understand them before a material is signed off:
-they must follow from the data change. Tests failing in other ways need
-fixing first. Results of a material are only redone when its inputs (or
-those of an earlier one) change.
+worktree of NCrystal (`build/nctest/`) it applies the NCrystal patches on
+main of ncrystal-datalib which are not ours (as they come first there),
+our `08` patches and the CHANGELOG patch of the signed-off materials, then
+the data files of each material with a `patchid` (with its `09NNNx-`
+patches), the signed-off ones first, each group in order of `patchid` (so
+the delivered tree is one of the tested stages). It excludes them from
+`tests/scripts/refnc4d4.py` (the test of unchanged physics since 4.4.6) if
+the physics changes, runs all tests, and copies the output of each test
+whose log differs over its reference log. The result (data, exclusion and
+logs, as a diff on top of the earlier materials) goes to `results/nctest/`
+of the material. Read the log changes and understand them before a
+material is signed off: they must follow from the data change. Tests
+failing in other ways need fixing first. Results of a material are only
+redone when its inputs (or those of an earlier one) change.
 
 `material.toml` of a material with a changed data file has `patchid`,
 `changelog` (one entry for the CHANGELOG of NCrystal) and, if the physics

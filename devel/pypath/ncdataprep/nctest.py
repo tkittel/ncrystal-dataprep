@@ -38,9 +38,29 @@ _res = ( 'devel/simplebuild/simplebuild_cache/cache_cfg_reldbg/bld_reldbg/'
 _ref = 'devel/simplebuild/simplebuild_cache/cache_cfg_reldbg/install_reldbg/'\
        'tests/testref'
 
-def _git( *args ):
-    return subprocess.run( [ 'git', '-C', str( _wt ), *args ], check = True,
+def _git( *args, cwd = _wt ):
+    return subprocess.run( [ 'git', '-C', str( cwd ), *args ], check = True,
                            capture_output = True, text = True ).stdout
+
+_dlgit = paths.build / 'datalib.git'
+
+def datalib_patches( fetch = False ):
+    # The NCrystal patches on main of ncrystal-datalib which are not ours
+    # (applied before ours there, so also here), as (name, text), from a
+    # copy of main updated with fetch=True (by nctest and deliver).
+    if fetch:
+        if not _dlgit.is_dir():
+            subprocess.run( [ 'git', 'init', '-q', '--bare', str( _dlgit ) ],
+                            check = True )
+        _git( 'fetch', '-q', deliver.DATALIB_REPO, '+main:refs/heads/main',
+              cwd = _dlgit )
+    if not _dlgit.is_dir():
+        raise SystemExit( 'run "ncdataprep nctest" first' )
+    d = 'wasm/patches/'
+    names = _git( 'ls-tree', '--name-only', 'main', d, cwd = _dlgit ).split()
+    return [ ( n[len(d):], _git( 'show', f'main:{n}', cwd = _dlgit ) )
+             for n in names if n.endswith( '.patch' )
+             and not n[len(d):].startswith( ( '08', '09' ) ) ]
 
 def _apply( text ):
     subprocess.run( [ 'git', '-C', str( _wt ), 'apply', '--index', '-' ],
@@ -108,10 +128,13 @@ def _run_tests():
             logs.append( d.name )
     return logs, bad
 
-def _key( commit, upto ):
-    # What the results of a material depend on: NCrystal, our patches, the
-    # data files of the materials up to and including it.
+def _key( commit, dlpatches, upto ):
+    # What the results of a material depend on: NCrystal, the patches of
+    # ncrystal-datalib and ours, the data files of the materials up to and
+    # including it.
     h = hashlib.sha256( commit.encode() )
+    for n, t in dlpatches:
+        h.update( n.encode() + t.encode() )
     for p in ncsetup.patch_files():
         h.update( p.read_bytes() )
     for m in upto:
@@ -132,10 +155,12 @@ def stored( m ):
     d['patch'] = ( result_dir( m ) / 'ncrystal.patch' ).read_text()
     return d
 
-def current_keys():
+def current_keys( fetch = False ):
     commit = ncsetup.state()['commit']
+    dlp = datalib_patches( fetch ) if fetch or _dlgit.is_dir() else []
     mats = deliver.tested()
-    return { m.name : _key( commit, mats[:i+1] ) for i, m in enumerate( mats ) }
+    return { m.name : _key( commit, dlp, mats[:i+1] )
+             for i, m in enumerate( mats ) }
 
 def run( force = False ):
     # Tests the data files of all materials with a patchid, in the order of
@@ -144,13 +169,15 @@ def run( force = False ):
     # (skipped if its key is unchanged, unless force).
     commit = ncsetup.state()['commit']
     mats = deliver.tested()
-    keys = current_keys()
+    keys = current_keys( fetch = True )
     todo = [ m for m in mats if force or ( stored( m ) or {} ).get( 'key' )
              != keys[m.name] ]
     if not todo:
         print( 'All NCrystal test results are up to date' )
         return
     _setup_worktree( commit )
+    for _n, t in datalib_patches():
+        _apply( t )
     for p in ncsetup.base_patches():
         _apply( p.read_text() )
     signed = [ m for m in mats if m.signed_off ]
