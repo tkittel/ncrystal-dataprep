@@ -47,11 +47,16 @@ gamma = 1.265e-3
 gamma_range = ( 1.224e-3, 1.360e-3 )
 alcock = '10.1063/1.555935'
 # Measured Debye-Waller factors B (Aa^2) at T (K): P. D. Pathak and R. J.
-# Desai, phys. stat. sol. (a) 64 (1981) 741, Table 2 (300 K, X-ray, B equal
-# along a and c, accuracy stated as 1 to 2%), and N. Gopi Krishna and D. B.
-# Sirdeshmukh, Acta Cryst. A54 (1998) 513, Table 1 (recommended values at
-# 295(3) K: B_a 1.34, B_c 1.58, mean 1.42, no uncertainties).
-pathak = ( 300, 1.278 )
+# Desai, phys. stat. sol. (a) 64 (1981) 741, Table 2 (X-ray, B along a and
+# c and their mean (2 B_a + B_c)/3, accuracy stated as 1 to 2%, checked
+# against the page), and N. Gopi Krishna and D. B. Sirdeshmukh, Acta Cryst.
+# A54 (1998) 513, Table 1 (recommended values at 295(3) K: B_a 1.34, B_c
+# 1.58, mean 1.42, no uncertainties).
+pathak_T = [ 300, 400, 500, 600, 700, 800, 900 ]
+pathak_Ba = [ 1.278, 1.769, 2.379, 3.122, 3.905, 4.832, 5.949 ]
+pathak_Bc = [ 1.278, 1.782, 2.396, 3.137, 3.939, 4.895, 6.113 ]
+pathak_B = [ 1.278, 1.773, 2.385, 3.127, 3.916, 4.853, 6.004 ]
+pathak = ( pathak_T[0], pathak_B[0] )
 krishna = { 'T' : 295, 'Ba' : 1.34, 'Bc' : 1.58, 'B' : 1.42 }
 # V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441, Table 1 (Mg:
 # M, nu_m THz, T_m K, f_-2, f_2), fitted to the model spectrum of Young and
@@ -147,9 +152,14 @@ def plot_msd( plt ):
     ax.plot( tm, [ v['msd'] for v in d['temperatures'].values() ], 's',
              ms = 4, mfc = 'none', color = 'C2',
              label = f'Materials Project mp-{mpid} (phonopy)' )
-    ax.errorbar( [ pathak[0] ], [ pathak[1] / b ], [ 0.02 * pathak[1] / b ],
-                 fmt = 'o', ms = 4, color = 'k', capsize = 3,
-                 label = compare.measured( 'Pathak and Desai 1981' ) )
+    Bp = np.asarray( pathak_B )
+    ax.errorbar( pathak_T, Bp / b, 0.02 * Bp / b, fmt = 'o', ms = 4,
+                 color = 'k', capsize = 3, label = compare.measured(
+                     'Pathak and Desai 1981, (2 B_a + B_c)/3' ) )
+    for v, mk, w in ( ( pathak_Ba, '<', 'a' ), ( pathak_Bc, '^', 'c' ) ):
+        ax.plot( pathak_T, np.asarray( v ) / b, mk, ms = 3, color = 'k',
+                 mfc = 'none', label = compare.measured(
+                     f'Pathak and Desai 1981, along {w}' ) )
     ax.plot( [ krishna['T'] ], [ krishna['B'] / b ], 'D', ms = 4,
              color = 'k', mfc = 'none', label = compare.measured(
                  'recommended by Gopi Krishna and Sirdeshmukh 1998' ) )
@@ -166,6 +176,12 @@ def plot_msd( plt ):
         print( f'B at {t}K: file {bf:.4f}, {src} {bm}, file/measured-1 '
                f'{bf / bm - 1:+.1%}, Sears and Shelley {sears_b( t ):.4f}'
                f' Aa^2' )
+    print( 'B of the file over Pathak and Desai (mean, along a, along c) at',
+           ', '.join( f'{t}K {b * msd_at( data_file(), t ) / x:.3f} '
+                      f'{b * msd_at( data_file(), t ) / y:.3f} '
+                      f'{b * msd_at( data_file(), t ) / z:.3f}'
+                      for t, x, y, z in zip( pathak_T, pathak_B, pathak_Ba,
+                                             pathak_Bc, strict = True ) ) )
     for t, v in d['temperatures'].items():
         print( f'mp-{mpid} at {t}K: msd {v["msd"]:.5f}, U_plane '
                f'{v["U_plane"]:.5f}, U_c {v["U_c"]:.5f} Aa^2, anisotropy '
@@ -368,11 +384,16 @@ gamma_reference = "10.1063/1.555935"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "X-ray Debye-Waller factors near room temperature: Pathak and \
-Desai 1981 give B = 1.278 Aa^2 at 300 K, equal along a and c, 2% above \
-Mg_sg194.ncmat. Gopi Krishna and Sirdeshmukh 1998 recommend B = 1.42 Aa^2 \
-at 295 K (1.34 along a, 1.58 along c), 15% above. The heat capacity at 100 K \
-leaves little room for a softer phonon spectrum."
+comment = "X-ray Debye-Waller factors. Pathak and Desai 1981 give B = 1.278 \
+Aa^2 at 300 K, equal along a and c, 2% above Mg_sg194.ncmat. Gopi Krishna \
+and Sirdeshmukh 1998 recommend B = 1.42 Aa^2 at 295 K (1.34 along a, 1.58 \
+along c), 15% above. The heat capacity at 100 K leaves little room for a \
+softer phonon spectrum. On heating, B/T of Pathak and Desai rises by 57% \
+from 300 to 900 K (B along c 3% above B along a at 900 K), while a harmonic \
+crystal keeps it nearly constant. Mg_sg194.ncmat uses the phonons of 290 K \
+and the cell of room temperature at all temperatures, so it can not follow \
+this softening and expansion: its B is 7% below theirs at 400 K, 22% at 600 \
+K and 39% at 900 K."
 xmin = 5
 xmax = 923
 
@@ -406,13 +427,14 @@ def datalib():
                               'magnesium', 'physica status solidi (a) 64 '
                               '(1981) 741-745', 1981,
                               '10.1002/pssa.2210640240' ),
-        'Debye-Waller factor B of magnesium at 300 K, measured by X-ray '
-        'diffraction (300 and 600 reflexions), from Table 2 of the '
-        'publication, where B along a and along c are equal at 300 K. The '
-        'uncertainty is the accuracy stated there (1 to 2%). The table goes '
-        'on to 900 K.', 'debye_waller_b',
-        [ { 'temperatures_K' : [ pathak[0] ], 'b_AA2' : [ pathak[1] ],
-            'b_err_AA2' : [ round( 0.02 * pathak[1], 3 ) ] } ] )
+        'Debye-Waller factor B of magnesium from 300 to 900 K, measured by'
+        ' X-ray diffraction (300 and 600 reflexions), the mean (2 B_a +'
+        ' B_c)/3 of Table 2 of the publication. B along a and along c are'
+        ' equal at 300 K, and B along c is 3% larger at 900 K. The'
+        ' uncertainty is 2%, the upper end of the accuracy stated there (1'
+        ' to 2%).', 'debye_waller_b',
+        [ { 'temperatures_K' : pathak_T, 'b_AA2' : pathak_B,
+            'b_err_AA2' : [ round( 0.02 * x, 3 ) for x in pathak_B ] } ] )
     compare.export_literature(
         'gopikrishna1998_mg', ref( [ 'N.Gopi Krishna', 'D.B.Sirdeshmukh' ],
                                    'Compilation of temperature factors of '

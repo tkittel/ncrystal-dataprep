@@ -7,14 +7,14 @@
   "year": 1981,
   "doi": "10.1002/pssa.2210640240"
  },
- "origin": "Debye-Waller factor B of magnesium at 300 K, measured by X-ray diffraction (300 and 600 reflexions), from Table 2 of the publication, where B along a and along c are equal at 300 K. The uncertainty is the accuracy stated there (1 to 2%). The table goes on to 900 K.",
+ "origin": "Debye-Waller factor B of magnesium from 300 to 900 K, measured by X-ray diffraction (300 and 600 reflexions), the mean (2 B_a + B_c)/3 of Table 2 of the publication. B along a and along c are equal at 300 K, and B along c is 3% larger at 900 K. The uncertainty is 2%, the upper end of the accuracy stated there (1 to 2%).",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [
   {
-   "temperatures_K": [300],
-   "b_AA2": [1.278],
-   "b_err_AA2": [0.026]
+   "temperatures_K": [300, 400, 500, 600, 700, 800, 900],
+   "b_AA2": [1.278, 1.773, 2.385, 3.127, 3.916, 4.853, 6.004],
+   "b_err_AA2": [0.026, 0.035, 0.048, 0.063, 0.078, 0.097, 0.12]
   }
  ]
 }

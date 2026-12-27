@@ -37,7 +37,14 @@ Triage (`triage.json`) found no physics problem, checked here:
   against 0.01551 (file 5% larger), Cv 15.39, 21.86, 23.48.
 - Debye-Waller factors, now held: Pathak and Desai, phys. stat. sol. (a)
   64 (1981) 741, Table 2, B 1.278 Aa^2 at 300K, equal along a and c (file
-  1.251, -2.1%). Gopi Krishna and Sirdeshmukh, Acta Cryst. A54 (1998) 513,
+  1.251, -2.1%). The whole table (300 to 900K, B_a, B_c and their mean,
+  transcribed and checked against the page) shows B/T rising by 57% from
+  300 to 900K (B_c 2.8% above B_a at 900K), while a harmonic crystal keeps
+  it nearly constant. The file (phonons of 290K, cell of room temperature,
+  at all temperatures) gives 0.979, 0.927, 0.855, 0.780, 0.725, 0.667 and
+  0.606 of their mean B at 300 to 900K in steps of 100K: it can not follow
+  the softening and thermal expansion of Mg on heating, which a fixed VDOS
+  in NCrystal can not describe. Not changed in a header-only pass. Gopi Krishna and Sirdeshmukh, Acta Cryst. A54 (1998) 513,
   Table 1, recommend B_a 1.34, B_c 1.58, mean 1.42 Aa^2 at 295(3)K (file
   1.232, -13%), from older X-ray studies, without uncertainties. The
   model of Sears and Shelley 1991 (1.86 at 300K, from the 1964 model
@@ -65,12 +72,15 @@ publications cited in the header and validation.
   ultracold neutrons) not shown.
 - Heat capacity and entropy: NIST-JANAF Mg-002 with gamma from Alcock et
   al. 1993 (studies 1.224 to 1.360 mJ/(K^2 mol)).
-- Debye-Waller factors: Pathak and Desai 1981, Gopi Krishna and
+- Debye-Waller factors: Pathak and Desai 1981 (mean of B_a and B_c, 300
+  to 900K, B_a and B_c separately in `plots/msd.svg`), Gopi Krishna and
   Sirdeshmukh 1998.
-- Missing: Cp below 100K (Alcock et al. 1993 tables, to transcribe), B
-  from 300 to 900K of Pathak and Desai (Table 2, to transcribe).
+- Missing: Cp below 100K (Alcock et al. 1993 tables, to transcribe).
 
 ## Open issues
 
 None for the maintainer. The conflicting room temperature B (1.278 and
 1.42 Aa^2) is stated in the header.
+Above room temperature the B of the file falls below Pathak and Desai 1981
+(39% at 900K), as for any fixed phonon spectrum of a strongly anharmonic
+metal: shown on the validation page, not changed.

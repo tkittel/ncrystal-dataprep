@@ -74,7 +74,7 @@ gamma_reference = "10.1063/1.555935"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "X-ray Debye-Waller factors near room temperature: Pathak and Desai 1981 give B = 1.278 Aa^2 at 300 K, equal along a and c, 2% above Mg_sg194.ncmat. Gopi Krishna and Sirdeshmukh 1998 recommend B = 1.42 Aa^2 at 295 K (1.34 along a, 1.58 along c), 15% above. The heat capacity at 100 K leaves little room for a softer phonon spectrum."
+comment = "X-ray Debye-Waller factors. Pathak and Desai 1981 give B = 1.278 Aa^2 at 300 K, equal along a and c, 2% above Mg_sg194.ncmat. Gopi Krishna and Sirdeshmukh 1998 recommend B = 1.42 Aa^2 at 295 K (1.34 along a, 1.58 along c), 15% above. The heat capacity at 100 K leaves little room for a softer phonon spectrum. On heating, B/T of Pathak and Desai rises by 57% from 300 to 900 K (B along c 3% above B along a at 900 K), while a harmonic crystal keeps it nearly constant. Mg_sg194.ncmat uses the phonons of 290 K and the cell of room temperature at all temperatures, so it can not follow this softening and expansion: its B is 7% below theirs at 400 K, 22% at 600 K and 39% at 900 K."
 xmin = 5
 xmax = 923
 
