@@ -1,8 +1,9 @@
 {
- "key": "cc2812f51345eb524efd2687411b8f45395988f11fe2ae4566c5c347ad6c3b4f",
+ "key": "a19230cc5288afc10e03bbb25e834740cf50acd28fbdd69b10fd62fb2ec43c60",
  "updated_logs": [
   "tests/scripts/refnc4d4.py",
   "tests/scripts/refnc4d4.log",
+  "tests/src/app_fillhkl/test.log",
   "tests/src/app_powderbraggtab/test.log",
   "tests/scripts/n2endf_al.log",
   "tests/scripts/infohandle.log",
@@ -10,8 +11,5 @@
   "tests/scripts/ncmat2hkl2.log",
   "tests/scripts/plot.log"
  ],
- "failures": [
-  "sb_nctestapps_testfillhkl",
-  "sb_nctestpy_testsabcache"
- ]
+ "failures": []
 }

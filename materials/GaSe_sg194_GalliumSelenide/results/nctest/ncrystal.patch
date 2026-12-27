@@ -243,3 +243,16 @@ index 729fc49..9fbe324 100644
  Validating VDOS regularisation of stdlib::Ge3Bi4O12_sg220_BismuthGermanate.ncmat / O:
    egrid [meV]: 1.99993 .. 100.54193545455 (2169 points)
    density: [0.0161587, 0.017528425875, 0.01889815175, .., 2.0372110565e-05, 4.4949489608e-08, 0]
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index ac92ea2..0be9793 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -21,7 +21,7 @@ Invalid/out-of-range requests OK (6 planes with d>=1Aa)
+ All OK
+ ==== HKL families without space group ====
+ Al_sg225.ncmat (dcutoff=0.2): 3427 hkl points in 118 families (217 symmetry families, 0 with varying F2), OK
+-GaSe_sg194_GalliumSelenide.ncmat (dcutoff=0.4): 4812 hkl points in 536 families (553 symmetry families, 514 with varying F2), OK
++GaSe_sg194_GalliumSelenide.ncmat (dcutoff=0.4): 4704 hkl points in 527 families (544 symmetry families, 504 with varying F2), OK
+ BaO_sg225_BariumOxide.ncmat (dcutoff=0.35): 1847 hkl points in 76 families (125 symmetry families, 0 with varying F2), OK
+ Al2O3_sg167_Corundum.ncmat (dcutoff=0.5): 1216 hkl points in 210 families (233 symmetry families, 206 with varying F2), OK
+ UF6_sg62_UraniumHexaflouride.ncmat (dcutoff=0.8): 1569 hkl points in 457 families (457 symmetry families, 436 with varying F2), OK

@@ -1,12 +1,10 @@
 {
- "key": "6069565c030c2c0170087808dbea7add2450e538b999a75d3c4c91af7ed34068",
+ "key": "d2002e0041d148589a1f36cf3e95623fcf312ea9257728b161f39b151baf5957",
  "updated_logs": [
   "tests/scripts/refnc4d4.py",
   "tests/scripts/refnc4d4.log",
+  "tests/src/app_fillhkl/test.log",
   "tests/scripts/vdosregularise.log"
  ],
- "failures": [
-  "sb_nctestapps_testfillhkl",
-  "sb_nctestpy_testsabcache"
- ]
+ "failures": []
 }

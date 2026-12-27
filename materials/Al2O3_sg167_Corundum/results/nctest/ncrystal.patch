@@ -982,6 +982,37 @@ index 03e9af5..c332568 100755
      'BO3H3_sg2_BoricAcid.ncmat':
      'room temperature structure and uij of all atoms for release 5.0.0',
      'MgO2H2_sg164_MagnesiumHydroxide.ncmat':
+diff --git a/tests/src/app_fillhkl/test.log b/tests/src/app_fillhkl/test.log
+index 19c77f1..ac92ea2 100644
+--- a/tests/src/app_fillhkl/test.log
++++ b/tests/src/app_fillhkl/test.log
+@@ -67,7 +67,7 @@ monoclinic: max rel diff vs matrix < 4e-15, bit-identical pairs checked: 2197
+ triclinic: max rel diff vs matrix < 4e-15, bit-identical pairs checked: 2197
+ All OK
+ ==== Symmetry self-check ====
+-BadInput: Crystal structure is not consistent with space group 191 (the planes 1,0,4 and 1,0,-4 should be symmetry-equivalent but have |F|^2 values of 5.6695 and 1.7165e-30 barn)
++BadInput: Crystal structure is not consistent with space group 191 (no O site with uij maps onto the O position (0.027083333333333334, 0.36041666666666666, 0.9166666666666666))
+ ==== Structure factors ====
+ stdlib::Y3Al5O12_sg230_YAG.ncmat;dcutoff=0.15 fraction=0.001: 13755 of 47837 planes kept, omitted/fraction=0.82
+ stdlib::Y3Al5O12_sg230_YAG.ncmat;dcutoff=0.15 fraction=1e-05: 20401 of 47837 planes kept, omitted/fraction=0.80
+@@ -80,7 +80,7 @@ uij_AlphaQuartz.ncmat;dcutoff=0.4: 726 planes, |F|^2 as calculated directly: yes
+ stdlib::UO2_sg225_UraniumDioxide.ncmat;dcutoff=0.3: 204 planes, |F|^2 as calculated directly: yes
+ stdlib::C_sg194_pyrolytic_graphite.ncmat;dcutoff=0.3: 273 planes, |F|^2 as calculated directly: yes
+ ==== Estimated size and cost ====
+-stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5, limit 5592 bytes: The list of HKL planes would need more than the allowed 0.005592 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
++stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5, limit 5568 bytes: The list of HKL planes would need more than the allowed 0.005568 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.5 (without space group), limit 14768 bytes: The list of HKL planes would need more than the allowed 0.014768 MB of memory to reach dcutoff = 0.5 Aa (try a larger dcutoff value or, if applicable, a higher elaslux value).
+ fillhkl_p1.ncmat;dcutoff=0.8: 4313 families, estimated 4389 (210677 bytes, 448 microseconds)
+ stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat;dcutoff=0.2: 11684 families, estimated 13007 (624321 bytes, 5307 microseconds)
+@@ -89,7 +89,7 @@ stdlib::Lu2SiO5_sg15.ncmat;dcutoff=0.2: 43819 families, estimated 53783 (2581573
+ stdlib::CaSiO3_sg2_Wollastonite.ncmat;dcutoff=0.25: 47236 families, estimated 53324 (2559554 bytes, 3039 microseconds)
+ stdlib::MgAl2O4_sg227_MAS.ncmat;dcutoff=0.2: 1517 families, estimated 1439 (69067 bytes, 1778 microseconds)
+ stdlib::Al_sg225.ncmat;dcutoff=0.1: 232 families, estimated 1449 (69544 bytes, 1678 microseconds)
+-stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.3: 1007 families, estimated 1097 (52649 bytes, 286 microseconds)
++stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.3: 1010 families, estimated 1097 (52649 bytes, 286 microseconds)
+ stdlib::Al2O3_sg167_Corundum.ncmat;dcutoff=0.3 (without space group): 884 families, estimated 19743 (2211271 bytes, 1125 microseconds)
+ ==== Estimated omitted Bragg fraction ====
+ stdlib::Al_sg225.ncmat: eps=0.01 -> dcutoff=290mAa (actual/eps=1)
 diff --git a/tests/src/app_powderbraggtab/test.log b/tests/src/app_powderbraggtab/test.log
 index eeb1fca..969d179 100644
 --- a/tests/src/app_powderbraggtab/test.log
