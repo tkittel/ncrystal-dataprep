@@ -1,9 +1,87 @@
 {
+ "UO2_sg225_UraniumDioxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "UO2_sg225_UraniumOxide_vdos300K.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal-extra",
+  "origin": "ncrystal-extra: data file with the VDOS curves of Noguere et al. 2020 at 300K",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://raw.githubusercontent.com/mctools/ncrystal-extra/HEAD/data/validated/UO2_sg225_UraniumOxide_vdos300K.ncmat"
+ },
+ "cod_1541665.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "UO2, compared",
+  "origin": "Crystallography Open Database entry 1541665",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1541665.html"
+ },
+ "cod_2310001.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "UO2, compared",
+  "origin": "Crystallography Open Database entry 2310001",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2310001.html"
+ },
+ "cod_9009049.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011728), cited",
+  "origin": "Crystallography Open Database entry 9009049",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009049.html"
+ },
+ "exfor_20161004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 20161004",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/201/20161.json"
+ },
+ "exfor_30168002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30168002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/301/30168.json"
+ },
+ "exfor_30636002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30636002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/306/30636.json"
+ },
+ "exfor_30636004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 30636004",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/306/30636.json"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of UO2_sg225_UraniumDioxide.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1597"
+ },
+ "mp-1597.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-1597",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-1597"
  }
