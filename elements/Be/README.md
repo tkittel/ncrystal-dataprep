@@ -5,18 +5,32 @@ patch `080500-atomdb-beryllium-absorption.patch`). Sears 1992 had 7.6(8) mb.
 
 ![capture](capture.svg)
 
-- The three precise measurements of the 9Be capture itself (prompt gamma,
-  activation with AMS), which impurities in the sample can not affect, give
-  8.30(12) mb (weighted mean, chi2 0.4 for 2): Conneely et al. 1986
-  (doi:10.1016/0168-9002(86)91026-0), Firestone and Revay 2016
-  (doi:10.1103/PhysRevC.93.054306), Wallner et al. 2019
-  (doi:10.1103/PhysRevC.99.015804). 8.33(12) mb with the 1986 value scaled
-  to the 14N standard of 80.0 mb (Conneely et al. used 77.2 mb). Marin-Lambarri et al. 2020
-  (doi:10.1103/PhysRevC.102.044601) gives 9.7(5) mb, with a flux not
-  measured with the samples. With it: 8.37(12) mb, chi2 7.0 for 3.
+- 8.3 mb is the weighted mean of the three precise measurements of the
+  9Be capture itself, which impurities in the sample can not affect:
+  8.30(12) mb, chi2 0.4 for 2. They are Conneely et al. 1986 (prompt gamma,
+  doi:10.1016/0168-9002(86)91026-0), Firestone and Revay 2016 (prompt
+  gamma, doi:10.1103/PhysRevC.93.054306) and Wallner et al. 2019
+  (activation and AMS, doi:10.1103/PhysRevC.99.015804).
+- Left out of the mean:
+  - Methods measuring the absorption of the whole sample (open points), as
+    they include the absorption of its impurities.
+  - Marin-Lambarri et al. 2020 (9.7(5) mb,
+    doi:10.1103/PhysRevC.102.044601): its neutron flux was not measured
+    with the samples, and it gives no error budget.
+  - The element-specific measurements before 1986 make no difference, with
+    errors of 1 to 3 mb.
+- Other selections (weighted means, from `capture.py`):
+
+  | Selection | Mean | chi2 |
+  | --- | --- | --- |
+  | Conneely 1986, Firestone 2016, Wallner 2019 | 8.30(12) mb | 0.4 for 2 |
+  | the same, Conneely scaled to the 14N standard of 80.0 mb (77.2 mb used) | 8.33(12) mb | 2.0 for 2 |
+  | all element-specific except Marin-Lambarri 2020 | 8.29(12) mb | 1.4 for 5 |
+  | all element-specific | 8.36(11) mb | 8.1 for 6 |
+  | all | 8.45(11) mb | 27.9 for 10 |
+
 - The source of 7.6(8) mb can not be traced. Older values scatter from 6.0
-  to 10.2 mb. Methods measuring the absorption of the whole sample include
-  its impurities.
+  to 10.2 mb.
 - Absorption is 1/v: 9Be has no resonance below 622 keV.
 - ENDF/B-VIII.1 refitted its 9Be capture to the modern measurements.
 - Effect: totals of Be below the Bragg cut-off (beyond 4 Aa) +8.5% at 20 K

@@ -64,10 +64,14 @@ def mean( idx ):
     m = ( v * w ).sum() / w.sum()
     return m, w.sum()**-0.5, ( ( v - m )**2 * w ).sum(), len( v ) - 1
 
+spec = [ i for i, d in enumerate( data ) if d[4] and d[3] != 'pgr' ]
 for lbl, idx in [ ( '1986, 2016, 2019', [ 7, 9, 10 ] ),
                   ( '1986 (80.0 mb), 2016, 2019', [ 8, 9, 10 ] ),
                   ( '1986, 2016, 2019, 2020', [ 7, 9, 10, 11 ] ),
-                  ( '1986 (80.0 mb), 2016, 2019, 2020', [ 8, 9, 10, 11 ] ) ]:
+                  ( '1986 (80.0 mb), 2016, 2019, 2020', [ 8, 9, 10, 11 ] ),
+                  ( 'element-specific without 2020', spec[:-1] ),
+                  ( 'element-specific', spec ),
+                  ( 'all', [ i for i in range( len( data ) ) if i != 8 ] ) ]:
     m, e, chi2, ndf = mean( idx )
     print( f'{lbl}: {m:.2f}({round(100*e)}) mb, chi2 {chi2:.1f} for {ndf}' )
 
@@ -85,11 +89,12 @@ a.axvspan( 8.15, 8.45, color = '#257de0', alpha = 0.18, lw = 0 )
 a.axvline( 8.3, color = '#257de0', lw = 1.2 )
 top = len( data ) - 0.3
 a.text( 7.5, top, 'Sears 1992: 7.6(8)', ha = 'right', va = 'bottom' )
-a.text( 8.5, top, '8.3(2): 1986, 2016, 2019', ha = 'left',
-        va = 'bottom', color = '#1757ac' )
+a.text( 8.5, top, '8.3(2): weighted mean of Conneely 1986,\n'
+        'Firestone 2016 and Wallner 2019', ha = 'left', va = 'bottom',
+        color = '#1757ac' )
 a.set_xlabel( '9Be thermal (2200 m/s) capture cross section (mb)' )
 a.set_xlim( 4.5, 11.5 )
-a.set_ylim( -0.7, len( data ) + 0.6 )
+a.set_ylim( -0.7, len( data ) + 1.2 )
 a.set_title( 'Filled: element-specific methods,'
              ' open: absorption of the whole sample' )
 a.grid( axis = 'x', alpha = 0.3 )
