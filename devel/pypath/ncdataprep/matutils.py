@@ -107,12 +107,28 @@ def record_versions( outdir, extra = None, tools = False ):
     f.write_text( json.dumps( v, indent = 1, sort_keys = True ) + '\n' )
     return f
 
-def write_ncmat( composer, filename, where = 'results' ):
-    # Writes a data file to results/ (or output/ for one only used for
-    # comparisons), after checking that NCrystal loads it.
-    text = composer.create_ncmat()
+def with_header( source, header ):
+    # Text of the data file source with its comment lines before the first
+    # data line replaced by header (as given to NCMATComposer.add_comments
+    # after '<<disableautotitle>>', ''), and every other line kept as it is.
+    # For files changed only in their header: NCMATComposer would rewrite
+    # the numbers of the data lines (rounding, formatting).
+    lines = pathlib.Path( source ).read_text().splitlines()
+    i = next( i for i, ln in enumerate( lines )
+              if i > 0 and ln.strip() and not ln.startswith( '#' ) )
+    com = [ '#' if not ln.strip() else f'# {ln.rstrip()}'
+            for ln in [ '', *header.strip( '\n' ).split( '\n' ), '' ] ]
+    return '\n'.join( [ lines[0], *com, *lines[i:] ] ) + '\n'
+
+def write_ncmat_text( text, filename, where = 'results' ):
+    # As write_ncmat, for the text of a data file.
     NC.directMultiCreate( text )
     f = subdir( where, create = True ) / filename
     f.write_text( text )
     print( 'Wrote', f.relative_to( paths.repo ) )
     return f
+
+def write_ncmat( composer, filename, where = 'results' ):
+    # Writes a data file to results/ (or output/ for one only used for
+    # comparisons), after checking that NCrystal loads it.
+    return write_ncmat_text( composer.create_ncmat(), filename, where )

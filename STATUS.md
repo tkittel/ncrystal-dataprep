@@ -57,11 +57,6 @@ the file is, and by the effect of anisotropic `uij`):
   new queries. Then replace our own `cv`, `entropy`, `cv_file` and
   `entropy_file` in `ncdataprep/compare.py` (used by the plots of 45
   materials) with them, and check that the results agree.
-- To do (tools): `NCMATComposer` rounds numbers by design (scalars to
-  1e-13, vectors to 1e-6), so a file it rewrites differs slightly from
-  4.4.6 and must be listed in `excluded_files` of NCrystal's refnc4d4 test.
-  Where only the header changes, the tools should keep the data lines of
-  the file unchanged instead. SrF2 waits for this.
 - Triage for release 5.0.0 (`triage.json` of each material, see
   `docs/process.md`): findings concerning several files:
   - NCrystal's element data (all Sears 1992), audited in December 2026

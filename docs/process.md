@@ -111,7 +111,9 @@ available. No re-evaluation of the dynamics (a known problem of the VDOS
 is stated in the header and README), no paper hunts. Everything else it
 changes in the data file against the file of NCrystal 4.4.6 is listed in
 the README and the report. Otherwise it follows the steps below, and is
-reviewed like any other material.
+reviewed like any other material. A file changed only in its header keeps
+its data lines as they are (`matutils.with_header`): NCMATComposer would
+round and reformat their numbers.
 
 ## Steps
 

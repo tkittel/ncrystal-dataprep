@@ -2,9 +2,9 @@
 
 ## Summary
 
-- Data unchanged: same cell (a=5.7996 Aa), positions, density (4.2771
-  g/cm3) and VDOS curves (only the end of the energy grid is now written
-  with fewer digits). Hence no `nctest_reason`.
+- Data unchanged: the data lines are those of the earlier file (cell
+  a=5.7996 Aa, positions, density 4.2771 g/cm3, VDOS curves). Hence no
+  `nctest_reason`.
 - Header: melting point 1750K (NIST-JANAF, was "0 to 1460K"), note on the
   superionic transition from about 1400K, source of the lattice parameter
   (NBS Circular 539), phonondb entry named SrF2 (was "Files for CaO"),

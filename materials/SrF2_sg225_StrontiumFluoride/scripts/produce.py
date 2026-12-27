@@ -23,10 +23,10 @@
 
 
 
-# Writes SrF2_sg225_StrontiumFluoride.ncmat: fluorite structure of Wyckoff
-# (1963, COD 9009043, the lattice parameter of NBS Circular 539 at 26C),
-# VDOS curves of the earlier file. Also output/ with the VDOS curves of
-# phonondb instead, for comparisons only.
+# Writes SrF2_sg225_StrontiumFluoride.ncmat: the header rewritten, the data
+# lines as in the earlier file (fluorite structure of Wyckoff 1963, COD
+# 9009043, with the lattice parameter of NBS Circular 539 at 26C). Also
+# output/ with the VDOS curves of phonondb instead, for comparisons only.
 
 import NCrystal as NC
 
@@ -84,12 +84,9 @@ def composer( text ):
     return comp
 
 def main():
-    comp = composer( header )
-    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
-    for di in old.dyninfos:
-        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
-                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
-    matutils.write_ncmat( comp, fn )
+    # Only the header changes: the data lines stay as in the earlier file.
+    src = matutils.subdir( 'input' ) / fn
+    matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
     comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
                      '(scripts/phonons.py).' )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
