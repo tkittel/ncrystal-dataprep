@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_na",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline sodium from 5 to 298.15 K, the values adopted in Table 3.9 of the publication (rows chosen in ncrystal-dataprep) from the calorimetry in the literature, including the electronic part (gamma = 1.36(4) mJ/(K^2 mol), section 3.6 there). Below 50 K the samples contain a small part of the close-packed low temperature phase. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 250, 298.15],
+   "cp_J_per_K_mol": [0.0794, 0.5866, 1.8561, 3.7721, 6.032, 8.351, 12.404, 15.384, 17.693, 19.414, 20.721, 21.717, 22.479, 23.543, 24.766, 25.995, 27.059, 28.161]
+  }
+ ]
+}

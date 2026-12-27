@@ -1,9 +1,64 @@
 {
+ "Na_sg229.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-27",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_9008545.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963 (AMCSD 0011223), structure of the file",
+  "origin": "Crystallography Open Database entry 9008545",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008545.html"
+ },
+ "cod_9011002.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Barrett 1956, 78K",
+  "origin": "Crystallography Open Database entry 9011002",
+  "retrieved": "2026-12-27",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011002.html"
+ },
+ "exfor_11443002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 11443002",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/114/11443.json"
+ },
+ "exfor_21281003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 21281003",
+  "retrieved": "2026-12-27",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/212/21281.json"
+ },
+ "janaf_Na-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline Na",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-27",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Na-002.txt"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
   "origin": "Materials Project entries with the elements and space group of Na_sg229.ncmat",
   "retrieved": "2026-12-17",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-127"
+ },
+ "mp-127.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-127",
+  "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-127"
  }

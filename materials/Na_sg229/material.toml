@@ -1,0 +1,9 @@
+stdlib = [ "Na_sg229.ncmat" ]
+slow = [ "fetch.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 66
+changelog = """Na_sg229.ncmat: header updated (title, phase range 35 to 371K, \
+structure reference in the usual form with its address and the cell \
+temperature, Materials Project entry mp-127, the VDOS reference with its \
+chapter and DOI address, notes on thermal expansion and on the phonon \
+softening at room temperature). Data unchanged."""

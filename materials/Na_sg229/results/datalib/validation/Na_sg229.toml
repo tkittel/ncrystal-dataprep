@@ -1,0 +1,73 @@
+summary = """
+Sodium in its bcc structure, stable from 35 to 371K, with a=4.2906Aa at 293K (Wyckoff 1963, COD 9008545). The site is cubic, so displacements are isotropic.
+
+The VDOS is that of phonons measured at 90K (Landolt-Boernstein, Schober and Dederichs 1981). It fits the evaluated entropy of Alcock et al. (1994) within 1% from 10 to 100K, but the phonons soften on heating: at 298K the entropy implies energies 6.5% lower, and the mean squared displacement at 293K, 0.081Aa^2, is 19% below the measured 0.100(3)Aa^2 (Butt et al. 1988). Energies scaled by 0.937 fit the entropy at 298K and give 0.092Aa^2, with Bragg cross sections 14% lower at 293K (1Aa wavelength), but are too soft below 200K. Estimated from the entropy, the file gives Bragg cross sections right at 80K and 16% too high at 298K, the scaled spectrum 11% too low at 80K and right at 298K.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Na_sg229.ncmat against measured total cross sections and
+# Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[datafile]]
+file = "Na_sg229_scaled.ncmat"
+label = "phonon energies x0.937"
+reason = "The phonon spectrum of Na_sg229.ncmat (measured at 90 K) with all energies scaled by 0.937, to fit the entropy evaluated by Alcock et al. 1994 at 298 K (Na_sg229.ncmat 3.2% below it): mean squared displacement at 293 K 0.092 Aa^2 (Na_sg229.ncmat 0.081 Aa^2, measured 0.100(3) Aa^2), and Bragg cross sections 14% and 13% below those of Na_sg229.ncmat at 1 and 2 Aa wavelength at 293 K (11% and 5% at 80 K). But too soft below 200 K: phonon energies 5 to 6% too low at 50 to 100 K by the entropy, heat capacity 41% too high at 10 K. Scaled to the evaluated entropy at each temperature, the spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 11% above this spectrum at 80 K, while Na_sg229.ncmat is 16% too high at 298 K. Matching the measured displacement would need energies 10% lower."
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=77K"]
+comment = "Joki et al. 1955 (EXFOR has no sample description or temperature) are 7.5% above Na_sg229.ncmat from 0.1 to 10 eV (mean ratio 1.076 at 0.1 to 1 eV, scatter 3%) and 9% below 0.1 eV. The offset is flat, where the phonon spectrum hardly matters (scaled by 0.937, it changes the curve by less than 0.6% below the Bragg cut-off at 6.07 Aa, 2.2 meV), so it is probably from the sample: K and Rb measured in the same work are 9% above and 13% below. Above 1.27 eV the vacuum distilled metal of Hodgson et al. 1952 agrees (mean ratio 0.99, scatter 8%)."
+xmin = 1e-3
+xmax = 12
+
+[[plot.data]]
+exfor = "11443002"
+
+[[plot.data]]
+exfor = "21281003"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of sodium, less the electronic part (below 50 K the samples hold some of the close-packed low temperature phase). Na_sg229.ncmat, from phonons at 90 K, is within 1.2% from 30 to 50 K (16% above at 10 K). Above 100 K, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cv 11.5% below at 298 K), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_na"
+gamma = [1.32e-03, 1.40e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Na_sg229.ncmat, from phonons measured at 90 K, fits the evaluated entropy within 0.1% in phonon energy at 100 K, but its energies are 2.8% too high at 200 K and 6.5% at 298 K: the phonons of sodium soften on heating. The spectrum scaled by 0.937 fits at 298 K but is too soft below 200 K (energies 5.6% too low at 100 K)."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_na_entropy"
+gamma = [1.32e-03, 1.40e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Butt et al. 1988 recommend B = 7.9(2) Aa^2 at 293 K from two X-ray studies, a mean squared displacement of 0.100(3) Aa^2. Na_sg229.ncmat gives 0.081 Aa^2, 19% less, as expected of phonons measured at 90 K (Sears and Shelley 1991 found the same with a 90 K spectrum, and name anharmonicity as the cause). The spectrum scaled to the evaluated entropy at 298 K gives 0.092 Aa^2, and Bragg cross sections 14% lower at 1 Aa wavelength: still 8% below the measurement. Matching it needs energies 10% lower."
+xmin = 2
+xmax = 371
+
+[[plot.data]]
+literature = "butt1988_na"
+element = "Na"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of sodium was found: those in the literature are calculated from force constants fitted to phonons measured by neutron scattering."
