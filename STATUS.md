@@ -73,8 +73,9 @@ the file is, and by the effect of anisotropic `uij`):
       the same for Al, Ca and Xe, and every other value differing from
       Sears 1992, so that all are presented alike.
     - He: b 3.0982 fm (Haun 2020), agreed, as NCrystal patch 080400.
-    - Be: abs 8.3 mb, agreed. sigma_inc (0.0018 or 0.004 b) and b (7.79 or
-      7.77 fm) still open.
+    - Be: abs 8.3 mb, agreed, as NCrystal patch 080500. sigma_inc kept at
+      0.0018 b (Glaettli 1987, 0.004 b of Mughabghab is an upper limit).
+      b (7.79 or 7.77 fm) still open.
     - Ti: proposed abs 6.43 b, bound sigma_s 4.02 b (sigma_inc 2.53 b),
       b -3.438 fm kept (Koester 1993 for the first two, Bauspiess 1978).
       Waits for the papers of Joki 1961 and Schmunk 1960 (their samples).
