@@ -125,3 +125,4 @@ entry, what is wrong, the evidence, and the material where it was found.
 | EXFOR 11026013 (Rayburn and Wollan, quartz) | Author given as "E.O.Wollen" | E. O. Wollan | SiO2-alpha_sg154_AlphaQuartz |
 | EXFOR 21660021 (Koester et al., MgO) | Target given as an Mg compound | Koester et al., Z. Phys. A 292 (1979) 95, Table 4, gives the value for Mg metal | MgO_sg225_Periclase |
 | N. M. Butt et al., Acta Cryst. A44 (1988) 396, Table 2 and references (Pb) | Lisher, Acta Cryst. A32, 506 cited as 1978 | Volume A32 of Acta Cryst. is of 1976 (doi:10.1107/S0567739476001101) | Pb_sg225 |
+| COD 5000216 (Swanson and Tatge, NBS Circular 539 vol. I (1953), Cu) | `_journal_volume 359` for 539 | The entry's own title and year: Standard X-ray diffraction powder patterns, NBS Circular 539 | Cu_sg225 |
