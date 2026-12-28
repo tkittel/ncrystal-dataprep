@@ -116,8 +116,11 @@ Bragg edges move:
 ![Cross sections](results/plots/xs.svg)
 
 No total cross section of PbF2 is in EXFOR. Delivered to ncrystal-datalib
-(`results/datalib/`): the JANAF Cp per mol of atoms, and the phonondb VDOS
-curves.
+(`results/datalib/`, written by `scripts/plots.py`): plots of the heat
+capacity and entropy against NIST-JANAF F-092 up to 600K (below the peak of
+the superionic transition) and of the phonon spectra, with the phonondb
+variant (`output/PbF2-beta_sg225_BetaLeadFlouride_phonondb.ncmat`) as an
+extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 

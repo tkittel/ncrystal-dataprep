@@ -25,25 +25,27 @@
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file, phonondb and Materials Project), heat capacity and
 # entropy against NIST-JANAF, and total cross sections of the old and new
-# file and of the phonondb variant. Also the validation data for
-# ncrystal-datalib.
+# file and of the phonondb variant. Also the files for ncrystal-datalib:
+# validation plots, NIST-JANAF data and the phonondb variant.
+
+import json
 
 import NCrystal as NC
 import numpy as np
+from produce import a
 
 from ncdataprep import compare, matutils, plots
 
 fn = 'PbF2-beta_sg225_BetaLeadFlouride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 janaf_table = 'F-092'
 elements = ( 'Pb', 'F' )
-phonondb_url = ( 'https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-'
-                 '628b2f7b91b3' )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -132,19 +134,142 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'PbF2',
-                          note = ( 'beta-PbF2: metastable below 583K, '
-                                   'superionic transition near 700K' ) )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-315, {phonondb_url}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/PbF2-beta_sg225_'
-                     'BetaLeadFlouride)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def msd( f, t = 293.0 ):
+    info = NC.createInfo( f'{f};temp={t}K' )
+    return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, negative where the measured entropy is higher), per data file,
+    # at the temperatures of NIST-JANAF up to 600K (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmax = 600 )
+    out = []
+    for _, f in files()[1:]:
+        out.append( ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
+                      ( compare.entropy_file( f, T ) - S / 3 )
+                      / ( 3 * compare.R ) ) )
+    return list( T ), out
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    i298, i500 = T.index( 298.15 ), T.index( 500 )
+    Tf, cpf, _ = compare.janaf( janaf_table )
+    peak = cpf.argmax()
+    mf, mp = ( msd( f ) for _, f in files()[1:] )
+    reason = (
+        'VDOS from the PBEsol phonon calculation of phonondb (mp-315, with'
+        ' Born charges), made at a lattice parameter'
+        f' {pct( cell_phonondb() / a - 1 )} below the measured one. Its mean'
+        f' squared displacements at 293 K are {mp["Pb"]:.4f} (Pb) and'
+        f' {mp["F"]:.4f} Aa^2 (F), against {mf["Pb"]:.4f} and {mf["F"]:.4f}'
+        f' Aa^2 of {fn}. The entropy of NIST-JANAF at 298.15 K implies phonon'
+        f' energies {pct( spd[i298] )} below its own ({fn}:'
+        f' {pct( s[i298] )}).' )
+    cp_comment = (
+        'NIST-JANAF table F-092 (an evaluation, with Cp of beta-PbF2 from'
+        ' enthalpy measurements from 321 to 1164 K). The harmonic Cv of'
+        f' {fn} is {pct( c[i298] )} below Cp at 298.15 K and'
+        f' {pct( c[i500] )} at 500 K. The phonon spectra of phonondb give a'
+        f' Cv within {pct( max( abs( c - cpd ) ) )} of it up to 600 K, much'
+        ' less than Cp exceeds Cv (by thermal expansion and anharmonicity),'
+        ' so the heat capacity does not tell them apart. Above 500 K Cp rises'
+        ' towards the superionic transition, with a peak of'
+        f' {cpf[peak]:.0f} J/(K mol) of PbF2 at {Tf[peak]:g} K, which a'
+        ' phonon spectrum does not describe: the plot ends at 600 K.' )
+    s_comment = (
+        'NIST-JANAF table F-092, whose entropy of beta-PbF2 is derived from'
+        ' that of alpha-PbF2 and the transition at 583 K. It implies phonon'
+        f' energies {pct( s[i298] )} below those of {fn} at 298.15 K and'
+        f' {pct( s[i500] )} at 500 K, and {pct( spd[i298] )} and'
+        f' {pct( spd[i500] )} below those of phonondb, as the phonons soften'
+        ' with thermal expansion, which harmonic spectra at a fixed cell do'
+        ' not include.' )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of NIST-JANAF.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_f092_pbf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_f092_pbf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of PbF2 is shown: that of \
+Dickens, Hutchings and Suck 1980 (inelastic neutron scattering) is not \
+among the data used."
+'''
+
+def cell_phonondb():
+    d = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                    .read_text() )
+    return d['cell'][0][0]
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+            ' Thermochemical Tables, Fourth Edition, table F-092 (lead'
+            ' fluoride, beta)', 'publication' : 'Journal of Physical and'
+            ' Chemical Reference Data, Monograph 9 (1998)', 'year' : 1998,
+            'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmax = 600 )
+    origin = ( ' of beta-PbF2 per mol of PbF2, from 298.15 to 600 K, from'
+               ' table F-092 of NIST-JANAF (the phase is metastable below the'
+               ' transition from alpha-PbF2 at 583 K). Above 600 K the table'
+               ' has the peak of the superionic transition. An evaluation,'
+               ' so shown as calculated.' )
+    compare.export_literature(
+        'janaf_f092_pbf2', ref, 'Heat capacity Cp' + origin + ' Cp comes'
+        ' from enthalpy measurements from 321 to 1164 K (Linsey 1970).',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_f092_pbf2_entropy', ref, 'Entropy' + origin + ' The entropy'
+        ' is derived from that of alpha-PbF2 and the enthalpy of the'
+        ' transition, not from calorimetry of beta-PbF2 at low temperatures.',
+        'entropy', [ { 'temperatures_K' : T.tolist(),
+                       's_J_per_K_mol' : S.tolist() } ], calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -174,7 +299,7 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

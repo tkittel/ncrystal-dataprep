@@ -1,0 +1,47 @@
+summary = """
+Beta lead fluoride (fluorite structure), stable from 583K to the melting point at 1103K and metastable below, where it persists once formed. Above about 700K the fluoride ions become mobile (superionic phase), which the phonon spectra do not describe. The lattice parameter is that of synthetic beta-PbF2 (Achary and Tyagi 2005, a=5.9397Aa). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+
+Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K, and the entropy implies phonon energies 3.3% below those of the curves, as the phonons soften with thermal expansion. The later phonondb calculation, made at a lattice parameter 0.8% below the measured one, gives 4.5%. No measured total cross sections of PbF2 were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of PbF2-beta_sg225_BetaLeadFlouride.ncmat against the heat capacity and
+# entropy of NIST-JANAF.
+
+[[datafile]]
+file = "PbF2-beta_sg225_BetaLeadFlouride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-315, with Born charges), made at a lattice parameter 0.8% below the measured one. Its mean squared displacements at 293 K are 0.0105 (Pb) and 0.0171 Aa^2 (F), against 0.0108 and 0.0167 Aa^2 of PbF2-beta_sg225_BetaLeadFlouride.ncmat. The entropy of NIST-JANAF at 298.15 K implies phonon energies 4.5% below its own (PbF2-beta_sg225_BetaLeadFlouride.ncmat: 3.3%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table F-092 (an evaluation, with Cp of beta-PbF2 from enthalpy measurements from 321 to 1164 K). The harmonic Cv of PbF2-beta_sg225_BetaLeadFlouride.ncmat is 4.6% below Cp at 298.15 K and 9.0% at 500 K. The phonon spectra of phonondb give a Cv within 0.1% of it up to 600 K, much less than Cp exceeds Cv (by thermal expansion and anharmonicity), so the heat capacity does not tell them apart. Above 500 K Cp rises towards the superionic transition, with a peak of 147 J/(K mol) of PbF2 at 700 K, which a phonon spectrum does not describe: the plot ends at 600 K."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_f092_pbf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table F-092, whose entropy of beta-PbF2 is derived from that of alpha-PbF2 and the transition at 583 K. It implies phonon energies 3.3% below those of PbF2-beta_sg225_BetaLeadFlouride.ncmat at 298.15 K and 6.3% at 500 K, and 4.5% and 7.6% below those of phonondb, as the phonons soften with thermal expansion, which harmonic spectra at a fixed cell do not include."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_f092_pbf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of PbF2 is shown: that of Dickens, Hutchings and Suck 1980 (inelastic neutron scattering) is not among the data used."

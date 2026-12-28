@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f092_pbf2_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-092 (lead fluoride, beta)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of beta-PbF2 per mol of PbF2, from 298.15 to 600 K, from table F-092 of NIST-JANAF (the phase is metastable below the transition from alpha-PbF2 at 583 K). Above 600 K the table has the peak of the superionic transition. An evaluation, so shown as calculated. The entropy is derived from that of alpha-PbF2 and the enthalpy of the transition, not from calorimetry of beta-PbF2 at low temperatures.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15, 300.0, 400.0, 500.0, 583.0, 600.0],
+   "s_J_per_K_mol": [114.398, 114.857, 136.571, 154.051, 166.934, 169.518]
+  }
+ ]
+}

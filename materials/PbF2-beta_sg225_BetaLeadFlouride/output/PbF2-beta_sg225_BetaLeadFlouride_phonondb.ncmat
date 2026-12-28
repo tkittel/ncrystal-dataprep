@@ -1,0 +1,79 @@
+NCMAT v8
+#
+# Beta lead fluoride (beta-PbF2, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase is stable from 583K to the melting point
+# at 1103K. Below, it is metastable: it is formed by heating the orthorhombic
+# alpha-PbF2 above 583K, and persists on cooling. Above about 700K, the
+# fluoride ions become mobile (superionic phase), which the VDOS curves do
+# not describe.
+#
+# Structure converted from:
+#
+#    "Synthesis and characterization of mixed fluorides with PbF2 and ScF3"
+#    Achary, S. N. and Tyagi, A. K. [Powder Diffraction 20, 2005]
+#    DOI: https://dx.doi.org/10.1154/1.1948391
+#    Crystallography Open Database entry 9014557
+#    https://www.crystallography.net/cod/9014557.html
+#
+# That entry is synthetic beta-PbF2 (a=5.9397Aa). The natural fluorocronite
+# of Mills et al. (2011, COD 9015789) has a=5.9306Aa. COD 9009027 (Wyckoff
+# 1963) has a=5.92732Aa, apparently a value in kX units (5.9393Aa), and COD
+# 1530196 (Koto et al. 1980) has a=6.002Aa, apparently at high temperature.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9015789.html
+#    https://www.materialsproject.org/materials/mp-315
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-315 (with Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=5.8929Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for PbF2 (mp-315) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-628b2f7b91b3
+#
+# Both sites are cubic (Pb m-3m, F -43m), so their displacements are
+# isotropic (no uij).
+#
+@CELL
+  cubic 5.9397
+@SPACEGROUP
+  225
+@ATOMSITES
+  F 1/4 1/4 1/4
+  Pb 0 0 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.042
+  vdos_density .0040204 .00621 .0088282 .011806 .015018 .01823 .02111 .023181
+     .023125 .017998 .014465 .01174 .010669 .010667 .010843 .011086 .011341
+     .011596 .01195 .012537 .013933 .029571 .16857 .42441 .56418 .55632 .6385
+     .84096 1 .85502 .5623 .66297 .71846 .6488 .60959 .56019 .38609 .30147 .34256
+     .37756 .43693 .5129 .51501 .5057 .50316 .50382 .50648 .51069 .51678 .52531
+     .53749 .52963 .45631 .41101 .39107 .31222 .208 .12825 .040392 .0014608
+     1.9736e-06 6.5799e-11 4.6738e-17 6.6519e-25 2.3978e-25 2.2616e-17 4.2175e-11
+     1.6414e-06 .0015118 .047957 .15882 .28442 .45498 .60073 .82468 .63495 .42253
+     .13069 .0054059 9.0187e-06 0
+@DYNINFO
+  element Pb
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0415
+  vdos_density .018876 .030966 .047682 .07073 .10296 .14957 .22219 .36069 .65536
+     .92618 1 .45064 .26639 .25635 .24738 .23794 .2282 .21794 .20622 .19056 .17326
+     .28785 .6897 .50901 .26172 .18227 .12936 .089313 .070043 .024258 .0099356
+     .010987 .014365 .015129 .016631 .017451 .017738 .017635 .014858 .0088455
+     .0057339 .0040858 .0028206 .0019416 .0013605 .00097682 .00073004 .00057897
+     .00049013 .00043562 .00039309 .00034901 .00030309 .00027433 .00038966
+     .00050515 .00028489 .00010017 1.4073e-05 2.4996e-07 2.0506e-10 4.7854e-15
+     2.588e-21 2.9549e-29 9.7682e-28 1.0451e-19 2.2803e-13 1.0888e-08 1.3365e-05
+     .00064292 .0034403 .0085021 .014901 .016571 .016777 .017227 .017369 .0029961
+     5.0644e-05 0
