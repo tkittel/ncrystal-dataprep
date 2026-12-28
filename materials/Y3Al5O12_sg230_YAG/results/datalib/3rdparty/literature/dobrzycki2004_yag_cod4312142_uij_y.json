@@ -1,0 +1,39 @@
+{
+ "id": "dobrzycki2004_yag_cod4312142_uij_y",
+ "reference": {
+  "authors": ["L.Dobrzycki", "E.Bulska", "D.A.Pawlak", "Z.Frukacz", "K.Woźniak"],
+  "title": "Structure of YAG crystals doped/substituted with erbium and ytterbium",
+  "publication": "Inorganic Chemistry 43 (2004) 7656-7664",
+  "year": 2004,
+  "doi": "10.1021/ic049920z"
+ },
+ "origin": "Anisotropic displacements U11, U22 (= U33) and U23 of Y in pure Y3Al5O12 at 293 K, from X-ray diffraction (Mo Ka) on a single crystal, refined with a correction for extinction, as given in COD entry 4312142. The position is that of the site in Y3Al5O12_sg230_YAG.ncmat nearest to that of the refinement.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Y",
+   "position": [0.125, 0.0, 0.25],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0031],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "Y",
+   "position": [0.125, 0.0, 0.25],
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00392],
+   "uij_err_AA2": [0.00016]
+  },
+  {
+   "site": "Y",
+   "position": [0.125, 0.0, 0.25],
+   "component": "U23",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0006],
+   "uij_err_AA2": [0.0003]
+  }
+ ]
+}

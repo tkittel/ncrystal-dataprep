@@ -1,6 +1,43 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Yttrium aluminium garnet (Y3Al5O12, YAG, cubic, SG-230 / Ia-3d)
+#
+# Under usual conditions this phase exists from 0 to 2213K.
+#
+# Structure converted from:
+#
+#    "Cation distribution and crystal chemistry of Y3Al(5-x)Ga(x)O12
+#     (0<=x<=5) garnet solid solutions"
+#    Nakatsuka, A., Yoshiasa, A. and Yamanaka, T. [Acta Crystallographica
+#    B 55, 1999]
+#    DOI: https://dx.doi.org/10.1107/S0108768198012567
+#    Crystallography Open Database entry 2003066
+#    https://www.crystallography.net/cod/2003066.html
+#
+# That entry is the x=0 member of the series, a=12.0062Aa at 296K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/4312142.html
+#    https://www.crystallography.net/cod/4312143.html
+#    https://www.materialsproject.org/materials/mp-3050
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-3050 (without Born charges) in the later version of
+# phonondb [2], made at its relaxed cell.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for Y3Al5O12 (mp-3050) of its version of 2018-04-17. A later version
+#       is at:
+#     https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the
+# later version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
 #
 @CELL
   cubic 12.0062

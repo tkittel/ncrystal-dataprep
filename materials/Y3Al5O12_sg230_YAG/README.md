@@ -124,9 +124,9 @@ The two refinements differ more than the two calculations. Al 24d of COD
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept. `output/Y3Al5O12_sg230_YAG.ncmat` has the phonondb
-curves instead, for comparison. No heat capacity table was available
-(Konings et al. 1998 was not read).
+The curves are kept. `output/Y3Al5O12_sg230_YAG_phonondb.ncmat` has the
+phonondb curves instead, for comparison. No heat capacity table was
+available (Konings et al. 1998 was not read).
 
 ## Validation
 
@@ -134,8 +134,18 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the phonondb VDOS
-curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the msd (Ueq per element, Al averaged over
+its sites by multiplicity) and of the uij of Y, Al (16a and 24d) and O
+(diagonal and off-diagonal components apart, to keep each plot readable)
+against the two refinements of Dobrzycki et al. 2004 (COD 4312142 and
+4312143, 293K), and of the phonon spectra, with the phonondb variant as an
+extra data file, and the summary of `results/summary.md`. Al on 24d of COD
+4312142 (Ueq 0.0011(3)) is below the zero-point motion of Al in both phonon
+spectra (0.0018 Aa^2), so it is left out, and with it the Ueq of Al of
+that refinement. The uij of O are given at the image (0.2818, 0.1002,
+0.1989) of the site of the data file nearest to the position of the
+refinements. No heat capacity data, so no heat capacity or entropy plots.
 
 ## Open issues
 

@@ -1,0 +1,20 @@
+{
+ "id": "dobrzycki2004_yag_cod4312142_o",
+ "reference": {
+  "authors": ["L.Dobrzycki", "E.Bulska", "D.A.Pawlak", "Z.Frukacz", "K.Woźniak"],
+  "title": "Structure of YAG crystals doped/substituted with erbium and ytterbium",
+  "publication": "Inorganic Chemistry 43 (2004) 7656-7664",
+  "year": 2004,
+  "doi": "10.1021/ic049920z"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in pure Y3Al5O12 at 293 K, from X-ray diffraction (Mo Ka) on a single crystal, refined with a correction for extinction, as given in COD entry 4312142.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0036],
+   "msd_err_AA2": [0.0004]
+  }
+ ]
+}
