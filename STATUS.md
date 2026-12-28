@@ -59,6 +59,17 @@ the file is, and by the effect of anisotropic `uij`):
   slow neutron cross sections of Ti, Zr and Hf (Ti, Zr, HfO2); the
   specific heat of gallium selenide and thallium selenide (GaSe). Their
   data points are in EXFOR already, except those of GaSe.
+- Fe3C (cementite): harmonic phonons of MACE-OMAT-0 are not usable. Its
+  equilibrium volume is 6% below the measured one (146 against 155 Aa^3,
+  Wood et al. 2004 at 300K), as for non-magnetic cementite, and the
+  relaxed C position moves by 0.12 Aa. The phonons of this ferromagnet
+  need a magnetic calculation. The measured heat capacity (Andes 1935)
+  includes a magnetic part, and the displacements of Wood et al. are not
+  reliable (u of C falls with temperature), so they would not catch it.
+- YBa2Cu3O7: in preparation as a new material, with machine-learned
+  phonons (MACE-OMAT-0: Raman modes 6% mean difference, Cv within 3% of
+  the Cp of Robie and Hemingway 1994 from 70 to 330K, in-plane msd below
+  Schweiss et al. 1994, who report static displacements).
 - New materials surveyed: NAC, YBCO, Fe3C, YIG and Fe3O4. Cd metal
   dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
   so it waits for tabulated absorption in NCrystal.
