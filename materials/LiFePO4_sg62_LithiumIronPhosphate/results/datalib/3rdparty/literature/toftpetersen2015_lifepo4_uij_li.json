@@ -1,0 +1,57 @@
+{
+ "id": "toftpetersen2015_lifepo4_uij_li",
+ "reference": {
+  "authors": ["R.Toft-Petersen", "M.Reehuis", "T.B.S.Jensen", "N.H.Andersen", "J.Li", "M.D.Le", "M.Laver", "C.Niedermayer", "B.Klemke", "K.Lefmann", "D.Vaknin"],
+  "title": "Anomalous magnetic structure and spin dynamics in magnetoelectric LiFePO4",
+  "publication": "Physical Review B 92 (2015) 024404",
+  "year": 2015,
+  "doi": "10.1103/PhysRevB.92.024404"
+ },
+ "origin": "Anisotropic displacements of Li in LiFePO4 from neutron diffraction on a single crystal (E5, HZB) at room temperature (300 K), Table I of the publication.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U11",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.021800000000000003]
+  },
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U22",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0179]
+  },
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U33",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.011399999999999999]
+  },
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U12",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0]
+  },
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U13",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.0]
+  },
+  {
+   "site": "Li",
+   "position": [0, 0, 0],
+   "component": "U23",
+   "temperatures_K": [300.0],
+   "uij_AA2": [-0.0045000000000000005]
+  }
+ ]
+}

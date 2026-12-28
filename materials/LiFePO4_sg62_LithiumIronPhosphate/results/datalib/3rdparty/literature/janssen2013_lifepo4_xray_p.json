@@ -1,0 +1,19 @@
+{
+ "id": "janssen2013_lifepo4_xray_p",
+ "reference": {
+  "authors": ["Y.Janssen", "D.Santhanagopalan", "D.Qian", "M.Chi", "X.Wang", "C.Hoffmann", "Y.S.Meng", "P.G.Khalifah"],
+  "title": "Reciprocal Salt Flux Growth of LiFePO4 Single Crystals with Controlled Defect Concentrations",
+  "publication": "Chemistry of Materials 25 (2013) 4574-4584",
+  "year": 2013,
+  "doi": "10.1021/cm4027682"
+ },
+ "origin": "Mean squared displacement (Ueq) of P in LiFePO4 from X-ray diffraction on a single crystal at 293 K, as in COD 4001847.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00538]
+  }
+ ]
+}

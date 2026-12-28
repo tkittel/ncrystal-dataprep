@@ -1,0 +1,226 @@
+{
+ "id": "stanislavchuk2017_lifepo4_dft",
+ "reference": {
+  "authors": ["T.N.Stanislavchuk", "D.S.Middlemiss", "J.S.Syzdek", "Y.Janssen", "R.Basistyy", "A.A.Sirenko", "P.G.Khalifah", "C.P.Grey", "R.Kostecki"],
+  "title": "Infrared-active optical phonons in LiFePO4 single crystals",
+  "publication": "Journal of Applied Physics 122 (2017) 045107",
+  "year": 2017,
+  "doi": "10.1063/1.4995282"
+ },
+ "origin": "Frequencies of the transverse optical modes of LiFePO4 calculated with hybrid density functional theory at the measured cell of 300 K, Table I of the publication, labelled by the numbers of the publication.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "calculated": true,
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "B3u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [154.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [195.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [242.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [271.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [304.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [370.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [459.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [522.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [590.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 10",
+   "xi": [0.0],
+   "wavenumber_invcm": [672.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 11",
+   "xi": [0.0],
+   "wavenumber_invcm": [951.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 12",
+   "xi": [0.0],
+   "wavenumber_invcm": [1042.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 13",
+   "xi": [0.0],
+   "wavenumber_invcm": [1116.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [153.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [202.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [215.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [273.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [378.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [412.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [488.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [551.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [955.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [188.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [215.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [241.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [250.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [309.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [368.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [471.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [507.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [582.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 10",
+   "xi": [0.0],
+   "wavenumber_invcm": [650.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 11",
+   "xi": [0.0],
+   "wavenumber_invcm": [950.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 12",
+   "xi": [0.0],
+   "wavenumber_invcm": [1093.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 13",
+   "xi": [0.0],
+   "wavenumber_invcm": [1158.0]
+  }
+ ]
+}

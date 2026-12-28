@@ -1,0 +1,19 @@
+{
+ "id": "toftpetersen2015_lifepo4_li",
+ "reference": {
+  "authors": ["R.Toft-Petersen", "M.Reehuis", "T.B.S.Jensen", "N.H.Andersen", "J.Li", "M.D.Le", "M.Laver", "C.Niedermayer", "B.Klemke", "K.Lefmann", "D.Vaknin"],
+  "title": "Anomalous magnetic structure and spin dynamics in magnetoelectric LiFePO4",
+  "publication": "Physical Review B 92 (2015) 024404",
+  "year": 2015,
+  "doi": "10.1103/PhysRevB.92.024404"
+ },
+ "origin": "Mean squared displacement (Ueq) of Li in LiFePO4 from neutron diffraction on a single crystal (E5, HZB) at room temperature (300 K), Table I of the publication.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0],
+   "msd_AA2": [0.01703]
+  }
+ ]
+}

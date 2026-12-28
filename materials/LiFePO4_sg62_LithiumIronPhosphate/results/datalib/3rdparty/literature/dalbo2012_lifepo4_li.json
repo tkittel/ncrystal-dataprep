@@ -1,0 +1,19 @@
+{
+ "id": "dalbo2012_lifepo4_li",
+ "reference": {
+  "authors": ["F.Dal Bo", "F.Hatert"],
+  "title": "Li0.97FeII0.79FeIII0.15(PO4), a new oxidized triphylite-type phosphate",
+  "publication": "Acta Crystallographica C 68 (2012) i53-i55",
+  "year": 2012,
+  "doi": "10.1107/S0108270112026649"
+ },
+ "origin": "Mean squared displacement (Ueq) of Li in LiFePO4 from X-ray diffraction on a single crystal of oxidised natural triphylite (Li0.97Fe0.94PO4) at 293 K, as in COD 2018541.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01633]
+  }
+ ]
+}

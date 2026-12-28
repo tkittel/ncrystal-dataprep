@@ -1,0 +1,209 @@
+summary = """
+Lithium iron phosphate (triphylite), the olivine cathode material of lithium batteries. Structure and anisotropic displacements are those of the single crystal neutron refinement of Janssen et al. 2013 at 293K (COD 4001849). No calculated phonons of LiFePO4 were available, so the VDOS comes from harmonic phonons of the machine-learned potential MACE-OMAT-0 at the measured cell. Its zone-centre modes are 3.7% below the 31 TO modes measured by Stanislavchuk et al. 2017 (4.0% mean absolute difference), and its displacements at 293K are 2 to 3% above the mean of two neutron refinements.
+
+Of eight potentials it fits both best. SevenNet-MF-ompa (OMat24 head), MatterSim and MACE-MPA-0 give modes 5.0, 5.9 and 9.8% low and Fe displacements 11 to 23% high. The measured heat capacity (Loos et al. 2015) rules out MACE-MPA-0. Not included: paramagnetic scattering (2 to 5% of the total), magnetic Bragg peaks and magnons below TN = 50K, and the strong anharmonicity above room temperature.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of LiFePO4_sg62_LithiumIronPhosphate.ncmat: measured
+# displacements, zone-centre phonon frequencies and heat capacity.
+
+[[datafile]]
+file = "LiFePO4_sg62_LithiumIronPhosphate_sevennet-omat.ncmat"
+label = "SevenNet-MF-ompa (OMat24 head)"
+reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head), trained on the same data with another architecture: zone-centre modes 5.0% low (MACE-OMAT-0 3.7%), msd of Li and Fe at 293 K 10 and 11% above the mean of the neutron refinements (MACE-OMAT-0 2 and 3%). Its heat capacity is close to that of MACE-OMAT-0."
+extra = true
+
+[[datafile]]
+file = "LiFePO4_sg62_LithiumIronPhosphate_mattersim-5m.ncmat"
+label = "MatterSim v1 5M"
+reason = "Phonons of the potential MatterSim v1 5M: zone-centre modes 5.9% low, msd of Fe, P and O at 293 K 12 to 23% above the mean of the neutron refinements, heat capacity from 100 to 300 K slightly above the measured one."
+extra = true
+
+[[datafile]]
+file = "LiFePO4_sg62_LithiumIronPhosphate_mace-mpa-0.ncmat"
+label = "MACE-MPA-0"
+reason = "Phonons of the potential MACE-MPA-0 (Materials Project and Alexandria data): zone-centre modes 9.8% low, msd at 293 K 10 to 20% above the mean of the neutron refinements, heat capacity from 100 to 300 K 5% above the measured one."
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of Li"
+cfg = [""]
+comment = "Room temperature refinements of single crystals: neutrons (Janssen et al. 2013, Toft-Petersen et al. 2015, shown) and X-rays (Janssen et al. 2013, Dal Bo and Hatert 2012, oxidised natural triphylite, on request). At 293.15 K LiFePO4_sg62_LithiumIronPhosphate.ncmat is +1.7% and +2.3% from the two neutron values, which differ by 1%. The phonons are harmonic, at the measured cell: no measurement at other temperatures was found."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_neutron_li"
+element = "Li"
+
+[[plot.data]]
+literature = "toftpetersen2015_lifepo4_li"
+element = "Li"
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_xray_li"
+element = "Li"
+extra = true
+
+[[plot.data]]
+literature = "dalbo2012_lifepo4_li"
+element = "Li"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of Fe"
+cfg = [""]
+comment = "Room temperature refinements of single crystals: neutrons (Janssen et al. 2013, Toft-Petersen et al. 2015, shown) and X-rays (Janssen et al. 2013, Dal Bo and Hatert 2012, oxidised natural triphylite, on request). At 293.15 K LiFePO4_sg62_LithiumIronPhosphate.ncmat is -0.6% and +6.7% from the two neutron values, which differ by 7%. The phonons are harmonic, at the measured cell: no measurement at other temperatures was found. The modes of Fe are the lowest, where machine-learned potentials differ most: the data files of the other potentials (on request) give +10.7%, +23.4%, +20.3% against the mean of the neutron values."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_neutron_fe"
+element = "Fe"
+
+[[plot.data]]
+literature = "toftpetersen2015_lifepo4_fe"
+element = "Fe"
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_xray_fe"
+element = "Fe"
+extra = true
+
+[[plot.data]]
+literature = "dalbo2012_lifepo4_fe"
+element = "Fe"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of P"
+cfg = [""]
+comment = "Room temperature refinements of single crystals: neutrons (Janssen et al. 2013, Toft-Petersen et al. 2015, shown) and X-rays (Janssen et al. 2013, Dal Bo and Hatert 2012, oxidised natural triphylite, on request). At 293.15 K LiFePO4_sg62_LithiumIronPhosphate.ncmat is -3.8% and +11.4% from the two neutron values, which differ by 16%. The phonons are harmonic, at the measured cell: no measurement at other temperatures was found."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_neutron_p"
+element = "P"
+
+[[plot.data]]
+literature = "toftpetersen2015_lifepo4_p"
+element = "P"
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_xray_p"
+element = "P"
+extra = true
+
+[[plot.data]]
+literature = "dalbo2012_lifepo4_p"
+element = "P"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Room temperature refinements of single crystals: neutrons (Janssen et al. 2013, Toft-Petersen et al. 2015, shown) and X-rays (Janssen et al. 2013, Dal Bo and Hatert 2012, oxidised natural triphylite, on request). At 293.15 K LiFePO4_sg62_LithiumIronPhosphate.ncmat is -2.1% and +8.4% from the two neutron values, which differ by 11%. The phonons are harmonic, at the measured cell: no measurement at other temperatures was found."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_neutron_o"
+element = "O"
+
+[[plot.data]]
+literature = "toftpetersen2015_lifepo4_o"
+element = "O"
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_xray_o"
+element = "O"
+extra = true
+
+[[plot.data]]
+literature = "dalbo2012_lifepo4_o"
+element = "O"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Li"
+cfg = [""]
+comment = "Neutron diffraction on single crystals at room temperature: Janssen et al. 2013 (the uij of the data file) and Toft-Petersen et al. 2015 (on request). The curves have the shape of the refinement of Janssen et al., scaled to the mean squared displacement of the phonon spectrum of Li. The two refinements differ in anisotropy (0.54 and 0.75, eigenvalue range over mean, the phonons 0.72), but the uij change the Bragg cross section by only 0.3% on average."
+xmin = 5
+xmax = 600
+max_shown = 12
+max_shown_reason = "A curve and a measured value for each of the six components of the uij of Li, whose site has no symmetry constraint."
+
+[[plot.data]]
+literature = "janssen2013_lifepo4_neutron_uij_li"
+
+[[plot.data]]
+literature = "toftpetersen2015_lifepo4_uij_li"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The measured spectrum (Goel et al. 2014, 300 K) is neutron-weighted and only shown in a figure, and the Fe partial spectrum of Rulev et al. 2025 (nuclear resonant scattering) was measured in an operando battery cell, also only in a figure."
+comment = "Harmonic phonons of the machine-learned potential MACE-OMAT-0 at the measured cell. Weighted by the neutron cross sections and broadened by 4 meV, the curves have peaks at 26, 55, 70 to 76, 112 and 133 meV and a gap from 81 to 107 meV, where Goel et al. name measured peaks at 25, 55, 75 and 120 meV and a gap from 85 to 105 meV. The Fe curve has peaks at 16 and 22 meV, as the nuclear resonant data (near 15 and 20 meV)."
+
+[[plot]]
+kind = "dispersion"
+title = "zone-centre infrared modes"
+directions = ["Gamma-X", "Gamma-Y", "Gamma-Z"]
+comment = "Transverse optical modes at the zone centre, measured at 300 K by infrared ellipsometry on single crystals (Stanislavchuk et al. 2017), against the branches of the calculation behind the phonon spectra of LiFePO4_sg62_LithiumIronPhosphate.ncmat (MACE-OMAT-0, no longitudinal optical splitting). Gamma-X, Gamma-Y and Gamma-Z are along a, b and c, and the modes polarised along a, b and c are B3u, B2u and B1u. Assigned in order of energy within each representation as in the publication, the 31 calculated modes are 3.7% below the measured ones on average (4.0% mean absolute difference, the hybrid DFT of the publication +1.6% and 5.0%). The candidate potentials give -5.0% (SevenNet-MF-ompa, OMat24 head), -5.9% (MatterSim) and -9.8% (MACE-MPA-0), and those trained on the Materials Project data only -12 to -19%. Their modes and those of the hybrid DFT are shown on request."
+
+[[plot.data]]
+literature = "stanislavchuk2017_lifepo4"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_maceomat_lifepo4"
+line = true
+line_reason = "Branches at steps of 0.04 in xi, followed through crossings by the overlap of the eigenvectors: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "stanislavchuk2017_lifepo4_dft"
+extra = true
+branch_reason = "The mode numbers of Table I of the publication, which gives the calculated and measured modes side by side."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_sevennetomat_lifepo4"
+note = "SevenNet-MF-ompa (OMat24 head)"
+extra = true
+branch_reason = "Numbered in order of energy within each representation, as Stanislavchuk et al. 2017 assign the measured modes."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_mattersim5m_lifepo4"
+note = "MatterSim v1 5M"
+extra = true
+branch_reason = "Numbered in order of energy within each representation, as Stanislavchuk et al. 2017 assign the measured modes."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_macempa0_lifepo4"
+note = "MACE-MPA-0"
+extra = true
+branch_reason = "Numbered in order of energy within each representation, as Stanislavchuk et al. 2017 assign the measured modes."
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured on a powder of crystallites of about 70 nm (Loos et al. 2015, uncertainty 2% above 20 K). The peak at 49 K is the antiferromagnetic order of Fe, which the phonon spectra do not contain, so below about 100 K the measured values are higher. From 100 to 300 K the curve is -1.4% from the measured values on average, as expected for a heat capacity at constant volume compared with one at constant pressure. The data files of the other potentials (on request) give -0.1% (SevenNet-MF-ompa (OMat24 head)), +1.4% (MatterSim v1 5M), +5.4% (MACE-MPA-0): MACE-MPA-0 is above the measured values, which a harmonic heat capacity can not be. Above room temperature the measured values rise beyond the classical limit of 3R per atom (185.5 J/(K mol) at 760 K, against 174.6), so the harmonic curve is 12% low at 700 K: LiFePO4 is strongly anharmonic there. No electronic term is added, as LiFePO4 is an insulator (the linear term that Loos et al. fit below 10 K they ascribe to electronic states of defects)."
+xmin = 2
+xmax = 780
+
+[[plot.data]]
+literature = "loos2015_lifepo4"
+divide_by = 7
+gamma = [0, 0]

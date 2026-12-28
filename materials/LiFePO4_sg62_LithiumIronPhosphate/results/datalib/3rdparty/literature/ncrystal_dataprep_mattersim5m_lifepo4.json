@@ -1,0 +1,227 @@
+{
+ "id": "ncrystal_dataprep_mattersim5m_lifepo4",
+ "reference": {
+  "authors": ["NCrystal developers"],
+  "title": "Phonons of LiFePO4 from the machine-learned potential MatterSim v1 5M, for the candidate data file LiFePO4_sg62_LithiumIronPhosphate_mattersim-5m.ncmat",
+  "publication": "ncrystal-dataprep (materials/LiFePO4_sg62_LithiumIronPhosphate)",
+  "year": 2026,
+  "url": "https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/materials/LiFePO4_sg62_LithiumIronPhosphate/README.md#own-calculation"
+ },
+ "origin": "Frequencies of the transverse optical modes of LiFePO4 at the zone centre, calculated with phonopy from the machine-learned potential MatterSim v1 5M (positions relaxed in the cell of COD 4001849, 1x2x2 supercell), the calculation behind the VDOS of that candidate data file, numbered in order of energy within each representation.",
+ "terms": "Apache-2.0",
+ "licence_stated_at": "https://github.com/tkittel/ncrystal-dataprep",
+ "quantity": "dispersion",
+ "calculated": true,
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "B3u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [121.6]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [161.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [236.8]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [262.9]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [289.5]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [321.9]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [451.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [476.3]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [535.7]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 10",
+   "xi": [0.0],
+   "wavenumber_invcm": [608.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 11",
+   "xi": [0.0],
+   "wavenumber_invcm": [893.7]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 12",
+   "xi": [0.0],
+   "wavenumber_invcm": [975.8]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u 13",
+   "xi": [0.0],
+   "wavenumber_invcm": [1042.2]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [166.6]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [198.9]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [210.4]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [231.4]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [328.3]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [427.4]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [438.7]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [516.3]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [877.9]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 1",
+   "xi": [0.0],
+   "wavenumber_invcm": [163.9]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 2",
+   "xi": [0.0],
+   "wavenumber_invcm": [173.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 3",
+   "xi": [0.0],
+   "wavenumber_invcm": [213.8]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 4",
+   "xi": [0.0],
+   "wavenumber_invcm": [252.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 5",
+   "xi": [0.0],
+   "wavenumber_invcm": [286.2]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 6",
+   "xi": [0.0],
+   "wavenumber_invcm": [339.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 7",
+   "xi": [0.0],
+   "wavenumber_invcm": [461.2]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 8",
+   "xi": [0.0],
+   "wavenumber_invcm": [479.2]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 9",
+   "xi": [0.0],
+   "wavenumber_invcm": [538.7]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 10",
+   "xi": [0.0],
+   "wavenumber_invcm": [602.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 11",
+   "xi": [0.0],
+   "wavenumber_invcm": [894.1]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 12",
+   "xi": [0.0],
+   "wavenumber_invcm": [1016.2]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u 13",
+   "xi": [0.0],
+   "wavenumber_invcm": [1072.5]
+  }
+ ]
+}

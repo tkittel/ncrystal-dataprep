@@ -1,0 +1,8 @@
+stdlib = [ "LiFePO4_sg62_LithiumIronPhosphate.ncmat" ]
+slow = [ "fetch.py", "mlip.py", "phonons.py" ]
+quick = [ "produce.py", "validate.py", "plots.py" ]
+patchid = 70
+changelog = """LiFePO4_sg62_LithiumIronPhosphate.ncmat: new file. Structure and \
+uij of the neutron single crystal refinement of Janssen et al. 2013 (COD \
+4001849, 293K), VDOS from harmonic phonons of the machine-learned \
+potential MACE-OMAT-0 at the measured cell."""

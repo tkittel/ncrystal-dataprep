@@ -50,7 +50,11 @@ the file is, and by the effect of anisotropic `uij`):
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
   are in.
-- New materials surveyed: NAC, YBCO, Fe3C, LiFePO4, YIG and Fe3O4. Cd metal
+- LiFePO4_sg62_LithiumIronPhosphate: new material. VDOS of MACE-OMAT-0
+  (Apache-2.0 data file, the model and OMat24 cited), magnetic scattering
+  as a header note: decided with the maintainer. Next: the preview of its
+  validation page.
+- New materials surveyed: NAC, YBCO, Fe3C, YIG and Fe3O4. Cd metal
   dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
   so it waits for tabulated absorption in NCrystal.
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
