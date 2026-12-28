@@ -54,6 +54,11 @@ the file is, and by the effect of anisotropic `uij`):
   (Apache-2.0 data file, the model and OMat24 cited), magnetic scattering
   as a header note: decided with the maintainer. Next: the preview of its
   validation page.
+- Requested by the maintainer, not yet arrived: Schmunk et al., total
+  cross sections of Ti, V, Y, Ta and W (Ti, V, Y, W); Joki et al., total
+  slow neutron cross sections of Ti, Zr and Hf (Ti, Zr, HfO2); the
+  specific heat of gallium selenide and thallium selenide (GaSe). Their
+  data points are in EXFOR already, except those of GaSe.
 - New materials surveyed: NAC, YBCO, Fe3C, YIG and Fe3O4. Cd metal
   dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
   so it waits for tabulated absorption in NCrystal.
