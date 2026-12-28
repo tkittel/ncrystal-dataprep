@@ -23,7 +23,8 @@
 
 # Fetches the input files: CIF files of the structures compared (Janssen et
 # al. 2013, neutron, used), the Materials Project entry, and lists the
-# tables taken from publications (measured displacements and TO modes).
+# tables taken from publications (measured displacements, TO modes and
+# heat capacities).
 
 from ncdataprep import fetch
 
@@ -55,6 +56,12 @@ def main():
            doi = '10.1063/1.4995282', terms = 'publication-values',
            note = ( 'Table I, TO modes at 300K measured by ellipsometry,'
                     ' and of hybrid DFT' ) )
+    p.add( 'loos2015_table8.csv',
+           origin = 'S. Loos et al., J. Chem. Thermodyn. 85 (2015) 77-85',
+           url = 'https://doi.org/10.1016/j.jct.2015.01.007',
+           doi = '10.1016/j.jct.2015.01.007', terms = 'publication-values',
+           note = ( 'Table 8, Cp of LiFePO4 from 2 to 773K (per mol of'
+                    ' LiFePO4)' ) )
     p.write()
 
 if __name__ == '__main__':
