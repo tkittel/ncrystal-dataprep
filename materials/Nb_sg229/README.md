@@ -115,5 +115,5 @@ transcribed), the measured dispersion (Nakagawa and Woods 1963, not held).
 - The VDOS is probably a few % too soft (msd +7%, Cv - Cp + gamma T). A
   stiffer curve (e.g. the full table of Landolt-Boernstein without the
   trimming, or a fit to the measured dispersion) would need the dynamics re-evaluated, which was not part of the review.
-- Arblaster 2017 Table 15 was copied from the text layer of the PDF: it
-  should be checked against the page.
+  Decided with the maintainer: kept, and on the shortlist for a further
+  round of materials (after Ni).

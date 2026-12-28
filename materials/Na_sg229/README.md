@@ -183,7 +183,7 @@ dispersion plot, Bragg edge data.
 
 ## Open issues
 
-- The VDOS is too stiff at room temperature: keep it (done, with the
-  numbers in the header), adopt the curve scaled by 0.937, or settle a
-  room temperature VDOS for K, Rb and Na together in a full pass
-  (question in `open.json`).
+- The VDOS is too stiff at room temperature. Decided with the
+  maintainer: keep it for now, and settle a room temperature VDOS for K,
+  Rb and Na together in a later full pass (e.g. from the force constants
+  of Millington and Squires 1971).

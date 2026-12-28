@@ -90,5 +90,7 @@ The sets spread by about 10%, so EXFOR does not test the VDOS.
 
 ## Open issues
 
-- VDOS too soft (msd +10%): keep, scale or recompute (`open.json`).
+- VDOS too soft (msd +10%). Decided with the maintainer: kept for now,
+  and first on the shortlist for a further round of materials (e.g.
+  recomputed from the force constants of Kresch et al. 2007).
 - Magnetic scattering not included (NCrystal feature).

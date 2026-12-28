@@ -110,8 +110,6 @@ Muhlestein 1971 (not held).
 
 ## Open issues
 
-- Arblaster 2025 Table 2 was copied from the text layer of the PDF (5 to
-  298.15K): it should be checked against the page.
 - The low-temperature stiffening (Cv up to 3.7% over Cp at 70K) and the
   E^2 extension below 10.34 meV are left as they are: their effect on
   cross sections at 293K is small (msd within 2.4% of the measured one).

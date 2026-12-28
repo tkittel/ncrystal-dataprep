@@ -123,6 +123,5 @@ from a figure of Munoz et al.), heat capacity over 298K (not transcribed).
 - The VDOS has too many modes at low energies (see the table). Replacing
   it (e.g. with DFT phonons of mp-146 or a fit to the measured dispersion)
   would make the heat capacity consistent, at an effect on the total cross
-  section of less than 0.15%. Question in `open.json`.
-- Arblaster 2017 Table 17 was copied from the text layer of the PDF: it
-  should be checked against the page.
+  section of less than 0.15%. Decided with the maintainer: kept, not on
+  the shortlist for a further round, as the effect is negligible.

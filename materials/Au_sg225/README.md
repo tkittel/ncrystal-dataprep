@@ -82,5 +82,3 @@ shown (none in a free source or a table held).
 
 - Absorption is 1/v: the 4.9eV resonance and the rise from 0.3eV are
   missing (NCrystal feature, not this file).
-- The Arblaster values were taken from the text layer of the publication
-  and checked by second differences, not by the table transcription step.

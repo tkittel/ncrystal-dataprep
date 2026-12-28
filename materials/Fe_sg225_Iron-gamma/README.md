@@ -100,6 +100,8 @@ Zarestky and Stassis) would make a dispersion plot (a full pass).
 
 ## Open issues
 
-- The default temperature (question in `open.json`).
+- Decided with the maintainer: no default temperature, 293.15K stays,
+  as users take the file for austenitic steels at room temperature. The
+  header says to use e.g. temp=1300K for pure gamma-iron.
 - NCrystal does not include magnetic scattering, probably not small for
   iron at these temperatures (triage).

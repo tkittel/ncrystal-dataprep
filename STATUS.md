@@ -159,9 +159,10 @@ the file is, and by the effect of anisotropic `uij`):
   read: energies in micro-eV or keV, wavelength columns (WVE-LN), and
   cross sections in a column not called DATA (local code in the plots.py
   of the bcc metals).
-- For ncrystal-datalib: EXFOR 11732002 (Fe-alpha) and 30591003 and
-  30591004 (Nb) are no longer shown by the validation of their materials,
-  so its check fails until they are removed from `3rdparty/exfor/`.
+- Shortlist for a further round of materials, if the maintainer decides
+  there is time: Ni_sg225 (VDOS too soft, msd 10% above Butt et al.
+  1988), then Nb_sg229 (msd 7% above). K, Rb and Na: a room temperature
+  VDOS for all three in one pass.
 - Tables of the quick passes typed from the PDF text layer were checked
   value by value against the page images: all match. Six more tables
   were transcribed and added to the validation of Pt, diamond, Ge, UO2

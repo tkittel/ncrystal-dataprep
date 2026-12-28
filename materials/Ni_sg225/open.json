@@ -1,6 +1,4 @@
 {
  "papers_wanted": [],
- "questions": [
-  "Ni_sg225: the VDOS of NCrystal 4.4.6 (digitised from Fig. 4 of Kresch et al. 2007, measured DOS, temperature not known) is kept, with its deficit stated in the header. It is too soft: msd at 293.15K 0.00515 Aa^2 against 0.00469(13) recommended by Butt et al. 1988 (+9.8%, 3.6 standard deviations) and 0.00463 from the Sears and Shelley 1991 model, and Cv at 100K 3.7% above NIST-JANAF Ni-001 less gamma T. With energies scaled by 1.05 (output/Ni_sg225_vdos_x1.05.ncmat, shown in the README plots, not on the validation page) the msd fits Butt (0.00469), Bragg cross sections at 293.15K rise by 3.2% at 1 Aa and 1.1% at 2 Aa, the total cross section changes by -0.13% and +0.27%, but against NIST-JANAF the scaled curve is too hard (Cv 1.8% low at 100K, entropy energies 0.4 to 2.3% low from 100 to 300K, where the magnetic entropy makes the comparison a lower bound). A Born-von Karman DOS from the force constants of Kresch et al. 2007, Table II (msd 0.00464 with the 10K and 0.00495 Aa^2 with the 300K constants, triage), would replace the digitised curve by a calculated one. Proposal: keep the 4.4.6 curve for 5.0.0 (total cross sections change by under 0.3%) and recompute from Table II in a later pass. Keep, scale by 1.05, or recompute now?"
- ]
+ "questions": []
 }
