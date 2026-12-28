@@ -25,8 +25,9 @@
 # Writes PbO-beta_sg57_Massicot.ncmat: structure of Hill (1985, COD 9007710,
 # neutron powder) with its representative positions, VDOS curves of the
 # earlier file, and shapes of the displacements (uij) from phonondb
-# (scripts/phonons.py). Also output/ with the VDOS curves of phonondb
-# instead, for comparisons only.
+# (scripts/phonons.py). Also output/PbO-beta_sg57_Massicot_phonondb.ncmat
+# with the VDOS curves of the later phonondb entry instead, a candidate
+# shown on the validation page.
 
 import json
 
@@ -36,6 +37,7 @@ from phonons import cell, sites, spacegroup
 from ncdataprep import matutils, phonons
 
 fn = 'PbO-beta_sg57_Massicot.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Massicot (beta-PbO, lead monoxide, orthorhombic, SG-57 / Pbcm)
@@ -85,6 +87,30 @@ later version of phonondb [2]. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves.
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-20878 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell (a={a:g}, b={b:g},
+c={c:g}Aa). The {n} slightly imaginary frequencies on the mesh (down to
+{fmin:.3f}THz) are left out.
+"""
+
+def phonondb_header( text ):
+    d = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                    .read_text() )
+    a, b, c = ( d['cell'][i][i] for i in range( 3 ) )
+    vdos = vdos_phonondb.lstrip( '\n' ).format(
+        a = a, b = b, c = c, n = d['n_imaginary'],
+        fmin = d['min_frequency_THz'] )
+    start = text.index( 'The VDOS curves were calculated' )
+    refs = text.index( 'References:' )
+    oclimax = text.index( ' [3]:' )
+    end = text.index( '\n\n', oclimax )
+    return ( text[:start] + vdos + '\n'
+             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
+
 compatible = ( 'https://www.crystallography.net/cod/2311040.html', )
 
 def uij( site ):
@@ -116,14 +142,13 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header( text ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Pb', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

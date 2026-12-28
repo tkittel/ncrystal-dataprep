@@ -112,8 +112,9 @@ same. Both are 1-2% too soft against the JANAF entropy (100-300K), and
 Cv agrees with Cp within 2.5% up to 300K (at higher temperatures Cp
 exceeds Cv, as expected). The msd of the file is 7-12% above Hill's Ueq,
 which come from a powder refinement and are less certain than the
-entropy. The curves are kept. `output/PbO-beta_sg57_Massicot.ncmat` has the
-phonondb curves instead, for comparison.
+entropy. The curves are kept.
+`output/PbO-beta_sg57_Massicot_phonondb.ncmat` has the phonondb curves
+instead, for comparison.
 
 ## Validation
 
@@ -121,8 +122,13 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (to 300K, where Cp - Cv
+exceeds the differences between the candidates) and entropy against
+NIST-JANAF O-006, of the msd (Ueq) and uij of Pb and O against Hill 1985
+(COD 9007710, room temperature taken as 293K, no uncertainties in the CIF),
+and of the phonon spectra, with the phonondb variant as an extra data file,
+and the summary of `results/summary.md`.
 
 ## Open issues
 

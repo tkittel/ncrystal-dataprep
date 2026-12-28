@@ -1,0 +1,19 @@
+{
+ "id": "hill1985_pbo_o",
+ "reference": {
+  "authors": ["R.J.Hill"],
+  "title": "Refinement of the structure of orthorhombic PbO (massicot) by Rietveld analysis of neutron powder diffraction data",
+  "publication": "Acta Crystallographica C41 (1985) 1281-1284",
+  "year": 1985,
+  "doi": "10.1107/S0108270185007454"
+ },
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of O in beta-PbO from the Rietveld refinement of neutron powder diffraction on synthetic PbO at room temperature (taken as 293 K), as given in COD entry 9007710 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01446]
+  }
+ ]
+}

@@ -1,6 +1,49 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Massicot (beta-PbO, lead monoxide, orthorhombic, SG-57 / Pbcm)
+#
+# Under usual conditions this phase is stable from 762K to the melting point
+# at 1159K (NIST-JANAF). Below 762K the tetragonal alpha-PbO (litharge) is
+# stable, but beta-PbO persists on cooling, and occurs as the mineral
+# massicot. For more details about the phase change, see:
+#
+#   Risold, D., Nagata, J.-I. and Suzuki, R. O., "Thermodynamic description
+#   of the Pb-O system", Journal of Phase Equilibria 19 (1998) 213
+#
+# Structure converted from:
+#
+#    "Refinement of the structure of orthorhombic PbO (massicot) by Rietveld
+#     analysis of neutron powder diffraction data"
+#    Hill, R. J. [Acta Crystallographica C 41, 1985]
+#    DOI: https://dx.doi.org/10.1107/S0108270185007454
+#    Crystallography Open Database entry 9007710
+#    https://www.crystallography.net/cod/9007710.html
+#
+# The earlier neutron study of Kay (1961, COD 2311040) has a 0.5% longer c
+# axis (4.775Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2311040.html
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-20878 (with Born charges) in the later version of
+# phonondb [2], made at its relaxed cell (a=5.9148, b=5.52152,
+# c=4.71553Aa). The 16 slightly imaginary frequencies on the mesh (down to
+# -0.089THz) are left out.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for PbO (mp-20878) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/b6ebd37d-2db1-4e84-bd23-a7ac956f39ad
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-20878 in the
+# later version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 5.8931 5.4904 4.7528

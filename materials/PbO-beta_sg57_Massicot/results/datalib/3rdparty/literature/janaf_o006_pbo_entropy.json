@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o006_pbo_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-006 (lead oxide, yellow)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of yellow PbO (massicot, beta-PbO) per mol of PbO, from 100 to 1100 K, from table O-006 of NIST-JANAF (the phase is stable above 762 K and metastable below). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 762.0, 800.0, 900.0, 1000.0, 1100.0],
+   "s_J_per_K_mol": [28.284, 51.547, 68.701, 68.985, 82.565, 93.609, 102.958, 111.104, 115.69, 118.355, 124.917, 130.93, 136.499]
+  }
+ ]
+}
