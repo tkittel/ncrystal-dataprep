@@ -359,6 +359,22 @@ literature = "sato2023_fe"
 extra_temperatures = [573, 673, 873, 923, 973, 1023, 1073]
 
 [[plot]]
+kind = "total_xs"
+title = "resonances, 174 eV to 335 keV"
+cfg = [""]
+comment = "Above about 100 eV the resonances of iron shape the cross section. \
+NCrystal does not model them: it gives the scattering of the free atoms and \
+an absorption proportional to 1/v, 11.2 barn here. Havens and Rainwater 1951 \
+measured 17 energies from 174 eV to 335 keV: within 2% of that at 174 and \
+225 eV, up to 24% higher at 260 to 430 eV, and 16 to 61% lower from 0.5 to \
+335 keV."
+xmin = 100
+xmax = 5e5
+
+[[plot.data]]
+exfor = "11732002"
+
+[[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
@@ -429,8 +445,6 @@ used."
 #   factor of 9 to 12 below all other data. Read as wavelengths (Aa) in the
 #   EN column and cross sections in units of 10 barn, their medians are
 #   1.005 and 1.058 of the curve: coding errors, left out until corrected.
-# - 11732002: Havens and Rainwater 1951 from 174 eV to 335 keV, the
-#   resonances of iron, out of the range of the plots.
 """
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title, 'publication' : publication,

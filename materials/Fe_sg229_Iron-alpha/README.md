@@ -61,9 +61,9 @@ ENDF/B-VIII without a reference, the "five decimals" comment.
   2026-09-08): 34 subentries. Used: 13733005 (Harvey et al. 1982),
   11714002-4 (Palevsky and Hughes 1953, 1100, 300 and 100K), 11732014 and
   11732016 (Havens and Rainwater 1951), 30177002 (Vinhas et al. 1967, added
-  to the validation). Not used: 31794002/3 (Vinhas et al. 1981, coding
-  errors, see Validation), 11732002 (resonances from 174 eV), 23662002-4
-  (Gkatis et al. 2024, transmissions that give 3 to 8 barn against 11.3 to
+  to the validation), 11732002 (Havens and Rainwater 1951, resonances from
+  174 eV, in a plot of its own). Not used: 31794002/3 (Vinhas et al. 1981,
+  coding errors, see Validation), 23662002-4 (Gkatis et al. 2024, transmissions that give 3 to 8 barn against 11.3 to
   11.7 of all other data, per the triage), sets from 2.4 eV on (Harvey
   1974 and 1984, Moore 1963, Hibdon 1953), single points and empty ones.
   Literature in ncrystal-datalib: Santisteban et al. 2001, Sato et al. 2023.
@@ -108,10 +108,11 @@ Vinhas et al. 1981 (EXFOR 31794002, 31794003): as coded, the medians are
 0.084 and 0.116 of the file. Read as wavelengths (Aa) in the EN column and
 cross sections in units of 10 barn, they are 1.005 and 1.058.
 
-Delivered to ncrystal-datalib (`results/datalib/`): the three total cross
+Delivered to ncrystal-datalib (`results/datalib/`): four total cross
 section plots (thermal, Palevsky and Hughes at three temperatures, Sato et
-al. 2023), heat capacity and entropy (NIST-JANAF Fe-004 from 100K), msd
-(Butt et al., Sears and Shelley). Missing: heat capacity below 100K (no
+al. 2023, the resonances from 174 eV), heat capacity and entropy
+(NIST-JANAF Fe-004 from 100K), msd (Butt et al., Sears and Shelley).
+Missing: heat capacity below 100K (no
 measurements held), a measured phonon spectrum (Mauger et al., Phys. Rev.
 B 90 (2014) 064303 measured it from 300 to 1500K, not transcribed).
 
