@@ -30,7 +30,6 @@
 # plots and data from publications.
 
 import itertools
-import json
 
 import NCrystal as NC
 import numpy as np
@@ -141,18 +140,6 @@ def plot_msd():
            f'Sears and Shelley {sears_msd( 293 ):.5f}, Peng et al. '
            f'{peng_b / b:.5f} Aa^2' )
 
-def exfor( s ):
-    # Energies (eV) and cross sections of an EXFOR subentry in input/,
-    # energy bins (EN-MIN, EN-MAX) taken at their geometric mean.
-    d = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                      ).read_text() )['data']
-    c = dict( zip( d['heads'], d['data'], strict = True ) )
-    if 'EN' not in c:
-        return ( np.sqrt( np.asarray( c['EN-MIN'] )
-                          * np.asarray( c['EN-MAX'] ) ),
-                 np.asarray( c['DATA'] ) )
-    return compare.exfor( s )[:2]
-
 def plot_exfor( plt ):
     m = review.load( stdlib() )
     Em = np.geomspace( 0.002, 10, 600 )
@@ -162,7 +149,7 @@ def plot_exfor( plt ):
                  label = 'Th_sg225.ncmat, 293.15K' )
     bands = ( 0.01, 0.03, 0.1, 0.3, 1.0, 3.0 )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
-        E, xs = exfor( s )
+        E, xs = compare.exfor( s )[:2]
         sel = ( E > 1e-3 ) & ( E < 10 ) & ( xs > 0 )
         E, xs = E[sel], xs[sel]
         r = xs / compare.total_xs( m, NC.ekin2wl( E ) )

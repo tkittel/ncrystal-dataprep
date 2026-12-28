@@ -123,12 +123,22 @@ def janaf( table, tmin = 0.0, tmax = None ):
             rows.append( ( float( p[0] ), float( p[1] ), float( p[2] ) ) )
     return np.array( rows ).T
 
+# Energy units of EXFOR, in eV (MEV is MeV).
+EXFOR_EV = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MICRO-EV' : 1e-6, 'KEV' : 1e3,
+             'MEV' : 1e6 }
+
+def _exfor_raw( subentry ):
+    return json.loads( ( matutils.subdir( 'input' )
+                         / f'exfor_{subentry}.json' ).read_text() )
+
 def exfor( subentry ):
-    # Energies (eV), values and all columns of an EXFOR subentry in input/
-    # (energies or wavelengths, or one energy in its common data), with
-    # values of its common data (e.g. TEMP).
-    raw = json.loads( ( matutils.subdir( 'input' )
-                        / f'exfor_{subentry}.json' ).read_text() )
+    # Energies (eV), values and all columns of an EXFOR subentry in input/,
+    # with values of its common data (e.g. TEMP). Energies from EN, from
+    # bins (EN-MIN and EN-MAX, at their geometric mean), from wavelengths
+    # (WVE-LN) or from one energy in the common data. Values from DATA, or
+    # where it is not in barn and another column is (e.g. transmissions
+    # and cross sections), from the first DATA column in barn.
+    raw = _exfor_raw( subentry )
     d = raw['data']
     cols = dict( zip( d['heads'], d['data'], strict = True ) )
     units = dict( zip( d['heads'], d['units'], strict = True ) )
@@ -137,19 +147,36 @@ def exfor( subentry ):
         for h, u, v in zip( c['heads'], c['units'], c['data'],
                             strict = True ):
             common.setdefault( h, ( u, v[0] ) )
+    ks = [ h for h in d['heads'] if h.startswith( 'DATA' ) and 'ERR' not in h ]
+    k = 'DATA' if 'DATA' in cols else ks[0]
+    if units[k] != 'B':
+        k = next( ( h for h in ks if units[h] == 'B' ), k )
+    n = len( cols[k] )
+    def ev( h ):
+        return np.asarray( cols[h], dtype = float ) * EXFOR_EV[ units[h] ]
     if 'EN' in cols:
-        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ units['EN'] ]
-        E = np.asarray( cols['EN'] ) * f
+        E = ev( 'EN' )
+    elif 'EN-MIN' in cols and 'EN-MAX' in cols:
+        E = np.sqrt( ev( 'EN-MIN' ) * ev( 'EN-MAX' ) )
     elif 'WVE-LN' in cols:
         f = { 'ANGSTROM' : 1.0, 'NM' : 10.0 }[ units['WVE-LN'] ]
-        E = NC.wl2ekin( np.asarray( cols['WVE-LN'] ) * f )
+        E = NC.wl2ekin( np.asarray( cols['WVE-LN'], dtype = float ) * f )
     else:
         u, v = common['EN']
-        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MEV' : 1e6 }[ u ]
-        E = np.full( len( cols['DATA'] ), v * f )
+        E = np.full( n, v * EXFOR_EV[u] )
     for h, ( _, v ) in common.items():
         cols.setdefault( h, v )
-    return E, np.asarray( cols['DATA'] ), cols
+    return E, np.asarray( cols[k] ), cols
+
+def exfor_temperature( subentry, default = 293.15 ):
+    # Temperature (K) in the common data of an EXFOR subentry in input/
+    # (TEMP in K or DEG-C), or default.
+    for c in _exfor_raw( subentry ).get( 'common', [] ):
+        for h, u, v in zip( c['heads'], c['units'], c['data'],
+                            strict = True ):
+            if h == 'TEMP':
+                return v[0] + ( 273.15 if u == 'DEG-C' else 0.0 )
+    return default
 
 def mp_phonon_dos( mpid ):
     # Total phonon DOS of a Materials Project entry in input/ (from

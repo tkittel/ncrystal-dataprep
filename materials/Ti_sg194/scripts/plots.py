@@ -76,16 +76,6 @@ def mp():
 def msd_at( f, T ):
     return NC.createInfo( f'{f};temp={T}K' ).atominfos[0].msd
 
-def exfor( s ):
-    # As compare.exfor, also for other units of the energy.
-    raw = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                        ).read_text() )
-    d = raw['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    u = dict( zip( d['heads'], d['units'], strict = True ) )['EN']
-    f = { 'EV' : 1.0, 'MEV' : 1e6, 'MICRO-EV' : 1e-6 }[u]
-    return np.asarray( cols['EN'] ) * f, np.asarray( cols['DATA'] )
-
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     new = NC.load( f'{data_file()};temp=293.15K;comp=bragg' )
@@ -190,7 +180,7 @@ def plot_xs_exfor( plt ):
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
                  label = 'Ti_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
-        E, xs = exfor( s )
+        E, xs = compare.exfor( s )[:2]
         sel = E < 50
         E, xs = E[sel], xs[sel]
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',

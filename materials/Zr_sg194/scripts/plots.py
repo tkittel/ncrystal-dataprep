@@ -51,8 +51,6 @@ exfor_sets = ( ( '30468008', 'Salama et al. 1973' ),
                ( '21842023', 'Koester et al. 1981' ),
                ( '10501018', 'Malik et al. 1970' ) )
 exfor_cold = '11782006'
-units = { 'EV' : 1.0, 'KEV' : 1e3, 'MEV' : 1e6, 'MILLI-EV' : 1e-3,
-          'MICRO-EV' : 1e-6 }
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
@@ -76,16 +74,6 @@ def mp():
 
 def msd_at( f, T ):
     return NC.createInfo( f'{f};temp={T}K' ).atominfos[0].msd
-
-def exfor( s ):
-    # As compare.exfor, also for other units of the energy.
-    raw = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                        ).read_text() )
-    d = raw['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    u = dict( zip( d['heads'], d['units'], strict = True ) )['EN']
-    return ( np.asarray( cols['EN'] ) * units[u], np.asarray( cols['DATA'] ),
-             cols )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -189,7 +177,7 @@ def plot_xs_exfor( plt ):
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
                  label = 'Zr_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
-        E, xs, _ = exfor( s )
+        E, xs, _ = compare.exfor( s )
         sel = ( E < 30 ) & ( E > 1e-3 )
         E, xs = E[sel], xs[sel]
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',
@@ -217,7 +205,7 @@ def plot_xs_exfor( plt ):
 def plot_xs_cold( plt ):
     # Below the Bragg cut-off (2.61 meV): Palevsky 1955 at its three
     # temperatures (ratios below 2.4 meV, clear of the first Bragg edge).
-    E, xs, cols = exfor( exfor_cold )
+    E, xs, cols = compare.exfor( exfor_cold )
     T = np.asarray( cols['TEMP'] )
     Em = np.geomspace( 1e-4, 6e-3, 300 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )

@@ -28,7 +28,6 @@
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Sc, and
 # the Materials Project no phonons of Sc.
 
-import json
 
 import NCrystal as NC
 import numpy as np
@@ -72,16 +71,6 @@ def sears_b( T ):
 
 def msd_at( f, T ):
     return NC.createInfo( f'{f};temp={T}K' ).atominfos[0].msd
-
-def exfor( s ):
-    # As compare.exfor, also for energies in keV.
-    raw = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                        ).read_text() )
-    d = raw['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    u = dict( zip( d['heads'], d['units'], strict = True ) )['EN']
-    f = { 'EV' : 1.0, 'KEV' : 1e3, 'MEV' : 1e6 }[u]
-    return np.asarray( cols['EN'] ) * f, np.asarray( cols['DATA'] )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -198,7 +187,7 @@ def plot_xs_exfor( plt ):
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
                  label = 'Sc_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
-        E, xs = exfor( s )
+        E, xs = compare.exfor( s )[:2]
         sel = E < 30
         E, xs = E[sel], xs[sel]
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',

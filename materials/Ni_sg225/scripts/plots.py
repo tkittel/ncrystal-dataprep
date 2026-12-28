@@ -59,18 +59,6 @@ gamma = 7.02e-3
 exfor_shown = [ '11762002', '11355002', '21070002', '11468003', '21282003' ]
 exfor_extra = [ '11732004', '10501015', '41323003', '30776005' ]
 
-def exfor( s ):
-    # Energies (eV) and cross sections of an EXFOR subentry in input/: as
-    # compare.exfor, also for energies in keV (Dilg et al. 1974).
-    import json
-    d = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                      ).read_text() )['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    if dict( zip( d['heads'], d['units'], strict = True ) ).get( 'EN' ) \
-       == 'KEV':
-        return 1e3 * np.asarray( cols['EN'] ), np.asarray( cols['DATA'] )
-    return compare.exfor( s )[:2]
-
 def data_file():
     return matutils.subdir( 'results' ) / fn
 
@@ -176,7 +164,7 @@ def plot_xs_exfor( plt ):
                              layout = 'constrained' )
     axs[0].plot( Em, xs( Em ), lw = 1, color = 'k', label = f'{fn}, 293.15K' )
     for i, s in enumerate( exfor_shown + exfor_extra ):
-        E, y = exfor( s )
+        E, y = compare.exfor( s )[:2]
         r = y / xs( E )
         mk = 'o' if s in exfor_shown else 'x'
         axs[0].plot( E, y, mk, ms = 2, color = f'C{i % 10}',

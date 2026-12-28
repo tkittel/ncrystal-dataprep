@@ -62,18 +62,6 @@ exfor_extra = [ '22505003', '41323004', '30776010', '11791002', '13733008' ]
 # Single crystals, compared without Bragg scattering.
 exfor_single = [ '13733006', '13733007' ]
 
-def exfor( s ):
-    # Energies (eV) and cross sections of an EXFOR subentry in input/: as
-    # compare.exfor, also for energies in keV (Dilg and Mannhart 1974).
-    import json
-    d = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                      ).read_text() )['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    if dict( zip( d['heads'], d['units'], strict = True ) ).get( 'EN' ) \
-       == 'KEV':
-        return 1e3 * np.asarray( cols['EN'] ), np.asarray( cols['DATA'] )
-    return compare.exfor( s )[:2]
-
 def data_file():
     return matutils.subdir( 'results' ) / fn
 
@@ -186,7 +174,7 @@ def plot_xs_exfor( plt ):
                              layout = 'constrained' )
     axs[0].plot( Em, xs( Em ), lw = 1, color = 'k', label = f'{fn}, 293.15K' )
     for i, s in enumerate( exfor_shown + exfor_extra ):
-        E, y = exfor( s )
+        E, y = compare.exfor( s )[:2]
         r = y / xs( E )
         mk = 'o' if s in exfor_shown else 'x'
         axs[0].plot( E, y, mk, ms = 2, color = f'C{i % 10}',
@@ -208,7 +196,7 @@ def plot_xs_exfor( plt ):
     plots.save( fig, 'xs_exfor.svg' )
     m0 = NC.load( f'{data_file()};temp=293.15K;bragg=0' )
     for s in exfor_single:
-        en, y = exfor( s )
+        en, y = compare.exfor( s )[:2]
         r = y / ( m0.scatter.xsect( ekin = en ) + m0.absorption.xsect(
             ekin = en ) )
         bands = [ ( lo, hi, ( en >= lo ) & ( en < hi ) ) for lo, hi in (

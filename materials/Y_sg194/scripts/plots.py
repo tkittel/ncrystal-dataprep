@@ -28,7 +28,6 @@
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Y, and
 # the Materials Project no phonons of Y.
 
-import json
 
 import NCrystal as NC
 import numpy as np
@@ -50,8 +49,6 @@ exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
                ( '11634004', 'Schmunk et al. 1960' ),
                ( '11788005', 'Seth et al. 1958' ),
                ( '21842022', 'Koester et al. 1981' ) )
-units = { 'EV' : 1.0, 'KEV' : 1e3, 'MEV' : 1e6, 'MILLI-EV' : 1e-3,
-          'MICRO-EV' : 1e-6 }
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
@@ -68,15 +65,6 @@ def sears_b( T ):
 
 def msd_at( f, T ):
     return NC.createInfo( f'{f};temp={T}K' ).atominfos[0].msd
-
-def exfor( s ):
-    # As compare.exfor, also for other units of the energy.
-    raw = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json'
-                        ).read_text() )
-    d = raw['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    u = dict( zip( d['heads'], d['units'], strict = True ) )['EN']
-    return np.asarray( cols['EN'] ) * units[u], np.asarray( cols['DATA'] )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -179,7 +167,7 @@ def plot_xs_exfor( plt ):
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
                  label = 'Y_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
-        E, xs = exfor( s )
+        E, xs = compare.exfor( s )[:2]
         sel = E < 30
         E, xs = E[sel], xs[sel]
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',

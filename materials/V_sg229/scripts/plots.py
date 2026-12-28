@@ -29,7 +29,6 @@
 # files for ncrystal-datalib: validation plots and data from publications.
 
 import csv
-import json
 
 import NCrystal as NC
 import numpy as np
@@ -239,32 +238,10 @@ def plot_msd( plt ):
         print( f'Bragg cross section at {wl:g} Aa, 293K: {x[0]:.4f} barn' )
 
 def exfor_data( s ):
-    # Energies (eV), cross sections (barn) and temperature (K, 293.15 if
-    # not given) of an EXFOR subentry in input/ (the column in barn where
-    # there are several, e.g. transmissions and cross sections).
-    raw = json.loads( ( matutils.subdir( 'input' ) / f'exfor_{s}.json' )
-                      .read_text() )
-    d = raw['data']
-    cols = dict( zip( d['heads'], d['data'], strict = True ) )
-    units = dict( zip( d['heads'], d['units'], strict = True ) )
-    k = next( h for h in d['heads'] if h.startswith( 'DATA' )
-              and 'ERR' not in h and units[h] == 'B' )
-    if 'EN' in cols:
-        f = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MICRO-EV' : 1e-6, 'KEV' : 1e3,
-              'MEV' : 1e6 }[ units['EN'] ]
-        E = np.asarray( cols['EN'], dtype = float ) * f
-    else:
-        # Wavelengths in Aa (e.g. Vinhas et al. 1967).
-        assert units['WVE-LN'] == 'ANGSTROM'
-        E = NC.wl2ekin( np.asarray( cols['WVE-LN'], dtype = float ) )
-    xs = np.asarray( cols[k], dtype = float )
-    t = 293.15
-    for c in raw.get( 'common', [] ):
-        for h, u, v in zip( c['heads'], c['units'], c['data'],
-                            strict = True ):
-            if h == 'TEMP':
-                t = v[0] + ( 273.15 if u == 'DEG-C' else 0.0 )
-    return E, xs, t
+    # Energies (eV), cross sections (barn) and temperature (K) of an EXFOR
+    # subentry in input/.
+    E, xs, _ = compare.exfor( s )
+    return E, xs, compare.exfor_temperature( s )
 
 def exfor_ratios():
     # Median ratio of the EXFOR data to the file (at the temperature of the
