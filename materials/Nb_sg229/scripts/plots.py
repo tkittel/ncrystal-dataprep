@@ -282,6 +282,7 @@ validation = """\
 kind = "total_xs"
 title = "thermal neutrons"
 cfg = [""]
+extra_cfg = ["temp=78K", "temp=425K"]
 comment = "Bragg scattering makes up most of the cross section of niobium \
 below 0.1 eV (4.5 of 6.5 barn at 1.8 Aa wavelength). At 1 Aa inelastic \
 scattering is 2.3 barn of the total 6.7 barn. Wang et al. 2011 agree within \
@@ -291,8 +292,9 @@ meV to 1 eV in the other. Serpa 1970 agrees within 0.6% from 0.1 to 1 eV and \
 is 2.9% higher from 1 to 2.2 eV, 21% lower in the Bragg region. Endo et al. \
 2022 (10 mm sample) agree within 1% from 10 to 100 meV and are 5 to 8% \
 higher from 0.1 to 30 eV, as is their 3 mm sample (on request). Adib et al. \
-1981 (on request) are 43% higher below the Bragg cut-off (3.8 meV) and 8% \
-lower from 0.1 to 2 eV."
+1981 (on request, the only data at other temperatures) are 42 to 50% higher \
+below the Bragg cut-off (3.8 meV) at 78, 293 and 425 K alike, and 8% lower \
+from 0.1 to 2 eV at 293 K."
 
 [[plot.data]]
 exfor = "31668002"
@@ -315,6 +317,14 @@ extra = true
 
 [[plot.data]]
 exfor = "30591002"
+extra = true
+
+[[plot.data]]
+exfor = "30591004"
+extra = true
+
+[[plot.data]]
+exfor = "30591003"
 extra = true
 
 [[plot]]
@@ -381,12 +391,6 @@ cfg = [""]
 no_data_reason = "No measured phonon spectrum of niobium is shown: the \
 spectra in the sources of Nb_sg229.ncmat are calculated from force constants \
 fitted to the measured dispersion."
-
-# EXFOR data which is not used:
-# - 30591003 and 30591004: Adib et al. 1981 at 425 and 78 K, below 5 meV
-#   only, 42 to 50% higher than the curves below the Bragg cut-off, as their
-#   set at 293 K (30591002), whereas the other measurements agree within a
-#   few % from 0.1 to 1 eV, where Adib et al. are 8% lower.
 """
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title, 'publication' : publication,

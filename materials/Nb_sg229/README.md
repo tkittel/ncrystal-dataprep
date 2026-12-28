@@ -60,8 +60,7 @@ note on the softness of the VDOS.
   2026-09-08): 32 subentries. Used: 31668002 (Wang et al. 2011), 11751005
   and 11751021 (Wu et al. 1947), 10404006 (Serpa 1970), 23605003 (Endo et
   al. 2022, 10 mm), and on request 23605002 (Endo et al., 3 mm) and
-  30591002 (Adib et al. 1981, 293K). Not used: 30591003/4 (Adib et al. at
-  425 and 78K, see Validation), the 94Nb sets of Serpa (10404002-5),
+  30591002-4 (Adib et al. 1981, 293, 425 and 78K). Not used: the 94Nb sets of Serpa (10404002-5),
   transmissions and resonance data from 1.3 eV (Pilcher 1955, Drindak 2006,
   Meaze 2011), resonance parameters and single points.
 
@@ -99,15 +98,14 @@ mm) and 1.060 (3 mm) at 10-100 meV, 1.04 to 1.08 from 0.1 to 30 eV. Adib
 et al. 1981: 1.43 (293K), 1.50 (425K) and 1.42 (78K) below 5 meV, 0.917
 from 0.1 to 2 eV. Their excess below the cut-off does not change with
 temperature and their level from 0.1 to 2 eV is 8% below the other sets,
-so the sets at 78 and 425K are left out and the one at 293K is shown on
-request only. This leaves no data on the temperature dependence.
+so all three are shown on request only, as the only data on the
+temperature dependence.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
-(5 sets shown, 2 on request), heat capacity and entropy (Arblaster 2017,
+(5 sets shown, 4 on request), heat capacity and entropy (Arblaster 2017,
 with gamma), msd (Butt et al., Sears and Shelley). The second total cross
 section plot of ncrystal-datalib (Adib et al. at 78, 293 and 425K) is
-dropped: `ncdatalibtool check` then reports 30591003 and 30591004 as
-unused in `3rdparty/exfor/`. Missing: heat capacity over 298K (not
+merged into the first. Missing: heat capacity over 298K (not
 transcribed), the measured dispersion (Nakagawa and Woods 1963, not held).
 
 ## Open issues
