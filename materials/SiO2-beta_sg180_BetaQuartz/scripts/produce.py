@@ -42,7 +42,7 @@ uij = { 'Si' : ( 0.02646, 0.02011, 0.01991, 0.01005, 0, 0 ),
 ueq = { 'Si' : 0.0229, 'O' : 0.0548 }
 
 header = """
-Beta-quartz (SiO2, high quartz, hexagonal, SG-180 / P6_222)
+Beta-quartz (beta-SiO2, high quartz, hexagonal, SG-180 / P6_222)
 
 Under usual conditions this phase exists from 847K, where it forms from
 alpha-quartz, to about 1079K, where cristobalite becomes the stable phase.

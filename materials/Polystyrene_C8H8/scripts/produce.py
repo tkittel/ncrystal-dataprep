@@ -45,7 +45,7 @@ fn_rpi = 'Polystyrene_C8H8_RPI.ncmat'
 density_rpi = 1.045
 
 header = """
-Polystyrene ((C8H8)n, amorphous solid)
+Polystyrene ((C8H8)n, PS, amorphous solid)
 
 Atactic polystyrene, an amorphous solid below its glass transition at
 about 373K [1]. The density, {density}g/cm3, is in the middle of the values

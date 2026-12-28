@@ -38,7 +38,7 @@ from ncdataprep import matutils, phonons
 fn = 'HfO2_sg14_HafniumOxide.ncmat'
 
 header = """
-Hafnium Dioxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
+Hafnium dioxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
 
 Under usual conditions this phase exists from 0 to about 2050K, where it
 turns tetragonal.

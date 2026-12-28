@@ -35,7 +35,7 @@ fn = 'LiH_sg225_LithiumHydride.ncmat'
 a = 4.0834
 
 header = """
-Lithium Hydride (LiH, cubic, SG-225 / Fm-3m)
+Lithium hydride (LiH, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 962K.
 

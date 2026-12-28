@@ -36,7 +36,7 @@ fn = 'LiF_sg225_LithiumFlouride.ncmat'
 a = 4.0269
 
 header = """
-Lithium Fluoride (LiF, griceite, cubic, SG-225 / Fm-3m)
+Lithium fluoride (LiF, griceite, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 1121K.
 

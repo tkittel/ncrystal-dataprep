@@ -38,7 +38,7 @@ from ncdataprep import matutils, phonons
 fn = 'Mg2SiO4_sg62_MagnesiumSilicate.ncmat'
 
 header = """
-Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
+Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
 
 Under usual conditions this phase exists from 0 to the melting point at
 2163K.

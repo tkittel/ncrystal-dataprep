@@ -60,7 +60,7 @@ craven = { 'B1' : ( 6464, 4263, 2556, 147, 135, 387, 73, 74, 58 ),
            'D6' : ( 2654, 10120, 2439, 200, 187, 513, 112, 116, 86 ) }
 
 header = """
-Boric acid, B(OH)3 (orthoboric acid, sassolite, triclinic, SG-2 / P-1)
+Boric acid (B(OH)3, orthoboric acid, sassolite, triclinic, SG-2 / P-1)
 
 Under usual conditions this phase exists up to about 373K, where it starts
 to lose water and turn into metaboric acid [1] (it melts at about 444K).

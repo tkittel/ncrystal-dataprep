@@ -32,7 +32,7 @@ from ncdataprep import matutils
 fn = 'Fe_sg229_Iron-alpha.ncmat'
 
 header = """
-Alpha-iron (Fe, bcc, cubic, SG-229 / Im-3m)
+Alpha iron (alpha-Fe, ferrite, bcc, cubic, SG-229 / Im-3m)
 
 Under usual conditions this phase exists from 0 to 1184K, and again as
 delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point

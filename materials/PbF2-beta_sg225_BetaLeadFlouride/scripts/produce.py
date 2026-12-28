@@ -36,7 +36,7 @@ fn = 'PbF2-beta_sg225_BetaLeadFlouride.ncmat'
 a = 5.9397
 
 header = """
-Beta Lead Fluoride (beta-PbF2, cubic, SG-225 / Fm-3m)
+Beta lead fluoride (beta-PbF2, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase is stable from 583K to the melting point
 at 1103K. Below, it is metastable: it is formed by heating the orthorhombic

@@ -39,7 +39,7 @@ from ncdataprep import matutils, phonons
 fn = 'MgAl2O4_sg227_MAS.ncmat'
 
 header = """
-Magnesium Aluminate Spinel (MgAl2O4, MAS, spinel, cubic, SG-227 / Fd-3m)
+Magnesium aluminate spinel (MgAl2O4, MAS, cubic, SG-227 / Fd-3m)
 
 Under usual conditions this phase exists from 0 to 2408K.
 

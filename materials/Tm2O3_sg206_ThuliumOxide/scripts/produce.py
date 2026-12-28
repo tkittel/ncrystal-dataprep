@@ -39,7 +39,7 @@ a, x = 10.4908, -0.0330
 o = ( 0.3914, 0.1520, 0.3797 )
 
 header = """
-Thulium Oxide (Tm2O3, thulia, C-type, cubic, SG-206 / Ia-3)
+Thulium oxide (Tm2O3, thulia, C-type, cubic, SG-206 / Ia-3)
 
 Under usual conditions this phase exists from 0 to 2657K.
 

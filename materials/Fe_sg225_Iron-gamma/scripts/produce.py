@@ -31,7 +31,7 @@ from ncdataprep import matutils
 fn = 'Fe_sg225_Iron-gamma.ncmat'
 
 header = """
-Gamma-iron (Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
+Gamma iron (gamma-Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
 
 In pure iron at atmospheric pressure this phase exists only from 1184 to
 1665K [1]. It can exist at lower temperatures in alloys (e.g. austenitic

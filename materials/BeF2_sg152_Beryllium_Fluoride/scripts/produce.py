@@ -39,7 +39,7 @@ from ncdataprep import matutils, phonons
 fn = 'BeF2_sg152_Beryllium_Fluoride.ncmat'
 
 header = """
-Beryllium Fluoride (BeF2, alpha-quartz type, trigonal, SG-152 / P3_121)
+Beryllium fluoride (BeF2, alpha-quartz type, trigonal, SG-152 / P3_121)
 
 Under usual conditions this phase exists from 0 to 500K, where it turns
 into the high-quartz form, which melts at 825K (NIST-JANAF).

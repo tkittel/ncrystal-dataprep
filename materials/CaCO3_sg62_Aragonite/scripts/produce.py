@@ -57,12 +57,12 @@ sl_S = [ 0.200, 0.502, 1.007, 1.654, 2.424, 3.271, 4.168, 5.091, 6.027,
 cal = 4.184
 
 header = """
-Aragonite (CaCO3, calcium carbonate, orthorhombic, SG-62 / Pnma, here in
-the setting Pmcn)
+Aragonite (CaCO3, calcium carbonate, orthorhombic, SG-62 / Pnma)
 
 Aragonite is the stable form of CaCO3 at high pressure. Under usual
 conditions it is metastable, and turns into calcite when heated above
-about 700K (the rate depends on the sample).
+about 700K (the rate depends on the sample). The cell is given in the
+setting Pmcn.
 
 Structure converted from:
 

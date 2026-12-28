@@ -38,7 +38,7 @@ a, x = 10.605, -0.03199
 o = ( 0.3908, 0.1516, 0.3798 )
 
 header = """
-Holmium Oxide (Ho2O3, holmia, C-type, cubic, SG-206 / Ia-3)
+Holmium oxide (Ho2O3, holmia, C-type, cubic, SG-206 / Ia-3)
 
 Under usual conditions this phase exists from 0 to 2538K.
 

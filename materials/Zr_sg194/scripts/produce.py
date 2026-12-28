@@ -31,7 +31,7 @@ from ncdataprep import matutils
 fn = 'Zr_sg194.ncmat'
 
 header = """
-Zirconium (Zr, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+Zirconium (alpha-Zr, hcp, hexagonal, SG-194 / P6_3/mmc)
 
 Under usual conditions this phase exists from 0 to 1135K.
 

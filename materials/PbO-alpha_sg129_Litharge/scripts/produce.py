@@ -37,7 +37,7 @@ from ncdataprep import compare, matutils, phonons
 fn = 'PbO-alpha_sg129_Litharge.ncmat'
 
 header = """
-Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
+Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
 
 Under usual conditions this phase is stable up to 762K, where it turns into
 beta-PbO (massicot), see NIST-JANAF and:

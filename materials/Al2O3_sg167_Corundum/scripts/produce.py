@@ -100,7 +100,7 @@ def cv_excess( c, temps ):
     return out
 
 header = """
-Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)
 
 Under usual conditions this phase exists from 0 to the melting point at
 2327K (NIST-JANAF).

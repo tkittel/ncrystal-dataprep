@@ -36,7 +36,7 @@ fn = 'ZnO_sg186_ZincOxide.ncmat'
 a, c = 3.2494, 5.2038
 
 header = """
-Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
+Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
 
 Under usual conditions this phase exists from 0 to 2242K.
 

@@ -49,7 +49,7 @@ cell = { 'a' : 3.750, 'b' : 3.750, 'c' : 15.995, 'alpha' : 90, 'beta' : 90,
 benazeth = { 'Ga' : ( 0.1736, 1.04 ), 'Se' : ( 0.60151, 0.97 ) }
 
 structure = """
-Gallium selenide (GaSe, beta polytype, hexagonal, SG-194 / P6_3/mmc)
+Gallium selenide (beta-GaSe, hexagonal, SG-194 / P6_3/mmc)
 
 Crystals of the epsilon polytype of GaSe decompose at 1194K into a melt
 and gamma-GaSe [3]. The layers of GaSe (Se-Ga-Ga-Se) stack in several

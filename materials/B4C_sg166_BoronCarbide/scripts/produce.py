@@ -39,8 +39,7 @@ a, c = 5.60, 12.12
 labels = ( 'B_eq', 'B_pol', 'C_end', 'C_mid' )
 
 header = """
-Boron Carbide (B4C as B12C3: B12 icosahedra and C-C-C chains, trigonal,
-SG-166 / R-3m)
+Boron carbide (B4C, ideal B12C3 form, trigonal, SG-166 / R-3m)
 
 Under usual conditions this phase exists from 0 to 2743K. Boron carbide
 near the composition B4C mostly has B11C icosahedra and C-B-C chains,

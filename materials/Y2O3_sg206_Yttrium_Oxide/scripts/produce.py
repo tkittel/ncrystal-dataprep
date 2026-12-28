@@ -38,7 +38,7 @@ a, x = 10.604, -0.03235
 o = ( 0.3905, 0.1515, 0.3806 )
 
 header = """
-Yttrium Oxide (Y2O3, yttria, C-type, cubic, SG-206 / Ia-3)
+Yttrium oxide (Y2O3, yttria, C-type, cubic, SG-206 / Ia-3)
 
 Under usual conditions this phase exists from 0 to 2620K.
 

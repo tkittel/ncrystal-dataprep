@@ -36,7 +36,7 @@ fn = 'SrF2_sg225_StrontiumFluoride.ncmat'
 a = 5.7996
 
 header = """
-Strontium Fluoride (SrF2, cubic, SG-225 / Fm-3m)
+Strontium fluoride (SrF2, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 1750K. From about 1400K
 the F ions become mobile (superionic transition, complete near 1480K), which

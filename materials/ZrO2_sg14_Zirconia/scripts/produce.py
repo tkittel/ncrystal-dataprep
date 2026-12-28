@@ -37,7 +37,7 @@ from ncdataprep import matutils, phonons
 fn = 'ZrO2_sg14_Zirconia.ncmat'
 
 header = """
-Zirconium Dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
+Zirconium dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
 
 Under usual conditions this phase exists from 0 to about 1440-1480K, where
 it turns tetragonal on heating.

@@ -50,7 +50,7 @@ mol = 60.0843 # g/mol of SiO2
 codata_s298 = ( 41.46, 0.20 )
 
 header = """
-Alpha-quartz (SiO2, low quartz, trigonal, SG-154 / P3_221)
+Alpha-quartz (alpha-SiO2, low quartz, trigonal, SG-154 / P3_221)
 
 Under usual conditions this phase exists from 0 to 847K, where it transforms
 to beta-quartz (NIST-JANAF).

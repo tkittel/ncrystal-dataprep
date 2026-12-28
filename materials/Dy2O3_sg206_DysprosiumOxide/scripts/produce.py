@@ -39,7 +39,7 @@ a, x = 10.6706, -0.03163
 o = ( 0.3905, 0.1516, 0.3802 )
 
 header = """
-Dysprosium Oxide (Dy2O3, dysprosia, C-type, cubic, SG-206 / Ia-3)
+Dysprosium oxide (Dy2O3, dysprosia, C-type, cubic, SG-206 / Ia-3)
 
 Under usual conditions this phase exists from 0 to 2223K.
 

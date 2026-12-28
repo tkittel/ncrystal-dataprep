@@ -42,7 +42,7 @@ sites = { 'Ca' : ( ( 0, 0, 0 ), ( 0.0042, 0.0042, 0.0145, 0.0021, 0, 0 ) ),
                   ( 0.051, 0.051, 0.0157, 0.0255, 0, 0 ) ) }
 
 header = """
-Calcium hydroxide, Ca(OH)2 (portlandite, trigonal, SG-164 / P-3m1)
+Calcium hydroxide (Ca(OH)2, portlandite, trigonal, SG-164 / P-3m1)
 
 Under usual conditions this phase exists from 0K until it decomposes into CaO
 and water vapour, at about {tdec}K under 1 bar of water vapour (NIST-JANAF),

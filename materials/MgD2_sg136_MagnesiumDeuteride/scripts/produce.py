@@ -35,7 +35,7 @@ from ncdataprep import matutils
 fn = 'MgD2_sg136_MagnesiumDeuteride.ncmat'
 
 header = """
-MagnesiumDeuteride (MgD2, tetragonal, SG-136 / P4_2/mnm)
+Magnesium deuteride (MgD2, tetragonal, SG-136 / P4_2/mnm)
 
 Under usual conditions this phase exists from 0 to 600K.
 

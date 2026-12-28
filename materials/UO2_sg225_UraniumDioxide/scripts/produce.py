@@ -40,7 +40,7 @@ fn300 = 'UO2_sg225_UraniumDioxide_300K.ncmat'
 extra300 = 'UO2_sg225_UraniumOxide_vdos300K.ncmat'
 
 header = """
-Uranium Dioxide (UO2, uraninite, cubic, SG-225 / Fm-3m)
+Uranium dioxide (UO2, uraninite, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 3138K. Below 30.4K the
 magnetic moments of the U ions order antiferromagnetically [1].

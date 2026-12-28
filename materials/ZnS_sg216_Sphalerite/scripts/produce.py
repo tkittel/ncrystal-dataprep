@@ -36,7 +36,7 @@ fn = 'ZnS_sg216_Sphalerite.ncmat'
 a = 5.4093
 
 header = """
-Zinc Sulfide (ZnS, sphalerite, zinc blende, cubic, SG-216 / F-43m)
+Zinc sulfide (ZnS, sphalerite, zinc blende, cubic, SG-216 / F-43m)
 
 Under usual conditions this phase exists from 0 to 1293K.
 

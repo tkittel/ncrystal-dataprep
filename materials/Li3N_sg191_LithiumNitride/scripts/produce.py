@@ -34,7 +34,7 @@ from ncdataprep import compare, matutils, phonons
 fn = 'Li3N_sg191_LithiumNitride.ncmat'
 
 header = """
-Lithium Nitride (Li3N, alpha-Li3N, hexagonal, SG-191 / P6/mmm)
+Lithium nitride (alpha-Li3N, hexagonal, SG-191 / P6/mmm)
 
 Under usual conditions this phase exists from 0 to the melting point near
 1086K.

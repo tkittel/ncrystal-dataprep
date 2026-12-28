@@ -39,7 +39,7 @@ a, x = 10.393, -0.0333
 o = ( 0.3916, 0.1524, 0.3798 )
 
 header = """
-Lutetium Oxide (Lu2O3, lutetia, C-type, cubic, SG-206 / Ia-3)
+Lutetium oxide (Lu2O3, lutetia, C-type, cubic, SG-206 / Ia-3)
 
 Under usual conditions this phase exists from 0 to 2762K.
 

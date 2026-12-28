@@ -39,7 +39,7 @@ from ncdataprep import matutils, phonons
 fn = 'Y3Al5O12_sg230_YAG.ncmat'
 
 header = """
-Yttrium Aluminium Garnet (Y3Al5O12, YAG, cubic, SG-230 / Ia-3d)
+Yttrium aluminium garnet (Y3Al5O12, YAG, cubic, SG-230 / Ia-3d)
 
 Under usual conditions this phase exists from 0 to 2213K.
 

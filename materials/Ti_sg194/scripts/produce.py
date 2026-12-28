@@ -31,7 +31,7 @@ from ncdataprep import matutils
 fn = 'Ti_sg194.ncmat'
 
 header = """
-Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
+Titanium (alpha-Ti, hcp, hexagonal, SG-194 / P6_3/mmc)
 
 Under usual conditions this phase exists from 0 to 1166K.
 

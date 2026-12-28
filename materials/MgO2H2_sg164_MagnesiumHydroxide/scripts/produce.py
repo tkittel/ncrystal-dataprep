@@ -46,7 +46,7 @@ sites = { 'Mg' : ( ( 0, 0, 0 ), _uij( 61, 165 ) ),
           'H' : ( ( 1/3, 2/3, 0.413 ), _uij( 484, 181 ) ) }
 
 header = """
-Magnesium hydroxide, Mg(OH)2 (brucite, trigonal, SG-164 / P-3m1)
+Magnesium hydroxide (Mg(OH)2, brucite, trigonal, SG-164 / P-3m1)
 
 Under usual conditions this phase exists from 0K until it decomposes into MgO
 and water vapour, at about {tdec}K under 1 bar of water vapour (NIST-JANAF),

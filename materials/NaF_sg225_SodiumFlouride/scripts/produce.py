@@ -36,7 +36,7 @@ fn = 'NaF_sg225_SodiumFlouride.ncmat'
 a = 4.6340
 
 header = """
-Sodium Fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
+Sodium fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
 
 Under usual conditions this phase exists from 0 to 1269K.
 

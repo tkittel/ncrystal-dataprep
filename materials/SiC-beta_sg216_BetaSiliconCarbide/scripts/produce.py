@@ -34,7 +34,7 @@ fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
 a = 4.3596
 
 header = """
-Beta Silicon Carbide (beta-SiC, 3C-SiC, carborundum, cubic, SG-216 / F-43m)
+Beta silicon carbide (beta-SiC, 3C-SiC, moissanite-3C, cubic, SG-216 / F-43m)
 
 Under usual conditions this phase exists from 0 to 1973K.
 

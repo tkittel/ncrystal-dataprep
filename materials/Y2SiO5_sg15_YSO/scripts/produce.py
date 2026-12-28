@@ -47,7 +47,7 @@ cell = { 'a' : 14.402, 'b' : 6.721, 'c' : 10.410, 'alpha' : 90,
 labels = ( 'Y1', 'Y2', 'Si', 'O1', 'O2', 'O3', 'O4', 'O5' )
 
 structure = """
-Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
+Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
 
 Under usual conditions this phase exists from 0 to 2343K (the melting
 point [3]). It is the form of crystals grown from the melt, metastable

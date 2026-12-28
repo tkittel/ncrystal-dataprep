@@ -47,7 +47,7 @@ sites = { 'Mg' : ( 0, 0, 0 ), 'F' : ( 0.3028, 0.3028, 0 ) }
 hall = 419   # spglib, P4_2/mnm
 
 header = """
-Magnesium Fluoride (MgF2, sellaite, tetragonal, SG-136 / P4_2/mnm)
+Magnesium fluoride (MgF2, sellaite, tetragonal, SG-136 / P4_2/mnm)
 
 Under usual conditions this phase exists from 0 to 1536K.
 
