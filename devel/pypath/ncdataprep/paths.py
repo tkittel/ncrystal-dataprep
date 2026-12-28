@@ -38,6 +38,11 @@ ncsrc = venv / 'ncrystal-src' if venv_pinned else build / 'ncrystal-src'
 ncstate = venv / 'ncdataprep_state.json' if venv_pinned \
     else build / 'ncrystal_state.json'
 ncrystal_cfg = repo / 'ncrystal' / 'ncrystal.toml'
+
+def rel( f ):
+    # A path for messages: relative to the repository where it is inside.
+    f = pathlib.Path( f )
+    return f.relative_to( repo ) if f.is_relative_to( repo ) else f
 ncrystal_discussed = repo / 'ncrystal' / 'discussed.toml'
 ncrystal_patches = repo / 'ncrystal' / 'patches'
 requirements = repo / 'devel' / 'reqs' / 'requirements.txt'

@@ -375,7 +375,7 @@ def export_literature( ident, reference, origin, quantity, series, *,
                         for k, v in s.items() } for s in series ]
     f = _datalib( '3rdparty', 'literature' ) / f'{ident}.json'
     f.write_text( _fmt_json( obj ) + '\n' )
-    print( 'Wrote', f.relative_to( paths.repo ) )
+    print( 'Wrote', paths.rel( f ) )
 
 def export_validation( filename, text ):
     # Writes validation/<name>.toml for ncrystal-datalib (text: its plots
@@ -395,7 +395,7 @@ def export_validation( filename, text ):
                  + text )
     out = _datalib( 'validation' ) / filename.replace( '.ncmat', '.toml' )
     out.write_text( text )
-    print( 'Wrote', out.relative_to( paths.repo ) )
+    print( 'Wrote', paths.rel( out ) )
 
 def export_datafile( filename ):
     # Copies a data file in output/ to validation/datafiles/ of
@@ -403,7 +403,7 @@ def export_datafile( filename ):
     src = matutils.subdir( 'output' ) / filename
     f = _datalib( 'validation', 'datafiles' ) / filename
     f.write_text( src.read_text() )
-    print( 'Wrote', f.relative_to( paths.repo ) )
+    print( 'Wrote', paths.rel( f ) )
 
 def export_janaf( table, natoms = 1, formula = None, note = None,
                   tmin = 0.0, tmax = None ):

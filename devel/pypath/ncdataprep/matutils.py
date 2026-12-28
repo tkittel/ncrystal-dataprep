@@ -125,7 +125,7 @@ def write_ncmat_text( text, filename, where = 'results' ):
     NC.directMultiCreate( text )
     f = subdir( where, create = True ) / filename
     f.write_text( text )
-    print( 'Wrote', f.relative_to( paths.repo ) )
+    print( 'Wrote', paths.rel( f ) )
     return f
 
 def write_ncmat( composer, filename, where = 'results' ):
