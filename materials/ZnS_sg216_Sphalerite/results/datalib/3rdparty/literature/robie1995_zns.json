@@ -1,0 +1,20 @@
+{
+ "id": "robie1995_zns",
+ "reference": {
+  "authors": ["R.A.Robie", "B.S.Hemingway"],
+  "title": "Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar (10^5 pascals) pressure and at higher temperatures",
+  "publication": "U.S. Geological Survey Bulletin 2131 (1995)",
+  "year": 1995,
+  "doi": "10.3133/b2131"
+ },
+ "origin": "Heat capacity Cp of sphalerite (cubic ZnS) per mol of ZnS, from 298.15 to 1300 K, from the table of sphalerite on p. 170 of the publication (cubic crystals to 1300 K). An evaluation of calorimetric data, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300],
+   "cp_J_per_K_mol": [45.76, 45.82, 48.3, 49.93, 51.12, 52.04, 52.79, 53.42, 53.96, 54.43, 54.85, 55.23]
+  }
+ ]
+}

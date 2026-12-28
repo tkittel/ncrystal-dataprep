@@ -104,8 +104,14 @@ Bragg edges move:
 ![Cross sections](results/plots/xs.svg)
 
 No total cross section of ZnS is in EXFOR. Delivered to ncrystal-datalib
-(`results/datalib/`): the Cp of Robie and Hemingway per mol of atoms, and
-the phonondb VDOS curves.
+(`results/datalib/`, written by `scripts/plots.py`): plots of the heat
+capacity (to 400K: Cp - Cv is larger than the differences between the
+candidates from 298.15K) and entropy (to 1300K) against Robie and Hemingway
+1995, and of the phonon spectra, with the phonondb variant
+(`output/ZnS_sg216_Sphalerite_phonondb.ncmat`) as an extra data file, and
+the summary of `results/summary.md`. The low temperature calorimetry of
+Gurevich et al. 2016, which tells the candidates apart, is not in `input/`
+yet, so it is not shown.
 
 ## Open issues
 

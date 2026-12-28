@@ -1,0 +1,47 @@
+summary = """
+Zinc sulfide in its cubic form (sphalerite, zincblende structure), stable up to 1293K, where it turns into wurtzite. The lattice parameter is that of pure synthetic ZnS measured by Skinner (1961), a=5.4093Aa at 25C. Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+
+The entropy of Robie and Hemingway (1995) at 298.15K implies phonon energies 1.4% above those of the curves. The later phonondb calculation, whose mean squared displacements at 293K are 8% (Zn) and 7% (S) smaller, gives 0.3% below its own. The harmonic heat capacity is 1.7% below Cp at 298.15K, where Cp exceeds Cv by thermal expansion and anharmonicity by more than the two calculations differ. No measured total cross sections of ZnS were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of ZnS_sg216_Sphalerite.ncmat against the heat capacity and entropy
+# of Robie and Hemingway 1995.
+
+[[datafile]]
+file = "ZnS_sg216_Sphalerite_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-10695, with Born charges) from which the curves of ZnS_sg216_Sphalerite.ncmat were made. The entropy of Robie and Hemingway 1995 at 298.15 K implies phonon energies 0.3% below its own, and 1.4% above those of ZnS_sg216_Sphalerite.ncmat. Its mean squared displacements at 293 K are 0.0106 (Zn) and 0.0082 Aa^2 (S), -8% and -7% from those of ZnS_sg216_Sphalerite.ncmat."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Robie and Hemingway 1995 (an evaluation of calorimetric data). The harmonic Cv of ZnS_sg216_Sphalerite.ncmat is 1.7% below Cp at 298.15 K and 2.6% at 400 K, that of phonondb 1.9% and 2.7%. Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, more than the two differ (by at most 0.2% up to 1300 K), so the heat capacity does not tell them apart and the plot ends at 400 K. The measurements of Gurevich et al. 2016 (adiabatic calorimetry from 13 to 313 K) are not among the data used."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "robie1995_zns"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Robie and Hemingway 1995. The entropy implies phonon energies 1.4% above those of ZnS_sg216_Sphalerite.ncmat at 298.15 K and 0.3% below those of phonondb, and 2.5% and 4.2% below them at 800 K (7.0% and 8.7% at 1300 K), as the phonons soften with thermal expansion."
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "robie1995_zns_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of ZnS is shown: that of Vagelatos, Wehe and King 1974 (inelastic neutron scattering) is not among the data used."

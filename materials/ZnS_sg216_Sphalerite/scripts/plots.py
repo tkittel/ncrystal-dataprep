@@ -25,8 +25,11 @@
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file, phonondb and Materials Project), heat capacity and
 # entropy against Robie and Hemingway (1995), and total cross sections of
-# the old and new file and of the phonondb variant. Also the validation
-# data for ncrystal-datalib.
+# the old and new file and of the phonondb variant. Also the files for
+# ncrystal-datalib: validation plots, the data of Robie and Hemingway and the
+# phonondb variant.
+
+import json
 
 import NCrystal as NC
 import numpy as np
@@ -34,9 +37,8 @@ import numpy as np
 from ncdataprep import compare, matutils, plots
 
 fn = 'ZnS_sg216_Sphalerite.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 elements = ( 'Zn', 'S' )
-phonondb_url = ( 'https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-'
-                 '83a061435410' )
 # R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
 # (1995), p. 170, sphalerite: T (K), Cp and S (J/(K mol ZnS)).
 rh_T = ( 298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300 )
@@ -49,7 +51,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -137,23 +139,128 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_cp(
-        'robie1995_sphalerite', rh_T, [ round( c / 2, 3 ) for c in rh_cp ],
-        origin = ( 'R. A. Robie and B. S. Hemingway, U.S. Geological Survey '
-                   'Bulletin 2131 (1995), p. 170' ),
-        url = 'https://pubs.usgs.gov/bul/2131/report.pdf',
-        doi = '10.3133/b2131', terms = 'publication-values',
-        note = ( 'Cp of sphalerite (ZnS, cubic) per mol of atoms (the '
-                 'values per mol of ZnS divided by 2)' ) )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-10695, {phonondb_url}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/ZnS_sg216_Sphalerite)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def msd_at( f, t = 293.0 ):
+    info = NC.createInfo( f'{f};temp={t}K' )
+    return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of Robie and Hemingway (per mol of atoms).
+    T = np.asarray( rh_T )
+    return list( rh_T ), [
+        ( compare.cv_file( f, T ) / ( np.asarray( rh_cp ) / 2 ) - 1,
+          ( compare.entropy_file( f, T ) - np.asarray( rh_S ) / 2 )
+          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 298.15, 400, 800, 1300 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f ), msd_at( fpd )
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-10695, with Born charges) from which the curves of'
+        f' {fn} were made. The entropy of Robie and Hemingway 1995 at 298.15'
+        f' K implies phonon energies {pct( spd[at[298.15]] )} below its own,'
+        f' and {pct( s[at[298.15]] )} above those of {fn}. Its mean squared'
+        f' displacements at 293 K are {mpd["Zn"]:.4f} (Zn) and'
+        f' {mpd["S"]:.4f} Aa^2 (S), {rel( mpd["Zn"], m["Zn"] )} and'
+        f' {rel( mpd["S"], m["S"] )} from those of {fn}.' )
+    cp_comment = (
+        'Robie and Hemingway 1995 (an evaluation of calorimetric data). The'
+        f' harmonic Cv of {fn} is {pct( c[at[298.15]] )} below Cp at 298.15'
+        f' K and {pct( c[at[400]] )} at 400 K, that of phonondb'
+        f' {pct( cpd[at[298.15]] )} and {pct( cpd[at[400]] )}. Cp exceeds'
+        ' the harmonic Cv by thermal expansion and anharmonicity, more than'
+        f' the two differ (by at most {pct( max( abs( c - cpd ) ) )} up to'
+        f' {T[-1]:g} K), so the heat capacity does not tell them apart and'
+        ' the plot ends at 400 K. The measurements of Gurevich et al. 2016'
+        ' (adiabatic calorimetry from 13 to 313 K) are not among the data'
+        ' used.' )
+    s_comment = (
+        'Robie and Hemingway 1995. The entropy implies phonon energies'
+        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
+        f' {pct( spd[at[298.15]] )} below those of phonondb, and'
+        f' {pct( s[at[800]] )} and {pct( spd[at[800]] )} below them at'
+        f' 800 K ({pct( s[at[1300]] )} and {pct( spd[at[1300]] )} at 1300'
+        ' K), as the phonons soften with thermal expansion.' )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of Robie and Hemingway 1995.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "robie1995_zns"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "robie1995_zns_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of ZnS is shown: that of'
+                     ' Vagelatos, Wehe and King 1974 (inelastic neutron'
+                     ' scattering) is not among the data used.' )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of Robie and
+    # Hemingway 1995 and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
+            'Thermodynamic properties of minerals and related substances at'
+            ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
+            ' temperatures', 'publication' : 'U.S. Geological Survey'
+            ' Bulletin 2131 (1995)', 'year' : 1995, 'doi' : '10.3133/b2131' }
+    origin = ( ' of sphalerite (cubic ZnS) per mol of ZnS, from 298.15 to'
+               ' 1300 K, from the table of sphalerite on p. 170 of the'
+               ' publication (cubic crystals to 1300 K). An evaluation of'
+               ' calorimetric data, so shown as calculated.' )
+    compare.export_literature(
+        'robie1995_zns', ref, 'Heat capacity Cp' + origin, 'heat_capacity',
+        [ { 'temperatures_K' : list( rh_T ),
+            'cp_J_per_K_mol' : list( rh_cp ) } ], calculated = True )
+    compare.export_literature(
+        'robie1995_zns_entropy', ref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : list( rh_T ),
+            's_J_per_K_mol' : list( rh_S ) } ], calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -183,7 +290,7 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':
