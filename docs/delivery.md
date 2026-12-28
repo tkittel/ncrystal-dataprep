@@ -71,8 +71,13 @@ whose log differs over its reference log. The result (data, exclusion and
 logs, as a diff on top of the earlier materials) goes to `results/nctest/`
 of the material. Read the log changes and understand them before a
 material is signed off: they must follow from the data change. Tests
-failing in other ways need fixing first. Results of a material are only
-redone when its inputs (or those of an earlier one) change.
+failing in other ways need fixing first. A material gets a test run of its
+own only when its own inputs change (data files, `nctest_reason`, its
+`09NNNx-` patches). When only something before it changes (NCrystal, the
+other patches, earlier materials), its stored diff is merged on top of the
+change instead, and full test runs of the last signed-off stage and of the
+end check the merged results: if a log differs or a test fails there, they
+are dropped and the next `nctest` redoes them.
 
 `material.toml` of a material with a changed data file has `patchid`,
 `changelog` (one entry for the CHANGELOG of NCrystal) and, if the physics

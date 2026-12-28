@@ -143,6 +143,18 @@ def _key( commit, dlpatches, upto ):
         h.update( ( m.nctest_reason or '' ).encode() )
     return h.hexdigest()
 
+def _own_key( m ):
+    # The inputs of the material alone: if only others changed (NCrystal,
+    # the patches before it or earlier materials), its stored diff is merged
+    # on top of them, not redone.
+    h = hashlib.sha256()
+    for p in ncsetup.material_patches( m ):
+        h.update( p.read_bytes() )
+    for f in m.stdlib:
+        h.update( f.encode() + ( m.dir / 'results' / f ).read_bytes() )
+    h.update( ( m.nctest_reason or '' ).encode() )
+    return h.hexdigest()
+
 def result_dir( m ):
     return m.dir / 'results' / 'nctest'
 
@@ -155,23 +167,76 @@ def stored( m ):
     d['patch'] = ( result_dir( m ) / 'ncrystal.patch' ).read_text()
     return d
 
-def current_keys( fetch = False ):
+def current_keys( fetch = False, own = False ):
+    mats = deliver.tested()
+    if own:
+        return { m.name : _own_key( m ) for m in mats }
     commit = ncsetup.state()['commit']
     dlp = datalib_patches( fetch ) if fetch or _dlgit.is_dir() else []
-    mats = deliver.tested()
     return { m.name : _key( commit, dlp, mats[:i+1] )
              for i, m in enumerate( mats ) }
+
+def _merge( text ):
+    # Applies a stored diff on top of changed earlier materials, with a
+    # 3-way merge if its context moved: False (and the worktree reset) if
+    # it conflicts.
+    for opt in ( '--index', '--3way' ):
+        if not subprocess.run( [ 'git', '-C', str( _wt ), 'apply', opt, '-' ],
+                               input = text, text = True, check = False,
+                               capture_output = True ).returncode:
+            return True
+        _git( 'reset', '-q', '--hard' )
+        _git( 'clean', '-q', '-fdx', '-e', 'devel/simplebuild/' )
+    return False
+
+def _write( m, key, own, patch, files, bad ):
+    d = result_dir( m )
+    d.mkdir( parents = True, exist_ok = True )
+    ( d / 'ncrystal.patch' ).write_text( patch )
+    ( d / 'nctest.json' ).write_text( json.dumps(
+        { 'key' : key, 'own_key' : own, 'updated_logs' : files,
+          'failures' : bad }, indent = 1 ) + '\n' )
+
+def _check( where, merged, failures ):
+    # A full test run of the tree as it is, after merged diffs: the
+    # reference logs must match, and no test may fail which did not fail
+    # in the runs of the materials. Otherwise the merged results are
+    # dropped, to be redone by the next run.
+    print( f'Checking the tree up to {where} (merged results)' )
+    logs, bad = _run_tests()
+    bad = [ b for b in bad if b not in failures ]
+    if not logs and not bad:
+        return
+    for m in merged:
+        ( result_dir( m ) / 'nctest.json' ).unlink()
+    raise SystemExit( f'ERROR: up to {where}, merged results differ from a '
+                      'test run (logs: ' + ( ' '.join( logs ) or 'none' )
+                      + ', failures: ' + ( ' '.join( bad ) or 'none' )
+                      + '). They are dropped: run "ncdataprep nctest" again'
+                      ' to redo them.' )
 
 def run( force = False ):
     # Tests the data files of all materials with a patchid, in the order of
     # deliver.tested(), each on top of the earlier ones, updating the
     # reference logs which differ. Writes results/nctest/ of each material
-    # (skipped if its key is unchanged, unless force).
+    # (skipped if its key is unchanged, unless force). A material whose own
+    # inputs are unchanged, when NCrystal, the patches or an earlier material
+    # changed, gets its stored diff merged instead of a test run of its own.
+    # Full test runs of the last signed-off stage and of the end then check
+    # the merged results.
     commit = ncsetup.state()['commit']
     mats = deliver.tested()
     keys = current_keys( fetch = True )
+    own = current_keys( own = True )
     todo = [ m for m in mats if force or ( stored( m ) or {} ).get( 'key' )
              != keys[m.name] ]
+    for m in mats:
+        # Results from before own_key existed: their own inputs are those
+        # of their key if it is current.
+        s = stored( m )
+        if m not in todo and 'own_key' not in s:
+            _write( m, s['key'], own[m.name], s['patch'], s['updated_logs'],
+                    s['failures'] )
     if not todo:
         print( 'All NCrystal test results are up to date' )
         return
@@ -184,34 +249,49 @@ def run( force = False ):
     if signed:
         _apply( deliver.changelog_patch( signed ) )
     _commit( 'base' )
-    redo = False
+    merged, failures, tested = [], set(), True
     for m in mats:
         # Our patches going with the material (applied after its data patch
         # when delivered, the same tree in the end):
         for p in ncsetup.material_patches( m ):
             _apply( p.read_text() )
         _commit( f'{m.name} patches' )
-        if not redo and m not in todo:
-            _apply( stored( m )['patch'] )
+        s = stored( m )
+        if m not in todo:
+            _apply( s['patch'] )
             _commit( m.name )
-            continue
-        redo = True
-        for f in m.stdlib:
-            shutil.copyfile( m.dir / 'results' / f, _wt / 'data' / f )
-        files = deliver.exclude_refnc( _wt, m )
-        logs, bad = _run_tests()
-        for t in logs:
-            src = ( _wt / _ref / f'{t}.log' ).resolve()
-            shutil.copyfile( _wt / _res / t / 'output.log', src )
-            files.append( str( src.relative_to( _wt ) ) )
-        _git( 'add', '-A', 'data', *files )
-        patch = _git( 'diff', '--cached', '--', 'data', *files )
-        d = result_dir( m )
-        d.mkdir( parents = True, exist_ok = True )
-        ( d / 'ncrystal.patch' ).write_text( patch )
-        ( d / 'nctest.json' ).write_text( json.dumps(
-            { 'key' : keys[m.name], 'updated_logs' : files,
-              'failures' : bad }, indent = 1 ) + '\n' )
-        _commit( m.name )
-        print( f'{m.name}: {len(files)} reference log(s) updated'
-               + ( f', FAILURES: {" ".join(bad)}' if bad else '' ) )
+            failures.update( s['failures'] )
+        elif not force and ( s or {} ).get( 'own_key' ) == own[m.name] \
+             and _merge( s['patch'] ):
+            # Unchanged itself, merged on top of changed earlier materials:
+            files = s['updated_logs']
+            patch = _git( 'diff', '--cached', '--', 'data', *files )
+            _write( m, keys[m.name], own[m.name], patch, files,
+                    s['failures'] )
+            _commit( m.name )
+            merged.append( m )
+            failures.update( s['failures'] )
+            tested = False
+            print( f'{m.name}: unchanged itself, merged' )
+        else:
+            for f in m.stdlib:
+                shutil.copyfile( m.dir / 'results' / f, _wt / 'data' / f )
+            files = deliver.exclude_refnc( _wt, m )
+            logs, bad = _run_tests()
+            for t in logs:
+                src = ( _wt / _ref / f'{t}.log' ).resolve()
+                shutil.copyfile( _wt / _res / t / 'output.log', src )
+                files.append( str( src.relative_to( _wt ) ) )
+            _git( 'add', '-A', 'data', *files )
+            patch = _git( 'diff', '--cached', '--', 'data', *files )
+            _write( m, keys[m.name], own[m.name], patch, files, bad )
+            _commit( m.name )
+            failures.update( bad )
+            tested = True
+            print( f'{m.name}: {len(files)} reference log(s) updated'
+                   + ( f', FAILURES: {" ".join(bad)}' if bad else '' ) )
+        if m is ( signed or [ None ] )[-1] and not tested:
+            _check( m.name, merged, failures )
+            tested = True
+    if not tested:
+        _check( mats[-1].name, merged, failures )
