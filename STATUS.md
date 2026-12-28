@@ -66,10 +66,11 @@ the file is, and by the effect of anisotropic `uij`):
   need a magnetic calculation. The measured heat capacity (Andes 1935)
   includes a magnetic part, and the displacements of Wood et al. are not
   reliable (u of C falls with temperature), so they would not catch it.
-- YBa2Cu3O7: in preparation as a new material, with machine-learned
-  phonons (MACE-OMAT-0: Raman modes 6% mean difference, Cv within 3% of
-  the Cp of Robie and Hemingway 1994 from 70 to 330K, in-plane msd below
-  Schweiss et al. 1994, who report static displacements).
+- YBa2Cu3O7_sg47_YBCO: new material, VDOS of MACE-OMAT-0 (zone-centre
+  modes 4.7% low, Cv within 2.1% of the Cp of Robie and Hemingway 1994
+  from 100 to 300K). Questions in its `open.json`: oxygen content, static
+  in-plane displacements (Schweiss et al. 1994), VDOS per element or per
+  site.
 - New materials surveyed: NAC, YBCO, Fe3C, YIG and Fe3O4. Cd metal
   dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
   so it waits for tabulated absorption in NCrystal.

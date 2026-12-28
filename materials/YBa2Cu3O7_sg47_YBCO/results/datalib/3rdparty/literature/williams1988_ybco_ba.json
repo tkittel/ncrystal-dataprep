@@ -1,0 +1,19 @@
+{
+ "id": "williams1988_ybco_ba",
+ "reference": {
+  "authors": ["A.Williams", "G.H.Kwei", "R.B.Von Dreele", "A.C.Larson", "I.D.Raistrick", "D.L.Bish"],
+  "title": "Joint x-ray and neutron refinement of the structure of superconducting YBa2Cu3O7-x: Precision structure, anisotropic thermal parameters, strain, and cation disorder",
+  "publication": "Physical Review B 37 (1988) 7960-7962",
+  "year": 1988,
+  "doi": "10.1103/PhysRevB.37.7960"
+ },
+ "origin": "Mean squared displacement (Ueq) of Ba in YBa2Cu3O6.91 from a joint refinement of neutron and X-ray powder diffraction at 297 K, as in COD 1000030. Its U33 are two to three times those of the single crystals of Schweiss et al. 1994.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [297.0],
+   "msd_AA2": [0.0124]
+  }
+ ]
+}

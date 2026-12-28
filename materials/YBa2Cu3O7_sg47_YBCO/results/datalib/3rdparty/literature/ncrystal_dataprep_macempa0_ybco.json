@@ -1,0 +1,233 @@
+{
+ "id": "ncrystal_dataprep_macempa0_ybco",
+ "reference": {
+  "authors": ["NCrystal developers"],
+  "title": "Phonons of YBa2Cu3O7 from the machine-learned potential MACE-MPA-0, for the candidate data file YBa2Cu3O7_sg47_YBCO_mace-mpa-0.ncmat",
+  "publication": "ncrystal-dataprep (materials/YBa2Cu3O7_sg47_YBCO)",
+  "year": 2026,
+  "url": "https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/materials/YBa2Cu3O7_sg47_YBCO/README.md#own-calculation"
+ },
+ "origin": "Zone-centre phonon energies of YBa2Cu3O7 calculated with phonopy from the machine-learned potential MACE-MPA-0 (positions relaxed in the cell of COD 1000030, 4x4x1 supercell), the calculation behind the VDOS of that candidate data file, for the modes tabulated by Bohnen et al. 2003.",
+ "terms": "Apache-2.0",
+ "licence_stated_at": "https://github.com/tkittel/ncrystal-dataprep",
+ "quantity": "dispersion",
+ "calculated": true,
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "Ag Ba",
+   "xi": [0.0],
+   "energy_meV": [13.47]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Ag Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [17.05]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Ag O(2)-O(3)",
+   "xi": [0.0],
+   "energy_meV": [39.91]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Ag O(2)+O(3)",
+   "xi": [0.0],
+   "energy_meV": [47.46]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Ag O(4)",
+   "xi": [0.0],
+   "energy_meV": [54.33]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g Ba",
+   "xi": [0.0],
+   "energy_meV": [7.25]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [16.23]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g O(4)",
+   "xi": [0.0],
+   "energy_meV": [27.89]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g O(3)",
+   "xi": [0.0],
+   "energy_meV": [41.5]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2g O(2)",
+   "xi": [0.0],
+   "energy_meV": [68.81]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3g Ba",
+   "xi": [0.0],
+   "energy_meV": [9.12]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3g Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [15.85]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3g O(4)",
+   "xi": [0.0],
+   "energy_meV": [35.74]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3g O(2)",
+   "xi": [0.0],
+   "energy_meV": [39.56]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3g O(3)",
+   "xi": [0.0],
+   "energy_meV": [63.34]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u Ba",
+   "xi": [0.0],
+   "energy_meV": [13.27]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u Cu(1)",
+   "xi": [0.0],
+   "energy_meV": [17.95]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u Y/Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [20.22]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u O(2)-O(3)",
+   "xi": [0.0],
+   "energy_meV": [23.06]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u O(1)",
+   "xi": [0.0],
+   "energy_meV": [26.36]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u O(2)+O(3)",
+   "xi": [0.0],
+   "energy_meV": [37.28]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1u O(4)",
+   "xi": [0.0],
+   "energy_meV": [65.69]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u Y/Ba",
+   "xi": [0.0],
+   "energy_meV": [9.29]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u O(1)",
+   "xi": [0.0],
+   "energy_meV": [15.88]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u Cu(1)",
+   "xi": [0.0],
+   "energy_meV": [18.38]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u Y/Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [20.84]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u O(4)",
+   "xi": [0.0],
+   "energy_meV": [31.14]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u O(3)",
+   "xi": [0.0],
+   "energy_meV": [38.96]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B3u O(2)",
+   "xi": [0.0],
+   "energy_meV": [70.08]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u Y/Ba",
+   "xi": [0.0],
+   "energy_meV": [8.88]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u Cu(1)",
+   "xi": [0.0],
+   "energy_meV": [18.81]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u Y/Cu(2)",
+   "xi": [0.0],
+   "energy_meV": [20.34]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u O(4)",
+   "xi": [0.0],
+   "energy_meV": [36.61]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u O(2)",
+   "xi": [0.0],
+   "energy_meV": [37.57]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u O(1)",
+   "xi": [0.0],
+   "energy_meV": [58.31]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B2u O(3)",
+   "xi": [0.0],
+   "energy_meV": [64.7]
+  }
+ ]
+}

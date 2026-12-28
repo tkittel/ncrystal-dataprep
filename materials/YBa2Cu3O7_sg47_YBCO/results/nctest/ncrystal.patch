@@ -1,0 +1,379 @@
+diff --git a/data/YBa2Cu3O7_sg47_YBCO.ncmat b/data/YBa2Cu3O7_sg47_YBCO.ncmat
+new file mode 100644
+index 0000000..4d4cc17
+--- /dev/null
++++ b/data/YBa2Cu3O7_sg47_YBCO.ncmat
+@@ -0,0 +1,174 @@
++NCMAT v8
++#
++# Yttrium barium copper oxide (YBa2Cu3O7, YBCO, orthorhombic, SG-47 / Pmmm)
++#
++# The high-temperature superconductor (Tc near 90K) with full Cu-O chains.
++#
++# Structure converted from:
++#
++#    "Joint x-ray and neutron refinement of the structure of superconducting
++#     YBa2Cu3O7-x: Precision structure, anisotropic thermal parameters,
++#     strain, and cation disorder"
++#    Williams, A., Kwei, G. H., Von Dreele, R. B., Larson, A. C., Raistrick,
++#    I. D. and Bish, D. L. [Physical Review B 37, 1988]
++#    DOI: https://dx.doi.org/10.1103/PhysRevB.37.7960
++#    Crystallography Open Database entry 1000030
++#    https://www.crystallography.net/cod/1000030.html
++#
++# Powder refinement at 297K. The chain oxygen O1 at (0,1/2,0), refined with
++# an occupancy of 0.910 (YBa2Cu3O6.91), is taken as a full site, for the
++# ideal YBa2Cu3O7. Well oxygenated crystals reach YBa2Cu3O6.98[1].
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/1008649.html
++#    https://www.crystallography.net/cod/1008353.html
++#    https://www.materialsproject.org/materials/mp-20674
++#
++# The VDOS curves are harmonic phonons calculated with Phonopy[2] from the
++# universal machine-learned interatomic potential MACE-OMAT-0[3], trained on the
++# PBE and PBE+U calculations of OMat24[4]: positions relaxed in the cell of
++# Williams et al., force constants from displacements in a 4x4x2 supercell (416
++# atoms), partial DOS per element on a 89x87x29 mesh. The 46 zone-centre modes
++# measured by Raman, infrared and neutron spectroscopy, as tabulated with DFT in
++# [5] and assigned by the character of the eigenvectors, are on average 4.7%
++# below them (7.4% mean absolute difference). From 100 to 300K the heat capacity
++# of YBa2Cu3O6.9 from these curves is 0.5% below the measured one[6] on average
++# (+1.8% to +2.1% after subtracting the electronic part gamma T of the metal,
++# with gamma 27 to 30 mJ/(K^2 mol) estimated in [7]), from 20 to 50K 2.9% above
++# it. At 296K the mean squared displacements of Y, Ba, Cu and O are -0.1, -11.2,
++# +7.1 and -7.0% from those of neutron diffraction on twinned single crystals of
++# YBa2Cu3O6.98[1].
++#
++# References:
++#  [1]: Schweiss, P. et al., "Static and dynamic displacements in
++#       RBa2Cu3O7-delta (R=Y, Ho; delta=0.05, 0.5): A neutron-diffraction
++#       study on single crystals", Phys. Rev. B 49, 1387 (1994),
++#       https://doi.org/10.1103/PhysRevB.49.1387
++#  [2]: "First principles phonon calculations in materials science",
++#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
++#  [3]: Batatia, I. et al., "A foundation model for atomistic materials
++#       chemistry", arXiv:2401.00096, model mace-omat-0-medium,
++#       https://github.com/ACEsuit/mace-mp
++#  [4]: Barroso-Luque, L. et al., "Open Materials 2024 (OMat24) Inorganic
++#       Materials Dataset and Models", arXiv:2410.12771
++#  [5]: Bohnen, K.-P., Heid, R. and Krauss, M., "Phonon dispersion and
++#       electron-phonon interaction for YBa2Cu3O7 from first-principles
++#       calculations", Europhys. Lett. 64, 104 (2003),
++#       https://doi.org/10.1209/epl/i2003-00143-x
++#  [6]: Robie, R. A. and Hemingway, B. S., U.S. Geological Survey Open-File
++#       Report 94-223 (1994), https://doi.org/10.3133/ofr94223
++#  [7]: Junod, A. et al., "Specific Heat of La2-xSrxCuO4 and YBa2Cu3O7
++#       Superconductors from 1 K to Room Temperature", Jpn. J. Appl. Phys.
++#       26, Suppl. 26-3, 1119 (1987), https://doi.org/10.7567/JJAPS.26S3.1119
++#
++# The anisotropic displacements (uij) are those of the phonons at 293K: the
++# measured ones of Williams et al. have U33 two to three times those of the
++# single crystals of [1], whose crystals are twinned (U11 = U22 for most
++# sites). Only their shapes are used, the magnitudes follow from the VDOS
++# curves, one per element: the four O sites share one mean squared
++# displacement (the phonons give 0.0069 to 0.0107 Aa^2 at 293K).
++#
++# Limits: the measured in-plane displacements of the chain and apical O, Ba
++# and Cu1 exceed the calculated ones at 45 to 296K by about the same amount,
++# read in [1] as static displacements (e.g. 0.07 Aa of the chain O along a):
++# they are not included. Superconductivity and the electronic heat capacity
++# of the metal are not modelled. Real samples are twinned and lack some chain
++# oxygen (YBa2Cu3O6.9 to 6.98 at Tc near 90K): the oxygen content changes the
++# total cross section by under 1%.
++#
++@CELL
++  lengths 3.8203 3.88548 11.68349
++  angles 90 90 90
++@SPACEGROUP
++  47
++@ATOMSITES
++  Ba 1/2 1/2 .18393 uij 0.005662 0.005424 0.00688 0 0 0
++  Cu 0 0 0 uij 0.006665 0.004041 0.005031 0 0 0
++  Cu 0 0 .35501 uij 0.003625 0.003811 0.00904 0 0 0
++  O 0 0 .1584 uij 0.009458 0.007337 0.006878 0 0 0
++  O 0 1/2 0 uij 0.01535 0.005236 0.01141 0 0 0
++  O 0 1/2 .37693 uij 0.00681 0.005061 0.008729 0 0 0
++  O 1/2 0 .37819 uij 0.004553 0.007334 0.01035 0 0 0
++  Y 1/2 1/2 1/2 uij 0.004538 0.004845 0.005692 0 0 0
++@DYNINFO
++  element Ba
++  fraction 2/13
++  type vdos
++  vdos_egrid 0.002 0.0705
++  vdos_density .0042162 .0067605 .010054 .014293 .019874 .027287 .035743 .044814
++     .055503 .069521 .088563 .11527 .14784 .1885 .24892 .35749 .5588 .86228 .94551
++     1 .90419 .73892 .55269 .66647 .63832 .44377 .29808 .20826 .19359 .17539
++     .23485 .26407 .1785 .23395 .28168 .21713 .15216 .11222 .10695 .08024 .046353
++     .036503 .029305 .021641 .019 .01591 .014701 .015593 .019545 .021533 .017581
++     .012766 .012347 .01297 .01388 .018072 .018293 .015844 .014383 .013126
++     .0094132 .0070359 .0059377 .0067246 .0058725 .0065749 .0067305 .0040689
++     .0032042 .0038078 .0033611 .0023305 .0019251 .0018533 .0017749 .0019389
++     .0024132 .0024246 .0026952 .0024006 .0016443 .001109 .0010898 .0010467
++     .00089701 .0011287 .0014641 .0012665 .0010042 .00074491 .00057341 .00044689
++     .00037228 .00032228 .00029838 .00024671 .00028557 .00036437 .00027144
++     .00026575 .00025192 .00022461 .00018431 .00015072 .0001185 .00010365
++     9.521e-05 8.8982e-05 .00010012 9.2335e-05 6.4671e-05 4.2485e-05 4.5928e-05
++     5.0108e-05 6.1198e-05 7.8743e-05 7.1437e-05 4.0826e-05 3.1515e-05 3.3946e-05
++     3.7246e-05 4.4084e-05 5.9275e-05 8.4671e-05 .00014246 .00017641 .00012389
++     .00013587 .00022856 .00019982 9.9162e-05 5.0766e-05 2.8958e-05 1.6581e-05
++     9.3952e-06 5.1527e-06 2.2868e-06 0
++@DYNINFO
++  element Cu
++  fraction 3/13
++  type vdos
++  vdos_egrid 0.002 0.0725
++  vdos_density .0044664 .0070219 .010188 .01405 .018796 .024559 .03119 .038958
++     .047012 .055592 .065339 .076693 .088873 .10272 .12124 .15011 .17601 .2066
++     .27945 .36838 .38432 .37208 .36027 .61383 .43113 .28187 .23321 .27846 .51437
++     .62464 .88176 1 .84747 .96571 .97168 .6817 .65396 .67544 .75299 .76907 .66676
++     .50882 .39058 .34178 .31503 .29112 .27974 .27675 .29368 .32371 .33039 .28344
++     .27376 .30492 .34064 .40894 .43796 .44308 .4512 .38432 .33125 .26138 .20134
++     .21386 .25043 .35586 .37977 .2611 .20134 .20859 .20376 .13822 .10528 .089542
++     .084462 .094536 .11121 .12454 .15424 .13728 .11964 .071429 .030635 .025526
++     .030137 .057072 .052092 .026636 .024715 .019095 .016918 .016719 .01605
++     .013727 .014428 .017302 .023364 .038475 .04243 .044323 .042032 .041448 .04206
++     .038702 .034548 .031915 .028699 .025711 .027063 .024772 .022595 .023947
++     .030336 .034234 .04132 .059121 .090168 .079311 .05572 .061411 .065367 .064698
++     .076594 .092886 .11133 .11434 .090865 .099502 .16477 .13719 .079724 .058765
++     .056631 .058808 .050669 .052277 .050299 .031346 .019223 .0068554 .00018241 0
++@DYNINFO
++  element O
++  fraction 7/13
++  type vdos
++  vdos_egrid 0.002 0.0725
++  vdos_density .0013929 .0021845 .0031619 .0043443 .0057812 .007485 .0093443
++     .011469 .013704 .016161 .019017 .022464 .026034 .029816 .034747 .042347
++     .049647 .053181 .051661 .051909 .049982 .050513 .045122 .051449 .050566
++     .063344 .070184 .074691 .08473 .087858 .10649 .13996 .15903 .21527 .20467
++     .15686 .15456 .14176 .16244 .22534 .27324 .23082 .23206 .24744 .27147 .25345
++     .31159 .43761 .52987 .52563 .36444 .2052 .19654 .23206 .26865 .35154 .4065
++     .39943 .44132 .49735 .39466 .33333 .32344 .37169 .33864 .37116 .41923 .3374
++     .2667 .2971 .30541 .26759 .26493 .28614 .32361 .38211 .53429 .65571 .91569 1
++     .96182 .55567 .33492 .2948 .32591 .4749 .48745 .30329 .27218 .231 .23736
++     .25044 .2796 .27678 .29975 .21881 .28773 .4901 .42771 .37275 .34111 .30417
++     .28385 .272 .26635 .25716 .23878 .22075 .2386 .23454 .20502 .24514 .35295
++     .36992 .44044 .45634 .4392 .31318 .17642 .18328 .18929 .18187 .23895 .31955
++     .34853 .31884 .23931 .2234 .35755 .3655 .24567 .19548 .19088 .19583 .16969
++     .17388 .16548 .10313 .06345 .022499 .00059756 0
++@DYNINFO
++  element Y
++  fraction 1/13
++  type vdos
++  vdos_egrid 0.002 0.072
++  vdos_density .003394 .0053274 .0077067 .010565 .013955 .01767 .022206 .028916
++     .036176 .043607 .051625 .06048 .070085 .081889 .099071 .13003 .17585 .21324
++     .18568 .19272 .18622 .1798 .20457 .27616 .28173 .44667 .6572 .66703 .55333
++     .42167 .39768 .46138 .51416 .72337 .5668 .49087 1 .71463 .45766 .35998 .23893
++     .22461 .24791 .22941 .20689 .20611 .17988 .1678 .19915 .26184 .22794 .1428
++     .12864 .14164 .16316 .21037 .19071 .12539 .096053 .06767 .05558 .057686
++     .063916 .070859 .056207 .060503 .071695 .045054 .032523 .033111 .028607
++     .020217 .018885 .020348 .02137 .016718 .011254 .0099536 .011734 .010782
++     .010998 .0070642 .0040975 .0034985 .0035387 .0061432 .0071447 .0045232
++     .0032686 .0020333 .0014249 .0010797 .00077554 .00071432 .00077152 .00051966
++     .00080882 .002024 .0022995 .0022693 .0023034 .0022817 .0022454 .0021974
++     .0021099 .0020232 .0018661 .0016378 .0019102 .0017686 .0014187 .001048
++     .00079799 .00052515 .0002976 .0002798 .00019915 8.6378e-05 3.7546e-05
++     2.5248e-05 1.9226e-05 1.8204e-05 3.3475e-05 7.8793e-05 .000137 .00017206
++     .00017245 .0002192 .00033166 .00029172 .00020697 .00014721 .0001096
++     8.1966e-05 5.9745e-05 4.0418e-05 2.3011e-05 1.394e-05 1.0317e-05 3.6927e-06 0
+diff --git a/tests/scripts/analysevdos.log b/tests/scripts/analysevdos.log
+index 1ba2c4f..b7d91c1 100644
+--- a/tests/scripts/analysevdos.log
++++ b/tests/scripts/analysevdos.log
+@@ -2,52 +2,44 @@
+ ==> HfO2_sg14_HafniumOxide.ncmat;temp=0.001;vdoslux=0//Hf => cv=7.6978334592e-15; debye_temp=287.253767983; entropy=2.5659444864e-15; gamma0=6.45405140397; integral=0.0127715876799; msd=0.000709589152227; teff=117.58915692
+ ==> PbO-beta_sg57_Massicot.ncmat;temp=0.001;vdoslux=0//O => cv=1.22670067112e-14; debye_temp=570.141362022; entropy=4.08900223706e-15; gamma0=1.93184197677; integral=0.0161012871889; msd=0.00398838933578; teff=233.893930974
+ ==> PbO-beta_sg57_Massicot.ncmat;temp=0.001;vdoslux=0//Pb => cv=1.84533690295e-13; debye_temp=128.997780402; entropy=6.15112300983e-14; gamma0=8.53830984052; integral=0.00869797271681; msd=0.00136104906053; teff=61.5372930133
+-==> ZrF4-beta_sg84.ncmat;temp=0.001;vdoslux=0//F => cv=7.45640439948e-15; debye_temp=514.177507892; entropy=2.48546813316e-15; gamma0=2.71665753735; integral=0.0364509482877; msd=0.00372435465611; teff=226.849554819
+-==> ZrF4-beta_sg84.ncmat;temp=0.001;vdoslux=0//Zr => cv=5.60731402076e-14; debye_temp=342.682540261; entropy=1.86910467359e-14; gamma0=4.06668608417; integral=0.0348915193333; msd=0.00116386799638; teff=181.331142714
+-==> GaSe_sg194_GalliumSelenide.ncmat;temp=300;vdoslux=0//Ga => cv=2.81149300533; debye_temp=190.795693948; entropy=4.28448651735; gamma0=22.7833277955; integral=0.00956910837457; msd=0.0173932508155; teff=319.680773909
+-==> GaSe_sg194_GalliumSelenide.ncmat;temp=300;vdoslux=0//Se => cv=2.85503898184; debye_temp=183.89714309; entropy=4.551097536; gamma0=24.5055359033; integral=0.00824184403001; msd=0.0165125880578; teff=314.968844946
+-==> PEEK_C19H12O3.ncmat;temp=300;vdoslux=0//H => cv=0.521468680426; debye_temp=992.1054044; entropy=0.312261894786; gamma0=11.7243310192; integral=0.0453434925479; msd=0.0561351925092; teff=1202.83064703
+-==> PEEK_C19H12O3.ncmat;temp=300;vdoslux=0//C => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0238200785327; teff=326.120219816
+-==> PEEK_C19H12O3.ncmat;temp=300;vdoslux=0//O => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0178822672261; teff=326.120219816
+-==> ZnF2_sg136_ZincFlouride.ncmat;temp=300;vdoslux=0//F => cv=2.54037512751; debye_temp=436.042529314; entropy=2.71653026496; gamma0=7.60927337602; integral=0.0148361940549; msd=0.0127809260408; teff=351.057066747
+-==> ZnF2_sg136_ZincFlouride.ncmat;temp=300;vdoslux=0//Zn => cv=2.77544031196; debye_temp=287.835627755; entropy=3.88667874543; gamma0=16.9390305379; integral=0.0176710676619; msd=0.00826203921879; teff=323.926859805
+-==> Epoxy_Araldite506_C18H20O3.ncmat;temp=990000.0;vdoslux=0//H => cv=2.99999806294; debye_temp=801.650071647; entropy=21.8965717012; gamma0=46623.2308661; integral=0.067571720116; msd=222.411145484; teff=990000.639229
+-==> Epoxy_Araldite506_C18H20O3.ncmat;temp=990000.0;vdoslux=0//C => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=74.9680281804; teff=990000.008081
+-==> Epoxy_Araldite506_C18H20O3.ncmat;temp=990000.0;vdoslux=0//O => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=56.2801802476; teff=990000.008081
+-==> Nylon11_C11H21NO.ncmat;temp=990000.0;vdoslux=0//H => cv=2.99999804347; debye_temp=829.35901256; entropy=21.7971136706; gamma0=43761.9134534; integral=0.0466765012152; msd=207.79786539; teff=990000.645655
+-==> Nylon11_C11H21NO.ncmat;temp=990000.0;vdoslux=0//C => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=74.9680281804; teff=990000.008081
+-==> Nylon11_C11H21NO.ncmat;temp=990000.0;vdoslux=0//N => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=64.2863558751; teff=990000.008081
+-==> Nylon11_C11H21NO.ncmat;temp=990000.0;vdoslux=0//O => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=56.2801802476; teff=990000.008081
+-==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=990000.0;vdoslux=0//O => cv=2.99999991197; debye_temp=739.793340254; entropy=25.540186226; gamma0=9642.8739783; integral=0.0246631361087; msd=16.4533544193; teff=990000.029049
+-==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=990000.0;vdoslux=0//Y => cv=2.99999997027; debye_temp=385.913396995; entropy=27.4651648055; gamma0=39476.860616; integral=0.0189963428054; msd=10.880939268; teff=990000.00981
+-==> Cr_sg229.ncmat;temp=1000000.0;vdoslux=0//Cr => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Na_sg229.ncmat;temp=1000000.0;vdoslux=0//Na => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> UO2_sg225_UraniumDioxide.ncmat;temp=1000000.0;vdoslux=0//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> UO2_sg225_UraniumDioxide.ncmat;temp=1000000.0;vdoslux=0//U => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> CaSiO3_sg2_Wollastonite.ncmat;temp=0.001;vdoslux=3//O => cv=1.49294827134e-15; debye_temp=538.999873675; entropy=4.97649423781e-16; gamma0=1.50074997774; integral=0.0154824639008; msd=0.00421882423225; teff=202.124983487
+-==> CaSiO3_sg2_Wollastonite.ncmat;temp=0.001;vdoslux=3//Si => cv=1.49294827134e-15; debye_temp=538.999873675; entropy=4.97649423781e-16; gamma0=1.50074997774; integral=0.0154824639008; msd=0.00240331252591; teff=202.124983487
+-==> CaSiO3_sg2_Wollastonite.ncmat;temp=0.001;vdoslux=3//Ca => cv=1.49294827134e-15; debye_temp=538.999873675; entropy=4.97649423781e-16; gamma0=1.50074997774; integral=0.0154824639008; msd=0.00168417127859; teff=202.124983487
+-==> NaBr_sg225_SodiumBromide.ncmat;temp=0.001;vdoslux=3//Na => cv=1.70149307569e-14; debye_temp=263.368498421; entropy=5.67164358564e-15; gamma0=1.66902526415; integral=0.0032190568085; msd=0.00600873104026; teff=99.6105100114
+-==> NaBr_sg225_SodiumBromide.ncmat;temp=0.001;vdoslux=3//Br => cv=6.45417708378e-14; debye_temp=146.819487557; entropy=2.15139236126e-14; gamma0=2.99393960132; integral=0.00538407675002; msd=0.00310121268489; teff=57.2422890018
+-==> Ti_sg194.ncmat;temp=0.001;vdoslux=3//Ti => cv=2.64687198137e-15; debye_temp=358.611012312; entropy=8.82290660458e-16; gamma0=1.75236936645; integral=0.015376488295; msd=0.00211937747387; teff=134.257244524
+-==> CaF2_sg225_CalciumFlouride.ncmat;temp=300;vdoslux=3//F => cv=2.60359311335; debye_temp=498.600793336; entropy=2.65789858541; gamma0=5.25374451861; integral=0.0149319192846; msd=0.00993409720739; teff=342.62299743
+-==> CaF2_sg225_CalciumFlouride.ncmat;temp=300;vdoslux=3//Ca => cv=2.71325478667; debye_temp=390.684773956; entropy=3.22838601471; gamma0=8.33110801368; integral=0.0157549946978; msd=0.00746746224101; teff=330.455578982
+-==> MgO_sg225_Periclase.ncmat;temp=300;vdoslux=3//O => cv=2.11645945474; debye_temp=809.955896262; entropy=1.43732233171; gamma0=3.03240634106; integral=0.0135619207233; msd=0.00494696023812; teff=403.672194619
+-==> MgO_sg225_Periclase.ncmat;temp=300;vdoslux=3//Mg => cv=2.39196005611; debye_temp=636.00094618; entropy=2.02602801761; gamma0=4.62986876977; integral=0.0154291786293; msd=0.00497192154458; teff=368.576833878
+-==> ThO2_sg225_ThoriumDioxide.ncmat;temp=300;vdoslux=3//O => cv=2.25570026057; debye_temp=775.037434223; entropy=1.68413918498; gamma0=3.16586810416; integral=0.0127767082578; msd=0.00533436380684; teff=385.64440098
+-==> ThO2_sg225_ThoriumDioxide.ncmat;temp=300;vdoslux=3//Th => cv=2.88575398845; debye_temp=245.62987927; entropy=4.67876512731; gamma0=27.3382591442; integral=0.00466580780661; msd=0.00317615075018; teff=311.927613348
+-==> Bi_sg166.ncmat;temp=990000.0;vdoslux=3//Bi => cv=2.99999999707; debye_temp=96.6808558686; entropy=31.0657377407; gamma0=129791.201044; integral=0.005032582714; msd=73.7547278955; teff=990000.000966
+-==> MgD2_sg136_MagnesiumDeuteride.ncmat;temp=990000.0;vdoslux=3//D => cv=2.999999721; debye_temp=1192.94378879; entropy=23.9422323522; gamma0=6296.75745833; integral=0.0214508604262; msd=50.2637671427; teff=990000.092071
+-==> MgD2_sg136_MagnesiumDeuteride.ncmat;temp=990000.0;vdoslux=3//Mg => cv=2.99999996039; debye_temp=424.044351549; entropy=27.2369410362; gamma0=49834.9865478; integral=0.0123871277442; msd=32.9653187931; teff=990000.013073
+-==> SrF2_sg225_StrontiumFluoride.ncmat;temp=990000.0;vdoslux=3//F => cv=2.99999996613; debye_temp=486.753919944; entropy=26.932759128; gamma0=14042.6814908; integral=0.00990939839111; msd=32.0066616409; teff=990000.011177
+-==> SrF2_sg225_StrontiumFluoride.ncmat;temp=990000.0;vdoslux=3//Sr => cv=2.99999998705; debye_temp=266.346161136; entropy=28.6476034036; gamma0=46900.3491161; integral=0.00963833004436; msd=23.1791172647; teff=990000.004272
+-==> Be3N2_sg206_BerylliumNitride.ncmat;temp=1000000.0;vdoslux=3//Be => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Be3N2_sg206_BerylliumNitride.ncmat;temp=1000000.0;vdoslux=3//N => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Lu2SiO5_sg15.ncmat;temp=1000000.0;vdoslux=3//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Lu2SiO5_sg15.ncmat;temp=1000000.0;vdoslux=3//Si => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Lu2SiO5_sg15.ncmat;temp=1000000.0;vdoslux=3//Lu => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> SiO2-alpha_sg154_AlphaQuartz.ncmat;temp=1000000.0;vdoslux=3//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> SiO2-alpha_sg154_AlphaQuartz.ncmat;temp=1000000.0;vdoslux=3//Si => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> Zn_sg194.ncmat;temp=0.001;vdoslux=0//Zn => cv=1.9660264821e-14; debye_temp=213.163295885; entropy=6.55342160701e-15; gamma0=2.14292287567; integral=0.010116424026; msd=0.00260984788433; teff=87.4934940199
++==> GaN_sg186_GalliumNitride.ncmat;temp=300;vdoslux=0//N => cv=1.60989113767; debye_temp=960.074719261; entropy=0.887379822594; gamma0=2.6129034224; integral=0.0104757825746; msd=0.0042593624612; teff=481.053650803
++==> GaN_sg186_GalliumNitride.ncmat;temp=300;vdoslux=0//Ga => cv=2.65778138937; debye_temp=417.173056738; entropy=3.1275349067; gamma0=11.5658872063; integral=0.0136046369206; msd=0.00378756855323; teff=338.407066869
++==> Nylon66or6_C12H22N2O2.ncmat;temp=300;vdoslux=0//H => cv=0.513235473892; debye_temp=866.042334493; entropy=0.395515305982; gamma0=14.7708797007; integral=0.0487739481441; msd=0.0701376386342; teff=1217.94796545
++==> Nylon66or6_C12H22N2O2.ncmat;temp=300;vdoslux=0//C => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0238200785327; teff=326.120219816
++==> Nylon66or6_C12H22N2O2.ncmat;temp=300;vdoslux=0//N => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0204261214106; teff=326.120219816
++==> Nylon66or6_C12H22N2O2.ncmat;temp=300;vdoslux=0//O => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0178822672261; teff=326.120219816
++==> YBa2Cu3O7_sg47_YBCO.ncmat;temp=300;vdoslux=0//O => cv=2.37816044246; debye_temp=609.105082661; entropy=2.07384536317; gamma0=4.5312009881; integral=0.017674208705; msd=0.00816464008249; teff=370.672597518
++==> YBa2Cu3O7_sg47_YBCO.ncmat;temp=300;vdoslux=0//Cu => cv=2.71406026201; debye_temp=354.131743015; entropy=3.47476682441; gamma0=12.5366189778; integral=0.014228844055; msd=0.00568747495648; teff=331.372139641
++==> YBa2Cu3O7_sg47_YBCO.ncmat;temp=300;vdoslux=0//Y => cv=2.84456936134; debye_temp=308.945366247; entropy=4.06743724146; gamma0=16.2161710348; integral=0.00774003205652; msd=0.00529478535589; teff=316.050762001
++==> YBa2Cu3O7_sg47_YBCO.ncmat;temp=300;vdoslux=0//Ba => cv=2.92515542667; debye_temp=226.404221861; entropy=5.13182812782; gamma0=29.1808923284; integral=0.00598811695085; msd=0.00629966406247; teff=307.61695133
++==> Cu_sg225.ncmat;temp=990000.0;vdoslux=0//Cu => cv=2.99999998489; debye_temp=317.971204515; entropy=28.1990702034; gamma0=20667.4526044; integral=0.00933934849545; msd=22.4241014961; teff=990000.004988
++==> W_sg229.ncmat;temp=990000.0;vdoslux=0//W => cv=2.99999999017; debye_temp=293.520864154; entropy=28.7061002459; gamma0=18177.5285556; integral=0.00572355054703; msd=9.09566770654; teff=990000.003244
++==> Ca_sg225.ncmat;temp=1000000.0;vdoslux=0//Ca => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> NaCl_sg225_SodiumChloride.ncmat;temp=1000000.0;vdoslux=0//Na => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> NaCl_sg225_SodiumChloride.ncmat;temp=1000000.0;vdoslux=0//Cl => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> TlBr_sg221_ThaliumBromide.ncmat;temp=1000000.0;vdoslux=0//Br => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> TlBr_sg221_ThaliumBromide.ncmat;temp=1000000.0;vdoslux=0//Tl => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> CaF2_sg225_CalciumFlouride.ncmat;temp=0.001;vdoslux=3//F => cv=1.71618961212e-15; debye_temp=498.439224027; entropy=5.72063204039e-16; gamma0=2.03185372189; integral=0.0149319192846; msd=0.00384195164286; teff=190.914629889
++==> CaF2_sg225_CalciumFlouride.ncmat;temp=0.001;vdoslux=3//Ca => cv=3.90096905973e-15; debye_temp=397.313520867; entropy=1.30032301991e-15; gamma0=2.54900862779; integral=0.0157549946978; msd=0.00228476520156; teff=157.688597385
++==> MgO_sg225_Periclase.ncmat;temp=0.001;vdoslux=3//O => cv=2.42875968864e-16; debye_temp=837.194558443; entropy=8.09586562882e-17; gamma0=1.66495566998; integral=0.0135619207233; msd=0.00271614967496; teff=309.528958299
++==> MgO_sg225_Periclase.ncmat;temp=0.001;vdoslux=3//Mg => cv=3.71651825566e-16; debye_temp=645.266727467; entropy=1.23883941855e-16; gamma0=2.16017929915; integral=0.0154291786293; msd=0.00231977244533; teff=244.716555945
++==> ThO2_sg225_ThoriumDioxide.ncmat;temp=0.001;vdoslux=3//O => cv=5.20254929262e-16; debye_temp=756.766636361; entropy=1.73418309754e-16; gamma0=1.78331599159; integral=0.0127767082578; msd=0.00300481762623; teff=277.967700518
++==> ThO2_sg225_ThoriumDioxide.ncmat;temp=0.001;vdoslux=3//Th => cv=1.25310329241e-14; debye_temp=241.233136099; entropy=4.17701097471e-15; gamma0=5.59441625637; integral=0.00466580780661; msd=0.000649957603218; teff=94.9040874678
++==> Be_sg194.ncmat;temp=300;vdoslux=3//Be => cv=1.89579728463; debye_temp=1075.00430814; entropy=1.11209679765; gamma0=2.08916241689; integral=0.999998658461; msd=0.00552872344145; teff=435.898412268
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=300;vdoslux=3//C => cv=0.947689457531; debye_temp=883.435278011; entropy=0.767737861149; gamma0=6.4063630701; integral=0.00894472914397; msd=0.00569414630218; teff=764.632209581
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=300;vdoslux=3//O => cv=1.91965468033; debye_temp=632.451876432; entropy=1.74324804405; gamma0=11.4326023902; integral=0.0151456225643; msd=0.00762929260018; teff=479.306168325
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=300;vdoslux=3//Mg => cv=2.51400703425; debye_temp=555.146925067; entropy=2.37356765757; gamma0=14.4892207355; integral=0.0144293472732; msd=0.00636485863735; teff=354.095298943
++==> Sn_sg141.ncmat;temp=300;vdoslux=3//Sn => cv=2.95936503444; debye_temp=117.797809702; entropy=6.3442293773; gamma0=27.8688568703; integral=0.00758557186246; msd=0.0266221961749; teff=304.097032838
++==> BaO_sg225_BariumOxide.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999997193; debye_temp=447.803987898; entropy=27.2952569461; gamma0=16592.3366547; integral=0.011600803292; msd=44.9054827653; teff=990000.009263
++==> BaO_sg225_BariumOxide.ncmat;temp=990000.0;vdoslux=3//Ba => cv=2.99999999469; debye_temp=171.637109367; entropy=29.9703694823; gamma0=112943.457625; integral=0.00526110277176; msd=35.6122253236; teff=990000.001754
++==> LiH_sg225_LithiumHydride.ncmat;temp=990000.0;vdoslux=3//H => cv=2.99999959541; debye_temp=1654.74683929; entropy=23.0980458779; gamma0=3454.99466078; integral=0.0139159663711; msd=52.1991130464; teff=990000.133515
++==> LiH_sg225_LithiumHydride.ncmat;temp=990000.0;vdoslux=3//Li => cv=2.99999993241; debye_temp=639.510523775; entropy=25.9961249554; gamma0=23132.1010661; integral=0.0168040211228; msd=50.7531354277; teff=990000.022306
++==> Sc_sg194.ncmat;temp=990000.0;vdoslux=3//Sc => cv=2.99999998451; debye_temp=325.909175584; entropy=28.1623794025; gamma0=19399.5639776; integral=0.007800194048; msd=30.1714684371; teff=990000.005112
++==> LaBr3_sg176_LanthanumBromide.ncmat;temp=1000000.0;vdoslux=3//Br => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> LaBr3_sg176_LanthanumBromide.ncmat;temp=1000000.0;vdoslux=3//La => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> Polypropylene_C3H6.ncmat;temp=1000000.0;vdoslux=3//H => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> Polypropylene_C3H6.ncmat;temp=1000000.0;vdoslux=3//C => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+ ==> vdos_clathrate_H.ncmat;temp=0.001;vdoslux=0//H => cv=1.92584467472e-14; debye_temp=1933.40243361; entropy=6.41948224907e-15; gamma0=3.76542238659; integral=0.999909093334; msd=0.0186684716078; teff=1210.7840784
+ ==> vdos_clathrate_H.ncmat;temp=300;vdoslux=0//H => cv=0.586792833387; debye_temp=1160.93098832; entropy=0.329619847168; gamma0=8.85439373773; integral=0.999909093334; msd=0.0438989258379; teff=1231.47455842
+ ==> vdos_clathrate_H.ncmat;temp=990000.0;vdoslux=0//H => cv=2.99999788223; debye_temp=1104.52906662; entropy=21.7825148784; gamma0=23630.7150723; integral=0.999909093334; msd=117.157994006; teff=990000.698865
+diff --git a/tests/scripts/atomsites.log b/tests/scripts/atomsites.log
+index 01dfc97..7c37b35 100644
+--- a/tests/scripts/atomsites.log
++++ b/tests/scripts/atomsites.log
+@@ -1,4 +1,4 @@
+-Checked 111 materials: 270 sites expanding to 1830 positions
++Checked 112 materials: 278 sites expanding to 1843 positions
+ Al_sg225.ncmat (setting 225):
+   Al   (0, 0, 0) multiplicity 4
+ Al2O3_sg167_Corundum.ncmat (setting 167:h):
+diff --git a/tests/scripts/browsefiles.log b/tests/scripts/browsefiles.log
+index d58f524..a2933ad 100644
+--- a/tests/scripts/browsefiles.log
++++ b/tests/scripts/browsefiles.log
+@@ -126,6 +126,7 @@ stdlib::Xe_Gas_STP.ncmat
+ stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat
+ stdlib::Y2SiO5_sg15_YSO.ncmat
+ stdlib::Y3Al5O12_sg230_YAG.ncmat
++stdlib::YBa2Cu3O7_sg47_YBCO.ncmat
+ stdlib::Y_sg194.ncmat
+ stdlib::ZnF2_sg136_ZincFlouride.ncmat
+ stdlib::ZnO_sg186_ZincOxide.ncmat
+@@ -304,6 +305,7 @@ stdlib::Xe_Gas_STP.ncmat
+ stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat
+ stdlib::Y2SiO5_sg15_YSO.ncmat
+ stdlib::Y3Al5O12_sg230_YAG.ncmat
++stdlib::YBa2Cu3O7_sg47_YBCO.ncmat
+ stdlib::Y_sg194.ncmat
+ stdlib::ZnF2_sg136_ZincFlouride.ncmat
+ stdlib::ZnO_sg186_ZincOxide.ncmat
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 2e9eaef..47ab5ce 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 26 lines of output
++  -> 29 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============
+diff --git a/tests/scripts/ncmatparser.log b/tests/scripts/ncmatparser.log
+index 094f2f3..4d726d9 100644
+--- a/tests/scripts/ncmatparser.log
++++ b/tests/scripts/ncmatparser.log
+@@ -2023,6 +2023,7 @@ Loading stdlib::Xe_Gas_STP.ncmat
+ Loading stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat
+ Loading stdlib::Y2SiO5_sg15_YSO.ncmat
+ Loading stdlib::Y3Al5O12_sg230_YAG.ncmat
++Loading stdlib::YBa2Cu3O7_sg47_YBCO.ncmat
+ Loading stdlib::Y_sg194.ncmat
+ Loading stdlib::ZnF2_sg136_ZincFlouride.ncmat
+ Loading stdlib::ZnO_sg186_ZincOxide.ncmat
+diff --git a/tests/scripts/sgsym.log b/tests/scripts/sgsym.log
+index 5b262a4..29e231a 100644
+--- a/tests/scripts/sgsym.log
++++ b/tests/scripts/sgsym.log
+@@ -4,4 +4,4 @@ All parsed identically by NCrystal and gemmi (string representations identical f
+ All 530 space group settings: operations, centring vectors, representatives and centrosymmetry consistent with spglib and gemmi
+ Hall symbols of additional (non-ITVB) gemmi settings consistent with gemmi
+ Orbits of 6872 sites in the 530 settings consistent with spglib (18 random sites correctly rejected as being close to a special position)
+-All 111 crystals with space groups in the standard library reconstructed from one site per orbit
++All 112 crystals with space groups in the standard library reconstructed from one site per orbit
+diff --git a/tests/scripts/vdoseval.log b/tests/scripts/vdoseval.log
+index 2a24cde..b24e022 100644
+--- a/tests/scripts/vdoseval.log
++++ b/tests/scripts/vdoseval.log
+@@ -47,6 +47,8 @@ Validating VDOS integral of stdlib::ThO2_sg225_ThoriumDioxide.ncmat / Th
+ Validating VDOS integral of stdlib::TlBr_sg221_ThaliumBromide.ncmat / Br
+ Validating VDOS integral of stdlib::TlBr_sg221_ThaliumBromide.ncmat / Tl
+ Validating VDOS integral of stdlib::W_sg229.ncmat / W
+-Validating VDOS integral of stdlib::Y_sg194.ncmat / Y
+-Validating VDOS integral of stdlib::ZrF4-beta_sg84.ncmat / F
+-Validating VDOS integral of stdlib::ZrF4-beta_sg84.ncmat / Zr
++Validating VDOS integral of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / O
++Validating VDOS integral of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Cu
++Validating VDOS integral of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Y
++Validating VDOS integral of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Ba
++Validating VDOS integral of stdlib::Zn_sg194.ncmat / Zn
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 5d6464c..b73cfe5 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -712,6 +712,18 @@ Validating VDOS regularisation of stdlib::Y3Al5O12_sg230_YAG.ncmat / Al:
+ Validating VDOS regularisation of stdlib::Y3Al5O12_sg230_YAG.ncmat / Y:
+   egrid [meV]: 10.4996 .. 107.2927875 (2066 points)
+   density: [0.063338, 0.06590218597364, 0.06846637194728, .., 2.4395671683e-06, 2.9936186897e-09, 0]
++Validating VDOS regularisation of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / O:
++  egrid [meV]: 2 .. 72.5 (142 points)
++  density: [0.0013929, 0.0021845, 0.0031619, .., 0.022499, 0.00059756, 0]
++Validating VDOS regularisation of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Cu:
++  egrid [meV]: 2 .. 72.5 (142 points)
++  density: [0.0044664, 0.0070219, 0.010188, .., 0.0068554, 0.00018241, 0]
++Validating VDOS regularisation of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Y:
++  egrid [meV]: 2 .. 72 (141 points)
++  density: [0.003394, 0.0053274, 0.0077067, .., 1.0317e-05, 3.6927e-06, 0]
++Validating VDOS regularisation of stdlib::YBa2Cu3O7_sg47_YBCO.ncmat / Ba:
++  egrid [meV]: 2 .. 70.5 (138 points)
++  density: [0.0042162, 0.0067605, 0.010054, .., 5.1527e-06, 2.2868e-06, 0]
+ Validating VDOS regularisation of stdlib::Y_sg194.ncmat / Y:
+   egrid [meV]: 4.2022519113582 .. 19.678838219043 (303 points)
+   density: [0.0359863, 0.0369621, 0.0379378, .., 0.25032, 0.0804197, 0]

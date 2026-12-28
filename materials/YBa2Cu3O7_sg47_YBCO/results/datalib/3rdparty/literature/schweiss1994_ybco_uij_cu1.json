@@ -1,0 +1,39 @@
+{
+ "id": "schweiss1994_ybco_uij_cu1",
+ "reference": {
+  "authors": ["P.Schweiss", "W.Reichardt", "M.Braden", "G.Collin", "G.Heger", "H.Claus", "A.Erb"],
+  "title": "Static and dynamic displacements in RBa2Cu3O7-delta (R=Y, Ho; delta=0.05, 0.5): A neutron-diffraction study on single crystals",
+  "publication": "Physical Review B 49 (1994) 1387-1396",
+  "year": 1994,
+  "doi": "10.1103/PhysRevB.49.1387"
+ },
+ "origin": "Anisotropic displacements of the chain Cu1 at (0, 0, 0) in YBa2Cu3O7 from neutron diffraction on a twinned single crystal of YBa2Cu3O6.98 (crystal 1) at 296, 90 and 45 K, Table II of the publication. The crystal is twinned (domains with a and b exchanged), so U11 and U22 are refined as one value for Y, Ba, Cu1, Cu2 and the apical O4 (given as both U11 and U22), and the plane O2 and O3 as one site with displacements along and across the Cu-O bond (given as U11 and U22 of O2 at (1/2,0,z), whose bond is along a). Includes static displacements, which the publication finds in the a,b plane for the chain O1, the apical O4, Ba and Cu1.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Cu",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U11",
+   "temperatures_K": [45.0, 90.0, 296.0],
+   "uij_AA2": [0.0032, 0.0037, 0.0067],
+   "uij_err_AA2": [0.0005, 0.0005, 0.00030000000000000003]
+  },
+  {
+   "site": "Cu",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U22",
+   "temperatures_K": [45.0, 90.0, 296.0],
+   "uij_AA2": [0.0032, 0.0037, 0.0067],
+   "uij_err_AA2": [0.0005, 0.0005, 0.00030000000000000003]
+  },
+  {
+   "site": "Cu",
+   "position": [0.0, 0.0, 0.0],
+   "component": "U33",
+   "temperatures_K": [45.0, 90.0, 296.0],
+   "uij_AA2": [0.0018, 0.0015, 0.0046],
+   "uij_err_AA2": [0.0006000000000000001, 0.0006000000000000001, 0.00030000000000000003]
+  }
+ ]
+}

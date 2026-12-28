@@ -1,0 +1,229 @@
+summary = """
+Orthorhombic YBa2Cu3O7, the high-temperature superconductor (Tc near 90K) with full Cu-O chains. Structure of the joint neutron and X-ray powder refinement of Williams et al. 1988 at 297K (COD 1000030), with the chain oxygen site full. No phonon spectrum in tables was found, so the VDOS comes from harmonic phonons of the machine-learned potential MACE-OMAT-0 at the measured cell. Its 46 zone-centre modes are 4.7% below the measured Raman, infrared and neutron values on average, and from 100 to 300K its heat capacity is within 2.1% of that measured by Robie and Hemingway 1994.
+
+Of eight potentials it fits the heat capacity best, MatterSim v1 the zone-centre modes (6.0% mean absolute difference, against 7.4%). The measured displacements (Schweiss et al. 1994) hold static in-plane parts for the chain and apical O, Ba and Cu1, which the file does not include, and all O sites share one mean squared displacement. Superconductivity is not modelled.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of YBa2Cu3O7_sg47_YBCO.ncmat: measured
+# displacements, zone-centre phonon energies and heat capacity.
+
+[[datafile]]
+file = "YBa2Cu3O7_sg47_YBCO_mattersim-5m.ncmat"
+label = "MatterSim v1 5M"
+reason = "Phonons of the potential MatterSim v1 5M: zone-centre modes -5.2% on average (6.0% mean absolute difference), heat capacity from 20 to 50 K +6.4% and from 100 to 300 K -0.2% from the measured one, msd at 296 K of Y, Ba, Cu, O -3%, -9%, +9%, -3% from Schweiss et al. 1994."
+extra = true
+
+[[datafile]]
+file = "YBa2Cu3O7_sg47_YBCO_sevennet-omat.ncmat"
+label = "SevenNet-MF-ompa (OMat24 head)"
+reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head): zone-centre modes -7.2% on average (7.6% mean absolute difference), heat capacity from 20 to 50 K +8.6% and from 100 to 300 K +0.7% from the measured one, msd at 296 K of Y, Ba, Cu, O -4%, -6%, +7%, +0% from Schweiss et al. 1994."
+extra = true
+
+[[datafile]]
+file = "YBa2Cu3O7_sg47_YBCO_mace-mpa-0.ncmat"
+label = "MACE-MPA-0"
+reason = "Phonons of the potential MACE-MPA-0: zone-centre modes -8.5% on average (8.9% mean absolute difference), heat capacity from 20 to 50 K +9.6% and from 100 to 300 K +1.7% from the measured one, msd at 296 K of Y, Ba, Cu, O +2%, -11%, +15%, +3% from Schweiss et al. 1994."
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of Y"
+cfg = [""]
+comment = "Neutron diffraction on a twinned single crystal of YBa2Cu3O6.98 (Schweiss et al. 1994), and the powder refinement of Williams et al. 1988 (on request, its U33 are two to three times those of the single crystals). YBa2Cu3O7_sg47_YBCO.ncmat is -0.1%, -25.0% and -27.8% from Schweiss et al. at 296, 90 and 45 K. The measured values hold static displacements, which the harmonic phonons do not have."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_y"
+element = "Y"
+
+[[plot.data]]
+literature = "williams1988_ybco_y"
+element = "Y"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ba"
+cfg = [""]
+comment = "Neutron diffraction on a twinned single crystal of YBa2Cu3O6.98 (Schweiss et al. 1994), and the powder refinement of Williams et al. 1988 (on request, its U33 are two to three times those of the single crystals). YBa2Cu3O7_sg47_YBCO.ncmat is -11.2%, -43.8% and -52.2% from Schweiss et al. at 296, 90 and 45 K. The measured values hold static displacements, which the harmonic phonons do not have. Ba and Cu1 have in-plane displacements above the calculated ones by about the same amount at all temperatures (zigzag of the chains, Schweiss et al.)."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_ba"
+element = "Ba"
+
+[[plot.data]]
+literature = "williams1988_ybco_ba"
+element = "Ba"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of Cu"
+cfg = [""]
+comment = "Neutron diffraction on a twinned single crystal of YBa2Cu3O6.98 (Schweiss et al. 1994), and the powder refinement of Williams et al. 1988 (on request, its U33 are two to three times those of the single crystals). YBa2Cu3O7_sg47_YBCO.ncmat is +7.1%, -11.0% and -15.0% from Schweiss et al. at 296, 90 and 45 K. The measured values hold static displacements, which the harmonic phonons do not have. The chain Cu1 has in-plane displacements above the calculated ones by about the same amount at all temperatures, the plane Cu2 not."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_cu"
+element = "Cu"
+
+[[plot.data]]
+literature = "williams1988_ybco_cu"
+element = "Cu"
+extra = true
+
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Neutron diffraction on a twinned single crystal of YBa2Cu3O6.98 (Schweiss et al. 1994), and the powder refinement of Williams et al. 1988 (on request, its U33 are two to three times those of the single crystals). YBa2Cu3O7_sg47_YBCO.ncmat is -7.0%, -19.0% and -16.5% from Schweiss et al. at 296, 90 and 45 K. The measured values hold static displacements, which the harmonic phonons do not have. The four O sites share one curve: the phonons give 0.0069 to 0.0108 Aa^2 at 296 K for the plane, apical and chain sites. The chain O1 (split position, Schweiss et al.) and apical O4 have in-plane displacements far above the calculated ones at all temperatures."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_o"
+element = "O"
+
+[[plot.data]]
+literature = "williams1988_ybco_o"
+element = "O"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Ba"
+cfg = [""]
+comment = "U11 and U22 refined as one value (twinning). The measured in-plane values exceed the phonons (per site) by 14, 26, 22 x 1e-4 Aa^2 at 296, 90 and 45 K, nearly constant: static displacements. Along c the phonons agree. The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_ba"
+
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of the chain Cu1"
+cfg = [""]
+comment = "U11 and U22 refined as one value (twinning). The measured in-plane values exceed the phonons (per site) by 13, 15, 15 x 1e-4 Aa^2 at 296, 90 and 45 K: static displacements (zigzag of the chains). The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_cu1"
+
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of the plane Cu2"
+cfg = [""]
+comment = "U11 and U22 refined as one value (twinning). The plane Cu2 is the site best described by the phonons in the a,b plane. Along c the phonons (per site) are +30% from the measured value at 296 K. The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_cu2"
+
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of the chain O1"
+cfg = [""]
+comment = "The chain O1 at (0,1/2,0), with an occupancy of 0.986 in this crystal. Its curves are scaled to the msd of all O, while its own phonon msd is 0.0108 Aa^2 at 296 K against 0.0081 for O: so they are far below the measured values. The measured U11 exceeds the phonons of the site by 72, 47, 51 x 1e-4 Aa^2 at 296, 90 and 45 K: Schweiss et al. read it as a split site, shifted by 0.074(10) Aa along a. The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_o1"
+
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of the plane O2"
+cfg = [""]
+comment = "The plane O2 and O3 were refined as one site (twinning), with displacements along (given as U11) and across (U22) the Cu-O bond. The plane O are close to the phonons at 296 K, with some static part at 90 and 45 K. The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_o2"
+
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of the apical O4"
+cfg = [""]
+comment = "The apical O4 at (0,0,z). U11 and U22 refined as one value (twinning). The measured in-plane values exceed the phonons (per site) by 21, 25, 22 x 1e-4 Aa^2 at 296, 90 and 45 K, static (possibly anharmonic) according to Schweiss et al. Along c the phonons agree. The curves have the shape of the phonon displacements of the site at 293 K, scaled to the msd of the element."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "schweiss1994_ybco_uij_o4"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured partial or total phonon spectrum in a table was found: inelastic neutron data of YBa2Cu3O7 are published as figures of the neutron-weighted spectrum."
+comment = "Harmonic phonons of the machine-learned potential MACE-OMAT-0 at the measured cell (4x4x2 supercell). The candidates of other potentials differ most in the lowest modes (Ba, Cu1 and the chain O)."
+
+[[plot]]
+kind = "dispersion"
+title = "zone-centre modes"
+directions = ["Gamma-X", "Gamma-Y", "Gamma-Z"]
+comment = "Zone-centre modes as tabulated by Bohnen et al. 2003: Raman (even modes), and neutron and infrared (odd modes), against the branches of the calculation behind the phonon spectra of YBa2Cu3O7_sg47_YBCO.ncmat (MACE-OMAT-0, no longitudinal optical splitting). Gamma-X, Gamma-Y and Gamma-Z are along a, b and c. The labels are the representation (D2h: B3u and B2g along a, B2u and B3g along b, B1u and Ag along c) and the dominant character. Assigned by the character of the eigenvectors (not in order of energy), the 46 calculated modes are -4.7% from the measured ones on average (7.4% mean absolute difference), the DFT of Bohnen et al. -1.2% and 4.0%. The largest misfit is the B3u chain O1 mode, 15.6 meV measured and 22.0 calculated (the Cu1 mode below it mixes with it). The modes of the candidate potentials and the DFT are shown on request."
+
+[[plot.data]]
+literature = "bohnen2003_ybco_measured"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_maceomat_ybco"
+line = true
+line_reason = "Branches at steps of 0.04 in xi, followed through crossings by the overlap of the eigenvectors: the largest second difference along a branch is 0.09 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "bohnen2003_ybco_dft"
+extra = true
+branch_reason = "The labels of Tables II and III of the publication, which give the calculated and measured modes side by side."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_mattersim5m_ybco"
+note = "MatterSim v1 5M"
+extra = true
+branch_reason = "Each tabulated mode matched to the calculated mode of its representation with the largest share of the named sites in its eigenvector, along the axis of the representation (the assignment with the largest summed share)."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_sevennetomat_ybco"
+note = "SevenNet-MF-ompa (OMat24 head)"
+extra = true
+branch_reason = "Each tabulated mode matched to the calculated mode of its representation with the largest share of the named sites in its eigenvector, along the axis of the representation (the assignment with the largest summed share)."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_macempa0_ybco"
+note = "MACE-MPA-0"
+extra = true
+branch_reason = "Each tabulated mode matched to the calculated mode of its representation with the largest share of the named sites in its eigenvector, along the axis of the representation (the assignment with the largest summed share)."
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured on a sintered ceramic of nominal composition YBa2Cu3O6.9 (Robie and Hemingway 1994, per formula unit, divided by its 12.9 atoms). The curves are per atom of YBa2Cu3O7. From 100 to 300 K the proposed curve is -0.5% from the measured values on average, and +1.8% to +2.1% with the electronic heat capacity of the metal subtracted (gamma 9 to 10 mJ/(K^2 mol Cu), estimated by Junod et al. 1987 from the jump at Tc and the BCS ratio). No thermal expansion term is estimated, as no measurement of it was found: Cv must be below Cp - gamma T by that term. Below Tc = 88 K the electronic part is that of a superconductor, smaller than gamma T. The jump at Tc and the anomalies near 58 and 68 K that the authors found are not phonons. From 20 to 50 K the proposed curve is +2.9% from the measured values, the candidates +6.4% (MatterSim v1 5M), +8.6% (SevenNet-MF-ompa (OMat24 head)), +9.6% (MACE-MPA-0)."
+xmin = 5
+xmax = 340
+
+[[plot.data]]
+literature = "robie1994_ybco"
+divide_by = 12.9
+gamma = [0.027, 0.03]
+gamma_reference = "https://doi.org/10.7567/JJAPS.26S3.1119"
+

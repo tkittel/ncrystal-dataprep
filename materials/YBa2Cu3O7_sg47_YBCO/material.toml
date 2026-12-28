@@ -1,0 +1,8 @@
+stdlib = [ "YBa2Cu3O7_sg47_YBCO.ncmat" ]
+slow = [ "fetch.py", "mlip.py", "phonons.py" ]
+quick = [ "validate.py", "produce.py", "plots.py" ]
+patchid = 71
+changelog = """YBa2Cu3O7_sg47_YBCO.ncmat: new file. Structure of the joint neutron \
+and X-ray powder refinement of Williams et al. 1988 (COD 1000030, 297K), VDOS \
+from harmonic phonons of the machine-learned potential MACE-OMAT-0 at the \
+measured cell."""

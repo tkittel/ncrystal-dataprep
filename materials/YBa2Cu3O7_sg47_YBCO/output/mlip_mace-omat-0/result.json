@@ -1,0 +1,325 @@
+{
+ "model": "mace-omat-0",
+ "supercell": [
+  4,
+  4,
+  1
+ ],
+ "cell": [
+  [
+   3.8203,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   3.88548,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   11.68349
+  ]
+ ],
+ "max_force_start": 0.24316305274263306,
+ "max_force_relaxed": 8.32225696029143e-06,
+ "relax_steps": 20,
+ "stress_GPa": [
+  -3.78,
+  -3.629,
+  -2.824,
+  0.0,
+  0.0,
+  -0.0
+ ],
+ "n_displacements": 16,
+ "scaled_positions": [
+  [
+   0.5,
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5,
+   0.181241
+  ],
+  [
+   0.5,
+   0.5,
+   0.818759
+  ],
+  [
+   0.0,
+   1.0,
+   1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.353911
+  ],
+  [
+   0.0,
+   1.0,
+   0.646089
+  ],
+  [
+   0.0,
+   0.5,
+   1.0
+  ],
+  [
+   0.5,
+   1.0,
+   0.378718
+  ],
+  [
+   0.5,
+   1.0,
+   0.621282
+  ],
+  [
+   0.0,
+   0.5,
+   0.378128
+  ],
+  [
+   0.0,
+   0.5,
+   0.621872
+  ],
+  [
+   0.0,
+   1.0,
+   0.160007
+  ],
+  [
+   0.0,
+   1.0,
+   0.839993
+  ]
+ ],
+ "symbols": [
+  "Y",
+  "Ba",
+  "Ba",
+  "Cu",
+  "Cu",
+  "Cu",
+  "O",
+  "O",
+  "O",
+  "O",
+  "O",
+  "O",
+  "O"
+ ],
+ "gamma_modes": [
+  {
+   "freq_THz": -0.0,
+   "freq_cm1": -0.0,
+   "irrep": null
+  },
+  {
+   "freq_THz": -0.0,
+   "freq_cm1": -0.0,
+   "irrep": null
+  },
+  {
+   "freq_THz": -0.0,
+   "freq_cm1": -0.0,
+   "irrep": null
+  },
+  {
+   "freq_THz": 1.83906,
+   "freq_cm1": 61.34,
+   "irrep": "B2g"
+  },
+  {
+   "freq_THz": 2.09799,
+   "freq_cm1": 69.98,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 2.17377,
+   "freq_cm1": 72.51,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 2.24737,
+   "freq_cm1": 74.96,
+   "irrep": "B3g"
+  },
+  {
+   "freq_THz": 3.18719,
+   "freq_cm1": 106.31,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 3.29242,
+   "freq_cm1": 109.82,
+   "irrep": "Ag"
+  },
+  {
+   "freq_THz": 3.81379,
+   "freq_cm1": 127.21,
+   "irrep": "B3g"
+  },
+  {
+   "freq_THz": 3.88318,
+   "freq_cm1": 129.53,
+   "irrep": "B2g"
+  },
+  {
+   "freq_THz": 4.10272,
+   "freq_cm1": 136.85,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 4.26172,
+   "freq_cm1": 142.16,
+   "irrep": "Ag"
+  },
+  {
+   "freq_THz": 4.38841,
+   "freq_cm1": 146.38,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 4.58874,
+   "freq_cm1": 153.06,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 5.04508,
+   "freq_cm1": 168.29,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 5.17455,
+   "freq_cm1": 172.6,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 5.32145,
+   "freq_cm1": 177.5,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 5.43394,
+   "freq_cm1": 181.26,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 6.08012,
+   "freq_cm1": 202.81,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 6.64743,
+   "freq_cm1": 221.73,
+   "irrep": "B2g"
+  },
+  {
+   "freq_THz": 7.60285,
+   "freq_cm1": 253.6,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 8.05254,
+   "freq_cm1": 268.6,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 8.82057,
+   "freq_cm1": 294.22,
+   "irrep": "B3g"
+  },
+  {
+   "freq_THz": 9.5022,
+   "freq_cm1": 316.96,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 9.54907,
+   "freq_cm1": 318.52,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 9.63222,
+   "freq_cm1": 321.3,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 10.09757,
+   "freq_cm1": 336.82,
+   "irrep": "B3u"
+  },
+  {
+   "freq_THz": 10.16604,
+   "freq_cm1": 339.1,
+   "irrep": "Ag"
+  },
+  {
+   "freq_THz": 10.23809,
+   "freq_cm1": 341.51,
+   "irrep": "B3g"
+  },
+  {
+   "freq_THz": 10.83514,
+   "freq_cm1": 361.42,
+   "irrep": "B2g"
+  },
+  {
+   "freq_THz": 12.17114,
+   "freq_cm1": 405.99,
+   "irrep": "Ag"
+  },
+  {
+   "freq_THz": 13.85486,
+   "freq_cm1": 462.15,
+   "irrep": "Ag"
+  },
+  {
+   "freq_THz": 14.60738,
+   "freq_cm1": 487.25,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 15.57595,
+   "freq_cm1": 519.56,
+   "irrep": "B3g"
+  },
+  {
+   "freq_THz": 15.80366,
+   "freq_cm1": 527.15,
+   "irrep": "B2u"
+  },
+  {
+   "freq_THz": 15.97808,
+   "freq_cm1": 532.97,
+   "irrep": "B1u"
+  },
+  {
+   "freq_THz": 17.03886,
+   "freq_cm1": 568.36,
+   "irrep": "B2g"
+  },
+  {
+   "freq_THz": 17.27066,
+   "freq_cm1": 576.09,
+   "irrep": "B3u"
+  }
+ ],
+ "cpu_seconds": 205,
+ "versions": {
+  "phonopy": "4.16.0",
+  "torch": "2.7.1+cpu",
+  "ase": "3.30.0",
+  "mace-torch": "0.3.17",
+  "chgnet": "0.4.2",
+  "sevenn": "0.13.0"
+ }
+}
