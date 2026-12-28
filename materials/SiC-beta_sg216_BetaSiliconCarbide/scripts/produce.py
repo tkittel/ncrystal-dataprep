@@ -23,14 +23,19 @@
 
 # Writes SiC-beta_sg216_BetaSiliconCarbide.ncmat: zincblende structure with
 # the room temperature lattice parameter of Sultan et al. (2022) and Taylor
-# and Jones (1960), VDOS curves of the file in NCrystal 4.4.6. Also output/
-# with the VDOS curves of phonondb instead, for comparisons only.
+# and Jones (1960), VDOS curves of the file in NCrystal 4.4.6. Also
+# output/SiC-beta_sg216_BetaSiliconCarbide_phonondb.ncmat with the VDOS
+# curves of the later phonondb entry instead, a candidate shown on the
+# validation page.
+
+import json
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 a = 4.3596
 
 header = """
@@ -79,6 +84,25 @@ Both sites are cubic (-43m), so their displacements are isotropic (no
 uij).
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-8062 (with Born charges) in the later version of phonondb
+[2], made at its relaxed cell (a={a}Aa).
+"""
+
+def phonondb_header():
+    cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['cell']
+    start = header.index( 'The VDOS curves were calculated' )
+    refs = header.index( 'References:' )
+    oclimax = header.index( ' [3]:' )
+    end = header.index( '\n\n', oclimax )
+    vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell[0][0] )
+    return ( header[:start] + vdos + '\n'
+             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -94,12 +118,11 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header() )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     for col, el in ( ( 1, 'C' ), ( 2, 'Si' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

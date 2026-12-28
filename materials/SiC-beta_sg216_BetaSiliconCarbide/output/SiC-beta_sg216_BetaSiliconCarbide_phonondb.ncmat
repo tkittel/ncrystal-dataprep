@@ -1,6 +1,43 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Beta silicon carbide (beta-SiC, 3C-SiC, moissanite, cubic, SG-216 / F-43m)
+#
+# Under usual conditions this phase exists from 0 to 1973K.
+#
+# Zincblende structure, with the lattice parameter (a=4.3596Aa at 25C) of:
+#
+#    "Thermal Expansion of 3C-SiC Obtained from In-Situ X-ray Diffraction at
+#     High Temperature and First-Principal Calculations"
+#    Sultan, N. M. et al. [Materials 15, 2022]
+#    DOI: https://dx.doi.org/10.3390/ma15186229
+#
+# That paper has a=4.35962Aa at 25C (Table 2). It agrees with a=4.3596Aa at
+# 297K of A. Taylor and R. M. Jones (1960). The entries of the
+# Crystallography Open Database are older and less precise measurements:
+# a=4.348(5) (Braekken 1930, probably in kX units, 1kX=1.00202Aa) and 4.358
+# (Burdick and Owen 1918).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1010995.html
+#    https://www.crystallography.net/cod/1011031.html
+#    https://www.crystallography.net/cod/9008856.html
+#    https://www.materialsproject.org/materials/mp-8062
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-8062 (with Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=4.35909Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for SiC (mp-8062) of its version of 2015-11-24. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb
+#
+# Both sites are cubic (-43m), so their displacements are isotropic (no
+# uij).
 #
 @CELL
   cubic 4.3596

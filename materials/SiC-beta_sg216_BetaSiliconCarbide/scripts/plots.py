@@ -24,7 +24,8 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves (of the file, of phonondb and of the Materials Project), heat
 # capacity and entropy against NIST-JANAF, and total cross sections of the
-# old and new file. Also the validation data for ncrystal-datalib.
+# old and new file. Also the files for ncrystal-datalib: validation plots,
+# the data of NIST-JANAF and the phonondb variant.
 
 import json
 
@@ -34,16 +35,15 @@ import numpy as np
 from ncdataprep import compare, matutils, plots
 
 fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 janaf_table = 'C-101'
 elements = ( 'Si', 'C' )
-phonondb_url = ( 'https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-'
-                 'c054ec2069cb' )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -154,17 +154,137 @@ def plot_xs( plt ):
                    loc = 'upper left' )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 2, formula = 'SiC' )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-8062, {phonondb_url}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/SiC-beta_sg216_'
-                     'BetaSiliconCarbide)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def msd_at( f, t = 293.0 ):
+    info = NC.createInfo( f'{f};temp={t}K' )
+    return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of NIST-JANAF from 100 to 1500K (per mol of
+    # atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 2 )
+                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 600, 1000,
+                                       1500 ) }
+    above = [ t for t, x, y in zip( T, c, cpd, strict = True )
+              if x > 0 and y > 0 ]
+    i6 = at[600]
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f ), msd_at( fpd )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-8062, with Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic heat capacity is'
+        f' {pct( cpd[at[100]] )} above the Cp of NIST-JANAF at 100 K and'
+        f' {pct( cpd[at[200]] )} at 200 K ({fn}: {pct( c[at[100]] )} and'
+        f' {pct( c[at[200]] )}), and its mean squared displacements at 293 K'
+        f' are {mpd["Si"]:.5f} (Si) and {mpd["C"]:.5f} Aa^2 (C), against'
+        f' {m["Si"]:.5f} and {m["C"]:.5f} Aa^2.' )
+    cp_comment = (
+        'NIST-JANAF table C-101 (an evaluation, with Cp from calorimetry'
+        ' from 54 to 296 K and from enthalpy measurements above 389 K). The'
+        f' harmonic Cv of {fn} is {pct( c[at[100]] )} above Cp at 100 K,'
+        f' {pct( c[at[200]] )} at 200 K and {pct( c[at[298.15]] )} at'
+        ' 298.15 K, that of phonondb'
+        f' {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
+        f' {pct( cpd[at[298.15]] )}. Cv cannot exceed Cp, so up to'
+        f' {max( above ):g} K the excess is a lower bound of the error of'
+        ' the phonon spectra, which have too much weight at low energies.'
+        ' At higher temperatures Cp exceeds Cv by thermal expansion and'
+        ' anharmonicity, while the two differ by less than'
+        f' {pct( abs( c - cpd )[i6:].max() )} from 600 to 1500 K, so the plot'
+        ' ends at 600 K.' )
+    s_comment = (
+        'NIST-JANAF table C-101 (calorimetry from 54 to 296 K, enthalpy'
+        ' measurements above). The entropy implies phonon energies'
+        f' {pct( s[at[200]] )} above those of {fn} at 200 K and'
+        f' {pct( s[at[500]] )} at 500 K (phonondb {pct( spd[at[200]] )} and'
+        f' {pct( spd[at[500]] )}), and {pct( s[at[1500]] )} below at'
+        f' 1500 K (phonondb {pct( spd[at[1500]] )}), as the phonons soften'
+        ' with thermal expansion.' )
+    return f'''\
+# Validation of {fn} against the heat capacity
+# and entropy of NIST-JANAF.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_c101_sic"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_c101_sic_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of 3C-SiC was found: its'
+                     ' phonon dispersion was measured by inelastic X-ray'
+                     ' scattering (Serrano et al. 2002).' )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+            ' Thermochemical Tables, Fourth Edition, table C-101 (silicon'
+            ' carbide, beta)', 'publication' : 'Journal of Physical and'
+            ' Chemical Reference Data, Monograph 9 (1998)', 'year' : 1998,
+            'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    origin = ( ' of beta-SiC (3C) per mol of SiC, from 100 to 1500 K, from'
+               ' table C-101 of NIST-JANAF, based on calorimetry from 54 to'
+               ' 296 K (Humphrey et al. 1952) and enthalpy measurements from'
+               ' 389 K. An evaluation, so shown as calculated.' )
+    compare.export_literature(
+        'janaf_c101_sic', ref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_c101_sic_entropy', ref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -198,7 +318,7 @@ def main():
     plot_cv()
     entropy_check()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

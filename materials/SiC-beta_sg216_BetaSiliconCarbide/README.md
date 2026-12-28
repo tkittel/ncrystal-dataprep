@@ -97,8 +97,8 @@ curves are 1.1-1.4% too low from 200 to 500K:
 ![Heat capacity](results/plots/heatcapacity.svg)
 
 No measured Debye-Waller factors of 3C-SiC were found. The curves are
-kept. `output/SiC-beta_sg216_BetaSiliconCarbide.ncmat` has the phonondb
-curves instead, for comparison.
+kept. `output/SiC-beta_sg216_BetaSiliconCarbide_phonondb.ncmat` has the
+phonondb curves instead, for comparison.
 
 ## Validation
 
@@ -107,8 +107,12 @@ rest is unchanged:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms (C-101) and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (to 600K, where Cv falls
+below Cp and the candidates differ by less than 0.3%) and entropy (to
+1500K) against NIST-JANAF C-101, and of the phonon spectra, with the
+phonondb variant as an extra data file, and the summary of
+`results/summary.md`.
 
 ## Open issues
 
