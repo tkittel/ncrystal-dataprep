@@ -1,12 +1,12 @@
 diff --git a/data/MgO2H2_sg164_MagnesiumHydroxide.ncmat b/data/MgO2H2_sg164_MagnesiumHydroxide.ncmat
-index 7e73c1c..965950b 100644
+index 7e73c1c..133b002 100644
 --- a/data/MgO2H2_sg164_MagnesiumHydroxide.ncmat
 +++ b/data/MgO2H2_sg164_MagnesiumHydroxide.ncmat
 @@ -1,34 +1,63 @@
  NCMAT v8
  #
 -# Magnesium hydroxide, Mg(OH)2 (trigonal, SG-164 / P-3m1)
-+# Magnesium hydroxide, Mg(OH)2 (brucite, trigonal, SG-164 / P-3m1)
++# Magnesium hydroxide (Mg(OH)2, brucite, trigonal, SG-164 / P-3m1)
  #
 -# Under usual conditions this phase exists from 0 to 623K.
 +# Under usual conditions this phase exists from 0K until it decomposes into MgO

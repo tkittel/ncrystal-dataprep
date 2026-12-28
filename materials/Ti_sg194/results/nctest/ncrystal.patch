@@ -1,12 +1,12 @@
 diff --git a/data/Ti_sg194.ncmat b/data/Ti_sg194.ncmat
-index 67db779..9baca18 100644
+index 67db779..f67f52d 100644
 --- a/data/Ti_sg194.ncmat
 +++ b/data/Ti_sg194.ncmat
 @@ -1,18 +1,42 @@
  NCMAT v8
  #
 -# Titanium (hcp)
-+# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
++# Titanium (alpha-Ti, hcp, hexagonal, SG-194 / P6_3/mmc)
  #
 -# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
 -# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
@@ -54,7 +54,7 @@ index 67db779..9baca18 100644
  @CELL
    lengths 2.95 !! 4.686
 diff --git a/tests/scripts/inmemfilespy.log b/tests/scripts/inmemfilespy.log
-index 7a596c5..2606a67 100644
+index 7a596c5..2e7b863 100644
 --- a/tests/scripts/inmemfilespy.log
 +++ b/tests/scripts/inmemfilespy.log
 @@ -77,19 +77,43 @@ NCMAT v2
@@ -62,7 +62,7 @@ index 7a596c5..2606a67 100644
  NCMAT v8
  #
 -# Titanium (hcp)
-+# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
++# Titanium (alpha-Ti, hcp, hexagonal, SG-194 / P6_3/mmc)
  #
 -# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
 -# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
@@ -110,7 +110,7 @@ index 7a596c5..2606a67 100644
  @CELL
    lengths 2.95 !! 4.686
 diff --git a/tests/scripts/textdataenc.log b/tests/scripts/textdataenc.log
-index 78c8462..007ea21 100644
+index 78c8462..1404bb8 100644
 --- a/tests/scripts/textdataenc.log
 +++ b/tests/scripts/textdataenc.log
 @@ -6,19 +6,43 @@
@@ -118,7 +118,7 @@ index 78c8462..007ea21 100644
  NCMAT v8
  #
 -# Titanium (hcp)
-+# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
++# Titanium (alpha-Ti, hcp, hexagonal, SG-194 / P6_3/mmc)
  #
 -# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
 -# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.
@@ -170,7 +170,7 @@ index 78c8462..007ea21 100644
  NCMAT v8
  #
 -# Titanium (hcp)
-+# Titanium (Ti, alpha, hcp, hexagonal, SG-194 / P6_3/mmc)
++# Titanium (alpha-Ti, hcp, hexagonal, SG-194 / P6_3/mmc)
  #
 -# Crystal structure was converted from the cif file of the entry 0011195 in the AMCSD.
 -# Additional reference: Wyckoff R W G, Crystal Structures, vol. 1, p. 7-83, 1963.

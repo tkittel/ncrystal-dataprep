@@ -1,12 +1,12 @@
 diff --git a/data/Polystyrene_C8H8.ncmat b/data/Polystyrene_C8H8.ncmat
-index 94fb1c0..fa20f07 100644
+index 94fb1c0..ab714e6 100644
 --- a/data/Polystyrene_C8H8.ncmat
 +++ b/data/Polystyrene_C8H8.ncmat
 @@ -1,70 +1,92 @@
  NCMAT v8
  #
 -# Polystyrene (PS).
-+# Polystyrene ((C8H8)n, amorphous solid)
++# Polystyrene ((C8H8)n, PS, amorphous solid)
  #
 -# Note: The density can vary a lot depending on the actual material (e.g. the
 -# density should be a lot lower if using this file to model expanded or extruded

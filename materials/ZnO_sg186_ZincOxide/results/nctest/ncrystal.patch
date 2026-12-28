@@ -1,12 +1,12 @@
 diff --git a/data/ZnO_sg186_ZincOxide.ncmat b/data/ZnO_sg186_ZincOxide.ncmat
-index 883c65e..fc3e315 100644
+index 883c65e..2b6e819 100644
 --- a/data/ZnO_sg186_ZincOxide.ncmat
 +++ b/data/ZnO_sg186_ZincOxide.ncmat
 @@ -1,18 +1,25 @@
  NCMAT v8
  #
 -# Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)
-+# Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
++# Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
  #
 -# Valid temperatures for this structure are 0 to 2200 K.
 +# Under usual conditions this phase exists from 0 to 2242K.
@@ -193,7 +193,7 @@ index 883c65e..fc3e315 100644
 +     .00550207 .00333643 .00180618 .000858063 .000352899 .000124367 3.72683e-05
 +     9.43948e-06 0
 diff --git a/tests/scripts/n2endf_cliex.log b/tests/scripts/n2endf_cliex.log
-index d5c1006..2b4197b 100644
+index d5c1006..8879cd7 100644
 --- a/tests/scripts/n2endf_cliex.log
 +++ b/tests/scripts/n2endf_cliex.log
 @@ -512,6 +512,7 @@ NCrystal: Suggested material density: 2.329452931 g/cm^3
@@ -209,7 +209,7 @@ index d5c1006..2b4197b 100644
                29 -> 'Comments from NCMAT file:                                         '
                30 -> '                                                                  '
 -              31 -> 'Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)                      '
-+              31 -> 'Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)             '
++              31 -> 'Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)             '
                32 -> '                                                                  '
 -              33 -> 'Valid temperatures for this structure are 0 to 2200 K.            '
 +              33 -> 'Under usual conditions this phase exists from 0 to 2242K.         '
@@ -324,7 +324,7 @@ index d5c1006..2b4197b 100644
                29 -> 'Comments from NCMAT file:                                         '
                30 -> '                                                                  '
 -              31 -> 'Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)                      '
-+              31 -> 'Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)             '
++              31 -> 'Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)             '
                32 -> '                                                                  '
 -              33 -> 'Valid temperatures for this structure are 0 to 2200 K.            '
 +              33 -> 'Under usual conditions this phase exists from 0 to 2242K.         '
@@ -401,7 +401,7 @@ index d5c1006..2b4197b 100644
  ============= CLI >>'Bi_sg166.ncmat;comp=inelas;temp=77K;vdoslux=0' -m 'AUTH:J. Doe'<< ====================
  NCrystal: Initialise nuclear data...
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 4e85c00..f4e75e8 100644
+index 47e4cdd..3655509 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -3037,19 +3037,26 @@ res>#
@@ -409,7 +409,7 @@ index 4e85c00..f4e75e8 100644
  res># orighdr :
  res># orighdr : #
 -res># orighdr : # Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)
-+res># orighdr : # Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
++res># orighdr : # Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
  res># orighdr : #
 -res># orighdr : # Valid temperatures for this structure are 0 to 2200 K.
 +res># orighdr : # Under usual conditions this phase exists from 0 to 2242K.
@@ -644,7 +644,7 @@ index 4e85c00..f4e75e8 100644
  res># orighdr :
  res># orighdr : #
 -res># orighdr : # Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)
-+res># orighdr : # Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
++res># orighdr : # Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
  res># orighdr : #
 -res># orighdr : # Valid temperatures for this structure are 0 to 2200 K.
 +res># orighdr : # Under usual conditions this phase exists from 0 to 2242K.
@@ -875,7 +875,7 @@ index 4e85c00..f4e75e8 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 2350104..d8f971b 100644
+index e456fae..23bba3e 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -3467,7 +3467,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
@@ -1118,7 +1118,7 @@ index 2350104..d8f971b 100644
  # orighdr :
  # orighdr : #
 -# orighdr : # Zinc Oxide (ZnO, hexagonal, SG-186 / P6_3mc)
-+# orighdr : # Zinc Oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
++# orighdr : # Zinc oxide (ZnO, zincite, hexagonal, SG-186 / P6_3mc)
  # orighdr : #
 -# orighdr : # Valid temperatures for this structure are 0 to 2200 K.
 +# orighdr : # Under usual conditions this phase exists from 0 to 2242K.

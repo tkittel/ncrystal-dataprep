@@ -1,12 +1,12 @@
 diff --git a/data/CaO2H2_sg164_CalciumHydroxide.ncmat b/data/CaO2H2_sg164_CalciumHydroxide.ncmat
-index a4e58c3..2e86a36 100644
+index a4e58c3..ed65bfd 100644
 --- a/data/CaO2H2_sg164_CalciumHydroxide.ncmat
 +++ b/data/CaO2H2_sg164_CalciumHydroxide.ncmat
 @@ -1,35 +1,61 @@
  NCMAT v8
  #
 -# Calcium hydroxide, Ca(HO)2 (trigonal, SG-164 / P-3m1)
-+# Calcium hydroxide, Ca(OH)2 (portlandite, trigonal, SG-164 / P-3m1)
++# Calcium hydroxide (Ca(OH)2, portlandite, trigonal, SG-164 / P-3m1)
  #
 -# Under usual conditions this phase exists from 0 to 853K.
 +# Under usual conditions this phase exists from 0K until it decomposes into CaO

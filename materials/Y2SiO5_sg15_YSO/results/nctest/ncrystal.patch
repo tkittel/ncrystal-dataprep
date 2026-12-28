@@ -1,12 +1,12 @@
 diff --git a/data/Y2SiO5_sg15_YSO.ncmat b/data/Y2SiO5_sg15_YSO.ncmat
-index 3c20b0e..c8c842f 100644
+index 3c20b0e..9c7fa52 100644
 --- a/data/Y2SiO5_sg15_YSO.ncmat
 +++ b/data/Y2SiO5_sg15_YSO.ncmat
 @@ -1,108 +1,155 @@
  NCMAT v8
  #
 -# Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
-+# Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
++# Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
  #
 -# Under usual conditions this phase exists from 0 to 2343K.
 +# Under usual conditions this phase exists from 0 to 2343K (the melting
@@ -262,7 +262,7 @@ index b2af2bd..85530cf 100644
     ndiscontinuities=903 tol=0.0001 wlmax=500 maxrelerr<tol: OK
     processes: AbsOOV ElIncScatter PowderBragg VDOSDebyeGroupScatter
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index bdae2f0..4e85c00 100644
+index bdae2f0..47e4cdd 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -891,32 +891,79 @@ OUTFILE>#
@@ -270,7 +270,7 @@ index bdae2f0..4e85c00 100644
  OUTFILE># orighdr :
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
-+OUTFILE># orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
++OUTFILE># orighdr : # Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 2343K.
 +OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 2343K (the melting
@@ -562,7 +562,7 @@ index bdae2f0..4e85c00 100644
  OUTFILE># orighdr :
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
-+OUTFILE># orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
++OUTFILE># orighdr : # Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
  OUTFILE># orighdr : #
 -OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 2343K.
 +OUTFILE># orighdr : # Under usual conditions this phase exists from 0 to 2343K (the melting
@@ -823,7 +823,7 @@ index bdae2f0..4e85c00 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index a552275..2350104 100644
+index a552275..e456fae 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -10,7 +10,7 @@ NCrystal: Wrote tmp_redirected_output.txt
@@ -1128,7 +1128,7 @@ index a552275..2350104 100644
  # orighdr :
  # orighdr : #
 -# orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
-+# orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
++# orighdr : # Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
  # orighdr : #
 -# orighdr : # Under usual conditions this phase exists from 0 to 2343K.
 +# orighdr : # Under usual conditions this phase exists from 0 to 2343K (the melting
@@ -1808,7 +1808,7 @@ index a552275..2350104 100644
  # orighdr :
  # orighdr : #
 -# orighdr : # Y2SiO5 (YSO scintillator, monoclinic, SG-15 / C2/c)
-+# orighdr : # Yttrium Oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
++# orighdr : # Yttrium oxyorthosilicate (Y2SiO5, YSO, X2 form, monoclinic, SG-15 / C2/c)
  # orighdr : #
 -# orighdr : # Under usual conditions this phase exists from 0 to 2343K.
 +# orighdr : # Under usual conditions this phase exists from 0 to 2343K (the melting

@@ -1,12 +1,12 @@
 diff --git a/data/Fe_sg225_Iron-gamma.ncmat b/data/Fe_sg225_Iron-gamma.ncmat
-index 35dc62c..f74c7cd 100644
+index 35dc62c..562bc61 100644
 --- a/data/Fe_sg225_Iron-gamma.ncmat
 +++ b/data/Fe_sg225_Iron-gamma.ncmat
 @@ -1,31 +1,53 @@
  NCMAT v8
  #
 -# Gamma-iron (austenite, fcc Fe)
-+# Gamma-iron (Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
++# Gamma iron (gamma-Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
  #
 -# In pure iron and at atmospheric pressure, the gamma phase of iron forms at
 -# 1180K, but might exist at lower temperatures in impure alloys.

@@ -1,12 +1,12 @@
 diff --git a/data/SiO2-alpha_sg154_AlphaQuartz.ncmat b/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
-index 1b36b76..779b586 100644
+index 1b36b76..bb8d439 100644
 --- a/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
 +++ b/data/SiO2-alpha_sg154_AlphaQuartz.ncmat
 @@ -1,35 +1,90 @@
  NCMAT v8
  #
 -# Alpha-Quartz (SiO2, trigonal, SG-154 / P3_221)
-+# Alpha-quartz (SiO2, low quartz, trigonal, SG-154 / P3_221)
++# Alpha-quartz (alpha-SiO2, low quartz, trigonal, SG-154 / P3_221)
  #
 -# Under usual conditions this phase exists from 0 to 850K.
 +# Under usual conditions this phase exists from 0 to 847K, where it transforms

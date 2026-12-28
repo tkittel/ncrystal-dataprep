@@ -1,10 +1,12 @@
 diff --git a/data/Al2O3_sg167_Corundum.ncmat b/data/Al2O3_sg167_Corundum.ncmat
-index 72743cf..7aaa085 100644
+index 72743cf..305ce4d 100644
 --- a/data/Al2O3_sg167_Corundum.ncmat
 +++ b/data/Al2O3_sg167_Corundum.ncmat
-@@ -2,14 +2,19 @@ NCMAT v8
+@@ -1,15 +1,20 @@
+ NCMAT v8
  #
- # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+-# Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
++# Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)
  #
 -# Structure converted with ncrystal_onlinedb2ncmat from:
 +# Under usual conditions this phase exists from 0 to the melting point at
@@ -247,12 +249,15 @@ index 21a9ef8..272d85b 100644
  NCrystal WARNING: Loading NCMAT data which has @CUSTOM_ section(s). This is OK if intended.
  customsections: [['HELLO', 2], ['EMPTY', 0], ['HELLO', 1]]
 diff --git a/tests/scripts/n2endf_al.log b/tests/scripts/n2endf_al.log
-index 908fd33..5a874a4 100644
+index 908fd33..c252c83 100644
 --- a/tests/scripts/n2endf_al.log
 +++ b/tests/scripts/n2endf_al.log
-@@ -1770,31 +1770,59 @@ DUMPING endf dict begin
+@@ -1768,33 +1768,61 @@ DUMPING endf dict begin
+               28 -> '                                                                  '
+               29 -> 'Comments from NCMAT file:                                         '
                30 -> '                                                                  '
-               31 -> 'Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)    '
+-              31 -> 'Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)    '
++              31 -> 'Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)    '
                32 -> '                                                                  '
 -              33 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
 -              34 -> '                                                                  '
@@ -370,9 +375,12 @@ index 908fd33..5a874a4 100644
            'SB' -> 0.0008
            'Wp' -> [1.67796941127]
            'Tint' -> [293.15]
-@@ -2030,31 +2058,59 @@ DUMPING endf dict begin
+@@ -2028,33 +2056,61 @@ DUMPING endf dict begin
+               28 -> '                                                                  '
+               29 -> 'Comments from NCMAT file:                                         '
                30 -> '                                                                  '
-               31 -> 'Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)    '
+-              31 -> 'Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)    '
++              31 -> 'Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)    '
                32 -> '                                                                  '
 -              33 -> 'Structure converted with ncrystal_onlinedb2ncmat from:            '
 -              34 -> '                                                                  '
@@ -491,12 +499,15 @@ index 908fd33..5a874a4 100644
            'Wp' -> [1.615902239306]
            'Tint' -> [293.15]
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 2ce4478..87ac924 100644
+index 0eaa7a9..76cd734 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
-@@ -2638,14 +2638,19 @@ STDOUT># orighdr :
+@@ -2636,16 +2636,21 @@ STDOUT>#
+ STDOUT># orighdr : Original file had the following comments at the top:
+ STDOUT># orighdr :
  STDOUT># orighdr : #
- STDOUT># orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+-STDOUT># orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
++STDOUT># orighdr : # Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)
  STDOUT># orighdr : #
 -STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
 +STDOUT># orighdr : # Under usual conditions this phase exists from 0 to the melting point at
@@ -623,9 +634,12 @@ index 2ce4478..87ac924 100644
  XS max-abs-diff converted laz vs. original < 1e-07?: yes
  SCBragg(nfamilies=11;dmin=1.51041Aa;dmax=3.47871Aa;mos=0.174533radians)
  SC XS max-abs-diff converted laz vs. original < 1e-07?: yes
-@@ -2817,14 +2844,19 @@ STDOUT># orighdr :
+@@ -2815,16 +2842,21 @@ STDOUT>#
+ STDOUT># orighdr : Original file had the following comments at the top:
+ STDOUT># orighdr :
  STDOUT># orighdr : #
- STDOUT># orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+-STDOUT># orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
++STDOUT># orighdr : # Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)
  STDOUT># orighdr : #
 -STDOUT># orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
 +STDOUT># orighdr : # Under usual conditions this phase exists from 0 to the melting point at
@@ -768,7 +782,7 @@ index 2ce4478..87ac924 100644
  SCBragg(nfamilies=11;dmin=1.51041Aa;dmax=3.47871Aa;mos=0.174533radians)
  SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index d56f973..0e86ab2 100644
+index 14ccd86..9e8edd9 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -3255,7 +3255,7 @@ Atom positions in unit cell (total 30):
@@ -809,9 +823,12 @@ index d56f973..0e86ab2 100644
  ----------------------------------------------------------------------------------------------------
  
  ====================================================================================================
-@@ -3337,14 +3337,19 @@ Space group setting preserved by laz: 167:h
+@@ -3335,16 +3335,21 @@ Space group setting preserved by laz: 167:h
+ # orighdr : Original file had the following comments at the top:
+ # orighdr :
  # orighdr : #
- # orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
+-# orighdr : # Corundum (alpha alumina, alpha-Al2O3, trigonal, SG-167 / R-3c)
++# orighdr : # Corundum (alpha-Al2O3, alpha alumina, trigonal, SG-167 / R-3c)
  # orighdr : #
 -# orighdr : # Structure converted with ncrystal_onlinedb2ncmat from:
 +# orighdr : # Under usual conditions this phase exists from 0 to the melting point at

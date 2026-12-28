@@ -1,18 +1,18 @@
 diff --git a/data/CaCO3_sg62_Aragonite.ncmat b/data/CaCO3_sg62_Aragonite.ncmat
-index 792ef42..890f935 100644
+index 792ef42..80e08ac 100644
 --- a/data/CaCO3_sg62_Aragonite.ncmat
 +++ b/data/CaCO3_sg62_Aragonite.ncmat
 @@ -1,151 +1,179 @@
  NCMAT v8
  #
 -# Aragonite (CaCO3)
-+# Aragonite (CaCO3, calcium carbonate, orthorhombic, SG-62 / Pnma, here in
-+# the setting Pmcn)
++# Aragonite (CaCO3, calcium carbonate, orthorhombic, SG-62 / Pnma)
  #
 -# Under usual conditions this phase exists from 0 to 1100 K.
 +# Aragonite is the stable form of CaCO3 at high pressure. Under usual
 +# conditions it is metastable, and turns into calcite when heated above
-+# about 700K (the rate depends on the sample).
++# about 700K (the rate depends on the sample). The cell is given in the
++# setting Pmcn.
  #
 -# Crystal structure converted from the cif file of the entry 0006300 in the AMCSD
 -# Additional reference: Antao S M, Hassan I, The Canadian Mineralogist, vol. 47,

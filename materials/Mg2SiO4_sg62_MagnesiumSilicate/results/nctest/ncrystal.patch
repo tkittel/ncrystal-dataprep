@@ -1,12 +1,12 @@
 diff --git a/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat b/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
-index d23c0e8..396c864 100644
+index d23c0e8..4e990f2 100644
 --- a/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
 +++ b/data/Mg2SiO4_sg62_MagnesiumSilicate.ncmat
 @@ -1,20 +1,29 @@
  NCMAT v8
  #
 -# Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
-+# Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
++# Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
  #
 -# Under usual conditions this phase exists from 0 to 2163K.
 +# Under usual conditions this phase exists from 0 to the melting point at
@@ -204,7 +204,7 @@ index d23c0e8..396c864 100644
 +     .812481 .653354 .459216 .345133 .293928 .261312 .224858 .161316 .0796507
 +     .0236355 0
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index f4e75e8..27644c1 100644
+index 3655509..0e582e9 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -1306,21 +1306,30 @@ res>#
@@ -212,7 +212,7 @@ index f4e75e8..27644c1 100644
  res># orighdr :
  res># orighdr : #
 -res># orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
-+res># orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
++res># orighdr : # Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
  res># orighdr : #
 -res># orighdr : # Under usual conditions this phase exists from 0 to 2163K.
 +res># orighdr : # Under usual conditions this phase exists from 0 to the melting point at
@@ -447,7 +447,7 @@ index f4e75e8..27644c1 100644
  res># orighdr :
  res># orighdr : #
 -res># orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
-+res># orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
++res># orighdr : # Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
  res># orighdr : #
 -res># orighdr : # Under usual conditions this phase exists from 0 to 2163K.
 +res># orighdr : # Under usual conditions this phase exists from 0 to the melting point at
@@ -678,7 +678,7 @@ index f4e75e8..27644c1 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index d8f971b..10509c1 100644
+index 23bba3e..a3bcf23 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -1576,7 +1576,7 @@ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
@@ -977,7 +977,7 @@ index d8f971b..10509c1 100644
  # orighdr :
  # orighdr : #
 -# orighdr : # Magnesium silicate (Mg2SiO4, orthorhombic, SG-62 / Pnma)
-+# orighdr : # Magnesium Silicate (Mg2SiO4, forsterite, orthorhombic, SG-62 / Pnma)
++# orighdr : # Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
  # orighdr : #
 -# orighdr : # Under usual conditions this phase exists from 0 to 2163K.
 +# orighdr : # Under usual conditions this phase exists from 0 to the melting point at

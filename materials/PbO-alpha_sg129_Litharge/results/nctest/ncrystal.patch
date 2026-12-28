@@ -1,12 +1,12 @@
 diff --git a/data/PbO-alpha_sg129_Litharge.ncmat b/data/PbO-alpha_sg129_Litharge.ncmat
-index 3498bf4..4193b23 100644
+index 3498bf4..795f9c2 100644
 --- a/data/PbO-alpha_sg129_Litharge.ncmat
 +++ b/data/PbO-alpha_sg129_Litharge.ncmat
 @@ -1,84 +1,113 @@
  NCMAT v8
  #
 -# Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
-+# Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
++# Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
  #
 -# This phase exists at lower temperatures and pressures, around 763-873K it
 -# transitions into the beta phase (PbO-beta, Massicot). For more details about
@@ -189,7 +189,7 @@ index 8bc8786..4dbfd9a 100644
  Multiphase, structure query: Info object is multi-phase, but structure info is only available for single-phase objects
  Multiphase, sites query: Info object is multi-phase, but atom info is only available for single-phase objects
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 27644c1..2ce4478 100644
+index 0e582e9..0eaa7a9 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -1720,37 +1720,66 @@ STDOUT>#
@@ -197,7 +197,7 @@ index 27644c1..2ce4478 100644
  STDOUT># orighdr :
  STDOUT># orighdr : #
 -STDOUT># orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
-+STDOUT># orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
++STDOUT># orighdr : # Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
  STDOUT># orighdr : #
 -STDOUT># orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
 -STDOUT># orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about
@@ -526,7 +526,7 @@ index 27644c1..2ce4478 100644
  STDOUT># orighdr :
  STDOUT># orighdr : #
 -STDOUT># orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
-+STDOUT># orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
++STDOUT># orighdr : # Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
  STDOUT># orighdr : #
 -STDOUT># orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
 -STDOUT># orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about
@@ -827,7 +827,7 @@ index 27644c1..2ce4478 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 10509c1..d56f973 100644
+index a3bcf23..14ccd86 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -1,13 +1,13 @@
@@ -1004,7 +1004,7 @@ index 10509c1..d56f973 100644
  # orighdr :
  # orighdr : #
 -# orighdr : # Alpha Lead monoxide (alpha-PbO, Litharge, tetragonal, SG-129 / P4/nmm)
-+# orighdr : # Alpha Lead Monoxide (alpha-PbO, litharge, tetragonal, SG-129 / P4/nmm)
++# orighdr : # Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
  # orighdr : #
 -# orighdr : # This phase exists at lower temperatures and pressures, around 763-873K it
 -# orighdr : # transitions into the beta phase (PbO-beta, Massicot). For more details about

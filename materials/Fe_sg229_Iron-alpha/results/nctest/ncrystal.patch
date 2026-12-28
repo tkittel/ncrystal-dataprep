@@ -1,12 +1,12 @@
 diff --git a/data/Fe_sg229_Iron-alpha.ncmat b/data/Fe_sg229_Iron-alpha.ncmat
-index 696cf98..2d8ee0b 100644
+index 696cf98..360eec5 100644
 --- a/data/Fe_sg229_Iron-alpha.ncmat
 +++ b/data/Fe_sg229_Iron-alpha.ncmat
 @@ -1,18 +1,28 @@
  NCMAT v8
  #
 -# Alpha-iron (bcc Fe)
-+# Alpha-iron (Fe, bcc, cubic, SG-229 / Im-3m)
++# Alpha iron (alpha-Fe, ferrite, bcc, cubic, SG-229 / Im-3m)
 +#
 +# Under usual conditions this phase exists from 0 to 1184K, and again as
 +# delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point
