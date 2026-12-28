@@ -10,6 +10,77 @@ title number and symbol that is given match the cell. All cells are in the
 standard setting, except reworked aragonite (Pmcn, as its title says) and
 the two triclinic files (any P-1 cell).
 
+## Decided with the maintainer
+
+- Sentence case: `Sodium chloride`, not `Sodium Chloride`.
+- The name before the parenthesis is the usual name of the material in
+  that phase: the chemical name in most cases (`Zinc sulfide`,
+  `Zirconium dioxide`, `Tin`), the name of the phase where users know the
+  material by it (`Corundum`, `Rutile`, `Anatase`, `Aragonite`,
+  `Wollastonite`, `Forsterite`, `Cuprite`, `Alpha-quartz`, `Litharge`,
+  `Massicot`), and the prefix where the phase is named by it and is not
+  the ordinary form (`Alpha iron`, `Gamma iron`, `Beta silicon carbide`,
+  `Beta lead fluoride`, `Alpha zirconium tetrafluoride`).
+- The parenthesis starts with the formula, with the phase where there is
+  one (`alpha-Fe`, `beta-Sn`), and gives mineral names wherever one
+  exists.
+- The 40 reworked files that needed it have their titles. Agreed titles of
+  the 48 files without a reworked version:
+
+| File | Title in 4.4.6 | Agreed title |
+|---|---|---|
+| AcrylicGlass_C5O2H8 | Polymethyl-methacrylate (PMMA). | Poly(methyl methacrylate) ((C5H8O2)n, PMMA, acrylic glass, amorphous solid) |
+| AgBr_sg225_SilverBromide | Silver Bromide (AgBr, cubic, SG-225 / Fm-3m) | Silver bromide (AgBr, bromargyrite, cubic, SG-225 / Fm-3m) |
+| AlN_sg186_AluminumNitride | Aluminum nitride (AlN, hexagonal, SG-186 / P6_3mc) | Aluminium nitride (AlN, hexagonal, SG-186 / P6_3mc) |
+| Ar_Gas_STP | Argon gas. | Argon (Ar, gas at STP) |
+| BaF2_sg225_BariumFluoride | Barium fluoride (BaF2, cubic, SG-225 / Fm-3m) | Barium fluoride (BaF2, frankdicksonite, cubic, SG-225 / Fm-3m) |
+| Be3N2_sg206_BerylliumNitride | Alpha beryllium nitride (alpha-Be3N2, cubic, SG-206 / Ia-3) | Beryllium nitride (alpha-Be3N2, cubic, SG-206 / Ia-3) |
+| BeO_sg186 | Beryllium Oxide (BeO, hexagonal, SG-186 / P6_3mc) | Beryllium oxide (BeO, bromellite, hexagonal, SG-186 / P6_3mc) |
+| Be_sg194 | Beryllium | Beryllium (Be, hcp, hexagonal, SG-194 / P6_3/mmc) |
+| CaF2_sg225_CalciumFlouride | Calcium Fluoride (CaF2, cubic, SG-225 / Fm-3m) | Calcium fluoride (CaF2, fluorite, cubic, SG-225 / Fm-3m) |
+| CaH2_sg62_CalciumHydride | Calcium Hydride (CaH2, orthorhombic, SG-62 / Pnma) | Calcium hydride (CaH2, orthorhombic, SG-62 / Pnma) |
+| CaO_sg225_CalciumOxide | Calcium oxide (CaO, cubic, SG-225 / Fm-3m) | Calcium oxide (CaO, lime, cubic, SG-225 / Fm-3m) |
+| CeO2_sg225_CeriumOxide | Cerium oxide (CeO2, cubic, SG-225 / Fm-3m) | Cerium dioxide (CeO2, ceria, cerianite, cubic, SG-225 / Fm-3m) |
+| Epoxy_Araldite506_C18H20O3 | Epoxy resin (Araldite 506) | Epoxy resin ((C18H20O3)n, Araldite 506, amorphous solid) |
+| Ge3Bi4O12_sg220_BismuthGermanate | Bismuth germanate, (BGO, Ge3(BiO3)4, cubic, SG-220 / I-43d) | Bismuth germanate (Bi4Ge3O12, BGO, cubic, SG-220 / I-43d) |
+| He_Gas_STP | Helium (aka "Helium-4" ) gas. | Helium (He, gas at STP) |
+| KBr_sg225_PotassiumBromide | Potassium Bromide, (KBr, cubic, SG-225 / Fm-3m) | Potassium bromide (KBr, cubic, SG-225 / Fm-3m) |
+| KF_sg225_PotassiumFlouride | Potassium Fluoride (KF, cubic, SG-225 / Fm-3m) | Potassium fluoride (KF, carobbiite, cubic, SG-225 / Fm-3m) |
+| Kapton_C22H10N2O5 | Kapton polyimide film (HN type) | Kapton HN polyimide ((C22H10N2O5)n, amorphous solid) |
+| Kr_Gas_STP | Krypton gas. | Krypton (Kr, gas at STP) |
+| LiquidHeavyWaterD2O_T293.6K | Heavy water (D2O) based on ENDF/B-VIII.0 scattering kernels by J.I. Marquez | Heavy water (D2O, liquid at 293.6K) |
+| LiquidWaterH2O_T293.6K | Water (H2O) based on ENDF/B-VIII.0 scattering kernels by J.I. Marquez Damian, | Water (H2O, liquid at 293.6K) |
+| Lu2SiO5_sg15 | DilutetiumSiliconPentaoxide (Lu2SiO5, monoclinic, SG-15 / C2/c) | Lutetium oxyorthosilicate (Lu2SiO5, LSO, monoclinic, SG-15 / C2/c) |
+| MgCO3_sg167_MagnesiumCarbonate | Magnesium carbonate (MgCO3, trigonal, SG-167 / R-3c) | Magnesium carbonate (MgCO3, magnesite, trigonal, SG-167 / R-3c) |
+| MgH2_sg136_MagnesiumHydride | MagnesiumHydride (MgH2, tetragonal, SG-136 / P4_2/mnm) | Magnesium hydride (MgH2, tetragonal, SG-136 / P4_2/mnm) |
+| NaBr_sg225_SodiumBromide | Sodium Bromide (NaBr, cubic, SG-225 / Fm-3m) | Sodium bromide (NaBr, cubic, SG-225 / Fm-3m) |
+| NaCl_sg225_SodiumChloride | Sodium Chloride  (NaCl, cubic, SG-225 / Fm-3m) | Sodium chloride (NaCl, halite, cubic, SG-225 / Fm-3m) |
+| Ne_Gas_STP | Neon gas. | Neon (Ne, gas at STP) |
+| Nylon11_C11H21NO | Nylon 11 (also known as PA 11 or Rilsan). Polyamide. | Nylon 11 ((C11H21NO)n, PA 11, Rilsan, amorphous solid) |
+| Nylon12_C12H23NO | Nylon 12 (also known as PA 2200 or PA 12). Polyamide. | Nylon 12 ((C12H23NO)n, PA 12, amorphous solid) |
+| Nylon610_C16H30N2O2 | Nylon 6,10 (PA 610). Polyamide. | Nylon 6,10 ((C16H30N2O2)n, PA 610, amorphous solid) |
+| Nylon66or6_C12H22N2O2 | Nylon 66 (aka "6,6", "6/6", or "6-6", PA 66). Polyamide. | Nylon 6,6 or 6 ((C12H22N2O2)n, PA 66, PA 6, amorphous solid) |
+| PEEK_C19H12O3 | Polyether-ether-ketone (PEEK). Thermoplastic polymer. | Polyether ether ketone ((C19H12O3)n, PEEK, amorphous solid) |
+| PbS_sg225_LeadSulfide | Lead sulfide (PbS, cubic, SG-225 / Fm-3m) | Lead sulfide (PbS, galena, cubic, SG-225 / Fm-3m) |
+| Polycarbonate_C16O3H14 | Polycarbonate (PC). | Polycarbonate ((C16H14O3)n, PC, amorphous solid) |
+| Polyester_C10H8O4 | Polyester (PET, polyethylene terephthalate) | Polyethylene terephthalate ((C10H8O4)n, PET, polyester, amorphous solid) |
+| Polyethylene_CH2 | Polyethylene (PE). | Polyethylene ((CH2)n, PE, amorphous solid) |
+| Polylactide_C3H4O2 | Polylactide (PLA). | Polylactide ((C3H4O2)n, PLA, amorphous solid) |
+| Polypropylene_C3H6 | Polypropylene (PP). | Polypropylene ((C3H6)n, PP, amorphous solid) |
+| Rubber_C5H8 | Rubber (polyisoprene, natural rubber) | Natural rubber ((C5H8)n, polyisoprene, amorphous solid) |
+| SrH2_sg62_StrontiumHydride | Strontium Hydride (SrH2, orthorhombic, SG-62 / Pnma) | Strontium hydride (SrH2, orthorhombic, SG-62 / Pnma) |
+| Th3N4_sg166_ThoriumNitride | Thorium nitride (Th3N4, trigonal, SG-166 / R-3m) | Trithorium tetranitride (Th3N4, trigonal, SG-166 / R-3m) |
+| ThO2_sg225_ThoriumDioxide | Thorium dixoide (ThO2, cubic, SG-225 / Fm-3m) | Thorium dioxide (ThO2, thoria, thorianite, cubic, SG-225 / Fm-3m) |
+| TlBr_sg221_ThaliumBromide | Thalium Bromide (TlBr, cubic, SG-221 / Pm-3m) | Thallium bromide (TlBr, cubic, SG-221 / Pm-3m) |
+| Xe_Gas_STP | Xenon gas. | Xenon (Xe, gas at STP) |
+| ZnF2_sg136_ZincFlouride | Zinc Fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm) | Zinc fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm) |
+| ZrF4-beta_sg84 | Beta Zirconium tetrafluoride (beta-ZrF4, tetragonal, SG-84 / P4_2/m) | Alpha zirconium tetrafluoride (alpha-ZrF4, tetragonal, SG-84 / P4_2/m) |
+| ZrO2_sg137_Zirconia | Zirconium dioxide (ZrO2, Zirconia, tetragonal, SG-137 / P4_2/nmc)) | Zirconium dioxide (ZrO2, zirconia, tetragonal, SG-137 / P4_2/nmc) |
+| void | Special void material with ~0 density and with vanishing cross sections. | Void (special material with ~0 density and vanishing cross sections) |
+
+The rest of this file is the review as it was written, before these
+decisions.
+
 ## How the website shows the title
 
 The website of ncrystal-datalib (`web/src/engine/core.ts`, `listMaterials`) takes the first non-empty line
