@@ -188,7 +188,7 @@ index 39bb2cd..fd39308 100644
 +  decoded srccfg="circular;z=-0.0120051;r=0.0120051;wl=6.64389;n=1e5"
    override_n set => Appending ";n=2e5" to src_cfg
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 76cd734..7ef5c3e 100644
+index 7b07c51..7aee3d8 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -3448,34 +3448,68 @@ OUTFILE># orighdr : (note the ncrystalmatcfg statement is disabled in this

@@ -132,7 +132,7 @@ index 1adffe9..3dde7e2 100644
  Caught expected NCBadInput('Could not determine unique value of parameter "vdoslux" on multiphase material (different values found in different phases).')
  Caught expected NCBadInput('Can not decode cfg of a MaterialSource which is preloaded.')
 diff --git a/tests/scripts/n2endf_al.log b/tests/scripts/n2endf_al.log
-index 4bd4289..908fd33 100644
+index 725b589..98a2f26 100644
 --- a/tests/scripts/n2endf_al.log
 +++ b/tests/scripts/n2endf_al.log
 @@ -83,7 +83,7 @@ DUMPING endf dict begin
@@ -296,7 +296,7 @@ index dbec075..d5c1006 100644
            'MTx' -> {1: 451}
            'NCx' -> {1: 5}
 diff --git a/tests/scripts/ncmat2cpp.log b/tests/scripts/ncmat2cpp.log
-index 000087b..83f4914 100644
+index 76a25be..6508982 100644
 --- a/tests/scripts/ncmat2cpp.log
 +++ b/tests/scripts/ncmat2cpp.log
 @@ -17,7 +17,7 @@ CPP>      "# Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)\n"
@@ -676,7 +676,7 @@ index 000087b..83f4914 100644
  CPP>  }
  CPP>}
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 9127ef4..bdae2f0 100644
+index 1c62d65..924ebaf 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -73,7 +73,7 @@ STDOUT># orighdr : # Aluminium (Al, fcc, cubic, SG-225 / Fm-3m)
@@ -786,7 +786,7 @@ index 9127ef4..bdae2f0 100644
  OUTFILE>   -6   2  -2  1     0.6104971554       0.67356405
  OUTFILE>    6  -2  -2  1     0.6104971554       0.67356405
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index b9b5146..a552275 100644
+index e37d770..4de3cfb 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -122,7 +122,7 @@ Space group setting preserved by laz: 225

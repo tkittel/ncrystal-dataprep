@@ -401,7 +401,7 @@ index d5c1006..8879cd7 100644
  ============= CLI >>'Bi_sg166.ncmat;comp=inelas;temp=77K;vdoslux=0' -m 'AUTH:J. Doe'<< ====================
  NCrystal: Initialise nuclear data...
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 47e4cdd..3655509 100644
+index a4c79bb..f11fc59 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -3037,19 +3037,26 @@ res>#
@@ -875,7 +875,7 @@ index 47e4cdd..3655509 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index e456fae..23bba3e 100644
+index 782d2a0..7625612 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -3467,7 +3467,7 @@ SC XS max-abs-diff converted laz vs. original < 1e-07?: yes

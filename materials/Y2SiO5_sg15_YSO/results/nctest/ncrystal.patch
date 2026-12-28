@@ -262,7 +262,7 @@ index b2af2bd..85530cf 100644
     ndiscontinuities=903 tol=0.0001 wlmax=500 maxrelerr<tol: OK
     processes: AbsOOV ElIncScatter PowderBragg VDOSDebyeGroupScatter
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index bdae2f0..47e4cdd 100644
+index 924ebaf..a4c79bb 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -891,32 +891,79 @@ OUTFILE>#
@@ -823,7 +823,7 @@ index bdae2f0..47e4cdd 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index a552275..e456fae 100644
+index 4de3cfb..782d2a0 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -10,7 +10,7 @@ NCrystal: Wrote tmp_redirected_output.txt

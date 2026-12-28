@@ -204,7 +204,7 @@ index d23c0e8..4e990f2 100644
 +     .812481 .653354 .459216 .345133 .293928 .261312 .224858 .161316 .0796507
 +     .0236355 0
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 3655509..0e582e9 100644
+index f11fc59..a4baee1 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -1306,21 +1306,30 @@ res>#
@@ -678,7 +678,7 @@ index 3655509..0e582e9 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 23bba3e..a3bcf23 100644
+index 7625612..aa407e7 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -1576,7 +1576,7 @@ SC XS max-abs-diff converted lau vs. original < 1e-07?: yes

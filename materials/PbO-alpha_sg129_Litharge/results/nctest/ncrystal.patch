@@ -189,7 +189,7 @@ index 8bc8786..4dbfd9a 100644
  Multiphase, structure query: Info object is multi-phase, but structure info is only available for single-phase objects
  Multiphase, sites query: Info object is multi-phase, but atom info is only available for single-phase objects
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 0e582e9..0eaa7a9 100644
+index a4baee1..c684b37 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -1720,37 +1720,66 @@ STDOUT>#
@@ -827,7 +827,7 @@ index 0e582e9..0eaa7a9 100644
  
  ====================================================================================================
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index a3bcf23..14ccd86 100644
+index aa407e7..50a461a 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -1,13 +1,13 @@

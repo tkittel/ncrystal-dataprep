@@ -249,7 +249,7 @@ index 21a9ef8..272d85b 100644
  NCrystal WARNING: Loading NCMAT data which has @CUSTOM_ section(s). This is OK if intended.
  customsections: [['HELLO', 2], ['EMPTY', 0], ['HELLO', 1]]
 diff --git a/tests/scripts/n2endf_al.log b/tests/scripts/n2endf_al.log
-index 908fd33..c252c83 100644
+index 98a2f26..507e2ca 100644
 --- a/tests/scripts/n2endf_al.log
 +++ b/tests/scripts/n2endf_al.log
 @@ -1768,33 +1768,61 @@ DUMPING endf dict begin
@@ -499,7 +499,7 @@ index 908fd33..c252c83 100644
            'Wp' -> [1.615902239306]
            'Tint' -> [293.15]
 diff --git a/tests/scripts/ncmat2hkl.log b/tests/scripts/ncmat2hkl.log
-index 0eaa7a9..76cd734 100644
+index c684b37..7b07c51 100644
 --- a/tests/scripts/ncmat2hkl.log
 +++ b/tests/scripts/ncmat2hkl.log
 @@ -2636,16 +2636,21 @@ STDOUT>#
@@ -782,7 +782,7 @@ index 0eaa7a9..76cd734 100644
  SCBragg(nfamilies=11;dmin=1.51041Aa;dmax=3.47871Aa;mos=0.174533radians)
  SC XS max-abs-diff converted lau vs. original < 1e-07?: yes
 diff --git a/tests/scripts/ncmat2hkl2.log b/tests/scripts/ncmat2hkl2.log
-index 14ccd86..9e8edd9 100644
+index 50a461a..fa8eaaf 100644
 --- a/tests/scripts/ncmat2hkl2.log
 +++ b/tests/scripts/ncmat2hkl2.log
 @@ -3255,7 +3255,7 @@ Atom positions in unit cell (total 30):
