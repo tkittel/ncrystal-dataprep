@@ -1,0 +1,42 @@
+{
+ "cod_1000236.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Courbion and Ferey 1988, single crystal X-ray, used",
+  "origin": "Crystallography Open Database entry 1000236",
+  "retrieved": "2026-12-26",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1000236.html"
+ },
+ "mp-555730.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (PBE), relaxed cell",
+  "origin": "Materials Project entry mp-555730",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-555730"
+ },
+ "mp-555730_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-555730",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-555730"
+ },
+ "mp-555730_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-555730",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-555730"
+ },
+ "phonondb_mp-555730_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/47ba3351-ef85-4549-8f94-22cfa695ec26",
+  "note": "uij and VDOS used",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-555730",
+  "retrieved": "2026-12-26",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/47ba3351-ef85-4549-8f94-22cfa695ec26"
+ }
+}

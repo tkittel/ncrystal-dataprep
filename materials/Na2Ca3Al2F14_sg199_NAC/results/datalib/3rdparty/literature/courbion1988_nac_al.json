@@ -1,0 +1,19 @@
+{
+ "id": "courbion1988_nac_al",
+ "reference": {
+  "authors": ["G.Courbion", "G.Ferey"],
+  "title": "Na2Ca3Al2F14: a new example of a structure with \"independent F-\" - a new method of comparison between fluorides and oxides of different formula",
+  "publication": "Journal of Solid State Chemistry 76 (1988) 426",
+  "year": 1988,
+  "doi": "10.1016/0022-4596(88)90239-3"
+ },
+ "origin": "Equivalent isotropic displacement Ueq (mean of U11, U22 and U33) of Al in Na2Ca3Al2F14, from the anisotropic displacements of a single crystal X-ray refinement (R = 0.024, Table II). The temperature of the measurement is not stated: room temperature is assumed.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293],
+   "msd_AA2": [0.0075]
+  }
+ ]
+}

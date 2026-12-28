@@ -1,0 +1,8 @@
+stdlib = [ "Na2Ca3Al2F14_sg199_NAC.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Na2Ca3Al2F14_sg199_NAC.ncmat: new file (NAC, verneite, a \
+calibration standard of neutron powder diffraction), structure of Courbion \
+and Ferey 1988 (COD 1000236), VDOS curves and uij shapes from the phonons \
+of the Materials Project (mp-555730, pheasy, PBEsol)."""
+patchid = 72

@@ -66,6 +66,10 @@ the file is, and by the effect of anisotropic `uij`):
   need a magnetic calculation. The measured heat capacity (Andes 1935)
   includes a magnetic part, and the displacements of Wood et al. are not
   reliable (u of C falls with temperature), so they would not catch it.
+- Na2Ca3Al2F14_sg199_NAC: new material, VDOS and uij shapes of the
+  Materials Project phonons (mp-555730). Courbion and Ferey 1988 read:
+  COD 1000236 has U12 and U23 of F1 and F2 exchanged. Questions in its
+  `open.json`: the VDOS, the COD error, the cell, the name.
 - YBa2Cu3O7_sg47_YBCO: new material, VDOS of MACE-OMAT-0 (zone-centre
   modes 4.7% low, Cv within 2.1% of the Cp of Robie and Hemingway 1994
   from 100 to 300K). Questions in its `open.json`: oxygen content, static
