@@ -475,7 +475,12 @@ were written:
   31743002").
 - Never use words whose meaning depends on when, where or by whom they are
   read: "current", "today's", "old", "new", "now", "latest", "this file",
-  "here", "above".
+  "here", "above". A later reader can not tell whether "old" or "current"
+  means a release or a step in between, while "NCrystal 4.4.6" is clear.
+- In the plots of a material (`compare`), the curve of the released file
+  is labelled with its NCrystal version, the one proposed for the file
+  "PROPOSED:", others "alternative:", and data "MEASURED:", each followed
+  by its source.
 - Website texts describe the data file as published. They never mention
   the review itself (proposed, replaced, old curves, what changed). They
   should explain the choices behind the file and their alternatives, by

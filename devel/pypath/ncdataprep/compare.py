@@ -226,18 +226,18 @@ def neutron_weighted( curves, fractions, E, fwhm ):
     k = np.exp( -0.5 * ( ( E[:,None] - E[None,:] ) / s ) ** 2 )
     return k @ tot
 
-# Labels of VDOS curves in plots, so that the curves of the existing stdlib
-# file and the proposed ones are always clear: old(...) (labelled with the
-# NCrystal version), proposed(...) and candidate(...), drawn with
-# style(label), and measured(...) for data points.
+# Labels of VDOS curves in plots, so that the curve of the released file,
+# the one proposed for it and the alternatives are always clear: old(...)
+# (labelled with the NCrystal version), proposed(...) and candidate(...),
+# drawn with style(label), and measured(...) for data points.
 def old( desc ):
     return f'NCrystal {matutils.release_version()} stdlib: {desc}'
 
 def proposed( desc ):
-    return f'NEW, PROPOSED: {desc}'
+    return f'PROPOSED: {desc}'
 
 def candidate( desc ):
-    return f'not proposed: {desc}'
+    return f'alternative: {desc}'
 
 def measured( desc ):
     return f'MEASURED: {desc}'
@@ -248,9 +248,9 @@ def style( label, i = 0 ):
     # other labels.
     if label.startswith( 'NCrystal ' ) and ' stdlib: ' in label:
         return { 'color' : '0.55', 'lw' : 2.0 }
-    if label.startswith( 'NEW, PROPOSED' ):
+    if label.startswith( 'PROPOSED: ' ):
         return { 'color' : 'C3', 'lw' : 1.6 }
-    if label.startswith( 'not proposed' ):
+    if label.startswith( 'alternative: ' ):
         return { 'color' : ( 'C0', 'C2', 'C1', 'C4' )[i % 4], 'lw' : 1,
                  'ls' : '--' }
     if label.startswith( 'MEASURED' ):
@@ -262,7 +262,7 @@ def styles( labels ):
     out, i = [], 0
     for lbl in labels:
         out.append( style( lbl, i ) )
-        i += lbl.startswith( 'not proposed' )
+        i += lbl.startswith( 'alternative: ' )
     return out
 
 def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
