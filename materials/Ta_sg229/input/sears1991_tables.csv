@@ -1,0 +1,9 @@
+# Sears and Shelley, Acta Cryst. A47 (1991) 441, row Ta of Table 1 (p. 444):
+# coefficients of their model of the Debye-Waller factor (nu_m: the largest
+# phonon frequency in THz, T_m in K, alpha: f(x) = alpha x^2 at small x, f_n:
+# moments of x^n of the reduced density of states f(x), x = nu/nu_m), from
+# the phonon density of states of reference (kk), Woods, Phys. Rev. 136
+# (1964) A781; and of Table 2 (p. 445): B (Aa^2) at 293K of the model and
+# measured (Butt et al. 1988). The other rows left out.
+element,M,nu_m_THz,T_m_K,alpha,f_m2,f_m1,f_2,B293_model,B293_measured
+Ta,180.95,5.12,246,2.324,3.061,1.573,0.514,0.32(1),0.32(1)

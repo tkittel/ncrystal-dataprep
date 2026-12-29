@@ -1,0 +1,27 @@
+{
+ "model": "mace-omat-0",
+ "supercell": [
+  8,
+  8,
+  8
+ ],
+ "a": 3.30256,
+ "stress_GPa": [
+  -1.866,
+  -1.866,
+  -1.866,
+  -0.0,
+  0.0,
+  -0.0
+ ],
+ "n_displacements": 2,
+ "versions": {
+  "phonopy": "4.16.0",
+  "torch": "2.7.1+cpu",
+  "ase": "3.30.0",
+  "mace-torch": "0.3.17",
+  "chgnet": "0.4.2",
+  "sevenn": "0.13.0"
+ },
+ "cpu_seconds": 97
+}

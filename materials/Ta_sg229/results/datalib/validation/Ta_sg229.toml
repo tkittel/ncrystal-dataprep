@@ -1,0 +1,136 @@
+summary = """
+Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below B=0.32(1)Aa^2 of Butt et al. (1988), as is the one of the spectrum of Woods (1964). Entropy 1.1% below NIST-JANAF at 298K. Machine-learned potentials (MACE-OMAT-0 and others) give a 40% larger one, from too soft transverse phonons.
+
+Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so the file is not suited to epithermal neutrons. One harmonic spectrum is used at all temperatures.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ta_sg229.ncmat against measured total cross sections, the
+# Debye-Waller factor and phonon frequencies, elastic constants, and evaluated
+# heat capacities and entropies.
+
+[[datafile]]
+file = "Ta_sg229_mace-omat-0.ncmat"
+label = "MACE-OMAT-0 (machine-learned potential)"
+reason = "Harmonic phonons of the universal machine-learned potential MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa against 82 to 87 GPa measured), so the mean squared displacement at 293 K is 41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above NIST-JANAF at 298 K. Seven other potentials tried are as soft or softer."
+
+[[datafile]]
+file = "Ta_sg229_sevennet-omat.ncmat"
+label = "SevenNet-MF-ompa (OMat24 head)"
+reason = "Harmonic phonons of the universal machine-learned potential SevenNet-MF-ompa (OMat24 head): as MACE-OMAT-0, mean squared displacement at 293 K 40% above the one of Butt et al. 1988 (c44 = 42 GPa against 82 to 87 GPa measured)."
+extra = true
+
+[[datafile]]
+file = "Ta_sg229_fn.ncmat"
+label = "fit with the elastic constants of Featherston and Neighbours"
+reason = "The force constant model of Ta_sg229.ncmat fitted with the elastic constants of Featherston and Neighbours 1963 (c44 = 87.4 GPa) in place of those of Katahara et al. 1976 (82.5 GPa): mean squared displacement 1.2% lower, Bragg cross section within 0.8% of that of Ta_sg229.ncmat, a measure of how much the choice of elastic constants matters."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "thermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=20K"]
+comment = "Absorption is most of the cross section of tantalum (20.6 barn at 25 meV), Bragg scattering most of the rest: at 1 Aa wavelength inelastic scattering is 1.5 barn of the total 17.3 barn, so the phonon spectra change the total by at most 0.3%, through the Bragg peaks. Below 0.1 eV, Schmunk et al. 1960 are 4% and Evans 1955 2.6% below the curve (median). Above 0.1 eV the measurements rise above the curve, by 5 to 10% from 0.3 to 1 eV: NCrystal takes absorption as 1/v, while the resonances of 181Ta (the first at 4.28 eV) make the capture cross section of ENDF/B-VIII.0 1% higher at 0.05 eV, 2% at 0.1 eV, 5% at 0.2 eV, 16% at 0.5 eV and 42% at 1 eV. With that capture in place of 1/v, Evans 1955 and Christensen 1953 agree within 0.5% from 0.3 to 1 eV. On request: Kim et al. 2004, Meaze et al. 2006 (few points), and Adib et al. 1967, 12 to 15% above the curve below 0.1 eV. Not shown: Endo et al. 2024 (EXFOR 23614002, too large for this repository, 1 to 2% below the curve with the capture of ENDF/B-VIII.0 from 0.1 to 1 eV) and Antonov et al. 1978 (EXFOR 40152002, one value at 25.3 meV extrapolated from ultracold neutrons, 17% below)."
+xmin = 1e-3
+xmax = 1
+
+[[plot.data]]
+exfor = "11634005"
+
+[[plot.data]]
+exfor = "12183002"
+
+[[plot.data]]
+exfor = "12169002"
+
+[[plot.data]]
+exfor = "31550004"
+extra = true
+
+[[plot.data]]
+exfor = "31575002"
+extra = true
+
+[[plot.data]]
+exfor = "30123002"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF is an evaluation of calorimetry. The electronic part gamma T is subtracted with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov 1996), the value at low temperatures. Ta_sg229.ncmat is 0.2% above at 100 K and 2.7% at 298 K. At higher temperatures the harmonic Cv is further above Cp - gamma T (12.6% at 1000 K): a constant gamma removes too much there, as the electronic heat capacity of tantalum does not grow in proportion to the temperature, so these points do not test the phonons."
+xmin = 10
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_ta002_ta_cp"
+gamma = [5.665e-03, 6.015e-03]
+gamma_reference = "10.1103/PhysRevB.54.16487"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Ta_sg229.ncmat is 4.8% below NIST-JANAF at 100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma overestimates the electronic entropy when hot), while those of the curve stay at 238 K. The machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on request) are 5 to 10% above from 100 to 1000 K, with Debye temperatures of 213 K."
+xmin = 20
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_ta002_ta_entropy"
+gamma = [5.665e-03, 6.015e-03]
+gamma_reference = "10.1103/PhysRevB.54.16487"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "B = 0.32(1) Aa^2 at 293 K, recommended by Butt et al. 1988 from one X-ray diffraction study, is 2.2% above Ta_sg229.ncmat (0.7 standard deviations), as is the model of Sears and Shelley 1991 made from the phonon spectrum of Woods 1964 (force constants fitted to the whole dispersion measured at 296 K). The machine-learned potential MACE-OMAT-0 gives 41% more, from too soft transverse acoustic phonons. One harmonic spectrum is used at all temperatures, so the msd at high temperatures, where the phonons soften, is likely too low."
+xmin = 2
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1988_ta"
+element = "Ta"
+
+[[plot.data]]
+literature = "sears1991_ta"
+element = "Ta"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of tantalum was found: the one of Woods 1964 is calculated from force constants fitted to the measured dispersion, and its numbers are not openly available."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+direction_vectors = { "Gamma-H" = [1, 0, 0], "Gamma-N" = [1, 1, 0], "Gamma-P-H" = [1, 1, 1] }
+comment = "The whole dispersion measured by Woods 1964 at 296 K is not openly available: shown are its frequencies at the zone boundary points H and N (as listed by Savrasov and Savrasov 1996 from Landolt-Boernstein), which, with the elastic constants of Katahara et al. 1976 (sound velocities on request), fix the seven force constants of the model of Ta_sg229.ncmat. Woods found that only long-range forces reproduce the whole dispersion, so between these points the model is an interpolation. MACE-OMAT-0 (on request) is within 5% at the zone boundary, but its transverse acoustic branches are far too soft. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 11
+max_shown_reason = "The four measured frequencies and the seven branches of the model of Ta_sg229.ncmat."
+
+[[plot.data]]
+literature = "savrasov1996_ta"
+
+[[plot.data]]
+literature = "katahara1976_ta"
+extra = true
+
+[[plot.data]]
+literature = "ncrystal_dataprep_bvk_ta"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov 1996."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "ncrystal_dataprep_maceomat_ta"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, checked on the plot to be smooth."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov 1996."
+vdos_of_datafile = "Ta_sg229_mace-omat-0.ncmat"
+extra = true

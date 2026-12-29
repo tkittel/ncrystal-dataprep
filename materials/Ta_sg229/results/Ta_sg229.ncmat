@@ -1,0 +1,94 @@
+NCMAT v8
+#
+# Tantalum (Ta, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3258K.
+#
+# Structure converted from:
+#
+#    "The lattice parameter of tantalum"
+#    M. H. Mueller, Scripta Metall. 11 (1977) 693
+#    DOI: https://dx.doi.org/10.1016/0036-9748(77)90141-7
+#    Crystallography Open Database entry 1541266
+#    https://www.crystallography.net/cod/1541266.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008552.html
+#    https://www.materialsproject.org/materials/mp-50
+#
+# The VDOS curve was calculated for NCrystal from a third-neighbour Born-von
+# Karman model of seven force constants, fitted to the phonon frequencies at
+# the zone boundary points H and N measured by neutron scattering at room
+# temperature, as tabulated (Table I) in:
+#
+#    S. Y. Savrasov and D. Y. Savrasov, Phys. Rev. B 54 (1996) 16487,
+#    https://doi.org/10.1103/PhysRevB.54.16487
+#
+# and to the elastic constants of Katahara et al. 1976 (c11, c12, c44 = 266,
+# 161.1, 82.5GPa) quoted in:
+#
+#    A. P. Thompson et al., J. Comput. Phys. 285 (2015) 316,
+#    https://doi.org/10.1016/j.jcp.2014.12.018
+#
+# The mean squared displacement at 293K is 0.00396Aa^2 (B=0.313Aa^2), 2.2%
+# below the B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
+# N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
+# (1988) 396, https://doi.org/10.1107/S0108767387011929. The phonon spectrum
+# of the long-range force constants fitted to the full measured dispersion
+# (A. D. B. Woods, Phys. Rev. 136 (1964) A781,
+# https://doi.org/10.1103/PhysRev.136.A781) gives B=0.32Aa^2 too, by the
+# model of V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+# https://doi.org/10.1107/S0108767391002970: its moments <E^-2> and <E^-1>,
+# which set the msd at high and low temperatures, are 2.6% and 2.7% above
+# those of this curve. The entropy is 1.1% below that of NIST-JANAF (an
+# evaluation) at 298K. Harmonic phonons of universal machine-learned
+# potentials (e.g. MACE-OMAT-0) give 40% more msd: their transverse acoustic
+# branches are far too soft (c44 below half the measured one).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal takes absorption as proportional to 1/v (20.6 barn at 2200m/s).
+# The resonances of 181Ta (the lowest at 4.28eV, and one below zero energy)
+# make the capture cross section of ENDF/B-VIII.0 rise above 1/v by 1% at
+# 0.05eV, 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so above
+# about 0.1eV the absorption of this file is too low (a nuclear data library
+# should be used there).
+#
+@CELL
+  cubic 3.30256
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ta 0 0 0
+@DYNINFO
+  element Ta
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015770314988358 0.021079654367771
+  vdos_density .006708696 .01894498 .03637814 .06051999 .09212646 .1251502
+     .1724418 .2158594 .2752455 .3262221 .3929784 .4796717 .544491 .6251371
+     .7183501 .8244137 .9039259 1.02095 1.140337 1.260573 1.38185 1.512291
+     1.653032 1.796135 1.949538 2.091837 2.272925 2.4148 2.593053 2.752124
+     2.967984 3.139197 3.304458 3.574506 3.722995 4.045721 4.140163 4.393015
+     4.65352 4.882655 5.096294 5.373665 5.650092 5.898833 6.202898 6.371324
+     6.705814 7.033689 7.415329 7.505377 7.914796 8.206483 8.604894 8.941085
+     9.187417 9.708758 9.872932 10.32785 10.47955 11.19483 11.55677 11.83107
+     12.37395 12.43769 13.19326 13.41947 14.12114 14.43768 15.07127 15.53606
+     15.87967 16.30686 16.88187 17.68393 18.04677 18.51586 19.31419 19.68034
+     20.39595 21.25263 21.5702 22.18414 23.35174 23.8917 24.34104 25.23188
+     26.12409 26.95417 27.79413 28.84484 29.70209 30.75545 31.86215 32.76069
+     33.99561 35.22387 36.61838 38.09651 39.59543 41.59646 43.59901 46.72337
+     50.59448 52.88092 53.17978 53.74204 53.95577 54.80334 55.38298 56.41725
+     56.38087 57.25045 57.51672 58.21286 58.97926 59.19649 60.11525 60.67316
+     61.49937 62.22632 62.65941 63.32447 64.13324 64.96932 65.4549 66.23765
+     67.35072 67.59271 68.9721 69.72064 69.86455 71.37665 71.89719 72.7988
+     73.71458 74.60065 75.58602 76.69537 77.48605 77.5298 75.66899 74.45674
+     75.02982 75.28262 76.42556 78.14227 79.34356 81.40213 84.17547 87.23416
+     89.28499 91.15379 92.92276 94.5997 96.55282 98.51091 100.909 103.3045
+     106.3516 109.9276 113.5867 117.656 123.2233 128.9926 136.752 144.3908
+     155.5798 169.7289 187.266 190.4045 226.4417 234.5738 237.6322 240.2945
+     242.7694 194.7691 118.073 94.5567 85.61732 79.04696 73.51219 68.13767
+     64.57431 60.89152 57.46877 54.44211 51.61803 49.35635 47.03268 44.45654
+     42.6862 40.61803 38.55591 36.67219 35.04396 33.20105 31.06334 20.30675
+     9.968933 0

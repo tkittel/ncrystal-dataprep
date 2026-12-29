@@ -1,0 +1,80 @@
+NCMAT v8
+#
+# Tantalum (Ta, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3258K.
+#
+# Structure converted from:
+#
+#    "The lattice parameter of tantalum"
+#    M. H. Mueller, Scripta Metall. 11 (1977) 693
+#    DOI: https://dx.doi.org/10.1016/0036-9748(77)90141-7
+#    Crystallography Open Database entry 1541266
+#    https://www.crystallography.net/cod/1541266.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008552.html
+#    https://www.materialsproject.org/materials/mp-50
+#
+# The VDOS curve was calculated for NCrystal from a third-neighbour Born-von
+# Karman model of seven force constants, fitted to the phonon frequencies at
+# the zone boundary points H and N measured by neutron scattering at room
+# temperature, as tabulated (Table I) in:
+#
+#    S. Y. Savrasov and D. Y. Savrasov, Phys. Rev. B 54 (1996) 16487,
+#    https://doi.org/10.1103/PhysRevB.54.16487
+#
+# and to the elastic constants of Featherston and Neighbours 1963 (c11, c12,
+# c44 = 266.3, 158.2, 87.4GPa), quoted in:
+#
+#    A. P. Thompson et al., J. Comput. Phys. 285 (2015) 316,
+#    https://doi.org/10.1016/j.jcp.2014.12.018
+#
+# The mean squared displacement at 293K is 0.00392Aa^2 (B=0.309Aa^2).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal takes absorption as proportional to 1/v (20.6 barn at 2200m/s).
+# The resonances of 181Ta (the lowest at 4.28eV, and one below zero energy)
+# make the capture cross section of ENDF/B-VIII.0 rise above 1/v by 1% at
+# 0.05eV, 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so above
+# about 0.1eV the absorption of this file is too low (a nuclear data library
+# should be used there).
+#
+@CELL
+  cubic 3.30256
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ta 0 0 0
+@DYNINFO
+  element Ta
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015772589452682 0.021082694568418
+  vdos_density .006707728 .0172417 .03410549 .05937757 .08417727 .1200305 .16108
+     .1974056 .2564998 .3159718 .3696809 .4433242 .5138025 .5909414 .682346
+     .7653424 .8558022 .967141 1.053066 1.19407 1.306259 1.436304 1.556807
+     1.683923 1.828139 1.980811 2.125216 2.293901 2.46835 2.612849 2.807326
+     2.999252 3.162505 3.359391 3.568984 3.751557 4.043012 4.157941 4.449586
+     4.625404 4.873731 5.098346 5.397265 5.644931 5.990096 6.14683 6.359115
+     6.830735 6.973203 7.378029 7.507554 7.871897 8.266283 8.645978 8.893456
+     9.247879 9.728379 10.05054 10.21568 10.65367 11.23648 11.53663 11.9262
+     12.30145 12.59631 13.3027 13.52859 14.27773 14.63777 15.12753 15.59911
+     16.1003 16.59081 17.13858 17.89055 18.23345 18.83233 19.54094 20.07897
+     20.77417 21.39274 22.25081 22.88568 23.42873 24.35151 25.13608 26.18584
+     26.69477 27.45431 28.76425 29.81009 30.71587 31.76483 33.03183 34.05896
+     35.64553 36.53855 38.63033 40.17457 41.8763 44.39628 47.25099 52.5234
+     53.31199 54.47294 55.04957 55.29993 55.81704 56.61063 57.65415 57.90753
+     57.98897 59.29745 59.43633 60.35014 60.49204 61.20911 62.17549 62.72014
+     63.22346 64.02239 64.56925 65.37413 65.94585 66.87062 67.12424 68.60268
+     69.28172 69.6463 70.99554 70.53346 72.26637 72.86695 73.57915 74.39031
+     75.16694 75.65581 74.88121 72.87337 72.28139 73.1294 73.51042 73.6321
+     76.00985 78.17871 79.77714 82.22244 83.79341 85.21928 87.1178 88.35765
+     90.01134 91.96621 93.41164 95.12938 97.24713 99.97548 103.0955 106.0298
+     109.2585 113.4219 117.3579 122.5833 129.109 136.1629 144.2264 154.9406
+     168.0205 188.6493 199.7641 231.5908 238.4399 240.7557 243.475 243.4902
+     155.8022 106.5633 94.86806 86.58751 79.77624 74.45994 69.2555 65.75917
+     61.68087 58.37046 55.3261 52.903 49.97503 48.09007 45.28907 43.34969 41.48739
+     39.20185 37.52549 35.68285 33.94753 31.71792 20.58196 10.07028 0

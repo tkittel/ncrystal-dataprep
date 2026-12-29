@@ -1,0 +1,57 @@
+{
+ "id": "katahara1976_ta",
+ "reference": {
+  "authors": ["K.W.Katahara", "M.H.Manghnani", "E.S.Fisher"],
+  "title": "Pressure derivatives of the elastic moduli of niobium and tantalum",
+  "publication": "Journal of Applied Physics 47 (1976) 434-439",
+  "year": 1976,
+  "doi": "10.1063/1.322666"
+ },
+ "origin": "Sound velocities of tantalum along [xi,0,0], [xi,xi,0] (T1 polarised along [1,-1,0], T2 along [0,0,1]) and [xi,xi,xi], calculated here from the elastic constants c11, c12, c44 = 266, 161.1, 82.5 GPa measured by ultrasound, as quoted by A. P. Thompson et al., Journal of Computational Physics 285 (2015) 316 (temperature not stated there), and the density of the cell of Mueller 1977 (a = 3.30256 Aa).",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "direction": "Gamma-H",
+   "branch": "L",
+   "velocity_m_per_s": 3993,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-H",
+   "branch": "T",
+   "velocity_m_per_s": 2224,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "L",
+   "velocity_m_per_s": 4213,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "T1",
+   "velocity_m_per_s": 1773,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "T2",
+   "velocity_m_per_s": 2224,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-P-H",
+   "branch": "L",
+   "velocity_m_per_s": 4283,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-P-H",
+   "branch": "T",
+   "velocity_m_per_s": 1935,
+   "method": "elastic constants"
+  }
+ ]
+}

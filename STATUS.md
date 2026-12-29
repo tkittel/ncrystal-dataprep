@@ -83,9 +83,15 @@ the file is, and by the effect of anisotropic `uij`):
   if wanted In, Hf, Rh, Ir and Gd become candidate new materials, and the
   EXFOR comparisons of files with resonances near thermal energies
   (Lu2O3, Dy2O3, HfO2) are redone.
-- New materials being made: Ta_sg229, Cs_sg229 and Co_sg194 (survey of
-  December 2026: also possible alpha-U and h-BN, C60 not modelled as its
-  molecules rotate at room temperature).
+- Ta_sg229: new material, VDOS of a Born-von Karman model fitted to the
+  measured zone boundary phonons (Woods 1964) and elastic constants
+  (Katahara et al. 1976): msd at 293K 2.2% below Butt et al. 1988.
+  Machine-learned potentials give a 40% larger msd. Absorption is 1/v,
+  16% below ENDF/B-VIII.0 at 0.5eV (resonance at 4.28eV). Questions in its
+  `open.json`: the VDOS, absorption, the cell, the name.
+- New materials being made: Cs_sg229 and Co_sg194 (survey of December
+  2026: also possible alpha-U and h-BN, C60 not modelled as its molecules
+  rotate at room temperature).
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
   080200 (uij errors name the site, a space group not fitting the uij is
   BadInput) and 080300 (latticecells with occupancies), all discussed. A

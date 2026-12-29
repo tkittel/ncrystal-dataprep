@@ -1,0 +1,11 @@
+# Savrasov and Savrasov, Phys. Rev. B 54 (1996) 16487 (arXiv
+# cond-mat/9604124), Table I, column Ta: phonon frequencies (THz) at the
+# points H and N of the bcc zone, calculated (LMTO linear response, LDA, at
+# V/V0 = 0.974) and experimental, the latter from their reference 34,
+# Landolt-Boernstein New Series III/13a (1981). Columns: point, branch,
+# theory, experiment.
+point,branch,theory_THz,exp_THz
+H,LT,5.13,5.03
+N,L,4.54,4.35
+N,T1,2.65,2.63
+N,T2,4.18,4.35

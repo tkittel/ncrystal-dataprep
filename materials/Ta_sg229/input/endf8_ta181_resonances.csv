@@ -1,0 +1,23 @@
+# ENDF/B-VIII.0, 181Ta (MAT 7328), file 2, MT 151: resolved resonance
+# parameters (multi-level Breit-Wigner, LRF=2), l=0, of the resonances up to
+# 60 eV (of 76, range 1e-05 to 330 eV). Target spin
+# 3.5, scattering radius 0.81271 (1e-12 cm), AWRI 179.394. File 3 has
+# no background for capture (MT102) below 330 eV. Energies and widths
+# in eV (GT total, GN neutron, GG capture, GF fission width at the resonance
+# energy), AJ the spin of the resonance.
+ER,AJ,GT,GN,GG,GF
+-14.4,3,0.0935,0.0375,0.056,0
+4.28,4,0.0569,0.0039,0.053,0
+10.34,3,0.05966,0.00466,0.055,0
+13.95,4,0.053013,0.001013,0.052,0
+20.3,4,0.061022,0.0010222,0.06,0
+22.7,3,0.052251,0.00025143,0.052,0
+23.9,3,0.060428,0.007428,0.053,0
+30,4,0.055196,0.00019556,0.055,0
+35.16,3,0.077114,0.012114,0.065,0
+35.9,4,0.08,0.015,0.065,0
+39.13,3,0.11118,0.051177,0.06,0
+49.15,4,0.053933,0.00093333,0.053,0
+55.8,3,0.056023,2.2857e-05,0.056,0
+57.54,4,0.056231,0.00023111,0.056,0
+59.05,3,0.056137,0.00013714,0.056,0

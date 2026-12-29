@@ -1,0 +1,51 @@
+{
+ "subentry": "40152002",
+ "title": " Investigation of the total and inelastic cross sections of the interaction of slow and ultracold neutrons with tantalum and copper with the aid of a gravitation neutron spectrometer",
+ "authors": [
+  "A.V.Antonov",
+  "A.I.Isakov",
+  "I.V.Meshkov",
+  "A.D.Perekrestenko",
+  "A.A.Tikhomirov"
+ ],
+ "references": [
+  "(J,SPL,,(11),10,1978)",
+  "(J,KSF,,(11),13,1978)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    0.0253
+   ],
+   [
+    21.3
+   ],
+   [
+    1.2
+   ]
+  ]
+ },
+ "conditions": {
+  "add-res": "1. CU-0(N,TOT) SIG data are given on Fig.2 of J,KSF,,(11),13,1978 - for two temperatures 297 K and 80 K, as dependence from neutron velocity 4 - 85 m/sec, En from 8.2E-08 eV to 3.7E-05 eV, energy resolution 16.%. 2. TA-181(N,TOT) SIG data are given on Fig.2 of J,KSF,,(11),13,1978, at 297 K temperature as dependence from neutron velocity 4 - 85 m/sec, En from 8.2E-08 eV to 3.7E-05 eV, energy resolution 16.%. Data corrected for refraction of the neutron wave in the medium, for multiple reflection of the neutrons from boundaries of the sample - 5% for 10 m/sec neutrons.",
+  "correction": "Corrections are made on the refraction of neutron waves in the sample",
+  "err-analys": "Errors are not specified",
+  "facility": "Neutron spectrometer installed at the reactor IRT-2000",
+  "inc-source": "Integrated intensity 2.2E+4 n/min as measured.",
+  "method": "Flight base is 6 m Transmission - for total cs.",
+  "monitor": "No information",
+  "rel-ref": "Gravitation neutron spectrometer. Agree with capture cs 21+-1 b given in BNL-325.",
+  "status": "Data are taken from the reference Text of J,KSF,,(11),13,1978 .",
+  "analysis": "Cross section at v=2200 m/sec was derived from measured c-s at V= 4-85 m/sec using 1/V law.",
+  "sample": "Polycrystalline sample of 99.98 %  of chemical purity, thickness is 3.6E-02 gram/cm2 +-3%. At 297 K temperature."
+ }
+}

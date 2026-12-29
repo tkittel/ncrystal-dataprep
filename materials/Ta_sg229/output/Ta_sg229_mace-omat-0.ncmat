@@ -1,0 +1,58 @@
+NCMAT v8
+#
+# Tantalum (Ta, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3258K.
+#
+# Structure converted from:
+#
+#    "The lattice parameter of tantalum"
+#    M. H. Mueller, Scripta Metall. 11 (1977) 693
+#    DOI: https://dx.doi.org/10.1016/0036-9748(77)90141-7
+#    Crystallography Open Database entry 1541266
+#    https://www.crystallography.net/cod/1541266.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008552.html
+#    https://www.materialsproject.org/materials/mp-50
+#
+# The VDOS curve was calculated for NCrystal from the harmonic phonons of
+# the universal machine-learned potential MACE-OMAT-0 at the measured cell
+# (a=3.30256Aa), with finite displacements in a supercell of 6x6x6 cubic
+# cells (phonopy). The mean squared displacement at 293K is 0.00572Aa^2, 41%
+# above the B=0.32(1)Aa^2 measured by X-ray diffraction (Butt et al., Acta
+# Cryst. A44 (1988) 396). The elastic constants of the potential (c11, c12,
+# c44 = 223, 176, 33GPa from the acoustic branches) are far from the
+# measured ones (about 266, 160, 85GPa): the transverse acoustic branches
+# are too soft, which the zone boundary frequencies (within 5% of the
+# measured ones) do not show.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal takes absorption as proportional to 1/v (20.6 barn at 2200m/s).
+# The resonances of 181Ta (the lowest at 4.28eV, and one below zero energy)
+# make the capture cross section of ENDF/B-VIII.0 rise above 1/v by 1% at
+# 0.05eV, 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so above
+# about 0.1eV the absorption of this file is too low (a nuclear data library
+# should be used there).
+#
+@CELL
+  cubic 3.30256
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ta 0 0 0
+@DYNINFO
+  element Ta
+  fraction 1
+  type vdos
+  vdos_egrid 0.002 0.021550649350649
+  vdos_density .017785 .021497 .025371 .029469 .033705 .038075 .042661 .047399
+     .052257 .057375 .062704 .068196 .073929 .080024 .086361 .092939 .1 .10736
+     .11515 .12336 .13217 .14152 .15142 .16204 .17351 .18588 .19928 .214 .23042
+     .24894 .27019 .29523 .32595 .3662 .42842 .52281 .56439 .58165 .59656 .60652
+     .60471 .53742 .45794 .41823 .39632 .38606 .38521 .39306 .40869 .41998 .42607
+     .43186 .43881 .44774 .4592 .47411 .49336 .51841 .5516 .59765 .66264 .75317
+     .97888 1 .97465 .78817 .42758 .32299 .27145 .23289 .20103 .17254 .14508
+     .11654 .084249 .041279 .0043301 2.3947e-05 0
