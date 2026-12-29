@@ -23,19 +23,23 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the file, of phonondb and of the shell model of Buyers 1967),
-# msd against the Uiso of a CIF file, heat capacity and entropy against
-# NIST-JANAF, and total cross sections of the old and new file. Also phonon
-# frequencies against the measured ones, and the files for ncrystal-datalib:
-# validation plots, the data of NIST-JANAF and Buyers 1967, the branches of
-# the shell model and of phonondb, and the two variants.
+# curves (of the file of NCrystal 4.4.6, of phonondb, proposed, and of the
+# shell model of Buyers 1967), msd against the B of Howard and Jones 1977
+# and the Uiso of a CIF file, heat capacity and entropy against NIST-JANAF,
+# and total cross sections of the file of NCrystal 4.4.6, the file of
+# results/ and the proposed file. Also phonon frequencies against the
+# measured ones, and the files for ncrystal-datalib, for the proposed file
+# (VDOS of phonondb) as the data file: validation plots, the data of
+# NIST-JANAF, Buyers 1967 and Howard and Jones 1977, the branches of the
+# shell model and of phonondb, and the shell model data file.
 
+import csv
 import functools
 import json
 
 import NCrystal as NC
 import numpy as np
-from produce import a, cell_phonondb, fn, fn_buyers, fn_phonondb
+from produce import a, cell_phonondb, fn, fn_buyers
 from scipy.optimize import linear_sum_assignment
 from shellmodel import model
 
@@ -47,21 +51,53 @@ phonondb_url = ( 'https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-'
                  '260039764f96' )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ),
-             ( 'new file, VDOS of shell model VI', matutils.subdir( 'output' )
+    # The file of NCrystal 4.4.6, that of results/ (cell corrected, VDOS of
+    # NCrystal 4.4.6), the proposed one (VDOS of phonondb) and the shell
+    # model alternative.
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+             ( 'cell corrected, VDOS of NCrystal 4.4.6',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed, VDOS of phonondb', matutils.subdir( 'output' )
+               / fn ),
+             ( 'VDOS of shell model VI', matutils.subdir( 'output' )
                / fn_buyers ) )
 
 def vdos_files():
-    # The VDOS candidates, with the structure of the new file.
+    # The VDOS candidates, with the corrected cell.
     return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
                files()[1][1] ),
-             ( compare.candidate( 'phonondb (PBEsol, current)' ),
+             ( compare.proposed( 'phonondb mp-682 (PBEsol, with LO-TO)' ),
                files()[2][1] ),
-             ( compare.proposed( 'shell model VI, Buyers 1967' ),
+             ( compare.candidate( 'shell model VI, Buyers 1967' ),
                files()[3][1] ) )
+
+def value( text ):
+    # A number as printed, with its esd in the last digits in brackets, as
+    # (value, esd or None), e.g. '901(5)' -> (901, 5).
+    v, _, e = text.partition( '(' )
+    if not e:
+        return float( v ), None
+    d = len( v.split( '.' )[1] ) if '.' in v else 0
+    return float( v ), int( e.rstrip( ')' ) ) / 10**d
+
+# B = 8 pi^2 <u^2>:
+B2MSD = 1 / ( 8 * np.pi**2 )
+
+def howard():
+    # {scattering factors: {element: (B, esd)}} in Aa^2 of Howard and Jones
+    # 1977 (X-ray, about 20 C), Table 3, and their result Bbar (key 'Bbar',
+    # the same for both elements, with half its 95% confidence limit).
+    f = matutils.subdir( 'input' ) / 'howard1977_table3.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader(
+            line for line in fh if not line.startswith( '#' ) ) )
+    out = {}
+    for r in rows:
+        bb = { e : value( r[f'B_{e}'] ) for e in elements }
+        out[r['scattering_factors']] = { e : ( v / 1e3, u / 1e3 / ( 2 if
+            r['scattering_factors'] == 'Bbar' else 1 ) ) for e, ( v, u )
+                                         in bb.items() }
+    return out
 
 # Phonon frequencies (THz) of NaF at room temperature measured by W. J. L.
 # Buyers, Phys. Rev. 153 (1967) 923: text (p. 925, keys of shellmodel.py,
@@ -89,8 +125,9 @@ def plot_structures( plt ):
     new = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
                    ';comp=bragg' )
     cif = lambda n: plots.bragg_from_cif( inp / n, new.info ) # noqa: E731
-    curves = [ ( 'new file, COD 9007457 (Deshpande 1961, a=4.634)', new, '-' ),
-               ( 'old file, COD 9008679 (Wyckoff 1963, a=4.62)',
+    curves = [ ( 'data file, COD 9007457 (Deshpande 1961, a=4.634)', new,
+                 '-' ),
+               ( 'NCrystal 4.4.6, COD 9008679 (Wyckoff 1963, a=4.62)',
                  cif( 'cod_9008679.cif' ), '-' ),
                ( 'COD 1562978 (Shirako et al. 2012, a=4.6391)',
                  cif( 'cod_1562978.cif' ), ':' ),
@@ -146,9 +183,15 @@ def plot_msd( plt ):
             ax.plot( T, [ x[el] for x in m ], label = lbl if last else None,
                      **st )
         ax.errorbar( [ 300 ], [ shirako[el][0] ], shirako[el][1], fmt = 'o',
-                     ms = 3, color = 'k', label = compare.measured(
-                         'COD 1562978 (Uiso, Shirako et al. 2012)' )
+                     ms = 3, color = 'k', mfc = 'none', label =
+                     compare.measured( 'COD 1562978 (Uiso, Shirako et al.'
+                                       ' 2012, side phase)' )
                      if last else None )
+        bb, eb = howard()['Bbar'][el]
+        ax.errorbar( [ 293 ], [ bb * B2MSD ], 2 * eb * B2MSD, fmt = 's',
+                     ms = 3, color = 'k', label = compare.measured(
+                         'Howard and Jones 1977 (X-ray, mean B/(8 pi^2),'
+                         ' 95% limits)' ) if last else None )
         ax.set_title( el, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 600 )
@@ -199,12 +242,14 @@ def frequencies():
            f'{max( map( abs, near ) ):.3f} THz' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, that of results/
+    # and the proposed one, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 1600 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '-', '--' ), strict = True ):
+        for ( lbl, f ), ls in zip( files()[:3], ( '-', '--', ':' ),
+                                   strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
                 ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -254,8 +299,8 @@ def signed( xs ):
 def thermo_numbers():
     # Cv/Cp-1 and the change of the phonon energies implied by the entropy
     # (dlnE, positive where the measured entropy is lower), per data file
-    # (that of the file, phonondb and the shell model), at the temperatures
-    # of NIST-JANAF from 100 to 1200K (per mol of atoms).
+    # (VDOS of NCrystal 4.4.6, phonondb and the shell model), at the
+    # temperatures of NIST-JANAF from 100 to 1200K (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1200 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
                           ( compare.entropy_file( f, T ) - S / 2 )
@@ -361,92 +406,127 @@ def deviations( key ):
     return [ ( k, br, calc[k][br] / f - 1 ) for k, v in measured.items()
              for br, f, _ in v ]
 
+# The curves of the file of NCrystal 4.4.6, named by their source in the
+# texts of the validation page (which describe the proposed file as
+# published).
+OCLIMAX = ( 'the VDOS calculated with OCLIMAX from the phonondb input files'
+            ' of 2018 (by K. Ramic)' )
+
 def validation( b ):
-    T, ( ( c, s ), ( cpd, spd ), ( csm, ssm ) ) = thermo_numbers()
+    # The validation page, for the proposed file (VDOS of phonondb) as the
+    # data file: k 'p' is the data file, 's' the shell model of Buyers
+    # 1967, 'o' the curves of the file of NCrystal 4.4.6 (by source).
+    T, ( ( co, so ), ( cpd, spd ), ( csm, ssm ) ) = thermo_numbers()
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 1000, 1200 ) }
     ks = ( at[100], at[298.15], at[1000] )
     i3 = at[298.15]
-    spread = max( c[i3], cpd[i3], csm[i3] ) - min( c[i3], cpd[i3], csm[i3] )
+    spread = ( max( co[i3], cpd[i3], csm[i3] )
+               - min( co[i3], cpd[i3], csm[i3] ) )
     devs = { k : deviations( k ) for k in b }
     low_la = { k : lower_la( k ) for k in b }
     worst = { k : max( d, key = lambda x: abs( x[2] ) )
               for k, d in devs.items() }
     def worst_txt( k ):
-        p, br, d = worst[k]
-        return f'{br} at {p.split()[0]} ({100 * d:+.1f}%)'
+        p, br, _ = worst[k]
+        return f'{br} at {p.split()[0]}'
     msd = { k : msd_at( f, 293 ) for k, ( _, f ) in zip(
-        ( 'f', 'p', 's' ), files()[1:], strict = True ) }
-    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+        ( 'o', 'p', 's' ), files()[1:], strict = True ) }
     lo = { k : max( max( br ) for br in b[k]['Gamma-X']['branches'] )
            for k in b }
-    e_file = compare.full_vdos( files()[1][1], 'Na' )[0]
+    e_old = compare.full_vdos( files()[1][1], 'Na' )[0]
     smaller = pct( cell_phonondb() / a - 1 )
-    def msd_txt( k ):
-        return ( f'{rel( msd[k]["Na"], msd["f"]["Na"] )} (Na) and'
-                 f' {rel( msd[k]["F"], msd["f"]["F"] )} (F)' )
-    reason_pdb = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-682, with Born charges) from which the curves of'
-        f' {fn} were made, at its relaxed cell, with a lattice parameter'
-        f' {smaller} smaller than measured. Its frequencies at the wave'
-        ' vectors of the frequencies measured by Buyers 1967 along the'
-        f' symmetry directions are off by up to {pct( worst["phonondb"][2] )}'
-        f' ({worst_txt( "phonondb" )}). The entropy of NIST-JANAF implies'
-        ' phonon energies which differ from its own by'
-        f' {signed( spd[k] for k in ks[:2] )} at 100 and 298.15 K ({fn}:'
-        f' {signed( s[k] for k in ks[:2] )}). Its mean squared displacements'
-        f' at 293 K are {msd_txt( "p" )} from those of {fn}.' )
+    hj = howard()
+    rel1 = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
+    def hdev( k, el ):
+        bb, _ = hj['Bbar'][el]
+        return rel1( msd[k][el], bb * B2MSD )
+    def msd_comment( el ):
+        bb, eb = hj['Bbar'][el]
+        u, lim = bb * B2MSD, 2 * eb * B2MSD
+        am2 = hj['AM2'][el]
+        dev = { k : msd[k][el] / u - 1 for k in msd }
+        inside = [ lbl for lbl, k in ( ( fn, 'p' ),
+                                        ( 'the shell model', 's' ),
+                                        ( 'the OCLIMAX curves', 'o' ) )
+                   if abs( dev[k] ) * u < lim ]
+        ins = ( f'{" and ".join( inside )}'
+                f' {"is" if len( inside ) == 1 else "are"} within the limits'
+                if inside else 'none is within the limits' )
+        return (
+            'Howard and Jones 1977 (X-ray diffraction on a single crystal'
+            ' with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected'
+            ' for thermal diffuse scattering and extinction): the mean'
+            f' B = (B_Na + B_F)/2 = {bb:.3f} +- {2 * eb:.3f} Aa^2 (95%'
+            ' confidence limits, which allow for the choice of scattering'
+            ' factors), their result, shown for both elements, as the'
+            ' difference between B_Na and B_F is not determined (their best'
+            f' fit, with AM2 scattering factors, gives B_{el} ='
+            f' {am2[0]:.3f}({1e3 * am2[1]:.0f}) Aa^2, Table 3). As a mean'
+            f' squared displacement B/(8 pi^2): {u:.5f} +- {lim:.5f} Aa^2.'
+            f' At 293 K {fn} gives {msd["p"][el]:.5f} Aa^2'
+            f' ({hdev( "p", el )}) and the shell model of Buyers 1967'
+            f' {msd["s"][el]:.5f} Aa^2 ({hdev( "s", el )}).'
+            f' {OCLIMAX[0].upper()}{OCLIMAX[1:]}, which ends at'
+            f' {1e3 * e_old[-1]:.1f} meV without'
+            f' the LO branch, gives {msd["o"][el]:.5f} Aa^2'
+            f' ({hdev( "o", el )}): {ins}.' )
     reason_sm = (
         'VDOS of the shell model VI of Buyers 1967 (Table III of the'
         ' publication), fitted to his phonon dispersion of NaF measured by'
         ' inelastic neutron scattering at room temperature. It gives the'
         ' frequencies measured along the symmetry directions within'
-        f' {pct( worst["buyers"][2] )} ({worst_txt( "buyers" )}), and the'
-        f' top of the LO branch, {lo["buyers"]:.2f} THz, which the curves of'
-        f' {fn} lack (they end at {1e3 * e_file[-1]:.1f} meV,'
-        f' {e_file[-1] / 4.135667696e-3:.2f} THz). The entropy of NIST-JANAF'
-        ' implies phonon energies which differ from its own by'
+        f' {pct( worst["buyers"][2] )} ({fn}: {pct( worst["phonondb"][2] )},'
+        f' for {worst_txt( "phonondb" )}), with the top of the LO branch at'
+        f' {lo["buyers"]:.2f} THz ({fn}: {lo["phonondb"]:.2f} THz, measured'
+        f' {measured["Gamma (LO)"][0][1]:.2f} THz), and the entropy of'
+        ' NIST-JANAF implies'
+        ' phonon energies which differ from its own by'
         f' {signed( ssm[k] for k in ks[:2] )} at 100 and 298.15 K ({fn}:'
-        f' {signed( s[k] for k in ks[:2] )}). Its mean squared displacements'
-        f' at 293 K are {msd_txt( "s" )} from those of {fn}.' )
+        f' {signed( spd[k] for k in ks[:2] )}). But its mean squared'
+        f' displacements at 293 K are {hdev( "s", "Na" )} (Na) and'
+        f' {hdev( "s", "F" )} (F) from the X-ray value of Howard and Jones'
+        f' 1977, outside its 95% limits ({fn}: {hdev( "p", "Na" )} and'
+        f' {hdev( "p", "F" )}).' )
     temps = ( 100, 200, 298.15 )
     cp_comment = (
         'NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic'
-        f' Cv of {fn} is {signed( c[at[t]] for t in temps )} from Cp at 100,'
-        f' 200 and 298.15 K, that of phonondb'
-        f' {signed( cpd[at[t]] for t in temps )} and that of the shell model'
-        f' of Buyers {signed( csm[at[t]] for t in temps )}. At 298.15 K the'
-        f' three differ by at most {pct( spread )}, less than Cp exceeds the'
+        f' Cv of {fn} is {signed( cpd[at[t]] for t in temps )} from Cp at'
+        ' 100, 200 and 298.15 K, that of the shell model of Buyers 1967'
+        f' {signed( csm[at[t]] for t in temps )} and that of {OCLIMAX}'
+        f' {signed( co[at[t]] for t in temps )}. At 298.15 K the three'
+        f' differ by at most {pct( spread )}, less than Cp exceeds the'
         ' harmonic Cv of any (by thermal expansion and anharmonicity), so'
         ' the plot ends at 300 K.' )
     s_comment = (
         'NIST-JANAF table F-033 (melting point 1269 K). The entropy implies'
         ' phonon energies which differ from those of'
-        f' {fn} by {signed( s[k] for k in ks )} at 100, 298.15 and 1000 K,'
-        f' from those of phonondb by {signed( spd[k] for k in ks )} and from'
-        ' those of the shell model of Buyers by'
-        f' {signed( ssm[k] for k in ks )}, positive where the measured'
-        ' entropy is lower.' )
+        f' {fn} by {signed( spd[k] for k in ks )} at 100, 298.15 and 1000 K,'
+        ' from those of the shell model of Buyers 1967 by'
+        f' {signed( ssm[k] for k in ks )} and from those of {OCLIMAX} by'
+        f' {signed( so[k] for k in ks )}, positive where the measured'
+        ' entropy is lower. Above room temperature the phonons soften'
+        ' (thermal expansion, anharmonicity), which harmonic curves lack.' )
     order = ', '.join( f'{br} at {k.split()[0]}' for k, v in measured.items()
                        for br, _, _ in v )
     d_txt = ', and for '.join(
         f'{lbl} {signed( x[2] for x in devs[k] )}' for lbl, k in (
-            ( 'phonondb', 'phonondb' ), ( 'the shell model', 'buyers' ) ) )
+            ( fn, 'phonondb' ), ( 'the shell model', 'buyers' ) ) )
     disp_comment = (
         'Phonon frequencies of NaF at room temperature measured by Buyers'
         ' 1967 (inelastic neutron scattering on a single crystal): those'
         ' along the symmetry directions given in the text of the publication'
         ' and the optical frequencies at Gamma extrapolated from the'
-        ' measured branches (Table II), against the branches of the shell'
-        f' model VI of the publication ({fn_buyers}) and of phonondb'
-        f' ({fn_phonondb}). The measured branches are given in figures only,'
+        ' measured branches (Table II), against the branches of phonondb'
+        f' mp-682 (PBEsol, with Born charges), from which the curves of {fn}'
+        ' were calculated, and of the shell model VI of the publication'
+        f' ({fn_buyers}). The measured branches are given in figures only,'
         ' and the 13 frequencies of Table V are off the symmetry directions.'
         f' The differences to the measured frequencies ({order}), with the'
         ' modes named by their polarisation relative to the wave vector, are'
         ' for {d_txt}. At (0.988,0.988,0), beyond K, the measured LA mode is'
         ' taken as the higher of the two modes polarised along the wave'
-        f' vector (the lower is at {low_la["buyers"]:.2f} THz in the shell'
-        f' model and {low_la["phonondb"]:.2f} THz in phonondb). The phonondb'
+        f' vector (the lower is at {low_la["phonondb"]:.2f} THz in phonondb'
+        f' and {low_la["buyers"]:.2f} THz in the shell model). The phonondb'
         ' calculation is made at its relaxed cell, with a lattice parameter'
         f' {smaller} smaller than measured, the shell model at a = 4.62 Aa.'
         ).replace( '{d_txt}', d_txt )
@@ -456,15 +536,23 @@ def validation( b ):
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
         f' is {msd2:.2f} THz, and the curves were checked by eye.' )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "howard1977_naf"
+element = "{el}"
+
+''' for el in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the measured phonon frequencies.
-
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason_pdb )}
-extra = true
+# of NIST-JANAF, the measured phonon frequencies and displacements.
 
 [[datafile]]
 file = "{fn_buyers}"
@@ -508,18 +596,18 @@ comment = {q( disp_comment )}
 literature = "buyers1967_naf"
 
 [[plot.data]]
+literature = "togo_phonondb_mp682_naf"
+line = true
+line_reason = {q( line_reason )}
+vdos_of_cfg = ""
+
+[[plot.data]]
 literature = "buyers1967_naf_model"
 line = true
 line_reason = {q( line_reason )}
 vdos_of_datafile = "{fn_buyers}"
 
-[[plot.data]]
-literature = "togo_phonondb_mp682_naf"
-line = true
-line_reason = {q( line_reason )}
-vdos_of_datafile = "{fn_phonondb}"
-
-[[plot]]
+{plots_msd}[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
@@ -533,12 +621,12 @@ def ref( authors, title, publication, year, doi ):
              'publication' : publication, 'year' : year, 'doi' : doi }
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
-    # and Buyers 1967, the branches of the shell model and of phonondb, and
-    # the data files with their spectra.
+    # Files for ncrystal-datalib, for the proposed file as the data file:
+    # validation plots, the data of NIST-JANAF, Buyers 1967 and Howard and
+    # Jones 1977, the branches of the shell model and of phonondb, and the
+    # shell model data file.
     b = bands()
     compare.export_validation( fn, validation( b ) )
-    compare.export_datafile( fn_phonondb )
     compare.export_datafile( fn_buyers )
     jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
                 ' Edition, table F-033 (sodium fluoride)', 'Journal of'
@@ -604,6 +692,22 @@ def datalib():
         ' the model frequencies of Table V, the calculation behind the'
         f' phonon spectra of {fn_buyers}' + along, 'dispersion',
         bands_series( b['buyers'] ), calculated = True )
+    bb, eb = howard()['Bbar']['Na']
+    compare.export_literature(
+        'howard1977_naf', ref(
+            [ 'C.J.Howard', 'R.D.G.Jones' ], 'An X-ray diffraction study of'
+            ' NaF', 'Acta Crystallographica A33 (1977) 776-783', 1977,
+            '10.1107/S0567739477001922' ),
+        'Mean isotropic thermal parameter Bbar = (B_Na + B_F)/2 of NaF, the'
+        ' result of the publication (abstract and section 4.2), from X-ray'
+        ' diffraction on a single crystal with Ag Ka and Mo Ka at about 20 C'
+        ' (taken as 293 K), corrected for thermal diffuse scattering and'
+        ' extinction, refined with each of the scattering factors the'
+        ' authors find acceptable. The uncertainty is half their 95%'
+        ' confidence limit (0.025 Aa^2). The difference between B_Na and B_F'
+        ' is not determined, so the value stands for both elements.',
+        'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ bb ],
+                              'b_err_AA2' : [ round( eb, 5 ) ] } ] )
     uuid = phonondb_url.rsplit( '/', 1 )[1]
     compare.export_literature(
         'togo_phonondb_mp682_naf', ref(
@@ -613,7 +717,7 @@ def datalib():
         'Phonon branches of NaF calculated with phonopy from the force'
         ' constants of phonondb (A. Togo, PBEsol, with the non-analytic term'
         f' from Born charges), entry mp-682, {phonondb_url}, the same'
-        f' calculation as the phonon spectra of {fn_phonondb}, at its relaxed'
+        f' calculation as the phonon spectra of {fn}, at its relaxed'
         f' cell (a = {cell_phonondb():.4f} Aa)' + along, 'dispersion',
         bands_series( b['phonondb'] ), terms = 'CC-BY-4.0',
         stated_at = f'https://mdr.nims.go.jp/datasets/{uuid}',

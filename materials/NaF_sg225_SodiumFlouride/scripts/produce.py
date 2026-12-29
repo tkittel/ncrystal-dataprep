@@ -22,13 +22,16 @@
 ################################################################################
 
 
-# Writes NaF_sg225_SodiumFlouride.ncmat: structure of Deshpande (1961, COD
-# 9007457, at 29.6C, the earlier a=4.62Aa is in kX units), VDOS curves of
-# the earlier file. Also, in output/, the variants
-# NaF_sg225_SodiumFlouride_phonondb.ncmat and
-# NaF_sg225_SodiumFlouride_buyers.ncmat with the VDOS curves of phonondb or
-# of the shell model of Buyers 1967 (scripts/shellmodel.py) instead,
-# candidates shown on the validation page.
+# Writes NaF_sg225_SodiumFlouride.ncmat to results/: structure of
+# Deshpande (1961, COD 9007457, at 29.6C, the a=4.62Aa of NCrystal 4.4.6 is
+# in kX units), VDOS curves of the file of NCrystal 4.4.6. Also, in
+# output/, the proposed data file NaF_sg225_SodiumFlouride.ncmat (same
+# structure, VDOS curves of phonondb with the LO-TO splitting, header
+# following docs/ncmat_style.md), a copy of it as
+# NaF_sg225_SodiumFlouride_phonondb.ncmat (the candidate in the README),
+# and NaF_sg225_SodiumFlouride_buyers.ncmat with the VDOS curves of the
+# shell model of Buyers 1967 (scripts/shellmodel.py), the alternative shown
+# on the validation page.
 
 import json
 import lzma
@@ -88,7 +91,7 @@ uij).
 # (replacing those of the header):
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-682 (with Born charges) in the later version of
+calculation of mp-682 (with Born charges, so with the LO-TO splitting) in
 phonondb [2], made at its relaxed cell (a={a:.4f}Aa).
 
 References:
@@ -156,7 +159,8 @@ def main():
         for el in ( 'Na', 'F' ):
             comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
                 curves, keys.index( el ) + 1 ) )
-        matutils.write_ncmat( comp, f, where = 'output' )
+        for g in ( ( fn, f ) if key == 'phonondb' else ( f, ) ):
+            matutils.write_ncmat( comp, g, where = 'output' )
 
 if __name__ == '__main__':
     main()

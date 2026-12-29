@@ -1,30 +1,24 @@
 summary = """
-Sodium fluoride (villiaumite, rock salt structure), stable up to the melting point at 1269K. The lattice parameter is a=4.634Aa at 29.6C (Deshpande 1961). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+Sodium fluoride (villiaumite, rock salt structure), stable up to the melting point at 1269K. The lattice parameter is a=4.634Aa at 29.6C (Deshpande 1961). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated with phonopy from phonondb mp-682 (PBEsol, with the LO-TO splitting).
 
-Against NIST-JANAF the harmonic heat capacity is within 5% of Cp from 100 to 298.15K, but the entropy implies phonon energies 2.2 to 2.4% above those of the curves, which are a little soft, and they end at 43meV, where the measured LO branch reaches 52meV. The shell model of Buyers (1967), fitted to the phonon frequencies he measured, fits the entropy within 0.7% and has the LO branch. The later phonondb calculation fits it within 1.4%. No measured total cross sections of NaF were found.
+At 293K their mean squared displacements are within 0.4% of the X-ray value of Howard and Jones (1977), known within 2.8%, and the entropy of NIST-JANAF implies phonon energies 0.9 to 1.8% above theirs from 100 to 298.15K. The shell model of Buyers (1967), fitted to the phonon frequencies he measured, fits the entropy within 0.7%, but its displacements are 5% below the X-ray value. Curves calculated with OCLIMAX from phonondb input files of 2018 end at 43meV, without the LO branch (measured up to 52meV), and their displacements are 6 to 10% above it. No measured total cross sections of NaF were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of NaF_sg225_SodiumFlouride.ncmat against the heat capacity and entropy
-# of NIST-JANAF and the measured phonon frequencies.
-
-[[datafile]]
-file = "NaF_sg225_SodiumFlouride_phonondb.ncmat"
-label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-682, with Born charges) from which the curves of NaF_sg225_SodiumFlouride.ncmat were made, at its relaxed cell, with a lattice parameter 0.1% smaller than measured. Its frequencies at the wave vectors of the frequencies measured by Buyers 1967 along the symmetry directions are off by up to 4.5% (TA at X (-4.5%)). The entropy of NIST-JANAF implies phonon energies which differ from its own by +1.4% and +0.9% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +2.4% and +2.2%). Its mean squared displacements at 293 K are -8% (Na) and -6% (F) from those of NaF_sg225_SodiumFlouride.ncmat."
-extra = true
+# of NIST-JANAF, the measured phonon frequencies and displacements.
 
 [[datafile]]
 file = "NaF_sg225_SodiumFlouride_buyers.ncmat"
 label = "shell model VI, Buyers 1967"
-reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (LO at (0,0,0.984) (-2.4%)), and the top of the LO branch, 12.44 THz, which the curves of NaF_sg225_SodiumFlouride.ncmat lack (they end at 43.2 meV, 10.46 THz). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.5% and -0.7% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +2.4% and +2.2%). Its mean squared displacements at 293 K are -13% (Na) and -10% (F) from those of NaF_sg225_SodiumFlouride.ncmat."
+reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (NaF_sg225_SodiumFlouride.ncmat: 4.5%, for TA at X), with the top of the LO branch at 12.44 THz (NaF_sg225_SodiumFlouride.ncmat: 12.10 THz, measured 12.65 THz), and the entropy of NIST-JANAF implies phonon energies which differ from its own by +0.5% and -0.7% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +1.4% and +0.9%). But its mean squared displacements at 293 K are -4.8% (Na) and -5.1% (F) from the X-ray value of Howard and Jones 1977, outside its 95% limits (NaF_sg225_SodiumFlouride.ncmat: +0.4% and -0.2%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic Cv of NaF_sg225_SodiumFlouride.ncmat is +4.7%, -1.0% and -3.4% from Cp at 100, 200 and 298.15 K, that of phonondb +3.5%, -1.4% and -3.6% and that of the shell model of Buyers +1.5%, -2.0% and -3.9%. At 298.15 K the three differ by at most 0.5%, less than Cp exceeds the harmonic Cv of any (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+comment = "NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic Cv of NaF_sg225_SodiumFlouride.ncmat is +3.5%, -1.4% and -3.6% from Cp at 100, 200 and 298.15 K, that of the shell model of Buyers 1967 +1.5%, -2.0% and -3.9% and that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) +4.7%, -1.0% and -3.4%. At 298.15 K the three differ by at most 0.5%, less than Cp exceeds the harmonic Cv of any (by thermal expansion and anharmonicity), so the plot ends at 300 K."
 xmin = 5
 xmax = 300
 
@@ -37,7 +31,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-033 (melting point 1269 K). The entropy implies phonon energies which differ from those of NaF_sg225_SodiumFlouride.ncmat by +2.4%, +2.2% and -8.1% at 100, 298.15 and 1000 K, from those of phonondb by +1.4%, +0.9% and -9.5% and from those of the shell model of Buyers by +0.5%, -0.7% and -11.2%, positive where the measured entropy is lower."
+comment = "NIST-JANAF table F-033 (melting point 1269 K). The entropy implies phonon energies which differ from those of NaF_sg225_SodiumFlouride.ncmat by +1.4%, +0.9% and -9.5% at 100, 298.15 and 1000 K, from those of the shell model of Buyers 1967 by +0.5%, -0.7% and -11.2% and from those of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) by +2.4%, +2.2% and -8.1%, positive where the measured entropy is lower. Above room temperature the phonons soften (thermal expansion, anharmonicity), which harmonic curves lack."
 xmin = 5
 xmax = 1200
 
@@ -50,10 +44,16 @@ gamma = [0, 0]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Phonon frequencies of NaF at room temperature measured by Buyers 1967 (inelastic neutron scattering on a single crystal): those along the symmetry directions given in the text of the publication and the optical frequencies at Gamma extrapolated from the measured branches (Table II), against the branches of the shell model VI of the publication (NaF_sg225_SodiumFlouride_buyers.ncmat) and of phonondb (NaF_sg225_SodiumFlouride_phonondb.ncmat). The measured branches are given in figures only, and the 13 frequencies of Table V are off the symmetry directions. The differences to the measured frequencies (LO at Gamma, TO at Gamma, TA at X, LO at (0,0,0.984), LA at (0,0,0.972), TO at (0.488,0.488,0.488), LA at (0.988,0.988,0)), with the modes named by their polarisation relative to the wave vector, are for phonondb -4.4%, -2.2%, -4.5%, +0.1%, -4.0%, -3.9% and +1.7%, and for the shell model -1.7%, -1.1%, -1.4%, -2.4%, -2.2%, -1.3% and +0.8%. At (0.988,0.988,0), beyond K, the measured LA mode is taken as the higher of the two modes polarised along the wave vector (the lower is at 4.34 THz in the shell model and 4.20 THz in phonondb). The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.1% smaller than measured, the shell model at a = 4.62 Aa."
+comment = "Phonon frequencies of NaF at room temperature measured by Buyers 1967 (inelastic neutron scattering on a single crystal): those along the symmetry directions given in the text of the publication and the optical frequencies at Gamma extrapolated from the measured branches (Table II), against the branches of phonondb mp-682 (PBEsol, with Born charges), from which the curves of NaF_sg225_SodiumFlouride.ncmat were calculated, and of the shell model VI of the publication (NaF_sg225_SodiumFlouride_buyers.ncmat). The measured branches are given in figures only, and the 13 frequencies of Table V are off the symmetry directions. The differences to the measured frequencies (LO at Gamma, TO at Gamma, TA at X, LO at (0,0,0.984), LA at (0,0,0.972), TO at (0.488,0.488,0.488), LA at (0.988,0.988,0)), with the modes named by their polarisation relative to the wave vector, are for NaF_sg225_SodiumFlouride.ncmat -4.4%, -2.2%, -4.5%, +0.1%, -4.0%, -3.9% and +1.7%, and for the shell model -1.7%, -1.1%, -1.4%, -2.4%, -2.2%, -1.3% and +0.8%. At (0.988,0.988,0), beyond K, the measured LA mode is taken as the higher of the two modes polarised along the wave vector (the lower is at 4.20 THz in phonondb and 4.34 THz in the shell model). The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.1% smaller than measured, the shell model at a = 4.62 Aa."
 
 [[plot.data]]
 literature = "buyers1967_naf"
+
+[[plot.data]]
+literature = "togo_phonondb_mp682_naf"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "buyers1967_naf_model"
@@ -61,11 +61,29 @@ line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
 vdos_of_datafile = "NaF_sg225_SodiumFlouride_buyers.ncmat"
 
+[[plot]]
+kind = "msd"
+title = "displacements of Na"
+cfg = [""]
+comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_Na = 0.901(5) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01151 Aa^2 (+0.4%) and the shell model of Buyers 1967 0.01091 Aa^2 (-4.8%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01255 Aa^2 (+9.5%): NaF_sg225_SodiumFlouride.ncmat is within the limits."
+xmin = 5
+xmax = 1200
+
 [[plot.data]]
-literature = "togo_phonondb_mp682_naf"
-line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
-vdos_of_datafile = "NaF_sg225_SodiumFlouride_phonondb.ncmat"
+literature = "howard1977_naf"
+element = "Na"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_F = 0.908(4) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01144 Aa^2 (-0.2%) and the shell model of Buyers 1967 0.01088 Aa^2 (-5.1%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01213 Aa^2 (+5.8%): NaF_sg225_SodiumFlouride.ncmat is within the limits."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "howard1977_naf"
+element = "F"
 
 [[plot]]
 kind = "vdos"

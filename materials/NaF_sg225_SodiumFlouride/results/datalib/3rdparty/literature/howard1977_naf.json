@@ -1,0 +1,20 @@
+{
+ "id": "howard1977_naf",
+ "reference": {
+  "authors": ["C.J.Howard", "R.D.G.Jones"],
+  "title": "An X-ray diffraction study of NaF",
+  "publication": "Acta Crystallographica A33 (1977) 776-783",
+  "year": 1977,
+  "doi": "10.1107/S0567739477001922"
+ },
+ "origin": "Mean isotropic thermal parameter Bbar = (B_Na + B_F)/2 of NaF, the result of the publication (abstract and section 4.2), from X-ray diffraction on a single crystal with Ag Ka and Mo Ka at about 20 C (taken as 293 K), corrected for thermal diffuse scattering and extinction, refined with each of the scattering factors the authors find acceptable. The uncertainty is half their 95% confidence limit (0.025 Aa^2). The difference between B_Na and B_F is not determined, so the value stands for both elements.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.905],
+   "b_err_AA2": [0.0125]
+  }
+ ]
+}

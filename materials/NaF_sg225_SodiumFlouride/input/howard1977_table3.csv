@@ -1,0 +1,26 @@
+# C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776,
+# https://doi.org/10.1107/S0567739477001922, Table 3 (p. 780): isotropic
+# thermal parameters B (Aa^2, printed x1e3) of NaF from X-ray diffraction on
+# a single crystal (Ag Ka and Mo Ka data refined together), all measurements
+# at about 20 C (p. 778, taken as 293 K), lattice parameter 4.630 Aa (p.
+# 778). Intensities corrected for first order thermal diffuse scattering
+# (p. 778), Zachariasen extinction correction refined. One refinement per
+# set of scattering factors (AM2, AM1, HF, PD, DS, HF0, see the paper): the
+# authors find AM2, AM1 and HF acceptable (AM2 the best fit), PD, DS and HF0
+# untenable (p. 781). Their result (abstract, pp. 780 and 783) is the mean
+# Bbar = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2, the error a 95% confidence
+# limit which allows for the choice among AM2, AM1 and HF, while the
+# difference (B_F - B_Na)/2 is not determined (zero not rejected with AM2).
+# With a type II extinction correction and AM2 (p. 781): B_Na 0.911(5), B_F
+# 0.912(5). B = 8 pi^2 <u^2>, <u^2> the mean squared displacement along a
+# direction (F_c with exp(-B sin^2 theta / lambda^2), p. 778). Esd in the
+# last digits in brackets. The row "Bbar" holds the result of the authors.
+# Columns: scattering factors, scale, B_Na, B_F (x1e3), sum of w Delta^2.
+scattering_factors,scale,B_Na,B_F,sum_wD2
+AM2,1000(1),901(5),908(4),373
+AM1,996(1),893(5),911(4),406
+HF,1008(2),925(5),872(4),537
+PD,1001(2),914(6),915(5),1105
+DS,964(1),885(5),946(5),1415
+HF0,993(2),891(7),853(7),4577
+Bbar,,905(25),905(25),
