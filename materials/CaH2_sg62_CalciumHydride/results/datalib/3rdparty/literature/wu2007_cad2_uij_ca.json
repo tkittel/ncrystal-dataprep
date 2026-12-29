@@ -1,0 +1,47 @@
+{
+ "id": "wu2007_cad2_uij_ca",
+ "reference": {
+  "authors": ["H.Wu", "W.Zhou", "T.J.Udovic", "J.J.Rush", "T.Yildirim"],
+  "title": "Structure and vibrational spectra of calcium hydride and deuteride",
+  "publication": "Journal of Alloys and Compounds 436 (2007) 51-55",
+  "year": 2007,
+  "doi": "10.1016/j.jallcom.2006.07.042"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33 and U13 of Ca in CaD2 (U12 = U23 = 0 by symmetry) from the Rietveld refinement of neutron powder diffraction on CaD2 (BT-1, NIST) at 9 and 298 K, Table 2 and its footnote, with esd. The values are those of the paper, the position is that of its Ca site in the setting of CaH2_sg62_CalciumHydride.ncmat (origin moved by (1/2, 0, 1/2) and x and z reversed, which leaves U13 of this site unchanged).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U11",
+   "temperatures_K": [9.0, 298.0],
+   "uij_AA2": [0.00426, 0.00955],
+   "uij_err_AA2": [0.00044, 0.00057]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U22",
+   "temperatures_K": [9.0, 298.0],
+   "uij_AA2": [0.00268, 0.00816],
+   "uij_err_AA2": [0.00043, 0.00051]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U33",
+   "temperatures_K": [9.0, 298.0],
+   "uij_AA2": [0.00397, 0.01015],
+   "uij_err_AA2": [0.00045, 0.00057]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U13",
+   "temperatures_K": [9.0, 298.0],
+   "uij_AA2": [-0.00123, -0.00115],
+   "uij_err_AA2": [0.00032, 0.00041]
+  }
+ ]
+}

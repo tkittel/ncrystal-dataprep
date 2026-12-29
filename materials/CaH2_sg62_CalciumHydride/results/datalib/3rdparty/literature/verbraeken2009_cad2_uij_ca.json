@@ -1,0 +1,47 @@
+{
+ "id": "verbraeken2009_cad2_uij_ca",
+ "reference": {
+  "authors": ["M.C.Verbraeken", "E.Suard", "J.T.S.Irvine"],
+  "title": "Structural and electrical properties of calcium and strontium hydrides",
+  "publication": "Journal of Materials Chemistry 19 (2009) 2766",
+  "year": 2009,
+  "doi": "10.1039/b820173k"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33 and U13 of Ca in CaD2 (U12 = U23 = 0 by symmetry) from the Rietveld refinement of neutron powder diffraction (D1A, ILL) at 298 K, as given in COD entry 7200685, with esd. The values are those of the entry, the position is that of its Ca site in the setting of CaH2_sg62_CalciumHydride.ncmat (origin moved by (1/2, 0, 1/2) and x and z reversed, which leaves U13 of this site unchanged).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U11",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0058],
+   "uij_err_AA2": [0.0009]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U22",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0089],
+   "uij_err_AA2": [0.001]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U33",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0065],
+   "uij_err_AA2": [0.0011]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U13",
+   "temperatures_K": [298.0],
+   "uij_AA2": [-0.0013],
+   "uij_err_AA2": [0.0006]
+  }
+ ]
+}

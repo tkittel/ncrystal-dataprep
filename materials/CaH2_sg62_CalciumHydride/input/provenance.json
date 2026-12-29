@@ -1,0 +1,81 @@
+{
+ "CaH2_sg62_CalciumHydride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1527087.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Andresen et al. 1977, CaD2, neutron powder, compared",
+  "origin": "Crystallography Open Database entry 1527087",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1527087.html"
+ },
+ "cod_4030809.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Sichla and Jacobs 1996, CaD2, single crystal X-ray, compared",
+  "origin": "Crystallography Open Database entry 4030809",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4030809.html"
+ },
+ "cod_4103660.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Lang et al. 2010, single crystal X-ray, 150K, structure of the data file",
+  "origin": "Crystallography Open Database entry 4103660",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4103660.html"
+ },
+ "cod_7200685.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Verbraeken et al. 2009, CaD2, neutron powder, 298K, compared",
+  "origin": "Crystallography Open Database entry 7200685",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7200685.html"
+ },
+ "colognesi2007_fig3a.txt": {
+  "doi": "10.1016/j.jallcom.2006.03.031",
+  "note": "neutron spectrum of CaH2 at 20K (TOSCA), digitised from Fig. 3a of the copy in CONICET Digital, by a script, not by eye",
+  "origin": "D. Colognesi, G. Barrera, A. J. Ramirez-Cuesta and M. Zoppi, J. Alloys Compd. 427 (2007) 18",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/ff7f39f5-3008-4240-a22b-69a7d2d53c7a/content"
+ },
+ "mp-23713.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-23713",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23713"
+ },
+ "mp-23713_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, used",
+  "origin": "Materials Project phonons of mp-23713",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23713"
+ },
+ "phonondb_mp-23713_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/90dc38af-e65c-4bf1-8988-9376513af1a6",
+  "note": "compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23713",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/90dc38af-e65c-4bf1-8988-9376513af1a6"
+ },
+ "wu2007_tables.csv": {
+  "doi": "10.1016/j.jallcom.2006.07.042",
+  "note": "values transcribed from Tables 1 and 2 and the footnote of Table 2 of the NIST version of the paper (UNT web archive), checked against an independent transcription",
+  "origin": "H. Wu, W. Zhou, T. J. Udovic, J. J. Rush and T. Yildirim, J. Alloys Compd. 436 (2007) 51",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://webarchive.library.unt.edu/eot2008/20080917090120id_/http://www.ncnr.nist.gov/instruments/fans/fans_pdf_files/Wu_2007.pdf"
+ }
+}

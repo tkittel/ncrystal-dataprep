@@ -1,0 +1,20 @@
+{
+ "id": "lang2010_cah2_ca",
+ "reference": {
+  "authors": ["D.A.Lang", "J.V.Zaikina", "D.D.Lovingood", "T.E.Gedris", "S.E.Latturner"],
+  "title": "Ca2LiC3H: a new complex carbide hydride phase grown in metal flux",
+  "publication": "Journal of the American Chemical Society 132 (2010) 17523-17530",
+  "year": 2010,
+  "doi": "10.1021/ja107436n"
+ },
+ "origin": "Ueq of Ca in CaH2 from the single crystal X-ray refinement at 150 K, as given in COD entry 4103660.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [150.0],
+   "msd_AA2": [0.0058],
+   "msd_err_AA2": [0.0002]
+  }
+ ]
+}

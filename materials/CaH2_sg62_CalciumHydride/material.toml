@@ -1,0 +1,3 @@
+stdlib = [ "CaH2_sg62_CalciumHydride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

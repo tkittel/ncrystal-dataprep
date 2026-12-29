@@ -1,0 +1,20 @@
+{
+ "id": "wu2007_cad2_ca",
+ "reference": {
+  "authors": ["H.Wu", "W.Zhou", "T.J.Udovic", "J.J.Rush", "T.Yildirim"],
+  "title": "Structure and vibrational spectra of calcium hydride and deuteride",
+  "publication": "Journal of Alloys and Compounds 436 (2007) 51-55",
+  "year": 2007,
+  "doi": "10.1016/j.jallcom.2006.07.042"
+ },
+ "origin": "Uiso of Ca in CaD2 from the Rietveld refinement of neutron powder diffraction on CaD2 (BT-1, NIST) at 9 and 298 K, Table 2 and its footnote, with esd.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [9.0, 298.0],
+   "msd_AA2": [0.00344, 0.009040000000000001],
+   "msd_err_AA2": [0.00015, 0.0002]
+  }
+ ]
+}

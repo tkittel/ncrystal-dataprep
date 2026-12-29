@@ -1,0 +1,82 @@
+summary = """
+Calcium hydride, stable up to a phase transformation at about 1050K. The structure is the single crystal X-ray refinement of Lang et al. (2010) at 150K. The anisotropic displacements have the shapes measured in CaD2 by neutron powder diffraction at 298K (Wu et al. 2007). The VDOS curves were calculated with phonopy from the force constants of the Materials Project (mp-23713, PBE).
+
+Against the neutron spectrum of CaH2 at 20K (Colognesi et al. 2007), the upper band of H vibrations ends at 137.7meV (measured 138.7meV), while the lower band starts 4.6meV too high, at 76.7meV. The rise of the displacement of Ca from 9 to 298K measured in CaD2 is reproduced within 4%, one standard error. The calculated rise for D is 18% below the measured one, a sign that the H vibrations soften with temperature. One VDOS serves both H sites, whose displacements differ by 28% in CaD2 at 298K. No measured heat capacity or total cross section of CaH2 was found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of CaH2_sg62_CalciumHydride.ncmat against the neutron spectrum
+# of CaH2 and the displacements of Ca and H in CaH2 and CaD2.
+
+[[datafile]]
+file = "CaH2_sg62_CalciumHydride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-23713, with Born charges), made at a cell of 134.3 Aa^3 (the Materials Project calculation of CaH2_sg62_CalciumHydride.ncmat: 137.3 Aa^3, measured at 150 K: 146.9 Aa^3). Its H bands are higher in energy: they fit the neutron spectrum of Colognesi et al. 2007 best when scaled by 0.974 (CaH2_sg62_CalciumHydride.ncmat: 0.996). The rise of the mean squared displacement of Ca from 9 to 298 K, with the mass of D for H, is 0.00552 Aa^2, measured in CaD2 by Wu et al. 2007 0.00560(25) Aa^2 (CaH2_sg62_CalciumHydride.ncmat: 0.00581 Aa^2). Mean squared displacements at 293 K: 0.0079 (Ca) and 0.0242 Aa^2 (H), CaH2_sg62_CalciumHydride.ncmat: 0.0083 and 0.0251 Aa^2."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+comment = "Neutron spectrum of polycrystalline CaH2 at 20 K of Colognesi et al. 2007 (TOSCA, digitised from their Fig. 3a), with a background of about a fifth of the peaks, against the curve of H scaled to the same area. Two bands of H vibrations: the lower one mostly of the H with five Ca neighbours, the upper one of the H with four. Measured, the lower band rises at 72.1 meV (half height) and the upper band falls at 138.7 meV. In the curves of CaH2_sg62_CalciumHydride.ncmat (VASP, PBE, at a cell of 137.3 Aa^3, -6.5% from the measured one at 150 K), the upper band falls at 137.7 meV and the lower one rises at 76.7 meV, 4.6 meV above the measurement. The PBEsol calculation of phonondb (134.3 Aa^3) puts them at 140.1 and 79.2 meV."
+
+[[plot.data]]
+literature = "colognesi2007_cah2_h"
+element = "H"
+note = "neutron spectrum, 20 K"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ca"
+cfg = [""]
+comment = "Uiso of Ca in CaD2 from neutron powder diffraction of Wu et al. 2007 at 9 and 298 K, Ueq of Verbraeken et al. 2009 (CaD2, neutron powder, 298 K), and Ueq of CaH2 from single crystal X-ray diffraction of Lang et al. 2010 at 150 K. The mass of D for H changes the mean squared displacement of Ca by less than 0.5%. At 9 K, where the motion is mostly zero-point motion, Wu et al. measure 0.00344 Aa^2, 0.0009 Aa^2 more than the curve (0.00256 Aa^2), a static or systematic part that is also in their value at 298 K. Their rise from 9 to 298 K, 0.00560(25) Aa^2, is free of it: the force constants of the curves of CaH2_sg62_CalciumHydride.ncmat give 0.00581 Aa^2 (+3.8%, with the mass of D for H), those of phonondb 0.00552 Aa^2 (-1.4%). At 150 K Lang et al. measure 0.0058(2) Aa^2 in CaH2, the curve gives 0.0047 Aa^2. The Ueq of Verbraeken et al., 0.00707 Aa^2, is -21.8% from that of Wu et al. at the same temperature."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "wu2007_cad2_ca"
+element = "Ca"
+note = "CaD2"
+
+[[plot.data]]
+literature = "verbraeken2009_cad2_ca"
+element = "Ca"
+note = "CaD2"
+
+[[plot.data]]
+literature = "lang2010_cah2_ca"
+element = "Ca"
+
+[[plot]]
+kind = "msd"
+title = "displacements of H"
+cfg = [""]
+comment = "Mean Uiso of the two H sites of CaH2 from single crystal X-ray diffraction of Lang et al. 2010 at 150 K, 0.028(5) and 0.021(5) Aa^2 (X-ray values of H are much less certain than neutron ones). The curve of CaH2_sg62_CalciumHydride.ncmat gives 0.0223 Aa^2 at 150 K. With the mass of D for H, the force constants of the curves of CaH2_sg62_CalciumHydride.ncmat give 0.01499 Aa^2 at 9 K and a rise to 298 K of 0.00544 Aa^2, against the mean Uiso of D in CaD2 of Wu et al. 2007 of 0.01474 Aa^2 at 9 K and a rise of 0.00661 Aa^2 (-17.7%, phonondb -23.4%). The measured rise is larger than any harmonic calculation gives, a sign of anharmonic softening of the H vibrations. One VDOS describes both H sites, whose displacements differ: Wu et al. measure Uiso of 0.0187 (four Ca neighbours) and 0.0240 Aa^2 (five) at 298 K."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "lang2010_cah2_h"
+element = "H"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Ca"
+cfg = [""]
+comment = "Wu et al. 2007 (CaD2, neutron powder, 9 and 298 K), Lang et al. 2010 (CaH2, single crystal X-ray, 150 K) and, on request, Verbraeken et al. 2009 (CaD2, neutron powder, 298 K). The curves have the shape of the uij of Ca in CaH2_sg62_CalciumHydride.ncmat, those of Wu et al. at 298 K, scaled to the mean squared displacement of its phonon spectrum: at 298 K U11, U22, U33 and U13 of 0.0086, 0.0074, 0.0092, -0.0010 Aa^2 (measured 0.0095, 0.0082, 0.0101, -0.0011 Aa^2), and at 150 K 0.0048, 0.0041, 0.0051, -0.0006 Aa^2 (Lang et al.: 0.0053, 0.0058, 0.0063, -0.0003 Aa^2). The anisotropy (largest minus smallest principal value, over their mean) is 0.31 at 298 K (Verbraeken et al.: 0.58, Lang et al. at 150 K: 0.19). The H sites have the uij of D in CaD2 of Wu et al. at 298 K, anisotropies 0.25 (five Ca neighbours) and 0.11 (four)."
+xmin = 5
+xmax = 1000
+max_shown = 12
+max_shown_reason = "A curve for each of the four components that are not zero by symmetry, and the values of Wu et al. and of Lang et al. for each."
+
+[[plot.data]]
+literature = "wu2007_cad2_uij_ca"
+note = "CaD2"
+
+[[plot.data]]
+literature = "lang2010_cah2_uij_ca"
+
+[[plot.data]]
+literature = "verbraeken2009_cad2_uij_ca"
+note = "CaD2"
+extra = true

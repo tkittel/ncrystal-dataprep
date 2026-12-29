@@ -1,0 +1,20 @@
+{
+ "id": "lang2010_cah2_h",
+ "reference": {
+  "authors": ["D.A.Lang", "J.V.Zaikina", "D.D.Lovingood", "T.E.Gedris", "S.E.Latturner"],
+  "title": "Ca2LiC3H: a new complex carbide hydride phase grown in metal flux",
+  "publication": "Journal of the American Chemical Society 132 (2010) 17523-17530",
+  "year": 2010,
+  "doi": "10.1021/ja107436n"
+ },
+ "origin": "Mean of the Uiso of the two H sites of CaH2 (0.028(5) and 0.021(5) Aa^2) from the single crystal X-ray refinement at 150 K, as given in COD entry 4103660, with the esd of the mean.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [150.0],
+   "msd_AA2": [0.0245],
+   "msd_err_AA2": [0.00354]
+  }
+ ]
+}

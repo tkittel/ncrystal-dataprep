@@ -1,0 +1,20 @@
+{
+ "id": "verbraeken2009_cad2_ca",
+ "reference": {
+  "authors": ["M.C.Verbraeken", "E.Suard", "J.T.S.Irvine"],
+  "title": "Structural and electrical properties of calcium and strontium hydrides",
+  "publication": "Journal of Materials Chemistry 19 (2009) 2766",
+  "year": 2009,
+  "doi": "10.1039/b820173k"
+ },
+ "origin": "Ueq of Ca in CaD2 from the anisotropic displacements of the Rietveld refinement of neutron powder diffraction (D1A, ILL) at 298 K, as given in COD entry 7200685 (esd of U11, U22 and U33 0.0009 to 0.0011 Aa^2, so about 0.0006 Aa^2 for Ueq).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00707],
+   "msd_err_AA2": [0.0006]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "lang2010_cah2_uij_ca",
+ "reference": {
+  "authors": ["D.A.Lang", "J.V.Zaikina", "D.D.Lovingood", "T.E.Gedris", "S.E.Latturner"],
+  "title": "Ca2LiC3H: a new complex carbide hydride phase grown in metal flux",
+  "publication": "Journal of the American Chemical Society 132 (2010) 17523-17530",
+  "year": 2010,
+  "doi": "10.1021/ja107436n"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33 and U13 of Ca in CaH2 (U12 = U23 = 0 by symmetry) from the single crystal X-ray refinement at 150 K, as given in COD entry 4103660, with esd.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U11",
+   "temperatures_K": [150.0],
+   "uij_AA2": [0.0053],
+   "uij_err_AA2": [0.0003]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U22",
+   "temperatures_K": [150.0],
+   "uij_AA2": [0.0058],
+   "uij_err_AA2": [0.0003]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U33",
+   "temperatures_K": [150.0],
+   "uij_AA2": [0.0063],
+   "uij_err_AA2": [0.0003]
+  },
+  {
+   "site": "Ca",
+   "position": [0.26043, 0.25, 0.39014],
+   "component": "U13",
+   "temperatures_K": [150.0],
+   "uij_AA2": [-0.00025],
+   "uij_err_AA2": [7e-05]
+  }
+ ]
+}
