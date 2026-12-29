@@ -1,0 +1,22 @@
+summary = """
+Magnesium deuteride (alpha-MgD2, rutile type, tetragonal), stable up to about 600K. The cell is the X-ray value of Zachariasen et al. (1963) for their sample Mg(D0.9H0.1)2, with D at x=0.306 from their neutron diffraction. A neutron study of MgD1.95 (Schimmel et al. 2005) gives a cell 1.2% larger in volume. The uij have the shapes of the PBEsol phonons of MgH2 in phonondb with the mass of D. The VDOS curves were calculated by D. Campi and M. Bernasconi (PBE, density functional perturbation theory).
+
+No measured phonon spectrum, heat capacity, displacements or total cross section of MgD2 was found, so the file is not validated against measurements. The VDOS curves agree with those of phonondb (mean squared displacements at 293K within 8%).
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of MgD2_sg136_MagnesiumDeuteride.ncmat: no measured data of MgD2 was
+# found, so the page compares its phonon spectra with those of a second
+# calculation.
+
+[[datafile]]
+file = "MgD2_sg136_MagnesiumDeuteride_phonondb.ncmat"
+label = "phonondb (PBEsol, MgH2 with the mass of D)"
+reason = "VDOS calculated with phonopy from the PBEsol phonon calculation of MgH2 in phonondb (mp-23710, with Born charges), with the mass of D instead of H, at its relaxed cell, against the PBE calculation by density functional perturbation theory of MgD2_sg136_MagnesiumDeuteride.ncmat. The mean squared displacements at 293 K of the two files are 0.0207 and 0.0224 Aa^2 for D (+8%) and 0.0103 and 0.0106 Aa^2 for Mg (+3%), the mean phonon energies 85.4 and 85.0 meV for D and 29.6 and 29.9 meV for Mg."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum, heat capacity, displacements or total cross section of MgD2 was found. Zachariasen et al. 1963 refined only an overall isotropic temperature factor, B = 2.0(5) Aa^2, at a temperature not stated."

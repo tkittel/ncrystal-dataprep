@@ -24,15 +24,19 @@
 
 # Writes MgD2_sg136_MagnesiumDeuteride.ncmat: structure of Zachariasen et
 # al. (1963, COD 2310994), VDOS curves of the earlier file, and shapes of
-# the displacements (uij) from phonondb (scripts/phonons.py).
+# the displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/MgD2_sg136_MagnesiumDeuteride_phonondb.ncmat with the VDOS curves
+# of phonondb instead, a candidate shown on the validation page.
 
 import json
+import lzma
 
 import NCrystal as NC
 
-from ncdataprep import matutils
+from ncdataprep import matutils, phonons
 
 fn = 'MgD2_sg136_MagnesiumDeuteride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Magnesium deuteride (MgD2, tetragonal, SG-136 / P4_2/mnm)
@@ -89,24 +93,70 @@ Only the shapes are used, the magnitudes of the displacements follow from
 the VDOS curves.
 """
 
+# The paragraph on the VDOS curves of the variant with the curves of
+# phonondb (replacing that of the header and its references):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of MgH2 (mp-23710, with Born charges) in the later version of
+phonondb [2], with the mass of D instead of H, made at its relaxed cell
+(a={a:g}, c={c:g}Aa).
+
+References:
+
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for MgH2 (mp-23710):
+    https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f
+"""
+
+def cell_phonondb():
+    # a and c (Aa) of the unit cell of the phonondb calculation.
+    with lzma.open( matutils.subdir( 'input' )
+                    / 'phonondb_mp-23710_phonopy_params.yaml.xz', 'rt' ) as f:
+        lines = f.read().split( 'unit_cell:' )[1].splitlines()
+    i = next( i for i, t in enumerate( lines ) if 'lattice:' in t )
+    rows = [ [ float( x ) for x in t.split( '[' )[1].split( ']' )[0]
+               .split( ',' ) ] for t in lines[i+1:i+4] ]
+    return rows[0][0], rows[2][2]
+
+def phonondb_header():
+    a, c = cell_phonondb()
+    start = header.index( 'Phonon spectrum calculations' )
+    end = header.index( 'The shapes of the anisotropic' )
+    return ( header[:start]
+             + vdos_phonondb.lstrip( '\n' ).format( a = a, c = c ) + '\n'
+             + header[end:] )
+
 def uij( site ):
     return [ float( f'{x:.4g}' ) + 0.0 for x in site['uij'] ]
 
-def main():
+def composer( text ):
     ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                      .read_text() )['sites']
-    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     c = NC.NCMATComposer()
     c.add_comments( [ '<<disableautotitle>>', '',
-                      *header.strip( '\n' ).split( '\n' ) ] )
+                      *text.strip( '\n' ).split( '\n' ) ] )
     c.set_cellsg( a = 4.5025, b = 4.5025, c = 3.0123, alpha = 90, beta = 90,
                   gamma = 90, spacegroup = 136 )
     c.set_atomsites( [ ( 'D', 0.194, 0.806, 0.5, uij( ph['D'] ) ),
                        ( 'Mg', 0, 0, 0, uij( ph['Mg'] ) ) ] )
+    return c
+
+def main():
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    c = composer( header )
     for di in old.dyninfos:
         c.set_dyninfo_vdos( di.atomData.displayLabel(), di.vdosOrigEgrid(),
                             di.vdosOrigDensity() )
     matutils.write_ncmat( c, fn )
+    c = composer( phonondb_header() )
+    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = curves.read_text().splitlines()[2].split()[3:]
+    for el in ( 'D', 'Mg' ):
+        c.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
+            curves, keys.index( el ) + 1 ) )
+    matutils.write_ncmat( c, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

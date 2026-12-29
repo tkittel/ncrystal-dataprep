@@ -24,17 +24,18 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # Mg-D distances, and VDOS curves (of the file, and from phonondb, also per
-# principal axis of the displacements).
+# principal axis of the displacements). Also the files for ncrystal-datalib:
+# the validation page (no measured data of MgD2 was found) with the phonondb
+# variant.
 
 import json
 import math
 
 import NCrystal as NC
 import numpy as np
+from produce import fn, fn_phonondb
 
-from ncdataprep import matutils, plots
-
-fn = 'MgD2_sg136_MagnesiumDeuteride.ncmat'
+from ncdataprep import compare, matutils, plots
 
 def mgd_distances( a, c, x ):
     # Rutile type, D at 4f (x,x,0): two apical and four equatorial Mg-D.
@@ -146,12 +147,70 @@ def plot_vdos_axes( plt ):
     axs[1].set_xlim( 0, 140 )
     plots.save( fig, 'vdos_axes.svg' )
 
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def msd_at( f, t ):
+    info = NC.createInfo( f'{f};temp={t}K' )
+    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
+
+def mean_energy( f, el ):
+    E, g = compare.full_vdos( f, el )
+    return 1e3 * np.trapezoid( E * g, E ) / np.trapezoid( g, E )
+
+def validation():
+    f = matutils.subdir( 'results' ) / fn
+    fpd = matutils.subdir( 'output' ) / fn_phonondb
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    parts = [ f'{m[el]:.4f} and {mpd[el]:.4f} Aa^2 for {el}'
+              f' ({rel( mpd[el], m[el] )})' for el in ( 'D', 'Mg' ) ]
+    me = [ f'{mean_energy( f, el ):.1f} and {mean_energy( fpd, el ):.1f}'
+           f' meV for {el}' for el in ( 'D', 'Mg' ) ]
+    reason = (
+        'VDOS calculated with phonopy from the PBEsol phonon calculation of'
+        ' MgH2 in phonondb (mp-23710, with Born charges), with the mass of D'
+        ' instead of H, at its relaxed cell, against the PBE calculation by'
+        f' density functional perturbation theory of {fn}. The mean squared'
+        f' displacements at 293 K of the two files are {parts[0]} and'
+        f' {parts[1]}, the mean phonon energies {me[0]} and {me[1]}.' )
+    no_data = (
+        'No measured phonon spectrum, heat capacity, displacements or total'
+        ' cross section of MgD2 was found. Zachariasen et al. 1963 refined'
+        ' only an overall isotropic temperature factor, B = 2.0(5) Aa^2, at'
+        ' a temperature not stated.' )
+    return f'''\
+# Validation of {fn}: no measured data of MgD2 was
+# found, so the page compares its phonon spectra with those of a second
+# calculation.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol, MgH2 with the mass of D)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_data )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: the validation page and the data file with
+    # the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+
 def main():
     plt = plots.plt()
     plot_structures( plt )
     plot_distances( plt )
     plot_vdos( plt )
     plot_vdos_axes( plt )
+    datalib()
 
 if __name__ == '__main__':
     main()

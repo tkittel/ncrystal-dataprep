@@ -61,8 +61,8 @@ MgH2 (COD 4124639) and DFT (mp-23710), while the old one was outside both:
 ![Structures compared](results/plots/structures.svg)
 
 **uij**: no measured anisotropic displacements of MgD2 were found (COD
-2310000 has them only for a label "H" which is not a site, and the full
-text of the 1963 paper was not seen).
+2310000 has them only for a label "H" which is not a site, and the 1963
+paper refined only an overall isotropic B).
 They are calculated (`scripts/phonons.py`) with phonopy from the PBEsol
 phonons of MgH2 (mp-23710) in phonondb, with the mass of D, at 293K, on
 an odd Gamma-centred mesh of 19x19x27 (no imaginary modes). The phonondb
@@ -111,11 +111,21 @@ none either. Total cross sections of MgH2 at 20 and 293K were
 measured at ISIS (VESUVIO) by J. R. Granada et al., "Development of
 neutron scattering kernels for cold neutron reflector materials",
 https://arxiv.org/abs/2103.09145 (for MgH2_sg136_MagnesiumHydride).
+Nor were measured phonon spectra, heat capacities or displacements of MgD2:
+Zachariasen et al. (1963) refined only an overall isotropic temperature
+factor, B = 2.0(5) Aa^2, at a temperature not stated, and Schimmel et al.
+(2005) studied Nb catalysed nanostructured MgD2 in situ at 320C.
+
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): a validation page with the phonon spectra of the file
+and, as an extra data file,
+`output/MgD2_sg136_MagnesiumDeuteride_phonondb.ncmat` (the VDOS curves of
+phonondb with the mass of D, written by `scripts/produce.py`), and the
+summary of `results/summary.md`.
 
 ## Open issues
 
 - Measured total cross sections of MgD2 (none known).
-- The full text of Zachariasen et al. (1963), for their displacements.
 
 ## References
 
