@@ -1,0 +1,19 @@
+{
+ "id": "furukawa1970_be3n2_entropy",
+ "reference": {
+  "authors": ["G.T.Furukawa", "M.L.Reilly"],
+  "title": "Heat capacity and thermodynamic properties of alpha-beryllium nitride, Be3N2, from 20 to 315 K",
+  "publication": "Journal of Research of the National Bureau of Standards A 74 (1970) 617-629",
+  "year": 1970,
+  "doi": "10.6028/jres.074A.049"
+ },
+ "origin": "Entropy (integral of Cp/T, extrapolated below 20 K with a Debye function) of alpha-Be3N2 per mol of Be3N2, from 20 to 315 K, from Table 4 of the publication: adiabatic calorimetry of a powder of 96.23 wt% Be3N2, 3.73 wt% BeO and 0.04 wt% Be (from the chemical analyses, a water analysis set aside), corrected for the BeO and Be, smoothed. Estimated uncertainty 1% below 100 K and 0.5% above. Rows below 20 K (extrapolated) left out.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0, 155.0, 160.0, 165.0, 170.0, 175.0, 180.0, 185.0, 190.0, 195.0, 200.0, 205.0, 210.0, 215.0, 220.0, 225.0, 230.0, 235.0, 240.0, 245.0, 250.0, 255.0, 260.0, 265.0, 270.0, 273.15, 275.0, 280.0, 285.0, 290.0, 295.0, 298.15, 300.0, 305.0, 310.0, 315.0],
+   "s_J_per_K_mol": [0.0148, 0.0289, 0.0497, 0.0782, 0.116, 0.163, 0.223, 0.296, 0.385, 0.492, 0.62, 0.771, 0.947, 1.15, 1.382, 1.645, 1.94, 2.267, 2.628, 3.023, 3.452, 3.915, 4.411, 4.941, 5.503, 6.098, 6.724, 7.38, 8.066, 8.78, 9.522, 10.29, 11.083, 11.9, 12.74, 13.601, 14.483, 15.383, 16.302, 17.238, 18.189, 19.155, 20.135, 21.128, 22.133, 23.148, 24.174, 25.209, 26.253, 27.304, 28.363, 29.033, 29.427, 30.497, 31.572, 32.652, 33.735, 34.419, 34.821, 35.91, 37.002, 38.095]
+  }
+ ]
+}

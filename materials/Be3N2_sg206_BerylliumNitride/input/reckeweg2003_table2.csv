@@ -1,0 +1,11 @@
+# O. Reckeweg, C. Lind, A. Simon and F. J. DiSalvo, Z. Naturforsch. B 58
+# (2003) 159, https://doi.org/10.1515/znb-2003-0124, Table 2 (journal page
+# 161): atomic positions and isotropic displacement factors of alpha-Be3N2,
+# X-ray powder (Cu K-alpha1) Rietveld refinement at 293(2) K, a = 814.518(6)
+# pm (Table 1), Ia-3. constrained = yes: Uiso of N1 and N2 constrained to
+# each other (footnote of the table). Independent transcription from the page
+# images. The _err columns are uncertainties in units of the last digit.
+atom,wyckoff,x,x_err,y,y_err,z,z_err,uiso_pm2,uiso_err_pm2,constrained
+Be,48e,0.3865,11,0.1465,10,0.3758,15,156,10,no
+N1,24d,0.9784,4,0,,1/4,,114,11,yes
+N2,8b,1/4,,1/4,,1/4,,114,11,yes

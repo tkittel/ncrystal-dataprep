@@ -1,0 +1,99 @@
+{
+ "Be3N2_sg206_BerylliumNitride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_7222775.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Reckeweg et al. 2003, X-ray powder at 293K, the structure of the data file",
+  "origin": "Crystallography Open Database entry 7222775",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7222775.html"
+ },
+ "exfor_11150004.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Melkonian 1949, N2 gas",
+  "origin": "EXFOR subentry 11150004",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/111/11150.json"
+ },
+ "exfor_13728002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Harvey et al. 1991, N2 gas",
+  "origin": "EXFOR subentry 13728002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13728.json"
+ },
+ "exfor_13733002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Harvey et al., Be metal",
+  "origin": "EXFOR subentry 13733002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13733.json"
+ },
+ "furukawa1970_table4.csv": {
+  "doi": "10.6028/jres.074A.049",
+  "note": "values transcribed from Table 4",
+  "origin": "G. T. Furukawa and M. L. Reilly, J. Res. Natl. Bur. Stand. 74A (1970) 617",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.6028/jres.074A.049"
+ },
+ "janaf_Be-061.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Be3N2 (cr), alpha phase",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Be-061.txt"
+ },
+ "mp-18337.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-18337",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-18337"
+ },
+ "mp-18337_born.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "Born effective charges and dielectric tensor (epsilon_static of the phonon document, used as the electronic one) of the pheasy calculation",
+  "origin": "Materials Project phonons of mp-18337",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-18337"
+ },
+ "mp-18337_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, VDOS candidate",
+  "origin": "Materials Project phonons of mp-18337",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-18337"
+ },
+ "phonondb_mp-18337_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/0d487846-2d76-4a7e-8dfa-a44dac59b913",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-18337",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/0d487846-2d76-4a7e-8dfa-a44dac59b913"
+ },
+ "reckeweg2003_table2.csv": {
+  "doi": "10.1515/znb-2003-0124",
+  "note": "values transcribed from Table 2",
+  "origin": "O. Reckeweg, C. Lind, A. Simon and F. J. DiSalvo, Z. Naturforsch. B 58 (2003) 159",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1515/znb-2003-0124"
+ }
+}

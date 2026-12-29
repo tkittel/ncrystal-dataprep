@@ -1,0 +1,3 @@
+stdlib = [ "Be3N2_sg206_BerylliumNitride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
