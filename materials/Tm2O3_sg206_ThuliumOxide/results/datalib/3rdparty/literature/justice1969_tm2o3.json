@@ -1,0 +1,19 @@
+{
+ "id": "justice1969_tm2o3",
+ "reference": {
+  "authors": ["B.H.Justice", "E.F.Westrum", "E.Chang", "R.Radebaugh"],
+  "title": "Thermophysical properties of the lanthanide oxides. IV. Heat capacities and thermodynamic properties of thulium(III) and lutetium(III) oxides. Electronic energy levels of several lanthanide(III) ions",
+  "publication": "The Journal of Physical Chemistry 73 (1969) 333",
+  "year": 1969,
+  "doi": "10.1021/j100722a010"
+ },
+ "origin": "Heat capacity Cp of Tm2O3 per mol of Tm2O3, from 10 to 350 K, measured by adiabatic calorimetry on a sample of purity above 99.97%, as smoothed in Table II of the publication, converted from cal/(K mol) with 1 cal = 4.184 J. It includes the contribution of the crystal-field levels of Tm3+, which is not in the phonon spectra.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 273.15, 280, 290, 298.15, 300, 310, 320, 330, 340, 350],
+   "cp_J_per_K_mol": [3.364, 6.192, 8.268, 10.52, 13.09, 15.94, 18.89, 21.87, 24.86, 27.86, 30.84, 36.73, 42.48, 48.1, 53.59, 58.96, 64.19, 69.24, 74.07, 78.63, 82.89, 86.82, 90.46, 93.81, 96.9, 99.75, 102.4, 104.9, 107.1, 109.2, 111.0, 112.7, 113.2, 114.2, 115.6, 116.7, 116.9, 118.2, 119.3, 120.3, 121.2, 122.0]
+  }
+ ]
+}

@@ -197,8 +197,16 @@ NCrystal). The header says so.
 
 ![Cross sections](results/plots/xs.svg)
 
-Validation data for ncrystal-datalib: the phonondb VDOS curves
-(`results/datalib/`).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): a plot of the heat capacity against the lattice part
+estimated by Justice et al. 1969 (5 to 300K, where Cp exceeds the Cv of
+both candidates by more than they differ), with the measured Cp of Table II
+(with the crystal-field part) on request, and of the phonon spectra, with
+the phonondb variant (`output/Tm2O3_sg206_ThuliumOxide_phonondb.ncmat`) as
+an extra data file, and the summary of `results/summary.md`. No entropy
+plot: the measured entropy includes the crystal-field part. Below 25K both
+candidates fall far below the lattice part (-47% and -63% at 10K), as do
+those of Lu2O3 against its measured Cp.
 
 ## Open issues
 

@@ -28,20 +28,21 @@
 # measurements (and the lattice part of Cp estimated by Justice et al. 1969),
 # total cross sections of the old and new file, and measured total cross
 # sections of Tm against the 1/v absorption. Also a check of the uij
-# orientation with independent structure factors, and the validation data for
-# ncrystal-datalib.
+# orientation with independent structure factors, and the files for
+# ncrystal-datalib: validation plots, the heat capacity and its lattice part
+# of Justice et al. 1969 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
+from produce import fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
 fn = 'Tm2O3_sg206_ThuliumOxide.ncmat'
 el = 'Tm'
 mpid = 1767
-uuid = '28c01bc3-718c-42a2-ab7a-5a2e7cac943b'
 old_src = 'COD 1520870 (Blanusa et al. 2000)'
 cifs = ( ( 'mp-1767 (DFT)',
            'mp-1767.cif', '--' ), )
@@ -86,7 +87,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def dyn():
     # VDOS candidates (label, data file): the curves of the old file, kept in
@@ -94,7 +95,7 @@ def dyn():
     return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
                matutils.subdir( 'results' ) / fn ),
              ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -389,16 +390,185 @@ def plot_absorption( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'absorption.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in ( el, 'O' ) ] )
+# Files for ncrystal-datalib (the validation page of the data file).
+
+formula = f'{el}2O3'
+# The lattice heat capacities of Justice et al. 1969 shown (oxide,
+# temperatures, values), and what the comment says of them.
+lattice_sets = ( ( formula, lattice_T, justice_lattice ), )
+lattice_text = (
+    f'Lattice part of the heat capacity of {formula} estimated by Justice et'
+    ' al. 1969, interpolated linearly in atomic number between the Cp'
+    f' measured for Gd2O3 and Lu2O3, as the measured Cp of {formula} also'
+    f' has the part of the crystal-field levels of {el}3+, which the phonon'
+    ' spectra lack.' )
+lattice_vs = 'it'
+justice_ref = { 'authors' : [ 'B.H.Justice', 'E.F.Westrum', 'E.Chang',
+                              'R.Radebaugh' ],
+                'title' : 'Thermophysical properties of the lanthanide'
+                ' oxides. IV. Heat capacities and thermodynamic properties of'
+                ' thulium(III) and lutetium(III) oxides. Electronic energy'
+                ' levels of several lanthanide(III) ions',
+                'publication' : 'The Journal of Physical Chemistry 73 (1969)'
+                ' 333', 'year' : 1969, 'doi' : '10.1021/j100722a010' }
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def cv_vs( T, cp_cal ):
+    # Cv / Cp - 1 of the data file and of the phonondb variant at the
+    # temperatures T, against Cp in cal/(K mol of Ln2O3).
+    cp = CAL * np.asarray( cp_cal )
+    return [ thermo( f, T )[0] / cp - 1 for _, f in dyn() ]
+
+def cp_end( T, r ):
+    # Where heat capacity plots end: the first temperature of the data from
+    # 298.15 K on, from which on Cp exceeds the harmonic Cv of both data files
+    # by more than they differ, and at least 300 K.
+    ok = np.minimum( -r[0], -r[1] ) > np.abs( r[0] - r[1] )
+    for i in np.flatnonzero( np.asarray( T ) >= 298.15 ):
+        if ok[i:].all():
+            return max( 300.0, T[i] )
+    raise SystemExit( 'Cp does not exceed Cv by more than the candidates'
+                      ' differ' )
+
+def at( T, r, temps, fmt = spct ):
+    # Values of r at the temperatures temps (of T), as percentages.
+    v = [ fmt( r[list( T ).index( t )] ) for t in temps ]
+    return ' and '.join( [ ', '.join( v[:-1] ), v[-1] ] if v[:-1] else v )
+
+def thermo_texts():
+    # Comment of the heat capacity plot, its end, and the numbers for the
+    # reason of the phonondb variant.
+    T = list( ref_cp[0] )
+    r = cv_vs( T, ref_cp[1] )
+    tend = cp_end( T, r )
+    temps = ( 25, 50, 100, 300 )
+    s = thermo( dyn()[0][1], [ 298.15 ] )[1][0]
+    comment = (
+        f'{lattice_text} The harmonic Cv of {fn} is'
+        f' {at( T, r[0], temps )} from {lattice_vs} at 25, 50, 100 and 300 K,'
+        f' that of phonondb {at( T, r[1], temps )}. At 10 K they are'
+        f' {at( T, r[0], [ 10 ], pct )} and {at( T, r[1], [ 10 ], pct )}'
+        f' below {lattice_vs}. From'
+        f' {tend:g} K on, Cp exceeds the harmonic Cv of both by more than'
+        ' they differ (by thermal expansion and anharmonicity), so the plot'
+        ' ends there. No entropy is shown: the measured entropy of'
+        f' {formula} at 298.15 K, {konings_s298:g} J/(K mol) (Konings et al.'
+        ' 2014), includes that of the crystal-field levels, while the'
+        f' harmonic entropy of {fn} is {s:.1f} J/(K mol).' )
+    i = T.index( 25 )
+    return comment, tend, ( r[1][i], r[0][i] )
+
+def validation():
+    no_vdos = ( f'No measured phonon spectrum of {formula} is among the data'
+                ' used.' )
+    cp_comment, tend, ( c25pd, c25 ) = thermo_texts()
+    i10, i300 = justice_T.index( 10 ), justice_T.index( 300 )
+    cf = justice_tm_cp[i300] / justice_lattice[lattice_T.index( 300 )] - 1
+    cp_comment += (
+        f' The measured Cp of {formula} (Justice et al. 1969, shown on'
+        ' request) includes the crystal-field levels:'
+        f' {CAL * justice_tm_cp[i10]:.2f} J/(K mol) at 10 K, and'
+        f' {pct( cf )}'
+        ' above the lattice part at 300 K.' )
+    msd_f, msd_pd = ( review.msd_at( f, 293 ) for _, f in dyn() )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        f' phonondb (mp-{mpid}, no Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic Cv is {pct( c25pd )} below the'
+        f' lattice part of Cp of {formula} estimated from Justice et al. 1969'
+        f' at 25 K ({fn}: {pct( c25 )}). Its mean squared displacements at'
+        f' 293 K are {msd_pd[el]:.5f} ({el}) and {msd_pd["O"]:.5f} Aa^2 (O),'
+        f' against {msd_f[el]:.5f} and {msd_f["O"]:.5f} Aa^2 of {fn}. No'
+        f' measured displacements of {formula} are among the data used.' )
+    lo = formula.lower()
+    cp_data = ''.join( f'''\
+[[plot.data]]
+literature = "justice1969_{name.lower()}_lattice"
+divide_by = 5
+gamma = [0, 0]
+note = "lattice part of {name}, interpolated"
+
+''' for name, _, _ in lattice_sets )
+    return f'''\
+# Validation of {fn} against the lattice heat capacity
+# of Justice et al. 1969, and its measured heat capacity.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {tend:g}
+
+{cp_data}[[plot.data]]
+literature = "justice1969_{lo}"
+divide_by = 5
+gamma = [0, 0]
+note = "with the crystal-field part"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def export_lattice_cp( name, T, values ):
+    # The lattice part of Cp of Justice et al. 1969 (Table IV) of the oxide
+    # name, in J/(K mol).
+    compare.export_literature(
+        f'justice1969_{name.lower()}_lattice', justice_ref,
+        f'Lattice part of the heat capacity of {name} per mol of {name},'
+        ' from 5 to 350 K, from Table IV of the publication, converted from'
+        ' cal/(K mol) with 1 cal = 4.184 J. Not a measurement of'
+        f' {name}: an estimate interpolated linearly in atomic number'
+        ' between the heat capacities measured for Gd2O3 and Lu2O3, which'
+        ' have no crystal-field contribution, so shown as calculated. At 5'
+        f' K the value, {values[0]:g} cal/(K mol), has two significant'
+        ' digits.',
+        'heat_capacity', [ { 'temperatures_K' : list( T ),
+                             'cp_J_per_K_mol' : [ float( f'{CAL * c:.4g}' )
+                                                  for c in values ] } ],
+        calculated = True )
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the lattice heat
+    # capacity of Justice et al. 1969, the displacements of Maslen et al.
+    # 1996, and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    for name, T, values in lattice_sets:
+        export_lattice_cp( name, T, values )
+    compare.export_literature(
+        f'justice1969_{formula.lower()}', justice_ref, 'Heat capacity Cp of'
+        f' {formula} per mol of {formula}, from 10 to 350 K, measured by'
+        ' adiabatic calorimetry on a sample of purity above 99.97%, as'
+        ' smoothed in Table II of the publication, converted from cal/(K mol)'
+        ' with 1 cal = 4.184 J. It includes the contribution of the'
+        f' crystal-field levels of {el}3+, which is not in the phonon'
+        ' spectra.', 'heat_capacity',
+        [ { 'temperatures_K' : list( justice_T ),
+            'cp_J_per_K_mol' : [ float( f'{CAL * c:.4g}' )
+                                 for c in justice_tm_cp ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -432,7 +602,7 @@ def main():
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':
