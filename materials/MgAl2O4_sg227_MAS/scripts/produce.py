@@ -26,8 +26,9 @@
 # Writes MgAl2O4_sg227_MAS.ncmat: structure of Ishii et al. (1982, COD
 # 9005767) with its representative positions, VDOS curves of the earlier
 # file, and shapes of the displacements (uij) of Al and O from phonondb
-# (scripts/phonons.py). Also output/ with the VDOS curves of phonondb
-# instead, for comparisons only.
+# (scripts/phonons.py). Also output/MgAl2O4_sg227_MAS_phonondb.ncmat with
+# the VDOS curves of the later phonondb entry instead, a candidate shown on
+# the validation page.
 
 import json
 
@@ -37,6 +38,7 @@ from phonons import a, sites
 from ncdataprep import matutils, phonons
 
 fn = 'MgAl2O4_sg227_MAS.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Magnesium aluminate spinel (MgAl2O4, MAS, cubic, SG-227 / Fd-3m)
@@ -84,6 +86,22 @@ the magnitudes of the displacements follow from the VDOS curves. The Mg
 site is cubic (-43m), so its displacements are isotropic (no uij).
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-3536 (without Born charges) in the later version of
+phonondb [2], made at its relaxed cell.
+"""
+
+def phonondb_header():
+    start = header.index( 'The VDOS curves were calculated' )
+    refs = header.index( 'References:' )
+    oclimax = header.index( ' [3]:' )
+    end = header.index( '\n\n', oclimax )
+    return ( header[:start] + vdos_phonondb.lstrip( '\n' ) + '\n'
+             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
              for u in site['uij'] ]
@@ -111,14 +129,13 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header() )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Mg', 'Al', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

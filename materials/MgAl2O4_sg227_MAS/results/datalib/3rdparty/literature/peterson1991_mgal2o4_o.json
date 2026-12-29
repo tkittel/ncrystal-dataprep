@@ -1,0 +1,19 @@
+{
+ "id": "peterson1991_mgal2o4_o",
+ "reference": {
+  "authors": ["R.C.Peterson", "G.A.Lager", "R.L.Hitterman"],
+  "title": "A time-of-flight neutron powder diffraction study of MgAl2O4 at temperatures up to 1273 K",
+  "publication": "American Mineralogist 76 (1991) 1455-1458",
+  "year": 1991,
+  "url": "http://www.minsocam.org/ammin/AM76/AM76_1455.pdf"
+ },
+ "origin": "Mean squared displacement (Uiso) of O in MgAl2O4 from the Rietveld refinement of time-of-flight neutron powder diffraction on spinel (sample W) at 293 K, with inversion 0.32 (occupancy of the tetrahedral site Mg 0.68, Al 0.32), as given in COD entry 9001364 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00671]
+  }
+ ]
+}

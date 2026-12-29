@@ -1,0 +1,19 @@
+{
+ "id": "carbonin2002_mgal2o4_mg",
+ "reference": {
+  "authors": ["S.Carbonin", "F.Martignago", "G.Menegazzo", "A.Dal Negro"],
+  "title": "X-ray single-crystal study of spinels: in situ heating",
+  "publication": "Physics and Chemistry of Minerals 29 (2002) 503-514",
+  "year": 2002,
+  "doi": "10.1007/s00269-002-0262-6"
+ },
+ "origin": "Mean squared displacement (Uiso) of the tetrahedral site (8a, mostly Mg) in MgAl2O4 from X-ray diffraction on a single crystal of synthetic spinel at 298 K (the first step of a heating run), with inversion 0.24 (occupancy of the tetrahedral site Mg 0.757, Al 0.243), as given in COD entry 9007115 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "msd_AA2": [0.0049]
+  }
+ ]
+}

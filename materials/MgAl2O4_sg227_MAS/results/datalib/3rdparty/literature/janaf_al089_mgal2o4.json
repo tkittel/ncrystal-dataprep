@@ -1,0 +1,20 @@
+{
+ "id": "janaf_al089_mgal2o4",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Al-089 (magnesium aluminum oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline MgAl2O4 per mol of MgAl2O4, from 100 to 1000 K, from table Al-089 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "cp_J_per_K_mol": [22.669, 78.069, 116.198, 116.533, 137.988, 149.829, 157.887, 164.155, 169.473, 174.238, 178.657]
+  }
+ ]
+}

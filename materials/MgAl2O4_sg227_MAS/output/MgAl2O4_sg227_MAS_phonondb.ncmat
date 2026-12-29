@@ -1,6 +1,45 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Magnesium aluminate spinel (MgAl2O4, MAS, cubic, SG-227 / Fd-3m)
+#
+# Under usual conditions this phase exists from 0 to 2408K.
+#
+# Structure converted from:
+#
+#    "Structure and lattice vibrations of Mg-Al spinel solid solution"
+#    Ishii, M., Hiraishi, J. and Yamanaka, T. [Physics and Chemistry of
+#    Minerals 8, 1982]
+#    DOI: https://dx.doi.org/10.1007/BF00309015
+#    Crystallography Open Database entry 9005767
+#    https://www.crystallography.net/cod/9005767.html
+#
+# That entry is the stoichiometric sample (MgO.Al2O3) of the study, with Mg
+# on the tetrahedral and Al on the octahedral sites (normal spinel). Spinel
+# crystals usually have some Mg and Al exchanged (inversion), which is not
+# included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have the
+# same cell and O position, but Bragg cross sections 2-3% different.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-3536
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-3536 (without Born charges) in the later version of
+# phonondb [2], made at its relaxed cell.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for MgAl2O4 (mp-3536) of its version of 2018-04-17. A later version
+#       is at:
+#     https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+#
+# The shapes of the anisotropic displacements (uij) of Al and O were
+# calculated with Phonopy for 293K, from the PBEsol phonon calculation of
+# mp-3536 in the later version of phonondb [2]. Only the shapes are used,
+# the magnitudes of the displacements follow from the VDOS curves. The Mg
+# site is cubic (-43m), so its displacements are isotropic (no uij).
 #
 @CELL
   cubic 8.0806

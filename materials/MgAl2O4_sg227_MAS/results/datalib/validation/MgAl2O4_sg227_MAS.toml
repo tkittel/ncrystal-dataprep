@@ -1,0 +1,82 @@
+summary = """
+Magnesium aluminate spinel (MgAl2O4, cubic), stable up to its melting point at 2408K. The structure is the X-ray refinement of Ishii et al. (1982) of MgAl2O4, with Mg on the tetrahedral and Al on the octahedral sites (normal spinel). Real crystals usually have some Mg and Al exchanged (inversion 0.24 and 0.32 in two refinements), which changes Bragg cross sections by 2 to 3% and is not included. The Mg site is cubic, the anisotropic displacements of Al and O have the shapes of the PBEsol phonons of phonondb (mp-3536). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+
+The harmonic heat capacity is 10.8% above Cp of NIST-JANAF at 100K and 1.1% at 298.15K (too soft). The later phonondb calculation gives 8.3% and 0.8%, and mean squared displacements 6 to 8% smaller. Against the Uiso of the two inverted crystals, those at 293K are 27 to 59% lower for Al and 35 to 45% lower for O, and between them for Mg. No measured total cross sections were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of MgAl2O4_sg227_MAS.ncmat against the heat capacity of
+# NIST-JANAF and the displacements of two refinements of inverted spinels.
+
+[[datafile]]
+file = "MgAl2O4_sg227_MAS_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-3536, without Born charges) from which the curves of MgAl2O4_sg227_MAS.ncmat were made. Its harmonic heat capacity is 8.3% above the Cp of NIST-JANAF at 100 K and 0.8% at 298.15 K (MgAl2O4_sg227_MAS.ncmat: 10.8% and 1.1%). Its mean squared displacements at 293 K are 0.00436 (Mg), 0.00342 (Al), 0.00404 (O) Aa^2, -8%, -6%, -7% from those of MgAl2O4_sg227_MAS.ncmat."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table Al-089 (an evaluation of calorimetry). The harmonic Cv of MgAl2O4_sg227_MAS.ncmat is 10.8%, 3.8% and 1.1% above Cp at 100, 200 and 298.15 K, that of phonondb 8.3%, 3.1% and 0.8%: both are a little too soft there, as the harmonic Cv should stay below Cp. Above 480 K Cv falls below Cp, which exceeds the harmonic Cv by thermal expansion and anharmonicity, and the two differ by at most 0.1% up to 1000 K, so the plot ends at 500 K. No entropy is shown: that of NIST-JANAF includes 8.075 J/(K mol) at 0 K (cation disorder), which phonon spectra do not have."
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "janaf_al089_mgal2o4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Mg"
+cfg = [""]
+comment = "Uiso of the tetrahedral site (8a) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0049 and COD 9001364 0.0030 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0047 Aa^2 at 293 K (-4% and +55%), phonondb 0.0044 Aa^2 (-11% and +43%)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "carbonin2002_mgal2o4_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "peterson1991_mgal2o4_mg"
+element = "Mg"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Al"
+cfg = [""]
+comment = "Uiso of the octahedral site (16d) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0050 and COD 9001364 0.0089 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0037 Aa^2 at 293 K (-27% and -59%), phonondb 0.0034 Aa^2 (-32% and -61%)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "carbonin2002_mgal2o4_al"
+element = "Al"
+
+[[plot.data]]
+literature = "peterson1991_mgal2o4_al"
+element = "Al"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Uiso of the O site in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0079 and COD 9001364 0.0067 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0043 Aa^2 at 293 K (-45% and -35%), phonondb 0.0040 Aa^2 (-49% and -40%)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "carbonin2002_mgal2o4_o"
+element = "O"
+
+[[plot.data]]
+literature = "peterson1991_mgal2o4_o"
+element = "O"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of MgAl2O4 was found."

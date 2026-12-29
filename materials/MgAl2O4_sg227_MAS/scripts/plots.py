@@ -28,14 +28,15 @@
 # Materials Project), msd against the measured displacements, heat capacity
 # against NIST-JANAF, and total cross sections of the old and new file.
 # Also a check of the uij orientation with independent structure factors,
-# and the validation data for ncrystal-datalib.
+# and the files for ncrystal-datalib: validation plots, the data of
+# NIST-JANAF and of two refinements, and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 from phonons import a
-from produce import fn, site_list
+from produce import fn, fn_phonondb, site_list
 
 from ncdataprep import compare, matutils, plots
 
@@ -44,18 +45,42 @@ uuid = '3ea18722-a4c2-4189-a560-cef0d58f4d0f'
 janaf_table = 'Al-089'
 elements = ( 'Mg', 'Al', 'O' )
 fractions = { 'Mg' : 1 / 7, 'Al' : 2 / 7, 'O' : 4 / 7 }
-# Uiso (Aa^2) of the tetrahedral (mostly Mg), octahedral (mostly Al) and O
-# sites of Carbonin et al. 2002 (X-ray, 298K, inversion 0.24) and Peterson
-# et al. 1991 (neutron, 293K, inversion 0.32):
-measured = { 'COD 9007115' : { 'Mg' : 0.0049, 'Al' : 0.0050, 'O' : 0.0079 },
-             'COD 9001364' : { 'Mg' : 0.00304, 'Al' : 0.00887,
-                               'O' : 0.00671 } }
+# CIF files with the Uiso of the tetrahedral (mostly Mg), octahedral (mostly
+# Al) and O sites of Carbonin et al. 2002 (X-ray, single crystal, 298K,
+# inversion 0.24) and Peterson et al. 1991 (neutron, powder, 293K, inversion
+# 0.32), and their temperatures (K):
+refinements = { 'cod_9007115.cif' : 298.15, 'cod_9001364.cif' : 293.0 }
+
+def cif_uiso( name ):
+    # {element: Uiso (Aa^2)} of a CIF file in input/: of the tetrahedral site
+    # (8a) for Mg, of the octahedral site (16d) for Al, and of O, checked to
+    # be the same for both elements on a site of mixed occupancy.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    i = lines.index( '_atom_site_label' )
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( '_atom_site_' ) )
+        i += 1
+    rows = []
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        rows.append( dict( zip( cols, lines[i].split(), strict = True ) ) )
+        i += 1
+    def site( x ):
+        u = { r['U_iso_or_equiv'] for r in rows if r['fract_x'] == x }
+        assert len( u ) == 1
+        return float( u.pop() )
+    o = [ float( r['U_iso_or_equiv'] ) for r in rows if r['label'] == 'O' ]
+    return { 'Mg' : site( '0.12500' ), 'Al' : site( '0.50000' ),
+             'O' : o[0] }
+
+measured = { 'COD ' + n.removeprefix( 'cod_' ).removesuffix( '.cif' ) :
+             cif_uiso( n ) for n in refinements }
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -198,7 +223,7 @@ def plot_msd( plt ):
                  label = 'phonondb (phonopy)' )
         for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
                                    strict = True ):
-            ax.plot( [ 293 ], [ d[e] ], mk, ms = 4, label = f'{lbl} (Ueq)' )
+            ax.plot( [ 293 ], [ d[e] ], mk, ms = 4, label = f'{lbl} (Uiso)' )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1500 )
@@ -235,17 +260,178 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 7, formula = 'MgAl2O4' )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def rel( x, y ):
+    # x against y, as a signed percentage.
+    v = round( 100 * ( x / y - 1 ) )
+    return f'{v:+d}%' if v else '0%'
+
+def cv_numbers():
+    # Temperatures of NIST-JANAF (from 100 K) and Cv/Cp-1 of the data file
+    # and of the phonondb variant there (per mol of atoms).
+    T, cp, _ = compare.janaf( janaf_table, tmin = 100 )
+    return T, [ compare.cv_file( f, T ) / ( cp / 7 ) - 1
+                for _, f in files()[1:] ]
+
+def crossing( T, d ):
+    # The temperature where Cv/Cp-1 (d) first changes from positive to
+    # negative, interpolated linearly.
+    i = int( np.argmax( d < 0 ) )
+    return T[i - 1] + ( T[i] - T[i - 1] ) * d[i - 1] / ( d[i - 1] - d[i] )
+
+def validation():
+    T, ( c, cpd ) = cv_numbers()
+    at = { t : int( np.argmin( abs( T - t ) ) ) for t in ( 100, 200, 298.15,
+                                                          500 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    t0 = crossing( T, c )
+    sel = ( t0 < T ) & ( T <= 1000 )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-3536, without Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic heat capacity is'
+        f' {pct( cpd[at[100]] )} above the Cp of NIST-JANAF at 100 K and'
+        f' {pct( cpd[at[298.15]] )} at 298.15 K ({fn}: {pct( c[at[100]] )}'
+        f' and {pct( c[at[298.15]] )}). Its mean squared displacements at'
+        ' 293 K are ' + ', '.join( f'{mpd[e]:.5f} ({e})' for e in elements )
+        + ' Aa^2, ' + ', '.join( rel( mpd[e], m[e] ) for e in elements )
+        + f' from those of {fn}.' )
+    cp_comment = (
+        'NIST-JANAF table Al-089 (an evaluation of calorimetry). The harmonic'
+        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
+        f' {pct( c[at[298.15]] )} above Cp at 100, 200 and 298.15 K, that of'
+        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
+        f' {pct( cpd[at[298.15]] )}: both are a little too soft there, as'
+        f' the harmonic Cv should stay below Cp. Above {t0:.0f} K Cv falls'
+        ' below Cp, which exceeds the harmonic Cv by thermal expansion and'
+        ' anharmonicity, and the two differ by at most'
+        f' {pct( abs( c[sel] - cpd[sel] ).max() )} up to 1000 K, so the plot'
+        ' ends at 500 K. No entropy is shown: that of NIST-JANAF includes'
+        ' 8.075 J/(K mol) at 0 K (cation disorder), which phonon spectra do'
+        ' not have.' )
+    def meas( e ):
+        return ' and '.join( f'{n} {d[e]:.4f}' for n, d in measured.items() )
+    site = { 'Mg' : 'tetrahedral site (8a)', 'Al' : 'octahedral site (16d)',
+             'O' : 'O site' }
+    msd_comment = { e : (
+        f'Uiso of the {site[e]} in two refinements of spinels with some Mg'
+        ' and Al exchanged (inversion 0.24 and 0.32), so with mixed'
+        ' occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115,'
+        ' X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD'
+        ' 9001364, neutron time-of-flight, powder, 293 K), uncertainties not'
+        f' in the CIF files: {meas( e )} Aa^2. {fn} gives {m[e]:.4f} Aa^2 at'
+        f' 293 K (' + ' and '.join( rel( m[e], d[e] )
+                                    for d in measured.values() )
+        + f'), phonondb {mpd[e]:.4f} Aa^2 (' + ' and '.join(
+            rel( mpd[e], d[e] ) for d in measured.values() ) + ').' )
+        for e in elements }
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "carbonin2002_mgal2o4_{e.lower()}"
+element = "{e}"
+
+[[plot.data]]
+literature = "peterson1991_mgal2o4_{e.lower()}"
+element = "{e}"
+
+''' for e in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity of
+# NIST-JANAF and the displacements of two refinements of inverted spinels.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "janaf_al089_mgal2o4"
+divide_by = 7
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of MgAl2O4 was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and of two refinements, and the data file with the phonon spectra of
+    # phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table Al-089 (magnesium'
+             ' aluminum oxide)', 'publication' : 'Journal of Physical and'
+             ' Chemical Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, _ = compare.janaf( janaf_table, tmin = 100 )
+    sel = T <= 1000
+    compare.export_literature(
+        'janaf_al089_mgal2o4', jref, 'Heat capacity Cp of crystalline'
+        f' MgAl2O4 per mol of MgAl2O4, from 100 to {T[sel][-1]:g} K, from'
+        ' table Al-089 of NIST-JANAF. An evaluation of calorimetry, so shown'
+        ' as calculated.', 'heat_capacity',
+        [ { 'temperatures_K' : T[sel].tolist(),
+            'cp_J_per_K_mol' : cp[sel].tolist() } ], calculated = True )
+    refs = {
+        'cod_9007115.cif' : ( 'carbonin2002_mgal2o4', {
+            'authors' : [ 'S.Carbonin', 'F.Martignago', 'G.Menegazzo',
+                          'A.Dal Negro' ], 'title' : 'X-ray single-crystal'
+            ' study of spinels: in situ heating', 'publication' : 'Physics'
+            ' and Chemistry of Minerals 29 (2002) 503-514', 'year' : 2002,
+            'doi' : '10.1007/s00269-002-0262-6' },
+            ' from X-ray diffraction on a single crystal of synthetic spinel'
+            ' at 298 K (the first step of a heating run), with inversion 0.24'
+            ' (occupancy of the tetrahedral site Mg 0.757, Al 0.243), as'
+            ' given in COD entry 9007115 (without uncertainties).' ),
+        'cod_9001364.cif' : ( 'peterson1991_mgal2o4', {
+            'authors' : [ 'R.C.Peterson', 'G.A.Lager', 'R.L.Hitterman' ],
+            'title' : 'A time-of-flight neutron powder diffraction study of'
+            ' MgAl2O4 at temperatures up to 1273 K', 'publication' :
+            'American Mineralogist 76 (1991) 1455-1458', 'year' : 1991,
+            'url' : 'http://www.minsocam.org/ammin/AM76/AM76_1455.pdf' },
+            ' from the Rietveld refinement of time-of-flight neutron powder'
+            ' diffraction on spinel (sample W) at 293 K, with inversion 0.32'
+            ' (occupancy of the tetrahedral site Mg 0.68, Al 0.32), as given'
+            ' in COD entry 9001364 (without uncertainties).' ) }
+    what = { 'Mg' : 'the tetrahedral site (8a, mostly Mg)',
+             'Al' : 'the octahedral site (16d, mostly Al)', 'O' : 'O' }
+    for name, ( ident, r, how ) in refs.items():
+        u = cif_uiso( name )
+        for e in elements:
+            compare.export_literature(
+                f'{ident}_{e.lower()}', r, 'Mean squared displacement'
+                f' (Uiso) of {what[e]} in MgAl2O4' + how, 'msd',
+                [ { 'temperatures_K' : [ refinements[name] ],
+                    'msd_AA2' : [ u[e] ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -279,7 +465,7 @@ def main():
     plot_msd( plt )
     plot_cv()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

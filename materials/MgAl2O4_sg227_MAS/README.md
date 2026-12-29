@@ -113,8 +113,8 @@ occupancy). They scatter around both curves:
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept. `output/MgAl2O4_sg227_MAS.ncmat` has the phonondb
-curves instead, for comparison.
+The curves are kept. `output/MgAl2O4_sg227_MAS_phonondb.ncmat` has the
+phonondb curves instead, for comparison.
 
 ## Validation
 
@@ -129,8 +129,16 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF (to
+500K: above about 480K Cv is below Cp, and the two sets of curves differ
+by at most 0.1% up to 1000K), of the msd of each element against the Uiso
+of Carbonin et al. 2002 (X-ray, 298K) and Peterson et al. 1991 (neutron,
+293K), both of inverted spinels (the cation sites have mixed occupancy, so
+their Uiso are only roughly those of Mg and Al), and of the phonon spectra,
+with the phonondb variant (`output/MgAl2O4_sg227_MAS_phonondb.ncmat`) as an
+extra data file, and the summary of `results/summary.md`. No entropy plot:
+the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K (cation disorder).
 
 ## Open issues
 
