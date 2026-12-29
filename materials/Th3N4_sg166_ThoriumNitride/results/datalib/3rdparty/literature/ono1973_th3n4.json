@@ -1,0 +1,19 @@
+{
+ "id": "ono1973_th3n4",
+ "reference": {
+  "authors": ["F.Ono", "M.Kanno", "T.Mukaibo"],
+  "title": "Heat capacity of thorium nitrides from 450 to 850 K",
+  "publication": "Journal of Nuclear Science and Technology 10 (1973) 391-396",
+  "year": 1973,
+  "doi": "10.1080/18811248.1973.9733036"
+ },
+ "origin": "Heat capacity Cp of Th3N4 per mol of Th3N4, from Table 1 of the publication (thermal functions, from the least squares fit to the heat capacities measured between 450 and 850 K by adiabatic calorimetry relative to ThO2), the rows within the measured range only. The sample was Th3N3.93 with less than 2% ThO2. Values converted from cal with 1 cal = 4.184 J.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [500.0, 600.0, 700.0, 800.0],
+   "cp_J_per_K_mol": [179.83, 186.61, 192.13, 196.94]
+  }
+ ]
+}

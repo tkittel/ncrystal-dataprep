@@ -1,0 +1,72 @@
+{
+ "Th3N4_sg166_ThoriumNitride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2107066.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Bowman and Arnold 1971 (neutron powder diffraction), cited by the data file",
+  "origin": "Crystallography Open Database entry 2107066",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2107066.html"
+ },
+ "cod_2310341.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Benz and Zachariasen 1966 (X-ray powder diffraction), compared",
+  "origin": "Crystallography Open Database entry 2310341",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2310341.html"
+ },
+ "mp-467.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-467",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-467"
+ },
+ "mp-467_elasticity.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "bulk modulus for the estimate of Cp-Cv",
+  "origin": "Materials Project elastic tensor of mp-467",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-467"
+ },
+ "mp-467_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "VDOS candidate (pheasy, at its relaxed cell)",
+  "origin": "Materials Project phonons of mp-467",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-467"
+ },
+ "phonondb_2018_materials-id-467-th3n4-r-3m-166.tar.lzma": {
+  "licence_stated_at": "https://github.com/WMD-group/phonondb",
+  "note": "source of the VDOS curves of NCrystal 4.4.6, compared with the NIMS entry",
+  "origin": "phonondb (A. Togo), version 2018-04-17, as archived by the WMD group (Imperial College London)",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://raw.githubusercontent.com/WMD-group/phonondb/HEAD/phonon_db_tarred/materials-id-467-th3n4-r-3m-166.tar.lzma"
+ },
+ "phonondb_mp-467_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/dadeedff-7e62-47ef-b592-8fb73e4ab494",
+  "note": "VDOS candidate",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-467",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/dadeedff-7e62-47ef-b592-8fb73e4ab494"
+ },
+ "values.json": {
+  "note": "values transcribed from the texts and tables named in the file",
+  "origin": "values from publications (see their sources)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1007/978-94-007-0211-0_19"
+ }
+}

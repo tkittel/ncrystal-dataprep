@@ -1,0 +1,3 @@
+stdlib = [ "Th3N4_sg166_ThoriumNitride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

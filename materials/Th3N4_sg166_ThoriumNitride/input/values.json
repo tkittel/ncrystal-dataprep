@@ -1,0 +1,99 @@
+{
+ "bowman1971": {
+  "source": "A. L. Bowman and G. P. Arnold, Acta Cryst. B 27 (1971) 243, text p. 243: neutron powder diffraction (Los Alamos Omega West reactor, wavelength 1.3366 Aa), one overall temperature factor B for all atoms, temperature not stated; R = 0.090",
+  "doi": "10.1107/S0567740871001973",
+  "B_AA2": 0.9,
+  "B_err_AA2": 0.2,
+  "a_AA": 3.875,
+  "a_err_AA": 0.002,
+  "c_AA": 27.39,
+  "c_err_AA": 0.04
+ },
+ "ono1973": {
+  "source": "F. Ono, M. Kanno and T. Mukaibo, J. Nucl. Sci. Technol. 10 (1973) 391, p. 394: heat capacity of Th3N4 (sample Th3N3.93 with less than 2% ThO2) measured from 450 to 850 K in a double adiabatic calorimeter with ThO2 as standard. Text: least squares fit Cp = a + b T + c T^-2 in cal/(K mol). Table 1 (thermal functions, from the fit, rows at 298.15, 400 and 900 K outside the measured range): T, Cp, S and H-H298 in cal. Their S at 298.15 K is derived from the Gibbs energy and enthalpy of formation (text), not from calorimetry. Table 1 from an independent transcription",
+  "doi": "10.1080/18811248.1973.9733036",
+  "a_cal": 41.3,
+  "b_cal": 0.00847,
+  "c_cal": -637000.0,
+  "tmin_K": 450,
+  "tmax_K": 850,
+  "table1_T_K": [
+   298.15,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "table1_cp_cal": [
+   36.65,
+   40.7,
+   42.98,
+   44.6,
+   45.92,
+   47.07,
+   48.13
+  ],
+  "table1_S_cal": [
+   37.22,
+   48.6,
+   57.95,
+   65.93,
+   72.91,
+   79.12,
+   84.73
+  ],
+  "table1_H_cal": [
+   0,
+   3963,
+   8155,
+   12538,
+   17066,
+   21717,
+   26478
+  ]
+ },
+ "konings2010": {
+  "source": "R. J. M. Konings, L. R. Morss and J. Fuger, \"Thermodynamic properties of actinides and actinide compounds\", in \"The Chemistry of the Actinide and Transactinide Elements\" (Springer, 2010), Table 19.34: S at 298.15 K of Th3N4, recommended (not marked as estimated). The caption gives the IAEA reviews (Chiotti et al. 1981, Holley et al. 1984) for the thorium compounds, the text (p. 2201) names Rand (1975) for the enthalpies of ThN and Th3N4 and notes low temperature heat capacity measurements of Th3N4 (p. 2202). From an independent transcription",
+  "doi": "10.1007/978-94-007-0211-0_19",
+  "S298_J_per_K_mol": 182.8,
+  "S298_err_J_per_K_mol": 2.1
+ },
+ "rand1975": {
+  "source": "M. H. Rand, in Atomic Energy Review, Special Issue 5 (IAEA, 1975), as given by Konings et al. (2010), Table 19.35: Cp = a T^-2 + b + c T of Th3N4, marked as estimated, valid up to 2000 K (a and c as printed times 1e6 and 1e-3, from the headers a (x10^-6) and c (x10^3)). From an independent transcription",
+  "doi": "10.1007/978-94-007-0211-0_19",
+  "cp_a": -2230000.0,
+  "cp_b": 164.557,
+  "cp_c": 0.026108,
+  "cp_tmax_K": 2000
+ },
+ "benz1967": {
+  "source": "R. Benz, C. G. Hoffman and G. N. Rupert, J. Am. Chem. Soc. 89 (1967) 191, text p. 196: Th3N4 found (N:Th 1.28) after equilibration at 1960 C under 920 torr of N2",
+  "doi": "10.1021/ja00978a001",
+  "t_C": 1960,
+  "p_torr": 920
+ },
+ "benz_balog1971": {
+  "source": "R. Benz and G. Balog (1971), hexagonal lattice parameters of Th3N4 at 25 and 760 C (in vacuum), as given by A. C. Peterson, ORNL-4743 (1973), Table 6 (OSTI 4405583), from an independent transcription",
+  "url": "https://www.osti.gov/biblio/4405583",
+  "t_C": [
+   25,
+   760
+  ],
+  "a_AA": [
+   3.874,
+   3.891
+  ],
+  "c_AA": [
+   27.392,
+   27.55
+  ]
+ },
+ "tagawa1970": {
+  "source": "H. Tagawa, J. At. Energy Soc. Japan 12 (1970) 658, Table 1: ThN1.33 decomposes (d) at 1960 C under 1 atm, from an independent transcription",
+  "doi": "10.3327/jaesj.12.658",
+  "t_C": 1960,
+  "p_atm": 1
+ }
+}

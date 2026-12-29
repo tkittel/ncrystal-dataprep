@@ -1,0 +1,101 @@
+NCMAT v8
+#
+# Thorium nitride (Th3N4, trigonal, SG-166 / R-3m)
+#
+# Under usual conditions this phase exists from 0 to about 2230K, where it
+# loses nitrogen and forms ThN (at 1960C under 1 atm of nitrogen [3,4],
+# at lower temperatures under less nitrogen).
+#
+# Structure converted from:
+#
+#    "The crystal structure of Th3N4"
+#    Bowman, A. L. and Arnold, G. P. [Acta Cryst. B 27, 243-244 (1971)]
+#    DOI: https://dx.doi.org/10.1107/S0567740871001973
+#    Crystallography Open Database entry 2107066
+#    https://www.crystallography.net/cod/2107066.html
+#
+# Neutron powder diffraction, temperature not stated (room temperature).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2310341.html
+#    https://www.materialsproject.org/materials/mp-467
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-467 (with Born charges, so with the LO-TO splitting)
+# in phonondb [2], made at its relaxed cell (a=3.8564, c=26.937Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#        for Th3N4 (mp-467):
+#        https://mdr.nims.go.jp/datasets/dadeedff-7e62-47ef-b592-8fb73e4ab494
+#  [3]: Benz, R., Hoffman, C. G. and Rupert, G. N., "Some phase equilibria
+#        in the thorium-nitrogen system", J. Am. Chem. Soc. 89, 191-197
+#        (1967), https://doi.org/10.1021/ja00978a001
+#  [4]: Tagawa, H., "Thermodynamic properties of the actinide nitrides",
+#        J. At. Energy Soc. Japan 12, 658-665 (1970),
+#        https://doi.org/10.3327/jaesj.12.658
+#
+# The shapes of the anisotropic displacements (uij) of the sites were
+# calculated with Phonopy for 293K from the same phonon calculation. Only the
+# shapes are used, the magnitudes of the displacements follow from the VDOS
+# curves. The largest and smallest displacements differ by 33% (Th at
+# 0,0,0), 16% (Th at 0,0,0.2221), 26% (N at 0,0,0.132) and
+# 1% (N at 0,0,0.3766).
+#
+@CELL
+  lengths 3.875 !! 27.39
+  angles 90 90 120
+@SPACEGROUP
+  166:h
+@ATOMSITES
+  N 0 0 .132 uij 0.006114 0.006114 0.007821 0.003057 0 0
+  N 0 0 .3766 uij 0.01045 0.01045 0.01034 0.005225 0 0
+  Th 0 0 0 uij 0.00443 0.00443 0.006079 0.002215 0 0
+  Th 0 0 .2221 uij 0.005028 0.005028 0.004284 0.002514 0 0
+@DYNINFO
+  element N
+  fraction 4/7
+  type vdos
+  vdos_egrid 0.002 0.0805
+  vdos_density .0018871 .0026401 .0036201 .0047144 .0061734 .0074769 .009287
+     .011253 .020234 .04307 .053421 .03916 .019766 .023359 .035003 .032746 .028011
+     .027557 .02234 .019491 .023193 .022478 .021721 .026153 .033118 .039284
+     .037495 .034384 .050874 .05799 .043372 .032595 .031631 .035568 .071549 .11299
+     .047777 .023565 .0185 .016986 .016641 .018045 .023014 .016696 .005192
+     .00050998 .0020716 .0064143 .022312 .056875 .076628 .20179 .45313 .55499
+     .56297 .25754 .11005 .095582 .10866 .14604 .31259 1 .9565 .41762 .37137 .3064
+     .2022 .22615 .31549 .43125 .31053 .18211 .15884 .17357 .20798 .24281 .2808
+     .33159 .35582 .3437 .30819 .24776 .29621 .24184 .16421 .17164 .18376 .19105
+     .1956 .20055 .20193 .20372r2 .20303 .19945 .18156 .15871 .14756 .15843 .1616
+     .17151 .24226 .283 .31301 .37536 .45988 .42987 .37013 .33916 .34811 .41321
+     .54714 .48961 .32746 .16435 .098059 .075471 .065712 .058321 .066896 .31012
+     .72319 .4044 .19064 .13985 .11217 .092911 .077811 .06691 .059835 .052154
+     .047419 .044804 .039408 .039752 .043372 .046125 .059133 .090613 .11429 .14067
+     .17522 .22368 .31218 .39353 .34646 .29374 .28741 .30089 .28493 .28727 .3203
+     .30613 .27956 .10366 .0025988 1.9367e-06 0
+@DYNINFO
+  element Th
+  fraction 3/7
+  type vdos
+  vdos_egrid 0.002 0.08
+  vdos_density .022552 .032218 .045417 .061089 .083023 .10393 .13366 .16359
+     .2631 .50559 .66958 .57331 .38862 .48656 .69284 .69588 .60824 .64907 .67841
+     .64534 .73081 .69971 .62041 .66016 .77144 .86614 .7158 .52012 .5159 .47105
+     .36487 .26732 .23464 .25044 .50059 1 .55898 .24465 .16379 .14711 .13974
+     .13749 .13935 .10932 .053474 .0050137 .00019519 .00056133 .0016781 .0037576
+     .0062512 .040059 .091295 .079019 .067321 .038204 .017007 .0092659 .01054
+     .014387 .029215 .091609 .0958 .043631 .025201 .014534 .013562 .015898 .018999
+     .021904 .016467 .01316 .01208 .01264 .013945 .013935 .013121 .012601 .012031
+     .010756 .0092149 .0055859 .0060805 .004629 .0027419 .0025447 .0025976
+     .0026752 .0027105 .0027792 .0027763 .0028391 .0028557 .0028705 .0028548
+     .0025672 .0022483 .002103 .0021384 .0021413 .0027036 .006265 .0079951
+     .0089745 .011099 .014053 .013101 .011335 .0099411 .008316 .0075702 .01105
+     .013219 .0099509 .0050236 .0029185 .002159 .0018096 .0015643 .0015309
+     .0046055 .010775 .0057684 .0024043 .0016389 .0012826 .0010412 .00084249
+     .00074858 .00076487 .00068557 .00070589 .00079038 .00073533 .00094809
+     .0013229 .0015476 .0017851 .0021619 .002474 .0027929 .0032002 .003735
+     .0046928 .0056261 .0050069 .0043131 .0043533 .0049421 .0058685 .0068734
+     .0076389 .0061668 .0040186 .0011649 2.7085e-05 0

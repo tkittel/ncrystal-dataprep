@@ -1,0 +1,21 @@
+{
+ "id": "konings2010_th3n4_entropy",
+ "reference": {
+  "authors": ["R.J.M.Konings", "L.R.Morss", "J.Fuger"],
+  "title": "Thermodynamic Properties of Actinides and Actinide Compounds",
+  "publication": "The Chemistry of the Actinide and Transactinide Elements (Springer, 2010), chapter 19",
+  "year": 2010,
+  "doi": "10.1007/978-94-007-0211-0_19"
+ },
+ "origin": "Entropy of Th3N4 at 298.15 K per mol of Th3N4, recommended value of Table 19.34 of the review (not marked as estimated). The caption names the IAEA reviews of Chiotti et al. (1981) and Holley et al. (1984) as the source of the values of the thorium compounds, and the text notes that low temperature heat capacities of Th3N4 were measured, without naming the measurement. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [182.8],
+   "s_err_J_per_K_mol": [2.1]
+  }
+ ]
+}

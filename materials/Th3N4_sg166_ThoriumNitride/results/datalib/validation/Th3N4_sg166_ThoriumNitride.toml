@@ -1,0 +1,59 @@
+summary = """
+Thorium nitride Th3N4 (trigonal, SG-166), stable up to about 2230K, where it loses nitrogen and forms ThN (under 1 atm of nitrogen). The structure is the neutron powder refinement of Bowman and Arnold (1971). The VDOS curves and the shapes of the anisotropic displacements are those of the PBEsol phonon calculation of phonondb (mp-467, with Born charges), as calculated. The Th site at the origin is the most anisotropic, with its largest displacements along c.
+
+The harmonic entropy at 298.15K is 184.8 J/(K mol Th3N4), 1.1% above the 182.8(21) recommended by Konings et al. (2010), but 19% above the 155.7 that Ono et al. (1973) derived from formation data. From 500 to 800K the harmonic heat capacity is 9.4 to 13.8% below the calorimetry of Ono et al., much more than thermal expansion explains (1 to 2%). The overall displacement parameter of Bowman and Arnold, B = 0.9(2) Aa^2, is larger than the 0.53 Aa^2 of the VDOS curves at 293K. No measured cross sections of Th3N4 were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Th3N4_sg166_ThoriumNitride.ncmat against the entropies of
+# Konings et al. 2010 and Ono et al. 1973 and the heat capacity of Ono et
+# al. 1973.
+
+[[datafile]]
+file = "Th3N4_sg166_ThoriumNitride_mp.ncmat"
+label = "Materials Project phonons (PBEsol)"
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-467 in the Materials Project (PBEsol, pheasy, no Born charges), which give imaginary frequencies (down to -0.63 THz, left out). Its harmonic entropy at 298.15 K is 186.67 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 184.83, Konings et al. 2010: 182.8 +- 2.1), its harmonic Cv at 10, 20 and 50 K 1.29, 8.29 and 39.20 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 0.82, 7.01 and 38.73), its mean squared displacements at 293 K 0.00584 (Th) and 0.00981 Aa^2 (N) (Th3N4_sg166_ThoriumNitride.ncmat: 0.00476 and 0.00844 Aa^2)."
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of Th3N4 at 298.15 K recommended in the review of Konings et al. (2010), 182.8 +- 2.1 J/(K mol Th3N4), which notes that low temperature heat capacities of Th3N4 were measured but does not name the measurement behind the value, and the entropies of Ono et al. (1973), from 298.15 to 900 K, whose value at 298.15 K, 155.7 J/(K mol Th3N4), is derived from the measured Gibbs energy and enthalpy of formation (the higher temperatures add their heat capacities). The harmonic entropy of Th3N4_sg166_ThoriumNitride.ncmat at 298.15 K is 184.83 J/(K mol Th3N4), +1.1% from the first and +18.7% from the second. Thermal expansion adds less than 1.2 J/(K mol Th3N4) to the measured entropy at 298.15 K. A harmonic entropy as low as that of Ono et al. would need phonon energies about 18% higher on average than those of Th3N4_sg166_ThoriumNitride.ncmat."
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "konings2010_th3n4_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "ono1973_th3n4_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of Ono et al. (1973) from adiabatic calorimetry relative to ThO2 between 450 and 850 K on Th3N3.93 with less than 2% ThO2 (the values of their table of thermal functions within that range, 500 to 800 K), and the heat capacity estimated by Rand (1975), as given by Konings et al. (2010) (shown on request). The harmonic Cv of Th3N4_sg166_ThoriumNitride.ncmat is -9.4% and -13.8% from the Cp of Ono et al. at 500 and 800 K, and -0.8%, -2.4% and -3.4% from that of Rand at 298.15, 400 and 500 K. Thermal expansion (estimated with the expansion of the lattice measured by Benz and Balog (1971), as given by Peterson (1973), and the bulk modulus of the Materials Project) makes Cp larger than Cv by about 1.2, 1.9 and 3.1 J/(K mol Th3N4) at 298.15, 500 and 800 K, much less than the difference from the measurements of Ono et al., which exceed the classical limit of the harmonic heat capacity (174.6 J/(K mol Th3N4)). At these temperatures the heat capacities of the phonon calculations differ by less than 0.1%, so this plot does not tell them apart."
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "ono1973_th3n4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "rand1975_th3n4"
+divide_by = 7
+gamma = [0, 0]
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectra, phonon dispersions, Raman or infrared spectra of Th3N4 were found."
