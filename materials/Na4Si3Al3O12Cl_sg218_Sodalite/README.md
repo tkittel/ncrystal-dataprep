@@ -141,8 +141,15 @@ new curves:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the phonondb VDOS
-curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the msd of each element against the Ueq and
+Uiso of Antao et al. 2008 (room temperature) and Hassan et al. 2004 (301
+and 543K, COD 9003318 and 9003323), and of the phonon spectra, and the
+summary of `results/summary.md`. Of Hassan et al., O is left out (0.0024
+Aa^2 at 301K, below the zero-point motion of O in the curves, 0.0036 Aa^2),
+and Al and Si too (the same value for both in each refinement, as if
+constrained to be equal). No heat capacity data, so no heat capacity or
+entropy plots.
 
 ## Open issues
 

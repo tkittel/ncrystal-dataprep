@@ -1,0 +1,19 @@
+{
+ "id": "hassan2004_sodalite_na",
+ "reference": {
+  "authors": ["I.Hassan", "S.M.Antao", "J.B.Parise"],
+  "title": "Sodalite: High-temperature structures obtained from synchrotron radiation and Rietveld refinements",
+  "publication": "American Mineralogist 89 (2004) 359-364",
+  "year": 2004,
+  "doi": "10.2138/am-2004-2-315"
+ },
+ "origin": "Mean squared displacement (Uiso) of Na in sodalite, from Rietveld refinements of synchrotron X-ray powder diffraction at 301 and 543 K, as given in COD entries 9003318 and 9003323 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [301.15, 543.15],
+   "msd_AA2": [0.0177, 0.0347]
+  }
+ ]
+}

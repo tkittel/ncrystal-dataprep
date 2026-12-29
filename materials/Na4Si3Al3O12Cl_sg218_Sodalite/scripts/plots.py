@@ -27,8 +27,8 @@
 # with and without uij, VDOS curves (of the file, of phonondb and of the
 # Materials Project), msd against the measured displacements, and total
 # cross sections of the old and new file. Also a check of the uij
-# orientation with independent structure factors, and the validation data
-# for ncrystal-datalib.
+# orientation with independent structure factors, and the files for
+# ncrystal-datalib: validation plots and the measured displacements.
 
 import json
 
@@ -44,12 +44,44 @@ uuid = 'c191b6f9-8353-48db-9ec5-ba9d31d89159'
 elements = ( 'Na', 'Al', 'Si', 'O', 'Cl' )
 fractions = { 'Na' : 4 / 23, 'Al' : 3 / 23, 'Si' : 3 / 23, 'O' : 12 / 23,
               'Cl' : 1 / 23 }
-# Uiso (Aa^2) of Antao et al. 2008 (COD 9013320, synchrotron powder, room
-# temperature) and Hassan et al. 2004 (COD 9003318, 301K):
-measured = { 'COD 9013320' : { 'Na' : 0.0181, 'Al' : 0.0049, 'Si' : 0.0048,
-                               'O' : 0.0106, 'Cl' : 0.0247 },
-             'COD 9003318' : { 'Na' : 0.0177, 'Al' : 0.0051, 'Si' : 0.0051,
-                               'O' : 0.0024, 'Cl' : 0.0240 } }
+# Isotropic displacements (Uiso or Ueq) of the refinements (CIF files in
+# input/), with their temperatures (K): Antao et al. 2008 (synchrotron
+# powder, room temperature, not stated in the CIF file, taken as 293K) and
+# Hassan et al. 2004 (synchrotron powder, 301 and 543K).
+refinements = { 'cod_9013320.cif' : 293.0, 'cod_9003318.cif' : 301.15,
+                'cod_9003323.cif' : 543.15 }
+
+def cif_uiso( name ):
+    # {element: Uiso or Ueq (Aa^2)} of a CIF file in input/, as given.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    i = lines.index( '_atom_site_label' )
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( '_atom_site_' ) )
+        i += 1
+    out = {}
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        r = dict( zip( cols, lines[i].split(), strict = True ) )
+        out[r['label']] = float( r['U_iso_or_equiv'] )
+        i += 1
+    return out
+
+def hassan():
+    # {element: ([temperatures], [Uiso])} of Hassan et al. 2004, without O
+    # (its Uiso at 301K is below the zero-point motion of the curves), and
+    # without Al and Si (the same Uiso for both in each refinement, as if
+    # constrained to be equal). The entry at 543K has no Cl.
+    out = {}
+    for name in ( 'cod_9003318.cif', 'cod_9003323.cif' ):
+        for e, u in cif_uiso( name ).items():
+            if e in ( 'Na', 'Cl' ):
+                t, v = out.setdefault( e, ( [], [] ) )
+                t.append( refinements[name] )
+                v.append( u )
+    return out
+
+measured = { 'COD 9013320' : cif_uiso( 'cod_9013320.cif' ),
+             'COD 9003318' : cif_uiso( 'cod_9003318.cif' ) }
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -233,16 +265,126 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def rel( x, y ):
+    # x against y, as a signed percentage.
+    v = round( 100 * ( x / y - 1 ) )
+    return f'{v:+d}%' if v else '0%'
+
+def validation():
+    f = files()[1][1]
+    antao = cif_uiso( 'cod_9013320.cif' )
+    h = hassan()
+    h301 = cif_uiso( 'cod_9003318.cif' )
+    h543 = cif_uiso( 'cod_9003323.cif' )
+    z = msd_at( f, 1 )
+    def at( t ):
+        return msd_at( f, t )
+    intro = ( 'Ueq or Uiso from Rietveld refinements of synchrotron X-ray'
+              ' powder diffraction: Antao et al. 2008 (COD 9013320, sodalite'
+              ' from Bancroft, Ontario, room temperature, taken as 293 K)' )
+    def antao_text( e ):
+        return ( f' {antao[e]:.4f} Aa^2. {fn} gives {at( 293 )[e]:.4f} Aa^2'
+                 f' at 293 K ({rel( at( 293 )[e], antao[e] )}).' )
+    msd_comment = {
+        'Na' : ( f'{intro}, and Hassan et al. 2004 (COD 9003318 and 9003323,'
+                 ' 301 and 543 K): ' + ', '.join(
+                     f'{u:.4f}' for u in [ antao['Na'], *h['Na'][1] ] )
+                 + f' Aa^2. {fn} gives ' + ', '.join(
+                     f'{at( t )["Na"]:.4f}' for t in [ 293, *h['Na'][0] ] )
+                 + ' Aa^2 (' + ', '.join(
+                     rel( at( t )['Na'], u ) for t, u in zip(
+                         [ 293, *h['Na'][0] ], [ antao['Na'], *h['Na'][1] ],
+                         strict = True ) ) + ').' ),
+        'Cl' : ( f'{intro}, and Hassan et al. 2004 (COD 9003318, 301 K, Cl is'
+                 ' not in the entry at 543 K): '
+                 f'{antao["Cl"]:.4f} and {h["Cl"][1][0]:.4f} Aa^2. {fn} gives'
+                 f' {at( 293 )["Cl"]:.4f} and {at( 301.15 )["Cl"]:.4f} Aa^2'
+                 f' ({rel( at( 293 )["Cl"], antao["Cl"] )} and'
+                 f' {rel( at( 301.15 )["Cl"], h["Cl"][1][0] )}).' ),
+        'O' : ( f'{intro}:' + antao_text( 'O' ) + ' The Uiso of O of Hassan'
+                f' et al. 2004 at 301 K, {h301["O"]:.4f} Aa^2, is below the'
+                f' zero-point motion of O in the phonon spectrum'
+                f' ({z["O"]:.4f} Aa^2), so the values of O of that study are'
+                ' left out.' ) }
+    for e in ( 'Al', 'Si' ):
+        msd_comment[e] = (
+            f'{intro}:' + antao_text( e ) + ' The values of Hassan et al.'
+            ' 2004 are left out: Al and Si have the same Uiso in each of its'
+            f' refinements ({h301[e]:.4f} Aa^2 at 301 K and {h543[e]:.4f}'
+            ' Aa^2 at 543 K), as if constrained to be equal.' )
+        assert h301['Al'] == h301['Si'] and h543['Al'] == h543['Si']
+    def data( e ):
+        out = ( f'[[plot.data]]\nliterature = "antao2008_sodalite_'
+                f'{e.lower()}"\nelement = "{e}"\n\n' )
+        if e in h:
+            out += ( f'[[plot.data]]\nliterature = "hassan2004_sodalite_'
+                     f'{e.lower()}"\nelement = "{e}"\n\n' )
+        return out
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 1000
+
+{data( e )}''' for e in elements )
+    return f'''\
+# Validation of {fn} against the displacements of
+# its atoms from synchrotron X-ray diffraction on powders.
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of sodalite was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots and the displacements of
+    # Antao et al. 2008 and Hassan et al. 2004.
+    compare.export_validation( fn, validation() )
+    aref = { 'authors' : [ 'S.M.Antao', 'I.Hassan', 'J.Wang', 'P.L.Lee',
+                           'B.H.Toby' ], 'title' : 'State-of-the-art'
+             ' high-resolution powder X-ray diffraction (HRPXRD) illustrated'
+             ' with Rietveld structure refinement of quartz, sodalite,'
+             ' tremolite, and meionite', 'publication' : 'The Canadian'
+             ' Mineralogist 46 (2008) 1501-1509', 'year' : 2008,
+             'doi' : '10.3749/canmin.46.5.1501' }
+    href = { 'authors' : [ 'I.Hassan', 'S.M.Antao', 'J.B.Parise' ],
+             'title' : 'Sodalite: High-temperature structures obtained from'
+             ' synchrotron radiation and Rietveld refinements',
+             'publication' : 'American Mineralogist 89 (2004) 359-364',
+             'year' : 2004, 'doi' : '10.2138/am-2004-2-315' }
+    for e, u in cif_uiso( 'cod_9013320.cif' ).items():
+        kind = 'Ueq' if e != 'Cl' else 'Uiso'
+        compare.export_literature(
+            f'antao2008_sodalite_{e.lower()}', aref, 'Mean squared'
+            f' displacement ({kind}) of {e} in sodalite (Bancroft, Ontario),'
+            ' from the Rietveld refinement of high-resolution synchrotron'
+            ' X-ray powder diffraction at room temperature (not stated in the'
+            ' CIF file, taken as 293 K), as given in COD entry 9013320'
+            ' (without uncertainties).', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ], 'msd_AA2' : [ u ] } ] )
+    for e, ( t, u ) in hassan().items():
+        at = ( ' at 301 and 543 K, as given in COD entries 9003318 and'
+               ' 9003323' if len( t ) > 1 else ' at 301 K, as given in COD'
+               ' entry 9003318 (Cl is not in the entry at 543 K)' )
+        compare.export_literature(
+            f'hassan2004_sodalite_{e.lower()}', href, 'Mean squared'
+            f' displacement (Uiso) of {e} in sodalite, from Rietveld'
+            ' refinements of synchrotron X-ray powder diffraction' + at
+            + ' (without uncertainties).', 'msd',
+            [ { 'temperatures_K' : t, 'msd_AA2' : u } ] )
 
 def summary():
     for lbl, f in files():
@@ -275,7 +417,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

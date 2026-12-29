@@ -1,0 +1,19 @@
+{
+ "id": "antao2008_sodalite_na",
+ "reference": {
+  "authors": ["S.M.Antao", "I.Hassan", "J.Wang", "P.L.Lee", "B.H.Toby"],
+  "title": "State-of-the-art high-resolution powder X-ray diffraction (HRPXRD) illustrated with Rietveld structure refinement of quartz, sodalite, tremolite, and meionite",
+  "publication": "The Canadian Mineralogist 46 (2008) 1501-1509",
+  "year": 2008,
+  "doi": "10.3749/canmin.46.5.1501"
+ },
+ "origin": "Mean squared displacement (Ueq) of Na in sodalite (Bancroft, Ontario), from the Rietveld refinement of high-resolution synchrotron X-ray powder diffraction at room temperature (not stated in the CIF file, taken as 293 K), as given in COD entry 9013320 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0181]
+  }
+ ]
+}
