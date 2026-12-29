@@ -1,0 +1,17 @@
+# J. B. Forsyth, C. C. Wilson and T. M. Sabine, Acta Cryst. A45 (1989) 244,
+# https://doi.org/10.1107/S0108767388011353, Table 1 (p. 245): isotropic
+# temperature factors B (Aa^2) of SrF2 from time of flight neutron
+# diffraction on a single crystal (SXD, ISIS) at room temperature (taken as
+# 293 K), 16 reflections hhl with |h|+|k|+|l| = 4n+-1 only, extinction
+# corrected. Refinement N: harmonic, refinement A: with the anharmonic term
+# of F (beta_F, in 1e-19 J/Aa^3). Only values with an esd were refined:
+# B_Sr in N (kept at that value in A), B_F was fixed in both at 0.732 Aa^2,
+# the value of a refinement of a full equatorial data set on SXD (Forsyth and
+# Wilson 1988, a laboratory report in preparation, not held), as B_F was
+# unstable with these reflections (p. 246). B = 8 pi^2 <u^2>, <u^2> the mean
+# squared displacement along a direction. Esd in the last digits in
+# brackets.
+# Columns: refinement, B_Sr, B_F, beta_F, R (unweighted).
+refinement,B_Sr,B_F,beta_F,R
+N,0.539(30),0.732,,0.0441
+A,0.539,0.732,-4.02(28),0.0219

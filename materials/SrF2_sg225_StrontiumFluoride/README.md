@@ -10,8 +10,9 @@
   (NBS Circular 539), phonondb entry named SrF2 (was "Files for CaO"),
   dead phonondb address replaced, tool name dropped, OCLIMAX reference
   fixed, note that both sites are cubic (no uij).
-- VDOS curves checked against the current phonondb entry and NIST-JANAF
-  heat capacities: kept.
+- VDOS curves checked against the current phonondb entry, NIST-JANAF
+  heat capacities and the displacement of Sr measured by Forsyth et al.
+  1989: kept.
 
 ## Review of the existing file
 
@@ -43,6 +44,8 @@ is a room temperature cell.
   melting data above. Cp below 300K is from the adiabatic calorimetry of
   Smith et al. (11 to 300K).
 - H. E. Swanson et al., NBS Circular 539 vol. V (1955), p. 67.
+- J. B. Forsyth, C. C. Wilson and T. M. Sabine, Acta Cryst. A45 (1989)
+  244: Table 1 (B of Sr and F), in `input/forsyth1989_table1.csv`.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0` unless noted): `'SRF2|SR-F2|SR F2|STRONTIUM.?FLUOR|FLUORITE'`,
   `'38-SR-CMP'`, `'38-SR-0|38-SR-CMP' --process 'N,TOT' --emax 10`. Only
@@ -77,8 +80,20 @@ The phonopy column (mesh 25x25x25) is not converged: extrapolated in
 
 ![msd](results/plots/msd.svg)
 
-No measured displacements could be read (the neutron study of Forsyth et
-al. 1989 was not read). The curves are kept.
+Measured displacements: Forsyth et al. 1989 (time of flight neutron
+diffraction on a single crystal, SXD at ISIS, room temperature, taken as
+293K) refined B of Sr = 0.539(30) Aa^2 (Table 1, harmonic refinement N,
+kept in the anharmonic one), so a msd B/(8 pi^2) of 0.00683(38) Aa^2.
+The file gives 0.00702 Aa^2 (+2.8%), the phonondb curves 0.00696 Aa^2
+(+2.0%), both within the 5.6% uncertainty. The refinement used only 16
+reflections (hhl with |h|+|k|+|l| = 4n+-1, chosen to see the anharmonicity
+of F), corrected for extinction, and B of F was fixed at 0.732 Aa^2
+(0.00927 Aa^2), the value of a refinement of a full equatorial data set of
+the same instrument (Forsyth and Wilson 1988, a laboratory report "in
+preparation", not found). The file is 9.8% and phonondb 11.0% above that
+value, which is not used on the validation page, as it is fixed in the
+paper read and its source has no uncertainty or details. Both points are
+in the plot above (the F value as an open circle). The curves are kept.
 `output/SrF2_sg225_StrontiumFluoride_phonondb.ncmat` has the phonondb
 curves instead, for comparison.
 
@@ -99,18 +114,23 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the heat capacity against NIST-JANAF F-102
 up to 300K (where Cp - Cv exceeds the differences between the candidates)
 and of the entropy up to 1000K (below the rise of Cp towards the
-superionic transition), and of the phonon spectra, with the phonondb
+superionic transition), of the msd of Sr against B of Forsyth et al. 1989
+at room temperature, and of the phonon spectra, with the phonondb
 variant as an extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 
-- No measured displacements or cross sections to check the dynamics
-  beyond the heat capacity.
+- Only one measured displacement (Sr at room temperature) and no measured
+  cross sections to check the dynamics beyond the heat capacity. The B
+  of F of Forsyth and Wilson 1988 (an unpublished laboratory report) is
+  known only as quoted by Forsyth et al. 1989.
 
 ## References
 
 - R. W. G. Wyckoff, Crystal Structures vol. 1, 2nd ed. (1963), COD 9009043.
 - H. E. Swanson et al., NBS Circular 539 vol. V (1955), p. 67.
+- J. B. Forsyth, C. C. Wilson and T. M. Sabine, Acta Cryst. A45 (1989) 244,
+  https://doi.org/10.1107/S0108767388011353
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
   Ref. Data Monograph 9 (1998), table F-102.
 - A. Togo, phonondb, mp-981,

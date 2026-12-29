@@ -24,11 +24,13 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# VDOS curves (of the file, of phonondb and of the Materials Project), msd,
-# heat capacity against NIST-JANAF, and total cross sections of the file.
-# Also the files for ncrystal-datalib: validation plots, the data of
-# NIST-JANAF and the phonondb variant.
+# VDOS curves (of the file, of phonondb and of the Materials Project), msd
+# against the displacement of Sr measured by Forsyth et al. (1989), heat
+# capacity against NIST-JANAF, and total cross sections of the file. Also
+# the files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+# and of Forsyth et al., and the phonondb variant.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -41,6 +43,28 @@ mpid = 981
 janaf_table = 'F-102'
 elements = ( 'Sr', 'F' )
 fractions = { 'Sr' : 1 / 3, 'F' : 2 / 3 }
+
+def value( text ):
+    # A number as printed, with its esd in the last digits in brackets, as
+    # (value, esd or None), e.g. '0.539(30)' -> (0.539, 0.030).
+    v, _, e = text.partition( '(' )
+    if not e:
+        return float( v ), None
+    d = len( v.split( '.' )[1] ) if '.' in v else 0
+    return float( v ), int( e.rstrip( ')' ) ) / 10**d
+
+def forsyth():
+    # B of Sr (refined, with esd) and of F (fixed in the refinement at the
+    # value of an earlier SXD refinement) at room temperature, from Table 1
+    # of Forsyth et al. (1989), refinement N, as (B, esd or None) in Aa^2.
+    f = matutils.subdir( 'input' ) / 'forsyth1989_table1.csv'
+    with f.open() as fh:
+        rows = { r['refinement'] : r for r in csv.DictReader(
+            line for line in fh if not line.startswith( '#' ) ) }
+    return { e : value( rows['N'][f'B_{e}'] ) for e in elements }
+
+# B = 8 pi^2 <u^2>:
+B2MSD = 1 / ( 8 * np.pi**2 )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -122,7 +146,7 @@ def msd_at( f, t ):
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
 def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 60 )
+    T = np.linspace( 10, 600, 60 )
     msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
     ph = phonondb()['elements']
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
@@ -132,12 +156,21 @@ def plot_msd( plt ):
             ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
                  label = 'phonondb (phonopy)' )
+        b, eb = forsyth()[e]
+        if eb is None:
+            ax.plot( [ 293 ], [ b * B2MSD ], 'o', color = 'k', mfc = 'none',
+                     ms = 5, label = 'Forsyth et al. 1989, fixed there at'
+                     ' the value of an earlier refinement' )
+        else:
+            ax.errorbar( [ 293 ], [ b * B2MSD ], yerr = [ eb * B2MSD ],
+                         fmt = 'o', color = 'k', ms = 5, label =
+                         compare.measured( 'Forsyth et al. 1989 (neutron)' ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
+        ax.set_xlim( 0, T[-1] )
+        ax.legend( frameon = False, fontsize = 6 )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'msd.svg' )
 
 def plot_cv():
@@ -198,6 +231,28 @@ def validation():
             return f'{pct( x )} and {pct( y )} {sign( y )}'
         return f'{pct( x )} {sign( x )} and {pct( y )} {sign( y )}'
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
+    fo = forsyth()
+    ( bsr, esr ), ( bf, _ ) = fo['Sr'], fo['F']
+    usr, uesr, uf = bsr * B2MSD, esr * B2MSD, bf * B2MSD
+    inside = [ abs( x["Sr"] - usr ) < uesr for x in ( m, mpd ) ]
+    within = { ( True, True ) : 'both within', ( False, False ) : 'both'
+               ' outside' }.get( tuple( inside ), 'only'
+                                 f' {"phonondb" if inside[1] else fn} within' )
+    msd_comment = (
+        'Forsyth et al. 1989 (time of flight neutron diffraction on a single'
+        ' crystal of SrF2 at room temperature, taken as 293 K, Table 1 of the'
+        f' publication): B of Sr {bsr:.3f}({1e3 * esr:.0f}) Aa^2, or a mean'
+        f' squared displacement B/(8 pi^2) of {usr:.5f}({1e5 * uesr:.0f})'
+        f' Aa^2. At 293 K {fn} gives {m["Sr"]:.5f} Aa^2'
+        f' ({rel( m["Sr"], usr )}), phonondb {mpd["Sr"]:.5f} Aa^2'
+        f' ({rel( mpd["Sr"], usr )}), {within} the uncertainty of'
+        f' {100 * uesr / usr:.1f}%. The B of Sr was refined from only 16'
+        ' reflections (hhl with h+k+l odd, which test the anharmonicity of F),'
+        ' with that of F fixed at 0.732 Aa^2, taken from an earlier refinement'
+        ' of a full data set of the same instrument which is not published:'
+        f' that value ({uf:.5f} Aa^2) is not shown. {fn} gives'
+        f' {m["F"]:.5f} Aa^2 ({rel( m["F"], uf )}), phonondb {mpd["F"]:.5f}'
+        f' Aa^2 ({rel( mpd["F"], uf )}).' )
     reason = (
         'VDOS from the later version of the PBEsol phonon calculation of'
         ' phonondb (mp-981, with Born charges) from which the curves of'
@@ -231,7 +286,8 @@ def validation():
         ' spectrum does not describe: the plot ends at 1000 K.' )
     return f'''\
 # Validation of {fn} against the heat capacity and
-# entropy of NIST-JANAF.
+# entropy of NIST-JANAF and the displacement of Sr measured by neutron
+# diffraction on a single crystal.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -264,6 +320,18 @@ xmax = 1000
 literature = "janaf_f102_srf2_entropy"
 divide_by = 3
 gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Sr"
+cfg = [""]
+comment = {q( msd_comment )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "forsyth1989_srf2_sr"
+element = "Sr"
 
 [[plot]]
 kind = "vdos"
@@ -300,6 +368,25 @@ def datalib():
         'janaf_f102_srf2_entropy', ref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
+    export_forsyth()
+
+def export_forsyth():
+    b, e = forsyth()['Sr']
+    compare.export_literature(
+        'forsyth1989_srf2_sr', {
+            'authors' : [ 'J.B.Forsyth', 'C.C.Wilson', 'T.M.Sabine' ],
+            'title' : 'A time-of-flight neutron diffraction study of'
+            ' anharmonic thermal vibrations in SrF2, at the spallation neutron'
+            ' source ISIS', 'publication' : 'Acta Crystallographica A45 (1989)'
+            ' 244-247', 'year' : 1989, 'doi' : '10.1107/S0108767388011353' },
+        'Isotropic temperature factor B of Sr in SrF2 (Table 1 of the'
+        ' publication, harmonic refinement N), from time of flight neutron'
+        ' diffraction (SXD, ISIS) on a single crystal at room temperature'
+        ' (taken as 293 K), 16 reflections hhl with h+k+l odd, corrected for'
+        ' extinction. The B of F was fixed in that refinement (at the value of'
+        ' an earlier, unpublished refinement) and is not given here.',
+        'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ b ],
+                              'b_err_AA2' : [ e ] } ] )
 
 def summary():
     for lbl, f in files():

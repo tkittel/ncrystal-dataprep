@@ -8,7 +8,9 @@ phonondb input files (PBEsol).
 
 Against NIST-JANAF the harmonic heat capacity is within 3% of Cp from 100
 to 298.15K, and the entropy implies phonon energies 1.4% and 1.0% above
-those of the curves at 100 and 298.15K. The later phonondb calculation
-gives mean squared displacements within about 1% of these, and phonon
-energies 0.9% and 0.2% above its own. No measured total cross sections of
-SrF2 were found.
+those of the curves at 100 and 298.15K. The mean squared displacement of Sr
+at 293K is 3% above the neutron value of Forsyth et al. (1989), within its
+6% uncertainty. The later phonondb calculation gives mean squared
+displacements within about 1% of those of the curves, and phonon energies
+0.9% and 0.2% above its own. No measured total cross sections of SrF2 were
+found.
