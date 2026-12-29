@@ -1,0 +1,20 @@
+{
+ "id": "janaf_al071_aln_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Al-071 (aluminum nitride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline AlN per mol of AlN, from 100 to 1000 K, from table Al-071 of NIST-JANAF, based on the adiabatic calorimetry of Mah et al., U.S. Bureau of Mines Report of Investigations 5716 (1961), 53 to 296 K, and on drop calorimetry at higher temperatures. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [2.164, 10.267, 20.142, 20.329, 29.987, 38.647, 46.341, 53.201, 59.361, 64.932, 70.008]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+stdlib = [ "AlN_sg186_AluminumNitride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

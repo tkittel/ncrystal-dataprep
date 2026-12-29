@@ -1,0 +1,96 @@
+{
+ "AlN_sg186_AluminumNitride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1010514.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ott 1924",
+  "origin": "Crystallography Open Database entry 1010514",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1010514.html"
+ },
+ "cod_9008860.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963",
+  "origin": "Crystallography Open Database entry 9008860",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008860.html"
+ },
+ "cod_9011657.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "AMCSD entry of Xu and Ching 1993, cited by the data file",
+  "origin": "Crystallography Open Database entry 9011657",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011657.html"
+ },
+ "janaf_Al-071.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline AlN, per mol of AlN",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Al-071.txt"
+ },
+ "janaf_Al-071_text.csv": {
+  "doi": "10.18434/T42S31",
+  "note": "values given in the text",
+  "origin": "NIST-JANAF Thermochemical Tables (1998), text of table Al-071",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/pdf/JANAF-FourthEd-1998-Aluminum.pdf"
+ },
+ "mp-661.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-661",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-661"
+ },
+ "mp-661_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-661",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-661"
+ },
+ "nipko1998.csv": {
+  "doi": "10.1103/PhysRevB.57.10550",
+  "note": "values transcribed from Table II (page image) and the text",
+  "origin": "J. C. Nipko and C.-K. Loong, Phys. Rev. B 57 (1998) 10550",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.57.10550"
+ },
+ "phonondb_mp-661_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-661",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9"
+ },
+ "schulz1977.csv": {
+  "doi": "10.1016/0038-1098(77)90959-0",
+  "note": "values transcribed from Tables 1 and 2 (page images)",
+  "origin": "H. Schulz and K. H. Thiemann, Solid State Commun. 23 (1977) 815",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0038-1098(77)90959-0"
+ },
+ "sedmidubsky2009.csv": {
+  "doi": "10.1007/s10973-008-9246-1",
+  "note": "values transcribed from Table 1 (page image)",
+  "origin": "D. Sedmidubsky, J. Leitner, P. Svoboda, Z. Sofer and J. Machacek, J. Therm. Anal. Calorim. 95 (2009) 403",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1007/s10973-008-9246-1"
+ }
+}

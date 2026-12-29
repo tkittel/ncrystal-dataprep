@@ -1,0 +1,19 @@
+{
+ "id": "sedmidubsky2009_aln_entropy",
+ "reference": {
+  "authors": ["D.Sedmidubsky", "J.Leitner", "P.Svoboda", "Z.Sofer", "J.Machacek"],
+  "title": "Heat capacity and phonon spectra of A(III)N. Experiment and calculation",
+  "publication": "Journal of Thermal Analysis and Calorimetry 95 (2009) 403-407",
+  "year": 2009,
+  "doi": "10.1007/s10973-008-9246-1"
+ },
+ "origin": "Standard entropy of AlN at 298.15 K per mol of AlN, from the heat capacity measured by relaxation calorimetry (PPMS) from 2 to 300 K on a sintered pellet of AlN powder (the accuracy of the heat capacity is claimed not to exceed 3%), Table 1 of the publication, which gives no uncertainty.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [20.89]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# NIST-JANAF Thermochemical Tables, 4th edition (1998), table Al-071,
+# aluminum nitride (crystal), text (December 1979): S(298.15 K) = 20.14 +-
+# 0.21 J/(K mol), adopted heat capacities from the adiabatic calorimetry of
+# A. D. Mah, E. G. King, W. W. Weller and A. U. Christensen, U.S. Bur. Mines
+# RI 5716 (1961), 53 to 296 K, merged with their drop calorimetry from 399
+# to 1799 K, the entropy based on S(50 K) = 0.0692 cal/(K mol). Independent
+# heat capacity measurements from 55 to 330 K by A. F. Demidenko, V. I.
+# Koshchenko, L. D. Sabanova and Yu. M. Gran, Zh. Fiz. Khim. 49 (1975) 1585,
+# as quoted in the text (complete data not available): S(298.15 K) = 4.804
+# cal/(K mol) and H(298.15 K) - H(0) = 925 cal/mol.
+source,quantity,value,unit
+JANAF,S298_uncertainty,0.21,J/(K mol)
+Mah1961,S50,0.0692,cal/(K mol)
+Demidenko1975,S298,4.804,cal/(K mol)
+Demidenko1975,H298-H0,925,cal/mol

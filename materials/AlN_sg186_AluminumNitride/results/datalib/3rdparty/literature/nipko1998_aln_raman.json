@@ -1,0 +1,63 @@
+{
+ "id": "nipko1998_aln_raman",
+ "reference": {
+  "authors": ["J.C.Nipko", "C.-K.Loong"],
+  "title": "Phonon excitations and related thermal properties of aluminum nitride",
+  "publication": "Physical Review B 57 (1998) 10550-10554",
+  "year": 1998,
+  "doi": "10.1103/PhysRevB.57.10550"
+ },
+ "origin": "Energies of the optical phonons of AlN at the zone centre at room temperature (taken as 293 K), from the Raman measurements on a single crystal of L.E.McNeil, M.Grimsditch and R.H.French, Journal of the American Ceramic Society 76 (1993) 1132, as given in Table II of the publication, one series per mode (A1 and E1 transverse (TO) and longitudinal (LO) optical modes, low and high E2 modes).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1(LO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [110.7]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1(TO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [76.1]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1(LO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [113.6]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1(TO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [83.4]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2(high)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [81.8]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2(low)",
+   "method": "Raman",
+   "xi": [0.0],
+   "energy_meV": [31.2]
+  }
+ ]
+}

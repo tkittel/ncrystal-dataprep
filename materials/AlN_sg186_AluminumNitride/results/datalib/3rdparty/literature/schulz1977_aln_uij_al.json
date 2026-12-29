@@ -1,0 +1,29 @@
+{
+ "id": "schulz1977_aln_uij_al",
+ "reference": {
+  "authors": ["H.Schulz", "K.H.Thiemann"],
+  "title": "Crystal structure refinement of AlN and GaN",
+  "publication": "Solid State Communications 23 (1977) 815-819",
+  "year": 1977,
+  "doi": "10.1016/0038-1098(77)90959-0"
+ },
+ "origin": "Anisotropic displacements U11 (= U22) and U33 of Al in AlN (U12 = U11/2, U13 = U23 = 0 by symmetry), refined from single crystal X-ray data (automatic diffractometer, absorption corrected by Gaussian integration, isotropic extinction refined, R = 0.015), Table 2 of the publication. The temperature is not stated (taken as 293 K).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Al",
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0037],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "Al",
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.004],
+   "uij_err_AA2": [0.0002]
+  }
+ ]
+}

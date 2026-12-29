@@ -1,0 +1,15 @@
+# H. Schulz and K. H. Thiemann, Solid State Commun. 23 (1977) 815.
+# Single crystal X-ray diffraction (automatic diffractometer, absorption
+# corrected by Gaussian integration, isotropic extinction refined,
+# R = 0.015 and R(w) = 0.020 with anisotropic displacements, 0.015 and
+# 0.021 with isotropic ones). Temperature not stated (room temperature).
+# Table 1 (362 reflections measured, 186 averaged): lattice parameters (Aa)
+# from 25 reflections, a = 3.110(1), c = 4.980(1). Table 2, rows of AlN: Al
+# at (1/3,2/3,0), N at (1/3,2/3,z), U (isotropic refinement), U11 and U33
+# (anisotropic refinement) in Aa^2 (the table gives them times 100, as the
+# notes below it state, no unit printed), U22 = U11 = 2 U12, U13 = U23 = 0.
+# Standard deviations of the last digits in a separate column. Transcribed
+# from the page images, digits as printed.
+site,z,z_err,U,U_err,U11,U11_err,U33,U33_err
+Al,0,,0.0038,2,0.0037,2,0.0040,2
+N,0.3821,3,0.0044,2,0.0044,2,0.0046,4

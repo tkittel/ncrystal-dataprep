@@ -1,0 +1,22 @@
+# J. C. Nipko and C.-K. Loong, Phys. Rev. B 57 (1998) 10550, Table II:
+# measured zone centre optical phonon energies of AlN (meV), from the Raman
+# data of L. E. McNeil, M. Grimsditch and R. H. French, J. Am. Ceram. Soc.
+# 76 (1993) 1132, and longitudinal and shear sound velocities (km/s) of
+# polycrystalline AlN, from D. Gerlich, S. L. Dole and G. A. Slack, J. Phys.
+# Chem. Solids 47 (1986) 437 (refs. 18 and 42 of the caption), as quoted
+# there, in the printed order. The B1 modes (silent) have no measured value.
+# E2(high) and E2(low) are printed as E2 with superscripts 2 and 1. The
+# model column of the table is left out (fitted to these Raman energies).
+# Text: Debye temperature at 0 K of 800 to 825 K estimated from specific
+# heat data (their refs. 7 and 43). Transcribed from the page image.
+quantity,label,value,unit
+energy,A1(LO),110.7,meV
+energy,A1(TO),76.1,meV
+energy,B1(high),,meV
+energy,B1(low),,meV
+energy,E1(LO),113.6,meV
+energy,E1(TO),83.4,meV
+energy,E2(high),81.8,meV
+energy,E2(low),31.2,meV
+velocity,longitudinal,10.1,km/s
+velocity,shear,6.3,km/s
