@@ -1,0 +1,118 @@
+summary = """
+Thallium bromide (caesium chloride structure), stable up to the melting point at 733K. The lattice parameter is a=3.98Aa (Wyckoff 1963). Both sites are cubic (isotropic displacements). The VDOS curves come from the shell model "model 14" of Cowley and Okazaki (1967), fitted to the phonon frequencies they measured at 100K by inelastic neutron scattering (rms deviation 3.4% over 126 modes).
+
+The heat capacity is within 3% of the calorimetry of Takahashi and Westrum (1965) from 10 to 100K, where phonondb (PBEsol) is up to 15% too high. The phonons soften by a few per cent from 100 to 295K: the measured entropy at room temperature implies phonon energies 2.5% lower, and displacements about 5% larger, than those of the curves (0.0370Aa^2 for Tl and 0.0250Aa^2 for Br at 293K). The one measured Debye-Waller factor (X-ray powder) is lower still. No measured total cross sections were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of TlBr_sg221_ThaliumBromide.ncmat against the calorimetry of Takahashi
+# and Westrum, the Debye-Waller factor of Subhadra and Sirdeshmukh and the
+# phonon frequencies of Cowley and Okazaki.
+
+[[datafile]]
+file = "TlBr_sg221_ThaliumBromide_phonondb.ncmat"
+label = "phonondb mp-22875 (PBEsol)"
+reason = "VDOS calculated with phonopy from the PBEsol phonon calculation of mp-22875 in phonondb (with the LO-TO splitting from its Born charges), at its relaxed cell (a = 3.8982 Aa). Its frequencies are 3.9% below those measured at 100 K on average, with the transverse optic frequency at the zone centre -17.9% and the acoustic frequencies at the M point -16.1% (TA) and -17.8% (LA) off. Its harmonic Cv is +19.6%, +15.1%, +7.9%, +1.5% and -0.7% from the Cp of Takahashi and Westrum 1965 at 5, 10, 20, 50 and 100 K. Its entropy is closer to the measured one at room temperature than that of the shell model."
+extra = true
+
+[[datafile]]
+file = "TlBr_sg221_ThaliumBromide_mp.ncmat"
+label = "Materials Project mp-22875 (pheasy)"
+reason = "VDOS calculated with phonopy from the force constants of the phonons of mp-22875 in the Materials Project (pheasy, without the LO-TO splitting), at its relaxed cell (a = 3.9145 Aa). Its frequencies are 9.1% below those measured at 100 K on average, and its harmonic Cv is +24.9%, +20.8%, +12.2%, +2.8% and -0.3% from the measured Cp at 5, 10, 20, 50 and 100 K."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Calorimetry of Takahashi and Westrum 1965 (adiabatic, probable error 3% at 5 K, 0.5% at 10 K, under 0.1% above 20 K). Cv of the curves against the measured Cp at 5, 10, 20, 50 and 100 K: -6.3%, +2.0%, +2.6%, +0.3% and -1.0% (TlBr_sg221_ThaliumBromide.ncmat), +19.6%, +15.1%, +7.9%, +1.5% and -0.7% (phonondb) and +24.9%, +20.8%, +12.2%, +2.8% and -0.3% (Materials Project). The curves of TlBr_sg221_ThaliumBromide.ncmat come from a shell model fitted to the phonon frequencies measured at 100 K, and those of phonondb (PBEsol) are 3.9% softer on average, which raises Cv at low temperatures. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+xmin = 4
+xmax = 120
+
+[[plot.data]]
+literature = "takahashi1965_tlbr"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy from the calorimetry of Takahashi and Westrum 1965. It implies phonon energies which differ from those of TlBr_sg221_ThaliumBromide.ncmat by +1.0%, +0.7%, -0.7% and -2.5% at 50, 100, 200 and 298.15 K, and from those of phonondb by +4.4%, +4.6%, +3.2% and +1.5%, positive where the curves have the lower phonon energies. The phonon frequencies fall as the temperature rises: between 100 and 295 K by 4.1% on average for the 25 acoustic modes measured at both temperatures (Cowley and Okazaki 1967)."
+xmin = 10
+xmax = 400
+
+[[plot.data]]
+literature = "takahashi1965_tlbr_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Tl"
+cfg = [""]
+comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With its phonon energies scaled to the measured entropy at 298.15 K the shell model has 0.0389 Aa^2 for Tl at 293 K. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that by -4.9%, those of phonondb by +6.2%."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "subhadra1978_tlbr"
+element = "Tl"
+note = "one B for Tl and Br"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Br"
+cfg = [""]
+comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With its phonon energies scaled to the measured entropy at 298.15 K the shell model has 0.0262 Aa^2 for Br at 293 K. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that by -4.9%, those of phonondb by +0.6%."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "subhadra1978_tlbr"
+element = "Br"
+note = "one B for Tl and Br"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-M", "Gamma-R", "X-R", "M-R"]
+comment = "Phonon frequencies of TlBr measured at 100 K and, for some modes, 295 K by inelastic neutron scattering on a single crystal (Cowley and Okazaki 1967, Table 1, with the labels of the branches as published), and the transverse optic frequency at 2 and 290 K from infrared transmission (Lowndes and Martin 1969), against the branches of the shell model \"model 14\" of Cowley and Okazaki, from which the VDOS of TlBr_sg221_ThaliumBromide.ncmat was calculated, and of phonondb mp-22875 (PBEsol, with the LO-TO splitting). Over all measured modes the frequencies of the shell model are off by -0.2% on average (rms 3.4%, at most -13.0%), those of phonondb by -3.9% on average (rms 5.9%, at most -17.9%). From 100 to 295 K the frequencies fall by 4.1% on average for the acoustic modes and 2.7% for the others measured at both temperatures, while the transverse optic frequency at the zone centre changes by +1.5% from 2 to 290 K."
+
+[[plot.data]]
+literature = "cowley1967_tlbr"
+note = "100 K"
+
+[[plot.data]]
+literature = "cowley1967_tlbr_295k"
+note = "295 K"
+
+[[plot.data]]
+literature = "lowndes1969_tlbr"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_cowley1967_model14_tlbr"
+line = true
+line_reason = "Branches computed at steps of 0.005 in xi, smooth"
+vdos_of_cfg = ""
+branch_reason = "Each mode is named by its polarisation, as Cowley and Okazaki do: along the symmetry directions along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured), the lower of each pair acoustic (A), the higher optic (O). On the line (z,z,1/2) S1 has Tl along [110] and Br along [001], S4 the reverse. On (1/2,1/2,z) T1 moves Tl along [001], T2' Br along [001], and T5 both across [001]. Pairs with the same label are told apart as lower and upper."
+
+[[plot.data]]
+literature = "togo_phonondb_mp22875_tlbr"
+line = true
+line_reason = "Branches computed at steps of 0.005 in xi, smooth"
+vdos_of_datafile = "TlBr_sg221_ThaliumBromide_phonondb.ncmat"
+branch_reason = "Each mode is named by its polarisation, as Cowley and Okazaki do: along the symmetry directions along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured), the lower of each pair acoustic (A), the higher optic (O). On the line (z,z,1/2) S1 has Tl along [110] and Br along [001], S4 the reverse. On (1/2,1/2,z) T1 moves Tl along [001], T2' Br along [001], and T5 both across [001]. Pairs with the same label are told apart as lower and upper."
+
+[[plot.data]]
+literature = "togo_phonondb_mp22875_tlbr_nonac"
+line = true
+line_reason = "Branches computed at steps of 0.005 in xi, smooth"
+branch_reason = "Each mode is named by its polarisation, as Cowley and Okazaki do: along the symmetry directions along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured), the lower of each pair acoustic (A), the higher optic (O). On the line (z,z,1/2) S1 has Tl along [110] and Br along [001], S4 the reverse. On (1/2,1/2,z) T1 moves Tl along [001], T2' Br along [001], and T5 both across [001]. Pairs with the same label are told apart as lower and upper."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of TlBr was found. The measured phonon frequencies are in the plot of the phonon dispersion."

@@ -1,0 +1,129 @@
+{
+ "id": "cowley1967_tlbr_295k",
+ "reference": {
+  "authors": ["E.R.Cowley", "A.Okazaki"],
+  "title": "The lattice dynamics of thallous bromide",
+  "publication": "Proceedings of the Royal Society of London A 300 (1967) 45-61",
+  "year": 1967,
+  "doi": "10.1098/rspa.1967.0156"
+ },
+ "origin": "Phonon frequencies of TlBr at 295 K for the modes measured at both temperatures: the frequencies at 100 K less the changes nu(100 K) - nu(295 K) given below them in Table 1, with both uncertainties added in quadrature, measured by coherent inelastic neutron scattering on a single crystal (triple-axis, Harwell), Table 1 of the publication, along (0,0,z) (Gamma-X), (z,z,0) (Gamma-M), (z,z,z) (Gamma-R), (z,z,1/2) (X-R) and (1/2,1/2,z) (M-R), z in units of 2 pi/a of the cubic cell, with the labels of the branches as published (pairs with the same label told apart as lower and upper).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [1.41],
+   "frequency_err_THz": [0.032],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [3.33],
+   "frequency_err_THz": [0.113],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.1, 0.4, 0.5],
+   "frequency_THz": [0.51, 1.83, 1.94],
+   "frequency_err_THz": [0.022, 0.045, 0.054]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.1, 0.3, 0.5],
+   "frequency_THz": [3.45, 3.28, 3.35],
+   "frequency_err_THz": [0.076, 0.106, 0.086]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [0.15, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [0.384, 0.468, 0.593, 0.657, 0.68],
+   "frequency_err_THz": [0.018, 0.017, 0.021, 0.025, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [0.5],
+   "frequency_THz": [1.62],
+   "frequency_err_THz": [0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TA",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.5],
+   "frequency_THz": [0.35, 0.465, 0.55, 0.584, 0.57, 0.53],
+   "frequency_err_THz": [0.018, 0.025, 0.018, 0.022, 0.025, 0.025]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "LO",
+   "xi": [0.1, 0.5],
+   "frequency_THz": [3.43, 2.19],
+   "frequency_err_THz": [0.122, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "xi": [0.15, 0.2, 0.25, 0.3, 0.5],
+   "frequency_THz": [1.07, 1.37, 1.47, 1.47, 1.22],
+   "frequency_err_THz": [0.058, 0.045, 0.05, 0.072, 0.036]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TO",
+   "xi": [0.25, 0.5],
+   "frequency_THz": [1.53, 1.44],
+   "frequency_err_THz": [0.036, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-R",
+   "branch": "TA",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.5],
+   "frequency_THz": [0.5, 0.69, 0.84, 0.98, 1.28],
+   "frequency_err_THz": [0.018, 0.018, 0.018, 0.036, 0.032]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-R",
+   "branch": "LA",
+   "xi": [0.5],
+   "frequency_THz": [1.28],
+   "frequency_err_THz": [0.032]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-R",
+   "branch": "TO",
+   "xi": [0.5],
+   "frequency_THz": [2.63],
+   "frequency_err_THz": [0.099]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-R",
+   "branch": "LO",
+   "xi": [0.5],
+   "frequency_THz": [2.63],
+   "frequency_err_THz": [0.099]
+  }
+ ]
+}

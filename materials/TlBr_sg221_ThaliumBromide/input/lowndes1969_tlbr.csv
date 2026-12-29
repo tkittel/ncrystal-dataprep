@@ -1,0 +1,9 @@
+# Lowndes and Martin, Proc. R. Soc. Lond. A 308 (1969) 473, TlBr: static
+# dielectric constant eps0 (Table 2, p. 481, accurate to better than 0.5%),
+# transverse optic frequency omega0 (cm^-1) from the transmission minimum of
+# thin films (Table 3, p. 482, uncertainty about 0.5%) and eps_inf (Table 6,
+# p. 483, at 290 K from refractive indices in the literature, at 2 K derived
+# from it with the thermal contraction, marked with an asterisk there).
+T_K,eps0,omega_TO_invcm,eps_inf
+2,35.1,47.2,5.64
+290,30.4,47.9,5.34

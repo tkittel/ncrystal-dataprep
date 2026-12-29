@@ -1,0 +1,48 @@
+{
+ "subentry": "22782026",
+ "title": " Interaction of slow neutrons with natural ruthenium, rhodium, cadmium and thallium and some of their isotopes",
+ "authors": [
+  "K.Knopf",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "(J,ZP/A,352,449,1995)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19
+   ],
+   [
+    10.496,
+    10.238
+   ],
+   [
+    0.015,
+    0.02
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "No information",
+  "err-analys": "No information about source of uncertainties",
+  "facility": "FRM open pool research reactor.",
+  "rel-ref": "Auxiliary values Exp.details Exp.details Experimental details and data for auxiliary values",
+  "sample": "Homogeneous mixture of powder sample and various liquids with well known scattering densities. .Natural TL with mettalic purity of 99.99%.",
+  "comment": ".The result is a weighted mean of two separate runs",
+  "inc-spect": ".For 1.26 eV rhodium resonance filter was used .For 5.19 eV silver resonance filter was used",
+  "method": "Filtered neutron beam",
+  "status": ".Data taken from table 5 of main reference."
+ }
+}

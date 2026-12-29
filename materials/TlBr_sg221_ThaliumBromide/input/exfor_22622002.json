@@ -1,0 +1,42 @@
+{
+ "subentry": "22622002",
+ "title": "Neutron Cross Sections",
+ "authors": [
+  "L.Koester",
+  "W.Waschkowski",
+  "K.Knopf"
+ ],
+ "references": [
+  "(P,NEANDC(E)-232,(5),51,1982)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19
+   ],
+   [
+    10.5,
+    10.24
+   ],
+   [
+    0.02,
+    0.03
+   ]
+  ]
+ },
+ "conditions": {
+  "err-analys": "No Details Given",
+  "facility": ""
+ }
+}

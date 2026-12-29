@@ -1,0 +1,13 @@
+# Subhadra and Sirdeshmukh, Pramana 10 (1978) 597, Table 1 (p. 599): mean
+# Debye-Waller factor B (Aa^2, one B for both atoms) from X-ray powder
+# intensities at room temperature (Cu radiation, corrected for thermal diffuse
+# scattering), rms amplitude (Aa, total 3D), Debye temperatures (K) and
+# Schottky formation energies (eV) of six CsCl type halides. *_ref: the
+# printed superscript of the source of the value.
+crystal,B_AA2,B_err_AA2,u_rms,u_rms_err,theta_xray,theta_xray_err,theta_sh,theta_sh_ref,theta_el,theta_el_ref,Es_eq3,Es_MM1971,Es_expt,Es_expt_ref,Es_expt2,Es_expt2_ref
+CsBr,2.316,0.23,0.297,0.02,118,6,134,a,136,c,1.56,1.74,2.0,d,,
+CsI,2.592,0.12,0.314,0.01,101,2,101,a,115,c,1.58,1.41,1.9,d,,
+TlCl,2.790,0.08,0.325,0.01,101,2,157,a,125,c,1.03,1.27,1.3,d,,
+TlBr,2.718,0.09,0.321,0.01,95,2,118,a,114,c,1.16,1.20,,,,
+NH4Cl,1.823,0.16,0.263,0.01,268,11,285,b,270,c,1.65,1.20,1.23,e,0.8,d
+NH4Br,2.605,0.21,0.314,0.01,164,7,,,177,c,1.24,1.17,1.37,e,,

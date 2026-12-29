@@ -1,0 +1,81 @@
+NCMAT v8
+#
+# Thallium bromide (TlBr, cubic, SG-221 / Pm-3m)
+#
+# Under usual conditions this phase exists from 0 to 733K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Note: CsCl structure, cesium chloride structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008825
+#    https://www.crystallography.net/cod/9008825.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008793.html
+#    https://www.materialsproject.org/materials/mp-22875
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-22875 in phonondb [2], with the LO-TO splitting from its
+# Born charges, at its relaxed cell (a=3.8982Aa). Their mean squared
+# displacements at 293K are 0.0414Aa^2 (Tl) and 0.0264Aa^2 (Br).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for TlBr (mp-22875):
+#     https://mdr.nims.go.jp/datasets/29e3dea4-3723-4f61-9766-e35b685378bd
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 3.98
+@SPACEGROUP
+  221
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  Tl 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0005 0.0142
+  vdos_density .0010705 .0016435 .0021824 .0028695 .0037046 .0046454 .0056617
+     .0069397 .0081305 .0097611 .011339 .01317 .015214 .017418 .019757 .022564
+     .025305 .028665 .032916 .036803 .036936 .034547 .031631 .029852 .028597
+     .028028 .027395 .027004 .02694 .026651 .026818 .026902 .027103 .027759
+     .028051 .029264 .030383 .035146 .049185 .071369 .089837 .056466 .044065
+     .047782 .054759 .063254 .074061 .091885 .11904 .15965 .20413 .26955 .33705
+     .37922 .42586 .48995 .56314 .68563 .86234 1 .83504 .72734 .70573 .68411
+     .67804 .68146 .69814 .73531 .62457 .52105 .46416 .42776 .40349 .38908 .3868
+     .39818 .42928 .46834 .53318 .66098 .69776 .67501 .5711 .50436 .45885 .41828
+     .39363 .37694 .36557 .3598 .35688 .36538 .37228 .39666 .42093 .47668 .56086
+     .75085 .865 .69359 .60144 .54418 .51422 .47782 .46303 .43003 .42131 .38794
+     .36799 .2909 .22344 .22029 .21475 .21407 .21107 .21043 .20679 .2069 .20667
+     .20349 .20406 .20417 .20243 .203 .20436 .20447 .20512 .20739 .21088 .21593
+     .22435 .23371 .18487 .09689 .031703 .0015063 2.9568e-06 0
+@DYNINFO
+  element Tl
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0005 0.0141
+  vdos_density .0022596 .0035385 .004829 .0065299 .0087065 .011344 .014439
+     .018486 .022899 .02895 .035891 .044633 .055635 .0708 .11011 .17267 .2449
+     .34731 .52959 .78918 .91288 1 .90187 .74725 .67588 .63307 .60333 .5846 .5733
+     .56408 .55754 .55278 .55219 .55635 .56289 .57449 .58906 .62058 .69759 .85073
+     .99019 .70086 .55427 .49123 .46001 .45138 .49301 .75647 .65834 .42492 .39161
+     .39399 .38091 .36842 .38388 .40886 .42076 .43205 .46357 .49955 .3366 .18647
+     .14416 .14368 .15076 .16384 .18885 .22495 .18778 .14722 .12533 .10999 .098632
+     .09099 .088582 .096997 .11974 .149 .12792 .09105 .084657 .073595 .046685
+     .031519 .024484 .020196 .017389 .01526 .013729 .012542 .011517 .010934
+     .010158 .0099078 .0093012 .0092536 .0089593 .0090485 .0085311 .0064793
+     .0052721 .004377 .0038864 .003375 .0032114 .0029441 .0030003 .00295 .0031519
+     .003369 .0037853 .0042908 .0048201 .0053791 .0060006 .0066459 .0072881
+     .0080702 .0088284 .0095629 .010467 .011359 .012206 .013241 .014395 .015552
+     .016842 .018394 .020268 .022652 .026146 .032858 .031906 .016301 .005278
+     .00025135 0

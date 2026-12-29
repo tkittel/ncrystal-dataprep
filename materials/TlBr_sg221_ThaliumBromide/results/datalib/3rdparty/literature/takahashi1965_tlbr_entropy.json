@@ -1,0 +1,19 @@
+{
+ "id": "takahashi1965_tlbr_entropy",
+ "reference": {
+  "authors": ["Y.Takahashi", "E.F.Westrum"],
+  "title": "Thallous bromide and thallous iodide: heat capacities and thermodynamic properties from 5 to 350 K",
+  "publication": "Journal of Chemical and Engineering Data 10 (1965) 244-246",
+  "year": 1965,
+  "doi": "10.1021/je60026a012"
+ },
+ "origin": "Entropy of TlBr per mol of TlBr from 5 to 350 K, smoothed values of Table II of the publication (adiabatic calorimetry, converted from thermochemical calories, 4.184 J) (the entropy below 5 K extrapolated by the authors).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 350.0],
+   "s_J_per_K_mol": [0.251, 2.0, 5.4559, 9.8408, 14.6105, 19.4556, 24.2003, 28.7566, 33.0871, 37.1832, 44.6935, 51.3963, 57.4128, 62.8604, 67.8185, 72.3665, 76.5672, 80.4667, 84.111, 87.5293, 90.751, 93.7885, 96.663, 99.3909, 101.9892, 104.4661, 106.8594, 109.1187, 111.2944, 113.4282, 115.4366, 117.403, 118.0306, 119.2858, 121.1268, 122.5912, 122.9259, 131.0429]
+  }
+ ]
+}

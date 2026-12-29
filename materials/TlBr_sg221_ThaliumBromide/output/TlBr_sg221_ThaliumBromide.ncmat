@@ -1,0 +1,89 @@
+NCMAT v8
+#
+# Thallium bromide (TlBr, cubic, SG-221 / Pm-3m)
+#
+# Under usual conditions this phase exists from 0 to 733K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Note: CsCl structure, cesium chloride structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008825
+#    https://www.crystallography.net/cod/9008825.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008793.html
+#    https://www.materialsproject.org/materials/mp-22875
+#
+# The VDOS curves were calculated from the shell model "model 14" of [1]
+# (parameters as published, fitted to the phonon frequencies of TlBr
+# measured at 100K by inelastic neutron scattering [1]), on a mesh of 100^3
+# wave vectors (Gaussian broadening of 0.1meV). Their heat capacity agrees
+# with the calorimetry of [2] within 3% from 10 to 100K, and their
+# entropy within 2% from 20 to 200K. The phonon frequencies fall by a
+# few per cent from 100 to 295K [1]: at room temperature the measured
+# entropy [2] implies phonon energies 2.5% below those of the curves,
+# and displacements about 5% above their mean squared displacements at
+# 293K, 0.0370Aa^2 (Tl) and 0.0250Aa^2 (Br).
+#
+# References:
+#  [1]: E. R. Cowley and A. Okazaki, "The lattice dynamics of thallous
+#       bromide", Proceedings of the Royal Society of London A 300 (1967) 45,
+#       https://doi.org/10.1098/rspa.1967.0156
+#  [2]: Y. Takahashi and E. F. Westrum, "Thallous bromide and thallous
+#       iodide: heat capacities and thermodynamic properties from 5 to
+#       350K", Journal of Chemical and Engineering Data 10 (1965) 244,
+#       https://doi.org/10.1021/je60026a012
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 3.98
+@SPACEGROUP
+  221
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  Tl 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0005 0.0147
+  vdos_density .0013255 .0018904 .0025756 .0033516 .0042595 .0052805 .0064069
+     .0076916 .0090749 .010608 .012296 .014103 .016103 .01824 .020565 .023105
+     .025833 .028921 .032518 .037041 .042004 .045182 .045739 .044754 .042912
+     .040441 .038257 .036929 .036094 .035585 .035208 .034985 .034904 .034959
+     .035242 .035717 .036535 .037687 .03937 .041717 .045225 .050493 .055375
+     .053747 .046638 .041066 .039156 .04057 .043426 .044754 .048908 .067238 .11306
+     .19041 .27011 .3242 .37966 .47537 .61071 .72891 .79572 .86424 .95503 1 .97944
+     .94004 .90707 .87752 .8334 .77088 .69422 .61156 .54647 .50749 .48994 .49336
+     .51049 .52848 .54475 .56231 .5833 .60899 .64111 .66296 .63769 .57645 .52463
+     .49165 .46895 .45225 .43897 .42869 .41897 .41092 .40904 .41747 .43897 .48094
+     .55803 .67709 .79529 .86895 .90321 .88266 .79657 .69122 .5833 .4651 .37246
+     .33413 .32441 .32051 .31756 .31499 .31281 .31096 .30942 .30822 .30732 .30672
+     .30642 .30647 .30681 .30745 .30844 .30938 .30642 .28574 .23889 .18702 .14925
+     .12317 .10308 .086253 .071263 .057045 .042223 .0257 .01051 .0023345 .00024188
+     1.0668e-05 0
+@DYNINFO
+  element Tl
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0005 0.0147
+  vdos_density .0027945 .0040488 .0056121 .0074635 .0097152 .012384 .01551
+     .019264 .023642 .028861 .035063 .042421 .051373 .062157 .076026 .098237
+     .14062 .21041 .30726 .44354 .61512 .76501 .86741 .95287 1 .93116 .7901 .69515
+     .65276 .6331 .62292 .61987 .62157 .62733 .6375 .65141 .66938 .69176 .71991
+     .75551 .80366 .86843 .92201 .89454 .80163 .72703 .70397 .74873 .79145 .68396
+     .52357 .46287 .48016 .52933 .56901 .57613 .57579 .59376 .62597 .6158 .49881
+     .32075 .18657 .13238 .12353 .12821 .13645 .147 .16029 .17226 .1688 .14686
+     .12479 .11339 .11397 .12292 .12421 .1096 .092404 .081044 .073584 .06782
+     .062665 .055985 .045303 .033791 .025914 .021302 .018325 .016195 .014588
+     .013337 .012353 .011601 .011065 .010722 .010556 .01057 .010783 .01116 .011462
+     .011458 .011055 .010027 .0084062 .0067548 .0054459 .0046762 .0046151 .0050899
+     .0058189 .0066667 .007606 .0086199 .0096948 .010817 .01198 .013171 .014388
+     .015622 .016874 .018132 .019396 .020668 .021943 .023218 .024466 .025521
+     .026019 .025727 .024791 .023445 .021797 .019881 .017667 .015046 .011723
+     .0074127 .0031061 .00070024 7.3143e-05 3.2438e-06 0
