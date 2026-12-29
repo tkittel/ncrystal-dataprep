@@ -1,0 +1,20 @@
+{
+ "id": "steiner1994_znf2_zn",
+ "reference": {
+  "authors": ["M.Steiner", "W.Potzel", "M.Köfferlein", "H.Karzel", "W.Schiessl", "G.M.Kalvius", "D.W.Mitchell", "N.Sahoo", "H.H.Klauss", "T.P.Das", "R.S.Feigelson", "G.Schmidt"],
+  "title": "Lattice dynamics and hyperfine interactions in ZnF2 single crystals",
+  "publication": "Physical Review B 50 (1994) 13355-13363",
+  "year": 1994,
+  "doi": "10.1103/PhysRevB.50.13355"
+ },
+ "origin": "Mean squared displacement of Zn in ZnF2 at low temperature, from the anisotropic Lamb-Mössbauer factor of the 93.31 keV resonance of 67Zn in single crystals measured between 1.1 and 4.2 K (taken as 4.2 K), f = 2.4(1)%, 2.3(2)% and 1.4(2)% along the principal axes of the electric field gradient, as given in the abstract of the publication: the mean of <x^2> = -ln(f)/k^2 over the three orthogonal axes (k = 47.29 1/Aa).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [4.2],
+   "msd_AA2": [0.001755],
+   "msd_err_AA2": [2.6e-05]
+  }
+ ]
+}

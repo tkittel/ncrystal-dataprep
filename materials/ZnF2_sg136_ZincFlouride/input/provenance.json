@@ -1,0 +1,123 @@
+{
+ "ZnF2_sg136_ZincFlouride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2103615.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "O'Toole and Streltsov 2001, synchrotron X-ray, 293 K, uij",
+  "origin": "Crystallography Open Database entry 2103615",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2103615.html"
+ },
+ "cod_9007539.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Baur and Khan 1971 (via AMCSD), the structure of the data file",
+  "origin": "Crystallography Open Database entry 9007539",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9007539.html"
+ },
+ "cod_9009079.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963",
+  "origin": "Crystallography Open Database entry 9009079",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009079.html"
+ },
+ "exfor_20602017.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Dilg et al. 1974, Zn metal",
+  "origin": "EXFOR subentry 20602017",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/206/20602.json"
+ },
+ "exfor_21660011.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Koester et al. 1979, MgF2 powder",
+  "origin": "EXFOR subentry 21660011",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/216/21660.json"
+ },
+ "exfor_21980010.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Koester et al. 1985, Zn metal and compounds, per Zn atom",
+  "origin": "EXFOR subentry 21980010",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/219/21980.json"
+ },
+ "mp-1873.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-1873",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1873"
+ },
+ "mp-1873_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, VDOS candidate",
+  "origin": "Materials Project phonons of mp-1873",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1873"
+ },
+ "phonondb_mp-1873_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-1873",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87"
+ },
+ "porto1967_table1.csv": {
+  "doi": "10.1103/PhysRev.154.522",
+  "note": "values transcribed from Table I",
+  "origin": "S. P. S. Porto, P. A. Fleury and T. C. Damen, Phys. Rev. 154 (1967) 522",
+  "retrieved": "2026-12-24",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRev.154.522"
+ },
+ "rimai1977_abstract.csv": {
+  "doi": "10.1103/PhysRevB.16.4069",
+  "note": "values given in the abstract",
+  "origin": "D. S. Rimai, Phys. Rev. B 16 (1977) 4069",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.16.4069"
+ },
+ "steiner1994_abstract.csv": {
+  "doi": "10.1103/PhysRevB.50.13355",
+  "note": "values given in the abstract",
+  "origin": "M. Steiner, W. Potzel, M. Koefferlein et al., Phys. Rev. B 50 (1994) 13355",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.50.13355"
+ },
+ "stout1955_table1.csv": {
+  "doi": "10.1063/1.1740657",
+  "note": "values transcribed from Table I",
+  "origin": "J. W. Stout and E. Catalano, J. Chem. Phys. 23 (1955) 2013",
+  "retrieved": "2026-12-24",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1740657"
+ },
+ "stout1955_table2.csv": {
+  "doi": "10.1063/1.1740657",
+  "note": "values transcribed from Table II",
+  "origin": "J. W. Stout and E. Catalano, J. Chem. Phys. 23 (1955) 2013",
+  "retrieved": "2026-12-24",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1740657"
+ }
+}

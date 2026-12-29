@@ -1,0 +1,12 @@
+# Reference: S. P. S. Porto, P. A. Fleury, and T. C. Damen, "Raman Spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2", Phys. Rev. 154, 522-526 (10 February 1967)
+# Table I, p. 523
+# Caption: Raman-active phonons.
+# Units as printed: (cm^-1) under each compound (printed cm⁻¹)
+# Footnotes: none
+# Notes: measured at room temperature (abstract, p. 522). The FeF2 sample was misoriented in the x-y plane by 19 degrees (Fig. 5 caption, p. 525).
+# Not in the table (text, p. 526): B1g at ~20 K is ~71 cm^-1 (FeF2) and ~57 cm^-1 (MnF2).
+symmetry,TiO2,MgF2,ZnF2,FeF2,MnF2
+B1g,143,92,70,73,61
+Eg,447,295,253,257,247
+A1g,612,410,350,340,341
+B2g,826,515,522,496,476

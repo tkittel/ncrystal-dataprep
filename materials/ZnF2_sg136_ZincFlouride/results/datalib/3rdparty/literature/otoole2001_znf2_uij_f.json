@@ -1,0 +1,39 @@
+{
+ "id": "otoole2001_znf2_uij_f",
+ "reference": {
+  "authors": ["N.J.O'Toole", "V.A.Streltsov"],
+  "title": "Synchrotron X-ray analysis of the electron density in CoF2 and ZnF2",
+  "publication": "Acta Crystallographica B57 (2001) 128-135",
+  "year": 2001,
+  "doi": "10.1107/S0108768100017353"
+ },
+ "origin": "Anisotropic displacements U11 (= U22), U33 and U12 of F in ZnF2 at 293 K from synchrotron X-ray diffraction on a single crystal sphere (Photon Factory BL14A, 0.84 Aa, R = 0.014, corrected for absorption and extinction), as given in COD 2103615, F at (x,x,0).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "F",
+   "position": [0.3024, 0.3024, 0],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.01307],
+   "uij_err_AA2": [0.0001]
+  },
+  {
+   "site": "F",
+   "position": [0.3024, 0.3024, 0],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0108],
+   "uij_err_AA2": [0.00017]
+  },
+  {
+   "site": "F",
+   "position": [0.3024, 0.3024, 0],
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.00515],
+   "uij_err_AA2": [0.00017]
+  }
+ ]
+}

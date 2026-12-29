@@ -1,0 +1,71 @@
+{
+ "id": "rimai1977_znf2_sound",
+ "reference": {
+  "authors": ["D.S.Rimai"],
+  "title": "Elastic properties of ZnF2 between 4.2 and 300 K",
+  "publication": "Physical Review B 16 (1977) 4069-4077",
+  "year": 1977,
+  "doi": "10.1103/PhysRevB.16.4069"
+ },
+ "origin": "Sound velocities of ZnF2 at room temperature (taken as 293 K), from the adiabatic elastic constants measured by pulse superposition on a single crystal, as given in the abstract of the publication (C11 = 125.5, C12 = 91.8, C13 = 83.0, C33 = 192.2, C44 = 39.5, C66 = 80.7 GPa), v = sqrt(C/rho) with the X-ray density 4.950 g/cm3 (cell of Baur and Khan 1971), along [001] (Gamma-Z: C33, C44), [100] (Gamma-X: C11, C44, C66) and [110] (Gamma-M: (C11+C12+2C66)/2, (C11-C12)/2, C44), one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "LA",
+   "velocity_m_per_s": 6231,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-Z",
+   "branch": "TA [100]",
+   "velocity_m_per_s": 2825,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 5035,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 2825,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 4038,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 6185,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1845,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 2825,
+   "method": "ultrasound"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "otoole2001_znf2_zn",
+ "reference": {
+  "authors": ["N.J.O'Toole", "V.A.Streltsov"],
+  "title": "Synchrotron X-ray analysis of the electron density in CoF2 and ZnF2",
+  "publication": "Acta Crystallographica B57 (2001) 128-135",
+  "year": 2001,
+  "doi": "10.1107/S0108768100017353"
+ },
+ "origin": "Mean squared displacement (Ueq) of Zn in ZnF2 at 293 K, from the anisotropic displacements of synchrotron X-ray diffraction on a single crystal sphere (Photon Factory BL14A, 0.84 Aa, R = 0.014, corrected for absorption and extinction), as given in COD 2103615.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00876],
+   "msd_err_AA2": [5e-05]
+  }
+ ]
+}

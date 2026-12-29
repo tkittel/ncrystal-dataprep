@@ -1,0 +1,47 @@
+# Reference: J. W. Stout and E. Catalano, "Heat Capacity of Zinc Fluoride from 11 to 300°K. Thermodynamic Functions of Zinc Fluoride. Entropy and Heat Capacity Associated with the Antiferromagnetic Ordering of Manganous Fluoride, Ferrous Fluoride, Cobaltous Fluoride, and Nickelous Fluoride", J. Chem. Phys. 23, 2013-2022 (1955)
+# Table II, p. 2015
+# TABLE II. Thermodynamic properties of ZnF2.
+# Footnote: Cp is the differential heat capacity corrected for curvature. Extrapolation to 0 K was made on a plot of Cp/T^3 versus T.
+# Extrapolated contribution to the entropy below 10 K: 0.008 cal deg-1 mole-1.
+# Accuracy of smoothed Cp: 3% at 15 K, 1% at 20 K, 0.2% between 40 and 200 K; above 200 K increasing to about 0.5% at 300 K.
+# Accuracy of S, H-H0 and -(F-H0)/T: about 0.2% above 60 K; entries are given to higher precision than this for internal consistency.
+# S and F exclude nuclear spin and isotopic mixing contributions.
+# H-H0 unit is printed "cal deg-1" in the column head; dimensionally it is cal/mol.
+T_K,Cp_cal_per_deg_mol,S_cal_per_deg_mol,H_minus_H0_cal_per_mol,minus_F_minus_H0_over_T_cal_per_deg_mol,S_err,H_err,F_err
+15,0.086,0.027,0.31,0.007,,,
+20,0.235,0.070,1.07,0.017,,,
+25,0.479,0.147,2.81,0.034,,,
+30,0.816,0.262,6.02,0.062,,,
+35,1.213,0.417,11.07,0.101,,,
+40,1.660,0.608,18.24,0.152,,,
+45,2.139,0.831,27.72,0.215,,,
+50,2.637,1.082,39.65,0.289,,,
+55,3.158,1.358,54.14,0.374,,,
+60,3.682,1.655,71.24,0.468,,,
+65,4.200,1.970,90.95,0.571,,,
+70,4.701,2.300,113.2,0.683,,,
+80,5.703,2.993,165.2,0.928,,,
+90,6.662,3.721,227.1,1.198,,,
+100,7.547,4.469,298.2,1.487,,,
+110,8.374,5.228,377.9,1.793,,,
+120,9.157,5.990,465.6,2.111,,,
+130,9.863,6.751,560.7,2.438,,,
+140,10.51,7.506,662.6,2.773,,,
+150,11.10,8.252,770.7,3.114,,,
+160,11.65,8.986,884.5,3.458,,,
+170,12.14,9.707,1003.4,3.804,,,
+180,12.58,10.413,1127.0,4.152,,,
+190,12.99,11.104,1254.9,4.500,,,
+200,13.35,11.780,1386.6,4.847,,,
+210,13.69,12.440,1521.9,5.193,,,
+220,13.99,13.084,1660.3,5.537,,,
+230,14.27,13.712,1801.7,5.879,,,
+240,14.53,14.325,1945.7,6.218,,,
+250,14.76,14.923,2092.2,6.554,,,
+260,14.97,15.506,2240.8,6.887,,,
+270,15.18,16.075,2391.6,7.217,,,
+280,15.38,16.631,2544.4,7.543,,,
+290,15.56,17.173,2699.1,7.866,,,
+300,15.72,17.704,2855.4,8.185,,,
+273.16,15.24,16.25,2440,7.32,,,
+298.16,15.69,17.61,2827,8.13,0.03,5,0.02

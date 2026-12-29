@@ -1,0 +1,63 @@
+# Reference: J. W. Stout and E. Catalano, "Heat Capacity of Zinc Fluoride from 11 to 300°K. Thermodynamic Functions of Zinc Fluoride. Entropy and Heat Capacity Associated with the Antiferromagnetic Ordering of Manganous Fluoride, Ferrous Fluoride, Cobaltous Fluoride, and Nickelous Fluoride", J. Chem. Phys. 23, 2013-2022 (1955)
+# Table I, p. 2014
+# TABLE I. The heat capacity of ZnF2. 0 deg C = 273.16 deg K. Molecular weight 103.38.
+# Defined calorie = 4.1840 absolute joules (p. 2014 text).
+# Calorimeter contained 269.44 g in vacuo (2.6063 moles) of ZnF2 (p. 2014 text).
+# Rows in printed order: left block top to bottom, then right block.
+# dH/dT equals Cp only where the curvature correction is negligible.
+T_av_K,approx_dT_K,dH_dT_cal_per_deg_mol
+59.18,4.23,3.598
+54.53,2.64,3.110
+58.80,5.91,3.554
+65.25,7.01,4.226
+72.14,6.77,4.916
+78.81,6.56,5.583
+85.27,6.36,6.221
+91.62,6.39,6.805
+98.14,6.65,7.389
+104.09,5.91,7.891
+110.31,6.49,8.393
+117.03,6.97,8.930
+124.09,7.20,9.459
+131.60,7.82,9.969
+139.40,7.78,10.47
+147.63,8.53,10.96
+155.00,7.90,11.39
+162.90,7.75,11.79
+170.80,7.95,12.17
+178.91,8.11,12.53
+11.03,0.42,0.033
+11.89,0.92,0.040
+12.96,1.40,0.053
+14.68,1.23,0.080
+16.19,1.56,0.112
+17.87,1.49,0.159
+19.48,1.75,0.216
+21.47,2.51,0.298
+23.94,2.58,0.420
+26.82,2.93,0.594
+29.72,2.83,0.796
+32.72,3.22,1.027
+35.93,3.38,1.293
+39.25,3.25,1.593
+43.10,4.40,1.954
+47.56,4.52,2.393
+52.10,4.61,2.849
+56.98,5.14,3.364
+188.59,6.90,12.93
+195.71,7.14,13.21
+203.00,7.03,13.46
+210.03,6.72,13.69
+217.10,7.07,13.90
+224.10,6.78,14.11
+233.54,6.43,14.37
+240.41,6.85,14.53
+247.27,6.61,14.69
+253.92,6.39,14.84
+260.57,6.19,14.98
+267.49,5.99,15.11
+272.66,5.85,15.24
+279.50,6.80,15.35
+286.36,6.59,15.50
+292.97,6.42,15.59
+299.42,6.24,15.73

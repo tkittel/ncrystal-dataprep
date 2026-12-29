@@ -1,0 +1,91 @@
+NCMAT v8
+#
+# Zinc fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to 1145K.
+#
+# Structure converted from:
+#
+#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
+#     rutile-type structures"
+#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+#    DOI: https://dx.doi.org/10.1107/S0567740871005466
+#    Crystallography Open Database entry 9007539
+#    https://www.crystallography.net/cod/9007539.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2103615.html
+#    https://www.crystallography.net/cod/9009079.html
+#    https://www.materialsproject.org/materials/mp-1873
+#
+# The VDOS curves were calculated with Phonopy [1] from the force constants of
+# mp-1873 of the Materials Project [2] (pheasy, without Born charges), leaving
+# out the imaginary frequencies of the transverse acoustic branch along
+# Gamma-M near Gamma. Their harmonic heat capacity is above the measured one
+# [3] by 10% at 20K and 11% at 50K, and their entropy at 298.16K +2.9% from
+# the measured one. The mean squared displacements at 293K are 0.0072Aa^2 (Zn)
+# and 0.0119Aa^2 (F), while X-ray diffraction gives 0.0088 (Zn) and 0.0123Aa^2
+# (F) [4].
+#
+# The shapes of the anisotropic displacements (uij) are those measured by
+# synchrotron X-ray diffraction on a single crystal at 293K [4]. Only the
+# shapes are used, the magnitudes of the displacements follow from the VDOS
+# curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of ZnF2 (mp-1873):
+#       https://www.materialsproject.org/materials/mp-1873
+#  [3]: Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
+#       to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
+#       Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657
+#  [4]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
+#       the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
+#       (2001) 128, https://doi.org/10.1107/S0108768100017353
+#
+@CELL
+  lengths 4.7048 !! 3.1338
+  angles 90 90 90
+@SPACEGROUP
+  136
+@ATOMSITES
+  F .3024 .3024 0 uij 0.01307 0.01307 0.0108 -0.00515 0 0
+  Zn 0 0 0 uij 0.00917 0.00917 0.00793 -0.00111 0 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.0655
+  vdos_density .0028783 .0040802 .0055055 .0072146 .0092074 .011572 .014385
+     .017743 .021983 .027805 .038258 .051207 .060992 .071412 .08454 .11153 .15664
+     .1908 .20776 .23728 .25212 .25147 .28474 .29631 .27283 .26549 .27071 .25016
+     .25669 .25212 .23157 .23027 .34035 1 .97065 .5698 .64596 .5848 .42922 .36562
+     .34181 .33708 .30969 .26239 .23451 .20483 .16699 .12577 .11272 .1054 .10453
+     .12027 .15253 .21037 .22162 .20907 .29599 .45858 .36888 .28735 .24837 .21934
+     .20026 .26549 .43428 .42433 .34165 .29648 .26207 .23646 .27218 .36252 .42449
+     .42009 .3953 .36367 .36122 .3865 .40819 .42074 .46217 .56181 .5362 .35747
+     .23157 .21102 .20483 .26305 .39123 .45776 .52691 .45727 .31197 .25766 .23532
+     .21918 .20597 .19602 .18852 .18673 .18966 .14625 .1023 .067988 .03953 .05923
+     .12774 .21934 .2531 .27202 .31295 .35388 .41536 .48304 .43933 .32029 .27202
+     .24886 .23761 .24103 .26859 .20059 .079028 .041716 .023858 .0065329 .00019015
+     0
+@DYNINFO
+  element Zn
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0655
+  vdos_density .0092428 .013077 .017661 .023257 .029893 .038007 .047972 .060385
+     .07693 .1023 .1625 .24173 .2909 .3438 .41073 .53468 .75958 .90316 .92298
+     .99888 1 .90559 .99103 .78052 .48046 .38904 .41727 .42326 .53206 .81716
+     .73191 .63059 .61021 .80202 .80557 .62629 .69452 .67938 .56029 .52215 .5416
+     .5788 .56197 .48289 .42625 .37465 .33072 .28547 .32492 .36007 .36418 .43933
+     .59619 .86913 .86222 .80314 .77622 .71789 .66816 .5601 .41933 .28828 .2206
+     .20695 .30024 .34661 .25631 .19929 .12599 .082277 .10565 .16723 .20826 .1963
+     .17467 .15279 .14715 .15822 .16003 .14233 .1427 .16317 .15263 .10421 .076986
+     .067826 .060142 .07966 .12365 .14765 .1719 .14907 .098673 .078856 .070088
+     .063526 .05773 .052982 .048701 .0447 .041914 .036568 .029482 .022135 .01536
+     .021256 .04055 .065975 .073303 .068667 .067003 .065975 .068031 .068854
+     .058759 .048289 .043036 .039297 .036605 .035371 .03524 .027856 .019013
+     .013829 .008796 .00255 7.5902e-05 0

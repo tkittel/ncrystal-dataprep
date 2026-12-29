@@ -1,0 +1,96 @@
+NCMAT v8
+#
+# Zinc fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to 1145K.
+#
+# Structure converted from:
+#
+#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
+#     rutile-type structures"
+#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+#    DOI: https://dx.doi.org/10.1107/S0567740871005466
+#    Crystallography Open Database entry 9007539
+#    https://www.crystallography.net/cod/9007539.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2103615.html
+#    https://www.crystallography.net/cod/9009079.html
+#    https://www.materialsproject.org/materials/mp-1873
+#
+# The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
+# calculation of mp-1873 (with Born charges) in phonondb [2], with all phonon
+# energies scaled: those above 30meV by 1.033, the mean ratio of the measured
+# Raman frequencies of the Eg, A1g and B2g modes [3] to the calculated ones,
+# and those below 15meV by 1.076 (linear in between), fitted to the heat
+# capacity measured from 11 to 150K [4]. Unscaled, the calculated harmonic
+# heat capacity is above the measured one by 24% at 20K and 12% at 50K.
+# Scaled, it is within 2.6% of it from 15 to 150K, and its entropy at 298.16K
+# is -0.9% from the measured one. The mean squared displacements at 293K are
+# 0.0068Aa^2 (Zn) and 0.0108Aa^2 (F), while X-ray diffraction gives 0.0088
+# (Zn) and 0.0123Aa^2 (F) [5].
+#
+# The shapes of the anisotropic displacements (uij) are those measured by
+# synchrotron X-ray diffraction on a single crystal at 293K [5]. Only the
+# shapes are used, the magnitudes of the displacements follow from the VDOS
+# curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: phonondb of A. Togo, ZnF2 (mp-1873):
+#       https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87
+#  [3]: Porto, S. P. S., Fleury, P. A. and Damen, T. C., "Raman spectra of
+#       TiO2, MgF2, ZnF2, FeF2, and MnF2", Physical Review 154 (1967) 522,
+#       https://doi.org/10.1103/PhysRev.154.522
+#  [4]: Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
+#       to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
+#       Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657
+#  [5]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
+#       the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
+#       (2001) 128, https://doi.org/10.1107/S0108768100017353
+#
+@CELL
+  lengths 4.7048 !! 3.1338
+  angles 90 90 90
+@SPACEGROUP
+  136
+@ATOMSITES
+  F .3024 .3024 0 uij 0.01307 0.01307 0.0108 -0.00515 0 0
+  Zn 0 0 0 uij 0.00917 0.00917 0.00793 -0.00111 0 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002152 0.066627806451613
+  vdos_density .0026641 .0040995 .0058491 .0079431 .010375 .013162 .016337
+     .019903 .023906 .028412 .034024 .043069 .055044 .0669 .079693 .10077 .13398
+     .16598 .18281 .19955 .21444 .21669 .22531 .25351 .2482 .22991 .23753 .26097
+     .2561 .25569 .22527 .19491 .21124 .35662 1 .94696 .63051 .56098 .46163 .40036
+     .39207 .37308 .36007 .30772 .26725 .23847 .20457 .16753 .13882 .11972 .11024
+     .11695 .13918 .17925 .1912 .1974 .28707 .40111 .33252 .27047 .22978 .2122
+     .20494 .23975 .40087 .45647 .35748 .29764 .25937 .23793 .28454 .35474 .38322
+     .38634 .37411 .35553 .35233 .37693 .39226 .39173 .43729 .52993 .50696 .33788
+     .22359 .19661 .18974 .22783 .29517 .42223 .61894 .46319 .28988 .25473 .23413
+     .21782 .20399 .19188 .18226 .17868 .17382 .12617 .069407 .028632 .021782
+     .060218 .11178 .17659 .21005 .22409 .28274 .34544 .42963 .54811 .45288 .35094
+     .30596 .27698 .25559 .23544 .21576 .19607 .098269 .0066954 2.2838e-05 0
+@DYNINFO
+  element Zn
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002152 0.066627806451613
+  vdos_density .01157 .017905 .025725 .035267 .046595 .059951 .075684 .09413
+     .11595 .14207 .17407 .21594 .27254 .33228 .39365 .49566 .67298 .84766 .90261
+     .95338 1 .97419 .95024 .96773 .58935 .41644 .3873 .45227 .51803 .71831 .77246
+     .64941 .60413 .63265 .86405 .88074 .77429 .73904 .58812 .51859 .55546 .60141
+     .63139 .56355 .49323 .44847 .41786 .40918 .4108 .40532 .40235 .45944 .60086
+     .84568 .87063 .81703 .78713 .7898 .76482 .62578 .45173 .32779 .26631 .22817
+     .30322 .3443 .23931 .16577 .10641 .082793 .11762 .16838 .19128 .19074 .18027
+     .16681 .16079 .17219 .17222 .15106 .15032 .16798 .15553 .10448 .078094
+     .067339 .059906 .074792 .10029 .14868 .22368 .16452 .098564 .083923 .074739
+     .067221 .060665 .054666 .049062 .043977 .039684 .032378 .021208 .0095421
+     .007645 .021265 .038851 .059186 .067264 .062066 .067073 .072583 .079503
+     .087972 .080572 .073097 .068939 .064736 .059943 .05147 .04007 .028747 .012417
+     .00092591 3.4091e-06 0

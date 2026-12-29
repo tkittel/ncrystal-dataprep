@@ -1,0 +1,19 @@
+{
+ "id": "stout1955_znf2_entropy",
+ "reference": {
+  "authors": ["J.W.Stout", "E.Catalano"],
+  "title": "Heat capacity of zinc fluoride from 11 to 300 K. Thermodynamic functions of zinc fluoride. Entropy and heat capacity associated with the antiferromagnetic ordering of manganous fluoride, ferrous fluoride, cobaltous fluoride, and nickelous fluoride",
+  "publication": "Journal of Chemical Physics 23 (1955) 2013-2022",
+  "year": 1955,
+  "doi": "10.1063/1.1740657"
+ },
+ "origin": "Entropy of ZnF2 per mol of ZnF2 from 15 to 300 K, Table II of the publication, the integral of Cp/T of the measured heat capacity (0.008 cal/(K mol) extrapolated below 10 K), converted from cal with 1 cal = 4.1840 J. S(298.16 K) = 17.61(3) cal/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 300.0],
+   "s_J_per_K_mol": [0.113, 0.2929, 0.615, 1.0962, 1.7447, 2.5439, 3.4769, 4.5271, 5.6819, 6.9245, 8.2425, 9.6232, 12.5227, 15.5687, 18.6983, 21.874, 25.0622, 28.2462, 31.4051, 34.5264, 37.5974, 40.6141, 43.568, 46.4591, 49.2875, 52.049, 54.7435, 57.371, 59.9358, 62.4378, 64.8771, 67.2578, 69.5841, 71.8518, 74.0735]
+  }
+ ]
+}

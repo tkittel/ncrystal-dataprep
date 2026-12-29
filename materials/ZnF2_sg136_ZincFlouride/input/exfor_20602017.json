@@ -1,0 +1,53 @@
+{
+ "subentry": "20602017",
+ "title": "-Neutron total cross sections at 18.8 eV-.",
+ "authors": [
+  "W.Dilg"
+ ],
+ "references": [
+  "(J,ZN/A,29,1750,197411)",
+  "(J,NIM,100,83,1972)",
+  "(P,NEANDC(E)-162U,197502)",
+  "(J,NIM,122,343,197407)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "EN-ERR",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    18.8
+   ],
+   [
+    1.0
+   ],
+   [
+    4.09
+   ],
+   [
+    0.03
+   ]
+  ]
+ },
+ "conditions": {
+  "correction": "-Corrections for sample impurities. -Free scattering x-sections corrected for capture x-sections derived from thermal values with assumed 1/v dependence, and for the effects of nearby resonances. -Coherent scattering amplitudes are given after correction for incoherent scattering.",
+  "comment": "-Measurements used to evaluate free scattering x-sections at zero energy and coherent amplitudes.",
+  "detector": "No details.",
+  "err-analys": "Counting statistical uncertainty, errors in the sample dimensions and impurities. EN-ERR - estimated uncertainty in the mean energy 18.8 eV of present experiment.",
+  "facility": "FRM Research Reactor, Munich.",
+  "inc-source": "Reactor.Thin tungsten resonance scatterer near reactor core. Cadmium filter.",
+  "inc-spect": "-Energy selection by three resonance scattering in tungsten foils. Nearly monoenergetic. Upper bound of 0.5% for spectral contribution of off-resonance neutrons. Total contribution due to double scattering from further eV resonances in tungsten (mainly 21.2 eV and 46.2 eV) was estimated to less 3%.",
+  "method": "Transmission. Tungsten resonance technique. Tungsten filter difference technique.",
+  "sample": "-Metal except fluorine. 99.985 % purity .",
+  "status": "-Final publication. Numerical values in text. Table 1, ZN/A,29,1750,197411."
+ }
+}

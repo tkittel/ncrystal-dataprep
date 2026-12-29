@@ -1,0 +1,3 @@
+stdlib = [ "ZnF2_sg136_ZincFlouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

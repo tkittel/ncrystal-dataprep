@@ -1,0 +1,97 @@
+NCMAT v8
+#
+# Zinc fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to 1145K.
+#
+# Structure converted from:
+#
+#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
+#     rutile-type structures"
+#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+#    DOI: https://dx.doi.org/10.1107/S0567740871005466
+#    Crystallography Open Database entry 9007539
+#    https://www.crystallography.net/cod/9007539.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2103615.html
+#    https://www.crystallography.net/cod/9009079.html
+#    https://www.materialsproject.org/materials/mp-1873
+#
+# The VDOS curves were calculated using Phonopy [1] input files from phonondb
+# [2] and OCLIMAX [3] software by Kemal Ramic from ESS Spallation Physics
+# group. Their harmonic heat capacity is above the measured one [4] by 32% at
+# 20K and 16% at 50K, and their entropy at 298.16K +4.6% from the measured
+# one. The mean squared displacements at 293K are 0.0081Aa^2 (Zn) and
+# 0.0125Aa^2 (F), while X-ray diffraction gives 0.0088 (Zn) and 0.0123Aa^2 (F)
+# [5].
+#
+# The shapes of the anisotropic displacements (uij) are those measured by
+# synchrotron X-ray diffraction on a single crystal at 293K [5]. Only the
+# shapes are used, the magnitudes of the displacements follow from the VDOS
+# curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for ZnF2 (mp-1873) of its version of 2018-04-17. A later version is
+#       at: https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87
+#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+#       Chemical Theory and Computation 16 (2020) 5212,
+#       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
+#       to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
+#       Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657
+#  [5]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
+#       the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
+#       (2001) 128, https://doi.org/10.1107/S0108768100017353
+#
+@CELL
+  lengths 4.7048 !! 3.1338
+  angles 90 90 90
+@SPACEGROUP
+  136
+@ATOMSITES
+  F .3024 .3024 0 uij 0.01307 0.01307 0.0108 -0.00515 0 0
+  Zn 0 0 0 uij 0.00917 0.00917 0.00793 -0.00111 0 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.00649978 0.065497783076923
+  vdos_density .0295314 .0424052 .0557861 .0615352 .0901354 .0998271 .144072
+     .170745 .185617 .196657 .211591 .205523 .220358 .239515 .220093 .213997
+     .246356 .260465 .24496 .22814 .219913 .170806 .203791 .610019 1 .766893
+     .573194 .556391 .485352 .392099 .371037 .361395 .322795 .282141 .244762
+     .190952 .124493 .105425 .100985 .0890894 .0889346 .0940935 .111884 .109511
+     .112292 .128015 .197366 .349755 .353624 .321482 .245042 .201545 .187503
+     .183202 .234488 .345005 .413728 .346922 .28284 .246436 .223906 .257012
+     .370303 .434299 .407081 .357095 .334265 .334895 .372203 .386235 .389263
+     .422644 .466879 .423659 .329939 .263121 .228629 .201567 .22357 .302589
+     .425223 .46911 .40108 .283003 .232312 .212509 .191856 .175778 .168553 .178725
+     .174528 .15279 .130163 .0974132 .0761384 .0810494 .119903 .170861 .213152
+     .244926 .280556 .323904 .375512 .416397 .393786 .305504 .234213 .195824
+     .169758 .153526 .140461 .136382 .132853 .122723 .0946014 .047841 .0135686
+     .00204184 0
+@DYNINFO
+  element Zn
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.00699976 0.065497783103448
+  vdos_density .146152 .233239 .302347 .406705 .508547 .728269 .893718 .985302 1
+     .970882 .879726 .947685 .74102 .444023 .368683 .405482 .506362 .579609
+     .673027 .572178 .505052 .476756 .659898 .822434 .683182 .613317 .621804
+     .560605 .486268 .486028 .570776 .536735 .505625 .476731 .337325 .269272
+     .346151 .384089 .341482 .381518 .431152 .572896 .556491 .553741 .641504
+     .654367 .663756 .659886 .594597 .488701 .368079 .268576 .195687 .195237
+     .288778 .34241 .243227 .153199 .106657 .0831288 .100512 .17026 .213829
+     .193928 .154462 .137456 .142368 .15226 .144037 .131907 .134533 .143527 .13149
+     .106187 .0879507 .072594 .0622164 .0698945 .104907 .155837 .162778 .13064
+     .0898375 .073262 .0670727 .059621 .052341 .0495542 .0531579 .0473171 .0383584
+     .0342136 .0291467 .0270595 .030164 .0413808 .0535067 .0594255 .0609606
+     .0622386 .0634521 .0632159 .0609706 .0535719 .0414156 .0325844 .0273967
+     .023564 .0211077 .0193857 .0181968 .0171725 .0164234 .0136049 .00740512
+     .00226479 .000366042 0

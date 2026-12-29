@@ -1,0 +1,19 @@
+{
+ "id": "stout1955_znf2",
+ "reference": {
+  "authors": ["J.W.Stout", "E.Catalano"],
+  "title": "Heat capacity of zinc fluoride from 11 to 300 K. Thermodynamic functions of zinc fluoride. Entropy and heat capacity associated with the antiferromagnetic ordering of manganous fluoride, ferrous fluoride, cobaltous fluoride, and nickelous fluoride",
+  "publication": "Journal of Chemical Physics 23 (1955) 2013-2022",
+  "year": 1955,
+  "doi": "10.1063/1.1740657"
+ },
+ "origin": "Heat capacity of ZnF2 per mol of ZnF2 from 11 to 299 K by adiabatic calorimetry on 269.44 g of crystals grown from the melt and crushed (0.5 to 4 mm), Table I of the publication: Delta H / Delta T at the mean temperature of each measurement (converted from cal with 1 cal = 4.1840 J). Stated accuracy of the smoothed values 3% at 15 K, 1% at 20 K, 0.2% from 40 to 200 K, 0.5% at 300 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [11.03, 11.89, 12.96, 14.68, 16.19, 17.87, 19.48, 21.47, 23.94, 26.82, 29.72, 32.72, 35.93, 39.25, 43.1, 47.56, 52.1, 54.53, 56.98, 58.8, 59.18, 65.25, 72.14, 78.81, 85.27, 91.62, 98.14, 104.09, 110.31, 117.03, 124.09, 131.6, 139.4, 147.63, 155.0, 162.9, 170.8, 178.91, 188.59, 195.71, 203.0, 210.03, 217.1, 224.1, 233.54, 240.41, 247.27, 253.92, 260.57, 267.49, 272.66, 279.5, 286.36, 292.97, 299.42],
+   "cp_J_per_K_mol": [0.1381, 0.1674, 0.2218, 0.3347, 0.4686, 0.6653, 0.9037, 1.2468, 1.7573, 2.4853, 3.3305, 4.297, 5.4099, 6.6651, 8.1755, 10.0123, 11.9202, 13.0122, 14.075, 14.8699, 15.054, 17.6816, 20.5685, 23.3593, 26.0287, 28.4721, 30.9156, 33.0159, 35.1163, 37.3631, 39.5765, 41.7103, 43.8065, 45.8566, 47.6558, 49.3294, 50.9193, 52.4255, 54.0991, 55.2706, 56.3166, 57.279, 58.1576, 59.0362, 60.1241, 60.7935, 61.463, 62.0906, 62.6763, 63.2202, 63.7642, 64.2244, 64.852, 65.2286, 65.8143]
+  }
+ ]
+}

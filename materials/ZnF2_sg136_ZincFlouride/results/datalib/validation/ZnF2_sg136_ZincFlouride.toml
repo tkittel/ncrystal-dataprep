@@ -1,0 +1,148 @@
+summary = """
+Zinc fluoride in the rutile structure, stable from 0K to its melting point at 1145K. The structure is the X-ray refinement of Baur and Khan (1971), which agrees with that of O'Toole and Streltsov (2001). The anisotropic displacements have the shapes of the latter: F moves most normal to the Zn-F bond in the (001) plane. The VDOS curves are those of phonondb entry mp-1873 (DFT, PBEsol), with the phonon energies scaled by 1.076 below 15meV, to fit the heat capacity of Stout and Catalano (1955), and by 1.033 above 30meV, to fit the Raman frequencies. Unscaled, the heat capacity is 24% too high at 20K, and with the Materials Project force constants 10 to 13% too high from 19 to 53K. Scaled, it is within 2.6% of the measured one from 15 to 150K. The longitudinal sound velocities are then 10% too high, and the mean squared displacements at 293K are 22% (Zn) and 12% (F) below the X-ray values, while that of Zn at 4.2K is within 2.4% of the Moessbauer value.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of ZnF2_sg136_ZincFlouride.ncmat against the heat capacity and
+# entropy of Stout and Catalano, the displacements from X-ray diffraction
+# and 67Zn Moessbauer spectroscopy, and the Raman frequencies and sound
+# velocities.
+
+[[datafile]]
+file = "ZnF2_sg136_ZincFlouride_phonondb.ncmat"
+label = "phonondb (PBEsol), unscaled"
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-1873, with Born charges) without the scaling of the phonon energies of ZnF2_sg136_ZincFlouride.ncmat. Its harmonic heat capacity is above the measured one by 24% at 20 K, 12% at 50 K and 4.9% at 100 K, and its entropy at 298.16 K is +3.4% from the measured one: its phonons are too soft at low energies. Its B1g Raman mode is -17% and its Eg, A1g and B2g modes -3.6% to -2.9% from the measured ones, and its sound velocities differ from those of the elastic constants by -7.1% to +0.2% for the transverse waves and +1.8% to +2.4% for the longitudinal ones. Its mean squared displacements at 293 K, 0.0078 (Zn) and 0.0122 Å² (F), are closer to the X-ray values (-11% and -1%, against -22% and -12% for ZnF2_sg136_ZincFlouride.ncmat), that of Zn at 4.2 K +3.8% from the Mössbauer value (ZnF2_sg136_ZincFlouride.ncmat: -2.4%)."
+extra = true
+
+[[datafile]]
+file = "ZnF2_sg136_ZincFlouride_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-1873, pheasy, without Born charges). Its transverse acoustic branch along Gamma-M polarised along [1-10], whose velocity is set by C11-C12, is imaginary near Gamma, and these modes are left out of the VDOS. The longitudinal sound velocity along [100] (C11) is -25% from that of the elastic constants. Its harmonic heat capacity is 10 to 13% above the measured one from 19 to 53 K and 4.6% at 100 K, and its entropy at 298.16 K is +2.9% from the measured one. Its Raman frequencies are those of phonondb within 1.5% (B1g -17%). Its mean squared displacements at 293 K, 0.0072 (Zn) and 0.0119 Å² (F), are closer to the X-ray values (-18% and -3%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Adiabatic calorimetry of Stout and Catalano on 269 g of crushed crystals, 11 to 299 K (stated accuracy of the smoothed values 3% at 15 K, 1% at 20 K, 0.2% from 40 to 200 K and 0.5% at 300 K). The phonon energies of ZnF2_sg136_ZincFlouride.ncmat (phonondb mp-1873) are scaled: by 1.033 above 30 meV, from the Raman frequencies, and by 1.076 below 15 meV, fitted to these data up to 150 K. Its harmonic Cv is within 2.6% of the measured Cp from 15 to 150 K, 5.5 to 12.7% below it at 11 to 13 K, where the accuracy is lower, and 1.0 to 2.0% below it from 150 to 300 K. Without the scaling (phonondb, extra curve) Cv is above Cp by 24% at 20 K, 12% at 50 K and 4.9% at 100 K, which a harmonic Cv cannot be, and with the force constants of the Materials Project (extra curve) by 10 to 13% from 19 to 53 K. Cp-Cv is not known for ZnF2 (the measured thermal expansion, negative below 75 K, is only given in figures)."
+xmin = 10
+xmax = 300
+
+[[plot.data]]
+literature = "stout1955_znf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy from the measured heat capacity of Stout and Catalano (0.008 cal/(K mol) extrapolated below 10 K), with S(298.16 K) = 17.61(3) cal/(K mol) = 73.68(13) J/(K mol). The harmonic entropy of ZnF2_sg136_ZincFlouride.ncmat at 298.16 K is -0.9% from it, that of phonondb without the scaling +3.4% and that of the Materials Project +2.9%. Anharmonic softening at room temperature can raise the measured entropy above a harmonic one, never lower it."
+xmin = 10
+xmax = 300
+
+[[plot.data]]
+literature = "stout1955_znf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Zn"
+cfg = [""]
+comment = "Synchrotron X-ray diffraction on a single crystal at 293 K (O'Toole and Streltsov, corrected for extinction): Ueq 0.00876(5) Å², against 0.00682 from ZnF2_sg136_ZincFlouride.ncmat. 67Zn Mössbauer spectroscopy of single crystals between 1.1 and 4.2 K (Steiner et al.): the mean of the squared displacements along three orthogonal axes from the Lamb-Mössbauer factors given in the abstract, 0.00175(3) Å², against 0.00171 from ZnF2_sg136_ZincFlouride.ncmat at 4.2 K. phonondb without the scaling gives 0.00182 and 0.00778 Å², the Materials Project 0.00178 and 0.00718 Å². The X-ray value at 293 K is above the curves, while the entropy at 298.16 K allows only little softening of the phonons at room temperature. An older X-ray refinement (Baur and Khan 1971, film data) is shown only in the plot of the uij, as its U33 was not refined."
+xmin = 1
+xmax = 600
+
+[[plot.data]]
+literature = "otoole2001_znf2_zn"
+element = "Zn"
+
+[[plot.data]]
+literature = "steiner1994_znf2_zn"
+element = "Zn"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Synchrotron X-ray diffraction on a single crystal at 293 K (O'Toole and Streltsov, corrected for extinction): Ueq 0.01231(12) Å², against 0.01085 from ZnF2_sg136_ZincFlouride.ncmat, 0.01217 from phonondb without the scaling and 0.01190 from the Materials Project."
+xmin = 1
+xmax = 600
+
+[[plot.data]]
+literature = "otoole2001_znf2_f"
+element = "F"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Zn"
+cfg = [""]
+comment = "Synchrotron X-ray diffraction at 293 K (O'Toole and Streltsov), and an older refinement of X-ray film data (Baur and Khan 1971, U33 not refined, extra). The curves have the shape of the uij of ZnF2_sg136_ZincFlouride.ncmat, which are those of O'Toole and Streltsov, scaled to the msd of its phonon spectrum, so at 293 K they are -22% from the measured values: U11, U33 and U12 of 0.0071, 0.0062 and -0.0009 Å², measured 0.00917(4), 0.00793(7) and -0.00111(3)."
+xmin = 1
+xmax = 600
+max_shown = 8
+max_shown_reason = "A curve for each of the three independent components U11 (= U22), U33 and U12, with a series of each data set for each."
+
+[[plot.data]]
+literature = "otoole2001_znf2_uij_zn"
+
+[[plot.data]]
+literature = "baurkhan1971_znf2_uij_zn"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F"
+cfg = [""]
+comment = "Synchrotron X-ray diffraction at 293 K (O'Toole and Streltsov), and an older refinement of X-ray film data (Baur and Khan 1971, U33 not refined, extra). The curves have the shape of the uij of ZnF2_sg136_ZincFlouride.ncmat, which are those of O'Toole and Streltsov, scaled to the msd of its phonon spectrum, so at 293 K they are -12% from the measured values: U11, U33 and U12 of 0.0115, 0.0095 and -0.0045 Å², measured 0.01307(10), 0.01080(17) and -0.00515(17). F moves most along [1-10], normal to the Zn-F bond in the (001) plane. phonondb gives a more anisotropic shape (msd along [110], [001] and [1-10] over Ueq 0.59, 0.73, 1.68, measured 0.64, 0.88, 1.48)."
+xmin = 1
+xmax = 600
+max_shown = 8
+max_shown_reason = "A curve for each of the three independent components U11 (= U22), U33 and U12, with a series of each data set for each."
+
+[[plot.data]]
+literature = "otoole2001_znf2_uij_f"
+
+[[plot.data]]
+literature = "baurkhan1971_znf2_uij_f"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of ZnF2 was found. The Raman frequencies and sound velocities are in the plot of the phonon dispersion."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
+direction_vectors = { "Gamma-M" = [1, 1, 0], "Gamma-X" = [1, 0, 0], "Gamma-Z" = [0, 0, 1] }
+comment = "No measured phonon dispersion of ZnF2 was found. At the zone centre: the Raman frequencies of Porto et al. at room temperature. Lines from the zone centre: sound velocities from the elastic constants of Rimai at room temperature (as given in the abstract) and the density of ZnF2_sg136_ZincFlouride.ncmat, 4.950 g/cm³. The branches of the calculation behind ZnF2_sg136_ZincFlouride.ncmat, phonondb mp-1873 (PBEsol, with Born charges) with its phonon energies scaled, give the B1g mode -11% and the Eg, A1g and B2g modes +0.0%, -0.4% and +0.3% from the measured ones, and sound velocities -0.1% to +7.8% for the transverse waves and +9.5% to +10.2% for the longitudinal ones: the scaling which the heat capacity needs stiffens the longitudinal acoustic modes too much. Unscaled: B1g -17%, Eg, A1g and B2g -3.2%, -3.6% and -2.9%, sound velocities -7.1% to +0.2% for the transverse waves and +1.8% to +2.4% for the longitudinal ones. The force constants of the Materials Project (mp-1873, pheasy, without Born charges, so without the splitting of the longitudinal optical modes at the zone centre) give Raman frequencies within 1.5% of those of phonondb, an imaginary transverse acoustic branch along Gamma-M polarised along [1-10] near the zone centre, and a longitudinal sound velocity along [100] -25% from that of the elastic constants."
+
+[[plot.data]]
+literature = "porto1967_znf2"
+
+[[plot.data]]
+literature = "rimai1977_znf2_sound"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_phonondb_scaled_znf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.09 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp1873_znf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.09 THz, and the curves were checked by eye."
+vdos_of_datafile = "ZnF2_sg136_ZincFlouride_phonondb.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "materialsproject_mp1873_znf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.14 THz, and the curves were checked by eye. Imaginary frequencies are shown as negative."
+vdos_of_datafile = "ZnF2_sg136_ZincFlouride_mp.ncmat"
+extra = true

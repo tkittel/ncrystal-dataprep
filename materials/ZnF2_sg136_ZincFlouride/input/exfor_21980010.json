@@ -1,0 +1,62 @@
+{
+ "subentry": "21980010",
+ "title": "-INTERACTION OF NEUTRONS WITH ZINC AND ITS ISOTOPES",
+ "authors": [
+  "L.Koester",
+  "K.Knopf",
+  "W.Waschkowski",
+  "A.Kluever"
+ ],
+ "references": [
+  "(J,ZP/A,320,661,85)"
+ ],
+ "data": {
+  "heads": [
+   "EN-MEAN",
+   "EN-ERR",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19,
+    18.8,
+    132.0
+   ],
+   [
+    0.1,
+    0.1,
+    1.0,
+    7.0
+   ],
+   [
+    4.186,
+    4.089,
+    3.992,
+    3.693
+   ],
+   [
+    0.005,
+    0.005,
+    0.003,
+    0.003
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": ".FOR EPITH.-N(1.26,5.19 EV) RESONANCE DETECTOR CONSISTING OF ROTATING RH FOILS OR AG FOILS",
+  "err-analys": ".NO DETAILS GIVEN.",
+  "facility": "FRM RESEARCH REACTOR",
+  "inc-source": ".EN MEAN=0.56 MILLI-EV FOR MEASUREMENTS OF COHERENT SCATTERING LENGTHS AND ABSOPTION CROSS .EPITHERMAL N EN=1.26,5.19,18.8,132 EV SELECTED FROM CD-FILTERED REACTOR N-BEAMS BY RESONANCE SCATTERING AND RESONANCE ACTIVATION TECHNIQUES FOR MEASUREMENTA OF TOTAL CROSS SECTIONS,DOUBLE RESONANCE SCATTERING TECHNIQUE FOR THE SEPARATION OF 18.8 AND 132 EV EN=143 KEV NEUTRONS SELECTED BY A FILTER (124 CM SI PLUS 2.3 CM TI)",
+  "method": "CHRISTIANSEN FILTER TECHNIQUE FOR THE MEASUREMENT OF SCATTERING LENGTH RESONANCE SCATTERING AND RESONANCE ACTIVATION FOR EPITHERMAL NEUTRONS",
+  "sample": ".NATURAL SAMPLES, METALLIC ZN,ZNO,ZNSE,AND ZNS HIGH PURITY CRYSTALLINE POWDERS MORE THAN 99.999 PER CENT .ISOTOPICALLY ENRICHED SAMPLES, ZNO POWDERS ---------------------------------------------------- ISOTOPIC COMPOSITION SAMPLE  ------------------------------------------ 64       66       67       68       70 ---------------------------------------------------- ZN-64   0.993    0.0048   0.0033   0.0019   0.0007 ZN-66   0.0084   0.986    0.0014   0.0042   0.0006 ZN-67   0.1820   0.0498   0.7615   0.0066   0.0001 ZN-68   0.0071   0.0120   0.0017   0.9791   0.0002 ----------------------------------------------------",
+  "status": ".DATA FROM MAIN REFERENCE. SUPERSEDE 21954007."
+ }
+}

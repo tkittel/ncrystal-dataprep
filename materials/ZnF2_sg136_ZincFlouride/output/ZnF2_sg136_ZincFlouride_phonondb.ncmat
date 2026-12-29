@@ -1,0 +1,88 @@
+NCMAT v8
+#
+# Zinc fluoride (ZnF2, tetragonal, SG-136 / P4_2/mnm)
+#
+# Under usual conditions this phase exists from 0 to 1145K.
+#
+# Structure converted from:
+#
+#    "Rutile-type compounds. IV. SiO2, GeO2 and a comparison with other
+#     rutile-type structures"
+#    Baur, W. H. and Khan, A. A. [Acta Crystallographica B 27, 1971]
+#    DOI: https://dx.doi.org/10.1107/S0567740871005466
+#    Crystallography Open Database entry 9007539
+#    https://www.crystallography.net/cod/9007539.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2103615.html
+#    https://www.crystallography.net/cod/9009079.html
+#    https://www.materialsproject.org/materials/mp-1873
+#
+# The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
+# calculation of mp-1873 (with Born charges) in phonondb [2]. Their harmonic
+# heat capacity is above the measured one [3] by 24% at 20K and 12% at 50K,
+# and their entropy at 298.16K +3.4% from the measured one. The mean squared
+# displacements at 293K are 0.0078Aa^2 (Zn) and 0.0122Aa^2 (F), while X-ray
+# diffraction gives 0.0088 (Zn) and 0.0123Aa^2 (F) [4].
+#
+# The shapes of the anisotropic displacements (uij) are those measured by
+# synchrotron X-ray diffraction on a single crystal at 293K [4]. Only the
+# shapes are used, the magnitudes of the displacements follow from the VDOS
+# curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: phonondb of A. Togo, ZnF2 (mp-1873):
+#       https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87
+#  [3]: Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
+#       to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
+#       Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657
+#  [4]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
+#       the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
+#       (2001) 128, https://doi.org/10.1107/S0108768100017353
+#
+@CELL
+  lengths 4.7048 !! 3.1338
+  angles 90 90 90
+@SPACEGROUP
+  136
+@ATOMSITES
+  F .3024 .3024 0 uij 0.01307 0.01307 0.0108 -0.00515 0 0
+  Zn 0 0 0 uij 0.00917 0.00917 0.00793 -0.00111 0 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.0645
+  vdos_density .0027184 .0042461 .0061232 .0083849 .011022 .014056 .01753
+     .021437 .02585 .030846 .037435 .049356 .062841 .074533 .090591 .12268 .16396
+     .18204 .19951 .21851 .2202 .22694 .25896 .25345 .23399 .24303 .26371 .24916r2
+     .21514 .18587 .20595 .35519 1 .90316 .59654 .53494 .44055 .37956 .3722 .35182
+     .34692 .29712 .25621 .23077 .20288 .16779 .13794 .11762 .10388 .099142 .11002
+     .13154 .1681 .17315 .17698 .25835 .39902 .33129 .26862 .22663 .2087 .1989
+     .22127 .38722 .4551 .35489 .29451 .25605 .22985 .27352 .34539 .37511 .37925
+     .36776 .34861 .34355 .36822 .38446 .38124 .42262 .51992 .50613 .33742 .2205
+     .19307 .18403 .22004 .28333 .40377 .61324 .46154 .28547 .25038 .23 .21391
+     .20028 .18832 .17867 .17515 .17177 .12533 .0692 .028272 .020334 .057708
+     .10795 .17223 .20549 .21836 .27582 .33696 .41894 .53831 .44499 .34432 .30003
+     .27153 .25054 .23077 .21146 .19246 .096506 .0065676 2.2372e-05 0
+@DYNINFO
+  element Zn
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0645
+  vdos_density .011517 .018095 .026284 .036353 .048365 .062619 .079525 .099458
+     .12328 .15214 .18812 .23725 .30469 .36092 .43415 .58958 .82589 .88586 .93499
+     1 .97403 .94209 .98356 .58846 .40893 .38371 .44928 .50103 .70671 .73548
+     .60004 .56641 .59705 .82365 .82309 .7196 .68765 .54736 .47693 .50757 .54624
+     .58864 .52998 .46068 .41715 .3852 .36578 .37288 .3654 .36129 .35812 .43116
+     .56361 .78124 .76649 .71829 .72109 .75602 .74239 .61293 .44237 .31833 .25836
+     .21203 .28563 .33719 .23426 .16296 .10372 .076761 .10874 .15924 .18279 .18296
+     .17317 .15987 .15292 .16447 .16591 .14448 .14256 .16109 .15147 .10129 .075191
+     .064786 .056548 .070316 .093686 .13843 .21633 .16012 .094807 .080572 .071717
+     .064487 .058192 .052438 .047058 .042163 .038147 .031272 .020605 .0091818
+     .0069587 .019895 .036652 .05638 .064394 .059219 .064001 .069251 .075845
+     .084177 .077097 .069905 .065926 .061909 .057351 .049262 .038352 .027536
+     .011896 .00088605 3.258e-06 0
