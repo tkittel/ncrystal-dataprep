@@ -1,0 +1,141 @@
+summary = """
+Barium fluoride (frankdicksonite), stable up to its melting point at 1641 K. From about 1240 K the F ions become mobile, which the file does not describe. The lattice parameter is that of X-ray powder diffraction at 26 C (Swanson and Tatge 1953). The VDOS curves come from the phonondb calculation mp-1029 (PBEsol, with Born charges), made with phonopy. Its phonon branches are 0.7 meV (rms) from those measured by inelastic neutron scattering (Hurrell and Minkiewicz 1970), and its sound velocities 1.4 to 2.6% above those of the elastic constants at room temperature.
+
+The harmonic heat capacity is 0.3% below NIST-JANAF at 100 K, and the entropy 1.5% below it at 298 K. The displacements at 293 K are 2.5% (Ba) and 2.1% (F) above the values recommended from diffraction, while X-ray powder diffraction below 300 K gives 7 to 22% smaller ones for Ba. Total cross sections measured from 1.26 to 132 eV are 0.3 to 1.4% above those of the file, which leaves out neutron-electron scattering.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of BaF2_sg225_BariumFluoride.ncmat against the heat capacity
+# and entropy of NIST-JANAF, the displacements of Ba and F from
+# diffraction, the phonon branches measured by inelastic neutron
+# scattering, the sound velocities of the elastic constants and the total
+# cross sections measured by Koester et al.
+
+[[datafile]]
+file = "BaF2_sg225_BariumFluoride_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-1029, pheasy, without Born charges, a = 6.177 Aa): heat capacity +0.2% from NIST-JANAF at 100 K, entropy -0.9% at 298 K (BaF2_sg225_BariumFluoride.ncmat -0.3% and -1.5%), displacements at 293 K +9.2% (Ba) and +6.1% (F) from the recommended values of Butt et al. 1993. Its branches are 2.7 meV (rms) from the measured ones, its transverse sound velocities -15% to +7% from those of the elastic constants, and without Born charges its longitudinal optical modes near the zone centre are far too low."
+extra = true
+
+[[datafile]]
+file = "BaF2_sg225_BariumFluoride_shellmodel.ncmat"
+label = "shell model (Hurrell and Minkiewicz 1970)"
+reason = "VDOS from the shell model fitted by Hurrell and Minkiewicz (1970) to their measured phonon branches (parameters of their Table 2, 48^3 mesh): heat capacity +1.3% from NIST-JANAF at 100 K, entropy -0.6% at 298 K, displacements at 293 K +0.3% (Ba) and +7.7% (F) from the recommended values of Butt et al. 1993. Its branches are 1.1 meV (rms) from the measured ones, with the longitudinal optical branch too low near the zone centre."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of NIST-JANAF, below 298 K from the calorimetry of Pitzer, Smith and Latimer (1938), which starts at 14 K. BaF2_sg225_BariumFluoride.ncmat is -0.3% from it at 100 K, -2.7% at 200 K and -3.6% at 298 K, where thermal expansion makes the measured Cp exceed the harmonic Cv. The curves of the Materials Project give +0.2%, -2.6% and -3.5%, those of the shell model +1.3%, -2.1% and -3.3%. Its sound velocities give a Debye temperature at 0 K of 285 K."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "janaf_ba019_baf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of NIST-JANAF (an evaluation, 96.40(42) J/(K mol BaF2) at 298.15 K). BaF2_sg225_BariumFluoride.ncmat is +0.3% from it at 100 K and -1.5% at 298 K, the curves of the Materials Project +1.7% and -0.9%, those of the shell model +1.3% and -0.6%. At 15 K NIST-JANAF gives 0.09 cal/(K mol), one digit, from which BaF2_sg225_BariumFluoride.ncmat is -5.6%. At high temperatures the measured entropy also holds thermal expansion and anharmonicity, which the harmonic curves lack."
+xmin = 100
+xmax = 1200
+
+[[plot.data]]
+literature = "janaf_ba019_baf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ba"
+cfg = [""]
+comment = "X-ray powder diffraction at 78 to 298 K (Srinivasan and Girirajan 1982, B = 0.17 to 0.60 Aa^2) and neutron diffraction on a single crystal at 293 to 879 K (Cooper, Rouse and Willis 1968, B = 0.68 to 2.26 Aa^2). BaF2_sg225_BariumFluoride.ncmat is +7.6% to +28.8% from the X-ray values and -3.5% from the neutron value at 293 K, -13.8% at 879 K, where thermal expansion and anharmonicity add to the measured displacements. At 293 K it is +2.5% from the recommended value of Butt et al. (1993), B = 0.64(1) Aa^2. The curves of the Materials Project are +14.7% to +36.8% and +2.8% from them, those of the shell model +5.4% to +26.2% and -5.6%."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "srinivasan1982_baf2_ba"
+element = "Ba"
+
+[[plot.data]]
+literature = "cooper1968_baf2_ba"
+element = "Ba"
+
+[[plot.data]]
+literature = "butt1993_baf2_ba"
+element = "Ba"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "X-ray powder diffraction at 78 to 298 K (Srinivasan and Girirajan 1982, B = 0.44 to 0.94 Aa^2) and neutron diffraction on a single crystal at 293 to 879 K (Cooper, Rouse and Willis 1968, B = 1.05 to 3.68 Aa^2). BaF2_sg225_BariumFluoride.ncmat is -2.9% to +10.6% from the X-ray values and -3.8% from the neutron value at 293 K, -21.7% at 879 K, where thermal expansion and anharmonicity add to the measured displacements. At 293 K it is +2.1% from the recommended value of Butt et al. (1993), B = 0.99(1) Aa^2. The curves of the Materials Project are -0.4% to +14.2% and +0.1% from them, those of the shell model +0.9% to +15.7% and +1.6%."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "srinivasan1982_baf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "cooper1968_baf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "butt1993_baf2_f"
+element = "F"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of BaF2 was found."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Phonon energies at room temperature from inelastic neutron scattering on a single crystal (Hurrell and Minkiewicz 1970) and sound velocities from the elastic constants of Gerlich (1964) at room temperature, against the branches of phonondb (PBEsol, with Born charges, a = 6.178 Aa), from which the phonon spectra of BaF2_sg225_BariumFluoride.ncmat come, of the Materials Project (a = 6.177 Aa, no Born charges) and of the shell model fitted to the measured energies by Hurrell and Minkiewicz. With the nearest branch, phonondb is 0.7 meV (rms) from the measured energies, the Materials Project 2.7 meV and the shell model 1.1 meV. The sound velocities of phonondb are +1.4% to +2.6% from those of the elastic constants, those of the Materials Project -15.4% to +7.3% and those of the shell model -2.8% to +5.0%."
+
+[[plot.data]]
+literature = "hurrell1970_baf2"
+
+[[plot.data]]
+literature = "hurrell1970_baf2_sound"
+
+[[plot.data]]
+literature = "togo_phonondb_mp1029_baf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.005 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "materialsproject_mp1029_baf2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.034 THz, and the curves were checked by eye."
+vdos_of_datafile = "BaF2_sg225_BariumFluoride_mp.ncmat"
+
+[[plot.data]]
+literature = "hurrell1970_baf2_shellmodel"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.007 THz, and the curves were checked by eye."
+vdos_of_datafile = "BaF2_sg225_BariumFluoride_shellmodel.ncmat"
+
+[[plot]]
+kind = "total_xs"
+title = "total cross section"
+cfg = [""]
+comment = "Total cross sections of BaF2 single crystals measured by Koester, Knopf and Waschkowski (1985): 9.24(7) b per BaF2 at 0.57 meV, where absorption gives 78% of it, and 10.76 to 10.74 b at 1.26 to 132 eV (the values of Ba they derived plus the 7.28 b per F2 they subtracted). BaF2_sg225_BariumFluoride.ncmat is +2.8% from them at 0.57 meV and -1.4% to -0.3% at 1.26 to 132 eV. Measured cross sections at these energies also hold the scattering of neutrons by the electrons of the atoms, about +1.2% for BaF2 where the atomic form factors are small, which NCrystal leaves out."
+xmin = 1e-4
+xmax = 200
+
+[[plot.data]]
+literature = "koester1985_baf2"
+divide_by = 3

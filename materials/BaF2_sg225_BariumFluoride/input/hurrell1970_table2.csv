@@ -1,0 +1,16 @@
+# J. P. Hurrell and V. J. Minkiewicz, Solid State Commun. 8 (1970) 463,
+# Table 2 (p. 464): shell model parameters from a least squares fit to the
+# neutron data, notation of Dolling, Cowley and Woods, Can. J. Phys. 43
+# (1965) 1397, with their uncertainties.
+group,symbol,value,err,unit
+short-range barium-fluorine,A1,33.28,0.70,e^2/2v
+short-range barium-fluorine,B1,-4.04,0.28,e^2/2v
+short-range Fluorine 1-fluorine 2,A2,0.74,0.28,e^2/2v
+short-range Fluorine 1-fluorine 2,B2,-0.02,0.02,e^2/2v
+short-range barium-barium,A3,-0.10,0.12,e^2/2v
+short-range barium-barium,B3,0.28,0.20,e^2/2v
+electrical polarizability barium,alpha1,0.026,0.004,v
+electrical polarizability fluorine,alpha2,0.016,0.002,v
+displacement polarizability barium,d1,0.05,0.02,e
+displacement polarizability fluorine,d2,0.14,0.03,e
+Ionic charge,Z,1.89,0.04,e

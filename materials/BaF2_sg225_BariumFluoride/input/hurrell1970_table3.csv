@@ -1,0 +1,15 @@
+# J. P. Hurrell and V. J. Minkiewicz, Solid State Commun. 8 (1970) 463,
+# Table 3 (p. 466): elastic and dielectric constants and zone centre
+# frequencies of BaF2: previous measurements (reference numbers: 3 Kaiser
+# et al., Phys. Rev. 127 (1962) 1950, 4 Gerlich, Phys. Rev. 135 (1964)
+# A1331, 5 Warrier and Krishnan, Naturwiss. 51 (1964) 8), present results
+# (neutron) and the shell model. Empty cells are empty in print.
+quantity,unit,previous,previous_ref,present,present_err,theory
+C11,10^11 dyne/cm^2,8.91,4,,,9.4
+C12,10^11 dyne/cm^2,4.00,4,,,3.9
+C44,10^11 dyne/cm^2,2.54,4,,,2.6
+eps_inf,,2.16,3,,,1.96
+eps_0/eps_inf,,3.33,3,3.6,0.1,2.96
+nu_TO,cm^-1,184,3,186,1,188
+nu_LO,cm^-1,326,3,353,6,323
+nu_R,cm^-1,244,5,243,0.5,242

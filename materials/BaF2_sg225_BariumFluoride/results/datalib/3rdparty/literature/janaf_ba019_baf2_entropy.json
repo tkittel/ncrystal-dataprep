@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ba019_baf2_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ba-019 (barium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline BaF2 per mol of BaF2, from 100 to 1200 K, from table Ba-019 of NIST-JANAF (an evaluation, so shown as calculated, 96.40(42) J/(K mol) at 298.15 K). The transition at 1240 K is left out.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0],
+   "s_J_per_K_mol": [29.894, 68.764, 96.397, 96.844, 118.17, 135.397, 149.864, 162.395, 173.549, 183.75, 193.369, 202.789, 212.702]
+  }
+ ]
+}

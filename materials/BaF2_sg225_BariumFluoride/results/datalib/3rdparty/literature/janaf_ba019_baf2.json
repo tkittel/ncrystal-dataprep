@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ba019_baf2",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ba-019 (barium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline BaF2 per mol of BaF2, from 100 to 1200 K, from table Ba-019 of NIST-JANAF (an evaluation, so shown as calculated). Below 298 K it rests on the calorimetry of Pitzer, Smith and Latimer (1938, 14 to 300 K), above on drop calorimetry from 757 K. The transition at 1240 K is left out.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0],
+   "cp_J_per_K_mol": [43.897, 65.796, 72.204, 72.304, 75.94, 78.45, 80.333, 82.383, 84.935, 88.701, 94.558, 104.182, 130.541]
+  }
+ ]
+}

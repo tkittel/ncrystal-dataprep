@@ -1,0 +1,12 @@
+# L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 322 (1985) 105,
+# Table 4 (p. 110), rows 1 to 3 (BaF2): cross sections (barn) per Ba atom
+# at 1.26, 5.19, 18.8 and 132 eV with their uncertainties (u, in units of
+# the last digit). Row 1: total per Ba atom, calculated with
+# sigma(F2) = 7.28(2) b assumed constant (footnote a). Row 2: scattering of
+# the free atom. Row 3: scattering per bound atom (the b of sigma_s^b is
+# the symbol of p. 109, not footnote b), with absorption and
+# neutron-electron scattering removed.
+No,sample,label,E1.26,u1.26,E5.19,u5.19,E18.8,u18.8,E132,u132
+1,BaF2,"sigma_t/atom^a",3.48,6,3.47,6,3.49,6,3.46,5
+2,BaF2,"sigma_s (free)",3.32,7,3.39,7,3.44,6,3.44,5
+3,BaF2,"sigma_s^b",3.29,7,3.35,7,3.40,6,3.40,5

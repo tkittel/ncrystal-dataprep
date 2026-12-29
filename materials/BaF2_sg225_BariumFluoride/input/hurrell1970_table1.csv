@@ -1,0 +1,78 @@
+# J. P. Hurrell and V. J. Minkiewicz, Solid State Commun. 8 (1970) 463,
+# Table 1 (p. 464): phonon energies (meV) of BaF2 at room temperature from
+# inelastic neutron scattering along [0,0,zeta], [zeta,zeta,0] and
+# [zeta,zeta,zeta] (zeta in units of 2 pi/a), with their uncertainties and
+# the branch labels of the column headers (Greek letters spelled out, the
+# optic labels printed with a glyph like a zero: (02), (01), (0)). One row
+# per value. Delta5(A) at 0.4 is printed with one decimal (6.0). The text
+# layer of the PDF gives 0.32 for Lambda1(A) at 0.125, the page 6.32.
+block,zeta,branch_label,value,err
+"[0,0,zeta]",0.0,Delta5(02),23.07,0.11
+"[0,0,zeta]",0.0,Delta5(01),30.10,0.05
+"[0,0,zeta]",0.0,Delta1(0),43.94,0.70
+"[0,0,zeta]",0.2,Delta5(A),3.23,0.02
+"[0,0,zeta]",0.2,Delta1(A),5.72,0.04
+"[0,0,zeta]",0.2,Delta5(01),30.24,0.19
+"[0,0,zeta]",0.2,Delta2',29.19,0.18
+"[0,0,zeta]",0.2,Delta1(0),42.88,0.89
+"[0,0,zeta]",0.4,Delta5(A),6.0,0.01
+"[0,0,zeta]",0.4,Delta1(A),11.00,0.03
+"[0,0,zeta]",0.4,Delta5(02),22.53,0.09
+"[0,0,zeta]",0.4,Delta5(01),30.07,0.20
+"[0,0,zeta]",0.4,Delta2',26.92,0.14
+"[0,0,zeta]",0.5,Delta1(0),41.35,0.67
+"[0,0,zeta]",0.6,Delta5(A),8.79,0.01
+"[0,0,zeta]",0.6,Delta1(A),15.22,0.04
+"[0,0,zeta]",0.6,Delta5(02),22.28,0.07
+"[0,0,zeta]",0.6,Delta5(01),29.44,0.21
+"[0,0,zeta]",0.6,Delta2',23.43,0.18
+"[0,0,zeta]",0.6,Delta1(0),41.84,1.22
+"[0,0,zeta]",0.8,Delta5(A),10.86,0.06
+"[0,0,zeta]",0.8,Delta1(A),18.21,0.10
+"[0,0,zeta]",0.8,Delta5(02),21.86,0.06
+"[0,0,zeta]",0.8,Delta2',20.01,0.11
+"[0,0,zeta]",0.9,Delta2',19.00,0.11
+"[0,0,zeta]",1.0,Delta5(A),11.67,0.12
+"[0,0,zeta]",1.0,Delta1(A),19.32,0.28
+"[0,0,zeta]",1.0,Delta5(02),21.50,0.08
+"[0,0,zeta]",1.0,Delta5(01),29.32,0.16
+"[0,0,zeta]",1.0,Delta2',18.64,0.09
+"[0,0,zeta]",1.0,Delta1(0),38.56,0.76
+"[zeta,zeta,0]",0.25,Sigma3(A),5.67,0.01
+"[zeta,zeta,0]",0.25,Sigma1(A),9.71,0.04
+"[zeta,zeta,0]",0.25,Sigma3(02),23.32,0.22
+"[zeta,zeta,0]",0.25,Sigma1(02),30.59,0.21
+"[zeta,zeta,0]",0.25,Sigma3(01),29.14,0.21
+"[zeta,zeta,0]",0.25,Sigma1(01),41.71,0.67
+"[zeta,zeta,0]",0.50,Sigma3(A),11.52,0.03
+"[zeta,zeta,0]",0.50,Sigma1(A),15.84,0.07
+"[zeta,zeta,0]",0.50,Sigma3(02),22.36,0.20
+"[zeta,zeta,0]",0.50,Sigma1(02),30.83,0.30
+"[zeta,zeta,0]",0.50,Sigma3(01),25.03,0.17
+"[zeta,zeta,0]",0.50,Sigma1(01),32.55,1.07
+"[zeta,zeta,0]",0.75,Sigma3(A),16.93,0.13
+"[zeta,zeta,0]",0.75,Sigma1(A),14.95,0.25
+"[zeta,zeta,0]",0.75,Sigma3(02),20.60,0.25
+"[zeta,zeta,0]",0.75,Sigma1(02),30.04,0.46
+"[zeta,zeta,0]",0.75,Sigma3(01),22.25,0.21
+"[zeta,zeta,zeta]",0.125,Lambda3(A),3.38,0.03
+"[zeta,zeta,zeta]",0.125,Lambda1(A),6.32,0.03
+"[zeta,zeta,zeta]",0.125,Lambda3(02),23.30,0.14
+"[zeta,zeta,zeta]",0.125,Lambda3(01),29.88,0.10
+"[zeta,zeta,zeta]",0.125,Lambda1(02),29.42,0.14
+"[zeta,zeta,zeta]",0.250,Lambda3(A),6.06,0.01
+"[zeta,zeta,zeta]",0.250,Lambda1(A),11.89,0.04
+"[zeta,zeta,zeta]",0.250,Lambda3(02),23.83,0.18
+"[zeta,zeta,zeta]",0.250,Lambda3(01),28.95,0.18
+"[zeta,zeta,zeta]",0.250,Lambda1(02),28.41,0.10
+"[zeta,zeta,zeta]",0.250,Lambda1(01),41.98,1.44
+"[zeta,zeta,zeta]",0.375,Lambda3(A),7.84,0.02
+"[zeta,zeta,zeta]",0.375,Lambda1(A),16.69,0.18
+"[zeta,zeta,zeta]",0.375,Lambda3(02),24.57,0.20
+"[zeta,zeta,zeta]",0.375,Lambda3(01),27.86,0.13
+"[zeta,zeta,zeta]",0.375,Lambda1(02),27.93,0.10
+"[zeta,zeta,zeta]",0.500,Lambda3(A),8.47,0.04
+"[zeta,zeta,zeta]",0.500,Lambda1(A),18.42,0.21
+"[zeta,zeta,zeta]",0.500,Lambda3(02),25.25,0.50
+"[zeta,zeta,zeta]",0.500,Lambda3(01),27.50,0.50
+"[zeta,zeta,zeta]",0.500,Lambda1(02),28.32,0.21

@@ -1,0 +1,19 @@
+{
+ "id": "cooper1968_baf2_f",
+ "reference": {
+  "authors": ["M.J.Cooper", "K.D.Rouse", "B.T.M.Willis"],
+  "title": "Neutron diffraction studies of anharmonic temperature factors in BaF2",
+  "publication": "Acta Crystallographica A24 (1968) 484-493",
+  "year": 1968,
+  "doi": "10.1107/S0567739468001087"
+ },
+ "origin": "Debye-Waller factor B of F- in BaF2 from neutron diffraction on a single crystal at 293 to 879 K (harmonic part of the temperature factor), as listed in Table 1 of R. Srinivasan and K. S. Girirajan, Pramana 19 (1982) 203, doi:10.1007/BF02875462.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0, 361.0, 432.0, 512.0, 590.0, 671.0, 879.0],
+   "b_AA2": [1.05, 1.24, 1.54, 1.92, 2.26, 2.68, 3.68]
+  }
+ ]
+}

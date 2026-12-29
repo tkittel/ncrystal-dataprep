@@ -1,0 +1,159 @@
+{
+ "id": "hurrell1970_baf2",
+ "reference": {
+  "authors": ["J.P.Hurrell", "V.J.Minkiewicz"],
+  "title": "The crystal dynamics of barium fluoride",
+  "publication": "Solid State Communications 8 (1970) 463-466",
+  "year": 1970,
+  "doi": "10.1016/0038-1098(67)90140-8"
+ },
+ "origin": "Phonon energies of BaF2 at room temperature (taken as 293 K) from coherent inelastic neutron scattering on a single crystal (triple axis spectrometer), Table 1 of the publication, along (0,0,xi), (xi,xi,0) and (xi,xi,xi), in units of 2 pi/a, one series per branch with the labels of the table (O for the optic branches, printed with a glyph like a zero).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta5(O2)",
+   "xi": [0.0, 0.4, 0.6, 0.8, 1.0],
+   "energy_meV": [23.07, 22.53, 22.28, 21.86, 21.5],
+   "energy_err_meV": [0.11, 0.09, 0.07, 0.06, 0.08]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta5(O1)",
+   "xi": [0.0, 0.2, 0.4, 0.6, 1.0],
+   "energy_meV": [30.1, 30.24, 30.07, 29.44, 29.32],
+   "energy_err_meV": [0.05, 0.19, 0.2, 0.21, 0.16]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta1(O)",
+   "xi": [0.0, 0.2, 0.5, 0.6, 1.0],
+   "energy_meV": [43.94, 42.88, 41.35, 41.84, 38.56],
+   "energy_err_meV": [0.7, 0.89, 0.67, 1.22, 0.76]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta5(A)",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "energy_meV": [3.23, 6.0, 8.79, 10.86, 11.67],
+   "energy_err_meV": [0.02, 0.01, 0.01, 0.06, 0.12]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta1(A)",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "energy_meV": [5.72, 11.0, 15.22, 18.21, 19.32],
+   "energy_err_meV": [0.04, 0.03, 0.04, 0.1, 0.28]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "Delta2'",
+   "xi": [0.2, 0.4, 0.6, 0.8, 0.9, 1.0],
+   "energy_meV": [29.19, 26.92, 23.43, 20.01, 19.0, 18.64],
+   "energy_err_meV": [0.18, 0.14, 0.18, 0.11, 0.11, 0.09]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma3(A)",
+   "xi": [0.25, 0.5, 0.75],
+   "energy_meV": [5.67, 11.52, 16.93],
+   "energy_err_meV": [0.01, 0.03, 0.13]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma1(A)",
+   "xi": [0.25, 0.5, 0.75],
+   "energy_meV": [9.71, 15.84, 14.95],
+   "energy_err_meV": [0.04, 0.07, 0.25]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma3(O2)",
+   "xi": [0.25, 0.5, 0.75],
+   "energy_meV": [23.32, 22.36, 20.6],
+   "energy_err_meV": [0.22, 0.2, 0.25]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma1(O2)",
+   "xi": [0.25, 0.5, 0.75],
+   "energy_meV": [30.59, 30.83, 30.04],
+   "energy_err_meV": [0.21, 0.3, 0.46]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma3(O1)",
+   "xi": [0.25, 0.5, 0.75],
+   "energy_meV": [29.14, 25.03, 22.25],
+   "energy_err_meV": [0.21, 0.17, 0.21]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "Sigma1(O1)",
+   "xi": [0.25, 0.5],
+   "energy_meV": [41.71, 32.55],
+   "energy_err_meV": [0.67, 1.07]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda3(A)",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "energy_meV": [3.38, 6.06, 7.84, 8.47],
+   "energy_err_meV": [0.03, 0.01, 0.02, 0.04]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda1(A)",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "energy_meV": [6.32, 11.89, 16.69, 18.42],
+   "energy_err_meV": [0.03, 0.04, 0.18, 0.21]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda3(O2)",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "energy_meV": [23.3, 23.83, 24.57, 25.25],
+   "energy_err_meV": [0.14, 0.18, 0.2, 0.5]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda3(O1)",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "energy_meV": [29.88, 28.95, 27.86, 27.5],
+   "energy_err_meV": [0.1, 0.18, 0.13, 0.5]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda1(O2)",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "energy_meV": [29.42, 28.41, 27.93, 28.32],
+   "energy_err_meV": [0.14, 0.1, 0.1, 0.21]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "Lambda1(O1)",
+   "xi": [0.25],
+   "energy_meV": [41.98],
+   "energy_err_meV": [1.44]
+  }
+ ]
+}

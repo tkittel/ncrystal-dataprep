@@ -1,0 +1,92 @@
+NCMAT v8
+#
+# Barium fluoride (BaF2, frankdicksonite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1641K. From about 1240K
+# the F ions become mobile (transition in NIST-JANAF at 1240K, another at
+# 1480K), which this file does not describe.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers,
+#     New York, New York, Fluorite structure"
+#    Wyckoff, R. W. G. [Crystal Structures 1, 1963]
+#    Crystallography Open Database entry 9009004
+#    https://www.crystallography.net/cod/9009004.html
+#
+# Its lattice parameter (a=6.2001Aa) is that measured by X-ray powder
+# diffraction at 26C by Swanson and Tatge [6].
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-1029
+#
+# The VDOS curves were calculated with phonopy [1] from the force constants of
+# the Materials Project entry mp-1029 [2] (pheasy, without Born charges), at
+# its relaxed cell (a=6.1775Aa). Its phonon branches are 2.7meV (rms) from
+# those measured by inelastic neutron scattering at room temperature [3], and
+# its sound velocities give a Debye temperature at 0K of 258K. The harmonic
+# heat capacity of the curves is +0.2% from that of NIST-JANAF [4] at 100K and
+# -3.5% at 298.15K (where thermal expansion adds a few per cent to the
+# measured one), and their entropy at 298.15K is -0.9% from it. Their mean
+# squared displacements at 293K are Ba 0.0089 and F 0.0133Aa^2, while the
+# values recommended from diffraction at room temperature [5] are 0.0081 and
+# 0.0125Aa^2.
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, phonons of mp-1029 (force constants, pheasy):
+#       https://www.materialsproject.org/materials/mp-1029
+#  [3]: Hurrell, J. P. and Minkiewicz, V. J., "The crystal dynamics
+#       of barium fluoride", Solid State Communications 8 (1970) 463,
+#       https://doi.org/10.1016/0038-1098(67)90140-8
+#  [4]: Chase, M. W., NIST-JANAF Thermochemical Tables, Fourth Edition,
+#       table Ba-019, Journal of Physical and Chemical Reference Data,
+#       Monograph 9 (1998), https://janaf.nist.gov/tables/Ba-019.html
+#  [5]: Butt, N. M., Bashir, J. and Nasir Khan, M., "Compilation of
+#       temperature factors of cubic compounds", Acta Crystallographica A49
+#       (1993) 171, https://doi.org/10.1107/S0108767392006974
+#  [6]: Swanson, H. E. and Tatge, E., "Standard X-ray diffraction powder
+#       patterns", NBS Circular 539, Volume 1 (1953) 70,
+#       https://doi.org/10.6028/NBS.CIRC.539v1
+#
+@CELL
+  cubic 6.2001
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ba 0 0 0
+  F 1/4 1/4 1/4
+@DYNINFO
+  element Ba
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.042
+  vdos_density .021364 .033046 .047322 .06436 .084435 .10812 .13615 .16971
+     .21071 .26243 .33079 .43113 .60921 .76795 .83439 .89623 .95397 1 .98075
+     .68318 .44033 .40301 .38519 .36552 .34301 .31565 .27933 .24611 .36418 .60259
+     .73967 .78017 .5482 .32126 .15113 .12895 .067431 .022418 .017891 .025205
+     .041155 .061548 .10042 .21063 .26427 .14435 .11079 .07154 .036084 .020895
+     .023088 .028151 .026435 .019749 .019046 .024368 .029481 .021322 .0073339
+     .0049498 .0052795 .0057448 .0063063 .0069724 .0077707 .0087448 .0099665
+     .011565 .013841 .018954 .03831 .05128 .042527 .019715 .012603 .0088954
+     .0060017 .0034661 .0011456 6.8594e-05 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.0425
+  vdos_density .002306 .0035044 .0049147 .0065261 .0083345 .010345 .012573
+     .015058 .01784 .021016 .024746 .029533 .036899 .041848 .041578 .04023 .037894
+     .03432 .029025 .021368 .016689 .015078 .013791 .012559 .011408 .010339 .00935
+     .0087542 .011056 .016703 .023751 .031307 .047278 .06564 .064374 .11415 .12112
+     .12119 .15206 .2893 .39066 .43101 .51666 .75491 .87271 .59831 .53148 .43961
+     .27542 .22485 .31307 .47827 .59269 .48971 .49201 .70684 1 .66642 .096818
+     .011503 .011171 .01218 .013609 .015416 .017684 .020569 .02434 .029526 .037393
+     .073663 .33907 .51672 .3671 .18111 .12749 .10007 .079079 .05956 .031286
+     .0031178 1.4482e-05 0

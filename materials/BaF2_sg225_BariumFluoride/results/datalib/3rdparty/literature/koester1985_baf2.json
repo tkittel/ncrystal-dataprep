@@ -1,0 +1,21 @@
+{
+ "id": "koester1985_baf2",
+ "reference": {
+  "authors": ["L.Koester", "K.Knopf", "W.Waschkowski"],
+  "title": "Neutron scattering lengths and cross sections of the barium isotopes",
+  "publication": "Zeitschrift fuer Physik A 322 (1985) 105-113",
+  "year": 1985,
+  "doi": "10.1007/BF01412022"
+ },
+ "origin": "Total cross sections of BaF2 single crystals per BaF2 at room temperature (taken as 293 K), from transmission: at 0.57 meV 9.24(7) b, as given in the text (p. 109), and at 1.26, 5.19, 18.8 and 132 eV the cross sections per Ba atom of Table 4 (row 1) plus the 7.28 b per F2 subtracted for them.",
+ "terms": "publication-values",
+ "quantity": "total_xs",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "energy_eV": [0.00057, 1.26, 5.19, 18.8, 132.0],
+   "xs_barn": [9.24, 10.76, 10.75, 10.77, 10.74],
+   "xs_err_barn": [0.07, 0.06, 0.06, 0.06, 0.05]
+  }
+ ]
+}

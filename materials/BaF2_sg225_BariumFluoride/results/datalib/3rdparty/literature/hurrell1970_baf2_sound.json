@@ -1,0 +1,64 @@
+{
+ "id": "hurrell1970_baf2_sound",
+ "reference": {
+  "authors": ["J.P.Hurrell", "V.J.Minkiewicz"],
+  "title": "The crystal dynamics of barium fluoride",
+  "publication": "Solid State Communications 8 (1970) 463-466",
+  "year": 1970,
+  "doi": "10.1016/0038-1098(67)90140-8"
+ },
+ "origin": "Sound velocities of BaF2 at room temperature from the elastic constants of D. Gerlich, Phys. Rev. 135 (1964) A1331, as listed in Table 3 of the publication (c11, c44, c12 = 89.1, 25.4, 40 GPa), as v = sqrt(C/rho) with the density of the cell a = 6.2001 Aa (4.886 g/cm^3), along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4270,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 2280,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4291,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 2280,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2242,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 4297,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 2254,
+   "method": "elastic constants"
+  }
+ ]
+}
