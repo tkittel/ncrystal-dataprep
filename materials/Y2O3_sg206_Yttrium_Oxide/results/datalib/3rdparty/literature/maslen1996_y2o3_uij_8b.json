@@ -1,0 +1,29 @@
+{
+ "id": "maslen1996_y2o3_uij_8b",
+ "reference": {
+  "authors": ["E.N.Maslen", "V.A.Streltsov", "N.Ishizawa"],
+  "title": "A synchrotron X-ray study of the electron density in C-type rare earth oxides",
+  "publication": "Acta Crystallographica B52 (1996) 414",
+  "year": 1996,
+  "doi": "10.1107/S0108768195013371"
+ },
+ "origin": "Anisotropic displacements U11, U12 of Y on 8b in Y2O3 (U22 = U33 = U11 and U13 = U23 = U12 by symmetry), from Table 2 of the publication (anisotropic displacements refined from synchrotron X-ray diffraction on a single crystal at 293 K), without their uncertainties, at the position of the site in Y2O3_sg206_Yttrium_Oxide.ncmat.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Y",
+   "position": [0.25, 0.25, 0.25],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0032]
+  },
+  {
+   "site": "Y",
+   "position": [0.25, 0.25, 0.25],
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00056]
+  }
+ ]
+}

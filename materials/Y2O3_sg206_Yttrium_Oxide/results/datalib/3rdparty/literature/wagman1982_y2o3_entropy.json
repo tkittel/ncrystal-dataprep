@@ -1,0 +1,20 @@
+{
+ "id": "wagman1982_y2o3_entropy",
+ "reference": {
+  "authors": ["D.D.Wagman", "W.H.Evans", "V.B.Parker", "R.H.Schumm", "I.Halow", "S.M.Bailey", "K.L.Churney", "R.L.Nuttall"],
+  "title": "The NBS tables of chemical thermodynamic properties. Selected values for inorganic and C1 and C2 organic substances in SI units",
+  "publication": "Journal of Physical and Chemical Reference Data 11 (1982), Supplement 2",
+  "year": 1982,
+  "url": "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"
+ },
+ "origin": "Standard entropy of crystalline Y2O3 at 298.15 K per mol of Y2O3, from Table 61 of the publication. An evaluation, which does not give its sources, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [99.08]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+summary = """
+Yttrium oxide in its cubic C-type (bixbyite) structure, stable up to 2620K, where it turns into the hexagonal H-type. The cell (a=10.604Aa at 295K) and the atomic positions are those of the synchrotron powder study of Ferreira et al. (2006), confirmed by the single crystal refinement of Maslen et al. (1996). The VDOS curves of Y and O were digitised by T. Kittelmann from the first-principles curves of Bose et al. (2011). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-2652).
+
+The harmonic entropy at 298.15K is 95.95 J/(K mol), 3.2% below the 99.08 of the NBS tables (Wagman et al. 1982). The mean squared displacements at 293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen et al. No measured heat capacity was found. The total cross sections of Y2O3 were not compared with measurements: the only data is a single Maxwellian-averaged value.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Y2O3_sg206_Yttrium_Oxide.ncmat against the entropy of the NBS
+# tables and the displacements of Y and O from X-ray diffraction on a
+# single crystal.
+
+[[datafile]]
+file = "Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-2652, no Born charges). Its mean phonon energies are 24.47 (Y) and 49.27 meV (O), against 26.85 and 48.80 meV of Y2O3_sg206_Yttrium_Oxide.ncmat. Its entropy at 298.15 K is 99.09 J/(K mol), against 99.08 of the NBS tables and 95.95 of Y2O3_sg206_Yttrium_Oxide.ncmat. Its mean squared displacements at 293 K, 0.00367 (Y) and 0.00532 Aa^2 (O), are +30% and +10% from the Ueq measured by Maslen et al. 1996 (Y2O3_sg206_Yttrium_Oxide.ncmat: +19% and +18%)."
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NBS tables (Wagman et al. 1982), an evaluation which does not give its sources: 99.08 J/(K mol) at 298.15 K. The harmonic entropy of Y2O3_sg206_Yttrium_Oxide.ncmat is 95.95 J/(K mol) (-3.15%), that of phonondb 99.09 (+0.02%): the evaluated entropy implies phonon energies 2.5% below those of Y2O3_sg206_Yttrium_Oxide.ncmat, and within 0.05% of those of phonondb. No measured heat capacity of Y2O3 is among the data used."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "wagman1982_y2o3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Y"
+cfg = [""]
+comment = "Ueq of Y from the anisotropic displacements refined by Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included), the mean over the 8b and 24d sites weighted 1:3 by multiplicity: 0.00282 Aa^2. Y2O3_sg206_Yttrium_Oxide.ncmat gives 0.00337 Aa^2 at 293 K (+19%), phonondb 0.00367 (+30%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_y2o3_y"
+element = "Y"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from the anisotropic displacements refined by Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included): 0.00483 Aa^2. Y2O3_sg206_Yttrium_Oxide.ncmat gives 0.00568 Aa^2 at 293 K (+18%), phonondb 0.00532 (+10%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_y2o3_o"
+element = "O"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Y on 8b"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of Y on 8b in Y2O3_sg206_Yttrium_Oxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U22 = U33 = U11 and U13 = U23 = U12. At 293 K they give U11, U12 of 0.0034, 0.0004 Aa^2, measured 0.0032, 0.0006 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.40 in the curves and 0.53 measured."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_y2o3_uij_8b"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Y on 24d"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of Y on 24d in Y2O3_sg206_Yttrium_Oxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U12 = U13 = 0. At 293 K they give U11, U22, U33, U23 of 0.0034, 0.0033, 0.0034, -0.0002 Aa^2, measured 0.0027, 0.0027, 0.0027, -0.0003 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.11 in the curves and 0.19 measured."
+xmin = 5
+xmax = 1000
+max_shown = 8
+max_shown_reason = "A curve and a measured value for each of the four components that are not zero by symmetry."
+
+[[plot.data]]
+literature = "maslen1996_y2o3_uij_24d"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O, diagonal"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of O in Y2O3_sg206_Yttrium_Oxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U11, U22, U33 of 0.0060, 0.0060, 0.0050 Aa^2, measured 0.0051, 0.0053, 0.0041 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.31 in the curves and 0.39 measured."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_y2o3_uij_o"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O, off-diagonal"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of O in Y2O3_sg206_Yttrium_Oxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U12, U13, U23 of -0.0003, -0.0006, -0.0004 Aa^2, measured -0.0003, -0.0006, -0.0005 Aa^2."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_y2o3_uij_o_offdiag"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Y2O3 is among the data used: that of Bose et al. 2011 (inelastic neutron scattering at 300 K, neutron-weighted) is only given in a figure."

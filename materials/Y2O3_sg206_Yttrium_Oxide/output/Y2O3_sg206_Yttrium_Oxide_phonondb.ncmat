@@ -1,6 +1,38 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Yttrium oxide (Y2O3, yttria, C-type, cubic, SG-206 / Ia-3)
+#
+# Under usual conditions this phase exists from 0 to 2620K.
+#
+# Structure converted from:
+#
+#    "X-ray powder diffraction beamline at D10B of LNLS: application to the
+#     Ba2FeReO6 double perovskite"
+#    Ferreira, F. F., Granado, E., Carvalho Jr, W., Kycia, S. W., Bruno, D.
+#    and Droppa Jr, R. [Journal of Synchrotron Radiation 13, 2006]
+#    DOI: https://dx.doi.org/10.1107/S0909049505039208
+#    Crystallography Open Database entry 1513300
+#    https://www.crystallography.net/cod/1513300.html
+#
+# That entry has a=10.604Aa at 295K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1009013.html
+#    https://www.materialsproject.org/materials/mp-2652
+#
+# The VDOS curves were calculated with Phonopy from the same PBEsol phonon
+# calculation of mp-2652 in phonondb as the uij (below), made at its relaxed
+# cell (a=10.5413Aa, no Born charges).
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy (A. Togo and I. Tanaka, Scr. Mater. 108, 1-5, 2015) for 293K, from
+# the PBEsol phonon calculation of mp-2652 in phonondb, at:
+#
+#    https://mdr.nims.go.jp/datasets/424b8fc4-9b50-4d20-a5c5-2cc0c7fdd995
+#
+# Only the shapes are used, the magnitudes of the displacements follow from
+# the VDOS curves.
 #
 @CELL
   cubic 10.604

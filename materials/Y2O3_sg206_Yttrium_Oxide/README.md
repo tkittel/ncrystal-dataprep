@@ -223,8 +223,15 @@ averaged point (EXFOR 12634034). Y absorbs little (1.28 barn at 2200 m/s).
 
 ![Cross sections](results/plots/xs.svg)
 
-Validation data for ncrystal-datalib: the phonondb VDOS curves
-(`results/datalib/`).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the entropy against S(298.15K)=99.08
+J/(K mol) of the NBS tables (Wagman et al. 1982, Table 61, an evaluation
+without sources, shown as calculated: file 95.95, phonondb 99.09), of the
+msd (Ueq) of Y and O and of the uij of the three sites against Maslen et
+al. 1996 (293K, without uncertainties), and of the phonon spectra, with the
+phonondb variant (`output/Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat`) as an
+extra data file, and the summary of `results/summary.md`. No heat capacity
+plot: no measured Cp below 300K was found.
 
 ## Open issues
 

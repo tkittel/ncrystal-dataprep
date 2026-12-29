@@ -1,0 +1,19 @@
+{
+ "id": "maslen1996_y2o3_y",
+ "reference": {
+  "authors": ["E.N.Maslen", "V.A.Streltsov", "N.Ishizawa"],
+  "title": "A synchrotron X-ray study of the electron density in C-type rare earth oxides",
+  "publication": "Acta Crystallographica B52 (1996) 414",
+  "year": 1996,
+  "doi": "10.1107/S0108768195013371"
+ },
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Y in Y2O3, averaged over the 8b and 24d sites weighted 1:3 by multiplicity, from Table 2 of the publication (anisotropic displacements refined from synchrotron X-ray diffraction on a single crystal at 293 K), without their uncertainties.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00282]
+  }
+ ]
+}

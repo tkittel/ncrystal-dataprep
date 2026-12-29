@@ -26,20 +26,22 @@
 # with uij of phonondb, measured or none, Ln-O distances, VDOS curves (of the
 # file, of phonondb), msd against the measured displacements, total cross
 # sections of the old and new file. Also a check of the uij orientation with
-# independent structure factors, and the validation data for
-# ncrystal-datalib.
+# independent structure factors, and the files for ncrystal-datalib:
+# validation plots, the entropy of the NBS tables, the displacements of
+# Maslen et al. 1996 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
+import produce
+from produce import fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
 fn = 'Y2O3_sg206_Yttrium_Oxide.ncmat'
 el = 'Y'
 mpid = 2652
-uuid = '424b8fc4-9b50-4d20-a5c5-2cc0c7fdd995'
 old_src = 'COD 7205917 (Park et al. 2011, a=10.6431)'
 cifs = ( ( 'COD 1009013 (Baldinozzi et al. 1998, a=10.6056)',
            'cod_1009013.cif', ':' ),
@@ -55,12 +57,16 @@ maslen_uij = { '8b' : ( 0.0032, 0.0032, 0.0032, 0.00056, 0.00056, 0.00056 ),
                '24d' : ( 0.0027, 0.0027, 0.0027, 0.0, 0.0, -0.00026 ),
                'O' : ( 0.0051, 0.0053, 0.0041, -0.0003, -0.0006, -0.0005 ) }
 
+# Entropy (J/(K mol) of Y2O3) at 298.15K of the NBS tables (D. D. Wagman et
+# al., J. Phys. Chem. Ref. Data 11 (1982), Supplement 2, Table 61), which do
+# not give their sources.
+nbs_s298 = 99.08
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def dyn():
     # VDOS candidates (label, data file): the curves of the old file, kept in
@@ -69,7 +75,7 @@ def dyn():
                             'kept' ),
                matutils.subdir( 'results' ) / fn ),
              ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def maslen_ueq():
     # Ueq per element (Aa^2) of the uij of Maslen et al. (cubic cell: mean of
@@ -306,16 +312,259 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in ( el, 'O' ) ] )
+# Files for ncrystal-datalib (the validation page of the data file).
+
+formula = f'{el}2O3'
+# The sites of the data file: label in output/phonons.json, position in the
+# data file, components of the measured uij shown and what symmetry sets.
+sites = {
+    '8b' : ( f'{el}8b', [ 0.25, 0.25, 0.25 ], ( 'U11', 'U12' ),
+             'U22 = U33 = U11 and U13 = U23 = U12' ),
+    '24d' : ( f'{el}24d', [ round( x % 1, 5 ), 0.0, 0.25 ],
+              ( 'U11', 'U22', 'U33', 'U23' ), 'U12 = U13 = 0' ),
+    'O' : ( 'O48e', list( o ), ( 'U11', 'U22', 'U33' ), None ),
+    'O_offdiag' : ( 'O48e', list( o ), ( 'U12', 'U13', 'U23' ), None ) }
+components = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
+maslen_ref = { 'authors' : [ 'E.N.Maslen', 'V.A.Streltsov', 'N.Ishizawa' ],
+               'title' : 'A synchrotron X-ray study of the electron density'
+               ' in C-type rare earth oxides', 'publication' : 'Acta'
+               ' Crystallographica B52 (1996) 414', 'year' : 1996,
+               'doi' : '10.1107/S0108768195013371' }
+maslen_how = ( ' from Table 2 of the publication (anisotropic displacements'
+               ' refined from synchrotron X-ray diffraction on a single'
+               ' crystal at 293 K), without their uncertainties.' )
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def rel( x, y ):
+    return f'{100 * ( x / y - 1 ):+.0f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def tensor( u ):
+    return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                       [ u[4], u[5], u[2] ] ] )
+
+def anisotropy( u ):
+    return matutils.anisotropy( np.linalg.eigvalsh( tensor( u ) ) )
+
+def file_uij( label, t ):
+    # The uij of a site as NCrystal makes them from the data file at
+    # temperature t: the shape of the file scaled to the msd of the element
+    # (cubic cell: Ueq is the mean of U11, U22 and U33).
+    u = np.asarray( produce.uij( phonondb()['sites'][label] ) )
+    e = 'O' if label.startswith( 'O' ) else el
+    return u * review.msd_at( dyn()[0][1], t )[e] / ( sum( u[:3] ) / 3 )
+
+def maslen_ueq_texts():
+    # Comments of the msd plots and numbers for the reason of the phonondb
+    # variant.
+    u = maslen_ueq()
+    ( _, f ), ( _, fpd ) = dyn()
+    m, mpd = review.msd_at( f, 293 ), review.msd_at( fpd, 293 )
+    where = { el : ', the mean over the 8b and 24d sites weighted 1:3 by'
+              ' multiplicity', 'O' : '' }
+    comments = { e : (
+        f'Ueq of {e} from the anisotropic displacements refined by Maslen et'
+        ' al. 1996 (synchrotron X-ray diffraction on a single crystal at 293'
+        f' K, uncertainties not included){where[e]}: {u[e]:.5f} Aa^2.'
+        f' {fn} gives {m[e]:.5f} Aa^2 at 293 K ({rel( m[e], u[e] )}),'
+        f' phonondb {mpd[e]:.5f} ({rel( mpd[e], u[e] )}).' )
+        for e in ( el, 'O' ) }
+    reason = ( f'Its mean squared displacements at 293 K, {mpd[el]:.5f}'
+               f' ({el}) and {mpd["O"]:.5f} Aa^2 (O), are'
+               f' {rel( mpd[el], u[el] )} and {rel( mpd["O"], u["O"] )} from'
+               ' the Ueq measured by Maslen et al. 1996'
+               f' ({fn}: {rel( m[el], u[el] )} and {rel( m["O"], u["O"] )}).' )
+    return comments, reason
+
+def uij_comment( key ):
+    label, _, comps, sym = sites[key]
+    k = '8b' if key == '8b' else '24d' if key == '24d' else 'O'
+    u, uf = maslen_uij[k], file_uij( label, 293 )
+    idx = [ components.index( c ) for c in comps ]
+    where = ( f'{el} on {key}' if k != 'O' else 'O' )
+    text = ( 'Maslen et al. 1996 (synchrotron X-ray diffraction on a single'
+             ' crystal at 293 K, uncertainties not included). The curves have'
+             f' the shape of the uij of {where} in {fn}, scaled to the mean'
+             ' squared displacement of its phonon spectrum.' )
+    if sym:
+        text += f' By symmetry {sym}.'
+    text += ( f' At 293 K they give {", ".join( comps )} of '
+              + ', '.join( f'{uf[i]:.4f}' for i in idx ) + ' Aa^2, measured '
+              + ', '.join( f'{u[i]:.4f}' for i in idx ) + ' Aa^2.' )
+    if key != 'O_offdiag':
+        text += ( ' The anisotropy (largest minus smallest principal value,'
+                  f' over their mean) is {anisotropy( uf ):.2f} in the curves'
+                  f' and {anisotropy( u ):.2f} measured.' )
+    return text
+
+def implied( s, s0 ):
+    # How the phonon energies implied by the entropy s0 compare with those of
+    # a harmonic entropy s (per mol of Y2O3, 5 atoms).
+    d = ( s - s0 ) / ( 5 * 3 * compare.R )
+    if abs( d ) < 0.0005:
+        return 'within 0.05% of'
+    return f'{pct( d )} {"above" if d > 0 else "below"}'
+
+def spct2( x ):
+    # A relative difference as a percentage with sign and two decimals.
+    return f'{100 * x:+.2f}%'
+
+def mean_energy( f, e ):
+    E, g = compare.full_vdos( f, e )
+    return 1e3 * np.trapezoid( E * g, E )
+
+def validation():
+    no_vdos = (
+        f'No measured phonon spectrum of {formula} is among the data used:'
+        ' that of Bose et al. 2011 (inelastic neutron scattering at 300 K,'
+        ' neutron-weighted) is only given in a figure.' )
+    msd_comments, msd_reason = maslen_ueq_texts()
+    ( _, f ), ( _, fpd ) = dyn()
+    s, spd = ( thermo( g, [ 298.15 ] )[1][0] for g in ( f, fpd ) )
+    s_comment = (
+        'NBS tables (Wagman et al. 1982), an evaluation which does not give'
+        f' its sources: {nbs_s298:g} J/(K mol) at 298.15 K. The harmonic'
+        f' entropy of {fn} is {s:.2f} J/(K mol)'
+        f' ({spct2( s / nbs_s298 - 1 )}), that of phonondb {spd:.2f}'
+        f' ({spct2( spd / nbs_s298 - 1 )}): the evaluated entropy implies'
+        f' phonon energies {implied( s, nbs_s298 )} those of {fn}, and'
+        f' {implied( spd, nbs_s298 )} those of phonondb. No measured heat'
+        f' capacity of {formula} is among the data used.' )
+    me, mepd = ( { e : mean_energy( g, e ) for e in ( el, 'O' ) }
+                 for g in ( f, fpd ) )
+    reason = (
+        'VDOS from the PBEsol phonon calculation of phonondb'
+        f' (mp-{mpid}, no Born charges). Its mean phonon energies are'
+        f' {mepd[el]:.2f} ({el}) and {mepd["O"]:.2f} meV (O), against'
+        f' {me[el]:.2f} and {me["O"]:.2f} meV of {fn}. Its entropy at 298.15'
+        f' K is {spd:.2f} J/(K mol), against {nbs_s298:g} of the NBS tables'
+        f' and {s:.2f} of {fn}. ' + msd_reason )
+    lo = formula.lower()
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comments[e] )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_{lo}_{e.lower()}"
+element = "{e}"
+
+''' for e in ( el, 'O' ) )
+    titles = { '8b' : f'{el} on 8b', '24d' : f'{el} on 24d',
+               'O' : 'O, diagonal', 'O_offdiag' : 'O, off-diagonal' }
+    plots_uij = ''
+    for key, ( _, _, comps, _ ) in sites.items():
+        n = 2 * len( comps )
+        more = ( f'max_shown = {n}\nmax_shown_reason = '
+                 + q( 'A curve and a measured value for each of the four'
+                      ' components that are not zero by symmetry.' ) + '\n'
+                 if n > 6 else '' )
+        plots_uij += f'''\
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of {titles[key]}"
+cfg = [""]
+comment = {q( uij_comment( key ) )}
+xmin = 5
+xmax = 1000
+{more}
+[[plot.data]]
+literature = "maslen1996_{lo}_uij_{key.lower()}"
+
+'''
+    return f'''\
+# Validation of {fn} against the entropy of the NBS
+# tables and the displacements of {el} and O from X-ray diffraction on a
+# single crystal.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "wagman1982_{lo}_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+{plots_msd}{plots_uij}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def export_maslen():
+    # The displacements of Maslen et al. 1996: Ueq per element and the uij
+    # of each site.
+    lo = formula.lower()
+    for e, u in maslen_ueq().items():
+        what = ( ', averaged over the 8b and 24d sites weighted 1:3 by'
+                 ' multiplicity,' if e == el else '' )
+        compare.export_literature(
+            f'maslen1996_{lo}_{e.lower()}', maslen_ref, 'Mean squared'
+            f' displacement (Ueq, the mean of U11, U22 and U33) of {e} in'
+            f' {formula}{what}' + maslen_how, 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( u, 5 ) ] } ] )
+    for key, ( _, pos, comps, sym ) in sites.items():
+        k = '8b' if key == '8b' else '24d' if key == '24d' else 'O'
+        where = f'{el} on {key}' if k != 'O' else 'O'
+        compare.export_literature(
+            f'maslen1996_{lo}_uij_{key.lower()}', maslen_ref, 'Anisotropic'
+            f' displacements {", ".join( comps )} of {where} in {formula}'
+            + ( f' ({sym} by symmetry)' if sym else '' ) + ','
+            + maslen_how.removesuffix( '.' ) + ', at the position of the'
+            f' site in {fn}.', 'uij',
+            [ { 'site' : 'O' if k == 'O' else el, 'position' : pos,
+                'component' : c, 'temperatures_K' : [ 293.0 ],
+                'uij_AA2' : [ maslen_uij[k][components.index( c )] ] }
+              for c in comps ] )
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the displacements of
+    # Maslen et al. 1996, the entropy of the NBS tables, and the data file
+    # with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    export_maslen()
+    compare.export_literature(
+        f'wagman1982_{formula.lower()}_entropy', { 'authors' : [
+            'D.D.Wagman', 'W.H.Evans', 'V.B.Parker', 'R.H.Schumm', 'I.Halow',
+            'S.M.Bailey', 'K.L.Churney', 'R.L.Nuttall' ], 'title' : 'The NBS'
+            ' tables of chemical thermodynamic properties. Selected values for'
+            ' inorganic and C1 and C2 organic substances in SI units',
+            'publication' : 'Journal of Physical and Chemical Reference Data'
+            ' 11 (1982), Supplement 2', 'year' : 1982,
+            'url' : 'https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf' },
+        f'Standard entropy of crystalline {formula} at 298.15 K per mol of'
+        f' {formula}, from Table 61 of the publication. An evaluation, which'
+        ' does not give its sources, so shown as calculated.', 'entropy',
+        [ { 'temperatures_K' : [ 298.15 ], 's_J_per_K_mol' : [ nbs_s298 ] } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -347,7 +596,7 @@ def main():
     plot_vdos( plt )
     plot_msd()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

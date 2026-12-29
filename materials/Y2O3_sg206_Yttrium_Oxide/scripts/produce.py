@@ -24,16 +24,21 @@
 
 # Writes Y2O3_sg206_Yttrium_Oxide.ncmat: structure of Ferreira et al. (2006,
 # 295K, COD 1513300), VDOS curves of the earlier file, and shapes of the
-# displacements (uij) from phonondb (scripts/phonons.py). Also output/ with
-# the VDOS curves of phonondb instead, for comparisons only.
+# displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat with the VDOS curves of
+# phonondb instead, a candidate shown on the validation page.
 
 import json
+import lzma
+import re
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'Y2O3_sg206_Yttrium_Oxide.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+phonondb_params = 'phonondb_mp-2652_phonopy_params.yaml.xz'
 a, x = 10.604, -0.03235
 o = ( 0.3905, 0.1515, 0.3806 )
 
@@ -79,6 +84,29 @@ Only the shapes are used, the magnitudes of the displacements follow from
 the VDOS curves.
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header, on the curves of Bose et al.):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy from the same PBEsol phonon
+calculation of mp-2652 in phonondb as the uij (below), made at its relaxed
+cell (a={a:.4f}Aa, no Born charges).
+"""
+
+def phonondb_cell():
+    # The lattice parameter (Aa) of the unit cell of the phonondb
+    # calculation, from the head of its phonopy file.
+    with lzma.open( matutils.subdir( 'input' ) / phonondb_params, 'rt' ) as f:
+        head = ''.join( next( f ) for _ in range( 200 ) )
+    m = re.search( r'^unit_cell:\n  lattice:\n  - \[\s*([-\d.]+),', head,
+                   re.MULTILINE )
+    return float( m.group( 1 ) )
+
+def phonondb_header( text ):
+    vdos = vdos_phonondb.lstrip( '\n' ).format( a = phonondb_cell() )
+    start = text.index( 'The VDOS curves were extracted' )
+    end = text.index( 'The shapes of the anisotropic' )
+    return text[:start] + vdos + '\n' + text[end:]
+
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
              for u in site['uij'] ]
@@ -102,14 +130,13 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header( header ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Y', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()
