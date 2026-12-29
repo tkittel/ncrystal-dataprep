@@ -1,0 +1,20 @@
+{
+ "id": "eastman1933_agbr_entropy",
+ "reference": {
+  "authors": ["E.D.Eastman", "R.T.Milner"],
+  "title": "The entropy of a crystalline solution of silver bromide and silver chloride in relation to the third law of thermodynamics",
+  "publication": "The Journal of Chemical Physics 1 (1933) 444-456",
+  "year": 1933,
+  "doi": "10.1063/1.1749317"
+ },
+ "origin": "Entropy S(298 K) - S(0) of AgBr per mol of AgBr, from the heat capacity of Table III of the publication integrated graphically, with Debye and Einstein functions fitted up to 50 K below the lowest measured temperature (0.90 cal/(K mol) of the total), and the uncertainty the authors give, less than 0.1 cal/(K mol) (text of p. 449, converted from calories, taken as 4.184 J).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "s_J_per_K_mol": [107.194],
+   "s_err_J_per_K_mol": [0.418]
+  }
+ ]
+}

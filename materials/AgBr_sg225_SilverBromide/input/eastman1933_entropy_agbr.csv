@@ -1,0 +1,7 @@
+# Eastman and Milner, J. Chem. Phys. 1 (1933) 444, text of p. 449: entropy
+# S(298) - S(0) of AgBr (cal per mol and K), from Table III integrated
+# graphically, with the uncertainty they estimate (less than 0.1), and the
+# part below the lowest measured temperature, from fitted Debye and Einstein
+# functions.
+T_K,S_cal_per_K_mol,err_cal_per_K_mol,extrapolated_part_cal_per_K_mol
+298,25.62,0.1,0.90

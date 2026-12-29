@@ -1,0 +1,135 @@
+summary = """
+Silver bromide in the rock-salt structure, with the lattice parameter of the NBS powder pattern at 26 °C (a = 5.7745 Å). The phonon spectra come from a shell model fitted to the phonon frequencies measured by inelastic neutron scattering at 85 K: over all 137 measured modes it is off by 5.0% (rms), against 7.5% for the PBEsol calculation of phonondb. Its harmonic heat capacity agrees with the calorimetry of Eastman and Milner within 1.3% (rms) from 24 to 60 K, and the mass weighted mean of its Debye-Waller factors at 293 K, B = 2.13 Å², with the 2.14(6) Å² measured by X-ray powder diffraction.
+
+AgBr is strongly anharmonic: the transverse optic frequency falls by 13% from 2 to 290 K and the sound velocities by 5 to 18% from 77 to 300 K. Above about 60 K the measured heat capacity exceeds that of the harmonic phonons, by 5% at room temperature, and the measured entropy at 298 K is 2.8 J/(K mol) higher.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of AgBr_sg225_SilverBromide.ncmat against the calorimetry of Eastman and
+# Milner and the NBS tables, the measured Debye-Waller factors, the phonon
+# frequencies of Dorner et al. and the elastic constants of Barber et al.
+
+[[datafile]]
+file = "AgBr_sg225_SilverBromide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS of phonondb mp-23231 (PBEsol, with the LO-TO splitting from its Born charges, relaxed cell a = 5.6562 Aa). Its phonon frequencies are off by +1.0% on average (rms 7.5%, at most -20.0%) from those measured at 85 K by Dorner et al. 1976 (AgBr_sg225_SilverBromide.ncmat: +0.1% on average (rms 5.0%, at most +16.3%)), with the transverse acoustic branch at L -20.0% off. Its harmonic Cv is -1.8% from the Cp of Eastman and Milner 1933 from 24 to 60 K on average (AgBr_sg225_SilverBromide.ncmat: +0.0%). Its mass weighted mean B at 293 K is 2.42 Aa^2, against 2.14(6) Aa^2 measured by Srinivas and Sirdeshmukh 1984 (AgBr_sg225_SilverBromide.ncmat: 2.13 Aa^2)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity Cp of AgBr measured by Eastman and Milner 1933 from 24 to 289 K (adiabatic calorimetry, means over 2 to 5 K) and the value of the NBS tables at 298.15 K (52.38 J/(K mol)). The harmonic Cv of the curves is off from the measured Cp by +0.0% from 24 to 60 K on average (alternative phonondb: -1.8%), by -3.0% at 102 K and -5.0% at 289 K. Above 60 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+xmin = 5
+xmax = 320
+
+[[plot.data]]
+literature = "eastman1933_agbr"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "wagman1982_agbr"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy S(298 K) - S(0) of AgBr from the calorimetry of Eastman and Milner 1933, 107.19(42) J/(K mol) (of which 3.77 J/(K mol) below 24 K from fitted Debye and Einstein functions), and S(298.15 K) of the NBS tables, 107.1 J/(K mol). The harmonic entropy of the curves at 298.15 K is 104.39 J/(K mol), that of phonondb 104.17 J/(K mol), 2.80 and 3.03 J/(K mol) below the calorimetry. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "eastman1933_agbr_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "wagman1982_agbr_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ag"
+cfg = [""]
+comment = "Room temperature Debye-Waller factors of AgBr, shown at 293 K: the mean of Ag and Br from X-ray powder diffraction (Srinivas and Sirdeshmukh 1984, B = 2.14(6) Aa^2, the odd reflections too weak to separate the ions) and, on request, B of each ion from X-ray powder diffraction in a diamond anvil cell at 0 GPa (Hull and Keen 1999, B = 6.3(4) Aa^2) and the recommended value of Butt et al. 1993, from a lattice dynamical model. At 293 K the msd of the curves is 0.0299 Aa^2 (B = 2.36 Aa^2), their mass weighted mean B 2.13 Aa^2."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "srinivas1984_agbr"
+element = "Ag"
+note = "mean of Ag and Br"
+
+[[plot.data]]
+literature = "hull1999_agbr_ag"
+element = "Ag"
+extra = true
+
+[[plot.data]]
+literature = "butt1993_agbr_ag"
+element = "Ag"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of Br"
+cfg = [""]
+comment = "Room temperature Debye-Waller factors of AgBr, shown at 293 K: the mean of Ag and Br from X-ray powder diffraction (Srinivas and Sirdeshmukh 1984, B = 2.14(6) Aa^2, the odd reflections too weak to separate the ions) and, on request, B of each ion from X-ray powder diffraction in a diamond anvil cell at 0 GPa (Hull and Keen 1999, B = 3.3(3) Aa^2) and the recommended value of Butt et al. 1993, from a lattice dynamical model. At 293 K the msd of the curves is 0.0229 Aa^2 (B = 1.81 Aa^2), their mass weighted mean B 2.13 Aa^2."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "srinivas1984_agbr"
+element = "Br"
+note = "mean of Ag and Br"
+
+[[plot.data]]
+literature = "hull1999_agbr_br"
+element = "Br"
+extra = true
+
+[[plot.data]]
+literature = "butt1993_agbr_br"
+element = "Br"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Phonon frequencies of AgBr measured at 85 K by inelastic neutron scattering on a single crystal (Dorner et al. 1976, Table 1, with the branch labels as published), the transverse optic frequency at 2 and 290 K from infrared transmission (Lowndes and Martin 1969), and the sound velocities of the elastic constants measured at 77 and 300 K (Barber et al. 1985), against the branches of the shell model behind the VDOS of AgBr_sg225_SilverBromide.ncmat (fitted to the measured frequencies along [xi00], [xixi0] and [xixixi]) and of phonondb mp-23231 (PBEsol, with the LO-TO splitting). Over all measured modes the frequencies of the shell model are off by +0.1% on average (rms 5.0%, at most +16.3%), those of phonondb by +1.0% on average (rms 7.5%, at most -20.0%). The sound velocities of the shell model are off from those at 77 K by +3.9% on average (rms 7.6%, at most +11.1%), those of phonondb by -4.9% on average (rms 11.1%, at most -15.2%). The transverse optic frequency changes by -13.1% from 2 to 290 K."
+
+[[plot.data]]
+literature = "dorner1976_agbr"
+
+[[plot.data]]
+literature = "lowndes1969_agbr"
+
+[[plot.data]]
+literature = "barber1985_agbr"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_shellmodel_agbr"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_cfg = ""
+branch_reason = "Each mode is named by its polarisation: along the line (L) or across it (T, along [xixi0] and [1xi0] T1 polarised along [001], as in the publication, and T2 the other), the lower of each pair acoustic (A), the higher optic (O). Along [1xi0] (X-W-X) the polarisations along and across the line mix, and each mode is named by the larger part."
+
+[[plot.data]]
+literature = "togo_phonondb_mp23231_agbr"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_datafile = "AgBr_sg225_SilverBromide_phonondb.ncmat"
+branch_reason = "Each mode is named by its polarisation: along the line (L) or across it (T, along [xixi0] and [1xi0] T1 polarised along [001], as in the publication, and T2 the other), the lower of each pair acoustic (A), the higher optic (O). Along [1xi0] (X-W-X) the polarisations along and across the line mix, and each mode is named by the larger part."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of AgBr was found. The measured phonon frequencies are in the plot of the phonon dispersion."

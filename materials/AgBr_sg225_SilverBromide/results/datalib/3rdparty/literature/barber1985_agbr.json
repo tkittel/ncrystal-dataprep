@@ -1,0 +1,113 @@
+{
+ "id": "barber1985_agbr",
+ "reference": {
+  "authors": ["R.Barber", "J.R.Buchanan", "L.S.Cain"],
+  "title": "The second-order elastic constants of AgBr from 77 to 300 K",
+  "publication": "Journal of Physics and Chemistry of Solids 46 (1985) 249-252",
+  "year": 1985,
+  "doi": "10.1016/0022-3697(85)90038-1"
+ },
+ "origin": "Sound velocities of AgBr at 77 and 300 K from the adiabatic elastic constants C11, C12 and C44 measured by the ultrasonic pulse echo method on single crystals (Table 1 of the publication, error under 0.3%), as v = sqrt(C/rho) with the density 6.476 g/cm^3 of the publication, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 3288,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 1115,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 3056,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 1115,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1646,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 2975,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1490,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 2944,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 1060,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 2825,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 1060,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1344,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 2785,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1256,
+   "method": "elastic constants"
+  }
+ ]
+}

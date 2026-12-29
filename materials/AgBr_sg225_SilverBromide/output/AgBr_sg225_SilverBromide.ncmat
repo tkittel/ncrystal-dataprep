@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Silver bromide (AgBr, bromargyrite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 705K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008596
+#    https://www.crystallography.net/cod/9008596.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=5.7745Aa at
+# 26C, H. E. Swanson, R. K. Fuyat and G. M. Ugrinic, NBS Circular 539,
+# vol. IV, 1955).
+#
+# This crystal structure is also compatible with structures obtained from:
+#
+#    https://www.crystallography.net/cod/9011682.html (a=5.7721Aa)
+#    https://www.materialsproject.org/materials/mp-23231
+#
+# The VDOS curves were calculated from a shell model of the form of [1], with
+# both ions polarisable and nearest neighbour and Br-Br short range forces,
+# fitted to the phonon frequencies of AgBr measured at 85K by inelastic
+# neutron scattering [2] (rms deviation 5.3%) and to the high frequency
+# dielectric constant at 2K, 4.68 [3] (model 4.61), at a=5.7745Aa, on a
+# mesh of 36^3 wave vectors (Gaussian broadening of 0.3meV). Their mean
+# squared displacements at 293K are 0.0299Aa^2 (Ag) and 0.0229Aa^2
+# (Br): their mass weighted mean, B=2.13Aa^2, agrees with the mean
+# Debye-Waller factor measured by X-ray powder diffraction at room
+# temperature [4], B=2.14(6)Aa^2.
+#
+# References:
+#  [1]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
+#       "Lattice dynamics of alkali halide crystals. III. Theoretical",
+#       Physical Review 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
+#  [2]: B. Dorner, W. von der Osten and W. Buhrer, "Lattice dynamics of
+#       AgBr", Journal of Physics C 9 (1976) 723,
+#       https://doi.org/10.1088/0022-3719/9/5/013
+#  [3]: R. P. Lowndes and D. H. Martin, "Dielectric dispersion and the
+#       structures of ionic lattices", Proceedings of the Royal Society of
+#       London A 308 (1969) 473, https://doi.org/10.1098/rspa.1969.0021
+#  [4]: K. Srinivas and D. B. Sirdeshmukh, "X-ray determination of the
+#       Debye-Waller factors and Debye temperatures of AgCl and AgBr",
+#       Pramana 23 (1984) 595, https://doi.org/10.1007/BF02846681
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.7745
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ag 0 0 0
+  Br 1/2 1/2 1/2
+@DYNINFO
+  element Ag
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.0185
+  vdos_density .0099715 .022738 .043936 .081346 .17764 .36309 .49487 .62521
+     .83742 1 .85054 .75185 .61209 .34541 .35094 .47513 .54803 .48699 .46058
+     .67541 .54889 .41506 .28203 .15898 .11261 .091101 .071477 .051934 .05984
+     .14444 .16537 .070793 .018192 .0018494 2.474e-05 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.0185
+  vdos_density .0057627 .012785 .023642 .040673 .076454 .13628 .17219 .19931
+     .2344 .25089 .20861 .16876 .12973 .14773 .26825 .35923 .36202 .30495 .32057
+     .41612 .42501 .40321 .37755 .33275 .2891 .27384 .25204 .22588 .33926 .78974 1
+     .50756 .097481 .0080165 .00010403 0

@@ -1,0 +1,20 @@
+{
+ "id": "hull1999_agbr_ag",
+ "reference": {
+  "authors": ["S.Hull", "D.A.Keen"],
+  "title": "Pressure-induced phase transitions in AgCl, AgBr, and AgI",
+  "publication": "Physical Review B 59 (1999) 750-761",
+  "year": 1999,
+  "doi": "10.1103/PhysRevB.59.750"
+ },
+ "origin": "Isotropic temperature factor B of Ag in AgBr at ambient temperature (taken as 293 K) and 0 GPa, from Rietveld refinement of X-ray powder diffraction (0.4868 Aa, synchrotron) of a sample in a diamond anvil cell (Table II of the publication).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [6.3],
+   "b_err_AA2": [0.4]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "wagman1982_agbr",
+ "reference": {
+  "authors": ["D.D.Wagman", "W.H.Evans", "V.B.Parker", "R.H.Schumm", "I.Halow", "S.M.Bailey", "K.L.Churney", "R.L.Nuttall"],
+  "title": "The NBS tables of chemical thermodynamic properties. Selected values for inorganic and C1 and C2 organic substances in SI units",
+  "publication": "Journal of Physical and Chemical Reference Data 11 (1982) Supplement 2",
+  "year": 1982,
+  "url": "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline AgBr at 298.15 K and 0.1 MPa per mol of AgBr, from the NBS tables (p. 2-160). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "cp_J_per_K_mol": [52.38]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "butt1993_agbr_ag",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "M.Nasir Khan"],
+  "title": "Compilation of temperature factors of cubic compounds",
+  "publication": "Acta Crystallographica A49 (1993) 171-174",
+  "year": 1993,
+  "doi": "10.1107/S0108767392006974"
+ },
+ "origin": "Recommended temperature factor B of Ag in AgBr at room temperature (293 K), Table 1 of the publication, from the lattice dynamical model of Dorner et al. 1976 and the mean B of Srinivas and Sirdeshmukh 1984, without uncertainty. Not a measurement of each ion, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.42]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "eastman1933_agbr",
+ "reference": {
+  "authors": ["E.D.Eastman", "R.T.Milner"],
+  "title": "The entropy of a crystalline solution of silver bromide and silver chloride in relation to the third law of thermodynamics",
+  "publication": "The Journal of Chemical Physics 1 (1933) 444-456",
+  "year": 1933,
+  "doi": "10.1063/1.1749317"
+ },
+ "origin": "Heat capacity Cp of AgBr per mol of AgBr from 24 to 289 K, measured by adiabatic calorimetry on 0.6511 mol in 1928, means over intervals of 2 to 5 K at their mean temperature, Table III of the publication (converted from calories, taken as 4.184 J). No uncertainty is given.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [24.04, 28.31, 32.81, 37.43, 41.69, 45.87, 50.54, 55.28, 60.19, 69.34, 74.42, 83.65, 93.09, 101.56, 108.35, 115.49, 124.17, 134.97, 142.72, 150.67, 158.16, 166.78, 175.62, 183.93, 192.05, 200.34, 212.26, 222.71, 235.33, 246.17, 258.95, 269.7, 279.24, 289.29],
+   "cp_J_per_K_mol": [14.7277, 18.8949, 22.6647, 26.0496, 29.6478, 31.6394, 33.4971, 35.5975, 37.338, 40.5388, 41.7228, 43.1161, 44.5931, 45.9487, 46.7102, 47.2499, 47.8608, 48.1034, 48.6223, 49.1578, 49.413, 49.9779, 50.0574, 50.5762, 51.2122, 50.8565, 51.5971, 51.4506, 51.1368, 51.572, 51.4632, 51.9067, 52.0992, 51.777]
+  }
+ ]
+}

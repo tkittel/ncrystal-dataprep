@@ -1,0 +1,334 @@
+# AgBr_sg225_SilverBromide
+
+## Summary
+
+- **File unchanged** (`results/AgBr_sg225_SilverBromide.ncmat` is the
+  file of NCrystal 4.4.6). The cell, a=5.7745 Aa (Wyckoff 1963, COD
+  9008596), is the NBS value at 26C and right. The melting point (705K)
+  is right.
+- **VDOS too soft**: the curves (phonondb of 2018 and OCLIMAX, by K.
+  Ramic) come from the same force constants as phonondb entry mp-23231
+  (identical, checked), without the LO-TO splitting and with excess
+  weight at low energy. Their msd at 293K, 0.0371 (Ag) and 0.0353 Aa^2
+  (Br), are 16 to 22% above phonopy on those force constants, and their
+  mass weighted mean B, 2.87 Aa^2, is 34% above the 2.14(6) Aa^2 measured
+  by X-ray powder diffraction (Srinivas and Sirdeshmukh 1984). Bragg
+  intensities below 1 Aa are 30 to 31% lower than with the proposed
+  curves at 293K. Their Debye temperature at low energy (103.8K) is far
+  below that of the elastic constants (150.7K at 77K, Barber et al.
+  1985). Total cross sections change by at most 0.14%.
+- **Proposed, not applied**: the curves of a shell model fitted to the
+  phonon frequencies measured at 85 K by Dorner et al. 1976
+  (`output/AgBr_sg225_SilverBromide.ncmat`, own calculation). Over the
+  137 measured modes its frequencies are off by rms 5.0% (phonondb 7.5%,
+  file's force constants 10.6%), its harmonic Cv is within 1.3% (rms) of
+  the Cp of Eastman and Milner 1933 from 24 to 60K (file 2.7%, phonondb
+  2.7%), and its mass weighted mean B at 293K, 2.13 Aa^2, matches the
+  measured 2.14(6). Plus header fixes (title, dead phonondb address,
+  OCLIMAX authors, DOIs, tool name, Br at 1/2 1/2 1/2).
+- **Alternative** (`output/AgBr_sg225_SilverBromide_phonondb.ncmat`): the
+  curves of phonondb mp-23231 with the LO-TO splitting. Mean B 2.42 Aa^2
+  (+13%), transverse acoustic branch at L 20% low, transverse acoustic
+  sound velocity 15% low.
+- **Not a candidate**: the force constants of the Materials Project
+  (mp-23231, pheasy) have a C44 shear wave of 0.42 km/s, against 1.12 km/s
+  measured (`output/AgBr_sg225_SilverBromide_mp.ncmat`, README only).
+- All harmonic candidates miss the strong anharmonicity of AgBr: the TO
+  frequency falls 13% from 2 to 290K and the sound velocities 5 to 18%
+  from 77 to 300K. The measured Cp exceeds every harmonic Cv by 5% at room
+  temperature and the measured entropy at 298K is 1.5 to 3.0 J/(K mol)
+  above theirs.
+- No measured total cross sections of AgBr exist in EXFOR. The Br element
+  data are 1.7% above liquid bromine on average from 3 meV to 0.3 eV
+  (0.98 to 1.09 times, Egelstaff and Taylor 1950). Ag agrees
+  with silver metal at thermal energies (0.997). Above 0.3 eV NCrystal is
+  10% and more low (the 5.19 eV resonance of Ag-109 is missing from the
+  1/v absorption, as known from Ag_sg225).
+
+## Review of the existing file
+
+The file cites COD 9008596 (Wyckoff, Crystal Structures vol. 1, 1963),
+a=5.7745 Aa. This is the value of the NBS powder pattern (H. E. Swanson,
+R. K. Fuyat and G. M. Ugrinic, NBS Circular 539 vol. IV, 1955, p. 46,
+https://doi.org/10.6028/NBS.CIRC.539v4, at 26C, density 6.477 g/cm3).
+
+| Source | a [Aa] |
+| --- | --- |
+| COD 9008596 (Wyckoff 1963, file) | 5.7745 |
+| NBS Circular 539 vol. IV, 26C | 5.7745 |
+| COD 9011682 (Hull and Keen 1999, 0 GPa, X-ray, diamond anvil cell) | 5.7721(2) |
+| COD 1509151 (Takahashi et al. 1987, temperature not stated) | 5.7403 |
+| Dorner et al. 1976, 85 K | 5.735 |
+| mp-23231 (Materials Project, DFT) | 5.7843 |
+| phonondb mp-23231 (PBEsol) | 5.6562 |
+
+Bragg cross sections of COD 9011682 differ from the file by 0.07% on
+average, mp-23231 by 0.76%. The melting point of 705K (432C) agrees with
+the 701K of Keen et al. 1990. Both sites have m-3m symmetry, so their
+displacements are isotropic.
+
+Header problems (fixed in the proposed file):
+
+- the phonondb address (phonondb.mtl.kyoto-u.ac.jp) is dead: the entry
+  is now https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477
+- reference [3] (OCLIMAX, J. Chem. Theory Comput. 16 (2020) 5212) lists
+  A. I. Kolesnikov as an author: the paper is by Y. Q. Cheng and A. J.
+  Ramirez-Cuesta only (Crossref, doi 10.1021/acs.jctc.0c00569)
+- no references have DOIs
+- the title capitalisation ("Silver Bromide"), the tool name
+  `ncrystal_onlinedb2ncmat`, and Br written at 0 0 1/2 (equivalent, but
+  1/2 1/2 1/2 is the usual setting)
+
+The curves: the force constants of the 2018 phonondb files (WMD-group
+archive, `input/phonondb_2018_*`) are identical to those of the NIMS
+entry (largest difference 0.0, `output/phonons.json`). The 2018
+phonopy.conf has no NAC tag, so the file has no LO-TO splitting. On the
+same force constants phonopy gives msd at 293K of 0.0319 (Ag) and 0.0298
+Aa^2 (Br) without NAC and 0.0309 and 0.0290 with NAC (61^3 mesh), against
+0.0371 and 0.0353 of the file. The file has more weight below 3 meV (Ag
+0.044 against 0.032, Br 0.028 against 0.015) and its E^2 part below the
+grid has a Debye temperature of 103.8K (phonondb 129.8K).
+
+## Sources
+
+Read in full (held, cited by DOI): Dorner, von der Osten and Buhrer 1976
+(dispersion at 85 K, Table 1), Eastman and Milner 1933 (Cp 24 to 289K,
+Table III, and S(298)), Barber, Buchanan and Cain 1985 (elastic constants
+77 to 300K, Table 1), Srinivas and Sirdeshmukh 1984 (mean B, Tables 1 and
+2), Hull and Keen 1999 (Table II), Keen, Hayes and McGreevy 1990, Roulet
+et al. 1976. Open: the NBS tables (Wagman et al. 1982, p. 2-160), NBS
+Circular 539 vol. IV. From existing transcriptions: Lowndes and Martin
+1969 (TO and eps at 2 and 290K) and Butt et al. 1993 (Table 1).
+
+All tables were transcribed independently and checked against the
+page images where the transcriber flagged values (`input/*.csv`, with
+provenance). One value of Dorner et al. ((1,0.1,0) T1A) has a broken
+second digit: read as 0.89 THz (0.88 is possible).
+
+Not usable: Keen et al. 1990 (neutron diffraction 293 to 703K, reverse
+Monte Carlo) give Debye-Waller factors only in a figure and only from
+490K. Roulet et al. 1976 (proton channelling) fit a Debye model. No
+measured phonon spectrum (VDOS) of AgBr was found. EXFOR has no data of
+AgBr or any silver halide (searched by formula and name, any reaction).
+
+Errors found in sources:
+
+- Barber et al. 1985 print Bs = (C11+C12)/3 in the text. Their table
+  follows (C11+2C12)/3.
+- Hull and Keen 1999 (COD 9011682) is X-ray synchrotron powder
+  diffraction in a diamond anvil cell (0.4868 Aa, 2theta up to 40 degrees,
+  sin(theta)/lambda below 0.70 1/Aa), not neutron diffraction as the
+  triage assumed. Its B values (Ag 6.3(4), Br 3.3(3) Aa^2 at 0 GPa, no
+  trend with pressure) are 2.6 and 1.8 times the proposed ones and well
+  above any harmonic model, probably absorption and the short range of
+  sin(theta)/lambda in the cell (and the known Ag disorder, which grows
+  only near the melting point).
+
+## Structure
+
+![Structures compared](results/plots/structures.svg)
+
+## Dynamics
+
+### Candidates
+
+| | msd Ag 293K | msd Br 293K | mean B [Aa^2] | E^2 Debye T [K] | S(298.15) [J/(K mol)] |
+| --- | --- | --- | --- | --- | --- |
+| file (NCrystal 4.4.6) | 0.0371 | 0.0353 | 2.87 | 103.8 | 105.36 |
+| shell model (proposed) | 0.0300 | 0.0229 | 2.13 | 146.1 | 104.39 |
+| phonondb with NAC | 0.0316 | 0.0294 | 2.42 | 129.8 | 104.17 |
+| Materials Project | 0.0393 | 0.0368 | 3.02 | 91.7 | 105.72 |
+| measured | | | 2.14(6) | 150.7 (77K) | 107.19(42) |
+
+The VDOS grids of the candidates start at 1 meV: from the default 2 meV
+the E^2 extrapolation of NCrystal raises the msd of phonondb by 4%
+(0.0325 against 0.0313 Aa^2 for Ag, phonopy extrapolated to an infinite
+mesh). The msd of the shell model curves at 293K are 3% above the sum
+over its 36^3 mesh, which undersamples the soft acoustic modes.
+
+![VDOS](results/plots/vdos.svg)
+
+### Phonon dispersion
+
+Frequencies against the 137 distinct modes of Table 1 of Dorner et al.
+(85 K):
+
+| | all | acoustic | optic | X-W-X |
+| --- | --- | --- | --- | --- |
+| shell model | +0.1%, rms 5.0% | +1.9%, rms 5.6% | -1.8%, rms 4.3% | -0.5%, rms 3.8% |
+| phonondb (NAC) | +1.0%, rms 7.5% | -1.8%, rms 8.1% | +4.2%, rms 6.9% | +4.0%, rms 6.2% |
+| phonondb without NAC | +0.0%, rms 10.6% | -1.8%, rms 9.1% | +2.1%, rms 12.1% | +4.0%, rms 6.2% |
+| Materials Project | -2.4%, rms 13.3% | -1.6%, rms 14.5% | -3.3%, rms 11.9% | +5.0%, rms 8.1% |
+
+| mode | measured [THz] | shell | phonondb | MP |
+| --- | --- | --- | --- | --- |
+| TO(Gamma) | 2.51 | -3.8% | +10.0% | +4.8% |
+| LO(Gamma) | 4.10 | -6.5% | -5.7% | -35.8% |
+| TA(X) | 0.90 | -11.8% | -4.2% | +9.6% |
+| TO(X) | 3.36 | -8.8% | +3.4% | -0.4% |
+| TA(L) | 1.54 | +16.3% | -20.0% | -16.6% |
+| TO(L) | 1.93 | -6.6% | +7.1% | +2.7% |
+| LA(W) | 2.19 | -2.8% | +8.0% | +3.4% |
+
+The shell model has no quadrupolar deformability of Ag+ (the 4d
+electrons), which Dorner et al. needed for the flat TA branch and the low
+TO at L: it misses TA(L) (+16%) and TA(X) (-12%) in opposite directions.
+The infrared TO frequency (Lowndes and Martin 1969) is 2.743 THz at 2K
+and 2.383 THz at 290K (-13.1%). Neutrons gave 2.51 THz at 85 K. phonondb
+is at 2K (+0.6%), 15.8% above room temperature, the shell model 1.3%
+above room temperature.
+
+![Dispersion](results/plots/dispersion.svg)
+
+Sound velocities of the elastic constants of Barber et al. (density 6.476
+g/cm3):
+
+| | 77K [km/s] | 300K [km/s] | shell | phonondb | MP |
+| --- | --- | --- | --- | --- | --- |
+| [100] L | 3.288 | 2.944 | 3.488 | 3.452 | 3.368 |
+| [100] T | 1.115 | 1.060 | 1.184 | 0.945 | 0.417 |
+| [110] L | 3.056 | 2.825 | 3.351 | 3.265 | 2.899 |
+| [110] T [1-10] | 1.646 | 1.344 | 1.529 | 1.461 | 1.764 |
+| [111] L | 2.975 | 2.785 | 3.305 | 3.202 | 2.725 |
+| [111] T | 1.490 | 1.256 | 1.423 | 1.311 | 1.460 |
+
+Against 77K: shell model +3.9% (rms 7.6%), phonondb -4.9% (rms 11.1%), MP
+-18.8% (rms 33.8%). The Debye temperature of the elastic constants is
+150.7K at 77K and 135.6K at 300K (Srinivas and Sirdeshmukh: 131(2) K from
+B at room temperature).
+
+### Displacements
+
+![msd at room temperature](results/plots/msd_room.svg)
+
+![msd](results/plots/msd.svg)
+
+Against the mean B of Srinivas and Sirdeshmukh (X-ray powder, room
+temperature, mass weighted mean as in their eq. 1, not corrected for
+thermal diffuse scattering): shell model -0.5%, phonondb +13.1%, file
++34.0%, MP +41.2%. The recommended values of Butt et al. 1993 (Ag 2.42,
+Br 1.89 Aa^2, from the model of Dorner et al.) are close to the shell
+model (2.36, 1.81). Hull and Keen 1999 are 2.6 (Ag) and 1.8 (Br) times
+the shell model and 2.1 and 1.2 times the file: not used to decide.
+
+### Decision
+
+The shell model is best in every measured quantity that tests a harmonic
+VDOS: dispersion (rms 5.0% against 7.5%), Cv from 24 to 60K (rms 1.3%
+against 2.7%), the low energy limit (146K against 151K from elastic
+constants) and the mean B at room temperature. phonondb is closer to the
+300K sound velocities, but its transverse acoustic modes are too soft at
+L and in C44. Proposal: the shell model (see `open.json`).
+
+## Validation
+
+Cv per mol of atoms against Cp of Eastman and Milner (divided by 2):
+
+| | 24K | 33K | 42K | 60K | 102K | 200K | 289K | rms 24-60K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| file | +5.9% | +0.0% | -3.7% | -1.6% | -3.5% | -4.9% | -5.1% | 2.7% |
+| shell model | +2.6% | +0.5% | -2.4% | -0.4% | -3.0% | -4.8% | -5.0% | 1.3% |
+| phonondb | +3.1% | -1.6% | -4.8% | -2.3% | -3.8% | -5.0% | -5.1% | 2.7% |
+| MP | +6.3% | +1.6% | -2.1% | -0.5% | -3.0% | -4.8% | -5.0% | 2.5% |
+
+Above 60K all candidates fall behind the measured Cp alike (Cp - Cv,
+thermal expansion and anharmonicity: no thermal expansion data was at
+hand to separate them). The NBS tables give Cp = 52.38 J/(K mol) at
+298.15K (Eastman and Milner 12.375 cal/(K mol) = 51.78 at 289K).
+Entropy at 298K: Eastman and Milner 107.19(42), NBS 107.1 J/(K mol),
+harmonic file 105.36, shell 104.39, phonondb 104.17, MP 105.72.
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
+Cross sections: at 293K the proposed curves raise Bragg cross sections
+against the file by 45% at 0.6 Aa, 42% at 1 Aa, 30% at 1.5 Aa and 19% at
+2 Aa (77K: 34, 18, 10, 5%), phonondb by 20, 20, 15, 10%. Total cross
+sections of the polycrystal change by -0.14 to +0.13% (Ag absorption
+dominates), without Bragg scattering by up to -1.6%.
+
+![Cross sections](results/plots/xs.svg)
+
+![Elements](results/plots/elements.svg)
+
+Validation page (`results/datalib/`): written for the proposed file as
+the data file, with heat capacity (Eastman and Milner, NBS), entropy,
+msd of Ag and Br (Srinivas and Sirdeshmukh, on request Hull and Keen and
+Butt et al. 1993), dispersion (Dorner et al., Lowndes and Martin, sound
+velocities of Barber et al. at 77 and 300K, branches of the shell model
+and on request of phonondb) and the phonondb curves as extra data file.
+
+## Own calculation
+
+`scripts/shellmodel.py` fits a shell model of the form of Cowley et al.
+1963 (ncdataprep.rocksalt, dipole approximation, Ewald sums) to the 113
+distinct frequencies of Table 1 of Dorner et al. along [xi00], [xixi0]
+and [xixixi], weighted by their printed uncertainties, and to eps_inf =
+4.68 at 2K (Lowndes and Martin, weighted with 1%). The [1xi0] line
+(X-W-X), where longitudinal and transverse polarisations mix, is left out
+of the fit and kept as a test (rms 3.8%). Both ions are polarisable, with
+nearest neighbour short range forces A, B and Br-Br forces A2, B2, ionic
+charge Z, and per ion the polarisability alpha (units of the primitive
+cell volume v) and the short range polarisability d, at a=5.7745 Aa (the
+parameters absorb the difference to the 85 K cell). Modes are matched to
+the published branches by polarisation. The fit gives:
+
+| A | B | A2 | B2 | Z | alpha_Ag [v] | d_Ag | alpha_Br [v] | d_Br |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12.806 | -2.043 | 3.101 | -0.806 | 1.046 | 0.0332 | -0.154 | 0.0972 | 0.263 |
+
+with chi^2 per point 5.2, rms deviation 5.3% (largest +16.3%, TA at L),
+eps_inf 4.61. Adding Ag-Ag forces (A1, B1) gives rms 5.2%: not worth two
+more parameters. The model of Dorner et al. needs quadrupolar terms on
+Ag+ for the remaining misfit. The VDOS per element and the msd come from a
+36^3 shifted mesh with a Gaussian broadening of 0.3 meV
+(`output/vdos_shellmodel.txt`, `output/shellmodel.json`), and
+`scripts/produce.py` writes the proposed file from them. The script takes
+a few minutes on one core.
+
+## Open issues
+
+- Take the shell model curves (proposed) or those of phonondb, or keep
+  the file: a choice for the maintainer, the default (keep) was taken
+  (see `open.json`).
+- A single VDOS can not follow the strong softening of AgBr with rising
+  temperature (TO -13% from 2 to 290K).
+- The room temperature dispersion of Buhrer 1975 (pss b 68, 739) was not
+  available (`open.json`).
+- A measurement of B of each ion (single crystal, neutron) would settle
+  the split between Ag and Br, which only models give.
+
+## References
+
+- R. W. G. Wyckoff, Crystal Structures vol. 1 (1963), via COD 9008596.
+- H. E. Swanson, R. K. Fuyat and G. M. Ugrinic, NBS Circular 539, vol. IV
+  (1955), https://doi.org/10.6028/NBS.CIRC.539v4
+- S. Hull and D. A. Keen, Phys. Rev. B 59, 750 (1999),
+  https://doi.org/10.1103/PhysRevB.59.750
+- A. Togo and I. Tanaka, Scr. Mater. 108, 1 (2015),
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
+- A. Togo, phonondb, mp-23231,
+  https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477
+- Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569
+- B. Dorner, W. von der Osten and W. Buhrer, J. Phys. C 9, 723 (1976),
+  https://doi.org/10.1088/0022-3719/9/5/013
+- R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys.
+  Rev. 131, 1030 (1963), https://doi.org/10.1103/PhysRev.131.1030
+- R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308, 473 (1969),
+  https://doi.org/10.1098/rspa.1969.0021
+- E. D. Eastman and R. T. Milner, J. Chem. Phys. 1, 444 (1933),
+  https://doi.org/10.1063/1.1749317
+- D. D. Wagman et al., J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982),
+  https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf
+- R. Barber, J. R. Buchanan and L. S. Cain, J. Phys. Chem. Solids 46, 249
+  (1985), https://doi.org/10.1016/0022-3697(85)90038-1
+- K. Srinivas and D. B. Sirdeshmukh, Pramana 23, 595 (1984),
+  https://doi.org/10.1007/BF02846681
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49, 171 (1993),
+  https://doi.org/10.1107/S0108767392006974
+- D. A. Keen, W. Hayes and R. L. McGreevy, J. Phys.: Condens. Matter 2,
+  2773 (1990), https://doi.org/10.1088/0953-8984/2/12/002
+- M. Roulet, H. Huber and C. Jaccard, phys. stat. sol. (a) 35, 97 (1976),
+  https://doi.org/10.1002/pssa.2210350111
+- W. Buhrer, phys. stat. sol. (b) 68, 739 (1975),
+  https://doi.org/10.1002/pssb.2220680235 (not read)

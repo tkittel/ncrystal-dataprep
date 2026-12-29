@@ -1,0 +1,20 @@
+{
+ "id": "srinivas1984_agbr",
+ "reference": {
+  "authors": ["K.Srinivas", "D.B.Sirdeshmukh"],
+  "title": "X-ray determination of the Debye-Waller factors and Debye temperatures of AgCl and AgBr",
+  "publication": "Pramana 23 (1984) 595-597",
+  "year": 1984,
+  "doi": "10.1007/BF02846681"
+ },
+ "origin": "Mean Debye-Waller factor B of Ag and Br in AgBr at room temperature (taken as 293 K), from the integrated intensities of the Bragg reflections of a powder measured with an X-ray diffractometer (Table 1 of the publication). The odd reflections were too weak to separate the two ions.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.14],
+   "b_err_AA2": [0.06]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+NCMAT v8
+#
+# Silver bromide (AgBr, bromargyrite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 705K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008596
+#    https://www.crystallography.net/cod/9008596.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=5.7745Aa at
+# 26C, H. E. Swanson, R. K. Fuyat and G. M. Ugrinic, NBS Circular 539,
+# vol. IV, 1955).
+#
+# This crystal structure is also compatible with structures obtained from:
+#
+#    https://www.crystallography.net/cod/9011682.html (a=5.7721Aa)
+#    https://www.materialsproject.org/materials/mp-23231
+#
+# The VDOS curves were calculated with Phonopy from the force constants of
+# the Materials Project for mp-23231 (PBEsol, without LO-TO splitting) at
+# their relaxed cell. Their mean squared displacements at 293K are
+# 0.0393Aa^2 (Ag) and 0.0368Aa^2 (Br).
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.7745
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ag 0 0 0
+  Br 1/2 1/2 1/2
+@DYNINFO
+  element Ag
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.01775
+  vdos_density .041976 .059705 .079174 .10035 .12354 .14914 .17794 .2108 .24909
+     .29499 .35298 .43469 .57693 .6708 .66962 .68201 .71917 .59115 .47168 .56289
+     .58348 .53504 .47145 .39605 .31634 .25876 .29841 .441 .80708 1 .74749 .64484
+     .6118 .62596 .60472 .46555 .36018 .40088 .45841 .54301 .64071 .47699 .37404
+     .34932 .35988 .42655 .53386 .34991 .26206 .23487 .21735 .20755 .19416 .16861
+     .14106 .11103 .080177 .066608 .082773 .10472 .1174 .11516 .077404 .045971
+     .022796 .0055628 .00021935 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.018050746268657
+  vdos_density .030654 .042887 .055841 .069492 .083959 .099395 .11616 .13475
+     .15569 .17996 .20926 .24782 .30769 .3566 .38505 .43662 .54831 .62409 .53075
+     .68402 .64467 .45176 .32567 .24159 .17197 .10666 .093886 .11029 .14504 .19031
+     .21852 .23257 .23529 .23238 .22542 .21671 .23408 .28826 .33753 .38456 .42918
+     .43438 .41441 .40902 .41459 .43402 .471 .47482 .47942 .49068 .50962 .5474
+     .575 .5632 .54722 .53493 .49691 .47748 .5974 .76877 .92433 1 .77603 .56919
+     .36725 .086925 .0022488 3.2215e-06 0

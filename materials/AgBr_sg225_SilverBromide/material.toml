@@ -1,0 +1,3 @@
+stdlib = [ "AgBr_sg225_SilverBromide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

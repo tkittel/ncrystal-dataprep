@@ -1,0 +1,69 @@
+NCMAT v8
+#
+# Silver bromide (AgBr, bromargyrite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 705K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008596
+#    https://www.crystallography.net/cod/9008596.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=5.7745Aa at
+# 26C, H. E. Swanson, R. K. Fuyat and G. M. Ugrinic, NBS Circular 539,
+# vol. IV, 1955).
+#
+# This crystal structure is also compatible with structures obtained from:
+#
+#    https://www.crystallography.net/cod/9011682.html (a=5.7721Aa)
+#    https://www.materialsproject.org/materials/mp-23231
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-23231 in phonondb [2], with the LO-TO splitting from its
+# Born charges, at its relaxed cell (a=5.6562Aa). Their mean squared
+# displacements at 293K are 0.0316Aa^2 (Ag) and 0.0294Aa^2 (Br).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for AgBr (mp-23231):
+#     https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.7745
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ag 0 0 0
+  Br 1/2 1/2 1/2
+@DYNINFO
+  element Ag
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.01775
+  vdos_density .015847 .025802 .039131 .056652 .079645 .10945 .14807 .19848
+     .26525 .35885 .51084 .63919 .69182 .73684 .77743 .81864 .84528 .72606 .61928
+     .61833 .54337 .46278 .37134 .31198 .24534 .19899 .21034 .26506 .36284 .60032
+     1 .81357 .66455 .61623 .61795 .68294 .63729 .45333 .39784 .48503 .63354
+     .68611 .50089 .44084 .45866 .54547 .39911 .31034 .2747 .25048 .23202 .21731
+     .20558 .19746 .18561 .16436 .14172 .11915 .11661 .14204 .20349 .23018 .24337
+     .16049 .054502 .013031 .0004551 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.018050746268657
+  vdos_density .0067837 .010883 .01621 .022986 .031563 .04228 .055606 .072367
+     .093658 .12201 .16504 .20325 .22567 .2507 .2826 .33058 .4228 .42733 .33949
+     .37599 .31808 .25447 .19513 .15315 .09849 .050132 .035255 .040279 .048962
+     .06259 .084673 .10306 .11351 .11997 .12208 .12005 .11544 .11246 .13194 .1624
+     .19162 .22008 .24572 .26097 .27535 .28294 .2781 .27463 .27357 .27339 .2738
+     .27493 .27977 .29143 .30102 .29977 .2994 .31389 .37901 .44809 .59117 .77123 1
+     .83352 .18837 .031582 .0010906 1.4443e-06 0
