@@ -24,11 +24,12 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file and of phonondb), heat capacity and entropy against
-# NIST-JANAF, msd of H against measurements, and total cross sections of the
-# old and new file and of the phonondb variant. Also the files for
-# ncrystal-datalib: validation plots, the data of NIST-JANAF and of Boronat
-# et al. 2004 and the phonondb variant.
+# NIST-JANAF, msd of H and Li against measurements, and total cross sections
+# of the old and new file and of the phonondb variant. Also the files for
+# ncrystal-datalib: validation plots, the data of NIST-JANAF, of Boronat et
+# al. 2004 and of Vidal and Vidal-Valat 1986, and the phonondb variant.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -41,14 +42,43 @@ janaf_table = 'H-014'
 elements = ( 'H', 'Li' )
 # Measured msd of H (Aa^2, per direction: the values of the paper are 3D,
 # divided by 3), as given by Boronat et al., Phys. Rev. B 69 (2004) 174302
-# (arXiv:cond-mat/0403322): their INS at 20K, the neutron diffraction of
-# Vidal and Vidal-Valat (Acta Cryst. B 42 (1986) 131) at 293K and as they
-# extrapolated it to 20K, and Calder et al. (J. Phys. Chem. Solids 23 (1962)
-# 621) at room temperature.
-msd_h = ( ( 'INS, Boronat et al. 2004', 20.1, 0.062 / 3 ),
-          ( 'Vidal and Vidal-Valat 1986', 20, 0.0557 / 3 ),
-          ( 'Vidal and Vidal-Valat 1986', 293, 0.0650 / 3 ),
-          ( 'Calder et al. 1962', 293, 0.068 / 3 ) )
+# (arXiv:cond-mat/0403322): their INS at 20.1K (with its uncertainty), and
+# the extrapolation to 20K of the values of Vidal and Vidal-Valat 1986 (93
+# to 293K) by Boronat et al. (README plot only).
+ins_h = ( 20.1, 0.062 / 3, 0.001 / 3 )
+extrapolated_h = ( 20, 0.0557 / 3 )
+
+def value( text ):
+    # A number as printed, with its esd in the last digits in brackets, as
+    # (value, esd or None), e.g. '0.0151(2)' -> (0.0151, 0.0002).
+    v, _, e = text.partition( '(' )
+    if not e:
+        return float( v ), None
+    d = len( v.split( '.' )[1] ) if '.' in v else 0
+    return float( v ), int( e.rstrip( ')' ) ) / 10**d
+
+def vidal():
+    # Rows of input/vidal1986_tables1-2-4.csv (Vidal and Vidal-Valat 1986:
+    # 7LiH, 7LiD and Calder et al. 1962 as quoted in their Table 4), as
+    # {(compound, T): row}.
+    f = matutils.subdir( 'input' ) / 'vidal1986_tables1-2-4.csv'
+    with f.open() as fh:
+        return { ( r['compound'], int( r['T'] ) ) : r for r in csv.DictReader(
+            line for line in fh if not line.startswith( '#' ) ) }
+
+# B = 8 pi^2 <u^2>:
+B2MSD = 1 / ( 8 * np.pi**2 )
+
+def measured_msd( key, el ):
+    # [(T, msd, uncertainty)] in K and Aa^2 of 7LiH (key '7LiH', from B of
+    # the iterative Fourier method, preferred by the authors, Table 4, with
+    # the sigma of their least squares refinement of the same data) or of
+    # Calder et al. 1962 (key 'Calder1962'), for element el ('Li' or 'H').
+    x = 'Li' if el == 'Li' else 'X'
+    b = 'iter' if key == '7LiH' else 'LINEX'
+    return [ ( t, float( r[f'B_{x}_{b}'] ) * B2MSD,
+               float( r[f'sB_{x}_LINEX'] ) * B2MSD )
+             for ( c, t ), r in sorted( vidal().items() ) if c == key ]
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -125,17 +155,48 @@ def msd( f, T ):
     return np.array( [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
                        for t in T ] )
 
+def msd_el( f, T, el ):
+    out = []
+    for t in T:
+        info = NC.createInfo( f'{f};temp={t}K' )
+        out.append( { a.atomData.displayLabel() : a.msd
+                      for a in info.atominfos }[el] )
+    return np.array( out )
+
 def plot_msd( plt ):
-    T = np.linspace( 5, 900, 60 )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
-    for lbl, f in files()[1:]:
-        ax.plot( T, msd( f, T ), lw = 1, label = lbl )
-    for ( lbl, t, u ), mk in zip( msd_h, 'osDv', strict = True ):
-        ax.plot( t, u, mk, ms = 4, color = 'k', mfc = 'none', label = lbl )
-    ax.set_xlabel( 'Temperature [K]' )
-    ax.set_ylabel( 'msd of H [Aa^2]' )
-    ax.set_xlim( 0, T[-1] )
-    ax.legend( frameon = False, fontsize = 7 )
+    T = np.linspace( 5, 500, 60 )
+    fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.8 ),
+                             layout = 'constrained' )
+    lbls = ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
+             compare.candidate( 'phonondb (PBEsol, current)' ) )
+    for k, ( ax, el ) in enumerate( zip( axs, elements, strict = True ) ):
+        last = k == 1
+        for ( _, f ), lbl, st in zip( files()[1:], lbls,
+                                      compare.styles( lbls ), strict = True ):
+            ax.plot( T, msd_el( f, T, el ), label = lbl if last else None,
+                     **st )
+        for key, mk, lbl in ( ( '7LiH', 'o', 'Vidal and Vidal-Valat 1986'
+                                ' (7LiH, neutron)' ),
+                              ( 'Calder1962', 's', 'Calder et al. 1962 (as'
+                                ' quoted by Vidal and Vidal-Valat)' ) ):
+            t, u, e = zip( *measured_msd( key, el ), strict = True )
+            ax.errorbar( t, u, e, fmt = mk, ms = 4, color = 'k',
+                         mfc = 'none', label = compare.measured( lbl )
+                         if last else None )
+        if el == 'H':
+            ax.errorbar( [ ins_h[0] ], [ ins_h[1] ], [ ins_h[2] ], fmt = 'D',
+                         ms = 4, color = 'k', label = compare.measured(
+                             'INS, Boronat et al. 2004' ) )
+            ax.plot( [ extrapolated_h[0] ], [ extrapolated_h[1] ], 'v',
+                     ms = 4, color = 'grey', mfc = 'none', label =
+                     'Vidal 1986 extrapolated to 20K by Boronat et al.' )
+        ax.set_title( el, loc = 'left' )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.set_xlim( 0, T[-1] )
+        ax.set_ylim( 0, None )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
     plots.save( fig, 'msd.svg' )
 
 def h_moments( E, g, t ):
@@ -192,15 +253,15 @@ def thermo_numbers():
                           ( compare.entropy_file( f, T ) - S / 2 )
                           / ( 3 * compare.R ) ) for _, f in files()[1:] ]
 
-# The measured msd of H shown (label, id, temperature, msd and its
-# uncertainty in Aa^2, per direction): those of msd_h, without the
-# extrapolation to 20K of the values of Vidal and Vidal-Valat.
-shown_h = ( ( 'inelastic neutron scattering at 20.1 K',
-              'boronat2004_lih_h_ins', 20.1, 0.062 / 3, 0.001 / 3 ),
-            ( 'diffraction of Vidal and Vidal-Valat 1986',
-              'boronat2004_lih_h_vidal', 293, 0.0650 / 3, 0.0006 / 3 ),
-            ( 'diffraction of Calder et al. 1962',
-              'boronat2004_lih_h_calder', 293, 0.068 / 3, 0.001 / 3 ) )
+# The measured displacements shown, per element: (note, literature id).
+shown = { 'H' : ( ( 'inelastic neutron scattering at 20.1 K',
+                    'boronat2004_lih_h_ins' ),
+                  ( 'diffraction on 7LiH', 'vidal1986_lih_h' ),
+                  ( 'diffraction of Calder et al. 1962',
+                    'vidal1986_calder1962_lih_h' ) ),
+          'Li' : ( ( 'diffraction on 7LiH', 'vidal1986_lih_li' ),
+                   ( 'diffraction of Calder et al. 1962',
+                     'vidal1986_calder1962_lih_li' ) ) }
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
@@ -210,10 +271,17 @@ def validation():
                                                     ( 'p', fpd ) ) }
     m20 = { k : msd( g, [ 20.1 ] )[0] for k, g in ( ( 'f', f ),
                                                     ( 'p', fpd ) ) }
-    ( _, _, _, ui, ei ), ( _, _, _, uv, _ ), ( _, _, _, uc, _ ) = shown_h
+    _, ui, ei = ins_h
+    vh = { el : measured_msd( '7LiH', el ) for el in elements }
+    ch = { el : measured_msd( 'Calder1962', el )[0] for el in elements }
+    uv, uc = vh['H'][-1][1], ch['H'][1]
+    li293 = { k : msd_el( g, [ 293 ], 'Li' )[0] for k, g in ( ( 'f', f ),
+                                                            ( 'p', fpd ) ) }
+    assert vh['H'][-1][0] == 293
     mom = { k : h_moments( *compare.full_vdos( g, 'H' ), 20.1 )
             for k, g in ( ( 'f', f ), ( 'p', fpd ) ) }
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    rel1 = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
     ks = ( at[200], at[298.15], at[500] )
     cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                        .read_text() )['cell'][0][0]
@@ -225,7 +293,10 @@ def validation():
         f' Its mean squared displacement of H at 293 K, {m293["p"]:.4f}'
         f' Aa^2, is {rel( m293["p"], uv )} from that measured by neutron'
         f' diffraction by Vidal and Vidal-Valat 1986 ({fn}:'
-        f' {rel( m293["f"], uv )}), as it has less weight at low energies.'
+        f' {rel( m293["f"], uv )}), as it has less weight at low energies,'
+        f' and that of Li, {li293["p"]:.4f} Aa^2, is'
+        f' {rel( li293["p"], vh["Li"][-1][1] )} ({fn}:'
+        f' {rel( li293["f"], vh["Li"][-1][1] )}).'
         f' Its harmonic Cv is {pct( cpd[at[100]] )} below Cp of NIST-JANAF'
         f' at 100 K ({fn}: {pct( c[at[100]] )}), and the entropy implies'
         f' phonon energies {pct( spd[at[298.15]] )} below its own at 298.15 K'
@@ -247,33 +318,74 @@ def validation():
         f' are too stiff, phonondb more so. At 900 K the differences are'
         f' {signed( ( s[at[900]], spd[at[900]] ) )}, as the phonons soften'
         ' with thermal expansion.' )
+    def vtxt( el ):
+        # The values of Vidal and Vidal-Valat for el against both curves.
+        out = []
+        for t, u, e in vh[el]:
+            a, b = ( msd_el( g, [ t ], el )[0] for g in ( f, fpd ) )
+            out.append( f'{u:.4f}({1e4 * e:.0f}) Aa^2 at {t} K ({fn}'
+                        f' {rel1( a, u )}, phonondb {rel1( b, u )})' )
+        return ', '.join( out[:-1] ) + ' and ' + out[-1]
+    def rise( el, g ):
+        # The rise of the msd of el from 93 to 293 K.
+        return msd_el( g, [ 293 ], el )[0] - msd_el( g, [ 93 ], el )[0]
+    def rise_txt( el ):
+        ( _, u0, e0 ), ( _, u1, e1 ) = vh[el][0], vh[el][-1]
+        r = u1 - u0
+        return ( f'From 93 to 293 K the measured msd of {el} rises by'
+                 f' {r:.4f}({1e4 * np.hypot( e0, e1 ):.0f}) Aa^2, that of'
+                 f' {fn} by {rise( el, f ):.4f} ({rel( rise( el, f ), r )}),'
+                 f' that of phonondb by {rise( el, fpd ):.4f}'
+                 f' ({rel( rise( el, fpd ), r )}).' )
+    vidal_txt = (
+        'Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal'
+        ' of 7LiH, corrected for absorption, extinction and thermal diffuse'
+        ' scattering, B of the iterative Fourier method, which they prefer,'
+        ' Table 4 of the publication, divided by 8 pi^2, with the standard'
+        ' deviations of their least squares refinement, within 1% of it)' )
+    calder_txt = (
+        'Calder et al. 1962 (neutron diffraction on natural LiH at room'
+        ' temperature, taken as 293 K, as quoted in Table 4 of Vidal and'
+        ' Vidal-Valat)' )
     msd_comment = (
-        'Mean squared displacements of H (per direction, a third of the'
-        ' values of the publications) from incoherent inelastic neutron'
-        ' scattering at 20.1 K (Boronat et al. 2004) and from neutron'
-        ' diffraction at room temperature (Vidal and Vidal-Valat 1986 and'
-        ' Calder et al. 1962, taken as 293 K, as quoted by Boronat et al.).'
+        'Mean squared displacements of H (along a direction) from'
+        ' incoherent inelastic neutron scattering at 20.1 K (Boronat et al.'
+        ' 2004, a third of their value in three dimensions), from'
+        f' {vidal_txt} and from {calder_txt}.'
         f' At 20.1 K {fn} gives {m20["f"]:.4f} Aa^2 and phonondb'
-        f' {m20["p"]:.4f} Aa^2, measured {ui:.4f}({1e4 * ei:.0f}) Aa^2. At'
-        f' 293 K {fn} gives {m293["f"]:.4f} Aa^2 ({rel( m293["f"], uv )} and'
-        f' {rel( m293["f"], uc )} from the two measurements) and phonondb'
-        f' {m293["p"]:.4f} Aa^2 ({rel( m293["p"], uv )} and'
-        f' {rel( m293["p"], uc )}). The extrapolation to 20 K of the values'
-        ' of Vidal and Vidal-Valat (93 to 293 K) by Boronat et al. is not'
-        ' shown. The same spectrum of H at 20.1 K gives a mean kinetic energy'
-        f' of 80(1) meV and an Einstein energy of 109.2(9) meV: {fn} gives'
-        f' {mom["f"][0]:.1f} and {mom["f"][1]:.1f} meV, phonondb'
-        f' {mom["p"][0]:.1f} and {mom["p"][1]:.1f} meV.' )
-    msd_data = ''.join( f'''\
+        f' {m20["p"]:.4f} Aa^2, measured {ui:.4f}({1e4 * ei:.0f}) Aa^2. Vidal'
+        f' and Vidal-Valat give {vtxt( "H" )}. {rise_txt( "H" )} Their value'
+        ' at 93 K is below that at 20.1 K of Boronat et al., although the msd'
+        ' can only rise with temperature, so one of the two (or both) is off'
+        f' by at least {pct( vh["H"][0][1] / ui - 1 )}. Calder et al. give'
+        f' {uc:.4f} Aa^2 at 293 K ({fn} {rel( m293["f"], uc )}, phonondb'
+        f' {rel( m293["p"], uc )}). The extrapolation to 20 K of the values of'
+        ' Vidal and Vidal-Valat by Boronat et al. is not shown. The same'
+        ' spectrum of H at 20.1 K gives a mean kinetic energy of 80(1) meV and'
+        f' an Einstein energy of 109.2(9) meV: {fn} gives {mom["f"][0]:.1f}'
+        f' and {mom["f"][1]:.1f} meV, phonondb {mom["p"][0]:.1f} and'
+        f' {mom["p"][1]:.1f} meV.' )
+    uli = ch['Li']
+    msd_li_comment = (
+        f'Mean squared displacements of Li (along a direction) from'
+        f' {vidal_txt}: {vtxt( "Li" )}. {rise_txt( "Li" )} The curves are'
+        ' for natural Li, 1.1% lighter than 7Li, which raises their msd by'
+        ' at most about 1%. Calder et al.'
+        f' (as quoted there) give {uli[1]:.4f}({1e4 * uli[2]:.0f}) Aa^2 at'
+        f' room temperature ({fn}'
+        f' {rel( msd_el( f, [ 293 ], "Li" )[0], uli[1] )}, phonondb'
+        f' {rel( msd_el( fpd, [ 293 ], "Li" )[0], uli[1] )}).' )
+    def msd_data( el ):
+        return ''.join( f'''\
 [[plot.data]]
 literature = "{ident}"
-element = "H"
+element = "{el}"
 note = "{note}"
 
-''' for note, ident, *_ in shown_h )
+''' for note, ident in shown[el] )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the measured displacements of H.
+# of NIST-JANAF and the measured displacements of H and Li.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -315,7 +427,15 @@ comment = {q( msd_comment )}
 xmin = 5
 xmax = 900
 
-{msd_data}[[plot]]
+{msd_data( 'H' )}[[plot]]
+kind = "msd"
+title = "displacements of Li"
+cfg = [""]
+comment = {q( msd_li_comment )}
+xmin = 5
+xmax = 900
+
+{msd_data( 'Li' )}[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
@@ -327,9 +447,9 @@ no_data_reason = {q( 'No measured phonon spectrum of LiH is shown. The'
 '''
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
-    # and of Boronat et al. 2004, and the data file with the phonon spectra
-    # of phonondb.
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
+    # of Boronat et al. 2004 and of Vidal and Vidal-Valat 1986, and the data
+    # file with the phonon spectra of phonondb.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_phonondb )
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
@@ -357,30 +477,49 @@ def datalib():
              ' variational Monte Carlo simulations', 'publication' :
              'Physical Review B 69 (2004) 174302', 'year' : 2004,
              'doi' : '10.1103/PhysRevB.69.174302' }
-    origins = (
+    t, u, e = ins_h
+    compare.export_literature(
+        'boronat2004_lih_h_ins', bref,
         'Mean squared displacement of H in LiH (natural Li, polycrystal) at'
         ' 20.1 K, from the spectrum of H measured by incoherent inelastic'
         ' neutron scattering (TOSCA-II, ISIS), Section II of the'
         ' publication: 0.062(1) Aa^2 in three dimensions, divided by 3 here'
-        ' (along a direction).',
-        'Mean squared displacement of H in 7LiH at room temperature (293 K),'
-        ' from the neutron diffraction of J. P. Vidal and G. Vidal-Valat,'
-        ' Acta Crystallographica B 42 (1986) 131, as quoted in Section IV of'
-        ' the publication: 0.0650(6) Aa^2 in three dimensions, divided by 3'
-        ' here (along a direction).',
-        'Mean squared displacement of H in LiH at room temperature (taken'
-        ' as 293 K), from the neutron diffraction of R. S. Calder, W.'
-        ' Cochran, D. Griffiths and R. D. Lowde, Journal of Physics and'
-        ' Chemistry of Solids 23 (1962) 621, as quoted in Section IV of the'
-        ' publication: 0.068(1) Aa^2 in three dimensions, divided by 3 here'
-        ' (along a direction).' )
-    for ( _, ident, t, u, e ), origin in zip( shown_h, origins,
-                                              strict = True ):
+        ' (along a direction).', 'msd', [ {
+            'temperatures_K' : [ t ], 'msd_AA2' : [ round( u, 5 ) ],
+            'msd_err_AA2' : [ round( e, 5 ) ] } ] )
+    vref = { 'authors' : [ 'J.P.Vidal', 'G.Vidal-Valat' ], 'title' :
+             'Accurate Debye-Waller factors of 7LiH and 7LiD by neutron'
+             ' diffraction at three temperatures', 'publication' : 'Acta'
+             ' Crystallographica B42 (1986) 131-137', 'year' : 1986,
+             'doi' : '10.1107/S0108768186098476' }
+    rows = vidal()
+    for el, x in ( ( 'H', 'X' ), ( 'Li', 'Li' ) ):
+        r = [ ( t, rows[( '7LiH', t )] ) for t in ( 93, 160, 293 ) ]
         compare.export_literature(
-            ident, bref, origin, 'msd', [ {
-                'temperatures_K' : [ float( t ) ],
-                'msd_AA2' : [ round( u, 5 ) ],
-                'msd_err_AA2' : [ round( e, 5 ) ] } ] )
+            f'vidal1986_lih_{el.lower()}', vref,
+            f'Isotropic temperature factor B of {el} in 7LiH at 93, 160 and'
+            ' 293 K, from neutron diffraction (D9, ILL, 0.5465 Aa) on a single'
+            ' crystal, corrected for absorption, extinction and thermal'
+            ' diffuse scattering, from the iterative Fourier method, which the'
+            ' authors prefer (Table 4 of the publication), with the standard'
+            ' deviations of their least squares refinement (LINEX) of the same'
+            ' data, whose B are within 1%.',
+            'debye_waller_b', [ {
+                'temperatures_K' : [ float( t ) for t, _ in r ],
+                'b_AA2' : [ float( v[f'B_{x}_iter'] ) for _, v in r ],
+                'b_err_AA2' : [ float( v[f'sB_{x}_LINEX'] ) for _, v in r ]
+            } ] )
+        c = rows[( 'Calder1962', 293 )]
+        compare.export_literature(
+            f'vidal1986_calder1962_lih_{el.lower()}', vref,
+            f'Isotropic temperature factor B of {el} in LiH (natural Li) at'
+            ' room temperature (taken as 293 K), from the neutron diffraction'
+            ' of R. S. Calder, W. Cochran, D. Griffiths and R. D. Lowde,'
+            ' Journal of Physics and Chemistry of Solids 23 (1962) 621, as'
+            ' quoted in Table 4 of the publication.', 'debye_waller_b', [ {
+                'temperatures_K' : [ 293.0 ],
+                'b_AA2' : [ float( c[f'B_{x}_LINEX'] ) ],
+                'b_err_AA2' : [ float( c[f'sB_{x}_LINEX'] ) ] } ] )
 
 def summary():
     for lbl, f in files():

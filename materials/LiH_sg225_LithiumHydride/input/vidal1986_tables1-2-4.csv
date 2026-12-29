@@ -1,0 +1,29 @@
+# J. P. Vidal and G. Vidal-Valat, Acta Cryst. B42 (1986) 131,
+# https://doi.org/10.1107/S0108768186098476: neutron diffraction (D9, ILL,
+# wavelength 0.5465 Aa) on single crystals of 7LiH and 7LiD, corrected for
+# absorption (7LiH, with a measured coefficient), extinction (refined, type
+# I) and thermal diffuse scattering (p. 132), at 293, 160 and 93 K (7LiH) or
+# 83 K (7LiD). Temperature controlled to +-1 K.
+# Table 1 (p. 132): cell parameter a (Aa), from the 2theta of selected
+# reflections, labelled "at 300 K" in the table (the measurements are at 293
+# K elsewhere in the paper).
+# Table 2 (p. 134): isotropic displacement U (Aa^2) of Li and of H or D
+# from least squares (LINEX), R and wR of the refinement.
+# Table 4 (p. 136): B (Aa^2) of the same LINEX refinement with sigma, and B
+# of the iterative Fourier method on the same data (differences under 1%,
+# p. 134). B = 8 pi^2 U (Table 4 / Table 2 agree within rounding). U is the
+# mean squared displacement along a direction.
+# Table 4 also quotes Calder et al. (1962), natural LiH at room temperature:
+# B_Li = 1.22 +- 0.10, B_H = 1.80 +- 0.03 Aa^2 (columns B_Li_LINEX,
+# B_X_LINEX of the row "Calder1962", taken as 293 K).
+# Esd in the last digits in brackets. X is H or D.
+# Columns: compound, T (K), a (Table 1), R, wR, U_Li, U_X (Table 2),
+# B_Li, sigma, B_X, sigma (Table 4, LINEX), B_Li, B_X (Table 4, iterative).
+compound,T,a,R,wR,U_Li,U_X,B_Li_LINEX,sB_Li_LINEX,B_X_LINEX,sB_X_LINEX,B_Li_iter,B_X_iter
+7LiH,293,4.0752(11),0.008,0.008,0.0151(2),0.0217(2),1.191,0.016,1.711,0.016,1.195,1.715
+7LiH,160,4.0647(12),0.008,0.010,0.0097(3),0.0197(4),0.766,0.024,1.553,0.034,0.761,1.550
+7LiH,93,4.0609(11),0.006,0.006,0.0081(1),0.0188(2),0.640,0.008,1.485,0.016,0.643,1.483
+7LiD,293,4.0615(10),0.012,0.014,0.0133(2),0.0183(2),1.048,0.016,1.449,0.016,1.037,1.439
+7LiD,160,4.0515(11),0.006,0.008,0.0087(1),0.0151(1),0.684,0.011,1.188,0.010,0.681,1.179
+7LiD,83,4.0447(12),0.008,0.010,0.0075(1),0.0139(1),0.591,0.008,1.100,0.008,0.592,1.101
+Calder1962,293,,,,,,1.22,0.10,1.80,0.03,,

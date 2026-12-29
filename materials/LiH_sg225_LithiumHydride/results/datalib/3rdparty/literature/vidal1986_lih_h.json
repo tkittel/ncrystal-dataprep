@@ -1,0 +1,20 @@
+{
+ "id": "vidal1986_lih_h",
+ "reference": {
+  "authors": ["J.P.Vidal", "G.Vidal-Valat"],
+  "title": "Accurate Debye-Waller factors of 7LiH and 7LiD by neutron diffraction at three temperatures",
+  "publication": "Acta Crystallographica B42 (1986) 131-137",
+  "year": 1986,
+  "doi": "10.1107/S0108768186098476"
+ },
+ "origin": "Isotropic temperature factor B of H in 7LiH at 93, 160 and 293 K, from neutron diffraction (D9, ILL, 0.5465 Aa) on a single crystal, corrected for absorption, extinction and thermal diffuse scattering, from the iterative Fourier method, which the authors prefer (Table 4 of the publication), with the standard deviations of their least squares refinement (LINEX) of the same data, whose B are within 1%.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [93.0, 160.0, 293.0],
+   "b_AA2": [1.483, 1.55, 1.715],
+   "b_err_AA2": [0.016, 0.034, 0.016]
+  }
+ ]
+}
