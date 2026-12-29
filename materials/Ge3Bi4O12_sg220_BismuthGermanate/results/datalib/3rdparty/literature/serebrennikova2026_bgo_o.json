@@ -1,0 +1,20 @@
+{
+ "id": "serebrennikova2026_bgo_o",
+ "reference": {
+  "authors": ["P.S.Serebrennikova", "V.N.Shlegel", "S.A.Gromilov"],
+  "title": "Investigation of the homogeneity of BGO single crystals, a promising X-ray diffraction standard",
+  "publication": "CrystEngComm 28 (2026) 130-142",
+  "year": 2026,
+  "doi": "10.1039/d5ce00563a"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in Bi4Ge3O12, from single crystal X-ray diffraction (Mo Ka, a crystal of about 50 microns cut from a large Czochralski-grown crystal, multi-scan absorption correction, extinction refined) at ten temperatures from 140 to 480 K in a nitrogen gas stream: values of the CIF files of the supplementary data (CCDC 2388565 and 2428450 to 2428458), with their standard uncertainties. No correction for thermal diffuse scattering is mentioned.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [140.0, 180.0, 220.0, 260.0, 300.0, 320.0, 360.0, 400.0, 440.0, 480.0],
+   "msd_AA2": [0.006467, 0.007, 0.009133, 0.0099, 0.012133, 0.012467, 0.014, 0.015633, 0.017567, 0.018667],
+   "msd_err_AA2": [0.001117, 0.001098, 0.001098, 0.001098, 0.001061, 0.001327, 0.001025, 0.001007, 0.001327, 0.001374]
+  }
+ ]
+}

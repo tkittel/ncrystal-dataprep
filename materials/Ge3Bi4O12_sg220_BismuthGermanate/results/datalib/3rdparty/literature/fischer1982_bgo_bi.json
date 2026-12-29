@@ -1,0 +1,20 @@
+{
+ "id": "fischer1982_bgo_bi",
+ "reference": {
+  "authors": ["P.Fischer", "F.Waldner"],
+  "title": "Comparison of neutron diffraction and EPR results on the cubic crystal structures of piezoelectric Bi4Y3O12 (Y = Ge, Si)",
+  "publication": "Solid State Communications 44 (1982) 657-661",
+  "year": 1982,
+  "doi": "10.1016/0038-1098(82)90575-0"
+ },
+ "origin": "Isotropic displacement parameter B of Bi in Bi4Ge3O12, from the Rietveld refinement of neutron powder diffraction at room temperature (taken as 293 K), Table 1 of the publication. Left out: the common B of Ge and O, constrained to one value in the refinement.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.43],
+   "b_err_AA2": [0.08]
+  }
+ ]
+}

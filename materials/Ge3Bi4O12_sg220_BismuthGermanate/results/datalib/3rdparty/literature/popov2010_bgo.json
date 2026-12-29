@@ -1,0 +1,20 @@
+{
+ "id": "popov2010_bgo",
+ "reference": {
+  "authors": ["P.A.Popov", "N.V.Moiseev", "V.N.Shlegel", "N.V.Ivannikova"],
+  "title": "Thermal conductivity, heat capacity, and thermodynamic functions of the Bi4Ge3O12 single crystal",
+  "publication": "Physics of the Solid State 52 (2010) 1855-1858",
+  "year": 2010,
+  "doi": "10.1134/S1063783410090118"
+ },
+ "origin": "Heat capacity of a Bi4Ge3O12 single crystal grown by the low-gradient Czochralski method, per mol of Bi4Ge3O12, from adiabatic calorimetry with step heating on the crushed crystal (56 to 300 K, stated uncertainty 1%): smoothed values of the table of the publication (Russian original, Fizika Tverdogo Tela 52 (2010) 1729), 60 to 300 K. The row at 50 K, below the range measured, is left out. The entropy printed in the same table is not consistent with these values at 80 K and from 180 to 290 K (the enthalpy is).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 300.0],
+   "cp_J_per_K_mol": [114.0, 136.5, 155.5, 173.8, 192.0, 207.0, 221.7, 234.6, 247.0, 259.3, 271.5, 281.5, 292.0, 300.3, 309.2, 317.5, 325.4, 332.5, 339.4, 345.7, 352.3, 358.8, 364.5, 369.0, 374.0],
+   "cp_err_J_per_K_mol": [1.14, 1.36, 1.56, 1.74, 1.92, 2.07, 2.22, 2.35, 2.47, 2.59, 2.72, 2.82, 2.92, 3.0, 3.09, 3.18, 3.25, 3.32, 3.39, 3.46, 3.52, 3.59, 3.64, 3.69, 3.74]
+  }
+ ]
+}

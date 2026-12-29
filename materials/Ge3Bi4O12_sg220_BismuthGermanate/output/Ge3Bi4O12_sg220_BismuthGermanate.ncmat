@@ -1,0 +1,130 @@
+NCMAT v8
+#
+# Bismuth germanate (Bi4Ge3O12, BGO, eulytite structure, cubic, SG-220 / I-43d)
+#
+# Under usual conditions this phase exists from 0 to 1323K.
+#
+# Structure converted from:
+#
+#    "Neutron diffraction study of single crystals of Bi4 Ge3 O12 with
+#     eulitine structure"
+#    Radaev S F, Muradyan L A, Kargin Yu F, Sarin V A, Kanepit V N and
+#    Simonov V I [Kristallografiya 35, 361-364 (1990)]
+#    Crystallography Open Database entry 1536787
+#    https://www.crystallography.net/cod/1536787.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1007142.html
+#    https://www.materialsproject.org/materials/mp-23560
+#
+# The cell is that of [1] at 293K (a=10.524Aa). X-ray powder diffraction
+# gives a=10.5187Aa at 25C [2], and single crystals 10.5180Aa at room
+# temperature [3].
+#
+# The VDOS curves were calculated with Phonopy [4] from the PBEsol phonon
+# calculation of mp-23560 in phonondb [5] (at its relaxed cell, a=10.469Aa,
+# without Born charges). Its acoustic modes are too soft: their sound
+# velocities give a Debye temperature of 276K, against 329K from the measured
+# elastic constants [6]. Phonon energies below 5meV are therefore scaled up by
+# that ratio, 1.19, tapering linearly to no change at 20meV. The harmonic heat
+# capacity is then within -0.1 to +1.4% of the measured one [7] from 60 to
+# 300K (unscaled: up to +5.8% at 60K), and the rise of the mean squared
+# displacements from 220 to 480K is 3 to 9% above that measured by X-ray
+# diffraction [3] (unscaled: 32 to 39%).
+#
+# The shapes of the anisotropic displacements (uij) of O and Ge were
+# calculated with Phonopy for 293K from the same calculation. Only the shapes
+# are used, the magnitudes follow from the VDOS curves. The X-ray refinements
+# of [3] from 220 to 480K give the same principal axes for O (within 10
+# degrees). Bi is isotropic in the calculation and nearly so in [3] (no uij).
+#
+# References:
+#  [1]: The structure reference above.
+#  [2]: Morris M C, McMurdie H F, Evans E H, Paretzkin B, Parker H S and
+#       Pyrros N P, "Standard X-ray diffraction powder patterns", NBS
+#       Monograph 25, section 20 (1984) 18,
+#       https://doi.org/10.6028/NBS.MONO.25-20
+#  [3]: Serebrennikova P S, Shlegel V N and Gromilov S A, CrystEngComm 28
+#       (2026) 130, https://doi.org/10.1039/d5ce00563a
+#  [4]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [5]: Kyoto University database of phonon calculations (phonondb),
+#       Bi4Ge3O12 (mp-23560):
+#     https://mdr.nims.go.jp/datasets/95605119-d1d4-4788-9a00-73bb0b6ee38b
+#  [6]: Schweppe H, IEEE Trans. Sonics Ultrason. 16 (1969) 219, as quoted
+#       in [7] (c11=115.8GPa, c12=27.0GPa, c44=43.6GPa, with c12 and c44
+#       exchanged as printed there, as the sound velocities given there
+#       require)
+#  [7]: Popov P A, Moiseev N V, Shlegel V N and Ivannikova N V, Physics of
+#       the Solid State 52 (2010) 1855,
+#       https://doi.org/10.1134/S1063783410090118
+#
+@CELL
+  cubic 10.524
+@SPACEGROUP
+  220
+@ATOMSITES
+  Bi .08751 .08751 .08751
+  Ge 3/8 0 1/4 uij 0.00585 0.00704 0.00704 0 0 0
+  O .06951 .12668 .2877 uij 0.02679 0.01107 0.00896 0.0075 0.00325 0
+@DYNINFO
+  element Bi
+  fraction 4/19
+  type vdos
+  vdos_egrid 0.00238 0.098998031088083
+  vdos_density .039436 .079164 .15553 .28433 .39477 .42946 .42723 .48278 .65458
+     .65725 .73152 .78733 .72985 .71377 .76084 .75652 .51742 .47813 .5986 .77562
+     .67151 .72578 1 .67394 .54273 .53479 .56048 .57051 .66436 .55654 .58988
+     .43521 .29085 .26808 .25152 .19105 .22303 .2506 .16151 .051046 .017368
+     .020262 .028815 .04287 .042481 .029097 .026733 .036502 .074276 .14386 .16505
+     .12604 .082757 .049506 .022115 .016093 .035373 .057717 .053363 .039484 .0341
+     .024358 .025321 .070852 .098241 .075308 .041836 .012323 .0012991 1.6429e-05
+     0r10 1.9398e-06 .00075842 .0093566 .018476 .02071 .025637 .023874 .019135
+     .015539 .012594 .01499 .021125 .026624 .027118 .029269 .03308 .023798 .012622
+     .0072582 .0059286 .0078943 .011811 .011834 .0072011 .0081789 .016327 .022725
+     .028707 .019944 .0014654 4.6184e-06 0r46 1.6348e-06 5.9355e-05 .00045183
+     .0010383 .00087448 .00053232 .00052612 .00057634 .00048953 .00026986 .0001926
+     .00031093 .00096452 .00094971 .0006328 .00056803 .00079131 .0011364 .0012084
+     .001029 .0012864 .0010659 .00066243 .0013744 .0024058 .0016467 .0018232
+     .0015829 .00019036 .00024801 .0047311 .0088008 .0057138 .0027392 .0039501
+     .00053616 2.4949e-06 0
+@DYNINFO
+  element Ge
+  fraction 3/19
+  type vdos
+  vdos_egrid 0.00238 0.098998031088083
+  vdos_density .010235 .018486 .030797 .045975 .055641 .056455 .05949 .069191
+     .093387 .087777 .092871 .10189 .095205 .09291 .10752 .10726 .06562 .066828
+     .097261 .14167 .16499 .16751 .20957 .12408 .087215 .10122 .1375 .17096 .26105
+     .20864 .19248 .19637 .20114 .3496 .41148 .39895 .45856 .43611 .2449 .07917
+     .048777 .065241 .092735 .15454 .17698 .13377 .11956 .17235 .40707 .86265 1
+     .75177 .51472 .33571 .15545 .093659 .1498 .15039 .10619 .10691 .12127 .093552
+     .072165 .14277 .17625 .11603 .054937 .014056 .0013157 1.5475e-05 0r10
+     1.24e-05 .0048358 .062768 .12754 .16344 .24523 .23959 .16592 .13842 .11328
+     .11488 .1402 .16295 .16163 .18008 .2002 .14271 .080701 .048236 .038472
+     .045382 .057926 .050846 .027118 .023854 .049465 .087539 .13087 .094582
+     .0071265 2.2568e-05 0r46 .00021776 .0079451 .060964 .14192 .12012 .075047
+     .078142 .091803 .084622 .044509 .033503 .056018 .16228 .15154 .10257 .084913
+     .0859 .083803 .069465 .060828 .089417 .089433 .066515 .088651 .14129 .099174
+     .10425 .10306 .013686 .00044072 .0078132 .019828 .018467 .011269 .020756
+     .0030499 1.4365e-05 0
+@DYNINFO
+  element O
+  fraction 12/19
+  type vdos
+  vdos_egrid 0.00238 0.098998031088083
+  vdos_density .0057385 .011409 .02228 .04047 .056061 .061847 .065304 .077237
+     .11095 .1114 .11803 .12763 .11916 .10852 .11469 .1213 .10031 .11184 .14807
+     .18309 .16162 .13346 .15259 .11412 .1565 .30829 .36879 .36988 .53731 .43865
+     .53347 .49236 .39263 .39473 .44043 .37768 .38767 .38961 .24732 .09468 .0598
+     .081275 .12304 .20361 .21401 .14395 .11617 .13377 .21976 .40695 .51134 .46133
+     .407 .31571 .19645 .2509 .47924 .56249 .45548 .45474 .54085 .47146 .37241
+     .59353 .71844 .51913 .27756 .08021 .0087112 .00011124 0r10 5.8533e-05 .022441
+     .27552 .55691 .64737 .80049 .72282 .5514 .42524 .28422 .29686 .47028 .66778
+     .68971 .68006 .67829 .48075 .26274 .16139 .14942 .22102 .33096 .31564 .18601
+     .24626 .4903 .53644 .48795 .30019 .018559 5.3321e-05 0r46 .00083996 .030756
+     .23683 .55546 .47576 .29973 .31449 .37542 .34667 .1746 .1251 .19422 .55218
+     .5287 .36965 .3117 .31924 .31554 .26682 .23622 .35277 .35739 .26898 .35681
+     .5612 .39079 .39547 .38469 .051448 .02805 .54158 1 .6293 .40239 .75198
+     .099064 .00041941 0

@@ -1,0 +1,8 @@
+# P. Fischer and F. Waldner, Solid State Commun. 44 (1982) 657, Table 1,
+# column Ge/N (https://doi.org/10.1016/0038-1098(82)90575-0): Rietveld
+# refinement of neutron powder diffraction on Bi4Ge3O12 at room
+# temperature, 43 reflections, R_wp 0.108, R 0.033. Standard deviations
+# in the err columns. a_X_AA is the X-ray value they quote (their ref. 5).
+# B_GeO_AA2 is one B for Ge and O together.
+compound,a_AA,a_err_AA,a_X_AA,x_Bi,x_Bi_err,B_Bi_AA2,B_Bi_err_AA2,x_O,y_O,z_O,xyz_O_err,B_GeO_AA2,B_GeO_err_AA2
+Bi4Ge3O12,10.513,0.005,10.495,0.0876,0.0002,0.43,0.08,0.0689,0.1277,0.2875,0.0003,0.69,0.05

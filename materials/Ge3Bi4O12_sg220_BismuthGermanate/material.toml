@@ -1,0 +1,3 @@
+stdlib = [ "Ge3Bi4O12_sg220_BismuthGermanate.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

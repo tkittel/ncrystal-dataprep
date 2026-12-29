@@ -1,0 +1,99 @@
+summary = """
+Bismuth germanate (Bi4Ge3O12, BGO, cubic, SG-220), stable up to its melting point at 1323K. The structure is the neutron refinement of single crystals of Radaev et al. (1990, COD 1536787), with a=10.524Aa, 0.05% above precise X-ray values. The VDOS curves are those of phonondb mp-23560 (DFT, PBEsol), with phonon energies below 5meV scaled up by 1.19, tapering to no change at 20meV, so that the acoustic modes have the Debye temperature of the measured elastic constants (329K, not 276K). O and Ge have the anisotropic displacements of the same calculation.
+
+The harmonic heat capacity is within -0.1 to +1.4% of the measured one from 60 to 300K. The mean squared displacements at 293K are 2% (Bi, Ge) and 14% (O) above the X-ray values of Serebrennikova et al. (2026), and rise 3 to 9% faster from 220 to 480K. Unscaled, the phonondb curves give a heat capacity 5.8% too high at 60K, and displacements 29 to 38% above the X-ray values. No measured cross sections or phonon spectra were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ge3Bi4O12_sg220_BismuthGermanate.ncmat against the heat
+# capacity and the displacements of Bi, Ge and O measured by X-ray
+# diffraction on single crystals.
+
+[[datafile]]
+file = "Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat"
+label = "phonondb mp-23560 (PBEsol), as calculated"
+reason = "The VDOS curves of phonondb mp-23560 as calculated, without the scaling of the low energy phonons: their heat capacity is 6% above the measured one at 60K, and their mean squared displacements at 293K 29% to 38% above the X-ray values, rising 32% to 39% faster from 220 to 480K. Its acoustic modes give a Debye temperature of 276K, the measured elastic constants 329K."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Adiabatic calorimetry on a crushed single crystal from 56 to 300K, smoothed values with a stated uncertainty of 1% (Popov et al. 2010). A harmonic heat capacity (Cv) cannot exceed the measured Cp, which also holds the effect of thermal expansion (about 0.3% of Cp at 300K, from the expansion and the elastic constants). The curve is within -0.1 to +1.4% of the data from 60 to 300K. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are up to 5.8% above the data (at 60K): their low energy phonons are too soft."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "popov2010_bgo"
+divide_by = 19
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Bi"
+cfg = [""]
+comment = "Ueq of single crystal X-ray refinements at ten temperatures from 140 to 480K (Serebrennikova et al. 2026). At 293K the curve is 2% above them, and from 220 to 480K it rises 3% faster. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are 38% above them at 293K, and rise 39% faster. The neutron powder refinement of Fischer and Waldner 1982 at room temperature gives 0.0054(10) square angstrom, 21% below the X-ray value."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "serebrennikova2026_bgo_bi"
+element = "Bi"
+
+[[plot.data]]
+literature = "fischer1982_bgo_bi"
+element = "Bi"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ge"
+cfg = [""]
+comment = "Ueq of single crystal X-ray refinements at ten temperatures from 140 to 480K (Serebrennikova et al. 2026). At 293K the curve is 2% above them, and from 220 to 480K it rises 9% faster. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are 29% above them at 293K, and rise 39% faster."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "serebrennikova2026_bgo_ge"
+element = "Ge"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of single crystal X-ray refinements at ten temperatures from 140 to 480K (Serebrennikova et al. 2026). At 293K the curve is 14% above them, and from 220 to 480K it rises 7% faster. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are 38% above them at 293K, and rise 32% faster."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "serebrennikova2026_bgo_o"
+element = "O"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "Single crystal X-ray refinements of Serebrennikova et al. 2026, at the position of O in the data file. The curves have the shape calculated by phonopy from the phonons of phonondb mp-23560 at 293K, scaled to the mean squared displacement of the phonon spectrum of O. Both have one large principal axis: at 300K the measured principal values are 0.0043, 0.0082 and 0.0239 square angstrom, the calculated ones at 293K 0.0071, 0.0095 and 0.0302. From 220 to 480K the principal axes agree within 10 degrees, at 140 and 180K within 32 degrees."
+xmin = 5
+xmax = 600
+max_shown = 12
+max_shown_reason = "A curve and a measured series for each of the six components of the uij of O, a site of symmetry 1."
+
+[[plot.data]]
+literature = "serebrennikova2026_bgo_uij_o"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Ge"
+cfg = [""]
+comment = "Single crystal X-ray refinements of Serebrennikova et al. 2026, at the position of Ge in the data file, where U11 is along the -4 axis of the site, and U33 equals U22. Measured, U11/U22 is 0.71 to 0.89 from 140 to 480K. The shape of the curves, calculated by phonopy from the phonons of phonondb mp-23560 at 293K, has 0.83."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "serebrennikova2026_bgo_uij_ge"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Bi4Ge3O12 was found."

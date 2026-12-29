@@ -1,0 +1,79 @@
+{
+ "Ge3Bi4O12_sg220_BismuthGermanate.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1007142.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Durif and Averbuch-Pouchot 1982, X-ray, a=10.497, compared",
+  "origin": "Crystallography Open Database entry 1007142",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1007142.html"
+ },
+ "cod_1536787.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Radaev et al. 1990, neutron diffraction on single crystals, a=10.524, cited by the data file",
+  "origin": "Crystallography Open Database entry 1536787",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1536787.html"
+ },
+ "cod_2017362.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Grzechnik 2009, X-ray at high pressure, a=10.168, compared",
+  "origin": "Crystallography Open Database entry 2017362",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2017362.html"
+ },
+ "fischer1982_table1.csv": {
+  "doi": "10.1016/0038-1098(82)90575-0",
+  "note": "Table 1, column Ge/N, transcribed",
+  "origin": "P. Fischer and F. Waldner, Solid State Commun. 44 (1982) 657",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0038-1098(82)90575-0"
+ },
+ "mp-23560.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-23560",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23560"
+ },
+ "mp-23560_elasticity.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "origin": "Materials Project elastic constants of mp-23560 (PBE)",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23560"
+ },
+ "phonondb_mp-23560_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/95605119-d1d4-4788-9a00-73bb0b6ee38b",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23560",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/95605119-d1d4-4788-9a00-73bb0b6ee38b"
+ },
+ "popov2010_table.csv": {
+  "doi": "10.1134/S1063783410090118",
+  "note": "table of smoothed values (p. 1731 of the Russian original), transcribed. The printed S(T)-S(60 K) is inconsistent with Cp at 80 K and from 180 to 290 K (see the comment of the file), only Cp is used",
+  "origin": "P. A. Popov, N. V. Moiseev, V. N. Shlegel and N. V. Ivannikova, Fiz. Tverd. Tela 52 (2010) 1729, Phys. Solid State 52 (2010) 1855",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1134/S1063783410090118"
+ },
+ "serebrennikova2026_uij.csv": {
+  "doi": "10.1039/d5ce00563a",
+  "note": "values of the CIF files of the supplementary data, CCDC 2388565 and 2428450 to 2428458",
+  "origin": "P. S. Serebrennikova, V. N. Shlegel and S. A. Gromilov, CrystEngComm 28 (2026) 130",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1039/d5ce00563a"
+ }
+}
