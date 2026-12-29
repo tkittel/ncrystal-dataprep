@@ -1,0 +1,43 @@
+{
+ "id": "sichla1996_srd2_sr_uij",
+ "reference": {
+  "authors": ["T.Sichla", "H.Jacobs"],
+  "title": "Single crystal X-ray structure determinations on calcium and strontium deuteride, CaD2 and SrD2",
+  "publication": "European Journal of Solid State and Inorganic Chemistry 33 (1996) 453-461",
+  "year": 1996,
+  "url": "https://www.crystallography.net/cod/4030810.html"
+ },
+ "origin": "Anisotropic displacements (U12 = U23 = 0 by the site symmetry) of Sr in SrD2 at 293 K from single crystal X-ray diffraction, as in Crystallography Open Database entry 4030810 of the publication. The site is given there at (0.2607, 1/4, 0.8895), in a setting whose origin is moved by (1/2, 1/2, 0) from the standard one of Pnma (a pure translation, so the uij are the same in both).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Sr",
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00989],
+   "uij_err_AA2": [8e-05]
+  },
+  {
+   "site": "Sr",
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00663],
+   "uij_err_AA2": [7e-05]
+  },
+  {
+   "site": "Sr",
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.01011],
+   "uij_err_AA2": [8e-05]
+  },
+  {
+   "site": "Sr",
+   "component": "U13",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.0006],
+   "uij_err_AA2": [0.0001]
+  }
+ ]
+}

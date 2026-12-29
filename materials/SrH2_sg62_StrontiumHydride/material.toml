@@ -1,0 +1,3 @@
+stdlib = [ "SrH2_sg62_StrontiumHydride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

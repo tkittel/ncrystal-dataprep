@@ -1,0 +1,20 @@
+{
+ "id": "verbraeken2009_srd2_sr",
+ "reference": {
+  "authors": ["M.C.Verbraeken", "E.Suard", "J.T.S.Irvine"],
+  "title": "Structural and electrical properties of calcium and strontium hydrides",
+  "publication": "Journal of Materials Chemistry 19 (2009) 2766-2770",
+  "year": 2009,
+  "doi": "10.1039/b820173k"
+ },
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Sr in SrD2 at 298 K from neutron powder diffraction (D1A, ILL), as in Crystallography Open Database entry 7200688 of the publication (the publication itself gives Biso 0.45(4) Aa^2).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.006033],
+   "msd_err_AA2": [0.000443]
+  }
+ ]
+}

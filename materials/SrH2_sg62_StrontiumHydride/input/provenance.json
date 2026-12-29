@@ -1,0 +1,57 @@
+{
+ "SrH2_sg62_StrontiumHydride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_4030810.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Sichla and Jacobs 1996, SrD2, single crystal X-ray, 293K, structure of the data file",
+  "origin": "Crystallography Open Database entry 4030810",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4030810.html"
+ },
+ "cod_7200688.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Verbraeken et al. 2009, SrD2, neutron powder, 298K, compared",
+  "origin": "Crystallography Open Database entry 7200688",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7200688.html"
+ },
+ "colognesi2007_fig3b.txt": {
+  "doi": "10.1016/j.jallcom.2006.03.031",
+  "note": "spectrum of SrH2 at 16K (TOSCA-II, ISIS) digitised from Fig. 3(b) by a script (not by eye), see the header of the file",
+  "origin": "D. Colognesi, G. Barrera, A. J. Ramirez-Cuesta and M. Zoppi, J. Alloys Compd. 427 (2007) 18, open copy in the CONICET repository (https://hdl.handle.net/11336/102102)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/ff7f39f5-3008-4240-a22b-69a7d2d53c7a/content"
+ },
+ "mp-23714.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-23714",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23714"
+ },
+ "mp-23714_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, compared",
+  "origin": "Materials Project phonons of mp-23714",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23714"
+ },
+ "phonondb_mp-23714_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377",
+  "note": "VDOS and uij candidate",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23714",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377"
+ }
+}

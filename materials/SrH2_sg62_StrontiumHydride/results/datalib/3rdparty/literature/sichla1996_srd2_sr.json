@@ -1,0 +1,20 @@
+{
+ "id": "sichla1996_srd2_sr",
+ "reference": {
+  "authors": ["T.Sichla", "H.Jacobs"],
+  "title": "Single crystal X-ray structure determinations on calcium and strontium deuteride, CaD2 and SrD2",
+  "publication": "European Journal of Solid State and Inorganic Chemistry 33 (1996) 453-461",
+  "year": 1996,
+  "url": "https://www.crystallography.net/cod/4030810.html"
+ },
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Sr in SrD2 at 293 K from single crystal X-ray diffraction, as in Crystallography Open Database entry 4030810 of the publication.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.008877],
+   "msd_err_AA2": [4.4e-05]
+  }
+ ]
+}

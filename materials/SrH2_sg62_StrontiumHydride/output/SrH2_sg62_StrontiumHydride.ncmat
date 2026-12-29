@@ -1,0 +1,125 @@
+NCMAT v8
+#
+# Strontium hydride (SrH2, orthorhombic, SG-62 / Pnma)
+#
+# Under usual conditions this phase exists from 0 to 1128K, where it
+# transforms into another phase (Peterson and Colburn, J. Phys. Chem. 70, 468
+# (1966)).
+#
+# Structure converted from:
+#
+#    "Structural and electrical properties of calcium and strontium hydrides"
+#    Verbraeken, M.C., Suard, E., Irvine, J.T.S. [J. Mater. Chem. 19, 2766
+#    (2009)]
+#    DOI: https://dx.doi.org/10.1039/b820173k
+#    Crystallography Open Database entry 7200688
+#    https://www.crystallography.net/cod/7200688.html [with D->H]
+#
+# The structure is that of SrD2 from neutron powder diffraction at 298K. The
+# D sites, refined there with occupancies of 0.965 and 0.937, are taken as
+# fully occupied. Single crystal X-ray diffraction of SrD2 (Sichla and Jacobs,
+# Eur. J. Solid State Inorg. Chem. 33, 453 (1996)) gives the same cell within
+# 0.3% and Sr position, but H positions known only to about 0.06Aa, which lie
+# 0.11 and 0.17Aa from these.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/4030810.html [with D->H]
+#    https://www.materialsproject.org/materials/mp-23714
+#
+# The VDOS curves were calculated with Phonopy[1] from the force constants
+# of the Materials Project for mp-23714 [2] (VASP and pheasy, PBE, at its
+# relaxed cell, a=6.2505, b=3.8140, c=7.2045Aa). They reproduce the energies
+# of the five main peaks of the spectrum of hydrogen measured by inelastic
+# neutron scattering at 16K [3] within 1.5meV. The mean squared displacement
+# of Sr at 293K is 0.0097Aa^2, while single crystal X-ray diffraction of SrD2
+# gives 0.0089Aa^2 (Sichla and Jacobs).
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K from the same force constants. Only the shapes are used,
+# the magnitudes of the displacements follow from the VDOS curves.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of mp-23714 (VASP and pheasy, PBE),
+#       https://www.materialsproject.org/materials/mp-23714
+#  [3]: Colognesi, D., Barrera, G., Ramirez-Cuesta, A.J., Zoppi, M.,
+#       "Hydrogen self-dynamics in orthorhombic alkaline earth hydrides
+#       through incoherent inelastic neutron scattering",
+#       J. Alloys Compd. 427, 18-24 (2007),
+#       https://doi.org/10.1016/j.jallcom.2006.03.031
+#
+@CELL
+  lengths 6.3673 3.86291 7.30892
+  angles 90 90 90
+@SPACEGROUP
+  62:abc
+@ATOMSITES
+  H .3542 1/4 .4265 uij 0.02792 0.0234 0.02315 0 0.001006 0
+  H .9742 1/4 .678 uij 0.02964 0.03193 0.03464 0 -0.001312 0
+  Sr .2399 1/4 .11074 uij 0.009294 0.008479 0.01006 0 -0.0003847 0
+@DYNINFO
+  element H
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.136
+  vdos_density .00033958 .00051026 .00070214 .0009199 .0011662 .0014418 .0017573
+     .0021203 .002539 .0030366 .0036591 .0044333 .0052477 .0064614 .0073516
+     .0081638 .0084784 .0085386 .0092927 .010495 .0092883 .0074788 .0067202
+     .0070125 .0071888 .0069924 .0057697 .0051138 .0049085 .0046698 .0040897
+     .0039915 .0040919 .0045627 .0048394 .005116 .0040919 .0024565 .0014728
+     .00055399 4.2905e-05 1.635e-07 1.6325e-11 3.5207e-17 1.5257e-24 1.2836e-33
+     2.0589e-44 6.2271e-57 3.5274e-71 3.7216e-87 7.2914e-105 2.6461e-124
+     1.7744e-145 2.1966e-168 5.0112e-193 2.1055e-219 1.6276e-247 2.3137e-277
+     6.0419e-309 0r48 2.0098e-302 3.7104e-271 1.2544e-241 7.7689e-214 8.8175e-188
+     1.8342e-163 6.9946e-141 4.8929e-120 6.2807e-101 1.4819e-83 6.4391e-68
+     5.1718e-54 7.722e-42 2.1662e-31 1.1642e-22 1.2445e-15 2.838e-10 1.5611e-06
+     .00025614 .0023159 .0048684 .0068675 .0088554 .011133 .014239 .0183 .033311
+     .12771 .33601 .49197 .66332 .77889 .66644 .61981 .63922 .62004 .68987 .64235
+     .50424 .49866 .54016 .49108 .48282 .53347 .57296 .75145 .68608 .44355 .3552
+     .31615 .27242 .23963 .21589 .21609 .23405 .27622 .38286 .49465 .43864 .59304
+     .85163 .80321 .4768 .3813 .34516 .2838 .23583 .22847 .25346 .26952 .27376
+     .2751 .24877 .21702 .20346 .18974 .13405 .10413 .088398 .073829 .063298
+     .055489 .046408 .045404 .043775 .04527 .043083 .035163 .031816 .03079 .036613
+     .049531 .099219 .18648 .2168 .2568 .32441 .5502 .79139 .9141 1 .86725 .55266
+     .33266 .24163 .18612 .14261 .10321 .080544 .067068 .059705 .067448 .091142
+     .10551 .12062 .14489 .21524 .27912 .30455 .30254 .29451 .33177 .42793 .57207
+     .73762 .60977 .48014 .61334 .7037 .59884 .55667 .20714 .065908 .099621 .16399
+     .27979 .50089 .61401 .66377 .72311 .72401 .59103 .43998 .32798 .28804 .26618
+     .25056 .23092 .19882 .17671 .16154 .13994 .11685 .087907 .066934 .052276
+     .040071 .028826 .016423 .0030745 4.1879e-05 0
+@DYNINFO
+  element Sr
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.1355
+  vdos_density .012441 .018789 .02614 .034806 .045052 .057133 .071712 .089451
+     .11126 .1386 .17474 .22223 .27711 .36074 .43623 .52517 .60057 .65137 .77881 1
+     .96594 .8193 .74844 .79763 .85383 .86036 .72857 .65695 .64011 .60331 .49631
+     .4719 .51769 .61552 .76746 .98392 .78742 .42545 .26178 .10776 .0088931
+     3.4711e-05 3.5061e-09 7.6168e-15 3.316e-22 2.8004e-31 4.5033e-42 1.3652e-54
+     7.7446e-69 8.1835e-85 1.6055e-102 5.8325e-122 3.9158e-143 4.8505e-166
+     1.1079e-190 4.6566e-217 3.6017e-245 5.122e-275 1.3387e-306 0r48 2.1334e-304
+     3.9366e-273 1.3311e-243 8.245e-216 9.3567e-190 1.9461e-165 7.4191e-143
+     5.1873e-122 6.6575e-103 1.5705e-85 6.8193e-70 5.4721e-56 8.1618e-44
+     2.2867e-33 1.2271e-24 1.3084e-17 2.9726e-12 1.6254e-08 2.6433e-06 2.3453e-05
+     4.7947e-05 6.316e-05 7.4957e-05 8.8174e-05 .00010833 .00013425 .00020047
+     .00060501 .0017219 .0028808 .0041835 .0046651 .0033226 .0025714 .0023709
+     .0023415 .0029849 .0027711 .0019224 .0019186 .0021268 .0019328 .0018865
+     .0020104 .0020672 .0025866 .0023491 .001491 .0012554 .0011788 .0010558
+     .00098202 .00093605 .00094891 .00099149 .0011145 .0014115 .0017247 .0013482
+     .001614 .0020492 .0019063 .0013803 .0013065 .001299 .0010672 .00092289
+     .00094797 .001052 .0011249 .0011741 .0012195 .0011003 .00097729 .00094191
+     .00088789 .00065818 .00053254 .00046433 .00037881 .00033661 .00030804
+     .00025213 .00024541 .00022829 .00022223 .00019224 .00013907 .00011949
+     .00011173 .00012971 .00017209 .00032204 .0005596 .00061504 .00067994
+     .00079461 .0011343 .0015345 .0019669 .002333 .0019896 .001245 .00077938
+     .00064711 .00060161 .00054957 .00044503 .00038023 .00034049 .0003211
+     .00037512 .0004964 .00054333 .0005843 .00066793 .0010047 .0012952 .0013709
+     .0013368 .001281 .0014314 .0018411 .0023529 .0028997 .0023056 .0018023
+     .0023065 .0026528 .0022318 .0020104 .00079593 .00031854 .00037777 .00047133
+     .00064939 .00088685 .0011325 .0013869 .0015033 .0015421 .0011693 .00094134
+     .00093945 .000965 .00097351 .00099338 .00095553 .00081902 .00072857 .00068146
+     .00062431 .00055071 .00042952 .00035061 .00029593 .00024484 .00018893
+     .00011429 2.2157e-05 0

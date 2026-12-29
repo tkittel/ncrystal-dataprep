@@ -1,0 +1,43 @@
+{
+ "id": "verbraeken2009_srd2_sr_uij",
+ "reference": {
+  "authors": ["M.C.Verbraeken", "E.Suard", "J.T.S.Irvine"],
+  "title": "Structural and electrical properties of calcium and strontium hydrides",
+  "publication": "Journal of Materials Chemistry 19 (2009) 2766-2770",
+  "year": 2009,
+  "doi": "10.1039/b820173k"
+ },
+ "origin": "Anisotropic displacements (U12 = U23 = 0 by the site symmetry) of Sr in SrD2 at 298 K from neutron powder diffraction (D1A, ILL), as in Crystallography Open Database entry 7200688 of the publication (the publication itself gives Biso 0.45(4) Aa^2).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Sr",
+   "component": "U11",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0072],
+   "uij_err_AA2": [0.0008]
+  },
+  {
+   "site": "Sr",
+   "component": "U22",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0052],
+   "uij_err_AA2": [0.0007]
+  },
+  {
+   "site": "Sr",
+   "component": "U33",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0057],
+   "uij_err_AA2": [0.0008]
+  },
+  {
+   "site": "Sr",
+   "component": "U13",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0012],
+   "uij_err_AA2": [0.0006]
+  }
+ ]
+}
