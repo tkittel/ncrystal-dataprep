@@ -1,0 +1,179 @@
+summary = """
+Magnesite (MgCO3, trigonal, SG-167), stable from 0K to about 680K, where it decomposes into MgO and CO2 under 1 bar of CO2. The structure is the synchrotron X-ray refinement of Maslen et al. (1995) at 295K, with the cell of the paper (a=4.632Aa, c=15.007Aa). The anisotropic displacements of all three sites have the shape of that refinement. The VDOS curves come from the force constants of the Materials Project (mp-5348), with the non-analytic term from its Born charges.
+
+The harmonic heat capacity is within 2% of the calorimetry of Hemingway et al. (1977) from 100 to 300K, but 7% above it at 50K, and the entropy implies phonon energies within 0.3% of those of the curves at room temperature. At room temperature the mean squared displacements are 15% below to 10% above those of two X-ray refinements. Near the zone centre the transverse sound waves along two directions are up to 25% slower than those of the measured elastic constants. No measured total cross sections were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of MgCO3_sg167_MagnesiumCarbonate.ncmat
+# against the heat capacity and entropy of magnesite, the displacements
+# from X-ray diffraction and the sound velocities of the elastic constants.
+
+[[datafile]]
+file = "MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-5348, with the non-analytic term from Born charges), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +13.2% at 50 K and +4.1% at 100 K. The entropy at 298.15 K implies phonon energies +1.0% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -13% (Mg), -14% (C), -9% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 6%. (MgCO3_sg167_MagnesiumCarbonate.ncmat: Cv/Cp-1 +6.9% and +1.9%, sound velocities 15%.)"
+extra = true
+
+[[datafile]]
+file = "MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat"
+label = "Materials Project, no LO-TO term"
+reason = "VDOS from the same force constants of the Materials Project as MgCO3_sg167_MagnesiumCarbonate.ncmat, without the non-analytic term (no LO-TO splitting), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +4.8% at 50 K and +1.9% at 100 K. The entropy at 298.15 K implies phonon energies +0.2% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -18% (Mg), -21% (C), -16% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 9%."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Adiabatic calorimetry of synthetic magnesite by Hemingway et al. 1977 from 13 to 380 K, and on request of natural crystals by Robie and Hemingway 1994, whose Cp is +4.0% and +3.9% from that of the synthetic sample at 40 and 50 K and within 1% from 70 K on. The harmonic Cv of MgCO3_sg167_MagnesiumCarbonate.ncmat is +8.8%, +6.9%, +1.9% and -1.3% from the Cp of Hemingway et al. at 30, 50, 100 and 298.15 K, and +2.8% from that of Robie and Hemingway at 50 K. A harmonic Cv can not exceed Cp, so the curves are somewhat too soft at low energies. Below 20 K the measured Cp falls below the Debye heat capacity of the elastic constants of Sanchez-Valle et al. 2011 (Debye temperature 744 K, 0.189 against 0.169 J/(K mol MgCO3) at 20 K)."
+xmin = 5
+xmax = 380
+
+[[plot.data]]
+literature = "hemingway1977_mgco3"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1994_mgco3"
+divide_by = 5
+gamma = [0, 0]
+note = "natural crystals"
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Hemingway et al. 1977 up to 380 K, with S(298.15 K) = 65.09 J/(K mol MgCO3), and the evaluation of Robie and Hemingway 1995 from 298.15 to 1000 K (magnesite decomposes into MgO and CO2 under 1 bar of CO2 above about 680 K). The harmonic entropy of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15 K is 65.48 J/(K mol MgCO3). The measured entropy implies phonon energies +0.3%, -1.5% and -5.5% from those of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15, 600 and 1000 K, positive where the measured entropy is lower, as the phonons soften with thermal expansion."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "hemingway1977_mgco3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1995_mgco3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Mg"
+cfg = [""]
+comment = "Ueq of Mg from X-ray diffraction on single crystals: 0.00666 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00535 Aa^2 at 297 K and 0.01465 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -12%, +10% and -4% from these. The two refinements at room temperature differ by +24% for Mg."
+xmin = 5
+xmax = 800
+
+[[plot.data]]
+literature = "maslen1995_mgco3_mg"
+element = "Mg"
+
+[[plot.data]]
+literature = "markgraf1985_mgco3_mg"
+element = "Mg"
+note = "no extinction correction"
+
+[[plot]]
+kind = "msd"
+title = "displacements of C"
+cfg = [""]
+comment = "Ueq of C from X-ray diffraction on single crystals: 0.00570 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00577 Aa^2 at 297 K and 0.01204 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -15%, -15% and -9% from these. The two refinements agree for C, while the three phonon calculations shown give -14% to -21% from the value of Maslen et al."
+xmin = 5
+xmax = 800
+
+[[plot.data]]
+literature = "maslen1995_mgco3_c"
+element = "C"
+
+[[plot.data]]
+literature = "markgraf1985_mgco3_c"
+element = "C"
+note = "no extinction correction"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from X-ray diffraction on single crystals: 0.00735 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00688 Aa^2 at 297 K and 0.01660 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -11%, -4% and -6% from these."
+xmin = 5
+xmax = 800
+
+[[plot.data]]
+literature = "maslen1995_mgco3_o"
+element = "O"
+
+[[plot.data]]
+literature = "markgraf1985_mgco3_o"
+element = "O"
+note = "no extinction correction"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Mg"
+cfg = [""]
+comment = "Independent components of the uij of Mg: Maslen et al. 1995 (295 K), and Markgraf and Reeder 1985 from 297 to 773 K. The curves have the shape of the refinement of Maslen et al., scaled to the mean squared displacement of the phonon spectrum of Mg. At room temperature the diagonal components of Markgraf and Reeder are -23% and -15% from those of Maslen et al. (U11 and U33)."
+xmin = 5
+xmax = 800
+
+[[plot.data]]
+literature = "maslen1995_mgco3_uij_mg"
+
+[[plot.data]]
+literature = "markgraf1985_mgco3_uij_mg"
+note = "no extinction correction"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "Independent components of the uij of O: Maslen et al. 1995 (295 K), and Markgraf and Reeder 1985 from 297 to 773 K. The curves have the shape of the refinement of Maslen et al., scaled to the mean squared displacement of the phonon spectrum of O. At room temperature the diagonal components of Markgraf and Reeder are -14%, -4% and -2% from those of Maslen et al. (U11, U22 and U33). The phonon calculations give the same shape, with U33/U11 1.66 (MgCO3_sg167_MagnesiumCarbonate.ncmat) against 1.75 measured."
+xmin = 5
+xmax = 800
+max_shown = 12
+max_shown_reason = "A curve and a series of each data set shown for each of the four independent components of the uij of O."
+
+[[plot.data]]
+literature = "maslen1995_mgco3_uij_o"
+
+[[plot.data]]
+literature = "markgraf1985_mgco3_uij_o"
+note = "no extinction correction"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of magnesite was found."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
+direction_vectors = { "Gamma-Z" = [0, 0, 3], "Gamma-A" = [-1, 1, 1], "Gamma-D" = [1, -1, 2] }
+comment = "Sound velocities from the elastic constants of Sanchez-Valle et al. 2011 (Brillouin spectroscopy at room temperature), against the branches of the calculations behind the phonon spectra of MgCO3_sg167_MagnesiumCarbonate.ncmat (Materials Project, with the non-analytic term), of MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat (phonondb) and of MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat (Materials Project, without it). xi is along the reciprocal vectors of the rhombohedral cell. The velocities of the acoustic branches near the zone centre differ from the measured ones by -25% to -1% for MgCO3_sg167_MagnesiumCarbonate.ncmat, -16% to +2% for phonondb and -6% to +17% without the non-analytic term. The transverse waves along Gamma-A and Gamma-D are the slowest in MgCO3_sg167_MagnesiumCarbonate.ncmat. No measured phonon dispersion of magnesite is shown."
+
+[[plot.data]]
+literature = "sanchezvalle2011_mgco3_sound"
+
+[[plot.data]]
+literature = "materialsproject_mp5348_mgco3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.08 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp5348_mgco3"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.08 THz, and the curves were checked by eye."
+vdos_of_datafile = "MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "materialsproject_mp5348_mgco3_nolo"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.08 THz, and the curves were checked by eye."
+vdos_of_datafile = "MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat"
+extra = true

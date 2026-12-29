@@ -1,0 +1,39 @@
+{
+ "id": "markgraf1985_mgco3_uij_o",
+ "reference": {
+  "authors": ["S.A.Markgraf", "R.J.Reeder"],
+  "title": "High-temperature structure refinements of calcite and magnesite",
+  "publication": "American Mineralogist 70 (1985) 590-600",
+  "year": 1985,
+  "url": "http://www.minsocam.org/ammin/AM70/AM70_590.pdf"
+ },
+ "origin": "Anisotropic displacements of O in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a single crystal at 24, 200, 300, 400 and 500 C, as given in COD entries 9000971 to 9000975 (no correction for extinction). Only the independent components: U12 = U22/2 and U23 = 2 U13 for O at x,0,1/4.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "component": "U11",
+   "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
+   "uij_AA2": [0.00473, 0.00662, 0.00794, 0.01001, 0.01134]
+  },
+  {
+   "site": "O",
+   "component": "U22",
+   "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
+   "uij_AA2": [0.00743, 0.00989, 0.01179, 0.01435, 0.0166]
+  },
+  {
+   "site": "O",
+   "component": "U33",
+   "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
+   "uij_AA2": [0.00937, 0.01253, 0.01524, 0.01858, 0.0236]
+  },
+  {
+   "site": "O",
+   "component": "U13",
+   "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
+   "uij_AA2": [-0.00046, -0.00061, -0.00092, -0.00108, -0.00124]
+  }
+ ]
+}

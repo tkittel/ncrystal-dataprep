@@ -1,0 +1,20 @@
+{
+ "id": "robie1995_mgco3_entropy",
+ "reference": {
+  "authors": ["R.A.Robie", "B.S.Hemingway"],
+  "title": "Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar (10^5 pascals) pressure and at higher temperatures",
+  "publication": "U.S. Geological Survey Bulletin 2131 (1995)",
+  "year": 1995,
+  "doi": "10.3133/b2131"
+ },
+ "origin": "Entropy of magnesite per mol of MgCO3, from 298.15 to 1000 K, from the table of magnesite on p. 271 of the publication (above about 680 K magnesite decomposes into MgO and CO2 under 1 bar of CO2). An evaluation of calorimetric data, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [65.09, 65.56, 89.67, 110.94, 129.83, 146.89, 162.51, 176.98, 190.54]
+  }
+ ]
+}

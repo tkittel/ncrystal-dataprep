@@ -1,0 +1,19 @@
+{
+ "id": "hemingway1977_mgco3_entropy",
+ "reference": {
+  "authors": ["B.S.Hemingway", "R.A.Robie", "J.R.Fisher", "W.H.Wilson"],
+  "title": "Heat capacities of gibbsite, Al(OH)3, between 13 and 480 K and magnesite, MgCO3, between 13 and 380 K and their standard entropies at 298.15 K, and the heat capacities of Calorimetry Conference benzoic acid between 12 and 316 K",
+  "publication": "Journal of Research of the U.S. Geological Survey 5 (1977) 797-806",
+  "year": 1977,
+  "url": "https://pubs.usgs.gov/journal/1977/vol5issue6/report.pdf"
+ },
+ "origin": "Entropy of synthetic magnesite per mol of MgCO3, from Table 6 of the publication (smoothed values of their adiabatic calorimetry from 13 to 380 K, shown from 15 K).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 380.0],
+   "s_J_per_K_mol": [0.013, 0.04, 0.102, 0.208, 0.37, 0.599, 0.908, 1.306, 2.391, 3.864, 5.69, 7.814, 10.18, 12.72, 15.4, 18.18, 21.02, 23.91, 26.82, 29.73, 32.64, 35.53, 38.41, 41.27, 44.09, 46.89, 49.65, 52.39, 55.09, 57.76, 58.6, 60.4, 63.0, 65.09, 65.56, 68.09, 70.59, 73.05, 75.49, 77.89, 80.26, 82.6, 84.92]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+stdlib = [ "MgCO3_sg167_MagnesiumCarbonate.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

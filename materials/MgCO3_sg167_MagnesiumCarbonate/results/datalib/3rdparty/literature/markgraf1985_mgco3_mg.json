@@ -1,0 +1,19 @@
+{
+ "id": "markgraf1985_mgco3_mg",
+ "reference": {
+  "authors": ["S.A.Markgraf", "R.J.Reeder"],
+  "title": "High-temperature structure refinements of calcite and magnesite",
+  "publication": "American Mineralogist 70 (1985) 590-600",
+  "year": 1985,
+  "url": "http://www.minsocam.org/ammin/AM70/AM70_590.pdf"
+ },
+ "origin": "Mean squared displacement (Ueq, the trace of the uij in cartesian axes over 3) of Mg in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a single crystal at 24, 200, 300, 400 and 500 C, as given in COD entries 9000971 to 9000975 (no correction for extinction).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
+   "msd_AA2": [0.00535, 0.0078, 0.00965, 0.01197, 0.01465]
+  }
+ ]
+}

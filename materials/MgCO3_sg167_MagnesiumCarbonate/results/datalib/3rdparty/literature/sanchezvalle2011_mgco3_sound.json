@@ -1,0 +1,79 @@
+{
+ "id": "sanchezvalle2011_mgco3_sound",
+ "reference": {
+  "authors": ["C.Sanchez-Valle", "S.Ghosh", "A.D.Rosa"],
+  "title": "Sound velocities of ferromagnesian carbonates and the seismic detection of carbonates in eclogites and the mantle",
+  "publication": "Geophysical Research Letters 38 (2011) L24315",
+  "year": 2011,
+  "doi": "10.1029/2011GL049981"
+ },
+ "origin": "Sound velocities (phase velocities) of magnesite at room temperature from the elastic constants of Table 1 of the publication (Brillouin spectroscopy on single crystals from Brumado, Brazil, column Sid0) and their density 3.034 g/cm^3, along the reciprocal vectors of the rhombohedral cell: Gamma-Z [xi,xi,xi], Gamma-A [0,xi,0] and Gamma-D [xi,0,xi], which are Gamma-Z [0, 0, 3], Gamma-A [-1, 1, 1], Gamma-D [1, -1, 2] in reciprocal units of the hexagonal cell. C14 is printed as +19.8 GPa for the obverse setting, in axes described differently in the text and in the caption of Figure 2. It is taken as -19.8 GPa in axes with x along the a axis and z along the c axis of the hexagonal cell with Mg at 0,0,0, C at 0,0,1/4 and O at x,0,1/4 (x = 0.277), the sign all phonon calculations shown with these data give: their slowest transverse wave is slower along Gamma-A than along Gamma-D, as with C14 < 0 in these axes (with C14 > 0 it is the reverse). LA is the (quasi-)longitudinal wave, TA1 and TA2 the slower and faster transverse waves (along Gamma-Z the two transverse waves have the same velocity). Errors from the uncertainties of the elastic constants, taken as independent.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-Z",
+   "branch": "TA",
+   "velocity_m_per_s": 4387,
+   "velocity_err_m_per_s": 19,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-Z",
+   "branch": "LA",
+   "velocity_m_per_s": 7194,
+   "velocity_err_m_per_s": 46,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-A",
+   "branch": "TA1",
+   "velocity_m_per_s": 4108,
+   "velocity_err_m_per_s": 20,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-A",
+   "branch": "TA2",
+   "velocity_m_per_s": 5501,
+   "velocity_err_m_per_s": 35,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 9299,
+   "velocity_err_m_per_s": 32,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-D",
+   "branch": "TA1",
+   "velocity_m_per_s": 4593,
+   "velocity_err_m_per_s": 18,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-D",
+   "branch": "TA2",
+   "velocity_m_per_s": 5601,
+   "velocity_err_m_per_s": 31,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-D",
+   "branch": "LA",
+   "velocity_m_per_s": 8637,
+   "velocity_err_m_per_s": 29,
+   "method": "elastic constants"
+  }
+ ]
+}

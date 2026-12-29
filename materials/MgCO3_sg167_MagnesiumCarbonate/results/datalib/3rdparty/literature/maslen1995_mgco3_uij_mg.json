@@ -1,0 +1,27 @@
+{
+ "id": "maslen1995_mgco3_uij_mg",
+ "reference": {
+  "authors": ["E.N.Maslen", "V.A.Streltsov", "N.R.Streltsova", "N.Ishizawa"],
+  "title": "Electron density and optical anisotropy in rhombohedral carbonates. III. Synchrotron X-ray studies of CaCO3, MgCO3 and MnCO3",
+  "publication": "Acta Crystallographica B51 (1995) 929-939",
+  "year": 1995,
+  "doi": "10.1107/S0108768195006434"
+ },
+ "origin": "Anisotropic displacements of Mg in magnesite, from the refinement of synchrotron X-ray diffraction (0.7 Aa) on a single crystal at 295 K (no significant extinction), as given in COD entry 9007692. Only the independent components: U22 = U11, U12 = U11/2 and U13 = U23 = 0 for Mg at 0,0,0.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Mg",
+   "component": "U11",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.00623]
+  },
+  {
+   "site": "Mg",
+   "component": "U33",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.0075]
+  }
+ ]
+}
