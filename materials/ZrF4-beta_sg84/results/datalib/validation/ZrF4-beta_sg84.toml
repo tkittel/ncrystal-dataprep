@@ -1,0 +1,80 @@
+summary = """
+Zirconium tetrafluoride in its tetragonal alpha form (despite the file name), which is metastable: it turns irreversibly into the stable monoclinic beta form when heated above about 780K. The structure is the single crystal X-ray refinement of Papiernik et al. (1982). The VDOS curves and the shapes of the anisotropic displacements were calculated with Phonopy from the PBE force constants of the Materials Project (mp-561384), which have no imaginary modes.
+
+At 293K the curves give mean squared displacements 26% (Zr) and 8% (F) above the X-ray Ueq. The heat capacity was only measured on beta-ZrF4, where the same kind of calculation is 32% too high at 20K, so the lowest modes are probably too soft. The PBEsol calculation of phonondb is unstable (1.9% imaginary modes) and gives 2.7 (Zr) and 1.4 (F) times the Ueq. No measured total cross sections of ZrF4 were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of ZrF4-beta_sg84.ncmat (alpha-ZrF4) against the displacements
+# measured by X-ray diffraction and the heat capacity and entropy measured on
+# monoclinic beta-ZrF4.
+
+[[datafile]]
+file = "ZrF4-beta_sg84_phonondb.ncmat"
+label = "phonondb (PBEsol, unstable)"
+reason = "VDOS and uij from the PBEsol phonon calculation of phonondb (mp-561384, 1x1x2 supercell, without Born charges). It is unstable: 1.9% of the modes are imaginary (down to -4.2 THz) and left out. Its mean squared displacements at 293 K, 0.0079 (Zr) and 0.0123 Aa^2 (F), are +172% and +43% from the Ueq measured by X-ray diffraction (Papiernik et al. 1982, Materials Project: +26% and +8%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity (of beta-ZrF4)"
+cfg = [""]
+comment = "Smoothed heat capacity of Westrum 1965 (adiabatic calorimetry from 6 to 302 K, Table II of the publication) on monoclinic beta-ZrF4, the stable form, as no measurement on tetragonal alpha-ZrF4 was found. The two forms differ: the Materials Project phonons give beta a harmonic Cv 71%, 8% and 3% above alpha at 20, 50 and 100 K. The same calculation for beta (mp-1194272) is 32%, 10% and 5% above the measured Cp at these temperatures, so its low energy modes are too soft, and those of alpha probably too. The harmonic Cv of ZrF4-beta_sg84.ncmat is -23%, +2% and +3% from the Cp of beta, that of phonondb (unstable) +48%, +3% and +1%."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "westrum1965_zrf4"
+divide_by = 5
+gamma = [0, 0]
+note = "monoclinic beta-ZrF4"
+
+[[plot]]
+kind = "entropy"
+title = "entropy (of beta-ZrF4)"
+cfg = [""]
+comment = "Entropy of Westrum 1965 (Table II of the publication, up to 300 K) and of NIST-JANAF table F-144 (an evaluation, which follows Westrum 1965 below 300 K and drop calorimetry above), both of monoclinic beta-ZrF4. The Materials Project phonons give beta an entropy 3.1 J/(K mol ZrF4) above alpha at 298.15 K, and the same calculation for beta exceeds the measured entropy by 3.8 J/(K mol ZrF4) there. The entropy of beta implies phonon energies 0.6% above those of ZrF4-beta_sg84.ncmat at 298.15 K."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "westrum1965_zrf4_entropy"
+divide_by = 5
+gamma = [0, 0]
+note = "monoclinic beta-ZrF4"
+
+[[plot.data]]
+literature = "janaf_f144_zrf4_entropy"
+divide_by = 5
+gamma = [0, 0]
+note = "monoclinic beta-ZrF4"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Zr"
+cfg = [""]
+comment = "Ueq of Zr from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00291(13) Aa^2. At 293 K ZrF4-beta_sg84.ncmat gives 0.0037 Aa^2 (+26%), phonondb 0.0079 Aa^2 (+172%). The refinement made no absorption correction (muR = 0.6) and no correction for thermal diffuse scattering, which both lower refined displacements. Its anisotropic displacements were deposited, not published."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "papiernik1982_zrf4_zr"
+element = "Zr"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Ueq of F from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00861(20) Aa^2 (the average over the six sites of F, weighted by their multiplicities, of Ueq from 0.0074 to 0.0106 Aa^2). At 293 K ZrF4-beta_sg84.ncmat gives 0.0093 Aa^2 (+8%), phonondb 0.0123 Aa^2 (+43%). The refinement made no absorption correction (muR = 0.6) and no correction for thermal diffuse scattering, which both lower refined displacements. Its anisotropic displacements were deposited, not published."
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "papiernik1982_zrf4_f"
+element = "F"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of alpha-ZrF4 was found."

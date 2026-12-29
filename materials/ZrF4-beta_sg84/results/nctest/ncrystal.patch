@@ -1,0 +1,68 @@
+diff --git a/data/ZrF4-beta_sg84.ncmat b/data/ZrF4-beta_sg84.ncmat
+index 19fcf64..13564ae 100644
+--- a/data/ZrF4-beta_sg84.ncmat
++++ b/data/ZrF4-beta_sg84.ncmat
+@@ -1,32 +1,46 @@
+ NCMAT v8
+ #
+-# Alpha zirconium tetrafluoride (alpha-ZrF4, tetragonal, SG-84 / P4_2/m)
++# Zirconium tetrafluoride (alpha-ZrF4, tetragonal, SG-84 / P4_2/m)
+ #
+-# Under usual conditions this phase exists from 773K to 1180K.
++# Despite the file name, this is the tetragonal alpha form. It is metastable
++# under usual conditions: the stable form is monoclinic beta-ZrF4, into
++# which it turns irreversibly when heated above about 780K [S].
+ #
+-# Structure converted with ncrystal_onlinedb2ncmat from:
++# Structure converted from:
+ #
+ #    "Structure du tetrafluorure de zirconium, ZrF4 alpha"
+-#    Papiernik, R., et al. (1982)
++#    Papiernik, R., Mercurio, D. and Frit, B. [Acta Crystallographica B38,
++#    1982]
+ #    DOI: https://dx.doi.org/10.1107/S0567740882008760
+ #    Crystallography Open Database entry 2108041
+ #    https://www.crystallography.net/cod/2108041.html
+ #
+-# This crystal structure is also compatible with structure obtained from
+-# https://www.materialsproject.org/materials/mp-561384
++# This crystal structure is also compatible with structure obtained from:
+ #
+-#  The VDOS curves were calculated using Phonopy[1] input files from[2] and
+-#  OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++#    https://www.materialsproject.org/materials/mp-561384
+ #
+-#  References:
+-#   [1]: "First principles phonon calculations in materials science",
+-#         Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+-#   [2]: Kyoto University database of phonon calculations.
+-#        Files for ZrF4 taken from:
+-#        http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d561/mp-561384.html
+-#   [3]: Cheng, Y. Q.; Kolesnikov, A. I.; Ramirez-Cuesta, A. J., "Calculation
+-#        of the Thermal Neutron Scattering Cross-Section of Solids Using OCLIMAX".
+-#        Journal of Chemical Theory and Computation 2020, 16 (8), 5212-5217.
++# The VDOS curves were calculated using Phonopy[1] input files from[2] and
++# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
++#
++# The phonon calculation behind these curves (1x1x2 supercell) is unstable,
++# with imaginary modes down to -4.2THz, and the curves are too soft: at
++# 293K they give mean squared displacements of 0.0081Aa^2 (Zr) and 0.0122Aa^2
++# (F), while single crystal X-ray diffraction at room temperature [S] gives
++# Ueq of 0.0029Aa^2 (Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2). All
++# sites are anisotropic in phonon calculations, but no uij are given.
++#
++# References:
++#  [1]: "First principles phonon calculations in materials science",
++#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
++#  [2]: Kyoto University database of phonon calculations (phonondb), files
++#       for ZrF4 (mp-561384) of its version of 2018-04-17. A later version is
++#       at:
++#     https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376
++#  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
++#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
++#       Chemical Theory and Computation 16 (2020) 5212,
++#       https://doi.org/10.1021/acs.jctc.0c00569
++#  [S]: The structure reference above.
+ #
+ @CELL
+   lengths 7.896 !! 7.724

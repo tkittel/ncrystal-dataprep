@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f144_zrf4_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-144 (zirconium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline ZrF4 per mol of ZrF4, from 400 to 700 K, from table F-144 of NIST-JANAF. Above 300 K the table follows drop calorimetry on ZrF4, of the stable monoclinic beta form (tetragonal alpha-ZrF4 turns into it above about 780 K). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [400.0, 500.0, 600.0, 700.0],
+   "s_J_per_K_mol": [136.661, 162.685, 184.911, 204.264]
+  }
+ ]
+}

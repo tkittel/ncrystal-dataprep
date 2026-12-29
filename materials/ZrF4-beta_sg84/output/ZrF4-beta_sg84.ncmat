@@ -1,0 +1,99 @@
+NCMAT v8
+#
+# Zirconium tetrafluoride (alpha-ZrF4, tetragonal, SG-84 / P4_2/m)
+#
+# Despite the file name, this is the tetragonal alpha form. It is metastable
+# under usual conditions: the stable form is monoclinic beta-ZrF4, into
+# which it turns irreversibly when heated above about 780K [S].
+#
+# Structure converted from:
+#
+#    "Structure du tetrafluorure de zirconium, ZrF4 alpha"
+#    Papiernik, R., Mercurio, D. and Frit, B. [Acta Crystallographica B38,
+#    1982]
+#    DOI: https://dx.doi.org/10.1107/S0567740882008760
+#    Crystallography Open Database entry 2108041
+#    https://www.crystallography.net/cod/2108041.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-561384
+#
+# The VDOS curves and the shapes of the anisotropic displacements (uij) were
+# calculated with Phonopy[1] for 293K, from the force constants of the
+# Materials Project[2] (VASP and pheasy, PBE, 2x2x2 supercell, with its Born
+# charges), at its relaxed cell (a=7.8999Aa, c=7.7130Aa), which has no
+# imaginary modes. Only the shapes of the uij are used, the magnitudes of
+# the displacements follow from the VDOS curves. At 293K these give mean
+# squared displacements of 0.0037Aa^2 (Zr) and 0.0093Aa^2 (F), while single
+# crystal X-ray diffraction at room temperature [S] gives Ueq of 0.0029Aa^2
+# (Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2). The heat capacity of
+# alpha-ZrF4 has not been measured. For monoclinic beta-ZrF4 the same kind
+# of calculation (mp-1194272) gives a harmonic heat capacity 32%,
+# 10% and 5% above the one measured [3] at 20, 50 and 100K, so
+# the low energy modes of these curves are probably too soft as well. A
+# PBEsol calculation of phonondb (mp-561384, 1x1x2 supercell) is unstable.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of mp-561384,
+#       https://www.materialsproject.org/materials/mp-561384
+#  [3]: Westrum, E. F., Jr., "Zirconium Tetrafluoride - Heat Capacity and
+#       Thermodynamic Properties from 5 to 307K", Journal of Chemical and
+#       Engineering Data 10 (1965) 140, https://doi.org/10.1021/je60025a021
+#  [S]: The structure reference above.
+#
+@CELL
+  lengths 7.896 !! 7.724
+  angles 90 90 90
+@SPACEGROUP
+  84
+@ATOMSITES
+  F 0 1/2 .2974 uij 0.00722 0.00592 0.01241 0.001844 0 0
+  F .0391 .3355 0 uij 0.006122 0.01676 0.005815 0.001686 0 0
+  F .2038 .0635 .2134 uij 0.007731 0.005033 0.01574 0.000818 0.0004476 0.0005753
+  F .3274 .2922 0 uij 0.006463 0.0125 0.005803 0.001456 0 0
+  F .6943 .182 0 uij 0.0172 0.009927 0.004802 -0.00207 0 0
+  F .7122 .4406 .1931 uij 0.01004 0.005348 0.0107 -0.00123 -0.001195 0.001028
+  Zr .18264 .31935 .23077 uij 0.003607 0.003317 0.003705 0.0003339 -3.663e-05 2.968e-05
+@DYNINFO
+  element F
+  fraction 4/5
+  type vdos
+  vdos_egrid 0.002 0.0805
+  vdos_density .0019212 .003632 .0047437 .0066148 .0079612 .011133 .01437
+     .018462 .022413 .026066 .029899 .038213 .042669 .053594 .062314 .070364
+     .091519 .10575 .12942 .14715 .17139 .21251 .25874 .32487 .39483 .4976 .55774
+     .55271 .42238 .52875 .4746 .45137 .44969 .42956 .42166 .48011 .54145 .5091
+     .48515 .53186 .52204 .43579 .4655 .47988 .50072 .48299 .39171 .41759 .42885
+     .50791 .5551 .53186 .44849 .41782 .36584 .47269 .48754 .45352 .45879 .49521
+     .55295 .52683 .43843 .3771 .38452 .35314 .39267 .43795 .37111 .31241 .26641
+     .29109 .45208 .42214 .48754 .5103 .43723 .33541 .30738 .33349 .33469 .38548
+     .43388 .34164 .33876 .26354 .20534 .41878 .45568 .40561 .34571 .39626 .60302
+     .53019 .57882 .66962 .72928 .72592 .73742 .57427 .45712 .37039 .45184 .50311
+     .61979 .56301 .3093 .38931 .61069 .56612 .34763 .44011 .31049 .074701
+     .0054648 2.5755e-05 2.2968e-06 .0058313 .38237 1 .3977 .066411 .0019358
+     2.2393e-06 0r7 1.229e-05 .00097173 .005333 .009068 .012214 .015759 .018522
+     .023167 .028821 .051605 .09552 .16969 .2403 .27695 .25827 .23769 .35338
+     .39291 .45256 .20848 .20295 .25323 .24126 .10144 .021977 .00066627 0
+@DYNINFO
+  element Zr
+  fraction 1/5
+  type vdos
+  vdos_egrid 0.002 0.0805
+  vdos_density .012535 .023659 .030912 .043141 .052069 .072532 .093711 .12053
+     .14669 .16986 .19492 .24943 .28003 .3506 .41088 .45226 .58521 .6608 .78299r2
+     .80613 .79961 .72792 .69795 .70055 .71065 .79863 .85337 .81492 .89084 .79114
+     .71457 .71228 .67449 .57283 .56403 .66862 .70935 .70121 .86022 .93907 .77745
+     .83969 .89345 .90746 .9622 .82405 .79831 .78006 .90844 .9609 .89573 .66439
+     .56533 .55295 .6986 .78169 .92212 .84979 .80156 .93092 1 .87651 .72727 .75595
+     .72336 .72434 .76768 .71196 .59075 .52036 .57445 .8335 .74259 .84848 .87618
+     .69827 .55099 .45748 .45357 .38579 .406 .5448 .40274 .45976 .38156 .21232
+     .30521 .37309 .33073 .22333 .24842 .38514 .38905 .53014 .50766 .51287 .52036
+     .44705 .30287 .22848 .21489 .28693 .35647 .41512 .43793 .28772 .27849 .39198
+     .36755 .17582 .20055 .15226 .040567 .0030961 1.4767e-05 0 .0018801 .12744
+     .36201 .19339 .047084 .0015868 1.9358e-06 0r8 5.6305e-05 .00058227 .0017357
+     .0033366 .0054252 .0078234 .011004 .014969 .023786 .041805 .077876 .12975
+     .158 .12646 .10723 .17902 .1853 .18765 .089443 .07755 .1174 .12861 .057771
+     .011564 .00032616 0

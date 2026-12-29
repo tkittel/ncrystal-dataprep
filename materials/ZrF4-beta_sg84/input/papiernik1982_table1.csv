@@ -1,0 +1,18 @@
+# R. Papiernik, D. Mercurio and B. Frit, Acta Cryst. B38 (1982) 2347,
+# https://doi.org/10.1107/S0567740882008760, Tableau 1 (p. 2348): positions
+# and Beq (Aa^2) of alpha-ZrF4, P4_2/m, a = 7.896(1), c = 7.724(1) Aa, from
+# single crystal X-ray diffraction (Mo Ka, CAD-4, R = 0.030, anisotropic
+# refinement, secondary extinction refined, no absorption correction),
+# temperature not stated (room temperature, 293 K in COD 2108041).
+# Beq = (8/3) pi^2 (U11 + U22 + U33). Esd in the last digits in brackets,
+# as printed (that of F1 printed 0.62(6)). The anisotropic parameters were
+# deposited, not printed.
+# Columns: site, Wyckoff position, x, y, z, Beq.
+site,wyckoff,x,y,z,Beq
+Zr,8k,0.18264(4),0.31935(4),0.23077(4),0.23(1)
+F1,8k,0.7122(3),0.4406(3),0.1931(3),0.62(6)
+F2,8k,0.2038(3),0.0635(3),0.2134(3),0.72(1)
+F3,4j,0.6943(5),0.1820(5),0,0.84(1)
+F4,4j,0.3274(4),0.2922(4),0,0.62(1)
+F5,4j,0.0391(4),0.3355(5),0,0.72(1)
+F6,4i,0,1/2,0.2974(4),0.58(1)

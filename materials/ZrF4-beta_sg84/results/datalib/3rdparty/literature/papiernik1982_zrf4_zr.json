@@ -1,0 +1,20 @@
+{
+ "id": "papiernik1982_zrf4_zr",
+ "reference": {
+  "authors": ["R.Papiernik", "D.Mercurio", "B.Frit"],
+  "title": "Structure du tetrafluorure de zirconium, ZrF4 alpha",
+  "publication": "Acta Crystallographica B38 (1982) 2347-2353",
+  "year": 1982,
+  "doi": "10.1107/S0567740882008760"
+ },
+ "origin": "Mean squared displacement (Ueq, Beq/(8 pi^2)) of Zr in tetragonal alpha-ZrF4, from the single crystal X-ray diffraction (Mo Ka, anisotropic refinement, R = 0.030) of Papiernik et al. 1982 at room temperature, taken as 293 K (as in COD 2108041), from Beq of Tableau 1 of the publication, with its esd.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.002913],
+   "msd_err_AA2": [0.000127]
+  }
+ ]
+}

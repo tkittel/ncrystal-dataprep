@@ -1,0 +1,91 @@
+NCMAT v8
+#
+# Zirconium tetrafluoride (alpha-ZrF4, tetragonal, SG-84 / P4_2/m)
+#
+# Despite the file name, this is the tetragonal alpha form. It is metastable
+# under usual conditions: the stable form is monoclinic beta-ZrF4, into
+# which it turns irreversibly when heated above about 780K [S].
+#
+# Structure converted from:
+#
+#    "Structure du tetrafluorure de zirconium, ZrF4 alpha"
+#    Papiernik, R., Mercurio, D. and Frit, B. [Acta Crystallographica B38,
+#    1982]
+#    DOI: https://dx.doi.org/10.1107/S0567740882008760
+#    Crystallography Open Database entry 2108041
+#    https://www.crystallography.net/cod/2108041.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-561384
+#
+# The VDOS curves and the shapes of the anisotropic displacements (uij) were
+# calculated with Phonopy[1] for 293K, from the PBEsol phonon calculation of
+# mp-561384 (1x1x2 supercell, no Born charges) in phonondb[2]. It is
+# unstable: 1.9% of the modes are imaginary (down to -4.2THz),
+# and are left out. Only the shapes of the uij are used, the magnitudes of
+# the displacements follow from the VDOS curves. At 293K these give mean
+# squared displacements of 0.0079Aa^2 (Zr) and 0.0123Aa^2 (F), while single
+# crystal X-ray diffraction at room temperature [S] gives Ueq of 0.0029Aa^2
+# (Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: phonondb, mp-561384,
+#     https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376
+#  [S]: The structure reference above.
+#
+@CELL
+  lengths 7.896 !! 7.724
+  angles 90 90 90
+@SPACEGROUP
+  84
+@ATOMSITES
+  F 0 1/2 .2974 uij 0.01016 0.00851 0.01734 0.001334 0 0
+  F .0391 .3355 0 uij 0.01005 0.01902 0.008233 0.003015 0 0
+  F .2038 .0635 .2134 uij 0.01062 0.01111 0.02212 0.002214 0.002101 0.004548
+  F .3274 .2922 0 uij 0.009989 0.01733 0.008362 0.001339 0 0
+  F .6943 .182 0 uij 0.02311 0.01293 0.007562 -0.003864 0 0
+  F .7122 .4406 .1931 uij 0.01449 0.0101 0.01365 -0.001783 -0.001302 0.002275
+  Zr .18264 .31935 .23077 uij 0.01003 0.01054 0.006155 0.001317 -0.001324 4.954e-05
+@DYNINFO
+  element F
+  fraction 4/5
+  type vdos
+  vdos_egrid 0.002 0.0805
+  vdos_density .020865 .023958 .026134 .032006 .032779 .04321 .037147 .046805
+     .061426 .074532 .070431 .08526 .094562 .10517 .10859 .09786 .10541 .12101
+     .12627 .12636 .14113 .20006 .28324 .42704 .52065 .611 .526 .40089 .43328
+     .38009 .29955 .38395 .4951 .55364 .61426 .6419 .53224 .56761 .62437 .67935
+     .59108 .68588 .66449 .65052 .726 .67548 .49599 .49539 .72363 .66776 .67756
+     .54621 .51263 .62229 .68024 .57682 .55305 .66478 .64279 .70877 .71798 .69658
+     .51263 .43031 .50371 .5578 .51649 .54413 .49926 .45438 .44755 .39554 .37236
+     .36285 .5682 .58484 .49034 .48856 .38871 .33254 .45765 .51263 .51352 .44131
+     .31768 .32987 .40267 .57207 .60267 .59108 .43952 .53046 .72452 .89004 .75483
+     .7896 .85706 .64963 .58098 .47697 .64903 .73046 .60178 .39554 .46478 .48529
+     .39911 .41367 .45587 .43834 .38663 .41516 .4419 .42199 .36404 .27819 .18137
+     .17935 .6104 1 .59346 .23046 .071025 .03899 .034324 .027947 .026342 .021165
+     .019468 .042318 .033967 .043834 .067043 .081991 .10024 .098039 .097801 .10746
+     .1036 .1014 .12749 .15016 .28434 .39465 .28455 .16449 .11952 .15334 .31055
+     .38306 .24253 .28767 .38425 .19756 .051828 .0020345 3.1768e-06 0
+@DYNINFO
+  element Zr
+  fraction 1/5
+  type vdos
+  vdos_egrid 0.002 0.08
+  vdos_density .14527 .15981 .17425 .21508 .21878 .27735 .24096 .30778 .39448
+     .46786 .44631 .54729 .60518 .68092 .68596 .59778 .61562 .7065 .71087 .67654
+     .70515 .66577 .55571 .53383 .58903 .66913 .65769 .49815 .44261 .40289 .36621
+     .39111 .45439 .46281 .46045 .35947 .35072 .44934 .45641 .49579 .47089 .61629
+     .67216 .70347 .87243 .81016 .5961 .55806 .85863 .88051 .92662 .73208 .69169
+     .86738 .96028 .77078 .74184 .87008 .92326 .95052 .96096 .97509 .74453 .61091
+     .71323 .84382 .7516 .79233 .79165 .76439 .79502 .72366 .60485 .5823 .96399 1
+     .86065 .87883 .57422 .38708 .56513 .60417 .67048 .61831 .49074 .44598 .5244
+     .58028 .5934 .60249 .41669 .40155 .45338 .49748 .58734 .85863 .76203 .67317
+     .56311 .33504 .32777 .39078 .35544 .25281 .30081 .30239 .27277 .29192 .29472
+     .24806 .19818 .2036 .20013 .17597 .14275 .10912 .069505 .063851 .18596 .35308
+     .27826 .12245 .030488 .013978 .011818 .0086772 .0076574 .0054056 .0054359
+     .023463 .013204 .010808 .019488 .028856 .039414 .035544 .032252 .03514
+     .034298 .037227 .043689 .045877 .081723 .11592 .081286 .04968 .028704 .029212
+     .039549 .046449 .027398 .037058 .048199 .026735 .0075261 .00029579 0

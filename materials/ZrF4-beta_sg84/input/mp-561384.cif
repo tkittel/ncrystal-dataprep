@@ -1,0 +1,49 @@
+# generated using pymatgen
+data_ZrF4
+_symmetry_space_group_name_H-M   P4_2/m
+_cell_length_a   7.906611340470325
+_cell_length_b   7.906611340470325
+_cell_length_c   7.728173800000000
+_cell_angle_alpha   90.000000000000000
+_cell_angle_beta   90.000000000000000
+_cell_angle_gamma   90.000000000000000
+_symmetry_Int_Tables_number   84
+_chemical_formula_structural   ZrF4
+_chemical_formula_sum   'Zr8 F32'
+_cell_volume   483.122943348756678
+_cell_formula_units_Z   8
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+  2  '-x, -y, -z'
+  3  '-y, x, z+1/2'
+  4  'y, -x, -z+1/2'
+  5  '-x, -y, z'
+  6  'x, y, -z'
+  7  'y, -x, z+1/2'
+  8  '-y, x, -z+1/2'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Zr  Zr0  8  0.182631600000000  0.680671320000000
+  0.269678470000000  1.0
+  F  F1  8  0.062597490000000  0.203095870000000  0.212318470000000
+  1.0
+  F  F2  8  0.288501130000000  0.440194580000000  0.307755480000000
+  1.0
+  F  F3  4  0.000000000000000  0.500000000000000  0.200954230000000
+  1.0
+  F  F4  4  0.037831560000000  0.664502280000000  0.500000000000000
+  1.0
+  F  F5  4  0.181603400000000  0.695509060000000  0.000000000000000
+  1.0
+  F  F6  4  0.291070380000000  0.328812470000000  0.000000000000000
+  1.0
+
+_[local]_ncrystal_mp_database_code mp-561384

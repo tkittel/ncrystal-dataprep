@@ -1,0 +1,19 @@
+{
+ "id": "westrum1965_zrf4",
+ "reference": {
+  "authors": ["E.F.Westrum,Jr."],
+  "title": "Zirconium Tetrafluoride - Heat Capacity and Thermodynamic Properties from 5 to 307 K",
+  "publication": "Journal of Chemical and Engineering Data 10 (1965) 140-142",
+  "year": 1965,
+  "doi": "10.1021/je60025a021"
+ },
+ "origin": "Heat capacity Cp of ZrF4 per mol of ZrF4, from 10 to 300 K, from the adiabatic calorimetry from 6 to 302 K of Westrum 1965 (smoothed values of Table II of the publication, converted from cal with 1 cal = 4.184 J). The sample was made at 973 K and sublimed, and the publication takes it as monoclinic: it is beta-ZrF4, the stable form, not tetragonal alpha-ZrF4. Probable error of Cp about 0.1% above 35 K, 2% near 10 K, and of the entropy below 0.1% above 100 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15, 300.0],
+   "cp_J_per_K_mol": [0.092, 0.4393, 1.1799, 2.3472, 3.8786, 5.7572, 7.8994, 10.2424, 12.803, 18.3217, 24.1919, 30.2294, 36.2962, 42.091, 47.6976, 53.0531, 58.1158, 62.8855, 67.2787, 71.379, 75.1028, 78.45, 81.6298, 84.5586, 87.2364, 89.6631, 91.9643, 94.0982, 96.0646, 97.8638, 99.5792, 101.1273, 102.5917, 103.7214, 103.9724]
+  }
+ ]
+}

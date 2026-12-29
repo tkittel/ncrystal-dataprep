@@ -1,0 +1,9 @@
+stdlib = [ "ZrF4-beta_sg84.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 76
+changelog = """ZrF4-beta_sg84.ncmat: header corrected (the file holds the \
+tetragonal alpha form, metastable, turning into monoclinic beta-ZrF4 above \
+about 780K, not beta-ZrF4 from 773 to 1180K), full reference, dead phonondb \
+address replaced, OCLIMAX reference fixed, note that the VDOS curves are \
+much too soft. Data unchanged."""

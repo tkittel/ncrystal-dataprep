@@ -1,0 +1,98 @@
+{
+ "ZrF4-beta_sg84.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2108041.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Papiernik et al. 1982, used",
+  "origin": "Crystallography Open Database entry 2108041",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2108041.html"
+ },
+ "exfor_21660016.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "free-atom scattering cross section of F, from MgF2",
+  "origin": "EXFOR subentry 21660016",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/216/21660.json"
+ },
+ "janaf_F-144.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline ZrF4, per mol of ZrF4 (Westrum 1965 below 300 K, monoclinic beta-ZrF4)",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/F-144.txt"
+ },
+ "mp-1194272_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy, PBE), monoclinic beta-ZrF4, compared with the calorimetry of Westrum 1965",
+  "origin": "Materials Project phonons of mp-1194272",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1194272"
+ },
+ "mp-1194272_nac.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "Born effective charges and dielectric tensor of the pheasy phonons",
+  "origin": "Materials Project phonons of mp-1194272",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1194272"
+ },
+ "mp-561384.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-561384",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-561384"
+ },
+ "mp-561384_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy, PBE), at its relaxed cell, VDOS and uij of the proposed data file",
+  "origin": "Materials Project phonons of mp-561384",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-561384"
+ },
+ "mp-561384_nac.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "Born effective charges and dielectric tensor of the pheasy phonons",
+  "origin": "Materials Project phonons of mp-561384",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-561384"
+ },
+ "papiernik1982_table1.csv": {
+  "doi": "10.1107/S0567740882008760",
+  "note": "values transcribed from the table",
+  "origin": "R. Papiernik, D. Mercurio and B. Frit, Acta Cryst. B38 (1982) 2347",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567740882008760"
+ },
+ "phonondb_mp-561384_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376",
+  "note": "compared, 1x1x2 supercell, unstable",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-561384",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376"
+ },
+ "westrum1965_table2.csv": {
+  "doi": "10.1021/je60025a021",
+  "note": "values transcribed from the table",
+  "origin": "E. F. Westrum, Jr., J. Chem. Eng. Data 10 (1965) 140",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/je60025a021"
+ }
+}
