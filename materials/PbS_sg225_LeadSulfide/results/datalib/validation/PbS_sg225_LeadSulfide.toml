@@ -1,0 +1,141 @@
+summary = """
+Lead sulfide (galena, rock salt structure), stable up to the melting point at 1386.5K. The lattice parameter is that of the NBS powder pattern, a=5.9362Aa at 26C. Both sites are cubic (isotropic displacements). The VDOS curves come from a shell model fitted to the phonon frequencies of PbS measured at 296K by inelastic neutron scattering (Elcombe 1967, rms deviation 6.8%).
+
+Their mean squared displacements at 120 to 298K are 2 to 7% (Pb) and 9 to 14% (S) below the Debye-Waller factors measured by single crystal X-ray diffraction (Noda et al. 1987). The harmonic heat capacity is 1% below the calorimetry of Eastman and Rodebush (1918) from 64 to 283K, and within 2% of NIST-JANAF from 100 to 298K. Two DFT phonon calculations (phonondb and Materials Project) have imaginary modes, and give displacements 15 to 21% below the measured ones for Pb or S. No measured total cross sections were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of PbS_sg225_LeadSulfide.ncmat against the calorimetry of Eastman
+# and Rodebush and NIST-JANAF, the measured Debye-Waller factors and the
+# phonon frequencies of Elcombe.
+
+[[datafile]]
+file = "PbS_sg225_LeadSulfide_phonondb.ncmat"
+label = "phonondb mp-21276 (PBEsol)"
+reason = "VDOS from phonopy on phonondb mp-21276 (PBEsol, with the LO-TO splitting from its Born charges, at its relaxed cell a = 5.8677 Aa), whose transverse optic branch near the zone centre and lowest branch at X are imaginary (left out). Mean squared displacements -19.4% to -15.1% (Pb) and -7.3% to -0.9% (S) from Noda et al. 1987 at 120 to 298 K. Phonon frequencies off by -8.5% on average (rms 47.3%) from those measured by Elcombe 1967. Harmonic Cv -3.1% (below 100 K) and -1.7% (above 100 K) from the Cp of Eastman and Rodebush 1918, and -1.2%, -2.1% and -2.2% from the Cp of NIST-JANAF at 100, 200 and 298.15 K."
+extra = true
+
+[[datafile]]
+file = "PbS_sg225_LeadSulfide_mp.ncmat"
+label = "Materials Project mp-21276 (r2SCAN)"
+reason = "VDOS from phonopy on the force constants of the Materials Project for mp-21276 (r2SCAN, without LO-TO splitting), whose relaxed cell is slightly distorted from rock salt. Mean squared displacements -13.0% to -8.4% (Pb) and -20.8% to -16.3% (S) from Noda et al. 1987 at 120 to 298 K. Phonon frequencies off by +4.8% on average (rms 24.6%) from those measured by Elcombe 1967. Harmonic Cv -4.9% (below 100 K) and -2.4% (above 100 K) from the Cp of Eastman and Rodebush 1918, and -2.6%, -2.5% and -2.4% from the Cp of NIST-JANAF at 100, 200 and 298.15 K."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Calorimetry of Eastman and Rodebush 1918 (natural galena, 64 to 283 K, error thought not to exceed 1%) and NIST-JANAF table Pb-008 (from 100 K). The harmonic Cv of the shell model is -0.9% (below 100 K) and -1.0% (above 100 K) from the Cp of Eastman and Rodebush, and +0.2%, -1.7% and -2.0% from NIST-JANAF at 100, 200 and 298.15 K. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity, Cp - Cv alone is about 0.4% at room temperature)."
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "eastman1918_pbs"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_pb008_pbs"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy implies phonon energies which differ from those of the shell model by +3.2%, +2.8% and +2.0% at 100, 200 and 298.15 K, positive where the curves have the lower phonon energies. The entropy at 100 K depends on the heat capacity below 100 K, where NIST-JANAF rests on calorimetry from 20 K."
+xmin = 5
+xmax = 1300
+
+[[plot.data]]
+literature = "janaf_pb008_pbs_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Pb"
+cfg = [""]
+comment = "Debye-Waller factors of Pb in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.283(3) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.1(1) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -6.6% to -1.6% from Noda et al. 1987."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "noda1987_pbs_pb"
+element = "Pb"
+
+[[plot.data]]
+literature = "noda1983_pbs_pb"
+element = "Pb"
+
+[[plot.data]]
+literature = "noda1987_neutron_pbs_pb"
+element = "Pb"
+
+[[plot.data]]
+literature = "butt1993_pbs_pb"
+element = "Pb"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of S"
+cfg = [""]
+comment = "Debye-Waller factors of S in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.247(11) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.0(3) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -14.3% to -8.9% from Noda et al. 1987."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "noda1987_pbs_s"
+element = "S"
+
+[[plot.data]]
+literature = "noda1983_pbs_s"
+element = "S"
+
+[[plot.data]]
+literature = "noda1987_neutron_pbs_s"
+element = "S"
+
+[[plot.data]]
+literature = "butt1993_pbs_s"
+element = "S"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Phonon frequencies of PbS measured at 296 K by inelastic neutron scattering on a natural single crystal (Elcombe 1967, Table 1, the transverse modes along [zz0] polarised along [001]), with the longitudinal optic frequency near the zone centre both as observed (lowered by the screening of the free carriers of the crystal) and as estimated without free carriers, against the branches of the shell model fitted to these frequencies, from which the VDOS was calculated, and on request those of phonondb mp-21276 and of the Materials Project (imaginary frequencies drawn as negative). Over all measured modes the shell model is off by +0.4% on average (rms 6.8%), phonondb by -8.5% on average (rms 47.3%) and the Materials Project by +4.8% on average (rms 24.6%)."
+
+[[plot.data]]
+literature = "elcombe1967_pbs"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_shellmodel_pbs"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_cfg = ""
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O), for the DFT calculations (which have imaginary modes) the one in which Pb moves more acoustic."
+
+[[plot.data]]
+literature = "togo_phonondb_mp21276_pbs"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_datafile = "PbS_sg225_LeadSulfide_phonondb.ncmat"
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O), for the DFT calculations (which have imaginary modes) the one in which Pb moves more acoustic."
+extra = true
+
+[[plot.data]]
+literature = "materialsproject_mp21276_pbs"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_datafile = "PbS_sg225_LeadSulfide_mp.ncmat"
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O), for the DFT calculations (which have imaginary modes) the one in which Pb moves more acoustic."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of PbS was found. The measured phonon frequencies are in the plot of the phonon dispersion."

@@ -1,0 +1,91 @@
+NCMAT v8
+#
+# Lead sulfide (PbS, galena, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1386K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008694
+#    https://www.crystallography.net/cod/9008694.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=5.9362Aa at
+# 26C, H. E. Swanson and R. K. Fuyat, NBS Circular 539, vol. II, 1953).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/5000087.html
+#    https://www.crystallography.net/cod/9000001.html
+#    https://www.crystallography.net/cod/9013400.html
+#    https://www.crystallography.net/cod/9013401.html
+#    https://www.crystallography.net/cod/9013402.html
+#    https://www.crystallography.net/cod/9013403.html
+#
+# The Materials Project entry of PbS is relaxed to a cell slightly distorted
+# from rock salt (space group Pnma at a tolerance of 0.01Aa, Fm-3m only at
+# 0.1Aa, a=5.976Aa from its volume):
+#
+#    https://www.materialsproject.org/materials/mp-21276
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-21276 in phonondb [2], with the LO-TO splitting from its
+# Born charges, at its relaxed cell (a=5.8677Aa). This calculation has
+# imaginary modes (the transverse optic branch near the zone centre and the
+# lowest branch at X, 0.9% of all modes), which are left out. Their
+# mean squared displacements at 293K are 0.0136Aa^2 (Pb) and
+# 0.0151Aa^2 (S).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for PbS (mp-21276):
+#     https://mdr.nims.go.jp/datasets/6c97c259-6390-4865-a396-bdeca24bee2e
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.9362
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pb 0 0 0
+  S 1/2 1/2 1/2
+@DYNINFO
+  element Pb
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.03005045045045
+  vdos_density .011755 .014974 .018912 .023687 .029269 .036272 .044923 .055881
+     .070608 .10101 .1578 .1903 .21627 .24717 .28424 .33059 .39073 .47745 .62801 1
+     .87436 .21462 .061751 .047353 .046982 .0524 .059279 .069557 .084449 .10414
+     .11561 .12678 .14587 .17499 .17032 .16711 .16927 .17289 .17738 .18051 .15118
+     .10744 .085623 .069928 .056045 .042163 .024552 .0064346 .0037611 .0044243
+     .0053574 .005586 .0057322 .0060927 .0069228 .0068404 .0051473 .0041607
+     .0035551 .0030855 .002725 .0024078 .0021565 .0019248 .0017296 .00156 .0014004
+     .0012709 .0011415 .0010395 .00094089 .00085376 .00077817 .00070154 .00064428
+     .00057858 .00053471 .00048218 .00044758 .000407 .00037899 .00034974 .00032873
+     .00030669 .00029475 .00027683 .00027394 .00026076 .00026344 .00025747
+     .00025994 .00026777 .00027415 .00028692 .00030237 .00031926 .00033965
+     .00036498 .0003965 .00043666 .00048816 .00055489 .00064284 .0007621 .00093038
+     .0011833 .0016103 .0029763 .010587 .0096354 .0012338 1.3775e-05 0
+@DYNINFO
+  element S
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.03005045045045
+  vdos_density .0079181 .0095285 .012331 .015338 .015347 .017847 .017998 .025302
+     .027705 .036343 .050525 .058007 .058657 .06 .059573 .058488 .056788 .057206
+     .058461 .056699 .059084 .052536 .047304 .05129 .048754 .060979 .059902
+     .063657 .06855 .072447 .080463 .08387 .090214 .099377 .10641 .10427 .1097
+     .11637 .12331 .12456 .13799 .15641 .17286 .19911 .21717 .24181 .27367 .304
+     .35027 .4097 .49226 .53665 .58799 .66477 .79769 .82447 .6855 .6113 .57304
+     .54671 .52731 .51335 .50205 .49351 .48683 .48212 .47865 .47562 .47349 .47429
+     .47349 .47589 .47883 .48007 .48461 .48719 .49351 .49724 .50605 .51228 .52242
+     .53221 .54431 .55658 .57331 .58852 .6113 .63203 .62295 .53212 .46432 .38665
+     .31041 .35525 .4339 .43968 .41824 .39048 .36521 .34715 .33728 .3347 .33861
+     .34902 .36681 .39511 .44199 .55605 1 .75231 .10044 .001371 0

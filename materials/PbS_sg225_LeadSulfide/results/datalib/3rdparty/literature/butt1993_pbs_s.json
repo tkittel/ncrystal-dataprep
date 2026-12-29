@@ -1,0 +1,20 @@
+{
+ "id": "butt1993_pbs_s",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "M.Nasir Khan"],
+  "title": "Compilation of temperature factors of cubic compounds",
+  "publication": "Acta Crystallographica A49 (1993) 171-174",
+  "year": 1993,
+  "doi": "10.1107/S0108767392006974"
+ },
+ "origin": "Recommended temperature factor B of S in PbS at room temperature (293 K), from X-ray powder diffraction (Table 1 of the publication, from Nagaiah and Sirdeshmukh 1984 and Sirdeshmukh and Subhadra 1972).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.78],
+   "b_err_AA2": [0.03]
+  }
+ ]
+}

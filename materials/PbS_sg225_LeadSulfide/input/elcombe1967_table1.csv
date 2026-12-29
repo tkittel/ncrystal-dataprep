@@ -1,0 +1,73 @@
+# Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210, Table 1 (p. 212): phonon
+# frequencies (1e12 c/s = THz) of a natural single crystal of PbS (galena)
+# at 296 K, measured by inelastic neutron scattering (triple-axis, C-5, NRU
+# reactor, Chalk River), with the uncertainties as printed. Wave vector
+# (zeta_x, zeta_y, zeta_z) in units of 2 pi/a. Rows: one per printed value,
+# direction 00z, zz0 or zzz (Gamma: 000), zeta the largest coordinate.
+# mark: * corrected for instrumental resolution, + (printed as a dagger)
+# estimated frequency in the absence of free carriers (the second LO value
+# printed at Gamma and at (0.1,0.1,0.1), the first being the observed one).
+# The crystal was mounted with a (110) plane as scattering plane (text,
+# p. 211), so the transverse modes along [zz0] are those polarised along
+# [001], in that plane.
+direction,zeta,branch,frequency_THz,err_THz,mark
+000,0,TO,1.95,0.15,*
+000,0,LO,6.15,0.15,
+000,0,LO,6.70,0.25,+
+00z,0.2,TA,0.50,0.02,
+00z,0.2,LA,1.18,0.04,
+00z,0.2,TO,2.51,0.08,
+00z,0.2,LO,6.73,0.13,
+00z,0.4,TA,0.83,0.02,
+00z,0.4,LA,2.03,0.04,
+00z,0.4,TO,2.76,0.05,
+00z,0.4,LO,6.80,0.14,
+00z,0.6,TA,1.08,0.03,
+00z,0.6,LA,2.23,0.05,
+00z,0.6,TO,2.72,0.10,
+00z,0.6,LO,6.39,0.20,
+00z,0.8,TA,1.17,0.03,
+00z,0.8,LA,1.94,0.04,
+00z,0.8,TO,2.70,0.10,
+00z,0.8,LO,4.32,0.10,
+00z,1,TA,1.20,0.03,
+00z,1,LA,1.64,0.04,
+00z,1,TO,2.65,0.10,
+00z,1,LO,2.77,0.05,
+zz0,0.2,TA,0.66,0.02,
+zz0,0.2,LA,1.54,0.03,
+zz0,0.2,TO,2.63,0.06,
+zz0,0.2,LO,7.04,0.20,
+zz0,0.4,TA,1.17,0.03,
+zz0,0.4,LA,2.56,0.10,
+zz0,0.4,TO,2.99,0.10,
+zz0,0.4,LO,6.89,0.16,
+zz0,0.6,TA,1.52,0.03,
+zz0,0.6,LA,2.58,0.05,
+zz0,0.6,TO,2.78,0.08,
+zz0,0.6,LO,6.56,0.20,
+zz0,0.8,TA,1.65,0.04,
+zz0,0.8,LA,1.80,0.04,
+zz0,0.8,TO,2.81,0.09,
+zz0,0.8,LO,5.42,0.12,
+zzz,0.1,TA,0.46,0.03,
+zzz,0.1,LA,0.94,0.03,
+zzz,0.1,TO,2.71,0.15,
+zzz,0.1,LO,6.63,0.25,
+zzz,0.1,LO,6.68,0.25,+
+zzz,0.2,TA,0.91,0.02,
+zzz,0.2,LA,1.80,0.03,
+zzz,0.2,TO,4.07,0.15,
+zzz,0.2,LO,6.90,0.17,
+zzz,0.3,TA,1.21,0.02,
+zzz,0.3,LA,2.48,0.10,
+zzz,0.3,TO,5.20,0.15,
+zzz,0.3,LO,7.29,0.20,
+zzz,0.4,TA,1.41,0.03,
+zzz,0.4,LA,2.89,0.05,
+zzz,0.4,TO,5.55,0.20,
+zzz,0.4,LO,7.28,0.15,
+zzz,0.5,TA,1.48,0.03,
+zzz,0.5,LA,3.05,0.10,
+zzz,0.5,TO,5.82,0.17,
+zzz,0.5,LO,7.13,0.15,

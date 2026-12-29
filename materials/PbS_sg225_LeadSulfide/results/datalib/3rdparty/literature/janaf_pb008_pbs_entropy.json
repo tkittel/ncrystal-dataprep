@@ -1,0 +1,20 @@
+{
+ "id": "janaf_pb008_pbs_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Pb-008 (lead sulfide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline PbS per mol of PbS, from 100 to 1300 K, from table Pb-008 of NIST-JANAF (melting point 1386.5 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0],
+   "s_J_per_K_mol": [41.296, 71.92, 91.343, 91.649, 106.008, 117.375, 126.839, 134.988, 142.176, 148.627, 154.498, 159.9, 164.912, 169.599]
+  }
+ ]
+}

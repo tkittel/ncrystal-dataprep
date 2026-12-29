@@ -1,0 +1,20 @@
+{
+ "id": "noda1987_neutron_pbs_pb",
+ "reference": {
+  "authors": ["Y.Noda", "K.Masumoto", "S.Ohba", "Y.Saito", "K.Toriumi", "Y.Iwata", "I.Shibuya"],
+  "title": "Temperature dependence of atomic thermal parameters of lead chalcogenides, PbS, PbSe and PbTe",
+  "publication": "Acta Crystallographica C43 (1987) 1443-1445",
+  "year": 1987,
+  "doi": "10.1107/S0108270187091509"
+ },
+ "origin": "Isotropic temperature factor B of Pb in PbS at room temperature (taken as 293 K) from neutron powder diffraction (Rietveld refinement of 18 reflections, R = 0.094), in the text of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [1.1],
+   "b_err_AA2": [0.1]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "noda1983_pbs_s",
+ "reference": {
+  "authors": ["Y.Noda", "K.Masumoto", "S.Ohba", "Y.Saito", "K.Toriumi", "Y.Iwata", "I.Shibuya"],
+  "title": "Temperature dependence of atomic thermal parameters of lead chalcogenides, PbS, PbSe and PbTe",
+  "publication": "Acta Crystallographica C43 (1987) 1443-1445",
+  "year": 1987,
+  "doi": "10.1107/S0108270187091509"
+ },
+ "origin": "Isotropic temperature factor B of S in PbS at 293 K from single crystal X-ray diffraction with Ag Kalpha by Noda, Ohba, Sato and Saito (1983), as listed in Table 1 of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [1.247],
+   "b_err_AA2": [0.011]
+  }
+ ]
+}

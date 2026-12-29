@@ -1,0 +1,16 @@
+# Noda et al., Acta Cryst. C 43 (1987) 1443, Table 1 (p. 1444), PbS columns:
+# isotropic thermal parameters B (Aa^2) of Pb and S from single crystal X-ray
+# diffraction (Mo Kalpha, corrected for absorption and thermal diffuse
+# scattering, isotropic extinction refined), with the uncertainties as
+# printed. The row at 293 K is marked in the table as the result of Noda,
+# Ohba, Sato and Saito 1983 (Ag Kalpha), not of this work (source 1983).
+# Not in the table: B_Pb = 1.1(1), B_S = 1.0(3) Aa^2 from neutron powder
+# diffraction at room temperature (Rietveld, 18 reflections, R = 0.094,
+# text of p. 1444).
+T_K,B_Pb,err_Pb,B_S,err_S,source
+120,0.54,0.02,0.58,0.04,1987
+150,0.69,0.02,0.71,0.04,1987
+200,0.88,0.02,0.89,0.05,1987
+250,1.08,0.02,1.04,0.05,1987
+298,1.29,0.02,1.23,0.04,1987
+293,1.283,0.003,1.247,0.011,1983

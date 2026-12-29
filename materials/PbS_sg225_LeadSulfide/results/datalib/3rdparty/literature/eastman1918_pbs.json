@@ -1,0 +1,20 @@
+{
+ "id": "eastman1918_pbs",
+ "reference": {
+  "authors": ["E.D.Eastman", "W.H.Rodebush"],
+  "title": "The specific heats at low temperatures of sodium, potassium, magnesium and calcium metals, and of lead sulfide",
+  "publication": "Journal of the American Chemical Society 40 (1918) 489",
+  "year": 1918,
+  "doi": "10.1021/ja02236a005"
+ },
+ "origin": "Heat capacity Cp of lead sulfide (natural galena, small cubes, 1.316 mol) per mol of PbS from 64 to 283 K, measured with a vacuum calorimeter, Table VI of the publication in the printed order (converted from calories with 1 J = 0.2391 cal, as used there), with an error of 1%, which the authors think it does not exceed.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [63.8, 66.6, 70.0, 73.1, 75.9, 78.8, 81.7, 84.6, 87.4, 90.1, 96.9, 100.0, 105.3, 109.2, 111.8, 114.3, 121.9, 124.2, 131.3, 133.6, 142.3, 149.1, 155.0, 161.7, 168.4, 175.3, 180.0, 182.3, 196.6, 196.7, 197.6, 198.7, 235.0, 237.0, 280.7, 282.7],
+   "cp_J_per_K_mol": [32.2459, 33.2915, 33.8352, 34.8808, 35.1317, 36.0937, 36.8047, 37.1393, 37.9339, 38.143, 39.5232, 40.1087, 40.4852, 40.5688, 41.1543, 41.3216, 41.7399, 42.2417, 43.2037, 43.2455, 44.5002, 44.3747, 45.5876, 45.3367, 45.7967, 47.0096, 46.5496, 46.7169, 47.6788, 48.097, 47.8879, 48.0134, 49.3517, 49.6027, 50.23, 50.8574],
+   "cp_err_J_per_K_mol": [0.3225, 0.3329, 0.3384, 0.3488, 0.3513, 0.3609, 0.368, 0.3714, 0.3793, 0.3814, 0.3952, 0.4011, 0.4049, 0.4057, 0.4115, 0.4132, 0.4174, 0.4224, 0.432, 0.4325, 0.445, 0.4437, 0.4559, 0.4534, 0.458, 0.4701, 0.4655, 0.4672, 0.4768, 0.481, 0.4789, 0.4801, 0.4935, 0.496, 0.5023, 0.5086]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+stdlib = [ "PbS_sg225_LeadSulfide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]
