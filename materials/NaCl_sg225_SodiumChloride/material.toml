@@ -1,0 +1,3 @@
+stdlib = [ "NaCl_sg225_SodiumChloride.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

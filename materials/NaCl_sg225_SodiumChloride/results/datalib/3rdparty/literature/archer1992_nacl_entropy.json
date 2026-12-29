@@ -1,0 +1,20 @@
+{
+ "id": "archer1992_nacl_entropy",
+ "reference": {
+  "authors": ["D.G.Archer"],
+  "title": "Thermodynamic properties of the NaCl+H2O system. I. Thermodynamic properties of NaCl(cr)",
+  "publication": "Journal of Physical and Chemical Reference Data 21 (1992) 1-21",
+  "year": 1992,
+  "doi": "10.1063/1.555913"
+ },
+ "origin": "Entropy of crystalline NaCl per mol of NaCl from 20 K to the melting point (1073.8 K), Table 4 of the publication: values of a spline fitted to the measured heat capacities and enthalpy increments of many studies, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15, 300.0, 320.0, 340.0, 360.0, 380.0, 400.0, 420.0, 440.0, 460.0, 480.0, 500.0, 520.0, 540.0, 560.0, 580.0, 600.0, 620.0, 640.0, 660.0, 680.0, 700.0, 720.0, 740.0, 760.0, 780.0, 800.0, 820.0, 840.0, 860.0, 880.0, 900.0, 920.0, 940.0, 960.0, 980.0, 1000.0, 1020.0, 1040.0, 1060.0, 1073.8],
+   "s_J_per_K_mol": [0.39, 3.49, 9.55, 16.73, 23.89, 30.65, 36.91, 42.67, 47.97, 52.85, 57.36, 61.55, 65.46, 69.13, 72.27, 72.58, 75.83, 78.91, 81.84, 84.63, 87.3, 89.86, 92.31, 94.66, 96.94, 99.13, 101.25, 103.3, 105.29, 107.22, 109.09, 110.92, 112.69, 114.42, 116.11, 117.76, 119.38, 120.96, 122.51, 124.03, 125.53, 127.0, 128.45, 129.88, 131.29, 132.68, 134.06, 135.42, 136.77, 138.11, 139.44, 140.75, 142.06, 143.36, 144.25]
+  }
+ ]
+}

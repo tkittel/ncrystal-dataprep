@@ -1,0 +1,13 @@
+# Raunio, Almqvist and Stedman 1969, Table II (p. 1499): frequencies of
+# zone boundary phonons (and Gamma) of NaCl measured in that work
+# (1e13 rad/s) at 300 K and 80 K, with errors (columns "This expt.").
+q,branch,omega_300K,err_300K,omega_80K,err_80K
+1 0 0,LO,3.51,0.015,3.62,0.015
+1 0 0,TO,3.26,0.01,3.39,0.01
+1 0 0,LA,2.69,0.015,2.67,0.015
+1 0 0,TA,1.61,0.01,1.64,0.01
+0.5 0.5 0.5,TO,2.59,0.015,2.68,0.015
+0.5 0.5 0.5,LA,3.25,0.015,3.36,0.01
+0.5 0.5 0.5,TA,2.19,0.01,2.27,0.01
+0 0 0,LO,,,4.98,0.05
+0 0 0,TO,,,3.25,0.02

@@ -1,0 +1,20 @@
+{
+ "id": "archer1992_nacl",
+ "reference": {
+  "authors": ["D.G.Archer"],
+  "title": "Thermodynamic properties of the NaCl+H2O system. I. Thermodynamic properties of NaCl(cr)",
+  "publication": "Journal of Physical and Chemical Reference Data 21 (1992) 1-21",
+  "year": 1992,
+  "doi": "10.1063/1.555913"
+ },
+ "origin": "Heat capacity of crystalline NaCl per mol of NaCl from 20 K to the melting point (1073.8 K), Table 4 of the publication: values of a spline fitted to the measured heat capacities and enthalpy increments of many studies, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15, 300.0, 320.0, 340.0, 360.0, 380.0, 400.0, 420.0, 440.0, 460.0, 480.0, 500.0, 520.0, 540.0, 560.0, 580.0, 600.0, 620.0, 640.0, 660.0, 680.0, 700.0, 720.0, 740.0, 760.0, 780.0, 800.0, 820.0, 840.0, 860.0, 880.0, 900.0, 920.0, 940.0, 960.0, 980.0, 1000.0, 1020.0, 1040.0, 1060.0, 1073.8],
+   "cp_J_per_K_mol": [1.31, 9.75, 20.69, 29.14, 34.91, 39.08, 42.07, 44.2, 45.74, 46.89, 47.78, 48.52, 49.16, 49.71, 50.16, 50.21, 50.65, 51.06, 51.45, 51.82, 52.17, 52.52, 52.87, 53.21, 53.55, 53.88, 54.2, 54.52, 54.83, 55.14, 55.45, 55.76, 56.09, 56.42, 56.77, 57.14, 57.53, 57.95, 58.39, 58.85, 59.35, 59.88, 60.45, 61.04, 61.67, 62.33, 63.01, 63.73, 64.48, 65.25, 66.06, 66.89, 67.76, 68.65, 69.29]
+  }
+ ]
+}

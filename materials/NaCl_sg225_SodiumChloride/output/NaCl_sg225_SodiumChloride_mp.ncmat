@@ -1,0 +1,70 @@
+NCMAT v8
+#
+# Sodium chloride (NaCl, halite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1073.8K.
+#
+# Structure converted from:
+#
+#    "Halite-sylvite thermoelasticity"
+#    Walker, D., Verma, P. K., Cranswick, L. M. D., Jones, R. L., Clark, S.
+#    M. and Buhre, S. [American Mineralogist 89, 2004]
+#    DOI: https://dx.doi.org/10.2138/am-2004-0124
+#    Crystallography Open Database entry 9003308
+#    https://www.crystallography.net/cod/9003308.html
+#
+# That entry has a=5.6401Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008678.html
+#    https://www.crystallography.net/cod/9006374.html
+#    https://www.crystallography.net/cod/7132177.html
+#    https://www.materialsproject.org/materials/mp-22862
+#
+# The VDOS curves were calculated with Phonopy[1] from the force constants of
+# the Materials Project entry mp-22862 [2] (DFT, calculated with pheasy,
+# without Born charges, so without the LO-TO splitting), at its relaxed cell
+# (a=5.6057Aa). Their mean squared displacements at 293K are
+# 0.0206Aa^2 (Na) and 0.0179Aa^2 (Cl).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, phonons of mp-22862:
+#     https://www.materialsproject.org/materials/mp-22862
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.6401
+@SPACEGROUP
+  225
+@ATOMSITES
+  Cl 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element Cl
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.032
+  vdos_density .0066215 .010471 .015348 .021375 .028653 .037345 .047608 .059623
+     .073578 .089727 .10838 .12994 .15518 .18512 .22194 .27119 .35254 .43804 .4791
+     .51902 .56384 .61535 .6791 .7791 .83023 .98023 .74906 .46704 .38701 .5354
+     .721 .60763 .42269 .43503 .48107 .55179 .57467 .62137 .84087 1 .91412 .63776
+     .23051 .071262 .058785 .059444 .062486 .068512 .076789 .080678 .083249
+     .084972 .085847 .078616 .057797 .042232 .028286 .010885 .00060527 1.4087e-06
+     0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.032
+  vdos_density .0033752 .0053117 .0077429 .010725 .01429 .01852 .023483 .029275
+     .036001 .043804 .052877 .063483 .076009 .091106 .11001 .13587 .17997 .22436
+     .23984 .25239 .26487 .27653 .28625 .29432 .25419 .25433 .23543 .18146 .18019
+     .32369 .65082 .57631 .371 .40501 .44447 .58356 .6796 .66614 .80344 .93871 1
+     .86697 .41644 .24118 .21166 .20015 .19492 .19589 .20142 .20157 .19178 .17347
+     .163 .14402 .10546 .076607 .050867 .019454 .0010792 2.509e-06 0

@@ -1,0 +1,21 @@
+# Raunio and Rolandson 1970, Table I (p. 2100), NaCl columns: shell
+# model parameters of models 1, 2 and 3 with their errors, as printed (the
+# erratum, Phys. Rev. B 6 (1972) 2511, exchanges A11 with A22 and B11 with
+# B22: applied in shellmodel.py). Force constants in e^2/2v (v = 2 r0^3),
+# Z, d1, d2 in e, alpha1, alpha2 in 1e-24 cm^3, r0 in Aa (given for model
+# 1 only), SE in 1e13 rad/s. Empty: not in the model.
+parameter,model1,model1_err,model2,model2_err,model3,model3_err
+A12,9.75,0.47,9.77,0.49,11.86,0.49
+A11,0.56,0.15,0.56,0.17,,
+B11,0.012,0.024,-0.006,0.04,,
+A22,,,-0.006,0.15,-0.058,0.18
+B22,,,0.004,0.04,0.009,0.033
+B'',0.066,0.028,0.055,0.032,0.029,0.034
+Z,0.89,0.03,0.89,0.03,1.03,0.03
+alpha1,0.29,0.34,0.18,0.32,0.83,0.13
+alpha2,2.33,0.13,2.35,0.13,2.81,0.13
+d1,-0.030,0.032,-0.031,0.035,-0.015,0.016
+d2,0.124,0.014,0.131,0.029,0.192,0.035
+r0,2.80,,,,,
+SE,0.035,,0.034,,0.039,
+chi2,3.00,,2.69,,5.20,

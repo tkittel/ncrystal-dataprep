@@ -1,0 +1,20 @@
+{
+ "id": "mettler2023_nacl_na",
+ "reference": {
+  "authors": ["M.Mettler", "A.Dewandre", "N.Tumanov", "J.Wouters", "J.Septavaux"],
+  "title": "Single crystal formation in core-shell capsules",
+  "publication": "Chemical Communications 59 (2023) 12739-12742",
+  "year": 2023,
+  "doi": "10.1039/D3CC03727D"
+ },
+ "origin": "Mean squared displacement Uiso of Na in NaCl at 295 K from a refinement of X-ray diffraction data (Mo Ka, extinction refined, R = 0.010) on a single crystal grown in a capsule, as given in its CIF file (COD 7132177).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.0231],
+   "msd_err_AA2": [0.0005]
+  }
+ ]
+}

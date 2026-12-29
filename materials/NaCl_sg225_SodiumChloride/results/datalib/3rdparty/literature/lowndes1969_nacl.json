@@ -1,0 +1,33 @@
+{
+ "id": "lowndes1969_nacl",
+ "reference": {
+  "authors": ["R.P.Lowndes", "D.H.Martin"],
+  "title": "Dielectric dispersion and the structures of ionic lattices",
+  "publication": "Proceedings of the Royal Society of London A 308 (1969) 473-496",
+  "year": 1969,
+  "doi": "10.1098/rspa.1969.0021"
+ },
+ "origin": "Frequency of the transverse optical mode of NaCl at the zone centre from the transmission minimum of thin films (infrared, Table 3 of the publication, uncertainty about 0.5%), at 2 K and 290 K.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 2.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "wavenumber_invcm": [178.0],
+   "wavenumber_err_invcm": [0.9],
+   "method": "IR"
+  },
+  {
+   "temperature_K": 290.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "wavenumber_invcm": [164.0],
+   "wavenumber_err_invcm": [0.8],
+   "method": "IR"
+  }
+ ]
+}

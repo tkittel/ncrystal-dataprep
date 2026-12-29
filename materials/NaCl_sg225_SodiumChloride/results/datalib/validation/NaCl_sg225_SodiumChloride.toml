@@ -1,0 +1,162 @@
+summary = """
+Sodium chloride (halite, rock salt structure), stable up to the melting point at 1073.8K. The lattice parameter is a=5.6401Aa at 25C (Walker et al. 2004). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated from the PBEsol phonons of phonondb (mp-22862), with the splitting of the longitudinal and transverse optical modes.
+
+At 293K their mean squared displacements are +1% (Na) and +4% (Cl) from the values recommended by Butt et al. (1993), and their entropy at 298.15K -0.1% from the evaluation of Archer (1992). Their phonons are 6% too soft in the transverse acoustic branches measured at 80K, so below 20K their heat capacity is +19% to +29% from the measured one. The shell model of Raunio and Rolandson (1970), fitted to the phonons at 80K, gives -7% to +3% there, but displacements at 293K -9% and -6% from Butt et al.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of NaCl_sg225_SodiumChloride.ncmat against the heat
+# capacity measured from 3 K, the heat capacity and entropy evaluated by
+# Archer 1992, the displacements of Na and Cl from diffraction, the measured
+# phonon dispersion and the epithermal total cross section.
+
+[[datafile]]
+file = "NaCl_sg225_SodiumChloride_raunio.ncmat"
+label = "shell model, Raunio and Rolandson 1970"
+reason = "VDOS from the shell model 2 of Raunio and Rolandson 1970, fitted to the phonon frequencies measured at 80 K, which it gives with an rms deviation of 1.3% (NaCl_sg225_SodiumChloride.ncmat: 4.6%). Its heat capacity is -7% to +3% from that measured from 3 to 20 K (NaCl_sg225_SodiumChloride.ncmat: +19% to +29%) and its entropy -0.6% and -2.4% from Archer 1992 at 100 and 298.15 K (NaCl_sg225_SodiumChloride.ncmat: +4.8% and -0.1%), but its mean squared displacements at 293 K are -9% (Na) and -6% (Cl) from the values recommended by Butt et al. 1993 (NaCl_sg225_SodiumChloride.ncmat: +1% and +4%): the phonons soften as the temperature rises, and the zone boundary frequencies measured at 300 K are on average +2.0% from those of the model."
+extra = true
+
+[[datafile]]
+file = "NaCl_sg225_SodiumChloride_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-22862, pheasy, no Born charges, so without the splitting of the longitudinal and transverse optical modes), at its relaxed cell (a = 5.6057 Aa). It gives the phonon frequencies measured at 80 K with an rms deviation of 6.6% (longitudinal optical modes -8.0% on average), its heat capacity is -5% to +13% from that measured from 3 to 20 K, its entropy +3.7% and -0.4% from Archer 1992 at 100 and 298.15 K, and its mean squared displacements at 293 K are -6% (Na) and 0% (Cl) from the values recommended by Butt et al. 1993."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 40 K"
+cfg = [""]
+comment = "Morrison and Patterson 1956 (adiabatic calorimetry), as tabulated by Archer 1992 with the uncertainties assumed there. Their lowest point, at 2.95 K, implies a Debye temperature of 314 K. The curves of NaCl_sg225_SodiumChloride.ncmat give 295 K at 0 K: their heat capacity is +22% from the measured one at 3 K, +28% at 10 K and +15% at 30 K, as their transverse acoustic phonons are 6% below the frequencies measured at 80 K. The shell model of Raunio and Rolandson, fitted to those frequencies, gives -5%, 0% and +1%, the Materials Project -4%, +6% and +10%."
+xmin = 2
+xmax = 40
+
+[[plot.data]]
+literature = "archer1992_morrison_nacl"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Morrison and Patterson 1956 (measured, to 267 K) and the evaluation of Archer 1992 (a fit to many measurements). The harmonic Cv of NaCl_sg225_SodiumChloride.ncmat is +8.8%, +0.8% and -4.7% from the Cp of Archer 1992 at 40, 100 and 298.15 K, that of the shell model -0.1%, -1.1% and -4.9%. Near room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the plot ends at 300 K."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "archer1992_morrison_nacl"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "archer1992_nacl"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Evaluation of Archer 1992 (melting point 1073.8 K). The entropy implies phonon energies which differ from those of NaCl_sg225_SodiumChloride.ncmat by +2.3%, -0.1% and -14.5% at 100, 298.15 and 1000 K, from those of the shell model by -0.3%, -3.4% and -17.4%, positive where the entropy is lower than that of the curves. At high temperatures the phonons soften with thermal expansion."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "archer1992_nacl_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Na"
+cfg = [""]
+comment = "Debye-Waller factor recommended by Butt et al. 1993 at 293 K (B = 1.72(2) Aa^2, the weighted mean of ten X-ray and neutron measurements), X-ray diffraction on a single crystal at 295 K (Mettler et al. 2023: Uiso 0.0231(5) Aa^2) and on a powder at 300 K corrected for thermal diffuse scattering (Merisalo and Paakkari 1967: B = 1.84 Aa^2). At 293 K NaCl_sg225_SodiumChloride.ncmat gives 0.0220 Aa^2, +1% from the recommended value, -4% from the single crystal and -3% from the powder. The shell model of Raunio and Rolandson gives 0.0199 Aa^2 (-9%, -13% and -13%), the Materials Project 0.0206 Aa^2 (-6%, -10% and -10%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1993_nacl_na"
+element = "Na"
+note = "recommended"
+
+[[plot.data]]
+literature = "mettler2023_nacl_na"
+element = "Na"
+note = "single crystal"
+
+[[plot.data]]
+literature = "merisalo1967_nacl_na"
+element = "Na"
+note = "powder"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Cl"
+cfg = [""]
+comment = "Debye-Waller factor recommended by Butt et al. 1993 at 293 K (B = 1.41(1) Aa^2, the weighted mean of ten X-ray and neutron measurements), X-ray diffraction on a single crystal at 295 K (Mettler et al. 2023: Uiso 0.0204(4) Aa^2) and on a powder at 300 K corrected for thermal diffuse scattering (Merisalo and Paakkari 1967: B = 1.44 Aa^2). At 293 K NaCl_sg225_SodiumChloride.ncmat gives 0.0185 Aa^2, +4% from the recommended value, -9% from the single crystal and +4% from the powder. The shell model of Raunio and Rolandson gives 0.0167 Aa^2 (-6%, -18% and -6%), the Materials Project 0.0179 Aa^2 (0%, -12% and 0%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1993_nacl_cl"
+element = "Cl"
+note = "recommended"
+
+[[plot.data]]
+literature = "mettler2023_nacl_cl"
+element = "Cl"
+note = "single crystal"
+
+[[plot.data]]
+literature = "merisalo1967_nacl_cl"
+element = "Cl"
+note = "powder"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of NaCl was found in tables."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Phonon frequencies of NaCl from inelastic neutron scattering on a single crystal at 80 K and, at the zone boundary, at 300 K (Raunio et al. 1969), and of the transverse optical mode from infrared transmission at 2 and 290 K (Lowndes and Martin 1969), against the branches of phonondb from which the curves of NaCl_sg225_SodiumChloride.ncmat were calculated (at its relaxed cell, a = 5.5996 Aa), and of the shell model 2 of Raunio and Rolandson 1970, fitted to the frequencies at 80 K. phonondb gives the frequencies at 80 K with an rms deviation of 4.6% (transverse acoustic modes -6.2% on average along (xi,0,0) and (xi,xi,xi)) and those at 300 K with 3.5% (on average -1.4%), the shell model with 1.3% and 2.4% (on average +2.0% at 300 K). From 80 to 300 K the measured zone boundary frequencies change by -3.8% to +0.7% (on average -2.6%). The branches of the Materials Project (NaCl_sg225_SodiumChloride_mp.ncmat, without the splitting of the longitudinal and transverse optical modes, shown on request) are off by rms 6.6% at 80 K."
+
+[[plot.data]]
+literature = "raunio1969_nacl"
+
+[[plot.data]]
+literature = "lowndes1969_nacl"
+
+[[plot.data]]
+literature = "togo_phonondb_mp22862_nacl"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.018 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "raunio1970_nacl_model2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.028 THz, and the curves were checked by eye."
+vdos_of_datafile = "NaCl_sg225_SodiumChloride_raunio.ncmat"
+
+[[plot.data]]
+literature = "materialsproject_mp22862_nacl"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.017 THz, and the curves were checked by eye."
+vdos_of_datafile = "NaCl_sg225_SodiumChloride_mp.ncmat"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "epithermal total cross section"
+cfg = [""]
+comment = "Transmission through NaCl powder at 1.26 and 5.19 eV (Koester et al. 1979: 23.40(7) and 20.10(4) b per NaCl). NaCl_sg225_SodiumChloride.ncmat gives +1.4% and +5.9%. Most of the difference at 5.19 eV is that of Cl: its cross section measured by the same group (Koester et al. 1977) is -7.4% from that of a free Cl atom with the bound scattering length and capture proportional to 1/v (-2.0% at 1.26 eV). No measured total cross section of NaCl at thermal energies was found."
+xmin = 1e-3
+
+[[plot.data]]
+exfor = "21660012"
+divide_by = 2
+note = "NaCl powder"

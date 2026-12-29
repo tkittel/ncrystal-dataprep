@@ -1,0 +1,201 @@
+{
+ "id": "raunio1969_nacl",
+ "reference": {
+  "authors": ["G.Raunio", "L.Almqvist", "R.Stedman"],
+  "title": "Phonon dispersion relations in NaCl",
+  "publication": "Physical Review 178 (1969) 1496-1501",
+  "year": 1969,
+  "doi": "10.1103/PhysRev.178.1496"
+ },
+ "origin": "Phonon frequencies of NaCl measured by inelastic neutron scattering on a single crystal (60 x 40 x 7 mm) with the triple-axis spectrometer at Studsvik: at 80 K along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a (Table I of the publication, relative error about 0.5%, taken as 1% above 4e13 rad/s), at the zone centre at 80 K, and at the zone boundary at 300 K (Table II), converted from 1e13 rad/s to THz. One series per temperature, direction and branch, named by the polarisation as published: along (xi,xi,0) T1 is polarised along [001] and T2 along [1-10].",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [7.9259],
+   "frequency_err_THz": [0.0796],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [5.1725],
+   "frequency_err_THz": [0.0318],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.2, 0.4, 0.6, 0.7, 0.8, 1.0],
+   "frequency_THz": [1.8144, 3.4218, 4.6792, 5.077, 4.7269, 4.2494],
+   "frequency_err_THz": [0.0091, 0.0171, 0.0234, 0.0254, 0.0236, 0.0212]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [0.861, 1.59, 2.1486, 2.451, 2.6101],
+   "frequency_err_THz": [0.0043, 0.0079, 0.0107, 0.0123, 0.0131]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [7.6394, 6.8755, 5.9842, 5.5068, 5.7614],
+   "frequency_err_THz": [0.0764, 0.0688, 0.0299, 0.0275, 0.0288]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [5.1885, 5.268, 5.3158, 5.3794, 5.3954],
+   "frequency_err_THz": [0.0259, 0.0263, 0.0266, 0.0269, 0.027]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "xi": [0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [2.3077, 4.1062, 4.711, 4.8383, 4.3131, 3.5969, 2.8807, 2.6101],
+   "frequency_err_THz": [0.0115, 0.0205, 0.0236, 0.0242, 0.0216, 0.018, 0.0144, 0.0131]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1A",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [1.2716, 2.4351, 3.5651, 4.0744, 4.2654],
+   "frequency_err_THz": [0.0064, 0.0122, 0.0178, 0.0204, 0.0213]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2A",
+   "xi": [0.2, 0.4, 0.5, 0.6, 0.8, 1.0],
+   "frequency_THz": [1.6552, 3.0717, 3.5969, 3.581, 2.8966, 2.6101],
+   "frequency_err_THz": [0.0083, 0.0154, 0.018, 0.0179, 0.0145, 0.0131]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "LO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [7.6713, 6.7323, 5.5863, 5.5068, 5.3954],
+   "frequency_err_THz": [0.0767, 0.0673, 0.0279, 0.0275, 0.027]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1O",
+   "xi": [0.1, 0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [5.1725, 5.2044, 5.3476, 5.5386, 5.6977, 5.7614],
+   "frequency_err_THz": [0.0259, 0.026, 0.0267, 0.0277, 0.0285, 0.0288]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2O",
+   "xi": [0.6, 0.8, 1.0],
+   "frequency_THz": [4.4086, 5.1407, 5.3954],
+   "frequency_err_THz": [0.022, 0.0257, 0.027]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.4531, 2.7375, 3.947, 4.9179, 5.3476],
+   "frequency_err_THz": [0.0073, 0.0137, 0.0197, 0.0246, 0.0267]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [0.9295, 1.7825, 2.5465, 3.2308, 3.6128],
+   "frequency_err_THz": [0.0046, 0.0089, 0.0127, 0.0162, 0.0181]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.2, 0.3, 0.5],
+   "frequency_THz": [7.528, 7.2893, 6.8914],
+   "frequency_err_THz": [0.0753, 0.0729, 0.0689]
+  },
+  {
+   "temperature_K": 80.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [5.1407, 4.9656, 4.7746, 4.4882, 4.2654],
+   "frequency_err_THz": [0.0257, 0.0248, 0.0239, 0.0224, 0.0213]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [1.0],
+   "frequency_THz": [4.2813],
+   "frequency_err_THz": [0.0239]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [1.0],
+   "frequency_THz": [2.5624],
+   "frequency_err_THz": [0.0159]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [1.0],
+   "frequency_THz": [5.5863],
+   "frequency_err_THz": [0.0239]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [1.0],
+   "frequency_THz": [5.1885],
+   "frequency_err_THz": [0.0159]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "frequency_THz": [5.1725],
+   "frequency_err_THz": [0.0239]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.5],
+   "frequency_THz": [3.4855],
+   "frequency_err_THz": [0.0159]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.5],
+   "frequency_THz": [4.1221],
+   "frequency_err_THz": [0.0239]
+  }
+ ]
+}

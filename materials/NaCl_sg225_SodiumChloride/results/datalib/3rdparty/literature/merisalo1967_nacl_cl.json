@@ -1,0 +1,19 @@
+{
+ "id": "merisalo1967_nacl_cl",
+ "reference": {
+  "authors": ["M.Merisalo", "T.Paakkari"],
+  "title": "Structure factors and Debye-Waller factors of sodium chloride at 300 K, 202 K and 78 K",
+  "publication": "Acta Crystallographica 23 (1967) 1107-1109",
+  "year": 1967,
+  "doi": "10.1107/S0365110X67004384"
+ },
+ "origin": "Debye-Waller factor B of Cl in NaCl at 300 K from X-ray powder intensities, corrected for thermal diffuse scattering (Table 2 of the publication, no uncertainty given there; its Fig. 1 gives about 0.05 to 0.1 Aa^2 from the scale factor).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [300.0],
+   "b_AA2": [1.44]
+  }
+ ]
+}

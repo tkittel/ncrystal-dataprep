@@ -1,0 +1,95 @@
+NCMAT v8
+#
+# Sodium chloride (NaCl, halite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1073.8K.
+#
+# Structure converted from:
+#
+#    "Halite-sylvite thermoelasticity"
+#    Walker, D., Verma, P. K., Cranswick, L. M. D., Jones, R. L., Clark, S.
+#    M. and Buhre, S. [American Mineralogist 89, 2004]
+#    DOI: https://dx.doi.org/10.2138/am-2004-0124
+#    Crystallography Open Database entry 9003308
+#    https://www.crystallography.net/cod/9003308.html
+#
+# That entry has a=5.6401Aa at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008678.html
+#    https://www.crystallography.net/cod/9006374.html
+#    https://www.crystallography.net/cod/7132177.html
+#    https://www.materialsproject.org/materials/mp-22862
+#
+# The VDOS curves were calculated from the shell model 2 of Raunio and
+# Rolandson [1] (parameters of their Table I, with the erratum of 1972 [2]),
+# fitted to the phonon frequencies of NaCl measured by inelastic neutron
+# scattering at 80K [3], on a 100x100x100 mesh of the Brillouin zone,
+# with the E^2 law of sound waves below 2.0meV. The model gives the
+# frequencies measured at 80K with an rms deviation of 1.3%. Their mean
+# squared displacements at 293K are 0.0199Aa^2 (Na) and 0.0167Aa^2
+# (Cl).
+#
+# References:
+#  [1]: "Lattice dynamics of NaCl, KCl, RbCl, and RbF",
+#        G. Raunio and S. Rolandson, Phys. Rev. B 2, 2098-2103 (1970),
+#        https://doi.org/10.1103/PhysRevB.2.2098
+#  [2]: Erratum, Phys. Rev. B 6, 2511 (1972),
+#        https://doi.org/10.1103/PhysRevB.6.2511
+#  [3]: "Phonon dispersion relations in NaCl", G. Raunio, L. Almqvist and
+#        R. Stedman, Phys. Rev. 178, 1496-1501 (1969),
+#        https://doi.org/10.1103/PhysRev.178.1496
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.6401
+@SPACEGROUP
+  225
+@ATOMSITES
+  Cl 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element Cl
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.033
+  vdos_density .0064734 .0078319 .0093371 .010999 .012773 .014743 .016825
+     .019085 .021513 .024071 .026863 .029767 .032894 .036209 .039701 .043455
+     .047358 .05155 .055938 .060598 .065546 .070719 .076265 .082054 .088245
+     .094771 .10168 .10906 .11681 .12512 .13399 .14351 .15359 .16443 .17619 .18889
+     .20271 .21793 .23473 .25378 .27582 .30289 .3381 .3774 .40738 .424 .43548
+     .44659 .45808 .46993 .48235 .49542 .50915 .52372 .5394 .5563 .57507 .59617
+     .62073 .65154 .69533 .75565 .79132 .76797 .78067 .84407 .83772 .74762 .64239
+     .55621 .48291 .41522 .36415 .35798 .41279 .50812 .60775 .69141 .74762 .74118
+     .64687 .51961 .43128 .39356 .39085 .40766 .43343 .46797 .51195 .56377 .62278
+     .67199 .68114 .66863 .68058 .73193 .80177 .85593 .90345 .96732 1 .95145
+     .91541 .91466 .82306 .65266 .48049 .31699 .17955 .098973 .07197 .065668
+     .063361 .062017 .061242 .060859 .060747 .06085 .061111 .061485 .061942
+     .062474 .063053 .063669 .064323 .065005 .065696 .066396 .067077 .067628
+     .067843 .067666 .067162 .066415 .065472 .064342 .063053 .061606 .059991
+     .058217 .056265 .054146 .051811 .049262 .046461 .043343 .039851 .035864
+     .031139 .025145 .017087 .0080999 .0021569 .00027386 1.4995e-05 0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.033
+  vdos_density .0036874 .0044619 .0053199 .0062683 .0072789 .0084003 .0095898
+     .01087 .012256 .013716 .015299 .016965 .018745 .02064 .022625 .024766 .026989
+     .029393 .031895 .034561 .037383 .040345 .043527 .046842 .050402 .054143
+     .05813 .062371 .066858 .071682 .076801 .082281 .088187 .094586 .10148 .10894
+     .11723 .12625 .13651 .14807 .16169 .17875 .20148 .22699 .24553 .25431 .25923
+     .26349 .26768 .2717 .27564 .27949 .28318 .28663 .28999 .29303 .29573 .2982
+     .30033 .30238 .30533 .30812 .29508 .25628 .23101 .24955 .28179 .28466 .2639
+     .24504 .23429 .22896 .22543 .24143 .30861 .44504 .6598 .87121 .8991 .76079
+     .59057 .45751 .38835 .37252 .38802 .41509 .44061 .46661 .50016 .55373 .64069
+     .72502 .74799 .73675 .75176 .80861 .87531 .89992 .88433 .85808 .82691 .81239
+     .88105 1 .98441 .84249 .67317 .50705 .37613 .30057 .27022 .25751 .24914
+     .24258 .23716 .23265 .22879 .22559 .22272 .22034 .21821 .21632 .21468 .21321
+     .21189 .21075 .20968 .20845 .20509 .19516 .179 .16349 .1516 .142 .13372
+     .12617 .11928 .11272 .10648 .10041 .094586 .088761 .083019 .077203 .071313
+     .065234 .058868 .052043 .044446 .035357 .023741 .011157 .0029557 .00037408
+     2.0443e-05 0
