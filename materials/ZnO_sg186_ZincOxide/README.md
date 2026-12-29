@@ -117,7 +117,7 @@ biased low (thermal diffuse scattering, absorption), and those of the
 neutron study of Kisi and Elcombe (1989) and of Albertsson et al. (1989)
 were not read. The evidence does not make the
 curves clearly wrong, so they are kept. The phonondb variant is in
-`output/` for comparison.
+`output/ZnO_sg186_ZincOxide_phonondb.ncmat` for comparison.
 
 ## Validation
 
@@ -127,8 +127,15 @@ edges move slightly:
 ![Cross sections](results/plots/xs.svg)
 
 No total cross section of ZnO is in EXFOR. Delivered to ncrystal-datalib
-(`results/datalib/`): the Cp of Robie and Hemingway per mol of atoms, and
-the phonondb VDOS curves.
+(`results/datalib/`, written by `scripts/plots.py`): plots of the heat
+capacity (to 400K: Cp - Cv is larger than the differences between the
+candidates from 298.15K) and entropy (to 1800K) against Robie and
+Hemingway 1995, of the msd of Zn and O against the Ueq of Sowa and Ahsbahs
+2006 (the Uiso of Schreyer et al. 2014, from a powder mixture, on
+request), and of the phonon spectra, with the phonondb variant as an extra
+data file, and the summary of `results/summary.md`. No heat capacities
+below 298.15K and no neutron displacements are in `input/`, so they are
+not shown.
 
 ## Open issues
 

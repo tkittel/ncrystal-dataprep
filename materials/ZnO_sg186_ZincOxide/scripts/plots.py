@@ -26,17 +26,19 @@
 # curves (of the file, phonondb and Materials Project), heat capacity and
 # entropy against Robie and Hemingway (1995), msd against the measured
 # displacements, and total cross sections of the old and new file and of the
-# phonondb variant. Also the validation data for ncrystal-datalib.
+# phonondb variant. Also the files for ncrystal-datalib: validation plots,
+# the data of Robie and Hemingway, Sowa and Ahsbahs and Schreyer et al., and
+# the phonondb variant.
+
+import json
 
 import NCrystal as NC
 import numpy as np
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
-fn = 'ZnO_sg186_ZincOxide.ncmat'
 elements = ( 'Zn', 'O' )
-phonondb_url = ( 'https://mdr.nims.go.jp/datasets/b6e707f8-ae4c-4315-a365-'
-                 '12c1de2a7a9e' )
 # R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
 # (1995), p. 227, zincite: T (K), Cp and S (J/(K mol ZnO)).
 rh_T = ( 298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300,
@@ -57,7 +59,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -183,23 +185,198 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_cp(
-        'robie1995_zincite', rh_T, [ round( c / 2, 3 ) for c in rh_cp ],
-        origin = ( 'R. A. Robie and B. S. Hemingway, U.S. Geological Survey '
-                   'Bulletin 2131 (1995), p. 227' ),
-        url = 'https://pubs.usgs.gov/bul/2131/report.pdf',
-        doi = '10.3133/b2131', terms = 'publication-values',
-        note = ( 'Cp of zincite (ZnO, hexagonal) per mol of atoms (the '
-                 'values per mol of ZnO divided by 2)' ) )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-2133, {phonondb_url}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/ZnO_sg186_ZincOxide)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of Robie and Hemingway (per mol of atoms).
+    T = np.asarray( rh_T )
+    return list( rh_T ), [
+        ( compare.cv_file( f, T ) / ( np.asarray( rh_cp ) / 2 ) - 1,
+          ( compare.entropy_file( f, T ) - np.asarray( rh_S ) / 2 )
+          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 298.15, 400, 600, 1000, 1800 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    x = np.exp( s[at[298.15]] )
+    msc = scaled_msd( f, x, 293 )
+    rel = lambda a, b: f'{100 * ( a / b - 1 ):+.0f}%' # noqa: E731
+    sowa = ueq[0][2]
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-2133, with Born charges) from which the curves of'
+        f' {fn} were made. The entropy of Robie and Hemingway 1995 at 298.15'
+        f' K implies phonon energies {pct( spd[at[298.15]] )} above its own'
+        f' ({fn}: {pct( s[at[298.15]] )}). Its mean squared displacements'
+        f' at 293 K are {mpd["Zn"]:.4f} (Zn) and {mpd["O"]:.4f} Aa^2 (O),'
+        f' {rel( mpd["Zn"], sowa["Zn"][0] )} and'
+        f' {rel( mpd["O"], sowa["O"][0] )} from the Ueq of Sowa and Ahsbahs'
+        f' 2006 ({fn}: {rel( m["Zn"], sowa["Zn"][0] )} and'
+        f' {rel( m["O"], sowa["O"][0] )}).' )
+    cp_comment = (
+        'Robie and Hemingway 1995 (an evaluation of calorimetric data). The'
+        f' harmonic Cv of {fn} is {pct( c[at[298.15]] )} below Cp at 298.15'
+        f' K and {pct( c[at[400]] )} at 400 K, that of phonondb'
+        f' {pct( cpd[at[298.15]] )} and {pct( cpd[at[400]] )}. Cp exceeds'
+        ' the harmonic Cv by thermal expansion and anharmonicity, more than'
+        f' the two differ (by at most {pct( max( abs( c - cpd ) ) )} up to'
+        f' {T[-1]:g} K), so the heat capacity does not tell them apart and'
+        ' the plot ends at 400 K. No heat capacities of ZnO below 298.15 K'
+        ' are among the data used.' )
+    s_comment = (
+        'Robie and Hemingway 1995 (at 298.15 K from the low temperature'
+        ' calorimetry of Robie, Haselton and Hemingway 1989). The entropy'
+        f' implies phonon energies {pct( s[at[298.15]] )} above those of'
+        f' {fn} at 298.15 K, {pct( s[at[600]] )} at 600 K and'
+        f' {pct( s[at[1000]] )} at 1000 K (phonondb {pct( spd[at[298.15]] )},'
+        f' {pct( spd[at[600]] )} and {pct( spd[at[1000]] )}), and'
+        f' {pct( s[at[1800]] )} below at 1800 K'
+        f' (phonondb {pct( spd[at[1800]] )}), as the phonons soften with'
+        ' thermal expansion.' )
+    def msd_comment( el ):
+        u, du = sowa[el]
+        us, dus = ueq[1][2][el]
+        return (
+            f'Ueq of {el} from the anisotropic displacements of Sowa and'
+            ' Ahsbahs 2006 (single crystal X-ray diffraction at 293 K):'
+            f' {u:.4f}({1e4 * du:.0f}) Aa^2. {fn} gives {m[el]:.4f} Aa^2 at'
+            f' 293 K ({rel( m[el], u )}), phonondb {mpd[el]:.4f} Aa^2'
+            f' ({rel( mpd[el], u )}). With all phonon energies of {fn}'
+            f' scaled by {x:.3f}, to match the entropy at 298.15 K, it would'
+            f' be {msc[el]:.4f} Aa^2. Shown on request: Uiso of Schreyer et'
+            ' al. 2014 (Rietveld refinement of X-ray diffraction on a powder'
+            f' mixture at 298 K), {us:.5f}({1e5 * dus:.0f}) Aa^2. X-ray'
+            ' displacements can be biased low by thermal diffuse scattering'
+            ' and absorption.' )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "sowa2006_zno_{el.lower()}"
+element = "{el}"
+
+[[plot.data]]
+literature = "schreyer2014_zno_{el.lower()}"
+element = "{el}"
+note = "powder mixture"
+extra = true
+
+''' for el in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of Robie and Hemingway 1995 and the displacements of Zn and O from X-ray
+# diffraction.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "robie1995_zno"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1800
+
+[[plot.data]]
+literature = "robie1995_zno_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of ZnO is among the data'
+                     ' used.' )}
+'''
+
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of Robie and
+    # Hemingway 1995, Sowa and Ahsbahs 2006 and Schreyer et al. 2014, and
+    # the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    rref = ref( [ 'R.A.Robie', 'B.S.Hemingway' ], 'Thermodynamic properties'
+                ' of minerals and related substances at 298.15 K and 1 bar'
+                ' (10^5 pascals) pressure and at higher temperatures', 'U.S.'
+                ' Geological Survey Bulletin 2131 (1995)', 1995,
+                '10.3133/b2131' )
+    origin = ( ' of zincite (hexagonal ZnO) per mol of ZnO, from 298.15 to'
+               ' 1800 K, from the table of zincite on p. 227 of the'
+               ' publication (hexagonal crystals to 1800 K). An evaluation of'
+               ' calorimetric data, so shown as calculated.' )
+    compare.export_literature(
+        'robie1995_zno', rref, 'Heat capacity Cp' + origin, 'heat_capacity',
+        [ { 'temperatures_K' : list( rh_T ),
+            'cp_J_per_K_mol' : list( rh_cp ) } ], calculated = True )
+    compare.export_literature(
+        'robie1995_zno_entropy', rref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : list( rh_T ),
+            's_J_per_K_mol' : list( rh_S ) } ], calculated = True )
+    sref = ref( [ 'H.Sowa', 'H.Ahsbahs' ], 'High-pressure X-ray investigation'
+                ' of zincite ZnO single crystals using diamond anvils with an'
+                ' improved shape', 'Journal of Applied Crystallography 39'
+                ' (2006) 169-175', 2006, '10.1107/S0021889805042457' )
+    cref = ref( [ 'M.Schreyer', 'L.Guo', 'S.Thirunahari', 'F.Gao',
+                  'M.Garland' ], 'Simultaneous determination of several'
+                ' crystal structures from powder mixtures: the combination of'
+                ' powder X-ray diffraction, band-target entropy minimization'
+                ' and Rietveld methods', 'Journal of Applied Crystallography'
+                ' 47 (2014) 659-667', 2014, '10.1107/S1600576714003379' )
+    for el in elements:
+        e = el.lower()
+        ( _, t, u ), ( _, ts, us ) = ( ( a, b, c[el] ) for a, b, c in ueq )
+        compare.export_literature(
+            f'sowa2006_zno_{e}', sref, 'Mean squared displacement (Ueq, the'
+            f' mean of U11, U22 and U33) of {el} in ZnO, from the refinement'
+            ' of single crystal X-ray diffraction (Mo Kalpha) at 293 K, as'
+            ' given in COD entry 2300112 (cell a=3.2494, c=5.2054 Aa).', 'msd',
+            [ { 'temperatures_K' : [ float( t ) ], 'msd_AA2' : [ u[0] ],
+                'msd_err_AA2' : [ u[1] ] } ] )
+        compare.export_literature(
+            f'schreyer2014_zno_{e}', cref, 'Mean squared displacement (Uiso)'
+            f' of {el} in ZnO, from the Rietveld refinement of X-ray'
+            ' diffraction (Cu Kalpha) on a powder mixture with other phases'
+            ' at 298 K, as given in COD entry 2300450.', 'msd',
+            [ { 'temperatures_K' : [ float( ts ) ], 'msd_AA2' : [ us[0] ],
+                'msd_err_AA2' : [ us[1] ] } ] )
 
 def summary( dev ):
     for lbl, f in files():
@@ -235,7 +412,7 @@ def main():
     dev = plot_thermo()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary( dev )
 
 if __name__ == '__main__':

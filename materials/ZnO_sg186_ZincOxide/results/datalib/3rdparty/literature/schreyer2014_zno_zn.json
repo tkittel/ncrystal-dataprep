@@ -1,0 +1,20 @@
+{
+ "id": "schreyer2014_zno_zn",
+ "reference": {
+  "authors": ["M.Schreyer", "L.Guo", "S.Thirunahari", "F.Gao", "M.Garland"],
+  "title": "Simultaneous determination of several crystal structures from powder mixtures: the combination of powder X-ray diffraction, band-target entropy minimization and Rietveld methods",
+  "publication": "Journal of Applied Crystallography 47 (2014) 659-667",
+  "year": 2014,
+  "doi": "10.1107/S1600576714003379"
+ },
+ "origin": "Mean squared displacement (Uiso) of Zn in ZnO, from the Rietveld refinement of X-ray diffraction (Cu Kalpha) on a powder mixture with other phases at 298 K, as given in COD entry 2300450.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00623],
+   "msd_err_AA2": [0.00016]
+  }
+ ]
+}

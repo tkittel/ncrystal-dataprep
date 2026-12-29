@@ -1,0 +1,20 @@
+{
+ "id": "sowa2006_zno_zn",
+ "reference": {
+  "authors": ["H.Sowa", "H.Ahsbahs"],
+  "title": "High-pressure X-ray investigation of zincite ZnO single crystals using diamond anvils with an improved shape",
+  "publication": "Journal of Applied Crystallography 39 (2006) 169-175",
+  "year": 2006,
+  "doi": "10.1107/S0021889805042457"
+ },
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Zn in ZnO, from the refinement of single crystal X-ray diffraction (Mo Kalpha) at 293 K, as given in COD entry 2300112 (cell a=3.2494, c=5.2054 Aa).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0065],
+   "msd_err_AA2": [0.0004]
+  }
+ ]
+}

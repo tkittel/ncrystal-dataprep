@@ -25,14 +25,18 @@
 # Writes ZnO_sg186_ZincOxide.ncmat: structure of Kihara and Donnay (1985) at
 # 293K (COD 9004178) instead of the one at 473K of the same paper (COD
 # 9004179), VDOS curves of the earlier file, no uij (both sites nearly
-# isotropic in phonondb, scripts/phonons.py). Also output/ with the VDOS
-# curves of phonondb instead, for comparisons only.
+# isotropic in phonondb, scripts/phonons.py). Also
+# output/ZnO_sg186_ZincOxide_phonondb.ncmat with the VDOS curves of the later
+# phonondb entry instead, a candidate shown on the validation page.
+
+import json
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'ZnO_sg186_ZincOxide.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 a, c = 3.2494, 5.2038
 
 header = """
@@ -77,6 +81,26 @@ msd differ by 2% for Zn and 1% for O in the later version of phonondb
 [2]), so they have no uij.
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2133 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell (a={a}, c={c}Aa).
+"""
+
+def phonondb_header():
+    cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['cell']
+    start = header.index( 'The VDOS curves were calculated' )
+    refs = header.index( 'References:' )
+    oclimax = header.index( ' [3]:' )
+    end = header.index( '\n\n', oclimax )
+    vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell[0][0],
+                                                c = cell[2][2] )
+    return ( header[:start] + vdos + '\n'
+             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -94,12 +118,11 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header() )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     for col, el in ( ( 1, 'O' ), ( 2, 'Zn' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()
