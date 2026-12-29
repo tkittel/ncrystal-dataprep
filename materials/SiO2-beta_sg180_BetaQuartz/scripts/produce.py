@@ -23,16 +23,18 @@
 
 # The data files: results/ with the structure of Kihara 1990 at 848K (COD
 # 9005025) with its measured uij, and the VDOS curves of the earlier file,
-# and output/ with the same structure and, as proposed dynamics, the VDOS
-# curves of alpha-quartz from phonondb (harmonic calculations of beta-quartz
-# are unstable). Also data files with the beta-quartz curves of phonondb and
-# the Materials Project, for comparisons only.
+# and output/SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat with the same
+# structure and, as proposed dynamics, the VDOS curves of alpha-quartz from
+# phonondb (harmonic calculations of beta-quartz are unstable), a candidate
+# shown on the validation page. Also data files with the beta-quartz curves
+# of phonondb and the Materials Project, for comparisons only.
 
 from phonons import cell, sites, spacegroup, temperature
 
 from ncdataprep import matutils, review
 
 fn = 'SiO2-beta_sg180_BetaQuartz.ncmat'
+fn_alpha = fn.replace( '.ncmat', '_alphavdos.ncmat' )
 fractions = { 'Si' : 1 / 3, 'O' : 2 / 3 }
 hall = 474 # spglib's number of the setting
 # uij (U11 U22 U33 U12 U13 U23) of COD 9005025 (Kihara 1990, 848K):
@@ -142,10 +144,10 @@ def text( dyn, ref2 ):
             ' REF2', ref2 )
 
 def main():
-    for c, dyn, ref2, temps, where in (
-            ( old(), dyn_old, ref2_old, ( 1000, ), 'results' ),
+    for c, dyn, ref2, temps, f, where in (
+            ( old(), dyn_old, ref2_old, ( 1000, ), fn, 'results' ),
             ( curves( 'alpha' ), dyn_new, ref2_new, ( 900, 1000, 1100 ),
-              'output' ) ):
+              fn_alpha, 'output' ) ):
         m = review.msd( review.with_curves( composer( '' ), c ),
                         temperature )
         sd = softening( c, temps )
@@ -153,7 +155,7 @@ def main():
             msi = m['Si'], mo = m['O'], usi = ueq['Si'], uo = ueq['O'],
             sd = f'{abs( sd ):.0%}' if where == 'results'
             else f'{abs( sd ):.1%}' ), ref2 ) ), c )
-        matutils.write_ncmat( comp, fn, where = where )
+        matutils.write_ncmat( comp, f, where = where )
     for key in ( 'phonondb', 'mp' ):
         matutils.write_ncmat( review.with_curves( composer(
             f'Comparison only: VDOS curves of output/vdos_{key}.txt.' ),

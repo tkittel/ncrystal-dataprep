@@ -1,0 +1,50 @@
+{
+ "id": "kihara1990_betaquartz_uij_o",
+ "reference": {
+  "authors": ["K.Kihara"],
+  "title": "An X-ray study of the temperature dependence of the quartz structure",
+  "publication": "European Journal of Mineralogy 2 (1990) 63-77",
+  "year": 1990,
+  "doi": "10.1127/ejm/2/1/0063"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33, U12, U23 of O in beta-quartz (U13 = 0 by symmetry), in the setting of the publication (P6_222), from the refinements of X-ray diffraction on a single crystal at 848, 891 and 1078 K, as given in COD entries 9005025, 9005029 and 9005033 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "position": [0.4152, 0.2076, 0.1667],
+   "component": "U11",
+   "temperatures_K": [848.0, 891.0, 1078.0],
+   "uij_AA2": [0.04942, 0.05256, 0.06023]
+  },
+  {
+   "site": "O",
+   "position": [0.4152, 0.2076, 0.1667],
+   "component": "U22",
+   "temperatures_K": [848.0, 891.0, 1078.0],
+   "uij_AA2": [0.05464, 0.05484, 0.05729]
+  },
+  {
+   "site": "O",
+   "position": [0.4152, 0.2076, 0.1667],
+   "component": "U33",
+   "temperatures_K": [848.0, 891.0, 1078.0],
+   "uij_AA2": [0.05853, 0.05853, 0.06105]
+  },
+  {
+   "site": "O",
+   "position": [0.4152, 0.2076, 0.1667],
+   "component": "U12",
+   "temperatures_K": [848.0, 891.0, 1078.0],
+   "uij_AA2": [0.02471, 0.02628, 0.03012]
+  },
+  {
+   "site": "O",
+   "position": [0.4152, 0.2076, 0.1667],
+   "component": "U23",
+   "temperatures_K": [848.0, 891.0, 1078.0],
+   "uij_AA2": [-0.03218, -0.03099, -0.03061]
+  }
+ ]
+}

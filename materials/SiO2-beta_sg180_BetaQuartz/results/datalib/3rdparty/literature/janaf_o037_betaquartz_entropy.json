@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o037_betaquartz_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-037 (silicon oxide, quartz)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of beta-quartz per mol of SiO2, from 900 to 1300 K, from table O-037 of NIST-JANAF (quartz, beta above 847 K, stable to about 1079 K and metastable above). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [900.0, 1000.0, 1100.0, 1200.0, 1300.0],
+   "s_J_per_K_mol": [108.807, 116.018, 122.637, 128.767, 134.487]
+  }
+ ]
+}

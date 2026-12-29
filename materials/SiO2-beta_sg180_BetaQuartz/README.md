@@ -19,8 +19,8 @@
   calculations of beta-quartz are unstable. msd of O 0.103 Aa^2 at 848K
   against Ueq 0.055 (Kihara), Si 0.030 against 0.023, and the JANAF
   entropy implies phonon energies 8% higher (900-1300K).
-- **Proposed** (`output/SiO2-beta_sg180_BetaQuartz.ncmat`, a decision for
-  the maintainer): the phonondb curves of alpha-quartz (mp-7000, stable),
+- **Proposed** (`output/SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat`, a
+  decision for the maintainer): the phonondb curves of alpha-quartz (mp-7000, stable),
   with the same structure and uij. Entropy within 0.4% in phonon energy
   (900-1300K), but msd O 0.034 and Si 0.017 Aa^2 at 848K, below the Ueq.
 
@@ -127,8 +127,14 @@ No measured total cross sections compared. Old, new and proposed file at
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (the whole O-037 table, identical to the one of alpha-quartz).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity and entropy against
+NIST-JANAF O-037 from 900 to 1300K (above the transition at 847K, the two
+candidates differ by less than 0.2% in Cv), of the msd (Ueq) and uij of Si
+and O against Kihara 1990 at 848, 891 and 1078K (no uncertainties in the
+CIF files), and of the phonon spectra, with the alpha-quartz variant as an
+extra data file, and the summary of `results/summary.md`. The unstable
+beta-quartz calculations are not shown.
 
 ## Open issues
 

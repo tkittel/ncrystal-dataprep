@@ -1,0 +1,98 @@
+summary = """
+Beta-quartz (high quartz, hexagonal), formed from alpha-quartz at 847K and stable to about 1079K, where cristobalite becomes the stable phase, but persisting above. The structure and the shapes of the anisotropic displacements are those of the single crystal X-ray refinement of Kihara (1990) at 848K. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files, from a harmonic calculation of beta-quartz, which has many unstable modes.
+
+The curves are too soft: the NIST-JANAF entropy implies phonon energies 8% higher from 900 to 1300K, and the mean squared displacements at 848K are 30% (Si) and 89% (O) above the values of Kihara. The VDOS of alpha-quartz from phonondb matches the entropy within 0.4%, but gives displacements 25% and 38% below those values: no harmonic spectrum describes the large anharmonic motion of O in beta-quartz. No measured total cross sections are among the data used.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of SiO2-beta_sg180_BetaQuartz.ncmat against the heat capacity and
+# entropy of NIST-JANAF and the displacements of Si and O from X-ray
+# diffraction on a single crystal.
+
+[[datafile]]
+file = "SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat"
+label = "alpha-quartz phonons, phonondb (PBEsol)"
+reason = "VDOS curves of alpha-quartz, calculated with Phonopy from the PBEsol phonon calculation of mp-7000 in phonondb, as harmonic calculations of beta-quartz have many unstable modes. The entropy of NIST-JANAF implies phonon energies within 0.4% of its own from 900 to 1100 K (SiO2-beta_sg180_BetaQuartz.ncmat: +7.9% to +8.2%). Its mean squared displacements at 848 K, 0.0171 (Si) and 0.0342 Aa^2 (O), are -25% and -38% from the Ueq measured by Kihara 1990 (SiO2-beta_sg180_BetaQuartz.ncmat: +30% and +89%): the large anharmonic motion of O in beta-quartz is not in either."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table O-037 (quartz, an evaluation of calorimetry), above the transition from alpha-quartz at 847 K. The harmonic Cv of SiO2-beta_sg180_BetaQuartz.ncmat is +1.2% and -0.3% from Cp at 900 and 1300 K, that of the alpha-quartz curves +1.1% and -0.4%. No heat capacities of beta-quartz below 900 K are among the data used."
+xmin = 848
+xmax = 1300
+
+[[plot.data]]
+literature = "janaf_o037_betaquartz"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table O-037 (quartz). The entropy implies phonon energies +7.9%, +8.2% and +8.2% from those of SiO2-beta_sg180_BetaQuartz.ncmat at 900, 1100 and 1300 K, and -0.4%, -0.2% and -0.1% from those of the alpha-quartz curves."
+xmin = 848
+xmax = 1300
+
+[[plot.data]]
+literature = "janaf_o037_betaquartz_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Si"
+cfg = [""]
+comment = "Ueq of Si from the anisotropic displacements of Kihara 1990 (X-ray diffraction on a single crystal, uncertainties not in the CIF): 0.0229, 0.0232, 0.0254 Aa^2 at 848, 891, 1078 K. SiO2-beta_sg180_BetaQuartz.ncmat gives 0.0297, 0.0312, 0.0377 Aa^2 (+30%, +34%, +48%), the alpha-quartz curves 0.0171, 0.0180, 0.0217 Aa^2 (-25%, -23%, -15%)."
+xmin = 848
+xmax = 1300
+
+[[plot.data]]
+literature = "kihara1990_betaquartz_si"
+element = "Si"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from the anisotropic displacements of Kihara 1990 (X-ray diffraction on a single crystal, uncertainties not in the CIF): 0.0548, 0.0556, 0.0592 Aa^2 at 848, 891, 1078 K. SiO2-beta_sg180_BetaQuartz.ncmat gives 0.1034, 0.1087, 0.1314 Aa^2 (+89%, +96%, +122%), the alpha-quartz curves 0.0342, 0.0359, 0.0433 Aa^2 (-38%, -35%, -27%)."
+xmin = 848
+xmax = 1300
+
+[[plot.data]]
+literature = "kihara1990_betaquartz_o"
+element = "O"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Si"
+cfg = [""]
+comment = "Kihara 1990 (X-ray diffraction on a single crystal at 848, 891, 1078 K, uncertainties not in the CIF). The curves have the shape of the uij of Si in SiO2-beta_sg180_BetaQuartz.ncmat, those of Kihara 1990 at 848 K, scaled to the mean squared displacement of its phonon spectrum. At 848 K they give U11, U22, U33, U12 of 0.0344, 0.0261, 0.0258, 0.0131 Aa^2, measured 0.0265, 0.0201, 0.0199, 0.0100 Aa^2 (U13 and U23 = 0 by symmetry): the shapes are the same, with anisotropy 0.38 (largest minus smallest principal value, over their mean), and the size differs as the mean squared displacement."
+xmin = 848
+xmax = 1300
+max_shown = 8
+max_shown_reason = "A curve and a measured series for each of the 4 components that are not zero by symmetry."
+
+[[plot.data]]
+literature = "kihara1990_betaquartz_uij_si"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O"
+cfg = [""]
+comment = "Kihara 1990 (X-ray diffraction on a single crystal at 848, 891, 1078 K, uncertainties not in the CIF). The curves have the shape of the uij of O in SiO2-beta_sg180_BetaQuartz.ncmat, those of Kihara 1990 at 848 K, scaled to the mean squared displacement of its phonon spectrum. At 848 K they give U11, U22, U33, U12, U23 of 0.0933, 0.1032, 0.1105, 0.0467, -0.0608 Aa^2, measured 0.0494, 0.0546, 0.0585, 0.0247, -0.0322 Aa^2 (U13 = 0 by symmetry): the shapes are the same, with anisotropy 1.36 (largest minus smallest principal value, over their mean), and the size differs as the mean squared displacement."
+xmin = 848
+xmax = 1300
+max_shown = 10
+max_shown_reason = "A curve and a measured series for each of the 5 components that are not zero by symmetry."
+
+[[plot.data]]
+literature = "kihara1990_betaquartz_uij_o"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of beta-quartz is among the data used."
