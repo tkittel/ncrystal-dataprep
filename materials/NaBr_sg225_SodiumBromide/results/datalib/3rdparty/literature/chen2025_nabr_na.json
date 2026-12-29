@@ -1,0 +1,20 @@
+{
+ "id": "chen2025_nabr_na",
+ "reference": {
+  "authors": ["Y.-C.Chen"],
+  "title": "Crystal structure of NaBr (single crystal X-ray diffraction at 297 K)",
+  "publication": "Personal communication to the Crystallography Open Database, entry 3500146 (2025)",
+  "year": 2025,
+  "url": "https://www.crystallography.net/cod/3500146.html"
+ },
+ "origin": "Mean squared displacement Uiso of Na in NaBr at 297 K from a refinement of X-ray diffraction data (Mo Ka, 24 independent reflections, R = 0.026) on a single crystal, as given in COD 3500146. Not corrected for extinction. Its lattice parameter (5.9134 Aa) is 1% below the other measurements.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [297.0],
+   "msd_AA2": [0.0228],
+   "msd_err_AA2": [0.0014]
+  }
+ ]
+}

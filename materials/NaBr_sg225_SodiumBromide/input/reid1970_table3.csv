@@ -1,0 +1,14 @@
+# J. S. Reid, T. Smith and W. J. L. Buyers, Phys. Rev. B 1 (1970) 1833,
+# Table III (p. 1839): macroscopic parameters derived from the fitted shell
+# models: optical frequencies at q=0 (1e12 Hz), high-frequency dielectric
+# constant and elastic constants (1e11 dyn/cm^2). Experiment: the two
+# lines printed in a brace (see Table V), zero sound: Eq. (8).
+model,nu_TO,nu_LO,eps_inf,C11,C12,C44
+I,4.03,6.14,3.29,4.31,0.87,1.14
+II,4.04,6.01,2.66,4.55,0.92,1.10
+III,4.05,6.06,2.61,4.50,0.76,1.07
+IV,4.06,6.06,2.28,4.50,0.81,1.05
+V,4.06,6.05,2.41,4.51,0.79,1.06
+Experiment 1,4.05,6.26,2.62,4.006,1.045,0.996
+Experiment 2,4.04,6.22,,,,
+Zero sound,,,,4.406,0.940,0.996

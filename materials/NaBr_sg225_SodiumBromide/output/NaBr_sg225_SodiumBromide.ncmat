@@ -1,0 +1,96 @@
+NCMAT v8
+#
+# Sodium bromide (NaBr, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1020K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     rocksalt structure"
+#    Wyckoff, R. W. G. [Crystal Structures 1, 1963]
+#    Crystallography Open Database entry 9008677
+#    https://www.crystallography.net/cod/9008677.html
+#
+# That entry has a=5.97324Aa (room temperature), in agreement with Deshpande
+# (1961, a=5.9738Aa at 31.5C).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9007464.html
+#    https://www.materialsproject.org/materials/mp-22916
+#
+# The VDOS curves were calculated for NCrystal on a 100x100x100 mesh from the
+# rigid-shell model II of Reid et al. [1] (their Table II), fitted to the
+# phonon frequencies they measured by inelastic neutron scattering at 295K,
+# which it gives with an rms deviation of 2.5%. The curves thus describe the
+# phonons at room temperature. Below 2meV they follow the E^2 law of sound
+# waves.
+#
+# The heat capacity measured from 2.7 to 19.4K [2] gives a Debye temperature
+# of 224.6K at 0K, where the curves give 221K: their heat capacity is +6% from
+# the measured one at 4K and +4% at 18K. Their entropy is +2.3% from that of
+# NIST-JANAF [3] at 100K and -0.7% at 298.15K. Their mean squared
+# displacements at 297K are 0.0252 (Na) and 0.0205Aa^2 (Br), where X-ray
+# diffraction on a single crystal [4] gives 0.0228 and 0.0215Aa^2.
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: Reid, J. S., Smith, T. and Buyers, W. J. L., "Phonon frequencies in
+#       NaBr", Phys. Rev. B 1 (1970) 1833,
+#       https://doi.org/10.1103/PhysRevB.1.1833
+#  [2]: Birch, J. A., Collins, J. G. and White, G. K., "Heat capacities and
+#       Gruneisen parameters for NaF and NaBr below 25K", Aust. J. Phys. 32
+#       (1979) 463, https://doi.org/10.1071/PH790463
+#  [3]: NIST-JANAF Thermochemical Tables, table Br-027 (sodium bromide),
+#       https://doi.org/10.18434/T42S31
+#  [4]: Chen, Y.-C., personal communication to the Crystallography Open
+#       Database (2025), 297K,
+#       https://www.crystallography.net/cod/3500146.html
+#
+@CELL
+  cubic 5.97324
+@SPACEGROUP
+  225
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0258
+  vdos_density .011635 .014206 .01709 .020304 .023872 .027822 .032187 .037
+     .042306 .048139 .0546 .061703 .069576 .078263 .087933 .098674 .1107 .12418
+     .13945 .15682 .17689 .20034 .22858 .2644 .31198 .36761 .4151 .45015 .48224
+     .51861 .56226 .61703 .69491 .81772 .96834 1 .84168 .66496 .58579 .57552 .5614
+     .49337 .41275 .37775 .40107 .46641 .54899 .65811 .77749 .78605 .65255 .45357
+     .26423 .13868 .065725 .023821 .0051647 .00054643 2.5049e-05 4.6812e-07
+     3.4424e-09 9.7732e-12 2.0984e-13 1.1258e-10 2.5028e-08 2.2366e-06 8.2798e-05
+     .0013265 .0098502 .037706 .087077 .14745 .21849 .30175 .35665 .32597 .22478
+     .1166 .045614 .017625 .011087 .0097304 .0089431 .0081429 .0073556 .006641
+     .0060377 .0055627 .0052289 .0050321 .0049722 .0050364 .0052161 .0055028
+     .0058836 .0063543 .0069063 .007531 .0082242 .0089773 .0097861 .010646 .011558
+     .01252 .013534 .014591 .0157 .016859 .01807 .019337 .020655 .02196 .022572
+     .019889 .012024 .0039987 .00062816 4.2572e-05 1.1784e-06 0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0258
+  vdos_density .0018021 .0021874 .0026145 .0030819 .0035967 .0041542 .0047616
+     .0054211 .0061329 .0069015 .0077295 .0086263 .0095919 .010636 .011767 .012994
+     .01433 .015794 .017405 .019196 .021215 .023537 .026311 .029846 .034638
+     .040047 .043772 .045219 .045623 .045718 .045599 .045219 .044531 .043369
+     .041423 .037794 .032622 .02809 .026074 .026833 .027592 .025362 .022735
+     .023393 .027165 .031696 .035018 .037817 .039763 .035302 .024982 .014994
+     .007898 .0036536 .0014045 .00038339 6.1305e-05 4.9087e-06 1.7708e-07
+     2.6975e-09 1.6655e-11 4.9561e-14 1.1836e-11 5.9692e-09 1.1601e-06 8.8185e-05
+     .0026738 .033405 .18104 .46904 .69727 .77983 .83867 .93832 1 .8911 .62681
+     .34187 .15331 .08484 .079241 .088683 .096251 .10047 .10306 .10479 .10593
+     .10667 .10707 .10728 .10731 .10724 .10709 .10693 .10671 .1065 .10629 .1061
+     .10591 .10577 .10565 .10555 .10548r3 .10553 .10562 .10572 .10588 .10605
+     .10622 .10574 .099976 .077485 .039715 .011262 .0015663 9.7865e-05 2.5765e-06
+     0

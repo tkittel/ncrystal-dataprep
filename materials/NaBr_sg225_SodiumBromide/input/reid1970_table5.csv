@@ -1,0 +1,23 @@
+# J. S. Reid, T. Smith and W. J. L. Buyers, Phys. Rev. B 1 (1970) 1833,
+# Table V (p. 1844): experimental data for NaBr at 295 K and 4 K, with the
+# footnotes of the sources (a: Wyckoff, Crystal Structures vol. I, 1951,
+# b: their Reference 3, c: Lewis, Lehoczky and Briscoe, Phys. Rev. 161
+# (1967) 877, d: Haussuhl, Z. Physik 159 (1960) 223, e: their Reference 2,
+# f: Martin, Advan. Phys. 14 (1965) 39, g: Tessman, Kahn and Shockley,
+# Phys. Rev. 92 (1953) 890, h: this work, i: Lyddane-Sachs-Teller
+# relation). The lattice parameter is printed as d. nu_TO and nu_LO have
+# two lines each.
+quantity,unit,T295K,note295,T4K,note4
+d,AA,5.97324,a,5.926,b
+C11,1e11 dyn/cm2,4.006,"c,d",4.800,c
+C12,1e11 dyn/cm2,1.045,"c,d",0.986,c
+C44,1e11 dyn/cm2,0.996,"c,d",1.070,c
+eps0,,6.28,e,5.78,e
+eps_inf,,2.62,f,,
+alpha_plus,1e-24 cm3,0.255,g,,
+alpha_minus,1e-24 cm3,4.130,g,,
+nu_TO,1e12 Hz,4.05,f,,
+nu_TO,1e12 Hz,4.04,h,,
+nu_LO,1e12 Hz,6.26,i,,
+nu_LO,1e12 Hz,6.22,h,,
+rho,g/cm3,3.204,c,3.299,c

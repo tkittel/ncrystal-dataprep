@@ -1,0 +1,19 @@
+{
+ "id": "birch1979_nabr",
+ "reference": {
+  "authors": ["J.A.Birch", "J.G.Collins", "G.K.White"],
+  "title": "Heat capacities and Gruneisen parameters for NaF and NaBr below 25 K",
+  "publication": "Australian Journal of Physics 32 (1979) 463-467",
+  "year": 1979,
+  "doi": "10.1071/PH790463"
+ },
+ "origin": "Heat capacity Cp of a single crystal of NaBr (45.79 g, pulse calorimetry) from 2.7 to 19.4 K, per mol of NaBr, Table 1(b) of the publication (all measured points, in printed order), converted from mJ/(K mol). The scatter of the points is less than 1.5% (text of the publication).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.666, 2.735, 2.767, 2.893, 2.893, 3.013, 3.087, 3.293, 3.434, 3.556, 3.709, 3.997, 4.023, 4.376, 4.551, 4.717, 4.877, 5.125, 5.295, 7.423, 8.621, 9.055, 10.121, 11.808, 11.94, 12.255, 12.45, 13.115, 13.368, 14.921, 15.167, 15.348, 15.674, 15.886, 15.948, 16.129, 16.138, 16.314, 16.498, 16.679, 17.349, 17.543, 17.702, 18.06, 18.536, 18.698, 18.873, 19.26, 19.39],
+   "cp_J_per_K_mol": [0.00648, 0.00709, 0.00716, 0.00838, 0.00826, 0.00933, 0.01033, 0.01244, 0.01395, 0.01557, 0.01787, 0.02194, 0.02276, 0.02941, 0.0325, 0.03676, 0.04069, 0.0493, 0.0546, 0.164, 0.2634, 0.3234, 0.4845, 0.8498, 0.8833, 0.9465, 1.0136, 1.1909, 1.2563, 1.8786, 1.9527, 2.0713, 2.2145, 2.3166, 2.3264, 2.4131, 2.3606, 2.53, 2.558, 2.6913, 3.0116, 3.0934, 3.1166, 3.3307, 3.6423, 3.7316, 3.8402, 3.9462, 3.8565]
+  }
+ ]
+}

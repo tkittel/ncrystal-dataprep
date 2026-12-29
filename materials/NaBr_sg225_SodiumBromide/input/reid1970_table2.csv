@@ -1,0 +1,18 @@
+# J. S. Reid, T. Smith and W. J. L. Buyers, Phys. Rev. B 1 (1970) 1833,
+# Table II (p. 1838): parameters of the shell models of NaBr fitted to the
+# frequencies measured at 295 K (model I to the triple-axis measurements,
+# II to V to all). Short-range forces A, B (nearest neighbours) and A2, B2
+# (A'', B'': Br-Br second neighbours) in e^2/2V, ionic charge Z in e,
+# electrical polarisabilities alpha (1e-24 cm^3) and short-range
+# polarisabilities d (e) of Na (p, plus) and Br (m, minus), goodness of
+# fit chi2.
+# Errors only for the fitted parameters (empty: fixed). II D is the
+# deformable-shell model equivalent to II with the additional fitted
+# parameter S = 4.7(1) (caption), in column S.
+model,A,A_err,B,B_err,A2,A2_err,B2,B2_err,Z,Z_err,alpha_p,alpha_p_err,d_p,d_p_err,alpha_m,alpha_m_err,d_m,d_m_err,chi2,S,S_err
+I,11.05,0.06,-0.98,0.03,0,,0,,1,,1.86,0.3,-0.17,0.01,3.89,0.15,0.14,0.01,1.19,,
+II,11.39,0.06,-1.04,0.02,0,,0,,1,,0.91,0.11,-0.16,0.01,3.94,0.05,0.19,0.01,1.80,,
+III,11.49,0.10,-1.04,0.05,-0.22,0.07,0.05,0.04,1,,0.96,0.16,-0.18,0.02,3.73,0.11,0.16,0.02,1.69,,
+IV,10.33,0.65,-0.78,0.13,0.20,0.22,-0.02,0.04,0.92,0.04,0.38,0.27,-0.09,0.04,3.57,0.16,0.15,0.02,1.72,,
+V,10.91,0.16,-0.88,0.05,0,,0,,0.96,0.01,0.64,0.11,-0.13,0.01,3.62,0.11,0.16,0.01,1.64,,
+II D,11.42,0.06,-1.05,0.02,0,,0,,1,,0.89,0.11,-0.16,0.01,3.92,0.05,0.19,0.01,1.81,4.7,0.1

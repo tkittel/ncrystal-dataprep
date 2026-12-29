@@ -1,0 +1,3 @@
+stdlib = [ "NaBr_sg225_SodiumBromide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

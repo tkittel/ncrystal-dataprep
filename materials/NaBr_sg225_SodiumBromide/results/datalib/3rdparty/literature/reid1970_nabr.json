@@ -1,0 +1,129 @@
+{
+ "id": "reid1970_nabr",
+ "reference": {
+  "authors": ["J.S.Reid", "T.Smith", "W.J.L.Buyers"],
+  "title": "Phonon frequencies in NaBr",
+  "publication": "Physical Review B 1 (1970) 1833-1844",
+  "year": 1970,
+  "doi": "10.1103/PhysRevB.1.1833"
+ },
+ "origin": "Phonon frequencies of NaBr at 295 K, Table I of the publication: interpolated by the authors at regular steps of the wave vector from about 150 phonons measured by inelastic neutron scattering on a single crystal (5 cm in diameter, 10 cm long) with the triple-axis spectrometer at DIDO and a cold neutron time-of-flight spectrometer, both at Harwell. Along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a, one series per direction and branch, named by the polarisation relative to the wave vector as published. The single transverse acoustic branch given along (xi,xi,0) matches the one polarised along [001] in the calculations.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [6.22],
+   "frequency_err_THz": [0.12],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [4.04],
+   "frequency_err_THz": [0.06],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [1.26, 2.26, 2.85, 2.92],
+   "frequency_err_THz": [0.015, 0.03, 0.03, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [0.591, 1.06, 1.44, 1.7],
+   "frequency_err_THz": [0.01, 0.025, 0.03, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [6.09, 5.4, 4.55, 4.24],
+   "frequency_err_THz": [0.14, 0.15, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [4.03, 4.04, 4.06, 4.16],
+   "frequency_err_THz": [0.06, 0.06, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [1.49, 2.54, 2.76, 2.31, 1.72],
+   "frequency_err_THz": [0.04, 0.04, 0.11, 0.07, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [0.86, 1.65, 2.2, 2.63, 2.74],
+   "frequency_err_THz": [0.015, 0.03, 0.03, 0.03, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "LO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [5.89, 5.54, 5.0, 4.48, 4.2],
+   "frequency_err_THz": [0.15, 0.15, 0.15, 0.1, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "TO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [4.05, 4.1, 4.2, 4.25, 4.17],
+   "frequency_err_THz": [0.07, 0.08, 0.09, 0.1, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.005, 1.805, 2.54, 3.02, 3.15],
+   "frequency_err_THz": [0.025, 0.03, 0.035, 0.035, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [0.706, 1.255, 1.7, 2.01, 2.13],
+   "frequency_err_THz": [0.015, 0.02, 0.02, 0.03, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [6.2, 6.12, 5.98, 5.82, 5.73],
+   "frequency_err_THz": [0.1, 0.1, 0.1, 0.1, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [4.05, 4.04, 3.98, 3.85, 3.81],
+   "frequency_err_THz": [0.05, 0.05, 0.07, 0.06, 0.05]
+  }
+ ]
+}

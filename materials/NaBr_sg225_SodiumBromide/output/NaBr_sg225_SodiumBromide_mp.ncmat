@@ -1,0 +1,80 @@
+NCMAT v8
+#
+# Sodium bromide (NaBr, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1020K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     rocksalt structure"
+#    Wyckoff, R. W. G. [Crystal Structures 1, 1963]
+#    Crystallography Open Database entry 9008677
+#    https://www.crystallography.net/cod/9008677.html
+#
+# That entry has a=5.97324Aa (room temperature), in agreement with Deshpande
+# (1961, a=5.9738Aa at 31.5C).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9007464.html
+#    https://www.materialsproject.org/materials/mp-22916
+#
+# The VDOS curves were calculated with Phonopy [1] from the force constants of
+# mp-22916 in the Materials Project [2] (pheasy, without the non-analytic
+# term), at its relaxed cell (a=5.9303Aa).
+#
+# The heat capacity measured from 2.7 to 19.4K [3] gives a Debye temperature
+# of 224.6K at 0K, where the curves give 182K: their heat capacity is +87%
+# from the measured one at 4K and +22% at 18K. Their entropy is +4.6% from
+# that of NIST-JANAF [4] at 100K and +0.2% at 298.15K. Their mean squared
+# displacements at 297K are 0.0286 (Na) and 0.0241Aa^2 (Br), where X-ray
+# diffraction on a single crystal [5] gives 0.0228 and 0.0215Aa^2.
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, mp-22916 (force constants of the phonon calculation),
+#       https://www.materialsproject.org/materials/mp-22916
+#  [3]: Birch, J. A., Collins, J. G. and White, G. K., "Heat capacities and
+#       Gruneisen parameters for NaF and NaBr below 25K", Aust. J. Phys. 32
+#       (1979) 463, https://doi.org/10.1071/PH790463
+#  [4]: NIST-JANAF Thermochemical Tables, table Br-027 (sodium bromide),
+#       https://doi.org/10.18434/T42S31
+#  [5]: Chen, Y.-C., personal communication to the Crystallography Open
+#       Database (2025), 297K,
+#       https://www.crystallography.net/cod/3500146.html
+#
+@CELL
+  cubic 5.97324
+@SPACEGROUP
+  225
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0265
+  vdos_density .022585 .034639 .049371 .06721 .088775 .11509 .14797 .19054
+     .24979 .34918 .483 .55939 .66791 .9143 1 .59432 .25212 .25203 .41709 .68328
+     .63624 .27108 .10922 .04653 .0062785 5.7848e-05 6.558e-05 .0076106 .064043
+     .16679 .23051 .2149 .16982 .071169 .02007 .015612 .015431 .015496 .01578
+     .016237 .016707 .014905 .010857 .0080252 .0057569 .0037802 .0020247 .00060084
+     3.5133e-05 0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.027
+  vdos_density .0051809 .007806 .010908 .014507 .018672 .02353 .029323 .036524
+     .046343 .063818 .08572 .086336 .081601 .073056 .05358 .040608 .020543 .022267
+     .040262 .060239 .044573 .017182 .0076212 .0023749 .00018118 1.6886e-06
+     .0021274 .17691 .77329 1 .96998 .79061 .63048 .32471 .17267 .17929 .19153
+     .19861 .20481 .21078 .21555 .1948 .15185 .12456 .10343 .084026 .063356
+     .033391 .0037567 2.1894e-05 0

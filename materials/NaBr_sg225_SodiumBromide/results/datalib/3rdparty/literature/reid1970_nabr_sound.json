@@ -1,0 +1,64 @@
+{
+ "id": "reid1970_nabr_sound",
+ "reference": {
+  "authors": ["J.S.Reid", "T.Smith", "W.J.L.Buyers"],
+  "title": "Phonon frequencies in NaBr",
+  "publication": "Physical Review B 1 (1970) 1833-1844",
+  "year": 1970,
+  "doi": "10.1103/PhysRevB.1.1833"
+ },
+ "origin": "Sound velocities of NaBr at 295 K from the elastic constants given in Table V of the publication (C11 = 4.006, C12 = 1.045, C44 = 0.996 x 1e11 dyn/cm^2, from Lewis et al. 1967), as v = sqrt(C/rho) with the density 3.2033 g/cm^3 of a = 5.97324 Aa, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 3534,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 1762,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 3314,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2149,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 1762,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 3237,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2028,
+   "method": "elastic constants"
+  }
+ ]
+}

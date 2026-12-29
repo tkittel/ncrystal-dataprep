@@ -1,0 +1,20 @@
+{
+ "id": "janaf_br027_nabr_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Br-027 (sodium bromide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline NaBr per mol of NaBr, from 100 to 1000 K (melting point 1020 K), from table Br-027 of NIST-JANAF. An evaluation of calorimetry (below 300 K that of Gardner and Taylor 1964), so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [35.606, 66.818, 86.818, 87.136, 102.226, 114.311, 124.419, 133.156, 140.892, 147.864, 154.232]
+  }
+ ]
+}
