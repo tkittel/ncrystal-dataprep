@@ -1,0 +1,14 @@
+# J. W. Downs, F. K. Ross and G. V. Gibbs, Acta Cryst. B41 (1985) 425, p.
+# 428, Table 1: refined structural parameters of a single crystal of BeO
+# at room temperature, from neutron diffraction (sin(theta)/lambda 0.21 to
+# 0.68 1/Aa) and from gamma-ray diffraction (103 keV) with four models:
+# IAM and GSF (0.21 to 1.16 1/Aa), IAM-HO and GSF-HO (high order data, 0.85
+# to 1.16 1/Aa). U in Aa^2, z(O) fractional, _err the esds as printed (none
+# printed for Beq = (8/3) pi^2 (2 U11 + U33), Aa^2), R(|F|^2), wR(|F|^2)
+# and goodness of fit as printed.
+refinement,radiation,stl_min,stl_max,z_O,z_O_err,U11_Be,U11_Be_err,U33_Be,U33_Be_err,Beq_Be,U11_O,U11_O_err,U33_O,U33_O_err,Beq_O,R_F2,wR_F2,gof
+Neutron,neutron,0.21,0.68,0.377756,0.000691,0.0093,0.0004,0.0022,0.0006,0.55,0.0074,0.0006,0.0074,0.0008,0.58,0.0337,0.0446,3.936
+IAM,gamma,0.21,1.16,0.378201,0.000208,0.0046,0.0002,0.0035,0.0003,0.34,0.0026,0.0001,0.0024,0.0001,0.20,0.0353,0.0393,1.994
+GSF,gamma,0.21,1.16,0.378199,0.000194,0.0045,0.0002,0.0035,0.0003,0.33,0.00282,0.00008,0.0026,0.0001,0.22,0.0331,0.0367,1.861
+IAM-HO,gamma,0.85,1.16,0.378341,0.000142,0.0046,0.0001,0.0042,0.0002,0.35,0.0033,0.0001,0.0031,0.0001,0.25,0.0224,0.0274,1.008
+GSF-HO,gamma,0.85,1.16,0.378343,0.000141,0.0045,0.0001,0.0041,0.0002,0.34,0.0033,0.0001,0.0032,0.0001,0.26,0.0223,0.0273,1.005

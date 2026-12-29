@@ -1,0 +1,3 @@
+stdlib = [ "BeO_sg186.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

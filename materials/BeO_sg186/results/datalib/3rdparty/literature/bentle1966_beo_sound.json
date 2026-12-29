@@ -1,0 +1,50 @@
+{
+ "id": "bentle1966_beo_sound",
+ "reference": {
+  "authors": ["G.G.Bentle"],
+  "title": "Elastic constants of single-crystal BeO at room temperature",
+  "publication": "Journal of the American Ceramic Society 49 (1966) 125-128",
+  "year": 1966,
+  "doi": "10.1111/j.1151-2916.1966.tb15389.x"
+ },
+ "origin": "Sound velocities of BeO at room temperature (taken as 293 K), from the elastic constants measured by ultrasonic pulse echo on single crystals, as given in the abstract of the publication (C11 = 470, C12 = 168, C13 = 119, C33 = 494, C44 = 153 GPa, C66 = (C11-C12)/2), v = sqrt(C/rho) with the X-ray density 3.008 g/cm3, along [001] (Gamma-A: C33, C44) and in the basal plane, where they do not depend on the direction (Gamma-M: C11, C66, C44), one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 12814,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "TA [100]",
+   "velocity_m_per_s": 7131,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 12499,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 7085,
+   "method": "ultrasound"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 7131,
+   "method": "ultrasound"
+  }
+ ]
+}

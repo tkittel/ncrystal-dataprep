@@ -1,0 +1,10 @@
+# G. T. Furukawa and M. L. Reilly, in NBS Report 9905 (1968), pp. 28-47,
+# text of pp. 33 to 35: adiabatic calorimetry of sintered BeO (crystallites
+# of about 3e-6 m, 77.354 g) from 15.6 to 370 K. Stated uncertainty of the
+# smoothed heat capacities 0.1% above 100 K, up to 5 to 10% at 15 K. Debye
+# temperature at 0 K of their extrapolation below 15 K (guided by MgO), and
+# that reported by Gmelin as quoted there.
+quantity,value,error,unit,note
+debye_temperature_0K,1269,,K,extrapolation of this study
+debye_temperature_0K,1400,10,K,Gmelin as quoted
+lowest_temperature,15.6,,K,lowest temperature measured

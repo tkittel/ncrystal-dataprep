@@ -1,0 +1,20 @@
+{
+ "id": "downs1985_beo_o_neutron",
+ "reference": {
+  "authors": ["J.W.Downs", "F.K.Ross", "G.V.Gibbs"],
+  "title": "The effects of extinction on the refined structural parameters of crystalline BeO: a neutron and gamma-ray diffraction study",
+  "publication": "Acta Crystallographica B41 (1985) 425-431",
+  "year": 1985,
+  "doi": "10.1107/S0108768185002403"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in BeO from neutron diffraction on the same single crystal at room temperature (taken as 293 K), strongly affected by extinction (goodness of fit 3.9), from U11 and U33 of Table 1, Ueq = (2 U11 + U33)/3, with the esds.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0074],
+   "msd_err_AA2": [0.000481]
+  }
+ ]
+}

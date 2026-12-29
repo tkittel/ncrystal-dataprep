@@ -1,0 +1,27 @@
+{
+ "id": "hazen1986_beo_be_rt",
+ "reference": {
+  "authors": ["R.M.Hazen", "L.W.Finger"],
+  "title": "High-pressure and high-temperature crystal chemistry of beryllium oxide",
+  "publication": "Journal of Applied Physics 59 (1986) 3728-3733",
+  "year": 1986,
+  "doi": "10.1063/1.336756"
+ },
+ "origin": "Mean squared displacement (Ueq) of Be in BeO at room temperature (taken as 293 K), from the anisotropic displacements of X-ray diffraction on three single crystals of synthetic BeO (crystals 1 and 2 in air, crystal 3 in its mount), as given in COD 9014120, 9014858 and 9014411, with U12 set to U11/2 as the site symmetry 3m requires. One series per crystal.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.007767]
+  },
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.006752]
+  },
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.005625]
+  }
+ ]
+}

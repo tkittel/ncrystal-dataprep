@@ -1,0 +1,53 @@
+{
+ "id": "ostheller1968_beo_gamma",
+ "reference": {
+  "authors": ["G.L.Ostheller", "R.E.Schmunk", "R.J.Kearney"],
+  "title": "Phonon dispersion relation of beryllium oxide",
+  "publication": "Report IN-1129, Idaho Nuclear Corporation (1968)",
+  "year": 1968,
+  "doi": "10.2172/4508063"
+ },
+ "origin": "Energies of the optical phonons of BeO at the zone centre at room temperature (taken as 293 K): the infrared and Raman frequencies of E. Loh, Physical Review 166 (1968) 673, as quoted in the text of the report (340, 684(9.5), 725, 1095 and 1085 1/cm for E2, E2, E1 transverse, E1 longitudinal and A1 longitudinal, converted to meV). One series per mode.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2",
+   "xi": [0.0],
+   "energy_meV": [42.15],
+   "method": "Raman"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2",
+   "xi": [0.0],
+   "energy_meV": [84.81],
+   "energy_err_meV": [1.18],
+   "method": "Raman"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1 (TO)",
+   "xi": [0.0],
+   "energy_meV": [89.89]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1 (LO)",
+   "xi": [0.0],
+   "energy_meV": [135.76]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1 (LO)",
+   "xi": [0.0],
+   "energy_meV": [134.52]
+  }
+ ]
+}

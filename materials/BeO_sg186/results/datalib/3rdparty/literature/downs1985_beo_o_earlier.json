@@ -1,0 +1,25 @@
+{
+ "id": "downs1985_beo_o_earlier",
+ "reference": {
+  "authors": ["J.W.Downs", "F.K.Ross", "G.V.Gibbs"],
+  "title": "The effects of extinction on the refined structural parameters of crystalline BeO: a neutron and gamma-ray diffraction study",
+  "publication": "Acta Crystallographica B41 (1985) 425-431",
+  "year": 1985,
+  "doi": "10.1107/S0108768185002403"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in BeO from earlier neutron refinements as given in Table 3 of the publication: Pryor and Sabine 1964 (powder) and Sabine and Hogg 1969 (single crystal), U = B / (8 pi^2) with the esds, temperature not given (taken as 293 K). One series per refinement.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00342],
+   "msd_err_AA2": [0.000633]
+  },
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.006713],
+   "msd_err_AA2": [0.00114]
+  }
+ ]
+}

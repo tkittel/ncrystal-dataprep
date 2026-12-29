@@ -1,0 +1,14 @@
+# G. L. Ostheller, R. E. Schmunk and R. J. Kearney, report IN-1129 (1968),
+# text of pp. iii, 3 and 19: energies (meV) of the zone centre optical
+# phonons. "neutron": the intercept of the two optical branches measured
+# along [0001] and [01-10] (40.9 +- 0.75 meV, E2 low). "optical": the
+# infrared and Raman values of E. Loh (Phys. Rev. 166 (1968) 673) as quoted
+# there, in 1/cm (340 E2, 684 +- 9.5 E2, 725 E1 transverse, 1095 E1
+# longitudinal, 1085 A1 longitudinal).
+mode,method,value,error,unit
+E2 low,neutron,40.9,0.75,meV
+E2 low,optical,340,,1/cm
+E2 high,optical,684,9.5,1/cm
+E1 TO,optical,725,,1/cm
+E1 LO,optical,1095,,1/cm
+A1 LO,optical,1085,,1/cm
