@@ -1,0 +1,20 @@
+{
+ "id": "janaf_h057_mgoh2",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table H-057 (magnesium hydroxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline Mg(OH)2 per mol of Mg(OH)2, from 100 to 500 K (it decomposes into MgO and water vapour at about 540 K under 1 bar of water vapour), from table H-057 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0],
+   "cp_J_per_K_mol": [21.618, 56.868, 77.249, 77.555, 91.705, 99.617]
+  }
+ ]
+}

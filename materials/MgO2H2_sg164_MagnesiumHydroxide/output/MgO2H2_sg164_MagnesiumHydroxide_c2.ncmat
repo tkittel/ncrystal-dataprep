@@ -1,6 +1,57 @@
 NCMAT v8
 #
-# Comparison only: VDOS curves of output/vdos_c2.txt.
+# Magnesium hydroxide (Mg(OH)2, brucite, trigonal, SG-164 / P-3m1)
+#
+# Under usual conditions this phase exists from 0K until it decomposes into MgO
+# and water vapour, at about 540K under 1 bar of water vapour (NIST-JANAF),
+# and at lower temperatures under lower water vapour pressures.
+#
+# Structure converted from:
+#
+#    "Static compression and H disorder in brucite, Mg(OH)2, to 11 GPa: a
+#     powder neutron diffraction study" (at ambient pressure)
+#    Catti, M., Ferraris, G., Hull, S. and Pavese, A. [Physics and Chemistry
+#    of Minerals 22, 1995]
+#    DOI: https://dx.doi.org/10.1007/BF00202300
+#    Crystallography Open Database entry 9006330
+#    https://www.crystallography.net/cod/9006330.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1000054.html
+#    https://www.materialsproject.org/materials/mp-30247
+#
+# The anisotropic displacements (uij) are those measured by single crystal
+# neutron diffraction at 298K, with one H site [6]. Only their shapes are used,
+# the magnitudes of the displacements follow from the VDOS curves.
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-626143 in phonondb, a C2 structure with H off the 3-fold
+# axis, made at its relaxed cell, after symmetrising the force constants and
+# leaving out the imaginary modes (1764 on a mesh of 29x29x19, the lowest at
+# -5.52THz):
+#     https://mdr.nims.go.jp/datasets/fd71244d-b8f1-48b8-908c-21e598d29d8b
+#
+# The measured entropy [5] implies phonon energies 0.3% higher than those of
+# the curves at 298K, and the mean squared displacements at 293K are
+# 0.0648Aa^2 (H), 0.0081Aa^2 (O) and 0.0078Aa^2 (Mg), while neutron
+# diffraction gives Ueq of 0.038Aa^2 (H), 0.009Aa^2 (O) and 0.010Aa^2 (Mg)
+# [6], and 0.031Aa^2 (H), 0.005Aa^2 (O) and 0.005Aa^2 (Mg) [4]. From 70 to
+# 298K, the measured Ueq [6] grow by 0.0103Aa^2 (H), 0.0029Aa^2 (O) and
+# 0.0031Aa^2 (Mg), and these msd by 0.0341Aa^2, 0.0043Aa^2 and 0.0046Aa^2.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [4]: Catti, M. et al., Physics and Chemistry of Minerals 22 (1995) 200,
+#       https://doi.org/10.1007/BF00202300
+#  [5]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), tables H-057, Mg-008
+#       and H-064, https://doi.org/10.18434/T42S31
+#  [6]: Desgranges, L., Calvarin, G. and Chevrier, G., "Interlayer
+#       Interactions in M(OH)2: A Neutron Diffraction Study of Mg(OH)2", Acta
+#       Crystallographica B 52 (1996) 82,
+#       https://doi.org/10.1107/S0108768195008275
 #
 @CELL
   lengths 3.14979 !! 4.7702

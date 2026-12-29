@@ -1,0 +1,19 @@
+{
+ "id": "desgranges1996_mgoh2_o",
+ "reference": {
+  "authors": ["L.Desgranges", "G.Calvarin", "G.Chevrier"],
+  "title": "Interlayer interactions in M(OH)2: a neutron diffraction study of Mg(OH)2",
+  "publication": "Acta Crystallographica B52 (1996) 82-86",
+  "year": 1996,
+  "doi": "10.1107/S0108768195008275"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in Mg(OH)2 at 70 and 298 K, from single crystal neutron diffraction, with one H site: from u11 and u33 of Table 2 of the publication (U22 = U11, U12 = U11/2 and U13 = U23 = 0 by symmetry) and the cells of Table 1.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [70.0, 298.0],
+   "msd_AA2": [0.00647, 0.00937]
+  }
+ ]
+}

@@ -22,10 +22,11 @@
 ################################################################################
 
 # Phonons of Mg(OH)2 from phonondb (P-3m1 and C2): VDOS curves per element
-# and msd at 293K, for comparisons only (both are unstable, imaginary modes
-# left out). The force constants are symmetrised first, and modes below 0.5
-# THz are left out of the msd: otherwise phonopy's thermal displacements
-# fail for these calculations (0.03% of the modes, between 0.05 and 0.5 THz).
+# and msd at 293K, for comparisons and the candidate data files (both are
+# unstable, imaginary modes left out). The force constants are symmetrised
+# first, and modes below 0.5 THz are left out of the msd: otherwise
+# phonopy's thermal displacements fail for these calculations (0.03% of the
+# modes, between 0.05 and 0.5 THz).
 
 import json
 

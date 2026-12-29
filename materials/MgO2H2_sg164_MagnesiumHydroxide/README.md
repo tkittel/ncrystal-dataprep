@@ -191,8 +191,14 @@ and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (H-057).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (to 300K) and entropy (to
+500K) against NIST-JANAF H-057, of the msd of each element against the Ueq
+of Desgranges et al. 1996 at 70 and 298K (one H site, the model of the uij
+of the file, with the Ueq of one of the split H sites in the comment) and
+the displacements of Catti et al. 1995, and of the phonon spectra, with
+the two sets of phonondb curves of `output/` (P-3m1 and C2) as extra data
+files, and the summary of `results/summary.md`.
 
 ## Open issues
 

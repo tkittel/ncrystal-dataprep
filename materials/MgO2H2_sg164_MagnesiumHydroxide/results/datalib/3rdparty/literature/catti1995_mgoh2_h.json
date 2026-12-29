@@ -1,0 +1,19 @@
+{
+ "id": "catti1995_mgoh2_h",
+ "reference": {
+  "authors": ["M.Catti", "G.Ferraris", "S.Hull", "A.Pavese"],
+  "title": "Static compression and H disorder in brucite, Mg(OH)2, to 11 GPa: a powder neutron diffraction study",
+  "publication": "Physics and Chemistry of Minerals 22 (1995) 200-206",
+  "year": 1995,
+  "doi": "10.1007/BF00202300"
+ },
+ "origin": "Mean squared displacement of H in Mg(OH)2 (Ueq, from the anisotropic displacements), from powder neutron diffraction at ambient pressure, as given in COD entry 9006330 (the temperature is not stated there, taken as 293 K).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.03141]
+  }
+ ]
+}
