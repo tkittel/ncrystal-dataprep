@@ -1,0 +1,142 @@
+{
+ "ThO2_sg225_ThoriumDioxide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "clausen1987_table1.csv": {
+  "doi": "10.1039/F29878301109",
+  "note": "values transcribed from the table (shell model parameters)",
+  "origin": "K. Clausen et al., J. Chem. Soc., Faraday Trans. 2 83 (1987) 1109, Table 1",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1039/F29878301109"
+ },
+ "cod_1537721.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Chiotti and White 1967, compared",
+  "origin": "Crystallography Open Database entry 1537721",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1537721.html"
+ },
+ "cod_1541590.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Hund and Duerrwaechter 1951, compared",
+  "origin": "Crystallography Open Database entry 1541590",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1541590.html"
+ },
+ "cod_9009046.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, used",
+  "origin": "Crystallography Open Database entry 9009046",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009046.html"
+ },
+ "endf71_o16_total.txt": {
+  "doi": "10.1016/j.nds.2011.11.002",
+  "note": "subtracted by Hu et al. 2022 (EXFOR 32865) from their ThO2 data, added back here",
+  "origin": "ENDF/B-VII.1, O-16 (MAT 825), total cross section",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://www.nndc.bnl.gov/endf-b7.1/zips/ENDF-B-VII.1-neutrons.zip"
+ },
+ "exfor_20161002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Beshai 1966, ceramic ThO2 at 20 and 750 C, from a figure (by the EXFOR compiler)",
+  "origin": "EXFOR subentry 20161002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/201/20161.json"
+ },
+ "exfor_20161005.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Beshai 1966, ceramic ThO2 at 20 and 750 C, from a figure (by the EXFOR compiler)",
+  "origin": "EXFOR subentry 20161005",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/201/20161.json"
+ },
+ "exfor_22138002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Waschkowski et al. 1989, Th from ThO2 above 1 eV",
+  "origin": "EXFOR subentry 22138002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/221/22138.json"
+ },
+ "exfor_32865002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Hu et al. 2022, sintered ThO2, per Th with the O-16 total of ENDF/B-VII.1 subtracted",
+  "origin": "EXFOR subentry 32865002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/328/32865.json"
+ },
+ "exfor_32865003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "Hu et al. 2022, sintered ThO2, per Th with the O-16 total of ENDF/B-VII.1 subtracted",
+  "origin": "EXFOR subentry 32865003",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/328/32865.json"
+ },
+ "mp-643.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-643",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-643"
+ },
+ "mp-643_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "VDOS candidate",
+  "origin": "Materials Project phonons of mp-643",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-643"
+ },
+ "osborne1953_table1.csv": {
+  "doi": "10.2172/4428729",
+  "note": "values transcribed from the table (measured heat capacity, cal/(deg mol), 1 cal = 4.184 J)",
+  "origin": "D. W. Osborne and E. F. Westrum, report ANL-5085 (1953), also J. Chem. Phys. 21 (1953) 1884, Table I",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.2172/4428729"
+ },
+ "osborne1953_table2.csv": {
+  "doi": "10.2172/4428729",
+  "note": "values transcribed from the table (smoothed thermodynamic functions, cal and deg, per mol)",
+  "origin": "D. W. Osborne and E. F. Westrum, report ANL-5085 (1953), also J. Chem. Phys. 21 (1953) 1884, Table II",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.2172/4428729"
+ },
+ "phonondb_mp-643_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295",
+  "note": "VDOS candidate",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-643",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295"
+ },
+ "willis1963_table5.csv": {
+  "doi": "10.1098/rspa.1963.0118",
+  "note": "values transcribed from the table (B in Aa^2, T in C)",
+  "origin": "B. T. M. Willis, Proc. R. Soc. Lond. A 274 (1963) 134, Table 5",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1098/rspa.1963.0118"
+ }
+}

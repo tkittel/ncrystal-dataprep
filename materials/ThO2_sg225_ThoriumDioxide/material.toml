@@ -1,0 +1,3 @@
+stdlib = [ "ThO2_sg225_ThoriumDioxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

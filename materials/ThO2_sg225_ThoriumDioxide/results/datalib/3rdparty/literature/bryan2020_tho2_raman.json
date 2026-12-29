@@ -1,0 +1,22 @@
+{
+ "id": "bryan2020_tho2_raman",
+ "reference": {
+  "authors": ["M.S.Bryan", "L.Fu", "K.Rickert", "D.Turner", "T.A.Prusnick", "J.M.Mann", "D.L.Abernathy", "C.A.Marianetti", "M.E.Manley"],
+  "title": "Nonlinear propagating modes beyond the phonons in fluorite-structured crystals",
+  "publication": "Communications Physics 3 (2020) 217",
+  "year": 2020,
+  "doi": "10.1038/s42005-020-00483-2"
+ },
+ "origin": "Energy of the Raman active (T2g) mode of ThO2 at the zone centre, from Raman spectra (532 and 633 nm excitation), as \"approximately 465 cm-1\" in the caption of Fig. S1 of the Supplementary Information of the publication. Temperature not stated, taken as 293 K.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "T2g",
+   "xi": [0.0],
+   "wavenumber_invcm": [465.0]
+  }
+ ]
+}

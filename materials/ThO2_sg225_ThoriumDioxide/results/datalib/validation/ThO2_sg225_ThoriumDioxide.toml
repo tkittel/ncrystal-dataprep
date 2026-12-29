@@ -1,0 +1,119 @@
+summary = """
+Thorium dioxide (thoria) in the fluorite structure, with the lattice parameter of room temperature (a = 5.5997 Aa). The phonon spectra come from a PBEsol calculation with phonopy (phonondb, mp-643, with Born charges). Their harmonic heat capacity is within 1.2% of the measured one from 20 to 150 K (Osborne and Westrum 1953) and their entropy within 0.8% from 50 to 300 K. The mean squared displacements at 293 K, 0.0028 Aa^2 for Th and 0.0053 Aa^2 for O, are +10% and +12% from neutron diffraction on single crystals (Willis 1963), not corrected for thermal diffuse scattering.
+
+Below 20 K the measured heat capacity is above the calculation. Total cross sections of sintered ThO2 (Hu et al. 2022) are 4 to 6% below the file from 10 to 30 meV and 5 to 8% below from 1 to 3.6 eV, where the measured total cross section of Th is 6% below that of NCrystal for a free atom.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of ThO2_sg225_ThoriumDioxide.ncmat against the measured heat
+# capacity and entropy, the displacements of Th and O from neutron
+# diffraction, phonon branches and total cross sections.
+
+[[datafile]]
+file = "ThO2_sg225_ThoriumDioxide_clausen.ncmat"
+label = "shell model, Clausen et al. 1987"
+reason = "VDOS of the shell model of Clausen et al. 1987 (Table 1 of the publication), fitted to the phonon dispersion measured at 293 K and to optical zone centre energies. Heat capacity -42% at 10 K, -23% at 15 K, -13.8% at 21 K, -4.0% at 50 K and +0.5% at 100 K from the measured one (ThO2_sg225_ThoriumDioxide.ncmat -34% at 10 K, -11% at 15 K, +0.4% at 21 K, +0.6% at 50 K and +1.2% at 100 K). Its acoustic phonons are too stiff near the zone centre (elastic constants c11, c12, c44 of 392, 156 and 97 GPa), and its LO branch rises to 92 meV at X, which no measurement constrains. Mean squared displacements at 293 K -11% (Th) and +10% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat."
+extra = true
+
+[[datafile]]
+file = "ThO2_sg225_ThoriumDioxide_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-643, pheasy, without Born charges, a = 5.560 Aa). Heat capacity -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K from the measured one, entropy at 298 K +0.3% (ThO2_sg225_ThoriumDioxide.ncmat +0.3%), displacements at 293 K +1.4% (Th) and +0.0% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat. Without Born charges its LO modes near the zone centre are far too low."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of ThO2 powder from 10 to 305 K (Osborne and Westrum 1953, probable error of their smoothed values 0.1% above 25 K and 3% at 10 K). ThO2_sg225_ThoriumDioxide.ncmat is -34% at 10 K, -11% at 15 K, +0.4% at 21 K, +0.6% at 50 K and +1.2% at 100 K from it, within 1.2% from 20 to 150 K. At 10 and 15 K the measured values are above all calculations shown: at 10 K they give a Debye temperature of 351 K, while the phonons of ThO2_sg225_ThoriumDioxide.ncmat give 417 K at low temperatures. The shell model of Clausen et al. 1987 is -42% at 10 K, -23% at 15 K, -13.8% at 21 K, -4.0% at 50 K and +0.5% at 100 K: its acoustic phonons are too stiff, with elastic constants c11, c12 and c44 of 392, 156 and 97 GPa, against 370, 117 and 80 GPa from the phonons of ThO2_sg225_ThoriumDioxide.ncmat. The Materials Project is -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K. Cp - Cv, estimated as T V beta^2 K with the thermal expansion of Hoch and Momin (as given by Fink et al. 1977) and the bulk modulus from the phonons of ThO2_sg225_ThoriumDioxide.ncmat (202 GPa), is 0.6% of Cp at 150 K and 1.6% at 298 K, as large as the differences between the curves there, so the plot ends at 150 K."
+xmin = 8
+xmax = 150
+
+[[plot.data]]
+literature = "osborne1953_tho2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy from the measured heat capacity (Osborne and Westrum 1953, Table II). ThO2_sg225_ThoriumDioxide.ncmat is +0.5% from it at 100 K and +0.3% at 298 K, the shell model of Clausen et al. -3.0% and -1.6%, the Materials Project +0.5% and +0.3%. A harmonic entropy above the measured one means phonon energies too low."
+xmin = 40
+xmax = 310
+
+[[plot.data]]
+literature = "osborne1953_tho2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Neutron diffraction on two single crystals of fused ThO2 (Willis 1963, Table 5), corrected for extinction (scaled to the room temperature values of part I of the study) but not for thermal diffuse scattering, which lowers the B refined. At room temperature (both crystals) 0.0025(4) and 0.0025(5) Aa^2 for Th and 0.0047(5) and 0.0047(6) Aa^2 for O. ThO2_sg225_ThoriumDioxide.ncmat is +10% (Th) and +12% (O) from these, the shell model of Clausen et al. 1987 -2% and +24%, the Materials Project +11% and +12%. At 1020 C the measured values are 11% (Th) and 7% (O) above ThO2_sg225_ThoriumDioxide.ncmat, which has the phonons of room temperature at all temperatures, while thermal expansion softens them. Above room temperature the O atoms are also displaced along <111> (Willis 1963), which raises B of O in this isotropic refinement."
+xmin = 5
+xmax = 1400
+
+[[plot.data]]
+literature = "willis1963_tho2_th"
+element = "Th"
+
+[[plot.data]]
+literature = "willis1963_tho2_o"
+element = "O"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "No measured branches are shown: those of Clausen et al. 1987 (293 K, triple axis spectrometers, the LO modes too weak to observe) and Bryan et al. 2020 (ARCS) are given in figures only. The shell model of Clausen et al. was fitted to their measurements and to the optical zone centre energies (Raman, TO and LO). The lowest modes at X and L of phonondb (PBEsol, a = 5.5615 Aa), from which the phonon spectra of ThO2_sg225_ThoriumDioxide.ncmat come, are 5.8% below and 1.6% below those of the shell model, its TO, Raman and LO energies at the zone centre 35.1, 56.0 and 70.6 meV against 33.5, 57.9 and 70.7 meV. Its Raman energy is 2.9% below the one measured by Bryan et al. (465 cm-1, 57.7 meV). The LO branch of the shell model rises to 92 meV at X (as in Fig. 1 of Clausen et al., where no measured point constrains it), that of phonondb to 73 meV. The Materials Project has no Born charges, so no LO-TO splitting."
+
+[[plot.data]]
+literature = "bryan2020_tho2_raman"
+
+[[plot.data]]
+literature = "togo_phonondb_mp643_tho2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "clausen1987_tho2_model"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_datafile = "ThO2_sg225_ThoriumDioxide_clausen.ncmat"
+
+[[plot.data]]
+literature = "materialsproject_mp643_tho2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.11 THz, and the curves were checked by eye."
+vdos_of_datafile = "ThO2_sg225_ThoriumDioxide_mp.ncmat"
+
+[[plot]]
+kind = "total_xs"
+title = "total cross section"
+cfg = [""]
+extra_cfg = ["temp=750C"]
+comment = "Total cross sections of sintered ThO2 discs (Hu et al. 2022, given per Th in EXFOR with twice the O-16 cross section of ENDF/B-VII.1 subtracted, which is added back here) and of ceramic discs (Beshai 1966, 22.5 mm thick, 8.71 g/cm^3, digitised from a figure by the EXFOR compilers, at 20 C, and at 750 C on request). Medians of data / ThO2_sg225_ThoriumDioxide.ncmat: from 2 to 10 meV 0.84 and 0.90 (Hu et al., two samples) and 0.86 and 0.87 (Beshai, 20 and 750 C), where Bragg scattering makes up 23 to 61% of the cross section of the file and depends on the grain size and texture of the samples, from 10 to 30 meV 0.94 and 0.96 (Hu et al.) and 0.91 and 0.92 (Beshai), from 0.1 to 0.3 eV 0.97 and 1.00 and from 1 to 3.6 eV 0.92 and 0.95. There the total cross section of Th measured at 1.26 eV, 13.37(8) barn (Waschkowski et al. 1989, EXFOR 22138002), is 6.4% below that of NCrystal for a free Th atom (14.29 barn: scattering from its bound coherent scattering length of 10.31 fm, plus capture). The phonon spectra of the other candidates change the cross section by at most 0.1% from 2 meV to 4 eV."
+xmin = 0.001
+xmax = 5
+
+[[plot.data]]
+literature = "hu2022_tho2"
+divide_by = 3
+
+[[plot.data]]
+exfor = "20161002"
+divide_by = 3
+
+[[plot.data]]
+exfor = "20161005"
+divide_by = 3
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of ThO2 powder was found. The measured phonon branches (Clausen et al. 1987, Bryan et al. 2020) are given in figures only."

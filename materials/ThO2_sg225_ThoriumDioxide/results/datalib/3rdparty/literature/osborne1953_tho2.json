@@ -1,0 +1,19 @@
+{
+ "id": "osborne1953_tho2",
+ "reference": {
+  "authors": ["D.W.Osborne", "E.F.Westrum"],
+  "title": "The heat capacity of thorium dioxide from 10 to 305 K. The heat capacity anomalies in uranium dioxide and neptunium dioxide",
+  "publication": "Report ANL-5085, Argonne National Laboratory (1953), also Journal of Chemical Physics 21 (1953) 1884",
+  "year": 1953,
+  "doi": "10.2172/4428729"
+ },
+ "origin": "Heat capacity Cp of ThO2 (185.504 g of electrically fused ThO2, ground and sieved to 200 mesh and ignited at 800 C) from 10 to 305 K, per mol of ThO2, from adiabatic calorimetry, all measured points of Table I of the report, converted from cal/(deg mol) with the thermochemical calorie of 4.184 J. Probable error of the smoothed values (Table II) 0.1% above 25 K, 1% at 14 K and 3% at 10 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10.19, 11.85, 13.44, 15.15, 17.09, 19.14, 21.18, 23.27, 25.46, 27.83, 30.52, 33.59, 37.0, 40.93, 45.48, 50.49, 55.86, 61.39, 61.43, 61.63, 67.11, 67.15, 72.93, 74.95, 79.41, 84.37, 86.35, 92.34, 99.61, 106.97, 114.43, 122.3, 130.77, 139.55, 148.37, 157.3, 166.27, 175.73, 185.66, 185.75, 195.64, 195.89, 205.69, 215.83, 226.06, 236.26, 246.35, 256.45, 266.58, 276.62, 286.58, 296.52, 305.4],
+   "cp_J_per_K_mol": [0.1423, 0.2008, 0.2929, 0.4142, 0.5941, 0.8661, 1.213, 1.648, 2.18, 2.82, 3.619, 4.602, 5.728, 7.084, 8.623, 10.33, 12.13, 13.96, 13.97, 14.04, 15.83, 15.84, 17.7, 18.33, 19.76, 21.35, 22.0, 23.84, 26.02, 28.22, 30.41, 32.65, 34.97, 37.34, 39.54, 41.66, 43.64, 45.61, 47.49, 47.53, 49.29, 49.37, 51.0, 52.55, 54.02, 55.4, 56.65, 57.78, 58.87, 59.87, 60.79, 61.63, 62.38]
+  }
+ ]
+}

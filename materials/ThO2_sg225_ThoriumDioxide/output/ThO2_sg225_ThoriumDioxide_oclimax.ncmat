@@ -1,0 +1,119 @@
+NCMAT v8
+#
+# Thorium dioxide (ThO2, thoria, thorianite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 3643K (melting point
+# [1]).
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Fluorite structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9009046
+#    https://www.crystallography.net/cod/9009046.html
+#
+# Its lattice parameter (a=5.5997Aa) is that of room temperature.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1537721.html
+#    https://www.crystallography.net/cod/1541590.html
+#    https://www.materialsproject.org/materials/mp-643
+#
+# The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
+# with OCLIMAX [8] from the phonopy [2] files of phonondb [3]. They start at
+# 9.5meV (Th) and 10.5meV (O), and NCrystal extends them below as E^2. Their
+# harmonic heat capacity is +16.1%, +5.8% and +2.6% from the one measured [4]
+# at 19.14, 50.49 and 99.61K. Their mean squared displacements at 293K are Th
+# 0.0031 and O 0.0052Aa^2, while neutron diffraction on single crystals at
+# room temperature gives 0.0025 and 0.0047Aa^2 [5].
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# NCrystal uses the bound coherent scattering length of Th measured with
+# slow neutrons (10.31fm). The total cross section of Th measured at 1.26eV
+# [7] is 6% below that of NCrystal for a free Th atom, so the total cross
+# section of ThO2 is overestimated at epithermal energies.
+#
+# References:
+#  [1]: Fink, J. K., Chasanov, M. G. and Leibowitz, L., "Thermophysical
+#       properties of thorium and uranium systems for use in reactor safety
+#       analysis", report ANL-CEN-RSD-77-1 (1977),
+#       https://doi.org/10.2172/5291605
+#  [2]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [3]: Kyoto University database of phonon calculations (phonondb), files
+#       for ThO2 (mp-643) of its version of 2018-04-17. A later version is
+#       at:
+#       https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295
+#  [4]: Osborne, D. W. and Westrum, E. F., "The heat capacity of thorium
+#       dioxide from 10 to 305 K. The heat capacity anomalies in uranium
+#       dioxide and neptunium dioxide", Journal of Chemical Physics 21
+#       (1953) 1884, https://doi.org/10.1063/1.1698683
+#  [5]: Willis, B. T. M., "Neutron diffraction studies of the actinide
+#       oxides II. Thermal motions of the atoms in uranium dioxide and
+#       thorium dioxide between room temperature and 1100 C", Proceedings of
+#       the Royal Society A 274 (1963) 134,
+#       https://doi.org/10.1098/rspa.1963.0118
+#  [7]: Waschkowski, W., Knopf, K. and Koester, L., "Streuung langsamer
+#       Neutronen an Thorium", Zeitschrift fuer Naturforschung A 44 (1989)
+#       173, https://doi.org/10.1515/zna-1989-0302
+#  [8]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+#       Chemical Theory and Computation 16 (2020) 5212,
+#       https://doi.org/10.1021/acs.jctc.0c00569
+#
+@CELL
+  cubic 5.5997
+@SPACEGROUP
+  225
+@ATOMSITES
+  Th 0 0 0
+  O 1/4 1/4 1/4
+@DYNINFO
+  element  Th
+  fraction 1/3
+  type     vdos
+  vdos_egrid .00949967 0.07749738318518518
+  vdos_density .105809 .139722 .161179 .276232 .63005 1 .586921 .472521 .395368
+   .339903 .255613 .204723 .162495 .21776 .180513 .17198 .194407 .164948 .1833
+   .170662 .171773 .158779 .23321 .339368 .435256 .363659 .182397 .111424
+   .0897744 .0709367 .0588308 .0459228 .0337487 .0227957 .0204002 .0093145
+   .00278584 .00192427 .00216093 .00228274 .00252325 .0027151 .00290553
+   .00341588 .00400019 .00490358 .0064702 .0091119 .0136646 .0180705 .0184969
+   .0163212 .0129915 .0112749 .0095563 .00823065 .00832567 .00795586 .00718264
+   .00659665 .00584715 .00614822 .00598668 .00519453 .00536021 .00563247
+   .00538705 .00474409 .00424159 .00390517 .00388192 .00336759 .00245392
+   .00165912 .00123173 .00114129 .00109165 .000964884 .000862688 .00104399
+   .00130495 .00125756 .00117359 .00110997 .00122106 .00147028 .00164236
+   .00151318 .00163503 .00238511 .00315591 .00319577 .0032149 .00322284 .0024806
+   .00147439 .000828589 .000993441 .00162629 .00157568 .00103926 .000577738
+   .000513344 .000771719 .00119948 .00174515 .00183668 .00148161 .00123061
+   .0013011 .00155449 .00181333 .00191867 .00197168 .0020743 .00215661 .00216718
+   .00222239 .00233161 .00246594 .00271806 .00295273 .00314937 .00327497
+   .00313001 .0028722 .0026437 .00240051 .0021552 .00185124 .00143137 .000934903
+   .000456732 .000145885 2.81081e-05 3.11288e-06 0
+@DYNINFO
+  element  O
+  fraction 2/3
+  type     vdos
+  vdos_egrid .0104996 0.07749738345864661
+  vdos_density .0146951 .02045 .0273524 .026075 .0148345 .014235 .0107407
+   .00790109 .0112086 .00892365 .00618369 .0100077 .00734123 .00713411 .00975316
+   .00766663 .00917187 .00911352 .0105818 .010466 .015961 .0236062 .0336613
+   .0289486 .0135252 .0074125 .00620248 .00520728 .00494406 .00996845 .0256194
+   .0266202 .0384207 .0489915 .0628383 .0748374 .0845531 .0943938 .107832
+   .108931 .105594 .125041 .166427 .227615 .281047 .361448 .500915 .6036 .557604
+   .486734 .407177 .394381 .362258 .336761 .349318 .315351 .327489 .342537
+   .303766 .33728 .335877 .290283 .340929 .392856 .372069 .353821 .368535
+   .358147 .337794 .278361 .222684 .207616 .21588 .249359 .274327 .322984 .3467
+   .333553 .338087 .311518 .295809 .310458 .308601 .319716 .348706 .360797
+   .395864 .470251 .617792 .82549 1 .939074 .659732 .359679 .141315 .046491
+   .0343342 .0309102 .0212619 .0127362 .0120607 .0180498 .0275137 .0397775
+   .0422524 .0360398 .0340409 .0393993 .0484606 .0599997 .0725388 .0861104
+   .0990725 .107779 .114004 .123886 .137309 .154739 .185117 .243514 .342696
+   .417384 .381574 .286869 .205418 .145472 .104582 .0767753 .0536388 .0326901
+   .0152495 .00470627 .000879577 9.49165e-05 0

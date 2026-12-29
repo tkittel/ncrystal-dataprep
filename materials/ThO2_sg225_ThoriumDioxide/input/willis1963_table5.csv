@@ -1,0 +1,12 @@
+# Table 5: B from fits without relaxation of O, delta from the fit with
+# relaxation, bracketed numbers as esd. Empty: no value in print.
+crystal,T_C,B_Th,B_Th_esd,B_O,B_O_esd,delta,delta_esd
+I,20,0.20,0.03,0.37,0.04,,
+I,298,0.39,0.04,0.72,0.04,0.006,0.004
+I,573,0.65,0.03,1.09,0.04,0.009,0.001
+I,781,0.81,0.06,1.38,0.07,0.012,0.001
+I,1020,1.05,0.06,1.68,0.07,0.014,0.001
+J,20,0.20,0.04,0.37,0.05,,
+J,137,0.26,0.04,0.40,0.05,,
+J,442,0.55,0.06,0.94,0.07,0.008,0.003
+J,890,0.99,0.07,1.45,0.08,0.013,0.002
