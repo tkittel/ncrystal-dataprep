@@ -30,20 +30,21 @@
 # cross sections of the old and new file, and measured total cross sections
 # of Hf against the 1/v absorption. Also the entropy against Robie and
 # Hemingway, a check of the uij orientation with independent structure
-# factors, and the validation data for ncrystal-datalib.
+# factors, and the files for ncrystal-datalib: validation plots, the entropy
+# of Robie and Hemingway, the displacements of Pathak et al. 2020 and the
+# phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
 name = 'HfO2'
 mpid = 352
-uuid = 'cf4daeab-4022-461b-927b-d8a2b08666d9'
 el = 'Hf'
 elements = ( 'Hf', 'O' )
 fractions = { 'Hf' : 1 / 3, 'O' : 2 / 3 }
@@ -57,6 +58,14 @@ ref_index = 1
 bonds = ( ( 'Hf', 'O', 7 ), )
 # Uiso (Aa^2) at 295K of Pathak et al. 2020 (Table 2, O: mean of O1 and
 # O2), and the one overall Uiso of Ruh and Corfield 1970 (COD 9013470).
+# Uiso and uncertainties of Pathak et al. per site (combined and neutron
+# refinements), for ncrystal-datalib.
+pathak_uiso = { 'combined' : { 'Hf' : ( 0.0066, 0.0002 ),
+                               'O1' : ( 0.0099, 0.0004 ),
+                               'O2' : ( 0.0074, 0.0003 ) },
+                'neutron' : { 'Hf' : ( 0.0063, 0.0021 ),
+                              'O1' : ( 0.0090, 0.0005 ),
+                              'O2' : ( 0.0073, 0.0004 ) } }
 measured = (
     ( compare.measured( 'Pathak 2020, neutron and X-ray (Uiso)' ), 295,
       { 'Hf' : 0.0066, 'O' : ( 0.0099 + 0.0074 ) / 2 } ),
@@ -75,7 +84,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -245,7 +254,7 @@ def plot_msd():
     # measured Uiso.
     ph = phonondb()['elements']
     review.plot_msd( ( ( OLD, matutils.subdir( 'results' ) / fn ),
-                       ( ALT1, matutils.subdir( 'output' ) / fn ) ),
+                       ( ALT1, matutils.subdir( 'output' ) / fn_phonondb ) ),
                      elements, measured, ( (
                          compare.candidate( 'phonondb (phonopy)' ), 293,
                          { e : v['msd'] for e, v in ph.items() } ), ) )
@@ -308,16 +317,6 @@ def summary():
                + ', from per-axis VDOS ' + ' '.join(
                    f'{v["U_from_vdos"]:.5f}' for v in s['axes'] ) )
 
-def export_vdos():
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_absorption( plt ):
     # Measured total cross sections of Hf metal (EXFOR) against the 1/v
     # absorption of NCrystal plus the free scattering cross section of Hf.
@@ -356,9 +355,175 @@ def print_entropy():
                f'Hemingway {S298:.3f}, phonon energies from entropy '
                f'{100 * ( s - S298 ) / ( 3 * compare.R ):+.1f}%' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    export_vdos()
+# Files for ncrystal-datalib (the validation page of the data file).
+
+rh_ref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
+           'Thermodynamic properties of minerals and related substances at'
+           ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
+           ' temperatures', 'publication' : 'U.S. Geological Survey'
+           ' Bulletin 2131 (1995)', 'year' : 1995, 'doi' : '10.3133/b2131' }
+pathak_ref = { 'authors' : [ 'S.Pathak', 'P.Das', 'T.Das', 'G.Mandal',
+                             'B.Joseph', 'M.Sahu', 'S.D.Kaushik',
+                             'V.Siruguri' ],
+               'title' : 'Crystal structure of monoclinic hafnia (HfO2)'
+               ' revisited with synchrotron X-ray, neutron diffraction and'
+               ' first-principles calculations', 'publication' :
+               'Acta Crystallographica C76 (2020) 1034', 'year' : 2020,
+               'doi' : '10.1107/S2053229620013960' }
+pathak_how = {
+    'combined' : 'the combined Rietveld refinement of synchrotron X-ray'
+    ' (0.5007 Aa) and neutron (1.48 Aa) powder diffraction data at 295 K',
+    'neutron' : 'the Rietveld refinement of the neutron (1.48 Aa) powder'
+    ' diffraction data alone at 295 K' }
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def rel( x, y ):
+    return f'{100 * ( x / y - 1 ):+.0f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def implied( s, s0 ):
+    # How the phonon energies implied by the entropy s0 compare with those
+    # of a harmonic entropy s (both per mol of atoms).
+    d = ( s - s0 ) / ( 3 * compare.R )
+    return f'{pct( d )} {"above" if d > 0 else "below"}'
+
+def pathak_msd( key, e ):
+    # Uiso of Pathak et al. of element e (O: mean of the two sites, both of
+    # multiplicity 4) and its uncertainty.
+    d = pathak_uiso[key]
+    if e == el:
+        return d[el]
+    ( u1, e1 ), ( u2, e2 ) = d['O1'], d['O2']
+    return ( u1 + u2 ) / 2, float( np.hypot( e1, e2 ) / 2 )
+
+def validation():
+    cand = files()[1:]
+    s = [ compare.entropy_file( f, [ 298.15 ] )[0] for _, f in cand ]
+    s_comment = (
+        f'Standard entropy of Robie and Hemingway 1995, {3 * S298:g} J/(K mol)'
+        ' at 298.15 K, an evaluation of calorimetric data. The harmonic'
+        f' entropy of {fn} is {3 * s[0]:.2f} J/(K mol)'
+        f' ({spct( s[0] / S298 - 1 )}), that of phonondb {3 * s[1]:.2f}'
+        f' ({spct( s[1] / S298 - 1 )}): the entropy implies phonon energies'
+        f' {implied( s[0], S298 )} those of {fn} and {implied( s[1], S298 )}'
+        ' those of phonondb. No measured heat capacity of HfO2 is among the'
+        ' data used.' )
+    msd = [ review.msd_at( f, 295 ) for _, f in cand ]
+    msd_comments = {}
+    for e in elements:
+        ( u, du ), ( un, dun ) = ( pathak_msd( k, e )
+                                   for k in ( 'combined', 'neutron' ) )
+        what = ( f'Uiso of {e}' if e == el else 'Mean Uiso of the two O'
+                 ' sites (both of multiplicity 4)' )
+        msd_comments[e] = (
+            f'{what} of Pathak et al. 2020, from the combined Rietveld'
+            ' refinement of synchrotron X-ray and neutron powder data at 295'
+            f' K: {u:.4g} Aa^2 (uncertainty {du:.2g}), and from the neutron'
+            f' data alone (shown on request) {un:.4g} ({dun:.2g}). {fn} gives'
+            f' {msd[0][e]:.5f} Aa^2 at 295 K ({rel( msd[0][e], u )} from the'
+            f' combined value), phonondb {msd[1][e]:.5f}'
+            f' ({rel( msd[1][e], u )}).' )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        f' phonondb (mp-{mpid}, with Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic entropy at 298.15 K is'
+        f' {spct( s[1] / S298 - 1 )} from Robie and Hemingway 1995 ({fn}:'
+        f' {spct( s[0] / S298 - 1 )}), and its mean squared displacements at'
+        f' 295 K are {msd[1][el]:.5f} ({el}) and {msd[1]["O"]:.5f} Aa^2 (O),'
+        f' against {msd[0][el]:.5f} and {msd[0]["O"]:.5f} Aa^2 of {fn}.' )
+    no_vdos = ( f'No measured phonon spectrum of {name} is among the data'
+                ' used.' )
+    lo = name.lower()
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comments[e] )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "pathak2020_{lo}_{e.lower()}"
+element = "{e}"
+
+[[plot.data]]
+literature = "pathak2020_{lo}_{e.lower()}_neutron"
+element = "{e}"
+note = "neutron data alone"
+extra = true
+
+''' for e in elements )
+    return f'''\
+# Validation of {fn} against the entropy of Robie and
+# Hemingway and the displacements from powder diffraction.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "robie1995_{lo}_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def export_pathak():
+    for key, suffix in ( ( 'combined', '' ), ( 'neutron', '_neutron' ) ):
+        for e in elements:
+            u, du = pathak_msd( key, e )
+            what = ( f'Uiso of {e}' if e == el else 'Mean of the Uiso of the'
+                     ' two O sites (both of multiplicity 4, uncertainties'
+                     ' combined in quadrature)' )
+            compare.export_literature(
+                f'pathak2020_{name.lower()}_{e.lower()}{suffix}', pathak_ref,
+                f'{what} in monoclinic {name}, from {pathak_how[key]}, Table'
+                ' 2 of the publication.', 'msd',
+                [ { 'temperatures_K' : [ 295.0 ],
+                    'msd_AA2' : [ round( u, 6 ) ],
+                    'msd_err_AA2' : [ round( du, 6 ) ] } ] )
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the entropy of Robie and
+    # Hemingway, the displacements of Pathak et al. 2020, and the data file
+    # with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    compare.export_literature(
+        f'robie1995_{name.lower()}_entropy', rh_ref, 'Standard entropy of'
+        f' monoclinic {name} at 298.15 K per mol of {name}, from the'
+        ' publication. An evaluation of calorimetric data, so shown as'
+        ' calculated.', 'entropy',
+        [ { 'temperatures_K' : [ 298.15 ],
+            's_J_per_K_mol' : [ round( 3 * S298, 2 ) ] } ],
+        calculated = True )
+    export_pathak()
 
 def main():
     plt = plots.plt()
@@ -372,7 +537,7 @@ def main():
     plot_msd()
     plot_xs( plt )
     plot_absorption( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

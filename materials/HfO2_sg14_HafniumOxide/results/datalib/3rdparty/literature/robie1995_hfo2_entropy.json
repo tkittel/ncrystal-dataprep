@@ -1,0 +1,20 @@
+{
+ "id": "robie1995_hfo2_entropy",
+ "reference": {
+  "authors": ["R.A.Robie", "B.S.Hemingway"],
+  "title": "Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar (10^5 pascals) pressure and at higher temperatures",
+  "publication": "U.S. Geological Survey Bulletin 2131 (1995)",
+  "year": 1995,
+  "doi": "10.3133/b2131"
+ },
+ "origin": "Standard entropy of monoclinic HfO2 at 298.15 K per mol of HfO2, from the publication. An evaluation of calorimetric data, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [59.3]
+  }
+ ]
+}

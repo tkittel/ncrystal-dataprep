@@ -1,0 +1,70 @@
+summary = """
+Hafnia in its monoclinic form, stable up to about 2050K, where it turns tetragonal. The cell (a=5.1156, b=5.1722, c=5.2948Aa, beta=99.18deg) is that of the single crystal study of Ruh and Corfield (1970), with the atomic positions of the combined synchrotron X-ray and neutron powder refinement of Pathak et al. (2020) at 295K, whose own cell has a 0.2% smaller volume. The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-352). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+
+The harmonic entropy at 298.15K is 2.7% below the 59.3 J/(K mol) of Robie and Hemingway (1995). The mean squared displacements at 295K are 55% (Hf) and 39% (O) below the Uiso refined by Pathak et al. Hf absorbs strongly, and the 1/v absorption underestimates it above about 0.15eV, in the wing of the resonance of Hf-177 at 1.1eV.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of HfO2_sg14_HafniumOxide.ncmat against the entropy of Robie and
+# Hemingway and the displacements from powder diffraction.
+
+[[datafile]]
+file = "HfO2_sg14_HafniumOxide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-352, with Born charges) from which the curves of HfO2_sg14_HafniumOxide.ncmat were made. Its harmonic entropy at 298.15 K is -5.6% from Robie and Hemingway 1995 (HfO2_sg14_HafniumOxide.ncmat: -2.7%), and its mean squared displacements at 295 K are 0.00265 (Hf) and 0.00487 Aa^2 (O), against 0.00298 and 0.00529 Aa^2 of HfO2_sg14_HafniumOxide.ncmat."
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Standard entropy of Robie and Hemingway 1995, 59.3 J/(K mol) at 298.15 K, an evaluation of calorimetric data. The harmonic entropy of HfO2_sg14_HafniumOxide.ncmat is 57.70 J/(K mol) (-2.7%), that of phonondb 55.96 (-5.6%): the entropy implies phonon energies 2.1% below those of HfO2_sg14_HafniumOxide.ncmat and 4.5% below those of phonondb. No measured heat capacity of HfO2 is among the data used."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "robie1995_hfo2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Hf"
+cfg = [""]
+comment = "Uiso of Hf of Pathak et al. 2020, from the combined Rietveld refinement of synchrotron X-ray and neutron powder data at 295 K: 0.0066 Aa^2 (uncertainty 0.0002), and from the neutron data alone (shown on request) 0.0063 (0.0021). HfO2_sg14_HafniumOxide.ncmat gives 0.00298 Aa^2 at 295 K (-55% from the combined value), phonondb 0.00265 (-60%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "pathak2020_hfo2_hf"
+element = "Hf"
+
+[[plot.data]]
+literature = "pathak2020_hfo2_hf_neutron"
+element = "Hf"
+note = "neutron data alone"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Mean Uiso of the two O sites (both of multiplicity 4) of Pathak et al. 2020, from the combined Rietveld refinement of synchrotron X-ray and neutron powder data at 295 K: 0.00865 Aa^2 (uncertainty 0.00025), and from the neutron data alone (shown on request) 0.00815 (0.00032). HfO2_sg14_HafniumOxide.ncmat gives 0.00529 Aa^2 at 295 K (-39% from the combined value), phonondb 0.00487 (-44%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "pathak2020_hfo2_o"
+element = "O"
+
+[[plot.data]]
+literature = "pathak2020_hfo2_o_neutron"
+element = "O"
+note = "neutron data alone"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of HfO2 is among the data used."

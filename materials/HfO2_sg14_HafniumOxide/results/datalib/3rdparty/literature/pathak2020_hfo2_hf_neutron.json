@@ -1,0 +1,20 @@
+{
+ "id": "pathak2020_hfo2_hf_neutron",
+ "reference": {
+  "authors": ["S.Pathak", "P.Das", "T.Das", "G.Mandal", "B.Joseph", "M.Sahu", "S.D.Kaushik", "V.Siruguri"],
+  "title": "Crystal structure of monoclinic hafnia (HfO2) revisited with synchrotron X-ray, neutron diffraction and first-principles calculations",
+  "publication": "Acta Crystallographica C76 (2020) 1034",
+  "year": 2020,
+  "doi": "10.1107/S2053229620013960"
+ },
+ "origin": "Uiso of Hf in monoclinic HfO2, from the Rietveld refinement of the neutron (1.48 Aa) powder diffraction data alone at 295 K, Table 2 of the publication.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.0063],
+   "msd_err_AA2": [0.0021]
+  }
+ ]
+}

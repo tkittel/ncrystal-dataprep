@@ -155,8 +155,9 @@ neutron only Hf 0.0063(21), O1 0.0090(5), O2 0.0073(4) Aa^2. These are
 than those of phonondb. Their synchrotron values (Hf 0.0049(7)) and those
 of earlier X-ray work (Hann: Hf 0.0006, O 0.005-0.010, Ruh: one overall
 0.0057 Aa^2) scatter widely, so they do not decide between the curves.
-The curves of the file are kept, and `output/HfO2_sg14_HafniumOxide.ncmat`
-has the phonondb curves instead, for comparison (not proposed).
+The curves of the file are kept, and
+`output/HfO2_sg14_HafniumOxide_phonondb.ncmat` has the phonondb curves
+instead, for comparison (not proposed).
 
 ## Validation
 
@@ -174,8 +175,16 @@ notes this. The absorption physics is unchanged.
 
 ![Absorption](results/plots/absorption.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the phonondb VDOS
-curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the entropy against S(298.15K) of Robie and
+Hemingway 1995 (shown as calculated), of the msd of Hf and O against the
+Uiso of Pathak et al. 2020 at 295K (combined refinement, and the neutron
+refinement on request, with uncertainties, O the mean of O1 and O2), and
+of the phonon spectra, with the phonondb variant
+(`output/HfO2_sg14_HafniumOxide_phonondb.ncmat`) as an extra data file,
+and the summary of `results/summary.md`. Not shown: the overall Uiso of
+Ruh and Corfield (one constrained value for all atoms), and the total
+cross sections of Hf metal (no data of the oxide).
 
 ## Open issues
 
