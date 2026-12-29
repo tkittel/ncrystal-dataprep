@@ -1,0 +1,19 @@
+{
+ "id": "rycerz2004_labr3_cp",
+ "reference": {
+  "authors": ["L.Rycerz", "E.Ingier-Stocka", "B.Ziolek", "S.Gadzuric", "M.Gaune-Escard"],
+  "title": "Heat Capacity and Thermodynamic Properties of LaBr3 at 300 - 1100 K",
+  "publication": "Zeitschrift fuer Naturforschung A 59 (2004) 825-828",
+  "year": 2004,
+  "doi": "10.1515/zna-2004-1117"
+ },
+ "origin": "Heat capacity Cp of solid LaBr3 per mol of LaBr3, measured by differential scanning calorimetry (Setaram DSC 121, step method, 200 to 500 mg in sealed quartz cells) from 300 to 1100 K, given as the fit Cp = 96.66 + 19.94e-3 T - 0.180e5 / T^2 J/(K mol) for 298.15 to 1058 K (text of the publication, made with the data whose temperature dependence is smooth), evaluated here every 25 K. The measured points are shown only as a figure.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [298.15, 325.0, 350.0, 375.0, 400.0, 425.0, 450.0, 475.0, 500.0, 525.0, 550.0, 575.0, 600.0, 625.0, 650.0, 675.0, 700.0, 725.0, 750.0, 775.0, 800.0, 825.0, 850.0, 875.0, 900.0, 925.0, 950.0, 975.0, 1000.0, 1025.0, 1050.0, 1058.0],
+   "cp_J_per_K_mol": [102.403, 102.97, 103.492, 104.01, 104.523, 105.035, 105.544, 106.052, 106.558, 107.063, 107.567, 108.071, 108.574, 109.076, 109.578, 110.08, 110.581, 111.082, 111.583, 112.084, 112.584, 113.084, 113.584, 114.084, 114.584, 115.083, 115.583, 116.083, 116.582, 117.081, 117.581, 117.74]
+  }
+ ]
+}

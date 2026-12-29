@@ -1,0 +1,20 @@
+{
+ "id": "kraemer1989_labr3_br_1",
+ "reference": {
+  "authors": ["K.Kraemer", "T.Schleid", "M.Schulze", "W.Urland", "G.Meyer"],
+  "title": "Three Bromides of Lanthanum: LaBr2, La2Br5, and LaBr3",
+  "publication": "Zeitschrift fuer anorganische und allgemeine Chemie 575 (1989) 61-70",
+  "year": 1989,
+  "doi": "10.1002/zaac.19895750109"
+ },
+ "origin": "Mean squared displacement of Br in LaBr3, Ueq = (4/3 (U11 + U22 - U12) + U33)/3 of its anisotropic displacements (U11 = 94, U22 = 68, U33 = 122, U12 = 33 pm^2), refined from single crystal X-ray data (Mo-K alpha, mu = 317.57/cm), Table 1 of the publication. The temperature is not stated (taken as 293 K). Crystal 1 of the publication (numerical absorption correction from the crystal faces, transmission 0.036 to 0.095, 543 independent reflections, R = 0.036), the cell and positions of COD 1540318. The esd combines those of the components.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0098],
+   "msd_err_AA2": [0.00015]
+  }
+ ]
+}

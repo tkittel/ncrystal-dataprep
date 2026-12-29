@@ -1,0 +1,43 @@
+{
+ "id": "kraemer1989_labr3_uij_br_1",
+ "reference": {
+  "authors": ["K.Kraemer", "T.Schleid", "M.Schulze", "W.Urland", "G.Meyer"],
+  "title": "Three Bromides of Lanthanum: LaBr2, La2Br5, and LaBr3",
+  "publication": "Zeitschrift fuer anorganische und allgemeine Chemie 575 (1989) 61-70",
+  "year": 1989,
+  "doi": "10.1002/zaac.19895750109"
+ },
+ "origin": "Anisotropic displacements of Br in LaBr3 (U13 = U23 = 0 by symmetry), in the setting of COD 1540318 (La at 1/3,2/3,1/4, Br at x,y,1/4), refined from single crystal X-ray data (Mo-K alpha, mu = 317.57/cm), Table 1 of the publication. The temperature is not stated (taken as 293 K). Crystal 1 of the publication (numerical absorption correction from the crystal faces, transmission 0.036 to 0.095, 543 independent reflections, R = 0.036), the cell and positions of COD 1540318.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Br",
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0094],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "Br",
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0068],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "Br",
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0122],
+   "uij_err_AA2": [0.0002]
+  },
+  {
+   "site": "Br",
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0033],
+   "uij_err_AA2": [0.0001]
+  }
+ ]
+}

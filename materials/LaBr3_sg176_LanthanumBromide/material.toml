@@ -1,0 +1,3 @@
+stdlib = [ "LaBr3_sg176_LanthanumBromide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

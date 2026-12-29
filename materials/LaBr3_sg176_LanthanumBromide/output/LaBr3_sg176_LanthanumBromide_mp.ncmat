@@ -1,0 +1,84 @@
+NCMAT v8
+#
+# Lanthanum bromide (LaBr3, hexagonal, SG-176 / P6_3/m)
+#
+# Under usual conditions this phase exists from 0 to 1060K (the melting
+# point selected by Konings and Kovacs [4]).
+#
+# Structure converted from:
+#
+#    "Three Bromides of Lanthanum: LaBr2, La2Br5, and LaBr3"
+#    Kraemer, K., Schleid, T., Schulze, M., Urland, W. and Meyer, G.
+#    [Zeitschrift fuer anorganische und allgemeine Chemie 575, 1989]
+#    DOI: https://dx.doi.org/10.1002/zaac.19895750109
+#    Crystallography Open Database entry 1540318
+#    https://www.crystallography.net/cod/1540318.html
+#
+# Single crystal X-ray data (R=0.036), the first of two crystals refined in
+# the study (the second gave a=7.9713Aa and c=4.5216Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-23263
+#
+# The VDOS curves were calculated with Phonopy [1] from the force constants
+# of the phonons of mp-23263 in the Materials Project [2] (pheasy, without
+# Born charges), made at its relaxed cell (a=7.9257, c=4.4510Aa). The six
+# Raman active modes of this calculation are 3 to 13% below the frequencies
+# measured by Asawa [3]. No heat capacity below room temperature and no
+# phonon spectrum of LaBr3 were found to test the curves further. The mean
+# squared displacements at 293K are 0.0106Aa^2 (La) and 0.0133Aa^2 (Br). The
+# single crystal X-ray refinement of the structure gives Ueq of 0.0069Aa^2
+# (La) and 0.0098Aa^2 (Br), that of the second crystal of the study 3.4 and
+# 2.7 times more (temperature not stated).
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K from the phonon calculation of mp-23263 in phonondb, with
+# Born charges. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves. Both refined crystals have the
+# largest displacement of La along c (U33/U11 of 1.29 and 1.06), the
+# calculation the smallest (0.75).
+# That calculation is at:
+#    https://mdr.nims.go.jp/datasets/76336d03-aa15-453a-b76f-7baa0e0fb6f8
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, phonons of mp-23263:
+#       https://www.materialsproject.org/materials/mp-23263
+#  [3]: Asawa, C. K., "Raman Spectrum of LaBr3", Physical Review 173
+#       (1968) 869, https://doi.org/10.1103/PhysRev.173.869
+#  [4]: Konings, R. J. M. and Kovacs, A., "Thermodynamic properties of the
+#       lanthanide(III) halides", Handbook on the Physics and Chemistry of
+#       Rare Earths 33 (2003) 147,
+#       https://doi.org/10.1016/S0168-1273(02)33003-4
+#
+@CELL
+  lengths 7.9648 !! 4.5119
+  angles 90 90 120
+@SPACEGROUP
+  176
+@ATOMSITES
+  Br .38506 .29878 1/4 uij 0.01417 0.01401 0.01261 0.008392 0 0
+  La 1/3 2/3 1/4 uij 0.01126 0.01126 0.008401 0.00563 0 0
+@DYNINFO
+  element Br
+  fraction 3/4
+  type vdos
+  vdos_egrid 0.002 0.0235
+  vdos_density .016628 .027696 .046219 .069386 .089146 .11486 .15196 .20943
+     .21646 .22171 .25925 .40979 .4839 .3177 .34689 .40996 .40605 .65356 .61432
+     .53683 .7266 .9137 .92527 .84181 .73986 .87544 .99644 .9742 .64386 .65925
+     .85685 1 .61352 .30899 .20685 .25801 .2742 .1984 .11539 .039448 .009742
+     .00047731 1.0125e-06 0
+@DYNINFO
+  element La
+  fraction 1/4
+  type vdos
+  vdos_egrid 0.002 0.0235
+  vdos_density .028367 .047902 .081142 .12318 .15973 .20736 .27597 .37276 .39636
+     .44492 .57657 .8731 1 .65305 .55431 .41201 .22919 .32783 .328 .32487 .31015
+     .3203 .38892 .39509 .36024 .36988 .45203 .44315 .41709 .69222 .81624 .86294
+     .62741 .38096 .36277 .56531 .63917 .53443 .34831 .1489 .042377 .0021294
+     4.5508e-06 0

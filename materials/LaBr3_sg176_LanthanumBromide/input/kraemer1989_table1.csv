@@ -1,0 +1,16 @@
+# K. Kraemer, T. Schleid, M. Schulze, W. Urland and G. Meyer, Z. Anorg.
+# Allg. Chem. 575 (1989) 61, Table 1: single crystal X-ray refinements of
+# LaBr3 on two crystals (1: numerical absorption correction from the
+# crystal faces, transmission 0.036 to 0.095, 543 independent reflections,
+# R = 0.036, the cell and positions of COD 1540318, 2: psi-scan absorption
+# correction, transmission 0.117 to 0.142, 239 reflections, R = 0.040),
+# Mo-K alpha, mu = 317.57/cm, temperature not stated. Lattice constants in
+# pm, anisotropic displacements U (pm^2) with their esds as printed (empty
+# where none). By symmetry La (2c) has U22 = U11, U12 = U11/2, and both
+# sites U13 = U23 = 0: the derived values are written out, without esd.
+# The La position is printed once, for both crystals.
+crystal,site,a,a_err,c,c_err,x,x_err,y,y_err,z,U11,U11_err,U22,U22_err,U33,U33_err,U12,U12_err
+1,La,796.48,0.05,451.19,0.05,0.333333,,0.666667,,0.25,63,1,63,,81,2,31.5,
+1,Br,796.48,0.05,451.19,0.05,0.38506,0.00006,0.29878,0.00006,0.25,94,2,68,2,122,2,33,1
+2,La,797.13,0.04,452.16,0.04,0.333333,,0.666667,,0.25,231,5,231,,246,8,115.5,
+2,Br,797.13,0.04,452.16,0.04,0.3849,0.0002,0.2988,0.0002,0.25,268,7,263,7,300,9,152,6

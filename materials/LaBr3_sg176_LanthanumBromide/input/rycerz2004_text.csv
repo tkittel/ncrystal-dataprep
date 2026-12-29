@@ -1,0 +1,14 @@
+# L. Rycerz, E. Ingier-Stocka, B. Ziolek, S. Gadzuric and M. Gaune-Escard,
+# Z. Naturforsch. A 59 (2004) 825, values from the text: heat capacity of
+# solid LaBr3 measured by DSC (Setaram DSC 121, step method, 200 to 500 mg
+# in sealed quartz cells, 300 to 1100 K), fitted as Cp = a + b 1e-3 T + c
+# 1e5 / T^2 (J/(K mol), 298.15 to 1058 K, p. 826, using only the data with
+# a smooth temperature dependence), and the melting point from heating
+# curves (p. 826).
+quantity,value,unit
+cp_a,96.66,J/(K mol)
+cp_b,19.94,1e-3 J/(K2 mol)
+cp_c,-0.180,1e5 J K/mol
+cp_tmin,298.15,K
+cp_tmax,1058,K
+T_fus,1058,K
