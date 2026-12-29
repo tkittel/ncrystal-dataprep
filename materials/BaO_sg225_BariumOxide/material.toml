@@ -1,0 +1,11 @@
+stdlib = [ "BaO_sg225_BariumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]
+patchid = 77
+changelog = """BaO_sg225_BariumOxide.ncmat: room temperature lattice parameter \
+(Zollweg 1955: a from 5.523 to 5.5391Aa, density -0.9%), header updated \
+(phase range, structure reference, OCLIMAX authors, phonondb address, \
+phonons at the zone centre against inelastic neutron scattering, mean \
+squared displacements against X-ray diffraction, heat capacity and \
+Debye temperature against measurements), O written at 1/2,1/2,1/2."""
+nctest_reason = "room temperature lattice parameter for release 5.0.0"

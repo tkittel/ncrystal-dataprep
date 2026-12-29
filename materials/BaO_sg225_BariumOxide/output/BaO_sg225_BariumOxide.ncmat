@@ -1,0 +1,99 @@
+NCMAT v8
+#
+# Barium oxide (BaO, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 2286K.
+#
+# Rock salt structure, with the lattice parameter measured at 25C
+# (a=5.5391Aa) in:
+#
+#    "X-Ray Lattice Constant of Barium Oxide"
+#    Zollweg, R. J. [Physical Review 100, 671-673, 1955]
+#    DOI: https://dx.doi.org/10.1103/PhysRev.100.671
+#
+# It agrees with a=5.539(3)Aa at 293K of Vidal-Valat et al. [1].
+# Crystallography Open Database entry 9008599 (Wyckoff 1963) gives
+# a=5.523Aa, close to the 5.524Aa that Zollweg estimates for 0K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008599.html
+#    https://www.crystallography.net/cod/1011362.html
+#    https://www.crystallography.net/cod/5910030.html
+#    https://www.materialsproject.org/materials/mp-1342
+#
+# The VDOS curves were calculated on a 100^3 mesh from a shell model fitted to
+# the 99 phonon frequencies measured by inelastic neutron scattering at room
+# temperature [2] (rms deviation 0.14THz) and the sound velocities of the
+# measured elastic constants [3], at a=5.5391Aa: short-range forces between
+# the shells of nearest neighbours and of O second neighbours, polarisable Ba
+# and O, ionic charge 1.91. It gives the transverse and longitudinal optical
+# phonons at the zone centre at 4.48THz and 12.91THz (measured 4.32THz and
+# 13.02THz). Its mean squared displacements at 293K are 0.0085 (Ba) and
+# 0.0124Aa^2 (O).
+#
+# X-ray diffraction on a single crystal at 293K [1] gives mean squared
+# displacements of 0.0100 (Ba) and 0.0151Aa^2 (O), from B = 0.79 and 1.19Aa^2.
+# The heat capacity measured on a pressed powder [4] gives a Debye temperature
+# of 232K at 0K, and the elastic constants measured on a single crystal at
+# room temperature [3] give 291K. The curves give 286K at 2K, and Cv -41% at
+# 20K, -3.1% at 50K, -0.0% at 100K and -0.7% at 200K from the measured Cp [4].
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: Vidal-Valat, G., Vidal, J. P. and Kurki-Suonio, K., "X-ray study of the
+#       atomic charge densities in MgO, CaO, SrO and BaO", Acta Cryst. A 34
+#       (1978) 594, https://doi.org/10.1107/S0567739478001254
+#  [2]: Chang, S. S., Tompson, C. W., Gurmen, E. and Muhlestein, L. D.,
+#       "Lattice dynamics of BaO", J. Phys. Chem. Solids 36 (1975) 769,
+#       https://doi.org/10.1016/0022-3697(75)90100-6
+#  [3]: Vetter, V. H. and Bartels, R. A., "BaO single crystal elastic constants
+#       and their temperature dependence", J. Phys. Chem. Solids 34 (1973) 1448,
+#       https://doi.org/10.1016/S0022-3697(73)80046-0
+#  [4]: Gmelin, E., "Thermal Properties of Alcaline-Earth-Oxides I. Specific
+#       heat measurements", Z. Naturforsch. A 24 (1969) 1794,
+#       https://doi.org/10.1515/zna-1969-1120
+#
+@CELL
+  cubic 5.5391
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ba 0 0 0
+  O 1/2 1/2 1/2
+@DYNINFO
+  element Ba
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0545
+  vdos_density .011597 .01877 .028395 .041142 .057963 .080192 .10958 .14864
+     .20064 .27029 .36581 .50935 .74888 .9393 .97364 .98642 1 .90815 .71366 .59944
+     .52923 .47548 .44489 .42252 .37756 .29673 .28235 .50671 .82827 .67396 .52756
+     .39856 .3139 .25911 .21677 .17604 .13203 .076078 .027843 .015607 .012093
+     .0096406 .0080351 .007246 .0073171 .0084425 .011581 .016629 .01123 .003397
+     .0020815 .001599 .0012636 .0011573 .001115 .0010998 .0011006 .0011126
+     .0011318 .0011573 .0011877 .0012228 .0012628 .0013075 .0013578 .0014153
+     .0014752 .0015367 .0016014 .0016693 .001742 .0018203 .001905 .0019968
+     .0020966 .0022053 .0023251 .0024561 .0025998 .0027572 .0029305 .0031198
+     .0033283 .0035559 .0038043 .0040759 .0043714 .0046925 .0050407 .0054169
+     .0058219 .0062572 .0067228 .0072181 .0076981 .0079824 .0080032 .0078235
+     .0074625 .0069113 .0061318 .0050216 .0032228 .00086821 3.9401e-05 0
+@DYNINFO
+  element O
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0545
+  vdos_density .00081419 .0012525 .0017766 .002378 .0030439 .0037565 .0044913
+     .005217 .0058973 .0065061 .0070037 .0073743 .007586 .0076654 .0078401
+     .0083854 .0096294 .0094389 .0066914 .0052716 .0047385 .0046675 .0049921
+     .0056803 .0066067 .0073902 .0089465 .015977 .024849 .015003 .008883 .0060085
+     .0051128 .018518 .055744 .09513 .14553 .23907 .3289 .35548 .37348 .39524
+     .42245 .45786 .50672 .58232 .73425 1 .88671 .32885 .040693 .016707 .015289
+     .015834 .016945 .018343 .019989 .021922 .024119 .026601 .029497 .032938
+     .037152 .042853 .051382 .057702 .059767 .061249 .062785 .064373 .066014
+     .067708 .069455 .071255 .073107 .075013 .076972 .078984 .081048 .083219
+     .085389 .087665 .089942 .092324 .094706 .097141 .099576 .10212 .10466 .1072
+     .10979 .11233 .11493 .11705 .11128 .092747 .07819 .067708 .058602 .049968
+     .041292 .031789 .019423 .0050831 .0002279 0

@@ -1,0 +1,116 @@
+summary = """
+Barium oxide (rock salt), stable up to its melting point at 2286 K, with the lattice parameter of 5.5391 Aa measured at 25 C by Zollweg (1955). The VDOS curves come from a shell model fitted to the phonons measured by inelastic neutron scattering (Chang et al. 1975, rms deviation 0.14 THz) and to the elastic constants (Vetter and Bartels 1973) of single crystals. Its heat capacity is within 0.7% of calorimetry at 100 to 200 K (Gmelin 1969), but up to 48% below it under 30 K, where the pressed powder measured gives a Debye temperature of 232 K, against 291 K from the elastic constants.
+
+phonondb (PBEsol) and the Materials Project (PBE) put the transverse optical phonons at the zone centre 33% and 31% below the measured 4.32 THz, and their heat capacity 3.8% and 3.5% above calorimetry at 100 K. Their displacements of Ba at 293 K are 9% and 8% below X-ray diffraction (Vidal-Valat et al. 1978), the shell model 15%. Its entropy at 298 K, 3.5% below NIST-JANAF, differs mostly under 50 K.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of BaO_sg225_BariumOxide.ncmat
+# against the heat capacity and entropy, the displacements from X-ray
+# diffraction, and the phonons measured by inelastic neutron scattering
+# and sound velocities of the elastic constants.
+
+[[datafile]]
+file = "BaO_sg225_BariumOxide_phonondb.ncmat"
+label = "phonondb (PBEsol, Born charges)"
+reason = "VDOS from the force constants of phonondb (mp-1342, PBEsol, with Born charges, a = 5.534 Aa), made with phonopy. Its transverse and longitudinal optical phonons at the zone centre are -33% and -11% from the measured ones (BaO_sg225_BariumOxide.ncmat +3.7% and -0.8%). Its phonons deviate by 0.63 THz (rms, nearest branch) from those measured by neutrons (BaO_sg225_BariumOxide.ncmat 0.13 THz), and its sound velocities by +2.1% to +13.5% from those of the elastic constants (-4.0% to +5.0%). Heat capacity +3.8% at 100 K and +0.8% at 200 K from Gmelin (1969) (-0.0% and -0.7%), entropy at 298.15 K -0.1% from NIST-JANAF (-3.5%), displacements at 293 K -9% (Ba) and -10% (O) from X-ray diffraction (-15% and -18%)."
+extra = true
+
+[[datafile]]
+file = "BaO_sg225_BariumOxide_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-1342, PBE, pheasy, without Born charges, a = 5.533 Aa), made with phonopy. Its transverse optical phonons at the zone centre are -31% from the measured ones, and without Born charges the longitudinal ones are not split from them. Its phonons deviate by 1.69 THz (rms, nearest branch) from those measured by neutrons (BaO_sg225_BariumOxide.ncmat 0.13 THz), and its sound velocities by -7.7% to +16.9% from those of the elastic constants (-4.0% to +5.0%). Heat capacity +3.5% at 100 K and +0.7% at 200 K from Gmelin (1969) (-0.0% and -0.7%), entropy at 298.15 K -0.3% from NIST-JANAF (-3.5%), displacements at 293 K -8% (Ba) and -13% (O) from X-ray diffraction (-15% and -18%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of a pressed powder from 5 to 290 K (Gmelin 1969, smoothed values) and NIST-JANAF (an evaluation, from Gmelin below 300 K). BaO_sg225_BariumOxide.ncmat is -43% at 10 K, -41% at 20 K, -3.1% at 50 K, -0.0% at 100 K and -0.7% at 200 K from Gmelin. Below 30 K the measured heat capacity is far above that of every calculation: its apparent Debye temperature is 227 K at 5 K and 210 K at 10 K, and Gmelin gives 232 K at 0 K from his measurements at 1.2 to 4.2 K, while the elastic constants of a single crystal at room temperature (Vetter and Bartels 1973) give 291(24) K, or 310 K extrapolated to 0 K with their measured temperature derivatives. BaO_sg225_BariumOxide.ncmat, fitted to the phonons measured by neutrons on a single crystal (Chang et al. 1975), gives 286 K at 2 K. The calculation of phonondb gives -35% at 10 K, -34% at 20 K, +3.7% at 50 K, +3.8% at 100 K and +0.8% at 200 K (290 K at 2 K), that of the Materials Project -33% at 10 K, -33% at 20 K, +3.0% at 50 K, +3.5% at 100 K and +0.7% at 200 K (290 K). Cp exceeds the harmonic Cv by the thermal expansion term (from the expansion coefficient of Zollweg 1955 and the bulk modulus of Vetter and Bartels), 1.1% at 200 K and 1.4% at 290 K. Above 230 K it is larger than the differences between the calculations, so the plot ends there."
+xmin = 5
+xmax = 230
+
+[[plot.data]]
+literature = "gmelin1969_bao"
+divide_by = 2
+gamma = [0, 0]
+note = "pressed powder"
+
+[[plot.data]]
+literature = "janaf_ba034_bao"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of NIST-JANAF (from calorimetry). BaO_sg225_BariumOxide.ncmat is -8.0% from it at 100 K, -3.5% at 298.15 K and -5.2% at 1000 K. Against the entropy integrated from the heat capacity of Gmelin (1969) its deficit at 290 K is 2.38 J/(K mol BaO), of which 2.06 J/(K mol BaO) accrue below 50 K, where the measured heat capacity of the powder is above that of every calculation. phonondb gives -2.2%, -0.1% and -3.3% from NIST-JANAF, the Materials Project -2.6%, -0.3% and -3.4%. Above room temperature the harmonic entropy falls below NIST-JANAF, as the phonons soften with thermal expansion."
+xmin = 100
+xmax = 2200
+
+[[plot.data]]
+literature = "janaf_ba034_bao_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ba"
+cfg = [""]
+comment = "Single crystal X-ray diffraction at 293 K (Vidal-Valat et al. 1978, B = 0.79(0.02) Aa^2, U = 0.0100 Aa^2). BaO_sg225_BariumOxide.ncmat is -15% from it, phonondb -9% and the Materials Project -8%. Over the parameter sets of the shell model allowed by the uncertainties of its fit, the displacements of Ba at 293 K vary by 1.2% (standard deviation). The X-ray values were not corrected for extinction, the crystal absorbs strongly, and B varies by 5 to 7% with the cut-off of the reflections used (Vidal-Valat et al.)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "vidalvalat1978_bao_ba"
+element = "Ba"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Single crystal X-ray diffraction at 293 K (Vidal-Valat et al. 1978, B = 1.19(0.03) Aa^2, U = 0.0151 Aa^2). BaO_sg225_BariumOxide.ncmat is -18% from it, phonondb -10% and the Materials Project -13%."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "vidalvalat1978_bao_o"
+element = "O"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of BaO was found."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Phonon frequencies measured by inelastic neutron scattering at room temperature (Chang et al. 1975, 99 phonons) and sound velocities of the elastic constants at room temperature (Vetter and Bartels 1973), against the branches of the shell model fitted to both, from which the phonon spectra of BaO_sg225_BariumOxide.ncmat come, and of phonondb and the Materials Project. The shell model deviates by 0.14 THz (rms, at most 0.51 THz) from the measured phonons, and gives the transverse and longitudinal optical phonons at the zone centre +3.7% and -0.8% from the measured ones, and sound velocities -4.0% to +5.0% from those of the elastic constants. phonondb gives -33% and -11% at the zone centre and sound velocities +2.1% to +13.5%, the Materials Project -31% (no LO-TO splitting) and -7.7% to +16.9%. With the nearest calculated branch to each measured phonon, the deviations are 0.13 THz (shell model), 0.63 THz (phonondb) and 1.69 THz (Materials Project). The acoustic phonons measured by Chang et al. nearest to the zone centre move faster than the sound of the elastic constants: TA along [100] by +13% at xi = 0.2, LA along [100] by +5% at xi = 0.2, TA along [111] by +12% at xi = 0.1, LA along [111] by +1% at xi = 0.1 (frequency over wave vector, less than the slope at the zone centre as the branches bend down), so the shell model, which fits both, lies below the measured phonons there."
+
+[[plot.data]]
+literature = "chang1975_bao"
+
+[[plot.data]]
+literature = "vetter1973_bao_sound"
+
+[[plot.data]]
+literature = "chang1975_bao_shell_fit"
+line = true
+line_reason = "Branches of the shell model at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.02 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp1342_bao"
+line = true
+line_reason = "Branches calculated with phonopy at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.02 THz, and the curves were checked by eye."
+vdos_of_datafile = "BaO_sg225_BariumOxide_phonondb.ncmat"
+
+[[plot.data]]
+literature = "materialsproject_mp1342_bao"
+line = true
+line_reason = "Branches calculated with phonopy at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.12 THz, and the curves were checked by eye."
+vdos_of_datafile = "BaO_sg225_BariumOxide_mp.ncmat"

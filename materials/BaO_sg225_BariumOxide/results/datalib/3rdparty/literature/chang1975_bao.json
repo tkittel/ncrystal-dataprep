@@ -1,0 +1,134 @@
+{
+ "id": "chang1975_bao",
+ "reference": {
+  "authors": ["S.S.Chang", "C.W.Tompson", "E.Gurmen", "L.D.Muhlestein"],
+  "title": "Lattice dynamics of BaO",
+  "publication": "Journal of Physics and Chemistry of Solids 36 (1975) 769-773",
+  "year": 1975,
+  "doi": "10.1016/0022-3697(75)90100-6"
+ },
+ "origin": "Phonon frequencies of a single crystal of BaO (about 1 cm^3) measured at room temperature (taken as 293 K) by inelastic neutron scattering (triple-axis spectrometer at the Missouri University Research Reactor), Table 1 of the publication (all 99 phonons), along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a, one series per printed branch. The uncertainties are half those printed (twice the standard deviation of the fitted peak). Along (xi,xi,0), TA and TO are polarised along [001] and TA1 and TO1 along [1-10]. Three phonons of LA along (xi,xi,0) were measured at constant energy, without uncertainty (own series).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0],
+   "frequency_THz": [0.97, 1.31, 1.63, 1.93, 2.19, 2.35, 2.52, 2.59, 2.53, 2.41],
+   "frequency_err_THz": [0.005, 0.005, 0.005, 0.015, 0.015, 0.03, 0.045, 0.035, 0.035, 0.005]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.8],
+   "frequency_THz": [1.63, 2.21, 2.81, 3.27, 3.48, 3.9],
+   "frequency_err_THz": [0.02, 0.02, 0.055, 0.045, 0.045, 0.045]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [0.0, 0.1, 0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [4.32, 4.53, 4.67, 4.92, 5.01, 4.98],
+   "frequency_err_THz": [0.03, 0.02, 0.02, 0.025, 0.025, 0.025]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.65, 0.8, 0.9],
+   "frequency_THz": [13.02, 12.81, 12.79, 12.12, 11.56, 10.73, 9.33, 7.92, 6.93],
+   "frequency_err_THz": [0.015, 0.03, 0.05, 0.1, 0.07, 0.045, 0.045, 0.04, 0.035]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA",
+   "xi": [0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.32, 1.57, 1.84, 2.38, 3.04, 3.45, 3.57, 3.77, 3.86, 4.11],
+   "frequency_err_THz": [0.025, 0.015, 0.01, 0.05, 0.03, 0.07, 0.04, 0.04, 0.055, 0.045]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA1",
+   "xi": [0.4, 0.6, 0.8, 0.9],
+   "frequency_THz": [1.65, 2.11, 2.37, 2.45],
+   "frequency_err_THz": [0.01, 0.015, 0.04, 0.05]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "xi": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [2.99, 3.73, 3.89, 4.13, 3.81, 3.15, 2.97],
+   "frequency_err_THz": [0.04, 0.03, 0.045, 0.075, 0.105, 0.07, 0.05]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA (constant E)",
+   "xi": [0.085, 0.213, 0.345],
+   "frequency_THz": [1.2, 2.4, 3.4]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TO",
+   "xi": [0.1, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0],
+   "frequency_THz": [4.53, 4.68, 5.31, 5.72, 5.9, 6.17, 6.31, 6.49],
+   "frequency_err_THz": [0.02, 0.025, 0.02, 0.035, 0.03, 0.03, 0.03, 0.035]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TO1",
+   "xi": [0.1, 0.2, 0.7, 0.8, 0.9],
+   "frequency_THz": [4.53, 4.98, 5.79, 5.39, 5.07],
+   "frequency_err_THz": [0.03, 0.04, 0.045, 0.02, 0.02]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LO",
+   "xi": [0.3, 0.4, 0.6, 0.8, 0.9, 1.0],
+   "frequency_THz": [11.81, 11.32, 9.98, 7.87, 5.33, 4.94],
+   "frequency_err_THz": [0.125, 0.11, 0.055, 0.065, 0.035, 0.035]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [0.87, 1.18, 1.39, 1.59, 1.77, 1.87, 1.87, 1.88, 1.99],
+   "frequency_err_THz": [0.005, 0.005, 0.005, 0.02, 0.015, 0.015, 0.025, 0.035, 0.035]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.33, 1.96, 2.57, 3.65, 4.56, 4.88],
+   "frequency_err_THz": [0.015, 0.02, 0.035, 0.04, 0.09, 0.135]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [4.52, 5.28, 5.89, 6.5, 6.58],
+   "frequency_err_THz": [0.02, 0.025, 0.02, 0.035, 0.045]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [12.8, 12.75, 12.52, 11.75, 11.64],
+   "frequency_err_THz": [0.1, 0.05, 0.075, 0.06, 0.07]
+  }
+ ]
+}

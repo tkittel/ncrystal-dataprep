@@ -1,0 +1,71 @@
+{
+ "id": "vetter1973_bao_sound",
+ "reference": {
+  "authors": ["V.H.Vetter", "R.A.Bartels"],
+  "title": "BaO single crystal elastic constants and their temperature dependence",
+  "publication": "Journal of Physics and Chemistry of Solids 34 (1973) 1448-1449",
+  "year": 1973,
+  "doi": "10.1016/S0022-3697(73)80046-0"
+ },
+ "origin": "Sound velocities of BaO at room temperature (taken as 293 K) from the adiabatic elastic constants measured by ultrasonic pulse echo on a single crystal, Table 1 of the publication (C44 = 34(4), C' = (C11-C12)/2 = 38(5), Bs = (C11+2C12)/3 = 61(7) GPa, so C11 = 111.7 and C12 = 35.7 GPa), as v = sqrt(C/rho) with the density 5.9925 g/cm^3 of a = 5.5391 Aa, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4317,
+   "velocity_err_m_per_s": 187,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 2382,
+   "velocity_err_m_per_s": 140,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4239,
+   "velocity_err_m_per_s": 118,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2518,
+   "velocity_err_m_per_s": 166,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 2382,
+   "velocity_err_m_per_s": 140,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 4212,
+   "velocity_err_m_per_s": 174,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 2474,
+   "velocity_err_m_per_s": 121,
+   "method": "elastic constants"
+  }
+ ]
+}

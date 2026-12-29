@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ba034_bao",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ba-034 (barium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity of crystalline BaO per mol of BaO, from 100 to 2200 K, from table Ba-034 of NIST-JANAF. An evaluation of calorimetry (below 300 K the measurements of Gmelin 1969), so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0, 1700.0, 1800.0, 1900.0, 2000.0, 2100.0, 2200.0],
+   "cp_J_per_K_mol": [31.941, 43.493, 47.279, 47.329, 49.898, 51.785, 53.22, 54.396, 55.405, 56.312, 57.153, 57.948, 58.706, 59.442, 60.162, 60.869, 61.563, 62.25, 62.927, 63.605, 64.275, 64.94, 65.605]
+  }
+ ]
+}

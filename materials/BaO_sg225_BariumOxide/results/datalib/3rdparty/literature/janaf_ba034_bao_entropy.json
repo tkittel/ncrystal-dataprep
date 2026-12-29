@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ba034_bao_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ba-034 (barium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline BaO per mol of BaO, from 100 to 2200 K, from table Ba-034 of NIST-JANAF. An evaluation of calorimetry (below 300 K the measurements of Gmelin 1969), so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0, 1700.0, 1800.0, 1900.0, 2000.0, 2100.0, 2200.0],
+   "s_J_per_K_mol": [27.301, 53.898, 72.069, 72.362, 86.347, 97.694, 107.267, 115.561, 122.892, 129.471, 135.448, 140.932, 146.007, 150.735, 155.167, 159.342, 163.292, 167.045, 170.623, 174.043, 177.323, 180.475, 183.511]
+  }
+ ]
+}
