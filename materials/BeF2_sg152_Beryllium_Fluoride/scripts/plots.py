@@ -29,19 +29,19 @@
 # against the measured displacements (100K and ambient), heat capacity
 # against NIST-JANAF, and total cross sections of the old and new file.
 # Also a check of the uij orientation with independent structure factors,
-# and the validation data for ncrystal-datalib.
+# and the files for ncrystal-datalib: validation plots, the data of
+# NIST-JANAF and of Wright et al. 1988 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 from phonons import cell
-from produce import fn, site_list
+from produce import fn, fn_phonondb, site_list
 
 from ncdataprep import compare, matutils, plots
 
 mpid = 15951
-uuid = 'f6e6320b-bd90-4fa5-aa66-d94c4c99d73b'
 janaf_table = 'Be-019'
 elements = ( 'Be', 'F' )
 fractions = { 'Be' : 1 / 3, 'F' : 2 / 3 }
@@ -68,7 +68,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -281,17 +281,289 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'BeF2' )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def bragg_wright():
+    # Mean |difference| of the Bragg cross sections (0.5-7Aa, 293.15K) with
+    # the uij of Wright et al. 1988 from those of the data file, with the
+    # signs of U13 and U23 of F reversed and as printed.
+    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    wl = np.linspace( 0.5, 7.0, 2601 )
+    ref = new.scatter.xsect( wl = wl )
+    flip = { 'Be' : wright['Be'], 'F' : wright['F'][:4]
+             + [ -x for x in wright['F'][4:] ] }
+    return [ np.abs( with_uij( u ).scatter.xsect( wl = wl ) - ref ).mean()
+             / ref.mean() for u in ( wright, flip ) ]
+
+def signed( xs ):
+    # Relative differences as percentages with signs, in a list in words.
+    t = [ f'{round( 100 * x, 1 ) + 0.0:+.1f}%' for x in xs ]
+    return ', '.join( t[:-1] ) + ' and ' + t[-1]
+
+def ueq( u, a, c ):
+    # Ueq (a third of the trace of the cartesian tensor) of uij u.
+    return float( np.trace( cart( u, a, c ) ) / 3 )
+
+def file_uij( f, el, t ):
+    # The uij of the site of element el at its listed position, as NCrystal
+    # makes them at temperature t: the shape of the file scaled to the msd
+    # of the element.
+    u = next( p[3] for e, *p in site_list() if e == el )
+    return np.asarray( u ) * msd_at( f, t )[el] / ueq( u, cell['a'],
+                                                       cell['c'] )
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of NIST-JANAF from 100K up to the transition at
+    # 500K (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 499 )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 3 )
+                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+# The components of the uij of Wright et al. 1988 shown: for Be (site
+# symmetry 2, along a) U12 = U22/2 and U13 = U23/2, for F U13 and U23 are
+# left out (their printed signs are wrong, see wright).
+wright_shown = { 'Be' : ( 'U11', 'U22', 'U33', 'U23' ),
+                 'F' : ( 'U11', 'U22', 'U33', 'U12' ) }
+components = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 400 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    w = { el : ueq( wright[el], *wright_cell ) for el in elements }
+    x100 = { el : measured[0][2][el] / msd_at( f, 100 )[el]
+             for el in elements }
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    sign = lambda x: 'above' if x > 0 else 'below' # noqa: E731
+    upto = at[298.15] + 1
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-15951, with Born charges) from which the curves of'
+        f' {fn} were made. Its mean squared displacements at 293 K,'
+        f' {mpd["Be"]:.4f} (Be) and {mpd["F"]:.4f} Aa^2 (F), are'
+        f' {rel( mpd["Be"], w["Be"] )} and {rel( mpd["F"], w["F"] )} from the'
+        ' Ueq measured by neutron diffraction (Wright et al. 1988,'
+        f' {fn}: {rel( m["Be"], w["Be"] )} and {rel( m["F"], w["F"] )}). The'
+        ' entropy of NIST-JANAF at 298.15 K implies phonon energies'
+        f' {pct( spd[at[298.15]] )} {sign( spd[at[298.15]] )} its own ({fn}:'
+        f' {pct( s[at[298.15]] )} {sign( s[at[298.15]] )}).' )
+    cp_comment = (
+        'NIST-JANAF table Be-019 (an evaluation, with Cp up to 300 K from the'
+        ' adiabatic calorimetry of Taylor and Gardner from 8 to 300 K on'
+        f' quartz-type crystals). The harmonic Cv of {fn} is'
+        f' {100 * c[at[100]]:+.1f}%, {100 * c[at[200]]:+.1f}% and'
+        f' {100 * c[at[298.15]]:+.1f}% from Cp at 100, 200 and 298.15 K, that'
+        f' of phonondb {100 * cpd[at[100]]:+.1f}%, {100 * cpd[at[200]]:+.1f}%'
+        f' and {100 * cpd[at[298.15]]:+.1f}%. The two differ by at most'
+        f' {pct( abs( c[:upto] - cpd[:upto] ).max() )} there, less than Cp'
+        ' exceeds the harmonic Cv at 298.15 K (by thermal expansion and'
+        ' anharmonicity), so the plot ends at 300 K.' )
+    ks = ( at[100], at[298.15], at[400] )
+    s_comment = (
+        'NIST-JANAF table Be-019, up to the transition to the high-quartz'
+        ' form at 500 K. The entropy implies phonon energies which differ'
+        f' from those of {fn} by {signed( s[k] for k in ks )} at 100, 298.15'
+        f' and 400 K (phonondb {signed( spd[k] for k in ks )}), positive'
+        ' where the measured entropy is lower.' )
+    msd_comment = { el : (
+        f'Ueq of {el} from the anisotropic displacements of Wright et al.'
+        ' 1988 (Rietveld refinement of neutron powder diffraction at ambient'
+        f' temperature, taken as 293 K): {w[el]:.4f} Aa^2. {fn} gives'
+        f' {m[el]:.4f} Aa^2 at 293 K ({rel( m[el], w[el] )}), phonondb'
+        f' {mpd[el]:.4f} Aa^2 ({rel( mpd[el], w[el] )}). Not shown: the Ueq'
+        ' of the single crystal X-ray refinement at 100 K of Ghalsasi and'
+        f' Ghalsasi 2011 (COD 4324085), {measured[0][2][el]:.4f} Aa^2,'
+        f' {x100[el]:.1f} times the msd of {fn} at 100 K and above the'
+        ' neutron value at ambient temperature, so not thermal'
+        ' displacements.' ) for el in elements }
+    def uij_comment( el ):
+        idx = [ components.index( k ) for k in wright_shown[el] ]
+        uf = file_uij( f, el, 293 )
+        an = lambda x: matutils.anisotropy( # noqa: E731
+            np.linalg.eigvalsh( cart( x, cell['a'], cell['c'] ) ) )
+        names = ', '.join( wright_shown[el][:-1] ) + ' and ' \
+            + wright_shown[el][-1]
+        text = ( 'Wright et al. 1988 (neutron powder, ambient temperature,'
+                 ' taken as 293 K), moved to the setting of the data file.'
+                 f' The curves have the shape of the uij of {el} in {fn},'
+                 ' scaled to the mean squared displacement of its phonon'
+                 f' spectrum. At 293 K they give {names} of ' + ', '.join(
+                     f'{uf[i]:.4f}' for i in idx ) + ' Aa^2, measured '
+                 + ', '.join( f'{wright[el][i]:.4f}' for i in idx )
+                 + ' Aa^2' )
+        if el == 'Be':
+            text += ' (U12 = U22/2 and U13 = U23/2 by symmetry)'
+        else:
+            text += ( '. The printed U13 and U23 are left out: their signs'
+                      ' are opposite to those of the O of SiO2 in the same'
+                      ' table and of the X-ray refinement at 100 K. With the'
+                      ' signs reversed they are'
+                      f' {wright[el][4]:.4f} and {wright[el][5]:.4f} Aa^2,'
+                      f' against {uf[4]:.4f} and {uf[5]:.4f} Aa^2 of the'
+                      ' curves' )
+        return ( text + '. The anisotropy (largest minus smallest principal'
+                 ' value, over their mean) is'
+                 f' {an( uf ):.2f} in the curves and {an( wright[el] ):.2f}'
+                 ' measured' + ( ' (with the signs of U13 and U23 reversed).'
+                                 if el == 'F' else '.' ) )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment[el] )}
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "wright1988_bef2_{el.lower()}"
+element = "{el}"
+
+''' for el in elements )
+    max_reason = ( 'A curve and a measured value for each of the four'
+                   ' components shown.' )
+    plots_uij = ''.join( f'''\
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of {el}"
+cfg = [""]
+comment = {q( uij_comment( el ) )}
+xmin = 5
+xmax = 500
+max_shown = 8
+max_shown_reason = {q( max_reason )}
+
+[[plot.data]]
+literature = "wright1988_bef2_uij_{el.lower()}"
+
+''' for el in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of NIST-JANAF and the displacements of Be and F from neutron
+# diffraction on a powder.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_be019_bef2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 500
+
+[[plot.data]]
+literature = "janaf_be019_bef2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+{plots_msd}{plots_uij}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of crystalline BeF2 was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and of Wright et al. 1988, and the data file with the phonon spectra
+    # of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table Be-019'
+             ' (beryllium fluoride)', 'publication' : 'Journal of Physical'
+             ' and Chemical Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 499 )
+    origin = ( ' of crystalline BeF2 (alpha-quartz type) per mol of BeF2,'
+               f' from 100 to {T[-1]:g} K, from table Be-019 of NIST-JANAF'
+               ' (up to the transition to the high-quartz form at 500 K). Up'
+               ' to 300 K the table follows the adiabatic calorimetry of'
+               ' Taylor and Gardner (8 to 300 K). An evaluation, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'janaf_be019_bef2', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_be019_bef2_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    wref = { 'authors' : [ 'A.F.Wright', 'A.N.Fitch', 'A.C.Wright' ],
+             'title' : 'The preparation and structure of the alpha- and'
+             ' beta-quartz polymorphs of beryllium fluoride', 'publication' :
+             'Journal of Solid State Chemistry 73 (1988) 298-304',
+             'year' : 1988, 'doi' : '10.1016/0022-4596(88)90113-2' }
+    how = ( ' from the Rietveld refinement of neutron powder diffraction'
+            ' (D1A, ILL) on alpha-BeF2 devitrified from glass, at ambient'
+            ' temperature (taken as 293 K), Table I of the publication'
+            ' (without its uncertainties).' )
+    pos = { el : [ round( x % 1, 5 ) for x in p[:3] ]
+            for el, *p in site_list( with_uij = False ) }
+    bw = bragg_wright()
+    for el in elements:
+        e = el.lower()
+        compare.export_literature(
+            f'wright1988_bef2_{e}', wref, 'Mean squared displacement (Ueq,'
+            ' a third of the trace of the cartesian tensor) of'
+            f' {el} in alpha-BeF2' + how, 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( ueq( wright[el], *wright_cell ),
+                                     5 ) ] } ] )
+        if el == 'Be':
+            note = ( ' The publication gives the setting P3_221: the values'
+                     ' are moved to P3_121 of the data file (z to 1/3 - z,'
+                     ' which reverses the sign of U23). U12 = U22/2 and U13'
+                     ' = U23/2 by symmetry (the table prints them under each'
+                     " other's labels)." )
+        else:
+            note = ( ' The publication gives the setting P3_221: the values'
+                     ' are moved to P3_121 of the data file (z to 1/3 - z).'
+                     ' U13 and U23 are left out: the signs printed are'
+                     ' opposite to those of the O of SiO2 in the same table,'
+                     ' of the X-ray refinement of Ghalsasi and Ghalsasi 2011'
+                     ' (COD 4324085) and of DFT phonons, and with them the'
+                     ' Bragg cross sections differ by'
+                     f' {pct( bw[1] )} on average from those of the uij of'
+                     f' the data file, against {pct( bw[0] )} with their'
+                     ' signs reversed.' )
+        compare.export_literature(
+            f'wright1988_bef2_uij_{e}', wref, 'Anisotropic displacements'
+            f' {", ".join( wright_shown[el] )} of {el} in alpha-BeF2' + how
+            + note, 'uij', [ { 'site' : el, 'position' : pos[el],
+                               'component' : k, 'temperatures_K' : [ 293.0 ],
+                               'uij_AA2' : [ wright[el][components.index(
+                                   k )] ] }
+                             for k in wright_shown[el] ] )
 
 def summary():
     for lbl, f in files():
@@ -326,7 +598,7 @@ def main():
     plot_msd( plt )
     plot_cv()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

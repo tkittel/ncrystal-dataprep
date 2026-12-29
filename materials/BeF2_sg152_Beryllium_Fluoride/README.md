@@ -160,8 +160,9 @@ thermal displacements (X-ray values of light atoms are often too large):
 
 ![msd](results/plots/msd.svg)
 
-The VDOS curves are kept, and `output/BeF2_sg152_Beryllium_Fluoride.ncmat`
-has the phonondb curves instead, for comparison. The measurements favour
+The VDOS curves are kept, and
+`output/BeF2_sg152_Beryllium_Fluoride_phonondb.ncmat` has the phonondb
+curves instead, for comparison. The measurements favour
 the phonondb curves: the neutron Ueq of Be (Wright et al. 1988, 0.0121(4)
 Aa^2) is 13% (3.9 sigma) below the msd of the file and 3.5% below that of
 phonondb, and the JANAF entropy at 298.15K is exceeded by 1.9% (file) and
@@ -179,8 +180,15 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF Be-019
+up to 300K (where Cp - Cv exceeds the differences between the candidates)
+and of the entropy up to the transition at 500K, of the msd (Ueq) and uij
+of Be and F against Wright et al. 1988 (ambient temperature taken as 293K,
+without U13 and U23 of F, whose printed signs are wrong, and without the
+X-ray values at 100K, which are not thermal displacements), and of the
+phonon spectra, with the phonondb variant as an extra data file, and the
+summary of `results/summary.md`.
 
 ## Open issues
 

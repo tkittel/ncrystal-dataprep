@@ -26,8 +26,9 @@
 # Writes BeF2_sg152_Beryllium_Fluoride.ncmat: structure of Ghalsasi and
 # Ghalsasi (2011, COD 4324085, at 100K) with its representative positions,
 # VDOS curves of the earlier file, and shapes of the displacements (uij)
-# from phonondb (scripts/phonons.py). Also output/ with the VDOS curves of
-# phonondb instead, for comparisons only.
+# from phonondb (scripts/phonons.py). Also
+# output/BeF2_sg152_Beryllium_Fluoride_phonondb.ncmat with the VDOS curves of
+# the later phonondb entry instead, a candidate shown on the validation page.
 
 import json
 
@@ -37,6 +38,7 @@ from phonons import cell, sites
 from ncdataprep import matutils, phonons
 
 fn = 'BeF2_sg152_Beryllium_Fluoride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Beryllium fluoride (BeF2, alpha-quartz type, trigonal, SG-152 / P3_121)
@@ -88,6 +90,33 @@ and 0.0224Aa^2 (F), while the VDOS curves give {mbe}Aa^2 and {mf}Aa^2 at
 of the VDOS curves.
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-15951 (with Born charges) in the later version of
+phonondb [2]. The {n} slightly imaginary frequencies on the mesh (down to
+{fmin:.2f}THz) are left out.
+"""
+
+def phonondb_header( text ):
+    d = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                    .read_text() )
+    vdos = vdos_phonondb.lstrip( '\n' ).format(
+        n = d['n_imaginary'], fmin = d['min_frequency_THz'] )
+    start = text.index( 'The VDOS curves were calculated' )
+    refs = text.index( 'References:' )
+    oclimax = text.index( ' [3]:' )
+    end = text.index( ' [4]:' )
+    return ( text[:start] + vdos + '\n' + text[refs:oclimax]
+             + text[end:].replace( '[4]', '[3]' ) )
+
+def msd( comp ):
+    # Mean squared displacements (Aa^2, as text) at 293K, per element.
+    info = comp.load( 'temp=293K' ).info
+    return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
+             for ai in info.atominfos }
+
 def uij( site, lbl ):
     u = [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
           for u in site['uij'] ]
@@ -118,21 +147,23 @@ def with_old_curves( comp ):
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     return comp
 
-def main():
-    info = with_old_curves( composer( '' ) ).load( 'temp=293K' ).info
-    msd = { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
-            for ai in info.atominfos }
-    comp = with_old_curves( composer( header.format( mbe = msd['Be'],
-                                                     mf = msd['F'] ) ) )
-    matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+def with_phonondb_curves( comp ):
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in sites:
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    return comp
+
+def main():
+    m = msd( with_old_curves( composer( '' ) ) )
+    comp = with_old_curves( composer( header.format( mbe = m['Be'],
+                                                     mf = m['F'] ) ) )
+    matutils.write_ncmat( comp, fn )
+    m = msd( with_phonondb_curves( composer( '' ) ) )
+    comp = with_phonondb_curves( composer( phonondb_header(
+        header.format( mbe = m['Be'], mf = m['F'] ) ) ) )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

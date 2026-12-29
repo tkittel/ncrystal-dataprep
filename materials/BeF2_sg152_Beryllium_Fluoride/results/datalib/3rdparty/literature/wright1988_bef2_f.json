@@ -1,0 +1,19 @@
+{
+ "id": "wright1988_bef2_f",
+ "reference": {
+  "authors": ["A.F.Wright", "A.N.Fitch", "A.C.Wright"],
+  "title": "The preparation and structure of the alpha- and beta-quartz polymorphs of beryllium fluoride",
+  "publication": "Journal of Solid State Chemistry 73 (1988) 298-304",
+  "year": 1988,
+  "doi": "10.1016/0022-4596(88)90113-2"
+ },
+ "origin": "Mean squared displacement (Ueq, a third of the trace of the cartesian tensor) of F in alpha-BeF2 from the Rietveld refinement of neutron powder diffraction (D1A, ILL) on alpha-BeF2 devitrified from glass, at ambient temperature (taken as 293 K), Table I of the publication (without its uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.02241]
+  }
+ ]
+}

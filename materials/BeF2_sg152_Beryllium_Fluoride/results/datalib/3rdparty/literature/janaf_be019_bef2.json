@@ -1,0 +1,20 @@
+{
+ "id": "janaf_be019_bef2",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Be-019 (beryllium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline BeF2 (alpha-quartz type) per mol of BeF2, from 100 to 400 K, from table Be-019 of NIST-JANAF (up to the transition to the high-quartz form at 500 K). Up to 300 K the table follows the adiabatic calorimetry of Taylor and Gardner (8 to 300 K). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0],
+   "cp_J_per_K_mol": [21.004, 39.083, 51.819, 52.028, 62.522]
+  }
+ ]
+}

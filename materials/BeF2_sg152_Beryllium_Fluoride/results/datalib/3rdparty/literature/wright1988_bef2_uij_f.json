@@ -1,0 +1,43 @@
+{
+ "id": "wright1988_bef2_uij_f",
+ "reference": {
+  "authors": ["A.F.Wright", "A.N.Fitch", "A.C.Wright"],
+  "title": "The preparation and structure of the alpha- and beta-quartz polymorphs of beryllium fluoride",
+  "publication": "Journal of Solid State Chemistry 73 (1988) 298-304",
+  "year": 1988,
+  "doi": "10.1016/0022-4596(88)90113-2"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33, U12 of F in alpha-BeF2 from the Rietveld refinement of neutron powder diffraction (D1A, ILL) on alpha-BeF2 devitrified from glass, at ambient temperature (taken as 293 K), Table I of the publication (without its uncertainties). The publication gives the setting P3_221: the values are moved to P3_121 of the data file (z to 1/3 - z). U13 and U23 are left out: the signs printed are opposite to those of the O of SiO2 in the same table, of the X-ray refinement of Ghalsasi and Ghalsasi 2011 (COD 4324085) and of DFT phonons, and with them the Bragg cross sections differ by 2.3% on average from those of the uij of the data file, against 0.2% with their signs reversed.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "F",
+   "position": [0.4164, 0.2671, 0.21312],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0328]
+  },
+  {
+   "site": "F",
+   "position": [0.4164, 0.2671, 0.21312],
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0256]
+  },
+  {
+   "site": "F",
+   "position": [0.4164, 0.2671, 0.21312],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0159]
+  },
+  {
+   "site": "F",
+   "position": [0.4164, 0.2671, 0.21312],
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.0199]
+  }
+ ]
+}
