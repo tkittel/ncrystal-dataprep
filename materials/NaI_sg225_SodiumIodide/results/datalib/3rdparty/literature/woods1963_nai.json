@@ -1,0 +1,97 @@
+{
+ "id": "woods1963_nai",
+ "reference": {
+  "authors": ["A.D.B.Woods", "B.N.Brockhouse", "R.A.Cowley", "W.Cochran"],
+  "title": "Lattice dynamics of alkali halide crystals. II. Experimental studies of KBr and NaI",
+  "publication": "Physical Review 131 (1963) 1025-1029",
+  "year": 1963,
+  "doi": "10.1103/PhysRev.131.1025"
+ },
+ "origin": "Phonon frequencies of a single crystal of NaI at temperatures within 10 K of 100 K (taken as 100 K) measured by coherent inelastic neutron scattering (triple-axis spectrometer, Chalk River), at Gamma, X = (0,0,1) and L = (1/2,1/2,1/2) in units of 2 pi/a, from Table I of the publication (read from smoothed curves), with their uncertainties. Here X is at xi = 1 along (xi,0,0) and L at xi = 0.5 along (xi,xi,xi). One series per branch and wave vector.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [3.6],
+   "frequency_err_THz": [0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [5.17],
+   "frequency_err_THz": [0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [1.0],
+   "frequency_THz": [1.24],
+   "frequency_err_THz": [0.03]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [1.0],
+   "frequency_THz": [1.87],
+   "frequency_err_THz": [0.04]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [1.0],
+   "frequency_THz": [3.8],
+   "frequency_err_THz": [0.1]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [1.0],
+   "frequency_THz": [3.91],
+   "frequency_err_THz": [0.1]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.5],
+   "frequency_THz": [1.58],
+   "frequency_err_THz": [0.05]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "frequency_THz": [2.31],
+   "frequency_err_THz": [0.05]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.5],
+   "frequency_THz": [3.5],
+   "frequency_err_THz": [0.1]
+  },
+  {
+   "temperature_K": 100.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.5],
+   "frequency_THz": [5.17],
+   "frequency_err_THz": [0.1]
+  }
+ ]
+}

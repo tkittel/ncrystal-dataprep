@@ -1,0 +1,18 @@
+# Woods, Brockhouse, Cowley and Cochran, Phys. Rev. 131 (1963) 1025, Table I
+# (p. 1027): frequencies (1e12 cps, THz) of some selected modes in NaI at 100K
+# (from smoothed curves, measured at temperatures within 10K of 100K, text).
+# The +- values are not defined in the publication, taken as uncertainties
+# (in the last digits in brackets here). Wave vectors (0,0,0) = Gamma,
+# (0,0,1) = X and (1/2,1/2,1/2) = L in units of 2 pi/a.
+# Columns: point, branch, frequency.
+point,branch,frequency
+Gamma,TO,3.60(10)
+Gamma,LO,5.17(10)
+X,TA,1.24(3)
+X,LA,1.87(4)
+X,TO,3.80(10)
+X,LO,3.91(10)
+L,TA,1.58(5)
+L,LA,2.31(5)
+L,TO,3.50(10)
+L,LO,5.17(10)

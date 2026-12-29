@@ -1,0 +1,101 @@
+{
+ "subentry": "14691019",
+ "title": "On the Slow Neutron Absorption Resonances in Iodine",
+ "authors": [
+  "Wm.B.Jones Jr"
+ ],
+ "references": [
+  "(J,PR,72,362,1947)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.02269,
+    0.02697,
+    0.03207,
+    0.03813,
+    0.04828,
+    0.05923,
+    0.07383,
+    0.08373,
+    0.09645,
+    0.1111,
+    0.1342,
+    0.157,
+    0.1927,
+    0.2364,
+    0.2993,
+    0.3789,
+    0.5108,
+    0.5792,
+    0.6569,
+    0.7686,
+    0.9139,
+    1.069,
+    1.354,
+    1.714,
+    1.974,
+    2.239,
+    2.579,
+    3.115,
+    3.532,
+    4.402,
+    5.486,
+    6.837,
+    8.931
+   ],
+   [
+    10.317,
+    9.819,
+    9.179,
+    8.61,
+    8.254,
+    7.756,
+    7.187,
+    6.974,
+    6.831,
+    6.476,
+    6.191,
+    6.333,
+    5.693,
+    5.978,
+    5.266,
+    5.266,
+    4.84,
+    4.84,
+    4.697,
+    5.053,
+    4.555,
+    4.484,
+    4.413,
+    4.057,
+    4.199,
+    4.057,
+    4.128,
+    4.057,
+    3.986,
+    3.773,
+    3.559,
+    3.702,
+    3.844
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": "BF3 ionization chamber.",
+  "facility": "",
+  "method": "The transmission by several thicknesses of iodine absorbers was measured over the energy interval from 0.0026 eV to 1000 eV, corresponding to a time-of-flight interval from 2.2 microsec/m to 1400 microsec/m.",
+  "sample": "The iodine used for the absorbers was resublimed iodine crystals with a minimum purity of 99.985 percent. 31 g/cm2.",
+  "analysis": "Cross section of I as a function of neutron energy for the energy region studied. No correction has been made for apparatus resolution.",
+  "err-analys": "The statistical probable errors in the points are indicated by the lengths of the vertical lines through the points, or for those points with no vertical line the probable error is no greater than the diameter of the point.",
+  "status": "Fig. 11, page 372."
+ }
+}

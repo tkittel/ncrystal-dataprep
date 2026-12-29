@@ -1,0 +1,14 @@
+# Woods, Brockhouse, Cowley and Cochran, Phys. Rev. 131 (1963) 1025, Table II
+# (p. 1027), NaI column: frequencies (THz) of the optical modes at q = 0 and
+# dielectric constants (both estimated from Table XVII of Born and Huang 1954,
+# eps0 also from S. Roberts 1949, eps_inf also from the change in unit cell
+# dimensions with temperature, footnotes a and b), with the +- values of the
+# table.
+# Columns: quantity, value, esd.
+quantity,value,esd
+nu_LO,5.17,0.1
+nu_TO,3.60,0.1
+nu_LO/nu_TO,1.44,0.05
+eps0,6.16,0.2
+eps_inf,2.94,0.03
+sqrt(eps0/eps_inf),1.45,0.03

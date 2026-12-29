@@ -1,0 +1,20 @@
+{
+ "id": "krishna1998_nai_i",
+ "reference": {
+  "authors": ["P.Geeta Krishna", "K.G.Subhadra", "D.B.Sirdeshmukh"],
+  "title": "X-ray determination of Debye-Waller factors of NaBr and NaI",
+  "publication": "Acta Crystallographica A54 (1998) 253",
+  "year": 1998,
+  "doi": "10.1107/S0108767397017388"
+ },
+ "origin": "Debye-Waller factor B of I in NaI from integrated X-ray powder intensities (Cu Ka) at room temperature, 295(3) K, corrected for thermal diffuse scattering, as given in the abstract of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "b_AA2": [1.81],
+   "b_err_AA2": [0.15]
+  }
+ ]
+}

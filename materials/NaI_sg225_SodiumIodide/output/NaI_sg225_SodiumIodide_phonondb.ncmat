@@ -1,0 +1,64 @@
+NCMAT v8
+#
+# Sodium iodide (NaI, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 933K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     rocksalt structure"
+#    Wyckoff R W G [Crystal Structures 1, 1963]
+#    Crystallography Open Database entry 9008681
+#    https://www.crystallography.net/cod/9008681.html
+#
+# That entry has a=6.4728Aa, the value of NBS Circular 539, vol. IV (1955)
+# at 26C (H. E. Swanson, R. K. Fuyat and G. M. Ugrinic,
+# https://doi.org/10.6028/NBS.CIRC.539v4).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-23268
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-23268 in phonondb [2], with the LO-TO splitting from its
+# Born charges, at its relaxed cell (a=6.4014Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for NaI (mp-23268):
+#     https://mdr.nims.go.jp/datasets/b7d4b9cc-2889-44ae-9d62-bb87943802b4
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 6.4728
+@SPACEGROUP
+  225
+@ATOMSITES
+  I 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element I
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.0225
+  vdos_density .0071859 .016181 .029896 .049831 .078679 .12206 .19665 .32995
+     .43502 .54316 .75822 1 .4427 .26089 .41106 .61075 .30528 .043963 .00078034
+     5.0261e-07 7.7911e-12 2.5444e-18 5.0415e-16 3.0673e-10 4.1505e-06 .0015091
+     .025177 .088879 .16845 .10777 .028707 .012455 .0081505 .0059324 .0048387
+     .0047496 .0056621 .0075361 .0099539 .011696 .0073395 .0011189 1.5084e-05 0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.001 0.0225
+  vdos_density .0010332 .0023074 .0042095 .0068945 .010647 .016083 .025326
+     .041677 .049889 .052176 .052742 .047431 .027096 .017015 .019117 .018987
+     .0064888 .00058741 5.97e-06 2.5031e-09 2.8227e-14 7.4527e-21 7.551e-15
+     4.6324e-09 6.3757e-05 .024077 .41013 .9282 1 .53528 .16887 .13703 .14119
+     .14524 .14868 .15232 .15609 .15852 .15724 .14809 .090361 .015786 .00023779 0

@@ -1,0 +1,54 @@
+{
+ "subentry": "22001022",
+ "title": " Interactions of Slow Neutrons with Nuclides of Antimony, Tellurium and Iodine",
+ "authors": [
+  "L.Koester",
+  "K.Knopf",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "(J,ZP/A,323,359,1986)",
+  "(P,NEANDC(E)-272U,(5),43,198606)"
+ ],
+ "data": {
+  "heads": [
+   "EN-MEAN",
+   "EN-ERR",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.26,
+    5.19
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    4.61,
+    4.08
+   ],
+   [
+    0.03,
+    0.1
+   ]
+  ]
+ },
+ "conditions": {
+  "detector": ".For epith.-n(1.26,5.19 eV) resonance-activation detector consisting of rotating Rh foils and Ag foils",
+  "err-analys": ".No details given.",
+  "facility": "FRM research reactor",
+  "inc-source": ".En-mean=0.56 milli-eV for measurements of coherent scattering lengths, and total and absorption cross sections .Epithermal n En=1.26,5.19 eV selected by resonance activation techniques",
+  "method": "Christiansen filter technique for the measurement of scattering lengths Resonance-activation detector for epithermal neutrons",
+  "sample": ".Oxide powder of Sb and oxide and elemental powder of Te for measurements of the scattering lengths. For the transmission measurements rods of Te and Sb, oxide of Sb-123, and compounds of I were used. .Isotopically enriched sample Sb-121(98.73 percent enrichment) .Isotopically enriched samples of Te, oxide ---------------------------------------------------- Isotopic composition Sample  ------------------------------------------ 120      122      123      124      125 ---------------------------------------------------- Te-122  0.00435  0.6562   0.0251   0.0462   0.04775 Te-123  0.0007   0.0363   0.4001   0.0597   0.0535 Te-124  0.002    0.005    0.017    0.662    0.128 Te-125    -      0.013    0.002    0.013    0.825 Te-126    -        -        -      0.0006   0.0012 Te-128    -        -        -        -      0.0005 Te-130    -        -        -      0.0003   0.0003 ---------------------------------------------------- Isotopic composition --------------------------- 126       128      130 --------------------------- 0.0748    0.06985  0.07575 0.1133    0.1654   0.1711 0.104     0.047    0.037 0.122     0.017    0.008 0.982     0.0120   0.0042 0.0027    0.987    0.0093 0.0016    0.0038   0.994 ---------------------------",
+  "status": ".Data from J,ZP/A,323,359,1986"
+ }
+}

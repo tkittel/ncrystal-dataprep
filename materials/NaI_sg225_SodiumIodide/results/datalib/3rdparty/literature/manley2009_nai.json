@@ -1,0 +1,47 @@
+{
+ "id": "manley2009_nai",
+ "reference": {
+  "authors": ["M.E.Manley", "A.J.Sievers", "J.W.Lynn", "S.A.Kiselev", "N.I.Agladze", "Y.Chen", "A.Llobet", "A.Alatas"],
+  "title": "Intrinsic localized modes observed in the high-temperature vibrational spectrum of NaI",
+  "publication": "Physical Review B 79 (2009) 134304",
+  "year": 2009,
+  "doi": "10.1103/PhysRevB.79.134304"
+ },
+ "origin": "Energy of the LA mode at the zone boundary along [111] (L, xi = 0.5 along (xi,xi,xi) in units of 2 pi/a) of single crystals of NaI (with 0.2% Tl) measured by inelastic neutron scattering (triple-axis spectrometer BT-7 at NIST), as given in the text of the publication, at four temperatures, with the uncertainty of 0.2 meV the text gives.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "energy_meV": [9.7],
+   "energy_err_meV": [0.2]
+  },
+  {
+   "temperature_K": 555.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "energy_meV": [8.8],
+   "energy_err_meV": [0.2]
+  },
+  {
+   "temperature_K": 660.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "energy_meV": [8.6],
+   "energy_err_meV": [0.2]
+  },
+  {
+   "temperature_K": 768.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "energy_meV": [8.4],
+   "energy_err_meV": [0.2]
+  }
+ ]
+}

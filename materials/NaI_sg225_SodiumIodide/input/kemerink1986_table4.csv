@@ -1,0 +1,25 @@
+# Kemerink, Ravi and de Waard, J. Phys. C 19 (1986) 4897, Table 4 (p. 4907),
+# NaI columns: recoilless fraction f of the 27.77keV line of 129I in NaI
+# against the temperature (absorber at T, SnTe source at 4.2K). At 4.2K the
+# best value of Table 3 (p. 4906, methods (iii) and (iv) both 0.60) with its
+# total uncertainty, at other temperatures the uncertainty relative to the
+# 4.2K value only (caption of Fig. 9: the total uncertainty adds it
+# quadratically to the full relative uncertainty at 4.2K at low T and to about
+# half of it at high T). Table 3 gives Theta_D = 114(2)K from a Debye model
+# fit. As printed: f at 12K is below that at 30K.
+# Columns: T (K), f (uncertainty in the last digits in brackets).
+T,f
+4.2,0.60(4)
+12,0.478(12)
+30,0.481(13)
+45,0.441(13)
+60,0.319(10)
+78,0.246(8)
+92,0.192(7)
+105,0.133(5)
+125,0.098(4)
+145,0.078(3)
+160,0.057(2)
+180,0.040(3)
+205,0.034(2)
+225,0.017(1)

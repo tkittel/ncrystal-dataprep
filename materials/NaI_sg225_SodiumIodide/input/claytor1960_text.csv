@@ -1,0 +1,12 @@
+# Claytor and Marshall, Phys. Rev. 120 (1960) 332, values in the abstract:
+# Debye temperature for T -> 0 from the specific heat measured from 2.4 to 8K
+# and from the elastic constants, and the elastic constants of single
+# crystals of NaI at 4.2K (1e11 dyn/cm2 = 10 GPa). Esd as printed (empty if
+# none).
+# Columns: quantity, value, esd, unit.
+quantity,value,esd,unit
+theta0_specific_heat,163,1,K
+theta0_elastic,167,1.5,K
+C11,3.761,,1e11 dyn/cm2
+C12,0.798,,1e11 dyn/cm2
+C44,0.781,,1e11 dyn/cm2

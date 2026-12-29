@@ -1,0 +1,20 @@
+{
+ "id": "kemerink1986_nai",
+ "reference": {
+  "authors": ["G.J.Kemerink", "N.Ravi", "H.de Waard"],
+  "title": "Debye-Waller factors of 129I in CuI, SnTe, ZnTe and the alkali iodides LiI, NaI, KI, RbI and CsI determined by Mossbauer spectroscopy",
+  "publication": "Journal of Physics C: Solid State Physics 19 (1986) 4897-4915",
+  "year": 1986,
+  "doi": "10.1088/0022-3719/19/25/009"
+ },
+ "origin": "Mean squared displacement of I in NaI, -ln(f)/k^2, from the recoilless fractions f of the 27.77 keV Moessbauer line of 129I (k = 14.073/Aa) of Table 4 of the publication, from 4.2 to 225 K. The uncertainties add the relative uncertainty of f at 4.2 K (Table 3) in quadrature to those relative to 4.2 K of Table 4, in full up to the Debye temperature of the fit of the publication (114 K) and half of it above, as the caption of its Fig. 9 suggests. The value at 12 K is printed below the one at 30 K (f = 0.478(12) and 0.481(13)), and shown as printed.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [4.2, 12.0, 30.0, 45.0, 60.0, 78.0, 92.0, 105.0, 125.0, 145.0, 160.0, 180.0, 205.0, 225.0],
+   "msd_AA2": [0.002579, 0.003727, 0.003695, 0.004134, 0.005769, 0.007081, 0.008332, 0.010186, 0.011728, 0.012881, 0.014464, 0.016253, 0.017073, 0.020573],
+   "msd_err_AA2": [0.00034, 0.00036, 0.00036, 0.00037, 0.00037, 0.00037, 0.00038, 0.00039, 0.00027, 0.00026, 0.00024, 0.00041, 0.00034, 0.00034]
+  }
+ ]
+}

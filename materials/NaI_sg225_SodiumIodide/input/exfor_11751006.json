@@ -1,0 +1,92 @@
+{
+ "subentry": "11751006",
+ "title": "Slow Neutron Velocity Spectrometer Studies. III. I, Os, Co, Tl, Cb, Ge",
+ "authors": [
+  "C.S.Wu",
+  "L.J.Rainwater",
+  "W.W.Havens Jr"
+ ],
+ "references": [
+  "(J,PR,71,174,1947)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    775.055,
+    10.724,
+    2.253,
+    0.976,
+    0.529,
+    0.344,
+    0.227,
+    0.17,
+    0.133,
+    0.105,
+    0.083,
+    0.069,
+    0.058,
+    0.049,
+    0.042,
+    0.036,
+    0.032,
+    0.028,
+    0.025,
+    0.022,
+    0.021,
+    0.018,
+    0.017,
+    0.015,
+    0.014,
+    0.013,
+    0.012,
+    0.011
+   ],
+   [
+    5.8,
+    4.477,
+    4.267,
+    4.479,
+    4.683,
+    4.988,
+    5.197,
+    5.414,
+    5.661,
+    5.876,
+    6.236,
+    6.569,
+    6.869,
+    7.237,
+    7.737,
+    7.796,
+    8.152,
+    8.525,
+    9.047,
+    9.39,
+    9.71,
+    10.31,
+    10.66,
+    11.44,
+    11.15,
+    11.7,
+    12.14,
+    12.7
+   ]
+  ]
+ },
+ "conditions": {
+  "comment": "Compiler's comment: Plots were digitized vs. neutron time of flight in  microsec/meter and converted to energy by compiler using the relation E = (72.3/t)**2 eV which gives the neutron energy for a timing t, microsec/meter from. Formula was taken from Phys. Rev. 71, 165 (1947) and verified using the method of visual inspection. Transmission data are more reliable, while cross section scale is less obvious.",
+  "facility": "The Columbia University slow neutron velocity spectrometer.",
+  "analysis": "Outside resonances, the cross section from the experimental transmission T by using the formula T=exp(-n sigma), where n is the number of atoms per cm2 in the sample. In the thermal region cross section: sigma = 3.8 + 1.12*E**(-1/2).",
+  "method": "The measurements using broad resolution.",
+  "sample": "18.86 g/cm2.",
+  "status": "Fig. 1, page 174; values converted by compiler as described under the compiler's comment."
+ }
+}

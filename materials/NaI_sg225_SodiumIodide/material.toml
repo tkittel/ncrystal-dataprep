@@ -1,0 +1,3 @@
+stdlib = [ "NaI_sg225_SodiumIodide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

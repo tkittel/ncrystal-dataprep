@@ -1,0 +1,20 @@
+{
+ "id": "berg1957_nai",
+ "reference": {
+  "authors": ["W.T.Berg", "J.A.Morrison"],
+  "title": "The thermal properties of alkali halide crystals. I. The heat capacity of potassium chloride, potassium bromide, potassium iodide and sodium iodide between 2.8 and 270 K",
+  "publication": "Proceedings of the Royal Society of London A 242 (1957) 467-477",
+  "year": 1957,
+  "doi": "10.1098/rspa.1957.0189"
+ },
+ "origin": "Heat capacity Cp of NaI per mol of NaI, smoothed values at rounded temperatures from 3 to 270 K of Table 2 of the publication (adiabatic calorimetry with two calorimeters, thermochemical calorie 4.184 J), without the value at 2.5 K, which is printed in brackets below the lowest measurement (2.8 K). The uncertainties are the limits of error of the publication: 2% at 3 K, 0.5% from 10 to 20 K and 0.2% above 20 K, interpolated in between.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [3.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 270.0],
+   "cp_J_per_K_mol": [0.02456, 0.12301, 1.40248, 4.68608, 8.83661, 12.92019, 16.7109, 23.53918, 29.08298, 33.46363, 39.44257, 43.03244, 45.8148, 47.6976, 48.93188, 49.85236, 50.60548, 51.23308, 51.71424],
+   "cp_err_J_per_K_mol": [0.00049, 0.0019, 0.007, 0.023, 0.044, 0.026, 0.033, 0.047, 0.058, 0.067, 0.079, 0.086, 0.092, 0.095, 0.098, 0.1, 0.1, 0.1, 0.1]
+  }
+ ]
+}

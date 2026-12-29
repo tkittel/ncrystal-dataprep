@@ -1,0 +1,43 @@
+{
+ "id": "claytor1960_nai_sound",
+ "reference": {
+  "authors": ["R.N.Claytor", "B.J.Marshall"],
+  "title": "Specific heat and elastic constants of sodium iodide at low temperatures",
+  "publication": "Physical Review 120 (1960) 332-334",
+  "year": 1960,
+  "doi": "10.1103/PhysRev.120.332"
+ },
+ "origin": "Sound velocities of NaI at 4.2 K from the elastic constants of the abstract of the publication (C11 = 37.61, C12 = 7.98 and C44 = 7.81 GPa, ultrasonic pulse measurements on single crystals), with the density 3.671 g/cm^3 of the cell of NBS Circular 539, vol. IV (26 C): longitudinal (LA) and transverse (TA) waves along [100] (Gamma-X) and [111] (Gamma-L). No uncertainties are given.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 3201,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 1459,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 2775,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 1844,
+   "method": "elastic constants"
+  }
+ ]
+}
