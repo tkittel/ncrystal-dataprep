@@ -1,0 +1,97 @@
+NCMAT v8
+#
+# Calcium fluoride (CaF2, fluorite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1691K. From about 1400K
+# the F ions become mobile (superionic transition, at 1424K in NIST-JANAF),
+# which this file does not describe.
+#
+# Structure converted from:
+#
+#    "Single-crystal elastic constants of fluorite (CaF2) to 9.3 GPa"
+#    Speziale, S. and Duffy, T. S. [Physics and Chemistry of Minerals 29, 2002]
+#    DOI: https://dx.doi.org/10.1007/s00269-002-0250-x
+#    Crystallography Open Database entry 9007060
+#    https://www.crystallography.net/cod/9007060.html
+#
+# Its lattice parameter (a=5.4631Aa) is that of ambient conditions. X-ray
+# powder diffraction at 298K gives a=5.46321Aa (entry 2300449 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9009005.html
+#    https://www.crystallography.net/cod/5000222.html
+#    https://www.crystallography.net/cod/2300449.html
+#    https://www.crystallography.net/cod/1000043.html
+#    https://www.materialsproject.org/materials/mp-2741
+#
+# The VDOS curves were calculated with phonopy [1] from the force constants of
+# the Materials Project entry mp-2741 [2] (pheasy, without Born charges), at
+# its relaxed cell (a=5.4253Aa). Its sound velocities give a Debye temperature
+# at 0K of 497K, the elastic constants measured at 4.2K [3] 514K. The harmonic
+# heat capacity of the curves is +7% and +18% from the one measured on a
+# single crystal [3] at 10 and 30K, +5% from the one of [4] at 95.04K, and
+# their entropy at 298.15K is +1% from NIST-JANAF. Their mean squared
+# displacements at 293K are Ca 0.0066 and F 0.0092Aa^2, while neutron powder
+# diffraction at room temperature gives 0.0072 and 0.0103Aa^2 [5].
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, phonons of mp-2741 (force constants, pheasy):
+#     https://www.materialsproject.org/materials/mp-2741
+#  [3]: Huffman, D. R. and Norwood, M. H., "Specific heat and elastic
+#       constants of calcium fluoride at low temperatures", Physical Review
+#       117 (1960) 709, https://doi.org/10.1103/PhysRev.117.709
+#  [4]: Todd, S. S., "Heat capacities at low temperatures and entropies of
+#       magnesium and calcium fluorides", Journal of the American Chemical
+#       Society 71 (1949) 4115, https://doi.org/10.1021/ja01180a068
+#  [5]: Cheetham, A. K., Fender, B. E. F. and Cooper, M. J., "Defect
+#       structure of calcium fluoride containing excess anions: I. Bragg
+#       scattering", Journal of Physics C 4 (1971) 3107,
+#       https://doi.org/10.1088/0022-3719/4/18/016
+#
+@CELL
+  cubic 5.4631
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ca 0 0 0
+  F 1/4 1/4 1/4
+@DYNINFO
+  element Ca
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0565
+  vdos_density .0040572 .0063359 .0091287 .012367 .016162 .020524 .025323
+     .030684 .036675 .043142 .050153 .057914 .066321 .075289 .085058 .095762
+     .10725 .11964 .13327 .14821 .16443 .18227 .20218 .22447 .24949 .27808 .31127
+     .35075 .39925 .46273 .56161 .72617 .75851 .72634 .70354 .68244 .66321 .613
+     .54442 .5902 .59854 .53489 .5274 .5063 .33407 .21358 .23843 .29101 .35841
+     .45286 .62355 .76447 .77672 1 .97686 .88155 .82641 .80837 .77604 .78625
+     .93244 .71784 .69758 .80667 .78438 .8048 .82539 .66525 .48928 .35994 .29595
+     .20048 .15058 .12491 .10356 .080701 .076804 .11179 .14653 .085688 .045048
+     .031739 .023332 .020899 .026753 .034854 .047686 .070916 .099115 .099609
+     .10026 .10431 .10919 .11365 .11719 .12066 .12469 .12988 .13712 .14794 .16676
+     .20677 .2386 .23094 .13138 .056961 .021409 .0013771 3.9551e-06 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.0565
+  vdos_density .0014059 .0021895 .0031435 .0042401 .005517 .0069705 .0085566
+     .010309 .012253 .014334 .016562 .019004 .02162 .024387 .027366 .030608
+     .034039 .037707 .041688 .045994 .050613 .055596 .061079 .067088 .073648
+     .080921 .089109 .09846 .10936 .12265 .14347 .19905 .25839 .33375 .38921
+     .39347 .3673 .27529 .24474 .32962 .33838 .28393 .21057 .18503 .17877 .1844
+     .19742 .2147 .23686 .26753 .32399 .36217 .32536 .35578 .35979 .36092 .37857
+     .41287 .45456 .50538 .5656 .4647 .43941 .45593 .43415 .45431 .49662 .4667
+     .44792 .43378 .43753 .41337 .41512 .44454 .50601 .63157 .83688 .97221 1
+     .65386 .38608 .22959 .087469 .030859 .04324 .066324 .10735 .21019 .39234
+     .34364 .24549 .20368 .17764 .14534 .11918 .10536 .096895 .09175 .089309
+     .089735 .094742 .11022 .12232 .11636 .06834 .03181 .012088 .00077767
+     2.2334e-06 0

@@ -1,0 +1,3 @@
+stdlib = [ "CaF2_sg225_CalciumFlouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

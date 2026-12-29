@@ -1,0 +1,14 @@
+# K. Schmalzl, D. Strauch and H. Schober, Phys. Rev. B 68 (2003) 144301:
+# centres and widths (meV) of fits to neutron spectra at the X point,
+# printed as numbers beside Fig. 3 (lowest-frequency X'2 mode, Q =
+# (6,1,1)) and Fig. 4 (high-frequency X1 mode, Q = (7,0,0)), in units of
+# 2 pi/a. The width .00063 at 300K (Fig. 4) is as printed.
+mode,T_K,center_meV,width_meV
+X'2,300,17.9,1.75
+X'2,673,16.1,6.49
+X'2,873,15.24,11.1
+X'2,1073,14.09,12.3
+X'2,1273,13.6,17.0
+X1,300,48.62,.00063
+X1,673,47.71,4.48
+X1,1073,47.11,22.1

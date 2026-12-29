@@ -1,0 +1,99 @@
+NCMAT v8
+#
+# Calcium fluoride (CaF2, fluorite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1691K. From about 1400K
+# the F ions become mobile (superionic transition, at 1424K in NIST-JANAF),
+# which this file does not describe.
+#
+# Structure converted from:
+#
+#    "Single-crystal elastic constants of fluorite (CaF2) to 9.3 GPa"
+#    Speziale, S. and Duffy, T. S. [Physics and Chemistry of Minerals 29, 2002]
+#    DOI: https://dx.doi.org/10.1007/s00269-002-0250-x
+#    Crystallography Open Database entry 9007060
+#    https://www.crystallography.net/cod/9007060.html
+#
+# Its lattice parameter (a=5.4631Aa) is that of ambient conditions. X-ray
+# powder diffraction at 298K gives a=5.46321Aa (entry 2300449 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9009005.html
+#    https://www.crystallography.net/cod/5000222.html
+#    https://www.crystallography.net/cod/2300449.html
+#    https://www.crystallography.net/cod/1000043.html
+#    https://www.materialsproject.org/materials/mp-2741
+#
+# The VDOS curves were calculated with phonopy [1] from the PBEsol phonon
+# calculation of mp-2741 (with Born charges) in phonondb [2], at its relaxed
+# cell (a=5.4132Aa). Its sound velocities give a Debye temperature at 0K of
+# 505K, the elastic constants measured at 4.2K [3] 514K. The harmonic heat
+# capacity of the curves is +4% and +19% from the one measured on a single
+# crystal [3] at 10 and 30K, +5% from the one of [4] at 95.04K, and their
+# entropy at 298.15K is +1% from NIST-JANAF: the phonons are a few per cent
+# too soft. Their mean squared displacements at 293K are Ca 0.0066 and F
+# 0.0092Aa^2, while neutron powder diffraction at room temperature gives
+# 0.0072 and 0.0103Aa^2 [5].
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, PBEsol calculation of CaF2 (mp-2741):
+#     https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7
+#  [3]: Huffman, D. R. and Norwood, M. H., "Specific heat and elastic
+#       constants of calcium fluoride at low temperatures", Physical Review
+#       117 (1960) 709, https://doi.org/10.1103/PhysRev.117.709
+#  [4]: Todd, S. S., "Heat capacities at low temperatures and entropies of
+#       magnesium and calcium fluorides", Journal of the American Chemical
+#       Society 71 (1949) 4115, https://doi.org/10.1021/ja01180a068
+#  [5]: Cheetham, A. K., Fender, B. E. F. and Cooper, M. J., "Defect
+#       structure of calcium fluoride containing excess anions: I. Bragg
+#       scattering", Journal of Physics C 4 (1971) 3107,
+#       https://doi.org/10.1088/0022-3719/4/18/016
+#
+@CELL
+  cubic 5.4631
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ca 0 0 0
+  F 1/4 1/4 1/4
+@DYNINFO
+  element Ca
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.059
+  vdos_density .0035994 .005607 .0080999 .01101 .014377 .018274 .022653 .027442
+     .032817 .038761 .045179 .052166 .059848 .068195 .077142 .086864 .097502
+     .10904 .12148 .13511 .15014 .16661 .18479 .20503 .22811 .25419 .28422 .31979
+     .36295 .41827 .49747 .63231 .71704 .72605 .72763 .71704 .68969 .63437 .5871
+     .59058 .53114 .45558 .4823 .39203 .25403 .19222 .22115 .26525 .32279 .40515
+     .55896 .68479 .75545 .96854 .88792 .91195 1 .94183 .83465 .64733 .56955
+     .56133 .60765 .63769 .64164 .70028 .7534 .65713 .4608 .33275 .27695 .18305
+     .13818 .11108 .086358 .05705 .050111 .077395 .12376 .1375 .058299 .024059
+     .018337 .015824 .020044 .026589 .035884 .050158 .078991 .11178 .11219 .11663
+     .12253 .12757 .12947 .12901 .12727 .12464 .12136 .1175 .11317 .10841 .10326
+     .097708 .09178 .085441 .078628 .07123 .063041 .053699 .042333 .025593 .004638
+     5.6497e-05 0
+@DYNINFO
+  element F
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.059
+  vdos_density .001306 .0020334 .0029363 .0039906 .0052082 .006617 .0081905
+     .0099165 .011841 .013968 .016255 .018712 .021423 .02434 .027427 .030755
+     .034362 .038223 .042314 .04672 .051489 .056596 .062079 .068022 .074534
+     .081675 .089542 .098366 .10852 .1237 .164 .21653 .26434 .32716 .40002 .39143
+     .32595 .271 .30864 .32208 .29037 .22392 .18349 .16993 .16872 .17695 .18954
+     .20552 .22597 .25514 .3107 .34447 .32692 .37243 .36383 .3907 .44432 .4655
+     .46732 .43694 .41903 .40487 .40838 .38647 .36601 .4281 .47773 .44142 .41685
+     .40777 .41612 .38877 .38066 .40099 .44868 .55543 .78589 .9528 1 .78359 .40704
+     .21157 .080719 .024425 .031917 .047059 .070177 .11293 .25805 .44916 .31857
+     .25708 .22622 .18652 .14343 .11923 .10303 .090777 .080961 .072791 .065771
+     .05961 .054091 .049044 .04436 .039942 .035681 .031481 .027221 .022718 .017587
+     .010481 .0018845 2.2888e-05 0

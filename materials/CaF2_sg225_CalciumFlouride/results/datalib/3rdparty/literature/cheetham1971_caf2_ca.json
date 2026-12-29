@@ -1,0 +1,20 @@
+{
+ "id": "cheetham1971_caf2_ca",
+ "reference": {
+  "authors": ["A.K.Cheetham", "B.E.F.Fender", "M.J.Cooper"],
+  "title": "Defect structure of calcium fluoride containing excess anions: I. Bragg scattering",
+  "publication": "Journal of Physics C 4 (1971) 3107-3121",
+  "year": 1971,
+  "doi": "10.1088/0022-3719/4/18/016"
+ },
+ "origin": "Isotropic temperature factor B(M) of Ca in CaF2 (Table 4 of the publication, column CaF2 (RT)), from neutron powder diffraction (1.12 Aa, 15 reflections) on Optran grade CaF2 at room temperature (taken as 293 K), refined with b(Ca). No correction for thermal diffuse scattering is mentioned.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.57],
+   "b_err_AA2": [0.04]
+  }
+ ]
+}

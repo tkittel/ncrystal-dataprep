@@ -1,0 +1,20 @@
+{
+ "id": "todd1949_caf2_entropy",
+ "reference": {
+  "authors": ["S.S.Todd"],
+  "title": "Heat capacities at low temperatures and entropies of magnesium and calcium fluorides",
+  "publication": "Journal of the American Chemical Society 71 (1949) 4115-4116",
+  "year": 1949,
+  "doi": "10.1021/ja01180a068"
+ },
+ "origin": "Entropy of CaF2 at 298.16 K, per mol of CaF2, from Table II of the publication (16.46(8) cal/(K mol), of which 0.64 extrapolated below 51 K), converted with the thermochemical calorie of 4.184 J.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [68.87],
+   "s_err_J_per_K_mol": [0.33]
+  }
+ ]
+}

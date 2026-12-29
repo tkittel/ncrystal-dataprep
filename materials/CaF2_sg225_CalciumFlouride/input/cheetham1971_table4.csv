@@ -1,0 +1,11 @@
+# A. K. Cheetham, B. E. F. Fender and M. J. Cooper, J. Phys. C 4 (1971)
+# 3107, Table 4 (p. 3114), column CaF2 (RT): occupation of normal F sites
+# (M_Fn), temperature factors B (Aa^2) of the metal (M) and of F, and the
+# refined scattering length of Ca (1e-12 cm, with b(F) fixed; its esd
+# includes a contribution for the uncertainty in b_F). The other columns
+# are doped crystals.
+row_label,value,esd
+M_Fn,2.00,
+B(M),0.57,0.04
+B(F or O),0.81,0.02
+b(Ca/Y),0.477,0.004

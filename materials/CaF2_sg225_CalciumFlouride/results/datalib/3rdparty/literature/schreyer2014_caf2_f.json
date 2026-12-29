@@ -1,0 +1,20 @@
+{
+ "id": "schreyer2014_caf2_f",
+ "reference": {
+  "authors": ["M.Schreyer", "L.Guo", "S.Thirunahari", "F.Gao", "M.Garland"],
+  "title": "Simultaneous determination of several crystal structures from powder mixtures: the combination of powder X-ray diffraction, band-target entropy minimization and Rietveld methods",
+  "publication": "Journal of Applied Crystallography 47 (2014) 659-667",
+  "year": 2014,
+  "doi": "10.1107/S1600576714003379"
+ },
+ "origin": "Mean squared displacement Uiso of F in CaF2 from a Rietveld refinement of X-ray powder diffraction (Cu Ka) at 298 K, of a mixture of powders, as given in COD 2300449. No correction for absorption or thermal diffuse scattering is mentioned in the CIF.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00783],
+   "msd_err_AA2": [5e-05]
+  }
+ ]
+}

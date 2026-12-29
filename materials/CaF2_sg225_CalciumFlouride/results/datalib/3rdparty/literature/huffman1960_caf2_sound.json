@@ -1,0 +1,113 @@
+{
+ "id": "huffman1960_caf2_sound",
+ "reference": {
+  "authors": ["D.R.Huffman", "M.H.Norwood"],
+  "title": "Specific heat and elastic constants of calcium fluoride at low temperatures",
+  "publication": "Physical Review 117 (1960) 709-711",
+  "year": 1960,
+  "doi": "10.1103/PhysRev.117.709"
+ },
+ "origin": "Sound velocities of CaF2 at 4.2 and 300 K from the elastic constants measured by ultrasound on a single crystal, Table II of the publication (c11, c44, c12 = 174, 35.93, 56 GPa at 4.2 K, 164, 33.7, 53 GPa at 300 K), as v = sqrt(C/rho) with the densities of the same table (3.2107 and 3.1795 g/cm^3), along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 7362,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 3345,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 6856,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 3345,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 4287,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 6679,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 3998,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 7182,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 3256,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 6688,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 3256,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 4178,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 6514,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 3895,
+   "method": "elastic constants"
+  }
+ ]
+}

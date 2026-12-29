@@ -1,0 +1,19 @@
+{
+ "id": "todd1949_caf2",
+ "reference": {
+  "authors": ["S.S.Todd"],
+  "title": "Heat capacities at low temperatures and entropies of magnesium and calcium fluorides",
+  "publication": "Journal of the American Chemical Society 71 (1949) 4115-4116",
+  "year": 1949,
+  "doi": "10.1021/ja01180a068"
+ },
+ "origin": "Heat capacity Cp of CaF2 (ground natural fluorite crystals, 252 g) from 53 to 297 K, per mol of CaF2, from adiabatic calorimetry, all measured points of Table I of the publication, converted from cal/(K mol) with the thermochemical calorie of 4.184 J. Stated accuracy 0.3%. The extrapolated value at 298.16 K is left out.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [53.51, 57.55, 62.04, 66.74, 71.4, 76.25, 80.43, 85.32, 95.04, 104.51, 114.43, 124.37, 135.5, 146.0, 155.6, 165.9, 175.7, 186.0, 195.9, 206.2, 216.4, 226.2, 236.4, 245.8, 256.3, 266.0, 276.0, 286.4, 296.5],
+   "cp_J_per_K_mol": [7.983, 9.661, 11.54, 13.61, 15.74, 17.99, 19.91, 22.15, 26.51, 30.6, 34.58, 38.27, 42.09, 45.19, 47.78, 50.33, 52.55, 54.56, 56.15, 57.82, 59.37, 60.63, 61.92, 62.93, 63.97, 64.85, 65.61, 66.27, 66.94]
+  }
+ ]
+}

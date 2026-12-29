@@ -1,0 +1,29 @@
+{
+ "id": "schmalzl2003_caf2_x",
+ "reference": {
+  "authors": ["K.Schmalzl", "D.Strauch", "H.Schober"],
+  "title": "Lattice-dynamical and ground-state properties of CaF2 studied by inelastic neutron scattering and density-functional methods",
+  "publication": "Physical Review B 68 (2003) 144301",
+  "year": 2003,
+  "doi": "10.1103/PhysRevB.68.144301"
+ },
+ "origin": "Energies of the lowest (X'2, longitudinal) and highest (X1) modes at the X point of CaF2 at 300 K, the centres of the fits to the neutron spectra (IN1, ILL, single crystal) printed as numbers beside Figs. 3 and 4 of the publication (wave vectors (6,1,1) and (7,0,0) in units of 2 pi/a), shown at xi = 1 of (xi,0,0).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "X'2",
+   "xi": [1.0],
+   "energy_meV": [17.9]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "X1",
+   "xi": [1.0],
+   "energy_meV": [48.62]
+  }
+ ]
+}

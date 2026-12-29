@@ -1,0 +1,39 @@
+{
+ "id": "schmalzl2003_caf2_gamma",
+ "reference": {
+  "authors": ["K.Schmalzl", "D.Strauch", "H.Schober"],
+  "title": "Lattice-dynamical and ground-state properties of CaF2 studied by inelastic neutron scattering and density-functional methods",
+  "publication": "Physical Review B 68 (2003) 144301",
+  "year": 2003,
+  "doi": "10.1103/PhysRevB.68.144301"
+ },
+ "origin": "Energies of the modes at the zone centre of CaF2 at 300 K, from the column \"Expt. (300 K)\" of Table III of the publication, from coherent inelastic neutron scattering on a single crystal (IN1 and IN3, ILL). The branches measured are shown in a figure only.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "T1u TO",
+   "xi": [0.0],
+   "energy_meV": [32.28],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "T2g",
+   "xi": [0.0],
+   "energy_meV": [39.6],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "T1u LO",
+   "xi": [0.0],
+   "energy_meV": [58.65],
+   "method": "neutron"
+  }
+ ]
+}

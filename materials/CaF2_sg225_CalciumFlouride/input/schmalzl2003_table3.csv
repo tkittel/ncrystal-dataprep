@@ -1,0 +1,7 @@
+# K. Schmalzl, D. Strauch and H. Schober, Phys. Rev. B 68 (2003) 144301,
+# Table III (p. 144301-7): energies (meV) at Gamma, measured at 300K and
+# calculated (DFT). Empty where not printed.
+mode,expt_300K,WIEN97_LDA,WIEN97_GGA_PBE,WIEN97_GGA_PW,ABINIT_LDA
+Gamma15 (TO),32.28,34.58,29.61,29.99,34.67
+Gamma25' (Raman),39.6,41.89,38.09,38.42,41.66
+Gamma15 (LO),58.65,,,,60.33
