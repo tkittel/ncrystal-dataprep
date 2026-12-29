@@ -1,0 +1,73 @@
+{
+ "id": "buyers1967_naf",
+ "reference": {
+  "authors": ["W.J.L.Buyers"],
+  "title": "Lattice dynamics of sodium fluoride",
+  "publication": "Physical Review 153 (1967) 923-932",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.153.923"
+ },
+ "origin": "Phonon frequencies of a single crystal of NaF at room temperature (taken as 293 K) measured by coherent inelastic neutron scattering (time of flight, Chalk River), with their uncertainties: those along the symmetry directions given in the text of the publication (TA at (0,0,1), LO at (0,0,0.984), LA at (0,0,0.972), TO at (0.488,0.488,0.488) and LA at (0.988,0.988,0) in units of 2 pi/a, here along (xi,0,0), (xi,xi,xi) and (xi,xi,0)), and the optical frequencies at Gamma extrapolated from the measured branches (Table II). The measured branches are given in figures only, and the frequencies of Table V are off the symmetry directions. One series per branch and wave vector.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [12.65],
+   "frequency_err_THz": [0.35],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [7.51],
+   "frequency_err_THz": [0.08],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [1.0],
+   "frequency_THz": [4.39],
+   "frequency_err_THz": [0.04]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.984],
+   "frequency_THz": [8.52],
+   "frequency_err_THz": [0.15]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.972],
+   "frequency_THz": [7.94],
+   "frequency_err_THz": [0.18]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.488],
+   "frequency_THz": [6.19],
+   "frequency_err_THz": [0.07]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "xi": [0.988],
+   "frequency_THz": [7.65],
+   "frequency_err_THz": [0.08]
+  }
+ ]
+}

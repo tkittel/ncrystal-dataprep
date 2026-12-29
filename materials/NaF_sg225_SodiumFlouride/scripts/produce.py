@@ -24,15 +24,22 @@
 
 # Writes NaF_sg225_SodiumFlouride.ncmat: structure of Deshpande (1961, COD
 # 9007457, at 29.6C, the earlier a=4.62Aa is in kX units), VDOS curves of
-# the earlier file. Also output/ with the VDOS curves of phonondb or of the
-# shell model of Buyers 1967 (scripts/shellmodel.py) instead, for
-# comparisons only.
+# the earlier file. Also, in output/, the variants
+# NaF_sg225_SodiumFlouride_phonondb.ncmat and
+# NaF_sg225_SodiumFlouride_buyers.ncmat with the VDOS curves of phonondb or
+# of the shell model of Buyers 1967 (scripts/shellmodel.py) instead,
+# candidates shown on the validation page.
+
+import json
+import lzma
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'NaF_sg225_SodiumFlouride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+fn_buyers = fn.replace( '.ncmat', '_buyers.ncmat' )
 a = 4.6340
 
 header = """
@@ -77,6 +84,48 @@ Both sites are cubic (m-3m), so their displacements are isotropic (no
 uij).
 """
 
+# The paragraphs on the VDOS curves and the references of the variants
+# (replacing those of the header):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-682 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell (a={a:.4f}Aa).
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for NaF (mp-682):
+    https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+"""
+
+vdos_buyers = """
+The VDOS curves were calculated from the shell model VI of [1] (Table III
+there), fitted to the phonon dispersion of NaF measured by inelastic
+neutron scattering at room temperature, at a={a_model}Aa (with which the
+model gives the model frequencies of Table V there), on a mesh of {n}^3
+wave vectors (Gaussian broadening of 0.3meV).
+
+References:
+ [1]: W. J. L. Buyers, "Lattice dynamics of sodium fluoride", Physical
+      Review 153 (1967) 923, https://doi.org/10.1103/PhysRev.153.923
+"""
+
+def cell_phonondb():
+    # Lattice parameter (Aa) of the cubic cell of the phonondb calculation.
+    with lzma.open( matutils.subdir( 'input' )
+                    / 'phonondb_mp-682_phonopy_params.yaml.xz', 'rt' ) as f:
+        lines = f.read().split( 'unit_cell:' )[1].splitlines()
+    i = next( i for i, t in enumerate( lines ) if 'lattice:' in t )
+    return float( lines[i+1].split( '[' )[1].split( ',' )[0] )
+
+def variant_header( vdos ):
+    # The header with the paragraph on the VDOS curves and the references
+    # replaced.
+    start = header.index( 'The VDOS curves were calculated' )
+    end = header.index( 'Both sites are cubic' )
+    return header[:start] + vdos.lstrip( '\n' ) + '\n' + header[end:]
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -93,20 +142,21 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
-    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
-    for col, el in ( ( 1, 'F' ), ( 2, 'Na' ) ):
-        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
-    comp = composer( 'As the stdlib file, with the VDOS curves of the shell '
-                     'model VI of W. J. L. Buyers, Phys. Rev. 153 (1967) '
-                     '923, Table III (scripts/shellmodel.py).' )
-    curves = matutils.subdir( 'output' ) / 'vdos_buyers.txt'
-    for col, el in ( ( 1, 'Na' ), ( 2, 'F' ) ):
-        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_buyers.ncmat' ),
-                          where = 'output' )
+    sm = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                     .read_text() )
+    for key, f, vdos in (
+            ( 'phonondb', fn_phonondb,
+              vdos_phonondb.format( a = cell_phonondb() ) ),
+            ( 'buyers', fn_buyers,
+              vdos_buyers.format( a_model = sm['model']['a'],
+                                  n = sm['mesh'] ) ) ):
+        comp = composer( variant_header( vdos ) )
+        curves = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
+        keys = curves.read_text().splitlines()[2].split()[3:]
+        for el in ( 'Na', 'F' ):
+            comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
+                curves, keys.index( el ) + 1 ) )
+        matutils.write_ncmat( comp, f, where = 'output' )
 
 if __name__ == '__main__':
     main()

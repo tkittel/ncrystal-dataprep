@@ -1,6 +1,40 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Sodium fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1269K.
+#
+# Structure converted from:
+#
+#    "Thermal expansion of sodium fluoride and sodium bromide"
+#    Deshpande, V. T. [Acta Crystallographica 14, 1961]
+#    DOI: https://dx.doi.org/10.1107/S0365110X61002357
+#    Crystallography Open Database entry 9007457
+#    https://www.crystallography.net/cod/9007457.html
+#
+# That entry has a=4.634Aa at 29.6C, in agreement with NBS Circular 539,
+# vol. I (a=4.6342Aa at 25C) and Straumanis et al. (1939, a=4.6328Aa at
+# 25C). Crystallography Open Database entry 9008679 (Wyckoff 1963) has
+# a=4.62Aa, apparently a value in kX units (4.629Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1562978.html
+#    https://www.materialsproject.org/materials/mp-682
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-682 (with Born charges) in the later version of
+# phonondb [2], made at its relaxed cell (a=4.6282Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for NaF (mp-682):
+#     https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
 #
 @CELL
   cubic 4.634

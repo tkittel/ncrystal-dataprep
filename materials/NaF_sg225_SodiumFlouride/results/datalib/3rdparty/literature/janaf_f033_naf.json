@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f033_naf",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-033 (sodium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline NaF per mol of NaF, from 100 to 1200 K, from table F-033 of NIST-JANAF (melting point 1269 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0],
+   "cp_J_per_K_mol": [22.836, 40.811, 46.852, 46.924, 49.597, 51.262, 52.677, 54.124, 55.71, 57.492, 59.505, 61.756, 64.266]
+  }
+ ]
+}

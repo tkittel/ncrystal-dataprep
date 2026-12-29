@@ -151,7 +151,7 @@ The curves of the file are kept. Proposed, not applied: the shell model
 curves, as they reproduce the measured frequencies, the LO top included,
 and fit the JANAF entropy best (see below). The file
 `output/NaF_sg225_SodiumFlouride_buyers.ncmat` has them, and
-`output/NaF_sg225_SodiumFlouride.ncmat` the phonondb curves, for
+`output/NaF_sg225_SodiumFlouride_phonondb.ncmat` the phonondb curves, for
 comparison.
 
 ## Validation
@@ -172,9 +172,16 @@ and 77K: only the Bragg edges move:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms, and the phonondb VDOS curves. No validation plot definition, as
-there are no measured total cross sections.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF F-033
+up to 300K, of the entropy up to 1200K, of the phonon dispersion (the
+frequencies of Buyers on the symmetry directions, against the branches of
+the shell model and of phonondb, with the modes named by their
+polarisation, the LA mode at (0.988,0.988,0) taken as the higher of the
+two polarised along the wave vector), and of the phonon spectra, with the
+two variants as extra data files, and the summary of `results/summary.md`.
+The Uiso of COD 1562978 are not shown: NaF was a second phase in that
+refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
 
 ## Open issues
 
