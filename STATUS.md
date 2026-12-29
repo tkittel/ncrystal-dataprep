@@ -78,6 +78,14 @@ the file is, and by the effect of anisotropic `uij`):
 - New materials surveyed: NAC, YBCO, Fe3C, YIG and Fe3O4. Cd metal
   dropped for now: its absorption is far from 1/v (resonance at 0.178 eV),
   so it waits for tabulated absorption in NCrystal.
+- Energy dependent scattering lengths and absorption (resonances of
+  ENDF/B-VIII.0) are being added to NCrystal. Once there: Cd first, then
+  if wanted In, Hf, Rh, Ir and Gd become candidate new materials, and the
+  EXFOR comparisons of files with resonances near thermal energies
+  (Lu2O3, Dy2O3, HfO2) are redone.
+- New materials being made: Ta_sg229, Cs_sg229 and Co_sg194 (survey of
+  December 2026: also possible alpha-U and h-BN, C60 not modelled as its
+  molecules rotate at room temperature).
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
   080200 (uij errors name the site, a space group not fitting the uij is
   BadInput) and 080300 (latticecells with occupancies), all discussed. A
