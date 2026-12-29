@@ -26,18 +26,18 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves (of the file, of phonondb and of the Materials Project), msd,
 # heat capacity against NIST-JANAF, and total cross sections of the file.
-# Also the validation data for ncrystal-datalib.
+# Also the files for ncrystal-datalib: validation plots, the data of
+# NIST-JANAF and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
-from produce import fn
+from produce import a, cell_phonondb, fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
 mpid = 981
-uuid = '6b298c45-92b2-43ae-9ed0-b9cbb3dd23ae'
 janaf_table = 'F-102'
 elements = ( 'Sr', 'F' )
 fractions = { 'Sr' : 1 / 3, 'F' : 2 / 3 }
@@ -46,7 +46,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -168,17 +168,138 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'SrF2' )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, negative where the measured entropy is higher), per data file,
+    # at the temperatures of NIST-JANAF from 100 to 1000K (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1000 )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 3 )
+                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 1000 ) }
+    m, mpd = ( msd_at( f, 293 ) for _, f in files()[1:] )
+    upto = at[298.15] + 1
+    Tf, cpf, _ = compare.janaf( janaf_table, tmin = 1000, tmax = 1421 )
+    sign = lambda x: 'above' if x > 0 else 'below' # noqa: E731
+    def both( x, y ):
+        # Two changes of the phonon energies, with their directions.
+        if sign( x ) == sign( y ):
+            return f'{pct( x )} and {pct( y )} {sign( y )}'
+        return f'{pct( x )} {sign( x )} and {pct( y )} {sign( y )}'
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-981, with Born charges) from which the curves of'
+        f' {fn} were made, at a lattice parameter'
+        f' {pct( cell_phonondb() / a - 1 )} below the measured one. Its mean'
+        f' squared displacements at 293 K are {mpd["Sr"]:.5f} (Sr) and'
+        f' {mpd["F"]:.5f} Aa^2 (F), {rel( mpd["Sr"], m["Sr"] )} and'
+        f' {rel( mpd["F"], m["F"] )} from those of {fn}. The entropy of'
+        ' NIST-JANAF at 298.15 K implies phonon'
+        f' energies {pct( spd[at[298.15]] )} {sign( spd[at[298.15]] )} its'
+        f' own ({fn}: {pct( s[at[298.15]] )} {sign( s[at[298.15]] )}).' )
+    cp_comment = (
+        'NIST-JANAF table F-102 (an evaluation, with Cp up to 300 K from the'
+        ' adiabatic calorimetry of Smith et al. from 11 to 300 K). The'
+        f' harmonic Cv of {fn} is {100 * c[at[100]]:+.1f}%,'
+        f' {100 * c[at[200]]:+.1f}% and {100 * c[at[298.15]]:+.1f}% from Cp'
+        ' at 100, 200 and 298.15 K, that of phonondb'
+        f' {100 * cpd[at[100]]:+.1f}%, {100 * cpd[at[200]]:+.1f}% and'
+        f' {100 * cpd[at[298.15]]:+.1f}%. The two differ by at most'
+        f' {pct( abs( c[:upto] - cpd[:upto] ).max() )} there, less than Cp'
+        ' exceeds the harmonic Cv at 298.15 K (by thermal expansion and'
+        ' anharmonicity), so the plot ends at 300 K.' )
+    s_comment = (
+        'NIST-JANAF table F-102. The entropy implies phonon energies'
+        f' {both( s[at[100]], s[at[298.15]] )} those of {fn} at 100 and'
+        f' 298.15 K (phonondb: {both( spd[at[100]], spd[at[298.15]] )}),'
+        f' and {pct( s[at[1000]] )} {sign( s[at[1000]] )} at 1000 K, as the'
+        ' phonons soften with thermal expansion. Above 1000 K Cp rises'
+        f' towards the superionic transition ({cpf[-1]:.0f} J/(K mol) of SrF2'
+        f' at {Tf[-1]:g} K), as the F ions become mobile, which a phonon'
+        ' spectrum does not describe: the plot ends at 1000 K.' )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of NIST-JANAF.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_f102_srf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_f102_srf2_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of SrF2 is shown. The'
+                     ' phonon dispersion measured by Elcombe 1972 (inelastic'
+                     ' neutron scattering) is not among the data used.' )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+            ' Thermochemical Tables, Fourth Edition, table F-102 (strontium'
+            ' fluoride)', 'publication' : 'Journal of Physical and Chemical'
+            ' Reference Data, Monograph 9 (1998)', 'year' : 1998,
+            'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1000 )
+    origin = ( ' of crystalline SrF2 (fluorite structure) per mol of SrF2,'
+               f' from 100 to {T[-1]:g} K, from table F-102 of NIST-JANAF.'
+               ' Up to 300 K the table follows the adiabatic calorimetry of'
+               ' Smith et al. (11 to 300 K). Above 1000 K Cp rises towards'
+               ' the superionic transition (1421 to 1484 K). An evaluation,'
+               ' so shown as calculated.' )
+    compare.export_literature(
+        'janaf_f102_srf2', ref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_f102_srf2_entropy', ref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -205,7 +326,7 @@ def main():
     plot_msd( plt )
     plot_cv()
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

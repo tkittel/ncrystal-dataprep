@@ -26,13 +26,18 @@
 # Writes SrF2_sg225_StrontiumFluoride.ncmat: the header rewritten, the data
 # lines as in the earlier file (fluorite structure of Wyckoff 1963, COD
 # 9009043, with the lattice parameter of NBS Circular 539 at 26C). Also
-# output/ with the VDOS curves of phonondb instead, for comparisons only.
+# output/SrF2_sg225_StrontiumFluoride_phonondb.ncmat with the VDOS curves of
+# the later phonondb entry instead (scripts/phonons.py), a candidate shown on
+# the validation page.
+
+import lzma
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'SrF2_sg225_StrontiumFluoride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 a = 5.7996
 
 header = """
@@ -75,6 +80,31 @@ Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 (no uij).
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-981 (with Born charges) in the later version of phonondb
+[2], made at its relaxed cell (a={a:g}Aa).
+"""
+
+def cell_phonondb():
+    # The lattice parameter (Aa) of the cubic cell of phonondb.
+    lines = lzma.decompress( ( matutils.subdir( 'input' )
+                               / 'phonondb_mp-981_phonopy_params.yaml.xz' )
+                             .read_bytes() ).decode().splitlines()
+    i = lines.index( 'unit_cell:' )
+    return float( lines[i + 2].split( '[' )[1].split( ',' )[0] )
+
+def phonondb_header():
+    start = header.index( 'The VDOS curves were calculated' )
+    refs = header.index( 'References:' )
+    oclimax = header.index( ' [3]:' )
+    end = header.index( '\n\n', oclimax )
+    vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell_phonondb() )
+    return ( header[:start] + vdos + '\n'
+             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -87,14 +117,13 @@ def main():
     # Only the header changes: the data lines stay as in the earlier file.
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header() )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Sr', 'F' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -79,8 +79,8 @@ The phonopy column (mesh 25x25x25) is not converged: extrapolated in
 
 No measured displacements could be read (the neutron study of Forsyth et
 al. 1989 was not read). The curves are kept.
-`output/SrF2_sg225_StrontiumFluoride.ncmat` has the phonondb curves
-instead, for comparison.
+`output/SrF2_sg225_StrontiumFluoride_phonondb.ncmat` has the phonondb
+curves instead, for comparison.
 
 ## Validation
 
@@ -95,8 +95,12 @@ No measured cross sections (EXFOR). The file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF F-102
+up to 300K (where Cp - Cv exceeds the differences between the candidates)
+and of the entropy up to 1000K (below the rise of Cp towards the
+superionic transition), and of the phonon spectra, with the phonondb
+variant as an extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 

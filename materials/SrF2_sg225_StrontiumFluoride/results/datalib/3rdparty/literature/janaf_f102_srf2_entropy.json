@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f102_srf2_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-102 (strontium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline SrF2 (fluorite structure) per mol of SrF2, from 100 to 1000 K, from table F-102 of NIST-JANAF. Up to 300 K the table follows the adiabatic calorimetry of Smith et al. (11 to 300 K). Above 1000 K Cp rises towards the superionic transition (1421 to 1484 K). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [21.017, 55.736, 82.123, 82.556, 103.406, 120.379, 134.616, 146.849, 157.585, 167.18, 176.024]
+  }
+ ]
+}

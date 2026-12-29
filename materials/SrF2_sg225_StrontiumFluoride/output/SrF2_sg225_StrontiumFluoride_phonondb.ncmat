@@ -1,6 +1,39 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Strontium fluoride (SrF2, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1750K. From about 1400K
+# the F ions become mobile (superionic transition, complete near 1480K), which
+# this file does not describe.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Fluorite structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9009043
+#    https://www.crystallography.net/cod/9009043.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=5.7996Aa at
+# 26C, H. E. Swanson et al., NBS Circular 539, vol. V, 1955).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-981
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-981 (with Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=5.76738Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for SrF2 (mp-981) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/6b298c45-92b2-43ae-9ed0-b9cbb3dd23ae
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
 #
 @CELL
   cubic 5.7996
