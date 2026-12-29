@@ -26,7 +26,8 @@
 # both models of the structure), entropy and heat capacity against
 # NIST-JANAF, msd, and scattering cross sections of the old and new file.
 # Also a check of the uij orientation with independent structure factors,
-# and the validation data for ncrystal-datalib.
+# and the files for ncrystal-datalib: validation plots and the data of
+# NIST-JANAF.
 
 import json
 
@@ -36,7 +37,6 @@ from produce import a, c, fn, sites
 
 from ncdataprep import compare, matutils, plots
 
-uuid = '39169759-a255-4e4e-b235-b609a52a6148'
 elements = ( 'B', 'C' )
 fractions = { 'B' : 4 / 5, 'C' : 1 / 5 }
 janaf_table = 'C-008'
@@ -254,17 +254,128 @@ def plot_xs( plt ):
         print( f'{lbl} at 1.8Aa: scattering {m.scatter.xsect( wl = 1.8 ):.3f}'
                f', absorption {m.absorption.xsect( wl = 1.8 ):.1f} barn/atom' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 5, formula = 'B4C' )
-    E, ph = read_curves( 'phonondb' )
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-696746, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def thermo_numbers():
+    # At the temperatures of NIST-JANAF (per mol of atoms): Cv/Cp-1 and the
+    # change of the phonon energies implied by the entropy (dlnE, positive
+    # where the measured entropy is lower) of the data file, and the largest
+    # difference in Cv/Cp of the three calculations (phonondb and the two
+    # of the Materials Project).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    f = matutils.subdir( 'results' ) / fn
+    c = compare.cv_file( f, T ) / ( cp / 5 ) - 1
+    s = ( compare.entropy_file( f, T ) - S / 5 ) / ( 3 * compare.R )
+    cm = []
+    for key, _ in models:
+        E, g = read_curves( key )
+        cm.append( np.array( [ sum( fractions[e] * compare.cv( E, g[e], t )
+                                    for e in elements ) for t in T ] )
+                   / ( cp / 5 ) - 1 )
+    return list( T ), c, s, np.ptp( cm, axis = 0 )
+
+def validation():
+    T, c, s, spread = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 400, 500, 1000,
+                                       1500 ) }
+    # The heat capacity plot ends where Cp exceeds the harmonic Cv by more
+    # than the three calculations differ.
+    xmax = next( t for t, x, d in zip( T, c, spread, strict = True )
+                 if -x > d and t > 200 )
+    m = msd_at( matutils.subdir( 'results' ) / fn, 293 )
+    cp_comment = (
+        'NIST-JANAF table C-008 (B4C, an evaluation of calorimetry). The'
+        f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
+        f' {spct( c[at[200]] )} and {spct( c[at[298.15]] )} from Cp at 100,'
+        ' 200 and 298.15 K. The phonons of the Materials Project for the'
+        ' same structure (mp-696746) and for an ordered model with B11C'
+        ' icosahedra and C-B-C chains (mp-1238815) give Cv within'
+        f' {pct( max( spread[at[200]:at[xmax] + 1] ) )} of each other and'
+        f' of phonondb from 200 to {xmax:g} K. From {xmax:g} K Cp exceeds'
+        ' the harmonic Cv by more than that (by thermal expansion and'
+        f' anharmonicity, {pct( c[at[xmax]] )} at {xmax:g} K), so the plot'
+        ' ends there. No heat capacities of B4C below 100 K are among the'
+        ' data used.' )
+    s_comment = (
+        'NIST-JANAF table C-008 (B4C). The entropy implies phonon energies'
+        f' {spct( s[at[100]] )}, {spct( s[at[298.15]] )},'
+        f' {spct( s[at[1000]] )} and {spct( s[at[1500]] )} from those of'
+        f' {fn} at 100, 298.15, 1000 and 1500 K. The mean squared'
+        f' displacements of {fn} at 293 K are {m["B"]:.4f} (B) and'
+        f' {m["C"]:.4f} Aa^2 (C). The displacements measured by X-ray'
+        ' diffraction on boron-rich boron carbide (Sologub et al. 2012,'
+        ' B12.88C1.99, with partly occupied chain sites) include static'
+        ' disorder and are not shown.' )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of NIST-JANAF.
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {xmax:g}
+
+[[plot.data]]
+literature = "janaf_c008_b4c"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_c008_b4c_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of boron carbide is among'
+                     ' the data used.' )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots and the data of
+    # NIST-JANAF.
+    compare.export_validation( fn, validation() )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table C-008 (boron'
+             ' carbide)', 'publication' : 'Journal of Physical and Chemical'
+             ' Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    origin = ( ' of crystalline B4C per mol of B4C, from 100 to 1500 K, from'
+               ' table C-008 of NIST-JANAF. An evaluation of calorimetry, so'
+               ' shown as calculated.' )
+    compare.export_literature(
+        'janaf_c008_b4c', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_c008_b4c_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -295,7 +406,7 @@ def main():
     plot_cv()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

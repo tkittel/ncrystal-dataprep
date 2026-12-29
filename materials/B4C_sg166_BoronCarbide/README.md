@@ -155,10 +155,16 @@ and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-No measured thermal cross sections exist in EXFOR, so there is no
-validation plot definition. Delivered to ncrystal-datalib
-(`results/datalib/`): the JANAF Cp (C-008, per mol of atoms) and the
-phonondb VDOS curves.
+No measured thermal cross sections exist in EXFOR. Delivered to
+ncrystal-datalib (`results/datalib/`, written by `scripts/plots.py`):
+plots of the heat capacity (100 to 298.15K, where Cp - Cv exceeds the
+differences between the three calculations) and entropy (to 1500K)
+against NIST-JANAF C-008, and of the phonon spectra, and the summary of
+`results/summary.md`. No candidate data file: the Materials Project
+calculations agree with phonondb, and the Debye models in `output/` are
+those of the file in NCrystal 4.4.6. The displacements of Sologub et al.
+2012 (boron-rich, partly occupied chain sites) are not shown, and no heat
+capacities below 100K are in `input/`.
 
 ## Open issues
 
