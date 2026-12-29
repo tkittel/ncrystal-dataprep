@@ -1,0 +1,39 @@
+{
+ "id": "osaka1984_li2o_gamma",
+ "reference": {
+  "authors": ["T.Osaka", "I.Shindo"],
+  "title": "Infrared reflectivity and Raman scattering of lithium oxide single crystals",
+  "publication": "Solid State Communications 51 (1984) 421-424",
+  "year": 1984,
+  "doi": "10.1016/0038-1098(84)90126-1"
+ },
+ "origin": "Energies of the modes at the zone centre of Li2O at room temperature, from infrared reflectivity (TO and LO) and Raman scattering of single crystals, given in cm-1 in the abstract of the publication (425, 737 and 523 cm-1), converted to meV.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "T1u TO",
+   "xi": [0.0],
+   "energy_meV": [52.69],
+   "method": "IR"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "T2g",
+   "xi": [0.0],
+   "energy_meV": [64.84],
+   "method": "Raman"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "T1u LO",
+   "xi": [0.0],
+   "energy_meV": [91.38],
+   "method": "IR"
+  }
+ ]
+}

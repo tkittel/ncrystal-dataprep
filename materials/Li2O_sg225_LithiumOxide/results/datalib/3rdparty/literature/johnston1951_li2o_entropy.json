@@ -1,0 +1,20 @@
+{
+ "id": "johnston1951_li2o_entropy",
+ "reference": {
+  "authors": ["H.L.Johnston", "T.W.Bauer"],
+  "title": "Low temperature heat capacities of inorganic solids. VII. Heat capacity and thermodynamic functions of Li2O. Thermodynamics of the Li2O-H2O system",
+  "publication": "Journal of the American Chemical Society 73 (1951) 1119-1122",
+  "year": 1951,
+  "doi": "10.1021/ja01147a070"
+ },
+ "origin": "Entropy of Li2O at 298.16 K, per mol of Li2O, integrated from the measured heat capacity of Table I of the publication (Cp/T from 16 K, with the smoothed Cp at 16 K of its Table II, plus the 0.003 cal/(K mol) it gives below 16 K), converted with the thermochemical calorie of 4.184 J: 8.985 cal/(K mol). The publication prints 9.056 cal/(K mol) (Table II, 9.06(3) in the text), which does not follow from its heat capacity: its entropy steps from 100 to 175 K differ from the integral of its Cp/T. The uncertainty is the one it gives.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [37.59],
+   "s_err_J_per_K_mol": [0.13]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+NCMAT v8
+#
+# Lithium oxide (Li2O, antifluorite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1711K. From about 1200K
+# Li ions leave their sites (Frenkel defects) and become mobile (fast ion
+# conduction), which this file does not describe.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Anti-fluorite
+#     structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9009059
+#    https://www.crystallography.net/cod/9009059.html
+#
+# Its lattice parameter (a=4.619Aa) is that of Zintl et al. (1934, entry
+# 1011372 below). Neutron diffraction on a single crystal at 293K gives
+# 4.610Aa (entry 1514086), X-ray powder diffraction at room temperature
+# 4.6124Aa (entry 4121515).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1011372.html
+#    https://www.crystallography.net/cod/1514086.html
+#    https://www.crystallography.net/cod/4121515.html
+#    https://www.crystallography.net/cod/4311895.html
+#    https://www.materialsproject.org/materials/mp-1960
+#
+# The VDOS curves were calculated from the shell model fitted by Farley et al.
+# [8] to the phonon dispersion of 7Li2O measured by inelastic neutron
+# scattering at 293K and to the zone centre modes [7], with the parameters of
+# their Table 1 except three signs (d(O) = +0.76 and d(Li) = -0.02 e, printed
+# -0.76 and 0.02, and B2 = +0.09 e^2/v, printed -0.09: as printed the model is
+# unstable, with them it gives the elastic constants they state), at a=4.611Aa
+# and with the mass of natural Li. Its zone centre modes are +1.7% (TO), +0.4%
+# (Raman) and +0.2% (LO) from those measured [7].
+#
+# The harmonic heat capacity of the curves is -9% at 52K, +5% at 97K and +4%
+# at 204K from the one measured [3] (Cp less the part of thermal expansion
+# [4]), and their entropy at 298.16K is +2% from the one of the measured heat
+# capacity [3]. Their mean squared displacements at 293K are Li 0.0099 and O
+# 0.0055Aa^2, while neutron diffraction on a single crystal of 7Li2O at 293K
+# gives 0.0094 and 0.0051Aa^2 [5].
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, PBEsol calculation of Li2O (mp-1960):
+#       https://mdr.nims.go.jp/datasets/48e44fc4-465b-471f-af63-83589cfc2e7a
+#  [3]: Johnston, H. L. and Bauer, T. W., "Low temperature heat
+#       capacities of inorganic solids. VII. Heat capacity and thermodynamic
+#       functions of Li2O. Thermodynamics of the Li2O-H2O system", Journal of
+#       the American Chemical Society 73 (1951) 1119,
+#       https://doi.org/10.1021/ja01147a070
+#  [4]: Hull, S., Farley, T. W. D., Hayes, W. and Hutchings, M. T., "The
+#       elastic properties of lithium oxide and their variation with
+#       temperature", Journal of Nuclear Materials 160 (1988) 125,
+#       https://doi.org/10.1016/0022-3115(88)90039-6
+#  [5]: Farley, T. W. D., Hayes, W., Hull, S., Hutchings, M. T. and Vrtis,
+#       M., "Investigation of thermally induced Li+ ion disorder in Li2O using
+#       neutron diffraction", Journal of Physics: Condensed Matter 3 (1991)
+#       4761, https://doi.org/10.1088/0953-8984/3/26/001
+#  [7]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
+#       scattering of lithium oxide single crystals", Solid State
+#       Communications 51 (1984) 421,
+#       https://doi.org/10.1016/0038-1098(84)90126-1
+#  [8]: Farley, T. W. D., Hayes, W., Hull, S., Ward, R., Hutchings, M. T.
+#       and Alba, M., "The dynamic properties of lithium oxide investigated
+#       by neutron scattering techniques", Solid State Ionics 28-30 (1988)
+#       189,
+#       https://doi.org/10.1016/S0167-2738(88)80031-6
+#
+@CELL
+  cubic 4.619
+@SPACEGROUP
+  225
+@ATOMSITES
+  Li 1/4 1/4 1/4
+  O 0 0 0
+@DYNINFO
+  element Li
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.1065
+  vdos_density .00048536 .00047175 .00076271 .0013549 .0013395 .0021392 .0020894
+     .0029019 .0035182 .0041654 .0044633 .0054828 .0060657 .0075039 .007509
+     .0092655 .0091782 .012047 .011641 .013757 .014304 .016564 .017745 .019476
+     .020311 .023079 .024779 .02699 .027812 .031793 .032794 .036954 .037699
+     .041962 .043708 .049281 .050051 .055265 .058115 .06397 .06736 .071418 .077632
+     .083154 .089137 .094633 .10208 .11066 .11767 .12619 .13747 .14759 .16073
+     .17201 .18842 .20637 .2245 .24741 .27478 .30868 .349 .4055 .50154 .61582
+     .67386 .71803 .76477 .74628 .63508 .55829 .48844 .45121 .46122 .43297 .39702
+     .36133 .29815 .26605 .26168 .26605 .28531 .34592 .39214 .42296 .38418 .37057
+     .32871 .26348 .22139 .25706 .35799 .51875 .5624 .50899 .54212 .58089 .67129
+     .71418 .66769 .61685 .62506 .72984 .96893 .94145 .96174 .92758 .64689 .56317
+     .63688 .65126 .5904 .5357 .51695 .49949 .49127 .48279 .47612 .47304 .46841
+     .46251 .44402 .43529 .47817 .68952 .95583 1 .73241 .53467 .48998 .45737
+     .43426 .41808 .39702 .34078 .26014 .20403 .1632 .12684 .091217 .049589
+     .010082 .00031356 9.0524e-07 1.9605e-10 2.9045e-15 2.8274e-21 1.7707e-28
+     7.0647e-37 1.7848e-46 2.8428e-57 2.8454e-69 1.7853e-82 7.1572e-97 4.679e-84
+     9.792e-71 1.2876e-58 1.0673e-47 5.6009e-38 1.8739e-29 4.0293e-22 5.6446e-16
+     5.2645e-11 3.3924e-07 .00016343 .0070467 .042578 .085259 .12191 .15999 .2046
+     .26477 .36004 .4358 .44684 .44813 .45044 .45249 .43451 .39959 .36543 .29918
+     .25288 .22067 .20033 .17858 .16602 .14956 .14009 .12735 .11921 .10984 .10121
+     .095352 .086107 .081793 .073498 .069414 .061941 .058089 .051438 .047072
+     .041243 .03603 .03056 .024371 .0169 .0067488 .00063585 6.8387e-06 0
+@DYNINFO
+  element O
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.1055
+  vdos_density .00048408 .00047006 .00076013 .0013491 .0013346 .0021227 .0020726
+     .002874 .0034795 .0041229 .0043811 .0053996 .0059461 .0073609 .0073219
+     .0090171 .0088902 .011699 .011209 .013224 .013613 .015873 .016763 .018488
+     .018923 .021672 .023008 .025011 .025378 .029063 .029653 .033382 .033437
+     .037088 .038301 .043065 .042754 .047061 .048753 .053595 .055053 .05787
+     .061732 .066106 .068589 .072106 .076046 .081612 .084617 .087622 .094757
+     .098475 .10472 .10682 .11498 .12144 .125 .13212 .13891 .14771 .1526 .15862
+     .17264 .17776 .18533 .20703 .23497 .23687 .2313 .22807 .20581 .19268 .21182
+     .20214 .18433 .17687 .14069 .1161 .12355 .10985 .13157 .1831 .23753 .26981
+     .2411 .24243 .23798 .21972 .23397 .34472 .54976 .80744 .75735 .61765 .65338
+     .68221 .7411 .7018 .52961 .45325 .47284 .61209 .90127 1 .79642 .50278 .2618
+     .15249 .14392 .12244 .062945 .03228 .021282 .015728 .012489 .010501 .0092342
+     .0084472 .0079686 .0076603 .0074009 .0077927 .013101 .039203 .070325 .086153
+     .097496 .12033 .12489 .11014 .09813 .089214 .080654 .061888 .038658 .025334
+     .017264 .011598 .0072696 .0035196 .00066874 2.018e-05 5.7424e-08 1.2344e-11
+     1.8199e-16 1.7654e-22 1.1033e-29 4.3945e-38 1.1086e-47 1.7631e-58 1.7631e-70
+     1.1063e-83 4.3466e-98 4.5748e-87 1.0204e-73 1.4504e-61 1.3201e-50 7.756e-41
+     2.9642e-32 7.461e-25 1.26e-18 1.4737e-13 1.2634e-09 8.8168e-07 6.2489e-05
+     .00070269 .0025256 .0054107 .0093065 .014437 .021583 .032591 .042787 .047763
+     .052171 .057235 .063457 .071961 .084895 .089147 .062823 .043655 .033805
+     .027271 .022418 .018678 .01565 .01319 .011128 .0094167 .0079508 .0067075
+     .0056423 .0047162 .003927 .0032335 .0026492 .0021338 .0017008 .0013212
+     .0010016 .00072941 .00050378 .00032035 .00017598 7.2039e-05 1.476e-05 0

@@ -1,0 +1,19 @@
+{
+ "id": "johnston1951_li2o",
+ "reference": {
+  "authors": ["H.L.Johnston", "T.W.Bauer"],
+  "title": "Low temperature heat capacities of inorganic solids. VII. Heat capacity and thermodynamic functions of Li2O. Thermodynamics of the Li2O-H2O system",
+  "publication": "Journal of the American Chemical Society 73 (1951) 1119-1122",
+  "year": 1951,
+  "doi": "10.1021/ja01147a070"
+ },
+ "origin": "Heat capacity Cp of Li2O (99.90% Li2O, 1.442 mol, corrected for CaO) from 17 to 299 K, per mol of Li2O, from adiabatic calorimetry, all measured points of Table I of the publication, converted from cal/(K mol) with the thermochemical calorie of 4.184 J. The publication gives its smoothed values as accurate within 0.2% above 45 K and to 2% at 20 K. Below 30 K the empty calorimeter took about 90% of the measured heat.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [17.06, 20.68, 23.03, 25.01, 27.23, 29.87, 32.81, 36.59, 41.04, 46.44, 52.12, 58.05, 64.51, 68.01, 74.26, 81.75, 88.9, 97.03, 107.3, 117.64, 127.38, 137.49, 146.97, 155.73, 164.96, 174.9, 184.52, 194.17, 204.23, 208.11, 214.43, 227.44, 238.53, 248.71, 258.38, 268.63, 279.01, 288.74, 298.89],
+   "cp_J_per_K_mol": [0.08284, 0.1205, 0.1322, 0.1498, 0.1874, 0.2222, 0.2803, 0.4268, 0.6443, 1.004, 1.527, 2.184, 2.992, 3.506, 4.544, 6.058, 7.657, 9.69, 12.39, 15.35, 18.1, 20.95, 23.64, 26.03, 28.47, 31.02, 33.59, 35.97, 38.12, 38.92, 40.1, 42.9, 44.89, 46.65, 48.29, 50.02, 51.52, 52.95, 54.13]
+  }
+ ]
+}

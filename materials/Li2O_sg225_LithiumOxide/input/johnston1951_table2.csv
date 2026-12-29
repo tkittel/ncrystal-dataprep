@@ -1,0 +1,22 @@
+# H. L. Johnston and T. W. Bauer, J. Am. Chem. Soc. 73 (1951) 1119, Table II
+# (p. 1120): molal heat capacity and derived thermodynamic functions of
+# Li2O (smoothed), T (K), Cp (cal/deg), H-H0 (cal), (H-H0)/T (cal/deg),
+# S (e.u. = cal/deg) and -(F-H0)/T (cal/deg), per mole of Li2O. As
+# printed: (H-H0)/T at 125 K is 1.173 (147.25/125 = 1.178), Cp at 25 K
+# (.024) is far below the measured points of Table I, and S from 100 K
+# upwards does not follow from the Cp of Table I (0.07 e.u. high from 175 K).
+T_K,Cp,H_minus_H0,H_minus_H0_over_T,S,minus_F_minus_H0_over_T
+16,0.009,0.044,0.003,0.003,0.000
+25,.024,0.206,.008,.008,.000
+50,.316,3.566,.071,.090,.019
+75,1.119,20.303,.271,.372,.101
+100,2.497,64.289,.643,.868,.225
+125,4.157,147.25,1.173,1.660,.482
+150,5.844,272.25,1.815,2.644,.829
+175,7.439,438.51,2.506,3.589,1.083
+200,8.892,643.24,3.216,4.680,1.464
+225,10.120,881.45,3.918,5.801,1.883
+250,11.216,1148.5,4.594,6.925,2.331
+275,12.173,1441.1,5.241,8.040,2.799
+298.16,12.927,1732.2,5.810,9.056,3.246
+300,12.980,1756.0,5.853,9.135,3.282

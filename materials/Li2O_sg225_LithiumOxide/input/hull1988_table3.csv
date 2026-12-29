@@ -1,0 +1,17 @@
+# S. Hull, T. W. D. Farley, W. Hayes and M. T. Hutchings, J. Nucl. Mater.
+# 160 (1988) 125, Table 3 (p. 129): elastic stiffness constants of a single
+# crystal of 7Li2O from the slopes of its acoustic phonon branches
+# (inelastic neutron scattering), T (K), lattice parameter a0 (nm), density
+# rho (g/cm3, of 7Li2O), C11, C12, C44 (GPa), anisotropy A, number of data
+# points Nd and chi2, errors in the last digits in brackets as printed.
+# A = 2 C44/(C11-C12) (as in the caption of the table).
+T_K,a0_nm,rho_g_cm3,C11_GPa,C12_GPa,C44_GPa,A,Nd,chi2
+293(5),0.4606(3),2.046(1),202.0(55),21.5(66),58.7(8),0.65(5),36,0.28
+523(5),0.4641(2),1.996(1),188.0(32),14.0(80),57.5(6),0.66(5),18,0.35
+773(5),0.4685(6),1.940(3),171.7(30),20.5(40),51.3(10),0.68(5),27,0.19
+973(5),0.4705(3),1.915(2),165.1(28),8.4(44),44.1(6),0.56(3),31,0.20
+1123(5),0.4733(3),1.881(2),158.1(39),8.7(55),42.0(10),0.56(5),27,0.24
+1273(5),0.4766(4),1.843(2),147.0(25),2.5(45),38.8(9),0.54(4),25,0.17
+1373(5),0.4779(4),1.828(2),140.8(24),14.7(33),34.4(6),0.55(4),25,0.12
+1473(5),0.4814(3),1.788(2),123.5(32),11.2(82),31.5(11),0.56(8),24,0.25
+1603(8),0.4848(3),1.751(2),104.9(40),4.1(67),30.2(7),0.60(8),15,0.25

@@ -1,0 +1,20 @@
+{
+ "id": "farley1991_li2o_li",
+ "reference": {
+  "authors": ["T.W.D.Farley", "W.Hayes", "S.Hull", "M.T.Hutchings", "M.Vrtis"],
+  "title": "Investigation of thermally induced Li+ ion disorder in Li2O using neutron diffraction",
+  "publication": "Journal of Physics: Condensed Matter 3 (1991) 4761-4781",
+  "year": 1991,
+  "doi": "10.1088/0953-8984/3/26/001"
+ },
+ "origin": "Isotropic temperature factor B of Li in Li2O from neutron diffraction on a single crystal of 7Li2O (D15, ILL, 0.854 Aa), corrected for extinction and thermal diffuse scattering, at 293 and 873 K: model Ia of Table 4 of the publication (with an anharmonic term for Li, no Li off its site), at 873 K the first of its two data sets.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0, 873.0],
+   "b_AA2": [0.74, 2.43],
+   "b_err_AA2": [0.02, 0.03]
+  }
+ ]
+}

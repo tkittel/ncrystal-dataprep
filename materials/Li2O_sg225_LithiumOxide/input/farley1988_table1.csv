@@ -1,0 +1,20 @@
+# T. W. D. Farley, W. Hayes, S. Hull, R. Ward, M. T. Hutchings and M. Alba,
+# Solid State Ionics 28-30 (1988) 189, Table 1 (p. 192): the 12 parameters
+# of the shell model (as defined by Elcombe and Pryor) fitted to the 55
+# measured points of the phonon dispersion of 7Li2O at 293 K. e is the
+# electronic charge and v = a0^3/4 the volume of the primitive cell. Units
+# of the polarisabilities alpha as printed (10^-30 m, for 10^-30 m^3).
+parameter,unit,value
+A1,e^2/v,11.97
+B1,e^2/v,-1.46
+A2,e^2/v,-0.25
+B2,e^2/v,-0.09
+A3,e^2/v,-0.89
+B3,e^2/v,-0.05
+A4,e^2/v,0.15
+B4,e^2/v,-0.08
+z(Li),e,1.0
+alpha(O),10^-30 m,2.46
+d(O),e,-0.76
+alpha(Li),10^-30 m,-0.05
+d(Li),e,0.02

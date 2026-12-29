@@ -1,0 +1,3 @@
+stdlib = [ "Li2O_sg225_LithiumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

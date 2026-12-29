@@ -1,0 +1,20 @@
+{
+ "id": "janaf_li014_li2o_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Li-014 (lithium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline Li2O per mol of Li2O, from 100 to 1200 K, from table Li-014 of NIST-JANAF (an evaluation of calorimetry, below 298 K that of Johnston and Bauer 1951, so shown as calculated).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0],
+   "s_J_per_K_mol": [3.632, 19.581, 37.89, 38.226, 55.315, 70.232, 83.284, 94.94, 105.484, 115.137, 124.073, 132.415, 140.244]
+  }
+ ]
+}

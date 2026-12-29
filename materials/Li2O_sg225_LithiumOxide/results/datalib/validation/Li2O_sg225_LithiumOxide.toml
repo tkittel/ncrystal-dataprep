@@ -1,0 +1,114 @@
+summary = """
+Lithium oxide in the antifluorite structure, with the lattice parameter of Zintl et al. (1934), 4.619 Aa, 0.2% above the one measured by neutron diffraction at 293 K. Both sites are cubic, so their displacements are isotropic. The VDOS curves were calculated with phonopy from the PBEsol phonon calculation of phonondb (mp-1960, with Born charges). Its sound velocities are within 2% of those of the elastic constants measured at 293 K, its TO, Raman and LO modes +7.6%, +3.8% and -3.2% from the measured ones.
+
+The harmonic heat capacity is 2 to 4% below the measured one from 70 to 160 K (thermal expansion removed) and within 1.2% from 200 to 300 K. At 293 K the mean squared displacement of Li is 2% below the one measured by neutron diffraction on a single crystal, that of O 8% above. The curves are harmonic: at 873 K their displacements are 27% (Li) and 21% (O) below the measured ones. From about 1200 K Li ions leave their sites and become mobile, which the file does not describe.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Li2O_sg225_LithiumOxide.ncmat against the measured heat
+# capacity and entropy, the displacements of Li and O from neutron
+# diffraction, and the measured zone centre modes and sound velocities.
+
+[[datafile]]
+file = "Li2O_sg225_LithiumOxide_mp.ncmat"
+label = "Materials Project (pheasy)"
+reason = "VDOS from the force constants of the Materials Project (mp-1960, pheasy, without Born charges, a = 4.581 Aa). Heat capacity -10% at 52 K, -2% at 97 K, -1% at 156 K and +1% at 299 K from the measured one (thermal expansion removed), entropy at 298 K -2.9% from the measured one, displacements of Li -1% at 293 K, -26% at 873 K and of O +10% at 293 K, -21% at 873 K from neutron diffraction. TO and Raman modes +6.7% and +5.2% from the measured ones. Without Born charges it has no LO-TO splitting."
+extra = true
+
+[[datafile]]
+file = "Li2O_sg225_LithiumOxide_farley.ncmat"
+label = "shell model (Farley et al. 1988)"
+reason = "VDOS from the shell model fitted to the phonon dispersion measured by inelastic neutron scattering on 7Li2O at 293 K and to the measured zone centre modes (Farley et al. 1988). Heat capacity -9% at 52 K, +5% at 97 K, +5% at 156 K and +3% at 299 K from the measured one (thermal expansion removed), entropy at 298 K +1.5% from the measured one, displacements of Li +5% at 293 K, -20% at 873 K and of O +9% at 293 K, -21% at 873 K from neutron diffraction."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity Cp from adiabatic calorimetry (Johnston and Bauer 1951), given as accurate within 0.2% above 45 K. Below 30 K the empty calorimeter took about 90% of the measured heat, and the measured points lie above the smoothed values of the same paper (0.0358 against 0.024 cal/(K mol) at 25 K). Cp exceeds the harmonic Cv by thermal expansion, 1.2% at 156 K and 4.6% at 299 K from the expansion and elastic constants of Hull et al. (1988). With that removed, Li2O_sg225_LithiumOxide.ncmat is -12% at 52 K, -3% at 97 K, -2% at 156 K and +0% at 299 K from the measurements, and -11% at 41 K. Its Debye temperature at 0 K is 964 K, that of the elastic constants measured at 293 K 949 K. The curves of the Materials Project give -10% at 52 K, -2% at 97 K, -1% at 156 K and +1% at 299 K, those of the shell model -9% at 52 K, +5% at 97 K, +5% at 156 K and +3% at 299 K."
+xmin = 15
+xmax = 300
+
+[[plot.data]]
+literature = "johnston1951_li2o"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy at 298.16 K integrated from the measured heat capacity of Johnston and Bauer (1951), 37.59 J/(K mol) (they print 37.91, which does not follow from their heat capacity), and NIST-JANAF (an evaluation, below 298 K of the printed values of Johnston and Bauer). Li2O_sg225_LithiumOxide.ncmat is -3.8% from the measured value, the curves of the Materials Project -2.9% and those of the shell model +1.5%. Thermal expansion adds about 2% to the measured entropy at 298 K, which the harmonic curves lack. From about 1200 K the Li ions leave their sites (Frenkel defects), which adds to the measured entropy."
+xmin = 100
+xmax = 1200
+
+[[plot.data]]
+literature = "johnston1951_li2o_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_li014_li2o_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Li"
+cfg = [""]
+comment = "Neutron diffraction on a single crystal of 7Li2O at 293 and 873 K, corrected for extinction and thermal diffuse scattering (Farley et al. 1991, 0.00937 and 0.0308 Aa^2). Li2O_sg225_LithiumOxide.ncmat is -2% at 293 K, -27% at 873 K from them, the curves of the Materials Project -1% at 293 K, -26% at 873 K, those of the shell model +5% at 293 K, -20% at 873 K. The mass of 7Li changes the msd of Li at 293 K by -0.2% (shell model)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "farley1991_li2o_li"
+element = "Li"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Neutron diffraction on a single crystal of 7Li2O at 293 and 873 K, corrected for extinction and thermal diffuse scattering (Farley et al. 1991, 0.00507 and 0.0181 Aa^2). Li2O_sg225_LithiumOxide.ncmat is +8% at 293 K, -21% at 873 K from them, the curves of the Materials Project +10% at 293 K, -21% at 873 K, those of the shell model +9% at 293 K, -21% at 873 K. The mass of 7Li changes the msd of Li at 293 K by -0.2% (shell model)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "farley1991_li2o_o"
+element = "O"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "Inelastic neutron scattering spectra of Li2O have been published in figures only."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Energies at the zone centre at room temperature from infrared reflectivity and Raman scattering (Osaka and Shindo 1984) and sound velocities from the elastic constants of Hull et al. (1988, inelastic neutron scattering at 293 K), against the branches of phonondb (PBEsol, a = 4.577 Aa, 0.7% below the measured one at 293 K), from which the phonon spectra of Li2O_sg225_LithiumOxide.ncmat come, of the Materials Project (a = 4.581 Aa) and of the shell model of Farley et al. (1988), fitted to the dispersion measured at 293 K. phonondb gives the TO, Raman and LO energies +7.6%, +3.8% and -3.2% from the measured ones and its sound velocities are +0.7% to +1.8% from the measured ones. The Materials Project gives +6.7% and +5.2% (no Born charges, so no LO-TO splitting) and sound velocities -1.4% to +3.4%, the shell model +1.7%, +0.4% and +0.2%. The measured branches are shown in figures of the publications only."
+
+[[plot.data]]
+literature = "osaka1984_li2o_gamma"
+
+[[plot.data]]
+literature = "hull1988_li2o_sound"
+
+[[plot.data]]
+literature = "togo_phonondb_mp1960_li2o"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.05 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "materialsproject_mp1960_li2o"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.08 THz, and the curves were checked by eye."
+vdos_of_datafile = "Li2O_sg225_LithiumOxide_mp.ncmat"
+
+[[plot.data]]
+literature = "farley1988_li2o_shellmodel"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_datafile = "Li2O_sg225_LithiumOxide_farley.ncmat"
