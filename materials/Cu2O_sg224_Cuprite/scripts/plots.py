@@ -27,19 +27,20 @@
 # against the measured displacements, and total cross sections of the old
 # and new file. Also a check of the uij orientation with independent
 # structure factors, the elastic constants of the calculations against the
-# measured ones, and the validation data for ncrystal-datalib.
+# measured ones, and the files for ncrystal-datalib: validation plots, the
+# data of NIST-JANAF and Kirfel and Eichhorn 1990, and the variant with the
+# unscaled curves.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import a, fn, fractions, uij_cu
+from produce import a, fn, fn_unscaled, fractions, uij_cu
 
 from ncdataprep import compare, matutils, phonons, plots
 
 janaf_table = 'Cu-019'
-uuid = '68971256-6919-4e62-96cd-8c806ce3f528'
 elements = ( 'Cu', 'O' )
 # Kirfel and Eichhorn 1990 (COD 9007497), room temperature: Ueq (Aa^2).
 kirfel_ueq = { 'Cu' : 0.0190, 'O' : 0.0188 }
@@ -51,8 +52,7 @@ def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'Materials Project, not scaled',
-               out / fn.replace( '.ncmat', '_unscaled.ncmat' ) ) )
+             ( 'Materials Project, not scaled', out / fn_unscaled ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -250,24 +250,260 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'Cu2O' )
-    curves = []
-    for key, lbl, origin in (
-            ( 'mp', 'Materials Project (PBE, not scaled)',
-              'Materials Project (CC BY 4.0), force constants of mp-361 '
-              '(VASP, pheasy)' ),
-            ( 'phonondb', 'phonondb (PBEsol)',
-              'phonondb of A. Togo (PBEsol, CC BY 4.0), entry mp-361, '
-              f'https://mdr.nims.go.jp/datasets/{uuid}' ) ):
-        E, g = read_curves( key )
-        curves += [ { 'label' : lbl, 'element' : e,
-                      'origin' : ( f'{origin}, partial DOS with phonopy in '
-                                   'ncrystal-dataprep (materials/'
-                                   f'{fn.removesuffix( ".ncmat" )})' ),
-                      'energy_eV' : E, 'density' : g[e] } for e in elements ]
-    compare.export_vdos( fn, curves )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def tensor( u ):
+    return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                       [ u[4], u[5], u[2] ] ] )
+
+def kirfel():
+    # {element: uij} of Kirfel and Eichhorn 1990 (COD 9007497), the tensors
+    # checked to be positive definite and their Ueq against kirfel_ueq.
+    lines = ( matutils.subdir( 'input' ) / 'cod_9007497.cif'
+              ).read_text().splitlines()
+    i = lines.index( '_atom_site_aniso_label' )
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( '_atom_site_aniso_' ) )
+        i += 1
+    out = {}
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        v = dict( zip( cols, lines[i].split(), strict = True ) )
+        u = [ float( v[f'U_{c}'] ) for c in ( '11', '22', '33', '12', '13',
+                                               '23' ) ]
+        assert np.linalg.eigvalsh( tensor( u ) ).min() > 0
+        assert abs( sum( u[:3] ) / 3 - kirfel_ueq[v['label']] ) < 1e-6
+        out[v['label']] = u
+        i += 1
+    return out
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of NIST-JANAF (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 3 )
+                          / ( 3 * compare.R ) )
+                        for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cu, su ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 1000,
+                                       1500 ) }
+    # The heat capacity plot ends where Cp exceeds the harmonic Cv of both
+    # data files by more than they differ.
+    xmax = next( t for t, x, y in zip( T, c, cu, strict = True )
+                 if min( -x, -y ) > abs( x - y ) )
+    f, fu = ( f for _, f in files()[1:] )
+    m, mu = msd_at( f, 293 ), msd_at( fu, 293 )
+    k = kirfel()
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    ce = elastic( phonons.load_mp( matutils.subdir( 'input' )
+                                   / 'mp-361_force_constants.json.xz' ) )
+    reason = (
+        'VDOS curves of the force constants of the Materials Project'
+        f' (mp-361, PBE) from which those of {fn} were made, without the'
+        ' scaling of the energies below 40 meV. Its mean squared'
+        f' displacements at 293 K, {mu["Cu"]:.4f} (Cu) and {mu["O"]:.4f}'
+        f' Aa^2 (O), are {rel( mu["Cu"], kirfel_ueq["Cu"] )} and'
+        f' {rel( mu["O"], kirfel_ueq["O"] )} from the Ueq measured by Kirfel'
+        f' and Eichhorn 1990 ({fn}: {rel( m["Cu"], kirfel_ueq["Cu"] )} and'
+        f' {rel( m["O"], kirfel_ueq["O"] )}), and the entropy of NIST-JANAF'
+        f' implies phonon energies {pct( su[at[298.15]] )} above its own at'
+        ' 298.15 K. The elastic constant C44 of the force constants,'
+        f' {ce["C44"]:.1f} GPa, is far below the {hallberg["C44"]:g} GPa'
+        ' measured by Hallberg and Hanson 1970: the transverse acoustic'
+        ' modes are too soft.' )
+    cp_comment = (
+        'NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The'
+        f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
+        f' {spct( c[at[200]] )} and {spct( c[at[298.15]] )} from Cp at 100,'
+        ' 200 and 298.15 K, that of the unscaled Materials Project curves'
+        f' {spct( cu[at[100]] )}, {spct( cu[at[200]] )} and'
+        f' {spct( cu[at[298.15]] )}. From {xmax:g} K Cp exceeds the'
+        ' harmonic Cv of both by more than they differ (by thermal'
+        f' expansion and anharmonicity), so the plot ends at {xmax:g} K.'
+        ' No heat capacities of Cu2O below 100 K are among the data used.' )
+    s_comment = (
+        f'NIST-JANAF table Cu-019 (Cu2O). The phonon energies of {fn} below'
+        ' 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15'
+        ' K. The entropy then implies phonon energies'
+        f' {spct( s[at[100]] )}, {spct( s[at[500]] )} and'
+        f' {spct( s[at[1000]] )} from those of {fn} at 100, 500 and 1000 K,'
+        f' and {spct( su[at[100]] )}, {spct( su[at[298.15]] )} and'
+        f' {spct( su[at[500]] )} from those of the unscaled Materials'
+        ' Project curves at 100, 298.15 and 500 K.' )
+    def msd_comment( el ):
+        return (
+            f'Ueq of {el} from the anisotropic displacements of Kirfel and'
+            ' Eichhorn 1990 (synchrotron X-ray diffraction on a single'
+            ' crystal at room temperature, taken as 293 K, uncertainties not'
+            f' in the CIF): {kirfel_ueq[el]:.4f} Aa^2. {fn} gives'
+            f' {m[el]:.4f} Aa^2 at 293 K ({rel( m[el], kirfel_ueq[el] )}),'
+            f' the unscaled Materials Project curves {mu[el]:.4f} Aa^2'
+            f' ({rel( mu[el], kirfel_ueq[el] )}).' )
+    u = k['Cu']
+    uf = np.asarray( produce.uij_cu() ) * m['Cu'] / produce.uij_cu()[0]
+    ax = lambda x: ( x[0] + 2 * x[3], x[0] - x[3] ) # noqa: E731
+    an = lambda x: matutils.anisotropy( # noqa: E731
+        np.linalg.eigvalsh( tensor( x ) ) )
+    uij_comment = (
+        'Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a'
+        ' single crystal at room temperature, taken as 293 K, uncertainties'
+        ' not in the CIF). The curves have the shape of the uij of Cu in'
+        f' {fn}, scaled to the mean squared displacement of its phonon'
+        f' spectrum. At 293 K they give U11 and U12 of {uf[0]:.4f} and'
+        f' {uf[3]:.4f} Aa^2, measured {u[0]:.4f} and {u[3]:.4f} Aa^2'
+        ' (U22 = U33 = U11, U13 = U23 = U12 by symmetry): displacements'
+        f' of {ax( uf )[0]:.4f} Aa^2 along the O-Cu-O axis [111] and'
+        f' {ax( uf )[1]:.4f} Aa^2 across, measured {ax( u )[0]:.4f} and'
+        f' {ax( u )[1]:.4f} Aa^2. The anisotropy (largest minus smallest'
+        f' principal value, over their mean) is {an( uf ):.2f} in the curves'
+        f' and {an( u ):.2f} measured.' )
+    vdos_comment = (
+        'The measured elastic constants of Cu2O (Hallberg and Hanson 1970,'
+        ' as quoted by Gupta et al. 2014) are C11, C12 and C44 of'
+        f' {hallberg["C11"]:g}, {hallberg["C12"]:g} and'
+        f' {hallberg["C44"]:g} GPa, those of the force constants of the'
+        f' Materials Project {ce["C11"]:.0f}, {ce["C12"]:.0f} and'
+        f' {ce["C44"]:.1f} GPa (from the acoustic slopes): with C44'
+        ' too small, the transverse acoustic modes are too soft, and the'
+        f' energies of {fn} below 40 meV are scaled up.' )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kirfel1990_cu2o_{el.lower()}"
+element = "{el}"
+
+''' for el in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of NIST-JANAF and the displacements of Cu and O from synchrotron X-ray
+# diffraction on a single crystal.
+
+[[datafile]]
+file = "{fn_unscaled}"
+label = "Materials Project, not scaled"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {xmax:g}
+
+[[plot.data]]
+literature = "janaf_cu019_cu2o"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_cu019_cu2o_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Cu"
+cfg = [""]
+comment = {q( uij_comment )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kirfel1990_cu2o_uij_cu"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+comment = {q( vdos_comment )}
+no_data_reason = {q( 'The measured phonon spectra of Cu2O (Gupta et al. 2014,'
+                     ' Saunders et al. 2022, inelastic neutron scattering)'
+                     ' are given only as figures, and are not among the'
+                     ' data used.' )}
+'''
+
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and Kirfel and Eichhorn 1990, and the data file with the unscaled
+    # curves of the Materials Project.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_unscaled )
+    jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
+                ' Edition, table Cu-019 (copper oxide, Cu2O)', 'Journal of'
+                ' Physical and Chemical Reference Data, Monograph 9 (1998)',
+                1998, '10.18434/T42S31' )
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
+    origin = ( ' of crystalline Cu2O per mol of Cu2O, from 100 to 1500 K,'
+               ' from table Cu-019 of NIST-JANAF (melting point 1517 K). An'
+               ' evaluation of calorimetry, so shown as calculated.' )
+    compare.export_literature(
+        'janaf_cu019_cu2o', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_cu019_cu2o_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    kref = ref( [ 'A.Kirfel', 'K.Eichhorn' ], 'Accurate structure analysis'
+                ' with synchrotron radiation. The electron density in Al2O3'
+                ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
+                1990, '10.1107/S0108767389012596' )
+    how = ( ' from the refinement of synchrotron X-ray diffraction on a'
+            ' single crystal at room temperature (taken as 293 K), as given'
+            ' in COD entry 9007497 (without uncertainties).' )
+    for el, u in kirfel().items():
+        compare.export_literature(
+            f'kirfel1990_cu2o_{el.lower()}', kref, 'Mean squared'
+            f' displacement (Ueq, the mean of U11, U22 and U33) of {el} in'
+            ' Cu2O' + how, 'msd', [ { 'temperatures_K' : [ 293.0 ],
+                                      'msd_AA2' : [ round( sum( u[:3] ) / 3,
+                                                           5 ) ] } ] )
+    u = kirfel()['Cu']
+    compare.export_literature(
+        'kirfel1990_cu2o_uij_cu', kref, 'Anisotropic displacements U11 and'
+        ' U12 of Cu in Cu2O (U22 = U33 = U11 and U13 = U23 = U12 by'
+        ' symmetry), in the setting Pn-3m (origin choice 1) of the'
+        ' publication,' + how, 'uij',
+        [ { 'site' : 'Cu', 'position' : [ 0.25, 0.25, 0.25 ],
+            'component' : n, 'temperatures_K' : [ 293.0 ],
+            'uij_AA2' : [ x ] } for n, x in ( ( 'U11', u[0] ),
+                                               ( 'U12', u[3] ) ) ] )
 
 def summary():
     for lbl, f in files():
@@ -349,7 +585,7 @@ def main():
     plot_cv()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
     taper_check()
     elastic_check()

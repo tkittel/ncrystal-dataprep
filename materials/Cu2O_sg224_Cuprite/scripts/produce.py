@@ -26,8 +26,9 @@
 # the Materials Project with their low energies scaled to the measured
 # entropy at 298.15K, and the shape of the displacements (uij) of Cu from
 # the same (scripts/phonons.py). Also output/ with the VDOS curves of the
-# file in NCrystal 4.4.6, and with the unscaled curves, for comparisons
-# only.
+# file in NCrystal 4.4.6, for comparisons only, and
+# output/Cu2O_sg224_Cuprite_unscaled.ncmat with the unscaled curves, a
+# candidate shown on the validation page.
 
 import json
 
@@ -38,6 +39,7 @@ from scipy.optimize import brentq
 from ncdataprep import compare, matutils, phonons
 
 fn = 'Cu2O_sg224_Cuprite.ncmat'
+fn_unscaled = fn.replace( '.ncmat', '_unscaled.ncmat' )
 a = 4.2685
 fractions = { 'Cu' : 2 / 3, 'O' : 1 / 3 }
 e1, e2 = 0.020, 0.040 # eV, see phonons.warp()
@@ -100,6 +102,26 @@ References:
       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
       (2014) 093507, https://doi.org/10.1063/1.4867437
 """
+
+# The VDOS paragraph of the variant with the unscaled curves (replacing
+# that of the header):
+vdos_unscaled = """
+The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
+were calculated with Phonopy [1] for 293K, from the force constants of the
+Materials Project [2] (VASP and pheasy, PBE, at its relaxed cell
+a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
+{m0o}Aa^2 (O), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2.
+From 100 to 500K the entropy is up to {sd0} higher than measured [3]. The
+measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
+of the force constants (2.6GPa), so the transverse acoustic modes of the
+calculation are too soft.
+"""
+
+def unscaled_header():
+    start = header.index( 'The VDOS curves and the shape' )
+    end = header.index( 'The site of Cu (-3m)' )
+    return ( header[:start] + vdos_unscaled.lstrip( '\n' ) + '\n'
+             + header[end:] )
 
 def phonopy_results():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
@@ -185,11 +207,10 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn, where = 'output' )
-    comp = with_curves( composer(
-        'As the stdlib file, with the VDOS curves of the Materials Project '
-        'not scaled.' ), 1.0 )
-    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_unscaled.ncmat' ),
-                          where = 'output' )
+    comp = with_curves( composer( unscaled_header().format(
+        sd0 = f'{sdev0:.0%}', m0c = f'{m0["Cu"]:.4f}',
+        m0o = f'{m0["O"]:.4f}' ) ), 1.0 )
+    matutils.write_ncmat( comp, fn_unscaled, where = 'output' )
 
 if __name__ == '__main__':
     main()

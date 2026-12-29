@@ -168,9 +168,14 @@ validation plot definition. Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp (Cu-019,
-per mol of atoms), and the unscaled VDOS curves of the Materials Project
-and of phonondb.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (100 to 298.15K, where
+Cp - Cv exceeds the difference between the scaled and unscaled curves) and
+entropy (to 1500K) against NIST-JANAF Cu-019, of the msd of Cu and O and
+the uij of Cu against Kirfel and Eichhorn 1990 (room temperature, taken as
+293K), and of the phonon spectra (no measured data in numbers, the elastic
+constants in the comment), with the unscaled Materials Project curves as
+an extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 

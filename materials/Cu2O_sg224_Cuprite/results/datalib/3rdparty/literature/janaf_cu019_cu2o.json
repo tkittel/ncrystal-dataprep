@@ -1,0 +1,20 @@
+{
+ "id": "janaf_cu019_cu2o",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Cu-019 (copper oxide, Cu2O)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline Cu2O per mol of Cu2O, from 100 to 1500 K, from table Cu-019 of NIST-JANAF (melting point 1517 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+   "cp_J_per_K_mol": [39.499, 53.619, 62.543, 62.664, 67.688, 70.922, 73.448, 75.645, 77.666, 79.493, 81.245, 83.385, 86.11, 89.173, 92.489, 95.987]
+  }
+ ]
+}

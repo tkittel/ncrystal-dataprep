@@ -1,6 +1,54 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of the Materials Project not scaled.
+# Cuprite (Cu2O, cubic, SG-224 / Pn-3m)
+#
+# Under usual conditions this phase exists from 0 to 1517K.
+#
+# Structure converted from:
+#
+#    "Accurate structure analysis with synchrotron radiation. The electron
+#     density in Al2O3 and Cu2O"
+#    Kirfel, A. and Eichhorn, K. [Acta Crystallographica A46, 1990]
+#    DOI: https://dx.doi.org/10.1107/S0108767389012596
+#    Crystallography Open Database entry 9007497
+#    https://www.crystallography.net/cod/9007497.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9005769.html
+#    https://www.crystallography.net/cod/1000063.html
+#    https://www.crystallography.net/cod/1010941.html
+#    https://www.crystallography.net/cod/1010963.html
+#    https://www.materialsproject.org/materials/mp-361
+#
+# The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
+# were calculated with Phonopy [1] for 293K, from the force constants of the
+# Materials Project [2] (VASP and pheasy, PBE, at its relaxed cell
+# a=4.231Aa). The mean squared displacements at 293K are 0.0285Aa^2 (Cu) and
+# 0.0268Aa^2 (O), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2.
+# From 100 to 500K the entropy is up to 17% higher than measured [3]. The
+# measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
+# of the force constants (2.6GPa), so the transverse acoustic modes of the
+# calculation are too soft.
+#
+# The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
+# along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
+# is used, the magnitude of the displacements follows from the VDOS curve.
+# The site of O (-43m) is isotropic.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of mp-361,
+#       https://www.materialsproject.org/materials/mp-361
+#  [3]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
+#       https://doi.org/10.18434/T42S31
+#  [4]: The structure reference above.
+#  [5]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
+#       nature of bonding, and their relation to anomalous thermal expansion
+#       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
+#       (2014) 093507, https://doi.org/10.1063/1.4867437
 #
 @CELL
   cubic 4.2685

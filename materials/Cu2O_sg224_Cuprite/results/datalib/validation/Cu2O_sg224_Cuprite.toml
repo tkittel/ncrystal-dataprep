@@ -1,0 +1,84 @@
+summary = """
+Cuprite (Cu2O, cubic), stable from 0 to the melting point at 1517K. The structure is the synchrotron X-ray refinement of Kirfel and Eichhorn (1990), a=4.2685Aa at room temperature. The VDOS curves and the shape of the displacements of Cu were calculated with Phonopy from the force constants of the Materials Project (mp-361, PBE). The phonon energies below 20meV are scaled up by 15%, tapering to no change at 40meV, so that the curves match the NIST-JANAF entropy at 298.15K.
+
+The unscaled calculation has too soft transverse acoustic modes, with an elastic constant C44 of 2.6GPa against 10.9GPa measured. With the scaling the entropy implies phonon energies within 1.2% of those of the curves from 100 to 500K, and the mean squared displacements at room temperature are 14% (Cu) and 10% (O) above the X-ray values, against 50% and 42% unscaled. The displacements of Cu are smallest along the O-Cu-O axis, as measured. No measured total cross sections are among the data used.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Cu2O_sg224_Cuprite.ncmat against the heat capacity and entropy
+# of NIST-JANAF and the displacements of Cu and O from synchrotron X-ray
+# diffraction on a single crystal.
+
+[[datafile]]
+file = "Cu2O_sg224_Cuprite_unscaled.ncmat"
+label = "Materials Project, not scaled"
+reason = "VDOS curves of the force constants of the Materials Project (mp-361, PBE) from which those of Cu2O_sg224_Cuprite.ncmat were made, without the scaling of the energies below 40 meV. Its mean squared displacements at 293 K, 0.0285 (Cu) and 0.0268 Aa^2 (O), are +50% and +42% from the Ueq measured by Kirfel and Eichhorn 1990 (Cu2O_sg224_Cuprite.ncmat: +14% and +10%), and the entropy of NIST-JANAF implies phonon energies 8.4% above its own at 298.15 K. The elastic constant C44 of the force constants, 2.6 GPa, is far below the 10.9 GPa measured by Hallberg and Hanson 1970: the transverse acoustic modes are too soft."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.4%, -1.8% and -2.3% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.8%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. No heat capacities of Cu2O below 100 K are among the data used."
+xmin = 5
+xmax = 298.15
+
+[[plot.data]]
+literature = "janaf_cu019_cu2o"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +1.1%, -1.2% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +8.4%, +8.4% and +7.4% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_cu019_cu2o_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Cu"
+cfg = [""]
+comment = "Ueq of Cu from the anisotropic displacements of Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF): 0.0190 Aa^2. Cu2O_sg224_Cuprite.ncmat gives 0.0216 Aa^2 at 293 K (+14%), the unscaled Materials Project curves 0.0285 Aa^2 (+50%)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kirfel1990_cu2o_cu"
+element = "Cu"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from the anisotropic displacements of Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF): 0.0188 Aa^2. Cu2O_sg224_Cuprite.ncmat gives 0.0207 Aa^2 at 293 K (+10%), the unscaled Materials Project curves 0.0268 Aa^2 (+42%)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kirfel1990_cu2o_o"
+element = "O"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Cu"
+cfg = [""]
+comment = "Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF). The curves have the shape of the uij of Cu in Cu2O_sg224_Cuprite.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U11 and U12 of 0.0216 and -0.0011 Aa^2, measured 0.0190 and -0.0008 Aa^2 (U22 = U33 = U11, U13 = U23 = U12 by symmetry): displacements of 0.0194 Aa^2 along the O-Cu-O axis [111] and 0.0227 Aa^2 across, measured 0.0173 and 0.0198 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.15 in the curves and 0.13 measured."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kirfel1990_cu2o_uij_cu"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+comment = "The measured elastic constants of Cu2O (Hallberg and Hanson 1970, as quoted by Gupta et al. 2014) are C11, C12 and C44 of 121, 105 and 10.9 GPa, those of the force constants of the Materials Project 148, 118 and 2.6 GPa (from the acoustic slopes): with C44 too small, the transverse acoustic modes are too soft, and the energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled up."
+no_data_reason = "The measured phonon spectra of Cu2O (Gupta et al. 2014, Saunders et al. 2022, inelastic neutron scattering) are given only as figures, and are not among the data used."
