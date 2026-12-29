@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f017_kf_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-017 (potassium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline KF per mol of KF, from 100 to 1100 K, from table F-017 of NIST-JANAF (melting point 1131 K), based up to 323 K on the adiabatic calorimetry of Westrum and Pitzer, J. Am. Chem. Soc. 71 (1949) 1940. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0],
+   "s_J_per_K_mol": [20.497, 47.66, 66.547, 66.85, 81.245, 92.82, 102.571, 111.056, 118.614, 125.468, 131.797, 137.748]
+  }
+ ]
+}

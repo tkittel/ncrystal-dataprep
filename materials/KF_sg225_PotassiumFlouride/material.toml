@@ -1,0 +1,3 @@
+stdlib = [ "KF_sg225_PotassiumFlouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

@@ -1,0 +1,70 @@
+NCMAT v8
+#
+# Potassium fluoride (KF, carobbiite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1131K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     rocksalt structure"
+#    Wyckoff R W G [Crystal Structures 1, 1963]
+#    Crystallography Open Database entry 9008652
+#    https://www.crystallography.net/cod/9008652.html
+#
+# That entry has a=5.347Aa, the value of NBS Circular 539, vol. I (1953) at
+# 26C (H. E. Swanson and E. Tatge, https://doi.org/10.6028/NBS.CIRC.539v1).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1010978.html
+#    https://www.materialsproject.org/materials/mp-463
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-463 (with Born charges, so with the LO-TO splitting) in
+# phonondb [2], made at its relaxed cell (a=5.3682Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for KF (mp-463):
+#     https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 5.347
+@SPACEGROUP
+  225
+@ATOMSITES
+  F 1/2 1/2 1/2
+  K 0 0 0
+@DYNINFO
+  element F
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0405
+  vdos_density .001862 .0029026 .0041838 .0057135 .0074934 .0095419 .011864
+     .014481 .017414 .020685 .024329 .028389 .032928 .038036 .04386 .050648
+     .058926 .070616 .08752 .094102 .094997 .094945 .093892 .091311 .086519
+     .072617 .055556 .049895 .048973 .046382 .035398 .027478 .026419 .035903
+     .055134 .091575 .14708 .12101 .18125 .58926 .65666 .66509 .78673 1 .94418
+     .55766 .2237 .20879 .21543 .18346 .17335 .16682 .16177 .15771 .15445 .15176
+     .14961 .14787 .14639 .14471 .13223 .10848 .093523 .082675 .073723 .065877
+     .058768 .052175 .045961 .040005 .034213 .028468 .022591 .016114 .0073986
+     .00062875 2.564e-06 0
+@DYNINFO
+  element K
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0405
+  vdos_density .0055026 .0086122 .012483 .017142 .022663 .029107 .036557 .045139
+     .054974 .066257 .07922 .094149 .1114 .13166 .15566 .1847 .22138 .27269 .34674
+     .39565 .43496 .48387 .54989 .65334 .88297 1 .65754 .51478 .45094 .38042
+     .26594 .18147 .15776 .2147 .32453 .48702 .69377 .56939 .35634 .22633 .26122
+     .3018 .44306 .65439 .55011 .27734 .086197 .040938 .025521 .014884 .012266
+     .011988 .012948 .014629 .016737 .0191 .021628 .024239 .026894 .029565 .032003
+     .033383 .033751 .033496 .032761 .031613 .030105 .028275 .026144 .023743
+     .021073 .01811 .014779 .010803 .0050458 .00043226 1.7682e-06 0

@@ -1,0 +1,51 @@
+{
+ "id": "lowndes1969_kf",
+ "reference": {
+  "authors": ["R.P.Lowndes", "D.H.Martin"],
+  "title": "Dielectric dispersion and the structures of ionic lattices",
+  "publication": "Proceedings of the Royal Society of London A 308 (1969) 473-496",
+  "year": 1969,
+  "doi": "10.1098/rspa.1969.0021"
+ },
+ "origin": "Optical frequencies of KF at Gamma at 2 and 290 K. TO: the frequency of the minimum of the far infrared transmission of thin evaporated films (Table 3, uncertainty about 0.5%). LO: from the Lyddane-Sachs-Teller relation, w_LO = w_TO sqrt(e0/einf), with the static dielectric constant e0 measured at audio and radio frequencies (Table 2) and the high-frequency one einf from refractive indices (Table 6, at 2 K derived from that at 290 K), given with the 0.5% of the TO frequency as uncertainty.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 2.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [201.5],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 2.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [334.0],
+   "wavenumber_err_invcm": [1.7]
+  },
+  {
+   "temperature_K": 290.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [194.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 290.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [334.5],
+   "wavenumber_err_invcm": [1.7]
+  }
+ ]
+}

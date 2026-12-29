@@ -1,0 +1,57 @@
+summary = """
+Potassium fluoride (carobbiite, rock salt structure), stable up to the melting point at 1131K. The lattice parameter, a=5.347Aa, is that of the NBS powder pattern at 26C (Swanson and Tatge 1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated with phonopy from phonondb mp-463 (PBEsol, with the LO-TO splitting).
+
+Their entropy at 298.15K is within the uncertainty of the measured one (NIST-JANAF), but their harmonic Cv at 100K is 1.5% above Cp, so they are somewhat soft at low energies, and their mass-weighted temperature factor at 293K is 6% above that of Butt et al. (1993). Their optical modes at Gamma are 3 to 6% below those of Lowndes and Martin (1969). Curves calculated with OCLIMAX from phonondb input files of 2018, without the LO-TO splitting, end at 33meV (LO at 41meV), and are softer: Cv 2.3% above Cp at 100K, entropy 3.5 times its uncertainty above, temperature factor 17% above. No measured total cross sections of KF were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of KF_sg225_PotassiumFlouride.ncmat against the heat capacity and entropy
+# of NIST-JANAF and the optical frequencies at Gamma.
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table F-017, an evaluation of the adiabatic calorimetry of Westrum and Pitzer 1949 (16 to 323 K), tabulated only at 100, 200, 298.15 and 300 K. The harmonic Cv of KF_sg225_PotassiumFlouride.ncmat is +1.5%, -2.3% and -3.7% from Cp at 100, 200 and 298.15 K. A harmonic Cv can not exceed Cp, so the curves are somewhat too soft at low energies. That of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting), which ends at 33.2 meV, is +2.3%, -2.1% and -3.6%. At 298.15 K the two differ by 0.1%, much less than Cp exceeds the harmonic Cv of either (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_f017_kf"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table F-017 (melting point 1131 K), from the calorimetry of Westrum and Pitzer 1949 up to 323 K, with S(298.15 K) = 66.547 +- 0.21 J/(K mol KF). The harmonic entropy of KF_sg225_PotassiumFlouride.ncmat at 298.15 K is 66.40 J/(K mol KF) (-0.7 times the uncertainty), that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 67.27 (+3.5 times). The entropy implies phonon energies which differ from those of KF_sg225_PotassiumFlouride.ncmat by +1.2%, -0.3% and -12.6% at 100, 298.15 and 1000 K, and from those of the OCLIMAX curves by +2.6%, +1.5% and -10.8%, positive where the measured entropy is lower. Anharmonic softening raises the measured entropy above a harmonic one towards high temperatures. The only measured displacements found are a mean over K and F, which a plot of mean squared displacements per element can not show: the mass-weighted mean temperature factor of KF at 293 K of Butt et al. 1993 is B = 1.21(2) Aa^2, against 1.29 Aa^2 from the curves of KF_sg225_PotassiumFlouride.ncmat (+6.4%) and 1.42 Aa^2 from the OCLIMAX curves (+17.4%)."
+xmin = 5
+xmax = 1100
+
+[[plot.data]]
+literature = "janaf_f017_kf_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Optical frequencies of KF at Gamma from Lowndes and Martin 1969 at 290 K (2 K on request): TO 194 cm-1 (24.05 meV) from the far infrared transmission of thin films, LO from the Lyddane-Sachs-Teller relation with their dielectric constants (335 cm-1, 41.47 meV). Against the branches of the PBEsol phonon calculation of phonondb mp-463 with the non-analytic term from Born charges, from which the curves of KF_sg225_PotassiumFlouride.ncmat were calculated: TO 23.25 meV (-3.3%) and LO 39.19 meV (-5.5%). The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.4% larger than measured. Without the non-analytic term TO = LO = 23.25 meV at Gamma, as in the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting). No measured dispersion beyond Gamma is shown."
+
+[[plot.data]]
+literature = "lowndes1969_kf"
+extra_temperatures = [2]
+
+[[plot.data]]
+literature = "togo_phonondb_mp463_kf"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of KF was found. The optical frequencies at Gamma are in the plot of the phonon dispersion."
