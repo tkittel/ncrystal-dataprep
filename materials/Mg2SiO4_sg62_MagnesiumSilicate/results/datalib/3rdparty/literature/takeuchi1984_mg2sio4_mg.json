@@ -1,0 +1,19 @@
+{
+ "id": "takeuchi1984_mg2sio4_mg",
+ "reference": {
+  "authors": ["Y.Takeuchi", "T.Yamanaka", "N.Haga", "M.Hirano"],
+  "title": "High-temperature crystallography of olivines and spinels",
+  "publication": "in: Materials Science of the Earth's Interior, ed. I. Sunagawa (Terra Scientific, Tokyo, 1984) 191-231",
+  "year": 1984,
+  "url": "https://www.crystallography.net/cod/9013093.html"
+ },
+ "origin": "Mean squared displacement (Ueq) of Mg, averaged over its sites 4a and 4c by multiplicity, in Mg2SiO4 from X-ray diffraction on a single crystal of forsterite at 298 K, the trace over 3 of the anisotropic displacements of the sites as given in COD entry 9013093 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "msd_AA2": [0.006767]
+  }
+ ]
+}

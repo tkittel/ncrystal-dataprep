@@ -1,0 +1,20 @@
+{
+ "id": "janaf_mg028_mg2sio4",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Mg-028 (magnesium silicate)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline Mg2SiO4 (forsterite) per mol of Mg2SiO4, from 100 to 2100 K (below the melting point), from table Mg-028 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0, 1700.0, 1800.0, 1900.0, 2000.0, 2100.0],
+   "cp_J_per_K_mol": [32.317, 86.144, 118.688, 119.148, 137.557, 148.695, 156.431, 162.31, 167.063, 171.088, 174.607, 177.77, 180.665, 183.36, 185.895, 188.309, 190.619, 192.845, 195.008, 197.108, 199.163, 201.175]
+  }
+ ]
+}

@@ -26,15 +26,16 @@
 # phonondb and of the Materials Project), heat capacity and entropy against
 # NIST-JANAF, msd against the measured displacements, and total cross
 # sections of the old and new file. Also a check of the uij orientation
-# with independent structure factors, and the validation data for
-# ncrystal-datalib.
+# with independent structure factors, and the files for ncrystal-datalib:
+# validation plots, the data of NIST-JANAF and of two refinements, and the
+# phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
@@ -54,17 +55,72 @@ cifs = ( ( 'COD 9016385 (Fujino et al. 1981)', 'cod_9016385.cif' ),
 # O3, which are not positive definite.
 ref_index = 3
 bonds = ( ( 'Si', 'O', 4 ), ( 'Mg', 'O', 6 ) )
-# Means of Ueq over all atoms of each element (single crystals, X-rays).
-measured = ( ( 'Fujino et al. 1981', 295,
-               { 'Mg' : 0.00563, 'Si' : 0.00385, 'O' : 0.00530 } ),
-             ( 'Takeuchi 1984', 298,
-               { 'Mg' : 0.00671, 'Si' : 0.00469, 'O' : 0.00662 } ) )
+# Single crystal X-ray refinements with displacements, and their
+# temperatures (K): Fujino et al. 1981 (room temperature, not stated in the
+# CIF file, taken as 293K) and Takeuchi et al. 1984 (298K).
+refinements = { 'cod_9016385.cif' : 293.0, 'cod_9013093.cif' : 298.15 }
+# Multiplicities of the sites (Pbnm, as in the CIF files):
+multiplicity = { 'Mg1' : 4, 'Mg2' : 4, 'Si' : 4, 'O1' : 4, 'O2' : 4,
+                 'O3' : 8 }
+
+def cif_loop( name, first ):
+    # The rows of the loop of a CIF file in input/ which starts with the
+    # field first, as dicts of texts.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    i = lines.index( first )
+    prefix = first.rsplit( '_', 1 )[0] + '_'
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( prefix ) )
+        i += 1
+    rows = []
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        rows.append( dict( zip( cols, lines[i].split(), strict = True ) ) )
+        i += 1
+    return rows
+
+def site_ueq( name ):
+    # {site: Ueq (Aa^2)} of a CIF file: from the anisotropic displacements
+    # (trace/3, orthorhombic cell, the tensors checked to be positive
+    # definite) where given, else as given.
+    aniso = { r['label'] : [ float( r[f'U_{c}'] ) for c in
+                             ( '11', '22', '33', '12', '13', '23' ) ]
+              for r in cif_loop( name, '_atom_site_aniso_label' ) } \
+        if '_atom_site_aniso_label' in ( matutils.subdir( 'input' )
+                                         / name ).read_text() else {}
+    out = {}
+    for r in cif_loop( name, '_atom_site_label' ):
+        u = aniso.get( r['label'] )
+        if u:
+            t = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                            [ u[4], u[5], u[2] ] ] )
+            assert np.linalg.eigvalsh( t ).min() > 0
+            out[r['label']] = sum( u[:3] ) / 3
+        else:
+            out[r['label']] = float( r['U_iso_or_equiv'] )
+    return out
+
+def element_ueq( name ):
+    # {element: Ueq (Aa^2)} of a CIF file, averaged over the sites of the
+    # element by multiplicity.
+    u = site_ueq( name )
+    out = {}
+    for e in elements:
+        lbls = [ lbl for lbl in u if lbl.rstrip( '123' ) == e ]
+        out[e] = ( sum( multiplicity[lbl] * u[lbl] for lbl in lbls )
+                   / sum( multiplicity[lbl] for lbl in lbls ) )
+    return out
+
+measured = ( ( 'Fujino et al. 1981', 293,
+               element_ueq( 'cod_9016385.cif' ) ),
+             ( 'Takeuchi et al. 1984', 298,
+               element_ueq( 'cod_9013093.cif' ) ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -264,16 +320,6 @@ def summary():
                + ', from per-axis VDOS ' + ' '.join(
                    f'{v["U_from_vdos"]:.5f}' for v in s['axes'] ) )
 
-def export_vdos():
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
     sel = T <= 1000
@@ -285,10 +331,208 @@ def plot_thermo():
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 800 ) ) )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 7, formula = 'Mg2SiO4' )
-    export_vdos()
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def rel( x, y ):
+    # x against y, as a signed percentage.
+    v = round( 100 * ( x / y - 1 ) )
+    return f'{v:+d}%' if v else '0%'
+
+def thermo_numbers():
+    # Temperatures of NIST-JANAF (from 100 K), and Cv/Cp-1 and the change of
+    # the phonon energies implied by the entropy (dlnE, positive where the
+    # measured entropy is lower) of the data file and of the phonondb
+    # variant there (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100 )
+    return T, [ ( compare.cv_file( f, T ) / ( cp / 7 ) - 1,
+                  ( compare.entropy_file( f, T ) - S / 7 )
+                  / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+def crossing( T, d ):
+    # The temperature where d first changes from positive to negative,
+    # interpolated linearly.
+    i = int( np.argmax( d < 0 ) )
+    return T[i - 1] + ( T[i] - T[i - 1] ) * d[i - 1] / ( d[i - 1] - d[i] )
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : int( np.argmin( abs( T - t ) ) )
+           for t in ( 100, 200, 298.15, 600, 1000, 2000 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    t0, t1 = crossing( T, c ), crossing( T, cpd )
+    sel = ( T >= 600 ) & ( T <= 1000 )
+    ue = { lbl : u for lbl, _, u in measured }
+    fuj, tak = ue['Fujino et al. 1981'], ue['Takeuchi et al. 1984']
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-2895, with Born charges) from which the curves of'
+        f' {fn} were made. The entropy of NIST-JANAF at 298.15 K implies'
+        f' phonon energies {pct( spd[at[298.15]] )} above its own, and'
+        f' {pct( s[at[298.15]] )} above those of {fn}. Its harmonic heat'
+        f' capacity is {pct( cpd[at[100]] )} above Cp at 100 K'
+        f' ({fn}: {pct( c[at[100]] )}). Its mean squared displacements at'
+        ' 293 K are ' + ', '.join( f'{mpd[e]:.5f} ({e})' for e in elements )
+        + ' Aa^2, ' + ', '.join( rel( mpd[e], fuj[e] ) for e in elements )
+        + ' from the Ueq of Fujino et al. 1981 (' + fn + ': ' + ', '.join(
+            rel( m[e], fuj[e] ) for e in elements ) + ').' )
+    cp_comment = (
+        'NIST-JANAF table Mg-028 (an evaluation of calorimetry). The harmonic'
+        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
+        f' {pct( c[at[298.15]] )} above Cp at 100, 200 and 298.15 K, that of'
+        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
+        f' {pct( cpd[at[298.15]] )}. The harmonic Cv should stay below Cp,'
+        ' so both are too soft at 100 and 200 K. Cv falls below Cp above'
+        f' {t0:.0f} K ({fn}) and {t1:.0f} K (phonondb), as Cp exceeds the'
+        ' harmonic Cv by thermal expansion and anharmonicity, and the two'
+        f' differ by at most {pct( abs( c[sel] - cpd[sel] ).max() )} from'
+        ' 600 to 1000 K, so the plot ends at 600 K.' )
+    s_comment = (
+        'NIST-JANAF table Mg-028. The entropy implies phonon energies'
+        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
+        f' {pct( spd[at[298.15]] )} above those of phonondb, and'
+        f' {pct( s[at[2000]] )} and {pct( spd[at[2000]] )} below them at'
+        ' 2000 K, as the phonons soften with thermal expansion.' )
+    def ueq_text( e ):
+        return ( f'Fujino et al. 1981 {fuj[e]:.5f} and Takeuchi et al. 1984'
+                 f' {tak[e]:.5f} Aa^2' )
+    avg = { 'Mg' : ', averaged over its sites by multiplicity (4a and 4c)',
+            'Si' : '', 'O' : ', averaged over its sites by multiplicity'
+            ' (4c, 4c and 8d)' }
+    msd_comment = { e : (
+        f'Ueq of {e}{avg[e]}, from two X-ray refinements of single crystals'
+        ' of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room'
+        ' temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093,'
+        f' 298 K, from the anisotropic displacements): {ueq_text( e )}. {fn}'
+        f' gives {m[e]:.5f} Aa^2 at 293 K ({rel( m[e], fuj[e] )} and'
+        f' {rel( m[e], tak[e] )}), phonondb {mpd[e]:.5f} Aa^2'
+        f' ({rel( mpd[e], fuj[e] )} and {rel( mpd[e], tak[e] )}).' )
+        for e in elements }
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 2000
+
+[[plot.data]]
+literature = "fujino1981_mg2sio4_{e.lower()}"
+element = "{e}"
+
+[[plot.data]]
+literature = "takeuchi1984_mg2sio4_{e.lower()}"
+element = "{e}"
+
+''' for e in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity
+# and entropy of NIST-JANAF and the displacements of Mg, Si and O from two
+# X-ray refinements of single crystals.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "janaf_mg028_mg2sio4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 2100
+
+[[plot.data]]
+literature = "janaf_mg028_mg2sio4_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of forsterite was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and of two refinements, and the data file with the phonon spectra of
+    # phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table Mg-028 (magnesium'
+             ' silicate)', 'publication' : 'Journal of Physical and Chemical'
+             ' Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100 )
+    origin = ( ' of crystalline Mg2SiO4 (forsterite) per mol of Mg2SiO4,'
+               f' from 100 to {T[-1]:g} K (below the melting point), from'
+               ' table Mg-028 of NIST-JANAF. An evaluation of calorimetry, so'
+               ' shown as calculated.' )
+    compare.export_literature(
+        'janaf_mg028_mg2sio4', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_mg028_mg2sio4_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    refs = {
+        'cod_9016385.cif' : ( 'fujino1981_mg2sio4', {
+            'authors' : [ 'K.Fujino', 'S.Sasaki', 'Y.Takeuchi',
+                          'R.Sadanaga' ], 'title' : 'X-ray determination of'
+            ' electron distributions in forsterite, fayalite and tephroite',
+            'publication' : 'Acta Crystallographica B37 (1981) 513-518',
+            'year' : 1981, 'doi' : '10.1107/S0567740881003506' },
+            ' from X-ray diffraction on a single crystal of synthetic'
+            ' forsterite at room temperature (not stated in the CIF file,'
+            ' taken as 293 K), the Ueq of the sites as given in COD entry'
+            ' 9016385 (without uncertainties).' ),
+        'cod_9013093.cif' : ( 'takeuchi1984_mg2sio4', {
+            'authors' : [ 'Y.Takeuchi', 'T.Yamanaka', 'N.Haga',
+                          'M.Hirano' ], 'title' : 'High-temperature'
+            ' crystallography of olivines and spinels', 'publication' :
+            'in: Materials Science of the Earth\'s Interior, ed. I.'
+            ' Sunagawa (Terra Scientific, Tokyo, 1984) 191-231', 'year' :
+            1984, 'url' : 'https://www.crystallography.net/cod/9013093.html' },
+            ' from X-ray diffraction on a single crystal of forsterite at 298'
+            ' K, the trace over 3 of the anisotropic displacements of the'
+            ' sites as given in COD entry 9013093 (without uncertainties).' ) }
+    what = { 'Mg' : 'Mg, averaged over its sites 4a and 4c by multiplicity',
+             'Si' : 'Si', 'O' : 'O, averaged over its sites 4c, 4c and 8d by'
+             ' multiplicity' }
+    for name, ( ident, r, how ) in refs.items():
+        u = element_ueq( name )
+        for e in elements:
+            compare.export_literature(
+                f'{ident}_{e.lower()}', r, 'Mean squared displacement (Ueq)'
+                f' of {what[e]}, in Mg2SiO4' + how, 'msd',
+                [ { 'temperatures_K' : [ refinements[name] ],
+                    'msd_AA2' : [ round( u[e], 6 ) ] } ] )
 
 def main():
     plt = plots.plt()
@@ -300,7 +544,7 @@ def main():
     plot_thermo()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

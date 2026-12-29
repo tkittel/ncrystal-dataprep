@@ -108,13 +108,14 @@ off-diagonal uij of O gives deviations of 17.
 
 | | old file | phonondb curve | phonopy | MP | measured |
 | --- | --- | --- | --- | --- | --- |
-| msd Mg at 293K [Aa^2] | 0.00574 | 0.00536 | 0.00525 | | 0.00563 (Fujino), 0.00671 (Takeuchi) |
-| msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00469 |
-| msd O at 293K [Aa^2] | 0.00563 | 0.00530 | 0.00519 | | 0.00530, 0.00662 |
+| msd Mg at 293K [Aa^2] | 0.00574 | 0.00536 | 0.00525 | | 0.00563 (Fujino), 0.00677 (Takeuchi) |
+| msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00472 |
+| msd O at 293K [Aa^2] | 0.00563 | 0.00530 | 0.00519 | | 0.00530, 0.00659 |
 | mean energy Mg, Si, O [meV] | 38.8, 70.4, 60.1 | 39.6, 71.7, 61.0 | | | |
 | S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (R&H) |
 
-The measured values are the means of Ueq over all atoms of an element.
+The measured values are the means of Ueq over all atoms of an element
+(Takeuchi: from the anisotropic displacements).
 The phonopy column uses the 9x13x17 mesh and is about 1.7% low: converged
 values (meshes 8x13x17 and 10x17x21 agree) are 0.00534, 0.00365 and
 0.00528 Aa^2.
@@ -131,8 +132,9 @@ at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
 against the JANAF entropy from 200 to 800K and give 11% too much heat
 capacity at 100K. The current phonondb curves are closer (1% and 6%).
 The difference is small, and the msd of the file agrees best with Fujino
-et al., so the curves are kept. `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`
-has the phonondb curves instead, for comparison.
+et al., so the curves are kept.
+`output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat` has the phonondb
+curves instead, for comparison.
 
 ## Validation
 
@@ -140,8 +142,17 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (to 600K: from there Cv is
+below Cp, and the two sets of curves differ by at most 0.3% up to 1000K)
+and entropy (to 2100K) against NIST-JANAF, of the msd of each element
+(Ueq averaged over its sites by multiplicity) against Fujino et al. 1981
+and Takeuchi et al. 1984 (single crystals, X-rays, room temperature), and
+of the phonon spectra, with the phonondb variant
+(`output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat`) as an extra data
+file, and the summary of `results/summary.md`. The publication of
+Takeuchi et al. is on crystallography at high temperatures, but only its
+COD entry at 298K is in `input/`.
 
 ## Open issues
 

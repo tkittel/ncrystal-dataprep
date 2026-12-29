@@ -25,8 +25,10 @@
 # Writes Mg2SiO4_sg62_MagnesiumSilicate.ncmat: structure of Fujino et al.
 # (1981, COD 9016385, single crystal X-ray) converted from Pbnm to Pnma, VDOS
 # curves of the earlier file, and shapes of the displacements (uij) from
-# phonondb (scripts/phonons.py). Also output/ with the VDOS curves of
-# phonondb instead, for comparisons only.
+# phonondb (scripts/phonons.py). Also
+# output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat with the VDOS curves
+# of the later phonondb entry instead, a candidate shown on the validation
+# page.
 
 import json
 
@@ -36,6 +38,7 @@ from phonons import cell, sites, spacegroup
 from ncdataprep import matutils, phonons
 
 fn = 'Mg2SiO4_sg62_MagnesiumSilicate.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
@@ -86,6 +89,22 @@ compatible = ( 'https://www.crystallography.net/cod/9015658.html',
                'https://www.crystallography.net/cod/9013093.html',
                'https://www.materialsproject.org/materials/mp-2895' )
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2895 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell.
+"""
+
+def phonondb_header( text ):
+    start = text.index( 'The VDOS curves were calculated' )
+    refs = text.index( 'References:' )
+    oclimax = text.index( ' [3]:' )
+    end = text.index( '\n\n', oclimax )
+    return ( text[:start] + vdos_phonondb.lstrip( '\n' ) + '\n'
+             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
+
 def uij( site ):
     # Rounded to 4 digits, with the zeros of the site symmetry exact.
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -116,14 +135,13 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header( text ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Mg', 'Si', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

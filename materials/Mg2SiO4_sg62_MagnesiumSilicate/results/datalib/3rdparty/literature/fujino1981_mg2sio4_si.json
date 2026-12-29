@@ -1,0 +1,19 @@
+{
+ "id": "fujino1981_mg2sio4_si",
+ "reference": {
+  "authors": ["K.Fujino", "S.Sasaki", "Y.Takeuchi", "R.Sadanaga"],
+  "title": "X-ray determination of electron distributions in forsterite, fayalite and tephroite",
+  "publication": "Acta Crystallographica B37 (1981) 513-518",
+  "year": 1981,
+  "doi": "10.1107/S0567740881003506"
+ },
+ "origin": "Mean squared displacement (Ueq) of Si, in Mg2SiO4 from X-ray diffraction on a single crystal of synthetic forsterite at room temperature (not stated in the CIF file, taken as 293 K), the Ueq of the sites as given in COD entry 9016385 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00385]
+  }
+ ]
+}
