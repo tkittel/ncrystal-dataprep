@@ -1,0 +1,80 @@
+{
+ "Al4C3_sg166_AluminiumCarbide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1540874.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "von Stackelberg and Schnorrenberg 1934, cited by the data file",
+  "origin": "Crystallography Open Database entry 1540874",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1540874.html"
+ },
+ "cod_2310414.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Jeffrey and Wu 1966 (R3m, rhombohedral axes), compared",
+  "origin": "Crystallography Open Database entry 2310414",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2310414.html"
+ },
+ "furukawa1965_appendix.csv": {
+  "doi": "10.6028/jres.069a.045",
+  "note": "values transcribed from the text and tables",
+  "origin": "G. T. Furukawa, T. B. Douglas, W. G. Saba and A. C. Victor, J. Res. Natl. Bur. Stand. 69A (1965) 423",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.6028/jres.069a.045"
+ },
+ "furukawa1965_table3.csv": {
+  "doi": "10.6028/jres.069a.045",
+  "note": "values transcribed from the text and tables",
+  "origin": "G. T. Furukawa, T. B. Douglas, W. G. Saba and A. C. Victor, J. Res. Natl. Bur. Stand. 69A (1965) 423",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.6028/jres.069a.045"
+ },
+ "gesing1995.csv": {
+  "doi": "10.1515/znb-1995-0206",
+  "note": "values transcribed from the text and tables",
+  "origin": "T. M. Gesing and W. Jeitschko, Z. Naturforsch. B 50 (1995) 196",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1515/znb-1995-0206"
+ },
+ "janaf_C-139.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline Al4C3, per mol of Al4C3",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/C-139.txt"
+ },
+ "mp-1591.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT, compared",
+  "origin": "Materials Project entry mp-1591",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1591"
+ },
+ "mp-1591_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-1591",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1591"
+ },
+ "phonondb_mp-1591_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-1591",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c"
+ }
+}

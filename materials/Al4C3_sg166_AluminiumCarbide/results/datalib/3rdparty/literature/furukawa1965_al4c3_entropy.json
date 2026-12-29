@@ -1,0 +1,19 @@
+{
+ "id": "furukawa1965_al4c3_entropy",
+ "reference": {
+  "authors": ["G.T.Furukawa", "T.B.Douglas", "W.G.Saba", "A.C.Victor"],
+  "title": "Heat capacity and enthalpy measurements on aluminum carbide (Al4C3) from 15 to 1173 K. Thermodynamic properties from 0 to 2000 K",
+  "publication": "Journal of Research of the National Bureau of Standards A 69 (1965) 423-438",
+  "year": 1965,
+  "doi": "10.6028/jres.069a.045"
+ },
+ "origin": "Entropy of Al4C3 per mol of Al4C3, from the smoothed heat capacities of the adiabatic calorimetry (with a Debye extrapolation below 18 K), from 20 to 400 K, Appendix of the publication (values in joules). The sample (ALCOA, from aluminium powder and lampblack heated to 1800 C) had 94.8 wt% Al4C3, 1.0 wt% free Al, 1.0 wt% free C, 1.3 wt% AlN, 2.2 wt% Al2O3 and 0.06 wt% Fe: the authors corrected the values for these impurities and for the helium exchange gas.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0, 155.0, 160.0, 165.0, 170.0, 175.0, 180.0, 185.0, 190.0, 195.0, 200.0, 205.0, 210.0, 215.0, 220.0, 225.0, 230.0, 235.0, 240.0, 245.0, 250.0, 255.0, 260.0, 265.0, 270.0, 273.15, 275.0, 280.0, 285.0, 290.0, 295.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 373.15, 380.0, 390.0, 400.0],
+   "s_J_per_K_mol": [0.054, 0.114, 0.218, 0.382, 0.624, 0.96, 1.401, 1.953, 2.621, 3.405, 4.302, 5.31, 6.42, 7.627, 8.923, 10.3, 11.75, 13.268, 14.847, 16.483, 18.17, 19.905, 21.683, 23.5, 25.352, 27.236, 29.147, 31.083, 33.04, 35.017, 37.01, 39.017, 41.037, 43.067, 45.105, 47.15, 49.201, 51.255, 53.311, 55.368, 57.425, 59.481, 61.535, 63.586, 65.632, 67.675, 69.713, 71.745, 73.77, 75.789, 77.801, 79.064, 79.805, 81.8, 83.787, 85.765, 87.733, 88.969, 89.693, 93.584, 97.437, 101.25, 105.02, 108.74, 112.42, 116.05, 117.18, 119.63, 123.16, 126.65]
+  }
+ ]
+}

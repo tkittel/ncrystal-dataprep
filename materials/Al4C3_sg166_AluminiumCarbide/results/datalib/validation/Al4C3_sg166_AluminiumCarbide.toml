@@ -1,0 +1,84 @@
+summary = """
+Aluminium carbide (trigonal, SG-166), stable up to its peritectic decomposition at about 2425K. The structure is the single crystal X-ray refinement of Gesing and Jeitschko (1995), with their lattice parameters from powder data. The VDOS curves and the shapes of the anisotropic displacements are those of the PBEsol phonon calculation of phonondb (mp-1591, with Born charges), as calculated. The Al site at z=0.294 is the most anisotropic, with its smallest displacements along c.
+
+The harmonic heat capacity is within 1.1% of the calorimetry of Furukawa et al. (1965) from 200 to 300K, but 7.4% above it at 50K and 3.7% at 100K, and the entropy at 298.15K is 1.8% too high: the low energy phonons are slightly too soft. The phonons of the Materials Project (same functional) are softer still at low energies. The X-ray displacements of Gesing and Jeitschko agree for C, but are 60% larger for Al, which the heat capacity rules out. No measured cross sections of Al4C3 were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Al4C3_sg166_AluminiumCarbide.ncmat against the heat
+# capacity and entropy of Furukawa et al. 1965 and the displacements of
+# Gesing and Jeitschko 1995.
+
+[[datafile]]
+file = "Al4C3_sg166_AluminiumCarbide_mp.ncmat"
+label = "Materials Project phonons (PBEsol)"
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-1591 in the Materials Project (PBEsol, pheasy, no Born charges): an independent fit of the forces of a supercell of the same size. Its harmonic Cv is +12.5%, +10.2% and +4.1% above the measured Cp at 30, 50 and 100 K (Al4C3_sg166_AluminiumCarbide.ncmat: +9.6%, +7.4% and +3.7%), its harmonic entropy at 298.15 K 90.77 J/(K mol Al4C3) (Al4C3_sg166_AluminiumCarbide.ncmat: 90.58, measured 88.969), its mean squared displacements at 293 K 0.00439 (Al) and 0.00429 Aa^2 (C) (Al4C3_sg166_AluminiumCarbide.ncmat: 0.00435 and 0.00425 Aa^2)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Observed heat capacity of Furukawa et al. 1965 (adiabatic calorimetry, 18.4 to 376.4 K, Table 3), on a sample of 94.8 wt% Al4C3, corrected by the authors for its free Al (1.0 wt%), free C (1.0 wt%), AlN (1.3 wt%) and Al2O3 (2.2 wt%). NIST-JANAF C-139 is based on it. The harmonic Cv of Al4C3_sg166_AluminiumCarbide.ncmat is +9.6%, +7.4%, +3.7%, +1.1% and -0.3% from the smoothed Cp of the same publication at 30, 50, 100, 200 and 298.15 K. A harmonic Cv can not exceed Cp: the phonons of the calculation are slightly too soft at low energies. At 400 K Cp exceeds the harmonic Cv by 1.4%, through thermal expansion and anharmonicity, more than the curves of the Materials Project differ from those of the data file, so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "furukawa1965_al4c3"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_c139_al4c3"
+divide_by = 7
+gamma = [0, 0]
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of Furukawa et al. 1965 from 20 to 400 K (smoothed values of their Appendix, from their heat capacities, with a Debye extrapolation below 18 K), and NIST-JANAF C-139, based on the same measurements and drop calorimetry up to 1173 K. At 298.15 K the measured value is 88.969 J/(K mol Al4C3), the harmonic one of Al4C3_sg166_AluminiumCarbide.ncmat 90.58 (+1.8%), consistent with the slightly too high heat capacity at low temperatures."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "furukawa1965_al4c3_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_c139_al4c3_entropy"
+divide_by = 7
+gamma = [0, 0]
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of Al"
+cfg = [""]
+comment = "Equivalent isotropic displacement of Al (the mean of its two sites, Al1 and Al2, both 6c) from the single crystal X-ray refinement of Gesing and Jeitschko 1995 (MoKa, R = 0.033), temperature not stated (room temperature assumed), Ueq = 0.0070(4) Aa^2, against 0.0044 Aa^2 from the VDOS curves of Al4C3_sg166_AluminiumCarbide.ncmat at 293 K. Displacements this large would need much softer Al modes, while the heat capacity shows that those of the calculation are, if anything, too soft: the refined values of Al are probably raised by systematic errors, as are often those of X-ray refinements."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "gesing1995_al4c3_al"
+element = "Al"
+
+[[plot]]
+kind = "msd"
+title = "displacements of C"
+cfg = [""]
+comment = "Equivalent isotropic displacement of C (the mean of C1 (3a) and C2 (6c), weighted by their multiplicity) from the single crystal X-ray refinement of Gesing and Jeitschko 1995 (MoKa, R = 0.033), temperature not stated (room temperature assumed), Ueq = 0.0042(6) Aa^2, against 0.0043 Aa^2 from the VDOS curves of Al4C3_sg166_AluminiumCarbide.ncmat at 293 K. The two sites differ much (Beq 0.54(9) and 0.23(6) Aa^2), while the phonon calculation gives similar values for them."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "gesing1995_al4c3_c"
+element = "C"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Al4C3 was found."

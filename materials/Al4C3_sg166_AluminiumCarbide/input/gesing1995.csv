@@ -1,0 +1,15 @@
+# T. M. Gesing and W. Jeitschko, Z. Naturforsch. B 50 (1995) 196.
+# Lattice parameters (pm) of Al4C3 from Guinier powder data with
+# alpha-quartz as internal standard (p. 196): a = 333.5(1), c = 2496.7(3).
+# Table I (p. 197): V = 0.2405 nm^3, Z = 3, calculated density 2.98 g/cm3.
+# No temperature is given (room temperature).
+# Table II (p. 198): positions and displacement parameters of Al4C3 in
+# R-3m (hexagonal setting), single crystal X-ray data (MoKa, R = 0.033).
+# B in Aa^2 (B x 100 in nm^2 in the table), anisotropic for Al (B22 = B11,
+# B12 = B11/2, B13 = B23 = 0), isotropic or equivalent isotropic Beq.
+# Uncertainties of the last digits in a separate column (empty: none).
+site,wyckoff,x,y,z,z_err,B11,B11_err,B33,B33_err,Beq,Beq_err
+Al1,6c,0,0,0.29422,6,0.55,3,0.48,5,0.52,4
+Al2,6c,0,0,0.12967,7,0.40,4,0.94,5,0.58,4
+C1,3a,0,0,0,,,,,,0.54,9
+C2,6c,0,0,0.2168,2,,,,,0.23,6

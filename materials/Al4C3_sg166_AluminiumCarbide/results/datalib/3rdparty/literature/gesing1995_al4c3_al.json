@@ -1,0 +1,20 @@
+{
+ "id": "gesing1995_al4c3_al",
+ "reference": {
+  "authors": ["T.M.Gesing", "W.Jeitschko"],
+  "title": "The Crystal Structure and Chemical Properties of U2Al3C4 and Structure Refinement of Al4C3",
+  "publication": "Zeitschrift fur Naturforschung B 50 (1995) 196-200",
+  "year": 1995,
+  "doi": "10.1515/znb-1995-0206"
+ },
+ "origin": "Mean squared displacement of Al in Al4C3 (Ueq = B/(8 pi^2)), from the mean of the Beq of its two sites (Al1 and Al2, both 6c), each the equivalent of its anisotropic B, Table II of the publication, refined from single crystal X-ray data (MoKa, four-circle diffractometer, empirical absorption and isotropic secondary extinction corrections, R = 0.033 for 135 structure factors). The temperature is not stated (taken as 293 K).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00697],
+   "msd_err_AA2": [0.00036]
+  }
+ ]
+}
