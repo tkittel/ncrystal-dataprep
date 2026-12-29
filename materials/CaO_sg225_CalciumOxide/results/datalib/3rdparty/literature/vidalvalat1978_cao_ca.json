@@ -1,0 +1,20 @@
+{
+ "id": "vidalvalat1978_cao_ca",
+ "reference": {
+  "authors": ["G.Vidal-Valat", "J.P.Vidal", "K.Kurki-Suonio"],
+  "title": "X-ray study of the atomic charge densities in MgO, CaO, SrO and BaO",
+  "publication": "Acta Crystallographica A34 (1978) 594-602",
+  "year": 1978,
+  "doi": "10.1107/S0567739478001254"
+ },
+ "origin": "Debye-Waller factor B of Ca in CaO at 293 K (B+ of Table 2 of the publication), Fourier-refined from X-ray diffraction (Mo Ka) on a single crystal, data corrected for thermal diffuse scattering and anomalous dispersion, extinction negligible.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.35],
+   "b_err_AA2": [0.01]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "gmelin1969_cao",
+ "reference": {
+  "authors": ["E.Gmelin"],
+  "title": "Thermal properties of alcaline-earth-oxides. I. Specific heat measurements",
+  "publication": "Zeitschrift fuer Naturforschung A 24 (1969) 1794-1800",
+  "year": 1969,
+  "doi": "10.1515/zna-1969-1120"
+ },
+ "origin": "Heat capacity Cp of CaO (sintered powder, adiabatic calorimetry) from 4 to 300 K, per mol of CaO, smoothed values of the heat capacity table of the publication (p. 1799, printed with the caption of Table 5, which is interchanged with that of Table 4), converted from mJ/(K mol). Total uncertainty of the smoothed curve below 0.8% (Table 2). The value printed at 50 K (263 mJ/(K mol), between 1354 at 40 K and 4720 at 60 K) is a misprint and is left out, and the row of 6 K, printed twice, is given once.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 300.0],
+   "cp_J_per_K_mol": [0.001121, 0.002191, 0.003805, 0.00595, 0.0088852, 0.01321, 0.01855, 0.06382, 0.1505, 0.3005, 0.552, 1.354, 4.72, 7.09, 9.61, 12.02, 14.7, 17.2, 19.58, 21.82, 24.07, 26.05, 27.83, 29.54, 31.0, 32.43, 33.61, 34.8, 35.81, 36.79, 37.72, 38.59, 39.39, 40.08, 40.8, 41.5, 42.21]
+  }
+ ]
+}

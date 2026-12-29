@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ca027_cao",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ca-027 (calcium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity of crystalline CaO per mol of CaO, from 100 to 1500 K, from table Ca-027 of NIST-JANAF (below 300 K from the calorimetry of Gmelin 1969, melting point 3200 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+   "cp_J_per_K_mol": [14.715, 33.677, 42.12, 42.242, 46.626, 48.982, 50.48, 51.555, 52.4, 53.112, 53.735, 54.3, 54.831, 55.329, 55.81, 56.275]
+  }
+ ]
+}

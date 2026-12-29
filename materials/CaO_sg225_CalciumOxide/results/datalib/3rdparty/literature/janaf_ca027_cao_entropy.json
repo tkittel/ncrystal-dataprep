@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ca027_cao_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ca-027 (calcium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline CaO per mol of CaO, from 100 to 1500 K, from table Ca-027 of NIST-JANAF (below 300 K from the calorimetry of Gmelin 1969, melting point 3200 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+   "s_J_per_K_mol": [6.222, 23.041, 38.212, 38.473, 51.3, 61.98, 71.052, 78.917, 85.858, 92.072, 97.7, 102.849, 107.596, 112.005, 116.123, 119.989]
+  }
+ ]
+}

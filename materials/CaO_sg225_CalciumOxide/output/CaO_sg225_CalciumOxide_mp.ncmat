@@ -1,0 +1,107 @@
+NCMAT v8
+#
+# Calcium oxide (CaO, lime, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 3200K.
+#
+# Structure converted from:
+#
+#    "Structural and electrical properties of calcium and strontium hydrides"
+#    Verbraeken, M. C., Suard, E. and Irvine, J. T. S.
+#    [Journal of Materials Chemistry 19, 2766-2770, 2009]
+#    DOI: https://dx.doi.org/10.1039/b820173k
+#    Crystallography Open Database entry 7200686
+#    https://www.crystallography.net/cod/7200686.html
+#
+# CaO was refined there as a secondary phase of a CaD2 sample (neutron powder
+# diffraction at 298K). Its lattice parameter agrees within 0.01% with that of
+# the NBS powder pattern at 27C (a=4.8105Aa, H. E. Swanson and E. Tatge, NBS
+# Circular 539, vol. I, 1953).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008605.html
+#    https://www.crystallography.net/cod/1000044.html
+#    https://www.crystallography.net/cod/1011094.html
+#    https://www.crystallography.net/cod/1011095.html
+#    https://www.crystallography.net/cod/1011327.html
+#    https://www.crystallography.net/cod/9006694.html
+#    https://www.crystallography.net/cod/9006712.html
+#    https://www.crystallography.net/cod/9006731.html
+#    https://www.materialsproject.org/materials/mp-2605
+#
+# The VDOS curves were calculated with Phonopy [1] from the force constants of
+# mp-2605 of the Materials Project [2] (pheasy), which have no non-analytic
+# term (no Born charges), so the longitudinal optical modes near Gamma are too
+# low. Their harmonic heat capacity differs from the measured one [3] by
+# -17.5% at 20K, +11.0% at 60K, +10.4% at 100K and +4.1% at 200K, and their
+# entropy from that of NIST-JANAF [4] by +5.5% at 298.15K. Their mean squared
+# displacements at 293K are 0.0050 (Ca) and 0.0060Aa^2 (O).
+#
+# X-ray diffraction on a single crystal at 293K, corrected for thermal diffuse
+# scattering, gives mean squared displacements of 0.0044 (Ca) and 0.0056Aa^2
+# (O) [5].
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Materials Project, phonons of CaO (mp-2605):
+#       https://www.materialsproject.org/materials/mp-2605
+#  [3]: Gmelin, E., "Thermal properties of alcaline-earth-oxides. I.
+#       Specific heat measurements", Z. Naturforsch. A 24 (1969) 1794,
+#       https://doi.org/10.1515/zna-1969-1120
+#  [4]: NIST-JANAF Thermochemical Tables, table Ca-027 (calcium oxide),
+#       https://doi.org/10.18434/T42S31
+#  [5]: Vidal-Valat, G., Vidal, J.-P. and Kurki-Suonio, K., "X-ray study of
+#       the atomic charge densities in MgO, CaO, SrO and BaO", Acta Cryst. A
+#       34 (1978) 594, https://doi.org/10.1107/S0567739478001254
+#
+@CELL
+  cubic 4.81072
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ca 0 0 0
+  O 1/2 1/2 1/2
+@DYNINFO
+  element Ca
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0685
+  vdos_density .0012237 .0018589 .0027513 .0037338 .0049443 .0063431 .0078653
+     .0097335 .011618 .013975 .016362 .019199 .022289 .02563 .029528 .033506
+     .038226 .043119 .048581 .054667 .061005 .068351 .075988 .0845 .093927 .10386
+     .11518 .12735 .14068 .15579 .17224 .1908 .21201 .23575 .26333 .29594 .33439
+     .3816 .44206 .52506 .66627 .81941 .83877 .84646 .86834 .91925 1 .89088 .72196
+     .63405 .57558 .53116 .4947 .4634 .4349 .40626 .37934 .36582 .3515 .33095
+     .30164 .2563 .19637 .17224 .20419 .29952 .41978 .59255 .95678 .98899 .69186
+     .59905 .48926 .40971 .35243 .28282 .16057 .12959 .16945 .1546 .12558 .10739
+     .092204 .07864 .066004 .054415 .044047 .033161 .018907 .0081384 .0087285
+     .010314 .010754 .010366 .010351 .010975 .011398 .012347 .013091 .014161
+     .015142 .016282 .017475 .018682 .020008 .021321 .0227 .024185 .025617 .02738
+     .028918 .030973 .033002 .035269 .038054 .041687 .04756 .050331 .050146
+     .049934 .049801 .049708 .047719 .038783 .031702 .026876 .022832 .01912
+     .015434 .011405 .0059414 .00071082 4.6765e-06 0
+@DYNINFO
+  element O
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0685
+  vdos_density .0002237 .00033827 .00049773 .00067116 .00088181 .0011219
+     .0013772 .0016871 .0019884 .0023625 .0027269 .0031531 .0036013 .0040686
+     .0046069 .0051206 .005725 .0063135 .0069504 .0076301 .0082854 .0090325
+     .0097428 .010502 .011292 .012039 .01286 .01365 .014421 .015248 .016007
+     .016773 .017557 .018249 .018941 .019614 .020178 .020692 .021151 .021445
+     .021549 .021427 .021335 .021562 .022431 .02504 .029351 .025211 .019614
+     .016761 .014917 .013576 .012566 .011813 .011268 .010919 .010765 .010772
+     .010925 .011243 .011745 .012443 .013344 .01447 .018573 .040521 .069565 .12799
+     .32254 .56889 .594 .66136 .79486 .99816 1 .76975 .45383 .33454 .3338 .2793
+     .21078 .15119 .096938 .056185 .028102 .023282 .037618 .054819 .069688 .081751
+     .0921 .10043 .10178 .098469 .097673 .09804 .097918 .098102 .097673 .097306
+     .096509 .095836 .09504 .094182 .093509 .092774 .092162 .091733 .091304
+     .091366 .091243 .091855 .092407 .089957 .085977 .086222 .091427 .092039
+     .088426 .085181 .082425 .079976 .075077 .060196 .048549 .040551 .033925
+     .027973 .022254 .016228 .0083588 .00099449 6.5279e-06 0

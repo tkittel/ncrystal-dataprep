@@ -1,0 +1,16 @@
+# D. H. Saunderson and G. E. Peckham, J. Phys. C 4 (1971) 2009, Table 3
+# (p. 2013): force constants (1e3 dyn/cm) and polarisabilities (1e-24
+# cm^3) of the shell models I and II of CaO, and of MgO (from Sangster et
+# al. 1970). A, B: nearest neighbours. B_nc: the non-central part of B
+# (B + 2B' + 1.166 Z^2, text p. 2015). A1, B1 (A', B'): second neighbour
+# anions. k1, k2: core-shell springs of cation and anion (printed
+# infinity written inf). Y1, Y2: shell charges (e). alpha1, alpha2:
+# polarisabilities of cation and anion. Errors (d...) as printed, empty
+# where none is printed. Model I: rigid Ca, D' = B', fitted to the elastic
+# and dielectric constants and the infrared frequency. Model II: both
+# ions polarisable, fitted to the neutron data (without the 8 points
+# below 5 THz), the elastic and the dielectric constants. Z = 2 in both.
+model,A,dA,B,dB,B_nc,dB_nc,A1,dA1,B1,dB1,k1,dk1,k2,dk2,Y1,dY1,Y2,dY2,alpha1,dalpha1,alpha2,dalpha2
+I,145.0,,-22.2,,1.96,,-11.2,,2.23,,inf,,522.0,,0,,-3.00,,0,,2.89,
+II,146.5,0.3,-18.7,0.1,6.6,0.2,-8.94,0.17,2.89,0.10,42200,15000,559,8,-7.60,0.80,-2.91,0.01,0.32,0.18,2.51,0.05
+MgO,180.8,,-21.8,,10.25,,-8.38,,1.59,,inf,,942.0,,0,,-3.04,,0,,1.73,

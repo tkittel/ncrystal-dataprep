@@ -1,0 +1,64 @@
+{
+ "id": "saunderson1971_cao_sound",
+ "reference": {
+  "authors": ["D.H.Saunderson", "G.E.Peckham"],
+  "title": "The lattice dynamics of calcium oxide",
+  "publication": "Journal of Physics C 4 (1971) 2009-2016",
+  "year": 1971,
+  "doi": "10.1088/0022-3719/4/14/016"
+ },
+ "origin": "Sound velocities of CaO at room temperature (taken as 293 K) from the elastic constants of Hite and Kearney (1967) given in Table 2 of the publication (C11 = 2.03, C12 = 0.61, C44 = 0.76 x 1e12 dyn/cm^2), as v = sqrt(C/rho) with the density 3.346 g/cm^3 of a = 4.81072 Aa, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 7790,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 4766,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 7885,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 4607,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 4766,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 7916,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 4661,
+   "method": "elastic constants"
+  }
+ ]
+}

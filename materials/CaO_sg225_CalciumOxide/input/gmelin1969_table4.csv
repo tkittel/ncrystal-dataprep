@@ -1,0 +1,50 @@
+# E. Gmelin, Z. Naturforsch. A 24 (1969) 1794, heat capacity table (p.
+# 1799; the text calls it Table 4, the captions of Tables 4 and 5 are
+# interchanged on the page): smoothed heat capacity Cp of CaO (column
+# headed "~ CaO") in mJ/(mol K), adiabatic calorimetry on a sintered powder
+# (0.7896 mol, impurities below 300 ppm), total uncertainty of the smoothed
+# curve below 0.8% (Table 2). T = 6 is printed on two rows (same CaO
+# value). The value printed at 50 K, 263, breaks the trend (1354 at 40 K,
+# 4720 at 60 K) and is a misprint: it is kept here as printed and left
+# out (flag misprint). The value at 8 K is printed with five digits
+# (8.8852), its neighbours with four: kept as printed (flag digits).
+T_K,Cp_mJ_per_K_mol,flag
+4,1.121,
+5,2.191,
+6,3.805,
+6,3.805,
+7,5.950,
+8,8.8852,digits
+9,13.21,
+10,18.55,
+15,63.82,
+20,150.5,
+25,300.5,
+30,552.0,
+40,1354,
+50,263,misprint
+60,4720,
+70,7090,
+80,9610,
+90,12020,
+100,14700,
+110,17200,
+120,19580,
+130,21820,
+140,24070,
+150,26050,
+160,27830,
+170,29540,
+180,31000,
+190,32430,
+200,33610,
+210,34800,
+220,35810,
+230,36790,
+240,37720,
+250,38590,
+260,39390,
+270,40080,
+280,40800,
+290,41500,
+300,42210,

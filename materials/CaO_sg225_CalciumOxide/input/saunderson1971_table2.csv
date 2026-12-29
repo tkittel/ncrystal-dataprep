@@ -1,0 +1,11 @@
+# D. H. Saunderson and G. E. Peckham, J. Phys. C 4 (1971) 2009, Table 2
+# (p. 2012): macroscopic parameters of CaO used in their fits. Elastic
+# constants in 1e12 dyn/cm^2 (100 GPa) from Hite and Kearney (1967),
+# static and high frequency dielectric constants from Jacobson and Nixon
+# (1968).
+quantity,value,error,source
+C11,2.03,0.01,Hite and Kearney 1967
+C12,0.61,0.01,Hite and Kearney 1967
+C44,0.76,0.01,Hite and Kearney 1967
+eps0,11.1,0.3,Jacobson and Nixon 1968
+eps_inf,3.33,0.10,Jacobson and Nixon 1968

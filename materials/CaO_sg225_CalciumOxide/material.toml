@@ -1,0 +1,3 @@
+stdlib = [ "CaO_sg225_CalciumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]
