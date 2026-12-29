@@ -1,0 +1,84 @@
+summary = """
+Lutetium oxyorthosilicate (LSO), the monoclinic form grown as scintillator crystals, stable up to its melting point at 2323K. The structure is the single crystal neutron refinement of Gustafsson et al. (2001) at 293K. The VDOS curves and the shapes of the anisotropic displacements come from the PBEsol phonons of phonondb (mp-16969), calculated with phonopy.
+
+At 293K the mean squared displacements are within 8% (Lu), 1% (Si) and 1% (O) of the Ueq of the neutron refinement, while the X-ray refinement of Cong et al. (2009) gives 26% to 43% larger values. No heat capacity below room temperature was found. The 1/v absorption misses the resonance of Lu-176 at 0.14eV, where the measured total cross section of Lu is 355 barn.
+"""
+summary_ncrystal = "4.4.7"
+
+[[plot]]
+kind = "msd"
+title = "mean squared displacements"
+cfg = [""]
+comment = "Ueq of single crystal refinements at 293 K, the mean over the sites of each element: neutron diffraction (Gustafsson et al. 2001) and X-ray diffraction (Cong et al. 2009, on request). The mean squared displacements of Lu2SiO5_sg15.ncmat differ from the neutron values by -8% for Lu (0.00481 against 0.00525 +- 0.0005 Aa^2), +1% for Si and -1% for O, each within the uncertainty of the refinement. The X-ray values are 38% (Lu), 43% (Si) and 26% (O) above the neutron values."
+xmin = 10
+xmax = 1500
+
+[[plot.data]]
+literature = "gustafsson2001_lu2sio5_lu"
+element = "Lu"
+note = "neutron"
+
+[[plot.data]]
+literature = "gustafsson2001_lu2sio5_si"
+element = "Si"
+note = "neutron"
+
+[[plot.data]]
+literature = "gustafsson2001_lu2sio5_o"
+element = "O"
+note = "neutron"
+
+[[plot.data]]
+literature = "cong2009_lu2sio5_lu"
+element = "Lu"
+note = "X-ray"
+extra = true
+
+[[plot.data]]
+literature = "cong2009_lu2sio5_si"
+element = "Si"
+note = "X-ray"
+extra = true
+
+[[plot.data]]
+literature = "cong2009_lu2sio5_o"
+element = "O"
+note = "X-ray"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Lu"
+cfg = [""]
+comment = "Anisotropic displacements of the two Lu sites from single crystal neutron diffraction at 293 K (Gustafsson et al. 2001). The curves have the shapes of the PBEsol phonons of phonondb (mp-16969), scaled to the mean squared displacement of the phonon spectrum of Lu. At 293 K they differ from the measured values of sites Lu1 and Lu2 by +55% and +67% (U11), -17% and -10% (U22) and -29% and -26% (U33). The stated uncertainties of the refinement (0.0004 to 0.0005 Aa^2) are likely too small, as its goodness of fit is 2.91. The Bragg cross sections with the measured uij instead differ by 0.14% on average (0.5 to 7 Aa)."
+xmin = 10
+xmax = 1500
+max_shown = 12
+max_shown_reason = "A curve and a measured value for each of the three diagonal components of the uij of the two Lu sites."
+
+[[plot.data]]
+literature = "gustafsson2001_lu2sio5_lu1_uij"
+note = "site Lu1"
+
+[[plot.data]]
+literature = "gustafsson2001_lu2sio5_lu2_uij"
+note = "site Lu2"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity from 293 to 673 K"
+cfg = [""]
+comment = "Differential scanning calorimetry of a single crystal (Cong et al. 2009), as the fit of the publication. The harmonic Cv of Lu2SiO5_sg15.ncmat is 5% above it at 293 K and 2% at 373 K, which a measured Cp can not be, and 1% below at 673 K. The calorimetry is low by at least that much near room temperature. No heat capacity of Lu2SiO5 below room temperature was found."
+xmin = 280
+xmax = 700
+
+[[plot.data]]
+literature = "cong2009_lu2sio5_cp"
+divide_by = 8
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Lu2SiO5 was found."

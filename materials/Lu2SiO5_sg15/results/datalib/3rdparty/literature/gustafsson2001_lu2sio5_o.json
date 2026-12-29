@@ -1,0 +1,20 @@
+{
+ "id": "gustafsson2001_lu2sio5_o",
+ "reference": {
+  "authors": ["T.Gustafsson", "M.Klintenberg", "S.E.Derenzo", "M.J.Weber", "J.O.Thomas"],
+  "title": "Lu2SiO5 by single-crystal X-ray and neutron diffraction",
+  "publication": "Acta Crystallographica Section C 57 (2001) 668-669",
+  "year": 2001,
+  "doi": "10.1107/S0108270101005352"
+ },
+ "origin": "Equivalent isotropic displacement Ueq of O in Lu2SiO5 from single crystal neutron diffraction at 293 K (Studsvik R2 reactor, 1.207 Aa, anisotropic extinction correction, R(F) = 0.035), as deposited in COD 2012009: the mean of the values of its sites (of the sites Lu1, Lu2, Si, O1 to O5, all of multiplicity 8: 0.0093, 0.0075, 0.0078, 0.0082, 0.0063 Aa^2), with the mean of their standard uncertainties.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293],
+   "msd_AA2": [0.00782],
+   "msd_err_AA2": [0.0006]
+  }
+ ]
+}

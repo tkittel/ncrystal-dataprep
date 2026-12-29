@@ -1,0 +1,19 @@
+{
+ "id": "cong2009_lu2sio5_cp",
+ "reference": {
+  "authors": ["H.Cong", "H.Zhang", "J.Wang", "W.Yu", "J.Fan", "X.Cheng", "S.Sun", "J.Zhang", "Q.Lu", "C.Jiang", "R.I.Boughton"],
+  "title": "Structural and thermal properties of the monoclinic Lu2SiO5 single crystal: evaluation as a new laser matrix",
+  "publication": "Journal of Applied Crystallography 42 (2009) 284-294",
+  "year": 2009,
+  "doi": "10.1107/S0021889809004269"
+ },
+ "origin": "Heat capacity of a Lu2SiO5 single crystal (100.96 mg) measured by differential scanning calorimetry (Netzsch DSC 204 F1, 5 K/min, N2) from 293.15 to 673.15 K, as the fit of Eq. 16 of the publication, Cp = 160.39 + 4.938e-2 T - 3.3145e6 / T^2 J/(K mol), evaluated every 20 K (the text gives 137.46 J/(K mol) at 293.15 K, 139.54 at 303.15 K and 184.87 at 673.15 K, within 0.9% of the fit).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [293.15, 313.15, 333.15, 353.15, 373.15, 393.15, 413.15, 433.15, 453.15, 473.15, 493.15, 513.15, 533.15, 553.15, 573.15, 593.15, 613.15, 633.15, 653.15, 673.15],
+   "cp_J_per_K_mol": [136.3, 142.05, 146.98, 151.25, 155.01, 158.36, 161.37, 164.11, 166.63, 168.95, 171.11, 173.14, 175.06, 176.87, 178.6, 180.26, 181.85, 183.39, 184.87, 186.32]
+  }
+ ]
+}

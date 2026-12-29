@@ -1,0 +1,39 @@
+{
+ "id": "gustafsson2001_lu2sio5_lu2_uij",
+ "reference": {
+  "authors": ["T.Gustafsson", "M.Klintenberg", "S.E.Derenzo", "M.J.Weber", "J.O.Thomas"],
+  "title": "Lu2SiO5 by single-crystal X-ray and neutron diffraction",
+  "publication": "Acta Crystallographica Section C 57 (2001) 668-669",
+  "year": 2001,
+  "doi": "10.1107/S0108270101005352"
+ },
+ "origin": "Anisotropic displacements (U11, U22, U33) of site Lu2 of Lu2SiO5 from single crystal neutron diffraction at 293 K (Studsvik R2 reactor, 1.207 Aa, anisotropic extinction correction, R(F) = 0.035), as deposited in COD 2012009.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Lu",
+   "position": [0.14093, 0.37735, 0.83638],
+   "component": "U11",
+   "temperatures_K": [293],
+   "uij_AA2": [0.0025],
+   "uij_err_AA2": [0.0005]
+  },
+  {
+   "site": "Lu",
+   "position": [0.14093, 0.37735, 0.83638],
+   "component": "U22",
+   "temperatures_K": [293],
+   "uij_AA2": [0.0066],
+   "uij_err_AA2": [0.0004]
+  },
+  {
+   "site": "Lu",
+   "position": [0.14093, 0.37735, 0.83638],
+   "component": "U33",
+   "temperatures_K": [293],
+   "uij_AA2": [0.0057],
+   "uij_err_AA2": [0.0005]
+  }
+ ]
+}

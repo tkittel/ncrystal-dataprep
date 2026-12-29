@@ -1,0 +1,3 @@
+stdlib = [ "Lu2SiO5_sg15.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
