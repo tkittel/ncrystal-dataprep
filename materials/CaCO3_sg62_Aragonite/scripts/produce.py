@@ -26,7 +26,8 @@
 # VDOS curves of the earlier file, and shapes of the displacements (uij)
 # from the force constants of the Materials Project (scripts/phonons.py).
 # Also output/ with the proposed dynamics: the VDOS curves of the same, and
-# (for comparisons only) those of phonondb.
+# output/CaCO3_sg62_Aragonite_phonondb.ncmat with those of phonondb, a
+# candidate shown on the validation page.
 
 import json
 
@@ -36,6 +37,7 @@ from phonons import cell, element, sites, spacegroup
 from ncdataprep import compare, matutils, phonons
 
 fn = 'CaCO3_sg62_Aragonite.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 # Cp and S, J/(K mol CaCO3), of Robie and Hemingway (1995), p. 267:
 rh_T = [ 298.15, 300, 400, 500, 600, 700, 800, 900, 1000 ]
 rh_cp = [ 82.31, 82.55, 92.67, 99.80, 105.76, 111.17, 116.28, 121.22,
@@ -137,6 +139,27 @@ References:
  [5]: Materials Project, phonons of mp-4626,
       https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
 
+dyn_phonondb = """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-4626 in the later version of phonondb [2], made at its
+relaxed cell, leaving out its imaginary modes ({nim} on a mesh of
+{mesh}, the lowest at {fmin:.2f}THz). The mean squared displacements at 293K
+are {mca}Aa^2 (Ca), {mc}Aa^2 (C) and {mo}Aa^2 (O), while the structure
+reference gives 0.008Aa^2, 0.008Aa^2 and 0.012Aa^2. The heat capacity at
+30K is {c30} above the measured one [6] (too many modes below 5meV), and
+the measured entropy [4] implies phonon energies {sd} higher than those of
+the curves at 298K.
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for CaCO3 (mp-4626):
+    https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937""" \
+    + refs + """
+ [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
+      https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
+
 compatible = ( 'https://www.crystallography.net/cod/4001361.html',
                'https://www.crystallography.net/cod/4001363.html',
                'https://www.crystallography.net/cod/5000085.html',
@@ -211,11 +234,15 @@ def main():
             mca = d['Ca'], mc = d['C'], mo = d['O'], sd = d['sd'],
             c30 = d['c30'] ) ) ) )
         matutils.write_ncmat( comp, fn, where = where )
-    comp = with_calc( 'phonondb' )( composer(
-        'As output/CaCO3_sg62_Aragonite.ncmat, with the VDOS curves of\n'
-        'phonondb (mp-4626, PBEsol) instead.' ) )
-    matutils.write_ncmat( comp, fn.replace( '.ncmat', '_phonondb.ncmat' ),
-                          where = 'output' )
+    add = with_calc( 'phonondb' )
+    d = dynamics( add( composer( '' ) ) )
+    p = phonopy_results( 'phonondb' )
+    comp = add( composer( text( dyn_phonondb.format(
+        mca = d['Ca'], mc = d['C'], mo = d['O'], sd = d['sd'],
+        c30 = d['c30'], nim = p['n_imaginary'],
+        mesh = 'x'.join( str( n ) for n in p['mesh'] ),
+        fmin = p['min_frequency_THz'] ) ) ) )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

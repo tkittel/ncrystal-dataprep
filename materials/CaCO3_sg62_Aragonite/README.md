@@ -159,9 +159,19 @@ and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the heat capacity of
-Robie and Hemingway (298-1000K) and of Staveley and Linford (30-290K),
-and the Materials Project VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`), for the proposed file
+(`output/CaCO3_sg62_Aragonite.ncmat`) as the data file of the material:
+plots of the heat capacity (to 300K: from there Cp exceeds Cv by more than
+the candidates differ) and entropy (to 1000K) against Staveley and Linford
+(30-290K) and Robie and Hemingway (298.15-1000K), of the msd of each
+element against the Ueq of Antao and Hassan 2009, Dal Negro and Ungaretti
+1971 and de Villiers 1971 (room temperature), and of the phonon spectra,
+with the phonondb variant (`output/CaCO3_sg62_Aragonite_phonondb.ncmat`)
+as an extra data file, and the summary of `results/summary.md`. Pokroy et
+al. 2007 (COD 4001361 and 4001363) are left out of the msd plots: a study
+of biogenic aragonite, whose COD entries do not say which sample they
+are. The msd plot of this README still shows them.
 
 ## Open issues
 

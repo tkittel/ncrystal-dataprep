@@ -27,13 +27,17 @@
 # Robie and Hemingway (1995) and, below 300K, Staveley and Linford (1969),
 # msd against the measured displacements, and
 # total cross sections of the old, new and proposed file. Also a check of
-# the uij orientation with independent structure factors, and the
-# validation data for ncrystal-datalib.
+# the uij orientation with independent structure factors, and the files
+# for ncrystal-datalib: validation plots (for the proposed data file), the
+# measured heat capacity, entropy and displacements, and the phonondb
+# variant.
+
+import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
@@ -52,15 +56,47 @@ cifs = ( ( 'COD 9013799 (Antao 2009)', 'cod_9013799.cif' ),
          ( 'mp-4626 (relaxed)', 'mp-4626.cif' ) )
 ref_index = 3
 bonds = ( ( 'Ca', 'O', 9 ), ( 'C', 'O', 3 ) )
-# Ueq (Aa^2) of the CIF files (O: mean over the sites):
-measured = ( ( 'Antao 2009', 293, { 'Ca' : 0.008, 'C' : 0.008,
-                                    'O' : 0.0123 } ),
-             ( 'Dal Negro 1971', 293, { 'Ca' : 0.0085, 'C' : 0.0102,
-                                        'O' : 0.0153 } ),
-             ( 'de Villiers 1971', 293, { 'Ca' : 0.0083, 'C' : 0.0070,
-                                          'O' : 0.0113 } ),
-             ( 'Pokroy 2007', 293, { 'Ca' : 0.00903, 'C' : 0.0066,
-                                     'O' : 0.0110 } ) )
+# X-ray refinements with anisotropic displacements, at room temperature
+# (21C in the publication of de Villiers, not stated for the others, taken
+# as 293K): CIF file and temperature (K). Those of Pokroy et al. 2007 (COD
+# 4001361 and 4001363) are left out: a study of biogenic aragonite, whose
+# COD entries do not say which sample they are.
+refinements = { 'Antao 2009' : ( 'cod_9013799.cif', 293.0 ),
+                'Dal Negro 1971' : ( 'cod_9000229.cif', 293.0 ),
+                'de Villiers 1971' : ( 'cod_5000085.cif', 294.15 ) }
+# Multiplicities of the sites (as in the CIF files):
+multiplicity = { 'Ca' : 4, 'C' : 4, 'O1' : 4, 'O2' : 8 }
+
+def cif_ueq( name ):
+    # {element: Ueq (Aa^2)} of a CIF file in input/, from the anisotropic
+    # displacements (trace/3, orthorhombic cell, the tensors checked to be
+    # positive definite), averaged over the sites of an element by
+    # multiplicity.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    i = lines.index( '_atom_site_aniso_label' )
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( '_atom_site_aniso_' ) )
+        i += 1
+    u = {}
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        r = dict( zip( cols, lines[i].split(), strict = True ) )
+        v = [ float( r[f'U_{c}'] ) for c in ( '11', '22', '33', '12', '13',
+                                              '23' ) ]
+        t = np.array( [ [ v[0], v[3], v[4] ], [ v[3], v[1], v[5] ],
+                        [ v[4], v[5], v[2] ] ] )
+        assert np.linalg.eigvalsh( t ).min() > 0
+        u[r['label']] = sum( v[:3] ) / 3
+        i += 1
+    out = {}
+    for e in elements:
+        lbls = [ lbl for lbl in u if lbl.rstrip( '12' ) == e ]
+        out[e] = ( sum( multiplicity[lbl] * u[lbl] for lbl in lbls )
+                   / sum( multiplicity[lbl] for lbl in lbls ) )
+    return out
+
+measured = tuple( ( lbl, t, cif_ueq( name ) )
+                  for lbl, ( name, t ) in refinements.items() )
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
@@ -72,15 +108,14 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
              ( 'proposed (Materials Project)', out / fn ),
-             ( 'phonondb', out / fn.replace( '.ncmat', '_phonondb.ncmat' ) ) )
+             ( 'phonondb', out / fn_phonondb ) )
 
 def dyn():
     # (label, file) of the VDOS curves compared in the msd and thermo plots.
     out = matutils.subdir( 'output' )
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
              ( NEW, out / fn ),
-             ( ALT1,
-               out / fn.replace( '.ncmat', '_phonondb.ncmat' ) ) )
+             ( ALT1, out / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -279,17 +314,6 @@ def summary():
                    ', msd per axis ' + ' '.join(
                        f'{v["U"]:.5f} {v["name"]}' for v in s['axes'] ) )
 
-def export_vdos():
-    E, ph = read_curves( 'mp' )
-    compare.export_vdos( fn, [ {
-        'label' : 'Materials Project (PBE, pheasy)', 'element' : e,
-        'origin' : ( 'Materials Project (CC BY 4.0), force constants of '
-                     f'mp-{mpid}, https://www.materialsproject.org/materials/'
-                     f'mp-{mpid}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/'
-                     f'{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_thermo():
     T = np.asarray( produce.rh_T )
     dev = compare.plot_thermo( dyn(), T, np.asarray( produce.rh_cp ) / 5,
@@ -314,28 +338,249 @@ def plot_thermo_low():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 30, 50, 70, 100, 150, 200, 290 ) ) )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_cp(
-        'robie1995_aragonite', produce.rh_T,
-        [ round( c / 5, 4 ) for c in produce.rh_cp ],
-        origin = ( 'R. A. Robie and B. S. Hemingway, U.S. Geological Survey '
-                   'Bulletin 2131 (1995), p. 267' ),
-        url = 'https://pubs.usgs.gov/bul/2131/report.pdf',
-        doi = '10.3133/b2131', terms = 'publication-values',
-        note = ( 'Cp of aragonite (CaCO3, orthorhombic, metastable) per mol '
-                 'of atoms (the values per mol of CaCO3 divided by 5)' ) )
-    compare.export_cp(
-        'staveley1969_aragonite', produce.sl_T,
-        [ round( c * produce.cal / 5, 4 ) for c in produce.sl_cp ],
-        origin = ( 'L. A. K. Staveley and R. G. Linford, J. Chem. Thermodyn. '
-                   '1 (1969) 1, Table 2 (smoothed values, adiabatic '
-                   'calorimetry, natural aragonite with 0.13 mol% SrCO3)' ),
-        url = 'https://doi.org/10.1016/0021-9614(69)90031-7',
-        doi = '10.1016/0021-9614(69)90031-7', terms = 'publication-values',
-        note = ( 'Cp of aragonite (CaCO3, orthorhombic, metastable) per mol '
-                 'of atoms (the values in cal/(K mol CaCO3) times 4.184/5)' ) )
-    export_vdos()
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.0f}%' if abs( x ) >= 0.1 else \
+        f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def rel( x, y ):
+    # x against y, as a signed percentage.
+    v = round( 100 * ( x / y - 1 ) )
+    return f'{v:+d}%' if v else '0%'
+
+def thermo_numbers():
+    # Temperatures, and Cv/Cp-1, S/S(measured)-1 and the change of the
+    # phonon energies implied by the entropy (dlnE, positive where the
+    # measured entropy is lower) of the data file and of the phonondb
+    # variant, against Staveley and Linford 1969 (30 to 290 K) and Robie and
+    # Hemingway 1995 (298.15 to 1000 K), per mol of atoms.
+    T = np.array( produce.sl_T + produce.rh_T, dtype = float )
+    cp = np.array( [ produce.cal * c for c in produce.sl_cp ]
+                   + produce.rh_cp ) / 5
+    S = np.array( [ produce.cal * x for x in produce.sl_S ]
+                  + produce.rh_S ) / 5
+    out = []
+    for f in ( files()[2][1], files()[3][1] ):
+        s = compare.entropy_file( f, T )
+        out.append( ( compare.cv_file( f, T ) / cp - 1, s / S - 1,
+                      ( s - S ) / ( 3 * compare.R ) ) )
+    return list( T ), out
+
+def validation():
+    T, ( ( c, sr, s ), ( cpd, srpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 30, 50, 70, 100, 200, 290, 298.15,
+                                       1000 ) }
+    f, fpd = files()[2][1], files()[3][1]
+    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    ue = { lbl : u for lbl, _, u in measured }
+    def vs( mm, e ):
+        return ', '.join( rel( mm[e], u[e] ) for u in ue.values() )
+    def at3( x ):
+        return ', '.join( f'{100 * x[at[t]]:+.0f}%' for t in ( 30, 50, 70 ) )
+    p = produce.phonopy_results( 'phonondb' )
+    reason = (
+        'VDOS from the PBEsol phonon calculation of mp-4626 in phonondb, with'
+        f' {p["n_imaginary"]} imaginary modes (left out, the lowest at'
+        f' {p["min_frequency_THz"]:.2f} THz). Its harmonic heat capacity is'
+        f' {at3( cpd )} from the Cp of Staveley and Linford 1969 at 30, 50'
+        f' and 70 K ({fn}: {at3( c )}), and the entropy of Robie and Hemingway'
+        f' 1995 at 298.15 K implies phonon energies {pct( spd[at[298.15]] )}'
+        f' above its own ({fn}: {pct( s[at[298.15]] )}). Its mean squared'
+        ' displacements at 293 K are ' + ', '.join(
+            f'{mpd[e]:.4f} ({e})' for e in elements ) + ' Aa^2, against '
+        + ', '.join( f'{m[e]:.4f}' for e in elements ) + f' of {fn}.' )
+    cp_comment = (
+        'Staveley and Linford 1969 (adiabatic calorimetry on natural'
+        ' aragonite, smoothed values from 30 to 290 K) and Robie and'
+        ' Hemingway 1995 (an evaluation of calorimetric data, from 298.15 K).'
+        f' The harmonic Cv of {fn} is {at3( c )} from Cp at 30, 50 and 70 K,'
+        f' and {100 * c[at[100]]:+.1f}% and {100 * c[at[200]]:+.1f}% at 100'
+        f' and 200 K, that of phonondb {at3( cpd )} and'
+        f' {100 * cpd[at[100]]:+.1f}%, {100 * cpd[at[200]]:+.1f}%: both have'
+        ' too many modes below about 5 meV. At 298.15 K Cp exceeds the'
+        f' harmonic Cv by {pct( c[at[298.15]] )} ({fn}) and'
+        f' {pct( cpd[at[298.15]] )} (phonondb), by thermal expansion and'
+        ' anharmonicity, more than the two differ, so the plot ends at 300 K.' )
+    s_comment = (
+        'Staveley and Linford 1969 up to 290 K and Robie and Hemingway 1995'
+        ' from 298.15 to 1000 K (aragonite is metastable, and turns into'
+        f' calcite above about 700 K). The entropy of {fn} is'
+        f' {pct( sr[at[30]] )} above the measured one at 30 K and'
+        f' {pct( sr[at[100]] )} at 100 K, that of phonondb'
+        f' {pct( srpd[at[30]] )} and {pct( srpd[at[100]] )}, as they have too'
+        ' many modes below about 5 meV. The entropy implies phonon energies'
+        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
+        f' {pct( s[at[1000]] )} at 1000 K (phonondb'
+        f' {pct( spd[at[298.15]] )} and {100 * spd[at[1000]]:+.1f}%).' )
+    avg = { 'Ca' : '', 'C' : '', 'O' : ', averaged over its sites by'
+            ' multiplicity (4c and 8d)' }
+    msd_comment = { e : (
+        f'Ueq of {e}{avg[e]}, from the anisotropic displacements of three'
+        ' X-ray refinements at room temperature (without uncertainties in the'
+        ' CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K),'
+        ' Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de'
+        ' Villiers 1971 (COD 5000085, 294 K): ' + ', '.join(
+            f'{u[e]:.4f}' for u in ue.values() ) + f' Aa^2. {fn} gives'
+        f' {m[e]:.4f} Aa^2 at 293 K ({vs( m, e )}), phonondb {mpd[e]:.4f}'
+        f' Aa^2 ({vs( mpd, e )}). Pokroy et al. 2007 (COD 4001361 and'
+        ' 4001363) are left out: a study of biogenic aragonite, whose COD'
+        ' entries do not say which sample they are.' ) for e in elements }
+    ids = { 'Antao 2009' : 'antao2009_aragonite',
+            'Dal Negro 1971' : 'dalnegro1971_aragonite',
+            'de Villiers 1971' : 'devilliers1971_aragonite' }
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 1000
+
+''' + ''.join( f'[[plot.data]]\nliterature = "{i}_{e.lower()}"\n'
+                f'element = "{e}"\n\n' for i in ids.values() )
+        for e in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of Staveley and Linford 1969 and Robie and Hemingway 1995, and the
+# displacements of three X-ray refinements.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "staveley1969_aragonite"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1995_aragonite"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "staveley1969_aragonite_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1995_aragonite_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of aragonite was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots (for the proposed data
+    # file, output/CaCO3_sg62_Aragonite.ncmat), the heat capacity and
+    # entropy of Staveley and Linford 1969 and Robie and Hemingway 1995, the
+    # displacements of three refinements, and the data file with the phonon
+    # spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    sref = { 'authors' : [ 'L.A.K.Staveley', 'R.G.Linford' ], 'title' :
+             'The heat capacity and entropy of calcite and aragonite, and'
+             ' their interpretation', 'publication' : 'Journal of Chemical'
+             ' Thermodynamics 1 (1969) 1-11', 'year' : 1969,
+             'doi' : '10.1016/0021-9614(69)90031-7' }
+    sorigin = ( ' of natural aragonite (0.13 mol% SrCO3) per mol of CaCO3,'
+                f' from {produce.sl_T[0]} to {produce.sl_T[-1]} K, the'
+                ' smoothed values of Table 2 of the publication (adiabatic'
+                ' calorimetry from 22 K, so the values at 10 and 20 K are'
+                ' left out), converted from cal to J with 4.184 J/cal.' )
+    compare.export_literature(
+        'staveley1969_aragonite', sref, 'Heat capacity Cp' + sorigin,
+        'heat_capacity', [ { 'temperatures_K' : produce.sl_T,
+                             'cp_J_per_K_mol' : [
+                                 round( produce.cal * x, 3 )
+                                 for x in produce.sl_cp ] } ] )
+    compare.export_literature(
+        'staveley1969_aragonite_entropy', sref, 'Entropy' + sorigin,
+        'entropy', [ { 'temperatures_K' : produce.sl_T,
+                       's_J_per_K_mol' : [ round( produce.cal * x, 3 )
+                                           for x in produce.sl_S ] } ] )
+    rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
+             'Thermodynamic properties of minerals and related substances at'
+             ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
+             ' temperatures', 'publication' : 'U.S. Geological Survey'
+             ' Bulletin 2131 (1995)', 'year' : 1995, 'doi' : '10.3133/b2131' }
+    rorigin = ( ' of aragonite (CaCO3, metastable) per mol of CaCO3, from'
+                f' {produce.rh_T[0]} to {produce.rh_T[-1]} K, from the table of'
+                ' aragonite on p. 267 of the publication. An evaluation of'
+                ' calorimetric data, so shown as calculated.' )
+    compare.export_literature(
+        'robie1995_aragonite', rref, 'Heat capacity Cp' + rorigin,
+        'heat_capacity', [ { 'temperatures_K' : produce.rh_T,
+                             'cp_J_per_K_mol' : produce.rh_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'robie1995_aragonite_entropy', rref, 'Entropy' + rorigin, 'entropy',
+        [ { 'temperatures_K' : produce.rh_T,
+            's_J_per_K_mol' : produce.rh_S } ], calculated = True )
+    refs = {
+        'Antao 2009' : ( 'antao2009_aragonite', {
+            'authors' : [ 'S.M.Antao', 'I.Hassan' ], 'title' : 'The'
+            ' orthorhombic structure of CaCO3, SrCO3, PbCO3 and BaCO3: Linear'
+            ' structural trends', 'publication' : 'The Canadian Mineralogist'
+            ' 47 (2009) 1245-1255', 'year' : 2009,
+            'doi' : '10.3749/canmin.47.5.1245' }, '9013799',
+            ' (not stated in the CIF file, taken as 293 K)' ),
+        'Dal Negro 1971' : ( 'dalnegro1971_aragonite', {
+            'authors' : [ 'A.Dal Negro', 'L.Ungaretti' ], 'title' :
+            'Refinement of the crystal structure of aragonite',
+            'publication' : 'American Mineralogist 56 (1971) 768-772',
+            'year' : 1971,
+            'url' : 'http://www.minsocam.org/ammin/AM56/AM56_768.pdf' },
+            '9000229', ' (not stated in the CIF file, taken as 293 K)' ),
+        'de Villiers 1971' : ( 'devilliers1971_aragonite', {
+            'authors' : [ 'J.P.R.de Villiers' ], 'title' : 'Crystal'
+            ' structures of aragonite, strontianite, and witherite',
+            'publication' : 'American Mineralogist 56 (1971) 758-767',
+            'year' : 1971,
+            'url' : 'http://www.minsocam.org/ammin/AM56/AM56_758.pdf' },
+            '5000085', ' (21 C, as stated in the publication)' ) }
+    what = { 'Ca' : 'Ca', 'C' : 'C', 'O' : 'O, averaged over its sites 4c'
+             ' and 8d by multiplicity' }
+    for lbl, ( ident, r, cod, when ) in refs.items():
+        name, t = refinements[lbl]
+        u = cif_ueq( name )
+        for e in elements:
+            compare.export_literature(
+                f'{ident}_{e.lower()}', r, 'Mean squared displacement (Ueq,'
+                ' the trace over 3 of the anisotropic displacements) of'
+                f' {what[e]}, in aragonite, from an X-ray refinement at room'
+                f' temperature{when}, as given in COD entry {cod} (without'
+                ' uncertainties).',
+                'msd', [ { 'temperatures_K' : [ t ],
+                           'msd_AA2' : [ round( u[e], 5 ) ] } ] )
 
 def main():
     plt = plots.plt()
@@ -348,7 +593,7 @@ def main():
     plot_thermo_low()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

@@ -1,0 +1,19 @@
+{
+ "id": "staveley1969_aragonite_entropy",
+ "reference": {
+  "authors": ["L.A.K.Staveley", "R.G.Linford"],
+  "title": "The heat capacity and entropy of calcite and aragonite, and their interpretation",
+  "publication": "Journal of Chemical Thermodynamics 1 (1969) 1-11",
+  "year": 1969,
+  "doi": "10.1016/0021-9614(69)90031-7"
+ },
+ "origin": "Entropy of natural aragonite (0.13 mol% SrCO3) per mol of CaCO3, from 30 to 290 K, the smoothed values of Table 2 of the publication (adiabatic calorimetry from 22 K, so the values at 10 and 20 K are left out), converted from cal to J with 4.184 J/cal.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290],
+   "s_J_per_K_mol": [0.837, 2.1, 4.213, 6.92, 10.142, 13.686, 17.439, 21.301, 25.217, 29.137, 33.028, 36.869, 40.643, 44.35, 47.97, 51.484, 54.936, 58.304, 61.609, 64.831, 67.99, 71.065, 74.099, 77.09, 80.019, 82.885, 85.709]
+  }
+ ]
+}

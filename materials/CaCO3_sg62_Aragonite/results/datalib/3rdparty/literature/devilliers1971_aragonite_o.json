@@ -1,0 +1,19 @@
+{
+ "id": "devilliers1971_aragonite_o",
+ "reference": {
+  "authors": ["J.P.R.de Villiers"],
+  "title": "Crystal structures of aragonite, strontianite, and witherite",
+  "publication": "American Mineralogist 56 (1971) 758-767",
+  "year": 1971,
+  "url": "http://www.minsocam.org/ammin/AM56/AM56_758.pdf"
+ },
+ "origin": "Mean squared displacement (Ueq, the trace over 3 of the anisotropic displacements) of O, averaged over its sites 4c and 8d by multiplicity, in aragonite, from an X-ray refinement at room temperature (21 C, as stated in the publication), as given in COD entry 5000085 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [294.15],
+   "msd_AA2": [0.01132]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "antao2009_aragonite_ca",
+ "reference": {
+  "authors": ["S.M.Antao", "I.Hassan"],
+  "title": "The orthorhombic structure of CaCO3, SrCO3, PbCO3 and BaCO3: Linear structural trends",
+  "publication": "The Canadian Mineralogist 47 (2009) 1245-1255",
+  "year": 2009,
+  "doi": "10.3749/canmin.47.5.1245"
+ },
+ "origin": "Mean squared displacement (Ueq, the trace over 3 of the anisotropic displacements) of Ca, in aragonite, from an X-ray refinement at room temperature (not stated in the CIF file, taken as 293 K), as given in COD entry 9013799 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00833]
+  }
+ ]
+}
