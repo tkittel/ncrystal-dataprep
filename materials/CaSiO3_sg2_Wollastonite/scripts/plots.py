@@ -27,7 +27,10 @@
 # against measured values, msd against the displacements measured in
 # wollastonite-2M, and total cross sections of the old and new file. Also a
 # check of the uij orientation with independent structure factors, and the
-# validation data for ncrystal-datalib.
+# files for ncrystal-datalib: validation plots, the measured heat capacity
+# and entropy, and the displacements of wollastonite-2M.
+
+import json
 
 import NCrystal as NC
 import numpy as np
@@ -40,6 +43,7 @@ from produce import (
     sites,
     softening,
     thermo_cp,
+    thermo_S,
     thermo_T,
 )
 
@@ -286,29 +290,177 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_cp(
-        'krupka1985_robie1995_CaSiO3', thermo_T,
-        [ round( c / 5, 4 ) for c in thermo_cp ],
-        origin = ( 'K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. '
-                   'Kerrick and J. Ito, Am. Mineral. 70 (1985) 249, Table 13 '
-                   '(up to 380K), and R. A. Robie and B. S. Hemingway, U.S. '
-                   'Geological Survey Bulletin 2131 (1995), p. 342 (from '
-                   '400K)' ),
-        url = 'https://pubs.usgs.gov/bul/2131/report.pdf',
-        doi = '10.3133/b2131', terms = 'publication-values',
-        note = ( 'Cp of wollastonite (CaSiO3, triclinic) per mol of atoms '
-                 '(the values per mol of CaSiO3 divided by 5)' ) )
-    E, g = read_curves( 'vdos_phonondb_2M.txt' )
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol, wollastonite-2M)', 'element' : e,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     'mp-5733 (wollastonite-2M, P2_1/c), https://mdr.nims.go.'
-                     'jp/datasets/11475495-e836-4aea-b16a-8d5295d27347, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : g[e] } for e in elements() ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def rel( x, y ):
+    # x against y, as a signed percentage.
+    v = round( 100 * ( x / y - 1 ) )
+    return f'{v:+d}%' if v else '0%'
+
+def krupka():
+    # Rows of thermo_T, thermo_cp and thermo_S of Krupka et al. 1985 (up to
+    # 380 K) and of Robie and Hemingway 1995 (from 400 K, up to 1398 K, where
+    # wollastonite turns into pseudowollastonite).
+    rows = list( zip( thermo_T, thermo_cp, thermo_S, strict = True ) )
+    return ( [ r for r in rows if r[0] <= 380 ],
+             [ r for r in rows if 380 < r[0] < 1398 ] )
+
+def validation():
+    f = files()[1][1]
+    T = np.asarray( thermo_T, dtype = float )
+    c = compare.cv_file( f, T ) / ( np.asarray( thermo_cp ) / 5 ) - 1
+    s = softening( f )
+    at = { t : thermo_T.index( t ) for t in ( 50, 100, 200, 250, 298.15, 380,
+                                             1000, 1300 ) }
+    near = ( T >= 250 ) & ( T <= 380 )
+    mid = ( T >= 50 ) & ( T <= 1000 )
+    hu = { e : np.mean( v ) for e, v in hesse_ueq().items() }
+    m = msd_at( f, 293 )
+    cp_comment = (
+        'Krupka et al. 1985 (adiabatic calorimetry on wollastonite from'
+        ' Willsboro, New York, smoothed values). The harmonic Cv of'
+        f' {fn} is {pct( c[at[50]] )}, {pct( c[at[100]] )} and'
+        f' {pct( c[at[200]] )} above Cp at 50, 100 and 200 K, and within'
+        f' {pct( abs( c[near] ).max() )} of it from 250 to 380 K, the end of'
+        ' the measurements. At higher temperatures Cp exceeds the harmonic'
+        ' Cv by thermal expansion and anharmonicity (by'
+        f' {pct( c[at[1000]] )} at 1000 K against Robie and Hemingway 1995),'
+        ' so the entropy tests the phonons there.' )
+    s_comment = (
+        'Krupka et al. 1985 up to 380 K, and Robie and Hemingway 1995 (an'
+        ' evaluation of calorimetric data) from 400 to 1300 K. The entropy'
+        ' implies phonon energies within'
+        f' {pct( abs( s[mid] ).max() )} of those of {fn} from 50 to 1000 K'
+        f' ({pct( s[at[298.15]] )} above them at 298.15 K), and'
+        f' {pct( s[at[1300]] )} below at 1300 K, as the phonons soften with'
+        ' thermal expansion.' )
+    hesse = ( 'Hesse 1984 (COD 9011452, X-ray refinement at room'
+              ' temperature, taken as 293 K, uncertainties not in the CIF'
+              ' file) measured wollastonite-2M, a polytype with the same'
+              ' layers as wollastonite-1A, stacked differently. Ueq of' )
+    msd_comment = { e : (
+        f'{hesse} {e} averaged over its sites ({len( hesse_uij[e] )}, all'
+        f' of the same multiplicity): {hu[e]:.4f} Aa^2. {fn} gives'
+        f' {m[e]:.4f} Aa^2 at 293 K ({rel( m[e], hu[e] )}).' )
+        for e in elements() }
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 1400
+
+[[plot.data]]
+literature = "hesse1984_casio3_{e.lower()}"
+element = "{e}"
+
+''' for e in elements() )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of Krupka et al. 1985 and Robie and Hemingway 1995, and the
+# displacements of wollastonite-2M from X-ray diffraction on a single
+# crystal.
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "krupka1985_casio3"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 1400
+
+[[plot.data]]
+literature = "krupka1985_casio3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1995_casio3_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of wollastonite was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the heat capacity and
+    # entropy of Krupka et al. 1985 and Robie and Hemingway 1995, and the
+    # displacements of Hesse 1984.
+    compare.export_validation( fn, validation() )
+    low, high = krupka()
+    kref = { 'authors' : [ 'K.M.Krupka', 'R.A.Robie', 'B.S.Hemingway',
+                           'D.M.Kerrick', 'J.Ito' ], 'title' :
+             'Low-temperature heat capacities and derived thermodynamic'
+             ' properties of anthophyllite, diopside, enstatite, bronzite,'
+             ' and wollastonite', 'publication' : 'American Mineralogist 70'
+             ' (1985) 249-260', 'year' : 1985,
+             'url' : 'http://www.minsocam.org/ammin/AM70/AM70_249.pdf' }
+    korigin = ( ' of wollastonite (CaSiO3, from Willsboro, New York) per mol'
+                f' of CaSiO3, from {low[0][0]:g} to {low[-1][0]:g} K, the'
+                ' smoothed values of Table 13 of the publication (adiabatic'
+                ' calorimetry, the rows below 20 K left out).' )
+    compare.export_literature(
+        'krupka1985_casio3', kref, 'Heat capacity Cp' + korigin,
+        'heat_capacity', [ { 'temperatures_K' : [ r[0] for r in low ],
+                             'cp_J_per_K_mol' : [ r[1] for r in low ] } ] )
+    compare.export_literature(
+        'krupka1985_casio3_entropy', kref, 'Entropy' + korigin, 'entropy',
+        [ { 'temperatures_K' : [ r[0] for r in low ],
+            's_J_per_K_mol' : [ r[2] for r in low ] } ] )
+    rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
+             'Thermodynamic properties of minerals and related substances at'
+             ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
+             ' temperatures', 'publication' : 'U.S. Geological Survey'
+             ' Bulletin 2131 (1995)', 'year' : 1995, 'doi' : '10.3133/b2131' }
+    compare.export_literature(
+        'robie1995_casio3_entropy', rref, 'Entropy of wollastonite (CaSiO3)'
+        f' per mol of CaSiO3, from {high[0][0]:g} to {high[-1][0]:g} K, from'
+        ' the table of wollastonite on p. 342 of the publication (below 1398'
+        ' K, where it turns into pseudowollastonite). An evaluation of'
+        ' calorimetric data, so shown as calculated.', 'entropy',
+        [ { 'temperatures_K' : [ r[0] for r in high ],
+            's_J_per_K_mol' : [ r[2] for r in high ] } ], calculated = True )
+    href = { 'authors' : [ 'K.-F.Hesse' ], 'title' : 'Refinement of the'
+             ' crystal structure of wollastonite-2M (parawollastonite)',
+             'publication' : 'Zeitschrift fur Kristallographie 168 (1984)'
+             ' 93-98', 'year' : 1984,
+             'url' : 'https://www.crystallography.net/cod/9011452.html' }
+    for e, u in hesse_ueq().items():
+        compare.export_literature(
+            f'hesse1984_casio3_{e.lower()}', href, 'Mean squared displacement'
+            f' (Ueq) of {e} in wollastonite-2M (a polytype of CaSiO3 with the'
+            ' same layers as wollastonite-1A, stacked differently), averaged'
+            f' over its {len( u )} sites (all of the same multiplicity), from'
+            ' the anisotropic displacements of the X-ray refinement at room'
+            ' temperature (taken as 293 K), as given in COD entry 9011452'
+            ' (without uncertainties).', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( float( np.mean( u ) ), 5 ) ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -342,7 +494,7 @@ def main():
     plot_thermo( plt )
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

@@ -1,0 +1,19 @@
+{
+ "id": "hesse1984_casio3_o",
+ "reference": {
+  "authors": ["K.-F.Hesse"],
+  "title": "Refinement of the crystal structure of wollastonite-2M (parawollastonite)",
+  "publication": "Zeitschrift fur Kristallographie 168 (1984) 93-98",
+  "year": 1984,
+  "url": "https://www.crystallography.net/cod/9011452.html"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in wollastonite-2M (a polytype of CaSiO3 with the same layers as wollastonite-1A, stacked differently), averaged over its 9 sites (all of the same multiplicity), from the anisotropic displacements of the X-ray refinement at room temperature (taken as 293 K), as given in COD entry 9011452 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00949]
+  }
+ ]
+}

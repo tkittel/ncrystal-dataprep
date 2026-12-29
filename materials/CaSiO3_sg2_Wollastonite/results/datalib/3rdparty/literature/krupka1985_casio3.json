@@ -1,0 +1,19 @@
+{
+ "id": "krupka1985_casio3",
+ "reference": {
+  "authors": ["K.M.Krupka", "R.A.Robie", "B.S.Hemingway", "D.M.Kerrick", "J.Ito"],
+  "title": "Low-temperature heat capacities and derived thermodynamic properties of anthophyllite, diopside, enstatite, bronzite, and wollastonite",
+  "publication": "American Mineralogist 70 (1985) 249-260",
+  "year": 1985,
+  "url": "http://www.minsocam.org/ammin/AM70/AM70_249.pdf"
+ },
+ "origin": "Heat capacity Cp of wollastonite (CaSiO3, from Willsboro, New York) per mol of CaSiO3, from 20 to 380 K, the smoothed values of Table 13 of the publication (adiabatic calorimetry, the rows below 20 K left out).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 250, 298.15, 350, 380],
+   "cp_J_per_K_mol": [0.622, 2.522, 5.713, 9.693, 14.14, 18.78, 23.43, 28.01, 32.44, 40.76, 51.65, 66.26, 77.66, 86.19, 93.49, 97.02]
+  }
+ ]
+}

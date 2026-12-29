@@ -156,15 +156,20 @@ Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca +4.7%, Si
 
 ## Validation
 
-No measured cross sections exist in EXFOR, so there is no validation
-plot definition. Old and new file at 293.15 and 77K:
+No measured cross sections exist in EXFOR. Old and new file at 293.15
+and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the Cp of
-wollastonite of Krupka et al. 1985 and Robie and Hemingway 1995 (id
-`krupka1985_robie1995_CaSiO3`, per mol of atoms) and the VDOS curves of
-phonondb for wollastonite-2M.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against Krupka et al. 1985
+(to 400K, the measurements end at 380K), of the entropy against Krupka et
+al. 1985 and Robie and Hemingway 1995 (to 1300K, below the transition to
+pseudowollastonite), of the msd of each element against the mean Ueq of
+wollastonite-2M of Hesse 1984 (room temperature), and of the phonon
+spectra, and the summary of `results/summary.md`. The phonondb curves of
+wollastonite-2M are not delivered (another polytype, many imaginary
+modes).
 
 ## Open issues
 
