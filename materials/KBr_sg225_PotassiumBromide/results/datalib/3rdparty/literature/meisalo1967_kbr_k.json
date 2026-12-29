@@ -1,0 +1,20 @@
+{
+ "id": "meisalo1967_kbr_k",
+ "reference": {
+  "authors": ["V.Meisalo", "O.Inkinen"],
+  "title": "An X-ray diffraction analysis of potassium bromide",
+  "publication": "Acta Crystallographica 22 (1967) 58-65",
+  "year": 1967,
+  "doi": "10.1107/S0365110X67000118"
+ },
+ "origin": "Isotropic temperature factor B of K in KBr at room temperature (taken as 293 K), from X-ray powder diffraction, corrected for thermal diffuse scattering, as listed in Table 1 of N. M. Butt et al., Acta Crystallographica A32 (1976) 674, https://doi.org/10.1107/S0567739476001435.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.45],
+   "b_err_AA2": [0.15]
+  }
+ ]
+}

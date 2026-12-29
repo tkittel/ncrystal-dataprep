@@ -1,0 +1,20 @@
+{
+ "id": "bacon1973_kbr_br",
+ "reference": {
+  "authors": ["G.E.Bacon", "D.H.Titterton", "C.R.Walker"],
+  "title": "A neutron-diffraction study of potassium bromide",
+  "publication": "Zeitschrift fuer Kristallographie 137 (1973) 240-245",
+  "year": 1973,
+  "doi": "10.1524/zkri.1973.137.16.240"
+ },
+ "origin": "Isotropic temperature factor B of Br in KBr at room temperature (taken as 293 K), from neutron diffraction on a single crystal, corrected for thermal diffuse scattering, as listed in Table 1 of N. M. Butt et al., Acta Crystallographica A32 (1976) 674, https://doi.org/10.1107/S0567739476001435.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.36],
+   "b_err_AA2": [0.05]
+  }
+ ]
+}

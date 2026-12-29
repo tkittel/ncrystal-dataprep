@@ -1,0 +1,20 @@
+{
+ "id": "pryor1966_kbr_k",
+ "reference": {
+  "authors": ["A.W.Pryor"],
+  "title": "Debye-Waller factors in crystals of the sodium chloride structure",
+  "publication": "Acta Crystallographica 20 (1966) 138-140",
+  "year": 1966,
+  "doi": "10.1107/S0365110X66000252"
+ },
+ "origin": "Isotropic temperature factor B of K in KBr at room temperature (taken as 293 K), from neutron powder diffraction, corrected for thermal diffuse scattering, as listed in Table 1 of N. M. Butt et al., Acta Crystallographica A32 (1976) 674, https://doi.org/10.1107/S0567739476001435.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.17],
+   "b_err_AA2": [0.3]
+  }
+ ]
+}

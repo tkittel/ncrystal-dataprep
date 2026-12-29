@@ -1,0 +1,3 @@
+stdlib = [ "KBr_sg225_PotassiumBromide.ncmat" ]
+slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
+quick = [ "produce.py", "plots.py" ]

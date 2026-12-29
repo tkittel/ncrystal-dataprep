@@ -1,0 +1,20 @@
+{
+ "id": "atoji1972_kbr_br",
+ "reference": {
+  "authors": ["M.Atoji"],
+  "title": "Coherent neutron scattering amplitudes of Br and 127I",
+  "publication": "Acta Crystallographica A28 (1972) 663",
+  "year": 1972,
+  "doi": "10.1107/S056773947200169X"
+ },
+ "origin": "Isotropic temperature factor B of Br in KBr at room temperature (taken as 293 K), from neutron powder diffraction, as listed in Table 1 of N. M. Butt et al., Acta Crystallographica A32 (1976) 674, https://doi.org/10.1107/S0567739476001435.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.5],
+   "b_err_AA2": [0.2]
+  }
+ ]
+}

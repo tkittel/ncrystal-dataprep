@@ -1,0 +1,20 @@
+{
+ "id": "berg1957_kbr",
+ "reference": {
+  "authors": ["W.T.Berg", "J.A.Morrison"],
+  "title": "The thermal properties of alkali halide crystals. I. The heat capacity of potassium chloride, potassium bromide, potassium iodide and sodium iodide between 2.8 and 270 K",
+  "publication": "Proceedings of the Royal Society of London A 242 (1957) 467-477",
+  "year": 1957,
+  "doi": "10.1098/rspa.1957.0189"
+ },
+ "origin": "Heat capacity Cp of KBr per mol of KBr from 3 to 270 K, measured by adiabatic calorimetry with two calorimeters, smoothed values of Table 2 of the publication (converted from thermochemical calories, 4.184 J, the extrapolated value at 2.5 K left out), with the accuracy the authors estimate: 2% at 3 K (taken up to 10 K), 0.5% from 10 to 20 K and 0.2% above.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [3.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 270.0],
+   "cp_J_per_K_mol": [0.020251, 0.099161, 0.97027, 3.26352, 6.711136, 10.644096, 14.68584, 22.242144, 28.400992, 33.112176, 39.417464, 43.11612, 45.9194, 47.73944, 48.99464, 49.85236, 50.56364, 51.23308, 51.75608],
+   "cp_err_J_per_K_mol": [0.000405, 0.001983, 0.004851, 0.016318, 0.033556, 0.021288, 0.029372, 0.044484, 0.056802, 0.066224, 0.078835, 0.086232, 0.091839, 0.095479, 0.097989, 0.099705, 0.101127, 0.102466, 0.103512]
+  }
+ ]
+}

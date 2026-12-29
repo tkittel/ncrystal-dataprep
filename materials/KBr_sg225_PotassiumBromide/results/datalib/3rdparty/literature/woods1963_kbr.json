@@ -1,0 +1,129 @@
+{
+ "id": "woods1963_kbr",
+ "reference": {
+  "authors": ["A.D.B.Woods", "B.N.Brockhouse", "R.A.Cowley", "W.Cochran"],
+  "title": "Lattice dynamics of alkali halide crystals. II. Experimental studies of KBr and NaI",
+  "publication": "Physical Review 131 (1963) 1025-1029",
+  "year": 1963,
+  "doi": "10.1103/PhysRev.131.1025"
+ },
+ "origin": "Phonon frequencies of a single crystal of KBr at 90 K measured by coherent inelastic neutron scattering (triple-axis, Chalk River), with their uncertainties, Table III of the publication, along [00z] (Gamma-X), [zz0] (Gamma-K-X) and [zzz] (Gamma-L), with the branch labels as published (along [zz0] the transverse modes polarised along [001]). The table gives the length of the wave vector aq/2pi: xi = aq/2pi along [00z], divided by sqrt(2) along [zz0] and by sqrt(3) along [zzz], with the printed 1.41 taken as X (xi = 1) and 0.87 as L (xi = 0.5). The frequencies at the zone centre (direction Gamma), and those at X, are on more than one branch in the table.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.19, 1.64, 2.12, 2.48, 2.68, 2.58, 2.47, 2.27, 2.15],
+   "frequency_err_THz": [0.05, 0.04, 0.04, 0.05, 0.07, 0.05, 0.04, 0.04, 0.03]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.61, 0.77, 0.9, 1.04, 1.15, 1.21, 1.26, 1.25],
+   "frequency_err_THz": [0.03, 0.02, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [4.77, 4.37, 3.8, 3.8, 4.02],
+   "frequency_err_THz": [0.1, 0.1, 0.08, 0.06, 0.07]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [3.59, 3.66, 3.66, 3.71, 3.72],
+   "frequency_err_THz": [0.05, 0.07, 0.06, 0.05, 0.04]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "xi": [0.1626, 0.3041, 0.4455, 0.5869, 0.7, 0.8415, 1.0],
+   "frequency_THz": [1.13, 1.93, 2.42, 2.63, 2.36, 1.75, 1.25],
+   "frequency_err_THz": [0.04, 0.05, 0.06, 0.06, 0.05, 0.04, 0.02]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA",
+   "xi": [0.2828, 0.4243, 0.5657, 0.7071, 0.8485, 1.0],
+   "frequency_THz": [0.82, 1.26, 1.64, 1.95, 2.09, 2.15],
+   "frequency_err_THz": [0.04, 0.05, 0.06, 0.06, 0.05, 0.03]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-K-X",
+   "branch": "LO",
+   "xi": [0.0283, 0.1697, 0.4525, 0.6859, 1.0],
+   "frequency_THz": [5.01, 4.8, 4.16, 3.8, 3.72],
+   "frequency_err_THz": [0.1, 0.1, 0.2, 0.05, 0.04]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-K-X",
+   "branch": "TO",
+   "xi": [0.2899, 0.7071, 1.0],
+   "frequency_THz": [3.67, 3.86, 4.02],
+   "frequency_err_THz": [0.05, 0.05, 0.07]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.179, 0.2483, 0.3002, 0.358, 0.4503, 0.5],
+   "frequency_THz": [1.4, 1.84, 2.16, 2.48, 2.78, 2.82],
+   "frequency_err_THz": [0.03, 0.03, 0.04, 0.05, 0.04, 0.04]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.179, 0.2194, 0.2425, 0.2714, 0.3002, 0.358, 0.4272, 0.5],
+   "frequency_THz": [0.98, 1.29, 1.33, 1.48, 1.6, 1.82, 2.09, 2.2],
+   "frequency_err_THz": [0.04, 0.04, 0.04, 0.03, 0.04, 0.04, 0.04, 0.03]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.0577, 0.0981, 0.1212, 0.2483, 0.3695, 0.5],
+   "frequency_THz": [4.93, 4.89, 4.85, 4.71, 4.46, 4.34],
+   "frequency_err_THz": [0.08, 0.05, 0.06, 0.08, 0.06, 0.05]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.127, 0.2483, 0.3753, 0.5],
+   "frequency_THz": [3.55, 3.4, 3.23, 3.06],
+   "frequency_err_THz": [0.05, 0.04, 0.07, 0.05]
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [3.6],
+   "frequency_err_THz": [0.03],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 90.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [5.0],
+   "frequency_err_THz": [0.05],
+   "method": "neutron"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Woods, Brockhouse, Cowley and Cochran, Phys. Rev. 131 (1963) 1025.
+# Table II (p. 1027), KBr column: optical frequencies at q=0 (THz, at 90 K
+# from the neutron data) and the dielectric constants they compare with
+# (estimated from Born and Huang, Table XVII, and Roberts 1949).
+# Table IV (p. 1028): frequencies (THz) of nonsymmetric modes of KBr at 90 K
+# at (z,z,1-z) and (z,z,z+0.4) in units of 2pi/a, nu1 to nu4 (empty: not
+# given). Rows: table,quantity or line,z,values...
+table,quantity,z,nu1,err1,nu2,err2,nu3,err3,nu4,err4
+II,nu_LO,,5.00,0.05,,,,,,
+II,nu_TO,,3.60,0.03,,,,,,
+II,nu_LO/nu_TO,,1.39,0.02,,,,,,
+II,eps0,,4.46,0.15,,,,,,
+II,eps_inf,,2.36,0.03,,,,,,
+II,sqrt(eps0/eps_inf),,1.38,0.03,,,,,,
+IV,"(z,z,1-z)",0.1,1.41,0.04,2.20,0.04,,,,
+IV,"(z,z,1-z)",0.2,1.85,0.07,,,3.68,0.07,,
+IV,"(z,z,1-z)",0.3,2.22,0.04,2.42,0.03,3.47,0.05,4.09,0.08
+IV,"(z,z,1-z)",0.4,2.14,0.06,2.64,0.04,3.26,0.06,4.28,0.08
+IV,"(z,z,z+0.4)",0.1,1.14,0.03,2.48,0.04,3.55,0.05,4.14,0.1
+IV,"(z,z,z+0.4)",0.2,1.70,0.05,2.52,0.07,3.43,0.06,4.16,0.08
+IV,"(z,z,z+0.4)",0.3,2.22,0.04,2.42,0.03,3.47,0.05,4.09,0.08
+IV,"(z,z,z+0.4)",0.4,1.86,0.06,2.64,0.04,3.57,0.05,4.16,0.08
+IV,"(z,z,z+0.4)",0.5,1.49,0.06,2.64,0.04,3.73,0.07,4.14,0.06

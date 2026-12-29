@@ -1,0 +1,20 @@
+{
+ "id": "butt1976_kbr",
+ "reference": {
+  "authors": ["N.M.Butt", "N.Ahmed", "M.M.Beg", "M.A.Atta", "J.Aslam", "Q.H.Khan"],
+  "title": "The Debye-Waller factor of KBr by powder elastic neutron diffraction",
+  "publication": "Acta Crystallographica A32 (1976) 674-675",
+  "year": 1976,
+  "doi": "10.1107/S0567739476001435"
+ },
+ "origin": "Debye-Waller factor B of KBr at room temperature (taken as 293 K), the mean of K and Br, from neutron powder diffraction on a triple-axis spectrometer (PINSTECH, 1.07 Aa, 11 reflections up to 620, least squares fit, R = 2.6%), where thermal diffuse scattering is negligible (abstract and text of the publication).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [2.33],
+   "b_err_AA2": [0.09]
+  }
+ ]
+}

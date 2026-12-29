@@ -1,0 +1,75 @@
+NCMAT v8
+#
+# Potassium bromide (KBr, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1007K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008650
+#    https://www.crystallography.net/cod/9008650.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=6.6000Aa at
+# 25C, H. E. Swanson and E. Tatge, NBS Circular 539, vol. I, 1953).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-23251
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-23251 in phonondb [2], with the LO-TO splitting from its
+# Born charges, at its relaxed cell (a=6.5917Aa). Their mean squared
+# displacements at 293K, 0.0300Aa^2 (K) and 0.0296Aa^2 (Br), agree with
+# the Debye-Waller factor measured by neutron powder diffraction at room
+# temperature [3], B=2.33(9)Aa^2 (0.0295(11)Aa^2).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for KBr (mp-23251):
+#     https://mdr.nims.go.jp/datasets/a9c62dd8-dc6f-411b-9f86-352f32b5d1b6
+#  [3]: Butt, N. M., Ahmed, N., Beg, M. M., Atta, M. A., Aslam, J. and Khan,
+#       Q. H., "The Debye-Waller factor of KBr by powder elastic neutron
+#       diffraction", Acta Crystallographica A32 (1976) 674,
+#       https://doi.org/10.1107/S0567739476001435
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 6.6
+@SPACEGROUP
+  225
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  K 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.02025
+  vdos_density .023941 .03085 .038901 .048236 .059062 .071652 .086287 .10353
+     .12406 .14912 .18123 .22879 .29246 .32181 .34094 .36119 .383 .40658 .43304
+     .46231 .49599 .53569 .5838 .64996 .75862 .9587 1 .34675 .3018 .39218 .47634
+     .56776 .75942 .60385 .33725 .12049 .043184 .0064475 .00011989 .0043825
+     .036937 .080192 .11576 .14707 .17578 .2006 .22863 .28893 .35686 .34298 .22241
+     .080914 .1087 .061307 .032883 .026147 .023893 .023757 .024783 .026496 .028609
+     .030946 .033308 .034475 .03336 .030914 .027735 .02409 .020088 .015678 .010317
+     .003075 9.4587e-05 0
+@DYNINFO
+  element K
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.02025
+  vdos_density .011579 .014802 .018494 .022701 .027475 .032889 .039053 .046104
+     .054304 .064015 .076173 .093921 .11714 .1255 .12901 .13207 .13476 .13701
+     .13872 .13974 .1399 .13905 .13656 .13231 .12521 .10906 .08009 .057324 .055732
+     .059731 .065769 .075643 .089392 .059568 .029731 .01359 .0045002 .00042962
+     .0013786 .11191 .48592 .59119 .62954 .67483 .74011 .80212 .78131 .85924 1
+     .99266 .71481 .34072 .65402 .52346 .39576 .35569 .33011 .31134 .29674 .2849
+     .27507 .26663 .25092 .1896 .13668 .10547 .082823 .064871 .049816 .036353
+     .022693 .0065524 .00019914 0

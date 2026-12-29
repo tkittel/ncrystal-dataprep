@@ -1,0 +1,70 @@
+NCMAT v8
+#
+# Potassium bromide (KBr, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1007K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, rocksalt structure"
+#    Wyckoff, R. W. G. (1963)
+#    Crystallography Open Database entry 9008650
+#    https://www.crystallography.net/cod/9008650.html
+#
+# Its lattice parameter is that of the NBS powder pattern (a=6.6000Aa at
+# 25C, H. E. Swanson and E. Tatge, NBS Circular 539, vol. I, 1953).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-23251
+#
+# The VDOS curves were calculated from a shell model of the form of [1], with
+# both ions polarisable and nearest neighbour and Br-Br short range forces,
+# fitted to the phonon frequencies of KBr measured at 90K by inelastic
+# neutron scattering [2] (rms deviation 1.8%) and to the high frequency
+# dielectric constant at 2K, 2.39 [3], at a=6.6Aa, on a mesh of
+# 36^3 wave vectors (Gaussian broadening of 0.3meV). Their mean squared
+# displacements at 293K are 0.0269Aa^2 (K) and 0.0266Aa^2 (Br): at room
+# temperature the phonon frequencies are lower than at 90K.
+#
+# References:
+#  [1]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
+#       "Lattice dynamics of alkali halide crystals. III. Theoretical",
+#       Physical Review 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
+#  [2]: A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran,
+#       "Lattice dynamics of alkali halide crystals. II. Experimental studies
+#       of KBr and NaI", Physical Review 131 (1963) 1025,
+#       https://doi.org/10.1103/PhysRev.131.1025
+#  [3]: R. P. Lowndes and D. H. Martin, "Dielectric dispersion and the
+#       structures of ionic lattices", Proceedings of the Royal Society of
+#       London A 308 (1969) 473, https://doi.org/10.1098/rspa.1969.0021
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 6.6
+@SPACEGROUP
+  225
+@ATOMSITES
+  Br 1/2 1/2 1/2
+  K 0 0 0
+@DYNINFO
+  element Br
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.0215
+  vdos_density .025977 .042001 .063507 .09247 .13249 .19258 .29284 .39231 .44971
+     .50611 .57293 .65771 .78041 1 .91785 .50147 .64876 .76461 .41801 .092838
+     .0086414 .010779 .066403 .14639 .2168 .29958 .38899 .31085 .1634 .085782
+     .043581 .040627 .043386 .043286 .039136 .031885 .019858 .0049573 .00020111 0
+@DYNINFO
+  element K
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.022
+  vdos_density .011333 .018054 .026803 .038141 .053211 .074891 .1099 .14109
+     .15234 .15881 .16306 .16388 .15867 .14017 .094978 .069821 .080541 .080058
+     .037972 .0087929 .0068759 .14771 .50555 .6958 .817 .88363 1 .86721 .74312
+     .64172 .44602 .37615 .29459 .18551 .12062 .079575 .042999 .0099662 .00039208
+     1.4973e-06 0

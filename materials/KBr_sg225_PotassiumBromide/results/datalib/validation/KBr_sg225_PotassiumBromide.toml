@@ -1,0 +1,160 @@
+summary = """
+Potassium bromide (rock salt structure), stable up to the melting point at 1007K. The lattice parameter is that of the NBS powder pattern, a=6.6000Aa at 25C (Swanson and Tatge 1953). Both sites are cubic (isotropic displacements). The VDOS curves were calculated with phonopy from the PBEsol phonon calculation of phonondb (mp-23251), with the LO-TO splitting from its Born charges.
+
+Their mean squared displacements at 293K, 0.0300Aa^2 (K) and 0.0296Aa^2 (Br), agree with the Debye-Waller factor measured by neutron powder diffraction, 0.0295(11)Aa^2 (Butt et al. 1976), and with Bacon et al. (1973) to 1%. The phonon frequencies are 4.9% below those measured at 90K (Woods et al. 1963), so the heat capacity is 15 to 22% above the calorimetry of Berg and Morrison (1957) from 3 to 20K. A shell model fitted to the measured frequencies is within 3% of it up to 100K, but its displacements at 293K are 9 to 10% below Butt et al. No measured total cross sections were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of KBr_sg225_PotassiumBromide.ncmat against the calorimetry of Berg and
+# Morrison and NIST-JANAF, the measured Debye-Waller factors and the phonon
+# frequencies of Woods et al.
+
+[[datafile]]
+file = "KBr_sg225_PotassiumBromide_shellmodel.ncmat"
+label = "shell model (fit at 90 K)"
+reason = "VDOS of a shell model (both ions polarisable, nine parameters) fitted to the phonon frequencies of KBr measured at 90 K by Woods et al. 1963 (rms deviation 1.8%) and to the high frequency dielectric constant at 2 K of Lowndes and Martin 1969. Its harmonic Cv is -0.3%, +1.4%, +2.2%, +0.9% and +0.0% from the Cv of Berg and Morrison 1957 at 5, 10, 20, 50 and 100 K (KBr_sg225_PotassiumBromide.ncmat: +20.6%, +20.6%, +14.6%, +6.3% and +1.7%). At room temperature the frequencies are lower than at 90 K: its mean squared displacements at 293 K are -9.0% (K) and -10.0% (Br) from Butt et al. 1976 (KBr_sg225_PotassiumBromide.ncmat: +1.6% and +0.3%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Calorimetry of Berg and Morrison 1957 (adiabatic, accuracy 2% at 3 K, 0.5% from 10 to 20 K, 0.2% above) and NIST-JANAF table Br-015 (which takes their values below 272 K). Cv of the curves against the measured Cv (Cp less the Cp-Cv of the publication) at 5, 10, 20, 50 and 100 K: KBr_sg225_PotassiumBromide.ncmat +20.6%, +20.6%, +14.6%, +6.3% and +1.7%, shell model -0.3%, +1.4%, +2.2%, +0.9% and +0.0%. The phonon frequencies of phonondb (PBEsol) are 4.9% below those measured at 90 K on average, which raises Cv at low temperatures. The shell model, fitted to the measured frequencies, matches best there. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+xmin = 3
+xmax = 300
+
+[[plot.data]]
+literature = "berg1957_kbr"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "janaf_br015_kbr"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table Br-015 (melting point 1007 K). The entropy implies phonon energies which differ from those of KBr_sg225_PotassiumBromide.ncmat by +5.0%, +3.8% and +1.8% at 100, 200 and 298.15 K, and from those of the shell model by +0.2%, -1.7% and -3.8%, positive where the curves have the lower phonon energies. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_br015_kbr_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of K"
+cfg = [""]
+comment = "Room temperature Debye-Waller factors of K in KBr, shown at 293 K: Butt et al. 1976 (neutron powder diffraction on a triple-axis spectrometer, without thermal diffuse scattering, B = 2.33(9) Aa^2, the mean of K and Br) and Bacon et al. 1973 (single crystal neutron diffraction, corrected for thermal diffuse scattering, B = 2.39(5) Aa^2), and on request the other values of Table 1 of Butt et al. 1976 and the recommended value of Butt et al. 1993. The mean squared displacements at 293 K are +1.6% (KBr_sg225_PotassiumBromide.ncmat) and -9.0% (shell model) from Butt et al. 1976."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1976_kbr"
+element = "K"
+note = "mean of K and Br"
+
+[[plot.data]]
+literature = "bacon1973_kbr_k"
+element = "K"
+
+[[plot.data]]
+literature = "meisalo1967_kbr_k"
+element = "K"
+extra = true
+
+[[plot.data]]
+literature = "pryor1966_kbr_k"
+element = "K"
+extra = true
+
+[[plot.data]]
+literature = "atoji1972_kbr_k"
+element = "K"
+extra = true
+
+[[plot.data]]
+literature = "butt1993_kbr_k"
+element = "K"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of Br"
+cfg = [""]
+comment = "Room temperature Debye-Waller factors of Br in KBr, shown at 293 K: Butt et al. 1976 (neutron powder diffraction on a triple-axis spectrometer, without thermal diffuse scattering, B = 2.33(9) Aa^2, the mean of K and Br) and Bacon et al. 1973 (single crystal neutron diffraction, corrected for thermal diffuse scattering, B = 2.36(5) Aa^2), and on request the other values of Table 1 of Butt et al. 1976 and the recommended value of Butt et al. 1993. The mean squared displacements at 293 K are +0.3% (KBr_sg225_PotassiumBromide.ncmat) and -10.0% (shell model) from Butt et al. 1976."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "butt1976_kbr"
+element = "Br"
+note = "mean of K and Br"
+
+[[plot.data]]
+literature = "bacon1973_kbr_br"
+element = "Br"
+
+[[plot.data]]
+literature = "meisalo1967_kbr_br"
+element = "Br"
+extra = true
+
+[[plot.data]]
+literature = "pryor1966_kbr_br"
+element = "Br"
+extra = true
+
+[[plot.data]]
+literature = "atoji1972_kbr_br"
+element = "Br"
+extra = true
+
+[[plot.data]]
+literature = "butt1993_kbr_br"
+element = "Br"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Phonon frequencies of KBr measured at 90 K by inelastic neutron scattering on a single crystal (Woods et al. 1963, Table III, with the branch labels as published, the transverse branches along [zz0] polarised along [001]) and the transverse optic frequency at 2 and 290 K from infrared transmission (Lowndes and Martin 1969), against the branches of phonondb mp-23251 (PBEsol, with the LO-TO splitting, at its relaxed cell a = 6.5917 Aa), from which the VDOS of KBr_sg225_PotassiumBromide.ncmat was calculated, and of the shell model fitted to the measured frequencies. Over all measured modes the frequencies of phonondb are off by -4.9% on average (rms 5.3%, at most -10.5%), those of the shell model by +0.2% on average (rms 1.8%, at most +7.3%). The transverse optic frequency changes by -7.3% from 2 to 290 K: phonondb is closer to room temperature. Without the LO-TO splitting (on request) the LO mode of phonondb at the zone centre is -32.9% off."
+
+[[plot.data]]
+literature = "woods1963_kbr"
+
+[[plot.data]]
+literature = "lowndes1969_kbr"
+
+[[plot.data]]
+literature = "togo_phonondb_mp23251_kbr"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_cfg = ""
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O)."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_shellmodel_kbr"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_datafile = "KBr_sg225_PotassiumBromide_shellmodel.ncmat"
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O)."
+
+[[plot.data]]
+literature = "togo_phonondb_mp23251_kbr_nonac"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+branch_reason = "Each mode is named by its polarisation, which is pure along these directions: along the wave vector (L) or across it (T, where along [zz0] T is polarised along [001], as measured, and T2 along [1-10]), the lower of each pair acoustic (A), the higher optic (O)."
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of KBr was found. The measured phonon frequencies are in the plot of the phonon dispersion."

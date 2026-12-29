@@ -1,0 +1,148 @@
+{
+ "KBr_sg225_PotassiumBromide.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "berg1957_table2.csv": {
+  "doi": "10.1098/rspa.1957.0189",
+  "note": "values transcribed from the table",
+  "origin": "W. T. Berg and J. A. Morrison, Proc. R. Soc. Lond. A 242 (1957) 467",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1098/rspa.1957.0189"
+ },
+ "butt1976_table1.csv": {
+  "doi": "10.1107/S0567739476001435",
+  "note": "values transcribed from the table",
+  "origin": "N. M. Butt, N. Ahmed, M. M. Beg, M. A. Atta, J. Aslam and Q. H. Khan, Acta Cryst. A32 (1976) 674",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567739476001435"
+ },
+ "butt1993_table1_kbr.csv": {
+  "doi": "10.1107/S0108767392006974",
+  "note": "values transcribed from the table",
+  "origin": "N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0108767392006974"
+ },
+ "cod_1010046.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ott 1926, a=6.585 (in kX units)",
+  "origin": "Crystallography Open Database entry 1010046",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1010046.html"
+ },
+ "cod_9008650.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, cited by the data file, a=6.600",
+  "origin": "Crystallography Open Database entry 9008650",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008650.html"
+ },
+ "cod_9009734.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ahtee 1969, a=6.5847",
+  "origin": "Crystallography Open Database entry 9009734",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9009734.html"
+ },
+ "exfor_11443003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "total cross section of potassium metal, to check the K data of NCrystal",
+  "origin": "EXFOR subentry 11443003",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/114/11443.json"
+ },
+ "exfor_21376002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "total cross section of bromine, to check the Br data of NCrystal",
+  "origin": "EXFOR subentry 21376002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/213/21376.json"
+ },
+ "exfor_21842019.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "total cross section of bromine, to check the Br data of NCrystal",
+  "origin": "EXFOR subentry 21842019",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/218/21842.json"
+ },
+ "janaf_Br-015.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline KBr, per mol of KBr",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Br-015.txt"
+ },
+ "lowndes1969_kbr.csv": {
+  "doi": "10.1098/rspa.1969.0021",
+  "note": "values transcribed from the table",
+  "origin": "R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1098/rspa.1969.0021"
+ },
+ "mp-23251.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT structure, listed as compatible",
+  "origin": "Materials Project entry mp-23251",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23251"
+ },
+ "mp-23251_phonon_dos.json": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "phonon DOS, compared",
+  "origin": "Materials Project phonons of mp-23251",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23251"
+ },
+ "phonondb_2018_materials-id-23251-kbr-fm-3m-225.tar.lzma": {
+  "licence_stated_at": "https://github.com/WMD-group/phonondb",
+  "note": "source of the VDOS curves of NCrystal 4.4.6, compared with the NIMS entry",
+  "origin": "phonondb (A. Togo), version 2018-04-17, as archived by the WMD group (Imperial College London)",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://raw.githubusercontent.com/WMD-group/phonondb/HEAD/phonon_db_tarred/materials-id-23251-kbr-fm-3m-225.tar.lzma"
+ },
+ "phonondb_mp-23251_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/a9c62dd8-dc6f-411b-9f86-352f32b5d1b6",
+  "note": "VDOS of the candidate",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23251",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/a9c62dd8-dc6f-411b-9f86-352f32b5d1b6"
+ },
+ "woods1963_table3.csv": {
+  "doi": "10.1103/PhysRev.131.1025",
+  "note": "values transcribed from the table",
+  "origin": "A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran, Phys. Rev. 131 (1963) 1025",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRev.131.1025"
+ },
+ "woods1963_tables2-4.csv": {
+  "doi": "10.1103/PhysRev.131.1025",
+  "note": "values transcribed from the table",
+  "origin": "A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran, Phys. Rev. 131 (1963) 1025",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRev.131.1025"
+ }
+}

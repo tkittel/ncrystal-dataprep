@@ -1,0 +1,14 @@
+# Butt, Ahmed, Beg, Atta, Aslam and Khan, Acta Cryst. A32 (1976) 674, Table 1
+# (p. 675): room temperature B values (Aa^2) of KBr. P: powder, S: single
+# crystal. tds: 1 if marked as corrected for thermal diffuse scattering.
+# Empty: no uncertainty given. The table gives Reid and Smith as 1973, the
+# text and the reference list 1970. The text quotes 2.37(5) Aa^2 for Bacon et
+# al. 1973. The present work gives one value for both elements.
+reference,B_K,err_K,B_Br,err_Br,method,tds
+Pryor 1966,2.17,0.3,2.67,0.3,neutron (P),1
+Pryor 1966,2.21,,2.49,,calculated from 400 K dispersion relations,0
+Meisalo and Inkinen 1967,2.45,0.15,2.23,0.15,X-ray (P),1
+Atoji 1972,2.6,0.2,2.5,0.2,neutron (P),0
+Bacon et al. 1973,2.39,0.05,2.36,0.05,neutron (S),1
+Reid and Smith 1970,2.26,,2.46,,calculated on shell model,0
+present work,2.33,0.09,2.33,0.09,neutron (P),0
