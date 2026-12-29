@@ -24,13 +24,16 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file, of phonondb and of the shell model of Dolling et al.
-# 1968), msd, heat capacity and entropy against NIST-JANAF, total cross
+# 1968), msd against the B of Howard and Khadake 1974, heat capacity and
+# entropy against NIST-JANAF, total cross
 # sections of the old and new file, and against the transmission measurements
 # in EXFOR. Also phonon frequencies at the symmetry points against the
 # measured ones, and the files for ncrystal-datalib: validation plots, the
-# data of NIST-JANAF, Havens and Rainwater 1946 and Dolling et al. 1968, the
-# branches of the shell model and of phonondb, and the two variants.
+# data of NIST-JANAF, Havens and Rainwater 1946, Dolling et al. 1968 and
+# Howard and Khadake 1974, the branches of the shell model and of phonondb,
+# and the two variants.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -63,6 +66,36 @@ measured = { 'Gamma (LO)' : { 'LO' : ( 19.7, 0.25 ), 'TO' : ( 9.15, 0.12 ) },
              'L' : { 'LO' : ( 18.9, 0.30 ), 'LA' : ( 11.60, 0.12 ),
                      'TO' : ( 9.00, 0.15 ), 'TA' : ( 6.20, 0.06 ) } }
 
+def value( text ):
+    # A number as printed, with its esd in the last digits in brackets, as
+    # (value, esd or None), e.g. '1.011(6)' -> (1.011, 0.006).
+    v, _, e = text.partition( '(' )
+    if not e:
+        return float( v ), None
+    d = len( v.split( '.' )[1] ) if '.' in v else 0
+    return float( v ), int( e.rstrip( ')' ) ) / 10**d
+
+# B = 8 pi^2 <u^2>:
+B2MSD = 1 / ( 8 * np.pi**2 )
+
+def howard():
+    # {element: (B, esd)} in Aa^2 of Howard and Khadake 1974 (X-ray, room
+    # temperature), with the scattering factors of International Tables,
+    # preferred by the authors.
+    f = matutils.subdir( 'input' ) / 'howard1974_text.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader(
+            line for line in fh if not line.startswith( '#' ) ) )
+    out = {}
+    for r, key in zip( rows, ( 'International Tables 1968',
+                               'Cromer and Waber 1965' ), strict = True ):
+        assert r['scattering_factors'] == key
+        out[key] = { e : value( r[f'B_{e}'] ) for e in elements }
+    return out
+
+def howard_best():
+    return howard()['International Tables 1968']
+
 def vdos_files():
     # The VDOS candidates, with the structure of the new file.
     out = matutils.subdir( 'output' )
@@ -70,7 +103,7 @@ def vdos_files():
                matutils.subdir( 'results' ) / fn ),
              ( compare.candidate( 'phonondb (PBEsol, current)' ),
                out / fn_phonondb ),
-             ( compare.proposed( 'shell model II, Dolling et al. 1968' ),
+             ( compare.candidate( 'shell model II, Dolling et al. 1968' ),
                out / fn_dolling ) )
 
 def read_curves( key = 'phonondb' ):
@@ -134,7 +167,11 @@ def plot_msd():
     sm = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
                      .read_text() )['msd']
     i = sm['temperatures'].index( 300 )
-    review.plot_msd( vdos_files(), elements, [], calculated = [
+    hk = howard_best()
+    review.plot_msd( vdos_files(), elements, [
+        ( compare.measured( 'Howard and Khadake 1974 (X-ray, B/(8 pi^2))' ),
+          293, { e : hk[e][0] * B2MSD for e in elements } ) ],
+                     calculated = [
         ( 'shell model II, directly from its modes (300K)', 300,
           { el : sm[el][i] for el in elements } ) ], tmax = 1100 )
 
@@ -355,9 +392,30 @@ def validation( b ):
     msd = { k : msd_at( f, 293 ) for k, ( _, f ) in zip(
         ( 'f', 'p', 's' ), files()[1:], strict = True ) }
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    rel1 = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
     lo = { k : max( max( br ) for br in b[k]['Gamma-X']['branches'] )
            for k in b }
     e_file = compare.full_vdos( files()[1][1], 'Li' )[0]
+    hk = howard_best()
+    def msd_comment( el ):
+        b, eb = hk[el]
+        u, eu = b * B2MSD, eb * B2MSD
+        bcw = howard()['Cromer and Waber 1965'][el][0]
+        return (
+            f'Howard and Khadake 1974 (X-ray diffraction on a sphere cut from'
+            ' a single crystal, nearly free of extinction, temperature not'
+            ' stated, taken as room temperature, 293 K): B of'
+            f' {el} {b:.3f}({1e3 * eb:.0f}) Aa^2, with the scattering factors'
+            ' of Li+ and F- of International Tables (1968), which fit best'
+            f' (those of Cromer and Waber give {bcw:.2f} Aa^2,'
+            f' {rel1( bcw, b )}, with a poorer fit), or a mean squared'
+            ' displacement B/(8 pi^2) of'
+            f' {u:.5f}({1e5 * eu:.0f}) Aa^2. At 293 K {fn} gives'
+            f' {msd["f"][el]:.5f} Aa^2 ({rel1( msd["f"][el], u )}), phonondb'
+            f' {msd["p"][el]:.5f} Aa^2 ({rel1( msd["p"][el], u )}) and the'
+            f' shell model of Dolling et al. {msd["s"][el]:.5f} Aa^2'
+            f' ({rel1( msd["s"][el], u )}). No correction for thermal diffuse'
+            ' scattering was made, which would raise the B refined.' )
     reason_pdb = (
         'VDOS from the later version of the PBEsol phonon calculation of'
         ' phonondb (mp-1138, with Born charges) from which the curves of'
@@ -441,10 +499,24 @@ def validation( b ):
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
         f' is {msd2:.2f} THz, and the curves were checked by eye.' )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 1100
+
+[[plot.data]]
+literature = "howard1974_lif_{el.lower()}"
+element = "{el}"
+
+''' for el in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF, a total cross section from transmissions, and the measured
-# phonon frequencies.
+# of NIST-JANAF, a total cross section from transmissions, the measured
+# phonon frequencies and displacements.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -517,7 +589,7 @@ line = true
 line_reason = {q( line_reason )}
 vdos_of_datafile = "{fn_phonondb}"
 
-[[plot]]
+{plots_msd}[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
@@ -625,6 +697,23 @@ def datalib():
         ' mass of natural Li, which raises the frequencies by at most'
         ' 0.5%)' + along, 'dispersion', bands_series( b['dolling'] ),
         calculated = True )
+    hk = howard_best()
+    for el in elements:
+        compare.export_literature(
+            f'howard1974_lif_{el.lower()}', ref(
+                [ 'C.J.Howard', 'R.G.Khadake' ], 'An X-ray determination of'
+                ' the thermal parameters for LiF', 'Acta Crystallographica A30'
+                ' (1974) 296', 1974, '10.1107/S0567739474000623' ),
+            f'Isotropic thermal parameter B of {el} in LiF, from X-ray'
+            ' diffraction (Mo Ka, 285 reflections) on a sphere of radius 0.14'
+            ' mm cut from a single crystal, very nearly free of extinction,'
+            ' fitted with the scattering factors of Li+ and F- of'
+            ' International Tables (1968), preferred by the authors (value'
+            ' in the text and abstract of the publication). The temperature'
+            ' is not stated: taken as room temperature (293 K). No correction'
+            ' for thermal diffuse scattering.', 'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ hk[el][0] ],
+                'b_err_AA2' : [ hk[el][1] ] } ] )
     uuid = phonondb_url.rsplit( '/', 1 )[1]
     compare.export_literature(
         'togo_phonondb_mp1138_lif', ref(

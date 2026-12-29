@@ -14,10 +14,13 @@
   Materials Data Repository, tool name dropped, note that the sites are
   isotropic (no uij).
 - VDOS curves unchanged (checked against phonondb, JANAF heat
-  capacities and entropies, the measured phonon frequencies and the shell
-  model of Dolling et al. 1968).
-- **Proposed, not applied**: the VDOS of that shell model, which
-  reproduces the measured frequencies and the LO top at 81.5 meV
+  capacities and entropies, the measured phonon frequencies, the shell
+  model of Dolling et al. 1968 and the X-ray displacements of Howard and
+  Khadake 1974), and proposed to stay.
+- Alternative: the VDOS of that shell model, which reproduces the
+  measured frequencies and the LO top at 81.5 meV, and fits the thermal
+  data as well, but whose msd of F at 293K is 6% below the X-ray value,
+  where the file is 2% above it
   (`output/LiF_sg225_LithiumFlouride_dolling.ncmat`).
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
 
@@ -76,6 +79,9 @@ longer exists.
 - G. Dolling et al. 1968: measured frequencies at the symmetry points
   (Table I), shell model parameters (Table III) and model frequencies
   (Table IV, to check the recalculation).
+- C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296: B of Li and
+  F from X-ray diffraction (values in the text), in
+  `input/howard1974_text.csv`.
 - EXFOR 11139013 and 11139015 (with 11139003, 11139014): W. W. Havens and
   J. Rainwater, Phys. Rev. 70, 154 (1946), transmission of LiF powder in
   an Al container.
@@ -137,16 +143,36 @@ missing in the file: its Li curve ends at 76.5 meV with a peak at 69 meV.
 This carries little weight: the mean energies of the three curves agree
 within 2%, and the msd of the shell model lies between those of the file
 and phonondb (Li 1% and F 8% below the file, phonondb 5% and 12%).
-No measured Debye-Waller factors or msd of LiF with numbers were found:
+
+Measured displacements: Howard and Khadake 1974 (X-ray, Mo Ka, 285
+reflections up to theta = 40 deg, on a sphere of radius 0.14 mm cut from a
+single crystal, very nearly free of extinction) give B of Li 1.011(6) and
+of F 0.683(3) Aa^2 with the scattering factors of Li+ and F- of
+International Tables (R 0.003), which they prefer. Those of Cromer and
+Waber give a poorer fit (R 0.012) with Li 0.90(1) and F 0.67(1) Aa^2, so
+the Li value depends on the scattering factors by 11%, that of F by 2%.
+The temperature is not stated (taken as room temperature, 293K), and no
+correction for thermal diffuse scattering was made (it would raise B). As
+msd B/(8 pi^2), against the curves at 293K:
+
+| | measured | file | phonondb | shell model |
+| --- | --- | --- | --- | --- |
+| Li | 0.01280(8) | 0.01202 (-6.1%) | 0.01141 (-10.9%) | 0.01190 (-7.1%) |
+| F | 0.00865(4) | 0.00882 (+2.0%) | 0.00778 (-10.0%) | 0.00816 (-5.7%) |
+
+The value of F, the more robust of the two, favours the file: the shell
+model and phonondb are 6% and 10% below it. For Li all three are below,
+the file closest, but with the 11% dependence on the scattering factors
+the Li value does not decide.
 
 ![msd](results/plots/msd.svg)
 
-The curves of the file are kept. Proposed, not applied: the shell model
-curves, as they reproduce the measured frequencies, the LO top included,
-and fit the JANAF entropy best (see below). The file
-`output/LiF_sg225_LithiumFlouride_dolling.ncmat` has them, and
-`output/LiF_sg225_LithiumFlouride_phonondb.ncmat` the phonondb curves, for
-comparison.
+The curves of the file are kept, and proposed to stay: they fit the
+thermal data as well as the shell model and the measured msd of F best.
+The shell model curves (`output/LiF_sg225_LithiumFlouride_dolling.ncmat`)
+reproduce the measured frequencies, the LO top included, and are the main
+alternative. `output/LiF_sg225_LithiumFlouride_phonondb.ncmat` has the
+phonondb curves, for comparison.
 
 ## Validation
 
@@ -187,7 +213,8 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 up to 300K, of the entropy up to 1100K, of the total cross section
 derived from the transmissions of the thin sample of Havens and Rainwater
 (EXFOR 11139015) up to 0.5 eV, where the two samples agree (the cross
-sections per Li in EXFOR, with F taken out, are not used), of the phonon
+sections per Li in EXFOR, with F taken out, are not used), of the msd of
+Li and of F against the B of Howard and Khadake 1974, of the phonon
 dispersion (Table I of Dolling et al. against the branches of the shell
 model and of phonondb, both with the mass of 7Li), and of the phonon
 spectra, with the two variants as extra data files, and the summary of
@@ -195,11 +222,13 @@ spectra, with the two variants as extra data files, and the summary of
 
 ## Open issues
 
-- Measured Debye-Waller factors to check the msd of the curves
-  (not asked for).
+- Only one measurement of the displacements (Howard and Khadake 1974,
+  X-ray, one temperature, not stated). The earlier ones they cite (Witte
+  and Woelfel 1958, Zachariasen 1968, Linkoaho and Merisalo 1970,
+  Killean et al. 1972) were not read.
 - Keep the curves of the file or take those of the shell model of
   Dolling et al. 1968: a choice for the maintainer, the default (keep)
-  was taken.
+  was taken and is proposed (see `open.json`).
 - Renaming the file to LiF_sg225_LithiumFluoride.ncmat (FILE_NAMES.md).
 - A total cross section measurement of LiF (Li-7 enriched, to see the
   scattering) would be a better validation. None was found.
@@ -215,6 +244,8 @@ spectra, with the two variants as extra data files, and the summary of
 - G. Dolling, H. G. Smith, R. M. Nicklow, P. R. Vijayaraghavan and M. K.
   Wilkinson, Phys. Rev. 168, 970 (1968),
   https://doi.org/10.1103/PhysRev.168.970
+- C. J. Howard and R. G. Khadake, Acta Cryst. A30, 296 (1974),
+  https://doi.org/10.1107/S0567739474000623
 - W. W. Havens and J. Rainwater, Phys. Rev. 70, 154 (1946),
   https://doi.org/10.1103/PhysRev.70.154
 - A. Togo, phonondb, mp-1138,

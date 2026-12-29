@@ -1,0 +1,16 @@
+# C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296,
+# https://doi.org/10.1107/S0567739474000623, values in the text (p. 296, right
+# column, also in the abstract): isotropic thermal parameters B (Aa^2) of
+# LiF from X-ray diffraction (Mo Ka, 285 reflections up to theta = 40 deg)
+# on a sphere of radius 0.14 mm cut from a single crystal, very nearly free
+# of extinction. Temperature not stated: taken as room temperature (293 K).
+# No absorption or thermal diffuse scattering corrections (the latter
+# lowers B). The paper gives no formula for B: the usual B = 8 pi^2 <u^2>,
+# <u^2> the mean squared displacement along a direction. Fits with the
+# scattering factors of Li+ and F- of International Tables (1968), R 0.003,
+# preferred by the authors, and of Cromer and Waber (1965), R 0.012, "a
+# relatively poor fit". Esd in the last digits in brackets.
+# Columns: scattering factors, B_Li, B_F, R.
+scattering_factors,B_Li,B_F,R
+International Tables 1968,1.011(6),0.683(3),0.003
+Cromer and Waber 1965,0.90(1),0.67(1),0.012

@@ -1,0 +1,20 @@
+{
+ "id": "howard1974_lif_f",
+ "reference": {
+  "authors": ["C.J.Howard", "R.G.Khadake"],
+  "title": "An X-ray determination of the thermal parameters for LiF",
+  "publication": "Acta Crystallographica A30 (1974) 296",
+  "year": 1974,
+  "doi": "10.1107/S0567739474000623"
+ },
+ "origin": "Isotropic thermal parameter B of F in LiF, from X-ray diffraction (Mo Ka, 285 reflections) on a sphere of radius 0.14 mm cut from a single crystal, very nearly free of extinction, fitted with the scattering factors of Li+ and F- of International Tables (1968), preferred by the authors (value in the text and abstract of the publication). The temperature is not stated: taken as room temperature (293 K). No correction for thermal diffuse scattering.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.683],
+   "b_err_AA2": [0.003]
+  }
+ ]
+}

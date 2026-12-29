@@ -1,7 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "LiF, NaF: shell model VDOS fitted to measured dispersion (Dolling 1968, Buyers 1967) in `output/`. NaF: fits entropy within 0.7% (file 2-3% soft), msd 10-13% lower: adopt? LiF: about as good as the file: keep?",
-  "LiF, NaF: VDOS kept. The current phonondb curves include LO-TO splitting (LO up to 80 and 50 meV, the files stop at 76 and 43 meV), with msd 5-12% lower. Switch to them? Both are in `output/` for comparison."
+  "LiF_sg225_LithiumFlouride.ncmat keeps its VDOS curves (phonondb of 2018 with OCLIMAX). Two alternatives are in output/: the shell model II of Dolling et al. 1968 (LiF_sg225_LithiumFlouride_dolling.ncmat), which reproduces their measured phonon frequencies within 2% (TA at X 4%) and the LO top at 81.5 meV (the file ends at 76.5 meV), and the later phonondb calculation with LO-TO splitting (LiF_sg225_LithiumFlouride_phonondb.ncmat), up to 5% off the measured frequencies. Against NIST-JANAF the entropy implies phonon energies within 0.7% of the file and of the shell model, and up to 2.2% below those of phonondb (at 298.15 K). The X-ray B of Howard and Khadake 1974 (room temperature, no correction for thermal diffuse scattering) give msd at 293 K of 0.00865(4) Aa^2 for F, which the file reproduces within +2.0%, the shell model -5.7% and phonondb -10.0%, and 0.01280(8) Aa^2 for Li (file -6.1%, shell model -7.1%, phonondb -10.9%), a value which changes by 11% with the choice of scattering factors. Proposal: keep the curves of the file, which fit the thermal data as well as the shell model and the displacement of F best, and show the other two as alternatives on the validation page (as now)."
  ]
 }

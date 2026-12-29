@@ -1,13 +1,13 @@
 summary = """
 Lithium fluoride (rock salt structure), stable up to the melting point at 1121K. The lattice parameter is the room temperature value a=4.0269Aa of NBS Circular 539 (1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
 
-Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 0.7% of those of the curves. The shell model of Dolling et al. (1968), fitted to the phonon frequencies they measured, fits the thermal data as well and has the top of the LO branch near 81meV, where the curves of the file end at 76.5meV. The later phonondb calculation is off by up to 5% at the measured symmetry points. The only measured total cross section, from 1946 transmissions of natural LiF, is dominated by the absorption of 6Li and agrees within 9%.
+Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 0.7% of theirs. At 293K their mean squared displacement is 2% above the X-ray value of Howard and Khadake (1974) for F, 6% below it for Li. The shell model of Dolling et al. (1968), fitted to the phonon frequencies they measured, fits as well and has the top of the LO branch near 81meV, where the curves end at 76.5meV. The later phonondb calculation is up to 5% off at the measured symmetry points and 10% below both X-ray values. The only measured total cross section (1946, natural LiF) is dominated by 6Li absorption and agrees within 9%.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of LiF_sg225_LithiumFlouride.ncmat against the heat capacity and entropy
-# of NIST-JANAF, a total cross section from transmissions, and the measured
-# phonon frequencies.
+# of NIST-JANAF, a total cross section from transmissions, the measured
+# phonon frequencies and displacements.
 
 [[datafile]]
 file = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
@@ -79,6 +79,30 @@ literature = "togo_phonondb_mp1138_lif"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
 vdos_of_datafile = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Li"
+cfg = [""]
+comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of Li 1.011(6) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.90 Aa^2, -11.0%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.01280(8) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.01202 Aa^2 (-6.1%), phonondb 0.01141 Aa^2 (-10.9%) and the shell model of Dolling et al. 0.01190 Aa^2 (-7.1%). No correction for thermal diffuse scattering was made, which would raise the B refined."
+xmin = 5
+xmax = 1100
+
+[[plot.data]]
+literature = "howard1974_lif_li"
+element = "Li"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of F 0.683(3) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.67 Aa^2, -1.9%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.00865(4) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.00882 Aa^2 (+2.0%), phonondb 0.00778 Aa^2 (-10.0%) and the shell model of Dolling et al. 0.00816 Aa^2 (-5.7%). No correction for thermal diffuse scattering was made, which would raise the B refined."
+xmin = 5
+xmax = 1100
+
+[[plot.data]]
+literature = "howard1974_lif_f"
+element = "F"
 
 [[plot]]
 kind = "vdos"
