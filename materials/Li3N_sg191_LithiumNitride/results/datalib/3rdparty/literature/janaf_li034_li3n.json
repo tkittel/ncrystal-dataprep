@@ -1,0 +1,20 @@
+{
+ "id": "janaf_li034_li3n",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Li-034 (lithium nitride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline Li3N per mol of Li3N, from 100 to 1000 K, from table Li-034 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "cp_J_per_K_mol": [22.204, 55.417, 75.266, 75.544, 87.1, 96.94, 106.43, 115.58, 124.38, 132.84, 140.95]
+  }
+ ]
+}

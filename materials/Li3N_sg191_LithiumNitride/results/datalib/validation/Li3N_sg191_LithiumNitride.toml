@@ -1,0 +1,88 @@
+summary = """
+Lithium nitride (alpha-Li3N, hexagonal), stable up to the melting point near 1086K and a fast Li ion conductor. The structure is the single crystal neutron refinement of Kawada et al. (1986) at 20C. The file has no uij: the displacements are anisotropic, but the measured ones are uncertain. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol), from a calculation with an unstable mode.
+
+Against NIST-JANAF the harmonic heat capacity is within 5% of Cp from 100 to 298.15K. The unstable mode (Li at 1/3,2/3,0 moving along c) is stable in the phonons measured by Kress et al. (1980), and gives too much weight to low energies: the mean squared displacement of Li at 293K is twice the measured one, that of N 9% above it. The sound velocities of the later phonondb calculation are within 12% of those from the measured elastic constants. No measured total cross sections of Li3N were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Li3N_sg191_LithiumNitride.ncmat against the heat capacity and entropy
+# of NIST-JANAF, the displacements of Li and N from neutron diffraction on a
+# single crystal, and the sound velocities of the measured acoustic phonons.
+
+[[datafile]]
+file = "Li3N_sg191_LithiumNitride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-2251, with Born charges) from which the curves of Li3N_sg191_LithiumNitride.ncmat were made. It has 577 unstable (imaginary) frequencies on the mesh, left out, down to -2.87 THz (the silent B2g mode, stable in the measured phonons of Kress et al. 1980). Its mean squared displacements at 293 K are 0.0222 (Li) and 0.0080 Aa^2 (N), +111% and -4% from the Ueq of Kawada et al. 1986 (Li3N_sg191_LithiumNitride.ncmat: +105% and +9%). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.6%, -1.0% and -3.7% at 100, 298.15 and 500 K (Li3N_sg191_LithiumNitride.ncmat: +1.5%, +1.0% and -1.4%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table Li-034 (an evaluation of calorimetry). The harmonic Cv of Li3N_sg191_LithiumNitride.ncmat is +4.8%, -1.4% and -3.4% from Cp at 100, 200 and 298.15 K, that of phonondb -0.7%, -3.3% and -4.3%. The two differ by at most 5.5% there. Above room temperature Cp rises far above the harmonic Cv (by 31% of Cp at 1000 K), with thermal expansion, anharmonicity and the mobility of Li in this fast ion conductor, so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_li034_li3n"
+divide_by = 4
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table Li-034. The entropy implies phonon energies which differ from those of Li3N_sg191_LithiumNitride.ncmat by +1.5%, +1.0% and -1.4% at 100, 298.15 and 500 K (phonondb +0.6%, -1.0% and -3.7%), positive where the measured entropy is lower, and by -18.0% and -20.5% at 1000 K."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "janaf_li034_li3n_entropy"
+divide_by = 4
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Li"
+cfg = [""]
+comment = "Ueq of Li (from U11 and U33, averaged over the two sites by multiplicity) of Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, Table 1 of the publication) at 20 C and 400 C: 0.0106(24) and 0.0358 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0217 Aa^2 (+105%), phonondb 0.0222 Aa^2 (+111%), at 673 K 0.0464 (+30%) and 0.0477 Aa^2 (+33%). In both calculations most of the msd of the Li at 1/3,2/3,0 along c comes from the unstable B2g branch near Gamma, which is stable in the measured phonons (see the phonon dispersion)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "kawada1986_li3n_li"
+element = "Li"
+
+[[plot]]
+kind = "msd"
+title = "displacements of N"
+cfg = [""]
+comment = "Ueq of N (from U11 and U33) of Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, Table 1 of the publication) at 20 C and 400 C: 0.0083(7) and 0.0303 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0091 Aa^2 (+9%), phonondb 0.0080 Aa^2 (-4%), at 673 K 0.0191 (-37%) and 0.0167 Aa^2 (-45%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "kawada1986_li3n_n"
+element = "N"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-A"]
+direction_vectors = { "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }
+comment = "Sound velocities from the elastic constants of Kress et al. 1980 (Table II, from the slopes of the acoustic branches measured by inelastic neutron scattering on a single crystal of 7Li3N at room temperature: c11, c33, c44 and c66 of 114, 118, 17 and 38 GPa), against the branches of the phonondb calculation of Li3N_sg191_LithiumNitride_phonondb.ncmat. Its sound velocities differ by +4.7%, +7.8%, -4.0%, +11.9% and +1.7% (LA, TA polarised in the basal plane and TA polarised along c along Gamma-M, LA and TA along Gamma-A). Its lowest branch is imaginary (drawn negative, down to 2.87 THz) near Gamma: the silent B2g mode, in which only the Li at 1/3,2/3,0 move, along c. Kress et al. find all branches real, and their model has this one above the acoustic branches (the measured branches are given in figures only). The curves of Li3N_sg191_LithiumNitride.ncmat come from an earlier version of the same calculation, whose force constants are not available. xi is along (xi,0,0) and (0,0,xi) in reciprocal lattice units."
+
+[[plot.data]]
+literature = "kress1980_li3n_sound"
+
+[[plot.data]]
+literature = "togo_phonondb_mp2251_li3n"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.75 THz, and the curves were checked by eye."
+vdos_of_datafile = "Li3N_sg191_LithiumNitride_phonondb.ncmat"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Li3N is shown."

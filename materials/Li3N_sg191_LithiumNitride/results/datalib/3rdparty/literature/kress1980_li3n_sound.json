@@ -1,0 +1,50 @@
+{
+ "id": "kress1980_li3n_sound",
+ "reference": {
+  "authors": ["W.Kress", "H.Grimm", "W.Press", "J.Lefebvre"],
+  "title": "Lattice vibrations in lithium nitride, Li3N",
+  "publication": "Physical Review B 22 (1980) 4620-4625",
+  "year": 1980,
+  "doi": "10.1103/PhysRevB.22.4620"
+ },
+ "origin": "Sound velocities of Li3N at room temperature (taken as 293 K) from the elastic constants of Table II of the publication (c11 = 114, c33 = 118, c44 = 17 and c66 = 38 GPa), which come from the slopes of the acoustic branches measured by coherent inelastic neutron scattering on a single crystal of 7Li3N, as v = sqrt(c/rho) with the density of 7Li3N, 1.3036 g/cm^3 (a = 3.652, c = 3.866 Aa), along (xi,0,0) (Gamma-M, the same in all directions of the basal plane) and (0,0,xi) (Gamma-A), one series per wave.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 9352,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA, polarised in the basal plane",
+   "velocity_m_per_s": 5399,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA, polarised along c",
+   "velocity_m_per_s": 3611,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 9514,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "velocity_m_per_s": 3611,
+   "method": "elastic constants"
+  }
+ ]
+}

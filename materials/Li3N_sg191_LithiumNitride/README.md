@@ -15,8 +15,9 @@
 - **VDOS curves unchanged**, and no replacement proposed: the current
   phonondb and Materials Project calculations give nearly the same curves,
   from the same kind of unstable calculation. Decision for the maintainer:
-  keep the file as it is (`output/` has the current phonondb curves for
-  comparison only).
+  keep the file as it is
+  (`output/Li3N_sg191_LithiumNitride_phonondb.ncmat` has the current
+  phonondb curves for comparison only).
 - The measured phonons (Kress et al. 1980) are all stable. The unstable
   mode of the calculations is the silent B2g mode (Li at 1/3,2/3,0 along
   c), whose branch near Gamma gives most of the calculated Li msd along c
@@ -156,8 +157,14 @@ current phonondb curves at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (up to 1000K) and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF Li-034
+up to 300K (Cp rises far above the harmonic Cv above that), of the entropy
+up to 1000K, of the msd of Li and N against the Ueq of Kawada et al. at 20C
+and 400C, of the phonon dispersion (sound velocities from the elastic
+constants of Kress et al. against the branches of phonondb, imaginary ones
+drawn negative), and of the phonon spectra, with the phonondb variant as an
+extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 

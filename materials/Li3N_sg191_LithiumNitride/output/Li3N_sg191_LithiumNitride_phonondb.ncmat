@@ -1,7 +1,51 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of the current
-# version of phonondb (scripts/phonons.py).
+# Lithium nitride (alpha-Li3N, hexagonal, SG-191 / P6/mmm)
+#
+# Under usual conditions this phase exists from 0 to the melting point near
+# 1086K.
+#
+# Structure converted from:
+#
+#    "Time-of-flight neutron diffraction study of Li3N at high temperature"
+#    Kawada, I. et al. [Mineralogical Journal 13, 1986] (sample at 20C)
+#    DOI: https://dx.doi.org/10.2465/minerj.13.28
+#    Crystallography Open Database entry 1544904
+#    https://www.crystallography.net/cod/1544904.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/4002499.html
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2251 (with Born charges) in the later version of
+# phonondb [2], made at its relaxed cell (a=3.6039, c=3.8428Aa). It has
+# 577 unstable (imaginary) frequencies on the mesh (down to -2.87THz),
+# left out: the silent B2g mode (Li at 1/3,2/3,0 moving along c) and its
+# branch near Gamma, which are stable in the measured phonons and the model
+# fitted to them [4], so that the calculated Li displacements along c are too
+# large. The mean squared displacements at 293K are 0.0222Aa^2 (Li) and
+# 0.0080Aa^2 (N), while the structure reference gives 0.011Aa^2 and
+# 0.008Aa^2 (with large uncertainties), and the measured entropy [3] implies
+# phonon energies 1.0% lower than those of the curves at 298K.
+#
+# The displacements are anisotropic (Li at 1/3,2/3,0 more along c), but no
+# uij are given: the measured ones are uncertain, and the calculated ones
+# unreliable.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for Li3N (mp-2251) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e
+#  [3]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Li-034,
+#       https://doi.org/10.18434/T42S31
+#  [4]: Kress, W., Grimm, H., Press, W. and Lefebvre, J., "Lattice
+#       vibrations in lithium nitride, Li3N", Physical Review B 22 (1980)
+#       4620, https://doi.org/10.1103/PhysRevB.22.4620
 #
 @CELL
   lengths 3.652 !! 3.866

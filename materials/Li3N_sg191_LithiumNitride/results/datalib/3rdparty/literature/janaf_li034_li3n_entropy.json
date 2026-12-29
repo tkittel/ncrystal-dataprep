@@ -1,0 +1,20 @@
+{
+ "id": "janaf_li034_li3n_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Li-034 (lithium nitride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline Li3N per mol of Li3N, from 100 to 1000 K, from table Li-034 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0],
+   "s_J_per_K_mol": [10.114, 36.403, 62.593, 63.059, 86.504, 107.004, 125.522, 142.62, 158.632, 173.773, 188.192]
+  }
+ ]
+}

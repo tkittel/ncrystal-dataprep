@@ -23,8 +23,11 @@
 
 # Writes Li3N_sg191_LithiumNitride.ncmat: structure of Kawada et al. (1986,
 # COD 1544904), with the VDOS curves of the earlier file and no uij (see
-# README.md). Also output/ with the VDOS curves of phonondb, for comparisons
-# only.
+# README.md). Also output/Li3N_sg191_LithiumNitride_phonondb.ncmat with the
+# VDOS curves of the later phonondb entry instead, a candidate shown on the
+# validation page.
+
+import json
 
 import NCrystal as NC
 from phonons import cell, element, sites, spacegroup
@@ -32,6 +35,7 @@ from phonons import cell, element, sites, spacegroup
 from ncdataprep import compare, matutils, phonons
 
 fn = 'Li3N_sg191_LithiumNitride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Lithium nitride (alpha-Li3N, hexagonal, SG-191 / P6/mmm)
@@ -85,6 +89,36 @@ References:
       4620, https://doi.org/10.1103/PhysRevB.22.4620
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header, with the references renumbered without OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2251 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell (a={a:.4f}, c={c:.4f}Aa). It has
+{n} unstable (imaginary) frequencies on the mesh (down to {fmin:.2f}THz),
+left out: the silent B2g mode (Li at 1/3,2/3,0 moving along c) and its
+branch near Gamma, which are stable in the measured phonons and the model
+fitted to them [4], so that the calculated Li displacements along c are too
+large. The mean squared displacements at 293K are {{mli}}Aa^2 (Li) and
+{{mn}}Aa^2 (N), while the structure reference gives 0.011Aa^2 and
+0.008Aa^2 (with large uncertainties), and the measured entropy [3] implies
+phonon energies {{sdw}} than those of the curves at 298K.
+"""
+
+def phonondb_header():
+    d = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                    .read_text() )['phonondb']
+    a, c = d['cell'][0][0], d['cell'][2][2]
+    vdos = vdos_phonondb.lstrip( '\n' ).format(
+        a = a, c = c, n = d['n_imaginary'], fmin = d['min_frequency_THz'] )
+    start = header.index( 'The VDOS curves were calculated' )
+    end = header.index( '\n\n', start )
+    oclimax = header.index( ' [3]:' )
+    janaf = header.index( ' [4]:' )
+    return ( header[:start] + vdos.rstrip( '\n' ) + header[end:oclimax]
+             + header[janaf:].replace( ' [4]:', ' [3]:' )
+             .replace( ' [5]:', ' [4]:' ) )
+
 compatible = ( 'https://www.crystallography.net/cod/4002499.html', )
 
 def site_list():
@@ -118,20 +152,28 @@ def dynamics( comp ):
     return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
              for ai in info.atominfos } | { 'sd' : f'{d:.1%}' }
 
-def main():
-    d = dynamics( with_old_curves( composer( '' ) ) )
-    text = header.replace( 'COMPATIBLE', '\n'.join(
-        f'   {u}' for u in compatible ) ).format(
-            mli = d['Li'], mn = d['N'], sd = d['sd'] )
-    matutils.write_ncmat( with_old_curves( composer( text ) ), fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of the current\n'
-                     'version of phonondb (scripts/phonons.py).' )
+def with_phonondb_curves( comp ):
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Li', 'N' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    return comp
+
+def text( template, d ):
+    return template.replace( 'COMPATIBLE', '\n'.join(
+        f'   {u}' for u in compatible ) ).format(
+            mli = d['Li'], mn = d['N'], sd = d['sd'],
+            sdw = d['sd'].lstrip( '-' )
+            + ( ' lower' if d['sd'].startswith( '-' ) else ' higher' ) )
+
+def main():
+    d = dynamics( with_old_curves( composer( '' ) ) )
+    matutils.write_ncmat( with_old_curves( composer( text( header, d ) ) ),
+                          fn )
+    d = dynamics( with_phonondb_curves( composer( '' ) ) )
+    matutils.write_ncmat( with_phonondb_curves( composer( text(
+        phonondb_header(), d ) ) ), fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,24 @@
+{
+ "id": "kawada1986_li3n_li",
+ "reference": {
+  "authors": ["I.Kawada", "M.Isobe", "F.Okamura", "T.Ishii", "K.Ohsumi", "H.Iwasaki", "Y.Ishii", "Y.Sakamoto"],
+  "title": "Time-of-flight neutron diffraction study of Li3N at high temperature",
+  "publication": "Mineralogical Journal 13 (1986) 28-37",
+  "year": 1986,
+  "doi": "10.2465/minerj.13.28"
+ },
+ "origin": "Mean squared displacement (Ueq = (2 U11 + U33)/3) of the sites Li1 (1b) and Li2 (2c), averaged by multiplicity of Li in Li3N from the anisotropic displacements of Table 1 of the publication, refined from neutron time of flight diffraction (KENS) on a single crystal at 20 C and 400 C (293 and 673 K), with the uncertainties of U11 and U33 at 20 C added in quadrature (none are given at 400 C).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01056],
+   "msd_err_AA2": [0.00243]
+  },
+  {
+   "temperatures_K": [673.0],
+   "msd_AA2": [0.03578]
+  }
+ ]
+}
