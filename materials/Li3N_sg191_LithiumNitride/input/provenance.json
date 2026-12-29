@@ -62,6 +62,22 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-2251"
  },
+ "osborne1978_table1.csv": {
+  "doi": "10.1016/0021-9614(78)90109-X",
+  "note": "measured heat capacity, Table 1",
+  "origin": "D. W. Osborne and H. E. Flotow, J. Chem. Thermodynamics 10 (1978) 675",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0021-9614(78)90109-X"
+ },
+ "osborne1978_table2.csv": {
+  "doi": "10.1016/0021-9614(78)90109-X",
+  "note": "smoothed heat capacity and entropy, Table 2",
+  "origin": "D. W. Osborne and H. E. Flotow, J. Chem. Thermodynamics 10 (1978) 675",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0021-9614(78)90109-X"
+ },
  "phonondb_mp-2251_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e",
   "note": "compared",
@@ -69,5 +85,21 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e"
+ },
+ "schulz1978_cells.csv": {
+  "doi": "10.1107/S0567739478002041",
+  "note": "cell parameters, text",
+  "origin": "H. Schulz and K. H. Schwarz, Acta Cryst. A34 (1978) 999",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567739478002041"
+ },
+ "schulz1978_table2.csv": {
+  "doi": "10.1107/S0567739478002041",
+  "note": "anisotropic displacements, Table 2",
+  "origin": "H. Schulz and K. H. Schwarz, Acta Cryst. A34 (1978) 999",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S0567739478002041"
  }
 }

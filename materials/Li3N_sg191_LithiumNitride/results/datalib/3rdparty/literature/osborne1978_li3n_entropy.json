@@ -1,0 +1,20 @@
+{
+ "id": "osborne1978_li3n_entropy",
+ "reference": {
+  "authors": ["D.W.Osborne", "H.E.Flotow"],
+  "title": "Lithium nitride (Li3N): heat capacity from 5 to 350 K and thermochemical properties to 1086 K",
+  "publication": "Journal of Chemical Thermodynamics 10 (1978) 675-682",
+  "year": 1978,
+  "doi": "10.1016/0021-9614(78)90109-X"
+ },
+ "origin": "Entropy of crystalline Li3N per mol of Li3N from 15 to 350 K, Table 2 of the publication: smoothed by the authors from their measured heat capacity (polynomial fits, from 0 to 10 K a T^3 law), so shown as calculated. Stated uncertainty 0.13 J/(K mol) at 298.15 K.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0],
+   "s_J_per_K_mol": [0.0312, 0.0782, 0.1649, 0.3071, 0.5197, 0.8118, 1.188, 1.649, 2.819, 4.291, 6.025, 7.98, 10.12, 12.41, 14.83, 17.35, 19.95, 22.62, 25.33, 28.08, 30.84, 33.62, 36.4, 39.16, 41.92, 44.66, 47.37, 50.06, 52.72, 55.36, 56.18, 57.96, 60.53, 62.59, 63.06, 65.56, 68.03, 70.46, 72.85, 75.21]
+  }
+ ]
+}

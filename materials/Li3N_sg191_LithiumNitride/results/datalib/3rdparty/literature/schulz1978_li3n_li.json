@@ -1,0 +1,20 @@
+{
+ "id": "schulz1978_li3n_li",
+ "reference": {
+  "authors": ["H.Schulz", "K.H.Schwarz"],
+  "title": "Is there an N5- ion in the crystal structure of the ionic conductor lithium nitride (Li3N)?",
+  "publication": "Acta Crystallographica A34 (1978) 999-1005",
+  "year": 1978,
+  "doi": "10.1107/S0567739478002041"
+ },
+ "origin": "Mean squared displacement (Ueq = (2 U11 + U33)/3) of the sites Li(1) (1b) and Li(2) (2c), averaged by multiplicity of Li in Li3N from the anisotropic displacements of Table 2 of the publication, refined from X-ray diffraction (Mo K alpha) on single crystals at -120, -40 and 20 C (153.15, 233.15 and 293.15 K) with the scattering factor of N3- of the best Watson radius (1.39 Aa), thermal diffuse scattering accounted for only approximately (through the scale factor), with the esd of U11 and U33 added in quadrature. The authors note that the displacements depend strongly on the Watson radius.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [153.15, 233.15, 293.15],
+   "msd_AA2": [0.0115, 0.01482, 0.01781],
+   "msd_err_AA2": [0.0001, 0.0001, 0.00015]
+  }
+ ]
+}

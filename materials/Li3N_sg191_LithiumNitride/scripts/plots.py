@@ -23,14 +23,18 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # Li-N distances, VDOS curves (of the file, of phonondb and of the Materials
-# Project), heat capacity and entropy against NIST-JANAF, msd against the
-# measured displacements, and total cross sections of the new file and of
-# the file with the VDOS curves of phonondb. Also a check of the
-# calculations against the elastic constants measured by Kress et al.
-# (1980), and the files for ncrystal-datalib: validation plots, the data of
-# NIST-JANAF, Kawada et al. 1986 and Kress et al. 1980, the branches of
-# phonondb and the phonondb variant.
+# Project), heat capacity and entropy against NIST-JANAF and against the
+# calorimetry of Osborne and Flotow (1978) from 10 K, msd against the
+# measured displacements, U11 and U33 of each site against those of
+# Schulz and Schwarz (1978) and Kawada et al. (1986), and total cross
+# sections of the new file and of the file with the VDOS curves of
+# phonondb. Also a check of the calculations against the elastic constants
+# measured by Kress et al. (1980), and the files for ncrystal-datalib:
+# validation plots, the data of NIST-JANAF, Osborne and Flotow 1978,
+# Kawada et al. 1986, Schulz and Schwarz 1978 and Kress et al. 1980, the
+# branches of phonondb and the phonondb variant.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -52,10 +56,6 @@ cifs = ( ( 'COD 1544904 (Kawada 1986, 20C, U33 fixed)', 'cod_1544904.cif' ),
          ( 'mp-2251 (relaxed)', 'mp-2251.cif' ) )
 ref_index = 2
 bonds = ( ( 'Li', 'N', 2 ), )
-# Ueq (Aa^2) from Table 1 of Kawada et al. (1986), Li: mean over the sites:
-measured = ( ( 'Kawada 1986 (Ueq)', 293, { 'Li' : 0.0106, 'N' : 0.0083 } ),
-             ( 'Kawada 1986 (Ueq)', 673, { 'Li' : 0.0358, 'N' : 0.0303 } ) )
-
 # u11 and u33 (Aa^2, with uncertainties at 20C, none given at 400C) of
 # Table 1 of Kawada et al. (1986), and the multiplicities of the sites:
 kawada = { 293 : { 'N' : ( 0.008, 0.001, 0.009, 0.001 ),
@@ -74,6 +74,51 @@ kress = { 'c11' : 114, 'c33' : 118, 'c44' : 17, 'c66' : 38 }
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
 ALT1 = compare.candidate( 'phonondb (PBEsol, current), unstable' )
 ALT2 = compare.candidate( 'Materials Project (mp-2251, PBE)' )
+
+def value( text ):
+    # A number as printed, with its esd in the last digits in brackets, as
+    # (value, esd or None), e.g. '0.622(9)' -> (0.622, 0.009).
+    v, _, e = text.partition( '(' )
+    if not e:
+        return float( v ), None
+    d = len( v.split( '.' )[1] ) if '.' in v else 0
+    return float( v ), int( e.rstrip( ')' ) ) / 10**d
+
+def read_csv( name ):
+    # Rows of a CSV file of input/ (lines starting with # are comments).
+    with ( matutils.subdir( 'input' ) / name ).open() as fh:
+        return list( csv.DictReader( line for line in fh
+                                     if not line.startswith( '#' ) ) )
+
+def schulz():
+    # U11 and U33 (Aa^2) with their esd of Table 2 of Schulz and Schwarz
+    # (1978), as {T (K): {site: (u11, e11, u33, e33)}}, as kawada.
+    out = {}
+    for r in read_csv( 'schulz1978_table2.csv' ):
+        t = round( float( r['T_C'] ) + 273.15, 2 )
+        ( u11, e11 ), ( u33, e33 ) = ( value( r[k] ) for k in ( 'U11',
+                                                               'U33' ) )
+        out.setdefault( t, {} )[r['site']] = ( u11 / 100, e11 / 100,
+                                               u33 / 100, e33 / 100 )
+    return dict( sorted( out.items() ) )
+
+def osborne_cp():
+    # Measured Cp (J/(K mol) per mol of Li3N) of Table 1 of Osborne and
+    # Flotow (1978) from 10 K (the six values below, too high from helium
+    # desorption, left out as by the authors), with the stated probable
+    # errors: 1% (stated at 15 K) below 25 K, 0.2% above.
+    rows = [ ( float( r['T'] ), float( r['cp'] ) )
+             for r in read_csv( 'osborne1978_table1.csv' ) ]
+    T, cp = ( np.array( x ) for x in zip( *[ r for r in rows if r[0] >= 10 ],
+                                          strict = True ) )
+    return T, cp, cp * np.where( T < 25, 0.01, 0.002 )
+
+def osborne_smoothed():
+    # Smoothed Cp and S (J/(K mol) per mol of Li3N) of Table 2 of Osborne
+    # and Flotow (1978), from 15 to 350 K, in order of temperature.
+    rows = sorted( ( float( r['T'] ), float( r['cp'] ), float( r['S'] ) )
+                   for r in read_csv( 'osborne1978_table2.csv' ) )
+    return tuple( np.array( x ) for x in zip( *rows, strict = True ) )
 
 def files():
     out = matutils.subdir( 'output' )
@@ -205,7 +250,8 @@ def plot_msd( plt ):
     T = np.linspace( 5, 1000, 60 )
     msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
     ph = phonopy_results( 'phonondb' )['elements']
-    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
+    kw, sz = ueq( kawada ), ueq( schulz() )
+    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.4 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
         for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
@@ -213,10 +259,13 @@ def plot_msd( plt ):
             ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'k', ms = 5,
                  label = 'phonopy msd from phonondb force constants' )
-        ax.plot( [ t for _, t, _ in measured ],
-                 [ u[e] for _, _, u in measured ], 'o', ms = 5, mfc = 'none',
-                 color = 'k',
-                 label = compare.measured( measured[0][0] ) )
+        for d, mk, lbl in ( ( kw, 'o', 'Kawada et al. 1986, neutron (Ueq)' ),
+                            ( sz, 's', 'Schulz and Schwarz 1978, X-ray'
+                              ' (Ueq)' ) ):
+            ax.errorbar( list( d ), [ v[e][0] for v in d.values() ],
+                         [ v[e][1] or 0 for v in d.values() ], fmt = mk,
+                         ms = 4, mfc = 'none', color = 'k',
+                         label = compare.measured( lbl ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
@@ -224,6 +273,90 @@ def plot_msd( plt ):
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'msd.svg' )
+
+def phonopy_uij( T ):
+    # U11 and U33 (Aa^2) of the sites at temperatures T from phonopy, for
+    # the force constants of phonondb and of the Materials Project (mesh of
+    # phonons.py, unstable modes below 0.05 THz left out), as {label: {site:
+    # (U11, U33)}}. The cells of both have c along z and the sites at the
+    # positions of the data file (phonons.json), so U11 and U33 are the xx
+    # and zz components of the cartesian matrices.
+    sites = { 'Li1' : ( 0, 0, 0.5 ), 'Li2' : ( 1 / 3, 2 / 3, 0 ),
+              'N' : ( 0, 0, 0 ) }
+    out = {}
+    for lbl, ph in calculations():
+        ph.run_mesh( phonons.mesh_numbers( ph ), with_eigenvectors = True,
+                     is_mesh_symmetry = False, is_gamma_center = True )
+        ph.run_thermal_displacement_matrices( temperatures = list( T ),
+                                              freq_min = 0.05 )
+        U = np.array( ph.thermal_displacement_matrices
+                      .thermal_displacement_matrices )
+        pos = ph.primitive.scaled_positions
+        out[lbl] = {}
+        for site, p in sites.items():
+            d = pos - np.array( p )
+            k = int( np.argmin( np.linalg.norm( d - np.round( d ),
+                                                axis = 1 ) ) )
+            out[lbl][site] = ( U[:, k, 0, 0], U[:, k, 2, 2] )
+    return out
+
+def plot_uij( plt, pu, T ):
+    # U11 and U33 of each site: phonopy (pu, at temperatures T) against
+    # Schulz and Schwarz (1978) and Kawada et al. (1986).
+    sz = schulz()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ),
+                             layout = 'constrained' )
+    for ax, site in zip( axs, ( 'Li1', 'Li2', 'N' ), strict = True ):
+        for i, comp in enumerate( ( 'U11', 'U33' ) ):
+            c = ( 'C0', 'C3' )[i]
+            for ( lbl, d ), ls in zip( pu.items(), ( '-', '--' ),
+                                       strict = True ):
+                ax.plot( T, d[site][i], ls, color = c, lw = 1,
+                         label = f'{comp}, {lbl}' )
+            ax.errorbar( list( sz ), [ v[site][2 * i] for v in sz.values() ],
+                         [ v[site][2 * i + 1] for v in sz.values() ],
+                         fmt = 's', ms = 4, color = c, label = compare.measured(
+                             f'{comp}, Schulz and Schwarz 1978' ) )
+            ax.errorbar( list( kawada ),
+                         [ v[site][2 * i] for v in kawada.values() ],
+                         [ v[site][2 * i + 1] or 0 for v in kawada.values() ],
+                         fmt = 'o', ms = 4, mfc = 'none', color = c,
+                         label = compare.measured(
+                             f'{comp}, Kawada et al. 1986' ) )
+        ax.set_title( site, loc = 'left' )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.set_xlim( 0, T[-1] )
+        ax.set_ylim( 0, 0.1 if site == 'Li2' else 0.05 )
+    axs[0].set_ylabel( 'U11, U33 [Aa^2]' )
+    h, lb = axs[0].get_legend_handles_labels()
+    fig.legend( h, lb, loc = 'outside lower center', ncols = 2,
+                frameon = False, fontsize = 6 )
+    plots.save( fig, 'uij.svg' )
+
+def plot_cp_low( plt ):
+    # Cv of the curves against Cp of Osborne and Flotow (1978) below 120 K.
+    T, cp, e = osborne_cp()
+    Tc = np.linspace( 5, 120, 300 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles( [ lb for lb, _
+                                                        in dyn() ] ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, compare.cv_file( f, T ) / ( cp / 4 ) - 1,
+                     marker = 'o', ms = 3, label = lbl, **st )
+    axs[0].errorbar( T, cp / 4, e / 4, fmt = 'ko', ms = 3,
+                     label = compare.measured( 'Cp, Osborne and Flotow'
+                                               ' 1978' ) )
+    axs[0].set_yscale( 'log' )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv / Cp - 1' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, Tc[-1] )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'heatcapacity_low.svg' )
 
 def plot_xs( plt ):
     # Total cross sections of the new file and of that with the VDOS curves
@@ -248,6 +381,38 @@ def plot_xs( plt ):
         ax.set_ylim( 0, None )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+
+def print_uij( pu, T ):
+    # U11 and U33 of Schulz and Schwarz against phonopy (interpolated), and
+    # the cells of Schulz and Schwarz.
+    for t, sites_t in schulz().items():
+        for site, ( u11, e11, u33, e33 ) in sites_t.items():
+            calc = ', '.join(
+                f'{lbl} {np.interp( t, T, d[site][0] ):.4f}'
+                f' {np.interp( t, T, d[site][1] ):.4f}'
+                for lbl, d in pu.items() )
+            an = matutils.anisotropy( ( u11, u11, u33 ) )
+            print( f'{site} at {t:g}K: U11 {u11:.4f}({1e4 * e11:.0f}) U33'
+                   f' {u33:.4f}({1e4 * e33:.0f}) Aa^2 (Schulz and Schwarz,'
+                   f' Ueq {( 2 * u11 + u33 ) / 3:.5f}, anisotropy {an:.2f},'
+                   f' U33/U11 {u33 / u11:.2f}), phonopy: {calc}' )
+    for r in read_csv( 'schulz1978_cells.csv' ):
+        print( f'Schulz and Schwarz cell at {r["T_C"]}C: a={r["a"]}'
+               f' c={r["c"]} Aa' )
+    on = osborne_numbers()
+    print( 'Apparent Debye temperatures (T^3) from 11.82 to 13.75K:'
+           f' measured {on["theta"]:.0f}K, file {on["f"]["theta"]:.0f}K,'
+           f' phonondb {on["p"]["theta"]:.0f}K' )
+    for k in ( 'f', 'p' ):
+        print( f'{k}: entropy/S-1 (Osborne and Flotow) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( on['Ts'], on[k]['sr'],
+                                                       strict = True ) ) )
+        print( f'{k}: Cv/Cp-1 (Osborne and Flotow) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( on['T'], on[k]['c'],
+                                                       strict = True ) ) )
+        print( f'{k}: dlnE (entropy of Osborne and Flotow) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( on['Ts'], on[k]['s'],
+                                                       strict = True ) ) )
 
 def summary():
     for lbl, f in files():
@@ -359,13 +524,14 @@ def signed( xs ):
     t = [ f'{round( 100 * x, 1 ) + 0.0:+.1f}%' for x in xs ]
     return ', '.join( t[:-1] ) + ' and ' + t[-1]
 
-def kawada_ueq():
-    # {T: {element: (Ueq, uncertainty or None)}}: Ueq = (2 u11 + u33)/3 of
-    # each site (U22 = U11, U12 = U11/2), averaged over the sites of the
-    # element by multiplicity, with the uncertainties of u11 (counted
-    # twice, as U22 is the same parameter) and u33 added in quadrature.
+def ueq( data ):
+    # {T: {element: (Ueq, uncertainty or None)}} of data as kawada: Ueq =
+    # (2 u11 + u33)/3 of each site (U22 = U11, U12 = U11/2), averaged over
+    # the sites of the element by multiplicity, with the uncertainties of
+    # u11 (counted twice, as U22 is the same parameter) and u33 added in
+    # quadrature.
     out = {}
-    for t, sites_t in kawada.items():
+    for t, sites_t in data.items():
         out[t] = {}
         for el in elements:
             lbls = [ k for k in sites_t if element( k ) == el ]
@@ -450,16 +616,62 @@ def bands( ph ):
                           f, 2, axis = 0 ) ).max() ) }
     return out
 
+def debye_t3( T, c ):
+    # Debye temperature (K) of the T^3 law with heat capacity c (J/(K mol
+    # atoms)) at temperature T.
+    return T * ( 12 * np.pi**4 / 5 * compare.R / c )**( 1 / 3 )
+
+def osborne_numbers():
+    # Against Osborne and Flotow 1978, for the file and phonondb: Cv/Cp-1 at
+    # the measured temperatures (from 10 K), the change of the phonon
+    # energies implied by their smoothed entropy (dlnE, at the temperatures
+    # of their Table 2, meaningful well above the lowest phonon energies
+    # only) and the relative difference of the entropies (sr), and the
+    # apparent Debye temperatures (T^3 law) of the
+    # curves and of the measurements from 11.82 to 13.75 K (where the
+    # authors' T^3 law fits).
+    T, cp, _ = osborne_cp()
+    Ts, _, S = osborne_smoothed()
+    low = ( T >= 11 ) & ( T < 14 )
+    out = { 'T' : T, 'Ts' : Ts, 'theta' : debye_t3( T[low], cp[low] / 4 )
+            .mean() }
+    for k, f in zip( ( 'f', 'p' ), ( f for _, f in files()[1:] ),
+                     strict = True ):
+        cv = compare.cv_file( f, T )
+        sf = compare.entropy_file( f, Ts )
+        out[k] = { 'c' : cv / ( cp / 4 ) - 1,
+                   's' : ( sf - S / 4 ) / ( 3 * compare.R ),
+                   'sr' : sf / ( S / 4 ) - 1,
+                   'theta' : debye_t3( T[low], cv[low] ).mean() }
+    return out
+
 def validation( ph_bands, v_pdb ):
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 1000 ) }
     f, fpd = ( f for _, f in files()[1:] )
-    kw = kawada_ueq()
-    m = { t : msd_at( f, t ) for t in kw }
-    mpd = { t : msd_at( fpd, t ) for t in kw }
+    kw = ueq( kawada )
+    sz = schulz()
+    szq = ueq( sz )
+    m = { t : msd_at( f, t ) for t in ( *kw, *szq ) }
+    mpd = { t : msd_at( fpd, t ) for t in ( *kw, *szq ) }
+    pu = phonopy_uij( list( sz ) )
     d = phonopy_results( 'phonondb' )
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
     dli = rel( mpd[293]['Li'], kw[293]['Li'][0] )
+    on = osborne_numbers()
+    To = list( on['T'] )
+    near = { t : int( np.argmin( np.abs( on['T'] - t ) ) )
+             for t in ( 12, 20, 30, 50, 100, 200, 300 ) }
+    def oc( k, ts ):
+        # Cv/Cp-1 of k ('f' or 'p') at the measured points nearest to ts.
+        return ', '.join( f'{100 * on[k]["c"][near[t]]:+.0f}% at'
+                          f' {To[near[t]]:g} K' for t in ts )
+    def os_( k, ts, key = 's' ):
+        # dlnE (or sr) from the smoothed entropy at temperatures ts.
+        Ts = list( on['Ts'] )
+        return signed( on[k][key][Ts.index( t )] for t in ts )
+    t293 = max( szq )
+    assert abs( t293 - 293.15 ) < 1e-6
     upto = at[298.15] + 1
     ks = ( at[100], at[298.15], at[500] )
     _, v = measured_velocities()
@@ -475,38 +687,87 @@ def validation( ph_bands, v_pdb ):
         f' {d["min_frequency_THz"]:.2f} THz (the silent B2g mode, stable in'
         ' the measured phonons of Kress et al. 1980). Its mean squared'
         f' displacements at 293 K are {mpd[293]["Li"]:.4f} (Li) and'
-        f' {mpd[293]["N"]:.4f} Aa^2 (N), {dli}'
-        f' and {rel( mpd[293]["N"], kw[293]["N"][0] )} from the Ueq of Kawada'
+        f' {mpd[293]["N"]:.4f} Aa^2 (N),'
+        f' {rel( mpd[t293]["Li"], szq[t293]["Li"][0] )} and'
+        f' {rel( mpd[t293]["N"], szq[t293]["N"][0] )} from the Ueq of Schulz'
+        ' and Schwarz 1978 at 20 C'
+        f' ({fn}: {rel( m[t293]["Li"], szq[t293]["Li"][0] )} and'
+        f' {rel( m[t293]["N"], szq[t293]["N"][0] )}), and {dli}'
+        f' and {rel( mpd[293]["N"], kw[293]["N"][0] )} from those of Kawada'
         f' et al. 1986 ({fn}: {rel( m[293]["Li"], kw[293]["Li"][0] )} and'
-        f' {rel( m[293]["N"], kw[293]["N"][0] )}). The entropy of NIST-JANAF'
-        ' implies phonon energies which differ from its own by'
+        f' {rel( m[293]["N"], kw[293]["N"][0] )}). Its harmonic Cv is'
+        f' {oc( "p", ( 12, 30, 50 ) )} from the measured Cp of Osborne and'
+        f' Flotow 1978 ({fn}: {oc( "f", ( 12, 30, 50 ) )}). The entropy of'
+        ' NIST-JANAF implies phonon energies which differ from its own by'
         f' {signed( spd[k] for k in ks )} at 100, 298.15 and 500 K ({fn}:'
         f' {signed( s[k] for k in ks )}).' )
+    osborne_txt = (
+        'Cp measured by Osborne and Flotow 1978 (adiabatic calorimetry,'
+        ' corrected for 1.55 mass per cent of Li2O, Table 1 of the'
+        ' publication, stated errors 1% at 15 K and 0.2% above 25 K), from'
+        ' 10 K: the authors believe their six values below 10 K are too high'
+        ' (helium desorbed from the powder sample), so they are left out' )
     cp_comment = (
-        'NIST-JANAF table Li-034 (an evaluation of calorimetry). The harmonic'
-        f' Cv of {fn} is {100 * c[at[100]]:+.1f}%, {100 * c[at[200]]:+.1f}%'
+        f'{osborne_txt}, and NIST-JANAF table Li-034 (an evaluation of'
+        ' calorimetry, from 100 K). Against Osborne and Flotow the harmonic Cv'
+        f' of {fn} is {oc( "f", ( 100, 200, 300 ) )}, that of phonondb'
+        f' {oc( "p", ( 100, 200, 300 ) )}. Against NIST-JANAF {fn} is'
+        f' {100 * c[at[100]]:+.1f}%, {100 * c[at[200]]:+.1f}%'
         f' and {100 * c[at[298.15]]:+.1f}% from Cp at 100, 200 and 298.15 K,'
-        f' that of phonondb {100 * cpd[at[100]]:+.1f}%,'
+        f' phonondb {100 * cpd[at[100]]:+.1f}%,'
         f' {100 * cpd[at[200]]:+.1f}% and {100 * cpd[at[298.15]]:+.1f}%. The'
         f' two differ by at most {pct( abs( c[:upto] - cpd[:upto] ).max() )}'
-        ' there. Above room temperature Cp rises far above the harmonic Cv'
+        ' there. Below 100 K both are far above the measurements (see the'
+        ' plot of the heat capacity below 50 K). Above room temperature Cp'
+        ' rises far above the harmonic Cv'
         f' (by {-100 * c[at[1000]]:.0f}% of Cp at 1000 K), with thermal'
         ' expansion,'
         ' anharmonicity and the mobility of Li in this fast ion conductor, so'
         ' the plot ends at 300 K.' )
+    cp_low_comment = (
+        f'{osborne_txt}. The harmonic Cv of {fn} is'
+        f' {oc( "f", ( 12, 20, 30, 50 ) )} from Cp, that of phonondb'
+        f' {oc( "p", ( 12, 20, 30, 50 ) )}.'
+        ' From 11.82 to 13.75 K, where the authors fit a T^3 law, the'
+        f' measurements give an apparent Debye temperature of'
+        f' {on["theta"]:.0f} K, {fn} {on["f"]["theta"]:.0f} K and phonondb'
+        f' {on["p"]["theta"]:.0f} K: both curves have too much weight at low'
+        ' phonon energies. In both calculations the silent B2g branch (Li at'
+        ' 1/3,2/3,0 moving along c) is soft near Gamma, partly unstable,'
+        ' while in the phonons measured by Kress et al. 1980 it lies above'
+        ' the acoustic branches (see the phonon dispersion). Cp - Cv is'
+        ' negligible here.' )
     s_comment = (
-        'NIST-JANAF table Li-034. The entropy implies phonon energies which'
+        'NIST-JANAF table Li-034, and the entropy of Osborne and Flotow 1978'
+        ' (smoothed by the authors from their measured heat capacity, Table'
+        ' 2 of the publication, from 15 to 350 K). The entropy of NIST-JANAF'
+        ' implies phonon energies which'
         f' differ from those of {fn} by {signed( s[k] for k in ks )} at 100,'
         f' 298.15 and 500 K (phonondb {signed( spd[k] for k in ks )}),'
         ' positive where the measured entropy is lower, and by'
-        f' {signed( ( s[at[1000]], spd[at[1000]] ) )} at 1000 K.' )
+        f' {signed( ( s[at[1000]], spd[at[1000]] ) )} at 1000 K. The'
+        f' entropy of {fn} is {os_( "f", ( 20, 50 ), "sr" )} from that of'
+        ' Osborne and Flotow at 20 and 50 K (phonondb'
+        f' {os_( "p", ( 20, 50 ), "sr" )}), from the excess of low phonon'
+        ' energies seen in the heat capacity. At 100 and 298.15 K their'
+        ' entropy implies phonon energies which differ from those of'
+        f' {fn} by {os_( "f", ( 100, 298.15 ) )} (phonondb'
+        f' {os_( "p", ( 100, 298.15 ) )}).' )
     def msd_comment( el ):
         ( u, e ), ( u4, _ ) = kw[293][el], kw[673][el]
         sites_txt = ( ', averaged over the two sites by multiplicity'
                       if el == 'Li' else '' )
-        text = ( f'Ueq of {el} (from U11 and U33{sites_txt}) of Kawada et'
-                 ' al. 1986 (neutron time of flight diffraction on a single'
-                 ' crystal, Table 1 of the publication) at 20 C and 400 C:'
+        sz_txt = ', '.join(
+            f'{szq[t][el][0]:.5f}({1e5 * szq[t][el][1]:.0f}) Aa^2 at'
+            f' {t - 273.15:+.0f} C ({fn} {rel( m[t][el], szq[t][el][0] )},'
+            f' phonondb {rel( mpd[t][el], szq[t][el][0] )})' for t in szq )
+        text = ( f'Ueq of {el} (from U11 and U33{sites_txt}) of Schulz and'
+                 ' Schwarz 1978 (X-ray diffraction on single crystals, Table'
+                 ' 2 of the publication, thermal diffuse scattering accounted'
+                 f' for only approximately): {sz_txt}. Kawada et al. 1986'
+                 ' (neutron time of flight diffraction on a single crystal,'
+                 ' only 18 reflections at room temperature, Table 1 of the'
+                 ' publication) give at 20 C and 400 C'
                  f' {u:.4f}({1e4 * e:.0f}) and {u4:.4f} Aa^2 (no'
                  ' uncertainties given at 400 C). At 293 K'
                  f' {fn} gives {m[293][el]:.4f} Aa^2'
@@ -514,9 +775,21 @@ def validation( ph_bands, v_pdb ):
                  f' ({rel( mpd[293][el], u )}), at 673 K {m[673][el]:.4f}'
                  f' ({rel( m[673][el], u4 )}) and {mpd[673][el]:.4f} Aa^2'
                  f' ({rel( mpd[673][el], u4 )}).' )
+        sites_el = [ k for k in sz[t293] if element( k ) == el ]
+        per_axis = '. '.join(
+            f'{k}: U11 {sz[t293][k][0]:.4f}({1e4 * sz[t293][k][1]:.0f}) and'
+            f' U33 {sz[t293][k][2]:.4f}({1e4 * sz[t293][k][3]:.0f}) Aa^2'
+            ' measured, phonopy with the force constants of phonondb'
+            f' {pu["phonondb"][k][0][-1]:.4f} and'
+            f' {pu["phonondb"][k][1][-1]:.4f} Aa^2' for k in sites_el )
+        text += ( ' The data file has no uij, and the website can not show'
+                  ' anisotropic displacements without them, so U11 and U33'
+                  ' of each site are compared in the README of the material'
+                  f' (Schulz and Schwarz at 20 C against phonopy at 293.15 K):'
+                  f' {per_axis}.' )
         if el == 'Li':
-            text += ( ' In both calculations most of the msd of'
-                      ' the Li at 1/3,2/3,0 along c comes from the unstable'
+            text += ( ' In both calculations most of U33 of'
+                      ' the Li at 1/3,2/3,0 (Li2) comes from the unstable'
                       ' B2g branch near Gamma, which is stable in the'
                       ' measured phonons (see the phonon dispersion).' )
         return text
@@ -548,6 +821,10 @@ xmin = 5
 xmax = 1000
 
 [[plot.data]]
+literature = "schulz1978_li3n_{el.lower()}"
+element = "{el}"
+
+[[plot.data]]
 literature = "kawada1986_li3n_{el.lower()}"
 element = "{el}"
 
@@ -558,9 +835,10 @@ element = "{el}"
         ' eigenvector overlap (phonopy): the largest second difference along'
         f' a branch is {msd2:.2f} THz, and the curves were checked by eye.' )
     return f'''\
-# Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF, the displacements of Li and N from neutron diffraction on a
-# single crystal, and the sound velocities of the measured acoustic phonons.
+# Validation of {fn} against the heat capacity of Osborne and
+# Flotow and the heat capacity and entropy of NIST-JANAF, the displacements
+# of Li and N from X-ray and neutron diffraction on single crystals, and the
+# sound velocities of the measured acoustic phonons.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -577,7 +855,25 @@ xmin = 5
 xmax = 300
 
 [[plot.data]]
+literature = "osborne1978_li3n_cp"
+divide_by = 4
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "janaf_li034_li3n"
+divide_by = 4
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 50 K"
+cfg = [""]
+comment = {q( cp_low_comment )}
+xmin = 5
+xmax = 50
+
+[[plot.data]]
+literature = "osborne1978_li3n_cp"
 divide_by = 4
 gamma = [0, 0]
 
@@ -588,6 +884,11 @@ cfg = [""]
 comment = {q( s_comment )}
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "osborne1978_li3n_entropy"
+divide_by = 4
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_li034_li3n_entropy"
@@ -619,8 +920,9 @@ no_data_reason = "No measured phonon spectrum of Li3N is shown."
 
 def datalib():
     # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
-    # Kawada et al. 1986 and Kress et al. 1980, the branches of phonondb and
-    # the data file with its phonon spectra.
+    # Osborne and Flotow 1978, Kawada et al. 1986, Schulz and Schwarz 1978
+    # and Kress et al. 1980, the branches of phonondb and the data file with
+    # its phonon spectra.
     ph = calculations()[0][1]
     ph_bands = bands( ph )
     compare.export_validation( fn, validation( ph_bands, velocities( ph ) ) )
@@ -645,12 +947,59 @@ def datalib():
         'janaf_li034_li3n_entropy', jref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
+    oref = ref( [ 'D.W.Osborne', 'H.E.Flotow' ], 'Lithium nitride (Li3N):'
+                ' heat capacity from 5 to 350 K and thermochemical properties'
+                ' to 1086 K', 'Journal of Chemical Thermodynamics 10 (1978)'
+                ' 675-682', 1978, '10.1016/0021-9614(78)90109-X' )
+    To, cpo, eo = osborne_cp()
+    compare.export_literature(
+        'osborne1978_li3n_cp', oref, 'Heat capacity Cp of crystalline Li3N'
+        ' per mol of Li3N, measured by adiabatic calorimetry on a powder'
+        ' sample, corrected for 1.55 mass per cent of Li2O, Table 1 of the'
+        f' publication, from {To[0]:g} K: the six values below 10 K are left'
+        ' out, as the authors believe them too high (helium desorbed from'
+        ' the powder). Uncertainties: the stated probable errors, 1% (stated'
+        ' at 15 K) below 25 K and 0.2% above.', 'heat_capacity',
+        [ { 'temperatures_K' : To.tolist(), 'cp_J_per_K_mol' : cpo.tolist(),
+            'cp_err_J_per_K_mol' : [ round( float( x ), 5 ) for x in eo ] } ] )
+    Ts, _, So = osborne_smoothed()
+    compare.export_literature(
+        'osborne1978_li3n_entropy', oref, 'Entropy of crystalline Li3N per'
+        ' mol of Li3N from 15 to 350 K, Table 2 of the publication: smoothed'
+        ' by the authors from their measured heat capacity (polynomial fits,'
+        ' from 0 to 10 K a T^3 law), so shown as calculated. Stated'
+        ' uncertainty 0.13 J/(K mol) at 298.15 K.', 'entropy',
+        [ { 'temperatures_K' : Ts.tolist(), 's_J_per_K_mol' : So.tolist() } ],
+        calculated = True )
+    sref = ref( [ 'H.Schulz', 'K.H.Schwarz' ], 'Is there an N5- ion in the'
+                ' crystal structure of the ionic conductor lithium nitride'
+                ' (Li3N)?', 'Acta Crystallographica A34 (1978) 999-1005',
+                1978, '10.1107/S0567739478002041' )
+    szq = ueq( schulz() )
+    for el in elements:
+        sites_txt = ( ' of the sites Li(1) (1b) and Li(2) (2c), averaged by'
+                      ' multiplicity' if el == 'Li' else '' )
+        compare.export_literature(
+            f'schulz1978_li3n_{el.lower()}', sref, 'Mean squared'
+            f' displacement (Ueq = (2 U11 + U33)/3){sites_txt} of {el} in'
+            ' Li3N from the anisotropic displacements of Table 2 of the'
+            ' publication, refined from X-ray diffraction (Mo K alpha) on'
+            ' single crystals at -120, -40 and 20 C (153.15, 233.15 and'
+            ' 293.15 K) with the scattering factor of N3- of the best Watson'
+            ' radius (1.39 Aa), thermal diffuse scattering accounted for only'
+            ' approximately (through the scale factor), with the esd of U11'
+            ' and U33 added in quadrature. The authors note that the'
+            ' displacements depend strongly on the Watson radius.', 'msd',
+            [ { 'temperatures_K' : list( szq ),
+                'msd_AA2' : [ round( v[el][0], 5 ) for v in szq.values() ],
+                'msd_err_AA2' : [ round( v[el][1], 5 )
+                                  for v in szq.values() ] } ] )
     kref = ref( [ 'I.Kawada', 'M.Isobe', 'F.Okamura', 'T.Ishii', 'K.Ohsumi',
                   'H.Iwasaki', 'Y.Ishii', 'Y.Sakamoto' ],
                 'Time-of-flight neutron diffraction study of Li3N at high'
                 ' temperature', 'Mineralogical Journal 13 (1986) 28-37',
                 1986, '10.2465/minerj.13.28' )
-    kw = kawada_ueq()
+    kw = ueq( kawada )
     for el in elements:
         sites_txt = ( ' of the sites Li1 (1b) and Li2 (2c), averaged by'
                       ' multiplicity' if el == 'Li' else '' )
@@ -717,7 +1066,12 @@ def main():
     plot_structures( plt, structs )
     plot_vdos( plt )
     plot_thermo()
+    plot_cp_low( plt )
     plot_msd( plt )
+    Tu = np.linspace( 5, 700, 70 )
+    pu = phonopy_uij( Tu )
+    plot_uij( plt, pu, Tu )
+    print_uij( pu, Tu )
     plot_xs( plt )
     datalib()
     summary()

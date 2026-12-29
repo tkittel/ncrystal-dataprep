@@ -1,0 +1,26 @@
+# H. Schulz and K. H. Schwarz, Acta Cryst. A34 (1978) 999,
+# https://doi.org/10.1107/S0567739478002041: anisotropic displacements of
+# Li3N (P6/mmm) at -120, -40 and +20 C (153.15, 233.15 and 293.15 K) from
+# X-ray diffraction (Mo K alpha) on single crystals (the first at 20 C, the
+# second at -40 and -120 C), refined with the scattering factor of N3- for
+# a Watson sphere of radius 1.39 A (the best fit), Table 2 (p. 1003).
+# U11 and U33 in A^2 times 100, as printed, with esd in the last digits in
+# brackets (U22 = U11 = 2 U12, U13 = U23 = 0), and the refined occupations
+# of the Li sites. The Wyckoff position of Li(2), blank in the print, is
+# 2(c) (at 1/3,2/3,0, Table 1). Thermal diffuse scattering is accounted for
+# only approximately, through the scale factor (p. 1003). The authors note
+# that the displacements depend strongly on the radius of the Watson sphere
+# (p. 1005), and that residual densities around Li(2) at room temperature
+# indicate anharmonic vibrations, not included in the refinement (p. 1004).
+# Columns: site, Wyckoff position, multiplicity, temperature (C), U11 x 100,
+# U33 x 100, occupation.
+site,wyckoff,multiplicity,T_C,U11,U33,occupation
+N,1a,1,-120,0.622(9),0.585(12),
+N,1a,1,-40,0.775(6),0.775(9),
+N,1a,1,20,0.929(9),0.950(12),
+Li1,1b,1,-120,1.25(2),0.71(3),0.997(5)
+Li1,1b,1,-40,1.60(1),0.86(2),0.998(4)
+Li1,1b,1,20,1.89(3),1.07(4),1.003(4)
+Li2,2c,2,-120,0.88(1),1.81(3),0.990(5)
+Li2,2c,2,-40,1.08(2),2.48(2),0.989(3)
+Li2,2c,2,20,1.26(2),3.07(4),0.982(4)

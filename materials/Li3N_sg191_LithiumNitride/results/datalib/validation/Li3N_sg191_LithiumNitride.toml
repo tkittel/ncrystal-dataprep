@@ -1,27 +1,33 @@
 summary = """
-Lithium nitride (alpha-Li3N, hexagonal), stable up to the melting point near 1086K and a fast Li ion conductor. The structure is the single crystal neutron refinement of Kawada et al. (1986) at 20C. The file has no uij: the displacements are anisotropic, but the measured ones are uncertain. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol), from a calculation with an unstable mode.
+Lithium nitride (alpha-Li3N, hexagonal), stable up to the melting point near 1086K and a fast Li ion conductor. The structure is the single crystal neutron refinement of Kawada et al. (1986) at 20C. The file has no uij, although the displacements of Li are anisotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol), from a calculation with an unstable mode.
 
-Against NIST-JANAF the harmonic heat capacity is within 5% of Cp from 100 to 298.15K. The unstable mode (Li at 1/3,2/3,0 moving along c) is stable in the phonons measured by Kress et al. (1980), and gives too much weight to low energies: the mean squared displacement of Li at 293K is twice the measured one, that of N 9% above it. The sound velocities of the later phonondb calculation are within 12% of those from the measured elastic constants. No measured total cross sections of Li3N were found.
+Against NIST-JANAF the harmonic heat capacity is within 5% of Cp from 100 to 298.15K. The unstable mode (Li at 1/3,2/3,0 along c) is stable in the phonons measured by Kress et al. (1980), and gives too much weight to low energies: below 50K the heat capacity is 25 to 90% above that measured by Osborne and Flotow (1978), and at 293K the mean squared displacement of Li is 22% above the X-ray value of Schulz and Schwarz (1978), that of N 3% below it. The later phonondb calculation has sound velocities within 12% of the measured ones. No measured total cross sections of Li3N were found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Li3N_sg191_LithiumNitride.ncmat against the heat capacity and entropy
-# of NIST-JANAF, the displacements of Li and N from neutron diffraction on a
-# single crystal, and the sound velocities of the measured acoustic phonons.
+# Validation of Li3N_sg191_LithiumNitride.ncmat against the heat capacity of Osborne and
+# Flotow and the heat capacity and entropy of NIST-JANAF, the displacements
+# of Li and N from X-ray and neutron diffraction on single crystals, and the
+# sound velocities of the measured acoustic phonons.
 
 [[datafile]]
 file = "Li3N_sg191_LithiumNitride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-2251, with Born charges) from which the curves of Li3N_sg191_LithiumNitride.ncmat were made. It has 577 unstable (imaginary) frequencies on the mesh, left out, down to -2.87 THz (the silent B2g mode, stable in the measured phonons of Kress et al. 1980). Its mean squared displacements at 293 K are 0.0222 (Li) and 0.0080 Aa^2 (N), +111% and -4% from the Ueq of Kawada et al. 1986 (Li3N_sg191_LithiumNitride.ncmat: +105% and +9%). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.6%, -1.0% and -3.7% at 100, 298.15 and 500 K (Li3N_sg191_LithiumNitride.ncmat: +1.5%, +1.0% and -1.4%)."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-2251, with Born charges) from which the curves of Li3N_sg191_LithiumNitride.ncmat were made. It has 577 unstable (imaginary) frequencies on the mesh, left out, down to -2.87 THz (the silent B2g mode, stable in the measured phonons of Kress et al. 1980). Its mean squared displacements at 293 K are 0.0222 (Li) and 0.0080 Aa^2 (N), +25% and -15% from the Ueq of Schulz and Schwarz 1978 at 20 C (Li3N_sg191_LithiumNitride.ncmat: +22% and -3%), and +111% and -4% from those of Kawada et al. 1986 (Li3N_sg191_LithiumNitride.ncmat: +105% and +9%). Its harmonic Cv is +114% at 11.87 K, +32% at 30.15 K, +13% at 48.5 K from the measured Cp of Osborne and Flotow 1978 (Li3N_sg191_LithiumNitride.ncmat: +90% at 11.87 K, +49% at 30.15 K, +25% at 48.5 K). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.6%, -1.0% and -3.7% at 100, 298.15 and 500 K (Li3N_sg191_LithiumNitride.ncmat: +1.5%, +1.0% and -1.4%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Li-034 (an evaluation of calorimetry). The harmonic Cv of Li3N_sg191_LithiumNitride.ncmat is +4.8%, -1.4% and -3.4% from Cp at 100, 200 and 298.15 K, that of phonondb -0.7%, -3.3% and -4.3%. The two differ by at most 5.5% there. Above room temperature Cp rises far above the harmonic Cv (by 31% of Cp at 1000 K), with thermal expansion, anharmonicity and the mobility of Li in this fast ion conductor, so the plot ends at 300 K."
+comment = "Cp measured by Osborne and Flotow 1978 (adiabatic calorimetry, corrected for 1.55 mass per cent of Li2O, Table 1 of the publication, stated errors 1% at 15 K and 0.2% above 25 K), from 10 K: the authors believe their six values below 10 K are too high (helium desorbed from the powder sample), so they are left out, and NIST-JANAF table Li-034 (an evaluation of calorimetry, from 100 K). Against Osborne and Flotow the harmonic Cv of Li3N_sg191_LithiumNitride.ncmat is +5% at 98.9 K, -1% at 200.86 K, -3% at 300.98 K, that of phonondb -1% at 98.9 K, -3% at 200.86 K, -4% at 300.98 K. Against NIST-JANAF Li3N_sg191_LithiumNitride.ncmat is +4.8%, -1.4% and -3.4% from Cp at 100, 200 and 298.15 K, phonondb -0.7%, -3.3% and -4.3%. The two differ by at most 5.5% there. Below 100 K both are far above the measurements (see the plot of the heat capacity below 50 K). Above room temperature Cp rises far above the harmonic Cv (by 31% of Cp at 1000 K), with thermal expansion, anharmonicity and the mobility of Li in this fast ion conductor, so the plot ends at 300 K."
 xmin = 5
 xmax = 300
+
+[[plot.data]]
+literature = "osborne1978_li3n_cp"
+divide_by = 4
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_li034_li3n"
@@ -29,12 +35,30 @@ divide_by = 4
 gamma = [0, 0]
 
 [[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 50 K"
+cfg = [""]
+comment = "Cp measured by Osborne and Flotow 1978 (adiabatic calorimetry, corrected for 1.55 mass per cent of Li2O, Table 1 of the publication, stated errors 1% at 15 K and 0.2% above 25 K), from 10 K: the authors believe their six values below 10 K are too high (helium desorbed from the powder sample), so they are left out. The harmonic Cv of Li3N_sg191_LithiumNitride.ncmat is +90% at 11.87 K, +69% at 19.56 K, +49% at 30.15 K, +25% at 48.5 K from Cp, that of phonondb +114% at 11.87 K, +61% at 19.56 K, +32% at 30.15 K, +13% at 48.5 K. From 11.82 to 13.75 K, where the authors fit a T^3 law, the measurements give an apparent Debye temperature of 654 K, Li3N_sg191_LithiumNitride.ncmat 530 K and phonondb 514 K: both curves have too much weight at low phonon energies. In both calculations the silent B2g branch (Li at 1/3,2/3,0 moving along c) is soft near Gamma, partly unstable, while in the phonons measured by Kress et al. 1980 it lies above the acoustic branches (see the phonon dispersion). Cp - Cv is negligible here."
+xmin = 5
+xmax = 50
+
+[[plot.data]]
+literature = "osborne1978_li3n_cp"
+divide_by = 4
+gamma = [0, 0]
+
+[[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Li-034. The entropy implies phonon energies which differ from those of Li3N_sg191_LithiumNitride.ncmat by +1.5%, +1.0% and -1.4% at 100, 298.15 and 500 K (phonondb +0.6%, -1.0% and -3.7%), positive where the measured entropy is lower, and by -18.0% and -20.5% at 1000 K."
+comment = "NIST-JANAF table Li-034, and the entropy of Osborne and Flotow 1978 (smoothed by the authors from their measured heat capacity, Table 2 of the publication, from 15 to 350 K). The entropy of NIST-JANAF implies phonon energies which differ from those of Li3N_sg191_LithiumNitride.ncmat by +1.5%, +1.0% and -1.4% at 100, 298.15 and 500 K (phonondb +0.6%, -1.0% and -3.7%), positive where the measured entropy is lower, and by -18.0% and -20.5% at 1000 K. The entropy of Li3N_sg191_LithiumNitride.ncmat is +80.6% and +38.5% from that of Osborne and Flotow at 20 and 50 K (phonondb +92.7% and +25.5%), from the excess of low phonon energies seen in the heat capacity. At 100 and 298.15 K their entropy implies phonon energies which differ from those of Li3N_sg191_LithiumNitride.ncmat by +1.5% and +1.0% (phonondb +0.6% and -1.0%)."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "osborne1978_li3n_entropy"
+divide_by = 4
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_li034_li3n_entropy"
@@ -45,9 +69,13 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Li"
 cfg = [""]
-comment = "Ueq of Li (from U11 and U33, averaged over the two sites by multiplicity) of Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, Table 1 of the publication) at 20 C and 400 C: 0.0106(24) and 0.0358 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0217 Aa^2 (+105%), phonondb 0.0222 Aa^2 (+111%), at 673 K 0.0464 (+30%) and 0.0477 Aa^2 (+33%). In both calculations most of the msd of the Li at 1/3,2/3,0 along c comes from the unstable B2g branch near Gamma, which is stable in the measured phonons (see the phonon dispersion)."
+comment = "Ueq of Li (from U11 and U33, averaged over the two sites by multiplicity) of Schulz and Schwarz 1978 (X-ray diffraction on single crystals, Table 2 of the publication, thermal diffuse scattering accounted for only approximately): 0.01150(10) Aa^2 at -120 C (Li3N_sg191_LithiumNitride.ncmat +17%, phonondb +20%), 0.01482(10) Aa^2 at -40 C (Li3N_sg191_LithiumNitride.ncmat +22%, phonondb +25%), 0.01781(15) Aa^2 at +20 C (Li3N_sg191_LithiumNitride.ncmat +22%, phonondb +25%). Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, only 18 reflections at room temperature, Table 1 of the publication) give at 20 C and 400 C 0.0106(24) and 0.0358 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0217 Aa^2 (+105%), phonondb 0.0222 Aa^2 (+111%), at 673 K 0.0464 (+30%) and 0.0477 Aa^2 (+33%). The data file has no uij, and the website can not show anisotropic displacements without them, so U11 and U33 of each site are compared in the README of the material (Schulz and Schwarz at 20 C against phonopy at 293.15 K): Li1: U11 0.0189(3) and U33 0.0107(4) Aa^2 measured, phonopy with the force constants of phonondb 0.0192 and 0.0093 Aa^2. Li2: U11 0.0126(2) and U33 0.0307(4) Aa^2 measured, phonopy with the force constants of phonondb 0.0104 and 0.0713 Aa^2. In both calculations most of U33 of the Li at 1/3,2/3,0 (Li2) comes from the unstable B2g branch near Gamma, which is stable in the measured phonons (see the phonon dispersion)."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "schulz1978_li3n_li"
+element = "Li"
 
 [[plot.data]]
 literature = "kawada1986_li3n_li"
@@ -57,9 +85,13 @@ element = "Li"
 kind = "msd"
 title = "displacements of N"
 cfg = [""]
-comment = "Ueq of N (from U11 and U33) of Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, Table 1 of the publication) at 20 C and 400 C: 0.0083(7) and 0.0303 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0091 Aa^2 (+9%), phonondb 0.0080 Aa^2 (-4%), at 673 K 0.0191 (-37%) and 0.0167 Aa^2 (-45%)."
+comment = "Ueq of N (from U11 and U33) of Schulz and Schwarz 1978 (X-ray diffraction on single crystals, Table 2 of the publication, thermal diffuse scattering accounted for only approximately): 0.00610(7) Aa^2 at -120 C (Li3N_sg191_LithiumNitride.ncmat -5%, phonondb -14%), 0.00775(5) Aa^2 at -40 C (Li3N_sg191_LithiumNitride.ncmat -2%, phonondb -13%), 0.00936(7) Aa^2 at +20 C (Li3N_sg191_LithiumNitride.ncmat -3%, phonondb -15%). Kawada et al. 1986 (neutron time of flight diffraction on a single crystal, only 18 reflections at room temperature, Table 1 of the publication) give at 20 C and 400 C 0.0083(7) and 0.0303 Aa^2 (no uncertainties given at 400 C). At 293 K Li3N_sg191_LithiumNitride.ncmat gives 0.0091 Aa^2 (+9%), phonondb 0.0080 Aa^2 (-4%), at 673 K 0.0191 (-37%) and 0.0167 Aa^2 (-45%). The data file has no uij, and the website can not show anisotropic displacements without them, so U11 and U33 of each site are compared in the README of the material (Schulz and Schwarz at 20 C against phonopy at 293.15 K): N: U11 0.0093(1) and U33 0.0095(1) Aa^2 measured, phonopy with the force constants of phonondb 0.0075 and 0.0087 Aa^2."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "schulz1978_li3n_n"
+element = "N"
 
 [[plot.data]]
 literature = "kawada1986_li3n_n"
