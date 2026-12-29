@@ -23,14 +23,16 @@
 
 # Writes TiO2_sg141_Anatase.ncmat: structure of Horn et al. (1972, COD
 # 9008213), VDOS curves of the earlier file, and shapes of the displacements
-# (uij) from phonondb (scripts/phonons.py). Also output/ with the proposed
-# dynamics: the VDOS curves of phonondb.
+# (uij) from phonondb (scripts/phonons.py). Also
+# output/TiO2_sg141_Anatase_phonondb.ncmat with the proposed dynamics: the
+# VDOS curves of phonondb, a candidate shown on the validation page.
 
 from phonons import cell, sites, spacegroup
 
 from ncdataprep import matutils, review
 
 fn = 'TiO2_sg141_Anatase.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fractions = { 'Ti' : 1 / 3, 'O' : 2 / 3 }
 hall = 426 # spglib's number of the setting (141:1)
 
@@ -143,13 +145,13 @@ def text( dyn ):
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
 
 def main():
-    for c, dyn, where in ( ( old(), dyn_old, 'results' ),
-                           ( curves(), dyn_new, 'output' ) ):
+    for c, dyn, f, where in ( ( old(), dyn_old, fn, 'results' ),
+                              ( curves(), dyn_new, fn_phonondb, 'output' ) ):
         m = review.msd( review.with_curves( composer( '' ), c ) )
         comp = review.with_curves( composer( text( dyn.format(
             mti = m['Ti'], mo = m['O'], sd = f'{softening( c ):.0%}' ) ) ),
                                    c )
-        matutils.write_ncmat( comp, fn, where = where )
+        matutils.write_ncmat( comp, f, where = where )
 
 if __name__ == '__main__':
     main()

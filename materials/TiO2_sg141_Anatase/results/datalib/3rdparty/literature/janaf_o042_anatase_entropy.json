@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o042_anatase_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-042 (titanium oxide, anatase)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of anatase per mol of TiO2, from 100 to 1200 K, from table O-042 of NIST-JANAF (anatase is metastable with respect to rutile at all temperatures). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0],
+   "s_J_per_K_mol": [9.623, 30.501, 49.907, 50.249, 67.433, 82.156, 94.842, 105.911, 115.696, 124.448, 132.355, 139.559, 146.172]
+  }
+ ]
+}

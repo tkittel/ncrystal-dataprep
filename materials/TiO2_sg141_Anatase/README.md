@@ -19,8 +19,8 @@
   soft: msd Ti 0.0064 and O 0.0080 Aa^2 at 293K against Ueq 0.0058 and
   0.0072 (Howard 1991), and the JANAF entropy implies phonon energies
   3-7% higher from 100 to 1000K.
-- **Proposed** (`output/TiO2_sg141_Anatase.ncmat`, a decision for the
-  maintainer): the curves of the current phonondb (PBEsol), with the same
+- **Proposed** (`output/TiO2_sg141_Anatase_phonondb.ncmat`, a decision
+  for the maintainer): the curves of the current phonondb (PBEsol), with the same
   structure and uij. msd Ti 0.0055, O 0.0075 Aa^2. Entropy within 0.9-3.4%
   in phonon energy (100-1000K).
 
@@ -116,13 +116,21 @@ No measured total cross sections compared. Old, new and proposed file at
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (100 to 500K, where Cp
+exceeds Cv of both candidates by more than they differ) and entropy (to
+1200K) against NIST-JANAF O-042, of the msd (Ueq) and uij of Ti and O
+against Howard et al. 1991 (COD 9015929 relabelled, room temperature
+taken as 295K, no uncertainties in the CIF, the X-ray Uiso of Horn et al.
+1972 on request), and of the phonon spectra, with the phonondb variant as
+an extra data file, and the summary of `results/summary.md`. No heat
+capacities below 100K and no measured phonon spectra are in `input/`, so
+they are not shown.
 
 ## Open issues
 
 - Decision: replace the VDOS curves by the phonondb ones
-  (`output/TiO2_sg141_Anatase.ncmat`).
+  (`output/TiO2_sg141_Anatase_phonondb.ncmat`).
 - The paper of Horn et al. 1972 was not read: the
   header relies on COD for authors and sample.
 

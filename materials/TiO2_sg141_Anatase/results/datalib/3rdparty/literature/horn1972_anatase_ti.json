@@ -1,0 +1,19 @@
+{
+ "id": "horn1972_anatase_ti",
+ "reference": {
+  "authors": ["M.Horn", "C.F.Schwerdtfeger", "E.P.Meagher"],
+  "title": "Refinement of the structure of anatase at several temperatures",
+  "publication": "Zeitschrift fur Kristallographie 136 (1972) 273-281",
+  "year": 1972,
+  "doi": "10.1524/zkri.1972.136.3-4.273"
+ },
+ "origin": "Mean squared displacement (Uiso) of Ti in anatase, from the refinement of X-ray diffraction on a natural single crystal at 25 C, as given in COD entry 9008213 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00494]
+  }
+ ]
+}
