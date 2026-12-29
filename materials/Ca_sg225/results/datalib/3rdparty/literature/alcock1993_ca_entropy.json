@@ -1,0 +1,21 @@
+{
+ "id": "alcock1993_ca_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1",
+  "year": 1993,
+  "doi": "10.1063/1.555935",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555935.pdf"
+ },
+ "origin": "Entropy of crystalline alpha-Ca (fcc) from 5 to 716 K (the transition to beta-Ca), the values adopted in Tables 4-9 and 4-10 of the publication from calorimetric measurements, including the electronic part (gamma = 1.99 mJ/(K^2 mol), section 4.7 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 298.15, 300, 400, 500, 600, 700, 716],
+   "s_J_per_K_mol": [0.0151, 0.0989, 0.2467, 0.5515, 1.0451, 1.7226, 2.5627, 3.536, 4.6099, 5.7262, 7.9786, 10.251, 12.527, 14.729, 16.819, 20.659, 24.089, 27.174, 29.968, 32.519, 34.863, 37.03, 39.045, 40.928, 42.536, 42.7, 50.29, 56.51, 61.9, 66.75, 67.48]
+  }
+ ]
+}

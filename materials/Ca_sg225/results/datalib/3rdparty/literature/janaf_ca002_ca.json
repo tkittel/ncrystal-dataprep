@@ -1,0 +1,20 @@
+{
+ "id": "janaf_ca002_ca",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table Ca-002 (calcium, alpha)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline alpha-Ca (fcc) from 100 to 716 K (the transition to beta-Ca), from table Ca-002 of NIST-JANAF, including the electronic part. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 250.0, 298.15, 300.0, 350.0, 400.0, 450.0, 500.0, 600.0, 700.0, 716.0],
+   "cp_J_per_K_mol": [19.504, 24.542, 25.411, 25.929, 25.946, 26.32, 26.868, 27.643, 28.487, 30.382, 32.406, 32.737]
+  }
+ ]
+}

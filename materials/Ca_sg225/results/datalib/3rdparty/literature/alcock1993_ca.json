@@ -1,0 +1,21 @@
+{
+ "id": "alcock1993_ca",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1",
+  "year": 1993,
+  "doi": "10.1063/1.555935",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555935.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline alpha-Ca (fcc) from 5 to 716 K (the transition to beta-Ca), the values adopted in Tables 4-9 and 4-10 of the publication from calorimetric measurements, including the electronic part (gamma = 1.99 mJ/(K^2 mol), section 4.7 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 298.15, 300, 400, 500, 600, 700, 716],
+   "cp_J_per_K_mol": [0.0256, 0.1948, 0.6483, 1.592, 2.9408, 4.579, 6.384, 8.2314, 9.946, 11.227, 13.56, 15.982, 18.017, 19.327, 20.319, 21.746, 22.73, 23.448, 23.994, 24.42, 24.761, 25.045, 25.291, 25.518, 25.719, 25.8, 27.11, 28.73, 30.51, 32.4, 32.71]
+  }
+ ]
+}

@@ -28,13 +28,16 @@
 # capacity against NIST-JANAF, heat capacity and entropy against the tables
 # of Alcock et al. 1993 (with the phonon energies they imply), msd against
 # Peng et al. 1996 and the model of Sears and Shelley 1991, and total cross
-# sections (old and new file, and against EXFOR). Also the validation data
-# for ncrystal-datalib.
+# sections (old and new file, and against EXFOR). Also the files for
+# ncrystal-datalib: validation plots, the data of Alcock et al. 1993 and
+# NIST-JANAF, and the two candidates from force constants.
 
+import json
 
 import NCrystal as NC
 import numpy as np
 import produce
+from produce import fn_heiroth, fn_stassis
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -107,7 +110,7 @@ def vdos_curves():
                compare.full_vdos( matutils.subdir( 'input' ) / fn ) ),
              ( compare.proposed( 'force constants of Stassis et al. 1983 '
                                  '(295K)' ),
-               compare.full_vdos( matutils.subdir( 'output' ) / fn ) ),
+               compare.full_vdos( matutils.subdir( 'output' ) / fn_stassis ) ),
              ( compare.candidate( 'force constants of Heiroth et al. 1986 '
                                   '(293K)' ), heiroth( 293 ) ),
              ( compare.candidate( 'force constants of Heiroth et al. 1986 '
@@ -203,7 +206,7 @@ def plot_msd( plt, cs, Ts, d ):
         print( f'{lbl}: msd at 85, 280, 293.15, 500, 705K', ' '.join(
             f'{msd_of( c, t ):.5f}' for t in ( 85, 280, 293.15, 500, 705 ) ),
             'Aa^2' )
-    est = compare.scaled_msd( matutils.subdir( 'output' ) / fn, Ts,
+    est = compare.scaled_msd( matutils.subdir( 'output' ) / fn_stassis, Ts,
                               np.exp( d ) )
     ax.plot( Ts, est, ':', color = 'C3', lw = 1, label = 'PROPOSED, scaled '
              'to the measured entropy at each temperature' )
@@ -234,7 +237,7 @@ def plot_cv():
     # JANAF up to the transition (the table goes on with the metastable
     # alpha phase).
     Tj, dev = compare.plot_cv( ( files()[1], ( 'proposed', matutils.subdir(
-        'output' ) / fn ) ), janaf_table, ttrans,
+        'output' ) / fn_stassis ) ), janaf_table, ttrans,
                                tmax = ttrans )
     for lbl, x in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1:', ' '.join(
@@ -263,6 +266,21 @@ def plot_xs( plt ):
                    loc = 'upper left' )
     plots.save( fig, 'xs.svg' )
 
+def exfor_ratios( subentry ):
+    # {(emin, emax): (mean, std, points)} of the ratio of the measured total
+    # cross sections of an EXFOR subentry to those of the data file at
+    # 293.15K, in bands of neutron energy (eV) with more than 2 points.
+    m = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K' )
+    en, x, _ = compare.exfor( subentry )
+    r = x / ( m.scatter.xsect( ekin = en ) + m.absorption.xsect( ekin = en ) )
+    out = {}
+    for lo, hi in ( ( 0, 0.0164 ), ( 0.0164, 0.1 ), ( 0.1, 1.0 ),
+                    ( 1.0, 100 ) ):
+        sel = ( en >= lo ) & ( en < hi )
+        if sel.sum() > 2:
+            out[ ( lo, hi ) ] = ( r[sel].mean(), r[sel].std(), sel.sum() )
+    return out
+
 def plot_xs_exfor( plt ):
     # Abdel-Kawi et al. 1972 (Ca metal, temperature not given) and
     # Rodriguez Palomino et al. 2019 (Ca from CaCO3 with water).
@@ -279,15 +297,10 @@ def plot_xs_exfor( plt ):
         en, x, _ = compare.exfor( s )
         axs[0].plot( en, x, 'o', ms = 2, color = f'C{i+1}',
                      label = f'{lbl} (EXFOR {s})' )
-        r = x / xs( en )
-        axs[1].plot( en, r, 'o', ms = 2, color = f'C{i+1}' )
-        for lo, hi in ( ( 0, 0.0164 ), ( 0.0164, 0.1 ), ( 0.1, 1.0 ),
-                        ( 1.0, 100 ) ):
-            sel = ( en >= lo ) & ( en < hi )
-            if sel.sum() > 2:
-                print( f'{lbl}: data/model {lo:g}-{hi:g} eV: mean '
-                       f'{r[sel].mean():.3f}, std {r[sel].std():.3f} '
-                       f'({sel.sum()} points)' )
+        axs[1].plot( en, x / xs( en ), 'o', ms = 2, color = f'C{i+1}' )
+        for ( lo, hi ), ( mean, std, n ) in exfor_ratios( s ).items():
+            print( f'{lbl}: data/model {lo:g}-{hi:g} eV: mean {mean:.3f}, '
+                   f'std {std:.3f} ({n} points)' )
     axs[0].plot( Em, xs( Em ), lw = 1, color = 'k', label = 'new file, '
                  '293.15K' )
     axs[0].set_ylabel( 'Total cross section [barn]' )
@@ -300,37 +313,151 @@ def plot_xs_exfor( plt ):
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, tmax = ttrans, note = (
-        'Cp of crystalline alpha-Ca (fcc), up to the transition at '
-        f'{ttrans:g}K' ) )
-    compare.export_cp( f'alcock1993_{el}', alcock_T, alcock_cp,
-        origin = ( 'C. B. Alcock, M. W. Chase and V. P. Itkin, '
-                   '"Thermodynamic properties of the group IIA elements", '
-                   f'J. Phys. Chem. Ref. Data 22 (1993) 1, {alcock["table"]}'
-                   ' (adopted values)' ),
-        url = alcock['url'], doi = alcock['doi'],
-        terms = 'publication-values',
-        note = ( 'Cp of crystalline alpha-Ca (fcc), including the electronic'
-                 f' part (gamma={1e3 * alcock["gamma"]:g} mJ/(K^2 mol) in '
-                 'the same review)' ) )
-    d = matutils.subdir( 'results' ) / 'datalib' / 'validation'
-    d.mkdir( parents = True, exist_ok = True )
-    ( d / fn.replace( '.ncmat', '.toml' ) ).write_text( validation )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
 
-comment = ( 'Abdel-Kawi et al. measured Ca metal of unknown purity (the '
-            'excess suggests hydrogen). The data of Rodriguez Palomino et al. '
-            '(derived from CaCO3 with water) disagree with all direct '
-            'measurements of the scattering length of Ca.' )
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
 
-validation = f"""\
-# Validation of {fn} against measured total cross sections.
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def candidates():
+    # (label, file) of the data file and of the two candidates in output/.
+    out = matutils.subdir( 'output' )
+    return ( ( fn, matutils.subdir( 'results' ) / fn ),
+             ( 'force constants of Stassis et al. 1983', out / fn_stassis ),
+             ( 'force constants of Heiroth et al. 1986 (293 K)',
+               out / fn_heiroth ) )
+
+def thermo_numbers():
+    # Per data file (as candidates): Cv/(Cp - gamma T) - 1 and the change of
+    # the phonon energies implied by the entropy (dlnE, positive where the
+    # measured entropy, less the electronic part, is lower), at the
+    # temperatures of Alcock et al. 1993.
+    T = np.asarray( alcock_T, dtype = float )
+    cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
+    sl = np.asarray( alcock_S ) - alcock['gamma'] * T
+    return list( alcock_T ), [
+        ( compare.cv_file( f, T ) / cpl - 1,
+          ( compare.entropy_file( f, T ) - sl ) / ( 3 * compare.R ) )
+        for _, f in candidates() ]
+
+def msd_at( f, t = 293.0 ):
+    return NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
+
+def validation():
+    T, th = thermo_numbers()
+    ( c, s ), ( cs, ss ), ( ch, sh ) = th
+    at = { t : T.index( t ) for t in ( 10, 20, 50, 100, 200, 298.15, 400,
+                                       500, 716 ) }
+    i100 = at[100]
+    # The heat capacity plot ends where Cp - gamma T exceeds the harmonic Cv
+    # of the data file by more than the data files differ (above 100 K).
+    spread = np.max( [ abs( c - cs ), abs( c - ch ), abs( cs - ch ) ],
+                     axis = 0 )
+    smax = max( spread[i100:] )
+    xmax = next( t for t, x in zip( T, c, strict = True )
+                 if t >= 100 and -x > smax )
+    m = [ msd_at( f ) for _, f in candidates() ]
+    sj = compare.janaf( janaf_table, 298.15, 298.15 )[2][0]
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
+    lx = { k : produce.zone_boundary( k )[0, 2] for k in ( 'stassis', 293 ) }
+    reason_stassis = (
+        'VDOS calculated from the force constants that Stassis et al. 1983'
+        ' fitted to the phonons they measured at 295 K, from which the'
+        f' published curve of {fn} was made. It starts at 0, while the curve'
+        f' of {fn} starts at 7.3 meV and is extended below as E^2, with more'
+        f' low energy modes: mean squared displacement at 293 K {m[1]:.4f}'
+        f' Aa^2 ({fn}: {m[0]:.4f} Aa^2, {rel( m[1], m[0] )}). Heat capacity'
+        f' {spct( cs[at[10]] )} from the measured one at 10 K'
+        f' ({fn}: {spct( c[at[10]] )}). The entropy at 298.15 K implies'
+        f' phonon energies {pct( ss[at[298.15]] )} above its own'
+        f' ({fn}: {pct( s[at[298.15]] )}).' )
+    reason_heiroth = (
+        'VDOS calculated from the force constants that Heiroth et al. 1986'
+        ' fitted to the phonons they measured on polycrystalline fcc Ca at'
+        f' 293 K. Mean squared displacement at 293 K {m[2]:.4f} Aa^2'
+        f' ({rel( m[2], m[0] )} from {fn}). The entropy at 298.15 K implies'
+        f' phonon energies {pct( sh[at[298.15]] )}'
+        f' {"below" if sh[at[298.15]] < 0 else "above"} its own'
+        f' ({fn}: {pct( s[at[298.15]] )} above), but its longitudinal phonon'
+        f' at the zone boundary X ({lx[293]:.2f} THz) is above that of the'
+        f' force constants of Stassis et al. 1983 ({lx["stassis"]:.2f} THz),'
+        ' which were fitted to measurements on a single crystal.' )
+    cp_comment = (
+        'The values adopted by Alcock et al. 1993 from the calorimetry of'
+        ' calcium, less the electronic part gamma T (gamma = 1.99 mJ/(K^2'
+        f' mol) from the same review). The harmonic Cv of {fn} is'
+        f' {spct( c[at[10]] )}, {spct( c[at[20]] )} and {spct( c[at[50]] )}'
+        ' from it at 10, 20 and 50 K, that of the force constants of'
+        f' Stassis et al. 1983 {spct( cs[at[10]] )}, {spct( cs[at[20]] )}'
+        f' and {spct( cs[at[50]] )}, and of those of Heiroth et al. 1986'
+        f' {spct( ch[at[10]] )}, {spct( ch[at[20]] )} and'
+        f' {spct( ch[at[50]] )}: all from phonons measured at room'
+        ' temperature, they give too much heat capacity at low'
+        ' temperatures. From 100 K the three differ by at most'
+        f' {pct( smax )}, and from {xmax:g} K Cp exceeds the'
+        f' harmonic Cv by more than that ({pct( c[T.index( xmax )] )} at'
+        f' {xmax:g} K, {pct( c[at[298.15]] )} at 298.15 K, by thermal'
+        ' expansion and anharmonicity), so the plot ends there. NIST-JANAF'
+        ' table Ca-002 is shown on request.' )
+    s_comment = (
+        'The values adopted by Alcock et al. 1993, less the electronic part.'
+        ' The entropy implies phonon energies'
+        f' {spct( s[at[100]] )}, {spct( s[at[298.15]] )},'
+        f' {spct( s[at[500]] )} and {spct( s[at[716]] )} from those of {fn}'
+        ' at 100, 298.15, 500 and 716 K (where alpha-Ca turns into bcc'
+        ' beta-Ca): the phonons soften on heating. The force constants'
+        f' of Stassis et al. 1983 give {spct( ss[at[100]] )},'
+        f' {spct( ss[at[298.15]] )}, {spct( ss[at[500]] )} and'
+        f' {spct( ss[at[716]] )}, those of Heiroth et al. 1986'
+        f' {spct( sh[at[100]] )}, {spct( sh[at[298.15]] )},'
+        f' {spct( sh[at[500]] )} and {spct( sh[at[716]] )}. The uncertainty'
+        ' of the adopted entropy at 298.15 K, 0.3 J/(K mol), is 1.2% in'
+        ' phonon energy. NIST-JANAF table Ca-002, shown on request, has an'
+        f' entropy {pct( sj / alcock_S[at[298.15]] - 1 )} lower at 298.15 K'
+        f' ({sj:.2f} against {alcock_S[at[298.15]]:.2f} J/(K mol)).' )
+    r_ak, r_rp = exfor_ratios( exfor_ak ), exfor_ratios( exfor_rp )
+    xs_comment = (
+        'Abdel-Kawi et al. 1972 measured Ca metal of unknown purity and'
+        ' temperature. Their Bragg edges are at the energies of'
+        f' {fn}, but their values are above it by a factor'
+        f' {r_ak[ ( 0, 0.0164 ) ][0]:.2f} below 16.4 meV (with large'
+        f' scatter), {r_ak[ ( 0.0164, 0.1 ) ][0]:.2f} from 16.4 to 100 meV'
+        f' and {r_ak[ ( 0.1, 1.0 ) ][0]:.2f} from 0.1 to 1 eV: an excess'
+        ' that hydrogen in the sample would explain. The data of Rodriguez'
+        ' Palomino et al. 2019, derived from measurements on CaCO3 with'
+        f' water, are {r_rp[ ( 0.1, 1.0 ) ][0]:.2f} times {fn} from 0.1 to'
+        ' 1 eV. Their scattering length of Ca (5.83 fm) disagrees with all'
+        ' direct measurements (4.6 to 4.9 fm).' )
+    gamma = ( 'gamma = [1.99e-3, 1.99e-3]\n'
+              f'gamma_reference = "{alcock["doi"]}"' )
+    return f'''\
+# Validation of {fn} against measured total cross sections and the
+# evaluated heat capacities and entropies of Alcock et al. 1993 and
+# NIST-JANAF.
+
+[[datafile]]
+file = "{fn_stassis}"
+label = "force constants of Stassis et al. 1983"
+reason = {q( reason_stassis )}
+extra = true
+
+[[datafile]]
+file = "{fn_heiroth}"
+label = "force constants of Heiroth et al. 1986"
+reason = {q( reason_heiroth )}
+extra = true
 
 [[plot]]
 kind = "total_xs"
+title = "total cross sections"
 cfg = [""]
-comment = "{comment}"
+comment = {q( xs_comment )}
 
 [[plot.data]]
 exfor = "{exfor_ak}"
@@ -338,7 +465,103 @@ exfor = "{exfor_ak}"
 [[plot.data]]
 exfor = "{exfor_rp}"
 note = "derived from CaCO3"
-"""
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 2
+xmax = {xmax:g}
+
+[[plot.data]]
+literature = "alcock1993_ca"
+{gamma}
+
+[[plot.data]]
+literature = "janaf_ca002_ca"
+extra = true
+{gamma}
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = {ttrans:g}
+
+[[plot.data]]
+literature = "alcock1993_ca_entropy"
+{gamma}
+
+[[plot.data]]
+literature = "janaf_ca002_ca_entropy"
+extra = true
+{gamma}
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of fcc Ca was found: the'
+                     ' published spectra are calculated from force'
+                     ' constants fitted to phonons measured by neutron'
+                     ' scattering. The phonons measured on a single'
+                     ' crystal by Stassis et al. 1983 are not among the'
+                     ' data used.' )}
+'''
+
+def ref( authors, title, publication, year, doi, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year, 'doi' : doi }
+    if url:
+        r['url'] = url
+    return r
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of Alcock et
+    # al. 1993 and of NIST-JANAF, and the data files of the candidates from
+    # force constants.
+    compare.export_validation( fn, validation() )
+    for f in ( fn_stassis, fn_heiroth ):
+        compare.export_datafile( f )
+    aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
+                ' properties of the group IIA elements', 'Journal of Physical'
+                ' and Chemical Reference Data 22 (1993) 1', 1993,
+                alcock['doi'], alcock['url'] )
+    origin = ( ' of crystalline alpha-Ca (fcc) from 5 to 716 K (the'
+               ' transition to beta-Ca), the values adopted in'
+               f' {alcock["table"]} of the publication from calorimetric'
+               ' measurements, including the electronic part (gamma = 1.99'
+               ' mJ/(K^2 mol), section 4.7 there). An evaluation, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'alcock1993_ca', aref, 'Heat capacity Cp' + origin, 'heat_capacity',
+        [ { 'temperatures_K' : alcock_T, 'cp_J_per_K_mol' : alcock_cp } ],
+        calculated = True )
+    compare.export_literature(
+        'alcock1993_ca_entropy', aref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
+        calculated = True )
+    jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
+                ' Edition, table Ca-002 (calcium, alpha)', 'Journal of'
+                ' Physical and Chemical Reference Data, Monograph 9 (1998)',
+                1998, '10.18434/T42S31' )
+    T, cp, S = compare.janaf( janaf_table, tmax = ttrans )
+    origin = ( ' of crystalline alpha-Ca (fcc) from 100 to 716 K (the'
+               ' transition to beta-Ca), from table Ca-002 of NIST-JANAF,'
+               ' including the electronic part. An evaluation, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'janaf_ca002_ca', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_ca002_ca_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
 
 def summary():
     for lbl, f in files():
@@ -363,7 +586,7 @@ def main():
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

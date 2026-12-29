@@ -1,9 +1,31 @@
-# Validation of Ca_sg225.ncmat against measured total cross sections.
+summary = """
+Calcium in its fcc structure (alpha-Ca), stable from 0 to 716K, where it turns into bcc beta-Ca. The lattice parameter is that of Bernstein and Smith (1959), a=5.5884Aa at 26C, also adopted by Alcock et al. (1993). The site is cubic, so the displacements are isotropic. The VDOS curve is that of Stassis et al. (1983), calculated from force constants fitted to phonons measured at 295K, as published from 7.3meV, below which NCrystal extends it as E^2.
+
+That extension has more low energy modes than the force constants give: their own spectrum has a 6% smaller mean squared displacement at 293K. Up to 500K the evaluated entropy implies phonon energies within 4% of those of the curve, at 716K 8% lower, as the phonons soften on heating. Below 50K the heat capacity is too high (16% at 20K). The measured total cross sections of Ca metal are 24 to 59% above the file, probably from hydrogen in the sample.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Ca_sg225.ncmat against measured total cross sections and the
+# evaluated heat capacities and entropies of Alcock et al. 1993 and
+# NIST-JANAF.
+
+[[datafile]]
+file = "Ca_sg225_stassis_fc.ncmat"
+label = "force constants of Stassis et al. 1983"
+reason = "VDOS calculated from the force constants that Stassis et al. 1983 fitted to the phonons they measured at 295 K, from which the published curve of Ca_sg225.ncmat was made. It starts at 0, while the curve of Ca_sg225.ncmat starts at 7.3 meV and is extended below as E^2, with more low energy modes: mean squared displacement at 293 K 0.0240 Aa^2 (Ca_sg225.ncmat: 0.0254 Aa^2, -5.6%). Heat capacity +11.2% from the measured one at 10 K (Ca_sg225.ncmat: +26.0%). The entropy at 298.15 K implies phonon energies 1.8% above its own (Ca_sg225.ncmat: 2.3%)."
+extra = true
+
+[[datafile]]
+file = "Ca_sg225_heiroth_fc.ncmat"
+label = "force constants of Heiroth et al. 1986"
+reason = "VDOS calculated from the force constants that Heiroth et al. 1986 fitted to the phonons they measured on polycrystalline fcc Ca at 293 K. Mean squared displacement at 293 K 0.0240 Aa^2 (-5.5% from Ca_sg225.ncmat). The entropy at 298.15 K implies phonon energies 0.1% below its own (Ca_sg225.ncmat: 2.3% above), but its longitudinal phonon at the zone boundary X (5.04 THz) is above that of the force constants of Stassis et al. 1983 (4.63 THz), which were fitted to measurements on a single crystal."
+extra = true
 
 [[plot]]
 kind = "total_xs"
+title = "total cross sections"
 cfg = [""]
-comment = "Abdel-Kawi et al. measured Ca metal of unknown purity (the excess suggests hydrogen). The data of Rodriguez Palomino et al. (derived from CaCO3 with water) disagree with all direct measurements of the scattering length of Ca."
+comment = "Abdel-Kawi et al. 1972 measured Ca metal of unknown purity and temperature. Their Bragg edges are at the energies of Ca_sg225.ncmat, but their values are above it by a factor 1.59 below 16.4 meV (with large scatter), 1.38 from 16.4 to 100 meV and 1.24 from 0.1 to 1 eV: an excess that hydrogen in the sample would explain. The data of Rodriguez Palomino et al. 2019, derived from measurements on CaCO3 with water, are 1.44 times Ca_sg225.ncmat from 0.1 to 1 eV. Their scattering length of Ca (5.83 fm) disagrees with all direct measurements (4.6 to 4.9 fm)."
 
 [[plot.data]]
 exfor = "30467002"
@@ -11,3 +33,47 @@ exfor = "30467002"
 [[plot.data]]
 exfor = "23531002"
 note = "derived from CaCO3"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1993 from the calorimetry of calcium, less the electronic part gamma T (gamma = 1.99 mJ/(K^2 mol) from the same review). The harmonic Cv of Ca_sg225.ncmat is +26.0%, +15.9% and +7.1% from it at 10, 20 and 50 K, that of the force constants of Stassis et al. 1983 +11.2%, +11.1% and +6.8%, and of those of Heiroth et al. 1986 +12.3%, +5.7% and +4.0%: all from phonons measured at room temperature, they give too much heat capacity at low temperatures. From 100 K the three differ by at most 0.9%, and from 160 K Cp exceeds the harmonic Cv by more than that (1.0% at 160 K, 3.2% at 298.15 K, by thermal expansion and anharmonicity), so the plot ends there. NIST-JANAF table Ca-002 is shown on request."
+xmin = 2
+xmax = 160
+
+[[plot.data]]
+literature = "alcock1993_ca"
+gamma = [1.99e-3, 1.99e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot.data]]
+literature = "janaf_ca002_ca"
+extra = true
+gamma = [1.99e-3, 1.99e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1993, less the electronic part. The entropy implies phonon energies +3.7%, +2.3%, -1.2% and -7.8% from those of Ca_sg225.ncmat at 100, 298.15, 500 and 716 K (where alpha-Ca turns into bcc beta-Ca): the phonons soften on heating. The force constants of Stassis et al. 1983 give +3.2%, +1.8%, -1.7% and -8.3%, those of Heiroth et al. 1986 +1.6%, -0.1%, -3.7% and -10.3%. The uncertainty of the adopted entropy at 298.15 K, 0.3 J/(K mol), is 1.2% in phonon energy. NIST-JANAF table Ca-002, shown on request, has an entropy 2.2% lower at 298.15 K (41.59 against 42.54 J/(K mol))."
+xmin = 5
+xmax = 716
+
+[[plot.data]]
+literature = "alcock1993_ca_entropy"
+gamma = [1.99e-3, 1.99e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot.data]]
+literature = "janaf_ca002_ca_entropy"
+extra = true
+gamma = [1.99e-3, 1.99e-3]
+gamma_reference = "10.1063/1.555935"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of fcc Ca was found: the published spectra are calculated from force constants fitted to phonons measured by neutron scattering. The phonons measured on a single crystal by Stassis et al. 1983 are not among the data used."

@@ -21,23 +21,23 @@ NCMAT v8
 #    https://www.crystallography.net/cod/9012731.html
 #    https://www.materialsproject.org/materials/mp-45
 #
-# The VDOS curve was calculated for NCrystal from the force constants fitted
-# to the phonons measured at 295K (Table II) of:
+# The VDOS curve was calculated for NCrystal from the force constants of an
+# eight-neighbour Born-von Karman fit to the phonons measured at 295K
+# (Table II) of:
 #
 #    "Lattice dynamics of fcc Ca"
 #    Stassis, C., Zaretsky, J., Misemer, D. K., Skriver, H. L., Harmon,
 #    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
 #    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 #
-# Below 7.3meV this curve has fewer modes than the E^2 extension of the
-# earlier curve (from 0.0254 to 0.0239Aa^2 in the mean squared
-# displacement at 293K). The force constants fitted in a later study (M.
-# Heiroth et al., Phys. Rev. B 34 (1986) 6681) to the phonons measured at
+# It starts at 0. The curve of Ca_sg225.ncmat, from a figure of the same
+# paper, starts at 7.3meV, and NCrystal extends it as E^2 below, with more
+# modes than the force constants give: the mean squared displacement at
+# 293K is 0.0240Aa^2 here, against 0.0254Aa^2. The force constants fitted
+# by Heiroth et al. (Phys. Rev. B 34 (1986) 6681) to the phonons measured at
 # 293K give the same within 0.5%. Up to 500K the measured entropies [1]
-# imply phonon energies within 3% of those of this curve. At 716K they are
-# about 8% lower (anharmonicity and thermal expansion), and the mean squared
-# displacement about 18% larger (0.068Aa^2, as from the force constants
-# fitted at 705K in the later study).
+# imply phonon energies within 3% of those of the curve. At 716K they are
+# about 8% lower (anharmonicity and thermal expansion).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

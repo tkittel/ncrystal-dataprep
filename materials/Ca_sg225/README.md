@@ -15,10 +15,11 @@
   295K, msd at 293.15K 0.02542 Aa^2). The curve of the paper starts at 0,
   that of the file at 7.3 meV: the E^2 extension below has too many low
   energy modes and makes the msd 6% too high. The header now says so.
-- **Proposed** (`output/Ca_sg225.ncmat`, not applied): the VDOS
+- **Proposed** (`output/Ca_sg225_stassis_fc.ncmat`, not applied): the VDOS
   calculated from the force constants of Stassis et al. (Table II), msd
   at 293.15K 0.0240 Aa^2 (-5.6%). The force constants of Heiroth et al.
-  1986 at 293K give the same msd within 0.2%. The measured entropies
+  1986 at 293K give the same msd within 0.2%
+  (`output/Ca_sg225_heiroth_fc.ncmat`). The measured entropies
   agree with it within 3.2% in phonon energies up to 500K.
 
 ## Review of the existing file
@@ -240,19 +241,25 @@ Total cross sections against EXFOR (new file at 293.15K):
   0.1 to 1 eV. Their value of b (5.83 fm) disagrees with all direct
   measurements (4.6 to 4.9 fm), see the same report.
 
-The validation plot definition (`results/datalib/validation/Ca_sg225.toml`)
-keeps the two data sets that ncrystal-datalib already shows, with a
-comment on both.
-
 Old and new file at 77, 293.15 and 600K: the Bragg edges move by 0.22%,
 the rest only through the density per atom:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp (Ca-002,
-up to 716K), the Cp table of Alcock et al. 1993 (id `alcock1993_Ca`, with
-gamma in its note) and the validation plot definition. No VDOS curves
-(the Materials Project curve is at a wrong volume and not our own work).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the total cross sections against the two
+EXFOR data sets (with a comment on both), of the heat capacity (to the
+temperature where Cp - Cv exceeds the differences between the candidates,
+160K) and entropy (to 716K) against the adopted values of Alcock et al.
+1993 less gamma T, with NIST-JANAF Ca-002 on request, and of the phonon
+spectrum (no measured one exists), with the two curves from force
+constants (`output/Ca_sg225_stassis_fc.ncmat` and
+`output/Ca_sg225_heiroth_fc.ncmat`) as extra data files, and the summary
+of `results/summary.md`. Not shown: the B factors of Peng et al. 1996
+(calculated from the same spectrum, without zero-point motion), and the
+phonons measured by Stassis et al. 1983 (Table I, not transcribed), which
+would show the longitudinal phonon at X of the force constants of Heiroth
+et al. to be too high.
 
 ## Open issues
 

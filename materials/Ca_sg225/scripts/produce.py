@@ -25,8 +25,10 @@
 
 # Writes results/Ca_sg225.ncmat: the room temperature cell of Bernstein and
 # Smith (1959, COD 9011033), and the VDOS curve of the file in NCrystal
-# 4.4.6 (Stassis et al. 1983). Also the proposed file in output/: the VDOS
-# from the force constants of Stassis et al. instead.
+# 4.4.6 (Stassis et al. 1983). Also two candidates in output/, shown on the
+# validation page: the VDOS from the force constants of Stassis et al.
+# (Ca_sg225_stassis_fc.ncmat, the proposed file) and from those fitted at
+# 293K by Heiroth et al. 1986 (Ca_sg225_heiroth_fc.ncmat).
 
 import functools
 
@@ -36,6 +38,8 @@ import numpy as np
 from ncdataprep import bvk, matutils
 
 fn = 'Ca_sg225.ncmat'
+fn_stassis = 'Ca_sg225_stassis_fc.ncmat'
+fn_heiroth = 'Ca_sg225_heiroth_fc.ncmat'
 a = 5.5884
 mass = 40.078
 
@@ -138,24 +142,43 @@ expansion), and the mean squared displacement about 17% larger than from
 this curve.
 """
 
-vdos_new = """
-The VDOS curve was calculated for NCrystal from the force constants fitted
-to the phonons measured at 295K (Table II) of:
+vdos_stassis = """
+The VDOS curve was calculated for NCrystal from the force constants of an
+eight-neighbour Born-von Karman fit to the phonons measured at 295K
+(Table II) of:
 
    "Lattice dynamics of fcc Ca"
    Stassis, C., Zaretsky, J., Misemer, D. K., Skriver, H. L., Harmon,
    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 
-Below 7.3meV this curve has fewer modes than the E^2 extension of the
-earlier curve (from 0.0254 to 0.0239Aa^2 in the mean squared
-displacement at 293K). The force constants fitted in a later study (M.
-Heiroth et al., Phys. Rev. B 34 (1986) 6681) to the phonons measured at
+It starts at 0. The curve of Ca_sg225.ncmat, from a figure of the same
+paper, starts at 7.3meV, and NCrystal extends it as E^2 below, with more
+modes than the force constants give: the mean squared displacement at
+293K is {msd}Aa^2 here, against {msd_file}Aa^2. The force constants fitted
+by Heiroth et al. (Phys. Rev. B 34 (1986) 6681) to the phonons measured at
 293K give the same within 0.5%. Up to 500K the measured entropies [1]
-imply phonon energies within 3% of those of this curve. At 716K they are
-about 8% lower (anharmonicity and thermal expansion), and the mean squared
-displacement about 18% larger (0.068Aa^2, as from the force constants
-fitted at 705K in the later study).
+imply phonon energies within 3% of those of the curve. At 716K they are
+about 8% lower (anharmonicity and thermal expansion).
+"""
+
+vdos_heiroth = """
+The VDOS curve was calculated for NCrystal from the force constants of a
+three-neighbour Born-von Karman fit to the phonons of polycrystalline fcc
+Ca measured at 293K (Table II) of:
+
+   "Lattice dynamics of fcc and bcc calcium"
+   Heiroth, M., Buchenau, U., Schober, H. R. and Evers, J. [Physical
+   Review B 34, 1986]
+   DOI: https://dx.doi.org/10.1103/PhysRevB.34.6681
+
+The mean squared displacement at 293K is {msd}Aa^2. These force
+constants put the longitudinal phonon at the zone boundary X at
+{lx:.2f}THz, those fitted to the single crystal measurements of Stassis et
+al. (Phys. Rev. B 27 (1983) 3303) at {lx_stassis:.2f}THz. Up to 400K the
+measured entropies [1] imply phonon energies within 2% of those of the
+curve. At 716K they are about 10% lower (anharmonicity and thermal
+expansion).
 """
 
 def composer( vdos ):
@@ -180,9 +203,20 @@ def main():
             f'msd at 293.15K {bvk.msd( ( E, w ), mass, 293.15 ):.5f} Aa^2, '
             f'mean energy {np.average( E.mean( axis = 1 ), weights = w ):.3f}'
             ' meV' )
-    comp = composer( vdos_new )
-    comp.set_dyninfo_vdos( 'Ca', *bvk.curve( model( 'stassis' ) ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    msd_file = NC.createInfo( f'{matutils.subdir( "results" ) / fn};'
+                              'temp=293K' ).atominfos[0].msd
+    lx = { s : zone_boundary( s )[0, 2] for s in ( 'stassis', 293 ) }
+    for src, f, text in ( ( 'stassis', fn_stassis, vdos_stassis ),
+                          ( 293, fn_heiroth, vdos_heiroth ) ):
+        curve = bvk.curve( model( src ) )
+        c = composer( '' )
+        c.set_dyninfo_vdos( 'Ca', *curve )
+        msd = c.load( 'temp=293K' ).info.atominfos[0].msd
+        comp = composer( text.format(
+            msd = f'{msd:.4f}', msd_file = f'{msd_file:.4f}', lx = lx[src],
+            lx_stassis = lx['stassis'] ) )
+        comp.set_dyninfo_vdos( 'Ca', *curve )
+        matutils.write_ncmat( comp, f, where = 'output' )
 
 if __name__ == '__main__':
     main()

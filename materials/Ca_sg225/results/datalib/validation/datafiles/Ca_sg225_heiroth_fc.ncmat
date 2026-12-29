@@ -1,0 +1,83 @@
+NCMAT v8
+#
+# Calcium (alpha-Ca, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 716K.
+#
+# Structure converted from:
+#
+#    "Coefficients of thermal expansion for face-centered cubic and
+#     body-centered cubic calcium"
+#    Bernstein, B. T. and Smith, J. F. [Acta Crystallographica 12, 1959]
+#    DOI: https://dx.doi.org/10.1107/S0365110X59001268
+#    Crystallography Open Database entry 9011033
+#    https://www.crystallography.net/cod/9011033.html
+#
+# That entry has a=5.5884Aa at 26C, the value at 298K adopted in [1].
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008464.html
+#    https://www.crystallography.net/cod/9012731.html
+#    https://www.materialsproject.org/materials/mp-45
+#
+# The VDOS curve was calculated for NCrystal from the force constants of a
+# three-neighbour Born-von Karman fit to the phonons of polycrystalline fcc
+# Ca measured at 293K (Table II) of:
+#
+#    "Lattice dynamics of fcc and bcc calcium"
+#    Heiroth, M., Buchenau, U., Schober, H. R. and Evers, J. [Physical
+#    Review B 34, 1986]
+#    DOI: https://dx.doi.org/10.1103/PhysRevB.34.6681
+#
+# The mean squared displacement at 293K is 0.0240Aa^2. These force
+# constants put the longitudinal phonon at the zone boundary X at
+# 5.04THz, those fitted to the single crystal measurements of Stassis et
+# al. (Phys. Rev. B 27 (1983) 3303) at 4.63THz. Up to 400K the
+# measured entropies [1] imply phonon energies within 2% of those of the
+# curve. At 716K they are about 10% lower (anharmonicity and thermal
+# expansion).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# Reference:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IIA elements", J. Phys. Chem. Ref. Data 22
+#       (1993) 1, https://doi.org/10.1063/1.555935
+#
+@CELL
+  cubic 5.5884
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ca 0 0 0
+@DYNINFO
+  element Ca
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015623839137136 0.020883864979972
+  vdos_density .01144494 .03624232 .06981415 .1094899 .1667147 .2243209 .3154989
+     .3948505 .4951845 .5791141 .7229388 .8419662 .9854095 1.118934 1.30129
+     1.419936 1.633956 1.848358 1.99409 2.208874 2.38627 2.631192 3.013072
+     3.165289 3.229 3.606301 3.958805 4.264767 4.269345 4.858378 5.123519 5.61527
+     5.326858 5.829672 6.247031 7.012316 7.066107 7.594864 7.668111 7.763104
+     8.876316 9.194103 9.407742 9.512654 10.29511 10.47136 11.07985 11.4808
+     12.02444 12.89502 12.64971 13.584 14.37866 14.49578 15.82988 15.35148
+     16.32392 17.36007 17.64619 17.76789 18.72698 19.6132 19.97333 20.24725
+     21.40357 22.70905 23.18402 24.18889 24.16752 26.44049 26.39547 27.75131
+     27.68493 29.79767 30.37678 31.27407 32.9271 32.24879 35.03793 37.09535
+     37.87932 38.38023 41.48296 41.94457 44.54829 45.17166 48.36861 51.06123
+     54.18989 57.3548 63.65944 66.7469 67.09826 68.7017 67.68119 67.36913 68.0398
+     68.85811 70.73775 70.40852 70.42149 72.95655 71.33327 73.60052 74.33299
+     74.29408 73.94806 76.11421 75.0319 77.71192 77.87024 80.0814 78.65041
+     79.90172 79.45308 79.64802 81.78517 83.34321 83.66596 84.25614 84.27598
+     84.34808 86.99377 85.71193 86.7374 88.59301 88.12911 89.82601 93.61047
+     90.86368 91.58395 93.83021 94.04996 93.42735 98.01754 96.17414 96.97986
+     89.99692 84.67426 82.72099 79.00978 77.87444 76.84897 74.2731 72.40528
+     70.54968 67.61977 67.83951 67.02158 67.13145 65.49559 67.94938 68.10809
+     67.58315 67.52211 66.50885 67.21691 65.38572 67.11924 65.42234 64.4335 65.52
+     62.96855 63.65219 63.18829 61.79658 60.05085 60.67345 57.89004 57.13315
+     65.65429 67.0582 67.15587 72.86918 80.35265 92.34084 101.4846 109.2733
+     119.1983 128.7693 134.3606 145.0059 155.3338 162.1703 132.9567 107.9914
+     94.00112 80.7433 66.63093 53.78818 31.3744 24.94082 23.03638 19.63036
+     18.04333 15.62616 12.23235 9.82739 5.066294 0
