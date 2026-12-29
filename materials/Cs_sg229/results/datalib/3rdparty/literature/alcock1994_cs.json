@@ -1,0 +1,21 @@
+{
+ "id": "alcock1994_cs",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 23 (1994) 385",
+  "year": 1994,
+  "doi": "10.1063/1.555945",
+  "url": "https://srd.nist.gov/jpcrdreprint/1.555945.pdf"
+ },
+ "origin": "Heat capacity Cp of crystalline caesium from 5 to 298.15 K, the values adopted in Table 6.5 of the publication from the calorimetry of Lien and Phillips 1964 and Martin 1970 at low temperatures and of Filby and Martin 1965 above, including the electronic part (gamma = 3.60(10) mJ/(K^2 mol), Table 6.1 there). An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 298.15],
+   "cp_J_per_K_mol": [3.475, 10.958, 16.393, 19.466, 22.426, 23.71, 24.386, 24.795, 25.126, 25.52, 25.657, 25.813, 25.989, 26.193, 26.42, 26.656, 26.884, 27.083, 27.232, 27.306, 27.544, 27.798, 28.039, 28.259, 28.483, 28.76, 29.159, 29.762, 30.132, 30.712, 31.465, 32.199]
+  }
+ ]
+}

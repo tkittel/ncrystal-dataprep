@@ -89,9 +89,15 @@ the file is, and by the effect of anisotropic `uij`):
   Machine-learned potentials give a 40% larger msd. Absorption is 1/v,
   16% below ENDF/B-VIII.0 at 0.5eV (resonance at 4.28eV). Questions in its
   `open.json`: the VDOS, absorption, the cell, the name.
-- New materials being made: Cs_sg229 and Co_sg194 (survey of December
-  2026: also possible alpha-U and h-BN, C60 not modelled as its molecules
-  rotate at room temperature).
+- Cs_sg229: new material, VDOS of own DFPT phonons (PBE) scaled by 0.881
+  to the evaluated entropy at 298.15K: msd within 9% of that of the
+  measured phonons from 77 to 295K, unscaled 27 to 29% low. Cell measured
+  at 78K (room temperature about 1.6% larger). Alcock et al. 1994 read:
+  their bcc cell at 298K is that of fcc Cs-II at 2.3GPa. Questions in its
+  `open.json`: the VDOS, the cell, the Alcock errors, a denser DFPT.
+- New material being made: Co_sg194 (survey of December 2026: also
+  possible alpha-U and h-BN, C60 not modelled as its molecules rotate at
+  room temperature).
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
   080200 (uij errors name the site, a space group not fitting the uij is
   BadInput) and 080300 (latticecells with occupancies), all discussed. A

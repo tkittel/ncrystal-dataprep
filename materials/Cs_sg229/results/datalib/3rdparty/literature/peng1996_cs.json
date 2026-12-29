@@ -1,0 +1,20 @@
+{
+ "id": "peng1996_cs",
+ "reference": {
+  "authors": ["L.-M.Peng", "G.Ren", "S.L.Dudarev", "M.J.Whelan"],
+  "title": "Debye-Waller factors and absorptive scattering factors of elemental crystals",
+  "publication": "Acta Crystallographica A52 (1996) 456-470",
+  "year": 1996,
+  "doi": "10.1107/S010876739600089X"
+ },
+ "origin": "Debye-Waller factor B of caesium, calculated from the phonon density of states of Sears and Shelley 1991 (from the force constants Nuecker and Buchenau 1985 fitted to time-of-flight spectra of polycrystals), from Table 36 of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [75, 77, 80, 100, 150, 200, 250, 290, 293, 295],
+   "b_AA2": [4.6623, 4.7859, 4.9711, 6.2027, 9.2455, 12.2181, 15.0971, 17.3172, 17.4803, 17.5888]
+  }
+ ]
+}

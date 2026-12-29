@@ -1,0 +1,38 @@
+{
+ "BM_fit_data": {
+  "Cs-X/BCC": {
+   "E0": 0,
+   "bulk_deriv": 3.4899395646229787,
+   "bulk_modulus_ev_ang3": 0.012185479790869511,
+   "min_volume": 116.84172285179223,
+   "residuals": 0
+  },
+  "Cs-X/Diamond": {
+   "E0": 0,
+   "bulk_deriv": 3.1528154895252603,
+   "bulk_modulus_ev_ang3": 0.004248485190259468,
+   "min_volume": 377.51195120825054,
+   "residuals": 0
+  },
+  "Cs-X/FCC": {
+   "E0": 0,
+   "bulk_deriv": 3.5251367539764367,
+   "bulk_modulus_ev_ang3": 0.012156753099465662,
+   "min_volume": 117.36057894318543,
+   "residuals": 0
+  },
+  "Cs-X/SC": {
+   "E0": 0,
+   "bulk_deriv": 3.690944521092315,
+   "bulk_modulus_ev_ang3": 0.009604706908801424,
+   "min_volume": 128.35905522569587,
+   "residuals": 0
+  }
+ },
+ "num_atoms_in_sim_cell": {
+  "Cs-X/BCC": 1,
+  "Cs-X/Diamond": 2,
+  "Cs-X/FCC": 1,
+  "Cs-X/SC": 1
+ }
+}

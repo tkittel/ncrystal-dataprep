@@ -1,0 +1,384 @@
+diff --git a/data/Cs_sg229.ncmat b/data/Cs_sg229.ncmat
+new file mode 100644
+index 0000000..cf28f10
+--- /dev/null
++++ b/data/Cs_sg229.ncmat
+@@ -0,0 +1,93 @@
++NCMAT v8
++#
++# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
++#
++# Under usual conditions this phase exists from 0 to 301.6K (melting point).
++#
++# Structure converted from:
++#
++#    "X-ray study of the alkali metals at low temperatures"
++#    Barrett, C. S. [Acta Crystallographica 9, 1956]
++#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
++#    Crystallography Open Database entry 9011011
++#    https://www.crystallography.net/cod/9011011.html
++#
++# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
++# below). NCrystal does not model thermal expansion: at room temperature the
++# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
++# room temperature was found), so densities and cross sections per volume
++# are about 5% too high there, and Bragg edges about 1.6% too short in
++# wavelength.
++#
++# This crystal structure is also compatible with structure obtained from:
++#
++#    https://www.crystallography.net/cod/9011010.html
++#    https://www.materialsproject.org/materials/mp-1
++#
++# The VDOS curve was calculated for NCrystal by density functional
++# perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
++# q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
++# overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
++# phonons are 7% too stiff at 20K.
++#
++# Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
++# the measured entropy implies energies 12% below those calculated, and
++# their mean squared displacement at 293K, 0.162Aa^2, is 27% below 0.221Aa^2
++# obtained from the phonons measured by neutron scattering (Nuecker and
++# Buchenau 1985, via Peng et al. 1996). The energies of this curve are
++# therefore scaled by 0.881, to match the entropy at 298.15K (an
++# empirical correction). This gives 0.209Aa^2 at 293K and 0.056Aa^2 at
++# 78K, 6 and 9% below the values from the measured phonons. Below 200K the
++# entropy implies energies 4 to 10% above those of this curve, and its heat
++# capacity is 17% too high at 10K: there the unscaled curve, shown on the
++# validation page of this file, fits within 3.3%.
++#
++# References:
++#
++#    "Thermodynamic properties of the group IA elements"
++#    Alcock, C. B. et al. [J. Phys. Chem. Ref. Data 23, 1994]
++#    DOI: https://dx.doi.org/10.1063/1.555945
++#
++#    "Debye-Waller factors and absorptive scattering factors of elemental
++#    crystals"
++#    Peng, L.-M. et al. [Acta Crystallographica A52, 1996]
++#    DOI: https://dx.doi.org/10.1107/S010876739600089X
++#
++# The site is cubic (m-3m), so its displacements are isotropic (no uij).
++#
++@CELL
++  cubic 6.067
++@SPACEGROUP
++  229
++@ATOMSITES
++  Cs 0 0 0
++@DYNINFO
++  element Cs
++  fraction 1
++  type vdos
++  vdos_egrid 2.9220176059053e-05 0.0039057635332268
++  vdos_density .0435167 .09670379 .1740668 .3384633 .4786837 .5028597 .9863786
++     1.073412 1.40704 1.605283 2.233857 2.398254 2.973641 3.258918 3.82947
++     4.598265 4.438704 5.686183 5.782886 7.170586 7.629929 8.18114 9.322245
++     10.19741 10.50203 12.18468 13.18073 13.93985 16.26558 16.1592 18.25284
++     20.03219 20.21593 21.47308 25.71354 25.54914 25.98431 30.32147 32.1395
++     34.89073 35.77557 42.26923 43.83099 42.31758 47.41387 57.11326 57.44688
++     64.25483 71.30454 104.1887 129.9941 168.9077 177.9736 182.7025 182.1754
++     197.7061 193.2045 197.5368 198.6828 207.3087 215.9637 219.1163 218.6473
++     217.9607 232.5484 251.1881 255.738 243.6452 254.7323 265.3068 263.8514
++     279.4353 273.4009 299.2064 301.5127 305.9514 308.5915 328.6333 327.3472
++     339.1837 356.0053 346.5912 361.8946 382.2749 377.9571 404.0284 398.0956
++     396.1954 352.6207 331.6698 322.1106 304.2011 300.1686 290.8125 277.7478
++     279.7786 262.5701 266.0466 286.514 265.1086 267.6519 265.9789 256.2989
++     256.062 255.298 264.7701 273.0818 266.8106 269.5183 262.5798 266.0563
++     268.2902 276.7614 278.9276 279.8172 283.4678 296.1312 294.1874 303.6015
++     315.8829 319.3546 330.1854 341.6206 370.3465 406.2671 415.6329 417.0399
++     416.6869 390.4947 398.9128 389.1264 381.5109 396.8288 383.1742 382.6859
++     386.1479 372.6674 379.7993 363.0018 364.7328 355.8554 366.3816 361.1983
++     345.658 343.3468 345.2325 354.5499 349.1248 344.4202 336.858 331.2492
++     317.9621 328.585 315.7137 311.6183 308.5721 300.507 307.7646 308.9879
++     303.2679 296.9193 298.1571 297.2288 305.4292 293.5153 306.0481 290.885
++     315.9506 308.9879 321.9849 310.6899 327.0909 340.0879 342.4088 343.6466
++     370.5689 387.8982 404.2992 442.5165 470.5219 520.3437 617.6664 686.829
++     722.7254 799.779 918.4539 928.6658 721.1782 628.652 555.4666 498.0632
++     459.6911 417.4509 377.841 340.0879 290.7303 245.705 192.7887 105.5232 0
+diff --git a/tests/scripts/analysevdos.log b/tests/scripts/analysevdos.log
+index 09538e6..4e069b1 100644
+--- a/tests/scripts/analysevdos.log
++++ b/tests/scripts/analysevdos.log
+@@ -1,53 +1,48 @@
+-==> HfO2_sg14_HafniumOxide.ncmat;temp=0.001;vdoslux=0//O => cv=6.6094618082e-16; debye_temp=822.891651151; entropy=2.20315393607e-16; gamma0=2.25297046179; integral=0.0400901204354; msd=0.00276335982341; teff=332.60685632
+-==> HfO2_sg14_HafniumOxide.ncmat;temp=0.001;vdoslux=0//Hf => cv=7.6978334592e-15; debye_temp=287.253767983; entropy=2.5659444864e-15; gamma0=6.45405140397; integral=0.0127715876799; msd=0.000709589152227; teff=117.58915692
+-==> PbO-alpha_sg129_Litharge.ncmat;temp=0.001;vdoslux=0//O => cv=4.37059851033e-14; debye_temp=545.458273931; entropy=1.45686617011e-14; gamma0=1.99457668545; integral=0.018476585351; msd=0.00416887200525; teff=242.422294967
+-==> PbO-alpha_sg129_Litharge.ncmat;temp=0.001;vdoslux=0//Pb => cv=5.17561764549e-13; debye_temp=116.608098927; entropy=1.72520588183e-13; gamma0=9.33004112287; integral=0.00495449595133; msd=0.00150566135187; teff=63.4874114833
+-==> ZnO_sg186_ZincOxide.ncmat;temp=0.001;vdoslux=0//O => cv=1.75186257866e-15; debye_temp=760.185863349; entropy=5.83954192885e-16; gamma0=1.63214565138; integral=0.0115251863686; msd=0.00299130230843; teff=317.426869081
+-==> ZnO_sg186_ZincOxide.ncmat;temp=0.001;vdoslux=0//Zn => cv=8.44097441797e-15; debye_temp=290.148485429; entropy=2.81365813932e-15; gamma0=4.27620378599; integral=0.0118374928952; msd=0.00191737611779; teff=129.367559326
+-==> Fe_sg225_Iron-gamma.ncmat;temp=300;vdoslux=0//Fe => cv=2.81724666758; debye_temp=333.935151743; entropy=3.76851383533; gamma0=5.9913801528; integral=0.0050909723466; msd=0.00724865028067; teff=318.859683681
+-==> Nylon11_C11H21NO.ncmat;temp=300;vdoslux=0//H => cv=0.512874268408; debye_temp=858.087511847; entropy=0.400997410107; gamma0=15.0007315641; integral=0.0466765012152; msd=0.0712290608962; teff=1217.20486617
+-==> Nylon11_C11H21NO.ncmat;temp=300;vdoslux=0//C => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0238200785327; teff=326.120219816
+-==> Nylon11_C11H21NO.ncmat;temp=300;vdoslux=0//N => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0204261214106; teff=326.120219816
+-==> Nylon11_C11H21NO.ncmat;temp=300;vdoslux=0//O => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0178822672261; teff=326.120219816
+-==> Ca_sg229_Calcium-gamma.ncmat;temp=990000.0;vdoslux=0//Ca => cv=2.999999995; debye_temp=180.703562675; entropy=29.825806679; gamma0=32887.9500813; integral=0.00519060661178; msd=110.087162066; teff=990000.001649
+-==> NaCl_sg225_SodiumChloride.ncmat;temp=990000.0;vdoslux=0//Na => cv=2.99999998705; debye_temp=282.477222421; entropy=28.4412312754; gamma0=25111.9726098; integral=0.00692540527628; msd=78.5371089807; teff=990000.004273
+-==> NaCl_sg225_SodiumChloride.ncmat;temp=990000.0;vdoslux=0//Cl => cv=2.99999998983; debye_temp=246.214486029; entropy=28.8455704436; gamma0=33099.1818251; integral=0.00708460977695; msd=67.034659785; teff=990000.003357
+-==> Ti_sg194.ncmat;temp=990000.0;vdoslux=0//Ti => cv=2.99999998; debye_temp=373.314223599; entropy=27.7903926004; gamma0=17856.4609032; integral=0.015376488295; msd=21.5962352036; teff=990000.0066
+-==> CaCO3_sg62_Aragonite.ncmat;temp=1000000.0;vdoslux=0//C => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> CaCO3_sg62_Aragonite.ncmat;temp=1000000.0;vdoslux=0//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> CaCO3_sg62_Aragonite.ncmat;temp=1000000.0;vdoslux=0//Ca => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> MgO2H2_sg164_MagnesiumHydroxide.ncmat;temp=1000000.0;vdoslux=0//H => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> MgO2H2_sg164_MagnesiumHydroxide.ncmat;temp=1000000.0;vdoslux=0//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> MgO2H2_sg164_MagnesiumHydroxide.ncmat;temp=1000000.0;vdoslux=0//Mg => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Sr_sg225.ncmat;temp=1000000.0;vdoslux=0//Sr => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Be3N2_sg206_BerylliumNitride.ncmat;temp=0.001;vdoslux=3//Be => cv=7.28612820711e-17; debye_temp=1202.18784372; entropy=2.42870940237e-17; gamma0=1.94406950989; integral=0.0483368215003; msd=0.00335798589593; teff=451.716586947
+-==> Be3N2_sg206_BerylliumNitride.ncmat;temp=0.001;vdoslux=3//N => cv=1.01427179553e-16; debye_temp=1175.71422899; entropy=3.38090598512e-17; gamma0=1.98784421803; integral=0.0445020956698; msd=0.00220923364881; teff=442.927436373
+-==> Lu2SiO5_sg15.ncmat;temp=0.001;vdoslux=3//O => cv=3.35189022743e-15; debye_temp=673.693426573; entropy=1.11729674248e-15; gamma0=3.39271714506; integral=0.0348461135367; msd=0.00337534201507; teff=331.588915915
+-==> Lu2SiO5_sg15.ncmat;temp=0.001;vdoslux=3//Si => cv=4.42840638364e-15; debye_temp=765.146461445; entropy=1.47613546121e-15; gamma0=2.98720748759; integral=0.0305428919238; msd=0.00169298979075; teff=414.269015685
+-==> Lu2SiO5_sg15.ncmat;temp=0.001;vdoslux=3//Lu => cv=3.32864944081e-14; debye_temp=210.571658655; entropy=1.1095498136e-14; gamma0=10.8545055668; integral=0.0127104847711; msd=0.000987473210712; teff=92.4032892542
+-==> SiC-beta_sg216_BetaSiliconCarbide.ncmat;temp=0.001;vdoslux=3//C => cv=1.36423063307e-16; debye_temp=1331.3127412; entropy=4.54743544355e-17; gamma0=1.54009161684; integral=0.00731882896959; msd=0.00227520542809; teff=521.651762868
+-==> SiC-beta_sg216_BetaSiliconCarbide.ncmat;temp=0.001;vdoslux=3//Si => cv=2.83640864938e-16; debye_temp=826.219626468; entropy=9.45469549794e-17; gamma0=2.48107083297; integral=0.0321824771143; msd=0.00156784601348; teff=330.947997504
+-==> LaBr3_sg176_LanthanumBromide.ncmat;temp=300;vdoslux=3//Br => cv=2.92957556278; debye_temp=197.702057724; entropy=5.20895274731; gamma0=13.0933846608; integral=0.00863592331409; msd=0.0141468456222; teff=307.128194155
+-==> LaBr3_sg176_LanthanumBromide.ncmat;temp=300;vdoslux=3//La => cv=2.92966630539; debye_temp=166.620273772; entropy=5.43786425051; gamma0=18.3707654975; integral=0.00812586342321; msd=0.0114177774976; teff=307.133285214
+-==> Polylactide_C3H4O2.ncmat;temp=300;vdoslux=3//H => cv=0.615709054993; debye_temp=713.258640411; entropy=0.577753009138; gamma0=20.5045650874; integral=0.0406386981126; msd=0.0978148387411; teff=1200.57954747
+-==> Polylactide_C3H4O2.ncmat;temp=300;vdoslux=3//C => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0238200785327; teff=326.120219816
+-==> Polylactide_C3H4O2.ncmat;temp=300;vdoslux=3//O => cv=2.74938065376; debye_temp=399.999917433; entropy=3.26620381576; gamma0=4.72074694107; integral=0.0114897691286; msd=0.0178822672261; teff=326.120219816
+-==> AcrylicGlass_C5O2H8.ncmat;temp=990000.0;vdoslux=3//H => cv=2.99999796914; debye_temp=534.497312941; entropy=21.914869724; gamma0=110803.56954; integral=0.0228265135926; msd=500.305366591; teff=990000.670186
+-==> AcrylicGlass_C5O2H8.ncmat;temp=990000.0;vdoslux=3//C => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=74.9680281804; teff=990000.008081
+-==> AcrylicGlass_C5O2H8.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=56.2801802476; teff=990000.008081
+-==> Ho2O3_sg206_HolmiumOxide.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999990625; debye_temp=781.615025849; entropy=25.4096251871; gamma0=8747.85388361; integral=0.019442566561; msd=14.739728669; teff=990000.030938
+-==> Ho2O3_sg206_HolmiumOxide.ncmat;temp=990000.0;vdoslux=3//Ho => cv=2.99999998653; debye_temp=270.042432222; entropy=28.6756877491; gamma0=73286.3835673; integral=0.0114208001226; msd=11.978759537; teff=990000.004443
+-==> PbO-beta_sg57_Massicot.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999993981; debye_temp=427.264434112; entropy=26.1570889994; gamma0=23892.1839015; integral=0.0161012871889; msd=49.3266698969; teff=990000.019864
+-==> PbO-beta_sg57_Massicot.ncmat;temp=990000.0;vdoslux=3//Pb => cv=2.99999999423; debye_temp=116.983706716; entropy=30.5067592261; gamma0=318712.118374; integral=0.00869797271681; msd=50.8042970324; teff=990000.001903
+-==> ZnS_sg216_Sphalerite.ncmat;temp=990000.0;vdoslux=3//S => cv=2.99999995629; debye_temp=396.656681727; entropy=26.7427121133; gamma0=19385.7445534; integral=0.00450744149479; msd=28.5577429848; teff=990000.014424
+-==> ZnS_sg216_Sphalerite.ncmat;temp=990000.0;vdoslux=3//Zn => cv=2.9999999844; debye_temp=240.02088203; entropy=28.7366812595; gamma0=52943.6621703; integral=0.00745755464887; msd=38.2406048611; teff=990000.005148
+-==> Fe_sg229_Iron-alpha.ncmat;temp=1000000.0;vdoslux=3//Fe => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Nylon12_C12H23NO.ncmat;temp=1000000.0;vdoslux=3//H => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Nylon12_C12H23NO.ncmat;temp=1000000.0;vdoslux=3//C => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Nylon12_C12H23NO.ncmat;temp=1000000.0;vdoslux=3//N => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Nylon12_C12H23NO.ncmat;temp=1000000.0;vdoslux=3//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=1000000.0;vdoslux=3//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+-==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=1000000.0;vdoslux=3//Y => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> PbF2-beta_sg225_BetaLeadFlouride.ncmat;temp=0.001;vdoslux=0//F => cv=3.04214447758e-15; debye_temp=360.207533831; entropy=1.01404815919e-15; gamma0=2.18660171971; integral=0.0119082477044; msd=0.00531632244247; teff=136.05982495
++==> PbF2-beta_sg225_BetaLeadFlouride.ncmat;temp=0.001;vdoslux=0//Pb => cv=5.30144134181e-14; debye_temp=134.782408354; entropy=1.76714711394e-14; gamma0=5.84371820949; integral=0.00311626563676; msd=0.00130263518773; teff=54.3812360335
++==> ZnF2_sg136_ZincFlouride.ncmat;temp=0.001;vdoslux=0//F => cv=2.34948329302e-15; debye_temp=461.406559786; entropy=7.83161097673e-16; gamma0=2.4709343474; integral=0.0148361940549; msd=0.00415030812868; teff=201.568514197
++==> ZnF2_sg136_ZincFlouride.ncmat;temp=0.001;vdoslux=0//Zn => cv=8.41751343594e-15; debye_temp=299.961162489; entropy=2.80583781198e-15; gamma0=3.8024533292; integral=0.0176710676619; msd=0.00185465268884; teff=132.709934589
++==> Dy2O3_sg206_DysprosiumOxide.ncmat;temp=300;vdoslux=0//O => cv=2.20177362992; debye_temp=770.302172651; entropy=1.58630515308; gamma0=3.19945987327; integral=0.0182856160349; msd=0.00539094171518; teff=392.595529247
++==> Dy2O3_sg206_DysprosiumOxide.ncmat;temp=300;vdoslux=0//Dy => cv=2.8641364406; debye_temp=264.220338753; entropy=4.45532058287; gamma0=23.694194319; integral=0.0117139983735; msd=0.00393078620348; teff=314.251575717
++==> V_sg229.ncmat;temp=300;vdoslux=0//V => cv=2.79591161625; debye_temp=353.607801018; entropy=3.59299337732; gamma0=8.55225774904; integral=0.0144714759037; msd=0.00711497325582; teff=321.139572802
++==> CaSiO3_sg2_Wollastonite.ncmat;temp=990000.0;vdoslux=0//O => cv=2.99999995554; debye_temp=538.999888669; entropy=26.5472343458; gamma0=11025.9202593; integral=0.0154824639008; msd=30.995449117; teff=990000.014673
++==> CaSiO3_sg2_Wollastonite.ncmat;temp=990000.0;vdoslux=0//Si => cv=2.99999995554; debye_temp=538.999888669; entropy=26.5472343458; gamma0=11025.9202593; integral=0.0154824639008; msd=17.6569932778; teff=990000.014673
++==> CaSiO3_sg2_Wollastonite.ncmat;temp=990000.0;vdoslux=0//Ca => cv=2.99999995554; debye_temp=538.999888669; entropy=26.5472343458; gamma0=11025.9202593; integral=0.0154824639008; msd=12.3735055779; teff=990000.014673
++==> Na2Ca3Al2F14_sg199_NAC.ncmat;temp=990000.0;vdoslux=0//F => cv=2.99999994189; debye_temp=443.432744329; entropy=26.6397863894; gamma0=29446.7470359; integral=0.0231156763327; msd=38.5659269767; teff=990000.019178
++==> Na2Ca3Al2F14_sg199_NAC.ncmat;temp=990000.0;vdoslux=0//Na => cv=2.99999998093; debye_temp=272.433394236; entropy=28.4929061021; gamma0=77549.5621073; integral=0.00863532976823; msd=84.4347255764; teff=990000.006294
++==> Na2Ca3Al2F14_sg199_NAC.ncmat;temp=990000.0;vdoslux=0//Al => cv=2.99999986834; debye_temp=500.293461843; entropy=25.39002356; gamma0=23133.5983294; integral=0.0087257977822; msd=21.3333977682; teff=990000.043448
++==> Na2Ca3Al2F14_sg199_NAC.ncmat;temp=990000.0;vdoslux=0//Ca => cv=2.99999996928; debye_temp=385.245153724; entropy=27.3277730032; gamma0=38781.5948603; integral=0.0159590401758; msd=24.2212046654; teff=990000.010138
++==> Th_sg225.ncmat;temp=990000.0;vdoslux=0//Th => cv=2.99999999692; debye_temp=134.126548706; entropy=30.6736576635; gamma0=55687.9762882; integral=0.00342822298847; msd=34.5133946648; teff=990000.001015
++==> Bi_sg166.ncmat;temp=1000000.0;vdoslux=0//Bi => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=1000000.0;vdoslux=0//C => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=1000000.0;vdoslux=0//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> MgCO3_sg167_MagnesiumCarbonate.ncmat;temp=1000000.0;vdoslux=0//Mg => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> Si_sg227.ncmat;temp=1000000.0;vdoslux=0//Si => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> BO3H3_sg2_BoricAcid.ncmat;temp=0.001;vdoslux=3//H => cv=6.45822807675e-16; debye_temp=2159.6294; entropy=2.15274269225e-16; gamma0=3.23186375014; integral=0.0372075025107; msd=0.0167128991844; teff=1197.67300734
++==> BO3H3_sg2_BoricAcid.ncmat;temp=0.001;vdoslux=3//B => cv=6.22940097545e-15; debye_temp=829.567913029; entropy=2.07646699182e-15; gamma0=8.01227744431; integral=0.0141377301626; msd=0.00405697470297; teff=657.525543593
++==> BO3H3_sg2_BoricAcid.ncmat;temp=0.001;vdoslux=3//O => cv=8.54433950088e-15; debye_temp=434.829404261; entropy=2.84811316696e-15; gamma0=16.075407823; integral=0.0245441936983; msd=0.00522951232428; teff=377.755153092
++==> Li3N_sg191_LithiumNitride.ncmat;temp=0.001;vdoslux=3//Li => cv=1.60757959824e-15; debye_temp=618.383372394; entropy=5.35859866081e-16; gamma0=2.57572924833; integral=0.0332534638192; msd=0.00847627960705; teff=287.75703725
++==> Li3N_sg191_LithiumNitride.ncmat;temp=0.001;vdoslux=3//N => cv=1.43679601391e-15; debye_temp=671.44552002; entropy=4.78932004635e-16; gamma0=2.37217777378; integral=0.0207107582673; msd=0.00386841129939; teff=279.941778791
++==> Polystyrene_C8H8.ncmat;temp=0.001;vdoslux=3//H => cv=1.89811817269e-15; debye_temp=1879.37720185; entropy=6.32706057563e-16; gamma0=4.02589912791; integral=0.067601453088; msd=0.0192051219962; teff=1193.12318126
++==> Polystyrene_C8H8.ncmat;temp=0.001;vdoslux=3//C => cv=3.65284363335e-15; debye_temp=399.999896601; entropy=1.21761454445e-15; gamma0=1.50075001424; integral=0.0114897691286; msd=0.00757252689956; teff=149.999987745
++==> Ag_sg225.ncmat;temp=300;vdoslux=3//Ag => cv=2.93441113181; debye_temp=191.642189803; entropy=5.31758014576; gamma0=11.6731290921; integral=0.00643379543482; msd=0.0111445293701; teff=306.635464336
++==> KBr_sg225_PotassiumBromide.ncmat;temp=300;vdoslux=3//K => cv=2.93486446806; debye_temp=180.131668365; entropy=5.30035819067; gamma0=11.8703906126; integral=0.00372119123639; msd=0.0347565507497; teff=306.581164306
++==> KBr_sg225_PotassiumBromide.ncmat;temp=300;vdoslux=3//Br => cv=2.96843770145; debye_temp=125.715396936; entropy=6.51943190509; gamma0=24.2474221961; integral=0.00513145242188; msd=0.0347399475326; teff=303.176479434
++==> PbS_sg225_LeadSulfide.ncmat;temp=300;vdoslux=3//S => cv=2.84799409122; debye_temp=307.812198883; entropy=4.01795305312; gamma0=6.86463938318; integral=0.01245443716; msd=0.0147862568424; teff=315.593735242
++==> PbS_sg225_LeadSulfide.ncmat;temp=300;vdoslux=3//Pb => cv=2.97594756212; debye_temp=118.227206295; entropy=6.91048958708; gamma0=45.4183104451; integral=0.00284621942471; msd=0.0151380200767; teff=302.41846515
++==> Zn_sg194.ncmat;temp=300;vdoslux=3//Zn => cv=2.90406699829; debye_temp=210.143835477; entropy=4.94612366024; gamma0=12.5810775653; integral=0.010116424026; msd=0.0153223893585; teff=309.785662127
++==> Fe_sg229_Iron-alpha.ncmat;temp=990000.0;vdoslux=3//Fe => cv=2.99999997282; debye_temp=433.392535338; entropy=27.286702191; gamma0=14254.1708424; integral=0.00960568682606; msd=13.7344744109; teff=990000.00897
++==> Nylon12_C12H23NO.ncmat;temp=990000.0;vdoslux=3//H => cv=2.99999804403; debye_temp=828.671141706; entropy=21.7975856665; gamma0=43834.5961778; integral=0.0464852850742; msd=208.142990039; teff=990000.645469
++==> Nylon12_C12H23NO.ncmat;temp=990000.0;vdoslux=3//C => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=74.9680281804; teff=990000.008081
++==> Nylon12_C12H23NO.ncmat;temp=990000.0;vdoslux=3//N => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=64.2863558751; teff=990000.008081
++==> Nylon12_C12H23NO.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999997551; debye_temp=399.999917379; entropy=27.4419874072; gamma0=14857.4274944; integral=0.0114897691286; msd=56.2801802476; teff=990000.008081
++==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=990000.0;vdoslux=3//O => cv=2.99999991197; debye_temp=739.793340254; entropy=25.540186226; gamma0=9642.8739783; integral=0.0246631361087; msd=16.4533544193; teff=990000.029049
++==> Y2O3_sg206_Yttrium_Oxide.ncmat;temp=990000.0;vdoslux=3//Y => cv=2.99999997027; debye_temp=385.913396995; entropy=27.4651648055; gamma0=39476.860616; integral=0.0189963428054; msd=10.880939268; teff=990000.00981
++==> CeO2_sg225_CeriumOxide.ncmat;temp=1000000.0;vdoslux=3//O => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> CeO2_sg225_CeriumOxide.ncmat;temp=1000000.0;vdoslux=3//Ce => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> NaCl_sg225_SodiumChloride.ncmat;temp=1000000.0;vdoslux=3//Na => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> NaCl_sg225_SodiumChloride.ncmat;temp=1000000.0;vdoslux=3//Cl => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
++==> Ti_sg194.ncmat;temp=1000000.0;vdoslux=3//Ti => NCBadInput: Material temperature (1e+06K) is within the supported range, but the derived effective temperature (1e+06K) is not. Such temperatures at the very top of the supported range are not supported (the effective temperature always exceeds the actual one).
+ ==> vdos_clathrate_H.ncmat;temp=0.001;vdoslux=0//H => cv=1.92584467472e-14; debye_temp=1933.40243361; entropy=6.41948224907e-15; gamma0=3.76542238659; integral=0.999909093334; msd=0.0186684716078; teff=1210.7840784
+ ==> vdos_clathrate_H.ncmat;temp=300;vdoslux=0//H => cv=0.586792833387; debye_temp=1160.93098832; entropy=0.329619847168; gamma0=8.85439373773; integral=0.999909093334; msd=0.0438989258379; teff=1231.47455842
+ ==> vdos_clathrate_H.ncmat;temp=990000.0;vdoslux=0//H => cv=2.99999788223; debye_temp=1104.52906662; entropy=21.7825148784; gamma0=23630.7150723; integral=0.999909093334; msd=117.157994006; teff=990000.698865
+diff --git a/tests/scripts/atomsites.log b/tests/scripts/atomsites.log
+index e704506..206c154 100644
+--- a/tests/scripts/atomsites.log
++++ b/tests/scripts/atomsites.log
+@@ -1,4 +1,4 @@
+-Checked 114 materials: 285 sites expanding to 1929 positions
++Checked 115 materials: 286 sites expanding to 1931 positions
+ Al_sg225.ncmat (setting 225):
+   Al   (0, 0, 0) multiplicity 4
+ Al2O3_sg167_Corundum.ncmat (setting 167:h):
+diff --git a/tests/scripts/browsefiles.log b/tests/scripts/browsefiles.log
+index 579a83e..a6e30d4 100644
+--- a/tests/scripts/browsefiles.log
++++ b/tests/scripts/browsefiles.log
+@@ -32,6 +32,7 @@ stdlib::Ca_sg225.ncmat
+ stdlib::Ca_sg229_Calcium-gamma.ncmat
+ stdlib::CeO2_sg225_CeriumOxide.ncmat
+ stdlib::Cr_sg229.ncmat
++stdlib::Cs_sg229.ncmat
+ stdlib::Cu2O_sg224_Cuprite.ncmat
+ stdlib::Cu_sg225.ncmat
+ stdlib::Dy2O3_sg206_DysprosiumOxide.ncmat
+@@ -213,6 +214,7 @@ stdlib::Ca_sg225.ncmat
+ stdlib::Ca_sg229_Calcium-gamma.ncmat
+ stdlib::CeO2_sg225_CeriumOxide.ncmat
+ stdlib::Cr_sg229.ncmat
++stdlib::Cs_sg229.ncmat
+ stdlib::Cu2O_sg224_Cuprite.ncmat
+ stdlib::Cu_sg225.ncmat
+ stdlib::Dy2O3_sg206_DysprosiumOxide.ncmat
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 3e0064a..f6f4415 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -280,6 +280,7 @@ stdlib::Be_sg194.ncmat
+ stdlib::Ba_sg229.ncmat
+ stdlib::Ca_sg229_Calcium-gamma.ncmat
+ stdlib::Cr_sg229.ncmat
++stdlib::Cs_sg229.ncmat
+ stdlib::Fe_sg229_Iron-alpha.ncmat
+ stdlib::K_sg229.ncmat
+ stdlib::Mo_sg229.ncmat
+@@ -441,7 +442,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 31 lines of output
++  -> 33 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============
+diff --git a/tests/scripts/ncmatparser.log b/tests/scripts/ncmatparser.log
+index eb3bf06..7f79b19 100644
+--- a/tests/scripts/ncmatparser.log
++++ b/tests/scripts/ncmatparser.log
+@@ -1929,6 +1929,7 @@ Loading stdlib::Ca_sg225.ncmat
+ Loading stdlib::Ca_sg229_Calcium-gamma.ncmat
+ Loading stdlib::CeO2_sg225_CeriumOxide.ncmat
+ Loading stdlib::Cr_sg229.ncmat
++Loading stdlib::Cs_sg229.ncmat
+ Loading stdlib::Cu2O_sg224_Cuprite.ncmat
+ Loading stdlib::Cu_sg225.ncmat
+ Loading stdlib::Dy2O3_sg206_DysprosiumOxide.ncmat
+diff --git a/tests/scripts/sgsym.log b/tests/scripts/sgsym.log
+index b75754c..4bbbea4 100644
+--- a/tests/scripts/sgsym.log
++++ b/tests/scripts/sgsym.log
+@@ -4,4 +4,4 @@ All parsed identically by NCrystal and gemmi (string representations identical f
+ All 530 space group settings: operations, centring vectors, representatives and centrosymmetry consistent with spglib and gemmi
+ Hall symbols of additional (non-ITVB) gemmi settings consistent with gemmi
+ Orbits of 6872 sites in the 530 settings consistent with spglib (18 random sites correctly rejected as being close to a special position)
+-All 114 crystals with space groups in the standard library reconstructed from one site per orbit
++All 115 crystals with space groups in the standard library reconstructed from one site per orbit
+diff --git a/tests/scripts/vdoseval.log b/tests/scripts/vdoseval.log
+index 6128e67..3dbaa9c 100644
+--- a/tests/scripts/vdoseval.log
++++ b/tests/scripts/vdoseval.log
+@@ -12,48 +12,45 @@ Validating VDOS integral of stdlib::C_sg227_Diamond.ncmat / C
+ Validating VDOS integral of stdlib::CaO_sg225_CalciumOxide.ncmat / O
+ Validating VDOS integral of stdlib::CaO_sg225_CalciumOxide.ncmat / Ca
+ Validating VDOS integral of stdlib::Cr_sg229.ncmat / Cr
+-Validating VDOS integral of stdlib::Fe_sg225_Iron-gamma.ncmat / Fe
+-Validating VDOS integral of stdlib::Ge_sg227.ncmat / Ge
+-Validating VDOS integral of stdlib::KF_sg225_PotassiumFlouride.ncmat / F
+-Validating VDOS integral of stdlib::KF_sg225_PotassiumFlouride.ncmat / K
+-Validating VDOS integral of stdlib::LaBr3_sg176_LanthanumBromide.ncmat / Br
+-Validating VDOS integral of stdlib::LaBr3_sg176_LanthanumBromide.ncmat / La
+-Validating VDOS integral of stdlib::LiH_sg225_LithiumHydride.ncmat / H
+-Validating VDOS integral of stdlib::LiH_sg225_LithiumHydride.ncmat / Li
+-Validating VDOS integral of stdlib::Mg2SiO4_sg62_MagnesiumSilicate.ncmat / O
+-Validating VDOS integral of stdlib::Mg2SiO4_sg62_MagnesiumSilicate.ncmat / Mg
+-Validating VDOS integral of stdlib::Mg2SiO4_sg62_MagnesiumSilicate.ncmat / Si
+-Validating VDOS integral of stdlib::MgH2_sg136_MagnesiumHydride.ncmat / H
+-Validating VDOS integral of stdlib::MgH2_sg136_MagnesiumHydride.ncmat / Mg
+-Validating VDOS integral of stdlib::Na2Ca3Al2F14_sg199_NAC.ncmat / F
+-Validating VDOS integral of stdlib::Na2Ca3Al2F14_sg199_NAC.ncmat / Na
+-Validating VDOS integral of stdlib::Na2Ca3Al2F14_sg199_NAC.ncmat / Al
+-Validating VDOS integral of stdlib::Na2Ca3Al2F14_sg199_NAC.ncmat / Ca
+-Validating VDOS integral of stdlib::NaI_sg225_SodiumIodide.ncmat / Na
+-Validating VDOS integral of stdlib::NaI_sg225_SodiumIodide.ncmat / I
+-Validating VDOS integral of stdlib::Nylon11_C11H21NO.ncmat / H
+-Validating VDOS integral of stdlib::Nylon11_C11H21NO.ncmat / C
+-Validating VDOS integral of stdlib::Nylon11_C11H21NO.ncmat / N
+-Validating VDOS integral of stdlib::Nylon11_C11H21NO.ncmat / O
+-Validating VDOS integral of stdlib::PVC_C2H3Cl.ncmat / H
+-Validating VDOS integral of stdlib::PVC_C2H3Cl.ncmat / C
+-Validating VDOS integral of stdlib::PVC_C2H3Cl.ncmat / Cl
+-Validating VDOS integral of stdlib::Pb_sg225.ncmat / Pb
+-Validating VDOS integral of stdlib::Polylactide_C3H4O2.ncmat / H
+-Validating VDOS integral of stdlib::Polylactide_C3H4O2.ncmat / C
+-Validating VDOS integral of stdlib::Polylactide_C3H4O2.ncmat / O
+-Validating VDOS integral of stdlib::Rubber_C5H8.ncmat / H
+-Validating VDOS integral of stdlib::Rubber_C5H8.ncmat / C
+-Validating VDOS integral of stdlib::Si_sg227.ncmat / Si
+-Validating VDOS integral of stdlib::Ta_sg229.ncmat / Ta
+-Validating VDOS integral of stdlib::TiO2_sg141_Anatase.ncmat / O
+-Validating VDOS integral of stdlib::TiO2_sg141_Anatase.ncmat / Ti
+-Validating VDOS integral of stdlib::UO2_sg225_UraniumDioxide.ncmat / O
+-Validating VDOS integral of stdlib::UO2_sg225_UraniumDioxide.ncmat / U
+-Validating VDOS integral of stdlib::Y2SiO5_sg15_YSO.ncmat / O
+-Validating VDOS integral of stdlib::Y2SiO5_sg15_YSO.ncmat / Si
+-Validating VDOS integral of stdlib::Y2SiO5_sg15_YSO.ncmat / Y
+-Validating VDOS integral of stdlib::ZnO_sg186_ZincOxide.ncmat / O
+-Validating VDOS integral of stdlib::ZnO_sg186_ZincOxide.ncmat / Zn
+-Validating VDOS integral of stdlib::ZrO2_sg14_Zirconia.ncmat / O
+-Validating VDOS integral of stdlib::ZrO2_sg14_Zirconia.ncmat / Zr
++Validating VDOS integral of stdlib::Epoxy_Araldite506_C18H20O3.ncmat / H
++Validating VDOS integral of stdlib::Epoxy_Araldite506_C18H20O3.ncmat / C
++Validating VDOS integral of stdlib::Epoxy_Araldite506_C18H20O3.ncmat / O
++Validating VDOS integral of stdlib::Ge3Bi4O12_sg220_BismuthGermanate.ncmat / O
++Validating VDOS integral of stdlib::Ge3Bi4O12_sg220_BismuthGermanate.ncmat / Ge
++Validating VDOS integral of stdlib::Ge3Bi4O12_sg220_BismuthGermanate.ncmat / Bi
++Validating VDOS integral of stdlib::KBr_sg225_PotassiumBromide.ncmat / K
++Validating VDOS integral of stdlib::KBr_sg225_PotassiumBromide.ncmat / Br
++Validating VDOS integral of stdlib::LiFePO4_sg62_LithiumIronPhosphate.ncmat / Li
++Validating VDOS integral of stdlib::LiFePO4_sg62_LithiumIronPhosphate.ncmat / O
++Validating VDOS integral of stdlib::LiFePO4_sg62_LithiumIronPhosphate.ncmat / P
++Validating VDOS integral of stdlib::LiFePO4_sg62_LithiumIronPhosphate.ncmat / Fe
++Validating VDOS integral of stdlib::Lu2SiO5_sg15.ncmat / O
++Validating VDOS integral of stdlib::Lu2SiO5_sg15.ncmat / Si
++Validating VDOS integral of stdlib::Lu2SiO5_sg15.ncmat / Lu
++Validating VDOS integral of stdlib::MgF2_sg136_MagnesiumFlouride.ncmat / F
++Validating VDOS integral of stdlib::MgF2_sg136_MagnesiumFlouride.ncmat / Mg
++Validating VDOS integral of stdlib::Mo_sg229.ncmat / Mo
++Validating VDOS integral of stdlib::NaF_sg225_SodiumFlouride.ncmat / F
++Validating VDOS integral of stdlib::NaF_sg225_SodiumFlouride.ncmat / Na
++Validating VDOS integral of stdlib::Ni_sg225.ncmat / Ni
++Validating VDOS integral of stdlib::PEEK_C19H12O3.ncmat / H
++Validating VDOS integral of stdlib::PEEK_C19H12O3.ncmat / C
++Validating VDOS integral of stdlib::PEEK_C19H12O3.ncmat / O
++Validating VDOS integral of stdlib::PbS_sg225_LeadSulfide.ncmat / S
++Validating VDOS integral of stdlib::PbS_sg225_LeadSulfide.ncmat / Pb
++Validating VDOS integral of stdlib::Polyethylene_CH2.ncmat / H
++Validating VDOS integral of stdlib::Polyethylene_CH2.ncmat / C
++Validating VDOS integral of stdlib::Rb_sg229.ncmat / Rb
++Validating VDOS integral of stdlib::SiO2-beta_sg180_BetaQuartz.ncmat / O
++Validating VDOS integral of stdlib::SiO2-beta_sg180_BetaQuartz.ncmat / Si
++Validating VDOS integral of stdlib::Sr_sg225.ncmat / Sr
++Validating VDOS integral of stdlib::TiO2_sg136_Rutile.ncmat / O
++Validating VDOS integral of stdlib::TiO2_sg136_Rutile.ncmat / Ti
++Validating VDOS integral of stdlib::UF6_sg62_UraniumHexaflouride.ncmat / F
++Validating VDOS integral of stdlib::UF6_sg62_UraniumHexaflouride.ncmat / U
++Validating VDOS integral of stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat / O
++Validating VDOS integral of stdlib::Y2O3_sg206_Yttrium_Oxide.ncmat / Y
++Validating VDOS integral of stdlib::ZnF2_sg136_ZincFlouride.ncmat / F
++Validating VDOS integral of stdlib::ZnF2_sg136_ZincFlouride.ncmat / Zn
++Validating VDOS integral of stdlib::ZrO2_sg137_Zirconia.ncmat / O
++Validating VDOS integral of stdlib::ZrO2_sg137_Zirconia.ncmat / Zr
+diff --git a/tests/scripts/vdosregularise.log b/tests/scripts/vdosregularise.log
+index 21441b9..4230935 100644
+--- a/tests/scripts/vdosregularise.log
++++ b/tests/scripts/vdosregularise.log
+@@ -160,6 +160,9 @@ Validating VDOS regularisation of stdlib::CeO2_sg225_CeriumOxide.ncmat / Ce:
+ Validating VDOS regularisation of stdlib::Cr_sg229.ncmat / Cr:
+   egrid [meV]: 10.339169155 .. 39.914001854186 (124 points)
+   density: [0.02759, 0.0291941, 0.0307981, .., 0.187035, 0.0619171, 0]
++Validating VDOS regularisation of stdlib::Cs_sg229.ncmat / Cs:
++  egrid [meV]: 0.029220176059053 .. 3.907711544964 (1992 points)
++  density: [0.0435167, 0.048835409, 0.054154118, .., 10.55232, 2.6786533756e-10, 0]
+ Validating VDOS regularisation of stdlib::Cu2O_sg224_Cuprite.ncmat / O:
+   egrid [meV]: 2.09993 .. 88.239915714286 (2011 points)
+   density: [0.0350734, 0.03665624212177, 0.03823908424354, .., 6.1282545738e-12, 5.7145611649e-15, 0]

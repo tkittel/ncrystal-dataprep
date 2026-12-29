@@ -1,0 +1,28 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Phonons in cesium - Nücker",
+   "publication": "N. Nücker and U. Buchenau, \"Phonons in cesium\", Phys. Rev. B 31 (1985) 5479-5482, https://doi.org/10.1103/PhysRevB.31.5479",
+   "need": "Born-von Karman force constants fitted to time-of-flight spectra of polycrystalline Cs at 50, 100 and 290K, with the phonon dispersion and densities of states calculated from them. Decides the VDOS of Cs_sg229.ncmat: a fit to measured phonons comes first, and at each temperature it would replace both the DFPT curve (whose soft transverse branch along [110] is too stiff) and its empirical scaling to the entropy at 298K. Only the moments of one of its spectra are held (Sears and Shelley 1991, temperature not stated).",
+   "open_access": false
+  },
+  {
+   "search": "Lattice dynamics of bcc Cs - Mizuki",
+   "publication": "J. Mizuki and C. Stassis, \"Lattice dynamics of bcc Cs\", Phys. Rev. B 34 (1986) 5890-5893, https://doi.org/10.1103/PhysRevB.34.5890",
+   "need": "Phonon frequencies of Cs single crystals at 280K along the three symmetry axes (tables), and force constants fitted to them. A measured dispersion near room temperature for the validation page, and with it a Born-von Karman VDOS at the temperature where Cs is mostly used.",
+   "open_access": false
+  },
+  {
+   "search": "Experimental equations of state for cesium and lithium metals to 20 kbar and the high-pressure behavior of the alkali metals - Anderson",
+   "publication": "M. S. Anderson and C. A. Swenson, \"Experimental equations of state for cesium and lithium metals to 20 kbar and the high-pressure behavior of the alkali metals\", Phys. Rev. B 31 (1985) 668-680, https://doi.org/10.1103/PhysRevB.31.668",
+   "need": "The molar volume of Cs near 295K (and its thermal expansion), for the cell at room temperature, as K_sg229 uses Anderson and Swenson 1983. Without it the file keeps the X-ray cell at 78K, about 1.6% smaller than at room temperature.",
+   "open_access": false
+  }
+ ],
+ "questions": [
+  "Cs_sg229 (new file): adopt the VDOS of the own DFPT (PBE, a=6.160Aa where PBE gives zero pressure) with its energies scaled by 0.881 to match the entropy of Alcock et al. 1994 at 298.15K (proposed, Cs_sg229.ncmat), or the unscaled curve (output/Cs_sg229_dfpt.ncmat)? Cs melts at 301.6K and softens strongly on heating. For the scaled curve: msd 6 to 9% below those Peng et al. 1996 calculated from the phonons measured by Nuecker and Buchenau 1985, from 77 to 295K (0.209 against 0.221Aa^2 at 293K), entropy fitted at 298K. Against: an empirical correction, energies 4 to 10% too soft below 200K by the entropy, Cv 17% too high at 10K and 6% at 20K, largest phonon energy 3.90 against 4.51meV measured. For the unscaled curve: Cv within 1.2% from 10 to 50K, energies within 3.3% of those the entropy implies up to 100K, largest phonon energy 4.42meV. Against: 13% too stiff at 298K, msd 27 to 29% below Peng et al. at all temperatures, Bragg cross sections at 1Aa 34% above those of the scaled curve at 293K (30% at 80K, 18% at 20K). K, Na and Rb keep low temperature curves with the softening as an open issue: the scaled curve is proposed here because Cs is used near room temperature (McStas powder examples) and the msd from measured phonons supports it at 77K too.",
+  "Cs_sg229: the cell is the X-ray cell at 78K of Barrett 1956 (a=6.067Aa, COD 9011011), the only bcc Cs cell in COD besides 5K. At room temperature Cs is about 1.6% larger (a Grüneisen estimate from the heat content, gamma=1.14 and bulk modulus 1.6 to 2.0GPa, gives a=6.165 to 6.189Aa at 293K, and secondary sources quote 6.14 to 6.18Aa), so powder patterns at room temperature are 1.6% off in d-spacing and densities 5% high. Keep the measured 78K cell until Anderson and Swenson 1985 (papers_wanted) gives the room temperature volume (proposed), or use an estimated room temperature cell now?",
+  "Cs_sg229: Table 1.1 of Alcock et al. 1994 gives a=6.465Aa at 298K for bcc Cs, which is the cell of fcc Cs-II at 2.3GPa (Weir et al. 1971, COD 9012722), and Table 6.5 prints S(250K)=79.552 J/(K mol), where S(240K) plus the integral of Cp/T gives 79.73 (NIST-JANAF Cs-002: 79.784). The 250K entropy is left out of the comparisons. Add both to UPSTREAM_ERRORS.md?",
+  "Cs_sg229: the DFPT phonons lack modes below about 1meV: the transverse branch along [110] (elastic constant c') is too stiff, so the Debye temperature at 0K of the curve is 54K against 40.0(10)K evaluated from calorimetry (Alcock et al. 1994) and 36.5K from the moments of Sears and Shelley 1991, Cv at 5K is 11% low and the msd is 27 to 29% below that from the measured phonons. It comes from the k-point sampling and smearing, not from the 4x4x4 q-grid: a direct calculation at q=(1/8,1/8,0)2pi/a gives this branch at 0.228THz with the settings used (k-points 10x10x10, smearing 0.02Ry), 0.198THz with 16x16x16 and 0.01Ry (-13%, the other two branches -6% and -2%), while the interpolation of the grid gives 0.182THz. Repeat the calculation with the denser settings (about 4 hours per cell on one core, not possible before the DFT reserved on this machine) and scale it again, or wait for the force constants of Nuecker and Buchenau 1985 (papers_wanted)? Proposed: repeat it at a=6.160Aa when the machine is free, as it may reduce the scaling needed."
+ ]
+}

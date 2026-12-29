@@ -1,0 +1,8 @@
+stdlib = [ "Cs_sg229.ncmat" ]
+slow = [ "fetch.py", "mlip.py", "dft.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Cs_sg229.ncmat: new file (caesium, bcc, melting at 301.6K). \
+Structure: the X-ray cell at 78K of Barrett 1956 (COD 9011011). VDOS from \
+own DFPT phonons (PBE) at the zero pressure cell of PBE, energies scaled by \
+0.881 to match the evaluated entropy at 298.15K."""
+patchid = 74

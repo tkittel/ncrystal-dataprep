@@ -1,0 +1,89 @@
+{
+ "Cs_ONCV_PBE-1.2.upf": {
+  "doi": "10.1016/j.cpc.2015.05.011",
+  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
+  "origin": "SG15 ONCV pseudopotentials",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-SA-4.0",
+  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Cs_ONCV_PBE-1.2.upf"
+ },
+ "acwf_ae_pbe_cs.json": {
+  "doi": "10.24435/materialscloud:s4-3h",
+  "origin": "ACWF verification data (Bosoni et al., Nat. Rev. Phys. 6 (2024) 45, https://doi.org/10.1038/s42254-023-00655-3), file ACWF-verification-data-and-scripts/reference-dataset/results-unaries-verification-PBE-v1-AE-average.json of the archive (sha256 b92255790ce222c6d6f429e907819cb6e8903b4bcd2592609d9d34ec4feb9242), Cs entries only (volume per atom in Aa^3, bulk modulus in eV/Aa^3)",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://archive.materialscloud.org/records/yf0rj-w3r97/files/ACWF-verification-data-and-scripts.zip?download=1"
+ },
+ "cod_9008532.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, 5K (from Barrett)",
+  "origin": "Crystallography Open Database entry 9008532",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008532.html"
+ },
+ "cod_9008533.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963, 78K (from Barrett)",
+  "origin": "Crystallography Open Database entry 9008533",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008533.html"
+ },
+ "cod_9011010.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Barrett 1956, 5K",
+  "origin": "Crystallography Open Database entry 9011010",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011010.html"
+ },
+ "cod_9011011.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Barrett 1956, 78K, used",
+  "origin": "Crystallography Open Database entry 9011011",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011011.html"
+ },
+ "exfor_12004002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 12004002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/120/12004.json"
+ },
+ "exfor_12087002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "origin": "EXFOR subentry 12087002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/120/12087.json"
+ },
+ "janaf_Cs-002.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp of crystalline Cs",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/Cs-002.txt"
+ },
+ "mp-1.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "bcc Cs, PBE",
+  "origin": "Materials Project entry mp-1",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1"
+ },
+ "mp-1_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "pheasy, 3x3x3 supercell of 27 atoms, a=6.011Aa",
+  "origin": "Materials Project phonons of mp-1",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-1"
+ }
+}

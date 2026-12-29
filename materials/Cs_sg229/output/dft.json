@@ -1,0 +1,27 @@
+{
+ "cells": {
+  "6.045": {
+   "pressure_kbar": 1.06
+  },
+  "6.160": {
+   "pressure_kbar": -0.16
+  }
+ },
+ "dft": {
+  "code": "Quantum ESPRESSO 7.6",
+  "functional": "PBE",
+  "pseudopotential": "Cs_ONCV_PBE-1.2.upf (SG15)",
+  "ecutwfc_ry": 40.0,
+  "smearing": "Marzari-Vanderbilt 0.02 Ry",
+  "kgrid": [
+   10,
+   10,
+   10
+  ],
+  "qgrid": [
+   4,
+   4,
+   4
+  ]
+ }
+}

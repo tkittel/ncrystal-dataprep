@@ -1,0 +1,92 @@
+summary = """
+Caesium in its bcc structure, stable from 0 to 301.6K (melting point), with the X-ray cell measured at 78K, a=6.067Aa (Barrett 1956, COD 9011011). No measured cell near room temperature was found: there it is about 1.6% larger (estimated), so the density is about 5% too high and Bragg edges 1.6% too short.
+
+The VDOS comes from own DFPT phonons (PBE) at the cell where PBE gives zero pressure. They fit the evaluated heat capacity and entropy within 3.3% up to 100K, but Cs softens strongly towards its melting point: at 298K the entropy implies energies 12% lower. The energies are scaled by 0.881 to match it (an empirical correction). The mean squared displacement at 293K, 0.209Aa^2, is then 6% below that from measured phonons (Peng et al. 1996), the unscaled curve 27%, but the scaled one is 4 to 10% too soft below 200K. Absorption dominates the total cross section, within 3% of Hickman (1965) below 0.8eV.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Cs_sg229.ncmat against measured total cross sections,
+# evaluated heat capacities and entropies, and displacements calculated
+# from measured phonons.
+
+[[datafile]]
+file = "Cs_sg229_dfpt.ncmat"
+label = "DFPT unscaled"
+reason = "The own DFPT phonons (PBE) at a=6.160 Aa, where PBE gives zero pressure, without the scaling of Cs_sg229.ncmat: heat capacity within 1.2% of the measured one from 10 to 50 K, phonon energies within 3.3% of those the entropy implies up to 100 K, and largest phonon energy 4.42 meV (4.51 meV from Nuecker and Buchenau 1985). But 12.7% too stiff at 298 K by the entropy, and msd 27 to 29% below that calculated from the measured phonons (Peng et al. 1996) from 77 to 295 K. Bragg cross sections at 1 Aa wavelength 18%, 30% and 34% above Cs_sg229.ncmat at 20, 80 and 293 K."
+
+[[datafile]]
+file = "Cs_sg229_dfpt_5K.ncmat"
+label = "DFPT at the cell at 5K"
+reason = "The same calculation at the measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon energies 7% above those the entropy implies at 20 K and 20% at 298 K, msd at 293 K 0.140 Aa^2."
+extra = true
+
+[[datafile]]
+file = "Cs_sg229_sevennet.ncmat"
+label = "SevenNet-omat"
+reason = "Harmonic phonons of the machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: phonon energies 10% above those the entropy implies at 20 K and 24% at 298 K, largest phonon energy 4.89 meV, msd at 293 K 0.152 Aa^2."
+extra = true
+
+[[datafile]]
+file = "Cs_sg229_mace.ncmat"
+label = "MACE-MPA-0"
+reason = "Harmonic phonons of the machine-learned potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): phonon energies 6.5% above those the entropy implies at 20 K and 20% at 298 K, but more soft modes, so its msd is close to Peng et al. 1996 (0.200 Aa^2 at 293 K, 10% below). Largest phonon energy 4.94 meV, 10% above that of Nuecker and Buchenau 1985."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "thermal and epithermal neutrons"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=20K"]
+comment = "Absorption (29.0 b at 25.3 meV, 1/v) is 88% of the total at thermal energies, so the phonon spectra change the total by less than 0.1% above 1 meV. Hickman 1965 is 2.6% above Cs_sg229.ncmat up to 0.73 eV (scatter 4.5%, 55 points), Brazos 1966 2% below from 28 to 90 meV and 0.2% and 7% above at 0.16 and 0.3 eV (EXFOR gives neither sample nor temperature). From 0.9 eV Hickman is 12 to 30% above the file and 2.4 times at 4.4 eV: the tail of the resonance of Cs-133 at 5.9 eV, which the 1/v absorption of NCrystal leaves out. The last Bragg edge (8.58 Aa, 1.1 meV) is below the energies measured."
+xmin = 1e-3
+xmax = 5
+
+[[plot.data]]
+exfor = "12004002"
+
+[[plot.data]]
+exfor = "12087002"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of caesium, less the electronic part. Cs_sg229.ncmat, scaled to the entropy at 298 K, is 17% above at 10 K and 6% at 20 K, within 3% from 30 to 100 K. The unscaled DFPT curve is within 1.2% from 10 to 50 K. Above 100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (20% at 298 K for all spectra, Cs melts at 301.6 K), so the heat capacity can not test the spectra there: the entropy plot does."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_cs"
+gamma = [3.50e-03, 3.70e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the phonon energies there. Cs_sg229.ncmat is scaled to fit at 298.15 K. Below, the phonons are stiffer: the entropy implies energies 10% above those of the file from 30 to 100 K and 5.5% at 200 K. The unscaled DFPT curve fits within 3.3% up to 100 K, but is 7% too stiff at 200 K and 13% at 298 K. All calculated spectra are too stiff near room temperature."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1994_cs_entropy"
+gamma = [3.50e-03, 3.70e-03]
+gamma_reference = "10.1063/1.555945"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "No measured Debye-Waller factor of caesium was found. Peng et al. 1996 calculated B from the phonon spectrum of Sears and Shelley 1991, which rests on the phonons Nuecker and Buchenau 1985 measured on polycrystals (temperature of the spectrum not stated). Cs_sg229.ncmat is 6 to 9% below from 77 to 295 K, the unscaled DFPT curve 27 to 29% below."
+xmin = 2
+xmax = 300
+
+[[plot.data]]
+literature = "peng1996_cs"
+element = "Cs"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "Nuecker and Buchenau 1985 derived phonon spectra of caesium from time-of-flight spectra of polycrystals at 50, 100 and 290 K, but the publication is not held (closed access). Only the moments of one spectrum, compiled by Sears and Shelley 1991, are used (displacements plot)."

@@ -1,0 +1,93 @@
+NCMAT v8
+#
+# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 301.6K (melting point).
+#
+# Structure converted from:
+#
+#    "X-ray study of the alkali metals at low temperatures"
+#    Barrett, C. S. [Acta Crystallographica 9, 1956]
+#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
+#    Crystallography Open Database entry 9011011
+#    https://www.crystallography.net/cod/9011011.html
+#
+# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
+# below). NCrystal does not model thermal expansion: at room temperature the
+# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
+# room temperature was found), so densities and cross sections per volume
+# are about 5% too high there, and Bragg edges about 1.6% too short in
+# wavelength.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011010.html
+#    https://www.materialsproject.org/materials/mp-1
+#
+# The VDOS curve was calculated for NCrystal by density functional
+# perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
+# q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
+# overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
+# phonons are 7% too stiff at 20K.
+#
+# Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
+# the measured entropy implies energies 12% below those calculated, and
+# their mean squared displacement at 293K, 0.162Aa^2, is 27% below 0.221Aa^2
+# obtained from the phonons measured by neutron scattering (Nuecker and
+# Buchenau 1985, via Peng et al. 1996). The energies of this curve are
+# therefore scaled by 0.881, to match the entropy at 298.15K (an
+# empirical correction). This gives 0.209Aa^2 at 293K and 0.056Aa^2 at
+# 78K, 6 and 9% below the values from the measured phonons. Below 200K the
+# entropy implies energies 4 to 10% above those of this curve, and its heat
+# capacity is 17% too high at 10K: there the unscaled curve, shown on the
+# validation page of this file, fits within 3.3%.
+#
+# References:
+#
+#    "Thermodynamic properties of the group IA elements"
+#    Alcock, C. B. et al. [J. Phys. Chem. Ref. Data 23, 1994]
+#    DOI: https://dx.doi.org/10.1063/1.555945
+#
+#    "Debye-Waller factors and absorptive scattering factors of elemental
+#    crystals"
+#    Peng, L.-M. et al. [Acta Crystallographica A52, 1996]
+#    DOI: https://dx.doi.org/10.1107/S010876739600089X
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 6.067
+@SPACEGROUP
+  229
+@ATOMSITES
+  Cs 0 0 0
+@DYNINFO
+  element Cs
+  fraction 1
+  type vdos
+  vdos_egrid 2.9220176059053e-05 0.0039057635332268
+  vdos_density .0435167 .09670379 .1740668 .3384633 .4786837 .5028597 .9863786
+     1.073412 1.40704 1.605283 2.233857 2.398254 2.973641 3.258918 3.82947
+     4.598265 4.438704 5.686183 5.782886 7.170586 7.629929 8.18114 9.322245
+     10.19741 10.50203 12.18468 13.18073 13.93985 16.26558 16.1592 18.25284
+     20.03219 20.21593 21.47308 25.71354 25.54914 25.98431 30.32147 32.1395
+     34.89073 35.77557 42.26923 43.83099 42.31758 47.41387 57.11326 57.44688
+     64.25483 71.30454 104.1887 129.9941 168.9077 177.9736 182.7025 182.1754
+     197.7061 193.2045 197.5368 198.6828 207.3087 215.9637 219.1163 218.6473
+     217.9607 232.5484 251.1881 255.738 243.6452 254.7323 265.3068 263.8514
+     279.4353 273.4009 299.2064 301.5127 305.9514 308.5915 328.6333 327.3472
+     339.1837 356.0053 346.5912 361.8946 382.2749 377.9571 404.0284 398.0956
+     396.1954 352.6207 331.6698 322.1106 304.2011 300.1686 290.8125 277.7478
+     279.7786 262.5701 266.0466 286.514 265.1086 267.6519 265.9789 256.2989
+     256.062 255.298 264.7701 273.0818 266.8106 269.5183 262.5798 266.0563
+     268.2902 276.7614 278.9276 279.8172 283.4678 296.1312 294.1874 303.6015
+     315.8829 319.3546 330.1854 341.6206 370.3465 406.2671 415.6329 417.0399
+     416.6869 390.4947 398.9128 389.1264 381.5109 396.8288 383.1742 382.6859
+     386.1479 372.6674 379.7993 363.0018 364.7328 355.8554 366.3816 361.1983
+     345.658 343.3468 345.2325 354.5499 349.1248 344.4202 336.858 331.2492
+     317.9621 328.585 315.7137 311.6183 308.5721 300.507 307.7646 308.9879
+     303.2679 296.9193 298.1571 297.2288 305.4292 293.5153 306.0481 290.885
+     315.9506 308.9879 321.9849 310.6899 327.0909 340.0879 342.4088 343.6466
+     370.5689 387.8982 404.2992 442.5165 470.5219 520.3437 617.6664 686.829
+     722.7254 799.779 918.4539 928.6658 721.1782 628.652 555.4666 498.0632
+     459.6911 417.4509 377.841 340.0879 290.7303 245.705 192.7887 105.5232 0

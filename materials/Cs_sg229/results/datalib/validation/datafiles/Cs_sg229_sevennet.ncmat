@@ -1,0 +1,67 @@
+NCMAT v8
+#
+# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 301.6K (melting point).
+#
+# Structure converted from:
+#
+#    "X-ray study of the alkali metals at low temperatures"
+#    Barrett, C. S. [Acta Crystallographica 9, 1956]
+#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
+#    Crystallography Open Database entry 9011011
+#    https://www.crystallography.net/cod/9011011.html
+#
+# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
+# below). NCrystal does not model thermal expansion: at room temperature the
+# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
+# room temperature was found), so densities and cross sections per volume
+# are about 5% too high there, and Bragg edges about 1.6% too short in
+# wavelength.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011010.html
+#    https://www.materialsproject.org/materials/mp-1
+#
+# The VDOS curve is from harmonic phonons of the machine-learned potential
+# SevenNet-omat (7net-mf-ompa, omat24 modality) at a=6.160Aa.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 6.067
+@SPACEGROUP
+  229
+@ATOMSITES
+  Cs 0 0 0
+@DYNINFO
+  element Cs
+  fraction 1
+  type vdos
+  vdos_egrid 3.6706122499239e-05 0.0049063850407317
+  vdos_density .1116235 .1847562 .4618905 .7775157 .8275539 1.662806 1.824468
+     2.675116 2.90991 3.67203 4.695887 5.292496 6.189333 7.136209 8.171613
+     8.283237 10.06152 11.23934 12.37482 14.5765 14.19928 16.37402 17.79048
+     16.74353 21.75889 22.38244 23.09068 27.91358 25.80043 29.14529 31.02365
+     32.51709 37.25147 37.42083 38.6102 44.36074 43.56397 47.75178 50.97732
+     51.50464 51.83181 58.11353 60.79634 64.70316 66.6585 71.16963 80.1457
+     74.41826 88.15181 85.28424 96.51972 99.39499 101.435 114.5296 122.4741
+     139.9374 137.2354 139.3293 147.1314 151.6848 159.6178 154.3638 160.0605
+     156.2653 163.4862 153.4246 166.7887 175.4684 178.3128 184.9641 185.1604
+     175.8571 183.9633 179.9949 197.1772 200.9801 195.4336 197.5082 202.1541
+     214.9562 214.3903 213.6398 221.8345 226.0839 226.157 231.8613 235.0753
+     231.4803 245.7181 248.3701 257.9158 250.3678 255.4332 267.8811 270.3946
+     281.3452 271.7725 248.7704 232.4733 219.9561 223.1855 204.5598 210.7414
+     213.1047 206.6768 197.3735 196.4228 191.496 199.6445 200.0948 200.4066
+     187.0387 190.9571 191.7577 189.3097 198.9786 193.3512 195.9455 188.7362
+     199.0325 198.2627 203.355 200.2411 199.9447 206.7537 206.5921 210.4912
+     207.0848 215.3642 225.2448 217.1347 221.7652 234.6211 236.6034 242.9121
+     241.7958 256.1645 256.4609 278.5046 278.4699 284.6477 305.3943 324.6744
+     334.2971 363.1961 423.7461 473.6033 444.4157 408.0495 367.049 353.7042
+     332.4957 328.7429 311.907 310.6599 303.6276 301.4028 293.2697 283.5392
+     286.3721 278.2429 291.4221 276.0258 280.0904 282.1843 290.6831 281.6916
+     294.7477 303.4929 299.0587 320.8599 313.4697 330.4673 336.2563 359.1661
+     388.7271 427.8954 502.5369 511.5284 530.9893 517.4406 514.3613 518.9186
+     519.4113 499.5808 510.9125 498.5954 506.3552 492.6832 500.5662 485.293
+     492.1905 473.0991 317.4112 224.0477 165.4184 120.7074 90.53054 45.5732 0

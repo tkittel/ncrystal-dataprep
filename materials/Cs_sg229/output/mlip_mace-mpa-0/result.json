@@ -1,0 +1,133 @@
+{
+ "model": "mace-mpa-0",
+ "supercell": [
+  4,
+  4,
+  4
+ ],
+ "cells": {
+  "6.045": {
+   "pressure_GPa": 0.16782449669109115,
+   "n_displacements": 2
+  },
+  "6.160": {
+   "pressure_GPa": 0.1313462805881017,
+   "n_displacements": 2
+  }
+ },
+ "eos": [
+  {
+   "a": 5.9,
+   "energy_eV_per_atom": -0.8346489323775332,
+   "pressure_GPa": 0.2774808722690135
+  },
+  {
+   "a": 5.925,
+   "energy_eV_per_atom": -0.8368223006074258,
+   "pressure_GPa": 0.25450783046987624
+  },
+  {
+   "a": 5.95,
+   "energy_eV_per_atom": -0.8388393332956299,
+   "pressure_GPa": 0.23480308088132837
+  },
+  {
+   "a": 5.975,
+   "energy_eV_per_atom": -0.8407168805605929,
+   "pressure_GPa": 0.21662601994769776
+  },
+  {
+   "a": 6.0,
+   "energy_eV_per_atom": -0.8424591361991234,
+   "pressure_GPa": 0.19860248409250705
+  },
+  {
+   "a": 6.025,
+   "energy_eV_per_atom": -0.8440637374044844,
+   "pressure_GPa": 0.18091772845529094
+  },
+  {
+   "a": 6.05,
+   "energy_eV_per_atom": -0.8455368835948582,
+   "pressure_GPa": 0.16473605630102217
+  },
+  {
+   "a": 6.075,
+   "energy_eV_per_atom": -0.8468917966532281,
+   "pressure_GPa": 0.15071691210280444
+  },
+  {
+   "a": 6.1,
+   "energy_eV_per_atom": -0.8481488757910245,
+   "pressure_GPa": 0.13975199412852887
+  },
+  {
+   "a": 6.125,
+   "energy_eV_per_atom": -0.8493373458355109,
+   "pressure_GPa": 0.13281086604361866
+  },
+  {
+   "a": 6.15,
+   "energy_eV_per_atom": -0.8504952543880631,
+   "pressure_GPa": 0.13071409354322885
+  },
+  {
+   "a": 6.175,
+   "energy_eV_per_atom": -0.8516673319192394,
+   "pressure_GPa": 0.133893976350334
+  },
+  {
+   "a": 6.2,
+   "energy_eV_per_atom": -0.8529008693885092,
+   "pressure_GPa": 0.1422270458184371
+  },
+  {
+   "a": 6.225,
+   "energy_eV_per_atom": -0.8542405345908597,
+   "pressure_GPa": 0.15501473208536715
+  },
+  {
+   "a": 6.25,
+   "energy_eV_per_atom": -0.8557236229446228,
+   "pressure_GPa": 0.1711442425672287
+  },
+  {
+   "a": 6.275,
+   "energy_eV_per_atom": -0.8573773177216468,
+   "pressure_GPa": 0.18939439096650323
+  },
+  {
+   "a": 6.3,
+   "energy_eV_per_atom": -0.8592189844807252,
+   "pressure_GPa": 0.20878670965765395
+  },
+  {
+   "a": 6.325,
+   "energy_eV_per_atom": -0.8612594409271481,
+   "pressure_GPa": 0.22884312300737245
+  },
+  {
+   "a": 6.35,
+   "energy_eV_per_atom": -0.8635077621157086,
+   "pressure_GPa": 0.24960051757942775
+  },
+  {
+   "a": 6.375,
+   "energy_eV_per_atom": -0.8659746559484871,
+   "pressure_GPa": 0.2712253624904094
+  },
+  {
+   "a": 6.4,
+   "energy_eV_per_atom": -0.8686696085367598,
+   "pressure_GPa": 0.2930257329611767
+  }
+ ],
+ "versions": {
+  "phonopy": "4.16.0",
+  "torch": "2.7.1+cpu",
+  "ase": "3.30.0",
+  "mace-torch": "0.3.17",
+  "sevenn": "0.13.0"
+ },
+ "cpu_seconds": 15
+}
