@@ -1,0 +1,16 @@
+# R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
+# section 3.2 (CeO2(cr,l)), values from the text: entropy at 298.15 K
+# (adopted from Westrum and Beale 1961), heat capacity equation Cp = a +
+# b T + c / T^2 (J/(K mol), 298 to 3083 K, constrained to Cp(298.15 K) =
+# 61.63 J/(K mol) of the low temperature data), selected melting point of
+# stoichiometric CeO2 (its uncertainty assigned by the authors), and the
+# melting point of Mordovin et al. heating in argon (Table 4, ITS-90
+# column).
+quantity,value,uncertainty,unit
+S298,62.29,0.07,J/(K mol)
+cp_a,74.4814,,J/(K mol)
+cp_b,5.83682e-3,,J/(K2 mol)
+cp_c,-1.29710e6,,J K/mol
+cp_tmax,3083,,K
+T_fus,3083,50,K
+T_fus_Mordovin_argon,2673,30,K

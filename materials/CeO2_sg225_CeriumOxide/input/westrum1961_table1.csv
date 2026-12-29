@@ -1,0 +1,68 @@
+# E. F. Westrum Jr. and A. F. Beale Jr., J. Phys. Chem. 65 (1961) 353,
+# Table I (p. 354), heat capacities of CeO2 (block "Cerium dioxide", mole
+# weight 172.13 g), adiabatic calorimetry of 244.27 g of granular powder
+# ignited at 1000 C. Cp in thermochemical cal/(deg mol) (1 cal = 4.1840
+# J), corrected for curvature. Probable error (text): below 0.1% above
+# 25 K, 1% at 10 K, 5% below. Rows in the printed order (Series I, then
+# Series II), 56.66 K is printed before 55.32 K. The third column of the
+# block (129.59 to 301.69 K) has no series header and continues Series
+# II. The value at 4.81 K is clearly printed and lies well above a T^3
+# curve through the points from 10 K.
+T_K,Cp_cal_per_deg_mol,series
+4.81,0.009,I
+6.14,0.008,I
+7.97,0.011,I
+9.40,0.019,I
+9.94,0.023,I
+10.70,0.026,I
+11.74,0.032,I
+13.15,0.041,I
+14.38,0.053,I
+15.66,0.066,I
+17.16,0.088,I
+19.00,0.119,I
+21.10,0.171,I
+23.26,0.238,I
+25.49,0.323,I
+27.84,0.429,I
+30.37,0.561,I
+32.82,0.703,I
+35.37,0.865,I
+38.85,1.106,I
+42.85,1.395,I
+47.02,1.717,I
+51.65,2.083,I
+56.66,2.485,I
+55.32,2.376,I
+60.96,2.849,I
+66.86,3.335,I
+73.12,3.847,I
+80.15,4.429,I
+88.36,5.100,I
+96.76,5.758,I
+121.27,7.569,I
+84.27,4.767,II
+92.55,5.431,II
+101.64,6.130,II
+110.92,6.821,II
+120.31,7.497,II
+129.59,8.135,II
+138.75,8.731,II
+147.95,9.302,II
+157.15,9.840,II
+166.34,10.34,II
+175.63,10.81,II
+185.01,11.25,II
+194.26,11.66,II
+203.32,12.03,II
+212.20,12.37,II
+220.94,12.68,II
+229.62,12.97,II
+238.51,13.26,II
+247.55,13.52,II
+256.58,13.77,II
+265.54,14.00,II
+274.58,14.23,II
+283.63,14.43,II
+292.64,14.63,II
+301.69,14.80,II

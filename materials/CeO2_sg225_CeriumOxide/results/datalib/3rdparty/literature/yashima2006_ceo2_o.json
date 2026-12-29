@@ -1,0 +1,20 @@
+{
+ "id": "yashima2006_ceo2_o",
+ "reference": {
+  "authors": ["M.Yashima", "S.Kobayashi", "T.Yasui"],
+  "title": "Crystal structure and the structural disorder of ceria from 40 to 1497 C",
+  "publication": "Solid State Ionics 177 (2006) 211-215",
+  "year": 2006,
+  "doi": "10.1016/j.ssi.2005.10.033"
+ },
+ "origin": "Isotropic temperature factor B of O in CeO2 from 313 to 1770 K, from Rietveld refinements of neutron powder diffraction (HERMES, 1.8207 Aa) in air, Table 1 of the publication. O was refined on two sites, 8c and 32f (about 5% of the O atoms at 40 C), with one B for both.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [313.15, 558.15, 775.15, 976.15, 1178.15, 1278.15, 1378.15, 1477.15, 1575.15, 1673.15, 1770.15],
+   "b_AA2": [0.68, 0.95, 1.29, 1.68, 1.96, 2.16, 2.35, 2.59, 2.82, 2.97, 3.34],
+   "b_err_AA2": [0.08, 0.07, 0.07, 0.07, 0.08, 0.1, 0.12, 0.13, 0.13, 0.15, 0.16]
+  }
+ ]
+}

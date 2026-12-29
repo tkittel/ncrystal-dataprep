@@ -1,0 +1,19 @@
+{
+ "id": "westrum1961_ceo2_entropy",
+ "reference": {
+  "authors": ["E.F.Westrum", "A.F.Beale"],
+  "title": "Heat capacities and chemical thermodynamics of cerium(III) fluoride and of cerium(IV) oxide from 5 to 300 K",
+  "publication": "Journal of Physical Chemistry 65 (1961) 353-355",
+  "year": 1961,
+  "doi": "10.1021/j100820a041"
+ },
+ "origin": "Entropy of CeO2 from 10 to 300 K, per mol of CeO2, from Table II of the publication, the integral of their smoothed heat capacity (Debye T^3 law below 5 K), converted from cal/(K mol) with the thermochemical calorie of 4.184 J. Stated probable error below 0.1% above 100 K.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0],
+   "s_J_per_K_mol": [0.02929, 0.09205, 0.205, 0.4017, 0.7196, 1.159, 1.72, 2.393, 3.167, 4.954, 6.996, 9.23, 11.61, 14.08, 16.62, 19.21, 21.83, 24.46, 27.1, 29.72, 32.32, 34.9, 37.44, 39.95, 42.42, 44.85, 47.23, 49.57, 51.87, 54.12, 56.33, 57.03, 58.5, 60.62, 62.3, 62.7]
+  }
+ ]
+}

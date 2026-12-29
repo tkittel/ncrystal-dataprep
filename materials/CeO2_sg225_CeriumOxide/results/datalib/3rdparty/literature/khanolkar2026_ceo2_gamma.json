@@ -1,0 +1,23 @@
+{
+ "id": "khanolkar2026_ceo2_gamma",
+ "reference": {
+  "authors": ["A.Khanolkar", "S.Adnan", "M.Minaruzzaman", "L.Malakkal", "D.B.Thomson", "D.B.Turner", "J.M.Mann", "D.H.Hurley", "M.Khafizov"],
+  "title": "Lattice anharmonicity effects in fluorite oxide single crystals and anomalous increase in phonon lifetime in ceria at elevated temperature",
+  "publication": "Applied Physics Letters 128 (2026) 051902",
+  "year": 2026,
+  "doi": "10.1063/5.0297396"
+ },
+ "origin": "Energy of the Raman active T2g mode at the zone centre of a CeO2 single crystal (flux grown) at room temperature, \"approximately 465 cm-1\" in the text of the publication, converted to meV (taken as 293 K).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "T2g",
+   "xi": [0.0],
+   "energy_meV": [57.65],
+   "method": "Raman"
+  }
+ ]
+}

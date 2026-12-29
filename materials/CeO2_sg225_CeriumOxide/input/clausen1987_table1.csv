@@ -1,0 +1,34 @@
+# K. Clausen, W. Hayes, J. E. Macdonald, R. Osborn, P. G. Schnabel, M. T.
+# Hutchings and A. Magerl, J. Chem. Soc., Faraday Trans. 2 83 (1987)
+# 1109, Table 1 (p. 1111), CeO2 column: parameters of the shell model
+# fitted to their inelastic neutron scattering dispersion at 293 K, with
+# the elastic constants, LO and TO energies and dielectric constants
+# calculated from it (footnote a). Errors in brackets are from the fit
+# and overestimate the accuracy (footnote a). Z_cat fixed (footnote b).
+# The unit e^2/v (v the primitive cell volume) is printed on A1 only.
+parameter,value,unit,footnote
+A1,56.6 (7),e^2/v,
+B1,-9.5 (3),e^2/v,
+A2,-1.0 (3),e^2/v,
+B2,-0.8 (2),e^2/v,
+A3,-4.9 (5),e^2/v,
+B3,0.5 (2),e^2/v,
+A4,0.4 (2),e^2/v,
+B4,0.37 (4),e^2/v,
+alpha_M,3.6 (3),A^3,
+alpha_O,0.056 (1),A^3,
+d_M,-1.11 (15),e,
+d_O,0.10 (1),e,
+Z_cat,4.0,e,b
+chi^2,5.4,,
+Y_M,8.2,e,
+Y_O,-0.68,e,
+k_M,646,e^2/v,
+k_O,280,e^2/v,
+c11,45.0,10^10 N m^-2,
+c12,11.7,10^10 N m^-2,
+c44,5.7,10^10 N m^-2,
+omega_LO,81.5,meV,
+omega_TO,34.2,meV,
+eps_inf,2.85,,
+eps_0,16.6,,

@@ -1,0 +1,20 @@
+{
+ "id": "artini2015_ceo2_ce",
+ "reference": {
+  "authors": ["C.Artini", "M.Pani", "M.M.Carnasciali", "M.T.Buscaglia", "J.R.Plaisier", "G.A.Costa"],
+  "title": "Structural features of Sm- and Gd-doped ceria studied by synchrotron X-ray diffraction and mu-Raman spectroscopy",
+  "publication": "Inorganic Chemistry 54 (2015) 4126-4137",
+  "year": 2015,
+  "doi": "10.1021/acs.inorgchem.5b00395"
+ },
+ "origin": "Mean squared displacement Uiso of Ce in undoped CeO2 from a Rietveld refinement of synchrotron X-ray powder diffraction (0.74923 Aa, capillary in transmission, 295 K), as given in COD 4343161. No absorption correction is given in the CIF.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.00619],
+   "msd_err_AA2": [0.00015]
+  }
+ ]
+}

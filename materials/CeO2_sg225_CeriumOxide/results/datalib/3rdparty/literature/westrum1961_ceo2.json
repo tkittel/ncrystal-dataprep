@@ -1,0 +1,19 @@
+{
+ "id": "westrum1961_ceo2",
+ "reference": {
+  "authors": ["E.F.Westrum", "A.F.Beale"],
+  "title": "Heat capacities and chemical thermodynamics of cerium(III) fluoride and of cerium(IV) oxide from 5 to 300 K",
+  "publication": "Journal of Physical Chemistry 65 (1961) 353-355",
+  "year": 1961,
+  "doi": "10.1021/j100820a041"
+ },
+ "origin": "Heat capacity Cp of CeO2 (244.27 g of granular powder ignited at 1000 C) from 4.8 to 302 K, per mol of CeO2, from adiabatic calorimetry, all measured points of Table I of the publication (two series), converted from cal/(K mol) with the thermochemical calorie of 4.184 J. Stated probable error below 0.1% above 25 K, 1% at 10 K and 5% below.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [4.81, 6.14, 7.97, 9.4, 9.94, 10.7, 11.74, 13.15, 14.38, 15.66, 17.16, 19.0, 21.1, 23.26, 25.49, 27.84, 30.37, 32.82, 35.37, 38.85, 42.85, 47.02, 51.65, 55.32, 56.66, 60.96, 66.86, 73.12, 80.15, 84.27, 88.36, 92.55, 96.76, 101.64, 110.92, 120.31, 121.27, 129.59, 138.75, 147.95, 157.15, 166.34, 175.63, 185.01, 194.26, 203.32, 212.2, 220.94, 229.62, 238.51, 247.55, 256.58, 265.54, 274.58, 283.63, 292.64, 301.69],
+   "cp_J_per_K_mol": [0.03766, 0.03347, 0.04602, 0.0795, 0.09623, 0.1088, 0.1339, 0.1715, 0.2218, 0.2761, 0.3682, 0.4979, 0.7155, 0.9958, 1.351, 1.795, 2.347, 2.941, 3.619, 4.628, 5.837, 7.184, 8.715, 9.941, 10.4, 11.92, 13.95, 16.1, 18.53, 19.95, 21.34, 22.72, 24.09, 25.65, 28.54, 31.37, 31.67, 34.04, 36.53, 38.92, 41.17, 43.26, 45.23, 47.07, 48.79, 50.33, 51.76, 53.05, 54.27, 55.48, 56.57, 57.61, 58.58, 59.54, 60.38, 61.21, 61.92]
+  }
+ ]
+}

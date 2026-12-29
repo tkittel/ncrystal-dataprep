@@ -1,0 +1,114 @@
+NCMAT v8
+#
+# Cerium dioxide (CeO2, ceria, cerianite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 3083K, the melting point
+# of stoichiometric CeO2 [1]. On heating it loses oxygen (CeO2-x), the more so
+# in reducing atmospheres (melting near 2670K in argon [1]), which this file
+# does not describe.
+#
+# Structure converted from:
+#
+#    "Structural Features of Sm- and Gd-Doped Ceria Studied by Synchrotron
+#     X-ray Diffraction and mu-Raman Spectroscopy"
+#    Artini, C., Pani, M., Carnasciali, M. M., Buscaglia, M. T., Plaisier,
+#    J. R. and Costa, G. A. [Inorganic Chemistry 54, 2015]
+#    DOI: https://dx.doi.org/10.1021/acs.inorgchem.5b00395
+#    Crystallography Open Database entry 4343161
+#    https://www.crystallography.net/cod/4343161.html
+#
+# Its lattice parameter (a=5.40972Aa) was measured at 295K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1562989.html
+#    https://www.crystallography.net/cod/9009008.html
+#    https://www.materialsproject.org/materials/mp-20194
+#
+# The VDOS curves were calculated with phonopy [2] from the force constants of
+# the Materials Project entry mp-20194 [3] (pheasy, without Born charges), at
+# its relaxed cell (a=5.3974Aa). Its sound velocities give a Debye temperature
+# at 0K of 454K, while the heat capacity measured below 10K gives 455K [4].
+# Their harmonic heat capacity is +0.8% and +4.1% from the one measured at 30
+# and 102K [5], and their entropy at 298.15K is +2.5% from the calorimetric
+# value [5]: above the acoustic range the phonons are a few per cent too soft,
+# as the Raman active T2g mode at 53.9meV (-6.5% from the measured 465cm-1
+# [4]) shows. Their mean squared displacements at 293K are Ce 0.0034 and O
+# 0.0061Aa^2, while neutron powder diffraction at 313K gives 0.0091 and
+# 0.0086Aa^2 [6].
+#
+# Both sites are cubic (m-3m and -43m), so their displacements are isotropic
+# (no uij).
+#
+# References:
+#  [1]: Konings, R. J. M., Benes, O., Kovacs, A., Manara, D., Sedmidubsky,
+#       D., Gorokhov, L., Iorish, V. S., Yungman, V., Shenyavskaya, E. and
+#       Osina, E., "The thermodynamic properties of the f-elements and their
+#       compounds. Part 2. The lanthanide and actinide oxides", Journal of
+#       Physical and Chemical Reference Data 43 (2014) 013101,
+#       https://doi.org/10.1063/1.4825256
+#  [2]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [3]: Materials Project, phonons of mp-20194 (force constants, pheasy):
+#     https://www.materialsproject.org/materials/mp-20194
+#  [4]: Morrison, T. D., Wood, E. S., Weck, P. F., Kim, E., Woo, S. O.,
+#       Nelson, A. T. and Naugle, D. G., "A comprehensive assessment of the
+#       low-temperature thermal properties and thermodynamic functions of
+#       CeO2", Journal of Chemical Physics 151 (2019) 044202,
+#       https://doi.org/10.1063/1.5110178
+#  [5]: Westrum, E. F. and Beale, A. F., "Heat capacities and chemical
+#       thermodynamics of cerium(III) fluoride and of cerium(IV) oxide from 5
+#       to 300K", Journal of Physical Chemistry 65 (1961) 353,
+#       https://doi.org/10.1021/j100820a041
+#  [6]: Yashima, M., Kobayashi, S. and Yasui, T., "Crystal structure and the
+#       structural disorder of ceria from 40 to 1497C", Solid State Ionics
+#       177 (2006) 211, https://doi.org/10.1016/j.ssi.2005.10.033
+#
+@CELL
+  cubic 5.40972
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ce 0 0 0
+  O 1/4 1/4 1/4
+@DYNINFO
+  element Ce
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0725
+  vdos_density .0042765 .0066486 .0095866 .013032 .017011 .021602 .026804
+     .032584 .039018 .046236 .054264 .063152 .073058 .084238 .096899 .11128 .12782
+     .14729 .17037 .19845 .23342 .27838 .33893 .42618 .57519 .83842 .88803 .86391
+     .90095 1 .61077 .3155 .31214 .31507 .31688 .31714 .3155 .31137 .30422 .29328
+     .27735 .25452 .25823 .37847 .55461 .61748 .61387 .44574 .30887 .22541 .19371
+     .16856 .14574 .12102 .086563 .081912 .072214 .058243 .060336 .077614 .09845
+     .06677 .05441 .05006 .048286 .049914 .065495 .074505 .044556 .032765 .028226
+     .025047 .02242 .020172 .018148 .016374 .014729 .013273 .01205 .010999 .010241
+     .0091817 .0082584 .0079466 .0085685 .0093454 .005112 .0033411 .0029966
+     .0029526 .002888 .0026348 .0025039 .002255 .0020973 .0022791 .0034884
+     .0040792 .0043437 .0046184 .0047769 .0051077 .0054324 .0060388 .0068286
+     .0082799 .00882 .0078183 .0046012 .0024849 .0017321 .001534 .0016486 .0017097
+     .0018699 .0019836 .0021232 .0023023 .0024677 .0026787 .002919 .0031947
+     .0035797 .004199 .0051059 .0064022 .0083402 .01168 .020146 .029121 .023971
+     .014091 .010724 .0087855 .0072489 .0060017 .0049561 .0039604 .002609
+     .00053221 7.3643e-06 0
+@DYNINFO
+  element O
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.0725
+  vdos_density .00090407 .0013931 .0019867 .0026684 .0034345 .0042931 .0052362
+     .0062425 .0073202 .0084791 .0097078 .010992 .012339 .013761 .015252 .016799
+     .018406 .020078 .021815 .0236 .025434 .027301 .0292 .031164 .033534 .036585
+     .034264 .030385 .027041 .023438 .020159 .019429 .019283 .019185 .01912
+     .019137 .01925 .019542 .020029 .020743 .021944 .03402 .079451 .15174 .21003
+     .20321 .18211 .18942 .20776 .20743 .22058 .24119 .2782 .37526 .40578 .35075
+     .34426 .33193 .33112 .33891 .35708 .36877 .37754 .38809 .40156 .42623 .51193
+     .57215 .44538 .39636 .38305 .37721 .37397 .37202 .37072 .36975 .36845 .3665
+     .3639 .36082 .35773 .33534 .30823 .30693 .33907 .36001 .25045 .27771 .354
+     .39864 .3777 .36114 .3553 .35157 .34962 .35189 .36861 .38516 .40399 .42477
+     .45447 .49716 .56127 .68025 .8609 .98328 1 .80701 .55283 .35611 .21311
+     .071807 .013509 .011626 .012634 .013376 .014332 .015601 .016832 .018406
+     .020256 .023681 .04113 .066937 .09328 .12568 .16994 .2399 .40172 .5715 .53449
+     .45512 .44668 .45837 .42282 .30515 .23519 .18828 .11516 .018179 .00021896 0

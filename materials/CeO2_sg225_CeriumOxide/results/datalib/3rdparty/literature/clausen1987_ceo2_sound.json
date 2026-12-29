@@ -1,0 +1,58 @@
+{
+ "id": "clausen1987_ceo2_sound",
+ "reference": {
+  "authors": ["K.Clausen", "W.Hayes", "J.E.Macdonald", "R.Osborn", "P.G.Schnabel", "M.T.Hutchings", "A.Magerl"],
+  "title": "Inelastic neutron scattering investigation of the lattice dynamics of ThO2 and CeO2",
+  "publication": "Journal of the Chemical Society, Faraday Transactions 2 83 (1987) 1109-1112",
+  "year": 1987,
+  "doi": "10.1039/f29878301109"
+ },
+ "origin": "Sound velocities of CeO2 from the elastic constants of the shell model which the authors fitted to their phonon dispersion measured by inelastic neutron scattering at 293 K (Table 1 of the publication, c11, c12, c44 = 450, 117, 57 GPa), as v = sqrt(C/rho) with a density of 7.221 g/cm^3, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "calculated": true,
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 7894
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 2810
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 6867
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 2810
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 4802
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 6488
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 4243
+  }
+ ]
+}

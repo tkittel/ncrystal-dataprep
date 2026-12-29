@@ -1,0 +1,3 @@
+stdlib = [ "CeO2_sg225_CeriumOxide.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

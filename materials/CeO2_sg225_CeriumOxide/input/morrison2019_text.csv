@@ -1,0 +1,11 @@
+# T. D. Morrison et al., J. Chem. Phys. 151 (2019) 044202, values from the
+# text: Debye temperature of the T^3 law fitted to C/T against T^2 of their
+# heat capacity of sintered polycrystalline CeO2 below 10 K (p. 044202-6,
+# with 3 atoms per CeO2, "no indication of magnetic or electronic
+# contributions"), estimated error of their heat capacity (p. 044202-6),
+# and the Raman F2g peak of their samples at room temperature (p.
+# 044202-4).
+quantity,value,unit
+theta_D_below_10K,455,K
+cp_error_bars,5,percent
+raman_F2g,465,cm-1
