@@ -1,6 +1,46 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Holmium oxide (Ho2O3, holmia, C-type, cubic, SG-206 / Ia-3)
+#
+# Under usual conditions this phase exists from 0 to 2538K.
+#
+# Structure converted from:
+#
+#    "A synchrotron X-ray study of the electron density in C-type rare earth
+#     oxides"
+#    Maslen, E. N., Streltsov, V. A. and Ishizawa, N. [Acta Crystallographica
+#    B 52, 1996]
+#    DOI: https://dx.doi.org/10.1107/S0108768195013371
+#    Crystallography Open Database entry 2101512
+#    https://www.crystallography.net/cod/2101512.html
+#
+# That entry has a=10.6050Aa at 293K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/2106880.html
+#    https://www.materialsproject.org/materials/mp-812
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-812 (no Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=10.4772Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for Ho2O3 (mp-812) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-812 in the
+# later version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+# Paramagnetic scattering by the Ho3+ ions is not included: measured total
+# cross sections of Ho from Ho2O3 samples exceed the sum of the 1/v
+# absorption and free scattering cross sections by about 25 barn at 25meV.
 #
 @CELL
   cubic 10.605

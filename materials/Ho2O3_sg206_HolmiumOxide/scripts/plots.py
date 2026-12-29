@@ -29,19 +29,22 @@
 # lattice part of Cp estimated by Justice et al. 1969), total cross sections of
 # the old and new file, and measured total cross sections of Ho against the 1/v
 # absorption. Also a check of the uij orientation with independent structure
-# factors, and the validation data for ncrystal-datalib.
+# factors, and the files for ncrystal-datalib: validation plots, the lattice
+# heat capacities of Justice et al. 1969, the displacements of Maslen et al.
+# 1996 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
+import produce
+from produce import fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
 fn = 'Ho2O3_sg206_HolmiumOxide.ncmat'
 el = 'Ho'
 mpid = 812
-uuid = 'df12e7a7-fa60-4966-bf06-1ea723de215f'
 old_src = 'COD 2101512 (Maslen et al. 1996), no uij'
 cifs = ( ( 'COD 2106880 (Bartos et al. 1993, a=10.58)',
            'cod_2106880.cif', ':' ),
@@ -88,7 +91,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def dyn():
     # VDOS candidates (label, data file): the curves of the old file, kept in
@@ -96,11 +99,11 @@ def dyn():
     return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
                matutils.subdir( 'results' ) / fn ),
              ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def maslen_ueq():
     # Ueq per element (Aa^2) of the uij of Maslen et al. (cubic cell: mean of
-    # U11 U22 U33), Dy on 8b and 24d weighted 1:3.
+    # U11 U22 U33), Ho on 8b and 24d weighted 1:3.
     u = { k : sum( v[:3] ) / 3 for k, v in maslen_uij.items() }
     return { el : ( u['8b'] + 3 * u['24d'] ) / 4, 'O' : u['O'] }
 
@@ -420,16 +423,302 @@ def plot_absorption( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'absorption.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in ( el, 'O' ) ] )
+# Files for ncrystal-datalib (the validation page of the data file).
+
+formula = f'{el}2O3'
+# The lattice heat capacities of Justice et al. 1969 shown (oxide,
+# temperatures, values), and what the comment says of them.
+lattice_sets = ( ( 'Dy2O3', justice_T, justice_dy ),
+                 ( 'Er2O3', justice_T, justice_er ) )
+lattice_text = (
+    'Lattice parts of the heat capacities of Dy2O3 and Er2O3 estimated by'
+    ' Justice et al. 1969, interpolated linearly in atomic number between the'
+    f' Cp measured for Gd2O3 and Lu2O3, as the measured Cp of {formula} also'
+    f' has the part of the crystal-field levels of {el}3+, which the phonon'
+    f' spectra lack. {el} lies between Dy and Er in atomic number, so the'
+    f' lattice part of {formula} is taken as their mean.' )
+lattice_vs = 'their mean'
+# The sites of the data file: label in output/phonons.json, position in the
+# data file, components of the measured uij shown and what symmetry sets.
+sites = {
+    '8b' : ( f'{el}8b', [ 0.25, 0.25, 0.25 ], ( 'U11', 'U12' ),
+             'U22 = U33 = U11 and U13 = U23 = U12' ),
+    '24d' : ( f'{el}24d', [ round( x % 1, 5 ), 0.0, 0.25 ],
+              ( 'U11', 'U22', 'U33', 'U23' ), 'U12 = U13 = 0' ),
+    'O' : ( 'O48e', list( o ), ( 'U11', 'U22', 'U33' ), None ),
+    'O_offdiag' : ( 'O48e', list( o ), ( 'U12', 'U13', 'U23' ), None ) }
+components = ( 'U11', 'U22', 'U33', 'U12', 'U13', 'U23' )
+justice_ref = { 'authors' : [ 'B.H.Justice', 'E.F.Westrum', 'E.Chang',
+                              'R.Radebaugh' ],
+                'title' : 'Thermophysical properties of the lanthanide'
+                ' oxides. IV. Heat capacities and thermodynamic properties of'
+                ' thulium(III) and lutetium(III) oxides. Electronic energy'
+                ' levels of several lanthanide(III) ions',
+                'publication' : 'The Journal of Physical Chemistry 73 (1969)'
+                ' 333', 'year' : 1969, 'doi' : '10.1021/j100722a010' }
+maslen_ref = { 'authors' : [ 'E.N.Maslen', 'V.A.Streltsov', 'N.Ishizawa' ],
+               'title' : 'A synchrotron X-ray study of the electron density'
+               ' in C-type rare earth oxides', 'publication' : 'Acta'
+               ' Crystallographica B52 (1996) 414', 'year' : 1996,
+               'doi' : '10.1107/S0108768195013371' }
+maslen_how = ( ' from Table 2 of the publication (anisotropic displacements'
+               ' refined from synchrotron X-ray diffraction on a single'
+               ' crystal at 293 K), without their uncertainties.' )
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def rel( x, y ):
+    return f'{100 * ( x / y - 1 ):+.0f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def tensor( u ):
+    return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                       [ u[4], u[5], u[2] ] ] )
+
+def anisotropy( u ):
+    return matutils.anisotropy( np.linalg.eigvalsh( tensor( u ) ) )
+
+def file_uij( label, t ):
+    # The uij of a site as NCrystal makes them from the data file at
+    # temperature t: the shape of the file scaled to the msd of the element
+    # (cubic cell: Ueq is the mean of U11, U22 and U33).
+    u = np.asarray( produce.uij( phonondb()['sites'][label] ) )
+    e = 'O' if label.startswith( 'O' ) else el
+    return u * review.msd_at( dyn()[0][1], t )[e] / ( sum( u[:3] ) / 3 )
+
+def cv_vs( T, cp_cal ):
+    # Cv / Cp - 1 of the data file and of the phonondb variant at the
+    # temperatures T, against Cp in cal/(K mol of Ln2O3).
+    cp = CAL * np.asarray( cp_cal )
+    return [ thermo( f, T )[0] / cp - 1 for _, f in dyn() ]
+
+def cp_end( T, r ):
+    # Where heat capacity plots end: the first temperature of the data from
+    # 298.15 K on, from which on Cp exceeds the harmonic Cv of both data files
+    # by more than they differ, and at least 300 K.
+    ok = np.minimum( -r[0], -r[1] ) > np.abs( r[0] - r[1] )
+    for i in np.flatnonzero( np.asarray( T ) >= 298.15 ):
+        if ok[i:].all():
+            return max( 300.0, T[i] )
+    raise SystemExit( 'Cp does not exceed Cv by more than the candidates'
+                      ' differ' )
+
+def at( T, r, temps, fmt = spct ):
+    # Values of r at the temperatures temps (of T), as percentages.
+    v = [ fmt( r[list( T ).index( t )] ) for t in temps ]
+    return ' and '.join( [ ', '.join( v[:-1] ), v[-1] ] if v[:-1] else v )
+
+def thermo_texts():
+    # Comment of the heat capacity plot, its end, and the numbers for the
+    # reason of the phonondb variant.
+    T = list( ref_cp[0] )
+    r = cv_vs( T, ref_cp[1] )
+    tend = cp_end( T, r )
+    temps = ( 25, 50, 100, 300 )
+    s = thermo( dyn()[0][1], [ 298.15 ] )[1][0]
+    comment = (
+        f'{lattice_text} The harmonic Cv of {fn} is'
+        f' {at( T, r[0], temps )} from {lattice_vs} at 25, 50, 100 and 300 K,'
+        f' that of phonondb {at( T, r[1], temps )}. At 10 K they are'
+        f' {at( T, r[0], [ 10 ], pct )} and {at( T, r[1], [ 10 ], pct )}'
+        f' below {lattice_vs}. From'
+        f' {tend:g} K on, Cp exceeds the harmonic Cv of both by more than'
+        ' they differ (by thermal expansion and anharmonicity), so the plot'
+        ' ends there. No entropy is shown: the measured entropy of'
+        f' {formula} at 298.15 K, {konings_s298:g} J/(K mol) (Konings et al.'
+        ' 2014), includes that of the crystal-field levels, while the'
+        f' harmonic entropy of {fn} is {s:.1f} J/(K mol).' )
+    i = T.index( 25 )
+    return comment, tend, ( r[1][i], r[0][i] )
+
+def maslen_ueq_texts():
+    # Comments of the msd plots and numbers for the reason of the phonondb
+    # variant.
+    u = maslen_ueq()
+    ( _, f ), ( _, fpd ) = dyn()
+    m, mpd = review.msd_at( f, 293 ), review.msd_at( fpd, 293 )
+    where = { el : ', the mean over the 8b and 24d sites weighted 1:3 by'
+              ' multiplicity', 'O' : '' }
+    comments = { e : (
+        f'Ueq of {e} from the anisotropic displacements refined by Maslen et'
+        ' al. 1996 (synchrotron X-ray diffraction on a single crystal at 293'
+        f' K, uncertainties not included){where[e]}: {u[e]:.5f} Aa^2.'
+        f' {fn} gives {m[e]:.5f} Aa^2 at 293 K ({rel( m[e], u[e] )}),'
+        f' phonondb {mpd[e]:.5f} ({rel( mpd[e], u[e] )}).' )
+        for e in ( el, 'O' ) }
+    reason = ( f'Its mean squared displacements at 293 K, {mpd[el]:.5f}'
+               f' ({el}) and {mpd["O"]:.5f} Aa^2 (O), are'
+               f' {rel( mpd[el], u[el] )} and {rel( mpd["O"], u["O"] )} from'
+               ' the Ueq measured by Maslen et al. 1996'
+               f' ({fn}: {rel( m[el], u[el] )} and {rel( m["O"], u["O"] )}).' )
+    return comments, reason
+
+def uij_comment( key ):
+    label, _, comps, sym = sites[key]
+    k = '8b' if key == '8b' else '24d' if key == '24d' else 'O'
+    u, uf = maslen_uij[k], file_uij( label, 293 )
+    idx = [ components.index( c ) for c in comps ]
+    where = ( f'{el} on {key}' if k != 'O' else 'O' )
+    text = ( 'Maslen et al. 1996 (synchrotron X-ray diffraction on a single'
+             ' crystal at 293 K, uncertainties not included). The curves have'
+             f' the shape of the uij of {where} in {fn}, scaled to the mean'
+             ' squared displacement of its phonon spectrum.' )
+    if sym:
+        text += f' By symmetry {sym}.'
+    text += ( f' At 293 K they give {", ".join( comps )} of '
+              + ', '.join( f'{uf[i]:.4f}' for i in idx ) + ' Aa^2, measured '
+              + ', '.join( f'{u[i]:.4f}' for i in idx ) + ' Aa^2.' )
+    if key != 'O_offdiag':
+        text += ( ' The anisotropy (largest minus smallest principal value,'
+                  f' over their mean) is {anisotropy( uf ):.2f} in the curves'
+                  f' and {anisotropy( u ):.2f} measured.' )
+    return text
+
+def validation():
+    no_vdos = ( f'No measured phonon spectrum of {formula} is among the data'
+                ' used.' )
+    cp_comment, tend, ( c25pd, c25 ) = thermo_texts()
+    msd_comments, msd_reason = maslen_ueq_texts()
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        f' phonondb (mp-{mpid}, no Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic Cv is {pct( c25pd )} below the'
+        f' lattice part of Cp of {formula} estimated from Justice et al. 1969'
+        f' at 25 K ({fn}: {pct( c25 )}). ' + msd_reason )
+    lo = formula.lower()
+    cp_data = ''.join( f'''\
+[[plot.data]]
+literature = "justice1969_{name.lower()}_lattice"
+divide_by = 5
+gamma = [0, 0]
+note = "lattice part of {name}, interpolated"
+
+''' for name, _, _ in lattice_sets )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comments[e] )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_{lo}_{e.lower()}"
+element = "{e}"
+
+''' for e in ( el, 'O' ) )
+    titles = { '8b' : f'{el} on 8b', '24d' : f'{el} on 24d',
+               'O' : 'O, diagonal', 'O_offdiag' : 'O, off-diagonal' }
+    plots_uij = ''
+    for key, ( _, _, comps, _ ) in sites.items():
+        n = 2 * len( comps )
+        more = ( f'max_shown = {n}\nmax_shown_reason = '
+                 + q( 'A curve and a measured value for each of the four'
+                      ' components that are not zero by symmetry.' ) + '\n'
+                 if n > 6 else '' )
+        plots_uij += f'''\
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of {titles[key]}"
+cfg = [""]
+comment = {q( uij_comment( key ) )}
+xmin = 5
+xmax = 1000
+{more}
+[[plot.data]]
+literature = "maslen1996_{lo}_uij_{key.lower()}"
+
+'''
+    return f'''\
+# Validation of {fn} against the lattice heat capacity
+# of Justice et al. 1969 and the displacements of {el} and O from X-ray
+# diffraction on a single crystal.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {tend:g}
+
+{cp_data}{plots_msd}{plots_uij}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def export_lattice_cp( name, T, values ):
+    # The lattice part of Cp of Justice et al. 1969 (Table IV) of the oxide
+    # name, in J/(K mol).
+    compare.export_literature(
+        f'justice1969_{name.lower()}_lattice', justice_ref,
+        f'Lattice part of the heat capacity of {name} per mol of {name},'
+        ' from 5 to 350 K, from Table IV of the publication, converted from'
+        ' cal/(K mol) with 1 cal = 4.184 J. Not a measurement of'
+        f' {name}: an estimate interpolated linearly in atomic number'
+        ' between the heat capacities measured for Gd2O3 and Lu2O3, which'
+        ' have no crystal-field contribution, so shown as calculated. At 5'
+        f' K the value, {values[0]:g} cal/(K mol), has two significant'
+        ' digits.',
+        'heat_capacity', [ { 'temperatures_K' : list( T ),
+                             'cp_J_per_K_mol' : [ float( f'{CAL * c:.4g}' )
+                                                  for c in values ] } ],
+        calculated = True )
+
+def export_maslen():
+    # The displacements of Maslen et al. 1996: Ueq per element and the uij
+    # of each site.
+    lo = formula.lower()
+    for e, u in maslen_ueq().items():
+        what = ( ', averaged over the 8b and 24d sites weighted 1:3 by'
+                 ' multiplicity,' if e == el else '' )
+        compare.export_literature(
+            f'maslen1996_{lo}_{e.lower()}', maslen_ref, 'Mean squared'
+            f' displacement (Ueq, the mean of U11, U22 and U33) of {e} in'
+            f' {formula}{what}' + maslen_how, 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( u, 5 ) ] } ] )
+    for key, ( _, pos, comps, sym ) in sites.items():
+        k = '8b' if key == '8b' else '24d' if key == '24d' else 'O'
+        where = f'{el} on {key}' if k != 'O' else 'O'
+        compare.export_literature(
+            f'maslen1996_{lo}_uij_{key.lower()}', maslen_ref, 'Anisotropic'
+            f' displacements {", ".join( comps )} of {where} in {formula}'
+            + ( f' ({sym} by symmetry)' if sym else '' ) + ','
+            + maslen_how.removesuffix( '.' ) + ', at the position of the'
+            f' site in {fn}.', 'uij',
+            [ { 'site' : 'O' if k == 'O' else el, 'position' : pos,
+                'component' : c, 'temperatures_K' : [ 293.0 ],
+                'uij_AA2' : [ maslen_uij[k][components.index( c )] ] }
+              for c in comps ] )
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the lattice heat
+    # capacity of Justice et al. 1969, the displacements of Maslen et al.
+    # 1996, and the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    for name, T, values in lattice_sets:
+        export_lattice_cp( name, T, values )
+    export_maslen()
 
 def summary():
     for lbl, f in files():
@@ -463,7 +752,7 @@ def main():
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

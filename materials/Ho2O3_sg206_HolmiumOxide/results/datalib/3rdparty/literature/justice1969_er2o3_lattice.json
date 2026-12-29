@@ -1,0 +1,20 @@
+{
+ "id": "justice1969_er2o3_lattice",
+ "reference": {
+  "authors": ["B.H.Justice", "E.F.Westrum", "E.Chang", "R.Radebaugh"],
+  "title": "Thermophysical properties of the lanthanide oxides. IV. Heat capacities and thermodynamic properties of thulium(III) and lutetium(III) oxides. Electronic energy levels of several lanthanide(III) ions",
+  "publication": "The Journal of Physical Chemistry 73 (1969) 333",
+  "year": 1969,
+  "doi": "10.1021/j100722a010"
+ },
+ "origin": "Lattice part of the heat capacity of Er2O3 per mol of Er2O3, from 5 to 350 K, from Table IV of the publication, converted from cal/(K mol) with 1 cal = 4.184 J. Not a measurement of Er2O3: an estimate interpolated linearly in atomic number between the heat capacities measured for Gd2O3 and Lu2O3, which have no crystal-field contribution, so shown as calculated. At 5 K the value, 0.011 cal/(K mol), has two significant digits.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5, 10, 25, 50, 100, 150, 200, 250, 300, 350],
+   "cp_J_per_K_mol": [0.04602, 0.3347, 4.209, 18.76, 45.51, 67.86, 84.18, 95.73, 103.6, 109.3]
+  }
+ ]
+}
