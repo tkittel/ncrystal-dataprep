@@ -1,0 +1,50 @@
+[
+ {
+  "mode": "nu1",
+  "species": "a1g",
+  "degeneracy": 1,
+  "type": "Sym str",
+  "wavenumber_invcm": 667,
+  "rating": "B"
+ },
+ {
+  "mode": "nu2",
+  "species": "eg",
+  "degeneracy": 2,
+  "type": "Deg str",
+  "wavenumber_invcm": 533,
+  "rating": "B"
+ },
+ {
+  "mode": "nu3",
+  "species": "f1u",
+  "degeneracy": 3,
+  "type": "Deg str",
+  "wavenumber_invcm": 626,
+  "rating": "C"
+ },
+ {
+  "mode": "nu4",
+  "species": "f1u",
+  "degeneracy": 3,
+  "type": "Deg deform",
+  "wavenumber_invcm": 186,
+  "rating": "C"
+ },
+ {
+  "mode": "nu5",
+  "species": "f2g",
+  "degeneracy": 3,
+  "type": "Deg deform",
+  "wavenumber_invcm": 202,
+  "rating": "C"
+ },
+ {
+  "mode": "nu6",
+  "species": "f2u",
+  "degeneracy": 3,
+  "type": "Deg deform",
+  "wavenumber_invcm": 142,
+  "rating": "E"
+ }
+]

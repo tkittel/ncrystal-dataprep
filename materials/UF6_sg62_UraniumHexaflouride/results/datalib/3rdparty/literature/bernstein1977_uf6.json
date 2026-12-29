@@ -1,0 +1,22 @@
+{
+ "id": "bernstein1977_uf6",
+ "reference": {
+  "authors": ["E.R.Bernstein", "G.R.Meredith"],
+  "title": "Vibrational spectra of transition metal hexafluoride crystals. I. Orthorhombic MoF6, WF6, and UF6 neat crystals",
+  "publication": "Chemical Physics 24 (1977) 289-299",
+  "year": 1977,
+  "doi": "10.1016/0301-0104(77)85089-1"
+ },
+ "origin": "Energies of the lattice (external) modes of a UF6 crystal at the zone centre, from its Raman spectrum at 77 K: the lines below 120 cm^-1 of Table 4 of the publication (7 of the 12 Raman active lattice modes, not assigned to representations there).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 77.0,
+   "direction": "Gamma",
+   "method": "Raman",
+   "xi": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+   "wavenumber_invcm": [28.4, 34.6, 47.0, 72.5, 77.8, 89.8, 103.2]
+  }
+ ]
+}

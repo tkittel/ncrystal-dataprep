@@ -1,0 +1,53 @@
+{
+ "subentry": "12386002",
+ "title": "",
+ "authors": [
+  "W.W.Havens Jr",
+  "L.J.Rainwater"
+ ],
+ "references": [
+  "(R,MDDC-103,44)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "MEV",
+   "B"
+  ],
+  "data": [
+   [
+    3.3e-08,
+    4.6e-08,
+    6.1e-08,
+    8.2e-08,
+    9.8e-08,
+    1.53e-07,
+    1.63e-07,
+    2.03e-07,
+    3.2e-07,
+    5.5e-07,
+    7.4e-07
+   ],
+   [
+    15.0,
+    14.0,
+    13.0,
+    12.5,
+    12.2,
+    11.0,
+    11.7,
+    11.5,
+    10.0,
+    10.7,
+    9.85
+   ]
+  ]
+ },
+ "conditions": {
+  "status": "DATA PLOTTED ONTO BNL-325 CURVES BY MELKONIAN, (1952).",
+  "method": "TIME-OF-FLIGHT"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "levy1976_uf6_f",
+ "reference": {
+  "authors": ["J.H.Levy", "J.C.Taylor", "P.W.Wilson"],
+  "title": "Structure of fluorides. Part XII. Single-crystal neutron diffraction study of uranium hexafluoride at 293 K",
+  "publication": "Journal of the Chemical Society, Dalton Transactions (1976) 219-224",
+  "year": 1976,
+  "doi": "10.1039/DT9760000219"
+ },
+ "origin": "Mean squared displacement (Ueq) of F in UF6 at 293 K, from single crystal neutron diffraction (corrected for absorption and isotropic extinction): from the anisotropic thermal parameters (beta) of Table 3 of the publication, U_ij = beta_ij a_i a_j / (2 pi^2), averaged over the four F sites by multiplicity (4, 4, 8 and 8).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.05382],
+   "msd_err_AA2": [0.00065]
+  }
+ ]
+}

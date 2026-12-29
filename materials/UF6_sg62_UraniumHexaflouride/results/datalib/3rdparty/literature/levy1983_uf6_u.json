@@ -1,0 +1,20 @@
+{
+ "id": "levy1983_uf6_u",
+ "reference": {
+  "authors": ["J.H.Levy", "J.C.Taylor", "A.B.Waugh"],
+  "title": "Neutron powder structural studies of UF6, MoF6 and WF6 at 77 K",
+  "publication": "Journal of Fluorine Chemistry 23 (1983) 29-36",
+  "year": 1983,
+  "doi": "10.1016/S0022-1139(00)81276-2"
+ },
+ "origin": "Isotropic Debye-Waller factor B of U in UF6 at 77 K, from a profile refinement of neutron powder diffraction, Table 4(b) of the publication: one B for all F sites.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [77.0],
+   "b_AA2": [1.53],
+   "b_err_AA2": [0.14]
+  }
+ ]
+}

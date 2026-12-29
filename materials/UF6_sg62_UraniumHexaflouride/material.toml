@@ -1,0 +1,3 @@
+stdlib = [ "UF6_sg62_UraniumHexaflouride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

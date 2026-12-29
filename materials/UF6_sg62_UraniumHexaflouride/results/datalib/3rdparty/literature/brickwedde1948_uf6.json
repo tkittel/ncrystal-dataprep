@@ -1,0 +1,19 @@
+{
+ "id": "brickwedde1948_uf6",
+ "reference": {
+  "authors": ["F.G.Brickwedde", "H.J.Hoge", "R.B.Scott"],
+  "title": "The low temperature heat capacities, enthalpies, and entropies of UF4 and UF6",
+  "publication": "Journal of Chemical Physics 16 (1948) 429-436",
+  "year": 1948,
+  "doi": "10.1063/1.1746914"
+ },
+ "origin": "Heat capacity of solid UF6 per mol of UF6, from 20 K to the triple point (337.212 K), from Table III of the publication: adiabatic calorimetry from 14 K, smoothed and tabulated, the heat capacity of the condensed phase under its saturated vapour, which for the solid equals Cp within the accuracy of about 1%. Converted from international to absolute joules (factor 4.1840/4.1833).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0, 155.0, 160.0, 165.0, 170.0, 175.0, 180.0, 185.0, 190.0, 195.0, 200.0, 205.0, 210.0, 215.0, 220.0, 225.0, 230.0, 235.0, 240.0, 245.0, 250.0, 255.0, 260.0, 265.0, 270.0, 273.16, 275.0, 280.0, 285.0, 290.0, 295.0, 298.16, 300.0, 305.0, 310.0, 315.0, 320.0, 325.0, 330.0, 335.0],
+   "cp_J_per_K_mol": [17.0, 23.14, 28.95, 34.6, 40.32, 46.02, 51.63, 57.14, 62.34, 67.24, 71.81, 76.25, 80.33, 84.25, 87.81, 91.05, 94.09, 96.94, 99.67, 102.36, 104.93, 107.37, 109.75, 112.02, 114.22, 116.3, 118.41, 120.4, 122.35, 124.29, 126.16, 128.02, 129.82, 131.47, 133.33, 135.0, 136.62, 138.26, 139.98, 141.33, 143.19, 144.75, 146.28, 147.84, 149.38, 150.92, 152.43, 153.91, 155.41, 156.89, 158.4, 159.35, 159.9, 161.33, 162.75, 164.18, 165.74, 166.78, 167.38, 169.13, 170.99, 172.91, 174.88, 176.85, 178.96, 181.04]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+# generated using pymatgen
+data_UF6
+_symmetry_space_group_name_H-M   Pnma
+_cell_length_a   9.641186090000000
+_cell_length_b   8.728813290000000
+_cell_length_c   5.067300820000000
+_cell_angle_alpha   90.000000000000000
+_cell_angle_beta   90.000000000000000
+_cell_angle_gamma   90.000000000000000
+_symmetry_Int_Tables_number   62
+_chemical_formula_structural   UF6
+_chemical_formula_sum   'U4 F24'
+_cell_volume   426.444341800112227
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+  2  '-x, -y, -z'
+  3  '-x+1/2, -y, z+1/2'
+  4  'x+1/2, y, -z+1/2'
+  5  'x+1/2, -y+1/2, -z+1/2'
+  6  '-x+1/2, y+1/2, z+1/2'
+  7  '-x, y+1/2, -z'
+  8  'x, -y+1/2, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  U  U0  4  0.128932570000000  0.250000000000000  0.075419630000000
+  1.0
+  F  F1  8  0.006658450000000  0.088456210000000  0.236163270000000
+  1.0
+  F  F2  8  0.249983270000000  0.087401850000000  0.915952940000000
+  1.0
+  F  F3  4  0.010230640000000  0.250000000000000  0.749110250000000
+  1.0
+  F  F4  4  0.249369300000000  0.250000000000000  0.401067380000000
+  1.0
+
+_[local]_ncrystal_mp_database_code mp-2275

@@ -1,0 +1,104 @@
+NCMAT v8
+#
+# Uranium hexafluoride (UF6, orthorhombic, SG-62 / Pnma)
+#
+# Under usual conditions this phase exists from 0 to 329.6K, where it
+# sublimes at 1 atm (the triple point is at 337.2K and 1.5 atm).
+#
+# Structure converted from:
+#
+#    "Structure of fluorides. Part XII. Single-crystal neutron diffraction
+#     study of uranium hexafluoride at 293 K"
+#    Levy, J. H., Taylor, J. C. and Wilson, P. W.
+#    [Journal of the Chemical Society, Dalton Transactions 1976, 219]
+#    DOI: https://dx.doi.org/10.1039/DT9760000219
+#    Crystallography Open Database entry 1008004
+#    https://www.crystallography.net/cod/1008004.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-2275
+#
+# The anisotropic displacements (uij) are those measured by single crystal
+# neutron diffraction at 293K [4]. Only their shapes are used, the
+# magnitudes of the displacements follow from the VDOS curves.
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2275 in the later version of phonondb [2], made at its
+# relaxed cell (3.8% larger in volume than measured at 293K), after
+# symmetrising the force constants and leaving out the imaginary modes
+# (268 on a mesh of 9x9x15, the lowest at -0.31THz). At 293K their mean
+# squared displacements, 0.0529Aa^2 (U) and 0.0760Aa^2 (F), are +51% and +41%
+# from the Ueq measured [4], and their harmonic entropy is +5.1% from the
+# measured one [5]. Below 115K their harmonic heat capacity exceeds the
+# measured one [5], by +51% at 20K and +13% at 50K.
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: phonondb of A. Togo, PBEsol calculation of mp-2275:
+#     https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4
+#  [4]: Levy, J. H., Taylor, J. C. and Wilson, P. W., Journal of the
+#       Chemical Society, Dalton Transactions 1976, 219,
+#       https://doi.org/10.1039/DT9760000219
+#  [5]: Brickwedde, F. G., Hoge, H. J. and Scott, R. B., "The low
+#       temperature heat capacities, enthalpies, and entropies of UF4 and
+#       UF6", Journal of Chemical Physics 16 (1948) 429,
+#       https://doi.org/10.1063/1.1746914
+#  [6]: Levy, J. H., Taylor, J. C. and Waugh, A. B., "Neutron powder
+#       structural studies of UF6, MoF6 and WF6 at 77 K", Journal of
+#       Fluorine Chemistry 23 (1983) 29,
+#       https://doi.org/10.1016/S0022-1139(00)81276-2
+#
+@CELL
+  lengths 9.9 8.962 5.207
+  angles 90 90 90
+@SPACEGROUP
+  62:abc
+@ATOMSITES
+  F .0126 1/4 .7711 uij 0.0551 0.0623 0.0453 0 -0.013 0
+  F .0143 .0947 .2378 uij 0.0546 0.0492 0.0534 -0.013 0.0057 0.0059
+  F .2443 .0937 .924 uij 0.0581 0.0509 0.0595 0.013 0.0086 -0.0078
+  F .2471 1/4 .3895 uij 0.0501 0.0623 0.0423 0 -0.013 0
+  U .1295 1/4 .0799 uij 0.036 0.035 0.0341 0 -0.001 0
+@DYNINFO
+  element F
+  fraction 6/7
+  type vdos
+  vdos_egrid 0.002 0.0815
+  vdos_density .089117 .13456 .16631 .17078 .19971 .12214 .055019 .19447 .42942
+     .5535 .55427 .49359 .42505 .2735 .15757 .043233 .0042922 3.2272e-05
+     7.4408e-09 3.9515e-14 4.3466e-21 9.4495e-30 3.9602e-40 1.9408e-33 5.9835e-24
+     3.6757e-16 4.7223e-10 1.3874e-05 .011243 .37388 1 .92223 .67505 .20971
+     .028553 .0078845 .16544 .56699 .68874 .59417 .61709 .48903 .72233 .53777
+     .65573 .6268 .31544 .044553 .00051757 2.0534e-07 2.0068e-12 4.1874e-19
+     1.7476e-27 1.4136e-37 2.1767e-49 6.3214e-63 3.4388e-78 3.4864e-95 6.5699e-114
+     2.2951e-134 1.4825e-156 1.7699e-180 3.9e-206 1.5835e-233 1.1845e-262
+     1.632e-293 0r40 3.8563e-303 9.5524e-272 4.3534e-242 3.6524e-214 5.6437e-188
+     1.6078e-163 8.4466e-141 8.199e-120 1.4728e-100 4.901e-83 3.032e-67 3.4981e-53
+     7.565e-41 3.0893e-30 2.4107e-21 3.665e-14 1.1282e-08 7.633e-05 .014456 .19466
+     .64252 .50553 .40777 .33408 .059068 .00070777 3.8165e-07 5.868e-12 1.9854e-18
+     1.3476e-26 6.7942e-27 1.1864e-18 4.2534e-12 3.368e-07 .00068136 .048612
+     .26262 .45107 .43311 .3167 .1932 .1267 .071641 .084359 .092194 .10515 .1868
+     .19942 .12971 .084136 .69485 .35175 .0037262 0
+@DYNINFO
+  element U
+  fraction 1/7
+  type vdos
+  vdos_egrid 0.002 0.0815
+  vdos_density .42707 .66269 .83315 .8527 1 .5827 .083822 .011719 .026909
+     .036229 .034452 .027387 .016511 .007481 .0028759 .00061491 4.4987e-05
+     2.6931e-07 5.4506e-11 2.6768e-16 2.7999e-23 5.8777e-32 2.4003e-42 3.3873e-35
+     1.0217e-25 6.0405e-18 7.2421e-12 1.8849e-07 .00012577 .0034846 .010981
+     .014712 .011549 .0026507 .00021252 .0028216 .060767 .19924 .2333 .16515
+     .16272 .076656 .049186 .021354 .015968 .01709 .0059392 .00052443 4.7774e-06
+     1.6591e-09 1.4853e-14 2.9189e-21 1.1676e-29 9.1531e-40 1.3771e-51 3.9269e-65
+     2.1039e-80 2.1079e-97 3.9305e-116 1.3616e-136 8.7333e-159 1.0358e-182
+     2.2693e-208 9.1712e-236 6.8295e-265 9.3702e-296 0r40 2.5635e-306 6.4242e-275
+     2.9634e-245 2.5197e-217 3.9522e-191 1.144e-166 6.1238e-144 6.0659e-123
+     1.1147e-103 3.8075e-86 2.4278e-70 2.9005e-56 6.5364e-44 2.8056e-33 2.3279e-24
+     3.8292e-17 1.3094e-11 1.0268e-07 2.3923e-05 .00037387 .0013152 .001759
+     .0022353 .001987 .00034083 2.8118e-06 8.4437e-10 8.4184e-15 2.1936e-21
+     1.2457e-29 2.5071e-27 4.3757e-19 1.5693e-12 1.2432e-07 .00025176 .018013
+     .098009 .1701 .1654 .12269 .075715 .050308 .028683 .033999 .037278 .042888
+     .077018 .082772 .053782 .02317 .0055049 .0013815 1.3409e-05 0

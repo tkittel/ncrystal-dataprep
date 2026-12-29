@@ -1,0 +1,12 @@
+# Levy, Taylor and Wilson, J. Chem. Soc. Dalton Trans. 1976, 219, Table 3
+# (p. 221): positional and thermal parameters (x 1e4) of UF6 at 293K, from
+# single crystal neutron diffraction, as printed (spaces between digit
+# groups, uncertainties of the last digits in parentheses, none printed
+# for the values fixed by the mirror plane).
+# Columns: atom, x, y, z, b11, b22, b33, b12, b13, b23.
+atom,x,y,z,b11,b22,b33,b12,b13,b23
+U,1 295(2),2 500,0 799(4),72(2),87(4),248(7),0,-4(4),0
+F(1),0 126(4),2 500,-2 289(7),111(5),153(9),330(15),0,-51(7),0
+F(2),2 471(4),2 500,3 895(7),101(5),153(8),308(14),0,-48(6),0
+F(3),0 143(3),0 947(4),2 378(5),110(3),121(6),389(11),-28(3),22(5),25(6)
+F(4),2 443(3),0 937(4),-0 760(5),117(4),125(6),433(11),30(3),33(5),-33(6)

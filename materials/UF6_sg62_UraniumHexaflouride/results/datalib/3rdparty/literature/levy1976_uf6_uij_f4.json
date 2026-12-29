@@ -1,0 +1,63 @@
+{
+ "id": "levy1976_uf6_uij_f4",
+ "reference": {
+  "authors": ["J.H.Levy", "J.C.Taylor", "P.W.Wilson"],
+  "title": "Structure of fluorides. Part XII. Single-crystal neutron diffraction study of uranium hexafluoride at 293 K",
+  "publication": "Journal of the Chemical Society, Dalton Transactions (1976) 219-224",
+  "year": 1976,
+  "doi": "10.1039/DT9760000219"
+ },
+ "origin": "Anisotropic displacements of the F(4) site of UF6 at 293 K, from single crystal neutron diffraction (corrected for absorption and isotropic extinction): the anisotropic thermal parameters (beta) of Table 3 of the publication, U_ij = beta_ij a_i a_j / (2 pi^2) with the cell of the publication (9.900, 8.962, 5.207 Aa), at the position of the site in the data file.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.05809],
+   "uij_err_AA2": [0.00199]
+  },
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.05086],
+   "uij_err_AA2": [0.00244]
+  },
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.05947],
+   "uij_err_AA2": [0.00151]
+  },
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U12",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.01348],
+   "uij_err_AA2": [0.00135]
+  },
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U13",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00862],
+   "uij_err_AA2": [0.00131]
+  },
+  {
+   "site": "F",
+   "position": [0.2443, 0.0937, 0.924],
+   "component": "U23",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.0078],
+   "uij_err_AA2": [0.00142]
+  }
+ ]
+}

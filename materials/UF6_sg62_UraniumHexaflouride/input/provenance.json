@@ -1,0 +1,123 @@
+{
+ "UF6_sg62_UraniumHexaflouride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "bernstein1977_table4.csv": {
+  "doi": "10.1016/0301-0104(77)85089-1",
+  "note": "values transcribed from the table",
+  "origin": "E. R. Bernstein and G. R. Meredith, Chem. Phys. 24 (1977) 289",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0301-0104(77)85089-1"
+ },
+ "brickwedde1948_table3.csv": {
+  "doi": "10.1063/1.1746914",
+  "note": "values transcribed from the table",
+  "origin": "F. G. Brickwedde, H. J. Hoge and R. B. Scott, J. Chem. Phys. 16 (1948) 429",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1746914"
+ },
+ "cod_1008004.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Levy et al. 1976, single crystal neutron diffraction at 293K, the structure of the data file",
+  "origin": "Crystallography Open Database entry 1008004",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1008004.html"
+ },
+ "cod_1008211.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Levy et al. 1983, neutron powder at 77K, compared",
+  "origin": "Crystallography Open Database entry 1008211",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1008211.html"
+ },
+ "cod_1522029.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Taylor and Wilson 1975, neutron powder at 293K, compared",
+  "origin": "Crystallography Open Database entry 1522029",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1522029.html"
+ },
+ "exfor_12386002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "natural uranium, check of the element data",
+  "origin": "EXFOR subentry 12386002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/123/12386.json"
+ },
+ "exfor_21070003.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "natural uranium, check of the element data",
+  "origin": "EXFOR subentry 21070003",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/210/21070.json"
+ },
+ "exfor_30636002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "natural uranium, check of the element data",
+  "origin": "EXFOR subentry 30636002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/306/30636.json"
+ },
+ "levy1976_table3.csv": {
+  "doi": "10.1039/DT9760000219",
+  "note": "values transcribed from the table",
+  "origin": "J. H. Levy, J. C. Taylor and P. W. Wilson, J. Chem. Soc. Dalton Trans. 1976, 219",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1039/DT9760000219"
+ },
+ "levy1976_table6.csv": {
+  "doi": "10.1039/DT9760000219",
+  "note": "values transcribed from the table",
+  "origin": "J. H. Levy, J. C. Taylor and P. W. Wilson, J. Chem. Soc. Dalton Trans. 1976, 219",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1039/DT9760000219"
+ },
+ "levy1983_table4b.csv": {
+  "doi": "10.1016/S0022-1139(00)81276-2",
+  "note": "values transcribed from the table",
+  "origin": "J. H. Levy, J. C. Taylor and A. B. Waugh, J. Fluorine Chem. 23 (1983) 29",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/S0022-1139(00)81276-2"
+ },
+ "mp-2275.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-2275",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-2275"
+ },
+ "phonondb_mp-2275_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4",
+  "note": "PBEsol, compared",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-2275",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4"
+ },
+ "webbook_uf6_vibrations.json": {
+  "note": "selected fundamental frequencies of the gas molecule; ratings B: 1-3, C: 3-6, E: 15-30 cm^-1 uncertainty",
+  "origin": "NIST Chemistry WebBook (NIST Standard Reference Database 69), vibrational energy levels of UF6 compiled by T. Shimanouchi, Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards (1972)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7783815&Mask=800"
+ }
+}

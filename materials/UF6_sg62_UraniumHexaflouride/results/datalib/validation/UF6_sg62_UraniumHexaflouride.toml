@@ -1,0 +1,163 @@
+summary = """
+Uranium hexafluoride (UF6, orthorhombic), a molecular crystal of UF6 octahedra, stable up to 329.6K, where it sublimes at 1 atm. The structure, and the shapes of the anisotropic displacements, are those measured by single crystal neutron diffraction at 293K (Levy et al. 1976). The VDOS curves come from a PBEsol phonon calculation of phonondb (mp-2275), made at a cell 3.8% larger in volume than measured and with imaginary modes, processed with OCLIMAX.
+
+At 293K the mean squared displacements of the curves are 6% (U) and 7% (F) above the measured Ueq, and their harmonic entropy is 1.3% above the measured one at 298K. On cooling the crystal contracts (by 7% in volume at 77K) and its lattice modes stiffen: below 100K the harmonic heat capacity exceeds the measured one (by 31% at 20K), so the curves are too soft for the cold crystal. A later phonondb version of the calculation gives displacements 51% (U) and 41% (F) above the measured ones. No measured cross sections of UF6 were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of UF6_sg62_UraniumHexaflouride.ncmat against the heat capacity
+# and entropy of Brickwedde et al. 1948, the displacements of U and F from
+# neutron diffraction (Levy et al. 1976 and 1983) and the Raman spectrum of
+# Bernstein and Meredith 1977.
+
+[[datafile]]
+file = "UF6_sg62_UraniumHexaflouride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the PBEsol phonon calculation of mp-2275 in phonondb, made at its relaxed cell (3.8% larger in volume than measured at 293 K), with 268 imaginary modes on a mesh of 9x9x15 (left out, the lowest at -0.31 THz). Its mean squared displacements at 293 K are 0.0529 (U) and 0.0760 Aa^2 (F), +51% and +41% from the Ueq of Levy et al. 1976 (UF6_sg62_UraniumHexaflouride.ncmat: +6% and +7%). Its harmonic entropy is +5.1% from the measured one at 298.16 K (UF6_sg62_UraniumHexaflouride.ncmat: +1.3%), and its harmonic heat capacity exceeds the measured Cp up to 115 K, by +51% at 20 K (UF6_sg62_UraniumHexaflouride.ncmat: up to 100 K, +31% at 20 K). Its Raman active lattice modes at the zone centre, 20.6 to 79.0 cm^-1, are below those measured at 77 K, 28.4 to 103.2 cm^-1."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Brickwedde et al. 1948 (adiabatic calorimetry from 14 K, tabulated from 20 K, heat capacity under the saturated vapour). The harmonic Cv of UF6_sg62_UraniumHexaflouride.ncmat is +31%, +8% and 0% from Cp at 20, 50 and 100 K, and above Cp up to 100 K. The crystal contracts on cooling (its volume is 7% smaller at 77 K than at 293 K) and its lattice modes stiffen, while the VDOS describes the crystal near room temperature. The calculation of phonondb gives +51%, +13% and +2%. Above 125 K the measured Cp exceeds the harmonic Cv of the internal modes of the molecule (gas, NIST Chemistry WebBook) plus 6R for the lattice modes, an upper bound of any harmonic Cv, by more than the two calculations differ, so the plot ends there. At 298.16 K Cp exceeds that bound by 20.7 J/(K mol UF6), by thermal expansion and anharmonicity."
+xmin = 5
+xmax = 125
+
+[[plot.data]]
+literature = "brickwedde1948_uf6"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Brickwedde et al. 1948, from the integrated heat capacity. The harmonic entropy of UF6_sg62_UraniumHexaflouride.ncmat is +54.5%, +12.5%, +5.0% and +1.3% from it at 20, 100, 200 and 298.16 K, that of the calculation of phonondb +98.6%, +21.0%, +10.0% and +5.1%. The measured entropy at a temperature reflects the phonon energies of the crystal at that temperature: near room temperature it is close to that of the curves of the data file, below about 100 K it shows the stiffer lattice modes of the colder crystal."
+xmin = 5
+xmax = 337
+
+[[plot.data]]
+literature = "brickwedde1948_uf6_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of U"
+cfg = [""]
+comment = "Ueq of U from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0351(7) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0373 Aa^2 at 293 K (+6%), the calculation of phonondb 0.0529 Aa^2 (+51%). On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0194 Aa^2 as Ueq, against 0.0100 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat."
+xmin = 5
+xmax = 330
+
+[[plot.data]]
+literature = "levy1976_uf6_u"
+element = "U"
+
+[[plot.data]]
+literature = "levy1983_uf6_u"
+element = "U"
+note = "powder, isotropic B"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Ueq of F from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0538(6) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0577 Aa^2 at 293 K (+7%), the calculation of phonondb 0.0760 Aa^2 (+41%). On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0256 Aa^2 as Ueq, against 0.0171 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat."
+xmin = 5
+xmax = 330
+
+[[plot.data]]
+literature = "levy1976_uf6_f"
+element = "F"
+
+[[plot.data]]
+literature = "levy1983_uf6_f"
+element = "F"
+note = "powder, isotropic B"
+extra = true
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of U"
+cfg = [""]
+comment = "Anisotropic displacements of the U site (at 0.1295, 0.25, 0.0799) measured by single crystal neutron diffraction at 293 K (Levy et al. 1976). UF6_sg62_UraniumHexaflouride.ncmat has their shape, scaled to the mean squared displacement of U: at 293 K its components are +6% from the measured ones. Measured root mean square displacements along the principal axes: 0.183, 0.188 and 0.190 Aa."
+xmin = 5
+xmax = 330
+max_shown = 8
+max_shown_reason = "A curve and a measured value for each of the 4 independent components of the uij of the site."
+
+[[plot.data]]
+literature = "levy1976_uf6_uij_u"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F(1)"
+cfg = [""]
+comment = "Anisotropic displacements of the F(1) site (at 0.0126, 0.25, 0.7711) measured by single crystal neutron diffraction at 293 K (Levy et al. 1976). UF6_sg62_UraniumHexaflouride.ncmat has their shape, scaled to the mean squared displacement of F: at 293 K its components are +6% from the measured ones. Measured root mean square displacements along the principal axes: 0.190, 0.250 and 0.254 Aa, the smallest along the U-F bond."
+xmin = 5
+xmax = 330
+max_shown = 8
+max_shown_reason = "A curve and a measured value for each of the 4 independent components of the uij of the site."
+
+[[plot.data]]
+literature = "levy1976_uf6_uij_f1"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F(2)"
+cfg = [""]
+comment = "Anisotropic displacements of the F(2) site (at 0.2471, 0.25, 0.3895) measured by single crystal neutron diffraction at 293 K (Levy et al. 1976). UF6_sg62_UraniumHexaflouride.ncmat has their shape, scaled to the mean squared displacement of F: at 293 K its components are +12% from the measured ones. Measured root mean square displacements along the principal axes: 0.182, 0.244 and 0.250 Aa, the smallest along the U-F bond."
+xmin = 5
+xmax = 330
+max_shown = 8
+max_shown_reason = "A curve and a measured value for each of the 4 independent components of the uij of the site."
+
+[[plot.data]]
+literature = "levy1976_uf6_uij_f2"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F(3)"
+cfg = [""]
+comment = "Anisotropic displacements of the F(3) site (at 0.0143, 0.0947, 0.2378) measured by single crystal neutron diffraction at 293 K (Levy et al. 1976). UF6_sg62_UraniumHexaflouride.ncmat has their shape, scaled to the mean squared displacement of F: at 293 K its components are +10% from the measured ones. Measured root mean square displacements along the principal axes: 0.188, 0.239 and 0.255 Aa, the smallest along the U-F bond."
+xmin = 5
+xmax = 330
+max_shown = 12
+max_shown_reason = "A curve and a measured value for each of the 6 independent components of the uij of the site."
+
+[[plot.data]]
+literature = "levy1976_uf6_uij_f3"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of F(4)"
+cfg = [""]
+comment = "Anisotropic displacements of the F(4) site (at 0.2443, 0.0937, 0.924) measured by single crystal neutron diffraction at 293 K (Levy et al. 1976). UF6_sg62_UraniumHexaflouride.ncmat has their shape, scaled to the mean squared displacement of F: at 293 K its components are +3% from the measured ones. Measured root mean square displacements along the principal axes: 0.187, 0.253 and 0.263 Aa, the smallest along the U-F bond."
+xmin = 5
+xmax = 330
+max_shown = 12
+max_shown_reason = "A curve and a measured value for each of the 6 independent components of the uij of the site."
+
+[[plot.data]]
+literature = "levy1976_uf6_uij_f4"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of UF6 was found. The energies of the lattice modes at the zone centre measured by Raman scattering are in the dispersion plot."
+
+[[plot]]
+kind = "dispersion"
+title = "lattice modes"
+directions = ["Gamma-X", "Gamma-Y", "Gamma-Z"]
+comment = "Raman lines of a UF6 crystal at 77 K below 120 cm^-1 (Bernstein and Meredith 1977), 7 of the 12 Raman active lattice modes, against the lattice branches of the calculation of phonondb (mp-2275, PBEsol, at a cell 3.8% larger in volume than measured at 293 K and 11% larger than at 77 K), imaginary frequencies left out. Its Raman active lattice modes at the zone centre lie from 20.6 to 79.0 cm^-1, the measured ones from 28.4 to 103.2 cm^-1 (mean +41% above that of the calculated ones). The phonon spectra of UF6_sg62_UraniumHexaflouride.ncmat come from an earlier version of the same calculation."
+
+[[plot.data]]
+literature = "bernstein1977_uf6"
+
+[[plot.data]]
+literature = "togo_phonondb_mp2275_uf6"
+vdos_of_datafile = "UF6_sg62_UraniumHexaflouride_phonondb.ncmat"
