@@ -1,0 +1,19 @@
+{
+ "id": "howard1988_zro2_zr",
+ "reference": {
+  "authors": ["C.J.Howard", "R.J.Hill", "B.E.Reichert"],
+  "title": "Structures of the ZrO2 polymorphs at room temperature by high-resolution neutron powder diffraction",
+  "publication": "Acta Crystallographica B44 (1988) 116-120",
+  "year": 1988,
+  "doi": "10.1107/S0108768187010279"
+ },
+ "origin": "Uiso of Zr in monoclinic ZrO2, from Rietveld refinement of high-resolution neutron powder diffraction at room temperature (taken as 295 K), as given in Crystallography Open Database entry 9016714, which has no uncertainties.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.00418]
+  }
+ ]
+}

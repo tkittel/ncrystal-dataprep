@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o052_zro2",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-052 (zirconium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity of ZrO2 per mol of ZrO2, from 100 to 1400 K, of table O-052 of NIST-JANAF, for the monoclinic phase (transition at 1478 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0],
+   "cp_J_per_K_mol": [18.927, 42.778, 56.191, 56.262, 63.848, 67.764, 70.237, 72.023, 73.45, 74.663, 75.747, 76.743, 77.684, 78.58, 79.45]
+  }
+ ]
+}

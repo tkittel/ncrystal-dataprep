@@ -120,8 +120,8 @@ too soft: their entropy is 6.9% and 5.3% above JANAF at 200 and 298.15K,
 and their heat capacity 7.7% above Cp at 100K. The current phonondb
 curves give 2.2%, 2.0% and 2.9%. On the other hand Howard's Uiso (from powder data, which can
 include static disorder) are 7-26% above the msd of the file. The difference is
-small, so the curves are kept. `output/ZrO2_sg14_Zirconia.ncmat` has the
-phonondb curves instead, for comparison.
+small, so the curves are kept. `output/ZrO2_sg14_Zirconia_phonondb.ncmat`
+has the phonondb curves instead, for comparison.
 
 ## Validation
 
@@ -130,8 +130,15 @@ No usable measured cross sections (see Sources). Old and new file at
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (to 1400K) and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (100 to 500K, where Cp
+exceeds the Cv of both candidates by more than they differ) and entropy
+(100 to 1400K, the monoclinic phase) against NIST-JANAF O-052 (shown as
+calculated), of the msd of Zr and O against the Uiso of Howard et al. 1988
+(COD 9016714, 295K, O the mean of O1 and O2, no uncertainties), and of the
+phonon spectra, with the phonondb variant
+(`output/ZrO2_sg14_Zirconia_phonondb.ncmat`) as an extra data file, and
+the summary of `results/summary.md`.
 
 ## Open issues
 

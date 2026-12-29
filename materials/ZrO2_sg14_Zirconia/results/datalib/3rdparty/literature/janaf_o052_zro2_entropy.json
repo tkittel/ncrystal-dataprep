@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o052_zro2_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-052 (zirconium oxide)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of ZrO2 per mol of ZrO2, from 100 to 1400 K, of table O-052 of NIST-JANAF, for the monoclinic phase (transition at 1478 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0],
+   "s_J_per_K_mol": [9.488, 30.546, 50.359, 50.707, 68.064, 82.769, 95.356, 106.323, 116.036, 124.759, 132.682, 139.949, 146.667, 152.921, 158.776]
+  }
+ ]
+}

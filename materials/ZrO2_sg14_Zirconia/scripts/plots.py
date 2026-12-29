@@ -26,20 +26,21 @@
 # the Materials Project), heat capacity and entropy against NIST-JANAF, msd
 # against the measured displacements, and total cross sections of the old
 # and new file. Also a check of the uij orientation with independent
-# structure factors, and the validation data for ncrystal-datalib.
+# structure factors, and the files for ncrystal-datalib: validation plots,
+# the heat capacity and entropy of NIST-JANAF, the displacements of Howard et
+# al. 1988 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
 name = 'ZrO2'
 mpid = 2858
-uuid = '3e0ffbae-6aa5-4053-964b-f33279abc6db'
 janaf_table = 'O-052'
 elements = ( 'Zr', 'O' )
 fractions = { 'Zr' : 1 / 3, 'O' : 2 / 3 }
@@ -61,7 +62,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -261,16 +262,6 @@ def summary():
                + ', from per-axis VDOS ' + ' '.join(
                    f'{v["U_from_vdos"]:.5f}' for v in s['axes'] ) )
 
-def export_vdos():
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
     sel = T <= 1000
@@ -282,11 +273,215 @@ def plot_thermo():
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 800 ) ) )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 3, formula = 'ZrO2',
-                          tmax = 1400 )
-    export_vdos()
+# Files for ncrystal-datalib (the validation page of the data file).
+
+janaf_ref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+              ' Thermochemical Tables, Fourth Edition, table O-052 (zirconium'
+              ' oxide)', 'publication' : 'Journal of Physical and Chemical'
+              ' Reference Data, Monograph 9 (1998)', 'year' : 1998,
+              'doi' : '10.18434/T42S31' }
+howard_ref = { 'authors' : [ 'C.J.Howard', 'R.J.Hill', 'B.E.Reichert' ],
+               'title' : 'Structures of the ZrO2 polymorphs at room'
+               ' temperature by high-resolution neutron powder diffraction',
+               'publication' : 'Acta Crystallographica B44 (1988) 116-120',
+               'year' : 1988, 'doi' : '10.1107/S0108768187010279' }
+janaf_id = f'janaf_{janaf_table.lower().replace( "-", "" )}_{name.lower()}'
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def rel( x, y ):
+    return f'{100 * ( x / y - 1 ):+.0f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def listed( v ):
+    return ' and '.join( [ ', '.join( v[:-1] ), v[-1] ] if v[:-1] else v )
+
+def at( T, r, temps, fmt = spct ):
+    # Values of r at the temperatures temps (of T), as percentages.
+    return listed( [ fmt( r[list( T ).index( t )] ) for t in temps ] )
+
+def cp_end( T, r ):
+    # Where heat capacity plots end: the first temperature of the data from
+    # 298.15 K on, from which on Cp exceeds the harmonic Cv of both data files
+    # by more than they differ, and at least 300 K.
+    ok = np.minimum( -r[0], -r[1] ) > np.abs( r[0] - r[1] )
+    for i in np.flatnonzero( np.asarray( T ) >= 298.15 ):
+        if ok[i:].all():
+            return max( 300.0, T[i] )
+    raise SystemExit( 'Cp does not exceed Cv by more than the candidates'
+                      ' differ' )
+
+def implied( s, s0 ):
+    # How the phonon energies implied by the entropy s0 compare with those
+    # of a harmonic entropy s (both per mol of atoms).
+    d = ( s - s0 ) / ( 3 * compare.R )
+    return f'{pct( d )} {"above" if d > 0 else "below"}'
+
+def validation():
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
+    T = list( T )
+    cand = files()[1:]
+    r = [ compare.cv_file( f, T ) / ( cp / 3 ) - 1 for _, f in cand ]
+    s = [ compare.entropy_file( f, T ) for _, f in cand ]
+    tend = cp_end( T, r )
+    temps = ( 100, 200, 298.15, 400, 500 )
+    cp_comment = (
+        f'NIST-JANAF (table {janaf_table}), an evaluation of calorimetry.'
+        f' The harmonic Cv of {fn} is {at( T, r[0], temps )} from Cp at 100,'
+        f' 200, 298.15, 400 and 500 K, that of phonondb'
+        f' {at( T, r[1], temps )}. From {tend:g} K on, Cp exceeds the'
+        ' harmonic Cv of both by more than they differ (by thermal expansion'
+        ' and anharmonicity), so the plot ends there.' )
+    ts = ( 100, 298.15, 1000, 1400 )
+    s0 = { t : S[T.index( t )] / 3 for t in ts }
+    sat = { t : [ si[T.index( t )] for si in s ] for t in ts }
+    rs = [ [ sat[t][k] / s0[t] - 1 for t in ts ] for k in range( 2 ) ]
+    s_comment = (
+        f'NIST-JANAF (table {janaf_table}), an evaluation of calorimetry,'
+        ' for the monoclinic phase up to its transition at 1478 K. The'
+        f' harmonic entropy of {fn} is {listed( [ spct( x ) for x in rs[0] ] )}'
+        ' from it at 100, 298.15, 1000 and 1400 K, that of phonondb'
+        f' {listed( [ spct( x ) for x in rs[1] ] )}. The entropy implies'
+        f' phonon energies {implied( sat[298.15][0], s0[298.15] )} those of'
+        f' {fn} and {implied( sat[298.15][1], s0[298.15] )} those of'
+        ' phonondb at 298.15 K, and'
+        f' {implied( sat[1000][0], s0[1000] )} and'
+        f' {implied( sat[1000][1], s0[1000] )} them at 1000 K.' )
+    msd = [ compare_msd( f ) for _, f in cand ]
+    msd_comments = {}
+    for e in elements:
+        u = measured[0][2][e]
+        what = ( f'Uiso of {e}' if e == 'Zr' else
+                 'Mean Uiso of the two O sites (both of multiplicity 4)' )
+        msd_comments[e] = (
+            f'{what} refined by Howard et al. 1988 (neutron powder'
+            f' diffraction at room temperature, taken as 295 K): {u:.5f}'
+            f' Aa^2. {fn} gives {msd[0][e]:.5f} Aa^2 at 295 K'
+            f' ({rel( msd[0][e], u )}), phonondb {msd[1][e]:.5f}'
+            f' ({rel( msd[1][e], u )}).' )
+    i = T.index( 298.15 )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        f' phonondb (mp-{mpid}, with Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic entropy at 298.15 K is'
+        f' {spct( s[1][i] / ( S[i] / 3 ) - 1 )} from NIST-JANAF ({fn}:'
+        f' {spct( s[0][i] / ( S[i] / 3 ) - 1 )}), and its mean squared'
+        f' displacements at 295 K are {msd[1]["Zr"]:.5f} (Zr) and'
+        f' {msd[1]["O"]:.5f} Aa^2 (O), against {msd[0]["Zr"]:.5f} and'
+        f' {msd[0]["O"]:.5f} Aa^2 of {fn} and the Uiso of Howard et al.'
+        f' 1988, {measured[0][2]["Zr"]:.5f} and {measured[0][2]["O"]:.5f}'
+        ' Aa^2.' )
+    no_vdos = ( f'No measured phonon spectrum of {name} is among the data'
+                ' used.' )
+    lo = name.lower()
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comments[e] )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "howard1988_{lo}_{e.lower()}"
+element = "{e}"
+
+''' for e in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of NIST-JANAF and the displacements from neutron powder diffraction.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 50
+xmax = {tend:g}
+
+[[plot.data]]
+literature = "{janaf_id}"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 50
+xmax = 1400
+
+[[plot.data]]
+literature = "{janaf_id}_entropy"
+divide_by = 3
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def compare_msd( f ):
+    return msd_at( f, measured[0][1] )
+
+def export_thermo():
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
+    behind = ( f' of table {janaf_table} of NIST-JANAF, for the monoclinic'
+               ' phase (transition at 1478 K). An evaluation of calorimetry,'
+               ' so shown as calculated.' )
+    compare.export_literature(
+        janaf_id, janaf_ref, f'Heat capacity of {name} per mol of {name},'
+        ' from 100 to 1400 K,' + behind, 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(), 'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        f'{janaf_id}_entropy', janaf_ref, f'Entropy of {name} per mol of'
+        f' {name}, from 100 to 1400 K,' + behind, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+
+def export_howard():
+    _, t, u = measured[0]
+    for e in elements:
+        what = ( f'Uiso of {e}' if e == 'Zr' else 'Mean of the Uiso of the'
+                 ' two O sites (O1 0.00697, O2 0.00583 Aa^2, both of'
+                 ' multiplicity 4)' )
+        compare.export_literature(
+            f'howard1988_{name.lower()}_{e.lower()}', howard_ref,
+            f'{what} in monoclinic {name}, from Rietveld refinement of'
+            ' high-resolution neutron powder diffraction at room temperature'
+            f' (taken as {t} K), as given in Crystallography Open Database'
+            ' entry 9016714, which has no uncertainties.', 'msd',
+            [ { 'temperatures_K' : [ float( t ) ],
+                'msd_AA2' : [ u[e] ] } ] )
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the heat capacity and
+    # entropy of NIST-JANAF, the displacements of Howard et al. 1988, and
+    # the data file with the phonon spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    export_thermo()
+    export_howard()
 
 def main():
     plt = plots.plt()
@@ -298,7 +493,7 @@ def main():
     plot_thermo()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

@@ -24,17 +24,23 @@
 
 # Writes ZrO2_sg14_Zirconia.ncmat: structure of Howard et al. (1988, COD
 # 9016714, neutron powder), VDOS curves of the earlier file, and shapes of
-# the displacements (uij) from phonondb (scripts/phonons.py). Also output/
-# with the VDOS curves of phonondb instead, for comparisons only.
+# the displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/ZrO2_sg14_Zirconia_phonondb.ncmat with the VDOS curves of the later
+# phonondb entry instead, a candidate shown on the validation page.
 
 import json
+import lzma
+import re
 
 import NCrystal as NC
+import numpy as np
 from phonons import cell, sites
 
 from ncdataprep import matutils, phonons
 
 fn = 'ZrO2_sg14_Zirconia.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+phonondb_params = 'phonondb_mp-2858_phonopy_params.yaml.xz'
 
 header = """
 Zirconium dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
@@ -81,6 +87,38 @@ compatible = ( 'https://www.crystallography.net/cod/1528984.html',
                'https://www.crystallography.net/cod/2300296.html',
                'https://www.materialsproject.org/materials/mp-2858' )
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2858 (with Born charges) in the later version of phonondb
+[2], made at its relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa,
+beta={beta:.2f}deg).
+"""
+
+def phonondb_cell():
+    # The cell parameters (Aa, degrees) of the unit cell of the phonondb
+    # calculation, from the head of its phonopy file.
+    with lzma.open( matutils.subdir( 'input' ) / phonondb_params, 'rt' ) as f:
+        head = ''.join( next( f ) for _ in range( 200 ) )
+    num = r'\s*([-\d.]+)'
+    vec = r'  - \[' + ','.join( [ num ] * 3 ) + r' \]'
+    m = re.search( r'^unit_cell:\n  lattice:\n' + '.*\n'.join( [ vec ] * 3 ),
+                   head, re.MULTILINE )
+    va, vb, vc = np.array( m.groups(), dtype = float ).reshape( 3, 3 )
+    a, b, c = ( float( np.linalg.norm( v ) ) for v in ( va, vb, vc ) )
+    beta = float( np.degrees( np.arccos( va @ vc / ( a * c ) ) ) )
+    return { 'a' : a, 'b' : b, 'c' : c, 'beta' : beta }
+
+def phonondb_header( text ):
+    vdos = vdos_phonondb.lstrip( '\n' ).format( **phonondb_cell() )
+    start = text.index( 'The VDOS curves were calculated' )
+    refs = text.index( 'References:' )
+    oclimax = text.index( ' [3]:' )
+    end = text.index( '\n\n', oclimax )
+    return ( text[:start] + vdos + '\n'
+             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
+
 def uij( site ):
     # Rounded to 4 digits.
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -111,14 +149,13 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header( text ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Zr', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

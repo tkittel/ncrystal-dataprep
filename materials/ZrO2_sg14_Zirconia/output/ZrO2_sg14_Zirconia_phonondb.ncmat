@@ -1,6 +1,43 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Zirconium dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
+#
+# Under usual conditions this phase exists from 0 to about 1440-1480K, where
+# it turns tetragonal on heating.
+#
+# Structure converted from:
+#
+#    "Structures of the ZrO2 polymorphs at room temperature by high-resolution
+#     neutron powder diffraction"
+#    Howard, C. J., Hill, R. J. and Reichert, B. E. [Acta Crystallographica B
+#    44, 1988]
+#    DOI: https://dx.doi.org/10.1107/S0108768187010279
+#    Crystallography Open Database entry 9016714
+#    https://www.crystallography.net/cod/9016714.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1528984.html
+#    https://www.crystallography.net/cod/2300296.html
+#    https://www.materialsproject.org/materials/mp-2858
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2858 (with Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=5.1305Aa, b=5.2157Aa, c=5.2962Aa,
+# beta=99.58deg).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for ZrO2 (mp-2858) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the
+# later version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 5.1505 5.2116 5.3173
