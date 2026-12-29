@@ -1,0 +1,106 @@
+summary = """
+Dysprosium oxide in its cubic C-type (bixbyite) structure, stable up to 2223K, where it turns into the monoclinic B-type. The cell (a=10.6706Aa at 293K) and the atomic positions are those of the single crystal refinement of Maslen et al. (1996). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-2345). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+
+The harmonic heat capacity is within 2.1% of the lattice part of Cp estimated by Justice et al. (1969) from 50 to 300K, and 6% below it at 25K (the later phonondb calculation: 14%). The mean squared displacements at 293K are 22% (Dy) and 4% (O) above the X-ray Ueq of Maslen et al. Magnetic scattering by the Dy3+ ions is not included, and measured total cross sections of Dy are 6% below the 1/v absorption plus free scattering at 25meV and 45% below near 1eV (below a resonance at 1.7eV).
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Dy2O3_sg206_DysprosiumOxide.ncmat against the lattice heat capacity
+# of Justice et al. 1969 and the displacements of Dy and O from X-ray
+# diffraction on a single crystal.
+
+[[datafile]]
+file = "Dy2O3_sg206_DysprosiumOxide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-2345, no Born charges) from which the curves of Dy2O3_sg206_DysprosiumOxide.ncmat were made. Its harmonic Cv is 13.6% below the lattice part of Cp of Dy2O3 estimated from Justice et al. 1969 at 25 K (Dy2O3_sg206_DysprosiumOxide.ncmat: 6.0%). Its mean squared displacements at 293 K, 0.00354 (Dy) and 0.00521 Aa^2 (O), are +12% and +2% from the Ueq measured by Maslen et al. 1996 (Dy2O3_sg206_DysprosiumOxide.ncmat: +22% and +4%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Lattice part of the heat capacity of Dy2O3 estimated by Justice et al. 1969, interpolated linearly in atomic number between the Cp measured for Gd2O3 and Lu2O3, as the measured Cp of Dy2O3 also has the part of the crystal-field levels of Dy3+, which the phonon spectra lack. The harmonic Cv of Dy2O3_sg206_DysprosiumOxide.ncmat is -6.0%, +0.9%, -0.4% and -2.1% from it at 25, 50, 100 and 300 K, that of phonondb -13.6%, -2.1%, -1.5% and -2.3%. At 10 K they are 51.0% and 63.0% below it. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there. No entropy is shown: the measured entropy of Dy2O3 at 298.15 K, 149.8 J/(K mol) (Konings et al. 2014), includes that of the crystal-field levels, while the harmonic entropy of Dy2O3_sg206_DysprosiumOxide.ncmat is 113.0 J/(K mol)."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "justice1969_dy2o3_lattice"
+divide_by = 5
+gamma = [0, 0]
+note = "lattice part of Dy2O3, interpolated"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Dy"
+cfg = [""]
+comment = "Ueq of Dy from the anisotropic displacements refined by Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included), the mean over the 8b and 24d sites weighted 1:3 by multiplicity: 0.00315 Aa^2. Dy2O3_sg206_DysprosiumOxide.ncmat gives 0.00384 Aa^2 at 293 K (+22%), phonondb 0.00354 (+12%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_dy"
+element = "Dy"
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = "Ueq of O from the anisotropic displacements refined by Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included): 0.00510 Aa^2. Dy2O3_sg206_DysprosiumOxide.ncmat gives 0.00530 Aa^2 at 293 K (+4%), phonondb 0.00521 (+2%)."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_o"
+element = "O"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Dy on 8b"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of Dy on 8b in Dy2O3_sg206_DysprosiumOxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U22 = U33 = U11 and U13 = U23 = U12. At 293 K they give U11, U12 of 0.0038, 0.0005 Aa^2, measured 0.0036, 0.0007 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.42 in the curves and 0.62 measured."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_uij_8b"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of Dy on 24d"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of Dy on 24d in Dy2O3_sg206_DysprosiumOxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U12 = U13 = 0. At 293 K they give U11, U22, U33, U23 of 0.0039, 0.0038, 0.0039, -0.0002 Aa^2, measured 0.0031, 0.0029, 0.0030, -0.0004 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.10 in the curves and 0.27 measured."
+xmin = 5
+xmax = 1000
+max_shown = 8
+max_shown_reason = "A curve and a measured value for each of the four components that are not zero by symmetry."
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_uij_24d"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O, diagonal"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of O in Dy2O3_sg206_DysprosiumOxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U11, U22, U33 of 0.0056, 0.0056, 0.0047 Aa^2, measured 0.0055, 0.0054, 0.0044 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.31 in the curves and 0.61 measured."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_uij_o"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of O, off-diagonal"
+cfg = [""]
+comment = "Maslen et al. 1996 (synchrotron X-ray diffraction on a single crystal at 293 K, uncertainties not included). The curves have the shape of the uij of O in Dy2O3_sg206_DysprosiumOxide.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U12, U13, U23 of -0.0003, -0.0006, -0.0004 Aa^2, measured -0.0009, -0.0007, -0.0010 Aa^2."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "maslen1996_dy2o3_uij_o_offdiag"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Dy2O3 is among the data used."

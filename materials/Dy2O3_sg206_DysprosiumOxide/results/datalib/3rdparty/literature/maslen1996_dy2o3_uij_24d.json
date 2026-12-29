@@ -1,0 +1,43 @@
+{
+ "id": "maslen1996_dy2o3_uij_24d",
+ "reference": {
+  "authors": ["E.N.Maslen", "V.A.Streltsov", "N.Ishizawa"],
+  "title": "A synchrotron X-ray study of the electron density in C-type rare earth oxides",
+  "publication": "Acta Crystallographica B52 (1996) 414",
+  "year": 1996,
+  "doi": "10.1107/S0108768195013371"
+ },
+ "origin": "Anisotropic displacements U11, U22, U33, U23 of Dy on 24d in Dy2O3 (U12 = U13 = 0 by symmetry), from Table 2 of the publication (anisotropic displacements refined from synchrotron X-ray diffraction on a single crystal at 293 K), without their uncertainties, at the position of the site in Dy2O3_sg206_DysprosiumOxide.ncmat.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Dy",
+   "position": [0.96837, 0.0, 0.25],
+   "component": "U11",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00307]
+  },
+  {
+   "site": "Dy",
+   "position": [0.96837, 0.0, 0.25],
+   "component": "U22",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00293]
+  },
+  {
+   "site": "Dy",
+   "position": [0.96837, 0.0, 0.25],
+   "component": "U33",
+   "temperatures_K": [293.0],
+   "uij_AA2": [0.00304]
+  },
+  {
+   "site": "Dy",
+   "position": [0.96837, 0.0, 0.25],
+   "component": "U23",
+   "temperatures_K": [293.0],
+   "uij_AA2": [-0.00041]
+  }
+ ]
+}
