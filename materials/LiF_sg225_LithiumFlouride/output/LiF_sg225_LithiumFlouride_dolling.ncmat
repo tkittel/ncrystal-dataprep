@@ -1,6 +1,39 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of the shell model II of G. Dolling et al., Phys. Rev. 168 (1968) 970, Table III (scripts/shellmodel.py).
+# Lithium fluoride (LiF, griceite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1121K.
+#
+# Rock salt structure, with the lattice parameter (a=4.0269Aa at 25C) of:
+#
+#    "Standard X-ray diffraction powder patterns"
+#    Swanson, H. E. and Tatge, E. [NBS Circular 539, vol. I, 1953]
+#    DOI: https://dx.doi.org/10.6028/NBS.CIRC.539v1
+#
+# It agrees with the precision measurements of Straumanis et al. (1939) and
+# J. Thewlis, Acta Cryst. 8 (1955) 36, a=4.0262Aa at 25C. Crystallography
+# Open Database entry 9008667 (Wyckoff 1963) has a=4.0173Aa, apparently a
+# value in kX units (4.0254Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1010990.html
+#    https://www.materialsproject.org/materials/mp-1138
+#
+# The VDOS curves were calculated from the shell model II of [1] (Table III
+# there), fitted to the phonon dispersion of 7LiF measured by inelastic
+# neutron scattering at 298K, at a=4.0263Aa (7LiF at 25C), with the
+# masses of natural Li and F, on a mesh of 40^3 wave vectors (Gaussian
+# broadening of 0.3meV). The model gives the measured frequencies at the
+# symmetry points within 2%, except TA at X (4% low).
+#
+# References:
+#  [1]: G. Dolling, H. G. Smith, R. M. Nicklow, P. R. Vijayaraghavan and M.
+#       K. Wilkinson, "Lattice dynamics of lithium fluoride", Physical
+#       Review 168 (1968) 970, https://doi.org/10.1103/PhysRev.168.970
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
 #
 @CELL
   cubic 4.0269

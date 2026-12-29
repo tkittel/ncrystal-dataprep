@@ -1,6 +1,38 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Lithium fluoride (LiF, griceite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1121K.
+#
+# Rock salt structure, with the lattice parameter (a=4.0269Aa at 25C) of:
+#
+#    "Standard X-ray diffraction powder patterns"
+#    Swanson, H. E. and Tatge, E. [NBS Circular 539, vol. I, 1953]
+#    DOI: https://dx.doi.org/10.6028/NBS.CIRC.539v1
+#
+# It agrees with the precision measurements of Straumanis et al. (1939) and
+# J. Thewlis, Acta Cryst. 8 (1955) 36, a=4.0262Aa at 25C. Crystallography
+# Open Database entry 9008667 (Wyckoff 1963) has a=4.0173Aa, apparently a
+# value in kX units (4.0254Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1010990.html
+#    https://www.materialsproject.org/materials/mp-1138
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-1138 (with Born charges) in the later version of
+# phonondb [2], made at its relaxed cell (a=3.9953Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for LiF (mp-1138):
+#     https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
 #
 @CELL
   cubic 4.0269

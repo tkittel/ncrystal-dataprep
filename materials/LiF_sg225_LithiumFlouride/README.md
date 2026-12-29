@@ -145,7 +145,7 @@ The curves of the file are kept. Proposed, not applied: the shell model
 curves, as they reproduce the measured frequencies, the LO top included,
 and fit the JANAF entropy best (see below). The file
 `output/LiF_sg225_LithiumFlouride_dolling.ncmat` has them, and
-`output/LiF_sg225_LithiumFlouride.ncmat` the phonondb curves, for
+`output/LiF_sg225_LithiumFlouride_phonondb.ncmat` the phonondb curves, for
 comparison.
 
 ## Validation
@@ -182,10 +182,16 @@ Old and new file at 293.15 and 77K: only the Bragg edges move:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF Cp per mol
-of atoms, and the phonondb VDOS curves. No validation plot definition:
-the only total cross sections in EXFOR are per Li with F taken out (not
-expressible with `divide_by`), and are off above 1 eV.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity against NIST-JANAF F-021
+up to 300K, of the entropy up to 1100K, of the total cross section
+derived from the transmissions of the thin sample of Havens and Rainwater
+(EXFOR 11139015) up to 0.5 eV, where the two samples agree (the cross
+sections per Li in EXFOR, with F taken out, are not used), of the phonon
+dispersion (Table I of Dolling et al. against the branches of the shell
+model and of phonondb, both with the mass of 7Li), and of the phonon
+spectra, with the two variants as extra data files, and the summary of
+`results/summary.md`.
 
 ## Open issues
 

@@ -1,0 +1,87 @@
+summary = """
+Lithium fluoride (rock salt structure), stable up to the melting point at 1121K. The lattice parameter is the room temperature value a=4.0269Aa of NBS Circular 539 (1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+
+Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 0.7% of those of the curves. The shell model of Dolling et al. (1968), fitted to the phonon frequencies they measured, fits the thermal data as well and has the top of the LO branch near 81meV, where the curves of the file end at 76.5meV. The later phonondb calculation is off by up to 5% at the measured symmetry points. The only measured total cross section, from 1946 transmissions of natural LiF, is dominated by the absorption of 6Li and agrees within 9%.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of LiF_sg225_LithiumFlouride.ncmat against the heat capacity and entropy
+# of NIST-JANAF, a total cross section from transmissions, and the measured
+# phonon frequencies.
+
+[[datafile]]
+file = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1138, with Born charges) from which the curves of LiF_sg225_LithiumFlouride.ncmat were made, at its relaxed cell, with a lattice parameter 0.8% smaller than measured. Its frequencies at the symmetry points measured by Dolling et al. 1968 are off by up to 5.1% (TA at L (+5.1%)). The entropy of NIST-JANAF implies phonon energies which differ from its own by -0.2% and -2.2% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +0.7% and -0.4%). Its mean squared displacements at 293 K are -5% (Li) and -12% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
+extra = true
+
+[[datafile]]
+file = "LiF_sg225_LithiumFlouride_dolling.ncmat"
+label = "shell model II, Dolling et al. 1968"
+reason = "VDOS of the shell model II of Dolling et al. 1968 (Table III of the publication), fitted to their phonon dispersion of 7LiF measured by inelastic neutron scattering at 298 K, with the masses of natural Li and F. It gives the measured frequencies at the symmetry points within 1.7%, except TA at X (-4.0%), and the top of the LO branch, 19.59 THz, which the curves of LiF_sg225_LithiumFlouride.ncmat lack (they end at 76.5 meV, 18.50 THz). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.3% and -0.7% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +0.7% and -0.4%). Its mean squared displacements at 293 K are -1% (Li) and -8% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table F-021 (an evaluation of calorimetry). The harmonic Cv of LiF_sg225_LithiumFlouride.ncmat is +2.3%, -2.3% and -3.8% from Cp at 100, 200 and 298.15 K, that of phonondb -1.7%, -3.3% and -4.3% and that of the shell model of Dolling et al. +2.3%, -2.1% and -3.8%. At 298.15 K the three differ by at most 0.5%, less than Cp exceeds the harmonic Cv of any (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_f021_lif"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table F-021 (melting point 1121.3 K). The entropy implies phonon energies which differ from those of LiF_sg225_LithiumFlouride.ncmat by +0.7%, -0.4% and -11.7% at 100, 298.15 and 1000 K, from those of phonondb by -0.2%, -2.2% and -13.7% and from those of the shell model of Dolling et al. by +0.3%, -0.7% and -12.1%, positive where the measured entropy is lower."
+xmin = 5
+xmax = 1100
+
+[[plot.data]]
+literature = "janaf_f021_lif_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "total_xs"
+title = "total cross section"
+cfg = [""]
+comment = "Havens and Rainwater 1946 measured the transmission of LiF powder (0.862 g/cm^2, in 0.418 g/cm^2 of Al) at room temperature. The total cross section per formula unit is derived from the transmissions of EXFOR 11139015, with the Al taken out with the cross section of Al_sg225.ncmat. From 0.018 to 0.48 eV it is 5.1% below to 8.7% above LiF_sg225_LithiumFlouride.ncmat (median +4%). Above 0.5 eV the thicker sample of the same measurement (EXFOR 11139013) is 1.0% to 38.3% below LiF_sg225_LithiumFlouride.ncmat and the thinner one up to 16.4% above, so these points are not shown. At 0.0253 eV the absorption of 6Li gives 93.2% of the cross section of LiF_sg225_LithiumFlouride.ncmat, so the data hardly test the dynamics."
+xmin = 0.01
+xmax = 1
+
+[[plot.data]]
+literature = "havens1946_lif"
+divide_by = 2
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-L"]
+comment = "Phonon frequencies of 7LiF at 298 K measured by Dolling et al. 1968 (inelastic neutron scattering on a single crystal), at the symmetry points (Table I of the publication: the measured branches are given in figures only), against the branches of the shell model II of the publication (LiF_sg225_LithiumFlouride_dolling.ncmat) and of phonondb (LiF_sg225_LithiumFlouride_phonondb.ncmat), both with the mass of 7Li. The differences to the measured frequencies (LO at Gamma, TO at Gamma, LO at X, LA at X, TO at X, TA at X, LO at L, LA at L, TO at L, TA at L) are for phonondb -1.7%, +4.9%, +2.0%, +2.2%, +3.6%, -4.9%, -4.2%, -0.8%, +0.6% and +5.1%, and for the shell model -0.6%, +0.5%, -0.6%, +0.4%, -1.7%, -4.0%, -1.1%, -0.8%, -1.6% and -0.6%. The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.8% smaller than measured."
+
+[[plot.data]]
+literature = "dolling1968_lif"
+
+[[plot.data]]
+literature = "dolling1968_lif_model"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_datafile = "LiF_sg225_LithiumFlouride_dolling.ncmat"
+
+[[plot.data]]
+literature = "togo_phonondb_mp1138_lif"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_datafile = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of LiF is shown. The phonon frequencies measured at the symmetry points by Dolling et al. 1968 are in the plot of the phonon dispersion."

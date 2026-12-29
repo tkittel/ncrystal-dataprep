@@ -1,0 +1,20 @@
+{
+ "id": "janaf_f021_lif_entropy",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table F-021 (lithium fluoride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Entropy of crystalline LiF per mol of LiF, from 100 to 1100 K, from table F-021 of NIST-JANAF (melting point 1121.3 K). An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0],
+   "s_J_per_K_mol": [4.858, 20.69, 35.66, 35.919, 48.706, 59.401, 68.597, 76.711, 84.016, 90.695, 96.871, 102.642]
+  }
+ ]
+}

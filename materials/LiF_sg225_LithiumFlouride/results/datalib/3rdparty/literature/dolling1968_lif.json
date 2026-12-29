@@ -1,0 +1,97 @@
+{
+ "id": "dolling1968_lif",
+ "reference": {
+  "authors": ["G.Dolling", "H.G.Smith", "R.M.Nicklow", "P.R.Vijayaraghavan", "M.K.Wilkinson"],
+  "title": "Lattice dynamics of lithium fluoride",
+  "publication": "Physical Review 168 (1968) 970-979",
+  "year": 1968,
+  "doi": "10.1103/PhysRev.168.970"
+ },
+ "origin": "Phonon frequencies of a single crystal of 7LiF at 298 K measured by coherent inelastic neutron scattering (triple-axis spectrometer at the HFIR, Oak Ridge), at the symmetry points Gamma (LO and TO), X at (1,0,0) and L at (1/2,1/2,1/2) in units of 2 pi/a, Table I of the publication, with its uncertainties. The measured branches between them are given in figures only. One series per branch and point.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [19.7],
+   "frequency_err_THz": [0.25],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [9.15],
+   "frequency_err_THz": [0.12],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [1.0],
+   "frequency_THz": [13.7],
+   "frequency_err_THz": [0.2]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [1.0],
+   "frequency_THz": [10.5],
+   "frequency_err_THz": [0.2]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [1.0],
+   "frequency_THz": [10.35],
+   "frequency_err_THz": [0.2]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [1.0],
+   "frequency_THz": [7.7],
+   "frequency_err_THz": [0.08]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.5],
+   "frequency_THz": [18.9],
+   "frequency_err_THz": [0.3]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "frequency_THz": [11.6],
+   "frequency_err_THz": [0.12]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-L",
+   "branch": "TO",
+   "xi": [0.5],
+   "frequency_THz": [9.0],
+   "frequency_err_THz": [0.15]
+  },
+  {
+   "temperature_K": 298.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.5],
+   "frequency_THz": [6.2],
+   "frequency_err_THz": [0.06]
+  }
+ ]
+}

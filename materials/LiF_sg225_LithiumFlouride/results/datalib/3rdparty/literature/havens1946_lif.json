@@ -1,0 +1,20 @@
+{
+ "id": "havens1946_lif",
+ "reference": {
+  "authors": ["W.W.Havens", "J.Rainwater"],
+  "title": "Slow neutron velocity spectrometer studies of boron, cadmium, gold, and lithium",
+  "publication": "Physical Review 70 (1946) 154",
+  "year": 1946,
+  "doi": "10.1103/PhysRev.70.154"
+ },
+ "origin": "Total cross section of LiF per formula unit (natural Li), derived from the transmissions T of LiF powder (0.862 g/cm^2, analytical reagent grade, dried at 120 C) in an Al container (0.418 g/cm^2) measured with a neutron velocity spectrometer at room temperature (taken as 293 K), as digitised from a figure of the publication into EXFOR 11139015, as (-ln T - n(Al) sigma(Al)) / n(LiF), with sigma(Al) from Al_sg225.ncmat at 293.15 K (NCrystal 4.4.7). Up to 0.5 eV only: above, this sample and the thicker one of the same measurement (4.85 g/cm^2, EXFOR 11139013) disagree with each other, by up to 55% of the cross section of LiF_sg225_LithiumFlouride.ncmat.",
+ "terms": "publication-values",
+ "quantity": "total_xs",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "energy_eV": [0.485, 0.34, 0.264, 0.21, 0.168, 0.133, 0.117, 0.1, 0.088, 0.076, 0.068, 0.058, 0.052, 0.047, 0.042, 0.038, 0.035, 0.032, 0.029, 0.027, 0.023, 0.021, 0.019, 0.018],
+   "xs_barn": [20.56, 22.68, 25.57, 30.39, 32.9, 36.37, 39.65, 41.78, 44.66, 47.94, 50.84, 53.15, 54.88, 59.88, 64.36, 66.46, 67.01, 69.92, 73.42, 76.08, 81.77, 83.07, 89.03, 89.39]
+  }
+ ]
+}
