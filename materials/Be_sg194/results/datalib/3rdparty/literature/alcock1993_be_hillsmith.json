@@ -1,0 +1,20 @@
+{
+ "id": "alcock1993_be_hillsmith",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic Properties of the Group IIA Elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Heat capacity Cp of beryllium from 40 to 298.15 K from Eqs. 2-3 and 2-4 of the publication, fitted by the evaluators to the smoothed values of R. W. Hill and P. L. Smith (Philosophical Magazine 44 (1953) 636), measured on a commercial sample with 0.15 wt. % chlorine and 0.1 wt. % oxygen and read from a line through their points in a small graph. The evaluators consider these values probably too high, as those of Hill and Smith below 20 K are well above the more accurate measurements of Ahlers 1966.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0, 298.15],
+   "cp_J_per_K_mol": [0.08936, 0.191, 0.3088, 0.5087, 0.8182, 1.251, 1.813, 3.628, 5.781, 7.942, 10.0, 13.65, 16.44]
+  }
+ ]
+}

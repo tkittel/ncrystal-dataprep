@@ -1,0 +1,33 @@
+# Stedman, Amilius, Pauli and Sundin, J. Phys. F 6 (1976) 157, Table 1 (p.
+# 162): phonon frequencies of Be at the symmetry points (THz), measured at
+# 80K by inelastic neutron scattering on a single crystal (printed as
+# "20.28, 04" for 20.28 +/- 0.04), and calculated with the pseudopotential
+# of King and Cutler (1970). Labels as printed (Gamma3+ for Gamma with
+# subscript 3 and superscript +). The dagger of the calculated K3 and K5:
+# "K5 here is the intersection of the lower T1 and the upper T4 branch, and
+# K3 is on the lower T4 branch, unlike figure 2." Figures 4 and 5 of the
+# publication put H3+ at about 19 THz and H1 at about 17.3 THz, so the
+# labels H1 and H3+ of the table appear swapped (values as printed). In the
+# text (p. 162): Gamma5+ is 13.64 +/- 0.03 THz at 300K, and the cell at 80K
+# a = 2.2825(5), c = 3.579(1) Aa.
+label,freq_THz,err_THz,calc_THz,dagger
+Gamma3+,20.28,0.04,21.33,
+Gamma5+,13.73,0.03,13.00,
+M1+,17.79,0.04,17.92,
+M2-,17.45,0.05,17.30,
+M3-,16.73,0.03,16.31,
+M3+,12.41,0.03,11.90,
+M4-,16.90,0.03,17.83,
+M4+,11.86,0.03,11.99,
+K1,18.80,0.05,16.53,
+K3,15.97,0.05,14.25,1
+K5,14.65,0.05,15.43,1
+K6,14.59,0.03,15.10,
+A1,14.90,0.03,16.67,
+A3,10.72,0.04,10.87,
+L1+,19.04,0.04,19.79,
+L1-,15.07,0.03,14.19,
+L2,14.23,0.03,13.41,
+H1,19.10,0.04,19.37,
+H3+,17.30,0.04,15.22,
+H3-,12.30,0.03,12.15,

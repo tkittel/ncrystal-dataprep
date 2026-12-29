@@ -1,0 +1,20 @@
+{
+ "id": "larsen1984_be_xray",
+ "reference": {
+  "authors": ["F.K.Larsen", "N.K.Hansen"],
+  "title": "Diffraction study of the electron density distribution in beryllium metal",
+  "publication": "Acta Crystallographica B40 (1984) 169-179",
+  "year": 1984,
+  "doi": "10.1107/S0108768184001932"
+ },
+ "origin": "Ueq = (2 U11 + U33)/3 of beryllium at 295 K from the joint high-order refinement of the X-ray diffraction data of the publication (Mo and Ag K-alpha, single crystal), as given in its abstract, corrected for thermal diffuse scattering. U11 and U33 and their errors (0.00619(2e-05) and 0.00543(3e-05) Aa^2) combined as independent.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.005937],
+   "msd_err_AA2": [1.667e-05]
+  }
+ ]
+}

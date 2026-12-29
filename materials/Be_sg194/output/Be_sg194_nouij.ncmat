@@ -1,0 +1,71 @@
+NCMAT v8
+#
+# Beryllium (Be, hcp, hexagonal, SG-194 / P6_3/mmc)
+#
+# Under usual conditions this phase exists from 0 to 1543K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Hexagonal closest packed, hcp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008488
+#    https://www.crystallography.net/cod/9008488.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012007.html
+#    https://www.crystallography.net/cod/9017314.html
+#    https://www.materialsproject.org/materials/mp-87
+#
+# The VDOS curve is the one from which the thermal scattering law of Be metal
+# of ENDF/B-VIII.0 (tsl-Be-metal) was made, taken from its LEAPR input file.
+# It was calculated by J. L. Wormald, Y. Zhu and A. I. Hawari (North Carolina
+# State University) with ab initio lattice dynamics (DFT, at 0K):
+#
+#    "ENDF/B-VIII.0: The 8th Major Release of the Nuclear Reaction Data
+#     Library with CIELO-project Cross Sections, New Standards and Thermal
+#     Scattering Data"
+#    D. A. Brown et al., Nucl. Data Sheets 148 (2018) 1
+#    https://doi.org/10.1016/j.nds.2018.02.001
+#
+#    "Modern Techniques for Inelastic Thermal Neutron Scattering Analysis"
+#    A. I. Hawari, Nucl. Data Sheets 118 (2014) 172
+#    https://doi.org/10.1016/j.nds.2014.04.029
+#
+# Its harmonic heat capacity is 3.3 and 4.0% below Cp of NIST-JANAF at 100
+# and 298.15K (electronic part removed), and its mean squared displacement at
+# 295K is 0.00548Aa^2, 5.2% below the value measured by neutron diffraction
+# on a single crystal (Larsen, Lehmann and Merisalo 1980, Acta Cryst. A36,
+# 159).
+#
+# The displacements are isotropic, although those measured at 295K by neutron
+# diffraction are 10% smaller along c than in the basal plane
+# (U11=0.00597(3), U33=0.00540(3)Aa^2, Larsen, Lehmann and Merisalo 1980,
+# Acta Cryst. A36, 159).
+#
+@CELL
+  lengths 2.2866 !! 3.5833
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  Be 1/3 2/3 1/4
+@DYNINFO
+  element Be
+  fraction 1
+  type vdos
+  vdos_egrid .00069552 .08763552
+  vdos_density .00072477 .0037084 .0080087 .010642 .015897 .027372 .041843
+    .050214 .065036 .083674 .099329 .11977 .14296 .16484 .18945 .21887 .23537
+    .26166 .30003 .34054 .38728 .42481 .47598 .5189 .574 .6297 .65754 .72042
+    .79118 .86756 .92948 1.003 1.1163 1.2048 1.287 1.4139 1.5249 1.6221 1.7638
+    1.8924 2.0388 2.2056 2.3709 2.5558 2.7595 3.0108 3.2603 3.5066 3.7442 4.0067
+    4.3677 4.7164 5.082 5.5881 6.0898 6.551 7.0877 7.5931 8.0736 8.6232 9.2283
+    9.9334 10.613 11.278 11.973 12.784 13.744 14.739 15.918 17.654 19.834 21.455
+    22.574 23.744 24.9 26.227 27.931 29.747 29.884 27.358 24.817 23.69 23.242
+    23.624 23.473 22.368 21.447 20.724 21.121 24.24 27.607 27.643 25.431 23.755
+    23.377 23.41 23.504 23.647 23.681 23.805 23.714 23.385 23.05 22.244 21.008
+    19.536 18.341 18.075 18.606 19.599 21.037 23.193 24.016 23.573 25.664 30.187
+    31.256 27.257 22.765 14.893 6.8192 3.8444 2.4718 1.3358 .35968 0
+

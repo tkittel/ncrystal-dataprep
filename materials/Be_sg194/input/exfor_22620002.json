@@ -1,0 +1,41 @@
+{
+ "subentry": "22620002",
+ "title": "Precise measurements of total cross-sections at 1.25 eV and 5.2 eV neutron energies",
+ "authors": [
+  "L.Koester",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "((P,EANDC(E)-157,(1),46,1972)=(P,INDC(EUR)-5,46,1973))"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.25,
+    5.2
+   ],
+   [
+    6.149,
+    6.149
+   ],
+   [
+    0.008,
+    0.007
+   ]
+  ]
+ },
+ "conditions": {
+  "err-analys": "No details given",
+  "facility": ""
+ }
+}

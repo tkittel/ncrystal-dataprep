@@ -1,0 +1,13 @@
+# Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, Eqs. 2-1
+# to 2-4 (pp. 8 and 9): heat capacity Cp of alpha-Be (J/(K mol)) as
+# c0 + c1 T + c2 T^2 + c3 T^3 + c5 T^5 + cm2 T^-2. 2-1: the fit of Ahlers
+# (1966, Phys. Rev. 145, 419) to his measurements from 1.4 to 30K on zone
+# refined Be (gamma = 0.1714(8) mJ/(K^2 mol), Debye temperature 1481(16)K),
+# 2-2: a cubic spline joining it to 2-3, 2-3 and 2-4: fits of the
+# evaluation to the smoothed values of Hill and Smith (1953, Phil. Mag. 44,
+# 636), which the evaluators consider probably too high.
+eq,tmin_K,tmax_K,c0,c1,c2,c3,c5,cm2
+2-1,0,30,0,1.714e-4,0,0.598e-6,0.185e-9,0
+2-2,30,40,-0.99077,9.7344e-2,-3.1856e-3,3.5677e-5,0,0
+2-3,40,100,2.946,-8.064e-2,7.052e-4,0,0,-1.215e3
+2-4,100,298.15,-15.195,0.1576,-1.764e-4,0,0,2.937e4

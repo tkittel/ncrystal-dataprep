@@ -1,0 +1,20 @@
+{
+ "id": "ahlers1966_be",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic Properties of the Group IIA Elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Heat capacity Cp of beryllium from 1.5 to 30 K, from the fit of G. Ahlers (Physical Review 145 (1966) 419) to his measurements from 1.4 to 30 K on zone refined Be (residual resistance ratio 1100), as given by Alcock et al. (Eq. 2-1 of the publication): Cp = 1.714e-4 T + 0.598e-6 T^3 + 0.185e-9 T^5 J/(K mol), with uncertainties of the coefficients of 0.0008e-4, 0.02e-6 and 0.04e-9 (combined here as independent). Ahlers did not list his measured values.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0],
+   "cp_J_per_K_mol": [0.0002591, 0.0003476, 0.0005304, 0.0007241, 0.0009323, 0.001159, 0.001683, 0.00233, 0.003136, 0.00473, 0.008804, 0.01544, 0.02578],
+   "cp_err_J_per_K_mol": [1.202e-06, 1.608e-06, 2.46e-06, 3.447e-06, 4.719e-06, 6.465e-06, 1.215e-05, 2.191e-05, 3.722e-05, 7.499e-05, 0.0002055, 0.0005006, 0.001112]
+  }
+ ]
+}

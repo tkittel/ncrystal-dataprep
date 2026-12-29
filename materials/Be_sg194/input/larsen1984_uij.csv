@@ -1,0 +1,10 @@
+# Larsen and Hansen, Acta Cryst. B40 (1984) 169, abstract (p. 169):
+# anisotropic displacements of Be at room temperature (295K, p. 170), in
+# Aa^2 (U11 = U22, U33, CIF convention), from neutron diffraction on a
+# single crystal (Larsen, Lehmann and Merisalo 1980, Acta Cryst. A36, 159,
+# https://doi.org/10.1107/S0567739480000356) and from the joint high-order
+# refinement of their own X-ray data (Mo and Ag K-alpha), both corrected
+# for thermal diffuse scattering. Uncertainties in the last digits.
+method,U11,U11_err,U33,U33_err
+neutron,0.00597,0.00003,0.00540,0.00003
+xray,0.00619,0.00002,0.00543,0.00003

@@ -1,0 +1,189 @@
+summary = """
+Beryllium in its hcp structure (Wyckoff 1963, COD 9008488), stable from 0 to 1543K. The VDOS is that of the thermal scattering law of ENDF/B-VIII.0, from DFT lattice dynamics at 0K. The shape of the anisotropic displacements (U33/U11 = 0.905) is that measured by neutron diffraction at 295K (Larsen et al. 1980). The phonons are slightly stiff: the msd at 295K is 5.2% below the measured Ueq, and the heat capacity 14% above the measurements of Ahlers at 5K and 4% below Cp of NIST-JANAF at 298K. The DFT phonons of the Materials Project (mp-87) are stiffer: msd 6.9% low, heat capacity 32% high at 5K and 5.5% low at 298K.
+
+Above 0.1eV the measured total cross sections agree within 0.3%. Below the Bragg cut-off (5.2meV) sintered and pressed samples have up to 2.5 times the calculated cross section, from small angle scattering and impurities. One harmonic spectrum is used at all temperatures, and inelastic scattering uses the incoherent approximation.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Be_sg194.ncmat against measured total cross sections, the heat
+# capacity measured by Ahlers, the evaluated heat capacity and entropy of
+# NIST-JANAF, the displacements measured by neutron and X-ray diffraction
+# on single crystals, and the phonon frequencies measured at 80 K.
+
+[[datafile]]
+file = "Be_sg194_mp.ncmat"
+label = "Materials Project mp-87"
+reason = "Phonons from DFT (Materials Project, VASP and pheasy, at a relaxed cell with a and c 1.2 and 0.7% smaller than those of Be_sg194.ncmat), stiffer than those of Be_sg194.ncmat: mean squared displacement at 295 K 6.9% below the neutron value of Larsen et al. 1980 (Be_sg194.ncmat: 5.2%), heat capacity 32% above the measurements of Ahlers 1966 at 5 K (14%) and 5.5% below Cp of NIST-JANAF at 298.15 K (4.0%), with an elastic Debye temperature of 1359 K against 1481(16) K from the heat capacity. Its phonon frequencies at the symmetry points are 4.5% above those measured at 80 K by Stedman et al. 1976 on average. Its Bragg cross sections differ from those of Be_sg194.ncmat by 0.5% rms at 293 K."
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "room temperature"
+cfg = [""]
+extra_cfg = ["bragg=0", "temp=20K"]
+comment = "Above 0.1 eV the cross section is that of the free atoms with their thermal motion, and the measurements of Harvey et al. 1982 agree within 0.3% (median, rms 0.7%), those of Koester 1973 at 1.25 and 5.2 eV within 0.3%: a test of the scattering length of Be. Between the Bragg cut-off at 5.2 meV (3.96 Aa) and 0.1 eV the measured values scatter by 12 to 18% (rms) around the curve, from texture and extinction in the pressed and sintered samples, and the coarse grained samples of Gerasimov 1972 (on request) by 21 to 60%. Below the cut-off only absorption, incoherent and inelastic scattering remain in the model: there the samples of Harvey et al. 1982, Gerasimov 1972 (60 um grains) and Adib et al. 1979 (powder, on request) have 1.9 to 2.5 times the calculated cross section, from small angle scattering by pores and grain boundaries and from impurities, which a data file of the pure crystal does not contain. Palevsky and Smith 1952 at 300 K are 6% below the curve there. The phonon spectrum of the Materials Project (on request) gives 3% less below the cut-off at 293 K. Not shown: Harvey et al. 1982 (EXFOR 13874002, a thin sample, 48% above the curve above 0.1 eV), Rainwater and Havens 1944 (EXFOR 11258003 and 11258004, thick samples, 23 and 46% below their thin sample), Duggal 1962 (EXFOR 31178002, imperfect single crystals behind a monochromator)."
+xmin = 1e-4
+xmax = 10
+
+[[plot.data]]
+exfor = "13733002"
+
+[[plot.data]]
+exfor = "40207005"
+
+[[plot.data]]
+exfor = "32767002"
+
+[[plot.data]]
+exfor = "11204003"
+
+[[plot.data]]
+exfor = "11258002"
+extra = true
+
+[[plot.data]]
+exfor = "22620002"
+
+[[plot.data]]
+exfor = "40207004"
+extra = true
+
+[[plot.data]]
+exfor = "40207002"
+extra = true
+
+[[plot.data]]
+exfor = "40207003"
+extra = true
+
+[[plot.data]]
+exfor = "30776002"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "100 to 440 K, below the Bragg cut-off"
+cfg = ["temp=100K", "temp=300K", "temp=440K"]
+comment = "Below the Bragg cut-off (5.2 meV) the cross section of Be is mostly inelastic scattering, which rises steeply with temperature: at 2 meV 0.017 barn at 100 K and 0.52 barn at 293 K, against 0.027 barn of absorption. Palevsky and Smith 1952 are 40% above the curve at 100 K, 6% below at 300 K and 12% below at 440 K. Kanda et al. 1980 at 300 K (5 cm thick sample) are 9% above. At 100 K impurities and small angle scattering, independent of temperature, add most to the measured values. Adib et al. 1979 (powder, 103 K, on request) are up to 8 times higher."
+xmin = 5e-4
+xmax = 0.03
+
+[[plot.data]]
+exfor = "11204005"
+
+[[plot.data]]
+exfor = "21657002"
+
+[[plot.data]]
+exfor = "11204004"
+
+[[plot.data]]
+exfor = "30776014"
+extra = true
+
+[[plot]]
+kind = "total_xs"
+title = "573 to 973 K"
+cfg = ["temp=573K", "temp=773K", "temp=973K"]
+comment = "Kanda et al. 1980 (5 cm thick sample): below the Bragg cut-off 12, 10 and 5% above the curve at 573, 773 and 973 K (medians), between the cut-off and 0.1 eV 9 to 13% below it, and above 0.1 eV within 3.5%. One harmonic phonon spectrum is used at all temperatures, while the entropy of NIST-JANAF implies phonon energies 3 to 8% lower than those of the curve from 500 to 1000 K."
+xmin = 5e-4
+xmax = 1
+
+[[plot.data]]
+exfor = "21657003"
+
+[[plot.data]]
+exfor = "21657004"
+
+[[plot.data]]
+exfor = "21657005"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Ahlers 1966 measured zone refined Be from 1.4 to 30 K, shown is his fit (uncertainty of the lattice part 3 to 4%). The Debye temperature of its T^3 term is 1481(16) K, that of the curve 1414 K and that of the Materials Project (on request) 1348 K: the curve is 14% above at 5 K, 8% at 10 K, 4% at 20 K and 3% below at 30 K. From 100 to 298.15 K it is 2 to 4% below Cp of NIST-JANAF, 3% at 298.15 K after removing Cp - Cv (0.15 J/(K mol), from the thermal expansion of Gordon 1949). From 40 to 300 K the only measurements are those of Hill and Smith 1953 on a commercial sample with 0.15% chlorine, as fitted by Alcock et al. 1993 (on request): the curve is 35 to 37% below them at 40 and 50 K. Their own fit below 20 K (Debye temperature 1160 K) is about twice as high as the measurements of Ahlers, and Alcock et al. consider their values above 20 K too high as well. Above 500 K Cp rises far above any harmonic Cv (the curve is 22% below it at 1500 K)."
+xmin = 2
+xmax = 1500
+
+[[plot.data]]
+literature = "ahlers1966_be"
+gamma = [1.7060e-04, 1.7220e-04]
+gamma_reference = "10.1063/1.555935"
+
+[[plot.data]]
+literature = "janaf_be001_be"
+gamma = [1.7060e-04, 1.7220e-04]
+gamma_reference = "10.1063/1.555935"
+
+[[plot.data]]
+literature = "alcock1993_be_hillsmith"
+gamma = [1.7060e-04, 1.7220e-04]
+gamma_reference = "10.1063/1.555935"
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy of NIST-JANAF (S(298.15 K) = 9.44 J/(K mol)) implies phonon energies 0.1% lower than those of the curve at 100 K, 1.0% at 298.15 K, 2.6% at 500 K and 7.5% at 1000 K: a slight stiffness at room temperature, and the softening of the phonons on heating. The Materials Project (on request) is 2.1% too stiff at 298.15 K."
+xmin = 100
+xmax = 1500
+
+[[plot.data]]
+literature = "janaf_be001_be_entropy"
+gamma = [1.7060e-04, 1.7220e-04]
+gamma_reference = "10.1063/1.555935"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Ueq at 295 K from neutron diffraction on a single crystal (Larsen, Lehmann and Merisalo 1980: 0.00578(2) Aa^2) and from X-ray diffraction (Larsen and Hansen 1984: 0.00594(2) Aa^2), both corrected for thermal diffuse scattering. The curve is 5.2% below the neutron value and 7.7% below the X-ray value, the Materials Project (on request) 6.9% and 9.4%. With its phonon energies lowered by the 1.0% that the entropy of NIST-JANAF implies at 298.15 K the curve would be 1.5% higher."
+xmin = 2
+xmax = 1500
+
+[[plot.data]]
+literature = "larsen1984_be_neutron"
+element = "Be"
+
+[[plot.data]]
+literature = "larsen1984_be_xray"
+element = "Be"
+
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements"
+cfg = [""]
+comment = "The shape of the uij of Be_sg194.ncmat is that measured by neutron diffraction at 295 K (Larsen, Lehmann and Merisalo 1980, U33/U11 = 0.905), where it agrees by construction. X-ray diffraction gives 0.877 (Larsen and Hansen 1984, on request), phonopy with the force constants of the Materials Project 0.885 at 293 K, 0.925 at 20 K and 0.863 at 600 K. The magnitudes are those of the phonon spectrum: 5.2% below the neutron values at 295 K. The shape changes the Bragg cross sections at 293 K by only 0.07% rms."
+xmin = 2
+xmax = 600
+
+[[plot.data]]
+literature = "larsen1984_be_uij"
+
+[[plot.data]]
+literature = "larsen1984_be_uij_xray"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-K", "Gamma-A", "A-L", "A-H"]
+comment = "Phonon frequencies at the symmetry points measured at 80 K by Stedman et al. 1976 (inelastic neutron scattering on a single crystal, errors 0.03 to 0.05 THz), against the branches of the Materials Project mp-87 (on request, with its data file). Matched by value among the levels of the same degeneracy at each point, mp-87 is 4.5% higher on average: 1.4 to 7.3% at Gamma, M, A, L and H, and from 3.2% lower to 13.0% higher at K. From 80 to 300 K the measured frequencies fall by 0.06 to 0.13 THz (Gamma5+ 13.64(3) THz at 300 K). The force constants behind the phonon spectrum of Be_sg194.ncmat are not published, so it has no branches here. xi is along (xi,0,0), (xi,xi,0) and (0,0,xi) from Gamma and along (xi,0,1/2) and (xi,xi,1/2) from A, in reciprocal lattice units (M, K, A, L and H at the ends)."
+
+[[plot.data]]
+literature = "stedman1976_be"
+
+[[plot.data]]
+literature = "materialsproject_mp87_be"
+line = true
+line_reason = "Branches at 50 steps per direction, followed through crossings by the band connection of phonopy: the largest second difference along a branch is 0.155 THz (along Gamma-K, at most 0.039 THz elsewhere), and the curves were checked by eye."
+vdos_of_datafile = "Be_sg194_mp.ncmat"
+extra = true
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Be is available as numbers in open sources."

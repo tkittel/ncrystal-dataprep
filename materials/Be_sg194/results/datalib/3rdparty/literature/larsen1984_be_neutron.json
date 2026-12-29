@@ -1,0 +1,20 @@
+{
+ "id": "larsen1984_be_neutron",
+ "reference": {
+  "authors": ["F.K.Larsen", "N.K.Hansen"],
+  "title": "Diffraction study of the electron density distribution in beryllium metal",
+  "publication": "Acta Crystallographica B40 (1984) 169-179",
+  "year": 1984,
+  "doi": "10.1107/S0108768184001932"
+ },
+ "origin": "Ueq = (2 U11 + U33)/3 of beryllium at 295 K from neutron diffraction on a single crystal by F. K. Larsen, M. S. Lehmann and M. Merisalo (Acta Crystallographica A36 (1980) 159), as given in the abstract of the publication, corrected for thermal diffuse scattering. U11 and U33 and their errors (0.00597(3e-05) and 0.0054(3e-05) Aa^2) combined as independent.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.00578],
+   "msd_err_AA2": [2.236e-05]
+  }
+ ]
+}

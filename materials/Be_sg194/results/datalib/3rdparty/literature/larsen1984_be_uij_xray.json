@@ -1,0 +1,29 @@
+{
+ "id": "larsen1984_be_uij_xray",
+ "reference": {
+  "authors": ["F.K.Larsen", "N.K.Hansen"],
+  "title": "Diffraction study of the electron density distribution in beryllium metal",
+  "publication": "Acta Crystallographica B40 (1984) 169-179",
+  "year": 1984,
+  "doi": "10.1107/S0108768184001932"
+ },
+ "origin": "Anisotropic displacements of beryllium (site 2c, U22 = U11, U12 = U11/2, U13 = U23 = 0) at 295 K from the joint high-order refinement of the X-ray diffraction data of the publication (Mo and Ag K-alpha, single crystal), as given in its abstract, corrected for thermal diffuse scattering.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Be",
+   "component": "U11",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.00619],
+   "uij_err_AA2": [2e-05]
+  },
+  {
+   "site": "Be",
+   "component": "U33",
+   "temperatures_K": [295.0],
+   "uij_AA2": [0.00543],
+   "uij_err_AA2": [3e-05]
+  }
+ ]
+}
