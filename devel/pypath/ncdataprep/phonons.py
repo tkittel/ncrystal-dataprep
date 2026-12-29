@@ -160,8 +160,11 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     # shift are positions in the unit cell of phonopy (rotation: as from
     # match_setting, default same axes). cell: the cell (rows, Aa, same
     # cartesian axes) of the sites and uij, if not the unit cell of phonopy
-    # (e.g. the conventional cell for a primitive one). labels maps phonopy
-    # symbols to our labels (e.g. H to D).
+    # (e.g. the conventional cell for a primitive one). The rotation acts on
+    # fractional coordinates of that cell, so the cell of the sites is that
+    # cell times the rotation (the cartesian displacements are not rotated,
+    # which would be right only for cells along the cartesian axes). labels
+    # maps phonopy symbols to our labels (e.g. H to D).
     # Returns a dict with mesh info, per-element msd and mean energy, and per
     # site uij (CIF convention), principal axes (with msd from their VDOS as a
     # check) and curves (normalised to 1/eV, on egrid in eV). Element curves
@@ -219,13 +222,12 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
             'msd' : float( msd ),
             'mean_energy' : float( np.trapezoid( egrid * g, egrid ) ) }
     A = uc.cell.T if cell is None else np.asarray( cell ).T
+    if rotation is not None:
+        A = A @ np.asarray( rotation )
     Ainv = np.linalg.inv( A )
     Ninv = np.diag( 1.0 / np.linalg.norm( Ainv, axis = 1 ) )
-    Rot = np.eye( 3 ) if rotation is None else np.asarray( rotation )
     for lbl, pos in sites.items():
-        p = Rot @ np.asarray( pos )
-        if cell is not None:
-            p = np.linalg.solve( uc.cell.T, A @ p )
+        p = np.linalg.solve( uc.cell.T, A @ np.asarray( pos ) )
         d = uc.scaled_positions - p - np.asarray( shift )
         d -= np.round( d )
         j = int( np.argmin( np.linalg.norm( d, axis = 1 ) ) )
@@ -234,12 +236,12 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
                               f'{uc.scaled_positions[j]})' )
         df = ( uc.positions[j] - prim.positions ) @ np.linalg.inv( prim.cell )
         k = int( np.argmin( np.linalg.norm( df - np.round( df ), axis = 1 ) ) )
-        Uc = Rot.T @ Ucart[k] @ Rot
+        Uc = Ucart[k]
         U = Ninv @ Ainv @ Uc @ Ainv.T @ Ninv
         evals, V = _lattice_axes( *np.linalg.eigh( Uc ), A )
         axes = []
         for i in range( 3 ):
-            w, msd = msd_along( k, Rot @ V[:, i] )
+            w, msd = msd_along( k, V[:, i] )
             lat = np.linalg.solve( A, V[:, i] )
             name = f'{lbl}[{_uvw_label( lat ) or i}]'
             res['curves'][name] = _normalised( egrid,
