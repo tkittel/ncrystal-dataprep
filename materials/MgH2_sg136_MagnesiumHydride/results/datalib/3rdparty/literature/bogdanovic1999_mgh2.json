@@ -1,0 +1,19 @@
+{
+ "id": "bogdanovic1999_mgh2",
+ "reference": {
+  "authors": ["B.Bogdanovic", "K.Bohmhammel", "B.Christ", "A.Reiser", "K.Schlichte", "R.Vehlen", "U.Wolf"],
+  "title": "Thermodynamic investigation of the magnesium-hydrogen system",
+  "publication": "Journal of Alloys and Compounds 282 (1999) 84-92",
+  "year": 1999,
+  "doi": "10.1016/S0925-8388(98)00829-9"
+ },
+ "origin": "Heat capacity Cp of MgH2 per mol of MgH2, from the adiabatic low temperature calorimetry and DSC of U. Wolf, K. Bohmhammel and G. Wolf (Thermochimica Acta 310, 1998) on commercial MgH2, as given on p. 88 of the publication: values of its fit Cp = 2.8711 + 0.11061 T + 68611 / T^2 J/(K mol), valid from 298 to 373 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [298.15, 310.0, 323.15, 335.0, 348.15, 360.0, 373.15],
+   "cp_J_per_K_mol": [36.621, 37.874, 39.272, 40.537, 41.946, 43.22, 44.638]
+  }
+ ]
+}

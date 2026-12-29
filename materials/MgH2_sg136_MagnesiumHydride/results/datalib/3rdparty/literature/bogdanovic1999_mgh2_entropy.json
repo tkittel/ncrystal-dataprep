@@ -1,0 +1,20 @@
+{
+ "id": "bogdanovic1999_mgh2_entropy",
+ "reference": {
+  "authors": ["B.Bogdanovic", "K.Bohmhammel", "B.Christ", "A.Reiser", "K.Schlichte", "R.Vehlen", "U.Wolf"],
+  "title": "Thermodynamic investigation of the magnesium-hydrogen system",
+  "publication": "Journal of Alloys and Compounds 282 (1999) 84-92",
+  "year": 1999,
+  "doi": "10.1016/S0925-8388(98)00829-9"
+ },
+ "origin": "Standard entropy at 298 K of MgH2 per mol of MgH2, from the adiabatic low temperature calorimetry and DSC of U. Wolf, K. Bohmhammel and G. Wolf (Thermochimica Acta 310, 1998) on commercial MgH2, as given on p. 88 of the publication: 30.64(5) J/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [30.64],
+   "s_err_J_per_K_mol": [0.05]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "MgH2_sg136_MagnesiumHydride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_2310994.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "MgD2, Zachariasen et al. 1963 (neutron), compared",
+  "origin": "Crystallography Open Database entry 2310994",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/2310994.html"
+ },
+ "cod_4124639.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Ellinger et al. 1955, used",
+  "origin": "Crystallography Open Database entry 4124639",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/4124639.html"
+ },
+ "granada2021_mgh2.json": {
+  "doi": "10.3233/JNR-210013",
+  "licence_stated_at": "https://arxiv.org/abs/2103.09145",
+  "note": "compared",
+  "origin": "ncrystal-datalib: total cross sections of MgH2 at 20 and 293K measured by Granada et al. 2021 (VESUVIO, ISIS)",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-SA-4.0",
+  "url": "https://raw.githubusercontent.com/tkittel/ncrystal-datalib/main/3rdparty/literature/granada2021_mgh2.json"
+ },
+ "janaf_H-056.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "MgH2 (cr)",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/H-056.txt"
+ },
+ "mp-23710.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-23710",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23710"
+ },
+ "mp-23710_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell, compared",
+  "origin": "Materials Project phonons of mp-23710",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23710"
+ },
+ "phonondb_mp-23710_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f",
+  "note": "uij and VDOS candidate",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-23710",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f"
+ }
+}

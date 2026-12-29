@@ -1,0 +1,3 @@
+stdlib = [ "MgH2_sg136_MagnesiumHydride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

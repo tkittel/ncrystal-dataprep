@@ -1,0 +1,20 @@
+{
+ "id": "janaf_h056_mgh2",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table H-056 (magnesium hydride)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of crystalline MgH2 per mol of MgH2, from 100 to 300 K, from table H-056 of NIST-JANAF, where it is based on the low temperature calorimetry (25 to 300 K) of G. C. Sinke and D. L. Hildenbrand (The Dow Chemical Company, personal communication, 1958). Above 300 K the table is estimated, so not shown. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0],
+   "cp_J_per_K_mol": [12.774, 25.284, 35.334, 35.51]
+  }
+ ]
+}
