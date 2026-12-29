@@ -1,0 +1,70 @@
+summary = """
+Lithium hydride (rock salt structure), stable up to the melting point at 962K. The lattice parameter is the room temperature value a=4.0834Aa of the NASA compilation of Smith and Miser (1963). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+
+The curves reproduce the spectrum of H measured by inelastic neutron scattering at 20K (mean squared displacement, mean kinetic energy and Einstein energy within 1%). At 293K their mean squared displacement of H is 21% and 16% above two neutron diffraction values. Against NIST-JANAF the harmonic heat capacity is 3 to 6% below Cp from 100 to 298.15K. The later phonondb calculation, made at a cell 2.6% smaller than measured, agrees with the diffraction values at 293K, but its heat capacity is 14% below Cp at 100K. No measured total cross sections of LiH were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of LiH_sg225_LithiumHydride.ncmat against the heat capacity and entropy
+# of NIST-JANAF and the measured displacements of H.
+
+[[datafile]]
+file = "LiH_sg225_LithiumHydride_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-23703, with Born charges) from which the curves of LiH_sg225_LithiumHydride.ncmat were made, at its relaxed cell, with a lattice parameter 2.6% smaller than measured. Its mean squared displacement of H at 293 K, 0.0227 Aa^2, is +5% from that measured by neutron diffraction by Vidal and Vidal-Valat 1986 (LiH_sg225_LithiumHydride.ncmat: +21%), as it has less weight at low energies. Its harmonic Cv is 14.0% below Cp of NIST-JANAF at 100 K (LiH_sg225_LithiumHydride.ncmat: 5.5%), and the entropy implies phonon energies 3.6% below its own at 298.15 K (LiH_sg225_LithiumHydride.ncmat: 1.6%)."
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "NIST-JANAF table H-014 (an evaluation of calorimetry). The harmonic Cv of LiH_sg225_LithiumHydride.ncmat is 5.5%, 4.2% and 3.2% below Cp at 100, 200 and 298.15 K, that of phonondb 14.0%, 6.7% and 4.6%. At 298.15 K the two differ by 1.4%, less than Cp exceeds the harmonic Cv of either (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_h014_lih"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "NIST-JANAF table H-014. The entropy implies phonon energies which differ from those of LiH_sg225_LithiumHydride.ncmat by -0.9%, -1.6% and -2.9% at 200, 298.15 and 500 K (phonondb -2.5%, -3.6% and -5.2%), positive where the measured entropy is lower: both sets of curves are too stiff, phonondb more so. At 900 K the differences are -12.8% and -15.3%, as the phonons soften with thermal expansion."
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "janaf_h014_lih_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of H"
+cfg = [""]
+comment = "Mean squared displacements of H (per direction, a third of the values of the publications) from incoherent inelastic neutron scattering at 20.1 K (Boronat et al. 2004) and from neutron diffraction at room temperature (Vidal and Vidal-Valat 1986 and Calder et al. 1962, taken as 293 K, as quoted by Boronat et al.). At 20.1 K LiH_sg225_LithiumHydride.ncmat gives 0.0207 Aa^2 and phonondb 0.0201 Aa^2, measured 0.0207(3) Aa^2. At 293 K LiH_sg225_LithiumHydride.ncmat gives 0.0262 Aa^2 (+21% and +16% from the two measurements) and phonondb 0.0227 Aa^2 (+5% and +0%). The extrapolation to 20 K of the values of Vidal and Vidal-Valat (93 to 293 K) by Boronat et al. is not shown. The same spectrum of H at 20.1 K gives a mean kinetic energy of 80(1) meV and an Einstein energy of 109.2(9) meV: LiH_sg225_LithiumHydride.ncmat gives 80.4 and 108.5 meV, phonondb 81.5 and 110.0 meV."
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "boronat2004_lih_h_ins"
+element = "H"
+note = "inelastic neutron scattering at 20.1 K"
+
+[[plot.data]]
+literature = "boronat2004_lih_h_vidal"
+element = "H"
+note = "diffraction of Vidal and Vidal-Valat 1986"
+
+[[plot.data]]
+literature = "boronat2004_lih_h_calder"
+element = "H"
+note = "diffraction of Calder et al. 1962"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of LiH is shown. The moments of the spectrum of H measured by inelastic neutron scattering at 20.1 K (Boronat et al. 2004) are compared in the comment of the plot of the displacements of H."

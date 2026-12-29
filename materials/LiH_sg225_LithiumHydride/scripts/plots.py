@@ -25,19 +25,20 @@
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file and of phonondb), heat capacity and entropy against
 # NIST-JANAF, msd of H against measurements, and total cross sections of the
-# old and new file and of the phonondb variant. Also the validation data for
-# ncrystal-datalib.
+# old and new file and of the phonondb variant. Also the files for
+# ncrystal-datalib: validation plots, the data of NIST-JANAF and of Boronat
+# et al. 2004 and the phonondb variant.
+
+import json
 
 import NCrystal as NC
 import numpy as np
+from produce import a, fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
-fn = 'LiH_sg225_LithiumHydride.ncmat'
 janaf_table = 'H-014'
 elements = ( 'H', 'Li' )
-phonondb_url = ( 'https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-'
-                 '1a0a5b5229f1' )
 # Measured msd of H (Aa^2, per direction: the values of the paper are 3D,
 # divided by 3), as given by Boronat et al., Phys. Rev. B 69 (2004) 174302
 # (arXiv:cond-mat/0403322): their INS at 20K, the neutron diffraction of
@@ -53,7 +54,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -169,17 +170,217 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 2, formula = 'LiH' )
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : el,
-        'origin' : ( 'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-23703, {phonondb_url}, partial DOS with phonopy in '
-                     'ncrystal-dataprep (materials/LiH_sg225_'
-                     'LithiumHydride)' ),
-        'energy_eV' : E, 'density' : ph[el] } for el in elements ] )
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def signed( xs ):
+    # Relative differences as percentages with signs, in a list in words.
+    t = [ f'{round( 100 * x, 1 ) + 0.0:+.1f}%' for x in xs ]
+    return ', '.join( t[:-1] ) + ' and ' + t[-1]
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of NIST-JANAF from 100 to 900K (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 900 )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 2 )
+                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+
+# The measured msd of H shown (label, id, temperature, msd and its
+# uncertainty in Aa^2, per direction): those of msd_h, without the
+# extrapolation to 20K of the values of Vidal and Vidal-Valat.
+shown_h = ( ( 'inelastic neutron scattering at 20.1 K',
+              'boronat2004_lih_h_ins', 20.1, 0.062 / 3, 0.001 / 3 ),
+            ( 'diffraction of Vidal and Vidal-Valat 1986',
+              'boronat2004_lih_h_vidal', 293, 0.0650 / 3, 0.0006 / 3 ),
+            ( 'diffraction of Calder et al. 1962',
+              'boronat2004_lih_h_calder', 293, 0.068 / 3, 0.001 / 3 ) )
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 900 ) }
+    f, fpd = ( f for _, f in files()[1:] )
+    m293 = { k : msd( g, [ 293 ] )[0] for k, g in ( ( 'f', f ),
+                                                    ( 'p', fpd ) ) }
+    m20 = { k : msd( g, [ 20.1 ] )[0] for k, g in ( ( 'f', f ),
+                                                    ( 'p', fpd ) ) }
+    ( _, _, _, ui, ei ), ( _, _, _, uv, _ ), ( _, _, _, uc, _ ) = shown_h
+    mom = { k : h_moments( *compare.full_vdos( g, 'H' ), 20.1 )
+            for k, g in ( ( 'f', f ), ( 'p', fpd ) ) }
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    ks = ( at[200], at[298.15], at[500] )
+    cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['cell'][0][0]
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-23703, with Born charges) from which the curves of'
+        f' {fn} were made, at its relaxed cell, with a lattice parameter'
+        f' {pct( cell / a - 1 )} smaller than measured.'
+        f' Its mean squared displacement of H at 293 K, {m293["p"]:.4f}'
+        f' Aa^2, is {rel( m293["p"], uv )} from that measured by neutron'
+        f' diffraction by Vidal and Vidal-Valat 1986 ({fn}:'
+        f' {rel( m293["f"], uv )}), as it has less weight at low energies.'
+        f' Its harmonic Cv is {pct( cpd[at[100]] )} below Cp of NIST-JANAF'
+        f' at 100 K ({fn}: {pct( c[at[100]] )}), and the entropy implies'
+        f' phonon energies {pct( spd[at[298.15]] )} below its own at 298.15 K'
+        f' ({fn}: {pct( s[at[298.15]] )}).' )
+    cp_comment = (
+        'NIST-JANAF table H-014 (an evaluation of calorimetry). The harmonic'
+        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
+        f' {pct( c[at[298.15]] )} below Cp at 100, 200 and 298.15 K, that of'
+        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
+        f' {pct( cpd[at[298.15]] )}. At 298.15 K the two differ by'
+        f' {pct( c[at[298.15]] - cpd[at[298.15]] )}, less than Cp exceeds'
+        ' the harmonic Cv of either (by thermal expansion and'
+        ' anharmonicity), so the plot ends at 300 K.' )
+    s_comment = (
+        'NIST-JANAF table H-014. The entropy implies phonon energies which'
+        f' differ from those of {fn} by {signed( s[k] for k in ks )} at 200,'
+        f' 298.15 and 500 K (phonondb {signed( spd[k] for k in ks )}),'
+        ' positive where the measured entropy is lower: both sets of curves'
+        f' are too stiff, phonondb more so. At 900 K the differences are'
+        f' {signed( ( s[at[900]], spd[at[900]] ) )}, as the phonons soften'
+        ' with thermal expansion.' )
+    msd_comment = (
+        'Mean squared displacements of H (per direction, a third of the'
+        ' values of the publications) from incoherent inelastic neutron'
+        ' scattering at 20.1 K (Boronat et al. 2004) and from neutron'
+        ' diffraction at room temperature (Vidal and Vidal-Valat 1986 and'
+        ' Calder et al. 1962, taken as 293 K, as quoted by Boronat et al.).'
+        f' At 20.1 K {fn} gives {m20["f"]:.4f} Aa^2 and phonondb'
+        f' {m20["p"]:.4f} Aa^2, measured {ui:.4f}({1e4 * ei:.0f}) Aa^2. At'
+        f' 293 K {fn} gives {m293["f"]:.4f} Aa^2 ({rel( m293["f"], uv )} and'
+        f' {rel( m293["f"], uc )} from the two measurements) and phonondb'
+        f' {m293["p"]:.4f} Aa^2 ({rel( m293["p"], uv )} and'
+        f' {rel( m293["p"], uc )}). The extrapolation to 20 K of the values'
+        ' of Vidal and Vidal-Valat (93 to 293 K) by Boronat et al. is not'
+        ' shown. The same spectrum of H at 20.1 K gives a mean kinetic energy'
+        f' of 80(1) meV and an Einstein energy of 109.2(9) meV: {fn} gives'
+        f' {mom["f"][0]:.1f} and {mom["f"][1]:.1f} meV, phonondb'
+        f' {mom["p"][0]:.1f} and {mom["p"][1]:.1f} meV.' )
+    msd_data = ''.join( f'''\
+[[plot.data]]
+literature = "{ident}"
+element = "H"
+note = "{note}"
+
+''' for note, ident, *_ in shown_h )
+    return f'''\
+# Validation of {fn} against the heat capacity and entropy
+# of NIST-JANAF and the measured displacements of H.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_h014_lih"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "janaf_h014_lih_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of H"
+cfg = [""]
+comment = {q( msd_comment )}
+xmin = 5
+xmax = 900
+
+{msd_data}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of LiH is shown. The'
+                     ' moments of the spectrum of H measured by inelastic'
+                     ' neutron scattering at 20.1 K (Boronat et al. 2004)'
+                     ' are compared in the comment of the plot of the'
+                     ' displacements of H.' )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and of Boronat et al. 2004, and the data file with the phonon spectra
+    # of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table H-014 (lithium'
+             ' hydride)', 'publication' : 'Journal of Physical and Chemical'
+             ' Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 900 )
+    origin = ( ' of crystalline LiH per mol of LiH, from 100 to'
+               f' {T[-1]:g} K, from table H-014 of NIST-JANAF (melting point'
+               ' 961.8 K). An evaluation of calorimetry, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'janaf_h014_lih', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_h014_lih_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    bref = { 'authors' : [ 'J.Boronat', 'C.Cazorla', 'D.Colognesi',
+                           'M.Zoppi' ], 'title' : 'Quantum hydrogen'
+             ' vibrational dynamics in LiH: new neutron measurements and'
+             ' variational Monte Carlo simulations', 'publication' :
+             'Physical Review B 69 (2004) 174302', 'year' : 2004,
+             'doi' : '10.1103/PhysRevB.69.174302' }
+    origins = (
+        'Mean squared displacement of H in LiH (natural Li, polycrystal) at'
+        ' 20.1 K, from the spectrum of H measured by incoherent inelastic'
+        ' neutron scattering (TOSCA-II, ISIS), Section II of the'
+        ' publication: 0.062(1) Aa^2 in three dimensions, divided by 3 here'
+        ' (along a direction).',
+        'Mean squared displacement of H in 7LiH at room temperature (293 K),'
+        ' from the neutron diffraction of J. P. Vidal and G. Vidal-Valat,'
+        ' Acta Crystallographica B 42 (1986) 131, as quoted in Section IV of'
+        ' the publication: 0.0650(6) Aa^2 in three dimensions, divided by 3'
+        ' here (along a direction).',
+        'Mean squared displacement of H in LiH at room temperature (taken'
+        ' as 293 K), from the neutron diffraction of R. S. Calder, W.'
+        ' Cochran, D. Griffiths and R. D. Lowde, Journal of Physics and'
+        ' Chemistry of Solids 23 (1962) 621, as quoted in Section IV of the'
+        ' publication: 0.068(1) Aa^2 in three dimensions, divided by 3 here'
+        ' (along a direction).' )
+    for ( _, ident, t, u, e ), origin in zip( shown_h, origins,
+                                              strict = True ):
+        compare.export_literature(
+            ident, bref, origin, 'msd', [ {
+                'temperatures_K' : [ float( t ) ],
+                'msd_AA2' : [ round( u, 5 ) ],
+                'msd_err_AA2' : [ round( e, 5 ) ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -213,7 +414,7 @@ def main():
     plot_thermo()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

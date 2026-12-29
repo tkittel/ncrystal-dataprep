@@ -15,7 +15,8 @@
   (INS) very well, but their H msd at room temperature is 16-21% above the
   neutron diffraction values. The phonondb curves fit those, but fit the
   heat capacity and entropy worse. **Decision for the maintainer**: keep
-  the curves, or use those of phonondb (`output/LiH_sg225_LithiumHydride.ncmat`).
+  the curves, or use those of phonondb
+  (`output/LiH_sg225_LithiumHydride_phonondb.ncmat`).
 - No measured total cross sections of LiH were found in EXFOR.
 
 ## Review of the existing file
@@ -135,7 +136,7 @@ quickly above 500K (Cp of JANAF reaches 31 J/(K mol atoms) at 900K). The
 phonondb calculation is made at its PBEsol cell, 2.6% smaller than
 measured, which makes its acoustic phonons stiffer. Neither curve is
 clearly wrong, so the file keeps its curves (policy of this batch). The
-phonondb variant is in `output/`.
+phonondb variant is `output/LiH_sg225_LithiumHydride_phonondb.ncmat`.
 
 ## Validation
 
@@ -146,8 +147,13 @@ Bragg peaks by less than 1.2% (0.5 to 8 Aa, 293.15 and 77K):
 ![Cross sections](results/plots/xs.svg)
 
 No total cross section of LiH is in EXFOR. Delivered to ncrystal-datalib
-(`results/datalib/`): the JANAF Cp per mol of atoms and the phonondb VDOS
-curves.
+(`results/datalib/`, written by `scripts/plots.py`): plots of the heat
+capacity against NIST-JANAF H-014 up to 300K, of the entropy up to 900K,
+of the msd of H against the INS value at 20.1K and the diffraction values
+at 293K (as quoted by Boronat et al., without their extrapolation to 20K),
+with the measured moments of the H VDOS in its comment, and of the phonon
+spectra, with the phonondb variant as an extra data file, and the summary
+of `results/summary.md`.
 
 ## Open issues
 

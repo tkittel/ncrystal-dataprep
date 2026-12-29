@@ -1,0 +1,20 @@
+{
+ "id": "boronat2004_lih_h_vidal",
+ "reference": {
+  "authors": ["J.Boronat", "C.Cazorla", "D.Colognesi", "M.Zoppi"],
+  "title": "Quantum hydrogen vibrational dynamics in LiH: new neutron measurements and variational Monte Carlo simulations",
+  "publication": "Physical Review B 69 (2004) 174302",
+  "year": 2004,
+  "doi": "10.1103/PhysRevB.69.174302"
+ },
+ "origin": "Mean squared displacement of H in 7LiH at room temperature (293 K), from the neutron diffraction of J. P. Vidal and G. Vidal-Valat, Acta Crystallographica B 42 (1986) 131, as quoted in Section IV of the publication: 0.0650(6) Aa^2 in three dimensions, divided by 3 here (along a direction).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.02167],
+   "msd_err_AA2": [0.0002]
+  }
+ ]
+}

@@ -24,14 +24,18 @@
 
 # Writes LiH_sg225_LithiumHydride.ncmat: rock salt structure with the room
 # temperature lattice parameter of LiH (the earlier a=4.0735Aa is that of
-# LiD), VDOS curves of the earlier file. Also output/ with the VDOS curves
-# of phonondb instead, for comparisons (and as a proposal, see README).
+# LiD), VDOS curves of the earlier file. Also
+# output/LiH_sg225_LithiumHydride_phonondb.ncmat with the VDOS curves of the
+# later phonondb entry instead, a candidate shown on the validation page.
+
+import json
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'LiH_sg225_LithiumHydride.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 a = 4.0834
 
 header = """
@@ -76,6 +80,25 @@ Both sites are cubic (m-3m), so their displacements are isotropic (no
 uij).
 """
 
+# The VDOS paragraph of the variant with the curves of phonondb (replacing
+# that of the header and the reference to OCLIMAX):
+vdos_phonondb = """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-23703 (with Born charges) in the later version of
+phonondb [2], made at its relaxed cell (a={a:g}Aa).
+"""
+
+def phonondb_header():
+    cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                       .read_text() )['cell']
+    start = header.index( 'The VDOS curves were calculated' )
+    refs = header.index( 'References:' )
+    oclimax = header.index( ' [3]:' )
+    end = header.index( '\n\n', oclimax )
+    vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell[0][0] )
+    return ( header[:start] + vdos + '\n'
+             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -91,12 +114,11 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of phonondb '
-                     '(scripts/phonons.py).' )
+    comp = composer( phonondb_header() )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     for col, el in ( ( 1, 'H' ), ( 2, 'Li' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
 
 if __name__ == '__main__':
     main()

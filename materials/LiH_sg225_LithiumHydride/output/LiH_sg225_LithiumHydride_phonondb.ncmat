@@ -1,6 +1,41 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Lithium hydride (LiH, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 962K.
+#
+# Rock salt structure, with the room temperature lattice parameter
+# (a=4.0834Aa) quoted in:
+#
+#    "Compilation of the properties of lithium hydride"
+#    Smith, R. L. and Miser, J. W. [NASA Technical Memorandum X-483, 1963]
+#    https://ntrs.nasa.gov/citations/19720066808
+#
+# It agrees with a=4.085(1)Aa of Zintl and Harder (1935). Crystallography
+# Open Database entry 2102764 (Wu et al. 2007) has the smaller cell of LiD
+# (a=4.0735Aa), and entry 9008668 (Wyckoff 1963) has a=4.0271Aa, which
+# matches no measurement of LiH.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1010895.html
+#    https://www.crystallography.net/cod/2102764.html [with D->H]
+#    https://www.materialsproject.org/materials/mp-23703
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-23703 (with Born charges) in the later version of
+# phonondb [2], made at its relaxed cell (a=3.97619Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for LiH (mp-23703) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-1a0a5b5229f1
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
 #
 @CELL
   cubic 4.0834

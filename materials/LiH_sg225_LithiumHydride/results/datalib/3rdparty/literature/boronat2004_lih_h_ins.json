@@ -1,0 +1,20 @@
+{
+ "id": "boronat2004_lih_h_ins",
+ "reference": {
+  "authors": ["J.Boronat", "C.Cazorla", "D.Colognesi", "M.Zoppi"],
+  "title": "Quantum hydrogen vibrational dynamics in LiH: new neutron measurements and variational Monte Carlo simulations",
+  "publication": "Physical Review B 69 (2004) 174302",
+  "year": 2004,
+  "doi": "10.1103/PhysRevB.69.174302"
+ },
+ "origin": "Mean squared displacement of H in LiH (natural Li, polycrystal) at 20.1 K, from the spectrum of H measured by incoherent inelastic neutron scattering (TOSCA-II, ISIS), Section II of the publication: 0.062(1) Aa^2 in three dimensions, divided by 3 here (along a direction).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [20.1],
+   "msd_AA2": [0.02067],
+   "msd_err_AA2": [0.00033]
+  }
+ ]
+}
