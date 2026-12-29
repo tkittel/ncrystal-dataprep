@@ -218,8 +218,15 @@ The header says so.
 
 ![Cross sections](results/plots/xs.svg)
 
-Validation data for ncrystal-datalib: the phonondb VDOS curves and the
-Cp of Justice et al. 1969 (`results/datalib/`).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (10 to 300K, where Cp
+exceeds the Cv of both candidates by more than they differ) and entropy (10
+to 350K) against Justice et al. 1969 (Table II, without the value at 5K,
+below the lowest measurement at 6K), and of the phonon spectra, with the
+phonondb variant (`output/Lu2O3_sg206_LutetiumOxide_phonondb.ncmat`) as an
+extra data file, and the summary of `results/summary.md`. Below 20K both
+candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
+-42% at 15K).
 
 ## Open issues
 

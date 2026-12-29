@@ -27,20 +27,21 @@
 # and of the Materials Project), msd, heat capacity and entropy against
 # measurements, total cross sections of the old and new file, and measured
 # total cross sections of Lu against the 1/v absorption. Also a check of the
-# uij orientation with independent structure factors, and the validation data
-# for ncrystal-datalib.
+# uij orientation with independent structure factors, and the files for
+# ncrystal-datalib: validation plots, the heat capacity and entropy of
+# Justice et al. 1969 and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
+from produce import fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
 fn = 'Lu2O3_sg206_LutetiumOxide.ncmat'
 el = 'Lu'
 mpid = 1427
-uuid = '11b3d71d-b553-461d-89de-b3c05486374d'
 old_src = 'COD 1548517 (Pavlik et al. 2017, 1123K, a=10.4786)'
 cifs = ( ( 'COD 1537844 (Bommer 1939, a=10.396)',
            'cod_1537844.cif', ':' ),
@@ -86,7 +87,7 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn ) )
+               / fn_phonondb ) )
 
 def dyn():
     # VDOS candidates (label, data file): the curves of the old file, kept in
@@ -94,7 +95,7 @@ def dyn():
     return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
                matutils.subdir( 'results' ) / fn ),
              ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -389,30 +390,163 @@ def plot_absorption( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'absorption.svg' )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    E, ph = read_curves()
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in ( el, 'O' ) ] )
-    compare.export_cp(
-        'justice1969_Lu2O3', justice_T,
-        [ round( CAL * c / 5, 4 ) for c in justice_lu_cp ],
-        origin = ( 'B. H. Justice, E. F. Westrum Jr., E. Chang and R. '
-                   'Radebaugh, "Thermophysical properties of the lanthanide '
-                   'oxides. IV. Heat capacities and thermodynamic properties '
-                   'of thulium(III) and lutetium(III) oxides. Electronic '
-                   'energy levels of several lanthanide(III) ions", J. Phys. '
-                   'Chem. 73 (1969) 333, Table II (smoothed values)' ),
-        url = 'https://doi.org/10.1021/j100722a010',
-        doi = '10.1021/j100722a010', terms = 'publication-values',
-        note = ( 'Cp of C-type Lu2O3 per mol of atoms (the values of the '
-                 'table, in cal/(K mol) of Lu2O3, times 4.184/5). Adiabatic '
-                 'calorimetry from 6 to 350K, error below 0.1% above 30K' ) )
+# Files for ncrystal-datalib (the validation page of the data file).
+
+formula = f'{el}2O3'
+justice_ref = { 'authors' : [ 'B.H.Justice', 'E.F.Westrum', 'E.Chang',
+                              'R.Radebaugh' ],
+                'title' : 'Thermophysical properties of the lanthanide'
+                ' oxides. IV. Heat capacities and thermodynamic properties of'
+                ' thulium(III) and lutetium(III) oxides. Electronic energy'
+                ' levels of several lanthanide(III) ions',
+                'publication' : 'The Journal of Physical Chemistry 73 (1969)'
+                ' 333', 'year' : 1969, 'doi' : '10.1021/j100722a010' }
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def cv_vs( T, cp_cal ):
+    # Cv / Cp - 1 of the data file and of the phonondb variant at the
+    # temperatures T, against Cp in cal/(K mol of Ln2O3).
+    cp = CAL * np.asarray( cp_cal )
+    return [ thermo( f, T )[0] / cp - 1 for _, f in dyn() ]
+
+def cp_end( T, r ):
+    # Where heat capacity plots end: the first temperature of the data from
+    # 298.15 K on, from which on Cp exceeds the harmonic Cv of both data files
+    # by more than they differ, and at least 300 K.
+    ok = np.minimum( -r[0], -r[1] ) > np.abs( r[0] - r[1] )
+    for i in np.flatnonzero( np.asarray( T ) >= 298.15 ):
+        if ok[i:].all():
+            return max( 300.0, T[i] )
+    raise SystemExit( 'Cp does not exceed Cv by more than the candidates'
+                      ' differ' )
+
+def at( T, r, temps, fmt = spct ):
+    # Values of r at the temperatures temps (of T), as percentages.
+    v = [ fmt( r[list( T ).index( t )] ) for t in temps ]
+    return ' and '.join( [ ', '.join( v[:-1] ), v[-1] ] if v[:-1] else v )
+
+def implied( s, s0 ):
+    # How the phonon energies implied by the measured entropy s0 compare with
+    # those of a harmonic entropy s (per mol of Lu2O3, 5 atoms).
+    d = ( s - s0 ) / ( 5 * 3 * compare.R )
+    return f'{pct( d )} {"above" if d > 0 else "below"}'
+
+def validation():
+    T = list( justice_T[1:] ) # (from 10 K, see datalib)
+    s0 = CAL * np.asarray( justice_lu_s[1:] )
+    r = cv_vs( T, justice_lu_cp[1:] )
+    s = [ thermo( f, T )[1] for _, f in dyn() ]
+    tend = cp_end( T, r )
+    temps = ( 20, 25, 40, 100, 298.15 )
+    cp_comment = (
+        'Justice et al. 1969 (adiabatic calorimetry, smoothed values). Lu3+'
+        ' has no crystal-field levels, so Cp is that of the lattice. The'
+        f' harmonic Cv of {fn} is {at( T, r[0], temps )} from Cp at 20, 25,'
+        ' 40, 100 and 298.15 K, that of phonondb'
+        f' {at( T, r[1], temps )}. At 10 K they are'
+        f' {at( T, r[0], [ 10 ], pct )} and {at( T, r[1], [ 10 ], pct )}'
+        f' below it. From {tend:g} K on, Cp exceeds the harmonic Cv of both'
+        ' by more than they differ (by thermal expansion and anharmonicity),'
+        ' so the plot ends there.' )
+    i, j = T.index( 298.15 ), T.index( 100 )
+    s_comment = (
+        'Justice et al. 1969, from the measured heat capacity. At 298.15 K'
+        f' the harmonic entropy of {fn} is {s[0][i]:.2f} J/(K mol), that of'
+        f' phonondb {s[1][i]:.2f}, measured {s0[i]:.2f}. The measured'
+        f' entropy implies phonon energies {implied( s[0][i], s0[i] )} those'
+        f' of {fn} and {implied( s[1][i], s0[i] )} those of phonondb at'
+        f' 298.15 K, and {implied( s[0][j], s0[j] )} and'
+        f' {implied( s[1][j], s0[j] )} them at 100 K.' )
+    k = T.index( 20 )
+    msd_f, msd_pd = ( review.msd_at( f, 293 ) for _, f in dyn() )
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        f' phonondb (mp-{mpid}, no Born charges) from which the curves of'
+        f' {fn} were made. Its harmonic Cv is {pct( r[1][k] )} below the Cp'
+        f' measured by Justice et al. 1969 at 20 K ({fn}: {pct( r[0][k] )}),'
+        f' and its entropy at 298.15 K {pct( s[1][i] / s0[i] - 1 )} below'
+        f' the measured one ({fn}: {pct( s[0][i] / s0[i] - 1 )}). Its mean'
+        f' squared displacements at 293 K are {msd_pd[el]:.5f} ({el}) and'
+        f' {msd_pd["O"]:.5f} Aa^2 (O), against {msd_f[el]:.5f} and'
+        f' {msd_f["O"]:.5f} Aa^2 of {fn}. No measured displacements of'
+        f' {formula} are among the data used.' )
+    no_vdos = ( f'No measured phonon spectrum of {formula} is among the data'
+                ' used.' )
+    lo = formula.lower()
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of Justice et al. 1969.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {tend:g}
+
+[[plot.data]]
+literature = "justice1969_{lo}"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "justice1969_{lo}_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( no_vdos )}
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the heat capacity and
+    # entropy of Justice et al. 1969, and the data file with the phonon
+    # spectra of phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    how = ( f' of {formula} per mol of {formula}, from 10 to 350 K, measured'
+            ' by adiabatic calorimetry from 6 K on a sample of purity above'
+            ' 99.97%, as smoothed in Table II of the publication (error below'
+            ' 0.1% above 30 K), converted from cal/(K mol) with 1 cal = 4.184'
+            ' J. Without the value at 5 K, below the lowest measurement. Lu3+'
+            ' has no crystal-field levels.' )
+    for ident, what, quantity, key, values in (
+            ( '', 'Heat capacity Cp', 'heat_capacity', 'cp', justice_lu_cp ),
+            ( '_entropy', 'Entropy', 'entropy', 's', justice_lu_s ) ):
+        compare.export_literature(
+            f'justice1969_{formula.lower()}{ident}', justice_ref, what + how,
+            quantity, [ { 'temperatures_K' : list( justice_T[1:] ),
+                          f'{key}_J_per_K_mol' : [ float( f'{CAL * c:.4g}' )
+                                                   for c in values[1:] ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -446,7 +580,7 @@ def main():
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':

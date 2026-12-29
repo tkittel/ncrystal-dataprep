@@ -1,0 +1,19 @@
+{
+ "id": "justice1969_lu2o3",
+ "reference": {
+  "authors": ["B.H.Justice", "E.F.Westrum", "E.Chang", "R.Radebaugh"],
+  "title": "Thermophysical properties of the lanthanide oxides. IV. Heat capacities and thermodynamic properties of thulium(III) and lutetium(III) oxides. Electronic energy levels of several lanthanide(III) ions",
+  "publication": "The Journal of Physical Chemistry 73 (1969) 333",
+  "year": 1969,
+  "doi": "10.1021/j100722a010"
+ },
+ "origin": "Heat capacity Cp of Lu2O3 per mol of Lu2O3, from 10 to 350 K, measured by adiabatic calorimetry from 6 K on a sample of purity above 99.97%, as smoothed in Table II of the publication (error below 0.1% above 30 K), converted from cal/(K mol) with 1 cal = 4.184 J. Without the value at 5 K, below the lowest measurement. Lu3+ has no crystal-field levels.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 273.15, 280, 290, 298.15, 300, 310, 320, 330, 340, 350],
+   "cp_J_per_K_mol": [0.3222, 0.9414, 2.046, 3.996, 6.54, 9.443, 12.47, 15.5, 18.48, 24.18, 29.56, 34.64, 39.51, 44.22, 48.81, 53.3, 57.68, 61.91, 65.94, 69.71, 73.22, 76.44, 79.45, 82.22, 84.89, 87.4, 89.75, 91.96, 94.01, 95.86, 97.53, 98.03, 99.08, 100.6, 101.8, 102.0, 103.4, 104.7, 105.9, 106.9, 107.8]
+  }
+ ]
+}

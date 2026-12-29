@@ -1,6 +1,45 @@
 NCMAT v8
 #
-# As the stdlib file, with the VDOS curves of phonondb (scripts/phonons.py).
+# Lutetium oxide (Lu2O3, lutetia, C-type, cubic, SG-206 / Ia-3)
+#
+# Under usual conditions this phase exists from 0 to 2762K.
+#
+# Lattice parameter (a=10.393Aa at 298K) of:
+#
+#    "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu - Single Crystal Structure,
+#     Morphology Control and Radioluminescence Efficiency"
+#    Zeler, J., Jerzykiewicz, L. and Zych, E. [Materials 7, 2014]
+#    DOI: https://dx.doi.org/10.3390/ma7107059
+#
+# with the atomic positions of the DFT calculation of the Materials Project:
+#
+#    https://www.materialsproject.org/materials/mp-1427
+#
+# These reproduce the Lu-O distances of that study within 0.006Aa.
+# Crystallography Open Database entry 1548517 (Pavlik et al. 2017) has
+# a=10.4786Aa at 1123K.
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-1427 (no Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=10.2318Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for Lu2O3 (mp-1427) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-1427 in the
+# later version of phonondb [2]. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
+#
+# NCrystal models absorption as 1/v, which fails for Lu above about 0.02eV:
+# the resonance of Lu-176 at 0.14eV raises the measured total cross section
+# of Lu from about 80 barn at 0.03eV to 355 barn at 0.144eV, where the 1/v
+# absorption is 31 barn.
 #
 @CELL
   cubic 10.393
