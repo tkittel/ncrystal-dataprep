@@ -1,0 +1,50 @@
+{
+ "id": "mcskimin1955_co",
+ "reference": {
+  "authors": ["H.J.McSkimin"],
+  "title": "Measurement of the elastic constants of single crystal cobalt",
+  "publication": "Journal of Applied Physics 26 (1955) 406",
+  "year": 1955,
+  "doi": "10.1063/1.1722007"
+ },
+ "origin": "Sound velocities of hcp cobalt at 25 C from the elastic constants measured on a single crystal by ultrasonic pulses (C11, C33, C44, C12, C13 and the density 8.836 g/cm3 of the abstract): along [100] (Gamma-M) sqrt(C66/rho) (TA1, polarised in the basal plane), sqrt(C44/rho) (TA2, polarised along c) and sqrt(C11/rho) (LA), along [001] (Gamma-A) sqrt(C44/rho) (TA, twice) and sqrt(C33/rho) (LA). Uncertainties from those of the constants (0.5%, C66 from C11 and C12).",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "direction": "Gamma-M",
+   "branch": "TA1",
+   "velocity_m_per_s": 2836,
+   "velocity_err_m_per_s": 17,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "TA2",
+   "velocity_m_per_s": 2923,
+   "velocity_err_m_per_s": 7,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 5895,
+   "velocity_err_m_per_s": 15,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "velocity_m_per_s": 2923,
+   "velocity_err_m_per_s": 7,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 6366,
+   "velocity_err_m_per_s": 16,
+   "method": "elastic constants"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Elastic constants of single crystal hcp cobalt at 25C (ultrasonic pulse
+# method), from the abstract of H. J. McSkimin, J. Appl. Phys. 26 (1955) 406.
+# Constants in 1e12 dyn/cm^2 (100 GPa), uncertainty in percent, as stated
+# there (1.5% for C13, 0.5% for the others). Density 8.836 g/cm^3.
+c,value,uncertainty_percent
+C11,3.071,0.5
+C33,3.581,0.5
+C44,0.755,0.5
+C12,1.650,0.5
+C13,1.027,1.5

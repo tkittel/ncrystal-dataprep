@@ -1,0 +1,54 @@
+{
+ "subentry": "20607004",
+ "title": "-THE SCATTERING OF SLOW NEUTRONS BY COBALT-",
+ "authors": [
+  "L.Koester",
+  "K.Knopf",
+  "W.Waschkowski"
+ ],
+ "references": [
+  "(J,ZP,271,201,7408)",
+  "(P,NEANDC(E)-162U,(5),58,7502)",
+  "(J,ZN/A,26,391,71)",
+  "(J,ZP,219,300,69)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA",
+   "DATA-ERR"
+  ],
+  "units": [
+   "EV",
+   "B",
+   "B"
+  ],
+  "data": [
+   [
+    1.256,
+    1.456,
+    5.19
+   ],
+   [
+    11.23,
+    11.06,
+    8.68
+   ],
+   [
+    0.04,
+    0.14,
+    0.05
+   ]
+  ]
+ },
+ "conditions": {
+  "status": ".NUMERICAL VALUES FROM ZP,271,201,7408",
+  "correction": ".CONTRIBUTION OF NON-RESONANT NEUTRONS DETAILS IN  ZP,271,201,7408",
+  "comment": ".EVALUATED ABS CROSS SECTION",
+  "detector": ".RESONANCE ACTIVATION OF RHODIUM (1.256EV), INDIUM (1.456EV) AND SILVER (5.19EV). ACTIVITY MONITORED BY BETA DETECTION.",
+  "err-analys": ".THREE STANDARD DEVIATIONS OF COUNTING STATISTICS FOR 1.25 AND 5.19EV TO INCLUDE SYSTEMATIC ERRORS IN NON-RES ACTIVATION",
+  "inc-source": "CD FILTERED.",
+  "monitor": ".TRANSMISSION MEASUREMENT.",
+  "sample": ".COBALT METAL CYLINDER 12MM DIAM X 10MM LONG DENSITY 8.821+-0.002 G/CM**3 AT 20 CELSIUS."
+ }
+}

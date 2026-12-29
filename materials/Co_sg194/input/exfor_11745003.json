@@ -1,0 +1,90 @@
+{
+ "subentry": "11745003",
+ "title": "SLOW NEUTRON CRYSTAL SPECTROMETRY- THE TOTAL CROSS SECTIONS OF CO, ER, HF, NI58, NI60, HO AND FISSION SM.",
+ "authors": [
+  "S.Bernstein",
+  "L.B.Borst",
+  "C.P.Stanford",
+  "T.E.Stephenson",
+  "J.B.Dial"
+ ],
+ "references": [
+  "(J,PR,87,487,52)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    0.03,
+    0.032,
+    0.034,
+    0.036,
+    0.038,
+    0.04,
+    0.044,
+    0.048,
+    0.05,
+    0.052,
+    0.056,
+    0.0565,
+    0.06,
+    0.07,
+    0.08,
+    0.0925,
+    0.101,
+    0.125,
+    0.14,
+    0.15,
+    0.16,
+    0.18,
+    0.23,
+    0.3,
+    0.4,
+    0.5,
+    0.7,
+    1.0
+   ],
+   [
+    40.1,
+    39.0,
+    38.1,
+    37.0,
+    36.3,
+    35.5,
+    34.0,
+    33.0,
+    32.5,
+    31.9,
+    30.9,
+    30.5,
+    30.0,
+    27.9,
+    26.8,
+    25.4,
+    24.5,
+    22.9,
+    21.5,
+    20.5,
+    20.4,
+    19.4,
+    18.0,
+    15.7,
+    14.9,
+    13.2,
+    12.6,
+    11.1
+   ]
+  ]
+ },
+ "conditions": {
+  "facility": "CRYSTAL SPECTROMETER",
+  "status": "READ FROM CURVE IN BNL-325"
+ }
+}

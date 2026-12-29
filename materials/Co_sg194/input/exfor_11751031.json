@@ -1,0 +1,68 @@
+{
+ "subentry": "11751031",
+ "title": "Slow Neutron Velocity Spectrometer Studies. III. I, Os, Co, Tl, Cb, Ge",
+ "authors": [
+  "C.S.Wu",
+  "L.J.Rainwater",
+  "W.W.Havens Jr"
+ ],
+ "references": [
+  "(J,PR,71,174,1947)"
+ ],
+ "data": {
+  "heads": [
+   "EN",
+   "DATA"
+  ],
+  "units": [
+   "EV",
+   "B"
+  ],
+  "data": [
+   [
+    38390.508,
+    39.43,
+    8.933,
+    3.795,
+    2.144,
+    1.32,
+    0.933,
+    0.674,
+    0.516,
+    0.41,
+    0.325,
+    0.27,
+    0.226,
+    0.195,
+    0.17,
+    0.147
+   ],
+   [
+    8.268,
+    10.873,
+    9.322,
+    9.895,
+    10.795,
+    12.205,
+    13.135,
+    14.246,
+    15.446,
+    16.316,
+    18.025,
+    18.956,
+    19.737,
+    21.176,
+    22.136,
+    22.738
+   ]
+  ]
+ },
+ "conditions": {
+  "comment": "Compiler's comment: Plots were digitized vs. neutron time of flight in  microsec/meter and converted to energy by compiler using the relation E = (72.3/t)**2 eV which gives the neutron energy for a timing t, microsec/meter from. Formula was taken from Phys. Rev. 71, 165 (1947) and verified using the method of visual inspection. Transmission data are more reliable, while cross section scale is less obvious.",
+  "facility": "The Columbia University slow neutron velocity spectrometer.",
+  "analysis": "Outside resonances, the cross section from the experimental transmission T by using the formula T=exp(-n sigma), where n is the number of atoms per cm2 in the sample. In the thermal region cross section: sigma = 6.7 + 6.4*E**(-1/2).",
+  "method": "The measurements using broad resolution.",
+  "sample": "12.4 g/cm2. A spectrographic analysis of the sample showed less than 0.5% P, Si, Mn; 0.05% Mg, Ca, Fe, Cu, B, Al; 0.005% Ni, As; traces of Be, Cr, Mo, Ag, In, Ge, Sn, and Pb.",
+  "status": "Fig. 6, page 177; values converted by compiler as described under the compiler's comment."
+ }
+}

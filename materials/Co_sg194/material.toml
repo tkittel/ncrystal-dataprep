@@ -1,0 +1,8 @@
+stdlib = [ "Co_sg194.ncmat" ]
+slow = [ "fetch.py", "mlip.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """Co_sg194.ncmat: new file. hcp cobalt with the cell of Taylor and \
+Floyd 1950 (COD 9010967), VDOS of the Born-von Karman model fitted by \
+Svensson et al. 1979 to the phonon dispersion measured in fcc \
+Co0.92Fe0.08 at 297K, isotropic displacements."""
+patchid = 75

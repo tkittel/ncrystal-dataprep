@@ -95,9 +95,14 @@ the file is, and by the effect of anisotropic `uij`):
   at 78K (room temperature about 1.6% larger). Alcock et al. 1994 read:
   their bcc cell at 298K is that of fcc Cs-II at 2.3GPa. Questions in its
   `open.json`: the VDOS, the cell, the Alcock errors, a denser DFPT.
-- New material being made: Co_sg194 (survey of December 2026: also
-  possible alpha-U and h-BN, C60 not modelled as its molecules rotate at
-  room temperature).
+- Co_sg194: new material, VDOS of the Born-von Karman model of the
+  measured dispersion of fcc Co0.92Fe0.08 (Svensson et al. 1979, force
+  constants transcribed twice), Cv within 2% of NIST-JANAF from 100 to
+  298K, isotropic displacements. Magnetic Bragg scattering (up to 130% of
+  some peaks) is stated in the header only. Questions in its `open.json`:
+  the VDOS, uij, magnetic scattering.
+- Survey of December 2026: also possible alpha-U and h-BN, C60 not
+  modelled as its molecules rotate at room temperature.
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),
   080200 (uij errors name the site, a space group not fitting the uij is
   BadInput) and 080300 (latticecells with occupancies), all discussed. A

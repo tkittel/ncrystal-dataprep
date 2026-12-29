@@ -1,0 +1,19 @@
+# Born-von Karman force constants of fcc Co0.92Fe0.08 at 297K (Svensson et
+# al., Can. J. Phys. 57 (1979) 253), as tabulated by Schober and Dederichs
+# in Landolt-Boernstein III/13a (1981), Co, Table 3 (p. 38). Neighbour m in
+# units of a/2, component ij, force constant and its uncertainty in N/m, as
+# printed (the component of 220 printed "yz" vanishes by symmetry: read as
+# zz, see scripts/phonons.py).
+m,ij,phi,sigma
+110,xx,15.71,0.27
+110,zz,0.27,0.56
+110,xy,18.77,0.36
+200,xx,0.32,0.68
+200,yy,0.27,0.37
+211,xx,0.36,0.35
+211,yy,-0.20,0.17
+211,yz,0.38,0.15
+211,xy,0.27,0.13
+220,xx,1.52,0.19
+220,yz,0.09,0.30
+220,xy,1.36,0.25
