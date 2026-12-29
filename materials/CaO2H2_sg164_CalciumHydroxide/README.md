@@ -148,7 +148,8 @@ calculation. The current P-3m1 calculations of phonondb and MP match the
 entropy better, but still give 3x the measured H msd, and leave out many
 imaginary modes. The C2 cell of phonondb is 10% too small and too stiff.
 None is good enough to replace the old curves. `output/` has data files
-with the three sets of curves, for the comparisons only.
+with the three sets of curves, shown as extra data files on the validation
+page.
 
 Desgranges et al. 1993 measured at 80 and 300K (Ueq in Aa^2, msd of the
 data files with the curves, from `plots.py`):
@@ -193,8 +194,16 @@ and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (Ca-020).
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (to 300K) and entropy (to
+700K) against NIST-JANAF Ca-020, of the msd of each element against the
+Ueq of Desgranges et al. 1993 at 80 and 300K (one H site, the model of the
+uij of the file, with the Ueq of one of the split H sites in the comment)
+and of Busing and Levy 1957 (on request), and of the phonon spectra, with
+the three sets of curves of `output/` (phonondb P-3m1 and C2, Materials
+Project) as extra data files, and the summary of `results/summary.md`.
+The values of Busing and Levy at 130K, quoted by Desgranges et al. 1993,
+are not shown.
 
 ## Open issues
 

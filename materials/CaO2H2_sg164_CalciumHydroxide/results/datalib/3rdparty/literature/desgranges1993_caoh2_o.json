@@ -1,0 +1,19 @@
+{
+ "id": "desgranges1993_caoh2_o",
+ "reference": {
+  "authors": ["L.Desgranges", "D.Grebille", "G.Calvarin", "G.Chevrier", "N.Floquet", "J.-C.Niepce"],
+  "title": "Hydrogen thermal motion in calcium hydroxide: Ca(OH)2",
+  "publication": "Acta Crystallographica B49 (1993) 812-817",
+  "year": 1993,
+  "doi": "10.1107/S0108768193003556"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in Ca(OH)2 at 80 and 300 K, from single crystal neutron diffraction on a synthetic crystal (corrected for extinction), with one H site: from u11 and u33 of Table 1 of the publication (U22 = U11, U12 = U11/2 and U13 = U23 = 0 by symmetry), with the cells of Desgranges et al., Acta Cryst. B52 (1996) 82, Table 5.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [80.0, 300.0],
+   "msd_AA2": [0.00377, 0.009]
+  }
+ ]
+}

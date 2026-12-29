@@ -23,7 +23,8 @@
 
 # Phonons of Ca(OH)2 from phonondb (P-3m1 and C2) and from the Materials
 # Project (pheasy force constants): VDOS curves per element and msd at 293K,
-# for comparisons only (all three are unstable, imaginary modes left out).
+# for comparisons and the candidate data files (all three are unstable,
+# imaginary modes left out).
 # The force constants are symmetrised first: without that phonopy's thermal
 # displacements fail for these calculations.
 

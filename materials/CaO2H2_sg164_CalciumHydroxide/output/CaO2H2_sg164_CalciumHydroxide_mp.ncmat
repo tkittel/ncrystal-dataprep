@@ -1,6 +1,54 @@
 NCMAT v8
 #
-# Comparison only: VDOS curves of output/vdos_mp.txt.
+# Calcium hydroxide (Ca(OH)2, portlandite, trigonal, SG-164 / P-3m1)
+#
+# Under usual conditions this phase exists from 0K until it decomposes into CaO
+# and water vapour, at about 790K under 1 bar of water vapour (NIST-JANAF),
+# and at lower temperatures under lower water vapour pressures.
+#
+# Structure converted from:
+#
+#    "Hydrogen thermal motion in calcium hydroxide: Ca(OH)2"
+#    Desgranges, L., Grebille, D., Calvarin, G., Chevrier, G., Floquet, N.
+#    and Niepce, J.-C. [Acta Crystallographica B 49, 1993]
+#    DOI: https://dx.doi.org/10.1107/S0108768193003556
+#    Crystallography Open Database entry 1001768
+#    https://www.crystallography.net/cod/1001768.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1008781.html
+#    https://www.crystallography.net/cod/1000045.html
+#    https://www.crystallography.net/cod/1529752.html
+#    https://www.materialsproject.org/materials/mp-23879
+#
+# The anisotropic displacements (uij) are those measured by neutron
+# diffraction at room temperature, with one H site [4]. Only their shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves.
+#
+# The VDOS curves were calculated with Phonopy[1] from the force constants
+# of the Materials Project for mp-23879 (VASP and pheasy, PBE, at its relaxed
+# cell, three times the cell above, with H off the 3-fold axis), after
+# symmetrising them and leaving out the imaginary modes (32 on a mesh of
+# 27x27x17, the lowest at -0.95THz):
+#     https://www.materialsproject.org/materials/mp-23879
+#
+# The measured entropy [6] implies phonon energies 2.7% higher than those of
+# the curves at 298K, and the mean squared displacements at 293K are
+# 0.1009Aa^2 (H), 0.0142Aa^2 (O) and 0.0127Aa^2 (Ca), while neutron
+# diffraction [4,5] gives Ueq of about 0.04Aa^2 (H), 0.01Aa^2 (O) and
+# 0.01Aa^2 (Ca).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [4]: Desgranges, L. et al., Acta Crystallographica B 49 (1993) 812,
+#       https://doi.org/10.1107/S0108768193003556
+#  [5]: Busing, W. R. and Levy, H. A., "Neutron diffraction study of calcium
+#       hydroxide", Journal of Chemical Physics 26 (1957) 563
+#  [6]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
+#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), tables Ca-020, Ca-027
+#       and H-064, https://doi.org/10.18434/T42S31
 #
 @CELL
   lengths 3.589 !! 4.911

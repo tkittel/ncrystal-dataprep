@@ -27,7 +27,11 @@
 # total cross sections of the old and delivered file. Also a check of the
 # uij orientation with independent structure factors, the static and
 # dynamic parts of the measured displacements, the decomposition
-# temperature, and the validation data for ncrystal-datalib.
+# temperature, and the files for ncrystal-datalib: validation plots, the
+# data of NIST-JANAF, Desgranges et al. 1993 and Busing and Levy 1957, and
+# the data files with the curves of the three phonon calculations.
+
+import json
 
 import numpy as np
 import produce
@@ -167,6 +171,240 @@ def vdos():
         ( ALT1, c['phonondb'] ), ( ALT2, c['c2'] ), ( ALT3, c['mp'] ) ],
                       produce.fractions, 0.5 )
 
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.0f}%' if abs( x ) >= 0.1 else \
+        f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def busing_ueq():
+    # Ueq (Aa^2) of Busing and Levy 1957 (COD 1008781).
+    return { e : review.ueq( ( 3.5918, 3.5918, 4.9063, 90, 90, 120 ), v )
+             for e, v in busing.items() }
+
+# The candidates: key of output/, label and toml key of the data files.
+candidates = ( ( 'phonondb', 'phonondb P-3m1 (PBEsol)' ),
+               ( 'c2', 'phonondb C2 (PBEsol)' ),
+               ( 'mp', 'Materials Project (PBE)' ) )
+
+def cand_file( key ):
+    return matutils.subdir( 'output' ) / fn.replace( '.ncmat',
+                                                     f'_{key}.ncmat' )
+
+def thermo_numbers( f ):
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE) of a data file, at the temperatures of NIST-JANAF from 100 to
+    # 700 K.
+    T, cp, S = compare.janaf( 'Ca-020', tmin = 100, tmax = 700 )
+    return list( T ), compare.cv_file( f, T ) / ( cp / 5 ) - 1, \
+        ( compare.entropy_file( f, T ) - S / 5 ) / ( 3 * compare.R )
+
+def validation():
+    f = matutils.subdir( 'results' ) / fn
+    T, c, s = thermo_numbers( f )
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 700 ) }
+    th = { k : thermo_numbers( cand_file( k ) )[1:] for k, _ in candidates }
+    u80, u300 = ueq_one( 80 ), ueq_one( 300 )
+    s80, s300 = ueq_split( 80 )['H'], ueq_split( 300 )['H']
+    bl = busing_ueq()
+    m = { 'file' : ( review.msd_at( f, 80 ), review.msd_at( f, 300 ) ) }
+    for k, _ in candidates:
+        m[k] = ( review.msd_at( cand_file( k ), 80 ),
+                 review.msd_at( cand_file( k ), 300 ) )
+    short = { 'phonondb' : 'phonondb P-3m1', 'c2' : 'phonondb C2',
+              'mp' : 'Materials Project' }
+    def sgn( x ):
+        v = round( 100 * x )
+        return f'{v:+d}%' if v else '0%'
+    def reason( k ):
+        p = review.phonopy_results( k )
+        c1, s1 = th[k]
+        what = {
+            'phonondb' : 'the PBEsol phonon calculation of mp-23879 (P-3m1)'
+            ' in the later version of phonondb, from an earlier version of'
+            f' which the curves of {fn} were made',
+            'c2' : 'the PBEsol phonon calculation of mp-626644 in phonondb,'
+            ' a C2 structure with H off the 3-fold axis and a volume 10%'
+            ' smaller than measured',
+            'mp' : 'the force constants of the Materials Project for'
+            ' mp-23879 (PBE, a cell three times larger, with H off the 3-fold'
+            ' axis)' }[k]
+        return (
+            f'VDOS from {what}, with {p["n_imaginary"]} imaginary modes (left'
+            f' out, the lowest at {p["min_frequency_THz"]:.2f} THz). Its mean'
+            ' squared displacements at 300 K are ' + ', '.join(
+                f'{m[k][1][e]:.4f} ({e})' for e in elements ) + ' Aa^2,'
+            ' against the Ueq ' + ', '.join(
+                f'{u300[e]:.4f}' for e in elements ) + ' of Desgranges et al.'
+            ' 1993, and from 80 to 300 K they rise by ' + ', '.join(
+                f'{m[k][1][e] - m[k][0][e]:.4f}' for e in elements )
+            + ' Aa^2, against ' + ', '.join(
+                f'{u300[e] - u80[e]:.4f}' for e in elements ) + ' measured.'
+            ' The entropy of NIST-JANAF implies phonon energies'
+            f' {sgn( s1[at[298.15]] )} from its own at 298.15 K, and its'
+            f' harmonic heat capacity is {sgn( c1[at[100]] )} from Cp at'
+            ' 100 K.' )
+    cp_comment = (
+        'NIST-JANAF table Ca-020 (an evaluation of calorimetry). The harmonic'
+        f' Cv of {fn} is {sgn( c[at[100]] )}, {sgn( c[at[200]] )} and'
+        f' {sgn( c[at[298.15]] )} from Cp at 100, 200 and 298.15 K, those of'
+        ' the phonon calculations ' + ', '.join(
+            f'{sgn( th[k][0][at[100]] )}, {sgn( th[k][0][at[200]] )} and'
+            f' {sgn( th[k][0][at[298.15]] )} ({short[k]})'
+            for k, _ in candidates ) + '. Above room temperature Cp exceeds'
+        ' the harmonic Cv by thermal expansion and anharmonicity by an amount'
+        ' not known here, so the plot ends at 300 K.' )
+    s_comment = (
+        'NIST-JANAF table Ca-020 (Ca(OH)2 decomposes into CaO and water vapour'
+        ' at about 790 K under 1 bar of water vapour). The entropy implies'
+        f' phonon energies {pct( s[at[100]] )} above those of {fn} at 100 K,'
+        f' {pct( s[at[298.15]] )} at 298.15 K and {pct( s[at[700]] )} at'
+        ' 700 K, and ' + ', '.join(
+            f'{sgn( th[k][1][at[100]] )}, {sgn( th[k][1][at[298.15]] )} and'
+            f' {sgn( th[k][1][at[700]] )} from those of {short[k]}'
+            for k, _ in candidates ) + '.' )
+    def msd_text( e ):
+        mf = m['file']
+        return ( f'{fn} gives {mf[0][e]:.4f} and {mf[1][e]:.4f} Aa^2, a rise'
+                 f' of {mf[1][e] - mf[0][e]:.4f} Aa^2, ' + ', '.join(
+                     f'{short[k]} {m[k][0][e]:.4f} and {m[k][1][e]:.4f}'
+                     for k, _ in candidates ) + ' Aa^2' )
+    split = ( f' With H split over three sites (their Table 3), the Ueq of'
+              f' one site is {s80:.4f} and {s300:.4f} Aa^2.' )
+    msd_comment = { e : (
+        f'Ueq of {e} from single crystal neutron diffraction at 80 and 300 K'
+        ' (Desgranges et al. 1993, one H site, the model of the uij of the'
+        f' data file): {u80[e]:.4f} and {u300[e]:.4f} Aa^2, a rise of'
+        f' {u300[e] - u80[e]:.4f} Aa^2.' + ( split if e == 'H' else '' )
+        + f' {msd_text( e )} at 80 and 300 K. Busing and Levy 1957 (neutron,'
+        f' temperature not stated, taken as 293 K, on request): {bl[e]:.4f}'
+        ' Aa^2.' ) for e in elements }
+    datafiles = ''.join( f'''\
+[[datafile]]
+file = "{cand_file( k ).name}"
+label = "{lbl}"
+reason = {q( reason( k ) )}
+extra = true
+
+''' for k, lbl in candidates )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "desgranges1993_caoh2_{e.lower()}"
+element = "{e}"
+
+[[plot.data]]
+literature = "busing1957_caoh2_{e.lower()}"
+element = "{e}"
+extra = true
+
+''' for e in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity
+# and entropy of NIST-JANAF and the displacements of H, O and Ca from neutron
+# diffraction on single crystals.
+
+{datafiles}[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "janaf_ca020_caoh2"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 700
+
+[[plot.data]]
+literature = "janaf_ca020_caoh2_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+{plots_msd}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "No measured phonon spectrum of Ca(OH)2 was found."
+'''
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
+    # Desgranges et al. 1993 and Busing and Levy 1957, and the data files
+    # with the curves of the phonon calculations.
+    compare.export_validation( fn, validation() )
+    for k, _ in candidates:
+        compare.export_datafile( cand_file( k ).name )
+    jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
+             ' Thermochemical Tables, Fourth Edition, table Ca-020 (calcium'
+             ' hydroxide)', 'publication' : 'Journal of Physical and'
+             ' Chemical Reference Data, Monograph 9 (1998)', 'year' : 1998,
+             'doi' : '10.18434/T42S31' }
+    T, cp, S = compare.janaf( 'Ca-020', tmin = 100, tmax = 700 )
+    origin = ( ' of crystalline Ca(OH)2 per mol of Ca(OH)2, from 100 to'
+               f' {T[-1]:g} K (it decomposes into CaO and water vapour at'
+               ' about 790 K under 1 bar of water vapour), from table Ca-020'
+               ' of NIST-JANAF. An evaluation of calorimetry, so shown as'
+               ' calculated.' )
+    compare.export_literature(
+        'janaf_ca020_caoh2', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_ca020_caoh2_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    dref = { 'authors' : [ 'L.Desgranges', 'D.Grebille', 'G.Calvarin',
+                           'G.Chevrier', 'N.Floquet', 'J.-C.Niepce' ],
+             'title' : 'Hydrogen thermal motion in calcium hydroxide:'
+             ' Ca(OH)2', 'publication' : 'Acta Crystallographica B49 (1993)'
+             ' 812-817', 'year' : 1993, 'doi' : '10.1107/S0108768193003556' }
+    bref = { 'authors' : [ 'W.R.Busing', 'H.A.Levy' ], 'title' : 'Neutron'
+             ' diffraction study of calcium hydroxide', 'publication' :
+             'Journal of Chemical Physics 26 (1957) 563-568', 'year' : 1957,
+             'doi' : '10.1063/1.1743345' }
+    u80, u300 = ueq_one( 80 ), ueq_one( 300 )
+    bl = busing_ueq()
+    for e in elements:
+        compare.export_literature(
+            f'desgranges1993_caoh2_{e.lower()}', dref, 'Mean squared'
+            f' displacement (Ueq) of {e} in Ca(OH)2 at 80 and 300 K, from'
+            ' single crystal neutron diffraction on a synthetic crystal'
+            ' (corrected for extinction), with one H site: from u11 and u33'
+            ' of Table 1 of the publication (U22 = U11, U12 = U11/2 and U13 ='
+            ' U23 = 0 by symmetry), with the cells of Desgranges et al., Acta'
+            ' Cryst. B52 (1996) 82, Table 5.', 'msd',
+            [ { 'temperatures_K' : [ 80.0, 300.0 ],
+                'msd_AA2' : [ round( u80[e], 5 ), round( u300[e], 5 ) ] } ] )
+        compare.export_literature(
+            f'busing1957_caoh2_{e.lower()}', bref, 'Mean squared'
+            f' displacement (Ueq) of {e} in Ca(OH)2, from single crystal'
+            ' neutron diffraction on a synthetic crystal (slow'
+            ' precipitation), from the anisotropic B of COD entry 1008781'
+            ' (the temperature is not stated there, taken as 293 K).',
+            'msd', [ { 'temperatures_K' : [ 293.0 ],
+                       'msd_AA2' : [ round( bl[e], 5 ) ] } ] )
+
 def main():
     print( 'Decomposition into CaO and H2O (1 bar):',
            f'{produce.tdec():.1f}K' )
@@ -184,7 +422,7 @@ def main():
     separate()
     review.plot_xs( [ ( lbl, f, ls ) for lbl, f, ls in files() ],
                     ( 293.15, 77 ) )
-    compare.export_janaf( 'Ca-020', natoms = 5, formula = 'Ca(OH)2' )
+    datalib()
     review.summary( [ ( lbl, f ) for lbl, f, _ in files() ], elements )
     review.phonopy_summary( ( 'phonondb', 'c2', 'mp' ) )
 

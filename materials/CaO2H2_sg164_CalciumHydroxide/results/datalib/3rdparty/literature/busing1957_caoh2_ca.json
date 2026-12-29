@@ -1,0 +1,19 @@
+{
+ "id": "busing1957_caoh2_ca",
+ "reference": {
+  "authors": ["W.R.Busing", "H.A.Levy"],
+  "title": "Neutron diffraction study of calcium hydroxide",
+  "publication": "Journal of Chemical Physics 26 (1957) 563-568",
+  "year": 1957,
+  "doi": "10.1063/1.1743345"
+ },
+ "origin": "Mean squared displacement (Ueq) of Ca in Ca(OH)2, from single crystal neutron diffraction on a synthetic crystal (slow precipitation), from the anisotropic B of COD entry 1008781 (the temperature is not stated there, taken as 293 K).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01119]
+  }
+ ]
+}

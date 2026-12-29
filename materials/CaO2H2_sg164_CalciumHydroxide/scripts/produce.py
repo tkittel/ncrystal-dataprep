@@ -24,7 +24,8 @@
 # The data file: structure and uij of Desgranges et al. 1993 (COD 1001768),
 # and the VDOS curves of the earlier file (all phonon calculations found for
 # Ca(OH)2 are unstable, so no replacement is proposed). Also data files with
-# the phonondb and Materials Project curves, for comparisons only.
+# the phonondb and Materials Project curves, candidates shown on the
+# validation page.
 
 from ncdataprep import matutils, review
 
@@ -102,6 +103,39 @@ compatible = ( 'https://www.crystallography.net/cod/1008781.html',
                'https://www.crystallography.net/cod/1529752.html',
                'https://www.materialsproject.org/materials/mp-23879' )
 
+# The VDOS paragraphs of the variants with the curves of the phonon
+# calculations (replacing that of the header and the reference to OCLIMAX):
+variants = {
+    'phonondb' : """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-23879 (P-3m1) in the later version of phonondb [2], made
+at its relaxed cell, after symmetrising the force constants and leaving out
+the imaginary modes ({nim} on a mesh of {mesh}, the lowest at {fmin}THz).
+""",
+    'c2' : """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-626644 in phonondb, a C2 structure with H off the 3-fold
+axis, made at its relaxed cell (10% smaller in volume than measured),
+after symmetrising the force constants and leaving out the imaginary modes
+({nim} on a mesh of {mesh}, the lowest at {fmin}THz):
+    https://mdr.nims.go.jp/datasets/5b9a8d57-0582-41cf-8eab-46698beb0ff2
+""",
+    'mp' : """\
+The VDOS curves were calculated with Phonopy[1] from the force constants
+of the Materials Project for mp-23879 (VASP and pheasy, PBE, at its relaxed
+cell, three times the cell above, with H off the 3-fold axis), after
+symmetrising them and leaving out the imaginary modes ({nim} on a mesh of
+{mesh}, the lowest at {fmin}THz):
+    https://www.materialsproject.org/materials/mp-23879
+""" }
+variants_end = """\
+The measured entropy [6] implies phonon energies {sd} {hl} than those of
+the curves at 298K, and the mean squared displacements at 293K are
+{mh}Aa^2 (H), {mo}Aa^2 (O) and {mca}Aa^2 (Ca), while neutron
+diffraction [4,5] gives Ueq of about 0.04Aa^2 (H), 0.01Aa^2 (O) and
+0.01Aa^2 (Ca).
+"""
+
 def site_list():
     # (element, x, y, z, uij) of the sites.
     return [ ( lbl, *p, review.symmetrised_uij( u, p, cell, hall ) )
@@ -139,14 +173,37 @@ def text():
             mh = m['H'], mo = m['O'], mca = m['Ca'], dh = d['H'],
             do = d['O'], dca = d['Ca'] )
 
+def variant_curves( key ):
+    return review.ncmat_curves( matutils.subdir( 'output' )
+                                / f'vdos_{key}.txt', fractions )
+
+def variant_text( key ):
+    # The header of the data file with the curves of output/vdos_<key>.txt.
+    t = text()
+    c = variant_curves( key )
+    m = review.msd( review.with_curves( composer( '' ), c ) )
+    p = review.phonopy_results( key )
+    vdos = ( variants[key] + '\n' + variants_end ).format(
+        nim = p['n_imaginary'], mesh = 'x'.join( str( n )
+                                                for n in p['mesh'] ),
+        fmin = f'{p["min_frequency_THz"]:.2f}',
+        sd = f'{abs( softening( c ) ):.1%}',
+        hl = 'higher' if softening( c ) > 0 else 'lower',
+        mh = m['H'], mo = m['O'], mca = m['Ca'] )
+    start = t.index( 'The VDOS curves were calculated' )
+    refs = t.index( 'References:' )
+    # (without the references to OCLIMAX, and to phonondb but for its
+    # P-3m1 entry)
+    cut = t.index( ' [3]:' if key == 'phonondb' else ' [2]:' )
+    end = t.index( ' [4]:' )
+    return t[:start] + vdos + '\n' + t[refs:cut] + t[end:]
+
 def main():
     matutils.write_ncmat( review.with_curves( composer( text() ), old() ),
                           fn )
     for key in ( 'phonondb', 'c2', 'mp' ):
         matutils.write_ncmat( review.with_curves( composer(
-            f'Comparison only: VDOS curves of output/vdos_{key}.txt.' ),
-                                                  review.ncmat_curves(
-            matutils.subdir( 'output' ) / f'vdos_{key}.txt', fractions ) ),
+            variant_text( key ) ), variant_curves( key ) ),
                               fn.replace( '.ncmat', f'_{key}.ncmat' ),
                               where = 'output' )
 
