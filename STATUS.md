@@ -138,6 +138,12 @@ the file is, and by the effect of anisotropic `uij`):
       sigma_inc 0.050 b (all 1 to 2%, not certain), Dy abs 943 b (Dy-164
       2650 b), Tm abs 105 b. Unsettled: Th b, Ga and Ba absorption, Ho and
       Eu b, Pd b, 157Gd absorption.
+    - La: the free atom total cross section is about 10% below measured
+      totals of La from 0.03 to 3 eV (EXFOR 23613003, 12065004, 11361008:
+      15.6 to 15.8 b at 0.1 eV, NCrystal 14.05 b), so LaBr3 is about 3%
+      low at thermal energies (question in its `open.json`). Ga: the
+      epithermal total of natural Ga is 4 to 5% above NCrystal (EXFOR
+      30756002, 21953008, see GaN).
     - Absorption is not 1/v below a few eV for Cd, Gd, Sm, Eu, Lu, Dy, In,
       Hf, Ir, Rh, Er (and above 0.3 eV Au, Ag, Tm, W, Th, Sr, Kr, Xe):
       stdlib Lu2O3 and Lu2SiO5 (-16% at 5 Aa, x3.5 at 0.1 eV), Dy2O3, HfO2,
