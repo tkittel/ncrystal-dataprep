@@ -24,8 +24,9 @@
 # Writes PbO-alpha_sg129_Litharge.ncmat: structure of Boher et al. (1985,
 # COD 9012701, single crystal X-ray at 295K) with its representative
 # positions, VDOS curves of the earlier file, and shapes of the
-# displacements (uij) from phonondb (scripts/phonons.py). Also output/ with
-# the proposed dynamics: the VDOS curves of phonondb.
+# displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/PbO-alpha_sg129_Litharge_phonondb.ncmat with the proposed dynamics:
+# the VDOS curves of phonondb, a candidate shown on the validation page.
 
 import json
 
@@ -35,6 +36,7 @@ from phonons import cell, sites
 from ncdataprep import compare, matutils, phonons
 
 fn = 'PbO-alpha_sg129_Litharge.ncmat'
+fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
 header = """
 Litharge (alpha-PbO, lead monoxide, tetragonal, SG-129 / P4/nmm)
@@ -183,12 +185,13 @@ def text( dyn ):
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
 
 def main():
-    for dyn, add, where in ( ( dyn_old, with_old_curves, 'results' ),
-                             ( dyn_new, with_phonondb, 'output' ) ):
+    for dyn, add, f, where in ( ( dyn_old, with_old_curves, fn, 'results' ),
+                                ( dyn_new, with_phonondb, fn_phonondb,
+                                  'output' ) ):
         d = dynamics( add( composer( '' ) ) )
         comp = add( composer( text( dyn.format( mpb = d['Pb'], mo = d['O'],
                                                 sd = d['sd'] ) ) ) )
-        matutils.write_ncmat( comp, fn, where = where )
+        matutils.write_ncmat( comp, f, where = where )
 
 if __name__ == '__main__':
     main()

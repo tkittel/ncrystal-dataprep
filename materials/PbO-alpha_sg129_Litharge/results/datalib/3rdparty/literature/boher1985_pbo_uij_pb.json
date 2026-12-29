@@ -1,0 +1,29 @@
+{
+ "id": "boher1985_pbo_uij_pb",
+ "reference": {
+  "authors": ["P.Boher", "P.Garnier", "J.R.Gavarri", "A.W.Hewat"],
+  "title": "Monoxyde quadratique PbO alpha(I): Description de la transition structurale ferroelastique",
+  "publication": "Journal of Solid State Chemistry 57 (1985) 343-350",
+  "year": 1985,
+  "doi": "10.1016/0022-4596(85)90197-5"
+ },
+ "origin": "Anisotropic displacements U11 and U33 of Pb in alpha-PbO (U22 = U11, the others 0 by symmetry), from the refinement of neutron diffraction at 300 K, as given in COD entry 9012697 (without uncertainties), in Cmma with a and b along the diagonals of the tetragonal cell, where U11 = U22 and U12 = U13 = U23 = 0, so that the tensors are the same in P4/nmm.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "Pb",
+   "position": [0.25, 0.25, 0.2356],
+   "component": "U11",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.01874]
+  },
+  {
+   "site": "Pb",
+   "position": [0.25, 0.25, 0.2356],
+   "component": "U33",
+   "temperatures_K": [300.0],
+   "uij_AA2": [0.01798]
+  }
+ ]
+}

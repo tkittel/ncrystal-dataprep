@@ -21,8 +21,8 @@
   too large (Pb 0.0236, O 0.0276 Aa^2, against 0.0185 and 0.0236 from
   neutron diffraction), as NCrystal extrapolates them from 1.5 meV to too
   many modes below 2 meV.
-- **Proposed** (`output/PbO-alpha_sg129_Litharge.ncmat`, a decision for
-  the maintainer): the curves of the current phonondb, not scaled. Nearly
+- **Proposed** (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, a
+  decision for the maintainer): the curves of the current phonondb, not scaled. Nearly
   the same curves above 2 meV, msd Pb 0.0178, O 0.0208 Aa^2, and entropy
   closer to JANAF (2.6% instead of 5.5% in phonon energy at 298K).
 
@@ -131,13 +131,20 @@ and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
-Delivered to ncrystal-datalib (`results/datalib/`): the JANAF heat
-capacity (up to 700K) and the phonondb VDOS curves.
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`): plots of the heat capacity (100 to 300K: from 200K Cp
+exceeds Cv of both candidates by more than they differ) and entropy (to
+762K) against NIST-JANAF O-005, of the msd (Ueq) and uij of Pb and O
+against the neutron refinement of Boher et al. 1985 at 300K (COD 9012697,
+no uncertainties in the CIF, the X-ray Uiso at 295K on request), and of
+the phonon spectra, with the phonondb variant as an extra data file, and
+the summary of `results/summary.md`. No heat capacities below 100K and no
+measured phonon spectra are in `input/`, so they are not shown.
 
 ## Open issues
 
 - Decision: replace the VDOS curves by those of the current phonondb
-  (`output/`).
+  (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`).
 - The full text of Boher et al. 1985 was not read:
   the temperature series of displacements and the low temperature phase.
 

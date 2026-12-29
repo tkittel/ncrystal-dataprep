@@ -1,0 +1,20 @@
+{
+ "id": "janaf_o005_pbo",
+ "reference": {
+  "authors": ["M.W.Chase"],
+  "title": "NIST-JANAF Thermochemical Tables, Fourth Edition, table O-005 (lead oxide, red)",
+  "publication": "Journal of Physical and Chemical Reference Data, Monograph 9 (1998)",
+  "year": 1998,
+  "doi": "10.18434/T42S31"
+ },
+ "origin": "Heat capacity Cp of red PbO (litharge, alpha-PbO) per mol of PbO, from 100 to 762 K (the transition to beta-PbO), from table O-005 of NIST-JANAF. An evaluation of calorimetry, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [100.0, 200.0, 298.15, 300.0, 400.0, 500.0, 600.0, 700.0, 762.0],
+   "cp_J_per_K_mol": [26.87, 40.476, 45.773, 45.866, 50.375, 53.43, 55.396, 56.651, 57.43]
+  }
+ ]
+}

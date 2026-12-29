@@ -1,0 +1,19 @@
+{
+ "id": "boher1985_pbo_xray_pb",
+ "reference": {
+  "authors": ["P.Boher", "P.Garnier", "J.R.Gavarri", "A.W.Hewat"],
+  "title": "Monoxyde quadratique PbO alpha(I): Description de la transition structurale ferroelastique",
+  "publication": "Journal of Solid State Chemistry 57 (1985) 343-350",
+  "year": 1985,
+  "doi": "10.1016/0022-4596(85)90197-5"
+ },
+ "origin": "Mean squared displacement (Uiso) of Pb in alpha-PbO, from the refinement of X-ray diffraction on a single crystal at 295 K, as given in COD entry 9012701 (without uncertainties).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.0152]
+  }
+ ]
+}

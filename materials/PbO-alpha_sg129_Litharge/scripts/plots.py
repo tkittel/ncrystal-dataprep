@@ -25,23 +25,22 @@
 # without uij), Pb-O distances, VDOS curves (of the file and of phonondb),
 # heat capacity and entropy against NIST-JANAF, msd against the measured
 # displacements, and total cross sections of the old, new and proposed
-# file. Also a check of the uij
-# orientation with independent structure factors, and the validation data
-# for ncrystal-datalib.
+# file. Also a check of the uij orientation with independent structure
+# factors, and the files for ncrystal-datalib: validation plots, the data of
+# NIST-JANAF and Boher et al. 1985, and the phonondb variant.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn
+from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
 
 name = 'alpha-PbO'
-mpid = 19921
-uuid = 'f4723f6f-8050-49d9-909c-68196ed68b1b'
 janaf_table = 'O-005'
+ttrans = 762
 elements = ( 'Pb', 'O' )
 hall = 408
 cifs = ( ( 'COD 9012701 (Boher 1985, X-ray)', 'cod_9012701.cif' ),
@@ -65,13 +64,13 @@ def files():
     out = matutils.subdir( 'output' )
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
-             ( 'proposed (phonondb)', out / fn ) )
+             ( 'proposed (phonondb)', out / fn_phonondb ) )
 
 def dyn():
     # (label, file) of the VDOS curves compared in the msd and thermo plots.
     out = matutils.subdir( 'output' )
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
-             ( NEW, out / fn ) )
+             ( NEW, out / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -267,16 +266,6 @@ def summary():
                ', msd per axis ' + ' '.join(
                    f'{v["U"]:.5f} {v["name"]}' for v in s['axes'] ) )
 
-def export_vdos():
-    E, ph = read_curves( 'phonondb' )
-    compare.export_vdos( fn, [ {
-        'label' : 'phonondb (PBEsol)', 'element' : e,
-        'origin' : ( f'phonondb of A. Togo (PBEsol, CC BY 4.0), entry '
-                     f'mp-{mpid}, https://mdr.nims.go.jp/datasets/{uuid}, '
-                     'partial DOS with phonopy in ncrystal-dataprep '
-                     f'(materials/{fn.removesuffix( ".ncmat" )})' ),
-        'energy_eV' : E, 'density' : ph[e] } for e in elements ] )
-
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 700 )
     dev = compare.plot_thermo( dyn(), T, cp / 2, S / 2,
@@ -287,11 +276,274 @@ def plot_thermo():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 700 ) ) )
 
-def export():
-    # Validation data for ncrystal-datalib (proposals/ of this repository).
-    compare.export_janaf( janaf_table, natoms = 2, formula = 'PbO',
-                          tmax = 700 )
-    export_vdos()
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
+def tensor( u ):
+    return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                       [ u[4], u[5], u[2] ] ] )
+
+def boher_neutron():
+    # {element: (uij, Ueq)} of the neutron refinement of Boher et al. 1985 at
+    # 300K (COD 9012697, in Cmma with a and b along the diagonals of the
+    # tetragonal cell). With U11 = U22 and U12 = U13 = U23 = 0 (checked) the
+    # tensors are the same in P4/nmm. Checked to be positive definite.
+    lines = ( matutils.subdir( 'input' ) / 'cod_9012697.cif'
+              ).read_text().splitlines()
+    i = lines.index( '_atom_site_aniso_label' )
+    cols = []
+    while lines[i].startswith( '_' ):
+        cols.append( lines[i].removeprefix( '_atom_site_aniso_' ) )
+        i += 1
+    out = {}
+    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
+        v = dict( zip( cols, lines[i].split(), strict = True ) )
+        u = [ float( v[f'U_{c}'] ) for c in ( '11', '22', '33', '12', '13',
+                                               '23' ) ]
+        assert u[0] == u[1] and u[3:] == [ 0, 0, 0 ]
+        assert np.linalg.eigvalsh( tensor( u ) ).min() > 0
+        out[v['label']] = ( u, sum( u[:3] ) / 3 )
+        i += 1
+    return out
+
+def file_uij( f, el, t ):
+    # The uij of the site of element el as NCrystal makes them at
+    # temperature t: the shape of the file scaled to the msd of the element
+    # (Ueq = msd, tetragonal cell).
+    u = next( s[4] for s in produce.site_list() if s[0] == el )
+    return np.asarray( u ) * msd_at( f, t )[el] / ( sum( u[:3] ) / 3 )
+
+def thermo_numbers():
+    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
+    # (dlnE, positive where the measured entropy is lower), per data file,
+    # at the temperatures of NIST-JANAF (per mol of atoms).
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = ttrans )
+    return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
+                          ( compare.entropy_file( f, T ) - S / 2 )
+                          / ( 3 * compare.R ) )
+                        for _, f in files()[1:] ]
+
+def validation():
+    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 700 ) }
+    # Cp exceeds the harmonic Cv of both data files by more than they
+    # differ from t0 on: the heat capacity plot ends there, but not below
+    # 300 K (to show room temperature).
+    t0 = next( t for t, x, y in zip( T, c, cpd, strict = True )
+               if min( -x, -y ) > abs( x - y ) )
+    xmax = max( t0, 300 )
+    f, fpd = ( f for _, f in files()[1:] )
+    h = boher_neutron()
+    tm = measured[1][1]
+    m, mpd = msd_at( f, tm ), msd_at( fpd, tm )
+    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    reason = (
+        'VDOS from the later version of the PBEsol phonon calculation of'
+        ' phonondb (mp-19921) from which the curves of'
+        f' {fn} were made. Above 2 meV the curves are nearly the same, but'
+        f' those of {fn} start at 1.5 meV, and NCrystal extends them as E^2'
+        ' below, with more modes. Its mean squared displacements at'
+        f' {tm} K, {mpd["Pb"]:.4f} (Pb) and {mpd["O"]:.4f} Aa^2 (O), are'
+        f' {rel( mpd["Pb"], h["Pb"][1] )} and {rel( mpd["O"], h["O"][1] )}'
+        ' from the Ueq measured with neutrons by Boher et al. 1985'
+        f' ({fn}: {rel( m["Pb"], h["Pb"][1] )} and'
+        f' {rel( m["O"], h["O"][1] )}). The entropy of NIST-JANAF implies'
+        f' phonon energies {pct( spd[at[298.15]] )} above its own at 298.15'
+        f' K ({fn}: {pct( s[at[298.15]] )}).' )
+    cp_comment = (
+        'NIST-JANAF table O-005 (red PbO, an evaluation of calorimetry). The'
+        f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
+        f' {spct( c[at[200]] )} and {spct( c[at[298.15]] )} from Cp at 100,'
+        ' 200 and 298.15 K, that of phonondb'
+        f' {spct( cpd[at[100]] )}, {spct( cpd[at[200]] )} and'
+        f' {spct( cpd[at[298.15]] )}. From {t0:g} K Cp exceeds the'
+        ' harmonic Cv of both by more than they differ (by thermal'
+        f' expansion and anharmonicity, {pct( c[at[500]] )} at 500 K), so'
+        f' the plot ends at {xmax:g} K, just above room temperature. No'
+        ' heat capacities of alpha-PbO'
+        ' below 100 K are among the data used.' )
+    s_comment = (
+        'NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy'
+        f' implies phonon energies {spct( s[at[100]] )},'
+        f' {spct( s[at[298.15]] )} and {spct( s[at[700]] )} from those of'
+        f' {fn} at 100, 298.15 and 700 K, and {spct( spd[at[100]] )},'
+        f' {spct( spd[at[298.15]] )} and {spct( spd[at[700]] )} from those'
+        ' of phonondb.' )
+    xr = measured[0][2]
+    msd_comment = { el : (
+        f'Ueq of {el} from the anisotropic displacements of Boher et al.'
+        f' 1985 (neutron diffraction at {tm} K, uncertainties not in the'
+        f' CIF): {h[el][1]:.4f} Aa^2. {fn} gives {m[el]:.4f} Aa^2 at'
+        f' {tm} K ({rel( m[el], h[el][1] )}), phonondb {mpd[el]:.4f} Aa^2'
+        f' ({rel( mpd[el], h[el][1] )}). Shown on request: Uiso of the X-ray'
+        ' refinement of a single crystal at 295 K in the same work,'
+        f' {xr[el]:.4f} Aa^2'
+        + ( ', less reliable for O next to Pb.' if el == 'O' else '.' ) )
+        for el in elements }
+    def uij_comment( el ):
+        u, uf = h[el][0], file_uij( f, el, tm )
+        an = lambda x: matutils.anisotropy( # noqa: E731
+            np.linalg.eigvalsh( tensor( x ) ) )
+        return ( f'Boher et al. 1985 (neutron diffraction at {tm} K,'
+                 ' uncertainties not in the CIF). The curves have the shape'
+                 f' of the uij of {el} in {fn}, scaled to the mean squared'
+                 ' displacement of its phonon spectrum. At'
+                 f' {tm} K they give U11 and U33 of {uf[0]:.4f} and'
+                 f' {uf[2]:.4f} Aa^2, measured {u[0]:.4f} and {u[2]:.4f}'
+                 ' Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy'
+                 ' (largest minus smallest principal value, over their mean)'
+                 f' is {an( uf ):.2f} in the curves and {an( u ):.2f}'
+                 ' measured.' )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment[el] )}
+xmin = 5
+xmax = {ttrans:g}
+
+[[plot.data]]
+literature = "boher1985_pbo_neutron_{el.lower()}"
+element = "{el}"
+
+[[plot.data]]
+literature = "boher1985_pbo_xray_{el.lower()}"
+element = "{el}"
+extra = true
+
+''' for el in elements )
+    plots_uij = ''.join( f'''\
+[[plot]]
+kind = "uij"
+title = "anisotropic displacements of {el}"
+cfg = [""]
+comment = {q( uij_comment( el ) )}
+xmin = 5
+xmax = {ttrans:g}
+
+[[plot.data]]
+literature = "boher1985_pbo_uij_{el.lower()}"
+
+''' for el in elements )
+    return f'''\
+# Validation of {fn} against the heat capacity and
+# entropy of NIST-JANAF and the displacements of Pb and O from neutron
+# diffraction.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb (PBEsol)"
+reason = {q( reason )}
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = {xmax:g}
+
+[[plot.data]]
+literature = "janaf_o005_pbo"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = {ttrans:g}
+
+[[plot.data]]
+literature = "janaf_o005_pbo_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+{plots_msd}{plots_uij}[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = {q( 'No measured phonon spectrum of alpha-PbO is among the'
+                     ' data used.' )}
+'''
+
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+def datalib():
+    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
+    # and Boher et al. 1985, and the data file with the phonon spectra of
+    # phonondb.
+    compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_phonondb )
+    jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
+                ' Edition, table O-005 (lead oxide, red)', 'Journal of'
+                ' Physical and Chemical Reference Data, Monograph 9 (1998)',
+                1998, '10.18434/T42S31' )
+    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = ttrans )
+    origin = ( ' of red PbO (litharge, alpha-PbO) per mol of PbO, from 100'
+               f' to {T[-1]:g} K (the transition to beta-PbO), from table'
+               ' O-005 of NIST-JANAF. An evaluation of calorimetry, so shown'
+               ' as calculated.' )
+    compare.export_literature(
+        'janaf_o005_pbo', jref, 'Heat capacity Cp' + origin,
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : cp.tolist() } ],
+        calculated = True )
+    compare.export_literature(
+        'janaf_o005_pbo_entropy', jref, 'Entropy' + origin, 'entropy',
+        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
+        calculated = True )
+    bref = ref( [ 'P.Boher', 'P.Garnier', 'J.R.Gavarri', 'A.W.Hewat' ],
+                'Monoxyde quadratique PbO alpha(I): Description de la'
+                ' transition structurale ferroelastique', 'Journal of Solid'
+                ' State Chemistry 57 (1985) 343-350', 1985,
+                '10.1016/0022-4596(85)90197-5' )
+    tm = measured[1][1]
+    how = ( f' from the refinement of neutron diffraction at {tm} K, as given'
+            ' in COD entry 9012697 (without uncertainties), in Cmma with a'
+            ' and b along the diagonals of the tetragonal cell, where U11 ='
+            ' U22 and U12 = U13 = U23 = 0, so that the tensors are the same'
+            ' in P4/nmm.' )
+    pos = { s[0] : [ round( x % 1, 4 ) for x in s[1:4] ]
+            for s in produce.site_list() }
+    for el, ( u, ueq ) in boher_neutron().items():
+        e = el.lower()
+        compare.export_literature(
+            f'boher1985_pbo_neutron_{e}', bref, 'Mean squared displacement'
+            f' (Ueq, the mean of U11, U22 and U33) of {el} in alpha-PbO'
+            + how, 'msd', [ { 'temperatures_K' : [ float( tm ) ],
+                              'msd_AA2' : [ round( ueq, 5 ) ] } ] )
+        compare.export_literature(
+            f'boher1985_pbo_uij_{e}', bref, 'Anisotropic displacements U11'
+            f' and U33 of {el} in alpha-PbO (U22 = U11, the others 0 by'
+            ' symmetry),' + how, 'uij',
+            [ { 'site' : el, 'position' : pos[el], 'component' : k,
+                'temperatures_K' : [ float( tm ) ], 'uij_AA2' : [ x ] }
+              for k, x in ( ( 'U11', u[0] ), ( 'U33', u[2] ) ) ] )
+    tx, ux = measured[0][1:]
+    for el in elements:
+        compare.export_literature(
+            f'boher1985_pbo_xray_{el.lower()}', bref, 'Mean squared'
+            f' displacement (Uiso) of {el} in alpha-PbO, from the refinement'
+            f' of X-ray diffraction on a single crystal at {tx} K, as given'
+            ' in COD entry 9012701 (without uncertainties).', 'msd',
+            [ { 'temperatures_K' : [ float( tx ) ],
+                'msd_AA2' : [ ux[el] ] } ] )
 
 def main():
     plt = plots.plt()
@@ -303,7 +555,7 @@ def main():
     plot_thermo()
     plot_msd( plt )
     plot_xs( plt )
-    export()
+    datalib()
     summary()
 
 if __name__ == '__main__':
