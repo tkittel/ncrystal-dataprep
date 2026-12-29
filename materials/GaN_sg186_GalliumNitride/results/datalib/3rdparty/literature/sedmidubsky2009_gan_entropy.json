@@ -1,0 +1,19 @@
+{
+ "id": "sedmidubsky2009_gan_entropy",
+ "reference": {
+  "authors": ["D.Sedmidubsky", "J.Leitner", "P.Svoboda", "Z.Sofer", "J.Machacek"],
+  "title": "Heat capacity and phonon spectra of AIIIN: experiment and calculation",
+  "publication": "Journal of Thermal Analysis and Calorimetry 95 (2009) 403-407",
+  "year": 2009,
+  "doi": "10.1007/s10973-008-9246-1"
+ },
+ "origin": "Entropy of crystalline GaN at 298.15 K per mol of GaN, Table 1 of the publication, obtained by the authors by integration of their heat capacity measured from 2 to 320 K by relaxation calorimetry (PPMS) on a sintered powder sample of 99.99% purity (accuracy of the heat capacity claimed not to exceed 3%). No uncertainty of the entropy is given.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [32.67]
+  }
+ ]
+}

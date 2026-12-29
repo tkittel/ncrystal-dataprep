@@ -1,0 +1,93 @@
+summary = """
+Gallium nitride with the wurtzite structure, which decomposes into Ga and N2 at about 1170K at 1 bar of nitrogen. The cell (a=3.190Aa, c=5.189Aa) and the N position (u=0.377) were measured by single crystal X-ray diffraction (Schulz and Thiemann 1977). The VDOS curves were calculated with phonopy from phonondb mp-804 (PBEsol, with the LO-TO splitting), in which the displacements of both sites are nearly isotropic.
+
+The calculated phonon frequencies are on average 2.2% below those measured by Raman and inelastic X-ray scattering (Ruf et al. 2001) under 50meV and 2.5% below at higher energies, and the sound velocities 1 to 11% below those from the elastic constants of Polian et al. (1996). The entropy at 298.15K is 0.8% higher than that of Sedmidubsky et al. (2009). At 293K the msd of Ga agrees within 1.1% with the X-ray value of Xiong and Moss (1997), corrected for thermal diffuse scattering, and that of N is 7.4% below it. No measured total cross sections of GaN were found.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of GaN_sg186_GalliumNitride.ncmat against the entropy
+# from calorimetry, the displacements of Ga and N from X-ray
+# diffraction, and the phonon frequencies from inelastic X-ray, Raman
+# and Brillouin scattering.
+
+[[datafile]]
+file = "GaN_sg186_GalliumNitride_mp.ncmat"
+label = "Materials Project (PBE)"
+reason = "VDOS from the phonon calculation of mp-804 by the Materials Project (PBE, force constants fitted with pheasy, without Born charges, so without the LO-TO splitting). Against the frequencies of Ruf et al. 2001 below 50 meV it is -2.4% on average (the data file -2.2%), above -0.5% without the two LO modes at Gamma (-2.5% with them). Its sound velocities differ from those of the elastic constants of Polian et al. 1996 by -5.0%, -7.4%, -12.3%, +2.9%, -12.5% (data file -5.9%, -10.5%, -6.9%, -0.8%, -7.7%), in the order of the phonon dispersion plot. Its entropy at 298.15 K is +0.3% from that of Sedmidubsky et al. 2009 (data file +0.8%), its mean squared displacements at 293 K 0.00345 (Ga) and 0.00396 Aa^2 (N)."
+extra = true
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy at 298.15 K from the heat capacity of Sedmidubsky et al. 2009, measured from 2 to 320 K by relaxation calorimetry on a sintered powder sample (accuracy claimed not to exceed 3%), integrated by the authors (Table 1 of the publication, no uncertainty given): 32.67 J/(K mol GaN). The data file gives 32.92 J/(K mol GaN) (+0.8%). The measured heat capacities of GaN below room temperature are published in figures only. In those of Kremer et al. 2005 the maximum of Cp/T^3 lies 1.5 K above that of their ab initio calculation, which is at about 40 K. The data file has it at 40.8 K. Its Debye temperature for T -> 0 is 595 K, while the elastic constants of Polian et al. 1996 give 652 K."
+xmin = 5
+xmax = 400
+
+[[plot.data]]
+literature = "sedmidubsky2009_gan_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Ga"
+cfg = [""]
+comment = "Ueq of Ga from the U11 and U33 of Schulz and Thiemann 1977 (X-ray diffraction on a single crystal, temperature not stated, taken as 293 K, Table 2 of the publication, absorption corrected (mu = 305 /cm), no correction for thermal diffuse scattering): 0.00437(15) Aa^2, from U11 0.0052 and U33 0.0027 Aa^2 (their isotropic refinement, with a higher R value, gives U = 0.0043 Aa^2). Xiong and Moss 1997 (X-ray diffraction on a film, corrected for thermal diffuse scattering, temperature not given in the abstract, taken as 293 K) give B11 0.28 and B33 0.26 Aa^2, so Beq/(8 pi^2) = 0.00346 Aa^2. At 293 K the data file gives 0.00349 Aa^2 (-20% from Schulz and Thiemann, +1% from Xiong and Moss). In the phonon calculation of phonondb the displacements of both sites are nearly isotropic (U33/U11 of 1.02), while U33/U11 is 0.52 in Schulz and Thiemann and 0.93 in Xiong and Moss."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "schulz1977_gan_ga"
+element = "Ga"
+
+[[plot.data]]
+literature = "xiong1997_gan_ga"
+element = "Ga"
+
+[[plot]]
+kind = "msd"
+title = "displacements of N"
+cfg = [""]
+comment = "Ueq of N from the U11 and U33 of Schulz and Thiemann 1977 (X-ray diffraction on a single crystal, temperature not stated, taken as 293 K, Table 2 of the publication, absorption corrected (mu = 305 /cm), no correction for thermal diffuse scattering): 0.00547(61) Aa^2, from U11 0.0070 and U33 0.0024 Aa^2 (their isotropic refinement, with a higher R value, gives U = 0.0051 Aa^2). Xiong and Moss 1997 (X-ray diffraction on a film, corrected for thermal diffuse scattering, temperature not given in the abstract, taken as 293 K) give B11 0.38 and B33 0.26 Aa^2, so Beq/(8 pi^2) = 0.00431 Aa^2. At 293 K the data file gives 0.00398 Aa^2 (-27% from Schulz and Thiemann, -8% from Xiong and Moss). In the phonon calculation of phonondb the displacements of both sites are nearly isotropic (U33/U11 of 0.99), while U33/U11 is 0.34 in Schulz and Thiemann and 0.68 in Xiong and Moss."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "schulz1977_gan_n"
+element = "N"
+
+[[plot.data]]
+literature = "xiong1997_gan_n"
+element = "N"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
+direction_vectors = { "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }
+comment = "Phonon frequencies of Ruf et al. 2001: inelastic X-ray scattering on a single crystal at 300 K (modes at the zone boundary, and at Gamma the two silent B1 modes and A1(LO), the higher B1 and A1(LO) extrapolated from small wave vectors), and Raman scattering at 10 K at Gamma (Zhang et al. 1997, Table I of the publication). Sound velocities from the elastic constants of Polian et al. 1996 (Brillouin scattering on a single crystal: c11, c33, c44, c66 of 390, 398, 105 and 123 GPa, errors of 10 to 20 GPa estimated from the spread of the data). The branches of phonondb (the calculation of the data file) are -2.2% from the measured frequencies below 50 meV on average and -2.5% above (rms 3.1%), with the LO modes at Gamma -5.1%, -4.8% (E1(LO), A1(LO)). Their sound velocities differ by -5.9%, -10.5%, -6.9%, -0.8%, -7.7% (LA, TA polarised in the basal plane and TA polarised along c along Gamma-M, LA and TA along Gamma-A). xi is along (xi,0,0), (xi,xi,0) and (0,0,xi) in reciprocal lattice units: M at xi = 0.5, K at 1/3, A at 0.5."
+
+[[plot.data]]
+literature = "ruf2001_gan_phonons"
+
+[[plot.data]]
+literature = "polian1996_gan_sound"
+
+[[plot.data]]
+literature = "togo_phonondb_mp804_gan"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.12 THz, and the curves were checked by eye."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "materialsproject_mp804_gan_phonons"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.12 THz, and the curves were checked by eye."
+vdos_of_datafile = "GaN_sg186_GalliumNitride_mp.ncmat"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectra"
+cfg = [""]
+no_data_reason = "The measured phonon spectra of GaN (inelastic neutron scattering on powder) are published in figures only."

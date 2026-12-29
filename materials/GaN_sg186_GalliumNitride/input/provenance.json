@@ -1,0 +1,131 @@
+{
+ "GaN_sg186_GalliumNitride.ncmat": {
+  "licence_stated_at": "https://github.com/mctools/ncrystal",
+  "origin": "NCrystal standard data library, before the changes made here",
+  "retrieved": "2026-12-29",
+  "terms": "Apache-2.0",
+  "url": "https://github.com/mctools/ncrystal"
+ },
+ "cod_1010168.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Juza and Hahn 1938, positions not refined",
+  "origin": "Crystallography Open Database entry 1010168",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1010168.html"
+ },
+ "cod_1535443.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Miwa and Fukumoto 1993, LDA",
+  "origin": "Crystallography Open Database entry 1535443",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/1535443.html"
+ },
+ "cod_7234259.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Cai et al. 2015, X-ray, thin film",
+  "origin": "Crystallography Open Database entry 7234259",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/7234259.html"
+ },
+ "cod_9008868.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Wyckoff 1963",
+  "origin": "Crystallography Open Database entry 9008868",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9008868.html"
+ },
+ "cod_9011658.cif": {
+  "licence_stated_at": "https://www.crystallography.net/cod/",
+  "note": "Xu and Ching 1993, cell of Schulz and Thiemann 1977 with the ideal u=0.375, cited by the old file",
+  "origin": "Crystallography Open Database entry 9011658",
+  "retrieved": "2026-12-29",
+  "terms": "CC0-1.0",
+  "url": "https://www.crystallography.net/cod/9011658.html"
+ },
+ "exfor_13728002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "elemental Ga and N2 gas, epithermal",
+  "origin": "EXFOR subentry 13728002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/137/13728.json"
+ },
+ "exfor_21953008.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "elemental Ga and N2 gas, epithermal",
+  "origin": "EXFOR subentry 21953008",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/219/21953.json"
+ },
+ "exfor_30756002.json": {
+  "doi": "10.1016/j.nds.2014.07.065",
+  "licence_stated_at": "https://github.com/IAEA-NDS/exfor_json/blob/main/",
+  "note": "elemental Ga and N2 gas, epithermal",
+  "origin": "EXFOR subentry 30756002",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/307/30756.json"
+ },
+ "mp-804.cif": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT",
+  "origin": "Materials Project entry mp-804",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-804"
+ },
+ "mp-804_force_constants.json.xz": {
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "origin": "Materials Project phonons of mp-804",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-804"
+ },
+ "phonondb_mp-804_phonopy_params.yaml.xz": {
+  "licence_stated_at": "https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a",
+  "origin": "phonondb (A. Togo, PBEsol), entry of Materials Project mp-804",
+  "retrieved": "2026-12-29",
+  "terms": "CC-BY-4.0",
+  "url": "https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a"
+ },
+ "polian1996_table1.csv": {
+  "doi": "10.1063/1.361236",
+  "note": "values transcribed from a table, checked against an independent transcription",
+  "origin": "A. Polian, M. Grimsditch and I. Grzegory, J. Appl. Phys. 79 (1996) 3343",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.361236"
+ },
+ "ruf2001_table1.csv": {
+  "doi": "10.1103/PhysRevLett.86.906",
+  "note": "values transcribed from a table, checked against an independent transcription",
+  "origin": "T. Ruf, J. Serrano, M. Cardona, P. Pavone, M. Pabst, M. Krisch, M. D'Astuto, T. Suski, I. Grzegory and M. Leszczynski, Phys. Rev. Lett. 86 (2001) 906",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevLett.86.906"
+ },
+ "schulz1977_table2.csv": {
+  "doi": "10.1016/0038-1098(77)90959-0",
+  "note": "values transcribed from a table, checked against an independent transcription",
+  "origin": "H. Schulz and K. H. Thiemann, Solid State Commun. 23 (1977) 815",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1016/0038-1098(77)90959-0"
+ },
+ "sedmidubsky2009_table1.csv": {
+  "doi": "10.1007/s10973-008-9246-1",
+  "note": "values transcribed from a table, checked against an independent transcription",
+  "origin": "D. Sedmidubsky, J. Leitner, P. Svoboda, Z. Sofer and J. Machacek, J. Therm. Anal. Calorim. 95 (2009) 403",
+  "retrieved": "2026-12-29",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1007/s10973-008-9246-1"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "xiong1997_gan_n",
+ "reference": {
+  "authors": ["X.Xiong", "S.C.Moss"],
+  "title": "X-ray studies of defects and thermal vibrations in an organometallic vapor phase epitaxy grown GaN thin film",
+  "publication": "Journal of Applied Physics 82 (1997) 2308-2311",
+  "year": 1997,
+  "doi": "10.1063/1.366038"
+ },
+ "origin": "Debye-Waller factor Beq = (2 B11 + B33)/3 of N in GaN from B11 = 0.38 and B33 = 0.26 Aa^2 of the abstract of the publication, from a least-squares refinement of 42 independent X-ray diffraction peaks of a GaN film grown on sapphire, corrected for first-order thermal diffuse scattering. The temperature is not stated in the abstract, taken as room temperature (293 K).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.34]
+  }
+ ]
+}

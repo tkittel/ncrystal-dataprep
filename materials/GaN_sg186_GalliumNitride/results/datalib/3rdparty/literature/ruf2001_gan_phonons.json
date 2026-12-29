@@ -1,0 +1,165 @@
+{
+ "id": "ruf2001_gan_phonons",
+ "reference": {
+  "authors": ["T.Ruf", "J.Serrano", "M.Cardona", "P.Pavone", "M.Pabst", "M.Krisch", "M.D'Astuto", "T.Suski", "I.Grzegory", "M.Leszczynski"],
+  "title": "Phonon dispersion curves in wurtzite-structure GaN determined by inelastic x-ray scattering",
+  "publication": "Physical Review Letters 86 (2001) 906-909",
+  "year": 2001,
+  "doi": "10.1103/PhysRevLett.86.906"
+ },
+ "origin": "Phonon frequencies of GaN of Table I of the publication: inelastic X-ray scattering on a single crystal at 300 K (a = 3.189, c = 5.185 Aa) at the zone boundary points M (xi = 0.5 along (xi,0,0)), K (xi = 1/3 along (xi,xi,0)) and A (xi = 0.5 along (0,0,xi)), and at Gamma the two silent B1 modes and A1(LO) (the higher B1 and A1(LO) extrapolated from small wave vectors along c), and Raman frequencies at Gamma at 10 K from Zhang et al. (Phys. Rev. B 56 (1997) 14399), quoted there. Branch labels as published.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "E1(LO)",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [746.6],
+   "wavenumber_err_invcm": [0.8],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A1(LO)",
+   "temperature_K": 300.0,
+   "xi": [0],
+   "wavenumber_invcm": [729.0],
+   "wavenumber_err_invcm": [2.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A1(LO)",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [739.3],
+   "wavenumber_err_invcm": [0.4],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1",
+   "temperature_K": 300.0,
+   "xi": [0],
+   "wavenumber_invcm": [692.0],
+   "wavenumber_err_invcm": [2.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "E2",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [569.2],
+   "wavenumber_err_invcm": [0.2],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma",
+   "branch": "E1(TO)",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [560.0],
+   "wavenumber_err_invcm": [0.2],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A1(TO)",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [533.5],
+   "wavenumber_err_invcm": [0.2],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1",
+   "temperature_K": 300.0,
+   "xi": [0],
+   "wavenumber_invcm": [329.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "E2",
+   "temperature_K": 10.0,
+   "xi": [0],
+   "wavenumber_invcm": [144.2],
+   "wavenumber_err_invcm": [0.5],
+   "method": "Raman"
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "BZE LO",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [711.0],
+   "wavenumber_err_invcm": [2.0]
+  },
+  {
+   "direction": "Gamma-A",
+   "branch": "BZE LA",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [231.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "BZE A1(TO)",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [576.0],
+   "wavenumber_err_invcm": [2.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "BZE E2",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [238.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "BZE E2",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [193.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "BZE TAz",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [184.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma-M",
+   "branch": "BZE TAx",
+   "temperature_K": 300.0,
+   "xi": [0.5],
+   "wavenumber_invcm": [137.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "direction": "Gamma-K",
+   "branch": "A1(TO)-like",
+   "temperature_K": 300.0,
+   "xi": [0.3333],
+   "wavenumber_invcm": [614.0],
+   "wavenumber_err_invcm": [2.0]
+  },
+  {
+   "direction": "Gamma-K",
+   "branch": "TA-like",
+   "temperature_K": 300.0,
+   "xi": [0.3333],
+   "wavenumber_invcm": [215.0],
+   "wavenumber_err_invcm": [1.0]
+  }
+ ]
+}

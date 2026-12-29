@@ -1,0 +1,20 @@
+{
+ "id": "schulz1977_gan_n",
+ "reference": {
+  "authors": ["H.Schulz", "K.H.Thiemann"],
+  "title": "Crystal structure refinement of AlN and GaN",
+  "publication": "Solid State Communications 23 (1977) 815-819",
+  "year": 1977,
+  "doi": "10.1016/0038-1098(77)90959-0"
+ },
+ "origin": "Mean squared displacement (Ueq = (2 U11 + U33)/3) of N in GaN from the anisotropic displacements of Table 2 of the publication (printed times 100), refined from X-ray diffraction on a single crystal (scattering factors of neutral atoms, absorption corrected, isotropic extinction refined, no correction for thermal diffuse scattering, R = 0.026), with the esd of U11 and U33 combined. The temperature is not stated, taken as room temperature (293 K).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00547],
+   "msd_err_AA2": [0.00061]
+  }
+ ]
+}

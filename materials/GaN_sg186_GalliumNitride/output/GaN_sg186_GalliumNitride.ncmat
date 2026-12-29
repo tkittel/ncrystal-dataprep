@@ -1,0 +1,97 @@
+NCMAT v8
+#
+# Gallium nitride (GaN, hexagonal, SG-186 / P6_3mc)
+#
+# Under usual conditions this phase exists from 0 to about 1170K, where it
+# decomposes into Ga and N2 at a nitrogen pressure of 1 bar (Karpinski et
+# al., Journal of Crystal Growth 66 (1984) 1).
+#
+# Wurtzite structure, with the cell and N position measured by:
+#
+#    "Crystal structure refinement of AlN and GaN"
+#    Schulz, H. and Thiemann, K. H. [Solid State Communications 23, 1977]
+#    DOI: https://dx.doi.org/10.1016/0038-1098(77)90959-0
+#
+# Single crystal X-ray diffraction: a=3.190Aa, c=5.189Aa and N at u=0.377
+# (Ga at z=0). Crystallography Open Database entry 9011658 (Xu and Ching
+# 1993) has the same cell with the ideal u=0.375. The neutron powder
+# diffraction of Nipko et al. (1998) gives u=0.3772 at 297K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011658.html
+#    https://www.crystallography.net/cod/7234259.html
+#    https://www.materialsproject.org/materials/mp-804
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-804 (with Born charges, so with the LO-TO splitting) in
+# phonondb [2], made at its relaxed cell (a=3.1808Aa, c=5.1826Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for GaN (mp-804):
+#     https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a
+#
+# The displacements of both sites are nearly isotropic (largest and smallest
+# msd differ by 2% for Ga and 1% for N in the phonondb calculation of
+# mp-804), so they have no uij.
+#
+@CELL
+  lengths 3.19 !! 5.189
+  angles 90 90 120
+@SPACEGROUP
+  186
+@ATOMSITES
+  Ga 1/3 2/3 0
+  N 1/3 2/3 .377
+@DYNINFO
+  element Ga
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.089
+  vdos_density .0022727 .003421 .0049241 .0068646 .0087975 .011508 .013785
+     .017361 .020743 .024681 .028423 .034105 .03896 .0441 .051 .058755 .065174
+     .074793 .085255 .094739 .10645 .12128 .13719 .15361 .17421 .20126 .22862
+     .26514 .31384 .38539 .46475 .52503 .59672 .72238 1 .96813 .86638 .82264
+     .78461 .77454 .77424 .75861 .75214 .7296 .65459 .6074 .58199 .57914 .56711
+     .53179 .50684 .46776 .47798 .47918 .39997 .2913 .15873 .12252 .10505 .12546
+     .12737 .15241 .16053 .19435 .23283 .28589 .32452 .3917 .61401 .86487 .76883
+     .69728 .67714 .66677 .62543 .45092 .32647 .22967 .13319 .029175 .00051511
+     2.94e-07 3.9426e-12 1.1052e-18 6.1491e-27 6.6106e-37 1.352e-48 5.2067e-62
+     3.7502e-77 5.0278e-94 1.2503e-112 5.7478e-133 4.8775e-155 7.6281e-179
+     2.196e-204 1.1619e-231 1.13e-260 2.0186e-291 4.940656e-324 0r7 5.6801e-294
+     3.636e-263 4.2793e-234 9.259e-207 3.6841e-181 2.6995e-157 3.642e-135
+     9.0591e-115 4.1605e-96 3.5322e-79 5.5569e-64 1.6248e-50 8.8637e-39 9.0831e-29
+     1.7661e-20 6.6286e-14 4.9887e-09 8.4548e-06 .00052533 .003394 .0067684
+     .0096844 .012476 .017075 .040087 .065249 .080821 .090485 .10149 .12712 .17315
+     .14753 .11796 .096618 .078912 .069578 .065324 .057027 .04619 .040012 .035112
+     .03173 .029956 .028123 .026454 .023223 .012115 .0068781 .0040403 .0028438
+     .0034105 .0058019 .0098271 .017406 .022005 .021284 .024515 .032316 .041425
+     .047618 .051721 .053795 .051345 .044732 .034766 .019194 .0030107 3.0963e-05 0
+@DYNINFO
+  element N
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.089
+  vdos_density .00028945 .00043452 .00062263 .00086481 .0011026 .0014343
+     .0017057 .0021342 .0025312 .0029856 .0034027 .0040499 .0045695 .0051083
+     .005838 .0066395 .0072502 .0081994 .0091946 .010038 .011074 .012368 .01372
+     .015014 .016625 .018782 .020748 .023432 .02698 .032205 .037613 .040949
+     .044698 .051429 .067507 .063384 .054794 .050307 .046568 .044353 .042723
+     .040633 .038821 .036242 .031697 .028341 .026088 .025216 .023384 .021045
+     .019444 .017114 .016894 .016059 .013682 .011112 .0077124 .007557 .0068945
+     .0078591 .0076587 .0086261 .0085829 .0095973 .010201 .010968 .011179 .011477
+     .012387 .013126 .01094 .0089147 .007443 .0062071 .0048351 .0033337 .0022752
+     .0014861 .00080614 .0001674 2.8907e-06 1.6357e-09 2.1831e-14 6.1064e-21
+     3.3921e-29 3.6424e-39 7.4449e-51 2.8667e-64 2.0652e-79 2.7689e-96 6.8878e-115
+     3.1687e-135 2.6913e-157 4.2128e-181 1.2138e-206 6.4305e-234 6.2598e-263
+     1.1189e-293 0r8 1.8054e-293 1.1563e-262 1.3605e-233 2.9434e-206 1.1716e-180
+     8.5801e-157 1.1582e-134 2.8811e-114 1.3231e-95 1.1237e-78 1.768e-63
+     5.1707e-50 2.8226e-38 2.8936e-28 5.629e-20 2.116e-13 1.5954e-08 2.7172e-05
+     .0017124 .011371 .023634 .03536 .047593 .066903 .15206 .25954 .34679 .41409
+     .49434 .67028 1 .90431 .77267 .66721 .57526 .53672 .53394 .49511 .43011
+     .40393 .37517 .35254 .36683 .39569 .44631 .44756 .2371 .12895 .092608 .076299
+     .079751 .12579 .21544 .38035 .50518 .53078 .60288 .72272 .76884 .59904 .45254
+     .36174 .28063 .20709 .14056 .070086 .010326 .00010316 0

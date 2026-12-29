@@ -1,0 +1,21 @@
+# Ruf, Serrano, Cardona, Pavone, Pabst, Krisch, D'Astuto, Suski, Grzegory
+# and Leszczynski, Phys. Rev. Lett. 86 (2001) 906, Table I (p. 908).
+# Frequencies in cm-1, empty where none is given.
+point,mode,ixs,raman,theory,note
+Gamma,E1(LO),,746.6(8),752.2,
+Gamma,A1(LO),729(2),739.3(4),751.2,d
+Gamma,B1,692(2),,718.9,e
+Gamma,E2,,569.2(2),581.0,
+Gamma,E1(TO),,560.0(2),571.7,
+Gamma,A1(TO),,533.5(2),545.2,
+Gamma,B1,329(1),,338.7,
+Gamma,E2,,144.2(5),144.7,
+A,BZE LO,711(2),,735.2,
+A,BZE LA,231(1),,239.4,
+M,BZE A1(TO),576(2),,601.6,
+M,BZE E2,238(1),,240.7,
+M,BZE E2,193(1),,199.6,
+M,BZE TAz,184(1),,188.3,
+M,BZE TAx,137(1),,140.5,
+K,A1(TO)-like,614(2),,627.0,
+K,TA-like,215(1),,215.7,

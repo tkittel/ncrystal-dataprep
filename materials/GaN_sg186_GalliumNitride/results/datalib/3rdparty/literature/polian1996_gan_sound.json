@@ -1,0 +1,55 @@
+{
+ "id": "polian1996_gan_sound",
+ "reference": {
+  "authors": ["A.Polian", "M.Grimsditch", "I.Grzegory"],
+  "title": "Elastic constants of gallium nitride",
+  "publication": "Journal of Applied Physics 79 (1996) 3343-3344",
+  "year": 1996,
+  "doi": "10.1063/1.361236"
+ },
+ "origin": "Sound velocities of GaN at room temperature (taken as 293 K) from the elastic constants of Table I of the publication (Brillouin scattering on a single crystal: c11 = 390(15), c33 = 398(20), c44 = 105(10) and c66 = 123(10) GPa), as v = sqrt(c/rho) with the density used by the authors, 6.095 g/cm^3, along (xi,0,0) (Gamma-M) and (0,0,xi) (Gamma-A), one series per wave, with the errors of the elastic constants (estimated by the authors from the spread of the data).",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 7999,
+   "velocity_err_m_per_s": 154,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA, polarised in the basal plane",
+   "velocity_m_per_s": 4492,
+   "velocity_err_m_per_s": 183,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA, polarised along c",
+   "velocity_m_per_s": 4151,
+   "velocity_err_m_per_s": 198,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 8081,
+   "velocity_err_m_per_s": 203,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "velocity_m_per_s": 4151,
+   "velocity_err_m_per_s": 198,
+   "method": "elastic constants"
+  }
+ ]
+}

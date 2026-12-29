@@ -1,0 +1,222 @@
+# GaN_sg186_GalliumNitride
+
+## Summary
+
+- **N position corrected**: u=0.377 (single crystal X-ray diffraction of
+  Schulz and Thiemann 1977, whose cell a=3.190, c=5.189 Aa the file
+  already had) instead of the ideal u=0.375 of COD 9011658 (Xu and Ching
+  1993, a DFT paper which took the measured cell with the ideal u). The
+  neutron powder diffraction of Nipko et al. 1998 gives u=0.3772(2) at
+  297K. Bragg cross sections change by 0.2% on average (0.5-6 Aa), the
+  total cross section by up to 0.3% (e.g. -0.27% at 4 Aa and 293K).
+- Header: phase range "0 to about 1170K" (decomposition into Ga and N2 at
+  1 bar of N2, Karpinski et al. 1984, the file said "0 to 1900K"), the
+  structure reference (Schulz and Thiemann instead of Xu and Ching), dead
+  phonondb address replaced by the entry in the NIMS Materials Data
+  Repository, OCLIMAX reference corrected (authors Cheng and
+  Ramirez-Cuesta), tool name dropped, note that the sites are nearly
+  isotropic (no uij). Ga written at z=0 (the file had the same structure
+  shifted by c/2).
+- `results/` keeps the VDOS curves of NCrystal 4.4.6 (phonondb input files
+  of 2015 with OCLIMAX).
+- **Proposed, not applied**: the VDOS of phonondb mp-804 in the NIMS
+  repository (PBEsol, with Born charges), `output/GaN_sg186_GalliumNitride.ncmat`
+  (also as `output/GaN_sg186_GalliumNitride_phonondb.ncmat`). Against the
+  measurements it does better than the curves of NCrystal 4.4.6 at low
+  energies (Debye temperature for T->0 595K instead of 540K, against 652K
+  from the elastic constants, maximum of Cv/T^3 at 40.8K instead of 39.0K,
+  measured about 41.5K) and in entropy (+0.8% instead of +1.5% at
+  298.15K), and matches the TDS-corrected msd of Ga of Xiong and Moss
+  1997 (+1.1%, NCrystal 4.4.6 +7.1%), but its N msd is 7.4% below theirs
+  (NCrystal 4.4.6 -2.6%). The validation page is written for this file.
+- Alternative: the VDOS of the Materials Project force constants (PBE,
+  pheasy, no Born charges), `output/GaN_sg186_GalliumNitride_mp.ncmat`,
+  an extra data file on the validation page.
+- All calculations are 2-3% below the measured phonon frequencies (Ruf et
+  al. 2001) and up to 11% (phonondb) or 13% (Materials Project) below the
+  sound velocities of Polian et al. 1996. No candidate agrees with all
+  measurements.
+- No measured total cross sections of GaN were found in EXFOR.
+
+## Review of the existing file
+
+The file cites Xu and Ching (Phys. Rev. B 48 (1993) 4335, COD 9011658),
+an electronic structure calculation that used the cell measured by Schulz
+and Thiemann with the ideal u=0.375. The measured u is larger:
+
+| Source | T | a [Aa] | c [Aa] | u |
+| --- | --- | --- | --- | --- |
+| COD 9011658 (Xu and Ching 1993, NCrystal 4.4.6) | | 3.190 | 5.189 | 0.375 (ideal) |
+| Schulz and Thiemann 1977 (single crystal X-ray, results/) | room | 3.190(1) | 5.189(1) | 0.377(1) |
+| Nipko et al. 1998 (neutron powder diffraction) | 297K | 3.1872(1) | 5.1818(1) | 0.3772(2) |
+| COD 7234259 (Cai et al. 2015, film) | | 3.1972(12) | 5.207(3) | 0.3776 |
+| Ruf et al. 2001 (IXS sample) | 300K | 3.189 | 5.185 | |
+| COD 1010168 (Juza and Hahn 1938) and 9008868 (Wyckoff 1963) | | 3.180 | 5.166 | 0.375, 0.385 |
+| COD 1535443 (Miwa and Fukumoto 1993, LDA) | | 3.146 | 5.125 | 0.377 |
+| mp-804 (Materials Project, PBE) | | 3.1889 | 5.1924 | 0.3759 |
+| phonondb mp-804 (PBEsol) | | 3.1808 | 5.1826 | 0.3766 |
+
+Schulz and Thiemann is not in COD. Its cell is kept, u corrected to 0.377
+(a quick fix, like the structure fixes of ZnO and BaO). Nipko et al. give
+a and c 0.1% smaller. Interatomic distances Ga-N: 1.946-1.953 Aa with
+u=0.375, 1.949-1.956 Aa with u=0.377. The Ga-N distances printed in Table
+3 of Schulz and Thiemann (1.952(4) and 1.951(1) Aa) correspond to u of
+about 0.3762, within one esd of their u=0.377(1). The neutron value of
+Nipko et al. (0.3772(2)) supports 0.377.
+
+Phase range: Karpinski et al. 1984 report that GaN decomposes at 1 bar of
+N2 at temperatures as low as 900C (1173K). The 1900K of the file is not
+reached without a high nitrogen pressure.
+
+The VDOS paragraph cited the dead phonondb address of 2015 and listed
+Kolesnikov among the OCLIMAX authors (Cheng and Ramirez-Cuesta, J. Chem.
+Theory Comput. 16 (2020) 5212).
+
+## Sources
+
+- COD 9011658, 7234259, 1535443, 1010168, 9008868 (CC0, from the NCrystal
+  mirror of COD), mp-804 structure and pheasy force constants (CC BY 4.0).
+- phonondb mp-804 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
+  https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a
+- Tables typed into `scripts/fetch.py` (in `input/` with provenance):
+  Schulz and Thiemann 1977 Table 2 (u, U of an isotropic refinement, U11
+  and U33 of an anisotropic one, printed times 100, the msd plots use
+  Ueq from U11 and U33), Ruf et al. 2001 Table I (phonon frequencies at
+  Gamma, M, K and A, inelastic X-ray scattering at 300K and Raman at 10K,
+  ab initio values at 0K not used), Polian et al. 1996 Table I (elastic
+  constants from Brillouin scattering, errors estimated from the spread
+  of the data), Sedmidubsky et al. 2009 Table 1 (S(298.15K) from
+  calorimetry from 2 to 320K, no uncertainty printed, Cp accuracy claimed
+  not to exceed 3%). Checked against independent transcriptions.
+- Xiong and Moss 1997, abstract: B11 and B33 of Ga and N of a GaN film
+  on sapphire, refined from 42 X-ray peaks corrected for first-order
+  thermal diffuse scattering (typed into `scripts/plots.py`). The
+  temperature and the uncertainties are not given in the abstract (taken
+  as 293K). Their film has u=0.3730, which they attribute to strain.
+- Kremer et al. 2005 (text): the measured maximum of Cp/T^3 lies 1.5K
+  above that of their calculation at about 40K. Their heat capacities,
+  those of Danilchenko et al. 2006 and Sedmidubsky et al. 2009 below 300K
+  are in figures only, so no heat capacity plot is made. NIST-JANAF has no
+  GaN table.
+- EXFOR search (`ncdataprep exfor`): `'GAN\b|GA-N\b|GALL.*NITR'` (one false
+  hit, 31504002), `'31-GA-CMP'` and `'7-N-CMP'` (none): no total cross
+  section of GaN. The epithermal totals of elemental Ga and of N2 gas
+  (30756002, 21953008, 13728002) are in `input/` for the element data.
+
+## Structure
+
+`scripts/produce.py` writes the cell of Schulz and Thiemann with Ga at
+(1/3,2/3,0) and N at (1/3,2/3,0.377). The structures plot compares it
+with NCrystal 4.4.6 (u=0.375) and the CIF entries: COD 9011658 and mp-804
+differ by 0.2% on average in the Bragg cross section, the film of Cai et
+al. by 1.1% (cell 0.8% larger), the LDA cell of Miwa and Fukumoto by
+5.2%. Listed as compatible: COD 9011658, 7234259 and mp-804.
+
+![Structures](results/plots/structures.svg)
+
+## Dynamics
+
+`scripts/phonons.py` analyses phonondb mp-804 (mesh 29x29x15, VDOS mesh
+67x67x35, no imaginary modes, Born charges) and the Materials Project
+force constants (no Born charges). Both give nearly isotropic
+displacements at 293K (U33/U11 1.02 for Ga and 0.99 for N in phonondb),
+so the file has no uij. The measured U33/U11 are 0.52 (Ga) and 0.34 (N)
+in Schulz and Thiemann (no correction for thermal diffuse scattering,
+mu=305/cm), 0.93 and 0.68 in the TDS-corrected B of Xiong and Moss.
+
+| Candidate | msd 293K Ga, N [Aa^2] | S(298.15K) [J/(K mol GaN)] | Cv/T^3 max | Debye T (T->0) |
+| --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 (phonondb 2015 + OCLIMAX) | 0.00371, 0.00420 | 33.16 (+1.5%) | 39.0K | 540K |
+| proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00350, 0.00399 | 32.92 (+0.8%) | 40.8K | 595K |
+| Materials Project mp-804 (PBE, pheasy) | 0.00345, 0.00397 | 32.78 (+0.3%) | 41.1K | 603K |
+| measured | Ga 0.00346, N 0.00431 (Xiong and Moss), 0.00437(15), 0.00547(61) (Schulz and Thiemann, Ueq) | 32.67 (Sedmidubsky et al., Cp accuracy claimed within 3%) | about 41.5K (Kremer et al.) | 652K (elastic constants of Polian et al.) |
+
+Against Xiong and Moss: NCrystal 4.4.6 Ga +7.1%, N -2.6%, phonondb +1.1%
+and -7.4%, Materials Project -0.3% and -7.9%. Against Schulz and Thiemann
+all candidates are 15-28% below (their U values are large and strongly
+anisotropic, without TDS correction). The curves of NCrystal 4.4.6 have
+more weight below 10 meV (Ga 1.6%, against 1.1% for phonondb), which
+gives the lower Debye temperature and the earlier maximum of Cv/T^3.
+
+Phonon frequencies against Ruf et al. 2001 (17 modes, Raman at Gamma where
+measured, else IXS), and sound velocities against the elastic constants of
+Polian et al. 1996 (LA, TA polarised in the basal plane, TA polarised
+along c along Gamma-M, LA and TA along Gamma-A, from the slopes at
+|q|=0.02/Aa):
+
+| Calculation | below 50 meV | above 50 meV | rms | LO at Gamma (E1, A1) | sound velocities |
+| --- | --- | --- | --- | --- | --- |
+| phonondb | -2.2% | -2.5% | 3.1% | -5.1%, -4.8% | -5.9%, -10.5%, -6.9%, -0.8%, -7.7% |
+| Materials Project | -2.4% | -0.5% (no LO) | 2.5% (no LO) | no LO-TO splitting | -5.0%, -7.4%, -12.3%, +2.9%, -12.5% |
+
+The VDOS curves of NCrystal 4.4.6 come from an earlier version of the
+phonondb calculation, whose force constants are not available, so their
+branches can not be compared. Ruf et al. scaled their own ab initio
+frequencies by 0.97 to match the measurements, while the PBEsol and PBE
+calculations of phonondb and the Materials Project are below them.
+
+![VDOS](results/plots/vdos.svg)
+
+![Mean squared displacements](results/plots/msd.svg)
+
+![Phonon dispersion](results/plots/dispersion.svg)
+
+`scripts/produce.py` writes the proposed file (phonondb, emin 2 meV) to
+`output/GaN_sg186_GalliumNitride.ncmat` and
+`output/GaN_sg186_GalliumNitride_phonondb.ncmat`, and the Materials
+Project variant to `output/GaN_sg186_GalliumNitride_mp.ncmat`.
+
+## Validation
+
+NCrystal 4.4.6, `results/` (u=0.377) and the proposed file at 293.15 and
+20K: the u fix moves Bragg intensities slightly (total -0.19% at 2 Aa,
+-0.27% at 4 Aa at 293.15K), the proposed VDOS lowers the inelastic cross
+section (without Bragg scattering) by up to 5.6% (at 1 Aa, 293.15K):
+
+![Cross sections](results/plots/xs.svg)
+
+Delivered to ncrystal-datalib (`results/datalib/`, written by
+`scripts/plots.py`) for the proposed file as the data file: the entropy
+at 298.15K of Sedmidubsky et al., the msd of Ga and N against Schulz and
+Thiemann and Xiong and Moss, the phonon dispersion (Ruf et al., Polian et
+al., the branches of phonondb and of the Materials Project), and the phonon
+spectra (no measured spectrum in tables), with the Materials Project file
+as an extra data file, and the summary of `results/summary.md`. No total
+cross section plot (no data in EXFOR) and no heat capacity plot (no
+tabulated heat capacities).
+
+## Open issues
+
+- The proposal (u fix applied, phonondb VDOS proposed): see `open.json`.
+- The displacements of N: the calculations are 7-8% below Xiong and Moss
+  and the strong anisotropy of both X-ray studies is not in any
+  calculation. The full paper of Xiong and Moss (temperature,
+  uncertainties) would settle how much weight the N value deserves.
+- Measured heat capacities below 300K exist in figures only (Kremer et
+  al. 2005, vector graphics). An exact extraction of their Fig. 4 would
+  allow a heat capacity plot.
+
+## References
+
+- H. Schulz and K. H. Thiemann, Solid State Commun. 23 (1977) 815,
+  https://doi.org/10.1016/0038-1098(77)90959-0
+- Y.-N. Xu and W. Y. Ching, Phys. Rev. B 48 (1993) 4335,
+  https://doi.org/10.1103/PhysRevB.48.4335
+- J. C. Nipko, C.-K. Loong, C. M. Balkas and R. F. Davis, Appl. Phys.
+  Lett. 73 (1998) 34, https://doi.org/10.1063/1.121714
+- J. Karpinski, J. Jun and S. Porowski, J. Cryst. Growth 66 (1984) 1,
+  https://doi.org/10.1016/0022-0248(84)90070-8
+- T. Ruf et al., Phys. Rev. Lett. 86 (2001) 906,
+  https://doi.org/10.1103/PhysRevLett.86.906
+- A. Polian, M. Grimsditch and I. Grzegory, J. Appl. Phys. 79 (1996)
+  3343, https://doi.org/10.1063/1.361236
+- D. Sedmidubsky et al., J. Therm. Anal. Calorim. 95 (2009) 403,
+  https://doi.org/10.1007/s10973-008-9246-1
+- R. K. Kremer et al., Phys. Rev. B 72 (2005) 075209,
+  https://doi.org/10.1103/PhysRevB.72.075209
+- X. Xiong and S. C. Moss, J. Appl. Phys. 82 (1997) 2308,
+  https://doi.org/10.1063/1.366038
+- A. Togo, phonondb, mp-804,
+  https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a
+- Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
+  5212, https://doi.org/10.1021/acs.jctc.0c00569

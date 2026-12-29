@@ -1,0 +1,8 @@
+stdlib = [ "GaN_sg186_GalliumNitride.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]
+changelog = """GaN_sg186_GalliumNitride.ncmat: N position measured instead of \
+ideal (Schulz and Thiemann 1977: u from 0.375 to 0.377), header updated \
+(phase range 0 to about 1170K instead of 0 to 1900K, structure reference, \
+OCLIMAX authors, phonondb address)."""
+nctest_reason = "measured N position for release 5.0.0"
