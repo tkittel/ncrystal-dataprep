@@ -1,0 +1,100 @@
+NCMAT v8
+#
+# Zirconium dioxide (ZrO2, zirconia, tetragonal, SG-137 / P4_2/nmc)
+#
+# Under usual conditions this phase exists from about 1440-1480K, where
+# monoclinic zirconia turns tetragonal on heating, to about 2640K, where it
+# turns cubic. The structure is that of undoped zirconia kept tetragonal at
+# room temperature in crystallites of about 9nm.
+#
+# Structure converted from:
+#
+#    "Simultaneous structure and size-strain refinement by the Rietveld
+#     method"
+#    Lutterotti, L. and Scardi, P. [Journal of Applied Crystallography 23,
+#    1990]
+#    DOI: https://dx.doi.org/10.1107/S0021889890002382
+#    Crystallography Open Database entry 2300612
+#    https://www.crystallography.net/cod/2300612.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1539831.html
+#    https://www.crystallography.net/cod/1526427.html (at 773K)
+#    https://www.materialsproject.org/materials/mp-2574
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-2574 (with Born charges) in the later version of phonondb
+# [2], made at its relaxed cell (a=3.5869Aa, c=5.1758Aa).
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for ZrO2 (mp-2574) of its version of 2018-04-17. A later version is
+#       at:
+#     https://mdr.nims.go.jp/datasets/c83522d9-dd7e-4f0c-991c-f8e4c90cf312
+#
+# The shape of the anisotropic displacements (uij) of O was calculated with
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-2574 in the
+# later version of phonondb [2] (the force constants of the Materials
+# Project give the same shape within 2%). Only the shape is used, the
+# magnitude of the displacements follows from the VDOS curves. The site of Zr
+# is nearly isotropic (its largest and smallest msd differ by 0.1%), so
+# its uij are omitted.
+#
+@CELL
+  lengths 3.5961 !! 5.177
+  angles 90 90 90
+@SPACEGROUP
+  137:1
+@ATOMSITES
+  O 0 1/2 .203 uij 0.008605 0.004325 0.005288 0 0 0
+  Zr 0 0 0
+@DYNINFO
+  element O
+  fraction 2/3
+  type vdos
+  vdos_egrid 0.002 0.091
+  vdos_density .0012729 .0018139 .0027353 .0036377 .0044368 .0061146 .0071721
+     .0089791 .011294 .013646 .0165 .018824 .021796 .025565 .028731 .031984 .03627
+     .039608 .044949 .049429 .055826 .065583 .080228 .093496 .10584 .13231 .14174
+     .13739 .13017 .10963 .078591 .073379 .079302 .082576 .090911 .098449 .11857
+     .16681 .20411 .22335 .23476 .25522 .24704 .19218 .15145 .14456 .15079 .16164
+     .16836 .22205 .26341 .2815 .29011 .30347 .32221 .36377 .35882 .31122 .29571
+     .27482 .22809 .23282 .26018 .31833 .34051 .34568 .34267 .31661 .29399 .28365
+     .29571 .29744 .30584 .31381 .33965 .33577 .28667 .26362 .24381 .22722r2
+     .21111 .21154 .21208 .1944 .21036 .19991 .19567 .2123 .20024 .20676 .22292
+     .21536 .24273 .26685 .33405 .35085 .39802 .41503 .4103 .40297 .40771 .41999
+     .42602 .45251 .46651 .35667 .27611 .2367 .22916 .22076 .2255 .19836 .18878
+     .15703 .15837 .18238 .19091 .2199 .22722 .25178 .26384 .28559 .29658 .2983
+     .28904 .30411 .31381 .34504 .37174 .38359 .3935 .42257 .56041 .68404 .633
+     .55977 .54211 .55955 .55998 .56687 .57118 .3879 .29399 .25738 .23239 .21404
+     .19733 .18495 .17331 .16018 .14827 .13461 .1115 .046586 .0095326 .021014
+     .033599 .054103 .13093 .24187 .33147 .47039 .79431 1 .92591 .69739 .62266
+     .54038 .41288 .23928 .12277 .072302 .041245 .020004 .0051777 .00032436
+     1.2466e-06 0
+@DYNINFO
+  element Zr
+  fraction 1/3
+  type vdos
+  vdos_egrid 0.002 0.0905
+  vdos_density .0053409 .0077101 .011761 .015987 .019956 .028253 .034496 .045065
+     .060352 .080075 .10034 .11667 .13622 .15956 .1812 .20252 .23163 .25856 .2939
+     .33126 .37842 .42917 .48599 .54795 .62173 .77086 .87251 .93088 1 .95143
+     .76105 .65053 .57721 .533 .52818 .53783 .57161 .66205 .73148 .6773 .55137
+     .4589 .40286 .33375 .30137 .29686 .31227 .30075 .28907 .33188 .38138 .40644
+     .43773 .47727 .56071 .66703 .67279 .60507 .63652 .5576 .35725 .28829 .24953
+     .27802 .30869 .31709 .26541 .20143 .15582 .13162 .13531 .12242 .086052
+     .072992 .07939 .075981 .057721 .047961 .041158 .036644 .0349 .03325 .032363
+     .033157 .032379 .034854 .035461 .037126 .040676 .042699 .046186 .051557
+     .055417 .063076 .071435 .085507 .10313 .13493 .14609 .14069 .13652 .13294
+     .12201 .083064 .064088 .053923 .040006 .032005 .02746 .026214 .025918 .023988
+     .020112 .018727 .016485 .016423 .017746 .018353 .020081 .020735 .022354
+     .023412 .025047 .025685 .022883 .019116 .018042 .016703 .016361 .016034
+     .016298 .016828 .017793 .020922 .025934 .026728 .025 .024237 .023646 .022712
+     .021186 .018166 .012514 .010462 .0095719 .0087998 .0082612 .0075529 .007128
+     .0067045 .0060554 .0055588 .0049767 .003901 .0017139 .0020423 .0042139
+     .005878 .0082565 .016096 .027662 .033204 .038325 .04698 .059511 .058904
+     .04547 .040956 .038403 .036768 .033702 .02746 .020486 .013537 .0072556
+     .0019941 .00012914 0

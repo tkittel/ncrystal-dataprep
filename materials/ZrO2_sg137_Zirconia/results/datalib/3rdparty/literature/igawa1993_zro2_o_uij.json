@@ -1,0 +1,36 @@
+{
+ "id": "igawa1993_zro2_o_uij",
+ "reference": {
+  "authors": ["N.Igawa", "Y.Ishii", "T.Nagasaki", "Y.Morii", "S.Funahashi", "H.Ohno"],
+  "title": "Crystal structure of metastable tetragonal zirconia by neutron powder diffraction study",
+  "publication": "Journal of the American Ceramic Society 76 (1993) 2673-2676",
+  "year": 1993,
+  "doi": "10.1111/j.1151-2916.1993.tb03999.x"
+ },
+ "origin": "Anisotropic displacements of O at (0,1/2,z) in undoped tetragonal ZrO2 (crystallites of about 16 nm, kept tetragonal at room temperature, 298 K in Table II), from the anisotropic temperature factors beta_ij of a Rietveld refinement of high-resolution neutron powder diffraction (Table I, model 2), converted as U_ij = beta_ij / (2 pi^2 a*_i a*_j) with the refined cell, uncertainties from those printed for beta_ij (taken as absolute). The refinement also gave U13 = 0.0043(19) Aa^2, which the symmetry of the site (mm2) does not allow (left out here).",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "component": "U11",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.0037],
+   "uij_err_AA2": [0.00131]
+  },
+  {
+   "site": "O",
+   "component": "U22",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.00407],
+   "uij_err_AA2": [0.00131]
+  },
+  {
+   "site": "O",
+   "component": "U33",
+   "temperatures_K": [298.0],
+   "uij_AA2": [0.00908],
+   "uij_err_AA2": [0.00135]
+  }
+ ]
+}

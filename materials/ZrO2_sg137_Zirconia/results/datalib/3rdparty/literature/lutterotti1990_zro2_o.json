@@ -1,0 +1,19 @@
+{
+ "id": "lutterotti1990_zro2_o",
+ "reference": {
+  "authors": ["L.Lutterotti", "P.Scardi"],
+  "title": "Simultaneous structure and size-strain refinement by the Rietveld method",
+  "publication": "Journal of Applied Crystallography 23 (1990) 246-252",
+  "year": 1990,
+  "doi": "10.1107/S0021889890002382"
+ },
+ "origin": "Isotropic temperature factor B of O in undoped tetragonal ZrO2 (crystallites of about 9 nm, kept tetragonal at room temperature, taken as 293 K), from Rietveld refinement of X-ray powder diffraction, as given in Crystallography Open Database entry 2300612 (the structure of the data file).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.86]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "kuwabara2005_zro2_raman_e",
+ "reference": {
+  "authors": ["A.Kuwabara", "T.Tohei", "T.Yamamoto", "I.Tanaka"],
+  "title": "Ab initio lattice dynamics and phase transformations of ZrO2",
+  "publication": "Physical Review B 71 (2005) 064301",
+  "year": 2005,
+  "doi": "10.1103/PhysRevB.71.064301"
+ },
+ "origin": "Raman frequencies of tetragonal ZrO2 measured at room temperature, as collected in Table III of the publication, with the assignments given there: Kjerulf-Jensen et al., Proceedings of the Second European Solid Oxide Fuel Cell Forum (1996), vol. 2, p. 647.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [148.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [265.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A1g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [322.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [466.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "B1g",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [609.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eg",
+   "method": "Raman",
+   "xi": [0],
+   "wavenumber_invcm": [642.0]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "kuwabara2005_zro2_ir",
+ "reference": {
+  "authors": ["A.Kuwabara", "T.Tohei", "T.Yamamoto", "I.Tanaka"],
+  "title": "Ab initio lattice dynamics and phase transformations of ZrO2",
+  "publication": "Physical Review B 71 (2005) 064301",
+  "year": 2005,
+  "doi": "10.1103/PhysRevB.71.064301"
+ },
+ "origin": "TO and LO frequencies from infrared spectra of tetragonal ZrO2 measured at room temperature, as collected in Table II of the publication, with the assignments given there: Pecharroman et al., J. Appl. Phys. 80 (1996) 15.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "Eu TO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [164.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu LO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [232.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A2u TO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [339.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A2u LO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [354.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu TO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [467.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu LO",
+   "method": "IR",
+   "xi": [0],
+   "wavenumber_invcm": [650.0]
+  }
+ ]
+}

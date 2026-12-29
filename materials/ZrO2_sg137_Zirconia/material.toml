@@ -1,0 +1,3 @@
+stdlib = [ "ZrO2_sg137_Zirconia.ncmat" ]
+slow = [ "fetch.py", "phonons.py" ]
+quick = [ "produce.py", "plots.py" ]

@@ -1,0 +1,19 @@
+{
+ "id": "igawa1993_zro2_o",
+ "reference": {
+  "authors": ["N.Igawa", "Y.Ishii", "T.Nagasaki", "Y.Morii", "S.Funahashi", "H.Ohno"],
+  "title": "Crystal structure of metastable tetragonal zirconia by neutron powder diffraction study",
+  "publication": "Journal of the American Ceramic Society 76 (1993) 2673-2676",
+  "year": 1993,
+  "doi": "10.1111/j.1151-2916.1993.tb03999.x"
+ },
+ "origin": "Equivalent isotropic temperature factor B of O in undoped tetragonal ZrO2 (crystallites of about 16 nm, kept tetragonal at room temperature, 298 K in Table II), from Rietveld refinement of high-resolution neutron powder diffraction with anisotropic temperature factors (Table I, model 2).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "b_AA2": [0.44]
+  }
+ ]
+}

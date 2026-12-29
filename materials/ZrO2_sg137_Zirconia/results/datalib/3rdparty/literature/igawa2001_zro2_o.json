@@ -1,0 +1,19 @@
+{
+ "id": "igawa2001_zro2_o",
+ "reference": {
+  "authors": ["N.Igawa", "Y.Ishii"],
+  "title": "Crystal structure of metastable tetragonal zirconia up to 1473 K",
+  "publication": "Journal of the American Ceramic Society 84 (2001) 1169-1171",
+  "year": 2001,
+  "doi": "10.1111/j.1151-2916.2001.tb00808.x"
+ },
+ "origin": "Isotropic temperature factor B of O in undoped tetragonal ZrO2 (kept tetragonal below the transition temperature by its small crystallites), from Rietveld refinement of neutron powder diffraction at 773, 973, 1273, 1473 K (Table I).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [773.0, 973.0, 1273.0, 1473.0],
+   "b_AA2": [1.84, 2.152, 2.423, 3.09]
+  }
+ ]
+}

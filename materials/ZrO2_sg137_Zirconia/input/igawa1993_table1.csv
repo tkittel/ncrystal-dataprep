@@ -1,0 +1,24 @@
+# N. Igawa et al., J. Am. Ceram. Soc. 76 (1993) 2673, Table I, model 2:
+# neutron powder diffraction at room temperature (298 K in Table II), Zr
+# (with 1 at.% Hf) at 2a (0,0,0), O at 4d (0,1/2,z) of P4_2/nmc (origin
+# choice 1), equivalent B in Aa^2, anisotropic temperature factors beta_ij
+# (dimensionless). beta12 = beta23 = 0 for both sites and beta13 = 0 for
+# Zr, as printed. The uncertainties of the beta_ij are printed as e.g.
+# "3.84 x 10^-3 +- 0.001": read as absolute (0.001), since a share of the
+# power of ten would give 0.03%, far below what a powder refinement gives.
+quantity,value,err
+a_nm,0.3591,0.0001
+c_nm,0.5169,0.0001
+Zr_B,0.40,
+Zr_b11,3.84e-3,0.001
+Zr_b22,3.84e-3,0.001
+Zr_b33,7.60e-3,0.001
+O_z,0.204,0.004
+O_B,0.44,
+O_b11,5.66e-3,0.002
+O_b22,6.23e-3,0.002
+O_b33,6.71e-3,0.001
+O_b13,4.54e-3,0.002
+Rwp,8.0,
+Rp,6.3,
+RB,1.9,
