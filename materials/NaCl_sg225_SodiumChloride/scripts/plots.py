@@ -644,9 +644,9 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp22862_nacl', MPREF,
         'Phonon branches of NaCl calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no non-analytic term,'
-        ' so the longitudinal optical modes near Gamma are too low), entry'
-        ' mp-22862, https://www.materialsproject.org/materials/mp-22862, at'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges), entry mp-22862,'
+        ' https://www.materialsproject.org/materials/mp-22862, at'
         f' its relaxed cell (a = {a:.5f} Aa), the same calculation as the'
         f' phonon spectra of {fn_mp}' + along, 'dispersion',
         bands_series( phonopy( 'mp' )['bands'] ), calculated = True,
@@ -709,8 +709,7 @@ def write_summary( n ):
         return pct( msd[k][t][el] / v[el][0] - 1 )
     pars = ( 'Sodium chloride (halite, rock salt structure), stable up to the'
              ' melting point at 1073.8K. The lattice parameter is a=5.6401Aa'
-             ' at 25C (Walker et al. 2004). Both sites are cubic, so the'
-             ' displacements are isotropic. The VDOS curves were calculated'
+             ' at 25C (Walker et al. 2004). The VDOS curves were calculated'
              ' from the PBEsol phonons of phonondb (mp-22862), with the'
              ' splitting of the longitudinal and transverse optical modes.',
              'At 293K their mean squared displacements are'
@@ -725,7 +724,11 @@ def write_summary( n ):
              ' The shell model of Raunio and Rolandson (1970), fitted to the'
              f' phonons at 80K, gives {rng( "rau" )} there, but displacements'
              f' at 293K {db( "rau", "Na" )} and {db( "rau", "Cl" )} from'
-             ' Butt et al.' )
+             ' Butt et al. The Materials Project gives'
+             f' {rng( "mp" )} below 20K, but displacements'
+             f' {db( "mp", "Na" )} (Na) and {db( "mp", "Cl" )} (Cl) and an'
+             ' entropy at 298.15K'
+             f' {pct( n["archer"]["mp"][298.15][1], 1 )}.' )
     txt = '\n\n'.join( textwrap.fill( x, 75 ) for x in pars ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( txt )
@@ -801,8 +804,7 @@ extra = true
 file = "{fn_mp}"
 label = "Materials Project (pheasy)"
 reason = "VDOS from the force constants of the Materials Project \
-(mp-22862, pheasy, no Born charges, so without the splitting of the \
-longitudinal and transverse optical modes), at its relaxed cell (a = \
+(mp-22862, pheasy, with Born charges), at its relaxed cell (a = \
 {a_mp:.4f} Aa). It gives the phonon frequencies measured at 80 K with an \
 rms deviation of {100 * r80['mp']:.1f}% (longitudinal optical modes \
 {pct( br['mp']['LO'], 1 )} on average), its heat capacity is \
@@ -953,8 +955,7 @@ those at 300 K with {100 * r300['pdb']:.1f}% (on average \
 {100 * r80['rau']:.1f}% and {100 * r300['rau']:.1f}% (on average \
 {pct( m300['rau'], 1 )} at 300 K). From 80 to 300 K the measured zone \
 boundary frequencies change by {soft_range()}. The branches of the \
-Materials Project ({fn_mp}, without the splitting of the longitudinal \
-and transverse optical modes, shown on request) are off by rms \
+Materials Project ({fn_mp}, shown on request) are off by rms \
 {100 * r80['mp']:.1f}% at 80 K."
 
 [[plot.data]]

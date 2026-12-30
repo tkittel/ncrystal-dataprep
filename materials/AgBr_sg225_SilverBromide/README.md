@@ -31,8 +31,9 @@
   (+13%), transverse acoustic branch at L 20% low, transverse acoustic
   sound velocity 15% low.
 - **Not a candidate**: the force constants of the Materials Project
-  (mp-23231, pheasy) have a C44 shear wave of 0.42 km/s, against 1.12 km/s
-  measured (`output/AgBr_sg225_SilverBromide_mp.ncmat`, README only).
+  (mp-23231, pheasy, with its Born charges) have a C44 shear wave of 0.62
+  km/s, against 1.12 km/s measured, and a mean B of 2.68 Aa^2 (+25%)
+  (`output/AgBr_sg225_SilverBromide_mp.ncmat`, README only).
 - All harmonic candidates miss the strong anharmonicity of AgBr: the TO
   frequency falls 13% from 2 to 290K and the sound velocities 5 to 18%
   from 77 to 300K. The measured Cp exceeds every harmonic Cv by 5% at room
@@ -137,7 +138,7 @@ Errors found in sources:
 | file (NCrystal 4.4.6) | 0.0371 | 0.0353 | 2.87 | 103.8 | 105.36 |
 | shell model (proposed) | 0.0300 | 0.0229 | 2.13 | 146.1 | 104.39 |
 | phonondb with NAC | 0.0316 | 0.0294 | 2.42 | 129.8 | 104.17 |
-| Materials Project | 0.0393 | 0.0368 | 3.02 | 91.7 | 105.72 |
+| Materials Project (with Born charges) | 0.0347 | 0.0329 | 2.68 | 105.2 | 105.24 |
 | measured | | | 2.14(6) | 150.7 (77K) | 107.19(42) |
 
 The VDOS grids of the candidates start at 1 meV: from the default 2 meV
@@ -158,17 +159,17 @@ Frequencies against the 137 distinct modes of Table 1 of Dorner et al.
 | shell model | +0.1%, rms 5.0% | +1.9%, rms 5.6% | -1.8%, rms 4.3% | -0.5%, rms 3.8% |
 | phonondb (NAC) | +1.0%, rms 7.5% | -1.8%, rms 8.1% | +4.2%, rms 6.9% | +4.0%, rms 6.2% |
 | phonondb without NAC | +0.0%, rms 10.6% | -1.8%, rms 9.1% | +2.1%, rms 12.1% | +4.0%, rms 6.2% |
-| Materials Project | -2.4%, rms 13.3% | -1.6%, rms 14.5% | -3.3%, rms 11.9% | +5.0%, rms 8.1% |
+| Materials Project | -0.9%, rms 8.1% | -1.7%, rms 10.2% | +0.0%, rms 4.7% | +4.5%, rms 6.2% |
 
 | mode | measured [THz] | shell | phonondb | MP |
 | --- | --- | --- | --- | --- |
 | TO(Gamma) | 2.51 | -3.8% | +10.0% | +4.8% |
-| LO(Gamma) | 4.10 | -6.5% | -5.7% | -35.8% |
-| TA(X) | 0.90 | -11.8% | -4.2% | +9.6% |
-| TO(X) | 3.36 | -8.8% | +3.4% | -0.4% |
-| TA(L) | 1.54 | +16.3% | -20.0% | -16.6% |
-| TO(L) | 1.93 | -6.6% | +7.1% | +2.7% |
-| LA(W) | 2.19 | -2.8% | +8.0% | +3.4% |
+| LO(Gamma) | 4.10 | -6.5% | -5.7% | -7.7% |
+| TA(X) | 0.90 | -11.8% | -4.2% | +12.0% |
+| TO(X) | 3.36 | -8.8% | +3.4% | +1.3% |
+| TA(L) | 1.54 | +16.3% | -20.0% | -13.0% |
+| TO(L) | 1.93 | -6.6% | +7.1% | +4.1% |
+| LA(W) | 2.19 | -2.8% | +8.0% | +3.5% |
 
 The shell model has no quadrupolar deformability of Ag+ (the 4d
 electrons), which Dorner et al. needed for the flat TA branch and the low
@@ -185,15 +186,15 @@ g/cm3):
 
 | | 77K [km/s] | 300K [km/s] | shell | phonondb | MP |
 | --- | --- | --- | --- | --- | --- |
-| [100] L | 3.288 | 2.944 | 3.488 | 3.452 | 3.368 |
-| [100] T | 1.115 | 1.060 | 1.184 | 0.945 | 0.417 |
-| [110] L | 3.056 | 2.825 | 3.351 | 3.265 | 2.899 |
-| [110] T [1-10] | 1.646 | 1.344 | 1.529 | 1.461 | 1.764 |
-| [111] L | 2.975 | 2.785 | 3.305 | 3.202 | 2.725 |
-| [111] T | 1.490 | 1.256 | 1.423 | 1.311 | 1.460 |
+| [100] L | 3.288 | 2.944 | 3.488 | 3.452 | 3.335 |
+| [100] T | 1.115 | 1.060 | 1.184 | 0.945 | 0.624 |
+| [110] L | 3.056 | 2.825 | 3.351 | 3.265 | 3.016 |
+| [110] T [1-10] | 1.646 | 1.344 | 1.529 | 1.461 | 1.554 |
+| [111] L | 2.975 | 2.785 | 3.305 | 3.202 | 2.902 |
+| [111] T | 1.490 | 1.256 | 1.423 | 1.311 | 1.319 |
 
 Against 77K: shell model +3.9% (rms 7.6%), phonondb -4.9% (rms 11.1%), MP
--18.8% (rms 33.8%). The Debye temperature of the elastic constants is
+-15.4% (rms 24.1%). The Debye temperature of the elastic constants is
 150.7K at 77K and 135.6K at 300K (Srinivas and Sirdeshmukh: 131(2) K from
 B at room temperature).
 
@@ -206,7 +207,7 @@ B at room temperature).
 Against the mean B of Srinivas and Sirdeshmukh (X-ray powder, room
 temperature, mass weighted mean as in their eq. 1, not corrected for
 thermal diffuse scattering): shell model -0.5%, phonondb +13.1%, file
-+34.0%, MP +41.2%. The recommended values of Butt et al. 1993 (Ag 2.42,
++34.0%, MP +25.1%. The recommended values of Butt et al. 1993 (Ag 2.42,
 Br 1.89 Aa^2, from the model of Dorner et al.) are close to the shell
 model (2.36, 1.81). Hull and Keen 1999 are 2.6 (Ag) and 1.8 (Br) times
 the shell model and 2.1 and 1.2 times the file: not used to decide.
@@ -218,7 +219,9 @@ VDOS: dispersion (rms 5.0% against 7.5%), Cv from 24 to 60K (rms 1.3%
 against 2.7%), the low energy limit (146K against 151K from elastic
 constants) and the mean B at room temperature. phonondb is closer to the
 300K sound velocities, but its transverse acoustic modes are too soft at
-L and in C44. Proposal: the shell model (see `open.json`).
+L and in C44. The Materials Project, with its Born charges, has the
+closest optic branches (rms 4.7%), but its C44 shear waves are 44% slow
+and its mean B 25% high. Proposal: the shell model (see `open.json`).
 
 ## Validation
 
@@ -229,14 +232,14 @@ Cv per mol of atoms against Cp of Eastman and Milner (divided by 2):
 | file | +5.9% | +0.0% | -3.7% | -1.6% | -3.5% | -4.9% | -5.1% | 2.7% |
 | shell model | +2.6% | +0.5% | -2.4% | -0.4% | -3.0% | -4.8% | -5.0% | 1.3% |
 | phonondb | +3.1% | -1.6% | -4.8% | -2.3% | -3.8% | -5.0% | -5.1% | 2.7% |
-| MP | +6.3% | +1.6% | -2.1% | -0.5% | -3.0% | -4.8% | -5.0% | 2.5% |
+| MP | +5.5% | +1.1% | -2.4% | -0.7% | -3.1% | -4.8% | -5.1% | 2.2% |
 
 Above 60K all candidates fall behind the measured Cp alike (Cp - Cv,
 thermal expansion and anharmonicity: no thermal expansion data was at
 hand to separate them). The NBS tables give Cp = 52.38 J/(K mol) at
 298.15K (Eastman and Milner 12.375 cal/(K mol) = 51.78 at 289K).
 Entropy at 298K: Eastman and Milner 107.19(42), NBS 107.1 J/(K mol),
-harmonic file 105.36, shell 104.39, phonondb 104.17, MP 105.72.
+harmonic file 105.36, shell 104.39, phonondb 104.17, MP 105.24.
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

@@ -31,11 +31,17 @@ page) and, if the curves are kept, a header alone
   diffraction (Butt et al. 1993), sound velocities 1.4 to 2.6% above
   those of the elastic constants at room temperature.
 - Two more candidates were made and lost: the force constants of the
-  Materials Project (mp-1029, pheasy, no Born charges,
+  Materials Project (mp-1029, pheasy, with its Born charges,
   `output/BaF2_sg225_BariumFluoride_mp.ncmat`) and the shell model that
   Hurrell and Minkiewicz fitted to their measurements, computed here
   (`scripts/shellmodel.py`, `output/BaF2_sg225_BariumFluoride_shellmodel.ncmat`).
-  Both are extra data files of the validation page.
+  Both are extra data files of the validation page. The Materials Project
+  is as close to the measured branches (0.73 meV rms, proposed 0.69) and
+  closer to the sound velocities (-3.1% to +0.3%), but its msd at 293 K
+  are 6.4% (Ba) and 4.4% (F) above the recommended values (proposed 2.5%
+  and 2.1%) and its entropy at 100 K 1.2% above NIST-JANAF (proposed
+  0.3%). The shell model is 1.15 meV (rms) from the branches and its msd
+  of F 7.7% high.
 - **Header alone** (`output/BaF2_sg225_BariumFluoride_oclimax.ncmat`,
   data lines of NCrystal 4.4.6 kept as they are): see `open.json`.
 - No total cross section of BaF2 in EXFOR. Koester et al. (1985) measured
@@ -92,8 +98,8 @@ Triage (`triage.json`) and this review:
 - Phonons: phonondb mp-1029 (A. Togo, PBEsol, with Born charges and
   dielectric constant, CC BY 4.0),
   `https://mdr.nims.go.jp/datasets/6b7104fb-a7cb-45e1-8654-6833b0cc6a8f`.
-  Force constants of the Materials Project mp-1029 (pheasy, no Born
-  charges, a=6.1775 Aa).
+  Force constants of the Materials Project mp-1029 (pheasy, with Born
+  charges and dielectric constant, a=6.1775 Aa).
 - Phonons measured: J. P. Hurrell and V. J. Minkiewicz, "The crystal
   dynamics of barium fluoride", Solid State Commun. 8 (1970) 463, doi
   10.1016/0038-1098(67)90140-8 (the DOI has 67 although the paper is of
@@ -168,8 +174,8 @@ Candidates (all at the measured cell a=6.2001 Aa in the data files):
    (`scripts/phonons.py`, mesh 45x45x45 for the msd, 101x101x101 for the
    DOS, no imaginary modes), at its relaxed cell a=6.1778 Aa (0.4% below
    the measured one). Proposed.
-3. Materials Project mp-1029 force constants (pheasy, no Born charges,
-   a=6.1775 Aa), the same way.
+3. Materials Project mp-1029 force constants (pheasy, with its Born
+   charges, a=6.1775 Aa), the same way.
 4. The shell model of Hurrell and Minkiewicz 1970, own calculation (below).
 
 ![VDOS](results/plots/vdos.svg)
@@ -180,7 +186,7 @@ Candidates (all at the measured cell a=6.2001 Aa in the data files):
 | phonondb, phonopy curves (proposed) | 0.00831 | 0.01280 |
 | phonondb, phonopy itself (45^3 mesh, 293K) | 0.00810 | 0.01262 |
 | phonondb, phonopy, 121^3 mesh | 0.00820 | 0.01271 |
-| Materials Project, phonopy curves | 0.00886 | 0.01331 |
+| Materials Project, phonopy curves | 0.00863 | 0.01310 |
 | shell model curves | 0.00814 | 0.01351 |
 | Butt et al. 1993, recommended at 293K | 0.00811(13) | 0.01254(13) |
 
@@ -188,7 +194,7 @@ The msd of phonopy converges slowly with the mesh (41^3: Ba 0.00809,
 61^3: 0.00814, 81^3: 0.00817, 121^3: 0.00820 Aa^2), as 1/n towards about
 0.00826, so the 0.00831 of the proposed curves (E^2 below 2 meV) is within
 0.6% of the converged value. Mean energies: NCrystal 4.4.6 Ba 13.19, F
-27.02 meV, proposed 13.42, 27.20, Materials Project 13.32, 27.03, shell
+27.02 meV, proposed 13.42, 27.20, Materials Project 13.39, 27.11, shell
 model 13.65, 26.42 meV.
 
 With the Born charges the TO-LO splitting appears (phonondb at Gamma: TO
@@ -226,19 +232,19 @@ msd at 300 K Ba 0.00811, F 0.01360 Aa^2. Runs in about 15 s.
 
 | against NIST-JANAF | 4.4.6 | proposed | MP | shell model |
 | --- | --- | --- | --- | --- |
-| Cv/Cp-1 at 100 K | +0.5% | -0.3% | +0.2% | +1.3% |
-| Cv/Cp-1 at 200 K | -2.5% | -2.7% | -2.6% | -2.1% |
+| Cv/Cp-1 at 100 K | +0.5% | -0.3% | -0.0% | +1.3% |
+| Cv/Cp-1 at 200 K | -2.5% | -2.7% | -2.7% | -2.1% |
 | Cv/Cp-1 at 298.15 K | -3.5% | -3.6% | -3.6% | -3.3% |
-| S/S-1 at 100 K | +1.9% | +0.3% | +1.8% | +1.3% |
-| S/S-1 at 298.15 K | -0.8% | -1.5% | -0.9% | -0.6% |
-| S(15 K) / 0.377 J/(K mol) - 1 | -12.0% | -5.6% | +6.6% | -6.5% |
+| S/S-1 at 100 K | +1.9% | +0.3% | +1.2% | +1.3% |
+| S/S-1 at 298.15 K | -0.8% | -1.5% | -1.2% | -0.6% |
+| S(15 K) / 0.377 J/(K mol) - 1 | -12.0% | -5.6% | +2.7% | -6.5% |
 
 Cp-Cv at 298 K is about 2.5% of Cp (9 alpha^2 B V T with literature
 values of the expansion and bulk modulus, an estimate not in the scripts),
 so near room temperature all four are within about 1% of the measured
 heat capacity at constant volume. At 100 K, where Cp-Cv is a fraction of a
-per cent, only the proposed curves have Cv below Cp, and their entropy is
-closest. S(15 K) of NIST-JANAF has one digit and comes from an
+per cent, only the proposed curves and those of the Materials Project
+(by 0.01%) have Cv below Cp, and the proposed entropy is closest. S(15 K) of NIST-JANAF has one digit and comes from an
 extrapolation of Pitzer et al. below 14 K, so it is a weak test, but the
 curves of NCrystal 4.4.6 are 12% below it. Measured heat capacities below
 100 K (Pitzer et al. 1938, Dandekar et al. 1982) are requested.
@@ -257,8 +263,9 @@ fitted to the measured phonons, are 8 to 29% above the X-ray powder data
 of Srinivasan and Girirajan (78 to 298 K) for Ba (the measured values are
 7 to 22% smaller), and -3% to +11% from them for F. Their B(Ba) at 298 K (0.60 Aa^2) is 12% below that of Cooper et al.
 at 293 K (0.68 Aa^2) in the same table, so the X-ray B(Ba) look too low.
-The Materials Project curves are 9% (Ba) and 6% (F) above the recommended
-values, the shell model 0.3% and 7.7%.
+The Materials Project curves are 6.4% (Ba) and 4.4% (F) above the
+recommended values (+0.1% and -1.5% from Cooper et al. at 293 K), the shell
+model 0.3% and 7.7%.
 
 ### Phonon branches
 
@@ -271,7 +278,7 @@ calculated branch at the measured wave vector):
 | --- | --- | --- | --- |
 | phonondb with Born charges (proposed) | 0.69 | -2.82 | +1.4% to +2.6% |
 | phonondb without Born charges (NCrystal 4.4.6) | 2.74 | -13.25 | -5.8% to +77.6% |
-| Materials Project | 2.73 | -13.21 | -15.4% to +7.3% |
+| Materials Project (with Born charges) | 0.73 | -2.93 | -3.1% to +0.3% |
 | shell model | 1.15 | -4.67 | -2.8% to +5.0% |
 
 phonondb is computed at a cell 0.4% smaller than the room temperature

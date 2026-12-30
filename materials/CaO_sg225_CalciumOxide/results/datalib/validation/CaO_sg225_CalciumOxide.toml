@@ -1,7 +1,7 @@
 summary = """
 Calcium oxide (lime, rock salt structure), stable up to its melting point at 3200K. The lattice parameter, a=4.8107Aa, is from neutron diffraction at 298K and agrees within 0.01% with the NBS powder pattern. The VDOS curves are from the shell model II of Saunderson and Peckham (1971), fitted to the phonons they measured by inelastic neutron scattering at 293K, which it gives with an rms deviation of 0.28THz. Its harmonic Cv is within 2.6% of the measured Cp (Gmelin 1969) from 60 to 300K, and its displacements at 293K within 2.5% of those from X-ray diffraction (Vidal-Valat et al. 1978).
 
-Its transverse sound waves are 14% faster than those of the elastic constants, so below 40K its Cv is too low (-36% at 20K). The phonondb calculation (PBEsol) has the right sound waves, but its optical branches are too low: Cv 11% above Cp at 100K, displacements 13% (Ca) and 9% (O) too large. The force constants of the Materials Project do alike. No measured total cross sections of CaO were found.
+Its transverse sound waves are 14% faster than those of the elastic constants, so below 40K its Cv is too low (-36% at 20K). phonondb (PBEsol), the Materials Project and the shell model I have better sound waves, but their optical branches are too low: Cv 11%, 10% and 11% above Cp at 100K, Ca displacements 13%, 11% and 15% too large. No measured total cross sections of CaO were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -17,8 +17,8 @@ extra = true
 
 [[datafile]]
 file = "CaO_sg225_CalciumOxide_mp.ncmat"
-label = "Materials Project (PBE)"
-reason = "VDOS from the force constants of the Materials Project (pheasy, mp-2605, no Born charges, so without the LO-TO splitting). It gives the measured phonons with an rms deviation of 1.10 THz, a heat capacity -17.5% at 20 K, +11.0% at 60 K, +10.4% at 100 K, +4.1% at 200 K from the measured one, and displacements at 293 K of 0.0050 (Ca, +12%) and 0.0060 Aa^2 (O, +7%) from X-ray diffraction."
+label = "Materials Project (pheasy, with LO-TO splitting)"
+reason = "VDOS from the force constants of the Materials Project (pheasy, mp-2605, with Born charges). Its transverse sound waves are up to 8% faster than those of the elastic constants and its optical branches too low: it gives the measured phonons with an rms deviation of 0.40 THz (shell model II 0.28 THz), a heat capacity -23.2% at 20 K, +11.1% at 60 K, +10.3% at 100 K, +4.0% at 200 K from the measured one, and displacements at 293 K of 0.0049 (Ca, +11%) and 0.0059 Aa^2 (O, +6%) from X-ray diffraction."
 extra = true
 
 [[datafile]]
@@ -31,7 +31,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of a sintered CaO powder measured by Gmelin (smoothed values from 4 to 300 K, uncertainty below 0.8%), and that of NIST-JANAF, which follows Gmelin up to 300 K. The harmonic Cv of CaO_sg225_CalciumOxide.ncmat, from the shell model II of Saunderson and Peckham 1971 fitted to the phonons measured at 293 K, is within 2.6% of it from 60 to 300 K (-2.2% at 60 K, +1.8% at 100 K, +1.1% at 200 K), but -42.2% at 10 K, -35.6% at 20 K: the transverse sound waves of the model are 14% faster than those of the measured elastic constants. phonondb gives -13.9% at 20 K, +12.0% at 60 K, +11.0% at 100 K, +4.3% at 200 K, the Materials Project -17.5% at 20 K, +11.0% at 60 K, +10.4% at 100 K, +4.1% at 200 K. Gmelin finds a Debye temperature of 605(2) K at 0 K, below the 644 K of the measured elastic constants. At 2 K CaO_sg225_CalciumOxide.ncmat gives 713 K, phonondb 642 K. At 300 K Cp exceeds Cv by about 1.2% (thermal expansion of Fiquet et al. 1999 and bulk modulus of the elastic constants), close to the spread of the curves there (1.4%), and more at higher temperatures, so the plot ends at 300 K."
+comment = "Heat capacity of a sintered CaO powder measured by Gmelin (smoothed values from 4 to 300 K, uncertainty below 0.8%), and that of NIST-JANAF, which follows Gmelin up to 300 K. The harmonic Cv of CaO_sg225_CalciumOxide.ncmat, from the shell model II of Saunderson and Peckham 1971 fitted to the phonons measured at 293 K, is within 2.6% of it from 60 to 300 K (-2.2% at 60 K, +1.8% at 100 K, +1.1% at 200 K), but -42.2% at 10 K, -35.6% at 20 K: the transverse sound waves of the model are 14% faster than those of the measured elastic constants. phonondb gives -13.9% at 20 K, +12.0% at 60 K, +11.0% at 100 K, +4.3% at 200 K, the Materials Project -23.2% at 20 K, +11.1% at 60 K, +10.3% at 100 K, +4.0% at 200 K. Gmelin finds a Debye temperature of 605(2) K at 0 K, below the 644 K of the measured elastic constants. At 2 K CaO_sg225_CalciumOxide.ncmat gives 713 K, phonondb 642 K. At 300 K Cp exceeds Cv by about 1.2% (thermal expansion of Fiquet et al. 1999 and bulk modulus of the elastic constants), close to the spread of the curves there (1.4%), and more at higher temperatures, so the plot ends at 300 K."
 xmin = 2
 xmax = 300
 
@@ -49,7 +49,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of NIST-JANAF (from calorimetry, below 300 K that of Gmelin 1969). CaO_sg225_CalciumOxide.ncmat is -1.9% from it at 100 K and +0.5% at 298.15 K, phonondb +10.9% and +5.9%, the Materials Project +9.9% and +5.5%. With rising temperature the measured entropy grows faster than the harmonic ones, as the phonons soften with thermal expansion."
+comment = "Entropy of NIST-JANAF (from calorimetry, below 300 K that of Gmelin 1969). CaO_sg225_CalciumOxide.ncmat is -1.9% from it at 100 K and +0.5% at 298.15 K, phonondb +10.9% and +5.9%, the Materials Project +9.7% and +5.4%. With rising temperature the measured entropy grows faster than the harmonic ones, as the phonons soften with thermal expansion."
 xmin = 100
 xmax = 1500
 
@@ -62,7 +62,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0044(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0045 Aa^2 at 293 K (+2%), phonondb 0.0050 (+13%), the Materials Project 0.0050 (+12%) and the shell model I 0.0051 (+15%). The Uiso of COD 7200686 (CaO as a secondary phase of a CaD2 sample) are not shown."
+comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0044(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0045 Aa^2 at 293 K (+2%), phonondb 0.0050 (+13%), the Materials Project 0.0049 (+11%) and the shell model I 0.0051 (+15%). The Uiso of COD 7200686 (CaO as a secondary phase of a CaD2 sample) are not shown."
 xmin = 5
 xmax = 1000
 
@@ -75,7 +75,7 @@ note = "single crystal"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0056(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0054 Aa^2 at 293 K (-2%), phonondb 0.0060 (+9%), the Materials Project 0.0060 (+7%) and the shell model I 0.0062 (+10%)."
+comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0056(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0054 Aa^2 at 293 K (-2%), phonondb 0.0060 (+9%), the Materials Project 0.0059 (+6%) and the shell model I 0.0062 (+10%)."
 xmin = 5
 xmax = 1000
 
@@ -95,7 +95,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Phonons measured by neutrons at 293 K (Saunderson and Peckham 1971), against the branches of the calculations: the shell model II of the publication behind CaO_sg225_CalciumOxide.ncmat (rms deviation 0.28 THz), phonondb (0.47 THz) and the Materials Project (1.10 THz, no LO-TO splitting). xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the measured elastic constants. Saunderson and Peckham left out of their fit the eight points below 5 THz, as resolution shifts them up, and used the elastic constants instead. The shell model II gives the sound velocities of the elastic constants within 14%, phonondb within 5% and the Materials Project within 8%."
+comment = "Phonons measured by neutrons at 293 K (Saunderson and Peckham 1971), against the branches of the calculations: the shell model II of the publication behind CaO_sg225_CalciumOxide.ncmat (rms deviation 0.28 THz), phonondb (0.47 THz) and the Materials Project (0.40 THz). xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the measured elastic constants. Saunderson and Peckham left out of their fit the eight points below 5 THz, as resolution shifts them up, and used the elastic constants instead. The shell model II gives the sound velocities of the elastic constants within 14%, phonondb within 5% and the Materials Project within 8%."
 
 [[plot.data]]
 literature = "saunderson1971_cao"
@@ -118,6 +118,6 @@ vdos_of_datafile = "CaO_sg225_CalciumOxide_phonondb.ncmat"
 [[plot.data]]
 literature = "materialsproject_mp2605_cao"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.07 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.02 THz, and the curves were checked by eye."
 vdos_of_datafile = "CaO_sg225_CalciumOxide_mp.ncmat"
 extra = true

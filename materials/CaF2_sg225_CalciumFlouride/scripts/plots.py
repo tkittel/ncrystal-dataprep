@@ -565,7 +565,8 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp2741_caf2', mp_ref,
         'Phonon branches of CaF2 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no Born charges),'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges),'
         f' entry mp-2741, {mp_url}, the same calculation as the phonon'
         ' spectra of CaF2_sg225_CalciumFlouride_mp.ncmat, along (xi,0,0)'
         ' (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units'
@@ -765,16 +766,17 @@ def comments():
         return pc( n[key]['msd'][t][el] / u - 1 )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-2741,'
-        f' pheasy, without Born charges, a = {mp["cell"]:.3f} Aa). Heat'
+        f' pheasy, with its Born charges, a = {mp["cell"]:.3f} Aa). Heat'
         f' capacity {pc( q["cv4"] )} from the measured one below 6 K,'
         f' {pc( q["cv20"] )} at 20 K, {pc( q["cv30"] )} at 30 K and'
         f' {pc( q["cv95"] )} at 95 K (CaF2_sg225_CalciumFlouride.ncmat'
         f' {pc( p["cv4"] )}, {pc( p["cv20"] )}, {pc( p["cv30"] )} and'
         f' {pc( p["cv95"] )}), entropy at 298 K {pc( q["s298"], 1 )} from'
         f' Todd (1949) ({pc( p["s298"], 1 )}), displacements within 1% of'
-        ' those of CaF2_sg225_CalciumFlouride.ncmat. Without Born charges'
-        ' its longitudinal optical modes near the zone centre are far too'
-        f' low ({pc( dg["mp"][2], 0 )} at Gamma).' )
+        ' those of CaF2_sg225_CalciumFlouride.ncmat. Its energies at the'
+        f' zone centre are {rng( dg["mp"] )} from the measured ones'
+        f' ({rng( dg["phonondb"] )}), but it is further from the heat'
+        ' capacity below 6 K, which tests the lowest phonon energies.' )
     d150 = np.interp( 150.0, tm, d )
     c_cp = (
         'Heat capacity of a single crystal from 3.6 to 30 K (Huffman and'
@@ -848,7 +850,7 @@ def comments():
         f' {rng( ds4["phonondb"] )} from those at 4.2 K and'
         f' {rng( ds3["phonondb"] )} from those at 300 K. The Materials'
         f' Project gives {pc( dg["mp"][0], 1 )}, {pc( dg["mp"][1], 1 )} and'
-        f' {pc( dg["mp"][2], 1 )} (no Born charges, so no LO-TO splitting),'
+        f' {pc( dg["mp"][2], 1 )} (with its Born charges),'
         f' {pc( dx["mp"][XL], 1 )} and {pc( dx["mp"]["X1"], 1 )} at X,'
         f' and sound velocities {rng( ds4["mp"] )} from those at 4.2 K.'
         ' The branches measured by Schmalzl et al. are shown in a figure of'

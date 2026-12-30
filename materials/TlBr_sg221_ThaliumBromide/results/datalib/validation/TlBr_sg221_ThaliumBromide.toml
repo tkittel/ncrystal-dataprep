@@ -1,7 +1,7 @@
 summary = """
-Thallium bromide (caesium chloride structure), stable up to the melting point at 733K. The lattice parameter is a=3.98Aa (Wyckoff 1963). Both sites are cubic (isotropic displacements). The VDOS curves come from the shell model "model 14" of Cowley and Okazaki (1967), fitted to the phonon frequencies they measured at 100K by inelastic neutron scattering (rms deviation 3.4% over 126 modes).
+Thallium bromide (caesium chloride structure), stable up to the melting point at 733K. The lattice parameter is a=3.98Aa (Wyckoff 1963). The VDOS curves come from the shell model "model 14" of Cowley and Okazaki (1967), fitted to the phonon frequencies they measured at 100K by inelastic neutron scattering (rms deviation 3.4% over 126 modes).
 
-The heat capacity is within 3% of the calorimetry of Takahashi and Westrum (1965) from 10 to 100K, where phonondb (PBEsol) is up to 15% too high. The phonons soften by a few per cent from 100 to 295K: the measured entropy at room temperature implies phonon energies 2.5% lower, and displacements about 5% larger, than those of the curves (0.0370Aa^2 for Tl and 0.0250Aa^2 for Br at 293K). The one measured Debye-Waller factor (X-ray powder) is lower still. No measured total cross sections were found.
+The heat capacity is within 3% of the calorimetry of Takahashi and Westrum (1965) from 10 to 100K, where phonondb (PBEsol) is up to 15% too high and the Materials Project, 7% too soft in its phonons, up to 22%. The phonons soften by a few per cent from 100 to 295K: the measured entropy at room temperature implies phonon energies 2.5% lower, and displacements about 5% larger, than those of the curves (0.0370Aa^2 for Tl and 0.0250Aa^2 for Br at 293K). The one measured Debye-Waller factor (X-ray powder) is lower still. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -18,14 +18,14 @@ extra = true
 [[datafile]]
 file = "TlBr_sg221_ThaliumBromide_mp.ncmat"
 label = "Materials Project mp-22875 (pheasy)"
-reason = "VDOS calculated with phonopy from the force constants of the phonons of mp-22875 in the Materials Project (pheasy, without the LO-TO splitting), at its relaxed cell (a = 3.9145 Aa). Its frequencies are 9.1% below those measured at 100 K on average, and its harmonic Cv is +24.9%, +20.8%, +12.2%, +2.8% and -0.3% from the measured Cp at 5, 10, 20, 50 and 100 K."
+reason = "VDOS calculated with phonopy from the force constants of the phonons of mp-22875 in the Materials Project (pheasy, with the LO-TO splitting from its Born charges), at its relaxed cell (a = 3.9145 Aa). Its frequencies are 7.0% below those measured at 100 K on average, and its harmonic Cv is +35.6%, +22.4%, +12.1%, +2.7% and -0.4% from the measured Cp at 5, 10, 20, 50 and 100 K."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Calorimetry of Takahashi and Westrum 1965 (adiabatic, probable error 3% at 5 K, 0.5% at 10 K, under 0.1% above 20 K). Cv of the curves against the measured Cp at 5, 10, 20, 50 and 100 K: -6.3%, +2.0%, +2.6%, +0.3% and -1.0% (TlBr_sg221_ThaliumBromide.ncmat), +19.6%, +15.1%, +7.9%, +1.5% and -0.7% (phonondb) and +24.9%, +20.8%, +12.2%, +2.8% and -0.3% (Materials Project). The curves of TlBr_sg221_ThaliumBromide.ncmat come from a shell model fitted to the phonon frequencies measured at 100 K, and those of phonondb (PBEsol) are 3.9% softer on average, which raises Cv at low temperatures. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+comment = "Calorimetry of Takahashi and Westrum 1965 (adiabatic, probable error 3% at 5 K, 0.5% at 10 K, under 0.1% above 20 K). Cv of the curves against the measured Cp at 5, 10, 20, 50 and 100 K: -6.3%, +2.0%, +2.6%, +0.3% and -1.0% (TlBr_sg221_ThaliumBromide.ncmat), +19.6%, +15.1%, +7.9%, +1.5% and -0.7% (phonondb) and +35.6%, +22.4%, +12.1%, +2.7% and -0.4% (Materials Project). The curves of TlBr_sg221_ThaliumBromide.ncmat come from a shell model fitted to the phonon frequencies measured at 100 K, and those of phonondb (PBEsol) are 3.9% softer on average, which raises Cv at low temperatures. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
 xmin = 4
 xmax = 120
 

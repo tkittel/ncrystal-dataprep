@@ -587,9 +587,9 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp22916_nabr', MPREF,
         'Phonon branches of NaBr calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no non-analytic term,'
-        ' so the longitudinal optical modes near Gamma are too low), entry'
-        ' mp-22916, https://www.materialsproject.org/materials/mp-22916, at'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges), entry mp-22916,'
+        ' https://www.materialsproject.org/materials/mp-22916, at'
         ' its relaxed cell (a = 5.93028 Aa), the same calculation as the'
         f' phonon spectra of {fn_mp}' + along, 'dispersion',
         bands_series( phonopy( 'mp' )['bands'] ), calculated = True,
@@ -768,7 +768,7 @@ extra = true
 file = "{fn_mp}"
 label = "Materials Project (pheasy)"
 reason = "VDOS from the force constants of the Materials Project (mp-22916, \
-pheasy, no Born charges), at its relaxed cell (a = 5.9303 Aa). Its shear \
+pheasy, with Born charges), at its relaxed cell (a = 5.9303 Aa). Its shear \
 waves set by C44 are {pct( min( sv['mp'][1], sv['mp'][4] ) )} from those \
 of the elastic constants measured by ultrasound, it gives the measured \
 phonon frequencies with an rms deviation of {100 * rms['mp']:.0f}% \
@@ -915,8 +915,7 @@ constants measured by ultrasound at 295 K. The shell model is \
 phonons themselves rise more steeply than the ultrasonic sound velocities \
 (by about 6% for the longitudinal modes along (xi,0,0)), a difference which \
 Reid et al. attribute to that between zero-sound and first-sound elastic \
-constants. The branches of the Materials Project ({fn_mp}, without the \
-splitting of the longitudinal and transverse optical modes, shown on \
+constants. The branches of the Materials Project ({fn_mp}, shown on \
 request) are off by rms {100 * rms['mp']:.0f}%, with shear waves \
 {pct( min( sv['mp'] ) )} from the ultrasonic ones."
 

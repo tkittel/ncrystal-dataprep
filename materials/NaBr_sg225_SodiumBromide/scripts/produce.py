@@ -114,8 +114,8 @@ measured one).
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-22916 in the Materials Project [MP] (pheasy, without the
-non-analytic term), at its relaxed cell (a=5.9303Aa).
+constants of mp-22916 in the Materials Project [MP] (pheasy, with the
+non-analytic term from its Born charges), at its relaxed cell (a=5.9303Aa).
 
 """ + measured
 

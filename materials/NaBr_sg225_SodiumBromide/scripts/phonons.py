@@ -27,7 +27,7 @@
 # measured by Reid et al. (1970). Also the VDOS without the non-analytic
 # term (as in the curves of the data file of NCrystal 4.4.6), for
 # comparison. The same for the force constants of the Materials Project
-# (mp-22916, pheasy, without Born charges). Both sites are cubic (m-3m),
+# (mp-22916, pheasy, with its Born charges). Both sites are cubic (m-3m),
 # so the displacements are isotropic and no per-axis curves are kept.
 
 import csv
@@ -159,8 +159,8 @@ def main():
                         ( 'phonondb_nonac', 'NaBr from phonondb mp-22916 '
                           '(PBEsol), without the non-analytic term' ),
                         ( 'mp', 'NaBr from the force constants of mp-22916 '
-                          '(Materials Project, pheasy, no non-analytic '
-                          'term)' ) ):
+                          '(Materials Project, pheasy, with its Born '
+                          'charges)' ) ):
         phonons.write_curves( out / f'vdos_{key}.txt', res[key], title )
         del res[key]['curves']
     ( out / 'phonons.json' ).write_text( json.dumps( res, indent = 1 )

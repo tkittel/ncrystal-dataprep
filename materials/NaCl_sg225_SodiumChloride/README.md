@@ -35,10 +35,11 @@
   -9% (Na) and -6% (Cl) from Butt et al.: the measured phonons soften by
   2.6% on average from 80 to 300 K, which a single VDOS cannot follow.
 - Also judged: the force constants of the Materials Project (mp-22862,
-  pheasy, no Born charges, `output/NaCl_sg225_SodiumChloride_mp.ncmat`):
-  -5 to +13% from the heat capacity below 20 K, msd -6% (Na) and 0% (Cl)
-  at 293 K, but 6.6% rms from the frequencies at 80 K (longitudinal optical
-  modes 8% low without the LO-TO splitting).
+  pheasy, with Born charges, `output/NaCl_sg225_SodiumChloride_mp.ncmat`):
+  -7 to +14% from the heat capacity below 20 K, 3.4% rms from the
+  frequencies at 80 K (phonondb 4.6%), but msd -6% (Na) and 0% (Cl) from
+  Butt et al. at 293 K (-10% and -12% from Mettler et al.) and an entropy
+  at 298.15 K -0.5% from Archer 1992 (phonondb -0.1%).
 - Findings outside the file: the NCrystal element data of Cl give 8% more
   than the free Cl cross section measured at 5.19 eV (Koester et al.
   1977) and 25% more than chlorine of Brugger et al. 1956 from 10 to 70 eV
@@ -167,23 +168,23 @@ Four candidates:
   117^3 for the DOS, no imaginary modes, also without Born charges for
   comparison): Z* = 1.089, eps_inf = 2.565 (measured 2.35 at 2 K), TO 5.053
   THz and LO 7.675 THz at its cell,
-- the force constants of the Materials Project (mp-22862, pheasy, no Born
-  charges, a=5.60566 Aa), analysed in the same script (no imaginary
-  modes),
+- the force constants of the Materials Project (mp-22862, pheasy, with
+  Born charges, a=5.60566 Aa, TO 5.029 and LO 7.663 THz), analysed in the
+  same script (no imaginary modes),
 - the shell models 1 to 3 of Raunio and Rolandson 1970, recalculated with
   `scripts/shellmodel.py` (`ncdataprep.rocksalt`), see Own calculation.
 
 | | msd at 293 K, file | phonondb | shell model 2 | Materials Project | mean energy, file | phonondb | shell model 2 | Materials Project |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Na | 0.02384 | 0.02202 | 0.01988 | 0.02055 Aa^2 | 18.68 | 18.83 | 19.38 | 19.00 meV |
-| Cl | 0.02023 | 0.01853 | 0.01672 | 0.01786 Aa^2 | 16.43 | 16.61 | 17.15 | 16.49 meV |
+| Na | 0.02384 | 0.02202 | 0.01988 | 0.02057 Aa^2 | 18.68 | 18.83 | 19.38 | 19.04 meV |
+| Cl | 0.02023 | 0.01853 | 0.01672 | 0.01787 Aa^2 | 16.43 | 16.61 | 17.15 | 16.51 meV |
 
 (msd from NCrystal for the curves. phonopy gives 0.02164 and 0.01816 for
 phonondb on its 49^3 mesh, the NCrystal values of the curves are 2% higher
 from the E^2 extension below 2 meV.) The mean energies differ by 3% at
 most, but the low energies set the msd and the heat capacity below 40 K:
 the Debye temperature at 1 K is 266 K for the file, 295 K for phonondb,
-319 K for the Materials Project and 320 K for the shell model, against
+321 K for the Materials Project and 320 K for the shell model, against
 314 K measured at 2.95 K.
 
 ![VDOS](results/plots/vdos.svg)
@@ -198,7 +199,7 @@ at their own cells (phonondb at a=5.5996 Aa, close to the 80 K cell):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | phonondb (proposed) | 4.6% | -4.0% | -6.2% | -8.0% | -5.0% | -3.9% | -2.5% | -3.0% | 3.5% | -1.4% |
 | shell model 2 | 1.3% | -0.5% | +0.1% | -0.8% | -1.2% | -0.2% | -0.7% | -0.8% | 2.4% | +2.0% |
-| Materials Project | 6.6% | -4.0% | -2.6% | -4.5% | -5.2% | -3.4% | -2.4% | -8.0% | 2.4% | -1.0% |
+| Materials Project | 3.4% | -3.1% | -2.5% | -4.8% | -3.8% | -3.7% | -2.4% | -3.0% | 2.4% | -1.0% |
 | phonondb without Born charges (as the file) | 8.1% | -5.2% | -6.8% | -8.0% | -7.9% | -2.7% | -1.2% | -10.4% | 3.5% | -1.4% |
 
 From 80 to 300 K the zone boundary frequencies of Table II fall by up to
@@ -207,7 +208,7 @@ Lowndes and Martin falls by 7.9% from 2 to 290 K (178 to 164 cm^-1). The
 phonondb TO (168.5 cm^-1) is 2.8% above the 290 K value and its LO
 (256.0 cm^-1) 2.0% below it, and they are 2.3% and 3.2% below the neutron
 values at 80 K. The
-Materials Project has stiffer shear waves ([100] TA 2.55 km/s against
+Materials Project has stiffer shear waves ([100] TA 2.50 km/s against
 2.22 for phonondb and 2.46 for the shell model), which explains its
 better low temperature heat capacity.
 
@@ -225,7 +226,7 @@ Debye temperature of 314 K at 2.95 K. Cp - Cv is negligible here.
 | file | +64.4% | +64.5% | +65.0% | +54.2% | +41.5% | +22.2% | +13.6% |
 | phonondb (proposed) | +21.7% | +21.7% | +27.5% | +26.7% | +22.6% | +14.6% | +10.1% |
 | shell model 2 | -5.4% | -4.9% | +0.4% | +1.3% | +1.3% | +1.1% | +1.0% |
-| Materials Project | -3.6% | -3.1% | +6.0% | +10.8% | +12.0% | +10.4% | +8.2% |
+| Materials Project | -5.6% | -4.9% | +5.5% | +11.7% | +13.1% | +10.8% | +8.3% |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -238,11 +239,11 @@ Against Archer 1992 (Table 4), Cv/Cp - 1 and S/S - 1:
 | file | +41.1%, +52.3% | +12.2%, +24.2% | +4.9%, +13.7% | +1.3%, +7.1% | -3.0%, +2.5% | -4.6%, +0.8% | -24.8%, -5.1% |
 | phonondb (proposed) | +22.4%, +25.0% | +8.8%, +14.7% | +3.8%, +9.0% | +0.8%, +4.8% | -3.1%, +1.3% | -4.7%, -0.1% | -24.8%, -5.6% |
 | shell model 2 | +1.1%, +0.5% | -0.1%, +0.5% | -0.8%, -0.1% | -1.1%, -0.6% | -3.6%, -1.7% | -4.9%, -2.4% | -24.8%, -6.8% |
-| Materials Project | +11.8%, +9.4% | +7.0%, +9.3% | +3.3%, +6.5% | +0.8%, +3.7% | -3.1%, +0.8% | -4.7%, -0.4% | -24.8%, -5.8% |
+| Materials Project | +12.8%, +10.0% | +7.1%, +9.7% | +3.2%, +6.6% | +0.7%, +3.7% | -3.1%, +0.8% | -4.7%, -0.5% | -24.8%, -5.8% |
 
 Against NIST-JANAF the entropy implies phonon energies +3.7% (file),
 +2.6% (phonondb), 0.0% (shell model) and +2.1% (Materials Project) from
-those of the curves at 100 K, +1.5%, +0.2%, -3.1% and -0.3% at 298.15 K.
+those of the curves at 100 K, +1.5%, +0.2%, -3.1% and -0.4% at 298.15 K.
 Above 300 K Cp exceeds the harmonic Cv of all candidates alike (thermal
 expansion of NaCl, Cp - Cv about 5% at 298 K).
 
@@ -252,8 +253,8 @@ expansion of NaCl, Cp - Cv about 5% at 298 K).
 
 | | Na | Cl | file | phonondb | shell model 2 | Materials Project |
 | --- | --- | --- | --- | --- | --- | --- |
-| Butt et al. 1993, recommended, 293 K | 0.02178 | 0.01786 | +9.4%, +13.3% | +1.1%, +3.8% | -8.7%, -6.4% | -5.7%, 0.0% |
-| Mettler et al. 2023, single crystal, 295 K | 0.0231(5) | 0.0204(4) | +3.9%, -0.2% | -4.0%, -8.6% | -13.4%, -17.5% | -10.5%, -11.9% |
+| Butt et al. 1993, recommended, 293 K | 0.02178 | 0.01786 | +9.4%, +13.3% | +1.1%, +3.8% | -8.7%, -6.4% | -5.6%, 0.0% |
+| Mettler et al. 2023, single crystal, 295 K | 0.0231(5) | 0.0204(4) | +3.9%, -0.2% | -4.0%, -8.6% | -13.4%, -17.5% | -10.4%, -11.9% |
 | Merisalo and Paakkari 1967, powder (TDS corrected), 300 K | 0.0233 | 0.0182 | +4.6%, +13.5% | -3.4%, +3.9% | -12.8%, -6.2% | -9.8%, +0.2% |
 
 (Measured msd in Aa^2, deviations Na, Cl.) The measurements spread by

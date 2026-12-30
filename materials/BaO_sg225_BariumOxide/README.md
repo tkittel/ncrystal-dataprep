@@ -42,7 +42,7 @@
   (Vetter and Bartels 1973), 310K with the constants extrapolated to 0K
   with their measured temperature derivatives, and the acoustic phonons
   of Chang et al. near the zone centre are faster still. All calculations
-  give 286 to 290K. The low temperature excess of Gmelin's Cp is not from
+  give 286 to 304K. The low temperature excess of Gmelin's Cp is not from
   the phonons of the crystal, and the agreement of the curves of NCrystal
   4.4.6 at 2K (231K) comes from the E^2 extension below 5.25 meV, which
   puts too many Ba phonons there.
@@ -90,8 +90,8 @@
   eps_inf 4.453, 2x2x2 conventional supercell, relaxed a = 5.5337 Aa, A.
   Togo, NIMS MDR, CC-BY-4.0), with phonopy in `scripts/phonons.py`, with
   and without the non-analytic term. The force constants of the Materials
-  Project for mp-1342 (pheasy, PBE, no Born charges, a = 5.5329 Aa), also
-  with phonopy. No imaginary modes in either.
+  Project for mp-1342 (pheasy, Born charges 2.778, eps_inf 4.384, a =
+  5.5329 Aa), also with phonopy, with the non-analytic term. No imaginary modes in either.
 - Phonons, measured: S. S. Chang, C. W. Tompson, E. Gurmen, L. D.
   Muhlestein, J. Phys. Chem. Solids 36 (1975) 769,
   doi:10.1016/0022-3697(75)90100-6. 99 phonons at room temperature along
@@ -203,7 +203,8 @@ sites are m-3m, so no uij.
   NCrystal Ba 0.00913, O 0.01356 Aa^2, phonopy dense mesh limit 0.00904
   and 0.01357 (meshes 31, 45 and 61, linear in 1/n).
 - Materials Project (`output/BaO_sg225_BariumOxide_mp.ncmat`): phonopy
-  from the pheasy force constants, 25^3 mesh, curves from 2 meV.
+  from the pheasy force constants with the non-analytic term from its Born
+  charges, 25^3 mesh, curves from 2 meV.
 - phonondb without the non-analytic term (VDOS plot only): mean energies
   Ba 11.79, O 27.46 meV, against 11.50 and 27.27 meV for NCrystal 4.4.6.
 
@@ -224,21 +225,21 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
 | | NCrystal 4.4.6 | shell model (proposed) | Materials Project | phonondb | measured |
 |---|---|---|---|---|---|
 | TO(Gamma) [THz] | 2.91 | 4.48 (+3.7%) | 2.99 (-31%) | 2.91 (-33%) | 4.32(6) |
-| LO(Gamma) [THz] | - | 12.91 (-0.8%) | - | 11.64 (-11%) | 13.02(3) |
-| phonons, rms [THz] | - | 0.13 | 1.69 | 0.63 | 99 phonons |
-| sound velocities | - | -4.0 to +5.0% | -7.7 to +16.9% | +2.1 to +13.5% | 2.38 to 4.32 km/s |
-| Cv/Cp-1, 10K | -11% | -43% | -33% | -35% | Gmelin |
-| Cv/Cp-1, 20K | -24% | -41% | -33% | -34% | |
-| Cv/Cp-1, 50K | +6.2% | -3.1% | +3.0% | +3.7% | |
-| Cv/Cp-1, 100K | +4.6% | -0.0% | +3.5% | +3.8% | |
-| Cv/Cp-1, 200K | +1.2% | -0.7% | +0.7% | +0.8% | |
-| Cv/Cp-1, 290K | +0.4% | -0.6% | +0.2% | +0.2% | (Cp-Cv)/Cp 1.4% |
-| S/S-1, 298.15K | +1.5% | -3.5% | -0.3% | -0.1% | NIST-JANAF |
+| LO(Gamma) [THz] | - | 12.91 (-0.8%) | 11.71 (-10%) | 11.64 (-11%) | 13.02(3) |
+| phonons, rms [THz] | - | 0.13 | 0.55 | 0.63 | 99 phonons |
+| sound velocities | - | -4.0 to +5.0% | +7.7 to +13.3% | +2.1 to +13.5% | 2.38 to 4.32 km/s |
+| Cv/Cp-1, 10K | -11% | -43% | -37% | -35% | Gmelin |
+| Cv/Cp-1, 20K | -24% | -41% | -34% | -34% | |
+| Cv/Cp-1, 50K | +6.2% | -3.1% | +3.1% | +3.7% | |
+| Cv/Cp-1, 100K | +4.6% | -0.0% | +3.3% | +3.8% | |
+| Cv/Cp-1, 200K | +1.2% | -0.7% | +0.6% | +0.8% | |
+| Cv/Cp-1, 290K | +0.4% | -0.6% | +0.1% | +0.2% | (Cp-Cv)/Cp 1.4% |
+| S/S-1, 298.15K | +1.5% | -3.5% | -0.4% | -0.1% | NIST-JANAF |
 | S - S(Gmelin), 50K [J/(K mol)] | -0.64 | -2.06 | -1.36 | -1.33 | |
-| S - S(Gmelin), 290K [J/(K mol)] | +1.19 | -2.38 | -0.08 | +0.09 | 70.64 |
-| Theta at 2K [K] | 231 | 286 | 290 | 290 | 232(0.5) Gmelin, 291(24) elastic |
-| msd Ba, 293K [Aa^2] | 0.0106 (+6%) | 0.0085 (-15%) | 0.0092 (-8%) | 0.0091 (-9%) | 0.0100(3) |
-| msd O, 293K [Aa^2] | 0.0141 (-6%) | 0.0124 (-18%) | 0.0131 (-13%) | 0.0136 (-10%) | 0.0151(4) |
+| S - S(Gmelin), 290K [J/(K mol)] | +1.19 | -2.38 | -0.15 | +0.09 | 70.64 |
+| Theta at 2K [K] | 231 | 286 | 304 | 290 | 232(0.5) Gmelin, 291(24) elastic |
+| msd Ba, 293K [Aa^2] | 0.0106 (+6%) | 0.0085 (-15%) | 0.0091 (-9%) | 0.0091 (-9%) | 0.0100(3) |
+| msd O, 293K [Aa^2] | 0.0141 (-6%) | 0.0124 (-18%) | 0.0130 (-13%) | 0.0136 (-10%) | 0.0151(4) |
 
 ![dispersion](results/plots/dispersion.svg)
 
@@ -246,9 +247,10 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
 
 - **Dispersion**: the shell model follows all branches (rms 0.14 THz
   matched by polarisation). The DFT calculations have the transverse
-  optical branches too low by 1.4 THz at Gamma and 1.1 THz at X, phonondb
-  the longitudinal ones 1.4 THz too low at the zone centre, and their LA
-  branches too steep (sound velocities up to 13.5% and 16.9% too high).
+  optical branches too low by 1.4 THz at Gamma and 1.1 THz at X, the
+  longitudinal ones 1.3 to 1.4 THz too low at the zone centre, and their
+  LA branches too steep (sound velocities up to 13.5% and 13.3% too
+  high).
   The acoustic phonons of Chang et al. nearest to the zone centre move
   faster than the sound of the elastic constants: frequency over wave
   vector TA[100] +12.8% (xi = 0.2), LA[100] +4.6% (0.2), TA[111] +12.5%
@@ -262,12 +264,12 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
   should lie below Cp by (Cp-Cv)/Cp = 0.7% at 100K (an upper limit) to
   1.4% at 290K (from the expansion coefficient of Zollweg 1955, Bs of
   Vetter and Bartels and the molar volume). The DFT calculations are
-  3.5 to 3.8% above Cp at 100K, against an expected Cv slightly below:
+  3.3 to 3.8% above Cp at 100K, against an expected Cv slightly below:
   their transverse optical phonons are too soft. The NCrystal 4.4.6
   curves are +4.6%.
 - **Debye temperature**: Gmelin's Cp gives an apparent Debye temperature
   of 227K at 5K, 210K at 10K and 188K at 20K (`heatcapacity.svg`,
-  bottom panel), all calculations 286 to 290K at 2K and the elastic
+  bottom panel), all calculations 286 to 304K at 2K and the elastic
   constants 291(24)K at room temperature and 310K extrapolated linearly
   to 0K (the derivatives fall to zero at low temperatures, so an upper
   limit). From 50K up the apparent Debye temperature of Gmelin's Cp
@@ -300,7 +302,7 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
 Total cross sections (`xs.svg`) against the file of NCrystal 4.4.6 at
 293K, 0.5 to 8 Aa: shell model -1.7% to +0.4% (-9.6% to -1.4% without
 Bragg scattering), phonondb -0.7% to 0.0% (-5.0% to -0.3%), Materials
-Project -0.8% to 0.0% (-5.9% to -0.5%). At 20K within 0.5% with Bragg
+Project -0.8% to +0.1% (-6.4% to -0.6%). At 20K within 0.5% with Bragg
 scattering.
 
 ## Validation

@@ -19,8 +19,10 @@ header alone (`output/CaF2_sg225_CalciumFlouride_oclimax.ncmat`).
   capacity they are +3% below 6K, +9% at 20K, +21% at 30K and +5% at 95K,
   where the curves of NCrystal 4.4.6 are +36%, +35%, +40% and +7%. Their
   displacements at 293K are 10% (Ca) and 5% (F) smaller. The force
-  constants of the Materials Project (mp-2741, pheasy, no Born charges)
-  give nearly the same curves (`output/CaF2_sg225_CalciumFlouride_mp.ncmat`).
+  constants of the Materials Project (mp-2741, pheasy, with its Born
+  charges) give nearly the same curves
+  (`output/CaF2_sg225_CalciumFlouride_mp.ncmat`), with a heat capacity +7%
+  from the measured one below 6K (proposed +3%).
 - **Header alone** (`output/CaF2_sg225_CalciumFlouride_oclimax.ncmat`,
   data lines of NCrystal 4.4.6 kept as they are): phase range 0 to 1691K
   (melting point, NIST-JANAF Ca-014) instead of 0 to 1600K, with a note
@@ -71,7 +73,7 @@ Triage (`triage.json`) and this review:
   structure).
 - Phonons: phonondb mp-2741 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7`.
-  Force constants of the Materials Project mp-2741 (pheasy, no Born
+  Force constants of the Materials Project mp-2741 (pheasy, with Born
   charges, cell a=5.4253 Aa).
 - Heat capacity: D. R. Huffman and M. H. Norwood, Phys. Rev. 117 (1960)
   709, doi 10.1103/PhysRev.117.709 (single crystal, 123 g, 3.6 to 30K,
@@ -129,7 +131,7 @@ The proposed curves are made with phonopy (`scripts/phonons.py`, mesh
 51x51x51 for the msd, 101x101x101 for the DOS, no imaginary modes) from
 the phonondb calculation, at its relaxed cell (a=5.4132 Aa, 0.9% below
 the measured one), and in the same way from the force constants of the
-Materials Project (a=5.4253 Aa, pheasy, no Born charges):
+Materials Project (a=5.4253 Aa, pheasy, with its Born charges):
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -138,13 +140,13 @@ Materials Project (a=5.4253 Aa, pheasy, no Born charges):
 | curves of NCrystal 4.4.6 (`results/`) | 0.00731 | 0.00974 |
 | phonondb, phonopy curves (proposed) | 0.00656 | 0.00922 |
 | phonondb, phonopy itself (293K) | 0.00645 | 0.00911 |
-| Materials Project, curves | 0.00660 | 0.00916 |
-| Materials Project, phonopy itself (293K) | 0.00649 | 0.00904 |
+| Materials Project, curves | 0.00659 | 0.00915 |
+| Materials Project, phonopy itself (293K) | 0.00647 | 0.00904 |
 
 The proposed curves (from 2 meV, E^2 below) give 1.7% (Ca) and 1.2% (F)
 more than phonopy itself. Mean energies: Ca 27.18 and 27.80 meV, F 32.90
-and 33.15 meV (NCrystal 4.4.6, proposed), Materials Project 27.85 and
-33.17 meV.
+and 33.15 meV (NCrystal 4.4.6, proposed), Materials Project 27.91 and
+33.20 meV.
 
 Heat capacity of a single crystal (Huffman and Norwood 1960, 3.6 to 30K)
 and of natural crystals (Todd 1949, 53 to 297K), per mol of CaF2:
@@ -155,7 +157,7 @@ and of natural crystals (Todd 1949, 53 to 297K), per mol of CaF2:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +34% | +38% | +38% | +36% | +36% | +34% | +40% | +16% | +9.8% | +7.2% | +4.0% | +1.8% | -0.1% | -1.9% |
 | proposed | +2.2% | +4.2% | +3.9% | +5.1% | +8.7% | +12% | +21% | +9.6% | +6.5% | +5.0% | +2.7% | +0.9% | -0.6% | -2.2% |
-| Materials Project | +6.7% | +8.7% | +7.7% | +7.1% | +9.2% | +12% | +20% | +8.3% | +5.7% | +4.6% | +2.5% | +0.8% | -0.7% | -2.2% |
+| Materials Project | +6.3% | +8.3% | +7.2% | +6.5% | +8.7% | +11% | +19% | +8.3% | +5.7% | +4.5% | +2.4% | +0.8% | -0.8% | -2.2% |
 
 (Cp-Cv)/Cp from the thermal expansion and the elastic constants of
 Huffman and Norwood (T V beta^2 K, densities and c11, c12 of their Table
@@ -166,7 +168,7 @@ NCrystal 4.4.6 by much more below 50K. Debye temperatures at 0K: 508(5)K
 from the measured heat capacity below 8K and 513.6(25)K from the elastic
 constants at 4.2K (Huffman and Norwood, recomputed here: 514.2K), 504.9K
 from the sound velocities of phonondb, 502K from the proposed curves at
-2K, 496.8K and 495K from the sound velocities and curves of the
+2K, 497.4K and 495K from the sound velocities and curves of the
 Materials Project and 457K from the curves of NCrystal 4.4.6 at 2K.
 
 Heat capacity and entropy against NIST-JANAF:
@@ -174,10 +176,10 @@ Heat capacity and entropy against NIST-JANAF:
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 Entropy at 298.16K: Todd 68.87(33) J/(K mol CaF2), NCrystal 4.4.6 70.64
-(+2.6%), proposed 69.54 (+1.0%), Materials Project 69.38 (+0.7%). As
+(+2.6%), proposed 69.54 (+1.0%), Materials Project 69.33 (+0.7%). As
 phonon energies from the entropy:
 +2.3%, +3.2% and +2.8% at 100, 200 and 298K for NCrystal 4.4.6, +1.4%,
-+1.9% and +1.3% for the proposed curves, +1.3%, +1.7% and +1.1% for
++1.9% and +1.3% for the proposed curves, +1.3%, +1.7% and +1.0% for
 those of the Materials Project (too low by that much). Above
 500K the harmonic entropy falls below NIST-JANAF (anharmonicity and the
 approach to the superionic transition).
@@ -193,28 +195,28 @@ Project dashed blue:
 | --- | --- | --- | --- |
 | TO (meV, 300K) | 32.28 | 31.23 (-3.2%) | 31.61 (-2.1%) |
 | Raman (meV, 300K) | 39.6 | 40.00 (+1.0%) | 39.87 (+0.7%) |
-| LO (meV, 300K) | 58.65 | 57.85 (-1.4%) | 31.61 (-46%, no Born charges) |
+| LO (meV, 300K) | 58.65 | 57.85 (-1.4%) | 57.97 (-1.2%) |
 | X'2 (meV, 300K) | 17.9 | 16.75 (-6.4%) | 17.30 (-3.4%) |
 | X1 (meV, 300K) | 48.62 | 48.40 (-0.4%) | 48.30 (-0.6%) |
-| [100] LA (m/s, 4.2K / 300K) | 7362 / 7182 | 7166 (-2.7% / -0.2%) | 7216 (-2.0% / +0.5%) |
-| [100] TA | 3345 / 3256 | 3220 (-3.8% / -1.1%) | 3229 (-3.5% / -0.8%) |
-| [110] LA | 6856 / 6688 | 6569 (-4.2% / -1.8%) | 6771 (-1.3% / +1.2%) |
-| [110] TA [001] | 3345 / 3256 | 3220 (-3.7% / -1.1%) | 3231 (-3.4% / -0.8%) |
-| [110] TA [1-10] | 4287 / 4178 | 4308 (+0.5% / +3.1%) | 4082 (-4.8% / -2.3%) |
-| [111] LA | 6679 / 6514 | 6358 (-4.8% / -2.4%) | 6616 (-0.9% / +1.6%) |
-| [111] TA | 3998 / 3895 | 3978 (-0.5% / +2.1%) | 3819 (-4.5% / -1.9%) |
+| [100] LA (m/s, 4.2K / 300K) | 7362 / 7182 | 7166 (-2.7% / -0.2%) | 7223 (-1.9% / +0.6%) |
+| [100] TA | 3345 / 3256 | 3220 (-3.8% / -1.1%) | 3183 (-4.8% / -2.2%) |
+| [110] LA | 6856 / 6688 | 6569 (-4.2% / -1.8%) | 6673 (-2.7% / -0.2%) |
+| [110] TA [001] | 3345 / 3256 | 3220 (-3.7% / -1.1%) | 3184 (-4.8% / -2.2%) |
+| [110] TA [1-10] | 4287 / 4178 | 4308 (+0.5% / +3.1%) | 4216 (-1.7% / +0.9%) |
+| [111] LA | 6679 / 6514 | 6358 (-4.8% / -2.4%) | 6480 (-3.0% / -0.5%) |
+| [111] TA | 3998 / 3895 | 3978 (-0.5% / +2.1%) | 3902 (-2.4% / +0.2%) |
 
 phonondb is harmonic at a cell 0.9% smaller than the measured one. Its
 sound velocities are up to 4.8% below those at 4.2K, and its TO mode is
 3.2% low. The heat capacity points the same way: the phonons are a few
 per cent too soft, more so for the zone boundary acoustic modes that
 dominate Cv from 15 to 50K (+5% to +21%) than for the sound velocities:
-the lowest mode at X is 6.4% low. The Materials Project is a little
-stiffer at X (-3.4%) but softer in its transverse sound velocities, and
-its heat capacity is about the same from 15 to 300K and higher below
-10K. Without Born charges it has no LO-TO splitting. The largest second
-difference along a branch is 0.05 THz for phonondb and 0.09 THz for the
-Materials Project (curves checked by eye).
+the lowest mode at X is 6.4% low. The Materials Project, with its Born
+charges, is a little stiffer at X (-3.4%) and at the zone centre (TO
+-2.1%, LO -1.2%), but softer in its transverse sound velocities along
+[100] (-4.8% at 4.2K), and its heat capacity is about the same from 15
+to 300K and higher below 10K. The largest second difference along a
+branch is 0.05 THz for both (curves checked by eye).
 
 Displacements against diffraction:
 
@@ -222,9 +224,9 @@ Displacements against diffraction:
 
 | calculated / measured - 1 (NCrystal 4.4.6, proposed, Materials Project) | Ca | F |
 | --- | --- | --- |
-| Cheetham 1971, neutron powder, RT (Ca 0.00722, F 0.01026) | +1.2%, -9.1%, -8.6% | -5.1%, -10.1%, -10.8% |
-| Kleemiss 2021, X-ray single crystal, 100K (0.00334, 0.00505) | -2.7%, -10.5%, -10.1% | -4.5%, -8.1%, -8.5% |
-| Schreyer 2014, X-ray powder, 298K (0.00629, 0.00783) | +18.0%, +5.9%, +6.5% | +26.1%, +19.4%, +18.6% |
+| Cheetham 1971, neutron powder, RT (Ca 0.00722, F 0.01026) | +1.2%, -9.1%, -8.8% | -5.1%, -10.1%, -10.8% |
+| Kleemiss 2021, X-ray single crystal, 100K (0.00334, 0.00505) | -2.7%, -10.5%, -10.3% | -4.5%, -8.1%, -8.6% |
+| Schreyer 2014, X-ray powder, 298K (0.00629, 0.00783) | +18.0%, +5.9%, +6.3% | +26.1%, +19.4%, +18.5% |
 
 The diffraction values disagree: at room temperature the X-ray powder
 values are 13% (Ca) and 24% (F) below the neutron ones. Two of three
@@ -253,9 +255,10 @@ page, with the curves of the Materials Project
 (`output/CaF2_sg225_CalciumFlouride_mp.ncmat`) as an extra data file. The
 curves of NCrystal 4.4.6 appear only in the plots of this page
 (`results/plots/`), not on the validation page. The
-Materials Project is not preferred: its curves are about as good for the
-heat capacity and entropy, worse below 10K, and it has no LO-TO
-splitting. None agrees with the heat capacity within its uncertainties
+Materials Project is not preferred: with its Born charges its curves are
+about as good for the heat capacity, entropy, displacements and the
+energies at the zone centre, but worse below 10K (+7% against +3% below
+6K), where the heat capacity tests the lowest phonon energies. None agrees with the heat capacity within its uncertainties
 below 150K. Curves spliced or adjusted by hand were not made: there is no
 measured spectrum or tabulated dispersion to adjust them to.
 

@@ -23,7 +23,7 @@
 
 
 # Phonons of TlBr in phonondb (mp-22875, PBEsol, with Born charges) and in
-# Materials Project (mp-22875, pheasy force constants, without Born charges):
+# Materials Project (mp-22875, pheasy force constants, with Born charges):
 # VDOS per element, msd and mean phonon energies, for the candidate VDOS
 # curves. Both sites are cubic (m-3m), so the displacements are isotropic and
 # no per-axis curves are kept. Also the files of phonondb of 2018-04-17, from
@@ -106,7 +106,7 @@ def main():
     mp = phonons.load_mp( inp / 'mp-22875_force_constants.json.xz' )
     r = strip( phonons.analyse( mp, **settings ) )
     phonons.write_curves( out / 'vdos_mp.txt', r, 'TlBr from Materials'
-                          ' Project mp-22875 (pheasy, without NAC)' )
+                          ' Project mp-22875 (pheasy, with NAC)' )
     del r['curves']
     r['cell_a'] = float( np.linalg.norm( mp.unitcell.cell[0] ) )
     res['materials_project'] = r

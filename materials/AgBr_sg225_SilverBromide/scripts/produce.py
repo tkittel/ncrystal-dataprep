@@ -117,9 +117,9 @@ References:
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy from the force constants of
-the Materials Project for mp-23231 (PBEsol, without LO-TO splitting) at
-their relaxed cell. Their mean squared displacements at 293K are
-{msd_ag:.4f}Aa^2 (Ag) and {msd_br:.4f}Aa^2 (Br).
+the Materials Project for mp-23231 (pheasy), with the LO-TO splitting from
+its Born charges, at their relaxed cell. Their mean squared displacements
+at 293K are {msd_ag:.4f}Aa^2 (Ag) and {msd_br:.4f}Aa^2 (Br).
 """
 
 def variant_header( vdos ):

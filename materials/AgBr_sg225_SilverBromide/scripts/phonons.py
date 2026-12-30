@@ -25,7 +25,7 @@
 # Phonons of AgBr from phonondb (mp-23231, PBEsol, with Born charges), from
 # the files of phonondb of 2018-04-17 without the non-analytic term (NAC), as
 # the VDOS curves of NCrystal 4.4.6 were made from them, and from the force
-# constants of the Materials Project (mp-23231, pheasy, no Born charges):
+# constants of the Materials Project (mp-23231, pheasy, with its Born charges):
 # VDOS per element and msd at 293 K (both sites are cubic, so no uij and no
 # per-axis curves), frequencies at Gamma, sound velocities, the limiting
 # Debye temperature from the sound velocities in all directions, and the

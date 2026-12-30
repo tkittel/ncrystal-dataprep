@@ -32,7 +32,7 @@
 # the directions measured by Chang et al. (1975). Both sites are cubic
 # (m-3m), so the displacements are isotropic and no per-axis curves are
 # kept. The same for the force constants of the Materials Project (mp-1342,
-# pheasy, no Born charges). The extrapolated msd only for phonondb (the
+# pheasy, with its Born charges). The extrapolated msd only for phonondb (the
 # others to keep the run short).
 
 import json

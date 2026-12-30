@@ -145,13 +145,12 @@ MEASURED"""
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-2605 of the Materials Project [MP] (pheasy), which have no
-non-analytic term (no Born charges), so the longitudinal optical modes
-near Gamma are too low. Their harmonic heat capacity differs from the
-measured one [GM] by {c20:+.1%} at 20K, {c60:+.1%} at 60K, {c100:+.1%} at
-100K and {c200:+.1%} at 200K, and their entropy from that of NIST-JANAF
-[JANAF] by {s298:+.1%} at 298.15K. Their mean squared displacements at
-293K are {mca} (Ca) and {mo}Aa^2 (O).
+constants of mp-2605 of the Materials Project [MP] (pheasy), with the
+non-analytic term from its Born charges. Their harmonic heat capacity
+differs from the measured one [GM] by {c20:+.1%} at 20K, {c60:+.1%} at
+60K, {c100:+.1%} at 100K and {c200:+.1%} at 200K, and their entropy from
+that of NIST-JANAF [JANAF] by {s298:+.1%} at 298.15K. Their mean squared
+displacements at 293K are {mca} (Ca) and {mo}Aa^2 (O).
 
 MEASURED"""
 

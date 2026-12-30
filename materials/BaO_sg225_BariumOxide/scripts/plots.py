@@ -46,7 +46,7 @@ from ncdataprep import compare, matutils, plots, review
 elements = ( 'Ba', 'O' )
 OLD = compare.old( 'phonondb 2018 and OCLIMAX, no Born charges' )
 NEW = compare.proposed( 'shell model fitted to Chang et al. 1975' )
-MP = compare.candidate( 'Materials Project mp-1342 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-1342 (pheasy, Born charges)' )
 PDB = compare.candidate( 'phonondb mp-1342 (PBEsol, Born charges)' )
 NONAC = compare.candidate( 'phonondb mp-1342 without Born charges' )
 phonondb_uuid = '0ffa73a5-793e-4941-be48-cb69d52f141e'
@@ -586,9 +586,8 @@ def export_dispersion():
                 ' innovation', 'APL Materials 1 (2013) 011002', 2013,
                 '10.1063/1.4812323' ),
               'Phonon branches of BaO calculated with phonopy from the force'
-              ' constants of the Materials Project (pheasy, no non-analytic'
-              ' term, so the longitudinal optical modes near Gamma are far'
-              ' too low), entry mp-1342,'
+              ' constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from its Born charges), entry mp-1342,'
               ' https://www.materialsproject.org/materials/mp-1342, the same'
               f' calculation as the phonon spectra of {fn_mp}',
               'CC-BY-4.0', 'https://next-gen.materialsproject.org/about/terms'
@@ -728,11 +727,11 @@ def comments():
         f' {pc( n["lo"]["new"], 1 )}).' + alt( 'pdb' ) )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-1342,'
-        f' PBE, pheasy, without Born charges, a = {n["a"]["mp"]:.3f} Aa),'
-        ' made with phonopy. Its transverse optical phonons at the zone'
-        f' centre are {pc( n["to"]["mp"] )} from the measured ones, and'
-        ' without Born charges the longitudinal ones are not split from'
-        ' them.' + alt( 'mp' ) )
+        f' pheasy, with Born charges, a = {n["a"]["mp"]:.3f} Aa), made with'
+        ' phonopy. Its transverse and longitudinal optical phonons at the'
+        f' zone centre are {pc( n["to"]["mp"] )} and {pc( n["lo"]["mp"] )}'
+        f' from the measured ones ({fn} {pc( n["to"]["new"], 1 )} and'
+        f' {pc( n["lo"]["new"], 1 )}).' + alt( 'mp' ) )
     c_cp = (
         'Heat capacity of a pressed powder from 5 to 290 K (Gmelin 1969,'
         ' smoothed values) and NIST-JANAF (an evaluation, from Gmelin below'
@@ -803,8 +802,9 @@ def comments():
         f' measured ones, and sound velocities {rng( "new" )} from those of'
         f' the elastic constants. phonondb gives {pc( n["to"]["pdb"] )} and'
         f' {pc( n["lo"]["pdb"] )} at the zone centre and sound velocities'
-        f' {rng( "pdb" )}, the Materials Project {pc( n["to"]["mp"] )} (no'
-        f' LO-TO splitting) and {rng( "mp" )}. With the nearest calculated'
+        f' {rng( "pdb" )}, the Materials Project {pc( n["to"]["mp"] )} and'
+        f' {pc( n["lo"]["mp"] )} at the zone centre and sound velocities'
+        f' {rng( "mp" )}. With the nearest calculated'
         ' branch to each measured phonon, the deviations are'
         f' {n["rms"]["new"]:.2f} THz (shell model), {n["rms"]["pdb"]:.2f} THz'
         f' (phonondb) and {n["rms"]["mp"]:.2f} THz (Materials Project). The'

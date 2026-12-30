@@ -20,7 +20,7 @@
   mp-2605 with Born charges, the Materials Project mp-2605 force constants
   and the shell model I of the same paper. phonondb and the shell model I
   have the right sound waves (the Materials Project within 8%), but all
-  are 10 to 16% too high in Cv at 60 to 100K and 7 to 15% too high in
+  are 10 to 16% too high in Cv at 60 to 100K and 6 to 15% too high in
   msd.
 - Header problems of the file, to fix with any change of it: phase range
   "0 to 2886K" (the handbook melting point of 2613C, while Fiquet et al.
@@ -64,7 +64,7 @@ proposed header gives.
 
 mp-2605 is cited and compatible (same compound and structure, relaxed
 cell a=4.8071 Aa, 0.07% below measured, Bragg cross sections within 0.7%).
-Its force constants (pheasy, PBE, no Born charges) are fetched as a
+Its force constants (pheasy, with Born charges) are fetched as a
 candidate, analysed at their own cell (a=4.7750 Aa). Its phonondb entry
 has the PBEsol cell a=4.7663 Aa, 0.9% smaller than measured at room
 temperature.
@@ -114,7 +114,7 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
 - phonondb mp-2605 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/36b17b1b-02dc-41de-b6d0-436ed08644b9
 - Materials Project mp-2605 (CC BY 4.0): relaxed structure and force
-  constants (pheasy, PBE, without Born charges).
+  constants (pheasy, with Born charges and dielectric constant).
 - NIST-JANAF tables Ca-027 (CaO, crystal) and Ca-029 (crystal and
   liquid, melting point 3200K), Cp and S per mol of CaO. Below 300K from
   the calorimetry of Gmelin 1969 (per the text of the table).
@@ -185,13 +185,13 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 | shell model II (proposed) | Saunderson and Peckham 1971, Table 3, both ions polarisable | `scripts/shellmodel.py`, 100^3 mesh |
 | shell model I | the same, Ca rigid, set by the macroscopic constants alone | `scripts/shellmodel.py`, 100^3 mesh |
 | phonondb | mp-2605 in the NIMS repository, PBEsol, with Born charges | `scripts/phonons.py` (phonopy) |
-| Materials Project | mp-2605 force constants, pheasy, PBE, no Born charges | `scripts/phonons.py` (phonopy) |
+| Materials Project | mp-2605 force constants, pheasy, with Born charges | `scripts/phonons.py` (phonopy) |
 
 ![VDOS](results/plots/vdos.svg)
 
 Mean energies of the curves (Ca, O) in meV: NCrystal 4.4.6 28.80 and
 41.57, shell model II 31.02 and 43.81, shell model I 29.71 and 42.11,
-phonondb 29.37 and 42.15, Materials Project 29.36 and 42.34. The
+phonondb 29.37 and 42.15, Materials Project 29.40 and 42.45. The
 optical peak of O lies at 41 meV in the shell model II, at 38 meV in
 phonondb and the Materials Project, which makes most of the difference in
 msd and heat capacity at 60 to 200K.
@@ -239,19 +239,20 @@ within 1% of those of the elastic constants for the transverse waves and
 4 to 5% above for the longitudinal ones, but optical branches 0.2 to 1.0
 THz below the measured ones. Without Born charges (as the curves of the
 file), phonopy gives 1% more msd (Ca 0.00495 against 0.00490 Aa^2). The
-Materials Project force constants (no Born charges, no imaginary modes)
-have TO 8.28 THz and no LO-TO splitting (the LO branch near Gamma is 5.3
-THz too low), transverse waves along [100] 8% too fast.
+Materials Project force constants (with Born charges 2.361, eps_inf
+3.855, no imaginary modes) have TO 8.28 and LO 16.56 THz at Gamma,
+optical branches 0.2 to 0.8 THz below the measured ones, and transverse
+waves 6 to 8% too fast.
 
 ![Dispersion](results/plots/dispersion.svg)
 
 Deviations from the 63 measured frequencies (nearest calculated mode,
 calculated minus measured): shell model II rms 0.28 THz, max +0.62,
 shell model I 0.58 THz (max -1.08), phonondb 0.47 THz (max -1.03),
-Materials Project 1.10 THz (max -5.32). Sound velocities against those
+Materials Project 0.40 THz (max -0.83). Sound velocities against those
 of the elastic constants (7.79 and 4.77 km/s along [100]): shell model II
 +4 to +14%, shell model I within 0.3%, phonondb -0.9 to +4.9%, Materials
-Project -3.9 to +8.4%.
+Project +3.0 to +8.3%.
 
 ## Validation
 
@@ -268,13 +269,13 @@ follows Gmelin below 300K), per mol of atoms:
 | shell model II | -42.2% | -35.6% | -8.1% | -2.2% | +1.8% | +1.1% | -1.4% |
 | shell model I | -18.9% | -10.3% | +19.2% | +16.0% | +10.6% | +3.9% | -0.2% |
 | phonondb | -21.3% | -13.9% | +10.8% | +12.0% | +11.0% | +4.3% | +0.0% |
-| Materials Project | -27.0% | -17.5% | +9.1% | +11.0% | +10.4% | +4.1% | -0.0% |
+| Materials Project | -33.7% | -23.2% | +8.2% | +11.1% | +10.3% | +4.0% | -0.1% |
 
 Apparent Debye temperatures: Gmelin gives 605(2) K at 0 K (and 554 to
 587 K from 60 to 250K from the table), the measured elastic constants
 give 644 K (Christoffel equation, room temperature values). At 2K the
 curves give 561 K (NCrystal 4.4.6), 713 K (shell model II), 636 K (shell
-model I), 642 K (phonondb) and 662 K (Materials Project). The measured Cp
+model I), 642 K (phonondb) and 685 K (Materials Project). The measured Cp
 at 4 to 8K is thus about 20% above what the sound waves of the elastic
 constants give. A contribution of the sintered sample (CaO takes up
 water and CO2) is possible, but was not checked.
@@ -290,7 +291,7 @@ Entropy against NIST-JANAF, and the mean change of the phonon energies
 that gives the measured entropy (`thermo.svg`): at 100, 298.15 and 1000K
 NCrystal 4.4.6 +2.4%, +6.3%, +0.7%, shell model II -0.2%, +0.4%, -6.0%,
 phonondb +1.4%, +4.5%, -1.3%. The harmonic entropy at 298.15K is +8.2%
-(file), +0.5% (shell model II), +5.9% (phonondb), +5.5% (Materials
+(file), +0.5% (shell model II), +5.9% (phonondb), +5.4% (Materials
 Project) from NIST-JANAF.
 
 ![Thermodynamics](results/plots/thermo.svg)
@@ -306,7 +307,7 @@ U(Ca) = 0.00443(13), U(O) = 0.00557(13) Aa^2. At 293K:
 | shell model II | 0.00451 (+1.7%, +0.6 sigma) | 0.00545 (-2.3%, -1.0 sigma) |
 | shell model I | 0.00511 (+15.3%) | 0.00616 (+10.4%) |
 | phonondb | 0.00502 (+13.2%) | 0.00605 (+8.5%) |
-| Materials Project | 0.00497 (+12.0%) | 0.00595 (+6.8%) |
+| Materials Project | 0.00491 (+10.8%) | 0.00590 (+5.9%) |
 
 ![msd](results/plots/msd.svg)
 

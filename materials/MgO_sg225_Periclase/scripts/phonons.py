@@ -23,7 +23,7 @@
 
 # Phonons of MgO from phonondb (mp-1265, PBEsol, with Born charges) and
 # from the force constants of the Materials Project (mp-1265, VASP and
-# pheasy, no Born charges): VDOS per element, msd at 293K, the
+# pheasy, with its Born charges): VDOS per element, msd at 293K, the
 # frequencies at Gamma (TO, and LO along [100] with Born charges), the
 # sound velocities, and the branches along the directions measured by
 # Sangster et al. (1970). Both sites are cubic (m-3m), so the

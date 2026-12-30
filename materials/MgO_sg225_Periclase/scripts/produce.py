@@ -128,9 +128,8 @@ WRAP MEASURED
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-1265 of the Materials Project [MP] (pheasy), which have no
-non-analytic term (no Born charges), so the longitudinal optical modes near
-Gamma are up to 9THz below those measured by neutrons. Their harmonic heat
+constants of mp-1265 of the Materials Project [MP] (pheasy), with the
+non-analytic term from its Born charges. Their harmonic heat
 capacity differs from the measured one [BBM] by {c20:+.1%} at 20K,
 {c50:+.1%} at 50K and {c100:+.1%} at 100K, and from that of NIST-JANAF
 [JANAF] by {c298:+.1%} at 298.15K, and their entropy at 298.15K by

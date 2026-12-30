@@ -34,7 +34,7 @@
 # files of phonondb of 2018-04-17 behind those curves are those of the NIMS
 # entry.
 # The same for the force constants of the Materials Project (mp-22862,
-# pheasy, without Born charges). Both sites are cubic (m-3m), so the
+# pheasy, with its Born charges). Both sites are cubic (m-3m), so the
 # displacements are isotropic and no per-axis curves are kept.
 
 import json
@@ -205,8 +205,8 @@ def main():
                         ( 'phonondb_nonac', 'NaCl from phonondb mp-22862 '
                           '(PBEsol), without the non-analytic term' ),
                         ( 'mp', 'NaCl from the force constants of mp-22862 '
-                          '(Materials Project, pheasy, no non-analytic '
-                          'term)' ) ):
+                          '(Materials Project, pheasy, with its Born '
+                          'charges)' ) ):
         phonons.write_curves( out / f'vdos_{key}.txt', res[key], title )
         del res[key]['curves']
     ( out / 'phonons.json' ).write_text( json.dumps( res, indent = 1 )

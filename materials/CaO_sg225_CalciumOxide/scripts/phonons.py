@@ -27,8 +27,8 @@
 # measured by Saunderson and Peckham (1971). Also the same force constants
 # without the non-analytic term (as used for the curves of NCrystal 4.4.6,
 # for comparison only), and the force constants of the Materials Project
-# (pheasy, no Born charges). Both sites are cubic (m-3m), so the displacements
-# are isotropic and no per-axis curves are kept.
+# (pheasy, with its Born charges). Both sites are cubic (m-3m), so the
+# displacements are isotropic and no per-axis curves are kept.
 
 import csv
 import json

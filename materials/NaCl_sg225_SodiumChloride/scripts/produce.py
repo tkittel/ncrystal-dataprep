@@ -32,10 +32,11 @@
 # charges), NaCl_sg225_SodiumChloride_raunio.ncmat with those of the shell
 # model 2 of Raunio and Rolandson 1970 and NaCl_sg225_SodiumChloride_mp.ncmat
 # with those of the force constants of the Materials Project (mp-22862,
-# pheasy). Each candidate is written under its own name, the proposed one
-# (PROPOSED) as NaCl_sg225_SodiumChloride.ncmat instead. For the case that
-# the VDOS curves are kept, NaCl_sg225_SodiumChloride_header.ncmat is the
-# file of NCrystal with only its header brought up to date.
+# pheasy, with its Born charges). Each candidate is written under its own
+# name, the proposed one (PROPOSED) as NaCl_sg225_SodiumChloride.ncmat
+# instead. For the case that the VDOS curves are kept,
+# NaCl_sg225_SodiumChloride_header.ncmat is the file of NCrystal with only
+# its header brought up to date.
 
 import json
 import lzma
@@ -105,8 +106,8 @@ References:
 
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants of
-the Materials Project entry mp-22862 [2] (DFT, calculated with pheasy,
-without Born charges, so without the LO-TO splitting), at its relaxed cell
+the Materials Project entry mp-22862 [2] (DFT, calculated with pheasy, with
+the LO-TO splitting from its Born charges), at its relaxed cell
 (a={a_calc:.4f}Aa). Their mean squared displacements at 293K are
 {msd_na:.4f}Aa^2 (Na) and {msd_cl:.4f}Aa^2 (Cl).
 

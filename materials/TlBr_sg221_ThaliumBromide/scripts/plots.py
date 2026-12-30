@@ -367,7 +367,7 @@ def calcs():
              ( 'nonac', 'phonondb without NAC (force constants of the file)',
                phonopy_modes( phonondb( False ) ),
                tl_index( phonondb( False ) ) ),
-             ( 'mp', 'Materials Project mp-22875 (pheasy, without NAC)',
+             ( 'mp', 'Materials Project mp-22875 (pheasy, with NAC)',
                phonopy_modes( mp() ), tl_index( mp() ) ) )
 
 def bands( fmodes, tl ):
@@ -648,8 +648,8 @@ def validation( dev, sel, shifts, room ):
             ),
         'mp' : (
             'VDOS calculated with phonopy from the force constants of the'
-            ' phonons of mp-22875 in the Materials Project (pheasy, without'
-            ' the LO-TO splitting), at its relaxed cell (a ='
+            ' phonons of mp-22875 in the Materials Project (pheasy, with the'
+            ' LO-TO splitting from its Born charges), at its relaxed cell (a ='
             f' {phonons_json()["materials_project"]["cell_a"]:.4f}'
             f' Aa). Its frequencies are {-100 * np.mean( dev["mp"] ):.1f}%'
             ' below those measured at 100 K on average, and its harmonic Cv'

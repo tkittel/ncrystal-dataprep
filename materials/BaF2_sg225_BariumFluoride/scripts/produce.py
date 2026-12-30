@@ -225,7 +225,7 @@ sound velocities give a Debye temperature at 0K of {th:.0f}K. {thermo}
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [1] from the force constants of
-the Materials Project entry mp-1029 [2] (pheasy, without Born charges), at
+the Materials Project entry mp-1029 [2] (pheasy, with its Born charges), at
 its relaxed cell (a={cell:.4f}Aa). Its phonon branches are {rms:.1f}meV (rms)
 from those measured by inelastic neutron scattering at room temperature
 [3], and its sound velocities give a Debye temperature at 0K of {th:.0f}K.

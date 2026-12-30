@@ -56,7 +56,7 @@ OLD = compare.old( 'phonondb 2018 and OCLIMAX' )
 NEW = compare.proposed( 'shell model II, Saunderson and Peckham 1971' )
 SH1 = compare.candidate( 'shell model I, Saunderson and Peckham 1971' )
 PDB = compare.candidate( 'phonondb mp-2605 (PBEsol, with LO-TO)' )
-MP = compare.candidate( 'Materials Project mp-2605 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-2605 (pheasy, with LO-TO)' )
 cifs = ( ( 'COD 9008605 (Wyckoff 1963, NBS cell)', 'cod_9008605.cif' ),
          ( 'COD 1000044 (Primak et al. 1948)', 'cod_1000044.cif' ),
          ( 'COD 1011094 (Oftedal 1927)', 'cod_1011094.cif' ),
@@ -537,9 +537,8 @@ def export_dispersion():
               'CC-BY-4.0', phonondb_url ),
             ( 'mp', 'materialsproject_mp2605_cao', MPREF,
               'Phonon branches of CaO calculated with phonopy from the force'
-              ' constants of the Materials Project (pheasy, no non-analytic'
-              ' term, so the longitudinal optical modes near Gamma are too'
-              ' low), entry mp-2605,'
+              ' constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from its Born charges), entry mp-2605,'
               ' https://www.materialsproject.org/materials/mp-2605, the same'
               f' calculation as the phonon spectra of {fn_mp}', 'CC-BY-4.0',
               'https://next-gen.materialsproject.org/about/terms' ) ):
@@ -635,9 +634,12 @@ def validation():
         f' {dm( "pdb", "O" )}) from X-ray diffraction.' )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (pheasy,'
-        ' mp-2605, no Born charges, so without the LO-TO splitting). It'
-        ' gives the measured phonons with an rms deviation of'
-        f' {n["rms"]["mp"]:.2f} THz, a heat capacity'
+        ' mp-2605, with Born charges). Its transverse sound waves are up to'
+        f' {100 * abs( n["sound"]["mp"] ):.0f}% faster than those of the'
+        ' elastic constants and its optical branches too low: it gives the'
+        ' measured phonons with an rms deviation of'
+        f' {n["rms"]["mp"]:.2f} THz (shell model II'
+        f' {n["rms"]["new"]:.2f} THz), a heat capacity'
         f' {cvs( "mp", T4 )} from the measured one, and displacements at'
         f' 293 K of {m( "mp", "Ca" )} (Ca, {dm( "mp", "Ca" )}) and'
         f' {m( "mp", "O" )} Aa^2 (O, {dm( "mp", "O" )}) from X-ray'
@@ -687,10 +689,10 @@ def validation():
         ' 1971), against the branches of the calculations: the shell model'
         f' II of the publication behind {fn} (rms deviation'
         f' {n["rms"]["new"]:.2f} THz), phonondb ({n["rms"]["pdb"]:.2f} THz)'
-        f' and the Materials Project ({n["rms"]["mp"]:.2f} THz, no LO-TO'
-        ' splitting). xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in'
-        ' units of 2 pi/a. Lines from the zone centre: sound velocities of'
-        ' the measured elastic constants. Saunderson and Peckham left out'
+        f' and the Materials Project ({n["rms"]["mp"]:.2f} THz). xi is along'
+        ' (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from'
+        ' the zone centre: sound velocities of the measured elastic'
+        ' constants. Saunderson and Peckham left out'
         ' of their fit the eight points below 5 THz, as resolution shifts'
         ' them up, and used the elastic constants instead. The shell model'
         ' II gives the sound velocities of the elastic constants within'
@@ -715,7 +717,7 @@ extra = true
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project (PBE)"
+label = "Materials Project (pheasy, with LO-TO splitting)"
 reason = {q( reason_mp )}
 extra = true
 

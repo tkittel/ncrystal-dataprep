@@ -29,8 +29,9 @@
   phonondb mp-22875 with the LO-TO splitting (msd at 293K Tl +6%, Br +1%
   from the entropy-implied values, but Cv 15% too high at 10K, frequencies
   3.9% below the 100K measurements, TO(Gamma) and the M point 15 to 18%
-  low) and the Materials Project phonons of mp-22875 (worse in every
-  check).
+  low) and the Materials Project phonons of mp-22875 with its Born
+  charges (worse than phonondb in every check: frequencies 7.0% low, Cv
+  22% too high at 10K, msd Tl +13%, Br +5%).
 - None of the candidates agrees with every measurement within its
   uncertainty. The only measured displacement (X-ray powder, Subhadra and
   Sirdeshmukh 1978, B=2.718+-0.09 Aa^2 for both elements) is below all of
@@ -127,13 +128,13 @@ below 1 meV from the OCLIMAX processing. The NIMS entry was analysed with
 phonopy (`scripts/phonons.py`, Born charges Z*=+-2.194, eps_inf 6.50
 (measured 5.34 at 290K), 4x4x4 supercell, PBEsol a=3.8982 Aa, 2.1% below
 the file cell, no imaginary modes), and so were the Materials Project
-force constants (pheasy, a=3.9145 Aa, without NAC). The shell model is
+force constants (pheasy, a=3.9145 Aa, with their Born charges). The shell model is
 described in Own calculation.
 
 | | msd at 293K, file | shell model | phonondb | Materials Project | mean energy, file | shell model | phonondb | Materials Project |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tl | 0.0466 | 0.0370 | 0.0414 | 0.0425 Aa^2 | 4.46 | 4.72 | 4.54 | 4.42 meV |
-| Br | 0.0309 | 0.0250 | 0.0264 | 0.0265 Aa^2 | 8.57 | 8.97 | 8.70 | 8.39 meV |
+| Tl | 0.0466 | 0.0370 | 0.0414 | 0.0439 Aa^2 | 4.46 | 4.72 | 4.54 | 4.42 meV |
+| Br | 0.0309 | 0.0250 | 0.0264 | 0.0276 Aa^2 | 8.57 | 8.97 | 8.70 | 8.42 meV |
 
 Below the first grid point of the file (0.70 meV) lies 9% (Tl) and 12%
 (Br) of its msd at 293K, and below 1 meV 13% and 17% (proposed file: grid
@@ -165,7 +166,7 @@ Against the 126 modes of Table 1:
 | shell model | -0.2% | 3.4% | -13.0% | -2.0% | +2.5% | +6.7% | -5.8% | -7.5% | -0.4% | -0.6% |
 | phonondb | -3.9% | 5.9% | -17.9% | -17.9% | -1.9% | -5.4% | -16.1% | -17.8% | -14.9% | -3.0% |
 | phonondb without NAC (the file) | -6.1% | 13.7% | -66.1% | -17.9% | -66.1% | -5.4% | -16.1% | -17.8% | -14.9% | -3.0% |
-| Materials Project | -9.1% | 15.6% | -69.4% | -25.7% | -69.4% | -10.6% | -24.4% | -15.6% | -20.7% | -5.3% |
+| Materials Project | -7.0% | 8.8% | -25.7% | -25.7% | -5.3% | -10.6% | -24.4% | -15.6% | -20.7% | -5.3% |
 
 Cowley and Okazaki fitted model 14 to the symmetry directions only: on
 the zone edges it is off by rms 4.5% (phonondb 4.8%). From 100 to 295K the
@@ -191,7 +192,7 @@ to 2 theta=140 degrees (Cu K-alpha, neutral atom form factors):
 | file | 3.682 | 2.439 | 3.920 |
 | shell model | 2.924 | 1.970 | 3.073 |
 | phonondb | 3.268 | 2.087 | 3.484 |
-| Materials Project | 3.352 | 2.089 | 3.597 |
+| Materials Project | 3.469 | 2.182 | 3.722 |
 
 All candidates are above it, the shell model by 13%. X-ray B of strongly
 absorbing powders tend to be low (surface roughness), so this is weak
@@ -207,7 +208,7 @@ the scaled shell model the curves differ by:
 | file | +19.8% | +17.7% |
 | shell model | -4.9% | -4.9% |
 | phonondb | +6.2% | +0.6% |
-| Materials Project | +9.1% | +0.9% |
+| Materials Project | +12.8% | +5.4% |
 
 ![msd](results/plots/msd.svg)
 
@@ -244,7 +245,7 @@ temperature plot stops there:
 | file | +9.9% | +2.1% | -0.5% | -3.0% | -5.6% |
 | shell model | +2.6% | +0.3% | -1.0% | -3.2% | -5.7% |
 | phonondb | +7.9% | +1.5% | -0.7% | -3.1% | -5.6% |
-| Materials Project | +12.2% | +2.8% | -0.3% | -3.0% | -5.6% |
+| Materials Project | +12.1% | +2.7% | -0.4% | -3.0% | -5.6% |
 
 The phonon energies that give the measured entropy are higher than those
 of the curves by:
@@ -254,7 +255,7 @@ of the curves by:
 | file | 5.8% | 6.2% | 4.9% | 3.2% | 2.2% |
 | shell model | 1.0% | 0.7% | -0.7% | -2.5% | -3.5% |
 | phonondb | 4.4% | 4.6% | 3.2% | 1.5% | 0.5% |
-| Materials Project | 6.8% | 7.4% | 6.2% | 4.5% | 3.5% |
+| Materials Project | 6.9% | 7.5% | 6.3% | 4.5% | 3.6% |
 
 The entropy holds the softening with rising temperature, which makes the
 shell model (100K frequencies) too stiff above 200K:
@@ -270,7 +271,7 @@ temperatures from Cv:
 | file | +34.5% | +19.0% | +9.9% | +2.1% | -0.5% |
 | shell model | -6.3% | +2.0% | +2.6% | +0.3% | -1.0% |
 | phonondb | +19.6% | +15.1% | +7.9% | +1.5% | -0.7% |
-| Materials Project | +24.9% | +20.8% | +12.2% | +2.8% | -0.3% |
+| Materials Project | +35.6% | +22.4% | +12.1% | +2.7% | -0.4% |
 
 The accuracy of the measurements is 3% at 5K, 0.5% at 10K and under 0.1%
 above 20K. The shell model, fitted only to the frequencies, comes within

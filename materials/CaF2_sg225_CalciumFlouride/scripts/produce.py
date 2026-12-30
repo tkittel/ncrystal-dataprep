@@ -206,7 +206,7 @@ temperature gives {cca} and {cf}Aa^2 [5].
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [1] from the force constants of
-the Materials Project entry mp-2741 [2] (pheasy, without Born charges), at
+the Materials Project entry mp-2741 [2] (pheasy, with its Born charges), at
 its relaxed cell (a={cell:.4f}Aa). Its sound velocities give a Debye
 temperature at 0K of {th:.0f}K, the elastic constants measured at 4.2K [3]
 {thm:.0f}K. The harmonic heat capacity of the curves is {cv10} and {cv30}

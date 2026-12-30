@@ -9,8 +9,8 @@ harmonic Cv is within 2.6% of the measured Cp (Gmelin 1969) from 60 to
 diffraction (Vidal-Valat et al. 1978).
 
 Its transverse sound waves are 14% faster than those of the elastic
-constants, so below 40K its Cv is too low (-36% at 20K). The phonondb
-calculation (PBEsol) has the right sound waves, but its optical branches
-are too low: Cv 11% above Cp at 100K, displacements 13% (Ca) and 9% (O)
-too large. The force constants of the Materials Project do alike. No
-measured total cross sections of CaO were found.
+constants, so below 40K its Cv is too low (-36% at 20K). phonondb
+(PBEsol), the Materials Project and the shell model I have better sound
+waves, but their optical branches are too low: Cv 11%, 10% and 11% above
+Cp at 100K, Ca displacements 13%, 11% and 15% too large. No measured
+total cross sections of CaO were found.

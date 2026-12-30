@@ -163,12 +163,13 @@ WRAP MEASURED
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-1342 of the Materials Project [MP] (pheasy), which have no
-non-analytic term (no Born charges), at its relaxed cell (a={apdb:.4f}Aa).
-It puts the transverse optical phonons at the zone centre at {to:.2f}THz
-({tomev:.1f}meV), against {tom:.2f}THz measured by inelastic neutron
-scattering at room temperature [CHANG]. Their mean squared displacements at
-293K are {mba} (Ba) and {mo}Aa^2 (O).
+constants of mp-1342 of the Materials Project [MP] (pheasy), with the
+non-analytic term from its Born charges, at its relaxed cell
+(a={apdb:.4f}Aa). It puts the transverse optical phonons at the zone centre
+at {to:.2f}THz ({tomev:.1f}meV) and the longitudinal ones at {lo:.2f}THz
+({lomev:.1f}meV), against {tom:.2f}THz and {lom:.2f}THz measured by
+inelastic neutron scattering at room temperature [CHANG]. Their mean
+squared displacements at 293K are {mba} (Ba) and {mo}Aa^2 (O).
 
 WRAP MEASURED
 """
@@ -358,7 +359,7 @@ def shell():
 def write( c, dyn, filename, where, key = 'phonondb' ):
     m = review.msd( review.with_curves( composer( '' ), c ), 293 )
     g = phonopy( key ) if key in ( 'phonondb', 'mp' ) else shell()[key]
-    lo = ( phonopy( 'phonondb' ) if key == 'mp' else g )['gamma']['LO']
+    lo = g['gamma']['LO']
     b = vidal()
     b2u = 1 / ( 8 * np.pi**2 )
     sh = shell()['O-O']

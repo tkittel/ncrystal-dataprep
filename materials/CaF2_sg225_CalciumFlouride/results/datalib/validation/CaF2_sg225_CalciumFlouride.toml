@@ -1,7 +1,7 @@
 summary = """
 Calcium fluoride (fluorite), stable up to its melting point at 1691 K. Above about 1400 K the F ions become mobile, which the file does not describe. The lattice parameter is that of ambient conditions (Speziale and Duffy 2002). The VDOS curves come from the phonondb calculation mp-2741 (PBEsol, with Born charges), made with phonopy. Their heat capacity is within 5% of that measured on a single crystal below 15 K, but 21% above it at 30 K and 5% at 95 K, and their entropy at 298 K is 1.0% above calorimetry: the phonons are a few per cent too soft, as are the sound velocities (up to 4.8%).
 
-The displacements at room temperature are 9% (Ca) and 10% (F) below those of neutron powder diffraction and 6% and 19% above those of X-ray powder diffraction, which differ from each other by up to 24%. The force constants of the Materials Project give nearly the same curves, with a heat capacity 7.5% too high below 6 K, and without Born charges they lack the LO-TO splitting.
+The displacements at room temperature are 9% (Ca) and 10% (F) below those of neutron powder diffraction and 6% and 19% above those of X-ray powder diffraction, which differ from each other by up to 24%. The force constants of the Materials Project, with their Born charges, give nearly the same curves, but a heat capacity 7% too high below 6 K, against 3%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,14 +13,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "CaF2_sg225_CalciumFlouride_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-2741, pheasy, without Born charges, a = 5.425 Aa). Heat capacity +8% from the measured one below 6 K, +9% at 20 K, +20% at 30 K and +5% at 95 K (CaF2_sg225_CalciumFlouride.ncmat +3%, +9%, +21% and +5%), entropy at 298 K +0.7% from Todd (1949) (+1.0%), displacements within 1% of those of CaF2_sg225_CalciumFlouride.ncmat. Without Born charges its longitudinal optical modes near the zone centre are far too low (-46% at Gamma)."
+reason = "VDOS from the force constants of the Materials Project (mp-2741, pheasy, with its Born charges, a = 5.425 Aa). Heat capacity +7% from the measured one below 6 K, +9% at 20 K, +19% at 30 K and +4% at 95 K (CaF2_sg225_CalciumFlouride.ncmat +3%, +9%, +21% and +5%), entropy at 298 K +0.7% from Todd (1949) (+1.0%), displacements within 1% of those of CaF2_sg225_CalciumFlouride.ncmat. Its energies at the zone centre are -2.1% to +0.7% from the measured ones (-3.2% to +1.0%), but it is further from the heat capacity below 6 K, which tests the lowest phonon energies."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of a single crystal from 3.6 to 30 K (Huffman and Norwood 1960) and of natural crystals from 53 to 297 K (Todd 1949). CaF2_sg225_CalciumFlouride.ncmat is +3% from the measurements below 6 K, +9% at 20 K, +21% at 30 K, +10% at 54 K and +5% at 95 K: its phonons are a few per cent too soft, in line with its sound velocities (-4.8% to +0.5% from those of the elastic constants at 4.2 K) and its Debye temperature at 0 K of 505 K, against 514 K from the elastic constants and 508(5) K from the heat capacity below 8 K (both Huffman and Norwood). The curves of the Materials Project give +8%, +9%, +20%, +8% and +5%. Above 150 K the difference between Cp and the harmonic Cv, from the thermal expansion and elastic constants of Huffman and Norwood (1.1% at 150 K, 3.0% at 300 K), is larger than that between the curves, so the plot ends there. At 297 K CaF2_sg225_CalciumFlouride.ncmat is -2.2% from Todd."
+comment = "Heat capacity of a single crystal from 3.6 to 30 K (Huffman and Norwood 1960) and of natural crystals from 53 to 297 K (Todd 1949). CaF2_sg225_CalciumFlouride.ncmat is +3% from the measurements below 6 K, +9% at 20 K, +21% at 30 K, +10% at 54 K and +5% at 95 K: its phonons are a few per cent too soft, in line with its sound velocities (-4.8% to +0.5% from those of the elastic constants at 4.2 K) and its Debye temperature at 0 K of 505 K, against 514 K from the elastic constants and 508(5) K from the heat capacity below 8 K (both Huffman and Norwood). The curves of the Materials Project give +7%, +9%, +19%, +8% and +4%. Above 150 K the difference between Cp and the harmonic Cv, from the thermal expansion and elastic constants of Huffman and Norwood (1.1% at 150 K, 3.0% at 300 K), is larger than that between the curves, so the plot ends there. At 297 K CaF2_sg225_CalciumFlouride.ncmat is -2.2% from Todd."
 xmin = 3
 xmax = 150
 
@@ -58,7 +58,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0072(5) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00334) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00629). CaF2_sg225_CalciumFlouride.ncmat is -9%, -11% and +6% from them, the curves of the Materials Project -9%, -10% and +7%. The heat capacity, which like the displacements depends most on the lowest phonon energies, shows the phonons of CaF2_sg225_CalciumFlouride.ncmat to be too soft, which would make its displacements too large, not too small. At room temperature the X-ray powder values are 13% (Ca) and 24% (F) below the neutron ones, far beyond the uncertainties."
+comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0072(5) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00334) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00629). CaF2_sg225_CalciumFlouride.ncmat is -9%, -11% and +6% from them, the curves of the Materials Project -9%, -10% and +6%. The heat capacity, which like the displacements depends most on the lowest phonon energies, shows the phonons of CaF2_sg225_CalciumFlouride.ncmat to be too soft, which would make its displacements too large, not too small. At room temperature the X-ray powder values are 13% (Ca) and 24% (F) below the neutron ones, far beyond the uncertainties."
 xmin = 5
 xmax = 1000
 
@@ -105,7 +105,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Energies at the zone centre and at X at 300 K from inelastic neutron scattering (Schmalzl et al. 2003, the X point modes from the fits printed beside their Figs. 3 and 4) and sound velocities from the elastic constants of Huffman and Norwood (1960) at 4.2 K (300 K on request), against the branches of phonondb (PBEsol, a = 5.413 Aa, 0.9% below the measured one), from which the phonon spectra of CaF2_sg225_CalciumFlouride.ncmat come, and of the Materials Project (a = 5.425 Aa). phonondb gives the TO, Raman and LO energies -3.2%, +1.0% and -1.4% from the measured ones, the lowest mode at X (X'2) -6.4% and the highest (X1) -0.4%, its sound velocities -4.8% to +0.5% from those at 4.2 K and -2.4% to +3.1% from those at 300 K. The Materials Project gives -2.1%, +0.7% and -46.1% (no Born charges, so no LO-TO splitting), -3.4% and -0.6% at X, and sound velocities -4.8% to -0.9% from those at 4.2 K. The branches measured by Schmalzl et al. are shown in a figure of the publication only, so they are not shown here."
+comment = "Energies at the zone centre and at X at 300 K from inelastic neutron scattering (Schmalzl et al. 2003, the X point modes from the fits printed beside their Figs. 3 and 4) and sound velocities from the elastic constants of Huffman and Norwood (1960) at 4.2 K (300 K on request), against the branches of phonondb (PBEsol, a = 5.413 Aa, 0.9% below the measured one), from which the phonon spectra of CaF2_sg225_CalciumFlouride.ncmat come, and of the Materials Project (a = 5.425 Aa). phonondb gives the TO, Raman and LO energies -3.2%, +1.0% and -1.4% from the measured ones, the lowest mode at X (X'2) -6.4% and the highest (X1) -0.4%, its sound velocities -4.8% to +0.5% from those at 4.2 K and -2.4% to +3.1% from those at 300 K. The Materials Project gives -2.1%, +0.7% and -1.2% (with its Born charges), -3.4% and -0.6% at X, and sound velocities -4.8% to -1.7% from those at 4.2 K. The branches measured by Schmalzl et al. are shown in a figure of the publication only, so they are not shown here."
 
 [[plot.data]]
 literature = "schmalzl2003_caf2_gamma"
@@ -126,5 +126,5 @@ vdos_of_cfg = ""
 [[plot.data]]
 literature = "materialsproject_mp2741_caf2"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.09 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.05 THz, and the curves were checked by eye."
 vdos_of_datafile = "CaF2_sg225_CalciumFlouride_mp.ncmat"

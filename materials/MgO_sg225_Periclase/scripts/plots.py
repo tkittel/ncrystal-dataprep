@@ -43,7 +43,7 @@ from ncdataprep import compare, matutils, plots, review
 elements = ( 'Mg', 'O' )
 OLD = compare.old( 'phonondb 2018 and OCLIMAX' )
 NEW = compare.proposed( 'shell model D, Sangster et al. 1970' )
-MP = compare.candidate( 'Materials Project mp-1265 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-1265 (pheasy, Born charges)' )
 PDB = compare.candidate( 'phonondb mp-1265 (PBEsol)' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
@@ -667,9 +667,8 @@ def export_dispersion():
                 ' innovation', 'APL Materials 1 (2013) 011002', 2013,
                 '10.1063/1.4812323' ),
               'Phonon branches of MgO calculated with phonopy from the force'
-              ' constants of the Materials Project (pheasy, no non-analytic'
-              ' term, so the longitudinal optical modes near Gamma are too'
-              ' low), entry mp-1265,'
+              ' constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from its Born charges), entry mp-1265,'
               ' https://www.materialsproject.org/materials/mp-1265, the same'
               f' calculation as the phonon spectra of {fn_mp}',
               'CC-BY-4.0', 'https://next-gen.materialsproject.org/about/terms'
@@ -783,16 +782,16 @@ def validation():
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project (PBE)"
+label = "Materials Project (pheasy)"
 reason = "VDOS from the force constants of the Materials Project (pheasy, \
-mp-1265, no Born charges). Its displacements at 293K ({m( 'mp', 'Mg' )} and \
+mp-1265, with Born charges). Its displacements at 293K ({m( 'mp', 'Mg' )} and \
 {m( 'mp', 'O' )} Aa^2 for Mg and O) are close to those of {fn}, and so is its \
 heat capacity below 30K, but it is {b['mp'][1]:.1%} above the measured one at \
 50K ({fn}: {b['new'][1]:+.1%}). Its shear waves set by C44 are \
 {100 * abs( n['c44']['mp'] ):.1f}% \
-slower than those of the measured elastic constants, and without the \
-non-analytic term its longitudinal optical modes near the zone centre are up \
-to {n['lo']['mp']:.0f} THz too low."
+slower than those of the measured elastic constants, and its longitudinal \
+optical modes are up to {n['lo']['mp']:.1f} THz from those measured by \
+neutrons ({fn}: {n['lo']['shellD']:.1f} THz)."
 extra = true
 
 [[datafile]]
@@ -859,7 +858,8 @@ elastic constants at room temperature) is below the 946K that Barron et al. \
 derive at 0K, so Cv is 4% high below 30K. The Materials Project gives \
 {b['mp'][0]:+.1%}, {b['mp'][1]:+.1%} and {b['mp'][2]:+.1%} at 20, 50 and \
 100K, phonondb {b['pdb'][0]:+.1%}, {b['pdb'][1]:+.1%} and \
-{b['pdb'][2]:+.1%}. Both have shear waves \
+{b['pdb'][2]:+.1%}. They have shear waves \
+{100 * abs( n['c44']['mp'] ):.1f}% and \
 {100 * abs( n['c44']['phonondb'] ):.1f}% slower than those of the measured \
 elastic constants (see the phonon dispersion)."
 xmin = 5

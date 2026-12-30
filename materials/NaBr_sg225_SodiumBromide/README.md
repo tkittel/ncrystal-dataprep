@@ -34,11 +34,12 @@
   +1% (Br), measured frequencies with an rms deviation of 4.2% (transverse
   acoustic modes 4.9% low on average).
 - Also judged: the force constants of the Materials Project (mp-22916,
-  pheasy, no Born charges, `output/NaBr_sg225_SodiumBromide_mp.ncmat`):
-  shear waves 30% slower than the ultrasonic ones, rms 11% from the
-  measured frequencies, +18 to +91% from the low temperature heat
-  capacity, msd +25% (Na) and +12% (Br). It loses to the shell model and
-  phonondb on every measurement.
+  pheasy, with Born charges, `output/NaBr_sg225_SodiumBromide_mp.ncmat`):
+  shear waves 20% slower than the ultrasonic ones, rms 6% from the
+  measured frequencies, +14 to +69% from the low temperature heat
+  capacity, msd +21% (Na) and +8% (Br). It loses to the shell model and
+  phonondb on all of these. Only the entropy at 298.15 K is closer
+  (phonon energies -0.2%, shell model -1.2%, phonondb -1.1%).
 
 ## Review of the existing file
 
@@ -126,8 +127,8 @@ Four candidates:
 - the current phonondb entry, analysed with phonopy
   (`scripts/phonons.py`, Born charges included, no imaginary modes, also
   without Born charges for comparison),
-- the force constants of the Materials Project (mp-22916, pheasy, no Born
-  charges, a=5.9303 Aa), analysed with phonopy in the same script (no
+- the force constants of the Materials Project (mp-22916, pheasy, with
+  Born charges, a=5.9303 Aa), analysed with phonopy in the same script (no
   imaginary modes),
 - the rigid-shell models I to V of Reid et al. 1970, recalculated with
   `scripts/shellmodel.py` (`ncdataprep.rocksalt`) from the parameters of
@@ -147,8 +148,8 @@ Four candidates:
 | Na | 0.02911 | 0.02492 | 0.02635 | 0.02549 Aa^2 | 17.17 | 17.16 | 17.37 meV |
 | Br | 0.02468 | 0.02023 | 0.02149 | 0.02058 Aa^2 | 9.87 | 10.07 | 10.09 meV |
 
-The curves of the Materials Project give 0.02821 (Na) and 0.02381 Aa^2
-(Br), mean energies 17.23 and 9.93 meV.
+The curves of the Materials Project give 0.02722 (Na) and 0.02291 Aa^2
+(Br), mean energies 17.32 and 9.97 meV.
 
 (phonopy on its 23x23x23 mesh undersamples the acoustic modes near Gamma,
 so its msd is 3 to 4% below that of the curves, which follow E^2 below
@@ -172,7 +173,7 @@ temperatures and as Cv/Cp - 1:
 | NCrystal 4.4.6 | +98% | +97% | +60% | +28% | 179 K |
 | shell model II | +6% | +6% | +3% | +4% | 221 K |
 | phonondb | +27% | +27% | +21% | +14% | 208 K |
-| Materials Project | +89% | +87% | +47% | +22% | 182 K |
+| Materials Project | +67% | +66% | +35% | +18% | 190 K |
 
 The elastic constants measured at 4 K (Reid et al., Table V) give 224.4 K,
 as Birch et al. find (224.6 K). The shell model, fitted at 295 K, gives
@@ -186,8 +187,8 @@ Heat capacity and entropy against NIST-JANAF:
 
 The entropy implies phonon energies +4.0%, +2.8% and +1.1% from those of
 the file at 100, 200 and 298.15 K, +1.7%, +0.5% and -1.2% from those of the
-shell model, +2.0%, +0.7% and -1.1% from those of phonondb and +3.3%,
-+2.1% and +0.3% from those of the Materials Project. The
+shell model, +2.0%, +0.7% and -1.1% from those of phonondb and +2.7%,
++1.5% and -0.2% from those of the Materials Project. The
 measurements of Gardner and Taylor 1964 from 7 to 300 K behind the table
 would test the range from 20 to 100 K, where the candidates differ most
 apart from the lowest temperatures (papers wanted).
@@ -204,7 +205,7 @@ B Na 1.55(15), Br 1.14(10) Aa^2, msd 0.0196(19) and 0.0144(13) Aa^2):
 | Na vs COD 3500146 | +29% (4.8 sigma) | +11% (1.7 sigma) | +17% (2.8 sigma) |
 | Br vs COD 3500146 | +16% (5.8 sigma) | -5% (1.7 sigma) | +1% (0.5 sigma) |
 
-(Materials Project: Na +25%, 4.1 sigma, Br +12%, 4.4 sigma.)
+(Materials Project: Na +21%, 3.4 sigma, Br +8%, 2.8 sigma.)
 
 The powder values are far below all three (Br 33% below the single
 crystal). A single crystal refinement without extinction correction
@@ -222,9 +223,9 @@ polarisation relative to the wave vector (`scripts/branches.py`), and the
 calculated mode of the same name nearest to the measured frequency is
 taken. The single TA branch of Table I along (xi,xi,0) matches the one
 polarised along [001] in both calculations. Without Born charges phonondb
-is off by rms 9%, the Materials Project (also without them, and with
-shear waves 30% slower than the ultrasonic ones) by rms 11% (TA -8.5% on
-average). The measured phonons rise more steeply than the
+is off by rms 9%. The Materials Project, with its Born charges but with
+shear waves 20% slower than the ultrasonic ones, is off by rms 6% (TA
+-8.2% on average). The measured phonons rise more steeply than the
 ultrasonic sound velocities (LA along (xi,0,0) by 6%), so both
 calculations exceed them: the shell model by +3 to +11%, phonondb by -5
 to +9%.
@@ -237,7 +238,7 @@ Below the Bragg cut-off the candidates are within 0.2% of the file (the
 inelastic part is small against the absorption and incoherent parts). The
 Bragg cross section near 1 Aa is 19.5% (shell model) and 13.2% (phonondb)
 above that of the file at 293 K, 8.0% and 5.5% at 77 K (Materials Project
-3.4% and 1.5%), from the smaller
+7.2% and 3.1%), from the smaller
 displacements. Epithermal: Koester et al. give 10.02(4) b per NaBr at
 1.26 eV and 9.73(5) b at 5.19 eV (Br plus Na), NCrystal 9.81 and 9.28 b.
 For Br alone they are +2.8% and +6.9% above the NCrystal free atom value

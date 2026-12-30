@@ -111,7 +111,7 @@ def alt_mp():
 
 LBL_SHELL = 'shell model fitted to the frequencies at 85 K'
 LBL_PDB = 'phonondb mp-23231 (PBEsol, with NAC)'
-LBL_MP = 'Materials Project mp-23231 (PBEsol)'
+LBL_MP = 'Materials Project mp-23231 (pheasy, with NAC)'
 
 def vdos_files():
     return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ), stdlib() ),

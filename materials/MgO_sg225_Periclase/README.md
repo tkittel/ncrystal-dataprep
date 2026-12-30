@@ -42,9 +42,10 @@
   for in `papers_wanted`). Their fit at 77K, quoted by Barker et al.
   (2008), is 7 to 17% above all candidates from 0.5 to 1.4 nm
   (`xs_cold.svg`), where the candidates differ by 2% at most.
-- **Materials Project** (mp-1265, PBE, pheasy, `output/..._mp.ncmat`, extra
-  file): Cv/Cp-1 +4.0% at 20K, +5.2% at 50K, +3.5% at 100K, msd Mg 0.00394, O 0.00398 (ratio 1.01), C44
-  shear waves 4.5% slow, no LO-TO splitting (LO up to 8.9 THz low).
+- **Materials Project** (mp-1265, pheasy, with Born charges,
+  `output/..._mp.ncmat`, extra file): Cv/Cp-1 +4.0% at 20K, +5.4% at 50K,
+  +3.4% at 100K, msd Mg 0.00394, O 0.00398 (ratio 1.01), C44 shear waves
+  3.4% slow, LO within 1.2 THz of the measured ones.
 - **phonondb** (mp-1265, PBEsol, with Born charges,
   `output/..._phonondb.ncmat`, extra file): the same force constants as
   the curves of NCrystal 4.4.6, but without their OCLIMAX artefacts.
@@ -54,7 +55,7 @@
   entropy, msd of Mg and O, vdos without data, dispersion).
 - The measured heat capacity of Barron, Berg and Morrison (1959), 9.8 to
   270K, confirms D: from 40 to 270K its Cv is within 2.9% of it (+2.7% at
-  50K, Materials Project +5.2%, phonondb +14.0%), and below 30K 4% high
+  50K, Materials Project +5.4%, phonondb +14.0%), and below 30K 4% high
   like the Materials Project, as expected for room temperature phonons
   (see Choice). Thiyagarajan et al. (1998) is not held: it would not
   decide between the candidates (see Sources).
@@ -96,7 +97,7 @@
 - Structure: Hazen, Am. Mineral. 61 (1976) 266, COD 9000490 (24C).
 - Phonons, calculated: phonondb mp-1265 (PBEsol, Born charges, A. Togo,
   NIMS MDR, CC-BY-4.0), force constants of the Materials Project mp-1265
-  (pheasy, no Born charges).
+  (pheasy, with Born charges).
 - Phonons, shell models: M. J. L. Sangster, G. Peckham, D. H. Saunderson,
   J. Phys. C 3 (1970) 1026, doi:10.1088/0022-3719/3/5/017. Table 1 (LO
   frequencies measured by neutrons, with those of models A to G), Table 3
@@ -225,7 +226,8 @@ compares the Bragg cross sections.
 - Model C: the A' read first from the text layer (-0.122) is -0.722 on the
   page. With it, the sound velocities of C agree with the measured ones.
 - phonondb mp-1265 (PBEsol, Born charges) and Materials Project mp-1265
-  (pheasy, no Born charges) with phonopy (`scripts/phonons.py`).
+  (pheasy, Born charges 1.951, eps_inf 3.154) with phonopy
+  (`scripts/phonons.py`).
 
 ### Against the measurements
 
@@ -239,7 +241,7 @@ Sangster et al. (rms and largest deviation of 18 points):
 |---|---|---|---|---|---|---|---|---|---|---|
 | NCrystal 4.4.6 | +137% | +43% | +13.0% | +3.4% | +0.7% | +25% | +6.1% | 0.00488/0.00487 | | |
 | phonondb | +12.5% | +14.1% | +7.7% | +2.4% | +0.2% | +10.3% | +3.4% | 0.00409/0.00408 | -4.5% | 0.61/-1.36 |
-| Materials Project | +4.3% | +5.2% | +3.4% | +0.8% | -0.6% | +4.2% | +1.3% | 0.00394/0.00398 | -4.5% | 2.97/-8.91 |
+| Materials Project | +4.2% | +5.4% | +3.3% | +0.7% | -0.7% | +4.2% | +1.2% | 0.00394/0.00398 | +4.1% | 0.44/-1.16 |
 | shell A | +3.6% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | 0.80/+2.13 |
 | shell B | +4.3% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | 0.70/+1.44 |
 | shell C | +3.1% | -2.7% | -1.1% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | 0.51/+1.21 |
@@ -274,7 +276,7 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   constants, with two parameters fitted to the measured phonons, and it is the model Sangster et al. compare with
   the heat capacity of Barron et al. (Debye temperatures, their Fig. 4,
   good agreement). Against Barron et al. it is +4.0% at 20K, +2.7% at
-  50K and +2.2% at 100K, the Materials Project +4.0%, +5.2% and +3.5%,
+  50K and +2.2% at 100K, the Materials Project +4.0%, +5.4% and +3.4%,
   phonondb +12.2%, +14.0% and +7.8%. E is nearly identical to D. F and G
   are closer to the measured Cp (within 1.5% from 20 to 100K), but they are
   not fitted to the elastic constants (sound 4.5% and 1.7% too fast at room
@@ -313,7 +315,8 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   (1.00 and 1.01).
 - An own DFPT would add one more DFT candidate. It would settle nothing
   that the shell models fitted to the measured phonons do not, as the
-  DFT candidates miss C44 by 4.5% with PBEsol and pheasy alike. Cost about
+  DFT candidates miss C44 by 4.5% (phonondb) and 3.4% (Materials
+  Project). Cost about
   1 to 2 hours on 4 cores for this 2-atom cell. Not done.
 
 ## Validation

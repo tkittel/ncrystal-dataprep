@@ -30,7 +30,7 @@
 # TlBr_sg221_ThaliumBromide_phonondb.ncmat and TlBr_sg221_ThaliumBromide_mp
 # .ncmat, the same with the VDOS curves of phonondb mp-22875 (with the LO-TO
 # splitting from its Born charges) and of the Materials Project phonons
-# (pheasy), alternatives.
+# (pheasy, with its Born charges), alternatives.
 
 import csv
 import json
@@ -112,10 +112,10 @@ References:
 
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonons of mp-22875 in the Materials Project [2] (pheasy, without
-the LO-TO splitting), at its relaxed cell (a={a_mp:.4f}Aa). Their mean
-squared displacements at 293K are {msd_tl:.4f}Aa^2 (Tl) and {msd_br:.4f}Aa^2
-(Br).
+of the phonons of mp-22875 in the Materials Project [2] (pheasy, with the
+LO-TO splitting from its Born charges), at its relaxed cell
+(a={a_mp:.4f}Aa). Their mean squared displacements at 293K are
+{msd_tl:.4f}Aa^2 (Tl) and {msd_br:.4f}Aa^2 (Br).
 
 References:
  [1]: "First principles phonon calculations in materials science",

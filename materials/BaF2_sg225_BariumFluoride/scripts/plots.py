@@ -524,7 +524,8 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp1029_baf2', mp_ref,
         'Phonon branches of BaF2 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no Born charges),'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges),'
         f' entry mp-1029, {mp_url}, the same calculation as the phonon'
         ' spectra of BaF2_sg225_BariumFluoride_mp.ncmat,' + branch_text
         + ' by the overlap of the eigenvectors at neighbouring wave vectors.',
@@ -734,17 +735,21 @@ def comments():
                  f' 100 K, entropy {pc( r["s"][298.15], 1 )} at 298 K' )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-1029,'
-        f' pheasy, without Born charges, a = {mp["cell"]:.3f} Aa): '
+        f' pheasy, with its Born charges, a = {mp["cell"]:.3f} Aa): '
         + thermo( q ) + f' (BaF2_sg225_BariumFluoride.ncmat'
         f' {pc( p["cv"][100.0], 1 )} and {pc( p["s"][298.15], 1 )}),'
         ' displacements at 293 K'
         f' {pc( q["msd293"]["Ba"] / b["Ba"][0] - 1, 1 )} (Ba) and'
         f' {pc( q["msd293"]["F"] / b["F"][0] - 1, 1 )} (F) from the'
-        ' recommended values of Butt et al. 1993. Its branches are'
-        f' {rms["mp"]:.1f} meV (rms) from the measured ones, its transverse'
-        f' sound velocities {rng( [ ds["mp"][i] for i in ( 1, 3, 4, 6 ) ] )}'
-        ' from those of the elastic constants, and without Born charges its'
-        ' longitudinal optical modes near the zone centre are far too low.' )
+        ' recommended values of Butt et al. 1993'
+        f' (BaF2_sg225_BariumFluoride.ncmat'
+        f' {pc( p["msd293"]["Ba"] / b["Ba"][0] - 1, 1 )} and'
+        f' {pc( p["msd293"]["F"] / b["F"][0] - 1, 1 )}). Its branches are'
+        f' {rms["mp"]:.2f} meV (rms) from the measured ones'
+        f' (BaF2_sg225_BariumFluoride.ncmat {rms["phonondb"]:.2f} meV), its'
+        ' transverse sound velocities'
+        f' {rng( [ ds["mp"][i] for i in ( 1, 3, 4, 6 ) ] )} from those of the'
+        ' elastic constants.' )
     reason_sm = (
         'VDOS from the shell model fitted by Hurrell and Minkiewicz (1970) to'
         ' their measured phonon branches (parameters of their Table 2,'
@@ -808,8 +813,9 @@ def comments():
         ' room temperature, against the branches of phonondb (PBEsol, with'
         f' Born charges, a = {ph["cell"]:.3f} Aa), from which the phonon'
         ' spectra of BaF2_sg225_BariumFluoride.ncmat come, of the Materials'
-        f' Project (a = {mp["cell"]:.3f} Aa, no Born charges) and of the shell'
-        ' model fitted to the measured energies by Hurrell and Minkiewicz.'
+        f' Project (a = {mp["cell"]:.3f} Aa, with Born charges) and of the'
+        ' shell model fitted to the measured energies by Hurrell and'
+        ' Minkiewicz.'
         f' With the nearest branch, phonondb is {rms["phonondb"]:.1f} meV'
         f' (rms) from the measured energies, the Materials Project'
         f' {rms["mp"]:.1f} meV and the shell model {rms["shellmodel"]:.1f}'
