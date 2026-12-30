@@ -23,7 +23,8 @@
 
 
 # Phonons of anatase from phonondb (mp-390, PBEsol) and from the force
-# constants of the Materials Project (mp-390, VASP and pheasy, PBE): VDOS
+# constants of the Materials Project (mp-390, VASP and pheasy, with the Born
+# effective charges of the same calculation, applied by phonons.load_mp): VDOS
 # per element, and for phonondb also per principal axis of the
 # displacements of each site and the displacements (uij) at 293K, in the
 # setting of Horn et al. (1972).

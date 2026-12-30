@@ -13,11 +13,11 @@ powder diffractometers.
   at their representative positions, density 2.9924 g/cm3 (measured in the
   CIF: 2.93(3)).
 - **VDOS curves** of the Materials Project phonons of mp-555730 (VASP and
-  pheasy, PBEsol, 2x2x2 supercell of the 42 atom primitive cell, 336
-  atoms), analysed with phonopy here. msd at 293.15K 6 to 10% below the
-  Ueq of Courbion and Ferey.
-- **uij** for all six sites (anisotropy 0.14 to 1.02), shapes at 293K from
-  the same phonons. They change Bragg cross sections by 0.78% on average.
+  pheasy, 2x2x2 supercell of the 42 atom primitive cell, 336 atoms), with
+  their Born effective charges, analysed with phonopy here. msd at 293.15K
+  5 to 7% below the Ueq of Courbion and Ferey.
+- **uij** for all six sites (anisotropy 0.15 to 1.01), shapes at 293K from
+  the same phonons. They change Bragg cross sections by 0.77% on average.
 - Candidate not proposed (`output/Na2Ca3Al2F14_sg199_NAC_phonondb.ncmat`,
   shown on request on the validation page): VDOS and uij shapes of
   phonondb mp-555730 (PBEsol, 84 atom supercell), msd 3 to 12% above the
@@ -43,10 +43,11 @@ None: a new file.
   elements Na, Ca, Al, F: four entries, the others NaCaAlF6 and
   Na4Ca4Al7F33).
 - Materials Project mp-555730 (CC BY 4.0): structure (PBE, a=10.3726 Aa),
-  phonon DOS and force constants (pheasy, PBEsol, a=10.2121 Aa, no
-  imaginary modes, fit error 2%). Its phonon document has Born charges
-  (epsilon 2.06), which `fetch.mp_force_constants` does not keep: the
-  phonons here have no LO-TO splitting.
+  phonon DOS and force constants (pheasy, a=10.2121 Aa, no imaginary
+  modes, fit error 2%), and the Born effective charges and electronic
+  dielectric tensor (epsilon 2.06) of the same phonon document
+  (`mp-555730_born.json`, applied by `phonons.load_mp`). The LO-TO
+  splitting raises the highest mode at Gamma from 79.9 to 83.8 meV.
 - phonondb mp-555730 (A. Togo, PBEsol, CC BY 4.0, a=10.2018 Aa, no Born
   charges): https://mdr.nims.go.jp/datasets/47ba3351-ef85-4549-8f94-22cfa695ec26
 - Balic-Zunic et al. 2018 (Minerals 8, 553, open access, read): natural
@@ -86,8 +87,8 @@ structures compared, all with the dynamics of the proposed file:
 ![Structures compared](results/plots/structures.svg)
 
 mp-555730 is the same structure with a 1.1% larger PBE cell: listed as
-compatible. The PBEsol cells of the phonon calculations (10.212 and 10.202
-Aa) are 0.4 and 0.5% smaller than that of Courbion and Ferey.
+compatible. The cells of the phonon calculations (10.212 and 10.202 Aa)
+are 0.4 and 0.5% smaller than that of Courbion and Ferey.
 
 **uij.** All sites are anisotropic (`matutils.ANISO_THRESHOLD` 0.05). The
 shapes of the Materials Project phonons at 293K (symmetrised to the site,
@@ -97,44 +98,46 @@ those of the Materials Project):
 
 | Site | MP | phonondb | COD 1000236 | angles | Courbion and Ferey | angles |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ca 12b (2) | 0.18 | 0.25 | 0.16 | 4 (unique axis) | 0.16 | 4 |
-| Al 8a (3) | 0.14 | 0.10 | 0.08 | 0 ([111]) | 0.08 | 0 |
-| Na 8a (3) | 0.99 | 0.95 | 0.97 | 0 ([111]) | 0.97 | 0 |
-| F1 24c | 0.73 | 0.65 | 0.65 | 15, 70, 72 | 0.64 | 2, 6, 5 |
-| F2 24c | 1.02 | 0.96 | 0.90 | 81, 45, 86 | 0.91 | 1, 2, 2 |
-| F3 8a (3) | 0.44 | 0.42 | 0.40 | 0 ([111]) | 0.40 | 0 |
+| Ca 12b (2) | 0.17 | 0.25 | 0.16 | 3 (unique axis) | 0.16 | 3 |
+| Al 8a (3) | 0.15 | 0.10 | 0.08 | 0 ([111]) | 0.08 | 0 |
+| Na 8a (3) | 0.98 | 0.95 | 0.97 | 0 ([111]) | 0.97 | 0 |
+| F1 24c | 0.72 | 0.65 | 0.65 | 15, 70, 72 | 0.64 | 1, 5, 5 |
+| F2 24c | 1.01 | 0.96 | 0.90 | 81, 45, 86 | 0.91 | 1, 2, 2 |
+| F3 8a (3) | 0.43 | 0.42 | 0.40 | 0 ([111]) | 0.40 | 0 |
 
 The measured shapes of Courbion and Ferey agree with both calculations
-(independent of each other) within 6 degrees and 0.1 in anisotropy. COD
+(independent of each other) within 6 degrees and 0.1 in anisotropy
+(the Materials Project within 5 degrees). COD
 1000236 has U12 and U23 of F1 and F2 exchanged relative to the paper
 (read off in the paper's column order U23 U13 U12), and then does not
 agree. For sites on the 3-fold axis (U12=U13=U23) and Ca (U12=U13=0 by
 symmetry, U23=0) the exchange changes nothing. The file takes its uij
 shapes from the phonons. Bragg cross sections with the uij shapes of
-Courbion and Ferey differ from the proposed file by 0.10% on average,
-with those of COD 1000236 by 0.65%, without uij by 0.78%:
+Courbion and Ferey differ from the proposed file by 0.08% on average,
+with those of COD 1000236 by 0.65%, without uij by 0.77%:
 
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` (structure factors of NCrystal against an independent sum with
-the operations of hall number 493): 5e-14 for 2160 hkl (d>0.8 Aa), 2.8 with
+the operations of hall number 493): 5e-14 for 2160 hkl (d>0.8 Aa), 2.9 with
 the off-diagonal uij of F negated. Na moves least along [111] (U12/U11
 -0.33, measured -0.32). At 20K NCrystal warns that the Na uij can not be
 fully reproduced from its VDOS in inelastic scattering (ratio 2.8 instead
-of 3.9): a limit of the format, Bragg scattering is not affected.
+of 3.8): a limit of the format, Bragg scattering is not affected.
 
 ## Dynamics
 
 ### Candidates
 
-Both calculations are PBEsol at nearly the same cell, analysed here with
-the same phonopy pipeline (`scripts/phonons.py`, sites mapped by
+Both calculations are at nearly the same cell (phonondb PBEsol, the
+Materials Project with its Born charges, phonondb without), analysed here
+with the same phonopy pipeline (`scripts/phonons.py`, sites mapped by
 `phonons.match_setting`, through the conventional cell for the primitive
 cell of the Materials Project):
 
 | | supercell | imaginary modes (11^3 mesh) | lowest optical at Gamma | mean energy Na, Ca, Al, F [meV] |
 | --- | --- | --- | --- | --- |
-| Materials Project (pheasy) | 336 atoms | 0 | 2.41 THz | 20.29, 27.87, 57.12, 37.00 |
+| Materials Project (pheasy) | 336 atoms | 0 | 2.41 THz | 20.32, 27.92, 57.17, 37.02 |
 | phonondb | 84 atoms | 12 (lowest -0.20 THz) | 2.34 THz | 20.10, 27.59, 56.87, 36.87 |
 
 The curves agree above 6 meV (mean energies within 1%):
@@ -148,16 +151,20 @@ and the others are slow. Sound velocities at q=0.03/Aa (km/s, TA, TA, LA):
 
 | | [100] | [110] | [111] |
 | --- | --- | --- | --- |
-| Materials Project | 3.34, 3.71, 4.87 | 3.08, 3.54, 5.17 | 3.21, 3.27, 5.24 |
+| Materials Project | 3.05, 3.28, 5.23 | 3.02, 3.24, 5.20 | 3.02, 3.21, 5.19 |
+| Materials Project without Born charges | 3.34, 3.71, 4.87 | 3.08, 3.54, 5.17 | 3.21, 3.27, 5.24 |
 | phonondb | 2.53, 3.29, 4.26 | 1.68, 2.99, 4.65 | 1.79, 2.56, 4.81 |
 
-So the VDOS/E^2 of phonondb is about twice that of the Materials Project
-from 2 to 6 meV for all elements:
+The Born charges make the sound velocities of the Materials Project
+nearly isotropic, and lower the transverse ones along [100] by 9 and 12%.
+The VDOS/E^2 of phonondb is 1.5 to 1.8 times that of the Materials
+Project from 2 to 6 meV (1.8 to 2.0 times without the Born charges):
 
 ![VDOS over E^2](results/plots/vdos_low.svg)
 
-Below 6 meV lies 5 to 18% of the 1/E^2 weight of the Materials Project
-curves and 10 to 35% of that of phonondb. Without measured elastic
+Below 6 meV lies 6 to 22% of the 1/E^2 weight of the Materials Project
+curves (5 to 19% without the Born charges) and 11 to 38% of that of
+phonondb. Without measured elastic
 constants or a measured phonon spectrum, the Materials Project calculation
 is the numerically sound one. A cross-check with Euphonic was not made (not
 installed). An own DFPT was not run (42 atoms in the primitive cell, well
@@ -173,16 +180,17 @@ mean of its sites by multiplicity, 0.0122, 0.0144, 0.0104 Aa^2):
 | | Na | Ca | Al | F |
 | --- | --- | --- | --- | --- |
 | Ueq, Courbion and Ferey [Aa^2] | 0.0273 | 0.00823 | 0.0075 | 0.01289 |
-| proposed (Materials Project) | 0.02559 (-6.3%) | 0.00751 (-8.8%) | 0.00679 (-9.5%) | 0.01212 (-6.0%) |
+| proposed (Materials Project) | 0.02566 (-6.0%) | 0.00771 (-6.3%) | 0.00696 (-7.2%) | 0.01228 (-4.7%) |
+| Materials Project without Born charges | 0.02559 (-6.3%) | 0.00751 (-8.8%) | 0.00679 (-9.5%) | 0.01212 (-6.0%) |
 | phonondb | 0.02799 (+2.5%) | 0.00871 (+5.8%) | 0.00839 (+11.8%) | 0.01370 (+6.3%) |
 
 ![msd](results/plots/msd.svg)
 
-The mean distance is 7.7% (proposed) and 6.6% (phonondb), on opposite
-sides: the measurement does not decide. Per F site, the Materials Project
-Ueq (phonopy, 11^3 mesh) are 7.5, 8.1 and 10.5% below the measured ones
-(element mean 8.1%): the pattern of the
-sites is reproduced. A harmonic calculation at 0K for a cell 1.3% smaller
+The mean distance is 6.1% (proposed, 7.7% without the Born charges) and
+6.6% (phonondb), on opposite sides: the measurement does not decide. Per F
+site, the Materials Project Ueq (phonopy, 11^3 mesh) are 6.5, 7.2 and 8.9%
+below the measured ones (element mean 7.1%): the pattern of the sites is
+reproduced. A harmonic calculation at 0K for a cell 1.3% smaller
 in volume than the measured one is expected to be too stiff at room
 temperature: with the Grueneisen parameter 1.41 of Gheribi and Chartrand
 (DFT), the volume alone softens the phonons by about 2%, raising the msd by
@@ -191,32 +199,32 @@ several %: no absorption correction (judged small by the authors),
 extinction and thermal diffuse scattering not mentioned, and the paper
 does not state the temperature.
 
-At 20K the candidates differ by 3 to 6% in msd (zero-point motion). Cv
-differs by +79% at 10K, +21% at 20K, +2.4% at 50K and +0.1% at 298K
-(phonondb against proposed), entropy at 298.15K 23.12 against 22.90 J/(K
+At 20K the candidates differ by 3 to 5% in msd (zero-point motion). Cv
+differs by +61% at 10K, +19% at 20K, +2.5% at 50K and +0.1% at 298K
+(phonondb against proposed), entropy at 298.15K 23.12 against 22.89 J/(K
 mol atoms). No measured heat capacity exists to test this:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
 Cross sections: total cross sections of the polycrystal differ by less
 than 0.6% (1 to 8 Aa, 20 and 293K), the inelastic part (`bragg=0`) at
-293K by up to 9.4% (1.8 Aa) and at 20K by up to 3%:
+293K by up to 8.3% (1.8 Aa) and at 20K by up to 2.7%:
 
 ![Cross sections](results/plots/xs.svg)
 
 ### Choice
 
 Proposed: the Materials Project phonons, for VDOS and uij shapes. They have
-no imaginary modes and a supercell four times larger. Their msd are 6 to
-10% below the single measurement, by about what the harmonic, small-cell
+no imaginary modes, a supercell four times larger and the Born charges of
+the same calculation. Their msd are 5 to 7% below the single measurement, by about what the harmonic, small-cell
 calculation is expected to lack at room temperature. phonondb is as far
 above, with an acoustic region shown to be wrong. A decision for the
 maintainer (`open.json`).
 
 Limits of the file: harmonic phonons of 0K, so the msd at and above room
 temperature is likely too low by several %, more when hot (no measurement
-above room temperature to tell by how much). No LO-TO splitting (Born
-charges not used). Inelastic scattering in the incoherent approximation.
+above room temperature to tell by how much). Inelastic scattering in the
+incoherent approximation.
 
 ## Validation
 

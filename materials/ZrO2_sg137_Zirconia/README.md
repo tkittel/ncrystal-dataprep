@@ -16,12 +16,12 @@
   nanocrystalline) give O and Zr largest along c, with a U13 for O which
   the site symmetry forbids. Frey, Boysen and Vogt 1990 (neutron, 1100 to
   1800 K) give their anisotropic values only in figures and a deposited
-  supplement. Both calculations (phonondb
-  and the Materials Project) agree on the shape within 1.4%. A decision for
-  the maintainer (`open.json`).
+  supplement. Both calculations (phonondb and the Materials Project)
+  agree on the shape within 1.6%. A decision for the maintainer
+  (`open.json`).
 - The VDOS curves of the file are good: the PBEsol calculation of phonondb
-  (with LO-TO splitting) and the force constants of the Materials Project
-  give msd within 4%, Cv within 0.9% at 100 K and entropies within 0.3% at
+  and the force constants of the Materials Project (both with LO-TO
+  splitting from their Born charges) give msd within 4%, Cv within 0.9% at 100 K and entropies within 0.3% at
   1500 to 2600 K. Neither is better against the measurements, so no VDOS
   change is proposed.
 - Header problems of the file, to fix with any change of it: doubled
@@ -96,8 +96,10 @@ the maintainer decides (`open.json`). The proposed file fixes all of them.
   https://mdr.nims.go.jp/datasets/c83522d9-dd7e-4f0c-991c-f8e4c90cf312
   (the triage found its phonopy_params.yaml.xz byte-identical to the one
   behind the file).
-- Materials Project mp-2574: total phonon DOS and force constants
-  (pheasy, without Born charges, CC BY 4.0).
+- Materials Project mp-2574: total phonon DOS, force constants (pheasy),
+  and the Born effective charges and electronic dielectric tensor of the
+  same phonon document (`mp-2574_born.json`, applied by
+  `phonons.load_mp`), CC BY 4.0.
 - NIST-JANAF table O-052 (ZrO2): monoclinic up to 1478 K (not this
   phase), tetragonal (phase II) above, with a constant Cp of 74.475 J/(K
   mol), liquid at 2950 K. Used from 1500 to 2600 K (the tetragonal phase
@@ -172,17 +174,17 @@ proposed file).
 | file (NCrystal 4.4.6) | 0.00432 | 0.00619 |
 | phonondb curves | 0.00417 | 0.00614 |
 | phonopy, phonondb (extrapolated) | 0.00417 | 0.00614 |
-| Materials Project curves | 0.00420 | 0.00614 |
-| phonopy, Materials Project (extrapolated) | 0.00422 | 0.00616 |
+| Materials Project curves | 0.00417 | 0.00610 |
+| phonopy, Materials Project (extrapolated) | 0.00418 | 0.00611 |
 
 The msd of phonopy are extrapolated linearly in 1/mesh from meshes 31 x 31
 x 21 and 41 x 41 x 29 (23 x 23 x 15: Zr 0.00410, O 0.00607). The mean
 energies are 25.73 (Zr) and 54.58 meV (O) for the file, 25.76 and 54.85
-meV for phonondb, 25.77 and 54.87 meV for the Materials Project. The Zr
+meV for phonondb, 25.81 and 54.92 meV for the Materials Project. The Zr
 msd of the file is 3.6% above phonopy, mostly from the E^2 filling below
 11.5 meV. The harmonic Cv of the file is 22.18, 44.62 and 56.88 J/(K mol
 ZrO2) at 100, 200 and 298.15 K, of phonondb 22.06, 44.49 and 56.77, of the
-Materials Project 21.99, 44.46 and 56.76.
+Materials Project 21.98, 44.43 and 56.74.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -194,7 +196,7 @@ for the O at (0,1/2,0.203)):
 | | O along a | O along b | O along c | Zr, largest/smallest - 1 |
 | --- | --- | --- | --- | --- |
 | phonondb | 0.00860 | 0.00432 | 0.00529 | 0.1% |
-| Materials Project | 0.00849 | 0.00435 | 0.00528 | 1.4% |
+| Materials Project | 0.00846 | 0.00433 | 0.00524 | 1.6% |
 
 O moves most along a, perpendicular to the plane of its two short Zr-O
 bonds, and least along b, in that plane. The shape barely changes with
@@ -213,8 +215,8 @@ betas are printed as e.g. "3.84 x 10^-3 +- 0.001" and are read as
 absolute (sharing the power of ten would make them 0.03%, far below what
 a powder refinement gives). The calculated O displacement along a
 (0.0086 Aa^2) is 3.7 of their standard deviations above their U11. The
-U13 of O is not allowed by the symmetry of its site, and Zr, isotropic within 1.4%
-in both calculations, comes out four times larger along c. Their
+U13 of O is not allowed by the symmetry of its site, and Zr, isotropic
+within 1.6% in both calculations, comes out four times larger along c. Their
 equivalent B (0.40 and 0.44 Aa^2) is close to the harmonic msd, but the
 shape looks like that of static displacements along c (the free z of O
 is the coordinate of the tetragonal distortion, and crystallites of 16 nm
@@ -231,7 +233,7 @@ the monoclinic entropy, the transition enthalpy and a constant Cp. The
 harmonic entropy of the file at 1500, 2000 and 2600 K is 166.66, 187.98
 and 207.50 J/(K mol ZrO2), against 168.22, 189.65 and 209.19: the entropy
 implies phonon energies 2.1 to 2.3% lower than those of the file (2.5 to
-2.7% for phonondb, 2.7 to 2.8% for the Materials Project), as expected
+2.7% for phonondb, 2.7 to 2.9% for the Materials Project), as expected
 from thermal expansion and anharmonicity at these temperatures. The
 three candidates differ by 0.3% in entropy: the entropy can not choose
 between them.
@@ -273,15 +275,17 @@ those of Merle et al. within 2%. Infrared
 326.7, 435.6 cm-1. Both calculations put the lowest Eu mode far below the
 measurement, as do Kuwabara et al. (76 cm-1), while other calculations
 quoted there give 146 to 154 cm-1. With the
-non-analytic term, phonondb gives Eu LO modes at 238 and 723 cm-1
-(measured 232 and 650 cm-1).
+non-analytic term, phonondb gives Eu LO modes at 238 and 723 cm-1, the
+Materials Project at 236 and 724 cm-1 (measured 232 and 650 cm-1).
 
 ![Dispersion](results/plots/dispersion.svg)
 
-The Materials Project force constants (no Born charges) give optical
-branches along Gamma-X and Gamma-M which rise steeply from about 71 to 92
-meV, which phonondb does not have, likely an effect of the missing
-non-analytic term in a strongly polar material.
+With their Born charges, the Materials Project force constants follow
+the optical branches of phonondb above 65 meV within 2.1 meV (the
+highest within 0.3 meV) along all three directions. Without them they gave optical branches along
+Gamma-X and Gamma-M which rose steeply from about 71 to 92 meV, and
+branches up to 6 meV higher at Z, which phonondb does not have: these
+force constants are meant to be used with the non-analytic term.
 
 Cross sections of the file and the proposed file (uij of O):
 

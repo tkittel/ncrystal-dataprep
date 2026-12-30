@@ -22,11 +22,12 @@
 ################################################################################
 
 # Phonons of wollastonite-1A from the force constants of the Materials
-# Project (mp-4429, VASP and pheasy): VDOS per element and per principal
-# axis of the displacements of each site, and the displacements (uij) at
-# 293K of the sites of Ohashi 1984 (scripts/produce.py), which the relaxed
-# structure matches within 0.06Aa. Also the VDOS per element of phonondb
-# for wollastonite-2M (mp-5733, PBEsol), for comparison.
+# Project (mp-4429, VASP and pheasy, with the Born effective charges of the
+# same calculation, applied by phonons.load_mp): VDOS per element and per
+# principal axis of the displacements of each site, and the displacements
+# (uij) at 293K of the sites of Ohashi 1984 (scripts/produce.py), which the
+# relaxed structure matches within 0.06Aa. Also the VDOS per element of
+# phonondb for wollastonite-2M (mp-5733, PBEsol), for comparison.
 
 import json
 

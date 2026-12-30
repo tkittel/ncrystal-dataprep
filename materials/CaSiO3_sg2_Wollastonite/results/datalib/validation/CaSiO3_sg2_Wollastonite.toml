@@ -1,7 +1,7 @@
 summary = """
-Wollastonite-1A (CaSiO3, triclinic), stable up to 1398K, where it turns into pseudowollastonite. The structure is the X-ray refinement of Ohashi (1984). The VDOS curves and the shapes of the anisotropic displacements of all 15 sites come from the force constants of the Materials Project (mp-4429, PBE, 12 slightly imaginary modes left out).
+Wollastonite-1A (CaSiO3, triclinic), stable up to 1398K, where it turns into pseudowollastonite. The structure is the X-ray refinement of Ohashi (1984). The VDOS curves and the shapes of the anisotropic displacements of all 15 sites come from the force constants and Born effective charges of the Materials Project (mp-4429).
 
-The measured entropy (Krupka et al. 1985, Robie and Hemingway 1995) implies phonon energies within 2.0% of those of the curves from 50 to 1300K, and the harmonic heat capacity is within 1% of the measured Cp from 250 to 380K (8% above it at 50K). The mean squared displacements at 293K are within 5% of the Ueq of wollastonite-2M (Hesse 1984), a polytype with the same layers stacked differently. A Debye model of 539K, fitted to the heat capacity below 15K, gives an entropy 25% above the measured one at room temperature. No measured total cross sections of wollastonite were found.
+The measured entropy (Krupka et al. 1985, Robie and Hemingway 1995) implies phonon energies within 1.9% of those of the curves from 50 to 1300K, and the harmonic heat capacity is within 1% of the measured Cp from 250 to 380K (8% above it at 50K). The mean squared displacements at 293K are within 2% (Ca, O) and 11% below (Si) the Ueq of wollastonite-2M (Hesse 1984), a polytype with the same layers stacked differently. A Debye model of 539K, fitted to the heat capacity below 15K, gives an entropy 25% above the measured one at room temperature. No measured total cross sections of wollastonite were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -14,7 +14,7 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Krupka et al. 1985 (adiabatic calorimetry on wollastonite from Willsboro, New York, smoothed values). The harmonic Cv of CaSiO3_sg2_Wollastonite.ncmat is 8.4%, 4.3% and 1.5% above Cp at 50, 100 and 200 K, and within 0.9% of it from 250 to 380 K, the end of the measurements. At higher temperatures Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 4.4% at 1000 K against Robie and Hemingway 1995), so the entropy tests the phonons there."
+comment = "Krupka et al. 1985 (adiabatic calorimetry on wollastonite from Willsboro, New York, smoothed values). The harmonic Cv of CaSiO3_sg2_Wollastonite.ncmat is 8.2%, 4.4% and 1.5% above Cp at 50, 100 and 200 K, and within 0.9% of it from 250 to 380 K, the end of the measurements. At higher temperatures Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 4.4% at 1000 K against Robie and Hemingway 1995), so the entropy tests the phonons there."
 xmin = 5
 xmax = 400
 
@@ -27,7 +27,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Krupka et al. 1985 up to 380 K, and Robie and Hemingway 1995 (an evaluation of calorimetric data) from 400 to 1300 K. The entropy implies phonon energies within 2.0% of those of CaSiO3_sg2_Wollastonite.ncmat from 50 to 1000 K (2.0% above them at 298.15 K), and 1.8% below at 1300 K, as the phonons soften with thermal expansion."
+comment = "Krupka et al. 1985 up to 380 K, and Robie and Hemingway 1995 (an evaluation of calorimetric data) from 400 to 1300 K. The entropy implies phonon energies within 1.9% of those of CaSiO3_sg2_Wollastonite.ncmat from 50 to 1000 K (1.9% above them at 298.15 K), and 1.9% below at 1300 K, as the phonons soften with thermal expansion."
 xmin = 5
 xmax = 1400
 
@@ -45,7 +45,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0075 Aa^2 at 293 K (+5%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0071 Aa^2 at 293 K (-1%)."
 xmin = 5
 xmax = 1400
 
@@ -57,7 +57,7 @@ element = "Ca"
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0057 Aa^2 at 293 K (-3%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0052 Aa^2 at 293 K (-11%)."
 xmin = 5
 xmax = 1400
 
@@ -69,7 +69,7 @@ element = "Si"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0099 Aa^2 at 293 K (+4%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0093 Aa^2 at 293 K (-2%)."
 xmin = 5
 xmax = 1400
 

@@ -45,7 +45,7 @@ uuid = '47ba3351-ef85-4549-8f94-22cfa695ec26'
 fractions = { 'Na' : 8 / 84, 'Ca' : 12 / 84, 'Al' : 8 / 84, 'F' : 56 / 84 }
 multiplicity = { 'Ca' : 12, 'Al' : 8, 'Na' : 8, 'F1' : 24, 'F2' : 24,
                  'F3' : 8 }
-PROP = compare.proposed( 'Materials Project mp-555730 (pheasy, PBEsol)' )
+PROP = compare.proposed( 'Materials Project mp-555730 (pheasy)' )
 ALT1 = compare.candidate( 'phonondb mp-555730 (PBEsol)' )
 
 # Courbion and Ferey 1988, Table II: uij (Aa^2, 11 22 33 12 13 23), with
@@ -332,10 +332,11 @@ def datalib():
         'of Courbion and Ferey 1988, where Na2Ca3Al2F14_sg199_NAC.ncmat '
         'has ' + ', '.join( pct( PROP, e ) for e in elements ) + '. Not '
         'proposed: its acoustic branches are unstable near Gamma (imaginary '
-        'frequencies, transverse sound velocities about 30% below those of '
+        'frequencies, transverse sound velocities up to 44% below those of '
         'the Materials Project calculation with a 336 atom supercell), '
-        'which doubles its VDOS below 6 meV, and the measured values are '
-        'from one X-ray study at a temperature not stated.' )
+        'which gives it 1.5 to 1.8 times the VDOS of the Materials Project '
+        'from 2 to 6 meV, and the measured values are from one X-ray study '
+        'at a temperature not stated.' )
     comment_msd = (
         'Ueq of the single crystal X-ray refinement of Courbion and Ferey '
         '1988 (R = 0.024), whose temperature is not stated (shown at '

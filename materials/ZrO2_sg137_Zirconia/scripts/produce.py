@@ -108,7 +108,7 @@ calculation of mp-2574 (with Born charges) in the later version of phonondb
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants of
-the Materials Project for mp-2574 (pheasy, without Born charges), made at
+the Materials Project for mp-2574 (pheasy, with Born charges), made at
 its relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa):
    https://www.materialsproject.org/materials/mp-2574
 """

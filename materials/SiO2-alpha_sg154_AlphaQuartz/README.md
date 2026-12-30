@@ -19,8 +19,8 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
   barn/atom (rms 1.3%).
 - **VDOS curves unchanged** (VASP, Phonopy and OCLIMAX, K. Ramic). They
   beat phonondb and the Materials Project on the heat capacity (-5.5 to
-  +6% from 20 to 300K, against +1 to +29% and +1 to +19%) and the entropy
-  (-1.5%, against +5.5% and +4.3%), which decide. phonondb is as close or
+  +6% from 20 to 300K, against +1 to +29% and +1 to +21%) and the entropy
+  (-1.5%, against +5.5% and +4.4%), which decide. phonondb is as close or
   closer on the msd (Kihara 1990 at 298K: Si -5%, O 0%, against -8% and
   -5%, mean of the five room temperature refinements: -2% and +4%,
   against -5% and -1%, while the refinements spread over 40% and 24%) and
@@ -96,16 +96,24 @@ transition at 847K.
   Mesh 19x19x15, 12 slightly imaginary modes (lowest -0.43 THz). Mapped
   onto the P3_221 setting of the file by inversion. Gives the uij shapes,
   and a candidate VDOS.
-- Materials Project mp-6930 (PBE, pheasy force constants, CC BY 4.0, no
-  Born charges), CIF and force constants. The phonon document was updated
-  on 2026-12-24. The force constants retrieved on 2026-12-26 differ from
+- Materials Project mp-6930 (pheasy force constants, CC BY 4.0), CIF,
+  force constants, and the Born effective charges and electronic
+  dielectric tensor of the same phonon document (`mp-6930_born.json`,
+  retrieved on 2026-12-30, applied by `phonons.load_mp`). The phonon
+  document was updated on 2026-12-24. The force constants retrieved on 2026-12-26 differ from
   those retrieved on 2026-12-13 (rms 0.017, largest 0.28 eV/Aa^2, two
   fetches agree exactly), and give an unstable in-plane acoustic
-  branch: 198 imaginary modes on 19x19x15 (lowest -1.60 THz, e.g. -1.52
-  THz at (0.1,0,0)), against none before. Those of 2026-12-26 are used, with
-  the imaginary modes left out of the VDOS. Those of 2026-12-13 had the
-  lowest branch along Gamma-A 27 to 34% above the data of Strauch and
-  Dorner from xi=0.2 to 0.4, those of 2026-12-26 14 to 17%. Other materials
+  branch: without the Born charges 198 imaginary modes on 19x19x15 (lowest
+  -1.60 THz, e.g. -1.52 THz at (0.1,0,0)), against none before. Those of
+  2026-12-26 are used, with the Born charges and the imaginary modes left
+  out of the VDOS: 160 imaginary modes (lowest -1.24 THz), as the Born
+  charges make the in-plane branch less unstable but the transverse
+  acoustic branch along Gamma-A unstable up to xi=0.15 (-0.41 THz at
+  xi=0.1). Those of 2026-12-13 had the lowest branch along Gamma-A 27 to
+  34% above the data of Strauch and Dorner from xi=0.2 to 0.4, those of
+  2026-12-26 14 to 17% without the Born charges, and 32% below at xi=0.2
+  and 17 to 19% above at xi=0.3 and 0.4 with them. The LO-TO splitting
+  raises the highest mode at Gamma from 141.1 to 152.3 meV (LO along c). Other materials
   with inputs from the Materials Project could change in the same way on
   a refetch.
 - NIST-JANAF table O-037 (quartz): Cp and S, an evaluation, shown in
@@ -189,44 +197,54 @@ At 293K unless stated, per atom:
 
 | | file | phonondb | Materials Project |
 | --- | --- | --- | --- |
-| Harvey and Smith / curve (bragg=0), 1.5-4 meV | 1.248 | 1.182 | 1.197 |
-| same, 4-10 meV | 1.185 | 1.145 | 1.159 |
-| same, 10-30 meV | 1.213 | 1.173 | 1.195 |
-| same, 30-100 meV | 1.100 | 1.063 | 1.083 |
-| same, 0.1-0.3 eV | 1.088 | 1.067 | 1.079 |
+| Harvey and Smith / curve (bragg=0), 1.5-4 meV | 1.248 | 1.182 | 1.187 |
+| same, 4-10 meV | 1.185 | 1.145 | 1.134 |
+| same, 10-30 meV | 1.213 | 1.173 | 1.156 |
+| same, 30-100 meV | 1.100 | 1.063 | 1.050 |
+| same, 0.1-0.3 eV | 1.088 | 1.067 | 1.060 |
 | same, 3-100 eV | 1.037 | 1.037 | 1.037 |
 | same, divided by that offset, 1.5-4 meV | 1.20 | 1.14 | 1.15 |
-| same, divided by that offset, 4 meV-0.3 eV | 1.12 | 1.09 | 1.10 |
-| Rustad et al. / curve (bragg=0), 1.5-4 meV | 1.064 | 1.007 | 1.020 |
-| same, 4 meV-0.3 eV | 0.973 | 0.941 | 0.955 |
-| same, 4-10 meV | 0.976 | 0.942 | 0.954 |
-| same, 10-30 meV | 0.943 | 0.909 | 0.928 |
-| same, 30-100 meV | 0.979 | 0.945 | 0.963 |
-| same, 0.1-0.3 eV | 0.990 | 0.965 | 0.978 |
+| same, divided by that offset, 4 meV-0.3 eV | 1.12 | 1.09 | 1.07 |
+| Rustad et al. / curve (bragg=0), 1.5-4 meV | 1.064 | 1.007 | 1.012 |
+| same, 4 meV-0.3 eV | 0.973 | 0.941 | 0.931 |
+| same, 4-10 meV | 0.976 | 0.942 | 0.934 |
+| same, 10-30 meV | 0.943 | 0.909 | 0.896 |
+| same, 30-100 meV | 0.979 | 0.945 | 0.933 |
+| same, 0.1-0.3 eV | 0.990 | 0.965 | 0.956 |
 | Waschkowski and Koester / curve, 1.26 and 5.19 eV | 1.008 | 1.008 | 1.008 |
 | Rayburn and Wollan / curve, 1.44 eV | 0.986 | 0.986 | 0.986 |
-| msd Si [Aa^2] (Kihara 298K: 0.00673) | 0.00611 | 0.00628 | 0.00602 |
-| msd O [Aa^2] (Kihara 298K: 0.01263) | 0.01187 | 0.01248 | 0.01226 |
-| Kihara / curve - 1 at 298K, Si and O | +8%, +5% | +5%, 0% | +10%, +2% |
-| curve / mean of the five refinements at room temperature - 1, Si and O | -5%, -1% | -2%, +4% | -6%, +2% |
-| Kihara / curve - 1 at 597K, Si and O | +6%, +6% | +3%, +1% | +8%, +3% |
-| Kihara / curve - 1 at 838K, Si and O | +23%, +37% | +19%, +30% | +25%, +32% |
-| apparent Debye temperature below 5K [K] | 401 | 491 to 499 | 469 to 479 |
-| Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +46% | +50% |
-| same, 15K | +29% | +35% | +27% |
-| same, 20K | +6.2% | +29% | +19% |
-| same, 30K | -4.2% | +19.5% | +11.9% |
-| same, 50K | -4.7% | +11.8% | +7.7% |
-| same, 100K | -1.3% | +7.4% | +6.2% |
+| msd Si [Aa^2] (Kihara 298K: 0.00673) | 0.00611 | 0.00628 | 0.00643 |
+| msd O [Aa^2] (Kihara 298K: 0.01263) | 0.01187 | 0.01248 | 0.01267 |
+| Kihara / curve - 1 at 298K, Si and O | +8%, +5% | +5%, 0% | +3%, -2% |
+| curve / mean of the five refinements at room temperature - 1, Si and O | -5%, -1% | -2%, +4% | 0%, +6% |
+| Kihara / curve - 1 at 597K, Si and O | +6%, +6% | +3%, +1% | +1%, -1% |
+| Kihara / curve - 1 at 838K, Si and O | +23%, +37% | +19%, +30% | +16%, +28% |
+| apparent Debye temperature below 5K [K] | 401 | 491 to 499 | 407 to 420 |
+| Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +46% | +80% |
+| same, 15K | +29% | +35% | +33% |
+| same, 20K | +6.2% | +29% | +21% |
+| same, 30K | -4.2% | +19.5% | +12.4% |
+| same, 50K | -4.7% | +11.8% | +7.9% |
+| same, 100K | -1.3% | +7.4% | +6.3% |
 | same, 200K | -1.2% | +3.3% | +2.9% |
 | same, 300K | -2.0% | +1.0% | +0.8% |
 | Cv/Cp - 1, Hemingway, 340 to 597K | -1.8 to -4.6% | +0.2 to -3.6% | +0.1 to -3.6% |
-| S(298.15K) [J/(K mol SiO2)] (CODATA 41.46(20)) | 40.82 (-1.5%) | 43.72 (+5.5%) | 43.25 (+4.3%) |
-| dispersion, f/f_calc - 1, mean and rms (234 points) | | +2.9%, 5.9% | +2.0%, 5.7% |
+| S(298.15K) [J/(K mol SiO2)] (CODATA 41.46(20)) | 40.82 (-1.5%) | 43.72 (+5.5%) | 43.30 (+4.4%) |
+| dispersion, f/f_calc - 1, mean and rms (234 points) | | +2.9%, 5.9% | +1.5%, 5.2% |
 | lowest branch at A [THz] (measured 1.90) | | 1.37 | 1.81 |
-| lowest branch along Gamma-A, xi=0.1 to 0.4 | | -11 to -23% | +2 to +17% |
-| imaginary modes, 19x19x15 | | 12 (to -0.43 THz) | 198 (to -1.60 THz) |
-| single crystal (bragg=0) / file - 1 at 77K, 0.5-5 meV | | +1.3% at most | +1.0% at most |
+| lowest branch along Gamma-A, xi=0.1 to 0.4 | | -11 to -23% | imaginary at 0.1, -32% at 0.2, +17 to +19% |
+| imaginary modes, 19x19x15 | | 12 (to -0.43 THz) | 160 (to -1.24 THz) |
+| single crystal (bragg=0) / file - 1 at 77K, 0.5-5 meV | | +1.3% at most | +1.2% at most |
+
+The Materials Project column is with its Born charges. Without them (the
+force constants of 2026-12-26 alone) it had msd Si 0.00602 and O 0.01226
+Aa^2 (Kihara / curve - 1 at 298K +10%, +2%), Cv/Cp - 1 +50% at 10K, +19%
+at 20K and +7.7% at 50K, S(298.15K) 43.25 J/(K mol SiO2) (+4.3%), an
+apparent Debye temperature of 469 to 479K below 5K, and dispersion +2.0%
+(mean) and 5.7% (rms). With the Born charges the curves hold more weight
+below 6 meV (fewer imaginary in-plane modes are left out, and the
+transverse acoustic branch along c is softer near Gamma), which raises Cv
+below 20K and the msd.
 
 The force constants behind the VDOS of the file are not available, so
 its dispersion can not be compared.
@@ -234,7 +252,7 @@ its dispersion can not be compared.
 Below 5K the heat capacity follows the T^3 law of the acoustic phonons
 (below about 2 meV). For the kept curves these are the E^2 extrapolation
 below 9.5 meV, with an apparent Debye temperature of 401K, against 491 and
-469K for phonondb and the Materials Project. No measurement below 10K was
+407K for phonondb and the Materials Project (unstable along c near Gamma). No measurement below 10K was
 found. As a guide only, Barker et al. (J. Appl. Cryst. 41 (2008) 1003,
 Table 2) give 580(20)K for quartz, from Striefler and Barsch (1975, not
 checked): Cv of the kept curves would then be about (580/401)^3 = 3 times
@@ -290,13 +308,15 @@ measurements.
 - msd: phonondb is closer to Kihara at 298K (Si -5%, O 0%, against -8% and
   -5%), the file closer to the mean of the five room temperature
   refinements for O (-1% against +4%) and phonondb for Si (-2% against
-  -5%). The refinements spread from -24% to +16% (Si) and -18% to +6% (O)
-  around Kihara, so they do not decide either.
+  -5%). The Materials Project is closest for Si (-3% to Kihara, 0% to the
+  mean) and +2% (Kihara) and +6% (mean) for O. The refinements spread from
+  -24% to +16% (Si) and -18% to +6% (O) around Kihara, so they do not
+  decide either.
 - Heat capacity and entropy decide. A harmonic Cv can not exceed the
   measured Cp. phonondb exceeds it by 46% at 10K, 29% at 20K, 12% at 50K,
   6% at 120K and 1.0% at 300K (Cp - Cv 0.8% at 298K), and its entropy at
-  298.15K is 5.5% high (uncertainty 0.5%). The Materials Project is +19%,
-  +8% and +4.3%. Their lowest phonons are too soft (the lowest branch of
+  298.15K is 5.5% high (uncertainty 0.5%). The Materials Project is +21%,
+  +8% and +4.4%. Their lowest phonons are too soft (the lowest branch of
   phonondb along Gamma-A is 11 to 28% low) or unstable (the Materials
   Project). The file is within -5.5 to +6% from 20 to 300K and 1.5% low
   in entropy, as expected of phonons that soften on heating.
@@ -362,7 +382,8 @@ files:
 - EXFOR 11026013: author given as "E.O.Wollen" (E. O. Wollan).
 - Materials Project mp-6930: the force constants of the phonon document
   updated on 2026-12-24 give an unstable acoustic branch (198 imaginary
-  modes on 19x19x15, to -1.60 THz), those of the earlier document none.
+  modes on 19x19x15, to -1.60 THz, 160 to -1.24 THz with its Born
+  charges), those of the earlier document none.
 
 ## Open issues
 

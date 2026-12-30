@@ -45,7 +45,7 @@ name = 'Alpha-quartz'
 elements = ( 'Si', 'O' )
 KEEP = compare.proposed( 'VDOS of VASP, Phonopy and OCLIMAX (Ramic)' )
 PDB = compare.candidate( 'phonondb mp-7000 (PBEsol)' )
-MP = compare.candidate( 'Materials Project mp-6930 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-6930 (pheasy)' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 phonondb_uuid = 'ee371b43-32fd-4451-a705-f02fe8f2fb2d'
@@ -571,11 +571,12 @@ extra = true
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project (PBE)"
-reason = "VDOS from the force constants of the Materials Project (mp-6930, \\
-PBE, pheasy, retrieved in December 2026), which have an unstable transverse \\
-acoustic branch in the basal plane ({n_mp} imaginary modes on a {mesh} \\
-mesh, down to {f_mp:.1f} THz, left out of the VDOS). Its heat capacity is \\
+label = "Materials Project"
+reason = "VDOS from the force constants and Born effective charges of the \\
+Materials Project (mp-6930, pheasy, retrieved in December 2026), which have \\
+unstable transverse acoustic branches near Gamma, in the basal plane and \\
+along c ({n_mp} imaginary modes on a {mesh} mesh, down to {f_mp:.1f} THz, \\
+left out of the VDOS). Its heat capacity is \\
 {rel( cv['mp'][20] )} the measured one at 20 K, {rel( cv['mp'][50] )} at \\
 50 K and {rel( cv['mp'][100] )} at 100 K, and its entropy at 298.15 K \\
 {rel( d['s']['mp'], 1 )} the CODATA value. Its msd at 293 K are \\
@@ -820,9 +821,11 @@ calculation behind {fn} is not available as force constants. phonondb has \\
 the lowest branch at A at {d['at_A']['phonondb']:.2f} THz, against 1.90 THz \\
 measured, and {-100 * d['pdb_delta3'][1]:.0f} to \\
 {-100 * d['pdb_delta3'][0]:.0f}% below it from xi=0.1 to 0.4 along Gamma-A. \\
-The Materials Project has it at {d['at_A']['mp']:.2f} THz, but 14 to 17% \\
-above the data from xi=0.2 to 0.4, and an unstable transverse acoustic \\
-branch in the basal plane, which this plot does not show."
+The Materials Project has it at {d['at_A']['mp']:.2f} THz, but 17 to 19% \\
+above the data at xi=0.3 and 0.4 and 32% below at xi=0.2, and its \\
+transverse acoustic branches are unstable near Gamma: in the basal plane \\
+and along Gamma-A up to xi=0.15 (imaginary frequencies, given as negative \\
+values)."
 
 [[plot.data]]
 literature = "strauch1993_sio2"
@@ -1053,9 +1056,10 @@ def export_dispersion():
                 ' innovation', 'APL Materials 1 (2013) 011002', 2013,
                 '10.1063/1.4812323' ),
               'Phonon branches of alpha-quartz calculated with phonopy from the'
-              ' force constants of the Materials Project (PBE, pheasy, no'
-              ' non-analytic term, at its relaxed cell, a = 4.949 and c = 5.444'
-              ' Aa, retrieved on 2026-12-26), entry mp-6930,'
+              ' force constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from its Born charges, at its relaxed cell,'
+              ' a = 4.949 and c = 5.444 Aa, retrieved on 2026-12-26), entry'
+              ' mp-6930,'
               ' https://www.materialsproject.org/materials/mp-6930, the same'
               f' calculation as the phonon spectra of {fn_mp}',
               'https://next-gen.materialsproject.org/about/terms' ) ):

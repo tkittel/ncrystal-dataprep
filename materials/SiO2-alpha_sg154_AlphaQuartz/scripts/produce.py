@@ -344,7 +344,8 @@ def candidate( key ):
                        ' (A. Togo, https://mdr.nims.go.jp/datasets/'
                        'ee371b43-32fd-4451-a705-f02fe8f2fb2d)' ),
         'mp' : ( 'the Materials Project', 'the force constants of mp-6930 of'
-                 ' the Materials Project (PBE, VASP and pheasy,'
+                 ' the Materials Project (VASP and pheasy, with its Born'
+                 ' effective charges,'
                  ' https://www.materialsproject.org/materials/mp-6930)' ) }[key]
     ph = review.phonopy_results( key )
     m = 'x'.join( str( x ) for x in ph['mesh'] )

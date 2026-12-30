@@ -24,7 +24,7 @@
 
 # Phonons of tetragonal ZrO2 from phonondb (mp-2574, PBEsol, with Born
 # charges) and from the force constants of the Materials Project (mp-2574,
-# pheasy, without Born charges): VDOS per element and per principal axis of
+# pheasy, with Born charges): VDOS per element and per principal axis of
 # the displacements of each site, the displacements (uij) at 293K in the
 # setting of the data file (whose sites are found in the cells of both by
 # phonons.match_setting), the msd on finer meshes (extrapolated linearly in

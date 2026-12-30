@@ -66,7 +66,8 @@ def vdos_files():
                out( fn ) ),
              ( compare.candidate( 'phonondb mp-2574 (PBEsol, with LO-TO)' ),
                out( variants['phonondb'] ) ),
-             ( compare.candidate( 'Materials Project mp-2574 (pheasy)' ),
+             ( compare.candidate( 'Materials Project mp-2574 (pheasy, with'
+                                  ' LO-TO)' ),
                out( variants['mp'] ) ) )
 
 def read_csv( name ):
@@ -210,11 +211,11 @@ def in_order( modes, ref ):
     b = sorted( ref, key = lambda m: m[1] )
     return [ ( *x, *y ) for x, y in zip( a, b, strict = True ) ]
 
-def lo_modes():
-    # LO frequencies (cm-1) of the Eu modes of phonondb with the
+def lo_modes( name = 'phonondb' ):
+    # LO frequencies (cm-1) of the Eu modes of a calculation with the
     # non-analytic term: the limits at Gamma along a which are not among the
     # frequencies at q=0.
-    g = ph_results()['phonondb']['gamma_THz']
+    g = ph_results()[name]['gamma_THz']
     f0 = np.array( g[0] )
     return [ f * THZ / INVCM for f in g[1] if np.abs( f0 - f ).min() > 0.02 ]
 
@@ -415,7 +416,7 @@ def bands( name ):
     # Branches (THz) along the directions, xi in steps of 0.01, followed
     # through crossings by phonopy's band connection (eigenvector overlap).
     # At xi=0 the limit along the direction (LO split from TO with the
-    # non-analytic term of phonondb).
+    # non-analytic term, which both calculations have).
     ph = phonopy_obj( name )
     res = {}
     for dn, ( h, xmax ) in directions.items():
@@ -429,7 +430,7 @@ def bands( name ):
     return res
 
 calc_labels = { 'phonondb' : 'phonondb mp-2574 (PBEsol, with LO-TO)',
-                'mp' : 'Materials Project mp-2574 (pheasy, no LO-TO)' }
+                'mp' : 'Materials Project mp-2574 (pheasy, with LO-TO)' }
 
 def plot_dispersion( plt ):
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 4.4 ), sharey = True,
@@ -601,8 +602,10 @@ def summary():
         print( '  against infrared TO of Pecharroman et al.: ' + ', '.join(
             f'{s} {x:.1f}/{t} {y:g} ({100 * ( x / y - 1 ):+.1f}%)'
             for s, x, t, y in in_order( gamma_modes( k ), ir ) ) )
-    print( 'Eu LO of phonondb [cm-1]:', [ round( x, 1 ) for x in lo_modes() ],
-           'measured LO:', [ lo for *_, lo in infrared() ] )
+    for k in calcs:
+        print( f'Eu LO of {k} [cm-1]:',
+               [ round( x, 1 ) for x in lo_modes( k ) ],
+               'measured LO:', [ lo for *_, lo in infrared() ] )
     T, _, S = janaf_tetragonal()
     for lbl, f in vdos_files():
         s, d = entropy_dev( f )
@@ -776,10 +779,12 @@ def export_data():
                                ' Materials 1 (2013) 011002', 2013,
                                '10.1063/1.4812323' ),
         'Phonon branches of tetragonal ZrO2 calculated with phonopy from the'
-        ' force constants of the Materials Project (pheasy, without Born'
-        f' charges), entry mp-2574, at its relaxed cell (a = {mc["a"]:.4f}'
-        f' Aa, c = {mc["c"]:.4f} Aa), the same calculation as the phonon'
-        f' spectra of {variants["mp"]}' + along, 'dispersion',
+        ' force constants of the Materials Project (pheasy), entry mp-2574,'
+        f' at its relaxed cell (a = {mc["a"]:.4f} Aa, c = {mc["c"]:.4f}'
+        ' Aa), with the non-analytic term from the Born charges and'
+        ' dielectric constant of the same calculation, the same calculation'
+        f' as the phonon spectra of {variants["mp"]}' + along + ' At xi = 0'
+        ' the limit along the direction (LO split from TO).', 'dispersion',
         bands_series( 'mp' ), terms = 'CC-BY-4.0', stated_at = mp_url,
         calculated = True )
 
@@ -833,8 +838,9 @@ def validation():
                  ' version in the NIMS Materials Data Repository, with the'
                  ' non-analytic term from Born charges (LO-TO splitting)'
                  if name == 'phonondb' else 'the force constants of the'
-                 ' Materials Project for mp-2574 (pheasy, without Born'
-                 ' charges)' )
+                 ' Materials Project for mp-2574 (pheasy), with the'
+                 ' non-analytic term from its Born charges (LO-TO'
+                 ' splitting)' )
         return (
             f'Phonon spectra from {what}, at its relaxed cell (a ='
             f' {c["a"]:.4f} Aa, c = {c["c"]:.4f} Aa), with the structure'
@@ -877,7 +883,7 @@ def validation():
             f' disorder. On request: B = {lut:.2f} Aa^2 of the X-ray'
             ' refinement of Lutterotti and Scardi 1990 behind the structure'
             f' of {fn}.' )
-    lo = lo_modes()
+    lo = { k : lo_modes( k ) for k in calcs }
     gm = { k : gamma_modes( k ) for k in calcs }
     eg = { k : min( f for s, f in gm[k] if s == 'Eg' ) for k in calcs }
     eu = { k : min( f for s, f in gm[k] if s == 'Eu' ) for k in calcs }
@@ -902,7 +908,9 @@ def validation():
         f' {ir[0][1]:g} cm-1) at {eu["phonondb"]:.0f} and'
         f' {eu["mp"]:.0f} cm-1. With the non-analytic term, phonondb gives'
         ' Eu LO modes at'
-        f' {" and ".join( f"{x:.0f}" for x in lo )} cm-1 (measured'
+        f' {" and ".join( f"{x:.0f}" for x in lo["phonondb"] )} cm-1 and'
+        ' the Materials Project at'
+        f' {" and ".join( f"{x:.0f}" for x in lo["mp"] )} cm-1 (measured'
         f' {ir[0][2]:g} and {ir[2][2]:g} cm-1). Both calculations are made at'
         ' their relaxed cells, close to the measured one.' )
     return f'''\
@@ -918,7 +926,7 @@ extra = true
 
 [[datafile]]
 file = "{variants['mp']}"
-label = "Materials Project (pheasy)"
+label = "Materials Project (pheasy, with LO-TO splitting)"
 reason = {q( reason_vdos( 'mp', 'm' ) )}
 extra = true
 

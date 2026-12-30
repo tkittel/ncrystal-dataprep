@@ -12,5 +12,5 @@ energies 2.2% lower, as expected from thermal expansion. Neutron
 temperature factors of nanocrystalline powder are 15% above (Zr) and 11%
 below (O) the msd at room temperature (Igawa et al. 1993), and 30 to 60%
 above for O at 773 to 1473 K (Igawa and Ishii 2001), where static
-disorder adds to them. phonondb with LO-TO splitting and the Materials
-Project give msd within 4% and entropies within 0.3%.
+disorder adds to them. phonondb and the Materials Project (both with
+LO-TO splitting) give msd within 4% and entropies within 0.3%.

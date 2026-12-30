@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Na2Ca3Al2F14_sg199_NAC_phonondb.ncmat"
 label = "VDOS of phonondb"
-reason = "The VDOS curves and uij shapes of the PBEsol calculation of phonondb (mp-555730, 84 atom supercell): mean squared displacements at 293 K +3% (Na), +6% (Ca), +12% (Al), +6% (F) from the Ueq of Courbion and Ferey 1988, where Na2Ca3Al2F14_sg199_NAC.ncmat has -6%, -9%, -10%, -6%. Not proposed: its acoustic branches are unstable near Gamma (imaginary frequencies, transverse sound velocities about 30% below those of the Materials Project calculation with a 336 atom supercell), which doubles its VDOS below 6 meV, and the measured values are from one X-ray study at a temperature not stated."
+reason = "The VDOS curves and uij shapes of the PBEsol calculation of phonondb (mp-555730, 84 atom supercell): mean squared displacements at 293 K +3% (Na), +6% (Ca), +12% (Al), +6% (F) from the Ueq of Courbion and Ferey 1988, where Na2Ca3Al2F14_sg199_NAC.ncmat has -6%, -6%, -7%, -5%. Not proposed: its acoustic branches are unstable near Gamma (imaginary frequencies, transverse sound velocities up to 44% below those of the Materials Project calculation with a 336 atom supercell), which gives it 1.5 to 1.8 times the VDOS of the Materials Project from 2 to 6 meV, and the measured values are from one X-ray study at a temperature not stated."
 extra = true
 
 [[plot]]
 kind = "msd"
 title = "mean squared displacements"
 cfg = [""]
-comment = "Ueq of the single crystal X-ray refinement of Courbion and Ferey 1988 (R = 0.024), whose temperature is not stated (shown at 293 K). For F, the mean of its three sites by multiplicity (0.0122, 0.0144 and 0.0104 Aa^2). Na2Ca3Al2F14_sg199_NAC.ncmat is below them by 6% (Na, 0.0256 against 0.0273 Aa^2), 9% (Ca, 0.0075 against 0.0082 Aa^2), 10% (Al, 0.0068 against 0.0075 Aa^2), 6% (F, 0.0121 against 0.0129 Aa^2), the VDOS of phonondb (on request) above by 3%, 6%, 12%, 6%. Both calculations are harmonic, for a lattice parameter 0.4% smaller than the measured one: at room temperature, thermal expansion and anharmonicity soften the phonons and raise the displacements."
+comment = "Ueq of the single crystal X-ray refinement of Courbion and Ferey 1988 (R = 0.024), whose temperature is not stated (shown at 293 K). For F, the mean of its three sites by multiplicity (0.0122, 0.0144 and 0.0104 Aa^2). Na2Ca3Al2F14_sg199_NAC.ncmat is below them by 6% (Na, 0.0257 against 0.0273 Aa^2), 6% (Ca, 0.0077 against 0.0082 Aa^2), 7% (Al, 0.0070 against 0.0075 Aa^2), 5% (F, 0.0123 against 0.0129 Aa^2), the VDOS of phonondb (on request) above by 3%, 6%, 12%, 6%. Both calculations are harmonic, for a lattice parameter 0.4% smaller than the measured one: at room temperature, thermal expansion and anharmonicity soften the phonons and raise the displacements."
 xmin = 5
 xmax = 1000
 
@@ -43,7 +43,7 @@ element = "F"
 kind = "uij"
 title = "anisotropic displacements of Na"
 cfg = [""]
-comment = "U11 (= U22 = U33) and U12 (= U13 = U23) of Na on the 3-fold axis, from the single crystal X-ray refinement of Courbion and Ferey 1988, whose temperature is not stated (shown at 293 K). Na moves least along [111]: measured U12/U11 is -0.32, that of Na2Ca3Al2F14_sg199_NAC.ncmat -0.33. At 293 K the curves give U11 0.0256 and U12 -0.0084 Aa^2, measured 0.0273(2) and -0.0088(2)."
+comment = "U11 (= U22 = U33) and U12 (= U13 = U23) of Na on the 3-fold axis, from the single crystal X-ray refinement of Courbion and Ferey 1988, whose temperature is not stated (shown at 293 K). Na moves least along [111]: measured U12/U11 is -0.32, that of Na2Ca3Al2F14_sg199_NAC.ncmat -0.33. At 293 K the curves give U11 0.0257 and U12 -0.0084 Aa^2, measured 0.0273(2) and -0.0088(2)."
 xmin = 5
 xmax = 1000
 

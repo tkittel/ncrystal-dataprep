@@ -59,9 +59,17 @@ temperatures. The transformation is slow and irreversible, above about
   Aa^2.
 - COD 7206075: M. Rezaee, S. M. Mousavi Khoie, K. H. Liu, CrystEngComm 13,
   5055 (2011), X-ray powder.
-- mp-390 (CC BY 4.0): CIF, and force constants (pheasy, PBE): stable
-  (imaginary modes only down to -0.04 THz), msd Ti 0.0055, O 0.0076 Aa^2
-  at 293K.
+- mp-390 (CC BY 4.0): CIF, and force constants (pheasy) with the Born
+  effective charges and electronic dielectric tensor of the same phonon
+  document (`mp-390_born.json`, applied by `phonons.load_mp`), retrieved
+  on 2026-12-30: stable (no imaginary modes on 23x23x31), msd Ti 0.0055,
+  O 0.0074 Aa^2 at 293K. The LO-TO splitting raises the highest mode at
+  Gamma from 77.1 to 104.8 meV (LO along a, phonondb 104.5 meV). The
+  Materials Project recalculated the phonons: the force constants
+  retrieved on 2026-12-13 (used without Born charges) gave msd Ti 0.0055,
+  O 0.0076 Aa^2 and mean energies 35.8 and 52.6 meV. Those of 2026-12-30
+  without the Born charges have 12 slightly imaginary modes on 23x23x23
+  (to -0.29 THz).
 - phonondb mp-390 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1.
   Mesh 23x23x31, 4 slightly imaginary modes (lowest -0.23 THz). The
@@ -90,8 +98,8 @@ U22 of O swapped the deviation is 25.
 | | old file | proposed | MP | measured |
 | --- | --- | --- | --- | --- |
 | msd Ti at 293K [Aa^2] | 0.0064 | 0.0055 | 0.0055 | 0.0058 (Howard), 0.0049 (Horn, Uiso) |
-| msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0076 | 0.0072 (Howard), 0.0078 (Horn, Uiso) |
-| mean energy Ti, O [meV] | 33.9, 51.3 | 35.8, 52.6 | 35.8, 52.6 | |
+| msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0074 | 0.0072 (Howard), 0.0078 (Horn, Uiso) |
+| mean energy Ti, O [meV] | 33.9, 51.3 | 35.8, 52.6 | 35.9, 52.7 | |
 | S at 298.15K [J/(K mol atoms)] | 18.33 | 17.48 | | 16.64 (JANAF) |
 | phonon energies from S, 100-1000K | +3.0 to +6.8% | +0.9 to +3.4% | | |
 

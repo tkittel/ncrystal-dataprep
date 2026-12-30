@@ -43,7 +43,7 @@ janaf_table = 'O-042'
 elements = ( 'Ti', 'O' )
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
 NEW = compare.proposed( 'phonondb (PBEsol, current)' )
-ALT1 = compare.candidate( 'Materials Project (mp-390, PBE)' )
+ALT1 = compare.candidate( 'Materials Project (mp-390)' )
 # Ueq (Aa^2) of the CIF files (Howard 1991 with its uij columns in the right
 # order, see UPSTREAM_ERRORS.md):
 measured = ( ( compare.measured( 'Howard 1991, neutron (Ueq)' ), 295,

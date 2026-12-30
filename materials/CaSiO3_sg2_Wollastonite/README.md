@@ -4,16 +4,16 @@
 
 - **Dynamics replaced**: VDOS curves of Ca, Si and O from the force
   constants of the Materials Project (mp-4429, wollastonite-1A, VASP and
-  pheasy), instead of one Debye model of 539K for all elements. The Debye
-  model gave an entropy 25% above the measured one at room temperature,
-  a heat capacity 24% too high, and a msd of Ca 44% below the one
-  measured in wollastonite-2M. The new curves reproduce the measured
-  entropy (Krupka et al. 1985, Robie and Hemingway 1995) to within 2.3%
-  in phonon energy from 50 to 1400K, Cv within 1% of Cp from 250 to 380K,
-  and the measured displacements within 5%. The old Debye model, with the
-  new structure, is kept in `output/` for comparison: a decision for the
-  maintainer.
-- **uij added** for all 15 sites (anisotropy 0.28 to 1.24), shapes at
+  pheasy) with its Born effective charges, instead of one Debye model of
+  539K for all elements. The Debye model gave an entropy 25% above the
+  measured one at room temperature, a heat capacity 24% too high, and a
+  msd of Ca 44% below the one measured in wollastonite-2M. The new curves
+  reproduce the measured entropy (Krupka et al. 1985, Robie and Hemingway
+  1995) to within 2.3% in phonon energy from 50 to 1400K, Cv within 1% of
+  Cp from 250 to 380K, and the measured displacements of Ca and O within
+  2% (Si 10.5% below). The old Debye model, with the new structure, is
+  kept in `output/` for comparison: a decision for the maintainer.
+- **uij added** for all 15 sites (anisotropy 0.14 to 1.31), shapes at
   293K from the same calculation.
 - **Structure**: Ohashi 1984 (COD 9005777: cell and positions to 4-5
   decimals) instead of Ito et al. 1969 (COD 9012890, 3 decimals), in the
@@ -34,7 +34,7 @@ clearly wrong. Confirmed:
 | --- | --- | --- | --- |
 | entropy at 298.15K [J/(K mol CaSiO3)] | 102.1 | 84.1 | 81.69 (Krupka et al. 1985) |
 | Cv / Cp at 298.15K | 1.24 | 1.00 | |
-| msd at 293.15K, Ca / Si / O [Aa^2] | 0.0040 / 0.0057 / 0.0100 | 0.0075 / 0.0057 / 0.0099 | 0.0072 / 0.0058 / 0.0095 (Ueq, wollastonite-2M, Hesse 1984) |
+| msd at 293.15K, Ca / Si / O [Aa^2] | 0.0040 / 0.0057 / 0.0100 | 0.0071 / 0.0052 / 0.0093 | 0.0072 / 0.0058 / 0.0095 (Ueq, wollastonite-2M, Hesse 1984) |
 
 The Debye temperature is from R. A. Robie, "Debye temperatures of
 selected silicate minerals", U.S. Geological Survey Open-File Report
@@ -53,11 +53,16 @@ heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
   the entry). Used.
 - COD 9012890 (Ito et al. 1969, old file), mp-4429 CIF: compared.
 - Materials Project force constants of mp-4429 (VASP, pheasy, CC BY 4.0),
-  at its relaxed cell (396.8 Aa^3, Ohashi 397.0 Aa^3). Mesh 11x11x11 (DOS
-  on 25x25x23), 12 slightly imaginary modes (lowest -0.42 THz), ignored.
-  The element curves use fewer q-points than the default of
-  `phonons.analyse` (`dos_qmax=4e5`), which needs too much memory for 30
-  atoms in P-1.
+  at its relaxed cell (396.8 Aa^3, Ohashi 397.0 Aa^3), retrieved on
+  2026-12-30, with the Born effective charges and the electronic
+  dielectric tensor of the same phonon document (`mp-4429_born.json`,
+  applied by `phonons.load_mp`). Mesh 11x11x11 (DOS on 25x25x23), no
+  imaginary modes. The element curves use fewer q-points than the default
+  of `phonons.analyse` (`dos_qmax=4e5`), which needs too much memory for
+  30 atoms in P-1. The Materials Project recalculated the phonons: the
+  force constants retrieved on 2026-12-13 (used without Born charges) had
+  12 slightly imaginary modes (lowest -0.42 THz). See Dynamics for what
+  each change does.
 - phonondb has no entry for wollastonite-1A. Its entry mp-5733
   (wollastonite-2M, P2_1/c, PBEsol,
   https://mdr.nims.go.jp/datasets/11475495-e836-4aea-b16a-8d5295d27347)
@@ -97,34 +102,34 @@ spread of Si-O distances (1.583-1.692 Aa, Ohashi 1.578-1.664):
 | Structure | V [Aa^3] | density [g/cm3] | Bragg, mean diff. to new file |
 | --- | --- | --- | --- |
 | new file (Ohashi 1984, uij of mp-4429) | 396.96 | 2.9155 | |
-| new file without uij | 396.96 | 2.9155 | 0.55% |
-| old file structure (Ito et al. 1969) | 397.82 | 2.9092 | 1.29% |
-| mp-4429 (current CIF) | 398.68 | 2.9029 | 0.75% |
+| new file without uij | 396.96 | 2.9155 | 0.58% |
+| old file structure (Ito et al. 1969) | 397.82 | 2.9092 | 1.33% |
+| mp-4429 (CIF of 2026-12-13) | 398.68 | 2.9029 | 0.74% |
 
 **uij** from phonopy at 293K at the sites of Ohashi (labels of COD
 9005777), msd per principal axis:
 
 | Site | msd per axis [Aa^2] | Anisotropy |
 | --- | --- | --- |
-| CaM1 | 0.00628 0.00801 0.00888 | 0.34 |
-| CaM2 | 0.00578 0.00833 0.01040 | 0.57 |
-| CaM3 | 0.00588 0.00708 0.00783 | 0.28 |
-| Si1 | 0.00449 0.00573 0.00709 | 0.45 |
-| Si2 | 0.00449 0.00552 0.00744 | 0.51 |
-| Si3 | 0.00456 0.00562 0.00702 | 0.43 |
-| OA1 | 0.00596 0.00942 0.01044 | 0.52 |
-| OA2 | 0.00575 0.00950 0.01192 | 0.68 |
-| OA3 | 0.00568 0.01025 0.01114 | 0.61 |
-| OB1 | 0.00598 0.01080 0.01783 | 1.03 |
-| OB2 | 0.00634 0.00869 0.02143 | 1.24 |
-| OB3 | 0.00550 0.00842 0.00963 | 0.53 |
-| OC1 | 0.00453 0.01259 0.01655 | 1.07 |
-| OC2 | 0.00538 0.00814 0.01657 | 1.12 |
-| OC3 | 0.00559 0.00872 0.01541 | 0.99 |
+| CaM1 | 0.00540 0.00679 0.00874 | 0.48 |
+| CaM2 | 0.00575 0.00704 0.00915 | 0.46 |
+| CaM3 | 0.00567 0.00639 0.00655 | 0.14 |
+| Si1 | 0.00422 0.00498 0.00578 | 0.31 |
+| Si2 | 0.00405 0.00495 0.00610 | 0.41 |
+| Si3 | 0.00415 0.00492 0.00565 | 0.31 |
+| OA1 | 0.00534 0.00816 0.00980 | 0.58 |
+| OA2 | 0.00559 0.00859 0.01040 | 0.59 |
+| OA3 | 0.00528 0.00902 0.01041 | 0.62 |
+| OB1 | 0.00548 0.00981 0.01663 | 1.05 |
+| OB2 | 0.00526 0.00842 0.01991 | 1.31 |
+| OB3 | 0.00458 0.00796 0.00858 | 0.57 |
+| OC1 | 0.00405 0.01120 0.01591 | 1.14 |
+| OC2 | 0.00459 0.00797 0.01494 | 1.13 |
+| OC3 | 0.00459 0.00783 0.01474 | 1.12 |
 
 `compare.check_uij` (structure factors against a sum over the 30 atoms,
-spglib hall number 2, d>0.8 Aa, 1616 hkl) agrees to 3e-12. Negating the
-off-diagonal uij of O gives deviations of 1.1e3.
+spglib hall number 2, d>0.8 Aa, 1485 hkl) agrees to 2e-13. Negating the
+off-diagonal uij of O gives deviations of 4.1.
 
 ## Dynamics
 
@@ -141,18 +146,36 @@ change of the mean ln(E)):
 
 | | 50K | 100K | 200K | 298.15K | 500K | 1000K | 1400K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| new file, Cv/Cp-1 | +0.084 | +0.043 | +0.015 | -0.002 | -0.018 | -0.044 | -0.066 |
-| new file, energies from entropy | +0.4% | +1.1% | +1.8% | +2.0% | +1.5% | -0.4% | -2.3% |
+| new file, Cv/Cp-1 | +0.082 | +0.044 | +0.015 | -0.002 | -0.018 | -0.044 | -0.066 |
+| new file, energies from entropy | +0.4% | +1.0% | +1.8% | +1.9% | +1.4% | -0.5% | -2.3% |
 | old file, Cv/Cp-1 | -0.213 | +0.249 | +0.343 | +0.236 | +0.096 | -0.012 | -0.049 |
 | old file, energies from entropy | -0.8% | -0.1% | +9.3% | +16.3% | +22.7% | +25.0% | +24.0% |
 
 The curves are about 2% too soft near room temperature (as usual for
 these calculations), and Cv falls below Cp at high temperatures (Cp-Cv
-and anharmonicity). The msd agree with the displacements measured by
-Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca +4.7%, Si
--2.6%, O +4.0%):
+and anharmonicity). The msd of Ca and O agree with the displacements
+measured by Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca
+-1.4%, O -1.6%), that of Si is 10.5% below (the three Si sites of Hesse
+spread only from 0.0057 to 0.0060 Aa^2):
 
 ![msd](results/plots/msd.svg)
+
+The force constants retrieved on 2026-12-30 and the Born charges both
+stiffen the acoustic branches near Gamma, and leave the rest of the
+spectrum as it was. phonopy msd at 293K on 11x11x11 (Ca / Si / O, Aa^2):
+
+| Force constants | Born charges | imaginary modes | msd |
+| --- | --- | --- | --- |
+| 2026-12-13 | no | 12 (to -0.42 THz) | 0.00761 / 0.00577 / 0.00993 |
+| 2026-12-30 | no | 2 (to -0.14 THz) | 0.00721 / 0.00537 / 0.00948 |
+| 2026-12-30 | yes (file) | 0 | 0.00683 / 0.00498 / 0.00908 |
+
+Below 5 meV the VDOS holds 25 to 35% less weight than with the force
+constants of 2026-12-13, which lowers the mean 1/E^2 by 11 to 18%. The
+mean energies change by less than 0.2%, the entropy at 298.15K by less
+than 0.1%. The LO-TO splitting raises the highest mode at Gamma from
+131.2 meV to 137.0 meV (LO along c), the highest mode of the mesh from
+136.4 to 137.0 meV.
 
 ## Validation
 
@@ -176,3 +199,6 @@ modes).
 - New VDOS curves or the old Debye model (`output/`): for the maintainer.
 - No displacements were found for wollastonite-1A itself (those of
   wollastonite-2M are used as a check).
+- The msd of Si is 10.5% below the mean Ueq of Hesse 1984 (Ca and O
+  within 2%). With the force constants of 2026-12-13 without Born charges
+  it was 2.6% below.

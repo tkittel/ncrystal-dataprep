@@ -24,8 +24,9 @@
 
 # Phonons of alpha-quartz from phonondb (mp-7000, PBEsol, the mirror image
 # P3_121) and from the force constants of the Materials Project (mp-6930,
-# VASP and pheasy, PBE): VDOS per element, and per principal axis of the
-# displacements of each site and the displacements (uij) at 293K, in the
+# VASP and pheasy, with the Born effective charges of the same calculation,
+# applied by phonons.load_mp): VDOS per element, and per principal axis of
+# the displacements of each site and the displacements (uij) at 293K, in the
 # setting of Antao et al. (2008), and the branches along the directions
 # measured by Strauch and Dorner (1993).
 

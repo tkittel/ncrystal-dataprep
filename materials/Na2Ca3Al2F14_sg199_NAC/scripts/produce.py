@@ -26,9 +26,9 @@
 # Writes Na2Ca3Al2F14_sg199_NAC.ncmat: the structure of Courbion and Ferey
 # (1988, COD 1000236) with the VDOS curves and the shapes of the
 # displacements (uij) of the phonons of the Materials Project (mp-555730,
-# pheasy), see scripts/phonons.py. Also a candidate in output/ (not
-# proposed, shown on the validation page): the VDOS curves and uij shapes of
-# phonondb (mp-555730) instead.
+# pheasy, with Born effective charges), see scripts/phonons.py. Also a
+# candidate in output/ (not proposed, shown on the validation page): the
+# VDOS curves and uij shapes of phonondb (mp-555730) instead.
 
 import json
 
@@ -84,8 +84,9 @@ This crystal structure is also compatible with structure obtained from:
 
 The VDOS curves and the shapes of the anisotropic displacements (uij) were
 calculated with Phonopy [1] for 293K, from the force constants of the
-Materials Project [2] (VASP and pheasy, PBEsol, 336 atom supercell, at its
-relaxed cell with a=10.212Aa, without Born charges). Only the shapes of the
+Materials Project [2] (VASP and pheasy, 336 atom supercell, at its relaxed
+cell with a=10.212Aa), with the Born effective charges and dielectric
+tensor of the same calculation (LO-TO splitting). Only the shapes of the
 uij are used, the magnitudes of the displacements follow from the VDOS
 curves. Their mean squared displacements at 293.15K,
 
@@ -93,8 +94,9 @@ curves. Their mean squared displacements at 293.15K,
 
 are {dev} below the Ueq of Courbion and Ferey, those of phonondb [3]
 {dev3} above. The acoustic branches of phonondb (84 atom supercell) are
-unstable near Gamma, which doubles its VDOS below 6meV. The uij shapes
-agree with those of Courbion and Ferey (principal axes within 6 degrees).
+unstable near Gamma, which gives it 1.5 to 1.8 times the VDOS of the
+Materials Project from 2 to 6meV. The uij shapes agree with those of
+Courbion and Ferey (principal axes within 5 degrees).
 The CIF file of the database entry has U12 and U23 of the sites F1 and F2
 exchanged relative to the publication.
 

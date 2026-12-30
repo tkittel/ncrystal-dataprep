@@ -25,8 +25,9 @@
 
 # Phonons of Na2Ca3Al2F14 from phonondb (mp-555730, PBEsol, conventional cell
 # of 84 atoms as supercell, no Born charges) and from the force constants of
-# the Materials Project (mp-555730, VASP and pheasy, PBEsol, 2x2x2 supercell
-# of the primitive cell of 42 atoms, no Born charges): VDOS per element and
+# the Materials Project (mp-555730, VASP and pheasy, 2x2x2 supercell of the
+# primitive cell of 42 atoms, with the Born effective charges of the same
+# calculation, applied by phonons.load_mp): VDOS per element and
 # per principal axis of the displacements of each site, the displacements
 # (uij) at 293K, and the frequencies at Gamma. The sites are those of
 # Courbion and Ferey 1988 (COD 1000236), found in the cells of phonopy in

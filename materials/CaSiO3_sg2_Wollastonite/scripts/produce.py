@@ -23,9 +23,9 @@
 
 # Writes results/CaSiO3_sg2_Wollastonite.ncmat: the structure of Ohashi
 # (1984, COD 9005777), the VDOS curves and the shapes of the displacements
-# (uij) from the force constants of the Materials Project
-# (scripts/phonons.py). Also output/ with the Debye model of the file in
-# NCrystal 4.4.6 instead, for comparisons only.
+# (uij) from the force constants and Born effective charges of the
+# Materials Project (scripts/phonons.py). Also output/ with the Debye model
+# of the file in NCrystal 4.4.6 instead, for comparisons only.
 
 import json
 
@@ -83,12 +83,14 @@ This crystal structure is also compatible with structure obtained from:
 The VDOS curves and the shapes of the anisotropic displacements (uij) were
 calculated with Phonopy [1] for 293K, from the force constants of the
 Materials Project [2] (VASP and pheasy, at its relaxed cell, whose volume
-is within 0.1% of the measured one). Only the shapes of the uij are used,
-the magnitudes of the displacements follow from the VDOS curves. The
-measured entropy [3,4] corresponds to phonon energies within {sd} of
-those of the curves from 50 to 1400K. The mean squared displacements at
-293K (Ca {ca}Aa^2, Si {si}Aa^2, O {o}Aa^2) are within 10% of those
-measured in wollastonite-2M [5].
+is within 0.1% of the measured one), with the Born effective charges and
+dielectric tensor of the same calculation (LO-TO splitting). Only the
+shapes of the uij are used, the magnitudes of the displacements follow
+from the VDOS curves. The measured entropy [3,4] corresponds to phonon
+energies within {sd} of those of the curves from 50 to 1400K. The mean
+squared displacements at 293K (Ca {ca}Aa^2, Si {si}Aa^2,
+O {o}Aa^2) are {dca}, {dsi} and {do} from the mean Ueq measured in
+wollastonite-2M [5].
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -172,13 +174,17 @@ def entropy_dev( f ):
                                           strict = True ) if t >= 50 )
 
 def main():
+    from plots import hesse_ueq
     comp = with_curves( composer( '' ) )
     info = comp.load( 'temp=293.15K;comp=bragg' ).info
     msd = { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
+    dev = { e : f'{100 * ( msd[e] / np.mean( u ) - 1 ):+.0f}%'
+            for e, u in hesse_ueq().items() }
     tmp = matutils.write_ncmat( comp, fn )
     comp = with_curves( composer( header.format(
         sd = f'{entropy_dev( tmp ):.1%}', ca = f'{msd["Ca"]:.4f}',
-        si = f'{msd["Si"]:.4f}', o = f'{msd["O"]:.4f}' ) ) )
+        si = f'{msd["Si"]:.4f}', o = f'{msd["O"]:.4f}', dca = dev['Ca'],
+        dsi = dev['Si'], do = dev['O'] ) ) )
     matutils.write_ncmat( comp, fn )
     comp = composer( 'As the stdlib file, with the Debye model of the file in '
                      'NCrystal 4.4.6 instead (539K for all elements).' )
