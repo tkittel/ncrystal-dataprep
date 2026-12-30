@@ -10,7 +10,7 @@ The curves are much too soft: their mean squared displacements at 300K are
 they rise 10 (H) and 2.3 to 2.4 times as much. The NIST-JANAF entropy
 implies phonon energies 10% higher at 298.15K. All phonon calculations
 found are unstable. That of phonondb (P-3m1) and that of the Materials
-Project match the entropy within 3%, but give 2.8 and 2.6 times the Ueq of
-H at 300K. A C2 calculation of phonondb is within 26% of the
+Project match the entropy within 3%, but both give 2.8 times the Ueq of H
+at 300K. A C2 calculation of phonondb is within 26% of the
 Ueq, but its cell is 10% too small, and its phonon energies 8% too high for
 the entropy.

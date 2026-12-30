@@ -122,8 +122,8 @@ after symmetrising the force constants and leaving out the imaginary modes
 """,
     'mp' : """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the Materials Project for mp-23879 (VASP and pheasy, PBE, at its relaxed
-cell, three times the cell above, with H off the 3-fold axis), after
+of the Materials Project for mp-23879 (VASP and pheasy, with Born charges,
+P-3m1 at its relaxed cell, 5% smaller in volume than measured), after
 symmetrising them and leaving out the imaginary modes ({nim} on a mesh of
 {mesh}, the lowest at {fmin}THz):
     https://www.materialsproject.org/materials/mp-23879

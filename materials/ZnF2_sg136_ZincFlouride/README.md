@@ -23,8 +23,9 @@
   298.16 K 4.6% too high (27 times the stated error). phonondb is a little
   better (24%, 12%, 4.9%, +3.4%), but its Raman frequencies are 3% low and
   its B1g mode 17% low. The force constants of the Materials Project
-  (mp-1873, pheasy) give Cv 10 to 13% above Cp from 19 to 53 K, S +2.9%,
-  an imaginary TA branch along Gamma-M and a C11 sound velocity 25% low.
+  (mp-1873, pheasy, with Born charges) give Cv 11 to 14% above Cp from 19
+  to 53 K, S +2.9%, Raman frequencies as phonondb and sound velocities 2
+  to 9% fast.
 - Header problems of the file, to fix with any change of it: the tool name
   ncrystal_onlinedb2ncmat, no journal in the Baur and Khan reference, a
   dead phonondb address, a third author (Kolesnikov) wrongly given for the
@@ -94,7 +95,9 @@ and 5.19 eV with free Mg plus 2 F.
   with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87
 - Materials Project mp-1873 (CC BY 4.0): CIF and the force constants of
-  its phonon calculation (pheasy, 3x3x4 supercell, no Born charges).
+  its phonon calculation (pheasy, 3x3x4 supercell) with the Born charges
+  and dielectric tensor of the same calculation (`input/mp-1873_born.json`,
+  applied by `phonons.load_mp`).
 - J. W. Stout and E. Catalano 1955: heat capacity of ZnF2 by adiabatic
   calorimetry from 11 to 299 K (269.44 g of crystals grown from the melt
   in HF, crushed to 0.5 to 4 mm), Table I (measured points, Delta H /
@@ -170,7 +173,7 @@ differs by 3.1%, from its softer VDOS (msd 15% (F) and 18% (Zn) higher at
 | O'Toole and Streltsov 2001, X-ray, 293K | 0.0079 | 0.0182 | 0.0108 | 0.84 | 0.0081 | 0.0103 | 0.0079 | 0.27 |
 | Baur and Khan 1971, X-ray film (U33 not refined) | 0.0093 | 0.0145 | 0.0105 | 0.45 | 0.0076 | 0.0090 | 0.0078 | 0.16 |
 | phonondb (phonopy), 293K | 0.0071 | 0.0199 | 0.0087 | 1.08 | 0.0071 | 0.0095 | 0.0060 | 0.46 |
-| Materials Project mp-1873 (phonopy), 293K | 0.0067 | 0.0201 | 0.0083 | 1.14 | 0.0066 | 0.0089 | 0.0055 | 0.47 |
+| Materials Project mp-1873 (phonopy), 293K | 0.0068 | 0.0196 | 0.0083 | 1.11 | 0.0067 | 0.0089 | 0.0056 | 0.47 |
 | phonondb curves per axis, scaled, 293K | 0.0065 | 0.0177 | 0.0079 | 1.05 | 0.0063 | 0.0083 | 0.0054 | 0.44 |
 
 All agree on the order of the axes: F moves most along [1-10], normal to the
@@ -214,12 +217,13 @@ Khan shapes by 0.5% rms.
   calculation with the extra low energy weight of OCLIMAX seen in other
   files (triage).
 - **phonondb scaled** (proposed), see below.
-- **Materials Project mp-1873** (force constants of pheasy, no Born
-  charges), analysed in the same way. Its TA branch along Gamma-M
-  polarised along [1-10] is imaginary out to xi = 0.08 (down to -0.25
-  THz, 4 of 130050 modes on the 17x17x25 mesh), left out of the curves and
-  uij. msd of its curves at 293.15 K: F 0.01191, Zn 0.00719 Aa^2, mean
-  energies F 35.04, Zn 23.38 meV.
+- **Materials Project mp-1873** (force constants of pheasy, with Born
+  charges), analysed in the same way, no imaginary modes. Without the Born
+  charges its TA branch along Gamma-M polarised along [1-10] was imaginary
+  out to xi = 0.08 (down to -0.25 THz) and its C11 sound velocity 25% low:
+  the dipole-dipole term of the Born charges stabilises it. msd of its
+  curves at 293.15 K: F 0.01181, Zn 0.00729 Aa^2, mean energies F 35.07,
+  Zn 23.41 meV (phonopy).
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -232,27 +236,26 @@ VDOS of phonondb per principal axis of each site (in
 
 | | file | phonondb | phonondb scaled | Materials Project | measured |
 | --- | --- | --- | --- | --- | --- |
-| Cv/Cp-1 at 14.7 K | +32.5% | +25.8% | -2.8% | +4.1% | Cp 0.080 cal/(K mol), 3% |
-| at 19.5 K | +31.7% | +24.2% | -2.6% | +10.4% | 1% |
-| at 29.7 K | +25.0% | +18.9% | -1.4% | +13.1% | |
+| Cv/Cp-1 at 14.7 K | +32.5% | +25.8% | -2.8% | +8.7% | Cp 0.080 cal/(K mol), 3% |
+| at 19.5 K | +31.7% | +24.2% | -2.6% | +12.4% | 1% |
+| at 29.7 K | +25.0% | +18.9% | -1.4% | +13.4% | |
 | at 52.1 K | +15.7% | +12.2% | +0.7% | +10.6% | 0.2% |
-| at 98.1 K | +6.3% | +4.9% | -0.3% | +4.6% | 0.2% |
-| at 147.6 K | +3.0% | +2.2% | -0.8% | +2.2% | 0.2% |
+| at 98.1 K | +6.3% | +4.9% | -0.3% | +4.5% | 0.2% |
+| at 147.6 K | +3.0% | +2.2% | -0.8% | +2.1% | 0.2% |
 | at 203 K | +1.1% | +0.6% | -1.3% | +0.6% | |
-| at 299.4 K | -0.8% | -1.1% | -2.0% | -1.0% | 0.5% |
-| S(298.16 K), J/(K mol ZnF2) | 77.09 (+4.6%) | 76.19 (+3.4%) | 73.04 (-0.9%) | 75.84 (+2.9%) | 73.68(13) |
-| msd Zn at 293 K, Aa^2 | 0.00808 (-7.8%) | 0.00778 (-11.2%) | 0.00682 (-22.2%) | 0.00719 (-18.0%) | Ueq 0.00876(5), X-ray |
-| msd F at 293 K, Aa^2 | 0.01251 (+1.7%) | 0.01217 (-1.1%) | 0.01085 (-11.9%) | 0.01191 (-3.3%) | Ueq 0.01231(12), X-ray |
-| msd Zn at 4.2 K, Aa^2 | 0.00186 (+5.8%) | 0.00182 (+3.8%) | 0.00171 (-2.4%) | 0.00178 (+1.5%) | 0.00175(3), 67Zn Moessbauer |
+| at 299.4 K | -0.8% | -1.1% | -2.0% | -1.1% | 0.5% |
+| S(298.16 K), J/(K mol ZnF2) | 77.09 (+4.6%) | 76.19 (+3.4%) | 73.04 (-0.9%) | 75.83 (+2.9%) | 73.68(13) |
+| msd Zn at 293 K, Aa^2 | 0.00808 (-7.8%) | 0.00778 (-11.2%) | 0.00682 (-22.2%) | 0.00729 (-16.8%) | Ueq 0.00876(5), X-ray |
+| msd F at 293 K, Aa^2 | 0.01251 (+1.7%) | 0.01217 (-1.1%) | 0.01085 (-11.9%) | 0.01181 (-4.1%) | Ueq 0.01231(12), X-ray |
+| msd Zn at 4.2 K, Aa^2 | 0.00186 (+5.8%) | 0.00182 (+3.8%) | 0.00171 (-2.4%) | 0.00179 (+2.3%) | 0.00175(3), 67Zn Moessbauer |
 | Raman B1g / Eg / A1g / B2g | | -17.4 / -3.2 / -3.6 / -2.9% | -11.1 / +0.0 / -0.4 / +0.3% | -17.4 / -3.0 / -4.0 / -2.8% | 70, 253, 350, 522 cm-1 |
-| sound velocities, TA | | -7.1 to +0.2% | -0.1 to +7.8% | +2.2 to +3.2%, (C11-C12)/2 imaginary | elastic constants, 293 K |
-| sound velocities, LA | | +1.8 to +2.4% | +9.5 to +10.2% | -24.9 (C11), -2.7, +4.6% | |
+| sound velocities, TA | | -7.1 to +0.2% | -0.1 to +7.8% | +3.0 to +8.6% | elastic constants, 293 K |
+| sound velocities, LA | | +1.8 to +2.4% | +9.5 to +10.2% | +2.5 (C11), +2.4, +4.4% | |
 
 The TA velocities are along [001] and [100] (C44), [100] polarised
 [010] (C66, +0.2% and +7.8%) and [110] polarised [1-10] ((C11-C12)/2,
--2.9% and +4.5%). The Materials Project curves have the lowest Cv excess
-of the calculations at 14.7 K only because the imaginary TA modes, the
-softest ones, are left out. Their Cv rises to 13% above Cp at 30 K.
+-2.9% and +4.5%, Materials Project +3.7% and +8.6%). The Cv of the
+Materials Project rises from 9% above Cp at 14.7 K to 13% at 30 K.
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -315,8 +318,8 @@ The measurements disagree with each other within a harmonic picture:
   much more on warming than the entropy shows.
 
 The Materials Project force constants are no way out: closer to the X-ray
-Ueq (Zn -18%, F -3%), but with Cv 10 to 13% above Cp from 19 to 53 K, an
-unstable TA branch and C11 half the measured value (sound velocity -25%).
+Ueq (Zn -17%, F -4%), but with Cv 11 to 14% above Cp from 19 to 53 K and
+S +2.9%.
 
 Proposed: the scaled phonondb curves, as the only candidate that agrees
 with the calorimetry, with the conflict stated in the header and on the
@@ -351,7 +354,7 @@ on the page (they are in the plots of this README).
 - Dispersion: Raman frequencies at Gamma (Porto et al.), sound velocities
   from the elastic constants (Rimai), and the branches of the scaled
   phonondb (of the data file), of phonondb and of the Materials Project
-  (extra, imaginary frequencies as negative). No measured dispersion was
+  (extra). No measured dispersion was
   found.
 - No total cross section plot: none in EXFOR for ZnF2.
 

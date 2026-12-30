@@ -14,7 +14,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "MgF2_sg136_MagnesiumFlouride_mp.ncmat"
 label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project (PBE, pheasy, mp-1249, no Born charges). Its single crystal cross sections and displacements are within 1 to 3% of those of MgF2_sg136_MagnesiumFlouride.ncmat, and its heat capacity is closer to the measured one from 54 to 115K (1 to 4% above it, against 3 to 5%), but it fits the measured dispersion less well (rms 5.4% against 3.6%), its shear wave along [110] is 34% too fast, and it has no splitting of the longitudinal optical modes."
+reason = "VDOS from the force constants of the Materials Project (pheasy, mp-1249, with Born charges). These force constants are unstable: the shear wave along [110] has imaginary frequencies near the zone centre (down to -1.5 THz), left out of the spectrum. Its heat capacity is closer to the measured one from 54 to 115K (2 to 4% above it, against 3 to 5%), but it fits the measured dispersion less well (rms 7.3% against 3.6%) and its displacements at 300K are 7 to 14% larger than those of MgF2_sg136_MagnesiumFlouride.ncmat."
 extra = true
 
 [[datafile]]
@@ -216,7 +216,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-X", "Gamma-Z"]
 direction_vectors = { "Gamma-M" = [1, 1, 0], "Gamma-X" = [1, 0, 0], "Gamma-Z" = [0, 0, 1] }
-comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (own DFPT at the measured cell), MgF2_sg136_MagnesiumFlouride_mp.ncmat (Materials Project) and MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone centre: Raman, infrared and neutron frequencies, the infrared ones with the longitudinal optical modes (up to 18.75 THz), which the Materials Project lacks (no Born charges). Lines from the zone centre: ultrasonic sound velocities. The calculation of MgF2_sg136_MagnesiumFlouride.ncmat gives them within -1% to +3%, apart from the shear wave along [110] polarised along [1-10] (2.81 km/s), 8% too fast (the Materials Project 34%), and phonondb 1 to 4% too slow."
+comment = "Measured at room temperature, against the branches of the calculations behind the phonon spectra of MgF2_sg136_MagnesiumFlouride.ncmat (own DFPT at the measured cell), MgF2_sg136_MagnesiumFlouride_mp.ncmat (Materials Project) and MgF2_sg136_MagnesiumFlouride_phonondb.ncmat (phonondb). xi is along (xi,xi,0), (xi,0,0) and (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone centre: Raman, infrared and neutron frequencies, the infrared ones with the longitudinal optical modes (up to 18.75 THz). Lines from the zone centre: ultrasonic sound velocities. The calculation of MgF2_sg136_MagnesiumFlouride.ncmat gives them within -1% to +3%, apart from the shear wave along [110] polarised along [1-10] (2.81 km/s), 8% too fast (imaginary in the Materials Project), and phonondb 1 to 4% too slow."
 
 [[plot.data]]
 literature = "almairac1974_mgf2"
@@ -236,7 +236,7 @@ vdos_of_cfg = ""
 [[plot.data]]
 literature = "materialsproject_mp1249_mgf2"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.06 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap, imaginary frequencies given as negative: the largest second difference along a branch is 0.66 THz, where the imaginary shear branch along Gamma-M turns real, and the curves were checked by eye."
 vdos_of_datafile = "MgF2_sg136_MagnesiumFlouride_mp.ncmat"
 
 [[plot.data]]

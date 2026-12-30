@@ -24,7 +24,7 @@
 
 # Phonons of MgF2 from phonondb (mp-1249, PBEsol, with Born charges) and
 # from the force constants of the Materials Project (mp-1249, VASP and
-# pheasy, no Born charges): VDOS per element and per principal axis of the
+# pheasy, with Born charges): VDOS per element and per principal axis of the
 # displacements of each site, the displacements (uij) at 293K, the
 # frequencies at Gamma by representation (with LO along a and c), the
 # sound velocities, and the branches along the directions measured by

@@ -22,9 +22,9 @@
 ################################################################################
 
 
-# Phonons of CaH2 from phonondb (mp-23713, PBEsol, with Born charges) and
-# from the force constants of the Materials Project (mp-23713, VASP and
-# pheasy, without Born charges): VDOS per element and per principal axis of
+# Phonons of CaH2 from phonondb (mp-23713, PBEsol) and from the force
+# constants of the Materials Project (mp-23713, VASP and pheasy), both with
+# Born charges: VDOS per element and per principal axis of
 # the displacements of each site, the displacements (uij) at 293K, the msd
 # per element on finer meshes (extrapolated linearly in 1/mesh), and the
 # frequencies at Gamma. phonondb also without the non-analytic term (no

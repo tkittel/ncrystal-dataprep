@@ -25,13 +25,12 @@
 
 
 # Phonons of ZnF2 from phonondb (mp-1873, PBEsol, with Born charges) and from
-# the force constants of the Materials Project (mp-1873, VASP and pheasy,
-# without Born charges): VDOS per element and per principal axis of the
-# displacements of each site, the displacements (uij) at 293K, the frequencies
-# at Gamma by representation (with LO along a and c where there are Born
-# charges), the sound velocities, and the branches along Gamma-M, Gamma-X and
-# Gamma-Z. Also, for phonondb, the uij at 52 and 900K, to show how their
-# shapes change with the temperature.
+# the force constants of the Materials Project (mp-1873, VASP and pheasy, with
+# Born charges): VDOS per element and per principal axis of the displacements of
+# each site, the displacements (uij) at 293K, the frequencies at Gamma by
+# representation (with LO along a and c), the sound velocities, and the branches
+# along Gamma-M, Gamma-X and Gamma-Z. Also, for phonondb, the uij at 52 and
+# 900K, to show how their shapes change with the temperature.
 
 import json
 

@@ -78,8 +78,8 @@ def files():
 
 def labels():
     return { 'old' : compare.old( 'phonondb 2018 without LO-TO, OCLIMAX' ),
-             'mp' : compare.proposed( 'Materials Project mp-23713 (PBE, '
-                                      'pheasy)' ),
+             'mp' : compare.proposed( 'Materials Project mp-23713 (pheasy,'
+                                      ' with LO-TO)' ),
              'phonondb' : compare.candidate( 'phonondb mp-23713 (PBEsol, '
                                              'with LO-TO)' ) }
 
@@ -523,7 +523,7 @@ def validation():
         'same area. Two bands of H vibrations: the lower one mostly of the H '
         'with five Ca neighbours, the upper one of the H with four. Measured,'
         f' the lower band rises at {m1:.1f} meV (half height) and the upper '
-        f'band falls at {m2:.1f} meV. In the curves of {fn} (VASP, PBE, at '
+        f'band falls at {m2:.1f} meV. In the curves of {fn} (VASP, at '
         f'a cell of {vol["mp"]:.1f} Aa^3, {pc( vol["mp"] / ueq_cell() - 1 )} '
         f'from the measured one at 150 K), the upper band falls at '
         f'{ed["mp"][1]:.1f} meV and the lower one rises at {ed["mp"][0]:.1f} '

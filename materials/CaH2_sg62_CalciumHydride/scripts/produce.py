@@ -272,8 +272,8 @@ REFS"""
 
 dyn_mp = """
 The VDOS curves were calculated with Phonopy [3] from the force constants of
-mp-23713 in the Materials Project [5] (VASP and pheasy, PBE, without Born
-charges), made at its relaxed cell (V={vol:.1f}Aa^3). The H curve has its
+mp-23713 in the Materials Project [5] (VASP and pheasy, with Born charges),
+made at its relaxed cell (V={vol:.1f}Aa^3). The H curve has its
 upper band where the neutron spectrum of CaH2 at 20K [4] has it (upper edge
 {e2:.1f}meV, measured {m2:.1f}meV), while its lower band starts {d1:.1f}meV
 above the measured edge at {m1:.1f}meV. The rise of the mean squared

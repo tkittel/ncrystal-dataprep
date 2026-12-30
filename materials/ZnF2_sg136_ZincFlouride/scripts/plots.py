@@ -582,19 +582,13 @@ def validation():
     cmp_ = dict( review.phonopy_results( 'mp' )['gamma']['modes'] )
     rm = { k : cmp_[k] / ( v * produce.THZ_PER_INVCM ) - 1
            for k, v in ram.items() }
-    svm = { ( d, pp ) : c / v - 1 for ( d, pp, _, v ), ( _, _, c ) in zip(
-        sound_meas(), review.phonopy_results( 'mp' )['sound'],
-        strict = True ) }
     def m( key, el, t = 293 ):
         return n[key][f'm{t}'][el]
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-1873,'
-        ' pheasy, without Born charges). Its transverse acoustic branch'
-        ' along Gamma-M polarised along [1-10], whose velocity is set by'
-        ' C11-C12, is imaginary near Gamma, and these modes are left out of'
-        ' the VDOS. The longitudinal sound velocity along [100] (C11) is'
-        f' {pct( svm[( "[100]", "[100]" )] )} from that of the elastic'
-        ' constants. Its harmonic heat capacity is'
+        ' pheasy, with Born charges). Its sound velocities are'
+        f' {sv_text( "mp" )} from those of the elastic constants. Its'
+        ' harmonic heat capacity is'
         f' {100 * mp["cvmid"][0]:.0f} to {100 * mp["cvmid"][1]:.0f}% above'
         ' the measured one from 19 to 53 K and'
         f' {100 * mp["cvn"][100]:.1f}% at 100 K, and its entropy at 298.16 K'
@@ -724,8 +718,9 @@ def validation():
     line_reason_mp = (
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
-        f' is {d2["mp"]:.2f} THz, and the curves were checked by eye.'
-        ' Imaginary frequencies are shown as negative.' )
+        f' is {d2["mp"]:.2f} THz, and the curves were checked by eye.' )
+    assert min( min( b ) for v in bd['mp'].values()
+                for b in v['branches'] ) > -0.01 # no imaginary modes
     disp_comment = (
         'No measured phonon dispersion of ZnF2 was found. At the zone'
         ' centre: the Raman frequencies of Porto et al. at room temperature.'
@@ -742,14 +737,9 @@ def validation():
         f' Unscaled: B1g {pct( rr["B1g"] )}, Eg, A1g and B2g'
         f' {pct( rr["Eg"], 1 )}, {pct( rr["A1g"], 1 )} and'
         f' {pct( rr["B2g"], 1 )}, sound velocities {sv_text( "pdb" )}. The'
-        ' force constants of the Materials Project (mp-1873, pheasy, without'
-        ' Born charges, so without the splitting of the longitudinal optical'
-        ' modes at the zone centre) give Raman frequencies within 1.5% of'
-        ' those of phonondb, an imaginary transverse acoustic branch along'
-        ' Gamma-M polarised along [1-10] near the zone centre, and a'
-        ' longitudinal sound velocity along [100]'
-        f' {pct( svm[( "[100]", "[100]" )] )} from that of the elastic'
-        ' constants.' )
+        ' force constants of the Materials Project (mp-1873, pheasy, with'
+        ' Born charges) give Raman frequencies within 1.5% of those of'
+        f' phonondb and sound velocities {sv_text( "mp" )}.' )
     vectors = ', '.join( f'"{d}" = {v}' for d, v in dir_vectors.items() )
     return f'''\
 # Validation of {fn} against the heat capacity and
@@ -1098,13 +1088,10 @@ def datalib():
     export_bands(
         bd['mp'], 'materialsproject_mp1873_znf2', MP_REF,
         'Phonon branches of ZnF2 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, 3x3x4 supercell, no'
-        ' non-analytic term, so the longitudinal optical modes near Gamma are'
-        ' too low), entry mp-1873,'
+        ' constants of the Materials Project (pheasy, 3x3x4 supercell, with'
+        ' the non-analytic term from Born charges), entry mp-1873,'
         ' https://www.materialsproject.org/materials/mp-1873, the same'
-        f' calculation as the phonon spectra of {fn_mp}. Imaginary'
-        ' frequencies (the transverse acoustic branch along Gamma-M near'
-        ' Gamma) are given as negative',
+        f' calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )
 
 def main():

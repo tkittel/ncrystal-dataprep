@@ -119,9 +119,9 @@ the measured one. The mean squared displacements at 293K are {mzn}Aa^2
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-1873 of the Materials Project [MP] (pheasy, without Born
-charges), leaving out the imaginary frequencies of the transverse acoustic
-branch along Gamma-M near Gamma. Their harmonic heat capacity is above the
+constants of mp-1873 of the Materials Project [MP] (pheasy, with the Born
+charges and dielectric tensor of the same calculation). Their harmonic heat
+capacity is above the
 measured one [CP] by {c20:.0%} at 20K and {c50:.0%} at 50K, and their
 entropy at 298.16K {s298:+.1%} from the measured one. The mean squared
 displacements at 293K are {mzn}Aa^2 (Zn) and {mf}Aa^2 (F), while X-ray

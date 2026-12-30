@@ -81,9 +81,18 @@ Review findings, checked:
 - COD 1008781: W. R. Busing, H. A. Levy, J. Chem. Phys. 26, 563 (1957),
   neutron, anisotropic B. Ueq Ca 0.0112, O 0.0101, H 0.0413 Aa^2.
 - COD 1000045, 1529752, 9000113, 7020138: compared only.
-- mp-23879 (CC BY 4.0): CIF, and force constants (pheasy, PBE): 32
-  imaginary modes (lowest -0.95 THz), soft modes at 2.7 meV (K) and 3.7
-  meV (A).
+- mp-23879 (CC BY 4.0): CIF, and the force constants of its phonons
+  (pheasy, with the Born charges and dielectric tensor of the same
+  calculation): P-3m1 with H on the 3-fold axis, at the relaxed cell
+  a=3.562, c=4.739 Aa (52.07 Aa^3, 5% below the measured volume). 754
+  imaginary modes on a 27x27x17 mesh (lowest -2.71 THz), imaginary at K
+  (-1.6 THz) and A (-2.8 THz). The Materials Project has recalculated
+  them: the force constants fetched before 2026-12-30 were of the three
+  times larger relaxed cell of the CIF, with H off the axis, and had 32
+  imaginary modes (lowest -0.95 THz). The recalculation, not the Born
+  charges, makes the difference: without the Born charges the same force
+  constants have 748 imaginary modes (lowest -2.60 THz), and msd from
+  phonopy (same cut, see Dynamics) within 1.2% of those with them.
 - phonondb mp-23879 (P-3m1, A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5.
   1246 imaginary modes (lowest -3.74 THz).
@@ -127,13 +136,17 @@ at 80K (Desgranges et al. 1996, Table 5).
 
 | | old file | phonondb P-3m1 | phonondb C2 | MP | measured |
 | --- | --- | --- | --- | --- | --- |
-| msd H at 293K [Aa^2] | 0.193 | 0.114 | 0.029 | 0.140 | 0.039, 0.041 |
-| msd O at 293K [Aa^2] | 0.0197 | 0.0132 | 0.0109 | 0.0158 | 0.0090, 0.0101 |
-| msd Ca at 293K [Aa^2] | 0.0152 | 0.0113 | 0.0086 | 0.0147 | 0.0076, 0.0112 |
-| phonon energies from S, 100-700K | +6.6 to +9.8% | -1.6 to +3.1% | -1.9 to -16.5% | -1.0 to +3.0% | |
+| msd H at 293K [Aa^2] | 0.193 | 0.102 | 0.029 | 0.098 | 0.039, 0.041 |
+| msd O at 293K [Aa^2] | 0.0197 | 0.0129 | 0.0109 | 0.0133 | 0.0090, 0.0101 |
+| msd Ca at 293K [Aa^2] | 0.0152 | 0.0108 | 0.0086 | 0.0110 | 0.0076, 0.0112 |
+| phonon energies from S, 100-700K | +6.6 to +9.8% | -1.6 to +3.1% | -1.9 to -16.5% | -2.0 to +2.2% | |
 
-(Calculations: msd from phonopy. The data files with their curves give H
-0.109, 0.029 and 0.101 Aa^2. Measured: Ueq of Desgranges 1993 at 300K and of
+(Calculations: msd from phonopy, leaving out the modes below 0.3 THz for
+the two P-3m1 calculations, below 0.05 THz for C2: with phonopy 4.15 the
+thermal displacements of the P-3m1 calculations fail with a lower cut.
+The msd depend much on it: phonondb P-3m1 gives H 0.114 Aa^2 with the cut
+at 0.05 THz in phonopy 4.14. The data files with their curves give H
+0.109, 0.029 and 0.109 Aa^2. Measured: Ueq of Desgranges 1993 at 300K and of
 Busing and Levy 1957, at an unknown room temperature.)
 
 ![VDOS](results/plots/vdos.svg)
@@ -144,8 +157,8 @@ Busing and Levy 1957, at an unknown room temperature.)
 
 The old curves start at 5.0 meV, and 71% of their H msd comes from below
 10 meV: they include the soft (partly unstable) H librations of the
-calculation. The current P-3m1 calculations of phonondb and MP match the
-entropy better, but still give 3x the measured H msd, and leave out many
+calculation. The P-3m1 calculations of phonondb and MP match the
+entropy better, but still give 2.8x the measured H msd, and leave out many
 imaginary modes. The C2 cell of phonondb is 10% too small and too stiff.
 None is good enough to replace the old curves. `output/` has data files
 with the three sets of curves, shown as extra data files on the validation
@@ -161,7 +174,7 @@ data files with the curves, from `plots.py`):
 | old file | 0.0051, 0.0075, 0.0709 | 0.0155, 0.0201, 0.1976 | 0.0104, 0.0126, 0.1267 |
 | phonondb P-3m1 | 0.0041, 0.0058, 0.0468 | 0.0119, 0.0138, 0.1108 | 0.0078, 0.0080, 0.0640 |
 | phonondb C2 | 0.0033, 0.0050, 0.0203 | 0.0089, 0.0112, 0.0291 | 0.0056, 0.0062, 0.0088 |
-| MP | 0.0044, 0.0060, 0.0450 | 0.0130, 0.0145, 0.1029 | 0.0086, 0.0085, 0.0579 |
+| MP | 0.0043, 0.0060, 0.0472 | 0.0126, 0.0146, 0.1116 | 0.0083, 0.0086, 0.0644 |
 
 Busing and Levy (Table 1 of Desgranges 1993) give at 130K Ueq Ca 0.0051, O
 0.0055, H 0.0314.
@@ -177,7 +190,7 @@ both temperatures:
 | old file | 1.48, 0.0004 | 1.48, -0.0005 | 2.88, 0.0102 | 3.12, 0.0039 |
 | phonondb P-3m1 | 1.29, 0.0003 | 1.21, -0.0007 | 2.06, 0.0081 | 2.23, 0.0020 |
 | phonondb C2 | 1.10, 0.0003 | 1.07, -0.0008 | 0.86, 0.0028 | 0.93, -0.0031 |
-| MP | 1.35, 0.0004 | 1.24, -0.0007 | 1.97, 0.0077 | 2.13, 0.0016 |
+| MP | 1.33, 0.0004 | 1.24, -0.0007 | 2.08, 0.0083 | 2.25, 0.0022 |
 
 Whatever the curves, Ca and O have no static part (|u0| below 0.001), and
 a dynamic msd at 300K of 0.0073 (Ca) and 0.0095-0.0098 (O): the old curves

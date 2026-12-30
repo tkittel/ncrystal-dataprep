@@ -23,15 +23,15 @@ extra = true
 
 [[datafile]]
 file = "CaO2H2_sg164_CalciumHydroxide_mp.ncmat"
-label = "Materials Project (PBE)"
-reason = "VDOS from the force constants of the Materials Project for mp-23879 (PBE, a cell three times larger, with H off the 3-fold axis), with 32 imaginary modes (left out, the lowest at -0.95 THz). Its mean squared displacements at 300 K are 0.1029 (H), 0.0145 (O), 0.0130 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0579, 0.0085, 0.0086 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +3% from its own at 298.15 K, and its harmonic heat capacity is +8% from Cp at 100 K."
+label = "Materials Project"
+reason = "VDOS from the force constants of the Materials Project for mp-23879 (with Born charges, P-3m1 at a cell 5% smaller in volume than measured), with 754 imaginary modes (left out, the lowest at -2.71 THz). Its mean squared displacements at 300 K are 0.1116 (H), 0.0146 (O), 0.0126 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0644, 0.0086, 0.0083 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +2% from its own at 298.15 K, and its harmonic heat capacity is +6% from Cp at 100 K."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Ca-020 (an evaluation of calorimetry). The harmonic Cv of CaO2H2_sg164_CalciumHydroxide.ncmat is +21%, +4% and -2% from Cp at 100, 200 and 298.15 K, those of the phonon calculations +8%, 0% and -4% (phonondb P-3m1), -10%, -13% and -13% (phonondb C2), +8%, +1% and -3% (Materials Project). Above room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity by an amount not known here, so the plot ends at 300 K."
+comment = "NIST-JANAF table Ca-020 (an evaluation of calorimetry). The harmonic Cv of CaO2H2_sg164_CalciumHydroxide.ncmat is +21%, +4% and -2% from Cp at 100, 200 and 298.15 K, those of the phonon calculations +8%, 0% and -4% (phonondb P-3m1), -10%, -13% and -13% (phonondb C2), +6%, 0% and -3% (Materials Project). Above room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity by an amount not known here, so the plot ends at 300 K."
 xmin = 5
 xmax = 300
 
@@ -44,7 +44,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Ca-020 (Ca(OH)2 decomposes into CaO and water vapour at about 790 K under 1 bar of water vapour). The entropy implies phonon energies 6.6% above those of CaO2H2_sg164_CalciumHydroxide.ncmat at 100 K, 9.8% at 298.15 K and 6.7% at 700 K, and +2%, +3% and -2% from those of phonondb P-3m1, -2%, -8% and -17% from those of phonondb C2, +2%, +3% and -1% from those of Materials Project."
+comment = "NIST-JANAF table Ca-020 (Ca(OH)2 decomposes into CaO and water vapour at about 790 K under 1 bar of water vapour). The entropy implies phonon energies 6.6% above those of CaO2H2_sg164_CalciumHydroxide.ncmat at 100 K, 9.8% at 298.15 K and 6.7% at 700 K, and +2%, +3% and -2% from those of phonondb P-3m1, -2%, -8% and -17% from those of phonondb C2, +1%, +2% and -2% from those of Materials Project."
 xmin = 5
 xmax = 700
 
@@ -57,7 +57,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of H"
 cfg = [""]
-comment = "Ueq of H from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0266 and 0.0392 Aa^2, a rise of 0.0126 Aa^2. With H split over three sites (their Table 3), the Ueq of one site is 0.0189 and 0.0294 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0709 and 0.1976 Aa^2, a rise of 0.1267 Aa^2, phonondb P-3m1 0.0468 and 0.1108, phonondb C2 0.0203 and 0.0291, Materials Project 0.0450 and 0.1029 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0413 Aa^2."
+comment = "Ueq of H from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0266 and 0.0392 Aa^2, a rise of 0.0126 Aa^2. With H split over three sites (their Table 3), the Ueq of one site is 0.0189 and 0.0294 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0709 and 0.1976 Aa^2, a rise of 0.1267 Aa^2, phonondb P-3m1 0.0468 and 0.1108, phonondb C2 0.0203 and 0.0291, Materials Project 0.0472 and 0.1116 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0413 Aa^2."
 xmin = 5
 xmax = 700
 
@@ -74,7 +74,7 @@ extra = true
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0038 and 0.0090 Aa^2, a rise of 0.0052 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0075 and 0.0201 Aa^2, a rise of 0.0126 Aa^2, phonondb P-3m1 0.0058 and 0.0138, phonondb C2 0.0050 and 0.0112, Materials Project 0.0060 and 0.0145 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0101 Aa^2."
+comment = "Ueq of O from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0038 and 0.0090 Aa^2, a rise of 0.0052 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0075 and 0.0201 Aa^2, a rise of 0.0126 Aa^2, phonondb P-3m1 0.0058 and 0.0138, phonondb C2 0.0050 and 0.0112, Materials Project 0.0060 and 0.0146 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0101 Aa^2."
 xmin = 5
 xmax = 700
 
@@ -91,7 +91,7 @@ extra = true
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Ueq of Ca from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0031 and 0.0076 Aa^2, a rise of 0.0045 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0051 and 0.0155 Aa^2, a rise of 0.0104 Aa^2, phonondb P-3m1 0.0041 and 0.0119, phonondb C2 0.0033 and 0.0089, Materials Project 0.0044 and 0.0130 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0112 Aa^2."
+comment = "Ueq of Ca from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0031 and 0.0076 Aa^2, a rise of 0.0045 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0051 and 0.0155 Aa^2, a rise of 0.0104 Aa^2, phonondb P-3m1 0.0041 and 0.0119, phonondb C2 0.0033 and 0.0089, Materials Project 0.0043 and 0.0126 Aa^2 at 80 and 300 K. Busing and Levy 1957 (neutron, temperature not stated, taken as 293 K, on request): 0.0112 Aa^2."
 xmin = 5
 xmax = 700
 

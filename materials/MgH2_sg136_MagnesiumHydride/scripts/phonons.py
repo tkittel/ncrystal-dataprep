@@ -23,9 +23,9 @@
 
 
 # Phonons of MgH2 from the force constants of phonondb (PBEsol) and of the
-# Materials Project (pheasy): VDOS per element and per principal axis of the
-# displacements of each site, the displacements (uij) at 293K, and the
-# energies at the zone centre.
+# Materials Project (pheasy), both with Born charges: VDOS per element and per
+# principal axis of the displacements of each site, the displacements (uij) at
+# 293K, and the energies at the zone centre.
 
 import json
 

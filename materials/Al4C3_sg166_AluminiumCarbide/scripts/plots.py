@@ -393,9 +393,9 @@ def validation():
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS and'
         ' shapes of the displacements from the force constants of the'
-        ' phonons of mp-1591 in the Materials Project (PBEsol, pheasy, no'
-        ' Born charges): an independent fit of the forces of a supercell of'
-        ' the same size. Its harmonic Cv is'
+        ' phonons of mp-1591 in the Materials Project (pheasy, with Born'
+        ' charges): an independent fit of the forces of a supercell of the'
+        ' same size. Its harmonic Cv is'
         f' {signed( cm[:3] )} above the measured Cp at 30, 50 and 100 K'
         f' ({fn}: {signed( cp_[:3] )}), its harmonic entropy at 298.15 K'
         f' {smp:.2f} J/(K mol Al4C3) ({fn}: {sp:.2f}, measured'
@@ -457,7 +457,7 @@ def validation():
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project phonons (PBEsol)"
+label = "Materials Project phonons"
 reason = {q( reason_mp )}
 extra = true
 

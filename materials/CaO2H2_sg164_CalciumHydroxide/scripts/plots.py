@@ -45,7 +45,7 @@ elements = ( 'H', 'O', 'Ca' )
 OLD = compare.old( 'phonondb 2015 + OCLIMAX (Ramic)' )
 ALT1 = compare.candidate( 'phonondb (mp-23879, P-3m1, PBEsol), unstable' )
 ALT2 = compare.candidate( 'phonondb (mp-626644, C2, PBEsol), unstable' )
-ALT3 = compare.candidate( 'Materials Project (mp-23879, PBE), unstable' )
+ALT3 = compare.candidate( 'Materials Project (mp-23879), unstable' )
 B2U = 1 / ( 8 * np.pi**2 )
 # Busing and Levy 1957 (COD 1008781, temperature not given), B (Aa^2):
 busing = { 'Ca' : [ B2U * x for x in ( 0.70, 0.70, 1.25, 0.35, 0, 0 ) ],
@@ -188,7 +188,7 @@ def busing_ueq():
 # The candidates: key of output/, label and toml key of the data files.
 candidates = ( ( 'phonondb', 'phonondb P-3m1 (PBEsol)' ),
                ( 'c2', 'phonondb C2 (PBEsol)' ),
-               ( 'mp', 'Materials Project (PBE)' ) )
+               ( 'mp', 'Materials Project' ) )
 
 def cand_file( key ):
     return matutils.subdir( 'output' ) / fn.replace( '.ncmat',
@@ -230,8 +230,8 @@ def validation():
             ' a C2 structure with H off the 3-fold axis and a volume 10%'
             ' smaller than measured',
             'mp' : 'the force constants of the Materials Project for'
-            ' mp-23879 (PBE, a cell three times larger, with H off the 3-fold'
-            ' axis)' }[k]
+            ' mp-23879 (with Born charges, P-3m1 at a cell 5% smaller in'
+            ' volume than measured)' }[k]
         return (
             f'VDOS from {what}, with {p["n_imaginary"]} imaginary modes (left'
             f' out, the lowest at {p["min_frequency_THz"]:.2f} THz). Its mean'

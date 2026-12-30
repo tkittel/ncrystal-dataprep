@@ -22,8 +22,11 @@ alone (`output/CeO2_sg225_CeriumOxide_oclimax.ncmat`).
   at 298.15K +2.4% from calorimetry (NCrystal 4.4.6 +4.0%). Their Ce
   displacement at 293K is 10% smaller (0.00333 against 0.00371 Aa^2), O
   the same. The force constants of the Materials Project (mp-20194,
-  pheasy, no Born charges) give nearly the same curves
-  (`output/CeO2_sg225_CeriumOxide_mp.ncmat`).
+  pheasy, with their Born charges) give nearly the same curves
+  (`output/CeO2_sg225_CeriumOxide_mp.ncmat`), closer to the T^3 law
+  (+0.8%) and within 1.1% of the proposed in heat capacity above 20K and
+  in entropy above 50K: proposing them instead is a question for the
+  maintainer (`open.json`).
 - **Header alone** (`output/CeO2_sg225_CeriumOxide_oclimax.ncmat`, data
   lines of NCrystal 4.4.6 kept as they are): phase range 0 to 3083K
   (melting point of stoichiometric CeO2 selected by Konings et al. 2014)
@@ -82,7 +85,9 @@ Triage (`triage.json`) and this review:
 - Phonons: phonondb mp-20194 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/bc026437-ba6c-4125-87ff-b9c8f16c8260`
   (2x2x2 conventional supercell, a=5.3978 Aa). Force constants of the
-  Materials Project mp-20194 (pheasy, no Born charges, a=5.3974 Aa).
+  Materials Project mp-20194 (pheasy, a=5.3974 Aa), with the Born charges
+  and dielectric tensor of the same calculation (`input/mp-20194_born.json`,
+  applied by `phonons.load_mp`).
 - Heat capacity: E. F. Westrum and A. F. Beale, J. Phys. Chem. 65 (1961)
   353, doi 10.1021/j100820a041 (244 g of granular powder, 4.8 to 302K,
   Table I, probable error below 0.1% above 25K, 1% at 10K and 5% below,
@@ -142,7 +147,7 @@ The proposed curves are made with phonopy (`scripts/phonons.py`, mesh
 51x51x51 for the msd, no imaginary modes) from the phonondb calculation,
 at its relaxed cell (a=5.3978 Aa, 0.2% below the measured one), and in
 the same way from the force constants of the Materials Project
-(a=5.3974 Aa, pheasy, no Born charges):
+(a=5.3974 Aa, pheasy, with Born charges):
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -151,11 +156,11 @@ the same way from the force constants of the Materials Project
 | curves of NCrystal 4.4.6 (`results/`) | 0.00371 | 0.00604 |
 | phonondb, phonopy curves (proposed) | 0.00333 | 0.00604 |
 | phonondb, phonopy itself (293K) | 0.00326 | 0.00598 |
-| Materials Project, curves | 0.00337 | 0.00606 |
-| Materials Project, phonopy itself (293K) | 0.00330 | 0.00600 |
+| Materials Project, curves | 0.00336 | 0.00605 |
+| Materials Project, phonopy itself (293K) | 0.00329 | 0.00599 |
 
 Mean energies: Ce 19.53 and 20.10 meV, O 45.46 and 45.79 meV (NCrystal
-4.4.6, proposed), Materials Project 20.06 and 45.75 meV.
+4.4.6, proposed), Materials Project 20.09 and 45.80 meV.
 
 Heat capacity of Westrum and Beale (points, 4.8 to 302K) and the T^3 law
 of Morrison et al. below 10K (line), per mol of CeO2:
@@ -166,14 +171,14 @@ of Morrison et al. below 10K (line), per mol of CeO2:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +23% | -48% | -22% | +5.3% | +17% | +13% | +7.4% | +6.1% | +5.7% | +4.5% | +2.8% | +0.4% |
 | proposed | -5.8% | -60% | -40% | -15% | -0.7% | +0.7% | +1.8% | +3.3% | +4.1% | +3.6% | +2.2% | +0.1% |
-| Materials Project | +1.8% | -57% | -36% | -12% | +1.0% | +0.8% | +1.7% | +3.3% | +4.1% | +3.6% | +2.2% | +0.2% |
+| Materials Project | +0.8% | -57% | -37% | -12% | +0.4% | +0.7% | +1.7% | +3.2% | +4.0% | +3.5% | +2.1% | +0.1% |
 
 Below 15K the points of Westrum and Beale lie well above the T^3 law of
 Morrison et al. (0.009 cal/(K mol) at 4.81K, 5.5 times the law),
 so there the law is the reference. Debye temperatures of Cv at 5K:
-NCrystal 4.4.6 425K, proposed 464K, Materials Project 452K, measured
+NCrystal 4.4.6 425K, proposed 464K, Materials Project 454K, measured
 455K. At 0K from sound velocities: phonondb 467K, Materials Project
-454K, the elastic constants of the shell model of Clausen et al. 483K.
+456K, the elastic constants of the shell model of Clausen et al. 483K.
 
 (Cp-Cv)/Cp from the Nernst-Lindemann form A Cp^2 T, with A from T V
 beta^2 K at 298.15K (linear expansion 10.0e-6/K of Sameshima et al. as
@@ -195,10 +200,10 @@ Entropy against Westrum and Beale (Table II, to 300K) and Konings et al.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +5.1% | +10.1% | +7.0% | +5.3% | +4.0% | +1.9% | -0.6% | -2.0% |
 | proposed | -14.8% | -0.1% | +2.5% | +3.1% | +2.4% | +0.8% | -1.3% | -2.6% |
-| Materials Project | -11.4% | +0.2% | +2.5% | +3.1% | +2.5% | +0.8% | -1.3% | -2.6% |
+| Materials Project | -12.1% | +0.0% | +2.4% | +3.0% | +2.4% | +0.8% | -1.4% | -2.6% |
 
 At 298.15K: Westrum and Beale 62.30 J/(K mol CeO2), NCrystal 4.4.6 64.81,
-proposed 63.81, Materials Project 63.84. At 20K the measured entropy
+proposed 63.81, Materials Project 63.80. At 20K the measured entropy
 holds the high heat capacity of Westrum and Beale below 15K. Above 1000K
 the harmonic entropy falls below the evaluation (expansion and
 anharmonicity).
@@ -214,22 +219,22 @@ Materials Project dashed blue:
 | --- | --- | --- | --- |
 | Raman T2g (meV, measured) | 57.65 | 53.97 (-6.4%) | 53.88 (-6.5%) |
 | TO (meV, model) | 34.2 | 34.65 (+1.3%) | 34.71 (+1.5%) |
-| LO (meV, model) | 81.5 | 65.87 (-19%) | 34.71 (-57%, no Born charges) |
-| [100] LA (m/s, model) | 7894 | 7011 (-11.2%) | 7072 (-10.4%) |
-| [100] TA | 2810 | 2878 (+2.5%) | 2807 (-0.1%) |
-| [110] LA | 6867 | 6325 (-7.9%) | 6485 (-5.6%) |
-| [110] TA [001] | 2810 | 2880 (+2.5%) | 2809 (0.0%) |
-| [110] TA [1-10] | 4802 | 4173 (-13.1%) | 3981 (-17.1%) |
-| [111] LA | 6488 | 6081 (-6.3%) | 6278 (-3.2%) |
-| [111] TA | 4243 | 3791 (-10.7%) | 3633 (-14.4%) |
+| LO (meV, model) | 81.5 | 65.87 (-19%) | 65.88 (-19%) |
+| [100] LA (m/s, model) | 7894 | 7011 (-11.2%) | 7081 (-10.3%) |
+| [100] TA | 2810 | 2878 (+2.5%) | 2787 (-0.8%) |
+| [110] LA | 6867 | 6325 (-7.9%) | 6416 (-6.6%) |
+| [110] TA [001] | 2810 | 2880 (+2.5%) | 2789 (-0.7%) |
+| [110] TA [1-10] | 4802 | 4173 (-13.1%) | 4090 (-14.8%) |
+| [111] LA | 6488 | 6081 (-6.3%) | 6179 (-4.8%) |
+| [111] TA | 4243 | 3791 (-10.7%) | 3707 (-12.6%) |
 
 The shell model elastic constants are a fit, not a measurement, and their
 Debye temperature (483K) is 6% above the calorimetric one (455K), so the
 sound velocity differences overstate the stiffness missing. The Raman
 energy, 6.4% low in both calculations, agrees with the heat capacity
 above 70K and the entropy: the optical phonons are too soft. The largest
-second difference along a branch is 0.01 THz for phonondb and 0.09 THz
-for the Materials Project (curves checked by eye).
+second difference along a branch is 0.01 THz for both calculations
+(curves checked by eye).
 
 Displacements against diffraction (B/(8 pi^2) for Yashima et al.):
 
@@ -240,7 +245,7 @@ Displacements against diffraction (B/(8 pi^2) for Yashima et al.):
 | Artini 2015, X-ray, 295K | 0.00619(15) | 0.0110(8) |
 | calculated / Artini - 1 (NCrystal 4.4.6, proposed, Materials Project) | -40%, -46%, -45% | -45%, -45%, -45% |
 | Yashima 2006, neutron, 313K | 0.0091(8) | 0.0086(10) |
-| Yashima / calculated at 313K (same order) | 2.31, 2.58, 2.55 | 1.36, 1.36, 1.35 |
+| Yashima / calculated at 313K (same order) | 2.31, 2.58, 2.55 | 1.36, 1.36, 1.36 |
 | fit u(Yashima) = a + b msd(proposed), 313 to 1770K | a = 0.0029(12) Aa^2, b = 1.55(9) | a = -0.0008(9) Aa^2, b = 1.26(5) |
 
 Every candidate is far below both diffraction studies. The O values of
@@ -268,10 +273,14 @@ So the phonopy curves of phonondb are proposed:
 page, with the curves of the Materials Project
 (`output/CeO2_sg225_CeriumOxide_mp.ncmat`) as an extra data file. The
 curves of NCrystal 4.4.6 appear only in the plots of this page
-(`results/plots/`), not on the validation page. The Materials Project is
-not preferred: its curves are as good for the heat capacity above 15K
-and the entropy, slightly better against the T^3 law (+1.8% against
--5.8%), but it has no LO-TO splitting. None agrees with the heat
+(`results/plots/`), not on the validation page. With its Born charges
+the Materials Project is as good as phonondb for the heat capacity above
+15K, the entropy and the Raman and LO energies, and better against the
+T^3 law (+0.8% against -5.8%, Debye temperature at 5K 454K against 464K,
+measured 455K), with sound velocities -15% to -1% from the shell model
+(phonondb -13% to +3%). By these measures it is the better candidate,
+by a small margin: phonondb stays proposed until the maintainer decides
+(`open.json`). None agrees with the heat
 capacity within its uncertainties from 60 to 150K (+2% to +4%). Curves
 adjusted by hand were not made: there is no measured spectrum or
 tabulated dispersion to adjust them to.

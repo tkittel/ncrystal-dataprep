@@ -3,24 +3,28 @@
 ## Summary
 
 - **Dynamics replaced**: VDOS curves from the force constants of the
-  Materials Project (mp-361, PBE, VASP and pheasy) with the phonon
-  energies below 20 meV scaled up by 15.1% (tapering to no change at 40
-  meV), fitted to the measured entropy at 298.15K (NIST-JANAF). The old
-  curves (phonondb of 2018 with OCLIMAX) gave msd 1.75 (Cu) and 1.88 (O)
-  times the displacements measured by Kirfel and Eichhorn 1990, and an
-  entropy 7% too high at room temperature. The new curves give msd 1.14
-  and 1.10 times the measured ones, and the entropy within 2.2% from 100
-  to 500K. The scaling is an empirical correction of the calculation: a
-  decision for the maintainer. The old curves, and the unscaled ones,
-  with the new header, are kept in `output/` for comparison.
+  Materials Project (mp-361, VASP and pheasy, with the Born charges and
+  dielectric tensor of the same calculation) with the phonon energies
+  below 20 meV scaled up by 15.2% (tapering to no change at 40 meV),
+  fitted to the measured entropy at 298.15K (NIST-JANAF). The old curves
+  (phonondb of 2018 with OCLIMAX) gave msd 1.75 (Cu) and 1.88 (O) times
+  the displacements measured by Kirfel and Eichhorn 1990, and an entropy
+  7% too high at room temperature. The new curves give msd 1.19 and 1.17
+  times the measured ones, and the entropy within 2.3% from 100 to 500K.
+  The Born charges (`fetch.mp_born`, applied by `phonons.load_mp`) raise
+  the msd by 5% (Cu) and 6% (O), scaled or not: without them the data
+  file had 0.0216 and 0.0207 Aa^2 (scale factor 1.151). The scaling is
+  an empirical correction of the calculation: a decision for the
+  maintainer. The old curves, and the unscaled ones, with the new header,
+  are kept in `output/` for comparison.
 - **Measured elastic constants** (Hallberg and Hanson 1970, from Table I
   of Gupta et al. 2014) support the correction: C44 is 10.9 GPa against
-  2.6 GPa of the Materials Project (2.4 GPa phonondb), so its transverse
+  2.7 GPa of the Materials Project (2.4 GPa phonondb), so its transverse
   acoustic modes are too soft. The measured INS densities of states are
   only figures and were not digitised (see Sources).
 - **uij added** for Cu (U12=U13=U23<0: smaller displacements along the
   O-Cu-O axis [111]), shape from the same calculation, which agrees with
-  the measured shape (anisotropy 0.15 against 0.13). O is isotropic.
+  the measured shape (anisotropy 0.13 in both). O is isotropic.
 - Structure unchanged (Kirfel and Eichhorn 1990, a=4.2685 Aa).
 - Header: the measured C44 with reference [5] (Gupta et al. 2014),
   phase range 0 to 1517K (melting point in NIST-JANAF, was 1500K),
@@ -36,11 +40,11 @@ Confirmed:
 
 | | old file | MP, unscaled | new file | measured |
 | --- | --- | --- | --- | --- |
-| msd at 293.15K, Cu [Aa^2] | 0.0333 | 0.0285 | 0.0216 | 0.0190 (Ueq, Kirfel and Eichhorn 1990) |
-| msd at 293.15K, O [Aa^2] | 0.0354 | 0.0268 | 0.0207 | 0.0188 |
-| S(100K) - S(JANAF) [J/(K mol)] | +6.77 | +6.27 | +0.83 | (37.09) |
-| S(298.15K) - S(JANAF) [J/(K mol)] | +6.54 | +6.32 | -0.01 | (92.36) |
-| S(500K) - S(JANAF) [J/(K mol)] | +5.62 | +5.53 | -0.88 | (127.00) |
+| msd at 293.15K, Cu [Aa^2] | 0.0333 | 0.0298 | 0.0226 | 0.0190 (Ueq, Kirfel and Eichhorn 1990) |
+| msd at 293.15K, O [Aa^2] | 0.0354 | 0.0284 | 0.0219 | 0.0188 |
+| S(100K) - S(JANAF) [J/(K mol)] | +6.77 | +6.32 | +0.84 | (37.09) |
+| S(298.15K) - S(JANAF) [J/(K mol)] | +6.54 | +6.36 | -0.01 | (92.36) |
+| S(500K) - S(JANAF) [J/(K mol)] | +5.62 | +5.57 | -0.89 | (127.00) |
 
 All calculations (old file, current phonondb, Materials Project) have
 nearly the same entropy, 7 to 9% too low phonon energies (in the mean of
@@ -64,8 +68,10 @@ and mp-361 (current CIF, a=4.2467, 2.4%).
   O, room temperature, synchrotron X-rays).
 - COD 9005769 (Hafner and Nagel 1983), 1000063 (Neuburger 1930), mp-361:
   compared.
-- Materials Project force constants of mp-361 (VASP, pheasy, PBE, CC BY
-  4.0), at its relaxed cell a=4.231 Aa: VDOS and uij used.
+- Materials Project force constants of mp-361 (VASP, pheasy, CC BY 4.0),
+  at its relaxed cell a=4.231 Aa, with the Born charges and dielectric
+  tensor of the same calculation (`input/mp-361_born.json`): VDOS and uij
+  used.
 - phonondb mp-361 (A. Togo, PBEsol, CC BY 4.0, a=4.213 Aa):
   https://mdr.nims.go.jp/datasets/68971256-6919-4e62-96cd-8c806ce3f528,
   compared. Its uij are nearly isotropic (U12=+0.0002, anisotropy 0.016).
@@ -94,28 +100,28 @@ and mp-361 (current CIF, a=4.2467, 2.4%).
 Unchanged: Pn-3m (origin choice 1), O at (0,0,0), Cu at (1/4,1/4,1/4),
 a=4.2685 Aa. Bragg cross sections at 293.15K of the structures compared
 (the old file differs only by its dynamics: its larger msd lowers the
-Bragg peaks at short wavelengths, by 14% on average):
+Bragg peaks at short wavelengths, by 12% on average):
 
 ![Structures compared](results/plots/structures.svg)
 
-**uij of Cu** (site 4b, -3m): U11=U22=U33=0.02989, U12=U13=U23=-0.001522
-Aa^2 (Materials Project, 293K): msd 0.0269 along [111] and 0.0314
-perpendicular (anisotropy 0.15). Kirfel and Eichhorn: 0.0173 and 0.0198
+**uij of Cu** (site 4b, -3m): U11=U22=U33=0.03216, U12=U13=U23=-0.001411
+Aa^2 (Materials Project, 293K): msd 0.0293 along [111] and 0.0336
+perpendicular (anisotropy 0.13). Kirfel and Eichhorn: 0.0173 and 0.0198
 (0.13). phonondb has nearly isotropic Cu (anisotropy 0.016, opposite
-sign), so it is not used. The uij change the Bragg cross section by 0.25%
-on average. With those of Kirfel and Eichhorn instead it differs by
-0.03%.
-`compare.check_uij` (spglib hall number 521, d>0.5 Aa, 1120 hkl) agrees to
-2e-13, negating the off-diagonal uij gives deviations of 0.8.
+sign), so it is not used. The uij change the Bragg cross section by 0.22%
+on average. With those of Kirfel and Eichhorn instead it differs by less
+than 0.01%.
+`compare.check_uij` (spglib hall number 521, d>0.5 Aa, 808 hkl) agrees to
+1e-14, negating the off-diagonal uij gives deviations of 0.7.
 
 ## Dynamics
 
-The calculations are at cells 0.9% (PBE) and 1.3% (PBEsol) smaller than
-the measured one. Cu2O has modes that soften under pressure (see
-Sources), so the low energy phonons of the calculations are probably too
-soft: the smaller the cell, the larger the msd (phonondb 0.0392
-converged, MP 0.0299, measured 0.019 Aa^2 for Cu). The high energy modes
-(O, 65 to 85 meV) are much less affected.
+The calculations are at cells 0.9% (Materials Project) and 1.3%
+(phonondb, PBEsol) smaller than the measured one. Cu2O has modes that
+soften under pressure (see Sources), so the low energy phonons of the
+calculations are probably too soft: the smaller the cell, the larger the
+msd (phonondb 0.0392 converged, MP 0.0322, measured 0.019 Aa^2 for Cu).
+The high energy modes (O, 65 to 85 meV) are much less affected.
 
 The measured elastic constants show the same. From the acoustic slopes
 near Gamma (`elastic_check` in `scripts/plots.py`):
@@ -123,7 +129,7 @@ near Gamma (`elastic_check` in `scripts/plots.py`):
 | GPa | C11 | C12 | C44 | C'=(C11-C12)/2 |
 | --- | --- | --- | --- | --- |
 | measured (Hallberg and Hanson 1970) | 121 | 105 | 10.9 | 8 |
-| Materials Project (a=4.231 Aa) | 147.6 | 118.3 | 2.6 | 14.6 |
+| Materials Project (a=4.231 Aa) | 140.9 | 127.2 | 2.7 | 6.9 |
 | phonondb (a=4.213 Aa) | 150.5 | 142.2 | 2.4 | 4.1 |
 | Gupta et al. 2014, PBE (a=4.31 Aa) | 127.2 | 105.4 | 6.3 | 10.9 |
 
@@ -133,13 +139,14 @@ energy. The calculation of Gupta et al. at a larger cell is closer, as
 expected from the negative Grueneisen parameters.
 
 A uniform scaling of all energies cannot fix both: fitted to the entropy
-at 298.15K (factor 1.11), it still leaves msd 1.2 times the measured
-ones, moves the O modes 9% up, and makes Cv 5% too low at room
-temperature. Scaling only the energies below 20 meV (factor 1.151,
+at 298.15K (factor 1.11), it still leaves msd 1.27 (Cu) and 1.23 (O)
+times the measured ones, moves the O modes 11% up, and makes Cv 5% too
+low at room temperature. Scaling only the energies below 20 meV (factor
+1.152,
 tapering linearly to 1 at 40 meV, in the sparsely populated region
 between the Cu and O bands) fits the entropy at 298.15K, and then also matches the
 entropy at 100 and 500K (within 1.2% in phonon energy) and the measured
-msd within 14%. The result hardly depends on the taper: 15 to 30 meV and
+msd within 19%. The result hardly depends on the taper: 15 to 30 meV and
 25 to 50 meV give the same msd within 2% (`taper_check` in
 `scripts/plots.py`).
 
@@ -148,7 +155,7 @@ msd within 14%. The result hardly depends on the taper: 15 to 30 meV and
 ![Entropy](results/plots/entropy.svg)
 
 Heat capacity (Cv/Cp(JANAF)-1 at 100, 200, 298.15 and 500K: old file
-+0.036, -0.013, -0.024, -0.031 and new file -0.004, -0.018, -0.023, -0.030):
++0.036, -0.013, -0.024, -0.031 and new file -0.005, -0.018, -0.024, -0.030):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

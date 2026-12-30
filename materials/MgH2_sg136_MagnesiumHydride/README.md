@@ -56,7 +56,8 @@ Header:
 
 `scripts/fetch.py` gets: the file of NCrystal 4.4.6, COD 4124639 (used),
 COD 2310994 (MgD2, Zachariasen et al. 1963, neutron), the Materials
-Project entry mp-23710 (structure and its pheasy force constants),
+Project entry mp-23710 (structure, its pheasy force constants and their
+Born charges),
 phonondb mp-23710 (PBEsol, with Born charges), NIST-JANAF H-056 and the
 total cross sections of Granada et al. 2021 (from ncrystal-datalib).
 
@@ -144,9 +145,9 @@ The force constants of the Materials Project give the same shapes within
 | Site | U11=U22 | U33 | U12 | msd per axis at 293K [Aa^2] |
 | --- | --- | --- | --- | --- |
 | H (.194,.806,1/2), phonondb | 0.02956 | 0.02084 | 0.0118 | 0.0414 [110], 0.0208 [001], 0.0178 [1-10] |
-| H, Materials Project | 0.02962 | 0.02075 | 0.01192 | 0.0415, 0.0208, 0.0177 |
+| H, Materials Project | 0.02938 | 0.02079 | 0.01166 | 0.0410, 0.0208, 0.0177 |
 | Mg (0,0,0), phonondb | 0.01169 | 0.007505 | -0.001538 | 0.0132 [1-10], 0.0102 [110], 0.0075 [001] |
-| Mg, Materials Project | 0.01159 | 0.00745 | -0.00145 | 0.0131, 0.0101, 0.0075 |
+| Mg, Materials Project | 0.01163 | 0.007503 | -0.00149 | 0.0131, 0.0101, 0.0075 |
 
 The uij belong to the listed position: with U12 of opposite sign the
 structure factors change by up to 8.3 barn (`scripts/produce.py` checks
@@ -160,15 +161,17 @@ for H with the mass of D.
 
 Candidates: the curves of the file (Campi and Bernasconi, PBE, DFPT),
 phonondb mp-23710 (PBEsol, Born charges, no imaginary modes) and the
-Materials Project force constants of mp-23710 (pheasy, 4 small imaginary
-modes, lowest -0.23 THz). No own calculation: DFT is not allowed on this
+Materials Project force constants of mp-23710 (pheasy, with the Born
+charges and dielectric tensor of the same calculation, no imaginary
+modes, against 4 small imaginary modes without the Born charges, lowest
+-0.23 THz). No own calculation: DFT is not allowed on this
 machine for this review.
 
 | | msd H at 293K [Aa^2] | msd Mg | mean energy H [meV] | mean energy Mg |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | 0.02591 | 0.01043 | 120.57 | 28.95 |
 | phonondb (phonopy) | 0.02665 | 0.01030 | 120.55 | 29.28 |
-| Materials Project (phonopy) | 0.02666 | 0.01021 | 120.39 | 29.21 |
+| Materials Project (phonopy) | 0.02652 | 0.01026 | 120.49 | 29.23 |
 
 The two phonopy candidates are nearly the same. The file has its sharp H
 peak at 73.8 meV, phonondb at 69.5 and the Materials Project at 70.0 meV,

@@ -185,7 +185,7 @@ are Ce {mce} and O {mo}Aa^2, while neutron powder diffraction at
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [2] from the force constants of
-the Materials Project entry mp-20194 [3] (pheasy, without Born charges), at
+the Materials Project entry mp-20194 [3] (pheasy, with Born charges), at
 its relaxed cell (a={cell:.4f}Aa). Its sound velocities give a Debye
 temperature at 0K of {th:.0f}K, while the heat capacity measured below 10K
 gives {thm:.0f}K [4]. Their harmonic heat capacity is {cv30} and {cv102} from

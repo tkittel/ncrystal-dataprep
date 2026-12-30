@@ -600,6 +600,7 @@ sv_new = sound_vs( 'dfpt_measured' )
 sv_soft = soft_wave( sv_new )
 sv_new_rest = [ x[3] for x in sv_new if x is not sv_soft ]
 sv_mp_soft = soft_wave( sound_vs( 'mp' ) )[3]
+assert sv_mp_soft < -1 # imaginary
 sv_pdb = [ x[3] for x in sound_vs( 'phonondb' ) ]
 assert max( sv_pdb ) < 0
 vectors = ', '.join( f'"{d}" = {v}'
@@ -652,13 +653,13 @@ validation = f"""\
 [[datafile]]
 file = "{fn_mp}"
 label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project (PBE, \
-pheasy, mp-1249, no Born charges). Its single crystal cross sections and \
-displacements are within 1 to 3% of those of {fn}, and its heat capacity \
-is closer to the measured one from 54 to 115K (1 to 4% above it, against \
-3 to 5%), but it fits the measured dispersion less well (rms 5.4% against \
-3.6%), its shear wave along [110] is {sv_mp_soft:.0%} too fast, and it has \
-no splitting of the longitudinal optical modes."
+reason = "VDOS from the force constants of the Materials Project \
+(pheasy, mp-1249, with Born charges). These force constants are unstable: \
+the shear wave along [110] has imaginary frequencies near the zone centre \
+(down to -1.5 THz), left out of the spectrum. Its heat capacity is closer \
+to the measured one from 54 to 115K (2 to 4% above it, against 3 to 5%), \
+but it fits the measured dispersion less well (rms 7.3% against 3.6%) and \
+its displacements at 300K are 7 to 14% larger than those of {fn}."
 extra = true
 
 [[datafile]]
@@ -899,12 +900,11 @@ at the measured cell), {fn_mp} (Materials Project) and \
 {fn_pdb} (phonondb). xi is along (xi,xi,0), (xi,0,0) and \
 (0,0,xi) in reciprocal lattice units of the tetragonal cell. At the zone \
 centre: Raman, infrared and neutron frequencies, the infrared ones with \
-the longitudinal optical modes (up to 18.75 THz), which the Materials \
-Project lacks (no Born charges). Lines from the zone centre: ultrasonic \
-sound velocities. The calculation of {fn} gives them within \
+the longitudinal optical modes (up to 18.75 THz). Lines from the zone \
+centre: ultrasonic sound velocities. The calculation of {fn} gives them within \
 {min( sv_new_rest ):+.0%} to {max( sv_new_rest ):+.0%}, apart from the \
 shear wave along [110] polarised along [1-10] ({sv_soft[2]:.2f} km/s), \
-{sv_soft[3]:.0%} too fast (the Materials Project {sv_mp_soft:.0%}), and \
+{sv_soft[3]:.0%} too fast (imaginary in the Materials Project), and \
 phonondb {-100 * max( sv_pdb ):.0f} to {-100 * min( sv_pdb ):.0f}% too \
 slow."
 
@@ -930,8 +930,10 @@ vdos_of_cfg = ""
 literature = "materialsproject_mp1249_mgf2"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through \
-crossings by eigenvector overlap: the largest second difference along a \
-branch is {bands_d2['mp']:.2f} THz, and the curves were checked by eye."
+crossings by eigenvector overlap, imaginary frequencies given as \
+negative: the largest second difference along a branch is \
+{bands_d2['mp']:.2f} THz, where the imaginary shear branch along Gamma-M \
+turns real, and the curves were checked by eye."
 vdos_of_datafile = "{fn_mp}"
 
 [[plot.data]]
@@ -1129,9 +1131,9 @@ def export_dispersion():
                 ' innovation', 'APL Materials 1 (2013) 011002', 2013,
                 '10.1063/1.4812323' ),
               'Phonon branches of MgF2 calculated with phonopy from the force'
-              ' constants of the Materials Project (PBE, pheasy, no'
-              ' non-analytic term, so the longitudinal optical modes near'
-              ' Gamma are too low), entry mp-1249,'
+              ' constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from Born charges, imaginary frequencies'
+              ' given as negative), entry mp-1249,'
               ' https://www.materialsproject.org/materials/mp-1249, the same'
               f' calculation as the phonon spectra of {fn_mp}',
               'https://next-gen.materialsproject.org/about/terms' ) ):

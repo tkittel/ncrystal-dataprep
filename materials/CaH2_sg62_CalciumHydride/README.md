@@ -9,15 +9,16 @@
   anisotropic displacements (uij) measured in CaD2 by neutron powder
   diffraction at 298 K (Wu et al. 2007), VDOS curves calculated with
   phonopy from the force constants of the Materials Project for mp-23713
-  (PBE, pheasy), and a header following `docs/ncmat_style.md`. Its H
-  curve has the upper band of H vibrations where the neutron spectrum of
-  CaH2 at 20 K (Colognesi et al. 2007) has it, and its lower band 4.6 meV
-  too high, against 6.6 meV (file) and 7.1 meV (phonondb). The rise of the
-  displacement of Ca from 9 to 298 K measured in CaD2 (Wu et al. 2007) is
-  reproduced within one standard error (+3.8%), while the curves of the
+  (pheasy, with its Born charges), and a header following
+  `docs/ncmat_style.md`. Its H curve has the upper band of H vibrations
+  where the neutron spectrum of CaH2 at 20 K (Colognesi et al. 2007) has
+  it, and its lower band 4.5 meV too high, against 6.6 meV (file) and 7.1
+  meV (phonondb). The rise of the displacement of Ca from 9 to 298 K
+  measured in CaD2 (Wu et al. 2007) is reproduced within about one
+  standard error (+4.6%, 1.0 standard errors), while the curves of the
   file give +11.5% (2.6 standard errors). No candidate agrees with every
-  measurement: all calculated H bands start 4.6 to 7.1 meV above the
-  measured edge, and the measured rise of the D displacement is 18 to 23%
+  measurement: all calculated H bands start 4.5 to 7.1 meV above the
+  measured edge, and the measured rise of the D displacement is 17 to 23%
   above all of them. The validation page is written for the proposed file
   as the data file, with the phonondb curves as the alternative.
 - Header problems of the file, to fix with any change of it: the phase
@@ -105,9 +106,13 @@ measurement and calculation (see Structure).
 - phonondb mp-23713 (PBEsol, phonopy 2.17.1, with Born charges and
   dielectric tensor, supercell 2x3x2, cell 5.7594, 3.5093, 6.6438 Aa,
   134.28 Aa^3, 8.6% below the measured cell).
-- Materials Project mp-23713 force constants (VASP, PBE, fitted with
-  pheasy, no Born charges, cell 5.8128, 3.5339, 6.6861 Aa, 137.34 Aa^3,
-  6.5% below the measured cell).
+- Materials Project mp-23713 force constants (VASP, fitted with pheasy,
+  cell 5.8128, 3.5339, 6.6861 Aa, 137.34 Aa^3, 6.5% below the measured
+  cell), with the Born charges and dielectric tensor of the same
+  calculation (`input/mp-23713_born.json`, applied by
+  `phonons.load_mp`). They change the curves little: msd at 293.15 K Ca
+  +0.6%, H +0.1%, the edges of the H bands 0.1 (lower) and 0.3 meV
+  (upper) lower.
 - Heat capacity: none found. NIST-JANAF has no table of CaH2, Wagman et
   al. 1982 (NBS tables) give only S(298.15 K) = 42 J/(K mol) with an
   uncertainty of 8 to 80 J/(K mol), which decides nothing (harmonic
@@ -151,9 +156,9 @@ mean):
 | Verbraeken 2009, CaD2, 298 K | H1 (D2) | 0.0136 | 0.0226 | 0.0142 | 0.0023 | 0.01680 | 0.66 |
 | Verbraeken 2009, CaD2, 298 K | H2 (D1) | 0.0189 | 0.0136 | 0.0116 | 0.0013 | 0.01470 | 0.53 |
 | Lang 2010, CaH2, 150 K | Ca | 0.0053 | 0.0058 | 0.0063 | -0.00025 | 0.00580 | 0.19 |
-| Materials Project, D masses, 298 K | Ca | 0.00811 | 0.00784 | 0.00842 | -0.00041 | 0.00812 | 0.11 |
-| Materials Project, D masses, 298 K | H1 | 0.02137 | 0.02360 | 0.02354 | 0.00135 | 0.02284 | 0.15 |
-| Materials Project, D masses, 298 K | H2 | 0.01966 | 0.01690 | 0.01602 | 0.00070 | 0.01753 | 0.22 |
+| Materials Project, D masses, 298 K | Ca | 0.00823 | 0.00785 | 0.00840 | -0.00041 | 0.00816 | 0.11 |
+| Materials Project, D masses, 298 K | H1 | 0.02148 | 0.02359 | 0.02348 | 0.00133 | 0.02285 | 0.15 |
+| Materials Project, D masses, 298 K | H2 | 0.01976 | 0.01691 | 0.01601 | 0.00070 | 0.01756 | 0.23 |
 | phonondb, D masses, 298 K | Ca | 0.00783 | 0.00743 | 0.00803 | -0.00035 | 0.00776 | 0.11 |
 | phonondb, D masses, 298 K | H1 | 0.02037 | 0.02210 | 0.02255 | 0.00099 | 0.02167 | 0.14 |
 | phonondb, D masses, 298 K | H2 | 0.01927 | 0.01638 | 0.01548 | 0.00069 | 0.01704 | 0.24 |
@@ -196,7 +201,7 @@ uij of each site of phonopy are in `output/vdos_*.txt`.
 | | Ca msd 293.15 K | H msd 293.15 K | Ca mean energy | H mean energy |
 |---|---|---|---|---|
 | file (NCrystal 4.4.6) | 0.00871 | 0.02511 | 23.57 meV | 109.18 meV |
-| Materials Project (proposed) | 0.00825 | 0.02509 | 23.66 meV | 106.67 meV |
+| Materials Project, with LO-TO (proposed) | 0.00830 | 0.02512 | 23.67 meV | 106.73 meV |
 | phonondb, with LO-TO | 0.00790 | 0.02421 | 24.36 meV | 109.76 meV |
 
 ### Neutron spectrum of H
@@ -212,14 +217,14 @@ one-phonon spectrum of H follows its VDOS, Ca adds less than 0.1%):
 |---|---|---|---|---|
 | measured (Colognesi 2007) | 72.14 meV | 138.66 meV | | |
 | file (NCrystal 4.4.6) | 78.78 (+6.64) | 140.73 (+2.07) | 0.978 | 0.380 |
-| Materials Project (proposed) | 76.69 (+4.56) | 137.69 (-0.97) | 0.996 | 0.316 |
+| Materials Project, with LO-TO (proposed) | 76.60 (+4.46) | 137.43 (-1.23) | 0.998 | 0.318 |
 | phonondb, with LO-TO | 79.24 (+7.10) | 140.08 (+1.42) | 0.974 | 0.398 |
 
 The upper band (H2, four Ca neighbours) of the Materials Project curves
 has the measured edge and peaks (116, 129 and 135 meV against about 117,
 129.5 and 136 meV measured), while phonondb and the file put its edge 1.4
 and 2.1 meV higher. The lower band (H1, five Ca neighbours) starts too high in every
-calculation, by 4.6 to 7.1 meV, and the strong measured peak at 74.6 meV
+calculation, by 4.5 to 7.1 meV, and the strong measured peak at 74.6 meV
 at its bottom is not reproduced. Wu et al. 2007 found their own PBE
 calculation (lowest H modes at Gamma at 71.5 meV, made at its relaxed
 cell) to reproduce their spectrum of CaH2, and Colognesi et al. shifted
@@ -242,7 +247,7 @@ the msd of Ca by less than 0.5% (phonopy).
 | Rise from 9 to 298 K (CaD2) | Ca | D (mean of D1, D2) |
 |---|---|---|
 | measured (Wu 2007) | 0.00560(25) | 0.00661(21) |
-| Materials Project (proposed) | 0.00581 (+3.8%) | 0.00544 (-17.7%) |
+| Materials Project, with LO-TO (proposed) | 0.00586 (+4.6%) | 0.00547 (-17.2%) |
 | phonondb, with LO-TO | 0.00552 (-1.4%) | 0.00507 (-23.4%) |
 | file (Ca by the ratio CaD2/CaH2 of phonondb) | 0.00624 (+11.5%) | |
 
@@ -251,20 +256,20 @@ of the file (2.6 esd too large: too much Ca weight at low energy). The
 rise of D is larger than any harmonic calculation gives, which points to
 anharmonic softening of the H vibrations (and thermal expansion: the
 measured cell grows by 0.9% from 9 to 298 K), as the low lower H band
-edge does at 20 K. At 9 K the calculated D msd, 0.01499 (Materials
+edge does at 20 K. At 9 K the calculated D msd, 0.01498 (Materials
 Project) and 0.01454 Aa^2 (phonondb), bracket the measured mean, 0.01474
 Aa^2 (per site the Materials Project is +0.8% and +2.2%, phonondb -1.5%
 and -1.4%, esd 1.4 and 1.1%).
 
 CaH2 at 150 K (Lang et al., X-ray): Ueq of Ca 0.0058(2) Aa^2, against
-0.00468 (Materials Project), 0.00450 (phonondb) and 0.00492 Aa^2 (file),
+0.00471 (Materials Project), 0.00450 (phonondb) and 0.00492 Aa^2 (file),
 and mean Uiso of H 0.0245 Aa^2 (X-ray, 0.005 esd per site), against
-0.02228, 0.02160 and 0.02211 Aa^2. Uncorrected static parts raise
+0.02230, 0.02160 and 0.02211 Aa^2. Uncorrected static parts raise
 measured values, so these do not decide.
 
 Both H sites share one VDOS, while their displacements differ: Uiso of
 D2 (H1) is 28% above that of D1 (H2) at 298 K (Wu et al.), and phonopy
-gives Ueq of 0.02785 and 0.02184 Aa^2 at 293 K for H1 and H2 of CaH2
+gives Ueq of 0.02786 and 0.02187 Aa^2 at 293 K for H1 and H2 of CaH2
 (Materials Project). NCrystal scales both uij shapes to the one msd of H.
 
 Heat capacity: no measurement found (see Sources). The harmonic Cv of the
@@ -273,7 +278,7 @@ candidates can not be checked.
 ## Validation
 
 No measured total cross sections (see Sources). The proposed file against
-the file of NCrystal 4.4.6: total cross section -0.16% on average (-1.8%
+the file of NCrystal 4.4.6: total cross section -0.15% on average (-1.7%
 to +1.0%) at 293.15 K and -0.32% (-1.9% to +1.1%) at 20 K, from 0.3 to 8
 Aa, Bragg edges unchanged:
 
@@ -296,8 +301,8 @@ NCrystal 4.4.6 is not shipped.
 - The VDOS: keep the curves of the file, or take those from the force
   constants of the Materials Project (proposed), with the uij of Wu et al.
   2007 and the header fixed. No candidate agrees with every measurement:
-  the lower H band starts 4.6 meV too high, and the rise of the D
-  displacement is 18% too small (anharmonic softening). A calculation at
+  the lower H band starts 4.5 meV too high, and the rise of the D
+  displacement is 17% too small (anharmonic softening). A calculation at
   the measured cell would be the next candidate (no DFT was run here).
 - The measured temperature dependence of the H bands (Morris et al. 2004,
   10 and 295 K) would show how much they soften at room temperature:

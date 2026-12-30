@@ -91,8 +91,9 @@ Kyoto University database of phonon calculations (phonondb), files
 
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonons of mp-1591 in the Materials Project [2] (pheasy, without
-Born charges), made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa).
+of the phonons of mp-1591 in the Materials Project [2] (pheasy, with Born
+charges, so with the LO-TO splitting), made at its relaxed cell
+(a={a:.4f}, c={c:.3f}Aa).
 """
 ref2_mp = """\
 Materials Project, phonons of mp-1591:

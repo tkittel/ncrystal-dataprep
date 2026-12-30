@@ -1,7 +1,7 @@
 summary = """
 Aluminium carbide (trigonal, SG-166), stable up to its peritectic decomposition at about 2425K. The structure is the single crystal X-ray refinement of Gesing and Jeitschko (1995), with their lattice parameters from powder data. The VDOS curves and the shapes of the anisotropic displacements are those of the PBEsol phonon calculation of phonondb (mp-1591, with Born charges), as calculated. The Al site at z=0.294 is the most anisotropic, with its smallest displacements along c.
 
-The harmonic heat capacity is within 1.1% of the calorimetry of Furukawa et al. (1965) from 200 to 300K, but 7.4% above it at 50K and 3.7% at 100K, and the entropy at 298.15K is 1.8% too high: the low energy phonons are slightly too soft. The phonons of the Materials Project (same functional) are softer still at low energies. The X-ray displacements of Gesing and Jeitschko agree for C, but are 60% larger for Al, which the heat capacity rules out. No measured cross sections of Al4C3 were found.
+The harmonic heat capacity is within 1.1% of the calorimetry of Furukawa et al. (1965) from 200 to 300K, but 7.4% above it at 50K and 3.7% at 100K, and the entropy at 298.15K is 1.8% too high: the low energy phonons are slightly too soft. The phonons of the Materials Project are closer (5.7% above at 50K), with displacements within 1%. The X-ray displacements of Gesing and Jeitschko agree for C, but are 60% larger for Al, which the heat capacity rules out. No measured cross sections of Al4C3 were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,8 +11,8 @@ summary_ncrystal = "4.4.7"
 
 [[datafile]]
 file = "Al4C3_sg166_AluminiumCarbide_mp.ncmat"
-label = "Materials Project phonons (PBEsol)"
-reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-1591 in the Materials Project (PBEsol, pheasy, no Born charges): an independent fit of the forces of a supercell of the same size. Its harmonic Cv is +12.5%, +10.2% and +4.1% above the measured Cp at 30, 50 and 100 K (Al4C3_sg166_AluminiumCarbide.ncmat: +9.6%, +7.4% and +3.7%), its harmonic entropy at 298.15 K 90.77 J/(K mol Al4C3) (Al4C3_sg166_AluminiumCarbide.ncmat: 90.58, measured 88.969), its mean squared displacements at 293 K 0.00439 (Al) and 0.00429 Aa^2 (C) (Al4C3_sg166_AluminiumCarbide.ncmat: 0.00435 and 0.00425 Aa^2)."
+label = "Materials Project phonons"
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-1591 in the Materials Project (pheasy, with Born charges): an independent fit of the forces of a supercell of the same size. Its harmonic Cv is +4.9%, +5.7% and +3.5% above the measured Cp at 30, 50 and 100 K (Al4C3_sg166_AluminiumCarbide.ncmat: +9.6%, +7.4% and +3.7%), its harmonic entropy at 298.15 K 90.42 J/(K mol Al4C3) (Al4C3_sg166_AluminiumCarbide.ncmat: 90.58, measured 88.969), its mean squared displacements at 293 K 0.00431 (Al) and 0.00421 Aa^2 (C) (Al4C3_sg166_AluminiumCarbide.ncmat: 0.00435 and 0.00425 Aa^2)."
 extra = true
 
 [[plot]]

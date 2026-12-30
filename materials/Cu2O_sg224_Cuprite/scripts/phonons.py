@@ -21,10 +21,11 @@
 ##                                                                            ##
 ################################################################################
 
-# Phonons of Cu2O from phonondb (mp-361, PBEsol, a=4.213Aa) and from the
-# force constants of the Materials Project (mp-361, VASP and pheasy, PBE,
-# a=4.231Aa): VDOS per element and per principal axis of the displacements,
-# and the displacements (uij) at 293K, in the setting of the data file.
+# Phonons of Cu2O from phonondb (mp-361, PBEsol, a=4.213Aa) and from the force
+# constants of the Materials Project (mp-361, VASP and pheasy, with Born
+# charges, a=4.231Aa): VDOS per element and per principal axis of the
+# displacements, and the displacements (uij) at 293K, in the setting of the data
+# file.
 
 import json
 

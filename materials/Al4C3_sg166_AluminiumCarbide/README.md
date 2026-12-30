@@ -26,9 +26,13 @@
     cross sections by only 0.07% on average (0.2% at most).
   - a header following `docs/ncmat_style.md`, with the decomposition at
     2425 K (Deffrennes et al. 2019) instead of 2470 K.
-- An alternative with the force constants of the Materials Project
-  (`output/Al4C3_sg166_AluminiumCarbide_mp.ncmat`) is softer at low
-  energies (Cv 10.2% above Cp at 50 K) and is shown as an extra data file.
+- An alternative with the force constants of the Materials Project and
+  their Born charges (`output/Al4C3_sg166_AluminiumCarbide_mp.ncmat`) is
+  closer to the measured heat capacity below 100 K (Cv 4.9%, 5.7% and 3.5%
+  above Cp at 30, 50 and 100 K, against 9.6%, 7.4% and 3.7% for
+  phonondb), with msd within 1% of phonondb. It is shown as an extra data
+  file. Whether to propose it instead is a question for the maintainer
+  (`open.json`).
 - The measured displacements of Gesing and Jeitschko 1995 (X-ray) agree
   with phonondb for C (Ueq 0.0042 against 0.0043 Aa^2), but are 60% larger
   for Al (0.0070 against 0.0044 Aa^2), which the heat capacity rules out.
@@ -99,9 +103,10 @@ them.
 - phonondb mp-1591 (A. Togo, PBEsol, 2x2x1 supercell of the hexagonal cell,
   84 atoms, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c
-- Materials Project phonons of mp-1591 (pheasy, PBEsol, 2x2x2 supercell of
-  the rhombohedral cell, 56 atoms, no Born charges), force constants
-  fetched with `fetch.mp_force_constants`.
+- Materials Project phonons of mp-1591 (pheasy, 2x2x2 supercell of the
+  rhombohedral cell, 56 atoms), force constants fetched with
+  `fetch.mp_force_constants`, Born charges and dielectric tensor with
+  `fetch.mp_born` (applied by `phonons.load_mp`).
 - G. T. Furukawa, T. B. Douglas, W. G. Saba and A. C. Victor 1965:
   adiabatic calorimetry from 18.4 to 376.4 K (observed heat capacities, Table
   3) and smoothed thermodynamic functions (Appendix, in joules), on a
@@ -168,7 +173,7 @@ refinement of Gesing and Jeitschko (B/(8 pi^2)):
 Both find Al1 flattened along c and Al2 elongated along c, but with
 different strength, and Gesing and Jeitschko refined C isotropically.
 The Materials Project force constants give the same shapes as phonondb
-(anisotropy 0.47, 0.19, 0.06, 0.15). All sites are above
+(anisotropy 0.45, 0.19, 0.08, 0.15). All sites are above
 `matutils.ANISO_THRESHOLD`, so all get uij. The uij change the Bragg cross
 sections by 0.07% on average (0.2% at most), so the choice of shape hardly
 matters: the proposed file takes those of phonondb, consistent with its
@@ -189,7 +194,7 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 | --- | --- | --- | --- | --- |
 | data file (NCrystal 4.4.6) | 0.00516, 0.00484 | 43.51, 73.43 | +74.5, +36.3, +11.6, +3.3, +0.8% | 94.75 |
 | phonondb, with Born charges (proposed) | 0.00435, 0.00425 | 44.57, 74.41 | +9.6, +7.4, +3.7, +1.1, -0.3% | 90.58 |
-| Materials Project (pheasy) | 0.00439, 0.00429 | 44.56, 74.17 | +12.5, +10.2, +4.1, +1.1, -0.2% | 90.77 |
+| Materials Project (pheasy, with Born charges) | 0.00431, 0.00421 | 44.64, 74.40 | +4.9, +5.7, +3.5, +1.1, -0.3% | 90.42 |
 | measured | Al 0.0070(4), C 0.0042(6) (Gesing 1995) | | (Furukawa 1965) | 88.969 |
 
 phonopy msd of phonondb on meshes of 15^3, 21^3, 29^3 extrapolated in
@@ -198,7 +203,9 @@ Without the non-analytic term phonopy gives 2.8% more (Al 0.00448, C
 0.00437 Aa^2), so part of the excess of the file comes from the missing
 LO-TO splitting. Splittings at Gamma (THz): 9.79 to 11.07, 16.54 to
 17.88 and 21.95 to 25.31 along c, 5.03 to 5.15, 12.79 to 15.78 and 21.73
-to 25.33 in the basal plane.
+to 25.33 in the basal plane. The Materials Project with its Born charges
+gives all frequencies at Gamma, LO modes included, within 0.16 THz of
+these.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -223,9 +230,13 @@ publication, specimen 3 used for the correction), so the correction is
 uncertain by about 2 to 3% of Cp at 50 K, less than the excess of the
 calculation. More free Al than assumed would lower Cp further. So phonondb
 is also a little too soft at low energies. The Materials Project force
-constants (same functional, other supercell and fit) are softer still
-(10.2% at 50 K). Both supercells span only two lattice parameters in the
-basal plane (6.7 Aa), which may limit the low energy modes.
+constants (other supercell and fit, with their Born charges) are closer,
+but still above Cp: by 4.9% at 30 K, 5.7% at 50 K and 3.5% at 100 K.
+Without their Born charges they gave 12.5%, 10.2% and 4.1%: phonopy adds
+the dipole-dipole term of the Born charges over the whole Brillouin zone,
+and for Al4C3 it also stiffens the low energy modes. Both supercells span
+only two lattice parameters in the basal plane (6.7 Aa), which may limit
+the low energy modes.
 
 A check, not proposed: the phonondb curves with all energies scaled by
 1.02 give Cv/Cp-1 of +0.7% at 50 K and -0.1% at 100 K, entropy -0.8% at

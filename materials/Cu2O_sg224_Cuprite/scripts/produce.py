@@ -68,8 +68,8 @@ This crystal structure is also compatible with structure obtained from:
 
 The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
 were calculated with Phonopy [1] for 293K, from the force constants of the
-Materials Project [2] (VASP and pheasy, PBE, at its relaxed cell
-a=4.231Aa). The calculated low energy phonons (the acoustic and lowest
+Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
+cell a=4.231Aa). The calculated low energy phonons (the acoustic and lowest
 optical modes, mostly of Cu) are too soft, probably as the cell of the
 calculation is 0.9% smaller than the measured one, and these modes of Cu2O
 soften under pressure. Phonon energies below 20meV are therefore scaled up
@@ -80,7 +80,7 @@ and the mean squared displacements at 293K are {m1c}Aa^2 (Cu) and
 {m1o}Aa^2 (O), instead of {m0c}Aa^2 and {m0o}Aa^2. X-ray diffraction [4]
 gives 0.0190Aa^2 and 0.0188Aa^2. The measured elastic constant C44
 (10.9GPa, as quoted in [5]) is also 4 times that of the force constants
-(2.6GPa), so the transverse acoustic modes of the calculation are too
+(2.7GPa), so the transverse acoustic modes of the calculation are too
 soft.
 
 The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
@@ -108,12 +108,12 @@ References:
 vdos_unscaled = """
 The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
 were calculated with Phonopy [1] for 293K, from the force constants of the
-Materials Project [2] (VASP and pheasy, PBE, at its relaxed cell
-a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
+Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
+cell a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
 {m0o}Aa^2 (O), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2.
 From 100 to 500K the entropy is up to {sd0} higher than measured [3]. The
 measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
-of the force constants (2.6GPa), so the transverse acoustic modes of the
+of the force constants (2.7GPa), so the transverse acoustic modes of the
 calculation are too soft.
 """
 

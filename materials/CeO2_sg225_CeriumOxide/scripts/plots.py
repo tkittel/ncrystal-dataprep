@@ -689,8 +689,9 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp20194_ceo2', mp_ref,
         'Phonon branches of CeO2 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no Born charges),'
-        f' entry mp-20194, {mp_url}, the same calculation as the phonon'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        f' term from Born charges), entry mp-20194, {mp_url}, the same'
+        ' calculation as the phonon'
         ' spectra of CeO2_sg225_CeriumOxide_mp.ncmat, along (xi,0,0)'
         ' (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units'
         ' of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per'
@@ -918,7 +919,7 @@ def comments():
         return f'{pc( min( x ), 0 )} to {pc( max( x ), 0 )}'
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-20194,'
-        f' pheasy, without Born charges, a = {mp["cell"]:.3f} Aa). Heat'
+        f' pheasy, with Born charges, a = {mp["cell"]:.3f} Aa). Heat'
         f' capacity {pc( q["m5"] )} from the T^3 law of Morrison et al.'
         f' (2019) at 5 K, {pc( q["cv30"], 1 )} at 30 K and'
         f' {pc( q["cv102"], 1 )} at 102 K from Westrum and Beale (1961)'
@@ -926,10 +927,10 @@ def comments():
         f' {pc( p["cv30"], 1 )} and {pc( p["cv102"], 1 )}), entropy at'
         f' 298 K {pc( q["s"][298.15], 1 )} ({pc( p["s"][298.15], 1 )}),'
         ' displacements within 1.5% of those of'
-        ' CeO2_sg225_CeriumOxide.ncmat. Without Born charges its'
-        ' longitudinal optical modes near the zone centre are far too low'
-        f' ({ge["mp"]["LO"]:.1f} meV at Gamma, against'
-        f' {ge["phonondb"]["LO"]:.1f} meV with them).' )
+        ' CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma'
+        f' {ge["mp"]["LO"]:.1f} meV ({ge["phonondb"]["LO"]:.1f} meV), sound'
+        f' velocities {rng( ds["mp"] )} from those of the shell model of'
+        f' Clausen et al. 1987 ({rng( ds["phonondb"] )}).' )
     c_cp = (
         'Heat capacity of a powder from 4.8 to 302 K (Westrum and Beale'
         ' 1961) and the T^3 law with a Debye temperature of'
@@ -1016,8 +1017,7 @@ def comments():
         ' model. The Materials Project gives'
         f' {pc( ge["mp"]["Raman"] / raman() - 1, 1 )},'
         f' {pc( ge["mp"]["TO"] / c["omega_TO"] - 1, 1 )} and'
-        f' {pc( ge["mp"]["LO"] / c["omega_LO"] - 1, 1 )} (no Born'
-        ' charges, so no LO-TO splitting), and sound velocities'
+        f' {pc( ge["mp"]["LO"] / c["omega_LO"] - 1, 1 )}, and sound velocities'
         f' {rng( ds["mp"] )}. The Debye temperature at 0 K of the elastic'
         f' constants of the model is {debye0_elastic():.0f} K, that of the'
         f' sound velocities of phonondb {ph["debye0"]:.0f} K, and that of the'

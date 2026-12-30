@@ -104,14 +104,15 @@ neutron diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-1249 of the Materials Project [MP] (pheasy), which have no
-non-analytic term (no Born charges), so the longitudinal optical modes near
-Gamma are too low. Their harmonic heat capacity differs from the measured
-one [CP] by {c60:+.1%} at 60K and {c100:+.1%} at 100K, and their entropy at
-298K by {s298:+.1%}. The mean squared displacements at 300K are {mmg}Aa^2
-(Mg) and {mf}Aa^2 (F), while neutron diffraction on a single crystal gives
-0.0047 (Mg) and 0.0079Aa^2 (F) [VV], and older X-ray refinements up to 0.008
-(Mg) and 0.012Aa^2 (F).
+constants of mp-1249 of the Materials Project [MP] (pheasy), with the Born
+charges and dielectric tensor of the same calculation. These force constants
+are unstable: the shear wave along [110] has imaginary frequencies near Gamma
+(down to -1.5 THz), which are left out of the curves. Their harmonic heat
+capacity differs from the measured one [CP] by {c60:+.1%} at 60K and
+{c100:+.1%} at 100K, and their entropy at 298K by {s298:+.1%}. The mean
+squared displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while
+neutron diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F)
+[VV], and older X-ray refinements up to 0.008 (Mg) and 0.012Aa^2 (F).
 """
 
 dyn_dfpt = """\

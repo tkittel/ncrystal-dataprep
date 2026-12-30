@@ -313,7 +313,7 @@ def validation():
                                    / 'mp-361_force_constants.json.xz' ) )
     reason = (
         'VDOS curves of the force constants of the Materials Project'
-        f' (mp-361, PBE) from which those of {fn} were made, without the'
+        f' (mp-361) from which those of {fn} were made, without the'
         ' scaling of the energies below 40 meV. Its mean squared'
         f' displacements at 293 K, {mu["Cu"]:.4f} (Cu) and {mu["O"]:.4f}'
         f' Aa^2 (O), are {rel( mu["Cu"], kirfel_ueq["Cu"] )} and'

@@ -23,8 +23,8 @@
 
 
 
-# Phonons of Al4C3 from the force constants of phonondb (PBEsol, with Born
-# charges) and of the Materials Project (pheasy, without), to check and
+# Phonons of Al4C3 from the force constants of phonondb (PBEsol) and of the
+# Materials Project (pheasy), both with Born charges, to check and
 # replace the VDOS curves of the data file: VDOS per element and per
 # principal axis of the displacements of each site (output/vdos_*.txt),
 # msd per element (also on finer meshes, extrapolated linearly in 1/mesh),
@@ -125,12 +125,14 @@ def thermal( ph, temperatures, n = 29 ):
 def gamma( ph ):
     # Frequencies (THz) at Gamma: q=0 and the limits along c and along a
     # direction in the basal plane (LO split from TO with the non-analytic
-    # term). Both cells have c along z.
-    qs = [ [ 0, 0, 0 ] ] + [ ( ph.primitive.cell @ np.asarray( d ) ).tolist()
-                             for d in ( ( 0, 0, 1e-5 ), ( 1e-5, 0, 0 ) ) ]
-    ph.run_qpoints( qs )
-    return [ [ round( float( x ), 4 ) for x in f ]
-             for f in ph.qpoints.frequencies ]
+    # term, given as the direction of approach). Both cells have c along z.
+    out = []
+    for d in ( None, ( 0, 0, 1 ), ( 1, 0, 0 ) ):
+        ph.run_qpoints( [ [ 0, 0, 0 ] ], nac_q_direction = None if d is None
+                        else ph.primitive.cell @ np.asarray( d ) )
+        out.append( [ round( float( x ), 4 )
+                      for x in ph.qpoints.frequencies[0] ] )
+    return out
 
 temps = [ 10, 20, 30, 40, 50, 60, 80, 100, 150, 200, 250, 298.15, 400, 600,
           1000 ]
