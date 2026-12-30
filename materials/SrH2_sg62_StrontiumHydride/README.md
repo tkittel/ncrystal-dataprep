@@ -86,7 +86,9 @@ and Jacobs 1996, SrD2, single crystal X-ray, 293K), COD 7200688
 (Verbraeken et al. 2009, SrD2, neutron powder on D1A, 298K), the Materials
 Project entry mp-23714 (structure, its pheasy force constants and its
 Born charges, applied by `phonons.load_mp`),
-phonondb mp-23714 (PBEsol, with Born charges), and Fig. 3(b) of Colognesi
+phonondb mp-23714 (PBEsol, with Born charges, A. Togo and I. Tanaka, Scr.
+Mater. 108 (2015) 1-5, https://doi.org/10.1016/j.scriptamat.2015.07.021),
+and Fig. 3(b) of Colognesi
 et al. 2007 from its open copy in the CONICET repository
 (https://hdl.handle.net/11336/102102), traced by a script (a connectivity
 tracer on the raster image, axes calibrated on the tick marks: the

@@ -126,5 +126,7 @@ phonondb variant as an extra data file, and the summary of
 - N. M. Sultan et al., Materials 15, 6229 (2022),
   https://doi.org/10.3390/ma15186229
 - H. Braekken, Z. Kristallogr. 75, 572 (1930).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-8062,
   https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb

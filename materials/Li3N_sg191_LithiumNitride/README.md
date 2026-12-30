@@ -276,6 +276,8 @@ extra data file, and the summary of `results/summary.md`.
   https://doi.org/10.1016/0021-9614(78)90109-X
 - H. Schulz, K. H. Schwarz, Acta Cryst. A34, 999 (1978),
   https://doi.org/10.1107/S0567739478002041
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2251,
   https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

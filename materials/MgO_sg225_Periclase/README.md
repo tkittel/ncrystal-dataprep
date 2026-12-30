@@ -399,6 +399,8 @@ is adopted, `produce.py` writes it to `results/`, and `changelog` and
 - L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292 (1979) 95
 - NIST-JANAF Thermochemical Tables, table Mg-008,
   https://doi.org/10.18434/T42S31
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, J. Phys. Soc. Jpn. 92 (2023) 012001,
   https://doi.org/10.7566/JPSJ.92.012001
 - A. Jain et al., APL Materials 1 (2013) 011002,

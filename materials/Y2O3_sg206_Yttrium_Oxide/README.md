@@ -75,6 +75,8 @@ without authors' initials. It is rewritten in the current style.
 - P. P. Bose et al., Phys. Rev. B 84 (2011) 094301,
   doi:10.1103/PhysRevB.84.094301: VDOS of the file (digitised by T.
   Kittelmann from Fig. 3, ab initio curve at 0 GPa).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-2652 (cell a=10.541 Aa):
   https://mdr.nims.go.jp/datasets/424b8fc4-9b50-4d20-a5c5-2cc0c7fdd995
   The Materials Project has no phonons of mp-2652.

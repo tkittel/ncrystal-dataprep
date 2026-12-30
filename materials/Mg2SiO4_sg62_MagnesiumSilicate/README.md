@@ -173,6 +173,8 @@ COD entry at 298K is in `input/`.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   Mg-028.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2895,
   https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

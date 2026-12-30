@@ -130,7 +130,8 @@ phonondb [2], made at its relaxed cell (a={a:g}, c={c:g}Aa).
 References:
 
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for MgH2 (mp-23710):
     https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f

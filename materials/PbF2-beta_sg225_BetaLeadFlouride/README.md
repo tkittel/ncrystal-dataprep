@@ -139,5 +139,7 @@ extra data file, and the summary of `results/summary.md`.
   https://doi.org/10.1016/0167-2738(80)90034-X
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
   Ref. Data Monograph 9 (1998), tables F-091 and F-092
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-315,
   https://mdr.nims.go.jp/datasets/acc82c86-f753-41e8-8e9a-628b2f7b91b3

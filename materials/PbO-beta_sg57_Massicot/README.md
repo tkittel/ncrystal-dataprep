@@ -149,6 +149,8 @@ and the summary of `results/summary.md`.
   (1998), https://doi.org/10.1361/105497198770342238
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   O-005 and O-006.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-20878,
   https://mdr.nims.go.jp/datasets/b6ebd37d-2db1-4e84-bd23-a7ac956f39ad
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

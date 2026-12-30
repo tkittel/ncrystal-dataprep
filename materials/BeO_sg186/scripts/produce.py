@@ -139,7 +139,8 @@ DOE/SF/22514, North Carolina State University (2008),
 https://doi.org/10.2172/934786""",
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
- Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : f"""\
 phonondb of A. Togo, BeO (mp-2542):
 https://mdr.nims.go.jp/datasets/{phonondb_uuid}""",

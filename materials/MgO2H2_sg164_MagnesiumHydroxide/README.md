@@ -219,6 +219,8 @@ files, and the summary of `results/summary.md`.
   https://doi.org/10.1107/S0108768195008275, COD 2101438, 2101439.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   H-057, Mg-008, H-064.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-30247,
   https://mdr.nims.go.jp/datasets/0cd371ad-3813-43ea-ba14-8aae0c0872b0
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

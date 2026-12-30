@@ -248,5 +248,7 @@ spectra, with the two variants as extra data files, and the summary of
   https://doi.org/10.1107/S0567739474000623
 - W. W. Havens and J. Rainwater, Phys. Rev. 70, 154 (1946),
   https://doi.org/10.1103/PhysRev.70.154
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-1138,
   https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4

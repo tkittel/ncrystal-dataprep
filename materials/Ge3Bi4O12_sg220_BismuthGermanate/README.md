@@ -320,7 +320,8 @@ et al. 2023, requested) would decide between them.
   https://doi.org/10.1134/S1063783410070073
 - Milenov T I et al., Mater. Sci. Eng. B 138 (2007) 35,
   https://doi.org/10.1016/j.mseb.2007.01.001
-- Togo A and Tanaka I, Scr. Mater. 108 (2015) 1 (phonopy), phonondb
+- Togo A and Tanaka I, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonopy), phonondb
   mp-23560,
   https://mdr.nims.go.jp/datasets/95605119-d1d4-4788-9a00-73bb0b6ee38b
 - Materials Project mp-23560,

@@ -157,7 +157,8 @@ MEASURED"""
 references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
- Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : f"""\
 Kyoto University database of phonon calculations (phonondb), files
 for CaO (mp-2605):

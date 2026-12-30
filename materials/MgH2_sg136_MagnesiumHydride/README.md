@@ -58,7 +58,9 @@ Header:
 COD 2310994 (MgD2, Zachariasen et al. 1963, neutron), the Materials
 Project entry mp-23710 (structure, its pheasy force constants and their
 Born charges),
-phonondb mp-23710 (PBEsol, with Born charges), NIST-JANAF H-056 and the
+phonondb mp-23710 (PBEsol, with Born charges, A. Togo and I. Tanaka, Scr.
+Mater. 108 (2015) 1-5, https://doi.org/10.1016/j.scriptamat.2015.07.021),
+NIST-JANAF H-056 and the
 total cross sections of Granada et al. 2021 (from ncrystal-datalib).
 
 Searched and used:

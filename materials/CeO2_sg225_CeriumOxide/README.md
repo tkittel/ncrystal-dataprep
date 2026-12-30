@@ -82,6 +82,8 @@ Triage (`triage.json`) and this review:
   at 298K), 9009008 (Wyckoff 1963). Materials Project mp-20194 (relaxed,
   a=5.4675 Aa, 1.1% above the measured cell, same structure: 4.55% in
   Bragg cross section from the cell alone).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - Phonons: phonondb mp-20194 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/bc026437-ba6c-4125-87ff-b9c8f16c8260`
   (2x2x2 conventional supercell, a=5.3978 Aa). Force constants of the

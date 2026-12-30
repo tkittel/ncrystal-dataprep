@@ -402,6 +402,8 @@ at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
 - A. Jain et al., APL Materials 1 (2013) 011002,
   https://doi.org/10.1063/1.4812323 (Materials Project), mp-1873,
   https://www.materialsproject.org/materials/mp-1873
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-1873,
   https://mdr.nims.go.jp/datasets/e9b6a153-cb57-4617-9c5d-51f828920c87
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

@@ -171,5 +171,7 @@ entropy plots.
   (1996), https://doi.org/10.1107/S0108768196004132, COD 2101556.
 - I. Hassan, H. D. Grundy, Acta Cryst. B 40, 6 (1984),
   https://doi.org/10.1107/S0108768184001683, COD 1000028.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23145,
   https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159

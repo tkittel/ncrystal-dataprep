@@ -165,6 +165,8 @@ the summary of `results/summary.md`.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-052.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2858,
   https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

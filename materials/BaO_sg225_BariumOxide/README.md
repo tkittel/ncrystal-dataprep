@@ -364,6 +364,8 @@ Plots in `results/plots/`: `structures.svg`, `vdos.svg`,
   doi:10.1002/pssb.2221140241.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
   Ref. Data Monograph 9 (1998), table Ba-034, doi:10.18434/T42S31.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  doi:10.1016/j.scriptamat.2015.07.021 (phonondb, phonopy).
 - A. Togo, J. Phys. Soc. Jpn. 92 (2023) 012001, doi:10.7566/JPSJ.92.012001
   (phonondb, phonopy).
 - A. Jain et al., APL Mater. 1 (2013) 011002, doi:10.1063/1.4812323

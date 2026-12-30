@@ -82,6 +82,8 @@ Triage claims, checked:
 - mp-1143 (CC BY 4.0): CIF, force constants (pheasy, 3x3x3 supercell of
   the rhombohedral cell, 270 atoms), and the Born effective charges and
   dielectric tensor of the same calculation.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb mp-1143 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/085cd23e-52cd-43fa-8d44-27371dcc82d5.
   2x2x1 supercell of the hexagonal cell (120 atoms). Mesh 21x21x21, no

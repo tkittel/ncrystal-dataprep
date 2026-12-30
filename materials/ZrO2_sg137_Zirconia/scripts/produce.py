@@ -75,7 +75,8 @@ VDOS
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for ZrO2 (mp-2574) of its version of 2018-04-17. A later version is
       at:

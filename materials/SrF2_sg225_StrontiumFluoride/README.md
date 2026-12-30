@@ -133,5 +133,7 @@ variant as an extra data file, and the summary of `results/summary.md`.
   https://doi.org/10.1107/S0108767388011353
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
   Ref. Data Monograph 9 (1998), table F-102.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-981,
   https://mdr.nims.go.jp/datasets/6b298c45-92b2-43ae-9ed0-b9cbb3dd23ae

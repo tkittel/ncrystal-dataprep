@@ -255,5 +255,7 @@ refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
   https://doi.org/10.1107/S0567739477001922
 - Y. Shirako et al., J. Solid State Chem. 191, 167 (2012),
   https://doi.org/10.1016/j.jssc.2012.03.004
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-682,
   https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96

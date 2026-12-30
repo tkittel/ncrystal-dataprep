@@ -135,7 +135,8 @@ phonon energies {sd} higher than those of the curves at 298K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""" \
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021""" \
     + refs + """
  [5]: Materials Project, phonons of mp-4626,
       https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
@@ -153,7 +154,8 @@ the curves at 298K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for CaCO3 (mp-4626):
     https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937""" \

@@ -332,6 +332,8 @@ dispersion plot.
   114 (2008) 1193-1200, https://doi.org/10.12693/APhysPolA.114.1193
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
   Ref. Data Monograph 9 (1998), table Al-071.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-661,
   https://mdr.nims.go.jp/datasets/ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9
 - Materials Project, mp-661, https://www.materialsproject.org/materials/mp-661

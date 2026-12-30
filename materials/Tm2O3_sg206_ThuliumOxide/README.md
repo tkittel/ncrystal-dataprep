@@ -50,6 +50,8 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 - S. V. Ushakov et al., Chem. Mater. 36 (2024) 4868,
   doi:10.1021/acs.chemmater.4c00783 (accepted manuscript from NSF PAR):
   transition and melting temperatures, a at 25C.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-1767:
   https://mdr.nims.go.jp/datasets/28c01bc3-718c-42a2-ab7a-5a2e7cac943b
 - Materials Project phonon DOS of mp-1767 (total only, own cell a=10.349

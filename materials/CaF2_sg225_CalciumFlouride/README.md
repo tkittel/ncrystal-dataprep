@@ -71,6 +71,8 @@ Triage (`triage.json`) and this review:
   2021, single crystal X-ray at 100K, with Uani). Materials Project
   mp-2741 (relaxed, a=5.516 Aa, 1.0% above the measured cell, same
   structure).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - Phonons: phonondb mp-2741 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7`.
   Force constants of the Materials Project mp-2741 (pheasy, with Born

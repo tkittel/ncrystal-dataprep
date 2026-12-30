@@ -71,7 +71,8 @@ This crystal structure is also compatible with structure obtained from:
 {vdos}
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: {ref2}
 
 The shapes of the anisotropic displacements (uij) were calculated with

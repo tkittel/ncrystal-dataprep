@@ -206,6 +206,8 @@ are. The msd plot of this README still shows them.
   https://doi.org/10.1016/0021-9614(69)90031-7
 - Materials Project, mp-4626,
   https://www.materialsproject.org/materials/mp-4626
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-4626,
   https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

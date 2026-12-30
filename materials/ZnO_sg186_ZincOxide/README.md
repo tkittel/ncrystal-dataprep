@@ -154,5 +154,7 @@ not shown.
   https://doi.org/10.1107/S1600576714003379
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2133,
   https://mdr.nims.go.jp/datasets/b6e707f8-ae4c-4315-a365-12c1de2a7a9e

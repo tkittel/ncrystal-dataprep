@@ -229,5 +229,7 @@ of `results/summary.md`.
   174302, https://doi.org/10.1103/PhysRevB.69.174302
 - J. P. Vidal and G. Vidal-Valat, Acta Cryst. B 42 (1986) 131,
   https://doi.org/10.1107/S0108768186098476
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23703,
   https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-1a0a5b5229f1

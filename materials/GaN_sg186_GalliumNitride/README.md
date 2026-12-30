@@ -225,6 +225,8 @@ tabulated heat capacities).
   https://doi.org/10.1103/PhysRevB.72.075209
 - X. Xiong and S. C. Moss, J. Appl. Phys. 82 (1997) 2308,
   https://doi.org/10.1063/1.366038
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-804,
   https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

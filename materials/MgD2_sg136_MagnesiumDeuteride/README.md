@@ -136,5 +136,7 @@ summary of `results/summary.md`.
 - H. Kohlmann, Y. Zhao, M. F. Nicol, J. McClure, "The crystal structure of
   alpha-MgD2 under high pressure by neutron powder diffraction", Z.
   Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23710,
   https://mdr.nims.go.jp/datasets/2cb18663-55e1-413f-8819-63887550d29f

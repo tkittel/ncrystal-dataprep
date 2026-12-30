@@ -95,6 +95,8 @@ Triage (`triage.json`) and this review:
   (relaxed, a=6.2257 Aa, 0.4% above the measured cell, same structure,
   Bragg cross sections 1.85% from the file, from the cell). NBS Circular
   539 vol. 1 (open at NIST, read for the cell, not stored).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - Phonons: phonondb mp-1029 (A. Togo, PBEsol, with Born charges and
   dielectric constant, CC BY 4.0),
   `https://mdr.nims.go.jp/datasets/6b7104fb-a7cb-45e1-8654-6833b0cc6a8f`.

@@ -145,6 +145,10 @@ Measurements:
   exfor '8-O-CMP' 'LI'` find no subentries, so there is no total cross
   section of Li2O to validate against, nor a test of the element data of
   NCrystal for Li2O.
+- Phonons: phonondb mp-1960 (A. Togo, PBEsol, with Born charges, CC BY
+  4.0), https://mdr.nims.go.jp/datasets/48e44fc4-465b-471f-af63-83589cfc2e7a,
+  described in A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021.
 
 The numbers read from the tables of these papers are in `input/*.csv`
 (written by `scripts/fetch.py`, with provenance).

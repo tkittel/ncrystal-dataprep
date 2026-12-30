@@ -87,6 +87,8 @@ file unchanged (no `patchid`).
   goodness of fit 1.17. Also the melting point (2323K), and a DSC heat
   capacity from 293.15 to 673.15K (fit of their Eq. 16 and three values in
   the text, `input/cong2009_cp.json`).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - **Phonons**: phonondb mp-16969 (PBEsol, no Born charges, supercell
   1x2x1 of the 64-atom conventional cell),
   https://mdr.nims.go.jp/datasets/91bbc079-90b4-42dc-995c-f660b5808aca.

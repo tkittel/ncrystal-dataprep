@@ -65,6 +65,8 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 - J. Zeler, L. Jerzykiewicz and E. Zych, Materials 7 (2014) 7059,
   doi:10.3390/ma7107059: a at 298K and Lu-O distances (Table 2).
 - COD 1548517, 1537844 (CC0), mp-1427 (CC BY 4.0, positions).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-1427:
   https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d
 - Materials Project phonon DOS of mp-1427 (total only, own cell a=10.238

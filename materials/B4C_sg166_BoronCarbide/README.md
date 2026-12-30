@@ -45,6 +45,8 @@ at 298.15K and still 33% at 1000K.
 
 ## Sources
 
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb mp-696746 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/39169759-a255-4e4e-b235-b609a52a6148.
   Hexagonal cell a=5.6192, c=12.0683 Aa (45 atoms, as supercell), mesh

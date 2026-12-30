@@ -192,7 +192,8 @@ to 0.0029Aa^2 [LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).
 references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
- Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : """\
 phonondb of A. Togo, Al2O3 (mp-1143):
 https://mdr.nims.go.jp/datasets/085cd23e-52cd-43fa-8d44-27371dcc82d5""",

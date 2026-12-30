@@ -662,6 +662,8 @@ ncrystal-datalib.
   https://doi.org/10.1103/PhysRevB.92.054304, arXiv:1502.04667
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-043.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2657,
   https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

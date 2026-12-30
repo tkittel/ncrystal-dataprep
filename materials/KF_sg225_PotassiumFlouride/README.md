@@ -259,6 +259,8 @@ entropy plot.
   https://doi.org/10.1107/S0108767392006974
 - W. Buhrer, Phys. Status Solidi B 41 (1970) 789,
   https://doi.org/10.1002/pssb.19700410235 (not read).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-463,
   https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

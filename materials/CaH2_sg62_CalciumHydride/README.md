@@ -332,7 +332,8 @@ NCrystal 4.4.6 is not shipped.
 - D. D. Wagman et al., J. Phys. Chem. Ref. Data 11 (1982) suppl. 2.
 - P. Morris, D. K. Ross, S. Ivanov, D. R. Weaver and O. Serot, J. Alloys
   Compd. 363 (2004) 88, https://doi.org/10.1016/S0925-8388(03)00631-5
-- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1 (phonopy).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonopy, phonondb).
 - phonondb mp-23713:
   https://mdr.nims.go.jp/datasets/90dc38af-e65c-4bf1-8988-9376513af1a6
 - Materials Project mp-23713:

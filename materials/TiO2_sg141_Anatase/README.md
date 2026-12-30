@@ -152,6 +152,8 @@ they are not shown.
   https://doi.org/10.1039/c1ce05185g, COD 7206075.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-042.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-390,
   https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

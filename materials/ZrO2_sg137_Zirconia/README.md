@@ -342,6 +342,8 @@ data). Extra data files: the phonondb and Materials Project curves.
 - L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 301 (1981) 215.
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
   5212, doi 10.1021/acs.jctc.0c00569.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5, doi
+  10.1016/j.scriptamat.2015.07.021.
 - A. Togo, J. Phys. Soc. Jpn. 92 (2023) 012001, doi
   10.7566/JPSJ.92.012001.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.

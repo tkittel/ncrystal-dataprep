@@ -333,6 +333,8 @@ atoms for converged acoustic branches, beyond what is practical here.
   https://doi.org/10.1007/BF02873199
 - R. Eckerlin and A. Rabenau, Z. Anorg. Allg. Chem. 304 (1960) 218,
   https://doi.org/10.1002/zaac.19603040313
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-18337,
   https://mdr.nims.go.jp/datasets/0d487846-2d76-4a7e-8dfa-a44dac59b913
 - A. Jain et al., APL Materials 1 (2013) 011002,

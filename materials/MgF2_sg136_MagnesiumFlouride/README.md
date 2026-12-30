@@ -630,6 +630,8 @@ the same points.
   https://doi.org/10.1007/BF01434635
 - M. Simoni et al., J. Chem. Phys. 163 (2025) 164503,
   https://doi.org/10.1063/5.0294270
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-1249,
   https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
 - Materials Project, mp-1249,

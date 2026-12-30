@@ -433,6 +433,8 @@ files:
 - J. J. Blostein, J. Dawidowski (1999), EXFOR 31503002.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-037.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-7000,
   https://mdr.nims.go.jp/datasets/ee371b43-32fd-4451-a705-f02fe8f2fb2d
 - A. Jain et al., APL Mater. 1 (2013) 011002,

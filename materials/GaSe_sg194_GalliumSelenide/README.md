@@ -102,6 +102,8 @@ not have (Crossref).
 - A. Kuhn, A. Chevy and R. Chevalier, Phys. Status Solidi A 31 (1975) 469,
   https://doi.org/10.1002/pssa.2210310216: grown crystals of GaSe have the
   epsilon structure with many stacking faults.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb of A. Togo, entry of mp-1943 (PBEsol, CC BY 4.0),
   https://mdr.nims.go.jp/datasets/34b3f880-e8f4-4236-9073-ad313db19812:
   uij and the proposed curves. Its version of 2018-04-17, from which the

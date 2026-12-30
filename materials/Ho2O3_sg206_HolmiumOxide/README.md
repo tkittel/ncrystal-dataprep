@@ -59,6 +59,8 @@ Repository.
   414, doi:10.1107/S0108768195013371: positions and uij at 293K (Table 2,
   uij typed into `scripts/plots.py`), distances (Table 3).
 - COD 2101512, 2106880, 1541744 (CC0), mp-812 (CC BY 4.0).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-812:
   https://mdr.nims.go.jp/datasets/df12e7a7-fa60-4966-bf06-1ea723de215f
 - Materials Project phonon DOS of mp-812 (total only, own cell a=10.483

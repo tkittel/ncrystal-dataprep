@@ -133,7 +133,8 @@ mean squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O)
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
       (mp-2657):
     https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
@@ -162,7 +163,8 @@ while neutron diffraction [4] gives 0.0061Aa^2 and 0.0046Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
       (mp-2657):
     https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
@@ -292,7 +294,8 @@ References:
       force constants", Physical Review B 110 (2024) 214302,
       https://doi.org/10.1103/PhysRevB.110.214302
  [3]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [4]: Batatia, I. et al., "A foundation model for atomistic materials
       chemistry", arXiv:2401.00096, https://github.com/ACEsuit/mace-mp
  [5]: Lan, T. et al., "Phonon quarticity induced by changes in phonon-
@@ -337,7 +340,8 @@ diffraction [5] gives 0.0061Aa^2 and 0.0046Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Garrity, K. F., Bennett, J. W., Rabe, K. M. and Vanderbilt, D.,
       "Pseudopotentials for high-throughput DFT calculations",
       Computational Materials Science 81 (2014) 446,

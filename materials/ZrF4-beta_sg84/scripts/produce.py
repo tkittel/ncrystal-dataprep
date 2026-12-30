@@ -105,7 +105,8 @@ PBEsol calculation of phonondb (mp-561384, 1x1x2 supercell) is unstable.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Materials Project, phonons of mp-561384,
       https://www.materialsproject.org/materials/mp-561384
  [3]: Westrum, E. F., Jr., "Zirconium Tetrafluoride - Heat Capacity and
@@ -128,7 +129,8 @@ crystal X-ray diffraction at room temperature [S] gives Ueq of 0.0029Aa^2
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: phonondb, mp-561384,
     https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376
  [S]: The structure reference above.

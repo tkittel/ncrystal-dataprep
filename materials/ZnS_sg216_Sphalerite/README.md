@@ -125,5 +125,7 @@ yet, so it is not shown.
   https://doi.org/10.1002/bbpc.19550590520 (COD 1100043)
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-10695,
   https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410

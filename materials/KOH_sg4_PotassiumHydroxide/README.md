@@ -308,6 +308,8 @@ Total cross sections of the files of NCrystal 4.4.6 and of `results/` at
   Phys. 89 (1988) 4346, https://doi.org/10.1063/1.454819
 - L. V. Gurvich et al., J. Phys. Chem. Ref. Data 26 (1997) 1031,
   https://doi.org/10.1063/1.555996
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-626716,
   https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483,
   and its version of 2018-04-17 as archived by the WMD group,

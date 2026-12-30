@@ -161,6 +161,8 @@ measured phonon spectra are in `input/`, so they are not shown.
   (1998), https://doi.org/10.1361/105497198770342238
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-005.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-19921,
   https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

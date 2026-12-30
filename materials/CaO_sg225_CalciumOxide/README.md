@@ -111,6 +111,8 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
   27C, earlier values).
 - G. Fiquet, P. Richet and G. Montagnac, Phys. Chem. Minerals 27 (1999)
   103 (via COD): cells of CaO from 298 to 3073K.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb mp-2605 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/36b17b1b-02dc-41de-b6d0-436ed08644b9
 - Materials Project mp-2605 (CC BY 4.0): relaxed structure and force

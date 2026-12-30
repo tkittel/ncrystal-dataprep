@@ -160,5 +160,7 @@ refinements. No heat capacity data, so no heat capacity or entropy plots.
   Chem. 43, 7656 (2004), https://doi.org/10.1021/ic049920z
 - D. Klimm et al., J. Alloys Compd. 436, 204 (2007),
   https://doi.org/10.1016/j.jallcom.2006.07.001, arXiv:0804.2545.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-3050,
   https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861

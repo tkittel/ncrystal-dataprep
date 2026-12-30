@@ -138,6 +138,8 @@ them.
   slides): measured linear thermal expansion of LaBr3 single crystals,
   28.1(1)e-6/K along a and 7.5(6)e-6/K along c. In
   `input/doty2007_text.csv`.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb mp-23263 (A. Togo, PBEsol, with Born charges, CC BY 4.0), and
   its files of 2018-04-17 from github.com/WMD-group/phonondb.
 - Materials Project phonons of mp-23263 (pheasy), force

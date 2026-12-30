@@ -63,6 +63,8 @@ heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
   force constants retrieved on 2026-12-13 (used without Born charges) had
   12 slightly imaginary modes (lowest -0.42 THz). See Dynamics for what
   each change does.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb has no entry for wollastonite-1A. Its entry mp-5733
   (wollastonite-2M, P2_1/c, PBEsol,
   https://mdr.nims.go.jp/datasets/11475495-e836-4aea-b16a-8d5295d27347)

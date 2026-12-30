@@ -156,5 +156,7 @@ the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K (cation disorder).
   COD 9007115.
 - R. C. Peterson, G. A. Lager, R. L. Hitterman, Am. Mineral. 76, 1455
   (1991), COD 9001364.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-3536,
   https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f

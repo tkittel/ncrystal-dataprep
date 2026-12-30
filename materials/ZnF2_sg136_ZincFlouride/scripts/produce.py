@@ -141,7 +141,8 @@ X-ray diffraction gives 0.0088 (Zn) and 0.0123Aa^2 (F) [OTS].
 references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
- Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : f"""\
 phonondb of A. Togo, ZnF2 (mp-1873):
 https://mdr.nims.go.jp/datasets/{phonondb_uuid}""",

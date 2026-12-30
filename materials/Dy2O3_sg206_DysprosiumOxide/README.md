@@ -71,6 +71,8 @@ dead phonondb address are gone. The authors, journal and DOI are given.
 - B. Antic, P. Onnerud, D. Rodic and R. Tellgren, Powder Diffr. 8 (1993)
   216, doi:10.1017/S0885715600019394: cells of Y2-xDyxO3 (Table I).
 - COD 1539587-1539592 (CC0), mp-2345 (CC BY 4.0, compared).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-2345:
   https://mdr.nims.go.jp/datasets/96fcb480-6949-4c69-bb9f-5f3df69dc851
   The Materials Project has no phonons of mp-2345.

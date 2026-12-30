@@ -67,6 +67,8 @@ quantified: see Dynamics.
 
 - Structure: COD 9008565 (Wyckoff 1963, AMCSD 0011243), `input/`. mp-149
   (PBE relaxed, a=5.4437 Aa, +0.24%) agrees.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - VDOS candidates: the curve of NCrystal 4.4.6 (`input/Si_sg227.ncmat`),
   phonondb mp-149 (PBEsol, 64-atom supercell, a=5.4346 Aa, CC-BY-4.0,
   https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac),

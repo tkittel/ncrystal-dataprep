@@ -330,5 +330,7 @@ change sign near 50 K, and their effect on the msd at 293 K is about 1%.
   doi 10.1111/j.1151-2916.1966.tb15389.x
 - Fermi, E., Sturm, W. J. and Sachs, R. G., Phys. Rev. 71 (1947) 589,
   doi 10.1103/PhysRev.71.589
+- Togo, A. and Tanaka, I., Scr. Mater. 108 (2015) 1-5,
+  doi 10.1016/j.scriptamat.2015.07.021
 - Togo, A., J. Phys. Soc. Jpn. 92 (2023) 012001, doi 10.7566/JPSJ.92.012001
 - Jain, A. et al., APL Mater. 1 (2013) 011002, doi 10.1063/1.4812323

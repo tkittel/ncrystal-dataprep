@@ -324,6 +324,8 @@ Structure compares them.
 - G. Deffrennes, B. Gardiola, M. Allam, D. Chaussende, A. Pisch, J.
   Andrieux, R. Schmid-Fetzer and O. Dezellus, Calphad 66 (2019) 101648,
   https://doi.org/10.1016/j.calphad.2019.101648
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-1591,
   https://mdr.nims.go.jp/datasets/476a167f-09d6-4154-95b2-61e7296f901c
 - Materials Project, mp-1591, https://www.materialsproject.org/materials/mp-1591

@@ -72,6 +72,8 @@ and mp-361 (current CIF, a=4.2467, 2.4%).
   at its relaxed cell a=4.231 Aa, with the Born charges and dielectric
   tensor of the same calculation (`input/mp-361_born.json`): VDOS and uij
   used.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb mp-361 (A. Togo, PBEsol, CC BY 4.0, a=4.213 Aa):
   https://mdr.nims.go.jp/datasets/68971256-6919-4e62-96cd-8c806ce3f528,
   compared. Its uij are nearly isotropic (U12=+0.0002, anisotropy 0.016).

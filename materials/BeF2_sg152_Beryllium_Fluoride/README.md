@@ -205,5 +205,7 @@ summary of `results/summary.md`.
 - D. J. Lacks, R. G. Gordon, Phys. Rev. B 48, 2889 (1993), COD 1537223.
 - A. F. Wright, A. N. Fitch, A. C. Wright, J. Solid State Chem. 73, 298
   (1988), https://doi.org/10.1016/0022-4596(88)90113-2
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-15951,
   https://mdr.nims.go.jp/datasets/f6e6320b-bd90-4fa5-aa66-d94c4c99d73b

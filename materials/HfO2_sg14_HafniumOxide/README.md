@@ -221,6 +221,8 @@ cross sections of Hf metal (no data of the oxide).
 - E. G. Joki, J. E. Evans, R. R. Smith, Nucl. Sci. Eng. 11, 298 (1961),
   EXFOR 11635007.
 - W. E. Moore, Bull. Am. Phys. Soc. 6, 70 (1961), EXFOR 12083004.
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-352,
   https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212

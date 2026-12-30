@@ -259,5 +259,7 @@ of Courbion and Ferey (see Structure).
   https://doi.org/10.1107/S0021889897006936 (not held).
 - Materials Project, mp-555730,
   https://www.materialsproject.org/materials/mp-555730
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-555730,
   https://mdr.nims.go.jp/datasets/47ba3351-ef85-4549-8f94-22cfa695ec26

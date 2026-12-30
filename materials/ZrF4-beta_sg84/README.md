@@ -245,6 +245,8 @@ different material, README plot above, numbers in the comments).
   21660016.
 - Materials Project, mp-561384 and mp-1194272,
   https://www.materialsproject.org/materials/mp-561384
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-561384,
   https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

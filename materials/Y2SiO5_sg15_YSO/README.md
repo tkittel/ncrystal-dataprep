@@ -296,6 +296,8 @@ Files of NCrystal 4.4.6 and the proposed file at 293.15 and 77K:
   https://doi.org/10.1016/j.jeurceramsoc.2008.07.026
 - A. Mirzai, A. Ahadi, S. Melin, P. A. T. Olsson, Mech. Mater. 154,
   103739 (2021), https://doi.org/10.1016/j.mechmat.2020.103739
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-3520,
   https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b,
   and its version of 2018-04-17 as archived at

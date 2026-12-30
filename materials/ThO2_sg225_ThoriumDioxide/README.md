@@ -83,6 +83,8 @@ Triage (`triage.json`) and this review:
   Mater. 23 (1967) 37), 1541590 (R. Hund and W. Duerrwaechter, Z. Anorg.
   Allg. Chem. 265 (1951) 67). Materials Project mp-643 (relaxed, a=5.601
   Aa).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - Phonons: phonondb mp-643 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295`
   (relaxed cell a=5.5615 Aa, 0.7% below the measured one). Force
