@@ -144,7 +144,7 @@ def plot_vdos( plt ):
     E, g = read_curves( 'phonondb' )
     for ax, e in zip( axs, elements, strict = False ):
         ax.plot( 1e3 * E, g[e] / 1e3, 'C2:', lw = 1,
-                 label = 'phonondb (PBEsol, current version)' )
+                 label = 'phonondb (PBEsol, NIMS)' )
         ax.set_title( e, loc = 'left' )
     axs[-1].plot( 1e3 * E, sum( fractions[e] * g[e] for e in elements )
                   / 1e3, 'C2:', lw = 1, label = 'phonondb' )
@@ -168,7 +168,7 @@ def plot_thermo( plt ):
     T, _, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
     E, g = read_curves( 'phonondb' )
     ss = { lbl : entropy_file( f, T ) for lbl, f in files() }
-    ss['phonondb (current version)'] = np.array( [
+    ss['phonondb (NIMS)'] = np.array( [
         3 * sum( fractions[e] * compare.entropy( E, g[e], t )
                  for e in elements ) for t in T ] )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,

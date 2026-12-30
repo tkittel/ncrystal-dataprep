@@ -7,7 +7,7 @@ ones, TO, Raman and LO modes +7.6%, +3.8% and -3.2%.
 The harmonic heat capacity is 2 to 4% below the measured one from 70 to
 160 K (thermal expansion removed), within 1.2% from 200 to 300 K. At 293 K
 the msd of Li is 2% below the single crystal neutron value, that of O 8%
-above. The Materials Project phonons (pheasy) are up to 1.5% closer in
+above. The Materials Project phonons (pheasy) are up to 1.8% closer in
 heat capacity, but further off in the msd of O (+9%), the Raman (+5.2%)
 and LO (-3.6%) modes. The shell model of Farley et al. (1988), fitted to
 the measured dispersion, is 3 to 5% above the measured heat capacity from

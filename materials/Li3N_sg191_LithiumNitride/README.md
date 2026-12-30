@@ -6,7 +6,7 @@
   20C: a=3.652, c=3.866 Aa).
 - **No uij** (unchanged): the displacements are anisotropic and the
   calculated ones unreliable (both calculations have unstable modes, see
-  Structure). The X-ray values of Schulz and Schwarz 1978, read now, are
+  Structure). The X-ray values of Schulz and Schwarz 1978 are
   precise (1-4%) and give the shape of both Li sites (N is isotropic).
   **Decision for the maintainer**: add uij for Li1 and Li2 from them (see
   `open.json`).
@@ -15,11 +15,11 @@
   Li-Cr oxide nitrides) and mp-2251 (volume -2.6%) dropped from the
   compatible entries, COD 4002499 added, dead phonondb address, tool name
   and OCLIMAX authors fixed, notes on the dynamics and on the missing uij.
-- **VDOS curves unchanged**, and no replacement proposed: the current
-  phonondb and Materials Project calculations give nearly the same curves,
-  from the same kind of unstable calculation. Decision for the maintainer:
-  keep the file as it is
-  (`output/Li3N_sg191_LithiumNitride_phonondb.ncmat` has the current
+- **VDOS curves unchanged**, and no replacement proposed: the NIMS
+  phonondb entry and the Materials Project calculation give nearly the
+  same curves, from the same kind of unstable calculation. Decision for
+  the maintainer: keep the file as it is
+  (`output/Li3N_sg191_LithiumNitride_phonondb.ncmat` has the NIMS
   phonondb curves for comparison only).
 - The measured phonons (Kress et al. 1980) are all stable. The unstable
   mode of the calculations is the silent B2g mode (Li at 1/3,2/3,0 along
@@ -57,7 +57,7 @@ Review findings, checked:
   refinement of Schulz and Schwarz 1978 (125 reflections, three
   temperatures) gives a Li Ueq of 0.01781(15) Aa^2 at 20C: the file is
   22% above it, not twice (see Dynamics).
-- VDOS from an unstable calculation: confirmed. The current phonondb
+- VDOS from an unstable calculation: confirmed. The NIMS phonondb
   calculation has 577 imaginary modes on its mesh (lowest -2.87 THz, the
   silent B2g mode at Gamma), the Materials Project one 661 (-2.96 THz).
   Symmetrising the force constants does not remove them. The imaginary
@@ -231,7 +231,7 @@ Fig. 3.
 ## Validation
 
 No measured cross sections (EXFOR). The file and the file with the
-current phonondb curves at 293.15 and 77K:
+NIMS phonondb curves at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 

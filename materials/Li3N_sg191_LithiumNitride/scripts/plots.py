@@ -72,7 +72,7 @@ kress = { 'c11' : 114, 'c33' : 118, 'c44' : 17, 'c66' : 38 }
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
-ALT1 = compare.candidate( 'phonondb (PBEsol, current), unstable' )
+ALT1 = compare.candidate( 'phonondb (PBEsol, NIMS), unstable' )
 ALT2 = compare.candidate( 'Materials Project (mp-2251, pheasy)' )
 
 def value( text ):

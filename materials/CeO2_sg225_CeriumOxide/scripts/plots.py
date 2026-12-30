@@ -926,7 +926,7 @@ def comments():
         f' (CeO2_sg225_CeriumOxide.ncmat {pc( p["m5"] )},'
         f' {pc( p["cv30"], 1 )} and {pc( p["cv102"], 1 )}), entropy at'
         f' 298 K {pc( q["s"][298.15], 1 )} ({pc( p["s"][298.15], 1 )}),'
-        ' displacements within 1.5% of those of'
+        ' displacements within 1.1% of those of'
         ' CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma'
         f' {ge["mp"]["LO"]:.1f} meV ({ge["phonondb"]["LO"]:.1f} meV), sound'
         f' velocities {rng( ds["mp"] )} from those of the shell model of'

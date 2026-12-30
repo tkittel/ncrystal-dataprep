@@ -46,7 +46,7 @@ Confirmed:
 | S(298.15K) - S(JANAF) [J/(K mol)] | +6.54 | +6.36 | -0.01 | (92.36) |
 | S(500K) - S(JANAF) [J/(K mol)] | +5.62 | +5.57 | -0.89 | (127.00) |
 
-All calculations (old file, current phonondb, Materials Project) have
+All calculations (old file, phonondb at NIMS, Materials Project) have
 nearly the same entropy, 7 to 9% too low phonon energies (in the mean of
 ln E) from 100 to 500K, and msd far above the measured ones. Their high
 energy (O) modes agree with each other.
@@ -55,10 +55,10 @@ Phase range: NIST-JANAF has the melting point of Cu2O at 1516.7K, the
 file said 1500K.
 
 Compatible structures: COD 9005769 (Hafner and Nagel 1983, a=4.2696 Aa)
-agrees within 0.33% in Bragg cross section (added). The other listed
+agrees within 0.30% in Bragg cross section (added). The other listed
 entries are kept: COD 1000063 (Neuburger 1930, a=4.252, 1.9%), COD 1010941
 (a=4.26) and 1010963 (a=4.258) (cells from the COD search, not fetched),
-and mp-361 (current CIF, a=4.2467, 2.4%).
+and mp-361 (relaxed CIF, a=4.2467, 2.3%).
 
 ## Sources
 

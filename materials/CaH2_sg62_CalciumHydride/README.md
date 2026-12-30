@@ -39,7 +39,7 @@ a 5.9696(12), b 3.6022(8), c 6.8336(14) Aa, V 146.95(5) Aa^3, density
 1.903 g/cm3, Ca anisotropic, both H isotropic (Uiso 0.028(5) and 0.021(5)
 Aa^2). The file has its cell, sites and density (1.9027 g/cm3), with Ca
 at an equivalent of the CIF position, so its Bragg cross section is that
-of the CIF within 0.05%. The cell is larger than that of CaD2 measured by
+of the CIF within 0.06%. The cell is larger than that of CaD2 measured by
 neutron powder diffraction at 298 K (Wu et al. 2007: 145.362(2) Aa^3,
 Verbraeken et al. 2009: 145.21 Aa^3), which an isotope effect alone does
 not explain (CaD2 at 9 K: 144.011(1) Aa^3), but it is a valid
@@ -126,8 +126,8 @@ measurement and calculation (see Structure).
 
 ## Structure
 
-Kept: Lang et al. 2010 (COD 4103660), as in the file, now with the
-representative positions of the CIF file. The uij are those of Wu et al.
+Kept: Lang et al. 2010 (COD 4103660), as in the file, with the
+representative positions of the CIF file in the proposed file. The uij are those of Wu et al.
 2007 at 298 K (CaD2, neutron, two temperatures with consistent results),
 with H for D, transformed to the setting of the file: (1/2-x, y, 1/2-z)
 takes their Ca and D1 to Ca and H2 of the file (U13 unchanged), and D2,

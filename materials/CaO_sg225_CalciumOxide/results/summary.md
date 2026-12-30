@@ -5,7 +5,7 @@ The VDOS curves are from the shell model II of Saunderson and Peckham
 (1971), fitted to the phonons they measured by inelastic neutron
 scattering at 293K, which it gives with an rms deviation of 0.28THz. Its
 harmonic Cv is within 2.6% of the measured Cp (Gmelin 1969) from 60 to
-300K, and its displacements at 293K within 2.5% of those from X-ray
+300K, and its displacements at 293K within 2.3% of those from X-ray
 diffraction (Vidal-Valat et al. 1978).
 
 Its transverse sound waves are 14% faster than those of the elastic

@@ -13,7 +13,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "CeO2_sg225_CeriumOxide_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-20194, pheasy, with Born charges, a = 5.397 Aa). Heat capacity +1% from the T^3 law of Morrison et al. (2019) at 5 K, +0.7% at 30 K and +4.0% at 102 K from Westrum and Beale (1961) (CeO2_sg225_CeriumOxide.ncmat -6%, +0.7% and +4.1%), entropy at 298 K +2.4% (+2.4%), displacements within 1.5% of those of CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma 65.9 meV (65.9 meV), sound velocities -15% to -1% from those of the shell model of Clausen et al. 1987 (-13% to +3%)."
+reason = "VDOS from the force constants of the Materials Project (mp-20194, pheasy, with Born charges, a = 5.397 Aa). Heat capacity +1% from the T^3 law of Morrison et al. (2019) at 5 K, +0.7% at 30 K and +4.0% at 102 K from Westrum and Beale (1961) (CeO2_sg225_CeriumOxide.ncmat -6%, +0.7% and +4.1%), entropy at 298 K +2.4% (+2.4%), displacements within 1.1% of those of CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma 65.9 meV (65.9 meV), sound velocities -15% to -1% from those of the shell model of Clausen et al. 1987 (-13% to +3%)."
 extra = true
 
 [[plot]]

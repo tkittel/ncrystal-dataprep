@@ -30,7 +30,7 @@
 - An alternative with the force constants and Born charges of the
   Materials Project (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`,
   pheasy) is shown as an extra data file: same Raman agreement on average
-  (-6.9%), Cv within 0.05% above 250 K, msd within 0.5% of phonondb.
+  (-6.9%), Cv within 0.05% above 250 K, msd within 0.6% of phonondb.
 - The heat capacity measured by DSC (Rycerz et al. 2004) is 4.9% above the
   harmonic Cv at 298.15 K, more than Cp - Cv of about 2% from the measured
   thermal expansion: the calorimetry is probably a few percent high near
@@ -182,7 +182,7 @@ the structures, with the dynamics of the proposed file (and of NCrystal
 | Materials Project phonons (pheasy) | 7.9257 | 4.4510 | 0.38581, 0.29995 | | |
 
 La-Br distances 3.0949 (6x) and 3.1564 Aa (3x). The positions of the
-calculations agree with the measured ones within 0.001 in x and y.
+calculations agree with the measured ones within 0.0012 in x and y.
 
 **uij** (Aa^2, before NCrystal scales them to the msd of the VDOS), from
 phonopy at 293 K (`scripts/phonons.py`), at the sites of the CIF. La: site
@@ -357,5 +357,5 @@ with the Materials Project curves as an extra data file:
   papers_wanted): the temperature of the quoted frequencies is not known.
 - Heat capacity below room temperature, a phonon spectrum or elastic
   constants of LaBr3 would test the low-energy part of the curves, where
-  the candidates differ by up to 9%. None was found.
+  the candidates differ by up to 8% at 10 K. None was found.
 - Element data of La (about 10% low at thermal energies, see above).

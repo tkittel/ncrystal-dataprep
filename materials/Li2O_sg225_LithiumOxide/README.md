@@ -3,8 +3,8 @@
 ## Summary
 
 - **Dynamics: replacement proposed** (a decision for the maintainer, see
-  `open.json`): VDOS curves made with phonopy from the current phonondb
-  entry of Li2O (mp-1960, PBEsol, with Born charges), in
+  `open.json`): VDOS curves made with phonopy from the phonondb
+  entry of Li2O in the NIMS repository (mp-1960, PBEsol, with Born charges), in
   `output/Li2O_sg225_LithiumOxide.ncmat`, the data file of the validation
   page. The curves of NCrystal 4.4.6 (phonondb of 2018 through OCLIMAX,
   grid from 24.7 meV, E^2 below) give a harmonic Cv above the measured one
@@ -15,7 +15,7 @@
   Cv 2% to 4% below the measured one from 70 to 160 K and within 1.2% from
   200 to 300 K, msd of Li -2.0% (-0.7 sigma) and of O +8.4% (+3.4 sigma).
   **No candidate agrees with all measurements within their uncertainties**:
-  the msd of O at 293 K is 8% to 10% above the measured one for all three
+  the msd of O at 293 K is 8% to 9% above the measured one for all three
   lattice dynamical candidates (phonondb, Materials Project, and the shell
   model fitted to the measured dispersion).
 - Structure unchanged (Wyckoff 1963 from Zintl et al. 1934, a=4.619 Aa,
@@ -42,7 +42,7 @@ Header problems (all fixed in the headers of `output/`):
 
 - "Files for LiO2" for Li2O.
 - The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/... is
-  dead. The current calculation is at
+  dead. The calculation in the NIMS repository is at
   https://mdr.nims.go.jp/datasets/48e44fc4-465b-471f-af63-83589cfc2e7a.
 - The OCLIMAX paper (doi 10.1021/acs.jctc.0c00569) is given a third author,
   Kolesnikov: it has only Cheng and Ramirez-Cuesta.
@@ -51,12 +51,12 @@ Header problems (all fixed in the headers of `output/`):
   `docs/ncmat_style.md`, two lines of 81 characters.
 - Phase range "0 to 1711K": the melting point is uncertain (NIST-JANAF
   Li-014 selects 1843 K, other measurements give 1700 to 1711 K, Hull et al.
-  1988 use 1705 K). 1711 K is kept. The header now says that from about
+  1988 use 1705 K). 1711 K is kept. The proposed header says that from about
   1200 K Li ions leave their sites (Frenkel defects, Farley et al. 1991) and
   become mobile (fast ion conduction, elastic constant C11 falling sharply
   above about 1350 K, Hull et al. 1988), which the file does not describe.
 
-The VDOS curves of the file and those of the current phonondb entry agree
+The VDOS curves of the file and those of the phonondb entry at NIMS agree
 above the grid start of the file (same peaks at 33, 48 to 56 and 74 meV,
 mean energies Li 57.3 and 58.1 meV, O 46.6 and 47.5 meV): the same force
 constants, processed differently. The difference is below the grid start
@@ -174,7 +174,7 @@ Candidates (`scripts/phonons.py`, `scripts/shellmodel.py`):
 
 - **NCrystal 4.4.6**: phonondb of 2018 (mp-1960) through OCLIMAX (K.
   Ramic), grid from 24.7 meV.
-- **phonondb** (proposed): the current phonondb calculation of mp-1960
+- **phonondb** (proposed): the phonondb calculation of mp-1960 at NIMS
   (PBEsol, with Born charges, a=4.5772 Aa, 0.7% below the measured one at
   293 K), phonopy on a 61^3 mesh (VDOS 99^3), no imaginary modes.
 - **Materials Project**: force constants and Born charges of mp-1960
@@ -255,7 +255,7 @@ J/(K mol Li2O), see Sources): NCrystal 4.4.6 -0.96%, phonondb -3.79%,
 Materials Project -3.01%, shell model +1.51%. Thermal expansion adds about
 0.81 J/(K mol) (2.1%) to the measured entropy, so a harmonic entropy 2.1%
 below the measured one is expected: phonondb is 1.7% and the Materials
-Project 0.9% below that, NCrystal 4.4.6 1.2% above, the shell model 3.6%
+Project 0.9% below that, NCrystal 4.4.6 1.2% above, the shell model 3.7%
 above. Against the printed 37.91 J/(K mol) all are 0.8% lower. Against NIST-JANAF up to 1200 K:
 
 ![thermo](results/plots/thermo.svg)
@@ -277,7 +277,7 @@ phonopy on the same force constants gives Li 0.00912 and O 0.00543 Aa^2
 (phonondb) and 0.00922 and 0.00548 (Materials Project) at 293 K. At 873 K
 all harmonic curves are 14% to 27% below the measured values: Li2O expands
 strongly (alpha rises with (T-293)^2) and its Li sublattice is strongly
-anharmonic towards the fast ion phase. The msd of O at 293 K is 8% to 10%
+anharmonic towards the fast ion phase. The msd of O at 293 K is 8% to 9%
 above the measured one for all three lattice dynamical candidates,
 including the shell model fitted to the measured dispersion, which points
 to the measurement (or a mode not seen in the fits) rather than to one of
@@ -314,8 +314,8 @@ within their uncertainties. phonondb is proposed: same calculation as the
 curves of NCrystal 4.4.6 (processed with phonopy from 2 meV), Born charges
 (LO-TO splitting), sound velocities within 2% of the measured ones, Cv
 within -3.6% to +0.3% of the measured one from 74 to 300 K, msd of Li
-within 1 sigma. The Materials Project curves are slightly closer in Cv (1.5
-points) and give the msd of O 1 point further off, the Raman mode 1.4
+within 1 sigma. The Materials Project curves are slightly closer in Cv (up to
+1.8 points) and give the msd of O 1 point further off, the Raman mode 1.4
 points and the LO mode 0.4 points further off. The shell model has the right zone centre modes, but its Cv is above
 the measured one from 70 K on.
 
@@ -339,7 +339,7 @@ files: the Materials Project and shell model curves.
 ## Open issues
 
 - The decision on the VDOS curves (`open.json`).
-- The msd of O at 293 K: all lattice dynamical candidates are 8% to 10%
+- The msd of O at 293 K: all lattice dynamical candidates are 8% to 9%
   above the single crystal neutron value of Farley et al. 1991. Another
   measurement of the displacements would settle it.
 - The heat capacity below 60 K: the only measurement (Johnston and Bauer
