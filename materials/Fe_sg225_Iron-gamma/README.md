@@ -48,8 +48,8 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
   the 1428K data, the curve of the file (grid 10.3 to 30.9 meV, 4.4% of
   the modes below it as E^2, mean energy 21.75 meV).
 - Default temperature: 293.15K, where pure gamma-iron does not exist. The
-  header says so with numbers. Whether to add `@TEMPERATURE default 1300`
-  is a question for the maintainer (`open.json`, proposed there).
+  header says so with numbers. No `@TEMPERATURE` section, as decided with
+  the maintainer (see Open issues).
 
 ## Sources
 
@@ -60,8 +60,9 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
   https://doi.org/10.2355/isijinternational.45.1789.
 - J. Zarestky and C. Stassis, Phys. Rev. B 35 (1987) 4500,
   https://doi.org/10.1103/PhysRevB.35.4500.
-- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441: model of
-  the Debye-Waller factor fitted to the same DOS (Table 1).
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970: model of the Debye-Waller
+  factor fitted to the same DOS (Table 1).
 - EXFOR: no measurement on gamma-iron (triage search). Phonons: phonondb
   has no elemental metals, the Materials Project no phonons for mp-150.
 
@@ -86,8 +87,8 @@ Against NIST-JANAF in the range of the phase, the harmonic Cv is 24.9
 J/(K mol) against Cp 33.9 to 37.9, and the harmonic entropy 64.9 to 73.3
 against 76.0 to 88.2 J/(K mol) (1184 to 1665K). The differences hold the
 electronic, magnetic and anharmonic parts, which can not be separated
-without a measured electronic coefficient, so the check is not decisive (and not shown on the validation
-page).
+without a measured electronic coefficient, so the check is not decisive
+(and not shown on the validation page).
 
 ## Validation
 

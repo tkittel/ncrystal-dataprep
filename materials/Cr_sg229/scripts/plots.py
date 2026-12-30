@@ -284,8 +284,8 @@ cfg = [""]
 comment = "Below the Bragg cut-off at 4.08 Aa, absorption and incoherent \
 elastic scattering make up most of the cross section of chromium (6.8 and 1.8 \
 barn at 4 Aa wavelength). At 1 Aa inelastic scattering is 0.66 barn of the \
-total 5.0 barn. Kropff Moreno et al. 1976 (at 20 C) are 3.4% higher than the \
-curve from 5 to 100 meV and 1 to 2% from 0.1 to 28 eV, and up to 36% higher \
+total 5.0 barn. Kropff Moreno et al. 1976 (at 20 C) are 3.0% higher than the \
+curve from 5 to 100 meV and 1 to 2% from 0.1 to 28 eV, and up to 34% higher \
 below 5 meV, rising towards their lowest energy (0.13 meV). Salama et al. \
 1973 agree within 1.2% from 5 to 100 meV and are 4.6% lower from 0.1 to 1 \
 eV. Li et al. 2024 (0.3 to 30 eV) and Koester et al. 1978 (1.26 and 5.19 eV) \

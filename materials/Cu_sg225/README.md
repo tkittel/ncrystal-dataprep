@@ -73,7 +73,7 @@ by default, five more and the 77K curve on request), single crystals of
 Harvey et al. 1982 against bragg=0, Cp and entropy of NIST-JANAF, msd
 against Butt et al. 1988. Palevsky 1955 below the Bragg cut-off at 100,
 300 and 1008K (EXFOR 11782005, three temperatures in one subentry, 0.98,
-0.99 and 0.92 of the file in triage) is left out for now.
+0.99 and 0.92 of the file in triage) is left out.
 
 ## Open issues
 

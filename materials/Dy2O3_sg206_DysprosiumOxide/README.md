@@ -16,8 +16,8 @@
   measured uij of Maslen et al. have the same signs and similar shapes.
 - **Upper limit of the phase** 2223K (C to B transition, Konings et al.
   2014) instead of 2681K (the melting point, 2680K).
-- Header rewritten in the current style, with notes on the absorption of
-  Dy (1/v, resonances) and the missing magnetic scattering.
+- Header rewritten in the style of docs/ncmat_style.md, with notes on the
+  absorption of Dy (1/v, resonances) and the missing magnetic scattering.
 - VDOS curves unchanged (phonondb agrees within 2% in mean energies).
   Cv agrees within 2.4% from 50 to 350K with the lattice part of Cp
   estimated by Justice et al. 1969 (phonondb 14% low at 25K). Dy msd at
@@ -163,7 +163,7 @@ Aa).
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`, mean energies Dy
+agree with the phonondb calculation retrieved in 2026 (`vdos.svg`, mean energies Dy
 17.83/18.12 meV, O 50.05/50.30 meV). msd at 293.15K: Dy 0.00384, O
 0.00530 Aa^2 (phonondb in NCrystal: 0.00354, 0.00521). Maslen et al.
 measured Ueq of 0.00315 (Dy, 8b and 24d weighted 1:3) and 0.00510 Aa^2
@@ -185,8 +185,8 @@ shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
 recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
 with the operations of Ia-3 from spglib: they agree with NCrystal to
-1e-11, while with the off-diagonal uij of O negated the largest relative
-deviation is 0.8 or more. The uij change Bragg cross sections by only
+1e-13, while with the off-diagonal uij of O negated the largest relative
+deviation is 0.097. The uij change Bragg cross sections by only
 0.04-0.06% on average (`uij.svg`), as the displacements are small and only
 moderately anisotropic. The measured uij of Maslen et al. (Table 2) have
 the same signs, 8b more elongated along [111] (U12/U11 0.21, phonondb

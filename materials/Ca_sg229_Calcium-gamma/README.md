@@ -88,7 +88,9 @@ polycrystal, analysed with a Born-von Karman model.
 
 ## Sources
 
-- COD 9011034, 9008530, 9012732 (CC0), mp-21 (CC BY 4.0).
+- COD 9011034, 9008530, 9012732 (CC0), mp-21 (CC BY 4.0). B. T.
+  Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419,
+  https://doi.org/10.1107/S0365110X59001268 (COD 9011034).
 - C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
   the group IIA elements", J. Phys. Chem. Ref. Data 22 (1993) 1,
   https://doi.org/10.1063/1.555935 (free reprint at

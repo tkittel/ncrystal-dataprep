@@ -1,7 +1,7 @@
 summary = """
 Copper in its fcc structure (Wyckoff 1963, COD 9008468, a=3.61496Aa), stable from 0 to 1358K. The site is cubic, so displacements are isotropic. The VDOS was digitised from Nicklow et al. (1967): a calculation from force constants fitted to phonons measured at 298K. Its mean squared displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 recommended by Butt et al. (1988). Against NIST-JANAF, less the electronic part, its heat capacity is 0.8% high at 100K, and the entropy implies phonon energies within 1.1% from 100 to 400K. Materials Project phonons (mp-30, DFT) give 0.0065Aa^2.
 
-Total cross sections of polycrystals agree within the spread of the measurements, between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off at 4.7meV, at 300 and 77K. Single crystals of Harvey et al. (1982) are 0 to 17% above the curve without Bragg diffraction, their powder 9% above at all energies.
+Total cross sections of polycrystals agree within the spread of the measurements, between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off at 4.7meV, at 300 and 77K. Single crystals of Harvey et al. (1982) are 0 to 17% above the curve without Bragg diffraction, their powder 9% above from 0.1 to 10eV.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,7 +13,7 @@ kind = "total_xs"
 title = "polycrystals"
 cfg = [""]
 extra_cfg = ["temp=77K"]
-comment = "Kropff et al. 1977, Havens et al. 1948 and Skoy et al. 2002 lie between 5% below and 3% above Cu_sg225.ncmat from 0.02 to 10 eV. Below the Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% above at all energies to 10 eV (where the cross section hardly depends on the phonons), likely a normalisation offset."
+comment = "Kropff et al. 1977, Havens et al. 1948 and Skoy et al. 2002 lie between 5% below and 3% above Cu_sg225.ncmat from 0.02 to 10 eV. Below the Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% above from 0.1 to 10 eV (where the cross section hardly depends on the phonons), likely a normalisation offset, and more at lower energies (11% from 0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
 xmin = 5e-6
 xmax = 10
 
@@ -56,7 +56,7 @@ extra = true
 kind = "total_xs"
 title = "single crystals"
 cfg = ["bragg=0"]
-comment = "Single crystals of Harvey et al. 1982, compared with a curve without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where the crystal reflects. Their powder (on request in the plot of polycrystals) is 9% above at all energies, which suggests a normalisation offset of the same kind."
+comment = "Single crystals of Harvey et al. 1982, compared with a curve without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where the crystal reflects. Their powder (on request in the plot of polycrystals) is 9% above from 0.1 to 10 eV, which suggests a normalisation offset of the same kind."
 xmin = 3e-3
 xmax = 2
 

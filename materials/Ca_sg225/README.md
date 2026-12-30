@@ -7,10 +7,10 @@
   al. 1993) instead of 5.576 Aa (Wyckoff 1963, COD 9008464, no
   temperature). Volume +0.67%, density from 1.5355 to 1.5253 g/cm3, Bragg
   edges 0.22% longer in wavelength ((111) from 6.4386 to 6.4529 Aa).
-- Header rewritten in the current style: name with phase and space group,
-  phase range (0 to 716K), cell source with its temperature, compatible
-  entries, VDOS reference with DOI and a summary of its validation, note
-  that the site is isotropic (no uij).
+- Header rewritten in the style of docs/ncmat_style.md: name with phase
+  and space group, phase range (0 to 716K), cell source with its
+  temperature, compatible entries, VDOS reference with DOI and a summary
+  of its validation, note that the site is isotropic (no uij).
 - VDOS curve unchanged (Stassis et al. 1983, from phonons measured at
   295K, msd at 293.15K 0.02542 Aa^2). The curve of the paper starts at 0,
   that of the file at 7.3 meV: the E^2 extension below has too many low
@@ -54,7 +54,9 @@ pure Ca). The VDOS reference had a DOI without address.
 
 ## Sources
 
-- COD 9011033, 9008464, 9012731 (CC0), mp-45 (CC BY 4.0).
+- COD 9011033, 9008464, 9012731 (CC0), mp-45 (CC BY 4.0). B. T.
+  Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419,
+  https://doi.org/10.1107/S0365110X59001268 (COD 9011033).
 - C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
   the group IIA elements", J. Phys. Chem. Ref. Data 22 (1993) 1,
   https://doi.org/10.1063/1.555935 (free reprint at
@@ -203,10 +205,10 @@ the B factors of Peng et al. 1996:
 
 Neither is a measurement: both come from the published VDOS of Stassis
 et al. (Sears and Shelley, ref. k), so their agreement with the file
-(+0.6% at 280K) is no independent check. Their f_-2=3.568 (with nu_m
-4.71 THz) is close to that of the file curve (3.597) and above that of
-the force constants (3.405), so they used the figure with a low energy
-part like the E^2 extension. The values of Peng et al. are proportional
+(which is 0.6 and 1.2% above them at 280K) is no independent check.
+Their f_-2=3.568 (with nu_m 4.71 THz) is close to that of the file
+curve (3.597) and above that of the force constants (3.405), so they
+used the figure with a low energy part like the E^2 extension. The values of Peng et al. are proportional
 to T (B/T constant within 0.2% from 85 to 280K): they leave out the zero
 point motion. With its energies scaled to the entropy, the msd of the
 proposed curve is 3.5% lower at 298K, 3.5% higher at 500K and 18% higher

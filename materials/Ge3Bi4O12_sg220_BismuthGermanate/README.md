@@ -52,8 +52,9 @@ Serebrennikova et al. 2026, with a calibrated diffractometer) and
 10.5193(1) Aa (their single crystal refinement at 300 K). The file is
 0.05% above them, so its density is 0.16% low: well below a quick fix.
 Other values: 10.513(5) and 10.495 Aa (Table 1 of Fischer and Waldner
-1982, neutron powder and an X-ray value they quote), 10.497(8) Aa (COD 1007142, Durif and Averbuch-Pouchot 1982) and 10.168 Aa
-at 7.3 GPa (COD 2017362). mp-23560 (PBE) has 10.506 Aa, the phonondb
+1982, neutron powder and an X-ray value they quote), 10.497(8) Aa (COD
+1007142, Durif and Averbuch-Pouchot 1982) and 10.168 Aa at 7.3 GPa (COD
+2017362). mp-23560 (PBE) has 10.506 Aa, the phonondb
 entry (PBEsol) 10.469 Aa.
 
 Header, against `docs/ncmat_style.md`:
@@ -96,8 +97,8 @@ stays as it is until the maintainer decides on the proposal.
   about 50 microns, multi-scan absorption correction, extinction refined,
   R1 0.011 to 0.015) at ten temperatures from 140 to 480 K, with uij of
   all sites. The values are read from the CIF files of the supplementary
-  data (CCDC 2388565 and 2428450 to 2428458, `input/serebrennikova2026_uij.csv`):
-  their Ueq agree with Table S2. Each refinement has its own choice of
+  data (CCDC 2388565 and 2428450 to 2428458,
+  `input/serebrennikova2026_uij.csv`): their Ueq agree with Table S2. Each refinement has its own choice of
   representative positions and origin: `plots.py` moves the uij to the
   positions of the data file with the operations of the space group (no
   inversion needed). Also the cell and the thermal expansion
@@ -200,8 +201,8 @@ temperature of the measured elastic constants. e1 is below the lowest
 optical mode at Gamma (5.9 meV) and above most of the acoustic branches.
 e2 was chosen with the heat capacity from 60 to 100 K: with e2 = 10 or
 12 meV (e1 = 5 or 6 meV) the heat capacity at 60 K stays 4.6 or 3.8%
-above the measured one, with 20 meV it is 0.6% above. So s comes from the elastic constants alone,
-e2 from the heat capacity, and the rise of the X-ray msd with temperature
+above the measured one, with 20 meV it is 0.6% above. So s comes from
+the elastic constants alone, e2 from the heat capacity, and the rise of the X-ray msd with temperature
 is an independent test. Variants (Cv/Cp - 1 at 60 K, rise of the msd from
 220 to 480 K over the measured one for Bi, Ge, O):
 

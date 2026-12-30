@@ -107,12 +107,13 @@ depend on the sample history, and real samples often hold some fcc
 cobalt, which no single-phase file describes.
 
 The site 2c (-6m2) allows U11 = U22 = 2 U12 and U33, with U13 = U23 = 0.
-No measured values were found. The potentials give U_c/U_plane of 1.04
-to 1.08 in their own cells (1.06 to 1.19 in the measured cell, anisotropy
-0.036 to 0.18, threshold 0.05). With the shape of MACE-OMAT-0 (relaxed
-cell) the Bragg cross section changes by 0.02% on average
-(`output/Co_sg194_uij.ncmat`), so the file has none. As the VDOS comes
-from fcc phonons, uij from one potential would also mix two sources.
+No measured values were found. The MACE and SevenNet-MF-ompa potentials
+give U_c/U_plane of 1.04 to 1.08 in their own cells (1.07 to 1.12 in the
+measured cell, anisotropy 0.036 to 0.117, threshold 0.05). With the shape
+of MACE-OMAT-0 (relaxed cell) the Bragg cross section changes by 0.02% on
+average (`output/Co_sg194_uij.ncmat`), so the file has none. As the VDOS
+comes from fcc phonons, uij from one potential would also mix two
+sources.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -201,8 +202,9 @@ MACE-OMAT-0 relaxed, Gamma-M 2837 (0.0%), 3490 (+19.4%), 6506 (+10.4%),
 Gamma-A 2904 (-0.6%), 6467 (+1.6%). SevenNet-MF-ompa (OMat24) relaxed,
 Gamma-M 2355 (-17.0%), 3305 (+13.1%), 5972 (+1.3%), Gamma-A 2470
 (-15.5%), 6639 (+4.3%). MACE-MPA-0 relaxed, Gamma-M 2971 (+4.7%), 3303
-(+13.0%), 6486 (+10.0%), Gamma-A 2952 (+1.0%), 6732 (+5.7%). All
-potentials put the upper TA along [100] 9 to 19% above the measured one.
+(+13.0%), 6486 (+10.0%), Gamma-A 2952 (+1.0%), 6732 (+5.7%). The
+MACE-OMAT-0, MACE-MPA-0 and SevenNet-MF-ompa potentials put the upper TA
+along [100] 9 to 19% above the measured one.
 
 Heat capacity and entropy against NIST-JANAF less gamma T (data files of
 `output/`, NCrystal, per mol): Cv/(Cp - gamma T) - 1 at 100, 200, 250 and

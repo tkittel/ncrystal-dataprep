@@ -1,8 +1,8 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Ca_sg225: the VDOS is too stiff above 500K (8% at 716K, msd 17% larger), noted in the header as for K and Rb. VDOS from measured force constants (Stassis 1983, or Heiroth 1986 at 293K) in `output/`: adopt which?",
-  "Ca_sg225: Abdel-Kawi 1972 (EXFOR 30467002), the only cross sections of Ca metal, are 17% below the model from 0.1 to 1 eV. Their fit matches the old Ca scattering cross section (2.83 b), NCrystal now uses 4.27 b.",
-  "Ca_sg225: above 500K the curve is too stiff (8% at 716K, msd 18% too low). As for K and Rb: keep (done, with a note in the header) or scale to the entropy at a chosen temperature?"
+  "Ca_sg225: the VDOS of the file is the curve of Stassis et al. 1983 from 7.3 meV, extended below as E^2 by NCrystal (msd at 293K 0.0254 Aa^2, heat capacity +26% at 10K). The VDOS calculated from their force constants starts at 0 (msd 0.0240 Aa^2, -5.6%, heat capacity +11% at 10K). The force constants of Heiroth et al. 1986 at 293K give the same msd and match the entropy at 298K (phonon energies -0.1%, against +1.8% for those of Stassis et al.), but put the longitudinal phonon at X at 5.04 THz, against 4.63 THz from the single crystal fit of Stassis et al. Keep the curve of the file, or adopt one of the two (both in `output/`)?",
+  "Ca_sg225: with the scattering length of Ca at 4.70 fm (NCrystal since December 2026), the only total cross sections of Ca metal, Abdel-Kawi et al. 1972 (EXFOR 30467002, purity and temperature not given), are 1.24 times the model from 0.1 to 1 eV and 1.59 times below 16 meV, which about 2.7 at.% hydrogen in the sample would explain (fitted from 0.1 to 0.8 eV). They are shown in the validation plot with a comment saying so: keep them there, or leave them out?",
+  "Ca_sg225: above 500K the VDOS is too stiff (at 716K the entropy implies phonon energies 8% lower, and an msd 17 to 18% larger than the curve gives). Keep it (done, with a note in the header) or scale it to the entropy at a chosen temperature?"
  ]
 }

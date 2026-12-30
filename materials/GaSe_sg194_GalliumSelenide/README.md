@@ -21,8 +21,8 @@ GaSe_sg194_GalliumSelenide.ncmat of NCrystal 4.4.6:
   so cross sections per volume 0.47% lower. Bragg edge (002) from 15.920
   to 15.995 Aa, (100) unchanged at 6.495 Aa.
 - **Effect** at 293.15K: Bragg cross sections 12% apart on average from
-  0.5 to 16.5 Aa (1.2% below 6 Aa). F^2 (barn) of (002) 1.07 to 0.55, (008)
-  2.94 to 0.87, (004) 9.76 to 12.77, (101) 0.93 to 0.33. The scattering
+  0.5 to 16.5 Aa (1.3% below 6 Aa). F^2 (barn) of (002) 1.07 to 0.55, (008)
+  2.94 to 0.84, (004) 9.76 to 12.59, (101) 0.93 to 0.33. The scattering
   cross section per atom changes by -3% at 6 Aa, -14% at 8 Aa and -18% at
   10 Aa (20K: -29% and -34% at 8 and 10 Aa), but absorption dominates at
   long wavelengths, so the total cross section per atom changes by less
@@ -81,8 +81,9 @@ paper of Tatarinova et al. is not held, so whether the swap is in the
 paper or in COD is not known.
 
 Other header points: "Gallium selinde" is misspelt, the phase range "from
-0 to 1230K" is a melting point of GaSe, not a range of the beta polytype, the phonondb address is the Kyoto one (moved to NIMS),
-and the OCLIMAX paper is given a third author (Kolesnikov), which it does
+0 to 1230K" is a melting point of GaSe, not a range of the beta
+polytype, the phonondb address is the Kyoto one (moved to NIMS), and the
+OCLIMAX paper is given a third author (Kolesnikov), which it does
 not have (Crossref).
 
 ## Sources
@@ -125,9 +126,9 @@ not have (Crossref).
   on p. 235), below 300K from their adiabatic calorimetry of 2004 (Russ.
   J. Phys. Chem. 78 (2004) 1539), above from DSC (3%). Cp and S taken
   from the text layer of the PDF with pdftotext and checked digit for
-  digit against the page image (all 55 rows agree): second differences of Cp smooth, H(298.15K)
-  from Cp within 0.03% of the table, Phi = S - H/T within 0.07% in every
-  row. They are in `scripts/plots.py`.
+  digit against the page image (all 55 rows agree): second differences
+  of Cp smooth, H(298.15K) from Cp within 0.03% of the table, Phi = S -
+  H/T within 0.07% in every row. They are in `scripts/plots.py`.
 - V. V. Korshunov et al. 1983 and S. A. Aldzhanov 1989 (held): heat
   capacities only in figures (in reduced units for Aldzhanov), not used
   as Tyurin et al. tabulate the same range.

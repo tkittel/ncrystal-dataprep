@@ -222,8 +222,9 @@ Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 \
 and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 \
 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the \
 fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% \
-above at all energies to 10 eV (where the cross section hardly depends on the \
-phonons), likely a normalisation offset."
+above from 0.1 to 10 eV (where the cross section hardly depends on the \
+phonons), likely a normalisation offset, and more at lower energies (11% from \
+0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
 xmin = 5e-6
 xmax = 10
 
@@ -238,7 +239,7 @@ comment = "Single crystals of Harvey et al. 1982, compared with a curve \
 without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 \
 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where \
 the crystal reflects. Their powder (on request in the plot of polycrystals) \
-is 9% above at all energies, which suggests a normalisation offset of the \
+is 9% above from 0.1 to 10 eV, which suggests a normalisation offset of the \
 same kind."
 xmin = 3e-3
 xmax = 2

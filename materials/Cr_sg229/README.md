@@ -27,7 +27,8 @@ The triage claims were checked and hold:
 - VDOS: it is Table 3 of the Cr chapter of Landolt-Boernstein III/13a
   (Schober and Dederichs 1981, pp. 39-43, doi 10.1007/10201666_13): the
   spectrum at 300K of the fourth neighbour Born-von Karman fit of Shaw and
-  Muhlestein, Phys. Rev. B 4 (1971) 969. The file takes the table from 2.5
+  Muhlestein, Phys. Rev. B 4 (1971) 969,
+  https://doi.org/10.1103/PhysRevB.4.969. The file takes the table from 2.5
   THz on, resampled linearly, and ends at 9.65 THz (the table ends at 9.7
   THz). The ratio of file to table is constant (2.759, normalisation).
 - msd at 293K: 0.00337 Aa^2 (B 0.266 Aa^2), +2.4% against Butt et al.
@@ -53,8 +54,10 @@ VDOS reference to the volume only.
   point 2135(5)K, gamma 1.42 mJ/(K^2 mol), Table 2 (Cp, S from 5 to
   298.15K) in `input/arblaster2025_table2.csv`.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
-  (1988) 396, Table 1 (B at 293K), and V. F. Sears and S. A. Shelley, Acta
-  Cryst. A47 (1991) 441, Tables 1 and 2, in `input/*.csv`.
+  (1988) 396, https://doi.org/10.1107/S0108767387011929, Table 1 (B at
+  293K), and V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970, Tables 1 and 2, in
+  `input/*.csv`.
 - NIST-JANAF Cr-002 (fetched, superseded by Arblaster 2025 below 298K).
 - EXFOR search (`ncdataprep exfor '24-CR-0' --emax 10`, EXFOR of
   2026-09-08): 9 subentries. Used: 30311002 (Kropff Moreno et al. 1976),
@@ -96,8 +99,8 @@ The harmonic Cv exceeds even the total Cp from 50 to 135K (most, 3.7%, at
 70K): the phonons are a few % stiffer there than at 300K.
 
 Total cross sections (median ratio data/file): Kropff Moreno et al. 1976
-(20 C) 1.034 at 5-100 meV, 1.017 at 0.1-1 eV, 1.013 at 1-10 eV, 1.09
-below 5 meV (up to 1.36 at 0.13 meV). Salama et al. 1973: 1.012 at 5-100
+(20 C) 1.030 at 5-100 meV, 1.017 at 0.1-1 eV, 1.012 at 1-10 eV, 1.08
+below 5 meV (up to 1.34 at 0.13 meV). Salama et al. 1973: 1.012 at 5-100
 meV, 0.954 at 0.1-1 eV. Li et al. 2024: 0.992 from 0.3 to 30 eV. Koester
 et al. 1978: 1.005 and 1.007 at 1.26 and 5.19 eV.
 
