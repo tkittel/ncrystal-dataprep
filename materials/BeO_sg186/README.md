@@ -239,8 +239,8 @@ extrapolation of Furukawa and Reilly.
   uncertainties of all candidates, and Sabine and Hogg 1969 0.00342(101)
   and 0.00671(114) Aa^2. The room temperature X-ray Ueq of Hazen and
   Finger scatter from 0.00562 to 0.00777 (Be) and 0.00326 to 0.00429 Aa^2
-  (O) between crystals, 26 to 47% (Be) and 1 to 28% (O) above all
-  candidates. From 543 to 1183 K (one crystal) the file is 3 to 15%
+  (O) between crystals, and all candidates are 25 to 47% (Be) and 0 to 28%
+  (O) below them. From 543 to 1183 K (one crystal) the file is 3 to 15%
   below the measured Be and 5 to 14% above the measured O, and the slopes
   of straight lines through the measured values, 9.5e-6 (Be) and 7.1e-6
   Aa^2/K (O), compare with 9.0e-6 and 7.6e-6 for the file, 9.1e-6 and

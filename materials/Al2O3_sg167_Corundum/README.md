@@ -214,7 +214,7 @@ Per element (Cv in J/(K mol atoms) of each element):
 
 The excess of the old curves is mostly from Al (40% above the proposed
 at 50K, O 9%). The msd says the same: Al of the old file is 38% above
-MUSY and 18% above Lewis, the proposed 21% and 4%. For O both candidates
+MUSY and 18% above Lewis, the proposed 22% and 3%. For O both candidates
 are within 2% of Lewis and 19 to 22% above MUSY. The two X-ray data sets
 differ by 15 to 20%, so the msd alone does not settle O.
 
@@ -223,7 +223,7 @@ Where the candidates differ by more than the measurement uncertainty:
 - Old file against proposed: at all temperatures from 10 to 400K, except
   near 25K where the curves cross (30K: 6% apart against about 3%, 100K:
   19% against 0.1%, 298K: 3.8% against 0.1%). From 500K on they differ
-  by 1% or less, and all fall below Cp (by 2 to 4.5% at 600 to 1000K),
+  by 1% or less, and all fall below Cp (by 1 to 4.5% at 600 to 1000K),
   which is where Cp - Cv matters: there the heat capacity does not
   decide.
 - phonondb against MP: nowhere. They agree within 1% from 10K on (MP
@@ -320,8 +320,8 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
   Cp), but its sound velocities are further from the elastic ones (up to
   8% off, phonondb 4%). The total cross section
   of Cantargi is 2.6% above the proposed curve at 0.03 to 0.1 eV and 2.1%
-  at 0.3 to 1 eV (errors 1.3% and 0.3%), where the old curve is within
-  2.5% and 0.4%. Below 30 meV the proposed curve is closer (see
+  at 0.3 to 1 eV (errors 1.3% and 0.3%), where the old curve is off by
+  -2.6% and 0.0%. Below 30 meV the proposed curve is closer (see
   Validation).
 
 Own DFPT (LDA, see Own calculation), extra file
@@ -542,7 +542,7 @@ to 11. Branches
 6 to 9 of Sigma'1 and 1, 4 to 6, 10 of Sigma'2 (11 to 16 THz) were not
 measured. `input/schober1993_tables5-11.csv` uses the names of Table 2.
 
-**Calculated.** phonopy 4.14.0 names representations only at Gamma, so
+**Calculated.** phonopy 4.15.1 names representations only at Gamma, so
 `labels.py` decomposes the characters of `run_irreps` at xi 0.01 to 0.49
 (steps of 0.01) with Table 2. Its characters of the glides carry the phase
 exp(-2 pi i q.t), removed by multiplying with exp(2 pi i q.t) (its option
@@ -575,7 +575,7 @@ and number (431 values):
 
 | | phonondb | MP |
 | --- | --- | --- |
-| above 8.5 THz, calculated/measured-1 (rms) | -2.3% (2.9%) | -2.9% (4.3%) |
+| above 8.5 THz, calculated/measured-1 (rms) | -2.3% (2.9%) | -2.3% (2.9%) |
 | largest mean difference of a branch | -0.95 THz (Lambda1 4) | -0.94 THz (Lambda1 4) |
 | values nearer another branch of the label, beyond the error (calculated times 1.025, 1.024: median measured/calculated) | 8 | 7 |
 

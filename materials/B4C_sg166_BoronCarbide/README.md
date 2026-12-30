@@ -62,7 +62,8 @@ at 298.15K and still 33% at 1000K.
   (101) near 9 Aa). A correction was published (J. Am. Chem. Soc. 67
   (1945) 2279), not read.
 - COD 2235962: O. Sologub, Y. Michiue and T. Mori, Acta Cryst. E68 (2012)
-  i67, B12.88C1.99 at 293K, with anisotropic displacements: compared.
+  i67, https://doi.org/10.1107/S1600536812033132, B12.88C1.99 at 293K,
+  with anisotropic displacements: compared.
 - A. Chakraborti et al., arXiv:2103.09040 (2021), Table III: cells of
   carbon-rich boron carbides synthesised at high pressure and measured at
   ambient conditions, a=5.596-5.600, c=12.079-12.114 Aa (17.4 to above
@@ -113,8 +114,8 @@ principal axis:
 The uij are written with the constraints of the site symmetry
 (U11=U22 and U23=-U13 on 18h, U11=U22=2U12 and U13=U23=0 on 6c and 3b).
 `compare.check_uij` (structure factors against a sum over the 45 atoms,
-spglib hall number 458, d>0.6 Aa, 1092 hkl) agrees to 2e-12. Negating the
-off-diagonal uij of B gives deviations of 16.
+spglib hall number 458, d>0.6 Aa, 1017 hkl) agrees to 1.2e-13. Negating
+the off-diagonal uij of B gives deviations of 2.5.
 
 ## Dynamics
 

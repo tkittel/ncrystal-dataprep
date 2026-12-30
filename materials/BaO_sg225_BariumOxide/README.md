@@ -211,7 +211,7 @@ sites are m-3m, so no uij.
 ![VDOS](results/plots/vdos.svg)
 
 The shell model has its O spectrum higher (mean energy 29.58 meV,
-against 27.3 to 27.8 meV for the calculations), with a sharp peak at 25.5
+against 27.3 to 28.0 meV for the calculations), with a sharp peak at 25.5
 meV from the flat transverse optical branches that the measurements show
 at 5 to 6.5 THz, and Ba slightly higher (12.34 meV against 11.5 to 11.8).
 

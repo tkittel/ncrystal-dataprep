@@ -28,7 +28,7 @@ NCMAT v8
 # calculated with Phonopy [1] for 293K, from the PBEsol phonon calculation of
 # mp-696746 in phonondb [2]. Only the shapes of the uij are used, the
 # magnitudes of the displacements follow from the VDOS curves. The curves
-# reproduce the measured entropy of B4C [3] within 2% from 100 to 1000K.
+# reproduce the measured entropy of B4C [3] within 3.5% from 100 to 1000K.
 #
 # Natural boron contains 20% B-10, a strong absorber: at thermal energies
 # the absorption cross section of this material is more than 100 times

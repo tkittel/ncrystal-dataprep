@@ -22,7 +22,7 @@ page) and, if the curves are kept, a header alone
   Minkiewicz (1970), with Born charges 0.7 meV. The heat capacity,
   displacements and cross sections of the two sets of curves differ
   little (Cv within 0.8% from 100 to 300 K, msd within 2%, cross
-  sections within 0.3%), the entropy at 15 K by 7%.
+  sections within 0.3%), the entropy at 15 K by 8%.
 - **Proposed VDOS** (`output/BaF2_sg225_BariumFluoride.ncmat`): curves
   made with phonopy from phonondb mp-1029 (PBEsol, with Born charges),
   with a header following docs/ncmat_style.md. Cv 0.3% below the Cp of
@@ -260,10 +260,11 @@ recommended values of Butt et al. (1993), and -3.5% and -3.8% from the
 neutron values of Cooper et al. (1968). Above 400 K the measured
 displacements grow faster than the harmonic ones (-14% for Ba and -22% for
 F at 879 K), from thermal expansion and anharmonicity (Cooper et al.
-discuss the anharmonic terms). All candidates, including the shell model
-fitted to the measured phonons, are 8 to 29% above the X-ray powder data
-of Srinivasan and Girirajan (78 to 298 K) for Ba (the measured values are
-7 to 22% smaller), and -3% to +11% from them for F. Their B(Ba) at 298 K (0.60 Aa^2) is 12% below that of Cooper et al.
+discuss the anharmonic terms). The proposed curves are 8 to 29% above
+the X-ray powder data of Srinivasan and Girirajan (78 to 298 K) for Ba
+(the measured values are 7 to 22% smaller), and -3% to +11% from them for
+F. All candidates, including the shell model fitted to the measured
+phonons, are 5 to 33% above them for Ba. Their B(Ba) at 298 K (0.60 Aa^2) is 12% below that of Cooper et al.
 at 293 K (0.68 Aa^2) in the same table, so the X-ray B(Ba) look too low.
 The Materials Project curves are 6.4% (Ba) and 4.4% (F) above the
 recommended values (+0.1% and -1.5% from Cooper et al. at 293 K), the shell

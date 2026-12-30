@@ -135,7 +135,7 @@ WRAP MEASURED
 """
 
 dyn_phonondb = """\
-WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the PBEsol
+WRAP The VDOS curves were calculated with Phonopy [PHONOPYDOI] from the PBEsol
 phonon calculation of mp-1342 in phonondb [PHONONDB] (with the
 non-analytic term), at its relaxed cell (a={apdb:.4f}Aa). It puts the
 transverse optical phonons at the zone centre at {to:.2f}THz
@@ -162,7 +162,7 @@ WRAP MEASURED
 """
 
 dyn_mp = """\
-WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
+WRAP The VDOS curves were calculated with Phonopy [PHONOPYDOI] from the force
 constants of mp-1342 of the Materials Project [MP] (pheasy), with the
 non-analytic term from its Born charges, at its relaxed cell
 (a={apdb:.4f}Aa). It puts the transverse optical phonons at the zone centre
@@ -178,6 +178,12 @@ references = {
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
  Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+    # The same with its DOI, for the candidates (the data file in results/
+    # keeps its reference as it is).
+    'PHONOPYDOI' : """\
+"First principles phonon calculations in materials science",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : """\
 phonondb of A. Togo, BaO (mp-1342):
 https://mdr.nims.go.jp/datasets/0ffa73a5-793e-4941-be48-cb69d52f141e""",

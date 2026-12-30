@@ -37,7 +37,7 @@
 - All harmonic candidates miss the strong anharmonicity of AgBr: the TO
   frequency falls 13% from 2 to 290K and the sound velocities 5 to 18%
   from 77 to 300K. The measured Cp exceeds every harmonic Cv by 5% at room
-  temperature and the measured entropy at 298K is 1.5 to 3.0 J/(K mol)
+  temperature and the measured entropy at 298K is 1.8 to 3.0 J/(K mol)
   above theirs.
 - No measured total cross sections of AgBr exist in EXFOR. The Br element
   data are 1.7% above liquid bromine on average from 3 meV to 0.3 eV
