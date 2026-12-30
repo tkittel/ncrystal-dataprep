@@ -9,3 +9,8 @@ their heat capacity is 1.3% above the measured one at room temperature.
 The phonons are slightly too soft: the heat capacity is 8 to 11% too
 high at 50 to 100K, and the mean energy of the measured neutron-weighted
 phonon spectrum (Loong 1999) is 4% above that of the curves.
+
+Materials Project mp-1143 is within 1% of these in heat capacity and
+displacements, with sound velocities up to 8% off (phonondb 4%). Our DFPT
+(LDA) has the heat capacity within 1.3%, but a single crystal cross
+section up to 8% low.

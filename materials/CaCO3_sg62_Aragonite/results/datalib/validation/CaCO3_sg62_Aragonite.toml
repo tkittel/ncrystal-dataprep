@@ -1,7 +1,7 @@
 summary = """
-Aragonite (CaCO3, orthorhombic), the form of calcium carbonate stable at high pressure. Under usual conditions it is metastable, and turns into calcite when heated above about 700K. The structure is that of Antao and Hassan (2009). The VDOS curves and the shapes of the anisotropic displacements come from the force constants of the Materials Project (mp-4626, PBE, 4 slightly imaginary modes left out).
+Aragonite (CaCO3, orthorhombic), the form of calcium carbonate stable at high pressure. Under usual conditions it is metastable, and turns into calcite when heated above about 700K. The structure is that of Antao and Hassan (2009). The VDOS curves and the shapes of the anisotropic displacements come from the force constants of the Materials Project (mp-4626, its 200 imaginary modes on a 15x17x11 mesh left out).
 
-The mean squared displacements at 293K are 24 to 26% above the Ueq of three refinements for Ca, and -11 to +29% from them for C and O. The entropy of Robie and Hemingway (1995) implies phonon energies 2.9% above those of the curves at 298.15K. There are too many modes below 5meV: the heat capacity is 49% above that of Staveley and Linford (1969) at 30K, and 9% at 70K. The phonondb calculation (PBEsol) gives 40% and 8%, but has 108 imaginary modes. Curves made with OCLIMAX from an earlier phonondb version give 63% at 30K, and displacements 1.4 to 1.6 times the measured ones.
+The mean squared displacements at 293K are 13 to 15% above the Ueq of three refinements for Ca, and -16 to +23% from them for C and O. The entropy of Robie and Hemingway (1995) implies phonon energies 2.3% above those of the curves at 298.15K. There are too many modes below 5meV: the heat capacity is 33% above that of Staveley and Linford (1969) at 30K, and 8% at 70K. The phonondb calculation (PBEsol, 108 imaginary modes) gives 40% and 8%. Curves made with OCLIMAX from an earlier phonondb version give 63% at 30K, and displacements 1.4 to 1.6 times the measured ones.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "CaCO3_sg62_Aragonite_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-4626 in phonondb, with 108 imaginary modes (left out, the lowest at -0.98 THz). Its harmonic heat capacity is +40%, +16%, +8% from the Cp of Staveley and Linford 1969 at 30, 50 and 70 K (CaCO3_sg62_Aragonite.ncmat: +49%, +18%, +9%), and the entropy of Robie and Hemingway 1995 at 298.15 K implies phonon energies 2.5% above its own (CaCO3_sg62_Aragonite.ncmat: 2.9%). Its mean squared displacements at 293 K are 0.0095 (Ca), 0.0087 (C), 0.0138 (O) Aa^2, against 0.0105, 0.0090, 0.0137 of CaCO3_sg62_Aragonite.ncmat."
+reason = "VDOS from the PBEsol phonon calculation of mp-4626 in phonondb, with 108 imaginary modes (left out, the lowest at -0.98 THz). Its harmonic heat capacity is +40%, +16%, +8% from the Cp of Staveley and Linford 1969 at 30, 50 and 70 K (CaCO3_sg62_Aragonite.ncmat: +33%, +14%, +8%), and the entropy of Robie and Hemingway 1995 at 298.15 K implies phonon energies 2.5% above its own (CaCO3_sg62_Aragonite.ncmat: 2.3%). Its mean squared displacements at 293 K are 0.0095 (Ca), 0.0087 (C), 0.0138 (O) Aa^2, against 0.0096, 0.0086, 0.0133 of CaCO3_sg62_Aragonite.ncmat."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Staveley and Linford 1969 (adiabatic calorimetry on natural aragonite, smoothed values from 30 to 290 K) and Robie and Hemingway 1995 (an evaluation of calorimetric data, from 298.15 K). The harmonic Cv of CaCO3_sg62_Aragonite.ncmat is +49%, +18%, +9% from Cp at 30, 50 and 70 K, and +5.3% and +0.8% at 100 and 200 K, that of phonondb +40%, +16%, +8% and +5.1%, +0.6%: both have too many modes below about 5 meV. At 298.15 K Cp exceeds the harmonic Cv by 1.6% (CaCO3_sg62_Aragonite.ncmat) and 1.8% (phonondb), by thermal expansion and anharmonicity, more than the two differ, so the plot ends at 300 K."
+comment = "Staveley and Linford 1969 (adiabatic calorimetry on natural aragonite, smoothed values from 30 to 290 K) and Robie and Hemingway 1995 (an evaluation of calorimetric data, from 298.15 K). The harmonic Cv of CaCO3_sg62_Aragonite.ncmat is +33%, +14%, +8% from Cp at 30, 50 and 70 K, and +5.0% and +0.7% at 100 and 200 K, that of phonondb +40%, +16%, +8% and +5.1%, +0.6%: both have too many modes below about 5 meV. At 298.15 K Cp exceeds the harmonic Cv by 1.7% (CaCO3_sg62_Aragonite.ncmat) and 1.8% (phonondb), by thermal expansion and anharmonicity, more than the two differ, so the plot ends at 300 K."
 xmin = 5
 xmax = 300
 
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Staveley and Linford 1969 up to 290 K and Robie and Hemingway 1995 from 298.15 to 1000 K (aragonite is metastable, and turns into calcite above about 700 K). The entropy of CaCO3_sg62_Aragonite.ncmat is 73% above the measured one at 30 K and 14% at 100 K, that of phonondb 57% and 12%, as they have too many modes below about 5 meV. The entropy implies phonon energies 2.9% above those of CaCO3_sg62_Aragonite.ncmat at 298.15 K and 0.1% at 1000 K (phonondb 2.5% and -0.3%)."
+comment = "Staveley and Linford 1969 up to 290 K and Robie and Hemingway 1995 from 298.15 to 1000 K (aragonite is metastable, and turns into calcite above about 700 K). The entropy of CaCO3_sg62_Aragonite.ncmat is 46% above the measured one at 30 K and 11% at 100 K, that of phonondb 57% and 12%, as they have too many modes below about 5 meV. The entropy implies phonon energies 2.3% above those of CaCO3_sg62_Aragonite.ncmat at 298.15 K and 0.5% at 1000 K (phonondb 2.5% and -0.3%)."
 xmin = 5
 xmax = 1000
 
@@ -55,7 +55,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Ueq of Ca, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0083, 0.0085, 0.0083 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0105 Aa^2 at 293 K (+26%, +24%, +26%), phonondb 0.0095 Aa^2 (+14%, +13%, +14%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
+comment = "Ueq of Ca, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0083, 0.0085, 0.0083 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0096 Aa^2 at 293 K (+15%, +13%, +15%), phonondb 0.0095 Aa^2 (+14%, +13%, +14%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
 xmin = 5
 xmax = 1000
 
@@ -75,7 +75,7 @@ element = "Ca"
 kind = "msd"
 title = "displacements of C"
 cfg = [""]
-comment = "Ueq of C, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0077, 0.0102, 0.0070 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0090 Aa^2 at 293 K (+17%, -11%, +29%), phonondb 0.0087 Aa^2 (+14%, -14%, +25%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
+comment = "Ueq of C, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0077, 0.0102, 0.0070 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0086 Aa^2 at 293 K (+12%, -16%, +23%), phonondb 0.0087 Aa^2 (+14%, -14%, +25%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
 xmin = 5
 xmax = 1000
 
@@ -95,7 +95,7 @@ element = "C"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O, averaged over its sites by multiplicity (4c and 8d), from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0119, 0.0154, 0.0113 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0137 Aa^2 at 293 K (+16%, -11%, +21%), phonondb 0.0138 Aa^2 (+16%, -10%, +22%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
+comment = "Ueq of O, averaged over its sites by multiplicity (4c and 8d), from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0119, 0.0154, 0.0113 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0133 Aa^2 at 293 K (+12%, -14%, +17%), phonondb 0.0138 Aa^2 (+16%, -10%, +22%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are."
 xmin = 5
 xmax = 1000
 

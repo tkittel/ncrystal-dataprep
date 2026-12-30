@@ -99,9 +99,10 @@ Review findings, checked:
 - COD 9007531: W. H. Baur, A. A. Khan, Acta Cryst. B 27, 2133 (1971).
 - COD 1534781: H. Seki, N. Ishizawa et al., J. Ceram. Assoc. Japan 92, 219
   (1984), https://doi.org/10.2109/jcersj1950.92.1064_219.
-- mp-2657 (CC BY 4.0): CIF, and force constants (pheasy, PBE, 12-atom
-  cell): 748 imaginary modes (lowest -1.48 THz, at X and Z), so only
-  compared.
+- mp-2657 (CC BY 4.0): CIF, force constants (pheasy, supercell of 54
+  cells), and the Born effective charges and dielectric tensor of the same
+  calculation: 96 imaginary modes on a 17x17x27 mesh (lowest -0.65 THz,
+  near (1/4,1/4,1/4)), so only compared.
 - phonondb mp-2657 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388.
   Mesh 17x17x27, 8 slightly imaginary modes (lowest -0.25 THz), stable on
@@ -207,7 +208,7 @@ negated the deviation is 9.2.
 Six candidates: the old file (phonondb 2018 and OCLIMAX), the proposed
 file (own DFPT, LDA, see Own calculation), phonondb (mp-2657, PBEsol)
 with the TA energies scaled by 1.50 ("x1.5") and unscaled, the Materials
-Project (mp-2657, PBE, many imaginary modes, compared only) and MD at
+Project (mp-2657, with imaginary modes, compared only) and MD at
 300K with MACE-MP-0b3 (effective harmonic). Deviations from the
 measurements, in the order of their weight in simulations:
 
@@ -246,7 +247,8 @@ No candidate agrees with all measurements within their uncertainties:
   2.9 b per Ti): the x1.5 file (fitted) and the MD are within the spread
   of the measurements at room temperature (Howard, Swope, Seki: 0.0061 to
   0.0066 Aa^2). The proposed file is 12 to 21% above them and 24 to 31%
-  above Seki from 520 to 1280K, phonondb and MP 2 to 3 times. These
+  above Seki from 520 to 1280K, phonondb about twice, and the Materials
+  Project (phonopy, 0.0244 Aa^2 at 293K) 3.7 to 4 times. These
   displacements are set by the TA modes: scaling them by 1.5 halves the
   Ti msd of phonondb (0.0119 to 0.0060 Aa^2) but lowers that of O by
   only 14%. Burdett's 15K value is below the zero-point msd of all of
@@ -284,7 +286,7 @@ depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
 64x64x99, and 0.0125 and still rising at 0.05 THz). O converges at
 0.0052-0.0053 Aa^2. The DFPT has no imaginary modes.
 
-(MP: phonopy msd of the force constants, with many imaginary modes.)
+(MP: phonopy msd of the force constants, imaginary modes left out.)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -443,9 +445,9 @@ from which `produce.py` writes the proposed file.
   (vc-relax), chosen by the softest TA energy, at (1/2,1/2,1/4), measured
   at 9.14 meV at 20K (Wehinger et al. 2016). By DFPT at that wave vector:
   LDA 7.78 meV, PBEsol 2.80 meV, so LDA. PBE is not tried: it is softer
-  than PBEsol, and PBE and PW91 make rutile unstable (Wehinger et al.,
-  Materials Project: 748 imaginary modes). Relaxed LDA cell: a = 4.5510,
-  c = 2.9202 Aa, O at x = 0.3039 (measured at 15K: 4.5867, 2.9541 Aa,
+  than PBEsol, and PBE and PW91 make rutile unstable (Wehinger et al.).
+  Relaxed LDA cell: a = 4.5510, c = 2.9202 Aa, O at x = 0.3039 (measured
+  at 15K: 4.5867, 2.9541 Aa,
   Burdett et al., volume 2.7% smaller, as usual for LDA). PBEsol: 4.5917,
   2.9399 Aa.
 - Convergence of the soft mode at (1/2,1/2,1/4) (LDA): 65/520 Ry changes
@@ -500,19 +502,19 @@ of their Fig. 2(b):
 | --- | --- | --- |
 | measured, Ei=75meV / 30meV | 14.2 / 13.3 (flat top 13-14) | 26.6, 37, 50 |
 | old file | 9.2 | 24.5, 35.5, 46.5 |
-| phonondb, MP (unscaled) | 10.4, 9.6 | about the same as the old file |
+| phonondb, MP (unscaled) | 10.4, 9.9 | about the same as the old file |
 | proposed (own DFPT) | 12.0 / 12.1 | 25.1, 35.8, 48.4 |
 | x1.5 | 17.1 | 28, 37, 46.5 |
 | AIMD at 300K (Lan) | 15.5 | |
 | MD at 300K (MACE-MP-0b3), effective harmonic | 13.2 | 23.7, 34.4, 47.2 |
 
-The PBEsol and PBE calculations put the TA band 4-5 meV too low, and most
+phonondb and the Materials Project put the TA band 4 meV too low, and most
 other features 2-4 meV too low. The DFPT (LDA) puts the TA band 2 meV
 low and the next three peaks 1.2 to 1.6 meV low. The x1.5 curves put the
 TA band 3 meV too high. Below 26 meV the x1.5 curves are closest to the
 measurement (area of the absolute difference 0.40, DFPT 0.52, the other
-harmonic ones 0.68-0.74), while over 0-65 meV the harmonic ones are
-about equally far (0.28-0.31). The anharmonic MD
+harmonic ones 0.68-0.73), while over 0-65 meV the harmonic ones are
+about equally far (0.28-0.32). The anharmonic MD
 curves (above) put the TA band 1 meV low, are closest over 0-65 meV (0.26,
 0.20 from the velocities) but not below 26 meV (0.49, 0.45). The AIMD of
 Lan et al. puts it 1.5 meV high. The digitised curves are reproducible to 0.1 meV (one pixel)

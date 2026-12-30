@@ -23,7 +23,7 @@
 
 
 # Phonons of aragonite from phonondb (mp-4626, PBEsol) and from the force
-# constants of the Materials Project (mp-4626, VASP and pheasy, PBE): VDOS
+# constants of the Materials Project (mp-4626, VASP and pheasy): VDOS
 # per element and per principal axis of the displacements of each site, and
 # the displacements (uij) at 293K, in the setting of Antao and Hassan (2009,
 # Pmcn).
@@ -63,14 +63,19 @@ def main():
             ( 'mp', phonons.load_mp( inp / 'mp-4626_force_constants.json.xz' ),
               'CaCO3 from the force constants of mp-4626 (Materials Project, '
               'pheasy)' ) ):
+        if key == 'mp':
+            # Symmetrised, so that the uij obey the site symmetry exactly on
+            # the dense mesh below (they deviate by up to 1.5e-4 Aa^2).
+            ph.symmetrize_force_constants_by_space_group()
         rot, shift = phonons.match_setting( ph, info() )
         r = phonons.analyse( ph, temperature = 293.0, sites = sites,
                              rotation = rot, shift = shift )
         if key == 'mp':
-            # The lowest TA branch is imaginary near Gamma along a* and c*
-            # (to -0.17 THz), so the msd and uij of phonopy need a denser
-            # mesh (on 15x17x11 the Ca U33 is 28% too large). The element
-            # curves are kept from the default mesh.
+            # The lowest branch is imaginary at 7% of the wave vectors,
+            # along a* and b* (to -1.9 THz), so the msd and uij of phonopy
+            # depend on the mesh: on 15x17x11 the principal values are up to
+            # 12% below those of 43x49x31, on 57x65x41 within 5% of them.
+            # The element curves are kept from the default mesh.
             d = phonons.analyse( ph, temperature = 293.0, sites = sites,
                                  rotation = rot, shift = shift,
                                  length = 240.0 )

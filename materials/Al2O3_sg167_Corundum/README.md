@@ -41,7 +41,7 @@
 | COD 2300448 (powder, 298K) | 4.7582 12.99 | 254.69 | 3.989 | 1.854-1.972 | 0.35% |
 | COD 9007634 (Ishizawa 1980, 300K) | 4.754 12.99 | 254.25 | 3.996 | 1.852-1.972 | 0.33% |
 | COD 9008081 (Wyckoff) | 4.7589 12.991 | 254.79 | 3.987 | 1.856-1.969 | 0.44% |
-| mp-1143 (relaxed, PBE) | 4.805 13.116 | 262.26 | 3.874 | 1.873-1.989 | 3.6% |
+| mp-1143 (relaxed) | 4.805 13.116 | 262.26 | 3.874 | 1.873-1.989 | 3.6% |
 
 All refinements at room temperature agree within 0.15% in a and c, so the
 structure is kept. The old file listed Al at 0,0,0.14782 and O at
@@ -79,8 +79,9 @@ Triage claims, checked:
   (Rietveld), 2300375 (O tensor not positive definite): structure
   comparison only. 9007634 has odd uij (O U11 = U22, Al U33 0.0019
   against U11 0.0051) and is not used for uij.
-- mp-1143 (CC BY 4.0): CIF, and force constants (pheasy, PBE, 3x3x3
-  supercell of the rhombohedral cell, 270 atoms).
+- mp-1143 (CC BY 4.0): CIF, force constants (pheasy, 3x3x3 supercell of
+  the rhombohedral cell, 270 atoms), and the Born effective charges and
+  dielectric tensor of the same calculation.
 - phonondb mp-1143 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/085cd23e-52cd-43fa-8d44-27371dcc82d5.
   2x2x1 supercell of the hexagonal cell (120 atoms). Mesh 21x21x21, no
@@ -170,7 +171,7 @@ U23 negated the deviation is 2.1.
 | Kirfel 1990 MULSF (data of Lewis 1982) | 0.00265 (0.064) | 0.00313 (0.505) |
 | Lewis 1982 f2 | 0.00285 (0.060) | 0.00343 (0.553) |
 | phonondb, phonopy at 293K | 0.00289 (0.066) | 0.00333 (0.392) |
-| MP, phonopy at 293K | 0.00285 (0.070) | 0.00330 (0.399) |
+| MP, phonopy at 293K | 0.00289 (0.059) | 0.00332 (0.392) |
 
 Al is nearly isotropic in all: 0.06 to 0.07, just above the threshold,
 except MUSY and IAMLSF (0.015, a refit of the Lewis data). The threshold
@@ -182,18 +183,18 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 
 | | old file | proposed (phonondb) | MP | own DFPT | measured |
 | --- | --- | --- | --- | --- | --- |
-| msd Al at 295K [Aa^2] | 0.00336 | 0.00296 | 0.00292 | 0.00283 | 0.00243 (MUSY), 0.00285 (Lewis, 293K), 0.00327 (Ishizawa, 296K) |
-| msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00336 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
-| msd/Ishizawa-1 at 873, 1173K, Al and O | +3, +3%, -8, -7% | -11, -11%, -11, -10% | -12, -13%, -12, -11% | -15, -16%, -15, -14% | |
+| msd Al at 295K [Aa^2] | 0.00336 | 0.00296 | 0.00296 | 0.00283 | 0.00243 (MUSY), 0.00285 (Lewis, 293K), 0.00327 (Ishizawa, 296K) |
+| msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00339 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
+| msd/Ishizawa-1 at 873, 1173K, Al and O | +3, +3%, -8, -7% | -11, -11%, -11, -10% | -11, -11%, -11, -10% | -15, -16%, -15, -14% | |
 | mean energy Al, O [meV] | 49.8, 62.6 | 53.1, 65.5 | 53.2, 65.5 | 54.7, 67.4 | |
-| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | -11, -7, -1% | -0.5, +1.1, +1.1% | accuracy 10% at 10K |
-| Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +8.6, +8.1% | +1.3, +0.3% | 1%, 0.1% |
-| Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.4, +1.2% | -0.7, -1.1% | 0.1% |
-| S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +4.7, +8.9, +3.9% | +2.3, +1.0, -0.5% | |
+| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | +3, +6, +8% | -0.5, +1.1, +1.1% | accuracy 10% at 10K |
+| Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +11, +8.0% | +1.3, +0.3% | 1%, 0.1% |
+| Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.3, +1.1% | -0.7, -1.1% | 0.1% |
+| S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +11, +9.7, +3.9% | +2.3, +1.0, -0.5% | |
 | S/S(Furukawa)-1 at 1000, 1200K | +3.6, +2.6% | -0.1, -0.6% | -0.2, -0.7% | -2.1, -2.4% | |
-| neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.3%, 48% | -4.0%, 35% | -4.0%, 35% | -1.1%, 16% | 66.8 meV |
-| acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.070(14) (2.4) | 1.033(13) (0.14) | Schober, 20K, 21 values |
-| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.9% (4.3%) | +0.3% (1.3%) | 364 values |
+| neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.3%, 48% | -4.0%, 35% | -3.8%, 34% | -1.1%, 16% | 66.8 meV |
+| acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.054(13) (0.3) | 1.033(13) (0.14) | Schober, 20K, 21 values |
+| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.3% (2.9%) | +0.3% (1.3%) | 364 values |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -223,8 +224,8 @@ Where the candidates differ by more than the measurement uncertainty:
   by 1% or less, and all fall below Cp (by 2 to 4.5% at 600 to 1000K),
   which is where Cp - Cv matters: there the heat capacity does not
   decide.
-- phonondb against MP: only from 15 to 40K (30K: +8.6% against -1.1%,
-  accuracy about 3%). From 60K on they agree within 1%.
+- phonondb against MP: nowhere. They agree within 1% from 10K on (MP
+  0.5 to 0.8% lower at 10 to 30K, where the accuracy is 3 to 10%).
 
 ![Thermodynamics against NIST-JANAF](results/plots/thermo.svg)
 
@@ -265,9 +266,9 @@ Ishizawa's printed U12 and U13 obey U12 = U22/2 and U13 = U23/2 within
 U23: MUSY +19% for all (same shape), Lewis -4, 0, +1, -17%, Ishizawa
 (296K) -12, -10, -14, +13%. Against Ishizawa the diagonal components stay
 8 to 14% low at 873 and 1173K: no sign of anharmonic growth of any
-component. Own DFPT is 4 to 5% below phonondb, MP 1%. The measured shapes
-agree on U33 being largest (12 to 20% above U11), less on U23 (25%, 29%
-and 20% of U11 in MUSY, Lewis and Ishizawa).
+component. Own DFPT is 4 to 5% below phonondb, MP within 1%. The
+measured shapes agree on U33 being largest (12 to 20% above U11), less on
+U23 (25%, 29% and 20% of U11 in MUSY, Lewis and Ishizawa).
 
 ![Neutron-weighted phonon spectrum](results/plots/loong.svg)
 
@@ -277,7 +278,7 @@ the bound scattering cross section over the mass of each element (no
 Debye-Waller factor, which the paper does not mention), broadened by a
 Gaussian of 4 meV FWHM and scaled to the area of the data from 13 to 119
 meV. The resolution is not given: with 2 to 8 meV the rms differences
-change but keep their order (own DFPT 14 to 26%, phonondb and MP 25 to
+change but keep their order (own DFPT 14 to 26%, phonondb and MP 24 to
 46%). The two peaks near 49 and 95 meV are at higher energies than in
 phonondb and MP (about 45 and 90 meV), and match the own DFPT within
 about 2 meV. The data are in arbitrary units without a published scale,
@@ -288,16 +289,16 @@ so only shape and energies count.
 (The dispersion plot for ncrystal-datalib, see Validation, plus the own
 DFPT, which is shown only here.)
 
-Against the dispersion measured at 20K, phonondb is better than MP:
-the longitudinal acoustic branch of MP along Gamma-Z is 20 to 30% too
-soft at xi up to 0.2 (visible in the plot), its acoustic branches do not
-scale as one (chi^2/n 2.4 against 0.3) and its optical modes scatter
-more (rms 3.0% against 1.9%). MP has no non-analytic term (no Born
-charges), so its highest longitudinal optical modes near Gamma are 4 to 5
-THz below the measured ones. Both are 5 to 7% too soft in the acoustic
-branches, which fits their Cv being 8 to 11% above Cp at 30 to 100K.
-Why MP's Cv is lower than phonondb's at 10 to 30K is not clear from the
-measured branches.
+Against the dispersion measured at 20K, phonondb and MP do equally well:
+optical modes -0.9% and -0.8% against the nearest calculated mode (rms
+1.9% and 2.0%), -2.3% (rms 2.9%) in both by representation and branch,
+and acoustic branches 5.4(13)% soft in both (chi^2/n 0.3), which fits
+their Cv being 8 to 11% above Cp at 30 to 100K. All branches of MP are
+within 0.5 THz of those of phonondb, the longitudinal optical modes near
+Gamma included (both with the non-analytic term from Born charges). They
+differ in the sound velocities near Gamma (see Validation): phonondb -4.4
+to +2.8% off the elastic ones, MP -8.4 to +3.3% (its quasi-transverse
+wave along Gamma-D 8% slow, the transverse one along Gamma-Z 3% fast).
 
 Scaling the phonondb energies below 30 meV by 1.03 to 1.06 fixes Cv at
 or below 50K, but leaves +4 to +7% at 80 to 100K and +1% at 298K. It is
@@ -312,8 +313,10 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
   0.00243 and 0.00285 measured (old 0.00336). O 0.00340 against 0.00285
   and 0.00343 (old 0.00349, no real difference). Entropy implies phonon
   energies 1.7% higher (old 5.4%).
-- Against: still too soft (Cv +11% at 50K, +1.3% at 298K). At 20 to 30K
-  MP's Cv is closer, but its dispersion is worse. The total cross section
+- Against: still too soft (Cv +11% at 50K, +1.3% at 298K). At 10 to 30K
+  MP's Cv is 0.5 to 0.8% lower (closer, but well within the accuracy of
+  Cp), but its sound velocities are further from the elastic ones (up to
+  8% off, phonondb 4%). The total cross section
   of Cantargi is 2.6% above the proposed curve at 0.03 to 0.1 eV and 2.1%
   at 0.3 to 1 eV (errors 1.3% and 0.3%), where the old curve is within
   2.5% and 0.4%. Below 30 meV the proposed curve is closer (see
@@ -351,7 +354,7 @@ The phonons of `output/Al2O3_sg167_Corundum_dfpt.ncmat` come from
 - Code: Quantum ESPRESSO 7.6 (pw.x, ph.x, q2r.x, ld1.x, conda-forge build,
   versions in `output/tools_dft.lock`), and phonopy for the analysis.
 - Functional: LDA (Perdew-Zunger), chosen as it is stiffer than PBEsol
-  (phonondb) and PBE (Materials Project).
+  (phonondb).
 - Pseudopotentials: scalar relativistic norm-conserving
   (Troullier-Martins), generated by the script with ld1.x of the same QE
   from the inputs in it, for the same functional. Al: 3s, 3p projectors,
@@ -397,7 +400,7 @@ Measured over calculated (bragg=0, 293K, median per range):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cantargi 31743002, old | 0.926 | 0.904 | 0.940 | 0.974 | 0.965 | 1.000 | 1.00 |
 | Cantargi, proposed | 0.948 | 0.928 | 0.960 | 1.026 | 0.999 | 1.021 | 1.01 |
-| Cantargi, MP | 0.949 | 0.932 | 0.969 | 1.042 | 1.009 | 1.024 | 1.01 |
+| Cantargi, MP | 0.948 | 0.929 | 0.961 | 1.028 | 1.000 | 1.022 | 1.01 |
 | Cantargi, own DFPT | 0.961 | 0.947 | 0.985 | 1.081 | 1.044 | 1.037 | 1.01 |
 | Cantargi, typical error | 3.9% | 2.6% | 2.0% | 1.3% | 0.5% | 0.3% | 0.3% |
 | Harvey 13761006, old | 1.04 | 0.96 | 1.00 | 1.02 | 1.07 | 1.10 | 1.04 |
@@ -460,11 +463,11 @@ divide_by 5):
   label (see "Branch labels"). The calculated branches are at steps of 0.01 in xi, followed through
   crossings by eigenvector overlap (phonopy's band connection): the
   largest second difference along a branch is 0.09 THz (phonondb) and
-  0.15 THz (MP, at an avoided crossing near 19 THz), against 0.22 and 0.28
-  THz when frequencies are sorted instead. Checked by eye, then drawn as
+  0.08 THz (MP), against 0.22 and 0.28 THz when frequencies are sorted
+  instead. Checked by eye, then drawn as
   lines. The acoustic points at xi 0.05 and 0.1 are kept, with a note on
-  the wave vector resolution in their origin. This is the plot that shows
-  the evidence for phonondb against MP.
+  the wave vector resolution in their origin. phonondb and MP are within
+  0.5 THz of each other in all branches, so the plot shows them alike.
 - dispersion, sound velocities (`tefft1966_al2o3_sound`, lines from the
   zone centre, `direction_vectors` at xi 1 in hexagonal indices: Gamma-Z
   0,0,3, Gamma-A -1,1,1, Gamma-D 1,-1,2): from
@@ -485,14 +488,14 @@ divide_by 5):
 
   | Direction, wave | Tefft | phonondb | MP | own DFPT |
   | --- | --- | --- | --- | --- |
-  | Gamma-Z LA (Lambda1) | 11186(16) | -2.9% | -27.6% | -0.1% |
-  | Gamma-Z TA (Lambda3) | 6078(4) | -1.0% | -1.0% | +4.0% |
-  | Gamma-A qTA (Sigma1) | 6157(4) | -3.7% | +9.7% | -0.4% |
-  | Gamma-A TA (Sigma2) | 6158(7) | +2.8% | +14.2% | +0.9% |
-  | Gamma-A qLA (Sigma1) | 11274(18) | -3.1% | +3.5% | -0.7% |
-  | Gamma-D TA (Sigma'2) | 6762(9) | -0.7% | +8.0% | -0.8% |
-  | Gamma-D qTA (Sigma'1) | 6953(7) | -4.4% | -1.4% | -3.4% |
-  | Gamma-D qLA (Sigma'1) | 10393(21) | -1.9% | +1.1% | +1.4% |
+  | Gamma-Z LA (Lambda1) | 11186(16) | -2.9% | -3.2% | -0.1% |
+  | Gamma-Z TA (Lambda3) | 6078(4) | -1.0% | +3.3% | +4.0% |
+  | Gamma-A qTA (Sigma1) | 6157(4) | -3.7% | -0.5% | -0.4% |
+  | Gamma-A TA (Sigma2) | 6158(7) | +2.8% | +0.8% | +0.9% |
+  | Gamma-A qLA (Sigma1) | 11274(18) | -3.1% | -2.1% | -0.7% |
+  | Gamma-D TA (Sigma'2) | 6762(9) | -0.7% | -2.9% | -0.8% |
+  | Gamma-D qTA (Sigma'1) | 6953(7) | -4.4% | -8.4% | -3.4% |
+  | Gamma-D qLA (Sigma'1) | 10393(21) | -1.9% | +2.4% | +1.4% |
 - `[[datafile]]` extra: the own DFPT file (`Al2O3_sg167_Corundum_dfpt.ncmat`)
   and the Materials Project file (`Al2O3_sg167_Corundum_mp.ncmat`). The
   dispersion plot shows only published calculations, so the branches of
@@ -542,7 +545,9 @@ measured. `input/schober1993_tables5-11.csv` uses the names of Table 2.
 (steps of 0.01) with Table 2. Its characters of the glides carry the phase
 exp(-2 pi i q.t), removed by multiplying with exp(2 pi i q.t) (its option
 `is_little_cogroup` gives +-exp(2 pi i q.t), not real). Then all characters
-are integers within 3e-8, in both candidates. Mapping:
+are integers within 3e-8 (phonondb) and 1.5e-5 (MP, whose force constants
+split degenerate modes by up to 7e-5 THz: modes within 1e-4 THz count as
+degenerate there, 1e-5 THz for phonondb). Mapping:
 
 | Schober | Point group of q, name, characters | From Gamma (phonopy) | Lowest modes at xi 0.01 (phonondb) |
 | --- | --- | --- | --- |
@@ -569,8 +574,8 @@ and number (431 values):
 | | phonondb | MP |
 | --- | --- | --- |
 | above 8.5 THz, calculated/measured-1 (rms) | -2.3% (2.9%) | -2.9% (4.3%) |
-| largest mean difference of a branch | -0.95 THz (Lambda1 4) | -2.55 THz (Lambda1 5) |
-| values nearer another branch of the label, beyond the error (calculated times 1.025, 1.026: median measured/calculated) | 8 | 15 |
+| largest mean difference of a branch | -0.95 THz (Lambda1 4) | -0.94 THz (Lambda1 4) |
+| values nearer another branch of the label, beyond the error (calculated times 1.025, 1.024: median measured/calculated) | 8 | 7 |
 
 Of the 8
 values of phonondb, 4 are branch 11 of Sigma1, Sigma2, Sigma'1, Sigma'2 at
@@ -580,42 +585,35 @@ calculated branches of the label lie within about 0.5 THz (Sigma1 4 at xi
 0.05, 8 at 0.1, 7 at 0.4). Only Sigma'2 3 at xi 0.5 (10.60 THz, nearer
 branch 4 in both candidates) may be a different branch: from xi 0.4 the
 measured branch 3 rises while the calculated one falls to 9.7 THz. MP has
-7 of these 8, and 8 more, mostly at xi 0.2 or below, where its optical
-branches are misplaced (below).
+6 of these 8, and one more (Sigma1 7 at xi 0.05).
 
 **Crossings and degeneracies.** Branches of different representations
 cross (none exactly on the grid). Branches of one representation never
 touch: the smallest gap between neighbours inside the zone is 0.005 THz in
 phonondb (Sigma'1 4 and 5 at xi 0.315, minimised on a grid 100 times
-finer) and 0.015 THz in MP (Sigma'2 4 and 5 at xi 0.411), against
-characters integer to 3e-8 and a degeneracy tolerance of 1e-5 THz.
+finer) and 0.011 THz in MP (Sigma'1 4 and 5 at xi 0.303, and two Lambda3
+pairs at xi 0.01), against the degeneracy tolerances of 1e-5 and 1e-4
+THz.
 Lambda3 pairs close in towards their four-fold degeneracy at Z (0.014 THz
 at xi 0.49). The band connection of `phonons.py` (eigenvector overlap, the
 series of the dispersion files) keeps the representation along every
 branch of both candidates. It keeps the number too, except where it goes
 straight through a narrow avoided crossing within one representation, so
 that two series swap numbers there: phonondb Sigma'1 4 and 5 at xi 0.315
-(gap 0.005 THz), MP Lambda1 2 and 3 at 0.071 (0.025), Sigma1 14 and 15 at
-0.207 (0.062), Sigma'1 13 and 14 at 0.118 (0.017), Sigma'2 4 and 5 at
-0.411 (0.015).
+(gap 0.005 THz), MP Sigma'1 4 and 5 at 0.303 (0.011) and Sigma'2 4 and 5
+at 0.408 (0.024).
 
-**MP near Gamma.** Without the non-analytic term the longitudinal optical
-modes of MP stay at the transverse frequencies at Gamma (Lambda1 5 18.9
-THz, phonondb 25.5, Sigma1 15 22.0, phonondb 26.3). Its labels are exact,
-but its numbers name other modes near Gamma: Lambda1 5, Sigma1 15 and
-Sigma'1 15 are more than 2 THz below phonondb up to xi 0.24 to 0.26,
-Lambda1 3 up to 0.09, Sigma1 14 and Sigma'1 14 up to 0.13 to 0.14. At xi
-0.1 MP Sigma1 15 (22.0 THz) is the mode measured as branch 14 (22.47), and
-the measured branch 15 (26.33) has no MP counterpart. Three of the five MP
-avoided crossings above are such a low optical branch passing others of
-its representation.
+**MP against phonondb.** Each branch of MP, by label and number, is
+within 0.5 THz of that of phonondb at every xi. Both have the non-analytic
+term, so their longitudinal optical modes at Gamma agree (Lambda1 5 25.52
+THz in both, Sigma1 15 26.19 THz in MP, 26.26 in phonondb).
 
 **Reliable:** the representation of every calculated branch at every xi,
-in both candidates, and of every measured value. Numbers: phonondb in
-frequency order everywhere, the band-connected series except two beyond
-xi 0.315 (Sigma'1 4 and 5). Not reliable: MP numbers of the top branches
-of Lambda1, Sigma1 and Sigma'1 below xi of about 0.25, and measured numbers
-of close-lying branches assigned by model intensities (above).
+in both candidates, and of every measured value. Numbers: in frequency
+order everywhere, the band-connected series except two beyond xi 0.315 in
+phonondb (Sigma'1 4 and 5) and four in MP (Sigma'1 4 and 5 beyond 0.303,
+Sigma'2 4 and 5 beyond 0.408). Not reliable: measured numbers of
+close-lying branches assigned by model intensities (above).
 
 **Used in the dispersion plot:** series are labelled by representation
 only (Lambda1, Lambda2, Lambda3, Sigma1, Sigma2, Sigma'1, Sigma'2), with
@@ -623,7 +621,7 @@ one measured series per table. This is exact for all data, constant along
 every series, and leaves at most 15 branches to compare per direction (5
 for Lambda1, Lambda2). Branch numbers are not used: they would need the
 calculated series in frequency order within each representation, not by
-eigenvector overlap, and are wrong for MP near Gamma.
+eigenvector overlap.
 
 ## Open issues
 

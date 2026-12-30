@@ -23,7 +23,7 @@
 
 
 # Phonons of Li3N from phonondb (mp-2251, PBEsol) and from the force
-# constants of the Materials Project (mp-2251, VASP and pheasy, PBE): VDOS
+# constants of the Materials Project (mp-2251, VASP and pheasy): VDOS
 # per element and per principal axis of the displacements of each site, and
 # the displacements (uij) at 293K. Both calculations have imaginary modes
 # (see README.md).

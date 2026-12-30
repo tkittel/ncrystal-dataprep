@@ -51,7 +51,7 @@ Review findings, checked:
 - O msd 1.9x the measured Ueq at 848K: confirmed (0.103 against 0.0548).
 - Unstable DFT: confirmed for the current phonondb (1799 imaginary modes
   on the 19x19x15 mesh, lowest -1.83 THz) and the Materials Project force
-  constants (3767, -2.82 THz).
+  constants (4261, -2.71 THz).
 - Kihara structure: adopted.
 - Phase range wrong: confirmed. The NIST-JANAF notes have beta-quartz
   stable from 847K to 1079 +- 250K, where high
@@ -68,8 +68,9 @@ Review findings, checked:
 - COD 1011200: R. W. G. Wyckoff, Z. Kristallogr. 63, 507 (1926).
 - COD 1100019: A. F. Wright, M. S. Lehmann, J. Solid State Chem. 36, 371
   (1981), neutron, O split.
-- mp-6922 (CC BY 4.0): CIF (a +1.3%, c +1.5%), and force constants
-  (pheasy, PBE): unstable.
+- mp-6922 (CC BY 4.0): CIF (a +1.3%, c +1.5%), force constants
+  (pheasy), and the Born effective charges and dielectric tensor of the
+  same calculation: unstable.
 - phonondb mp-6922 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/93d8ebae-5983-49de-b34c-61e055f72d0b.
   Unstable.
@@ -96,12 +97,16 @@ negated the deviation is 3200.
 
 | | old file | proposed (alpha) | phonondb beta | MP beta | measured |
 | --- | --- | --- | --- | --- | --- |
-| msd Si at 848K [Aa^2] | 0.030 | 0.017 | 0.048 | 0.035 | 0.0229 (Kihara) |
-| msd O at 848K [Aa^2] | 0.103 | 0.034 | 0.184 | 0.122 | 0.0548 (Kihara) |
-| mean energy Si, O [meV] | 73.1, 62.8 | 73.6, 65.3 | 74.7, 64.8 | 75.3, 66.0 | |
-| phonon energies from S, 900-1300K | +7.9 to +8.2% | -0.4 to -0.1% | +3.1 to +3.3% | +0.6 to +0.7% | |
+| msd Si at 848K [Aa^2] | 0.030 | 0.017 | 0.048 | 0.030 | 0.0229 (Kihara) |
+| msd O at 848K [Aa^2] | 0.103 | 0.034 | 0.184 | 0.107 | 0.0548 (Kihara) |
+| mean energy Si, O [meV] | 73.1, 62.8 | 73.6, 65.3 | 74.7, 64.8 | 75.5, 66.3 | |
+| phonon energies from S, 900-1300K | +7.9 to +8.2% | -0.4 to -0.1% | +3.1 to +3.3% | -0.3 to -0.2% | |
 
-(phonondb and MP beta: imaginary modes left out, so only indicative.)
+(phonondb and MP beta: imaginary modes left out, so only indicative.
+The msd of phonopy leave out modes below 0.05 THz (phonondb) and 0.1 THz
+(MP, as phonopy fails at 0.05 THz with the non-analytic term). They
+depend on this: without the non-analytic term, MP gives 0.034 and 0.112
+Aa^2 at 0.1 THz, but 0.050 and 0.163 Aa^2 at 0.05 THz.)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -112,10 +117,13 @@ negated the deviation is 3200.
 Beta-quartz is the dynamical average of alpha-like configurations, so a
 harmonic calculation of it is unstable, and the curves built on it have
 too many soft modes (the old curves start at 3.7 meV). The entropy is
-matched best by the alpha-quartz curves, but these give too small msd,
+matched by the alpha-quartz curves, but these give too small msd,
 in particular for O, whose large anharmonic motion in beta-quartz (or
 disorder, as in the split model of Wright and Lehmann) they cannot
-describe. The old curves overestimate the msd by a similar factor in the
+describe. The beta curves of the Materials Project match the entropy as
+well (-0.3 to -0.2% in phonon energy), but are unstable, with msd of
+phonopy 31% (Si) and 96% (O) above the measured ones, which depend on
+the treatment of the unstable modes. The old curves overestimate the msd by a similar factor in the
 other direction. Neither is right, but the proposal is preferred because it
 gets the overall phonon energies (entropy) right and has no artefacts of
 the unstable modes.

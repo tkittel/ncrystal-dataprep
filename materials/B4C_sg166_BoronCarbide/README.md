@@ -49,8 +49,9 @@ at 298.15K and still 33% at 1000K.
   https://mdr.nims.go.jp/datasets/39169759-a255-4e4e-b235-b609a52a6148.
   Hexagonal cell a=5.6192, c=12.0683 Aa (45 atoms, as supercell), mesh
   19x19x19, no imaginary modes. VDOS, positions and uij used.
-- Materials Project force constants (VASP, pheasy, CC BY 4.0) of
-  mp-696746 (the same B12(CCC) model) and mp-1238815 (B11C(CBC), Cm,
+- Materials Project force constants (VASP, pheasy, CC BY 4.0), with the
+  Born effective charges and dielectric tensor of the same calculations,
+  of mp-696746 (the same B12(CCC) model) and mp-1238815 (B11C(CBC), Cm,
   ordered, on the convex hull), compared.
 - COD 4124697: H. K. Clark and J. L. Hoard, J. Am. Chem. Soc. 65 (1943)
   2115, https://doi.org/10.1021/ja01251a026: cell used. The positions of
@@ -128,8 +129,8 @@ Entropy per mol of atoms against NIST-JANAF:
 | --- | --- | --- | --- | --- | --- |
 | old file | +1.72 | +1.27 | +0.95 | +0.58 | +0.33 |
 | phonondb mp-696746 (new file) | -0.016 | -0.024 | -0.021 | -0.035 | -0.027 |
-| MP mp-696746 | -0.092 | -0.050 | -0.033 | -0.039 | -0.029 |
-| MP mp-1238815 (B11C(CBC)) | -0.080 | -0.020 | -0.016 | -0.034 | -0.027 |
+| MP mp-696746 | -0.096 | -0.051 | -0.034 | -0.040 | -0.029 |
+| MP mp-1238815 (B11C(CBC)) | -0.079 | -0.021 | -0.018 | -0.035 | -0.028 |
 
 Heat capacity (Cv/Cp(JANAF)-1 of the new file: -0.02 at 100 and 200K,
 -0.03 at 298.15K, -0.05 at 400K):

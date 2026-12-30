@@ -163,12 +163,12 @@ temperature gives 0.0024 (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-1143 of the Materials Project [MP] (PBE, pheasy), which have
-no non-analytic term (no Born charges), so the longitudinal optical modes
-near Gamma are too low. Their harmonic heat capacity is above the measured
-one [CP] by {c100:.0%} at 100K and {c298:.1%} at 298K, and below it from 10
-to 30K. The longitudinal acoustic branch along Gamma-Z is 20 to 30% softer
-than measured at 20K [DISP]. The mean squared displacements at 293K are
+constants of mp-1143 of the Materials Project [MP] (pheasy), with the
+non-analytic term from its Born effective charges and dielectric tensor.
+Their harmonic heat capacity is above the measured one [CP] by {c100:.0%} at
+100K and {c298:.1%} at 298K, as the calculated acoustic phonons are about 5%
+softer than those measured at 20K [DISP]. The mean squared displacements at
+293K are
 {mal}Aa^2 (Al) and {mo}Aa^2 (O), while X-ray diffraction at room
 temperature gives 0.0024 (Kirfel and Eichhorn, MUSY) to 0.0029Aa^2
 [LEWIS] (Al) and 0.0029 to 0.0034Aa^2 (O).

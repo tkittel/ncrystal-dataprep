@@ -48,7 +48,7 @@ NCMAT v8
 #       minerals and related substances at 298.15K and 1 bar (10^5 pascals)
 #       pressure and at higher temperatures", U.S. Geological Survey
 #       Bulletin 2131 (1995), https://doi.org/10.3133/b2131
-#  [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
+#  [5]: Materials Project, phonons of mp-4626 (VASP and pheasy),
 #       https://www.materialsproject.org/materials/mp-4626
 #  [6]: Staveley, L. A. K. and Linford, R. G., "The heat capacity and
 #       entropy of calcite and aragonite, and their interpretation",
@@ -58,8 +58,8 @@ NCMAT v8
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the force constants of the Materials Project for
 # mp-4626 [5], on a dense mesh of q-points (43x49x31) as the lowest branch
-# is slightly unstable near Gamma. Only the shapes are used, the magnitudes
-# of the displacements follow from the VDOS curves.
+# is unstable along a* and b*. Only the shapes are used, the magnitudes of
+# the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 4.96062 7.97006 5.74181
@@ -67,10 +67,10 @@ NCMAT v8
 @SPACEGROUP
   62:bca
 @ATOMSITES
-  C 1/4 .7619 .9151 uij 0.008953 0.01029 0.007973 0 0 0.0002413
-  Ca 1/4 .415 .7596 uij 0.01106 0.01007 0.01054 0 0 0.001528
-  O 1/4 .9224 .9044 uij 0.01943 0.009922 0.01405 0 0 -0.001022
-  O .4738 .6804 .9129 uij 0.01023 0.01573 0.01436 0.00288 -0.0002025 0.001976
+  C 1/4 .7619 .9151 uij 0.009593 0.01103 0.008009 0 0 -0.0001245
+  Ca 1/4 .415 .7596 uij 0.01149 0.01 0.009632 0 0 0.0003775
+  O 1/4 .9224 .9044 uij 0.02108 0.01067 0.01461 0 0 -0.00121
+  O .4738 .6804 .9129 uij 0.01042 0.01639 0.01398 0.002554 -0.000157 0.001483
 @DYNINFO
   element C
   fraction 1/5

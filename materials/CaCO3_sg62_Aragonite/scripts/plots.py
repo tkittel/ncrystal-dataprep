@@ -100,7 +100,7 @@ measured = tuple( ( lbl, t, cif_ueq( name ) )
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
-NEW = compare.proposed( 'Materials Project (mp-4626, PBE)' )
+NEW = compare.proposed( 'Materials Project (mp-4626, pheasy)' )
 ALT1 = compare.candidate( 'phonondb (PBEsol, current), 108 imaginary modes' )
 
 def files():

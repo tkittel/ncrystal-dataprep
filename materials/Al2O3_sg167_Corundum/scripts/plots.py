@@ -831,12 +831,12 @@ extra = true
 [[datafile]]
 file = "{fn_mp}"
 label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project (PBE, \
-mp-1143), for comparison: heat capacity as Al2O3_sg167_Corundum.ncmat \
-from 60K on, lower from 10 to 40K, but further from the measured phonon \
-dispersion (no non-analytic term, so the longitudinal optical modes near \
-Gamma are too low, longitudinal acoustic branch along Gamma-Z 20 to 30% \
-soft)."
+reason = "VDOS from the force constants of the Materials Project \
+(mp-1143, with the non-analytic term from its Born charges), for \
+comparison: heat capacity and displacements within 1% of \
+Al2O3_sg167_Corundum.ncmat, as close to the measured phonon branches, but \
+sound velocities near the zone centre -8 to +3% off the elastic ones \
+(Al2O3_sg167_Corundum.ncmat -4 to +3%)."
 extra = true
 
 [[plot]]
@@ -999,10 +999,9 @@ mp-1143) and of Al2O3_sg167_Corundum_mp.ncmat (Materials Project). xi is \
 along the reciprocal vectors of the rhombohedral cell, as in the \
 measurement. Lines from the zone centre: sound velocities from the \
 elastic constants of Tefft (1966) at 298K. Near the zone centre phonondb \
-gives them within -4 to +3%, and the Materials Project within -1 to +14%, \
-apart from the longitudinal wave along Gamma-Z (28% slow). The DFPT \
-behind Al2O3_sg167_Corundum_dfpt.ncmat (branches not shown) gives them \
-within -3 to +4%."
+gives them within -4 to +3%, and the Materials Project within -8 to +3%. \
+The DFPT behind Al2O3_sg167_Corundum_dfpt.ncmat (branches not shown) \
+gives them within -3 to +4%."
 
 [[plot.data]]
 literature = "schober1993_al2o3"
@@ -1108,9 +1107,9 @@ def export_dispersion():
                 'publication' : 'APL Materials 1 (2013) 011002',
                 'year' : 2013, 'doi' : '10.1063/1.4812323' },
               'Phonon branches of corundum calculated with phonopy from the'
-              ' force constants of the Materials Project (PBE, pheasy, 3x3x3'
-              ' supercell of the rhombohedral cell, no non-analytic term, so'
-              ' the longitudinal optical modes near Gamma are too low),'
+              ' force constants of the Materials Project (pheasy, 3x3x3'
+              ' supercell of the rhombohedral cell, with the non-analytic'
+              ' term from Born charges),'
               ' entry mp-1143, https://www.materialsproject.org/materials/'
               'mp-1143, the same calculation as the phonon spectra of the'
               ' data file Al2O3_sg167_Corundum_mp.ncmat',

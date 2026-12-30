@@ -23,7 +23,7 @@
 
 
 # Phonons of beta-quartz from phonondb (mp-6922, PBEsol) and from the force
-# constants of the Materials Project (mp-6922, VASP and pheasy, PBE), both
+# constants of the Materials Project (mp-6922, VASP and pheasy), both
 # unstable at 0K, and of alpha-quartz from phonondb (mp-7000, PBEsol): VDOS
 # per element, and for phonondb of beta-quartz also per principal axis of the
 # displacements of each site and the displacements (uij) at 848K, in the
@@ -58,9 +58,12 @@ def main():
     res = { 'phonondb' : phonons.analyse( ph, temperature = temperature,
                                           sites = sites, rotation = rot,
                                           shift = shift ) }
+    # freq_min 0.1 THz: with the non-analytic term, the thermal displacements
+    # of phonopy fail for this unstable calculation with the default 0.05.
     res['mp'] = phonons.analyse( phonons.load_mp(
         inp / 'mp-6922_force_constants.json.xz' ),
-                                 temperature = temperature, sites = {} )
+                                 temperature = temperature, sites = {},
+                                 freq_min = 0.1 )
     res['alpha'] = phonons.analyse( phonons.load(
         inp / 'phonondb_mp-7000_phonopy_params.yaml.xz' ),
                                     temperature = temperature, sites = {} )

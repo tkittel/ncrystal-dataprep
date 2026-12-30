@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table C-008 (B4C, an evaluation of calorimetry). The harmonic Cv of B4C_sg166_BoronCarbide.ncmat is -2.0%, -1.9% and -3.0% from Cp at 100, 200 and 298.15 K. The phonons of the Materials Project for the same structure (mp-696746) and for an ordered model with B11C icosahedra and C-B-C chains (mp-1238815) give Cv within 1.8% of each other and of phonondb from 200 to 298.15 K. From 298.15 K Cp exceeds the harmonic Cv by more than that (by thermal expansion and anharmonicity, 3.0% at 298.15 K), so the plot ends there. No heat capacities of B4C below 100 K are among the data used."
+comment = "NIST-JANAF table C-008 (B4C, an evaluation of calorimetry). The harmonic Cv of B4C_sg166_BoronCarbide.ncmat is -2.0%, -1.9% and -3.0% from Cp at 100, 200 and 298.15 K. The phonons of the Materials Project for the same structure (mp-696746) and for an ordered model with B11C icosahedra and C-B-C chains (mp-1238815) give Cv within 1.7% of each other and of phonondb from 200 to 298.15 K. From 298.15 K Cp exceeds the harmonic Cv by more than that (by thermal expansion and anharmonicity, 3.0% at 298.15 K), so the plot ends there. No heat capacities of B4C below 100 K are among the data used."
 xmin = 5
 xmax = 298.15
 

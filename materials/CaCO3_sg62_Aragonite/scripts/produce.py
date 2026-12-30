@@ -83,8 +83,8 @@ DYNAMICS
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the force constants of the Materials Project for
 mp-4626 [MP], on a dense mesh of q-points (43x49x31) as the lowest branch
-is slightly unstable near Gamma. Only the shapes are used, the magnitudes
-of the displacements follow from the VDOS curves.
+is unstable along a* and b*. Only the shapes are used, the magnitudes of
+the displacements follow from the VDOS curves.
 """
 
 refs = """
@@ -119,18 +119,19 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569""" + refs + """
- [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
+ [5]: Materials Project, phonons of mp-4626 (VASP and pheasy),
       https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
 
 dyn_new = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the Materials Project for mp-4626 [5] (VASP and pheasy, PBE, at its
-relaxed cell). The mean squared displacements at 293K are {mca}Aa^2 (Ca),
-{mc}Aa^2 (C) and {mo}Aa^2 (O), while the structure reference gives
-0.008Aa^2, 0.008Aa^2 and 0.012Aa^2. The heat capacity at 30K is {c30}
-above the measured one [6] (too many modes below 5meV), and the measured
-entropy [4] implies phonon energies {sd} higher than those of the curves
-at 298K.
+of the Materials Project for mp-4626 [5] (VASP and pheasy, at its relaxed
+cell, with its Born effective charges), leaving out its imaginary modes
+({nim} on a mesh of {mesh}, the lowest at {fmin:.2f}THz). The mean
+squared displacements at 293K are {mca}Aa^2 (Ca), {mc}Aa^2 (C) and
+{mo}Aa^2 (O), while the structure reference gives 0.008Aa^2, 0.008Aa^2
+and 0.012Aa^2. The heat capacity at 30K is {c30} above the measured one
+[6] (too many modes below 5meV), and the measured entropy [4] implies
+phonon energies {sd} higher than those of the curves at 298K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -157,7 +158,7 @@ References:
       for CaCO3 (mp-4626):
     https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937""" \
     + refs + """
- [5]: Materials Project, phonons of mp-4626 (VASP and pheasy, PBE),
+ [5]: Materials Project, phonons of mp-4626 (VASP and pheasy),
       https://www.materialsproject.org/materials/mp-4626""" + ref6 + '\n'
 
 compatible = ( 'https://www.crystallography.net/cod/4001361.html',
@@ -227,12 +228,15 @@ def text( dyn ):
             '[MP]', '[5]' )
 
 def main():
+    p = phonopy_results()
     for dyn, add, where in ( ( dyn_old, with_old_curves, 'results' ),
                              ( dyn_new, with_calc( 'mp' ), 'output' ) ):
         d = dynamics( add( composer( '' ) ) )
         comp = add( composer( text( dyn.format(
             mca = d['Ca'], mc = d['C'], mo = d['O'], sd = d['sd'],
-            c30 = d['c30'] ) ) ) )
+            c30 = d['c30'], nim = p['n_imaginary'],
+            mesh = 'x'.join( str( n ) for n in p['mesh'] ),
+            fmin = p['min_frequency_THz'] ) ) ) )
         matutils.write_ncmat( comp, fn, where = where )
     add = with_calc( 'phonondb' )
     d = dynamics( add( composer( '' ) ) )

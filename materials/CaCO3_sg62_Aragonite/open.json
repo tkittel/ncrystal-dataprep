@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "PbO-alpha: unscaled phonondb VDOS? Aragonite: MP VDOS? All aragonite curves are too soft below about 5 meV (Cv 40-63% above the measured Cp of Staveley and Linford 1969 at 30K): also a low-energy scaling fitted to it?"
+  "PbO-alpha: unscaled phonondb VDOS? Aragonite: MP VDOS and uij? The MP calculation (mp-4626, with Born charges) has 200 imaginary modes on a 15x17x11 mesh (lowest -1.92 THz, along a* and b*), more than phonondb (108, lowest -0.98 THz), and its uij depend on the mesh by up to 5% (43x49x31 against 57x65x41). All aragonite curves are too soft below about 5 meV (Cv 33-63% above the measured Cp of Staveley and Linford 1969 at 30K, MP 33%, phonondb 40%): also a low-energy scaling fitted to it?"
  ]
 }

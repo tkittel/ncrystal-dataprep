@@ -54,7 +54,10 @@ chartab = {
         "Sigma'1" : ( ( 1, 1 ), "A'" ),
         "Sigma'2" : ( ( 1, -1 ), "A''" ) } ) }
 xi = np.round( np.arange( 0, 0.5001, 0.01 ), 2 )
-TOL = 1e-5   # THz: modes closer than this are one degenerate set
+# THz: modes closer than this are one degenerate set, by candidate (the
+# force constants of the Materials Project split degenerate modes by up to
+# 7e-5 THz).
+TOL = { 'phonondb' : 1e-5, 'mp' : 1e-4 }
 
 def qpoints( ph, hr, x ):
     # Wave vectors (reduced, primitive cell of ph) at x along the rhombohedral
@@ -77,7 +80,7 @@ def little_group( ph, q ):
              for r, t in zip( ds.rotations, ds.translations, strict = True )
              if np.allclose( q @ r, q, atol = 1e-9 ) ]
 
-def modes( ph, q, name ):
+def modes( ph, q, name, tol ):
     # (frequency, labels, eigenvectors) of each set of degenerate modes at q
     # (inside the zone), labels as {label: multiplicity}, by Table 2 of
     # Schober et al. from the characters of phonopy's run_irreps (its default
@@ -88,7 +91,7 @@ def modes( ph, q, name ):
     classes, size, tab = chartab[name]
     ops = little_group( ph, q )
     cls = [ opclass( r ) for r, _ in ops ]
-    ir = ph.run_irreps( q, degeneracy_tolerance = TOL )
+    ir = ph.run_irreps( q, degeneracy_tolerance = tol )
     if tuple( cls.count( c ) for c in classes ) != size \
        or ir.characters.shape[1] != len( ops ):
         raise SystemExit( f'{name}: unexpected little group at {q}' )
@@ -106,7 +109,7 @@ def modes( ph, q, name ):
                       ir.eigenvectors[:, bi] ) )
     return out, float( dev )
 
-def acoustic( ph, name, q ):
+def acoustic( ph, name, q, tol ):
     # Label and polarisation of the three lowest modes at q (near Gamma):
     # |cos| of the angle of the displacement of the cell to q and to the
     # three-fold axis (Gamma-Z) or to the normal of the glide plane.
@@ -119,7 +122,7 @@ def acoustic( ph, name, q ):
     axis = np.real( v[:, np.argmin( abs( w - ev ) )] )
     sm = np.sqrt( ph.primitive.masses )[:, None]
     out = []
-    for f, lbls, vecs in modes( ph, q, name )[0]:
+    for f, lbls, vecs in modes( ph, q, name, tol )[0]:
         lbl = ' + '.join( lbls )
         for e in vecs.T:
             u = ( e.reshape( -1, 3 ) * sm ).sum( axis = 0 )
@@ -129,7 +132,7 @@ def acoustic( ph, name, q ):
                           round( float( abs( u @ axis ) ), 3 ) ] )
     return out[:3]
 
-def analyse( ph, name, hr ):
+def analyse( ph, name, hr, tol ):
     # Labels of the band-connected branches of phonons.bands (same order):
     # the representation (which must not change along a branch), and the
     # number in frequency order within it, as [xi from, xi to, number] where
@@ -144,7 +147,7 @@ def analyse( ph, name, hr ):
     per_xi, dev, mixed = [], 0.0, []
     seen = [ set() for _ in F.T ]
     for i in range( 1, len( xi ) - 1 ):
-        ms, d = modes( ph, q[i], name )
+        ms, d = modes( ph, q[i], name, tol )
         dev = max( dev, d )
         num = {}
         for f, lbls, _ in ms:
@@ -154,7 +157,7 @@ def analyse( ph, name, hr ):
                 num.setdefault( lbl, [] ).extend( [ f ] * n )
         per_xi.append( num )
         for b, f in enumerate( F[i] ):
-            m = [ lbls for g, lbls, _ in ms if abs( g - f ) < TOL ]
+            m = [ lbls for g, lbls, _ in ms if abs( g - f ) < tol ]
             if len( m ) == 1 and len( m[0] ) == 1:
                 seen[b] |= set( m[0] )
     if any( len( x ) != 1 for x in seen ):
@@ -167,7 +170,7 @@ def analyse( ph, name, hr ):
     for lbl, v in tab.items():
         f = np.sort( F[:, [ r == lbl for r in rep ]], axis = 1 )[:, ::v[0][0]]
         for i in range( 1, len( xi ) - 1 ):
-            if np.abs( f[i] - per_xi[i - 1][lbl] ).max() > TOL:
+            if np.abs( f[i] - per_xi[i - 1][lbl] ).max() > tol:
                 raise SystemExit( f'{name} {lbl}: labels inconsistent' )
         ordered[lbl] = f
     branches = []
@@ -178,7 +181,7 @@ def analyse( ph, name, hr ):
         # Gamma is the limit of xi 0.01, and at xi 0.5 a tie (degenerate
         # branches) keeps the number of xi 0.49:
         k[0] = k[1]
-        if abs( f[-1][k[-2] - 1] - F[-1, b] ) < TOL:
+        if abs( f[-1][k[-2] - 1] - F[-1, b] ) < tol:
             k[-1] = k[-2]
         seg = [ [ float( xi[0] ), float( xi[0] ), k[0] ] ]
         for x, n in zip( xi[1:], k[1:], strict = True ):
@@ -201,7 +204,8 @@ def analyse( ph, name, hr ):
     avoided = []
     for lbl, k, x0 in swaps:
         fine = np.linspace( x0 - 0.01, x0, 101 )
-        g = [ np.diff( sorted( f for f, lbls, _ in modes( ph, qq, name )[0]
+        g = [ np.diff( sorted( f for f, lbls, _ in modes( ph, qq, name,
+                                                         tol )[0]
                                if lbl in lbls ) )[k - 1]
               for qq in qpoints( ph, hr, fine ) ]
         i = int( np.argmin( g ) )
@@ -214,7 +218,8 @@ def analyse( ph, name, hr ):
              'avoided_crossings' : avoided,
              'mixed_sets' : mixed,
              'character_deviation' : dev,
-             'acoustic_xi_0.01' : acoustic( ph, name, q[1] ) }, F, ordered
+             'acoustic_xi_0.01' : acoustic( ph, name, q[1], tol ) }, \
+        F, ordered
 
 def compare( name, ordered ):
     # Measured values of Schober et al. (rows of phonons.measured) with the
@@ -271,7 +276,7 @@ def main():
                          inp / 'mp-1143_force_constants.json.xz' ) ) ):
         res[key], rows = {}, []
         for name, hr in calc.directions.items():
-            r, F, ordered = analyse( ph, name, hr )
+            r, F, ordered = analyse( ph, name, hr, TOL[key] )
             # The branches must be those of output/phonons.json (the
             # series of the dispersion plot):
             ref = np.array( stored[key]['bands'][name]['branches'] ).T

@@ -203,7 +203,7 @@ OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
 NEW = compare.proposed( 'own DFPT (Quantum ESPRESSO, LDA)' )
 SCALED = compare.candidate( 'phonondb, TA modes scaled x1.5' )
 ALT1 = compare.candidate( 'phonondb (PBEsol, current), unscaled' )
-ALT2 = compare.candidate( 'Materials Project (mp-2657, PBE)' )
+ALT2 = compare.candidate( 'Materials Project (mp-2657, pheasy)' )
 MD = compare.candidate( 'MD at 300K (MACE-MP-0b3), effective harmonic' )
 MDV = compare.candidate( 'MD at 300K (MACE-MP-0b3), velocity autocorrelation' )
 

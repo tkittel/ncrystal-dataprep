@@ -41,8 +41,10 @@ elements = ( 'B', 'C' )
 fractions = { 'B' : 4 / 5, 'C' : 1 / 5 }
 janaf_table = 'C-008'
 models = ( ( 'phonondb', 'phonondb mp-696746 (PBEsol, B12 C-C-C)' ),
-           ( 'mp-696746', 'Materials Project mp-696746 (PBE, B12 C-C-C)' ),
-           ( 'mp-1238815', 'Materials Project mp-1238815 (PBE, B11C C-B-C)' ) )
+           ( 'mp-696746',
+             'Materials Project mp-696746 (pheasy, B12 C-C-C)' ),
+           ( 'mp-1238815',
+             'Materials Project mp-1238815 (pheasy, B11C C-B-C)' ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),

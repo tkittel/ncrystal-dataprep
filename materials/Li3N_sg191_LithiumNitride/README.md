@@ -29,8 +29,9 @@
   It also gives too much weight to low phonon energies: the harmonic Cv of
   the curves is up to 90% above the Cp measured by Osborne and Flotow
   1978 near 12K (apparent Debye temperature 530K, measured 654K), 49% at
-  30K, 25% at 50K and 5% at 100K. The calculated elastic constants agree
-  for c44 and differ by -4 to +34% for c11, c33, c66. Header notes this.
+  30K, 25% at 50K and 5% at 100K. The calculated elastic constants are
+  within 9% of the measured c44 and 12 to 28% above c11, c33, c66. Header
+  notes this.
 
 ## Review of the existing file
 
@@ -58,7 +59,7 @@ Review findings, checked:
   22% above it, not twice (see Dynamics).
 - VDOS from an unstable calculation: confirmed. The current phonondb
   calculation has 577 imaginary modes on its mesh (lowest -2.87 THz, the
-  silent B2g mode at Gamma), the Materials Project one 637 (-2.97 THz).
+  silent B2g mode at Gamma), the Materials Project one 661 (-2.96 THz).
   Symmetrising the force constants does not remove them. The imaginary
   modes are left out of the curves.
 - False compatible claims: COD 4311893 (a=3.677, c=3.880, a by-phase of a
@@ -77,8 +78,9 @@ Review findings, checked:
   400C N 0.027/0.037, Li1 0.024/0.036, Li2 0.036/0.047.
 - COD 4002499: D. H. Gregory et al., Chem. Mater. 14, 2063 (2002).
 - COD 4311893: J. Cabana et al., Inorg. Chem. 43, 7050 (2004).
-- mp-2251 (CC BY 4.0): CIF and force constants (pheasy, PBE, supercell
-  4x4x4).
+- mp-2251 (CC BY 4.0): CIF, force constants (pheasy, supercell of 64
+  cells), and the Born effective charges and dielectric tensor of the same
+  calculation.
 - phonondb mp-2251 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/68608b7d-8a12-4b8f-9d83-93de275e7c2e,
   supercell 3x3x3.
@@ -128,14 +130,14 @@ Aa^2, phonopy at 293K, Schulz and Schwarz at 20C):
 
 | Site | Schulz 1978 (X-ray) | Kawada 1986 (neutron) | phonondb | Materials Project |
 | --- | --- | --- | --- | --- |
-| Li1 (1b) | 0.0189(3), 0.0107(4) | 0.005(4), 0.007(4) | 0.0192, 0.0093 | 0.0195, 0.0116 |
-| Li2 (2c) | 0.0126(2), 0.0307(4) | 0.010(4), 0.019(6) | 0.0104, 0.0713 | 0.0106, 0.1383 |
-| N (1a) | 0.0093(1), 0.0095(1) | 0.008(1), 0.009(1) | 0.0075, 0.0087 | 0.0075, 0.0110 |
+| Li1 (1b) | 0.0189(3), 0.0107(4) | 0.005(4), 0.007(4) | 0.0192, 0.0093 | 0.0195, 0.0094 |
+| Li2 (2c) | 0.0126(2), 0.0307(4) | 0.010(4), 0.019(6) | 0.0104, 0.0713 | 0.0106, 0.0644 |
+| N (1a) | 0.0093(1), 0.0095(1) | 0.008(1), 0.009(1) | 0.0075, 0.0087 | 0.0075, 0.0088 |
 
 And against the temperature, from -120 to 20C (Schulz and Schwarz, filled
 squares) and at 20 and 400C (Kawada et al., open circles), with phonopy
 (phonondb solid, Materials Project dashed, unstable modes left out, the
-U33 of Li2 of the Materials Project leaving the panel above 200K):
+U33 of Li2 leaving the panel above 420K and 470K):
 
 ![U11 and U33](results/plots/uij.svg)
 
@@ -143,8 +145,8 @@ The X-ray values are far more precise than the neutron ones, and agree
 with them within 2.5 of their esd, except U11 of Li1 (0.0189 against
 0.005(4)). Phonopy reproduces U11 and U33 of Li1 (U11 within 2%, U33
 6-13% low, phonondb) at all three temperatures, and U33 of N within 8%,
-but is 16-19% low for U11 of Li2 and of N, and 2.2-2.3 times (phonondb)
-or 4.1-4.5 times (Materials Project) too high for U33 of Li2: the soft
+but is 15-19% low for U11 of Li2 and of N, and 2.2-2.3 times (phonondb)
+or 2.0-2.1 times (Materials Project) too high for U33 of Li2: the soft
 B2g branch. The measured shapes are strongly anisotropic for Li (U33/U11
 0.54-0.57 for Li1, 2.06-2.44 for Li2, rising with temperature), and
 isotropic for N (anisotropy 0.00-0.06, under the threshold of 0.05 at
@@ -205,17 +207,17 @@ slopes, against those of the calculations (slopes at q=0.002/Aa,
 | --- | --- | --- | --- | --- |
 | Kress et al., Table II | 114 | 118 | 17 | 38 |
 | phonondb | 128 | 152 | 18.0 (16.1 along a*) | 45 |
-| Materials Project | 109 | 133 | 16.9 | 51 |
+| Materials Project | 128 | 146 | 15.5 | 49 |
 
 So the acoustic branches of the calculations are close to the measured
-ones (velocities within 16%, phonondb breaks the hexagonal symmetry of
-c44 by 12%). The unstable mode of both calculations (-2.87 and -2.97 THz
+ones (velocities within 14%, phonondb breaks the hexagonal symmetry of
+c44 by 12%). The unstable mode of both calculations (-2.87 and -2.96 THz
 at Gamma) is the silent B2g mode, in which only the Li at 1/3,2/3,0 move,
 along c. Kress et al. could not see it at Gamma (weak structure factor),
 but measured a few points of its branch along Gamma-A, which confirm their
 model, where it lies above the acoustic branches. In the calculations its
 branch is imaginary for 4% of the wave vectors, and the modes below 4 THz
-give 0.051 of the 0.071 Aa^2 (phonondb) and 0.119 of the 0.138 Aa^2
+give 0.051 of the 0.071 Aa^2 (phonondb) and 0.045 of the 0.064 Aa^2
 (Materials Project) of U33 of these Li at 293K, against 0.0307(4) Aa^2
 measured (Schulz and Schwarz). The low frequency modes should therefore
 be the acoustic ones (a little softer than calculated), without the soft

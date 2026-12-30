@@ -44,7 +44,7 @@ elements = ( 'Si', 'O' )
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
 NEW = compare.proposed( 'alpha-quartz, phonondb (mp-7000, PBEsol)' )
 ALT1 = compare.candidate( 'phonondb (mp-6922, PBEsol), unstable' )
-ALT2 = compare.candidate( 'Materials Project (mp-6922, PBE), unstable' )
+ALT2 = compare.candidate( 'Materials Project (mp-6922, pheasy), unstable' )
 # Ueq (Aa^2) of the uij (U11 U22 U33 U12 U13 U23) of Kihara 1990:
 kihara = ( ( 848, 'cod_9005025.cif', ( 4.9965, 5.4570 ),
              ( 0.02646, 0.02011, 0.01991, 0.01005, 0, 0 ),

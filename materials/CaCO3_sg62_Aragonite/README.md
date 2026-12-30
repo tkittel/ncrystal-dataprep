@@ -6,10 +6,10 @@
   0006300: a=4.96062, b=7.97006, c=5.74181 Aa in Pmcn), now written in the
   setting of the CIF file (Pmcn, 62:bca) with its representative
   positions, instead of an equivalent description in Pnma.
-- **uij added** for the four sites (anisotropy Ca 0.29, C 0.26, O1 0.67,
-  O2 0.67), shapes at 293K from the force constants of the Materials
+- **uij added** for the four sites (anisotropy Ca 0.20, C 0.32, O1 0.70,
+  O2 0.62), shapes at 293K from the force constants of the Materials
   Project (mp-4626) on a dense q-point mesh (43x49x31). Bragg cross
-  sections change by 0.54% on average.
+  sections change by 0.49% on average.
 - **Header**: title with crystal system and space group, phase statement
   corrected ("0 to 1100 K" -> metastable at ambient pressure, turns into
   calcite on heating), structure reference as COD entry with DOI, COD
@@ -20,10 +20,12 @@
   heat capacity at 30K 63% above that measured by Staveley and Linford
   (1969), now in the header with the reference.
 - **Proposed** (`output/CaCO3_sg62_Aragonite.ncmat`, a decision for the
-  maintainer): the curves of the Materials Project force constants (4
-  slightly imaginary modes), not scaled. msd within 10-30% of the measured
-  values, entropy within 3% in phonon energy (298-1000K). Still too soft
-  at low temperature (Cv 49% above the measured Cp at 30K, 9% at 70K).
+  maintainer): the curves of the Materials Project force constants, not
+  scaled. They have 200 imaginary modes on a 15x17x11 mesh (lowest -1.92
+  THz), more than phonondb (108, lowest -0.98 THz). msd 13-15% above the
+  measured values for Ca, -16 to +23% from them for C and O, entropy
+  within 2.3% in phonon energy (298-1000K). Still too soft at low
+  temperature (Cv 33% above the measured Cp at 30K, 8% at 70K).
 
 ## Review of the existing file
 
@@ -31,11 +33,11 @@
 | --- | --- | --- | --- | --- | --- |
 | COD 9013799 (Antao and Hassan 2009), old file | 4.96062 7.97006 5.74181 | 227.01 | 2.9285 | 2.528, 1.284 | |
 | COD 9000229 (Dal Negro and Ungaretti 1971) | 4.9616 7.9705 5.7394 | 226.97 | 2.9290 | 2.528, 1.285 | 0.22% |
-| COD 5000085 (de Villiers 1971) | 4.9614 7.9671 5.7404 | 226.91 | 2.9298 | 2.528, 1.282 | 0.73% |
-| COD 4001361 (Pokroy et al. 2007) | 4.96524 7.96358 5.7484 | 227.30 | 2.9248 | 2.530, 1.281 | 0.53% |
-| COD 4001363 (Pokroy et al. 2007, other sample) | 4.96259 7.96782 5.74186 | 227.04 | 2.9281 | 2.529, 1.282 | 0.57% |
-| mp-4626 (relaxed) | 4.96053 7.95653 5.69773 | 224.88 | 2.9562 | 2.520, 1.290 | 1.53% |
-| new file | 4.96062 7.97006 5.74181 | 227.01 | 2.9285 | 2.528, 1.284 | 0.12% (0.63% without uij) |
+| COD 5000085 (de Villiers 1971) | 4.9614 7.9671 5.7404 | 226.91 | 2.9298 | 2.528, 1.282 | 0.75% |
+| COD 4001361 (Pokroy et al. 2007) | 4.96524 7.96358 5.7484 | 227.30 | 2.9248 | 2.530, 1.281 | 0.52% |
+| COD 4001363 (Pokroy et al. 2007, other sample) | 4.96259 7.96782 5.74186 | 227.04 | 2.9281 | 2.529, 1.282 | 0.58% |
+| mp-4626 (relaxed) | 4.96053 7.95653 5.69773 | 224.88 | 2.9562 | 2.520, 1.290 | 1.54% |
+| new file | 4.96062 7.97006 5.74181 | 227.01 | 2.9285 | 2.528, 1.284 | 0.19% (0.66% without uij) |
 
 The old structure is the same as that of the CIF file (positions
 transformed to Pnma). COD 2100187 (Caspi et al. 2005, listed as
@@ -67,8 +69,10 @@ Review findings, checked:
   Dreele et al., Chem. Mater. 19, 3244 (2007).
 - COD 2100187: E. N. Caspi, B. Pokroy, P. L. Lee et al., Acta Cryst. B
   61, 129 (2005). Not loadable.
-- mp-4626 (CC BY 4.0): CIF and force constants (pheasy, PBE, supercell
-  3x3x2): 4 imaginary modes (lowest -0.17 THz).
+- mp-4626 (CC BY 4.0): CIF, force constants (pheasy, supercell 3x3x2 of
+  the orthorhombic cell), and the Born effective charges and dielectric
+  tensor of the same calculation: 200 imaginary modes on a 15x17x11 mesh
+  (lowest -1.92 THz, the lowest branch along a* and b*).
 - phonondb mp-4626 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937.
   108 imaginary modes (lowest -0.98 THz, along c*, supercell 2x2x1).
@@ -97,37 +101,39 @@ the VDOS), from phonopy at 293K (Materials Project force constants, mesh
 
 | Site | U11 U22 U33 U12 U13 U23 | Anisotropy | phonondb anisotropy |
 | --- | --- | --- | --- |
-| Ca (4c) | 0.01106 0.01007 0.01054 0 0 0.001528 | 0.29 | 0.39 |
-| C (4c) | 0.008953 0.01029 0.007973 0 0 0.0002413 | 0.26 | 0.51 |
-| O1 (4c) | 0.01943 0.009922 0.01405 0 0 -0.001022 | 0.67 | 1.27 |
-| O2 (8d) | 0.01023 0.01573 0.01436 0.00288 -0.0002025 0.001976 | 0.67 | 0.52 |
+| Ca (4c) | 0.01149 0.01 0.009632 0 0 0.0003775 | 0.20 | 0.39 |
+| C (4c) | 0.009593 0.01103 0.008009 0 0 -0.0001245 | 0.32 | 0.51 |
+| O1 (4c) | 0.02108 0.01067 0.01461 0 0 -0.00121 | 0.70 | 1.27 |
+| O2 (8d) | 0.01042 0.01639 0.01398 0.002554 -0.000157 0.001483 | 0.62 | 0.52 |
 
-The Materials Project calculation is used as it is nearly stable.
-phonondb has unstable modes, which distort its shapes (O1). The lowest
-branch of the Materials Project is imaginary near Gamma (to -0.17 THz,
-along a* to about 0.15 of the zone), and these modes enter the uij of
-phonopy with a weight that depends on the mesh: on the default mesh
-(15x17x11) Ca U33 was 0.01355 (anisotropy 0.43), on 30x34x22 and 45x51x33
-the Ca uij agree within 4% with those above. The msd of phonopy on the
-dense mesh (Ca 0.01056 Aa^2) agree with those of the VDOS curves (0.0105),
-while the default mesh gave 0.0114, 8% above the curve in the msd plot.
-The msd curves themselves have no step. The measured
+Both calculations are unstable. The lowest branch of the Materials
+Project is imaginary at 7% of the wave vectors of the default mesh, along
+a* and b* (to -1.92 THz at 0.18 of the zone along b*), more than in
+phonondb (108 imaginary modes, to -0.98 THz at 0.36 along b*). The imaginary
+modes are left out, which makes the uij of phonopy depend on the mesh: on
+the default mesh (15x17x11) the principal values are up to 12% below
+those of 43x49x31, on 57x65x41 within 5% of them. The force constants
+were symmetrised by space group, as on the dense mesh the uij otherwise
+break the site symmetry by up to 1.5e-4 Aa^2. The msd of phonopy on the
+dense mesh (Ca 0.01038 Aa^2) are 8% above those of the VDOS curves
+(0.0096, default mesh). The shapes of phonondb are more anisotropic (O1
+1.27 against 0.70). The measured
 uij differ between refinements (e.g. C of Caspi et al. four times more
 displaced in the ab plane than along c), so they are not used.
-`compare.check_uij` (d>0.5 Aa, 3568 hkl) agrees to 6e-12, with the
-off-diagonal uij of O negated the deviation is 4100.
+`compare.check_uij` (d>0.5 Aa, 3186 hkl) agrees to 2e-13, with the
+off-diagonal uij of O negated the deviation is 9.1.
 
 ## Dynamics
 
 | | old file | proposed (MP) | phonondb | measured |
 | --- | --- | --- | --- | --- |
-| msd Ca at 293K [Aa^2] | 0.0126 | 0.0105 | 0.0095 | 0.008-0.009 |
-| msd C at 293K [Aa^2] | 0.0127 | 0.0090 | 0.0087 | 0.0066-0.0102 |
-| msd O at 293K [Aa^2] | 0.0181 | 0.0137 | 0.0139 | 0.0110-0.0153 |
-| S at 298.15K [J/(K mol atoms)] | 18.42 | 18.32 | 18.23 | 17.60 (R&H) |
-| phonon energies from S, 298/1000K | +3.3/+0.4% | +2.9/+0.1% | +2.5/-0.3% | |
-| Cv/Cp-1 at 30, 50, 70K (S&L) | +0.63 +0.20 +0.09 | +0.49 +0.18 +0.09 | +0.40 +0.16 +0.08 | |
-| S/S(S&L)-1 at 30, 100, 290K | +1.17 +0.17 +0.05 | +0.73 +0.14 +0.04 | +0.57 +0.12 +0.04 | |
+| msd Ca at 293K [Aa^2] | 0.0126 | 0.0096 | 0.0095 | 0.008-0.009 |
+| msd C at 293K [Aa^2] | 0.0127 | 0.0086 | 0.0087 | 0.0066-0.0102 |
+| msd O at 293K [Aa^2] | 0.0181 | 0.0133 | 0.0139 | 0.0110-0.0153 |
+| S at 298.15K [J/(K mol atoms)] | 18.42 | 18.18 | 18.23 | 17.60 (R&H) |
+| phonon energies from S, 298/1000K | +3.3/+0.4% | +2.3/-0.5% | +2.5/-0.3% | |
+| Cv/Cp-1 at 30, 50, 70K (S&L) | +0.63 +0.20 +0.09 | +0.33 +0.14 +0.08 | +0.40 +0.16 +0.08 | |
+| S/S(S&L)-1 at 30, 100, 290K | +1.17 +0.17 +0.05 | +0.46 +0.11 +0.03 | +0.57 +0.12 +0.04 | |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -144,13 +150,15 @@ gives the large msd. Both calculations are 2-3% too soft against the
 entropy at 298K. Cv/Cp is -0.02 near room temperature and -0.08 at 1000K
 (anharmonic). The heat capacity of Staveley and Linford (S&L) shows that
 all three sets of curves still have too many modes below about 5 meV:
-their Cv is 40-63% above the measured Cp at 30K and 8-9% at 70K, and the
-entropy, which accumulates the excess, 57-117% at 30K and 4-5% at 290K
+their Cv is 33-63% above the measured Cp at 30K and 8-9% at 70K, and the
+entropy, which accumulates the excess, 46-117% at 30K and 3-5% at 290K
 (the third panel of the plot uses a high temperature approximation and
-understates this below 100K). The proposed curves remove about a fifth
-of the excess of the old ones at 30K. The proposed file has the Materials
-Project curves unscaled. Those of phonondb (`output/CaCO3_sg62_Aragonite_phonondb.ncmat`) are as good in
-entropy and msd, but from an unstable calculation.
+understates this below 100K). The proposed curves remove about half of
+the excess of the old ones at 30K. The proposed file has the Materials
+Project curves unscaled. Those of phonondb
+(`output/CaCO3_sg62_Aragonite_phonondb.ncmat`) are as good in entropy and
+msd, from a calculation with fewer imaginary modes, but further from the
+measured Cp at 30 to 50K (+40% and +16% against +33% and +14%).
 
 ## Validation
 

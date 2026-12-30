@@ -23,7 +23,7 @@
 
 
 # Phonons of rutile from phonondb (mp-2657, PBEsol) and from the force
-# constants of the Materials Project (mp-2657, VASP and pheasy, PBE): VDOS
+# constants of the Materials Project (mp-2657, VASP and pheasy): VDOS
 # per element, and for phonondb also per principal axis of the
 # displacements of each site and the displacements (uij) at 293K, in the
 # setting of Meagher and Lager (1979). Also, for phonondb, the lowest (TA)
@@ -133,8 +133,8 @@ def main():
     res['phonondb']['zone_boundary_meV'] = zone_boundary( ph )
     res['phonondb']['bands'] = bands( ph )
     res['phonondb']['elastic_GPa'] = elastic( ph )
-    # The cell of the force constants of the Materials Project is not the
-    # tetragonal one: element curves only.
+    # The Materials Project calculation is only compared: element curves
+    # only.
     res['mp'] = phonons.analyse( phonons.load_mp(
         inp / 'mp-2657_force_constants.json.xz' ), temperature = 293.0,
                                  sites = {} )
