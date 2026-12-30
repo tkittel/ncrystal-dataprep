@@ -276,6 +276,7 @@ def main():
     fetch.phonondb( p, 1591, '476a167f-09d6-4154-95b2-61e7296f901c' )
     fetch.mp_force_constants( p, 1591, note = ( 'DFT (pheasy), at its'
                                                 ' relaxed cell' ) )
+    fetch.mp_born( p, 1591 )
     fetch.janaf( p, 'C-139', note = ( 'Cp and S of crystalline Al4C3, per'
                                       ' mol of Al4C3' ) )
     fur = ( 'G. T. Furukawa, T. B. Douglas, W. G. Saba and A. C. Victor,'

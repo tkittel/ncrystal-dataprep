@@ -32,40 +32,7 @@
 # element data: EXFOR has no data of Be3N2 below 0.1 MeV). Also records the
 # tables transcribed from publications, placed in input/ by hand.
 
-import json
-import os
-
 from ncdataprep import fetch
-
-def mp_born( p, mpid ):
-    # Born effective charges and electronic dielectric tensor of the pheasy
-    # phonon calculation of the Materials Project (not kept by
-    # fetch.mp_force_constants), with the species and positions of its cell
-    # (the same as of the force constants) to check the order of the atoms.
-    from mp_api.client import MPRester
-    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
-        doc = next( d for d in m.materials.phonon.search(
-            material_ids = [ f'mp-{mpid}' ] )
-                    if str( getattr( d.phonon_method, 'value',
-                                     d.phonon_method ) ) == 'pheasy' )
-    s = doc.structure
-    out = { 'material_id' : f'mp-{mpid}', 'phonon_method' : 'pheasy',
-            'species' : [ str( x ) for x in s.species ],
-            'frac_coords' : s.frac_coords.round( 8 ).tolist(),
-            'born' : [ [ [ float( x ) for x in r ] for r in z ]
-                       for z in doc.born ],
-            'epsilon' : [ [ float( x ) for x in r ]
-                          for r in doc.epsilon_static ] }
-    p.add( f'mp-{mpid}_born.json',
-           origin = f'Materials Project phonons of mp-{mpid}',
-           url = f'https://www.materialsproject.org/materials/mp-{mpid}',
-           terms = 'CC-BY-4.0',
-           licence_stated_at = ( 'https://next-gen.materialsproject.org/'
-                                 'about/terms' ),
-           note = ( 'Born effective charges and dielectric tensor '
-                    '(epsilon_static of the phonon document, used as the '
-                    'electronic one) of the pheasy calculation' )
-          ).write_text( json.dumps( out, indent = 1 ) + '\n' )
 
 def transcribed( p ):
     # Tables transcribed from publications (independent transcriptions,
@@ -94,7 +61,7 @@ def main():
     fetch.mp_force_constants( p, 18337, note = ( 'DFT (VASP, pheasy), at '
                                                  'its relaxed cell, VDOS '
                                                  'candidate' ) )
-    mp_born( p, 18337 )
+    fetch.mp_born( p, 18337 )
     fetch.janaf( p, 'Be-061', note = 'Be3N2 (cr), alpha phase' )
     fetch.exfor( p, [ '11150004' ], note = 'Melkonian 1949, N2 gas' )
     fetch.exfor( p, [ '13728002' ], note = 'Harvey et al. 1991, N2 gas' )

@@ -331,6 +331,7 @@ def main():
     fetch.mp_force_constants( p, 2542, note = ( 'DFT (VASP, pheasy), at '
                                                 'its relaxed cell, VDOS '
                                                 'candidate' ) )
+    fetch.mp_born( p, 2542 )
     fetch.janaf( p, 'Be-044', note = 'alpha-BeO' )
     fetch.exfor( p, [ '11248002', '11248003' ],
                  note = 'Fermi et al. 1947, microcrystalline BeO powder' )

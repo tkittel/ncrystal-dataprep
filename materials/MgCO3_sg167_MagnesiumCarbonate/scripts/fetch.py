@@ -31,9 +31,6 @@
 # constants. EXFOR has no cross sections of MgCO3 and NIST-JANAF no table
 # of it (see README.md).
 
-import json
-import os
-
 from ncdataprep import fetch
 
 # Values of the tables (independent transcriptions from the page images,
@@ -190,30 +187,6 @@ sanchezvalle = """\
 quantity,value,uncertainty
 """ + SANCHEZVALLE
 
-def mp_nac( p, mpid ):
-    # Born effective charges and dielectric constant of the phonon document
-    # of the Materials Project (pheasy), for the non-analytic term (LO-TO
-    # splitting), which the Materials Project uses with its force constants.
-    from mp_api.client import MPRester
-    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
-        doc = next( d for d in m.materials.phonon.search(
-            material_ids = [ f'mp-{mpid}' ] )
-                    if str( getattr( d.phonon_method, 'value',
-                                     d.phonon_method ) ) == 'pheasy' )
-    out = { 'material_id' : f'mp-{mpid}', 'phonon_method' : 'pheasy',
-            'has_nac' : bool( doc.has_nac ),
-            'born' : [ [ [ float( x ) for x in r ] for r in b ]
-                       for b in doc.born ],
-            'dielectric' : [ [ float( x ) for x in r ]
-                             for r in doc.epsilon_static ] }
-    p.add( f'mp-{mpid}_nac.json', origin = ( 'Materials Project phonons of'
-                                             f' mp-{mpid}' ),
-           url = f'https://www.materialsproject.org/materials/mp-{mpid}',
-           terms = 'CC-BY-4.0',
-           licence_stated_at = fetch._mp_terms,
-           note = 'Born charges and dielectric constant (pheasy)'
-          ).write_text( json.dumps( out, indent = 1 ) + '\n' )
-
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'MgCO3_sg167_MagnesiumCarbonate.ncmat' )
@@ -234,7 +207,7 @@ def main():
     fetch.mp_cif( p, 5348, note = 'DFT, compared' )
     fetch.phonondb( p, 5348, '461961af-f73e-4665-9e6e-2c17a2b0bb4b' )
     fetch.mp_force_constants( p, 5348, note = 'pheasy' )
-    mp_nac( p, 5348 )
+    fetch.mp_born( p, 5348 )
     fetch.janaf( p, 'Mg-008', note = 'MgO (crystal), for the decomposition'
                  ' temperature of MgCO3' )
     fetch.janaf( p, 'C-095', note = 'CO2 (gas), for the decomposition'

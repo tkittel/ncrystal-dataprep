@@ -99,6 +99,7 @@ def main():
     fetch.mp_force_constants( p, 1873, note = ( 'DFT (VASP, pheasy), at '
                                                 'its relaxed cell, VDOS '
                                                 'candidate' ) )
+    fetch.mp_born( p, 1873 )
     fetch.exfor( p, [ '21980010' ], note = ( 'Koester et al. 1985, Zn metal '
                                              'and compounds, per Zn atom' ) )
     fetch.exfor( p, [ '20602017' ], note = 'Dilg et al. 1974, Zn metal' )

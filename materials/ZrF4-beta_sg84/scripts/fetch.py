@@ -30,37 +30,7 @@
 # by Koester et al. EXFOR has no measurements on ZrF4 (see README.md). Also
 # lists the tables transcribed from publications, kept in input/.
 
-import json
-import os
-
 from ncdataprep import fetch
-
-def mp_nac( prov, mpid ):
-    # Born effective charges and dielectric tensor of the pheasy phonon
-    # document of a Materials Project entry (needs
-    # MATERIALSPROJECT_USER_API_KEY), with the species and positions of its
-    # cell (that of fetch.mp_force_constants), in mp-<id>_nac.json.
-    from mp_api.client import MPRester
-    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
-        doc = next( d for d in m.materials.phonon.search(
-            material_ids = [ f'mp-{mpid}' ] )
-                    if str( getattr( d.phonon_method, 'value',
-                                     d.phonon_method ) ) == 'pheasy' )
-    s = doc.structure
-    out = { 'material_id' : f'mp-{mpid}', 'phonon_method' : 'pheasy',
-            'species' : [ str( x ) for x in s.species ],
-            'frac_coords' : s.frac_coords.tolist(),
-            'born' : [ [ list( r ) for r in b ] for b in doc.born ],
-            'dielectric' : [ list( r ) for r in doc.epsilon_static ] }
-    prov.add( f'mp-{mpid}_nac.json',
-              origin = f'Materials Project phonons of mp-{mpid}',
-              url = f'https://www.materialsproject.org/materials/mp-{mpid}',
-              terms = 'CC-BY-4.0',
-              licence_stated_at = ( 'https://next-gen.materialsproject.org/'
-                                    'about/terms' ),
-              note = ( 'Born effective charges and dielectric tensor of the '
-                       'pheasy phonons' ) ).write_text(
-                           json.dumps( out, indent = 1 ) + '\n' )
 
 def main():
     p = fetch.Provenance()
@@ -72,11 +42,11 @@ def main():
     fetch.mp_force_constants( p, 561384, note = (
         'DFT (VASP, pheasy, PBE), at its relaxed cell, VDOS and uij of the '
         'proposed data file' ) )
+    fetch.mp_born( p, 561384 )
     fetch.mp_force_constants( p, 1194272, note = (
         'DFT (VASP, pheasy, PBE), monoclinic beta-ZrF4, compared with the '
         'calorimetry of Westrum 1965' ) )
-    mp_nac( p, 561384 )
-    mp_nac( p, 1194272 )
+    fetch.mp_born( p, 1194272 )
     fetch.janaf( p, 'F-144', note = 'Cp and S of crystalline ZrF4, per mol '
                  'of ZrF4 (Westrum 1965 below 300 K, monoclinic beta-ZrF4)' )
     fetch.exfor( p, [ '21660016' ], note = 'free-atom scattering cross '

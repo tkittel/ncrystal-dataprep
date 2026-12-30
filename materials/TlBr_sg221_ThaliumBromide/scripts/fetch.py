@@ -313,6 +313,7 @@ def main():
     fetch.mp_phonon_dos( p, 22875, note = 'phonon DOS, compared' )
     fetch.mp_force_constants( p, 22875, note = ( 'force constants (pheasy),'
                                                  ' a candidate' ) )
+    fetch.mp_born( p, 22875 )
     tables( p )
     p.write()
 

@@ -128,6 +128,7 @@ def main():
     fetch.mp_phonon_dos( p, 2574, note = 'total phonon DOS' )
     fetch.mp_force_constants( p, 2574, note = ( 'force constants (pheasy),'
                                                 ' VDOS candidate and uij' ) )
+    fetch.mp_born( p, 2574 )
     fetch.janaf( p, 'O-052', note = ( 'ZrO2, monoclinic to 1478K, then'
                                       ' tetragonal (phase II)' ) )
     fetch.exfor( p, [ '21842023', '21842032' ], note = ( 'Koester et al.'

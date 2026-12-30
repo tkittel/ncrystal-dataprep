@@ -155,10 +155,11 @@ def main():
         fetch.mp_cif( p, 467, note = 'DFT, compared' )
         fetch.mp_force_constants( p, 467, note = ( 'VDOS candidate (pheasy, '
                                                    'at its relaxed cell)' ) )
+        fetch.mp_born( p, 467 )
         mp_elasticity( p, 467 )
     else:
         for f in ( 'mp-467.cif', 'mp-467_force_constants.json.xz',
-                   'mp-467_elasticity.json' ):
+                   'mp-467_born.json', 'mp-467_elasticity.json' ):
             if f in p.old:
                 p.entries[f] = p.old[f]
     fetch.phonondb( p, 467, 'dadeedff-7e62-47ef-b592-8fb73e4ab494',

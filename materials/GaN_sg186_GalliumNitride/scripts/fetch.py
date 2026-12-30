@@ -135,6 +135,7 @@ def main():
     fetch.phonondb( p, 804, 'cac95cd9-d717-4dd7-b051-cd330d744e0a' )
     fetch.mp_force_constants( p, 804, note = ( 'DFT (VASP, pheasy), at its '
                                                'relaxed cell' ) )
+    fetch.mp_born( p, 804 )
     fetch.exfor( p, [ '30756002', '21953008', '13728002' ],
                  note = 'elemental Ga and N2 gas, epithermal' )
     tables( p )

@@ -52,19 +52,11 @@ cell = { 'a' : 7.896, 'b' : 7.896, 'c' : 7.724, 'alpha' : 90, 'beta' : 90,
 temps = [ 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120,
           130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250,
           260, 270, 280, 290, 298.15, 300, 400, 500, 600, 700 ]
-NAC_FACTOR = 14.399652 # e^2/(4 pi eps0) in eV Aa, for VASP units
 
 def load_mp( mpid ):
-    inp = matutils.subdir( 'input' )
-    ph = phonons.load_mp( inp / f'mp-{mpid}_force_constants.json.xz' )
-    nac = json.loads( ( inp / f'mp-{mpid}_nac.json' ).read_text() )
-    uc = ph.unitcell
-    assert list( uc.symbols ) == nac['species']
-    assert np.allclose( uc.scaled_positions, nac['frac_coords'], atol = 1e-6 )
-    ph.nac_params = { 'born' : np.asarray( nac['born'] ),
-                      'dielectric' : np.asarray( nac['dielectric'] ),
-                      'factor' : NAC_FACTOR }
-    return ph
+    # With the Born charges and dielectric tensor of mp-<id>_born.json.
+    return phonons.load_mp( matutils.subdir( 'input' )
+                            / f'mp-{mpid}_force_constants.json.xz' )
 
 def thermal( ph, length = 160.0 ):
     # Harmonic Cv and S (J/(K mol ZrF4)) at temps, with phonopy on a dense

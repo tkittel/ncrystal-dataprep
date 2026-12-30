@@ -40,6 +40,7 @@ def main():
                     note = 'uij used' )
     fetch.mp_force_constants( p, 361, note = ( 'DFT (VASP, pheasy), at its '
                                                'relaxed cell' ) )
+    fetch.mp_born( p, 361 )
     fetch.janaf( p, 'Cu-019', note = 'Cp of crystalline Cu2O' )
     p.write()
 

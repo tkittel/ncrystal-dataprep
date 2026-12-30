@@ -43,6 +43,7 @@ def main():
     fetch.mp_force_constants( p, 4429, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell, VDOS and uij '
                                                 'used' ) )
+    fetch.mp_born( p, 4429 )
     fetch.phonondb( p, 5733, '11475495-e836-4aea-b16a-8d5295d27347',
                     note = 'wollastonite-2M, compared' )
     p.write()

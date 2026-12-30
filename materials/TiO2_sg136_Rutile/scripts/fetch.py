@@ -278,6 +278,7 @@ def main():
                     note = 'compared' )
     fetch.mp_force_constants( p, 2657, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell' ) )
+    fetch.mp_born( p, 2657 )
     fetch.janaf( p, 'O-043', note = 'rutile' )
     lan( p )
     tables( p )

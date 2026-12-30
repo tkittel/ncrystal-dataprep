@@ -143,6 +143,7 @@ def main():
                     note = 'compared' )
     fetch.mp_force_constants( p, 23713, note = ( 'DFT (VASP, pheasy), at its '
                                                  'relaxed cell, used' ) )
+    fetch.mp_born( p, 23713 )
     p.add( 'wu2007_tables.csv', origin = ( 'H. Wu, W. Zhou, T. J. Udovic, '
                                            'J. J. Rush and T. Yildirim, J. '
                                            'Alloys Compd. 436 (2007) 51' ),

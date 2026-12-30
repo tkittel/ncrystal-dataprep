@@ -146,6 +146,7 @@ def main():
     fetch.phonondb( p, 661, 'ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9' )
     fetch.mp_force_constants( p, 661, note = ( 'DFT (pheasy), at its'
                                                ' relaxed cell' ) )
+    fetch.mp_born( p, 661 )
     fetch.janaf( p, 'Al-071', note = 'Cp and S of crystalline AlN, per mol'
                  ' of AlN' )
     typed( p )

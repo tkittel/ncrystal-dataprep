@@ -393,6 +393,7 @@ def main():
     fetch.mp_cif( p, 6930, note = 'DFT' )
     fetch.mp_force_constants( p, 6930, note = ( 'DFT (VASP, pheasy), at '
                                                 'its relaxed cell' ) )
+    fetch.mp_born( p, 6930 )
     fetch.phonondb( p, 7000, 'ee371b43-32fd-4451-a705-f02fe8f2fb2d',
                     note = 'P3_121 (other hand), compared' )
     fetch.janaf( p, 'O-037', note = 'quartz' )

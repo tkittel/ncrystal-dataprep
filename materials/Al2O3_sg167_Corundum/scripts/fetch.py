@@ -838,6 +838,7 @@ def main():
                     note = 'VDOS and uij candidate' )
     fetch.mp_force_constants( p, 1143, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell, compared' ) )
+    fetch.mp_born( p, 1143 )
     fetch.janaf( p, 'Al-096', note = 'alpha-Al2O3' )
     fetch.exfor( p, [ '13761006', '14302002', '31743002' ] )
     tables( p )

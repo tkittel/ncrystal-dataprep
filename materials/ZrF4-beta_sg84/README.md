@@ -78,7 +78,7 @@ The triage findings were checked:
 - Materials Project mp-561384 (CC BY 4.0): CIF, force constants (pheasy,
   PBE, 2x2x2 supercell, at a=7.8999, c=7.7130 Aa, 0.05% and 0.14% from the
   measured cell), Born charges and dielectric tensor of the same phonon
-  document (`fetch.py`, `mp_nac`). Without them 0.04% of the modes are
+  document (`fetch.mp_born`). Without them 0.04% of the modes are
   imaginary (down to -0.81 THz), with them none.
 - Materials Project mp-1194272 (beta-ZrF4, C2/c, CC BY 4.0): force
   constants, Born charges and dielectric tensor, for the comparison with

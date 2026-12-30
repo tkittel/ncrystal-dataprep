@@ -229,6 +229,7 @@ def main():
     fetch.phonondb( p, 22916, '40b6c9b7-07a5-4426-9133-2ae72cd3f9bb' )
     fetch.mp_cif( p, 22916, note = 'DFT, cited by the data file' )
     fetch.mp_force_constants( p, 22916 )
+    fetch.mp_born( p, 22916 )
     fetch.janaf( p, 'Br-027', note = ( 'Cp and S of crystalline NaBr, per '
                                        'mol of NaBr' ) )
     fetch.exfor( p, [ '21842019' ], note = (

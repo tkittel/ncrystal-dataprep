@@ -285,8 +285,10 @@ def main():
     if os.environ.get( 'MATERIALSPROJECT_USER_API_KEY' ):
         fetch.mp_cif( p, 2741, note = 'DFT' )
         fetch.mp_force_constants( p, 2741, note = 'VDOS candidate' )
+        fetch.mp_born( p, 2741 )
     else:
-        for f in ( 'mp-2741.cif', 'mp-2741_force_constants.json.xz' ):
+        for f in ( 'mp-2741.cif', 'mp-2741_force_constants.json.xz',
+                   'mp-2741_born.json' ):
             if f in p.old:
                 p.entries[f] = p.old[f]
     fetch.phonondb( p, 2741, 'e656e00b-aeae-46a8-b882-7e828ae0bbb7',

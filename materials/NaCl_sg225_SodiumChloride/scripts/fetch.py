@@ -412,6 +412,7 @@ def main():
                    'of NCrystal 4.4.6, compared with the NIMS entry' )
     fetch.mp_cif( p, 22862, note = 'DFT structure, cited by the data file' )
     fetch.mp_force_constants( p, 22862, note = 'VDOS of a candidate' )
+    fetch.mp_born( p, 22862 )
     fetch.janaf( p, 'Cl-053', note = ( 'Cp and S of crystalline NaCl, per mol'
                                        ' of NaCl' ) )
     fetch.exfor( p, [ '21660012', '21660017' ], note = (

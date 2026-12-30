@@ -42,6 +42,7 @@ def main():
                     note = 'uij and VDOS candidate' )
     fetch.mp_force_constants( p, 23710, note = ( 'DFT (VASP, pheasy), at its '
                                                  'relaxed cell, compared' ) )
+    fetch.mp_born( p, 23710 )
     fetch.janaf( p, 'H-056', note = 'MgH2 (cr)' )
     p.add( 'granada2021_mgh2.json', origin = (
         'ncrystal-datalib: total cross sections of MgH2 at 20 and 293K '

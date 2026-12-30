@@ -494,6 +494,7 @@ def main():
     fetch.phonondb( p, 1249, '1c3552f6-be5d-42a4-a73d-ee485ca5ddc5' )
     fetch.mp_force_constants( p, 1249, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell, compared' ) )
+    fetch.mp_born( p, 1249 )
     fetch.janaf( p, 'F-072', note = ( 'Cp of crystalline MgF2, per mol of '
                                       'MgF2' ) )
     fetch.exfor( p, [ '21660023', '21660011' ], note = ( 'Koester et al. '

@@ -265,6 +265,7 @@ def main():
     fetch.phonondb( p, 1342, '0ffa73a5-793e-4941-be48-cb69d52f141e' )
     fetch.mp_cif( p, 1342, note = 'DFT' )
     fetch.mp_force_constants( p, 1342 )
+    fetch.mp_born( p, 1342 )
     fetch.janaf( p, 'Ba-034', note = ( 'Cp and S of crystalline BaO, per mol '
                                        'of BaO' ) )
     tables( p )

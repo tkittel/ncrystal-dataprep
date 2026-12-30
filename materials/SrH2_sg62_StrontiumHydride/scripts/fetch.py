@@ -107,6 +107,7 @@ def main():
                     note = 'VDOS and uij candidate' )
     fetch.mp_force_constants( p, 23714, note = ( 'DFT (VASP, pheasy), at its'
                                                  ' relaxed cell, compared' ) )
+    fetch.mp_born( p, 23714 )
     colognesi( p )
     p.write()
 

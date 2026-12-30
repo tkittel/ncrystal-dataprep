@@ -50,7 +50,6 @@ sites = { 'Be' : ( 0.3865, 0.1465, 0.3758 ), 'N1' : ( 0.9785, 0, 0.25 ),
 # Mesh length (Aa) of the uij and per-axis curves, and the most q-points
 # times atoms of the element curves (see phonons.analyse).
 LENGTH, DOS_QMAX = 50.0, 6e5
-NAC_FACTOR = 14.399652 # e^2/(4 pi eps0) in eV Aa, for VASP units
 
 def info():
     c = NC.NCMATComposer()
@@ -60,18 +59,6 @@ def info():
     for el in ( 'Be', 'N' ):
         c.set_dyninfo_debyetemp( el, 900 )
     return NC.directMultiCreate( c.create_ncmat() ).info
-
-def with_nac( ph, f ):
-    # Born charges and dielectric tensor of the Materials Project (same
-    # atoms in the same order as its force constants, checked).
-    d = json.loads( f.read_text() )
-    assert d['species'] == list( ph.primitive.symbols )
-    dp = np.array( d['frac_coords'] ) - ph.primitive.scaled_positions
-    assert np.abs( dp - np.round( dp ) ).max() < 1e-5
-    ph.nac_params = { 'born' : np.array( d['born'] ),
-                      'dielectric' : np.array( d['epsilon'] ),
-                      'factor' : NAC_FACTOR }
-    return ph
 
 def match( ph, inf, conv ):
     # As phonons.match_setting, for a unit cell of phonopy which may be the
@@ -139,8 +126,8 @@ def main():
     inf = info()
     res = { 'phonondb' : one( phonons.load(
         inp / 'phonondb_mp-18337_phonopy_params.yaml.xz' ), inf ) }
-    mp = phonons.load_mp( inp / 'mp-18337_force_constants.json.xz' )
-    res['mp'] = one( with_nac( mp, inp / 'mp-18337_born.json' ), inf )
+    res['mp'] = one( phonons.load_mp(
+        inp / 'mp-18337_force_constants.json.xz' ), inf )
     with lzma.open( inp / 'mp-18337_force_constants.json.xz' ) as f:
         res['mp']['supercell_matrix'] = json.load( f )['supercell_matrix']
     for key, title in ( ( 'phonondb', 'Be3N2 from phonondb mp-18337 '

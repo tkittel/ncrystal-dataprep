@@ -365,6 +365,7 @@ def main():
     fetch.mp_cif( p, 1265, note = 'DFT' )
     fetch.phonondb( p, 1265, 'ff262e33-6acb-4d33-b084-7764a54eca35' )
     fetch.mp_force_constants( p, 1265 )
+    fetch.mp_born( p, 1265 )
     fetch.janaf( p, 'Mg-008', note = 'Cp and S of crystalline MgO, per mol '
                  'of MgO' )
     fetch.exfor( p, [ '13761005', '13761004' ],

@@ -264,6 +264,7 @@ def main():
                                           'diffraction at high temperature' ) )
     fetch.mp_cif( p, 2605, note = 'DFT' )
     fetch.mp_force_constants( p, 2605 )
+    fetch.mp_born( p, 2605 )
     fetch.phonondb( p, 2605, '36b17b1b-02dc-41de-b6d0-436ed08644b9' )
     fetch.janaf( p, 'Ca-027', note = 'Cp and S of crystalline CaO, per mol '
                  'of CaO' )

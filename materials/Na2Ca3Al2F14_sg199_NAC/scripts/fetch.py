@@ -42,6 +42,7 @@ def main():
                                              'relaxed cell' ) )
     fetch.mp_force_constants( p, 555730, note = ( 'DFT (VASP, pheasy), at '
                                                   'its relaxed cell' ) )
+    fetch.mp_born( p, 555730 )
     p.write()
 
 if __name__ == '__main__':

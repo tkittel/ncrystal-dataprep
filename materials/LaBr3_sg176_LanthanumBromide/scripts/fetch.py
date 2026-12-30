@@ -186,10 +186,11 @@ def main():
                                         ' X-ray diffraction, crystal 1, cited'
                                         ' by the data file' ) )
     mp = ( 'mp-23263.cif', 'mp-23263_force_constants.json.xz',
-           'mp-23263_elasticity.json' )
+           'mp-23263_born.json', 'mp-23263_elasticity.json' )
     if os.environ.get( 'MATERIALSPROJECT_USER_API_KEY' ):
         fetch.mp_cif( p, 23263, note = 'DFT relaxation (PBE)' )
         fetch.mp_force_constants( p, 23263, note = 'VDOS candidate' )
+        fetch.mp_born( p, 23263 )
         mp_elasticity( p, 23263, note = ( 'DFT elastic constants (PBE), for '
                                           'the bulk modulus' ) )
     else:

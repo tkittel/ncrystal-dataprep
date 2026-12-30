@@ -42,6 +42,7 @@ def main():
     fetch.mp_cif( p, 390, note = 'DFT' )
     fetch.mp_force_constants( p, 390, note = ( 'DFT (VASP, pheasy), at its '
                                                'relaxed cell' ) )
+    fetch.mp_born( p, 390 )
     fetch.phonondb( p, 390, 'a241b2c3-70d6-4e0a-9230-952b44c6acf1',
                     note = 'compared' )
     fetch.janaf( p, 'O-042', note = 'anatase' )

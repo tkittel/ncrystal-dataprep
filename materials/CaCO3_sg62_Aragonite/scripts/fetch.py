@@ -50,6 +50,7 @@ def main():
                     note = 'compared' )
     fetch.mp_force_constants( p, 4626, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell' ) )
+    fetch.mp_born( p, 4626 )
     p.write()
 
 if __name__ == '__main__':

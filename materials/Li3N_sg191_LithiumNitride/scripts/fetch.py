@@ -46,6 +46,7 @@ def main():
                     note = 'compared' )
     fetch.mp_force_constants( p, 2251, note = ( 'DFT (VASP, pheasy), at its '
                                                 'relaxed cell' ) )
+    fetch.mp_born( p, 2251 )
     fetch.janaf( p, 'Li-034', note = 'Li3N' )
     p.write()
 

@@ -423,6 +423,7 @@ def main():
                     note = 'DFT (VASP, PBEsol), at its relaxed cell' )
     fetch.mp_force_constants( p, 149, note = ( 'DFT (VASP, pheasy), at its '
                                                'relaxed cell' ) )
+    fetch.mp_born( p, 149 )
     fetch.janaf( p, 'Si-001', note = 'Cp and S of crystalline Si' )
     fetch.exfor( p, EXFOR )
     tables( p )

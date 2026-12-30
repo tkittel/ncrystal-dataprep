@@ -94,13 +94,21 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-23879"
  },
- "mp-23879_force_constants.json.xz": {
+ "mp-23879_born.json": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
-  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "note": "Born effective charges and dielectric tensor (epsilon_static of the phonon document, the electronic one) of the pheasy calculation",
   "origin": "Materials Project phonons of mp-23879",
-  "retrieved": "2026-12-13",
+  "retrieved": "2026-12-30",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-23879"
+ },
+ "mp-23879_force_constants.json.xz": {
+  "origin": "Materials Project phonons of mp-23879",
+  "url": "https://www.materialsproject.org/materials/mp-23879",
+  "terms": "CC-BY-4.0",
+  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
+  "note": "DFT (VASP, pheasy), at its relaxed cell",
+  "retrieved": "2026-12-30"
  },
  "phonondb_mp-23879_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5",

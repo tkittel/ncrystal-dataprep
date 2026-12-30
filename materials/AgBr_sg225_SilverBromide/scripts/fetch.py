@@ -384,8 +384,10 @@ def main():
     if os.environ.get( 'MATERIALSPROJECT_USER_API_KEY' ):
         fetch.mp_cif( p, 23231, note = 'DFT structure, listed as compatible' )
         fetch.mp_force_constants( p, 23231, note = 'VDOS candidate' )
+        fetch.mp_born( p, 23231 )
     else:
-        for f in ( 'mp-23231.cif', 'mp-23231_force_constants.json.xz' ):
+        for f in ( 'mp-23231.cif', 'mp-23231_force_constants.json.xz',
+                   'mp-23231_born.json' ):
             if f in p.old:
                 p.entries[f] = p.old[f]
     fetch.exfor( p, [ '21376002', '21842019' ], note = (

@@ -53,15 +53,10 @@ def load( key, nac = True ):
         if not nac:
             ph.nac_params = None
         return ph
-    ph = phonons.load_mp( inp / 'mp-5348_force_constants.json.xz' )
-    if nac:
-        # Born charges and dielectric constant of the Materials Project (in
-        # the order of the atoms of the force constants), VASP units.
-        d = json.loads( ( inp / 'mp-5348_nac.json' ).read_text() )
-        ph.nac_params = { 'born' : np.array( d['born'] ),
-                          'dielectric' : np.array( d['dielectric'] ),
-                          'factor' : 14.399652 }
-    return ph
+    # With nac, the Born charges and dielectric tensor of the Materials
+    # Project (mp-5348_born.json).
+    return phonons.load_mp( inp / 'mp-5348_force_constants.json.xz',
+                            nac = nac )
 
 def hexagonal( ph ):
     # Hexagonal cell (rows, Aa) of a rhombohedral unit cell (obverse

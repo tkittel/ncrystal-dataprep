@@ -43,6 +43,7 @@ def main():
     fetch.mp_cif( p, 6922, note = 'DFT' )
     fetch.mp_force_constants( p, 6922, note = ( 'DFT (VASP, pheasy), at '
                                                 'its relaxed cell' ) )
+    fetch.mp_born( p, 6922 )
     fetch.phonondb( p, 6922, '93d8ebae-5983-49de-b34c-61e055f72d0b',
                     note = 'compared' )
     fetch.phonondb( p, 7000, 'ee371b43-32fd-4451-a705-f02fe8f2fb2d',

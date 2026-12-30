@@ -46,8 +46,10 @@ def main():
                     note = 'VDOS, positions and uij used' )
     fetch.mp_force_constants( p, 696746, note = ( 'DFT (VASP, pheasy), at '
                                                   'its relaxed cell' ) )
+    fetch.mp_born( p, 696746 )
     fetch.mp_force_constants( p, 1238815, note = ( 'DFT (VASP, pheasy), at '
                                                    'its relaxed cell' ) )
+    fetch.mp_born( p, 1238815 )
     fetch.janaf( p, 'C-008', note = 'Cp of crystalline B4C' )
     p.write()
 

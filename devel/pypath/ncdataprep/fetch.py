@@ -164,6 +164,38 @@ def mp_force_constants( prov, mpid, method = 'pheasy', note = None ):
               **( { 'note' : note } if note else {} ) ).write_bytes(
                   lzma.compress( json.dumps( out ).encode() ) )
 
+def mp_born( prov, mpid, method = 'pheasy' ):
+    # Born effective charges and dielectric tensor of the phonons of a
+    # Materials Project entry, in mp-<id>_born.json (phonons.load_mp applies
+    # them when the file is next to the force constants). The dielectric
+    # tensor is epsilon_static of the phonon document, the electronic one.
+    # Species and positions are those of the cell of the force constants, to
+    # check the order of the atoms.
+    from mp_api.client import MPRester
+    with MPRester( os.environ['MATERIALSPROJECT_USER_API_KEY'] ) as m:
+        doc = next( d for d in m.materials.phonon.search(
+            material_ids = [ f'mp-{mpid}' ] )
+                    if str( getattr( d.phonon_method, 'value',
+                                     d.phonon_method ) ) == method )
+    if doc.born is None:
+        raise RuntimeError( f'mp-{mpid}: no Born effective charges' )
+    s = doc.structure
+    out = { 'material_id' : f'mp-{mpid}', 'phonon_method' : method,
+            'species' : [ str( x ) for x in s.species ],
+            'frac_coords' : s.frac_coords.round( 8 ).tolist(),
+            'born' : [ [ [ float( x ) for x in r ] for r in z ]
+                       for z in doc.born ],
+            'epsilon' : [ [ float( x ) for x in r ]
+                          for r in doc.epsilon_static ] }
+    prov.add( f'mp-{mpid}_born.json',
+              origin = f'Materials Project phonons of mp-{mpid}',
+              url = f'{_mp}mp-{mpid}', terms = 'CC-BY-4.0',
+              licence_stated_at = _mp_terms,
+              note = ( 'Born effective charges and dielectric tensor '
+                       '(epsilon_static of the phonon document, the '
+                       f'electronic one) of the {method} calculation' )
+             ).write_text( json.dumps( out, indent = 1 ) + '\n' )
+
 def phonondb( prov, mpid, uuid, note = None ):
     # The phonopy_params.yaml.xz of an entry of the phonondb of A. Togo
     # (uuid: the ID of the entry in the NIMS Materials Data Repository).

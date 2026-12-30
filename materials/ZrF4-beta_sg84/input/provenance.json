@@ -31,17 +31,17 @@
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/F-144.txt"
  },
- "mp-1194272_force_constants.json.xz": {
+ "mp-1194272_born.json": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
-  "note": "DFT (VASP, pheasy, PBE), monoclinic beta-ZrF4, compared with the calorimetry of Westrum 1965",
+  "note": "Born effective charges and dielectric tensor (epsilon_static of the phonon document, the electronic one) of the pheasy calculation",
   "origin": "Materials Project phonons of mp-1194272",
-  "retrieved": "2026-12-29",
+  "retrieved": "2026-12-30",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-1194272"
  },
- "mp-1194272_nac.json": {
+ "mp-1194272_force_constants.json.xz": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
-  "note": "Born effective charges and dielectric tensor of the pheasy phonons",
+  "note": "DFT (VASP, pheasy, PBE), monoclinic beta-ZrF4, compared with the calorimetry of Westrum 1965",
   "origin": "Materials Project phonons of mp-1194272",
   "retrieved": "2026-12-29",
   "terms": "CC-BY-4.0",
@@ -55,17 +55,17 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-561384"
  },
- "mp-561384_force_constants.json.xz": {
+ "mp-561384_born.json": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
-  "note": "DFT (VASP, pheasy, PBE), at its relaxed cell, VDOS and uij of the proposed data file",
+  "note": "Born effective charges and dielectric tensor (epsilon_static of the phonon document, the electronic one) of the pheasy calculation",
   "origin": "Materials Project phonons of mp-561384",
-  "retrieved": "2026-12-29",
+  "retrieved": "2026-12-30",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-561384"
  },
- "mp-561384_nac.json": {
+ "mp-561384_force_constants.json.xz": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
-  "note": "Born effective charges and dielectric tensor of the pheasy phonons",
+  "note": "DFT (VASP, pheasy, PBE), at its relaxed cell, VDOS and uij of the proposed data file",
   "origin": "Materials Project phonons of mp-561384",
   "retrieved": "2026-12-29",
   "terms": "CC-BY-4.0",

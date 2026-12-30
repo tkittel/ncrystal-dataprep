@@ -41,13 +41,18 @@ def load( path, masses = None ):
     import phonopy
     return _set_masses( phonopy.load( path, log_level = 0 ), masses )
 
-def load_mp( path, masses = None ):
+def load_mp( path, masses = None, nac = True ):
     # A phonopy object from the force constants of the Materials Project
-    # (fetch.mp_force_constants), with masses replaced as in load.
+    # (fetch.mp_force_constants), with masses replaced as in load. With nac,
+    # the Born effective charges and dielectric tensor of mp-<id>_born.json
+    # next to it (fetch.mp_born) are applied, if that file exists.
     import lzma
+    import pathlib
 
     import phonopy
+    from phonopy.interface.calculator import get_physical_units
     from phonopy.structure.atoms import PhonopyAtoms
+    path = pathlib.Path( path )
     with lzma.open( path ) as f:
         d = json.load( f )
     ph = phonopy.Phonopy( PhonopyAtoms( symbols = d['species'],
@@ -56,6 +61,21 @@ def load_mp( path, masses = None ):
                           supercell_matrix = d['supercell_matrix'],
                           primitive_matrix = d['primitive_matrix'] )
     ph.force_constants = np.asarray( d['force_constants'] )
+    fb = path.parent / path.name.replace( '_force_constants.json.xz',
+                                          '_born.json' )
+    if nac and fb.is_file():
+        b = json.loads( fb.read_text() )
+        dx = np.asarray( b['frac_coords'] ) - np.asarray( d['frac_coords'] )
+        if b['species'] != d['species'] or np.abs( dx - dx.round() ).max() \
+           > 1e-6:
+            raise RuntimeError( f'{fb.name}: atoms differ from {path.name}' )
+        if len( b['born'] ) != len( ph.primitive ):
+            raise RuntimeError( f'{fb.name}: not one charge per atom of the'
+                                ' primitive cell' )
+        ph.nac_params = { 'born' : np.asarray( b['born'] ),
+                          'dielectric' : np.asarray( b['epsilon'] ),
+                          'factor' : get_physical_units().Hartree
+                          * get_physical_units().Bohr }
     return _set_masses( ph, masses )
 
 def _set_masses( ph, masses ):
