@@ -29,7 +29,7 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 
 - Structure: COD 9008459 (Wyckoff 1963, the AMCSD 0011135 entry, as its
   CIF says) has a=4.0862 Aa, Ag at (0,0,0), as the file. Density 10.5013
-  g/cm3. mp-124 (PBE) has a=4.1044 Aa (+0.45%), same pattern (Bragg cross
+  g/cm3. mp-124 (DFT) has a=4.1044 Aa (+0.45%), same pattern (Bragg cross
   sections 2.0% apart on average from 0.5 to 6 Aa, from the cell alone).
   Listed as compatible.
 - Header: the title lacked formula and space group, there was no phase
@@ -100,7 +100,7 @@ energies of the curve scaled to the entropy at:
 | --- | --- | --- | --- | --- |
 | energy scale | 1.046 | 1.075 | 1.079 | 1.070 |
 | msd at 293.15K [Aa^2] | 0.00997 | 0.00945 | 0.00937 | 0.00953 |
-| Bragg at 0.5 / 0.8 / 1 / 2 Aa, 293.15K | +9.4 / +7.5 / +5.6 / +1.7% | +15.6 / +12.1 / +8.9 / +2.8% | +16.6 / +12.9 / +9.4 / +2.9% | +14.6 / +11.4 / +8.4 / +2.6% |
+| Bragg at 0.5 / 0.8 / 1 / 2 Aa, 293.15K | +9.4 / +7.5 / +5.6 / +1.8% | +15.6 / +12.1 / +8.9 / +2.8% | +16.6 / +12.9 / +9.5 / +2.9% | +14.6 / +11.4 / +8.4 / +2.6% |
 
 Total cross sections change by at most 0.03% (absorption dominates). The
 scaled curve at 50K matches the measured msd (0.0100 Aa^2), those at 100

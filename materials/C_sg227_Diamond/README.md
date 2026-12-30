@@ -26,8 +26,11 @@ The triage of 2026-12-17 found no physics problem and only header gaps. Its
 claims were checked:
 
 - Cell: 3.56679 Aa agrees with the precision cells of COD 9012290
-  (Straumanis and Aka 1951, 3.56672 Aa at 293.15K), 9011997 (Hom et al.
-  1975, 3.566986 Aa at 298.15K) and 2300702 (Houben et al. 2023, 3.566636
+  (M. E. Straumanis and E. Z. Aka, J. Am. Chem. Soc. 73 (1951) 5643,
+  https://doi.org/10.1021/ja01156a043, 3.56672 Aa at 293.15K), 9011997
+  (T. Hom, W. Kiszenik and B. Post, J. Appl. Cryst. 8 (1975) 457,
+  https://doi.org/10.1107/S0021889875010965, 3.566986 Aa at 298.15K) and
+  2300702 (Houben et al. 2023, 3.566636
   Aa at 293K) within 0.01%. mp-66 (DFT) has a=3.5607 Aa (-0.17%). Bragg
   cross sections differ by 0.00 to 0.01% (COD) and 0.79% (mp-66) on average
   (`results/plots/structures.svg`).

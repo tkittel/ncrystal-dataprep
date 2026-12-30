@@ -179,7 +179,7 @@ their phonon dispersion of pyrolytic graphite, calculated with Phonopy
 [PHONOPY]""",
     'mp' : """\
 calculated with Phonopy [PHONOPY] from the force constants of mp-48 of the
-Materials Project [MP] (PBE, pheasy, c = 7.08Aa, without van der Waals
+Materials Project [MP] (pheasy, c = 7.08Aa, without van der Waals
 binding)""" }
 
 references = {

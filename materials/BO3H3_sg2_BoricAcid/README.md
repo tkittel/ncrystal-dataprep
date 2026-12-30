@@ -70,8 +70,8 @@ At 293.15K, all with the dynamics of the proposed file:
   (0.0128): a typo for 0.0123, fixed by `plots.py` for the comparison.
 - COD 9014010 (Zachariasen 1934) has idealised positions (all z=1/4) and H
   placed 1.35 Aa from O. COD 7134159 has X-ray H positions (O-H 0.83 Aa).
-  Both give Bragg cross sections 11-12% off and are no longer listed as
-  compatible. COD 9007675 and mp-23791 are kept.
+  Both give Bragg cross sections 11-12% off and are not listed as
+  compatible (NCrystal 4.4.6 listed them). COD 9007675 and mp-23791 are kept.
 - COD 7134159 gives 167(90)K, but its volume equals that at 105K (it would
   be about 1.5% larger at 167K with the expansion above), so it was
   probably measured nearer 105K.
@@ -142,7 +142,7 @@ the usual form, with 2 b12 hk etc., reproduces the rms amplitudes of Table
 6 (within 0.006 Aa, the other one makes the middle axis 0.03-0.05 Aa too
 large). The tilts of the largest axis to c* agree within 5 deg, except for
 O(2) (20 deg against 7). `compare.check_uij` (d>0.5 Aa, 3956 hkl) agrees
-to 3e-13, and with U11 and U33 swapped the deviation is 160.
+to 3e-13, and with U11 and U33 swapped the deviation is 220.
 
 | Craven and Sabine (Aa^2) | Ueq | in the layers | normal (U33) |
 | --- | --- | --- | --- |

@@ -23,16 +23,16 @@ Changes against Au_sg225.ncmat of NCrystal 4.4.6:
 - Cell a=4.07825 Aa, density 19.288 g/cm3: agrees with COD 9008463 and with
   Jette and Foote 1935 (4.0704 kX = 4.0786 Aa at 25C) and Suh et al. 1988
   (4.072 Aa at 293K). Bragg cross sections of these entries differ by
-  0.4 to 0.5% on average (`results/plots/structures.svg`). mp-81 (PBE) is
+  0.4 to 0.5% on average (`results/plots/structures.svg`). mp-81 (DFT) is
   2.3% larger. No quick fix needed.
 - The VDOS is exactly Table 4 of the Landolt-Boernstein chapter (0.75 to
   4.65 THz in steps of 0.05 THz, 79 points), the M1 model of Lynn et al.
-  1973 at 295 K. The old header cited only the volume (ISBN, book DOI).
+  1973 at 295 K. The header of NCrystal 4.4.6 cited only the volume (ISBN, book DOI).
 - Triage said the Materials Project has no phonons for Au: mp-81 has
   pheasy phonons (fetched, `input/mp-81_phonon_dos.json`). Its curve is 7%
   softer (mean energy 10.79 against 11.59 meV, at its relaxed cell
-  a=4.099 Aa) and gives msd 0.00931 Aa^2 at 293.15K, 19% above the file.
-  PBE is known to underbind gold, so it is shown as a comparison only.
+  a=4.099 Aa) and gives msd 0.00931 Aa^2 at 293.15K, 19% above the file
+  and 29% above Butt et al. 1988, so it is shown as a comparison only.
 - The other triage claims were checked and hold (msd, EXFOR ratios).
 
 ## Sources
@@ -41,8 +41,8 @@ Changes against Au_sg225.ncmat of NCrystal 4.4.6:
   (CC BY 4.0), EXFOR subentries listed in `scripts/fetch.py`.
 - H. R. Schober and P. H. Dederichs, "Au", Landolt-Boernstein III/13a
   (1981) 18, https://doi.org/10.1007/10201666_5: Table 4 is the VDOS.
-- J. W. Lynn, H. G. Smith and R. M. Nicklow, Phys. Rev. B 8 (1973) 3493:
-  the phonons behind the curve (not read).
+- J. W. Lynn, H. G. Smith and R. M. Nicklow, Phys. Rev. B 8 (1973) 3493,
+  https://doi.org/10.1103/PhysRevB.8.3493: the phonons behind the curve (not read).
 - J. W. Arblaster, "Thermodynamic Properties of Gold", J. Phase Equilib.
   Diffus. 37 (2016) 229, https://doi.org/10.1007/s11669-016-0449-z: Cp
   and S from 5 to 298.15K (Table 17) and the electronic coefficient

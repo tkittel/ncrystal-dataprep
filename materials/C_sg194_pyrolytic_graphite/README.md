@@ -82,7 +82,8 @@ Read for this material:
   first column "P1", but the text says that refinement had a centre of
   symmetry at the origin (P-1): a misprint, noted in
   `input/trucano1975_table2.csv`.
-- Chen, Trucano and Stewart, Acta Cryst. A33 (1977) 823 (all): X-ray
+- Chen, Trucano and Stewart, Acta Cryst. A33 (1977) 823,
+  doi:10.1107/S0567739477001995 (all): X-ray
   charge density refinements (Mo Kα, natural crystal 0.2 x 0.4 x 0.04 mm,
   mosaic 0.4 to 0.8°, 293 K, sinθ/λ up to 1.2 Å⁻¹, cell a 2.461(4),
   c 6.706(2) Å). Table 2 gives U11 and U33 of both sites for six
@@ -219,7 +220,7 @@ held:
   scattering, in-plane branches up to 200 meV), and tables of the in-plane
   branches of Mohr et al. (figures only): would test the in-plane optical
   modes of the calculations. Not asked for: Cv above 300 K (where those modes count)
-  is the same within 0.4% for DFPT, ENDF/B-VIII.0 and mp-48.
+  is the same within 1% for DFPT, ENDF/B-VIII.0 and mp-48 from 500 K.
 - Bosak et al., Phys. Rev. B 75 (2007) 153408 (elastic constants of
   single crystals by inelastic X-ray scattering): C44 of a single crystal,
   against the 0.40 of pyrolytic graphite used here. Not asked for: the
@@ -243,7 +244,7 @@ held:
   correction) and Hsieh and Colella, Solid State Commun. 63 (1987) 47
   (U33 from 4.2 to 296 K): not asked for, they would test the
   displacements along c at low and high temperatures, which only the
-  biased changes of Ludsteck do now, but the choice rests on 293 K.
+  biased changes of Ludsteck test among the data held, but the choice rests on 293 K.
 
 ## Structure
 
@@ -251,7 +252,7 @@ Kept: Trucano and Chen 1975 (COD 9011577), neutron, the source of the
 file. COD 9000046 (Fmmm setting) and 9008569 (P6_3mc) describe the same
 structure with a 0.3% smaller cell (Bragg cross sections within 3 to
 4.5%, `results/plots/structures.svg`) and are listed as compatible.
-mp-48 (PBE, c = 7.80 Å) only matches in topology. The cell of Chen,
+mp-48 (c = 7.80 Å) only matches in topology. The cell of Chen,
 Trucano and Stewart at 293 K (a 2.461(4), c 6.706(2) Å) agrees within
 0.1%.
 
@@ -438,7 +439,7 @@ K, 0.4%), S/S-1 at 50, 100, 200 and 298 K:
 Above 300 K (Cv against NIST-JANAF Cp, which includes Cp - Cv, about
 0.5% at 300 K and 1 to 2% at 2000 K): DFPT -1.8% at 500 K, -2.8% at
 1000 K, -5.1% at 2000 K. ENDF/B-VIII.0 and mp-48 within 1% of it from 500
-K, the Nicklow model 4 to 8% lower at 500 to 1000 K. The measured Cp of
+K, the Nicklow model 9.6% and 5.2% below NIST-JANAF at 500 and 1000 K. The measured Cp of
 nuclear graphites (Pavlov et al., IM1-24, 1647 to 2488 K, and Razouk et
 al., IG210, 1277 to 2877 K) lie 3 to 11% below NIST-JANAF up to 2500 K,
 and Razouk et al. 2.6% above it at 2877 K. So above 500 K the calorimetry
@@ -457,7 +458,7 @@ shape):
   -0.12 b by mp-48, and only 0.26, 0.22, 0.18 b by the Nicklow model (too
   stiff).
 - Above the cut-off, polycrystalline samples at room temperature (Neill,
-  Harvey 1982): the candidates differ by under 1% (the DFPT within 0.4%
+  Harvey 1982): the candidates differ by under 1.3% (the DFPT within 0.4%
   of ENDF/B-VIII.0 and the Nicklow model at 2 to 10 meV).
 - Pyrolytic samples with c along the beam (Harvey 1977, Egelstaff, with
   `bragg=0`): all candidates far below (5 to 95%), as these samples
@@ -514,7 +515,7 @@ bending modes do not follow.
 
 Choice: none agrees within the uncertainties. The DFPT is proposed as the
 least bad. The cross sections weigh most, and there it is as good as any:
-above the Bragg cut-off all candidates agree within 1%, and below it the
+above the Bragg cut-off all candidates agree within 1.3%, and below it the
 DFPT and ENDF/B-VIII.0 follow the rise with temperature (Palevsky), the
 Nicklow model does not. In the Bragg intensities of 00l (through the
 msd) the DFPT (+16% msd, 1 to 12% low) and ENDF/B-VIII.0 (-13%, 1 to 11%
@@ -550,18 +551,19 @@ Plots: `results/plots/vdos.svg`, `results/plots/heatcapacity.svg`, `results/plot
 `output/C_sg194_pyrolytic_graphite.ncmat` (DFPT) as final, with the
 Nicklow model and mp-48 as extra `[[datafile]]` (on request). The
 ENDF/B-VIII.0 curve is the existing stdlib file, shown in the builds for
-the review. From the existing plots:
+the review. Against the plots of ncrystal-datalib for the file of NCrystal
+4.4.6:
 
 - Plot 1 (polycrystalline, `xmin` 1e-7): kept 14181002, 13733003,
   23721003 to 005 (on request), 11361002 (on request). Added 11359002
-  (Walton, from the old plot 3, which applied temperatures to it although
+  (Walton, from plot 3, which applied temperatures to it although
   EXFOR gives none). 21016002 (pyrolytic) moved to the pyrolytic plot.
-- Plot 2 (13761003, pyrolytic): now with `bragg=0`, plus 21149003 and
+- Plot 2 (13761003, pyrolytic): with `bragg=0`, plus 21149003 and
   21016002 on request.
-- Plot 3 (temperatures): now only Palevsky (11782002), the one set with
+- Plot 3 (temperatures): only Palevsky (11782002), the one set with
   temperatures, with 300 and 1020 K shown and 478 and 720 K on request.
   21149003 has no temperature in EXFOR and moved to the pyrolytic plot.
-- Still left out: 13761002 (the same sample 3° off normal),
+- Left out: 13761002 (the same sample 3° off normal),
   21149002 (beam along the basal planes, texture of the sample not
   stated), 21016004 (electro-graphite foil, up to
   4000 b), 20311002 (glassy carbon with H), 23721002 (two cross sections
@@ -577,9 +579,9 @@ the review. From the existing plots:
   candidates differ in Cv by under 1% above 500 K, and the measured
   graphites lie 3 to 11% below NIST-JANAF at 1300 to 2500 K (Razouk +2.6%
   at 2900 K). So above about 500 K the plot tells nothing between the
-  candidates. It shows the expected order: harmonic Cv below Cp
-  (NIST-JANAF) by 0.4% at 500 K, 2.3% at 1000 K, 4.9% at 2000 K and 8% at
-  3000 K, more than Cp - Cv alone, the rest being anharmonic and other
+  candidates. It shows the expected order: harmonic Cv (DFPT, ENDF/B-VIII.0,
+  mp-48) below Cp (NIST-JANAF) by 0.8 to 1.8% at 500 K, 2.4 to 2.8% at
+  1000 K, 4.9 to 5.1% at 2000 K and 8% at 3000 K, more than Cp - Cv alone, the rest being anharmonic and other
   terms (vacancies near 3000 K).
 - Entropy (new): DeSorbo and Tyler, Table II, from 50 K (below, the part
   extrapolated under 13 K is over 6%), and NIST-JANAF from 350 to 3000 K

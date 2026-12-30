@@ -43,12 +43,12 @@ from ncdataprep import compare, matutils, plots, review
 OLD = compare.old( 'ENDF/B-VIII.0 crystalline graphite' )
 NEW = compare.proposed( 'own DFPT, LDA (Quantum ESPRESSO)' )
 NICK = compare.candidate( 'force model of Nicklow et al. 1972' )
-MP = compare.candidate( 'Materials Project mp-48 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-48 (pheasy)' )
 cifs = ( ( 'COD 9011577 (Trucano 1975, neutron)', 'cod_9011577.cif' ),
          ( 'COD 9000046 (Fmmm setting)', 'cod_9000046.cif' ),
          ( 'COD 9008569 (Wyckoff, P6_3mc)', 'cod_9008569.cif' ),
          ( 'COD 1200017 (1924, P6_3mc)', 'cod_1200017.cif' ),
-         ( 'mp-48 (relaxed, PBE)', 'mp-48.cif' ) )
+         ( 'mp-48 (relaxed)', 'mp-48.cif' ) )
 
 def inp( f ):
     return matutils.subdir( 'input' ) / f
@@ -650,15 +650,15 @@ file = "{fn.replace( '.ncmat', '_nicklow.ncmat' )}"
 label = "Nicklow model"
 reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their \
 measured phonons), for comparison: interlayer modes as measured and heat \
-capacity within 14% of the measurements below 50K, but 13.7% low at 300K \
-(in-plane modes too stiff)."
+capacity within 8% of the measurements at 24 to 100K (8 to 26% low at 13 \
+to 23K), but 13.7% low at 300K (in-plane modes too stiff)."
 extra = true
 
 [[datafile]]
 file = "{fn.replace( '.ncmat', '_mp.ncmat' )}"
 label = "Materials Project"
 reason = "VDOS from the force constants of mp-48 of the Materials Project \
-(PBE, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer \
+(pheasy, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer \
 modes far too soft (heat capacity 40 to 70% high at 13 to 30K)."
 extra = true
 
@@ -833,7 +833,7 @@ cfg = [""]
 comment = "NIST-JANAF (an evaluation of calorimetry, shown as \
 calculated). Above room temperature the harmonic entropy falls below \
 the measured one as the phonons soften with thermal expansion: phonon \
-spectra from different calculations differ by under 1% above 1000K. \
+spectra from different calculations differ by under 2% above 1000K. \
 {fn}: +0.3% at 500K, -2.1% at 2000K."
 xmin = 300
 xmax = 3000
@@ -1014,7 +1014,7 @@ def export_dispersion():
                 ' innovation', 'APL Materials 1 (2013) 011002', 2013,
                 '10.1063/1.4812323' ),
               'Phonon branches of graphite calculated with phonopy from the'
-              ' force constants of the Materials Project (PBE, pheasy, c ='
+              ' force constants of the Materials Project (pheasy, c ='
               ' 7.08 Aa), entry mp-48,'
               ' https://www.materialsproject.org/materials/mp-48',
               { 'terms' : 'CC-BY-4.0', 'stated_at' :

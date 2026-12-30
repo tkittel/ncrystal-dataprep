@@ -223,8 +223,9 @@ squared displacement is {m298}Aa^2 at 298K and {m100}Aa^2 at 100K, against
 within {amax}% of that measured from 60 to 298K [ANDERSON] (Cp
 - Cv is about 1%). The force constant models of [SMITH], fitted to the
 phonons measured along the trigonal axis [YARNELL], are 13 to 15% (rms)
-from the phonons measured in the other directions, with mean squared
-displacements 26 to 32% above the measured ones.
+from the phonons measured in all three directions (14 to 19% in the two
+other directions), with mean squared displacements 29 to 34% above the
+measured ones.
 """
 
 dyn_debye = """\

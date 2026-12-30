@@ -80,7 +80,7 @@ Inputs are listed in `input/provenance.json` (fetched by `scripts/fetch.py`).
   300 K). Smith, Lattice dynamics of bismuth, Los Alamos report LA-3773
   (1967), https://doi.org/10.2172/4497956 (free at OSTI), Tables 1, 8, 9
   (binary axis and Gamma-X at 75 K), 12 and 13 (force constant models).
-  Mao et al., Phys. Rev. Mater. 9 (2025), https://doi.org/10.1103/6487-2cfr
+  Mao et al., Phys. Rev. Mater. 9 (2025) 125403, https://doi.org/10.1103/6487-2cfr
   (accepted manuscript free at OSTI 3009254): inelastic neutron scattering
   from 2 to 480 K, phonons soften by about 5% from 2 to 300 K. Energies only
   in figures, not used (no values read off figures).
@@ -91,7 +91,7 @@ Inputs are listed in `input/provenance.json` (fetched by `scripts/fetch.py`).
   heat capacity fits 68.4 K (4.93 interpolated) rather than 63.4 K (4.72).
 - Not available: phonondb has no entry for mp-23152, and the Materials
   Project has no phonons of Bi. Diaz-Sanchez, Romero and Gonze, Phys. Rev.
-  B 76 (2007) 104302 (DFT with spin-orbit coupling) give interatomic force
+  B 76 (2007) 104302, https://doi.org/10.1103/PhysRevB.76.104302 (DFT with spin-orbit coupling) give interatomic force
   constants without the longitudinal-transverse coupling terms, not enough
   for a VDOS. An own DFPT calculation (two atoms, spin-orbit coupling) was
   not made.
@@ -175,7 +175,7 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
   along the binary axis, and 14.7%, 13.9% along Gamma-X. The longitudinal
   acoustic branch along the binary axis is up to 39% too low. Smith
   states that neither model fits these directions. Their VDOS is too soft
-  (msd 29 to 32% too large), so they are not candidates, only the most
+  (msd 29 to 34% too large), so they are not candidates, only the most
   direct test of what a force constant model fitted to part of the
   measured phonons gives.
 - Heat capacity from 60 to 298 K: the proposed curve is within -4.0 to
@@ -208,7 +208,7 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
 Total cross sections (`scripts/plots.py`, input EXFOR files):
 
 - Polycrystals below the Bragg cut-off, Hughes and Palevsky 1953 (Phys.
-  Rev. 92 (1953) 1206, EXFOR 12243002 at 300 K, 12243005 at 100 and
+  Rev. 92 (1953) 1206, https://doi.org/10.1103/PhysRev.92.1206, EXFOR 12243002 at 300 K, 12243005 at 100 and
   500 K), from 9 Aa (clear of the edge at 7.9 Aa): 0.54 to 0.98 b at
   300 K, against 0.76 to 1.40 b (proposed), 0.79 to 1.42 b (Keinert et al.
   alone). The inelastic part (total minus absorption) is 1.96 times the
@@ -249,7 +249,8 @@ Total cross sections (`scripts/plots.py`, input EXFOR files):
   NCrystal's coherent scattering length 8.532 fm is measured at zero
   momentum transfer and includes the neutron-electron scattering, which
   the free cross section at eV energies lacks: 2 Z |b_ne| / b = 2 x 83 x
-  1.32e-3 / 8.532 = 2.6%. Koester et al. 1995 derive b_ne from exactly this
+  1.32e-3 / 8.532 = 2.6%. Koester et al. 1995 (Phys. Rev. C 51 (1995) 3363,
+  https://doi.org/10.1103/PhysRevC.51.3363) derive b_ne from exactly this
   difference. Not a matter of this file.
 
 Validation plots for ncrystal-datalib (`results/datalib/`, checked with

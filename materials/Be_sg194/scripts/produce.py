@@ -126,7 +126,7 @@ in:
 
 {ref_larsen}
 
-X-ray diffraction gives the same shape (U33/U11=0.88 to 0.91). Only the
+X-ray diffraction gives the same shape (U33/U11=0.88 to 0.90). Only the
 shape is used, the magnitudes of the displacements follow from the VDOS
 curve.
 """

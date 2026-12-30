@@ -33,10 +33,10 @@ All points of the review are confirmed:
   calculated structure (Lacks and Gordon, Phys. Rev. B 48, 2889 (1993),
   "Crystal-structure calculations with distorted ions", a=4.688 Aa, 1.1%
   smaller): Bragg cross sections 4.2% from COD 4324085. mp-15951 (a=4.667
-  Aa, 1.5% smaller) is 4.9% off. Neither is listed now. The header notes
+  Aa, 1.5% smaller) is 4.9% off. Neither is listed. The header notes
   the DFT cell.
 - The structure (Ghalsasi and Ghalsasi 2011, COD 4324085, single crystal
-  X-ray, R=0.019) is at 100K, which the header did not say. It does now.
+  X-ray, R=0.019) is at 100K, which the header did not say. The header states it.
 - The measured displacements at 100K (Ueq Be 0.0173, F 0.0263 Aa^2) are
   2.7 and 2.8 times the msd of the file at 100K (0.0065, 0.0094 Aa^2).
   Resolved by the neutron data of Wright et al. 1988 (see Dynamics): the
@@ -44,7 +44,7 @@ All points of the review are confirmed:
 
 Phase range: NIST-JANAF (table Be-019, scanned 4th edition) has the low
 (alpha) to high quartz transition at 500K and melting at 825K. The file
-describes the alpha form, so 0 to 500K (the old 827K was close to the
+describes the alpha form, so 0 to 500K (the 827K of NCrystal 4.4.6 was close to the
 melting point of the high form).
 
 ## Sources
@@ -71,12 +71,12 @@ melting point of the high form).
 Alpha-quartz type (P3_121), Be 3a (.47,0,1/3), F 6c (.4164,.2671,.21312),
 a=4.739, c=5.1875 Aa at 100K, density 2.3211 g/cm3. Bragg cross sections
 of the structures compared (CIF files with their own uij shapes, where
-given, and the dynamics of the new file):
+given, and the dynamics of the data file):
 
 | Entry | a [Aa] | c [Aa] | Mean difference to COD 4324085 |
 | --- | --- | --- | --- |
-| new file | 4.739 | 5.1875 | 0.44% |
-| old file (no uij) | 4.739 | 5.1875 | 1.49% |
+| BeF2_sg152_Beryllium_Fluoride.ncmat (uij) | 4.739 | 5.1875 | 0.44% |
+| NCrystal 4.4.6 (no uij) | 4.739 | 5.1875 | 1.49% |
 | COD 1537223 (Lacks and Gordon 1993, calculated) | 4.688 | 5.185 | 4.23% |
 | mp-15951 (DFT) | 4.667 | 5.183 | 4.91% |
 | Wright et al. 1988 (neutron, ambient) | 4.7329 | 5.1788 | not compared |
@@ -129,15 +129,15 @@ the printed signs of F, more than without uij):
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
-NCrystal (d>0.6 Aa, 962 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 1e-13. Negating the off-diagonal uij of F
-gives deviations of 270.
+NCrystal (d>0.6 Aa, 920 hkl) with an independent sum over all atoms with
+transformed uij: they agree to 3e-14. Negating the off-diagonal uij of F
+gives deviations of 20.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry. The file is a little
-softer:
+agree with those of the phonondb entry (retrieved 2026-12-13). The file is
+a little softer:
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
 | --- | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Measured Ueq at ambient temperature (Wright et al. 1988, neutron): Be
 0.0121, F 0.0224 Aa^2. The file is 13% (Be) and 5% (F) above, the
 phonondb curves 4% above and 5% below.
 
-The current phonondb entry has 6 slightly imaginary frequencies on the
+The phonondb entry has 6 slightly imaginary frequencies on the
 mesh (lowest -0.21 THz, out of 19x19x15x27 modes): phonopy skips them for
 msd and uij, and they fall below the energy grid of the curves.
 
@@ -163,9 +163,9 @@ thermal displacements (X-ray values of light atoms are often too large):
 The VDOS curves are kept, and
 `output/BeF2_sg152_Beryllium_Fluoride_phonondb.ncmat` has the phonondb
 curves instead, for comparison. The measurements favour
-the phonondb curves: the neutron Ueq of Be (Wright et al. 1988, 0.0121(4)
-Aa^2) is 13% (3.9 sigma) below the msd of the file and 3.5% below that of
-phonondb, and the JANAF entropy at 298.15K is exceeded by 1.9% (file) and
+the phonondb curves: the msd of Be of the file is 13% (3.9 sigma) above
+the neutron Ueq (Wright et al. 1988, 0.0121(4) Aa^2), that of phonondb
+4% above, and the JANAF entropy at 298.15K is exceeded by 1.9% (file) and
 1.4% (phonondb), uncertainty 0.3%.
 
 ## Validation
@@ -176,7 +176,8 @@ Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+No measured cross sections (EXFOR). The files of NCrystal 4.4.6 and
+`results/` at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -194,7 +195,7 @@ summary of `results/summary.md`.
 
 - The cell is at 100K. The ambient neutron cell of Wright et al. 1988
   (a=4.7329, c=5.1788 Aa) is smaller, probably a calibration difference.
-  Keep the 100K cell (as now), or use the ambient one (Bragg edges 0.13-0.17%
+  Keep the 100K cell (as in the file), or use the ambient one (Bragg edges 0.13-0.17%
   shorter)? A decision for the maintainer.
 - The file name has an underscore (FILE_NAMES.md).
 
@@ -202,7 +203,8 @@ summary of `results/summary.md`.
 
 - P. Ghalsasi, P. S. Ghalsasi, Inorg. Chem. 50, 86 (2011),
   https://doi.org/10.1021/ic101248g
-- D. J. Lacks, R. G. Gordon, Phys. Rev. B 48, 2889 (1993), COD 1537223.
+- D. J. Lacks, R. G. Gordon, Phys. Rev. B 48, 2889 (1993),
+  https://doi.org/10.1103/PhysRevB.48.2889, COD 1537223.
 - A. F. Wright, A. N. Fitch, A. C. Wright, J. Solid State Chem. 73, 298
   (1988), https://doi.org/10.1016/0022-4596(88)90113-2
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

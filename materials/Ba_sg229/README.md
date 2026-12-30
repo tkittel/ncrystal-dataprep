@@ -72,7 +72,7 @@ via AMCSD 0011207). Other values:
 | Pearson's Handbook, adopted by Alcock et al. 1993 (Table 1-1) | 298K | 5.013 | 62.99 |
 | COD 9008528 (Wyckoff 1963) | 5K | 5.000 | 62.50 |
 | ACWF all-electron PBE (Bosoni et al. 2024) | static | 5.0214 | 63.31 |
-| mp-122 (Materials Project, PBE) | | Cmcm, near bcc | 65.00 |
+| mp-122 (Materials Project, DFT) | | Cmcm, near bcc | 65.00 |
 
 The 0.24% between the two room temperature values is not enough to
 replace the cell (the source of the value of Wyckoff is not known here),
@@ -196,7 +196,7 @@ fitted a seventh-neighbour Born-von Karman model (Table II). Its branches
 are within 2.5% rms (4.0% in L[xi00], the worst). The third-neighbour
 models that Buchenau et al. fitted to time-of-flight spectra of
 polycrystals are 12.7% (293K) and 13.8% (100K) away, worst in L[xi00]
-(23% and 26%), up to 41% at single points. The own DFPT is 8.9% away,
+(23% and 26%), up to 41% and 44% at single points. The own DFPT is 8.9% away,
 4.5% higher on average, and also worst in L[xi00] (17.7%, from +38% at
 xi=0.15 to +1% at 0.8, the other branches 2.5 to 5.4%).
 
@@ -401,9 +401,9 @@ NCrystal 4.4.6. Literature data: `koester1985_ba`, `roberts1957_ba`,
 `furukawa1970_ba`, `rakhmenkulov1976_ba`, `alcock1993_ba_entropy`,
 `peng1996_ba` (calculated), `mizuki1985_ba`, and the branches of the
 force constants `mizuki1985_ba_bvk` and `buchenau1984_ba_293k`
-(calculated). The EXFOR subentry 21992009 (enriched isotopes in BaCO3)
-is no longer used there. Checked with `ncdatalibtool check` in a copy of
-ncrystal-datalib.
+(calculated). The EXFOR subentry 21992009 (enriched isotopes in BaCO3),
+used on the page of NCrystal 4.4.6, is left out. Checked with
+`ncdatalibtool check` in a copy of ncrystal-datalib.
 
 ## Open issues
 

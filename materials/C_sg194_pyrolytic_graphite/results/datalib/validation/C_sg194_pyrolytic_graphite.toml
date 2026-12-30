@@ -14,13 +14,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_nicklow.ncmat"
 label = "Nicklow model"
-reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their measured phonons), for comparison: interlayer modes as measured and heat capacity within 14% of the measurements below 50K, but 13.7% low at 300K (in-plane modes too stiff)."
+reason = "VDOS of the force model of Nicklow et al. 1972 (fitted to their measured phonons), for comparison: interlayer modes as measured and heat capacity within 8% of the measurements at 24 to 100K (8 to 26% low at 13 to 23K), but 13.7% low at 300K (in-plane modes too stiff)."
 extra = true
 
 [[datafile]]
 file = "C_sg194_pyrolytic_graphite_mp.ncmat"
 label = "Materials Project"
-reason = "VDOS from the force constants of mp-48 of the Materials Project (PBE, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer modes far too soft (heat capacity 40 to 70% high at 13 to 30K)."
+reason = "VDOS from the force constants of mp-48 of the Materials Project (pheasy, no van der Waals binding, c = 7.08 Aa), for comparison: interlayer modes far too soft (heat capacity 40 to 70% high at 13 to 30K)."
 extra = true
 
 [[plot]]
@@ -162,7 +162,7 @@ extra = true
 kind = "entropy"
 title = "entropy, high temperatures"
 cfg = [""]
-comment = "NIST-JANAF (an evaluation of calorimetry, shown as calculated). Above room temperature the harmonic entropy falls below the measured one as the phonons soften with thermal expansion: phonon spectra from different calculations differ by under 1% above 1000K. C_sg194_pyrolytic_graphite.ncmat: +0.3% at 500K, -2.1% at 2000K."
+comment = "NIST-JANAF (an evaluation of calorimetry, shown as calculated). Above room temperature the harmonic entropy falls below the measured one as the phonons soften with thermal expansion: phonon spectra from different calculations differ by under 2% above 1000K. C_sg194_pyrolytic_graphite.ncmat: +0.3% at 500K, -2.1% at 2000K."
 xmin = 300
 xmax = 3000
 

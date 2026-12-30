@@ -57,7 +57,8 @@ Header:
    L. Wormald, Y. Zhu and A. I. Hawari (LEIP group, North Carolina State
    University), ab initio lattice dynamics, and cites Hawari, Nucl. Data
    Sheets 118 (2014) 172 (https://doi.org/10.1016/j.nds.2014.04.029),
-   Wormald and Hawari, EPJ Web Conf. 146 (2017) 13002, and Zhu and Hawari,
+   Wormald and Hawari, EPJ Web Conf. 146 (2017) 13002
+   (https://doi.org/10.1051/epjconf/201714613002), and Zhu and Hawari,
    ICNC 2015. ENDF/B-VIII.0 is Brown et al., Nucl. Data Sheets 148 (2018) 1
    (https://doi.org/10.1016/j.nds.2018.02.001). Simeonov, Gil, Fleming and
    Hawari (2025, OSTI 3007776, open) state that the ENDF/B-VIII.0 phonons
@@ -97,12 +98,16 @@ reprint), Landolt-Bornstein III/13a (phonon states of Be), Simeonov et al.
 open manuscript OSTI 1851895, quoted for the bulk modulus only).
 
 Used only as quoted by others: Larsen, Lehmann and Merisalo 1980 (Acta
-Cryst. A36, 159, neutron uij, quoted by Larsen and Hansen 1984), Ahlers
-1966 (Phys. Rev. 145, 419, quoted by Alcock et al.), Hill and Smith 1953
-(Phil. Mag. 44, 636, quoted by Alcock et al.), Silversmith and Averbach
-1970 (Phys. Rev. B 1, 567, bulk modulus, quoted by Shi et al.). Schmunk et
-al. 1962 (Phys. Rev. 128, 562, dispersion at room temperature) was not
-obtained: Stedman et al. 1976 measured with better resolution and give the
+Cryst. A36, 159, https://doi.org/10.1107/S0567739480000356, neutron uij,
+quoted by Larsen and Hansen 1984), Ahlers 1966 (Phys. Rev. 145, 419,
+https://doi.org/10.1103/PhysRev.145.419, quoted by Alcock et al.), Hill
+and Smith 1953 (Phil. Mag. 44, 636,
+https://doi.org/10.1080/14786440608521042, quoted by Alcock et al.),
+Silversmith and Averbach 1970 (Phys. Rev. B 1, 567,
+https://doi.org/10.1103/PhysRevB.1.567, bulk modulus, quoted by Shi et
+al.). Schmunk, Brugger, Randolph and Strong 1962 (Phys. Rev. 128, 562,
+https://doi.org/10.1103/PhysRev.128.562, dispersion at room temperature)
+was not obtained: Stedman et al. 1976 measured with better resolution and give the
 room temperature shifts.
 
 ## Structure

@@ -24,10 +24,10 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-48
 #
 # For comparisons only: VDOS curve calculated with Phonopy [1] from the force
-# constants of mp-48 of the Materials Project [2] (PBE, pheasy, c = 7.08Aa,
-# without van der Waals binding). Its harmonic heat capacity differs from the
-# measured one [3] by +59% at 20K, +37% at 42K, +7.1% at 100K and +1.4% at
-# 300K, and its mean squared displacement at 293K is 0.0098Aa^2 (Ueq of [4]:
+# constants of mp-48 of the Materials Project [2] (pheasy, c = 7.08Aa, without
+# van der Waals binding). Its harmonic heat capacity differs from the measured
+# one [3] by +59% at 20K, +37% at 42K, +7.1% at 100K and +1.4% at 300K, and
+# its mean squared displacement at 293K is 0.0098Aa^2 (Ueq of [4]:
 # 0.0068Aa^2).
 #
 # The anisotropic displacements (uij) have the shape of those of the X-ray
