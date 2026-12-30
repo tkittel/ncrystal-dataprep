@@ -1,7 +1,7 @@
 summary = """
-Lithium oxide in the antifluorite structure, with the lattice parameter of Zintl et al. (1934), 4.619 Aa, 0.2% above the one measured by neutron diffraction at 293 K. Both sites are cubic, so their displacements are isotropic. The VDOS curves were calculated with phonopy from the PBEsol phonon calculation of phonondb (mp-1960, with Born charges). Its sound velocities are within 2% of those of the elastic constants measured at 293 K, its TO, Raman and LO modes +7.6%, +3.8% and -3.2% from the measured ones.
+Lithium oxide in the antifluorite structure, with the lattice parameter of Zintl et al. (1934), 4.619 Aa, 0.2% above the neutron value at 293 K. Both sites are cubic, with isotropic displacements. The VDOS curves were calculated with phonopy from the PBEsol phonon calculation of phonondb (mp-1960, with Born charges). Its sound velocities are within 2% of the measured ones, its TO, Raman and LO modes +7.6%, +3.8% and -3.2%.
 
-The harmonic heat capacity is 2 to 4% below the measured one from 70 to 160 K (thermal expansion removed) and within 1.2% from 200 to 300 K. At 293 K the mean squared displacement of Li is 2% below the one measured by neutron diffraction on a single crystal, that of O 8% above. The curves are harmonic: at 873 K their displacements are 27% (Li) and 21% (O) below the measured ones. From about 1200 K Li ions leave their sites and become mobile, which the file does not describe.
+The harmonic heat capacity is 2 to 4% below the measured one from 70 to 160 K (thermal expansion removed) and within 1.2% from 200 to 300 K. At 293 K the mean squared displacement of Li is 2% below the single crystal neutron value, that of O 8% above. The shell model of Farley et al. (1988), fitted to the measured dispersion (extra data file), is 3 to 5% above the measured heat capacity from 74 to 156 K. The curves are harmonic: at 873 K their displacements are 27% (Li) and 21% (O) below the measured ones. The mobility of Li ions from about 1200 K is not described.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Li2O_sg225_LithiumOxide_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-1960, pheasy, without Born charges, a = 4.581 Aa). Heat capacity -10% at 52 K, -2% at 97 K, -1% at 156 K and +1% at 299 K from the measured one (thermal expansion removed), entropy at 298 K -2.9% from the measured one, displacements of Li -1% at 293 K, -26% at 873 K and of O +10% at 293 K, -21% at 873 K from neutron diffraction. TO and Raman modes +6.7% and +5.2% from the measured ones. Without Born charges it has no LO-TO splitting."
+reason = "VDOS from the force constants of the Materials Project (mp-1960, pheasy, a = 4.581 Aa). Heat capacity -10% at 52 K, -2% at 97 K, -1% at 156 K and +1% at 299 K from the measured one (thermal expansion removed), entropy at 298 K -2.9% from the measured one, displacements of Li -1% at 293 K, -26% at 873 K and of O +10% at 293 K, -21% at 873 K from neutron diffraction. TO and Raman modes +6.7% and +5.2% from the measured ones."
 extra = true
 
 [[datafile]]
@@ -87,7 +87,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Energies at the zone centre at room temperature from infrared reflectivity and Raman scattering (Osaka and Shindo 1984) and sound velocities from the elastic constants of Hull et al. (1988, inelastic neutron scattering at 293 K), against the branches of phonondb (PBEsol, a = 4.577 Aa, 0.7% below the measured one at 293 K), from which the phonon spectra of Li2O_sg225_LithiumOxide.ncmat come, of the Materials Project (a = 4.581 Aa) and of the shell model of Farley et al. (1988), fitted to the dispersion measured at 293 K. phonondb gives the TO, Raman and LO energies +7.6%, +3.8% and -3.2% from the measured ones and its sound velocities are +0.7% to +1.8% from the measured ones. The Materials Project gives +6.7% and +5.2% (no Born charges, so no LO-TO splitting) and sound velocities -1.4% to +3.4%, the shell model +1.7%, +0.4% and +0.2%. The measured branches are shown in figures of the publications only."
+comment = "Energies at the zone centre at room temperature from infrared reflectivity and Raman scattering (Osaka and Shindo 1984) and sound velocities from the elastic constants of Hull et al. (1988, inelastic neutron scattering at 293 K), against the branches of phonondb (PBEsol, a = 4.577 Aa, 0.7% below the measured one at 293 K), from which the phonon spectra of Li2O_sg225_LithiumOxide.ncmat come, of the Materials Project (a = 4.581 Aa) and of the shell model of Farley et al. (1988), fitted to the dispersion measured at 293 K. phonondb gives the TO, Raman and LO energies +7.6%, +3.8% and -3.2% from the measured ones and its sound velocities are +0.7% to +1.8% from the measured ones. The Materials Project gives +6.7% and +5.2% and sound velocities -1.4% to +3.4%, the shell model +1.7%, +0.4% and +0.2%. The measured branches are shown in figures of the publications only."
 
 [[plot.data]]
 literature = "osaka1984_li2o_gamma"

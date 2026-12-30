@@ -28,10 +28,9 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-1960
 #
 # The VDOS curves were calculated with phonopy [1] from the force constants of
-# the Materials Project entry mp-1960 [2] (pheasy, without Born charges), at
-# its relaxed cell (a=4.5807Aa). Its zone centre modes are +6.7% (TO) and
-# +5.2% (Raman) from those measured at room temperature [7]. Without Born
-# charges it has no LO-TO splitting.
+# the Materials Project entry mp-1960 [2] (pheasy), at its relaxed cell
+# (a=4.5807Aa). Its zone centre modes are +6.7% (TO) and +5.2% (Raman) from
+# those measured at room temperature [6].
 #
 # The harmonic heat capacity of the curves is -10% at 52K, -2% at 97K and -1%
 # at 204K from the one measured [3] (Cp less the part of thermal expansion
@@ -62,7 +61,7 @@ NCMAT v8
 #       M., "Investigation of thermally induced Li+ ion disorder in Li2O using
 #       neutron diffraction", Journal of Physics: Condensed Matter 3 (1991)
 #       4761, https://doi.org/10.1088/0953-8984/3/26/001
-#  [7]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
+#  [6]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
 #       scattering of lithium oxide single crystals", Solid State
 #       Communications 51 (1984) 421,
 #       https://doi.org/10.1016/0038-1098(84)90126-1

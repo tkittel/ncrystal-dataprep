@@ -831,8 +831,7 @@ def validation():
         ' are those of the file within 0.1%.' )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-2542,'
-        ' pheasy, without Born charges, so without the splitting of the'
-        ' longitudinal optical modes at the zone centre). Its branches are'
+        ' pheasy). Its branches are'
         f' on average {brange( bm )} from the phonons measured by neutron'
         ' scattering (the longitudinal acoustic branch along [0001]:'
         f' {pct( bm[la][0] )}), and its longitudinal sound velocity along'
@@ -1303,8 +1302,7 @@ def datalib():
     export_bands(
         'mp', 'materialsproject_mp2542_beo', MP_REF,
         'Phonon branches of BeO calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no non-analytic term,'
-        ' so the longitudinal optical modes near Gamma are too low), entry'
+        ' constants of the Materials Project (pheasy), entry'
         ' mp-2542, https://www.materialsproject.org/materials/mp-2542, the'
         f' same calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )

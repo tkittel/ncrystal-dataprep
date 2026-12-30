@@ -29,8 +29,8 @@
     of "0 to 3093K" (the melting point of ThN), the full reference of
     Bowman and Arnold 1971 with its DOI, the NIMS address of phonondb.
 - Two other candidates were judged: the force constants of the Materials
-  Project (pheasy, no Born charges, 702 points of the 25^3 mesh with
-  imaginary modes, entropy 186.67 J/(K mol Th3N4)), shown as an extra data
+  Project (pheasy, used without Born charges, 702 points of the 25^3 mesh
+  with imaginary modes, entropy 186.67 J/(K mol Th3N4)), shown as an extra data
   file, and the curves of NCrystal 4.4.6 with a new header alone
   (`output/Th3N4_sg166_ThoriumNitride_oclimax.ncmat`, the fallback if the
   curves are kept).
@@ -242,9 +242,9 @@ factors of the file agree with an independent sum over the sites within
   harmonic Cv of the proposed curves, as thermal expansion gives (1.15
   J/(K mol)). From 400 to 600 K the difference grows to 2.4 to 4.5%,
   against an estimated 1.0 to 1.3%. Rand's coefficients are marked as
-  estimated. Ono et al. (Table 1, 500 to 800 K) are 9.4% (500 K) to 13.8%
-  (800 K) above the harmonic Cv, and above the classical limit 3NR (174.6
-  J/(K mol)) over the whole measured range. All candidates give the same Cv there (within
+  estimated. The harmonic Cv is 9.4% (500 K) to 13.8% (800 K) below Ono
+  et al. (Table 1, 500 to 800 K), whose values are above the classical
+  limit 3NR (174.6 J/(K mol)) over the whole measured range. All candidates give the same Cv there (within
   0.1%), so these data do not tell them apart. The excess may be from
   nitrogen vacancies forming on heating, or from the sample (Th3N3.93),
   but is not explained by thermal expansion.

@@ -61,7 +61,7 @@ ROOM = 293.0
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2015 + OCLIMAX (Ramic)' )
 PROP = compare.proposed( 'phonondb mp-804 (PBEsol, with LO-TO)' )
-ALT = compare.candidate( 'Materials Project mp-804 (PBE, pheasy)' )
+ALT = compare.candidate( 'Materials Project mp-804 (pheasy)' )
 
 # Displacements of Ga and N of a GaN film from X-ray diffraction (42
 # independent peaks), corrected for first-order thermal diffuse scattering,
@@ -559,8 +559,8 @@ def validation():
     th_p, th_m, th_e = debye_curves( fp ), debye_curves( fm ), debye_polian()
     reason = (
         'VDOS from the phonon calculation of mp-804 by the Materials Project'
-        ' (PBE, force constants fitted with pheasy, without Born charges, so'
-        ' without the LO-TO splitting). Against the frequencies of Ruf et al.'
+        ' (force constants fitted with pheasy). Against the frequencies of Ruf'
+        ' et al.'
         f' 2001 below 50 meV it is {100 * dm["mean_low"]:+.1f}% on average'
         f' (the data file {100 * dp["mean_low"]:+.1f}%), above'
         f' {100 * dm["mean_high"]:+.1f}% without the two LO modes at Gamma'
@@ -664,7 +664,7 @@ element = "{el}"
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project (PBE)"
+label = "Materials Project (pheasy)"
 reason = {q( reason )}
 extra = true
 
@@ -844,8 +844,7 @@ def datalib():
             ' genome approach to accelerating materials innovation', 'APL'
             ' Materials 1 (2013) 011002', 2013, '10.1063/1.4812323' ),
         'Phonon branches of GaN calculated with phonopy from the force'
-        ' constants of the Materials Project for mp-804 (PBE, fitted with'
-        ' pheasy, without Born charges, so without the LO-TO splitting),'
+        ' constants of the Materials Project for mp-804 (fitted with pheasy),'
         f' https://next-gen.materialsproject.org/materials/mp-804, the same'
         f' calculation as the phonon spectra of {fn_mp}, along (xi,0,0)'
         ' (Gamma-M), (xi,xi,0) (Gamma-K) and (0,0,xi) (Gamma-A) in reciprocal'

@@ -21,8 +21,8 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
   +16.3%, +12.0%, +5.8% and +2.6%. Entropy within 0.8% from 50 to 300K
   (NCrystal 4.4.6: +9.1% at 50K, +2.0% at 298K). msd at 293K Th 0.0028,
   O 0.0053 Aa^2: +10% and +12% from Willis 1963 (NCrystal 4.4.6: Th
-  0.0031, +23%). The Materials Project force constants (mp-643, pheasy, no
-  Born charges) give nearly the same curves
+  0.0031, +23%). The Materials Project force constants (mp-643, pheasy)
+  give nearly the same curves
   (`output/ThO2_sg225_ThoriumDioxide_mp.ncmat`).
 - **Shell model** of Clausen et al. 1987 (`scripts/shellmodel.py`,
   `output/ThO2_sg225_ThoriumDioxide_clausen.ncmat`), fitted to the
@@ -37,7 +37,7 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
   of NIMS MDR, the VDOS grid start (9.5 and 10.5 meV) with the heat
   capacity and displacements of the curves against measured ones, a note
   on the epithermal cross section of Th.
-- Total cross sections (Hu et al. 2022, Beshai 1966) are 3 to 16% below
+- Total cross sections (Hu et al. 2022, Beshai 1966) are 4 to 16% below
   every candidate at 2 to 30 meV and 5 to 8% below from 1 to 3.6 eV. The
   VDOS candidates differ from each other by less than 1% there. The
   epithermal part is an element-data matter of Th (also Th_sg225).
@@ -83,8 +83,7 @@ Triage (`triage.json`) and this review:
 - Phonons: phonondb mp-643 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295`
   (relaxed cell a=5.5615 Aa, 0.7% below the measured one). Force
-  constants of the Materials Project mp-643 (pheasy, no Born charges,
-  a=5.5601 Aa). Shell model of K. Clausen, W. Hayes, J. E. Macdonald, R.
+  constants of the Materials Project mp-643 (pheasy, a=5.5601 Aa). Shell model of K. Clausen, W. Hayes, J. E. Macdonald, R.
   Osborn, P. G. Schnabel, M. T. Hutchings and A. Magerl, J. Chem. Soc.,
   Faraday Trans. 2 83 (1987) 1109, doi 10.1039/F29878301109 (Table 1,
   fitted to the dispersion measured at 293K, which is given only in their
@@ -154,7 +153,7 @@ Candidates:
 2. phonondb mp-643 with phonopy (`scripts/phonons.py`, mesh 51x51x51 for
    the msd, 99x99x99 for the DOS, no imaginary modes), at its relaxed cell.
    Proposed.
-3. Materials Project mp-643 with phonopy (same script, no Born charges).
+3. Materials Project mp-643 with phonopy (same script).
 4. The shell model of Clausen et al. 1987 (`scripts/shellmodel.py`: rigid
    ion Coulomb sums with ncdataprep.rocksalt.ewald, short range forces to
    the four shells of Table 1, shells eliminated, at a=5.597 Aa with the
@@ -226,7 +225,7 @@ Raman 56.0 against 57.9 meV (Bryan et al.: 57.65 meV, phonondb -2.9%),
 LO 70.6 against 70.7 meV. The shell model LO branch rises to 92 meV at X
 as in Fig. 1 of Clausen et al. (no measured point constrains it), against
 73 meV in phonondb. The Materials Project branches equal those of
-phonondb except the LO modes (no Born charges).
+phonondb except the LO modes (computed without Born charges).
 
 ![Total cross sections](results/plots/xs_exfor.svg)
 
@@ -244,7 +243,7 @@ the candidates differ from NCrystal 4.4.6 by -0.6 to -0.8% at 293K below
 Choice: phonondb with phonopy is proposed. It is within 1.2% of the heat
 capacity from 20 to 150K and 0.8% of the entropy from 50 to 300K, which
 NCrystal 4.4.6 misses by up to 16% and 9%. The Materials Project is
-equivalent on all thermal data but lacks LO-TO splitting. The shell model
+equivalent on all thermal data. The shell model
 is fitted to the measured dispersion but its acoustic branches are too
 stiff, so it fails the heat capacity below 50K. No candidate agrees with
 the heat capacity at 10 and 15K. Curves spliced or adjusted by hand were

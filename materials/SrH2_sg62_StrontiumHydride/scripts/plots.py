@@ -315,12 +315,12 @@ def validation():
     dev = lambda lbl: max( abs( x ) for x in ins[lbl]['dev'] ) # noqa: E731
     reason = (
         'VDOS and uij from the PBEsol phonon calculation of SrH2 in phonondb'
-        ' (mp-23714, with Born charges), made at a volume 5.9% below the'
-        ' measured one. The peaks of the spectrum of H calculated from it for'
-        ' the inelastic neutron scattering measurement of Colognesi et al.'
-        f' 2007 (TOSCA, 16 K) lie up to {dev( ALT ):.1f} meV from the'
-        ' measured ones, which they fit best when moved by'
-        f' {ins[ALT]["best_shift"]:+.1f} meV ({fn}:'
+        ' (mp-23714, with Born charges), made at a volume 6.2% below that of'
+        ' the neutron refinement. The peaks of the spectrum of H calculated'
+        ' from it for the inelastic neutron scattering measurement of'
+        ' Colognesi et al. 2007 (TOSCA, 16 K) lie up to'
+        f' {dev( ALT ):.1f} meV from the measured ones, which they fit best'
+        f' when moved by {ins[ALT]["best_shift"]:+.1f} meV ({fn}:'
         f' {dev( NEW ):.1f} meV and {ins[NEW]["best_shift"]:+.1f} meV). The'
         f' mean squared displacements at 293 K are {m["p"]["H"]:.4f} Aa^2'
         f' (H) and {m["p"]["Sr"]:.4f} Aa^2 (Sr), against {m["f"]["H"]:.4f}'

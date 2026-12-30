@@ -87,8 +87,8 @@ This crystal structure is also compatible with structure obtained from:
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the Materials Project for mp-23714 [2] (VASP and pheasy, PBE, at its
-relaxed cell, a={a:.4f}, b={b:.4f}, c={c:.4f}Aa). They reproduce the energies
+of the Materials Project for mp-23714 [2] (VASP and pheasy, at its relaxed
+cell, a={a:.4f}, b={b:.4f}, c={c:.4f}Aa). They reproduce the energies
 of the five main peaks of the spectrum of hydrogen measured by inelastic
 neutron scattering at 16K [3] within 1.5meV. The mean squared displacement
 of Sr at 293K is 0.0097Aa^2, while single crystal X-ray diffraction of SrD2
@@ -100,8 +100,9 @@ the magnitudes of the displacements follow from the VDOS curves.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
- [2]: Materials Project, phonons of mp-23714 (VASP and pheasy, PBE),
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: Materials Project, phonons of mp-23714 (VASP and pheasy),
       https://www.materialsproject.org/materials/mp-23714
  [3]: Colognesi, D., Barrera, G., Ramirez-Cuesta, A.J., Zoppi, M.,
       "Hydrogen self-dynamics in orthorhombic alkaline earth hydrides
@@ -113,9 +114,10 @@ References:
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-23714 (with Born charges) in the phonondb of A. Togo [2],
-made at its relaxed cell (a={a:.4f}, b={b:.4f}, c={c:.4f}Aa, 5.9% below the
-measured volume). The peaks of the spectrum of hydrogen lie 1 to 4meV higher
-than those measured by inelastic neutron scattering at 16K [3].
+made at its relaxed cell (a={a:.4f}, b={b:.4f}, c={c:.4f}Aa, its volume
+6.2% below that of the neutron refinement). The peaks of the spectrum of
+hydrogen lie 1 to 4meV higher than those measured by inelastic neutron
+scattering at 16K [3].
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K from the same phonon calculation. Only the shapes are
@@ -123,7 +125,8 @@ used, the magnitudes of the displacements follow from the VDOS curves.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Phonon database of A. Togo (phonondb), files for SrH2 (mp-23714):
     https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377
  [3]: Colognesi, D., Barrera, G., Ramirez-Cuesta, A.J., Zoppi, M.,
@@ -160,7 +163,8 @@ OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Phonon database of A. Togo (phonondb), files for SrH2 (mp-23714):
     https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377
  [3]: Cheng, Y. Q., Ramirez-Cuesta, A. J., "Calculation of the Thermal

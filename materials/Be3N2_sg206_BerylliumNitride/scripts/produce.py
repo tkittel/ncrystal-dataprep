@@ -128,7 +128,8 @@ Bulletin of Alloy Phase Diagrams 8 (1987) 136,
 https://doi.org/10.1007/BF02873199""",
     'PHONOPY' : """\
 "First principles phonon calculations in materials science",
- Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)""",
+ Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+ https://doi.org/10.1016/j.scriptamat.2015.07.021""",
     'PHONONDB' : f"""\
 phonondb of A. Togo, Be3N2 (mp-18337):
 https://mdr.nims.go.jp/datasets/{phonondb_uuid}""",

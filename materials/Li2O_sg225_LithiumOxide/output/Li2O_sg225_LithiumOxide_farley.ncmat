@@ -28,13 +28,13 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-1960
 #
 # The VDOS curves were calculated from the shell model fitted by Farley et al.
-# [8] to the phonon dispersion of 7Li2O measured by inelastic neutron
-# scattering at 293K and to the zone centre modes [7], with the parameters of
+# [7] to the phonon dispersion of 7Li2O measured by inelastic neutron
+# scattering at 293K and to the zone centre modes [6], with the parameters of
 # their Table 1 except three signs (d(O) = +0.76 and d(Li) = -0.02 e, printed
 # -0.76 and 0.02, and B2 = +0.09 e^2/v, printed -0.09: as printed the model is
 # unstable, with them it gives the elastic constants they state), at a=4.611Aa
 # and with the mass of natural Li. Its zone centre modes are +1.7% (TO), +0.4%
-# (Raman) and +0.2% (LO) from those measured [7].
+# (Raman) and +0.2% (LO) from those measured [6].
 #
 # The harmonic heat capacity of the curves is -9% at 52K, +5% at 97K and +4%
 # at 204K from the one measured [3] (Cp less the part of thermal expansion
@@ -65,11 +65,11 @@ NCMAT v8
 #       M., "Investigation of thermally induced Li+ ion disorder in Li2O using
 #       neutron diffraction", Journal of Physics: Condensed Matter 3 (1991)
 #       4761, https://doi.org/10.1088/0953-8984/3/26/001
-#  [7]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
+#  [6]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
 #       scattering of lithium oxide single crystals", Solid State
 #       Communications 51 (1984) 421,
 #       https://doi.org/10.1016/0038-1098(84)90126-1
-#  [8]: Farley, T. W. D., Hayes, W., Hull, S., Ward, R., Hutchings, M. T.
+#  [7]: Farley, T. W. D., Hayes, W., Hull, S., Ward, R., Hutchings, M. T.
 #       and Alba, M., "The dynamic properties of lithium oxide investigated
 #       by neutron scattering techniques", Solid State Ionics 28-30 (1988)
 #       189,

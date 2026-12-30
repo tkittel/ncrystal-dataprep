@@ -29,9 +29,10 @@ NCMAT v8
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 # calculation of mp-23714 (with Born charges) in the phonondb of A. Togo [2],
-# made at its relaxed cell (a=6.1986, b=3.7942, c=7.1689Aa, 5.9% below the
-# measured volume). The peaks of the spectrum of hydrogen lie 1 to 4meV higher
-# than those measured by inelastic neutron scattering at 16K [3].
+# made at its relaxed cell (a=6.1986, b=3.7942, c=7.1689Aa, its volume
+# 6.2% below that of the neutron refinement). The peaks of the spectrum of
+# hydrogen lie 1 to 4meV higher than those measured by inelastic neutron
+# scattering at 16K [3].
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K from the same phonon calculation. Only the shapes are
@@ -39,7 +40,8 @@ NCMAT v8
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: Phonon database of A. Togo (phonondb), files for SrH2 (mp-23714):
 #     https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377
 #  [3]: Colognesi, D., Barrera, G., Ramirez-Cuesta, A.J., Zoppi, M.,

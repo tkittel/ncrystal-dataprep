@@ -99,7 +99,8 @@ phonondb [2], made at its relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa).
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for GaN (mp-804):
     https://mdr.nims.go.jp/datasets/cac95cd9-d717-4dd7-b051-cd330d744e0a
@@ -107,13 +108,13 @@ References:
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the PBE phonon calculation of mp-804 (VASP and pheasy, without Born
-charges) of the Materials Project [2], made at its relaxed cell
-(a={a:.4f}Aa, c={c:.4f}Aa).
+of the phonon calculation of mp-804 (VASP and pheasy) of the Materials
+Project [2], made at its relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa).
 
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: https://www.materialsproject.org/materials/mp-804
 """
 

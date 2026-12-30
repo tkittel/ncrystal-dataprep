@@ -87,10 +87,10 @@ in phonondb [2], made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa).
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonons of mp-467 in the Materials Project [2] (pheasy, without
-Born charges), made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa). These
-force constants give imaginary frequencies (down to {fmin:.2f}THz), which
-are left out.
+of the phonons of mp-467 in the Materials Project [2] (pheasy, used
+without Born charges), made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa).
+They then give imaginary frequencies (down to {fmin:.2f}THz), which are
+left out.
 """
 
 vdos_oclimax = """
@@ -105,7 +105,8 @@ E^2.
 refs = """
 References:
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: {ref2}
  [3]: Benz, R., Hoffman, C. G. and Rupert, G. N., "Some phase equilibria
        in the thorium-nitrogen system", J. Am. Chem. Soc. 89, 191-197

@@ -69,8 +69,8 @@
   9016112, 9014809, 9014057). mp-2542 (CIF).
 - Phonons: phonondb mp-2542 (NIMS MDR dataset
   5a14f80b-4436-4bad-845a-57362adef6b6, PBEsol, Born charges, 4x4x2
-  supercell), force constants of the Materials Project mp-2542 (pheasy,
-  no Born charges).
+  supercell), force constants of the Materials Project mp-2542
+  (pheasy).
 - Heat capacity: NIST-JANAF Be-044 (below 298 K the values of Furukawa and
   Reilly), and Furukawa and Reilly, NBS Report 9905 (1968) 28,
   doi 10.6028/nbs.rpt.9905 (open): adiabatic calorimetry on 77.354 g of
@@ -155,7 +155,7 @@ the Bragg cross sections at 293 K change by at most 0.06% rms
 | | file (ENDF/B-VIII.0) | phonondb mp-2542 | Materials Project mp-2542 |
 | --- | --- | --- | --- |
 | mean energy Be, O (meV) | 84.0, 69.0 | 84.8, 68.9 | 84.5, 68.7 |
-| msd at 293 K, Be, O (Aa^2) | 0.00413, 0.00312 | 0.00414, 0.00321 | 0.00416, 0.00322 |
+| msd at 293 K, Be, O (Aa^2) | 0.00413, 0.00311 | 0.00414, 0.00321 | 0.00416, 0.00321 |
 | msd at 20 K, Be, O (Aa^2) | 0.00315, 0.00218 | 0.00313, 0.00220 | 0.00314, 0.00220 |
 | Cv / Cp - 1 at 20, 30, 40, 50 K | -13.2%, -7.8%, -2.4%, -0.7% | +3.2%, +8.9%, +12.6%, +11.6% | +4.0%, +8.4%, +11.7%, +11.0% |
 | Cv / Cp - 1 at 60, 80, 100 K | +1.9%, +4.6%, +5.1% | +11.8%, +10.7%, +8.5% | +11.7%, +11.0%, +9.0% |
@@ -174,7 +174,7 @@ phonondb has no imaginary modes. Its zone-centre energies against the
 measured ones: E2 low 40.1 meV (neutron 40.9(0.75), Raman 42.2: -2.0% and
 -4.9%), E2 high 86.8 (84.8(1.2): +2.3%), E1 TO 91.1 (89.9: +1.4%), E1 LO
 134.3 (135.8: -1.0%), A1 LO 132.8 (134.5: -1.3%). The Materials Project
-has the same TO frequencies within 1% and no LO-TO splitting. The
+has the same TO frequencies within 1%. The
 settings of both calculations differ from that of the file (phonondb: c
 reversed, the Materials Project: origin shifted), matched with
 `phonons.match_setting`.

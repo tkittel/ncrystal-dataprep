@@ -27,10 +27,10 @@
   from the elastic constants, maximum of Cv/T^3 at 40.8K instead of 39.0K,
   measured about 41.5K) and in entropy (+0.8% instead of +1.5% at
   298.15K), and matches the TDS-corrected msd of Ga of Xiong and Moss
-  1997 (+1.1%, NCrystal 4.4.6 +7.1%), but its N msd is 7.4% below theirs
+  1997 (+0.9%, NCrystal 4.4.6 +7.1%), but its N msd is 7.6% below theirs
   (NCrystal 4.4.6 -2.6%). The validation page is written for this file.
-- Alternative: the VDOS of the Materials Project force constants (PBE,
-  pheasy, no Born charges), `output/GaN_sg186_GalliumNitride_mp.ncmat`,
+- Alternative: the VDOS of the Materials Project force constants
+  (pheasy), `output/GaN_sg186_GalliumNitride_mp.ncmat`,
   an extra data file on the validation page.
 - All calculations are 2-3% below the measured phonon frequencies (Ruf et
   al. 2001) and up to 11% (phonondb) or 13% (Materials Project) below the
@@ -118,7 +118,7 @@ al. by 1.1% (cell 0.8% larger), the LDA cell of Miwa and Fukumoto by
 
 `scripts/phonons.py` analyses phonondb mp-804 (mesh 29x29x15, VDOS mesh
 67x67x35, no imaginary modes, Born charges) and the Materials Project
-force constants (no Born charges). Both give nearly isotropic
+force constants (pheasy). Both give nearly isotropic
 displacements at 293K (U33/U11 1.02 for Ga and 0.99 for N in phonondb),
 so the file has no uij. The measured U33/U11 are 0.52 (Ga) and 0.34 (N)
 in Schulz and Thiemann (no correction for thermal diffuse scattering,
@@ -127,12 +127,12 @@ mu=305/cm), 0.93 and 0.68 in the TDS-corrected B of Xiong and Moss.
 | Candidate | msd 293K Ga, N [Aa^2] | S(298.15K) [J/(K mol GaN)] | Cv/T^3 max | Debye T (T->0) |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (phonondb 2015 + OCLIMAX) | 0.00371, 0.00420 | 33.16 (+1.5%) | 39.0K | 540K |
-| proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00350, 0.00399 | 32.92 (+0.8%) | 40.8K | 595K |
-| Materials Project mp-804 (PBE, pheasy) | 0.00345, 0.00397 | 32.78 (+0.3%) | 41.1K | 603K |
+| proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00349, 0.00398 | 32.92 (+0.8%) | 40.8K | 595K |
+| Materials Project mp-804 (pheasy) | 0.00345, 0.00396 | 32.78 (+0.3%) | 41.1K | 603K |
 | measured | Ga 0.00346, N 0.00431 (Xiong and Moss), 0.00437(15), 0.00547(61) (Schulz and Thiemann, Ueq) | 32.67 (Sedmidubsky et al., Cp accuracy claimed within 3%) | about 41.5K (Kremer et al.) | 652K (elastic constants of Polian et al.) |
 
-Against Xiong and Moss: NCrystal 4.4.6 Ga +7.1%, N -2.6%, phonondb +1.1%
-and -7.4%, Materials Project -0.3% and -7.9%. Against Schulz and Thiemann
+Against Xiong and Moss: NCrystal 4.4.6 Ga +7.1%, N -2.6%, phonondb +0.9%
+and -7.6%, Materials Project -0.5% and -8.0%. Against Schulz and Thiemann
 all candidates are 15-28% below (their U values are large and strongly
 anisotropic, without TDS correction). The curves of NCrystal 4.4.6 have
 more weight below 10 meV (Ga 1.6%, against 1.1% for phonondb), which
@@ -147,12 +147,12 @@ along c along Gamma-M, LA and TA along Gamma-A, from the slopes at
 | Calculation | below 50 meV | above 50 meV | rms | LO at Gamma (E1, A1) | sound velocities |
 | --- | --- | --- | --- | --- | --- |
 | phonondb | -2.2% | -2.5% | 3.1% | -5.1%, -4.8% | -5.9%, -10.5%, -6.9%, -0.8%, -7.7% |
-| Materials Project | -2.4% | -0.5% (no LO) | 2.5% (no LO) | no LO-TO splitting | -5.0%, -7.4%, -12.3%, +2.9%, -12.5% |
+| Materials Project | -2.4% | -0.5% (LO left out) | 2.5% (LO left out) | not compared | -5.0%, -7.4%, -12.3%, +2.9%, -12.5% |
 
 The VDOS curves of NCrystal 4.4.6 come from an earlier version of the
 phonondb calculation, whose force constants are not available, so their
 branches can not be compared. Ruf et al. scaled their own ab initio
-frequencies by 0.97 to match the measurements, while the PBEsol and PBE
+frequencies by 0.97 to match the measurements, while the
 calculations of phonondb and the Materials Project are below them.
 
 ![VDOS](results/plots/vdos.svg)

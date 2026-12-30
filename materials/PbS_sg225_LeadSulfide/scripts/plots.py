@@ -95,7 +95,7 @@ def vdos_files():
                                  ' at 296 K' ), output( fn ) ),
              ( compare.candidate( 'phonondb mp-21276 (PBEsol, with NAC)' ),
                output( fn_phonondb ) ),
-             ( compare.candidate( 'Materials Project mp-21276 (r2SCAN)' ),
+             ( compare.candidate( 'Materials Project mp-21276 (pheasy)' ),
                output( fn_mp ) ) )
 
 SHORT = ( 'file', 'shell', 'phonondb', 'mp' )
@@ -321,7 +321,7 @@ def calcs():
                sm.model_modes( shell_model()['model'] ), False ),
              ( 'phonondb', 'phonondb mp-21276 (PBEsol, with NAC)',
                phonopy_modes( 'phonondb' ), True ),
-             ( 'mp', 'Materials Project mp-21276 (r2SCAN)',
+             ( 'mp', 'Materials Project mp-21276 (pheasy)',
                phonopy_modes( 'mp' ), True ) )
 
 def bands( fmodes, by_mass = False ):
@@ -561,7 +561,7 @@ def validation( dev ):
         ' zone centre and lowest branch at X are imaginary (left out).' ) )
     reason_mp = reason( 'mp', (
         'VDOS from phonopy on the force constants of the Materials Project'
-        ' for mp-21276 (r2SCAN, without LO-TO splitting), whose relaxed cell'
+        ' for mp-21276 (pheasy, without LO-TO splitting), whose relaxed cell'
         ' is slightly distorted from rock salt.' ) )
     cp_comment = (
         'Calorimetry of Eastman and Rodebush 1918 (natural galena, 64 to'
@@ -654,7 +654,7 @@ extra = true
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project mp-21276 (r2SCAN)"
+label = "Materials Project mp-21276 (pheasy)"
 reason = {q( reason_mp )}
 extra = true
 
@@ -881,8 +881,8 @@ def datalib( b, dev ):
     compare.export_literature(
         'materialsproject_mp21276_pbs', mpref,
         'Phonon branches of PbS calculated with phonopy from the force'
-        ' constants of the Materials Project for mp-21276 (r2SCAN, pheasy,'
-        ' without the non-analytic term),'
+        ' constants of the Materials Project for mp-21276 (pheasy, without'
+        ' the non-analytic term),'
         ' https://www.materialsproject.org/materials/mp-21276, the same'
         f' calculation as the phonon spectra of {fn_mp}, whose cell is'
         ' slightly distorted from rock salt (a = 5.9035 Aa from its'

@@ -1,5 +1,5 @@
 summary = """
-Thorium dioxide (thoria) in the fluorite structure, with the lattice parameter of room temperature (a = 5.5997 Aa). The phonon spectra come from a PBEsol calculation with phonopy (phonondb, mp-643, with Born charges). Their harmonic heat capacity is within 1.2% of the measured one from 20 to 150 K (Osborne and Westrum 1953) and their entropy within 0.8% from 50 to 300 K. The mean squared displacements at 293 K, 0.0028 Aa^2 for Th and 0.0053 Aa^2 for O, are +10% and +12% from neutron diffraction on single crystals (Willis 1963), not corrected for thermal diffuse scattering.
+Thorium dioxide (thoria) in the fluorite structure, with the lattice parameter of room temperature (a = 5.5997 Aa). The phonon spectra come from a PBEsol calculation with phonopy (phonondb, mp-643, with Born charges). Their harmonic heat capacity is within 1.2% of the measured one from 20 to 150 K (Osborne and Westrum 1953) and their entropy within 0.8% from 50 to 300 K. The shell model of Clausen et al. (1987, extra data file), fitted to the measured dispersion, is 14% and 4% below it at 21 and 50 K. The mean squared displacements at 293 K, 0.0028 Aa^2 for Th and 0.0053 Aa^2 for O, are +10% and +12% from single crystal neutron diffraction (Willis 1963), not corrected for thermal diffuse scattering.
 
 Below 20 K the measured heat capacity is above the calculation. Total cross sections of sintered ThO2 (Hu et al. 2022) are 4 to 6% below the file from 10 to 30 meV and 5 to 8% below from 1 to 3.6 eV, where the measured total cross section of Th is 6% below that of NCrystal for a free atom.
 """
@@ -18,7 +18,7 @@ extra = true
 [[datafile]]
 file = "ThO2_sg225_ThoriumDioxide_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-643, pheasy, without Born charges, a = 5.560 Aa). Heat capacity -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K from the measured one, entropy at 298 K +0.3% (ThO2_sg225_ThoriumDioxide.ncmat +0.3%), displacements at 293 K +1.4% (Th) and +0.0% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat. Without Born charges its LO modes near the zone centre are far too low."
+reason = "VDOS from the force constants of the Materials Project (mp-643, pheasy, a = 5.560 Aa). Heat capacity -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K from the measured one, entropy at 298 K +0.3% (ThO2_sg225_ThoriumDioxide.ncmat +0.3%), displacements at 293 K +1.4% (Th) and +0.0% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat."
 extra = true
 
 [[plot]]
@@ -67,7 +67,7 @@ element = "O"
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "No measured branches are shown: those of Clausen et al. 1987 (293 K, triple axis spectrometers, the LO modes too weak to observe) and Bryan et al. 2020 (ARCS) are given in figures only. The shell model of Clausen et al. was fitted to their measurements and to the optical zone centre energies (Raman, TO and LO). The lowest modes at X and L of phonondb (PBEsol, a = 5.5615 Aa), from which the phonon spectra of ThO2_sg225_ThoriumDioxide.ncmat come, are 5.8% below and 1.6% below those of the shell model, its TO, Raman and LO energies at the zone centre 35.1, 56.0 and 70.6 meV against 33.5, 57.9 and 70.7 meV. Its Raman energy is 2.9% below the one measured by Bryan et al. (465 cm-1, 57.7 meV). The LO branch of the shell model rises to 92 meV at X (as in Fig. 1 of Clausen et al., where no measured point constrains it), that of phonondb to 73 meV. The Materials Project has no Born charges, so no LO-TO splitting."
+comment = "No measured branches are shown: those of Clausen et al. 1987 (293 K, triple axis spectrometers, the LO modes too weak to observe) and Bryan et al. 2020 (ARCS) are given in figures only. The shell model of Clausen et al. was fitted to their measurements and to the optical zone centre energies (Raman, TO and LO). The lowest modes at X and L of phonondb (PBEsol, a = 5.5615 Aa), from which the phonon spectra of ThO2_sg225_ThoriumDioxide.ncmat come, are 5.8% below and 1.6% below those of the shell model, its TO, Raman and LO energies at the zone centre 35.1, 56.0 and 70.6 meV against 33.5, 57.9 and 70.7 meV. Its Raman energy is 2.9% below the one measured by Bryan et al. (465 cm-1, 57.7 meV). The LO branch of the shell model rises to 92 meV at X (as in Fig. 1 of Clausen et al., where no measured point constrains it), that of phonondb to 73 meV."
 
 [[plot.data]]
 literature = "bryan2020_tho2_raman"

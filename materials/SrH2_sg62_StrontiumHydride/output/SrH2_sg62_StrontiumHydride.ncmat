@@ -28,8 +28,8 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-23714
 #
 # The VDOS curves were calculated with Phonopy[1] from the force constants
-# of the Materials Project for mp-23714 [2] (VASP and pheasy, PBE, at its
-# relaxed cell, a=6.2505, b=3.8140, c=7.2045Aa). They reproduce the energies
+# of the Materials Project for mp-23714 [2] (VASP and pheasy, at its relaxed
+# cell, a=6.2505, b=3.8140, c=7.2045Aa). They reproduce the energies
 # of the five main peaks of the spectrum of hydrogen measured by inelastic
 # neutron scattering at 16K [3] within 1.5meV. The mean squared displacement
 # of Sr at 293K is 0.0097Aa^2, while single crystal X-ray diffraction of SrD2
@@ -41,8 +41,9 @@ NCMAT v8
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Materials Project, phonons of mp-23714 (VASP and pheasy, PBE),
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Materials Project, phonons of mp-23714 (VASP and pheasy),
 #       https://www.materialsproject.org/materials/mp-23714
 #  [3]: Colognesi, D., Barrera, G., Ramirez-Cuesta, A.J., Zoppi, M.,
 #       "Hydrogen self-dynamics in orthorhombic alkaline earth hydrides

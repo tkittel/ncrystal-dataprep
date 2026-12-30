@@ -22,14 +22,15 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-467
 #
 # The VDOS curves were calculated with Phonopy[1] from the force constants
-# of the phonons of mp-467 in the Materials Project [2] (pheasy, without
-# Born charges), made at its relaxed cell (a=3.8559, c=26.927Aa). These
-# force constants give imaginary frequencies (down to -0.63THz), which
-# are left out.
+# of the phonons of mp-467 in the Materials Project [2] (pheasy, used
+# without Born charges), made at its relaxed cell (a=3.8559, c=26.927Aa).
+# They then give imaginary frequencies (down to -0.63THz), which are
+# left out.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: Materials Project, phonons of mp-467:
 #        https://www.materialsproject.org/materials/mp-467
 #  [3]: Benz, R., Hoffman, C. G. and Rupert, G. N., "Some phase equilibria

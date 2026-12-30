@@ -24,12 +24,11 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-2542
 #
 # The VDOS curves were calculated with Phonopy [2] from the force constants of
-# mp-2542 of the Materials Project [3] (pheasy), which have no non-analytic
-# term (no Born charges), so the longitudinal optical modes near Gamma are too
-# low. The harmonic heat capacity differs from the measured one [4] by +4.0%
-# at 20K, +11.0% at 50K, +9.0% at 100K, +2.2% at 200K and +0.1% at 298.15K,
-# and the entropy by +2.8% at 298.15K. The mean squared displacements at 293K
-# are 0.00416Aa^2 (Be) and 0.00321Aa^2 (O).
+# mp-2542 of the Materials Project [3] (pheasy). The harmonic heat capacity
+# differs from the measured one [4] by +4.0% at 20K, +11.0% at 50K, +9.0% at
+# 100K, +2.2% at 200K and +0.1% at 298.15K, and the entropy by +2.8% at
+# 298.15K. The mean squared displacements at 293K are 0.00416Aa^2 (Be) and
+# 0.00321Aa^2 (O).
 #
 # Both sites have the symmetry 3m. Their displacements are nearly isotropic
 # (the largest and smallest msd differ by 4% for Be and 1% for O in phonondb

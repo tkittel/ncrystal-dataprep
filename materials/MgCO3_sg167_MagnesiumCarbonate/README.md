@@ -26,7 +26,7 @@
   address, Togo and Tanaka 2015 without DOI, a third author (Kolesnikov)
   wrongly given for the OCLIMAX paper, a line of 81 characters, the name
   of a tool which no longer exists, "Maslen, E. N., et al." for four
-  authors, the start of the VDOS grids at 18.0 and 18.7 meV not stated, O
+  authors, the start of the VDOS grids at 18.0 and 18.75 meV not stated, O
   written at (0,x,1/4) instead of (x,0,1/4) of the CIF file (same orbit
   18e, so no change of the structure), and the phase range of 0 to 623K.
 

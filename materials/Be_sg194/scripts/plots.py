@@ -1020,7 +1020,7 @@ def datalib():
     compare.export_literature(
         'materialsproject_mp87_be', mp_ref,
         'Phonon branches of beryllium calculated with phonopy from the force'
-        ' constants of the Materials Project (PBE, VASP and pheasy, relaxed'
+        ' constants of the Materials Project (VASP and pheasy, relaxed'
         ' cell a = 2.2590, c = 3.5597 Aa), entry mp-87,'
         ' https://www.materialsproject.org/materials/mp-87, along (xi,0,0),'
         ' (xi,xi,0) and (0,0,xi) from Gamma and (xi,0,1/2) and (xi,xi,1/2)'

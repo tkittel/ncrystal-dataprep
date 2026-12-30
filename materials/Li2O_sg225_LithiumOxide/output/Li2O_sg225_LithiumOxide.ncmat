@@ -30,7 +30,7 @@ NCMAT v8
 # The VDOS curves were calculated with phonopy [1] from the PBEsol phonon
 # calculation of mp-1960 (with Born charges) in phonondb [2], at its relaxed
 # cell (a=4.5772Aa). Its zone centre modes are +7.6% (TO), +3.8% (Raman) and
-# -3.2% (LO) from those measured at room temperature [7], and its sound
+# -3.2% (LO) from those measured at room temperature [6], and its sound
 # velocities within 2% of those of the elastic constants measured at 293K [4].
 #
 # The harmonic heat capacity of the curves is -12% at 52K, -3% at 97K and -1%
@@ -62,7 +62,7 @@ NCMAT v8
 #       M., "Investigation of thermally induced Li+ ion disorder in Li2O using
 #       neutron diffraction", Journal of Physics: Condensed Matter 3 (1991)
 #       4761, https://doi.org/10.1088/0953-8984/3/26/001
-#  [7]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
+#  [6]: Osaka, T. and Shindo, I., "Infrared reflectivity and Raman
 #       scattering of lithium oxide single crystals", Solid State
 #       Communications 51 (1984) 421,
 #       https://doi.org/10.1016/0038-1098(84)90126-1

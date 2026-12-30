@@ -21,12 +21,13 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-661
 #
 # The VDOS curves were calculated with Phonopy[1] from the force constants
-# of the phonons of mp-661 in the Materials Project [2] (pheasy, without
-# Born charges), made at its relaxed cell (a=3.1131, c=4.9822Aa).
+# of the phonons of mp-661 in the Materials Project [2] (pheasy), made at
+# its relaxed cell (a=3.1131, c=4.9822Aa).
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: Materials Project, phonons of mp-661:
 #       https://www.materialsproject.org/materials/mp-661
 #

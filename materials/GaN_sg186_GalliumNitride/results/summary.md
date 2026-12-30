@@ -10,6 +10,6 @@ measured by Raman and inelastic X-ray scattering (Ruf et al. 2001) under
 50meV and 2.5% below at higher energies, and the sound velocities 1 to 11%
 below those from the elastic constants of Polian et al. (1996). The
 entropy at 298.15K is 0.8% higher than that of Sedmidubsky et al. (2009).
-At 293K the msd of Ga agrees within 1.1% with the X-ray value of Xiong and
+At 293K the msd of Ga agrees within 0.9% with the X-ray value of Xiong and
 Moss (1997), corrected for thermal diffuse scattering, and that of N is
-7.4% below it. No measured total cross sections of GaN were found.
+7.6% below it. No measured total cross sections of GaN were found.

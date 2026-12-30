@@ -1,7 +1,7 @@
 summary = """
 Beryllium oxide (bromellite, wurtzite structure), stable up to 2373 K, has the cell of Wyckoff (a = 2.698, c = 4.38 Å), confirmed by X-ray refinements of single crystals at room temperature. The VDOS curves are those of ENDF/B-VIII.0 (DFT, North Carolina State University). Its total cross sections agree within 1.4% with those measured on BeO powder above 30 meV (Fermi et al. 1947). Its heat capacity is 13% below calorimetry at 20 K, within 2.4% at 40 and 50 K, and 5.1% above it at 100 K and 0.6% at 298 K.
 
-phonondb (PBEsol) gives the measured optical frequencies within 5%, but its branches are 3 to 6% below those measured by neutron scattering and its heat capacity 9 to 13% above calorimetry from 30 to 80 K. The Materials Project curves lack the LO-TO splitting. At room temperature the displacements of the file are 5% below those from gamma-ray diffraction. From 543 to 1183 K they are 3 to 15% below those from X-ray diffraction for Be and 5 to 14% above them for O.
+phonondb (PBEsol) gives the measured optical frequencies within 5%, but its branches are 3 to 6% below those measured by neutron scattering and its heat capacity 9 to 13% above calorimetry from 30 to 80 K. At room temperature the displacements of the file are 5% below those from gamma-ray diffraction. From 543 to 1183 K they are 3 to 15% below those from X-ray diffraction for Be and 5 to 14% above them for O.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,7 +19,7 @@ extra = true
 [[datafile]]
 file = "BeO_sg186_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-2542, pheasy, without Born charges, so without the splitting of the longitudinal optical modes at the zone centre). Its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +3%), and its longitudinal sound velocity along [001] is +9% from that of the elastic constants. Its harmonic heat capacity is +4.0%, +11.0%, +9.0%, +2.2% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.8%. Its mean squared displacements at 293 K are 0.00416 (Be) and 0.00321 Å² (O)."
+reason = "VDOS from the force constants of the Materials Project (mp-2542, pheasy). Its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +3%), and its longitudinal sound velocity along [001] is +9% from that of the elastic constants. Its harmonic heat capacity is +4.0%, +11.0%, +9.0%, +2.2% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.8%. Its mean squared displacements at 293 K are 0.00416 (Be) and 0.00321 Å² (O)."
 extra = true
 
 [[plot]]

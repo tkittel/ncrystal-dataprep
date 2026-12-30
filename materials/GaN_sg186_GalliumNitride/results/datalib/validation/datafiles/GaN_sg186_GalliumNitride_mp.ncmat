@@ -24,13 +24,13 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-804
 #
 # The VDOS curves were calculated with Phonopy[1] from the force constants
-# of the PBE phonon calculation of mp-804 (VASP and pheasy, without Born
-# charges) of the Materials Project [2], made at its relaxed cell
-# (a=3.1791Aa, c=5.1800Aa).
+# of the phonon calculation of mp-804 (VASP and pheasy) of the Materials
+# Project [2], made at its relaxed cell (a=3.1791Aa, c=5.1800Aa).
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: https://www.materialsproject.org/materials/mp-804
 #
 # The displacements of both sites are nearly isotropic (largest and smallest

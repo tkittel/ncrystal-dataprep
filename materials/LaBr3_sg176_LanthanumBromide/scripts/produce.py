@@ -97,8 +97,8 @@ in phonondb [2], made at its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
 """
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy [1] from the force constants
-of the phonons of mp-23263 in the Materials Project [2] (pheasy, without
-Born charges), made at its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
+of the phonons of mp-23263 in the Materials Project [2] (pheasy), made
+at its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
 """
 vdos_common = """\
 The six Raman active modes of this calculation are {r0:.0f} to {r1:.0f}%

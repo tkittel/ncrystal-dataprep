@@ -28,8 +28,7 @@
     publication, the phonondb entry at NIMS (the Kyoto address does not
     connect), the OCLIMAX reference no longer needed.
 - An alternative with the force constants of the Materials Project
-  (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`, pheasy, without Born
-  charges) is shown as an extra data file: same Raman agreement on average
+  (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`, pheasy) is shown as an extra data file: same Raman agreement on average
   (-6.9%), Cv within 0.05% above 250 K, msd 2 to 3% lower than phonondb.
 - The heat capacity measured by DSC (Rycerz et al. 2004) is 4.9% above the
   harmonic Cv at 298.15 K, more than Cp - Cv of about 2% from the measured
@@ -140,7 +139,7 @@ them.
   `input/doty2007_text.csv`.
 - phonondb mp-23263 (A. Togo, PBEsol, with Born charges, CC BY 4.0), and
   its files of 2018-04-17 from github.com/WMD-group/phonondb.
-- Materials Project phonons of mp-23263 (pheasy, no Born charges), force
+- Materials Project phonons of mp-23263 (pheasy), force
   constants fetched with `fetch.mp_force_constants`, and the elastic
   tensor of mp-23263 (PBE, Reuss bulk modulus 22.65 GPa) for Cp - Cv.
 - EXFOR search (`ncdataprep exfor`, any process and energy):

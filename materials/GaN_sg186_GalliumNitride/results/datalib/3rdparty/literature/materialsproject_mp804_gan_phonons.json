@@ -7,7 +7,7 @@
   "year": 2013,
   "doi": "10.1063/1.4812323"
  },
- "origin": "Phonon branches of GaN calculated with phonopy from the force constants of the Materials Project for mp-804 (PBE, fitted with pheasy, without Born charges, so without the LO-TO splitting), https://next-gen.materialsproject.org/materials/mp-804, the same calculation as the phonon spectra of GaN_sg186_GalliumNitride_mp.ncmat, along (xi,0,0) (Gamma-M), (xi,xi,0) (Gamma-K) and (0,0,xi) (Gamma-A) in reciprocal lattice units of its relaxed cell (a = 3.1791, c = 5.1800 Aa), xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
+ "origin": "Phonon branches of GaN calculated with phonopy from the force constants of the Materials Project for mp-804 (fitted with pheasy), https://next-gen.materialsproject.org/materials/mp-804, the same calculation as the phonon spectra of GaN_sg186_GalliumNitride_mp.ncmat, along (xi,0,0) (Gamma-M), (xi,xi,0) (Gamma-K) and (0,0,xi) (Gamma-A) in reciprocal lattice units of its relaxed cell (a = 3.1791, c = 5.1800 Aa), xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
  "terms": "CC-BY-4.0",
  "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
  "quantity": "dispersion",

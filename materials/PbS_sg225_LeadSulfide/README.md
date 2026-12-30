@@ -53,7 +53,7 @@ original). Other cells:
 | COD 9000001 (Ramsdell 1925) | 5.93 |
 | COD 9013400, 9013401, 5000087, 9013402, 9013403 (Noda et al. 1987, 120, 150, 200, 250, 298K) | 5.9143, 5.9181, 5.9237, 5.9297, 5.9315 |
 | phonondb mp-21276 (PBEsol) | 5.8677 |
-| Materials Project force constants of mp-21276 (r2SCAN) | 5.9035 |
+| Materials Project force constants of mp-21276 (pheasy) | 5.9035 |
 | mp-21276 structure (from its volume, see below) | 5.976 |
 
 All COD entries are rock salt with the same sites and give Bragg cross
@@ -162,7 +162,7 @@ at X -3.47 THz (the S longitudinal mode), 0.94% of the modes with NAC
 (0.82% without). Modes below 0.05 THz are left out of the VDOS, so the msd
 of S grows with the mesh (0.0135 to 0.0180 Aa^2 at 293K from 19^3 to
 59^3). The force constants of the Materials Project for mp-21276
-(r2SCAN, pheasy, a=5.9035 Aa, no Born charges) are nearly stable (12
+(pheasy, a=5.9035 Aa, no Born charges) are nearly stable (12
 modes of 73000 imaginary, down to -0.14 THz near Gamma), but phonopy finds
 only Cm symmetry: the TO at Gamma splits into 2.04, 2.35 and 2.56 THz and
 the three X points differ. The shell model is described in Own

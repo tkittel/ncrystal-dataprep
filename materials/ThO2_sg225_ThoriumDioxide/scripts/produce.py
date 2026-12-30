@@ -182,8 +182,8 @@ neutron scattering at 293K.
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [2] from the force constants
-of the Materials Project entry mp-643 [3] (pheasy, without Born charges),
-at its relaxed cell (a={cell:.4f}Aa). Their harmonic heat capacity is
+of the Materials Project entry mp-643 [3] (pheasy), at its relaxed cell
+(a={cell:.4f}Aa). Their harmonic heat capacity is
 {cv20}, {cv50} and {cv100} from the one measured [4] at {t20:g}, {t50:g}
 and {t100:g}K. Their mean squared displacements at 293K are Th {mth} and O
 {mo}Aa^2, while neutron diffraction on single crystals at room temperature

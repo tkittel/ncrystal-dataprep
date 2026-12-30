@@ -561,8 +561,7 @@ def validation():
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS from the'
         ' force constants of the phonons of mp-23263 in the Materials'
-        ' Project (PBEsol, pheasy, without Born charges, so without the'
-        ' splitting of the longitudinal optical modes), and the same shapes'
+        ' Project (pheasy), and the same shapes'
         ' of the displacements. Its six Raman active modes are'
         f' {raman_text( "mp" )} from those measured by Asawa 1968 ({fn}:'
         f' {raman_text( "phonondb" )}). Its harmonic Cv is {cvm[0]:.2f} J/(K'
@@ -604,7 +603,7 @@ def validation():
         + '. The longitudinal optical modes reach'
         f' {CM_PER_THZ * max( v["c"] ):.0f} cm-1 along c and'
         f' {CM_PER_THZ * max( v["a"] ):.0f} cm-1 along a. The force constants'
-        ' of the Materials Project (mp-23263, pheasy, without Born charges)'
+        ' of the Materials Project (mp-23263, pheasy)'
         f' give {raman_text( "mp" )}: '
         + ', '.join( f'{lbl} {c:.1f}' for lbl, c, _ in rm )
         + ' cm-1.' )
@@ -688,7 +687,7 @@ def validation():
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project phonons (PBEsol)"
+label = "Materials Project phonons (pheasy)"
 reason = {q( reason_mp )}
 extra = true
 
@@ -892,9 +891,7 @@ def datalib():
     export_bands(
         'mp', 'materialsproject_mp23263_labr3', MP_REF,
         'Phonon branches of LaBr3 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no non-analytic term,'
-        ' so without the splitting of the longitudinal optical modes at the'
-        ' zone centre), entry mp-23263,'
+        ' constants of the Materials Project (pheasy), entry mp-23263,'
         ' https://www.materialsproject.org/materials/mp-23263, the same'
         f' calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )

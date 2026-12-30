@@ -27,8 +27,10 @@
 - Total cross sections can not decide between the candidates: they differ
   by 3% below the Bragg cut-off at 293K, where the measured samples differ
   among themselves by a factor of 2 (small angle scattering, impurities).
-  Above 0.1 eV the measurements agree within 0.3% (scattering length of
-  NCrystal's element data confirmed).
+  Above 0.1 eV the file agrees within 0.3% with Harvey et al. 1982 and
+  Koester 1973 (scattering length of NCrystal's element data confirmed),
+  and lies from 8% below (Kanda et al. 1980, 300K) to 4% above the other
+  sets.
 
 ## Review of the existing file
 

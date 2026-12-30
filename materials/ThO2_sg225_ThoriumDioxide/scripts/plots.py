@@ -596,7 +596,7 @@ def export_dispersion():
               { 'terms' : 'CC-BY-4.0', 'stated_at' : phonondb_url } ),
             ( 'materialsproject_mp643_tho2', mp_ref, 'mp',
               'Phonon branches of ThO2 calculated with phonopy from the force'
-              ' constants of the Materials Project (pheasy, no Born charges),'
+              ' constants of the Materials Project (pheasy),'
               f' entry mp-643, {mp_url}, the same calculation as the phonon'
               f' spectra of {fn_of( "mp" )},',
               { 'terms' : 'CC-BY-4.0', 'stated_at' :
@@ -751,8 +751,7 @@ def comments():
         f' et al. ({RAMAN_INVCM:.0f} cm-1, {raman:.1f} meV). The LO branch of'
         f' the shell model rises to {zb["clausen"]["X"][-1]:.0f} meV at X (as'
         ' in Fig. 1 of Clausen et al., where no measured point constrains'
-        f' it), that of phonondb to {zb["phonondb"]["X"][-1]:.0f} meV. The'
-        ' Materials Project has no Born charges, so no LO-TO splitting.' )
+        f' it), that of phonondb to {zb["phonondb"]["X"][-1]:.0f} meV.' )
 
     def line_reason( key ):
         dmax = max( branches( key )[d]['max_second_difference']
@@ -814,13 +813,12 @@ def comments():
         f' (O) from those of {fn}.' )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-643,'
-        f' pheasy, without Born charges, a = {phonopy( "mp" )["cell"]:.3f}'
-        f' Aa). Heat capacity {cvs( m )} from the measured one, entropy at'
+        f' pheasy, a = {phonopy( "mp" )["cell"]:.3f} Aa). Heat capacity'
+        f' {cvs( m )} from the measured one, entropy at'
         f' 298 K {pc( m["s298"], 1 )} ({fn} {pc( p["s298"], 1 )}),'
         ' displacements at 293 K'
         f' {pc( dm( "mp", "Th" ), 1 )} (Th) and {pc( dm( "mp", "O" ), 1 )}'
-        f' (O) from those of {fn}. Without Born charges its'
-        ' LO modes near the zone centre are far too low.' )
+        f' (O) from those of {fn}.' )
     return { 'c_cp' : c_cp, 'c_s' : c_s, 'c_msd' : c_msd,
              'c_disp' : c_disp, 'c_xs' : c_xs, 'reason_sm' : reason_sm,
              'reason_mp' : reason_mp,
@@ -952,7 +950,8 @@ no_data_reason = {q( NO_DATA )}
 def write_summary():
     # results/summary.md: the text at the top of the validation page.
     n = numbers()
-    p = n['new']
+    p, sm = n['new'], n['sm']
+    assert sm['cv21.18'] < 0 and sm['cv50.49'] < 0
     t0, c0, u = willis()[0]
     m = p['msd'][t0, c0]
     T2 = sorted( t for t, v in osborne_table2().items() if v[1] and t >= 50 )
@@ -971,11 +970,14 @@ def write_summary():
         ' charges). Their harmonic heat capacity is within'
         f' {100 * max( mid ):.1f}% of the measured one from 20 to 150 K'
         ' (Osborne and Westrum 1953) and their entropy within'
-        f' {100 * max( s ):.1f}% from 50 to 300 K. The mean squared'
+        f' {100 * max( s ):.1f}% from 50 to 300 K. The shell model of Clausen'
+        ' et al. (1987, extra data file), fitted to the measured dispersion,'
+        f' is {-100 * sm["cv21.18"]:.0f}% and {-100 * sm["cv50.49"]:.0f}%'
+        ' below it at 21 and 50 K. The mean squared'
         f' displacements at 293 K, {m["Th"]:.4f} Aa^2 for Th and'
         f' {m["O"]:.4f} Aa^2 for O, are {pc( m["Th"] / u["Th"][0] - 1 )} and'
-        f' {pc( m["O"] / u["O"][0] - 1 )} from neutron diffraction on single'
-        ' crystals (Willis 1963), not corrected for thermal diffuse'
+        f' {pc( m["O"] / u["O"][0] - 1 )} from single crystal neutron'
+        ' diffraction (Willis 1963), not corrected for thermal diffuse'
         ' scattering.',
         'Below 20 K the measured heat capacity is above the calculation.'
         ' Total cross sections of sintered ThO2 (Hu et al. 2022) are'

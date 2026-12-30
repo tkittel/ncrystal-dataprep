@@ -485,7 +485,7 @@ def export_dispersion():
     compare.export_literature(
         'materialsproject_mp1960_li2o', mp_ref,
         'Phonon branches of Li2O calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy, no Born charges),'
+        ' constants of the Materials Project (pheasy),'
         f' entry mp-1960, {mp_url}, the same calculation as the phonon'
         ' spectra of Li2O_sg225_LithiumOxide_mp.ncmat,' + branch_text,
         'dispersion',
@@ -688,14 +688,13 @@ def comments():
     j25 = int( np.argmin( abs( ts - 25 ) ) )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-1960,'
-        f' pheasy, without Born charges, a = {mp["cell"]:.3f} Aa). Heat'
+        f' pheasy, a = {mp["cell"]:.3f} Aa). Heat'
         f' capacity {cvs( q )} from the measured one (thermal expansion'
         f' removed), entropy at 298 K {pc( q["s298"], 1 )} from the measured'
         f' one, displacements of Li {msds( "mp", "Li" )} and of O'
         f' {msds( "mp", "O" )} from neutron diffraction. TO and Raman modes'
         f' {pc( dg["mp"]["TO"], 1 )} and {pc( dg["mp"]["Raman"], 1 )} from'
-        ' the measured ones. Without Born charges it has no LO-TO'
-        ' splitting.' )
+        ' the measured ones.' )
     reason_sm = (
         'VDOS from the shell model fitted to the phonon dispersion measured'
         ' by inelastic neutron scattering on 7Li2O at 293 K and to the'
@@ -763,8 +762,8 @@ def comments():
         f' {pc( dg["phonondb"]["LO"], 1 )} from the measured ones and its'
         f' sound velocities are {rng( ds["phonondb"] )} from the measured'
         f' ones. The Materials Project gives {pc( dg["mp"]["TO"], 1 )} and'
-        f' {pc( dg["mp"]["Raman"], 1 )} (no Born charges, so no LO-TO'
-        f' splitting) and sound velocities {rng( ds["mp"] )}, the shell model'
+        f' {pc( dg["mp"]["Raman"], 1 )} and sound velocities'
+        f' {rng( ds["mp"] )}, the shell model'
         f' {pc( dg["farley"]["TO"], 1 )}, {pc( dg["farley"]["Raman"], 1 )}'
         f' and {pc( dg["farley"]["LO"], 1 )}. The measured branches are'
         ' shown in figures of the publications only.' )

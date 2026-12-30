@@ -26,16 +26,15 @@
     `docs/titles.md`, with the decomposition at about 2800 K from
     NIST-JANAF instead of 2770 K.
 - An alternative with the force constants of the Materials Project
-  (`output/AlN_sg186_AluminumNitride_mp.ncmat`, pheasy, without Born
-  charges) gives the same heat capacity and entropy within 0.1% and is
+  (`output/AlN_sg186_AluminumNitride_mp.ncmat`, pheasy) gives the same heat capacity and entropy within 0.1% and is
   shown as an extra data file.
 - All DFT candidates are a little soft at low energy: the lowest Raman
   mode (E2) is 6.4% (phonondb) and 7.5% (Materials Project) below the
   measured one, and the mean sound velocity 5.1% and 2.9% below that of
   polycrystalline AlN. The calorimetry does not settle a scaling (see
   Dynamics).
-- The X-ray displacements of Schulz and Thiemann 1977 are 14% (Al) and
-  20% (N) above phonondb, which the heat capacity rules out.
+- The X-ray displacements of Schulz and Thiemann 1977 are 16% (Al) and
+  25% (N) above phonondb, which the heat capacity rules out.
 
 ## Review of the existing file
 
@@ -72,8 +71,8 @@ Header, against `docs/ncmat_style.md`:
 - Only mp-661 is listed as compatible: COD 9008860 also agrees.
 - The VDOS grids start at 23.2 meV for both elements, with E^2 below, and
   the curves lack the LO-TO splitting (they end at 107.3 meV and have the
-  peak of the unsplit longitudinal optical branches near 100 meV, as the
-  Materials Project curves without Born charges): not stated.
+  peak of the unsplit longitudinal optical branches near 100 meV, as
+  curves without Born charges): not stated.
 
 None of these is an error of the data. The proposed file fixes all of
 them.
@@ -118,7 +117,7 @@ them.
   temperature cell only).
 - phonondb mp-661 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9
-- Materials Project phonons of mp-661 (pheasy, PBEsol, no Born charges),
+- Materials Project phonons of mp-661 (pheasy),
   force constants fetched with `fetch.mp_force_constants`.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'\bALN\b'`, `'AL-N\b'`, `'ALUMIN.*NITR'`, `'NITRIDE'`,
@@ -260,7 +259,7 @@ assumed): Ueq Al 0.00380(15), N 0.00447(19) Aa^2.
 
 ![msd](results/plots/msd.svg)
 
-They are 14% (Al) and 20% (N) above phonondb, and 7% and 16% above the
+They are 16% (Al) and 25% (N) above phonondb, and 8% and 20% above the
 file. Displacements that large would need modes softer by about a tenth
 (msd scales as 1/E^2 at room temperature), which would raise Cv far above
 Cp below room temperature: the refined values are not purely thermal ones

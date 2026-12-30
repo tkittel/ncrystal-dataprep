@@ -37,6 +37,7 @@
 
 import csv
 import json
+import re
 import textwrap
 
 import numpy as np
@@ -233,10 +234,9 @@ velocities within {snd:.0f}% of those of the elastic constants measured at
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [1] from the force constants of
-the Materials Project entry mp-1960 [2] (pheasy, without Born charges), at
-its relaxed cell (a={cell:.4f}Aa). Its zone centre modes are {to} (TO) and
-{raman} (Raman) from those measured at room temperature [7]. Without Born
-charges it has no LO-TO splitting.
+the Materials Project entry mp-1960 [2] (pheasy), at its relaxed cell
+(a={cell:.4f}Aa). Its zone centre modes are {to} (TO) and {raman} (Raman)
+from those measured at room temperature [7].
 """ + checks
 
 vdos_farley = """
@@ -366,7 +366,7 @@ def text( vdos, curves, key = 'phonondb' ):
     else:
         cell, snd = phonondb( key )['cell'], 100 * sound_ratio( key )
     g = { k : f'{100 * v:+.1f}%' for k, v in gamma_ratios( key ).items() }
-    return ( top + fill( vdos.format(
+    return renumber( top + fill( vdos.format(
         mli = m['Li'], mo = m['O'], fli = f'{f["Li"][0]:.4f}',
         fo = f'{f["O"][0]:.4f}', cell = cell, snd = np.ceil( snd ),
         to = g['TO'], raman = g['Raman'], lo = g['LO'],
@@ -376,6 +376,13 @@ def text( vdos, curves, key = 'phonondb' ):
                             phonondb = ref_2018 if oclimax else
                             ref_mp if key == 'mp' else ref_phonondb,
                             farley = ref_farley if key == 'farley' else '' ) )
+
+def renumber( s ):
+    # References numbered in the order of their list, without gaps.
+    new = { o : str( i + 1 ) for i, o in
+            enumerate( re.findall( r'^ \[(\d+)\]:', s, re.M ) ) }
+    return re.sub( r'\[(\d+)\]',
+                   lambda m: f'[{new.get( m.group( 1 ), m.group( 1 ) )}]', s )
 
 def composer( text ):
     cell = { 'a' : a, 'b' : a, 'c' : a, 'alpha' : 90, 'beta' : 90,

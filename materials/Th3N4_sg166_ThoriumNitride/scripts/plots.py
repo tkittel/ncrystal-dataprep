@@ -439,8 +439,8 @@ def validation():
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS and'
         ' shapes of the displacements from the force constants of the'
-        ' phonons of mp-467 in the Materials Project (PBEsol, pheasy, no'
-        ' Born charges), which give imaginary frequencies (down to'
+        ' phonons of mp-467 in the Materials Project (pheasy, used without'
+        ' Born charges), which then give imaginary frequencies (down to'
         f' {fmin:.2f} THz, left out). Its harmonic entropy at 298.15 K is'
         f' {n[lm]["s298"]:.2f} J/(K mol Th3N4) ({fn}: {n[lp]["s298"]:.2f},'
         f' Konings et al. 2010: {s298:.1f} +- {se:.1f}), its harmonic Cv at'
@@ -496,7 +496,7 @@ def validation():
 
 [[datafile]]
 file = "{fn_mp}"
-label = "Materials Project phonons (PBEsol)"
+label = "Materials Project phonons (pheasy)"
 reason = {q( reason_mp )}
 extra = true
 

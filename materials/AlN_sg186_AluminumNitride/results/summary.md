@@ -9,5 +9,5 @@ values at 100, 200 and 298.15 K, and the entropy at 298.15 K is 20.80
 J/(K mol AlN), against 20.14 (NIST-JANAF) and 20.89 (Sedmidubsky et al.
 2009). The lowest Raman mode is 6.4% and the mean sound velocity 5.1% below
 the measured values, while the other Raman modes agree within 2.5%. The
-X-ray displacements at room temperature are 14% (Al) and 20% (N) above
+X-ray displacements at room temperature are 16% (Al) and 25% (N) above
 those of the phonon spectra, more than the calorimetry allows.

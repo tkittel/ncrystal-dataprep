@@ -17,8 +17,8 @@ extra = true
 
 [[datafile]]
 file = "PbS_sg225_LeadSulfide_mp.ncmat"
-label = "Materials Project mp-21276 (r2SCAN)"
-reason = "VDOS from phonopy on the force constants of the Materials Project for mp-21276 (r2SCAN, without LO-TO splitting), whose relaxed cell is slightly distorted from rock salt. Mean squared displacements -13.0% to -8.4% (Pb) and -20.8% to -16.3% (S) from Noda et al. 1987 at 120 to 298 K. Phonon frequencies off by +4.8% on average (rms 24.6%) from those measured by Elcombe 1967. Harmonic Cv -4.9% (below 100 K) and -2.4% (above 100 K) from the Cp of Eastman and Rodebush 1918, and -2.6%, -2.5% and -2.4% from the Cp of NIST-JANAF at 100, 200 and 298.15 K."
+label = "Materials Project mp-21276 (pheasy)"
+reason = "VDOS from phonopy on the force constants of the Materials Project for mp-21276 (pheasy, without LO-TO splitting), whose relaxed cell is slightly distorted from rock salt. Mean squared displacements -13.0% to -8.4% (Pb) and -20.8% to -16.3% (S) from Noda et al. 1987 at 120 to 298 K. Phonon frequencies off by +4.8% on average (rms 24.6%) from those measured by Elcombe 1967. Harmonic Cv -4.9% (below 100 K) and -2.4% (above 100 K) from the Cp of Eastman and Rodebush 1918, and -2.6%, -2.5% and -2.4% from the Cp of NIST-JANAF at 100, 200 and 298.15 K."
 extra = true
 
 [[plot]]
