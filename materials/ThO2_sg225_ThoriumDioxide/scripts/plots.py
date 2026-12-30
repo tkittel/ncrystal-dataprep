@@ -596,7 +596,8 @@ def export_dispersion():
               { 'terms' : 'CC-BY-4.0', 'stated_at' : phonondb_url } ),
             ( 'materialsproject_mp643_tho2', mp_ref, 'mp',
               'Phonon branches of ThO2 calculated with phonopy from the force'
-              ' constants of the Materials Project (pheasy),'
+              ' constants of the Materials Project (pheasy, with the'
+              ' non-analytic term from its Born charges),'
               f' entry mp-643, {mp_url}, the same calculation as the phonon'
               f' spectra of {fn_of( "mp" )},',
               { 'terms' : 'CC-BY-4.0', 'stated_at' :
@@ -812,8 +813,9 @@ def comments():
         f' {pc( dm( "sm", "Th" ) )} (Th) and {pc( dm( "sm", "O" ) )}'
         f' (O) from those of {fn}.' )
     reason_mp = (
-        'VDOS from the force constants of the Materials Project (mp-643,'
-        f' pheasy, a = {phonopy( "mp" )["cell"]:.3f} Aa). Heat capacity'
+        'VDOS from the force constants and Born charges of the Materials'
+        ' Project (mp-643, pheasy, a ='
+        f' {phonopy( "mp" )["cell"]:.3f} Aa). Heat capacity'
         f' {cvs( m )} from the measured one, entropy at'
         f' 298 K {pc( m["s298"], 1 )} ({fn} {pc( p["s298"], 1 )}),'
         ' displacements at 293 K'
@@ -950,10 +952,12 @@ no_data_reason = {q( NO_DATA )}
 def write_summary():
     # results/summary.md: the text at the top of the validation page.
     n = numbers()
-    p, sm = n['new'], n['sm']
+    p, sm, mp = n['new'], n['sm'], n['mp']
     assert sm['cv21.18'] < 0 and sm['cv50.49'] < 0
     t0, c0, u = willis()[0]
     m = p['msd'][t0, c0]
+    dth = mp['msd'][t0, c0]['Th'] / m['Th'] - 1
+    assert mp['cv21.18'] > p['cv21.18'] and dth > 0
     T2 = sorted( t for t, v in osborne_table2().items() if v[1] and t >= 50 )
     s = [ abs( 3 * compare.entropy_file( out( fn ), [ t ] )[0]
                / osborne_table2()[t][1] - 1 ) for t in T2 ]
@@ -964,29 +968,32 @@ def write_summary():
     ep = [ r[5] for r in hu_r ]
     wa = waschkowski()
     paras = (
-        'Thorium dioxide (thoria) in the fluorite structure, with the lattice'
-        f' parameter of room temperature (a = {a} Aa). The phonon spectra come'
+        f'Thoria (ThO2, fluorite structure), a = {a} Aa as at room'
+        ' temperature. The phonon spectra come'
         ' from a PBEsol calculation with phonopy (phonondb, mp-643, with Born'
         ' charges). Their harmonic heat capacity is within'
         f' {100 * max( mid ):.1f}% of the measured one from 20 to 150 K'
         ' (Osborne and Westrum 1953) and their entropy within'
-        f' {100 * max( s ):.1f}% from 50 to 300 K. The shell model of Clausen'
-        ' et al. (1987, extra data file), fitted to the measured dispersion,'
-        f' is {-100 * sm["cv21.18"]:.0f}% and {-100 * sm["cv50.49"]:.0f}%'
-        ' below it at 21 and 50 K. The mean squared'
-        f' displacements at 293 K, {m["Th"]:.4f} Aa^2 for Th and'
-        f' {m["O"]:.4f} Aa^2 for O, are {pc( m["Th"] / u["Th"][0] - 1 )} and'
+        f' {100 * max( s ):.1f}% from 50 to 300 K. Of the extra data files,'
+        ' the shell model of Clausen et al. (1987), fitted to the measured'
+        f' dispersion, is {-100 * sm["cv21.18"]:.0f}% and'
+        f' {-100 * sm["cv50.49"]:.0f}% below it at 21 and 50 K, the'
+        f' Materials Project phonons {pc( mp["cv21.18"], 1 )} at 21 K'
+        f' (phonondb {pc( p["cv21.18"], 1 )})'
+        f' and {100 * dth:.0f}% larger Th displacements. The msd at 293 K, Th'
+        f' {m["Th"]:.4f} and O {m["O"]:.4f} Aa^2, are'
+        f' {pc( m["Th"] / u["Th"][0] - 1 )} and'
         f' {pc( m["O"] / u["O"][0] - 1 )} from single crystal neutron'
-        ' diffraction (Willis 1963), not corrected for thermal diffuse'
-        ' scattering.',
+        ' diffraction (Willis 1963, no correction for thermal diffuse'
+        ' scattering).',
         'Below 20 K the measured heat capacity is above the calculation.'
         ' Total cross sections of sintered ThO2 (Hu et al. 2022) are'
         f' {100 * ( 1 - hi ):.0f} to {100 * ( 1 - lo ):.0f}% below the file'
         ' from 10 to 30 meV and'
         f' {100 * ( 1 - max( ep ) ):.0f} to {100 * ( 1 - min( ep ) ):.0f}%'
-        ' below from 1 to 3.6 eV, where the measured total cross section of Th'
-        f' is {100 * ( 1 - wa[0] / wa[2] ):.0f}% below that of NCrystal for a'
-        ' free atom.' )
+        ' below from 1 to 3.6 eV, where that of Th is'
+        f' {100 * ( 1 - wa[0] / wa[2] ):.0f}% below the free atom value of'
+        ' NCrystal.' )
     text = '\n\n'.join( textwrap.fill( q_, 76 ) for q_ in paras ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( text )

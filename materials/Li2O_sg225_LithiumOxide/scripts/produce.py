@@ -233,10 +233,10 @@ velocities within {snd:.0f}% of those of the elastic constants measured at
 """ + checks
 
 vdos_mp = """
-The VDOS curves were calculated with phonopy [1] from the force constants of
-the Materials Project entry mp-1960 [2] (pheasy), at its relaxed cell
-(a={cell:.4f}Aa). Its zone centre modes are {to} (TO) and {raman} (Raman)
-from those measured at room temperature [7].
+The VDOS curves were calculated with phonopy [1] from the force constants
+and Born charges of the Materials Project entry mp-1960 [2] (pheasy), at
+its relaxed cell (a={cell:.4f}Aa). Its zone centre modes are {to} (TO),
+{raman} (Raman) and {lo} (LO) from those measured at room temperature [7].
 """ + checks
 
 vdos_farley = """
@@ -285,7 +285,8 @@ ref_phonondb = """\
 """ + url_phonondb
 
 ref_mp = """\
- [2]: Materials Project, phonons of mp-1960 (force constants, pheasy):
+ [2]: Materials Project, phonons of mp-1960 (force constants and Born
+      charges, pheasy):
       https://www.materialsproject.org/materials/mp-1960
 """
 

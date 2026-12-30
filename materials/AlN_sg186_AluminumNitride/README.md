@@ -25,12 +25,15 @@
   - a header following `docs/ncmat_style.md` and the agreed title of
     `docs/titles.md`, with the decomposition at about 2800 K from
     NIST-JANAF instead of 2770 K.
-- An alternative with the force constants of the Materials Project
-  (`output/AlN_sg186_AluminumNitride_mp.ncmat`, pheasy) gives the same heat capacity and entropy within 0.1% and is
-  shown as an extra data file.
+- An alternative with the force constants and Born charges of the
+  Materials Project (`output/AlN_sg186_AluminumNitride_mp.ncmat`, pheasy)
+  gives the same heat capacity and entropy within 0.2% and is shown as an
+  extra data file. It is softer at low energy (E2(low) -7.5%, mean sound
+  velocity -7.7%), closer for the LO modes (-1.6% and -1.4%, phonondb
+  -2.5% and -2.3%).
 - All DFT candidates are a little soft at low energy: the lowest Raman
   mode (E2) is 6.4% (phonondb) and 7.5% (Materials Project) below the
-  measured one, and the mean sound velocity 5.1% and 2.9% below that of
+  measured one, and the mean sound velocity 5.1% and 7.7% below that of
   polycrystalline AlN. The calorimetry does not settle a scaling (see
   Dynamics).
 - The X-ray displacements of Schulz and Thiemann 1977 are 16% (Al) and
@@ -117,8 +120,9 @@ them.
   temperature cell only).
 - phonondb mp-661 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/ffea10fa-87bd-42ee-ae3c-aecfe5e0d7c9
-- Materials Project phonons of mp-661 (pheasy),
-  force constants fetched with `fetch.mp_force_constants`.
+- Materials Project phonons of mp-661 (pheasy, CC BY 4.0): force
+  constants fetched with `fetch.mp_force_constants`, Born charges and
+  dielectric tensor with `fetch.mp_born` (applied by `phonons.load_mp`).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'\bALN\b'`, `'AL-N\b'`, `'ALUMIN.*NITR'`, `'NITRIDE'`,
   `'13-AL-CMP'`, `'7-N-CMP'`. Hits: MeV data only (the N total cross
@@ -157,12 +161,13 @@ U12 = U11/2, U13 = U23 = 0), against Schulz and Thiemann:
 
 | Site | phonondb U11, U33 | anisotropy | Materials Project | Schulz U11, U33 | anisotropy |
 | --- | --- | --- | --- | --- | --- |
-| Al | 0.00310, 0.00338 | 0.088 | 0.00310, 0.00335 (0.081) | 0.0037(2), 0.0040(2) | 0.079 |
-| N | 0.00346, 0.00361 | 0.041 | 0.00347, 0.00360 (0.035) | 0.0044(2), 0.0046(4) | 0.045 |
+| Al | 0.00310, 0.00338 | 0.088 | 0.00310, 0.00346 (0.110) | 0.0037(2), 0.0040(2) | 0.079 |
+| N | 0.00346, 0.00361 | 0.041 | 0.00348, 0.00370 (0.062) | 0.0044(2), 0.0046(4) | 0.045 |
 
-Both find U33 > U11 on both sites, with nearly the same ratios. Al is above
-`matutils.ANISO_THRESHOLD` (0.05) and gets the phonondb shape, N stays
-isotropic. The uij of Al change the Bragg cross sections by 0.004% on
+Both find U33 > U11 on both sites, phonondb with ratios closer to the
+measured ones. Al is above `matutils.ANISO_THRESHOLD` (0.05) and gets the
+phonondb shape, N stays isotropic. In the Materials Project alternative
+both sites are above the threshold and get uij. The uij of Al change the Bragg cross sections by 0.004% on
 average (0.01% at most). Schulz and Thiemann note that the older
 refinements of Sirota et al. found displacements two to three times larger
 along c than normal to it, which neither the calculations nor their own
@@ -181,7 +186,7 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 | --- | --- | --- | --- | --- |
 | data file (NCrystal 4.4.6) | 0.00352, 0.00374 | 51.92, 74.86 | +13.7, +4.7, +1.9% | 21.40 |
 | phonondb, with Born charges (proposed) | 0.00327, 0.00359 | 52.75, 75.58 | +7.9, +2.7, +1.0% | 20.80 |
-| Materials Project (pheasy) | 0.00325, 0.00359 | 52.79, 75.49 | +8.0, +2.7, +1.0% | 20.80 |
+| Materials Project (pheasy, with Born charges) | 0.00331, 0.00364 | 52.81, 75.55 | +8.1, +2.7, +0.9% | 20.82 |
 | phonondb without Born charges | 0.00319, 0.00351 | | +7.2% at 100 K | 20.74 |
 | measured | 0.00380(15), 0.00447(19) (Schulz 1977) | | (NIST-JANAF) | 20.14(21) JANAF, 20.10 Demidenko, 20.89 Sedmidubsky |
 
@@ -200,7 +205,7 @@ and the change of the phonon energies implied by the entropy:
 
 A harmonic Cv can not exceed Cp. The file has too much weight at low
 energies (Cv 13.7% above Cp at 100 K). phonondb and the Materials Project
-agree with each other within 0.1% and are much closer, but still 7.9%
+agree with each other within 0.2% and are much closer, but still 7.9%
 above Cp at 100 K. H(298.15 K) - H(0): file 4.059, phonondb 3.975 kJ/mol,
 against 3.871 (JANAF), 3.870 (Demidenko) and 3.992 (Sedmidubsky).
 
@@ -230,7 +235,7 @@ Zone centre energies (meV) against the Raman data of McNeil et al. 1993:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured | 31.2 | | 76.1 | 81.8 | 83.4 | 110.7 | 113.6 |
 | phonondb | 29.20 (-6.4%) | 67.27 | 75.44 (-0.9%) | 81.20 (-0.7%) | 82.52 (-1.1%) | 107.94 (-2.5%) | 111.00 (-2.3%) |
-| Materials Project | 28.85 (-7.5%) | 66.91 | 76.83 (+1.0%) | 81.46 (-0.4%) | 83.81 (+0.5%) | | |
+| Materials Project | 28.85 (-7.5%) | 66.91 | 76.83 (+1.0%) | 81.46 (-0.4%) | 83.81 (+0.5%) | 108.92 (-1.6%) | 112.01 (-1.4%) |
 
 Sound velocities from the slopes at 0.01 r.l.u. (km/s), and their Debye
 mean <1/v^3>^(-1/3) over directions:
@@ -238,14 +243,17 @@ mean <1/v^3>^(-1/3) over directions:
 | | along a (TA, TA, LA) | along c (TA, TA, LA) | Debye mean | Debye temperature |
 | --- | --- | --- | --- | --- |
 | phonondb | 5.75, 5.95, 10.94 | 5.86, 5.86, 10.91 | 6.59 (-5.1%) | 898 K |
-| Materials Project | 5.51, 6.04, 10.93 | 5.50, 5.50, 11.70 | 6.74 (-2.9%) | 919 K |
+| Materials Project | 5.80, 6.05, 10.92 | 5.50, 5.50, 9.61 | 6.41 (-7.7%) | 873 K |
 | phonondb without Born charges | 5.43, 5.94, 10.95 | 5.86, 5.86, 12.88 | 6.90 (-0.6%) | 940 K |
 | polycrystal (Gerlich et al. 1986) | | | 6.94 | 946 K |
 
 The polycrystal velocities (10.1 and 6.3 km/s) give only an average.
 Without Born charges the longitudinal acoustic branch along c is steeper
 (12.88 against 10.91 km/s) and the LO-TO splitting measured by Raman is
-missing, so its closer mean velocity is not a better result. The E2(low) mode and the mean sound
+missing, so its closer mean velocity is not a better result. The Born
+charges of the Materials Project lower its longitudinal acoustic branch
+along c from 11.70 to 9.61 km/s, which makes it the softest candidate in
+the mean velocity. The E2(low) mode and the mean sound
 velocity both say that phonondb is about 5% soft in the low energy modes,
 in line with the heat capacity at 100 K. The Debye temperature of 800 to
 825 K from specific heat quoted by Nipko and Loong is below that of the

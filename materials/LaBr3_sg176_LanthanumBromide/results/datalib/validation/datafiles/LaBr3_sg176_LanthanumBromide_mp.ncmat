@@ -22,15 +22,15 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-23263
 #
 # The VDOS curves were calculated with Phonopy [1] from the force constants
-# of the phonons of mp-23263 in the Materials Project [2] (pheasy), made at
-# its relaxed cell (a=7.9257, c=4.4510Aa). The six Raman active modes of
-# this calculation are 3 to 13% below the frequencies measured by Asawa [3].
-# No heat capacity below room temperature and no phonon spectrum of LaBr3
-# were found to test the curves further. The mean squared displacements at
-# 293K are 0.0106Aa^2 (La) and 0.0133Aa^2 (Br). The single crystal X-ray
-# refinement of the structure gives Ueq of 0.0069Aa^2 (La) and 0.0098Aa^2
-# (Br), that of the second crystal of the study 3.4 and 2.7 times more
-# (temperature not stated).
+# and Born charges (so with the LO-TO splitting) of the phonons of mp-23263
+# in the Materials Project [2] (pheasy), made at its relaxed cell (a=7.9257,
+# c=4.4510Aa). The six Raman active modes of this calculation are 3 to 13%
+# below the frequencies measured by Asawa [3]. No heat capacity below room
+# temperature and no phonon spectrum of LaBr3 were found to test the curves
+# further. The mean squared displacements at 293K are 0.0109Aa^2 (La) and
+# 0.0136Aa^2 (Br). The single crystal X-ray refinement of the structure
+# gives Ueq of 0.0069Aa^2 (La) and 0.0098Aa^2 (Br), that of the second
+# crystal of the study 3.4 and 2.7 times more (temperature not stated).
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K from the phonon calculation of mp-23263 in phonondb, with
@@ -66,19 +66,19 @@ NCMAT v8
   element Br
   fraction 3/4
   type vdos
-  vdos_egrid 0.002 0.0235
-  vdos_density .016628 .027696 .046219 .069386 .089146 .11486 .15196 .20943
-     .21646 .22171 .25925 .40979 .4839 .3177 .34689 .40996 .40605 .65356 .61432
-     .53683 .7266 .9137 .92527 .84181 .73986 .87544 .99644 .9742 .64386 .65925
-     .85685 1 .61352 .30899 .20685 .25801 .2742 .1984 .11539 .039448 .009742
-     .00047731 1.0125e-06 0
+  vdos_egrid 0.002 0.024
+  vdos_density .018833 .030966 .050395 .073342 .090764 .11092 .13837 .17716
+     .18866 .20865 .23426 .37733 .4461 .30856 .31839 .41889 .39715 .5817 .59706
+     .52972 .6817 .85139 .87657 .78044 .72502 .87322 .95214 .811 .62855 .62645
+     .75315 1 .60185 .26188 .18774 .22267 .25306 .15357 .10848 .077943 .036919
+     .013014 .0025189 7.8489e-05 0
 @DYNINFO
   element La
   fraction 1/4
   type vdos
-  vdos_egrid 0.002 0.0235
-  vdos_density .028367 .047902 .081142 .12318 .15973 .20736 .27597 .37276 .39636
-     .44492 .57657 .8731 1 .65305 .55431 .41201 .22919 .32783 .328 .32487 .31015
-     .3203 .38892 .39509 .36024 .36988 .45203 .44315 .41709 .69222 .81624 .86294
-     .62741 .38096 .36277 .56531 .63917 .53443 .34831 .1489 .042377 .0021294
-     4.5508e-06 0
+  vdos_egrid 0.002 0.024
+  vdos_density .036291 .060596 .10027 .14819 .18619 .23087 .2917 .3676 .39161
+     .46011 .56462 .88556 1 .65939 .57978 .50569 .3046 .3352 .35217 .35406 .34296
+     .35433 .45009 .4759 .40939 .40424 .48727 .45009 .51462 .72789 .8176 .9287
+     .62238 .35217 .35605 .45523 .55921 .48691 .4241 .33204 .17365 .066282 .013475
+     .00042861 0

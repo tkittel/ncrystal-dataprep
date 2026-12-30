@@ -27,8 +27,8 @@
 - Two upstream errors in COD (entries 1514098 and 1537984, both from Farley
   et al. 1991), see Sources.
 - Other candidates as extra data files of the validation page: the curves of
-  the Materials Project force constants (mp-1960, pheasy)
-  and of the shell model of Farley et al. 1988 (`scripts/shellmodel.py`).
+  the Materials Project force constants and Born charges (mp-1960,
+  pheasy) and of the shell model of Farley et al. 1988 (`scripts/shellmodel.py`).
 
 ## Review of the existing file
 
@@ -173,8 +173,8 @@ Candidates (`scripts/phonons.py`, `scripts/shellmodel.py`):
 - **phonondb** (proposed): the current phonondb calculation of mp-1960
   (PBEsol, with Born charges, a=4.5772 Aa, 0.7% below the measured one at
   293 K), phonopy on a 61^3 mesh (VDOS 99^3), no imaginary modes.
-- **Materials Project**: force constants of mp-1960 (pheasy, a=4.5807
-  Aa), phonopy, no imaginary modes.
+- **Materials Project**: force constants and Born charges of mp-1960
+  (pheasy, a=4.5807 Aa), phonopy, no imaginary modes.
 - **Shell model**: the model of Farley et al. 1988 (Table 1), fitted to the
   dispersion of 7Li2O at 293 K and to the zone centre modes of Osaka and
   Shindo (see "Shell model" below), at a=4.611 Aa, natural Li.
@@ -223,7 +223,7 @@ K and 0.3% at 97 K:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +10.1% | +3.0% | +5.9% | +2.6% | +0.8% | +0.7% | +0.5% | +1.0% | +1.3% |
 | phonondb (proposed) | -11.2% | -12.2% | -3.6% | -3.4% | -3.0% | -2.1% | -1.2% | -0.2% | +0.3% |
-| Materials Project | -9.6% | -10.5% | -1.8% | -1.9% | -1.7% | -1.0% | -0.5% | +0.3% | +0.8% |
+| Materials Project | -9.9% | -10.7% | -1.8% | -1.9% | -1.8% | -1.1% | -0.6% | +0.2% | +0.7% |
 | shell model | -9.2% | -8.9% | +3.2% | +5.1% | +5.4% | +5.1% | +3.8% | +3.4% | +2.9% |
 
 The curves of NCrystal 4.4.6 are above the measured heat capacity from 33
@@ -238,8 +238,8 @@ measured points (and 26% to 60% below them under 25 K). The measured
 points imply much softer acoustic phonons than the elastic constants:
 their T^3 Debye temperatures are 704 K at 17 K, 814 K at 23 K and 888 K at
 30 K, while the elastic constants of Hull et al. at 293 K give 949 K (at
-0 K it can only be higher), phonondb 964 K and the Materials Project 952 K
-from their sound velocities (within 2% to 3% of the measured ones). The
+0 K it can only be higher), phonondb 964 K and the Materials Project 956 K
+from their sound velocities (within 2.1% of the measured ones). The
 calorimeter correction, about 90% of the heat below 30 K, and the scatter of
 the measured points about the smoothed ones (up to 50% at 25 K) make the
 measurements below about 60 K unreliable, so they do not decide between
@@ -248,10 +248,10 @@ the candidates (another low temperature measurement is asked for in
 
 Entropy at 298.16 K (integrated from the Cp of Johnston and Bauer: 37.59(13)
 J/(K mol Li2O), see Sources): NCrystal 4.4.6 -0.96%, phonondb -3.79%,
-Materials Project -2.93%, shell model +1.51%. Thermal expansion adds about
+Materials Project -3.01%, shell model +1.51%. Thermal expansion adds about
 0.81 J/(K mol) (2.1%) to the measured entropy, so a harmonic entropy 2.1%
 below the measured one is expected: phonondb is 1.7% and the Materials
-Project 0.8% below that, NCrystal 4.4.6 1.2% above, the shell model 3.6%
+Project 0.9% below that, NCrystal 4.4.6 1.2% above, the shell model 3.6%
 above. Against the printed 37.91 J/(K mol) all are 0.8% lower. Against NIST-JANAF up to 1200 K:
 
 ![thermo](results/plots/thermo.svg)
@@ -266,11 +266,11 @@ changes the msd of Li at 293 K by -0.2% in the shell model):
 | measured | 0.00937(25) | 0.00507(13) | 0.0308(4) | 0.01811(13) |
 | NCrystal 4.4.6 | 0.00984 (+5.0%, +1.8 sigma) | 0.00595 (+17.5%, +7.0 sigma) | 0.02452 (-20%) | 0.01560 (-14%) |
 | phonondb (proposed) | 0.00919 (-2.0%, -0.7 sigma) | 0.00549 (+8.4%, +3.4 sigma) | 0.02259 (-27%) | 0.01423 (-21%) |
-| Materials Project | 0.00928 (-1.0%, -0.4 sigma) | 0.00555 (+9.5%, +3.8 sigma) | 0.02288 (-26%) | 0.01440 (-21%) |
+| Materials Project | 0.00928 (-1.0%, -0.4 sigma) | 0.00554 (+9.3%, +3.7 sigma) | 0.02286 (-26%) | 0.01436 (-21%) |
 | shell model | 0.00988 (+5.4%, +2.0 sigma) | 0.00550 (+8.6%, +3.4 sigma) | 0.02462 (-20%) | 0.01425 (-21%) |
 
 phonopy on the same force constants gives Li 0.00912 and O 0.00543 Aa^2
-(phonondb) and 0.00922 and 0.00549 (Materials Project) at 293 K. At 873 K
+(phonondb) and 0.00922 and 0.00548 (Materials Project) at 293 K. At 873 K
 all harmonic curves are 14% to 27% below the measured values: Li2O expands
 strongly (alpha rises with (T-293)^2) and its Li sublattice is strongly
 anharmonic towards the fast ion phase. The msd of O at 293 K is 8% to 10%
@@ -289,7 +289,7 @@ the calculations. That of the file is 17.5% above.
 | --- | --- | --- | --- | --- |
 | measured [meV] | 52.69 | 64.84 | 91.38 | 5370 to 9961 m/s |
 | phonondb | +7.6% | +3.8% | -3.2% | +0.7% to +1.8% |
-| Materials Project | +6.7% | +5.2% | (not compared) | -1.4% to +3.4% |
+| Materials Project | +6.7% | +5.2% | -3.6% | -0.3% to +2.1% |
 | shell model | +1.7% | +0.4% | +0.2% | (C11, C12, C44 as fitted) |
 
 phonondb has the zone centre optic modes too stiff (TO +7.6%) at its
@@ -311,7 +311,8 @@ curves of NCrystal 4.4.6 (processed with phonopy from 2 meV), Born charges
 (LO-TO splitting), sound velocities within 2% of the measured ones, Cv
 within -3.6% to +0.3% of the measured one from 74 to 300 K, msd of Li
 within 1 sigma. The Materials Project curves are slightly closer in Cv (1.5
-points) and give the msd of O 1 point further off. The shell model has the right zone centre modes, but its Cv is above
+points) and give the msd of O 1 point further off, the Raman mode 1.4
+points and the LO mode 0.4 points further off. The shell model has the right zone centre modes, but its Cv is above
 the measured one from 70 K on.
 
 Effect on cross sections (`scripts/plots.py`, summary): without Bragg

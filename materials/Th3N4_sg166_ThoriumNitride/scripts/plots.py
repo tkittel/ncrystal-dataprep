@@ -430,7 +430,6 @@ def validation():
     vf = vdos_files()
     lo, lp, lm = vf[0][0], vf[1][0], vf[2][0]
     msd = [ msd_at( f, 293 ) for _, f in vf ]
-    fmin = phonons_json()['mp']['min_frequency_THz']
     To = ono_temperatures()
     dcp = cp_minus_cv( [ T_REF, To[0], To[-1] ] )
     spread = max( abs( n[lm]['cv_ono'] - n[lp]['cv_ono'] ).max(),
@@ -439,9 +438,9 @@ def validation():
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS and'
         ' shapes of the displacements from the force constants of the'
-        ' phonons of mp-467 in the Materials Project (pheasy, used without'
-        ' Born charges), which then give imaginary frequencies (down to'
-        f' {fmin:.2f} THz, left out). Its harmonic entropy at 298.15 K is'
+        ' phonons of mp-467 in the Materials Project (pheasy, with the'
+        ' non-analytic term from its Born charges, no imaginary'
+        ' frequencies). Its harmonic entropy at 298.15 K is'
         f' {n[lm]["s298"]:.2f} J/(K mol Th3N4) ({fn}: {n[lp]["s298"]:.2f},'
         f' Konings et al. 2010: {s298:.1f} +- {se:.1f}), its harmonic Cv at'
         f' 10, 20 and 50 K {n[lm]["cv_low"][0]:.2f},'

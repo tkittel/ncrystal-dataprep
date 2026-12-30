@@ -122,7 +122,8 @@ def waschkowski():
     return f'{100 * ( 1 - d[2][i] / free ):.0f}%'
 
 def pct( x, digits = 1 ):
-    return f'{100 * x:+.{digits}f}%'
+    s = f'{100 * x:+.{digits}f}%'
+    return s[1:] if float( s[:-1] ) == 0 else s # no sign on 0.0%
 
 top = """
 Thorium dioxide (ThO2, thoria, thorianite, cubic, SG-225 / Fm-3m)
@@ -182,14 +183,15 @@ neutron scattering at 293K.
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [2] from the force constants
-of the Materials Project entry mp-643 [3] (pheasy), at its relaxed cell
-(a={cell:.4f}Aa). Their harmonic heat capacity is
-{cv20}, {cv50} and {cv100} from the one measured [4] at {t20:g}, {t50:g}
-and {t100:g}K. Their mean squared displacements at 293K are Th {mth} and O
-{mo}Aa^2, while neutron diffraction on single crystals at room temperature
-gives {wth} and {wo}Aa^2 [5]. The lowest phonon energies at X and L are {dx}
-and {dl} from those of the shell model [6] fitted to the dispersion measured
-by inelastic neutron scattering at 293K.
+and Born charges of the Materials Project entry mp-643 [3] (pheasy, so
+with the LO-TO splitting), at its relaxed cell (a={cell:.4f}Aa). Their
+harmonic heat capacity is {cv20}, {cv50} and {cv100} from the one
+measured [4] at {t20:g}, {t50:g} and {t100:g}K. Their mean squared
+displacements at 293K are Th {mth} and O {mo}Aa^2, while neutron
+diffraction on single crystals at room temperature gives {wth} and
+{wo}Aa^2 [5]. The lowest phonon energies at X and L are {dx} and {dl}
+from those of the shell model [6] fitted to the dispersion measured by
+inelastic neutron scattering at 293K.
 """
 
 TEXTS = { 'oclimax' : vdos_oclimax, 'clausen' : vdos_clausen,
@@ -234,7 +236,8 @@ ref_phonondb = """\
 """ + url_phonondb
 
 ref_mp = """\
- [3]: Materials Project, phonons of mp-643 (force constants, pheasy):
+ [3]: Materials Project, phonons of mp-643 (force constants and Born
+      charges, pheasy):
       https://www.materialsproject.org/materials/mp-643
 """
 

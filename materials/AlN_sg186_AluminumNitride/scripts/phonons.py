@@ -26,8 +26,8 @@
 
 # Phonons of AlN from phonondb (mp-661, PBEsol, with Born charges, also
 # without the non-analytic term as in the curves of the data file) and from
-# the force constants of the Materials Project (mp-661, pheasy, without Born
-# charges): VDOS per element and per principal axis of the displacements of
+# the force constants and Born charges of the Materials Project (mp-661,
+# pheasy): VDOS per element and per principal axis of the displacements of
 # each site (output/vdos_*.txt), msd per element on finer meshes, the uij at
 # 293K, harmonic Cv and entropy from mode sums, the frequencies at Gamma by
 # representation (LO along a and c where there are Born charges), the sound

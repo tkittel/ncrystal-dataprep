@@ -24,8 +24,8 @@
 
 
 # Phonons of SrH2 from phonondb (mp-23714, PBEsol, with Born charges) and
-# from the force constants of the Materials Project (mp-23714, VASP and
-# pheasy, without Born charges): VDOS per element and per principal axis of
+# from the force constants and Born charges of the Materials Project
+# (mp-23714, VASP and pheasy): VDOS per element and per principal axis of
 # the displacements of each site, the displacements (uij) at 293K and the
 # frequencies at Gamma. Also, with the mass of deuterium for H, the msd and
 # uij at the temperatures of the measurements of SrD2 (293 and 298K), and the

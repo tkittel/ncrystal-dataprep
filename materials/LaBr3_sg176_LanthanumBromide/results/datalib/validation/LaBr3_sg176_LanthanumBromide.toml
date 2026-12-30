@@ -1,7 +1,7 @@
 summary = """
-Lanthanum bromide, the hexagonal scintillator crystal, with the structure refined from single crystal X-ray data by Krämer et al. (1989). The phonon spectra and the shapes of the anisotropic displacements come from a PBEsol phonon calculation with Born charges (phonondb, mp-23263).
+Lanthanum bromide, a hexagonal scintillator crystal, with the structure refined from single crystal X-ray data by Krämer et al. (1989). The phonon spectra and the shapes of the anisotropic displacements come from a PBEsol phonon calculation with Born charges (phonondb, mp-23263).
 
-No heat capacity below room temperature, phonon spectrum or dispersion of LaBr3 has been measured. The six Raman active modes measured by Asawa (1968) are the only test of the phonons: the calculation gives them 5 to 11% low (7.0% on average). Near room temperature the harmonic heat capacity is 4.9% below the Cp measured by calorimetry (Rycerz et al. 2004), more than the 2% expected from thermal expansion. The displacements refined from two crystals by Krämer et al. differ by a factor of about 3, and those of the phonon spectra lie between them. Absorption by La and Br, about 30 barn per formula unit at 25 meV, exceeds the scattering.
+No heat capacity below room temperature, phonon spectrum or dispersion of LaBr3 has been measured. The six Raman active modes measured by Asawa (1968) are the only test of the phonons: the calculation gives them 5 to 11% low (7.0% on average), the Materials Project phonons (pheasy) 3 to 13% (6.9%), which no measurement tells apart. At 298 K the harmonic heat capacity is 4.9% below the Cp measured by calorimetry (Rycerz et al. 2004), more than the 2% expected from thermal expansion. The displacements refined from two crystals by Krämer et al. differ by a factor of about 3, and those of the phonon spectra lie between them. Absorption by La and Br, about 30 barn per LaBr3 at 25 meV, exceeds the scattering.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "LaBr3_sg176_LanthanumBromide_mp.ncmat"
 label = "Materials Project phonons (pheasy)"
-reason = "Same structure and kind of calculation, but with the VDOS from the force constants of the phonons of mp-23263 in the Materials Project (pheasy), and the same shapes of the displacements. Its six Raman active modes are -6.9% on average (-12.9% to -3.0%) from those measured by Asawa 1968 (LaBr3_sg176_LanthanumBromide.ncmat: -7.0% on average (-10.8% to -5.0%)). Its harmonic Cv is 9.00 J/(K mol LaBr3) at 20 K (LaBr3_sg176_LanthanumBromide.ncmat: 8.89), with no measurement at such temperatures to tell them apart, and its mean squared displacements at 293 K are 0.01058 (La) and 0.01326 Aa^2 (Br) (LaBr3_sg176_LanthanumBromide.ncmat: 0.01090 and 0.01356 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS from the force constants and Born charges of the phonons of mp-23263 in the Materials Project (pheasy), and the same shapes of the displacements. Its six Raman active modes are -6.9% on average (-12.9% to -3.0%) from those measured by Asawa 1968 (LaBr3_sg176_LanthanumBromide.ncmat: -7.0% on average (-10.8% to -5.0%)). Its harmonic Cv is 9.01 J/(K mol LaBr3) at 20 K (LaBr3_sg176_LanthanumBromide.ncmat: 8.89), with no measurement at such temperatures to tell them apart, and its mean squared displacements at 293 K are 0.01094 (La) and 0.01363 Aa^2 (Br) (LaBr3_sg176_LanthanumBromide.ncmat: 0.01090 and 0.01356 Aa^2)."
 extra = true
 
 [[plot]]
@@ -66,7 +66,7 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of La"
 cfg = [""]
-comment = "Anisotropic displacements U11 (= U22) and U33 of La from the single crystal X-ray refinements of Kraemer et al. 1989 (Table 1, temperature not stated, taken as 293 K), crystal 1 (the structure of this file) and crystal 2 (shown on request). U12 = U11/2 and U13 = U23 = 0 by symmetry. Both crystals give U33 > U11 (U33/U11 = 1.29 and 1.06), while the phonon calculation of LaBr3_sg176_LanthanumBromide.ncmat gives U33 < U11 (U33/U11 = 0.75, the Materials Project 0.75), which agrees with the thermal expansion measured by Doty et al. 2007, 3.7 times larger along a than along c. The file uses the calculated shape, scaled to the msd of its VDOS. With the shapes of crystal 1 on both sites instead, the Bragg cross sections would change by 0.37% on average."
+comment = "Anisotropic displacements U11 (= U22) and U33 of La from the single crystal X-ray refinements of Kraemer et al. 1989 (Table 1, temperature not stated, taken as 293 K), crystal 1 (the structure of this file) and crystal 2 (shown on request). U12 = U11/2 and U13 = U23 = 0 by symmetry. Both crystals give U33 > U11 (U33/U11 = 1.29 and 1.06), while the phonon calculation of LaBr3_sg176_LanthanumBromide.ncmat gives U33 < U11 (U33/U11 = 0.75, the Materials Project 0.74), which agrees with the thermal expansion measured by Doty et al. 2007, 3.7 times larger along a than along c. The file uses the calculated shape, scaled to the msd of its VDOS. With the shapes of crystal 1 on both sites instead, the Bragg cross sections would change by 0.37% on average."
 xmin = 1
 xmax = 600
 
@@ -104,7 +104,7 @@ no_data_reason = "No measured phonon density of states of LaBr3 (inelastic neutr
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
-comment = "No measured phonon dispersion and no sound velocities of LaBr3 were found. At the zone centre: the six Raman active modes of Asawa 1968 (2 Ag, 1 E1g and 3 E2g, from the abstract of the publication, measured at 77 K or above). The branches of LaBr3_sg176_LanthanumBromide.ncmat, phonondb mp-23263 (PBEsol, with Born charges), are -7.0% on average (-10.8% to -5.0%) from them: E2g 74.1 against 83 cm-1, E2g 129.2 against 139.2 cm-1, E2g 138.8 against 146 cm-1, Ag 107.5 against 116 cm-1, Ag 128.8 against 137.6 cm-1, E1g 115.5 against 122 cm-1. The longitudinal optical modes reach 187 cm-1 along c and 178 cm-1 along a. The force constants of the Materials Project (mp-23263, pheasy) give -6.9% on average (-12.9% to -3.0%): E2g 72.3, E2g 128.3, E2g 138.3, Ag 107.5, Ag 133.5, E1g 115.6 cm-1."
+comment = "No measured phonon dispersion and no sound velocities of LaBr3 were found. At the zone centre: the six Raman active modes of Asawa 1968 (2 Ag, 1 E1g and 3 E2g, from the abstract of the publication, measured at 77 K or above). The branches of LaBr3_sg176_LanthanumBromide.ncmat, phonondb mp-23263 (PBEsol, with Born charges), are -7.0% on average (-10.8% to -5.0%) from them: E2g 74.1 against 83 cm-1, E2g 129.2 against 139.2 cm-1, E2g 138.8 against 146 cm-1, Ag 107.5 against 116 cm-1, Ag 128.8 against 137.6 cm-1, E1g 115.5 against 122 cm-1. The longitudinal optical modes reach 187 cm-1 along c and 178 cm-1 along a. The force constants and Born charges of the Materials Project (mp-23263, pheasy) give -6.9% on average (-12.9% to -3.0%): E2g 72.3, E2g 128.3, E2g 138.3, Ag 107.5, Ag 133.5, E1g 115.6 cm-1, and longitudinal optical modes up to 186 cm-1 along c and 178 cm-1 along a."
 
 [[plot.data]]
 literature = "asawa1968_labr3_raman"
@@ -118,6 +118,6 @@ vdos_of_cfg = ""
 [[plot.data]]
 literature = "materialsproject_mp23263_labr3"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.02 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.03 THz, and the curves were checked by eye."
 vdos_of_datafile = "LaBr3_sg176_LanthanumBromide_mp.ncmat"
 extra = true

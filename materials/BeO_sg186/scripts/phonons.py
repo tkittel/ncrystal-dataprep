@@ -26,8 +26,8 @@
 
 
 # Phonons of BeO from phonondb (mp-2542, PBEsol, with Born charges) and from
-# the force constants of the Materials Project (mp-2542, VASP and pheasy,
-# without Born charges): VDOS per element, msd and mean phonon energies, the
+# the force constants and Born charges of the Materials Project (mp-2542,
+# VASP and pheasy): VDOS per element, msd and mean phonon energies, the
 # displacements (uij) at 293K, the frequencies at Gamma by representation
 # (with LO along a and c where there are Born charges), the sound
 # velocities, and the branches along Gamma-M and Gamma-A. Both settings

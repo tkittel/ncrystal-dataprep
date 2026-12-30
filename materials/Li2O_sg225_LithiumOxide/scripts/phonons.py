@@ -23,8 +23,8 @@
 
 
 # Phonons of Li2O from phonondb (mp-1960, PBEsol, with Born charges) and
-# from the force constants of the Materials Project (mp-1960, pheasy, no
-# Born charges): VDOS per element and msd at 293K (both sites are cubic, so
+# from the force constants and Born charges of the Materials Project
+# (mp-1960, pheasy): VDOS per element and msd at 293K (both sites are cubic, so
 # no uij), frequencies at Gamma, sound velocities along [100], [110] and
 # [111], the limiting Debye temperature from the sound velocities in all
 # directions, and the branches along (xi,0,0), (xi,xi,0) and (xi,xi,xi).

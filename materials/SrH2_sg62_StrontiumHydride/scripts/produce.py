@@ -87,12 +87,12 @@ This crystal structure is also compatible with structure obtained from:
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the Materials Project for mp-23714 [2] (VASP and pheasy, at its relaxed
-cell, a={a:.4f}, b={b:.4f}, c={c:.4f}Aa). They reproduce the energies
-of the five main peaks of the spectrum of hydrogen measured by inelastic
-neutron scattering at 16K [3] within 1.5meV. The mean squared displacement
-of Sr at 293K is 0.0097Aa^2, while single crystal X-ray diffraction of SrD2
-gives 0.0089Aa^2 (Sichla and Jacobs).
+and Born charges of the Materials Project for mp-23714 [2] (VASP and
+pheasy, at its relaxed cell, a={a:.4f}, b={b:.4f}, c={c:.4f}Aa). They
+reproduce the energies of the five main peaks of the spectrum of hydrogen
+measured by inelastic neutron scattering at 16K [3] within 2.0meV. The
+mean squared displacement of Sr at 293K is 0.0098Aa^2, while single
+crystal X-ray diffraction of SrD2 gives 0.0089Aa^2 (Sichla and Jacobs).
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K from the same force constants. Only the shapes are used,

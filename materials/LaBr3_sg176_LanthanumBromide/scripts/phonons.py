@@ -24,8 +24,8 @@
 
 # Phonons of LaBr3 from phonondb (mp-23263, PBEsol, with Born charges, also
 # without the non-analytic term, as in the curves of the data file of
-# NCrystal 4.4.6) and from the force constants of the Materials Project
-# (mp-23263, pheasy, without Born charges): VDOS per element and per
+# NCrystal 4.4.6) and from the force constants and Born charges of the
+# Materials Project (mp-23263, pheasy): VDOS per element and per
 # principal axis of the displacements of each site (output/vdos_*.txt), msd
 # per element on finer meshes, the uij at 293K, harmonic Cv and entropy from
 # mode sums, the frequencies at Gamma by representation (LO along a and c

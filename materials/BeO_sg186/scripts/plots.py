@@ -799,7 +799,7 @@ def validation():
     dcv, _, _ = cp_minus_cv()
     T, cp, _ = janaf()
     svm = sv_devs( 'mp' )
-    op = opt_devs( 'phonondb' )
+    op, om = opt_devs( 'phonondb' ), opt_devs( 'mp' )
     sl = { e : slopes( e )[0] for e in elements }
     def m( key, el ):
         return n[key]['m293'][el]
@@ -830,8 +830,10 @@ def validation():
         f' {m( "file", "O" ):.5f} Å² for the file. Its total cross sections'
         ' are those of the file within 0.1%.' )
     reason_mp = (
-        'VDOS from the force constants of the Materials Project (mp-2542,'
-        ' pheasy). Its branches are'
+        'VDOS from the force constants and Born charges of the Materials'
+        ' Project (mp-2542, pheasy). Its zone-centre optical frequencies are'
+        f' within {100 * max( abs( v ) for v in om.values() ):.0f}% of the'
+        f' measured ones, but its branches are'
         f' on average {brange( bm )} from the phonons measured by neutron'
         ' scattering (the longitudinal acoustic branch along [0001]:'
         f' {pct( bm[la][0] )}), and its longitudinal sound velocity along'
@@ -1302,7 +1304,8 @@ def datalib():
     export_bands(
         'mp', 'materialsproject_mp2542_beo', MP_REF,
         'Phonon branches of BeO calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy), entry'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges), entry'
         ' mp-2542, https://www.materialsproject.org/materials/mp-2542, the'
         f' same calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )

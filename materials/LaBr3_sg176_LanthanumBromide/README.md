@@ -27,9 +27,10 @@
     with its title, journal and DOI, the authors in the order of the
     publication, the phonondb entry at NIMS (the Kyoto address does not
     connect), the OCLIMAX reference no longer needed.
-- An alternative with the force constants of the Materials Project
-  (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`, pheasy) is shown as an extra data file: same Raman agreement on average
-  (-6.9%), Cv within 0.05% above 250 K, msd 2 to 3% lower than phonondb.
+- An alternative with the force constants and Born charges of the
+  Materials Project (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`,
+  pheasy) is shown as an extra data file: same Raman agreement on average
+  (-6.9%), Cv within 0.05% above 250 K, msd within 0.5% of phonondb.
 - The heat capacity measured by DSC (Rycerz et al. 2004) is 4.9% above the
   harmonic Cv at 298.15 K, more than Cp - Cv of about 2% from the measured
   thermal expansion: the calorimetry is probably a few percent high near
@@ -140,7 +141,9 @@ them.
 - phonondb mp-23263 (A. Togo, PBEsol, with Born charges, CC BY 4.0), and
   its files of 2018-04-17 from github.com/WMD-group/phonondb.
 - Materials Project phonons of mp-23263 (pheasy), force
-  constants fetched with `fetch.mp_force_constants`, and the elastic
+  constants fetched with `fetch.mp_force_constants`, Born charges and
+  dielectric tensor with `fetch.mp_born` (applied by `phonons.load_mp`),
+  and the elastic
   tensor of mp-23263 (PBE, Reuss bulk modulus 22.65 GPa) for Cp - Cv.
 - EXFOR search (`ncdataprep exfor`, any process and energy):
   `'LABR|LA-BR|LA BR'`, `'57-LA-CMP'`, `'35-BR-CMP'`: no hits.
@@ -187,7 +190,7 @@ symmetry -6 (U22 = U11, U12 = U11/2, U13 = U23 = 0), Br: m (U13 = U23 =
 | | La U11, U33 | U33/Ueq | anisotropy | Br U11, U22, U33, U12 | U33/Ueq | anisotropy |
 | --- | --- | --- | --- | --- | --- | --- |
 | phonondb | 0.01126, 0.00840 | 0.81 | 0.278 | 0.01417, 0.01401, 0.01261, 0.00839 | 0.97 | 0.276 |
-| Materials Project | 0.01098, 0.00822 | 0.82 | 0.274 | 0.01386, 0.01372, 0.01248, 0.00823 | 0.98 | 0.279 |
+| Materials Project | 0.01134, 0.00837 | 0.81 | 0.287 | 0.01421, 0.01405, 0.01272, 0.00839 | 0.97 | 0.271 |
 | Krämer crystal 1 | 0.0063(1), 0.0081(2) | 1.17 | 0.261 | 0.0094(2), 0.0068(2), 0.0122(2), 0.0033(1) | 1.24 | 0.551 |
 | Krämer crystal 2 | 0.0231(5), 0.0246(8) | 1.04 | 0.064 | 0.0268(7), 0.0263(7), 0.0300(9), 0.0152(6) | 1.12 | 0.273 |
 
@@ -219,18 +222,19 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 | data file (NCrystal 4.4.6) | 0.01116, 0.01382 | 12.85, 13.27 | 1.335, 9.169, 81.48, 97.40 | 174.54 |
 | phonondb, with Born charges (proposed) | 0.01090, 0.01356 | 12.99, 13.38 | 1.288, 8.894, 81.21, 97.36 | 173.60 |
 | phonondb without Born charges | 0.01057, 0.01325 | 12.95, 13.37 | 1.232, 8.870, 81.25, 97.37 | 173.61 |
-| Materials Project (pheasy) | 0.01058, 0.01326 | 12.88, 13.32 | 1.218, 9.000, 81.38, 97.39 | 174.03 |
+| Materials Project (pheasy, with Born charges) | 0.01094, 0.01363 | 12.95, 13.33 | 1.295, 9.012, 81.32, 97.38 | 173.98 |
 
 The msd and Cv are those of the data files through NCrystal. phonopy msd
 on meshes of 13x13x23, 19x19x35 and 25x25x45 extrapolated in 1/mesh:
 phonondb La 0.01074, Br 0.01343, without Born charges 0.01042 and 0.01313,
-Materials Project 0.01043 and 0.01313 Aa^2. Mode sums of Cv agree with
+Materials Project 0.01078 and 0.01350 Aa^2. Mode sums of Cv agree with
 the curves within 1% (10 K: 1.276 phonondb). The LO modes of phonondb
-reach 187 cm-1 along c and 178 cm-1 along a (23.2 and 22.1 meV). Sound
+reach 187 cm-1 along c and 178 cm-1 along a (23.2 and 22.1 meV), those
+of the Materials Project 186 and 178 cm-1. Sound
 velocities (km/s): phonondb along a 1.64, 2.14, 3.03, along c 2.20, 2.20,
 3.83, Debye mean 2.05 (limiting Debye temperature 196 K), Materials
-Project along a 1.73, 2.21, 3.29, along c 2.20, 2.20, 3.30, Debye mean
-2.19 (210 K). The longitudinal velocity along c differs by 14% between the
+Project along a 1.69, 2.21, 3.07, along c 2.21, 2.21, 3.37, Debye mean
+2.06 (197 K). The longitudinal velocity along c differs by 12% between the
 two, and no measurement decides.
 
 ![VDOS](results/plots/vdos.svg)
@@ -282,7 +286,7 @@ V beta^2 K with the measured expansion (beta = 2 x 28.1e-6 + 7.5e-6 =
 63.7e-6/K), Vm = 74.64 cm3/mol and the Reuss bulk modulus of mp-23263
 (22.65 GPa) is 2.04 J/(K mol), so the measured Cp is about 3% higher than
 a harmonic Cv can explain. At 1000 K, Cv/Cp - 1 = -14.6% (Cp 116.6 J/(K
-mol), near melting). The candidates differ by up to 9% at 10 K, 3% at 20 K, 1%
+mol), near melting). The candidates differ by up to 8% at 10 K, 3% at 20 K, 1%
 at 50 K and by less than 0.1% above 250 K: without calorimetry below room
 temperature the heat capacity can not choose. The harmonic entropy at
 298.15 K (173.6 to 174.5 J/(K mol)) is below the estimate of Konings and

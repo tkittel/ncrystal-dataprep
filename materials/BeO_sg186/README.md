@@ -15,7 +15,8 @@
   Furukawa and Reilly (1968) within its uncertainty. The file is 13.2%
   below it at 20 K, within 2.4% at 40 and 50 K and 5.1% above it at 100 K.
   phonondb is 3.2% above it at 20 K and 9 to 13% above it from 30 to 80 K,
-  like the Materials Project. The branches of phonondb are 3 to 6% below
+  the Materials Project (with its Born charges) 14.8% at 20 K and 12 to
+  18% from 30 to 80 K. The branches of phonondb are 3 to 6% below
   those measured by neutron scattering (Ostheller et al. 1968) on average.
 - Measured total cross sections: only Fermi, Sturm and Sachs (1947, EXFOR
   11248002 and 11248003, BeO powder at room temperature). Above 30 meV the
@@ -69,8 +70,8 @@
   9016112, 9014809, 9014057). mp-2542 (CIF).
 - Phonons: phonondb mp-2542 (NIMS MDR dataset
   5a14f80b-4436-4bad-845a-57362adef6b6, PBEsol, Born charges, 4x4x2
-  supercell), force constants of the Materials Project mp-2542
-  (pheasy).
+  supercell), force constants, Born charges and dielectric tensor of the
+  Materials Project mp-2542 (pheasy, applied by `phonons.load_mp`).
 - Heat capacity: NIST-JANAF Be-044 (below 298 K the values of Furukawa and
   Reilly), and Furukawa and Reilly, NBS Report 9905 (1968) 28,
   doi 10.6028/nbs.rpt.9905 (open): adiabatic calorimetry on 77.354 g of
@@ -137,7 +138,7 @@ of the room temperature cell of Hazen and Finger.
 Displacements: both sites are on the 3-fold axis (U11 = U22 = 2 U12,
 U13 = U23 = 0). phonondb gives nearly isotropic tensors at 293 K
 (anisotropy 0.037 for Be, 0.007 for O, below `ANISO_THRESHOLD`), the
-Materials Project 0.026 and 0.018. The X-ray refinements of Hazen and
+Materials Project 0.042 and 0.002. The X-ray refinements of Hazen and
 Finger scatter between crystals (anisotropy of Be 0.03 to 0.21, of O 0.07
 to 0.29, and U33/U11 of Be from 0.81 to 1.05), and 6 of the 8 COD entries
 with uij break U12 = U11/2 (symmetrised here): 9014120 (O), 9014411 (O),
@@ -154,16 +155,16 @@ the Bragg cross sections at 293 K change by at most 0.06% rms
 
 | | file (ENDF/B-VIII.0) | phonondb mp-2542 | Materials Project mp-2542 |
 | --- | --- | --- | --- |
-| mean energy Be, O (meV) | 84.0, 69.0 | 84.8, 68.9 | 84.5, 68.7 |
-| msd at 293 K, Be, O (Aa^2) | 0.00413, 0.00311 | 0.00414, 0.00321 | 0.00416, 0.00321 |
-| msd at 20 K, Be, O (Aa^2) | 0.00315, 0.00218 | 0.00313, 0.00220 | 0.00314, 0.00220 |
-| Cv / Cp - 1 at 20, 30, 40, 50 K | -13.2%, -7.8%, -2.4%, -0.7% | +3.2%, +8.9%, +12.6%, +11.6% | +4.0%, +8.4%, +11.7%, +11.0% |
-| Cv / Cp - 1 at 60, 80, 100 K | +1.9%, +4.6%, +5.1% | +11.8%, +10.7%, +8.5% | +11.7%, +11.0%, +9.0% |
-| Cv / Cp - 1 at 200, 298.15 K | +2.8%, +0.6% | +1.7%, -0.2% | +2.2%, +0.1% |
-| S(298.15 K) / measured - 1 | +2.6% | +2.4% | +2.8% |
-| Debye temperature from Cv at 20, 30, 40 K | 1289, 1279, 1253 K | 1217, 1210, 1194 K | 1213, 1212, 1198 K |
-| branches / neutron data - 1 (mean per branch) | none | -6.3% to -3.3%, LA [0001] +4.0% | -9.6% to -2.3%, LA [0001] +3.5% |
-| Ueq / gamma-ray (Downs) - 1, Be, O | -5.3%, -4.7% | -5.1%, -1.9% | -4.7%, -1.6% |
+| mean energy Be, O (meV) | 84.0, 69.0 | 84.8, 68.9 | 84.6, 68.7 |
+| msd at 293 K, Be, O (Aa^2) | 0.00413, 0.00311 | 0.00414, 0.00321 | 0.00420, 0.00325 |
+| msd at 20 K, Be, O (Aa^2) | 0.00315, 0.00218 | 0.00313, 0.00220 | 0.00315, 0.00220 |
+| Cv / Cp - 1 at 20, 30, 40, 50 K | -13.2%, -7.8%, -2.4%, -0.7% | +3.2%, +8.9%, +12.6%, +11.6% | +14.8%, +17.1%, +17.9%, +14.9% |
+| Cv / Cp - 1 at 60, 80, 100 K | +1.9%, +4.6%, +5.1% | +11.8%, +10.7%, +8.5% | +13.9%, +11.8%, +9.2% |
+| Cv / Cp - 1 at 200, 298.15 K | +2.8%, +0.6% | +1.7%, -0.2% | +2.1%, +0.1% |
+| S(298.15 K) / measured - 1 | +2.6% | +2.4% | +2.9% |
+| Debye temperature from Cv at 20, 30, 40 K | 1289, 1279, 1253 K | 1217, 1210, 1194 K | 1174, 1181, 1176 K |
+| branches / neutron data - 1 (mean per branch) | none | -6.3% to -3.3%, LA [0001] +4.0% | -9.6% to -2.3%, LA [0001] +0.8% |
+| Ueq / gamma-ray (Downs) - 1, Be, O | -5.3%, -4.7% | -5.1%, -1.9% | -3.9%, -0.5% |
 | total xs / Fermi - 1 above 30 meV | -1.4%, 0.0% | -1.4%, 0.0% | -1.4%, 0.0% |
 
 The msd are those of NCrystal from the curves (dense q mesh). phonopy's
@@ -173,8 +174,9 @@ own msd on its coarser mesh (35x35x19) are 1.5 to 2% lower (phonondb Be
 phonondb has no imaginary modes. Its zone-centre energies against the
 measured ones: E2 low 40.1 meV (neutron 40.9(0.75), Raman 42.2: -2.0% and
 -4.9%), E2 high 86.8 (84.8(1.2): +2.3%), E1 TO 91.1 (89.9: +1.4%), E1 LO
-134.3 (135.8: -1.0%), A1 LO 132.8 (134.5: -1.3%). The Materials Project
-has the same TO frequencies within 1%. The
+134.3 (135.8: -1.0%), A1 LO 132.8 (134.5: -1.3%). The Materials Project,
+with its Born charges: E2 low 40.0, E2 high 87.0 (+2.6%), E1 TO 90.5
+(+0.7%), E1 LO 134.1 (-1.2%), A1 LO 132.6 (-1.4%). The
 settings of both calculations differ from that of the file (phonondb: c
 reversed, the Materials Project: origin shifted), matched with
 `phonons.match_setting`.
@@ -184,11 +186,11 @@ constants of Bentle and the density of the file (3.008 g/cm3):
 
 | wave | elastic constants (km/s) | phonondb | Materials Project |
 | --- | --- | --- | --- |
-| LA [001] (C33) | 12.81 | -1.7% | +9.0% |
+| LA [001] (C33) | 12.81 | -1.7% | -7.5% |
 | TA [001] (C44) | 7.13 | -5.7% | -13.9% |
-| LA [100] (C11) | 12.50 | -3.3% | -3.1% |
+| LA [100] (C11) | 12.50 | -3.3% | -3.0% |
 | TA [100] pol. [010] (C66) | 7.09 | -0.1% | -2.3% |
-| TA [100] pol. [001] (C44) | 7.13 | -6.0% | -13.4% |
+| TA [100] pol. [001] (C44) | 7.13 | -6.0% | -11.2% |
 
 The two C44 waves of phonondb differ (6.73 and 6.70 km/s), and the second
 changes from 6.0 to 6.7 km/s between 0.005 and 0.04 1/Aa (LA [100] from
@@ -206,14 +208,15 @@ extrapolation of Furukawa and Reilly.
   to 100 K and 2.8% at 200 K. Its VDOS (both elements) is 3 to 11% below
   the Debye law of the elastic constants from 5 to 17 meV and above it
   from 20 meV on, and 35% above it at 1 meV (the first point of the Be
-  curve). That of phonondb is 8 to 19% above it from 1 to 20 meV. The
+  curve). That of phonondb is 8 to 19% above it from 1 to 20 meV, that
+  of the Materials Project 17 to 43%. The
   measured Cp gives Debye temperatures of 1229, 1245 and 1243 K at 20, 30
   and 40 K, the file 1289, 1279 and 1253 K, phonondb 1217, 1210 and 1194
   K. The measured values at 20 and 30 K have only one or two digits
   (rounding 12% and 4%) and rest on the extrapolation, so the deficit of
-  the file there is less certain than the excess of phonondb and the
-  Materials Project (9 to 13% from 30 to 80 K), which have too soft
-  acoustic branches.
+  the file there is less certain than the excess of phonondb (9 to 13%
+  from 30 to 80 K) and of the Materials Project (12 to 18%), which have
+  too soft acoustic branches.
 - Heat capacity above 100 K (`results/plots/thermo.svg`, NIST-JANAF): above
   300 K the measured Cp exceeds Cv as expected. Cp - Cv at 298.15 K is at
   most 0.096 J/(K mol) (0.4%), from T V beta^2 K with the mean expansion of
@@ -222,13 +225,13 @@ extrapolation of Furukawa and Reilly.
   elastic constants of Bentle (249 GPa). So the Cv of the file at 298.15 K
   (+0.6% above Cp) is at least 1% too high. phonondb (-0.2%) is compatible
   there.
-- Entropy: all three are 2.4 to 2.8% above S(298.15 K) = 13.77(21)
+- Entropy: all three are 2.4 to 2.9% above S(298.15 K) = 13.77(21)
   J/(K mol) (Furukawa and Reilly, NIST-JANAF), 1.6 to 1.9 times its
   stated uncertainty.
 - Displacements (`results/plots/msd.svg`): the gamma-ray refinement of
   Downs et al. (high order data, GSF-HO) gives at room temperature
   0.00437(9) (Be) and 0.00327(7) Aa^2 (O): the file is 5.3% and 4.7%
-  below, phonondb 5.1% and 1.9%, the Materials Project 4.7% and 1.6%.
+  below, phonondb 5.1% and 1.9%, the Materials Project 3.9% and 0.5%.
   Their neutron refinement of the same crystal (0.00693(33) and
   0.00740(48) Aa^2) is strongly affected by extinction (goodness of fit
   3.9). The earlier neutron values as given by them: Pryor and
@@ -250,8 +253,8 @@ extrapolation of Furukawa and Reilly.
   (with the corrected |q|) 4.5% below. Mean deviations of phonondb from
   the measured branches: TA [01-10] -4.5%, LA [01-10] -4.0%, low optical
   branch [01-10] -5.2%, TA [0001] -6.3%, TO [0001] -3.3%, LA [0001] +4.0%
-  (largest +9.2% at A). The Materials Project: -6.0%, -4.3%, -5.2%,
-  -9.6%, -2.3% and +3.5%. The intercept of the low optical branches,
+  (largest +9.2% at A). The Materials Project: -5.8%, -4.2%, -5.2%,
+  -9.6%, -2.3% and +0.8%. The intercept of the low optical branches,
   40.9(0.75) meV, is that of the TO branch along [0001] at Gamma.
 - Total cross sections (`results/plots/xs.svg`): above 30 meV the file is
   -1.4% (velocity selector, 13 points) and 0.0% (crystal spectrometer, 11
@@ -275,8 +278,8 @@ Keep the curves of the file. It is the closest to the heat capacity from
 has one digit, and at 200 and 298 K by about 1%), its O msd rises with
 temperature closest to the X-ray data, and all candidates give the same
 cross sections within 0.1%. phonondb and the Materials Project have too
-soft acoustic branches (2 to 10% below the neutron data, Cv 9 to 13% too
-high from 30 to 80 K). The file is also used widely as the ENDF/B-VIII.0
+soft acoustic branches (2 to 10% below the neutron data, Cv 9 to 13% and
+12 to 18% too high from 30 to 80 K). The file is also used widely as the ENDF/B-VIII.0
 evaluation. Its known defects (heat capacity 13% low at 20 K and 5% high
 at 100 K, displacements 5% below the gamma-ray values at room
 temperature) are stated in the summary and on the validation page. An

@@ -1,7 +1,7 @@
 summary = """
 Beryllium oxide (bromellite, wurtzite structure), stable up to 2373 K, has the cell of Wyckoff (a = 2.698, c = 4.38 Å), confirmed by X-ray refinements of single crystals at room temperature. The VDOS curves are those of ENDF/B-VIII.0 (DFT, North Carolina State University). Its total cross sections agree within 1.4% with those measured on BeO powder above 30 meV (Fermi et al. 1947). Its heat capacity is 13% below calorimetry at 20 K, within 2.4% at 40 and 50 K, and 5.1% above it at 100 K and 0.6% at 298 K.
 
-phonondb (PBEsol) gives the measured optical frequencies within 5%, but its branches are 3 to 6% below those measured by neutron scattering and its heat capacity 9 to 13% above calorimetry from 30 to 80 K. At room temperature the displacements of the file are 5% below those from gamma-ray diffraction. From 543 to 1183 K they are 3 to 15% below those from X-ray diffraction for Be and 5 to 14% above them for O.
+phonondb (PBEsol) and the Materials Project (pheasy) give the measured optical frequencies within 5%, but their branches are 3 to 6% and 2 to 10% below those measured by neutron scattering, and their heat capacity 9 to 13% and 12 to 18% above calorimetry from 30 to 80 K. At room temperature the displacements of the file are 5% below those from gamma-ray diffraction. From 543 to 1183 K they are 3 to 15% below those from X-ray diffraction for Be and 5 to 14% above them for O.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,7 +19,7 @@ extra = true
 [[datafile]]
 file = "BeO_sg186_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-2542, pheasy). Its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +3%), and its longitudinal sound velocity along [001] is +9% from that of the elastic constants. Its harmonic heat capacity is +4.0%, +11.0%, +9.0%, +2.2% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.8%. Its mean squared displacements at 293 K are 0.00416 (Be) and 0.00321 Å² (O)."
+reason = "VDOS from the force constants and Born charges of the Materials Project (mp-2542, pheasy). Its zone-centre optical frequencies are within 5% of the measured ones, but its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +1%), and its longitudinal sound velocity along [001] is -8% from that of the elastic constants. Its harmonic heat capacity is +14.8%, +14.9%, +9.2%, +2.1% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.9%. Its mean squared displacements at 293 K are 0.00420 (Be) and 0.00325 Å² (O)."
 extra = true
 
 [[plot]]
@@ -60,7 +60,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the calorimetry of Furukawa and Reilly 1968 (their Table 2, up to 373 K, with their extrapolation below 15 K), and NIST-JANAF table Be-044, which follows it (S(298.15 K) = 13.77(21) J/(K mol)). The harmonic entropy of the file at 298.15 K is +2.6% from it, that of phonondb +2.4% and that of the Materials Project +2.8%. Anharmonic softening can raise the measured entropy above a harmonic one, never lower it."
+comment = "Entropy from the calorimetry of Furukawa and Reilly 1968 (their Table 2, up to 373 K, with their extrapolation below 15 K), and NIST-JANAF table Be-044, which follows it (S(298.15 K) = 13.77(21) J/(K mol)). The harmonic entropy of the file at 298.15 K is +2.6% from it, that of phonondb +2.4% and that of the Materials Project +2.9%. Anharmonic softening can raise the measured entropy above a harmonic one, never lower it."
 xmin = 10
 xmax = 2300
 
@@ -78,7 +78,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Be"
 cfg = [""]
-comment = "Gamma-ray diffraction (103 keV) on a single crystal at room temperature (Downs, Ross and Gibbs 1985, refinement of the high order data GSF-HO, Ueq = (2 U11 + U33)/3): 0.00437(9) Å², where the file gives 0.00413 Å² at 293 K (-5.3%), phonondb 0.00414 and the Materials Project 0.00416 Å². Their neutron refinement of the same crystal (extra, strong extinction) gives 0.00693 Å², and two earlier neutron refinements as given by them are extra too. X-ray diffraction on single crystals of synthetic BeO (Hazen and Finger 1986, as given in COD, uij symmetrised for the site 3m): one crystal from 543 to 1183 K, and three crystals at room temperature (extra), which scatter by +38% among themselves. From 543 to 1183 K the curve of the file is -15% to -3% from the measured values, and its slope -5% from that of a straight line through them (9.51e-6 Å²/K)."
+comment = "Gamma-ray diffraction (103 keV) on a single crystal at room temperature (Downs, Ross and Gibbs 1985, refinement of the high order data GSF-HO, Ueq = (2 U11 + U33)/3): 0.00437(9) Å², where the file gives 0.00413 Å² at 293 K (-5.3%), phonondb 0.00414 and the Materials Project 0.00420 Å². Their neutron refinement of the same crystal (extra, strong extinction) gives 0.00693 Å², and two earlier neutron refinements as given by them are extra too. X-ray diffraction on single crystals of synthetic BeO (Hazen and Finger 1986, as given in COD, uij symmetrised for the site 3m): one crystal from 543 to 1183 K, and three crystals at room temperature (extra), which scatter by +38% among themselves. From 543 to 1183 K the curve of the file is -15% to -3% from the measured values, and its slope -5% from that of a straight line through them (9.51e-6 Å²/K)."
 xmin = 5
 xmax = 1300
 
@@ -109,7 +109,7 @@ extra = true
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Gamma-ray diffraction (103 keV) on a single crystal at room temperature (Downs, Ross and Gibbs 1985, refinement of the high order data GSF-HO, Ueq = (2 U11 + U33)/3): 0.00327(7) Å², where the file gives 0.00311 Å² at 293 K (-4.7%), phonondb 0.00321 and the Materials Project 0.00321 Å². Their neutron refinement of the same crystal (extra, strong extinction) gives 0.00740 Å², and two earlier neutron refinements as given by them are extra too. X-ray diffraction on single crystals of synthetic BeO (Hazen and Finger 1986, as given in COD, uij symmetrised for the site 3m): one crystal from 543 to 1183 K, and three crystals at room temperature (extra), which scatter by +32% among themselves. From 543 to 1183 K the curve of the file is +5% to +14% from the measured values, and its slope +8% from that of a straight line through them (7.08e-6 Å²/K)."
+comment = "Gamma-ray diffraction (103 keV) on a single crystal at room temperature (Downs, Ross and Gibbs 1985, refinement of the high order data GSF-HO, Ueq = (2 U11 + U33)/3): 0.00327(7) Å², where the file gives 0.00311 Å² at 293 K (-4.7%), phonondb 0.00321 and the Materials Project 0.00325 Å². Their neutron refinement of the same crystal (extra, strong extinction) gives 0.00740 Å², and two earlier neutron refinements as given by them are extra too. X-ray diffraction on single crystals of synthetic BeO (Hazen and Finger 1986, as given in COD, uij symmetrised for the site 3m): one crystal from 543 to 1183 K, and three crystals at room temperature (extra), which scatter by +32% among themselves. From 543 to 1183 K the curve of the file is +5% to +14% from the measured values, and its slope +8% from that of a straight line through them (7.08e-6 Å²/K)."
 xmin = 5
 xmax = 1300
 
@@ -167,6 +167,6 @@ vdos_of_datafile = "BeO_sg186_phonondb.ncmat"
 [[plot.data]]
 literature = "materialsproject_mp2542_beo"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.14 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.13 THz, and the curves were checked by eye."
 vdos_of_datafile = "BeO_sg186_mp.ncmat"
 extra = true

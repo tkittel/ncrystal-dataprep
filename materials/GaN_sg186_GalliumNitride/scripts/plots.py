@@ -553,21 +553,29 @@ def validation():
         calculations()['mp'] )
     dvp = [ a / b - 1 for a, b in zip( vp, pv, strict = True ) ]
     dvm = [ a / b - 1 for a, b in zip( vm, pv, strict = True ) ]
-    lo = { mm[1] : c / mm[2] - 1 for mm, c in zip( ruf(), dp['calc'],
-                                                    strict = True )
-           if mm[0] == 'Gamma' and 'LO' in mm[1] }
+    def lo_devs( d ):
+        return { mm[1] : c / mm[2] - 1 for mm, c in zip( ruf(), d['calc'],
+                                                         strict = True )
+                 if mm[0] == 'Gamma' and 'LO' in mm[1] }
+    lo, lom = lo_devs( dp ), lo_devs( dm )
+    def lo_text( x ):
+        return ', '.join( f'{100 * x[k]:+.1f}%' for k in ( 'E1(LO)',
+                                                            'A1(LO)' ) )
     th_p, th_m, th_e = debye_curves( fp ), debye_curves( fm ), debye_polian()
     reason = (
         'VDOS from the phonon calculation of mp-804 by the Materials Project'
-        ' (force constants fitted with pheasy). Against the frequencies of Ruf'
-        ' et al.'
+        ' (force constants fitted with pheasy, with its Born charges). Against'
+        ' the frequencies of Ruf et al.'
         f' 2001 below 50 meV it is {100 * dm["mean_low"]:+.1f}% on average'
         f' (the data file {100 * dp["mean_low"]:+.1f}%), above'
-        f' {100 * dm["mean_high"]:+.1f}% without the two LO modes at Gamma'
-        f' ({100 * dp["mean_high"]:+.1f}% with them). Its sound velocities'
+        f' {100 * dm["mean_high"]:+.1f}%'
+        f' ({100 * dp["mean_high"]:+.1f}%), and its E1(LO) and A1(LO) modes'
+        f' at Gamma {lo_text( lom )} ({lo_text( lo )}). Its sound velocities'
         f' differ from those of the elastic constants of Polian et al. 1996'
         f' by {signed( dvm )} (data file {signed( dvp )}), in the order of'
-        ' the phonon dispersion plot. Its entropy at 298.15 K is'
+        ' the phonon dispersion plot, and its Debye temperature for T -> 0'
+        f' is {th_m:.0f} K (data file {th_p:.0f} K, elastic constants'
+        f' {th_e:.0f} K). Its entropy at 298.15 K is'
         f' {rel( Sm, S, 1 )} from that of Sedmidubsky et al. 2009 (data file'
         f' {rel( Sp, S, 1 )}), its mean squared displacements at {ROOM:g} K'
         f' {m["m"]["Ga"]:.5f} (Ga) and {m["m"]["N"]:.5f} Aa^2 (N).' )
@@ -653,7 +661,6 @@ literature = "xiong1997_gan_{el.lower()}"
 element = "{el}"
 
 """ for el in elements )
-    del th_m
     no_data = ( 'The measured phonon spectra of GaN (inelastic neutron'
                 ' scattering on powder) are published in figures only.' )
     return f"""\
@@ -845,6 +852,7 @@ def datalib():
             ' Materials 1 (2013) 011002', 2013, '10.1063/1.4812323' ),
         'Phonon branches of GaN calculated with phonopy from the force'
         ' constants of the Materials Project for mp-804 (fitted with pheasy),'
+        ' with the non-analytic term from its Born charges,'
         f' https://next-gen.materialsproject.org/materials/mp-804, the same'
         f' calculation as the phonon spectra of {fn_mp}, along (xi,0,0)'
         ' (Gamma-M), (xi,xi,0) (Gamma-K) and (0,0,xi) (Gamma-A) in reciprocal'

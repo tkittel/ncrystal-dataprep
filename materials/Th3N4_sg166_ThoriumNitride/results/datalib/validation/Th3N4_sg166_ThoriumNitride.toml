@@ -1,7 +1,7 @@
 summary = """
-Thorium nitride Th3N4 (trigonal, SG-166), stable up to about 2230K, where it loses nitrogen and forms ThN (under 1 atm of nitrogen). The structure is the neutron powder refinement of Bowman and Arnold (1971). The VDOS curves and the shapes of the anisotropic displacements are those of the PBEsol phonon calculation of phonondb (mp-467, with Born charges), as calculated. The Th site at the origin is the most anisotropic, with its largest displacements along c.
+Thorium nitride Th3N4 (trigonal, SG-166), stable up to about 2230K, where it loses nitrogen and forms ThN (under 1 atm of nitrogen). The structure is the neutron powder refinement of Bowman and Arnold (1971). The VDOS curves and the shapes of the anisotropic displacements are those of the PBEsol phonon calculation of phonondb (mp-467, with Born charges). The Th site at the origin is the most anisotropic (largest displacements along c).
 
-The harmonic entropy at 298.15K is 184.8 J/(K mol Th3N4), 1.1% above the 182.8(21) recommended by Konings et al. (2010), but 19% above the 155.7 that Ono et al. (1973) derived from formation data. From 500 to 800K the harmonic heat capacity is 9.4 to 13.8% below the calorimetry of Ono et al., much more than thermal expansion explains (1 to 2%). The overall displacement parameter of Bowman and Arnold, B = 0.9(2) Aa^2, is larger than the 0.53 Aa^2 of the VDOS curves at 293K. No measured cross sections of Th3N4 were found.
+The harmonic entropy at 298.15K is 184.8 J/(K mol Th3N4), 1.1% above the 182.8(21) recommended by Konings et al. (2010), but 19% above the 155.7 that Ono et al. (1973) derived from formation data. The Materials Project phonons (extra data file) give 185.2 (+1.3%). From 500 to 800K the harmonic heat capacity is 9.4 to 13.8% below the calorimetry of Ono et al., far more than thermal expansion (1 to 2%). The overall B = 0.9(2) Aa^2 of Bowman and Arnold is above the 0.53 Aa^2 of the VDOS curves at 293K. No measured cross sections of Th3N4 were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Th3N4_sg166_ThoriumNitride_mp.ncmat"
 label = "Materials Project phonons (pheasy)"
-reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-467 in the Materials Project (pheasy, used without Born charges), which then give imaginary frequencies (down to -0.63 THz, left out). Its harmonic entropy at 298.15 K is 186.67 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 184.83, Konings et al. 2010: 182.8 +- 2.1), its harmonic Cv at 10, 20 and 50 K 1.29, 8.29 and 39.20 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 0.82, 7.01 and 38.73), its mean squared displacements at 293 K 0.00584 (Th) and 0.00981 Aa^2 (N) (Th3N4_sg166_ThoriumNitride.ncmat: 0.00476 and 0.00844 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-467 in the Materials Project (pheasy, with the non-analytic term from its Born charges, no imaginary frequencies). Its harmonic entropy at 298.15 K is 185.21 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 184.83, Konings et al. 2010: 182.8 +- 2.1), its harmonic Cv at 10, 20 and 50 K 0.86, 7.09 and 38.82 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 0.82, 7.01 and 38.73), its mean squared displacements at 293 K 0.00487 (Th) and 0.00859 Aa^2 (N) (Th3N4_sg166_ThoriumNitride.ncmat: 0.00476 and 0.00844 Aa^2)."
 extra = true
 
 [[plot]]

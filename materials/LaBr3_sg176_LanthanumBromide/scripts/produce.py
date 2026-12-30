@@ -29,7 +29,7 @@
 # curves and the shapes of the anisotropic displacements (uij) at 293K of
 # the phonondb calculation with Born charges, header following
 # docs/ncmat_style.md), and the same with the VDOS curves of the force
-# constants of the Materials Project (pheasy) as
+# constants and Born charges of the Materials Project (pheasy) as
 # LaBr3_sg176_LanthanumBromide_mp.ncmat, an alternative shown on the
 # validation page.
 
@@ -97,8 +97,9 @@ in phonondb [2], made at its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
 """
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy [1] from the force constants
-of the phonons of mp-23263 in the Materials Project [2] (pheasy), made
-at its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
+and Born charges (so with the LO-TO splitting) of the phonons of mp-23263
+in the Materials Project [2] (pheasy), made at its relaxed cell
+(a={a:.4f}, c={c:.4f}Aa).
 """
 vdos_common = """\
 The six Raman active modes of this calculation are {r0:.0f} to {r1:.0f}%

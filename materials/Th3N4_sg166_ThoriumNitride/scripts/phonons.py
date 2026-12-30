@@ -23,19 +23,19 @@
 
 
 
-# Phonons of Th3N4 from the force constants of phonondb (PBEsol, with Born
-# charges) and of the Materials Project (pheasy, without), to check and
-# replace the VDOS curves of the data file: VDOS per element and per
-# principal axis of the displacements of each site (output/vdos_*.txt),
-# msd per element (also on finer meshes), uij of the sites at 293K, harmonic
-# Cv and entropy from mode sums, the frequencies at Gamma, the lowest
-# frequencies near Gamma (both calculations have a slightly unstable
-# acoustic branch there) and the phonon branches along high symmetry
-# directions. phonondb also without the non-analytic term, as the curves of
-# the data file were made from the 2018 version of that entry. Sites as in
-# the data file (Bowman and Arnold 1971). phonondb has the hexagonal cell
-# (setting found with phonons.match_setting), the Materials Project the
-# rhombohedral primitive cell (conventional cell built from it).
+# Phonons of Th3N4 from the force constants and Born charges of phonondb
+# (PBEsol) and of the Materials Project (pheasy), to check and replace the VDOS
+# curves of the data file: VDOS per element and per principal axis of the
+# displacements of each site (output/vdos_*.txt), msd per element (also on
+# finer meshes), uij of the sites at 293K, harmonic Cv and entropy from mode
+# sums, the frequencies at Gamma, the lowest frequencies near Gamma (without
+# Born charges the acoustic branch of phonondb is slightly unstable there) and
+# the phonon branches along high symmetry directions. phonondb also without the
+# non-analytic term, as the curves of the data file were made from the 2018
+# version of that entry. Sites as in the data file (Bowman and Arnold 1971).
+# phonondb has the hexagonal cell (setting found with phonons.match_setting),
+# the Materials Project the rhombohedral primitive cell (conventional cell
+# built from it).
 
 import json
 import tarfile

@@ -87,10 +87,9 @@ in phonondb [2], made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa).
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonons of mp-467 in the Materials Project [2] (pheasy, used
-without Born charges), made at its relaxed cell (a={a:.4f}, c={c:.3f}Aa).
-They then give imaginary frequencies (down to {fmin:.2f}THz), which are
-left out.
+and Born charges of the phonons of mp-467 in the Materials Project [2]
+(pheasy, so with the LO-TO splitting), made at its relaxed cell
+(a={a:.4f}, c={c:.3f}Aa).
 """
 
 vdos_oclimax = """
@@ -198,8 +197,7 @@ def header( which ):
                  + noaniso_note )
     ph = results( which )
     cell = ph['cell']
-    kw = { 'a' : ( cell[0][0]**2 + cell[0][1]**2 )**0.5, 'c' : cell[2][2],
-           'fmin' : ph['min_frequency_THz'] }
+    kw = { 'a' : ( cell[0][0]**2 + cell[0][1]**2 )**0.5, 'c' : cell[2][2] }
     body = ( vdos_phonondb if which == 'phonondb' else vdos_mp ).format( **kw )
     note = uij_note.format( **{ lbl.lower() : 100 * s['anisotropy']
                                 for lbl, s in ph['sites'].items() } )

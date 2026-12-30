@@ -31,8 +31,8 @@
 # with the LO-TO splitting), a copy of it as
 # GaN_sg186_GalliumNitride_phonondb.ncmat (the candidate in the README),
 # and GaN_sg186_GalliumNitride_mp.ncmat with the VDOS curves of the force
-# constants of the Materials Project, the alternative shown on the
-# validation page.
+# constants and Born charges of the Materials Project, the alternative
+# shown on the validation page.
 
 import json
 
@@ -108,8 +108,9 @@ References:
 
 vdos_mp = """
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonon calculation of mp-804 (VASP and pheasy) of the Materials
-Project [2], made at its relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa).
+and Born charges (so with the LO-TO splitting) of the phonon calculation
+of mp-804 (VASP and pheasy) of the Materials Project [2], made at its
+relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa).
 
 References:
  [1]: "First principles phonon calculations in materials science",

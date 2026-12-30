@@ -7,7 +7,8 @@
 - **New file proposed** (`output/SrH2_sg62_StrontiumHydride.ncmat`, the
   data file of the validation page): the neutron structure of SrD2 of
   Verbraeken et al. 2009 (COD 7200688, D->H), and VDOS curves and uij from
-  the force constants of mp-23714 in the Materials Project (pheasy).
+  the force constants and Born charges of mp-23714 in the Materials
+  Project (pheasy).
   - The H positions of NCrystal 4.4.6 come from single crystal X-ray
     diffraction (Sichla and Jacobs 1996), known to about 0.06Aa, and lie
     0.111 and 0.165Aa from the neutron ones. The Materials Project
@@ -15,12 +16,12 @@
     sections change by 2.7% (mean of the difference, 0.5 to 7Aa).
   - The spectrum of H measured on TOSCA at 16K (Colognesi et al. 2007) has
     its main peaks at 72.2, 86.4, 106.5, 116.8 and 125.6meV. Spectra
-    calculated for TOSCA have them within 1.5meV with the Materials
+    calculated for TOSCA have them within 2.0meV with the Materials
     Project, 1.0 to 3.8meV higher with phonondb, +0.4 to +3.4meV off with
     NCrystal 4.4.6 (same phonondb force constants processed by OCLIMAX).
-  - msd of Sr at 293K: NCrystal 4.4.6 0.01064, proposed 0.00969, phonondb
+  - msd of Sr at 293K: NCrystal 4.4.6 0.01064, proposed 0.00975, phonondb
     0.00928Aa^2, measured in SrD2 by single crystal X-ray 0.00888(4)Aa^2.
-  - All three sites are anisotropic (anisotropy 0.18 to 0.21).
+  - All three sites are anisotropic (anisotropy 0.17 to 0.21).
 - Alternative: the same structure with the VDOS curves and uij of phonondb
   (`output/SrH2_sg62_StrontiumHydride_phonondb.ncmat`, an extra data file
   of the page): closer for the msd of Sr, further for the H spectrum.
@@ -83,7 +84,8 @@ Header:
 `scripts/fetch.py` gets: the file of NCrystal 4.4.6, COD 4030810 (Sichla
 and Jacobs 1996, SrD2, single crystal X-ray, 293K), COD 7200688
 (Verbraeken et al. 2009, SrD2, neutron powder on D1A, 298K), the Materials
-Project entry mp-23714 (structure and its pheasy force constants),
+Project entry mp-23714 (structure, its pheasy force constants and its
+Born charges, applied by `phonons.load_mp`),
 phonondb mp-23714 (PBEsol, with Born charges), and Fig. 3(b) of Colognesi
 et al. 2007 from its open copy in the CONICET repository
 (https://hdl.handle.net/11336/102102), traced by a script (a connectivity
@@ -152,18 +154,20 @@ source: the isotope effect on the cell is expected below 0.5%.
 ![Structures compared](results/plots/structures.svg)
 
 Bragg cross sections at 293K (all with the proposed VDOS curves except
-NCrystal 4.4.6): mean difference to the proposed file 2.72% for NCrystal
+NCrystal 4.4.6): mean difference to the proposed file 2.68% for NCrystal
 4.4.6, 2.18% for COD 4030810 alone (so the positions, not the VDOS, make
 most of it), 0.88% for the mp-23714 structure.
 
 ## Dynamics
 
 `scripts/phonons.py` runs Phonopy (1 core, no DFT) on the force constants
-of the Materials Project (pheasy) and of phonondb
+and Born charges of the Materials Project (pheasy) and of phonondb
 (PBEsol, Born charges), on a 13x21x11 mesh for uij and 39x65x35 for the
 VDOS, with masses of H and of D. Neither has imaginary modes. Zone-centre
 optical energies (meV), Sr modes 9.9 to 19.2 (MP) and 10.2 to 21.7
-(phonondb), H modes 65.6 to 130.8 (MP) and 71.1 to 134.6 (phonondb).
+(phonondb), H modes 65.6 to 130.8 (MP) and 71.1 to 134.6 (phonondb)
+without the LO modes, which reach 137.3 (MP) and 139.7meV (phonondb)
+along c.
 
 The settings of the force constants are matched to the file by
 `phonons.match_setting`. For mp-23714 the cell of the force constants has
@@ -178,7 +182,7 @@ Mean energies and msd at 293.15K from the data files:
 | | H mean E [meV] | Sr mean E [meV] | msd H [Aa^2] | msd Sr [Aa^2] | H band top [meV] |
 |---|---|---|---|---|---|
 | NCrystal 4.4.6 | 99.86 | 14.45 | 0.02967 | 0.01065 | 140.2 |
-| proposed (MP) | 97.80 | 14.80 | 0.02886 | 0.00970 | 135.0 |
+| proposed (MP) | 97.89 | 14.81 | 0.02890 | 0.00976 | 136.5 |
 | phonondb | 100.42 | 15.16 | 0.02780 | 0.00928 | 139.0 |
 
 The measured spectrum ends at 136meV (Colognesi et al. 2007).
@@ -198,7 +202,7 @@ near 135meV (twice the lowest H band), so the comparison stops at 137meV.
 |---|---|---|---|
 | measured | 72.2, 86.4, 106.5, 116.8, 125.6 | | |
 | NCrystal 4.4.6 | 75.6, 87.5, 106.9, 120.1, 127.7 | 0.629 | -2.2meV (0.479) |
-| proposed (MP) | 71.2, 85.6, 105.3, 118.3, 125.0 | 0.466 | 0.0meV (0.466) |
+| proposed (MP) | 73.4, 85.6, 105.5, 118.8, 125.1 | 0.469 | 0.0meV (0.469) |
 | phonondb | 73.4, 88.1, 107.5, 120.6, 128.0 | 0.761 | -2.7meV (0.545) |
 
 (rms relative to the mean of the measured spectrum, from 63 to 137meV.)
@@ -208,9 +212,9 @@ from one 6.2% smaller, and the H modes harden with compression. The traced spect
 an uncertainty of about 0.3meV in energy from the image.
 
 Harmonic Cv per mol SrH2 at 20, 50, 100, 200, 298.15K [J/(K mol)]:
-NCrystal 4.4.6 1.68, 11.77, 20.29, 29.95, 41.21, proposed 1.45, 11.38,
-20.12, 30.34, 41.84, phonondb 1.39, 11.06, 19.87, 29.68, 40.95. Entropy
-at 298.15K 48.24, 47.88 and 46.87 J/(K mol SrH2). No measurement to
+NCrystal 4.4.6 1.68, 11.77, 20.29, 29.95, 41.21, proposed 1.46, 11.38,
+20.12, 30.32, 41.81, phonondb 1.39, 11.06, 19.87, 29.68, 40.95. Entropy
+at 298.15K 48.24, 47.87 and 46.87 J/(K mol SrH2). No measurement to
 compare with.
 
 Displacements. Measured in SrD2 (Sr displacements differ from SrH2 by
@@ -218,11 +222,11 @@ less than 0.3% in both calculations):
 
 - Sr, single crystal X-ray, 293K (Sichla and Jacobs): Ueq 0.00888(4)Aa^2,
   U11 0.00989(8), U22 0.00663(7), U33 0.01011(8), U13 -0.0006(1). NCrystal
-  4.4.6 +20%, proposed +9.1%, phonondb +4.5%.
+  4.4.6 +20%, proposed +9.8%, phonondb +4.5%.
 - Sr, neutron powder, 298K (Verbraeken et al.): Ueq 0.0060(4), U11
   0.0072, U22 0.0052, U33 0.0057, U13 +0.0012(6) (COD 7200688). D1 Ueq
   0.0141, D2 0.0193 (mean 0.0167(5)). The calculations with the mass of D
-  give at 298K D 0.02403 (MP) and 0.02303 (phonondb) and Sr 0.00985 and
+  give at 298K D 0.02408 (MP) and 0.02303 (phonondb) and Sr 0.00991 and
   0.00943: the powder values are 30 to 40% below for all sites, as often
   for displacements from powder refinements. The ratio D2/D1 is
   1.37 measured, 1.32 (MP) and 1.29 (phonondb).
@@ -234,12 +238,12 @@ of MP scaled by NCrystal to the msd of the VDOS):
 
 | Site | MP (Phonopy, 293K) | phonondb | Anisotropy MP / phonondb |
 |---|---|---|---|
-| Sr | .00929 .00848 .01006 0 -.00038 0 | .00916 .00841 .00911 0 -.00033 0 | 0.187 / 0.119 |
-| H1 (4 Sr) | .02792 .02340 .02315 0 .00101 0 | .02759 .02316 .02186 0 .00093 0 | 0.209 / 0.249 |
-| H2 (5 Sr) | .02964 .03193 .03464 0 -.00131 0 | .02879 .03090 .03231 0 -.00102 0 | 0.176 / 0.133 |
+| Sr | .00948 .00849 .01012 0 -.00038 0 | .00916 .00841 .00911 0 -.00033 0 | 0.193 / 0.119 |
+| H1 (4 Sr) | .02814 .02342 .02321 0 .00100 0 | .02759 .02316 .02186 0 .00093 0 | 0.214 / 0.249 |
+| H2 (5 Sr) | .02983 .03193 .03458 0 -.00131 0 | .02879 .03090 .03231 0 -.00102 0 | 0.169 / 0.133 |
 
 Measured U22 of Sr is the smallest in both SrD2 refinements, as
-calculated, but 33% (X-ray) below U11 against 9% (MP). For D1 both
+calculated, but 33% (X-ray) below U11 against 10% (MP). For D1 both
 calculations and the neutron data have U11 largest, for D2 the neutron
 data have U22 largest, the calculations U33. `review.check_uij`: structure
 factors of the file and of an independent sum over the sites agree to
@@ -258,7 +262,7 @@ section of SrH2 exists to compare with.
 ![Total cross sections](results/plots/xs.svg)
 
 Total cross sections from 1meV to 1eV change little: proposed against
-NCrystal 4.4.6 mean -0.34% (largest -1.6%) at 20K and -0.26% (-1.4%) at
+NCrystal 4.4.6 mean -0.32% (largest -1.5%) at 20K and -0.22% (-1.4%) at
 293K, phonondb +0.15% (+0.48%) and +0.03% (-0.62%).
 
 ## Open issues

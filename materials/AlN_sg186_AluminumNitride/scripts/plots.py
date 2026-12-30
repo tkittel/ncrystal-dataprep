@@ -512,15 +512,17 @@ def validation():
     cv1000 = NAT * compare.cv_file( fp, [ 1000 ] )[0] / cp[-1] - 1
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS and the'
-        ' shape of the displacements of Al from the force constants of the'
-        ' phonons of mp-661 in the Materials Project (pheasy). Its harmonic Cv'
-        ' is'
+        ' shape of the displacements of Al and N from the force constants and'
+        ' Born charges of the phonons of mp-661 in the Materials Project'
+        ' (pheasy). Its harmonic Cv is'
         f' {pct( dcm[0] )}, {pct( dcm[1] )} and {pct( dcm[2] )} from the Cp'
         f' of NIST-JANAF at 100, 200 and 298.15 K ({fn}: {pct( dc[0] )},'
         f' {pct( dc[1] )} and {pct( dc[2] )}), its harmonic entropy at'
         f' 298.15 K {smp:.2f} J/(K mol AlN) ({fn}: {sp:.2f}), its lowest'
         f' Raman mode (E2) {pct( rm["E2(low)"] )} from the measured one'
-        f' ({fn}: {pct( rp["E2(low)"] )}), and its mean squared displacements'
+        f' ({fn}: {pct( rp["E2(low)"] )}), its mean sound velocity'
+        f' {pct( vmp / vm - 1 )} from that of polycrystalline AlN ({fn}:'
+        f' {pct( vp / vm - 1 )}), and its mean squared displacements'
         f' at 293 K {msdm["Al"]:.5f} (Al) and {msdm["N"]:.5f} Aa^2 (N)'
         f' ({fn}: {msd["Al"]:.5f} and {msd["N"]:.5f} Aa^2).' )
     cp_comment = (
@@ -584,8 +586,9 @@ def validation():
         f' {vm:.2f} km/s of the longitudinal and shear velocities of'
         ' polycrystalline AlN (Gerlich et al. 1986, 10.1 and 6.3 km/s), a'
         f' Debye temperature of {td:.0f} K. The force constants of the'
-        ' Materials Project (mp-661, pheasy) give '
-        + lst( rm, ( 'E2(low)', 'E2(high)', 'A1(TO)', 'E1(TO)' ) )
+        ' Materials Project (mp-661, pheasy, with its Born charges) give '
+        + lst( rm, ( 'E2(low)', 'E2(high)', 'A1(TO)', 'E1(TO)', 'A1(LO)',
+                     'E1(LO)' ) )
         + f' and a mean sound velocity of {vmp:.2f} km/s.' )
     sec = lambda k: max( ph( k )['bands'][d]['max_second_difference'] # noqa: E731
                          for d in ( 'Gamma-M', 'Gamma-K', 'Gamma-A' ) )
@@ -796,7 +799,8 @@ def datalib():
     export_bands(
         'mp', 'materialsproject_mp661_aln', MP_REF,
         'Phonon branches of AlN calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy), entry mp-661,'
+        ' constants of the Materials Project (pheasy), with the non-analytic'
+        ' term from its Born charges, entry mp-661,'
         ' https://www.materialsproject.org/materials/mp-661, the same'
         f' calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )

@@ -23,9 +23,9 @@
 
 
 # Phonons of GaN from phonondb (mp-804, PBEsol, with Born charges) and from
-# the force constants of the Materials Project (mp-804, VASP and pheasy,
-# PBE, without Born charges): VDOS per element, msd and mean phonon energies,
-# and the displacements (uij) at 293K, to check the VDOS curves and the
+# the force constants and Born charges of the Materials Project (mp-804,
+# VASP and pheasy): VDOS per element, msd and mean phonon energies, and the
+# displacements (uij) at 293K, to check the VDOS curves and the
 # anisotropy of the sites. Both sites are close to isotropic (see README.md),
 # so no per-axis curves are kept.
 

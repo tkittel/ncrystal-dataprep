@@ -28,10 +28,10 @@
     2230 K under 1 atm of nitrogen (Benz et al. 1967, Tagawa 1970) instead
     of "0 to 3093K" (the melting point of ThN), the full reference of
     Bowman and Arnold 1971 with its DOI, the NIMS address of phonondb.
-- Two other candidates were judged: the force constants of the Materials
-  Project (pheasy, used without Born charges, 702 points of the 25^3 mesh
-  with imaginary modes, entropy 186.67 J/(K mol Th3N4)), shown as an extra data
-  file, and the curves of NCrystal 4.4.6 with a new header alone
+- Two other candidates were judged: the force constants and Born charges
+  of the Materials Project (pheasy, no imaginary modes, entropy 185.21
+  J/(K mol Th3N4), 0.38 above the proposed curves and so slightly further
+  from Konings et al.), shown as an extra data file, and the curves of NCrystal 4.4.6 with a new header alone
   (`output/Th3N4_sg166_ThoriumNitride_oclimax.ncmat`, the fallback if the
   curves are kept).
 - The data are scarce: no phonon, Raman, infrared or neutron scattering
@@ -121,7 +121,8 @@ Fetched by `scripts/fetch.py` (see `input/provenance.json`):
 - COD 2107066 (Bowman and Arnold 1971) and COD 2310341 (Benz and
   Zachariasen 1966),
 - mp-467 of the Materials Project: structure, force constants of its
-  phonons (pheasy, at its relaxed cell) and elastic tensor,
+  phonons (pheasy, at its relaxed cell), their Born charges and dielectric
+  tensor and the elastic tensor,
 - phonondb mp-467 in the NIMS repository (`phonopy_params.yaml.xz`, with
   Born charges and dielectric tensor), and the 2018 archive of the same
   entry kept by the WMD group (source of the curves of NCrystal 4.4.6),
@@ -196,20 +197,22 @@ uij from a 25^3 mesh at 293 K):
 | --- | --- | --- | --- |
 | NCrystal 4.4.6 (OCLIMAX, no Born charges) | (1050 points, -0.68 THz) | 0.00616 / 0.01025 | 188.84 |
 | phonondb with Born charges (proposed) | none | 0.00476 / 0.00844 | 184.83 |
-| Materials Project (pheasy) | 702 points, -0.63 THz | 0.00584 / 0.00981 | 186.67 |
+| Materials Project (pheasy, with Born charges) | none | 0.00487 / 0.00859 | 185.21 |
 
 Mean energies agree within 3% for all (Th 14.4 to 14.8 meV, N 48.3 to
 48.6 meV), so the candidates differ only at low energies (plot of VDOS/E^2):
-the file and the Materials Project have about twice the low energy density
-of the proposed curves. The Born charges of Th3N4 (an ionic compound) make
-the force constants of phonondb stable: with them the lowest branches near
-Gamma are real along all directions (lowest frequency at 0.002 of a* 0.012
-THz). The msd of phonopy with Born charges still changes by up to 6%
+the file has about twice the low energy density of the proposed curves
+(weight of Th below 5 meV 4.7% against 1.6%), the Materials Project
+nearly the same (1.7%). The Born charges of Th3N4 (an ionic compound)
+make the force constants of phonondb and of the Materials Project stable:
+with them the lowest branches near Gamma are real along all directions
+(lowest frequency at 0.002 of a* 0.012 THz in both). The msd of phonopy with Born charges still changes by up to 6%
 with the mesh (Th 0.00466, 0.00477, 0.00493, 0.00483 Aa^2 at 15, 21, 29,
 37), with uij anisotropies 0.317 to 0.331 (Th at 0,0,0), 0.156 to 0.193
 (Th at 0,0,0.2221), 0.238 to 0.255 (N at 0,0,0.132) and 0.011 to 0.029 (N
 at 0,0,0.3766) from mesh 15 to 33. The Materials Project force constants
-fluctuate much more (Th 0.0065 to 0.0074 Aa^2).
+give a similar msd (Th 0.00498 to 0.00533 Aa^2), but uij anisotropies that
+depend more on the mesh (Th at 0,0,0 0.219 to 0.345).
 
 The uij of the proposed file (shapes only, CIF convention, site symmetry
 -3m or 3m: U22 = U11, U12 = U11/2): Th at 0,0,0 larger along c (U33/U11
@@ -225,12 +228,12 @@ factors of the file agree with an independent sum over the sites within
 - Entropy at 298.15 K: Konings et al. 2010 recommend 182.8 +- 2.1
   J/(K mol Th3N4) (provenance unclear, see Sources). Harmonic: file 188.84
   (+3.3%, 2.9 standard deviations), proposed 184.83 (+1.1%, 1.0),
-  Materials Project 186.67 (+2.1%, 1.8). Thermal expansion adds less than
+  Materials Project 185.21 (+1.3%, 1.1). Thermal expansion adds less than
   1.2 J/(K mol) to the measured value (Cp - Cv = T V beta^2 K, with beta
   = 1.98e-5 /K from Benz and Balog, V of the data file and the Reuss bulk
   modulus of mp-467, 137.9 GPa), which would favour the proposed curves
   slightly more. Ono et al. 1973 give 155.7 J/(K mol), from formation
-  data: file +21.3%, proposed +18.7%, Materials Project +19.9%. Their value
+  data: file +21.3%, proposed +18.7%, Materials Project +19.0%. Their value
   would need phonon energies 18% higher on average than the proposed
   curves (from the entropy difference, 3NR ln of the energy ratio), while
   the candidates differ from each other by a few percent at most, so it
@@ -249,7 +252,7 @@ factors of the file agree with an independent sum over the sites within
   nitrogen vacancies forming on heating, or from the sample (Th3N3.93),
   but is not explained by thermal expansion.
 - Harmonic Cv at 10, 20 and 50 K: file 1.48, 9.01, 40.33, proposed 0.82,
-  7.01, 38.73, Materials Project 1.29, 8.29, 39.20 J/(K mol Th3N4). The
+  7.01, 38.73, Materials Project 0.86, 7.09, 38.82 J/(K mol Th3N4). The
   low temperature calorimetry noted by Konings et al. would decide these
   directly (requested).
 
@@ -259,7 +262,7 @@ factors of the file agree with an independent sum over the sites within
 
 Bowman and Arnold refined one overall B = 0.9 +- 0.2 Aa^2 for all atoms
 (temperature not stated, room temperature assumed). The b^2-weighted mean
-of 8 pi^2 msd at 293 K is 0.655 (file), 0.528 (proposed) and 0.625 Aa^2
+of 8 pi^2 msd at 293 K is 0.655 (file), 0.528 (proposed) and 0.539 Aa^2
 (Materials Project): all below, the proposed curves by 1.9 standard
 deviations. An overall B of a powder refinement (no absorption correction
 stated, R = 0.090) also takes up static disorder and systematic errors,

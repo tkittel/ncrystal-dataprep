@@ -30,9 +30,9 @@
 # (structure of Schulz and Thiemann 1977, VDOS curves and the shape of the
 # anisotropic displacements (uij) of Al at 293K of the phonondb calculation
 # with Born charges, header following docs/ncmat_style.md), and the same
-# with the curves and uij of the Materials Project (pheasy) as
-# AlN_sg186_AluminumNitride_mp.ncmat, an alternative shown on the validation
-# page.
+# with the curves and uij of the Materials Project (pheasy, with its Born
+# charges) as AlN_sg186_AluminumNitride_mp.ncmat, an alternative shown on
+# the validation page.
 
 import json
 
@@ -87,12 +87,21 @@ References:
        https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: {ref2}
 
+{uij_note}
+"""
+
+uij_note_al = """\
 The shape of the anisotropic displacements (uij) of Al was calculated with
 Phonopy for 293K from the same phonon calculation. Only the shape is used,
 the magnitudes of the displacements follow from the VDOS curves. The uij
 of N are omitted, as its displacements are nearly isotropic (the largest
-and smallest differ by {aniso_n:.0f}% of their mean).
-"""
+and smallest differ by {aniso_n:.0f}% of their mean)."""
+
+uij_note_both = """\
+The shape of the anisotropic displacements (uij) of Al and N was
+calculated with Phonopy for 293K from the same phonon calculation. Only
+the shape is used, the magnitudes of the displacements follow from the
+VDOS curves."""
 
 vdos_phonondb = """\
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
@@ -106,8 +115,9 @@ Kyoto University database of phonon calculations (phonondb), files
 
 vdos_mp = """\
 The VDOS curves were calculated with Phonopy[1] from the force constants
-of the phonons of mp-661 in the Materials Project [2] (pheasy), made at
-its relaxed cell (a={a:.4f}, c={c:.4f}Aa).
+and Born charges (so with the LO-TO splitting) of the phonons of mp-661
+in the Materials Project [2] (pheasy), made at its relaxed cell
+(a={a:.4f}, c={c:.4f}Aa).
 """
 ref2_mp = """\
 Materials Project, phonons of mp-661:
@@ -122,14 +132,18 @@ def uij( u ):
 def composer( which ):
     ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                      .read_text() )[which]
+    # uij of N only where its anisotropy is above matutils.ANISO_THRESHOLD.
+    aniso_n = ph['sites']['N']['anisotropy'] > matutils.ANISO_THRESHOLD
     text = header.format(
         vdos = ( vdos_phonondb if which == 'phonondb' else vdos_mp ).format(
             a = ph['cell'][0], c = ph['cell'][2] ),
         ref2 = ref2_phonondb if which == 'phonondb' else ref2_mp,
-        aniso_n = 100 * ph['sites']['N']['anisotropy'] )
+        uij_note = ( uij_note_both if aniso_n else uij_note_al.format(
+            aniso_n = 100 * ph['sites']['N']['anisotropy'] ) ) )
+    n = ( 'N', 1 / 3, 2 / 3, z_n )
     comp = review.composer( text, cell, 186, [
         ( 'Al', 1 / 3, 2 / 3, 0, uij( ph['sites']['Al']['uij'] ) ),
-        ( 'N', 1 / 3, 2 / 3, z_n ) ] )
+        ( *n, uij( ph['sites']['N']['uij'] ) ) if aniso_n else n ] )
     curves = review.ncmat_curves( matutils.subdir( 'output' )
                                   / f'vdos_{which}.txt', elements )
     # Values below 1e-6 of the maximum (tails of the smearing in the gap) as

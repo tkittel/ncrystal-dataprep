@@ -1,7 +1,7 @@
 summary = """
-Thorium dioxide (thoria) in the fluorite structure, with the lattice parameter of room temperature (a = 5.5997 Aa). The phonon spectra come from a PBEsol calculation with phonopy (phonondb, mp-643, with Born charges). Their harmonic heat capacity is within 1.2% of the measured one from 20 to 150 K (Osborne and Westrum 1953) and their entropy within 0.8% from 50 to 300 K. The shell model of Clausen et al. (1987, extra data file), fitted to the measured dispersion, is 14% and 4% below it at 21 and 50 K. The mean squared displacements at 293 K, 0.0028 Aa^2 for Th and 0.0053 Aa^2 for O, are +10% and +12% from single crystal neutron diffraction (Willis 1963), not corrected for thermal diffuse scattering.
+Thoria (ThO2, fluorite structure), a = 5.5997 Aa as at room temperature. The phonon spectra come from a PBEsol calculation with phonopy (phonondb, mp-643, with Born charges). Their harmonic heat capacity is within 1.2% of the measured one from 20 to 150 K (Osborne and Westrum 1953) and their entropy within 0.8% from 50 to 300 K. Of the extra data files, the shell model of Clausen et al. (1987), fitted to the measured dispersion, is 14% and 4% below it at 21 and 50 K, the Materials Project phonons +1.0% at 21 K (phonondb +0.4%) and 1% larger Th displacements. The msd at 293 K, Th 0.0028 and O 0.0053 Aa^2, are +10% and +12% from single crystal neutron diffraction (Willis 1963, no correction for thermal diffuse scattering).
 
-Below 20 K the measured heat capacity is above the calculation. Total cross sections of sintered ThO2 (Hu et al. 2022) are 4 to 6% below the file from 10 to 30 meV and 5 to 8% below from 1 to 3.6 eV, where the measured total cross section of Th is 6% below that of NCrystal for a free atom.
+Below 20 K the measured heat capacity is above the calculation. Total cross sections of sintered ThO2 (Hu et al. 2022) are 4 to 6% below the file from 10 to 30 meV and 5 to 8% below from 1 to 3.6 eV, where that of Th is 6% below the free atom value of NCrystal.
 """
 summary_ncrystal = "4.4.7"
 
@@ -18,14 +18,14 @@ extra = true
 [[datafile]]
 file = "ThO2_sg225_ThoriumDioxide_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-643, pheasy, a = 5.560 Aa). Heat capacity -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K from the measured one, entropy at 298 K +0.3% (ThO2_sg225_ThoriumDioxide.ncmat +0.3%), displacements at 293 K +1.4% (Th) and +0.0% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat."
+reason = "VDOS from the force constants and Born charges of the Materials Project (mp-643, pheasy, a = 5.560 Aa). Heat capacity -31% at 10 K, -9% at 15 K, +1.0% at 21 K, +0.4% at 50 K and +1.0% at 100 K from the measured one, entropy at 298 K +0.2% (ThO2_sg225_ThoriumDioxide.ncmat +0.3%), displacements at 293 K +1.1% (Th) and -0.2% (O) from those of ThO2_sg225_ThoriumDioxide.ncmat."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of ThO2 powder from 10 to 305 K (Osborne and Westrum 1953, probable error of their smoothed values 0.1% above 25 K and 3% at 10 K). ThO2_sg225_ThoriumDioxide.ncmat is -34% at 10 K, -11% at 15 K, +0.4% at 21 K, +0.6% at 50 K and +1.2% at 100 K from it, within 1.2% from 20 to 150 K. At 10 and 15 K the measured values are above all calculations shown: at 10 K they give a Debye temperature of 351 K, while the phonons of ThO2_sg225_ThoriumDioxide.ncmat give 417 K at low temperatures. The shell model of Clausen et al. 1987 is -42% at 10 K, -23% at 15 K, -13.8% at 21 K, -4.0% at 50 K and +0.5% at 100 K: its acoustic phonons are too stiff, with elastic constants c11, c12 and c44 of 392, 156 and 97 GPa, against 370, 117 and 80 GPa from the phonons of ThO2_sg225_ThoriumDioxide.ncmat. The Materials Project is -30% at 10 K, -8% at 15 K, +1.5% at 21 K, +0.5% at 50 K and +1.1% at 100 K. Cp - Cv, estimated as T V beta^2 K with the thermal expansion of Hoch and Momin (as given by Fink et al. 1977) and the bulk modulus from the phonons of ThO2_sg225_ThoriumDioxide.ncmat (202 GPa), is 0.6% of Cp at 150 K and 1.6% at 298 K, as large as the differences between the curves there, so the plot ends at 150 K."
+comment = "Heat capacity of ThO2 powder from 10 to 305 K (Osborne and Westrum 1953, probable error of their smoothed values 0.1% above 25 K and 3% at 10 K). ThO2_sg225_ThoriumDioxide.ncmat is -34% at 10 K, -11% at 15 K, +0.4% at 21 K, +0.6% at 50 K and +1.2% at 100 K from it, within 1.2% from 20 to 150 K. At 10 and 15 K the measured values are above all calculations shown: at 10 K they give a Debye temperature of 351 K, while the phonons of ThO2_sg225_ThoriumDioxide.ncmat give 417 K at low temperatures. The shell model of Clausen et al. 1987 is -42% at 10 K, -23% at 15 K, -13.8% at 21 K, -4.0% at 50 K and +0.5% at 100 K: its acoustic phonons are too stiff, with elastic constants c11, c12 and c44 of 392, 156 and 97 GPa, against 370, 117 and 80 GPa from the phonons of ThO2_sg225_ThoriumDioxide.ncmat. The Materials Project is -31% at 10 K, -9% at 15 K, +1.0% at 21 K, +0.4% at 50 K and +1.0% at 100 K. Cp - Cv, estimated as T V beta^2 K with the thermal expansion of Hoch and Momin (as given by Fink et al. 1977) and the bulk modulus from the phonons of ThO2_sg225_ThoriumDioxide.ncmat (202 GPa), is 0.6% of Cp at 150 K and 1.6% at 298 K, as large as the differences between the curves there, so the plot ends at 150 K."
 xmin = 8
 xmax = 150
 
@@ -38,7 +38,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the measured heat capacity (Osborne and Westrum 1953, Table II). ThO2_sg225_ThoriumDioxide.ncmat is +0.5% from it at 100 K and +0.3% at 298 K, the shell model of Clausen et al. -3.0% and -1.6%, the Materials Project +0.5% and +0.3%. A harmonic entropy above the measured one means phonon energies too low."
+comment = "Entropy from the measured heat capacity (Osborne and Westrum 1953, Table II). ThO2_sg225_ThoriumDioxide.ncmat is +0.5% from it at 100 K and +0.3% at 298 K, the shell model of Clausen et al. -3.0% and -1.6%, the Materials Project +0.4% and +0.2%. A harmonic entropy above the measured one means phonon energies too low."
 xmin = 40
 xmax = 310
 
@@ -87,7 +87,7 @@ vdos_of_datafile = "ThO2_sg225_ThoriumDioxide_clausen.ncmat"
 [[plot.data]]
 literature = "materialsproject_mp643_tho2"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.11 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
 vdos_of_datafile = "ThO2_sg225_ThoriumDioxide_mp.ncmat"
 
 [[plot]]

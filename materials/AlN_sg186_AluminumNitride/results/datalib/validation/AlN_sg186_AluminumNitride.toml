@@ -1,7 +1,7 @@
 summary = """
 Aluminium nitride in the wurtzite structure, refined from single crystal X-ray data by Schulz and Thiemann (1977). The phonon spectra and the shape of the anisotropic displacements of Al come from a PBEsol phonon calculation with Born charges (phonondb, mp-661). The displacements of N are nearly isotropic and are treated as such.
 
-The harmonic heat capacity is 7.9%, 2.7% and 1.0% above the NIST-JANAF values at 100, 200 and 298.15 K, and the entropy at 298.15 K is 20.80 J/(K mol AlN), against 20.14 (NIST-JANAF) and 20.89 (Sedmidubsky et al. 2009). The lowest Raman mode is 6.4% and the mean sound velocity 5.1% below the measured values, while the other Raman modes agree within 2.5%. The X-ray displacements at room temperature are 16% (Al) and 25% (N) above those of the phonon spectra, more than the calorimetry allows.
+The harmonic heat capacity is 7.9%, 2.7% and 1.0% above the NIST-JANAF values at 100, 200 and 298.15 K, and the entropy at 298.15 K is 20.80 J/(K mol AlN), against 20.14 (NIST-JANAF) and 20.89 (Sedmidubsky et al. 2009). The lowest Raman mode is 6.4% and the mean sound velocity 5.1% below the measured values, the other Raman modes agree within 2.5%. The Materials Project phonons (pheasy) agree within 0.2% in heat capacity and entropy, but their lowest Raman mode is 7.5% and their mean sound velocity 7.7% low. The X-ray displacements are 16% (Al) and 25% (N) above those of the phonon spectra, more than the calorimetry allows.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,7 +13,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "AlN_sg186_AluminumNitride_mp.ncmat"
 label = "Materials Project phonons (pheasy)"
-reason = "Same structure and kind of calculation, but with the VDOS and the shape of the displacements of Al from the force constants of the phonons of mp-661 in the Materials Project (pheasy). Its harmonic Cv is +8.0%, +2.7% and +1.0% from the Cp of NIST-JANAF at 100, 200 and 298.15 K (AlN_sg186_AluminumNitride.ncmat: +7.9%, +2.7% and +1.0%), its harmonic entropy at 298.15 K 20.80 J/(K mol AlN) (AlN_sg186_AluminumNitride.ncmat: 20.80), its lowest Raman mode (E2) -7.5% from the measured one (AlN_sg186_AluminumNitride.ncmat: -6.4%), and its mean squared displacements at 293 K 0.00325 (Al) and 0.00359 Aa^2 (N) (AlN_sg186_AluminumNitride.ncmat: 0.00327 and 0.00359 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS and the shape of the displacements of Al and N from the force constants and Born charges of the phonons of mp-661 in the Materials Project (pheasy). Its harmonic Cv is +8.1%, +2.7% and +0.9% from the Cp of NIST-JANAF at 100, 200 and 298.15 K (AlN_sg186_AluminumNitride.ncmat: +7.9%, +2.7% and +1.0%), its harmonic entropy at 298.15 K 20.82 J/(K mol AlN) (AlN_sg186_AluminumNitride.ncmat: 20.80), its lowest Raman mode (E2) -7.5% from the measured one (AlN_sg186_AluminumNitride.ncmat: -6.4%), its mean sound velocity -7.7% from that of polycrystalline AlN (AlN_sg186_AluminumNitride.ncmat: -5.1%), and its mean squared displacements at 293 K 0.00331 (Al) and 0.00364 Aa^2 (N) (AlN_sg186_AluminumNitride.ncmat: 0.00327 and 0.00359 Aa^2)."
 extra = true
 
 [[plot]]
@@ -92,7 +92,7 @@ no_data_reason = "The generalised phonon density of states of AlN measured by in
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
-comment = "No measured phonon dispersion of AlN was found. At the zone centre: the Raman energies of McNeil et al. 1993 at room temperature, as given by Nipko and Loong 1998. The branches of AlN_sg186_AluminumNitride.ncmat, phonondb mp-661 (PBEsol, with Born charges), give E2(low) -6.4%, E2(high) -0.7%, A1(TO) -0.9%, E1(TO) -1.1%, A1(LO) -2.5%, E1(LO) -2.3% from the measured energies. Their mean sound velocity <1/v^3>^(-1/3) is 6.59 km/s, -5.1% from 6.94 km/s of the longitudinal and shear velocities of polycrystalline AlN (Gerlich et al. 1986, 10.1 and 6.3 km/s), a Debye temperature of 946 K. The force constants of the Materials Project (mp-661, pheasy) give E2(low) -7.5%, E2(high) -0.4%, A1(TO) +1.0%, E1(TO) +0.5% and a mean sound velocity of 6.74 km/s."
+comment = "No measured phonon dispersion of AlN was found. At the zone centre: the Raman energies of McNeil et al. 1993 at room temperature, as given by Nipko and Loong 1998. The branches of AlN_sg186_AluminumNitride.ncmat, phonondb mp-661 (PBEsol, with Born charges), give E2(low) -6.4%, E2(high) -0.7%, A1(TO) -0.9%, E1(TO) -1.1%, A1(LO) -2.5%, E1(LO) -2.3% from the measured energies. Their mean sound velocity <1/v^3>^(-1/3) is 6.59 km/s, -5.1% from 6.94 km/s of the longitudinal and shear velocities of polycrystalline AlN (Gerlich et al. 1986, 10.1 and 6.3 km/s), a Debye temperature of 946 K. The force constants of the Materials Project (mp-661, pheasy, with its Born charges) give E2(low) -7.5%, E2(high) -0.4%, A1(TO) +1.0%, E1(TO) +0.5%, A1(LO) -1.6%, E1(LO) -1.4% and a mean sound velocity of 6.41 km/s."
 
 [[plot.data]]
 literature = "nipko1998_aln_raman"
@@ -106,6 +106,6 @@ vdos_of_cfg = ""
 [[plot.data]]
 literature = "materialsproject_mp661_aln"
 line = true
-line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.27 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.12 THz, and the curves were checked by eye."
 vdos_of_datafile = "AlN_sg186_AluminumNitride_mp.ncmat"
 extra = true

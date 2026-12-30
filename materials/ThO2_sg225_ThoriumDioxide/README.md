@@ -21,9 +21,12 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
   +16.3%, +12.0%, +5.8% and +2.6%. Entropy within 0.8% from 50 to 300K
   (NCrystal 4.4.6: +9.1% at 50K, +2.0% at 298K). msd at 293K Th 0.0028,
   O 0.0053 Aa^2: +10% and +12% from Willis 1963 (NCrystal 4.4.6: Th
-  0.0031, +23%). The Materials Project force constants (mp-643, pheasy)
-  give nearly the same curves
-  (`output/ThO2_sg225_ThoriumDioxide_mp.ncmat`).
+  0.0031, +23%). The Materials Project force constants and Born charges
+  (mp-643, pheasy) give nearly the same curves
+  (`output/ThO2_sg225_ThoriumDioxide_mp.ncmat`): closer at 10 and 15K
+  (-30.5% and -8.9% against -34.4% and -11.2%) and in entropy (within
+  0.7% against 0.8%), further at 21K (+1.0% against +0.4%) and in the msd
+  of Th (+11.0% against +9.8%).
 - **Shell model** of Clausen et al. 1987 (`scripts/shellmodel.py`,
   `output/ThO2_sg225_ThoriumDioxide_clausen.ncmat`), fitted to the
   measured dispersion: too stiff acoustic phonons (Cv -13.8% at 21K, -4.0%
@@ -83,7 +86,8 @@ Triage (`triage.json`) and this review:
 - Phonons: phonondb mp-643 (A. Togo, PBEsol, with Born charges, CC BY
   4.0), `https://mdr.nims.go.jp/datasets/c8f67770-6b6e-414f-b41a-8b1ae1236295`
   (relaxed cell a=5.5615 Aa, 0.7% below the measured one). Force
-  constants of the Materials Project mp-643 (pheasy, a=5.5601 Aa). Shell model of K. Clausen, W. Hayes, J. E. Macdonald, R.
+  constants and Born charges of the Materials Project mp-643 (pheasy,
+  a=5.5601 Aa). Shell model of K. Clausen, W. Hayes, J. E. Macdonald, R.
   Osborn, P. G. Schnabel, M. T. Hutchings and A. Magerl, J. Chem. Soc.,
   Faraday Trans. 2 83 (1987) 1109, doi 10.1039/F29878301109 (Table 1,
   fitted to the dispersion measured at 293K, which is given only in their
@@ -153,7 +157,8 @@ Candidates:
 2. phonondb mp-643 with phonopy (`scripts/phonons.py`, mesh 51x51x51 for
    the msd, 99x99x99 for the DOS, no imaginary modes), at its relaxed cell.
    Proposed.
-3. Materials Project mp-643 with phonopy (same script).
+3. Materials Project mp-643 (force constants and Born charges) with
+   phonopy (same script).
 4. The shell model of Clausen et al. 1987 (`scripts/shellmodel.py`: rigid
    ion Coulomb sums with ncdataprep.rocksalt.ewald, short range forces to
    the four shells of Table 1, shells eliminated, at a=5.597 Aa with the
@@ -177,7 +182,7 @@ Cv/Cp - 1 against Table I of Osborne and Westrum:
 |---|---|---|---|---|---|---|---|---|---|
 | NCrystal 4.4.6 | -15.0% | +7.8% | +16.3% | +12.0% | +5.8% | +2.6% | +1.7% | +0.7% | -0.6% |
 | phonondb (proposed) | -34.4% | -11.2% | +0.4% | +1.2% | +0.6% | +1.2% | +0.8% | +0.1% | -1.0% |
-| Materials Project | -29.5% | -7.8% | +1.5% | +1.1% | +0.5% | +1.1% | +0.8% | +0.1% | -0.9% |
+| Materials Project | -30.5% | -8.9% | +1.0% | +1.0% | +0.4% | +1.0% | +0.7% | +0.0% | -1.0% |
 | shell model | -42.5% | -23.3% | -13.8% | -10.1% | -4.0% | +0.5% | -0.5% | -1.5% | -2.3% |
 
 Cp - Cv (T V beta^2 K, beta from Hoch and Momin, K = 202 GPa from the
@@ -185,7 +190,7 @@ phonondb sound velocities) is 0.24% at 100K, 0.55% at 150K and 1.65% at
 298K. At 10 and 15K the measured Cp is above every candidate: it implies a
 Debye temperature of 351K at 10K, while the elastic constants of phonondb
 (c11 370, c12 117, c44 80 GPa) give 417K, those of the Materials Project
-403K and the shell model 440K. The report gives a probable error of 3% at
+405K and the shell model 440K. The report gives a probable error of 3% at
 10K and 1% at 14K, so this is not resolved here. The low-temperature
 agreement of NCrystal 4.4.6 at 10K is an accident of its E^2 extension
 below 9.5 meV (it is +16% at 21K).
@@ -198,16 +203,16 @@ S/S(Table II) - 1:
 |---|---|---|---|---|---|---|
 | NCrystal 4.4.6 | +9.1% | +5.0% | +3.7% | +3.0% | +2.4% | +2.0% |
 | phonondb (proposed) | -0.2% | +0.5% | +0.8% | +0.7% | +0.5% | +0.3% |
-| Materials Project | -0.1% | +0.5% | +0.7% | +0.7% | +0.5% | +0.3% |
+| Materials Project | -0.2% | +0.4% | +0.6% | +0.6% | +0.4% | +0.2% |
 | shell model | -9.1% | -3.0% | -1.6% | -1.5% | -1.5% | -1.6% |
 
 ![Displacements](results/plots/msd.svg)
 
 msd calculated / measured - 1 against Willis 1963 Table 5 (B/8pi^2), at
 293K (both crystals, 0.00253 Th and 0.00469 Aa^2 O): NCrystal 4.4.6
-+22.6% and +12.0%, phonondb +9.8% and +12.3%, Materials Project +11.4%
-and +12.4%, shell model -2.1% and +23.6%. At 1293K (crystal I): +1.2%
-and -7.1%, -9.6% and -6.8%, -8.3% and -6.7%, -19.5% and +4.3%. Willis did
++22.6% and +12.0%, phonondb +9.8% and +12.3%, Materials Project +11.0%
+and +12.1%, shell model -2.1% and +23.6%. At 1293K (crystal I): +1.2%
+and -7.1%, -9.6% and -6.8%, -8.6% and -7.0%, -19.5% and +4.3%. Willis did
 not separate thermal diffuse scattering (two-axis instrument), which lowers
 B, and the extinction correction is tied to the room temperature values of
 part I of his study, so the room temperature values are likely too low by
@@ -225,7 +230,8 @@ Raman 56.0 against 57.9 meV (Bryan et al.: 57.65 meV, phonondb -2.9%),
 LO 70.6 against 70.7 meV. The shell model LO branch rises to 92 meV at X
 as in Fig. 1 of Clausen et al. (no measured point constrains it), against
 73 meV in phonondb. The Materials Project branches equal those of
-phonondb except the LO modes (computed without Born charges).
+phonondb within 0.2 meV at Gamma, X and L (LO 70.64 against 70.60 meV,
+Raman 56.02 against 56.00 meV).
 
 ![Total cross sections](results/plots/xs_exfor.svg)
 
@@ -243,7 +249,9 @@ the candidates differ from NCrystal 4.4.6 by -0.6 to -0.8% at 293K below
 Choice: phonondb with phonopy is proposed. It is within 1.2% of the heat
 capacity from 20 to 150K and 0.8% of the entropy from 50 to 300K, which
 NCrystal 4.4.6 misses by up to 16% and 9%. The Materials Project is
-equivalent on all thermal data. The shell model
+nearly equivalent on all thermal data: closer at 10 and 15K (3.9 and 2.3
+points) and in entropy (up to 0.1 point), further at 21K (0.6 point), and
+1.2 points further in the msd of Th at 293K. The shell model
 is fitted to the measured dispersion but its acoustic branches are too
 stiff, so it fails the heat capacity below 50K. No candidate agrees with
 the heat capacity at 10 and 15K. Curves spliced or adjusted by hand were

@@ -113,7 +113,8 @@ by {s298:+.1%} at 298.15K. The mean squared displacements at
 
 dyn_mp = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the force
-constants of mp-2542 of the Materials Project [MP] (pheasy). The harmonic
+constants and Born charges of mp-2542 of the Materials Project [MP]
+(pheasy). The harmonic
 heat capacity differs from the
 measured one [FR] by {c20:+.1%} at 20K, {c50:+.1%} at 50K, {c100:+.1%}
 at 100K, {c200:+.1%} at 200K and {c298:+.1%} at 298.15K, and the entropy

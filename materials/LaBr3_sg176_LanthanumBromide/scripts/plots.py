@@ -560,8 +560,8 @@ def validation():
                          np.linspace( 0.5, 9.0, 3401 ) )
     reason_mp = (
         'Same structure and kind of calculation, but with the VDOS from the'
-        ' force constants of the phonons of mp-23263 in the Materials'
-        ' Project (pheasy), and the same shapes'
+        ' force constants and Born charges of the phonons of mp-23263 in the'
+        ' Materials Project (pheasy), and the same shapes'
         ' of the displacements. Its six Raman active modes are'
         f' {raman_text( "mp" )} from those measured by Asawa 1968 ({fn}:'
         f' {raman_text( "phonondb" )}). Its harmonic Cv is {cvm[0]:.2f} J/(K'
@@ -591,7 +591,7 @@ def validation():
         ' expansion and anharmonicity near the melting point (1060 K).' )
     r = raman( 'phonondb' )
     rm = raman( 'mp' )
-    v = ph()['gamma']['lo']
+    v, vm = ph()['gamma']['lo'], ph( 'mp' )['gamma']['lo']
     disp_comment = (
         'No measured phonon dispersion and no sound velocities of LaBr3'
         ' were found. At the zone centre: the six Raman active modes of'
@@ -603,10 +603,12 @@ def validation():
         + '. The longitudinal optical modes reach'
         f' {CM_PER_THZ * max( v["c"] ):.0f} cm-1 along c and'
         f' {CM_PER_THZ * max( v["a"] ):.0f} cm-1 along a. The force constants'
-        ' of the Materials Project (mp-23263, pheasy)'
+        ' and Born charges of the Materials Project (mp-23263, pheasy)'
         f' give {raman_text( "mp" )}: '
         + ', '.join( f'{lbl} {c:.1f}' for lbl, c, _ in rm )
-        + ' cm-1.' )
+        + ' cm-1, and longitudinal optical modes up to'
+        f' {CM_PER_THZ * max( vm["c"] ):.0f} cm-1 along c and'
+        f' {CM_PER_THZ * max( vm["a"] ):.0f} cm-1 along a.' )
     sec = lambda k: max( ph( k )['bands'][d]['max_second_difference'] # noqa: E731
                          for d in ( 'Gamma-M', 'Gamma-K', 'Gamma-A' ) )
     def line_reason( k ):
@@ -891,7 +893,8 @@ def datalib():
     export_bands(
         'mp', 'materialsproject_mp23263_labr3', MP_REF,
         'Phonon branches of LaBr3 calculated with phonopy from the force'
-        ' constants of the Materials Project (pheasy), entry mp-23263,'
+        ' constants of the Materials Project (pheasy, with the non-analytic'
+        ' term from its Born charges), entry mp-23263,'
         ' https://www.materialsproject.org/materials/mp-23263, the same'
         f' calculation as the phonon spectra of {fn_mp}',
         'https://next-gen.materialsproject.org/about/terms' )
