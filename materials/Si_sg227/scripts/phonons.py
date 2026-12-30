@@ -24,7 +24,7 @@
 # Phonons of Si from the sixth-neighbour Born-von Karman model of Flensburg
 # and Stewart (1999, Table I, fitted to measured phonons, scripts/
 # bvk_diamond.py), from phonondb (mp-149, PBEsol) and from the force
-# constants of the Materials Project (mp-149, PBE, pheasy), all through
+# constants of the Materials Project (mp-149, pheasy), all through
 # phonopy: VDOS, msd at 293K and branches along the directions measured by
 # Nilsson and Nelin (1972). Also checks of the model against Flensburg and
 # Stewart: the equivalent Debye frequencies (Table II), the Debye-Waller

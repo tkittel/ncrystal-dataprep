@@ -181,8 +181,8 @@ measurements: C more anisotropic (0.17 to 0.29 against 0.02 to 0.05), Mg
 less (0.09 to 0.20 against 0.19 to 0.30). The proposed file takes the
 measured shapes.
 
-The non-analytic term softens both calculations: it raises the msd by 6
-to 7%. For phonondb this brings the acoustic velocities closer to those
+The non-analytic term softens both calculations: it raises the msd by 5
+to 8%. For phonondb this brings the acoustic velocities closer to those
 of the elastic constants (rms deviation 6% against 11% without it), for
 the Materials Project it makes the transverse waves along Gamma-A and
 Gamma-D 20 to 25% too slow (rms 15% against 9%). phonopy's method of Wang
@@ -269,7 +269,7 @@ sound waves along Gamma-A and Gamma-D 20 to 25% too slow. phonondb has the
 best sound velocities but a heat capacity 13% above Cp at 50K and 4% at
 100K. The Materials Project force constants without the non-analytic term
 fit the heat capacity best (within -4 to +5% from 20 to 100K) but give
-msd 10 to 22% below the X-ray values and lack the LO-TO splitting. The
+msd 3% above to 22% below the X-ray values and lack the LO-TO splitting. The
 curves of the file are far too soft by the heat capacity and entropy,
 although their msd match the X-ray values (by being too soft). The
 alternatives are on the validation page as extra data files.

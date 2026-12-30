@@ -42,7 +42,7 @@ from ncdataprep import compare, matutils, plots, review
 OLD = compare.old( 'Liu et al. 2014 (PBEsol), digitised' )
 NEW = compare.proposed( 'force constants of Flensburg and Stewart 1999' )
 PDB = compare.candidate( 'phonondb mp-149 (PBEsol)' )
-MP = compare.candidate( 'Materials Project mp-149 (PBE, pheasy)' )
+MP = compare.candidate( 'Materials Project mp-149 (pheasy)' )
 fn_liu = fn.replace( '.ncmat', '_liu.ncmat' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )

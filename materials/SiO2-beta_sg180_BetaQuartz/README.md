@@ -15,7 +15,8 @@
   metastably at 1696K, NIST-JANAF), new reference, compatible entries
   (Kihara at 891 and 1078K, mp-6922), dead phonondb address replaced,
   OCLIMAX authors fixed, a note that the VDOS curves are too soft.
-- **VDOS curves unchanged** (policy of this batch), but wrong: harmonic
+- **VDOS curves unchanged** (a new VDOS is a decision for the
+  maintainer), but wrong: harmonic
   calculations of beta-quartz are unstable. msd of O 0.103 Aa^2 at 848K
   against Ueq 0.055 (Kihara), Si 0.030 against 0.023, and the JANAF
   entropy implies phonon energies 8% higher (900-1300K).
@@ -49,7 +50,7 @@ two half-occupied sites (not compared).
 Review findings, checked:
 
 - O msd 1.9x the measured Ueq at 848K: confirmed (0.103 against 0.0548).
-- Unstable DFT: confirmed for the current phonondb (1799 imaginary modes
+- Unstable DFT: confirmed for phonondb mp-6922 (1799 imaginary modes
   on the 19x19x15 mesh, lowest -1.83 THz) and the Materials Project force
   constants (4261, -2.71 THz).
 - Kihara structure: adopted.
@@ -90,8 +91,8 @@ for U11 and U12 of Si):
 | Si (3c, 222) | 0.026465 0.02011 0.01991 0.010055 0 0 |
 | O (6j, ..2) | 0.04942 0.05464 0.05853 0.02471 0 -0.03218 |
 
-`compare.check_uij` (d>0.5 Aa, 1953 hkl) agrees to 2e-13. With U23 of O
-negated the deviation is 3200.
+`compare.check_uij` (d>0.5 Aa, 1848 hkl) agrees to 4e-14. With U23 of O
+negated the deviation is 17.
 
 ## Dynamics
 

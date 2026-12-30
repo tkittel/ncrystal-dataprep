@@ -11,4 +11,4 @@ The Materials Project gives +4.0%, +5.4% and +3.4%, phonondb (PBEsol)
 +12%, +14% and +7.8%, both with shear waves 3 to 5% slow. OCLIMAX curves
 from phonondb input files of 2018 give +137%, +43% and +13% and
 displacements 22% (Mg) and 11% (O) high. A fit to a cooled MgO filter
-(Thiyagarajan et al. 1998) is 7 to 17% above all these curves at 77 K.
+(Thiyagarajan et al. 1998) is 5 to 17% above all these curves at 77 K.

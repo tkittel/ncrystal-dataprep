@@ -45,8 +45,8 @@
   Cp above 150K and S(298K) 2.2% low. The same calculation at the measured
   cell fixes this.
 - All candidates share one limitation: at 77K the measured cross section
-  above 0.3 nm is 25 to 32% below them. The incoherent elastic scattering
-  of Mg alone is larger than all the scattering measured, so the
+  from 0.3 to 1.5 nm is 18 to 33% below them. The incoherent elastic
+  scattering of Mg alone is larger than all the scattering measured, so the
   incoherent approximation for the coherent inelastic scattering cannot
   be the only cause (see Cross sections).
 - **New validation data**: Cp (Todd 1949), S(298K), msd and uij at 52 and
@@ -238,7 +238,7 @@ Listing F at (.1972,.8028,1/2) needs U12 negated.
 | Label | VDOS from | File |
 | --- | --- | --- |
 | NCrystal 4.4.6 | phonondb of 2018 (PBEsol) with OCLIMAX (K. Ramic) | `results/` (curves unchanged) |
-| phonondb | phonondb mp-1249 now (PBEsol, Born charges), phonopy | `output/..._phonondb.ncmat` |
+| phonondb | phonondb mp-1249 (NIMS repository, PBEsol, Born charges), phonopy | `output/..._phonondb.ncmat` |
 | Materials Project | force constants of mp-1249 (pheasy, Born charges, unstable), phonopy | `output/..._mp.ncmat` |
 | own DFPT, relaxed | Quantum ESPRESSO, LDA, Born charges, at the relaxed cell (see Own calculation), phonopy | `output/..._dfpt.ncmat` |
 | own DFPT, measured | the same at the measured cell (see Own calculation), phonopy | `output/MgF2_sg136_MagnesiumFlouride.ncmat` (proposed) |
@@ -323,8 +323,8 @@ Notes on the comparison:
   uncertainty of the absorption cross section of Mg, 0.063(3) b), or the
   measurement. This is shared by all candidates.
 - At 523K the measured Sigma/lambda is flat from 0.6 to 1.6 nm, while all
-  curves fall with the wavelength: 14 to 16% above the data at 0.45-0.65
-  nm, 4 to 7% below at 1.5-2 nm.
+  curves fall with the wavelength: 13 to 17% above the data at 0.45-0.65
+  nm, 4 to 8% below at 1.5-2 nm.
 - The msd measured by diffraction scatter far more than the candidates
   differ: at 300K from 0.0047 (neutron, strong extinction) to 0.0082 Aa^2
   (old X-ray film data) for Mg. The lattice dynamics of Galtier (1978,
@@ -353,7 +353,7 @@ Notes on the comparison:
   0 to +6%.
 - Dispersion (Almairac and Benoit, room temperature): the nearest branch
   is an optimistic match, but the trend is clear. phonondb is 4 to 5%
-  soft, the own DFPT at the relaxed cell 2 to 4% stiff on average (with
+  soft, the own DFPT at the relaxed cell 2 to 3% soft on average (with
   the B1g branch 20% low), the Materials Project 2% soft on average but
   with a larger scatter (rms 7.3%). The own DFPT at the
   measured cell is 2% soft on average with the smallest scatter (rms
@@ -426,7 +426,7 @@ measured cell is proposed:
   agree (+0.7 to -1.6%). S(298K), within 0.5%: proposed +0.2%, Materials
   Project +0.0%. The Materials Project is better here by up to 1% from 54
   to 115K, the one point against the proposed file.
-- Shared by all: 25 to 32% too much at 77K above 0.3 nm (incoherent
+- Shared by all: 18 to 33% too much at 77K from 0.3 to 1.5 nm (incoherent
   approximation, incoherent cross section of Mg or absorption), one uij
   shape at all temperatures, and no anharmonicity (523K).
 
@@ -587,11 +587,11 @@ the same points.
 ## Open issues
 
 - All candidates overestimate the 77K cross section of single crystals
-  above 0.3 nm by 25 to 32%. The incoherent elastic scattering of Mg
-  alone exceeds all the scattering measured, so the incoherent cross
-  section of Mg or the absorption cross sections are suspect, besides the
-  incoherent approximation of the coherent inelastic scattering. Another
-  VDOS cannot fix it.
+  from 0.3 to 1.5 nm (measured 18 to 33% below them). The incoherent
+  elastic scattering of Mg alone exceeds all the scattering measured, so
+  the incoherent cross section of Mg or the absorption cross sections are
+  suspect, besides the incoherent approximation of the coherent inelastic
+  scattering. Another VDOS cannot fix it.
 - The representations of the digitised dispersion are those of the
   symbols. 12 of 132 symbols are unclear (square or round), and the
   points of Kahn et al. (1968) are not told apart from the others.

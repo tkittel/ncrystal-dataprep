@@ -22,8 +22,8 @@ extra = true
 
 [[datafile]]
 file = "Si_sg227_mp.ncmat"
-label = "Materials Project mp-149 (PBE)"
-reason = "Phonon spectrum from the force constants of the Materials Project (PBE, pheasy, mp-149): its transverse acoustic branches are 10% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, and the heat capacity 40% above it at 30K."
+label = "Materials Project mp-149 (pheasy)"
+reason = "Phonon spectrum from the force constants of the Materials Project (pheasy, mp-149): its transverse acoustic branches are 10% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, and the heat capacity 40% above it at 30K."
 extra = true
 
 [[plot]]

@@ -24,7 +24,7 @@
 # Fetches the input files: the data file as it was, the CIF files of the
 # structure (COD 9008565, cited by the data file, and Materials Project
 # mp-149), the phonons of phonondb (mp-149, PBEsol) and the force constants
-# of the Materials Project (mp-149, PBE, pheasy), the heat capacity and
+# of the Materials Project (mp-149, pheasy), the heat capacity and
 # entropy of the NIST-JANAF tables, the total cross sections compared in
 # README.md from EXFOR, and tables of publications (transcribed as printed,
 # in CSV files).

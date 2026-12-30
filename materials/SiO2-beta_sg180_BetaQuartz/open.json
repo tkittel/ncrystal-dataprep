@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Beta-quartz: alpha-quartz phonondb curves (entropy within 0.4%, msd below the large anharmonic Ueq), old curves (entropy +8%, O msd 1.9x Ueq), or wait for MD?"
+  "SiO2-beta_sg180_BetaQuartz.ncmat: its VDOS curves (K. Ramic, OCLIMAX, from a phonondb calculation of beta-quartz with many unstable modes) are too soft: the NIST-JANAF entropy implies phonon energies 8% higher from 900 to 1300K, and their msd at 848K are 30% (Si) and 89% (O) above the Ueq of Kihara 1990 (single crystal X-ray). The phonondb curves of alpha-quartz (mp-7000, output/SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat) match the entropy within 0.4%, but give msd 25% (Si) and 38% (O) below the Ueq: no harmonic spectrum describes the large anharmonic motion of O. Take the alpha-quartz curves, keep the curves of NCrystal 4.4.6, or wait for molecular dynamics of beta-quartz?"
  ]
 }

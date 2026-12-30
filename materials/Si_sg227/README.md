@@ -29,7 +29,7 @@
 - **What changes with the proposal** (against NCrystal 4.4.6): at 293K the
   coherent elastic (Bragg) cross section rises by 6% at 1 Aa and 13% at
   0.5 Aa (smaller Debye-Waller damping), the inelastic
-  one falls by 8 to 15% from 0.5 to 6 Aa (incoherent approximation), at
+  one falls by 4 to 15% from 0.5 to 6 Aa (incoherent approximation), at
   20K by 4 to 33% (long wavelengths most). The comment of the msd plot
   gives the Bragg change against phonondb (6% at 1 Aa, 13% at 0.5 Aa).
 - **Single crystal cross sections**: in raw numbers the DFT curves are
@@ -66,13 +66,13 @@ quantified: see Dynamics.
 ## Sources
 
 - Structure: COD 9008565 (Wyckoff 1963, AMCSD 0011243), `input/`. mp-149
-  (PBE relaxed, a=5.4437 Aa, +0.24%) agrees.
+  (relaxed, a=5.4437 Aa, +0.24%) agrees.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - VDOS candidates: the curve of NCrystal 4.4.6 (`input/Si_sg227.ncmat`),
   phonondb mp-149 (PBEsol, 64-atom supercell, a=5.4346 Aa, CC-BY-4.0,
   https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac),
-  Materials Project mp-149 force constants (PBE, pheasy, 128 atoms), and
+  Materials Project mp-149 force constants (pheasy, 128 atoms), and
   the Born-von Karman model of C. Flensburg and R. F. Stewart, Phys. Rev. B
   60 (1999) 284, https://doi.org/10.1103/PhysRevB.60.284 (Table I).
 - Measurements: G. Nilsson and G. Nelin, Phys. Rev. B 6 (1972) 3777,
@@ -85,10 +85,10 @@ quantified: see Dynamics.
   Cryst. A46 (1990) 435) and Parker et al. (Phys. Rev. 155 (1967) 712) as
   quoted by Flensburg and Stewart, NIST-JANAF Si-001, and 13 EXFOR
   subentries of total cross sections.
-- Tables were transcribed for this review (`input/*.csv`, with headers
-  citing table and page). Values used here were checked against the page:
-  the Flubacher Appendix (138.00 K 2.603, 213.38 K 3.924, 12.649 K
-  0.004151), Nilsson Table I, Flensburg and Stewart Table I (which also
+- Tables were transcribed from the publications (`input/*.csv`, with
+  headers citing table and page). Values used here were checked against
+  the page: the Flubacher Appendix (138.00 K 2.603, 213.38 K 3.924, 12.649
+  K 0.004151), Nilsson Table I, Flensburg and Stewart Table I (which also
   reproduces their Tables II and III, see below).
 
 ## Structure
@@ -170,9 +170,10 @@ within 0.3% from 100 to 298K, and 0.8% low at 500K, 3.9% at 1000K
 
 The proposal is the only candidate which agrees with all measurements of
 the phonons near room temperature: dispersion, msd, heat capacity and
-entropy. The DFT calculations (PBEsol and PBE) all put the TA branches 9
-to 12% low. An own DFPT would be judged against the same measurements,
-which the fitted force constants already reproduce, so none was run.
+entropy. The DFT calculations of phonondb and the Materials Project put
+the TA branches 9 to 12% low. An own DFPT would be judged against the
+same measurements, which the fitted force constants already reproduce, so
+none was run.
 
 ## Validation
 

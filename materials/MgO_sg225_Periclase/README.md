@@ -38,9 +38,9 @@
   other candidates give nearly the same (Materials Project -6.1%,
   phonondb -4.5% at 0.5 nm and 293K). None of these measurements is in
   EXFOR. Thiyagarajan, Crawford and Mildner (J. Appl. Cryst. 31 (1998)
-  841) measured a single crystal filter at 77 and 300K (not held, asked
-  for in `papers_wanted`). Their fit at 77K, quoted by Barker et al.
-  (2008), is 7 to 17% above all candidates from 0.5 to 1.4 nm
+  841) measured a single crystal filter at 77 and 300K (not held, not
+  asked for: it would not decide). Their fit at 77K, quoted by Barker et
+  al. (2008), is 5 to 17% above all candidates from 0.5 to 1.4 nm
   (`xs_cold.svg`), where the candidates differ by 2% at most.
 - **Materials Project** (mp-1265, pheasy, with Born charges,
   `output/..._mp.ncmat`, extra file): Cv/Cp-1 +4.0% at 20K, +5.4% at 50K,
@@ -245,7 +245,7 @@ Sangster et al. (rms and largest deviation of 18 points):
 | shell A | +3.6% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | 0.80/+2.13 |
 | shell B | +4.3% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | 0.70/+1.44 |
 | shell C | +3.1% | -2.7% | -1.1% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | 0.51/+1.21 |
-| **shell D** | +4.3% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00381/0.00412 | -0.1% | 0.43/+0.93 |
+| **shell D** | +4.3% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00385/0.00416 | -0.1% | 0.43/+0.93 |
 | shell E | +3.9% | +2.5% | +1.9% | +0.1% | -1.1% | +2.2% | +0.4% | 0.00383/0.00413 | -0.1% | 0.41/+0.90 |
 | shell F | -0.7% | +0.5% | +0.4% | -0.7% | -1.5% | +0.5% | -0.6% | 0.00387/0.00395 | +4.5% | 0.34/+0.82 |
 | shell G | +0.5% | +1.4% | +1.2% | -0.3% | -1.3% | +1.3% | -0.1% | 0.00389/0.00397 | +1.7% | 0.31/+0.66 |
@@ -307,7 +307,7 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   treats it as incoherent. That error is not known and could exceed the
   1.7% spread between the candidates. A measurement below the cut-off
   would test the approximation rather than the VDOS. The fit of
-  Thiyagarajan et al. at 77K is 7 to 17% above all candidates, which
+  Thiyagarajan et al. at 77K is 5 to 17% above all candidates, which
   differ by 2% at most there (see Sources).
 - msd: all candidates are within 2 to 9% of the measured mean, which is
   about the spread of the measurements (thermal diffuse scattering,

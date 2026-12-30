@@ -176,7 +176,7 @@ def export_dispersion():
               f'https://mdr.nims.go.jp/datasets/{P.phonondb_uuid}' ),
             ( 'mp', 'materialsproject_mp149_si', MPREF,
               'Phonon branches of silicon calculated with phonopy from the'
-              ' force constants of the Materials Project (PBE, pheasy), entry'
+              ' force constants of the Materials Project (pheasy), entry'
               ' mp-149, https://www.materialsproject.org/materials/mp-149,'
               f' the same calculation as the phonon spectrum of {P.fn_mp}',
               'CC-BY-4.0',
@@ -233,9 +233,9 @@ extra = true
 
 [[datafile]]
 file = "{P.fn_mp}"
-label = "Materials Project mp-149 (PBE)"
+label = "Materials Project mp-149 (pheasy)"
 reason = "Phonon spectrum from the force constants of the Materials Project \
-(PBE, pheasy, mp-149): its transverse acoustic branches are {q['mp']['ta']}% \
+(pheasy, mp-149): its transverse acoustic branches are {q['mp']['ta']}% \
 below the measured ones (rms), so the mean squared displacement at 293K is \
 {q['mp']['dmsd']}% above the measured one, and the heat capacity \
 {q['mp']['cv30']}% above it at 30K."

@@ -9,6 +9,7 @@ It fits the measured dispersion within 3.6% (rms), with the LO-TO
 splitting, and the entropy at 298K within 0.2%. Its heat capacity is 3 to
 5% above the measured one from 54 to 115K. At room temperature the single
 crystal cross section for cold neutrons is within 5% of monochromatic data
-and up to 7% below time of flight data. At 77K it is 25 to 32% too high
-above 0.3nm, more than the incoherent approximation can explain: the
-incoherent cross section of Mg or the absorption may be too high.
+and up to 7% below time of flight data. At 77K the measured cross
+section from 0.3 to 1.5nm is 18 to 32% below it, more than the incoherent
+approximation can explain: the incoherent cross section of Mg or the
+absorption may be too high.

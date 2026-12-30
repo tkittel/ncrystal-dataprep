@@ -163,7 +163,7 @@ Project from 2 to 6 meV (1.8 to 2.0 times without the Born charges):
 ![VDOS over E^2](results/plots/vdos_low.svg)
 
 Below 6 meV lies 6 to 22% of the 1/E^2 weight of the Materials Project
-curves (5 to 19% without the Born charges) and 11 to 38% of that of
+curves (5 to 19% without the Born charges) and 10 to 34% of that of
 phonondb. Without measured elastic
 constants or a measured phonon spectrum, the Materials Project calculation
 is the numerically sound one. A cross-check with Euphonic was not made (not

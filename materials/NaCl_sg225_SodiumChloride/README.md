@@ -163,7 +163,7 @@ Four candidates:
 - the curves of the file (phonondb of 2018 without Born charges, processed
   by K. Ramic with OCLIMAX, grids from 6.10 meV (Cl) and 6.40 meV (Na) to
   29.1 meV),
-- the current phonondb entry, analysed with phonopy
+- the phonondb entry mp-22862 in the NIMS repository, analysed with phonopy
   (`scripts/phonons.py`, Born charges included, 49^3 mesh for the msd,
   117^3 for the DOS, no imaginary modes, also without Born charges for
   comparison): Z* = 1.089, eps_inf = 2.565 (measured 2.35 at 2 K), TO 5.053

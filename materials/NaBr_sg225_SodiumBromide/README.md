@@ -124,7 +124,7 @@ Four candidates:
 
 - the curves of the file (phonondb of 2018 without Born charges, processed
   by K. Ramic with OCLIMAX, grid from 4.25 to 25.25 meV),
-- the current phonondb entry, analysed with phonopy
+- the phonondb entry mp-22916 in the NIMS repository, analysed with phonopy
   (`scripts/phonons.py`, Born charges included, no imaginary modes, also
   without Born charges for comparison),
 - the force constants of the Materials Project (mp-22916, pheasy, with

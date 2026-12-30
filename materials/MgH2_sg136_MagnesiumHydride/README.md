@@ -166,8 +166,7 @@ phonondb mp-23710 (PBEsol, Born charges, no imaginary modes) and the
 Materials Project force constants of mp-23710 (pheasy, with the Born
 charges and dielectric tensor of the same calculation, no imaginary
 modes, against 4 small imaginary modes without the Born charges, lowest
--0.23 THz). No own calculation: DFT is not allowed on this
-machine for this review.
+-0.23 THz). No own calculation was made.
 
 | | msd H at 293K [Aa^2] | msd Mg | mean energy H [meV] | mean energy Mg |
 | --- | --- | --- | --- | --- |

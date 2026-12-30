@@ -145,7 +145,7 @@ src_dft = {
     ' https://mdr.nims.go.jp/datasets/634c64a4-2849-47ae-9011-f53d1cf6bcac,'
     ' described in A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,'
     ' https://doi.org/10.1016/j.scriptamat.2015.07.021)',
-    'mp' : 'the Materials Project (PBE, pheasy, entry mp-149,'
+    'mp' : 'the Materials Project (pheasy, entry mp-149,'
     ' https://www.materialsproject.org/materials/mp-149)' }
 
 def table( name ):
