@@ -46,6 +46,30 @@ the file is, and by the effect of anisotropic `uij`):
   uij and header, phonondb VDOS proposed, questions in its `open.json`)
   are done, with validation plots of the new kinds of ncrystal-datalib,
   and wait for the maintainer. Pyrolytic graphite is next.
+- Materials Project phonons now use their Born charges (the
+  non-analytic term), in all 41 materials with such candidates. The
+  choice of data file holds everywhere, but these are now close calls:
+  - NaCl: the Materials Project fits the dispersion and the heat
+    capacity at low temperature better, the room temperature msd and
+    entropy worse.
+  - BaF2: the Materials Project fits the sound velocities, the msd of
+    Cooper and S(298K) better, the msd of Butt and S(100K) worse.
+  - GaN: the Materials Project fits the LO modes (-3 against -5%), the
+    dispersion of Ruf (2.5 against 3.1% rms), the entropy and the msd
+    better, the sound velocities (to -12.5%) and the Debye temperature
+    at 0K worse.
+  - Al4C3: the Materials Project fits the heat capacity better (+4.9
+    against +9.6% at 30K).
+  - CeO2: the Materials Project fits the T^3 law better (+0.8 against
+    -5.8%).
+  - Al2O3: the dispersion of the Materials Project now matches phonondb
+    (LO at Gamma within 0.07 THz), its sound velocities are worse.
+  - Th3N4: the two candidates are about equal.
+  - ThO2: mixed.
+- The Materials Project recalculated aragonite: it is now unstable along
+  a* and b* (to -1.9 THz), and the uij shapes of the data file changed
+  (anisotropy of Ca 0.20 against 0.29). Using phonondb for the shapes is
+  an option. The recalculated MgF2 has imaginary modes too.
 - Publications obtained by the maintainer in December 2026 are now in the
   READMEs, plots and files of the materials concerned (not signed off).
   To report to the maintainer one material at a time, once all its papers
