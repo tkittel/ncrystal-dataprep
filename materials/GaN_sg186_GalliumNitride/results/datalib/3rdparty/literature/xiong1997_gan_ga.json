@@ -7,7 +7,7 @@
   "year": 1997,
   "doi": "10.1063/1.366038"
  },
- "origin": "Debye-Waller factor Beq = (2 B11 + B33)/3 of Ga in GaN from B11 = 0.28 and B33 = 0.26 Aa^2 of the abstract of the publication, from a least-squares refinement of 42 independent X-ray diffraction peaks of a GaN film grown on sapphire, corrected for first-order thermal diffuse scattering. The temperature is not stated in the abstract, taken as room temperature (293 K).",
+ "origin": "Debye-Waller factor Beq = (2 B11 + B33)/3 of Ga in GaN from B11 = 0.28 and B33 = 0.26 Aa^2 of Table I of the publication (B = 8 pi^2 U), from a least-squares refinement of 42 independent X-ray diffraction peaks of a strained 2.5 um GaN film grown on (110) sapphire, corrected for first-order thermal diffuse scattering, with extinction and multiple scattering neglected. The B values are given to 0.01 Aa^2 without uncertainties. The temperature is not stated in the publication, taken as room temperature (293 K).",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [

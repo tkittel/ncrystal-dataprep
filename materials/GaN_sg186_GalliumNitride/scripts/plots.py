@@ -63,10 +63,13 @@ OLD = compare.old( 'phonondb 2015 + OCLIMAX (Ramic)' )
 PROP = compare.proposed( 'phonondb mp-804 (PBEsol, with LO-TO)' )
 ALT = compare.candidate( 'Materials Project mp-804 (pheasy)' )
 
-# Displacements of Ga and N of a GaN film from X-ray diffraction (42
-# independent peaks), corrected for first-order thermal diffuse scattering,
-# Xiong and Moss 1997 (J. Appl. Phys. 82, 2308), abstract: B11 and B33
-# (Aa^2).
+# Displacements of Ga and N of a strained 2.5 um GaN film on sapphire from
+# X-ray diffraction (42 independent peaks), corrected for first-order
+# thermal diffuse scattering, extinction and multiple scattering neglected,
+# Xiong and Moss 1997 (J. Appl. Phys. 82, 2308), Table I: B11 and B33
+# (Aa^2), with T = exp[-(B11 (h^2+hk+k^2)/(3a^2) + B33 l^2/(4c^2))], so
+# B = 8 pi^2 U. Given to 0.01 Aa^2 without uncertainties, temperature not
+# stated.
 xiong = { 'Ga' : ( 0.28, 0.26 ), 'N' : ( 0.38, 0.26 ) }
 
 def value( text ):
@@ -605,10 +608,12 @@ def validation():
             f' {sch["U11"][0]:.4f} and U33 {sch["U33"][0]:.4f} Aa^2 (their'
             ' isotropic refinement, with a higher R value, gives U ='
             f' {sch["U"][0]:.4f} Aa^2). Xiong and'
-            ' Moss 1997 (X-ray diffraction on a film, corrected for thermal'
-            ' diffuse scattering, temperature not given in the abstract, taken'
-            f' as {ROOM:g} K) give'
-            f' B11 {xiong[el][0]} and B33 {xiong[el][1]} Aa^2, so Beq/(8 pi^2)'
+            ' Moss 1997 (X-ray diffraction on a strained film on sapphire,'
+            ' corrected for first-order thermal diffuse scattering,'
+            ' extinction neglected, temperature not stated in the publication,'
+            f' taken as {ROOM:g} K, Table I of the publication) give'
+            f' B11 {xiong[el][0]} and B33 {xiong[el][1]} Aa^2 (B = 8 pi^2 U,'
+            ' given to 0.01 Aa^2 without uncertainties), so Beq/(8 pi^2)'
             f' = {x[el]:.5f} Aa^2. At {ROOM:g} K the data file gives'
             f' {m["p"][el]:.5f} Aa^2 ({rel( m["p"][el], sv )} from Schulz and'
             f' Thiemann, {rel( m["p"][el], x[el] )} from Xiong and Moss). In'
@@ -770,11 +775,13 @@ def datalib():
         compare.export_literature(
             f'xiong1997_gan_{el.lower()}', xref, 'Debye-Waller factor Beq ='
             f' (2 B11 + B33)/3 of {el} in GaN from B11 = {b11} and B33 ='
-            f' {b33} Aa^2 of the abstract of the publication, from a'
-            ' least-squares refinement of 42 independent X-ray diffraction'
-            ' peaks of a GaN film grown on sapphire, corrected for'
-            ' first-order thermal diffuse scattering. The temperature is not'
-            ' stated in the abstract,'
+            f' {b33} Aa^2 of Table I of the publication (B = 8 pi^2 U), from'
+            ' a least-squares refinement of 42 independent X-ray diffraction'
+            ' peaks of a strained 2.5 um GaN film grown on (110) sapphire,'
+            ' corrected for first-order thermal diffuse scattering, with'
+            ' extinction and multiple scattering neglected. The B values are'
+            ' given to 0.01 Aa^2 without uncertainties. The temperature is'
+            ' not stated in the publication,'
             f' taken as room temperature ({ROOM:g} K).', 'debye_waller_b',
             [ { 'temperatures_K' : [ ROOM ],
                 'b_AA2' : [ round( ueq( b11, b33 ), 4 ) ] } ] )

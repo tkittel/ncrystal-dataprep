@@ -94,11 +94,17 @@ Theory Comput. 16 (2020) 5212).
   of the data), Sedmidubsky et al. 2009 Table 1 (S(298.15K) from
   calorimetry from 2 to 320K, no uncertainty printed, Cp accuracy claimed
   not to exceed 3%). Checked against independent transcriptions.
-- Xiong and Moss 1997, abstract: B11 and B33 of Ga and N of a GaN film
-  on sapphire, refined from 42 X-ray peaks corrected for first-order
-  thermal diffuse scattering (typed into `scripts/plots.py`). The
-  temperature and the uncertainties are not given in the abstract (taken
-  as 293K). Their film has u=0.3730, which they attribute to strain.
+- Xiong and Moss 1997, Table I: B11 and B33 of Ga and N of a strained
+  2.5 um GaN film on (110) sapphire, refined from 42 X-ray peaks (Mo or
+  Cu K-alpha1) corrected for first-order thermal diffuse scattering, with
+  extinction and multiple scattering neglected (typed into
+  `scripts/plots.py`). Their temperature factor is
+  exp[-(B11 (h^2+hk+k^2)/(3a^2) + B33 l^2/(4c^2))], so B = 8 pi^2 U.
+  The B values are given to 0.01 Aa^2 without uncertainties, and the
+  temperature is not stated in the publication (taken as 293K). Their
+  film has a=3.192, c=5.192 Aa, stacking fault probabilities of 0.2% and
+  u=0.3730, against 0.377 in the single crystal, which they attribute
+  most probably to strain.
 - Kremer et al. 2005 (text): the measured maximum of Cp/T^3 lies 1.5K
   above that of their calculation at about 40K. Their heat capacities,
   those of Danilchenko et al. 2006 and Sedmidubsky et al. 2009 below 300K
@@ -131,7 +137,9 @@ Project the anisotropy of Ga is 0.055 (U33/U11 1.06), just above
 `matutils.ANISO_THRESHOLD`, its alternative file keeps the structure of
 the data file without uij. The measured U33/U11 are 0.52 (Ga) and 0.34 (N)
 in Schulz and Thiemann (no correction for thermal diffuse scattering,
-mu=305/cm), 0.93 and 0.68 in the TDS-corrected B of Xiong and Moss.
+mu=305/cm), 0.93 and 0.68 in the TDS-corrected B of Xiong and Moss, who
+note that their anisotropy is smaller than that of Schulz and Thiemann
+and find Ga almost isotropic.
 
 | Candidate | msd 293K Ga, N [Aa^2] | S(298.15K) [J/(K mol GaN)] | Cv/T^3 max | Debye T (T->0) |
 | --- | --- | --- | --- | --- |
@@ -197,10 +205,13 @@ tabulated heat capacities).
 ## Open issues
 
 - The proposal (u fix applied, phonondb VDOS proposed): see `open.json`.
-- The displacements of N: the calculations are 7-8% below Xiong and Moss
-  and the strong anisotropy of both X-ray studies is not in any
-  calculation. The full paper of Xiong and Moss (temperature,
-  uncertainties) would settle how much weight the N value deserves.
+- The displacements of N: the calculations are 7-8% below Xiong and Moss,
+  and the anisotropy of N in both X-ray studies (and of Ga in Schulz and
+  Thiemann) is not in any calculation. Xiong and Moss give neither the
+  temperature nor uncertainties, so the -7.6% of the proposed file for N
+  remains unresolved. N contributes little to the X-ray structure factors
+  next to Ga, so its B is the less certain of the two, and the film is
+  strained.
 - Measured heat capacities below 300K exist in figures only (Kremer et
   al. 2005, vector graphics). An exact extraction of their Fig. 4 would
   allow a heat capacity plot.
