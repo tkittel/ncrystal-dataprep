@@ -144,8 +144,8 @@ Triage (`triage.json`) and this review:
 
 ![Structures](results/plots/structures.svg)
 
-The COD entries give the same Bragg cross sections within 1.0% (0.75% for
-Chiotti and White, 1.03% for Hund and Duerrwaechter, from their smaller
+The COD entries give the same Bragg cross sections within 1.0% (0.66% for
+Chiotti and White, 0.94% for Hund and Duerrwaechter, from their smaller
 cells). Both sites are cubic (Th m-3m, O -43m), so the displacements are
 isotropic and the file has no uij.
 

@@ -4,7 +4,7 @@
 
 - **Structure unchanged** (Meagher and Lager 1979, COD 9004141, X-ray
   single crystal at 25C: a=4.593, c=2.959 Aa, O at x,x,0 with x=0.3051),
-  now written with the representative O position of the CIF file.
+  written with the representative O position of the CIF file.
 - **uij added** for both sites (Ti anisotropy 0.46, O 0.90), shapes at
   293K from the own DFPT calculation (LDA, the one behind the proposed
   VDOS curves, see Own calculation). Bragg cross sections change by 0.35%
@@ -27,8 +27,8 @@
   2.5 to 4% above the value expected from the measured Cp from 80 to
   300K, energies at the zone centre of the Raman-active modes within 6%.
   Its weak point: msd of Ti 0.0073 Aa^2, 20% above Howard et al. and
-  Swope et al. at room temperature and up to 31% above Seki et al. at
-  1280K, as its transverse acoustic (TA) energies are 10 to 23% below
+  Swope et al. at room temperature and up to 31% above Seki et al. from
+  520 to 1280K, as its transverse acoustic (TA) energies are 10 to 23% below
   those measured at 300K (anharmonic modes, see Dynamics).
 - **Other candidates** (`output/`): phonondb with the TA energies scaled
   up by 1.50 (`TiO2_sg136_Rutile_tascaled.ncmat`: fits the Ti msd and the
@@ -273,7 +273,7 @@ Proposed: the own DFPT. It has no fit to any measurement, is the closest
 candidate for the Bragg intensities and the sound velocities, within the
 measurements for the msd of O, and within 4% of the expected Cv from 80
 to 300K (the x1.5 file within 6%). Its cost: the msd of Ti 20% high at
-room temperature (and up to 31% at 1280K), the TA energies 10 to 23% low
+room temperature (and up to 31% from 520 to 1280K), the TA energies 10 to 23% low
 at 300K, and the first peak of the neutron-weighted DOS 2 meV below the
 measured one (Validation). The x1.5 file fits the Ti msd and the
 entropy, but by an adjustment of one factor and one taper, at the cost
@@ -296,8 +296,8 @@ depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
 
 The old curves (phonondb 2018 and OCLIMAX) start at 4.5 meV, below which
 NCrystal extrapolates them as E^2 with a high density, and their Ti
-modes are softer than those of the current phonondb. The current
-phonondb curves are better, but still too soft: their TA modes are 1.46
+modes are softer than those of the phonondb entry in the NIMS
+repository. The curves of that entry are better, but still too soft: their TA modes are 1.46
 (Z) to 1.55 (X) times below those measured at 300K, and so are the lowest
 optical modes at Gamma, except B1g (Traylor et al., Table V). The DFPT
 is closer, but its polar modes A2u (TO) and Eu (TO) are still 25 and 30%
@@ -500,7 +500,7 @@ of their Fig. 2(b):
 
 | | first peak [meV] | peaks 2, 3, 4 [meV] |
 | --- | --- | --- |
-| measured, Ei=75meV / 30meV | 14.2 / 13.3 (flat top 13-14) | 26.6, 37, 50 |
+| measured, Ei=75meV / 30meV | 14.1 / 14.0 (flat top 13-14) | 26.6, 37, 50 |
 | old file | 9.2 | 24.5, 35.5, 46.5 |
 | phonondb, MP (unscaled) | 10.4, 9.9 | about the same as the old file |
 | proposed (own DFPT) | 12.0 / 12.1 | 25.1, 35.8, 48.4 |

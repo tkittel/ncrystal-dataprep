@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Anatase: phonondb VDOS (msd Ti 0.0055, O 0.0075 against Ueq 0.0058, 0.0072, entropy within 3.4%)? Old curves too soft (+3 to +7% by entropy)."
+  "TiO2_sg141_Anatase.ncmat: replace its VDOS curves (made with OCLIMAX from the phonondb files of 2018, msd at 293K Ti 0.0064 and O 0.0080 Aa^2, the NIST-JANAF entropy implies phonon energies 3.0 to 6.8% higher from 100 to 1000K) by those computed with phonopy from phonondb mp-390 (PBEsol, NIMS repository), with the same structure and uij (output/TiO2_sg141_Anatase_phonondb.ncmat)? These give msd at 293K Ti 0.0055 and O 0.0075 Aa^2, against Ueq 0.0058 and 0.0072 Aa^2 from neutron powder diffraction at room temperature (Howard et al. 1991), and phonon energies 0.9 to 3.4% higher are implied by the entropy from 100 to 1000K. No measured phonon dispersion or spectrum of anatase is at hand."
  ]
 }

@@ -334,12 +334,21 @@ data). Extra data files: the phonondb and Materials Project curves.
   10.1111/j.1151-2916.2001.tb00808.x.
 - F. Frey, H. Boysen and T. Vogt, Acta Cryst. B46 (1990) 724, doi
   10.1107/S0108768190007509.
-- B. Bondars, F. Frey and G. Heidemane, J. Mater. Sci. 30 (1995) 1621.
+- B. Bondars, G. Heidemane, J. Grabis, K. Laschke, H. Boysen, J. Schneider
+  and F. Frey, J. Mater. Sci. 30 (1995) 1621, doi 10.1007/BF00375275.
 - C. J. Howard, R. J. Hill and B. E. Reichert, Acta Cryst. B44 (1988)
   116, doi 10.1107/S0108768187010279.
 - A. Kuwabara, T. Tohei, T. Yamamoto and I. Tanaka, Phys. Rev. B 71
   (2005) 064301, doi 10.1103/PhysRevB.71.064301.
-- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 301 (1981) 215.
+- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 301 (1981) 215, doi
+  10.1007/BF01416296.
+- C. Pecharroman, M. Ocana and C. J. Serna, J. Appl. Phys. 80 (1996) 3479,
+  doi 10.1063/1.363218 (as quoted by Kuwabara et al. 2005).
+- T. Merle, R. Guinebretiere, A. Mirgorodsky and P. Quintard, Phys. Rev. B
+  65 (2002) 144302, doi 10.1103/PhysRevB.65.144302 (as quoted by Kuwabara
+  et al. 2005).
+- P. Bouvier and G. Lucazeau, J. Phys. Chem. Solids 61 (2000) 569, doi
+  10.1016/S0022-3697(99)00242-5 (as quoted by Kuwabara et al. 2005).
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
   5212, doi 10.1021/acs.jctc.0c00569.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5, doi
@@ -347,4 +356,4 @@ data). Extra data files: the phonondb and Materials Project curves.
 - A. Togo, J. Phys. Soc. Jpn. 92 (2023) 012001, doi
   10.7566/JPSJ.92.012001.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
-  Ref. Data Monograph 9 (1998), table O-052.
+  Ref. Data Monograph 9 (1998), table O-052, doi 10.18434/T42S31.

@@ -52,7 +52,7 @@ The triage findings were checked:
   beta crystals. The 773 to 1180K of the header has no source: 1179K is the
   sublimation point of NIST-JANAF F-144 (of beta).
 - Header: the tool name, the short reference, the dead address
-  http://phonondb.mtl.kyoto-u.ac.jp/... (now
+  http://phonondb.mtl.kyoto-u.ac.jp/... (the entry is at
   https://mdr.nims.go.jp/datasets/a65b2458-7a6a-4922-8c8d-dcba2bc3e376) and
   the OCLIMAX authors (Kolesnikov is not one) are fixed.
 - VDOS: from phonondb mp-561384 (2018) with OCLIMAX. The phonondb

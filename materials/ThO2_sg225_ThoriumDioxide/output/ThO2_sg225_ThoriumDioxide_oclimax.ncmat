@@ -22,7 +22,7 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-643
 #
 # The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-# with OCLIMAX [8] from the phonopy [2] files of phonondb [3]. They start at
+# with OCLIMAX [7] from the phonopy [2] files of phonondb [3]. They start at
 # 9.5meV (Th) and 10.5meV (O), and NCrystal extends them below as E^2. Their
 # harmonic heat capacity is +16.1%, +5.8% and +2.6% from the one measured [4]
 # at 19.14, 50.49 and 99.61K. Their mean squared displacements at 293K are Th
@@ -34,7 +34,7 @@ NCMAT v8
 #
 # NCrystal uses the bound coherent scattering length of Th measured with
 # slow neutrons (10.31fm). The total cross section of Th measured at 1.26eV
-# [7] is 6% below that of NCrystal for a free Th atom, so the total cross
+# [6] is 6% below that of NCrystal for a free Th atom, so the total cross
 # section of ThO2 is overestimated at epithermal energies.
 #
 # References:
@@ -58,10 +58,10 @@ NCMAT v8
 #       thorium dioxide between room temperature and 1100 C", Proceedings of
 #       the Royal Society A 274 (1963) 134,
 #       https://doi.org/10.1098/rspa.1963.0118
-#  [7]: Waschkowski, W., Knopf, K. and Koester, L., "Streuung langsamer
+#  [6]: Waschkowski, W., Knopf, K. and Koester, L., "Streuung langsamer
 #       Neutronen an Thorium", Zeitschrift fuer Naturforschung A 44 (1989)
 #       173, https://doi.org/10.1515/zna-1989-0302
-#  [8]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#  [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569

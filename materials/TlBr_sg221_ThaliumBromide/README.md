@@ -65,7 +65,7 @@ phrase with the melting point (733K), the conversion tool named, OCLIMAX
 reference with a third author (Kolesnikov) whom the publication
 (https://doi.org/10.1021/acs.jctc.0c00569) does not list, dead phonondb
 address (http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d022/mp-22875.html,
-now https://mdr.nims.go.jp/datasets/29e3dea4-3723-4f61-9766-e35b685378bd),
+the entry is at https://mdr.nims.go.jp/datasets/29e3dea4-3723-4f61-9766-e35b685378bd),
 no DOIs, line 28 with 81 characters, COD 9008793 not listed. None of these
 is an error of the data, so the header is not changed on its own: all are
 fixed in the proposed file.
@@ -140,7 +140,7 @@ Below the first grid point of the file (0.70 meV) lies 9% (Tl) and 12%
 (Br) of its msd at 293K, and below 1 meV 13% and 17% (proposed file: grid
 from 0.50 meV, 2.3% and 3.3% below it, 4.7% and 6.5% below 1 meV). The
 E^2 extension of the file corresponds to a Debye temperature of 84 K
-(shell model 127 K, phonondb 129 K):
+(shell model 127 K, phonondb 131 K):
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -191,7 +191,7 @@ to 2 theta=140 degrees (Cu K-alpha, neutral atom form factors):
 | measured | | | 2.718(90) |
 | file | 3.682 | 2.439 | 3.920 |
 | shell model | 2.924 | 1.970 | 3.073 |
-| phonondb | 3.268 | 2.087 | 3.484 |
+| phonondb | 3.266 | 2.085 | 3.482 |
 | Materials Project | 3.469 | 2.182 | 3.722 |
 
 All candidates are above it, the shell model by 13%. X-ray B of strongly
@@ -215,8 +215,8 @@ the scaled shell model the curves differ by:
 Bragg intensities of the proposed file against the file at 0.6, 0.8, 1,
 1.5, 2 and 4 Aa: +26.8%, +26.6%, +25.9%, +20.3%, +14.3% and +4.2% at
 293.15K, +22.4%, +18.0%, +13.5%, +7.2%, +4.3% and +1.1% at 77K. phonondb
-is 8.7% below the proposed file below d=1 Aa at 293.15K. Total cross
-sections differ by at most 0.78% (proposed) and 0.46% (phonondb) at
+is 8.4 to 8.6% below the proposed file below d=1 Aa at 293.15K. Total cross
+sections differ by at most 0.78% (proposed) and 0.47% (phonondb) at
 293.15K from 0.3 to 10 Aa.
 
 ### Decision

@@ -84,7 +84,7 @@ Header:
 - The structure reference has no journal or DOI (Acta Cryst. B 27,
   243-244, https://doi.org/10.1107/S0567740871001973).
 - The phonondb address (`phonondb.mtl.kyoto-u.ac.jp`) is dead: the entry
-  is now in the NIMS Materials Data Repository
+  is in the NIMS Materials Data Repository
   (https://mdr.nims.go.jp/datasets/dadeedff-7e62-47ef-b592-8fb73e4ab494).
 - The OCLIMAX paper has two authors, Cheng and Ramirez-Cuesta (not
   Kolesnikov), https://doi.org/10.1021/acs.jctc.0c00569.

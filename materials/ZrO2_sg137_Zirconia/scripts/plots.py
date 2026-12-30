@@ -747,7 +747,7 @@ def export_data():
     compare.export_literature(
         'kuwabara2005_zro2_ir', refs['kuwabara2005'], 'TO and LO'
         ' frequencies from infrared spectra' + origin.format(
-            'II', 'Pecharroman et al., J. Appl. Phys. 80 (1996) 15' ),
+            'II', 'Pecharroman et al., J. Appl. Phys. 80 (1996) 3479' ),
         'dispersion', series )
     along = ( ', along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-M) and (0,0,xi)'
               ' (Gamma-Z) in reciprocal lattice units of the tetragonal cell,'

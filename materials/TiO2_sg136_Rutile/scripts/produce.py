@@ -75,9 +75,17 @@ UIJ
 
 uij_phonondb = """\
 The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in phonondb
+[2]. Only the shapes are used, the magnitudes of the displacements follow
+from the VDOS curves."""
+
+uij_phonondb_md = """\
+The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-2657 in the
-current version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves."""
+phonondb of A. Togo:
+   https://mdr.nims.go.jp/datasets/52c93f4e-c19d-4dec-8d63-616f19207388
+Only the shapes are used, the magnitudes of the displacements follow from
+the VDOS curves."""
 
 uij_dfpt_old = """\
 The shapes of the anisotropic displacements (uij) were calculated with
@@ -317,7 +325,7 @@ def write_md():
     comp = with_curves( composer( text( dyn_md.format(
         nsnap = r['md']['snapshots'], ps = r['md']['production_ps'],
         nat = r['md']['atoms'], model = d['models'][r['model']]['name'],
-        mti = m['Ti'], mo = m['O'] ) ) ), c )
+        mti = m['Ti'], mo = m['O'] ), uij_phonondb_md ) ), c )
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_md300K.ncmat' ),
                           where = 'output' )
 

@@ -10,4 +10,5 @@ temperature, the displacements of O are within the spread of these, the sound ve
 modes 15 and 29% faster), and the heat capacity is 2.5 to 4% high from 80
 to 300K. The transverse acoustic modes are strongly anharmonic, and 10 to
 23% too soft in the calculation at 300K: the displacements of Ti are 20%
-too large at room temperature, and up to 31% at 1280K.
+too large at room temperature, and up to 31% from 520 to
+1280K.

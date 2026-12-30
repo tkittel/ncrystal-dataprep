@@ -279,16 +279,20 @@ def text( key, curves ):
         dx, dl = ( pct( min( y[-1] for y in b[d]['branches'] )
                         / min( y[-1] for y in sm[d]['branches'] ) - 1 )
                    for d in ( 'Gamma-X', 'Gamma-L' ) )
-    return ( top + fill( TEXTS[key].format(
+    s = ( top + fill( TEXTS[key].format(
         mth = m['Th'], mo = m['O'], wth = f'{w["Th"][0]:.4f}',
         wo = f'{w["O"][0]:.4f}', cell = cell, dx = dx, dl = dl,
         **{ k : v for k, v in r.items() if k.startswith( 't' ) },
         **{ k : pct( v ) for k, v in r.items() if k.startswith( 'cv' ) } ) )
-             + refs.format( oclimax = ref_oclimax if key == 'oclimax' else '',
-                            wa = waschkowski(),
-                            clausen = '' if key == 'oclimax' else ref_clausen,
-                            phonondb = ref_2018 if key == 'oclimax' else
-                            ref_mp if key == 'mp' else ref_phonondb ) )
+          + refs.format( oclimax = ref_oclimax if key == 'oclimax' else '',
+                         wa = waschkowski(),
+                         clausen = '' if key == 'oclimax' else ref_clausen,
+                         phonondb = ref_2018 if key == 'oclimax' else
+                         ref_mp if key == 'mp' else ref_phonondb ) )
+    # The header alone does not cite the shell model [6]: number its
+    # references without a gap.
+    return s.replace( '[7]', '[6]' ).replace( '[8]', '[7]' ) \
+        if key == 'oclimax' else s
 
 def composer( text ):
     cell = { 'a' : a, 'b' : a, 'c' : a, 'alpha' : 90, 'beta' : 90,

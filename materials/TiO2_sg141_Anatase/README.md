@@ -20,8 +20,8 @@
   0.0072 (Howard 1991), and the JANAF entropy implies phonon energies
   3-7% higher from 100 to 1000K.
 - **Proposed** (`output/TiO2_sg141_Anatase_phonondb.ncmat`, a decision
-  for the maintainer): the curves of the current phonondb (PBEsol), with the same
-  structure and uij. msd Ti 0.0055, O 0.0075 Aa^2. Entropy within 0.9-3.4%
+  for the maintainer): the curves of phonondb mp-390 (PBEsol, NIMS
+  repository) computed with phonopy, with the same structure and uij. msd Ti 0.0055, O 0.0075 Aa^2. Entropy within 0.9-3.4%
   in phonon energy (100-1000K).
 
 ## Review of the existing file
@@ -90,8 +90,8 @@ phonopy at 293K, against Howard 1991 (relabelled):
 | Ti (4a, -4m2) | 0.00535 0.00535 0.00599 | 0.0052 0.0052 0.0070 | 0.12 |
 | O (8e, 2mm.) | 0.01258 0.00399 0.00616 | 0.0117 0.0027 0.0072 | 1.13 |
 
-`compare.check_uij` (d>0.5 Aa, 1054 hkl) agrees to 1e-12. With U11 and
-U22 of O swapped the deviation is 25.
+`compare.check_uij` (d>0.5 Aa, 970 hkl) agrees to 4e-14. With U11 and
+U22 of O swapped the deviation is 8.3.
 
 ## Dynamics
 
@@ -110,8 +110,8 @@ U22 of O swapped the deviation is 25.
 ![msd](results/plots/msd.svg)
 
 The old curves (phonondb of 2018 and OCLIMAX) start at 9.7 meV (Ti) and
-12.7 meV (O), below which NCrystal extrapolates them as E^2. The current
-phonondb curves (and the MP curves, almost identical) are stiffer at low
+12.7 meV (O), below which NCrystal extrapolates them as E^2. The curves of the
+phonondb entry in the NIMS repository (and the MP curves, almost identical) are stiffer at low
 energies, and agree better with the Ueq of Howard and the JANAF entropy,
 but are still a little soft (3.4% at 298K). Unlike rutile there are no
 measured dispersion curves at hand to justify a scaling, so the proposal

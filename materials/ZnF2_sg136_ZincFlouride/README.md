@@ -179,7 +179,7 @@ differs by 3.1%, from its softer VDOS (msd 15% (F) and 18% (Zn) higher at
 All agree on the order of the axes: F moves most along [1-10], normal to the
 Zn-F bond in the (001) plane, the displacement of the B1g mode. The phonondb
 shapes are more anisotropic than measured (F 1.08 against 0.84, Materials
-Project 1.14), as for MgF2, and its B1g mode is 17% below the Raman
+Project 1.11), as for MgF2, and its B1g mode is 17% below the Raman
 frequency, which makes the [1-10] motion of F too large. The scaling of the
 energies (below) hardly changes the shapes. So the proposed file takes the
 measured shapes of O'Toole and Streltsov, the best refinement (all
@@ -247,7 +247,7 @@ VDOS of phonondb per principal axis of each site (in
 | S(298.16 K), J/(K mol ZnF2) | 77.09 (+4.6%) | 76.19 (+3.4%) | 73.04 (-0.9%) | 75.83 (+2.9%) | 73.68(13) |
 | msd Zn at 293 K, Aa^2 | 0.00808 (-7.8%) | 0.00778 (-11.2%) | 0.00682 (-22.2%) | 0.00729 (-16.8%) | Ueq 0.00876(5), X-ray |
 | msd F at 293 K, Aa^2 | 0.01251 (+1.7%) | 0.01217 (-1.1%) | 0.01085 (-11.9%) | 0.01181 (-4.1%) | Ueq 0.01231(12), X-ray |
-| msd Zn at 4.2 K, Aa^2 | 0.00186 (+5.8%) | 0.00182 (+3.8%) | 0.00171 (-2.4%) | 0.00179 (+2.3%) | 0.00175(3), 67Zn Moessbauer |
+| msd Zn at 4.2 K, Aa^2 | 0.00186 (+5.8%) | 0.00182 (+3.8%) | 0.00171 (-2.4%) | 0.00179 (+1.7%) | 0.00175(3), 67Zn Moessbauer |
 | Raman B1g / Eg / A1g / B2g | | -17.4 / -3.2 / -3.6 / -2.9% | -11.1 / +0.0 / -0.4 / +0.3% | -17.4 / -3.0 / -4.0 / -2.8% | 70, 253, 350, 522 cm-1 |
 | sound velocities, TA | | -7.1 to +0.2% | -0.1 to +7.8% | +3.0 to +8.6% | elastic constants, 293 K |
 | sound velocities, LA | | +1.8 to +2.4% | +9.5 to +10.2% | +2.5 (C11), +2.4, +4.4% | |

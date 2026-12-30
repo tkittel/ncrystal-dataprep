@@ -56,8 +56,8 @@ Data:
    their GGA value 0.026: the neutron value is 0.0258. This is a better
    structure, not an error a quick fix would correct.
 2. The VDOS of Sr has too much weight at low energies after the OCLIMAX
-   processing: 16.9% below 10meV against 11.9% in phonondb as now
-   published, and msd of Sr at 293K 0.01065Aa^2, 20% above the 0.00888(4)
+   processing: 16.9% below 10meV against 11.9% in phonondb mp-23714
+   (Phonopy), and msd of Sr at 293K 0.01065Aa^2, 20% above the 0.00888(4)
    measured by Sichla and Jacobs. The curve of H agrees with phonondb
    (msd 7% larger) and its bands with the TOSCA spectrum, its peaks
    moved by +0.4 to +3.4meV.
@@ -71,7 +71,7 @@ Header:
 2. The structure reference has no journal (see above) and a double space
    in its title. "converted with ncrystal_onlinedb2ncmat" is history.
 3. The phonondb address http://phonondb.mtl.kyoto-u.ac.jp/ph20180417/d023/mp-23714.html
-   no longer answers. The entry is now
+   no longer answers. The entry is at
    https://mdr.nims.go.jp/datasets/97808b94-52f3-47fa-9209-8ce6cffe4377.
 4. The OCLIMAX reference lists Kolesnikov as an author: J. Chem. Theory
    Comput. 16, 5212 (2020) is by Y. Q. Cheng and A. J. Ramirez-Cuesta
@@ -167,7 +167,7 @@ and Born charges of the Materials Project (pheasy) and of phonondb
 (PBEsol, Born charges), on a 13x21x11 mesh for uij and 39x65x35 for the
 VDOS, with masses of H and of D. Neither has imaginary modes. Zone-centre
 optical energies (meV), Sr modes 9.9 to 19.2 (MP) and 10.2 to 21.7
-(phonondb), H modes 65.6 to 130.8 (MP) and 71.1 to 134.6 (phonondb)
+(phonondb), H modes 65.6 to 130.8 (MP) and 71.1 to 134.0 (phonondb)
 without the LO modes, which reach 137.3 (MP) and 139.7meV (phonondb)
 along c.
 
