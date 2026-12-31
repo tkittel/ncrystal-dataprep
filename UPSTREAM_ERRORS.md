@@ -154,3 +154,4 @@ entry, what is wrong, the evidence, and the material where it was found.
 | Same, p. 62, Table 5-10 (Roberts 1957) | 0.122 J/(K mol) at 2.0K | 0.0122, between 0.00752 at 1.5K and 0.0186 at 2.5K, and given by Eq. 5-1 | Sr_sg225 |
 | Same, p. 62, Table 5-11 (Khriplovich and Paukov) | 0.962 J/(K mol) at 5K | Probably 0.0962 (0.180 at 6K) | Sr_sg225 |
 | Same, p. 31, Table 3-7 (Mg) | H-H0 at 5K 0.020 J/mol | 0.0208 from Eqs. 3-1 and 3-2 | Mg_sg194 |
+| Corruccini and Gniewek, NBS Monograph 21 (1960), Table 4, diamond (p. 16) | The column H-H0 labelled J/g is in cal/mol: 2.87 (12.011/4.184) times the integral of the Cp column from 40K (128 at 300K against 44.50 J/g) | The integral of the Cp column | C_sg227_Diamond |
