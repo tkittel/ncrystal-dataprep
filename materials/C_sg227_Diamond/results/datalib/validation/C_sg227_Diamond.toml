@@ -1,7 +1,7 @@
 summary = """
 Diamond, metastable under usual conditions, with the cell of Wyckoff (1963, a=3.56679Aa), within 0.01% of precision measurements at 293 to 298K. The site is cubic, so displacements are isotropic.
 
-The VDOS was digitised from a DFT calculation (Xie et al. 1999). It agrees with the phonons of the Materials Project (mp-66): both give a mean squared displacement of 0.00181Aa^2 at 293K, 6% above the neutron powder value of Houben et al. 2023 (0.00171Aa^2, a second refinement gave 0.00050Aa^2). Its heat capacity at 298K is 2.0% below that measured by DeSorbo (1953), its entropy 2.3% below. The Materials Project curve lost: its heat capacity at 298K is 1.6% above the measured one, which a harmonic heat capacity can not exceed. Total cross sections of carbon above 1eV agree within 1%.
+The VDOS was digitised from a DFT calculation (Xie et al. 1999). It agrees with the phonons of the Materials Project (mp-66): both give a mean squared displacement of 0.00181Aa^2 at 293K, 6% above the neutron powder value of Houben et al. 2023 (0.00171Aa^2, a second refinement gave 0.00050Aa^2). Its heat capacity is 1.6 to 2.4% below that of NBS Monograph 21 from 160 to 300K, but 10 to 15% above at 15 to 60K, from the E^2 extension below 40.5meV (Debye temperature at 0K 2110K, measured 2200K), which hardly changes cross sections. The Materials Project curve lost: its heat capacity is 1.1 to 2.5% above the measured one from 160 to 300K, which a harmonic heat capacity can not exceed. Total cross sections of carbon above 1eV agree within 1%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "C_sg227_Diamond_mp.ncmat"
 label = "Materials Project mp-66"
-reason = "The phonon spectrum of the Materials Project (mp-66, pheasy, DFT): the same mean squared displacement at 293 K as C_sg227_Diamond.ncmat (0.00181 Aa^2), but its heat capacity at 298 K is 1.6% above the measured one, which a harmonic heat capacity can not exceed, and its entropy 1.1% above."
+reason = "The phonon spectrum of the Materials Project (mp-66, pheasy, DFT): the same mean squared displacement at 293 K as C_sg227_Diamond.ncmat (0.00181 Aa^2), but its heat capacity is 1.1% to 2.5% above the Cp of NBS Monograph 21 from 160 to 300 K, which a harmonic heat capacity can not exceed, and its entropy at 300 K 1.9% above. At 15 to 40 K it is 9.5% to 27.1% below (Debye temperature at 0 K 2429 K against 2200 K)."
 extra = true
 
 [[plot]]
@@ -48,24 +48,33 @@ element = "C"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "DeSorbo 1953, smoothed, from 40 K (the publication calls its data below about 30 K of heuristic value only, and states an inaccuracy of perhaps 5% at 70 K and about 30% at 40 K). The harmonic heat capacity of C_sg227_Diamond.ncmat is within 1.3% of it from 90 to 130 K and 1.2 to 2.4% below from 140 to 300 K (2.0% at 298 K). Cp - Cv of diamond is below 0.1% there, so the phonon spectrum is slightly too stiff at room temperature, as the entropy also shows. At 50 to 70 K it is 15 to 23% above, more than the stated inaccuracy: the heat capacity there comes from the modes below about 40 meV, where the curve is extended as E^2 (1.1% of the modes). The Materials Project spectrum is 1.4 to 2.8% above from 110 to 300 K and 8 to 10% above at 60 to 70 K, which a harmonic heat capacity can not be."
-xmin = 5
+comment = "NBS Monograph 21 (Corruccini and Gniewek 1960): smoothed Cp from the calorimetry of Burk and Friedberg 1958, Desnoyers and Morrison 1958 and DeSorbo 1953, from 15 K (stated accuracy at best 1% up to 20 K and 0.2% above 40 K). The harmonic heat capacity of C_sg227_Diamond.ncmat is 1.6% to 2.4% below from 160 to 300 K (Cp - Cv of diamond is below 0.1% there), so its phonons are slightly too stiff at room temperature, and within 0.7% at 120 to 140 K. At 15 to 60 K it is 9.7% to 15.1% above, which a harmonic heat capacity can not be: there it comes from the modes below 40.5 meV, where NCrystal extends the curve as E^2, with a Debye temperature at 0 K of 2110 K against 2200 K of the T^3 law of the publication. These modes carry little of the mean squared displacement (within 1.4% of that of the Materials Project at all temperatures). The Materials Project spectrum is 1.1% to 2.5% above from 160 to 300 K and 9.5% to 27.1% below from 15 to 40 K (Debye temperature at 0 K 2429 K). The smoothed values of DeSorbo 1953 alone (on request) differ from those of NBS Monograph 21 by up to 21% at 40 to 90 K, where his stated inaccuracy is 5 to 30%."
+xmin = 10
 xmax = 300
 
 [[plot.data]]
+literature = "corruccini1960_diamond"
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "desorbo1953_diamond"
+extra = true
 gamma = [0, 0]
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "DeSorbo 1953, from the measured heat capacity, 50 to 300 K: C_sg227_Diamond.ncmat is 2.3% below it at 298 K, which corresponds to phonon energies 0.2% too high on average. The Materials Project spectrum is 1.1% above (energies 0.1% too low). Below 150 K the entropy is less than 0.3 J/(K mol) and tests little."
+comment = "DeSorbo 1953, from his measured heat capacity, 50 to 300 K: C_sg227_Diamond.ncmat is 2.3% below it at 300 K, which corresponds to phonon energies 0.2% too high on average. The entropy integrated from the Cp of NBS Monograph 21 is 0.8% lower at 300 K: C_sg227_Diamond.ncmat is 1.5% below that, the Materials Project spectrum 1.9% above. Below 150 K the entropy is less than 0.3 J/(K mol) and tests little."
 xmin = 5
 xmax = 300
 
 [[plot.data]]
 literature = "desorbo1953_diamond_entropy"
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "corruccini1960_diamond_entropy"
 gamma = [0, 0]
 
 [[plot]]

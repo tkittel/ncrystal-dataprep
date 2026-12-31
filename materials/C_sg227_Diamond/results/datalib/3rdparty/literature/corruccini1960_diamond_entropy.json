@@ -1,0 +1,20 @@
+{
+ "id": "corruccini1960_diamond_entropy",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Entropy of diamond from 50 to 300 K, integrated from the heat capacities of Table 4 of the publication (Cp/T, with Cp interpolated linearly in log-log, and as T^3 below 10 K). S(298.16 K) = 2.358 J/(K mol), against 2.378 J/(K mol) of DeSorbo 1953.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "s_J_per_K_mol": [0.007682, 0.0134, 0.02183, 0.03386, 0.05015, 0.07166, 0.1345, 0.2294, 0.3618, 0.5348, 0.7483, 1.003, 1.297, 1.63, 1.997, 2.396]
+  }
+ ]
+}

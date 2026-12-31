@@ -1,0 +1,31 @@
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (printed p. 16), columns Diamond: smoothed specific heat Cp (J/(g K)) and
+# enthalpy H-H0 (printed as J/g) from 10 to 300K, from Burk and Friedberg
+# 1958, Desnoyers and Morrison 1958 and DeSorbo 1953. Stated accuracy at
+# best about 1% up to 20K and 0.2% above 40K. Table 3 (p. 6) gives the
+# Debye temperature at 0K as 2200K (T^3 law up to 50K). The printed H-H0 is
+# 2.87 times the integral of the printed Cp (12.011/4.184: values in
+# cal/mol), so only Cp is used.
+T (K),Cp (J/(g K)),H-H0 (J/g)
+10,.000018,.00017
+15,.000053,.00066
+20,.000122,.00187
+25,.000235,.00438
+30,.000404,.00887
+40,.000979,.0278
+50,.00195,.0688
+60,.00341,.144
+70,.00592,.276
+80,.00934,.489
+90,.0140,.821
+100,.0204,1.31
+120,.0390,2.97
+140,.0658,5.94
+160,.102,10.7
+180,.145,17.8
+200,.195,27.5
+220,.252,40.3
+240,.314,56.6
+260,.380,76.5
+280,.447,100
+300,.518,128

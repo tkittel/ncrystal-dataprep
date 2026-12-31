@@ -22,12 +22,13 @@
 ################################################################################
 
 
-# Plots for the README: VDOS curves (old file, own DFPT, also per principal
-# axis of the displacements), msd, U11 and U33 against the measured values
-# of Nuss et al. 2010 and Skelton and Katz 1968 (and the model of Sears and
-# Shelley 1991), heat capacity and entropy against NIST-JANAF, and total
-# cross sections against EXFOR data. Also the cell against that measured by
-# Nuss et al.
+# Plots for the README: VDOS curves (old file, the same scaled by 0.978, own
+# DFPT, also per principal axis of the displacements), msd, U11 and U33
+# against the measured values of Nuss et al. 2010 and Skelton and Katz 1968
+# (and the model of Sears and Shelley 1991), heat capacity and entropy
+# against NBS Monograph 21 and NIST-JANAF (less the electronic part and Cp -
+# Cv), and total cross sections against EXFOR data. Also the cell against
+# that measured by Nuss et al.
 
 import json
 
@@ -41,6 +42,30 @@ fn = 'Zn_sg194.ncmat'
 OLD = compare.old( 'Landolt-Boernstein VDOS (kept), uij shape of '
                    'Nuss 2010' )
 ALT1 = compare.candidate( 'own DFPT (PBE, unstable at qz=c*/2)' )
+# The VDOS of the file with its energies scaled by SCALE: the entropy of
+# NIST-JANAF at 298.15K, less gamma T, implies phonons 2.2% softer.
+SCALE = 0.978
+ALT2 = compare.candidate( f'VDOS of NCrystal 4.4.6 scaled by {SCALE}' )
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (input/corruccini1960_zinc.csv): smoothed Cp per gram (atomic weight
+# 65.38), and Table 3: the electronic part gamma T and the Debye temperature
+# at 0K. Garland and Silverman 1961 (J. Chem. Phys. 34, 781, abstract) give
+# gamma = 1.56e-4 cal/(K^2 mol) (0.653 mJ/(K^2 mol)). H. M. Ledbetter, J.
+# Phys. Chem. Ref. Data 6 (1977) 1181 recommends the elastic Debye
+# temperature at 0K, 328K (calorimetric 322K, p. 1198), and gives the bulk
+# modulus of polycrystals as 0.60(3)e11 N/m^2 (Table 4, average of static
+# measurements), used here as K_T.
+MONO21 = 'NBS Monograph 21'
+MASS = 65.38
+gamma = 0.63e-3
+theta0_mono21 = 300.0
+theta0_elastic = 328.0
+K_T = 60e9
+# Ranges (K) of the rows compared, and temperatures of the entropy and of
+# the comparisons with NIST-JANAF.
+cp_ranges = ( ( 1, 4 ), ( 6, 10 ), ( 15, 25 ), ( 30, 60 ), ( 70, 140 ),
+              ( 160, 300 ) )
+s_at = ( 100, 200, 298.15 )
 # Nuss et al. 2010, Table 2: T (K), a, c (pm), U11, U33 (pm^2), first series
 # (40-300K, APEX II) and second series (260-500K, APEX I).
 nuss = ( ( ( 40, 265.90, 486.32, 39, 63 ), ( 50, 265.87, 486.66, 40, 68 ),
@@ -69,6 +94,19 @@ def sears_msd( T ):
                   2 * fm2 * y + 1 / ( 6 * y ) - f2 / ( 360 * y**3 ) )
     return 39.904 * J / ( M * nu ) / ( 8 * np.pi**2 )
 
+def scaled():
+    # The data file with the energies of its VDOS scaled by SCALE (in
+    # memory, as Zn_sg194_scaled.ncmat).
+    f = matutils.subdir( 'results' ) / fn
+    info = NC.createInfo( str( f ) )
+    di = info.dyninfos[0]
+    e0, e1 = di.vdosOrigEgrid()
+    c = NC.NCMATComposer( str( f ) )
+    c.set_dyninfo_vdos( 'Zn', ( SCALE * e0, SCALE * e1 ),
+                        di.vdosOrigDensity() )
+    NC.registerInMemoryFileData( 'Zn_sg194_scaled.ncmat', c.create_ncmat() )
+    return 'Zn_sg194_scaled.ncmat'
+
 def files():
     return ( ( 'old file (digitised, Landolt-Boernstein)',
                matutils.subdir( 'input' ) / fn ),
@@ -78,7 +116,7 @@ def files():
                matutils.subdir( 'output' ) / fn ) )
 
 def dyn():
-    return ( ( OLD, matutils.subdir( 'results' ) / fn ),
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( ALT2, scaled() ),
              ( ALT1, matutils.subdir( 'output' ) / fn ) )
 
 def uij_at( f, t ):
@@ -151,6 +189,216 @@ def print_cell():
     print( 'Debye temperature of the file at 293.15K: '
            f'{info.atominfos[0].debyeTemperature:.1f}K' )
 
+def mono21():
+    # T (K) and Cp (J/(K mol)) of NBS Monograph 21.
+    rows = [ line.split( ',' ) for line in ( matutils.subdir( 'input' )
+             / 'corruccini1960_zinc.csv' ).read_text().splitlines()
+             if not line.startswith( '#' ) ][1:]
+    T, cp = np.array( [ ( float( r[0] ), float( r[1] ) ) for r in rows ] ).T
+    return T, MASS * cp
+
+def mono21_entropy( at ):
+    # Entropy (J/(K mol)) at temperatures at from the Cp of NBS Monograph 21:
+    # gamma T plus the T^3 law below its first row, then the integral of
+    # Cp/T, with Cp interpolated linearly in log-log.
+    T, cp = mono21()
+    Tf = np.geomspace( T[0], T[-1], 4000 )
+    y = np.exp( np.interp( np.log( Tf ), np.log( T ), np.log( cp ) ) ) / Tf
+    s0 = gamma * T[0] + ( cp[0] - gamma * T[0] ) / 3
+    S = s0 + np.concatenate( ( [ 0.0 ], np.cumsum(
+        0.5 * ( y[1:] + y[:-1] ) * np.diff( Tf ) ) ) )
+    return np.interp( at, Tf, S )
+
+def beta( T ):
+    # Volume expansion coefficient 2 alpha_a + alpha_c (1/K) from cubic fits
+    # of the cell of Nuss et al. 2010 (first series, 40 to 300K).
+    t, a, c, _, _ = np.array( nuss[0] ).T
+    pa, pc = np.polyfit( t, a, 3 ), np.polyfit( t, c, 3 )
+    T = np.asarray( T, dtype = float )
+    return ( 2 * np.polyval( np.polyder( pa ), T ) / np.polyval( pa, T )
+             + np.polyval( np.polyder( pc ), T ) / np.polyval( pc, T ) )
+
+def nl_a():
+    # Cp - Cv = T V beta^2 K_T at the rows of NBS Monograph 21 from 100 to
+    # 300K, as A Cp^2 T (Nernst-Lindemann, also used below 100K where the
+    # fitted expansion is unreliable): A (mol/J), mean over those rows.
+    T, cp = mono21()
+    sel = T >= 100
+    c = produce.cell
+    V = ( np.sqrt( 3 ) / 4 * c['a']**2 * c['c'] * 1e-30
+          * 6.02214076e23 )
+    x = T[sel] * V * beta( T[sel] )**2 * K_T / ( cp[sel]**2 * T[sel] )
+    return x.mean(), x.min(), x.max()
+
+def lattice( T, cp ):
+    # Measured Cp less gamma T and Cp - Cv, to compare with harmonic Cv.
+    return cp - gamma * T - nl_a()[0] * cp**2 * T
+
+def theta0( f ):
+    # Debye temperature at 0K of the VDOS of a data file: that of the E^2
+    # law which NCrystal uses below the first point of the curve.
+    info = NC.createInfo( str( f ) )
+    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+    E, g = compare.full_vdos( f )
+    return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / compare.KB
+
+def msd_slope( f ):
+    # Slope (Aa^2/K) of the msd from 100 to 300K, of a data file and of the
+    # measurements of Nuss et al. (first series), and the msd measured less
+    # that of the file at 100, 200 and 300K.
+    t, _, _, u11, u33 = np.array( nuss[0] ).T
+    sel = t >= 100
+    m = 1e-4 * ( 2 * u11 + u33 ) / 3
+    mf = np.array( [ uij_at( f, x )[2] for x in t ] )
+    off = [ m[t == x][0] - mf[t == x][0] for x in ( 100, 200, 300 ) ]
+    return ( np.polyfit( t[sel], mf[sel], 1 )[0],
+             np.polyfit( t[sel], m[sel], 1 )[0], off )
+
+def numbers():
+    # Per curve of dyn(): Cv against the Cp of NBS Monograph 21 less gamma T
+    # and Cp - Cv (Cv/Cv-1 at its rows, smallest and largest in cp_ranges),
+    # and less gamma T only, against NIST-JANAF the same way at s_at, the
+    # change of the phonon energies implied by the entropy (that integrated
+    # from NBS Monograph 21, and that of NIST-JANAF, less gamma T) at s_at,
+    # the Debye temperature at 0K and the slope of the msd.
+    tm, cp = mono21()
+    lat = lattice( tm, cp )
+    Tj, cpj, Sj = compare.janaf( 'Zn-001', tmax = 300 )
+    k = np.isin( Tj, s_at )
+    Tj, cpj, Sj = Tj[k], cpj[k], Sj[k]
+    at = np.asarray( s_at, dtype = float )
+    sm = mono21_entropy( at ) - gamma * at
+    out = {}
+    for lbl, f in dyn():
+        r = compare.cv_file( f, tm ) / lat - 1
+        sc = compare.entropy_file( f, at )
+        out[lbl] = {
+            'r' : r, 'ranges' : [ ( r[sel].min(), r[sel].max() ) for sel in (
+                ( lo <= tm ) & ( tm <= hi ) for lo, hi in cp_ranges ) ],
+            'r_gamma' : compare.cv_file( f, tm ) / ( cp - gamma * tm ) - 1,
+            'janaf' : compare.cv_file( f, Tj ) / lattice( Tj, cpj ) - 1,
+            'dlnE_mono21' : ( sc - sm ) / ( 3 * compare.R ),
+            'dlnE_janaf' : ( sc - Sj + gamma * Tj ) / ( 3 * compare.R ),
+            'theta0' : theta0( f ), 'slope' : msd_slope( f ) }
+    return out
+
+def plot_thermo( plt ):
+    # Cv of the curves against the Cp of NBS Monograph 21 and NIST-JANAF,
+    # less gamma T and Cp - Cv: Cv/T^3 (with the T^3 laws of the Debye
+    # temperatures at 0K), Cv/Cv(measured)-1, and the phonon energies
+    # implied by the entropy (less gamma T).
+    T, cp = mono21()
+    lat = lattice( T, cp )
+    Tj, cpj, Sj = compare.janaf( 'Zn-001', tmax = 300 )
+    Tj, cpj, Sj = Tj[Tj > 0], cpj[Tj > 0], Sj[Tj > 0]
+    TS = T[T >= 20]
+    SM = mono21_entropy( TS ) - gamma * TS
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ), sharex = True,
+                             layout = 'constrained' )
+    Tc = np.geomspace( 1, 320, 200 )
+    sts = compare.styles( [ lb for lb, _ in dyn() ] )
+    for ( lbl, f ), st in zip( dyn(), sts, strict = True ):
+        axs[0].plot( Tc, 1e3 * compare.cv_file( f, Tc ) / Tc**3,
+                     label = f'{lbl}, Debye temperature at 0K '
+                     f'{theta0( f ):.0f}K', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / lat - 1 ), 'o',
+                     ms = 3, mfc = 'none', color = st['color'] )
+        axs[1].plot( Tj, 100 * ( compare.cv_file( f, Tj ) / lattice(
+            Tj, cpj ) - 1 ), 'x', ms = 4, color = st['color'] )
+        axs[2].plot( TS, 100 * ( compare.entropy_file( f, TS ) - SM )
+                     / ( 3 * compare.R ), 'o', ms = 3, mfc = 'none',
+                     color = st['color'] )
+        axs[2].plot( Tj, 100 * ( compare.entropy_file( f, Tj ) - Sj
+                                 + gamma * Tj ) / ( 3 * compare.R ), 'x',
+                     ms = 4, color = st['color'] )
+    for th, ls, src in ( ( theta0_mono21, ':', MONO21 ),
+                         ( theta0_elastic, '-.', 'Ledbetter 1977 (elastic)' ) ):
+        axs[0].axhline( 1e3 * 12 * np.pi**4 / 5 * compare.R / th**3,
+                        color = 'k', ls = ls, lw = 1, label = f'T^3 law, '
+                        f'Debye temperature at 0K {th:.0f}K ({src})' )
+    axs[0].plot( T, 1e3 * lat / T**3, 'ko', ms = 3, mfc = 'none',
+                 label = compare.measured( f'{MONO21}, Cp less gamma T and'
+                                           ' Cp - Cv (o)' ) )
+    axs[0].set_ylim( 0, 0.55 )
+    axs[0].set_ylabel( 'Cv / T^3 [mJ/(K^4 mol)]' )
+    axs[1].set_ylabel( 'Cv / Cv(measured) - 1 [%]' )
+    axs[1].set_ylim( -20, 60 )
+    axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_ylim( -4, 4 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( Tc[0], Tc[-1] )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[0].legend( frameon = False, fontsize = 6, loc = 'upper right' )
+    axs[1].set_title( f'o: {MONO21}, x: NIST-JANAF Zn-001 (from 100K), less'
+                      ' gamma T and Cp - Cv', loc = 'left', fontsize = 7 )
+    axs[2].set_title( f'o: {MONO21} (S from Cp), x: NIST-JANAF Zn-001, less'
+                      ' gamma T', loc = 'left', fontsize = 7 )
+    plots.save( fig, 'thermo.svg' )
+
+def print_extension():
+    # The part of the VDOS of the file below its first point (E^2 in
+    # NCrystal): fraction of the modes, and share of the msd at 293.15K
+    # (modes weighted by coth(E/2kT)/E).
+    f = matutils.subdir( 'results' ) / fn
+    info = NC.createInfo( str( f ) )
+    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+    e, g = compare.full_vdos( f )
+    e, g = e[1:], g[1:]
+    w = g / e / np.tanh( e / ( 2 * compare.KB * 293.15 ) )
+    lo = e <= e0
+    share = np.trapezoid( w[lo], e[lo] ) / np.trapezoid( w, e )
+    print( f'Below {1e3 * e0:.2f} meV: {np.trapezoid( g[lo], e[lo] ):.4f} of'
+           f' the modes, {share:.3f} of the msd at 293.15K' )
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def print_thermo( n ):
+    T, cp = mono21()
+    a, amin, amax = nl_a()
+    Tj, cpj, Sj = compare.janaf( 'Zn-001', tmax = 300 )
+    print( f'Cp - Cv = A Cp^2 T with A = {a:.3g} mol/J ({amin:.3g} to '
+           f'{amax:.3g} from 100 to 300K): ' + ', '.join(
+               f'{t:g}K {spct( a * c * t )}' for t, c in zip(
+                   T, cp, strict = True ) if t in ( 40, 60, 100, 200, 300 ) ) )
+    print( f'beta at 100, 200, 300K: {beta( [ 100, 200, 300 ] )} 1/K' )
+    print( f'{MONO21}: S at 298.15K from Cp {mono21_entropy( 298.15 ):.3f}'
+           f' J/(K mol), NIST-JANAF {Sj[Tj == 298.15][0]:.3f}' )
+    print( f'{MONO21} against NIST-JANAF, Cp/Cp-1 at', ', '.join(
+        f'{t:g}K {spct( np.interp( t, T, cp ) / c - 1 )}' for t, c in zip(
+            Tj, cpj, strict = True ) if t > 0 ) )
+    for lbl, d in n.items():
+        print( f'{lbl}: Debye temperature at 0K {d["theta0"]:.0f}K' )
+        print( '  Cv/(Cp - gamma T - (Cp - Cv)) - 1 at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( T, d['r'],
+                                                    strict = True ) ) )
+        print( '  ranges:', ', '.join(
+            f'{lo}-{hi}K {spct( x )} to {spct( y )}' for ( lo, hi ), ( x, y )
+            in zip( cp_ranges, d['ranges'], strict = True ) ) )
+        print( '  Cv/(Cp - gamma T) - 1 at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( T, d['r_gamma'],
+                                                    strict = True ) ) )
+        print( '  NIST-JANAF, Cv/(Cp - gamma T - (Cp - Cv)) - 1 at',
+               ', '.join( f'{t:g}K {spct( x )}' for t, x in zip(
+                   s_at, d['janaf'], strict = True ) ) )
+        for k in ( 'mono21', 'janaf' ):
+            print( f'  phonon energies from the entropy ({k}) at', ', '.join(
+                f'{t:g}K {spct( x )}' for t, x in zip(
+                    s_at, d[f'dlnE_{k}'], strict = True ) ) )
+        Th, _, Sh = compare.janaf( 'Zn-001', tmin = 400 )
+        sh = compare.entropy_file( dict( dyn() )[lbl], Th )
+        print( '  phonon energies from the entropy (janaf) at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip(
+                Th, ( sh - Sh + gamma * Th ) / ( 3 * compare.R ),
+                strict = True ) ) )
+        sf, sm, off = d['slope']
+        print( f'  msd slope 100-300K {sf:.3g} Aa^2/K, Nuss 2010 {sm:.3g} '
+               f'(ratio {sf / sm:.3f}), Nuss less file at 100, 200, 300K '
+               + ', '.join( f'{x:.5f}' for x in off ) + ' Aa^2' )
+
 def plot_vdos( plt ):
     out = matutils.subdir( 'output' )
     lines = ( out / 'vdos_qe.txt' ).read_text().splitlines()
@@ -214,8 +462,9 @@ def main():
     plot_msd( plt )
     print_msd()
     print_cell()
-    review.plot_thermo( dyn(), 'Zn-001', 1, 692,
-                        ( 100, 200, 298.15, 400, 600 ) )
+    plot_thermo( plt )
+    print_thermo( numbers() )
+    print_extension()
     plot_xs( plt )
     review.summary( [ ( lbl, f ) for lbl, f in files() ], ( 'Zn', ) )
 

@@ -1,0 +1,19 @@
+{
+ "id": "corruccini1960_diamond",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Heat capacity of diamond from 15 to 300 K, smoothed values of Table 4 of the publication (J/(g K), multiplied by 12.011 g/mol) from the measurements of Burk and Friedberg 1958, Desnoyers and Morrison 1958 and DeSorbo 1953. Stated accuracy at best about 1% up to 20 K and 0.2% above 40 K. The row at 10 K is left out: it is 18% above the T^3 law of Table 3 of the publication (Debye temperature 2200 K, up to 50 K), which the rows from 15 to 40 K follow within 3%. The enthalpy of Table 4 is not used: it is 2.87 times the integral of its heat capacity (12.011/4.184, values in cal/mol).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "cp_J_per_K_mol": [0.0006366, 0.001465, 0.002823, 0.004852, 0.01176, 0.02342, 0.04096, 0.07111, 0.1122, 0.1682, 0.245, 0.4684, 0.7903, 1.225, 1.742, 2.342, 3.027, 3.771, 4.564, 5.369, 6.222]
+  }
+ ]
+}

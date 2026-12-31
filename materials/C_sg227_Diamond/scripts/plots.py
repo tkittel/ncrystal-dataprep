@@ -27,10 +27,12 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curves of the file and of the Materials Project, msd, heat capacity
-# and entropy against DeSorbo 1953, and total cross sections of carbon above
-# 1 eV against EXFOR. Also the files for ncrystal-datalib: validation
-# plots, data from publications and the data file with the VDOS of the
-# Materials Project.
+# and entropy against NBS Monograph 21 and DeSorbo 1953, and total cross
+# sections of carbon above 1 eV against EXFOR. Also the files for
+# ncrystal-datalib: validation plots, data from publications and the data
+# file with the VDOS of the Materials Project.
+
+import json
 
 import NCrystal as NC
 import numpy as np
@@ -40,6 +42,22 @@ from ncdataprep import compare, matutils, plots, review
 
 R = 8.314462618
 CAL = 4.184
+
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (input/corruccini1960_diamond.csv): smoothed Cp of Burk and Friedberg
+# 1958, Desnoyers and Morrison 1958 and DeSorbo 1953, per gram (atomic
+# weight 12.011). Its H-H0 column is not used (values in cal/mol, see the
+# file). Table 3 gives the Debye temperature at 0K as 2200K. The row at 10K
+# is 18% above that T^3 law, which the rows from 15 to 40K follow within 3%.
+MONO21 = 'NBS Monograph 21'
+MASS = 12.011
+theta0_mono21 = 2200.0
+# Ranges (K) of the rows compared, and temperatures of the entropy.
+cp_ranges = ( ( 10, 10 ), ( 15, 40 ), ( 50, 60 ), ( 70, 70 ), ( 80, 100 ),
+              ( 120, 140 ), ( 160, 300 ) )
+s_at = ( 100, 200, 300 )
+# Cp - Cv of diamond is below 0.1% of Cp up to 300K (T V beta^2 K_T, see
+# README.md), so Cv is compared with Cp directly.
 
 # W. DeSorbo, J. Chem. Phys. 21 (1953) 876, Table II: smoothed Cp and S
 # (cal/(g-atom K)) of his calorimetry, checked against the page. Rows below
@@ -114,33 +132,156 @@ def plot_msd():
             f'{review.msd_at( f, t )["C"]:.6f}' for t in ( 20, 293.15, 600 ) ),
                'Aa^2' )
 
-def plot_thermo():
-    # Cv and entropy against DeSorbo 1953 at the rows with both (plot), and
-    # Cv/Cp-1 at all rows (printed).
-    cp = dict( zip( desorbo_T, desorbo_cp, strict = True ) )
-    TS = np.asarray( desorbo_TS, dtype = float )
-    dev = compare.plot_thermo( files(), TS, CAL * np.array( [ cp[t] for t in
-                                                             desorbo_TS ] ),
-                               CAL * np.asarray( desorbo_S ),
-                               'DeSorbo 1953 (smoothed)', 320 )
-    for lbl, ( _, ds ) in dev.items():
-        print( f'{lbl}: phonon energies from entropy at',
-               ', '.join( f'{t:g}K {100 * x:+.2f}%' for t, x in
-                          zip( TS, ds, strict = True ) ) )
-        S = compare.entropy_file( dict( files() )[lbl], [ 298.16 ] )[0]
-        print( f'  S at 298.16K {S:.4f} against {CAL * 0.5684:.4f} J/(K mol)'
-               f' ({S / ( CAL * 0.5684 ) - 1:+.4f})' )
-    T = np.asarray( desorbo_T, dtype = float )
+def mono21():
+    # T (K) and Cp (J/(K mol)) of NBS Monograph 21.
+    rows = [ line.split( ',' ) for line in ( matutils.subdir( 'input' )
+             / 'corruccini1960_diamond.csv' ).read_text().splitlines()
+             if not line.startswith( '#' ) ][1:]
+    T, cp = np.array( [ ( float( r[0] ), float( r[1] ) ) for r in rows ] ).T
+    return T, MASS * cp
+
+def mono21_entropy( at ):
+    # Entropy (J/(K mol)) at temperatures at from the Cp of NBS Monograph 21:
+    # T^3 law below its first row, then the integral of Cp/T, with Cp
+    # interpolated linearly in log-log.
+    T, cp = mono21()
+    Tf = np.geomspace( T[0], T[-1], 4000 )
+    y = np.exp( np.interp( np.log( Tf ), np.log( T ), np.log( cp ) ) ) / Tf
+    S = cp[0] / 3 + np.concatenate( ( [ 0.0 ], np.cumsum(
+        0.5 * ( y[1:] + y[:-1] ) * np.diff( Tf ) ) ) )
+    return np.interp( at, Tf, S )
+
+def theta0( f ):
+    # Debye temperature at 0K of the VDOS of a data file: that of the E^2
+    # law which NCrystal uses below the first point of the curve.
+    info = NC.createInfo( str( f ) )
+    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+    E, g = compare.full_vdos( f )
+    return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / compare.KB
+
+def numbers():
+    # Per data file: Cv/Cp-1 at the rows of NBS Monograph 21 (and the
+    # smallest and largest in each of cp_ranges), at the rows of DeSorbo
+    # 1953, the entropy against NBS Monograph 21 (integrated) and DeSorbo
+    # 1953 at s_at (S/S-1, and the change of the phonon energies it implies,
+    # positive where the measured entropy is lower), and the Debye
+    # temperature at 0K.
+    tm, cp = mono21()
+    dT = np.asarray( desorbo_T, dtype = float )
+    dS = dict( zip( desorbo_TS, CAL * np.asarray( desorbo_S ), strict = True ) )
+    at = np.asarray( s_at, dtype = float )
+    sm = mono21_entropy( at )
+    sd = np.array( [ dS[x] for x in s_at ] )
+    out = {}
     for lbl, f in files():
-        r = compare.cv_file( f, T ) / ( CAL * np.asarray( desorbo_cp ) ) - 1
-        print( f'{lbl}: Cv/Cp-1 at', ', '.join(
-            f'{t:g}K {x:+.3f}' for t, x in zip( T, r, strict = True ) ) )
+        r = compare.cv_file( f, tm ) / cp - 1
+        sc = compare.entropy_file( f, at )
+        out[lbl] = {
+            'mono21' : r,
+            'ranges' : [ ( r[sel].min(), r[sel].max() ) for sel in (
+                ( lo <= tm ) & ( tm <= hi ) for lo, hi in cp_ranges ) ],
+            'desorbo' : compare.cv_file( f, dT ) / ( CAL * np.asarray(
+                desorbo_cp ) ) - 1,
+            's_mono21' : sc / sm - 1, 'dlnE_mono21' : ( sc - sm ) / ( 3 * R ),
+            's_desorbo' : sc / sd - 1, 'dlnE_desorbo' : ( sc - sd ) / ( 3 * R ),
+            'theta0' : theta0( f ) }
+    return out
+
+def plot_thermo( plt ):
+    # Cv of the data files against the Cp of NBS Monograph 21 and DeSorbo
+    # 1953: Cv/T^3 (with the T^3 law of NBS Monograph 21), Cv/Cp-1, and the
+    # phonon energies implied by the entropy (that of DeSorbo 1953, and that
+    # integrated from the Cp of NBS Monograph 21).
+    T, cp = mono21()
+    dT = np.asarray( desorbo_T, dtype = float )
+    dcp = CAL * np.asarray( desorbo_cp )
+    dTS = np.asarray( desorbo_TS, dtype = float )
+    dS = CAL * np.asarray( desorbo_S )
+    TS = T[T >= 50]
+    SM = mono21_entropy( TS )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ), sharex = True,
+                             layout = 'constrained' )
+    Tc = np.geomspace( 8, 320, 200 )
+    sts = compare.styles( [ lb for lb, _ in files() ] )
+    for ( lbl, f ), st in zip( files(), sts, strict = True ):
+        axs[0].plot( Tc, 1e6 * compare.cv_file( f, Tc ) / Tc**3,
+                     label = f'{lbl}, Debye temperature at 0K '
+                     f'{theta0( f ):.0f}K', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ), 'o',
+                     ms = 3, mfc = 'none', color = st['color'] )
+        axs[1].plot( dT, 100 * ( compare.cv_file( f, dT ) / dcp - 1 ), 'x',
+                     ms = 3, color = st['color'] )
+        axs[2].plot( TS, 100 * ( compare.entropy_file( f, TS ) - SM )
+                     / ( 3 * R ), 'o', ms = 3, mfc = 'none',
+                     color = st['color'] )
+        axs[2].plot( dTS, 100 * ( compare.entropy_file( f, dTS ) - dS )
+                     / ( 3 * R ), 'x', ms = 3, color = st['color'] )
+    axs[0].axhline( 1e6 * 12 * np.pi**4 / 5 * R / theta0_mono21**3,
+                    color = 'k', ls = ':', lw = 1, label = f'T^3 law of '
+                    f'{MONO21}, Debye temperature at 0K '
+                    f'{theta0_mono21:.0f}K' )
+    axs[0].plot( T, 1e6 * cp / T**3, 'ko', ms = 3, mfc = 'none',
+                 label = compare.measured( f'{MONO21} (Cp, o)' ) )
+    axs[0].plot( dT, 1e6 * dcp / dT**3, 'kx', ms = 3,
+                 label = compare.measured( 'DeSorbo 1953 (Cp, x)' ) )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Cv / T^3 [uJ/(K^4 mol)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_ylim( -40, 40 )
+    axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_ylim( -0.5, 0.5 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( Tc[0], Tc[-1] )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[0].legend( frameon = False, fontsize = 6 )
+    axs[2].set_title( f'o: {MONO21} (S from Cp), x: DeSorbo 1953 (S)',
+                      loc = 'left', fontsize = 7 )
+    plots.save( fig, 'thermo.svg' )
+
+def print_thermo( n ):
+    T, cp = mono21()
+    print( f'{MONO21}: S at 298.16K from Cp {mono21_entropy( 298.16 ):.4f}, '
+           f'DeSorbo 1953 {CAL * 0.5684:.4f} J/(K mol)' )
+    print( f'{MONO21} against DeSorbo 1953, Cp/Cp-1 at', ', '.join(
+        f'{t:g}K {spct( c / ( CAL * d ) - 1 )}' for t, c in zip(
+            T, cp, strict = True ) for t2, d in zip(
+                desorbo_T, desorbo_cp, strict = True ) if t2 == t ) )
+    for lbl, d in n.items():
+        print( f'{lbl}: Debye temperature at 0K {d["theta0"]:.0f}K '
+               f'(NBS Monograph 21: {theta0_mono21:.0f}K)' )
+        print( f'  Cv/Cp-1 ({MONO21}) at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( T, d['mono21'],
+                                                    strict = True ) ) )
+        print( '  ranges:', ', '.join(
+            f'{lo}-{hi}K {spct( a )} to {spct( b )}' for ( lo, hi ), ( a, b )
+            in zip( cp_ranges, d['ranges'], strict = True ) ) )
+        print( '  Cv/Cp-1 (DeSorbo 1953) at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( desorbo_T, d['desorbo'],
+                                                    strict = True ) ) )
+        for k in ( 'mono21', 'desorbo' ):
+            print( f'  S/S-1 and phonon energies from it ({k}):', ', '.join(
+                f'{t:g}K {spct( s )} {100 * x:+.2f}%' for t, s, x in zip(
+                    s_at, d[f's_{k}'], d[f'dlnE_{k}'], strict = True ) ) )
     T = [ 20, 30, 50, 100, 200 ]
     c = { lbl : compare.cv_file( f, T ) for lbl, f in files() }
     a, b = c.values()
     print( 'Cv of the file over that of the Materials Project at',
            ', '.join( f'{t}K {x / y - 1:+.3f}' for t, x, y in zip(
                T, a, b, strict = True ) ) )
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
 
 def plot_xs_exfor( plt ):
     f = matutils.subdir( 'results' ) / fn
@@ -175,18 +316,66 @@ def plot_xs_exfor( plt ):
         f'{x:.4f}' for x in compare.total_xs( m, NC.ekin2wl(
             np.array( [ 1.0, 10.0 ] ) ) ) ), 'b' )
 
-validation = """
-# Validation of C_sg227_Diamond.ncmat against measured total cross sections,
+def validation():
+    n = numbers()
+    f, m = ( n[lbl] for lbl, _ in files() )
+    rg = lambda d, k: ( abs( d['ranges'][k][0] ), # noqa: E731
+                        abs( d['ranges'][k][1] ) )
+    span = lambda d, k: '{} to {}'.format( # noqa: E731
+        *( pct( x ) for x in sorted( rg( d, k ) ) ) )
+    T = mono21()[0]
+    low = ( T >= 15 ) & ( T <= 60 )
+    lo60 = ( f'{pct( f["mono21"][low].min() )} to'
+             f' {pct( f["mono21"][low].max() )}' )
+    i300 = s_at.index( 300 )
+    sm = mono21_entropy( 300.0 )
+    reason = (
+        f'The phonon spectrum of the Materials Project (mp-{mpid}, pheasy,'
+        f' DFT): the same mean squared displacement at 293 K as {fn}'
+        ' (0.00181 Aa^2), but its heat capacity is'
+        f' {span( m, 6 )} above the Cp of {MONO21} from 160 to 300 K, which'
+        ' a harmonic heat capacity can not exceed, and its entropy at 300 K'
+        f' {pct( m["s_mono21"][i300] )} above. At 15 to 40 K it is'
+        f' {span( m, 1 )} below (Debye temperature at 0 K'
+        f' {m["theta0"]:.0f} K against {theta0_mono21:.0f} K).' )
+    cp_comment = (
+        f'{MONO21} (Corruccini and Gniewek 1960): smoothed Cp from the'
+        ' calorimetry of Burk and Friedberg 1958, Desnoyers and Morrison 1958'
+        ' and DeSorbo 1953, from 15 K (stated accuracy at best 1% up to 20 K'
+        f' and 0.2% above 40 K). The harmonic heat capacity of {fn} is'
+        f' {span( f, 6 )} below from 160 to 300 K (Cp - Cv of diamond is'
+        ' below 0.1% there), so its phonons are slightly too stiff at room'
+        f' temperature, and within {pct( max( rg( f, 5 ) ) )} at 120 to 140'
+        f' K. At 15 to 60 K it is {lo60} above, which a harmonic'
+        ' heat capacity can not be: there it comes from the modes below'
+        ' 40.5 meV, where NCrystal extends the curve as E^2, with a Debye'
+        f' temperature at 0 K of {f["theta0"]:.0f} K against'
+        f' {theta0_mono21:.0f} K of the T^3 law of the publication. These'
+        ' modes carry little of the mean squared displacement (within 1.4%'
+        ' of that of the Materials Project at all temperatures). The'
+        f' Materials Project spectrum is {span( m, 6 )} above from 160 to'
+        f' 300 K and {span( m, 1 )} below from 15 to 40 K (Debye temperature'
+        f' at 0 K {m["theta0"]:.0f} K). The smoothed values of DeSorbo 1953'
+        f' alone (on request) differ from those of {MONO21} by up to 21% at'
+        ' 40 to 90 K, where his stated inaccuracy is 5 to 30%.' )
+    s_comment = (
+        'DeSorbo 1953, from his measured heat capacity, 50 to 300 K:'
+        f' {fn} is {pct( f["s_desorbo"][i300] )} below it at 300 K, which'
+        f' corresponds to phonon energies'
+        f' {100 * abs( f["dlnE_desorbo"][i300] ):.1f}% too high on average.'
+        f' The entropy integrated from the Cp of {MONO21} is'
+        f' {pct( sm / ( CAL * desorbo_S[-1] ) - 1 )} lower at 300 K: {fn} is'
+        f' {pct( f["s_mono21"][i300] )} below that, the Materials Project'
+        f' spectrum {pct( m["s_mono21"][i300] )} above. Below 150 K the'
+        ' entropy is less than 0.3 J/(K mol) and tests little.' )
+    return f"""\
+# Validation of {fn} against measured total cross sections,
 # displacements, heat capacity and entropy.
 
 [[datafile]]
-file = "C_sg227_Diamond_mp.ncmat"
-label = "Materials Project mp-66"
-reason = "The phonon spectrum of the Materials Project (mp-66, pheasy, DFT): \
-the same mean squared displacement at 293 K as C_sg227_Diamond.ncmat \
-(0.00181 Aa^2), but its heat capacity at 298 K is 1.6% above the measured \
-one, which a harmonic heat capacity can not exceed, and its entropy 1.1% \
-above."
+file = "{fn_mp}"
+label = "Materials Project mp-{mpid}"
+reason = {q( reason )}
 extra = true
 
 [[plot]]
@@ -234,38 +423,33 @@ element = "C"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "DeSorbo 1953, smoothed, from 40 K (the publication calls its \
-data below about 30 K of heuristic value only, and states an inaccuracy of \
-perhaps 5% at 70 K and about 30% at 40 K). The harmonic heat capacity of \
-C_sg227_Diamond.ncmat is within 1.3% of it from 90 to 130 K and 1.2 to 2.4% \
-below from 140 to 300 K (2.0% at 298 K). Cp - Cv of diamond is below 0.1% \
-there, so the phonon spectrum is slightly too stiff at room temperature, as \
-the entropy also shows. At 50 to 70 K it is 15 to 23% above, more than the \
-stated inaccuracy: the heat capacity there comes from the modes below about \
-40 meV, where the curve is extended as E^2 (1.1% of the modes). The \
-Materials Project spectrum is 1.4 to 2.8% above from 110 to 300 K and 8 to \
-10% above at 60 to 70 K, which a harmonic heat capacity can not be."
-xmin = 5
+comment = {q( cp_comment )}
+xmin = 10
 xmax = 300
 
 [[plot.data]]
+literature = "corruccini1960_diamond"
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "desorbo1953_diamond"
+extra = true
 gamma = [0, 0]
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "DeSorbo 1953, from the measured heat capacity, 50 to 300 K: \
-C_sg227_Diamond.ncmat is 2.3% below it at 298 K, which corresponds to \
-phonon energies 0.2% too high on average. The Materials Project spectrum is \
-1.1% above (energies 0.1% too low). Below 150 K the entropy is less than \
-0.3 J/(K mol) and tests little."
+comment = {q( s_comment )}
 xmin = 5
 xmax = 300
 
 [[plot.data]]
 literature = "desorbo1953_diamond_entropy"
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "corruccini1960_diamond_entropy"
 gamma = [0, 0]
 
 [[plot]]
@@ -282,8 +466,39 @@ def ref( authors, title, publication, year, doi ):
              publication, 'year' : year, 'doi' : doi }
 
 def datalib():
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_validation( fn, validation() )
     compare.export_datafile( fn_mp )
+    cref = ref( [ 'R.J.Corruccini', 'J.J.Gniewek' ], 'Specific heats and'
+                ' enthalpies of technical solids at low temperatures: a'
+                ' compilation from the literature', 'NBS Monograph 21 (1960)',
+                1960, '10.6028/NBS.MONO.21' )
+    T, cp = mono21()
+    k = T >= 15
+    r4 = lambda v: [ float( f'{x:.4g}' ) for x in v ] # noqa: E731
+    compare.export_literature(
+        'corruccini1960_diamond', cref,
+        'Heat capacity of diamond from 15 to 300 K, smoothed values of Table'
+        ' 4 of the publication (J/(g K), multiplied by 12.011 g/mol) from the'
+        ' measurements of Burk and Friedberg 1958, Desnoyers and Morrison'
+        ' 1958 and DeSorbo 1953. Stated accuracy at best about 1% up to 20 K'
+        ' and 0.2% above 40 K. The row at 10 K is left out: it is 18% above'
+        ' the T^3 law of Table 3 of the publication (Debye temperature 2200 K,'
+        ' up to 50 K), which the rows from 15 to 40 K follow within 3%.'
+        ' The enthalpy of Table 4 is not used: it is 2.87 times the integral'
+        ' of its heat capacity (12.011/4.184, values in cal/mol).',
+        'heat_capacity', [ { 'temperatures_K' : T[k],
+                             'cp_J_per_K_mol' : r4( cp[k] ) } ] )
+    k = T >= 50
+    compare.export_literature(
+        'corruccini1960_diamond_entropy', cref,
+        'Entropy of diamond from 50 to 300 K, integrated from the heat'
+        ' capacities of Table 4 of the publication (Cp/T, with Cp'
+        ' interpolated linearly in log-log, and as T^3 below 10 K).'
+        f' S(298.16 K) = {mono21_entropy( 298.16 ):.3f} J/(K mol), against'
+        f' {CAL * 0.5684:.3f} J/(K mol) of DeSorbo 1953.',
+        'entropy', [ { 'temperatures_K' : T[k],
+                       's_J_per_K_mol' : r4( mono21_entropy( T[k] ) ) } ],
+        calculated = True )
     dref = ref( [ 'W.DeSorbo' ], 'Specific heat of diamond at low '
                 'temperatures', 'The Journal of Chemical Physics 21 (1953) '
                 '876-880', 1953, '10.1063/1.1699050' )
@@ -326,7 +541,8 @@ def main():
     plot_structures()
     plot_vdos()
     plot_msd()
-    plot_thermo()
+    plot_thermo( plt )
+    print_thermo( numbers() )
     plot_xs_exfor( plt )
     datalib()
 

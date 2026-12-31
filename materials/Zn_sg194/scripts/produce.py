@@ -72,8 +72,18 @@ software from the Born-von Karman curve in Figure 7 (Zn section) of:
    ISBN: 978-3-540-09774-7 (Print) 978-3-540-38957-6 (Online)
    DOI: 10.1007/b19988
 
-Its mean squared displacement at 293K (0.0150Aa^2) is about 6% below the
-one measured in [1].
+Its mean squared displacement (msd) at 293K (0.0150Aa^2) is about 6% below
+the one measured in [1], but its rise from 100 to 300K matches the
+measured one within 1% (an offset of about 0.0009Aa^2 remains). Its heat
+capacity is within 2% of the measured one from 30 to 140K, less the
+electronic part and Cp - Cv [2].
+
+Known problem: from 1 to 20K the heat capacity is 19 to 136% above the
+measured one less the electronic part [2], which a harmonic heat capacity
+can not be. The curve starts at 5.55meV, and NCrystal extends it below as
+E^2 (2.3% of the modes, but 23% of the msd at 293K), with a Debye
+temperature at 0K of 228K against 300K [2] (328K from elastic constants,
+H. M. Ledbetter, J. Phys. Chem. Ref. Data 6 (1977) 1181).
 
 The shape of the anisotropic displacements (uij) is that measured at 300K
 in [1] (U33/U11=2.45). Only the shape is used, the magnitude of the
@@ -84,6 +94,8 @@ References:
       of Zinc: Evolution of Lattice Constants and Parameters of Thermal
       Motion in the Temperature Range of 40 to 500 K", Z. Anorg. Allg.
       Chem. 636 (2010) 309, https://doi.org/10.1002/zaac.200900460
+ [2]: R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Tables 3
+      and 4, https://doi.org/10.6028/NBS.MONO.21
 """
 
 dfpt_header = """
