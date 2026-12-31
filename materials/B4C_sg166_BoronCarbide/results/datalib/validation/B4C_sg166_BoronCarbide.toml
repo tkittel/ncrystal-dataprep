@@ -1,12 +1,13 @@
 summary = """
-Boron carbide in the ordered B12(CCC) model of B4C (rhombohedral, B12 icosahedra linked by C-C-C chains), with the cell measured by Clark and Hoard (1943) and the positions of the PBEsol relaxation of phonondb (mp-696746). Real boron carbide mostly has B11C icosahedra and C-B-C chains, with disorder, and a range of compositions. The VDOS curves and the shapes of the anisotropic displacements were calculated with Phonopy from the same phonondb entry.
+Boron carbide in the ordered B12(CCC) model of B4C (rhombohedral, B12 icosahedra linked by C-C-C chains), with the cell measured by Kwei and Morosin (1996, neutron powder diffraction at 298K) and the positions of the PBEsol relaxation of phonondb (mp-696746). Real boron carbide mostly has B11C icosahedra and C-B-C chains, with disorder. The VDOS curves and the shapes of the anisotropic displacements were calculated with Phonopy from the same phonondb entry.
 
-Against the calorimetry of Kelley (1941) the harmonic heat capacity is 1 to 4% below Cp from 62 to 295K, and the entropy at 298.15K 1.7% low. Against NIST-JANAF the entropy implies phonon energies within 1% of those of the curves up to room temperature and 3% lower at 1000K. The phonons of the Materials Project for the same model and for an ordered B11C(CBC) model agree within 2% in heat capacity from 200 to 298.15K. Natural boron absorbs strongly (614 barn per atom at 1.8Aa). No measured total cross sections were found.
+Against the calorimetry of Kelley (1941) the harmonic heat capacity is 1 to 4% below Cp from 62 to 295K, and the entropy at 298.15K 1.7% low. Against NIST-JANAF the entropy implies phonon energies within 1% of those of the curves up to room temperature and 3% lower at 1000K. Measured displacements exceed those of the file by 40 to 60%, which static disorder explains. Natural boron absorbs strongly (614 barn per atom at 1.8Aa). No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of B4C_sg166_BoronCarbide.ncmat against the heat capacity of
-# Kelley 1941 and the heat capacity and entropy of NIST-JANAF.
+# Kelley 1941, the heat capacity and entropy of NIST-JANAF and the
+# displacements of Kwei and Morosin 1996.
 
 [[plot]]
 kind = "heat_capacity"
@@ -38,6 +39,30 @@ xmax = 1500
 literature = "janaf_c008_b4c_entropy"
 divide_by = 5
 gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of B"
+cfg = [""]
+comment = "Kwei and Morosin 1996: mean Uiso of the two icosahedral sites B1 and B2 (18h each, equatorial and polar), in B4C ground from single crystals, by neutron powder diffraction at 12 and 298 K. The Uiso of the sites are 0.0045(3) and 0.0053(3) Aa^2 at 298 K, those of B4C_sg166_BoronCarbide.ncmat 0.0032 and 0.0033. At 12 K B1 has 0.0016(4) Aa^2, below the zero point motion of B4C_sg166_BoronCarbide.ncmat (0.0025), and B2 0.0040(5), which the authors take for static disorder (C on B2). From 12 to 298 K the mean rises by 0.0021(4) Aa^2, in B4C_sg166_BoronCarbide.ncmat by 0.0008: so large a rise would need far more low energy modes than the heat capacity of Kelley 1941 allows (Cv -3.2% from Cp from 62 to 100 K). Real boron carbide has B11C icosahedra and C-B-C chains, not the B12 C-C-C model of the file. The heat capacity constrains the curves far better than these displacements."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kwei1996_b4c_b"
+element = "B"
+
+[[plot]]
+kind = "msd"
+title = "displacements of C"
+cfg = [""]
+comment = "Kwei and Morosin 1996: Ueq of the chain-end site C4 (6c) in B4C ground from single crystals, by neutron powder diffraction at 12 and 298 K. The file has 0.0032 Aa^2 on this site at 298 K. The chain centre of real boron carbide is B (B3, 3b, Ueq 0.0093(14) Aa^2 at 298 K), C in the model of the file (0.0038)."
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kwei1996_b4c_c"
+element = "C"
 
 [[plot]]
 kind = "vdos"

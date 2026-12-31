@@ -21,12 +21,12 @@
 ##                                                                            ##
 ################################################################################
 
-# Writes results/B4C_sg166_BoronCarbide.ncmat: the cell of Clark and Hoard
-# (1943, COD 4124697) with the positions of the PBEsol relaxation of
-# mp-696746 in phonondb, and the VDOS curves and shapes of the
-# displacements (uij) of phonondb (scripts/phonons.py). Also output/ with
-# the Debye models of the file in NCrystal 4.4.6 instead, for comparisons
-# only.
+# Writes results/B4C_sg166_BoronCarbide.ncmat: the cell of Kwei and Morosin
+# (1996, Table 5, 298 K, input/kwei1996_table5.csv) with the positions of
+# the PBEsol relaxation of mp-696746 in phonondb, and the VDOS curves and
+# shapes of the displacements (uij) of phonondb (scripts/phonons.py). Also
+# output/ with the Debye models of the file in NCrystal 4.4.6 instead, for
+# comparisons only.
 
 import json
 
@@ -35,7 +35,7 @@ import NCrystal as NC
 from ncdataprep import matutils, phonons
 
 fn = 'B4C_sg166_BoronCarbide.ncmat'
-a, c = 5.60, 12.12
+a, c = 5.59849, 12.06642
 labels = ( 'B_eq', 'B_pol', 'C_end', 'C_mid' )
 
 header = """
@@ -48,16 +48,17 @@ C-C-C chains, which has the same composition.
 
 Lattice parameters of:
 
-   "The crystal structure of boron carbide"
-   Clark, H. K. and Hoard, J. L. [Journal of the American Chemical
-   Society 65, 1943]
-   DOI: https://dx.doi.org/10.1021/ja01251a026
-   Crystallography Open Database entry 4124697
-   https://www.crystallography.net/cod/4124697.html
+   "Structures of the boron-rich boron carbides from neutron powder
+   diffraction: implications for the nature of the inter-icosahedral
+   chains"
+   Kwei, G. H. and Morosin, B. [Journal of Physical Chemistry 100, 1996]
+   DOI: https://dx.doi.org/10.1021/jp953235j
 
-(a=5.60Aa, c=12.12Aa), with the atomic positions of the PBEsol calculation
-of mp-696746 in phonondb [2], whose cell is 0.3% larger in volume. Cells
-measured more recently for carbon-rich boron carbide differ by up to 0.4%.
+(a=5.59849Aa, c=12.06642Aa, B4C ground from single crystals, neutron
+powder diffraction at 298K), with the atomic positions of the PBEsol
+calculation of mp-696746 in phonondb [2], whose cell is 0.8% larger in
+volume. X-ray cells of carbon-rich boron carbide powders near B4C agree
+within 0.1%.
 
 This crystal structure is also compatible with structure obtained from:
 

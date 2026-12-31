@@ -24,11 +24,12 @@
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (phonondb and the Materials Project for
 # both models of the structure), entropy and heat capacity against
-# NIST-JANAF, heat capacity against the calorimetry of Kelley 1941, msd,
-# and scattering cross sections of the old and new file. Also a check of
-# the uij orientation with independent structure factors, and the files for
-# ncrystal-datalib: validation plots, the data of NIST-JANAF and of Kelley
-# 1941.
+# NIST-JANAF, heat capacity against the calorimetry of Kelley 1941, msd
+# against the neutron refinement of Kwei and Morosin 1996, and scattering
+# cross sections of the old and new file. Also measured cells compared, a
+# check of the uij orientation with independent structure factors, and the
+# files for ncrystal-datalib: validation plots, the data of NIST-JANAF, of
+# Kelley 1941 and of Kwei and Morosin 1996.
 
 import json
 
@@ -49,6 +50,7 @@ models = ( ( 'phonondb', 'phonondb mp-696746 (PBEsol, B12 C-C-C)' ),
              'Materials Project mp-1238815 (pheasy, B11C C-B-C)' ) )
 
 KELLEY = 'Kelley 1941'
+KWEI = 'Kwei and Morosin 1996'
 kelley_ranges = ( ( 54, 62 ), ( 62, 100 ), ( 100, 150 ), ( 150, 200 ),
                   ( 200, 295 ) )
 kelley_at = ( 54.5, 66.2, 80.1, 102.0, 153.5, 204.1, 294.3 )
@@ -71,6 +73,65 @@ def kelley():
     _, rows = read_table( 'kelley1941_table2.csv' )
     s, ds = rows[-1][1:]
     return T, CAL * cp, CAL * float( s ), CAL * float( ds )
+
+def kwei():
+    # Table 5 of Kwei and Morosin 1996 (B4C ground from single crystals):
+    # { ( quantity, T ) : ( value, sd ) }, cells in Aa and Aa^3,
+    # displacements in Aa^2.
+    _, rows = read_table( 'kwei1996_table5.csv' )
+    return { ( r[0], int( r[1] ) ) : ( float( r[2] ), float( r[3] ) )
+             for r in rows }
+
+def kwei_ueq( t ):
+    # Ueq and error at t (12 or 298 K) of the icosahedral B (mean of the
+    # two 18h sites B1 and B2) and of the chain-end C (C4, 6c).
+    k = kwei()
+    b = [ k[( f'U_B{i}', t )] for i in ( 1, 2 ) ]
+    return ( { 'B' : sum( v for v, _ in b ) / 2,
+               'C' : k[( 'U_C4', t )][0] },
+             { 'B' : np.hypot( *[ e for _, e in b ] ) / 2,
+               'C' : k[( 'U_C4', t )][1] } )
+
+def site_msd( t ):
+    # Ueq of each site of the new file at t: the mean msd per axis of
+    # phonondb (293 K), scaled by the msd of the element in the file at t
+    # over that of phonondb.
+    d = phonondb()
+    m = msd_at( matutils.subdir( 'results' ) / fn, t )
+    return { lbl : np.mean( [ v['U'] for v in s['axes'] ] ) * m[lbl[0]]
+             / d['elements'][lbl[0]]['msd'] for lbl, s in d['sites'].items() }
+
+def kwei_numbers():
+    # Sites of Kwei and Morosin against those of the file (B1 equatorial,
+    # B2 polar, B3 chain centre, C4 chain end), at 12 and 298 K.
+    k = kwei()
+    pairs = ( ( 'B1', 'B_eq' ), ( 'B2', 'B_pol' ), ( 'B3', 'C_mid' ),
+              ( 'C4', 'C_end' ) )
+    out = {}
+    for t in ( 12, 298 ):
+        m = site_msd( t )
+        out[t] = { s : ( *k[( f'U_{s}', t )], m[f] ) for s, f in pairs }
+    return out
+
+def cells():
+    # Measured cells (a, c in Aa, V in Aa^3) compared with the one used,
+    # those of Aselage and Tissot from 19.2 at.% C by analysis (batch and
+    # analysis in the label).
+    _, rows = read_table( 'aselage1992_table3.csv' )
+    k = kwei()
+    hexv = lambda a_, c_: np.sqrt( 3 ) / 2 * a_ * a_ * c_ # noqa: E731
+    ar, al = 5.19, np.radians( 65 + 18 / 60 )
+    out = [ ( 'Clark and Hoard 1943, hexagonal', 5.60, 12.12 ),
+            ( 'Clark and Hoard 1943, from a_r and alpha',
+              2 * ar * np.sin( al / 2 ),
+              ar * np.sqrt( 3 * ( 1 + 2 * np.cos( al ) ) ) ),
+            *( ( f'Aselage and Tissot 1992, {r[0]} ({r[1]}) at.% C',
+                 float( r[2] ), float( r[4] ) )
+               for r in rows if float( r[1] ) >= 19.2 ),
+            *( ( f'Kwei and Morosin 1996, {t} K', k[( 'a', t )][0],
+                 k[( 'c', t )][0] ) for t in ( 12, 298 ) ) ]
+    return [ ( lbl, a_, c_, hexv( a_, c_ ), hexv( a_, c_ ) / hexv( a, c )
+               - 1 ) for lbl, a_, c_ in out ]
 
 def cv_s( T ):
     # {label: (Cv, S)} per mol of atoms at temperatures T, of the old file,
@@ -179,12 +240,12 @@ def phonondb():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                        .read_text() )
 
-def variant( uij = True ):
-    # The new file without uij.
+def variant( uij = True, cell = ( a, c ) ):
+    # The new file without uij, or with another cell.
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     comp = NC.NCMATComposer()
-    comp.set_cellsg( a = a, b = a, c = c, alpha = 90, beta = 90, gamma = 120,
-                     spacegroup = '166:h' )
+    comp.set_cellsg( a = cell[0], b = cell[0], c = cell[1], alpha = 90,
+                     beta = 90, gamma = 120, spacegroup = '166:h' )
     comp.set_atomsites( [ ( el, *p, *( [ u ] if uij else [] ) )
                           for el, p, u in sites() ] )
     comp.transfer_dyninfo_objects( new, strict = True )
@@ -196,6 +257,8 @@ def structures():
     cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
     return [ ( 'new file', new, '-' ),
              ( 'new file without uij', variant( uij = False ), '-.' ),
+             ( 'new file, cell of Clark and Hoard 1943',
+               variant( cell = ( 5.60, 12.12 ) ), '-.' ),
              ( 'old file, mp-696746 (PBE cell)', cif( 'mp-696746.cif' ),
                '--' ),
              ( 'COD 4124697 (Clark and Hoard 1943, B12 C-C-C)',
@@ -319,8 +382,9 @@ def msd_at( f, t ):
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
 def plot_msd( plt ):
-    # msd of the old and new file, and Ueq of Sologub et al. 2012 (293K,
-    # B12.88C1.99: icosahedral B, chain-end C).
+    # msd of the old and new file, Ueq of Sologub et al. 2012 (293K,
+    # B12.88C1.99: icosahedral B, chain-end C) and of Kwei and Morosin 1996
+    # (B4C at 12 and 298 K: mean of the icosahedral B, chain-end C).
     T = np.linspace( 10, 1500, 60 )
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
@@ -335,6 +399,10 @@ def plot_msd( plt ):
                  label = 'phonondb (phonopy)' )
         ax.plot( [ 293 ] * len( ueq ), ueq, 'r^', ms = 4,
                  label = 'Ueq, Sologub et al. 2012 (B-rich)' )
+        for t, mk in ( ( 12, 'bv' ), ( 298, 'bo' ) ):
+            u, du = kwei_ueq( t )
+            ax.errorbar( [ t ], [ u[e] ], [ du[e] ], fmt = mk, ms = 4,
+                         label = f'Kwei and Morosin 1996, {t} K' )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1500 )
@@ -448,9 +516,43 @@ def validation():
         ' diffraction on boron-rich boron carbide (Sologub et al. 2012,'
         ' B12.88C1.99, with partly occupied chain sites) include static'
         ' disorder and are not shown.' )
+    kn = kwei_numbers()
+    u0, e0 = kwei_ueq( 12 )
+    u1, e1 = kwei_ueq( 298 )
+    m0, m1 = ( msd_at( matutils.subdir( 'results' ) / fn, t )['B']
+               for t in ( 12, 298 ) )
+    rise = ( u1['B'] - u0['B'], np.hypot( e0['B'], e1['B'] ), m1 - m0 )
+    b = { t : [ kn[t][s] for s in ( 'B1', 'B2' ) ] for t in kn }
+    msd_comment = {
+        'B' : f'{KWEI}: mean Uiso of the two icosahedral sites B1 and B2'
+        ' (18h each, equatorial and polar), in B4C ground from single'
+        ' crystals, by neutron powder diffraction at 12 and 298 K. The'
+        ' Uiso of the sites are'
+        f' {b[298][0][0]:.4f}({b[298][0][1] * 1e4:.0f}) and'
+        f' {b[298][1][0]:.4f}({b[298][1][1] * 1e4:.0f}) Aa^2 at 298 K,'
+        f' those of {fn} {b[298][0][2]:.4f} and {b[298][1][2]:.4f}. At 12 K'
+        f' B1 has {b[12][0][0]:.4f}({b[12][0][1] * 1e4:.0f}) Aa^2, below'
+        f' the zero point motion of {fn} ({b[12][0][2]:.4f}), and B2'
+        f' {b[12][1][0]:.4f}({b[12][1][1] * 1e4:.0f}), which the authors'
+        ' take for static disorder (C on B2). From 12 to 298 K the mean'
+        f' rises by {rise[0]:.4f}({rise[1] * 1e4:.0f}) Aa^2, in {fn} by'
+        f' {rise[2]:.4f}: so large a rise would need far more low energy'
+        ' modes than the heat capacity of Kelley 1941 allows (Cv'
+        f' {spct( r[1] )} from Cp from 62 to 100 K). Real boron carbide has'
+        ' B11C'
+        ' icosahedra and C-B-C chains, not the B12 C-C-C model of the'
+        ' file. The heat capacity constrains the curves far better than'
+        ' these displacements.',
+        'C' : f'{KWEI}: Ueq of the chain-end site C4 (6c) in B4C ground'
+        ' from single crystals, by neutron powder diffraction at 12 and 298'
+        f' K. The file has {kn[298]["C4"][2]:.4f} Aa^2 on this site at 298'
+        ' K. The chain centre of real boron carbide is B (B3, 3b, Ueq'
+        f' {kn[298]["B3"][0]:.4f}({kn[298]["B3"][1] * 1e4:.0f}) Aa^2 at 298'
+        f' K), C in the model of the file ({kn[298]["B3"][2]:.4f}).' }
     return f'''\
 # Validation of {fn} against the heat capacity of
-# Kelley 1941 and the heat capacity and entropy of NIST-JANAF.
+# Kelley 1941, the heat capacity and entropy of NIST-JANAF and the
+# displacements of Kwei and Morosin 1996.
 
 [[plot]]
 kind = "heat_capacity"
@@ -483,7 +585,19 @@ literature = "janaf_c008_b4c_entropy"
 divide_by = 5
 gamma = [0, 0]
 
-[[plot]]
+''' + ''.join( f'''[[plot]]
+kind = "msd"
+title = "displacements of {e}"
+cfg = [""]
+comment = {q( msd_comment[e] )}
+xmin = 5
+xmax = 1500
+
+[[plot.data]]
+literature = "kwei1996_b4c_{e.lower()}"
+element = "{e}"
+
+''' for e in elements ) + f'''[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
@@ -509,11 +623,36 @@ def export_kelley():
         ' international joules) with 1 cal = 4.184 J.', 'heat_capacity',
         [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : np.round( cp, 4 ) } ] )
 
+def export_kwei():
+    ref = { 'authors' : [ 'G.H.Kwei', 'B.Morosin' ], 'title' : 'Structures'
+            ' of the boron-rich boron carbides from neutron powder'
+            ' diffraction: implications for the nature of the'
+            ' inter-icosahedral chains', 'publication' : 'Journal of'
+            ' Physical Chemistry 100 (1996) 8031-8039', 'year' : 1996,
+            'doi' : '10.1021/jp953235j' }
+    what = { 'B' : 'Mean of the isotropic displacements Uiso of the two'
+             ' icosahedral boron sites B1 and B2 (18h each)', 'C' : 'Ueq'
+             ' (Tr U/3) of the chain-end carbon site C4 (6c)' }
+    u = [ kwei_ueq( t ) for t in ( 12, 298 ) ]
+    for e in elements:
+        compare.export_literature(
+            f'kwei1996_b4c_{e.lower()}', ref, f'{what[e]} in B4C ground'
+            ' from single crystals grown from a Cu melt (11B enriched), by'
+            ' time of flight neutron powder diffraction and Rietveld'
+            ' refinement with B11C icosahedra and C-B-C chains, at 12 and 298'
+            ' K (Table 5 of the publication). The values at 12 K include'
+            ' static disorder.', 'msd',
+            [ { 'temperatures_K' : [ 12.0, 298.0 ],
+                'msd_AA2' : [ round( x[0][e], 6 ) for x in u ],
+                'msd_err_AA2' : [ round( float( x[1][e] ), 6 )
+                                  for x in u ] } ] )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and the data of
-    # NIST-JANAF and of Kelley 1941.
+    # NIST-JANAF, of Kelley 1941 and of Kwei and Morosin 1996.
     compare.export_validation( fn, validation() )
     export_kelley()
+    export_kwei()
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
              ' Thermochemical Tables, Fourth Edition, table C-008 (boron'
              ' carbide)', 'publication' : 'Journal of Physical and Chemical'
@@ -547,6 +686,19 @@ def summary():
         for e, v in ( d if k is None else d[k] )['elements'].items():
             print( f'{k or "phonondb"}, {e}: msd at 293K {v["msd"]:.5f} '
                    f'Aa^2, mean energy {1e3 * v["mean_energy"]:.2f} meV' )
+    for lbl, a_, c_, v, dv in cells():
+        print( f'cell of {lbl}: a={a_:.5f} c={c_:.5f} Aa, V={v:.3f} Aa^3,'
+               f' {dv:+.2%} from the file' )
+    for t, row in kwei_numbers().items():
+        for st, ( u, du, m ) in row.items():
+            print( f'{KWEI}, {st} at {t} K: U {u:.4f}({du:.4f}) Aa^2, file'
+                   f' {m:.5f} ({m / u - 1:+.0%})' )
+    for t in ( 12, 298 ):
+        u, du = kwei_ueq( t )
+        m = msd_at( matutils.subdir( 'results' ) / fn, t )
+        print( f'{KWEI} at {t} K: B {u["B"]:.4f}({du["B"]:.4f}), C'
+               f' {u["C"]:.4f}({du["C"]:.4f}) Aa^2, file B {m["B"]:.5f}, C'
+               f' {m["C"]:.5f}' )
     for lbl, s in d['sites'].items():
         print( f'phonondb, {lbl}: uij anisotropy '
                f'{matutils.anisotropy( [ v["U"] for v in s["axes"] ] ):.3f}'

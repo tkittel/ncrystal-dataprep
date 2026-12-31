@@ -16,11 +16,13 @@
 - **uij added** for the four sites, shapes at 293K from phonondb
   (anisotropy 0.06 to 0.32). They change the Bragg cross section by less
   than 0.1%.
-- **Cell**: measured cell of Clark and Hoard 1943 (COD 4124697, a=5.60,
-  c=12.12 Aa) instead of the PBE cell of mp-696746 (a=5.6335, c=12.0774
-  Aa), with the positions of the PBEsol relaxation of phonondb. Density
-  from 2.4875 to 2.5086 g/cm3 (+0.8%), Bragg cross sections 1.3% different
-  on average.
+- **Cell**: measured cell of Kwei and Morosin 1996 (B4C ground from
+  single crystals, neutron powder diffraction at 298K, a=5.59849,
+  c=12.06642 Aa) instead of the PBE cell of mp-696746 (a=5.6335,
+  c=12.0774 Aa), with the positions of the PBEsol relaxation of phonondb.
+  Density from 2.4875 to 2.5211 g/cm3 (+1.4%), Bragg cross sections 1.6%
+  different on average. An earlier version of this work used the cell of
+  Clark and Hoard 1943 (a=5.60, c=12.12 Aa, 0.5% larger in volume).
 - Header rewritten: title and phase range, the structure model (B12
   icosahedra and C-C-C chains, while real boron carbide mostly has B11C
   icosahedra and C-B-C chains), cell and dynamics sources, a remark on the
@@ -57,12 +59,39 @@ at 298.15K and still 33% at 1000K.
   Born effective charges and dielectric tensor of the same calculations,
   of mp-696746 (the same B12(CCC) model) and mp-1238815 (B11C(CBC), Cm,
   ordered, on the convex hull), compared.
+- G. H. Kwei and B. Morosin, J. Phys. Chem. 100 (1996) 8031,
+  https://doi.org/10.1021/jp953235j: time of flight neutron powder
+  diffraction (11B enriched) of B4C ground from crystals grown from a Cu
+  melt, Rietveld refinement with B11C icosahedra and C-B-C chains. Table 5
+  (p. 8036), in `input/kwei1996_table5.csv`: a=5.59849(6),
+  c=12.06642(21) Aa, V=327.530(8) Aa^3 at 298K (cell used), a=5.5973(6),
+  c=12.0642(13) Aa at 12K, and the displacements of the four sites at
+  both temperatures (printed in units of 0.01 Aa^2). The occupancy of the
+  chain centre B3 at 298K is 1.01(2) in the text (p. 8036) and 0.978(18)
+  in Table 5. In Table 2 (p. 8035) the volume of set C, x=0.13, is printed
+  321.98 Aa^3, while its a and c give 331.98, and the B(5) coordinate is
+  labelled x but is z (6c, as in Table 1).
+- T. L. Aselage and R. G. Tissot, J. Am. Ceram. Soc. 75 (1992) 2207,
+  https://doi.org/10.1111/j.1151-2916.1992.tb04485.x: cells of 14 boron
+  carbide powders (amorphous B and graphite reacted at 2000 C) by X-ray
+  powder diffraction with a Si internal standard, 8.1 to 20.2 at.% C by
+  chemical analysis (B:C within about 5%). Table III (p. 2209), in
+  `input/aselage1992_table3.csv`: near B4C (19.2 to 20.2 at.% C) a=5.5980
+  to 5.5995 and c=12.0655 to 12.0740 Aa, apart from one sample of 19.6
+  at.% (batch 19.3) with a=5.6030, c=12.0802 Aa. Single phase up to
+  somewhat below 20 at.% C (p. 2209).
 - COD 4124697: H. K. Clark and J. L. Hoard, J. Am. Chem. Soc. 65 (1943)
-  2115, https://doi.org/10.1021/ja01251a026: cell used. The positions of
-  this early study are crude (Bragg cross sections 26% different on
-  average, with reflections that are weak in all other models, such as
-  (101) near 9 Aa). A correction was published (J. Am. Chem. Soc. 67
-  (1945) 2279), not read.
+  2115, https://doi.org/10.1021/ja01251a026: cell of the earlier version
+  of this work, from single crystal photographs. Its two cells disagree:
+  the rhombohedral a_r=5.19 Aa and alpha=65 deg 18' (p. 2115) give
+  a=5.600, c=12.18 Aa in hexagonal axes, not the a=5.60, c=12.12 Aa
+  printed with them. The summary (p. 2119) has alpha=66 deg 18', which
+  the correction (J. Am. Chem. Soc. 67 (1945) 2279,
+  https://doi.org/10.1021/ja01228a604) corrects to 65 deg 18'. The
+  positions are crude (Bragg cross sections 27% different on average,
+  with reflections that are weak in all other models, such as (101) near
+  9 Aa). In Table I (p. 2116) the heading "Carbon" stands above the
+  second 6h row, which the text makes boron.
 - COD 2235962: O. Sologub, Y. Michiue and T. Mori, Acta Cryst. E68 (2012)
   i67, https://doi.org/10.1107/S1600536812033132, B12.88C1.99 at 293K,
   with anisotropic displacements: compared.
@@ -100,10 +129,29 @@ at 298.15K and still 33% at 1000K.
 
 ## Structure
 
-The cell of Clark and Hoard with the positions of phonondb. Measured cells
-of carbon-rich boron carbide differ by up to 0.4% (c of 12.08 to 12.12
-Aa). The PBEsol cell of phonondb is 0.3% larger in volume than the one
-used. The ordered B12(CCC) model has the B4C composition, but real boron
+The cell of Kwei and Morosin 1996 at 298K with the positions of phonondb.
+Measured cells compared (V against the one used):
+
+| Cell | a [Aa] | c [Aa] | V [Aa^3] | V diff. |
+| --- | --- | --- | --- | --- |
+| Kwei and Morosin 1996, 298K (used) | 5.59849(6) | 12.06642(21) | 327.53 | |
+| Kwei and Morosin 1996, 12K | 5.5973(6) | 12.0642(13) | 327.33 | -0.06% |
+| Aselage and Tissot 1992, 20.2 at.% C | 5.5991(5) | 12.0740(17) | 327.81 | +0.08% |
+| Aselage and Tissot 1992, 19.4 at.% C | 5.5980(5) | 12.0707(20) | 327.59 | +0.02% |
+| Aselage and Tissot 1992, 19.2 at.% C | 5.5995(6) | 12.0707(28) | 327.76 | +0.07% |
+| Aselage and Tissot 1992, 19.6 at.% C (batch 19.7) | 5.5993(8) | 12.0655(31) | 327.60 | +0.02% |
+| Aselage and Tissot 1992, 19.6 at.% C (batch 19.3) | 5.6030(8) | 12.0802(34) | 328.43 | +0.28% |
+| Clark and Hoard 1943, hexagonal | 5.60 | 12.12 | 329.16 | +0.50% |
+| Clark and Hoard 1943, from a_r and alpha | 5.600 | 12.180 | 330.79 | +0.99% |
+| phonondb (PBEsol) | 5.6192 | 12.0683 | 330.02 | +0.76% |
+
+The neutron cell of Kwei and Morosin (B4C composition, measured at 298K)
+agrees with four of the five X-ray cells of Aselage and Tissot near B4C
+within 0.1% in volume. Clark and Hoard is 0.5% larger, in c (12.12 Aa
+lies between their 17.4 and 16.0 at.% C samples), and its own
+rhombohedral cell gives 12.18 Aa. The cell of Kwei and Morosin is
+therefore used. It changes the Bragg cross sections of the file by 0.7%
+on average against the cell of Clark and Hoard. The ordered B12(CCC) model has the B4C composition, but real boron
 carbide mostly has B11C icosahedra (C at a polar site) and C-B-C chains,
 with disorder. The ordered B11C(CBC) model of mp-1238815 differs by 6% in
 Bragg cross section, the boron-rich crystal of Sologub et al. by 11%:
@@ -112,11 +160,12 @@ Bragg cross section, the boron-rich crystal of Sologub et al. by 11%:
 
 | Structure | V [Aa^3] | density [g/cm3] | Bragg, mean diff. to new file |
 | --- | --- | --- | --- |
-| new file | 329.16 | 2.5086 | |
-| old file (mp-696746, PBE) | 331.94 | 2.4875 | 1.30% |
-| COD 4124697 (Clark and Hoard 1943, own positions) | 329.16 | 2.5086 | 26.4% |
-| mp-1238815 (B11C(CBC), PBE, 30 atoms in Cm) | 216.58 | 2.5417 | 6.1% |
-| COD 2235962 (Sologub et al. 2012, B12.88C1.99) | 336.42 | 2.4157 | 10.6% |
+| new file | 327.53 | 2.5211 | |
+| new file, cell of Clark and Hoard 1943 | 329.16 | 2.5086 | 0.72% |
+| old file (mp-696746, PBE) | 331.94 | 2.4875 | 1.62% |
+| COD 4124697 (Clark and Hoard 1943, own positions) | 329.16 | 2.5086 | 26.8% |
+| mp-1238815 (B11C(CBC), PBE, 30 atoms in Cm) | 216.58 | 2.5417 | 6.2% |
+| COD 2235962 (Sologub et al. 2012, B12.88C1.99) | 336.42 | 2.4157 | 11.0% |
 
 The model and the old file are kept, as the title says. A disordered
 B11C(CBC) model would need partly occupied sites (a decision for the
@@ -226,7 +275,27 @@ The three calculations agree, also for the msd (B 0.0031 to 0.0032, C
 Sologub et al. in their boron-rich crystal are larger (B 0.0053 to
 0.0054, chain-end C 0.0071 Aa^2), and so is their anisotropy along the
 chain. That crystal has partly occupied chain sites, so the values include
-static disorder. They were the basis of the old Debye models. The
+static disorder. They were the basis of the old Debye models.
+
+Kwei and Morosin 1996 (Table 5) refined the displacements of B4C ground
+from single crystals by neutron powder diffraction at 12 and 298K. Ueq of
+the sites against the file (the per-axis msd of phonondb scaled to the
+msd of the file at that temperature):
+
+| Site (Kwei and Morosin, file) | 12K measured | 12K file | 298K measured | 298K file |
+| --- | --- | --- | --- | --- |
+| B1, equatorial B (18h) | 0.0016(4) | 0.00246 | 0.0045(3) | 0.00325 |
+| B2, polar B (18h) | 0.0040(5) | 0.00248 | 0.0053(3) | 0.00326 |
+| B3, chain centre (B, C in the file) | 0.005(3) | 0.00273 | 0.0093(14) | 0.00381 |
+| C4, chain end (6c) | 0.0039(14) | 0.00231 | 0.0044(8) | 0.00323 |
+
+At 298K the measured values are 1.4 to 2.4 times those of the file. The
+mean of B1 and B2 rises by 0.0021(4) Aa^2 from 12 to 298K, the file by
+0.0008. A rise that large would need far more low energy modes than the
+heat capacity of Kelley allows (the file is 3% below Cp from 62 to 100K),
+and the 12K value of B1 is below the zero point motion of the file. The
+authors take the large values at 12K for static disorder (C on B2, B on
+C4). These displacements do not decide against the curves. The
 thermodynamic data favour the calculated phonons:
 
 ![msd](results/plots/msd.svg)
@@ -234,7 +303,7 @@ thermodynamic data favour the calculated phonons:
 ## Validation
 
 Natural boron has 20% B-10: at 1.8 Aa the absorption cross section is
-614 barn per atom, the scattering cross section 4.46 barn (4.38 in the
+614 barn per atom, the scattering cross section 4.41 barn (4.38 in the
 old file). Absorption is unchanged. Scattering cross sections of the old
 and new file at 293.15 and 77K:
 
@@ -245,8 +314,10 @@ ncrystal-datalib (`results/datalib/`, written by `scripts/plots.py`):
 plots of the heat capacity (to 298.15K, where Cp - Cv exceeds the
 differences between the three calculations) against the measured points
 of Kelley 1941 (54.5 to 294.3K) and NIST-JANAF C-008 (from 100K, shown
-as calculated), of the entropy (to 1500K) against NIST-JANAF C-008, and
-of the phonon spectra, and the summary of `results/summary.md`. No candidate data file: the Materials Project
+as calculated), of the entropy (to 1500K) against NIST-JANAF C-008, of the msd of B
+(mean of the icosahedral sites) and C (chain end) against Kwei and
+Morosin 1996 (12 and 298K), and of the phonon spectra, and the summary of
+`results/summary.md`. No candidate data file: the Materials Project
 calculations agree with phonondb, and the Debye models in `output/` are
 those of the file in NCrystal 4.4.6. The displacements of Sologub et al.
 2012 (boron-rich, partly occupied chain sites) are not shown, and no heat
@@ -259,5 +330,3 @@ capacities below 54K are in `input/`.
 - The structure model: B12(CCC) as in the title, or a model closer to
   real boron carbide (B11C icosahedra, C-B-C chains, disorder), which needs
   partly occupied sites.
-- A modern measured cell of B4C (Aselage and Tissot 1992,
-  not read) to replace the 1943 values.

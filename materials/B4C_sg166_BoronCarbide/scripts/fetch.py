@@ -25,8 +25,9 @@
 # structures compared (including the B11C(CBC) model of mp-1238815), the
 # phonons of phonondb (VDOS and uij used), the force constants of the
 # Materials Project for both models (second opinion), the heat capacity
-# from the NIST-JANAF tables, and the heat capacity of Kelley 1941
-# transcribed from its tables. EXFOR has no thermal cross sections
+# from the NIST-JANAF tables, the heat capacity of Kelley 1941 and the
+# measured cells of Aselage and Tissot 1992 and Kwei and Morosin 1996
+# (cell used) transcribed from their tables. EXFOR has no thermal cross sections
 # of boron carbide (see README.md).
 
 from ncdataprep import fetch
@@ -84,6 +85,58 @@ part,S_cal_per_K_mol,uncertainty
 0-53.1 K extrapolated,0.047,
 53.1-298.16 K graphical,6.427,
 S(298.16 K),6.47,0.07
+''' ),
+    'aselage1992_table3.csv' : (
+        '10.1111/j.1151-2916.1992.tb04485.x', 'T. L. Aselage and R. G.'
+        ' Tissot, J. Am. Ceram. Soc. 75 (1992) 2207', '''\
+# Aselage and Tissot, J. Am. Ceram. Soc. 75 (1992) 2207, Table III (p.
+# 2209): hexagonal cells a, c (Aa) and volumes V (Aa^3) of boron carbide
+# powders (amorphous B and graphite reacted at 2000 C) by X-ray powder
+# diffraction (Cu Kalpha, Si internal standard, room temperature), with the
+# errors printed, against the carbon concentration (at.%) of the batch and
+# of the chemical analysis (B:C ratios within about 5%, p. 2209).
+C_batch,C_analysis,a,a_sd,c,c_sd,V,V_sd,unsure
+20.5,20.2,5.5991,0.0005,12.0740,0.0017,327.809,0.065,0
+20.0,19.4,5.5980,0.0005,12.0707,0.0020,327.592,0.065,0
+20.0,19.2,5.5995,0.0006,12.0707,0.0028,327.763,0.086,0
+19.7,19.6,5.5993,0.0008,12.0655,0.0031,327.596,0.100,0
+19.3,19.6,5.6030,0.0008,12.0802,0.0034,328.440,0.107,0
+19.0,18.8,5.6030,0.0008,12.0909,0.0028,328.722,0.096,0
+18.6,18.7,5.6032,0.0005,12.0909,0.0021,328.745,0.065,0
+18.2,17.4,5.6071,0.0003,12.1032,0.0015,329.540,0.044,0
+15.4,16.0,5.6152,0.0003,12.1411,0.0013,331.525,0.040,0
+13.3,12.8,5.6244,0.0003,12.1727,0.0010,333.482,0.035,0
+11.8,12.3,5.6286,0.0003,12.1748,0.0013,334.039,0.042,0
+10.0,10.4,5.6344,0.0007,12.1793,0.0030,334.847,0.096,0
+8.7,9.3,5.6438,0.0006,12.1750,0.0018,335.851,0.065,0
+7.7,8.1,5.6440,0.0009,12.1731,0.0025,335.818,0.095,0
+''' ),
+    'kwei1996_table5.csv' : (
+        '10.1021/jp953235j', 'G. H. Kwei and B. Morosin, J. Phys. Chem. 100'
+        ' (1996) 8031', '''\
+# Kwei and Morosin, J. Phys. Chem. 100 (1996) 8031, Table 5 (p. 8036): B4C
+# ground from single crystals (grown from a Cu melt, 11B enriched), time of
+# flight neutron powder diffraction, Rietveld refinement in R-3m with C-B-C
+# chains, at 12 and 298 K: cell (Aa, Aa^3) and displacements (Aa^2,
+# printed in units of 0.01 Aa^2), with the errors printed. B1 and B2 are
+# the icosahedral 18h sites (Uiso), B3 the chain centre (3b) and C4 the
+# chain end (6c) (Ueq = Tr U/3). The text (p. 8036) gives the occupancy of
+# B3 as 1.01(2), the table 0.978(18) at 298 K.
+quantity,T_K,value,sd
+a,12,5.5973,0.0006
+c,12,12.0642,0.0013
+V,12,327.33,0.09
+a,298,5.59849,0.00006
+c,298,12.06642,0.00021
+V,298,327.530,0.008
+U_B1,12,0.0016,0.0004
+U_B2,12,0.0040,0.0005
+U_B3,12,0.005,0.003
+U_C4,12,0.0039,0.0014
+U_B1,298,0.0045,0.0003
+U_B2,298,0.0053,0.0003
+U_B3,298,0.0093,0.0014
+U_C4,298,0.0044,0.0008
 ''' ),
 }
 

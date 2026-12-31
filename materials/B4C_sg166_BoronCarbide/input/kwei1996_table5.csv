@@ -1,0 +1,23 @@
+# Kwei and Morosin, J. Phys. Chem. 100 (1996) 8031, Table 5 (p. 8036): B4C
+# ground from single crystals (grown from a Cu melt, 11B enriched), time of
+# flight neutron powder diffraction, Rietveld refinement in R-3m with C-B-C
+# chains, at 12 and 298 K: cell (Aa, Aa^3) and displacements (Aa^2,
+# printed in units of 0.01 Aa^2), with the errors printed. B1 and B2 are
+# the icosahedral 18h sites (Uiso), B3 the chain centre (3b) and C4 the
+# chain end (6c) (Ueq = Tr U/3). The text (p. 8036) gives the occupancy of
+# B3 as 1.01(2), the table 0.978(18) at 298 K.
+quantity,T_K,value,sd
+a,12,5.5973,0.0006
+c,12,12.0642,0.0013
+V,12,327.33,0.09
+a,298,5.59849,0.00006
+c,298,12.06642,0.00021
+V,298,327.530,0.008
+U_B1,12,0.0016,0.0004
+U_B2,12,0.0040,0.0005
+U_B3,12,0.005,0.003
+U_C4,12,0.0039,0.0014
+U_B1,298,0.0045,0.0003
+U_B2,298,0.0053,0.0003
+U_B3,298,0.0093,0.0014
+U_C4,298,0.0044,0.0008

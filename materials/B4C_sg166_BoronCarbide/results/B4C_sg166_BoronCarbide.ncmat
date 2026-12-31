@@ -9,16 +9,17 @@ NCMAT v8
 #
 # Lattice parameters of:
 #
-#    "The crystal structure of boron carbide"
-#    Clark, H. K. and Hoard, J. L. [Journal of the American Chemical
-#    Society 65, 1943]
-#    DOI: https://dx.doi.org/10.1021/ja01251a026
-#    Crystallography Open Database entry 4124697
-#    https://www.crystallography.net/cod/4124697.html
+#    "Structures of the boron-rich boron carbides from neutron powder
+#    diffraction: implications for the nature of the inter-icosahedral
+#    chains"
+#    Kwei, G. H. and Morosin, B. [Journal of Physical Chemistry 100, 1996]
+#    DOI: https://dx.doi.org/10.1021/jp953235j
 #
-# (a=5.60Aa, c=12.12Aa), with the atomic positions of the PBEsol calculation
-# of mp-696746 in phonondb [2], whose cell is 0.3% larger in volume. Cells
-# measured more recently for carbon-rich boron carbide differ by up to 0.4%.
+# (a=5.59849Aa, c=12.06642Aa, B4C ground from single crystals, neutron
+# powder diffraction at 298K), with the atomic positions of the PBEsol
+# calculation of mp-696746 in phonondb [2], whose cell is 0.8% larger in
+# volume. X-ray cells of carbon-rich boron carbide powders near B4C agree
+# within 0.1%.
 #
 # This crystal structure is also compatible with structure obtained from:
 #
@@ -45,7 +46,7 @@ NCMAT v8
 #       https://doi.org/10.18434/T42S31
 #
 @CELL
-  lengths 5.6 !! 12.12
+  lengths 5.59849 !! 12.06642
   angles 90 90 120
 @SPACEGROUP
   166:h

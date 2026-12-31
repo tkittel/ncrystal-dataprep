@@ -1,0 +1,20 @@
+{
+ "id": "kwei1996_b4c_b",
+ "reference": {
+  "authors": ["G.H.Kwei", "B.Morosin"],
+  "title": "Structures of the boron-rich boron carbides from neutron powder diffraction: implications for the nature of the inter-icosahedral chains",
+  "publication": "Journal of Physical Chemistry 100 (1996) 8031-8039",
+  "year": 1996,
+  "doi": "10.1021/jp953235j"
+ },
+ "origin": "Mean of the isotropic displacements Uiso of the two icosahedral boron sites B1 and B2 (18h each) in B4C ground from single crystals grown from a Cu melt (11B enriched), by time of flight neutron powder diffraction and Rietveld refinement with B11C icosahedra and C-B-C chains, at 12 and 298 K (Table 5 of the publication). The values at 12 K include static disorder.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [12.0, 298.0],
+   "msd_AA2": [0.0028, 0.0049],
+   "msd_err_AA2": [0.00032, 0.000212]
+  }
+ ]
+}
