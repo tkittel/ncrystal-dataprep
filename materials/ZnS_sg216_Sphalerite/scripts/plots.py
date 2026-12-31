@@ -23,11 +23,12 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the file, phonondb and Materials Project), heat capacity and
-# entropy against Robie and Hemingway (1995), and total cross sections of the
-# file of NCrystal 4.4.6, the proposed file and the phonondb variant. Also the
-# files for ncrystal-datalib: validation plots, the data of Robie and
-# Hemingway and the phonondb variant.
+# curves (of the file of NCrystal 4.4.6, phonondb and Materials Project), heat
+# capacity and entropy against Gurevich et al. (2016, 13 to 313 K) and Robie
+# and Hemingway (1995, 298.15 to 1300 K), and total cross sections of the file
+# of NCrystal 4.4.6, the same with the quick fix and the proposed file. Also
+# the files for ncrystal-datalib: validation plots and the data of Gurevich
+# et al. and of Robie and Hemingway.
 
 import json
 
@@ -37,8 +38,11 @@ import numpy as np
 from ncdataprep import compare, matutils, plots
 
 fn = 'ZnS_sg216_Sphalerite.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 elements = ( 'Zn', 'S' )
+OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX), a=5.4145' )
+FIX = compare.candidate( 'VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961)' )
+NEW = compare.proposed( 'phonondb mp-10695 (PBEsol), a=5.4093' )
+GUR = 'Gurevich et al. 2016'
 # R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
 # (1995), p. 170, sphalerite: T (K), Cp and S (J/(K mol ZnS)).
 rh_T = ( 298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300 )
@@ -46,14 +50,45 @@ rh_cp = ( 45.76, 45.82, 48.30, 49.93, 51.12, 52.04, 52.79, 53.42, 53.96,
           54.43, 54.85, 55.23 )
 rh_S = ( 58.70, 58.98, 72.53, 83.50, 92.71, 100.66, 107.66, 113.92, 119.57,
          124.74, 129.49, 133.90 )
+# Measured Cp of Gurevich et al. below this temperature (13.23, 16.01 and
+# 17.97 K) are left out: they are 48, 27 and 10% below the smoothed values
+# of the same publication, which do not follow them. Smoothed entropies are
+# used from 14 K, within the measured range.
+gur_tmin_cp, gur_tmin_s = 19.0, 14.0
 
 def files():
-    return ( ( compare.old( 'Jumpertz 1955, a=5.4145' ),
-               matutils.subdir( 'input' ) / fn ),
-             ( compare.proposed( 'Skinner 1961, a=5.4093' ),
-               matutils.subdir( 'results' ) / fn ),
-             ( compare.candidate( 'VDOS of phonondb mp-10695 (PBEsol)' ),
-               matutils.subdir( 'output' ) / fn_phonondb ) )
+    return ( ( OLD, matutils.subdir( 'input' ) / fn ),
+             ( FIX, matutils.subdir( 'results' ) / fn ),
+             ( NEW, matutils.subdir( 'output' ) / fn ) )
+
+def thermo_files():
+    # The data files with different VDOS curves (the quick fix keeps those
+    # of NCrystal 4.4.6).
+    return files()[0], files()[2]
+
+def gurevich( n ):
+    # Data set n (1: measured Cp, 2: smoothed Cp, 3: smoothed entropy) of
+    # the ThermoML file of Gurevich et al. 2016: T (K), value and expanded
+    # uncertainty (95%), per mol of ZnS.
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / 'gurevich2016_thermoml.json' ).read_text() )
+    p = d['PureOrMixtureData'][n-1]
+    assert p['nPureOrMixtureDataNumber'] == n
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
+
+def gurevich_cp():
+    # Measured Cp, with the points used (sel).
+    t, cp, u = gurevich( 1 )
+    return t, cp, u, t >= gur_tmin_cp
+
+def gurevich_s():
+    t, S, u = gurevich( 3 )
+    sel = t >= gur_tmin_s
+    return t[sel], S[sel], u[sel]
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -86,21 +121,19 @@ def plot_structures( plt ):
 
 def plot_vdos( plt ):
     E, ph = read_curves()
-    f = matutils.subdir( 'results' ) / fn
+    f = matutils.subdir( 'input' ) / fn
     Em, gm, am = compare.mp_phonon_dos( 10695 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     for ax, el in zip( axs, elements, strict = True ):
         Ef, gf = compare.full_vdos( f, el )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2018 '
-                 'and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb mp-10695 '
-                 '(PBEsol, version of NIMS MDR)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **compare.style( OLD ) )
+        ax.plot( 1e3 * E, ph[el] / 1e3, label = NEW, **compare.style( NEW ) )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.set_ylim( 0, None )
-    axs[1].plot( 1e3 * Em, gm / 1e3, ':', color = 'k', lw = 1,
-                 label = f'Materials Project mp-10695 (total, a={am:.3f})' )
+    lbl = compare.candidate( f'Materials Project mp-10695 (total, a={am:.3f})' )
+    axs[1].plot( 1e3 * Em, gm / 1e3, label = lbl, **compare.style( lbl ) )
     for ax in axs:
         ax.legend( frameon = False, fontsize = 8, loc = 'upper left' )
     axs[1].set_xlabel( 'Energy [meV]' )
@@ -109,7 +142,7 @@ def plot_vdos( plt ):
 
 def plot_thermo():
     T = np.asarray( rh_T )
-    dev = compare.plot_thermo( files()[1:], T, np.asarray( rh_cp ) / 2,
+    dev = compare.plot_thermo( thermo_files(), T, np.asarray( rh_cp ) / 2,
                                np.asarray( rh_S ) / 2,
                                'Robie and Hemingway 1995', 1300 )
     for lbl, ( dc, ds ) in dev.items():
@@ -118,14 +151,57 @@ def plot_thermo():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 298.15, 500, 800, 1300 ) ) )
 
+def plot_gurevich( plt ):
+    # Cv of the curves against the Cp measured by Gurevich et al. (points
+    # left out open), Cv/Cp-1 with the uncertainty of Cp (band), and the
+    # harmonic entropy against the measured one, per mol of atoms.
+    T, cp, u, sel = gurevich_cp()
+    Ts, S, us = gurevich_s()
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ),
+                             layout = 'constrained' )
+    Tc = np.linspace( 2, 120, 300 )
+    for ( lbl, f ), st in zip( thermo_files(),
+                               compare.styles( [ OLD, NEW ] ), strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T[sel], 100 * ( compare.cv_file( f, T[sel] )
+                                     / ( cp[sel] / 2 ) - 1 ),
+                     marker = 'o', ms = 3, label = lbl, **st )
+        axs[2].plot( Ts, 100 * ( compare.entropy_file( f, Ts ) / ( S / 2 )
+                                 - 1 ), marker = 'o', ms = 3, label = lbl,
+                     **st )
+    meas = compare.measured( f'{GUR} (adiabatic calorimetry)' )
+    axs[0].errorbar( T[sel], cp[sel] / 2, u[sel] / 2, fmt = 'o', ms = 3,
+                     label = f'Cp, {meas}', **compare.style( meas ) )
+    axs[0].plot( T[~sel], cp[~sel] / 2, 'o', ms = 3, mfc = 'none',
+                 color = 'k', label = f'Cp, {GUR}, left out' )
+    axs[1].fill_between( T[sel], -100 * u[sel] / cp[sel],
+                         100 * u[sel] / cp[sel], color = '0.85',
+                         label = f'uncertainty of {GUR} (95%)' )
+    axs[2].fill_between( Ts, -100 * us / S, 100 * us / S, color = '0.85',
+                         label = f'uncertainty of {GUR} (95%)' )
+    axs[0].set_xlim( 0, 120 )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[2].set_ylabel( 'S / S(measured) - 1 [%]' )
+    for ax in axs[1:]:
+        ax.set_xlim( 0, 320 )
+        ax.set_ylim( -4, 20 )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'gurevich.svg' )
+
 def plot_xs( plt ):
-    # Total cross sections of the file of NCrystal 4.4.6, the proposed file
-    # and the phonondb variant, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, the same with the
+    # quick fix and the proposed file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 800 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-' ),
                                    strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
@@ -146,6 +222,10 @@ def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
 
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
 def q( text ):
     # A text as a TOML string (on one line).
     return json.dumps( text, ensure_ascii = False )
@@ -154,58 +234,84 @@ def msd_at( f, t = 293.0 ):
     info = NC.createInfo( f'{f};temp={t}K' )
     return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
 
-def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of Robie and Hemingway (per mol of atoms).
-    T = np.asarray( rh_T )
-    return list( rh_T ), [
-        ( compare.cv_file( f, T ) / ( np.asarray( rh_cp ) / 2 ) - 1,
-          ( compare.entropy_file( f, T ) - np.asarray( rh_S ) / 2 )
-          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+def numbers():
+    # Per data file of thermo_files(): Cv/Cp-1 and S/S-1 against the
+    # smoothed values of Gurevich et al. at the temperatures of gur_at, with
+    # their relative uncertainties, the mean Cv/Cp-1 over the measured
+    # points in the ranges of gur_ranges, and the change of the phonon
+    # energies implied by the entropy of Robie and Hemingway (dlnE, positive
+    # where the measured entropy is lower) at their temperatures.
+    Tg, cpg, ug = gurevich( 2 )
+    _, Sg, usg = gurevich( 3 )
+    at = [ int( np.argmin( abs( Tg - t ) ) ) for t in gur_at ]
+    t, cp, u, sel = gurevich_cp()
+    ranges = [ sel & ( t >= lo ) & ( t < hi ) for lo, hi in gur_ranges ]
+    out = {}
+    for lbl, f in thermo_files():
+        r = compare.cv_file( f, t ) / ( cp / 2 ) - 1
+        out[lbl] = {
+            'cv' : compare.cv_file( f, Tg[at] ) / ( cpg[at] / 2 ) - 1,
+            's' : compare.entropy_file( f, Tg[at] ) / ( Sg[at] / 2 ) - 1,
+            'raw' : [ r[x].mean() for x in ranges ],
+            'dlnE' : ( compare.entropy_file( f, rh_T ) - np.asarray( rh_S )
+                       / 2 ) / ( 3 * compare.R ) }
+    unc = { 'cv' : ug[at] / cpg[at], 's' : usg[at] / Sg[at],
+            'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
+    return out, unc
+
+gur_at = ( 20, 30, 50, 75, 100, 150, 200, 300 )
+gur_ranges = ( ( 19, 30 ), ( 30, 60 ), ( 60, 90 ), ( 90, 150 ),
+               ( 150, 320 ) )
 
 def validation():
-    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
-    at = { t : T.index( t ) for t in ( 298.15, 400, 800, 1300 ) }
-    f, fpd = ( f for _, f in files()[1:] )
-    m, mpd = msd_at( f ), msd_at( fpd )
-    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-10695, with Born charges) from which the curves of'
-        f' {fn} were made. The entropy of Robie and Hemingway 1995 at 298.15'
-        f' K implies phonon energies {pct( spd[at[298.15]] )} below its own,'
-        f' and {pct( s[at[298.15]] )} above those of {fn}. Its mean squared'
-        f' displacements at 293 K are {mpd["Zn"]:.4f} (Zn) and'
-        f' {mpd["S"]:.4f} Aa^2 (S), {rel( mpd["Zn"], m["Zn"] )} and'
-        f' {rel( mpd["S"], m["S"] )} from those of {fn}.' )
+    n, unc = numbers()
+    new, old = n[NEW], n[OLD]
+    i = { t : k for k, t in enumerate( gur_at ) }
+    r = { t : k for k, t in enumerate( rh_T ) }
+    m = msd_at( files()[2][1] )
+    cv3 = lambda d: ', '.join( pct( d['cv'][i[t]] ) # noqa: E731
+                                for t in ( 20, 50, 100 ) )
     cp_comment = (
-        'Robie and Hemingway 1995 (an evaluation of calorimetric data). The'
-        f' harmonic Cv of {fn} is {pct( c[at[298.15]] )} below Cp at 298.15'
-        f' K and {pct( c[at[400]] )} at 400 K, that of phonondb'
-        f' {pct( cpd[at[298.15]] )} and {pct( cpd[at[400]] )}. Cp exceeds'
-        ' the harmonic Cv by thermal expansion and anharmonicity, more than'
-        f' the two differ (by at most {pct( max( abs( c - cpd ) ) )} up to'
-        f' {T[-1]:g} K), so the heat capacity does not tell them apart and'
-        ' the plot ends at 400 K. The measurements of Gurevich et al. 2016'
-        ' (adiabatic calorimetry from 13 to 313 K) are not among the data'
-        ' used.' )
+        f'{GUR} (adiabatic calorimetry, uncertainties of 95% evaluated by'
+        f' NIST TRC) and Robie and Hemingway 1995 (an evaluation). The'
+        f' harmonic Cv of {fn} (phonondb mp-10695) is above the measured Cp'
+        f' by {cv3( new )} at 20, 50 and 100 K (uncertainties'
+        f' {", ".join( pct( unc["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}):'
+        ' its acoustic phonons are slightly too soft (Cv can not exceed Cp,'
+        ' so the excess is a lower bound of the error). The curves made with'
+        ' OCLIMAX from the 2018 version of phonondb mp-10695 are softer,'
+        f' {cv3( old )} above. From about'
+        ' 150 K both lie below Cp by more than they differ (thermal'
+        f' expansion and anharmonicity: {spct( new["cv"][i[300]] )} and'
+        f' {spct( old["cv"][i[300]] )} at 300 K), so only below 150 K does'
+        ' the heat capacity tell them apart. The plot ends with the'
+        ' measurements, at 320 K.'
+        ' The three points of Gurevich et al. below 19 K are left out: they'
+        ' are 10 to 48% below the smoothed values of the publication, which'
+        ' do not follow them.' )
     s_comment = (
-        'Robie and Hemingway 1995. The entropy implies phonon energies'
-        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
-        f' {pct( spd[at[298.15]] )} below those of phonondb, and'
-        f' {pct( s[at[800]] )} and {pct( spd[at[800]] )} below them at'
-        f' 800 K ({pct( s[at[1300]] )} and {pct( spd[at[1300]] )} at 1300'
-        ' K), as the phonons soften with thermal expansion.' )
-    return f'''\
+        f'{GUR} (from 14 K) and Robie and Hemingway 1995. The harmonic'
+        f' entropy of {fn} is {spct( new["s"][i[50]] )},'
+        f' {spct( new["s"][i[100]] )} and {spct( new["s"][i[300]] )} from'
+        f' that of {GUR} at 50, 100 and 300 K (uncertainties'
+        f' {", ".join( pct( unc["s"][i[t]] ) for t in ( 50, 100, 300 ) )}),'
+        ' that of the curves made with OCLIMAX from the 2018 version of'
+        f' phonondb mp-10695 {spct( old["s"][i[50]] )},'
+        f' {spct( old["s"][i[100]] )} and {spct( old["s"][i[300]] )}. At'
+        ' higher temperatures the'
+        ' phonons soften with thermal expansion: the entropy of Robie and'
+        f' Hemingway implies phonon energies {pct( new["dlnE"][r[800]] )}'
+        f' below those of {fn} at 800 K and'
+        f' {pct( new["dlnE"][r[1300]] )} at 1300 K.' )
+    vdos_reason = (
+        'No measured phonon spectrum of ZnS is shown: that of Vagelatos,'
+        ' Wehe and King 1974 (inelastic neutron scattering) is not among the'
+        f' data used. The mean squared displacements at 293 K are'
+        f' {m["Zn"]:.4f} (Zn) and {m["S"]:.4f} Aa^2 (S), with no measured'
+        ' values among the data used.' )
+    return f"""\
 # Validation of {fn} against the heat capacity and entropy
-# of Robie and Hemingway 1995.
-
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+# of Gurevich et al. 2016 and Robie and Hemingway 1995.
 
 [[plot]]
 kind = "heat_capacity"
@@ -213,7 +319,12 @@ title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
-xmax = 400
+xmax = 320
+
+[[plot.data]]
+literature = "gurevich2016_zns"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "robie1995_zns"
@@ -229,6 +340,11 @@ xmin = 5
 xmax = 1300
 
 [[plot.data]]
+literature = "gurevich2016_zns_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "robie1995_zns_entropy"
 divide_by = 2
 gamma = [0, 0]
@@ -237,16 +353,45 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = {q( 'No measured phonon spectrum of ZnS is shown: that of'
-                     ' Vagelatos, Wehe and King 1974 (inelastic neutron'
-                     ' scattering) is not among the data used.' )}
-'''
+no_data_reason = {q( vdos_reason )}
+"""
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of Robie and
-    # Hemingway 1995 and the data file with the phonon spectra of phonondb.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, the data of Gurevich et al. 2016 and of Robie and
+    # Hemingway 1995.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'V.M.Gurevich', 'V.O.Osadchii', 'V.B.Polyakov',
+                          'K.S.Gavrichev', 'E.G.Osadchii' ], 'title' :
+            'Heat capacity and thermodynamic functions of sphalerite:'
+            ' Implication to sulfide solid-state galvanic cell measurements',
+            'publication' : 'Thermochimica Acta 641 (2016) 14-23',
+            'year' : 2016, 'doi' : '10.1016/j.tca.2016.08.006' }
+    src = ( ' of sphalerite (cubic ZnS, 99.99%) per mol of ZnS, measured by'
+            ' vacuum adiabatic calorimetry, from the ThermoML file of the'
+            ' publication in the ThermoML archive of NIST TRC'
+            ' (https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json),'
+            ' with the expanded uncertainties (95%) evaluated there.' )
+    T, cp, u, sel = gurevich_cp()
+    compare.export_literature(
+        'gurevich2016_zns', ref, 'Heat capacity Cp' + src + ' The measured'
+        f' points (data set 1) from {T[sel][0]:g} to {T[sel][-1]:g} K. The'
+        f' three points below {gur_tmin_cp:g} K (13.23, 16.01 and 17.97 K)'
+        ' are left out: they are 48, 27 and 10% below the smoothed values of'
+        ' the publication (data set 2), which do not follow them.',
+        'heat_capacity', [ { 'temperatures_K' : T[sel],
+                             'cp_J_per_K_mol' : cp[sel],
+                             'cp_err_J_per_K_mol' : u[sel] } ],
+        stated_at = 'https://www.nist.gov/open/license' )
+    Ts, S, us = gurevich_s()
+    compare.export_literature(
+        'gurevich2016_zns_entropy', ref, 'Entropy' + src + ' The smoothed'
+        f' values (data set 3) from {Ts[0]:g} K, in the measured range'
+        ' (13 to 313 K), with the extrapolation of the publication below'
+        ' 13 K.', 'entropy', [ { 'temperatures_K' : Ts,
+                                 's_J_per_K_mol' : S,
+                                 's_err_J_per_K_mol' : us } ],
+        stated_at = 'https://www.nist.gov/open/license' )
     ref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
             'Thermodynamic properties of minerals and related substances at'
             ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
@@ -278,20 +423,31 @@ def summary():
            f'{1e3 * np.trapezoid( Em * gm, Em ):.2f} meV, S at 298.15K '
            f'{compare.entropy( Em, gm, 298.15 ):.3f} J/(K mol atoms)' )
     for el in elements:
-        for lbl, f in files()[1:]:
+        for lbl, f in thermo_files():
             e, g = compare.full_vdos( f, el )
             print( f'{el}, {lbl}: mean energy '
                    f'{1e3 * np.trapezoid( e * g, e ):.2f} meV' )
-    for lbl, f in files()[1:]:
+    n, unc = numbers()
+    for lbl, f in thermo_files():
+        d = n[lbl]
+        print( f'{lbl}, against {GUR} (smoothed):' )
+        for k, t in enumerate( gur_at ):
+            print( f'  {t:g} K: Cv/Cp-1 {spct( d["cv"][k] )} (uncertainty'
+                   f' {pct( unc["cv"][k] )}), S/S-1 {spct( d["s"][k] )}'
+                   f' ({pct( unc["s"][k] )})' )
+        print( '  mean Cv/Cp-1 over the measured points: ' + ', '.join(
+            f'{lo}-{hi} K {spct( x )} ({pct( e )})' for ( lo, hi ), x, e
+            in zip( gur_ranges, d['raw'], unc['raw'], strict = True ) ) )
         s = compare.entropy_file( f, [ 298.15 ] )[0]
-        print( f'{lbl}: S at 298.15K {s:.3f} J/(K mol atoms) (Robie and '
-               'Hemingway 29.35)' )
+        print( f'  S at 298.15K {s:.3f} J/(K mol atoms) (Robie and'
+               ' Hemingway 29.35)' )
 
 def main():
     plt = plots.plt()
     plot_structures( plt )
     plot_vdos( plt )
     plot_thermo()
+    plot_gurevich( plt )
     plot_xs( plt )
     datalib()
     summary()

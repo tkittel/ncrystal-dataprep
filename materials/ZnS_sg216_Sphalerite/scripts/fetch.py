@@ -24,10 +24,27 @@
 
 
 # Fetches the input files: the data file as it was, CIF files of the
-# structures compared, and the phonons of phonondb and of the Materials
-# Project.
+# structures compared, the phonons of phonondb and of the Materials Project,
+# and the heat capacities and entropies measured by Gurevich et al. (2016)
+# from the ThermoML archive of NIST TRC.
 
 from ncdataprep import fetch
+
+def thermoml( p, doi, fn, note ):
+    # The ThermoML file (JSON version) of a publication in the ThermoML
+    # archive of NIST TRC, which holds the measured values of articles of
+    # several journals (in cooperation with Elsevier).
+    page = f'https://trc.nist.gov/ThermoML/{doi}.html'
+    url = f'https://trc.nist.gov/ThermoML/{doi}.json'
+    p.add( fn, origin = 'ThermoML archive of NIST TRC', url = url,
+           terms = 'publication-values', doi = doi,
+           licence_stated_at = 'https://www.nist.gov/open/license',
+           note = ( f'{note} Listed at {page}, which gives the licence'
+                    ' https://www.nist.gov/open/license: works of NIST'
+                    ' employees are not subject to copyright in the US, and'
+                    ' elsewhere NIST grants the right to publish and'
+                    ' distribute them, with acknowledgement of NIST as the'
+                    ' source.' ) ).write_bytes( fetch.download( url ) )
 
 def main():
     p = fetch.Provenance()
@@ -40,6 +57,13 @@ def main():
     fetch.mp_cif( p, 10695, note = 'DFT' )
     fetch.phonondb( p, 10695, 'e55ae1b3-b556-49b8-a1bd-83a061435410' )
     fetch.mp_phonon_dos( p, 10695, note = 'total phonon DOS' )
+    thermoml( p, '10.1016/j.tca.2016.08.006', 'gurevich2016_thermoml.json',
+              'Gurevich et al., Thermochim. Acta 641 (2016) 14, sphalerite'
+              ' (99.99% ZnS), vacuum adiabatic calorimetry: data set 1 the'
+              ' measured Cp (75 points, 13.23 to 312.85 K), 2 to 4 the'
+              ' smoothed Cp, entropy and enthalpy (1 to 320 K), per mol of'
+              ' ZnS, with expanded uncertainties (95%) evaluated by NIST'
+              ' TRC.' )
     p.write()
 
 if __name__ == '__main__':

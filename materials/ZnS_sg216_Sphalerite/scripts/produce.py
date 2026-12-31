@@ -25,21 +25,19 @@
 # Writes ZnS_sg216_Sphalerite.ncmat: zincblende structure with the lattice
 # parameter of pure synthetic sphalerite of Skinner (1961, COD 9000107)
 # instead of the less precise a=5.4145(90)Aa of Jumpertz (1955), VDOS curves
-# of the earlier file. Also output/ZnS_sg216_Sphalerite_phonondb.ncmat with
-# the VDOS curves of the later phonondb entry instead, a candidate shown on
-# the validation page.
-
-import json
+# of the file of NCrystal 4.4.6. Also output/ZnS_sg216_Sphalerite.ncmat, the
+# proposed data file, with the VDOS curves of the later phonondb entry
+# instead, which agree better with the heat capacity measured by Gurevich et
+# al. (2016).
 
 import NCrystal as NC
 
 from ncdataprep import matutils, phonons
 
 fn = 'ZnS_sg216_Sphalerite.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 a = 5.4093
 
-header = """
+head = """
 Zinc sulfide (ZnS, sphalerite, zinc blende, cubic, SG-216 / F-43m)
 
 Under usual conditions this phase exists from 0 to 1293K.
@@ -60,13 +58,32 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/1100043.html
    https://www.crystallography.net/cod/1538617.html
    https://www.materialsproject.org/materials/mp-10695
+"""
 
+phonopy_ref = """\
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)"""
+
+cp_ref = """\
+Gurevich, V. M. et al., "Heat capacity and thermodynamic functions
+      of sphalerite: Implication to sulfide solid-state galvanic cell
+      measurements", Thermochimica Acta 641 (2016) 14,
+      https://doi.org/10.1016/j.tca.2016.08.006"""
+
+tail = """
+Both sites are cubic (-43m), so their displacements are isotropic (no
+uij).
+"""
+
+# The file of NCrystal 4.4.6, with the curves of Ramic:
+header = head + f"""
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+They are too soft at low energies: their harmonic heat capacity is above
+the measured one [4] by 17% at 20K, 5.6% at 50K and 1.5% at 100K.
 
 References:
- [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+{phonopy_ref}
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for ZnS (mp-10695) of its version of 2018-04-17. A later version is
       at:
@@ -75,29 +92,26 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: {cp_ref}
+""" + tail
 
-Both sites are cubic (-43m), so their displacements are isotropic (no
-uij).
-"""
-
-# The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
-vdos_phonondb = """
+# The proposed file, with the curves of phonondb (output/vdos_phonondb.txt
+# of scripts/phonons.py, at the cell of output/phonons.json):
+header_phonondb = head + f"""
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-10695 (with Born charges) in the later version of
-phonondb [2], made at its relaxed cell (a={a}Aa).
-"""
+calculation of mp-10695 (with Born charges) in phonondb [2], made at its
+relaxed cell (a=5.3551Aa). Their harmonic heat capacity is above the
+measured one [3] by 6% at 20K, 2.3% at 50K and 0.4% at 100K (acoustic
+phonons slightly too soft), and their entropy at 300K is 0.2% below the
+measured one.
 
-def phonondb_header():
-    cell = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
-                       .read_text() )['cell']
-    start = header.index( 'The VDOS curves were calculated' )
-    refs = header.index( 'References:' )
-    oclimax = header.index( ' [3]:' )
-    end = header.index( '\n\n', oclimax )
-    vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell[0][0] )
-    return ( header[:start] + vdos + '\n'
-             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+References:
+{phonopy_ref},
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: phonondb of A. Togo, ZnS (mp-10695):
+    https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410
+ [3]: {cp_ref}
+""" + tail
 
 def composer( text ):
     comp = NC.NCMATComposer()
@@ -114,11 +128,11 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( phonondb_header() )
+    comp = composer( header_phonondb )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     for col, el in ( ( 1, 'S' ), ( 2, 'Zn' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

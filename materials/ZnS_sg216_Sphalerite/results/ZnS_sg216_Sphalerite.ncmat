@@ -23,6 +23,8 @@ NCMAT v8
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+# They are too soft at low energies: their harmonic heat capacity is above
+# the measured one [4] by 17% at 20K, 5.6% at 50K and 1.5% at 100K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -35,6 +37,10 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: Gurevich, V. M. et al., "Heat capacity and thermodynamic functions
+#       of sphalerite: Implication to sulfide solid-state galvanic cell
+#       measurements", Thermochimica Acta 641 (2016) 14,
+#       https://doi.org/10.1016/j.tca.2016.08.006
 #
 # Both sites are cubic (-43m), so their displacements are isotropic (no
 # uij).

@@ -1,0 +1,21 @@
+{
+ "id": "gurevich2016_zns",
+ "reference": {
+  "authors": ["V.M.Gurevich", "V.O.Osadchii", "V.B.Polyakov", "K.S.Gavrichev", "E.G.Osadchii"],
+  "title": "Heat capacity and thermodynamic functions of sphalerite: Implication to sulfide solid-state galvanic cell measurements",
+  "publication": "Thermochimica Acta 641 (2016) 14-23",
+  "year": 2016,
+  "doi": "10.1016/j.tca.2016.08.006"
+ },
+ "origin": "Heat capacity Cp of sphalerite (cubic ZnS, 99.99%) per mol of ZnS, measured by vacuum adiabatic calorimetry, from the ThermoML file of the publication in the ThermoML archive of NIST TRC (https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json), with the expanded uncertainties (95%) evaluated there. The measured points (data set 1) from 19.61 to 312.85 K. The three points below 19 K (13.23, 16.01 and 17.97 K) are left out: they are 48, 27 and 10% below the smoothed values of the publication (data set 2), which do not follow them.",
+ "terms": "publication-values",
+ "licence_stated_at": "https://www.nist.gov/open/license",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [19.61, 21.54, 23.46, 25.99, 28.89, 31.66, 34.78, 37.93, 41.05, 44.22, 47.06, 51.43, 53.49, 55.51, 57.5, 59.41, 61.72, 64.45, 67.18, 69.7, 72.52, 75.26, 77.99, 80.73, 83.59, 86.48, 91.62, 95.13, 98.85, 102.42, 106.06, 109.93, 113.87, 117.79, 121.86, 125.61, 129.43, 133.29, 137.15, 141.04, 144.93, 149.88, 155.67, 159.17, 164.0, 168.93, 173.91, 178.77, 184.05, 189.4, 194.4, 199.39, 204.53, 209.77, 214.65, 219.66, 224.69, 230.0, 235.27, 240.27, 245.33, 250.45, 258.21, 263.65, 269.02, 274.56, 280.13, 285.72, 291.19, 297.09, 304.72, 312.85],
+   "cp_J_per_K_mol": [1.553, 2.093, 2.68, 3.508, 4.52, 5.487, 6.6, 7.702, 8.761, 9.788, 10.713, 12.16, 12.83, 13.31, 14.0, 14.51, 15.17, 15.93, 16.76, 17.39, 18.2, 18.97, 19.74, 20.47, 21.24, 22.17, 23.27, 24.19, 25.12, 26.14, 26.79, 27.68, 28.52, 29.35, 30.17, 30.87, 31.59, 32.28, 32.9, 33.52, 34.17, 35.06, 35.74, 36.12, 36.77, 37.35, 37.96, 38.48, 38.9, 39.43, 39.95, 40.39, 40.77, 41.2, 41.55, 41.93, 42.27, 42.62, 42.91, 43.24, 43.69, 43.78, 44.25, 44.4, 44.71, 44.99, 45.24, 45.48, 45.73, 45.7, 46.14, 46.5],
+   "cp_err_J_per_K_mol": [0.04, 0.053, 0.067, 0.086, 0.11, 0.137, 0.163, 0.189, 0.07, 0.076, 0.081, 0.09, 0.09, 0.1, 0.1, 0.11, 0.11, 0.11, 0.12, 0.12, 0.13, 0.13, 0.14, 0.14, 0.15, 0.15, 0.22, 0.22, 0.23, 0.23, 0.23, 0.24, 0.24, 0.25, 0.25, 0.26, 0.26, 0.26, 0.27, 0.27, 0.27, 0.28, 0.21, 0.21, 0.21, 0.21, 0.21, 0.21, 0.21, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.22, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.23, 0.24]
+  }
+ ]
+}

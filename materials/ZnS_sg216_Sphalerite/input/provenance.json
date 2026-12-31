@@ -30,6 +30,15 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9000107.html"
  },
+ "gurevich2016_thermoml.json": {
+  "doi": "10.1016/j.tca.2016.08.006",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Gurevich et al., Thermochim. Acta 641 (2016) 14, sphalerite (99.99% ZnS), vacuum adiabatic calorimetry: data set 1 the measured Cp (75 points, 13.23 to 312.85 K), 2 to 4 the smoothed Cp, entropy and enthalpy (1 to 320 K), per mol of ZnS, with expanded uncertainties (95%) evaluated by NIST TRC. Listed at https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json"
+ },
  "mp-10695.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
