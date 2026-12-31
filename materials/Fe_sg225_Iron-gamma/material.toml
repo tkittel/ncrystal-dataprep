@@ -7,4 +7,8 @@ space group, phase range 1184 to 1665K with a note that the cell and VDOS \
 are those of pure gamma-iron at high temperature while NCrystal defaults to \
 293.15K, the formula of the cell with its range, Materials Project entry \
 mp-150, the VDOS reference with its DOI address and the temperature of the \
-measurement). Data unchanged."""
+measurement). Data unchanged. Proposed in output/ (not adopted): the cell \
+at 1300K from a line through the measured points of Seki and Nagata 2005 \
+(3.6558Aa, their Eq. 3 lies 0.06% above them) and the VDOS calculated from \
+the force constants of Zarestky and Stassis 1987 instead of the curve \
+digitised from their Fig. 2."""

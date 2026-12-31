@@ -1,0 +1,71 @@
+{
+ "id": "zarestky1987_fe_gamma",
+ "reference": {
+  "authors": ["J.Zarestky", "C.Stassis"],
+  "title": "Lattice dynamics of gamma-Fe",
+  "publication": "Physical Review B 35 (1987) 4500-4502",
+  "year": 1987,
+  "doi": "10.1103/PhysRevB.35.4500"
+ },
+ "origin": "Phonon energies of single crystals of gamma-iron at 1428 K, grown in situ, measured by inelastic neutron scattering (triple-axis), with the uncertainties printed, Table I of the publication, along [0,0,xi] (Gamma-X), [xi,xi,0] (Gamma-K-X) and [xi,xi,xi] (Gamma-L), xi in units of 2 pi/a, with the branch labels as published (along [xi,xi,0] T1 is the soft branch, polarised along [1,-1,0]).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "energy_meV": [5.47, 7.11, 10.43, 14.22, 16.55, 18.8, 20.74, 22.2, 22.5, 22.28],
+   "energy_err_meV": [0.03, 0.04, 0.03, 0.09, 0.19, 0.14, 0.1, 1.0, 1.0, 0.14]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0],
+   "energy_meV": [5.4, 9.96, 14.77, 19.09, 20.71, 25.7, 29.51, 28.8, 30.86],
+   "energy_err_meV": [0.13, 0.12, 0.1, 1.5, 0.47, 1.5, 1.2, 1.0, 1.0]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "energy_meV": [4.18, 6.79, 8.4, 10.62, 11.38, 13.08, 13.68, 14.93, 14.26],
+   "energy_err_meV": [0.06, 0.08, 0.06, 0.09, 0.15, 0.1, 0.15, 0.27, 0.37]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "energy_meV": [5.95, 11.39, 16.48, 20.15, 24.51, 27.93, 29.51, 29.5, 29.96, 28.5],
+   "energy_err_meV": [0.1, 0.14, 0.26, 0.46, 1.18, 0.22, 0.65, 0.85, 0.68, 0.71]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+   "energy_meV": [4.97, 7.73, 10.34, 13.3, 15.81, 18.04, 20.09, 22.24, 23.54, 25.62, 26.71, 27.67, 28.68, 29.08, 29.9, 30.12, 30.9, 30.13, 30.86],
+   "energy_err_meV": [0.04, 0.06, 0.11, 0.04, 0.11, 0.1, 0.11, 0.14, 0.1, 0.23, 0.44, 0.24, 0.32, 0.16, 0.41, 0.55, 0.8, 0.16, 1.0]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 1.0],
+   "energy_meV": [2.4, 3.62, 4.89, 6.35, 7.75, 9.59, 10.85, 14.02, 16.0, 17.06, 18.74, 19.47, 19.91, 20.31, 21.65, 21.95, 22.28],
+   "energy_err_meV": [0.03, 0.04, 0.02, 0.06, 0.04, 0.06, 0.05, 0.1, 0.1, 0.11, 0.1, 0.06, 0.13, 0.16, 0.36, 0.26, 0.14]
+  },
+  {
+   "temperature_K": 1428.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "energy_meV": [7.93, 11.9, 15.67, 21.82, 25.6, 29.05, 28.79, 27.59, 24.42, 22.95, 22.28],
+   "energy_err_meV": [0.14, 0.11, 0.2, 0.3, 0.6, 2.0, 0.35, 0.35, 1.16, 0.16, 0.14]
+  }
+ ]
+}

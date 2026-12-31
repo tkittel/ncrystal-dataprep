@@ -1,0 +1,90 @@
+NCMAT v8
+#
+# Gamma iron (gamma-Fe, austenite, fcc, cubic, SG-225 / Fm-3m)
+#
+# In pure iron at atmospheric pressure this phase exists only from 1184 to
+# 1665K [1]. It can exist at lower temperatures in alloys (e.g. austenitic
+# steels). The cell and the VDOS curve below are those of pure gamma-iron at
+# high temperature, while NCrystal uses 293.15K unless a temperature is
+# given: at 293.15K the mean squared displacement is 0.0073Aa^2, at 1300K
+# 0.0312Aa^2. Use e.g. temp=1300K for pure gamma-iron.
+#
+# The crystal structure (fcc, Fe at (0,0,0)) is well known. The lattice
+# parameter, a=3.6558Aa, is that at 1300K by a straight line through the 18
+# lattice parameters of Tables 1 and 2 (1246 to 1550K) of:
+#
+#    "Lattice Constant of Iron and Austenite Including Its Supersaturation
+#     Phase of Carbon"
+#    I. Seki and K. Nagata, ISIJ International 45 (2005) 1789
+#    DOI: https://dx.doi.org/10.2355/isijinternational.45.1789
+#
+# a=3.5498Aa+8.156e-5Aa/K*T. Their Eq. 3 (3.5519Aa+8.1593e-5Aa/K*T) lies
+# 0.0017 to 0.0025Aa above each of these points. NCrystal does not model
+# thermal expansion: the line gives 3.646Aa at 1184K and 3.686Aa at 1665K.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012706.html
+#    https://www.crystallography.net/cod/9012714.html
+#    https://www.materialsproject.org/materials/mp-150
+#
+# (the two COD entries, at 1189 and 1661K, have cells 0.2% smaller,
+# probably in kX units).
+#
+# The VDOS curve was calculated for NCrystal from the force constants
+# (Table II) of the six-neighbour Born-von Karman model fitted to the phonons
+# measured by inelastic neutron scattering at 1428K by:
+#
+#    "Lattice dynamics of gamma-Fe"
+#    J. Zarestky and C. Stassis, Physical Review B 35 (1987) 4500
+#    DOI: https://dx.doi.org/10.1103/PhysRevB.35.4500
+#
+# The model reproduces the 85 measured phonon energies of their Table I with
+# an rms deviation of 2.8%. Some phonons were also measured at 1227 and
+# 1640K, with no anomaly in their temperature dependence. NCrystal does not
+# include magnetic scattering by the Fe moments.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: NIST-JANAF Thermochemical Tables, table Fe-005, M. W. Chase, J.
+#       Phys. Chem. Ref. Data Monograph 9 (1998),
+#       https://janaf.nist.gov/tables/Fe-005.html
+#
+@CELL
+  cubic 3.6558
+@SPACEGROUP
+  225
+@ATOMSITES
+  Fe 0 0 0
+@DYNINFO
+  element Fe
+  fraction 1
+  type vdos
+  vdos_egrid 0.00023024072686949 0.030775510491555
+  vdos_density .007258219 .0201255 .03861142 .06389534 .0952869 .1328532
+     .1761628 .2257527 .28285 .3431498 .4101901 .4831941 .5650001 .6465855
+     .7391398 .8325379 .9346323 1.040715 1.15467 1.26666 1.393962 1.522385
+     1.651566 1.776423 1.939383 2.095899 2.211389 2.376448 2.575316 2.724814
+     2.878071 3.056765 3.231844 3.424614 3.647864 3.818236 4.003517 4.240085
+     4.453756 4.638539 4.873803 5.097053 5.348521 5.596605 5.836097 6.029749
+     6.345429 6.577711 6.846025 7.214631 7.389183 7.737664 8.009814 8.343826
+     8.614969 8.938003 9.252388 9.607207 9.918697 10.32233 10.66396 11.07479
+     11.41967 11.82148 12.27684 12.63516 13.13678 13.5299 14.01302 14.47028
+     14.9095 15.49948 15.98423 16.59815 17.10053 17.62316 18.30905 18.86229
+     19.59749 20.27847 20.99159 21.7004 22.37555 23.38055 24.27531 25.07624
+     26.09703 27.11604 28.41992 29.62174 31.11082 32.94994 35.05146 38.91901
+     39.35255 39.89134 40.28227 40.97171 41.3751 41.89149 42.40925 42.88125
+     43.43951 44.03399 44.42682 45.12986 45.56957 46.25489 46.79123 47.11388
+     47.87526 48.43508 49.18472 49.40559 50.29615 50.75923 51.42696 52.01414
+     52.48315 53.23993 53.77864 54.34226 54.93068 55.46435 56.26083 56.70761
+     57.4205 57.86086 58.6249 59.26304 59.83939 60.38632 61.14469 61.59258
+     62.29257 63.08511 63.80881 64.33538 65.23256 66.02131 66.72668 67.50692
+     68.53293 67.36057 43.26658 42.9392 43.03677 43.00057 43.13557 42.95025
+     42.92141 42.95608 42.9346 42.77781 42.82169 42.58973 42.65693 42.40994
+     42.18473 42.17062 41.71652 41.43118 41.07803 40.72028 40.02809 39.36352
+     38.59094 37.6533 36.33796 34.93763 32.82027 29.92787 26.36477 24.92701
+     24.30447 24.33945 24.92793 26.29727 28.63063 32.30512 37.53732 43.12145
+     49.2643 56.26502 64.45038 74.21371 86.73075 103.4009 130.5818 188.1254
+     191.8407 172.2456 169.6891 179.0591 21.40103 13.09417 10.11986 7.244949
+     3.714981 0

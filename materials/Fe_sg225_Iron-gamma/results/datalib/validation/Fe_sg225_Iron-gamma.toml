@@ -1,14 +1,31 @@
 summary = """
-Pure gamma-iron (austenite) in its fcc structure, which at atmospheric pressure exists only from 1184 to 1665K (NIST-JANAF). The lattice parameter, a=3.658Aa, is that at 1300K by the formula of Seki and Nagata (2005), and the VDOS comes from force constants fitted to phonons measured at 1428K (Zarestky and Stassis 1987). The site is cubic, so displacements are isotropic.
+Pure gamma-iron (austenite) in its fcc structure, which at atmospheric pressure exists only from 1184 to 1665K (NIST-JANAF). The lattice parameter, a=3.6558Aa, is that at 1300K by a straight line through the measurements of Seki and Nagata (2005), whose own formula lies 0.06% higher. The VDOS is calculated from the force constants that Zarestky and Stassis (1987) fitted to the phonons they measured at 1428K: they reproduce the 85 measured energies within 2.8% (rms). The site is cubic, so displacements are isotropic.
 
-NCrystal uses 293.15K unless a temperature is given, where pure gamma-iron does not exist: the mean squared displacement is then 0.0071Aa^2 instead of 0.0304Aa^2 at 1300K. For pure gamma-iron give a temperature in its range. For austenitic steels at room temperature the cell would be about 2% smaller (3.576Aa by the formula extrapolated to 293K, real steels depend on their composition). No measured displacements, total cross sections or phonon spectra of gamma-iron were found to test the file. Magnetic scattering is not included.
+NCrystal uses 293.15K unless a temperature is given, where pure gamma-iron does not exist: the mean squared displacement is then 0.0073Aa^2 instead of 0.0312Aa^2 at 1300K. For austenitic steels at room temperature the cell would be about 2% smaller. No measured displacements, total cross sections or phonon spectra of gamma-iron were found. Magnetic scattering is not included.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Fe_sg225_Iron-gamma.ncmat: no measurements to compare with.
+# Validation of Fe_sg225_Iron-gamma.ncmat against the phonon dispersion
+# measured at 1428 K.
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Measured at 1428 K by Zarestky and Stassis 1987 (Table I, inelastic neutron scattering on single crystals grown in situ), against the branches of the six-neighbour force constant model they fitted to these data (Table II), from which the phonon spectrum of Fe_sg225_Iron-gamma.ncmat is calculated. xi is along [0,0,xi], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The 85 measured energies are within 2.8% (rms) of the branches, 1.5 to 3.1% for the transverse ones and 3.0 to 4.6% for the longitudinal ones, whose errors are larger. The longitudinal phonon at [0,0,0.5], 20.71(47) meV, lies 3.7 errors (7.7%) below the branch (22.43 meV) and below the trend of its neighbours, as printed in the table and drawn in Fig. 1 of the publication."
+
+[[plot.data]]
+literature = "zarestky1987_fe_gamma"
+
+[[plot.data]]
+literature = "zarestky1987_fe_gamma_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T across it, and for [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Zarestky and Stassis."
+vdos_of_cfg = ""
 
 [[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of gamma-iron was found: the spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from force constants fitted to phonons measured at 1428 K (Zarestky and Stassis 1987). No total cross sections or displacements of gamma-iron were found either."
+no_data_reason = "No measured phonon spectrum of gamma-iron was found: the spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from the force constants fitted to phonons measured at 1428 K by Zarestky and Stassis 1987 (see the dispersion plot). No total cross sections or displacements of gamma-iron were found either."

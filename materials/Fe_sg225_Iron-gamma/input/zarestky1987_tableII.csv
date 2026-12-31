@@ -1,0 +1,30 @@
+# J. Zarestky and C. Stassis, Phys. Rev. B 35 (1987) 4500, Table II (p.
+# 4501): atomic force constants of the six-neighbour Born-von Karman model
+# fitted to Table I (1428K), notation of Svensson et al. (neighbours at a/2
+# (1,1,0), (2,0,0), (2,1,1), (2,2,0), (3,1,0), (2,2,2)), with two axial
+# conditions on the fifth neighbour: 5XX - 9(5YY) + 8(5ZZ) = 0 and 3(5XX) -
+# 3(5YY) - 8(5XY) = 0. The header of the table prints the unit as 10^4
+# dyn/cm: the values are in dyn/cm (they reproduce Table I and the elastic
+# constants only so). Elastic constants C11, C44, C12 of the same fit.
+constant,value,error,unit
+1XX,12234,140,dyn/cm
+1ZZ,486,360,dyn/cm
+1XY,14683,197,dyn/cm
+2XX,-730,322,dyn/cm
+2YY,309,182,dyn/cm
+3XX,204,201,dyn/cm
+3YY,267,75,dyn/cm
+3YZ,1338,121,dyn/cm
+3XZ,384,68,dyn/cm
+4XX,1055,83,dyn/cm
+4ZZ,265,159,dyn/cm
+4XY,230,114,dyn/cm
+5XX,-35,88,dyn/cm
+5YY,-125,18,dyn/cm
+5ZZ,-137,21,dyn/cm
+5XY,34,33,dyn/cm
+6XX,-651,68,dyn/cm
+6YZ,-434,72,dyn/cm
+C11,1.54,0.14,1e12 dyn/cm2
+C44,0.77,0.08,1e12 dyn/cm2
+C12,1.22,0.13,1e12 dyn/cm2
