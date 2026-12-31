@@ -1,0 +1,227 @@
+{
+ "data": {
+  "attributes": {
+   "_mp_chemical_system": "C-Fe",
+   "_mp_stability": {
+    "gga_gga+u": {
+     "energy_above_hull": 0.05613104250000056,
+     "formation_energy_per_atom": 0.05613104250000056,
+     "last_updated_thermo": "2023-04-27T01:10:37.497000",
+     "thermo_id": "mp-510623_GGA_GGA+U"
+    },
+    "gga_gga+u_r2scan": {
+     "energy_above_hull": 0.05613104250000056,
+     "formation_energy_per_atom": 0.05613104250000056,
+     "last_updated_thermo": "2023-04-27T01:10:34.206000",
+     "thermo_id": "mp-510623_GGA_GGA+U_R2SCAN"
+    }
+   },
+   "assemblies": null,
+   "cartesian_site_positions": [
+    [
+     3.7593761664,
+     0.18441142898,
+     1.68482675
+    ],
+    [
+     1.5139536664,
+     2.33067857102,
+     5.05448025
+    ],
+    [
+     2.9768913336000002,
+     2.69950142898,
+     1.68482675
+    ],
+    [
+     0.7314688336,
+     4.84576857102,
+     5.05448025
+    ],
+    [
+     1.491414115345,
+     0.8922030266,
+     0.46079337681800003
+    ],
+    [
+     3.736836615345,
+     1.6228869733999998,
+     6.278513623182
+    ],
+    [
+     0.754008384655,
+     3.4072930266,
+     2.908860123182
+    ],
+    [
+     2.999430884655,
+     4.1379769734,
+     3.8304468768180002
+    ],
+    [
+     2.999430884655,
+     4.1379769734,
+     6.278513623182
+    ],
+    [
+     0.754008384655,
+     3.4072930266,
+     0.46079337681800003
+    ],
+    [
+     3.736836615345,
+     1.6228869733999998,
+     3.8304468768180002
+    ],
+    [
+     1.491414115345,
+     0.8922030266,
+     2.908860123182
+    ],
+    [
+     1.9717863324600002,
+     4.41143767892,
+     1.68482675
+    ],
+    [
+     4.21720883246,
+     3.1338323210799994,
+     5.05448025
+    ],
+    [
+     0.27363616754000003,
+     1.8963476789199998,
+     1.68482675
+    ],
+    [
+     2.51905866754,
+     0.6187423210799999,
+     5.05448025
+    ]
+   ],
+   "chemical_formula_anonymous": "A3B",
+   "chemical_formula_descriptive": "C4Fe12",
+   "chemical_formula_hill": "C4Fe12",
+   "chemical_formula_reduced": "CFe3",
+   "dimension_types": [
+    1,
+    1,
+    1
+   ],
+   "elements": [
+    "C",
+    "Fe"
+   ],
+   "elements_ratios": [
+    0.75,
+    0.25
+   ],
+   "immutable_id": "645d301cbcd30f748b48d1b4",
+   "last_modified": "2023-03-11T07:41:18.379000",
+   "lattice_vectors": [
+    [
+     4.490845,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     5.03018,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     6.739307
+    ]
+   ],
+   "nelements": 2,
+   "nperiodic_dimensions": 3,
+   "nsites": 16,
+   "space_group_it_number": null,
+   "space_group_symbol_hall": null,
+   "space_group_symbol_hermann_mauguin": null,
+   "space_group_symbol_hermann_mauguin_extended": null,
+   "space_group_symmetry_operations_xyz": null,
+   "species": [
+    {
+     "attached": null,
+     "chemical_symbols": [
+      "Fe"
+     ],
+     "concentration": [
+      1.0
+     ],
+     "mass": null,
+     "name": "Fe",
+     "nattached": null,
+     "original_name": null
+    },
+    {
+     "attached": null,
+     "chemical_symbols": [
+      "C"
+     ],
+     "concentration": [
+      1.0
+     ],
+     "mass": null,
+     "name": "C",
+     "nattached": null,
+     "original_name": null
+    }
+   ],
+   "species_at_sites": [
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "Fe",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "structure_features": []
+  },
+  "id": "mp-510623",
+  "type": "structures"
+ },
+ "included": [],
+ "links": {
+  "next": null
+ },
+ "meta": {
+  "api_version": "1.2.0",
+  "data_available": 154387,
+  "data_returned": 1,
+  "implementation": {
+   "issue_tracker": "https://github.com/Materials-Consortia/optimade-python-tools/issues",
+   "maintainer": {
+    "email": "dev@optimade.org"
+   },
+   "name": "OPTIMADE Python Tools",
+   "source_url": "https://github.com/Materials-Consortia/optimade-python-tools",
+   "version": "1.5.0"
+  },
+  "more_data_available": false,
+  "provider": {
+   "description": "The Materials Project OPTIMADE endpoint",
+   "homepage": "https://materialsproject.org/",
+   "name": "Materials Project - OPTIMADE",
+   "prefix": "mp"
+  },
+  "query": {
+   "representation": "/structures/mp-510623?"
+  },
+  "schema": "https://schemas.optimade.org/openapi/v1.2.0/optimade.json",
+  "time_stamp": "2026-12-31T09:23:06.675774"
+ }
+}

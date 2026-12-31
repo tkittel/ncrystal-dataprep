@@ -1,0 +1,4 @@
+stdlib = [ "Cu2MnAl_sg225_HeuslerAlloy.ncmat" ]
+slow = [ "fetch.py", "dft.py" ]
+quick = [ "magnetic.py" ]
+parked = "no VDOS candidate until the own DFPT (scripts/dft.py, about 14 hours on four cores) has run"

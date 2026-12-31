@@ -1,0 +1,80 @@
+{
+ "builder_meta": {
+  "build_date": {
+   "$date": "2024-11-23T00:02:41.330Z"
+  },
+  "database_version": null,
+  "emmet_version": "0.84.3rc4",
+  "license": null,
+  "pymatgen_version": "2024.11.13",
+  "run_id": "5c8ad8eb-1c5e-4547-a1f2-c91ac96ff9a9"
+ },
+ "chemsys": "Al-Cu-Mn",
+ "composition": {
+  "Al": 1.0,
+  "Cu": 2.0,
+  "Mn": 1.0
+ },
+ "composition_reduced": {
+  "Al": 1.0,
+  "Cu": 2.0,
+  "Mn": 1.0
+ },
+ "density": 6.685943178152614,
+ "density_atomic": 12.97767161235548,
+ "deprecated": false,
+ "deprecation_reasons": null,
+ "elements": [
+  "Al",
+  "Cu",
+  "Mn"
+ ],
+ "exchange_symmetry": 225,
+ "formula_anonymous": "ABC2",
+ "formula_pretty": "MnAlCu2",
+ "is_magnetic": true,
+ "last_updated": {
+  "$date": "2023-10-07T04:57:32.286Z"
+ },
+ "magmoms": [
+  3.4,
+  0.0,
+  0.1,
+  0.1
+ ],
+ "material_id": "mp-3574",
+ "nelements": 3,
+ "nsites": 4,
+ "num_magnetic_sites": 3,
+ "num_unique_magnetic_sites": 2,
+ "ordering": "FM",
+ "origins": [
+  {
+   "last_updated": {
+    "$date": "2022-06-09T02:24:47.968Z"
+   },
+   "name": "magnetism",
+   "task_id": "mp-2294697"
+  }
+ ],
+ "property_name": "magnetism",
+ "sourced_from_path": "s3://materialsproject-dagster-branch-testing-rx1id7w07h86u7jh/current-build/collections/magnetism/nelements=3/symmetry_number=225.jsonl.gz",
+ "symmetry": {
+  "angle_tolerance": 5.0,
+  "crystal_system": "Cubic",
+  "number": 225,
+  "point_group": "m-3m",
+  "symbol": "Fm-3m",
+  "symprec": 0.1,
+  "version": "2.5.0"
+ },
+ "total_magnetization": 3.5015772,
+ "total_magnetization_normalized_formula_units": 3.5015772,
+ "total_magnetization_normalized_vol": 0.067453879721118,
+ "types_of_magnetic_species": [
+  "Mn",
+  "Cu"
+ ],
+ "volume": 51.91068644942192,
+ "warnings": []
+}

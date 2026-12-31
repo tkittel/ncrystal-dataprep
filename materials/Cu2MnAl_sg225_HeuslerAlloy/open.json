@@ -1,0 +1,34 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Studies on the Heusler alloys I. Cu2MnAl and associated structures - Johnston",
+   "publication": "G. B. Johnston and E. O. Hall, \"Studies on the Heusler alloys - I. Cu2MnAl and associated structures\", J. Phys. Chem. Solids 29 (1968) 193-200, https://doi.org/10.1016/0022-3697(68)90062-0",
+   "need": "The lattice parameter of L2_1 Cu2MnAl at room temperature (with its temperature and precision) and the degree of L2_1 order of the samples. Decides the cell of Cu2MnAl_sg225_HeuslerAlloy.ncmat: the only COD entry (Wyckoff 1931, COD 5910083) gives a=5.95 with three figures, no temperature and no unit (kX or Aa, 0.2% apart).",
+   "open_access": false
+  },
+  {
+   "search": "The magnetic moment distribution in Cu2MnAl - Felcher",
+   "publication": "G. P. Felcher, J. W. Cable and M. K. Wilkinson, \"The magnetic moment distribution in Cu2MnAl\", J. Phys. Chem. Solids 24 (1963) 1663-1665, https://doi.org/10.1016/0022-3697(63)90112-4",
+   "need": "The neutron diffraction refinement of Cu2MnAl: the order of Al and Mn (L2_1 against B2), any Debye-Waller factor, the Mn moment and the measured magnetic form factor. Decides whether the file can assume full L2_1 order (the (111), (311) and (331) reflections depend on it), and checks the magnetic Bragg intensities stated in the header (estimated with the magnetisation of Neubauer et al. 2012 and a tabulated Mn2+ form factor).",
+   "open_access": false
+  },
+  {
+   "search": "The low temperature specific heat of the heusler alloys Cu2MnAl and Cu2MnSn - Fenander",
+   "publication": "N. G. Fenander, L. Wiktorin and H. P. Myers, \"The low temperature specific heat of the heusler alloys Cu2MnAl and Cu2MnSn\", J. Phys. Chem. Solids 29 (1968) 1973-1976, https://doi.org/10.1016/0022-3697(68)90047-4",
+   "need": "The measured specific heat of Cu2MnAl (table of values with temperatures), and the electronic coefficient gamma, the spin wave term and the Debye temperature fitted to it. The only measured heat capacity of Cu2MnAl found: it decides whether the VDOS of the own DFPT (the only candidate) is acceptable at low energies.",
+   "open_access": false
+  },
+  {
+   "search": null,
+   "publication": null,
+   "need": "Any measurement of the phonon dispersion (inelastic neutron or X-ray scattering), the phonon density of states or the elastic constants of Cu2MnAl, or of its heat capacity from about 10 to 300K. None was found (Crossref, OpenAlex, titles with Cu2MnAl). They would test the VDOS of the own DFPT beyond the low temperature specific heat, in particular the soft transverse branch along [110] (C' = 13 GPa in the Materials Project calculation).",
+   "open_access": false
+  }
+ ],
+ "questions": [
+  "Cu2MnAl_sg225_HeuslerAlloy (new, requested for McStas, NCrystal issue 385): is the name fine? Cu2MnAl is the original Heusler alloy and the one used in polarising monochromators, so HeuslerAlloy names it without a further qualifier, as NAC and YBCO do.",
+  "Cu2MnAl: no VDOS candidate exists (no phonondb entry, no phonons of mp-3574 in the open data of the Materials Project, no measured phonons found). The own DFPT (scripts/dft.py: Quantum ESPRESSO, PBE, spin-polarised, SG15, 80 Ry, k-points 6x6x6, q-points 4x4x4, 832 k-points in ph.x) is estimated at 12 to 16 hours on four cores, about 14, above the aim of 12 hours. Run it as written (proposed), or with q-points 2x2x2 (about 2.5 hours with k-points 6x6x6, about 5 hours with 8x8x8), whose force constants end at about 4Aa? A run with k-points 8x8x8 and q-points 4x4x4 (about 30 hours) would test the k-point convergence of the soft transverse branch along [110].",
+  "Cu2MnAl: the data file can only state magnetic scattering in its header. For unpolarised neutrons at 300K (moment 3.2 Bohr magnetons per formula unit on Mn, Neubauer et al. 2012, Mn2+ form factor), the magnetic Bragg intensity adds 61% at (111), 21% at (311), 11% at (200), 8% at (331) and 7% at (220) for moments in random directions, and 92%, 31%, 17%, 12% and 10% for moments saturated perpendicular to Q. Polarisation (the use as a monochromator) is outside NCrystal. Is a header note with these numbers enough for the McStas test powder (proposed)?",
+  "Cu2MnAl: the Materials Project CIF and any pheasy phonons of mp-3574 need MATERIALSPROJECT_USER_API_KEY, which was not set in this environment. Can a run of scripts/fetch.py with the key be arranged? Pheasy phonons would be a second candidate (the magnetism document of mp-3574 is ferromagnetic, 3.50 Bohr magnetons per formula unit)."
+ ]
+}

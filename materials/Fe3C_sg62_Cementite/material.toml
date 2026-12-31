@@ -1,0 +1,4 @@
+stdlib = [ "Fe3C_sg62_Cementite.ncmat" ]
+slow = [ "fetch.py", "dft.py" ]
+quick = []
+parked = "the VDOS waits for the own spin-polarised DFT phonons (scripts/dft.py, not run yet: its settings and run time are a question for the maintainer, open.json)"

@@ -1,0 +1,21 @@
+{
+ "papers_wanted": [
+  {
+   "search": "Phonons and elasticity of cementite through the Curie temperature - Mauger",
+   "publication": "L. Mauger, J. E. Herriman, O. Hellman, S. J. Tracy, M. S. Lucas, J. A. Muñoz, Y. Xiao, J. Li and B. Fultz, \"Phonons and elasticity of cementite through the Curie temperature\", Phys. Rev. B 95 (2017) 024308, https://doi.org/10.1103/PhysRevB.95.024308",
+   "need": "The Fe partial phonon DOS of cementite measured by nuclear resonant inelastic X-ray scattering at ambient pressure at several temperatures through the Curie temperature (tables or supplementary data files), and the sound velocities or elastic constants derived. The only measured phonon spectrum of Fe3C at ambient pressure found: it decides whether the own spin-polarised DFT VDOS (or the Materials Project phonons) can be proposed for Fe3C_sg62_Cementite.ncmat, and how much the phonons soften towards room temperature. DOE PAGES lists a publisher's accepted manuscript, but the publisher's site refused the download.",
+   "open_access": false
+  },
+  {
+   "search": "Thermodynamic properties of cementite (Fe3C) - Hallstedt",
+   "publication": "B. Hallstedt, D. Djurovic, J. von Appen, R. Dronskowski, A. Dick, F. Körmann, T. Hickel and J. Neugebauer, \"Thermodynamic properties of cementite (Fe3C)\", Calphad 34 (2010) 129-133, https://doi.org/10.1016/j.calphad.2010.01.004",
+   "need": "Which heat capacity measurements of cementite exist and over which temperatures (below 100K in particular), with the electronic coefficient and the magnetic part of the heat capacity used in the assessment. Decides the heat capacity comparison of the VDOS candidates of Fe3C_sg62_Cementite.ncmat: the only measurement held (Andes 1935) starts at 102K and is extrapolated from steels with at most 1.55% C, and the magnetic and electronic parts must be subtracted before comparing with a harmonic Cv.",
+   "open_access": false
+  }
+ ],
+ "questions": [
+  "Fe3C_sg62_Cementite (new, parked): which run of the own phonons? The VDOS needs a spin-polarised calculation: non-magnetic DFT gives a volume 7.5% below the measured one (143.5 against 155.15 Aa^3, Vocadlo et al. 2002 as quoted by Wood et al. 2004), and MACE-OMAT-0 6%. scripts/dft.py (Quantum ESPRESSO DFPT, PBE, collinear spin-polarised, SG15, 80 Ry, Marzari-Vanderbilt 0.02 Ry, measured cell at 300K of Wood et al. 2004 with the atoms relaxed) is ready, its inputs checked without running. Estimated from the DFPT runs of ZnS and Cs: about 45 minutes per k-point and irreducible q on four cores, within a factor of about two. Options: (a) q 2x2x2, k 6x4x6: about 300 hours (7 to 25 days), the only one sampling the zone boundary along b (6.76 Aa). (b) q 2x1x2, k 6x4x6: about 150 hours (3.5 to 12 days). (c) q 2x1x2, k 4x3x5: about 57 hours (1.4 to 5 days), k-points untested for this ferromagnetic metal. (d) finite displacements in a 2x1x2 supercell (64 atoms, 14 displacements): about 150 hours, as (b). Each could also run on a larger machine of the maintainer (inputs ready). Which option, and on which machine?",
+  "Fe3C_sg62_Cementite: the Materials Project entry mp-510623 (Pnma, PBE, volume 152.24 Aa^3, 1.5% below the measured one at 4.2K, as a magnetic calculation gives) may have phonons: a candidate at no cost, and a check of the own calculation. Seeing whether it has them, and whether they are spin-polarised, needs MATERIALSPROJECT_USER_API_KEY, which this work did not have. Can it be provided (then fetch.mp_force_constants in scripts/fetch.py)? phonondb has no entry for Fe3C.",
+  "Fe3C_sg62_Cementite: is a note in the header on the magnetic scattering not modelled enough, as for Fe_sg229_Iron-alpha.ncmat and Co_sg194.ncmat? Cementite is ferromagnetic below about 480K (Wood et al. 2004), its magnetic structure is not known (Wood et al. could not determine it, and ignored the magnetic scattering in their refinements without visible misfit), and no moment was found in a read source. The own calculation will give the moments, from which the header can give the size of the magnetic Bragg scattering."
+ ]
+}
