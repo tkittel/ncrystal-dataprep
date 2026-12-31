@@ -25,8 +25,9 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (Ruh and Corfield 1970 for the cell), the phonons of
 # phonondb (positions and uij) and of the Materials Project, and measured
-# total cross sections of Hf metal (for the absorption). NIST-JANAF has no
-# table of HfO2.
+# total cross sections of Hf metal (for the absorption), and the heat
+# capacities and entropies measured by Zhou et al. (2011) from the ThermoML
+# archive of NIST TRC. NIST-JANAF has no table of HfO2.
 
 from ncdataprep import fetch
 
@@ -45,6 +46,14 @@ def main():
     fetch.mp_phonon_dos( p, 352, note = 'total phonon DOS' )
     fetch.exfor( p, [ '11635007', '12083004' ], note = (
         'Joki et al. 1961 and Moore 1961, natural Hf metal' ) )
+    fetch.thermoml( p, '10.1016/j.jct.2011.02.002', 'zhou2011_thermoml.json',
+                    'Zhou et al., J. Chem. Thermodyn. 43 (2011) 970,'
+                    ' monoclinic HfO2 (99.95%, purity stated by the'
+                    ' supplier), relaxation calorimetry (PPMS): data set 1'
+                    ' the measured Cp (59 points, 1.92 to 302.51 K), 2 to 4'
+                    ' the smoothed Cp, enthalpy and entropy (2 to 298.15 K),'
+                    ' per mol of HfO2, with expanded uncertainties (95%)'
+                    ' evaluated by NIST TRC.' )
     p.write()
 
 if __name__ == '__main__':

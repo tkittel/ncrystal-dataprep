@@ -24,10 +24,12 @@
 
 # Writes HfO2_sg14_HafniumOxide.ncmat: the cell of Ruh and Corfield (1970,
 # COD 9013470) with the atomic positions of the combined neutron and X-ray
-# refinement of Pathak et al. (2020), VDOS curves of the earlier file, and
-# shapes of the displacements (uij) from phonondb (scripts/phonons.py). Also
-# output/HfO2_sg14_HafniumOxide_phonondb.ncmat with the VDOS curves of the
-# later phonondb entry instead, a candidate shown on the validation page.
+# refinement of Pathak et al. (2020), VDOS curves of the file of NCrystal
+# 4.4.6, and shapes of the displacements (uij) from phonondb
+# (scripts/phonons.py). Also output/HfO2_sg14_HafniumOxide.ncmat, the
+# proposed data file, with the VDOS curves of the later phonondb entry
+# instead, which agree better with the heat capacity measured by Zhou et al.
+# (2011).
 
 import json
 import lzma
@@ -40,10 +42,9 @@ from phonons import cell
 from ncdataprep import matutils, phonons
 
 fn = 'HfO2_sg14_HafniumOxide.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 phonondb_params = 'phonondb_mp-352_phonopy_params.yaml.xz'
 
-header = """
+head = """
 Hafnium dioxide (HfO2, hafnia, monoclinic, SG-14 / P2_1/c)
 
 Under usual conditions this phase exists from 0 to about 2050K, where it
@@ -76,22 +77,18 @@ Corfield and of others.
 This crystal structure is also compatible with structure obtained from:
 
 COMPATIBLE
+"""
 
-The VDOS curves were calculated using Phonopy[1] input files from[2] and
-OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-
-References:
+phonopy_ref = """\
  [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
- [2]: Kyoto University database of phonon calculations (phonondb), files
-      for HfO2 (mp-352) of its version of 2018-04-17. A later version is
-      at:
-    https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
- [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
-      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
-      Chemical Theory and Computation 16 (2020) 5212,
-      https://doi.org/10.1021/acs.jctc.0c00569
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)"""
 
+cp_ref = """\
+Zhou, W., Shi, Q., Woodfield, B. F. and Navrotsky, A., "Heat
+      capacity of hafnia at low temperature", J. Chem. Thermodyn. 43
+      (2011) 970, https://doi.org/10.1016/j.jct.2011.02.002"""
+
+tail = """
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-352 in the
 later version of phonondb [2]. Only the shapes are used, the magnitudes of
@@ -101,6 +98,44 @@ Hf absorbs neutrons strongly (104 barn at 2200m/s). NCrystal models the
 absorption as 1/v, which underestimates it above about 0.15eV (below
 0.75Aa), in the wings of the resonances of Hf (the lowest at 1.1eV).
 """
+
+# The file of NCrystal 4.4.6, with the curves of Ramic:
+header = head + f"""
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+They are too soft at low energies: their harmonic heat capacity is above
+the measured one [4] by 27.5% at 20K, 12% at 50K and 3.5% at 100K.
+
+References:
+{phonopy_ref}
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for HfO2 (mp-352) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: {cp_ref}
+""" + tail
+
+# The proposed file, with the curves of phonondb (output/vdos_phonondb.txt
+# of scripts/phonons.py), at the cell of the phonondb calculation:
+header_phonondb = head + """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-352 (with Born charges) in phonondb [2], made at its
+relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa, beta={beta:.2f}deg).
+Their harmonic heat capacity is above the measured one [3] by 3% at 20K
+and 2.2% at 50K, and within 0.3% of it at 100K. Their entropy at 298.15K
+is 0.3% below the measured one.
+
+References:
+PHONOPY,
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: phonondb of A. Togo, HfO2 (mp-352):
+    https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
+ [3]: CPREF
+""".replace( 'PHONOPY', phonopy_ref ).replace( 'CPREF', cp_ref ) + tail
 
 compatible = ( 'https://www.materialsproject.org/materials/mp-352', )
 
@@ -113,15 +148,6 @@ hann = { 'Hf' : ( .2755, .0397, .208 ), 'O1' : ( .0742, .3316, .3467 ),
 # Cell of Pathak et al. 2020 (synchrotron, Table 2), for comparisons.
 cell_pathak = { 'a' : 5.11447, 'b' : 5.16819, 'c' : 5.29000, 'alpha' : 90,
                 'beta' : 99.2109, 'gamma' : 90 }
-
-# The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
-vdos_phonondb = """
-The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-352 (with Born charges) in the later version of phonondb
-[2], made at its relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa,
-beta={beta:.2f}deg).
-"""
 
 def phonondb_cell():
     # The cell parameters (Aa, degrees) of the unit cell of the phonondb
@@ -136,15 +162,6 @@ def phonondb_cell():
     a, b, c = ( float( np.linalg.norm( v ) ) for v in ( va, vb, vc ) )
     beta = float( np.degrees( np.arccos( va @ vc / ( a * c ) ) ) )
     return { 'a' : a, 'b' : b, 'c' : c, 'beta' : beta }
-
-def phonondb_header( text ):
-    vdos = vdos_phonondb.lstrip( '\n' ).format( **phonondb_cell() )
-    start = text.index( 'The VDOS curves were calculated' )
-    refs = text.index( 'References:' )
-    oclimax = text.index( ' [3]:' )
-    end = text.index( '\n\n', oclimax )
-    return ( text[:start] + vdos + '\n'
-             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
 
 def uij( site ):
     # Rounded to 4 digits.
@@ -168,21 +185,21 @@ def composer( text, with_uij = True ):
     return comp
 
 def main():
-    text = header.replace( 'COMPATIBLE', '\n'.join( f'   {u}'
-                                                    for u in compatible ) )
-    comp = composer( text )
+    compat = '\n'.join( f'   {u}' for u in compatible )
+    comp = composer( header.replace( 'COMPATIBLE', compat ) )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     for di in old.dyninfos:
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( phonondb_header( text ) )
+    comp = composer( header_phonondb.format( **phonondb_cell() )
+                     .replace( 'COMPATIBLE', compat ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Hf', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

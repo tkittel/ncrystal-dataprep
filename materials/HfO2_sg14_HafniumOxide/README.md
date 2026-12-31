@@ -18,13 +18,21 @@
 - **Header**: phase range (to about 2050K, where it turns tetragonal,
   instead of "0 to 1400 K"), note on the absorption of Hf, compatible
   entries, dead phonondb address, tool name and OCLIMAX authors fixed.
-- VDOS curves unchanged. They are 2% too stiff against the measured
-  entropy (the curves of phonondb mp-352 on NIMS MDR 4.5%). The Rietveld Uiso of Pathak
-  et al. are 1.5-2.2 times their msd, but too scattered to decide.
-- **For the maintainer**: the cell. Pathak et al. give a cell with a 0.2%
-  smaller volume than Ruh, Hann and Adams (who agree within 0.05%). Ruh's
-  is kept. With Pathak's the Bragg cross sections would change by 0.28%.
-  See Structure.
+- **VDOS of phonondb mp-352 proposed**
+  (`output/HfO2_sg14_HafniumOxide.ncmat`): against the heat capacity
+  measured by Zhou et al. 2011 (2 to 303K, NIST TRC ThermoML archive), the
+  harmonic Cv of the curves of NCrystal 4.4.6 is 27.5%, 11.7% and 3.5%
+  above Cp at 20, 50 and 100K, that of phonondb 3.0%, 2.2% and -0.2%
+  (uncertainties 1.6 to 2.0%). Entropy at 298.15K: phonondb -0.3%,
+  NCrystal 4.4.6 +2.8% from Zhou et al. (56.15 J/(K mol)). The 59.3 J/(K
+  mol) of Robie and Hemingway 1995 (from Todd 1953) is 5.3% higher: Zhou
+  et al. are preferred (see Dynamics). `results/` keeps the curves of
+  NCrystal 4.4.6, with a header note that they are too soft at low
+  energies, until the maintainer decides.
+- **For the maintainer**: the VDOS curves (see Dynamics), and the cell.
+  Pathak et al. give a cell with a 0.2% smaller volume than Ruh, Hann and
+  Adams (who agree within 0.05%). Ruh's is kept. With Pathak's the Bragg
+  cross sections would change by 0.28%. See Structure.
 
 ## Review of the existing file
 
@@ -75,8 +83,17 @@ equilibrium temperature of 2052K for the martensitic transition).
   https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9.
   Mesh 17x17x15, no imaginary modes. Same setting as the CIF entries
   (checked by the positions).
-- Robie and Hemingway 1995: S at 298.15K (59.3 J/(K mol)) and molar
-  volume (20.82 cm3). NIST-JANAF has no HfO2 table.
+- Robie and Hemingway 1995: S at 298.15K (59.3(4) J/(K mol), from
+  Pankratz 1982) and molar volume (20.82 cm3). NIST-JANAF has no HfO2
+  table.
+- Zhou et al. 2011 (ThermoML archive of NIST TRC, `input/zhou2011_thermoml.json`):
+  Cp from 1.92 to 302.5K (59 measured points), smoothed Cp, enthalpy and
+  entropy from 2 to 298.15K, with uncertainties evaluated by NIST TRC.
+  Used. The publication itself is not held (not open access). Other
+  measurements searched (Crossref, OpenAlex, the works citing Zhou et
+  al.): below 300K only Todd 1953 (not held, see Dynamics). Above 300K
+  the high temperature enthalpies of Orr 1953 (not held): the heat
+  capacity plot ends with the data of Zhou et al.
 - EXFOR: total cross sections of natural Hf metal, Joki et al. 1961
   (11635007, 0.04-3.5 eV) and Moore 1961 (12083004, 0.6 meV-0.14 eV),
   for the absorption. No HfO2 data: searched (all processes, all
@@ -134,35 +151,174 @@ off-diagonal uij of O gives deviations of 0.86.
 
 ## Dynamics
 
-| | old file | phonondb curve | phonopy | MP | measured |
+| | NCrystal 4.4.6 | phonondb curve | phonopy | MP | measured |
 | --- | --- | --- | --- | --- | --- |
 | msd Hf at 293K [Aa^2] | 0.00296 | 0.00263 | 0.00255 | | 0.0066 (Uiso, 295K) |
 | msd O at 293K [Aa^2] | 0.00527 | 0.00485 | 0.00476 | | 0.0087 (mean Uiso, 295K) |
 | mean energy Hf, O [meV] | 20.3, 57.3 | 21.1, 58.1 | | | |
-| S at 298.15K [J/(K mol atoms)] | 19.23 | 18.65 | | 18.69 | 19.77 (R&H) |
+| S at 298.15K [J/(K mol HfO2)] | 57.70 | 55.96 | | 56.08 | 56.15 (Zhou), 59.3 (R&H) |
+
+The curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K. Ramic,
+grid from 6.75 meV with E^2 below) against the later phonondb entry
+(analysed with phonopy, `scripts/phonons.py`, no imaginary modes,
+proposed) and the total DOS of the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
+### Heat capacity and entropy
+
+Zhou et al. 2011 measured Cp of a commercial powder (99.95%, purity
+stated by the supplier) by relaxation calorimetry (PPMS) from 1.92 to
+302.5K (59 points), and give smoothed Cp, enthalpy and entropy from 2 to
+298.15K. All come from the ThermoML archive of NIST TRC, with expanded
+uncertainties (95%) evaluated there: 10% below 20K and 2% above for Cp,
+3% for the entropy above 30K. The harmonic Cv of the curves against the
+measured Cp, Cv/Cp-1 at the measured points with the uncertainty of Cp,
+and the entropy against the smoothed one (squares: against Robie and
+Hemingway at 298.15K), per mol of atoms:
+
+![Zhou et al. 2011](results/plots/zhou.svg)
+
+| T [K] | Cv/Cp-1, phonondb | NCrystal 4.4.6 | MP | uncertainty | S/S-1, phonondb | NCrystal 4.4.6 | MP | uncertainty |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | -15.2% | +16.9% | -5.3% | 10.2% | -23.2% | +5.9% | -22.1% | 15.3% |
+| 10 | -5.3% | +26.5% | +2.6% | 9.8% | -11.6% | +20.2% | -3.3% | 14.3% |
+| 20 | +3.0% | +27.5% | +6.2% | 1.6% | -2.3% | +25.0% | +2.3% | 5.3% |
+| 30 | +3.5% | +20.8% | +5.2% | 2.2% | +2.5% | +24.7% | +5.4% | 2.8% |
+| 50 | +2.2% | +11.7% | +3.0% | 1.9% | +2.6% | +17.3% | +4.1% | 2.9% |
+| 100 | -0.2% | +3.5% | +0.1% | 2.0% | +1.3% | +9.2% | +2.0% | 3.0% |
+| 150 | -0.6% | +1.5% | -0.5% | 2.0% | +0.5% | +5.9% | +0.9% | 3.0% |
+| 200 | -0.4% | +1.1% | -0.3% | 2.0% | +0.2% | +4.5% | +0.5% | 3.0% |
+| 250 | -1.2% | -0.2% | -1.2% | 2.0% | -0.0% | +3.6% | +0.2% | 3.0% |
+| 298.15 | -2.4% | -1.7% | -2.4% | 2.0% | -0.3% | +2.8% | -0.1% | 3.0% |
+
+Against the smoothed values (data sets 2 and 4). The mean Cv/Cp-1 over
+the measured points:
+
+| Range [K] | points | phonondb | NCrystal 4.4.6 | MP | mean uncertainty |
+| --- | --- | --- | --- | --- | --- |
+| 1.9-5 | 10 | -24.9% | +3.7% | -28.3% | 11.8% |
+| 5-10 | 7 | -10.7% | +21.8% | -0.8% | 10.0% |
+| 10-20 | 6 | -1.4% | +27.1% | +3.6% | 10.0% |
+| 20-30 | 4 | +3.4% | +24.7% | +5.8% | 2.0% |
+| 30-60 | 7 | +2.7% | +14.4% | +3.7% | 2.0% |
+| 60-100 | 4 | +0.6% | +6.0% | +1.0% | 2.0% |
+| 100-150 | 5 | -0.4% | +2.5% | -0.2% | 2.0% |
+| 150-200 | 5 | -0.3% | +1.5% | -0.2% | 2.0% |
+| 200-250 | 5 | -0.9% | +0.3% | -0.9% | 2.0% |
+| 250-303 | 6 | -1.9% | -1.0% | -1.8% | 2.0% |
+
+The curves of NCrystal 4.4.6 are far too soft at low energies: from 5 to
+60K their Cv is 14 to 27% above the measured Cp, five to ten times the
+uncertainty. Their Hf curve starts at 6.75 meV, with 32% of its weight
+from there to 15 meV against 27% for phonondb (6.6% below 10 meV against
+5.2%).
+phonondb is slightly too soft (Cv 3% above Cp from 20 to 60K, just beyond
+the uncertainty), the Materials Project DOS more so (4 to 6%). Below 10K
+the Cv of phonondb and MP is below the measured Cp, which is allowed
+(contributions other than phonons, e.g. a term linear in T, as Schliesser
+and Woodfield 2015 discuss for insulators) and tiny: below 0.06 J/(K mol
+HfO2).
+
+No Cp - Cv correction is applied: the folder has no thermal expansion or
+bulk modulus data. Below 100K it does not matter for the decision, since a
+harmonic Cv above the measured Cp is wrong whatever Cp - Cv is. From about
+200K both Cv are below the measured Cp (-2.4% and -1.7% at 298.15K), as
+expected from thermal expansion and anharmonicity, and the heat capacity
+no longer tells the curves apart (they differ by 0.7% there).
+
+### Entropy at 298.15K: Zhou et al. or Robie and Hemingway
+
+Zhou et al. give S(298.15K) = 56.15 J/(K mol) (+-0.57 in the publication,
+1.68 at 95% by NIST TRC). Robie and Hemingway 1995 give 59.3(4), 5.3%
+higher. Against Robie and Hemingway the harmonic entropy of phonondb is
+-5.6% and that of NCrystal 4.4.6 -2.7% (phonon energies 4.5% and 2.1% too
+high), against Zhou et al. -0.3% and +2.8%. Why the two differ, and which
+is better:
+
+- **Sources.** Robie and Hemingway take the value from Pankratz, U.S.
+  Bur. Mines Bull. 672 (1982) (their reference 319). It equals that of
+  Todd 1953 (59.33, as quoted by Low et al. 2021), adiabatic calorimetry
+  from about 50 to 298K (Zhou et al.), with the part below 50K
+  extrapolated. Todd 1953 was the only low temperature measurement before
+  Zhou et al., so Pankratz and Robie and Hemingway are not independent of
+  it, and both predate Zhou et al. Todd 1953 is not held: his sample and
+  Cp table could not be compared.
+- **Zr content.** HfO2 usually holds some ZrO2 (Pathak et al. 2020 refine
+  an Hf occupancy of 0.9979(17) for a commercial powder). It can not
+  explain the difference: ZrO2 has S(298.15K) = 50.36 J/(K mol)
+  (NIST-JANAF), so 1% ZrO2 lowers S by 0.06 to 0.09 J/(K mol), and
+  going from 59.3 to 56.15 would need about 35% ZrO2 in Zhou's sample. Zr in Todd's sample would
+  lower his value, not raise it.
+- **Extrapolation.** Below 50K Zhou et al. measured: S(50K) = 3.10 J/(K
+  mol). A Debye model with their Cp(50K) of 7.72 J/(K mol) (Debye
+  temperature 447K) gives 2.67, so an extrapolation of Todd from 50K would
+  lower his value, not raise it. The difference must come from Cp between
+  50 and 298K: Todd's must be about 7% above that of Zhou et al. on
+  average (56.7 against 53.05 J/(K mol) for S(298.15K)-S(50K)), well
+  beyond the 2% that NIST TRC gives for Zhou et al. The uncertainty of
+  Todd is not known here.
+- **Consistency with ZrO2.** The same PBEsol calculation of phonondb gives
+  for isostructural ZrO2 an entropy 2.0% above NIST-JANAF (51.35 against
+  50.36 J/(K mol), see ZrO2_sg14_Zirconia), and for HfO2 0.3% below Zhou
+  et al. and 5.6% below Robie and Hemingway. The ratio S(HfO2)/S(ZrO2) is
+  1.090 in phonondb, 1.115 with Zhou et al. and 1.178 with Robie and
+  Hemingway. The PBEsol cell of HfO2 is 2.1% below the measured volume,
+  that of ZrO2 0.8%, which can make the HfO2 phonons relatively stiffer by
+  1 to 3% (for Grueneisen parameters of 1 to 2, an assumption), lowering
+  the entropy by 1.3 to 4%. This fits Zhou et al., not a value 5.3% higher.
+  The curves made with OCLIMAX agree: +5.3% against NIST-JANAF for ZrO2,
+  +2.8% against Zhou et al. for HfO2 (-2.7% against Robie and Hemingway).
+- **Assessments.** NIST-JANAF has no HfO2 table, the OECD-NEA review
+  series has no hafnium volume, and the review of Konings et al. 2014 covers
+  only lanthanide and actinide oxides. Low et al. 2021 (Calphad) quote both
+  values and prefer neither: their quasi-harmonic PBEsol calculation gives
+  57.7. The assessment of Park and Jung 2026 (J. Am. Ceram. Soc.) was not
+  read.
+
+So Zhou et al. are the better reference: measured down to 2K, with no
+extrapolation, a stated purity and published uncertainties, and
+consistent with the same calculation for ZrO2. Robie and Hemingway rest on
+Todd 1953 alone. The entropy of Robie and Hemingway stays on the
+validation page, with this explained in the comment.
+
+### Displacements
+
 ![msd](results/plots/msd.svg)
 
-Against the entropy of Robie and Hemingway the curves of the file are 2.1%
-too stiff, those of the phonondb mp-352 entry on NIMS MDR 4.5%. No measured heat
-capacity table was found. Measured displacements at 295K are only Uiso
-from Rietveld refinements of a strongly absorbing powder (Pathak et al.
-2020, Table 2): combined Hf 0.0066(2), O1 0.0099(4), O2 0.0074(3) Aa^2,
-neutron only Hf 0.0063(21), O1 0.0090(5), O2 0.0073(4) Aa^2. These are
-2.1-2.2 (Hf) and 1.5-1.6 (O) times the msd of the file, and larger still
-than those of phonondb. Their synchrotron values (Hf 0.0049(7)) and those
-of earlier X-ray work (Hann: Hf 0.0006, O 0.005-0.010, Ruh: one overall
-0.0057 Aa^2) scatter widely, so they do not decide between the curves.
-The curves of the file are kept, and
-`output/HfO2_sg14_HafniumOxide_phonondb.ncmat` has the phonondb curves
-instead, for comparison (not proposed).
+Measured displacements at 295K are only Uiso from Rietveld refinements of
+a strongly absorbing powder (Pathak et al. 2020, Table 2): combined Hf
+0.0066(2), O1 0.0099(4), O2 0.0074(3) Aa^2, neutron only Hf 0.0063(21), O1
+0.0090(5), O2 0.0073(4) Aa^2. These are 2.5 (Hf) and 1.8 (O) times the msd
+of phonondb, 2.2 and 1.6 times those of NCrystal 4.4.6. Their synchrotron
+values (Hf 0.0049(7)) and those of earlier X-ray work (Hann: Hf 0.0006, O
+0.005-0.010, Ruh: one overall 0.0057 Aa^2) scatter widely, so they do not
+decide between the curves. The larger msd of NCrystal 4.4.6 (Hf +13%, O
++9%) come from the low energy modes that the heat capacity shows to be too
+soft.
+
+### Choice
+
+phonondb mp-352 is proposed (`output/HfO2_sg14_HafniumOxide.ncmat`): its
+heat capacity from 10 to 300K and its entropy up to room temperature agree
+with Zhou et al. within about 3%, while the curves of NCrystal 4.4.6 are
+14 to 27% above the measured Cp from 5 to 60K, far beyond the
+uncertainties. They are better only against the entropy of Robie and
+Hemingway, which Zhou et al. contradict. Neither candidate agrees with the
+measured heat capacity within its uncertainty from 20 to 60K (phonondb
++3%). The Materials Project DOS (no data file, total only) is close to
+phonondb but softer. With phonondb the scattering cross section at
+293.15K is 1.1 to 1.3% lower beyond the Bragg cut-off (8 to 12 Aa) and 3
+to 5% lower without Bragg scattering at 1 to 2 Aa. The total cross section
+of the polycrystal, dominated by the absorption of Hf, changes by less than
+0.02%. `results/HfO2_sg14_HafniumOxide.ncmat` keeps the
+curves of NCrystal 4.4.6, with a header note that they are too soft, until
+the maintainer decides.
 
 ## Validation
 
-No measured cross sections of HfO2 (EXFOR). Old and new file at 293.15
-and 77K:
+No measured cross sections of HfO2 (EXFOR). The file of NCrystal 4.4.6,
+the same with the quick fix and the proposed file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -176,15 +332,17 @@ notes this. The absorption physics is unchanged.
 ![Absorption](results/plots/absorption.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`): plots of the entropy against S(298.15K) of Robie and
-Hemingway 1995 (shown as calculated), of the msd of Hf and O against the
-Uiso of Pathak et al. 2020 at 295K (combined refinement, and the neutron
-refinement on request, with uncertainties, O the mean of O1 and O2), and
-of the phonon spectra, with the phonondb variant
-(`output/HfO2_sg14_HafniumOxide_phonondb.ncmat`) as an extra data file,
-and the summary of `results/summary.md`. Not shown: the overall Uiso of
-Ruh and Corfield (one constrained value for all atoms), and the total
-cross sections of Hf metal (no data of the oxide).
+`scripts/plots.py`), for the proposed data file as final: plots of the heat
+capacity against all 59 measured points of Zhou et al. 2011 (2 to 310K,
+the measured range), of the entropy against the smoothed entropy of Zhou
+et al. (5 to 298.15K) and S(298.15K) of Robie and Hemingway 1995 (shown as
+calculated), of the msd of Hf and O against the Uiso of Pathak et al. 2020
+at 295K (combined refinement, and the neutron refinement on request, with
+uncertainties, O the mean of O1 and O2), and of the phonon spectra, and the
+summary of `results/summary.md`. Not shown: the overall Uiso of Ruh and
+Corfield (one constrained value for all atoms), and the total cross
+sections of Hf metal (no data of the oxide). No measured Cp above 300K, no
+phonon spectra.
 
 ## Open issues
 
@@ -196,7 +354,14 @@ cross sections of Hf metal (no data of the oxide).
   largest/smallest msd 3.17 at 293K) is only reproduced up to 2.77 and
   2.2 by the VDOS: the shapes are
   for 293K. Harmless, as for Y2SiO5.
-- No heat capacity data were compared (only S at 298.15K).
+- VDOS curves of NCrystal 4.4.6 or of phonondb mp-352 (proposed), and
+  the entropy reference (Zhou et al. 2011 preferred to Robie and Hemingway
+  1995): for the maintainer.
+- Todd 1953 (the only other low temperature Cp) is not held, so the cause
+  of the 5.3% difference in S(298.15K) is not known. Not requested: the
+  choice of the curves does not depend on it.
+- phonondb is still 3% above the measured Cp from 20 to 60K: perhaps its
+  PBEsol cell, 2.1% below the measured volume (not checked).
 
 ## References
 
@@ -221,8 +386,26 @@ cross sections of Hf metal (no data of the oxide).
   2020.
 - C. Wang, M. Zinkevich, F. Aldinger, J. Am. Ceram. Soc. 89, 3751 (2006),
   https://doi.org/10.1111/j.1551-2916.2006.01286.x
+- R. L. Orr, J. Am. Chem. Soc. 75, 1231 (1953),
+  https://doi.org/10.1021/ja01101a065, not held.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
   https://doi.org/10.3133/b2131
+- L. B. Pankratz, U.S. Bur. Mines Bull. 672 (1982), as cited by Robie and
+  Hemingway 1995.
+- S. S. Todd, J. Am. Chem. Soc. 75, 3035 (1953),
+  https://doi.org/10.1021/ja01108a520, as quoted by Low et al. 2021 and
+  Zhou et al. 2011.
+- W. Zhou, Q. Shi, B. F. Woodfield, A. Navrotsky, J. Chem. Thermodyn. 43,
+  970 (2011), https://doi.org/10.1016/j.jct.2011.02.002, data from the
+  ThermoML archive of NIST TRC.
+- J. J. Low, N. H. Paulson, M. D'Mello, M. Stan, Calphad 72, 102210
+  (2021), https://doi.org/10.1016/j.calphad.2020.102210
+- J. M. Schliesser, B. F. Woodfield, Phys. Rev. B 91, 024109 (2015),
+  https://doi.org/10.1103/PhysRevB.91.024109
+- R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43, 013101 (2014),
+  https://doi.org/10.1063/1.4825256
+- S. Park, I.-H. Jung, J. Am. Ceram. Soc. 109 (2026),
+  https://doi.org/10.1111/jace.71494, not read.
 - E. G. Joki, J. E. Evans, R. R. Smith, Nucl. Sci. Eng. 11, 298 (1961),
   https://doi.org/10.13182/NSE61-A26007, EXFOR 11635007.
 - W. E. Moore, Bull. Am. Phys. Soc. 6, 70 (1961), EXFOR 12083004.

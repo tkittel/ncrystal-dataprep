@@ -24,22 +24,23 @@
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij, and with the positions of Hann et al. 1985 and of phonondb, or
 # the cell of Pathak et al. 2020), distances between the sets of positions,
-# Hf-O distances, VDOS
-# curves (of the file, of phonondb and of the Materials Project), msd
-# against measured displacements, total
-# cross sections of the old and new file, and measured total cross sections
-# of Hf against the 1/v absorption. Also the entropy against Robie and
-# Hemingway, a check of the uij orientation with independent structure
-# factors, and the files for ncrystal-datalib: validation plots, the entropy
-# of Robie and Hemingway, the displacements of Pathak et al. 2020 and the
-# phonondb variant.
+# Hf-O distances, VDOS curves (of NCrystal 4.4.6, of phonondb and of the
+# Materials Project), heat capacity and entropy against Zhou et al. (2011, 2
+# to 303 K) and the entropy of Robie and Hemingway (1995) at 298.15 K, msd
+# against measured displacements, total cross sections of the file of
+# NCrystal 4.4.6, the same with the quick fix and the proposed file, and
+# measured total cross sections of Hf against the 1/v absorption. Also a
+# check of the uij orientation with independent structure factors, and the
+# files for ncrystal-datalib, for the proposed data file as final:
+# validation plots, the data of Zhou et al., the entropy of Robie and
+# Hemingway and the displacements of Pathak et al. 2020.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, fn_phonondb
+from produce import fn
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -73,18 +74,60 @@ measured = (
       { 'Hf' : 0.0063, 'O' : ( 0.0090 + 0.0073 ) / 2 } ),
     ( compare.measured( 'Ruh 1970, X-ray single crystal (overall Uiso)' ),
       293, { 'Hf' : 0.0057, 'O' : 0.0057 } ) )
-OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic), kept' )
-ALT1 = compare.candidate( 'phonondb mp-352 (PBEsol, NIMS MDR)' )
-# Standard entropy at 298.15K of Robie and Hemingway 1995, per mol of atoms.
+OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX)' )
+NEW = compare.proposed( 'phonondb mp-352 (PBEsol)' )
+MP = compare.candidate( 'Materials Project mp-352 (total DOS)' )
+ZHOU = 'Zhou et al. 2011'
+# Standard entropy at 298.15K of Robie and Hemingway 1995 (from Pankratz
+# 1982, the value of Todd 1953), per mol of atoms.
 S298 = 59.3 / 3
+# Temperatures (K) of the smoothed values of Zhou et al. compared, and the
+# ranges of the measured points averaged.
+zhou_at = ( 5, 10, 20, 30, 50, 100, 150, 200, 250, 298.15 )
+zhou_ranges = ( ( 1.9, 5 ), ( 5, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ),
+                ( 60, 100 ), ( 100, 150 ), ( 150, 200 ), ( 200, 250 ),
+                ( 250, 303 ) )
 exfor_sets = ( ( '11635007', 'Joki et al. 1961' ),
                ( '12083004', 'Moore 1961' ) )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+    # The file of NCrystal 4.4.6, the same with the quick fix (results/) and
+    # the proposed file (output/).
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+             ( 'quick fix (VDOS of NCrystal 4.4.6)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (VDOS of phonondb mp-352)',
+               matutils.subdir( 'output' ) / fn ) )
+
+def thermo_files():
+    # The data files with different VDOS curves (the quick fix keeps those
+    # of NCrystal 4.4.6).
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ),
+             ( NEW, matutils.subdir( 'output' ) / fn ) )
+
+def cv_s( T ):
+    # Harmonic Cv and S per mol of atoms at temperatures T of the data files
+    # of thermo_files() and of the total DOS of the Materials Project.
+    Em, gm, _ = compare.mp_phonon_dos( mpid )
+    out = { lbl : ( compare.cv_file( f, T ), compare.entropy_file( f, T ) )
+            for lbl, f in thermo_files() }
+    out[MP] = ( np.array( [ compare.cv( Em, gm, t ) for t in T ] ),
+                np.array( [ compare.entropy( Em, gm, t ) for t in T ] ) )
+    return out
+
+def zhou( n ):
+    # Data set n (1: measured Cp, 2: smoothed Cp, 4: smoothed entropy) of
+    # the ThermoML file of Zhou et al. 2011: T (K), value and expanded
+    # uncertainty (95%), per mol of HfO2.
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / 'zhou2011_thermoml.json' ).read_text() )
+    p = d['PureOrMixtureData'][n-1]
+    assert p['nPureOrMixtureDataNumber'] == n
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -220,26 +263,24 @@ def check_uij():
 
 def plot_vdos( plt ):
     E, ph = read_curves()
-    f = matutils.subdir( 'results' ) / fn
+    f = matutils.subdir( 'input' ) / fn
     n = len( elements ) + 1
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.0 * n ), sharex = True,
                              layout = 'constrained' )
     tot_file, tot_ph = 0.0, 0.0
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1,
-                 label = 'phonondb mp-352 (PBEsol, NIMS MDR)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **compare.style( OLD ) )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = NEW, **compare.style( NEW ) )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
         ax.set_title( e, loc = 'left' )
     Em, gm, _ = compare.mp_phonon_dos( mpid )
-    axs[-1].plot( 1e3 * E, tot_file / 1e3, lw = 1, label = 'file' )
-    axs[-1].plot( 1e3 * E, tot_ph / 1e3, lw = 1, label = 'phonondb' )
-    axs[-1].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
-        f'Materials Project (mp-{mpid}, own relaxed cell)' ) )
+    axs[-1].plot( 1e3 * E, tot_file / 1e3, label = OLD,
+                  **compare.style( OLD ) )
+    axs[-1].plot( 1e3 * E, tot_ph / 1e3, label = NEW, **compare.style( NEW ) )
+    axs[-1].plot( 1e3 * Em, gm / 1e3, label = MP, **compare.style( MP ) )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
@@ -253,24 +294,25 @@ def plot_msd():
     # msd of the VDOS curves of the file and of phonondb against the
     # measured Uiso.
     ph = phonondb()['elements']
-    review.plot_msd( ( ( OLD, matutils.subdir( 'results' ) / fn ),
-                       ( ALT1, matutils.subdir( 'output' ) / fn_phonondb ) ),
+    review.plot_msd( thermo_files(),
                      elements, measured, ( (
                          compare.candidate( 'phonondb (phonopy)' ), 293,
                          { e : v['msd'] for e, v in ph.items() } ), ) )
     for lbl, t, u in measured:
-        print( f'{lbl} at {t}K: ' + ', '.join(
-            f'{e} {v:.5f} Aa^2 ({v / review.msd_at( f, t )[e]:.2f}x '
-            'the msd of the file)' for e, v in u.items()
-            for f in [ matutils.subdir( 'results' ) / fn ] ) )
+        for lf, f in thermo_files():
+            print( f'{lbl} at {t}K: ' + ', '.join(
+                f'{e} {v:.5f} Aa^2 ({v / review.msd_at( f, t )[e]:.2f}x '
+                f'the msd of {lf})' for e, v in u.items() ) )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, the same with the
+    # quick fix and the proposed file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 771 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-' ),
+                                   strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
                 ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -348,12 +390,97 @@ def plot_absorption( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'absorption.svg' )
 
-def print_entropy():
-    for lbl, f in files():
-        s = compare.entropy_file( f, [ 298.15 ] )[0]
-        print( f'{lbl}: S at 298.15K {s:.3f} J/(K mol atoms), Robie and '
-               f'Hemingway {S298:.3f}, phonon energies from entropy '
-               f'{100 * ( s - S298 ) / ( 3 * compare.R ):+.1f}%' )
+def numbers():
+    # Per curve set of cv_s(): Cv/Cp-1 and S/S-1 against the smoothed values
+    # of Zhou et al. at the temperatures of zhou_at, with their relative
+    # uncertainties, the mean Cv/Cp-1 over the measured points in the
+    # ranges of zhou_ranges (with the mean relative uncertainty), and S/S-1
+    # against Robie and Hemingway at 298.15 K.
+    Tg, cpg, ug = zhou( 2 )
+    Ts, Sg, usg = zhou( 4 )
+    assert np.array_equal( Tg, Ts )
+    at = [ int( np.argmin( abs( Tg - t ) ) ) for t in zhou_at ]
+    t, cp, u = zhou( 1 )
+    ranges = [ ( t >= lo ) & ( t < hi ) for lo, hi in zhou_ranges ]
+    cs_at, cs_pts = cv_s( Tg[at] ), cv_s( t )
+    cs_rh = cv_s( [ 298.15 ] )
+    out = {}
+    for lbl, ( c, s ) in cs_at.items():
+        r = cs_pts[lbl][0] / ( cp / 3 ) - 1
+        out[lbl] = { 'cv' : c / ( cpg[at] / 3 ) - 1,
+                     's' : s / ( Sg[at] / 3 ) - 1,
+                     'raw' : [ r[x].mean() for x in ranges ],
+                     'rh' : cs_rh[lbl][1][0] / S298 - 1,
+                     's298' : 3 * cs_rh[lbl][1][0] }
+    unc = { 'cv' : ug[at] / cpg[at], 's' : usg[at] / Sg[at],
+            'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
+    return out, unc
+
+def plot_zhou( plt ):
+    # Cv of the curves against the Cp measured by Zhou et al. (below 120 K),
+    # Cv/Cp-1 at the measured points with the uncertainty of Cp (band), and
+    # the harmonic entropy against the smoothed entropy of Zhou et al. (and
+    # the entropy of Robie and Hemingway at 298.15 K), per mol of atoms.
+    T, cp, u = zhou( 1 )
+    Ts, S, us = zhou( 4 )
+    sel = Ts >= 5
+    Ts, S, us = Ts[sel], S[sel], us[sel]
+    Tc = np.linspace( 2, 120, 300 )
+    curves = cv_s( Tc )
+    pts = cv_s( T )
+    ent = cv_s( Ts )
+    rh = cv_s( [ 298.15 ] )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ),
+                             layout = 'constrained' )
+    labels = [ OLD, NEW, MP ]
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        axs[0].plot( Tc, curves[lbl][0], label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( pts[lbl][0] / ( cp / 3 ) - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+        axs[2].plot( Ts, 100 * ( ent[lbl][1] / ( S / 3 ) - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+        axs[2].plot( [ 298.15 ], [ 100 * ( rh[lbl][1][0] / S298 - 1 ) ], 's',
+                     ms = 5, mfc = 'none', color = st['color'] )
+    meas = compare.measured( f'{ZHOU} (relaxation calorimetry)' )
+    lo = T <= 120
+    axs[0].errorbar( T[lo], cp[lo] / 3, u[lo] / 3, fmt = 'o', ms = 2.5,
+                     label = f'Cp, {meas}', **compare.style( meas ) )
+    axs[1].fill_between( T, -100 * u / cp, 100 * u / cp, color = '0.85',
+                         label = f'uncertainty of {ZHOU} (95%)' )
+    axs[2].fill_between( Ts, -100 * us / S, 100 * us / S, color = '0.85',
+                         label = f'uncertainty of {ZHOU} (95%)' )
+    axs[2].plot( [], [], 's', ms = 5, mfc = 'none', color = 'k', label = (
+        'against Robie and Hemingway 1995 (298.15 K)' ) )
+    axs[0].set_xlim( 0, 120 )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[2].set_ylabel( 'S / S(measured) - 1 [%]' )
+    for ax, lim in zip( axs[1:], ( ( -40, 35 ), ( -10, 30 ) ), strict = True ):
+        ax.set_xscale( 'log' )
+        ax.set_xlim( 1.8, 330 )
+        ax.set_ylim( *lim )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'zhou.svg' )
+
+def print_numbers():
+    n, unc = numbers()
+    for lbl, d in n.items():
+        print( f'{lbl}, against {ZHOU} (smoothed):' )
+        for k, t in enumerate( zhou_at ):
+            print( f'  {t:g} K: Cv/Cp-1 {spct( d["cv"][k] )} (uncertainty'
+                   f' {pct( unc["cv"][k] )}), S/S-1 {spct( d["s"][k] )}'
+                   f' ({pct( unc["s"][k] )})' )
+        print( '  mean Cv/Cp-1 over the measured points: ' + ', '.join(
+            f'{lo:g}-{hi:g} K {spct( x )} ({pct( e )})' for ( lo, hi ), x, e
+            in zip( zhou_ranges, d['raw'], unc['raw'], strict = True ) ) )
+        print( f'  S at 298.15K {d["s298"]:.2f} J/(K mol), against Robie and'
+               f' Hemingway {spct( d["rh"] )}, phonon energies from their'
+               f' entropy {implied( d["s298"] / 3, S298 )} those of the'
+               ' curves' )
 
 # Files for ncrystal-datalib (the validation page of the data file).
 
@@ -407,18 +534,53 @@ def pathak_msd( key, e ):
     return ( u1 + u2 ) / 2, float( np.hypot( e1, e2 ) / 2 )
 
 def validation():
-    cand = files()[1:]
-    s = [ compare.entropy_file( f, [ 298.15 ] )[0] for _, f in cand ]
+    n, unc = numbers()
+    new, old = n[NEW], n[OLD]
+    i = { t : k for k, t in enumerate( zhou_at ) }
+    j = { r : k for k, r in enumerate( zhou_ranges ) }
+    cv3 = lambda d: ', '.join( pct( d['cv'][i[t]] ) # noqa: E731
+                                for t in ( 20, 50, 100 ) )
+    raw = lambda d, r: spct( d['raw'][j[r]] ) # noqa: E731
+    lo, mid = ( 5, 10 ), ( 10, 20 )
+    cp_comment = (
+        f'{ZHOU} (relaxation calorimetry of a 99.95% powder, uncertainties'
+        f' of 95% evaluated by NIST TRC: 10% below 20 K, 2% above). The'
+        f' harmonic Cv of {fn} (phonondb mp-{mpid}) is'
+        f' {", ".join( spct( new["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}'
+        ' from the measured Cp at 20, 50 and 100 K (uncertainties'
+        f' {", ".join( pct( unc["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}):'
+        ' its acoustic phonons are slightly too soft (Cv can not exceed Cp,'
+        ' so the excess is a lower bound of the error). The curves made with'
+        f' OCLIMAX from the 2018 version of phonondb mp-{mpid} are much'
+        f' softer: {cv3( old )} above, and {raw( old, lo )} and'
+        f' {raw( old, mid )} on average over the measured points from 5 to 10'
+        ' and 10 to 20 K, where their grid starts (6.75 meV) with too much'
+        ' weight. Below 10 K the Cv of phonondb is below the measured Cp'
+        f' ({raw( new, lo )} from 5 to 10 K), where Cp is tiny (below 0.06'
+        ' J/(K mol HfO2)) and may hold contributions other than phonons.'
+        ' From about 200 K both Cv lie below Cp, as expected from thermal'
+        f' expansion and anharmonicity ({spct( new["cv"][i[298.15]] )} and'
+        f' {spct( old["cv"][i[298.15]] )} at 298.15 K). The plot ends with'
+        ' the measurements, at 310 K. No measured Cp of HfO2 above 300 K is'
+        ' among the data used.' )
     s_comment = (
-        f'Standard entropy of Robie and Hemingway 1995, {3 * S298:g} J/(K mol)'
-        ' at 298.15 K, an evaluation of calorimetric data. The harmonic'
-        f' entropy of {fn} is {3 * s[0]:.2f} J/(K mol)'
-        f' ({spct( s[0] / S298 - 1 )}), that of phonondb {3 * s[1]:.2f}'
-        f' ({spct( s[1] / S298 - 1 )}): the entropy implies phonon energies'
-        f' {implied( s[0], S298 )} those of {fn} and {implied( s[1], S298 )}'
-        ' those of phonondb. No measured heat capacity of HfO2 is among the'
-        ' data used.' )
-    msd = [ review.msd_at( f, 295 ) for _, f in cand ]
+        f'{ZHOU} (smoothed, from 5 K) and Robie and Hemingway 1995 (59.3'
+        ' J/(K mol) at 298.15 K, the value of the adiabatic calorimetry of'
+        ' Todd 1953 from about 50 K). The harmonic entropy of'
+        f' {fn} is {spct( new["s"][i[50]] )}, {spct( new["s"][i[100]] )} and'
+        f' {spct( new["s"][i[298.15]] )} from that of {ZHOU} at 50, 100 and'
+        ' 298.15 K (uncertainties'
+        f' {", ".join( pct( unc["s"][i[t]] ) for t in ( 50, 100, 298.15 ) )}),'
+        ' that of the curves made with OCLIMAX from the 2018 version of'
+        f' phonondb mp-{mpid} {spct( old["s"][i[50]] )},'
+        f' {spct( old["s"][i[100]] )} and {spct( old["s"][i[298.15]] )}. At'
+        f' 298.15 K {ZHOU} give 56.15 J/(K mol), 5.3% below Robie and'
+        f' Hemingway, against which {fn} is {spct( new["rh"] )}. The value'
+        f' of {ZHOU} is preferred: it is measured down to 2 K, and phonondb'
+        ' gives an entropy 2.0% above the measured one for the isostructural'
+        ' ZrO2 (NIST-JANAF), consistent with it but not with a value 5.3%'
+        ' higher.' )
+    msd = [ review.msd_at( f, 295 ) for _, f in thermo_files() ]
     msd_comments = {}
     for e in elements:
         ( u, du ), ( un, dun ) = ( pathak_msd( k, e )
@@ -430,17 +592,13 @@ def validation():
             ' refinement of synchrotron X-ray and neutron powder data at 295'
             f' K: {u:.4g} Aa^2 (uncertainty {du:.2g}), and from the neutron'
             f' data alone (shown on request) {un:.4g} ({dun:.2g}). {fn} gives'
-            f' {msd[0][e]:.5f} Aa^2 at 295 K ({rel( msd[0][e], u )} from the'
-            f' combined value), phonondb {msd[1][e]:.5f}'
-            f' ({rel( msd[1][e], u )}).' )
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        f' phonondb (mp-{mpid}, with Born charges) from which the curves of'
-        f' {fn} were made. Its harmonic entropy at 298.15 K is'
-        f' {spct( s[1] / S298 - 1 )} from Robie and Hemingway 1995 ({fn}:'
-        f' {spct( s[0] / S298 - 1 )}), and its mean squared displacements at'
-        f' 295 K are {msd[1][el]:.5f} ({el}) and {msd[1]["O"]:.5f} Aa^2 (O),'
-        f' against {msd[0][el]:.5f} and {msd[0]["O"]:.5f} Aa^2 of {fn}.' )
+            f' {msd[1][e]:.5f} Aa^2 at 295 K ({rel( msd[1][e], u )} from the'
+            ' combined value), the curves made with OCLIMAX from the 2018'
+            f' version of phonondb mp-{mpid} {msd[0][e]:.5f}'
+            f' ({rel( msd[0][e], u )}). Refinements of this strongly'
+            ' absorbing powder scatter widely (synchrotron data alone: Hf'
+            ' 0.0049(7) Aa^2), so these values do not decide between the'
+            ' curves.' )
     no_vdos = ( f'No measured phonon spectrum of {name} is among the data'
                 ' used.' )
     lo = name.lower()
@@ -465,14 +623,22 @@ extra = true
 
 ''' for e in elements )
     return f'''\
-# Validation of {fn} against the entropy of Robie and
-# Hemingway and the displacements from powder diffraction.
+# Validation of {fn} against the heat capacity and entropy
+# of Zhou et al. 2011, the entropy of Robie and Hemingway 1995, and the
+# displacements from powder diffraction.
 
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 2
+xmax = 310
+
+[[plot.data]]
+literature = "zhou2011_{lo}"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot]]
 kind = "entropy"
@@ -480,7 +646,12 @@ title = "entropy"
 cfg = [""]
 comment = {q( s_comment )}
 xmin = 5
-xmax = 400
+xmax = 310
+
+[[plot.data]]
+literature = "zhou2011_{lo}_entropy"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "robie1995_{lo}_entropy"
@@ -509,17 +680,47 @@ def export_pathak():
                     'msd_AA2' : [ round( u, 6 ) ],
                     'msd_err_AA2' : [ round( du, 6 ) ] } ] )
 
+zhou_ref = { 'authors' : [ 'W.Zhou', 'Q.Shi', 'B.F.Woodfield', 'A.Navrotsky' ],
+             'title' : 'Heat capacity of hafnia at low temperature',
+             'publication' : 'The Journal of Chemical Thermodynamics 43'
+             ' (2011) 970-973', 'year' : 2011,
+             'doi' : '10.1016/j.jct.2011.02.002' }
+zhou_src = ( f' of monoclinic {name} (99.95%, purity stated by the supplier)'
+             f' per mol of {name}, measured by relaxation calorimetry (PPMS),'
+             ' from the ThermoML file of the publication in the ThermoML'
+             ' archive of NIST TRC (https://trc.nist.gov/ThermoML/'
+             '10.1016/j.jct.2011.02.002.json), with the expanded'
+             ' uncertainties (95%) evaluated there.' )
+
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the entropy of Robie and
-    # Hemingway, the displacements of Pathak et al. 2020, and the data file
-    # with the phonon spectra of phonondb.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, the data of Zhou et al. 2011, the entropy of Robie
+    # and Hemingway and the displacements of Pathak et al. 2020.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    lo = name.lower()
+    T, cp, u = zhou( 1 )
     compare.export_literature(
-        f'robie1995_{name.lower()}_entropy', rh_ref, 'Standard entropy of'
+        f'zhou2011_{lo}', zhou_ref, 'Heat capacity Cp' + zhou_src + ' All'
+        f' measured points (data set 1), {T[0]:g} to {T[-1]:g} K.',
+        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
+                             'cp_err_J_per_K_mol' : u } ],
+        stated_at = 'https://www.nist.gov/open/license' )
+    Ts, S, us = zhou( 4 )
+    sel = Ts >= 5
+    compare.export_literature(
+        f'zhou2011_{lo}_entropy', zhou_ref, 'Entropy' + zhou_src + ' The'
+        ' smoothed values (data set 4, from a fit of the measured Cp) from 5'
+        ' to 298.15 K.', 'entropy',
+        [ { 'temperatures_K' : Ts[sel], 's_J_per_K_mol' : S[sel],
+            's_err_J_per_K_mol' : us[sel] } ],
+        stated_at = 'https://www.nist.gov/open/license' )
+    compare.export_literature(
+        f'robie1995_{lo}_entropy', rh_ref, 'Standard entropy of'
         f' monoclinic {name} at 298.15 K per mol of {name}, from the'
-        ' publication. An evaluation of calorimetric data, so shown as'
-        ' calculated.', 'entropy',
+        ' publication, which takes it from Pankratz, U.S. Bureau of Mines'
+        ' Bulletin 672 (1982). It is the value of the adiabatic calorimetry'
+        ' of Todd, J. Am. Chem. Soc. 75 (1953) 3035, from about 50 K. An'
+        ' evaluation, so shown as calculated.', 'entropy',
         [ { 'temperatures_K' : [ 298.15 ],
             's_J_per_K_mol' : [ round( 3 * S298, 2 ) ] } ],
         calculated = True )
@@ -533,7 +734,8 @@ def main():
     plot_structures( plt, structs )
     check_uij()
     plot_vdos( plt )
-    print_entropy()
+    plot_zhou( plt )
+    print_numbers()
     plot_msd()
     plot_xs( plt )
     plot_absorption( plt )

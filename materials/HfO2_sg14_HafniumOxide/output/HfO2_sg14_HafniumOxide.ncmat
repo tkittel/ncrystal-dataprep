@@ -34,17 +34,21 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-352
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-352 (with Born charges) in the later version of phonondb
-# [2], made at its relaxed cell (a=5.0773Aa, b=5.1571Aa, c=5.2453Aa,
-# beta=99.64deg).
+# calculation of mp-352 (with Born charges) in phonondb [2], made at its
+# relaxed cell (a=5.0773Aa, b=5.1571Aa, c=5.2453Aa, beta=99.64deg).
+# Their harmonic heat capacity is above the measured one [3] by 3% at 20K
+# and 2.2% at 50K, and within 0.3% of it at 100K. Their entropy at 298.15K
+# is 0.3% below the measured one.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for HfO2 (mp-352) of its version of 2018-04-17. A later version is
-#       at:
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, HfO2 (mp-352):
 #     https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9
+#  [3]: Zhou, W., Shi, Q., Woodfield, B. F. and Navrotsky, A., "Heat
+#       capacity of hafnia at low temperature", J. Chem. Thermodyn. 43
+#       (2011) 970, https://doi.org/10.1016/j.jct.2011.02.002
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-352 in the

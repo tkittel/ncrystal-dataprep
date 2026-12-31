@@ -71,5 +71,14 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/cf4daeab-4022-461b-927b-d8a2b08666d9"
+ },
+ "zhou2011_thermoml.json": {
+  "doi": "10.1016/j.jct.2011.02.002",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Zhou et al., J. Chem. Thermodyn. 43 (2011) 970, monoclinic HfO2 (99.95%, purity stated by the supplier), relaxation calorimetry (PPMS): data set 1 the measured Cp (59 points, 1.92 to 302.51 K), 2 to 4 the smoothed Cp, enthalpy and entropy (2 to 298.15 K), per mol of HfO2, with expanded uncertainties (95%) evaluated by NIST TRC. Listed at https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.02.002.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.02.002.json"
  }
 }
