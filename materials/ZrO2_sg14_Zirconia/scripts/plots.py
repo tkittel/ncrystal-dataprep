@@ -24,14 +24,14 @@
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Zr-O distances, VDOS curves (of NCrystal 4.4.6, of phonondb
 # and of the Materials Project), heat capacity and entropy against NIST-JANAF
-# from 100 to 1000 K, and below 300 K against the calorimetry of Kelley
-# (1944) as evaluated there, msd against the measured displacements, and
-# total cross sections of the file of NCrystal 4.4.6, the same with the quick
-# fix and the proposed file. Also a check of the uij orientation with
-# independent structure factors, and the files for ncrystal-datalib, for the
-# proposed data file as final: validation plots, the heat capacity and
-# entropy of NIST-JANAF, the fit of Kelley and the displacements of Howard
-# et al. 1988.
+# from 100 to 1000 K, and below 300 K against the calorimetry of Tojo et al.
+# (1999), with the fit of Kelley (1944) quoted by NIST-JANAF, msd against
+# the measured displacements, and total cross sections of the file of
+# NCrystal 4.4.6, the same with the quick fix and the proposed file. Also a
+# check of the uij orientation with independent structure factors, and the
+# files for ncrystal-datalib, for the proposed data file as final:
+# validation plots, the heat capacity and entropy of Tojo et al. 1999 and of
+# NIST-JANAF, and the displacements of Howard et al. 1988.
 
 import json
 
@@ -63,17 +63,22 @@ measured = ( ( compare.measured( 'Howard 1988, neutron powder (Uiso)' ), 295,
 OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX)' )
 NEW = compare.proposed( 'phonondb mp-2858 (PBEsol)' )
 MP = compare.candidate( 'Materials Project mp-2858 (total DOS)' )
+TOJO = 'Tojo et al. 1999'
+# Tojo et al. (1999) measured Cp of pure monoclinic ZrO2 by adiabatic
+# calorimetry from 14.3 to 300.9 K (Table 1, ITS-90, standard deviation
+# within 0.3% at 50 K and 0.1% above 100 K, none stated below), and give
+# smoothed functions from 15 K (Table 3, below 13 K extrapolated).
+tojo_at = ( 15, 20, 30, 50, 100, 150, 200, 250, 298.15 )
+tojo_ranges = ( ( 14, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ),
+                ( 100, 200 ), ( 200, 301 ) )
 KELLEY = 'Kelley 1944'
 # Kelley (1944) measured Cp by adiabatic calorimetry from 54.3 to 295 K.
 # NIST-JANAF (text of table O-052) takes its values below 298.15 K from
 # there, and quotes the Debye and Einstein functions fitted by Kelley,
 # D(345/T) + E(513/T) + E(861/T) (each for 3 degrees of freedom, per mol of
-# ZrO2), with which it gives the entropy at 54.3 K, 0.5507 cal/(K mol).
+# ZrO2).
 kelley_theta = ( 345.0, 513.0, 861.0 )
 kelley_range = ( 54.3, 295.0 )
-kelley_s0 = 0.5507 * 4.184
-# Temperatures (K) where the curves are compared with the fit of Kelley.
-kelley_at = ( 54.3, 60, 70, 80, 100, 150, 200, 250, 295 )
 
 def files():
     # The file of NCrystal 4.4.6, the same with the quick fix (results/) and
@@ -117,6 +122,23 @@ def janaf_low():
     # Temperatures, Cp and S of NIST-JANAF from 100 to 298.15 K (from the
     # measurements of Kelley), per mol of ZrO2.
     return compare.janaf( janaf_table, tmin = 100, tmax = 298.15 )
+
+def read_table( name ):
+    # The columns of a CSV file of input/ (after the comments and the line
+    # of column names).
+    lines = [ x for x in ( matutils.subdir( 'input' ) / name )
+              .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    return np.array( [ [ float( v ) for v in x.split( ',' ) ]
+                       for x in lines[1:] ] ).T
+
+def tojo():
+    # T (K) and Cp (J/(K mol ZrO2)) measured by Tojo et al. (Table 1).
+    return read_table( 'tojo1999_table1.csv' )
+
+def tojo_smoothed():
+    # T (K), Cp and S (per mol of ZrO2) of Table 3 of Tojo et al.
+    T, cp, _, S, _ = read_table( 'tojo1999_table3.csv' )
+    return T, cp, S
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -332,84 +354,116 @@ def plot_thermo():
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 800 ) ) )
 
-def numbers():
-    # Per curve set of cv_s(): Cv/Cp-1 against the fit of Kelley at the
-    # temperatures of kelley_at, and against NIST-JANAF from 100 to 298.15
-    # K, S/S-1 against NIST-JANAF there, and the same for the entropy gained
-    # from 54.3 K (the measured part).
-    Tj, cpj, Sj = janaf_low()
-    fit = kelley_cp( kelley_at )
-    t0 = kelley_range[0]
-    cs_k, cs_j, cs_0 = cv_s( kelley_at ), cv_s( Tj ), cv_s( [ t0 ] )
-    out = {}
-    for lbl, ( c, s ) in cs_j.items():
-        out[lbl] = { 'fit' : cs_k[lbl][0] / ( fit / 3 ) - 1,
-                     'cv' : c / ( cpj / 3 ) - 1, 's' : s / ( Sj / 3 ) - 1,
-                     'ds' : ( s - cs_0[lbl][1][0] )
-                     / ( ( Sj - kelley_s0 ) / 3 ) - 1 }
-    return Tj, out
+def theta0( f ):
+    # Debye temperature at 0 K of the curves of a data file (from Cv/T^3 at
+    # 1 K, E^2 below the grids), None for the total DOS of the Materials
+    # Project, whose grid does not resolve the E^2 limit.
+    return None if f is None else compare.debye_from_t3(
+        compare.cv_file( f, [ 1.0 ] )[0] )
 
-def plot_kelley( plt ):
-    # Cv of the curves against the Cp of Kelley (fit and NIST-JANAF values)
-    # below 300 K, Cv/Cp-1 (lines: against the fit, points: against
-    # NIST-JANAF), and the harmonic entropy against NIST-JANAF (points: the
-    # entropy at T, squares: the entropy gained from 54.3 K), per mol of
-    # atoms.
-    Tj, cpj, _ = janaf_low()
-    Tc = np.linspace( 5, 300, 300 )
-    Tk = np.linspace( *kelley_range, 100 )
-    fit = kelley_cp( Tk ) / 3
-    curves, pts = cv_s( Tc ), cv_s( Tk )
-    _, n = numbers()
+def numbers():
+    # Per curve set of cv_s(): Cv/Cp-1 and S/S-1 against the smoothed values
+    # of Tojo et al. at tojo_at, the mean Cv/Cp-1 over the measured points
+    # in tojo_ranges, the Debye temperature from Cv at the lowest measured
+    # point and that at 0 K.
+    Ts, cps, Ss = tojo_smoothed()
+    at = [ list( Ts ).index( t ) for t in tojo_at ]
+    T, cp = tojo()
+    rng = compare.in_ranges( T, tojo_ranges )
+    cs_at, cs_pts = cv_s( Ts[at] ), cv_s( T )
+    fs = dict( thermo_files() )
+    out = {}
+    for lbl, ( c, s ) in cs_at.items():
+        r = cs_pts[lbl][0] / ( cp / 3 ) - 1
+        out[lbl] = { 'cv' : c / ( cps[at] / 3 ) - 1,
+                     's' : s / ( Ss[at] / 3 ) - 1,
+                     'raw' : [ r[m].mean() for m in rng ],
+                     'theta' : compare.debye_from_cv(
+                         T[:1], cs_pts[lbl][0][:1] )[0],
+                     'theta0' : theta0( fs.get( lbl ) ) }
+    return out
+
+def plot_tojo( plt ):
+    # Cv of the curves against the Cp of Tojo et al. (below 120 K, with the
+    # fit of Kelley), Cv/Cp-1 at the measured points (dashed: the fit of
+    # Kelley against them), and the harmonic entropy against the smoothed
+    # entropy of Tojo et al., per mol of atoms.
+    T, cp = tojo()
+    Ts, _, S = tojo_smoothed()
+    Tc = np.linspace( 5, 120, 300 )
+    curves, pts, ent = cv_s( Tc ), cv_s( T ), cv_s( Ts )
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ),
                              layout = 'constrained' )
     labels = [ OLD, NEW, MP ]
     for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
         axs[0].plot( Tc, curves[lbl][0], label = f'Cv, {lbl}', **st )
-        axs[1].plot( Tk, 100 * ( pts[lbl][0] / fit - 1 ), label = lbl, **st )
-        axs[1].plot( Tj, 100 * n[lbl]['cv'], 'o', ms = 4,
-                     color = st['color'] )
-        axs[2].plot( Tj, 100 * n[lbl]['s'], marker = 'o', ms = 4,
-                     label = lbl, **st )
-        axs[2].plot( Tj, 100 * n[lbl]['ds'], 's', ms = 5, mfc = 'none',
-                     color = st['color'] )
-    meas = compare.measured( f'{KELLEY}, as evaluated in NIST-JANAF'
-                             f' {janaf_table}' )
-    axs[0].plot( Tk, fit, 'k--', lw = 1, label = (
-        f'Cp, fit of {KELLEY} (quoted in NIST-JANAF)' ) )
-    axs[0].plot( Tj, cpj / 3, 'o', ms = 4, label = f'Cp, {meas}',
+        axs[1].plot( T, 100 * ( pts[lbl][0] / ( cp / 3 ) - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+        axs[2].plot( Ts, 100 * ( ent[lbl][1] / ( S / 3 ) - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+    meas = compare.measured( f'{TOJO} (adiabatic calorimetry)' )
+    lo = T <= 120
+    axs[0].plot( T[lo], cp[lo] / 3, 'o', ms = 2.5, label = f'Cp, {meas}',
                  **compare.style( meas ) )
-    axs[1].plot( [], [], 'ko', ms = 4, label = 'against NIST-JANAF'
-                 f' {janaf_table} (lines: against the fit of {KELLEY})' )
-    axs[2].plot( [], [], 'ks', ms = 5, mfc = 'none', label = (
-        f'entropy gained from {kelley_range[0]:g} K (measured part)' ) )
-    axs[0].set_xlim( 0, 300 )
+    k = kelley_range[0] <= T
+    fit = f'fit of {KELLEY} (quoted in NIST-JANAF)'
+    axs[0].plot( T[k & lo], kelley_cp( T[k & lo] ) / 3, 'k--', lw = 1,
+                 label = f'Cp, {fit}' )
+    axs[1].plot( T[k], 100 * ( kelley_cp( T[k] ) / cp[k] - 1 ), 'k--',
+                 lw = 1, label = f'{fit}, against {TOJO}' )
+    axs[0].set_xlim( 0, 120 )
     axs[0].set_ylim( 0, None )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
     axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
-    axs[2].set_ylabel( 'S / S(NIST-JANAF) - 1 [%]' )
+    axs[2].set_ylabel( 'S / S(measured) - 1 [%]' )
     for ax in axs[1:]:
-        ax.set_xlim( 0, 300 )
+        ax.set_xscale( 'log' )
+        ticks = [ 15, 20, 30, 50, 100, 200, 300 ]
+        ax.set_xticks( ticks, [ str( t ) for t in ticks ] )
+        ax.set_xlim( 12, 330 )
         ax.axhline( 0, color = 'k', lw = 0.5 )
     for ax in axs:
         ax.set_xlabel( 'Temperature [K]' )
         ax.legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'kelley.svg' )
+    plots.save( fig, 'tojo.svg' )
 
 def print_numbers():
-    Tj, n = numbers()
-    fit = kelley_cp( Tj[:2] ) / janaf_low()[1][:2] - 1
-    print( f'Fit of {KELLEY} against NIST-JANAF Cp at 100 and 200 K: '
-           + ', '.join( spct( x ) for x in fit ) )
-    for lbl, d in n.items():
-        print( f'{lbl}:' )
-        print( f'  Cv/Cp-1 against the fit of {KELLEY}: ' + ', '.join(
-            f'{t:g} K {spct( x )}' for t, x
-            in zip( kelley_at, d['fit'], strict = True ) ) )
-        print( '  against NIST-JANAF: ' + ', '.join(
-            f'{t:g} K Cv/Cp-1 {spct( c )}, S/S-1 {spct( s )}, S-S(54.3 K)'
-            f' {spct( ds )}' for t, c, s, ds
-            in zip( Tj, d['cv'], d['s'], d['ds'], strict = True ) ) )
+    # Tables (markdown) of the comparison with Tojo et al., and Kelley and
+    # NIST-JANAF against them.
+    n = numbers()
+    T, cp = tojo()
+    Ts, _, Ss = tojo_smoothed()
+    labels = list( n )
+    print( '| T [K] | ' + ' | '.join( f'Cv/Cp-1, {lb}' for lb in labels )
+           + ' | ' + ' | '.join( f'S/S-1, {lb}' for lb in labels ) + ' |' )
+    for k, t in enumerate( tojo_at ):
+        print( f'| {t:g} | ' + ' | '.join( spct( n[lb]['cv'][k] )
+                                          for lb in labels ) + ' | '
+               + ' | '.join( spct( n[lb]['s'][k] ) for lb in labels ) + ' |' )
+    rng = compare.in_ranges( T, tojo_ranges )
+    print( '| Range [K] | points | ' + ' | '.join( labels ) + ' |' )
+    for j, ( lo, hi ) in enumerate( tojo_ranges ):
+        print( f'| {lo:g}-{hi:g} | {rng[j].sum()} | ' + ' | '.join(
+            spct( n[lb]['raw'][j] ) for lb in labels ) + ' |' )
+    print( f'{TOJO}: Debye temperature from Cp at {T[0]:g} K'
+           f' {compare.debye_from_cv( T[:1], cp[:1] / 3 )[0]:.0f} K, S at'
+           f' 298.15 K {Ss[list( Ts ).index( 298.15 )]:g} J/(K mol ZrO2)' )
+    for lb in labels:
+        t0 = n[lb]['theta0']
+        print( f'{lb}: Debye temperature from Cv at {T[0]:g} K'
+               f' {n[lb]["theta"]:.0f} K, at 0 K '
+               + ( f'{t0:.0f} K' if t0 else 'not resolved' ) )
+    k = kelley_range[0] <= T
+    print( f'Fit of {KELLEY} against {TOJO} at', ', '.join(
+        f'{t:g} K {spct( kelley_cp( [ t ] )[0] / np.interp( t, T, cp ) - 1 )}'
+        for t in ( 54.3, 60, 80, 100, 150, 200, 295 ) ),
+           f'(mean over {k.sum()} points from 54.3 K'
+           f' {spct( np.mean( kelley_cp( T[k] ) / cp[k] - 1 ) )})' )
+    Tj, cpj, Sj = janaf_low()
+    print( f'NIST-JANAF against {TOJO}: ' + ', '.join(
+        f'{t:g} K Cp {spct( c / np.interp( t, T, cp ) - 1 )}, S'
+        f' {spct( x / np.interp( t, Ts, Ss ) - 1 )}'
+        for t, c, x in zip( Tj, cpj, Sj, strict = True ) ) )
 
 # Files for ncrystal-datalib (the validation page of the data file).
 
@@ -424,10 +478,16 @@ howard_ref = { 'authors' : [ 'C.J.Howard', 'R.J.Hill', 'B.E.Reichert' ],
                'publication' : 'Acta Crystallographica B44 (1988) 116-120',
                'year' : 1988, 'doi' : '10.1107/S0108768187010279' }
 janaf_id = f'janaf_{janaf_table.lower().replace( "-", "" )}_{name.lower()}'
-kelley_ref = { 'authors' : [ 'K.K.Kelley' ], 'title' : 'Specific heat of'
-               ' zirconium dioxide at low temperatures', 'publication' :
-               'Industrial and Engineering Chemistry 36 (1944) 377', 'year'
-               : 1944, 'doi' : '10.1021/ie50412a022' }
+tojo_ref = { 'authors' : [ 'T.Tojo', 'T.Atake', 'T.Mori', 'H.Yamamura' ],
+             'title' : 'Heat capacity and thermodynamic functions of zirconia'
+             ' and yttria-stabilized zirconia', 'publication' : 'The Journal'
+             ' of Chemical Thermodynamics 31 (1999) 831-845', 'year' : 1999,
+             'doi' : '10.1006/jcht.1998.0481' }
+tojo_src = ( f' of pure monoclinic {name} per mol of {name}, a powder (from'
+             ' ZrOCl2.8H2O, calcined at 1770 K, mass fractions of SiO2, Fe2O3,'
+             ' Na2O and Al2O3 below 1e-4), measured by adiabatic calorimetry'
+             ' (temperatures on ITS-90, standard deviation within 0.3% at 50 K'
+             ' and 0.1% above 100 K)' )
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -476,49 +536,60 @@ def validation():
     r = [ compare.cv_file( f, T ) / ( cp / 3 ) - 1 for f in ( new, old ) ]
     s = [ compare.entropy_file( f, T ) for f in ( new, old ) ]
     tend = cp_end( T, r )
-    _, n = numbers()
+    n = numbers()
     dn, do = n[NEW], n[OLD]
-    k = { t : i for i, t in enumerate( kelley_at ) }
-    fit3 = lambda d: listed( [ spct( d['fit'][k[t]] ) # noqa: E731
-                               for t in ( 54.3, 80, 100 ) ] )
+    i = { t : k for k, t in enumerate( tojo_at ) }
+    j = { rg : k for k, rg in enumerate( tojo_ranges ) }
+    raw = lambda d: listed( [ pct( d['raw'][j[rg]] ) # noqa: E731
+                              for rg in ( ( 20, 30 ), ( 30, 60 ),
+                                          ( 60, 100 ) ) ] )
+    Tt, cpt = tojo()
     cp_comment = (
-        f'NIST-JANAF (table {janaf_table}), whose values below 298.15 K come'
-        f' from the adiabatic calorimetry of {KELLEY} (54.3 to 295 K), and'
-        ' the Debye and Einstein functions that Kelley fitted to his'
-        ' measurements (quoted by NIST-JANAF, within 0.4% of its values at'
-        f' 100, 200 and 298.15 K). The harmonic Cv of {fn} (phonondb'
-        f' mp-{mpid}) is {fit3( dn )} from the fit at 54.3, 80 and 100 K, and'
-        f' {at( T, r[0], ( 100, 200, 298.15 ) )} from NIST-JANAF at 100, 200'
-        ' and 298.15 K: its phonons are slightly too soft (Cv can not exceed'
-        ' Cp, so the excess is a lower bound of the error). The curves made'
-        f' with OCLIMAX from the 2018 version of phonondb mp-{mpid} are much'
-        f' softer: {fit3( do )} from the fit and'
-        f' {at( T, r[1], ( 100, 200, 298.15 ) )} from NIST-JANAF. NIST-JANAF'
-        ' states no uncertainty for Cp. No measured Cp below 54 K is among'
-        f' the data used. From {tend:g} K on, Cp exceeds the harmonic Cv of'
-        ' both by more than they differ (by thermal expansion and'
-        ' anharmonicity), so the plot ends there.' )
-    ts = ( 100, 298.15, 1000, 1400 )
+        f'{TOJO}: all measured points of pure monoclinic {name} (adiabatic'
+        f' calorimetry, {Tt[0]:g} to {Tt[-1]:g} K, standard deviation 0.3% at'
+        ' 50 K and 0.1% above 100 K), and above 298.15 K NIST-JANAF (table'
+        f' {janaf_table}, whose values below 298.15 K come from the'
+        f' calorimetry of {KELLEY}, 54.3 to 295 K: the fit of Kelley quoted'
+        ' there is ' + listed( [ pct( kelley_cp( [ t ] )[0]
+                                     / np.interp( t, Tt, cpt ) - 1 )
+                                for t in ( 54.3, 100, 200 ) ] )
+        + f' above {TOJO} at 54.3, 100 and 200 K). The harmonic Cv of'
+        f' {fn} (phonondb mp-{mpid}) is {raw( dn )} above the measured Cp on'
+        ' average from 20 to 30, 30 to 60 and 60 to 100 K, and'
+        f' {spct( dn["cv"][i[298.15]] )} at 298.15 K: its phonons are too'
+        ' soft (Cv can not exceed Cp, so the excess is a lower bound of the'
+        ' error). From 14 to 20 K it is'
+        f' {pct( dn["raw"][j[( 14, 20 )]] )} below. The curves made with'
+        f' OCLIMAX from the 2018 version of phonondb mp-{mpid} are much'
+        f' softer: {raw( do )} above, and'
+        f' {pct( do["raw"][j[( 14, 20 )]] )} from 14 to 20 K. From'
+        f' {tend:g} K on, Cp exceeds the harmonic Cv of both by more than they'
+        ' differ (by thermal expansion and anharmonicity), so the plot ends'
+        ' there.' )
+    ts = ( 298.15, 1000, 1400 )
     s0 = { t : S[T.index( t )] / 3 for t in ts }
     sat = { t : [ si[T.index( t )] for si in s ] for t in ts }
-    rs = [ [ sat[t][j] / s0[t] - 1 for t in ts ] for j in range( 2 ) ]
-    i = list( janaf_low()[0] ).index( 298.15 )
+    rs = [ [ sat[t][jj] / s0[t] - 1 for t in ts ] for jj in range( 2 ) ]
+    Ts, _, St = tojo_smoothed()
+    s298 = St[list( Ts ).index( 298.15 )]
     s_comment = (
-        f'NIST-JANAF (table {janaf_table}), for the monoclinic phase up to its'
-        f' transition at 1478 K: the calorimetry of {KELLEY} from 54.3 K,'
-        ' extrapolated below with his fit (2.30 J/(K mol) at 54.3 K), with'
-        ' an uncertainty of 0.33 J/(K mol) at 298.15 K. The harmonic'
-        f' entropy of {fn} is {listed( [ spct( x ) for x in rs[0] ] )} from'
-        ' it at 100, 298.15, 1000 and 1400 K, that of the curves made with'
-        f' OCLIMAX from the 2018 version of phonondb mp-{mpid}'
-        f' {listed( [ spct( x ) for x in rs[1] ] )}. The entropy gained from'
-        f' 54.3 to 298.15 K, all measured, is {spct( dn["ds"][i] )} and'
-        f' {spct( do["ds"][i] )} from that of NIST-JANAF. The entropy'
-        f' implies phonon energies {implied( sat[298.15][0], s0[298.15] )}'
-        f' those of {fn} and {implied( sat[298.15][1], s0[298.15] )} those of'
-        ' the curves made with OCLIMAX at 298.15 K, and'
-        f' {implied( sat[1000][0], s0[1000] )} and'
-        f' {implied( sat[1000][1], s0[1000] )} them at 1000 K.' )
+        f'{TOJO} (smoothed from their measurements, from 15 K) and'
+        f' NIST-JANAF (table {janaf_table}), for the monoclinic phase up to'
+        f' its transition at 1478 K. At 298.15 K {TOJO} give {s298:g} J/(K'
+        f' mol), NIST-JANAF {S[T.index( 298.15 )]:g} (from the calorimetry of'
+        f' {KELLEY} from 54.3 K, uncertainty 0.33 J/(K mol)). The harmonic'
+        f' entropy of {fn} is {spct( dn["s"][i[50]] )},'
+        f' {spct( dn["s"][i[100]] )} and {spct( dn["s"][i[298.15]] )} from'
+        f' that of {TOJO} at 50, 100 and 298.15 K, that of the curves made'
+        f' with OCLIMAX from the 2018 version of phonondb mp-{mpid}'
+        f' {spct( do["s"][i[50]] )}, {spct( do["s"][i[100]] )} and'
+        f' {spct( do["s"][i[298.15]] )}. Against NIST-JANAF at 298.15, 1000'
+        f' and 1400 K: {listed( [ spct( x ) for x in rs[0] ] )} for {fn},'
+        f' {listed( [ spct( x ) for x in rs[1] ] )} for the curves made with'
+        ' OCLIMAX. At 1000 K the entropy of NIST-JANAF implies phonon energies'
+        f' {implied( sat[1000][0], s0[1000] )} those of {fn} and'
+        f' {implied( sat[1000][1], s0[1000] )} those of the curves made with'
+        ' OCLIMAX.' )
     msd = [ review.msd_at( f, measured[0][1] ) for f in ( new, old ) ]
     msd_comments = {}
     for e in elements:
@@ -555,24 +626,24 @@ element = "{e}"
 ''' for e in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF (from the calorimetry of Kelley 1944 below 298.15 K) and
-# the displacements from neutron powder diffraction.
+# of Tojo et al. 1999 and of NIST-JANAF, and the displacements from neutron
+# powder diffraction.
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
-xmin = 50
+xmin = 10
 xmax = {tend:g}
 
 [[plot.data]]
-literature = "{janaf_id}"
+literature = "tojo1999_{lo}"
 divide_by = 3
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "kelley1944_{lo}_fit"
+literature = "{janaf_id}"
 divide_by = 3
 gamma = [0, 0]
 
@@ -581,8 +652,13 @@ kind = "entropy"
 title = "entropy"
 cfg = [""]
 comment = {q( s_comment )}
-xmin = 50
+xmin = 10
 xmax = 1400
+
+[[plot.data]]
+literature = "tojo1999_{lo}_entropy"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "{janaf_id}_entropy"
@@ -628,32 +704,29 @@ def export_howard():
                 'msd_AA2' : [ u[e] ] } ] )
 
 
-def export_kelley():
-    T = np.r_[ kelley_range[0], np.arange( 60.0, 291.0, 10.0 ),
-               kelley_range[1] ]
+def export_tojo():
+    lo = name.lower()
+    T, cp = tojo()
     compare.export_literature(
-        f'kelley1944_{name.lower()}_fit', kelley_ref, f'Heat capacity Cp of'
-        f' monoclinic {name} per mol of {name} from {T[0]:g} to {T[-1]:g} K,'
-        ' the range of the adiabatic calorimetry of the publication, from'
-        ' the sum of Debye and Einstein functions fitted there to the'
-        ' measurements, D(345/T) + E(513/T) + E(861/T), each for 3 degrees'
-        ' of freedom, as quoted in the text of table O-052 of NIST-JANAF'
-        ' (M.W.Chase, J. Phys. Chem. Ref. Data, Monograph 9, 1998). It is'
-        ' within 0.4% of the values of NIST-JANAF at 100, 200 and 298.15 K,'
-        ' which come from the same measurements. A fit, so shown as'
-        ' calculated.', 'heat_capacity',
-        [ { 'temperatures_K' : T.tolist(),
-            'cp_J_per_K_mol' : [ round( float( x ), 3 )
-                                 for x in kelley_cp( T ) ] } ],
-        calculated = True )
+        f'tojo1999_{lo}', tojo_ref, 'Heat capacity Cp' + tojo_src + ', all'
+        f' measured points ({T[0]:g} to {T[-1]:g} K, Table 1 of the'
+        ' publication).', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp } ] )
+    Ts, _, S = tojo_smoothed()
+    compare.export_literature(
+        f'tojo1999_{lo}_entropy', tojo_ref, 'Entropy' + tojo_src + ','
+        ' smoothed from the measured Cp, with a graphical extrapolation'
+        f' below 13 K ({Ts[0]:g} to {Ts[-1]:g} K, Table 3 of the'
+        ' publication).', 'entropy',
+        [ { 'temperatures_K' : Ts, 's_J_per_K_mol' : S } ] )
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
-    # validation plots, the heat capacity and entropy of NIST-JANAF, the fit
-    # of Kelley and the displacements of Howard et al. 1988.
+    # validation plots, the heat capacity and entropy of Tojo et al. 1999
+    # and of NIST-JANAF, and the displacements of Howard et al. 1988.
     compare.export_validation( fn, validation() )
     export_thermo()
-    export_kelley()
+    export_tojo()
     export_howard()
 
 def main():
@@ -664,7 +737,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
-    plot_kelley( plt )
+    plot_tojo( plt )
     print_numbers()
     plot_msd()
     plot_xs( plt )

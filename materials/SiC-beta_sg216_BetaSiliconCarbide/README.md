@@ -10,8 +10,14 @@
 - Header: reference of the cell, names the COD entries as older
   measurements, adds "3C-SiC", replaces the dead phonondb address, drops
   the tool name.
-- VDOS curves unchanged: they agree with the later phonondb entry and
-  with the heat capacity and entropy of NIST-JANAF.
+- VDOS curves unchanged, with a header note that they are too soft at
+  low energies: their harmonic Cv is 11% above the Cp of NIST-JANAF at
+  100K, and 12 to 31% above the Cp of Kelley 1941 (alpha SiC, an
+  approximate test) from 54 to 95K. The later phonondb curves are closer
+  (8%, and 8 to 23%) and agree with them within 0.6% from 200K: a
+  question for the maintainer.
+- Phase range 0 to 1973K kept, now with a source: beta SiC begins to
+  transform to alpha SiC only near 2373K (Baumann 1952).
 - No measured total cross sections of SiC were found in EXFOR.
 
 ## Review of the existing file
@@ -39,8 +45,11 @@ their own expansion coefficients (about 0.4% from 20 to 1000C), so it is not
 used.
 
 The phase range "0 to 1973K" is kept. 3C-SiC transforms slowly to
-hexagonal polytypes at high temperatures. No better single number was
-found. The old phonondb address no longer resolves.
+hexagonal polytypes at high temperatures: Baumann 1952 found beta SiC
+stable up to near 2100C (2373K), where it begins to transform
+monotropically and slowly to alpha SiC, rapidly and completely at 2400C
+(p. 114, conclusions 5 and 7, and the abstract). So 1973K is a
+conservative limit. The old phonondb address no longer resolves.
 
 ## Sources
 
@@ -48,7 +57,27 @@ found. The old phonondb address no longer resolves.
   (CC BY 4.0).
 - phonondb mp-8062 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/0c24827c-bfb1-4e50-8312-c054ec2069cb
-- NIST-JANAF table C-101 (SiC, beta, cubic).
+- NIST-JANAF table C-101 (SiC, beta, cubic), whose Cp from 54 to 296K
+  come from the calorimetry of Humphrey et al. 1952 on beta SiC with
+  about 1% alpha (C-101 text), and table C-100 (SiC, alpha, hexagonal),
+  for the difference between the polytypes. The C-100 text takes the
+  data of Kelley 1941 for alpha SiC, in good agreement with Humphrey et
+  al. 1952 on alpha SiC, and says that the hexagonal polytypes have not
+  been differentiated thermodynamically.
+- K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137,
+  https://doi.org/10.1021/ja01849a072: adiabatic calorimetry of SiC of the
+  Norton Company (light green and semitransparent, 99% SiC, 0.6% SiO2,
+  220.4 g, p. 1137), 29 points from 54.3 to 294.6K (Table I, p. 1138),
+  corrected for the SiO2 (by 3.60% at 54.3K and 0.08% at 295K), average
+  error stated as not above 0.5% apart from that correction (p. 1138).
+  S(298.16K) = 3.95(4) cal/(K mol), 0.043 of it from a T^3 extrapolation
+  below 53.1K (Table II, p. 1139). Defined calorie of 4.1833
+  international joules (p. 1137), converted with 4.184 J. The polytype is
+  not stated. Tables I and II transcribed into `input/`
+  (`scripts/fetch.py`).
+- H. N. Baumann Jr., J. Electrochem. Soc. 99 (1952) 109,
+  https://doi.org/10.1149/1.2779671: stability of beta SiC (phase
+  range).
 - N. M. Sultan et al., "Thermal Expansion of 3C-SiC Obtained from In-Situ
   X-ray Diffraction at High Temperature and First-Principal
   Calculations", Materials 15, 6229 (2022),
@@ -97,9 +126,68 @@ curves are 1.1-1.4% too low from 200 to 500K:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
+### Heat capacity of Kelley 1941
+
+Kelley 1941 measured Cp of SiC from 54.3 to 294.6K. The polytype is not
+stated, but NIST-JANAF takes these data for alpha SiC (table C-100), in
+good agreement with Humphrey et al. 1952 on alpha SiC, so they are only an
+approximate test of beta SiC. NIST-JANAF gives Cp of beta SiC 1.6% above
+that of alpha SiC at 100K and 0.3% at 200 and 298.15K, and S(298.15K)
+0.8% higher (16.610 against 16.485 J/(K mol)). No value below 100K is
+given for the difference. Kelley's Cp is 1.7% above that of NIST-JANAF
+for alpha SiC at 100K and equal at 200K. The harmonic Cv of the curves
+against Kelley's points, per mol of atoms (triangles: Cp of beta SiC
+against alpha SiC in NIST-JANAF):
+
+![Kelley 1941](results/plots/kelley.svg)
+
+| T [K] | file (NCrystal 4.4.6) | phonondb |
+| --- | --- | --- |
+| 54.3 | +30.5% | +22.7% |
+| 75.2 | +14.7% | +9.7% |
+| 104.6 | +11.0% | +7.9% |
+| 155.4 | +5.3% | +4.6% |
+| 205.4 | +2.8% | +3.0% |
+| 294.6 | +1.3% | +1.9% |
+
+Mean Cv/Cp-1 over the measured points:
+
+| Range [K] | points | file (NCrystal 4.4.6) | phonondb |
+| --- | --- | --- | --- |
+| 54-70 | 4 | +23.4% | +16.6% |
+| 70-100 | 5 | +13.8% | +9.2% |
+| 100-150 | 5 | +8.1% | +6.1% |
+| 150-200 | 5 | +4.1% | +3.8% |
+| 200-295 | 10 | +1.7% | +2.2% |
+
+Entropy at 298.15K against Kelley's 16.53(17) J/(K mol SiC) (3.95(4)
+cal): file +4.4%, phonondb +3.8% (against NIST-JANAF for beta SiC,
+16.610: +3.9% and +3.3%). Debye temperatures from Cp at 54.3K: measured
+1023K, file 936K, phonondb 956K. At 0K (E^2 below the grids): file
+1081K, phonondb 1047K. No measured T^3 coefficient or elastic Debye
+temperature of SiC is among the sources read.
+
+Both sets of curves have Cv above Cp at every measured point, so both
+are too soft at low energies, whatever Cp - Cv is (the excess is a lower
+bound of the error). The polytype difference (1.6% at 100K in
+NIST-JANAF) and the SiO2 correction (3.6% at 54.3K) are smaller than the
+excesses, and act on both sets of curves alike. phonondb is closer from
+54 to 150K by 2 to 8 points, and the curves agree within 0.6% from 200K.
+The comparison with NIST-JANAF for beta SiC gives the same order at 100K
+(+11.3% against +8.0%).
+
+**What Kelley's points change.** Before, the low temperature test rested
+on NIST-JANAF for beta SiC, from 100K. Kelley's points extend it to 54K,
+on alpha SiC, and show that the excess of Cv over Cp grows to 23% (file)
+and 17% (phonondb) below 70K. They confirm the order of the two sets of
+curves but cannot decide alone, being of another polytype.
+
 No measured Debye-Waller factors of 3C-SiC were found. The curves are
-kept. `output/SiC-beta_sg216_BetaSiliconCarbide_phonondb.ncmat` has the
-phonondb curves instead, for comparison.
+kept, with a header note that they are too soft at low energies.
+`output/SiC-beta_sg216_BetaSiliconCarbide_phonondb.ncmat` has the
+phonondb curves instead, for comparison. Its msd at 293K are 2 to 4%
+smaller (table above). Whether to use them is a question for the
+maintainer (`open.json`).
 
 ## Validation
 
@@ -113,11 +201,16 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 below Cp and the candidates differ by less than 0.3%) and entropy (to
 1500K) against NIST-JANAF C-101, and of the phonon spectra, with the
 phonondb variant as an extra data file, and the summary of
-`results/summary.md`.
+`results/summary.md`. The points of Kelley 1941 are not shown (alpha SiC
+according to NIST-JANAF), only quoted in the comment of the heat capacity
+plot.
 
 ## Open issues
 
-- The upper limit of the phase range (1973K) has no reference.
+- The VDOS curves of the file or those of phonondb (`open.json`). Both
+  are too soft at low energies.
+- Measured heat capacity of beta SiC below 100K (Humphrey et al. 1952,
+  54 to 296K, not read: through NIST-JANAF only).
 - Measured Debye-Waller factors, or the measured dispersion (Serrano et
   al. 2002, inelastic X-ray scattering), would allow a further check of
   the VDOS curves.
@@ -127,6 +220,13 @@ phonondb variant as an extra data file, and the summary of
 - N. M. Sultan et al., Materials 15, 6229 (2022),
   https://doi.org/10.3390/ma15186229
 - H. Braekken, Z. Kristallogr. 75, 572 (1930).
+- K. K. Kelley, J. Am. Chem. Soc. 63, 1137 (1941),
+  https://doi.org/10.1021/ja01849a072
+- H. N. Baumann Jr., J. Electrochem. Soc. 99, 109 (1952),
+  https://doi.org/10.1149/1.2779671
+- M. W. Chase, NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys.
+  Chem. Ref. Data, Monograph 9 (1998), tables C-100 and C-101,
+  https://doi.org/10.18434/T42S31
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-8062,

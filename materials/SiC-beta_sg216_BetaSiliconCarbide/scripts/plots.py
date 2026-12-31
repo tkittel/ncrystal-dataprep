@@ -23,9 +23,11 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves (of the file, of phonondb and of the Materials Project), heat
-# capacity and entropy against NIST-JANAF, and total cross sections of the
-# old and new file. Also the files for ncrystal-datalib: validation plots,
-# the data of NIST-JANAF and the phonondb variant.
+# capacity and entropy against NIST-JANAF, heat capacity against the
+# calorimetry of Kelley 1941 (SiC of unstated polytype, alpha according to
+# NIST-JANAF), and total cross sections of the old and new file. Also the
+# files for ncrystal-datalib: validation plots, the data of NIST-JANAF and
+# the phonondb variant.
 
 import json
 
@@ -38,6 +40,129 @@ fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
 fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 janaf_table = 'C-101'
 elements = ( 'Si', 'C' )
+CAL = 4.184 # J per defined calorie (4.1833 international joules)
+KELLEY = 'Kelley 1941'
+kelley_ranges = ( ( 54, 70 ), ( 70, 100 ), ( 100, 150 ), ( 150, 200 ),
+                  ( 200, 295 ) )
+kelley_at = ( 54.3, 75.2, 104.6, 155.4, 205.4, 294.6 )
+OLD = compare.old( 'Ramic (phonondb 2015, OCLIMAX)' )
+PDB = compare.candidate( 'phonondb mp-8062 (PBEsol)' )
+
+def read_table( name ):
+    # The rows of a CSV file of input/ (after the comments and the line of
+    # column names), as lists of strings.
+    lines = [ x for x in ( matutils.subdir( 'input' ) / name )
+              .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    return [ x.split( ',' ) for x in lines[1:] ]
+
+def kelley():
+    # T (K) and Cp (J/(K mol SiC)) of Table I of Kelley 1941, and S(298.16
+    # K) with its uncertainty, from Table II.
+    T, cp = np.array( read_table( 'kelley1941_sic.csv' ), dtype = float ).T
+    s, ds = read_table( 'kelley1941_table2.csv' )[-1][1:]
+    return T, CAL * cp, CAL * float( s ), CAL * float( ds )
+
+def kelley_numbers():
+    # Per label (file of NCrystal 4.4.6 and phonondb variant): Cv/Cp-1 at
+    # all rows of Kelley 1941, the mean per range of kelley_ranges,
+    # S(298.15 K)/S(Kelley)-1, the Debye temperature at 0 K and from Cv at
+    # the first row. Also the measured Debye temperature from Cp at the
+    # first row, and the points per range.
+    T, cp, s0, _ = kelley()
+    m = compare.in_ranges( T, kelley_ranges, closed = True )
+    out = {}
+    for lbl, ( _, f ) in zip( ( OLD, PDB ), files()[1:], strict = True ):
+        cv = compare.cv_file( f, T )
+        r = cv / ( cp / 2 ) - 1
+        out[lbl] = { 'T' : T, 'r' : r,
+                     'ranges' : [ np.mean( r[k] ) for k in m ],
+                     's' : 2 * compare.entropy_file( f, [ 298.15 ] )[0] / s0
+                     - 1,
+                     'theta0' : compare.debye_from_t3(
+                         compare.cv_file( f, [ 1.0 ] )[0] ),
+                     'theta' : compare.debye_from_cv( T[:1], cv[:1] )[0] }
+    return out, compare.debye_from_cv( T[:1], cp[:1] / 2 )[0], [
+        int( k.sum() ) for k in m ]
+
+def janaf_alpha_beta():
+    # Cp and S of NIST-JANAF for alpha (C-100) and beta SiC (C-101) at 100,
+    # 200 and 298.15 K, per mol of SiC, and the Cp of Kelley 1941
+    # interpolated there (None at 298.15 K, beyond the last row).
+    T, cp, _, _ = kelley()
+    out = []
+    for t in ( 100, 200, 298.15 ):
+        row = [ t ]
+        for tab in ( 'C-100', 'C-101' ):
+            _, cj, sj = compare.janaf( tab, tmin = t, tmax = t )
+            row += [ float( cj[0] ), float( sj[0] ) ]
+        row.append( float( np.interp( t, T, cp ) ) if t <= T[-1] else None )
+        out.append( row )
+    return out
+
+def plot_kelley( plt ):
+    # Cv of the curves against the Cp of Kelley 1941 (per mol of atoms,
+    # below 120 K), and Cv/Cp-1 at all measured points, with the Cp of
+    # NIST-JANAF for beta SiC (C-101) against that of alpha SiC (C-100).
+    T, cp, _, _ = kelley()
+    Tc = np.linspace( 5, 120, 200 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.0 ),
+                             layout = 'constrained' )
+    d, _, _ = kelley_numbers()
+    labels = [ OLD, PDB ]
+    for ( lbl, st ), ( _, f ) in zip( zip( labels, compare.styles( labels ),
+                                           strict = True ), files()[1:],
+                                      strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, 100 * d[lbl]['r'], marker = 'o', ms = 2.5,
+                     label = lbl, **st )
+    meas = compare.measured( f'{KELLEY} (adiabatic calorimetry, alpha SiC'
+                             ' according to NIST-JANAF)' )
+    lo = T <= 120
+    axs[0].plot( T[lo], cp[lo] / 2, 'o', ms = 3, label = f'Cp, {meas}',
+                 **compare.style( meas ) )
+    rows = janaf_alpha_beta()
+    axs[1].plot( [ r[0] for r in rows ],
+                 [ 100 * ( r[3] / r[1] - 1 ) for r in rows ], 'k^--', ms = 4,
+                 lw = 0.8, label = 'Cp of beta SiC (NIST-JANAF C-101) against'
+                 ' alpha SiC (C-100)' )
+    axs[0].set_xlim( 0, 120 )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlim( 50, 300 )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'kelley.svg' )
+
+def print_kelley():
+    # Tables for the README.
+    d, th, n = kelley_numbers()
+    T = d[OLD]['T']
+    i = [ list( T ).index( t ) for t in kelley_at ]
+    print( f'| T [K] | {OLD} | {PDB} |' )
+    for j, t in zip( i, kelley_at, strict = True ):
+        print( f'| {t:g} | ' + ' | '.join( f'{100 * d[k]["r"][j]:+.1f}%'
+                                         for k in ( OLD, PDB ) ) + ' |' )
+    print( f'| Range [K] | points | {OLD} | {PDB} |' )
+    for j, ( t1, t2 ) in enumerate( kelley_ranges ):
+        print( f'| {t1}-{t2} | {n[j]} | ' + ' | '.join(
+            f'{100 * d[k]["ranges"][j]:+.1f}%' for k in ( OLD, PDB ) ) + ' |' )
+    _, _, s0, ds = kelley()
+    print( f'{KELLEY}: S(298.16 K) {s0:.2f}({100 * ds:.0f}) J/(K mol SiC),'
+           f' Debye temperature from Cp at 54.3 K {th:.0f} K' )
+    for k in ( OLD, PDB ):
+        print( f'{k}: S(298.15 K) {100 * d[k]["s"]:+.1f}%, Debye temperature'
+               f' from Cv at 54.3 K {d[k]["theta"]:.0f} K, at 0 K'
+               f' {d[k]["theta0"]:.0f} K' )
+    for t, ca, sa, cb, sb, ck in janaf_alpha_beta():
+        print( f'{t:g} K: NIST-JANAF Cp alpha {ca:.3f}, beta {cb:.3f}'
+               f' ({100 * ( cb / ca - 1 ):+.1f}%), S alpha {sa:.3f}, beta'
+               f' {sb:.3f}' + ( f', {KELLEY} {ck:.3f}'
+                                f' ({100 * ( ck / ca - 1 ):+.1f}% from alpha)'
+                                if ck else '' ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -184,6 +309,8 @@ def validation():
               if x > 0 and y > 0 ]
     i6 = at[600]
     f, fpd = ( f for _, f in files()[1:] )
+    d, _, _ = kelley_numbers()
+    kr, kp = d[OLD]['ranges'], d[PDB]['ranges']
     m, mpd = msd_at( f ), msd_at( fpd )
     reason = (
         'VDOS from the later version of the PBEsol phonon calculation of'
@@ -207,7 +334,11 @@ def validation():
         ' At higher temperatures Cp exceeds Cv by thermal expansion and'
         ' anharmonicity, while the two differ by less than'
         f' {pct( abs( c - cpd )[i6:].max() )} from 600 to 1500 K, so the plot'
-        ' ends at 600 K.' )
+        ' ends at 600 K. The calorimetry of Kelley 1941 (54 to 295 K, SiC of'
+        ' unstated polytype, taken for alpha SiC by NIST-JANAF) is not shown:'
+        f' against it the excess of {fn} is {pct( kr[0] )} from 54 to 70 K'
+        f' and {pct( kr[1] )} from 70 to 100 K, that of phonondb'
+        f' {pct( kp[0] )} and {pct( kp[1] )}.' )
     s_comment = (
         'NIST-JANAF table C-101 (calorimetry from 54 to 296 K, enthalpy'
         ' measurements above). The entropy implies phonon energies'
@@ -317,6 +448,8 @@ def main():
     plot_vdos( plt )
     plot_cv()
     entropy_check()
+    plot_kelley( plt )
+    print_kelley()
     plot_xs( plt )
     datalib()
     summary()

@@ -30,6 +30,14 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9008856.html"
  },
+ "janaf_C-100.txt": {
+  "doi": "10.18434/T42S31",
+  "note": "Cp and S of crystalline alpha-SiC, per mol of SiC",
+  "origin": "NIST-JANAF Thermochemical Tables (1998)",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://janaf.nist.gov/tables/C-100.txt"
+ },
  "janaf_C-101.txt": {
   "doi": "10.18434/T42S31",
   "note": "Cp and S of crystalline beta-SiC, per mol of SiC",
@@ -37,6 +45,22 @@
   "retrieved": "2026-12-13",
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/C-101.txt"
+ },
+ "kelley1941_sic.csv": {
+  "doi": "10.1021/ja01849a072",
+  "note": "values transcribed from the table",
+  "origin": "K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/ja01849a072"
+ },
+ "kelley1941_table2.csv": {
+  "doi": "10.1021/ja01849a072",
+  "note": "values transcribed from the table",
+  "origin": "K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1021/ja01849a072"
  },
  "mp-8062.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",

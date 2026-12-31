@@ -47,6 +47,11 @@ Nikitov, S. A. et al., "Heat capacity and features of the phonon
       aluminum garnets", Acoustical Physics 70 (2024) 259,
       https://doi.org/10.1134/S1063771024601559 (values read off its
       Figs. 3 and 4)"""
+cp_ref2 = """\
+Konings, R. J. M., van der Laan, R. R., van Genderen, A. C. G. and van
+      Miltenburg, J. C., "The heat capacity of Y3Al5O12 from 0 to 900 K",
+      Thermochimica Acta 313 (1998) 201,
+      https://doi.org/10.1016/S0040-6031(98)00261-5"""
 
 header = f"""
 Yttrium aluminium garnet (Y3Al5O12, YAG, cubic, SG-230 / Ia-3d)
@@ -74,7 +79,8 @@ This crystal structure is also compatible with structure obtained from:
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 They are too soft at low energies: their harmonic heat capacity is above
-the measured one [4] by 65% at 11K, 52% at 20K, 30% at 41K and 17% at 67K.
+the measured one by 65% at 11K, 52% at 20K and 30% at 41K [4], and by 9%
+at 100K and 4.5% at 200K [5].
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -88,6 +94,7 @@ References:
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
  [4]: {cp_ref}
+ [5]: {cp_ref2}
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the
@@ -102,8 +109,9 @@ vdos_phonondb = f"""
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-3050 (without Born charges) in phonondb [2], made at its
 relaxed cell. Their harmonic heat capacity agrees on average with the
-measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K, 14%
-at 41K and 9% at 67K (modes below about 20meV too soft).
+measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K and
+14% at 41K [3], and by 4.6% at 100K and 2.9% at 200K [4] (modes below
+about 20meV too soft).
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -112,6 +120,7 @@ References:
  [2]: phonondb of A. Togo, Y3Al5O12 (mp-3050):
     https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861
  [3]: {cp_ref}
+ [4]: {cp_ref2}
 """
 
 def phonondb_header():

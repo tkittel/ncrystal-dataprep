@@ -1,12 +1,13 @@
 summary = """
 Yttrium aluminium garnet (Y3Al5O12, YAG, cubic), stable up to its melting point at 2213K. The structure is the X-ray refinement of Nakatsuka et al. (1999), a=12.0062Aa at 296K. No site is cubic: the anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-3050), whose VDOS curves are used as calculated.
 
-Against the heat capacity of a single crystal measured by Nikitov et al. (2024, read off their figures), their harmonic heat capacity is within the scatter of the points below 6K and is 9% too high at 11K, 15% at 20K and 9% at 67K (modes below 20meV too soft). Curves made with OCLIMAX from the 2018 version of phonondb are softer: 65%, 52% and 17% too high, with mean squared displacements at 293K 14% (Y), 7% (Al) and 6% (O) larger. The two X-ray refinements of pure YAG of Dobrzycki et al. (2004) differ by 33 to 41% in Ueq: the curves match the lower for Y, lie between them for O and are 12% above the higher for Al. No measured total cross sections were found.
+Against the heat capacity of a single crystal below 70K (Nikitov et al. 2024, read off their figures) and the calorimetry of Konings et al. (1998) above 30K, the harmonic heat capacity is 9% too high at 11K, 15% at 20K, 7 to 11% from 30 to 100K and 4% from 100 to 200K, and the entropy at 298.15K 3.3% (modes below about 20meV too soft). Curves made with OCLIMAX from the 2018 version of phonondb are softer (65%, 52%, 13 to 28% and 7% too high, entropy 6.2%). The two X-ray refinements of pure YAG of Dobrzycki et al. (2004) differ by 33 to 41% in Ueq. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Y3Al5O12_sg230_YAG.ncmat against the heat capacity of a
-# single crystal (read off figures) and of a sintered sample, and the
+# single crystal (read off figures), of a sintered sample, of a sample of
+# unstated form (with its entropy) and of crystals and ceramics, and the
 # displacements (msd and uij) of Y, Al and O from X-ray diffraction on
 # single crystals.
 
@@ -14,7 +15,7 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of a single crystal of pure Y3Al5O12 (grown by the Bridgman method) measured by relaxation calorimetry (PPMS) by Nikitov et al. 2024, read off Figs. 3 (3 to 11 K) and 4 (12 to 67 K) of the publication by a script: no table of these values was found. The uncertainty of the digitisation is about 1% above 12 K and 1 to 5% from 6 down to 3 K, the publication gives no uncertainty of the measurement. Above 67 K the curve of pure YAG is hidden behind those of the other garnets of their Fig. 1. At 298 and 300 K, Cp of sintered YAG measured by DSC by Sagi and Hayun 2016 (expanded uncertainty 1.9%). The harmonic Cv of the data file agrees on average with the measured C from 3 to 6 K (+1%, the points scatter by 9% there). Its Debye temperature for T -> 0 is 726 K (measured about 739 K). It is above the measured C by 9% at 11 K, 15% at 20 K, 14% at 41 K, 9% at 67 K: its modes below about 20 meV are too soft. Curves made with OCLIMAX from the 2018 version of phonondb are softer, above it by 65% at 11 K, 52% at 20 K, 30% at 41 K, 17% at 67 K. At 298 K the Cv of the data file is +1% from the Cp of Sagi and Hayun 2016, within its uncertainty. Towards room temperature Cp exceeds the harmonic Cv by thermal expansion, so the plot stops there."
+comment = "Heat capacity of a single crystal of pure Y3Al5O12 (grown by the Bridgman method) measured by relaxation calorimetry (PPMS) by Nikitov et al. 2024, read off Figs. 3 (3 to 11 K) and 4 (12 to 67 K) of the publication by a script: no table of these values was found. The uncertainty of the digitisation is about 1% above 12 K and 1 to 5% from 6 down to 3 K, the publication gives no uncertainty of the measurement. Above 67 K the curve of pure YAG is hidden behind those of the other garnets of their Fig. 1. At 298 and 300 K, Cp of sintered YAG measured by DSC by Sagi and Hayun 2016 (expanded uncertainty 1.9%). The harmonic Cv of the data file agrees on average with the measured C from 3 to 6 K (+1%, the points scatter by 9% there). Its Debye temperature for T -> 0 is 726 K (measured about 739 K). It is above the measured C by 9% at 11 K, 15% at 20 K, 14% at 41 K, 9% at 67 K: its modes below about 20 meV are too soft. Curves made with OCLIMAX from the 2018 version of phonondb are softer, above it by 65% at 11 K, 52% at 20 K, 30% at 41 K, 17% at 67 K. At 298 K the Cv of the data file is +1% from the Cp of Sagi and Hayun 2016, within its uncertainty. Towards room temperature Cp exceeds the harmonic Cv by thermal expansion, so the plot stops there. Also all measured points of Konings et al. 1998 (adiabatic calorimetry, 99.9% YAG, 5.65 to 419 K, no uncertainty given) and the Cp measured by DSC of Sato and Taira 2021 (129 to 573 K, standard uncertainty 0.015 J/(g K)). From 30 to 67 K Konings et al. 1998 agree with Nikitov et al. 2024 within 7% (1.5% from 40 K), and Sato and Taira 2021 with Konings et al. 1998 within 1.4% from 129 to 420 K. Against Konings et al. 1998 the Cv of the data file is 7.2%, 4.0% and 1.6% above Cp on average from 70 to 100, 100 to 200 and 200 to 300 K, that of the curves made with OCLIMAX 12.9%, 6.7% and 2.6%. Below 27 K the points of Konings et al. 1998 scatter by 10 to 30% and lie up to 3.4 times above those of Nikitov et al. 2024."
 xmin = 2
 xmax = 310
 
@@ -25,6 +26,29 @@ gamma = [0, 0]
 
 [[plot.data]]
 literature = "sagi2016_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "konings1998_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "sato2021_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of Table 3 of Konings et al. 1998, from their adiabatic calorimetry up to 300 K (with Cp = 0.219e-3 T^3 J/(K mol) below 10 K) and from drop calorimetry above. S(298.15 K) = 284.8(9) J/(K mol). The harmonic entropy of the data file is +3.3% from it at 298.15 K, that of the curves made with OCLIMAX from the 2018 version of phonondb +6.2%. Cp - Cv adds an estimated 2.1 J/(K mol) to the measured entropy at 298.15 K (from the Cp - Cv of the calculation of Sato and Taira 2021 and the thermal expansion of Sato et al. 2025), so both sets of curves have too much entropy: their phonons are too soft. Below 30 K Table 3 rests on the points of Konings et al. 1998 there, which lie above those of Nikitov et al. 2024 (S at 30 K 1.656 J/(K mol), from the points of Nikitov et al. 2024 1.24 at 29.84 K)."
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "konings1998_yag_entropy"
 divide_by = 20
 gamma = [0, 0]
 

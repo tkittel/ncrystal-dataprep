@@ -24,8 +24,8 @@ NCMAT v8
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 # calculation of mp-2858 (with Born charges) in phonondb [2], made at its
 # relaxed cell (a=5.1305Aa, b=5.2157Aa, c=5.2962Aa, beta=99.58deg).
-# Their harmonic heat capacity is above the measured one [3] by 2.9% at 100K
-# and 2.2% at 200K, and their entropy at 298.15K is 2.0% above.
+# Their harmonic heat capacity is above the measured one [3] by 6.7% at 20K,
+# 7.3% at 50K and 4.8% at 100K, and their entropy at 298.15K is 3.1% above.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -33,10 +33,10 @@ NCMAT v8
 #        https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: phonondb of A. Togo, ZrO2 (mp-2858):
 #     https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
-#  [3]: Kelley, K. K., "Specific heat of zirconium dioxide at low
-#       temperatures", Ind. Eng. Chem. 36 (1944) 377,
-#       https://doi.org/10.1021/ie50412a022, as evaluated in the
-#       NIST-JANAF Thermochemical Tables (table O-052)
+#  [3]: Tojo, T., Atake, T., Mori, T. and Yamamura, H., "Heat capacity and
+#       thermodynamic functions of zirconia and yttria-stabilized
+#       zirconia", J. Chem. Thermodyn. 31 (1999) 831,
+#       https://doi.org/10.1006/jcht.1998.0481
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the

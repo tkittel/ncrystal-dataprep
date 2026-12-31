@@ -26,7 +26,9 @@ NCMAT v8
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 # calculation of mp-8062 (with Born charges) in the later version of phonondb
-# [2], made at its relaxed cell (a=4.35909Aa).
+# [2], made at its relaxed cell (a=4.35909Aa). They are too soft at low
+# energies: their harmonic heat capacity is above the measured Cp of beta-SiC
+# (NIST-JANAF table C-101) by 8% at 100K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

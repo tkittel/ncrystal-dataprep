@@ -1,0 +1,20 @@
+{
+ "id": "sato2021_yag",
+ "reference": {
+  "authors": ["Y.Sato", "T.Taira"],
+  "title": "Study on the specific heat of Y3Al5O12 between 129 K and 573 K",
+  "publication": "Optical Materials Express 11 (2021) 551-558",
+  "year": 2021,
+  "doi": "10.1364/OME.416480"
+ },
+ "origin": "Heat capacity Cp of undoped YAG (single crystals and ceramics, which of them the values hold is not stated) measured by differential scanning calorimetry (Table 3 of the publication, exp column, 129 to 573 K), converted from J/(g K) with a molar mass of 593.62 g/mol (as in Sato et al. 2025), with the standard uncertainty stated, 0.015 J/(g K).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [129.0, 150.0, 175.0, 200.0, 225.0, 250.0, 275.0, 300.0, 325.0, 350.0, 375.0, 400.0, 425.0, 450.0, 475.0, 500.0, 525.0, 550.0, 573.0],
+   "cp_J_per_K_mol": [146.15, 181.71, 218.63, 251.93, 280.84, 306.84, 329.64, 347.33, 364.78, 379.38, 392.38, 403.31, 413.22, 421.59, 429.66, 436.73, 443.08, 448.72, 453.23],
+   "cp_err_J_per_K_mol": [8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9, 8.9]
+  }
+ ]
+}

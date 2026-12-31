@@ -1,0 +1,19 @@
+{
+ "id": "kelley1941_b4c",
+ "reference": {
+  "authors": ["K.K.Kelley"],
+  "title": "The specific heats at low temperatures of crystalline boric oxide, boron carbide and silicon carbide",
+  "publication": "Journal of the American Chemical Society 63 (1941) 1137-1139",
+  "year": 1941,
+  "doi": "10.1021/ja01849a072"
+ },
+ "origin": "Heat capacity Cp of crystalline B4C per mol of B4C, adiabatic calorimetry on granular crystalline B4C of the Norton Company (96% B4C, 4% free and included graphite), corrected for the graphite (by 10.0% at 54.5 K and 0.97% at 294 K), average error stated as not above 0.5% apart from that correction. All measured points (54.5 to 294.3 K, Table I of the publication), converted from defined calories (4.1833 international joules) with 1 cal = 4.184 J.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [54.5, 58.5, 62.3, 66.2, 70.6, 75.0, 80.1, 83.6, 92.1, 102.0, 112.7, 122.7, 133.0, 143.4, 153.5, 163.6, 174.1, 184.3, 194.0, 204.1, 214.0, 224.3, 234.5, 244.7, 254.8, 264.9, 275.3, 284.5, 294.3],
+   "cp_J_per_K_mol": [0.6778, 0.9163, 1.1632, 1.4686, 1.8075, 2.1882, 2.6694, 3.0334, 4.0334, 5.3597, 7.0835, 8.891, 11.0081, 13.2633, 15.5519, 18.0205, 20.6648, 23.2923, 25.786, 28.5474, 31.2545, 33.9908, 36.7523, 39.4258, 42.0492, 44.6014, 47.4047, 49.5804, 51.7142]
+  }
+ ]
+}

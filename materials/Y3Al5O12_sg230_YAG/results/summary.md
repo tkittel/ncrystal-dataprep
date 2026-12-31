@@ -4,13 +4,11 @@ point at 2213K. The structure is the X-ray refinement of Nakatsuka et al.
 displacements have the shapes of the PBEsol phonons of phonondb (mp-3050),
 whose VDOS curves are used as calculated.
 
-Against the heat capacity of a single crystal measured by Nikitov et al.
-(2024, read off their figures), their harmonic heat capacity is within
-the scatter of the points below 6K and is 9% too high at 11K, 15% at 20K
-and 9% at 67K (modes below 20meV too soft). Curves made with OCLIMAX
-from the 2018 version of phonondb are softer: 65%, 52% and 17% too high,
-with mean squared displacements at 293K 14% (Y), 7% (Al) and 6% (O)
-larger. The two X-ray refinements of pure YAG of Dobrzycki et al. (2004)
-differ by 33 to 41% in Ueq: the curves match the lower for Y, lie
-between them for O and are 12% above the higher for Al. No measured
-total cross sections were found.
+Against the heat capacity of a single crystal below 70K (Nikitov et al.
+2024, read off their figures) and the calorimetry of Konings et al. (1998)
+above 30K, the harmonic heat capacity is 9% too high at 11K, 15% at 20K, 7 to 11% from 30
+to 100K and 4% from 100 to 200K, and the entropy at 298.15K 3.3% (modes
+below about 20meV too soft). Curves made with OCLIMAX from the 2018
+version of phonondb are softer (65%, 52%, 13 to 28% and 7% too high, entropy
+6.2%). The two X-ray refinements of pure YAG of Dobrzycki et al. (2004)
+differ by 33 to 41% in Ueq. No measured total cross sections were found.

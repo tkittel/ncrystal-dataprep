@@ -66,7 +66,9 @@ This crystal structure is also compatible with structure obtained from:
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
 agree with the current phonondb [2]: mean squared displacements at 293K
-within 6%, mean phonon energies within 1%.
+within 6%, mean phonon energies within 1%. Both are too soft at low
+energies: their harmonic heat capacity is above the measured Cp of beta-SiC
+(NIST-JANAF table C-101) by 11% (8% for the current phonondb) at 100K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -89,7 +91,9 @@ uij).
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-8062 (with Born charges) in the later version of phonondb
-[2], made at its relaxed cell (a={a}Aa).
+[2], made at its relaxed cell (a={a}Aa). They are too soft at low
+energies: their harmonic heat capacity is above the measured Cp of beta-SiC
+(NIST-JANAF table C-101) by 8% at 100K.
 """
 
 def phonondb_header():

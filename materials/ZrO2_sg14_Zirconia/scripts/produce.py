@@ -68,10 +68,10 @@ phonopy_ref = """\
        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)"""
 
 cp_ref = """\
-Kelley, K. K., "Specific heat of zirconium dioxide at low
-      temperatures", Ind. Eng. Chem. 36 (1944) 377,
-      https://doi.org/10.1021/ie50412a022, as evaluated in the
-      NIST-JANAF Thermochemical Tables (table O-052)"""
+Tojo, T., Atake, T., Mori, T. and Yamamura, H., "Heat capacity and
+      thermodynamic functions of zirconia and yttria-stabilized
+      zirconia", J. Chem. Thermodyn. 31 (1999) 831,
+      https://doi.org/10.1006/jcht.1998.0481"""
 
 tail = """
 The shapes of the anisotropic displacements (uij) were calculated with
@@ -85,7 +85,7 @@ header = head + f"""
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 They are too soft at low energies: their harmonic heat capacity is above
-the measured one [4] by 7.7% at 100K and 3.8% at 200K.
+the measured one [4] by 39% at 20K, 20% at 50K and 9.7% at 100K.
 
 References:
 {phonopy_ref}
@@ -106,8 +106,8 @@ header_phonondb = head + """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-2858 (with Born charges) in phonondb [2], made at its
 relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa, beta={beta:.2f}deg).
-Their harmonic heat capacity is above the measured one [3] by 2.9% at 100K
-and 2.2% at 200K, and their entropy at 298.15K is 2.0% above.
+Their harmonic heat capacity is above the measured one [3] by 6.7% at 20K,
+7.3% at 50K and 4.8% at 100K, and their entropy at 298.15K is 3.1% above.
 
 References:
 PHONOPY,

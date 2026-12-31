@@ -6,5 +6,5 @@ changelog = """ZrO2_sg14_Zirconia.ncmat: cell of the neutron refinement of \
 Howard et al. 1988 (COD 9016714), the source of the positions, instead of \
 that of a by-phase in a pyrochlore study, density -0.2%, uij added from \
 phonondb, header updated (it notes that the VDOS curves are too soft at \
-low energies)."""
+low energies, against the heat capacity of Tojo et al. 1999)."""
 nctest_reason = "refined cell and uij for release 5.0.0"

@@ -1,8 +1,8 @@
 diff --git a/data/ZrO2_sg14_Zirconia.ncmat b/data/ZrO2_sg14_Zirconia.ncmat
-index 6c3f345..954361f 100644
+index 6c3f345..fb898c7 100644
 --- a/data/ZrO2_sg14_Zirconia.ncmat
 +++ b/data/ZrO2_sg14_Zirconia.ncmat
-@@ -1,18 +1,25 @@
+@@ -1,78 +1,98 @@
  NCMAT v8
  #
 -# Zirconium dioxide (ZrO2, Zirconia, monoclinic, SG-14 / P2_1/c)
@@ -37,7 +37,9 @@ index 6c3f345..954361f 100644
  #
  # The VDOS curves were calculated using Phonopy[1] input files from[2] and
  # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-@@ -20,59 +27,66 @@ NCMAT v8
++# They are too soft at low energies: their harmonic heat capacity is above
++# the measured one [4] by 7.7% at 100K and 3.8% at 200K.
+ #
  # References:
  #  [1]: "First principles phonon calculations in materials science",
  #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -55,6 +57,10 @@ index 6c3f345..954361f 100644
 +#       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 +#       Chemical Theory and Computation 16 (2020) 5212,
 +#       https://doi.org/10.1021/acs.jctc.0c00569
++#  [4]: Kelley, K. K., "Specific heat of zirconium dioxide at low
++#       temperatures", Ind. Eng. Chem. 36 (1944) 377,
++#       https://doi.org/10.1021/ie50412a022, as evaluated in the
++#       NIST-JANAF Thermochemical Tables (table O-052)
 +#
 +# The shapes of the anisotropic displacements (uij) were calculated with
 +# Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the

@@ -23,10 +23,74 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the phonons of phonondb and of the Materials Project,
-# and the heat capacity from the NIST-JANAF tables. EXFOR has no thermal
-# cross sections of SiC (see README.md).
+# the heat capacity from the NIST-JANAF tables (beta and alpha SiC), and the
+# heat capacity of Kelley 1941 transcribed from its tables. EXFOR has no
+# thermal cross sections of SiC (see README.md).
 
 from ncdataprep import fetch
+
+# Tables of publications, transcribed (all rows needed, digits as printed).
+
+KELLEY = ( '10.1021/ja01849a072', (
+    'K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137' ) )
+TABLES = {
+    'kelley1941_sic.csv' : ( *KELLEY, '''\
+# Kelley, J. Am. Chem. Soc. 63 (1941) 1137, Table I (p. 1138), the SiC part:
+# heat capacity Cp of crystalline SiC in defined calories (4.1833
+# international joules) per K and gram formula mass (40.07 g). SiC of the
+# Norton Company, light green and semitransparent, reported as 99% SiC,
+# the main impurity 0.6% SiO2, 220.4 g (p. 1137). The polytype is not
+# stated. The values are corrected for the SiO2 (taken as quartz, by 3.60%
+# at 54.3 K and 0.08% at 295 K), average error believed not above 0.5%
+# apart from that correction (p. 1138). Temperature scale not stated.
+T_K,Cp_cal_per_K_mol
+54.3,0.139
+58.2,0.186
+62.1,0.238
+66.2,0.303
+70.6,0.376
+75.2,0.462
+80.7,0.573
+85.4,0.674
+94.9,0.894
+104.6,1.134
+114.7,1.410
+124.7,1.691
+135.1,1.993
+145.2,2.284
+155.4,2.577
+165.7,2.883
+176.0,3.193
+185.6,3.467
+195.8,3.758
+205.4,4.040
+215.6,4.332
+225.9,4.619
+235.8,4.882
+245.6,5.141
+255.7,5.393
+265.7,5.616
+276.1,5.908
+284.8,6.084
+294.6,6.283
+''' ),
+    'kelley1941_table2.csv' : ( *KELLEY, '''\
+# Kelley, J. Am. Chem. Soc. 63 (1941) 1137, Table II (p. 1139), the SiC
+# column: entropy at 298.16 K in defined calories per K and gram formula
+# mass, below 53.1 K extrapolated with a T^3 law, from 53.1 K by graphical
+# integration of the measurements.
+part,S_cal_per_K_mol,uncertainty
+0-53.1 K extrapolated,0.043,
+53.1-298.16 K graphical,3.905,
+S(298.16 K),3.95,0.04
+''' ),
+}
+
+def tables( p ):
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}',
+               terms = 'publication-values', doi = doi,
+               note = 'values transcribed from the table' ).write_text( text )
 
 def main():
     p = fetch.Provenance()
@@ -40,6 +104,9 @@ def main():
     fetch.phonondb( p, 8062, '0c24827c-bfb1-4e50-8312-c054ec2069cb' )
     fetch.janaf( p, 'C-101', note = ( 'Cp and S of crystalline beta-SiC, per '
                                       'mol of SiC' ) )
+    fetch.janaf( p, 'C-100', note = ( 'Cp and S of crystalline alpha-SiC, '
+                                      'per mol of SiC' ) )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

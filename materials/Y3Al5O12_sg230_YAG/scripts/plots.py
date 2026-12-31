@@ -27,12 +27,13 @@
 # with and without uij, VDOS curves (of the file of NCrystal 4.4.6 and of
 # phonondb, proposed), msd against the measured displacements, heat
 # capacity against Nikitov et al. 2024 (read off their figures) and Sagi
-# and Hayun 2016, and total cross sections of the file of NCrystal 4.4.6,
-# that of results/ and the proposed one. Also a check of the uij
+# and Hayun 2016, heat capacity and entropy against Konings et al. 1998 and
+# Sato and Taira 2021, and total cross sections of the file of NCrystal
+# 4.4.6, that of results/ and the proposed one. Also a check of the uij
 # orientation with independent structure factors, and the files for
 # ncrystal-datalib, for the proposed file as the data file: validation
 # plots, the displacements of Dobrzycki et al. 2004 and the heat
-# capacities.
+# capacities and entropy.
 
 import json
 
@@ -272,6 +273,67 @@ def sagi( n = 2, tmax = 1700 ):
     out = compare.thermoml( 'sagi2016', n )
     return out[:, out[0] <= tmax]
 
+KONINGS = 'Konings et al. 1998'
+SATO = 'Sato and Taira 2021'
+M = 593.62 # g/mol, as in Eq. (7) of Sato et al. 2025
+konings_ranges = ( ( 5, 12 ), ( 12, 20 ), ( 20, 30 ), ( 30, 45 ),
+                   ( 45, 70 ), ( 70, 100 ), ( 100, 200 ), ( 200, 300 ) )
+konings_at = ( 10, 20, 30, 50, 80, 100, 140, 200, 298.15 )
+
+def konings():
+    # T (K) and Cp (J/(K mol Y3Al5O12)) of all measured points of Konings et
+    # al. 1998 (Table 1, runs 2 to 10), sorted by T.
+    _, T, cp = read_points( 'konings1998_table1.csv' )
+    o = np.argsort( T )
+    return T[o], cp[o]
+
+def konings_smoothed():
+    # T (K), Cp and S (per mol of Y3Al5O12) of Table 3 of Konings et al.
+    T, cp, S, _, _ = read_points( 'konings1998_table3.csv' )
+    return T, cp, S
+
+def sato():
+    # T (K), Cp and its standard uncertainty (J/(K mol Y3Al5O12)) measured
+    # by Sato and Taira 2021 (Table 3, exp column, u = 0.015 J/(g K)).
+    rows = [ x for x in ( matutils.subdir( 'input' ) / 'sato2021_table3.csv' )
+             .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    v = [ x.split( ',' ) for x in rows[1:] ]
+    T = np.array( [ float( x[0] ) for x in v if x[1] != '-' ] )
+    cp = M * np.array( [ float( x[1] ) for x in v if x[1] != '-' ] )
+    return T, cp, np.full_like( cp, 0.015 * M )
+
+def cp_minus_cv( T ):
+    # Estimate of Cp - Cv (J/(K mol Y3Al5O12)): that of the first-principles
+    # calculation of Sato and Taira 2021 at 300 K (Table 3, calc columns),
+    # scaled as T alpha^2 (constant bulk modulus) with the linear expansion
+    # alpha of Sato et al. 2025 (Eq. (8), Table 6, 50 to 700 K), zero below
+    # 50 K (where it is below 0.01%).
+    rows = [ x.split( ',' ) for x in ( matutils.subdir( 'input' )
+                                        / 'sato2021_table3.csv' )
+             .read_text().splitlines() if x and x[0].isdigit() ]
+    r300 = next( x for x in rows if x[0] == '300' )
+    d300 = M * ( float( r300[2] ) - float( r300[3] ) )
+    ( a0, a1, a2, a3, tmin, tmax ), = read_points( 'sato2025_table6.csv' ).T
+    def alpha( t ):
+        return 1e-6 * a0 + 1e-8 * a1 * t + 1e-11 * a2 * t**2 + 1e-14 * a3 * t**3
+    T = np.asarray( T, dtype = float )
+    tt = np.clip( T, tmin, tmax )
+    return np.where( tmin > T, 0.0,
+                     d300 * tt / 300 * ( alpha( tt ) / alpha( 300 ) )**2 )
+
+def konings_local( t ):
+    # Cp of Konings et al. at temperatures t, from a quadratic fit of ln Cp
+    # in ln T to their points within 12% of each t (None with fewer than 3,
+    # or outside the range of the points).
+    T, cp = konings()
+    out = []
+    for x in t:
+        k = ( abs( T - x ) < 0.12 * x ) & ( T[0] <= x ) & ( x <= T[-1] )
+        out.append( float( np.exp( np.polyval( np.polyfit(
+            np.log( T[k] ), np.log( cp[k] ), 2 ), np.log( x ) ) ) )
+                    if k.sum() >= 3 else None )
+    return out
+
 def cv_mol( f, T ):
     # Harmonic Cv per mol of Y3Al5O12 (20 atoms) of a data file.
     return 20 * compare.cv_file( f, np.asarray( T, dtype = float ) )
@@ -320,6 +382,124 @@ def plot_heat_capacity( plt ):
         ax.set_xlabel( 'Temperature [K]' )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'heatcapacity.svg' )
+
+def plot_konings( plt ):
+    # Cv/Cp-1 of the VDOS curves at the points of Konings et al. 1998, of
+    # Nikitov et al. 2024 and of Sato and Taira 2021, with the estimate of
+    # (Cp - Cv)/Cp, and the harmonic entropy against Table 3 of Konings et
+    # al., per mol of Y3Al5O12.
+    T, cp = konings()
+    tn, cn, _ = nikitov()
+    tsa, csa, usa = sato()
+    Ts, _, Ss = konings_smoothed()
+    labels = [ lbl for lbl, _ in vdos_files() ]
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 7.0 ),
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( vdos_files(), compare.styles( labels ),
+                               strict = True ):
+        axs[0].plot( T, 100 * ( cv_mol( f, T ) / cp - 1 ), 'o', ms = 2.5,
+                     color = st['color'], label = f'{lbl}, against {KONINGS}' )
+        axs[0].plot( tn, 100 * ( cv_mol( f, tn ) / cn - 1 ), '-',
+                     label = f'against {NIKITOV}', **st )
+        axs[0].errorbar( tsa, 100 * ( cv_mol( f, tsa ) / csa - 1 ),
+                         100 * usa / csa, fmt = 's', ms = 4, mfc = 'none',
+                         color = st['color'], lw = 0.8,
+                         label = f'against {SATO} (DSC, standard uncertainty)' )
+        axs[1].plot( Ts, 100 * ( 20 * compare.entropy_file( f, Ts ) / Ss
+                                 - 1 ), marker = 'o', ms = 2.5, label = lbl,
+                     **st )
+    tc = np.geomspace( 50, 420, 50 )
+    axs[0].plot( tc, -100 * cp_minus_cv( tc ) / np.interp( tc, T, cp ), 'k--',
+                 lw = 0.8, label = 'Cv/Cp - 1 of exact harmonic curves:'
+                 ' -(Cp - Cv)/Cp, estimated (see README)' )
+    axs[0].set_ylim( -80, 60 )
+    axs[0].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_ylabel( f'S / S({KONINGS}) - 1 [%]' )
+    for ax in axs:
+        ax.set_xscale( 'log' )
+        ticks = [ 5, 10, 20, 50, 100, 200, 400, 900 ]
+        ax.set_xticks( ticks, [ str( t ) for t in ticks ] )
+        ax.set_xlim( 5, 950 )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 6.5 )
+    axs[0].legend( frameon = False, fontsize = 6.5, loc = 'lower right' )
+    axs[0].set_xlim( 5, 450 )
+    plots.save( fig, 'konings.svg' )
+
+def konings_numbers():
+    # Per VDOS label: mean Cv/Cp-1 per range of konings_ranges against the
+    # points of Konings et al. (as measured, and with the estimate of Cp -
+    # Cv subtracted), Cv/Cp-1 and S/S-1 at konings_at against their Table
+    # 3, and against Sato and Taira 2021.
+    T, cp = konings()
+    m = compare.in_ranges( T, konings_ranges )
+    Ts, cs, Ss = konings_smoothed()
+    i = [ list( Ts ).index( t ) for t in konings_at ]
+    tsa, csa, _ = sato()
+    out = {}
+    for lbl, f in vdos_files():
+        cv = cv_mol( f, T )
+        r, r2 = cv / cp - 1, cv / ( cp - cp_minus_cv( T ) ) - 1
+        cvs = cv_mol( f, Ts[i] )
+        out[lbl] = {
+            'ranges' : [ np.mean( r[k] ) for k in m ],
+            'ranges_cv' : [ np.mean( r2[k] ) for k in m ],
+            'smoothed' : cvs / cs[i] - 1,
+            's' : 20 * compare.entropy_file( f, Ts[i] ) / Ss[i] - 1,
+            'sato' : cv_mol( f, tsa ) / csa - 1,
+            'sato_cv' : cv_mol( f, tsa ) / ( csa - cp_minus_cv( tsa ) ) - 1 }
+    return out, [ int( k.sum() ) for k in m ]
+
+def print_konings():
+    d, n = konings_numbers()
+    labels = list( d )
+    print( f'Cv/Cp-1 against the points of {KONINGS} (mean per range; after'
+           ' subtracting the estimate of Cp - Cv):' )
+    print( '| Range [K] | points | ' + ' | '.join( labels ) + ' |' )
+    for j, ( t1, t2 ) in enumerate( konings_ranges ):
+        print( f'| {t1}-{t2} | {n[j]} | ' + ' | '.join(
+            f'{100 * d[k]["ranges"][j]:+.1f}%'
+            f' ({100 * d[k]["ranges_cv"][j]:+.1f}%)' for k in labels ) + ' |' )
+    print( f'Against Table 3 of {KONINGS}, Cv/Cp-1 and S/S-1:' )
+    for j, t in enumerate( konings_at ):
+        print( f'| {t:g} | ' + ' | '.join(
+            f'{100 * d[k]["smoothed"][j]:+.1f}% | {100 * d[k]["s"][j]:+.1f}%'
+            for k in labels ) + ' |' )
+    tsa, csa, usa = sato()
+    for k in labels:
+        print( f'{k} against {SATO}: ' + ', '.join(
+            f'{t:g} K {100 * x:+.1f}% ({100 * y:+.1f}%)' for t, x, y in zip(
+                tsa, d[k]['sato'], d[k]['sato_cv'], strict = True )
+            if t in ( 129, 150, 200, 250, 300 ) ) )
+    kl = konings_local( tsa )
+    print( f'{SATO} against {KONINGS}: ' + ', '.join(
+        f'{t:g} K {100 * ( c / x - 1 ):+.1f}% (u {100 * u / c:.1f}%)'
+        for t, c, u, x in zip( tsa, csa, usa, kl, strict = True )
+        if x is not None ) )
+    tn, cn, _ = nikitov()
+    kl = konings_local( tn )
+    print( f'{KONINGS} against {NIKITOV}: ' + ', '.join(
+        f'{t:.1f} K {x / c:.2f}' for t, c, x in zip( tn, cn, kl,
+                                                     strict = True )
+        if x is not None ) )
+    Ts, _, Ss = konings_smoothed()
+    print( f'{KONINGS}: Debye temperature from their T^3 coefficient'
+           f' (0.219e-3 J/(K^4 mol), to 18 K) {debye_t3( 0.219e-3 ):.0f} K,'
+           f' S(298.15 K) {Ss[list( Ts ).index( 298.15 )]:g}(9) J/(K mol).'
+           f' Cp - Cv estimated {cp_minus_cv( [ 100.0 ] )[0]:.2f},'
+           f' {cp_minus_cv( [ 200.0 ] )[0]:.2f} and'
+           f' {cp_minus_cv( [ 300.0 ] )[0]:.2f} J/(K mol) at 100, 200 and'
+           ' 300 K, its part of S(298.15 K)'
+           f' {quad_s( 298.15 ):.2f} J/(K mol).' )
+    s30 = compare.entropy_of_cp( tn, cn )( 29.84 )
+    print( f'S(29.84 K) from the points of {NIKITOV} {s30:.3f}, from Table 3'
+           f' of {KONINGS} at 30 K {Ss[list( Ts ).index( 30 )]:g} J/(K mol)' )
+
+def quad_s( t ):
+    # The part of the entropy at t from Cp - Cv (the estimate), J/(K mol).
+    x = np.linspace( 1.0, t, 2000 )
+    return float( np.trapezoid( cp_minus_cv( x ) / x, x ) )
 
 def heat_capacity_numbers():
     # Cv/C-1 of the VDOS curves against Nikitov et al. 2024 at the points
@@ -515,6 +695,37 @@ def validation():
     lo = t < 6
     ratio = cv_mol( f, t[lo] ) / c[lo]
     ts, cs, us = sagi( tmax = 300 )
+    dk, _ = konings_numbers()
+    kr = [ 100 * x for x in dk[PROP]['ranges'] ]
+    ko = [ 100 * x for x in dk[OLD]['ranges'] ]
+    tn, cn, _ = nikitov()
+    kn = [ ( t, x / c ) for t, c, x in zip( tn, cn, konings_local( tn ),
+                                            strict = True ) if x ]
+    kn_max = 100 * max( abs( r - 1 ) for t, r in kn if t > 29 )
+    kn_40 = 100 * max( abs( r - 1 ) for t, r in kn if t > 40 )
+    kn_lo = max( r for _, r in kn )
+    tsa, csa, _ = sato()
+    ks_max = 100 * max( abs( c / x - 1 ) for c, x in zip(
+        csa, konings_local( tsa ), strict = True ) if x )
+    Ts, _, Ss = konings_smoothed()
+    i298 = list( Ts ).index( 298.15 )
+    s298 = { k : 20 * compare.entropy_file( ff, [ 298.15 ] )[0] / Ss[i298]
+             - 1 for k, ff in vdos_files() }
+    s_comment = (
+        f'Entropy of Table 3 of {KONINGS}, from their adiabatic calorimetry'
+        ' up to 300 K (with Cp = 0.219e-3 T^3 J/(K mol) below 10 K) and from'
+        ' drop calorimetry above. S(298.15 K) = 284.8(9) J/(K mol). The'
+        f' harmonic entropy of the data file is {100 * s298[PROP]:+.1f}%'
+        ' from it at 298.15 K, that of the curves made with OCLIMAX from the'
+        f' 2018 version of phonondb {100 * s298[OLD]:+.1f}%. Cp - Cv adds an'
+        f' estimated {quad_s( 298.15 ):.1f} J/(K mol) to the measured'
+        ' entropy at 298.15 K (from the Cp - Cv of the calculation of'
+        f' {SATO} and the thermal expansion of Sato et al. 2025), so both'
+        ' sets of curves have too much entropy: their phonons are too soft.'
+        f' Below 30 K Table 3 rests on the points of {KONINGS} there, which'
+        f' lie above those of {NIKITOV} (S at 30 K 1.656 J/(K mol), from the'
+        f' points of {NIKITOV} {compare.entropy_of_cp( tn, cn )( 29.84 ):.2f}'
+        ' at 29.84 K).' )
     cp_comment = (
         'Heat capacity of a single crystal of pure Y3Al5O12 (grown by the'
         ' Bridgman method) measured by relaxation calorimetry (PPMS) by'
@@ -539,7 +750,19 @@ def validation():
         f' {rel( cv_mol( f, ts[:1] )[0], cs[0] )} from the Cp'
         f' of {SAGI}, within its uncertainty. Towards room temperature Cp'
         ' exceeds the harmonic Cv by thermal expansion, so the plot stops'
-        ' there.' )
+        f' there. Also all measured points of {KONINGS} (adiabatic'
+        ' calorimetry, 99.9% YAG, 5.65 to 419 K, no uncertainty given) and'
+        f' the Cp measured by DSC of {SATO} (129 to 573 K, standard'
+        f' uncertainty 0.015 J/(g K)). From 30 to 67 K {KONINGS} agree with'
+        f' {NIKITOV} within {kn_max:.0f}% ({kn_40:.1f}% from 40 K), and'
+        f' {SATO} with {KONINGS}'
+        f' within {ks_max:.1f}% from 129 to 420 K. Against {KONINGS} the'
+        ' Cv of the data file is'
+        f' {kr[5]:.1f}%, {kr[6]:.1f}% and {kr[7]:.1f}% above Cp on average'
+        ' from 70 to 100, 100 to 200 and 200 to 300 K, that of the curves'
+        f' made with OCLIMAX {ko[5]:.1f}%, {ko[6]:.1f}% and {ko[7]:.1f}%.'
+        f' Below 27 K the points of {KONINGS} scatter by 10 to 30% and lie'
+        f' up to {kn_lo:.1f} times above those of {NIKITOV}.' )
     sites = data_sites()
     where = { 'Al1' : ' on 16a', 'Al2' : ' on 24d' }
     def uij_text( lbls, comps = None ):
@@ -585,7 +808,8 @@ def validation():
                         if suffix != 'al' or n in ue['Al'] )
     out = f'''\
 # Validation of {fn} against the heat capacity of a
-# single crystal (read off figures) and of a sintered sample, and the
+# single crystal (read off figures), of a sintered sample, of a sample of
+# unstated form (with its entropy) and of crystals and ceramics, and the
 # displacements (msd and uij) of Y, Al and O from X-ray diffraction on
 # single crystals.
 
@@ -604,6 +828,29 @@ gamma = [0, 0]
 
 [[plot.data]]
 literature = "sagi2016_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "konings1998_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "sato2021_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 900
+
+[[plot.data]]
+literature = "konings1998_yag_entropy"
 divide_by = 20
 gamma = [0, 0]
 
@@ -648,6 +895,7 @@ def datalib():
     # Sagi and Hayun 2016, and the displacements of Dobrzycki et al. 2004.
     compare.export_validation( fn, validation() )
     export_heat_capacity()
+    export_konings_sato()
     ref = { 'authors' : [ 'L.Dobrzycki', 'E.Bulska', 'D.A.Pawlak',
                           'Z.Frukacz', 'K.Woźniak' ], 'title' : 'Structure'
             ' of YAG crystals doped/substituted with erbium and ytterbium',
@@ -754,6 +1002,47 @@ def export_heat_capacity():
                              'cp_err_J_per_K_mol' : us } ],
         stated_at = 'https://www.nist.gov/open/license' )
 
+def export_konings_sato():
+    ref = { 'authors' : [ 'R.J.M.Konings', 'R.R.van der Laan',
+                          'A.C.G.van Genderen', 'J.C.van Miltenburg' ],
+            'title' : 'The heat capacity of Y3Al5O12 from 0 to 900 K',
+            'publication' : 'Thermochimica Acta 313 (1998) 201-206',
+            'year' : 1998, 'doi' : '10.1016/S0040-6031(98)00261-5' }
+    sample = ( ' per mol of Y3Al5O12, a sample of 99.9% purity (Cerac, Ca, Cu'
+               ' and Mg below 0.01%, Fe 0.02%, Si 0.01%, only cubic YAG by'
+               ' X-ray diffraction, form not stated)' )
+    T, cp = konings()
+    compare.export_literature(
+        'konings1998_yag', ref, 'Heat capacity Cp' + sample + ', measured'
+        ' by adiabatic calorimetry: all points of runs 2 to 10 (Table 1 of'
+        f' the publication, {T[0]:g} to {T[-1]:g} K, run 1 excluded by the'
+        ' authors), sorted by temperature. No uncertainty is given. Below'
+        ' 27 K the points scatter by 10 to 30% between and within runs.',
+        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp } ] )
+    Ts, _, Ss = konings_smoothed()
+    compare.export_literature(
+        'konings1998_yag_entropy', ref, 'Entropy' + sample + ', from their'
+        ' adiabatic calorimetry up to 300 K (with Cp = 0.219e-3 T^3 J/(K mol)'
+        ' below 10 K) and their drop calorimetry from 300 to 900 K (Table 3'
+        ' of the publication, whose entropy column is headed S(298.15 K) but'
+        ' holds S(T)). S(298.15 K) = 284.8(9) J/(K mol).', 'entropy',
+        [ { 'temperatures_K' : Ts, 's_J_per_K_mol' : Ss } ] )
+    tsa, csa, usa = sato()
+    compare.export_literature(
+        'sato2021_yag', { 'authors' : [ 'Y.Sato', 'T.Taira' ],
+                          'title' : 'Study on the specific heat of Y3Al5O12'
+                          ' between 129 K and 573 K', 'publication' : 'Optical'
+                          ' Materials Express 11 (2021) 551-558',
+                          'year' : 2021, 'doi' : '10.1364/OME.416480' },
+        'Heat capacity Cp of undoped YAG (single crystals and ceramics, which'
+        ' of them the values hold is not stated) measured by differential'
+        ' scanning calorimetry (Table 3 of the publication, exp column,'
+        f' {tsa[0]:g} to {tsa[-1]:g} K), converted from J/(g K) with a molar'
+        f' mass of {M} g/mol (as in Sato et al. 2025), with the standard'
+        ' uncertainty stated, 0.015 J/(g K).', 'heat_capacity',
+        [ { 'temperatures_K' : tsa, 'cp_J_per_K_mol' : np.round( csa, 2 ),
+            'cp_err_J_per_K_mol' : np.round( usa, 2 ) } ] )
+
 def summary():
     for lbl, f in files():
         info = NC.createInfo( f'{f};temp=293.15K' )
@@ -787,6 +1076,8 @@ def main():
     plot_xs( plt )
     plot_heat_capacity( plt )
     heat_capacity_numbers()
+    plot_konings( plt )
+    print_konings()
     datalib()
     summary()
 

@@ -7,7 +7,9 @@
   instead of Debye models of 940K (B) and 770K (C). The Debye models gave
   twice the measured entropy at room temperature (NIST-JANAF) and 1.7 to
   2.1 times the msd of the calculation. The new curves reproduce the
-  measured entropy within 3.5% from 100 to 1000K. Two Materials
+  measured entropy within 3.5% from 100 to 1000K, and the heat capacity
+  measured by Kelley 1941 within 1 to 4% from 62 to 295K (the Debye
+  models: 57 to 168% too high). Two Materials
   Project calculations (both structure models) agree with phonondb. The
   old Debye models, with the new structure, are kept in `output/` for
   comparison: a decision for the maintainer.
@@ -69,8 +71,27 @@ at 298.15K and still 33% at 1000K.
   ambient conditions, a=5.596-5.600, c=12.079-12.114 Aa (17.4 to above
   18.7 at.% C, from calibrations including that of Aselage and Tissot
   1992).
+- K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137,
+  https://doi.org/10.1021/ja01849a072: adiabatic calorimetry of granular
+  crystalline B4C (Norton Company, 96% B4C and 4% free and included
+  graphite, 144.3 g, p. 1137), 29 points from 54.5 to 294.3K (Table I, p.
+  1138), corrected for the graphite (by 10.0% at 54.5K and 0.97% at 294K),
+  average error stated as not above 0.5% apart from that correction (p.
+  1138). S(298.16K) = 6.47(7) cal/(K mol), 0.047 of it from a T^3
+  extrapolation below 53.1K (Table II, p. 1139). Defined calorie of 4.1833
+  international joules (p. 1137), converted with 4.184 J. Tables I and II
+  transcribed into `input/` (`scripts/fetch.py`).
 - NIST-JANAF table C-008 (B4C, crystal, melting point 2743K): entropy and
-  Cp.
+  Cp. Its values below 298.15K come from Kelley 1941 (C-008 text).
+- P. R. H. Tuerkes, E. T. Swartz and R. O. Pohl, AIP Conf. Proc. 140
+  (1986) 346, https://doi.org/10.1063/1.35611: heat capacity of one hot
+  pressed B4C sample from about 2 to 60K in a figure only (Fig. 1, not
+  read off), joining smoothly onto Kelley's data (p. 350). A Debye
+  temperature of 1470K at 0K from the elastic moduli of hot pressed B4C
+  (Schwetz and Grellner, p. 349), and an excess heat capacity in all
+  boron carbides measured, as of about 0.3% of the modes near 9 meV
+  (Einstein temperature about 100K, p. 350), which they take for an
+  impurity mode.
 - EXFOR: searched for B4C, B4-C, boron carbide, B12C3 (all reactions,
   below 0 and 1 eV), and for `5-B-CMP` and `6-C-CMP` targets with B4,
   CARBID or B-4 in the text. Only Dunning et al. 1935 (12634006, one
@@ -140,6 +161,66 @@ Heat capacity (Cv/Cp(JANAF)-1 of the new file: -0.02 at 100 and 200K,
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
+### Heat capacity of Kelley 1941
+
+Kelley 1941 measured Cp of crystalline B4C from 54.5 to 294.3K (29
+points). The sample held 4% graphite, for which Kelley corrected by 10.0%
+at 54.5K and 0.97% at 294K. The harmonic Cv of the curves against these
+points, per mol of atoms (lower panel: Cv/Cp-1, the Debye models of the
+old file are off scale):
+
+![Kelley 1941](results/plots/kelley.svg)
+
+| T [K] | old file (Debye) | phonondb (new file) | MP mp-696746 | MP mp-1238815 |
+| --- | --- | --- | --- | --- |
+| 54.5 | +225% | +9.0% | -4.1% | -6.3% |
+| 66.2 | +168% | -4.1% | -12.9% | -12.3% |
+| 80.1 | +158% | -3.4% | -10.1% | -7.2% |
+| 102 | +151% | -2.0% | -6.4% | -2.0% |
+| 153.5 | +122% | -2.7% | -4.4% | -1.0% |
+| 204.1 | +93% | -1.9% | -2.6% | -1.0% |
+| 294.3 | +57% | -0.9% | -0.9% | -0.9% |
+
+Mean Cv/Cp-1 over the measured points:
+
+| Range [K] | points | old file (Debye) | phonondb (new file) | MP mp-696746 | MP mp-1238815 |
+| --- | --- | --- | --- | --- | --- |
+| 54-62 | 2 | +211% | +5.6% | -6.5% | -8.2% |
+| 62-100 | 7 | +163% | -3.2% | -10.7% | -8.7% |
+| 100-150 | 5 | +140% | -2.6% | -5.7% | -1.5% |
+| 150-200 | 5 | +110% | -2.4% | -3.6% | -1.0% |
+| 200-295 | 10 | +73% | -1.5% | -1.8% | -1.2% |
+
+Entropy at 298.15K against Kelley's 27.07(29) J/(K mol B4C) (6.47(7)
+cal): old file +95.5%, phonondb -1.7%, MP mp-696746 -3.0%, MP
+mp-1238815 -1.4%. Debye temperatures from Cp at 54.5K: measured 1324K,
+old file 894K, phonondb 1286K, MP 1343K and 1353K. At 0K: old file 894K,
+phonondb 1536K (the MP DOS curves are smoothed and do not resolve the E^2
+limit), against 1470K from the elastic moduli (Tuerkes et al. 1986, p.
+349, not a heat capacity).
+
+The Debye models of the old file are far too soft: their Cv is 1.6 to 2.6
+times Cp below 100K. phonondb lies 1.5 to 3.2% below Cp from 62 to 295K.
+Below about 100K Cp - Cv is negligible, so there its phonons are slightly
+too stiff (as its Debye temperature at 0K, 4% above that of the elastic
+moduli) or the graphite correction is too small. Above, no measured
+thermal expansion and bulk modulus of B4C are among the sources read, so
+Cp - Cv is not subtracted. The two lowest points (54.5 and 58.5K) rise
+against all three calculations alike (Cv/Cp-1 6 to 13 points higher at
+54.5 than at 66.2K), which points to these points (graphite correction
+10% at 54.5K) rather than to the curves. The B11C(CBC) model of
+mp-1238815 is closer to Cp from 100 to 200K (-1.0 to -1.5% against -2.4
+to -2.6%), but 9% below Cp from 62 to 100K. B4C is a semiconductor: no
+electronic heat capacity.
+
+**What Kelley's points change.** NIST-JANAF C-008 already rests on
+Kelley's data below 298.15K, so the comparison from 100K stands. The new
+points add 54.5 to 100K, where the curves differ most: phonondb stays
+within 4% (from 62K), the Materials Project curves of both models are 9
+to 11% below Cp, and the Debye models are 2.6 times Cp. The choice of the
+phonondb curves does not change. No heat capacity below 54K is among the
+data used (Tuerkes et al. show theirs in a figure only).
+
 The three calculations agree, also for the msd (B 0.0031 to 0.0032, C
 0.0029 to 0.0034 Aa^2 at 293K). The equivalent displacements measured by
 Sologub et al. in their boron-rich crystal are larger (B 0.0053 to
@@ -161,14 +242,15 @@ and new file at 293.15 and 77K:
 
 No measured thermal cross sections exist in EXFOR. Delivered to
 ncrystal-datalib (`results/datalib/`, written by `scripts/plots.py`):
-plots of the heat capacity (100 to 298.15K, where Cp - Cv exceeds the
-differences between the three calculations) and entropy (to 1500K)
-against NIST-JANAF C-008, and of the phonon spectra, and the summary of
-`results/summary.md`. No candidate data file: the Materials Project
+plots of the heat capacity (to 298.15K, where Cp - Cv exceeds the
+differences between the three calculations) against the measured points
+of Kelley 1941 (54.5 to 294.3K) and NIST-JANAF C-008 (from 100K, shown
+as calculated), of the entropy (to 1500K) against NIST-JANAF C-008, and
+of the phonon spectra, and the summary of `results/summary.md`. No candidate data file: the Materials Project
 calculations agree with phonondb, and the Debye models in `output/` are
 those of the file in NCrystal 4.4.6. The displacements of Sologub et al.
 2012 (boron-rich, partly occupied chain sites) are not shown, and no heat
-capacities below 100K are in `input/`.
+capacities below 54K are in `input/`.
 
 ## Open issues
 

@@ -1,0 +1,8 @@
+# Sato, Taira and Takemasa, Opt. Express 33 (2025) 9479, Table 6 (p. 9487):
+# linear thermal expansion coefficient alpha(T) = a0 + a1 T + a2 T^2 + a3 T^3
+# (Eq. (8), p. 9486), their first-principles values scaled by 0.862 to
+# their measurements (123 to 973 K, single crystal and ceramics), from 50 to
+# 700 K within 1%. Units 1e-6/K, 1e-8/K^2, 1e-11/K^3, 1e-14/K^4. Eq. (7)
+# uses a molar mass of 593.62 (g/mol).
+a0,a1,a2,a3,Tmin_K,Tmax_K
+-1.43,4.25,-6.82,4.04,50,700

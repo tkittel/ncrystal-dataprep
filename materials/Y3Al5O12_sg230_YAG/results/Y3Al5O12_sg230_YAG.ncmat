@@ -25,7 +25,8 @@ NCMAT v8
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 # They are too soft at low energies: their harmonic heat capacity is above
-# the measured one [4] by 65% at 11K, 52% at 20K, 30% at 41K and 17% at 67K.
+# the measured one by 65% at 11K, 52% at 20K and 30% at 41K [4], and by 9%
+# at 100K and 4.5% at 200K [5].
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -43,6 +44,10 @@ NCMAT v8
 #       aluminum garnets", Acoustical Physics 70 (2024) 259,
 #       https://doi.org/10.1134/S1063771024601559 (values read off its
 #       Figs. 3 and 4)
+#  [5]: Konings, R. J. M., van der Laan, R. R., van Genderen, A. C. G. and van
+#       Miltenburg, J. C., "The heat capacity of Y3Al5O12 from 0 to 900 K",
+#       Thermochimica Acta 313 (1998) 201,
+#       https://doi.org/10.1016/S0040-6031(98)00261-5
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the

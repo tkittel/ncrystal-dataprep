@@ -21,9 +21,13 @@
   heat capacity of a single crystal of Nikitov et al. 2024 (read off their
   figures, no table exists), their harmonic Cv is 8% above the measured C
   at 6 to 12 K and 14 to 16% at 20 to 45 K (NCrystal 4.4.6: 68% and 31 to
-  44%, digitisation uncertainty 1%). Neither agrees within the
-  uncertainties. `results/` keeps the curves of NCrystal 4.4.6 until
-  then.
+  44%, digitisation uncertainty 1%). The adiabatic calorimetry of Konings
+  et al. 1998 (tables) agrees with those points within 1.5% from 40 to 67
+  K and extends them to 420 K: Cv of phonondb is 7.2%, 4.0% and 1.6%
+  above Cp from 70 to 100, 100 to 200 and 200 to 300 K (NCrystal 4.4.6:
+  12.9%, 6.7% and 2.6%), entropy at 298.15 K +3.3% (+6.2%). Neither
+  agrees within the uncertainties. `results/` keeps the curves of
+  NCrystal 4.4.6 until then.
 - The file name uses an acronym (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -69,27 +73,33 @@ g/cm3.
   values with expanded uncertainties from the ThermoML archive of NIST TRC
   (`input/sagi2016_thermoml.json`). At 298 K the two samples give 348.9(7.9)
   and 348.9(6.5) J/(K mol).
-- No NIST-JANAF table for Y3Al5O12. R. J. M. Konings, R. R. van der
-  Laan, A. C. G. van Genderen, J. C. van Miltenburg, Thermochim. Acta 313
-  (1998) 201, https://doi.org/10.1016/S0040-6031(98)00261-5 (adiabatic
-  calorimetry 5 to 420 K, drop calorimetry 470 to 880 K): no open copy
-  (OSTI ETDEWEB 584697 has the abstract only, OpenAlex lists none) and not
-  in ThermoML. No other table of the low-temperature heat capacity of YAG
-  was found.
-- Y. Sato and T. Taira, Study on the specific heat of Y3Al5O12 between
-  129 K and 573 K, Opt. Mater. Express 11 (2021) 551,
-  https://doi.org/10.1364/OME.416480 (open access, Optica open access
-  publishing agreement): Cp of YAG by DSC with a fitted equation (within
-  3% from 129 to 573 K) and a first-principles comparison, from the
-  abstract. Full text not yet read. From 129 to 160 K the two sets of
-  curves differ in Cv by 2 to 3% (0.7% at 298 K), about the accuracy
-  claimed for the fit, so it can check the curves there but
-  hardly decide between them.
+- No NIST-JANAF table for Y3Al5O12.
+- R. J. M. Konings, R. R. van der Laan, A. C. G. van Genderen, J. C. van
+  Miltenburg, Thermochim. Acta 313 (1998) 201,
+  https://doi.org/10.1016/S0040-6031(98)00261-5: adiabatic calorimetry
+  (CAL V, Utrecht) of 10.368 g of YAG (Cerac, specified 99.9%: Ca, Cu and
+  Mg below 0.01%, Fe 0.02%, Si 0.01%, only cubic YAG by X-ray diffraction,
+  pp. 201-202, form not stated), 290 points from 5.65 to 419.11 K in runs
+  2 to 10 (Table 1, pp. 203-204, run 1 excluded by the authors), and
+  smoothed functions to 900 K with drop calorimetry above 300 K (Table 3,
+  p. 206). Cp = alpha T^3 fitted up to 18 K, alpha = 0.219e-3 J/(K^4 mol),
+  S(298.15 K) = 284.8(9) and Cp(298.15 K) = 348.1(3) J/(K mol) (p. 204).
+  No uncertainty of the points, and no temperature scale, is given. Tables
+  1 and 3 transcribed into `input/` (`scripts/fetch.py`).
+- Y. Sato and T. Taira, Opt. Mater. Express 11 (2021) 551,
+  https://doi.org/10.1364/OME.416480 (open access): Cp of undoped single
+  crystals and ceramics by DSC, 129 to 573 K (Table 3, p. 556, exp
+  column, which samples it holds is not stated), standard uncertainty u =
+  0.015 J/(g K) (p. 555), and the Cp and Cv of their first-principles
+  calculation (PBEsol). Table 3 transcribed into `input/`, converted with
+  M = 593.62 g/mol (Eq. (7) of Sato et al. 2025). From 129 to 420 K it
+  agrees with Konings et al. within 1.4%.
 - Y. Sato, T. Taira, T. Takemasa, Opt. Express 33 (2025) 9479,
-  https://doi.org/10.1364/OE.540655 (open access): thermal expansion and
-  thermal diffusivity of single crystal and ceramic YAG measured from 160
-  to 500 K, with tabulated thermal properties (specific heat among them)
-  and fitted equations, from the abstract. Full text not yet read.
+  https://doi.org/10.1364/OE.540655 (open access): thermal expansion of
+  single crystal and ceramic YAG measured from 123 to 973 K, given as
+  their first-principles values scaled by 0.862 (Eq. (8), Table 6, p.
+  9487, 50 to 700 K within 1%), used here for Cp - Cv. Their Cp is not
+  measured (that of the calculation of Sato and Taira 2021).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'Y3AL5O12|YAG\b|GARNET|Y3AL|YTTRIUM.?AL'`,
   `'Y3|YTTRIUM.?ALUM|Y-AL|AL5|AL5O12'`, `'39-Y-CMP'`. None on YAG.
@@ -197,18 +207,104 @@ and that of NCrystal 4.4.6 354.0, against the Cp of Sagi and Hayun 2016,
 348.9(6.5) (+0.7% and +1.5%, both within the uncertainty). Both sets of
 curves are too soft below about 20 meV, as their Cv is above the measured
 C. phonondb is better by 9 to 60 points below 70 K, far beyond the
-digitisation uncertainty. Its curves are proposed in
+digitisation uncertainty (with Konings et al. 1998, see below, from 30
+K). Its curves are proposed in
 `output/Y3Al5O12_sg230_YAG.ncmat`. `results/` keeps those of NCrystal
 4.4.6, with a header note that they are too soft (65% at 11 K, 52% at 20
 K, 30% at 41 K and 17% at 67 K above the measured C).
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-Measured points scatter too much below 6 K to judge phonondb there. From 70
-to 298 K only the DSC fit of Sato and Taira 2021 (129 to 573 K, within 3%)
-was found, not yet read, and the two sets of curves differ by only 2 to 3%
-at 129 to 160 K. Konings et al. 1998 (5 to 420 K) has no open copy.
-The entropy is not compared, as the measurements read stop at 67 K.
+Measured points scatter too much below 6 K to judge phonondb there.
+
+### Heat capacity of Konings et al. 1998 and Sato and Taira 2021
+
+Konings et al. 1998 measured Cp by adiabatic calorimetry from 5.65 to
+419 K (290 points), Sato and Taira 2021 by DSC from 129 to 573 K. The
+harmonic Cv of the two sets of curves against all points (lines: against
+Nikitov et al. 2024, dashed: the estimate of -(Cp - Cv)/Cp, where Cv/Cp -
+1 of exact harmonic curves would lie), and the harmonic entropy against
+Table 3 of Konings et al.:
+
+![Konings et al. 1998](results/plots/konings.svg)
+
+Mean Cv/Cp - 1 over the points of Konings et al. (in brackets: with the
+estimate of Cp - Cv subtracted from Cp):
+
+| T range | points | NCrystal 4.4.6 | phonondb mp-3050 (proposed) |
+| --- | --- | --- | --- |
+| 5-12 K | 12 | -42.1% | -62.4% |
+| 12-20 K | 20 | -15.2% | -39.4% |
+| 20-30 K | 24 | +23.5% | -1.5% |
+| 30-45 K | 14 | +27.9% | +11.1% |
+| 45-70 K | 24 | +20.1% | +10.1% |
+| 70-100 K | 25 | +12.9% (+13.1%) | +7.2% (+7.4%) |
+| 100-200 K | 42 | +6.7% (+7.2%) | +4.0% (+4.6%) |
+| 200-300 K | 64 | +2.6% (+3.9%) | +1.6% (+2.9%) |
+
+Against Table 3 of Konings et al. (smoothed):
+
+| T [K] | Cv/Cp - 1, NCrystal 4.4.6 | S/S - 1 | Cv/Cp - 1, phonondb | S/S - 1 |
+| --- | --- | --- | --- | --- |
+| 30 | +29.9% | +12.6% | +8.3% | -12.2% |
+| 50 | +22.6% | +23.2% | +10.9% | +5.9% |
+| 80 | +13.1% | +18.6% | +7.0% | +7.8% |
+| 100 | +9.0% | +15.6% | +4.6% | +7.1% |
+| 140 | +5.8% | +11.2% | +3.2% | +5.3% |
+| 200 | +4.5% | +8.5% | +2.9% | +4.3% |
+| 298.15 | +1.7% | +6.2% | +1.0% | +3.3% |
+
+Against Sato and Taira 2021 (u 6.1% at 129 K, 2.6% at 300 K): NCrystal
+4.4.6 +9.2%, +4.6% and +2.3% at 129, 200 and 300 K, phonondb +6.1%,
++3.1% and +1.6%.
+
+**The measurements against each other.** From 40 to 67 K the points of
+Konings et al. agree with those read off the figures of Nikitov et al.
+within 1.5% (up to 7% from 33 to 37 K). Below 27 K they lie increasingly
+above them: by 1.1 to 1.4 times at 20 to 27 K and 2 to 3.4 times below 17
+K, and they scatter by 10 to 30% between and within runs (e.g. run 3:
+17.23 K 1.09, 18.78 K 1.12, run 7: 17.90 K 1.024 J/(K mol)). Their T^3
+coefficient (to 18 K) gives a Debye temperature of 562 K, against 739 K
+from the single crystal of Nikitov et al., 726 K for phonondb and 623 K
+for NCrystal 4.4.6. Konings et al. give no uncertainty and call their runs
+2 to 10 highly reproducible (p. 204). Below 27 K the two measurements can
+not both be right, and the comparison of the curves rests on the single
+crystal there. Above, Sato and Taira 2021 agree with Konings et al. within
+1.4% from 129 to 420 K, and Konings et al. with Sagi and Hayun 2016 at
+298.15 K (348.1 against 348.9).
+
+**Cp - Cv.** No measured bulk modulus of YAG is among the sources read.
+The estimate takes the Cp - Cv of the calculation of Sato and Taira 2021
+at 300 K (Table 3, 0.0094 J/(g K), 5.6 J/(K mol), 1.6% of Cp, and 0.02
+J/(g K) stated at 600 K) and scales it as T alpha^2 (constant bulk modulus,
+as Sato and Taira assume near room temperature) with the expansion of
+Sato et al. 2025: 0.22 J/(K mol) at 100 K (0.2%), 2.1 at 200 K (0.8%).
+It adds about 2.1 J/(K mol) to the measured entropy at 298.15 K. Their
+own calculated Cp - Cv falls much less towards low temperatures (2% at
+100 K) than T alpha^2 does, so it is not used below 300 K. As Cv is
+above Cp for both sets of curves from 30 to 420 K, the excess is a lower
+bound of the error whatever Cp - Cv is.
+
+**Entropy.** At 298.15 K Konings et al. give 284.8(9) J/(K mol): the
+harmonic entropy of phonondb is 3.3% above it, that of NCrystal 4.4.6
+6.2% (with the estimate of Cp - Cv, the harmonic part of the measured
+entropy is about 282.7, so 4.1% and 7.0%). Table 3 rests below 30 K on
+the high points of Konings et al. (S(30 K) = 1.656 J/(K mol), from the
+points of Nikitov et al. 1.24): this lowers S(298.15 K) by 0.4 J/(K mol),
+within its uncertainty.
+
+**What the new data change.** The proposal rested on points read off
+figures (Nikitov et al. 2024, to 67 K). Tables of two further
+measurements now confirm those points from 40 to 67 K within 1.5%, and
+show that both sets of curves stay too soft up to room temperature: the
+Cv of phonondb is 7 to 11% above Cp from 30 to 100 K and 4.0% from 100 to
+200 K, that of NCrystal 4.4.6 13 to 28% and 6.7%. Earlier only the DSC
+fit of Sato and Taira 2021 was known in this range, with the two sets of
+curves 2 to 3% apart at 129 to 160 K. The difference between them (5 to
+17 points from 30 to 100 K, 2.7 points in entropy at 298.15 K) is far
+beyond the scatter of the measurements there, which agree with each
+other within 1.5%. The proposal (phonondb) is unchanged, and still does
+not agree with the measurements.
 
 ## Validation
 
@@ -228,26 +324,28 @@ of Dobrzycki et al. 2004 (COD 4312142 and 4312143, 293K), and of the
 phonon spectra, and the summary of `results/summary.md`. Al on 24d of COD
 4312142 (Ueq 0.0011(3)) is below the zero-point motion of Al in both
 phonon spectra (0.0018 Aa^2), so it is left out, and with it the Ueq of Al
-of that refinement. The uij of O are given at the image (0.2818, 0.1002,
-0.1989) of the site of the data file nearest to the position of the
-refinements. No entropy plot, as the measured heat capacity stops at 67 K
-and resumes at 298 K. The digitised points of Nikitov et al. 2024 are
-shown because they are the only measurement below room temperature found
-and the proposal rests on them. The comment of the plot says that they
-were read off figures, with their uncertainty.
+of that refinement. The heat capacity plot also shows all points of
+Konings et al. 1998 (5.65 to 419 K) and those of Sato and Taira 2021 (129
+to 573 K, with their standard uncertainty), and an entropy plot (5 to 900
+K) the entropy of Table 3 of Konings et al. 1998. The uij of O are given
+at the image (0.2818, 0.1002, 0.1989) of the site of the data file nearest
+to the position of the refinements. The digitised points of Nikitov et al.
+2024 are still shown: below 27 K the comparison rests on them, as the
+points of Konings et al. scatter there and lie far above them. The
+comment of the plot says that they were read off figures, with their
+uncertainty.
 
 ## Open issues
 
 - VDOS (decision for the maintainer, in `open.json`): the curves of
   phonondb mp-3050 are proposed, but they are also too soft (8 to 16%
-  above the measured heat capacity from 6 to 70 K). The measured values
-  were read off figures (Nikitov et al. 2024): a table of the
-  low-temperature heat capacity of YAG (Konings et al. 1998, not open
-  access) would check them, but is not needed for the decision, as the
-  differences are 9 to 60 points.
-- Sato and Taira 2021 (DSC, 129 to 573 K) and Sato et al. 2025 (160 to
-  500 K) are open access but not yet read: whether they give tables of
-  Cp or thermal expansion, and their uncertainties, is open.
+  above the measured heat capacity from 6 to 70 K, 4.0% from 100 to 200
+  K, entropy at 298.15 K 3.3% high).
+- Below 27 K the two measurements of the heat capacity disagree (Konings
+  et al. 1998 up to 3.4 times above Nikitov et al. 2024). A third
+  measurement below 30 K, or a table of the values of Nikitov et al.,
+  would settle it.
+- No measured bulk modulus of YAG has been read (for Cp - Cv).
 - The file name uses an acronym (FILE_NAMES.md).
 
 ## References
@@ -267,3 +365,10 @@ were read off figures, with their uncertainty.
   https://doi.org/10.1134/S1063771024601559
 - S. Sagi and S. Hayun, J. Chem. Thermodyn. 93, 123 (2016),
   https://doi.org/10.1016/j.jct.2015.09.035
+- R. J. M. Konings, R. R. van der Laan, A. C. G. van Genderen, J. C. van
+  Miltenburg, Thermochim. Acta 313, 201 (1998),
+  https://doi.org/10.1016/S0040-6031(98)00261-5
+- Y. Sato and T. Taira, Opt. Mater. Express 11, 551 (2021),
+  https://doi.org/10.1364/OME.416480
+- Y. Sato, T. Taira, T. Takemasa, Opt. Express 33, 9479 (2025),
+  https://doi.org/10.1364/OE.540655

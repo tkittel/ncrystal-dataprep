@@ -25,8 +25,9 @@ NCMAT v8
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 # calculation of mp-3050 (without Born charges) in phonondb [2], made at its
 # relaxed cell. Their harmonic heat capacity agrees on average with the
-# measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K, 14%
-# at 41K and 9% at 67K (modes below about 20meV too soft).
+# measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K and
+# 14% at 41K [3], and by 4.6% at 100K and 2.9% at 200K [4] (modes below
+# about 20meV too soft).
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -39,6 +40,10 @@ NCMAT v8
 #       aluminum garnets", Acoustical Physics 70 (2024) 259,
 #       https://doi.org/10.1134/S1063771024601559 (values read off its
 #       Figs. 3 and 4)
+#  [4]: Konings, R. J. M., van der Laan, R. R., van Genderen, A. C. G. and van
+#       Miltenburg, J. C., "The heat capacity of Y3Al5O12 from 0 to 900 K",
+#       Thermochimica Acta 313 (1998) 201,
+#       https://doi.org/10.1016/S0040-6031(98)00261-5
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in

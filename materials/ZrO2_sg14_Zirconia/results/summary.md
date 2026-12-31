@@ -5,10 +5,9 @@ the neutron powder refinement of Howard et al. (1988) at room temperature.
 The VDOS curves and the shapes of the anisotropic displacements are those
 of phonondb entry mp-2858 (DFT, PBEsol).
 
-Against the calorimetry of Kelley (1944, 54 to 295K, as evaluated in
-NIST-JANAF) the harmonic heat capacity is 2 to 3% high from 54 to 200K,
-and the entropy at 298.15K is 2.0% high. Curves made with OCLIMAX from the
-2018 version of phonondb are 13% too high at 54K and 7.7% at 100K. No
-measured heat capacity below 54K is among the data used. The mean squared
-displacements at 295K are 28% (Zr) and 15% (O) below the Uiso of Howard et
-al., which can include static disorder.
+Against the adiabatic calorimetry of pure ZrO2 by Tojo et al. (1999, 14
+to 301K) the harmonic heat capacity is 6 to 9% high from 20 to 100K and
+the entropy at 298.15K 3.1% high: the phonons are somewhat too soft. Curves
+made with OCLIMAX from the 2018 version of phonondb are 13 to 36% too high
+from 14 to 100K. The mean squared displacements at 295K are 28% (Zr) and
+15% (O) below the Uiso of Howard et al., which can include static disorder.

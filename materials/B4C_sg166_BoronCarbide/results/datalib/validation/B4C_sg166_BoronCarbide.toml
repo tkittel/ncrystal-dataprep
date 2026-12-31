@@ -1,20 +1,25 @@
 summary = """
 Boron carbide in the ordered B12(CCC) model of B4C (rhombohedral, B12 icosahedra linked by C-C-C chains), with the cell measured by Clark and Hoard (1943) and the positions of the PBEsol relaxation of phonondb (mp-696746). Real boron carbide mostly has B11C icosahedra and C-B-C chains, with disorder, and a range of compositions. The VDOS curves and the shapes of the anisotropic displacements were calculated with Phonopy from the same phonondb entry.
 
-Against NIST-JANAF the harmonic heat capacity is within 3% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 1% of those of the curves up to room temperature and 3% lower at 1000K. The phonons of the Materials Project for the same model and for an ordered B11C(CBC) model agree within 2% in heat capacity from 200 to 298.15K. Natural boron absorbs strongly (614 barn per atom at 1.8Aa). No measured total cross sections were found.
+Against the calorimetry of Kelley (1941) the harmonic heat capacity is 1 to 4% below Cp from 62 to 295K, and the entropy at 298.15K 1.7% low. Against NIST-JANAF the entropy implies phonon energies within 1% of those of the curves up to room temperature and 3% lower at 1000K. The phonons of the Materials Project for the same model and for an ordered B11C(CBC) model agree within 2% in heat capacity from 200 to 298.15K. Natural boron absorbs strongly (614 barn per atom at 1.8Aa). No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of B4C_sg166_BoronCarbide.ncmat against the heat capacity and
-# entropy of NIST-JANAF.
+# Validation of B4C_sg166_BoronCarbide.ncmat against the heat capacity of
+# Kelley 1941 and the heat capacity and entropy of NIST-JANAF.
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table C-008 (B4C, an evaluation of calorimetry). The harmonic Cv of B4C_sg166_BoronCarbide.ncmat is -2.0%, -1.9% and -3.0% from Cp at 100, 200 and 298.15 K. The phonons of the Materials Project for the same structure (mp-696746) and for an ordered model with B11C icosahedra and C-B-C chains (mp-1238815) give Cv within 1.7% of each other and of phonondb from 200 to 298.15 K. From 298.15 K Cp exceeds the harmonic Cv by more than that (by thermal expansion and anharmonicity, 3.0% at 298.15 K), so the plot ends there. No heat capacities of B4C below 100 K are among the data used."
+comment = "Kelley 1941: all measured points (adiabatic calorimetry, 54.5 to 294.3 K, on crystalline B4C with 4% graphite, corrected for it by 10.0% at 54.5 K and 0.97% at 294 K, average error stated as 0.5% apart from that correction), and from 100 K NIST-JANAF table C-008 (B4C, shown as calculated, whose values below 298.15 K come from Kelley 1941). For all three calculations Cv/Cp-1 is 6 to 13 points higher at 54.5 K than at 66.2 K, which points to the lowest points rather than to the curves. The harmonic Cv of B4C_sg166_BoronCarbide.ncmat is +5.6% from Cp on average from 54 to 62 K (where the graphite correction is largest), -3.2% from 62 to 100 K, -2.6% from 100 to 150 K and -1.5% from 200 to 295 K. The Debye models of the file in NCrystal 4.4.6 were +163.1% and +72.9% in the same ranges. The phonons of the Materials Project for the same structure (mp-696746) and for an ordered model with B11C icosahedra and C-B-C chains (mp-1238815) give Cv within 1.7% of each other and of phonondb from 200 to 298.15 K. From 298.15 K Cp exceeds the harmonic Cv by more than that (by thermal expansion and anharmonicity, 3.0% at 298.15 K), so the plot ends there. No heat capacities of B4C below 54 K are among the data used."
 xmin = 5
 xmax = 298.15
+
+[[plot.data]]
+literature = "kelley1941_b4c"
+divide_by = 5
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_c008_b4c"

@@ -24,10 +24,11 @@
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (phonondb and the Materials Project for
 # both models of the structure), entropy and heat capacity against
-# NIST-JANAF, msd, and scattering cross sections of the old and new file.
-# Also a check of the uij orientation with independent structure factors,
-# and the files for ncrystal-datalib: validation plots and the data of
-# NIST-JANAF.
+# NIST-JANAF, heat capacity against the calorimetry of Kelley 1941, msd,
+# and scattering cross sections of the old and new file. Also a check of
+# the uij orientation with independent structure factors, and the files for
+# ncrystal-datalib: validation plots, the data of NIST-JANAF and of Kelley
+# 1941.
 
 import json
 
@@ -37,6 +38,7 @@ from produce import a, c, fn, sites
 
 from ncdataprep import compare, matutils, plots
 
+CAL = 4.184 # J per defined calorie (4.1833 international joules)
 elements = ( 'B', 'C' )
 fractions = { 'B' : 4 / 5, 'C' : 1 / 5 }
 janaf_table = 'C-008'
@@ -45,6 +47,118 @@ models = ( ( 'phonondb', 'phonondb mp-696746 (PBEsol, B12 C-C-C)' ),
              'Materials Project mp-696746 (pheasy, B12 C-C-C)' ),
            ( 'mp-1238815',
              'Materials Project mp-1238815 (pheasy, B11C C-B-C)' ) )
+
+KELLEY = 'Kelley 1941'
+kelley_ranges = ( ( 54, 62 ), ( 62, 100 ), ( 100, 150 ), ( 150, 200 ),
+                  ( 200, 295 ) )
+kelley_at = ( 54.5, 66.2, 80.1, 102.0, 153.5, 204.1, 294.3 )
+OLD = compare.old( 'Debye models of 940K (B) and 770K (C)' )
+NEW = compare.proposed( 'phonondb mp-696746 (PBEsol), new file' )
+MPS = tuple( compare.candidate( lbl ) for _, lbl in models[1:] )
+
+def read_table( name ):
+    # The columns of a CSV file of input/ (after the comments and the line
+    # of column names).
+    lines = [ x for x in ( matutils.subdir( 'input' ) / name )
+              .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    return lines[0].split( ',' ), [ x.split( ',' ) for x in lines[1:] ]
+
+def kelley():
+    # T (K) and Cp (J/(K mol B4C)) of Table I of Kelley 1941, and S(298.16
+    # K) with its uncertainty, from Table II.
+    _, rows = read_table( 'kelley1941_b4c.csv' )
+    T, cp = np.array( rows, dtype = float ).T
+    _, rows = read_table( 'kelley1941_table2.csv' )
+    s, ds = rows[-1][1:]
+    return T, CAL * cp, CAL * float( s ), CAL * float( ds )
+
+def cv_s( T ):
+    # {label: (Cv, S)} per mol of atoms at temperatures T, of the old file,
+    # the new file and the two calculations of the Materials Project.
+    old, new = files()[0][1], files()[1][1]
+    out = { OLD : ( compare.cv_file( old, T ), compare.entropy_file( old, T ) ),
+            NEW : ( compare.cv_file( new, T ),
+                    compare.entropy_file( new, T ) ) }
+    for ( key, _ ), lbl in zip( models[1:], MPS, strict = True ):
+        E, g = read_curves( key )
+        out[lbl] = ( np.array( [ sum( fractions[e] * compare.cv( E, g[e], t )
+                                      for e in elements ) for t in T ] ),
+                     entropy_of( E, g, T ) )
+    return out
+
+def kelley_numbers():
+    # Per label: Cv/Cp-1 at the rows of kelley_at, the mean Cv/Cp-1 per
+    # range of kelley_ranges, S(298.15 K)/S(Kelley)-1, the Debye temperature
+    # at 0 K (None where the curves are smoothed) and from Cv at the first
+    # row. Also the measured Debye temperature from Cp at the first row.
+    T, cp, s0, _ = kelley()
+    d = cv_s( T )
+    s = cv_s( [ 298.15 ] )
+    i = [ list( T ).index( t ) for t in kelley_at ]
+    m = compare.in_ranges( T, kelley_ranges, closed = True )
+    out = {}
+    for lbl, ( cvs, _ ) in d.items():
+        r = cvs / ( cp / 5 ) - 1
+        th0 = None
+        if lbl in ( OLD, NEW ):
+            f = files()[0 if lbl == OLD else 1][1]
+            th0 = compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] )
+        out[lbl] = { 'at' : r[i], 'ranges' : [ np.mean( r[k] ) for k in m ],
+                     's' : 5 * s[lbl][1][0] / s0 - 1, 'theta0' : th0,
+                     'theta' : compare.debye_from_cv( T[:1], cvs[:1] )[0] }
+    return out, compare.debye_from_cv( T[:1], cp[:1] / 5 )[0], [
+        int( k.sum() ) for k in m ]
+
+def plot_kelley( plt ):
+    # Cv of the curves against the Cp of Kelley 1941 (per mol of atoms,
+    # below 120 K), and Cv/Cp-1 at all measured points.
+    T, cp, _, _ = kelley()
+    Tc = np.linspace( 5, 120, 200 )
+    curves, pts = cv_s( Tc ), cv_s( T )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.0 ),
+                             layout = 'constrained' )
+    labels = [ OLD, NEW, *MPS ]
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        axs[0].plot( Tc, curves[lbl][0], label = f'Cv, {lbl}', **st )
+        if lbl != OLD:
+            axs[1].plot( T, 100 * ( pts[lbl][0] / ( cp / 5 ) - 1 ),
+                         marker = 'o', ms = 2.5, label = lbl, **st )
+    meas = compare.measured( f'{KELLEY} (adiabatic calorimetry, corrected'
+                             ' for 4% graphite)' )
+    lo = T <= 120
+    axs[0].plot( T[lo], cp[lo] / 5, 'o', ms = 3, label = f'Cp, {meas}',
+                 **compare.style( meas ) )
+    axs[0].set_xlim( 0, 120 )
+    axs[0].set_ylim( 0, 1.5 )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlim( 50, 300 )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]\n(old file: off scale)' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'kelley.svg' )
+
+def print_kelley():
+    # Tables for the README.
+    d, th, n = kelley_numbers()
+    labels = list( d )
+    print( '| T [K] | ' + ' | '.join( labels ) + ' |' )
+    for j, t in enumerate( kelley_at ):
+        print( f'| {t:g} | ' + ' | '.join( spct( d[k]['at'][j] )
+                                         for k in labels ) + ' |' )
+    print( '| Range [K] | points | ' + ' | '.join( labels ) + ' |' )
+    for j, ( t1, t2 ) in enumerate( kelley_ranges ):
+        print( f'| {t1}-{t2} | {n[j]} | ' + ' | '.join(
+            spct( d[k]['ranges'][j] ) for k in labels ) + ' |' )
+    _, _, s0, ds = kelley()
+    print( f'{KELLEY}: S(298.16 K) {s0:.2f}({100 * ds:.0f}) J/(K mol B4C),'
+           f' Debye temperature from Cp at 54.5 K {th:.0f} K' )
+    for k in labels:
+        t0 = d[k]['theta0']
+        print( f'{k}: S(298.15 K) {spct( d[k]["s"] )}, Debye temperature'
+               f' from Cv at 54.5 K {d[k]["theta"]:.0f} K, at 0 K '
+               + ( f'{t0:.0f} K' if t0 else 'not resolved (smoothed DOS)' ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -295,18 +409,34 @@ def validation():
     xmax = next( t for t, x, d in zip( T, c, spread, strict = True )
                  if -x > d and t > 200 )
     m = msd_at( matutils.subdir( 'results' ) / fn, 293 )
+    d, _, _ = kelley_numbers()
+    r = d[NEW]['ranges']
+    rise = sorted( 100 * ( d[k]['at'][0] - d[k]['at'][1] )
+                   for k in ( NEW, *MPS ) )[::2]
     cp_comment = (
-        'NIST-JANAF table C-008 (B4C, an evaluation of calorimetry). The'
-        f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
-        f' {spct( c[at[200]] )} and {spct( c[at[298.15]] )} from Cp at 100,'
-        ' 200 and 298.15 K. The phonons of the Materials Project for the'
-        ' same structure (mp-696746) and for an ordered model with B11C'
-        ' icosahedra and C-B-C chains (mp-1238815) give Cv within'
+        f'{KELLEY}: all measured points (adiabatic calorimetry, 54.5 to 294.3'
+        ' K, on crystalline B4C with 4% graphite, corrected for it by 10.0%'
+        ' at 54.5 K and 0.97% at 294 K, average error stated as 0.5% apart'
+        ' from that correction), and from 100 K NIST-JANAF table C-008'
+        ' (B4C, shown as calculated, whose values below 298.15 K come from'
+        ' Kelley 1941). For all three calculations Cv/Cp-1 is'
+        f' {rise[0]:.0f} to {rise[1]:.0f} points higher at 54.5 K than at'
+        ' 66.2 K, which points to the lowest points rather than to the'
+        ' curves. The'
+        f' harmonic Cv of {fn} is {spct( r[0] )} from Cp on average from 54'
+        f' to 62 K (where the graphite correction is largest),'
+        f' {spct( r[1] )} from 62 to 100 K, {spct( r[2] )} from 100 to 150'
+        f' K and {spct( r[4] )} from 200 to 295 K. The Debye models of the'
+        f' file in NCrystal 4.4.6 were {spct( d[OLD]["ranges"][1] )} and'
+        f' {spct( d[OLD]["ranges"][4] )} in the same ranges. The phonons'
+        ' of the Materials Project for the same structure (mp-696746) and'
+        ' for an ordered model with B11C icosahedra and C-B-C chains'
+        ' (mp-1238815) give Cv within'
         f' {pct( max( spread[at[200]:at[xmax] + 1] ) )} of each other and'
         f' of phonondb from 200 to {xmax:g} K. From {xmax:g} K Cp exceeds'
         ' the harmonic Cv by more than that (by thermal expansion and'
         f' anharmonicity, {pct( c[at[xmax]] )} at {xmax:g} K), so the plot'
-        ' ends there. No heat capacities of B4C below 100 K are among the'
+        ' ends there. No heat capacities of B4C below 54 K are among the'
         ' data used.' )
     s_comment = (
         'NIST-JANAF table C-008 (B4C). The entropy implies phonon energies'
@@ -319,8 +449,8 @@ def validation():
         ' B12.88C1.99, with partly occupied chain sites) include static'
         ' disorder and are not shown.' )
     return f'''\
-# Validation of {fn} against the heat capacity and
-# entropy of NIST-JANAF.
+# Validation of {fn} against the heat capacity of
+# Kelley 1941 and the heat capacity and entropy of NIST-JANAF.
 
 [[plot]]
 kind = "heat_capacity"
@@ -329,6 +459,11 @@ cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
 xmax = {xmax:g}
+
+[[plot.data]]
+literature = "kelley1941_b4c"
+divide_by = 5
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_c008_b4c"
@@ -356,10 +491,29 @@ no_data_reason = {q( 'No measured phonon spectrum of boron carbide is among'
                      ' the data used.' )}
 '''
 
+def export_kelley():
+    T, cp, _, _ = kelley()
+    ref = { 'authors' : [ 'K.K.Kelley' ], 'title' : 'The specific heats at'
+            ' low temperatures of crystalline boric oxide, boron carbide and'
+            ' silicon carbide', 'publication' : 'Journal of the American'
+            ' Chemical Society 63 (1941) 1137-1139', 'year' : 1941,
+            'doi' : '10.1021/ja01849a072' }
+    compare.export_literature(
+        'kelley1941_b4c', ref, 'Heat capacity Cp of crystalline B4C per mol'
+        ' of B4C, adiabatic calorimetry on granular crystalline B4C of the'
+        ' Norton Company (96% B4C, 4% free and included graphite), corrected'
+        ' for the graphite (by 10.0% at 54.5 K and 0.97% at 294 K), average'
+        ' error stated as not above 0.5% apart from that correction. All'
+        f' measured points ({T[0]:g} to {T[-1]:g} K, Table I of the'
+        ' publication), converted from defined calories (4.1833'
+        ' international joules) with 1 cal = 4.184 J.', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : np.round( cp, 4 ) } ] )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and the data of
-    # NIST-JANAF.
+    # NIST-JANAF and of Kelley 1941.
     compare.export_validation( fn, validation() )
+    export_kelley()
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
              ' Thermochemical Tables, Fourth Edition, table C-008 (boron'
              ' carbide)', 'publication' : 'Journal of Physical and Chemical'
@@ -406,6 +560,8 @@ def main():
     plot_vdos( plt )
     plot_thermo( plt )
     plot_cv()
+    plot_kelley( plt )
+    print_kelley()
     plot_msd( plt )
     plot_xs( plt )
     datalib()

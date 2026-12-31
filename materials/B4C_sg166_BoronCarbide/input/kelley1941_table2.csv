@@ -1,0 +1,8 @@
+# Kelley, J. Am. Chem. Soc. 63 (1941) 1137, Table II (p. 1139), the B4C
+# column: entropy at 298.16 K in defined calories per K and gram formula
+# mass, below 53.1 K extrapolated with a T^3 law, from 53.1 K by graphical
+# integration of the measurements.
+part,S_cal_per_K_mol,uncertainty
+0-53.1 K extrapolated,0.047,
+53.1-298.16 K graphical,6.427,
+S(298.16 K),6.47,0.07

@@ -17,15 +17,15 @@
   address, tool name and OCLIMAX authors fixed, note that the VDOS curves
   are too soft at low energies.
 - **VDOS of phonondb mp-2858 proposed**
-  (`output/ZrO2_sg14_Zirconia.ncmat`): against the heat capacity
-  measured by Kelley 1944 (54.3 to 295K, as evaluated in NIST-JANAF), the
-  harmonic Cv of the curves of NCrystal 4.4.6 is 13.0% and 9.1% above
-  the Cp of Kelley's fit at 54.3 and 80K and 7.7% above that of
-  NIST-JANAF at 100K, that of phonondb 2.3%, 2.6% and 2.9%.
-  The entropy gained from 54.3 to 298.15K (the measured part) is 4.9% and
-  2.2% above that of NIST-JANAF (uncertainty about 0.7%). `results/`
-  keeps the curves of NCrystal 4.4.6, with a header note that they are
-  too soft at low energies, until the maintainer decides.
+  (`output/ZrO2_sg14_Zirconia.ncmat`): against the adiabatic calorimetry
+  of pure monoclinic ZrO2 of Tojo et al. 1999 (14.3 to 300.9K), the
+  harmonic Cv of the curves of NCrystal 4.4.6 is 36%, 23% and 13% above
+  the measured Cp on average from 20 to 30, 30 to 60 and 60 to 100K, that
+  of phonondb 8.5%, 7.8% and 5.7% (standard deviation of the measurements
+  0.3% at 50K). Entropy at 298.15K: +6.5% and +3.1%. Neither agrees within
+  the uncertainties, phonondb is far closer. `results/` keeps the curves of
+  NCrystal 4.4.6, with a header note that they are too soft at low
+  energies, until the maintainer decides.
 - **For the maintainer**: the VDOS curves (see Dynamics).
 
 ## Review of the existing file
@@ -85,14 +85,22 @@ temperature of 1367K). The header of the proposed file says "about
   fitted by Kelley, D(345/T) + E(513/T) + E(861/T), and gives an
   uncertainty of 0.33 J/(K mol) for S(298.15K), none for Cp. Above 298K:
   the enthalpy measurements of Coughlin and King 1950.
-- Kelley 1944 (not held, not open): the only measured heat capacity
-  below 298K among the data used, through NIST-JANAF (Cp at 100 and
-  200K) and the fit it quotes.
-- Low temperature heat capacities not held (all paywalled, none in the
-  ThermoML archive of NIST TRC, searched by DOI): Nevitt et al. 1990
-  (2.75 to 350K), Shirakami et al. 1995 and Tojo et al. 1999 (low
-  temperature adiabatic calorimetry). The ThermoML archive has only the high
-  temperature calorimetry of Moriya and Navrotsky 2006 (from 970K).
+- T. Tojo, T. Atake, T. Mori, H. Yamamura, J. Chem. Thermodyn. 31
+  (1999) 831: adiabatic calorimetry of pure monoclinic ZrO2 (powder from
+  ZrOCl2.8H2O, calcined at 1770K, mass fractions of SiO2, Fe2O3, Na2O and
+  Al2O3 below 1e-4, 38.318 g), 149 measured points from 14.286 to
+  300.88K on ITS-90 (Table 1), standard deviation within 0.3% at 50K and
+  0.1% above 100K (p. 833), and smoothed functions from 15K (Table 3,
+  below 13K a graphical extrapolation). Both tables transcribed into
+  `input/` (`scripts/fetch.py`).
+- Kelley 1944 (not held, not open): through NIST-JANAF (Cp at 100 and
+  200K) and the fit it quotes. Tojo et al. compare with it in their Fig.
+  3 (figure only).
+- Low temperature heat capacities not held: Nevitt et al. 1990 (2.75 to
+  350K, below 30K in a figure only and from a 2 g sample, as Tojo et al.
+  note) and Shirakami et al. 1995. The ThermoML archive of NIST TRC has
+  only the high temperature calorimetry of Moriya and Navrotsky 2006
+  (from 970K).
 - Inelastic neutron scattering: Li et al. 2015 measured the phonon DOS
   of monoclinic ZrO2 from 300 to 1373K (open access), only in figures.
   Not used.
@@ -150,64 +158,78 @@ imaginary modes, proposed) and the total DOS of the Materials Project:
 
 ### Heat capacity and entropy
 
-The only measured heat capacity below 298K among the data used is the
-adiabatic calorimetry of Kelley 1944 (54.3 to 295K), through NIST-JANAF
-O-052: its Cp at 100 and 200K, its entropy (from 54.3K measured, below
-extrapolated with Kelley's fit, 2.30 J/(K mol) at 54.3K), and the Debye
-and Einstein functions fitted by Kelley, D(345/T) + E(513/T) + E(861/T)
-per mol of ZrO2, quoted in its text. The fit is within 0.1% of the Cp of
-NIST-JANAF at 100 and 200K and 0.4% below it at 298.15K, so it stands for
-the measurements from 54.3 to 100K (how closely it follows the single
-measured points is not known: the paper is not held). NIST-JANAF gives
-0.33 J/(K mol) (0.7%) as the uncertainty of S(298.15K), none for Cp.
-HfO2, the usual impurity of zirconia, has a larger Cp at low temperatures
-(Zhou et al. 2011: 7.7 J/(K mol) at 50K, against 5.0 from Kelley's fit
-for ZrO2), so an Hf content of Kelley's sample would raise his Cp, not
-lower it. The harmonic Cv of the curves against the fit (lines) and
-NIST-JANAF (points), and the harmonic entropy against NIST-JANAF (points:
-S(T), squares: S(T) - S(54.3K), the measured part), per mol of atoms:
+Tojo et al. 1999 measured Cp of pure monoclinic ZrO2 by adiabatic
+calorimetry from 14.3 to 300.9K (149 points, Table 1), with a standard
+deviation within 0.3% at 50K and 0.1% above 100K (none stated below 50K),
+and give smoothed values from 15K (Table 3, S(298.15K) = 49.79 J/(K mol)).
+The harmonic Cv of the curves against the measured Cp (dashed: the fit of
+Kelley 1944 quoted by NIST-JANAF against the same points), and the
+harmonic entropy against the smoothed one, per mol of atoms:
 
-![Kelley 1944](results/plots/kelley.svg)
+![Tojo et al. 1999](results/plots/tojo.svg)
 
-| T [K] | Cv/Cp-1 against the fit, NCrystal 4.4.6 | phonondb | MP |
-| --- | --- | --- | --- |
-| 54.3 | +13.0% | +2.3% | +3.0% |
-| 60 | +11.9% | +2.4% | +2.9% |
-| 70 | +10.2% | +2.5% | +2.8% |
-| 80 | +9.1% | +2.6% | +2.8% |
-| 100 | +7.5% | +2.8% | +2.8% |
-| 150 | +5.3% | +2.7% | +2.7% |
-| 200 | +3.7% | +2.1% | +2.0% |
-| 250 | +2.6% | +1.5% | +1.4% |
-| 295 | +1.9% | +1.1% | +1.0% |
+Against the smoothed values (Table 3):
 
-Against NIST-JANAF (NCrystal 4.4.6, phonondb, MP):
+| T [K] | Cv/Cp-1, NCrystal 4.4.6 | phonondb | MP | S/S-1, NCrystal 4.4.6 | phonondb | MP |
+| --- | --- | --- | --- | --- | --- | --- |
+| 15 | +27.4% | -6.6% | +0.7% | | | |
+| 20 | +39.2% | +6.7% | +13.8% | +27.5% | -6.1% | -0.5% |
+| 30 | +31.8% | +8.9% | +12.5% | +33.2% | +4.5% | +9.7% |
+| 50 | +19.8% | +7.3% | +8.3% | +25.9% | +7.3% | +9.7% |
+| 100 | +9.7% | +4.8% | +4.9% | +15.5% | +6.1% | +6.7% |
+| 200 | +4.0% | +2.3% | +2.3% | +9.0% | +4.2% | +4.4% |
+| 298.15 | +1.5% | +0.7% | +0.7% | +6.5% | +3.1% | +3.2% |
 
-| T [K] | Cv/Cp-1 | S/S-1 | (S-S(54.3K))/(S-S(54.3K))-1 |
-| --- | --- | --- | --- |
-| 100 | +7.7%, +2.9%, +3.0% | +10.1%, +1.1%, +1.8% | +9.2%, +2.4%, +2.6% |
-| 200 | +3.8%, +2.2%, +2.1% | +6.9%, +2.2%, +2.4% | +6.4%, +2.6%, +2.7% |
-| 298.15 | +1.4%, +0.6%, +0.6% | +5.3%, +2.0%, +2.1% | +4.9%, +2.2%, +2.2% |
+The entropy at 15K is left out (Tojo et al. extrapolate below 13K). The
+mean Cv/Cp-1 over the measured points:
 
-The curves of NCrystal 4.4.6 are too soft at low energies: from 54 to
-100K their Cv is 7.5 to 13% above the measured Cp, and the excess grows
-towards the lowest temperatures measured, as for the curves made the same
-way for HfO2 (14 to 27% above the Cp of Zhou et al. 2011 from 5 to 60K,
-see HfO2_sg14_HafniumOxide). Since a harmonic Cv can not exceed Cp, these
-excesses are lower bounds of the error. For the curves to be right, the
-true Cp would have to be 7.5 to 13% above Kelley's from 54 to 100K, and
-the true entropy gained from 54.3 to 298.15K, which follows from the
-measured Cp alone, 4.9% above, seven times the uncertainty that
-NIST-JANAF gives. phonondb is 2 to 3% above the
-measured Cp from 54 to 200K and 2.2% above the measured entropy gain,
-still beyond that uncertainty: slightly too soft, like phonondb for HfO2
-(3% above the Cp of Zhou et al. from 20 to 60K). The Materials Project
-DOS is close to phonondb (Cv 0.7% higher at 54.3K). No Cp - Cv correction is
-applied: the recommended expansion of Touloukian et al. 1977 (Table 95R,
-p. 451) starts at 293K, and no measured bulk modulus of monoclinic ZrO2 is
-among the sources read, so Cp - Cv is not estimated.
-From 500K on both Cv are below Cp by more than they differ
-(thermal expansion and anharmonicity):
+| Range [K] | points | NCrystal 4.4.6 | phonondb | MP |
+| --- | --- | --- | --- | --- |
+| 14-20 | 5 | +31.4% | -2.3% | +5.0% |
+| 20-30 | 8 | +36.0% | +8.5% | +13.7% |
+| 30-60 | 16 | +22.9% | +7.8% | +9.4% |
+| 60-100 | 22 | +12.6% | +5.7% | +5.9% |
+| 100-200 | 50 | +6.2% | +3.4% | +3.4% |
+| 200-301 | 48 | +2.6% | +1.4% | +1.4% |
+
+Debye temperature from Cp at the lowest point (14.286K): measured 553K,
+NCrystal 4.4.6 514K, phonondb 571K, MP 557K. At 0K (Cv/T^3 at 1K, E^2
+below the grids): NCrystal 4.4.6 520K, phonondb 587K (the MP DOS does not
+resolve the E^2 limit). Tojo et al. give no T^3 coefficient (their Debye
+temperatures are in their Fig. 2 only).
+
+The curves of NCrystal 4.4.6 are far too soft at low energies: from 14 to
+60K their Cv is 23 to 36% above the measured Cp, and still 13% from 60 to
+100K, while the standard deviation of the measurements is 0.3% at 50K.
+Since a harmonic Cv can not exceed Cp, these excesses are lower bounds of
+the error. phonondb is also too soft from 20 to 200K (Cv 3 to 9% above
+Cp), but its acoustic limit is slightly too stiff: below 20K its Cv falls
+below the measured Cp (-2.3% from 14 to 20K, Debye temperature 571K at
+14.3K against 553K). The Materials Project DOS is close to phonondb above
+60K and softer below (+14% from 20 to 30K). No Cp - Cv correction is
+applied: it is negligible below about 100K, and above, Cv is above the
+measured Cp for all curves up to 300K, so the excess is a lower bound of
+the error whatever Cp - Cv is. The recommended expansion of Touloukian et
+al. 1977 (Table 95R, p. 451) starts at 293K, and no measured bulk modulus
+of monoclinic ZrO2 is among the sources read.
+
+**What Tojo et al. change.** Before, the only measured heat capacity
+below 298K was that of Kelley 1944 from 54.3K, through NIST-JANAF O-052
+and the fit it quotes, against which phonondb seemed 2 to 3% too soft and
+the curves of NCrystal 4.4.6 7.5 to 13%. Kelley's fit is 4.6%, 2.0% and
+0.3% above the Cp of Tojo et al. at 54.3, 100 and 200K (NIST-JANAF: +1.9%
+at 100K, +0.2% at 200K), and NIST-JANAF gives S(298.15K) = 50.36 J/(K
+mol), 1.1% above Tojo et al. (who quote 50.33(33) from Kelley, extrapolated
+below 52K). So both sets of curves are softer against the measurements
+than Kelley's data showed, by 2 to 5 points from 54 to 100K, and below
+54K, newly measured, the curves of NCrystal 4.4.6 are worst (36% from 20
+to 30K), as for the curves made the same way for HfO2 (see
+HfO2_sg14_HafniumOxide). The ranking and the proposal do not change.
+
+At higher temperatures, against NIST-JANAF (lower panel: the change of
+all phonon energies which would match the measured entropy, positive when
+the curves are too soft). From 500K on both Cv are below Cp by more than
+they differ (thermal expansion and anharmonicity):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -228,19 +250,17 @@ that the heat capacity shows to be too soft.
 
 ### Choice
 
-phonondb mp-2858 is proposed (`output/ZrO2_sg14_Zirconia.ncmat`): its
-heat capacity from 54 to 295K and its entropy agree with Kelley 1944
-within about 3%, while the curves of NCrystal 4.4.6 are 7.5 to 13% above
-the measured Cp from 54 to 100K. Neither agrees with the measurements
-within the uncertainty that NIST-JANAF gives for the entropy. No measured
-Cp below 54K is among the data used, where the curves of NCrystal 4.4.6
-are probably worst (as for HfO2). With phonondb the msd at 293K are 10%
-smaller, and the total cross section at 293.15K changes by +0.04% (1 to 2
-Aa), -0.5% (4 to 6 Aa) and -2.2% (8 to 12 Aa) for the polycrystal, and
-by -11%, -3.4% and -2.3% without Bragg scattering.
-`results/ZrO2_sg14_Zirconia.ncmat` keeps the curves of
-NCrystal 4.4.6, with a header note that they are too soft, until the
-maintainer decides.
+phonondb mp-2858 is proposed (`output/ZrO2_sg14_Zirconia.ncmat`): against
+the calorimetry of Tojo et al. 1999 its Cv is 6 to 9% above the measured
+Cp from 20 to 100K and its entropy 3.1% above at 298.15K, while the curves
+of NCrystal 4.4.6 are 13 to 36% and 6.5% above. Neither agrees with the
+measurements within their uncertainties (0.1 to 0.3%). With phonondb the
+msd at 293K are 10% smaller, and the total cross section at 293.15K
+changes by +0.04% (1 to 2 Aa), -0.5% (4 to 6 Aa) and -2.2% (8 to 12 Aa)
+for the polycrystal, and by -11%, -3.4% and -2.3% without Bragg
+scattering. `results/ZrO2_sg14_Zirconia.ncmat` keeps the curves of
+NCrystal 4.4.6, with a header note that they are too soft (citing Tojo et
+al.), until the maintainer decides.
 
 ## Validation
 
@@ -252,25 +272,22 @@ No usable measured cross sections (see Sources). The file of NCrystal
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed data file as final: plots of the
-heat capacity (50 to 500K, where Cp exceeds the Cv of both curve sets by
-more than they differ) against NIST-JANAF O-052 and the fit of Kelley
-1944 (54.3 to 295K, both shown as calculated), of the entropy (50 to
-1400K, the monoclinic phase) against NIST-JANAF, of the msd of Zr and O
+heat capacity (10 to 500K, where Cp exceeds the Cv of both curve sets by
+more than they differ) against the measured points of Tojo et al. 1999
+(14.3 to 300.9K) and NIST-JANAF O-052 (shown as calculated), of the
+entropy (10 to 1400K, the monoclinic phase) against the smoothed entropy
+of Tojo et al. (15 to 300K) and NIST-JANAF, of the msd of Zr and O
 against the Uiso of Howard et al. 1988 (COD 9016714, 295K, O the mean of
 O1 and O2, no uncertainties), and of the phonon spectra, and the summary
-of `results/summary.md`. Not shown: measured Cp below 54K and phonon
-spectra (none among the data used), the other refinements of Uiso
-(scattered, see Dynamics).
+of `results/summary.md`. The fit of Kelley 1944 is no longer shown: the
+measurements of Tojo et al. cover its range. Not shown: measured Cp below
+14K and phonon spectra (none among the data used), the other refinements
+of Uiso (scattered, see Dynamics).
 
 ## Open issues
 
 - VDOS curves of NCrystal 4.4.6 or of phonondb mp-2858 (proposed): for
   the maintainer.
-- No measured Cp below 54K is held, where the curves differ most. Nevitt
-  et al. 1990 (2.75 to 350K) or Tojo et al. 1999 would test both there,
-  and give an independent check of Kelley 1944, whose own uncertainty and
-  measured points are not held either. Not requested: the choice of the
-  curves does not depend on them.
 - The phonon DOS measured by Li et al. 2015 (inelastic neutron
   scattering, 300K up) is only shown in figures and is not used.
 - At 77K and 20K NCrystal warns that the uij shape of O (O1:
@@ -306,7 +323,7 @@ spectra (none among the data used), the other refinements of Uiso
   Acta 267, 415 (1995), https://doi.org/10.1016/0040-6031(95)02499-9,
   not held.
 - T. Tojo, T. Atake, T. Mori, H. Yamamura, J. Chem. Thermodyn. 31, 831
-  (1999), https://doi.org/10.1006/jcht.1998.0481, not held.
+  (1999), https://doi.org/10.1006/jcht.1998.0481
 - Y. Moriya, A. Navrotsky, J. Chem. Thermodyn. 38, 211 (2006),
   https://doi.org/10.1016/j.jct.2005.05.002
 - W. Zhou, Q. Shi, B. F. Woodfield, A. Navrotsky, J. Chem. Thermodyn. 43,
