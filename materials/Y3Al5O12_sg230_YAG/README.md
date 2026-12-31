@@ -23,14 +23,15 @@ D. Klimm, S. Ganschow, A. Pajaczkowska, L. Lipinska, J. Alloys Compd. 436
 (2007) 204, https://doi.org/10.1016/j.jallcom.2006.07.001
 (arXiv:0804.2545), citing Bondar et al. (1984) and Mah and Petry, J. Am.
 Ceram. Soc. 75 (1992) 2006,
-https://doi.org/10.1111/j.1151-2916.1992.tb07236.x. The review's
-2213-2243K agrees.
+https://doi.org/10.1111/j.1151-2916.1992.tb07236.x. The 2213-2243K of
+the triage agrees.
 
-The review also found the msd of the file 1.15-1.3 times the displacements
-of Dobrzycki et al. 2004 (COD 4312142). This holds for Y and O, but the
-two room temperature refinements of pure YAG in that paper (COD 4312142
-and 4312143) differ by 30-60%, and the file lies between them (see
-Dynamics). Not a reason to change the VDOS.
+The triage also found the msd of the file 1.15-1.3 times the
+displacements of Dobrzycki et al. 2004 (COD 4312142). This holds for Y
+and O, but the two room temperature refinements of pure YAG in that paper
+(COD 4312142 and 4312143) differ by 33 to 41% in Ueq (Y, Al on 16a and
+O), and the file lies between them for Y and at the larger one for O
+(see Dynamics). Not a reason to change the VDOS.
 
 Nakatsuka et al. 1999 (COD 2003066): the x=0 member of the Y3Al(5-x)Ga(x)O12
 series, a=12.0062(5) Aa at 296K, single crystal X-ray. Density 4.5565
@@ -50,9 +51,9 @@ g/cm3.
 ## Structure
 
 Garnet (Ia-3d), Y 24c (1/8,0,1/4), Al 16a (0,0,0), Al 24d (3/8,0,1/4), O
-96h (-.0318,.0511,.1498), written as (.9682,.0511,.1498). Bragg cross sections of the structures compared
-(the CIF files with their own uij shapes, where given, and the dynamics of
-the new file):
+96h (-.0318,.0511,.1498), written as (.9682,.0511,.1498). Bragg cross
+sections of the structures compared (the CIF files with their own uij
+shapes, where given, and the dynamics of the new file):
 
 | Entry | a [Aa] | Mean difference to COD 2003066 |
 | --- | --- | --- |
@@ -89,15 +90,16 @@ effect on Bragg scattering is small (0.1%):
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
-NCrystal (d>0.8 Aa, 2951 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 4e-13. Negating the off-diagonal uij of O
-gives deviations of 0.7.
+NCrystal (d>0.8 Aa, 2801 hkl) with an independent sum over all atoms with
+transformed uij: they agree to 8e-14. Negating the off-diagonal uij of O
+gives deviations of 0.46.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree in shape with those of the current phonondb entry, but the file is
-softer, mostly from weight below 15 meV (its grid starts at 10.5 meV):
+agree in shape with those of the phonondb entry retrieved 2026-12-13, but
+the file is softer, mostly from weight below 15 meV (its grid starts at
+10.5 meV):
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
 | --- | --- | --- | --- | --- | --- |
@@ -105,7 +107,7 @@ softer, mostly from weight below 15 meV (its grid starts at 10.5 meV):
 | Al | 0.00367 | 0.00343 | 0.00335 Aa^2 | 54.34 | 55.12 meV |
 | O | 0.00483 | 0.00455 | 0.00447 Aa^2 | 58.00 | 58.64 meV |
 
-The phonopy column uses a 9^3 mesh and is 1.6 to 2.1% low: converged it is
+The phonopy column uses a 9^3 mesh and is 1.6 to 2.4% low: converged it is
 0.00363 (Y), 0.00343 (Al) and 0.00454 (O) Aa^2, so the file is 15%, 7%
 and 6% above.
 

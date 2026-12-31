@@ -1,7 +1,7 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Y2O3: the VDOS of Bose et al. 2011 is kept, but phonondb is 9% softer for Y and gives S(298) 99.09 J/(K mol), against 95.95 from the file. The 99.08 of the NBS tables (Wagman et al. 1982, now checked) favours phonondb. Maslen et al. 1996 Ueq: Y favours the file (+19% against +30%), O phonondb (+18% against +10%). Switch?",
-  "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?"
+  "Y2O3_sg206_Yttrium_Oxide: the VDOS curves of the file (digitised from the first-principles curves of Bose et al. 2011) are kept. Those of phonondb (PBEsol, mp-2652) are 9% softer for Y (mean energy 24.47 against 26.85 meV) and give S(298.15K) 99.09 J/(K mol), against 95.95 from the file and 99.08 of the NBS tables (Wagman et al. 1982, an evaluation that does not give its sources). The X-ray Ueq of Maslen et al. 1996 at 293K are 0.00282 (Y) and 0.00483 Aa^2 (O): the file gives msd 19% and 18% above them, phonondb 30% and 10% above. No measured heat capacity of Y2O3 below 300K was found. Keep the curves of the file, or switch to those of phonondb?",
+  "Y2O3_sg206_Yttrium_Oxide: the uij shapes are those of phonondb (PBEsol, mp-2652). The uij that Maslen et al. 1996 refined at 293K (synchrotron X-ray, single crystal) have the same signs, with 8b more elongated along [111] (U12/U11 0.18, phonondb 0.13) and U23/U11 of 24d -0.10 (phonondb -0.05). Used instead, they change Bragg cross sections by 0.02% on average. Keep the shapes of phonondb?"
  ]
 }

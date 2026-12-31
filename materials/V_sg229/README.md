@@ -46,8 +46,9 @@ to the spectrum of Page 1967). Phonon energies 12% higher (all scaled, as
 the entropy at 298K implies with gamma T removed) would lower the msd at
 293K by 19%, and change the total cross section by less than 0.15% from
 0.5 to 12 Aa (-0.07% at 4 Aa, -0.14% at 12 Aa), since vanadium scatters
-almost only incoherently and elastically. So the VDOS is kept, as the
-brief asks, and the inconsistency is stated in the header with numbers.
+almost only incoherently and elastically. So the VDOS is kept (decided
+with the maintainer), and the inconsistency is stated in the header with
+numbers.
 
 Other checks: cell 3.024 Aa as COD 9008557 (Wyckoff 1963, = AMCSD
 0011235) and COD 9012770 (James and Straumanis 1960, 3.0241 at 298.15K).

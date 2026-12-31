@@ -25,8 +25,8 @@ validation page (`results/datalib/`) is written for that candidate.
   made at a cell 3.8% larger in volume than measured at 293K. Even so the
   curves give msd at 293K of 0.0373 (U) and 0.0577 Aa^2 (F), +6% and +7%
   from the Ueq of Levy 1976, and a harmonic entropy 1.3% above the
-  measured one at 298.16K (Brickwedde et al. 1948). The current phonondb
-  entry (same method, processed with phonopy here) is worse: msd +51% and
+  measured one at 298.16K (Brickwedde et al. 1948). The phonondb entry
+  retrieved 2026-12-29 (same method, processed with phonopy here) is worse: msd +51% and
   +41%, entropy +5.1%. No published force constants or measured phonon
   spectra of UF6 were found. So the curves of the file are kept.
 - **Low temperatures**: no candidate fits. The crystal contracts by 7% in
@@ -78,7 +78,7 @@ At 293.15K, all with the dynamics of the file:
 - COD 1008211 (77K) and mp-2275 differ by the cell: V 430.7 and 426.4
   Aa^3, 7% and 8% below 293K. Taylor and Wilson give 454.2 Aa^3 at 193K.
   The phonondb calculation was made at 479.69 Aa^3 (+3.8% on 293K), a
-  PBEsol relaxation which differs from the current one of the Materials
+  PBEsol relaxation which differs from that of mp-2275 in the Materials
   Project.
 - Header: "this phase exists from 0 to 329.6K" is right (sublimation at
   1 atm, 56.5 C), the triple point is at 337.2K and 1.5 atm (Brickwedde
@@ -136,8 +136,8 @@ At 293.15K, all with the dynamics of the file:
   (Shimanouchi), fetched by `scripts/fetch.py`: nu1 667, nu2 533, nu3
   626, nu4 186, nu5 202, nu6 142 cm^-1. Used for an upper bound of the
   harmonic Cv (internal modes plus 6R).
-- phonondb (A. Togo), mp-2275, PBEsol, 1x2x2 supercell, current version
-  at https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4.
+- phonondb (A. Togo), mp-2275, PBEsol, 1x2x2 supercell, version
+  retrieved 2026-12-29 from https://mdr.nims.go.jp/datasets/40b2b146-d7c4-4e4a-ae1c-9ab536c801a4.
   The Materials Project has no phonons for mp-2275.
 - EXFOR: total cross sections of natural U (21070.003, 12386.002,
   30636.002). Searches for UF6 (as UF6, U-F6, HEXAFLUOR, compounds of U
@@ -156,7 +156,7 @@ z+1 for F(1) and F(4) as in COD 1008004. The candidate keeps them.
 
 **uij** from Table 3 of Levy 1976, each rounded to the significant digits
 of its beta. `review.check_uij` (d>0.5 Aa, 5899 hkl) reproduces the
-structure factors with the uij as written to 1e-13, and with U11 and U33
+structure factors with the uij as written to 1.3e-13, and with U11 and U33
 of F swapped the deviation is 3.8, so the setting is right. The rms
 amplitudes along the principal axes agree with Table 6 of the
 publication within 0.0008 Aa. The orientation: with the betas of Table 3
@@ -193,7 +193,7 @@ the shapes without warning at 20, 77 and 293K.
 
 Candidates, all against the measurements:
 
-| | file (phonondb 2018, OCLIMAX) | phonondb now (phonopy here) |
+| | file (phonondb 2018, OCLIMAX) | phonondb retrieved 2026-12-29 (phonopy) |
 | --- | --- | --- |
 | msd U, 293K [Aa^2] (Levy 1976: 0.0351(7)) | 0.0373 (+6%) | 0.0529 (+51%) |
 | msd F, 293K [Aa^2] (Levy 1976: 0.0538(6)) | 0.0577 (+7%) | 0.0760 (+41%) |
@@ -220,8 +220,8 @@ Candidates, all against the measurements:
 
 ![Lattice modes at the zone centre](results/plots/zone_centre.svg)
 
-- **Same force constants?** The curves of the file and of the current
-  phonondb entry (phonopy, 80x80x80 mesh, imaginary modes left out) agree
+- **Same force constants?** The curves of the file and of the phonondb
+  entry retrieved 2026-12-29 (phonopy, 80x80x80 mesh, imaginary modes left out) agree
   for F (largest difference of the cumulative curves above 5 meV: 0.032).
   For U they differ more (0.177), in the lowest peak (about 4 meV), which
   is broader in the file. The file starts its grid at 3.0 meV. So the file
@@ -244,8 +244,8 @@ Candidates, all against the measurements:
 - **Entropy**: the phonon energies from the entropy (bottom panel of the
   thermo plot) show the stiffening on cooling: the measured crystal is
   about 6% stiffer than the curves of the file near 100K, and agrees near
-  330K. The crystal is 5% (330K) to 10% (100K) stiffer than the current
-  phonondb entry.
+  330K. The crystal is 5% (330K) to 10% (100K) stiffer than the phonondb
+  entry retrieved 2026-12-29.
 - **Levy 1983 at 77K**: a profile refinement of neutron powder data, one
   B for all F. B(U) 1.53(14) and B(F) 2.02(13) Aa^2, as Ueq 0.0194 and
   0.0256 Aa^2, about half of the 293K values, while harmonic scaling with
@@ -255,15 +255,15 @@ Candidates, all against the measurements:
   on request only.
 - **Raman**: 7 of the 12 Raman active lattice modes are seen at 77K, from
   28.4 to 103.2 cm^-1 (mean 64.8). The 12 of phonondb lie from 20.6 to
-  79.0 cm^-1 (mean 45.9), 31-38% lower at the ends, partly from the cell
+  79.0 cm^-1 (mean 45.9), 23-28% lower at the ends, partly from the cell
   (11% larger than at 77K). Internal modes: the Raman active ones of
   phonondb lie at 133.9-204.7 cm^-1 (bending, measured 145.8-226.1 for
   nu4, nu5 and nu6), 518.4-534.5 (measured nu2 510.8-534.4) and up to
   646.8 cm^-1 (measured nu1 663.96).
 
 Decision (rule of `docs/process.md`): the file is better than phonondb in
-every comparison, the curves of the file are kept, and the current
-phonondb entry is shipped as an extra data file of the validation page.
+every comparison, the curves of the file are kept, and the phonondb
+entry retrieved 2026-12-29 is shipped as an extra data file of the validation page.
 
 ## Validation
 
@@ -285,7 +285,7 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 - lattice modes along Gamma-X, Gamma-Y and Gamma-Z: the Raman lines of
   Bernstein and Meredith at the zone centre and the lattice branches of
   phonondb,
-- the current phonondb entry as an extra data file
+- the phonondb entry retrieved 2026-12-29 as an extra data file
   (`UF6_sg62_UraniumHexaflouride_phonondb.ncmat`).
 
 ## Open issues

@@ -11,8 +11,8 @@
 - **uij added** for the three sites (shapes from phonondb, mp-1767).
 - **Upper limit of the phase** 2657K (C to H transition, Ushakov et al.
   2024) instead of 2614K.
-- Header rewritten in the current style, with a note that the
-  paramagnetic scattering of Tm3+ is not included.
+- Header rewritten in the style of `docs/ncmat_style.md`, with a note
+  that the paramagnetic scattering of Tm3+ is not included.
 - VDOS curves unchanged (phonondb agrees within 2% in mean energies).
   Cv agrees within 2.2% from 50 to 350K with the lattice part of Cp of
   Justice et al. 1969 (-4% at 25K, phonondb -13%).
@@ -111,7 +111,7 @@ Checks of the method and the series:
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
   crystals). All their off-diagonal terms have the signs of phonondb, and
   8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
   change Bragg cross sections by 0.02-0.04% on average.
 - Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
   293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
@@ -120,7 +120,7 @@ Checks of the method and the series:
   and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
   7.5-9.2 and small, strongly absorbing crystals, so they may well be low
   for the cations.
-- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
+- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.6%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
@@ -140,10 +140,11 @@ Checks of the method and the series:
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`, mean energies Tm
-17.95/18.26 meV, O 52.05/52.30 meV) and with the total DOS of the
-Materials Project. msd at 293.15K: Tm 0.00367, O 0.00502 Aa^2 (phonondb
-in NCrystal: 0.00332, 0.00488). No measured displacements were found.
+agree with the phonondb calculation retrieved 2026-12-13 (`vdos.svg`, mean
+energies Tm 17.95/18.26 meV, O 52.05/52.30 meV) and with the total DOS of
+the Materials Project. msd at 293.15K: Tm 0.00367, O 0.00502 Aa^2
+(phonondb in NCrystal: 0.00332, 0.00488). No measured displacements were
+found.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -158,9 +159,9 @@ shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
 recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
 with the operations of Ia-3 from spglib: they agree with NCrystal to
-1e-11, while with the off-diagonal uij of O negated the largest relative
-deviation is 0.8 or more. The uij change Bragg cross sections by only
-0.04-0.06% on average (`uij.svg`), as the displacements are small and only
+1.5e-13 (2046 reflections), while with the off-diagonal uij of O negated
+the largest relative deviation is 0.39. The uij change Bragg cross
+sections by only 0.06% on average (`uij.svg`), as the displacements are small and only
 moderately anisotropic.
 
 ![uij compared](results/plots/uij.svg)

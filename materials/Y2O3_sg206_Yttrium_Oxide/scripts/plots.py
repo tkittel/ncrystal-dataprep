@@ -74,7 +74,8 @@ def dyn():
     return ( ( compare.old( 'VDOS of Bose et al. 2011 (digitised), '
                             'kept' ),
                matutils.subdir( 'results' ) / fn ),
-             ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
+             ( compare.candidate( 'VDOS of phonondb (PBEsol, retrieved'
+                                  ' 2026-12-13)' ),
                matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def maslen_ueq():

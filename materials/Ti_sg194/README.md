@@ -28,7 +28,7 @@ Triage found no physics problem of the file, checked here:
   21.33, 23.21 J/(K mol), NIST-JANAF Cp 14.33, 22.37, 25.24 (with the
   electronic part, its seven studies scatter by up to 2.5%). msd at
   293.15K 0.00668 Aa^2, Sears and Shelley 1991 model of the same data
-  +0.3%.
+  0.3% lower.
 - Materials Project: own phonopy run on the mp-46 force constants
   (`scripts/phonons.py`) gives 8 imaginary modes on a 33x33x17 mesh
   (lowest -0.60 THz near q=(1/3,1/3,0.47)), msd 0.00880 Aa^2 at 293.15K

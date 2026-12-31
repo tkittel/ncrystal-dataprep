@@ -886,7 +886,8 @@ def datalib():
         ' coefficients of its Table 1 for W (nu_m 6.74 THz, T_m 323 K, alpha'
         ' 1.872, f_-2 2.652, f_-1 1.483, f_2 0.551), fitted to the phonon'
         ' spectrum of Higuera, Brotzen, Smith and Wakabayashi, Physical'
-        ' Review B 31 (1985) 730. Calculated from these coefficients at the'
+        ' Review B 31 (1985) 730, https://doi.org/10.1103/PhysRevB.31.730.'
+        ' Calculated from these coefficients at the'
         ' temperatures given'
         ' (B = 0.161 Aa^2 at 293 K, as in Table 2 of the publication).',
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
@@ -928,11 +929,13 @@ def datalib():
         'chen1964_w_bvk', larose_ref,
         'Phonon branches of tungsten calculated from the third-neighbour'
         ' Born-von Karman model that S. H. Chen and B. N. Brockhouse (Solid'
-        ' State Communications 2 (1964) 73) fitted to the phonon dispersion'
-        ' they measured at room temperature (force constants of fit A of'
-        ' Table 2 of the publication), along [xi,0,0], [xi,xi,0] and'
-        ' [xi,xi,xi] in reciprocal units of the cubic cell, at steps of 0.01'
-        ' in xi.', 'dispersion', branches( models[1][1] ), calculated = True )
+        ' State Communications 2 (1964) 73,'
+        ' https://doi.org/10.1016/0038-1098(64)90043-2) fitted to the phonon'
+        ' dispersion they measured at room temperature (force constants of'
+        ' fit A of Table 2 of the publication), along [xi,0,0], [xi,xi,0]'
+        ' and [xi,xi,xi] in reciprocal units of the cubic cell, at steps of'
+        ' 0.01 in xi.', 'dispersion', branches( models[1][1] ),
+        calculated = True )
     compare.export_literature(
         'materialsproject_mp91_w', ref(
             [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen', 'W.D.Richards',
@@ -942,7 +945,7 @@ def datalib():
             ' innovation', 'APL Materials 1 (2013) 011002', 2013,
             '10.1063/1.4812323' ),
         'Phonon branches of tungsten calculated with phonopy from the force'
-        ' constants of the Materials Project (PBE, pheasy, relaxed a = 3.1556'
+        ' constants of the Materials Project (DFT, pheasy, relaxed a = 3.1556'
         ' Aa), entry mp-91, https://www.materialsproject.org/materials/mp-91,'
         ' along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of'
         ' the cubic cell, at steps of 0.01 in xi.', 'dispersion',

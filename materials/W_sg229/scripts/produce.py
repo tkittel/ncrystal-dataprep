@@ -125,9 +125,9 @@ relaxed cell a={amp}Aa, {damp}% below the measured one):
 
 The mean squared displacement at 293K is {msd}Aa^2. The L phonons along
 [xi,0,0] are 7 to 14% below those measured near H by Larose and Brockhouse
-(Can. J. Phys. 54 (1976) 1819), the heat capacity is 10% above the
-recommended values at 30K and 16% below at 10K, and the entropy is {s298}%
-above that of NIST-JANAF at 298K.
+(Can. J. Phys. 54 (1976) 1819, https://doi.org/10.1139/p76-215), the heat
+capacity is 10% above the recommended values at 30K and 16% below at 10K,
+and the entropy is {s298}% above that of NIST-JANAF at 298K.
 """
 
 dyn_old = f"""

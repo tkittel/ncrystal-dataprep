@@ -62,7 +62,7 @@ Neither agrees with it:
 | phonondb mp-3520 (PBEsol) | 847.6 | 4.481 | | | |
 | Leonyuk et al. 1999 (Cr:Y2SiO5, X-ray, RT, y(Y1) corrected) | 847.9 | 4.479 | 1.602-1.636 | 2.199 | 0.84% |
 | O'Bryan et al. 1988 (powder cell quoted, 25C) | 850.9 | 4.463 | | | |
-| `results/` | 852.7 | 4.454 | 1.623-1.657 | 2.198 | 1.08% (0.56% without uij) |
+| `results/` | 852.7 | 4.454 | 1.623-1.657 | 2.198 | 1.09% (0.56% without uij) |
 
 COD 1001838 (R=0.114) has a 3.8% larger cell and implausible Si-O
 distances (1.505 and 1.726 Aa). That is likely the paper itself, not an
@@ -116,8 +116,9 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
 - C. D. Brandle, A. J. Valentino and G. W. Berkstresser, J. Cryst.
   Growth 79 (1986) 308, https://doi.org/10.1016/0022-0248(86)90454-9
   (read): melting point 2070C (Table 1).
-- K. A. Denault et al., ACS Appl. Mater. Interfaces 7 (2015) 7264
-  (read): Y2SiO5 in the X1 form (P2_1/c), so not used.
+- K. A. Denault et al., ACS Appl. Mater. Interfaces 7 (2015) 7264,
+  https://doi.org/10.1021/acsami.5b00445 (read): Y2SiO5 in the X1 form
+  (P2_1/c), so not used.
 - D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B. Fang,
   Y. Le Coq and S. Seidelin, Phys. Rev. Applied 25 (2026) 044032,
   https://doi.org/10.1103/vj7j-jp9y (read, arXiv 2504.21422v3, the same
@@ -179,14 +180,14 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O4 | 0.00575 0.00759 0.01634 | 1.07 |
 | O5 | 0.00445 0.00804 0.01380 | 1.07 |
 
-The uij change the Bragg cross section by 0.59% on average:
+The uij change the Bragg cross section by 0.60% on average:
 
 ![uij compared](results/plots/uij.svg)
 
 They belong to the listed positions: `compare.check_uij` (structure
 factors of NCrystal against a sum over all 64 atoms with the uij
 transformed by the operations of spglib, d>0.8 Aa, 1514 hkl) agrees to
-2e-13. Negating the off-diagonal uij of O gives deviations of 5.4.
+1.5e-13. Negating the off-diagonal uij of O gives deviations of 5.4.
 
 ## Dynamics
 
@@ -306,6 +307,5 @@ Files of NCrystal 4.4.6 and the proposed file at 293.15 and 77K:
   https://doi.org/10.1103/vj7j-jp9y
 - H. M. O'Bryan, P. K. Gallagher, G. W. Berkstresser, J. Am. Ceram. Soc.
   71 (1988) C42, https://doi.org/10.1111/j.1151-2916.1988.tb05779.x
-
 - Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
   (2020), https://doi.org/10.1021/acs.jctc.0c00569

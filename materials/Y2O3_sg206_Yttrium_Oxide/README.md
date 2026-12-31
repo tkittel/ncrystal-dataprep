@@ -13,8 +13,8 @@
   measured uij of Maslen et al. 1996 have the same signs and similar
   shapes.
 - **Upper limit of the phase** 2620K (C to H transition) instead of 2700K.
-- Header rewritten in the current style (title, authors and DOIs,
-  compatible entries).
+- Header rewritten in the style of `docs/ncmat_style.md` (title,
+  authors and DOIs, compatible entries).
 - VDOS curves unchanged (digitised from Bose et al. 2011), although
   phonondb differs (Y 9% softer): a decision for the maintainer. The
   measured Ueq at 293K (Maslen et al. 1996) favour the file for Y (file
@@ -56,7 +56,8 @@ there). Swamy et al. 1999 give a transition near 2512(25)K and melting at
 2705K. 2620K is used. The 2700K of the file is about the melting point.
 
 The old header had no space group, no DOI, and the reference to the VDOS
-without authors' initials. It is rewritten in the current style.
+without authors' initials. It is rewritten in the style of
+`docs/ncmat_style.md`.
 
 ## Sources
 
@@ -89,7 +90,7 @@ without authors' initials. It is rewritten in the current style.
   al. 1982, J. Phys. Chem. Ref. Data 11 Suppl. 2, Table 61, free at
   srd.nist.gov) give S(298.15K) 99.08 and Cp 102.51 J/(K mol), H-H0 16.665
   kJ/mol, without their source: S of the file 95.95 (-3.2%), of phonondb
-  99.10.
+  99.09.
 
 ## Structure
 
@@ -132,7 +133,7 @@ Checks of the method and the series:
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
   crystals). All their off-diagonal terms have the signs of phonondb, and
   8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
   change Bragg cross sections by 0.02-0.04% on average.
 - Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
   293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
@@ -141,7 +142,7 @@ Checks of the method and the series:
   and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
   7.5-9.2 and small, strongly absorbing crystals, so they may well be low
   for the cations.
-- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
+- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.6%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
@@ -161,8 +162,8 @@ Checks of the method and the series:
 ## Dynamics
 
 The VDOS curves of the file were digitised from the ab initio curves of
-Bose et al. 2011. The current phonondb calculation differs, unlike for
-the other oxides of the series (`vdos.svg`):
+Bose et al. 2011. The phonondb calculation (retrieved 2026-12-13)
+differs, unlike for the other oxides of the series (`vdos.svg`):
 
 | | file (Bose et al.) | phonondb in NCrystal |
 | --- | --- | --- |
@@ -202,9 +203,9 @@ shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
 recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
 with the operations of Ia-3 from spglib: they agree with NCrystal to
-1e-11, while with the off-diagonal uij of O negated the largest relative
-deviation is 0.8 or more. The uij change Bragg cross sections by only
-0.04-0.06% on average (`uij.svg`), as the displacements are small and only
+1.3e-13 (2132 reflections), while with the off-diagonal uij of O negated
+the largest relative deviation is 0.24. The uij change Bragg cross
+sections by only 0.05% on average (`uij.svg`), as the displacements are small and only
 moderately anisotropic. The measured uij of Maslen et al. (Table 2) have
 the same signs, 8b more elongated along [111] (U12/U11 0.18, phonondb
 0.13), 24d isotropic in the diagonal (U23/U11 -0.10, phonondb -0.05). With

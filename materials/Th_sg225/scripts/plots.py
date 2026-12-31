@@ -228,10 +228,12 @@ gamma_reason = "GAMMA_REASON"
 """
 
 comments = {
-    'COMMENT_XS' : """Total cross sections of thorium metal. The four
-    most recent sets lie 3 to 7% below Th_sg225.ncmat from 0.01 to 1 eV
-    (medians of the ratio 0.93 to 0.97, Kobayashi 1982 0.94 to 1.00) and 8
-    to 9% below at 1 to 3 eV, where absorption is small. The phonon
+    'COMMENT_XS' : """Total cross sections of thorium metal. Little 1981,
+    Olsen 1982 and Kobayashi 1984 lie 3 to 7% below Th_sg225.ncmat from
+    0.01 to 1 eV (medians of the ratio 0.93 to 0.97) and 8 to 9% below at
+    1 to 3 eV, where absorption is small. On request, Kobayashi 1982 is 0
+    to 6% below from 0.01 to 1 eV and 4% at 1 to 3 eV, Havens 1951 4 to 6%
+    and 8%. The phonon
     spectrum changes the curve by less than 0.2% there, so the offset
     points to the element data of NCrystal (bound scattering cross section
     13.36 b), not to this data file. The Bragg edges (the last one at

@@ -25,7 +25,7 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 ## Review of the existing file
 
 - Structure: COD 9008485 (Wyckoff 1963, AMCSD 0011162) has a=5.0843 Aa,
-  Th at (0,0,0), as the file (density 11.7267 g/cm3). mp-37 (PBE) has
+  Th at (0,0,0), as the file (density 11.7267 g/cm3). mp-37 (DFT) has
   a=5.0473 Aa (-0.73%), same pattern (Bragg cross sections 3.4% apart on
   average from 0.5 to 6 Aa, from the cell alone): listed as compatible.
 - Header: as listed above. The VDOS reference (Korshunov, Izv. AN SSSR
@@ -99,12 +99,12 @@ sections at most 0.15% different.
 On the validation page (`results/datalib/`):
 
 - total cross sections of Th metal, five EXFOR sets (two shown on
-  request), 3 to 7% below the file from 0.01 to 1 eV (medians of
-  data/file per band 0.01-0.03, 0.03-0.1, 0.1-0.3, 0.3-1, 1-3 eV: Little
-  1981 0.943, 0.964, 0.958, 0.942, 0.914, Olsen 1982 0.945, 0.966, 0.964,
-  0.945, 0.913, Kobayashi 1984 0.931, 0.963, 0.960, 0.949, 0.918,
-  Kobayashi 1982 0.941, 0.998, 0.983, 0.975, 0.959, Havens 1951 0.957,
-  0.960, 0.953, 0.945, 0.916). Not from the VDOS (at most 0.15%).
+  request), 3 to 7% below the file from 0.01 to 1 eV (Kobayashi 1982 0 to
+  6%), medians of data/file per band 0.01-0.03, 0.03-0.1, 0.1-0.3, 0.3-1,
+  1-3 eV: Little 1981 0.943, 0.964, 0.958, 0.942, 0.914, Olsen 1982 0.945,
+  0.966, 0.964, 0.945, 0.913, Kobayashi 1984 0.931, 0.963, 0.960, 0.949,
+  0.918, Kobayashi 1982 0.941, 0.998, 0.983, 0.975, 0.959, Havens 1951
+  0.957, 0.960, 0.953, 0.945, 0.916. Not from the VDOS (at most 0.15%).
 - Cp and entropy of Skochdopole 1954 (measured, smoothed), without an
   electronic part.
 
@@ -121,7 +121,8 @@ dynamics of the file. No msd plot: only models, no measurement.
   fitted to their measured dispersion (as was done for Ca_sg225), which
   needs that paper.
 - The measured total cross sections are 3 to 7% below NCrystal from 0.01
-  to 1 eV and 9% at 1 to 3 eV, which points to the bound scattering cross
-  section of Th in NCrystal's element data (13.36 b, measured scattering
-  about 12.5 b at 0.1 to 0.3 eV by the triage), not to the data file: a
-  matter for the element data.
+  to 1 eV and 8 to 9% at 1 to 3 eV (Kobayashi 1982 0 to 6% and 4%),
+  which points to the bound scattering cross section of Th in NCrystal's
+  element data (13.36 b, measured scattering about 12.5 b at 0.1 to 0.3
+  eV by the triage), not to the data file: a matter for the element
+  data.

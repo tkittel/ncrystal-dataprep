@@ -158,7 +158,7 @@ def plot_vdos( plt ):
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
                  label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
         ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+                 'retrieved 2026-12-13)' )
         ax.set_title( e, loc = 'left' )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.legend( frameon = False, fontsize = 7 )

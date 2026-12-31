@@ -106,7 +106,7 @@ def plot_vdos( plt ):
     d, Em, gm = mp()
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
                ( compare.candidate(
-                   f'Materials Project mp-{mpid} (PBE, phonopy, '
+                   f'Materials Project mp-{mpid} (DFT, pheasy, phonopy, '
                    f'{d["n_imaginary"]} imaginary modes on the mesh)' ),
                  ( Em, gm ) ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
