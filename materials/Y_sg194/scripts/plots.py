@@ -27,18 +27,23 @@
 # and entropy against the calorimetry of Jennings et al. 1960 and Cetas et al.
 # 1969 and the evaluation of Arblaster 2013, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
-# measured. Also the files for ncrystal-datalib. NIST-JANAF has no Y, and
-# the Materials Project no phonons of Y. Printed: the Born-von Karman model
-# of Wakabayashi et al. 1982 against the same data (no data file made, see
-# README.md).
+# measured, for the file and the proposed output/Y_sg194.ncmat (VDOS of the
+# Born-von Karman model of Sinha et al. 1970), and that model against the
+# dispersion they measured. Also the files for ncrystal-datalib, written
+# for the proposed file. NIST-JANAF has no Y, and the Materials Project no
+# phonons of Y. Printed: the Born-von Karman model of Wakabayashi et al.
+# 1982 against the same data (no data file made, see README.md).
 
 import csv
 
+import bvkmodel
 import NCrystal as NC
 import numpy as np
 from produce import fn
 
 from ncdataprep import bvk, compare, matutils, plots
+
+THZ_MEV = 4.135667696   # meV per THz
 
 el = 'Y'
 tmax = 1751
@@ -90,6 +95,17 @@ exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
+
+def proposed_file():
+    return matutils.subdir( 'output' ) / fn
+
+def proposed():
+    return compare.proposed( 'Sinha et al. 1970, Born-von Karman model '
+                             '(295 K)' )
+
+def curves():
+    # (label, path) of the file and the proposed file.
+    return ( ( kept(), data_file() ), ( proposed(), proposed_file() ) )
 
 def table( name ):
     # Rows (dicts) of a CSV file in input/, comment lines left out.
@@ -179,7 +195,7 @@ def wak_numbers():
                + ' | '.join( f'{100 * x:+.1f}%' for x in rs ) + ' |' )
 
 def kept():
-    return compare.old( 'Landolt-Boernstein, kept' )
+    return compare.old( 'Landolt-Boernstein' )
 
 def sears_b( T ):
     # Model B (Aa^2) of Sears and Shelley (eqs. 14 and 15), above 0.2 T_m.
@@ -217,15 +233,25 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def plot_vdos( plt ):
-    E, g = compare.full_vdos( data_file() )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    ax.plot( 1e3 * E, g / 1e3, label = kept(), **compare.style( kept() ) )
-    print( f'{kept()}: mean phonon energy {1e3 * np.trapezoid( E * g, E ):.2f}'
-           ' meV, Cv at 20, 100, 200, 298.15K [J/(K mol)]: ' + ', '.join(
-               f'{compare.cv( E, g, t ):.2f}' for t in ( 20, 100, 200,
-                                                       298.15 ) )
-           + f', S at 298.15K {compare.entropy( E, g, 298.15 ):.2f} '
-           'J/(K mol)' )
+    for lbl, f in curves():
+        E, g = compare.full_vdos( f )
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **compare.style( lbl ) )
+        k = E <= 5e-3
+        print( f'{lbl}: mean phonon energy '
+               f'{1e3 * np.trapezoid( E * g, E ):.2f} meV, fraction of modes '
+               f'below 5 meV {np.trapezoid( g[k], E[k] ):.4f}, Cv at 20, 100,'
+               ' 200, 298.15K [J/(K mol)]: ' + ', '.join(
+                   f'{compare.cv( E, g, t ):.2f}' for t in ( 20, 100, 200,
+                                                           298.15 ) )
+               + f', S at 298.15K {compare.entropy( E, g, 298.15 ):.2f} '
+               'J/(K mol)' )
+    E, g = compare.full_vdos( data_file() )
+    Ep, gp = compare.full_vdos( proposed_file() )
+    k = E >= 5e-3
+    d = np.abs( np.interp( E[k], Ep, gp ) - g[k] ).mean() / g.max()
+    print( f'Shapes above 5 meV: mean |difference| {d:.2%} of the peak of '
+           'the file' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, None )
@@ -237,8 +263,9 @@ def plot_msd( plt ):
     T = np.linspace( 5, tmax, 80 )
     b = 8 * np.pi**2
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    ax.plot( T, [ msd_at( data_file(), t ) for t in T ], label = kept(),
-             **compare.style( kept() ) )
+    for lbl, f in curves():
+        ax.plot( T, [ msd_at( f, t ) for t in T ], label = lbl,
+                 **compare.style( lbl ) )
     ts = np.linspace( 60, tmax, 30 )
     ax.plot( ts, sears_b( ts ) / b, ':', color = 'C0', lw = 1,
              label = 'model of Sears and Shelley 1991 (Sinha et al. 1970)' )
@@ -252,58 +279,70 @@ def plot_msd( plt ):
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
-    bf = b * msd_at( data_file(), krishna['T'] )
-    print( f'B at {krishna["T"]}K: file {bf:.4f}, Gopi Krishna and '
-           f'Sirdeshmukh {krishna["B"]}({krishna["dB"]}), file/measured-1 '
-           f'{bf / krishna["B"] - 1:+.1%} '
-           f'({( bf - krishna["B"] ) / krishna["dB"]:+.1f} sd), Sears and '
-           f'Shelley {sears_b( krishna["T"] ):.4f} Aa^2; B_c/B_a '
-           f'{krishna["Bc"] / krishna["Ba"]:.3f}' )
+    for lbl, f in curves():
+        bf = b * msd_at( f, krishna['T'] )
+        print( f'B at {krishna["T"]}K, {lbl}: {bf:.4f}, Gopi Krishna and '
+               f'Sirdeshmukh {krishna["B"]}({krishna["dB"]}), '
+               f'/measured-1 {bf / krishna["B"] - 1:+.1%} '
+               f'({( bf - krishna["B"] ) / krishna["dB"]:+.1f} sd), Sears '
+               f'and Shelley {sears_b( krishna["T"] ):.4f} Aa^2; B_c/B_a '
+               f'{krishna["Bc"] / krishna["Ba"]:.3f}' )
 
 def plot_heat( plt ):
-    # Cv of the curve against Cp - gamma T and Cp - gamma0 T of Jennings et
-    # al. and of Arblaster (mean per range), against Cp - a1 T of the two
-    # analyses of Cetas et al., entropy against S - gamma T and S - gamma0 T,
-    # Debye temperatures at 0 K and from Cv, and the sets against each
-    # other. Printed as rows of tables in markdown, and plotted.
+    # Cv of the curves against Cp - gamma T and Cp - gamma0 T of Jennings
+    # et al. and of Arblaster (mean per range), against Cp - a1 T of the
+    # two analyses of Cetas et al., entropy against S - gamma T and S -
+    # gamma0 T, Debye temperatures at 0 K and from Cv, and the sets against
+    # each other. Printed as rows of tables in markdown, and plotted (the
+    # deviations for the proposed curve).
     gamma, th0, dth0 = tsang()
     gamma0 = gamma / ( 1 + lambda_total )
-    E, g = compare.full_vdos( data_file() )
-    def cvc( T ):
-        return np.array( [ compare.cv( E, g, t ) for t in T ] )
-    def sc( T ):
-        return np.array( [ compare.entropy( E, g, t ) for t in T ] )
     Tj, cpj, Sj = jennings()
     Ta, cpa, Sa = arblaster()
     Tc, ce = cetas()
-    print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
-           f'Tsang et al. {th0}+-{dth0}K, gamma {1e3 * gamma:.3f}, gamma0 '
-           f'{1e3 * gamma0:.3f} mJ/(K^2 mol)' )
-    print( '| set, electronic part | ' + ' | '.join(
+    print( '| curve | set, electronic part | ' + ' | '.join(
         f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
             f'S {t:g}K' for t in hc_s_at ) + ' |' )
-    rows = []
-    for src, T, cp, S in ( ( 'Jennings', Tj, cpj, Sj ),
-                           ( 'Arblaster', Ta, cpa, Sa ) ):
-        for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
-            # gamma0 T only from 20 K, above the range of the fit of gamma.
-            k = ( 20 if lbl == 'gamma0 T' else 0 ) <= T
-            rows.append( ( f'{src}, {lbl}', T[k], cvc( T[k] ) / (
-                cp[k] - gm * T[k] ) - 1, [
-                    sc( [ t ] )[0] / ( S[t == T][0] - gm * t ) - 1
-                    for t in hc_s_at ] ) )
-    for k, ( cp, a1 ) in ce.items():
-        rows.append( ( f'Cetas {k}, a1 T', Tc, cvc( Tc ) / ( cp - a1 * Tc )
-                       - 1, [] ) )
-    res = {}
-    for lbl, T, r, rs in rows:
-        rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
-               for m in compare.in_ranges( T, hc_ranges ) ]
-        print( f'| {lbl} | ' + ' | '.join( rr ) + ' | ' + ' | '.join(
-            f'{100 * x:+.1f}%' for x in rs ) + ' |' )
-        print( f'{lbl}: Cv/(Cp - electronic)-1 at', ' '.join(
-            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ) )
-        res[lbl] = ( T, r )
+    vd = {}
+    for name, f in curves():
+        E, g = compare.full_vdos( f )
+        vd[name] = ( E, g )
+        def cvc( T, E = E, g = g ):
+            return np.array( [ compare.cv( E, g, t ) for t in T ] )
+        def sc( T, E = E, g = g ):
+            return np.array( [ compare.entropy( E, g, t ) for t in T ] )
+        print( f'Debye temperature at 0K: {name} '
+               f'{compare.theta0( E, g ):.1f}K, Tsang et al. {th0}+-{dth0}K,'
+               f' gamma {1e3 * gamma:.3f}, gamma0 {1e3 * gamma0:.3f} '
+               'mJ/(K^2 mol)' )
+        rows = []
+        for src, T, cp, S in ( ( 'Jennings', Tj, cpj, Sj ),
+                               ( 'Arblaster', Ta, cpa, Sa ) ):
+            for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
+                # gamma0 T only from 20 K, above the range of the fit of
+                # gamma.
+                k = ( 20 if lbl == 'gamma0 T' else 0 ) <= T
+                rows.append( ( f'{src}, {lbl}', T[k], cvc( T[k] ) / (
+                    cp[k] - gm * T[k] ) - 1, [
+                        sc( [ t ] )[0] / ( S[t == T][0] - gm * t ) - 1
+                        for t in hc_s_at ] ) )
+        for k, ( cp, a1 ) in ce.items():
+            rows.append( ( f'Cetas {k}, a1 T', Tc, cvc( Tc ) / (
+                cp - a1 * Tc ) - 1, [] ) )
+        res = {}
+        for lbl, T, r, rs in rows:
+            rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
+                   for m in compare.in_ranges( T, hc_ranges ) ]
+            print( f'| {name} | {lbl} | ' + ' | '.join( rr ) + ' | '
+                   + ' | '.join( f'{100 * x:+.1f}%' for x in rs ) + ' |' )
+            res[lbl] = ( T, r )
+        print( f'S - gamma T at 298.15K: Jennings '
+               f'{Sj[Tj == 298.15][0] - gamma * 298.15:.3f}, Arblaster '
+               f'{Sa[Ta == 298.15][0] - gamma * 298.15:.3f}, {name} '
+               f'{sc( [ 298.15 ] )[0]:.3f} J/(K mol)' )
+        print( f'Debye temperature from Cv, {name}: ' + ', '.join(
+            f'{t}K {compare.debye_from_cv( [ t ], cvc( [ t ] ) )[0]:.0f}K'
+            for t in ( 5, 10, 15, 20, 30, 40, 60, 100 ) ) )
     print( 'Jennings/Arblaster-1 in Cp at', ' '.join(
         f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%' for t, c in zip(
             Tj, cpj, strict = True ) if t in Ta ) )
@@ -311,14 +350,10 @@ def plot_heat( plt ):
         print( f'Cetas {k}/Arblaster-1 in Cp at', ' '.join(
             f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%'
             for t, c in zip( Tc, cp, strict = True ) if t in Ta ) )
-    print( 'S - gamma T at 298.15K: Jennings '
-           f'{Sj[Tj == 298.15][0] - gamma * 298.15:.3f}, Arblaster '
-           f'{Sa[Ta == 298.15][0] - gamma * 298.15:.3f}, curve '
-           f'{sc( [ 298.15 ] )[0]:.3f} J/(K mol)' )
     def theta( t, c ):
         return f'{compare.debye_from_cv( [ t ], c )[0]:.0f}K'
     for t in ( 5, 10, 15, 20, 30, 40, 60, 100 ):
-        txt = [ f'curve {theta( t, cvc( [ t ] ) )}' ]
+        txt = []
         for src, T, cp in ( ( 'Jennings', Tj, cpj ), ( 'Arblaster', Ta, cpa ) ):
             if t in T:
                 k = t == T
@@ -330,8 +365,10 @@ def plot_heat( plt ):
     Tp = np.geomspace( 1, 340, 80 )
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 9.0 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( Tp, compare.debye_from_cv( Tp, cvc( Tp ) ), label = kept(),
-                 **compare.style( kept() ) )
+    for name, ( E, g ) in vd.items():
+        axs[0].plot( Tp, compare.debye_from_cv(
+            Tp, [ compare.cv( E, g, t ) for t in Tp ] ), label = name,
+                     **compare.style( name ) )
     marks = { 'Jennings, gamma T' : ( 'o', 'Jennings et al. 1960, Cp - '
                                       'gamma T' ),
               'Jennings, gamma0 T' : ( 's', 'Jennings et al. 1960, Cp - gamma '
@@ -358,21 +395,24 @@ def plot_heat( plt ):
                      mk, color = 'k', ms = 3, mfc = 'none',
                      label = compare.measured( txt ) )
         Tr, r = res[lbl]
-        axs[1].plot( Tr, 100 * r, mk, color = 'k', ms = 3, mfc = 'none' )
+        axs[1].plot( Tr, 100 * r, mk, color = 'C3', ms = 3, mfc = 'none' )
     axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
                      ms = 4, label = compare.measured(
                          'Tsang et al. 1985, at 0 K (fit 1 to 20 K)' ) )
     axs[0].set_ylim( 180, 290 )
     axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
     axs[0].legend( frameon = False, fontsize = 6 )
+    E, g = vd[proposed()]
     for T, S, mks in ( ( Tj, Sj, 'os' ), ( Ta, Sa, '^v' ) ):
         for gm, mk, lo in ( ( gamma, mks[0], 0 ), ( gamma0, mks[1], 20 ) ):
             k = max( lo, 10 ) <= T
-            axs[2].plot( T[k], 100 * ( sc( T[k] ) / ( S[k] - gm * T[k] ) - 1 ),
-                         mk + '-', color = 'k', ms = 3, mfc = 'none', lw = 0.5 )
-    axs[1].set_ylabel( 'Cv against\nCp less electronic [%]' )
+            sc = np.array( [ compare.entropy( E, g, t ) for t in T[k] ] )
+            axs[2].plot( T[k], 100 * ( sc / ( S[k] - gm * T[k] ) - 1 ),
+                         mk + '-', color = 'C3', ms = 3, mfc = 'none',
+                         lw = 0.5 )
+    axs[1].set_ylabel( 'Cv (proposed) against\nCp less electronic [%]' )
     axs[1].set_ylim( -10, 40 )
-    axs[2].set_ylabel( 'S against S\nless electronic [%]' )
+    axs[2].set_ylabel( 'S (proposed) against\nS less electronic [%]' )
     axs[2].set_ylim( -10, 20 )
     axs[2].set_xscale( 'log' )
     axs[2].set_xlim( 1, 400 )
@@ -403,49 +443,116 @@ def uij_effect():
            f'mean |difference| {db:.2%}, total max '
            f'{np.abs( tot / ref_t - 1 ).max():.2%} (0.5-7Aa, 293.15K)' )
 
-def plot_xs_exfor( plt ):
-    m = NC.load( f'{data_file()};temp=293.15K' )
+def xs_model( f, cfg = 'temp=293.15K' ):
+    m = NC.load( f'{f};{cfg}' )
     def model( E ):
         return m.scatter.xsect( ekin = E ) + m.absorption.xsect( ekin = E )
+    return model
+
+def plot_xs_exfor( plt ):
+    # The proposed file against EXFOR (plotted), and the ratios to both
+    # files (printed).
+    model, old = xs_model( proposed_file() ), xs_model( data_file() )
     Em = np.geomspace( 5e-4, 30, 800 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
-                 label = 'Y_sg194.ncmat, 293.15K' )
+                 label = 'proposed Y_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
         E, xs = compare.exfor( s )[:2]
         sel = E < 30
         E, xs = E[sel], xs[sel]
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',
                      label = f'{lbl} (EXFOR {s})' )
-        r = xs / model( E )
+        r, ro = xs / model( E ), xs / old( E )
         axs[1].plot( E, r, 'o', ms = 2, color = f'C{i}' )
         for lo, hi in ( ( 0, 4e-3 ), ( 4e-3, 0.02 ), ( 0.02, 0.1 ),
                         ( 0.1, 1 ), ( 1, 30 ) ):
             k = ( lo <= E ) & ( hi > E )
             if k.any():
-                print( f'{lbl}: data/file at {lo}-{hi} eV: median '
+                print( f'{lbl}: data/proposed at {lo}-{hi} eV: median '
                        f'{np.median( r[k] ):.3f}, {r[k].min():.3f} to '
-                       f'{r[k].max():.3f} ({k.sum()} points)' )
+                       f'{r[k].max():.3f} ({k.sum()} points), data/results '
+                       f'file median {np.median( ro[k] ):.3f}, '
+                       f'{ro[k].min():.3f} to {ro[k].max():.3f}' )
     axs[0].set_ylabel( 'Total cross section [barn]' )
     axs[0].set_xscale( 'log' )
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].axhline( 1, color = 'k', lw = 0.5 )
     axs[1].set_ylim( 0.7, 1.3 )
-    axs[1].set_ylabel( 'Data / file' )
+    axs[1].set_ylabel( 'Data / proposed file' )
     axs[1].set_xlabel( 'Neutron energy [eV]' )
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
+
+# Directions of Table I of Sinha et al. 1970, as in bvk.hcp_q, and their
+# names in ncrystal-datalib (xi in reciprocal lattice units along (0,0,xi),
+# (xi,0,0) and (xi,xi,0)).
+directions = { '(0,0,z)2pi/c' : '[00xi]', '(z,0,0)4pi/sqrt3 a' : '[xi00]',
+               '(z,z,0)4pi/a' : '[xixi0]' }
+datalib_directions = { '[00xi]' : 'Gamma-A', '[xi00]' : 'Gamma-M',
+                       '[xixi0]' : 'Gamma-K-M' }
+
+def sinha_points():
+    # Table I of Sinha et al. 1970: (direction, branch as printed, branch as
+    # in bvk.hcp_match, xi, energy, error), energies in meV.
+    out = []
+    for r in table( 'sinha1970_table1.csv' ):
+        b = r['branch']
+        pol = b[b.index( '(' ) + 1:-1].replace( 'perp', '(perp)' ).replace(
+            'par', '(par)' )
+        out.append( ( directions[r['q']], b, pol, float( r['zeta'] ),
+                      THZ_MEV * float( r['nu_THz'] ),
+                      THZ_MEV * float( r['sd_THz'] ) ) )
+    return out
+
+def plot_dispersion( plt ):
+    # The model of Sinha et al. 1970 against their Table I: rms per branch
+    # (printed), branches and points (plotted).
+    model, m = bvkmodel.sinha_model(), bvkmodel.mass()
+    pts = sinha_points()
+    E = np.array( [ p[4] for p in pts ] )
+    x = bvk.hcp_match( model, m, [ ( p[0], p[2], p[3], p[4] )
+                                   for p in pts ] ) / E - 1
+    print( f'Sinha et al. 1970 at 295K: model/measured-1 rms '
+           f'{np.sqrt( ( x**2 ).mean() ):.2%}, mean {x.mean():+.2%} '
+           f'({len( pts )} points)' )
+    for b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+        k = np.array( [ ( p[0], p[1] ) == b for p in pts ] )
+        print( f'  {b[1]} {b[0]}: rms {np.sqrt( ( x[k]**2 ).mean() ):.1%}, '
+               f'mean {x[k].mean():+.1%} ({k.sum()} points)' )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 3.8 ), sharey = True,
+                             layout = 'constrained' )
+    for ax, d in zip( axs, datalib_directions, strict = True ):
+        xi = np.linspace( 0.005, 0.5, 100 )
+        for i, ( b, Eb ) in enumerate( bvk.hcp_bands( model, m, d, xi
+                                                      ).items() ):
+            ax.plot( xi, Eb, color = f'C{i}', lw = 1, label = b )
+        p = [ q for q in pts if q[0] == d ]
+        ax.errorbar( [ q[3] for q in p ], [ q[4] for q in p ],
+                     [ q[5] for q in p ], fmt = 'o', ms = 3, color = 'k',
+                     lw = 0.5, label = compare.measured(
+                         'Sinha et al. 1970, 295 K' ) )
+        ax.set_title( f'{datalib_directions[d]} {d.replace( "xi", "ξ" )}' )
+        ax.set_xlabel( 'ξ [r.l.u.]' )
+        ax.set_xlim( 0, 0.5 )
+        ax.legend( frameon = False, fontsize = 5.5 )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, None )
+    fig.suptitle( 'Lines: model of Sinha et al. 1970 (fitted at 295 K, '
+                  'proposed Y_sg194.ncmat)', fontsize = 8 )
+    plots.save( fig, 'dispersion.svg' )
 
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title,
              'publication' : publication, 'year' : year, 'doi' : doi }
 
 validation = """
-# Validation of Y_sg194.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors, and evaluated heat capacities and
-# entropies.
+# Validation of the proposed Y_sg194.ncmat (VDOS of the Born-von Karman
+# model of Sinha et al. 1970) against measured total cross sections, heat
+# capacities, Debye-Waller factors and phonon dispersion, and evaluated
+# heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -455,7 +562,8 @@ comment = "Below the last Bragg edge (2.05 meV) only absorption and \
 inelastic scattering remain: there Rustad et al. 1954 are 12 to 17% above \
 Y_sg194.ncmat, and Schmunk et al. 1960 scatter from 25% below to 36% above. \
 From 4 meV to 1 eV both agree within 1% (median). Seth et al. 1958 are 3% \
-below from 0.5 to 10 eV, Koester et al. 1981 1% above at 1.26 and 5.19 eV."
+below from 0.5 to 10 eV, Koester et al. 1981 1% above at 1.26 and 5.19 eV. \
+The VDOS of NCrystal 4.4.6 gives the same ratios within 0.1%."
 xmin = 1e-3
 xmax = 10
 
@@ -486,13 +594,15 @@ Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = \
 7.878(4) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = \
 1.74. The enhancement need not hold at higher temperatures, so gamma is \
 taken from gamma/1.74 to gamma. Cetas et al. are shown less their own \
-electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat is 16 \
-to 20% above Cp - gamma T of Arblaster at 5 to 15 K, 9% at 20 K and 2.2% \
-on average from 30 to 60 K (0.6% with gamma T/1.74). A harmonic Cv can not \
-exceed Cp, so the curve has too many low energy phonons. Its Debye \
-temperature at 0 K is 232 K, against 244.4(5) K of Tsang et al. 1985 (Cv \
-17% too high in the T^3 limit). Above 60 K it lies within -2.5 to +1.7% of \
-Arblaster, between the two limits."
+electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat \
+(force constants fitted to the dispersion at 295 K) has a Debye temperature \
+at 0 K of 245 K, as the 244.4(5) K of Tsang et al. 1985, and is within 1% \
+of Cp - gamma T of Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and \
+15 K and 5.1% from 20 to 30 K (1.8% with gamma T/1.74), which a harmonic \
+Cv can not be. The VDOS of NCrystal 4.4.6, the spectrum of the same model \
+in Landolt-Boernstein from 4.2 meV, was 16 to 20% above at 5 to 15 K \
+(Debye temperature at 0 K 232 K). From 30 K Cv lies within 2.4% of \
+Arblaster, between the two limits of the electronic part."
 xmin = 5
 xmax = 340
 
@@ -520,9 +630,10 @@ cfg = [""]
 comment = "Selected entropy of Arblaster 2013 (44.826 J/(K mol) at 298.15 \
 K) and entropy of Jennings et al. 1960 (44.48 J/(K mol), within 0.25 J/(K \
 mol)), less the electronic part as for the heat capacity. Y_sg194.ncmat is \
-15% above S - gamma T of Arblaster at 20 K, 3.8% at 50 K and 1.7% at 100 \
-K. At 298 K it is 1.1% above S - gamma T and 1.3% below S - gamma T/1.74 \
-(Jennings et al.: 1.9% above and 0.5% below)."
+10.6% above S - gamma T of Arblaster at 20 K, 2.8% at 50 K and 1.3% at 100 \
+K (the VDOS of NCrystal 4.4.6: 15.3%, 3.8% and 1.7%). At 298 K it is 0.9% \
+above S - gamma T and 1.4% below S - gamma T/1.74 (Jennings et al.: 1.7% \
+above and 0.6% below)."
 xmin = 10
 xmax = 340
 
@@ -542,13 +653,44 @@ title = "displacements"
 cfg = [""]
 comment = "Gopi Krishna and Sirdeshmukh 1998 recommend B = 0.82(2) Aa^2 at \
 295 K from X-ray diffraction (0.83(2) along a and 0.80(3) along c). \
-Y_sg194.ncmat is 8% above."
+Y_sg194.ncmat is 4.9% above (2.0 standard deviations), the VDOS of NCrystal \
+4.4.6 was 7.7% above."
 xmin = 5
 xmax = 1751
 
 [[plot.data]]
 literature = "gopikrishna1998_y"
 element = "Y"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
+direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
+"Gamma-K-M" = [1, 1, 0] }}
+comment = "Phonon frequencies measured by inelastic neutron scattering at \
+295 K by Sinha et al. 1970, along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at \
+xi=1/3), and the branches of their Born-von Karman model fitted to them, \
+whose VDOS is that of Y_sg194.ncmat. The model is within 3.3% (rms) of the \
+91 frequencies, 1.0 to 4.6% per branch but for the transverse acoustic \
+ones (6.8 to 7.9%, TA polarised in the basal plane along Gamma-M 5.6% low \
+on average, as the publication notes)."
+
+[[plot.data]]
+literature = "sinha1970_y"
+
+[[plot.data]]
+literature = "sinha1970_y_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.005 in xi, smooth by construction."
+branch_reason = "Branches are followed through crossings by the overlap of \
+the eigenvectors at successive xi and named by their polarisation near \
+Gamma, checked as eigenvectors of the dynamical matrix: L along the wave \
+vector, T across it (two equal branches along Gamma-A), T(par) across it \
+in the basal plane and T(perp) along c, A the lower and O the upper of \
+each pair. The measured branches carry the labels of the publication."
+vdos_of_cfg = ""
 """
 
 JENNINGS = ref( [ 'L.D.Jennings', 'R.E.Miller', 'F.H.Spedding' ],
@@ -556,7 +698,48 @@ JENNINGS = ref( [ 'L.D.Jennings', 'R.E.Miller', 'F.H.Spedding' ],
                 ' yttrium and lutetium from 15-350 K', 'Journal of Chemical'
                 ' Physics 33 (1960) 1849-1852', 1960, jennings_doi )
 
+SINHA = ref( [ 'S.K.Sinha', 'T.O.Brun', 'L.D.Muhlestein', 'J.Sakurai' ],
+             'Lattice dynamics of yttrium at 295 K', 'Physical Review B 1 '
+             '(1970) 2430-2440', 1970, '10.1103/PhysRevB.1.2430' )
+
+def datalib_dispersion():
+    pts = sinha_points()
+    series = []
+    for d, b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+        p = [ q for q in pts if ( q[0], q[1] ) == ( d, b ) ]
+        series.append( { 'temperature_K' : 295.0,
+                         'direction' : datalib_directions[d], 'branch' : b,
+                         'xi' : [ q[3] for q in p ], 'frequency_THz' : [
+                             round( q[4] / THZ_MEV, 3 ) for q in p ],
+                         'frequency_err_THz' : [ round( q[5] / THZ_MEV, 3 )
+                                                 for q in p ] } )
+    compare.export_literature(
+        'sinha1970_y', SINHA, 'Phonon frequencies of yttrium at 295 K '
+        'measured by inelastic neutron scattering (triple axis, constant Q) '
+        'on a single crystal of about 4 cm3, with the errors printed, Table '
+        'I of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) '
+        'and (xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch '
+        'labels as published (perp: polarised along c, par: in the basal '
+        'plane).', 'dispersion', series )
+    model, m = bvkmodel.sinha_model(), bvkmodel.mass()
+    xi = np.round( np.arange( 0, 0.5 + 1e-9, 0.005 ), 3 )
+    series = []
+    for d, name in datalib_directions.items():
+        B = bvk.hcp_bands( model, m, d, np.r_[1e-4, xi[1:]] )
+        series += [ { 'temperature_K' : 295.0, 'direction' : name,
+                      'branch' : b, 'xi' : xi, 'frequency_THz' : np.round(
+                          np.r_[0 if b[1] == 'A' else E[0], E[1:]] / THZ_MEV,
+                          4 ) } for b, E in B.items() ]
+    compare.export_literature(
+        'sinha1970_y_model', SINHA, 'Phonon branches of yttrium calculated '
+        'from the sixth neighbour modified axially symmetric force constants '
+        '(Table III of the publication) fitted to the phonons measured at '
+        '295 K, for a=3.6474 and c=5.7306 Aa and the natural mass, along '
+        'Gamma-A, Gamma-M and Gamma-K-M, at steps of 0.005 in xi.',
+        'dispersion', series, calculated = True )
+
 def datalib():
+    datalib_dispersion()
     gamma = tsang()[0]
     Tc, ce = cetas()
     compare.export_validation( fn, validation.format(
@@ -636,6 +819,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_heat( plt )
+    plot_dispersion( plt )
     uij_effect()
     plot_xs_exfor( plt )
     wak_numbers()

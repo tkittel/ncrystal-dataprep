@@ -1,0 +1,24 @@
+# Sinha, Brun, Muhlestein and Sakurai, Phys. Rev. B 1 (1970) 2430, Table
+# III (p. 2436): force constants (dyn/cm) of the sixth-neighbour modified
+# axially symmetric model fitted to the dispersion at 295 K, in the general
+# tensor (GTF) and the modified axially symmetric (MAS) notation of the
+# Appendix (pp. 2440-2441), one row per neighbour shell and constant. G3 is
+# printed -290.9 with a subscript 5.
+neighbor,GTF_symbol,GTF_value_dyn_per_cm,MAS_symbol,MAS_value_dyn_per_cm
+1,A1,4513.1,delta1,2047.2
+1,B1,418.8,eps1x,-1628.4
+1,G1,11518.7,eps1z,-3640.7
+2,a1,3986.7,alpha2,10124.0
+2,b1,9048.7,beta2x,1455.7
+2,g1,510.36,beta2z,510.36
+3,A2,1211.5,delta3,-273.15
+3,B2,-3159.0,eps3x,1211.5
+3,G2,-512.16,eps3z,1510.6
+4,a2,-178.3,beta4x,-178.3
+4,g2,-83.0,alpha4+beta4z,-83.0
+5,A3,928.0,delta5,39.31
+5,B3,1085.2,eps5x,456.3
+5,G3,-290.95,eps5z,-582.0
+6,a3,-93.00,alpha6,1855.9
+6,b3,1762.9,beta6x,-93.00
+6,g3,592.7,beta6z,592.7

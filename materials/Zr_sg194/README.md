@@ -1,12 +1,18 @@
 # Zr_sg194
 
-Header only: the data lines of NCrystal 4.4.6 are kept, with the known
-deficit of the VDOS stated in the header.
+Proposed: a new VDOS, from the force constants that Stassis et al. 1978
+fitted to the dispersion they measured at 295K (`output/Zr_sg194.ncmat`).
+Until the maintainer decides, `results/Zr_sg194.ncmat` keeps the data
+lines of NCrystal 4.4.6 with a new header.
 
 ## Summary
 
 Changes of `results/Zr_sg194.ncmat` against Zr_sg194.ncmat of NCrystal
-4.4.6: only the header. No effect on cross sections or Bragg edges.
+4.4.6: only the header. No effect on cross sections or Bragg edges. The
+proposed `output/Zr_sg194.ncmat` has the same structure and header, with
+the VDOS of the Born-von Karman model of Stassis et al. 1978 and its
+numbers in place of the curve of Crocombette et al. 2015 (see Dynamics:
+Born-von Karman model).
 
 - Title with formula, phase, lattice system and space group, phase range
   0 to 1135K (alpha-beta transition, NIST-JANAF Zr-002).
@@ -97,18 +103,89 @@ not removed, which would raise them):
 
 What these data change: the excess at 100K against NIST-JANAF (2.9%) was
 the tail of a larger one, up to 12% at 30 to 35K. The conclusion stands
-(the curve is too soft) and is stronger. No candidate is better, so the
-curve is kept with the fault stated in the header, and the choice of a
-different VDOS goes to `open.json`.
+(the curve is too soft) and is stronger.
+
+## Dynamics: Born-von Karman model of Stassis et al. 1978
+
+C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon, Phys.
+Rev. B 18 (1978) 2632, measured the phonons of a Zr single crystal (Hf
+below 100 ppm) by inelastic neutron scattering at 5.5, 295, 773 and 1007K
+(Table I, meV, 93 energies at 295K) and fitted a sixth-neighbour modified
+axially symmetric (MAS) model of DeWames et al. to those at 295K (Table
+II, 10^3 dyn/cm). `scripts/bvkmodel.py` builds it with `bvk.hcp_mas`
+(positions and the form Phi_ij = K R_i R_j / R^2 + C_B delta_ij as in
+Table 3 Zr of Landolt-Boernstein III/13a, p. 177, which lists the same
+constants) for the cell of the file and the natural mass, and writes its
+VDOS on a 96^3 mesh. The normalisation of K and C_B was checked by the
+fit: with it the model is within 2.5% (rms, mean +0.2%) of the 93
+energies at 295K, while the other sign of C_B or K scaled as in Sinha
+1970 give 47% and over 100%. Zone centre E2g 10.52 meV (measured 10.59),
+B1g 19.03 meV (19.07), highest energy 25.2 meV.
+
+Per branch at 295K (rms, `plots/dispersion.svg`): TA, LA, TO, LO along
+[00xi] 3.2, 2.2, 2.9, 1.6%, along [xi00] TA(perp) 1.4, TA(par) 1.6, LA
+1.9, LO 1.2, TO(perp) 1.1, TO(par) 1.2%, along [xixi0] TA(perp) 2.6,
+TA(par) 4.1, LA 3.2, LO 2.0, TO(perp) 2.9, TO(par) 2.4%. At 773 and
+1007K the model is 6.3% and 7.5% above the measured energies on average.
+At 5.5K the energies measured at both temperatures are 1 to 5% higher
+than at 295K (TA at A 4.9%, E2g 3.9 to 4.4%), but for the B1g mode and
+the LO branch near Gamma along [00xi] (8% and 2 to 3% lower, see the
+misprint below).
+
+![Dispersion](results/plots/dispersion.svg)
+
+| VDOS | theta0 | 14-20K | 20-25K | 25-30K | 30-60K | 60-100K | 100-150K | 150-200K | 200-300K | S 25K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NCrystal 4.4.6 (Crocombette et al. 2015) | 278K | -13.6% | -4.7% | +6.2% | +9.9% | +5.0% | +0.8% | -1.6% | -3.6% | -10.0% | +6.4% | +5.9% | +1.2% |
+| proposed (Stassis et al. 1978) | 272K | -7.5% | -1.9% | +5.2% | +4.3% | +0.9% | -1.3% | -2.6% | -4.1% | -6.2% | +2.7% | +1.7% | -1.1% |
+| the same, energies x1.03 (illustration) | 281K | -16.5% | -10.6% | -3.0% | -1.2% | -1.6% | -2.4% | -3.2% | -4.4% | -14.8% | -3.8% | -2.2% | -2.9% |
+
+(Cv/Cp - 1 per range of the points of Skinner and Johnston, entropy
+against their Table II, electronic part not removed.) Debye temperatures
+from Cv of the proposed curve at 20.9 to 102.0K: 242, 239, 239, 242, 245,
+248, 250K (Cp: 239, 242, 247, 246, 251, 252, 248K).
+
+- The model halves the excess over Cp from 30 to 100K (4.3% and 0.9%
+  instead of 9.9% and 5.0%) and the entropy excess at 50 and 100K. It is
+  still 4 to 5% above Cp from 25 to 60K, which a harmonic Cv can not be:
+  the model is fitted at 295K, and phonons are stiffer at low
+  temperatures. The same curve 3% stiffer, about the stiffening measured
+  at 5.5K, is below Cp at all points (1.2 to 3% from 25 to 100K). It is
+  shown only to size the effect: no low temperature model is held.
+- msd at 293.15K: B 0.600 Aa^2 (file 0.606, Sears and Shelley 1991
+  0.570). The model of Sears and Shelley has <nu^-2> 0.1045 THz^-2 and
+  <nu^2> 17.41 THz^2. Those of the model of Table II are 0.1100 and 16.63
+  THz^2 (the latter equal to the trace of the force constants over the
+  mass, as it must be), so their moments are about 2.3% stiffer than
+  Table II.
+- Mean phonon energy 16.11 meV (file 15.31). Cross sections above the
+  Bragg cut-off change by under 1% (data/file medians the same within
+  0.1% for all EXFOR sets), below it Palevsky 1955 is 11% above at 300K
+  (file 10%).
+- Materials Project mp-131 stays out (54 imaginary modes).
+
+The model is clearly better than the curve of the file and rests on
+measured phonons, so it is proposed (`output/Zr_sg194.ncmat`, header
+with the remaining fault). The choice is in `open.json`.
 
 ## Sources
 
 COD 9008523 (CC0), mp-131 structure and force constants (CC BY 4.0),
 NIST-JANAF Zr-002, EXFOR (see `input/provenance.json`). Tables I and II
 of Skinner and Johnston 1951 transcribed in `scripts/fetch.py`
-(`input/skinner1951_table*.csv`), rows checked against the page. The
-notes of NIST-JANAF Zr-002 were read for the sources of its low
-temperature values.
+(`input/skinner1951_table*.csv`), rows checked against the page. Tables
+I and II of Stassis et al. 1978 transcribed there too
+(`input/stassis1978_table*.csv`), Table I checked against the page and
+Table II against Table 3 Zr of Landolt-Boernstein III/13a (p. 177),
+which agrees in every value. The notes of NIST-JANAF Zr-002 were read
+for the sources of its low temperature values.
+
+Misprints: Table I of Stassis et al. gives the zone centre B1g mode at
+5.5K as 17.50(62) meV along [00xi] and 17.95(62) meV along [xi00], and
+the E2g mode at 295K as 10.59 meV twice and 10.54 meV once. Table 2 of
+Landolt-Boernstein III/13a (Zr, THz) gives TO(perp) along [xixi0] at
+xi=0 and 1007K as 4.68 THz: Table I of Stassis et al. has 20.10 meV
+(4.86 THz), the B1g mode as in the other directions.
 
 ## Validation data (`results/datalib/`)
 
@@ -121,14 +198,17 @@ temperature values.
 - Heat capacity and entropy: Skinner and Johnston 1951 (points from 14K,
   entropy of Table II from 25K) and NIST-JANAF Zr-002 from 100K,
   electronic part not removed (no measured gamma held).
+- Dispersion: Table I of Stassis et al. 1978 at 295K (shown), 5.5, 773
+  and 1007K (on request), and the branches of their model.
+- The validation files are written for the proposed file.
 - Missing: a measured Debye-Waller factor of Zr.
 
 ## Open issues
 
-The VDOS should be replaced by one from the dispersion measured by
-Stassis et al. 1978 (not held, in `papers_wanted`) or an own DFT phonon
-calculation, judged against Skinner and Johnston 1951. Question in
-`open.json`.
+Whether the VDOS of the model of Stassis et al. 1978 replaces the curve
+of the file (proposed). Its remaining fault: fitted at 295K, it is 4 to
+5% above Cp from 25 to 60K. No measured gamma and no Debye-Waller factor
+of Zr are held. Question in `open.json`.
 
 ## References
 
@@ -144,5 +224,9 @@ calculation, judged against Skinner and Johnston 1951. Question in
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970
 - C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon,
+  "Temperature dependence of the normal vibrational modes of hcp Zr",
   Phys. Rev. B 18 (1978) 2632, https://doi.org/10.1103/PhysRevB.18.2632
-  (not held)
+- R. E. DeWames, T. Wolfram and G. W. Lehman, Phys. Rev. 138 (1965)
+  A717, https://doi.org/10.1103/PhysRev.138.A717 (MAS model)
+- H. R. Schober and P. H. Dederichs, Landolt-Boernstein III/13a (1981),
+  https://doi.org/10.1007/b19988: Zr Tables 2 and 3 (pp. 176-177)

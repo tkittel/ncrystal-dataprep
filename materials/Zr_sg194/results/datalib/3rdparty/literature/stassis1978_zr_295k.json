@@ -1,0 +1,143 @@
+{
+ "id": "stassis1978_zr_295k",
+ "reference": {
+  "authors": ["C.Stassis", "J.Zarestky", "D.Arch", "O.D.McMasters", "B.N.Harmon"],
+  "title": "Temperature dependence of the normal vibrational modes of hcp Zr",
+  "publication": "Physical Review B 18 (1978) 2632-2642",
+  "year": 1978,
+  "doi": "10.1103/PhysRevB.18.2632"
+ },
+ "origin": "Phonon energies of hcp zirconium at 295 K measured by inelastic neutron scattering (triple axis, constant Q) on a single crystal, with the errors printed, Table I of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch labels as published (perp: polarised along c, par: in the basal plane). As printed, the zone centre B1g energy at 5.5 K is 17.50 meV along Gamma-A and 17.95 meV along Gamma-M, and the E2g energy at 295 K 10.59 meV twice and 10.54 meV once.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.4, 0.5],
+   "energy_meV": [1.86, 3.43, 4.22, 4.92, 6.37, 7.49],
+   "energy_err_meV": [0.04, 0.04, 0.08, 0.04, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "LO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.5],
+   "energy_meV": [19.07, 18.94, 18.98, 19.07, 17.16],
+   "energy_err_meV": [0.17, 0.25, 0.25, 0.33, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "TO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+   "energy_meV": [10.59, 10.59, 9.97, 9.14, 8.44, 7.49],
+   "energy_err_meV": [0.12, 0.12, 0.12, 0.08, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TA(perp)",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5],
+   "energy_meV": [3.23, 4.88, 6.49, 9.14, 10.84, 11.29],
+   "energy_err_meV": [0.04, 0.04, 0.04, 0.08, 0.08, 0.17]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.3, 0.5],
+   "energy_meV": [4.18, 8.02, 11.66, 17.16],
+   "energy_err_meV": [0.12, 0.12, 0.12, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.3, 0.5],
+   "energy_meV": [6.95, 13.36, 17.29, 21.26],
+   "energy_err_meV": [0.12, 0.12, 0.12, 0.17]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TA(par)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "energy_meV": [3.43, 6.33, 8.15, 9.14, 9.64],
+   "energy_err_meV": [0.04, 0.04, 0.25, 0.12, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "LO",
+   "xi": [0.0, 0.2, 0.3, 0.4, 0.5],
+   "energy_meV": [10.54, 17.25, 20.76, 21.96, 22.17],
+   "energy_err_meV": [0.12, 0.25, 0.25, 0.25, 0.21]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TO(perp)",
+   "xi": [0.0, 0.1, 0.3, 0.5],
+   "energy_meV": [19.07, 19.03, 19.65, 20.06],
+   "energy_err_meV": [0.17, 0.21, 0.29, 0.32]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "TA(perp)",
+   "xi": [0.05, 0.1, 0.2, 0.3, 0.33, 0.4, 0.5],
+   "energy_meV": [2.94, 5.79, 10.46, 14.52, 16.05, 18.69, 19.94],
+   "energy_err_meV": [0.04, 0.04, 0.08, 0.17, 0.33, 0.25, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "TO(par)",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.5],
+   "energy_meV": [10.59, 12.33, 14.85, 17.7, 19.44],
+   "energy_err_meV": [0.12, 0.08, 0.17, 0.21, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "LA",
+   "xi": [0.05, 0.1, 0.2, 0.33, 0.4, 0.45, 0.5],
+   "energy_meV": [6.2, 10.88, 15.3, 17.87, 18.82, 19.11, 19.44],
+   "energy_err_meV": [0.08, 0.17, 0.25, 0.41, 0.25, 0.25, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "TA(par)",
+   "xi": [0.05, 0.1, 0.2, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "energy_meV": [3.23, 6.66, 13.15, 14.89, 15.3, 13.98, 10.75, 9.1],
+   "energy_err_meV": [0.04, 0.08, 0.08, 0.41, 0.25, 0.25, 0.25, 0.17]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "TO(par)",
+   "xi": [0.0, 0.1, 0.15, 0.2, 0.3, 0.5],
+   "energy_meV": [10.67, 14.48, 18.24, 20.43, 20.68, 22.17],
+   "energy_err_meV": [0.33, 0.17, 0.17, 0.25, 0.41, 0.21]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "TO(perp)",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.33, 0.4, 0.5],
+   "energy_meV": [19.11, 19.11, 19.4, 17.37, 16.21, 12.9, 11.04],
+   "energy_err_meV": [0.33, 0.33, 0.33, 0.25, 0.33, 0.41, 0.25]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "LO",
+   "xi": [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45, 0.5],
+   "energy_meV": [10.67, 12.61, 16.13, 19.19, 20.43, 19.19, 20.47, 21.26],
+   "energy_err_meV": [0.33, 0.41, 0.21, 0.17, 0.25, 0.33, 0.5, 0.17]
+  }
+ ]
+}

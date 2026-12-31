@@ -1,0 +1,111 @@
+{
+ "id": "sinha1970_y",
+ "reference": {
+  "authors": ["S.K.Sinha", "T.O.Brun", "L.D.Muhlestein", "J.Sakurai"],
+  "title": "Lattice dynamics of yttrium at 295 K",
+  "publication": "Physical Review B 1 (1970) 2430-2440",
+  "year": 1970,
+  "doi": "10.1103/PhysRevB.1.2430"
+ },
+ "origin": "Phonon frequencies of yttrium at 295 K measured by inelastic neutron scattering (triple axis, constant Q) on a single crystal of about 4 cm3, with the errors printed, Table I of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch labels as published (perp: polarised along c, par: in the basal plane).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "Delta1(LA)",
+   "xi": [0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475, 0.5],
+   "frequency_THz": [1.37, 1.54, 1.71, 1.9, 2.05, 2.21, 2.35, 2.52, 2.66, 2.82, 2.96, 3.05, 3.2],
+   "frequency_err_THz": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.03, 0.04]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "Delta2(LO)",
+   "xi": [0.0, 0.05, 0.1, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.45, 0.475],
+   "frequency_THz": [4.64, 4.65, 4.6, 4.4, 4.27, 4.28, 4.24, 4.1, 4.07, 3.88, 3.79, 3.84, 3.66, 3.42],
+   "frequency_err_THz": [0.05, 0.06, 0.05, 0.05, 0.05, 0.05, 0.04, 0.05, 0.05, 0.04, 0.03, 0.04, 0.02, 0.03]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "Delta5(TA)",
+   "xi": [0.25, 0.275, 0.4, 0.425],
+   "frequency_THz": [0.95, 1.05, 1.67, 1.8],
+   "frequency_err_THz": [0.02, 0.02, 0.04, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-A",
+   "branch": "Delta6(TO)",
+   "xi": [0.0, 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5],
+   "frequency_THz": [2.68, 2.69, 2.48, 2.47, 2.27, 2.23, 2.2, 1.96],
+   "frequency_err_THz": [0.03, 0.02, 0.03, 0.03, 0.05, 0.05, 0.02, 0.02]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma1(LA)",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [1.19, 1.93, 2.48, 3.19, 3.45, 3.8, 3.83, 3.91, 4.02],
+   "frequency_err_THz": [0.02, 0.05, 0.06, 0.06, 0.06, 0.05, 0.04, 0.04, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma3(TOperp)",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [4.64, 4.65, 4.58, 4.42, 4.28, 4.14],
+   "frequency_err_THz": [0.05, 0.06, 0.06, 0.04, 0.04, 0.04]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma3(TAperp)",
+   "xi": [0.3, 0.4, 0.5],
+   "frequency_THz": [2.25, 2.45, 2.67],
+   "frequency_err_THz": [0.05, 0.03, 0.04]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma1(LO)",
+   "xi": [0.0, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.35, 0.4, 0.45],
+   "frequency_THz": [2.68, 2.71, 2.86, 2.94, 3.12, 3.23, 3.33, 3.53, 3.66, 3.72, 3.83, 3.78, 3.99, 4.08, 4.1],
+   "frequency_err_THz": [0.03, 0.05, 0.03, 0.02, 0.03, 0.05, 0.03, 0.05, 0.04, 0.08, 0.04, 0.05, 0.05, 0.05, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma4(TApar)",
+   "xi": [0.3, 0.4, 0.5],
+   "frequency_THz": [2.03, 2.29, 2.3],
+   "frequency_err_THz": [0.02, 0.03, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-M",
+   "branch": "Sigma4(TOpar)",
+   "xi": [0.3, 0.4, 0.5],
+   "frequency_THz": [3.53, 3.9, 4.04],
+   "frequency_err_THz": [0.04, 0.05, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "T3(TAperp)",
+   "xi": [0.2, 0.302, 0.406, 0.5],
+   "frequency_THz": [2.36, 3.19, 3.73, 4.14],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.04]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-M",
+   "branch": "T2(TOperp)",
+   "xi": [0.0, 0.1, 0.2, 0.25, 0.3, 0.333, 0.36, 0.4, 0.5],
+   "frequency_THz": [4.64, 4.53, 4.31, 4.06, 3.69, 3.43, 3.25, 2.91, 2.67],
+   "frequency_err_THz": [0.05, 0.05, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.04]
+  }
+ ]
+}

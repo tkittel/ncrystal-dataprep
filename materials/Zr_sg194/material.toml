@@ -1,10 +1,12 @@
 stdlib = [ "Zr_sg194.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "bvkmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 61
-changelog = """Zr_sg194.ncmat: header updated (phase range, compatible \
-structure Materials Project mp-131, origin of the VDOS (embedded atom \
-potential of Mendelev and Ackland 2007), its deficit: heat capacity 10% \
-above that measured by Skinner and Johnston 1951 from 30 to 60K and 2.9% \
-above NIST-JANAF at 100K, msd 6% above a model from the measured \
-dispersion, note on isotropic displacements). Data unchanged."""
+changelog = """Zr_sg194.ncmat: VDOS calculated from the force constants \
+that Stassis et al. 1978 fitted to the phonon dispersion measured at 295K \
+instead of the curve of an embedded atom potential, which halves the \
+excess of the heat capacity over that measured by Skinner and Johnston \
+1951 from 30 to 100K (4.3% and 0.9% instead of 9.9% and 5.0%), header \
+updated (phase range, compatible structure Materials Project mp-131, \
+source of the VDOS and its remaining fault, note on isotropic \
+displacements)."""

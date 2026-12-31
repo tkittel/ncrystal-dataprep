@@ -26,16 +26,20 @@
 # the VDOS curve against the phonons of the Materials Project, msd against
 # the model of Sears and Shelley, heat capacity and entropy against
 # NIST-JANAF and against the calorimetry of Skinner and Johnston 1951, and
-# total cross sections against EXFOR. Also the files for ncrystal-datalib.
+# total cross sections against EXFOR, and the Born-von Karman model of
+# Stassis et al. 1978 (proposed, output/Zr_sg194.ncmat) against the
+# dispersion they measured. Also the files for ncrystal-datalib, written for
+# the proposed file.
 
 import csv
 import json
 
 import NCrystal as NC
 import numpy as np
+from bvkmodel import mass, stassis_model
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 el = 'Zr'
 mpid = 131
@@ -66,12 +70,38 @@ exfor_sets = ( ( '30468008', 'Salama et al. 1973' ),
                ( '21842023', 'Koester et al. 1981' ),
                ( '10501018', 'Malik et al. 1970' ) )
 exfor_cold = '11782006'
+# For comparison only: the energies of the proposed curve scaled by
+# stiffer, about the stiffening from 295 to 5.5 K of most modes measured
+# at both by Stassis et al. 1978 (1 to 5%).
+stiffer = 1.03
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
 
+def proposed_file():
+    return matutils.subdir( 'output' ) / fn
+
 def kept():
-    return compare.old( 'Crocombette et al. 2015, kept' )
+    return compare.old( 'Crocombette et al. 2015' )
+
+def proposed():
+    return compare.proposed( 'Stassis et al. 1978, Born-von Karman model '
+                             '(295 K)' )
+
+# Table I of Stassis et al. 1978 (input/stassis1978_table1.csv): measured
+# energies (meV) at 5.5, 295, 773 and 1007 K. Directions as in bvk.hcp_q.
+stassis_temps = ( '5.5', '295', '773', '1007' )
+
+def stassis_points( T ):
+    # Measured points at T (one of stassis_temps): (direction, branch, xi,
+    # energy, error), branches as printed.
+    out = []
+    for r in table( 'stassis1978_table1.csv' ):
+        b, d = r['branch'].split()
+        if r[f'E_{T}K_meV']:
+            out.append( ( d, b, float( r['xi'] ), float( r[f'E_{T}K_meV'] ),
+                          float( r[f'sd_{T}K'] ) ) )
+    return out
 
 def table( name ):
     # Rows (dicts) of a CSV file in input/, comment lines left out.
@@ -134,6 +164,7 @@ def plot_structures( plt ):
 def plot_vdos( plt ):
     d, Em, gm = mp()
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
+               ( proposed(), compare.full_vdos( proposed_file() ) ),
                ( compare.candidate(
                    f'Materials Project mp-{mpid} (DFT, phonopy, '
                    f'{d["n_imaginary"]} imaginary modes on the mesh)' ),
@@ -161,6 +192,8 @@ def plot_msd( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, [ msd_at( data_file(), t ) for t in T ], label = kept(),
              **compare.style( kept() ) )
+    ax.plot( T, [ msd_at( proposed_file(), t ) for t in T ],
+             label = proposed(), **compare.style( proposed() ) )
     ts = np.linspace( 70, tmax, 30 )
     ax.plot( ts, sears_b( ts ) / b, ':', color = 'C0', lw = 1,
              label = 'model of Sears and Shelley 1991 (Stassis et al. 1978)' )
@@ -176,9 +209,11 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
     for t in ( 100, 293.15, 600, 1000 ):
         bf = b * msd_at( data_file(), t )
-        print( f'B at {t}K: file {bf:.4f}, Sears and Shelley '
-               f'{sears_b( t ):.4f} Aa^2, file/model-1 '
-               f'{bf / sears_b( t ) - 1:+.1%}' )
+        bp = b * msd_at( proposed_file(), t )
+        print( f'B at {t}K: file {bf:.4f}, proposed {bp:.4f}, Sears and '
+               f'Shelley {sears_b( t ):.4f} Aa^2, file/model-1 '
+               f'{bf / sears_b( t ) - 1:+.1%}, proposed/model-1 '
+               f'{bp / sears_b( t ) - 1:+.1%}' )
     for t, v in d['temperatures'].items():
         print( f'mp-{mpid} at {t}K: msd {v["msd"]:.5f}, U_plane '
                f'{v["U_plane"]:.5f}, U_c {v["U_c"]:.5f} Aa^2, anisotropy '
@@ -189,16 +224,18 @@ def plot_msd( plt ):
            f'a={d["a"]:.4f} c={d["c"]:.4f} Aa' )
 
 def plot_cv():
-    _, dev = compare.plot_cv( ( ( 'Zr_sg194.ncmat', data_file() ), ),
-                              janaf_table, tmax )
+    files = ( ( kept(), data_file() ), ( proposed(), proposed_file() ) )
+    _, dev = compare.plot_cv( files, janaf_table, tmax )
     T, cp, S = compare.janaf( janaf_table )
-    E, g = compare.full_vdos( data_file() )
-    for t, c, s, x in zip( T, cp, S, dev['Zr_sg194.ncmat'], strict = True ):
-        if t in ( 100, 200, 298.15, 400, 600 ):
-            print( f'T={t:g}K: Cv {compare.cv( E, g, t ):.2f}, Cp(JANAF) '
-                   f'{c:.3f}, Cv/Cp-1 {x:+.3f}; S '
-                   f'{compare.entropy( E, g, t ):.2f}, S(JANAF) {s:.3f}, '
-                   f'S/S(JANAF)-1 {compare.entropy( E, g, t ) / s - 1:+.3f}' )
+    for lbl, f in files:
+        E, g = compare.full_vdos( f )
+        for t, c, s, x in zip( T, cp, S, dev[lbl], strict = True ):
+            if t in ( 100, 200, 298.15, 400, 600 ):
+                print( f'{lbl}, T={t:g}K: Cv {compare.cv( E, g, t ):.2f}, '
+                       f'Cp(JANAF) {c:.3f}, Cv/Cp-1 {x:+.3f}; S '
+                       f'{compare.entropy( E, g, t ):.2f}, S(JANAF) '
+                       f'{s:.3f}, S/S(JANAF)-1 '
+                       f'{compare.entropy( E, g, t ) / s - 1:+.3f}' )
 
 def plot_lowtemp( plt ):
     # Cv of the curve and of mp-131 against the points of Skinner and
@@ -206,7 +243,12 @@ def plot_lowtemp( plt ):
     # II, Debye temperatures at 0 K and from Cv and Cp. Printed as rows of
     # tables in markdown, and plotted.
     d, Em, gm = mp()
+    E, g = compare.full_vdos( proposed_file() )
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
+               ( proposed(), ( E, g ) ),
+               ( compare.candidate( 'Stassis et al. 1978 with energies '
+                                    f'x{stiffer} (not a data file)' ),
+                 ( stiffer * E, g / stiffer ) ),
                ( compare.candidate( f'Materials Project mp-{mpid} '
                                     f'({d["n_imaginary"]} imaginary modes)' ),
                  ( Em, gm / np.trapezoid( gm, Em ) ) ) )
@@ -262,15 +304,22 @@ def plot_lowtemp( plt ):
     axs[1].set_xlabel( 'Temperature [K]' )
     plots.save( fig, 'lowtemp.svg' )
 
-def plot_xs_exfor( plt ):
-    m = NC.load( f'{data_file()};temp=293.15K' )
+def xs_model( f, cfg ):
+    m = NC.load( f'{f};{cfg}' )
     def model( E ):
         return m.scatter.xsect( ekin = E ) + m.absorption.xsect( ekin = E )
+    return model
+
+def plot_xs_exfor( plt ):
+    # The proposed file against EXFOR (plotted), and the ratios to both
+    # files (printed).
+    model = xs_model( proposed_file(), 'temp=293.15K' )
+    old = xs_model( data_file(), 'temp=293.15K' )
     Em = np.geomspace( 1e-3, 30, 800 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
                              layout = 'constrained' )
     axs[0].plot( Em, model( Em ), color = 'k', lw = 1,
-                 label = 'Zr_sg194.ncmat, 293.15K' )
+                 label = 'proposed Zr_sg194.ncmat, 293.15K' )
     for i, ( s, lbl ) in enumerate( exfor_sets ):
         E, xs, _ = compare.exfor( s )
         sel = ( E < 30 ) & ( E > 1e-3 )
@@ -278,52 +327,116 @@ def plot_xs_exfor( plt ):
         axs[0].plot( E, xs, 'o', ms = 2, color = f'C{i}',
                      label = f'{lbl} (EXFOR {s})' )
         r = xs / model( E )
+        ro = xs / old( E )
         axs[1].plot( E, r, 'o', ms = 2, color = f'C{i}' )
         for lo, hi in ( ( 1e-3, 2.6e-3 ), ( 2.6e-3, 0.02 ), ( 0.02, 0.1 ),
                         ( 0.1, 1 ), ( 1, 30 ) ):
             k = ( lo <= E ) & ( hi > E )
             if k.any():
-                print( f'{lbl}: data/file at {lo}-{hi} eV: median '
+                print( f'{lbl}: data/proposed at {lo}-{hi} eV: median '
                        f'{np.median( r[k] ):.3f}, {r[k].min():.3f} to '
-                       f'{r[k].max():.3f} ({k.sum()} points)' )
+                       f'{r[k].max():.3f} ({k.sum()} points), data/results '
+                       f'file median {np.median( ro[k] ):.3f}' )
     axs[0].set_ylabel( 'Total cross section [barn]' )
     axs[0].set_xscale( 'log' )
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].axhline( 1, color = 'k', lw = 0.5 )
     axs[1].set_ylim( 0.7, 1.3 )
-    axs[1].set_ylabel( 'Data / file' )
+    axs[1].set_ylabel( 'Data / proposed file' )
     axs[1].set_xlabel( 'Neutron energy [eV]' )
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
 
 def plot_xs_cold( plt ):
     # Below the Bragg cut-off (2.61 meV): Palevsky 1955 at its three
-    # temperatures (ratios below 2.4 meV, clear of the first Bragg edge).
+    # temperatures (ratios below 2.4 meV, clear of the first Bragg edge),
+    # against the proposed file (plotted) and both files (printed).
     E, xs, cols = compare.exfor( exfor_cold )
     T = np.asarray( cols['TEMP'] )
     Em = np.geomspace( 1e-4, 6e-3, 300 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
     for i, t in enumerate( sorted( set( T ) ) ):
-        m = NC.load( f'{data_file()};temp={t}K' )
-        def model( e, m = m ):
-            return m.scatter.xsect( ekin = e ) + m.absorption.xsect( ekin = e )
         k = t == T
+        for lbl, f in ( ( 'results file', data_file() ),
+                        ( 'proposed', proposed_file() ) ):
+            model = xs_model( f, f'temp={t}K' )
+            kk = k & ( E < 2.4e-3 )
+            r = xs[kk] / model( E[kk] )
+            print( f'Palevsky {t:g}K: data/{lbl} {r.min():.3f} to '
+                   f'{r.max():.3f}, median {np.median( r ):.3f} '
+                   f'({kk.sum()} points, {1e3 * E[kk].min():.2f} to '
+                   f'{1e3 * E[kk].max():.2f} meV)' )
         ax.plot( Em, model( Em ), color = f'C{i}', lw = 1,
-                 label = f'Zr_sg194.ncmat, {t:g}K' )
+                 label = f'proposed Zr_sg194.ncmat, {t:g}K' )
         ax.plot( E[k], xs[k], 'o', ms = 3, color = f'C{i}',
                  label = f'Palevsky 1955, {t:g}K' )
-        k &= E < 2.4e-3
-        r = xs[k] / model( E[k] )
-        print( f'Palevsky {t:g}K: data/file {r.min():.3f} to {r.max():.3f},'
-               f' median {np.median( r ):.3f} ({k.sum()} points, '
-               f'{1e3 * E[k].min():.2f} to {1e3 * E[k].max():.2f} meV)' )
     ax.set_xscale( 'log' )
     ax.set_xlabel( 'Neutron energy [eV]' )
     ax.set_ylabel( 'Total cross section [barn]' )
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs_cold.svg' )
+
+# Directions of bvk.hcp_q and their names in ncrystal-datalib (xi in
+# reciprocal lattice units along (0,0,xi), (xi,0,0) and (xi,xi,0)).
+directions = { '[00xi]' : 'Gamma-A', '[xi00]' : 'Gamma-M',
+               '[xixi0]' : 'Gamma-K-M' }
+
+def dispersion_numbers():
+    # Deviations of the model of Stassis et al. 1978 (Table II, fitted at
+    # 295 K) from their measured energies: rms per branch at 295 K, overall
+    # at each temperature, and the ratios of the energies measured at 5.5 K
+    # to those at 295 K. Printed, and returned for the plot.
+    model, m = stassis_model(), mass()
+    out = {}
+    for T in stassis_temps:
+        pts = stassis_points( T )
+        E = np.array( [ p[3] for p in pts ] )
+        x = bvk.hcp_match( model, m, [ p[:4] for p in pts ] ) / E - 1
+        print( f'Stassis et al. 1978 at {T}K: model/measured-1 rms '
+               f'{np.sqrt( ( x**2 ).mean() ):.2%}, mean {x.mean():+.2%} '
+               f'({len( pts )} points)' )
+        out[T] = pts
+        if T == '295':
+            for b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+                k = np.array( [ ( p[0], p[1] ) == b for p in pts ] )
+                print( f'  {b[1]} {b[0]}: rms '
+                       f'{np.sqrt( ( x[k]**2 ).mean() ):.1%}, mean '
+                       f'{x[k].mean():+.1%} ({k.sum()} points)' )
+    hot = { p[:3] : p[3] for p in out['295'] }
+    for p in out['5.5']:
+        if p[:3] in hot:
+            print( f'  5.5K/295K {p[1]} {p[0]} xi={p[2]:g}: '
+                   f'{p[3]} / {hot[p[:3]]} = {p[3] / hot[p[:3]]:.3f}' )
+    return model, m, out
+
+def plot_dispersion( plt ):
+    model, m, pts = dispersion_numbers()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 3.8 ), sharey = True,
+                             layout = 'constrained' )
+    for ax, d in zip( axs, directions, strict = True ):
+        xi = np.linspace( 0.005, 0.5, 100 )
+        for i, ( b, E ) in enumerate( bvk.hcp_bands( model, m, d, xi
+                                                     ).items() ):
+            ax.plot( xi, E, color = f'C{i}', lw = 1, label = b )
+        for T, mk, lbl in ( ( '295', 'o', '295 K' ), ( '5.5', 's',
+                                                       '5.5 K' ) ):
+            p = [ q for q in pts[T] if q[0] == d ]
+            ax.errorbar( [ q[2] for q in p ], [ q[3] for q in p ],
+                         [ q[4] for q in p ], fmt = mk, ms = 3, color = 'k',
+                         mfc = 'k' if T == '295' else 'none', lw = 0.5,
+                         label = compare.measured(
+                             f'Stassis et al. 1978, {lbl}' ) )
+        ax.set_title( f'{directions[d]} {d.replace( "xi", "ξ" )}' )
+        ax.set_xlabel( 'ξ [r.l.u.]' )
+        ax.set_xlim( 0, 0.5 )
+        ax.legend( frameon = False, fontsize = 5.5 )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, None )
+    fig.suptitle( 'Lines: model of Stassis et al. 1978 (fitted at 295 K, '
+                  'proposed Zr_sg194.ncmat)', fontsize = 8 )
+    plots.save( fig, 'dispersion.svg' )
 
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title,
@@ -339,8 +452,10 @@ GAMMA_REASON = ( 'No measured electronic heat capacity coefficient of '
                  'part.' )
 
 validation = f"""
-# Validation of Zr_sg194.ncmat against measured total cross sections and
-# measured and evaluated heat capacities and entropies.
+# Validation of the proposed Zr_sg194.ncmat (VDOS of the Born-von Karman
+# model of Stassis et al. 1978) against measured total cross sections,
+# measured and evaluated heat capacities and entropies, and the measured
+# phonon dispersion.
 
 [[plot]]
 kind = "total_xs"
@@ -351,7 +466,8 @@ Malik et al. 1970 and Koester et al. 1981 (shown on request) within 1.2%. \
 Egelstaff 1952 is 4 to 10% above from 0.15 to 8 eV. Salama et al. 1973 \
 scatter mostly within 30%, 8 of 200 points to 33% below and 86% above (5% \
 errors stated). Rapeanu et al. 1973 are within 10% from 3.5 to 5.5 meV, \
-but scatter from 16% to 250% above below the last Bragg edge (2.61 meV)."
+but scatter from 17% to 255% above below the last Bragg edge (2.61 meV). \
+The VDOS of NCrystal 4.4.6 gives the same ratios within 1%."
 xmin = 1e-3
 xmax = 10
 
@@ -381,10 +497,11 @@ title = "below the Bragg cut-off"
 cfg = ["temp=300K"]
 extra_cfg = ["temp=120K", "temp=1039K"]
 comment = "Below the last Bragg edge (2.61 meV) only absorption and \
-inelastic scattering remain. Palevsky 1955 is 5 to 13% above Zr_sg194.ncmat \
-at 300 K, and (shown on request) 16 to 38% above at 120 K and 37 to 48% \
-above at 1039 K. A stiffer phonon spectrum, as the heat capacity calls for, \
-would lower the curves further."
+inelastic scattering remain. Palevsky 1955 is 6 to 14% above Zr_sg194.ncmat \
+at 300 K, and (shown on request) 16 to 38% above at 120 K and 38 to 50% \
+above at 1039 K (the VDOS of NCrystal 4.4.6: 5 to 13%, 16 to 38% and 37 to \
+48%). The phonons measured at 1007 K are 7.5% softer than the model fitted \
+at 295 K (mean of 56 energies), which would raise the curve at 1039 K."
 xmin = 3e-4
 xmax = 5e-3
 
@@ -402,14 +519,16 @@ cfg = [""]
 comment = "Measured points of Skinner and Johnston 1951 (14 to 298 K, \
 corrected for 0.67 mole% Fe, calories of 4.184 J) and NIST-JANAF from 100 \
 K (which follows them from 200 to 300 K), both including the electronic \
-part. Zr_sg194.ncmat (from an embedded atom potential) is above the \
-measured Cp by 6% from 25 to 30 K, 10% from 30 to 60 K and 5% from 60 to \
-100 K, which a harmonic heat capacity without the electronic part can not \
-be: the phonon spectrum has too many low energy modes. Removing the \
-electronic part would only enlarge the excess. Below 25 K the curve is \
-below Cp, where the electronic part is a larger share of Cp. Above 150 K \
-Cp exceeds the harmonic Cv by the electronic part, thermal expansion and \
-anharmonicity."
+part. Zr_sg194.ncmat (force constants fitted to the dispersion at 295 K) \
+is within 1.3% of Cp from 60 to 150 K, but above it by 5.2% from 25 to 30 \
+K and 4.3% from 30 to 60 K, which a harmonic heat capacity without the \
+electronic part can not be: phonons are stiffer at low temperatures than \
+at 295 K (Stassis et al. 1978 measured 4 to 5% higher energies at 5.5 K \
+for the TA mode at A and the E2g mode at Gamma). The VDOS of NCrystal \
+4.4.6, from an embedded atom potential, was 10% above from 30 to 60 K and \
+5% from 60 to 100 K. Below 25 K the curve is below Cp, where the \
+electronic part is a larger share of Cp. Above 150 K Cp exceeds the \
+harmonic Cv by the electronic part, thermal expansion and anharmonicity."
 xmin = 14
 xmax = 600
 
@@ -428,8 +547,8 @@ cfg = [""]
 comment = "Entropy of the smoothed heat capacity of Skinner and Johnston \
 1951 (9.29(4) cal/(K mol) = 38.87 J/(K mol) at 298.16 K) and NIST-JANAF \
 (from 100 K, within 0.1% of it), both including the electronic part. \
-Zr_sg194.ncmat is 6.4% above at 50 K, 5.9% at 100 K and 1.2% at 298 K, \
-which also points to a too soft phonon spectrum."
+Zr_sg194.ncmat is 2.7% above at 50 K, 1.7% at 100 K and 1.1% below at \
+298 K (the VDOS of NCrystal 4.4.6: 6.4%, 5.9% and 1.2% above)."
 xmin = 20
 xmax = 600
 
@@ -440,6 +559,49 @@ gamma_reason = "{GAMMA_REASON}"
 [[plot.data]]
 literature = "janaf_zr002_zr_entropy"
 gamma_reason = "{GAMMA_REASON}"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
+direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
+"Gamma-K-M" = [1, 1, 0] }}
+comment = "Phonon energies measured by inelastic neutron scattering at 295 \
+K (shown) and at 5.5, 773 and 1007 K (on request) by Stassis et al. 1978, \
+along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of \
+their Born-von Karman model fitted at 295 K, whose VDOS is that of \
+Zr_sg194.ncmat. The model is within 2.5% (rms) of the 93 energies at 295 \
+K, 1.1 to 4.1% per branch. At 5.5 K the TA mode at A and the E2g mode at \
+Gamma are 4 to 5% higher than at 295 K. At 773 and 1007 K most phonons \
+are softer (model 6.3% and 7.5% above on average)."
+
+[[plot.data]]
+literature = "stassis1978_zr_295k"
+
+[[plot.data]]
+literature = "stassis1978_zr_5k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1978_zr_773k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1978_zr_1007k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1978_zr_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.005 in xi, smooth by construction."
+branch_reason = "Branches are followed through crossings by the overlap of \
+the eigenvectors at successive xi and named by their polarisation near \
+Gamma, checked as eigenvectors of the dynamical matrix: L along the wave \
+vector, T across it (two equal branches along Gamma-A), T(par) across it \
+in the basal plane and T(perp) along c, A the lower and O the upper of \
+each pair, as in the publication."
+vdos_of_cfg = ""
 """
 
 SKINNER = ref( [ 'G.B.Skinner', 'H.L.Johnston' ], 'Low temperature heat '
@@ -447,8 +609,55 @@ SKINNER = ref( [ 'G.B.Skinner', 'H.L.Johnston' ], 'Low temperature heat '
                'zirconium from 14 to 300 K', 'Journal of the American '
                'Chemical Society 73 (1951) 4549-4550', 1951, skinner_doi )
 
+STASSIS = ref( [ 'C.Stassis', 'J.Zarestky', 'D.Arch', 'O.D.McMasters',
+                 'B.N.Harmon' ], 'Temperature dependence of the normal '
+               'vibrational modes of hcp Zr', 'Physical Review B 18 (1978) '
+               '2632-2642', 1978, '10.1103/PhysRevB.18.2632' )
+
+def datalib_dispersion():
+    for T, ident in ( ( '295', '295k' ), ( '5.5', '5k' ), ( '773', '773k' ),
+                      ( '1007', '1007k' ) ):
+        pts = stassis_points( T )
+        series = []
+        for d, b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+            p = [ q for q in pts if ( q[0], q[1] ) == ( d, b ) ]
+            series.append( { 'temperature_K' : float( T ),
+                             'direction' : directions[d], 'branch' : b,
+                             'xi' : [ q[2] for q in p ],
+                             'energy_meV' : [ q[3] for q in p ],
+                             'energy_err_meV' : [ q[4] for q in p ] } )
+        compare.export_literature(
+            f'stassis1978_zr_{ident}', STASSIS, 'Phonon energies of hcp '
+            f'zirconium at {T} K measured by inelastic neutron scattering '
+            '(triple axis, constant Q) on a single crystal, with the errors '
+            'printed, Table I of the publication, along (0,0,xi) (Gamma-A), '
+            '(xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal '
+            'lattice units, branch labels as published (perp: polarised '
+            'along c, par: in the basal plane). As printed, the zone centre '
+            'B1g energy at 5.5 K is 17.50 meV along Gamma-A and 17.95 meV '
+            'along Gamma-M, and the E2g energy at 295 K 10.59 meV twice and '
+            '10.54 meV once.', 'dispersion', series )
+    model, m = stassis_model(), mass()
+    xi = np.round( np.arange( 0, 0.5 + 1e-9, 0.005 ), 3 )
+    series = []
+    for d, name in directions.items():
+        B = bvk.hcp_bands( model, m, d, np.r_[1e-4, xi[1:]] )
+        series += [ { 'temperature_K' : 295.0, 'direction' : name,
+                      'branch' : b, 'xi' : xi,
+                      'energy_meV' : np.round( np.r_[0 if b[1] == 'A' else
+                                                     E[0], E[1:]], 3 ) }
+                    for b, E in B.items() ]
+    compare.export_literature(
+        'stassis1978_zr_model', STASSIS, 'Phonon branches of hcp zirconium '
+        'calculated from the sixth neighbour modified axially symmetric '
+        'force constants (Table II of the publication) fitted to the '
+        'phonons measured at 295 K, for a=3.232 and c=5.147 Aa and the '
+        'natural mass, along Gamma-A, Gamma-M and Gamma-K-M, at steps of '
+        '0.005 in xi.', 'dispersion', series, calculated = True )
+
 def datalib():
     compare.export_validation( fn, validation )
+    datalib_dispersion()
     T, cp = skinner_points()
     compare.export_literature(
         'skinner1951_zr', SKINNER,
@@ -494,6 +703,7 @@ def main():
     plot_msd( plt )
     plot_cv()
     plot_lowtemp( plt )
+    plot_dispersion( plt )
     plot_xs_exfor( plt )
     plot_xs_cold( plt )
     datalib()

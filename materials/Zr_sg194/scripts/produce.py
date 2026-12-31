@@ -24,7 +24,13 @@
 
 # Writes Zr_sg194.ncmat: the header rewritten, the data lines as in the
 # file of NCrystal 4.4.6 (structure of Wyckoff 1963, COD 9008523, and the
-# VDOS curve digitised from Crocombette et al. 2015).
+# VDOS curve digitised from Crocombette et al. 2015). Also the proposed
+# output/Zr_sg194.ncmat: the same structure with the VDOS of the force
+# constants that Stassis et al. 1978 fitted to the dispersion measured at
+# 295K (Table II, input/stassis1978_table2.csv).
+
+import numpy as np
+from bvkmodel import cell
 
 from ncdataprep import matutils
 
@@ -48,6 +54,14 @@ This crystal structure is also compatible with structure obtained from:
 
    https://www.materialsproject.org/materials/mp-131
 
+{vdos}
+
+The site (-6m2) allows different displacements in the basal plane and
+along c. No measured values were found, and they are taken as isotropic
+(no uij).
+"""
+
+vdos_crocombette = """
 The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
 software from Figure 1 of:
 
@@ -71,16 +85,61 @@ Shelley, Acta Cryst. A47 (1991) 441,
 https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
 from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
 2632, https://doi.org/10.1103/PhysRevB.18.2632.
-
-The site (-6m2) allows different displacements in the basal plane and
-along c. No measured values were found, and they are taken as isotropic
-(no uij).
 """
+
+vdos_stassis = """
+The VDOS curve was calculated for NCrystal from the force constants of the
+sixth-neighbour modified axially symmetric Born-von Karman model fitted
+to the phonon dispersion measured by inelastic neutron scattering at
+295K, Table II of:
+
+   "Temperature dependence of the normal vibrational modes of hcp Zr"
+   C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon
+   Phys. Rev. B 18 (1978) 2632
+   https://doi.org/10.1103/PhysRevB.18.2632
+
+The model reproduces the 93 frequencies measured at 295K (Table I there)
+with a root mean square deviation of 2.5%. Its heat capacity is below Cp
+measured by G. B. Skinner and H. L. Johnston, J. Am. Chem. Soc. 73 (1951)
+4549, https://doi.org/10.1021/ja01154a016 (electronic part included)
+within 1.3% from 60 to 150K, but 5% above it from 25 to 60K, which a
+harmonic heat capacity can not be: phonons at low temperatures are a few
+percent stiffer than at 295K (Stassis et al. measured 1 to 5% higher
+frequencies at 5.5K for most modes). Its mean squared displacement at
+293K is {msd:.5f}Aa^2 (B={b:.3f}Aa^2).
+"""
+
+def stassis_curve():
+    # The VDOS curve of output/vdos_stassis1978.txt (scripts/bvkmodel.py).
+    E, g = np.loadtxt( matutils.subdir( 'output' ) / 'vdos_stassis1978.txt',
+                       unpack = True )
+    return E, g
+
+def bvk_file( vdos, E, g ):
+    # Composer of the data file with the VDOS curve (E, g) and the header
+    # with the text vdos, which may hold {msd} and {b}: the msd (Aa^2) at
+    # 293K of the file and B.
+    import NCrystal as NC
+    def comp( text ):
+        c = NC.NCMATComposer()
+        c.add_comments( [ '<<disableautotitle>>', '', *header.format(
+            vdos = text.strip( '\n' ) ).strip( '\n' ).split( '\n' ) ] )
+        c.set_cellsg( a = cell[0], b = cell[0], c = cell[1], alpha = 90,
+                      beta = 90, gamma = 120, spacegroup = 194 )
+        c.set_atomsites( [ ( 'Zr', 1 / 3, 2 / 3, 1 / 4 ) ] )
+        c.set_dyninfo_vdos( 'Zr', ( E[0], E[-1] ), g )
+        return c
+    msd = NC.directMultiCreate( comp( '' ).create_ncmat(), 'temp=293K'
+                                ).info.atominfos[0].msd
+    return comp( vdos.format( msd = msd, b = 8 * np.pi**2 * msd ) )
 
 def main():
     # Only the header changes: the data lines stay as in NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
-    matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+    matutils.write_ncmat_text( matutils.with_header( src, header.format(
+        vdos = vdos_crocombette.strip( '\n' ) ) ), fn )
+    matutils.write_ncmat( bvk_file( vdos_stassis, *stassis_curve() ), fn,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

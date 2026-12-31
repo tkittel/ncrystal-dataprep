@@ -1,0 +1,71 @@
+{
+ "id": "stassis1978_zr_5k",
+ "reference": {
+  "authors": ["C.Stassis", "J.Zarestky", "D.Arch", "O.D.McMasters", "B.N.Harmon"],
+  "title": "Temperature dependence of the normal vibrational modes of hcp Zr",
+  "publication": "Physical Review B 18 (1978) 2632-2642",
+  "year": 1978,
+  "doi": "10.1103/PhysRevB.18.2632"
+ },
+ "origin": "Phonon energies of hcp zirconium at 5.5 K measured by inelastic neutron scattering (triple axis, constant Q) on a single crystal, with the errors printed, Table I of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch labels as published (perp: polarised along c, par: in the basal plane). As printed, the zone centre B1g energy at 5.5 K is 17.50 meV along Gamma-A and 17.95 meV along Gamma-M, and the E2g energy at 295 K 10.59 meV twice and 10.54 meV once.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "xi": [0.5],
+   "energy_meV": [7.86],
+   "energy_err_meV": [0.17]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-A",
+   "branch": "LO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+   "energy_meV": [17.5, 18.41, 18.61, 19.23, 18.2, 17.37],
+   "energy_err_meV": [0.62, 0.41, 0.41, 0.41, 0.33, 0.21]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-A",
+   "branch": "TO",
+   "xi": [0.0, 0.5],
+   "energy_meV": [11.0, 7.86],
+   "energy_err_meV": [0.08, 0.17]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "xi": [0.5],
+   "energy_meV": [17.37],
+   "energy_err_meV": [0.21]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-M",
+   "branch": "LO",
+   "xi": [0.0],
+   "energy_meV": [11.0],
+   "energy_err_meV": [0.08]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-M",
+   "branch": "TO(perp)",
+   "xi": [0.0],
+   "energy_meV": [17.95],
+   "energy_err_meV": [0.62]
+  },
+  {
+   "temperature_K": 5.5,
+   "direction": "Gamma-M",
+   "branch": "TO(par)",
+   "xi": [0.0],
+   "energy_meV": [11.0],
+   "energy_err_meV": [0.08]
+  }
+ ]
+}

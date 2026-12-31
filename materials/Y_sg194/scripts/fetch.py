@@ -54,6 +54,10 @@ WAKABAYASHI = ( '10.1103/PhysRevB.25.5122', (
     'N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982)'
     ' 5122' ) )
 
+SINHA = ( '10.1103/PhysRevB.1.2430', (
+    'S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai,'
+    ' Phys. Rev. B 1 (1970) 2430' ) )
+
 # Tables of publications, transcribed (all rows, digits as printed).
 
 TABLES = {
@@ -247,6 +251,133 @@ gamma2,900.2
 alpha3,-9.9
 beta3,-1236.0
 gamma3,-921.0
+''' ),
+    'sinha1970_table1.csv' : ( *SINHA, '''\
+# Sinha, Brun, Muhlestein and Sakurai, Phys. Rev. B 1 (1970) 2430, Table I
+# (p. 2434): phonon frequencies (THz) of yttrium at 295 K with their
+# errors, measured by inelastic neutron scattering (triple axis, constant
+# Q) on a strain annealed single crystal of about 4 cm3, along (0,0,z) in
+# units of 2pi/c, (z,0,0) in units of 4pi/(sqrt3 a) and (z,z,0) in units
+# of 4pi/a (z printed zeta), branches as printed (perp: polarised along c,
+# par: in the basal plane). All 91 rows, block by block.
+q,branch,zeta,nu_THz,sd_THz
+"(0,0,z)2pi/c",Delta1(LA),0.2,1.37,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.225,1.54,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.25,1.71,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.275,1.90,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.3,2.05,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.325,2.21,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.35,2.35,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.375,2.52,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.4,2.66,0.02
+"(0,0,z)2pi/c",Delta1(LA),0.425,2.82,0.03
+"(0,0,z)2pi/c",Delta1(LA),0.45,2.96,0.03
+"(0,0,z)2pi/c",Delta1(LA),0.475,3.05,0.03
+"(0,0,z)2pi/c",Delta1(LA),0.5,3.20,0.04
+"(0,0,z)2pi/c",Delta2(LO),0.0,4.64,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.05,4.65,0.06
+"(0,0,z)2pi/c",Delta2(LO),0.1,4.60,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.2,4.40,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.225,4.27,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.25,4.28,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.275,4.24,0.04
+"(0,0,z)2pi/c",Delta2(LO),0.3,4.10,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.325,4.07,0.05
+"(0,0,z)2pi/c",Delta2(LO),0.35,3.88,0.04
+"(0,0,z)2pi/c",Delta2(LO),0.375,3.79,0.03
+"(0,0,z)2pi/c",Delta2(LO),0.4,3.84,0.04
+"(0,0,z)2pi/c",Delta2(LO),0.45,3.66,0.02
+"(0,0,z)2pi/c",Delta2(LO),0.475,3.42,0.03
+"(0,0,z)2pi/c",Delta5(TA),0.25,0.95,0.02
+"(0,0,z)2pi/c",Delta5(TA),0.275,1.05,0.02
+"(0,0,z)2pi/c",Delta5(TA),0.4,1.67,0.04
+"(0,0,z)2pi/c",Delta5(TA),0.425,1.80,0.05
+"(0,0,z)2pi/c",Delta6(TO),0.0,2.68,0.03
+"(0,0,z)2pi/c",Delta6(TO),0.1,2.69,0.02
+"(0,0,z)2pi/c",Delta6(TO),0.2,2.48,0.03
+"(0,0,z)2pi/c",Delta6(TO),0.25,2.47,0.03
+"(0,0,z)2pi/c",Delta6(TO),0.3,2.27,0.05
+"(0,0,z)2pi/c",Delta6(TO),0.35,2.23,0.05
+"(0,0,z)2pi/c",Delta6(TO),0.4,2.20,0.02
+"(0,0,z)2pi/c",Delta6(TO),0.5,1.96,0.02
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.1,1.19,0.02
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.15,1.93,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.2,2.48,0.06
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.25,3.19,0.06
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.3,3.45,0.06
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.35,3.80,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.4,3.83,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.45,3.91,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma1(LA),0.5,4.02,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.0,4.64,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.1,4.65,0.06
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.2,4.58,0.06
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.3,4.42,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.4,4.28,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma3(TOperp),0.5,4.14,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma3(TAperp),0.3,2.25,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma3(TAperp),0.4,2.45,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma3(TAperp),0.5,2.67,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.0,2.68,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.05,2.71,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.075,2.86,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.1,2.94,0.02
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.125,3.12,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.15,3.23,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.175,3.33,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.2,3.53,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.225,3.66,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.25,3.72,0.08
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.275,3.83,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.3,3.78,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.35,3.99,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.4,4.08,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma1(LO),0.45,4.10,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma4(TApar),0.3,2.03,0.02
+"(z,0,0)4pi/sqrt3 a",Sigma4(TApar),0.4,2.29,0.03
+"(z,0,0)4pi/sqrt3 a",Sigma4(TApar),0.5,2.30,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma4(TOpar),0.3,3.53,0.04
+"(z,0,0)4pi/sqrt3 a",Sigma4(TOpar),0.4,3.90,0.05
+"(z,0,0)4pi/sqrt3 a",Sigma4(TOpar),0.5,4.04,0.05
+"(z,z,0)4pi/a",T3(TAperp),0.2,2.36,0.02
+"(z,z,0)4pi/a",T3(TAperp),0.302,3.19,0.02
+"(z,z,0)4pi/a",T3(TAperp),0.406,3.73,0.03
+"(z,z,0)4pi/a",T3(TAperp),0.5,4.14,0.04
+"(z,z,0)4pi/a",T2(TOperp),0.0,4.64,0.05
+"(z,z,0)4pi/a",T2(TOperp),0.1,4.53,0.05
+"(z,z,0)4pi/a",T2(TOperp),0.2,4.31,0.03
+"(z,z,0)4pi/a",T2(TOperp),0.25,4.06,0.02
+"(z,z,0)4pi/a",T2(TOperp),0.3,3.69,0.02
+"(z,z,0)4pi/a",T2(TOperp),0.333,3.43,0.02
+"(z,z,0)4pi/a",T2(TOperp),0.36,3.25,0.02
+"(z,z,0)4pi/a",T2(TOperp),0.4,2.91,0.02
+"(z,z,0)4pi/a",T2(TOperp),0.5,2.67,0.04
+''' ),
+    'sinha1970_table3.csv' : ( *SINHA, '''\
+# Sinha, Brun, Muhlestein and Sakurai, Phys. Rev. B 1 (1970) 2430, Table
+# III (p. 2436): force constants (dyn/cm) of the sixth-neighbour modified
+# axially symmetric model fitted to the dispersion at 295 K, in the general
+# tensor (GTF) and the modified axially symmetric (MAS) notation of the
+# Appendix (pp. 2440-2441), one row per neighbour shell and constant. G3 is
+# printed -290.9 with a subscript 5.
+neighbor,GTF_symbol,GTF_value_dyn_per_cm,MAS_symbol,MAS_value_dyn_per_cm
+1,A1,4513.1,delta1,2047.2
+1,B1,418.8,eps1x,-1628.4
+1,G1,11518.7,eps1z,-3640.7
+2,a1,3986.7,alpha2,10124.0
+2,b1,9048.7,beta2x,1455.7
+2,g1,510.36,beta2z,510.36
+3,A2,1211.5,delta3,-273.15
+3,B2,-3159.0,eps3x,1211.5
+3,G2,-512.16,eps3z,1510.6
+4,a2,-178.3,beta4x,-178.3
+4,g2,-83.0,alpha4+beta4z,-83.0
+5,A3,928.0,delta5,39.31
+5,B3,1085.2,eps5x,456.3
+5,G3,-290.95,eps5z,-582.0
+6,a3,-93.00,alpha6,1855.9
+6,b3,1762.9,beta6x,-93.00
+6,g3,592.7,beta6z,592.7
 ''' ) }
 
 def tables( p ):

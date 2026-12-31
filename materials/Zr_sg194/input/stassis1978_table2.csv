@@ -1,0 +1,26 @@
+# Stassis, Zarestky, Arch, McMasters and Harmon, Phys. Rev. B 18 (1978)
+# 2632, Table II (p. 2637): force constants (10^3 dyn/cm = N/m) of the
+# modified axially symmetric model of DeWames et al. (notation of that
+# paper) fitted to the dispersion measured at 295 K. K(n,i-j) is the bond
+# stretching and C_Bx, C_Bz the bond bending constants of the n-th
+# neighbours (1-2 on the other sublattice, 1-1 on the same), as written in
+# Table 3 Zr of Landolt-Boernstein III/13a (p. 177): Phi_ij = K R_i R_j /
+# R^2 + C_B delta_ij, C_B = C_Bx for i = j = x, y and C_Bz for i = j = z.
+constant,value_1e3_dyn_per_cm
+"K(1,1-2)",39.74
+"C_Bx(1,1-2)",-3.77
+"C_Bz(1,1-2)",-12.88
+"K(2,1-1)",22.80
+"C_Bx(2,1-1)",-0.70
+"C_Bz(2,1-1)",3.28
+"K(3,1-2)",-4.60
+"C_Bx(3,1-2)",-0.39
+"C_Bz(3,1-2)",-1.45
+"K(4,1-1)+C_Bz(4,1-1)",8.40
+"C_Bx(4,1-1)",0.43
+"K(5,1-2)",1.95
+"C_Bx(5,1-2)",0.28
+"C_Bz(5,1-2)",-0.26
+"K(6,1-1)",1.48
+"C_Bx(6,1-1)",1.71
+"C_Bz(6,1-1)",0.10

@@ -1,0 +1,107 @@
+NCMAT v8
+#
+# Yttrium (Y, hcp, hexagonal, SG-194 / P6_3/mmc)
+#
+# Under usual conditions this phase exists from 0 to 1751K.
+#
+# Structure converted from:
+#
+#    "The crystal structures and lattice parameters of high-purity
+#     scandium, yttrium and the rare earth metals"
+#    F. H. Spedding, A. H. Daane and K. W. Herrmann
+#    Acta Crystallographica 9 (1956) 559
+#    DOI: https://dx.doi.org/10.1107/S0365110X5600156X
+#    Crystallography Open Database entry 9010984
+#    https://www.crystallography.net/cod/9010984.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008521.html
+#    https://www.materialsproject.org/materials/mp-112
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# sixth-neighbour modified axially symmetric Born-von Karman model fitted
+# to the phonon dispersion measured by inelastic neutron scattering at
+# 295K, Table III of:
+#
+#    "Lattice dynamics of yttrium at 295 K"
+#    S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai
+#    Phys. Rev. B 1 (1970) 2430
+#    https://doi.org/10.1103/PhysRevB.1.2430
+#
+# The model reproduces the 91 frequencies measured (Table I there) with a
+# root mean square deviation of 3.3% (the transverse acoustic branches
+# along Gamma-M 7 to 8%). The curve used before, from the Y section of
+# Landolt-Boernstein III/13A (https://doi.org/10.1007/10201666_50), is the
+# spectrum of the same model, but starts at 4.2meV, and the E^2 law that
+# NCrystal puts below its first point gives too many phonons there.
+#
+# Its mean squared displacement at 295K is 0.0109Aa^2 (B=0.86Aa^2),
+# 5% above the value recommended in [1] (B=0.82(2)Aa^2). Its Debye
+# temperature at 0K is 245K, against 244.4(5)K measured in [3]. Its
+# heat capacity is within 1% of the evaluated one of [4] less the electronic
+# part of [3] at 5K, but 11 and 13% above it at 10 and 15K and 5% from 20
+# to 30K, which a harmonic heat capacity can not exceed (2% from 20 to 30K
+# if the enhancement of the electronic part measured at low temperatures
+# fades). From 30 to 298K it is within 2.4% of [4]. Against
+# the calorimetry of [2] (a less pure sample, 1.4 to 2.3% below [4] from 40
+# to 100K) it is 7% above from 20 to 30K and 3.3% from 30 to 60K.
+#
+# The site (-6m2) allows different displacements in the basal plane and
+# along c. They are taken as isotropic (no uij): [1] recommends values 4%
+# smaller along c.
+#
+# References:
+#  [1]: N. Gopi Krishna and D. B. Sirdeshmukh, "Compilation of temperature
+#       factors of hexagonal close packed elements", Acta Cryst. A54 (1998)
+#       513, https://doi.org/10.1107/S0108767398004176
+#  [2]: L. D. Jennings, R. E. Miller and F. H. Spedding, "Lattice heat
+#       capacity of the rare earths. Heat capacities of yttrium and lutetium
+#       from 15-350 K", J. Chem. Phys. 33 (1960) 1849,
+#       https://doi.org/10.1063/1.1731516
+#  [3]: T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome,
+#       "Low-temperature heat capacity of electrotransport-purified
+#       scandium, yttrium, gadolinium, and lutetium", Phys. Rev. B 31 (1985)
+#       235, https://doi.org/10.1103/PhysRevB.31.235
+#  [4]: J. W. Arblaster, "Selected values of the thermodynamic properties of
+#       scandium, yttrium, and the lanthanide elements", Handbook on the
+#       Physics and Chemistry of Rare Earths 43 (2013) 321, Table 20,
+#       https://doi.org/10.1016/B978-0-444-59536-2.00005-2
+#
+@CELL
+  lengths 3.6474 !! 5.7306
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  Y 1/3 2/3 1/4
+@DYNINFO
+  element Y
+  fraction 1
+  type vdos
+  vdos_egrid 0.0001477181535 0.019744993189023
+  vdos_density .007292934 .01924856 .0380189 .06252794 .09229746 .1322293
+     .1728784 .2235703 .2782075 .3391812 .4078065 .4825292 .5632297 .6514623
+     .7402926 .8458608 .9493966 1.059388 1.186596 1.311054 1.433121 1.599065
+     1.749946 1.86723 2.086138 2.156198 2.357531 2.599154 2.803954 2.968583
+     3.20112 3.385954 3.658901 3.810618 4.156016 4.328297 4.669749 4.927035
+     5.241468 5.38637 5.919113 6.117815 6.419815 6.930559 7.06219 7.623388
+     8.009555 8.287164 9.060813 9.163153 9.725546 10.19708 10.78446 11.28755
+     11.83978 12.24412 13.21886 13.52959 14.40474 15.06911 15.93159 16.77554
+     17.62774 20.1377 23.47428 26.21607 28.9997 31.80939 35.73657 40.26082
+     47.77099 52.09056 52.50494 53.62459 53.36993 54.56597 54.73156 55.77815
+     55.99216 57.28169 57.55524 58.31334 59.59224 59.94636 61.20589 61.445
+     62.74374 63.40632 64.1575 65.15782 66.03979 67.6055 67.61722 69.12434
+     69.85101 71.57034 73.39035 75.07765 74.86986 76.01031 72.92277 69.55702
+     68.49332 67.80277 66.20741 63.71299 63.42414 63.02243 63.75124 64.29797
+     65.74915 67.24289 68.01976 68.50086 68.56267 68.86538 69.10772 68.12318
+     65.91426 63.31869 62.18661 60.75959 59.7699 60.22015 61.31983 61.42037
+     62.22021 62.89737 64.6087 65.07688 65.99914 67.72721 68.76723 70.31453
+     71.40153 73.82147 74.96252 77.3638 78.75628 81.15159 83.81159 86.5309
+     88.94726 92.30392 95.92193 99.26712 102.9968 107.4395 109.616 103.0154
+     98.90271 98.19876 99.27955 100.4177 101.6783 103.3521 104.5305 106.56
+     105.3396 92.20182 85.4818 82.57036 84.13511 86.90882 98.32501 109.7852
+     95.04821 86.39616 68.8759 57.739 51.61771 47.83591 47.49733 48.41934 49.51735
+     50.2213 52.61434 54.16761 56.5836 58.71649 62.0105 65.5838 69.23553 74.23968
+     79.33373 87.58407 97.73201 115.1356 156.7373 133.4557 120.663 115.9256
+     113.9791 109.85 92.99758 89.50845 64.54127 48.28735 27.35831 0

@@ -1,11 +1,19 @@
 # Y_sg194
 
-Header only: the data lines of NCrystal 4.4.6 are kept.
+Proposed: a new VDOS, from the force constants that Sinha et al. 1970
+fitted to the dispersion they measured at 295K (`output/Y_sg194.ncmat`),
+the model behind the curve of the file. Until the maintainer decides,
+`results/Y_sg194.ncmat` keeps the data lines of NCrystal 4.4.6 with a new
+header.
 
 ## Summary
 
 Changes of `results/Y_sg194.ncmat` against Y_sg194.ncmat of NCrystal
-4.4.6: only the header. No effect on cross sections or Bragg edges.
+4.4.6: only the header. No effect on cross sections or Bragg edges. The
+proposed `output/Y_sg194.ncmat` has the same structure and header, with
+the VDOS of the Born-von Karman model of Sinha et al. 1970 and its
+numbers in place of the curve of Landolt-Boernstein (see Dynamics:
+Born-von Karman model of Sinha et al. 1970).
 
 - Title with formula, lattice system and space group, phase range 0 to
   1751K (alpha-beta transition, Arblaster 2013).
@@ -41,9 +49,9 @@ Triage found no physics problem, checked here:
 
 ## Dynamics: heat capacity
 
-The only curve set is the VDOS of the file (Landolt-Boernstein): no
-candidate is held (the Materials Project has no phonons of Y). Measured
-heat capacity:
+Curves: the VDOS of the file (Landolt-Boernstein) and the proposed one
+from the model of Sinha et al. 1970 (next section). The Materials Project
+has no phonons of Y. Measured heat capacity:
 
 - Jennings, Miller and Spedding 1960, Table I: smoothed Cp and entropy of
   yttrium from 15 to 340K (measured points not printed, deposited with the
@@ -137,13 +145,79 @@ removed. From 10 to 26K the two agree and lie within 2% of Arblaster.
 - The msd at 295K, 7.7% above the X-ray value of Gopi Krishna and
   Sirdeshmukh (3.2 standard deviations), points the same way.
 
-Decision: no candidate to compare with, so the curve is kept, with the
-fault stated in the header (numbers against Arblaster 2013 and Jennings et
-al. 1960). Arblaster 2013 confirms the fault below 30K, and shows the
-curve right within the uncertainty of the electronic part above 60K. A
-question in `open.json`.
+Arblaster 2013 confirms the fault below 30K, and shows the curve right
+within the uncertainty of the electronic part above 60K.
 
-## Born-von Karman model of Wakabayashi et al. 1982 (no data file)
+## Dynamics: Born-von Karman model of Sinha et al. 1970
+
+S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai, Phys. Rev. B 1
+(1970) 2430, measured the phonons of a Y single crystal (about 4 cm3) at
+295K by inelastic neutron scattering (Table I, p. 2434, 91 frequencies in
+THz) and fitted a sixth-neighbour modified axially symmetric (MAS) model
+to their Fourier coefficients, the elastic constants and the M point
+frequencies (Table III, p. 2436, dyn/cm, in GTF and MAS notation). The
+model is complete. Landolt-Boernstein (Fig. 2 Y) calculates its frequency
+spectrum from this model, and the curve of the file is that spectrum.
+
+`scripts/bvkmodel.py` builds it with `bvk.hcp_mas` for the cell of the
+file and the natural mass, and writes its VDOS on a 96^3 mesh. The MAS
+constants of the Appendix (pp. 2440-2441) give K and C_B of the form of
+`bvk.hcp_mas`: for like atoms (2nd, 4th, 6th neighbours) alpha, beta_x,
+beta_z are K, C_Bx, C_Bz (alpha4 + beta4z the K of the 4th), for unlike
+atoms delta multiplies 12 x_i x_j / a^2, so K = delta (4 + 3 g^2), delta
+(16 + 3 g^2), delta (28 + 3 g^2) for the 1st, 3rd and 5th (g = c/a), and
+eps_x, eps_z are C_Bx, C_Bz. The tensors so built give back all 17 GTF
+constants of Table III within their rounding (G1 11519.8 against 11518.7,
+the others within 0.1 dyn/cm).
+
+Against Table I (`plots/dispersion.svg`): rms 3.3%, mean +0.1%. Per
+branch: Delta1(LA) 2.5, Delta2(LO) 1.5, Delta5(TA) 6.9, Delta6(TO) 2.8,
+Sigma1(LA) 4.6, Sigma1(LO) 1.2, Sigma3(TAperp) 6.8, Sigma3(TOperp) 1.0,
+Sigma4(TApar) 7.9 (mean -5.6), Sigma4(TOpar) 2.4, T3(TAperp) 2.2,
+T2(TOperp) 2.5%. The paper says the TA branches along Gamma-M fit worst.
+
+![Dispersion](results/plots/dispersion.svg)
+
+The curve of the file starts at 4.2 meV, and NCrystal puts an E^2 law
+through its first point below. Above 5 meV the two curves agree within
+1.3% of the peak (mean |difference|, `plots/vdos.svg`), and the fraction
+of modes below 5 meV is 0.0155 in the file and 0.0142 in the model. Cv
+against Arblaster 2013 and Jennings et al. 1960, as in the table above:
+
+| curve, set, electronic part | 5-10K | 10-15K | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-340K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| file, Arblaster, gamma T | +16.4% | +19.5% | +17.6% | +6.9% | +2.2% | +0.5% | +0.4% | +1.1% | +15.3% | +3.8% | +1.7% | +1.1% |
+| proposed, Arblaster, gamma T | +0.8% | +10.5% | +13.2% | +5.1% | +1.8% | +0.4% | +0.4% | +1.1% | +10.6% | +2.8% | +1.3% | +0.9% |
+| proposed, Arblaster, gamma T/1.74 | | | | +1.8% | +0.2% | -1.1% | -1.8% | -2.4% | -2.3% | +0.1% | -0.6% | -1.4% |
+| proposed, Jennings, gamma T | | | +9.7% | +7.1% | +3.3% | +2.5% | +1.3% | +0.7% | +4.6% | +3.2% | +2.7% | +1.7% |
+| proposed, Cetas first, a1 T | +23.1% | +18.7% | +13.3% | +7.5% | | | | | | | | |
+| proposed, Cetas second, a1 T | +12.4% | +15.6% | +12.1% | +6.9% | | | | | | | | |
+
+Debye temperatures from Cv of the proposed curve at 0, 5, 10, 15, 20, 30,
+40, 60, 100K: 245, 243, 226, 207, 201, 202, 204, 206, 208K (file 232,
+232, 220, 204, 200, 201, 203, 206, 208K, Arblaster less gamma T 244.4(5)
+(Tsang), 244, 233, 216, 206, 204, 206, 207, 210K).
+
+- The model fixes the Debye temperature at 0K (245K against 244.4(5)K)
+  and Cv at 5K (+0.8% instead of +16.4%), and lowers the excess at 10
+  and 15K (10.5 and 13.2% instead of 19.5 and 17.6%). It is still above
+  Cp - gamma T from 10 to 30K, which a harmonic Cv can not be: about the
+  TA branches polarised in the basal plane along Gamma-M, fitted 5.6% low.
+- B at 295K 0.860 Aa^2, 4.9% (2.0 sd) above the X-ray value of Gopi
+  Krishna and Sirdeshmukh 0.82(2) (file 0.883, +7.7%, 3.2 sd). Sears and
+  Shelley 1991 (fitted to the spectrum of the same model) 0.855.
+- Above 30K and in total cross sections (within 0.1%) the two curves are
+  the same.
+- Table IV (G functions for the Debye-Waller factor) is not used: G
+  vanishes at 0K and G(2)/G(1) is 3.65, so it is not a plain Debye-Waller
+  function of T/theta0, and its definition (Eq. (6)) was not needed: the
+  msd comes from the VDOS.
+
+The model is better than the curve of the file below 20K and in the msd,
+and the same elsewhere: it is proposed (`output/Y_sg194.ncmat`, header with
+the remaining fault). The choice is in `open.json`.
+
+## Born-von Karman model of Wakabayashi et al. 1982 (no data candidate)
 
 Wakabayashi, Scherm and Smith, Phys. Rev. B 25 (1982) 5122, Table V (p.
 5129), refitted the dispersion of Y of Sinha et al. 1970 (the data behind
@@ -197,9 +271,16 @@ below 20K in Cv and at 295K in B, is an assumption, not a measurement.
 COD 9010984, 9008521 (CC0), mp-112 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
 Jennings et al. 1960 (I), Tsang et al. 1985 (VII), Cetas et al. 1969 (VII,
-VIII), Arblaster 2013 (20) and Wakabayashi et al. 1982 (the Y column of V)
-transcribed in `scripts/fetch.py` (`input/*.csv`), rows checked against
-the pages.
+VIII), Arblaster 2013 (20), Wakabayashi et al. 1982 (the Y column of V)
+and Sinha et al. 1970 (I, III) transcribed in `scripts/fetch.py`
+(`input/*.csv`), rows checked against the pages (Table III also by the
+GTF to MAS relations above).
+
+Misprints in Table 3 Y of Landolt-Boernstein III/13a (p. 168), which
+lists the model in the K, C_B form: K1 is 23.239 N/m, Sinha et al. give
+delta1 2047.2 dyn/cm, that is K1 = 23.349 N/m, and C_Bz of the 2nd
+neighbours is 0.150 N/m against beta2z 510.36 dyn/cm (0.510 N/m) of
+Table III.
 
 ## Validation data (`results/datalib/`)
 
@@ -210,6 +291,9 @@ the pages.
   Koester et al. 1% above at 1.26 and 5.19 eV. Below the Bragg cut-off
   (2.05 meV) Rustad et al. are 12 to 17% above.
 - Debye-Waller factor: Gopi Krishna and Sirdeshmukh 1998.
+- Dispersion: Table I of Sinha et al. 1970 and the branches of their
+  model.
+- The validation files are written for the proposed file.
 - Heat capacity: Arblaster 2013 (an evaluation) from 5K and Jennings et
   al. 1960 from 15K, less gamma T with gamma from gamma/1.74 to gamma
   (Tsang et al. 1985), and Cetas et al. 1969 from 10 to 26K less their own
@@ -221,14 +305,12 @@ the pages.
 
 ## Open issues
 
-- The curve has too many low energy phonons (heat capacity 16 to 20%
-  above Arblaster 2013 less the electronic part from 5 to 15K, Debye
-  temperature at 0K 232K against 244.4(5)K), stated in the header.
-  Question in `open.json`.
+- Whether the VDOS of the model of Sinha et al. 1970 replaces the curve
+  of the file (proposed). Its remaining fault: Cv 10 to 13% above
+  Arblaster 2013 less gamma T at 10 and 15K. Question in `open.json`.
 - The Born-von Karman model of Wakabayashi et al. 1982 does not give a
   VDOS without the delta1 and delta3 the paper leaves out (theta0 232 to
-  253K for plausible values): no candidate. Own DFT phonons remain the
-  candidate to build.
+  253K for plausible values): no candidate.
 
 ## References
 
@@ -252,3 +334,8 @@ the pages.
   https://doi.org/10.1103/PhysRevB.25.5122
 - N. Gopi Krishna and D. B. Sirdeshmukh, Acta Cryst. A54 (1998) 513,
   https://doi.org/10.1107/S0108767398004176
+- S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai, "Lattice
+  dynamics of yttrium at 295 K", Phys. Rev. B 1 (1970) 2430,
+  https://doi.org/10.1103/PhysRevB.1.2430
+- H. R. Schober and P. H. Dederichs, Landolt-Boernstein III/13a (1981),
+  https://doi.org/10.1007/b19988: Y Table 3 and Fig. 2 (pp. 167-169)

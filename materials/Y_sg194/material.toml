@@ -1,12 +1,14 @@
 stdlib = [ "Y_sg194.ncmat" ]
-slow = [ "fetch.py" ]
+slow = [ "fetch.py", "bvkmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 60
-changelog = """Y_sg194.ncmat: header updated (phase range, structure \
-credited to Spedding et al. 1956, which Wyckoff 1963 reproduces, compatible \
-structures with addresses incl. Materials Project mp-112, section of \
-Landolt-Boernstein of the VDOS, msd against measured values, note that \
-the VDOS has too many low energy phonons, with the heat capacity against \
-the evaluation of Arblaster 2013 and against Jennings et al. 1960, and the \
-Debye temperature at 0K against Tsang et al. 1985, note on isotropic \
-displacements). Data unchanged."""
+changelog = """Y_sg194.ncmat: VDOS calculated from the force constants that \
+Sinha et al. 1970 fitted to the phonon dispersion measured at 295K (the \
+model behind the curve of Landolt-Boernstein used before, whose low energy \
+end gave too many phonons), which brings the Debye temperature at 0K to \
+245K (measured 244.4(5)K, was 232K) and the mean squared displacement at \
+295K 5% above the measured one (was 8%), header updated (phase range, \
+structure credited to Spedding et al. 1956, which Wyckoff 1963 reproduces, \
+compatible structures with addresses incl. Materials Project mp-112, \
+source of the VDOS, heat capacity against Arblaster 2013 and Jennings et \
+al. 1960, note on isotropic displacements)."""
