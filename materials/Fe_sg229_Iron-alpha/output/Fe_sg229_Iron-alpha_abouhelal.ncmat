@@ -1,0 +1,103 @@
+NCMAT v8
+#
+# Alpha iron (alpha-Fe, ferrite, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 1184K, and again as
+# delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point
+# at 1042K [1]. NCrystal does not model magnetic scattering: for unpolarised
+# neutrons the magnetic Bragg scattering adds about 8% to the (110) peak and 3%
+# to the (200) peak (estimated with a moment of 2.2 Bohr magnetons and the
+# magnetic form factor of Fe), and the scattering by spin waves and, over the
+# Curie point, the paramagnetic scattering are missing: at 1100K the measured
+# cross section below the Bragg cut-off exceeds the calculated one by 19% [2].
+#
+# Can be used to model low-carbon steel, where it is the primary phase.
+#
+# The crystal structure (229, bcc) is well known and available from many
+# sources. The only parameter to determine is the lattice parameter, which
+# affects d-spacings and material density. It is the value at 300K, a=2.8676Aa,
+# of the parameterisation a=1.602e-8 T^2 + 2.059e-5 T + 2.860 (a in Aa, T in K,
+# for 295 to 1183K) of:
+#
+#    "Lattice Constant of Iron and Austenite Including Its Supersaturation
+#     Phase of Carbon"
+#    I. Seki and K. Nagata, ISIJ International 45 (2005) 1789
+#    https://doi.org/10.2355/isijinternational.45.1789
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008536.html
+#    https://www.crystallography.net/cod/9006588.html
+#    https://www.crystallography.net/cod/9013414.html
+#    https://www.crystallography.net/cod/9013463.html
+#    https://www.materialsproject.org/materials/mp-13
+#
+# The VDOS curve was calculated for NCrystal from the force constants (Table
+# 5) of a fifth neighbour Born-von Karman model fitted to the phonons of iron
+# measured at room temperature (Tables 3 and 4) in [5].
+#
+# Its branches are within 1.6% (rms) of the phonon frequencies measured at room
+# temperature in [5]. The mean squared displacement at 293K is 0.00421Aa^2
+# (B=0.332Aa^2), 5.0% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat
+# capacity is 15 to 18% above the recommended Cp [4] less the electronic part
+# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the uncertainty of 1.7%
+# stated there, as is that of the curve digitised from Figure 5 of Minkiewicz et
+# al. (Fe_sg229_Iron-alpha.ncmat): either the phonons are stiffer at low
+# temperatures, or the recommended Cp is too low there ([4] lists measurements
+# deviating from it by up to 30% below 80K). Its Debye temperature at 0K is 490K
+# (465(3)K [4]).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: NIST-JANAF Thermochemical Tables, table Fe-004,
+#       https://janaf.nist.gov/tables/Fe-004.html
+#  [2]: H. Palevsky and D. J. Hughes, "Magnetic Inelastic Scattering of
+#       Slow Neutrons", Phys. Rev. 92 (1953) 202 (abstract), EXFOR
+#       11714002
+#  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [4]: P. D. Desai, "Thermodynamic Properties of Iron and Silicon",
+#       J. Phys. Chem. Ref. Data 15 (1986) 967,
+#       https://doi.org/10.1063/1.555761
+#  [5]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
+#       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
+#       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+#
+@CELL
+  cubic 2.8676
+@SPACEGROUP
+  229
+@ATOMSITES
+  Fe 0 0 0
+@DYNINFO
+  element Fe
+  fraction 1
+  type vdos
+  vdos_egrid 0.00029063651606214 0.038848414313639
+  vdos_density .003332601 .009664542 .01873947 .03132645 .0465795 .06444737
+     .08195634 .1097451 .1392002 .1659379 .2043397 .2364096 .2816048 .3205706
+     .3673551 .4157291 .4712297 .5249359 .5856918 .6428843 .7159708 .7779059
+     .8598623 .9274115 1.013239 1.09581 1.17305 1.265414 1.366905 1.461858
+     1.563092 1.656943 1.791683 1.911734 1.986691 2.142016 2.242276 2.395473
+     2.479942 2.64306 2.829634 2.972654 3.123108 3.206526 3.404124 3.576906
+     3.820545 3.952157 4.084436 4.27706 4.601142 4.65408 4.869135 5.177195
+     5.349824 5.554215 5.732278 6.066846 6.366344 6.541408 6.778331 7.062345
+     7.347923 7.819922 7.827228 8.257851 8.606647 8.887072 9.263733 9.613656
+     10.05869 10.3576 10.68473 11.13301 11.63129 11.9688 12.48977 13.10289
+     13.25324 14.05273 14.40781 15.02044 15.64469 16.39147 17.01685 17.46137
+     18.34289 19.15415 20.03234 20.79194 21.96584 22.83303 24.01652 25.34087
+     26.99299 29.07399 32.31638 33.51445 34.06418 34.94093 35.28835 35.67365
+     36.47075 37.26932 37.56708 38.40881 39.06585 39.64403 40.55121 41.2022
+     42.2139 43.12406 43.59875 44.54562 45.70834 46.53654 47.57629 48.78974
+     50.14752 51.37094 52.52081 54.1703 50.8984 47.04492 45.30766 43.93591 43.5746
+     43.0077 43.01824 42.57495 42.83771 43.32281 44.03255 44.85027 45.80334
+     47.39679 49.76888 53.47371 60.0459 58.2009 56.44287 55.07323 53.3989 52.13623
+     50.62223 49.43449 48.23378 46.90461 45.81798 44.68592 43.46542 42.32631
+     40.66944 39.37678 37.71538 36.48867 35.60828 34.67997 33.87327 33.14061
+     32.67313 32.20264 31.8117 31.82644 31.41463 30.99954 31.45073 31.32276
+     31.71652 32.18985 32.69025 33.30386 34.37685 35.56716 37.10118 39.36612
+     41.59988 45.31927 50.06653 58.87772 73.77168 91.00769 98.08798 103.0854
+     99.31437 75.22859 63.54296 55.43479 49.19288 44.14865 39.56628 35.39571
+     31.50651 27.94791 24.25231 20.73965 16.95217 12.70531 6.821885 0

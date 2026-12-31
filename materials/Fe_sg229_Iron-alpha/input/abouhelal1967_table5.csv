@@ -1,0 +1,20 @@
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 5 (p. 64):
+# Born-von Karman fifth neighbour general force constants of bcc iron at
+# room temperature (1e4 dyn/cm = 10 N/m), fitted to the phonons of Tables 3
+# and 4, with the symbols and components printed for the neighbour at
+# (a/2)(111) etc. Footnote: the error is about 0.025e4 dyn/cm unless given
+# (err empty).
+neighbour,symbol,component,value,err
+111,alpha1,xx,1.628,
+111,beta1,xy,1.507,0.05
+200,alpha2,xx,1.552,0.10
+200,beta2,yy,0.054,0.007
+220,alpha3,xx,0.118,
+220,beta3,zz,-0.088,
+220,gamma3,xy,0.127,
+311,alpha4,xx,-0.023,
+311,beta4,yy,0.024,
+311,gamma4,yz,0.039,0.03
+311,delta4,xz,0.007,0.02
+222,alpha5,xx,-0.046,
+222,beta5,xy,-0.03,0.05

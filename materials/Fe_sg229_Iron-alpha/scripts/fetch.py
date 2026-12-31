@@ -38,10 +38,21 @@ SEARS = ( '10.1107/S0108767391002970', (
     'V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441' ) )
 DESAI = ( '10.1063/1.555761', (
     'P. D. Desai, J. Phys. Chem. Ref. Data 15 (1986) 967' ) )
+ABOU = ( None, (
+    'H. E. Abou-Helal, Neutron scattering studies of lattice vibrations in'
+    ' b.c.c. metals, M.Sc. thesis, McMaster University (1967)' ) )
+DORNES = ( '10.1038/s41586-018-0822-7', (
+    'C. Dornes et al., The ultrafast Einstein-de Haas effect, Nature 565'
+    ' (2019) 209' ) )
 
 # Free reprints of the publications, where the table was read.
+_abou = 'https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf'
 REPRINTS = {
     'desai1986_table1.csv' : 'https://srd.nist.gov/jpcrdreprint/1.555761.pdf',
+    'abouhelal1967_table3.csv' : _abou,
+    'abouhelal1967_table4.csv' : _abou,
+    'abouhelal1967_table5.csv' : _abou,
+    'dornes2019_edt1.csv' : 'https://arxiv.org/pdf/1804.07159v2',
 }
 
 TABLES = {
@@ -119,13 +130,134 @@ T_K,Cp
 290,24.864
 298.15,25.084
 ''' ),
+    'abouhelal1967_table3.csv' : ( *ABOU, '''\
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 3 (p. 51):
+# frequencies (1e12 c/s, THz) of phonons of bcc iron at room temperature,
+# measured at Chalk River, all rows, with the errors printed. Direction as
+# [x00] etc. (x the reduced wave vector in units 2pi/a), the column of the
+# table where a direction has two columns without labels, and the branch:
+# as printed for [1/2 1/2 x] and [xx1], else the polarisation of the
+# column (not printed: the transverse branches are the lower ones at small
+# x, T2 polarised along [001]). Text of p. 53: the value at x=0.875 of
+# [xxx] T, 8.40+-0.25, is the one after separating the longitudinal
+# phonon (8.17+-0.17 before).
+direction,column,branch,x,nu_THz,err_THz
+[x00],left,T,0.25,3.23,0.04
+[x00],left,T,0.50,5.94,0.03
+[x00],left,T,0.75,7.74,0.06
+[x00],left,T,1.00,8.52,0.10
+[x00],right,L,0.25,4.49,0.06
+[x00],right,L,0.50,7.44,0.08
+[x00],right,L,0.75,8.64,0.13
+[x00],right,L,1.00,8.52,0.10
+[xxx],left,T,0.125,2.22,0.06
+[xxx],left,T,0.250,4.56,0.06
+[xxx],left,T,0.375,6.26,0.06
+[xxx],left,T,0.500,7.15,0.08
+[xxx],left,T,0.625,7.90,0.10
+[xxx],left,T,0.750,8.24,0.10
+[xxx],left,T,0.875,8.40,0.25
+[xxx],left,T,1.000,8.52,0.10
+[xxx],right,L,0.125,4.52,0.05
+[xxx],right,L,0.250,7.72,0.04
+[xxx],right,L,0.375,8.38,0.11
+[xxx],right,L,0.500,7.15,0.08
+[xxx],right,L,0.625,5.78,0.08
+[xxx],right,L,0.750,6.22,0.08
+[xxx],right,L,0.875,7.72,0.10
+[xxx],right,L,1.000,8.52,0.10
+[xx0],left,T2,0.125,2.31,0.05
+[xx0],left,T2,0.250,4.45,0.03
+[xx0],left,T2,0.375,5.92,0.03
+[xx0],left,T2,0.500,6.49,0.08
+[xx0],right,L,0.125,3.58,0.08
+[xx0],right,L,0.250,6.63,0.14
+[xx0],right,L,0.375,8.82,0.12
+[xx0],right,L,0.500,9.19,0.16
+[1/2 1/2 x],,Lambda,0.00,6.49,0.08
+[1/2 1/2 x],,Lambda,0.25,6.75,0.18
+[1/2 1/2 x],,Lambda,0.50,7.15,0.08
+[1/2 1/2 x],,Lambda,0.75,6.75,0.18
+[1/2 1/2 x],,Lambda,1.00,6.49,0.08
+[1/2 1/2 x],,Pi,0.00,4.56,0.08
+[1/2 1/2 x],,Pi,0.25,5.58,0.05
+[1/2 1/2 x],,Pi,0.50,7.15,0.08
+[1/2 1/2 x],,Pi,0.75,8.63,0.09
+[xx1],,Lambda,0.00,8.52,0.10
+[xx1],,Lambda,0.25,6.87,0.10
+[xx1],,Lambda,0.50,4.56,0.08
+[xx1],,Pi2,0.00,8.52,0.10
+[xx1],,Pi2,0.25,7.36,0.10
+[xx1],,Pi2,0.50,6.49,0.08
+''' ),
+    'abouhelal1967_table4.csv' : ( *ABOU, '''\
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 4 (p. 52):
+# frequencies (1e12 c/s, THz) of phonons of bcc iron at room temperature,
+# measured with the triple axis spectrometer of McMaster University, all
+# rows (branch labels as printed, column headings blank there).
+direction,column,branch,x,nu_THz,err_THz
+[xx0],,T1,0.0625,0.80,0.03
+[xx0],,T1,0.1250,1.63,0.04
+[xx0],,T1,0.1875,2.40,0.04
+[xx0],,T1,0.250,3.13,0.04
+[xx0],,T1,0.375,4.20,0.05
+[xx0],,T1,0.500,4.53,0.05
+[x00],,T,0.125,1.66,0.06
+[x00],,T,0.1875,2.48,0.04
+[x00],,T,0.250,3.39,0.05
+''' ),
+    'abouhelal1967_table5.csv' : ( *ABOU, '''\
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 5 (p. 64):
+# Born-von Karman fifth neighbour general force constants of bcc iron at
+# room temperature (1e4 dyn/cm = 10 N/m), fitted to the phonons of Tables 3
+# and 4, with the symbols and components printed for the neighbour at
+# (a/2)(111) etc. Footnote: the error is about 0.025e4 dyn/cm unless given
+# (err empty).
+neighbour,symbol,component,value,err
+111,alpha1,xx,1.628,
+111,beta1,xy,1.507,0.05
+200,alpha2,xx,1.552,0.10
+200,beta2,yy,0.054,0.007
+220,alpha3,xx,0.118,
+220,beta3,zz,-0.088,
+220,gamma3,xy,0.127,
+311,alpha4,xx,-0.023,
+311,beta4,yy,0.024,
+311,gamma4,yz,0.039,0.03
+311,delta4,xz,0.007,0.02
+222,alpha5,xx,-0.046,
+222,beta5,xy,-0.03,0.05
+''' ),
+    'dornes2019_edt1.csv' : ( *DORNES, '''\
+# Dornes et al., Nature 565 (2019) 209, Extended Data Table 1 (p. 38 of
+# arXiv:1804.07159v2): force constants (N/m) of a fifth neighbour
+# Born-von Karman model of bcc iron at 300K, quoted there from Minkiewicz,
+# Shirane and Nathans, Phys. Rev. 162 (1967) 528, as matrices for the
+# neighbour at (a/2)(111) etc. Component: a position of the symbol in its
+# matrix (the others follow by symmetry). No errors printed.
+neighbour,symbol,component,value
+111,alpha1,xx,16.88
+111,beta1,xy,15.01
+200,alpha2,xx,14.63
+200,beta2,yy,0.55
+220,alpha3,xx,0.92
+220,beta3,zz,-0.57
+220,gamma3,xy,0.69
+311,alpha4,xx,-0.12
+311,beta4,yy,0.03
+311,gamma4,yz,0.52
+311,delta4,xy,0.007
+222,alpha5,xx,-0.29
+222,beta5,xy,0.32
+''' ),
 }
 
 def tables( p ):
     # Tables of publications, transcribed as printed (see the headers).
     for fn, ( doi, origin, text ) in TABLES.items():
         p.add( fn, origin = origin,
-               url = REPRINTS.get( fn, f'https://doi.org/{doi}' ), doi = doi,
+               url = REPRINTS.get( fn, f'https://doi.org/{doi}' ),
+               **( { 'doi' : doi } if doi else {} ),
                terms = 'publication-values',
                note = 'values transcribed from the publication'
                ).write_text( text )

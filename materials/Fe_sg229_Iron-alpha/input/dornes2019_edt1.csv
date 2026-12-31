@@ -1,0 +1,20 @@
+# Dornes et al., Nature 565 (2019) 209, Extended Data Table 1 (p. 38 of
+# arXiv:1804.07159v2): force constants (N/m) of a fifth neighbour
+# Born-von Karman model of bcc iron at 300K, quoted there from Minkiewicz,
+# Shirane and Nathans, Phys. Rev. 162 (1967) 528, as matrices for the
+# neighbour at (a/2)(111) etc. Component: a position of the symbol in its
+# matrix (the others follow by symmetry). No errors printed.
+neighbour,symbol,component,value
+111,alpha1,xx,16.88
+111,beta1,xy,15.01
+200,alpha2,xx,14.63
+200,beta2,yy,0.55
+220,alpha3,xx,0.92
+220,beta3,zz,-0.57
+220,gamma3,xy,0.69
+311,alpha4,xx,-0.12
+311,beta4,yy,0.03
+311,gamma4,yz,0.52
+311,delta4,xy,0.007
+222,alpha5,xx,-0.29
+222,beta5,xy,0.32

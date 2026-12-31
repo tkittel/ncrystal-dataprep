@@ -1,0 +1,58 @@
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 3 (p. 51):
+# frequencies (1e12 c/s, THz) of phonons of bcc iron at room temperature,
+# measured at Chalk River, all rows, with the errors printed. Direction as
+# [x00] etc. (x the reduced wave vector in units 2pi/a), the column of the
+# table where a direction has two columns without labels, and the branch:
+# as printed for [1/2 1/2 x] and [xx1], else the polarisation of the
+# column (not printed: the transverse branches are the lower ones at small
+# x, T2 polarised along [001]). Text of p. 53: the value at x=0.875 of
+# [xxx] T, 8.40+-0.25, is the one after separating the longitudinal
+# phonon (8.17+-0.17 before).
+direction,column,branch,x,nu_THz,err_THz
+[x00],left,T,0.25,3.23,0.04
+[x00],left,T,0.50,5.94,0.03
+[x00],left,T,0.75,7.74,0.06
+[x00],left,T,1.00,8.52,0.10
+[x00],right,L,0.25,4.49,0.06
+[x00],right,L,0.50,7.44,0.08
+[x00],right,L,0.75,8.64,0.13
+[x00],right,L,1.00,8.52,0.10
+[xxx],left,T,0.125,2.22,0.06
+[xxx],left,T,0.250,4.56,0.06
+[xxx],left,T,0.375,6.26,0.06
+[xxx],left,T,0.500,7.15,0.08
+[xxx],left,T,0.625,7.90,0.10
+[xxx],left,T,0.750,8.24,0.10
+[xxx],left,T,0.875,8.40,0.25
+[xxx],left,T,1.000,8.52,0.10
+[xxx],right,L,0.125,4.52,0.05
+[xxx],right,L,0.250,7.72,0.04
+[xxx],right,L,0.375,8.38,0.11
+[xxx],right,L,0.500,7.15,0.08
+[xxx],right,L,0.625,5.78,0.08
+[xxx],right,L,0.750,6.22,0.08
+[xxx],right,L,0.875,7.72,0.10
+[xxx],right,L,1.000,8.52,0.10
+[xx0],left,T2,0.125,2.31,0.05
+[xx0],left,T2,0.250,4.45,0.03
+[xx0],left,T2,0.375,5.92,0.03
+[xx0],left,T2,0.500,6.49,0.08
+[xx0],right,L,0.125,3.58,0.08
+[xx0],right,L,0.250,6.63,0.14
+[xx0],right,L,0.375,8.82,0.12
+[xx0],right,L,0.500,9.19,0.16
+[1/2 1/2 x],,Lambda,0.00,6.49,0.08
+[1/2 1/2 x],,Lambda,0.25,6.75,0.18
+[1/2 1/2 x],,Lambda,0.50,7.15,0.08
+[1/2 1/2 x],,Lambda,0.75,6.75,0.18
+[1/2 1/2 x],,Lambda,1.00,6.49,0.08
+[1/2 1/2 x],,Pi,0.00,4.56,0.08
+[1/2 1/2 x],,Pi,0.25,5.58,0.05
+[1/2 1/2 x],,Pi,0.50,7.15,0.08
+[1/2 1/2 x],,Pi,0.75,8.63,0.09
+[xx1],,Lambda,0.00,8.52,0.10
+[xx1],,Lambda,0.25,6.87,0.10
+[xx1],,Lambda,0.50,4.56,0.08
+[xx1],,Pi2,0.00,8.52,0.10
+[xx1],,Pi2,0.25,7.36,0.10
+[xx1],,Pi2,0.50,6.49,0.08

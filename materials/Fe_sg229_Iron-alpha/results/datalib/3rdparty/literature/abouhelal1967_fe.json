@@ -1,0 +1,111 @@
+{
+ "id": "abouhelal1967_fe",
+ "reference": {
+  "authors": ["H.E.Abou-Helal"],
+  "title": "Neutron scattering studies of lattice vibrations in b.c.c. metals",
+  "publication": "M.Sc. thesis, McMaster University (1967)",
+  "year": 1967,
+  "url": "https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf"
+ },
+ "origin": "Phonon frequencies of bcc iron at room temperature (taken as 295 K), measured by inelastic neutron scattering on triple axis spectrometers at Chalk River (Table 3 of the publication) and McMaster University (Table 4), along [x,0,0], [x,x,0], [x,x,x], [x,x,1] and [1/2,1/2,x] in reciprocal units of the cubic cell, with the branch labels printed there. The longitudinal or transverse labels of the two columns of [x,0,0], [x,x,0] and [x,x,x] of Table 3 are not printed: the lower one at small x is taken as transverse. The series of Table 4 (T1 along [x,x,0] and T along [x,0,0], from x=0.0625) follow those of Table 3.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-H",
+   "branch": "T",
+   "xi": [0.25, 0.5, 0.75, 1.0],
+   "frequency_THz": [3.23, 5.94, 7.74, 8.52],
+   "frequency_err_THz": [0.04, 0.03, 0.06, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-H",
+   "branch": "L",
+   "xi": [0.25, 0.5, 0.75, 1.0],
+   "frequency_THz": [4.49, 7.44, 8.64, 8.52],
+   "frequency_err_THz": [0.06, 0.08, 0.13, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-P-H",
+   "branch": "T",
+   "xi": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+   "frequency_THz": [2.22, 4.56, 6.26, 7.15, 7.9, 8.24, 8.4, 8.52],
+   "frequency_err_THz": [0.06, 0.06, 0.06, 0.08, 0.1, 0.1, 0.25, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-P-H",
+   "branch": "L",
+   "xi": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+   "frequency_THz": [4.52, 7.72, 8.38, 7.15, 5.78, 6.22, 7.72, 8.52],
+   "frequency_err_THz": [0.05, 0.04, 0.11, 0.08, 0.08, 0.08, 0.1, 0.1]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-N",
+   "branch": "T2",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "frequency_THz": [2.31, 4.45, 5.92, 6.49],
+   "frequency_err_THz": [0.05, 0.03, 0.03, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-N",
+   "branch": "L",
+   "xi": [0.125, 0.25, 0.375, 0.5],
+   "frequency_THz": [3.58, 6.63, 8.82, 9.19],
+   "frequency_err_THz": [0.08, 0.14, 0.12, 0.16]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "N-P-N",
+   "branch": "Lambda",
+   "xi": [0.0, 0.25, 0.5, 0.75, 1.0],
+   "frequency_THz": [6.49, 6.75, 7.15, 6.75, 6.49],
+   "frequency_err_THz": [0.08, 0.18, 0.08, 0.18, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "N-P-N",
+   "branch": "Pi",
+   "xi": [0.0, 0.25, 0.5, 0.75],
+   "frequency_THz": [4.56, 5.58, 7.15, 8.63],
+   "frequency_err_THz": [0.08, 0.05, 0.08, 0.09]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "H-N",
+   "branch": "Lambda",
+   "xi": [0.0, 0.25, 0.5],
+   "frequency_THz": [8.52, 6.87, 4.56],
+   "frequency_err_THz": [0.1, 0.1, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "H-N",
+   "branch": "Pi2",
+   "xi": [0.0, 0.25, 0.5],
+   "frequency_THz": [8.52, 7.36, 6.49],
+   "frequency_err_THz": [0.1, 0.1, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-N",
+   "branch": "T1",
+   "xi": [0.0625, 0.125, 0.1875, 0.25, 0.375, 0.5],
+   "frequency_THz": [0.8, 1.63, 2.4, 3.13, 4.2, 4.53],
+   "frequency_err_THz": [0.03, 0.04, 0.04, 0.04, 0.05, 0.05]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-H",
+   "branch": "T",
+   "xi": [0.125, 0.1875, 0.25],
+   "frequency_THz": [1.66, 2.48, 3.39],
+   "frequency_err_THz": [0.06, 0.04, 0.05]
+  }
+ ]
+}

@@ -22,17 +22,64 @@
 ################################################################################
 
 
+
 # Writes results/Fe_sg229_Iron-alpha.ncmat: the data file of NCrystal 4.4.6
 # with its header rewritten (lattice parameter of Seki and Nagata 2005 at
 # 300K, VDOS digitised from Minkiewicz et al. 1967, its heat capacity above
 # the measured one at 40 to 100K), and the comment on the lattice parameter
-# in its data lines corrected (four decimals, not five).
+# in its data lines corrected (four decimals, not five). Also two
+# candidates in output/, shown on the validation page: the VDOS of the
+# force constants of Minkiewicz et al. 1967 as quoted by Dornes et al. 2019
+# (Fe_sg229_Iron-alpha_minkiewicz.ncmat) and of those of Abou-Helal 1967
+# (Fe_sg229_Iron-alpha_abouhelal.ncmat), both fitted to phonons measured at
+# room temperature.
 
-from ncdataprep import matutils
+import csv
+import functools
+import textwrap
+
+import NCrystal as NC
+
+from ncdataprep import bvk, matutils
 
 fn = 'Fe_sg229_Iron-alpha.ncmat'
+fn_mink = 'Fe_sg229_Iron-alpha_minkiewicz.ncmat'
+fn_abou = 'Fe_sg229_Iron-alpha_abouhelal.ncmat'
+a = 2.8676
+mass = 55.845
 
-header = """
+# Neighbours of the tables of force constants (units a/2), and the tables:
+# file in input/ and unit (N/m).
+neighbour = { '111' : ( 1, 1, 1 ), '200' : ( 2, 0, 0 ), '220' : ( 2, 2, 0 ),
+              '311' : ( 3, 1, 1 ), '222' : ( 2, 2, 2 ) }
+fc_tables = { 'minkiewicz' : ( 'dornes2019_edt1.csv', 1.0 ),
+              'abouhelal' : ( 'abouhelal1967_table5.csv', 10.0 ) }
+
+def table( name ):
+    # Rows of a CSV table in input/ (comment lines skipped), as dicts.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    return list( csv.DictReader( r for r in lines
+                                 if not r.startswith( '#' ) ) )
+
+def shells( key ):
+    # Force constant matrices (N/m) of the model 'minkiewicz' or
+    # 'abouhelal', as springs (positive for a stiff first shell, the sign
+    # of the tables, checked by the branches against the measured phonons).
+    name, unit = fc_tables[key]
+    out = {}
+    for r in table( name ):
+        out.setdefault( r['neighbour'], {} )[r['component']] = (
+            unit * float( r['value'] ) )
+    return [ bvk.shell( neighbour[n], **c ) for n, c in out.items() ]
+
+@functools.cache
+def model( key, n = 64 ):
+    # Mesh energies and weights of a model on an n^3 mesh (64 for sums such
+    # as the msd, 128 for the curves of the data files, against the noise of
+    # the histogram).
+    return bvk.mesh_energies( shells( key ), mass, 'bcc', n, n // 8, 4 )
+
+intro = """
 Alpha iron (alpha-Fe, ferrite, bcc, cubic, SG-229 / Im-3m)
 
 Under usual conditions this phase exists from 0 to 1184K, and again as
@@ -64,7 +111,13 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9013414.html
    https://www.crystallography.net/cod/9013463.html
    https://www.materialsproject.org/materials/mp-13
+"""
 
+site = """
+The site is cubic (m-3m), so its displacements are isotropic (no uij).
+"""
+
+vdos_old = """
 The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
 software from Figure 5 of:
 
@@ -84,18 +137,27 @@ The VDOS curve was also compared with the one of the alpha-iron scattering
 kernel of ENDF/B-VIII.0 [5] (a distribution due to Stedman, Almqvist and
 Nilsson): the two are roughly compatible in shape, and the curve of
 Minkiewicz et al. is more detailed.
+"""
 
+vdos_old_note = """
 The mean squared displacement of the curve at 293K, 0.00431Aa^2
 (B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic
 heat capacity is 14 to 18% above the recommended Cp [4] less the electronic
 part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K,
-far beyond the uncertainty of 1.7%: the curve has too many phonons below
-about 20meV. Its Debye temperature at 0K is 458K (465(3)K [4]). The entropy
-[4] less the electronic part implies phonon energies 1.7 to 1.9% higher than
+far beyond the uncertainty of 1.7% stated there: the curve has too many
+phonons below about 20meV for low temperatures. The spectra of the force
+constants fitted to the phonons measured at room temperature by Minkiewicz
+et al. (as quoted in [6]) and by Abou-Helal [7] give the same excess, within
+{dc_mink} and {dc_abou} at 40 to 60K, so it does not come from the
+digitisation: either the phonons are stiffer at low temperatures, or the
+recommended Cp is too low there ([4] lists measurements deviating from it
+by up to 30% below 80K). Its Debye temperature at 0K is 458K (465(3)K [4], and
+{th_mink}K from the force constants of Minkiewicz et al.). The entropy [4]
+less the electronic part implies phonon energies 1.7 to 1.9% higher than
 those of the curve at 100 to 200K, and 0.9% higher at 298K.
+"""
 
-The site is cubic (m-3m), so its displacements are isotropic (no uij).
-
+refs_old = """
 References:
  [1]: NIST-JANAF Thermochemical Tables, table Fe-004,
       https://janaf.nist.gov/tables/Fe-004.html
@@ -112,14 +174,107 @@ References:
       Nuclear Reaction Data Library with CIELO-project Cross Sections, New
       Standards and Thermal Scattering Data", Nucl. Data Sheets 148 (2018)
       1, https://doi.org/10.1016/j.nds.2018.02.001
+ [6]: C. Dornes et al., "The ultrafast Einstein-de Haas effect", Nature 565
+      (2019) 209, https://doi.org/10.1038/s41586-018-0822-7
+ [7]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
+      in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
+      https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
 """
 
+refs_fc = """
+References:
+ [1]: NIST-JANAF Thermochemical Tables, table Fe-004,
+      https://janaf.nist.gov/tables/Fe-004.html
+ [2]: H. Palevsky and D. J. Hughes, "Magnetic Inelastic Scattering of
+      Slow Neutrons", Phys. Rev. 92 (1953) 202 (abstract), EXFOR
+      11714002
+ [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+      of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+      396, https://doi.org/10.1107/S0108767387011929
+ [4]: P. D. Desai, "Thermodynamic Properties of Iron and Silicon",
+      J. Phys. Chem. Ref. Data 15 (1986) 967,
+      https://doi.org/10.1063/1.555761
+ [5]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
+      in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
+      https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+"""
+
+vdos_mink = """
+The VDOS curve was calculated for NCrystal from the force constants of a
+fifth neighbour Born-von Karman model fitted to the phonons of iron
+measured at room temperature by:
+
+   "Phonon Dispersion Relation for Iron"
+   V. J. Minkiewicz, G. Shirane and R. Nathans
+   Phys. Rev. 162 (1967) 528
+   https://doi.org/10.1103/PhysRev.162.528
+
+as quoted in Extended Data Table 1 of:
+
+   "The ultrafast Einstein-de Haas effect"
+   C. Dornes et al., Nature 565 (2019) 209
+   https://doi.org/10.1038/s41586-018-0822-7
+"""
+
+vdos_abou = """
+The VDOS curve was calculated for NCrystal from the force constants (Table
+5) of a fifth neighbour Born-von Karman model fitted to the phonons of iron
+measured at room temperature (Tables 3 and 4) in [5].
+"""
+
+vdos_fc = """
+Its branches are within {rms}% (rms) of the phonon frequencies measured at
+room temperature in [5]. The mean squared displacement at 293K is
+{msd}Aa^2 (B={b}Aa^2), {dmsd} below the measured B=0.35(1)Aa^2 [3]. Its
+harmonic heat capacity is {c4060} above the recommended Cp [4] less the
+electronic part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the
+uncertainty of 1.7% stated there, as is that of the curve digitised from
+Figure 5 of Minkiewicz et al. (Fe_sg229_Iron-alpha.ncmat): either the
+phonons are stiffer at low temperatures, or the recommended Cp is too low
+there ([4] lists measurements deviating from it by up to 30% below 80K). Its
+Debye temperature at 0K is {th0}K (465(3)K [4]).
+"""
+
+# Numbers quoted in the headers (printed by scripts/plots.py): for the
+# file of NCrystal 4.4.6, the largest difference of the heat capacity of
+# each model to that of the curve at 40 to 60K, and the Debye temperature at
+# 0K of the model of Minkiewicz et al. For each model, the rms of
+# calculated/measured-1 of the phonon frequencies of Abou-Helal (%), the
+# msd and B at 293K (Aa^2), the msd against that of Butt et al., Cv/Cv-1
+# against Desai at 40 to 60K and the Debye temperature at 0K (K).
+quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466' }
+quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
+                            'dmsd' : '3.2%', 'c4060' : '14 to 19%',
+                            'th0' : '466' },
+           'abouhelal' : { 'rms' : '1.6', 'msd' : '0.00421', 'b' : '0.332',
+                           'dmsd' : '5.0%', 'c4060' : '15 to 18%',
+                           'th0' : '490' } }
+
+def fill( text ):
+    # Paragraphs refilled to 78 columns (80 in the data file).
+    return '\n\n'.join( textwrap.fill( p, 78 )
+                         for p in text.strip( '\n' ).split( '\n\n' ) )
+
+def header( vdos, refs ):
+    return '\n'.join( x.strip( '\n' ) + '\n' for x in (
+        intro, vdos, site, refs ) )
+
+def composer( text ):
+    comp = NC.NCMATComposer()
+    comp.add_comments( [ '<<disableautotitle>>', '',
+                         *text.strip( '\n' ).split( '\n' ) ] )
+    comp.set_cellsg_cubic( a, spacegroup = 229 )
+    comp.set_atomsites( [ ( 'Fe', 0, 0, 0 ) ] )
+    return comp
+
 def main():
-    # Only the header changes, and the comment on the lattice parameter in
-    # the data lines (the value 2.8676 has four decimals, not five, and the
-    # line had 86 characters).
+    # The file of NCrystal 4.4.6: only the header changes, and the comment
+    # on the lattice parameter in the data lines (the value 2.8676 has four
+    # decimals, not five, and the line had 86 characters).
     src = matutils.subdir( 'input' ) / fn
-    text = matutils.with_header( src, header )
+    text = matutils.with_header( src, header(
+        vdos_old.strip( '\n' ) + '\n\n' + fill( vdos_old_note.format(
+            **quoted_old ) ), refs_old ) )
     old = ( '  #Value calculated (to five decimals) as a0=1.602e-8*T**2'
             '+2.059e-5*T+2.860 with T=300\n  #which is a formula from'
             ' https://doi.org/10.2355/isijinternational.45.1789\n' )
@@ -129,6 +284,15 @@ def main():
         '  #a formula from https://doi.org/10.2355/isijinternational.45.1789\n'
     ) )
     matutils.write_ncmat_text( text, fn )
+    # The candidates of the force constants.
+    for key, f, vdos in ( ( 'minkiewicz', fn_mink, vdos_mink ),
+                          ( 'abouhelal', fn_abou, vdos_abou ) ):
+        E, g = bvk.curve( model( key, 128 ) )
+        comp = composer( header( vdos.strip( '\n' ) + '\n\n'
+                                 + fill( vdos_fc.format( **quoted[key] ) ),
+                                 refs_fc ) )
+        comp.set_dyninfo_vdos( 'Fe', ( E[0], E[-1] ), g )
+        matutils.write_ncmat( comp, f, where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -23,23 +23,37 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curve, heat capacity and entropy against Desai 1986 and NIST-JANAF
-# Fe-004, and msd against measured and modelled Debye-Waller factors.
-# Printed: the numbers of the README (also the total cross sections against
-# EXFOR). Also the files for ncrystal-datalib: validation plots and data
-# from publications.
+# VDOS curves (the file of NCrystal 4.4.6 and the candidates from force
+# constants), heat capacity and entropy against Desai 1986 and NIST-JANAF
+# Fe-004, msd against measured and modelled Debye-Waller factors, and the
+# branches of the force constants against the phonons measured by
+# Abou-Helal 1967. Printed: the numbers of the README and of the headers
+# (also the total cross sections against EXFOR). Also the files for
+# ncrystal-datalib: validation plots and data from publications.
 
 import csv
 
 import NCrystal as NC
 import numpy as np
+import produce
+from produce import fn_abou, fn_mink, mass
+from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Fe_sg229_Iron-alpha.ncmat'
 el = 'Fe'
 a = 2.8676
 vdos_label = 'Minkiewicz et al. 1967 (digitised)'
+lbl_old = compare.old( vdos_label )
+lbl_mink = compare.candidate( 'force constants of Minkiewicz et al. 1967 as'
+                              ' quoted by Dornes et al. 2019 (room'
+                              ' temperature)' )
+lbl_abou = compare.candidate( 'force constants of Abou-Helal 1967 (room'
+                              ' temperature)' )
+THZ = 4.135667696 # meV per THz
+thesis_url = ( 'https://macsphere.mcmaster.ca/bitstream/11375/13146/1/'
+               'fulltext.pdf' )
 cifs = [
     ( 'COD 9008536 (Wyckoff 1963, 298K, a=2.8665)',
       'cod_9008536.cif' ),
@@ -124,7 +138,15 @@ def sears_msd( T ):
         8 * np.pi**2 )
 
 def files():
-    return ( ( compare.old( vdos_label ), matutils.subdir( 'input' ) / fn ), )
+    # Label and path of each candidate data file, the file of NCrystal 4.4.6
+    # first.
+    out = matutils.subdir( 'output' )
+    return ( ( lbl_old, matutils.subdir( 'input' ) / fn ),
+             ( lbl_mink, out / fn_mink ), ( lbl_abou, out / fn_abou ) )
+
+def styled():
+    return zip( files(), compare.styles( [ lb for lb, _ in files() ] ),
+                strict = True )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -150,28 +172,30 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def plot_vdos( plt ):
-    E, g = compare.full_vdos( files()[0][1] )
-    info = NC.createInfo( str( files()[0][1] ) )
-    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
-    st = compare.style( files()[0][0] )
-    ax.plot( 1e3 * E, g / 1e3, label = files()[0][0], **st )
-    ax.axvline( 1e3 * e0, color = 'k', lw = 0.5, ls = ':' )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for ( lbl, f ), st in styled():
+        E, g = compare.full_vdos( f )
+        info = NC.createInfo( str( f ) )
+        e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
+        if lbl == lbl_old:
+            ax.axvline( 1e3 * e0, color = 'k', lw = 0.5, ls = ':' )
+        lo = e0 >= E
+        kt = 2 * compare.KB * 293.15
+        w = np.where( E > 0, g / np.where( E > 0, E, 1 ) / np.tanh(
+            np.where( E > 0, E, 1 ) / kt ), g[1] * kt / E[1]**2 )
+        print( f'VDOS of {lbl}: mean energy'
+               f' {1e3 * np.trapezoid( E * g, E ):.2f} meV, grid from'
+               f' {1e3 * e0:.2f} to {1e3 * E[-1]:.2f} meV, modes below the'
+               f' grid {np.trapezoid( g[lo], E[lo] ):.2%}, their part of the'
+               ' msd at 293.15K'
+               f' {np.trapezoid( w[lo], E[lo] ) / np.trapezoid( w, E ):.2%}' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, None )
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
-    lo = e0 >= E
-    kt = 2 * compare.KB * 293.15
-    w = np.where( E > 0, g / np.where( E > 0, E, 1 ) / np.tanh(
-        np.where( E > 0, E, 1 ) / kt ), g[1] * kt / E[1]**2 )
-    print( f'VDOS: mean energy {1e3 * np.trapezoid( E * g, E ):.2f} meV, '
-           f'grid from {1e3 * e0:.2f} to {1e3 * E[-1]:.2f} meV, modes below '
-           f'the grid {np.trapezoid( g[lo], E[lo] ):.2%}, their part of the '
-           'msd at 293.15K '
-           f'{np.trapezoid( w[lo], E[lo] ) / np.trapezoid( w, E ):.2%}' )
 
 def janaf_ref():
     # T, Cp and S (J/(K mol)) of NIST-JANAF from 100 to 300K.
@@ -211,21 +235,27 @@ def lattice( T, cp ):
 def cv_of( E, g, T ):
     return np.array( [ compare.cv( E, g, t ) for t in np.atleast_1d( T ) ] )
 
+def theta_cv( cv, t ):
+    # Debye temperature (K) with the heat capacity cv at t.
+    return brentq( lambda th: compare.cv( *compare.debye_vdos( th ), t ) - cv,
+                   100.0, 900.0 )
+
 def theta_zero( E, g ):
     # Debye temperature at 0K of a VDOS curve, from its Cv at 1K (in the E^2
     # part of the curve).
     return ( 12 * np.pi**4 / 5 * compare.R / compare.cv( E, g, 1.0 ) )**(
         1 / 3 )
 
-def thermo_numbers():
+def thermo_numbers( f ):
     # Cv of the curve against the lattice part of the Cp of Desai: mean
     # Cv/Cv(measured)-1, its range, the mean uncertainty and the mean share
     # of Cp - Cv over the rows in cp_ranges; the entropy against that of
     # Desai less gamma T at s_at (S/S-1, and the change of the phonon
-    # energies it implies), and the same against NIST-JANAF.
+    # energies it implies), and the same against NIST-JANAF, for the data
+    # file f.
     T, cp = desai_cp()
     cvm, u = lattice( T, cp )
-    E, g = compare.full_vdos( files()[0][1] )
+    E, g = compare.full_vdos( f )
     r = cv_of( E, g, T ) / cvm - 1
     rows = []
     for lo, hi in cp_ranges:
@@ -261,14 +291,28 @@ def plot_thermo( plt ):
     Tj, cpj, _ = janaf_ref()
     cvj, _ = lattice( Tj, cpj )
     ts, S = desai_s()
-    lbl = files()[0][0]
-    E, g = compare.full_vdos( files()[0][1] )
-    st = compare.style( lbl )
-    n = thermo_numbers()
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
                              layout = 'constrained' )
     Tc = np.geomspace( 1, 300, 200 )
-    axs[0].plot( Tc, 1e3 * cv_of( E, g, Tc ) / Tc**3, label = lbl, **st )
+    axs[1].fill_between( T, -100 * u, 100 * u, color = '0.85',
+                         label = f'uncertainty of {desai_src}' )
+    sel = ts >= 20
+    nums = {}
+    for ( lbl, f ), st in styled():
+        E, g = compare.full_vdos( f )
+        n = nums[lbl] = thermo_numbers( f )
+        axs[0].plot( Tc, 1e3 * cv_of( E, g, Tc ) / Tc**3, label = lbl, **st )
+        axs[1].plot( T, 100 * n['r'], marker = 'o', ms = 2.5,
+                     label = f'{lbl}, against {desai_src}', **st )
+        axs[1].plot( Tj, 100 * n['janaf'][1], 's', ms = 3, mfc = 'none',
+                     color = st['color'], label = 'against NIST-JANAF'
+                     if lbl == lbl_old else None )
+        axs[2].plot( ts[sel], 100 * compare.softening(
+            E, g, ts[sel], S[sel], gamma ), marker = 'o', ms = 2.5,
+                     label = f'{lbl}, from {desai_src}', **st )
+        axs[2].plot( Tj, 100 * n['janaf'][2], 's', ms = 3, mfc = 'none',
+                     color = st['color'], label = 'from NIST-JANAF'
+                     if lbl == lbl_old else None )
     axs[0].plot( T, 1e3 * cvm / T**3, 'ko', ms = 3, label = compare.measured(
         f'{desai_src}, Cp - gamma T - (Cp - Cv)' ) )
     axs[0].plot( Tj, 1e3 * cvj / Tj**3, 'ks', ms = 3, mfc = 'none',
@@ -277,18 +321,6 @@ def plot_thermo( plt ):
     axs[0].axhline( 1e3 * 12 * np.pi**4 / 5 * compare.R / theta0[0]**3,
                     color = 'k', ls = ':', lw = 0.8, label = 'T^3 law of'
                     f' theta_D(0)={theta0[0]:g}({theta0[1]:g})K, {desai_src}' )
-    axs[1].fill_between( T, -100 * u, 100 * u, color = '0.85',
-                         label = f'uncertainty of {desai_src}' )
-    axs[1].plot( T, 100 * n['r'], marker = 'o', ms = 3,
-                 label = f'{lbl}, against {desai_src}', **st )
-    axs[1].plot( Tj, 100 * n['janaf'][1], 's', ms = 3, mfc = 'none',
-                 color = st['color'], label = 'against NIST-JANAF' )
-    sel = ts >= 20
-    axs[2].plot( ts[sel], 100 * compare.softening( E, g, ts[sel], S[sel],
-                                                   gamma ),
-                 marker = 'o', ms = 3, label = f'from {desai_src}', **st )
-    axs[2].plot( Tj, 100 * n['janaf'][2], 's', ms = 3, mfc = 'none',
-                 color = st['color'], label = 'from NIST-JANAF' )
     axs[0].set_ylim( 0, None )
     axs[0].set_ylabel( 'Cv / T^3 of the lattice\n[mJ/(K^4 mol)]' )
     axs[1].set_ylabel( 'Cv / Cv(measured) - 1 [%]' )
@@ -304,31 +336,49 @@ def plot_thermo( plt ):
     plots.save( fig, 'thermo.svg' )
     print( f'Entropy integrated from {desai_src} at 298.15K: {S[-1]:.3f}'
            f' (printed {s298:g})' )
-    print( f'Debye temperature at 0K: curve {n["theta0"]:.1f}K, {desai_src}'
-           f' {theta0[0]:g}({theta0[1]:g})K' )
-    print( f'| T [K] | Cv / Cv({desai_src}) - 1 | range | uncertainty |'
-           ' Cp - Cv |' )
-    for lo, hi, m, a, b, e0, e1, c in n['rows']:
-        print( f'| {lo:g} to {hi:g} | {100 * m:+.1f}% | {100 * a:+.1f} to'
-               f' {100 * b:+.1f}% | {100 * e0:.1f} to {100 * e1:.1f}% |'
-               f' {100 * c:.2f}% |' )
-    print( f'Cv/Cv({desai_src})-1 (uncertainty):', ', '.join(
-        f'{t:g}K {100 * x:+.1f}% ({100 * e:.1f}%)' for t, x, e
-        in zip( n['T'], n['r'], n['u'], strict = True )
-        if t in ( 2, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200,
-                  298.15 ) ) )
     print( f'Entropy at 298.15K of NIST-JANAF against {desai_src}:'
            f' {janaf_ref()[2][-2] / S[-1] - 1:+.2%}' )
-    print( 'Entropy against Desai less gamma T, S/S-1 (uncertainty) and'
-           ' phonon energies:', ', '.join(
-               f'{t:g}K {100 * s:+.1f}% ({100 * e:.1f}%) {100 * d:+.1f}%'
-               for t, s, e, d in zip( s_at, n['s'], n['su'], n['dlnE'],
-                                      strict = True ) ) )
-    Tj, rj, dj = n['janaf']
-    print( 'Against NIST-JANAF less gamma T and Cp - Cv, Cv/Cv-1 and phonon'
-           ' energies from S:', ', '.join(
-               f'{t:g}K {100 * x:+.1f}% {100 * y:+.1f}%'
-               for t, x, y in zip( Tj, rj, dj, strict = True ) ) )
+    print( f'Debye temperature at 0K of {desai_src}: {theta0[0]:g}'
+           f'({theta0[1]:g})K' )
+    for lbl, n in nums.items():
+        print( f'{lbl}:' )
+        print( f'Debye temperature at 0K {n["theta0"]:.1f}K' )
+        print( f'| T [K] | Cv / Cv({desai_src}) - 1 | range | uncertainty |'
+               ' Cp - Cv |' )
+        for lo, hi, m, a, b, e0, e1, c in n['rows']:
+            print( f'| {lo:g} to {hi:g} | {100 * m:+.1f}% | {100 * a:+.1f} to'
+                   f' {100 * b:+.1f}% | {100 * e0:.1f} to {100 * e1:.1f}% |'
+                   f' {100 * c:.2f}% |' )
+        print( f'Cv/Cv({desai_src})-1 (uncertainty):', ', '.join(
+            f'{t:g}K {100 * x:+.1f}% ({100 * e:.1f}%)' for t, x, e
+            in zip( n['T'], n['r'], n['u'], strict = True )
+            if t in ( 2, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200,
+                      298.15 ) ) )
+        print( 'Entropy against Desai less gamma T, S/S-1 (uncertainty) and'
+               ' phonon energies:', ', '.join(
+                   f'{t:g}K {100 * s:+.1f}% ({100 * e:.1f}%) {100 * d:+.1f}%'
+                   for t, s, e, d in zip( s_at, n['s'], n['su'], n['dlnE'],
+                                          strict = True ) ) )
+        Tj, rj, dj = n['janaf']
+        print( 'Against NIST-JANAF less gamma T and Cp - Cv, Cv/Cv-1 and phonon'
+               ' energies from S:', ', '.join(
+                   f'{t:g}K {100 * x:+.1f}% {100 * y:+.1f}%'
+                   for t, x, y in zip( Tj, rj, dj, strict = True ) ) )
+    k = ( T >= 40 ) & ( T <= 60 )
+    r0 = nums[lbl_old]['r']
+    for lbl, n in nums.items():
+        if lbl != lbl_old:
+            d = ( 1 + n['r'][k] ) / ( 1 + r0[k] ) - 1
+            print( f'{lbl}: Cv against {lbl_old} at 40 to 60K'
+                   f' {100 * d.min():+.1f} to {100 * d.max():+.1f}%, largest'
+                   f' |difference| {100 * abs( d ).max():.1f}%' )
+    print( 'Debye temperatures from Cv (K), of the lattice part of'
+           f' {desai_src} and of the curves:' )
+    for t, c in zip( T, cvm, strict = True ):
+        if t in ( 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 100, 150, 200 ):
+            print( f'  {t:g}K {theta_cv( c, t ):.0f}', ' '.join(
+                f'{theta_cv( compare.cv( *compare.full_vdos( f ), t ), t ):.0f}'
+                for _, f in files() ) )
     print( 'Cp - Cv at 100, 200, 298.15K:', ', '.join(
         f'{x:.3f} J/(K mol) ({x / c:.2%})' for x, c in zip(
             cp_minus_cv( [ 100, 200, 298.15 ] ),
@@ -336,16 +386,28 @@ def plot_thermo( plt ):
 
 def plot_msd( plt ):
     T = np.linspace( 2, 600, 120 )
-    f = files()[0][1]
-    m = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
-    lbl = files()[0][0]
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    ax.plot( T, m, label = lbl, **compare.style( lbl ) )
-    ts = np.array( [ 20, 50, 100, 150, 200, 293, 400, 500, 600 ] )
-    ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
-             label = 'model of Sears and Shelley 1991 (calculated)' )
     b, db = butt()
     k = 8 * np.pi**2
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for ( lbl, f ), st in styled():
+        m = [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd for t in T ]
+        ax.plot( T, m, label = lbl, **st )
+        m293 = NC.createInfo( f'{f};temp=293K' ).atominfos[0].msd
+        m20 = NC.createInfo( f'{f};temp=20K' ).atominfos[0].msd
+        print( f'{lbl}: msd at 293K {m293:.5f} Aa^2 (B {k * m293:.3f}'
+               f' Aa^2): {m293 / ( b / k ) - 1:+.1%} against Butt et al.'
+               f' ({b / k:.5f}, {( k * m293 - b ) / db:+.1f} sigma),'
+               f' {m293 / sears_msd( 293 ) - 1:+.1%} against Sears and'
+               f' Shelley ({sears_msd( 293 ):.5f}); at 20K {m20:.5f}, Sears'
+               f' and Shelley {sears_msd( 20 ):.5f}'
+               f' ({m20 / sears_msd( 20 ) - 1:+.1%})' )
+        x = [ NC.load( f'{f};temp=293K;comp=bragg;vdoslux=3' )
+              .scatter.xsect( wl = wl ) for wl in ( 1.0, 2.0 ) ]
+        print( f'  Bragg cross section at 293K: {x[0]:.4f} barn (1 Aa),'
+               f' {x[1]:.4f} barn (2 Aa)' )
+    ts = np.array( [ 20, 50, 100, 150, 200, 293, 400, 500, 600 ] )
+    ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C4', mfc = 'none',
+             label = 'model of Sears and Shelley 1991 (calculated)' )
     ax.errorbar( [ 293 ], [ b / k ], [ db / k ], fmt = 'o', ms = 5,
                  mfc = 'none', color = 'k', capsize = 3,
                  label = compare.measured( f'B={b:g}({db:g}) Aa^2, Butt et '
@@ -356,19 +418,136 @@ def plot_msd( plt ):
     ax.set_ylim( 0, None )
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
-    m293 = NC.createInfo( f'{f};temp=293K' ).atominfos[0].msd
-    m20 = NC.createInfo( f'{f};temp=20K' ).atominfos[0].msd
-    print( f'msd at 293K {m293:.5f} Aa^2 (B {k * m293:.3f} Aa^2): '
-           f'{m293 / ( b / k ) - 1:+.1%} against Butt et al. ({b / k:.5f}, '
-           f'{( k * m293 - b ) / db:+.1f} sigma), '
-           f'{m293 / sears_msd( 293 ) - 1:+.1%}'
-           f' against Sears and Shelley ({sears_msd( 293 ):.5f}); at 20K '
-           f'{m20:.5f}, Sears and Shelley {sears_msd( 20 ):.5f} '
-           f'({m20 / sears_msd( 20 ) - 1:+.1%})' )
-    for wl in ( 1.0, 2.0 ):
-        x = [ NC.load( f'{f};temp=293K;comp=bragg;vdoslux=3' )
-              .scatter.xsect( wl = wl ) ]
-        print( f'Bragg cross section at {wl:g} Aa, 293K: {x[0]:.4f} barn' )
+
+# Directions of the phonons measured by Abou-Helal (Tables 3 and 4), as
+# named in ncrystal-datalib: q = start + x vector (units 2pi/a), the
+# largest x, the direction as printed in the tables, and the branches.
+# Along the symmetry directions from Gamma each branch has a fixed
+# polarisation (an eigenvector of the dynamical matrix by symmetry,
+# checked). Along H-N and N-P-N only [1,-1,0] is such: the other two
+# branches are those of the dynamical matrix on [1,1,0] and [0,0,1],
+# 'lower' and 'upper' (they do not cross), or along N-P-N the one that
+# starts and ends with [0,0,1] at N ('sym', the lower one up to P at x=0.5,
+# the upper one after it, as q and (1/2,1/2,1-x) are related by symmetry).
+directions = {
+    'Gamma-H' : ( ( 0, 0, 0 ), ( 1, 0, 0 ), 1.0, '[x00]',
+                  ( ( 'L', ( 1, 0, 0 ) ), ( 'T', ( 0, 1, 0 ) ) ) ),
+    'Gamma-N' : ( ( 0, 0, 0 ), ( 1, 1, 0 ), 0.5, '[xx0]',
+                  ( ( 'L', ( 1, 1, 0 ) ), ( 'T1', ( 1, -1, 0 ) ),
+                    ( 'T2', ( 0, 0, 1 ) ) ) ),
+    'Gamma-P-H' : ( ( 0, 0, 0 ), ( 1, 1, 1 ), 1.0, '[xxx]',
+                    ( ( 'L', ( 1, 1, 1 ) ), ( 'T', ( 1, -1, 0 ) ) ) ),
+    'H-N' : ( ( 0, 0, 1 ), ( 1, 1, 0 ), 0.5, '[xx1]',
+              ( ( 'Lambda', 'lower' ), ( 'Pi2', 'upper' ),
+                ( 'Pi1', ( 1, -1, 0 ) ) ) ),
+    'N-P-N' : ( ( 0.5, 0.5, 0 ), ( 0, 0, 1 ), 1.0, '[1/2 1/2 x]',
+                ( ( 'Lambda', 'sym' ), ( 'Pi', ( 1, -1, 0 ) ),
+                  ( 'Lambda2', 'other' ) ) ) }
+
+def abouhelal( tables = ( 'abouhelal1967_table3.csv',
+                          'abouhelal1967_table4.csv' ) ):
+    # Phonons measured by Abou-Helal (Tables 3 and 4, or those of tables):
+    # {(direction, branch): (x, nu, err)} (THz).
+    res = {}
+    names = { v[3] : k for k, v in directions.items() }
+    for t in tables:
+        for r in table( t ):
+            res.setdefault( ( names[r['direction']], r['branch'] ), [] ).append(
+                [ float( r[k] ) for k in ( 'x', 'nu_THz', 'err_THz' ) ] )
+    return { k : tuple( np.array( sorted( v ) ).T ) for k, v in res.items() }
+
+def branches( shells, name, x ):
+    # Energies (meV) of the branches of a force constant model along a
+    # direction at x: {label: array}.
+    q0, v, _, _, pol = directions[name]
+    rs, phis = bvk.neighbours( shells )
+    q = np.asarray( q0, dtype = float ) + np.outer( x, v )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    P = np.array( [ [ 1, 1, 0 ], [ 0, 0, np.sqrt( 2 ) ] ] ).T / np.sqrt( 2 )
+    blk = np.linalg.eigvalsh( np.einsum( 'ia,qij,jb->qab', P, D, P ) )
+    res = {}
+    for lbl, p in pol:
+        if isinstance( p, str ):
+            if p == 'sym':
+                lam = np.where( x <= 0.5, blk[:, 0], blk[:, 1] )
+            elif p == 'other':
+                lam = np.where( x <= 0.5, blk[:, 1], blk[:, 0] )
+            else:
+                lam = blk[:, int( p == 'upper' )]
+        else:
+            e = np.array( p, dtype = float ) / np.linalg.norm( p )
+            De = D @ e
+            lam = De @ e
+            assert np.allclose( De, np.outer( lam, e ),
+                                atol = 1e-9 * abs( D ).max() )
+        res[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
+    return res
+
+def models():
+    # Label and key of produce.shells of each candidate with force
+    # constants.
+    return ( ( lbl_mink, 'minkiewicz' ), ( lbl_abou, 'abouhelal' ) )
+
+def plot_dispersion( plt ):
+    # Branches of the force constants against the frequencies measured by
+    # Abou-Helal. Printed: rms of calculated/measured-1, by branch, and the
+    # largest value.
+    meas = abouhelal()
+    lbls = [ m[0] for m in models() ]
+    fig, axs = plt.subplots( 1, 5, figsize = ( 8.4, 4.2 ), sharey = True,
+                             layout = 'constrained', width_ratios = (
+                                 1.0, 0.6, 1.0, 0.6, 1.0 ) )
+    for ax, ( name, ( _, _, xmax, _, _ ) ) in zip( axs, directions.items(),
+                                                   strict = True ):
+        x = np.linspace( 0, xmax, 201 )
+        for ( lbl, key ), st in zip( models(), compare.styles( lbls ),
+                                     strict = True ):
+            for i, y in enumerate( branches( produce.shells( key ), name,
+                                             x ).values() ):
+                ax.plot( x, y / THZ, label = lbl if i == 0 else None, **st )
+        first = True
+        for ( n, _ ), ( xm, y, dy ) in meas.items():
+            if n == name:
+                ax.errorbar( xm, y, dy, fmt = 'o', ms = 2.5, color = 'k',
+                             mfc = 'none', mew = 0.7, elinewidth = 0.6,
+                             label = compare.measured(
+                                 'Abou-Helal 1967, room temperature' )
+                             if first else None )
+                first = False
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( 'x' )
+    axs[0].set_ylabel( 'Phonon frequency [THz]' )
+    axs[0].set_ylim( 0, 10 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 1, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    for lbl, key in models():
+        r = { k : branches( produce.shells( key ), k[0], xm )[k[1]] / THZ
+              / y - 1 for k, ( xm, y, _ ) in meas.items() }
+        a = np.concatenate( list( r.values() ) )
+        print( f'{lbl}: calculated/Abou-Helal-1 rms'
+               f' {100 * np.sqrt( ( a**2 ).mean() ):.1f}% mean'
+               f' {100 * a.mean():+.1f}% largest'
+               f' {100 * a[np.argmax( abs( a ) )]:+.1f}% ({len( a )}'
+               ' points);', ' '.join(
+                   f'{b} {n} {100 * np.sqrt( ( v**2 ).mean() ):.1f}%'
+                   for ( n, b ), v in r.items() ) )
+        print( '  zone boundary (THz): H', ' '.join(
+            f'{v:.2f}' for v in bvk.energies( produce.shells( key ), mass,
+                                              [ ( 1, 0, 0 ) ] )[0] / THZ ),
+            ', N', ' '.join( f'{v:.2f}' for v in bvk.energies(
+                produce.shells( key ), mass, [ ( 0.5, 0.5, 0 ) ] )[0] / THZ ),
+            ', P', ' '.join( f'{v:.2f}' for v in bvk.energies(
+                produce.shells( key ), mass, [ ( 0.5, 0.5, 0.5 ) ] )[0]
+                              / THZ ) )
+        Ew = produce.model( key )
+        print( f'  msd at 293.15K on the mesh {bvk.msd( Ew, mass, 293.15 ):.5f}'
+               ' Aa^2' )
+    e = np.concatenate( [ d / y for _, y, d in meas.values() ] )
+    print( f'Abou-Helal: median error {100 * np.median( e ):.1f}% of the'
+           ' frequency' )
 
 def exfor_data( s ):
     # Energies (eV), cross sections (barn) and temperature (K) of an EXFOR
@@ -409,8 +588,34 @@ def summary():
 
 validation = """\
 # Validation of Fe_sg229_Iron-alpha.ncmat against measured total cross
-# sections and Debye-Waller factor, and evaluated heat capacities and
-# entropies.
+# sections, Debye-Waller factor and phonon dispersion, and evaluated heat
+# capacities and entropies.
+
+[[datafile]]
+file = "Fe_sg229_Iron-alpha_minkiewicz.ncmat"
+label = "force constants of Minkiewicz et al."
+reason = "Phonon spectrum of the fifth neighbour force constants that \
+Minkiewicz et al. 1967 fitted to the phonons they measured at room \
+temperature (as quoted by Dornes et al. 2019), from which the curve of \
+Fe_sg229_Iron-alpha.ncmat was digitised. It confirms the curve: heat \
+capacity within 0.6% at 40 to 60 K and within 1% from 30 to 298 K, mean \
+squared displacement at 293 K 0.5% smaller. Its Debye temperature at 0 K is \
+466 K (465(3) K of Desai 1986, 458 K of the curve, extended as E^2 below \
+10.4 meV), but its heat capacity is as far above the measured one at 40 to \
+60 K (14 to 19%)."
+extra = true
+
+[[datafile]]
+file = "Fe_sg229_Iron-alpha_abouhelal.ncmat"
+label = "force constants of Abou-Helal"
+reason = "Phonon spectrum of the fifth neighbour force constants that \
+Abou-Helal 1967 fitted to the phonons he measured at room temperature \
+(within 1.6% rms of them, those of Minkiewicz et al. 2.2%): heat capacity \
+as far above the measured one at 40 to 60 K (15 to 18%), a Debye \
+temperature at 0 K of 490 K (465(3) K of Desai 1986), and a mean squared \
+displacement at 293 K 2.3% smaller than that of Fe_sg229_Iron-alpha.ncmat, \
+5.0% below the measured B of Butt et al. 1988."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -519,7 +724,12 @@ about 20 meV. Its Debye temperature at 0 K is 458 K, against 465(3) K of \
 Desai 1986. Below 15 K the uncertainty of gamma is too large to judge the \
 lattice part. At 298 K the curve is 4.2% below Cp - gamma T, where Cp - Cv \
 (1.7%, from the thermal expansion and bulk modulus) and the magnetic part \
-add to Cp."
+add to Cp. The spectra of the force constants fitted to the phonons \
+measured at room temperature by Minkiewicz et al. 1967 and by Abou-Helal \
+1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%: \
+either the phonons of iron are stiffer at low temperatures, or the \
+evaluation is too low there (Desai 1986 lists measurements deviating from \
+it by up to 30% below 80 K)."
 xmin = 1
 xmax = 300
 
@@ -568,7 +778,8 @@ comment = "B = 0.35(1) Aa^2 of Butt et al. 1988 at 293 K is 2.9% higher than \
 that of Fe_sg229_Iron-alpha.ncmat (0.340 Aa^2), within its error. The model \
 of Sears and Shelley 1991, fitted to the phonon spectrum of Minkiewicz et al. \
 1967 (the source of the curve of Fe_sg229_Iron-alpha.ncmat), is 1.1% lower \
-at 293 K."
+at 293 K. The force constants of Minkiewicz et al. 1967 and of Abou-Helal \
+1967 (on request) give 0.5 and 2.3% less than the curve at 293 K."
 xmin = 2
 xmax = 1000
 
@@ -589,15 +800,68 @@ spectrum of 57Fe of Toellner et al. 1997 (nuclear resonant inelastic \
 scattering), against which the curve was validated, is not among the data \
 used."
 
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H", "H-N", "N-P-N"]
+comment = "Measured at room temperature by Abou-Helal 1967 (triple axis \
+spectrometers at Chalk River and McMaster University), against the \
+branches of the force constants of Minkiewicz et al. 1967, from whose \
+spectrum the curve of Fe_sg229_Iron-alpha.ncmat was digitised (within 2.2% \
+rms, 4.9% for T1 along [x,x,0], too low at small x), and on request those \
+Abou-Helal fitted to his data (1.6% rms). x is along [x,0,0], [x,x,0] and \
+[x,x,x] from Gamma, along [x,x,1] from H and along [1/2,1/2,x] from N, in \
+reciprocal units of the cubic cell (H at (1,0,0), N at (1/2,1/2,0), P at \
+(1/2,1/2,1/2)). Table 3 of Abou-Helal does not label the two columns of \
+[x,0,0], [x,x,0] and [x,x,x] as longitudinal or transverse: the lower one \
+at small x is taken as transverse (T2 along [x,x,0], T1 being measured \
+separately)."
+
+[[plot.data]]
+literature = "abouhelal1967_fe"
+
+[[plot.data]]
+literature = "minkiewicz1967_fe_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps \
+of 0.01 in x, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation where \
+symmetry fixes it (checked as eigenvectors of the dynamical matrix): L \
+along the wave vector, T across it (two equal branches along [x,0,0] and \
+[x,x,x]), T1 along [1,-1,0] and T2 along [0,0,1] for [x,x,0]. Along [x,x,1] \
+and [1/2,1/2,x] the branch polarised along [1,-1,0] is Pi1 and Pi, and the \
+other two mix [1,1,0] and [0,0,1]: Lambda and Pi2 (the lower and upper one) \
+along [x,x,1], and along [1/2,1/2,x] Lambda the one polarised along [0,0,1] \
+at both ends, Lambda2 the other. Lambda, Pi and Pi2 are the labels of \
+Abou-Helal 1967, matched by the energies (within 1.4% rms)."
+vdos_of_datafile = "Fe_sg229_Iron-alpha_minkiewicz.ncmat"
+
+[[plot.data]]
+literature = "abouhelal1967_fe_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps \
+of 0.01 in x, smooth by construction."
+branch_reason = "As for the force constants of Minkiewicz et al.: \
+polarisations fixed by symmetry where they are, else the lower and upper \
+of the two mixed branches, and the labels of Abou-Helal 1967 matched by \
+the energies (within 1.3% rms)."
+vdos_of_datafile = "Fe_sg229_Iron-alpha_abouhelal.ncmat"
+extra = true
+
 # EXFOR data which is not used:
 # - 31794002 and 31794003 (Vinhas et al. 1981): as coded in EXFOR, a
 #   factor of 9 to 12 below all other data. Read as wavelengths (Aa) in the
 #   EN column and cross sections in units of 10 barn, their medians are
 #   1.005 and 1.058 of the curve: coding errors, left out until corrected.
 """
-def ref( authors, title, publication, year, doi ):
-    return { 'authors' : authors, 'title' : title, 'publication' : publication,
-             'year' : year, 'doi' : doi }
+def ref( authors, title, publication, year, doi = None, url = None ):
+    r = { 'authors' : authors, 'title' : title, 'publication' : publication,
+          'year' : year }
+    if doi:
+        r['doi'] = doi
+    if url:
+        r['url'] = url
+    return r
 
 def r4( v ):
     return [ float( f'{x:.4g}' ) for x in v ]
@@ -679,12 +943,68 @@ def export_dw():
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )
 
+def export_dispersion():
+    # Phonon frequencies measured by Abou-Helal (a series for each table and
+    # branch), and the branches of the force constants of Minkiewicz et al.
+    # and of Abou-Helal.
+    tref = ref( [ 'H.E.Abou-Helal' ], 'Neutron scattering studies of lattice'
+                ' vibrations in b.c.c. metals', 'M.Sc. thesis, McMaster'
+                ' University (1967)', 1967, url = thesis_url )
+    series = []
+    for t in ( 'abouhelal1967_table3.csv', 'abouhelal1967_table4.csv' ):
+        for ( n, b ), ( x, y, dy ) in abouhelal( ( t, ) ).items():
+            series.append( { 'temperature_K' : 295.0, 'direction' : n,
+                             'branch' : b, 'xi' : x,
+                             'frequency_THz' : y, 'frequency_err_THz' : dy } )
+    compare.export_literature(
+        'abouhelal1967_fe', tref, 'Phonon frequencies of bcc iron at room'
+        ' temperature (taken as 295 K), measured by inelastic neutron'
+        ' scattering on triple axis spectrometers at Chalk River (Table 3 of'
+        ' the publication) and McMaster University (Table 4), along [x,0,0],'
+        ' [x,x,0], [x,x,x], [x,x,1] and [1/2,1/2,x] in reciprocal units of'
+        ' the cubic cell, with the branch labels printed there. The'
+        ' longitudinal or transverse labels of the two columns of [x,0,0],'
+        ' [x,x,0] and [x,x,x] of Table 3 are not printed: the lower one at'
+        ' small x is taken as transverse. The series of Table 4 (T1 along'
+        ' [x,x,0] and T along [x,0,0], from x=0.0625) follow those of'
+        ' Table 3.', 'dispersion', series )
+    mref = ref( [ 'V.J.Minkiewicz', 'G.Shirane', 'R.Nathans' ], 'Phonon'
+                ' dispersion relation for iron', 'Physical Review 162 (1967)'
+                ' 528-531', 1967, '10.1103/PhysRev.162.528' )
+    for ident, reference, key, what in (
+            ( 'minkiewicz1967_fe_bvk', mref, 'minkiewicz', 'the fifth'
+              ' neighbour Born-von Karman model fitted by Minkiewicz et al.'
+              ' to the phonons they measured at room temperature (force'
+              ' constants as quoted in Extended Data Table 1 of C. Dornes et'
+              ' al., Nature 565 (2019) 209,'
+              ' https://doi.org/10.1038/s41586-018-0822-7)' ),
+            ( 'abouhelal1967_fe_bvk', tref, 'abouhelal', 'the fifth'
+              ' neighbour Born-von Karman model fitted by Abou-Helal to the'
+              ' phonons he measured at room temperature (force constants of'
+              ' Table 5 of the publication)' ) ):
+        series = []
+        for name, ( _, _, xmax, _, _ ) in directions.items():
+            x = np.round( np.arange( round( 100 * xmax ) + 1 ) / 100, 2 )
+            br = branches( produce.shells( key ), name, x )
+            series += [ { 'temperature_K' : 295.0, 'direction' : name,
+                          'branch' : lbl, 'xi' : [ float( v ) for v in x ],
+                          'energy_meV' : r4( y ) } for lbl, y in br.items() ]
+        compare.export_literature(
+            ident, reference, f'Phonon branches of bcc iron calculated from'
+            f' {what}, along [x,0,0], [x,x,0] and [x,x,x] from Gamma, [x,x,1]'
+            ' from H and [1/2,1/2,x] from N, in reciprocal units of the cubic'
+            ' cell, at steps of 0.01 in x.', 'dispersion', series,
+            calculated = True )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
     compare.export_validation( fn, validation )
     export_thermo()
     export_dw()
+    export_dispersion()
+    for f in ( fn_mink, fn_abou ):
+        compare.export_datafile( f )
 
 def main():
     plt = plots.plt()
@@ -692,6 +1012,7 @@ def main():
     plot_vdos( plt )
     plot_thermo( plt )
     plot_msd( plt )
+    plot_dispersion( plt )
     exfor_ratios()
     summary()
     datalib()

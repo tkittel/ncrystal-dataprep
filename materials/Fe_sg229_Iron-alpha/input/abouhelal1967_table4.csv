@@ -1,0 +1,14 @@
+# Abou-Helal, M.Sc. thesis, McMaster University (1967), Table 4 (p. 52):
+# frequencies (1e12 c/s, THz) of phonons of bcc iron at room temperature,
+# measured with the triple axis spectrometer of McMaster University, all
+# rows (branch labels as printed, column headings blank there).
+direction,column,branch,x,nu_THz,err_THz
+[xx0],,T1,0.0625,0.80,0.03
+[xx0],,T1,0.1250,1.63,0.04
+[xx0],,T1,0.1875,2.40,0.04
+[xx0],,T1,0.250,3.13,0.04
+[xx0],,T1,0.375,4.20,0.05
+[xx0],,T1,0.500,4.53,0.05
+[x00],,T,0.125,1.66,0.06
+[x00],,T,0.1875,2.48,0.04
+[x00],,T,0.250,3.39,0.05
