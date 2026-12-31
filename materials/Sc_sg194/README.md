@@ -136,20 +136,79 @@ show no fault above 15K beyond the uncertainty of the electronic part.
 The evaluation of Arblaster 2013 changes none of the numbers stated in the
 header (it rests on the same measurements above 15K).
 
-Candidate not built: Wakabayashi, Scherm and Smith, Phys. Rev. B 25
-(1982) 5122, Table V, give third-neighbour Born-von Karman force constants
-refitted to the dispersion of Sc of Wakabayashi et al. 1971. A VDOS from them would start with the
-measured sound velocities and could test the excess modes below 4 meV.
-The table is not transcribed yet (and the hcp Born-von Karman model is not
-in `ncdataprep.bvk`, which has fcc and bcc).
+## Born-von Karman model of Wakabayashi et al. 1982 (no data file)
+
+Wakabayashi, Scherm and Smith, Phys. Rev. B 25 (1982) 5122, Table V (p.
+5129), refitted the dispersion of Sc of Wakabayashi, Sinha and Spedding
+1971 with a third-neighbour Born-von Karman model (general tensors of
+their Table II, p. 5125, no charge fluctuation terms). Table V gives
+alpha, beta, gamma of the first three neighbours, epsilon2 is blank (not
+determinable without the T1 and T4 branches, p. 5128), and delta1 and
+delta3, the xz couplings of the first and third neighbours, are not given:
+they "cannot be determined from the data obtained only along the
+principal symmetry directions" (p. 5128).
+
+The hcp model is now in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
+`hcp_energies`, `hcp_mesh_energies`). Checks:
+
+- Their six-neighbour model of Ti (Table I, p. 5124, transcribed into
+  `scripts/fetch.py` for this check): the [001] branches equal the
+  interplanar sums of its force constants within 2e-9 THz, and those sums
+  give the Fourier constants (THz^2) of T[001] Phi1 9.00, Phi2 0.21 and of
+  L[001] 17.54 and 7.29, against 8.86, 0 and 17.89, 6.99 printed in their
+  Fig. 2 for separate Fourier fits to the same data (frequencies within
+  -1.0 to +0.9% for L, +0.8 to +5.3% for T, the largest near Gamma).
+  Overlaid on Fig. 1 (outside this repository, as a check only), the
+  branches lie on the solid lines of the paper along all directions. The
+  opposite sign of epsilon2 moves branches along [zz0] by up to 0.5 THz,
+  visibly off, so the sign convention holds.
+- Sc (cell of the file, natural mass, delta1 = delta3 = 0): overlaid on
+  Fig. 6 the branches lie on the lines of the paper. delta1 and delta3
+  change no frequency along Gamma-K, K-M, M-Gamma and Gamma-A (checked
+  numerically), as the paper says.
+
+So the fitted dispersion is reproduced from what is printed, but the VDOS
+is not: it needs delta1 and delta3. With zero and with the values axially
+symmetric bonds would have (xz the square root of (xx - yy)(zz - yy) of the
+printed constants: delta1 = 9.91, delta3 = -3.12 N/m), against Arblaster
+2013 less gamma T (as above, `scripts/plots.py`, 48^3 mesh) and B at 295K
+(Gopi Krishna and Sirdeshmukh 0.72(1)) and 300K (Saw et al. 0.68(2)
+Aa^2):
+
+| delta1, delta3 [N/m] | theta0 | B 295K | B 300K | Cv 5-10K | 10-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0, 0 | 378K | 0.656 | 0.666 | -20.5% | -18.4% | -22.7% | -14.3% | -2.6% | +1.5% | +3.8% | -20.6% | -15.2% | -5.6% | -0.1% |
+| 9.91, 0 | 366K | 0.698 | 0.709 | -10.5% | -7.4% | -10.6% | -6.0% | -0.5% | +1.8% | +3.8% | -9.4% | -6.4% | -1.9% | +1.2% |
+| 0, -3.12 | 370K | 0.664 | 0.675 | -17.2% | -15.3% | -20.3% | -13.1% | -2.4% | +1.5% | +3.8% | -17.7% | -13.9% | -5.1% | +0.1% |
+| 9.91, -3.12 | 321K | 0.751 | 0.763 | +27.2% | +20.7% | +2.1% | -2.8% | -0.1% | +1.8% | +3.8% | +13.9% | -1.5% | -0.4% | +1.7% |
+| curve of the file | 386K | 0.734 | 0.745 | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
+
+Measured: theta0 345.3(1.0)K (Tsang et al.), 352.2K (Arblaster). Below
+100K the result depends wholly on the two missing constants: with both
+zero Cv is 14 to 23% too low from 5 to 60K, with both axial 21 to 27% too
+high below 20K, and theta0 spans 321 to 378K, which brackets the measured
+value. Above 100K all agree within 0.3% (the electronic part decides
+there, see above). Choosing delta1 and delta3 to fit the heat capacity
+would be an adjustment, not the published model. They act through the
+sound velocities off the symmetry directions: at 45 degrees to c the
+transverse mode polarised in the plane of c and the wave vector is 26%
+slower with delta1 = 9.91 than with 0.
+Measured elastic constants (C13) could fix them, but that is a fit of our
+own as well. The model also gives two shear velocities that the hcp
+elastic tensor makes equal (both set by C44: along c, and in the basal
+plane polarised along c) 8% apart, so its long wave limit is not that of an
+elastic medium. Decision: no candidate is built from Table V, and the file
+keeps its curve.
 
 ## Sources
 
 COD 9010985, 9008514, 9011704 (CC0), mp-67 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
-Gerstein et al. 1971 (I and II), Tsang et al. 1985 (VI) and Arblaster 2013
-(8) transcribed in `scripts/fetch.py` (`input/*.csv`), rows checked against
-the pages.
+Gerstein et al. 1971 (I and II), Tsang et al. 1985 (VI), Arblaster 2013
+(8) and Wakabayashi et al. 1982 (I, and the Sc column of V) transcribed in
+`scripts/fetch.py` (`input/*.csv`), rows checked against the pages. Table
+V prints the label gamma1(T) twice: the second is gamma2(T) (dipolar
+terms, not used for Sc).
 
 ## Validation data (`results/datalib/`)
 
@@ -172,6 +231,10 @@ the pages.
 - The curve is too stiff below 15K (Debye temperature at 0K 386K
   against 345.3(1.0)K, Cv 26% low at 5K against Arblaster 2013), stated
   in the header. Question in `open.json`.
+- The Born-von Karman model of Wakabayashi et al. 1982 does not give a
+  VDOS without the delta1 and delta3 the paper leaves out (theta0 321 to
+  378K for plausible values): no candidate. Own DFT phonons remain the
+  candidate to build.
 
 ## References
 

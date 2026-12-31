@@ -143,20 +143,63 @@ al. 1960). Arblaster 2013 confirms the fault below 30K, and shows the
 curve right within the uncertainty of the electronic part above 60K. A
 question in `open.json`.
 
-Candidate not yet built: Wakabayashi, Scherm and Smith 1982 refitted the
-dispersion of Y (Sinha et al. 1970, the data behind the curve) with a
-third-neighbour Born-von Karman model, Table V (p. 5129, parameters only,
-dispersion in figures). Its VDOS would start at 0 with the measured
-sound velocities, the part where the curve fails. It needs that table
-transcribed and the definition of its parameters.
+## Born-von Karman model of Wakabayashi et al. 1982 (no data file)
+
+Wakabayashi, Scherm and Smith, Phys. Rev. B 25 (1982) 5122, Table V (p.
+5129), refitted the dispersion of Y of Sinha et al. 1970 (the data behind
+the curve) with a third-neighbour Born-von Karman model (general tensors
+of their Table II, p. 5125, no charge fluctuation terms). Table V gives
+alpha, beta, gamma of the first three neighbours, epsilon2 is blank (not
+determinable without the T1 and T4 branches, p. 5128), and delta1 and
+delta3, the xz couplings of the first and third neighbours, are not given:
+they "cannot be determined from the data obtained only along the
+principal symmetry directions" (p. 5128).
+
+The hcp model is now in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
+`hcp_energies`, `hcp_mesh_energies`), checked against the Ti model of the
+same paper (Table I, Figs. 1 and 2, see the README of Sc_sg194). With the
+cell of the file, the natural mass and delta1 = delta3 = 0, overlaid on
+Fig. 7 (outside this repository, as a check only), the branches lie on the
+lines of the paper. delta1 and delta3 change no frequency along Gamma-K,
+K-M, M-Gamma and Gamma-A (checked numerically), as the paper says.
+
+So the fitted dispersion is reproduced from what is printed, but the VDOS
+is not: it needs delta1 and delta3. With zero and with the values axially
+symmetric bonds would have (xz the square root of (xx - yy)(zz - yy) of the
+printed constants: delta1 = 9.67, delta3 = -0.62 N/m), against Arblaster
+2013 less gamma T (as above, `scripts/plots.py`, 48^3 mesh) and B at 295K
+(Gopi Krishna and Sirdeshmukh 0.82(2) Aa^2):
+
+| delta1, delta3 [N/m] | theta0 | B 295K | Cv 5-10K | 10-15K | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0, 0 | 253K | 0.748 | -8.1% | -14.2% | -22.0% | -20.4% | -7.4% | -1.3% | +0.0% | +1.0% | -20.6% | -10.3% | -4.6% | -1.7% |
+| 9.67, 0 | 238K | 0.821 | +11.6% | +5.7% | -2.6% | -6.4% | -2.4% | -0.6% | +0.1% | +1.0% | -2.1% | -3.0% | -1.4% | -0.3% |
+| 0, -0.62 | 253K | 0.748 | -7.8% | -14.0% | -21.9% | -20.3% | -7.4% | -1.3% | +0.0% | +1.0% | -20.4% | -10.3% | -4.5% | -1.7% |
+| 9.67, -0.62 | 232K | 0.833 | +19.4% | +11.0% | -0.3% | -5.7% | -2.3% | -0.6% | +0.1% | +1.0% | +0.4% | -2.6% | -1.3% | -0.3% |
+| curve of the file | 232K | 0.883 | +16.4% | +19.5% | +17.6% | +6.9% | +2.2% | +0.5% | +0.4% | +1.1% | +15.3% | +3.8% | +1.7% | +1.1% |
+
+Measured: theta0 244.4(5)K (Tsang et al.). Below 60K the result depends
+on delta1: with zero Cv is 8 to 22% too low from 5 to 30K and B 9% below
+the measured one, with the axial value Cv is 6 to 19% too high below 15K
+and 6% too low from 20 to 30K, while B fits. theta0 spans 232 to 253K,
+which brackets the measured value. delta3 matters little (-0.62 N/m).
+Above 100K all agree within 0.1%. delta1 acts through the sound
+velocities off the symmetry directions: at 45 degrees to c the transverse
+mode polarised in the plane of c and the wave vector is 33% slower with
+9.67 than with 0 N/m. Choosing delta1 to fit the heat capacity, or
+measured elastic constants (C13), would be a fit of our own, not the
+published model. Decision: no candidate is built from Table V, and the
+file keeps its curve. The axial variant, better than the curve of the file
+below 20K in Cv and at 295K in B, is an assumption, not a measurement.
 
 ## Sources
 
 COD 9010984, 9008521 (CC0), mp-112 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
 Jennings et al. 1960 (I), Tsang et al. 1985 (VII), Cetas et al. 1969 (VII,
-VIII) and Arblaster 2013 (20) transcribed in `scripts/fetch.py`
-(`input/*.csv`), rows checked against the pages.
+VIII), Arblaster 2013 (20) and Wakabayashi et al. 1982 (the Y column of V)
+transcribed in `scripts/fetch.py` (`input/*.csv`), rows checked against
+the pages.
 
 ## Validation data (`results/datalib/`)
 
@@ -182,8 +225,10 @@ VIII) and Arblaster 2013 (20) transcribed in `scripts/fetch.py`
   above Arblaster 2013 less the electronic part from 5 to 15K, Debye
   temperature at 0K 232K against 244.4(5)K), stated in the header.
   Question in `open.json`.
-- Candidates: the third-neighbour Born-von Karman model of Wakabayashi et
-  al. 1982 (Table V, Y column, to be transcribed), or own DFT.
+- The Born-von Karman model of Wakabayashi et al. 1982 does not give a
+  VDOS without the delta1 and delta3 the paper leaves out (theta0 232 to
+  253K for plausible values): no candidate. Own DFT phonons remain the
+  candidate to build.
 
 ## References
 

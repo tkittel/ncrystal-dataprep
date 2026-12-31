@@ -1,0 +1,26 @@
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982) 5122,
+# Table I (p. 5124): force constants (dyn/cm) of the six-neighbour
+# Born-von Karman model of Ti fitted to the dispersion they measured at 295
+# K (Fig. 1). Matrices of Table II (p. 5125) as for Table V, with
+# neighbour 4 at (0, 0, c) diag(alpha4, alpha4, gamma4), 5 at (5a/(2 sqrt3),
+# a/2, c/2) and 6 at (a sqrt3, 0, 0) axially symmetric (phi_r radial,
+# phi_t tangential). delta1 and delta3 not listed (very large
+# uncertainties, p. 5124). Used here only to check the hcp model of
+# ncdataprep.bvk against Figs. 1 and 2 of the paper.
+constant,dyn_per_cm
+alpha1,11800.1
+beta1,2163.3
+gamma1,10539.7
+alpha2,233.6
+beta2,22737.3
+gamma2,3838.4
+epsilon2,3100.0
+alpha3,-5629.1
+beta3,-1982.3
+gamma3,-2399.7
+alpha4,323.3
+gamma4,11442.0
+phi_r5,1606.8
+phi_t5,221.2
+phi_r6,3536.9
+phi_t6,-25.1

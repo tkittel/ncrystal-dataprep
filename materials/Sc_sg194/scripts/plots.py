@@ -28,7 +28,10 @@
 # evaluation of Arblaster 2013, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Sc, and
-# the Materials Project no phonons of Sc.
+# the Materials Project no phonons of Sc. Printed: the Born-von Karman model
+# of Wakabayashi et al. 1982 against the same data (no data file made, see
+# README.md), and the check of the hcp model of ncdataprep.bvk with their Ti
+# model.
 
 import csv
 
@@ -36,7 +39,7 @@ import NCrystal as NC
 import numpy as np
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 el = 'Sc'
 tmax = 1610
@@ -82,6 +85,18 @@ exfor_sets = ( ( '10488003', 'Wilson 1967' ),
                ( '21280002', 'Pattenden 1955 (Sc2O3)' ),
                ( '20965002', 'Dilg and Mannhart 1974' ) )
 
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982) 5122:
+# third-neighbour Born-von Karman model of Sc (Table V, input/), without
+# delta1 and delta3, which the paper does not give (not determinable from
+# the symmetry directions, p. 5128). Its VDOS is computed with both zero and
+# with the values of axially symmetric bonds (wak_deltas), to show how much
+# they matter. Their Ti model (Table I, input/) checks the hcp model of
+# ncdataprep.bvk: the [001] branches against the Fourier constants (THz^2)
+# printed in their Fig. 2 (p. 5124) for fits to the same data, L Phi1 17.89
+# and Phi2 6.99, T Phi1 8.86 and Phi2 0. The cell of Ti is that of
+# Ti_sg194.ncmat of the standard library (the paper gives none).
+wak_ti_fourier = { 'T' : ( 8.86, 0.0 ), 'L' : ( 17.89, 6.99 ) }
+
 def data_file():
     return matutils.subdir( 'results' ) / fn
 
@@ -121,6 +136,92 @@ def arblaster():
     rows = table( 'arblaster2013_table8.csv' )
     return tuple( np.array( [ float( r[k] ) for r in rows ] )
                   for k in ( 'T_K', 'Cp', 'S' ) )
+
+def wak_constants( name ):
+    # Force constants (N/m) of input/<name> (dyn/cm).
+    return { r['constant'] : 1e-3 * float( r['dyn_per_cm'] )
+             for r in table( name ) }
+
+def wak_deltas( p ):
+    # delta1 and delta3 (N/m) of the first and third neighbours if their
+    # bonds were axially symmetric (radial and tangential constants only):
+    # the off-diagonal xz of such a bond is the square root of (xx - yy)(zz -
+    # yy), with the sign of x z of the bond (+ for 1, - for 3).
+    return tuple( sg * np.sqrt( max( 0.0, ( p[f'alpha{n}'] - p[f'beta{n}'] )
+                                     * ( p[f'gamma{n}'] - p[f'beta{n}'] ) ) )
+                  for n, sg in ( ( 1, 1 ), ( 3, -1 ) ) )
+
+def wak_ti_check():
+    # The [001] branches of the Ti model of Table I from bvk.hcp_energies
+    # against the interplanar sums of its force constants (exact, a check of
+    # the code) and against the Fourier fits of Fig. 2 (double zone).
+    info = NC.createInfo( 'stdlib::Ti_sg194.ncmat' )
+    a, c = info.structure_info['a'], info.structure_info['c']
+    mass = info.atominfos[0].atomData.averageMassAMU()
+    model = bvk.hcp( a, c, bvk.hcp_table2( a, c, wak_constants(
+        'wakabayashi1982_table1.csv' ) ) )
+    z = np.linspace( 0, 0.5, 26 )
+    nu = bvk.hcp_energies( model, mass, np.outer(
+        z, bvk.hcp_reciprocal( model )[2] ) ) / 4.135667696
+    zd = np.concatenate( ( z, 1 - z[::-1] ) )
+    out = []
+    for pol, i in ( ( 'T', 0 ), ( 'L', 2 ) ):
+        P = [ sum( p[i, i] for r, p, _ in model[0]
+                   if round( 2 * r[2] / c ) == n ) for n in ( 1, 2 ) ]
+        f = [ 2 * x / ( 4 * np.pi**2 * mass * bvk.AMU ) * 1e-24 for x in P ]
+        def fourier( f1, f2 ):
+            return np.sqrt( f1 * ( 1 - np.cos( np.pi * zd ) )
+                            + f2 * ( 1 - np.cos( 2 * np.pi * zd ) ) )
+        # The branch nearest to the sums in the double zone (acoustic up to
+        # z = 0.5, optic beyond).
+        an = fourier( *f )
+        k = [ *range( len( z ) ), *range( len( z ) )[::-1] ]
+        num = np.array( [ nu[i][np.argmin( abs( nu[i] - e ) )]
+                          for i, e in zip( k, an, strict = True ) ] )
+        dev = num[1:] / fourier( *wak_ti_fourier[pol] )[1:] - 1
+        out.append( f'{pol}[001]: Phi1 {f[0]:.2f}, Phi2 {f[1]:.2f} THz^2 '
+                    f'(Fig. 2 {wak_ti_fourier[pol][0]}, '
+                    f'{wak_ti_fourier[pol][1]}), code against interplanar '
+                    f'sums max {np.abs( num - an ).max():.1e} THz,'
+                    f' against Fig. 2 {100 * dev.min():+.1f} to '
+                    f'{100 * dev.max():+.1f}%' )
+    print( f'hcp model of ncdataprep.bvk, Ti of Table I of Wakabayashi et al.'
+           f' (a={a}, c={c}): ' + '; '.join( out ) )
+
+def wak_numbers():
+    # The model of Table V for delta1, delta3 zero and of axially symmetric
+    # bonds: theta0, B at the temperatures of the measured displacements,
+    # Cv against Cp - gamma T of Arblaster 2013 (mean per range from 5 K),
+    # entropy against S - gamma T. Printed as rows of a table in markdown.
+    info = NC.createInfo( str( data_file() ) )
+    a, c = info.structure_info['a'], info.structure_info['c']
+    mass = info.atominfos[0].atomData.averageMassAMU()
+    p = wak_constants( 'wakabayashi1982_table5.csv' )
+    d1, d3 = wak_deltas( p )
+    gamma = tsang()[0]
+    Ta, cpa, Sa = arblaster()
+    print( f'Wakabayashi et al. 1982, Table V: axially symmetric delta1 '
+           f'{d1:.2f}, delta3 {d3:.2f} N/m' )
+    print( '| delta1, delta3 [N/m] | theta0 | B 295K | B 300K | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    for x1, x3 in ( ( 0.0, 0.0 ), ( d1, 0.0 ), ( 0.0, d3 ), ( d1, d3 ) ):
+        model = bvk.hcp( a, c, bvk.hcp_table2( a, c, {
+            **p, 'delta1' : x1, 'delta3' : x3 } ) )
+        Ew = bvk.hcp_mesh_energies( model, mass, 48, 6, 4 )
+        E, g = bvk.curve( Ew )
+        E, g = compare.full_curve( ( E[0], E[-1] ), g )
+        r = np.array( [ compare.cv( E, g, t ) for t in Ta ] ) / (
+            cpa - gamma * Ta ) - 1
+        rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
+               for m in compare.in_ranges( Ta, hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / ( Sa[Ta == t][0] - gamma * t ) - 1
+               for t in hc_s_at ]
+        print( f'| {x1:.2f}, {x3:.2f} | {compare.theta0( E, g ):.0f}K | '
+               + ' | '.join( f'{8 * np.pi**2 * bvk.msd( Ew, mass, t ):.3f}'
+                             for t in ( 295, 300 ) ) + ' | '
+               + ' | '.join( rr ) + ' | '
+               + ' | '.join( f'{100 * x:+.1f}%' for x in rs ) + ' |' )
 
 def kept():
     return compare.old( 'Landolt-Boernstein, kept' )
@@ -601,6 +702,8 @@ def main():
     plot_heat( plt )
     uij_effect()
     plot_xs_exfor( plt )
+    wak_ti_check()
+    wak_numbers()
     datalib()
     summary()
 

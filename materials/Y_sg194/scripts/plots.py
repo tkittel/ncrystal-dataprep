@@ -28,7 +28,9 @@
 # 1969 and the evaluation of Arblaster 2013, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Y, and
-# the Materials Project no phonons of Y.
+# the Materials Project no phonons of Y. Printed: the Born-von Karman model
+# of Wakabayashi et al. 1982 against the same data (no data file made, see
+# README.md).
 
 import csv
 
@@ -36,7 +38,7 @@ import NCrystal as NC
 import numpy as np
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 el = 'Y'
 tmax = 1751
@@ -79,6 +81,13 @@ exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
                ( '11788005', 'Seth et al. 1958' ),
                ( '21842022', 'Koester et al. 1981' ) )
 
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982) 5122:
+# third-neighbour Born-von Karman model of Y (Table V, input/), without
+# delta1 and delta3, which the paper does not give (not determinable from
+# the symmetry directions, p. 5128). Its VDOS is computed with both zero and
+# with the values of axially symmetric bonds (wak_deltas), to show how much
+# they matter.
+
 def data_file():
     return matutils.subdir( 'results' ) / fn
 
@@ -120,6 +129,54 @@ def cetas():
                                          for r in rows ] ),
                       1e-3 * float( a1[f'{k}_fit_4_10K'] ) )
                 for k in ( 'first', 'second' ) }
+
+def wak_constants( name ):
+    # Force constants (N/m) of input/<name> (dyn/cm).
+    return { r['constant'] : 1e-3 * float( r['dyn_per_cm'] )
+             for r in table( name ) }
+
+def wak_deltas( p ):
+    # delta1 and delta3 (N/m) of the first and third neighbours if their
+    # bonds were axially symmetric (radial and tangential constants only):
+    # the off-diagonal xz of such a bond is the square root of (xx - yy)(zz -
+    # yy), with the sign of x z of the bond (+ for 1, - for 3).
+    return tuple( sg * np.sqrt( max( 0.0, ( p[f'alpha{n}'] - p[f'beta{n}'] )
+                                     * ( p[f'gamma{n}'] - p[f'beta{n}'] ) ) )
+                  for n, sg in ( ( 1, 1 ), ( 3, -1 ) ) )
+
+def wak_numbers():
+    # The model of Table V for delta1, delta3 zero and of axially symmetric
+    # bonds: theta0, B at the temperature of the measured displacements, Cv
+    # against Cp - gamma T of Arblaster 2013 (mean per range from 5 K),
+    # entropy against S - gamma T. Printed as rows of a table in markdown.
+    info = NC.createInfo( str( data_file() ) )
+    a, c = info.structure_info['a'], info.structure_info['c']
+    mass = info.atominfos[0].atomData.averageMassAMU()
+    p = wak_constants( 'wakabayashi1982_table5.csv' )
+    d1, d3 = wak_deltas( p )
+    gamma = tsang()[0]
+    Ta, cpa, Sa = arblaster()
+    print( f'Wakabayashi et al. 1982, Table V: axially symmetric delta1 '
+           f'{d1:.2f}, delta3 {d3:.2f} N/m' )
+    print( '| delta1, delta3 [N/m] | theta0 | B 295K | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    for x1, x3 in ( ( 0.0, 0.0 ), ( d1, 0.0 ), ( 0.0, d3 ), ( d1, d3 ) ):
+        model = bvk.hcp( a, c, bvk.hcp_table2( a, c, {
+            **p, 'delta1' : x1, 'delta3' : x3 } ) )
+        Ew = bvk.hcp_mesh_energies( model, mass, 48, 6, 4 )
+        E, g = bvk.curve( Ew )
+        E, g = compare.full_curve( ( E[0], E[-1] ), g )
+        r = np.array( [ compare.cv( E, g, t ) for t in Ta ] ) / (
+            cpa - gamma * Ta ) - 1
+        rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
+               for m in compare.in_ranges( Ta, hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / ( Sa[Ta == t][0] - gamma * t ) - 1
+               for t in hc_s_at ]
+        print( f'| {x1:.2f}, {x3:.2f} | {compare.theta0( E, g ):.0f}K | '
+               f'{8 * np.pi**2 * bvk.msd( Ew, mass, krishna["T"] ):.3f} | '
+               + ' | '.join( rr ) + ' | '
+               + ' | '.join( f'{100 * x:+.1f}%' for x in rs ) + ' |' )
 
 def kept():
     return compare.old( 'Landolt-Boernstein, kept' )
@@ -581,6 +638,7 @@ def main():
     plot_heat( plt )
     uij_effect()
     plot_xs_exfor( plt )
+    wak_numbers()
     datalib()
     summary()
 

@@ -27,7 +27,8 @@
 # the total cross sections of EXFOR shown in the README, and the values
 # transcribed from tables of publications (heat capacity of Gerstein et al.
 # 1971, the evaluation of Arblaster 2013, electronic heat capacity
-# coefficient and Debye temperature of Tsang et al. 1985). NIST-JANAF has
+# coefficient and Debye temperature of Tsang et al. 1985, Born-von Karman
+# force constants of Sc and Ti of Wakabayashi et al. 1982). NIST-JANAF has
 # no Sc, and the Materials Project no phonons of Sc.
 # input/materialsproject.md (search across materials) is kept, as is
 # mp-67.cif when no Materials Project API key is set.
@@ -46,6 +47,10 @@ TSANG = ( '10.1103/PhysRevB.31.235', (
 ARBLASTER = ( '10.1016/B978-0-444-59536-2.00005-2', (
     'J. W. Arblaster, Handbook on the Physics and Chemistry of Rare Earths'
     ' 43 (2013) 321' ) )
+
+WAKABAYASHI = ( '10.1103/PhysRevB.25.5122', (
+    'N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982)'
+    ' 5122' ) )
 
 # Tables of publications, transcribed (all rows, digits as printed).
 
@@ -347,7 +352,60 @@ T_K,Cp,H_H0,S,minus_G_H0_over_T
 290,25.440,4998,34.056,16.820
 298.15,25.568,5206,34.763,17.301
 ''' ),
-}
+    'wakabayashi1982_table1.csv' : ( *WAKABAYASHI, '''\
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982) 5122,
+# Table I (p. 5124): force constants (dyn/cm) of the six-neighbour
+# Born-von Karman model of Ti fitted to the dispersion they measured at 295
+# K (Fig. 1). Matrices of Table II (p. 5125) as for Table V, with
+# neighbour 4 at (0, 0, c) diag(alpha4, alpha4, gamma4), 5 at (5a/(2 sqrt3),
+# a/2, c/2) and 6 at (a sqrt3, 0, 0) axially symmetric (phi_r radial,
+# phi_t tangential). delta1 and delta3 not listed (very large
+# uncertainties, p. 5124). Used here only to check the hcp model of
+# ncdataprep.bvk against Figs. 1 and 2 of the paper.
+constant,dyn_per_cm
+alpha1,11800.1
+beta1,2163.3
+gamma1,10539.7
+alpha2,233.6
+beta2,22737.3
+gamma2,3838.4
+epsilon2,3100.0
+alpha3,-5629.1
+beta3,-1982.3
+gamma3,-2399.7
+alpha4,323.3
+gamma4,11442.0
+phi_r5,1606.8
+phi_t5,221.2
+phi_r6,3536.9
+phi_t6,-25.1
+''' ),
+    'wakabayashi1982_table5.csv' : ( *WAKABAYASHI, '''\
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, "Lattice dynamics of Ti,
+# Co, Tc, and other hcp transition metals", Phys. Rev. B 25 (1982) 5122,
+# Table V (p. 5129), column Sc: force constants (dyn/cm) of the
+# third-neighbour Born-von Karman model refitted to the dispersion of
+# Wakabayashi, Sinha and Spedding, Phys. Rev. B 4 (1971) 2398 (footnote a:
+# Born-von Karman parameters only, no charge fluctuation terms).
+# Matrices of Table II (p. 5125), in a frame with z along c, y along the
+# lattice vector (0, a, 0) and x towards the first neighbours: neighbour 1
+# at (a/sqrt3, 0, c/2) [[alpha1, 0, delta1], [0, beta1, 0], [delta1, 0,
+# gamma1]], 2 at (0, a, 0) [[alpha2, epsilon2, 0], [-epsilon2, beta2, 0],
+# [0, 0, gamma2]], 3 at (-2a/sqrt3, 0, c/2) as 1 with alpha3, beta3, gamma3,
+# delta3. epsilon2 is blank for Sc (not determinable without the T1 and
+# T4 branches, p. 5128), delta1 and delta3 are not listed (not determinable
+# from data along the symmetry directions, p. 5128). No uncertainties.
+constant,dyn_per_cm
+alpha1,9281.1
+beta1,777.7
+gamma1,12338.4
+alpha2,3313.0
+beta2,15414.2
+gamma2,1980.4
+alpha3,1302.0
+beta3,-3377.2
+gamma3,-1297.1
+''' ) }
 
 def tables( p ):
     for fn, ( doi, origin, text ) in TABLES.items():

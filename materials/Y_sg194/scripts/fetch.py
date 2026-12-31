@@ -27,10 +27,10 @@
 # README, and the values transcribed from tables of publications (heat
 # capacity of Jennings et al. 1960 and of Cetas et al. 1969, the evaluation of
 # Arblaster 2013, electronic heat capacity coefficient and Debye temperature
-# of Tsang et al. 1985). NIST-JANAF has no Y, and the
-# Materials Project no phonons of Y. input/materialsproject.md (search
-# across materials) is kept, as is mp-112.cif when no Materials Project API
-# key is set.
+# of Tsang et al. 1985, Born-von Karman force constants of Wakabayashi et
+# al. 1982). NIST-JANAF has no Y, and the Materials Project no phonons of Y.
+# input/materialsproject.md (search across materials) is kept, as is
+# mp-112.cif when no Materials Project API key is set.
 
 import os
 
@@ -49,6 +49,10 @@ ARBLASTER = ( '10.1016/B978-0-444-59536-2.00005-2', (
 CETAS = ( '10.1103/PhysRev.182.679', (
     'T. C. Cetas, J. C. Holste and C. A. Swenson, Phys. Rev. 182 (1969)'
     ' 679' ) )
+
+WAKABAYASHI = ( '10.1103/PhysRevB.25.5122', (
+    'N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982)'
+    ' 5122' ) )
 
 # Tables of publications, transcribed (all rows, digits as printed).
 
@@ -218,7 +222,32 @@ T_K,first_Cp,first_Theta,second_Cp,second_Theta
 25.0,3433,205.6,3433,205.2
 26.0,3784,205.5,3784,205.1
 ''' ),
-}
+    'wakabayashi1982_table5.csv' : ( *WAKABAYASHI, '''\
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, "Lattice dynamics of Ti,
+# Co, Tc, and other hcp transition metals", Phys. Rev. B 25 (1982) 5122,
+# Table V (p. 5129), column Y: force constants (dyn/cm) of the
+# third-neighbour Born-von Karman model refitted to the dispersion of
+# Sinha, Brun, Muhlestein and Sakurai, Phys. Rev. B 1 (1970) 2430 (footnote
+# a: Born-von Karman parameters only, no charge fluctuation terms).
+# Matrices of Table II (p. 5125), in a frame with z along c, y along the
+# lattice vector (0, a, 0) and x towards the first neighbours: neighbour 1
+# at (a/sqrt3, 0, c/2) [[alpha1, 0, delta1], [0, beta1, 0], [delta1, 0,
+# gamma1]], 2 at (0, a, 0) [[alpha2, epsilon2, 0], [-epsilon2, beta2, 0],
+# [0, 0, gamma2]], 3 at (-2a/sqrt3, 0, c/2) as 1 with alpha3, beta3, gamma3,
+# delta3. epsilon2 is blank for Y (not determinable without the T1 and
+# T4 branches, p. 5128), delta1 and delta3 are not listed (not determinable
+# from data along the symmetry directions, p. 5128). No uncertainties.
+constant,dyn_per_cm
+alpha1,8355.8
+beta1,0.3
+gamma1,11188.7
+alpha2,2824.3
+beta2,12691.5
+gamma2,900.2
+alpha3,-9.9
+beta3,-1236.0
+gamma3,-921.0
+''' ) }
 
 def tables( p ):
     for fn, ( doi, origin, text ) in TABLES.items():
