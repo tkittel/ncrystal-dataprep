@@ -198,24 +198,12 @@ def calc_bands():
 
 def debye_limit( c11, c12, c44, rho ):
     # Debye temperature (K) at 0K of cubic elastic constants (Pa) and
-    # density (kg/m^3), averaging 1/v^3 over directions (Christoffel), for
+    # density (kg/m^3), from the sound velocities in 20000 directions, for
     # NaBr (8 atoms in a cell of volume a^3 at that density).
-    rng = np.random.default_rng( 1 )
-    d = rng.normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:,None]
-    inv3 = []
-    for x in d:
-        G = np.empty( ( 3, 3 ) )
-        for i in range( 3 ):
-            for j in range( 3 ):
-                G[i,j] = ( ( c11 - c44 ) * x[i]**2 + c44 if i == j
-                           else ( c12 + c44 ) * x[i] * x[j] )
-        v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
-        inv3.append( ( v**-3 ).mean() )
-    vm = np.mean( inv3 )**( -1 / 3 )
     nd = 2 * rho / ( ( 22.98977 + 79.904 ) * 1.66053906660e-27 ) # atoms/m^3
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+    return compare.debye_from_sound( compare.christoffel(
+        compare.elastic_cubic( c11, c12, c44 ), rho,
+        compare.random_directions( 20000 ) ), nd )
 
 def structures():
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),

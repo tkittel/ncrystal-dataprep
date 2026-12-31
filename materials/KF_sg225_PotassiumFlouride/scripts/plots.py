@@ -124,20 +124,12 @@ def sound_of( c11, c12, c44, rho = DENSITY ):
                                 ( c11 - c12 ) / 2, c44 ] ) / rho ) / 1e3
 
 def debye_limit( c11, c12, c44, rho = DENSITY ):
-    # Debye temperature (K) of elastic constants (Pa), averaging 1/v^3 over
-    # directions (Christoffel), with the number density of atoms of the
-    # data file.
-    rng = np.random.default_rng( 1 )
-    d = rng.normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:,None]
-    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
-    for i in range( 3 ):
-        G[:,i,i] = ( c11 - c44 ) * d[:,i]**2 + c44
-    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
-    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
-    nd = 8 / ( 5.347e-10 )**3
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+    # Debye temperature (K) of elastic constants (Pa), from the sound
+    # velocities in 20000 directions, with the number density of atoms of
+    # the data file.
+    return compare.debye_from_sound( compare.christoffel(
+        compare.elastic_cubic( c11, c12, c44 ), rho,
+        compare.random_directions( 20000 ) ), 8 / ( 5.347e-10 )**3 )
 
 def mass_weighted( msd ):
     # Mass-weighted mean of the msd of K and F (as Bbar of Butt et al.).

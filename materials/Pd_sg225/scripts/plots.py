@@ -207,17 +207,15 @@ def theta0_elastic( c11, c12, c44, rho, n = 40 ):
     # (kg/m^3) of a cubic crystal: mean of v^-3 over the three acoustic waves
     # and over directions (Christoffel equation, Gauss-Legendre in cos theta,
     # uniform in phi), with the number density of an fcc cell.
+    c = compare.elastic_cubic( 1e9 * c11, 1e9 * c12, 1e9 * c44 )
     u, wu = np.polynomial.legendre.leggauss( n )
     phi = ( np.arange( 2 * n ) + 0.5 ) * np.pi / n
     s = 0.0
     for ui, wi in zip( u, wu, strict = True ):
         st = np.sqrt( 1 - ui**2 )
-        for p in phi:
-            k = np.array( [ st * np.cos( p ), st * np.sin( p ), ui ] )
-            G = np.array( [ [ ( c11 - c44 ) * k[i]**2 + c44 if i == j else
-                              ( c12 + c44 ) * k[i] * k[j] for j in range( 3 ) ]
-                            for i in range( 3 ) ] ) * 1e9 / rho
-            s += wi * ( np.linalg.eigvalsh( G )**-1.5 ).sum() * np.pi / n
+        k = np.stack( [ st * np.cos( phi ), st * np.sin( phi ),
+                        np.full_like( phi, ui ) ], 1 )
+        s += wi * ( compare.christoffel( c, rho, k )**-3.0 ).sum() * np.pi / n
     vm = ( 3 / ( s / ( 4 * np.pi ) ) )**( 1 / 3 )
     nd = 4 / ( produce.a * 1e-10 )**3
     return bvk.HBAR / bvk.KB * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 )

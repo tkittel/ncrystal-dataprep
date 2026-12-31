@@ -538,22 +538,15 @@ def debye_polian():
     C[5,5] = c['c66']
     C[0,1] = C[1,0] = c['c12']
     C[0,2] = C[2,0] = C[1,2] = C[2,1] = c['c13']
-    vo = ( ( 0, 5, 4 ), ( 5, 1, 3 ), ( 4, 3, 2 ) )
     info = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     rho = info.density * 1e3
-    th = ( np.arange( 90 ) + 0.5 ) * np.pi / 90
-    s = w = 0.0
-    for t in th:
-        for p in np.arange( 36 ) * np.pi / 18:
-            n = ( np.sin( t ) * np.cos( p ), np.sin( t ) * np.sin( p ),
-                  np.cos( t ) )
-            G = np.array( [ [ sum( C[vo[i][j]][vo[k][m]] * n[j] * n[m]
-                                   for j in range( 3 ) for m in range( 3 ) )
-                              for k in range( 3 ) ] for i in range( 3 ) ] )
-            v = np.sqrt( np.linalg.eigvalsh( G ) * 1e9 / rho )
-            s += np.sin( t ) * np.sum( v**-3.0 )
-            w += np.sin( t )
-    vm = ( s / w / 3 )**( -1 / 3 )
+    t, p = np.meshgrid( ( np.arange( 90 ) + 0.5 ) * np.pi / 90,
+                        np.arange( 36 ) * np.pi / 18, indexing = 'ij' )
+    n = np.stack( [ np.sin( t ) * np.cos( p ), np.sin( t ) * np.sin( p ),
+                    np.cos( t ) ], -1 )
+    v = compare.christoffel( C * 1e9, rho, n )
+    vm = ( np.sum( np.sin( t ) * np.sum( v**-3.0, axis = -1 ) )
+           / np.sum( np.sin( t ) ) / 3 )**( -1 / 3 )
     V = info.structure_info['volume'] * 1e-30
     return 1.054571817e-34 / 1.380649e-23 * vm * ( 6 * np.pi**2 * 4 / V )**(
         1 / 3 )

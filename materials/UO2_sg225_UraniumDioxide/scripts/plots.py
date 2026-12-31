@@ -183,16 +183,10 @@ def pang_elastic():
     c11, c44 = slope( 'LA', '001' ), slope( 'TA', '001' )
     c12 = 2 * slope( 'LA', '110' ) - c11 - 2 * c44
     ta110 = slope( 'TA', '110' )
-    n = np.random.default_rng( 1 ).normal( size = ( 4000, 3 ) )
-    n /= np.linalg.norm( n, axis = 1 )[:, None]
-    s = 0.0
-    for d in n:
-        G = ( c12 + c44 ) * np.outer( d, d )
-        G[np.diag_indices( 3 )] = c11 * d**2 + c44 * ( 1 - d**2 )
-        s += np.sum( ( np.linalg.eigvalsh( G ) / rho )**-1.5 )
-    vm = ( s / len( n ) / 3 )**( -1 / 3 )
-    th = ( H / ( 2 * np.pi ) * vm * ( 6 * np.pi**2 * 12 / ( a * 1e-10 )**3 )
-           **( 1 / 3 ) / KBJ )
+    v = compare.christoffel( compare.elastic_cubic( c11, c12, c44 ), rho,
+                             compare.random_directions( 4000 ) )
+    vm = np.mean( v**-3.0 )**( -1 / 3 )
+    th = compare.debye_from_sound( v, 12 / ( a * 1e-10 )**3 )
     return c11 / 1e9, c12 / 1e9, c44 / 1e9, ta110 / 1e9, vm, th
 
 def theta_low( f, energies = ( 2, 4, 6 ) ):

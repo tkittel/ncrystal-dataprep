@@ -1045,20 +1045,12 @@ def velocities( c, rho ):
 
 def debye_elastic( c, rho, n = 4000 ):
     # Debye temperature (K) of the elastic constants c (GPa) at density rho
-    # (g/cm3), 6 atoms in the cell of a: the mean of 1/v^3 of the three waves
-    # over n directions (Christoffel equation, Fibonacci sphere).
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    p = np.pi * ( 1 + 5**0.5 ) * i
-    u = np.stack( [ np.sqrt( 1 - z * z ) * np.cos( p ),
-                    np.sqrt( 1 - z * z ) * np.sin( p ), z ], axis = 1 )
-    c11, c12, c44 = ( 1e9 * c[k] for k in ( 'C11', 'C12', 'C44' ) )
-    G = ( c12 + c44 ) * u[:,:,None] * u[:,None,:] + c44 * np.eye( 3 )[None]
-    G[:,np.arange( 3 ),np.arange( 3 )] += ( c11 - c12 - 2 * c44 ) * u**2
-    v = np.sqrt( np.linalg.eigvalsh( G ) / ( 1e3 * rho ) )
-    vm = ( 3 / np.mean( np.sum( v**-3, axis = 1 ) ) )**( 1 / 3 )
-    return float( 1.054571817e-34 * vm / 1.380649e-23
-                  * ( 6 * np.pi**2 * 6 / ( 1e-10 * a )**3 )**( 1 / 3 ) )
+    # (g/cm3), 6 atoms in the cell of a, from the sound velocities in n
+    # directions.
+    v = compare.christoffel( compare.elastic_cubic(
+        *( 1e9 * c[k] for k in ( 'C11', 'C12', 'C44' ) ) ), 1e3 * rho,
+        compare.sphere_directions( n ) )
+    return compare.debye_from_sound( v, 6 / ( 1e-10 * a )**3 )
 
 def calc_elastic( key ):
     # Elastic constants (GPa) and density (g/cm3) of a calculation, from its

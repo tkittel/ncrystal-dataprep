@@ -117,25 +117,13 @@ def cooper():
 
 def debye0_elastic( T = 4.2 ):
     # Debye temperature (K) of the elastic constants of Huffman and Norwood
-    # at T (K), from the sound velocities in all directions (Christoffel
-    # equation, 1/v^3 averaged over 2000 directions), with 3 atoms per
-    # CaF2 of 78.075 g/mol.
+    # at T (K), from the sound velocities in 2000 directions, with 3 atoms
+    # per CaF2 of 78.075 g/mol.
     rho, c11, c44, c12 = huffman_elastic()[T]
-    n = 2000
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    phi = np.pi * ( 1 + 5**0.5 ) * i
-    s = 0.0
-    for d in np.column_stack( ( np.sqrt( 1 - z**2 ) * np.cos( phi ),
-                                np.sqrt( 1 - z**2 ) * np.sin( phi ), z ) ):
-        g = np.diag( c44 + ( c11 - c44 ) * d**2 ) + ( c12 + c44 ) * (
-            np.outer( d, d ) - np.diag( d**2 ) )
-        v = np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / ( 1e3 * rho ) )
-        s += ( v**-3 ).sum() / 3
-    vm = ( s / n )**( -1 / 3 )
-    nv = 3 * 6.02214076e23 * 1e6 * rho / 78.075
-    hbar_kb = 1.054571817e-34 / 1.380649e-23
-    return hbar_kb * vm * ( 6 * np.pi**2 * nv )**( 1 / 3 )
+    v = compare.christoffel( compare.elastic_cubic( 1e9 * c11, 1e9 * c12,
+                                                    1e9 * c44 ),
+                             1e3 * rho, compare.sphere_directions( 2000 ) )
+    return compare.debye_from_sound( v, 3 * 6.02214076e23 * 1e6 * rho / 78.075 )
 
 def phonondb( key = 'phonondb' ):
     # Results of scripts/phonons.py for phonondb (or 'mp').

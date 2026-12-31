@@ -879,22 +879,14 @@ def debye_elastic( C = None ):
     M[2, 2] = C['C33']
     M[3, 3] = M[4, 4] = C['C44']
     M[5, 5] = C['C66']
-    voigt = { ( 0, 0 ) : 0, ( 1, 1 ) : 1, ( 2, 2 ) : 2, ( 1, 2 ) : 3,
-              ( 2, 1 ) : 3, ( 0, 2 ) : 4, ( 2, 0 ) : 4, ( 0, 1 ) : 5,
-              ( 1, 0 ) : 5 }
     ct, wt = np.polynomial.legendre.leggauss( 40 )
     nphi = 72
-    s = 0.0
-    for c, w in zip( ct, wt, strict = True ):
-        for ph in np.linspace( 0, 2 * np.pi, nphi, endpoint = False ):
-            st = np.sqrt( 1 - c * c )
-            n = np.array( [ st * np.cos( ph ), st * np.sin( ph ), c ] )
-            G = np.array( [ [ sum( M[voigt[( i, j )], voigt[( k, m )]]
-                                   * n[j] * n[m] for j in range( 3 )
-                                   for m in range( 3 ) )
-                              for k in range( 3 ) ] for i in range( 3 ) ] )
-            v = np.sqrt( 1e9 * np.linalg.eigvalsh( G ) / rho )
-            s += w * np.sum( v**-3.0 ) * 2 * np.pi / nphi
+    c, ph = np.meshgrid( ct, np.linspace( 0, 2 * np.pi, nphi,
+                                          endpoint = False ), indexing = 'ij' )
+    st = np.sqrt( 1 - c * c )
+    n = np.stack( [ st * np.cos( ph ), st * np.sin( ph ), c ], -1 )
+    v = compare.christoffel( 1e9 * M, rho, n )
+    s = np.sum( wt[:, None] * np.sum( v**-3.0, axis = -1 ) ) * 2 * np.pi / nphi
     vm = ( s / ( 4 * np.pi ) / 3 )**( -1 / 3 )
     info = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     vat = info.structure_info['volume'] * 1e-30 / 4

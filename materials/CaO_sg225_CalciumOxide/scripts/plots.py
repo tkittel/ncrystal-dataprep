@@ -132,30 +132,14 @@ def elastic_velocities():
 
 def debye_elastic( n = 20000 ):
     # Debye temperature (K) at 0K of the sound waves of the measured elastic
-    # constants (directions on a Fibonacci sphere, Christoffel equation),
-    # with the density and the number of atoms per volume of the data file.
+    # constants (n directions), with the density and the number of atoms per
+    # volume of the data file.
     r = { x['quantity'] : 100e9 * float( x['value'] )
           for x in rows( 'saunderson1971_table2.csv' ) }
-    c11, c12, c44 = r['C11'], r['C12'], r['C44']
-    info = NC.createInfo( str( out( fn ) ) )
-    rho = 1e3 * info.density
-    nat = 8 / ( 1e-10 * produce.a )**3
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    phi = np.pi * ( 1 + 5**0.5 ) * i
-    nv = np.stack( ( np.sqrt( 1 - z**2 ) * np.cos( phi ),
-                     np.sqrt( 1 - z**2 ) * np.sin( phi ), z ), axis = 1 )
-    inv3 = 0.0
-    for x in nv:
-        g = np.empty( ( 3, 3 ) )
-        for j in range( 3 ):
-            for k in range( 3 ):
-                g[j, k] = ( ( c12 + c44 ) * x[j] * x[k] if j != k else
-                            c11 * x[j]**2 + c44 * ( 1 - x[j]**2 ) )
-        inv3 += np.sum( ( np.linalg.eigvalsh( g ) / rho )**-1.5 )
-    vm = ( 3 * n / inv3 )**( 1 / 3 )
-    h, kb = 6.62607015e-34, 1.380649e-23
-    return h / kb * ( 3 * nat / ( 4 * np.pi ) )**( 1 / 3 ) * vm
+    c = compare.elastic_cubic( r['C11'], r['C12'], r['C44'] )
+    rho = 1e3 * NC.createInfo( str( out( fn ) ) ).density
+    return compare.debye_from_sound( compare.christoffel(
+        c, rho, compare.sphere_directions( n ) ), 8 / ( 1e-10 * produce.a )**3 )
 
 def sound_all():
     sh = shell()['models']

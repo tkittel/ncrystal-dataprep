@@ -424,18 +424,13 @@ def plot_xs_single_crystal( plt ):
 
 def debye_elastic( c11, c12, c44, rho ):
     # Debye temperature (K) of the acoustic modes of a cubic crystal with
-    # elastic constants (GPa) and density rho (g/cm3): mean of v^-3 over
-    # the directions (Christoffel equation) and the three branches, and the
-    # atom density of Bi4Ge3O12.
-    hbar, kB = 1.054571817e-34, 1.380649e-23
-    rng = np.random.default_rng( 1 )
-    n = rng.normal( size = ( 4000, 3 ) )
-    n /= np.linalg.norm( n, axis = 1 )[:, None]
-    s = np.mean( [ ( christoffel( c11, c12, c44, rho, v )**-3.0 ).sum() / 3
-                   for v in n ] )
-    vm = s**( -1 / 3 )
+    # elastic constants (GPa) and density rho (g/cm3), from the sound
+    # velocities in 4000 directions, and the atom density of Bi4Ge3O12.
+    v = compare.christoffel( compare.elastic_cubic( 1e9 * c11, 1e9 * c12,
+                                                    1e9 * c44 ),
+                             1e3 * rho, compare.random_directions( 4000 ) )
     nat = natoms * rho * 1e6 * 6.02214076e23 / 1245.69 # atoms per m^3
-    return hbar * vm * ( 6 * np.pi**2 * nat )**( 1 / 3 ) / kB
+    return compare.debye_from_sound( v, nat )
 
 def debye_extension( f ):
     # Debye temperature of the E^2 extension of the curves below their grid
@@ -657,15 +652,12 @@ def summary():
            f' ({n} hkl)' )
 
 def christoffel( c11, c12, c44, rho, n ):
-    # Sound velocities (m/s, ascending) along the unit vector n of a cubic
+    # Sound velocities (m/s, ascending) along the direction n of a cubic
     # crystal with elastic constants (GPa) and density rho (g/cm3).
-    n = np.asarray( n, dtype = float ) / np.linalg.norm( n )
-    G = np.empty( ( 3, 3 ) )
-    for i in range( 3 ):
-        for j in range( 3 ):
-            G[i, j] = ( c11 * n[i]**2 + c44 * ( 1 - n[i]**2 ) if i == j
-                        else ( c12 + c44 ) * n[i] * n[j] )
-    return np.sqrt( np.linalg.eigvalsh( G ) * 1e9 / ( rho * 1e3 ) )
+    return compare.christoffel( compare.elastic_cubic( 1e9 * c11, 1e9 * c12,
+                                                       1e9 * c44 ),
+                                1e3 * rho, np.asarray( n, dtype = float )
+                                / np.linalg.norm( n ) )
 
 def density_measured():
     # g/cm3, for a = 10.5187 Aa (NBS Monograph 25, section 20, 1984).

@@ -126,23 +126,13 @@ def sound_ratios( key, c = None ):
 
 def debye_elastic( c, n = 4000 ):
     # Debye temperature (K) of the elastic constants c (c11, c44, c12 in
-    # GPa) with the density of the cell: 3/v^3 averaged over the directions
-    # (Christoffel equation, n directions on a Fibonacci sphere) as the
-    # mean of 1/v^3 of the three waves.
+    # GPa) with the density of the cell, from the sound velocities in n
+    # directions.
     c11, c44, c12 = c
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    ph = np.pi * ( 1 + 5**0.5 ) * i
-    u = np.stack( [ np.sqrt( 1 - z * z ) * np.cos( ph ),
-                    np.sqrt( 1 - z * z ) * np.sin( ph ), z ], axis = 1 )
-    G = ( 1e9 * ( c12 + c44 ) * u[:,:,None] * u[:,None,:]
-          + 1e9 * c44 * np.eye( 3 )[None] )
-    G[:,np.arange( 3 ),np.arange( 3 )] += 1e9 * ( c11 - c12 - 2 * c44 ) * u**2
-    v = np.sqrt( np.linalg.eigvalsh( G ) / ( 1e3 * rho ) )
-    vm = ( 3 / np.mean( np.sum( v**-3, axis = 1 ) ) )**( 1 / 3 )
-    natoms = 12 / ( 1e-10 * a )**3
-    return float( 1.054571817e-34 * vm / 1.380649e-23
-                  * ( 6 * np.pi**2 * natoms )**( 1 / 3 ) )
+    v = compare.christoffel( compare.elastic_cubic( 1e9 * c11, 1e9 * c12,
+                                                    1e9 * c44 ),
+                             1e3 * rho, compare.sphere_directions( n ) )
+    return compare.debye_from_sound( v, 12 / ( 1e-10 * a )**3 )
 
 def structures():
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),

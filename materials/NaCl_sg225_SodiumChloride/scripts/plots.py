@@ -241,21 +241,12 @@ def velocities( c, rho ):
 
 def debye_limit( c, rho ):
     # Debye temperature (K) of elastic constants c (GPa) and density rho
-    # (kg/m^3) of NaCl, averaging 1/v^3 over directions (Christoffel).
-    c11, c12, c44 = ( 1e9 * x for x in c )
-    rng = np.random.default_rng( 1 )
-    d = rng.normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:, None]
-    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
-    for i in range( 3 ):
-        G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
-    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
-    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
+    # (kg/m^3) of NaCl, from the sound velocities in 20000 directions.
     m = sum( NC.atomDB( el ).averageMassAMU() for el in elements ) \
         * 1.66053906660e-27 / 2
-    nd = rho / m
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+    return compare.debye_from_sound( compare.christoffel(
+        compare.elastic_cubic( *( 1e9 * x for x in c ) ), rho,
+        compare.random_directions( 20000 ) ), rho / m )
 
 def elastic_numbers():
     # Printed: sound velocities of the candidates against those of the

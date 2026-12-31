@@ -402,15 +402,7 @@ def debye_elastic( c11, c12, c44, mass, a, n = 96 ):
     # of a cubic crystal of the rock salt structure (mass of a formula unit
     # in u, cell a in Aa): the mean of 1/v^3 over the three acoustic waves
     # and all directions (Gauss-Legendre in cos(theta), uniform in phi).
-    C = np.zeros( ( 3, 3, 3, 3 ) )
-    for i, j, k, m in np.ndindex( 3, 3, 3, 3 ):
-        if i == j == k == m:
-            C[i,j,k,m] = c11
-        elif i == j and k == m:
-            C[i,j,k,m] = c12
-        elif i != j and ( ( i, j ) == ( k, m ) or ( i, j ) == ( m, k ) ):
-            C[i,j,k,m] = c44
-    C *= 1e10
+    c = compare.elastic_cubic( 1e10 * c11, 1e10 * c12, 1e10 * c44 )
     rho = 4 * mass * 1.66053906660e-27 / ( a * 1e-10 )**3
     x, w = np.polynomial.legendre.leggauss( n )
     ph = ( np.arange( 2 * n ) + 0.5 ) * np.pi / n
@@ -419,8 +411,7 @@ def debye_elastic( c11, c12, c44, mass, a, n = 96 ):
         si = np.sqrt( 1 - xi * xi )
         u = np.stack( [ si * np.cos( ph ), si * np.sin( ph ),
                         np.full_like( ph, xi ) ], 1 )
-        v2 = np.linalg.eigvalsh( np.einsum( 'ijkl,pj,pl->pik', C, u, u ) ) / rho
-        tot += wi * np.sum( v2**-1.5 ) * np.pi / n
+        tot += wi * np.sum( compare.christoffel( c, rho, u )**-3.0 ) * np.pi / n
     vm = ( tot / ( 4 * np.pi ) / 3 )**( -1 / 3 )
     nat = 8 / ( a * 1e-10 )**3
     return ( 1.054571817e-34 / 1.380649e-23 * vm

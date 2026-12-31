@@ -189,27 +189,21 @@ def elastic_limit():
     # directions (Christoffel equation, 20000 random directions).
     M, a = birgeneau_cell
     rho = 4 * M * bvk.AMU / ( 1e-10 * a )**3
-    c11, c12, c44 = ( 1e9 * x for x in birgeneau_elastic )
-    n = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
-    n /= np.linalg.norm( n, axis = 1 )[:, None]
-    G = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', n, n )
-    G[:, range( 3 ), range( 3 )] = c11 * n**2 + c44 * ( 1 - n**2 )
-    v_el = np.sqrt( np.linalg.eigvalsh( G ) / rho )
+    c = compare.elastic_cubic( *( 1e9 * x for x in birgeneau_elastic ) )
+    n = compare.random_directions( 20000 )
+    v_el = compare.christoffel( c, rho, n )
     dq = 0.01
     def slopes( sh, mm, aa, d ):
         return bvk.energies( sh, mm, dq * d ) * bvk.MEV / bvk.HBAR / (
             2 * np.pi * dq / ( 1e-10 * aa ) )
     def theta( v, aa = a ):
-        return ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * 4 / ( 4 * np.pi * (
-            1e-10 * aa )**3 ) )**( 1 / 3 ) * np.mean( v**-3.0 )**( -1 / 3 ) )
+        return compare.debye_from_sound( v, 4 / ( 1e-10 * aa )**3 )
     v_bvk = slopes( produce.birgeneau_shells(), produce.mass_bvk, a, n )
     sk = produce.kresch_shells()
     v_kr = slopes( sk, mass, kresch_a, n )
     e = np.array( [ [ 0, 0, 1 ], [ 1, 1, 1 ] ] ) / np.array(
         [ [ 1 ], [ np.sqrt( 3 ) ] ] )
-    Ge = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', e, e )
-    Ge[:, range( 3 ), range( 3 )] = c11 * e**2 + c44 * ( 1 - e**2 )
-    ve = np.sqrt( np.linalg.eigvalsh( Ge ) / rho )
+    ve = compare.christoffel( c, rho, e )
     vb = slopes( produce.birgeneau_shells(), produce.mass_bvk, a, e )
     vk = slopes( sk, mass, kresch_a, e )
     for d, x, y, z in zip( ( '[001]', '[111]' ), ve, vb, vk, strict = True ):

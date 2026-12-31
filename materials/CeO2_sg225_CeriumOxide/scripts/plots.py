@@ -400,26 +400,14 @@ def sound_ratios( key ):
 
 def debye0_elastic():
     # Debye temperature (K) at 0 K of the elastic constants of the shell model
-    # of Clausen et al., from the sound velocities in all directions
-    # (Christoffel equation, 1/v^3 averaged over 2000 directions), 3 atoms per
-    # CeO2 of 172.115 g/mol, density of the data file.
-    c = clausen()
-    c11, c44, c12, rho = c['c11'], c['c44'], c['c12'], density()
-    n = 2000
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    phi = np.pi * ( 1 + 5**0.5 ) * i
-    s = 0.0
-    for d in np.column_stack( ( np.sqrt( 1 - z**2 ) * np.cos( phi ),
-                                np.sqrt( 1 - z**2 ) * np.sin( phi ), z ) ):
-        g = np.diag( c44 + ( c11 - c44 ) * d**2 ) + ( c12 + c44 ) * (
-            np.outer( d, d ) - np.diag( d**2 ) )
-        v = np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / ( 1e3 * rho ) )
-        s += ( v**-3 ).sum() / 3
-    vm = ( s / n )**( -1 / 3 )
-    nv = 3 * 6.02214076e23 * 1e6 * rho / 172.115
-    hbar_kb = 1.054571817e-34 / 1.380649e-23
-    return float( hbar_kb * vm * ( 6 * np.pi**2 * nv )**( 1 / 3 ) )
+    # of Clausen et al., from the sound velocities in 2000 directions, 3 atoms
+    # per CeO2 of 172.115 g/mol, density of the data file.
+    c, rho = clausen(), density()
+    v = compare.christoffel( compare.elastic_cubic(
+        1e9 * c['c11'], 1e9 * c['c12'], 1e9 * c['c44'] ), 1e3 * rho,
+        compare.sphere_directions( 2000 ) )
+    return compare.debye_from_sound( v, 3 * 6.02214076e23 * 1e6 * rho
+                                     / 172.115 )
 
 def plot_dispersion():
     # Branches of phonondb and of the Materials Project against the Raman

@@ -37,7 +37,7 @@ import json
 
 import NCrystal as NC
 import numpy as np
-from phonons import DIRECTIONS, _directions, debye_elastic
+from phonons import DIRECTIONS
 from produce import cell, fn
 
 from ncdataprep import compare, matutils, plots, review
@@ -96,23 +96,8 @@ def elastic():
 def christoffel( C, rho, n ):
     # Acoustic velocities (m/s) of a hexagonal crystal along unit vectors n
     # (cartesian, z along c), sorted.
-    M = np.zeros( ( 6, 6 ) )
-    M[0, 0] = M[1, 1] = C['C11']
-    M[2, 2] = C['C33']
-    M[0, 1] = M[1, 0] = C['C12']
-    M[0, 2] = M[2, 0] = M[1, 2] = M[2, 1] = C['C13']
-    M[3, 3] = M[4, 4] = C['C44']
-    M[5, 5] = ( C['C11'] - C['C12'] ) / 2
-    v = { ( 0, 0 ) : 0, ( 1, 1 ) : 1, ( 2, 2 ) : 2, ( 1, 2 ) : 3, ( 2, 1 ) : 3,
-          ( 0, 2 ) : 4, ( 2, 0 ) : 4, ( 0, 1 ) : 5, ( 1, 0 ) : 5 }
-    T = np.zeros( ( 3, 3, 3, 3 ) )
-    for i in range( 3 ):
-        for j in range( 3 ):
-            for k in range( 3 ):
-                for m in range( 3 ):
-                    T[i, j, k, m] = M[v[i, j], v[k, m]]
-    G = np.einsum( 'ijkl,nj,nl->nik', T, n, n ) / rho
-    return np.sqrt( np.linalg.eigvalsh( G ) )
+    return compare.christoffel( compare.elastic_hexagonal(
+        *( C[k] for k in ( 'C11', 'C12', 'C13', 'C33', 'C44' ) ) ), rho, n )
 
 def measured_velocities():
     # Sound velocities (m/s) with uncertainties along [100] (Gamma-M) and
@@ -129,7 +114,8 @@ def measured_velocities():
             'Gamma-A' : { 'TA' : v( C['C44'], err['C44'] ),
                           'LA' : v( C['C33'], err['C33'] ) } }
     vol = np.sqrt( 3 ) / 2 * cell['a']**2 * cell['c'] / 2
-    th = debye_elastic( christoffel( C, rho, _directions( 4000 ) ), vol )
+    th = compare.debye_from_sound( christoffel(
+        C, rho, compare.sphere_directions( 4000 ) ), 1 / ( vol * 1e-30 ) )
     return out, th
 
 def velocities():

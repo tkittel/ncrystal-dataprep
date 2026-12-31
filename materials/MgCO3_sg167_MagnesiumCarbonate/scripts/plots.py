@@ -189,17 +189,22 @@ def elastic():
     return { x['quantity'] : ( x['value'], x['uncertainty'] )
              for x in read_csv( 'sanchezvalle2011_table1.csv' ) }
 
+def elastic_matrix( c ):
+    # Elastic constants (6x6, Voigt notation, Pa) of a trigonal crystal (x
+    # along a, z along c) of c = (C11, C33, C44, C12, C13, C14) in GPa.
+    c11, c33, c44, c12, c13, c14 = c
+    return np.array( [ [ c11, c12, c13, c14, 0, 0 ],
+                       [ c12, c11, c13, -c14, 0, 0 ],
+                       [ c13, c13, c33, 0, 0, 0 ],
+                       [ c14, -c14, 0, c44, 0, 0 ],
+                       [ 0, 0, 0, 0, c44, c14 ],
+                       [ 0, 0, 0, 0, c14, ( c11 - c12 ) / 2 ] ] ) * 1e9
+
 def christoffel( c, n, rho ):
     # Phase velocities (m/s, ascending) and polarisations of plane waves
     # along n (cartesian, x along a, z along c) for elastic constants c
     # (C11, C33, C44, C12, C13, C14 in GPa) and density rho (kg/m^3).
-    c11, c33, c44, c12, c13, c14 = c
-    C = np.array( [ [ c11, c12, c13, c14, 0, 0 ],
-                    [ c12, c11, c13, -c14, 0, 0 ],
-                    [ c13, c13, c33, 0, 0, 0 ],
-                    [ c14, -c14, 0, c44, 0, 0 ],
-                    [ 0, 0, 0, 0, c44, c14 ],
-                    [ 0, 0, 0, 0, c14, ( c11 - c12 ) / 2 ] ] ) * 1e9
+    C = elastic_matrix( c )
     vo = ( ( 0, 5, 4 ), ( 5, 1, 3 ), ( 4, 3, 2 ) )
     n = np.asarray( n ) / np.linalg.norm( n )
     G = np.array( [ [ sum( C[vo[i][j], vo[k][m]] * n[j] * n[m]
@@ -502,14 +507,10 @@ def debye_elastic( T ):
     z = 1 - ( 2 * np.arange( n ) + 1 ) / n
     ph = np.pi * ( 3 - np.sqrt( 5 ) ) * np.arange( n )
     r = np.sqrt( 1 - z * z )
-    inv3 = np.mean( [ np.sum( christoffel( c, ( r[i] * np.cos( ph[i] ),
-                                                 r[i] * np.sin( ph[i] ),
-                                                 z[i] ), rho )[0]**-3 )
-                      for i in range( n ) ] ) / 3
-    vd = inv3**( -1 / 3 )
+    v = compare.christoffel( elastic_matrix( c ), rho, np.c_[
+        r * np.cos( ph ), r * np.sin( ph ), z ] )
     V = np.linalg.det( review._lattice( cell ) ) * 1e-30
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    th = hbar * vd / kb * ( 6 * np.pi**2 * 30 / V )**( 1 / 3 )
+    th = compare.debye_from_sound( v, 30 / V )
     T = np.asarray( T, dtype = float )
     return 12 * np.pi**4 / 5 * 5 * compare.R * ( T / th )**3, th
 

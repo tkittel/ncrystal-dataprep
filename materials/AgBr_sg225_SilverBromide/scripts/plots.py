@@ -651,23 +651,11 @@ def sound_all():
 def debye_limit( r ):
     # Debye temperature (K) at 0K of the elastic constants of a row of
     # Barber et al., averaging 1/v^3 over directions (Christoffel).
-    c11, c12, c44 = ( 1e11 * r[k] for k in ( 'C11', 'C12', 'C44' ) )
-    rng = np.random.default_rng( 1 )
-    d = rng.normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:,None]
-    inv3 = []
-    for x in d:
-        G = np.empty( ( 3, 3 ) )
-        for i in range( 3 ):
-            for j in range( 3 ):
-                G[i,j] = ( ( c11 - c44 ) * x[i]**2 + c44 if i == j
-                           else ( c12 + c44 ) * x[i] * x[j] )
-        v = np.sqrt( np.linalg.eigvalsh( G ) / RHO_BARBER )
-        inv3.append( ( v**-3 ).mean() )
-    vm = np.mean( inv3 )**( -1 / 3 )
+    c = compare.elastic_cubic( *( 1e11 * r[k] for k in ( 'C11', 'C12',
+                                                          'C44' ) ) )
     nd = 2 * RHO_BARBER / ( ( 107.8682 + 79.904 ) * 1.66053906660e-27 )
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+    return compare.debye_from_sound( compare.christoffel(
+        c, RHO_BARBER, compare.random_directions( 20000 ) ), nd )
 
 def sound_numbers():
     calc = sound_all()

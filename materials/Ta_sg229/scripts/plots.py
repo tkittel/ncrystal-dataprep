@@ -540,22 +540,14 @@ def sound_velocities( c ):
              ( 'Gamma-P-H', 'T' ) : v( ( c11 - c12 + c44 ) / 3 ) }
 
 def debye_limit( c ):
-    # Debye temperature (K) of elastic constants c11, c12, c44 (GPa),
-    # averaging 1/v^3 over directions (Christoffel), with the number
-    # density of atoms of the data file.
-    c11, c12, c44 = 1e9 * np.asarray( c, dtype = float )
+    # Debye temperature (K) of elastic constants c11, c12, c44 (GPa), from
+    # the sound velocities in 20000 directions, with the number density of
+    # atoms of the data file.
     rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
-    rng = np.random.default_rng( 1 )
-    d = rng.normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:, None]
-    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
-    for i in range( 3 ):
-        G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
-    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
-    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
-    nd = 2 / ( produce.a * 1e-10 )**3
-    hbar, kb = 1.054571817e-34, 1.380649e-23
-    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+    v = compare.christoffel( compare.elastic_cubic(
+        *( 1e9 * np.asarray( c, dtype = float ) ) ), rho,
+        compare.random_directions( 20000 ) )
+    return compare.debye_from_sound( v, 2 / ( produce.a * 1e-10 )**3 )
 
 def deviations( f ):
     # Deviations of a model (function (direction, xi) -> branches in meV)
