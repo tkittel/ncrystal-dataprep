@@ -489,8 +489,8 @@ comments = {
     for its displacements (below). The measured Cp of Martin 1966 from 3
     to 30 K (as compiled by Smith and Fickett 1995) agrees with the
     evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat
-    (+54% at 3 K, +30% at 5 to 20 K). Its Debye temperature at 0 K, 226.6
-    K, agrees with 227.0 K from the elastic constants at 0 K, against
+    (+54% at 3 K, +30 to 34% at 5 to 20 K). Its Debye temperature at 0
+    K, 226.6 K, agrees with 227.0 K from the elastic constants at 0 K, against
     145.9 K of Ag_sg225.ncmat and 225.0 K of the model.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
     energies there. Ag_sg225.ncmat is above the evaluated entropy at all

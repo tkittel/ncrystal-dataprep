@@ -79,7 +79,7 @@ displacements are isotropic.
 Header problems (fixed in the proposed file):
 
 - the phonondb address (phonondb.mtl.kyoto-u.ac.jp) is dead: the entry
-  is now https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477
+  is at https://mdr.nims.go.jp/datasets/cd5771d6-f15d-4e6c-b843-eb405fd98477
 - reference [3] (OCLIMAX, J. Chem. Theory Comput. 16 (2020) 5212) lists
   A. I. Kolesnikov as an author: the paper is by Y. Q. Cheng and A. J.
   Ramirez-Cuesta only (Crossref, doi 10.1021/acs.jctc.0c00569)
@@ -454,3 +454,5 @@ used in any file). The script takes a few minutes on one core.
   https://doi.org/10.1002/pssa.2210350111
 - W. Buhrer, phys. stat. sol. (b) 68, 739 (1975),
   https://doi.org/10.1002/pssb.2220680235
+- P. A. Egelstaff and B. T. Taylor, Nature 166, 825 (1950),
+  https://doi.org/10.1038/166825b0 (EXFOR 21376002)

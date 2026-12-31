@@ -155,8 +155,8 @@ label = "Kresch et al. 2008, 300K"
 reason = "Phonons of the force constants fitted by Kresch et al. 2008 to \
 the phonon spectrum measured on a polycrystal at 300K: mean squared \
 displacement at 293K 1.6% low (Al_sg225.ncmat 0.2% high), heat capacity 1 \
-to 7% high below 21K and up to 11% at 30 to 50K (Al_sg225.ncmat 16 to 19% \
-and 9 to 12%), but 3.1% (rms) from the phonon dispersion measured at 300K \
+to 7% high below 21K and 8 to 11% at 30 to 50K (Al_sg225.ncmat 16 to 19% \
+and 7 to 11%), but 3.1% (rms) from the phonon dispersion measured at 300K \
 (Al_sg225.ncmat 1.8%), with the transverse branch at the X point 5% low."
 extra = true
 
@@ -251,10 +251,10 @@ title = "heat capacity"
 cfg = [""]
 comment = "The phonons of Al stiffen by about 3% on cooling, so the heat \
 capacity of Al_sg225.ncmat, made for room temperature, is 16 to 19% above \
-the measured one below 21 K, 9 to 12% at 30 to 50 K and 1% at 100 K. That \
+the measured one below 21 K, 11% at 30 K, 7% at 50 K and 1% at 100 K. That \
 of Gilat and Nicklow 1966, 80K is within 2% below 21 K and 1 to 4% low \
 from 20 to 100 K, that of Kresch et al. 2008, 300K 1 to 7% high below \
-21 K and up to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. \
+21 K and 8 to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. \
 Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal \
 expansion, Giauque and Meads 1941), so the plot stops at room \
 temperature. The relaxation calorimetry of Dickson et al. 2019 (on \

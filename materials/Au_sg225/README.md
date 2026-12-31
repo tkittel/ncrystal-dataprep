@@ -15,7 +15,7 @@ Changes against Au_sg225.ncmat of NCrystal 4.4.6:
   of Landolt-Boernstein III/13a with its DOI (Table 4, calculated from the
   force constants of Lynn et al. 1973 fitted to phonons at 296K), checks of
   the curve against calorimetry and the measured Debye-Waller factor, the
-  isotropic site, and the missing 4.9eV resonance of Au-197. Now also the
+  isotropic site, and the missing 4.9eV resonance of Au-197. Also the
   check of the curve against the force constants and phonons of Lynn et al.
   1973 (the spectrum of M1 above 3.1 meV, branches within 3.0% rms).
 - Data lines: unchanged. Cross sections and Bragg edges are unchanged.
@@ -77,12 +77,12 @@ uij. Unchanged.
 
 ## Dynamics
 
-At 293.15K: msd 0.00781 Aa^2 (B 0.617 Aa^2), 8.2%
-above Butt et al. (1.2 standard deviations), equal to the Sears and
-Shelley model (0.00782). Against Arblaster 2016 less gamma T, Cv/Cp-1 is
-+0.7% at 10K, +1.7% at 20K, +0.7% at 50K, -0.3% at 100K (Cp exceeds Cv
-above by expansion: -2.4% at 298K), and the entropy implies phonon energies
-within 0.8% from 10 to 298K (`results/plots/thermo.svg`).
+At 293.15K: msd 0.00781 Aa^2 (B 0.617 Aa^2), 8.2% above Butt et al. (1.2
+standard deviations), equal to the Sears and Shelley model (0.00782).
+Against Arblaster 2016 less gamma T, Cv/Cp-1 is +0.7% at 10K, +1.8% at 15K,
++1.7% at 20K, +0.7% at 50K, -0.3% at 100K (Cp exceeds Cv above by
+expansion: -2.4% at 298K), and the entropy implies phonon energies within
+0.8% from 10 to 298K (`results/plots/thermo.svg`).
 
 ### Force constants of Lynn et al. 1973
 

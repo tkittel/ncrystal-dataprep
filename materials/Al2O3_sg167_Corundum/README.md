@@ -212,7 +212,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | S/S(Furukawa)-1 at 1000, 1200K | +3.6, +2.6% | -0.1, -0.6% | -0.2, -0.7% | -2.1, -2.4% | |
 | neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.3%, 48% | -4.0%, 35% | -3.8%, 34% | -1.1%, 16% | 66.8 meV |
 | acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.054(13) (0.3) | 1.033(13) (0.14) | Schober, 20K, 21 values |
-| optical above 8.5 THz: calculated/measured-1 (rms), same representation and branch | | -2.3% (2.9%) | -2.3% (2.9%) | +0.3% (1.3%) | 364 values |
+| optical above 8.5 THz: calculated/measured-1 (rms), nearest calculated mode | | -0.9% (1.9%) | -0.8% (2.0%) | +0.3% (1.3%) | 364 values |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -367,7 +367,8 @@ Own DFPT (LDA, see Own calculation), extra file
   constants of Tefft 1966 and Cp of Ditmars et al.), so the own DFPT is
   about 0.5% below the measured Cv there.
 - Dispersion: optical modes +0.3% (rms 1.3%), acoustic 3.3(13)% soft
-  with chi^2/n 0.14 (phonondb -2.3%, rms 2.9%, and 5.4(13)%).
+  with chi^2/n 0.14 (phonondb -0.9%, rms 1.9%, and 5.4(13)%), each
+  optical value against the nearest calculated mode.
 - Neutron-weighted DOS: mean energy 1.1% below Loong's, rms difference
   16% of the mean (phonondb 4.0% and 35%).
 - Against: the msd at 295K is 3 to 4% below phonondb (further from Lewis
@@ -666,5 +667,6 @@ eigenvector overlap.
 - Replace the VDOS by phonondb, or by the own DFPT (see `open.json`).
 - The neutron-weighted DOS of Loong (1999) can only be shown here until
   ncrystal-datalib can plot it for a compound.
-- COD 9007496 and 9007498: U12 of O is U11/2, it should be U22/2 (for
-  UPSTREAM_ERRORS.md).
+- COD 9007496 and 9007498: U12 of O is U11/2, it should be U22/2 (in
+  UPSTREAM_ERRORS.md, whose older entry for them says U11 and U22 are
+  swapped, which they are not).

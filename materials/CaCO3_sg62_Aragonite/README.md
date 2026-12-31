@@ -3,7 +3,7 @@
 ## Summary
 
 - **Structure unchanged** (Antao and Hassan 2009, COD 9013799 = AMCSD
-  0006300: a=4.96062, b=7.97006, c=5.74181 Aa in Pmcn), now written in the
+  0006300: a=4.96062, b=7.97006, c=5.74181 Aa in Pmcn), written in the
   setting of the CIF file (Pmcn, 62:bca) with its representative
   positions, instead of an equivalent description in Pnma.
 - **uij added** for the four sites (anisotropy Ca 0.20, C 0.32, O1 0.70,
@@ -20,10 +20,11 @@
   calcite on heating), structure reference as COD entry with DOI, COD
   2100187 dropped from the compatible entries (NCrystal refuses its uij),
   dead phonondb address, OCLIMAX authors fixed, a note on the VDOS curves.
-- **VDOS curves unchanged** (policy of this batch). They have too many
-  modes below 5 meV: msd at 293K 1.4-1.6 times the measured displacements,
-  heat capacity at 30K 63% above that measured by Staveley and Linford
-  (1969), now in the header with the reference.
+- **VDOS curves unchanged** in `results/` (replacement proposed below).
+  They have too many modes below 5 meV: msd at 293K 1.4-1.6 times the
+  measured displacements, heat capacity at 30K 63% above that measured
+  by Staveley and Linford (1969), stated in the header with the
+  reference.
 - **Proposed** (`output/CaCO3_sg62_Aragonite.ncmat`, a decision for the
   maintainer): the curves of the Materials Project force constants, not
   scaled. They have 200 imaginary modes on a 15x17x11 mesh (lowest -1.92

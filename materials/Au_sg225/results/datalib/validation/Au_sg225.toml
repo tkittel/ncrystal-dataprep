@@ -1,7 +1,7 @@
 summary = """
-Gold in its fcc structure (Wyckoff 1963, COD 9008463, a=4.07825Aa), stable from 0 to 1337K. The site is cubic, so displacements are isotropic. The VDOS is Table 4 of Landolt-Boernstein (1981), the spectrum of force constants fitted to phonons measured at 296K by Lynn et al. (1973), with branches within 3% of them. Its heat capacity is within 1.7% of the calorimetric values selected by Arblaster (2016), less the electronic part, from 10 to 100K, and the entropy implies phonon energies within 0.8% up to 298K. The mean squared displacement at 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray diffraction (1.2 standard deviations). Materials Project phonons (mp-81, DFT) are 7% softer.
+Gold in its fcc structure (Wyckoff 1963, COD 9008463, a=4.07825Aa), stable from 0 to 1337K. The site is cubic, so displacements are isotropic. The VDOS is Table 4 of Landolt-Boernstein (1981), the spectrum of force constants fitted to phonons measured at 296K by Lynn et al. (1973), with branches within 3% of them. Its heat capacity is within 1.8% of the calorimetric values selected by Arblaster (2016), less the electronic part, from 10 to 100K, and the entropy implies phonon energies within 0.8% up to 298K. The mean squared displacement at 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray diffraction (1.2 standard deviations). Materials Project phonons (mp-81, DFT) are 7% softer.
 
-Absorption makes 90 to 100% of the total cross section below 0.1eV, where the measurements are 0 to 2% below the curve. Absorption is taken as 1/v, so the resonance of Au-197 at 4.9eV is missing: measured totals are 6 to 18% higher at 0.3 to 1eV, and up to twice the curve at 1 to 3eV.
+Absorption makes 90 to 100% of the total cross section below 0.1eV, where the measurements are 0 to 4% below the curve. Absorption is taken as 1/v, so the resonance of Au-197 at 4.9eV is missing: measured totals are 6 to 18% higher at 0.3 to 1eV, and up to twice the curve at 1 to 3eV.
 """
 summary_ncrystal = "4.4.7"
 
@@ -77,7 +77,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values selected by Arblaster 2016 from the calorimetry of gold, less the electronic part. Au_sg225.ncmat is within 1.7% from 10 to 100 K. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 2.4% at 298 K), so the entropy tests the phonons there."
+comment = "The values selected by Arblaster 2016 from the calorimetry of gold, less the electronic part. Au_sg225.ncmat is within 1.8% from 10 to 100 K. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 2.4% at 298 K), so the entropy tests the phonons there."
 xmin = 2
 xmax = 300
 

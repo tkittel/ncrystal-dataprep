@@ -33,9 +33,9 @@ page) and, if the curves are kept, a header alone
   from those extrapolated to 0 K (Gerlich 1964).
 - Heat capacity below 40 K (Collocott and Collins 1983, Debye temperature
   at 0 K 286.6(1.0) K, Dandekar et al. 1982 286 K): the proposed curves
-  give 281 K and Cv 4 to 8% above Cp from 2 to 25 K (too soft), those of
+  give 281 K and Cv 4 to 10% above Cp from 2 to 25 K (too soft), those of
   NCrystal 4.4.6 292 K and Cv 7% below Cp from 2 to 10 K (too stiff, from
-  the E^2 extension below 5.25 meV) and 5 to 8% above from 10 to 25 K.
+  the E^2 extension below 5.25 meV) and 3 to 9% above from 12 to 25 K.
   Neither is better there, so the low temperature heat capacity does not
   decide. It reverses the earlier argument from S(15 K) of NIST-JANAF,
   which is 15% above the measured entropy.
@@ -86,7 +86,7 @@ Triage (`triage.json`) and this review:
   structure", COD: "Second edition. Interscience Publishers, New York,
   New York Fluorite structure") and no book (Crystal Structures vol. 1,
   1963, pages 239 to 444), the source of the cell not cited, the phonondb
-  address of Kyoto (dead, the entry is now
+  address of Kyoto (dead, the entry is at
   `https://mdr.nims.go.jp/datasets/6b7104fb-a7cb-45e1-8654-6833b0cc6a8f`),
   OCLIMAX given a third author (Kolesnikov).
 - VDOS curves: made by K. Ramic with OCLIMAX from the phonondb files of

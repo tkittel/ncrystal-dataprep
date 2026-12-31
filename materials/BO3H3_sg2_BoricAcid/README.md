@@ -55,7 +55,7 @@ At 293.15K, all with the dynamics of the proposed file:
 
 ![Structures compared](results/plots/structures.svg)
 
-- NCrystal 4.4.6 has the 105K structure, 4.1% denser than at room
+- NCrystal 4.4.6 has the 105K structure, 4.3% denser than at room
   temperature. The difference is thermal expansion, almost all normal to
   the layers: Lonappan (1955) measured principal expansion coefficients of
   255.9, 10.83 and -3.67 x 10^-6/K (30-80 C), the largest 8 deg 16' from

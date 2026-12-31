@@ -337,7 +337,7 @@ Plots in `results/plots/`: `structures.svg`, `vdos.svg`,
   below room temperature measurements (Zollweg 1955: 5.53912(13) Aa at
   25C, Vidal-Valat et al. 1978: 5.539(3), NBS Monograph 25 sec. 9: 5.5393).
   Read as kX it would be 5.534 Aa, still 0.09% low. The book was not
-  checked. (To be added to UPSTREAM_ERRORS.md.)
+  checked. (In UPSTREAM_ERRORS.md.)
 
 ## Open issues
 

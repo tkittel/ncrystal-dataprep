@@ -4,7 +4,7 @@ the cell of Zachariasen (1954), within 0.25% in volume of Wu et al. (2022,
 296K), with the positions and the shapes of the displacements (uij) of the
 neutron study of Craven and Sabine (1966) on D3BO3, D taken as H. All atoms
 move 2.4 to 3.2 times more normal to the layers than in them. The 105K
-structure (Gajhede et al. 1986) is 4.1% denser.
+structure (Gajhede et al. 1986) is 4.3% denser.
 
 The VDOS curves (DFT of Bezerra da Silva et al. 2018, at a cell 6.5%
 smaller) are too stiff: their msd at 293K are 0.45 (B, O) and 0.58 (H) of

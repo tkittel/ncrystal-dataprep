@@ -14,7 +14,7 @@
 - VDOS curve unchanged (Stassis et al. 1983, from phonons measured at
   295K, msd at 293.15K 0.02542 Aa^2). The curve of the paper starts at 0,
   that of the file at 7.3 meV: the E^2 extension below has too many low
-  energy modes and makes the msd 6% too high. The header now says so.
+  energy modes and makes the msd 6% too high. The header says so.
 - **Proposed** (`output/Ca_sg225_stassis_fc.ncmat`, not applied): the VDOS
   calculated from the force constants of Stassis et al. (Table II), msd
   at 293.15K 0.0240 Aa^2 (-5.6%). The force constants of Heiroth et al.

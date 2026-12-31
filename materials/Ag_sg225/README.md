@@ -56,8 +56,8 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 - D. R. Smith and F. R. Fickett, J. Res. Natl. Inst. Stand. Technol. 100
   (1995) 119, https://doi.org/10.6028/jres.100.012: a compilation. Table 7
   (p. 125): Cp of 99.999% silver from 3 to 30 K measured by D. L. Martin,
-  Phys. Rev. 141 (1966) 576, with the calorimetric Debye temperature
-  (226.6 K at 3 to 5 K). Table 9 (p. 128): adiabatic elastic constants
+  Phys. Rev. 141 (1966) 576, https://doi.org/10.1103/PhysRev.141.576,
+  with the calorimetric Debye temperature (226.6 K at 3 to 5 K). Table 9 (p. 128): adiabatic elastic constants
   from 0 to 300 K of Neighbours and Alers 1958. In
   `input/smith1995_table7.csv` and `input/smith1995_table9.csv` (two
   independent transcriptions, Table 9 checked against the page). Its
@@ -233,7 +233,8 @@ On the validation page (`results/datalib/`):
   1.12, 1.21, 1.42 at 0.1-0.3, 0.3-0.6, 0.6-1, 1-2 eV, Kim 2004 1.03,
   1.13, 1.15, 1.32).
 - Cp and S of Furukawa et al. 1968 (5 to 298.15K, an evaluation, shown as
-  calculated), with gamma.
+  calculated), with gamma, and the Cp of Martin 1966 (3 to 30 K, as
+  compiled by Smith and Fickett 1995).
 - B of Butt et al. 1988 at 293K.
 
 Missing: measured msd at other temperatures, inelastic neutron spectra,

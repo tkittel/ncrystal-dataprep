@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "BeF2: resolved. The ambient neutron Ueq of Wright et al. 1988 agree with the VDOS (13% and 5%), so the X-ray uij at 100K are too large. Keep the 100K cell (Wright's ambient cell is 0.13-0.17% smaller, calibration)?"
+  "BeF2_sg152_Beryllium_Fluoride.ncmat: keep the cell of the single crystal X-ray refinement at 100 K of Ghalsasi and Ghalsasi 2011 (Inorg. Chem. 50, 86, COD 4324085, a = 4.739, c = 5.1875 Aa, as in the file), or use the ambient temperature neutron powder cell of Wright et al. 1988 (J. Solid State Chem. 73, 298, Table I, a = 4.7329, c = 5.1788 Aa)? The ambient cell is 0.13% (a) and 0.17% (c) smaller, although alpha-quartz types expand on heating, so the difference is probably one of calibration (their wavelength was calibrated with Ni). Their positions agree with those of the file within 0.0006. Using it would move the Bragg edges by 0.13 to 0.17% and raise the density by 0.4%. Proposed: keep the 100 K cell."
  ]
 }

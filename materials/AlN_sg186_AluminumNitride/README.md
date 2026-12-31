@@ -153,8 +153,8 @@ them.
   in 22507002 and 22507017, the elastic data of Petler 1985 in 12973003),
   and other compounds (11026036 is Al2O3, 23102006 AlMg3). No thermal
   cross sections of AlN.
-- Not open access, not read: the Cp of Mah et al. 1961 and of Koshchenko
-  et al. 1984 (from 5 K, `open.json`, papers_wanted).
+- Not open access, not read: the Cp of Mah et al. 1961 (not available)
+  and of Koshchenko et al. 1984 (from 5 K, papers_wanted of `open.json`).
 
 ## Structure
 
@@ -351,9 +351,9 @@ al. 1999 is not shown (Fig. 2 only, not digitised, see Sources).
   constants of McNeil et al. 1993, Cv 7.9% above Cp at 100 K), but the
   calorimetry (JANAF against Sedmidubsky et al.) is not consistent enough
   to fix a scaling, and the scaling the spectroscopy asks for puts Cv 3.6%
-  below the Cp of JANAF at 100 K. The Cp of Mah et al. 1961 and Koshchenko
-  et al. 1984 (both not available free of charge, papers_wanted) would
-  help decide it.
+  below the Cp of JANAF at 100 K. The Cp of Mah et al. 1961 (not
+  available) and of Koshchenko et al. 1984 (papers_wanted) would help
+  decide it.
 - The measured displacements disagree with all candidates and with the
   heat capacity. No neutron diffraction refinement with displacements was
   found.

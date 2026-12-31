@@ -152,7 +152,8 @@ the maintainer decides (`open.json`).
   neutron spectra, phonon dispersion, Raman or infrared spectra, elastic
   constants, thermal expansion or temperature-dependent diffraction of
   alpha-Be3N2. Only DFT studies exist (Be3X2 elastic constants, monolayers).
-  Douglas and Payne 1969 (J. Res. NBS 73A, enthalpy from 273 to 1200 K, open
+  Douglas and Payne 1969 (J. Res. NBS 73A, 471,
+  https://doi.org/10.6028/jres.073A.036, enthalpy from 273 to 1200 K, open
   access) is not used: far above where harmonic Cv and Cp can be compared.
 
 ## Structure

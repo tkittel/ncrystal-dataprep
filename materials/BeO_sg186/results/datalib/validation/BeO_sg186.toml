@@ -1,7 +1,7 @@
 summary = """
-Beryllium oxide (bromellite, wurtzite structure), stable up to 2373 K, has the cell of Wyckoff (a = 2.698, c = 4.38 Å), confirmed by X-ray refinements of single crystals at room temperature. The VDOS curves are those of ENDF/B-VIII.0 (DFT, North Carolina State University). Its total cross sections agree within 1.4% with those measured on BeO powder above 30 meV (Fermi et al. 1947). Its heat capacity is 13% below calorimetry at 20 K, within 2.4% at 40 and 50 K, and 5.1% above it at 100 K and 0.6% at 298 K.
+Beryllium oxide (bromellite, wurtzite structure), stable up to 2373 K, has the cell of Wyckoff (a = 2.698, c = 4.38 Å), confirmed by single crystal X-ray refinements. The VDOS curves are those of ENDF/B-VIII.0 (DFT, NCSU). Its total cross sections agree within 1.4% with BeO powder above 30 meV (Fermi et al. 1947) and within 2.6% with Maxwell averages on sintered BeO from 290 to 1500 K (Zhezherun et al. 1963). Its heat capacity is 13% below calorimetry at 20 K, within 2.4% at 40 and 50 K, 5.1% above it at 100 K. Its low energy VDOS fits the sound velocities measured by inelastic X-ray scattering (Bosak et al. 2008).
 
-phonondb (PBEsol) and the Materials Project (pheasy) give the measured optical frequencies within 5%, but their branches are 3 to 6% and 2 to 10% below those measured by neutron scattering, and their heat capacity 9 to 13% and 12 to 18% above calorimetry from 30 to 80 K. At room temperature the displacements of the file are 5% below those from gamma-ray diffraction. From 543 to 1183 K they are 3 to 15% below those from X-ray diffraction for Be and 5 to 14% above them for O.
+phonondb (PBEsol) and the Materials Project (pheasy) give the optical frequencies within 5%, but their transverse sound velocities are 6 to 15% low and their heat capacity 9 to 18% high from 30 to 80 K. The displacements of the file are 5% below gamma-ray diffraction at room temperature.
 """
 summary_ncrystal = "4.4.7"
 

@@ -433,7 +433,7 @@ kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = "The values selected by Arblaster 2016 from the calorimetry of \
-gold, less the electronic part. Au_sg225.ncmat is within 1.7% from 10 to 100 \
+gold, less the electronic part. Au_sg225.ncmat is within 1.8% from 10 to 100 \
 K. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity \
 (by 2.4% at 298 K), so the entropy tests the phonons there."
 xmin = 2
