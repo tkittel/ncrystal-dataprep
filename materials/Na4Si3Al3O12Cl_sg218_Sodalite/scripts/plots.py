@@ -25,18 +25,19 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb and of
-# the Materials Project), msd against the measured displacements, and total
+# the Materials Project), msd against the measured displacements, heat
+# capacity and entropy against those of Schliesser et al. 2017, and total
 # cross sections of the file of NCrystal 4.4.6, that of results/ and the
 # proposed one. Also a check of the uij orientation with independent
 # structure factors, and the files for ncrystal-datalib (for the proposed
-# file): validation plots and the measured displacements.
+# file): validation plots, the measured displacements and heat capacities.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 from phonons import a
-from produce import fn, site_list
+from produce import fn, fn_oclimax, site_list
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -87,6 +88,116 @@ def hassan():
 
 measured = { 'COD 9013320' : cif_uiso( 'cod_9013320.cif' ),
              'COD 9003318' : cif_uiso( 'cod_9003318.cif' ) }
+
+# Heat capacity and entropy of Schliesser et al. 2017 (input/, from its
+# Tables 6 and 13), per mol of Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O (the
+# water included), compared per mol of atoms of sodalite: divided by the 46
+# atoms of Na8Al6Si6O24Cl2 (two formula units of the file), the water not
+# counted. The water only adds to the measured values, so they are upper
+# bounds of those of anhydrous sodalite: a harmonic Cv above them is wrong.
+NATOMS = 46
+SCHLIESSER = compare.measured( 'Schliesser et al. 2017 (hydrous sample)' )
+
+def schliesser( table ):
+    # Columns of a table of Schliesser et al. 2017 in input/ ({name: array}).
+    lines = [ x for x in ( matutils.subdir( 'input' )
+                           / f'schliesser2017_table{table}_cl_sodalite.csv'
+                           ).read_text().splitlines()
+              if not x.startswith( '#' ) ]
+    rows = np.array( [ [ float( v ) for v in x.split( ',' ) ]
+                       for x in lines[1:] ] )
+    return dict( zip( lines[0].split( ',' ), rows.T, strict = True ) )
+
+def measured_cp():
+    # Measured Cp (Table 6, runs 1 and 2) sorted by temperature: T, Cp per
+    # mol of the formula of the publication, and its expanded uncertainty.
+    d = schliesser( 6 )
+    i = np.argsort( d['T_K'] )
+    T, cp = d['T_K'][i], d['Cp_J_per_K_mol'][i]
+    return T, cp, np.where( T < 10, 0.02, 0.01 ) * cp
+
+def thermo_curves():
+    # (label, Cv(T), S(T)) per mol of atoms of the VDOS candidates and of the
+    # total phonon DOS of the Materials Project.
+    Em, gm, _ = compare.mp_phonon_dos( mpid )
+    out = [ ( lbl, lambda T, f = f: compare.cv_file( f, T ),
+              lambda T, f = f: compare.entropy_file( f, T ) )
+            for lbl, f in vdos_files() ]
+    out.append( ( compare.candidate( f'Materials Project mp-{mpid} (pheasy,'
+                                     ' total only)' ),
+                  lambda T: np.array( [ compare.cv( Em, gm, t ) for t in T ] ),
+                  lambda T: np.array( [ compare.entropy( Em, gm, t )
+                                        for t in T ] ) ) )
+    return out
+
+def above( T, ratio, tmax = 60 ):
+    # Range of temperatures (up to tmax) where a Cv/Cp-1 exceeds the
+    # uncertainty of the measurement, and its largest value there: (tlo,
+    # thi, max, T of max), or None.
+    sel = ( tmax >= T ) & ( ratio > np.where( T < 10, 0.02, 0.01 ) )
+    if not sel.any():
+        return None
+    i = np.argmax( np.where( sel, ratio, -np.inf ) )
+    return T[sel].min(), T[sel].max(), ratio[i], T[i]
+
+def thermo_numbers():
+    # Cv/Cp-1 at the measured points (Table 6), and S/S(measured)-1 and
+    # Cv/Cp(smoothed)-1 at those of Table 13, per curve: {label: (dcp, ds,
+    # dcp13)}, with T6 and T13.
+    T6, cp6, _ = measured_cp()
+    t13 = schliesser( 13 )
+    T13, S13 = t13['T_K'], t13['S_J_per_K_mol']
+    out = { lbl : ( cv( T6 ) * NATOMS / cp6 - 1,
+                    s( T13 ) * NATOMS / S13 - 1,
+                    cv( T13 ) * NATOMS / t13['Cp_J_per_K_mol'] - 1 )
+            for lbl, cv, s in thermo_curves() }
+    return T6, T13, out
+
+def plot_heatcapacity():
+    plt = plots.plt()
+    _, cp6, _ = measured_cp()
+    T6, T13, dev = thermo_numbers()
+    t13 = schliesser( 13 )
+    Tc = np.geomspace( 1.5, 310, 150 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ), sharex = True,
+                             layout = 'constrained' )
+    curves = thermo_curves()
+    for ( lbl, cv, _ ), st in zip( curves, compare.styles(
+            [ c[0] for c in curves ] ), strict = True ):
+        axs[0].plot( Tc, cv( Tc ), label = f'Cv, {lbl}', **st )
+        axs[1].plot( T6, 100 * dev[lbl][0], marker = 'o', ms = 2, **st )
+        axs[2].plot( T13, 100 * dev[lbl][1], marker = 'o', ms = 2, **st )
+    axs[0].plot( T6, cp6 / NATOMS, 'ko', ms = 2.5, mfc = 'none',
+                 label = f'Cp, {SCHLIESSER}' )
+    axs[0].set_yscale( 'log' )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_title( 'Sodalite, measured values per atom of'
+                      ' Na8Al6Si6O24Cl2 (water not counted)', fontsize = 9 )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[1].set_ylabel( 'Cv / Cp(measured) - 1 [%]' )
+    axs[1].set_ylim( -90, 100 )
+    axs[2].set_ylabel( 'S / S(measured) - 1 [%]' )
+    axs[2].set_ylim( -100, 60 )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 1.5, 310 )
+    plots.save( fig, 'heatcapacity.svg' )
+    print( 'Schliesser et al. 2017, S(298.15K) '
+           f'{t13["S_J_per_K_mol"][np.isclose( T13, 298.15 )][0]} J/(K mol)' )
+    for lbl, ( dc, ds, _ ) in dev.items():
+        a = above( T6, dc )
+        print( f'{lbl}: Cv/Cp-1 ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T6, dc, strict = True )
+            if t in ( 1.9248, 4.0263, 8.1859, 9.6652, 14.728, 20.267,
+                      31.011, 99.873, 302.77 ) )
+               + ( f'; above the measured Cp from {a[0]:g} to {a[1]:g} K,'
+                   f' by up to {100 * a[2]:.1f}% at {a[3]:g} K' if a else
+                   '; nowhere above the measured Cp' ) )
+        print( f'{lbl}: S/S-1 ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T13, ds, strict = True )
+            if t in ( 5, 10, 20, 40, 60, 100, 200, 298.15 ) ) )
 
 def files():
     # The file of NCrystal 4.4.6, that of results/ (representative sites, uij,
@@ -331,8 +442,11 @@ xmax = 1000
 {data( e )}''' for e in elements )
     return f'''\
 # Validation of {fn} against the displacements of
-# its atoms from synchrotron X-ray diffraction on powders.
+# its atoms from synchrotron X-ray diffraction on powders, and the heat
+# capacity of a hydrous synthetic sample.
 
+{datafile_text()}
+{thermo_text()}
 {plots_msd}[[plot]]
 kind = "vdos"
 title = "phonon spectra"
@@ -340,10 +454,159 @@ cfg = [""]
 no_data_reason = "No measured phonon spectrum of sodalite was found."
 '''
 
+def pc( x ):
+    # A relative difference as a signed percentage, to 2 digits.
+    v = 100 * x
+    return f'{v:+.1f}%' if abs( v ) < 10 else f'{v:+.0f}%'
+
+def thermo_parts():
+    # Numbers of the heat capacity and entropy of the proposed file (PROP)
+    # and the OCLIMAX curves (OLD) against Schliesser et al. 2017.
+    T6, T13, dev = thermo_numbers()
+    # At the temperatures of Table 13 (Cp smoothed there).
+    def cp_at( lbl, t ):
+        return pc( dev[lbl][2][np.isclose( T13, t )][0] )
+    def s_at( lbl, t ):
+        return pc( dev[lbl][1][np.isclose( T13, t )][0] )
+    return T6, T13, dev, cp_at, s_at
+
+def datafile_text():
+    # The [[datafile]] of the VDOS curves made with OCLIMAX.
+    _, _, dev, _, _ = thermo_parts()
+    T6 = measured_cp()[0]
+    a = above( T6, dev[OLD][0] )
+    antao = cif_uiso( 'cod_9013320.cif' )
+    def msd_rel( f ):
+        m = msd_at( f, 293 )
+        return ', '.join( f'{rel( m[e], antao[e] )} ({e})' for e in elements )
+    reason = (
+        'VDOS curves calculated by K. Ramic with OCLIMAX from the files of'
+        ' the phonondb calculation of mp-23145 (PBEsol) of its version of'
+        ' 2018. Their grid starts at 4.5 meV, and NCrystal extends them below'
+        ' as E^2, so they have more weight at low energies. Their harmonic'
+        ' heat capacity is above the measured one of Schliesser et al. 2017'
+        f' from {a[0]:.1f} to {a[1]:.0f} K, by up to {100 * a[2]:.0f}% at'
+        f' {a[3]:.0f} K, which a harmonic heat capacity can not be (that of'
+        f' {fn} is below it at all temperatures). Their mean squared'
+        ' displacements at 293 K are off from the Ueq of Antao et al. 2008 by'
+        f' {msd_rel( matutils.subdir( "output" ) / fn_oclimax )} ({fn}:'
+        f' {msd_rel( files()[2][1] )}).' )
+    return f'''\
+[[datafile]]
+file = "{fn_oclimax}"
+label = "phonondb 2018 (PBEsol), OCLIMAX"
+reason = {q( reason )}
+extra = true
+'''
+
+def thermo_text():
+    # The heat capacity and entropy plots.
+    T6, T13, dev, cp_at, s_at = thermo_parts()
+    a = above( T6, dev[OLD][0] )
+    t13 = schliesser( 13 )
+    s298 = t13['S_J_per_K_mol'][np.isclose( T13, 298.15 )][0]
+    b = above( T13, dev[OLD][1] )
+    sample = (
+        'synthetic Cl-sodalite (Na8.04Al6.06Si5.94O24Cl1.92, a = 8.8816 Aa)'
+        ' of Schliesser et al. 2017, per atom of Na8Al6Si6O24Cl2 (the values'
+        ' per formula unit divided by 46). The sample held 7.33 H2O per'
+        ' formula unit (12 wt%, by thermogravimetry), which adds an unknown'
+        ' part to the measured values: they are upper bounds of those of'
+        ' anhydrous sodalite' )
+    cp_comment = (
+        'Heat capacity Cp of ' + sample + ', and a harmonic Cv above them is'
+        ' wrong. Measured by relaxation calorimetry from 1.9 to 303 K, with'
+        ' uncertainties of 2% below 10 K and 1% above (95% confidence).'
+        f' The harmonic Cv of {fn} is below them at all temperatures:'
+        f' {cp_at( PROP, 10 )} at 10 K, {cp_at( PROP, 20 )} at 20 K,'
+        f' {cp_at( PROP, 100 )} at 100 K and {cp_at( PROP, 300 )} at 300 K.'
+        ' The VDOS curves calculated with OCLIMAX from phonondb of 2018'
+        f' (grid from 4.5 meV) give a Cv above them from {a[0]:.1f} to'
+        f' {a[1]:.0f} K, by up to {100 * a[2]:.0f}% at {a[3]:.0f} K: too'
+        ' much weight at the lowest phonon energies. At low temperatures'
+        ' Cp - Cv is negligible. Above about 40 K the water, thermal'
+        ' expansion, anharmonicity and a broad transition of the sample'
+        ' from 188 to 303 K (peak at 229 K, not characterised) add'
+        ' more and more to the measured values, so the plot ends at 60 K.' )
+    s_comment = (
+        'Entropy S(T) - S(0) from the measured heat capacity (smoothed'
+        ' values, uncertainties 2% below 10 K and 1% above) of ' + sample
+        + f'. The harmonic entropy of {fn} is below them:'
+        f' {s_at( PROP, 10 )} at 10 K, {s_at( PROP, 20 )} at 20 K and'
+        f' {s_at( PROP, 298.15 )} at 298.15 K (measured {s298:g} J/(K mol)'
+        ' per formula unit). That of the VDOS curves calculated with OCLIMAX'
+        f' from phonondb of 2018 is above them from {b[0]:.0f} to'
+        f' {b[1]:.0f} K, by {s_at( OLD, 10 )} at 10 K and {s_at( OLD, 20 )}'
+        ' at 20 K.' )
+    data = '''
+[[plot.data]]
+literature = "{}"
+divide_by = 46
+gamma = [0, 0]
+'''
+    return f'''\
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 2
+xmax = 60
+{data.format( 'schliesser2017_cl_sodalite' )}
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 2
+xmax = 60
+{data.format( 'schliesser2017_cl_sodalite_entropy' )}'''
+
+def export_schliesser():
+    ref = { 'authors' : [ 'J.Schliesser', 'K.Lilova', 'E.M.Pierce', 'L.Wu',
+                          'D.M.Missimer', 'B.F.Woodfield', 'A.Navrotsky' ],
+            'title' : 'Low temperature heat capacity and thermodynamic'
+            ' functions of anion bearing sodalites Na8Al6Si6O24X2 (X = SO4,'
+            ' ReO4, Cl, I)', 'publication' : 'The Journal of Chemical'
+            ' Thermodynamics 114 (2017) 14-24', 'year' : 2017,
+            'doi' : '10.1016/j.jct.2017.05.035' }
+    sample = (
+        ' of synthetic Cl-sodalite per mol of'
+        ' Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O (M = 1099.28 g/mol), the water'
+        ' included (12 wt%, by thermogravimetry in molten lead borate). The'
+        ' sample was made hydrothermally from zeolite 4A with NaOH and NaCl,'
+        ' with a = 8.8816 Aa. A broad transition from 188 to 303 K (peak at'
+        ' 229 K) adds to the values there.' )
+    T, cp, u = measured_cp()
+    compare.export_literature(
+        'schliesser2017_cl_sodalite', ref, 'Heat capacity Cp' + sample
+        + ' Measured by relaxation calorimetry (PPMS) at 1.2 mPa on 10.96 mg'
+        ' of powder pressed with copper, from 1.9 to 303 K, Table 6 of the'
+        ' publication (runs 1 and 2) as printed in its accepted manuscript,'
+        ' with the expanded uncertainties (95% confidence) given: 2% below'
+        ' 10 K and 1% above.', 'heat_capacity',
+        [ { 'temperatures_K' : list( T ), 'cp_J_per_K_mol' : list( cp ),
+            'cp_err_J_per_K_mol' : [ float( f'{x:.4g}' ) for x in u ] } ] )
+    d = schliesser( 13 )
+    S = d['S_J_per_K_mol']
+    compare.export_literature(
+        'schliesser2017_cl_sodalite_entropy', ref, 'Entropy S(T) - S(0)'
+        + sample + ' From fits to the measured heat capacity, Table 13 of'
+        ' the publication as printed in its accepted manuscript, from 2 to'
+        ' 300 K, with the expanded uncertainties (95% confidence) given: 2%'
+        ' below 10 K and 1% above.', 'entropy',
+        [ { 'temperatures_K' : list( d['T_K'] ), 's_J_per_K_mol' : list( S ),
+            's_err_J_per_K_mol' : [ float( f'{x:.4g}' ) for x in np.where(
+                d['T_K'] < 10, 0.02, 0.01 ) * S ] } ] )
+
 def datalib():
-    # Files for ncrystal-datalib: validation plots and the displacements of
-    # Antao et al. 2008 and Hassan et al. 2004.
+    # Files for ncrystal-datalib: validation plots, the curves made with
+    # OCLIMAX as a further data file, the displacements of Antao et al.
+    # 2008 and Hassan et al. 2004, and the heat capacity and entropy of
+    # Schliesser et al. 2017.
     compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_oclimax )
+    export_schliesser()
     aref = { 'authors' : [ 'S.M.Antao', 'I.Hassan', 'J.Wang', 'P.L.Lee',
                            'B.H.Toby' ], 'title' : 'State-of-the-art'
              ' high-resolution powder X-ray diffraction (HRPXRD) illustrated'
@@ -407,6 +670,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_msd()
+    plot_heatcapacity()
     plot_xs()
     datalib()
     summary()

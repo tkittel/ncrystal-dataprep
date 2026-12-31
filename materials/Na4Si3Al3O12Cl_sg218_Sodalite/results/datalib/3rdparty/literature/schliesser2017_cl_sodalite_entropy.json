@@ -1,0 +1,20 @@
+{
+ "id": "schliesser2017_cl_sodalite_entropy",
+ "reference": {
+  "authors": ["J.Schliesser", "K.Lilova", "E.M.Pierce", "L.Wu", "D.M.Missimer", "B.F.Woodfield", "A.Navrotsky"],
+  "title": "Low temperature heat capacity and thermodynamic functions of anion bearing sodalites Na8Al6Si6O24X2 (X = SO4, ReO4, Cl, I)",
+  "publication": "The Journal of Chemical Thermodynamics 114 (2017) 14-24",
+  "year": 2017,
+  "doi": "10.1016/j.jct.2017.05.035"
+ },
+ "origin": "Entropy S(T) - S(0) of synthetic Cl-sodalite per mol of Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O (M = 1099.28 g/mol), the water included (12 wt%, by thermogravimetry in molten lead borate). The sample was made hydrothermally from zeolite 4A with NaOH and NaCl, with a = 8.8816 Aa. A broad transition from 188 to 303 K (peak at 229 K) adds to the values there. From fits to the measured heat capacity, Table 13 of the publication as printed in its accepted manuscript, from 2 to 300 K, with the expanded uncertainties (95% confidence) given: 2% below 10 K and 1% above.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0],
+   "s_J_per_K_mol": [0.01688, 0.03088, 0.05165, 0.08167, 0.12369, 0.18095, 0.25731, 0.3579, 0.48907, 1.8586, 5.0246, 10.492, 18.332, 28.37, 40.424, 54.223, 69.414, 103.07, 139.99, 179.16, 219.74, 261.11, 302.76, 344.34, 385.64, 426.49, 466.84, 506.65, 545.92, 584.64, 622.84, 660.76, 698.76, 736.47, 773.8, 810.62, 846.78, 882.41, 917.34, 928.21, 951.62, 985.31, 1012.3, 1018.4],
+   "s_err_J_per_K_mol": [0.0003376, 0.0006176, 0.001033, 0.001633, 0.002474, 0.003619, 0.005146, 0.007158, 0.004891, 0.01859, 0.05025, 0.1049, 0.1833, 0.2837, 0.4042, 0.5422, 0.6941, 1.031, 1.4, 1.792, 2.197, 2.611, 3.028, 3.443, 3.856, 4.265, 4.668, 5.066, 5.459, 5.846, 6.228, 6.608, 6.988, 7.365, 7.738, 8.106, 8.468, 8.824, 9.173, 9.282, 9.516, 9.853, 10.12, 10.18]
+  }
+ ]
+}

@@ -28,7 +28,8 @@
 # the displacements (uij) of Na, Si and O from phonondb (scripts/phonons.py),
 # VDOS curves of the file of NCrystal 4.4.6. Also, in output/, the proposed
 # data file Na4Si3Al3O12Cl_sg218_Sodalite.ncmat (same structure and uij,
-# VDOS curves of phonondb).
+# VDOS curves of phonondb), and the file of results/ again as
+# Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat, for the validation plots.
 
 import json
 
@@ -37,6 +38,7 @@ from phonons import a, sites
 from ncdataprep import matutils, review
 
 fn = 'Na4Si3Al3O12Cl_sg218_Sodalite.ncmat'
+fn_oclimax = 'Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat'
 with_uij = ( 'Na', 'Si', 'O' )
 cell = { 'a' : a, 'b' : a, 'c' : a, 'alpha' : 90, 'beta' : 90,
          'gamma' : 90 }
@@ -146,9 +148,11 @@ def composer( vdos, refs ):
     return review.composer( text, cell, 218, site_list() )
 
 def main():
-    old = review.old_curves( matutils.subdir( 'input' ) / fn )
-    matutils.write_ncmat( review.with_curves( composer( vdos_old, refs_old ),
-                                              old ), fn )
+    old = review.with_curves( composer( vdos_old, refs_old ),
+                              review.old_curves( matutils.subdir( 'input' )
+                                                 / fn ) )
+    matutils.write_ncmat( old, fn )
+    matutils.write_ncmat( old, fn_oclimax, where = 'output' )
     curves = review.ncmat_curves( matutils.subdir( 'output' )
                                   / 'vdos_phonondb.txt', sites )
     matutils.write_ncmat( review.with_curves(
