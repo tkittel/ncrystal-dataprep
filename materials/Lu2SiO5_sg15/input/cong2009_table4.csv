@@ -1,0 +1,12 @@
+# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, Table 4 (p. 289):
+# least-squares fits y = A + B T + C T^2 of the thermal expansion of a
+# Lu2SiO5 single crystal (TMA), T in K, 303.15 to 768.15K. dL/L0 rows in
+# units of 1e-5 (the axis of their Fig. 4, not stated in the table), beta
+# in degrees, V in nm^3.
+quantity,A,B,C,R^2,unsure
+dL/L0 (a),-5.6192e1,7.9510e-2,3.2629e-4,0.99957,0
+dL/L0 (b),-9.3138e1,2.3276e-1,2.7765e-4,0.99982,0
+dL/L0 (c),-2.3377e2,7.3675e-1,8.4326e-5,0.99992,0
+dL/L0 (c*),-1.0414e2,2.5777e-1,3.2915e-4,0.99961,0
+beta (deg),1.0208e2,1.2300e-3,-6.2999e-7,0.99412,0
+V (nm^3),8.2082e-1,4.6817e-6,7.7256e-9,0.99992,0

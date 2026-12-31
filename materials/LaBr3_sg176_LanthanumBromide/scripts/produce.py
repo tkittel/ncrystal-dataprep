@@ -138,8 +138,9 @@ def rows( name ):
 def asawa():
     # Raman frequencies (cm-1) of Asawa 1968 by representation, in order.
     out = {}
-    for r in rows( 'asawa1968_abstract.csv' ):
-        out.setdefault( r['mode'], [] ).append( float( r['wavenumber_cm-1'] ) )
+    for r in rows( 'asawa1968_table1.csv' ):
+        out.setdefault( r['representation'], [] ).append(
+            float( r['energy(cm^-1)'] ) )
     return out
 
 def kraemer():

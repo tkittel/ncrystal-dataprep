@@ -68,7 +68,7 @@ note = "site Lu2"
 kind = "heat_capacity"
 title = "heat capacity from 293 to 673 K"
 cfg = [""]
-comment = "Differential scanning calorimetry of a single crystal (Cong et al. 2009), as the fit of the publication. The harmonic Cv of Lu2SiO5_sg15.ncmat is 5% above it at 293 K and 2% at 373 K, which a measured Cp can not be, and 1% below at 673 K. The calorimetry is low by at least that much near room temperature. No heat capacity of Lu2SiO5 below room temperature was found."
+comment = "Differential scanning calorimetry of a single crystal (Cong et al. 2009), as the fit of the publication. The harmonic Cv of Lu2SiO5_sg15.ncmat is 5% above it at 293 K and 2% at 373 K, which a measured Cp can not be, and 1% below at 673 K. Cp - Cv, from the expansion of the same crystal and the bulk modulus of a measured Young modulus, is 0.2% of Cp at 293 K and 0.9% at 673 K. The calorimetry is low by at least 5% near room temperature. No heat capacity of Lu2SiO5 below room temperature was found."
 xmin = 280
 xmax = 700
 

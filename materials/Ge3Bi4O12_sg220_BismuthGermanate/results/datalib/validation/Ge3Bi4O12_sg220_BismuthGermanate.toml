@@ -1,7 +1,7 @@
 summary = """
-Bismuth germanate (Bi4Ge3O12, BGO, cubic, SG-220), stable up to its melting point at 1323K. The structure is the neutron refinement of single crystals of Radaev et al. (1990, COD 1536787), with a=10.524Aa, 0.05% above precise X-ray values. The VDOS curves are those of phonondb mp-23560 (DFT, PBEsol), with phonon energies below 5meV scaled up by 1.19, tapering to no change at 20meV, so that the acoustic modes have the Debye temperature of the measured elastic constants (329K, not 276K). O and Ge have the anisotropic displacements of the same calculation.
+Bismuth germanate (Bi4Ge3O12, BGO, cubic, SG-220), melting at 1323K. The structure is the neutron refinement of single crystals of Radaev et al. (1990, COD 1536787), with a=10.524Aa, 0.05% above precise X-ray values. The VDOS curves are those of phonondb mp-23560 (DFT, PBEsol), with phonon energies below 5meV scaled up by 1.19, tapering to no change at 20meV, so that the acoustic modes have the Debye temperature of the measured elastic constants (329K, not 276K). O and Ge have the anisotropic displacements of the same calculation.
 
-The harmonic heat capacity is within -0.1 to +1.4% of the measured one from 60 to 300K. The mean squared displacements at 293K are 2% (Bi, Ge) and 14% (O) above the X-ray values of Serebrennikova et al. (2026), and rise 3 to 9% faster from 220 to 480K. Unscaled, the phonondb curves give a heat capacity 5.8% too high at 60K, and displacements 29 to 38% above the X-ray values. No measured cross sections or phonon spectra were found.
+The harmonic heat capacity is within -0.1 to +1.4% of that of Popov et al. (2010) from 60 to 300K, 1.6 to 2.3% below that of Junod and Roulet (1984) from 100 to 300K. The mean squared displacements at 293K are 2% (Bi, Ge) and 14% (O) above the X-ray values of Serebrennikova et al. (2026), and rise 3 to 9% faster from 220 to 480K. Unscaled, the phonondb curves give a heat capacity 5.8% too high at 60K, and displacements 29 to 38% above the X-ray values.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,12 +19,17 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Adiabatic calorimetry on a crushed single crystal from 56 to 300K, smoothed values with a stated uncertainty of 1% (Popov et al. 2010). A harmonic heat capacity (Cv) cannot exceed the measured Cp, which also holds the effect of thermal expansion (about 0.3% of Cp at 300K, from the expansion and the elastic constants). The curve is within -0.1 to +1.4% of the data from 60 to 300K. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are up to 5.8% above the data (at 60K): their low energy phonons are too soft."
+comment = "Adiabatic calorimetry on a crushed single crystal from 56 to 300K, smoothed values with a stated uncertainty of 1% (Popov et al. 2010). A harmonic heat capacity (Cv) cannot exceed the measured Cp, which also holds the effect of thermal expansion (about 0.3% of Cp at 300K, from the expansion and the elastic constants). The curve is within -0.1 to +1.4% of the data from 60 to 300K. The phonondb curves as calculated (Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat) are up to 5.8% above the data (at 60K): their low energy phonons are too soft. A second calorimetry, on a single crystal from 100 to 360K (Junod and Roulet 1984, shown as values of their fit), is +1.6 to +3.2% above Popov et al. from 100 to 300K, beyond the 1% stated by either: the curve is within -2.3 to -1.6% of it there. No heat capacity below 56K was found."
 xmin = 5
 xmax = 300
 
 [[plot.data]]
 literature = "popov2010_bgo"
+divide_by = 19
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "junod1984_bgo"
 divide_by = 19
 gamma = [0, 0]
 

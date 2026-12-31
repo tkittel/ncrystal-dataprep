@@ -7,7 +7,7 @@
   "year": 1988,
   "doi": "10.1016/0022-3115(88)90039-6"
  },
- "origin": "Sound velocities of natural Li2O at 293 K from the elastic constants that Table 3 of the publication gives from the slopes of the acoustic branches of a single crystal of 7Li2O measured by inelastic neutron scattering (C11, C12, C44 = 202, 21.5, 58.7 GPa), as v = sqrt(C/rho) with its density (2.046 g/cm^3) scaled to natural Li, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
+ "origin": "Sound velocities of natural Li2O at 293 K from the elastic constants that Table 3 of the publication gives from the slopes of the acoustic branches of a single crystal of 7Li2O measured by inelastic neutron scattering (C11, C12, C44 = 202, 21.5, 58.7 GPa), as v = sqrt(C/rho) with its density (2.0413 g/cm^3) scaled to natural Li, along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
  "terms": "publication-values",
  "quantity": "sound_velocity",
  "series": [
@@ -15,49 +15,49 @@
    "temperature_K": 293.0,
    "direction": "Gamma-X",
    "branch": "LA",
-   "velocity_m_per_s": 9961,
+   "velocity_m_per_s": 9973,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-X",
    "branch": "TA",
-   "velocity_m_per_s": 5370,
+   "velocity_m_per_s": 5376,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-K-X",
    "branch": "LA",
-   "velocity_m_per_s": 9150,
+   "velocity_m_per_s": 9161,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-K-X",
    "branch": "TA [001]",
-   "velocity_m_per_s": 5370,
+   "velocity_m_per_s": 5376,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-K-X",
    "branch": "TA [1-10]",
-   "velocity_m_per_s": 6658,
+   "velocity_m_per_s": 6666,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-L",
    "branch": "LA",
-   "velocity_m_per_s": 8863,
+   "velocity_m_per_s": 8874,
    "method": "elastic constants"
   },
   {
    "temperature_K": 293.0,
    "direction": "Gamma-L",
    "branch": "TA",
-   "velocity_m_per_s": 6258,
+   "velocity_m_per_s": 6265,
    "method": "elastic constants"
   }
  ]

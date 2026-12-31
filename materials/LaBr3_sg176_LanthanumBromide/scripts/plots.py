@@ -285,8 +285,8 @@ def branches( key ):
     return ph( key )['bands']
 
 def asawa_meV():
-    return [ ( r['mode'], float( r['wavenumber_cm-1'] ) / CM_PER_THZ
-               * MEV_PER_THZ ) for r in rows( 'asawa1968_abstract.csv' ) ]
+    return [ ( r['representation'], float( r['energy(cm^-1)'] ) / CM_PER_THZ
+               * MEV_PER_THZ ) for r in rows( 'asawa1968_table1.csv' ) ]
 
 def plot_dispersion( plt ):
     # Branches of phonondb (with Born charges) and of the Materials Project,
@@ -595,8 +595,8 @@ def validation():
     disp_comment = (
         'No measured phonon dispersion and no sound velocities of LaBr3'
         ' were found. At the zone centre: the six Raman active modes of'
-        ' Asawa 1968 (2 Ag, 1 E1g and 3 E2g, from the'
-        ' abstract of the publication, measured at 77 K or above). The'
+        ' Asawa 1968 (2 Ag, 1 E1g and 3 E2g, measured at 77 K, Table I of'
+        ' the publication). The'
         f' branches of {fn}, phonondb mp-23263 (PBEsol, with Born charges),'
         f' are {raman_text( "phonondb" )} from them: '
         + ', '.join( f'{lbl} {c:.1f} against {m:g} cm-1' for lbl, c, m in r )
@@ -874,13 +874,12 @@ def datalib():
                 'uij_err_AA2' : [ round( e[i], 6 ) ] } for k, i in comps ] )
     compare.export_literature(
         'asawa1968_labr3_raman', ASAWA_REF, 'Frequencies of the six Raman'
-        ' active optical phonons of LaBr3 at the zone centre, with their C6h'
-        ' assignments, from the abstract of the'
-        ' publication (83 cm-1 E2g, 116 cm-1 Ag, 122 cm-1 E1g, 137.6 cm-1'
-        ' Ag, 139.2 cm-1 E2g, 146 cm-1 E2g), one series per mode. The'
-        ' abstract does not give the temperature of these values: the'
-        ' lines at 137.6 and 139.2 cm-1 are resolved at 77 K but not above'
-        ' 180 K, so 77 K is taken.', 'dispersion',
+        ' active optical phonons of LaBr3 at the zone centre at 77 K, with'
+        ' their C6h assignments, Table I of the publication (83 cm-1 E2g,'
+        ' 116 cm-1 Ag, 122 cm-1 E1g, 137.6 cm-1 Ag, 139.2 cm-1 E2g, 146'
+        ' cm-1 E2g), one series per mode. The lines at 137.6 and 139.2 cm-1'
+        ' are accurate to about 0.5 cm-1, and not resolved above 180 K.',
+        'dispersion',
         [ { 'temperature_K' : 77.0, 'direction' : 'Gamma', 'branch' : m,
             'method' : 'Raman', 'xi' : [ 0.0 ],
             'energy_meV' : [ round( e, 3 ) ] } for m, e in asawa_meV() ] )

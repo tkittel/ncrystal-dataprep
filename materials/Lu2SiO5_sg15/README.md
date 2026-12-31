@@ -84,9 +84,25 @@ file unchanged (no `patchid`).
   doi:10.1107/S0021889809004269, COD 2300211 (read): single crystal Mo Ka
   at 293K, setting I2/a, crystal 0.14 x 0.12 x 0.05 mm, mu 47.9/mm
   (transmission 0.06 to 0.21, numerical absorption correction), R 0.030,
-  goodness of fit 1.17. Also the melting point (2323K), and a DSC heat
+  goodness of fit 1.17. Also the melting point (2323K), a DSC heat
   capacity from 293.15 to 673.15K (fit of their Eq. 16 and three values in
-  the text, `input/cong2009_cp.json`).
+  the text, `input/cong2009_cp.json`), and the cell (Table 1) and the
+  thermal expansion of the same crystal from 303 to 768 K (fits of Table 4
+  and mean coefficients of Eq. 11), transcribed. The volume fit gives
+  822.85 Aa^3 at 293 K (Table 1: 822.91(4)) and a volume expansion of
+  11.2e-6/K at 293 K and 18.2e-6/K at 673 K, used for Cp - Cv. Their text
+  (p. 290) puts the negative principal expansion near c*, but their own
+  mean coefficient along c* is +5.69e-6/K: the negative axis is 116.66
+  degrees from c, about 14 degrees from a.
+- F. Davi and D. Rinaldi, IEEE Trans. Nucl. Sci. 59 (2012) 2106,
+  doi:10.1109/TNS.2012.2185512 (read): theory of the bending of a
+  monoclinic prism, with one measured modulus, the extensional (Young's)
+  modulus of LYSO (Lu1.8Y0.2SiO5:Ce) prisms along b, 181(6) GPa from
+  4-point bending (from their ref. 1, transcribed). No single crystal
+  elastic constants of LSO or LYSO: the other moduli are left to future
+  work (p. 2109). The nine "elastic moduli" they list are those of Y2SiO5
+  quoted from a handbook, and look mislabelled (a shear constant of 187
+  GPa above C1111 = 65.8 GPa, three signs left open): not used.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - **Phonons**: phonondb mp-16969 (PBEsol, no Born charges, supercell
@@ -271,7 +287,13 @@ Cv per mol of Lu2SiO5:
 Against the fit of Cong et al. both Cv are above the measured Cp at
 293.15K (NCrystal 4.4.6 +6.2%, proposed +5.1%) and 373.15K (+3.0, +2.3%),
 which a harmonic Cv can not be, and 1.2 and 1.4% below at 673.15K (against
-the values of the text: +5.3 and +4.2% at 293.15K). The DSC is thus low by
+the values of the text: +5.3 and +4.2% at 293.15K). Cp - Cv = T V beta^2
+K_T, with the volume expansion of the same crystal (Cong et al., Table 4)
+and K_T = 114.7 GPa from the Young's modulus of Tian et al. 2015 and
+their DFT Poisson ratio (0.25), is 0.26, 0.71 and 1.60 J/(K mol) at 293,
+473 and 673 K (0.2 to 0.9%). With it, (Cv + (Cp - Cv))/Cp - 1 is +6.4,
++2.0 and -0.3% at 293, 473 and 673 K for NCrystal 4.4.6, +5.3, +1.5 and
+-0.6% for the proposed curves. The DSC is thus low by
 at least 5% near room temperature, and the candidates differ by only 1%
 there: it does not decide. Below 100K, where the candidates differ by 5 to
 78%, no measurement was found.
@@ -328,9 +350,12 @@ No extra data file: the only other candidate is the curves of NCrystal
   near q=0 (small supercell), and no heat capacity below room temperature
   is known. The Young's modulus of Tian et al. 2015 puts the Debye level
   at 5.7e4 per eV^3 (with a DFT Poisson ratio), 1.75 times below that of
-  the proposed curves. Single crystal elastic moduli (of LYSO, Davi and
-  Rinaldi 2012, IEEE Trans. Nucl. Sci. 59, 2106,
-  doi:10.1109/TNS.2012.2185512, not obtainable, in `open.json`) would give it without the assumed Poisson ratio.
+  the proposed curves. Davi and Rinaldi 2012, requested for single
+  crystal elastic moduli of LYSO, give only the extensional modulus along
+  b, 181(6) GPa, 5% above the polycrystal value of Tian et al. (172 GPa):
+  consistent with it, but it depends on all the unknown moduli and gives
+  no sound velocities without assumptions. No single crystal elastic
+  constants of LSO or LYSO are known.
 - The neutron and X-ray Ueq disagree by 26 to 43%. A third refinement
   (or a temperature series) would settle which is right.
 - uij of Lu: shapes of phonondb differ from the neutron refinement by up to

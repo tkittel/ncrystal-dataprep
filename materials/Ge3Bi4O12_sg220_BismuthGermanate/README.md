@@ -31,6 +31,13 @@
   does not follow from their Cp at 80 K and from 180 to 290 K. Denisov et
   al. 2010 (DSC) give a heat capacity at 298 K 8% above the adiabatic
   calorimetry of Popov et al. (see Sources).
+- Junod and Roulet 1984 (calorimetry from 100 to 360 K) lie 1.6 to 3.1%
+  above Popov et al. 2010, so the heat capacity from 100 K up decides
+  nothing: all three candidates are within -2.1 to +1.0% of it. The rise
+  of the single crystal transmission of Parshin et al. 2023 from 7 to
+  260 K (a figure only) is smaller than that of any candidate, closest to
+  the proposed file. Neither has data below 56 K, so no measured heat
+  capacity tests the scaling directly.
 - Header problems of the file, to fix with any change of it: see below.
 
 ## Review of the existing file
@@ -134,18 +141,48 @@ stays as it is until the maintainer decides on the proposal.
   constrained to one value, 0.69(5) Aa^2, not used).
 - Morris et al., NBS Monograph 25 section 20 (1984), doi
   10.6028/NBS.MONO.25-20 (free at NIST): the cell.
+- Junod and Roulet, J. Cryst. Growth 69 (1984) 138, doi
+  10.1016/0022-0248(84)90020-4: adiabatic calorimetry with constant
+  heating power on a 2.17 g single crystal (Harshaw, aluminised against
+  radiation losses), 100 to 360 K. The points are in Fig. 1 only, with a
+  cubic fit in J/(kg K) (Eq. 1, RMS deviation 0.3%, valid from 100 to
+  360 K) and the specific heat at 20 C, 303(3) J/(kg K) (Table 1), both
+  transcribed. The fit gives 302.5 J/(kg K) at 293.15 K and Debye
+  temperatures of 463 and 666 K at 100 and 360 K (the text gives about
+  460 and 670 K). Per mol Bi4Ge3O12 (1245.80 g) it is 2.5, 3.1, 3.0, 2.6
+  and 1.6% above Popov et al. at 100, 150, 200, 250 and 300 K, beyond the
+  1% stated by Popov et al. Nothing below 100 K.
+- Denisov, Denisova, Irtyugo and Biront, Phys. Solid State 52 (2010)
+  1362 (Russian original Fiz. Tverd. Tela 52 (2010) 1274), doi
+  10.1134/S1063783410070073: DSC on single crystals from 400 to 1100 K,
+  Eq. 1 (Cp = 408.79 + 86.20e-3 T - 26.77e5/T^2 J/(K mol)) and the table
+  of Cp and Cv from 400 to 1000 K, transcribed. Eq. 1 gives 404.4
+  J/(K mol) at 298.15 K, 8% above the 374.0 of Popov et al. at 300 K,
+  while Cp - Cv from the expansion is only 1.1 to 1.3 J/(K mol): the fit
+  is not valid at room temperature. Their Cv (from Cp with a Grueneisen
+  constant of 1.18) at 500 K, 424.25, breaks the sequence (422.18, 424.25,
+  445.47 at 400, 500, 600 K): the other rows imply one expansion
+  coefficient, this one about three times it, probably a misprint for
+  about 434.
+- Parshin, Borisova, Glazkov, Dyuzheva-Maltseva and Em, Phys. At. Nucl.
+  86 (2023) 1749, doi 10.1134/S1063778823080124: transmission of 1.67 Aa
+  neutrons through 28 mm of a BGO single crystal from 7.3 to about 260 K.
+  The total cross section is in figures only (Fig. 3), with a
+  temperature independent excess of 16.9 b per Bi4Ge3O12 that the authors
+  ascribe to absorbing impurities, and no correction for multiple
+  scattering, which lowers the measured cross section (p. 1755). Their
+  Table 1 compares model msd with "experimental" values that are the B of
+  Fischer and Waldner 1982 converted (0.43 and 0.69 Aa^2 give 0.0054 and
+  0.0087 Aa^2): not an independent measurement.
 - Read, not used: Milenov et al., Mater. Sci. Eng. B 138 (2007) 35 (single
-  crystal X-ray, no displacements given), Denisov et al., Phys. Solid
-  State 52 (2010) 1362 (DSC from 400 to 1100 K, Cp = 408.79 + 86.20e-3 T
-  - 26.77e5/T^2 J/(K mol), 404.4 J/(K mol) at 298.15 K, 8% above the 374.0
-  of Popov et al. at 300 K, while Cp - Cv from the expansion is only 1.1
-  to 1.3 J/(K mol): the fit is not valid at room temperature), and
-  Grzechnik 2009 (COD 2017362, Uiso at 7.3 GPa only).
+  crystal X-ray, no displacements given) and Grzechnik 2009 (COD 2017362,
+  Uiso at 7.3 GPa only).
 - EXFOR has no cross sections of Bi4Ge3O12 (searched for the compound,
   its names and the elements in compounds). The only neutron measurement
-  found is the single crystal transmission of Parshin et al. 2023 (closed,
-  requested). No measured phonon dispersion or inelastic spectrum of BGO
-  was found.
+  found is the single crystal transmission of Parshin et al. 2023. No
+  measured phonon dispersion or inelastic spectrum of BGO was found, and
+  no heat capacity below 56 K (Crossref searched for the compound and its
+  names with heat capacity and specific heat).
 
 ## Structure
 
@@ -258,6 +295,37 @@ The entropy gained from 60 to 300 K is 392.2 (proposed), 396.0
 (phonondb) and 399.0 J/(K mol) (NCrystal 4.4.6), against 389.3 from the
 measured Cp.
 
+The calorimetry of Junod and Roulet 1984 (values of their fit) is 1.6 to
+3.1% above that of Popov et al. from 100 to 300 K. Against it,
+(Cv + (Cp - Cv))/Cp - 1, with Cp - Cv as above (K_T 62.5 GPa):
+
+| | 100 K | 120 K | 150 K | 200 K | 250 K | 300 K | 360 K |
+|---|---|---|---|---|---|---|---|
+| proposed | -1.7% | -1.5% | -1.7% | -2.1% | -1.8% | -1.3% | -0.8% |
+| phonondb as calculated | -0.2% | -0.5% | -1.2% | -1.8% | -1.7% | -1.1% | -0.8% |
+| NCrystal 4.4.6 | +1.0% | +0.4% | -0.5% | -1.4% | -1.3% | -0.9% | -0.6% |
+
+The entropy gained from 100 to 300 K is 314.2, 315.7 and 317.4 J/(K mol)
+for the three files, against 320.5 from Junod and Roulet and 312.0 from
+Popov et al. So the two calorimetries disagree by as much as the
+candidates differ above 100 K, and Junod and Roulet do not decide between
+them. Read alone, they would favour the softer curves at 100 K (NCrystal
+4.4.6 then exceeds Cp by 1.0%, within the 1% of Junod and Roulet), but
+the proposed curves follow their shape best: from 100 to 250 K the ratio
+stays within -2.1 to -1.5% for the proposed file, as a constant scale
+error of either calorimetry would give, against -1.8 to -0.2% for
+phonondb and -1.4 to +1.0% for NCrystal 4.4.6. The choice of the taper
+(20 meV) rests on Popov et al. from 60 to 100 K, where only they
+measured.
+
+Above 400 K the candidates differ by less than 0.2%. Against the DSC of
+Denisov et al. 2010 their Cv is 4.0 to 4.2% below Cp at 400 K, 2.5 to
+2.8% at 500 and 600 K, and 6.3% at 1000 K, where the measured Cp (492.3
+J/(K mol)) is above the classical limit of 3R per atom (473.9). Cp - Cv
+from the expansion at 400 K is only about 1.5 J/(K mol) (0.4%), so this
+data set, whose fit is 8% above the adiabatic calorimetry at 298 K, is
+not used.
+
 ![Heat capacity](results/plots/heatcapacity.svg)
 
 Displacements at 293 K against the X-ray Ueq (interpolated):
@@ -284,8 +352,17 @@ part by +28% at 1 Aa, through the Debye-Waller factor). Without Bragg
 scattering, as in transmission through a single crystal away from
 reflections, the candidates differ much more: 2.60 (proposed), 2.98
 (phonondb) and 3.28 barn/atom (NCrystal 4.4.6) at 1 Aa and 293 K, 1.23,
-1.43 and 1.58 at 2 Aa. A single crystal transmission measurement (Parshin
-et al. 2023, requested) would decide between them.
+1.43 and 1.58 at 2 Aa. The single crystal transmission of Parshin et al.
+2023 at 1.67 Aa tests this through its rise with temperature, which cancels the
+temperature independent excess of that sample. From 7.3 to 260 K the
+total without Bragg scattering rises by 0.833 (proposed), 1.051
+(phonondb) and 1.210 barn/atom (NCrystal 4.4.6), 15.8, 20.0 and 23.0 b
+per Bi4Ge3O12. The measured rise is shown only in a figure (Fig. 3 of
+the publication) and is smaller than any of them, closest to the
+proposed file. Multiple scattering, not corrected, lowers it, and so may
+reflections of the crystal, so the figure supports the order of the
+candidates but is not used for numbers (it would have to be
+digitised).
 
 ![Total cross sections](results/plots/xs.svg)
 
@@ -294,9 +371,13 @@ et al. 2023, requested) would decide between them.
 ## Open issues
 
 - Papers wanted (`open.json`): Schweppe 1969 (the elastic constants, which
-  set the factor 1.19 and settle the exchange of c12 and c44), Junod and
-  Roulet 1984 (heat capacity below 56 K, the direct test of the low
-  energy modes) and Parshin et al. 2023 (single crystal transmission).
+  set the factor 1.19 and settle the exchange of c12 and c44). Junod and
+  Roulet 1984, requested for the heat capacity below 56 K, start at
+  100 K: no measurement tests the low energy modes through the heat
+  capacity below 56 K. Parshin et al. 2023 give the transmission at one
+  wavelength, in figures only.
+- The two calorimetries from 100 to 300 K (Popov et al. 2010, Junod and
+  Roulet 1984) differ by 1.6 to 3.1%, beyond their stated uncertainties.
 - Not checked: Radaev et al. 1990 (Kristallografiya, the structure of the
   file, positions held in COD, any displacements superseded by the X-ray
   refinements at ten temperatures), Kuz'micheva et al. 2018 (Arabian J.
@@ -317,8 +398,13 @@ et al. 2023, requested) would decide between them.
   https://doi.org/10.6028/NBS.MONO.25-20
 - Schweppe H, IEEE Trans. Sonics Ultrason. 16 (1969) 219 (as quoted by
   Popov et al.)
-- Denisov V M et al., Phys. Solid State 52 (2010) 1362,
-  https://doi.org/10.1134/S1063783410070073
+- Junod A and Roulet C, J. Cryst. Growth 69 (1984) 138,
+  https://doi.org/10.1016/0022-0248(84)90020-4
+- Denisov V M, Denisova L T, Irtyugo L A and Biront V S, Phys. Solid
+  State 52 (2010) 1362, https://doi.org/10.1134/S1063783410070073
+- Parshin P P, Borisova P A, Glazkov V P, Dyuzheva-Maltseva E V and Em V
+  T, Phys. At. Nucl. 86 (2023) 1749,
+  https://doi.org/10.1134/S1063778823080124
 - Milenov T I et al., Mater. Sci. Eng. B 138 (2007) 35,
   https://doi.org/10.1016/j.mseb.2007.01.001
 - Togo A and Tanaka I, Scr. Mater. 108 (2015) 1-5,

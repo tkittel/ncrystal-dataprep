@@ -24,10 +24,11 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file, phonondb and Materials Project), heat capacity and
-# entropy against NIST-JANAF, and total cross sections of the files of
-# NCrystal 4.4.6 and results/ and of the phonondb variant. Also the files
-# for ncrystal-datalib: validation plots, NIST-JANAF data and the phonondb
-# variant.
+# entropy against NIST-JANAF, msd against the neutron B of Dickens et al.
+# 1982, and total cross sections of the files of NCrystal 4.4.6 and
+# results/ and of the phonondb variant. Also the files for ncrystal-datalib:
+# validation plots, NIST-JANAF data, the msd of Dickens et al. and the
+# phonondb variant.
 
 import json
 
@@ -35,7 +36,7 @@ import NCrystal as NC
 import numpy as np
 from produce import a
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 fn = 'PbF2-beta_sg225_BetaLeadFlouride.ncmat'
 fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
@@ -138,6 +139,43 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
+def dickens():
+    # Table 3 of Dickens et al. 1982: [(T, model, {element: (msd, esd)})]
+    # with msd = B/(8 pi^2) of Pb and of F on the regular sites.
+    lines = [ ln for ln in ( matutils.subdir( 'input' )
+                             / 'dickens1982_table3.csv' ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    out = []
+    for ln in lines[1:]:
+        r = dict( zip( keys, ln.split( ',' ), strict = True ) )
+        m = {}
+        for e in elements:
+            v = r[f'B_{e} (A^2)']
+            d = len( v.split( '.' )[1] )
+            m[e] = ( float( v ) / ( 8 * np.pi**2 ),
+                     int( r[f'B_{e} err'] ) * 10.0**-d / ( 8 * np.pi**2 ) )
+        out.append( ( float( r['T (K)'] ), r['Model'], m ) )
+    return out
+
+def harmonic_dickens():
+    # The temperatures of Dickens et al. with model I (no disorder).
+    return [ x for x in dickens() if x[1] == 'I' ]
+
+def plot_msd():
+    meas = [ ( compare.measured( f'Dickens et al. 1982, {t:g} K (neutron)' ),
+               t, { e : v[0] for e, v in m.items() } )
+             for t, _, m in dickens() if t < 711 ]
+    review.plot_msd( [ ( lbl, f ) for lbl, f in files()[1:] ], elements,
+                     meas, tmin = 5, tmax = 750 )
+    for t, mod, m in dickens():
+        print( f'Dickens et al. 1982, {t:g} K (model {mod}): msd ' + ', '.join(
+            f'{e} {v:.5f}({1e5 * ve:.0f})' for e, ( v, ve ) in m.items() )
+               + ' Aa^2; ' + '; '.join(
+                   f'{lbl}: ' + ', '.join(
+                       f'{e} {msd( f, t )[e] / m[e][0] - 1:+.1%}'
+                       for e in elements ) for lbl, f in files()[1:] ) )
+
 def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
@@ -168,6 +206,25 @@ def validation():
     Tf, cpf, _ = compare.janaf( janaf_table )
     peak = cpf.argmax()
     mf, mp = ( msd( f ) for _, f in files()[1:] )
+    hd = harmonic_dickens()
+    def msd_comment( e ):
+        return (
+            f'Mean squared displacement B/(8 pi^2) of {e} from single crystal'
+            ' neutron diffraction, Dickens et al. 1982 (Table 3), at the'
+            ' temperatures fitted without disorder of F (model I), with'
+            ' corrections for extinction (large) and TDS: ' + ', '.join(
+                f'{m[e][0]:.4f}({1e4 * m[e][1]:.0f}) Aa^2 at {t:g} K'
+                for t, _, m in hd ) + f'. {fn} gives ' + ', '.join(
+                f'{msd( files()[1][1], t )[e]:.4f}'
+                f' ({msd( files()[1][1], t )[e] / m[e][0] - 1:+.0%})'
+                for t, _, m in hd ) + ', the phonon spectra of phonondb'
+            + ', '.join(
+                f' {msd( files()[2][1], t )[e]:.4f}'
+                f' ({msd( files()[2][1], t )[e] / m[e][0] - 1:+.0%})'
+                for t, _, m in hd ) + '. The measured rise from 298 to 473 K'
+            ' is about twice the harmonic one: strong anharmonicity on the'
+            ' way to the superionic transition (711 K), where F leaves its'
+            ' sites, which a harmonic phonon spectrum does not describe.' )
     reason = (
         'VDOS from the PBEsol phonon calculation of phonondb (mp-315, with'
         ' Born charges), made at a lattice parameter'
@@ -198,7 +255,7 @@ def validation():
         ' not include.' )
     return f'''\
 # Validation of {fn} against the heat capacity and
-# entropy of NIST-JANAF.
+# entropy of NIST-JANAF and the displacements of Dickens et al. 1982.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -231,6 +288,30 @@ xmax = 600
 literature = "janaf_f092_pbf2_entropy"
 divide_by = 3
 gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Pb"
+cfg = [""]
+comment = {q( msd_comment( 'Pb' ) )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "dickens1982_pbf2_pb"
+element = "Pb"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = {q( msd_comment( 'F' ) )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "dickens1982_pbf2_f"
+element = "F"
 
 [[plot]]
 kind = "vdos"
@@ -274,6 +355,27 @@ def datalib():
         ' transition, not from calorimetry of beta-PbF2 at low temperatures.',
         'entropy', [ { 'temperatures_K' : T.tolist(),
                        's_J_per_K_mol' : S.tolist() } ], calculated = True )
+    dref = { 'authors' : [ 'M.H.Dickens', 'W.Hayes', 'M.T.Hutchings',
+                           'C.Smith' ], 'title' : 'Investigation of anion'
+             ' disorder in PbF2 at high temperatures by neutron diffraction',
+             'publication' : 'Journal of Physics C: Solid State Physics 15'
+             ' (1982) 4043-4060', 'year' : 1982,
+             'doi' : '10.1088/0022-3719/15/19/006' }
+    hd = harmonic_dickens()
+    for e in elements:
+        compare.export_literature(
+            f'dickens1982_pbf2_{e.lower()}', dref, 'Mean squared'
+            f' displacement B/(8 pi^2) of {e} in beta-PbF2 from single crystal'
+            ' neutron diffraction (Czochralski grown crystal, Harwell Mk VI'
+            ' and ILL D8), with corrections for extinction and thermal'
+            ' diffuse scattering, Table 3 of the publication, at the'
+            ' temperatures fitted with model I (no disorder of F, an'
+            ' anharmonic term of F): ' + ' and '.join(
+                f'{t:g} K' for t, _, _ in hd ) + '. At higher temperatures'
+            ' the models include F displaced to interstitial sites.', 'msd',
+            [ { 'temperatures_K' : [ t for t, _, _ in hd ],
+                'msd_AA2' : [ round( m[e][0], 5 ) for _, _, m in hd ],
+                'msd_err_AA2' : [ round( m[e][1], 5 ) for _, _, m in hd ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -302,6 +404,7 @@ def main():
     plot_structures( plt )
     plot_vdos( plt )
     plot_thermo()
+    plot_msd()
     plot_xs( plt )
     datalib()
     summary()

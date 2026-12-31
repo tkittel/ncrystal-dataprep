@@ -38,20 +38,35 @@ Zych, "Flux-Aided Synthesis of Lu2O3 and Lu2O3:Eu - Single Crystal
 Structure, Morphology Control and Radioluminescence Efficiency", Materials
 7 (2014) 7059 (CC BY), refine a single crystal (R1 0.0287) and give the
 distances (Table 2) but not the coordinates, which are deposited at FIZ
-Karlsruhe (CSD 428012, not obtained) and not in COD. Their distances
-against those of the new file:
+Karlsruhe (CSD 428012, not obtained) and not in COD. Guzik et al. 2014
+refine two single crystals at 298 K and give the coordinates (Table 2):
+crystal 1 (micro-pulling-down, yellow, a=10.364(2), R1 0.042) Lu2 x
+0.46682(2), O (0.3917(2), 0.1532(2), 0.3799(2)), crystal 2 (laser heated
+pedestal growth, colourless, a=10.403(2), R1 0.035) Lu2 x 0.46683(2), O
+(0.39134(18), 0.15256(19), 0.38008(17)). In the setting of the file Lu2
+is at x-1/2 (-0.03318 and -0.03317). The O coordinates of the two
+crystals differ by up to 2.3 esd (y). Distances of all at a=10.393
+against those of Zeler et al.:
 
-| | Lu(8b)-O | Lu(24d)-O |
-| --- | --- | --- |
-| Zeler et al. 2014 | 2.2392(18) | 2.1954(19), 2.2277(19), 2.2945(19) |
-| new file (mp-1427 positions at a=10.393) | 2.2393 | 2.2007, 2.2221, 2.2931 |
-| COD 1537844 (Bommer 1939) | 2.2333 | 2.2090, 2.2261, 2.2478 |
+| | Lu(8b)-O | Lu(24d)-O | rms deviation |
+| --- | --- | --- | --- |
+| Zeler et al. 2014 | 2.2392(18) | 2.1954(19), 2.2277(19), 2.2945(19) | |
+| new file (mp-1427 positions at a=10.393) | 2.2393 | 2.2007, 2.2221, 2.2931 | 0.0039 |
+| Guzik et al. 2014, crystal 1 | 2.2369 | 2.1947, 2.2287, 2.2984 | 0.0023 |
+| Guzik et al. 2014, crystal 2 | 2.2385 | 2.1983, 2.2265, 2.2915 | 0.0022 |
+| COD 1537844 (Bommer 1939) | 2.2333 | 2.2090, 2.2261, 2.2478 | |
 
 Solving for the four coordinates from the four distances gives
 (-0.03316, 0.39159, 0.15282, 0.38011), within 0.0005 of mp-1427 (a
 second root has x=-0.0424, far from all other C-type oxides, -0.032 to
 -0.034). The DFT positions are
 used, as derived positions from rounded distances add nothing over them.
+The refined positions of Guzik et al. lie within 0.0004 (crystal 2) and
+0.0008 (crystal 1) of the DFT positions and of those derived from the
+distances of Zeler et al. With the uij of the file kept, those of crystal
+2 change the Bragg cross sections by 0.05% on average (0.14% at most),
+those of crystal 1 by 0.65% (3.2%). The file keeps the DFT positions for
+now (`open.json`).
 COD 1537844 has approximate positions (Bragg cross sections 3.4% off on
 average) and is not listed as compatible.
 
@@ -64,6 +79,15 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 
 - J. Zeler, L. Jerzykiewicz and E. Zych, Materials 7 (2014) 7059,
   doi:10.3390/ma7107059: a at 298K and Lu-O distances (Table 2).
+- M. Guzik et al. 2014 (Cryst. Growth Des. 14, 3327,
+  doi:10.1021/cg500225v): single crystal X-ray refinements of two crystals
+  at 298 K, positions and Ueq (Table 2), and the cells of the crystals, of
+  crystal 1 ground and of a transparent ceramic (Table 3: 10.364(2),
+  10.403(2), 10.3636(1) and 10.39120(6) Aa, the ceramic within 0.02% of
+  the cell of the file). Transcribed in `input/guzik2014_table2.csv` and
+  `input/guzik2014_table3.csv`. The authors ascribe the 0.4% difference
+  of the two crystals to oxygen vacancies in crystal 1. Table 3 prints
+  the volume in cm3 (for Aa^3).
 - COD 1548517, 1537844 (CC0), mp-1427 (CC BY 4.0, positions).
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
@@ -166,7 +190,27 @@ agree with the phonondb calculation on NIMS MDR (`vdos.svg`, mean energies Lu
 17.83/18.16 meV, O 53.07/53.33 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Lu 0.00358, O 0.00487 Aa^2 (phonondb
 in NCrystal: 0.00321, 0.00471). The measured heat capacity favours the
-file (below). No measured displacements were found.
+file (below).
+
+The only measured displacements are the X-ray Ueq of Guzik et al. 2014
+at 298 K (Table 2, Lu weighted 1:3 over 8b and 24d):
+
+| Aa^2 at 298 K | Lu | O |
+| --- | --- | --- |
+| Guzik et al., crystal 2 (R1 0.035) | 0.00403(2) | 0.0060(2) |
+| Guzik et al., crystal 1 (R1 0.042) | 0.00477(3) | 0.0064(3) |
+| file (kept) | 0.00364 (-9.6%, -23.8%) | 0.00493 (-17.8%, -23.0%) |
+| phonondb | 0.00326 (-19.1%, -31.7%) | 0.00476 (-20.6%, -25.6%) |
+
+Both candidates are below both crystals, the file less so, as with the
+heat capacity. The ratio of the Ueq of Lu on 8b and 24d is 1.13 (crystal
+1) and 1.09 (crystal 2), that of the uij shapes of the file 1.12. The
+crystals differ by 18% (Lu) and 7% (O), so the X-ray Ueq hold static
+displacements or absorption errors (absorption coefficient about 70/mm)
+of that order. A harmonic msd of Lu 10% higher would need phonon energies
+about 10% lower, which the heat capacity (within 2.1% from 25 to 350K)
+excludes. As for the Ueq of Maslen et al. for the other C-type oxides,
+these X-ray values do not argue for other curves.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -226,7 +270,9 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the heat capacity (10 to 300K, where Cp
 exceeds the Cv of both candidates by more than they differ) and entropy (10
 to 350K) against Justice et al. 1969 (Table II, without the value at 5K,
-below the lowest measurement at 6K), and of the phonon spectra, with the
+below the lowest measurement at 6K), of the displacements of Lu and of O
+against the Ueq of Guzik et al. 2014 (crystal 2 shown, crystal 1 on
+request), and of the phonon spectra, with the
 phonondb variant (`output/Lu2O3_sg206_LutetiumOxide_phonondb.ncmat`) as an
 extra data file, and the summary of `results/summary.md`. Below 20K both
 candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
@@ -234,10 +280,11 @@ candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
 
 ## Open issues
 
-- Positions from DFT: the refined coordinates of Zeler et al. 2014 (CSD
-  428012, not obtainable) or of Guzik et al. 2014 (Cryst. Growth Des. 14
-  (2014) 3327, doi:10.1021/cg500225v, not requested for release 5.0.0)
-  would replace them.
+- Positions from DFT: those refined by Guzik et al. 2014 (crystal 2)
+  are within 0.0004 of them and change the Bragg cross sections by 0.05%
+  on average. Adopt them (`open.json`)?
+- The X-ray Ueq of Guzik et al. at 298 K are 10 to 24% above the msd of
+  the file, with 18% between the two crystals.
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176): only noted in the header. A tabulated absorption
   would need a change in NCrystal.

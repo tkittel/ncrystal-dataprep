@@ -91,18 +91,63 @@ def otoole():
             v.split( '.' )[1] ) ) )
     return res
 
+K_ZN67 = 93310.0 / HBARC # 1/Aa, of the 93.31 keV gamma of 67Zn
+
+def steiner_rows():
+    return list( produce.rows( 'steiner1994_table3.csv' ) )
+
 def steiner():
-    # Mean square displacement of Zn (Aa^2) from the Lamb-Moessbauer
-    # factors of Steiner et al. (1994, abstract) along three orthogonal
-    # axes, f = exp(-k^2 <x^2>), k of the 93.31 keV gamma: (per axis,
-    # mean, esd of the mean).
-    k = 93310.0 / HBARC
-    r = produce.rows( 'steiner1994_abstract.csv' )
-    u = [ -np.log( 0.01 * float( x['f_percent'] ) ) / k**2 for x in r ]
-    e = [ float( x['f_err_percent'] ) / float( x['f_percent'] ) / k**2
-          for x in r ]
+    # Mean square displacement of Zn (Aa^2) at 4.2 K from the Lamb-Moessbauer
+    # factors of Steiner et al. (1994, Table III) along three orthogonal
+    # axes (x along c), f = exp(-k^2 <x^2>): (per axis, mean, esd of the
+    # mean).
+    r = steiner_rows()[0]
+    fe = [ ( float( r[f'f{a}_exp(%)'] ), 0.1 * float( r[f'f{a}_esd'] ) )
+           for a in 'xyz' ]
+    u = [ -np.log( 0.01 * f ) / K_ZN67**2 for f, _ in fe ]
+    e = [ ef / f / K_ZN67**2 for f, ef in fe ]
     return u, float( np.mean( u ) ), float( np.sqrt( np.sum(
         np.square( e ) ) ) / 3 )
+
+def steiner_rises():
+    # Rise from 4.2 K of the msd of Zn from the Lamb-Moessbauer factor of the
+    # powder, and the centre shift relative to 4.2 K (um/s), of Table III of
+    # Steiner et al.: [(T, dmsd, err, -Sc, err)].
+    r = steiner_rows()
+    f0, e0 = float( r[0]['f_pow(%)'] ), 0.01 * float( r[0]['f_pow_esd'] )
+    out = []
+    for x in r[1:]:
+        f, e = float( x['f_pow(%)'] ), 0.01 * float( x['f_pow_esd'] )
+        out.append( ( float( x['T(K)'] ), -np.log( f / f0 ) / K_ZN67**2,
+                      np.hypot( e / f, e0 / f0 ) / K_ZN67**2,
+                      float( x['-Sc(um/s)'] ),
+                      0.01 * float( x['-Sc_esd'] ) ) )
+    return out
+
+def kinetic_energy( f, T, el = 'Zn' ):
+    # Mean kinetic energy (eV, 3D) of an element from its VDOS.
+    E, g = compare.full_vdos( f, el )
+    g = g / np.trapezoid( g, E )
+    E, g = E[1:], g[1:]
+    return 1.5 * np.trapezoid( g * 0.5 * E / np.tanh(
+        E / ( 2 * 8.617333262e-5 * T ) ), E )
+
+def print_steiner_rises():
+    # Rise of the msd of Zn and second order Doppler shift (-<v^2>/(2c) of
+    # 67Zn) from 4.2 K, against Steiner et al.
+    mc = 66.927 * 1.66053907e-27 * 2.99792458e8 # kg m/s of 67Zn
+    def dmsd( f, t ):
+        return review.msd_at( f, t )['Zn'] - review.msd_at( f, 4.2 )['Zn']
+    def dsod( f, t ): # um/s
+        return ( ( kinetic_energy( f, t ) - kinetic_energy( f, 4.2 ) )
+                 * 1.602176634e-13 / mc )
+    for t, d, de, sc, se in steiner_rises():
+        print( f'Steiner 1994 at {t:g} K: msd(T)-msd(4.2K) of Zn {d:.6f}'
+               f'({1e6 * de:.0f}e-6) Aa^2 (powder), candidates ' + ', '.join(
+                   f'{dmsd( f, t ):.6f}' for _, f in dyn() )
+               + f'; -Sc {sc:.2f}({100 * se:.0f}) um/s, candidates '
+               + ', '.join( f'{dsod( f, t ):.2f}' for _, f in dyn() )
+               + ' (in the order of dyn())' )
 
 def elastic():
     return { r['Cij'] : 10.0 * float( r['value_1e11_dyn_per_cm2'] )
@@ -348,7 +393,7 @@ def msd_measured():
     return [ ( compare.measured( "O'Toole and Streltsov 2001, X-ray, 293K" ),
                293, { el : v[1] for el, v in o.items() } ),
              ( compare.measured( 'Steiner et al. 1994, 67Zn Moessbauer, '
-                                 '1.1-4.2K' ), 4.2, { 'Zn' : st } ) ]
+                                 '4.2K' ), 4.2, { 'Zn' : st } ) ]
 
 def plot_msd():
     meas = msd_measured()
@@ -364,6 +409,7 @@ def plot_msd():
     print( 'Steiner 1994: <x^2> per axis ' + ', '.join( f'{x:.5f}'
                                                         for x in up )
            + f' Aa^2, mean {st:.5f}({1e5 * se:.0f}e-5)' )
+    print_steiner_rises()
 
 def plot_xs():
     review.plot_xs( ( ( f'NCrystal {matutils.release_version()} file',
@@ -660,9 +706,9 @@ def validation():
         ' and Streltsov, corrected for extinction): Ueq'
         f' {o["Zn"][1]:.5f}({round( 1e5 * o["Zn"][2] )}) Å², against'
         f' {m( "fit", "Zn" ):.5f} from {fn}. 67Zn Mössbauer spectroscopy'
-        ' of single crystals between 1.1 and 4.2 K (Steiner et al.): the'
-        ' mean of the squared displacements along three orthogonal axes'
-        f' from the Lamb-Mössbauer factors given in the abstract, {st:.5f}'
+        ' of single crystals at 4.2 K (Steiner et al.): the mean of the'
+        ' squared displacements along three orthogonal axes from the'
+        f' Lamb-Mössbauer factors, {st:.5f}'
         f'({round( 1e5 * se )}) Å², against {m( "fit", "Zn", 4 ):.5f} from'
         f' {fn} at 4.2 K. phonondb without the scaling gives'
         f' {m( "pdb", "Zn", 4 ):.5f} and {m( "pdb", "Zn" ):.5f} Å², the'
@@ -1028,12 +1074,12 @@ def datalib():
     _, st, se = steiner()
     compare.export_literature(
         'steiner1994_znf2_zn', STEINER,
-        'Mean squared displacement of Zn in ZnF2 at low temperature, from the'
+        'Mean squared displacement of Zn in ZnF2 at 4.2 K, from the'
         ' anisotropic Lamb-Mössbauer factor of the 93.31 keV resonance of'
-        ' 67Zn in single crystals measured between 1.1 and 4.2 K (taken as'
-        ' 4.2 K), f = 2.4(1)%, 2.3(2)% and 1.4(2)% along the principal axes'
-        ' of the electric field gradient, as given in the abstract of the'
-        ' publication: the mean of <x^2> = -ln(f)/k^2 over the three'
+        ' 67Zn in single crystals, f = 2.4(1)%, 2.3(2)% and 1.4(2)% along'
+        ' the principal axes of the electric field gradient (x along c, y'
+        ' and z in the ab plane), Table III of the publication (statistical'
+        ' errors only): the mean of <x^2> = -ln(f)/k^2 over the three'
         ' orthogonal axes (k = 47.29 1/Aa).',
         'msd', [ { 'temperatures_K' : [ 4.2 ],
                    'msd_AA2' : [ round( st, 6 ) ],

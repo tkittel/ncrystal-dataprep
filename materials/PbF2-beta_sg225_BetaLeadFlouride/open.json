@@ -1,3 +1,6 @@
 {
- "papers_wanted": []
+ "papers_wanted": [],
+ "questions": [
+  "PbF2-beta_sg225_BetaLeadFlouride.ncmat: the VDOS curves of NCrystal 4.4.6 (phonondb of 2018 with OCLIMAX) are kept. The single crystal neutron B of Dickens et al. 1982 (J. Phys. C 15, 4043, doi:10.1088/0022-3719/15/19/006, Table 3, extinction and TDS corrected, no disorder of F at 298 and 473 K) give msd Pb 0.0125(4) and 0.0248(6), F 0.0208(5) and 0.0428(10) Aa^2 at 298 and 473 K. The curves of the file give Pb -12.4% and -30.1%, F -18.5% and -38.8%, those of phonondb (PBEsol, mp-315) -15.0%, -32.1%, -16.3%, -37.1%. The measured rise from 298 to 473 K is about twice the harmonic one (anharmonicity before the superionic transition at about 711 K), while NIST-JANAF implies phonon energies only 3.3% below the curves at 298.15 K. Options: (a) keep the curves (recommended: the two candidates are equally far off, and no harmonic spectrum at a fixed cell follows the anharmonic rise), (b) soften the curves to match the msd at 298 K (energies about 6 to 9% lower), which would put the entropy above that of NIST-JANAF. Keep them?"
+ ]
 }

@@ -50,7 +50,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Zn"
 cfg = [""]
-comment = "Synchrotron X-ray diffraction on a single crystal at 293 K (O'Toole and Streltsov, corrected for extinction): Ueq 0.00876(5) Å², against 0.00682 from ZnF2_sg136_ZincFlouride.ncmat. 67Zn Mössbauer spectroscopy of single crystals between 1.1 and 4.2 K (Steiner et al.): the mean of the squared displacements along three orthogonal axes from the Lamb-Mössbauer factors given in the abstract, 0.00175(3) Å², against 0.00171 from ZnF2_sg136_ZincFlouride.ncmat at 4.2 K. phonondb without the scaling gives 0.00182 and 0.00778 Å², the Materials Project 0.00179 and 0.00729 Å². The X-ray value at 293 K is above the curves, while the entropy at 298.16 K allows only little softening of the phonons at room temperature. An older X-ray refinement (Baur and Khan 1971, film data) is shown only in the plot of the uij, as its U33 was not refined."
+comment = "Synchrotron X-ray diffraction on a single crystal at 293 K (O'Toole and Streltsov, corrected for extinction): Ueq 0.00876(5) Å², against 0.00682 from ZnF2_sg136_ZincFlouride.ncmat. 67Zn Mössbauer spectroscopy of single crystals at 4.2 K (Steiner et al.): the mean of the squared displacements along three orthogonal axes from the Lamb-Mössbauer factors, 0.00175(3) Å², against 0.00171 from ZnF2_sg136_ZincFlouride.ncmat at 4.2 K. phonondb without the scaling gives 0.00182 and 0.00778 Å², the Materials Project 0.00179 and 0.00729 Å². The X-ray value at 293 K is above the curves, while the entropy at 298.16 K allows only little softening of the phonons at room temperature. An older X-ray refinement (Baur and Khan 1971, film data) is shown only in the plot of the uij, as its U33 was not refined."
 xmin = 1
 xmax = 600
 

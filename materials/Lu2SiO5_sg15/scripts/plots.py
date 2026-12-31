@@ -369,6 +369,29 @@ def cong_cp( T ):
     T = np.asarray( T, dtype = float )
     return c['fit_a'] + c['fit_b'] * T + c['fit_c'] / T**2
 
+def read_table( name ):
+    import csv
+    text = ( matutils.subdir( 'input' ) / name ).read_text()
+    return list( csv.DictReader( ln for ln in text.splitlines()
+                                 if not ln.startswith( '#' ) ) )
+
+def cp_minus_cv( T ):
+    # Cp - Cv = T V beta^2 K_T (J/(K mol Lu2SiO5)): the volume and its
+    # expansion beta from the fit of Table 4 of Cong et al. 2009 (303 to
+    # 768 K), K_T from the Young's modulus of Tian et al. 2015 (172 GPa)
+    # with their Poisson ratio of 0.25 (DFT), K = E / (3 (1 - 2 nu)).
+    r = next( x for x in read_table( 'cong2009_table4.csv' )
+              if x['quantity'] == 'V (nm^3)' )
+    A, B, C = ( float( r[k] ) for k in 'ABC' )
+    T = np.asarray( T, dtype = float )
+    V = A + B * T + C * T**2
+    beta = ( B + 2 * C * T ) / V
+    t = next( x for x in read_table( 'tian2015_table3.csv' )
+              if x['material'] == 'Lu2SiO5' )
+    K = 1e9 * float( t['E_expt (GPa)'] ) / ( 3 * ( 1 - 2 * float( t['v'] ) ) )
+    vmol = V * 1e-27 / 8 * 6.02214076e23
+    return T * vmol * beta**2 * K, beta, K
+
 def plot_cp( plt ):
     # Cv of the two sets of VDOS curves per mol of Lu2SiO5, at low
     # temperatures (no measurements found) and against the Cp of Cong et
@@ -400,6 +423,15 @@ def plot_cp( plt ):
             f'{t}K {8 * v / cp - 1:+.3f}' for t, v, cp in zip(
                 c['points_K'], compare.cv_file( f, c['points_K'] ),
                 c['points_cp_J_per_K_mol'], strict = True ) ) )
+        Tc = np.array( [ 293.15, 373.15, 473.15, 573.15, 673.15 ] )
+        d = cp_minus_cv( Tc )[0]
+        print( f'{lbl}: (Cv + Cp-Cv)/Cp(Cong fit)-1 at ' + ', '.join(
+            f'{t:g}K {( 8 * v + x ) / cong_cp( t ) - 1:+.3f}' for t, v, x
+            in zip( Tc, compare.cv_file( f, Tc ), d, strict = True ) ) )
+    d, beta, K = cp_minus_cv( [ 293.15, 473.15, 673.15 ] )
+    print( f'Cp - Cv (K_T {K / 1e9:.1f} GPa) at 293, 473, 673K: '
+           + ', '.join( f'{x:.2f}' for x in d ) + ' J/(K mol), beta '
+           + ', '.join( f'{1e6 * x:.2f}' for x in beta ) + 'e-6/K' )
     a, b = out[OLD], out[NEW]
     print( 'Cv of NCrystal 4.4.6 / proposed - 1: ' + ', '.join(
         f'{t}K {a[t] / b[t] - 1:+.3f}' for t in a ) )
@@ -614,6 +646,7 @@ def validation( msd, uij, bragg_uij ):
     T = ( 293.15, 373.15, 673.15 )
     cvt = 8 * compare.cv_file( matutils.subdir( 'output' ) / fn, T )
     dc = cvt / cong_cp( T ) - 1
+    dcv = cp_minus_cv( [ 293.15, 673.15 ] )[0]
     r = { lbl : uij[lbl][2][:3] / np.array( uij[lbl][1][:3] ) - 1
           for lbl in uij }
     msd_comment = (
@@ -645,9 +678,12 @@ def validation( msd, uij, bragg_uij ):
         '2009), as the fit of the publication. The harmonic Cv of '
         f'Lu2SiO5_sg15.ncmat is {pct( dc[0] )} above it at 293 K and '
         f'{pct( dc[1] )} at 373 K, which a measured Cp can not be, and '
-        f'{pct( dc[2] )} below at 673 K. The calorimetry is low by at least '
-        'that much near room temperature. No heat capacity of Lu2SiO5 below '
-        'room temperature was found.' )
+        f'{pct( dc[2] )} below at 673 K. Cp - Cv, from the expansion of the'
+        ' same crystal and the bulk modulus of a measured Young modulus, is'
+        f' {100 * dcv[0] / cong_cp( 293.15 ):.1f}% of Cp at 293 K and'
+        f' {100 * dcv[1] / cong_cp( 673.15 ):.1f}% at 673 K. The calorimetry is'
+        ' low by at least 5% near room temperature. No heat capacity of'
+        ' Lu2SiO5 below room temperature was found.' )
     return f"""\
 [[plot]]
 kind = "msd"

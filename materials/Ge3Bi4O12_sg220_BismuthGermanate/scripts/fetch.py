@@ -32,7 +32,8 @@
 # the CIF files of their supplementary data). EXFOR has no cross sections
 # of Bi4Ge3O12 (see README.md). And, transcribed from tables, the heat
 # capacity of Popov et al. 2010 and the structure parameters of Fischer and
-# Waldner 1982.
+# Waldner 1982, and (in TABLES) the heat capacities of Junod and Roulet 1984
+# and Denisov et al. 2010.
 
 import json
 import os
@@ -150,6 +151,75 @@ Bi4Ge3O12,10.513,0.005,10.495,0.0876,0.0002,0.43,0.08,0.0689,0.1277,\
 0.2875,0.0003,0.69,0.05
 """
 
+JUNOD = ( '10.1016/0022-0248(84)90020-4',
+          'A. Junod and C. Roulet, J. Cryst. Growth 69 (1984) 138' )
+DENISOV = ( '10.1134/S1063783410070073',
+            'V. M. Denisov, L. T. Denisova, L. A. Irtyugo and V. S. Biront,'
+            ' Fiz. Tverd. Tela 52 (2010) 1274, Phys. Solid State 52 (2010)'
+            ' 1362' )
+
+TABLES = {
+    'junod1984_eq1.csv' : ( *JUNOD, '''\
+# A. Junod and C. Roulet, J. Cryst. Growth 69 (1984) 138, Eq. 1 and text
+# (p. 139): cubic fit C = a0 + a1 T + a2 T^2 + a3 T^3 (J/(kg K), T in K)
+# of the specific heat of a single crystal (Harshaw, 2.17 g, aluminised),
+# adiabatic calorimetry from 100 to 360K, RMS deviation 0.3%, valid only
+# from 100 to 360K. The measured points are in Fig. 1 only. Mass per
+# gram-atom 65.56 g. Also the approximate Debye temperatures of the text.
+quantity,value,unit,unsure
+a0,-16.118,J kg^-1 K^-1,0
+a1,2.2150,J kg^-1 K^-2,0
+a2,-5.2018e-3,J kg^-1 K^-3,0
+a3,4.6176e-6,J kg^-1 K^-4,0
+Debye temperature at 100 K (approx.),460,K,0
+Debye temperature at 360 K (approx.),670,K,0
+''' ),
+    'junod1984_table1.csv' : ( *JUNOD, '''\
+# A. Junod and C. Roulet, J. Cryst. Growth 69 (1984) 138, Table 1 (p. 140):
+# characteristic data of Bi4Ge3O12 at room temperature.
+quantity,value,uncertainty,unit,unsure
+specific mass,7076,,kg m^-3,0
+temperature,20,,degC,0
+specific heat,303,3,J kg^-1 K^-1,0
+thermal diffusivity,0.84,0.05,10^-6 m^2 s^-1,0
+thermal conductivity,1.80,0.10,W m^-1 K^-1,0
+''' ),
+    'denisov2010_eq1.csv' : ( *DENISOV, '''\
+# V. M. Denisov et al., Fiz. Tverd. Tela 52 (2010) 1274 (Russian original of
+# Phys. Solid State 52 (2010) 1362), Eq. 1 (p. 1274): fit of the heat
+# capacity of single crystals (DSC, STA 449 C, 400 to 1100K), Cp = a + b
+# 1e-3 T - c 1e5 T^-2 (J/(K mol Bi4Ge3O12)). r: correlation coefficients.
+coefficient,value,r,unsure
+a,408.79,0.9943,0
+b,86.20,0.9893,0
+c,26.77,0.9584,0
+''' ),
+    'denisov2010_table1.csv' : ( *DENISOV, '''\
+# V. M. Denisov et al., Fiz. Tverd. Tela 52 (2010) 1274, unnumbered table
+# of thermodynamic functions (p. 1274): Cp (Eq. 1) and Cv in J/(K mol
+# Bi4Ge3O12), H(T)-H(298) in J/mol. Cv is computed by the authors from Cp
+# with a Grueneisen constant of 1.18 and the expansion. '-' as printed.
+# Cv at 500K (424.25) is clearly printed but breaks the smooth sequence:
+# probably a misprint for about 434.
+T (K),Cp (J/(mol K)),Cv (J/(mol K)),H_T - H_298 (J/mol),unsure
+298.15,404.31,-,-,0
+400,426.51,422.18,42471.35,0
+500,441.15,424.25,85887.85,1
+600,453.04,445.47,130612.55,0
+700,463.64,454.63,176454.15,0
+800,473.53,463.04,223317.10,0
+900,483.03,471.02,271148.29,0
+1000,492.28,478.72,319915.85,0
+''' ),
+}
+
+def tables( p ):
+    # Tables of publications, transcribed as printed (see the headers).
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def mp_elastic( prov, mpid ):
     # Elastic tensor (GPa, Voigt notation, IEEE convention) of a Materials
     # Project entry, needs MATERIALSPROJECT_USER_API_KEY (see
@@ -204,6 +274,7 @@ def main():
            url = f'https://doi.org/{doi}', doi = doi,
            terms = 'publication-values',
            note = 'Table 1, column Ge/N, transcribed' ).write_text( fischer )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

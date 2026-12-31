@@ -1,12 +1,12 @@
 summary = """
 Beta lead fluoride (fluorite structure), stable from 583K to the melting point at 1103K and metastable below, where it persists once formed. Above about 700K the fluoride ions become mobile (superionic phase), which the phonon spectra do not describe. The lattice parameter is that of synthetic beta-PbF2 (Achary and Tyagi 2005, a=5.9397Aa). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
 
-Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K, and the entropy implies phonon energies 3.3% below those of the curves, as the phonons soften with thermal expansion. The later phonondb calculation, made at a lattice parameter 0.8% below the measured one, gives 4.5%. No measured total cross sections of PbF2 were found.
+Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K, and the entropy implies phonon energies 3.3% below those of the curves, as the phonons soften with thermal expansion. The later phonondb calculation, made at a lattice parameter 0.8% below the measured one, gives 4.5%. The neutron msd of Dickens et al. (1982) are 12 to 18% above the harmonic ones at 298K and 30 to 39% at 473K. No measured total cross sections of PbF2 were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of PbF2-beta_sg225_BetaLeadFlouride.ncmat against the heat capacity and
-# entropy of NIST-JANAF.
+# entropy of NIST-JANAF and the displacements of Dickens et al. 1982.
 
 [[datafile]]
 file = "PbF2-beta_sg225_BetaLeadFlouride_phonondb.ncmat"
@@ -39,6 +39,30 @@ xmax = 600
 literature = "janaf_f092_pbf2_entropy"
 divide_by = 3
 gamma = [0, 0]
+
+[[plot]]
+kind = "msd"
+title = "displacements of Pb"
+cfg = [""]
+comment = "Mean squared displacement B/(8 pi^2) of Pb from single crystal neutron diffraction, Dickens et al. 1982 (Table 3), at the temperatures fitted without disorder of F (model I), with corrections for extinction (large) and TDS: 0.0125(4) Aa^2 at 298 K, 0.0248(6) Aa^2 at 473 K. PbF2-beta_sg225_BetaLeadFlouride.ncmat gives 0.0110 (-12%), 0.0174 (-30%), the phonon spectra of phonondb 0.0107 (-15%),  0.0169 (-32%). The measured rise from 298 to 473 K is about twice the harmonic one: strong anharmonicity on the way to the superionic transition (711 K), where F leaves its sites, which a harmonic phonon spectrum does not describe."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "dickens1982_pbf2_pb"
+element = "Pb"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Mean squared displacement B/(8 pi^2) of F from single crystal neutron diffraction, Dickens et al. 1982 (Table 3), at the temperatures fitted without disorder of F (model I), with corrections for extinction (large) and TDS: 0.0208(5) Aa^2 at 298 K, 0.0428(10) Aa^2 at 473 K. PbF2-beta_sg225_BetaLeadFlouride.ncmat gives 0.0169 (-19%), 0.0262 (-39%), the phonon spectra of phonondb 0.0174 (-16%),  0.0269 (-37%). The measured rise from 298 to 473 K is about twice the harmonic one: strong anharmonicity on the way to the superionic transition (711 K), where F leaves its sites, which a harmonic phonon spectrum does not describe."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "dickens1982_pbf2_f"
+element = "F"
 
 [[plot]]
 kind = "vdos"

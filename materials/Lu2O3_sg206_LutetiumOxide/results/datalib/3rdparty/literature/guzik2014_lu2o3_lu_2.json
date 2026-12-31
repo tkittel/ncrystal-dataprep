@@ -1,0 +1,20 @@
+{
+ "id": "guzik2014_lu2o3_lu_2",
+ "reference": {
+  "authors": ["M.Guzik", "J.Pejchal", "A.Yoshikawa", "A.Ito", "T.Goto", "M.Siczek", "T.Lis", "G.Boulon"],
+  "title": "Structural investigations of Lu2O3 as single crystal and polycrystalline transparent ceramic",
+  "publication": "Crystal Growth & Design 14 (2014) 3327",
+  "year": 2014,
+  "doi": "10.1021/cg500225v"
+ },
+ "origin": "Equivalent isotropic displacement Ueq of Lu in Lu2O3 (8b and 24d sites weighted 1:3), from single crystal X-ray refinements at 298(2) K (Mo K-alpha, absorption coefficient about 70/mm), Table 2 of the publication. Crystal 2 of the publication (laser heated pedestal growth fibre, colourless, a = 10.403(2) Aa, R1 = 0.035).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "msd_AA2": [0.00403],
+   "msd_err_AA2": [2e-05]
+  }
+ ]
+}

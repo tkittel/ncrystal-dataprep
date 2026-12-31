@@ -1,0 +1,14 @@
+# M. Guzik et al., Cryst. Growth Des. 14 (2014) 3327, Table 2 (p. 3332):
+# atomic parameters of two Lu2O3 single crystals, single crystal X-ray at
+# 298(2) K, Mo K-alpha, Ia-3 (Table 1: crystal 1 grown by micro-pulling-
+# down, yellow, a = 10.364(2) Aa, R1 0.0420, mu = 70.28/mm, crystal 2 a
+# laser heated pedestal growth fibre, colourless, a = 10.403(2) Aa, R1
+# 0.0350, mu = 69.49/mm). Ueq in Aa^2 (unit not printed). Errors in units
+# of the last digits, as printed.
+crystal,atom,Wyckoff,x,x err,y,y err,z,z err,Ueq,Ueq err,unsure
+1,Lu1,8b,0.25,,0.25,,0.25,,0.00524,5,0
+1,Lu2,24d,0.46682,2,0,,0.25,,0.00462,3,0
+1,O,48e,0.3917,2,0.1532,2,0.3799,2,0.0064,3,0
+2,Lu1,8b,0.25,,0.25,,0.25,,0.00429,3,0
+2,Lu2,24d,0.46683,2,0,,0.25,,0.00394,3,0
+2,O,48e,0.39134,18,0.15256,19,0.38008,17,0.0060,2,0

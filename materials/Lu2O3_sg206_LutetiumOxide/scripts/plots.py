@@ -27,9 +27,10 @@
 # and of the Materials Project), msd, heat capacity and entropy against
 # measurements, total cross sections of the old and new file, and measured
 # total cross sections of Lu against the 1/v absorption. Also a check of the
-# uij orientation with independent structure factors, and the files for
-# ncrystal-datalib: validation plots, the heat capacity and entropy of
-# Justice et al. 1969 and the phonondb variant.
+# uij orientation with independent structure factors, the refined positions
+# and Ueq of Guzik et al. 2014, and the files for ncrystal-datalib:
+# validation plots, the heat capacity and entropy of Justice et al. 1969,
+# the Ueq of Guzik et al. 2014 and the phonondb variant.
 
 import json
 
@@ -82,6 +83,70 @@ justice_cp = [ ( justice_T, justice_lu_cp, compare.measured(
 justice_s = ( justice_T, justice_lu_s, compare.measured(
     'S, Justice et al. 1969 (Table II)' ) )
 
+
+def rows( name ):
+    # Rows of a CSV file of input/ (comment lines skipped) as dicts.
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    return [ dict( zip( keys, ln.split( ',' ), strict = True ) )
+             for ln in lines[1:] ]
+
+def guzik():
+    # Table 2 of Guzik et al. 2014 (298 K): {crystal: {element: (Ueq, esd)}}
+    # with Lu weighted 1:3 over the 8b and 24d sites, and {crystal: (x of
+    # Lu2 in the setting of the file, (x, y, z) of O)}.
+    ueq, pos = {}, {}
+    for r in rows( 'guzik2014_table2.csv' ):
+        v = float( r['Ueq'] )
+        e = int( r['Ueq err'] ) * 10.0 ** -( len( r['Ueq'].split( '.' )[1] ) )
+        u = ueq.setdefault( r['crystal'], {} )
+        w = { 'Lu1' : 0.25, 'Lu2' : 0.75, 'O' : 1.0 }[r['atom']]
+        e0 = u.get( r['atom'][:2], ( 0.0, 0.0 ) )
+        u[r['atom'][:2]] = ( e0[0] + w * v, ( e0[1]**2 + ( w * e )**2 )**0.5 )
+        if r['atom'] == 'Lu2':
+            pos.setdefault( r['crystal'], [ None, None ] )[0] = (
+                float( r['x'] ) + 0.5 )
+        if r['atom'] == 'O':
+            pos[r['crystal']][1] = tuple( float( r[k] ) for k in 'xyz' )
+    return ueq, pos
+
+def print_guzik():
+    # Refined positions of Guzik et al. at the cell of the file: Lu-O
+    # distances and Bragg cross sections against the DFT positions of the
+    # file. Ueq at 298 K against the msd of the candidates.
+    ueq, pos = guzik()
+    ref = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
+                   ';comp=bragg' )
+    wl = np.linspace( 0.8, 7, 2000 )
+    xr = ref.scatter.xsect( wl = wl )
+    sel = xr > 0.05 * xr.max()
+    text = ( matutils.subdir( 'results' ) / fn ).read_text()
+    old = ( f'{el} .9667 0 1/4 ', 'O .3916 .1524 .3798 ' )
+    assert all( t in text for t in old )
+    for cr, ( xl, xo ) in pos.items():
+        # (the uij of the file kept)
+        t = text.replace( old[0], f'{el} {xl:.5f} 0 1/4 ' ).replace(
+            old[1], 'O ' + ' '.join( f'{v:g}' for v in xo ) + ' ' )
+        m = NC.directLoad( t, 'temp=293.15K;comp=bragg' )
+        d = distances( m.info )
+        dx = m.scatter.xsect( wl = wl )[sel] / xr[sel] - 1
+        print( f'Guzik et al. 2014, positions of crystal {cr} at a=10.393:'
+               f' {el}(8b)-O {d["8b"].mean():.4f}, {el}(24d)-O '
+               + '/'.join( f'{v:.4f}' for v in sorted( set(
+                   np.round( d['24d'], 4 ) ) ) )
+               + f' Aa, Bragg cross sections against the file: mean'
+               f' {100 * np.mean( np.abs( dx ) ):.2f}%, largest'
+               f' {100 * np.max( np.abs( dx ) ):.2f}%' )
+    for lbl, f in dyn():
+        m = review.msd_at( f, 298 )
+        print( f'{lbl}: msd at 298 K ' + ', '.join(
+            f'{e} {m[e]:.5f} (' + ', '.join(
+                f'crystal {cr} {spct( m[e] / u[e][0] - 1 )}'
+                for cr, u in ueq.items() ) + ')' for e in ( el, 'O' ) ) )
+    for cr, u in ueq.items():
+        print( f'Guzik et al. 2014, crystal {cr}: Ueq ' + ', '.join(
+            f'{e} {v:.5f}({1e5 * ve:.0f})' for e, ( v, ve ) in u.items() ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -275,9 +340,13 @@ def plot_vdos( plt ):
     plots.save( fig, 'vdos.svg' )
 
 def plot_msd():
-    # msd of the VDOS candidates (no measured displacements known).
+    # msd of the VDOS candidates against the X-ray Ueq of Guzik et al. 2014.
     ph = phonondb()['elements']
-    review.plot_msd( dyn(), ( el, 'O' ), [], [ ( 'phonondb (phonopy)', 293, {
+    ueq = guzik()[0]
+    meas = [ ( compare.measured( f'Guzik et al. 2014, crystal {cr} (X-ray)' ),
+               298, { e : v[0] for e, v in u.items() } )
+             for cr, u in ueq.items() ]
+    review.plot_msd( dyn(), ( el, 'O' ), meas, [ ( 'phonondb (phonopy)', 293, {
         e : v['msd'] for e, v in ph.items() } ) ], tmax = 800 )
 
 def thermo( f, T ):
@@ -402,6 +471,13 @@ justice_ref = { 'authors' : [ 'B.H.Justice', 'E.F.Westrum', 'E.Chang',
                 'publication' : 'The Journal of Physical Chemistry 73 (1969)'
                 ' 333', 'year' : 1969, 'doi' : '10.1021/j100722a010' }
 
+guzik_ref = { 'authors' : [ 'M.Guzik', 'J.Pejchal', 'A.Yoshikawa', 'A.Ito',
+                            'T.Goto', 'M.Siczek', 'T.Lis', 'G.Boulon' ],
+              'title' : 'Structural investigations of Lu2O3 as single crystal'
+              ' and polycrystalline transparent ceramic',
+              'publication' : 'Crystal Growth & Design 14 (2014) 3327',
+              'year' : 2014, 'doi' : '10.1021/cg500225v' }
+
 def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
@@ -470,6 +546,26 @@ def validation():
         f' {implied( s[1][j], s0[j] )} them at 100 K.' )
     k = T.index( 20 )
     msd_f, msd_pd = ( review.msd_at( f, 293 ) for _, f in dyn() )
+    ueq = guzik()[0]
+    m298 = [ review.msd_at( f, 298 ) for _, f in dyn() ]
+    def msd_comment( e ):
+        u2, u1 = ueq['2'][e][0], ueq['1'][e][0]
+        w = ' (8b and 24d weighted 1:3)' if e == el else ''
+        return (
+            f'Equivalent isotropic displacements of {e}{w} from the single'
+            ' crystal X-ray refinements of two crystals by Guzik et al.'
+            ' 2014 (Table 2, 298 K, Mo K-alpha, absorption coefficient about'
+            ' 70/mm). Crystal 2 (laser heated pedestal growth, colourless,'
+            f' R1 0.035): {u2:.5f} Aa^2, crystal 1 (micro-pulling-down,'
+            ' yellow, oxygen vacancies according to the authors, R1 0.042):'
+            f' {u1:.5f} Aa^2. At 298 K the msd of {fn} is'
+            f' {spct( m298[0][e] / u2 - 1 )} and'
+            f' {spct( m298[0][e] / u1 - 1 )} from them, that of phonondb'
+            f' {spct( m298[1][e] / u2 - 1 )} and'
+            f' {spct( m298[1][e] / u1 - 1 )}. X-ray Ueq include static'
+            ' displacements and depend on the absorption correction, which'
+            ' is large here: the two crystals differ by'
+            f' {pct( u1 / u2 - 1 )}.' )
     reason = (
         'VDOS from the later version of the PBEsol phonon calculation of'
         f' phonondb (mp-{mpid}, no Born charges) from which the curves of'
@@ -479,14 +575,14 @@ def validation():
         f' the measured one ({fn}: {pct( s[0][i] / s0[i] - 1 )}). Its mean'
         f' squared displacements at 293 K are {msd_pd[el]:.5f} ({el}) and'
         f' {msd_pd["O"]:.5f} Aa^2 (O), against {msd_f[el]:.5f} and'
-        f' {msd_f["O"]:.5f} Aa^2 of {fn}. No measured displacements of'
-        f' {formula} are among the data used.' )
+        f' {msd_f["O"]:.5f} Aa^2 of {fn}. Both are below the X-ray Ueq of'
+        ' Guzik et al. 2014 at 298 K, phonondb more so.' )
     no_vdos = ( f'No measured phonon spectrum of {formula} is among the data'
                 ' used.' )
     lo = formula.lower()
     return f'''\
 # Validation of {fn} against the heat capacity and
-# entropy of Justice et al. 1969.
+# entropy of Justice et al. 1969 and the Ueq of Guzik et al. 2014.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -525,6 +621,40 @@ kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
 no_data_reason = {q( no_vdos )}
+
+[[plot]]
+kind = "msd"
+title = "displacements of Lu"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "guzik2014_{lo}_lu_2"
+element = "Lu"
+
+[[plot.data]]
+literature = "guzik2014_{lo}_lu_1"
+element = "Lu"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of O"
+cfg = [""]
+comment = {q( msd_comment( 'O' ) )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "guzik2014_{lo}_o_2"
+element = "O"
+
+[[plot.data]]
+literature = "guzik2014_{lo}_o_1"
+element = "O"
+extra = true
 '''
 
 def datalib():
@@ -547,6 +677,25 @@ def datalib():
             quantity, [ { 'temperatures_K' : list( justice_T[1:] ),
                           f'{key}_J_per_K_mol' : [ float( f'{CAL * c:.4g}' )
                                                    for c in values[1:] ] } ] )
+    sample = {
+        '1' : ' Crystal 1 of the publication (grown by micro-pulling-down,'
+              ' yellow, a = 10.364(2) Aa, oxygen vacancies according to the'
+              ' authors, R1 = 0.042).',
+        '2' : ' Crystal 2 of the publication (laser heated pedestal growth'
+              ' fibre, colourless, a = 10.403(2) Aa, R1 = 0.035).' }
+    for cr, u in guzik()[0].items():
+        for e, ( v, ve ) in u.items():
+            how = ( ' 8b and 24d sites weighted 1:3' if e == el else
+                    ' 48e site' )
+            compare.export_literature(
+                f'guzik2014_{formula.lower()}_{e.lower()}_{cr}', guzik_ref,
+                f'Equivalent isotropic displacement Ueq of {e} in'
+                f' {formula} ({how.strip()}), from single crystal X-ray'
+                ' refinements at 298(2) K (Mo K-alpha, absorption coefficient'
+                ' about 70/mm), Table 2 of the publication.' + sample[cr],
+                'msd', [ { 'temperatures_K' : [ 298.0 ],
+                           'msd_AA2' : [ round( v, 5 ) ],
+                           'msd_err_AA2' : [ round( ve, 5 ) ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -577,6 +726,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_msd()
+    print_guzik()
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )

@@ -1,0 +1,20 @@
+{
+ "id": "dickens1982_pbf2_f",
+ "reference": {
+  "authors": ["M.H.Dickens", "W.Hayes", "M.T.Hutchings", "C.Smith"],
+  "title": "Investigation of anion disorder in PbF2 at high temperatures by neutron diffraction",
+  "publication": "Journal of Physics C: Solid State Physics 15 (1982) 4043-4060",
+  "year": 1982,
+  "doi": "10.1088/0022-3719/15/19/006"
+ },
+ "origin": "Mean squared displacement B/(8 pi^2) of F in beta-PbF2 from single crystal neutron diffraction (Czochralski grown crystal, Harwell Mk VI and ILL D8), with corrections for extinction and thermal diffuse scattering, Table 3 of the publication, at the temperatures fitted with model I (no disorder of F, an anharmonic term of F): 298 K and 473 K. At higher temperatures the models include F displaced to interstitial sites.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [298.0, 473.0],
+   "msd_AA2": [0.02077, 0.04281],
+   "msd_err_AA2": [0.00051, 0.00101]
+  }
+ ]
+}

@@ -124,14 +124,24 @@ and 5.19 eV with free Mg plus 2 F.
   83.0, C33 192.2, C44 39.5, C66 80.7 GPa), in
   `input/rimai1977_abstract.csv`. Sound velocities from them with the
   density of the file.
-- M. Steiner et al. 1994: Lamb-Moessbauer factor of the 93.31 keV
-  resonance of 67Zn in ZnF2 single crystals between 1.1 and 4.2 K, as
-  given in the abstract: 2.4(1)%, 2.3(2)% and 1.4(2)% along the principal
-  axes of the electric field gradient (`input/steiner1994_abstract.csv`).
-  With <x^2> = -ln(f)/k^2 (k = 47.29 1/Aa) these give 0.00167, 0.00169 and
-  0.00191 Aa^2, a mean (Ueq of Zn) of 0.00175(3) Aa^2. The paper itself
-  (frame of the axes, the shell model fitted to the data, the second order
-  Doppler shift) could not be read (`open.json`).
+- M. Steiner et al., Phys. Rev. B 50 (1994) 13355 (read): 67Zn Moessbauer
+  spectroscopy (93.31 keV) of ZnF2 single crystals, Table III transcribed
+  (`input/steiner1994_table3.csv`). Lamb-Moessbauer factors at 4.2 K
+  along the principal axes of the electric field gradient at Zn,
+  2.4(1)% along c (x), 2.3(2)% and 1.4(2)% in the ab plane (y, z: which
+  of [110] and [1-10] each is is not fixed by the data), statistical
+  errors only. With <x^2> = -ln(f)/k^2 (k = 47.29 1/Aa) these give
+  0.00167 Aa^2 along c and 0.00169 and 0.00191 Aa^2 in the plane, a mean
+  (Ueq of Zn) of 0.00175(3) Aa^2. The abstract gives the same values for
+  1.1 to 4.2 K: they are those of 4.2 K. The table also gives
+  the Lamb-Moessbauer factor of a powder (their earlier work, 1.23(7)% at
+  4.2 K, lower than the single crystals, which they ascribe to defects)
+  and the centre shift relative to 4.2 K, both at 4.2 to 55.3 K, and the
+  values of the shell model of Benoit and Giordano 1988 (f along the
+  three axes 2.98, 1.74 and 1.03%, mean msd 0.00181 Aa^2, more
+  anisotropic than measured). The parameters of that model are not
+  given. Radiation damage, which lowers f, was avoided by reducing the
+  dose until no effect was seen (p. 13359).
 - T. Chatterji, M. Zbiri and T. C. Hansen 2011 (arXiv 1104.3529): neutron
   powder diffraction from 1.8 to 320 K, negative thermal expansion below
   75 K, lattice parameters and expansion coefficients only in figures (not
@@ -143,8 +153,8 @@ and 5.19 eV with free Mg plus 2 F.
 - Searched (OpenAlex, Crossref) without finding open access tables:
   inelastic neutron spectra or measured dispersion of ZnF2 (none found at
   all), infrared spectra (Balkanski et al. 1966, Giordano and Benoit
-  1988), lattice dynamics models (Benoit and Giordano 1988, Steiner et al.
-  1994), Raman frequencies against temperature (Giordano and Sauvajol
+  1988), lattice dynamics models (Benoit and Giordano 1988), Raman
+  frequencies against temperature (Giordano and Sauvajol
   1988), the elastic constants below room temperature (Rimai 1977). Iishi
   1969 (Mineral. J. 6, 77, open access) has a zone centre force field
   only.
@@ -272,6 +282,32 @@ Cv excess peaks near 16 K), and so do the TA sound velocities of phonondb
 
 ![msd](results/plots/msd.svg)
 
+The 67Zn Moessbauer data of Steiner et al. also test the low energy Zn
+modes through their change with temperature, relative to 4.2 K: the rise
+of the msd of Zn from the Lamb-Moessbauer factor of the powder, and the
+second order Doppler shift (-<v^2>/(2c), from the kinetic energy of Zn
+in the partial VDOS), to which the authors ascribe the measured change
+of the centre shift. Candidates in the order NCrystal 4.4.6 / phonondb /
+scaled (proposed) / Materials Project:
+
+| T | msd rise, measured [1e-6 Aa^2] | candidates | -Sc, measured [um/s] | candidates |
+| --- | --- | --- | --- | --- |
+| 30.1 K | 84(43) | 132 / 125 / 99 / 103 | 0.72(21) | 0.51 / 0.48 / 0.39 / 0.44 |
+| 40.4 K | 221(44) | 252 / 238 / 190 / 202 | 1.63(21) | 1.44 / 1.37 / 1.16 / 1.29 |
+| 55.3 K | 440(46) | 480 / 454 / 366 / 395 | 3.86(22) | 3.78 / 3.63 / 3.19 / 3.50 |
+
+Both point to softer Zn modes than the scaled curves: at 55.3 K the
+scaled curves are 1.6 standard errors below the msd rise and 3.0 below
+the shift, phonondb +0.3 and -1.0, NCrystal 4.4.6 +0.9 and -0.4. The
+authors find the change of the centre shift fully accounted for by the
+second order Doppler shift of their shell model (3.71 um/s at 55.3 K),
+with no sign of a temperature dependent isomer shift (p. 13359). But the
+msd rise comes from a powder whose Lamb-Moessbauer factor is 40% below
+that of the single crystals (defects, according to the authors), and
+the errors are statistical only. So these relative data weigh less than the calorimetry (0.2% from 40 to 200 K), which no
+harmonic Cv may exceed. They are on the side of the X-ray Ueq at 293 K,
+against the heat capacity.
+
 ### Scaled phonondb curves
 
 The phonon energies E of the phonondb curves are mapped to f(E) =
@@ -306,11 +342,13 @@ The measurements disagree with each other within a harmonic picture:
 - For stiffer curves: the heat capacity (0.2% accurate from 40 to 200 K,
   with Cv of the file and of phonondb above Cp by 2 to 30% below 150 K,
   which no harmonic model may do), the entropy at 298.16 K, the Raman
-  frequencies, the TA sound velocities and the Zn displacement at 1 to 4
-  K from 67Zn Moessbauer spectroscopy (abstract values).
+  frequencies, the TA sound velocities and the Zn displacement at 4.2 K
+  from 67Zn Moessbauer spectroscopy (absolute, single crystals).
 - For softer curves: the X-ray Ueq of O'Toole and Streltsov at 293 K, 22%
   (Zn) and 12% (F) above the msd of the scaled curves, and 11% (Zn) above
-  even phonondb. The entropy at 298.16 K, which measures the phonon
+  even phonondb, and the rise of the msd of Zn and the second order
+  Doppler shift from 4.2 to 55.3 K (67Zn Moessbauer, relative values, see
+  above). The entropy at 298.16 K, which measures the phonon
   energies at room temperature, allows only 0.8% of softening against
   the scaled curves (about 1.7% in msd). Either the room temperature
   X-ray Ueq is too high (one measurement, the older one of Baur and Khan
@@ -344,8 +382,9 @@ on the page (they are in the plots of this README).
 - Heat capacity: Stout and Catalano, Table I, 11 to 299 K (all measured
   points).
 - Entropy: Stout and Catalano, Table II, 15 to 300 K.
-- msd of Zn: O'Toole and Streltsov (293 K) and Steiner et al. (1.1 to
-  4.2 K, taken as 4.2 K). Baur and Khan left out (U33 not refined).
+- msd of Zn: O'Toole and Streltsov (293 K) and Steiner et al. (4.2 K).
+  The relative Moessbauer data from 4.2 to 55.3 K are only in this README
+  (no plot kind for them). Baur and Khan left out (U33 not refined).
 - msd of F: O'Toole and Streltsov (293 K).
 - uij of Zn and of F: U11 (= U22), U33 and U12 of O'Toole and Streltsov
   at 293 K, and U11 and U12 of Baur and Khan (extra, U33 not refined).
@@ -372,9 +411,11 @@ at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
 - The VDOS: keep the curves of the file, take phonondb or the Materials
   Project, or take the scaled phonondb (proposed). See `open.json`.
 - The uij: measured shapes (proposed) or those of phonondb.
-- Papers: Steiner et al. 1994 and Benoit and Giordano 1988 (published
-  lattice dynamics models of ZnF2, which may beat the scaled curves),
-  requested in `open.json`.
+- Papers: Benoit and Giordano 1988 (the shell model of ZnF2, which may
+  beat the scaled curves), requested in `open.json`. Steiner et al. 1994
+  (read) give its Lamb-Moessbauer factors but not its parameters.
+- The relative Moessbauer data from 4.2 to 55.3 K favour softer Zn modes
+  than the heat capacity allows.
 - The header problems listed in the Summary, if nothing else changes.
 - Renaming the file to ZnF2_sg136_ZincFluoride.ncmat (FILE_NAMES.md).
 
@@ -391,8 +432,10 @@ at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
   https://doi.org/10.1103/PhysRev.154.522
 - D. S. Rimai, Phys. Rev. B 16 (1977) 4069,
   https://doi.org/10.1103/PhysRevB.16.4069 (abstract only).
-- M. Steiner, W. Potzel, M. Koefferlein et al., Phys. Rev. B 50 (1994)
-  13355, https://doi.org/10.1103/PhysRevB.50.13355 (abstract only).
+- M. Steiner, W. Potzel, M. Koefferlein, H. Karzel, W. Schiessl, G. M.
+  Kalvius, D. W. Mitchell, N. Sahoo, H. H. Klauss, T. P. Das, R. S.
+  Feigelson and G. Schmidt, Phys. Rev. B 50 (1994) 13355,
+  https://doi.org/10.1103/PhysRevB.50.13355
 - C. Benoit and J. Giordano, J. Phys. C 21 (1988) 5209,
   https://doi.org/10.1088/0022-3719/21/29/016 (not read).
 - T. Chatterji, M. Zbiri and T. C. Hansen, Appl. Phys. Lett. 98 (2011)

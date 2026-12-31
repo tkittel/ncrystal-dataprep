@@ -98,10 +98,15 @@ def johnston_s298_printed():
 
 def hull_elastic():
     # {T (K): (a0 (Aa), rho (g/cm3) of 7Li2O, C11, C12, C44 (GPa))} of Table
-    # 3 of Hull et al. (1988), errors dropped.
+    # 3 of Hull et al. (1988), errors dropped. rho from a0, as the printed
+    # density at 293 K (2.046) does not follow from a0 (2.041), while the
+    # other rows agree with it within 0.001.
     def v( s ):
         return float( s.partition( '(' )[0] )
-    return { v( x['T_K'] ) : ( 10 * v( x['a0_nm'] ), v( x['rho_g_cm3'] ),
+    def rho( a0 ):
+        return 4 * ( 2 * 7.016 + 15.999 ) / ( 6.02214076e23
+                                              * ( 1e-7 * a0 )**3 )
+    return { v( x['T_K'] ) : ( 10 * v( x['a0_nm'] ), rho( v( x['a0_nm'] ) ),
                                v( x['C11_GPa'] ), v( x['C12_GPa'] ),
                                v( x['C44_GPa'] ) )
              for x in rows( 'hull1988_table3.csv' ) }

@@ -4,7 +4,10 @@
 # (inelastic neutron scattering), T (K), lattice parameter a0 (nm), density
 # rho (g/cm3, of 7Li2O), C11, C12, C44 (GPa), anisotropy A, number of data
 # points Nd and chi2, errors in the last digits in brackets as printed.
-# A = 2 C44/(C11-C12) (as in the caption of the table).
+# A = 2 C44/(C11-C12) (as in the caption of the table). The density at
+# 293 K, 2.046, does not follow from a0 = 0.4606 nm (2.041 for 7Li2O), while
+# the other rows agree with their a0 within 0.001: produce.py takes the
+# densities from a0.
 T_K,a0_nm,rho_g_cm3,C11_GPa,C12_GPa,C44_GPa,A,Nd,chi2
 293(5),0.4606(3),2.046(1),202.0(55),21.5(66),58.7(8),0.65(5),36,0.28
 523(5),0.4641(2),1.996(1),188.0(32),14.0(80),57.5(6),0.66(5),18,0.35

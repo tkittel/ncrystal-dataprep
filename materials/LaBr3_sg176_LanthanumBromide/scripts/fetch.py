@@ -103,16 +103,19 @@ S298_estimated,177.1,,J/(K mol)
 """
 
 asawa = """\
-# C. K. Asawa, Phys. Rev. 173 (1968) 869, values from the abstract: the six
-# Raman active lines of LaBr3 with their C6h assignments. The lines at
-# 137.6 and 139.2 cm-1 are resolved at 77 K but not above 180 K.
-mode,wavenumber_cm-1
-E2g,83
-Ag,116
-E1g,122
-Ag,137.6
-E2g,139.2
-E2g,146
+# C. K. Asawa, Phys. Rev. 173 (1968) 869, Table I (p. 871): the six Raman
+# active lines of LaBr3 at 77 K with their C6h assignments (multiply
+# twinned crystals, 5145 Aa argon laser). The lines at 137.6 and 139.2
+# cm-1 are accurate to about 0.5 cm-1 only (their separation better), and
+# not resolved above 180 K (p. 870). No uncertainty is given for the
+# others.
+energy(cm^-1),representation,unsure
+83,E2g,0
+116,Ag,0
+122,E1g,0
+137.6,Ag,0
+139.2,E2g,0
+146,E2g,0
 """
 
 doty = """\
@@ -160,10 +163,10 @@ def texts( p ):
               ' (2003) 147', '10.1016/S0168-1273(02)33003-4',
               'https://doi.org/10.1016/S0168-1273(02)33003-4',
               'two single values, from Tables A.3 and 6' ),
-            ( 'asawa1968_abstract.csv', asawa, 'C. K. Asawa, Phys. Rev. 173'
+            ( 'asawa1968_table1.csv', asawa, 'C. K. Asawa, Phys. Rev. 173'
               ' (1968) 869', '10.1103/PhysRev.173.869',
               'https://doi.org/10.1103/PhysRev.173.869',
-              'values from the abstract' ),
+              'values transcribed from the table' ),
             ( 'doty2007_text.csv', doty, 'F. P. Doty, D. McGregor, M.'
               ' Harrison, K. Findley and R. Polichar, Structure and properties'
               ' of lanthanide halides, SAND2007-5388C (2007)', None,

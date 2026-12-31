@@ -129,11 +129,15 @@ them.
   J/(K mol), an estimate from EuBr3 and trends along the series, as no
   low temperature calorimetry of LaBr3 exists (Table 6). In
   `input/konings2003_text.csv`.
-- C. K. Asawa 1968 (Phys. Rev. 173, 869, doi 10.1103/PhysRev.173.869, not
-  open access, values from the abstract): the six Raman active modes,
-  83 (E2g), 116 (Ag), 122 (E1g), 137.6 (Ag), 139.2 (E2g) and 146 cm-1
-  (E2g). The lines at 137.6 and 139.2 cm-1 are resolved at 77 K but not
-  above 180 K. In `input/asawa1968_abstract.csv`.
+- C. K. Asawa 1968 (Phys. Rev. 173, 869, doi 10.1103/PhysRev.173.869,
+  read): Raman spectra of multiply twinned crystals from 15 to 180 K,
+  Table I transcribed (`input/asawa1968_table1.csv`): the six Raman active
+  modes at 77 K, 83 (E2g), 116 (Ag), 122 (E1g), 137.6 (Ag), 139.2 (E2g)
+  and 146 cm-1 (E2g), the values of the abstract. The lines at 137.6 and
+  139.2 cm-1 are accurate to about 0.5 cm-1 (p. 870) and not resolved
+  above 180 K. No uncertainty is given for the other lines, and no
+  temperature dependence is tabulated (spectra at 45 and 180 K in a
+  figure only).
 - F. P. Doty et al. 2007 (Sandia report SAND2007-5388C, OSTI 1147280,
   slides): measured linear thermal expansion of LaBr3 single crystals,
   28.1(1)e-6/K along a and 7.5(6)e-6/K along c. In
@@ -267,9 +271,9 @@ representation (phonopy's labels):
 | mean | | -7.0% | -7.7% | -6.9% |
 
 The NCrystal 4.4.6 column is phonondb lowered by the 0.81 cm-1 of its
-shift. All calculations are about 7% soft at the zone centre, although the
-measurement temperature is not given in the abstract (77 K or above, so
-the frequencies would rise further on cooling). PBEsol puts the cell
+shift. All calculations are about 7% soft at the zone centre against the
+frequencies measured at 77 K (Table I of Asawa 1968), far more than the
+0.5 cm-1 (0.4%) accuracy stated for the closest pair. PBEsol puts the cell
 volume 2.6% below the measured one. The Born charges do not change the g
 modes.
 
@@ -353,8 +357,6 @@ with the Materials Project curves as an extra data file:
   1989 differ by a factor of about 3 and disagree with the calculations
   in the shape (c above the mean). A neutron refinement, with little
   absorption, would settle both. None was found.
-- The Raman paper of Asawa 1968 is read from its abstract only (`open.json`,
-  papers_wanted): the temperature of the quoted frequencies is not known.
 - Heat capacity below room temperature, a phonon spectrum or elastic
   constants of LaBr3 would test the low-energy part of the curves, where
   the candidates differ by up to 8% at 10 K. None was found.

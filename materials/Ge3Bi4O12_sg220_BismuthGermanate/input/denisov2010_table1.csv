@@ -1,0 +1,15 @@
+# V. M. Denisov et al., Fiz. Tverd. Tela 52 (2010) 1274, unnumbered table
+# of thermodynamic functions (p. 1274): Cp (Eq. 1) and Cv in J/(K mol
+# Bi4Ge3O12), H(T)-H(298) in J/mol. Cv is computed by the authors from Cp
+# with a Grueneisen constant of 1.18 and the expansion. '-' as printed.
+# Cv at 500K (424.25) is clearly printed but breaks the smooth sequence:
+# probably a misprint for about 434.
+T (K),Cp (J/(mol K)),Cv (J/(mol K)),H_T - H_298 (J/mol),unsure
+298.15,404.31,-,-,0
+400,426.51,422.18,42471.35,0
+500,441.15,424.25,85887.85,1
+600,453.04,445.47,130612.55,0
+700,463.64,454.63,176454.15,0
+800,473.53,463.04,223317.10,0
+900,483.03,471.02,271148.29,0
+1000,492.28,478.72,319915.85,0

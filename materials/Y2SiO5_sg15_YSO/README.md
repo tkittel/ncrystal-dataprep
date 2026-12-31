@@ -95,6 +95,20 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
   against graphite, about 470 to 1170K. The points are only in Fig. 4.
   The fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K), is
   compared. No uncertainties given.
+- H. Cong et al., J. Appl. Cryst. 42 (2009) 284,
+  https://doi.org/10.1107/S0021889809004269 (read, a study of Lu2SiO5):
+  its Table 5 lists Y2SiO5 values compiled from O'Bryan et al. 1988
+  (expansion 1.1, 7.35/7.5 and 9.5e-6/K along [100], [010] and [001]) and
+  Sun et al. 2009 (heat capacity 120 J/(K mol) at room temperature, the
+  value of the fit of Sun et al. at 298 K, 119.7), with the density
+  4.543 g/cm3. Nothing new, not used.
+- F. Davi and D. Rinaldi, IEEE Trans. Nucl. Sci. 59 (2012) 2106,
+  https://doi.org/10.1109/TNS.2012.2185512 (read, a study of LYSO): nine
+  elastic moduli of Y2SiO5 quoted from a handbook (Weber), not measured
+  by them. They look mislabelled: the shear constant C1212 (187 GPa) is
+  above C1111 (65.8 GPa), and the signs of three are left open. A
+  monoclinic crystal has 13 constants, so no sound velocities or Debye
+  temperature follow from them: not used.
 - A. Mirzai, A. Ahadi, S. Melin, P. A. T. Olsson, Mech. Mater. 154,
   103739 (2021): DFT (PBE) cell, 3.3% too large, no positions. Its Table
   2 quotes the cell of O'Bryan et al. 1988 rounded (V=848.65 Aa^3).

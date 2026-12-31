@@ -145,6 +145,28 @@ def popov():
     return ( np.array( [ r[0] for r in rows ] ),
              np.array( [ r[1] for r in rows ] ) )
 
+MOLAR_MASS = 1245.80 # g per mol of Bi4Ge3O12
+
+def junod( T = None ):
+    # Cp (J/(K mol Bi4Ge3O12)) of the cubic fit of Junod and Roulet 1984
+    # (Eq. 1, J/(kg K), valid from 100 to 360 K), at T (default: 100 to 360 K
+    # in steps of 20 K).
+    if T is None:
+        T = np.arange( 100.0, 361.0, 20.0 )
+    a = [ float( r['value'] ) for r in read_csv( 'junod1984_eq1.csv' )
+          if r['quantity'] in ( 'a0', 'a1', 'a2', 'a3' ) ]
+    T = np.asarray( T, dtype = float )
+    return T, sum( c * T**n for n, c in enumerate( a ) ) * MOLAR_MASS / 1e3
+
+def denisov():
+    # Cp and Cv (J/(K mol Bi4Ge3O12)) of the table of Denisov et al. 2010,
+    # 400 to 1000 K (the row at 298.15 K, below the range measured, left
+    # out).
+    rows = [ r for r in read_csv( 'denisov2010_table1.csv' )
+             if r['Cv (J/(mol K))'] != '-' ]
+    return tuple( np.array( [ float( r[k] ) for r in rows ] ) for k in (
+        'T (K)', 'Cp (J/(mol K))', 'Cv (J/(mol K))' ) )
+
 def cv_per_formula( f, T ):
     return natoms * compare.cv_file( f, T )
 
@@ -315,6 +337,13 @@ def plot_cp( plt ):
                      ms = 3, label = lbl, **st )
     axs[0].plot( T, cp, 'ko', ms = 3, label = compare.measured(
         'Cp, Popov et al. 2010' ) )
+    Tj, cj = junod()
+    axs[0].plot( Tj, cj, 'ks', ms = 3, mfc = 'none', label = compare.measured(
+        'Cp, Junod and Roulet 1984 (fit)' ) )
+    for ( _, f ), st in zip( vf, compare.styles( [ lb for lb, _ in vf ] ),
+                               strict = True ):
+        axs[1].plot( Tj, cv_per_formula( f, Tj ) / cj - 1, marker = 's',
+                     mfc = 'none', ms = 3, **{ **st, 'lw' : 0.5 } )
     axs[1].fill_between( T, -0.01, 0.01, color = '0.85', lw = 0,
                          label = 'stated uncertainty of Cp (1%)' )
     axs[1].plot( T, -cp_minus_cv( T ) / cp, 'k:', lw = 1,
@@ -323,9 +352,11 @@ def plot_cp( plt ):
     axs[1].set_ylabel( 'Cv / Cp - 1' )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
     axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].set_xlim( 0, 320 )
+    axs[1].set_xlim( 0, 370 )
     axs[0].legend( frameon = False, fontsize = 7 )
-    axs[1].legend( frameon = False, fontsize = 7 )
+    axs[1].legend( frameon = False, fontsize = 7, title = (
+        'circles: Popov et al. 2010, squares: Junod and Roulet 1984' ),
+                   title_fontsize = 7 )
     plots.save( fig, 'heatcapacity.svg' )
 
 def plot_xs( plt ):
@@ -560,6 +591,42 @@ def summary():
     print( 'Denisov et al. 2010 (fit of DSC from 400 to 1100 K) at 298.15 K:'
            f' {408.79 + 86.20e-3 * 298.15 - 26.77e5 / 298.15**2:.1f}'
            ' J/(K mol)' )
+    Tj, cj = junod( [ 100.0, 150.0, 200.0, 250.0, 300.0 ] )
+    print( 'Junod and Roulet 1984 (fit) over Popov et al. 2010: ' + ', '.join(
+        f'{t:g}K {100 * ( c / cp[list( T ).index( t )] - 1 ):+.1f}%'
+        for t, c in zip( Tj, cj, strict = True ) ) )
+    Tj, cj = junod( np.arange( 100.0, 361.0, 10.0 ) )
+    dj = cp_minus_cv( Tj, 62.5 )
+    Td, cpd, cvd = denisov()
+    for lbl, f in files():
+        r = ( cv_per_formula( f, Tj ) + dj ) / cj - 1
+        print( f'{lbl}: (Cv + Cp-Cv)/Cp - 1 against Junod and Roulet 1984: '
+               + ', '.join( f'{t:g}K {100 * x:+.1f}%' for t, x in zip(
+                   Tj, r, strict = True ) if t in ( 100, 120, 150, 200, 250,
+                                                    300, 360 ) )
+               + f', 100 to 250 K {signed_range( r[Tj <= 250] )}' )
+        Tf = np.linspace( 100, 300, 201 )
+        dSj = np.trapezoid( junod( Tf )[1] / Tf, Tf )
+        dSp = np.trapezoid( np.interp( Tf, T, cp ) / Tf, Tf )
+        dS = ( entropy_per_formula( f, [ 300.0 ] )[0]
+               - entropy_per_formula( f, [ 100.0 ] )[0] )
+        print( f'  S(300K)-S(100K): harmonic {dS:.1f}, Junod and Roulet'
+               f' {dSj:.1f}, Popov et al. {dSp:.1f} J/(K mol)' )
+        cvh = cv_per_formula( f, Td )
+        print( '  Cv against Denisov et al. 2010, Cp: ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip(
+                Td, cvh / cpd - 1, strict = True ) ) + '; their Cv: '
+               + ', '.join( f'{t:g}K {100 * x:+.1f}%' for t, x in zip(
+                   Td, cvh / cvd - 1, strict = True ) ) )
+        # Rise of the total cross section without Bragg scattering at the
+        # wavelength and temperatures of the transmission measurement of
+        # Parshin et al. 2023 (1.67 Aa, 7.3 to 260 K).
+        xs = [ float( compare.total_xs( NC.load(
+            f'{f};temp={t}K;bragg=0' ), np.array( [ 1.67 ] ) )[0] )
+               for t in ( 7.3, 260.0 ) ]
+        print( f'  total without Bragg scattering at 1.67 Aa: {xs[0]:.3f}'
+               f' (7.3 K), {xs[1]:.3f} (260 K), rise {xs[1] - xs[0]:.3f}'
+               f' barn/atom ({natoms * ( xs[1] - xs[0] ):.1f} per Bi4Ge3O12)' )
     # A check, not proposed: phonondb with all energies scaled.
     fp = files()[2][1]
     sel = T <= 150
@@ -678,6 +745,9 @@ def validation():
     ra = cv_per_formula( fa, T[sel] ) / cp[sel] - 1
     Ta = T[sel]
     dcp = cp_minus_cv( [ 300.0 ], 57.0 )[0] / cp[list( T ).index( 300.0 )]
+    Tj, cj = junod( np.arange( 100.0, 301.0, 10.0 ) )
+    rj = cv_per_formula( fp, Tj ) / cj - 1
+    jp = cj / np.interp( Tj, T, cp ) - 1
     ueq = measured_ueq_at( 293.0 )
     mp, ma = msd_at( fp, 293 ), msd_at( fa, 293 )
     sp, sa = slope_ratios( fp ), slope_ratios( fa )
@@ -712,12 +782,19 @@ def validation():
         f' curves as calculated ({fn_phonondb}) are up to'
         f' {100 * max( ra ):.1f}% above the data (at'
         f' {Ta[int( np.argmax( ra ) )]:g}K): their low energy phonons are too'
-        ' soft.' )
+        ' soft. A second calorimetry, on a single crystal from 100 to 360K'
+        ' (Junod and Roulet 1984, shown as values of their fit), is'
+        f' {signed_range( jp )} above Popov et al. from 100 to 300K, beyond'
+        ' the 1% stated by either: the curve is within'
+        f' {signed_range( rj )} of it there. No heat capacity below 56K was'
+        ' found.' )
     plots_text = [ '\n'.join( [
         '[[plot]]', 'kind = "heat_capacity"', 'title = "heat capacity"',
         'cfg = [""]', q( 'comment', cp_comment ), 'xmin = 5', 'xmax = 300',
         '', '[[plot.data]]', 'literature = "popov2010_bgo"',
-        'divide_by = 19', 'gamma = [0, 0]', '' ] ) ]
+        'divide_by = 19', 'gamma = [0, 0]', '', '[[plot.data]]',
+        'literature = "junod1984_bgo"', 'divide_by = 19', 'gamma = [0, 0]',
+        '' ] ) ]
     for el in elements:
         com = msd_comment( el )
         data = [ '[[plot.data]]',
@@ -836,6 +913,25 @@ def datalib():
                              'cp_J_per_K_mol' : cp.tolist(),
                              'cp_err_J_per_K_mol' : [
                                  round( 0.01 * x, 2 ) for x in cp ] } ] )
+    Tj, cj = junod()
+    compare.export_literature(
+        'junod1984_bgo', ref(
+            [ 'A.Junod', 'C.Roulet' ], 'Heat capacity and thermal conductivity'
+            ' of bismuth germanate (Bi4Ge3O12)', 'Journal of Crystal Growth 69'
+            ' (1984) 138-140', 1984, '10.1016/0022-0248(84)90020-4' ),
+        'Heat capacity of a Bi4Ge3O12 single crystal (Harshaw, 2.17 g,'
+        ' aluminised against radiation losses), per mol of Bi4Ge3O12, from'
+        ' adiabatic calorimetry with constant heating power, 100 to 360 K:'
+        ' values of the cubic fit of the publication (Eq. 1, RMS deviation of'
+        ' the points 0.3%, which are in a figure only) at steps of 20 K. The'
+        ' uncertainty is the 1% of their value at room temperature (Table'
+        ' 1). These values are 1.6 to 3.1% above those of Popov et al. 2010.',
+        'heat_capacity', [ { 'temperatures_K' : Tj.tolist(),
+                             'cp_J_per_K_mol' : [ round( float( x ), 1 )
+                                                  for x in cj ],
+                             'cp_err_J_per_K_mol' : [
+                                 round( 0.01 * float( x ), 2 ) for x in cj ]
+                             } ] )
     meas = serebrennikova()
     for el in elements:
         v = meas[el]

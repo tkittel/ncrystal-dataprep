@@ -74,7 +74,10 @@ hull3 = """\
 # (inelastic neutron scattering), T (K), lattice parameter a0 (nm), density
 # rho (g/cm3, of 7Li2O), C11, C12, C44 (GPa), anisotropy A, number of data
 # points Nd and chi2, errors in the last digits in brackets as printed.
-# A = 2 C44/(C11-C12) (as in the caption of the table).
+# A = 2 C44/(C11-C12) (as in the caption of the table). The density at
+# 293 K, 2.046, does not follow from a0 = 0.4606 nm (2.041 for 7Li2O), while
+# the other rows agree with their a0 within 0.001: produce.py takes the
+# densities from a0.
 T_K,a0_nm,rho_g_cm3,C11_GPa,C12_GPa,C44_GPa,A,Nd,chi2
 {rows}"""
 
@@ -182,7 +185,7 @@ FARLEY4 = """\
 1373,IVa,5.1,1,2.74,2,0.04(2)
 1473,IV,5.7,1,3.19,2,0.09(2)
 1473,IVa,5.8,2,3.19,2,0.07(2)
-1603,IV,6.3,2,3.84,2,0.17(3)
+1603,IV,6.3,2,3.84,3,0.17(3)
 1603,VII,5.8,3,3.85,3,0.46(9)
 """
 
@@ -197,6 +200,36 @@ HULL3 = """\
 1473(5),0.4814(3),1.788(2),123.5(32),11.2(82),31.5(11),0.56(8),24,0.25
 1603(8),0.4848(3),1.751(2),104.9(40),4.1(67),30.2(7),0.60(8),15,0.25
 """
+
+FARLEY1 = """\
+293,Hull_1988_/_Farley_1990,4.60,1
+293,this_work,4.610,5
+293,this_work,4.612,5
+523,Hull_1988_/_Farley_1990,4.64,1
+773,Hull_1988_/_Farley_1990,4.69,1
+873,this_work,4.689,5
+873,this_work,4.693,5
+973,Hull_1988_/_Farley_1990,4.71,1
+1123,this_work,4.728,5
+1123,Hull_1988_/_Farley_1990,4.73,1
+1273,this_work,4.764,5
+1273,Hull_1988_/_Farley_1990,4.77,1
+1373,Hull_1988_/_Farley_1990,4.78,1
+1373,this_work,4.782,5
+1473,this_work,4.807,5
+1473,Hull_1988_/_Farley_1990,4.81,1
+1603,this_work,4.837,5
+1603,Hull_1988_/_Farley_1990,4.85,1
+"""
+
+farley1 = """\
+# T. W. D. Farley, W. Hayes, S. Hull, M. T. Hutchings and M. Vrtis, J. Phys.:
+# Condens. Matter 3 (1991) 4761, Table 1 (p. 4763): lattice constant a0 (Aa)
+# of 7Li2O against temperature (K), from the single crystal diffraction
+# of the work (this_work, D15, ILL, 0.854 Aa) and from Hull et al. 1988 and
+# Farley et al. 1990 (as printed), with errors in the last digit.
+T_K,source,a0_AA,a0_err
+{rows}"""
 
 FARLEY88 = """\
 A1,e^2/v,11.97
@@ -231,6 +264,8 @@ def tables( p ):
               jb, tab ),
             ( 'johnston1951_table2.csv', johnston2.format( rows = JOHNSTON2 ),
               jb, tab ),
+            ( 'farley1991_table1.csv', farley1.format( rows = FARLEY1 ), fa,
+              tab ),
             ( 'farley1991_table4.csv', farley4.format( rows = FARLEY4 ), fa,
               tab ),
             ( 'hull1988_table3.csv', hull3.format( rows = HULL3 ), hu, tab ),

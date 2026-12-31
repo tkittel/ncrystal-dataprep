@@ -62,7 +62,7 @@ mean energies Li 57.3 and 58.1 meV, O 46.6 and 47.5 meV): the same force
 constants, processed differently. The difference is below the grid start
 (24.7 meV), where NCrystal extends the curves of the file as E^2: their
 Debye temperature at 0 K is 851 K (from Cv at 2 K), against 969 K for the
-phonopy curves (same method) and 949 K from the elastic constants measured at 293 K.
+phonopy curves (same method) and 950 K from the elastic constants measured at 293 K.
 
 ## Sources
 
@@ -116,7 +116,10 @@ Measurements:
   extinction and thermal diffuse scattering corrections, B of Table 4
   (model Ia: harmonic B with an anharmonic term for Li, no Li off its
   site). The triage took these values for powder data: they are single
-  crystal ones, and the temperature (293 K) is stated.
+  crystal ones, and the temperature (293 K) is stated. Also the lattice
+  constant from 293 to 1603 K (Table 1, transcribed): 4.610(5) and
+  4.612(5) Aa at 293 K. B of O at 1603 K (model IV) is 3.84(3) Aa^2 (the
+  file of this folder had the error as 2 in the last digit, corrected).
 - Elastic constants: Hull et al., J. Nucl. Mater. 160 (1988) 125,
   https://doi.org/10.1016/0022-3115(88)90039-6: slopes of the acoustic
   branches of 7Li2O (inelastic neutron scattering) from 293 to 1603 K, Table
@@ -124,7 +127,15 @@ Measurements:
   expansion at 293 K 2.782e-5 1/K (eq. 5). The densities of Table 3 are
   those of 7Li2O (scaled here to natural Li for sound velocities). Its eq.
   (6) prints the bulk modulus as (C11-C12)/3, a misprint for (C11+2 C12)/3,
-  which is used here.
+  which is used here. The density of Table 3 at 293 K, 2.046(1) g/cm3,
+  does not follow from its a0 = 0.4606(3) nm (2.041 for 7Li2O), while the
+  other eight rows agree with their a0 within 0.001 g/cm3: the densities
+  are taken from a0 (sound velocities at 293 K 0.12% higher than with the
+  printed density). Their fit of the lattice parameter (eq. 4) gives
+  0.4611 nm at 293 K, 0.1% above the a0 of Table 3.
+- Ishii et al., Physica B 213-214 (1995) 436,
+  https://doi.org/10.1016/0921-4526(95)00362-D (read): phonon dispersion
+  of 7Li2O by inelastic neutron scattering, in figures only. Not used.
 - Phonon dispersion and shell model: Farley et al., Solid State Ionics
   28-30 (1988) 189, https://doi.org/10.1016/S0167-2738(88)80031-6: 55
   measured points at 293 K in a figure only, the shell model fitted to them
@@ -241,7 +252,7 @@ Below 60 K all lattice dynamical candidates are 9% to 12% below the
 measured points (and 26% to 60% below them under 25 K). The measured
 points imply much softer acoustic phonons than the elastic constants:
 their T^3 Debye temperatures are 704 K at 17 K, 814 K at 23 K and 888 K at
-30 K, while the elastic constants of Hull et al. at 293 K give 949 K (at
+30 K, while the elastic constants of Hull et al. at 293 K give 950 K (at
 0 K it can only be higher), phonondb 964 K and the Materials Project 956 K
 from their sound velocities (within 2.1% of the measured ones). The
 calorimeter correction, about 90% of the heat below 30 K, and the scatter of
@@ -277,7 +288,12 @@ phonopy on the same force constants gives Li 0.00912 and O 0.00543 Aa^2
 (phonondb) and 0.00922 and 0.00548 (Materials Project) at 293 K. At 873 K
 all harmonic curves are 14% to 27% below the measured values: Li2O expands
 strongly (alpha rises with (T-293)^2) and its Li sublattice is strongly
-anharmonic towards the fast ion phase. The msd of O at 293 K is 8% to 9%
+anharmonic towards the fast ion phase. At the higher temperatures of
+Farley et al. (model II at 1123 K, model IV above, with up to 17% of the
+Li off their sites at 1603 K) the gap grows: the proposed curves are 31%
+(Li) and 25% (O) below the measured msd at 1123 K and 49% and 47% at
+1603 K, NCrystal 4.4.6 25% and 18%, and 45% and 42%. None of the files
+describes Li2O there (see Review). The msd of O at 293 K is 8% to 9%
 above the measured one for all three lattice dynamical candidates,
 including the shell model fitted to the measured dispersion, which points
 to the measurement (or a mode not seen in the fits) rather than to one of
@@ -291,9 +307,9 @@ the calculations. That of the file is 17.5% above.
 
 | | TO | Raman | LO | sound velocities (vs Hull et al., 293 K) |
 | --- | --- | --- | --- | --- |
-| measured [meV] | 52.69 | 64.84 | 91.38 | 5370 to 9961 m/s |
-| phonondb | +7.6% | +3.8% | -3.2% | +0.7% to +1.8% |
-| Materials Project | +6.7% | +5.2% | -3.6% | -0.3% to +2.1% |
+| measured [meV] | 52.69 | 64.84 | 91.38 | 5376 to 9973 m/s |
+| phonondb | +7.6% | +3.8% | -3.2% | +0.6% to +1.6% |
+| Materials Project | +6.7% | +5.2% | -3.6% | -0.4% to +2.0% |
 | shell model | +1.7% | +0.4% | +0.2% | (C11, C12, C44 as fitted) |
 
 phonondb has the zone centre optic modes too stiff (TO +7.6%) at its
@@ -308,7 +324,7 @@ The curves of NCrystal 4.4.6 are wrong by the measurements: their Cv
 exceeds the measured heat capacity by 2.6% to 6% from 52 to 97 K (a lower
 bound of the error), their msd of O is 17.5% (7 sigma) above the measured
 one, and their low energy part is the E^2 extension of a grid starting at
-24.7 meV (Debye temperature 851 K against 949 K from the elastic
+24.7 meV (Debye temperature 851 K against 950 K from the elastic
 constants). Of the other candidates, none agrees with all measurements
 within their uncertainties. phonondb is proposed: same calculation as the
 curves of NCrystal 4.4.6 (processed with phonopy from 2 meV), Born charges
@@ -346,6 +362,9 @@ files: the Materials Project and shell model curves.
   1951) is unreliable there. Another one would test the low energy part of
   the curves.
 - The measured dispersion of Farley et al. 1988 is only in a figure, and
-  so are the INS spectra of Gupta et al. 2019 (open access, not digitised).
+  so are the INS spectra of Gupta et al. 2019 (open access, not digitised)
+  and the dispersion of Ishii et al. 1995 (requested, read: no tables). No
+  tabulated measurement covers the upper optic branches, where the
+  candidates differ most.
 - The shell model uses three parameters with signs other than printed (see
   "Shell model").

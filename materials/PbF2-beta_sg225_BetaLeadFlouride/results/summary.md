@@ -9,5 +9,7 @@ with OCLIMAX from phonondb input files (PBEsol).
 Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K,
 and the entropy implies phonon energies 3.3% below those of the curves, as
 the phonons soften with thermal expansion. The later phonondb calculation,
-made at a lattice parameter 0.8% below the measured one, gives 4.5%. No
-measured total cross sections of PbF2 were found.
+made at a lattice parameter 0.8% below the measured one, gives 4.5%. The
+neutron msd of Dickens et al. (1982) are 12 to 18% above the harmonic ones
+at 298K and 30 to 39% at 473K. No measured total cross sections of PbF2
+were found.

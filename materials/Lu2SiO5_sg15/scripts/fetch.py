@@ -31,7 +31,9 @@
 # with the O subtracted, and from Lu metal at cold neutron energies) to show
 # where the 1/v absorption of NCrystal fails, the heat capacity measured
 # by Cong et al. 2009 (values of the text), and the Young's modulus
-# measured by Tian et al. 2015 (Table 3). NIST-JANAF has no table of
+# measured by Tian et al. 2015 (Table 3). In TABLES: the cell and the
+# thermal expansion of Cong et al. 2009 (for Cp - Cv), and the Young's
+# modulus of LYSO along b of Davi and Rinaldi 2012. NIST-JANAF has no table of
 # Lu2SiO5, EXFOR no measurements of it, and the Materials Project no phonon
 # DOS of mp-16969 (see README.md).
 
@@ -101,6 +103,93 @@ def text_values( p ):
                     'p. 1930' ) ).write_text(
                         json.dumps( tian_density, indent = 1 ) + '\n' )
 
+CONG = ( '10.1107/S0021889809004269',
+         'H. Cong, H. Zhang, J. Wang, W. Yu, J. Fan, X. Cheng, S. Sun, J.'
+         ' Zhang, Q. Lu, C. Jiang and R. I. Boughton, J. Appl. Cryst. 42'
+         ' (2009) 284' )
+DAVI = ( '10.1109/TNS.2012.2185512',
+         'F. Davi and D. Rinaldi, IEEE Trans. Nucl. Sci. 59 (2012) 2106' )
+
+TABLES = {
+    'cong2009_table1.csv' : ( *CONG, '''\
+# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, Table 1 (p. 286), cell
+# part only: single crystal X-ray diffraction of Lu2SiO5 (Czochralski),
+# setting I2/a, 293(2) K, Mo Ka. esd in units of the last digit.
+quantity,value,esd (last digit),unsure
+Mr,458.03,,0
+a (A),10.2550,2,0
+b (A),6.6465,2,0
+c (A),12.3626,4,0
+beta (deg),102.422,1,0
+V (A^3),822.91,4,0
+Z,8,,0
+Dx (Mg m^-3),7.394,,0
+T (K),293,2,0
+''' ),
+    'cong2009_table4.csv' : ( *CONG, '''\
+# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, Table 4 (p. 289):
+# least-squares fits y = A + B T + C T^2 of the thermal expansion of a
+# Lu2SiO5 single crystal (TMA), T in K, 303.15 to 768.15K. dL/L0 rows in
+# units of 1e-5 (the axis of their Fig. 4, not stated in the table), beta
+# in degrees, V in nm^3.
+quantity,A,B,C,R^2,unsure
+dL/L0 (a),-5.6192e1,7.9510e-2,3.2629e-4,0.99957,0
+dL/L0 (b),-9.3138e1,2.3276e-1,2.7765e-4,0.99982,0
+dL/L0 (c),-2.3377e2,7.3675e-1,8.4326e-5,0.99992,0
+dL/L0 (c*),-1.0414e2,2.5777e-1,3.2915e-4,0.99961,0
+beta (deg),1.0208e2,1.2300e-3,-6.2999e-7,0.99412,0
+V (nm^3),8.2082e-1,4.6817e-6,7.7256e-9,0.99992,0
+''' ),
+    'cong2009_eq_fits.csv' : ( *CONG, '''\
+# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, fits and values of the
+# text: Eq. 16, Cp = c0 + c1 T + c2 T^-2 (J/(K mol), DSC 293.15 to
+# 673.15K, p. 291), Eq. 15, density = d0 + d1 T + d2 T^2 (g/cm3, T in K,
+# p. 290), and the mean expansion coefficients, the tensor and its
+# principal values of Eq. 11 (p. 289), printed as 10^6 K^-1 or K^-1 but
+# evidently in 10^-6 K^-1.
+quantity,value,unsure
+Cp c0,1.6039e2,0
+Cp c1,4.938e-2,0
+Cp c2,-3.3145e6,0
+density d0,7.4128,0
+density d1,-4.3519e-5,0
+density d2,-6.7230e-8,0
+mean alpha a (10^-6 K^-1),3.4013,0
+mean alpha b,4.9119,0
+mean alpha c,7.8692,0
+mean alpha c*,5.6857,0
+alpha11,1.2178,0
+alpha22,4.9119,0
+alpha33,7.8692,0
+alpha13,-4.4644,0
+principal I,-1.0235,0
+principal II,4.9119,0
+principal III,10.1105,0
+rotation angle from c (deg),26.66,0
+Cp at 303.15 K (J mol^-1 K^-1),139.54,0
+Cp at 293.15 K (J mol^-1 K^-1),137.46,0
+Cp at 673.15 K (J mol^-1 K^-1),184.87,0
+density fit R^2,0.99993,0
+Cp fit R^2,0.99916,0
+''' ),
+    'davi2012_measured_LYSO.csv' : ( *DAVI, '''\
+# F. Davi and D. Rinaldi, IEEE Trans. Nucl. Sci. 59 (2012) 2106, text
+# (p. 2109): extensional (Young's) modulus of prisms of LYSO
+# (Lu1.8Y0.2SiO5:Ce, 5 x 5 x 100 mm, prism axis along the monoclinic b
+# axis) from 4-point bending, measured in their ref. 1, in N/mm^2 as
+# printed. Temperature and density not stated.
+quantity,value(N/mm^2),uncertainty(N/mm^2),unsure
+Young modulus E,1.81e5,5.95e3,0
+''' ),
+}
+
+def tables( p ):
+    # Tables of publications, transcribed as printed (see the headers).
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'Lu2SiO5_sg15.ncmat' )
@@ -121,6 +210,7 @@ def main():
     fetch.exfor( p, [ '21498012' ], note = ( 'total cross section of Lu '
                                              'at cold neutron energies' ) )
     text_values( p )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':
