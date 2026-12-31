@@ -14,16 +14,16 @@ powder examples), the last alkali metal missing from the library.
   too high and Bragg edges 1.6% too short ((110) at 8.58 Aa). Cs melts
   at 301.6K, so the file applies from 0 to 301.6K.
 - **VDOS** from own DFPT (Quantum ESPRESSO, PBE, SG15) at a=6.160 Aa,
-  where PBE gives zero pressure, with its energies scaled by 0.881 to
+  where PBE gives zero pressure, with its energies scaled by 0.906 to
   match the entropy of Alcock et al. 1994 at 298.15K (an empirical
   correction, see Dynamics). The unscaled curve fits the evaluated heat
-  capacity and entropy up to 100K, but Cs softens strongly towards its
-  melting point: at 298K the entropy implies 12% lower energies, and
-  from 77 to 295K its msd is 27 to 29% below that from the measured
-  phonons of Nuecker and Buchenau 1985 (via Peng et al. 1996). The
-  scaled curve is 6 to 9% below it at all these temperatures, but 4 to
-  10% too soft below 200K by the entropy. The choice is a question for
-  the maintainer (`open.json`).
+  capacity within 3.6% and the entropy within 1.2% up to 100K, but Cs
+  softens strongly towards its melting point: at 298K the entropy
+  implies 10% lower energies, and from 77 to 295K its msd is 16 to 19%
+  below that from the measured phonons of Nuecker and Buchenau 1985
+  (via Peng et al. 1996). The scaled curve is within 2.2% of it at all
+  these temperatures, but 5 to 10% too soft below 200K by the entropy.
+  The choice is a question for the maintainer (`open.json`).
 - No uij (cubic site). Total cross sections: absorption dominates (29.0 b
   at 25.3 meV against 3.8 b scattering), and the file is within 3% of
   Hickman 1965 below 0.8 eV.
@@ -142,28 +142,32 @@ al. 1994 (gamma=3.60 mJ/(K^2 mol) subtracted).
 
 `scripts/dft.py`: DFPT with Quantum ESPRESSO 7.6 (`ncdataprep.qe`), PBE,
 SG15 ONCV pseudopotential (9 valence electrons), 40 Ry, k-points
-10x10x10, Marzari-Vanderbilt smearing 0.02 Ry, q-points 4x4x4 (8
+16x16x16, Marzari-Vanderbilt smearing 0.01 Ry, q-points 4x4x4 (8
 irreducible), one atom per primitive cell, at a=6.045 Aa (measured at
-5K) and a=6.160 Aa. On one core 45 and 85 minutes. Pressures: +0.106 GPa
-at 6.045 Aa, -0.016 GPa at 6.160 Aa. The all-electron PBE equation of
-state of ACWF (Bosoni et al. 2024, `input/acwf_ae_pbe_cs.json`) has its
-minimum at 116.84 Aa^3 per atom, a=6.160 Aa, B=1.95 GPa: the
-pseudopotential reproduces it. PBE thus overestimates the cell by 1.9%
-against 5K.
+5K) and a=6.160 Aa. On four cores about 2 hours per cell. Pressures
+at 6.045 and 6.160 Aa: +0.110 and -0.012 GPa. The all-electron PBE
+equation of state of ACWF (Bosoni et al. 2024,
+`input/acwf_ae_pbe_cs.json`) has its minimum at 116.84 Aa^3 per atom,
+a=6.160 Aa, B=1.95 GPa: the pseudopotential reproduces it. PBE thus
+overestimates the cell by 1.9% against 5K.
 
-Convergence (scratch tests, not kept): at H, k-points 16x16x16 with
-smearing 0.01 Ry give 1.0571 THz against 1.0539 THz (0.3%), and 50 Ry
-changes the pressure by 0.009 GPa against 40 Ry. The q-grid: a direct
-calculation at q=(1/8,1/8,0)2pi/a (a=6.045 Aa) gives 0.228, 0.331 and
-0.454 THz against 0.182, 0.300 and 0.435 THz from the Fourier
-interpolation of the 4x4x4 grid, so the interpolated soft transverse
-branch along [110] is if anything too soft, not too stiff. But with
-k-points 16x16x16 and smearing 0.01 Ry the direct calculation gives
-0.198, 0.311 and 0.444 THz: this branch is sensitive to the sampling of
-the Fermi surface (-13% for T1, -6% and -2% for the others), so the
-settings used make it too stiff. A full calculation with them was not
-possible within the compute allowed (about 40 minutes per general
-q-point on one core, 4 hours per cell), see `open.json`.
+Convergence (tests not kept): the soft transverse branch along [110]
+(T1, elastic constant c') depends on the sampling of the Fermi surface.
+A direct calculation at q=(1/8,1/8,0)2pi/a (a=6.045 Aa) gives 0.228,
+0.331 and 0.454 THz with k-points 10x10x10 and smearing 0.02 Ry, and
+0.198, 0.311 and 0.444 THz with 16x16x16 and 0.01 Ry (by 13%, 6% and 2%
+lower), hence the settings used. With 10x10x10 and 0.02 Ry the curve at
+6.160 Aa has a 2% higher mean energy and a 12% lower msd at 293K
+(0.162 against 0.184 Aa^2), its Cv at 5K is 10% lower, and it needs a
+scaling of 0.881 to match the entropy at 298.15K. At H the denser
+settings change the frequency by 0.3% (1.0571 against 1.0539 THz at
+6.045 Aa), and 50 Ry changes the pressure by 0.009 GPa against 40 Ry.
+The q-grid: the Fourier interpolation of the 4x4x4 grid gives 0.142,
+0.276 and 0.425 THz at q=(1/8,1/8,0) (a=6.045 Aa), 28%, 11% and 4% below
+the direct calculation, so near Gamma the interpolated soft branch is
+too soft rather than too stiff. A 6x6x6 grid (16 irreducible q-points,
+about 4 hours per cell on four cores) would show how much this changes
+the curve (`open.json`).
 
 `scripts/mlip.py` (outside the repository environment, in the Python
 environments of materials/LiFePO4_sg62_LithiumIronPhosphate, versions in
@@ -192,15 +196,15 @@ region near q=0 four times finer (`scripts/candidates.py`, as
 | Candidate | largest E [meV] | <1/E> | <1/E^2> | <E^2> | msd 293K [Aa^2] | Debye T at 0K |
 | --- | --- | --- | --- | --- | --- | --- |
 | Sears and Shelley 1991 (measured phonons) | 4.508 | 0.4392 | 0.2871 | 9.06 | 0.228 (Peng: 0.221) | 36.5K |
-| **DFPT a=6.160, x0.881 (proposed)** | 3.896 (-14%) | 0.4529 (+3%) | 0.2619 (-9%) | 7.37 (-19%) | 0.208 | 47K |
-| DFPT a=6.160 | 4.423 (-2%) | 0.3990 (-9%) | 0.2033 (-29%) | 9.49 (+5%) | 0.162 | 54K |
-| DFPT a=6.045 (5K cell) | 4.827 (+7%) | 0.3717 (-15%) | 0.1762 (-39%) | 10.97 (+21%) | 0.140 | 58K |
+| **DFPT a=6.160, x0.906 (proposed)** | 4.020 (-11%) | 0.4596 (+5%) | 0.2825 (-2%) | 7.57 (-16%) | 0.225 | 42K |
+| DFPT a=6.160 | 4.437 (-2%) | 0.4164 (-5%) | 0.2318 (-19%) | 9.23 (+2%) | 0.184 | 46.5K |
+| DFPT a=6.045 (5K cell) | 4.840 (+7%) | 0.3892 (-11%) | 0.2034 (-29%) | 10.64 (+17%) | 0.162 | 49K |
 | SevenNet-omat a=6.160 | 4.894 (+9%) | 0.3641 (-17%) | 0.1912 (-33%) | 12.01 (+33%) | 0.152 | 44K |
 | SevenNet-omat a=6.045 | 5.285 (+17%) | 0.3469 (-21%) | 0.1930 (-33%) | 14.31 (+58%) | 0.154 | 42K |
 | MACE-MPA-0 a=6.045 | 4.944 (+10%) | 0.3869 (-12%) | 0.2448 (-15%) | 11.59 (+28%) | 0.195 | 38K |
 
 Moments in meV^-1, meV^-2 and meV^2, differences against Sears and
-Shelley in brackets. msd here from the mesh (NCrystal gives 0.2093 Aa^2
+Shelley in brackets. msd here from the mesh (NCrystal gives 0.2263 Aa^2
 for the proposed file). Debye temperature at 0K from the number of modes
 below 0.15 of the largest energy (Sears and Shelley: from their
 coefficient alpha), against 40.0(10)K from calorimetry (Alcock et al.,
@@ -208,36 +212,36 @@ Table 6.1).
 
 ![VDOS](results/plots/vdos.svg)
 
-The DFPT spectra have few modes below 1 meV: the transverse branch along
-[110] (elastic constant c') is too stiff, hence the Debye temperature at
-0K of 54K against 40K, and Cv at 5K 11% low (partly from the k-point
-sampling and smearing, see Own calculation). The potentials have more
-soft modes but are too stiff above 2 meV.
+The DFPT spectra have fewer modes below 0.7 meV than the measured
+spectrum: Debye temperature at 0K 46.5K against 40.0(10)K from
+calorimetry and 36.5K from Sears and Shelley. Yet the unscaled curve is
+within 0.5% of the evaluated Cv at 5K and 3.6% above at 10K. The
+potentials have more soft modes but are too stiff above 2 meV.
 
 Cv against Cp minus gamma T, and the mean shift of the phonon energies
 the entropy implies at each temperature (bottom):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-| T [K] | 10 | 20 | 50 | 100 | 150 | 200 | 298.15 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T)-1, proposed | +17.1% | +5.9% | -0.3% | -2.8% | -5.7% | -8.1% | -19.9% |
-| Cv/(Cp-gamma T)-1, DFPT unscaled | +0.7% | +0.5% | -1.2% | -3.0% | -5.8% | -8.1% | -20.0% |
-| energies from entropy: proposed | +4.2% | +8.7% | +10.4% | +9.3% | +7.6% | +5.5% | -0.1% |
-| DFPT unscaled | -1.8% | -1.5% | -1.9% | -3.3% | -5.0% | -7.1% | -12.7% |
-| DFPT at the 5K cell | -4.8% | -6.9% | -8.6% | -10.3% | -12.1% | -14.2% | -19.8% |
-| SevenNet-omat | -5.9% | -9.9% | -12.5% | -14.4% | -16.2% | -18.3% | -23.9% |
-| MACE-MPA-0 | -3.7% | -6.5% | -8.8% | -10.5% | -12.3% | -14.5% | -20.1% |
+| T [K] | 5 | 10 | 20 | 50 | 100 | 150 | 200 | 298.15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cv/(Cp-gamma T)-1, proposed | +22.8% | +16.2% | +5.4% | -0.4% | -2.8% | -5.7% | -8.1% | -19.9% |
+| Cv/(Cp-gamma T)-1, DFPT unscaled | -0.5% | +3.6% | +1.2% | -1.1% | -3.0% | -5.8% | -8.1% | -20.0% |
+| energies from entropy: proposed | +1.2% | +4.8% | +8.9% | +10.4% | +9.3% | +7.6% | +5.6% | 0.0% |
+| DFPT unscaled | -0.3% | 0.0% | +1.0% | +0.9% | -0.5% | -2.2% | -4.3% | -9.9% |
+| DFPT at the 5K cell | -1.2% | -2.9% | -4.3% | -5.7% | -7.3% | -9.1% | -11.2% | -16.8% |
+| SevenNet-omat | -1.8% | -5.9% | -9.9% | -12.5% | -14.4% | -16.2% | -18.3% | -23.9% |
+| MACE-MPA-0 | -0.9% | -3.7% | -6.5% | -8.8% | -10.5% | -12.3% | -14.5% | -20.1% |
 
 The entropy at 298.15K (84.02 J/(K mol) without gamma T) implies a
 geometric mean phonon energy of 2.405 meV, against 2.631 meV at 100K: the
 phonons soften by 9% from 100 to 298K. The quasi-harmonic part from the
-calculations (mean ln E of DFPT -6.8% from a=6.045 to 6.160 Aa, a
-Grueneisen parameter of 1.25) and the thermal expansion (about 5% in
+calculations (mean ln E of DFPT -6.6% from a=6.045 to 6.160 Aa, a
+Grueneisen parameter of 1.22) and the thermal expansion (about 5% in
 volume from 78 to 293K) explain about 6% of it, the rest is intrinsic
 anharmonicity near the melting point. The unscaled DFPT at its zero
 pressure cell is the best candidate up to 100K, every calculated
-candidate is 13 to 24% too stiff at 298K.
+candidate is 10 to 24% too stiff at 298K.
 
 ![msd](results/plots/msd.svg)
 
@@ -247,14 +251,14 @@ Shelley):
 | T [K] | 77 | 150 | 200 | 250 | 293 |
 | --- | --- | --- | --- | --- | --- |
 | Peng et al. 1996 [Aa^2] | 0.0606 | 0.1171 | 0.1547 | 0.1910 | 0.2214 |
-| proposed | -8.7% | -8.4% | -7.7% | -6.7% | -5.5% |
-| DFPT unscaled | -29.0% | -28.9% | -28.4% | -27.6% | -26.7% |
-| DFPT at the 5K cell | -38.4% | -38.4% | -37.9% | -37.2% | -36.5% |
+| proposed | -1.3% | -1.0% | -0.2% | +0.9% | +2.2% |
+| DFPT unscaled | -18.9% | -18.7% | -18.1% | -17.1% | -16.1% |
+| DFPT at the 5K cell | -28.9% | -28.8% | -28.2% | -27.4% | -26.5% |
 | SevenNet-omat | -32.7% | -32.6% | -32.1% | -31.3% | -30.5% |
 | MACE-MPA-0 | -12.6% | -12.3% | -11.6% | -10.6% | -9.5% |
 
 The msd weighs soft modes most, which the DFPT spectra lack: so at 80K
-the unscaled curve fits the entropy but gives 29% less msd than the
+the unscaled curve fits the entropy but gives 19% less msd than the
 measured spectrum. Scaling makes up for this at all temperatures, at the
 cost of too soft energies by the entropy below 200K. Trade-off by
 temperature (`tradeoff` in `scripts/plots.py`), with the proposed curve
@@ -263,21 +267,21 @@ there (but with the DFPT shape, so its msd is low by the table above):
 
 | T [K] | 20 | 80 | 150 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- |
-| energies from the entropy, against the proposed curve | x1.091 | x1.104 | x1.079 | x1.057 | x0.999 |
-| msd, proposed / unscaled / from entropy [Aa^2] | 0.0157 / 0.0125 / 0.0134 | 0.0575 / 0.0447 / 0.0473 | 0.1072 / 0.0832 / 0.0922 | 0.1429 / 0.1109 / 0.1279 | 0.2128 / 0.1652 / 0.2131 |
-| Bragg at 1 Aa, proposed | -11% | -18% | -15% | -12% | 0% |
-| Bragg at 1 Aa, unscaled | +5% | +6% | +12% | +17% | +35% |
+| energies from the entropy, against the proposed curve | x1.093 | x1.104 | x1.079 | x1.057 | x1.000 |
+| msd, proposed / unscaled / from entropy [Aa^2] | 0.0169 / 0.0141 / 0.0144 | 0.0621 / 0.0510 / 0.0510 | 0.1160 / 0.0952 / 0.0996 | 0.1545 / 0.1268 / 0.1383 | 0.2302 / 0.1889 / 0.2304 |
+| Bragg at 1 Aa, proposed | -12% | -19% | -15% | -12% | 0% |
+| Bragg at 1 Aa, unscaled | +1% | 0% | +5% | +10% | +26% |
 
-The unscaled curve gives Bragg cross sections at 1 Aa 18%, 30% and 34%
-above the proposed one at 20, 80 and 293K (6%, 20% and 34% at 2 Aa).
+The unscaled curve gives Bragg cross sections at 1 Aa 15%, 23% and 26%
+above the proposed one at 20, 80 and 293K (5%, 16% and 26% at 2 Aa).
 
 Phonon branches of the candidates (no measured dispersion held, the
 dotted line is the largest frequency of Nuecker and Buchenau):
 
 ![Dispersion](results/plots/dispersion.svg)
 
-Zone boundary frequencies [THz]: DFPT a=6.160 Aa H 0.993, N 0.265, 0.672,
-1.070 (proposed: x0.881), at 6.045 Aa H 1.054, N 0.288, 0.702, 1.167,
+Zone boundary frequencies [THz]: DFPT a=6.160 Aa H 0.997, N 0.251, 0.665,
+1.073 (proposed: x0.906), at 6.045 Aa H 1.057, N 0.276, 0.695, 1.170,
 SevenNet-omat H 1.184, N 0.331, 0.869, 1.147, MACE-MPA-0 H 1.157, N
 0.320, 0.752, 1.196.
 
@@ -325,8 +329,8 @@ and without Bragg scattering:
 
 - VDOS: scaled (proposed) or unscaled DFPT. The scaled curve fits the
   entropy at room temperature and the msd from measured phonons at all
-  temperatures within 9%, the unscaled one the heat capacity and entropy
-  up to 100K. K, Na and Rb keep low temperature curves with the
+  temperatures within 2.2%, the unscaled one the heat capacity and
+  entropy up to 100K. K, Na and Rb keep low temperature curves with the
   softening as an open issue, Cs is proposed the other way because it is
   used near room temperature and the msd supports it at 77K as well
   (`open.json`).
@@ -336,9 +340,11 @@ and without Bragg scattering:
   Mizuki and Stassis 1986), a Born-von Karman VDOS from measured phonons
   would replace the DFPT curve and its scaling, and a dispersion plot
   would test the branches (`papers_wanted`).
-- The DFPT spectra lack soft modes (c' too stiff): denser k-points and
-  smaller smearing soften the branch by 13% at q=(1/8,1/8,0), a full
-  calculation with them takes about 4 hours per cell (`open.json`).
+- The 4x4x4 q-grid of the DFPT: its interpolation puts the soft
+  transverse branch along [110] 28% below a direct calculation at
+  q=(1/8,1/8,0), while the Debye temperature at 0K of the curve (46.5K)
+  is above that from calorimetry (40.0K). A 6x6x6 grid, about 4 hours
+  per cell, would show how much this changes the curve (`open.json`).
 - Upstream errors in Alcock et al. 1994: the bcc Cs cell of Table 1.1
   and S(250K) in Table 6.5 (`open.json`).
 - The Materials Project entry mp-1 has unstable phonons (pheasy, 27 atom

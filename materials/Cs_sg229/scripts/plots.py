@@ -492,17 +492,17 @@ no_data_reason = "VDOS_REASON"
 datafiles = {
     'dfpt' : ( 'DFPT unscaled', 'The own DFPT phonons (PBE) at a=6.160 \
 Aa, where PBE gives zero pressure, without the scaling of Cs_sg229.ncmat: \
-heat capacity within 1.2% of the measured one from 10 to 50 K, phonon \
-energies within 3.3% of those the entropy implies up to 100 K, and largest \
-phonon energy 4.42 meV (4.51 meV from Nuecker and Buchenau 1985). But 12.7% \
-too stiff at 298 K by the entropy, and msd 27 to 29% below that calculated \
+heat capacity within 3.6% of the measured one from 5 to 100 K, phonon \
+energies within 1.2% of those the entropy implies up to 100 K, and largest \
+phonon energy 4.44 meV (4.51 meV from Nuecker and Buchenau 1985). But 9.9% \
+too stiff at 298 K by the entropy, and msd 16 to 19% below that calculated \
 from the measured phonons (Peng et al. 1996) from 77 to 295 K. Bragg cross \
-sections at 1 Aa wavelength 18%, 30% and 34% above Cs_sg229.ncmat at 20, \
+sections at 1 Aa wavelength 15%, 23% and 26% above Cs_sg229.ncmat at 20, \
 80 and 293 K.' ),
     'dfpt_5K' : ( 'DFPT at the cell at 5K', 'The same calculation at the \
 measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon \
-energies 7% above those the entropy implies at 20 K and 20% at 298 K, msd \
-at 293 K 0.140 Aa^2.' ),
+energies 4% above those the entropy implies at 20 K and 17% at 298 K, msd \
+at 293 K 0.163 Aa^2.' ),
     'sevennet' : ( 'SevenNet-omat', 'Harmonic phonons of the \
 machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: \
 phonon energies 10% above those the entropy implies at 20 K and 24% at 298 \
@@ -526,22 +526,24 @@ out. The last Bragg edge (8.58 Aa, 1.1 meV) is below the energies \
 measured.',
     'CP_COMMENT' : 'The values adopted by Alcock et al. 1994 from the \
 calorimetry of caesium, less the electronic part. Cs_sg229.ncmat, scaled \
-to the entropy at 298 K, is 17% above at 10 K and 6% at 20 K, within 3% from \
-30 to 100 K. The unscaled DFPT curve is within 1.2% from 10 to 50 K. Above \
-100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity \
+to the entropy at 298 K, is 23% above at 5 K, 16% at 10 K and 5% at 20 K, \
+within 3% from 30 to 100 K. The unscaled DFPT curve is within 3.6% from 5 \
+to 100 K. Above 100 K Cp exceeds the harmonic Cv by thermal expansion and \
+anharmonicity \
 (20% at 298 K for all spectra, Cs melts at 301.6 K), so the heat capacity \
 can not test the spectra there: the entropy plot does.',
     'S_COMMENT' : 'The entropy at a temperature tests the phonon energies \
 there. Cs_sg229.ncmat is scaled to fit at 298.15 K. Below, the phonons are \
-stiffer: the entropy implies energies 10% above those of the file from 30 \
-to 100 K and 5.5% at 200 K. The unscaled DFPT curve fits within 3.3% up to \
-100 K, but is 7% too stiff at 200 K and 13% at 298 K. All calculated \
-spectra are too stiff near room temperature.',
+stiffer: the entropy implies energies 9 to 10% above those of the file \
+from 30 to 100 K and 5.6% at 200 K. The unscaled DFPT curve fits within \
+1.2% up to 100 K, but is 4% too stiff at 200 K and 10% at 298 K. All \
+calculated spectra are too stiff near room temperature.',
     'MSD_COMMENT' : 'No measured Debye-Waller factor of caesium was found. \
 Peng et al. 1996 calculated B from the phonon spectrum of Sears and Shelley \
 1991, which rests on the phonons Nuecker and Buchenau 1985 measured on \
-polycrystals (temperature of the spectrum not stated). Cs_sg229.ncmat is 6 \
-to 9% below from 77 to 295 K, the unscaled DFPT curve 27 to 29% below.',
+polycrystals (temperature of the spectrum not stated). Cs_sg229.ncmat is \
+within 2.2% of it from 77 to 295 K, the unscaled DFPT curve 16 to 19% \
+below.',
     'VDOS_REASON' : 'Nuecker and Buchenau 1985 derived phonon spectra of \
 caesium from time-of-flight spectra of polycrystals at 50, 100 and 290 K, \
 but the publication is not held (closed access). Only the moments of one \

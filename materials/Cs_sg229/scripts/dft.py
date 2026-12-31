@@ -26,8 +26,9 @@
 # Own phonon calculations for bcc Cs with Quantum ESPRESSO (DFPT, PBE, SG15
 # pseudopotential) at two fixed cells: the X-ray cell at 5K of Barrett 1956
 # (a=6.045Aa) and a=6.160Aa, the all-electron PBE equilibrium (ACWF, input/
-# acwf_ae_pbe_cs.json). On one core, 45 and 85 minutes (k-points and
-# smearing checked at H against 16x16x16 and 0.01 Ry: 0.3%). Writes
+# acwf_ae_pbe_cs.json). k-points 16x16x16 and smearing 0.01 Ry: the soft
+# transverse branch along [110] needs them (10x10x10 and 0.02 Ry make it up
+# to 17% too stiff). On four cores about 2 hours per cell. Writes
 # output/dfpt_<a>.tar.xz (real space force constants of q2r and the SCF
 # input, read by scripts/produce.py and scripts/plots.py) and
 # output/dft.json (settings, pressures).
@@ -40,13 +41,13 @@ import numpy as np
 
 from ncdataprep import matutils, qe
 
-KGRID, QGRID, ECUT, DEGAUSS = ( 10, 10, 10 ), ( 4, 4, 4 ), 40.0, 0.02
+KGRID, QGRID, ECUT, DEGAUSS = ( 16, 16, 16 ), ( 4, 4, 4 ), 40.0, 0.01
 CELLS = ( 6.045, 6.160 )
 MASS = 132.90545196
 
 def run( a ):
     inp = matutils.subdir( 'input' )
-    r = qe.Run( f'Cs_sg229_a{a:.3f}', nprocs = 1,
+    r = qe.Run( f'Cs_sg229_a{a:.3f}', nprocs = 4,
                 cell = 0.5 * a * np.array( [ [ -1, 1, 1 ], [ 1, -1, 1 ],
                                              [ 1, 1, -1 ] ] ),
                 pseudos = { 'Cs' : ( MASS, inp / 'Cs_ONCV_PBE-1.2.upf' ) },

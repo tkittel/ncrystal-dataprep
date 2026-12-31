@@ -1,10 +1,10 @@
 {
  "cells": {
   "6.045": {
-   "pressure_kbar": 1.06
+   "pressure_kbar": 1.1
   },
   "6.160": {
-   "pressure_kbar": -0.16
+   "pressure_kbar": -0.12
   }
  },
  "dft": {
@@ -12,11 +12,11 @@
   "functional": "PBE",
   "pseudopotential": "Cs_ONCV_PBE-1.2.upf (SG15)",
   "ecutwfc_ry": 40.0,
-  "smearing": "Marzari-Vanderbilt 0.02 Ry",
+  "smearing": "Marzari-Vanderbilt 0.01 Ry",
   "kgrid": [
-   10,
-   10,
-   10
+   16,
+   16,
+   16
   ],
   "qgrid": [
    4,

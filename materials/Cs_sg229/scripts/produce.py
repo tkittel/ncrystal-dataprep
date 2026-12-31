@@ -111,22 +111,23 @@ The VDOS curve was calculated for NCrystal by density functional
 perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
 q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
 overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
-phonons are 7% too stiff at 20K.
+phonons are 4% too stiff at 20K.
 """
 
 vdos = {
     '298K' : common + """
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
-the measured entropy implies energies 12% below those calculated, and
-their mean squared displacement at 293K, 0.162Aa^2, is 27% below 0.221Aa^2
+the measured entropy implies energies 10% below those calculated, and
+their mean squared displacement at 293K, 0.186Aa^2, is 16% below 0.221Aa^2
 obtained from the phonons measured by neutron scattering (Nuecker and
 Buchenau 1985, via Peng et al. 1996). The energies of this curve are
 therefore scaled by {scale:.3f}, to match the entropy at 298.15K (an
-empirical correction). This gives 0.209Aa^2 at 293K and 0.056Aa^2 at
-78K, 6 and 9% below the values from the measured phonons. Below 200K the
-entropy implies energies 4 to 10% above those of this curve, and its heat
-capacity is 17% too high at 10K: there the unscaled curve, shown on the
-validation page of this file, fits within 3.3%.
+empirical correction). This gives 0.226Aa^2 at 293K and 0.061Aa^2 at
+78K, 2% above and 1% below the values from the measured phonons. Below
+200K the entropy implies energies 5 to 10% above those of this curve, and
+its heat capacity is 16% too high at 10K: there the unscaled curve, shown
+on the validation page of this file, fits the entropy within 1.2% and the
+heat capacity within 4%.
 
 References:
 
@@ -139,7 +140,7 @@ References:
    Peng, L.-M. et al. [Acta Crystallographica A52, 1996]
    DOI: https://dx.doi.org/10.1107/S010876739600089X""",
     'dfpt' : common + """
-Unscaled, so too stiff near room temperature (12% in energy at 298K by
+Unscaled, so too stiff near room temperature (10% in energy at 298K by
 the measured entropy, see Cs_sg229.ncmat).""",
     'dfpt_5K' : """
 The VDOS curve was calculated by density functional perturbation theory
