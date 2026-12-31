@@ -1,0 +1,57 @@
+{
+ "id": "fugate1966_nacl",
+ "reference": {
+  "authors": ["R.Q.Fugate", "D.E.Schuele"],
+  "title": "The elastic constants of NaCl at 77.3 K and 4.2 K",
+  "publication": "Journal of Physics and Chemistry of Solids 27 (1966) 493-498",
+  "year": 1966,
+  "doi": "10.1016/0022-3697(66)90191-0"
+ },
+ "origin": "Sound velocities of NaCl at 77.3 K, calculated from the adiabatic elastic constants of Table 2 of the publication (ultrasound, (C11+C12+2C44)/2, (C11-C12)/2 and C44 measured along [110], absolute uncertainty no more than 0.5%) and the density at 77.3 K of its Table 1. Along (xi,xi,0) T1 is polarised along [001] and T2 along [1-10].",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 5095,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 2457,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4661,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-K-X",
+   "branch": "T2A",
+   "velocity_m_per_s": 3205,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-K-X",
+   "branch": "T1A",
+   "velocity_m_per_s": 2457,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 4507,
+   "method": "elastic constants"
+  },
+  {
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "velocity_m_per_s": 2976,
+   "method": "elastic constants"
+  }
+ ]
+}

@@ -44,7 +44,8 @@
 # against the temperature. Model 2, the one the authors used for their
 # frequency spectrum, on a finer mesh. Meshes are centred at Gamma and
 # reduced by the cubic symmetry, which keeps the curves smooth at low
-# energies.
+# energies. Also the shell model II of Schmunk and Winder 1970, fitted to
+# the dispersion at 300K (key schmunk2).
 
 import json
 
@@ -100,6 +101,24 @@ def models():
             'alpha2' : t['alpha2'] / v, 'd2' : t['d2'],
             'm1' : m[0], 'm2' : m[1], 'B12' : round( b12, 4 ) }
     return out
+
+def schmunk():
+    # Parameters for rocksalt of the shell model II of Schmunk and Winder
+    # 1970 (Table 2), fitted to the dispersion at 300K, in the notation of
+    # Cowley et al. 1963 that rocksalt takes (A' and B' between Na, A'' and
+    # B'' between Cl, alpha in units of v, B including the non-central
+    # forces, as printed), at the lattice constant at 295K of Fugate and
+    # Schuele 1966 (Table 1). Checked: it gives their C11, C12, C44.
+    m = [ NC.atomDB( el ).averageMassAMU() for el in ( 'Na', 'Cl' ) ]
+    t = { r['parameter'] : r['II'] for r in branches.rows(
+        'schmunk1970_table2.csv' ) }
+    a = float( next( r['T295'] for r in branches.rows(
+        'fugate1966_table1.csv' ) if r['quantity'] == 'a_AA' ) )
+    names = { 'A' : 'A', 'B' : 'B', 'A1' : "A'", 'B1' : "B'", 'A2' : "A''",
+              'B2' : "B''", 'Z' : 'Z', 'alpha1' : 'alpha1', 'd1' : 'd1',
+              'alpha2' : 'alpha2', 'd2' : 'd2' }
+    return { 'el1' : 'Na', 'el2' : 'Cl', 'a' : a, 'm1' : m[0], 'm2' : m[1],
+             **{ k : float( t[v] ) for k, v in names.items() } }
 
 def irreducible( a, n ):
     # Wave vectors (1/Aa) of the Gamma-centred n^3 mesh of the reciprocal
@@ -236,11 +255,15 @@ def main():
     out = matutils.subdir( 'output', create = True )
     temps = ( 0.0, *range( 10, 100, 10 ), *range( 100, 1001, 25 ) )
     res = { 'models' : {} }
-    for key, p in models().items():
-        n = 100 if key == '2' else 40
+    for key, p in { **models(), 'schmunk2' : schmunk() }.items():
+        n = 100 if key in ( '2', 'schmunk2' ) else 40
         curves, msd = analyse( p, n, [ max( t, 0.01 ) for t in temps ] )
-        phonons.write_curves( out / f'vdos_raunio{key}.txt',
-                              { 'curves' : curves },
+        name = f'vdos_{key}.txt' if key == 'schmunk2' else \
+            f'vdos_raunio{key}.txt'
+        phonons.write_curves( out / name, { 'curves' : curves },
+                              f'NaCl from shell model II of Schmunk and '
+                              f'Winder 1970 ({n}^3 mesh)'
+                              if key == 'schmunk2' else
                               f'NaCl from shell model {key} of Raunio and '
                               f'Rolandson 1970 ({n}^3 mesh)' )
         g, _ = rocksalt.modes( p, q_cart( p['a'], [ [ 0, 0, 0 ],

@@ -2,8 +2,9 @@
 # dielectric constant eps0 (Table 2, p. 481, accurate to better than 0.5%),
 # transverse optic frequency omega0 (cm^-1) from the transmission minimum of
 # thin films (Table 3, p. 482, uncertainty about 0.5%) and eps_inf (Table 6,
-# p. 483, from the Sellmeier fits of Table 5 at 4 K and 290 K), at 2 K and
+# p. 483, from the Sellmeier fits of Table 5 at 4 K and 290 K), and the
+# Szigeti charge e*/e (Table 7, p. 484, uncertainty about 1%), at 2 K and
 # 290 K.
-T_K,eps0,omega_TO_invcm,eps_inf
-2,5.45,178,2.35
-290,5.90,164,2.33
+T_K,eps0,omega_TO_invcm,eps_inf,szigeti
+2,5.45,178,2.35,0.76
+290,5.90,164,2.33,0.77

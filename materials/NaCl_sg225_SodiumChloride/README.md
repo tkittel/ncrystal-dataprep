@@ -18,18 +18,26 @@
   (1/2,1/2,1/2) of the CIF (same Wyckoff orbit 4b).
   `output/NaCl_sg225_SodiumChloride_header.ncmat` is the file with only
   its header brought up to date, for the case that its VDOS is kept.
-- **Proposed, not applied**: the VDOS of the phonondb entry mp-22862
-  (PBEsol, with Born charges, so with the LO-TO splitting) in
-  `output/NaCl_sg225_SodiumChloride.ncmat`. Its msd at 293 K is +1% (Na)
-  and +4% (Cl) from the values recommended by Butt et al. 1993 (file +9%
-  and +13%), and its entropy at 298.15 K is -0.1% from Archer 1992 (file
-  +0.8%). It is still too soft at low energies: its transverse acoustic
-  phonons are 6% below those measured at 80 K, and its heat capacity is
-  +19 to +29% above the measured one below 20 K (file +42 to +69%).
-  The validation page is written for this proposed file as the data file.
+- **Proposed, not applied**: the VDOS of the shell model II of Schmunk
+  and Winder 1970, fitted by them to the phonons measured at 300 K and
+  recalculated from their parameters
+  (`output/NaCl_sg225_SodiumChloride.ncmat`). Its msd at
+  293 K is -2% (Na) and -3% (Cl) from the values recommended by Butt et
+  al. 1993 (file +9% and +13%), its entropy at 298.15 K -0.1% from Archer
+  1992 (file +0.8%), its heat capacity -1 to +11% from the measured one
+  below 20 K (file +42 to +69%), and its Debye temperature at 0 K 314 K,
+  as measured. It gives the 9 frequencies measured at Gamma, X and L at
+  300 K with an rms deviation of 2.0%. The validation page is written for
+  this proposed file as the data file.
+- Also judged: the phonondb entry mp-22862 (PBEsol, with Born charges,
+  `output/NaCl_sg225_SodiumChloride_phonondb.ncmat`): msd +1% and +4%,
+  entropy at 298.15 K -0.1%, equal at room temperature, but its transverse
+  acoustic phonons are 6% below those measured at 80 K, so its heat
+  capacity is +19 to +29% from the measured one below 20 K, and it gives
+  the frequencies at 300 K with 4.0% rms.
 - Alternative for cryogenic use: the shell model 2 of Raunio and Rolandson
-  1970, fitted to the phonons measured at 80 K and recalculated here
-  (`output/NaCl_sg225_SodiumChloride_raunio.ncmat`). Its heat capacity is
+  1970, fitted to the phonons measured at 80 K and recalculated from their
+  parameters (`output/NaCl_sg225_SodiumChloride_raunio.ncmat`). Its heat capacity is
   within 3% of the measured one from 8 to 100 K (-7 to -5% below 6 K), its
   entropy within 0.6% of Archer 1992 up to 100 K, but its msd at 293 K are
   -9% (Na) and -6% (Cl) from Butt et al.: the measured phonons soften by
@@ -37,9 +45,8 @@
 - Also judged: the force constants of the Materials Project (mp-22862,
   pheasy, with Born charges, `output/NaCl_sg225_SodiumChloride_mp.ncmat`):
   -7 to +14% from the heat capacity below 20 K, 3.4% rms from the
-  frequencies at 80 K (phonondb 4.6%), but msd -6% (Na) and 0% (Cl) from
-  Butt et al. at 293 K (-10% and -12% from Mettler et al.) and an entropy
-  at 298.15 K -0.5% from Archer 1992 (phonondb -0.1%).
+  frequencies at 80 K, but msd -6% (Na) and 0% (Cl) from Butt et al. at
+  293 K (-10% and -12% from Mettler et al.).
 - Findings outside the file: the NCrystal element data of Cl give 8% more
   than the free Cl cross section measured at 5.19 eV (Koester et al.
   1977) and 25% more than chlorine of Brugger et al. 1956 from 10 to 70 eV
@@ -73,8 +80,8 @@ CIF's (1/2,1/2,1/2). Other structures:
 The Bragg cross sections of the structures with the dynamics of the
 proposed file agree within 0.43% (Wyckoff 0.01%, Wang and Reeber 0.36%,
 Mettler 0.43%) from 0.5 to 6 Aa, Abrahams and Bernstein (a rounded to
-5.62) 1.40%, mp-22862 (0.9% smaller cell) 3.64%. The file itself differs
-by 2.0% from the proposed one, all from its larger msd.
+5.62) 1.40%, mp-22862 (0.9% smaller cell) 3.65%. The file itself differs
+by 3.3% from the proposed one, all from its larger msd.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -130,13 +137,34 @@ about half a grid step and broadened below 8 meV (OCLIMAX processing).
   295 K (single crystal X-ray, extinction refined, R = 0.010).
 - V. Tsirelson and A. Stash, Acta Cryst. B76 (2020), COD 2108652: Uiso Na
   0.00920(2), Cl 0.00757(1) Aa^2, given at 193 K with a=5.6035 Aa
-  (cell measured at "293 K"). The proposed file gives these values at 104
-  and 106 K, and the cell fits about 130 K, so the temperature is not
+  (cell measured at "293 K"). The proposed file gives these values at 108
+  and 114 K, and the cell fits about 130 K, so the temperature is not
   known: not used.
 - R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473,
   doi:10.1098/rspa.1969.0021: TO frequency (178 and 164 cm^-1), eps0 and
-  eps_inf at 2 and 290 K. The Lyddane-Sachs-Teller relation gives LO 271.4
-  and 261.1 cm^-1.
+  eps_inf at 2 and 290 K (Tables 1 to 3), and the Szigeti charge e*/e
+  (Table 7: 0.76 at 2 K, 0.77 at 290 K). The Lyddane-Sachs-Teller
+  relation gives LO 271.4 and 261.1 cm^-1. The Szigeti charge gives the
+  Born charge e*(eps_inf+2)/3 = 1.102 (2 K) and 1.111 (290 K), against
+  1.089 of phonondb.
+- R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970) 131,
+  doi:10.1016/0022-3697(70)90294-5: phonon frequencies at Gamma, X and L
+  at 300 K by inelastic neutron scattering (Table 1, 9 modes, L TO not
+  given), the parameters of their rigid ion model I and shell models II
+  and III fitted to the dispersion at 300 K (Table 2), and the room
+  temperature elastic constants they fitted to (averages of five sets,
+  C11, C12, C44 = 4.94(5), 1.28(5), 1.280(11) x 1e11 dyn/cm^2, p. 136).
+  Their dispersion curves are in a figure only (not used). Model II was
+  fitted with reduced weight on the elastic constants (p. 136). Model III
+  needs the three extra parameters of Cochran et al. for PbTe, which
+  `ncdataprep.rocksalt` does not take, so model II is the one
+  recalculated.
+- R. Q. Fugate and D. E. Schuele, J. Phys. Chem. Solids 27 (1966) 493,
+  doi:10.1016/0022-3697(66)90191-0: lattice constant, density and
+  expansion at 295, 77.3 and 4.2 K (Table 1, a = 5.6393 Aa at 295 K),
+  sound velocities and adiabatic elastic constants measured by ultrasound
+  along [110] at 77.3 and 4.2 K (Table 2, absolute uncertainty no more
+  than 0.5%), and earlier values at 4.2 K (Table 3).
 - EXFOR: searches for NaCl (`'NACL\b|NA-CL\b|SODIUM.?CHLOR|ROCK.?SALT|
   HALITE'`, also with `--process '' --emax 10`), `'17-CL-CMP'`,
   `'11-NA-CMP'`, Cl and Na total cross sections below 20 eV. No thermal
@@ -158,7 +186,7 @@ their displacements are isotropic (no uij). The proposed file lists Cl at
 
 ## Dynamics
 
-Four candidates:
+Five candidates:
 
 - the curves of the file (phonondb of 2018 without Born charges, processed
   by K. Ramic with OCLIMAX, grids from 6.10 meV (Cl) and 6.40 meV (Na) to
@@ -172,20 +200,27 @@ Four candidates:
   Born charges, a=5.60566 Aa, TO 5.029 and LO 7.663 THz), analysed in the
   same script (no imaginary modes),
 - the shell models 1 to 3 of Raunio and Rolandson 1970, recalculated with
-  `scripts/shellmodel.py` (`ncdataprep.rocksalt`), see Own calculation.
+  `scripts/shellmodel.py` (`ncdataprep.rocksalt`), see Own calculation,
+- the shell model II of Schmunk and Winder 1970 (300 K), recalculated in
+  the same script at the cell of Fugate and Schuele at 295 K (a = 5.6393
+  Aa): TO 4.946 and LO 7.703 THz.
 
-| | msd at 293 K, file | phonondb | shell model 2 | Materials Project | mean energy, file | phonondb | shell model 2 | Materials Project |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Na | 0.02384 | 0.02202 | 0.01988 | 0.02057 Aa^2 | 18.68 | 18.83 | 19.38 | 19.04 meV |
-| Cl | 0.02023 | 0.01853 | 0.01672 | 0.01787 Aa^2 | 16.43 | 16.61 | 17.15 | 16.51 meV |
+| | msd at 293 K, file | phonondb | shell model 2 | Materials Project | shell model II (proposed) | mean energy, file | phonondb | shell model 2 | Materials Project | shell model II |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Na | 0.02384 | 0.02202 | 0.01988 | 0.02057 | 0.02138 Aa^2 | 18.68 | 18.83 | 19.38 | 19.04 | 18.53 meV |
+| Cl | 0.02023 | 0.01853 | 0.01672 | 0.01787 | 0.01741 Aa^2 | 16.43 | 16.61 | 17.15 | 16.51 | 16.72 meV |
 
 (msd from NCrystal for the curves. phonopy gives 0.02164 and 0.01816 for
 phonondb on its 49^3 mesh, the NCrystal values of the curves are 2% higher
 from the E^2 extension below 2 meV.) The mean energies differ by 3% at
 most, but the low energies set the msd and the heat capacity below 40 K:
 the Debye temperature at 1 K is 266 K for the file, 295 K for phonondb,
-321 K for the Materials Project and 320 K for the shell model, against
-314 K measured at 2.95 K.
+321 K for the Materials Project, 320 K for the shell model 2 and 314 K
+for the shell model II, against 314 K measured at 2.95 K. The elastic
+constants of Fugate and Schuele give 322.0 K at 4.2 K and 320.7 K at
+77.3 K (Christoffel average over directions), 2.5% above the calorimetric
+value (their c11 and c12 at 4.2 K are 1.8% and 6% above those of Lewis et
+al., Table 3).
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -197,20 +232,51 @@ at their own cells (phonondb at a=5.5996 Aa, close to the 80 K cell):
 
 | | rms at 80 K | mean at 80 K | TA (100, 111) | T1A [001] | T2A [1-10] | LA | TO | LO | rms at 300 K | mean at 300 K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| phonondb (proposed) | 4.6% | -4.0% | -6.2% | -8.0% | -5.0% | -3.9% | -2.5% | -3.0% | 3.5% | -1.4% |
+| phonondb | 4.6% | -4.0% | -6.2% | -8.0% | -5.0% | -3.9% | -2.5% | -3.0% | 3.5% | -1.4% |
 | shell model 2 | 1.3% | -0.5% | +0.1% | -0.8% | -1.2% | -0.2% | -0.7% | -0.8% | 2.4% | +2.0% |
 | Materials Project | 3.4% | -3.1% | -2.5% | -4.8% | -3.8% | -3.7% | -2.4% | -3.0% | 2.4% | -1.0% |
 | phonondb without Born charges (as the file) | 8.1% | -5.2% | -6.8% | -8.0% | -7.9% | -2.7% | -1.2% | -10.4% | 3.5% | -1.4% |
+| shell model II (Schmunk and Winder, proposed) | 4.4% | -3.7% | -2.1% | -0.5% | -5.0% | -3.1% | -5.1% | -3.7% | 2.2% | -1.5% |
+
+Against the 9 frequencies of Schmunk and Winder at 300 K (THz, calculated
+and deviation):
+
+| | Gamma TO | Gamma LO | X LO | X TO | X LA | X TA | L LO | L LA | L TA | rms | mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| measured | 4.90(10) | 7.85(20) | 5.46(12) | 5.22(10) | 4.28(8) | 2.60(7) | 6.77(20) | 5.22(10) | 3.53(8) | | |
+| shell model II (proposed) | 4.95 | 7.70 | 5.36 | 5.10 | 4.26 | 2.54 | 6.53 | 5.22 | 3.46 | 2.0% | -1.5% |
+| phonondb | 5.05 | 7.68 | 5.63 | 5.30 | 4.03 | 2.39 | 6.50 | 5.17 | 3.49 | 4.0% | -1.6% |
+| shell model 2 | 5.12 | 7.79 | 5.71 | 5.38 | 4.28 | 2.57 | 6.73 | 5.32 | 3.58 | 2.5% | +1.4% |
+| Materials Project | 5.03 | 7.66 | 5.59 | 5.28 | 4.09 | 2.46 | 6.52 | 5.13 | 3.46 | 3.1% | -1.5% |
+| phonondb without Born charges | 5.05 | 5.05 | 5.63 | 5.30 | 4.03 | 2.39 | 6.50 | 5.17 | 3.49 | 12.5% | -5.3% |
+
+Sound velocities (km/s) from the elastic constants of Fugate and Schuele
+(77.3 K, with their density) and of Schmunk and Winder (room temperature,
+with the density at 295 K of Fugate and Schuele), against the candidates:
+
+| | [100] L | [100] T | [110] L | [110] T [1-10] | [110] T [001] | [111] L | [111] T |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fugate and Schuele, 77.3 K | 5.095 | 2.457 | 4.661 | 3.205 | 2.457 | 4.507 | 2.976 |
+| Schmunk and Winder, room temperature | 4.777 | 2.432 | 4.504 | 2.908 | 2.432 | 4.409 | 2.758 |
+| shell model II (proposed) | 4.869 | 2.513 | 4.566 | 3.032 | 2.519 | 4.465 | 2.869 |
+| phonondb | 5.014 | 2.224 | 4.543 | 3.077 | 2.229 | 4.378 | 2.821 |
+| shell model 2 | 5.153 | 2.463 | 4.706 | 3.239 | 2.468 | 4.551 | 3.003 |
+| Materials Project | 5.074 | 2.496 | 4.599 | 3.295 | 2.501 | 4.432 | 3.052 |
+
+The proposed model is within +1.3 to +4.3% of the room temperature sound
+velocities and -4.4 to +2.5% of those at 77.3 K. phonondb has shear
+waves along [100] and [110] [001] 8.5% below the room temperature values
+and 9.5% below those at 77.3 K, the shell model 2 is within 1.1% of
+those at 77.3 K (to which it was not fitted).
 
 From 80 to 300 K the zone boundary frequencies of Table II fall by up to
 3.8% (2.6% on average, LA at X rises by 0.7%). The TO frequency of
 Lowndes and Martin falls by 7.9% from 2 to 290 K (178 to 164 cm^-1). The
 phonondb TO (168.5 cm^-1) is 2.8% above the 290 K value and its LO
 (256.0 cm^-1) 2.0% below it, and they are 2.3% and 3.2% below the neutron
-values at 80 K. The
-Materials Project has stiffer shear waves ([100] TA 2.50 km/s against
-2.22 for phonondb and 2.46 for the shell model), which explains its
-better low temperature heat capacity.
+values at 80 K. The proposed shell model II gives TO 165.0 cm^-1 (+0.6%
+from 290 K). The Materials Project has stiffer shear waves than phonondb,
+which explains its better low temperature heat capacity.
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -224,7 +290,8 @@ Debye temperature of 314 K at 2.95 K. Cp - Cv is negligible here.
 | Cv/Cp - 1 | 2.95 K | 4.76 K | 10.29 K | 15.30 K | 19.97 K | 30.08 K | 39.67 K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +64.4% | +64.5% | +65.0% | +54.2% | +41.5% | +22.2% | +13.6% |
-| phonondb (proposed) | +21.7% | +21.7% | +27.5% | +26.7% | +22.6% | +14.6% | +10.1% |
+| shell model II (proposed) | +0.5% | +1.0% | +7.3% | +9.2% | +9.8% | +9.7% | +8.7% |
+| phonondb | +21.7% | +21.7% | +27.5% | +26.7% | +22.6% | +14.6% | +10.1% |
 | shell model 2 | -5.4% | -4.9% | +0.4% | +1.3% | +1.3% | +1.1% | +1.0% |
 | Materials Project | -5.6% | -4.9% | +5.5% | +11.7% | +13.1% | +10.8% | +8.3% |
 
@@ -237,13 +304,17 @@ Against Archer 1992 (Table 4), Cv/Cp - 1 and S/S - 1:
 | | 20 K | 40 K | 60 K | 100 K | 200 K | 298.15 K | 1000 K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +41.1%, +52.3% | +12.2%, +24.2% | +4.9%, +13.7% | +1.3%, +7.1% | -3.0%, +2.5% | -4.6%, +0.8% | -24.8%, -5.1% |
-| phonondb (proposed) | +22.4%, +25.0% | +8.8%, +14.7% | +3.8%, +9.0% | +0.8%, +4.8% | -3.1%, +1.3% | -4.7%, -0.1% | -24.8%, -5.6% |
+| shell model II (proposed) | +9.6%, +8.4% | +7.5%, +8.8% | +4.2%, +6.8% | +1.3%, +4.3% | -3.0%, +1.2% | -4.6%, -0.1% | -24.8%, -5.6% |
+| phonondb | +22.4%, +25.0% | +8.8%, +14.7% | +3.8%, +9.0% | +0.8%, +4.8% | -3.1%, +1.3% | -4.7%, -0.1% | -24.8%, -5.6% |
 | shell model 2 | +1.1%, +0.5% | -0.1%, +0.5% | -0.8%, -0.1% | -1.1%, -0.6% | -3.6%, -1.7% | -4.9%, -2.4% | -24.8%, -6.8% |
 | Materials Project | +12.8%, +10.0% | +7.1%, +9.7% | +3.2%, +6.6% | +0.7%, +3.7% | -3.1%, +0.8% | -4.7%, -0.5% | -24.8%, -5.8% |
 
 Against NIST-JANAF the entropy implies phonon energies +3.7% (file),
-+2.6% (phonondb), 0.0% (shell model) and +2.1% (Materials Project) from
-those of the curves at 100 K, +1.5%, +0.2%, -3.1% and -0.4% at 298.15 K.
++2.6% (phonondb), 0.0% (shell model 2), +2.1% (Materials Project) and
++2.4% (shell model II) from those of the curves at 100 K, +1.5%, +0.2%,
+-3.1%, -0.4% and +0.2% at 298.15 K. The proposed shell model II is too
+soft from 10 to 60 K (Cv up to +10%), as a model fitted at 300 K is
+expected to be, but less so than phonondb.
 Above 300 K Cp exceeds the harmonic Cv of all candidates alike (thermal
 expansion of NaCl, Cp - Cv about 5% at 298 K).
 
@@ -251,18 +322,19 @@ expansion of NaCl, Cp - Cv about 5% at 298 K).
 
 ### Displacements
 
-| | Na | Cl | file | phonondb | shell model 2 | Materials Project |
-| --- | --- | --- | --- | --- | --- | --- |
-| Butt et al. 1993, recommended, 293 K | 0.02178 | 0.01786 | +9.4%, +13.3% | +1.1%, +3.8% | -8.7%, -6.4% | -5.6%, 0.0% |
-| Mettler et al. 2023, single crystal, 295 K | 0.0231(5) | 0.0204(4) | +3.9%, -0.2% | -4.0%, -8.6% | -13.4%, -17.5% | -10.4%, -11.9% |
-| Merisalo and Paakkari 1967, powder (TDS corrected), 300 K | 0.0233 | 0.0182 | +4.6%, +13.5% | -3.4%, +3.9% | -12.8%, -6.2% | -9.8%, +0.2% |
+| | Na | Cl | file | phonondb | shell model 2 | Materials Project | shell model II (proposed) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Butt et al. 1993, recommended, 293 K | 0.02178 | 0.01786 | +9.4%, +13.3% | +1.1%, +3.8% | -8.7%, -6.4% | -5.6%, 0.0% | -1.9%, -2.5% |
+| Mettler et al. 2023, single crystal, 295 K | 0.0231(5) | 0.0204(4) | +3.9%, -0.2% | -4.0%, -8.6% | -13.4%, -17.5% | -10.4%, -11.9% | -6.9%, -14.1% |
+| Merisalo and Paakkari 1967, powder (TDS corrected), 300 K | 0.0233 | 0.0182 | +4.6%, +13.5% | -3.4%, +3.9% | -12.8%, -6.2% | -9.8%, +0.2% | -6.2%, -2.4% |
 
 (Measured msd in Aa^2, deviations Na, Cl.) The measurements spread by
 about 7% (Na) and 14% (Cl). The ratio B(Na)/B(Cl) of Mettler et al. (1.13)
 is far from those of the other two (1.22 and 1.28) and of the
 calculations (1.15 to 1.19). Butt et al. combine ten measurements, so they
-weigh most here. At 77 K the proposed file gives 0.00765 and 0.00611
-Aa^2, the shell model 0.00708 and 0.00563.
+weigh most here. At 77 K the proposed file gives 0.00749 and 0.00581
+Aa^2, phonondb 0.00765 and 0.00611, the shell model 2 0.00708 and
+0.00563.
 
 ![msd](results/plots/msd.svg)
 
@@ -270,9 +342,9 @@ Aa^2, the shell model 0.00708 and 0.00563.
 
 Total cross sections of the proposed file and the file of NCrystal 4.4.6
 differ by less than 0.1% from 1 to 10 Aa at 293 and 77 K (Cl absorption
-dominates). The Bragg cross section from 0.9 to 1.1 Aa is 8.0% higher at
-293 K (3.1% at 77 K), from the smaller msd (shell model +17.8%, Materials
-Project +11.8%).
+dominates). The Bragg cross section from 0.9 to 1.1 Aa is 13.6% higher
+at 293 K (5.1% at 77 K), from the smaller msd (phonondb +8.0%, shell
+model 2 +17.8%, Materials Project +11.8%).
 
 ![Total cross sections](results/plots/xs.svg)
 
@@ -292,9 +364,9 @@ above NCrystal Na from 0.02 to 10 eV, while Koester et al. agree within
 
 `results/datalib/` holds the page for the proposed file
 (`validation/NaCl_sg225_SodiumChloride.toml`, written by
-`scripts/plots.py`, with the summary of `results/summary.md`), the shell
-model and the Materials Project as extra data files, and the literature
-data. Plots on the page:
+`scripts/plots.py`, with the summary of `results/summary.md`),
+phonondb, the shell model 2 and the Materials Project as extra data
+files, and the literature data. Plots on the page:
 
 - heat capacity below 40 K: Morrison and Patterson, 2.95 to 40 K (via
   Archer 1992),
@@ -306,13 +378,14 @@ data. Plots on the page:
   K), Merisalo and Paakkari 1967 (300 K). Missing: any measurement below
   room temperature (Merisalo and Paakkari 78 and 202 K in a figure only),
 - phonon spectrum: no measured data,
-- dispersion: Raunio et al. 1969 (80 K, zone boundary at 300 K), Lowndes
-  and Martin TO (2 and 290 K), with the branches of phonondb, the shell
-  model and the Materials Project (on request). Missing: the full
-  dispersion at room temperature (Schmunk and Winder 1970, not available)
-  and sound velocities of measured elastic constants (Fugate and Schuele
-  1966, Gluyas 1967, not available). The W point (Table III) is not on a
-  plotted direction (README table only),
+- dispersion: Raunio et al. 1969 (80 K, zone boundary at 300 K),
+  Schmunk and Winder 1970 (Gamma, X and L at 300 K), Lowndes and Martin
+  TO (2 and 290 K), with the branches of the shell model II, phonondb,
+  the shell model 2 and the Materials Project (on request), and the sound
+  velocities of the elastic constants of Fugate and Schuele at 77.3 K (on
+  request). Missing: the full dispersion at room temperature (Schmunk and
+  Winder in a figure only). The W point (Table III) is not on a plotted
+  direction (README table only),
 - total cross section: Koester et al. 1979 at 1.26 and 5.19 eV. Missing:
   any thermal measurement on NaCl.
 
@@ -360,12 +433,23 @@ sampled on a Gamma-centred 100^3 mesh reduced by the cubic symmetry
 file. Its msd at 300 K from the mesh sums are 0.02016 (Na) and 0.01694
 (Cl) Aa^2.
 
+The shell model II of Schmunk and Winder (Table 2) uses the notation of
+Cowley et al. 1963 with A', B' between the positive ions (Na) and A'', B''
+between the negative ions (Cl), polarisabilities in units of v. With
+that assignment the script gives C11, C12, C44 = 5.14, 1.16, 1.37 x 1e11
+dyn/cm^2, the printed 5.149, 1.164, 1.371 (model I: 5.01, 1.16, 1.25
+against 5.021, 1.164, 1.250). With the ions exchanged the elastic
+constants are further off. B12 is printed (B = -0.971), so no
+equilibrium condition is applied. The cell is that of Fugate and Schuele
+at 295 K. Mesh, broadening and E^2 extension as for model 2.
+
 ## Open issues
 
-See `open.json`: the choice of the VDOS (phonondb proposed, shell model as
-the alternative for cryogenic use), the header update if the VDOS is
-kept, and three papers that would test the candidates at room
-temperature.
+See `open.json`: the choice of the VDOS (shell model II of Schmunk and
+Winder proposed, phonondb and the shell model 2 of Raunio and Rolandson
+as alternatives), the header update if the VDOS is kept, and the paper of
+Gluyas 1967 (room temperature elastic constants, in part covered by the
+averages of Schmunk and Winder).
 
 ## References
 
@@ -387,6 +471,12 @@ temperature.
   https://doi.org/10.1039/D3CC03727D
 - R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473,
   https://doi.org/10.1098/rspa.1969.0021
+- R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970) 131,
+  https://doi.org/10.1016/0022-3697(70)90294-5
+- R. Q. Fugate and D. E. Schuele, J. Phys. Chem. Solids 27 (1966) 493,
+  https://doi.org/10.1016/0022-3697(66)90191-0
+- R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys.
+  Rev. 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
 - L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 292 (1979) 95
   (EXFOR 21660012, 21660017).
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

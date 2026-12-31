@@ -1,0 +1,11 @@
+# Fugate and Schuele 1966, Table 1 (p. 495): lattice constant (Aa), X-ray
+# density (g/cm^3) and linear thermal expansion (1e-6/K) of NaCl at 295,
+# 77.3 and 4.2 K (the last two from thermal expansion data), length of the
+# [110] crystal (mm) and the isothermal bulk modulus (1e11 dyn/cm^2) at
+# 295 K.
+quantity,T295,T77,T4
+a_AA,5.6393,5.5983,5.5953
+density_g_per_cm3,2.1644,2.2123,2.2159
+expansion_1e-6_per_K,39.9,19.7,0.01
+length_110_mm,19.068,18.930,18.920
+bulk_isothermal,2.339,,

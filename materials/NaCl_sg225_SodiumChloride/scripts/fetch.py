@@ -56,11 +56,12 @@ NaCl,1.72,0.02,1.41,0.01,1.53,0.02,278,2
 # dielectric constant eps0 (Table 2, p. 481, accurate to better than 0.5%),
 # transverse optic frequency omega0 (cm^-1) from the transmission minimum of
 # thin films (Table 3, p. 482, uncertainty about 0.5%) and eps_inf (Table 6,
-# p. 483, from the Sellmeier fits of Table 5 at 4 K and 290 K), at 2 K and
+# p. 483, from the Sellmeier fits of Table 5 at 4 K and 290 K), and the
+# Szigeti charge e*/e (Table 7, p. 484, uncertainty about 1%), at 2 K and
 # 290 K.
-T_K,eps0,omega_TO_invcm,eps_inf
-2,5.45,178,2.35
-290,5.90,164,2.33
+T_K,eps0,omega_TO_invcm,eps_inf,szigeti
+2,5.45,178,2.35,0.76
+290,5.90,164,2.33,0.77
 ''' ),
     'archer1992_table2a.csv' : ( '10.1063/1.555913', (
         'D. G. Archer, J. Phys. Chem. Ref. Data 21 (1992) 1' ), '''\
@@ -373,6 +374,109 @@ B_Na,B_Cl,M,reference
 1.29,1.15,1.20,"Polycrystal, X-rays (Vihinen, 1960)"
 1.25,1.00,1.10,"Single-crystal, X-rays (Witte & Wolfel, 1955)"
 1.25,1.12,1.17,"Single-crystal, X-rays (Renninger, 1952)"
+''' ),
+    'schmunk1970_table1.csv' : ( '10.1016/0022-3697(70)90294-5', (
+        'R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970)'
+        ' 131' ), '''\
+# Schmunk and Winder 1970, Table 1 (p. 135): phonon frequencies (1e12 Hz)
+# of NaCl at the symmetry points Gamma, X and L measured by inelastic
+# neutron scattering at 300 K, with errors, and the values at 80 K of
+# Almqvist et al. as they quote them. Empty: not given.
+point,mode,nu_300K,err_300K,nu_80K,err_80K
+Gamma,TO,4.90,0.10,5.17,0.03
+Gamma,LO,7.85,0.20,7.83,0.06
+X,LO,5.46,0.12,5.79,0.03
+X,TO,5.22,0.10,5.41,0.03
+X,LA,4.28,0.08,4.23,0.016
+X,TA,2.60,0.07,2.63,0.016
+L,LO,6.77,0.20,6.89,0.06
+L,TO,,,4.28,0.03
+L,LA,5.22,0.10,5.36,0.03
+L,TA,3.53,0.08,3.63,0.03
+''' ),
+    'schmunk1970_table2.csv' : ( '10.1016/0022-3697(70)90294-5', (
+        'R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970)'
+        ' 131' ), '''\
+# Schmunk and Winder 1970, Table 2 (p. 136): parameters of the models
+# fitted to the dispersion at 300 K: I rigid ion (7 parameters), II shell
+# model (11), III shell model (14, with gamma, beta(12), beta(21) of Cochran
+# et al. for PbTe). Force constants in e^2/2v, Z and d in e, alpha in units
+# of v (printed "1/v"), v the volume of the primitive cell. chi: fitting
+# error, epsilon (eps_inf) and C11, C12, C44 (1e11 dyn/cm^2) given by the
+# models. Empty: not in the model.
+parameter,I,II,III
+A,6.276,10.264,5.885
+B,-0.127,-0.971,-0.734
+A',0.750,-0.427,0.106
+B',-0.140,0.022,-0.122
+A'',0.646,0.597,1.581
+B'',-0.003,-0.025,0.241
+Z,0.630,0.968,0.664
+alpha1,,0.011,0
+d1,,-0.035,-0.019
+alpha2,,0.058,0.079
+d2,,0.194,0.054
+gamma,,,-4.191
+beta(12),,,10.921
+beta(21),,,-1.889
+chi,2.82,1.13,0.950
+epsilon,1.00,2.19,2.30
+C11,5.021,5.149,4.964
+C12,1.164,1.164,1.259
+C44,1.250,1.371,1.291
+''' ),
+    'schmunk1970_text.csv' : ( '10.1016/0022-3697(70)90294-5', (
+        'R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970)'
+        ' 131' ), '''\
+# Schmunk and Winder 1970, text of p. 136: the elastic constants of NaCl at
+# room temperature that they fitted (averages of five measured sets, their
+# reference 20), with errors, 1e11 dyn/cm^2, and the measured eps_inf they
+# compare with.
+quantity,value,err
+C11,4.94,0.05
+C12,1.28,0.05
+C44,1.280,0.011
+eps_inf,2.31,
+''' ),
+    'fugate1966_table1.csv' : ( '10.1016/0022-3697(66)90191-0', (
+        'R. Q. Fugate and D. E. Schuele, J. Phys. Chem. Solids 27 (1966)'
+        ' 493' ), '''\
+# Fugate and Schuele 1966, Table 1 (p. 495): lattice constant (Aa), X-ray
+# density (g/cm^3) and linear thermal expansion (1e-6/K) of NaCl at 295,
+# 77.3 and 4.2 K (the last two from thermal expansion data), length of the
+# [110] crystal (mm) and the isothermal bulk modulus (1e11 dyn/cm^2) at
+# 295 K.
+quantity,T295,T77,T4
+a_AA,5.6393,5.5983,5.5953
+density_g_per_cm3,2.1644,2.2123,2.2159
+expansion_1e-6_per_K,39.9,19.7,0.01
+length_110_mm,19.068,18.930,18.920
+bulk_isothermal,2.339,,
+''' ),
+    'fugate1966_table2.csv' : ( '10.1016/0022-3697(66)90191-0', (
+        'R. Q. Fugate and D. E. Schuele, J. Phys. Chem. Solids 27 (1966)'
+        ' 493' ), '''\
+# Fugate and Schuele 1966, Table 2 (p. 496): sound velocities (1e5 cm/s)
+# along [110] and adiabatic elastic constants (1e11 dyn/cm^2) of NaCl at
+# 77.3 and 4.2 K: longitudinal C'L = (C11+C12+2C44)/2, transverse polarised
+# along [1-10] C' = (C11-C12)/2 and along [001] C44, and Bs = (C11+2C12)/3.
+# Absolute uncertainty no more than 0.5% (p. 496).
+T_K,quantity,CL,Cprime,C44,Bs
+77.3,velocity,4.661,3.205,2.457,
+77.3,elastic_constant,4.807,2.272,1.335,2.715
+4.2,velocity,4.678,3.236,2.457,
+4.2,elastic_constant,4.850,2.321,1.337,2.739
+''' ),
+    'fugate1966_table3.csv' : ( '10.1016/0022-3697(66)90191-0', (
+        'R. Q. Fugate and D. E. Schuele, J. Phys. Chem. Solids 27 (1966)'
+        ' 493' ), '''\
+# Fugate and Schuele 1966, Table 3 (p. 497): C11, C12, C44 and Bs (1e11
+# dyn/cm^2) of NaCl at 4.2 K, this work (Authors) and as quoted from Lewis
+# et al. and Overton and Swim.
+investigator,C11,C12,C44,Bs
+Authors,5.834,1.192,1.337,2.739
+Lewis et al.,5.733,1.123,1.331,2.660
+Overton and Swim,5.750,0.986,1.327,2.574
 ''' ) }
 
 def tables( p ):

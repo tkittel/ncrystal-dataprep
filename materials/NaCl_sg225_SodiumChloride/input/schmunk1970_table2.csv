@@ -1,0 +1,27 @@
+# Schmunk and Winder 1970, Table 2 (p. 136): parameters of the models
+# fitted to the dispersion at 300 K: I rigid ion (7 parameters), II shell
+# model (11), III shell model (14, with gamma, beta(12), beta(21) of Cochran
+# et al. for PbTe). Force constants in e^2/2v, Z and d in e, alpha in units
+# of v (printed "1/v"), v the volume of the primitive cell. chi: fitting
+# error, epsilon (eps_inf) and C11, C12, C44 (1e11 dyn/cm^2) given by the
+# models. Empty: not in the model.
+parameter,I,II,III
+A,6.276,10.264,5.885
+B,-0.127,-0.971,-0.734
+A',0.750,-0.427,0.106
+B',-0.140,0.022,-0.122
+A'',0.646,0.597,1.581
+B'',-0.003,-0.025,0.241
+Z,0.630,0.968,0.664
+alpha1,,0.011,0
+d1,,-0.035,-0.019
+alpha2,,0.058,0.079
+d2,,0.194,0.054
+gamma,,,-4.191
+beta(12),,,10.921
+beta(21),,,-1.889
+chi,2.82,1.13,0.950
+epsilon,1.00,2.19,2.30
+C11,5.021,5.149,4.964
+C12,1.164,1.164,1.259
+C44,1.250,1.371,1.291

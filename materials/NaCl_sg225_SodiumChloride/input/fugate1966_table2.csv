@@ -1,0 +1,10 @@
+# Fugate and Schuele 1966, Table 2 (p. 496): sound velocities (1e5 cm/s)
+# along [110] and adiabatic elastic constants (1e11 dyn/cm^2) of NaCl at
+# 77.3 and 4.2 K: longitudinal C'L = (C11+C12+2C44)/2, transverse polarised
+# along [1-10] C' = (C11-C12)/2 and along [001] C44, and Bs = (C11+2C12)/3.
+# Absolute uncertainty no more than 0.5% (p. 496).
+T_K,quantity,CL,Cprime,C44,Bs
+77.3,velocity,4.661,3.205,2.457,
+77.3,elastic_constant,4.807,2.272,1.335,2.715
+4.2,velocity,4.678,3.236,2.457,
+4.2,elastic_constant,4.850,2.321,1.337,2.739

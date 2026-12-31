@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-
 ################################################################################
 ##                                                                            ##
 ##  This file is part of NCrystal (see https://mctools.github.io/ncrystal/)   ##
@@ -21,23 +20,24 @@
 ##                                                                            ##
 ################################################################################
 
-
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the data file and of phonondb), msd against the temperature
-# factor of Butt et al. 1993, heat capacity and entropy against NIST-JANAF,
-# phonon branches against the optical frequencies at Gamma of Lowndes and
-# Martin 1969, and total cross sections of the data file and the proposed
-# one. Also the files for ncrystal-datalib, for the proposed file (VDOS of
-# phonondb with the LO-TO splitting) as the data file: validation plots,
-# the data of NIST-JANAF and Lowndes and Martin, and the branches of
-# phonondb.
+# curves (of the data file, of shell model IV of Buhrer 1970 and of
+# phonondb), msd against the temperature factor of Butt et al. 1993, heat
+# capacity against the calorimetry of Westrum and Pitzer 1949 and
+# NIST-JANAF, phonon branches against the frequencies measured by Buhrer
+# 1970 and the optical frequencies at Gamma of Lowndes and Martin 1969, and
+# total cross sections of the data file and the proposed one. Also the
+# files for ncrystal-datalib, for the proposed file (VDOS of shell model
+# IV) as the data file: validation plots, the measured data, and the
+# branches of the shell model and of phonondb.
 
 import functools
 import json
 
 import NCrystal as NC
 import numpy as np
-from produce import cell_phonondb, fn, phonondb_url
+import shellmodel as sm
+from produce import cell_phonondb, fn, fn_phonondb, phonondb_url
 from scipy.optimize import linear_sum_assignment
 
 from ncdataprep import compare, matutils, phonons, plots
@@ -46,18 +46,31 @@ janaf_table = 'F-017'
 elements = ( 'K', 'F' )
 INVCM = 0.12398419843320026 # meV per cm-1
 THZ = 4.135667696 # meV per THz
+# Defined calorie of Westrum and Pitzer: 4.1833 international joules, the
+# unit later stated as 4.1840 J.
+CAL = 4.1840
+# Temperature ranges (K) of the mean Cv/Cp - 1 against Westrum and Pitzer.
+ranges = ( ( 16, 25 ), ( 25, 50 ), ( 50, 100 ), ( 100, 200 ), ( 200, 323 ) )
+DENSITY = 2.5242e3 # kg/m3, of the cell of the data file (a = 5.347 Aa)
 
 def files():
     return ( ( 'data file (NCrystal 4.4.6)',
                matutils.subdir( 'results' ) / fn ),
-             ( 'proposed file, VDOS of phonondb',
-               matutils.subdir( 'output' ) / fn ) )
+             ( 'proposed file, VDOS of shell model IV',
+               matutils.subdir( 'output' ) / fn ),
+             ( 'alternative, VDOS of phonondb',
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def vdos_files():
     return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
                files()[0][1] ),
-             ( compare.proposed( 'phonondb mp-463 (PBEsol, with LO-TO)' ),
-               files()[1][1] ) )
+             ( compare.proposed( 'shell model IV of Buhrer 1970' ),
+               files()[1][1] ),
+             ( compare.candidate( 'phonondb mp-463 (PBEsol, with LO-TO)' ),
+               files()[2][1] ) )
+
+def short( k ):
+    return ( 'file', 'shell model IV', 'phonondb' )[k]
 
 def read_csv( name ):
     # Rows of a CSV file of input/ (comment lines skipped) as dicts.
@@ -81,6 +94,50 @@ def butt():
     r = read_csv( 'butt1993_table1.csv' )[0]
     return float( r['T_K'] ), float( r['Bbar_AA2'] ), float(
         r['Bbar_err_AA2'] )
+
+def westrum():
+    # T (K) and Cp (J/(K mol atoms)) of Table I of Westrum and Pitzer 1949
+    # (per mol of KF divided by 2), sorted by temperature (58.99 K is
+    # printed before 58.50 K).
+    r = sorted( read_csv( 'westrum1949_table1.csv' ),
+                key = lambda x: float( x['T(K)'] ) )
+    return ( np.array( [ float( x['T(K)'] ) for x in r ] ),
+             CAL * np.array( [ float( x['Cp(cal/deg/mol)'] ) for x in r ] )
+             / 2 )
+
+def westrum_entropy():
+    # S(298.16 K) of Table IX and its uncertainty, J/(K mol KF).
+    r = next( x for x in read_csv( 'westrum1949_table9.csv' )
+              if x['range(K)'].startswith( '16' ) )
+    return CAL * float( r['total'] ), CAL * float( r['uncertainty'] )
+
+def elastic():
+    # c11, c12, c44 (Pa) of Table 1 of Buhrer 1970 (Marshall and Miller).
+    r = { x['quantity'].split()[0] : float( x['value'] )
+          for x in read_csv( 'buhrer1970_table1.csv' ) }
+    return tuple( 1e10 * r[k] for k in ( 'c11', 'c12', 'c44' ) )
+
+def sound_of( c11, c12, c44, rho = DENSITY ):
+    # Sound velocities (km/s): L and T along [100], L, T [1-10] and T [001]
+    # along [110].
+    return np.sqrt( np.array( [ c11, c44, ( c11 + c12 + 2 * c44 ) / 2,
+                                ( c11 - c12 ) / 2, c44 ] ) / rho ) / 1e3
+
+def debye_limit( c11, c12, c44, rho = DENSITY ):
+    # Debye temperature (K) of elastic constants (Pa), averaging 1/v^3 over
+    # directions (Christoffel), with the number density of atoms of the
+    # data file.
+    rng = np.random.default_rng( 1 )
+    d = rng.normal( size = ( 20000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:,None]
+    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
+    for i in range( 3 ):
+        G[:,i,i] = ( c11 - c44 ) * d[:,i]**2 + c44
+    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
+    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
+    nd = 8 / ( 5.347e-10 )**3
+    hbar, kb = 1.054571817e-34, 1.380649e-23
+    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
 
 def mass_weighted( msd ):
     # Mass-weighted mean of the msd of K and F (as Bbar of Butt et al.).
@@ -200,23 +257,6 @@ def modes( nac, hs ):
                     with_eigenvectors = True )
     return ph.qpoints.frequencies, ph.qpoints.eigenvectors
 
-def bands():
-    # Branches (THz) of phonondb with and without the non-analytic term
-    # along the directions, at xi in steps of 0.01. At xi=0 the limit along
-    # the direction (LO split from TO with the non-analytic term).
-    out = { True : {}, False : {} }
-    for name, ( h, xmax ) in directions.items():
-        xi = np.round( np.arange( 0, xmax + 1e-9, 0.01 ), 2 )
-        hs = np.outer( np.maximum( xi, 1e-4 ), h )
-        for nac, d in out.items():
-            x = track( *modes( nac, hs ) )
-            order = np.argsort( x[1] )
-            d[name] = {
-                'xi' : xi.tolist(), 'branches' : x.T[order],
-                'max_second_difference' : float( np.abs( np.diff(
-                    x, 2, axis = 0 ) ).max() ) }
-    return out
-
 def gamma_modes():
     # TO and LO energies (meV) at Gamma of phonondb with and without the
     # non-analytic term.
@@ -226,37 +266,6 @@ def gamma_modes():
     return { 'nac' : ( THZ * g[3], THZ * g[5] ),
              'nonac' : ( THZ * g0[3], THZ * g0[5] ) }
 
-def plot_dispersion( plt, b ):
-    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.8 ), sharey = True,
-                             layout = 'constrained',
-                             width_ratios = [ 1, 1, 0.87 ] )
-    lw = lowndes()
-    for ax, ( name, d ) in zip( axs, b[True].items(), strict = True ):
-        for nac, lbl, st in ( ( False, compare.old(
-                'phonondb without LO-TO (as NCrystal 4.4.6)' ),
-                                { 'color' : '0.55', 'lw' : 2.0 } ),
-                              ( True, compare.proposed(
-                                  'phonondb mp-463 with LO-TO' ),
-                                { 'color' : 'C3', 'lw' : 1.0 } ) ):
-            for i, br in enumerate( b[nac][name]['branches'] ):
-                ax.plot( d['xi'], THZ * np.asarray( br ),
-                         label = lbl if i == 0 and name == 'Gamma-X'
-                         else None, **st )
-        ax.set_title( name, loc = 'left' )
-        ax.set_xlim( 0, d['xi'][-1] )
-        ax.set_xlabel( 'xi' )
-    for t, mk in ( ( 290.0, 'o' ), ( 2.0, 's' ) ):
-        to, lo = lw[t][:2]
-        axs[0].plot( [ 0, 0 ], [ to, lo ], mk, color = 'k', ms = 4,
-                     clip_on = False, mfc = 'k' if t > 100 else 'none',
-                     label = compare.measured(
-                         f'Lowndes and Martin 1969, {t:g} K (LO from LST)' ) )
-    axs[0].set_ylabel( 'Phonon energy [meV]' )
-    axs[0].set_ylim( 0, 45 )
-    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
-                fontsize = 6 )
-    plots.save( fig, 'dispersion.svg' )
-
 def plot_xs( plt ):
     # Total cross sections of the data file and the proposed one, at 293.15
     # and 77 K, and their ratio.
@@ -265,13 +274,14 @@ def plot_xs( plt ):
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
         xs = []
-        for ( lbl, f ), ls in zip( files(), ( '-', '--' ), strict = True ):
+        for ( lbl, f ), ls in zip( files()[:2], ( '-', '--' ),
+                                   strict = True ):
             m = NC.load( f'{f};temp={t}' )
             xs.append( compare.total_xs( m, wl ) )
             axs[0].plot( wl, xs[-1], ls, color = f'C{i}', lw = 1,
                          label = f'{lbl}, {t}' )
         el = [ NC.load( f'{f};temp={t};comp=coh_elas' ).scatter.xsect(
-            wl = [ 1.0, 2.0 ] ) for _, f in files() ]
+            wl = [ 1.0, 2.0 ] ) for _, f in files()[:2] ]
         print( f'{t}: proposed/data file - 1 of the coherent elastic cross'
                f' section at 1 and 2 Aa: {el[1][0] / el[0][0] - 1:+.4f},'
                f' {el[1][1] / el[0][1] - 1:+.4f}' )
@@ -291,6 +301,194 @@ def plot_xs( plt ):
     axs[1].set_xlim( wl[0], wl[-1] )
     axs[1].legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+
+def pct( x ):
+    return f'{100 * abs( x ):.1f}%'
+
+def q( text ):
+    return json.dumps( text, ensure_ascii = False )
+
+def signed( xs ):
+    t = [ f'{round( 100 * x, 1 ) + 0.0:+.1f}%' for x in xs ]
+    return ', '.join( t[:-1] ) + ' and ' + t[-1]
+
+def ref( authors, title, publication, year, doi ):
+    return { 'authors' : authors, 'title' : title,
+             'publication' : publication, 'year' : year, 'doi' : doi }
+
+def westrum_numbers():
+    # Against Westrum and Pitzer, per data file of files(): Cv/Cp-1 at their
+    # points and its mean over each of ranges, S(298.15 K) / S(298.16 K) of
+    # their Table IX - 1, S/S-1 against the entropy of their rows at 25, 50
+    # and 100 K (T^3 law below 16 K), and the Debye temperature at 0 K (as
+    # NCrystal extends the curves, E^2 below their grid, from Cv/T^3 at 1 K).
+    T, cp = westrum()
+    s0, _ = westrum_entropy()
+    sm_ = compare.entropy_of_cp( T, cp )
+    masks = compare.in_ranges( T, ranges, closed = True )
+    out = []
+    for _, f in files():
+        d = compare.cv_file( f, T ) / cp - 1
+        out.append( {
+            'rows' : d, 'ranges' : [ float( d[k].mean() ) for k in masks ],
+            's298' : float( 2 * compare.entropy_file( f, [ 298.15 ] )[0]
+                            / s0 - 1 ),
+            's' : { t : float( compare.entropy_file( f, [ t ] )[0]
+                               / sm_( t ) - 1 ) for t in ( 25, 50, 100 ) },
+            'theta0' : float( compare.debye_from_t3(
+                compare.cv_file( f, [ 1.0 ] )[0] ) ) } )
+    return out
+
+def plot_westrum( plt ):
+    # Cv of the candidates against the Cp of Westrum and Pitzer, Cv/Cp-1 at
+    # their points, and the Debye temperatures of both (with that of the
+    # elastic constants of Buhrer's Table 1 at the lowest temperature).
+    T, cp = westrum()
+    Tc = np.linspace( 2, 330, 165 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    vf = vdos_files()
+    for ( lbl, f ), st in zip( vf, compare.styles( [ lb for lb, _ in vf ] ),
+                               strict = True ):
+        cv = compare.cv_file( f, Tc )
+        axs[0].plot( Tc, cv, label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Tc, compare.debye_from_cv( Tc, cv ), **st )
+    meas = compare.measured( 'Westrum and Pitzer 1949' )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {meas}' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3 )
+    axs[2].plot( [ 2 ], [ debye_limit( *elastic() ) ], 'ks', ms = 4,
+                 mfc = 'none', clip_on = False, label = compare.measured(
+                     'elastic constants at room temperature (Buhrer 1970,'
+                     ' Table 1)' ) )
+    axs[0].set_ylabel( 'Cv or Cp [J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_ylim( -6, 20 )
+    axs[2].set_ylabel( 'Debye temperature [K]' )
+    axs[2].set_ylim( 260, 345 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, 330 )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[2].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'heatcapacity_lowtemp.svg' )
+
+def sound( fmodes, a, k = 0.002 ):
+    # Sound velocities (km/s) as in sound_of, from the acoustic modes of a
+    # calculation fmodes(hs) (hs in units of 2 pi/a, a in Aa) at a reduced
+    # wave vector k, each picked by its polarisation.
+    out = []
+    for dn, pn in ( ( ( 1, 0, 0 ), ( 1, 0, 0 ) ), ( ( 1, 0, 0 ), ( 0, 1, 0 ) ),
+                    ( ( 1, 1, 0 ), ( 1, 1, 0 ) ), ( ( 1, 1, 0 ), ( 1, -1, 0 ) ),
+                    ( ( 1, 1, 0 ), ( 0, 0, 1 ) ) ):
+        d = np.array( dn, float ) / np.linalg.norm( dn )
+        pol = np.array( pn, float ) / np.linalg.norm( pn )
+        f, v = fmodes( k * d[None,:] )
+        w = [ abs( pol @ ( v[0][0:3,j] + v[0][3:6,j] ) )**2
+              for j in range( 3 ) ]
+        j = int( np.argmax( w ) )
+        out.append( f[0][j] * 1e12 * a * 1e-10 / k / 1e3 )
+    return np.array( out )
+
+def calcs():
+    # The calculations with force constants: key, label, modes, lattice
+    # parameter (Aa) for the sound velocities.
+    p = sm.model()
+    return ( ( 'shell', 'shell model IV of Buhrer 1970', sm.model_modes( p ),
+               p['a'] ),
+             ( 'phonondb', 'phonondb mp-463 with LO-TO',
+               lambda hs: modes( True, hs ), cell_phonondb() ),
+             ( 'nonac', 'phonondb without LO-TO (as NCrystal 4.4.6)',
+               lambda hs: modes( False, hs ), cell_phonondb() ) )
+
+def bands():
+    # Branches (THz) of each calculation along the directions, at xi in steps
+    # of 0.01, followed through crossings. At xi=0 the limit along the
+    # direction (LO split from TO where there is the non-analytic term).
+    out = {}
+    for key, _, fm, _ in calcs():
+        out[key] = {}
+        for name, ( h, xmax ) in directions.items():
+            xi = np.round( np.arange( 0, xmax + 1e-9, 0.01 ), 2 )
+            hs = np.outer( np.maximum( xi, 1e-4 ), h )
+            x = track( *fm( hs ) )
+            order = np.argsort( x[1] )
+            out[key][name] = {
+                'xi' : xi.tolist(), 'branches' : x.T[order],
+                'max_second_difference' : float( np.abs( np.diff(
+                    x, 2, axis = 0 ) ).max() ) }
+    return out
+
+def deviations():
+    # Relative differences of each calculation to the frequencies of Table
+    # 2 of Buhrer: {key: array}, and the points.
+    pts = sm.buhrer()
+    meas = np.array( [ p['frequency'] for p in pts ] )
+    return pts, { k : sm.at_points( fm, pts ) / meas - 1
+                  for k, _, fm, _ in calcs() }
+
+def stats( d ):
+    return ( f'{100 * d.mean():+.1f}% on average (rms'
+             f' {100 * np.sqrt( np.mean( d**2 ) ):.1f}%)' )
+
+def dispersion_numbers():
+    pts, dev = deviations()
+    out = {}
+    for k, lbl, _, _ in calcs():
+        d = dev[k]
+        out[k] = { 'all' : d }
+        txt = f'{lbl}: against Buhrer ({len( d )} modes) {stats( d )}'
+        for b in sm.BRANCHES:
+            sel = np.array( [ p['branch'] == b for p in pts ] )
+            out[k][b] = d[sel]
+            txt += f'; {b} ({sel.sum()}) {stats( d[sel] )}'
+        print( txt )
+    return out
+
+def plot_dispersion( plt, b ):
+    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.8 ), sharey = True,
+                             layout = 'constrained',
+                             width_ratios = [ 1, 1, 0.87 ] )
+    lw = lowndes()
+    pts = sm.buhrer()
+    dn = { 'Gamma-X' : '[00z]', 'Gamma-K-X' : '[zz0]', 'Gamma-L' : '[zzz]' }
+    st = { 'nonac' : { 'color' : '0.55', 'lw' : 2.0 },
+           'shell' : { 'color' : 'C3', 'lw' : 1.2 },
+           'phonondb' : { 'color' : 'C0', 'lw' : 0.8, 'ls' : '--' } }
+    lbl = { 'nonac' : compare.old( 'phonondb without LO-TO (as NCrystal'
+                                   ' 4.4.6)' ),
+            'shell' : compare.proposed( 'shell model IV of Buhrer 1970' ),
+            'phonondb' : compare.candidate( 'phonondb mp-463 with LO-TO' ) }
+    for ax, name in zip( axs, directions, strict = True ):
+        for k in ( 'nonac', 'phonondb', 'shell' ):
+            d = b[k][name]
+            for i, br in enumerate( d['branches'] ):
+                ax.plot( d['xi'], THZ * np.asarray( br ),
+                         label = lbl[k] if i == 0 and name == 'Gamma-X'
+                         else None, **st[k] )
+        p = [ x for x in pts if x['direction'] == dn[name] ]
+        ax.errorbar( [ x['zeta'] for x in p ],
+                     [ THZ * x['frequency'] for x in p ],
+                     yerr = [ THZ * x['err'] for x in p ], fmt = 'o', ms = 3,
+                     color = 'k', mfc = 'none', capsize = 1.5, lw = 0.8,
+                     clip_on = False, label = compare.measured(
+                         'Buhrer 1970, room temperature' )
+                     if name == 'Gamma-X' else None )
+        ax.set_title( name, loc = 'left' )
+        ax.set_xlim( 0, directions[name][1] )
+        ax.set_xlabel( 'xi' )
+    for t, mk in ( ( 290.0, 's' ), ( 2.0, 'D' ) ):
+        to, lo = lw[t][:2]
+        axs[0].plot( [ 0, 0 ], [ to, lo ], mk, color = 'k', ms = 4,
+                     clip_on = False, mfc = 'k' if t > 100 else 'none',
+                     label = compare.measured(
+                         f'Lowndes and Martin 1969, {t:g} K (LO from LST)' ) )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, 45 )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'dispersion.svg' )
 
 def summary():
     _, bb, eb = butt()
@@ -316,19 +514,34 @@ def summary():
         f'{el} {msd[el]:.5f}' for el in elements ) + f', Bbar {bm:.3f}' )
     for k, ( to, lo ) in gamma_modes().items():
         print( f'phonondb {k}: TO {to:.2f} meV, LO {lo:.2f} meV' )
+    s = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                    .read_text() )['frequencies_THz']['model']
+    print( f'shell model IV: TO {THZ * s["Gamma"][3]:.2f} meV, LO'
+           f' {THZ * s["Gamma (LO)"][5]:.2f} meV' )
     for t, ( to, lo, tc, lc ) in lowndes().items():
         print( f'Lowndes and Martin {t:g} K: TO {tc:g} cm-1 = {to:.2f} meV,'
                f' LO (LST) {lc:.1f} cm-1 = {lo:.2f} meV' )
-
-def pct( x ):
-    return f'{100 * abs( x ):.1f}%'
-
-def q( text ):
-    return json.dumps( text, ensure_ascii = False )
-
-def signed( xs ):
-    t = [ f'{round( 100 * x, 1 ) + 0.0:+.1f}%' for x in xs ]
-    return ', '.join( t[:-1] ) + ' and ' + t[-1]
+    s0, e0 = westrum_entropy()
+    print( f'Westrum and Pitzer: S(298.16 K) {s0:.2f}({100 * e0:.0f}) J/(K'
+           ' mol KF)' )
+    for k, w in enumerate( westrum_numbers() ):
+        print( f'{short( k )}: Cv/Cp-1 by range ' + ', '.join(
+            f'{lo}-{hi} K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                ranges, w['ranges'], strict = True ) )
+               + f'; S(298.15)/S-1 {100 * w["s298"]:+.2f}%'
+               + f' ({w["s298"] * s0 / e0:+.1f} sigma); S/S-1 at '
+               + ', '.join( f'{t} K {100 * x:+.1f}%'
+                            for t, x in w['s'].items() )
+               + f'; theta0 {w["theta0"]:.1f} K' )
+    c = elastic()
+    print( f'elastic constants of Buhrer Table 1 [GPa]: {[x / 1e9 for x in c]},'
+           f' Debye temperature {debye_limit( *c ):.1f} K, sound velocities'
+           f' [km/s] {np.round( sound_of( *c ), 3 ).tolist()}' )
+    for _, lbl, fm, a in calcs():
+        v = sound( fm, a )
+        print( f'{lbl}: sound velocities [km/s]'
+               f' {np.round( v, 3 ).tolist()},'
+               f' {signed( v / sound_of( *c ) - 1 )}' )
 
 def thermo_numbers():
     # Cv/Cp-1 and the change of the phonon energies implied by the entropy
@@ -346,88 +559,137 @@ def thermo_numbers():
 # published).
 OCLIMAX = ( 'the VDOS calculated with OCLIMAX from the phonondb input files'
             ' of 2018 (by K. Ramic, without the LO-TO splitting)' )
+PDB = 'the VDOS of phonondb mp-463 (PBEsol, with the LO-TO splitting)'
 
-def validation( b ):
-    # The validation page, for the proposed file (VDOS of phonondb with the
-    # LO-TO splitting) as the data file. In files(), [0] has the curves of
-    # NCrystal 4.4.6 (named by their source), [1] is the proposed file.
-    T, S, ( ( co, so, sf ), ( cpd, spd, sp ) ) = thermo_numbers()
-    at = { t : T.index( t ) for t in ( 100, 200, 298.15, 1000 ) }
-    i3 = at[298.15]
-    serr = 0.21 # J/(K mol KF), stated for S(298.15 K) in NIST-JANAF F-017
-    temps = ( 100, 200, 298.15 )
-    _, bb, eb = butt()
-    msd = { k : msd_at( f, 293 )
-            for k, ( _, f ) in zip( ( 'o', 'p' ), files(), strict = True ) }
-    bm = { k : 8 * np.pi**2 * mass_weighted( v ) for k, v in msd.items() }
-    lw = lowndes()
-    gm = gamma_modes()
-    to290, lo290 = lw[290.0][:2]
-    e_old = compare.full_vdos( files()[0][1], 'K' )[0]
-    larger = pct( cell_phonondb() / 5.347 - 1 )
-    cp_comment = (
-        'NIST-JANAF table F-017, an evaluation of the adiabatic calorimetry'
-        ' of Westrum and Pitzer 1949 (16 to 323 K), tabulated only at 100,'
-        ' 200, 298.15 and 300 K. The harmonic Cv of'
-        f' {fn} is {signed( cpd[at[t]] for t in temps )} from Cp at 100, 200'
-        ' and 298.15 K. A harmonic Cv can not exceed Cp, so the curves are'
-        f' somewhat too soft at low energies. That of {OCLIMAX}, which ends'
-        f' at {1e3 * e_old[-1]:.1f} meV, is'
-        f' {signed( co[at[t]] for t in temps )}. At 298.15 K the two differ'
-        f' by {pct( co[i3] - cpd[i3] )}, much less than Cp exceeds the'
-        ' harmonic Cv of either (by thermal expansion and anharmonicity), so'
-        ' the plot ends at 300 K.' )
+def by_range( x ):
+    return ', '.join( f'{round( 100 * v, 1 ) + 0.0:+.1f}%' for v in x )
+
+def validation( b, disp ):
+    # The validation page, for the proposed file (VDOS of shell model IV) as
+    # the data file. In files(), [0] has the curves of NCrystal 4.4.6 (named
+    # by their source), [1] is the proposed file, [2] the alternative.
+    T, _, ( ( _, _, sf ), ( _, sps, sp ), ( _, _, sd ) ) = \
+        thermo_numbers()
+    w = westrum_numbers()
+    s0, e0 = westrum_entropy()
+    at = { t : T.index( t ) for t in ( 100, 298.15, 1000 ) }
     ks = ( at[100], at[298.15], at[1000] )
+    _, bb, eb = butt()
+    bm = [ 8 * np.pi**2 * mass_weighted( msd_at( f, 293 ) )
+           for _, f in files() ]
+    lw = lowndes()
+    to290, lo290 = lw[290.0][:2]
+    sh = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                     .read_text() )
+    sto = THZ * sh['frequencies_THz']['model']['Gamma'][3]
+    slo = THZ * sh['frequencies_THz']['model']['Gamma (LO)'][5]
+    gm = gamma_modes()
+    rng = ', '.join( f'{lo} to {hi}' for lo, hi in ranges )
+    ds = disp['shell']['all']
+    dp = disp['phonondb']['all']
+    def rms( d ):
+        return f'{100 * np.sqrt( np.mean( d**2 ) ):.1f}%'
+    pdb_reason = (
+        f'{PDB.capitalize()}. Over the {len( dp )} phonon frequencies'
+        f' measured by Buhrer 1970 at room temperature it is'
+        f' {100 * dp.mean():+.1f}% off on average (rms {rms( dp )}, shell'
+        f' model IV {100 * ds.mean():+.1f}%, rms {rms( ds )}). Its harmonic'
+        f' Cv is {by_range( w[2]["ranges"] )} from the Cp of Westrum and'
+        f' Pitzer 1949 on average over {rng} K ({fn}:'
+        f' {by_range( w[1]["ranges"] )}), so it is soft at low energies. Its'
+        f' mass-weighted mean temperature factor at 293 K is {bm[2]:.3f}'
+        f' Aa^2 ({fn}: {bm[1]:.3f}), against {bb:.2f}({100 * eb:.0f}) Aa^2'
+        ' measured (Butt et al. 1993). Its harmonic entropy at 298.15 K is'
+        f' {sd[at[298.15]]:.2f} J/(K mol KF) ({fn}: {sp[at[298.15]]:.2f}),'
+        f' against {s0:.2f}({100 * e0:.0f}) measured.' )
+    cp_comment = (
+        'Adiabatic calorimetry of Westrum and Pitzer 1949 (Table I, 16 to'
+        ' 323 K, accuracy 0.2%, several per cent at the lowest temperatures),'
+        ' and NIST-JANAF table F-017 (based on them, at 100, 200, 298.15 and'
+        f' 300 K). The harmonic Cv of {fn} is {by_range( w[1]["ranges"] )}'
+        f' from Cp on average over {rng} K, that of {PDB}'
+        f' {by_range( w[2]["ranges"] )}, that of {OCLIMAX}'
+        f' {by_range( w[0]["ranges"] )}. A harmonic Cv can not exceed Cp:'
+        ' all curves are somewhat soft at low energies, those of the shell'
+        ' model least (it was fitted to frequencies measured at room'
+        ' temperature, which are lower than at low temperatures). Their'
+        ' Debye temperatures at 0 K are'
+        f' {w[1]["theta0"]:.0f}, {w[2]["theta0"]:.0f} and'
+        f' {w[0]["theta0"]:.0f} K, against'
+        f' {debye_limit( *elastic() ):.0f} K from the elastic constants at'
+        ' room temperature (Marshall and Miller 1968, as given by Buhrer'
+        ' 1970). Above about 120 K Cp exceeds the harmonic Cv of all of them'
+        ' by thermal expansion and anharmonicity, so the plot ends at 300'
+        ' K.' )
     s_comment = (
         'NIST-JANAF table F-017 (melting point 1131 K), from the calorimetry'
-        ' of Westrum and Pitzer 1949 up to 323 K, with S(298.15 K) = 66.547 +-'
-        f' {serr} J/(K mol KF). The harmonic entropy of {fn} at 298.15 K is'
-        f' {sp[i3]:.2f} J/(K mol KF) ({( sp[i3] - S[i3] ) / serr:+.1f} times'
-        f' the uncertainty), that of {OCLIMAX} {sf[i3]:.2f}'
-        f' ({( sf[i3] - S[i3] ) / serr:+.1f} times). The entropy implies'
-        f' phonon energies which differ from those of {fn} by'
-        f' {signed( spd[k] for k in ks )} at 100, 298.15 and 1000 K, and from'
-        f' those of the OCLIMAX curves by {signed( so[k] for k in ks )},'
-        ' positive where the measured entropy is lower. Anharmonic softening'
-        ' raises the measured entropy above a harmonic one towards high'
-        ' temperatures. The only measured displacements found are a mean'
-        ' over K and F, which a plot of mean squared displacements per'
-        ' element can not show: the mass-weighted mean temperature factor of'
-        f' KF at 293 K of Butt et al. 1993 is B = {bb:.2f}({100 * eb:.0f})'
-        f' Aa^2, against {bm["p"]:.2f} Aa^2 from the curves of {fn}'
-        f' ({100 * ( bm["p"] / bb - 1 ):+.1f}%) and {bm["o"]:.2f} Aa^2 from'
-        f' the OCLIMAX curves ({100 * ( bm["o"] / bb - 1 ):+.1f}%).' )
-    msd2 = max( d['max_second_difference'] for d in b[True].values() )
+        ' of Westrum and Pitzer 1949 up to 323 K, who give S(298.16 K) ='
+        f' {s0:.2f}({100 * e0:.0f}) J/(K mol KF). The harmonic entropy of'
+        f' {fn} at 298.15 K is {sp[at[298.15]]:.2f} J/(K mol KF)'
+        f' ({100 * w[1]["s298"]:+.1f}%), that of {PDB}'
+        f' {sd[at[298.15]]:.2f} ({100 * w[2]["s298"]:+.1f}%) and that of'
+        f' {OCLIMAX} {sf[at[298.15]]:.2f} ({100 * w[0]["s298"]:+.1f}%).'
+        ' The NIST-JANAF entropy implies phonon energies which differ from'
+        f' those of {fn} by {signed( sps[k] for k in ks )} at 100, 298.15 and'
+        ' 1000 K, positive where the measured entropy is lower. Thermal'
+        ' expansion and anharmonic softening raise the measured entropy'
+        ' above a harmonic one towards high temperatures. The only measured'
+        ' displacements found are a mean over K and F, which a plot of mean'
+        ' squared displacements per element can not show: the mass-weighted'
+        ' mean temperature factor of KF at 293 K of Butt et al. 1993 is B ='
+        f' {bb:.2f}({100 * eb:.0f}) Aa^2, against {bm[1]:.3f} Aa^2 from the'
+        f' curves of {fn} ({100 * ( bm[1] / bb - 1 ):+.1f}%),'
+        f' {bm[2]:.3f} Aa^2 from {PDB} ({100 * ( bm[2] / bb - 1 ):+.1f}%)'
+        f' and {bm[0]:.3f} Aa^2 from the OCLIMAX curves'
+        f' ({100 * ( bm[0] / bb - 1 ):+.1f}%).' )
+    msd2 = max( d['max_second_difference'] for k in ( 'shell', 'phonondb' )
+                for d in b[k].values() )
     line_reason = (
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
         f' is {msd2:.2f} THz, and the curves were checked by eye.' )
+    br = ', '.join( f'{x} {100 * disp["shell"][x].mean():+.1f}%'
+                    for x in sm.BRANCHES )
+    brp = ', '.join( f'{x} {100 * disp["phonondb"][x].mean():+.1f}%'
+                     for x in sm.BRANCHES )
     disp_comment = (
-        'Optical frequencies of KF at Gamma from Lowndes and Martin 1969 at'
-        f' 290 K (2 K on request): TO {lw[290.0][2]:g} cm-1'
-        f' ({to290:.2f} meV) from the far infrared transmission of thin'
-        ' films, LO from the Lyddane-Sachs-Teller relation with their'
-        f' dielectric constants ({lw[290.0][3]:.0f} cm-1, {lo290:.2f} meV).'
-        ' Against the branches of the PBEsol phonon calculation of phonondb'
-        ' mp-463 with the non-analytic term from Born charges, from which'
-        f' the curves of {fn} were calculated: TO {gm["nac"][0]:.2f} meV'
-        f' ({100 * ( gm["nac"][0] / to290 - 1 ):+.1f}%) and LO'
-        f' {gm["nac"][1]:.2f} meV ({100 * ( gm["nac"][1] / lo290 - 1 ):+.1f}%).'
-        ' The phonondb calculation is made at its relaxed cell, with a'
-        f' lattice parameter {larger} larger than measured. Without the'
-        f' non-analytic term TO = LO = {gm["nonac"][0]:.2f} meV at Gamma, as'
-        f' in {OCLIMAX}. No measured dispersion beyond Gamma is shown.' )
+        'Phonon frequencies of KF measured at room temperature by inelastic'
+        ' neutron scattering (Buhrer 1970, Table 2, branches named by their'
+        ' polarisation, the transverse ones along [zz0] polarised along'
+        ' [001]), and the optical frequencies at Gamma of Lowndes and Martin'
+        ' 1969 at 290 K (2 K on request): TO from far infrared transmission,'
+        ' LO from the Lyddane-Sachs-Teller relation. Against the branches of'
+        f' shell model IV of Buhrer 1970, from which the VDOS of {fn} was'
+        f' calculated: over the {len( ds )} measured modes'
+        f' {100 * ds.mean():+.1f}% on average (rms {rms( ds )}), by branch'
+        f' {br}. Those of phonondb mp-463 (PBEsol, with the LO-TO splitting,'
+        ' at its relaxed cell, on request):'
+        f' {100 * dp.mean():+.1f}% (rms {rms( dp )}), by branch {brp}. At'
+        f' Gamma the shell model gives TO {sto:.2f} and LO {slo:.2f} meV,'
+        f' phonondb {gm["nac"][0]:.2f} and {gm["nac"][1]:.2f} meV, against'
+        f' {to290:.2f} and {lo290:.2f} meV (Lowndes and Martin, 290 K).' )
     return f'''\
-# Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the optical frequencies at Gamma.
+# Validation of {fn} against the heat capacity and entropy of
+# Westrum and Pitzer and NIST-JANAF and the phonon frequencies of Buhrer.
+
+[[datafile]]
+file = "{fn_phonondb}"
+label = "phonondb mp-463"
+reason = {q( pdb_reason )}
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
-xmin = 5
+xmin = 10
 xmax = 300
+
+[[plot.data]]
+literature = "westrum1949_kf"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_f017_kf"
@@ -454,31 +716,45 @@ directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 comment = {q( disp_comment )}
 
 [[plot.data]]
+literature = "buhrer1970_kf"
+
+[[plot.data]]
 literature = "lowndes1969_kf"
 extra_temperatures = [2]
+
+[[plot.data]]
+literature = "ncrystal_dataprep_shellmodel_kf"
+line = true
+line_reason = {q( line_reason )}
+vdos_of_cfg = ""
 
 [[plot.data]]
 literature = "togo_phonondb_mp463_kf"
 line = true
 line_reason = {q( line_reason )}
-vdos_of_cfg = ""
+vdos_of_datafile = "{fn_phonondb}"
+extra = true
 
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
 no_data_reason = {q( 'No measured phonon spectrum of KF was found. The'
-                     ' optical frequencies at Gamma are in the plot of the'
+                     ' measured phonon frequencies are in the plot of the'
                      ' phonon dispersion.' )}
 '''
 
-def ref( authors, title, publication, year, doi ):
-    return { 'authors' : authors, 'title' : title,
-             'publication' : publication, 'year' : year, 'doi' : doi }
+def own_ref():
+    return { 'authors' : [ 'NCrystal developers' ],
+             'title' : f'Phonons of shell model IV of Buhrer 1970, for {fn}',
+             'publication' : 'ncrystal-dataprep'
+             ' (materials/KF_sg225_PotassiumFlouride)', 'year' : 2026,
+             'url' : 'https://github.com/tkittel/ncrystal-dataprep/blob/HEAD/'
+             'materials/KF_sg225_PotassiumFlouride/README.md#own-calculation' }
 
-def datalib():
-    b = bands()
-    compare.export_validation( fn, validation( b ) )
+def datalib( b, disp ):
+    compare.export_validation( fn, validation( b, disp ) )
+    compare.export_datafile( fn_phonondb )
     jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
                 ' Edition, table F-017 (potassium fluoride)', 'Journal of'
                 ' Physical and Chemical Reference Data, Monograph 9 (1998)',
@@ -498,6 +774,23 @@ def datalib():
         'janaf_f017_kf_entropy', jref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
+    tw, cw = westrum()
+    compare.export_literature(
+        'westrum1949_kf', ref(
+            [ 'E.F.Westrum Jr.', 'K.S.Pitzer' ], 'Thermodynamics of the'
+            ' system KHF2-KF-HF, including heat capacities and entropies of'
+            ' KHF2 and KF. The nature of the hydrogen bond in KHF2', 'Journal'
+            ' of the American Chemical Society 71 (1949) 1940-1949', 1949,
+            '10.1021/ja01174a012' ),
+        'Heat capacity Cp of KF per mol of KF from 16 to 323 K, measured by'
+        ' adiabatic calorimetry on 62.553 g of KF made by decomposing KHF2'
+        ' in vacuum (Table I of the publication, sorted by temperature,'
+        ' converted from defined calories of 4.1833 international joules,'
+        ' 4.1840 J). Accuracy 0.2%, several per cent at the lowest'
+        ' temperatures and about 1% above room temperature (p. 1941).',
+        'heat_capacity', [ { 'temperatures_K' : tw.tolist(),
+                             'cp_J_per_K_mol' : [ round( float( x ), 5 )
+                                                  for x in 2 * cw ] } ] )
     series = []
     for r in read_csv( 'lowndes1969_tables.csv' ):
         t, to = float( r['T_K'] ), float( r['w0_invcm'] )
@@ -523,11 +816,41 @@ def datalib():
         ' refractive indices (Table 6, at 2 K derived from that at 290 K),'
         ' given with the 0.5% of the TO frequency as uncertainty.',
         'dispersion', series )
+    names = { '[00z]' : 'Gamma-X', '[zz0]' : 'Gamma-K-X',
+              '[zzz]' : 'Gamma-L' }
+    series = []
+    for p in sm.buhrer():
+        dn = 'Gamma' if p['zeta'] == 0 else names[p['direction']]
+        s = next( ( s for s in series if s['direction'] == dn
+                    and s['branch'] == p['branch'] ), None )
+        if s is None:
+            s = { 'temperature_K' : 293.0, 'direction' : dn,
+                  'branch' : p['branch'], 'xi' : [], 'frequency_THz' : [],
+                  'frequency_err_THz' : [] }
+            series.append( s )
+        s['xi'].append( p['zeta'] )
+        s['frequency_THz'].append( round( p['frequency'], 4 ) )
+        s['frequency_err_THz'].append( round( p['err'], 4 ) )
+    compare.export_literature(
+        'buhrer1970_kf', ref( [ 'W.Buhrer' ], 'Lattice dynamics of potassium'
+                              ' fluoride', 'physica status solidi 41 (1970)'
+                              ' 789-795', 1970, '10.1002/pssb.19700410235' ),
+        'Phonon frequencies of a single crystal of KF at room temperature'
+        ' (taken as 293 K) measured by coherent inelastic neutron scattering'
+        ' (triple axis spectrometer, constant Q, phonon creation, Diorit'
+        ' reactor, Wurenlingen), with their errors (about 2%), Table 2 of the'
+        ' publication, converted from 10^12 rad/s to THz. xi = a q/2pi along'
+        ' [00z] (Gamma-X), [zz0] (Gamma-K-X) and [zzz] (Gamma-L), branches'
+        ' named by their polarisation as published (along [zz0] the'
+        ' transverse modes polarised along [001], in the (110) scattering'
+        ' plane, so the TA branch there ends at the LA mode of X and the LA'
+        ' branch at the TA mode of X).', 'dispersion', series )
     along = ( ', along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and'
               ' (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi'
               ' in steps of 0.01, one series per branch, followed through'
               ' crossings by the overlap of the eigenvectors at neighbouring'
-              ' wave vectors.' )
+              ' wave vectors. At xi = 0 the limit along the direction (LO'
+              ' split from TO).' )
     def bands_series( x ):
         return [ { 'direction' : dn, 'xi' : d['xi'],
                    'frequency_THz' : [ round( float( y ), 3 ) + 0.0
@@ -536,18 +859,28 @@ def datalib():
     tref = ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
                 ' phonopy and phono3py', 'Journal of the Physical Society of'
                 ' Japan 92 (2023) 012001', 2023, '10.7566/JPSJ.92.012001' )
-    base = ( 'Phonon branches of KF calculated with phonopy from the force'
-             ' constants of phonondb (A. Togo, PBEsol), entry mp-463,'
-             f' {phonondb_url}, at its relaxed cell (a ='
-             f' {cell_phonondb():.4f} Aa)' )
     compare.export_literature(
-        'togo_phonondb_mp463_kf', tref, base + ', with the non-analytic term'
-        ' from its Born charges and dielectric constant, the same calculation'
-        f' as the phonon spectra of {fn}' + along + ' At xi = 0 the'
-        ' limit along the direction (LO split from TO).', 'dispersion',
-        bands_series( b[True] ), terms = 'CC-BY-4.0',
-        stated_at = phonondb_url, calculated = True )
-    return b
+        'togo_phonondb_mp463_kf', tref,
+        'Phonon branches of KF calculated with phonopy from the force'
+        f' constants of phonondb (A. Togo, PBEsol), entry mp-463,'
+        f' {phonondb_url}, at its relaxed cell (a = {cell_phonondb():.4f}'
+        ' Aa), with the non-analytic term from its Born charges and'
+        ' dielectric constant, the same calculation as the phonon spectra of'
+        f' {fn_phonondb}' + along, 'dispersion', bands_series( b['phonondb'] ),
+        terms = 'CC-BY-4.0', stated_at = phonondb_url, calculated = True )
+    p = sm.model()
+    compare.export_literature(
+        'ncrystal_dataprep_shellmodel_kf', own_ref(),
+        'Phonon branches of KF from shell model IV of W. Buhrer, physica'
+        ' status solidi 41 (1970) 789 (Table 3: both ions polarisable, short'
+        ' range forces between first and second neighbours, fitted to the'
+        ' phonon frequencies measured at room temperature), in the form of'
+        ' Cowley et al., Physical Review 131 (1963) 1030, at a ='
+        f' {p["a"]} Aa, the model behind the VDOS of {fn}' + along
+        + ' How it was done: the section Own calculation of the reference.',
+        'dispersion', bands_series( b['shell'] ), calculated = True,
+        terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
 
 def main():
     plt = plots.plt()
@@ -555,9 +888,12 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_thermo()
+    plot_westrum( plt )
     plot_xs( plt )
-    b = datalib()
+    b = bands()
     plot_dispersion( plt, b )
+    disp = dispersion_numbers()
+    datalib( b, disp )
     summary()
 
 if __name__ == '__main__':

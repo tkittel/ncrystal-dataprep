@@ -7,7 +7,7 @@
   "year": 2023,
   "doi": "10.7566/JPSJ.92.012001"
  },
- "origin": "Phonon branches of KF calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol), entry mp-463, https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8, at its relaxed cell (a = 5.3682 Aa), with the non-analytic term from its Born charges and dielectric constant, the same calculation as the phonon spectra of KF_sg225_PotassiumFlouride.ncmat, along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors. At xi = 0 the limit along the direction (LO split from TO).",
+ "origin": "Phonon branches of KF calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol), entry mp-463, https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8, at its relaxed cell (a = 5.3682 Aa), with the non-analytic term from its Born charges and dielectric constant, the same calculation as the phonon spectra of KF_sg225_PotassiumFlouride_phonondb.ncmat, along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors. At xi = 0 the limit along the direction (LO split from TO).",
  "terms": "CC-BY-4.0",
  "licence_stated_at": "https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8",
  "quantity": "dispersion",

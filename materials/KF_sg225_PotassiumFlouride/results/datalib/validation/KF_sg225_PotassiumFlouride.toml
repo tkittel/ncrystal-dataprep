@@ -1,20 +1,31 @@
 summary = """
-Potassium fluoride (carobbiite, rock salt structure), stable up to the melting point at 1131K. The lattice parameter, a=5.347Aa, is that of the NBS powder pattern at 26C (Swanson and Tatge 1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated with phonopy from phonondb mp-463 (PBEsol, with the LO-TO splitting).
+Potassium fluoride (carobbiite, rock salt structure), stable up to the melting point at 1131K. The lattice parameter, a=5.347Aa, is that of the NBS powder pattern at 26C (Swanson and Tatge 1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves come from shell model IV of Buhrer (1970), fitted to the phonon frequencies he measured at room temperature (rms 4.4%).
 
-Their entropy at 298.15K is within the uncertainty of the measured one (NIST-JANAF), but their harmonic Cv at 100K is 1.5% above Cp, so they are somewhat soft at low energies, and their mass-weighted temperature factor at 293K is 6% above that of Butt et al. (1993). Their optical modes at Gamma are 3 to 6% below those of Lowndes and Martin (1969). Curves calculated with OCLIMAX from phonondb input files of 2018, without the LO-TO splitting, end at 33meV (LO at 41meV), and are softer: Cv 2.3% above Cp at 100K, entropy 3.5 times its uncertainty above, temperature factor 17% above. No measured total cross sections of KF were found.
+Their harmonic Cv is 1.2 to 1.5% above the Cp of Westrum and Pitzer (1949) from 16 to 100K, and their mass-weighted temperature factor at 293K is 3% above Butt et al. (1993). The phonondb curves (mp-463, PBEsol) are softer: Cv 3 to 7% above Cp below 100K, B 6% above. Curves made with OCLIMAX from the phonondb files of 2018, without the LO-TO splitting, are softer still: Cv 13 to 30% above Cp below 50K, B 17% above. No measured total cross sections of KF were found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of KF_sg225_PotassiumFlouride.ncmat against the heat capacity and entropy
-# of NIST-JANAF and the optical frequencies at Gamma.
+# Validation of KF_sg225_PotassiumFlouride.ncmat against the heat capacity and entropy of
+# Westrum and Pitzer and NIST-JANAF and the phonon frequencies of Buhrer.
+
+[[datafile]]
+file = "KF_sg225_PotassiumFlouride_phonondb.ncmat"
+label = "phonondb mp-463"
+reason = "The vdos of phonondb mp-463 (pbesol, with the lo-to splitting). Over the 67 phonon frequencies measured by Buhrer 1970 at room temperature it is -2.1% off on average (rms 5.2%, shell model IV -0.8%, rms 4.4%). Its harmonic Cv is +7.3%, +4.5%, +2.8%, -0.6%, -3.3% from the Cp of Westrum and Pitzer 1949 on average over 16 to 25, 25 to 50, 50 to 100, 100 to 200, 200 to 323 K (KF_sg225_PotassiumFlouride.ncmat: +1.5%, +1.3%, +1.2%, -1.2%, -3.5%), so it is soft at low energies. Its mass-weighted mean temperature factor at 293 K is 1.287 Aa^2 (KF_sg225_PotassiumFlouride.ncmat: 1.249), against 1.21(2) Aa^2 measured (Butt et al. 1993). Its harmonic entropy at 298.15 K is 66.40 J/(K mol KF) (KF_sg225_PotassiumFlouride.ncmat: 65.81), against 66.57(42) measured."
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table F-017, an evaluation of the adiabatic calorimetry of Westrum and Pitzer 1949 (16 to 323 K), tabulated only at 100, 200, 298.15 and 300 K. The harmonic Cv of KF_sg225_PotassiumFlouride.ncmat is +1.5%, -2.3% and -3.7% from Cp at 100, 200 and 298.15 K. A harmonic Cv can not exceed Cp, so the curves are somewhat too soft at low energies. That of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting), which ends at 33.2 meV, is +2.3%, -2.1% and -3.6%. At 298.15 K the two differ by 0.1%, much less than Cp exceeds the harmonic Cv of either (by thermal expansion and anharmonicity), so the plot ends at 300 K."
-xmin = 5
+comment = "Adiabatic calorimetry of Westrum and Pitzer 1949 (Table I, 16 to 323 K, accuracy 0.2%, several per cent at the lowest temperatures), and NIST-JANAF table F-017 (based on them, at 100, 200, 298.15 and 300 K). The harmonic Cv of KF_sg225_PotassiumFlouride.ncmat is +1.5%, +1.3%, +1.2%, -1.2%, -3.5% from Cp on average over 16 to 25, 25 to 50, 50 to 100, 100 to 200, 200 to 323 K, that of the VDOS of phonondb mp-463 (PBEsol, with the LO-TO splitting) +7.3%, +4.5%, +2.8%, -0.6%, -3.3%, that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) +30.1%, +12.7%, +4.5%, -0.2%, -3.2%. A harmonic Cv can not exceed Cp: all curves are somewhat soft at low energies, those of the shell model least (it was fitted to frequencies measured at room temperature, which are lower than at low temperatures). Their Debye temperatures at 0 K are 333, 326 and 292 K, against 313 K from the elastic constants at room temperature (Marshall and Miller 1968, as given by Buhrer 1970). Above about 120 K Cp exceeds the harmonic Cv of all of them by thermal expansion and anharmonicity, so the plot ends at 300 K."
+xmin = 10
 xmax = 300
+
+[[plot.data]]
+literature = "westrum1949_kf"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_f017_kf"
@@ -25,7 +36,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-017 (melting point 1131 K), from the calorimetry of Westrum and Pitzer 1949 up to 323 K, with S(298.15 K) = 66.547 +- 0.21 J/(K mol KF). The harmonic entropy of KF_sg225_PotassiumFlouride.ncmat at 298.15 K is 66.40 J/(K mol KF) (-0.7 times the uncertainty), that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 67.27 (+3.5 times). The entropy implies phonon energies which differ from those of KF_sg225_PotassiumFlouride.ncmat by +1.2%, -0.3% and -12.6% at 100, 298.15 and 1000 K, and from those of the OCLIMAX curves by +2.6%, +1.5% and -10.8%, positive where the measured entropy is lower. Anharmonic softening raises the measured entropy above a harmonic one towards high temperatures. The only measured displacements found are a mean over K and F, which a plot of mean squared displacements per element can not show: the mass-weighted mean temperature factor of KF at 293 K of Butt et al. 1993 is B = 1.21(2) Aa^2, against 1.29 Aa^2 from the curves of KF_sg225_PotassiumFlouride.ncmat (+6.4%) and 1.42 Aa^2 from the OCLIMAX curves (+17.4%)."
+comment = "NIST-JANAF table F-017 (melting point 1131 K), from the calorimetry of Westrum and Pitzer 1949 up to 323 K, who give S(298.16 K) = 66.57(42) J/(K mol KF). The harmonic entropy of KF_sg225_PotassiumFlouride.ncmat at 298.15 K is 65.81 J/(K mol KF) (-1.1%), that of the VDOS of phonondb mp-463 (PBEsol, with the LO-TO splitting) 66.40 (-0.3%) and that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 67.27 (+1.1%). The NIST-JANAF entropy implies phonon energies which differ from those of KF_sg225_PotassiumFlouride.ncmat by +0.4%, -1.5% and -13.9% at 100, 298.15 and 1000 K, positive where the measured entropy is lower. Thermal expansion and anharmonic softening raise the measured entropy above a harmonic one towards high temperatures. The only measured displacements found are a mean over K and F, which a plot of mean squared displacements per element can not show: the mass-weighted mean temperature factor of KF at 293 K of Butt et al. 1993 is B = 1.21(2) Aa^2, against 1.249 Aa^2 from the curves of KF_sg225_PotassiumFlouride.ncmat (+3.2%), 1.287 Aa^2 from the VDOS of phonondb mp-463 (PBEsol, with the LO-TO splitting) (+6.4%) and 1.421 Aa^2 from the OCLIMAX curves (+17.4%)."
 xmin = 5
 xmax = 1100
 
@@ -38,20 +49,30 @@ gamma = [0, 0]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Optical frequencies of KF at Gamma from Lowndes and Martin 1969 at 290 K (2 K on request): TO 194 cm-1 (24.05 meV) from the far infrared transmission of thin films, LO from the Lyddane-Sachs-Teller relation with their dielectric constants (335 cm-1, 41.47 meV). Against the branches of the PBEsol phonon calculation of phonondb mp-463 with the non-analytic term from Born charges, from which the curves of KF_sg225_PotassiumFlouride.ncmat were calculated: TO 23.25 meV (-3.3%) and LO 39.19 meV (-5.5%). The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.4% larger than measured. Without the non-analytic term TO = LO = 23.25 meV at Gamma, as in the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting). No measured dispersion beyond Gamma is shown."
+comment = "Phonon frequencies of KF measured at room temperature by inelastic neutron scattering (Buhrer 1970, Table 2, branches named by their polarisation, the transverse ones along [zz0] polarised along [001]), and the optical frequencies at Gamma of Lowndes and Martin 1969 at 290 K (2 K on request): TO from far infrared transmission, LO from the Lyddane-Sachs-Teller relation. Against the branches of shell model IV of Buhrer 1970, from which the VDOS of KF_sg225_PotassiumFlouride.ncmat was calculated: over the 67 measured modes -0.8% on average (rms 4.4%), by branch LO -0.3%, TO -1.1%, LA -1.7%, TA +0.2%. Those of phonondb mp-463 (PBEsol, with the LO-TO splitting, at its relaxed cell, on request): -2.1% (rms 5.2%), by branch LO -2.2%, TO -2.1%, LA -1.6%, TA -2.6%. At Gamma the shell model gives TO 23.40 and LO 39.74 meV, phonondb 23.25 and 39.19 meV, against 24.05 and 41.47 meV (Lowndes and Martin, 290 K)."
+
+[[plot.data]]
+literature = "buhrer1970_kf"
 
 [[plot.data]]
 literature = "lowndes1969_kf"
 extra_temperatures = [2]
 
 [[plot.data]]
-literature = "togo_phonondb_mp463_kf"
+literature = "ncrystal_dataprep_shellmodel_kf"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
 vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "togo_phonondb_mp463_kf"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
+vdos_of_datafile = "KF_sg225_PotassiumFlouride_phonondb.ncmat"
+extra = true
 
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of KF was found. The optical frequencies at Gamma are in the plot of the phonon dispersion."
+no_data_reason = "No measured phonon spectrum of KF was found. The measured phonon frequencies are in the plot of the phonon dispersion."

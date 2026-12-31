@@ -27,16 +27,18 @@
 # Writes NaCl_sg225_SodiumChloride.ncmat as it is in NCrystal (the review
 # found no error that a quick fix would correct). Also, in output/, the data
 # files of the VDOS candidates, each with the header brought up to
-# docs/ncmat_style.md: NaCl_sg225_SodiumChloride.ncmat (proposed) with the
-# VDOS curves of phonondb mp-22862 (with the LO-TO splitting from its Born
+# docs/ncmat_style.md: NaCl_sg225_SodiumChloride_phonondb.ncmat with the VDOS
+# curves of phonondb mp-22862 (with the LO-TO splitting from its Born
 # charges), NaCl_sg225_SodiumChloride_raunio.ncmat with those of the shell
-# model 2 of Raunio and Rolandson 1970 and NaCl_sg225_SodiumChloride_mp.ncmat
+# model 2 of Raunio and Rolandson 1970, NaCl_sg225_SodiumChloride_mp.ncmat
 # with those of the force constants of the Materials Project (mp-22862,
-# pheasy, with its Born charges). Each candidate is written under its own
-# name, the proposed one (PROPOSED) as NaCl_sg225_SodiumChloride.ncmat
+# pheasy, with its Born charges) and NaCl_sg225_SodiumChloride_schmunk.ncmat
+# with those of the shell model II of Schmunk and Winder 1970 (300K). Each
+# candidate is written under its own name, the proposed one (PROPOSED, the
+# shell model II of Schmunk and Winder) as NaCl_sg225_SodiumChloride.ncmat
 # instead. For the case that the VDOS curves are kept,
-# NaCl_sg225_SodiumChloride_header.ncmat is the file of NCrystal with only
-# its header brought up to date.
+# NaCl_sg225_SodiumChloride_header.ncmat is the file of NCrystal with only its
+# header brought up to date.
 
 import json
 import lzma
@@ -51,8 +53,9 @@ fn = 'NaCl_sg225_SodiumChloride.ncmat'
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_raunio = fn.replace( '.ncmat', '_raunio.ncmat' )
+fn_schmunk = fn.replace( '.ncmat', '_schmunk.ncmat' )
 # The candidate proposed (key of the curves in output/vdos_<key>.txt).
-PROPOSED = 'phonondb'
+PROPOSED = 'schmunk2'
 elements = ( 'Na', 'Cl' )
 fractions = { 'Na' : 0.5, 'Cl' : 0.5 }
 janaf_table = 'Cl-053'
@@ -140,6 +143,25 @@ References:
        https://doi.org/10.1103/PhysRev.178.1496
 """
 
+vdos_schmunk = """\
+The VDOS curves were calculated from the shell model II of Schmunk and
+Winder [1] (parameters of their Table 2), fitted to the phonon dispersion
+of NaCl measured by inelastic neutron scattering at 300K, at the lattice
+constant at 295K of [2], on a {mesh}x{mesh}x{mesh} mesh of the Brillouin
+zone, with the E^2 law of sound waves below {emin:.1f}meV. The model gives
+the frequencies measured at Gamma, X and L at 300K [1] with an rms
+deviation of {rms300:.1f}%. Their mean squared displacements at 293K are
+{msd_na:.4f}Aa^2 (Na) and {msd_cl:.4f}Aa^2 (Cl).
+
+References:
+ [1]: "Lattice dynamics of sodium chloride at room temperature",
+       R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31, 131-141
+       (1970), https://doi.org/10.1016/0022-3697(70)90294-5
+ [2]: "The elastic constants of NaCl at 77.3 K and 4.2 K", R. Q. Fugate and
+       D. E. Schuele, J. Phys. Chem. Solids 27, 493-498 (1966),
+       https://doi.org/10.1016/0022-3697(66)90191-0
+"""
+
 vdos_oclimax = """\
 The VDOS curves were calculated by K. Ramic (ESS) with OCLIMAX [1] from
 the Phonopy [2] input files of the phonondb calculation of mp-22862 of
@@ -186,6 +208,45 @@ def rms80( freqs ):
     pts = branches.measured_points()
     d = np.array( [ f / p['f'] - 1 for f, p in zip( freqs, pts, strict = True )
                     if p['temperature'] == 80.0 ] )
+    return float( 100 * np.sqrt( np.mean( d**2 ) ) )
+
+# Modes of Table 1 of Schmunk and Winder: (point, mode) -> direction of
+# the bands and the index along it (Gamma: the limit of the LO splitting,
+# from the entry gamma, or the branch at xi=0 without it).
+SCHMUNK_AT = { 'X' : ( 'Gamma-X', -1 ), 'L' : ( 'Gamma-L', -1 ) }
+
+def schmunk_points( res ):
+    # Frequencies (THz) of a result (shellmodel.json or phonons.json entry)
+    # at the measured modes of Table 1 of Schmunk and Winder 1970, and the
+    # measured ones at 300K: list of (point, mode, calc, measured, error).
+    out = []
+    for r in branches.rows( 'schmunk1970_table1.csv' ):
+        if not r['nu_300K']:
+            continue
+        if r['point'] == 'Gamma' and r['mode'] in res['gamma']:
+            f = res['gamma'][r['mode']]
+        elif r['point'] == 'Gamma':
+            # without Born charges: the branch at xi=0
+            b = res['bands']['Gamma-X']
+            f = max( br[0] for n, br in zip( b['names'], b['branches'],
+                                             strict = True )
+                     if n == r['mode'] )
+        else:
+            # At the zone boundary the acoustic mode of a polarisation is
+            # the lower one (the branches can exchange on the way there).
+            d, i = SCHMUNK_AT[r['point']]
+            b = res['bands'][d]
+            fs = sorted( br[i] for n, br in zip( b['names'], b['branches'],
+                                                 strict = True )
+                         if n[0] == r['mode'][0] )
+            f = fs[0] if r['mode'][1] == 'A' else fs[-1]
+        out.append( ( r['point'], r['mode'], float( f ),
+                      float( r['nu_300K'] ), float( r['err_300K'] ) ) )
+    return out
+
+def rms_schmunk( res ):
+    # rms relative deviation (%) from Table 1 of Schmunk and Winder.
+    d = np.array( [ c / m - 1 for _, _, c, m, _ in schmunk_points( res ) ] )
     return float( 100 * np.sqrt( np.mean( d**2 ) ) )
 
 def cell_phonondb():
@@ -255,7 +316,10 @@ def main():
         'mp' : ( vdos_mp, fn_mp, { 'a_calc' : cell_mp() } ),
         'raunio2' : ( vdos_raunio, fn_raunio, {
             'mesh' : shell()['2']['mesh'], 'rms80' : rms80(
-                shell()['2']['points'] ) } ) }
+                shell()['2']['points'] ) } ),
+        'schmunk2' : ( vdos_schmunk, fn_schmunk, {
+            'mesh' : shell()['schmunk2']['mesh'],
+            'rms300' : rms_schmunk( shell()['schmunk2'] ) } ) }
     for key, ( text, f, kw ) in args.items():
         variant( key, text, fn if key == PROPOSED else f, **kw )
 

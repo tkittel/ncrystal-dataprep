@@ -1,0 +1,15 @@
+# Schmunk and Winder 1970, Table 1 (p. 135): phonon frequencies (1e12 Hz)
+# of NaCl at the symmetry points Gamma, X and L measured by inelastic
+# neutron scattering at 300 K, with errors, and the values at 80 K of
+# Almqvist et al. as they quote them. Empty: not given.
+point,mode,nu_300K,err_300K,nu_80K,err_80K
+Gamma,TO,4.90,0.10,5.17,0.03
+Gamma,LO,7.85,0.20,7.83,0.06
+X,LO,5.46,0.12,5.79,0.03
+X,TO,5.22,0.10,5.41,0.03
+X,LA,4.28,0.08,4.23,0.016
+X,TA,2.60,0.07,2.63,0.016
+L,LO,6.77,0.20,6.89,0.06
+L,TO,,,4.28,0.03
+L,LA,5.22,0.10,5.36,0.03
+L,TA,3.53,0.08,3.63,0.03

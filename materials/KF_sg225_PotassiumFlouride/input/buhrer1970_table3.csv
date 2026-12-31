@@ -1,0 +1,20 @@
+# W. Buhrer, Phys. Status Solidi 41 (1970) 789, Table 3 (p. 793): parameters
+# of models I to IV (1 = K, 2 = F, v the volume of the primitive cell).
+# I: rigid ion (Kellermann), II: polarisable F, both not fitted. III:
+# rigid ion with second neighbours and IV: shell model with both ions
+# polarisable, both fitted to the frequencies of Table 2. S.E. is the
+# standard error and chi^2 the fitting error of the frequencies.
+parameter,units,I,II,III,IV,unsure
+A12,e^2/2v,10.840,10.840,10.656,10.760,0
+B12,e^2/2v,-1.165,-1.165,-1.397,-1.130,0
+A11,e^2/2v,,,0.587,0.317,0
+B11,e^2/2v,,,0.008,-0.054,0
+A22,e^2/2v,,,-0.916,-0.247,0
+B22,e^2/2v,,,0.441,0.085,0
+alpha1,A^3,,,,1.233,0
+d1,e,,,,-0.060,0
+alpha2,A^3,,2.008,,0.455,0
+d2,e,,0.144,,0.040,0
+Z,e,1.0,1.0,0.882,0.961,0
+S.E.,10^12_rad/s,4.15,3.48,2.00,1.35,0
+chi^2,-,71.4,48.4,16.8,6.8,0

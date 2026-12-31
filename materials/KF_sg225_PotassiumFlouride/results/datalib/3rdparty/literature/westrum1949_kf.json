@@ -1,0 +1,19 @@
+{
+ "id": "westrum1949_kf",
+ "reference": {
+  "authors": ["E.F.Westrum Jr.", "K.S.Pitzer"],
+  "title": "Thermodynamics of the system KHF2-KF-HF, including heat capacities and entropies of KHF2 and KF. The nature of the hydrogen bond in KHF2",
+  "publication": "Journal of the American Chemical Society 71 (1949) 1940-1949",
+  "year": 1949,
+  "doi": "10.1021/ja01174a012"
+ },
+ "origin": "Heat capacity Cp of KF per mol of KF from 16 to 323 K, measured by adiabatic calorimetry on 62.553 g of KF made by decomposing KHF2 in vacuum (Table I of the publication, sorted by temperature, converted from defined calories of 4.1833 international joules, 4.1840 J). Accuracy 0.2%, several per cent at the lowest temperatures and about 1% above room temperature (p. 1941).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [16.05, 17.46, 18.55, 19.43, 19.95, 20.7, 21.57, 22.63, 24.91, 27.42, 30.33, 33.97, 38.37, 43.08, 48.28, 53.43, 58.5, 58.99, 64.22, 67.04, 70.51, 73.31, 80.57, 87.81, 95.06, 102.76, 111.41, 120.39, 129.84, 140.1, 148.2, 157.41, 167.19, 176.98, 186.4, 196.1, 206.05, 215.18, 223.28, 233.33, 244.33, 255.45, 266.69, 277.66, 288.86, 300.35, 311.35, 322.63],
+   "cp_J_per_K_mol": [0.48409, 0.6891, 0.86441, 0.97111, 1.09161, 1.26273, 1.43553, 1.67151, 2.2853, 3.0493, 3.95681, 5.42665, 7.2174, 9.2843, 11.77796, 14.31765, 16.84897, 17.01214, 19.26732, 20.47231, 21.89069, 22.93669, 25.70231, 28.08719, 30.25032, 32.23354, 34.3339, 36.12047, 37.84846, 39.49278, 40.61409, 41.55967, 42.55128, 43.5136, 44.22488, 44.93616, 45.56376, 46.14952, 46.4424, 47.07, 47.40472, 47.82312, 48.19968, 48.57624, 48.78544, 48.9528, 49.32936, 49.45488]
+  }
+ ]
+}

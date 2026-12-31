@@ -27,15 +27,18 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves of the candidates (the file of NCrystal 4.4.6, phonondb
 # mp-22862 with the LO-TO splitting, the shell model 2 of Raunio and
-# Rolandson 1970 and the force constants of the Materials Project), heat
+# Rolandson 1970, the force constants of the Materials Project and the shell
+# model II of Schmunk and Winder 1970), heat
 # capacity at low temperatures against Morrison and Patterson (as tabulated
 # by Archer 1992), heat capacity and entropy against NIST-JANAF and Archer
 # 1992, msd against diffraction, total cross sections, the epithermal cross
 # sections against Koester et al., the element data against EXFOR, and the
-# phonon dispersion against Raunio et al. 1969 and Lowndes and Martin 1969.
-# Printed: the numbers of the README and of the comments of the validation
-# plots. Also the files for ncrystal-datalib, for the proposed file
-# (phonondb with the LO-TO splitting) as the data file.
+# phonon dispersion against Raunio et al. 1969, Schmunk and Winder 1970 and
+# Lowndes and Martin 1969. Printed: the numbers of the README and of the
+# comments of the validation plots, among them the sound velocities against
+# the elastic constants of Fugate and Schuele 1966 and Schmunk and Winder.
+# Also the files for ncrystal-datalib, for the proposed file (shell model II
+# of Schmunk and Winder) as the data file.
 
 import json
 import textwrap
@@ -49,10 +52,11 @@ from produce import elements, fn, fn_mp, fn_raunio, janaf_table, phonondb_uuid
 from ncdataprep import compare, matutils, plots, review
 
 OLD = compare.old( 'phonondb 2018 (no LO-TO splitting) and OCLIMAX' )
-PDB = compare.proposed( 'phonondb mp-22862 (PBEsol, LO-TO splitting)' )
+PDB = compare.candidate( 'phonondb mp-22862 (PBEsol, LO-TO splitting)' )
 RAU = compare.candidate( 'shell model 2, Raunio and Rolandson 1970' )
 MP = compare.candidate( 'Materials Project mp-22862 (pheasy)' )
-LABELS = { 'old' : OLD, 'pdb' : PDB, 'rau' : RAU, 'mp' : MP }
+SCH = compare.proposed( 'shell model II, Schmunk and Winder 1970 (300 K)' )
+LABELS = { 'old' : OLD, 'pdb' : PDB, 'rau' : RAU, 'mp' : MP, 'sch' : SCH }
 cifs = ( ( 'COD 9008678 (Wyckoff 1963)', 'cod_9008678.cif' ),
          ( 'COD 9006374 (Wang and Reeber 1996, 300K)', 'cod_9006374.cif' ),
          ( 'COD 7132177 (Mettler et al. 2023, 295K)', 'cod_7132177.cif' ),
@@ -75,8 +79,9 @@ def out( f ):
 
 def files():
     # {key: data file} of the VDOS candidates.
-    return { 'old' : matutils.subdir( 'results' ) / fn, 'pdb' : out( fn ),
-             'rau' : out( fn_raunio ), 'mp' : out( fn_mp ) }
+    return { 'old' : matutils.subdir( 'results' ) / fn,
+             'pdb' : out( produce.fn_pdb ), 'rau' : out( fn_raunio ),
+             'mp' : out( fn_mp ), 'sch' : out( fn ) }
 
 def dyn():
     # (label, file) of the VDOS candidates.
@@ -102,11 +107,13 @@ def calc_points():
     # {key: frequencies (THz) at branches.measured_points}.
     return { 'pdb' : phonopy( 'phonondb' )['points'],
              'rau' : shell()['2']['points'], 'mp' : phonopy( 'mp' )['points'],
-             'old' : phonopy( 'phonondb_nonac' )['points'] }
+             'old' : phonopy( 'phonondb_nonac' )['points'],
+             'sch' : shell()['schmunk2']['points'] }
 
 def calc_bands():
     return { 'pdb' : phonopy( 'phonondb' )['bands'],
-             'rau' : shell()['2']['bands'], 'mp' : phonopy( 'mp' )['bands'] }
+             'rau' : shell()['2']['bands'], 'mp' : phonopy( 'mp' )['bands'],
+             'sch' : shell()['schmunk2']['bands'] }
 
 def point_deviations():
     # {key: {temperature: calc/measured-1 at the measured points}}, and
@@ -179,6 +186,114 @@ def lowndes():
         float( r['omega_TO_invcm'] ), float( r['omega_TO_invcm'] )
         * np.sqrt( float( r['eps0'] ) / float( r['eps_inf'] ) ) )
              for r in rows( 'lowndes1969_nacl.csv' ) }
+
+def results():
+    # {key: entry of phonons.json or shellmodel.json} of the candidates.
+    return { 'old' : phonopy( 'phonondb_nonac' ), 'pdb' : phonopy( 'phonondb' ),
+             'rau' : shell()['2'], 'mp' : phonopy( 'mp' ),
+             'sch' : shell()['schmunk2'] }
+
+def schmunk_numbers():
+    # Printed: the candidates against the frequencies at Gamma, X and L at
+    # 300K of Schmunk and Winder 1970 (Table 1). Returns {key: (rms, mean)}.
+    out = {}
+    for k, r in results().items():
+        p = produce.schmunk_points( r )
+        d = np.array( [ c / m - 1 for _, _, c, m, _ in p ] )
+        out[k] = ( rms( d ), float( d.mean() ) )
+        print( f'{LABELS[k]}: against Schmunk and Winder (300K, {len( p )}'
+               f' modes) rms {rms( d ):.1%}, mean {d.mean():+.1%}: '
+               + ', '.join( f'{a} {b} {c:.2f}/{m:.2f}'
+                            for a, b, c, m, _ in p ) )
+    return out
+
+def fugate( t ):
+    # Elastic constants c11, c12, c44 (GPa, 1e11 dyn/cm^2 = 10 GPa) of Fugate
+    # and Schuele at 77.3 or 4.2K (from C'L, C' and C44 of Table 2), and the
+    # density (kg/m^3) of their Table 1.
+    r = { x['quantity'] : x for x in rows( 'fugate1966_table2.csv' )
+          if float( x['T_K'] ) == t and x['quantity'] == 'elastic_constant' }
+    x = r['elastic_constant']
+    cl, cp, c44 = ( 10 * float( x[k] ) for k in ( 'CL', 'Cprime', 'C44' ) )
+    c11 = cl + cp - c44
+    col = { 77.3 : 'T77', 4.2 : 'T4' }[t]
+    rho = 1e3 * float( next( y[col] for y in rows( 'fugate1966_table1.csv' )
+                             if y['quantity'] == 'density_g_per_cm3' ) )
+    return ( c11, c11 - 2 * cp, c44 ), rho
+
+def schmunk_elastic():
+    # c11, c12, c44 (GPa) at room temperature fitted by Schmunk and Winder
+    # (text, p. 136), and the density at 295K of Fugate and Schuele.
+    r = { x['quantity'] : float( x['value'] )
+          for x in rows( 'schmunk1970_text.csv' ) }
+    rho = 1e3 * float( next( y['T295'] for y in rows( 'fugate1966_table1.csv' )
+                             if y['quantity'] == 'density_g_per_cm3' ) )
+    return tuple( 10 * r[k] for k in ( 'C11', 'C12', 'C44' ) ), rho
+
+def velocities( c, rho ):
+    # Sound velocities (km/s) of elastic constants c (GPa) in the order of
+    # SOUND of the scripts ([100] L, T; [110] L, T [1-10], T [001]; [111]
+    # L, T).
+    c11, c12, c44 = ( 1e9 * x for x in c )
+    v = [ c11, c44, ( c11 + c12 + 2 * c44 ) / 2, ( c11 - c12 ) / 2, c44,
+          ( c11 + 2 * c12 + 4 * c44 ) / 3, ( c11 - c12 + c44 ) / 3 ]
+    return np.sqrt( np.array( v ) / rho ) / 1e3
+
+def debye_limit( c, rho ):
+    # Debye temperature (K) of elastic constants c (GPa) and density rho
+    # (kg/m^3) of NaCl, averaging 1/v^3 over directions (Christoffel).
+    c11, c12, c44 = ( 1e9 * x for x in c )
+    rng = np.random.default_rng( 1 )
+    d = rng.normal( size = ( 20000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:, None]
+    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
+    for i in range( 3 ):
+        G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
+    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
+    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
+    m = sum( NC.atomDB( el ).averageMassAMU() for el in elements ) \
+        * 1.66053906660e-27 / 2
+    nd = rho / m
+    hbar, kb = 1.054571817e-34, 1.380649e-23
+    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+
+def elastic_numbers():
+    # Printed: sound velocities of the candidates against those of the
+    # elastic constants of Fugate and Schuele (77.3 and 4.2K) and of
+    # Schmunk and Winder (room temperature), the Debye temperatures of the
+    # elastic constants, and the Born charges against the Szigeti charge of
+    # Lowndes and Martin. Returns the numbers.
+    meas = { '77.3K' : velocities( *fugate( 77.3 ) ),
+             '4.2K' : velocities( *fugate( 4.2 ) ),
+             'room temperature' : velocities( *schmunk_elastic() ) }
+    for lbl, v in meas.items():
+        print( f'sound velocities of the elastic constants at {lbl}: '
+               + ' '.join( f'{x:.3f}' for x in v ) + ' km/s' )
+    out = { 'theta' : { t : debye_limit( *fugate( t ) ) for t in
+                        ( 4.2, 77.3 ) },
+            'sound' : {} }
+    out['theta']['room'] = debye_limit( *schmunk_elastic() )
+    print( 'Debye temperature of the elastic constants: 4.2K'
+           f' {out["theta"][4.2]:.1f}K, 77.3K {out["theta"][77.3]:.1f}K,'
+           f' room temperature {out["theta"]["room"]:.1f}K; elastic'
+           f' constants 4.2K {np.round( fugate( 4.2 )[0], 2 )}, 77.3K'
+           f' {np.round( fugate( 77.3 )[0], 2 )} GPa' )
+    for k, r in results().items():
+        v = np.array( [ x[2] for x in r['sound'] ] )
+        out['sound'][k] = { t : v / m - 1 for t, m in meas.items() }
+        print( f'{LABELS[k]}: sound velocities ' + ' '.join(
+            f'{x:.3f}' for x in v ) + ' km/s; against 77.3K ' + ' '.join(
+                f'{100 * x:+.1f}%' for x in out['sound'][k]['77.3K'] )
+            + '; against room temperature ' + ' '.join(
+                f'{100 * x:+.1f}%' for x in out['sound'][k][
+                    'room temperature'] ) )
+    for r in rows( 'lowndes1969_nacl.csv' ):
+        zb = float( r['szigeti'] ) * ( float( r['eps_inf'] ) + 2 ) / 3
+        print( f'Lowndes and Martin at {r["T_K"]}K: Szigeti charge'
+               f' {r["szigeti"]}, Born charge e*(eps_inf+2)/3 = {zb:.3f};'
+               ' phonondb Born charge'
+               f' {phonopy( "phonondb" )["born"]["Z"][0][0][0]}' )
+    return out
 
 def theta( t, cv ):
     # Apparent Debye temperature of the Cv (J/(K mol atoms)) at t, at low
@@ -277,7 +392,7 @@ def plot_xs():
     # Total cross sections of the NCrystal 4.4.6 file and the proposed one,
     # and, printed, their ratios and the Bragg cross section ratios near 1Aa.
     review.plot_xs( ( ( 'NCrystal 4.4.6 file', inp( fn ), '--' ),
-                      ( 'proposed (phonondb, LO-TO)', out( fn ), '-' ) ),
+                      ( 'proposed (shell model II)', out( fn ), '-' ) ),
                     ( 293.15, 77 ) )
     wl = np.array( [ 1.0, 3.0, 5.0, 8.0, 10.0 ] )
     for t in ( 293.15, 77 ):
@@ -367,7 +482,7 @@ def plot_dispersion():
     # zone boundary at 300K) and the TO frequency of Lowndes and Martin.
     plt = plots.plt()
     calc = calc_bands()
-    lbl = { 'pdb' : PDB, 'rau' : RAU, 'mp' : MP }
+    lbl = { 'pdb' : PDB, 'rau' : RAU, 'mp' : MP, 'sch' : SCH }
     sts = dict( zip( lbl.values(), compare.styles( list( lbl.values() ) ),
                      strict = True ) )
     fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.4 ), sharey = True,
@@ -424,7 +539,8 @@ def plot_dispersion():
         p = phonopy( key )
         print( f'{key}: a {p["a"]} Aa, Gamma {p["gamma"]}, sound {p["sound"]}' )
     for k, v in shell().items():
-        print( f'shell model {k}: B12 {v["parameters"]["B12"]}, Gamma '
+        b12 = v['parameters'].get( 'B12', v['parameters'].get( 'B' ) )
+        print( f'shell model {k}: B12 {b12}, Gamma '
                f'{v["gamma"]}, elastic constants {v["elastic_GPa"]} GPa, '
                f'sound {v["sound"]}' )
     for t, ( to, lo ) in lw.items():
@@ -625,7 +741,7 @@ def export_dispersion():
         ' term from Born charges), entry mp-22862,'
         f' https://mdr.nims.go.jp/datasets/{phonondb_uuid}, at its relaxed'
         f' cell (a = {a:.5f} Aa), the same calculation as the phonon spectra'
-        f' of {fn}' + along, 'dispersion',
+        f' of {produce.fn_pdb}' + along, 'dispersion',
         bands_series( phonopy( 'phonondb' )['bands'] ), calculated = True,
         terms = 'CC-BY-4.0',
         stated_at = f'https://mdr.nims.go.jp/datasets/{phonondb_uuid}' )
@@ -640,6 +756,57 @@ def export_dispersion():
         ' table), the calculation behind the phonon spectra of'
         f' {fn_raunio}' + along, 'dispersion',
         bands_series( shell()['2']['bands'] ), calculated = True )
+    sch = ref( [ 'R.E.Schmunk', 'D.R.Winder' ], 'Lattice dynamics of sodium'
+               ' chloride at room temperature', 'Journal of Physics and'
+               ' Chemistry of Solids 31 (1970) 131-141', 1970,
+               '10.1016/0022-3697(70)90294-5' )
+    pos = { 'Gamma' : ( 'Gamma', 0.0 ), 'X' : ( 'Gamma-X', 1.0 ),
+            'L' : ( 'Gamma-L', 0.5 ) }
+    compare.export_literature(
+        'schmunk1970_nacl', sch,
+        'Phonon frequencies of NaCl at the zone centre and at X and L'
+        ' measured by inelastic neutron scattering on a single crystal at'
+        ' 300 K, with their errors (Table 1 of the publication), X at xi = 1'
+        ' along (xi,0,0) and L at xi = 0.5 along (xi,xi,xi) in units of 2'
+        ' pi/a.', 'dispersion', [ {
+            'temperature_K' : 300.0, 'direction' : pos[r['point']][0],
+            'branch' : r['mode'], 'xi' : [ pos[r['point']][1] ],
+            'frequency_THz' : [ float( r['nu_300K'] ) ],
+            'frequency_err_THz' : [ float( r['err_300K'] ) ],
+            **( { 'method' : 'neutron' } if r['point'] == 'Gamma' else {} ) }
+            for r in rows( 'schmunk1970_table1.csv' ) if r['nu_300K'] ] )
+    compare.export_literature(
+        'schmunk1970_nacl_model2', sch,
+        'Phonon branches of NaCl calculated in ncrystal-dataprep'
+        ' (materials/NaCl_sg225_SodiumChloride, scripts/shellmodel.py) from'
+        ' the parameters of the shell model II of Table 2 of the publication,'
+        ' fitted by the authors to the dispersion measured at 300 K, at the'
+        ' lattice constant at 295 K of Fugate and Schuele 1966 (a ='
+        f' {shell()["schmunk2"]["parameters"]["a"]:.4f} Aa), the calculation'
+        f' behind the phonon spectra of {fn}' + along,
+        'dispersion', bands_series( shell()['schmunk2']['bands'] ),
+        calculated = True )
+    names = ( ( 'Gamma-X', 'LA' ), ( 'Gamma-X', 'TA' ),
+              ( 'Gamma-K-X', 'LA' ), ( 'Gamma-K-X', 'T2A' ),
+              ( 'Gamma-K-X', 'T1A' ), ( 'Gamma-L', 'LA' ),
+              ( 'Gamma-L', 'TA' ) )
+    compare.export_literature(
+        'fugate1966_nacl', ref( [ 'R.Q.Fugate', 'D.E.Schuele' ], 'The'
+                                ' elastic constants of NaCl at 77.3 K and'
+                                ' 4.2 K', 'Journal of Physics and Chemistry'
+                                ' of Solids 27 (1966) 493-498', 1966,
+                                '10.1016/0022-3697(66)90191-0' ),
+        'Sound velocities of NaCl at 77.3 K, calculated from the'
+        ' adiabatic elastic constants of Table 2 of the publication'
+        ' (ultrasound, (C11+C12+2C44)/2, (C11-C12)/2 and C44 measured along'
+        ' [110], absolute uncertainty no more than 0.5%) and the density at'
+        ' 77.3 K of its Table 1. Along (xi,xi,0) T1 is polarised along [001]'
+        ' and T2 along [1-10].', 'sound_velocity', [
+            { 'direction' : d, 'branch' : b,
+              'velocity_m_per_s' : round( 1e3 * float( v ) ),
+              'method' : 'elastic constants' }
+            for ( d, b ), v in zip( names, velocities( *fugate( 77.3 ) ),
+                                    strict = True ) ] )
     a = phonopy( 'mp' )['a']
     compare.export_literature(
         'materialsproject_mp22862_nacl', MPREF,
@@ -699,7 +866,7 @@ def numbers():
 
 def write_summary( n ):
     # results/summary.md, the summary of the page of the data file (the
-    # proposed file, phonondb with the LO-TO splitting).
+    # proposed file, the shell model II of Schmunk and Winder).
     cv, msd, mm = n['cv'], n['msd'], n['meas']
     def rng( k, tmax = 20 ):
         s = n['T'] <= tmax
@@ -707,37 +874,35 @@ def write_summary( n ):
     def db( k, el ):
         t, v = mm['Butt et al. 1993']
         return pct( msd[k][t][el] / v[el][0] - 1 )
+    sw = schmunk_numbers()
     pars = ( 'Sodium chloride (halite, rock salt structure), stable up to the'
              ' melting point at 1073.8K. The lattice parameter is a=5.6401Aa'
              ' at 25C (Walker et al. 2004). The VDOS curves were calculated'
-             ' from the PBEsol phonons of phonondb (mp-22862), with the'
-             ' splitting of the longitudinal and transverse optical modes.',
+             ' from the shell model II of Schmunk and Winder (1970), fitted'
+             ' to the phonons measured by neutron scattering at 300K.',
              'At 293K their mean squared displacements are'
-             f' {db( "pdb", "Na" )} (Na) and {db( "pdb", "Cl" )} (Cl) from'
-             ' the values recommended by Butt et al. (1993), and their'
-             ' entropy at 298.15K'
-             f' {pct( n["archer"]["pdb"][298.15][1], 1 )} from the evaluation'
-             ' of Archer (1992). Their phonons are'
-             f' {pct( -n["branch"]["pdb"]["TA"], 0 )[1:]} too soft in the'
-             ' transverse acoustic branches measured at 80K, so below 20K'
-             f' their heat capacity is {rng( "pdb" )} from the measured one.'
-             ' The shell model of Raunio and Rolandson (1970), fitted to the'
-             f' phonons at 80K, gives {rng( "rau" )} there, but displacements'
-             f' at 293K {db( "rau", "Na" )} and {db( "rau", "Cl" )} from'
-             ' Butt et al. The Materials Project gives'
-             f' {rng( "mp" )} below 20K, but displacements'
-             f' {db( "mp", "Na" )} (Na) and {db( "mp", "Cl" )} (Cl) and an'
-             ' entropy at 298.15K'
-             f' {pct( n["archer"]["mp"][298.15][1], 1 )}.' )
+             f' {db( "sch", "Na" )} (Na) and {db( "sch", "Cl" )} (Cl) from'
+             ' the values recommended by Butt et al. (1993), their entropy'
+             f' at 298.15K {pct( n["archer"]["sch"][298.15][1], 1 )} from'
+             ' the evaluation of Archer (1992), and below 20K their heat'
+             f' capacity is {rng( "sch" )} from the measured one. The PBEsol'
+             f' phonons of phonondb (mp-22862) give {rng( "pdb" )} there,'
+             f' {db( "pdb", "Na" )} and {db( "pdb", "Cl" )} in the'
+             ' displacements, and the phonons at 300K with an rms deviation'
+             f' of {100 * sw["pdb"][0]:.1f}% (shell model'
+             f' {100 * sw["sch"][0]:.1f}%). The shell model of Raunio and'
+             f' Rolandson (1970), fitted at 80K, gives {rng( "rau" )} below'
+             f' 20K, but displacements {db( "rau", "Na" )} and'
+             f' {db( "rau", "Cl" )}.' )
     txt = '\n\n'.join( textwrap.fill( x, 75 ) for x in pars ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( txt )
     print( f'Wrote {f} ({len( txt )} characters)' )
 
 def validation():
-    # The validation page, for the proposed file (phonondb with the LO-TO
-    # splitting, key 'pdb') as the data file; 'rau' and 'mp' are extra data
-    # files.
+    # The validation page, for the proposed file (shell model II of Schmunk
+    # and Winder, key 'sch') as the data file; 'pdb', 'rau' and 'mp' are
+    # extra data files.
     n = numbers()
     tm, cv = n['T'], n['cv']
     def at( k, t ):
@@ -746,7 +911,7 @@ def validation():
         s = tm <= tmax
         return f'{pct( cv[k][s].min() )} to {pct( cv[k][s].max() )}'
     ar, so, msd, mm = n['archer'], n['soft'], n['msd'], n['meas']
-    r80, r300, m300 = n['rms80'], n['rms300'], n['mean300']
+    r80, m300 = n['rms80'], n['mean300']
     br = n['branch']
     def m( k, el, t ):
         return f'{msd[k][t][el]:.4f}'
@@ -763,10 +928,14 @@ neutron measurements), X-ray diffraction on a single crystal at 295 K \
 (Mettler et al. 2023: Uiso {mu[0]:.4f}({1e4 * mu[1]:.0f}) Aa^2) and on a \
 powder at 300 K corrected for thermal diffuse scattering (Merisalo and \
 Paakkari 1967: B = {merisalo()[el]:.2f} Aa^2). At 293 K {fn} gives \
-{m( 'pdb', el, 293.0 )} Aa^2, {dm( 'pdb', el, 'Butt et al. 1993' )} from \
-the recommended value, {dm( 'pdb', el, 'Mettler et al. 2023' )} from the \
-single crystal and {dm( 'pdb', el, 'Merisalo and Paakkari 1967' )} from \
-the powder. The shell model of Raunio and Rolandson gives \
+{m( 'sch', el, 293.0 )} Aa^2, {dm( 'sch', el, 'Butt et al. 1993' )} from \
+the recommended value, {dm( 'sch', el, 'Mettler et al. 2023' )} from the \
+single crystal and {dm( 'sch', el, 'Merisalo and Paakkari 1967' )} from \
+the powder. phonondb gives {m( 'pdb', el, 293.0 )} Aa^2 \
+({dm( 'pdb', el, 'Butt et al. 1993' )}, \
+{dm( 'pdb', el, 'Mettler et al. 2023' )} and \
+{dm( 'pdb', el, 'Merisalo and Paakkari 1967' )}), the shell model of \
+Raunio and Rolandson \
 {m( 'rau', el, 293.0 )} Aa^2 ({dm( 'rau', el, 'Butt et al. 1993' )}, \
 {dm( 'rau', el, 'Mettler et al. 2023' )} and \
 {dm( 'rau', el, 'Merisalo and Paakkari 1967' )}), the Materials Project \
@@ -775,6 +944,9 @@ the powder. The shell model of Raunio and Rolandson gives \
 {dm( 'mp', el, 'Merisalo and Paakkari 1967' )}).'''
     a_pdb = phonopy( 'phonondb' )['a']
     a_mp = phonopy( 'mp' )['a']
+    a_sch = shell()['schmunk2']['parameters']['a']
+    sw = schmunk_numbers()
+    el = elastic_numbers()
     return f'''\
 # Validation of {fn} against the heat
 # capacity measured from 3 K, the heat capacity and entropy evaluated by
@@ -786,16 +958,16 @@ file = "{fn_raunio}"
 label = "shell model, Raunio and Rolandson 1970"
 reason = "VDOS from the shell model 2 of Raunio and Rolandson 1970, fitted \
 to the phonon frequencies measured at 80 K, which it gives with an rms \
-deviation of {100 * r80['rau']:.1f}% ({fn}: {100 * r80['pdb']:.1f}%). Its \
+deviation of {100 * r80['rau']:.1f}% ({fn}: {100 * r80['sch']:.1f}%). Its \
 heat capacity is {rng( 'rau' )} from that measured from 3 to 20 K ({fn}: \
-{rng( 'pdb' )}) and its entropy {pct( ar['rau'][100][1], 1 )} and \
+{rng( 'sch' )}) and its entropy {pct( ar['rau'][100][1], 1 )} and \
 {pct( ar['rau'][298.15][1], 1 )} from Archer 1992 at 100 and 298.15 K \
-({fn}: {pct( ar['pdb'][100][1], 1 )} and \
-{pct( ar['pdb'][298.15][1], 1 )}), but its mean squared displacements at \
+({fn}: {pct( ar['sch'][100][1], 1 )} and \
+{pct( ar['sch'][298.15][1], 1 )}), but its mean squared displacements at \
 293 K are {dm( 'rau', 'Na', 'Butt et al. 1993' )} (Na) and \
 {dm( 'rau', 'Cl', 'Butt et al. 1993' )} (Cl) from the values recommended by \
-Butt et al. 1993 ({fn}: {dm( 'pdb', 'Na', 'Butt et al. 1993' )} and \
-{dm( 'pdb', 'Cl', 'Butt et al. 1993' )}): the phonons soften as the \
+Butt et al. 1993 ({fn}: {dm( 'sch', 'Na', 'Butt et al. 1993' )} and \
+{dm( 'sch', 'Cl', 'Butt et al. 1993' )}): the phonons soften as the \
 temperature rises, and the zone boundary frequencies measured at 300 K are \
 on average {pct( m300['rau'], 1 )} from those of the model."
 extra = true
@@ -816,6 +988,26 @@ Archer 1992 at 100 and 298.15 K, and its mean squared displacements at \
 Butt et al. 1993."
 extra = true
 
+[[datafile]]
+file = "{produce.fn_pdb}"
+label = "phonondb mp-22862 (PBEsol, LO-TO splitting)"
+reason = "VDOS from the PBEsol force constants of phonondb (mp-22862, A. \
+Togo) with its Born charges, at its relaxed cell (a = {a_pdb:.4f} Aa). \
+It gives the frequencies measured at Gamma, X and L at 300 K by Schmunk \
+and Winder with an rms deviation of {100 * sw['pdb'][0]:.1f}% ({fn}: \
+{100 * sw['sch'][0]:.1f}%) and those at 80 K with \
+{100 * r80['pdb']:.1f}% ({fn}: {100 * r80['sch']:.1f}%), with transverse \
+acoustic modes {pct( br['pdb']['TA'], 1 )} on average, so its heat \
+capacity is {rng( 'pdb' )} from that measured from 3 to 20 K ({fn}: \
+{rng( 'sch' )}). Its entropy is {pct( ar['pdb'][298.15][1], 1 )} from \
+Archer 1992 at 298.15 K ({fn}: {pct( ar['sch'][298.15][1], 1 )}) and its \
+mean squared displacements at 293 K are \
+{dm( 'pdb', 'Na', 'Butt et al. 1993' )} (Na) and \
+{dm( 'pdb', 'Cl', 'Butt et al. 1993' )} (Cl) from the values recommended by \
+Butt et al. 1993 ({fn}: {dm( 'sch', 'Na', 'Butt et al. 1993' )} and \
+{dm( 'sch', 'Cl', 'Butt et al. 1993' )})."
+extra = true
+
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity below 40 K"
@@ -823,14 +1015,18 @@ cfg = [""]
 comment = "Morrison and Patterson 1956 (adiabatic calorimetry), as \
 tabulated by Archer 1992 with the uncertainties assumed there. Their lowest \
 point, at 2.95 K, implies a Debye temperature of \
-{n['theta_meas']:.0f} K. The curves of {fn} give {n['theta']['pdb']:.0f} K \
-at 0 K: their heat capacity is {at( 'pdb', 3 )} from the measured one at \
-3 K, {at( 'pdb', 10 )} at 10 K and {at( 'pdb', 30 )} at 30 K, as their \
-transverse acoustic phonons are {pct( -br['pdb']['TA'] )[1:]} below the \
-frequencies measured at 80 K. The shell model of Raunio and Rolandson, \
-fitted to those frequencies, gives {at( 'rau', 3 )}, {at( 'rau', 10 )} and \
-{at( 'rau', 30 )}, the Materials Project {at( 'mp', 3 )}, \
-{at( 'mp', 10 )} and {at( 'mp', 30 )}."
+{n['theta_meas']:.0f} K, and the elastic constants measured at 4.2 K by \
+Fugate and Schuele 1966 give {el['theta'][4.2]:.0f} K. The curves of {fn} \
+give {n['theta']['sch']:.0f} K at 0 K: their heat capacity is \
+{at( 'sch', 3 )} from the measured one at 3 K, {at( 'sch', 10 )} at 10 K \
+and {at( 'sch', 30 )} at 30 K (fitted to the phonons at 300 K, they are \
+too soft at intermediate frequencies at low temperatures). phonondb gives \
+{at( 'pdb', 3 )}, {at( 'pdb', 10 )} and {at( 'pdb', 30 )} \
+({n['theta']['pdb']:.0f} K at 0 K), as its transverse acoustic phonons are \
+{pct( -br['pdb']['TA'] )[1:]} below the frequencies measured at 80 K. The \
+shell model of Raunio and Rolandson, fitted to those frequencies, gives \
+{at( 'rau', 3 )}, {at( 'rau', 10 )} and {at( 'rau', 30 )}, the Materials \
+Project {at( 'mp', 3 )}, {at( 'mp', 10 )} and {at( 'mp', 30 )}."
 xmin = 2
 xmax = 40
 
@@ -845,9 +1041,12 @@ title = "heat capacity"
 cfg = [""]
 comment = "Morrison and Patterson 1956 (measured, to {tm.max():.0f} K) and \
 the evaluation of Archer 1992 (a fit to many measurements). The harmonic \
-Cv of {fn} is {pct( ar['pdb'][40][0], 1 )}, \
-{pct( ar['pdb'][100][0], 1 )} and {pct( ar['pdb'][298.15][0], 1 )} from \
-the Cp of Archer 1992 at 40, 100 and 298.15 K, that of the shell model \
+Cv of {fn} is {pct( ar['sch'][40][0], 1 )}, \
+{pct( ar['sch'][100][0], 1 )} and {pct( ar['sch'][298.15][0], 1 )} from \
+the Cp of Archer 1992 at 40, 100 and 298.15 K, that of phonondb \
+{pct( ar['pdb'][40][0], 1 )}, {pct( ar['pdb'][100][0], 1 )} and \
+{pct( ar['pdb'][298.15][0], 1 )}, that of the shell model of Raunio and \
+Rolandson \
 {pct( ar['rau'][40][0], 1 )}, {pct( ar['rau'][100][0], 1 )} and \
 {pct( ar['rau'][298.15][0], 1 )}. Near room temperature Cp exceeds the \
 harmonic Cv by thermal expansion and anharmonicity, so the plot ends at \
@@ -871,9 +1070,11 @@ title = "entropy"
 cfg = [""]
 comment = "Evaluation of Archer 1992 (melting point 1073.8 K). The entropy \
 implies phonon energies which differ from those of {fn} by \
-{pct( so['pdb'][100], 1 )}, {pct( so['pdb'][298.15], 1 )} and \
-{pct( so['pdb'][1000], 1 )} at 100, 298.15 and 1000 K, from those of the \
-shell model by {pct( so['rau'][100], 1 )}, {pct( so['rau'][298.15], 1 )} \
+{pct( so['sch'][100], 1 )}, {pct( so['sch'][298.15], 1 )} and \
+{pct( so['sch'][1000], 1 )} at 100, 298.15 and 1000 K, from those of \
+phonondb by {pct( so['pdb'][100], 1 )}, {pct( so['pdb'][298.15], 1 )} and \
+{pct( so['pdb'][1000], 1 )}, from those of the shell model of Raunio and \
+Rolandson by {pct( so['rau'][100], 1 )}, {pct( so['rau'][298.15], 1 )} \
 and {pct( so['rau'][1000], 1 )}, positive where the entropy is lower than \
 that of the curves. At high temperatures the phonons soften with thermal \
 expansion."
@@ -943,20 +1144,22 @@ title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 comment = "Phonon frequencies of NaCl from inelastic neutron scattering on a \
 single crystal at 80 K and, at the zone boundary, at 300 K (Raunio et al. \
-1969), and of the transverse optical mode from infrared transmission at 2 \
-and 290 K (Lowndes and Martin 1969), against the branches of phonondb from \
-which the curves of {fn} were calculated (at its relaxed cell, a = \
-{a_pdb:.4f} Aa), and of the shell model 2 of Raunio and Rolandson 1970, \
-fitted to the frequencies at 80 K. phonondb gives the frequencies at 80 K \
-with an rms deviation of {100 * r80['pdb']:.1f}% (transverse acoustic modes \
-{pct( br['pdb']['TA'], 1 )} on average along (xi,0,0) and (xi,xi,xi)) and \
-those at 300 K with {100 * r300['pdb']:.1f}% (on average \
-{pct( m300['pdb'], 1 )}), the shell model with \
-{100 * r80['rau']:.1f}% and {100 * r300['rau']:.1f}% (on average \
-{pct( m300['rau'], 1 )} at 300 K). From 80 to 300 K the measured zone \
-boundary frequencies change by {soft_range()}. The branches of the \
-Materials Project ({fn_mp}, shown on request) are off by rms \
-{100 * r80['mp']:.1f}% at 80 K."
+1969), at Gamma, X and L at 300 K (Schmunk and Winder 1970), and of the \
+transverse optical mode from infrared transmission at 2 and 290 K \
+(Lowndes and Martin 1969), against the branches of the shell model II of \
+Schmunk and Winder from which the curves of {fn} were calculated (fitted \
+to their frequencies at 300 K, at a = {a_sch:.4f} Aa), of phonondb (at its \
+relaxed cell, a = {a_pdb:.4f} Aa) and of the shell model 2 of Raunio and \
+Rolandson 1970, fitted to the frequencies at 80 K. Against the 9 \
+frequencies of Schmunk and Winder at 300 K the rms deviations are \
+{100 * sw['sch'][0]:.1f}% (shell model II), {100 * sw['pdb'][0]:.1f}% \
+(phonondb) and {100 * sw['rau'][0]:.1f}% (shell model 2), against the 78 \
+of Raunio et al. at 80 K {100 * r80['sch']:.1f}%, {100 * r80['pdb']:.1f}% \
+and {100 * r80['rau']:.1f}% (fitted). From 80 to 300 K the measured zone \
+boundary frequencies change by {soft_range()}. On request: the branches of \
+the Materials Project ({fn_mp}, {100 * r80['mp']:.1f}% at 80 K) and the \
+sound velocities of the elastic constants measured at 77.3 K by Fugate and \
+Schuele 1966."
 
 [[plot.data]]
 literature = "raunio1969_nacl"
@@ -965,12 +1168,19 @@ literature = "raunio1969_nacl"
 literature = "lowndes1969_nacl"
 
 [[plot.data]]
+literature = "schmunk1970_nacl"
+
+[[plot.data]]
+literature = "fugate1966_nacl"
+extra = true
+
+[[plot.data]]
 literature = "togo_phonondb_mp22862_nacl"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings \
 by eigenvector overlap (phonopy): the largest second difference along a \
 branch is {n['d2']['pdb']:.3f} THz, and the curves were checked by eye."
-vdos_of_cfg = ""
+vdos_of_datafile = "{produce.fn_pdb}"
 
 [[plot.data]]
 literature = "raunio1970_nacl_model2"
@@ -988,6 +1198,14 @@ by eigenvector overlap (phonopy): the largest second difference along a \
 branch is {n['d2']['mp']:.3f} THz, and the curves were checked by eye."
 vdos_of_datafile = "{fn_mp}"
 extra = true
+
+[[plot.data]]
+literature = "schmunk1970_nacl_model2"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings \
+by eigenvector overlap: the largest second difference along a branch is \
+{n['d2']['sch']:.3f} THz, and the curves were checked by eye."
+vdos_of_cfg = ""
 
 [[plot]]
 kind = "total_xs"
@@ -1033,11 +1251,12 @@ def koester_comment():
              ' was found.' )
 
 def datalib():
-    # Files for ncrystal-datalib, for the proposed file (phonondb with the
-    # LO-TO splitting) as the data file, with the shell model and the
-    # Materials Project as extra data files.
+    # Files for ncrystal-datalib, for the proposed file (shell model II of
+    # Schmunk and Winder) as the data file, with phonondb, the shell model 2
+    # of Raunio and Rolandson and the Materials Project as extra data files.
     write_summary( numbers() )
     compare.export_validation( fn, validation() )
+    compare.export_datafile( produce.fn_pdb )
     compare.export_datafile( fn_raunio )
     compare.export_datafile( fn_mp )
     export_heat_capacity()
@@ -1054,6 +1273,8 @@ def main():
     plot_epithermal()
     plot_elements()
     plot_dispersion()
+    schmunk_numbers()
+    elastic_numbers()
     summary()
     datalib()
 

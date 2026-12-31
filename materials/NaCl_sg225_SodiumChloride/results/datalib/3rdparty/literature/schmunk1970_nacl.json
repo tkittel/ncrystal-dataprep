@@ -1,0 +1,89 @@
+{
+ "id": "schmunk1970_nacl",
+ "reference": {
+  "authors": ["R.E.Schmunk", "D.R.Winder"],
+  "title": "Lattice dynamics of sodium chloride at room temperature",
+  "publication": "Journal of Physics and Chemistry of Solids 31 (1970) 131-141",
+  "year": 1970,
+  "doi": "10.1016/0022-3697(70)90294-5"
+ },
+ "origin": "Phonon frequencies of NaCl at the zone centre and at X and L measured by inelastic neutron scattering on a single crystal at 300 K, with their errors (Table 1 of the publication), X at xi = 1 along (xi,0,0) and L at xi = 0.5 along (xi,xi,xi) in units of 2 pi/a.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "TO",
+   "xi": [0.0],
+   "frequency_THz": [4.9],
+   "frequency_err_THz": [0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "frequency_THz": [7.85],
+   "frequency_err_THz": [0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LO",
+   "xi": [1.0],
+   "frequency_THz": [5.46],
+   "frequency_err_THz": [0.12]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TO",
+   "xi": [1.0],
+   "frequency_THz": [5.22],
+   "frequency_err_THz": [0.1]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "xi": [1.0],
+   "frequency_THz": [4.28],
+   "frequency_err_THz": [0.08]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "xi": [1.0],
+   "frequency_THz": [2.6],
+   "frequency_err_THz": [0.07]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LO",
+   "xi": [0.5],
+   "frequency_THz": [6.77],
+   "frequency_err_THz": [0.2]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "xi": [0.5],
+   "frequency_THz": [5.22],
+   "frequency_err_THz": [0.1]
+  },
+  {
+   "temperature_K": 300.0,
+   "direction": "Gamma-L",
+   "branch": "TA",
+   "xi": [0.5],
+   "frequency_THz": [3.53],
+   "frequency_err_THz": [0.08]
+  }
+ ]
+}

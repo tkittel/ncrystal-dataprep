@@ -25,11 +25,14 @@
 # Writes KF_sg225_PotassiumFlouride.ncmat to results/: the data file of
 # NCrystal as it is (no error that needs a quick fix was found). Also, in
 # output/, the proposed data file KF_sg225_PotassiumFlouride.ncmat (same
-# structure, VDOS curves of the later phonondb calculation with the LO-TO
-# splitting, header following docs/ncmat_style.md), and a copy of it as
-# KF_sg225_PotassiumFlouride_phonondb.ncmat, the candidate in the README.
-# The validation page is written for the proposed file as the data file.
+# structure, VDOS curves of shell model IV of Buhrer 1970, fitted to the
+# phonon frequencies he measured at room temperature, from
+# scripts/shellmodel.py, header following docs/ncmat_style.md), and the
+# alternative KF_sg225_PotassiumFlouride_phonondb.ncmat (VDOS curves of
+# the later phonondb calculation with the LO-TO splitting). The validation
+# page is written for the proposed file as the data file.
 
+import json
 import lzma
 
 import NCrystal as NC
@@ -63,6 +66,13 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/1010978.html
    https://www.materialsproject.org/materials/mp-463
 
+{vdos}
+
+Both sites are cubic (m-3m), so their displacements are isotropic (no
+uij).
+"""
+
+vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-463 (with Born charges, so with the LO-TO splitting) in
 phonondb [2], made at its relaxed cell (a={apdb:.4f}Aa).
@@ -73,11 +83,23 @@ References:
        https://doi.org/10.1016/j.scriptamat.2015.07.021
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for KF (mp-463):
-    {url}
+    {url}"""
 
-Both sites are cubic (m-3m), so their displacements are isotropic (no
-uij).
-"""
+vdos_shellmodel = """
+The VDOS curves were calculated from shell model IV of [1] (in the form of
+[2], both ions polarisable, short range forces between first and second
+neighbours), fitted there to the phonon frequencies of KF measured at room
+temperature by inelastic neutron scattering (standard error
+{se:.2f}x10^12 rad/s), at a={a_model}Aa, on a shifted mesh of {n}^3 wave vectors
+(Gaussian broadening of 0.3meV).
+
+References:
+ [1]: W. Buhrer, "Lattice dynamics of potassium fluoride", physica status
+      solidi 41 (1970) 789, https://doi.org/10.1002/pssb.19700410235
+ [2]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
+      "Lattice dynamics of alkali halide crystals. III. Theoretical",
+      Physical Review 131 (1963) 1030,
+      https://doi.org/10.1103/PhysRev.131.1030"""
 
 def cell_phonondb():
     # Lattice parameter (Aa) of the cubic cell of the phonondb calculation.
@@ -87,15 +109,25 @@ def cell_phonondb():
     i = next( i for i, t in enumerate( lines ) if 'lattice:' in t )
     return float( lines[i+1].split( '[' )[1].split( ',' )[0] )
 
-def proposed():
+def composer( key ):
+    # The data file with the VDOS curves of output/vdos_<key>.txt.
     comp = NC.NCMATComposer()
-    text = header.format( apdb = cell_phonondb(), url = phonondb_url )
+    if key == 'phonondb':
+        vdos = vdos_phonondb.format( apdb = cell_phonondb(),
+                                     url = phonondb_url )
+    else:
+        sm = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                         .read_text() )
+        vdos = vdos_shellmodel.format( se = sm['standard_error'],
+                                       a_model = sm['model']['a'],
+                                       n = sm['mesh'] )
+    text = header.format( vdos = vdos.strip( '\n' ) )
     comp.add_comments( [ '<<disableautotitle>>', '',
                          *text.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg( a = a, b = a, c = a, alpha = 90, beta = 90, gamma = 90,
                      spacegroup = 225 )
     comp.set_atomsites( [ ( 'K', 0, 0, 0 ), ( 'F', 0.5, 0.5, 0.5 ) ] )
-    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    curves = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'K', 'F' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
@@ -105,9 +137,9 @@ def proposed():
 def main():
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( src.read_text(), fn )
-    comp = proposed()
-    for f in ( fn, fn_phonondb ):
-        matutils.write_ncmat( comp, f, where = 'output' )
+    matutils.write_ncmat( composer( 'shellmodel' ), fn, where = 'output' )
+    matutils.write_ncmat( composer( 'phonondb' ), fn_phonondb,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

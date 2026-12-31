@@ -20,17 +20,20 @@ NCMAT v8
 #    https://www.crystallography.net/cod/1010978.html
 #    https://www.materialsproject.org/materials/mp-463
 #
-# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-463 (with Born charges, so with the LO-TO splitting) in
-# phonondb [2], made at its relaxed cell (a=5.3682Aa).
+# The VDOS curves were calculated from shell model IV of [1] (in the form of
+# [2], both ions polarisable, short range forces between first and second
+# neighbours), fitted there to the phonon frequencies of KF measured at room
+# temperature by inelastic neutron scattering (standard error
+# 1.41x10^12 rad/s), at a=5.347Aa, on a shifted mesh of 40^3 wave vectors
+# (Gaussian broadening of 0.3meV).
 #
 # References:
-#  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
-#        https://doi.org/10.1016/j.scriptamat.2015.07.021
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for KF (mp-463):
-#     https://mdr.nims.go.jp/datasets/9f410c8e-1a31-4e42-b083-bd3c4b0834e8
+#  [1]: W. Buhrer, "Lattice dynamics of potassium fluoride", physica status
+#       solidi 41 (1970) 789, https://doi.org/10.1002/pssb.19700410235
+#  [2]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
+#       "Lattice dynamics of alkali halide crystals. III. Theoretical",
+#       Physical Review 131 (1963) 1030,
+#       https://doi.org/10.1103/PhysRev.131.1030
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).
@@ -46,26 +49,26 @@ NCMAT v8
   element F
   fraction 1/2
   type vdos
-  vdos_egrid 0.002 0.0405
-  vdos_density .001862 .0029026 .0041838 .0057135 .0074934 .0095419 .011864
-     .014481 .017414 .020685 .024329 .028389 .032928 .038036 .04386 .050648
-     .058926 .070616 .08752 .094102 .094997 .094945 .093892 .091311 .086519
-     .072617 .055556 .049895 .048973 .046382 .035398 .027478 .026419 .035903
-     .055134 .091575 .14708 .12101 .18125 .58926 .65666 .66509 .78673 1 .94418
-     .55766 .2237 .20879 .21543 .18346 .17335 .16682 .16177 .15771 .15445 .15176
-     .14961 .14787 .14639 .14471 .13223 .10848 .093523 .082675 .073723 .065877
-     .058768 .052175 .045961 .040005 .034213 .028468 .022591 .016114 .0073986
-     .00062875 2.564e-06 0
+  vdos_egrid 0.002 0.041
+  vdos_density .0022222 .0034747 .0049818 .0068081 .0089158 .011347 .014094
+     .017199 .020653 .024545 .028795 .033643 .038896 .044997 .051636 .059609
+     .06862 .080539 .097643 .11865 .12566 .12593 .12465 .12088 .11394 .096229
+     .075421 .066539 .063582 .062774 .058828 .047468 .039448 .043138 .074613
+     .16694 .23805 .24505 .45212 .56774 .61461 .6637 .7697 .94411 1 .89562 .66808
+     .3596 .28027 .30236 .24027 .21811 .20606 .19737 .19064 .18532 .18094 .17737
+     .17441 .17192 .16976 .16768 .1598 .13569 .11475 .10088 .089899 .080471
+     .072054 .064263 .056862 .049623 .04231 .034559 .025549 .013104 .0021239
+     4.6768e-05 0
 @DYNINFO
   element K
   fraction 1/2
   type vdos
-  vdos_egrid 0.002 0.0405
-  vdos_density .0055026 .0086122 .012483 .017142 .022663 .029107 .036557 .045139
-     .054974 .066257 .07922 .094149 .1114 .13166 .15566 .1847 .22138 .27269 .34674
-     .39565 .43496 .48387 .54989 .65334 .88297 1 .65754 .51478 .45094 .38042
-     .26594 .18147 .15776 .2147 .32453 .48702 .69377 .56939 .35634 .22633 .26122
-     .3018 .44306 .65439 .55011 .27734 .086197 .040938 .025521 .014884 .012266
-     .011988 .012948 .014629 .016737 .0191 .021628 .024239 .026894 .029565 .032003
-     .033383 .033751 .033496 .032761 .031613 .030105 .028275 .026144 .023743
-     .021073 .01811 .014779 .010803 .0050458 .00043226 1.7682e-06 0
+  vdos_egrid 0.002 0.041
+  vdos_density .0056281 .0088424 .01275 .017553 .023177 .029778 .037381 .04619
+     .056232 .067841 .080977 .096388 .11379 .13465 .15854 .1881 .22348 .27061
+     .33892 .42718 .48456 .53481 .60107 .70419 .91708 1 .70468 .55222 .48892
+     .44417 .38604 .29557 .22586 .21946 .32833 .57217 .70772 .56913 .42455 .31273
+     .27734 .2835 .38268 .55501 .53933 .42545 .29269 .12898 .05344 .032947 .016732
+     .013366 .013292 .014483 .016289 .018391 .020616 .022882 .025123 .027323
+     .029475 .031544 .03344 .034696 .035025 .034713 .033966 .032841 .031404
+     .029655 .027586 .025172 .022332 .0189 .014425 .0075706 .0012422 2.7496e-05 0

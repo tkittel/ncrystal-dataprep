@@ -1,0 +1,6 @@
+# E. F. Westrum and K. S. Pitzer, J. Am. Chem. Soc. 71 (1949) 1940, Table IX
+# (p. 1946): the entropy of KF, in defined calories per K and mol of KF.
+range(K),method,contribution,total,uncertainty,unsure
+0-16.00,Debye extrapolation,0.04,,,0
+16.00-298.16,graphical integration,15.87,15.91,0.1,0
+298.16-500,analytical integration,6.35,22.26,0.1,0
