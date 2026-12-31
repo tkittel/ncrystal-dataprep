@@ -23,12 +23,13 @@
 
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Pb-O distances, VDOS curves (of the file, of phonondb and of
-# the Materials Project), heat capacity and entropy against NIST-JANAF, msd
+# the Materials Project), heat capacity and entropy against NIST-JANAF and
+# from 54 to 296 K against King (1958), msd
 # against the measured displacements, and total cross sections of the files
 # of NCrystal 4.4.6 and results/. Also a check of the uij orientation with
 # independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the data of NIST-JANAF and Hill 1985 and the phonondb
-# variant.
+# validation plots, the data of NIST-JANAF, King and Hill 1985 and the
+# phonondb variant.
 
 import json
 
@@ -53,6 +54,34 @@ cifs = ( ( 'COD 9007710 (Hill 1985, neutron)', 'cod_9007710.cif' ),
 ref_index = 3
 bonds = ( ( 'Pb', 'O', 4 ), )
 measured = ( ( 'Hill 1985 (Ueq)', 293, { 'Pb' : 0.01355, 'O' : 0.01444 } ), )
+# Calorie of King (1958) in J, and the temperature ranges (K) of the
+# comparisons with his measured Cp.
+CAL = 4.1840
+king_ranges = ( ( 50, 75 ), ( 75, 100 ), ( 100, 150 ), ( 150, 200 ),
+                ( 200, 300 ) )
+
+def king_rows( f ):
+    # Rows (dicts) of a CSV file of King (1958) in input/.
+    import csv
+    return list( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' ) / f ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+
+def king():
+    # T (K) and Cp (J/(K mol atoms)) measured by King (1958, Table I), per
+    # mol of PbO divided by 2.
+    r = king_rows( 'king1958_table1_yellow.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ CAL * float( x['Cp_cal_per_K_mol'] ) for x in r ] )
+             / 2 )
+
+def king_entropy():
+    # Entropies of King (1958, Table II) in J/(K mol atoms): {quantity:
+    # (value, uncertainty or None)}.
+    return { x['quantity'] : ( CAL * float( x['value'] ) / 2,
+                               CAL * float( x['err'] ) / 2 if x['err']
+                               else None )
+             for x in king_rows( 'king1958_table2_yellow.csv' ) }
 
 def files():
     return ( ( compare.old( 'Kay 1961, phonondb 2018 + OCLIMAX' ),
@@ -273,6 +302,65 @@ def plot_thermo():
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 800 ) ) )
 
+def king_numbers():
+    # Against King (1958), per data file of files()[1:]: Cv/Cp-1 at his
+    # measured points, its mean over each of king_ranges (lo <= T < hi),
+    # S(298.15) - S(51) and S(298.15) (J/(K mol atoms)), and the Debye
+    # temperature at 0 K (as NCrystal extends the curves, E^2 below their
+    # grid, from Cv/T^3 at 1 K).
+    T, cp = king()
+    masks = compare.in_ranges( T, king_ranges )
+    out = {}
+    for lbl, f in files()[1:]:
+        d = compare.cv_file( f, T ) / cp - 1
+        s51, s298 = compare.entropy_file( f, [ 51.0, 298.15 ] )
+        out[lbl] = { 'rows' : d,
+                     'ranges' : [ float( d[k].mean() ) for k in masks ],
+                     'ds' : float( s298 - s51 ), 's298' : float( s298 ),
+                     'theta0' : float( compare.debye_from_t3(
+                         compare.cv_file( f, [ 1.0 ] )[0] ) ) }
+    return out
+
+def plot_king( plt ):
+    # Cv of the curves against the Cp measured by King (1958), and Cv/Cp-1
+    # at his points.
+    T, cp = king()
+    Tc = np.linspace( 5, 310, 120 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    dyn = files()[1:]
+    for ( lbl, f ), st in zip( dyn, compare.styles( [ x for x, _ in dyn ] ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = 'Cp, ' + compare.measured(
+        'King 1958' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 310 )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'king.svg' )
+    se = king_entropy()
+    print( f'King: S(298.15)-S(51) {se["S298.15 - S51 (meas.)"][0]:.3f},'
+           f' S(298.15) {se["S298.15"][0]:.3f}({se["S298.15"][1]:.3f})'
+           ' J/(K mol atoms)' )
+    for lbl, d in king_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                king_ranges, d['ranges'], strict = True ) )
+               + f', S(298.15)-S(51) {d["ds"]:.3f}'
+               f' ({d["ds"] / se["S298.15 - S51 (meas.)"][0] - 1:+.1%}),'
+               f' S(298.15) {d["s298"]:.3f}'
+               f' ({d["s298"] / se["S298.15"][0] - 1:+.1%})' )
+        print( '  points: ' + ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, d['rows'],
+                                                       strict = True ) ) )
+
 def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
@@ -329,6 +417,19 @@ def thermo_numbers():
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    kn = list( king_numbers().values() )
+    ke = king_entropy()
+    sk, dk = ke['S298.15'][0], ke['S298.15 - S51 (meas.)'][0]
+    S298j = float( compare.janaf( janaf_table, tmin = 298.15,
+                                  tmax = 298.15 )[2][0] ) / 2
+    sj = f'{100 * ( S298j / sk - 1 ):+.1f}%'
+    def kr( i ):
+        return ', '.join( f'{100 * x + 0:+.1f}%'
+                          for x in kn[i]['ranges'][:3] )
+    def kd( i ):
+        return f'{100 * ( kn[i]["ds"] / dk - 1 ) + 0:+.1f}%'
+    def kt( i ):
+        return f'{100 * ( kn[i]["s298"] / sk - 1 ) + 0:+.1f}%'
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 1000 ) }
     f, fpd = ( f for _, f in files()[1:] )
     h = hill()
@@ -355,7 +456,12 @@ def validation():
         f' {100 * cpd[at[298.15]]:+.1f}%. The two differ by at most'
         f' {pct( abs( c[lo:hi + 1] - cpd[lo:hi + 1] ).max() )} there, less'
         ' than Cp exceeds the harmonic Cv at 298.15 K (by thermal expansion'
-        ' and anharmonicity), so the plot ends at 300 K.' )
+        ' and anharmonicity), so the plot ends at 300 K. King 1958 measured'
+        ' Cp by adiabatic calorimetry from 54 to 296 K (29 points). On'
+        ' average from 54 to 75, 75 to 100 and 100 to 150 K the harmonic Cv'
+        f' of {fn} is {kr( 0 )} from his Cp, that of phonondb {kr( 1 )}: both'
+        ' have slightly too many low energy modes, as Cp - Cv is small below'
+        ' 100 K.' )
     s_comment = (
         'NIST-JANAF table O-006 (yellow PbO, stable above 762 K, metastable'
         ' below). The entropy implies phonon energies'
@@ -363,7 +469,16 @@ def validation():
         f' {pct( s[at[298.15]] )} at 298.15 K (phonondb'
         f' {pct( spd[at[100]] )} and {pct( spd[at[298.15]] )}), and'
         f' {pct( s[at[1000]] )} below at 1000 K, as the phonons soften with'
-        ' thermal expansion.' )
+        ' thermal expansion. King 1958 gives'
+        f' {2 * ke["S298.15"][0]:.1f}({20 * ke["S298.15"][1]:.0f}) J/(K mol'
+        ' PbO) at 298.15 K, of which'
+        f' {2 * ke["S298.15 - S51 (meas.)"][0]:.2f} from his measurements'
+        ' from 51 K and the rest from a Debye plus Einstein function fitted'
+        f' to them. From 51 to 298.15 K the harmonic entropy of {fn} is'
+        f' {kd( 0 )} from his, that of phonondb {kd( 1 )}, but at 298.15 K'
+        f' they are {kt( 0 )} and {kt( 1 )} from his total: the difference'
+        ' lies below 51 K, where his extrapolation is not measured.'
+        f' NIST-JANAF is {sj} from him at 298.15 K.' )
     msd_comment = { el : (
         f'Ueq of {el} from the anisotropic displacements of Hill 1985'
         ' (Rietveld refinement of neutron powder diffraction at room'
@@ -440,6 +555,11 @@ literature = "janaf_o006_pbo"
 divide_by = 2
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "king1958_pbo_yellow"
+divide_by = 2
+gamma = [0, 0]
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
@@ -450,6 +570,11 @@ xmax = 1100
 
 [[plot.data]]
 literature = "janaf_o006_pbo_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "king1958_pbo_yellow_entropy"
 divide_by = 2
 gamma = [0, 0]
 
@@ -485,6 +610,33 @@ def datalib():
         'janaf_o006_pbo_entropy', jref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
+    T, cp = king()
+    kref = { 'authors' : [ 'E.G.King' ], 'title' : 'Low temperature heat'
+             ' capacities and entropies at 298.15 K of lead sesquioxide and'
+             ' red and yellow lead monoxide', 'publication' : 'Journal of the'
+             ' American Chemical Society 80 (1958) 2400-2401', 'year' : 1958,
+             'doi' : '10.1021/ja01543a014' }
+    compare.export_literature(
+        'king1958_pbo_yellow', kref,
+        'Heat capacity Cp of yellow PbO (massicot, beta-PbO) per mol of PbO,'
+        ' all 29 points measured by adiabatic calorimetry from 54.13 to'
+        ' 296.11 K (Table I of the publication, in defined calories of 4.1840'
+        ' J, converted). Sample of 487.04 g made from lead carbonate,'
+        ' quenched from 725 C. No uncertainty of Cp is printed.',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : ( 2 * cp ).round( 4 )
+                             .tolist() } ] )
+    ke = king_entropy()['S298.15']
+    compare.export_literature(
+        'king1958_pbo_yellow_entropy', kref,
+        'Entropy of yellow PbO (massicot, beta-PbO) per mol of PbO at 298.15'
+        ' K, 16.1(2) cal/(K mol) (Table II of the publication, defined'
+        ' calories of 4.1840 J, converted): 13.33 cal/(K mol) from the'
+        ' measurements from 51 K, 2.78 from a Debye plus Einstein function'
+        ' fitted to them, extrapolated below 51 K.', 'entropy',
+        [ { 'temperatures_K' : [ 298.15 ],
+            's_J_per_K_mol' : [ round( 2 * ke[0], 2 ) ],
+            's_err_J_per_K_mol' : [ round( 2 * ke[1], 2 ) ] } ] )
     href = { 'authors' : [ 'R.J.Hill' ], 'title' : 'Refinement of the'
              ' structure of orthorhombic PbO (massicot) by Rietveld analysis'
              ' of neutron powder diffraction data', 'publication' : 'Acta'
@@ -521,6 +673,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
+    plot_king( plt )
     plot_msd( plt )
     plot_xs( plt )
     datalib()

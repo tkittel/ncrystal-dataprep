@@ -22,6 +22,9 @@ NCMAT v8
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+# They are too soft at low energies: their harmonic heat capacity is within
+# 2% of that measured from 2 to 12K [4], but 4 to 14% above it from 14 to
+# 40K. Their Debye temperature at 0K is 379K, measured 381.7K [4].
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -34,6 +37,10 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: Collocott, S. J. and Collins, J. G., "Low-temperature heat
+#       capacity of alkaline-earth fluorides: SrF2, BaF2", J. Phys. C: Solid
+#       State Phys. 16 (1983) 6179,
+#       https://doi.org/10.1088/0022-3719/16/32/010
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).

@@ -67,6 +67,86 @@ def value( text ):
     d = len( v.split( '.' )[1] ) if '.' in v else 0
     return float( v ), int( e.rstrip( ')' ) ) / 10**d
 
+# Defined calorie of Pitzer, Smith and Latimer (1938): 4.1833 international
+# joules, the unit later stated as 4.1840 J (as by King 1958 for PbO).
+CAL = 4.1840
+
+def pitzer( f = 'pitzer1938_table1.csv' ):
+    # T (K) and Cp (J/(K mol atoms)) measured by Pitzer, Smith and Latimer
+    # (1938, Table I), per mol of BaF2 divided by 3, or their smoothed
+    # values (Table IV) with f = 'pitzer1938_table4.csv'.
+    r = rows( f )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             CAL * np.array( [ float( x['Cp_cal_per_K_mol'] ) for x in r ] )
+             / 3 )
+
+def pitzer_entropy():
+    # S(298.1 K) of Pitzer, Smith and Latimer (Table V) and its uncertainty,
+    # J/(K mol atoms).
+    r = { x['contribution'] : x for x in rows( 'pitzer1938_table5.csv' ) }
+    x = r['S(298.1 K)']
+    return ( CAL * float( x['S_cal_per_K_mol'] ) / 3,
+             CAL * float( x['err_cal_per_K_mol'] ) / 3 )
+
+def gerlich():
+    # {'room temperature' or '0 K': (c11, c12, c44) in GPa} of Gerlich
+    # (1964), and the other rows of the file as {quantity: value}.
+    r = { x['quantity'] : x for x in rows( 'gerlich1964.csv' ) }
+    c = { k : tuple( 10 * float( r[k][x] ) for x in ( 'c11', 'c12', 'c44' ) )
+          for k in ( 'room temperature', '0 K' ) }
+    return c, { k : float( v['c11'] ) for k, v in r.items() if k not in c }
+
+def collocott():
+    # T (K) and Cp (J/(K mol atoms)) of the smoothed values of Collocott and
+    # Collins (1983, Table 1), per mol of BaF2 divided by 3.
+    r = rows( 'collocott1983_table1_baf2.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ float( x['Cp_J_per_K_mol'] ) for x in r ] ) / 3 )
+
+def collocott_poly( T ):
+    # Cp (J/(K mol atoms)) of the polynomial of Table 2 of Collocott and
+    # Collins (1983), per mol of BaF2 divided by 3.
+    a = [ float( x['a_n'] ) for x in rows( 'collocott1983_table2_baf2.csv' ) ]
+    return sum( c * ( np.asarray( T ) / 10 )**( 2 * n + 3 )
+                for n, c in enumerate( a ) ) / 3
+
+def collocott_debye():
+    # Debye temperatures at 0 K (K) of Collocott and Collins (1983):
+    # {quantity: (value, uncertainty or None)}.
+    return { x['quantity'] : ( float( x['theta_K'] ), float( x['err_K'] )
+                               if x['err_K'] else None )
+             for x in rows( 'collocott1983_debye_baf2.csv' ) }
+
+def dandekar():
+    # Values of the text of Dandekar et al. (1982): {quantity: value}.
+    return { x['quantity'] : float( x['value'] )
+             for x in rows( 'dandekar1982_text.csv' ) }
+
+# Temperature ranges (K) of the comparisons with Collocott and Collins. Their
+# rows from 30 to 40 K are left out: there the Debye temperature of the
+# smoothed values rises from 270 K (25 K) to 295 K (35 K) and falls back to
+# 287 K (40 K), a wiggle of their polynomial beyond its points shown (up to
+# 20 K), and all candidates swing from +14 to +20% (30 K) to -6 to -8% (40
+# K).
+lowtemp_ranges = ( ( 2, 5 ), ( 5, 10 ), ( 10, 20 ), ( 20, 25 ) )
+
+def lowtemp( curves ):
+    # Against Collocott and Collins: harmonic Cv/Cp - 1 at the rows of their
+    # Table 1 and its mean over each of lowtemp_ranges (ends included), and
+    # the Debye temperature at 0 K of the curves (as NCrystal extends them,
+    # E^2 below their grid, from Cv/T^3 at 1 K).
+    E_g = { el : compare.full_curve( *curves[el] ) for el in elements }
+    def cv( t ):
+        return sum( fractions[el] * compare.cv( *E_g[el], t )
+                    for el in elements )
+    T, cp = collocott()
+    d = np.array( [ cv( t ) for t in T ] ) / cp - 1
+    return { 'rows' : d,
+             'ranges' : [ float( d[k].mean() ) for k in
+                          compare.in_ranges( T, lowtemp_ranges,
+                                             closed = True ) ],
+             'theta0' : float( compare.debye_from_t3( cv( 1.0 ) ) ) }
+
 def butt():
     # {element: (msd, esd)} (Aa^2) at 293K from the recommended B of Butt et
     # al. (1993), Table 1, row BaF2.
@@ -94,10 +174,19 @@ def srinivasan():
     # rows 1 to 8, corrected for thermal diffuse scattering.
     return _b_rows( 'present' )
 
-def cooper():
+def cooper( err = False ):
     # Neutron diffraction of Cooper, Rouse and Willis (1968) on a single
-    # crystal, as listed in Table 1 of Srinivasan and Girirajan (1982).
-    return _b_rows( 'Cooper' )
+    # crystal, Table 8: (T (K), {element: B (Aa^2)}), with err their
+    # estimated standard deviations in place of B. The temperatures are
+    # printed in C. Table 1 of Srinivasan and Girirajan lists the same B
+    # (to two decimals) at 293 to 879 K: their last temperature, 596 C, is
+    # 869 K.
+    r = { x['quantity'] : x for x in rows( 'cooper1968_table8.csv' ) }
+    tc = [ k for k in r['B_Ba'] if k != 'quantity' ]
+    pre = 'sigma_' if err else ''
+    return ( np.array( [ float( t ) + 273.15 for t in tc ] ),
+             { e : np.array( [ float( r[f'{pre}B_{e}'][t] ) for t in tc ] )
+               for e in ( 'Ba', 'F' ) } )
 
 # Directions of the blocks of Table 1 of Hurrell and Minkiewicz.
 hurrell_blocks = { '[0,0,zeta]' : 'Gamma-X', '[zeta,zeta,0]' : 'Gamma-K-X',
@@ -243,7 +332,7 @@ measured ones, and its sound velocities give a Debye temperature at 0K of
 
 vdos_oclimax = """
 The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-with OCLIMAX [7] from the phonopy [1] files of phonondb [2], without the
+with OCLIMAX [8] from the phonopy [1] files of phonondb [2], without the
 Born charges of the calculation. They start at 5.25meV, and NCrystal
 extends them below as E^2. Without Born charges, the phonon branches are
 {rms:.1f}meV (rms) from those measured by inelastic neutron scattering at
@@ -251,6 +340,10 @@ room temperature [3]. {thermo}
 """
 
 thermo_text = """
+The curves as NCrystal extends them (E^2 below their first point) give
+{th0:.0f}K, the heat capacity measured from 1.7 to 40K [7] {thm:.1f}K, and
+their harmonic heat capacity is {lt} from the measured one on average from
+2 to 10K, from 10 to 20K and from 20 to 25K.
 The harmonic heat capacity of the curves is {cv100} from that of NIST-JANAF
 [4] at 100K and {cv298} at 298.15K (where thermal expansion adds a few per
 cent to the measured one), and their entropy at 298.15K is {s298} from it.
@@ -279,6 +372,10 @@ References:
  [6]: Swanson, H. E. and Tatge, E., "Standard X-ray diffraction powder
       patterns", NBS Circular 539, Volume 1 (1953) 70,
       https://doi.org/10.6028/NBS.CIRC.539v1
+ [7]: Collocott, S. J. and Collins, J. G., "Low-temperature heat
+      capacity of alkaline-earth fluorides: SrF2, BaF2", J. Phys. C: Solid
+      State Phys. 16 (1983) 6179,
+      https://doi.org/10.1088/0022-3719/16/32/010
 {oclimax}"""
 
 url_phonondb = \
@@ -300,7 +397,7 @@ ref_2018 = """\
 """ + url_phonondb
 
 ref_oclimax = """\
- [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+ [8]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
@@ -319,7 +416,13 @@ def text( vdos, curves, key ):
     b = butt()
     r = thermo( curves )
     ph = results( key )
+    lt = lowtemp( curves )
+    T, _ = collocott()
+    def mean( lo, hi ):
+        return pct( float( lt['rows'][( lo <= T ) & ( hi >= T )].mean() ) )
     th = thermo_text.format(
+        th0 = lt['theta0'], thm = collocott_debye()['calorimetric'][0],
+        lt = f'{mean( 2, 10 )}, {mean( 10, 20 )} and {mean( 20, 25 )}',
         cv100 = pct( r['cv100'] ), cv298 = pct( r['cv298'] ),
         s298 = pct( r['s298'] ), mba = m['Ba'], mf = m['F'],
         bba = f'{b["Ba"][0]:.4f}', bf = f'{b["F"][0]:.4f}' )
@@ -364,9 +467,13 @@ def main():
                          ( 'Materials Project', curves( 'mp' ), 'mp' ),
                          ( 'shell model', curves( 'shellmodel' ),
                            'shellmodel' ) ):
+        lt = lowtemp( c )
         print( lbl, { k : round( float( v ), 4 ) for k, v in
                       thermo( c ).items() },
-               f'branches rms {branch_rms( key ):.2f} meV' )
+               f'branches rms {branch_rms( key ):.2f} meV, theta0'
+               f' {lt["theta0"]:.1f} K, Cv/Cp(Collocott)-1 ' + ', '.join(
+                   f'{lo}-{hi}K {pct( x )}' for ( lo, hi ), x in zip(
+                       lowtemp_ranges, lt['ranges'], strict = True ) ) )
 
 if __name__ == '__main__':
     main()

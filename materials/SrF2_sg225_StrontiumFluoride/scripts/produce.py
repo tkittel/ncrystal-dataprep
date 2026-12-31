@@ -63,6 +63,9 @@ This crystal structure is also compatible with structure obtained from:
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+They are too soft at low energies: their harmonic heat capacity is within
+2% of that measured from 2 to 12K [4], but 4 to 14% above it from 14 to
+40K. Their Debye temperature at 0K is 379K, measured 381.7K [4].
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -75,17 +78,28 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: COLLOCOTT
 
 Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 (no uij).
 """
 
+collocott = """Collocott, S. J. and Collins, J. G., "Low-temperature heat
+      capacity of alkaline-earth fluorides: SrF2, BaF2", J. Phys. C: Solid
+      State Phys. 16 (1983) 6179,
+      https://doi.org/10.1088/0022-3719/16/32/010"""
+header = header.replace( 'COLLOCOTT', collocott )
+
 # The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
+# that of the header and the references to OCLIMAX and Collocott and
+# Collins, which becomes [3]):
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-981 (with Born charges) in the later version of phonondb
-[2], made at its relaxed cell (a={a:g}Aa).
+[2], made at its relaxed cell (a={a:g}Aa). They are too soft at low
+energies: their harmonic heat capacity is 9 to 11% above that measured
+from 2 to 25K [3], and their Debye temperature at 0K is 370K, measured
+381.7K [3].
 """
 
 def cell_phonondb():
@@ -103,7 +117,7 @@ def phonondb_header():
     end = header.index( '\n\n', oclimax )
     vdos = vdos_phonondb.lstrip( '\n' ).format( a = cell_phonondb() )
     return ( header[:start] + vdos + '\n'
-             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+             + header[refs:oclimax] + ' [3]: ' + collocott + header[end:] )
 
 def composer( text ):
     comp = NC.NCMATComposer()

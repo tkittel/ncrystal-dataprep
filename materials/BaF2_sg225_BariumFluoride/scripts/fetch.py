@@ -213,6 +213,258 @@ No,sample,label,E1.26,u1.26,E5.19,u5.19,E18.8,u18.8,E132,u132
 3,BaF2,"sigma_s^b",3.29,7,3.35,7,3.40,6,3.40,5
 """
 
+collocott = """\
+# S. J. Collocott and J. G. Collins, J. Phys. C: Solid State Phys. 16
+# (1983) 6179, Table 1 (p. 6181), BaF2 column: smoothed heat capacity Cp
+# (J/(K mol), per mol of BaF2) at rounded temperatures T (K), from a
+# seven-term orthogonal polynomial (Table 2) fitted to the measurements,
+# which have an rms deviation of 1.27% from it. Measured from 1.7 to 40 K
+# by adiabatic heat pulse calorimetry, overall inaccuracy less than 0.5%
+# (p. 6180), on optical quality crystals (Harshaw Chemicals, 70.768 g).
+# The measured points are only shown in figures.
+T_K,Cp_J_per_K_mol
+2,0.00198
+3,0.00674
+4,0.0161
+5,0.0319
+6,0.0559
+7,0.0903
+8,0.138
+9,0.200
+10,0.281
+12,0.510
+14,0.849
+16,1.32
+18,1.92
+20,2.63
+25,4.56
+30,6.18
+35,9.07
+40,13.5
+"""
+
+collocott2 = """\
+# S. J. Collocott and J. G. Collins, J. Phys. C: Solid State Phys. 16
+# (1983) 6179, Table 2 (p. 6181), BaF2 column: coefficients a_n of the
+# interpolating polynomial Cp = sum over n = 1 to 7 of a_n (T/10)^(2n+1),
+# Cp in J/(K mol) per mol of BaF2, T in K, for 0 to 40 K.
+n,a_n
+1,2.465e-1
+2,3.266e-2
+3,4.761e-3
+4,-3.292e-3
+5,4.1421e-4
+6,-2.03543e-5
+7,3.5197e-7
+"""
+
+collocott3 = """\
+# S. J. Collocott and J. G. Collins, J. Phys. C: Solid State Phys. 16
+# (1983) 6179, text of pp. 6180-6181 (and abstract): limiting Debye
+# temperatures at 0 K of BaF2 per mol of atoms, from the T^3 term of a
+# four-term polynomial fitted to the measurements below theta/25
+# (calorimetric, with its uncertainty), and as calculated from the elastic
+# stiffness measurements of Gerlich (1964b) (elastic, no uncertainty
+# printed).
+quantity,theta_K,err_K
+calorimetric,286.6,1.0
+elastic,283,
+"""
+
+dandekar = """\
+# D. P. Dandekar, J. Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26
+# (1982) 2264, Table I (p. 2265): calorimetric parameters of pure BaF2
+# (Harshaw Chemical Co.) and BaF2 with 0.1 at.% Dy (Optovac), about 30 g
+# each, measured from 3 to 25 K by adiabatic heat pulse calorimetry with
+# germanium thermometry: Debye temperature at 0 K, and the limiting values
+# at 20 and 6 K of the Einstein temperature, the Einstein frequency (cm^-1,
+# and in 1e12 cps as printed in brackets) and the fraction n of the modes
+# in an Einstein term added to the Debye term. No uncertainties printed.
+# The heat capacities are only shown in figures.
+parameter,T_K_of_fit,BaF2,BaF2_Dy,unit
+Theta_D(0),,286,288,K
+Theta_E,20,85.6,79.6,K
+Theta_E,6,66.3,48.8,K
+nu_E,20,59.4,55.3,cm^-1
+nu_E,20,1.78,1.66,1e12 cps
+nu_E,6,46.0,34.0,cm^-1
+nu_E,6,1.38,1.02,1e12 cps
+n,20,0.030,0.029,
+n,6,0.008,0.002,
+"""
+
+dandekar_text = """\
+# D. P. Dandekar, J. Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26
+# (1982) 2264, values of the text: the limiting C/T^3 of pure BaF2 below
+# about 5 K (per mol of BaF2) and its Debye temperature at 0 K (with 3
+# atoms per formula unit) (p. 2264), the Debye temperature at 0 K that
+# Gerlich derived from elastic constants, as quoted (p. 2264), and the heat
+# capacity at 13.79 K reported by Pitzer, Smith and Latimer (1938) with the
+# Debye temperature it implies, as quoted (p. 2266).
+quantity,value,unit,page
+C/T^3 below about 5 K,0.249,mJ/(mol K^4),2264
+Theta_D(0) from C/T^3,286,K,2264
+Theta_D(0) of Gerlich (elastic constants),282,K,2264
+C at 13.79 K of Pitzer et al. 1938,0.25,cal/(mol K),2266
+Theta_D at 13.79 K from that C,240,K,2266
+"""
+
+pitzer_head = """\
+# K. S. Pitzer, W. V. Smith and W. M. Latimer, J. Am. Chem. Soc. 60 (1938)
+# 1826, {what}.
+# Sample (p. 1826): BaF2 made by melting barium nitrate with potassium
+# fluoride in platinum and extracting with hot water, crystalline under the
+# microscope, Ba 99.7(5)% of theoretical, 242.88 g (1.3849 mol). Molal Cp
+# and S in defined calories (4.1833 international joules, p. 1826) per K
+# and mol of BaF2 (M = 175.37 g), T in K. No uncertainty of Cp is printed.
+"""
+
+pitzer = pitzer_head.format(
+    what = 'Table I (p. 1826): measured heat capacity, in the order\n'
+    '# printed (two column blocks), leading zeros printed as .29, .42 and'
+    ' .90' ) + """\
+T_K,Cp_cal_per_K_mol
+13.79,0.25
+15.25,0.29
+17.72,0.42
+23.23,0.90
+26.20,1.20
+27.70,1.37
+29.35,1.56
+30.00,1.65
+32.43,1.96
+34.73,2.27
+38.08,2.72
+41.45,3.18
+44.96,3.62
+49.20,4.20
+54.24,4.90
+59.34,5.61
+64.36,6.34
+64.64,6.38
+68.65,6.94
+74.76,7.79
+79.83,8.36
+84.72,8.94
+89.48,9.49
+94.41,9.99
+99.52,10.44
+104.78,10.98
+110.11,11.47
+115.03,11.84
+119.76,12.19
+124.79,12.56
+130.01,12.91
+134.94,13.22
+139.63,13.49
+144.10,13.65
+149.75,14.01
+155.28,14.21
+160.66,14.41
+166.14,14.62
+173.17,14.92
+177.59,15.02
+178.32,15.13
+183.31,15.27
+188.17,15.39
+193.05,15.54
+198.09,15.65
+203.93,15.85
+210.14,15.96
+216.91,16.14
+223.27,16.22
+229.73,16.32
+237.32,16.49
+244.95,16.62
+252.69,16.68
+259.32,16.76
+266.35,16.81
+272.87,16.89
+273.94,16.91
+279.44,16.90
+293.08,16.90
+300.69,16.98
+"""
+
+pitzer4 = pitzer_head.format(
+    what = 'Table IV (p. 1827), column BaF2: smoothed heat\n# capacity at'
+    ' even temperatures' ) + """\
+T_K,Cp_cal_per_K_mol
+15,0.28
+20,0.60
+25,1.07
+30,1.65
+35,2.31
+40,2.98
+45,3.63
+50,4.32
+60,5.71
+70,7.13
+80,8.41
+90,9.53
+100,10.53
+110,11.43
+120,12.21
+130,12.90
+140,13.48
+150,13.98
+160,14.41
+170,14.79
+180,15.13
+190,15.45
+200,15.74
+220,16.20
+240,16.54
+260,16.77
+280,16.90
+300,16.98
+"""
+
+pitzer5 = pitzer_head.format(
+    what = 'Table V (p. 1828), column BaF2: entropy at 298.1 K,\n# from a'
+    ' Debye extrapolation below 15 K (no Debye temperature stated)\n# and a'
+    ' graphical integration of Cp against log T' ) + """\
+contribution,S_cal_per_K_mol,err_cal_per_K_mol
+0-15 K (Debye extrapolation),0.09,
+15-298.1 K (graphical),22.94,
+S(298.1 K),23.03,0.1
+"""
+
+gerlich = """\
+# D. Gerlich, Phys. Rev. 135 (1964) A1331, elastic constants of a BaF2
+# single crystal by pulse echo at 15 Mc/s (error 0.2%): at room temperature
+# (Table I, p. A1332, present results) and extrapolated to 0 K (abstract,
+# p. A1331, from measurements down to 4.2 K), in 1e11 dyn/cm^2 (= 10 GPa).
+# Also from the text: the room temperature density used (p. A1332), the
+# Debye temperature at 0 K computed from the 0 K constants (abstract and p.
+# A1333, procedure of Marcus and Kennedy), and the Debye temperature it
+# gives from the heat capacity of Pitzer et al. (1938) at 13.79 K (p.
+# A1333). The temperature dependence is only shown in figures.
+quantity,c11,c12,c44,unit
+room temperature,8.915,4.002,2.535,1e11 dyn/cm^2
+0 K,9.810,4.481,2.544,1e11 dyn/cm^2
+room temperature density,4.886,,,g/cm^3
+Debye temperature at 0 K from the elastic constants,282,,,K
+Debye temperature at 13.79 K from the heat capacity,169,,,K
+"""
+
+cooper68 = """\
+# M. J. Cooper, K. D. Rouse and B. T. M. Willis, Acta Cryst. A24 (1968) 484,
+# Table 8 (p. 491): Debye-Waller factors B (Aa^2) of Ba and F in BaF2 with
+# their estimated standard deviations, from neutron diffraction (1.038 Aa)
+# on a cylindrical single crystal (radius 1.6 mm, length 7.0 mm, axis
+# along <110>) refined with anharmonic temperature factors (B = 8 pi^2 kB
+# T / alpha, alpha the harmonic coefficient), corrected for thermal
+# diffuse scattering, and the estimated maximum error eps of the
+# temperature. One column per temperature in C, as printed.
+quantity,20,88,159,239,317,398,596
+eps_T_C,2,3,3,4,4,5,6
+B_Ba,0.678,0.790,0.984,1.237,1.440,1.720,2.255
+sigma_B_Ba,0.005,0.006,0.006,0.006,0.007,0.005,0.011
+B_F,1.048,1.238,1.537,1.924,2.255,2.684,3.684
+sigma_B_F,0.004,0.007,0.007,0.008,0.009,0.008,0.014
+"""
+
 def tables( p ):
     for fn, text, origin, doi, note in (
             ( 'butt1993_table1.csv', butt, 'N. M. Butt, J. Bashir and M. '
@@ -232,7 +484,43 @@ def tables( p ):
               'values transcribed from the table' ),
             ( 'koester1985_table4.csv', koester, 'L. Koester, K. Knopf and W. '
               'Waschkowski, Z. Phys. A 322 (1985) 105', '10.1007/BF01412022',
-              'values transcribed from the table' ), ):
+              'values transcribed from the table' ),
+            ( 'collocott1983_table1_baf2.csv', collocott, 'S. J. Collocott and'
+              ' J. G. Collins, J. Phys. C: Solid State Phys. 16 (1983) 6179',
+              '10.1088/0022-3719/16/32/010', 'values transcribed from the'
+              ' table' ),
+            ( 'collocott1983_table2_baf2.csv', collocott2, 'S. J. Collocott'
+              ' and J. G. Collins, J. Phys. C: Solid State Phys. 16 (1983)'
+              ' 6179', '10.1088/0022-3719/16/32/010', 'values transcribed from'
+              ' the table' ),
+            ( 'collocott1983_debye_baf2.csv', collocott3, 'S. J. Collocott'
+              ' and J. G. Collins, J. Phys. C: Solid State Phys. 16 (1983)'
+              ' 6179', '10.1088/0022-3719/16/32/010', 'values transcribed from'
+              ' the text' ),
+            ( 'pitzer1938_table1.csv', pitzer, 'K. S. Pitzer, W. V. Smith'
+              ' and W. M. Latimer, J. Am. Chem. Soc. 60 (1938) 1826',
+              '10.1021/ja01275a032', 'values transcribed from the table' ),
+            ( 'pitzer1938_table4.csv', pitzer4, 'K. S. Pitzer, W. V. Smith'
+              ' and W. M. Latimer, J. Am. Chem. Soc. 60 (1938) 1826',
+              '10.1021/ja01275a032', 'values transcribed from the table' ),
+            ( 'pitzer1938_table5.csv', pitzer5, 'K. S. Pitzer, W. V. Smith'
+              ' and W. M. Latimer, J. Am. Chem. Soc. 60 (1938) 1826',
+              '10.1021/ja01275a032', 'values transcribed from the table' ),
+            ( 'gerlich1964.csv', gerlich, 'D. Gerlich, Phys. Rev. 135 (1964)'
+              ' A1331', '10.1103/PhysRev.135.A1331', 'values transcribed from'
+              ' the table and the text' ),
+            ( 'cooper1968_table8.csv', cooper68, 'M. J. Cooper, K. D. Rouse'
+              ' and B. T. M. Willis, Acta Cryst. A24 (1968) 484',
+              '10.1107/S0567739468001087', 'values transcribed from the'
+              ' table' ),
+            ( 'dandekar1982_table1.csv', dandekar, 'D. P. Dandekar, J.'
+              ' Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26 (1982)'
+              ' 2264', '10.1103/PhysRevB.26.2264', 'values transcribed from'
+              ' the table' ),
+            ( 'dandekar1982_text.csv', dandekar_text, 'D. P. Dandekar, J.'
+              ' Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26 (1982)'
+              ' 2264', '10.1103/PhysRevB.26.2264', 'values transcribed from'
+              ' the text' ), ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values', note = note ).write_text( text )
 

@@ -1,0 +1,19 @@
+{
+ "id": "pitzer1938_baf2",
+ "reference": {
+  "authors": ["K.S.Pitzer", "W.V.Smith", "W.M.Latimer"],
+  "title": "The heat capacity and entropy of barium fluoride, cesium perchlorate and lead phosphate",
+  "publication": "Journal of the American Chemical Society 60 (1938) 1826-1828",
+  "year": 1938,
+  "doi": "10.1021/ja01275a032"
+ },
+ "origin": "Heat capacity Cp of BaF2 per mol of BaF2, all 60 points measured by calorimetry from 13.79 to 300.69 K (Table I of the publication), in defined calories of 4.1833 international joules (the unit of 4.1840 J), converted with 4.1840 J. Sample: 242.88 g of crystalline powder made from the melt, Ba 99.7(5)% of theoretical. No uncertainty of Cp is printed.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [13.79, 15.25, 17.72, 23.23, 26.2, 27.7, 29.35, 30.0, 32.43, 34.73, 38.08, 41.45, 44.96, 49.2, 54.24, 59.34, 64.36, 64.64, 68.65, 74.76, 79.83, 84.72, 89.48, 94.41, 99.52, 104.78, 110.11, 115.03, 119.76, 124.79, 130.01, 134.94, 139.63, 144.1, 149.75, 155.28, 160.66, 166.14, 173.17, 177.59, 178.32, 183.31, 188.17, 193.05, 198.09, 203.93, 210.14, 216.91, 223.27, 229.73, 237.32, 244.95, 252.69, 259.32, 266.35, 272.87, 273.94, 279.44, 293.08, 300.69],
+   "cp_J_per_K_mol": [1.046, 1.2134, 1.7573, 3.7656, 5.0208, 5.7321, 6.527, 6.9036, 8.2006, 9.4977, 11.3805, 13.3051, 15.1461, 17.5728, 20.5016, 23.4722, 26.5266, 26.6939, 29.037, 32.5934, 34.9782, 37.405, 39.7062, 41.7982, 43.681, 45.9403, 47.9905, 49.5386, 51.003, 52.551, 54.0154, 55.3125, 56.4422, 57.1116, 58.6178, 59.4546, 60.2914, 61.1701, 62.4253, 62.8437, 63.3039, 63.8897, 64.3918, 65.0194, 65.4796, 66.3164, 66.7766, 67.5298, 67.8645, 68.2829, 68.9942, 69.5381, 69.7891, 70.1238, 70.333, 70.6678, 70.7514, 70.7096, 70.7096, 71.0443]
+  }
+ ]
+}

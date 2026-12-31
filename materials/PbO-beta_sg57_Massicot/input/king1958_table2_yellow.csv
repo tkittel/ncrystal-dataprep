@@ -1,0 +1,10 @@
+# E. G. King, J. Am. Chem. Soc. 80 (1958) 2400, Table II (p. 2401), row
+# PbO (yellow): entropies (cal/(K mol), per mol of PbO, 1 cal = 4.1840 J).
+# S51 extrapolated below 51 K with the function D(145/T) + E(473/T),
+# fitted to the measurements from 51 to 250 K within 1.0% (p. 2401),
+# S298.15 - S51 from the measurements (the header prints 298.51), and
+# S298.15 with its uncertainty.
+quantity,value,err
+S51 (extrap.),2.78,
+S298.15 - S51 (meas.),13.33,
+S298.15,16.1,0.2

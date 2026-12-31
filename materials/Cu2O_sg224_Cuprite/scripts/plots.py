@@ -23,20 +23,22 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (old file, phonondb, Materials Project
-# unscaled and scaled), entropy and heat capacity against NIST-JANAF, msd
-# against the measured displacements, and total cross sections of the old
-# and new file. Also a check of the uij orientation with independent
-# structure factors, the elastic constants of the calculations against the
-# measured ones, and the files for ncrystal-datalib: validation plots, the
-# data of NIST-JANAF and Kirfel and Eichhorn 1990, and the variant with the
-# unscaled curves.
+# unscaled and scaled), entropy and heat capacity against NIST-JANAF and
+# from 15 to 300 K against Hu and Johnston (1951), msd against the measured
+# displacements, and total cross sections of the old and proposed file.
+# Also a check of the uij orientation with independent structure factors,
+# the elastic constants of the calculations against the measured ones, and
+# the files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
+# Hu and Johnston and Kirfel and Eichhorn 1990, and the variant with the
+# unscaled curves. All for the proposed data file
+# (output/), as final: results/ has the VDOS curves of NCrystal 4.4.6.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import a, fn, fn_unscaled, fractions, uij_cu
+from produce import a, fn, fn_unscaled, fractions, hu, hu_ranges, uij_cu
 
 from ncdataprep import compare, matutils, phonons, plots
 
@@ -50,9 +52,17 @@ hallberg = { 'C11' : 121, 'C12' : 105, 'C44' : 10.9 }
 
 def files():
     out = matutils.subdir( 'output' )
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'Materials Project, not scaled', out / fn_unscaled ) )
+    return ( ( compare.old( 'phonondb 2018 + OCLIMAX' ),
+               matutils.subdir( 'input' ) / fn ),
+             ( compare.proposed( 'Materials Project mp-361, scaled below 40'
+                                 ' meV' ), out / fn ),
+             ( compare.candidate( 'Materials Project mp-361, not scaled' ),
+               out / fn_unscaled ) )
+
+def proposed_file():
+    # The proposed data file (results/ has the same structure and uij with
+    # the VDOS curves of NCrystal 4.4.6).
+    return matutils.subdir( 'output' ) / fn
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -68,8 +78,8 @@ def phonopy_results():
                        .read_text() )
 
 def variant( uij ):
-    # The new file with other uij of Cu (None: isotropic).
-    new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    # The data file with other uij of Cu (None: isotropic).
+    new = NC.createInfo( str( proposed_file() ) )
     c = NC.NCMATComposer()
     c.set_cellsg_cubic( a, spacegroup = '224:1' )
     c.set_atomsites( [ ( 'Cu', .25, .25, .25, *( [ uij ] if uij else [] ) ),
@@ -79,11 +89,11 @@ def variant( uij ):
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    new = load( proposed_file(), ';comp=bragg' )
     cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
-    structs = [ ( 'new file', new, '-' ),
-                ( 'new file without uij', variant( None ), '-.' ),
-                ( 'new file with the uij of Kirfel and Eichhorn', variant(
+    structs = [ ( 'data file', new, '-' ),
+                ( 'data file without uij', variant( None ), '-.' ),
+                ( 'data file with the uij of Kirfel and Eichhorn', variant(
                     [ .019, .019, .019, -.00084, -.00084, -.00084 ] ), ':' ),
                 ( 'old file (same structure, other VDOS)',
                   load( inp / fn, ';comp=bragg' ), '--' ),
@@ -102,21 +112,21 @@ def plot_structures( plt ):
         if i:
             axs[1].plot( wl, xs - ref, ls, lw = 1, color = f'C{i}' )
             print( f'Bragg cross section of {lbl}: mean |difference| to the '
-                   f'new file {np.abs( xs - ref ).mean() / ref.mean():.2%}'
+                   f'data file {np.abs( xs - ref ).mean() / ref.mean():.2%}'
                    f' (0.5-6.5Aa), a={m.info.structure_info["a"]:.4f}' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( 'Cu2O at 293.15 K, structures compared' )
     axs[0].legend( frameon = False, fontsize = 7 )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( 'Difference to data file [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( wl[0], wl[-1] )
     plots.save( fig, 'structures.svg' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
+    # Structure factors of the data file against an independent sum over the
     # sites and uij (operations of Pn-3m origin choice 1, spglib hall
     # number 521), also with the off-diagonal uij of Cu negated.
-    f = matutils.subdir( 'results' ) / fn
+    f = proposed_file()
     u = uij_cu()
     for lbl, uu in ( ( 'as listed', u ),
                      ( 'off-diagonal uij of Cu negated',
@@ -191,6 +201,73 @@ def plot_thermo( plt ):
     axs[1].set_xlim( 0, 1500 )
     plots.save( fig, 'entropy.svg' )
 
+def hu_numbers():
+    # Against Hu and Johnston, per data file of files(): Cv/Cp-1 at their
+    # measured points, its mean over each of hu_ranges, S(298.15) (J/(K mol
+    # atoms)) and the Debye temperature at 0 K (as NCrystal extends the
+    # curves, E^2 below their grid, from Cv/T^3 at 1 K).
+    T, cp = hu()
+    masks = compare.in_ranges( T, hu_ranges )
+    out = {}
+    for lbl, f in files():
+        d = compare.cv_file( f, T ) / cp - 1
+        out[lbl] = { 'rows' : d,
+                     'ranges' : [ float( d[k].mean() ) for k in masks ],
+                     's298' : float( compare.entropy_file( f, [ 298.15 ] )[0] ),
+                     'theta0' : float( compare.debye_from_t3(
+                         compare.cv_file( f, [ 1.0 ] )[0] ) ) }
+    return out
+
+def plot_hu( plt ):
+    # Cv of the curves against the Cp measured by Hu and Johnston (1951),
+    # Cv/Cp-1 at their points, and the Debye temperatures of both.
+    T, cp = hu()
+    Tc = np.linspace( 2, 310, 160 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( files(), compare.styles(
+            [ x for x, _ in files() ] ), strict = True ):
+        cv = compare.cv_file( f, Tc )
+        axs[0].plot( Tc, cv, label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Tc, compare.debye_from_cv( Tc, cv ), **st )
+    meas = compare.measured( 'Hu and Johnston 1951' )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {meas}' )
+    axs[2].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3 )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].set_ylabel( 'Debye temperature [K]' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, 310 )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'hu.svg' )
+    Ts, _, Ss = produce.hu_smoothed()
+    s298 = float( Ss[ list( Ts ).index( 298.16 ) ] )
+    print( f'Hu and Johnston: S(298.16) {s298:.3f} J/(K mol atoms) ='
+           f' {3 * s298:.2f} J/(K mol Cu2O), Debye temperatures of the'
+           ' points: ' + ' '.join( f'{t:g}K {x:.0f}' for t, x in zip(
+               T, compare.debye_from_cv( T, cp ), strict = True )
+               if t < 40 or t > 290 ) )
+    J = compare.janaf( janaf_table, tmin = 100, tmax = 300 )
+    for t in ( 100, 200, 298.15 ):
+        i = list( J[0] ).index( t )
+        j = int( np.argmin( abs( Ts - t ) ) )
+        print( f'  NIST-JANAF / Hu - 1 at {t:g}K: Cp'
+               f' {J[1][i] / ( 3 * produce.hu_smoothed()[1][j] ) - 1:+.2%},'
+               f' S {J[2][i] / ( 3 * Ss[j] ) - 1:+.2%}' )
+    for lbl, d in hu_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                hu_ranges, d['ranges'], strict = True ) )
+               + f', S(298.15) {d["s298"]:.3f} ({d["s298"] / s298 - 1:+.1%})' )
+        print( '  points: ' + ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, d['rows'],
+                                                       strict = True )
+            if t < 60 ) )
+
 def plot_cv():
     _, dev = compare.plot_cv( files(), janaf_table, 1500, natoms = 3 )
     for lbl, x in dev.items():
@@ -229,7 +306,7 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the old and proposed file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 1540 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
@@ -299,6 +376,12 @@ def thermo_numbers():
 
 def validation():
     T, ( ( c, s ), ( cu, su ) ) = thermo_numbers()
+    hn = list( hu_numbers().values() )
+    def hr( i ):
+        return ', '.join( spct( x ) for x in hn[i]['ranges'][:4] )
+    Ts, _, Ss = produce.hu_smoothed()
+    sj = float( compare.janaf( janaf_table, tmin = 298.15, tmax = 298.15 )[2][0]
+                ) / ( 3 * float( Ss[ list( Ts ).index( 298.16 ) ] ) )
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 1000,
                                        1500 ) }
     # The heat capacity plot ends where Cp exceeds the harmonic Cv of both
@@ -334,7 +417,18 @@ def validation():
         f' {spct( cu[at[298.15]] )}. From {xmax:g} K Cp exceeds the'
         ' harmonic Cv of both by more than they differ (by thermal'
         f' expansion and anharmonicity), so the plot ends at {xmax:g} K.'
-        ' No heat capacities of Cu2O below 100 K are among the data used.' )
+        ' Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15'
+        ' to 300 K (59 points, not used in the scaling). On average from 14'
+        ' to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of'
+        f' {fn} is {hr( 1 )} from their Cp, that of the unscaled curves'
+        f' {hr( 2 )} and that of NCrystal 4.4.6 {hr( 0 )}. Cp - Cv is small'
+        ' below 100 K (it goes as the square of the expansion coefficient,'
+        ' whatever its sign), so the unscaled and old curves have far too'
+        ' many low energy modes, while the scaled ones are within 5% (from'
+        ' 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu'
+        ' and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is'
+        f' {pct( 1 / sj - 1 )} above NIST-JANAF, against which the curves'
+        ' were scaled.' )
     s_comment = (
         f'NIST-JANAF table Cu-019 (Cu2O). The phonon energies of {fn} below'
         ' 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15'
@@ -410,11 +504,16 @@ kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
-xmin = 5
+xmin = 10
 xmax = {xmax:g}
 
 [[plot.data]]
 literature = "janaf_cu019_cu2o"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "hu1951_cu2o"
 divide_by = 3
 gamma = [0, 0]
 
@@ -480,6 +579,22 @@ def datalib():
         'janaf_cu019_cu2o_entropy', jref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
+    T, cp = hu()
+    compare.export_literature(
+        'hu1951_cu2o', ref( [ 'J.-H.Hu', 'H.L.Johnston' ], 'Low temperature'
+                            ' heat capacities of inorganic solids. IX. Heat'
+                            ' capacity and thermodynamic properties of'
+                            ' cuprous oxide from 14 to 300 K', 'Journal of'
+                            ' the American Chemical Society 73 (1951)'
+                            ' 4550-4551', 1951, '10.1021/ja01154a017' ),
+        'Heat capacity Cp of Cu2O per mol of Cu2O, all 59 points measured by'
+        ' adiabatic calorimetry from 14.72 to 299.64 K (Table I of the'
+        ' publication, in calories, converted with the defined calorie of'
+        ' 4.1840 J, as the publication does not state it). Sample of 112.282'
+        ' g of powder, 99.80% Cu2O. No uncertainty of Cp is printed.',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : ( 3 * cp ).round( 4 )
+                             .tolist() } ] )
     kref = ref( [ 'A.Kirfel', 'K.Eichhorn' ], 'Accurate structure analysis'
                 ' with synchrotron radiation. The electron density in Al2O3'
                 ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
@@ -583,6 +698,7 @@ def main():
     plot_vdos( plt )
     plot_thermo( plt )
     plot_cv()
+    plot_hu( plt )
     plot_msd( plt )
     plot_xs( plt )
     datalib()

@@ -1,13 +1,14 @@
 summary = """
-Strontium fluoride (fluorite structure), stable up to the melting point at 1750K. From about 1400K the fluoride ions become mobile (superionic transition), which the phonon spectra do not describe. The lattice parameter is that of the NBS powder pattern (Swanson et al. 1955, a=5.7996Aa at 26C). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+Strontium fluoride (fluorite structure), stable up to the melting point at 1750K. From about 1400K the fluoride ions become mobile (superionic transition), which the phonon spectra do not describe. The lattice parameter is that of the NBS powder pattern (Swanson et al. 1955, a=5.7996Aa at 26C). Both sites are cubic, so the displacements are isotropic. The VDOS curves were made by K. Ramic with OCLIMAX from phonondb (PBEsol).
 
-Against NIST-JANAF the harmonic heat capacity is within 3% of Cp from 100 to 298.15K, and the entropy implies phonon energies 1.4% and 1.0% above those of the curves at 100 and 298.15K. The mean squared displacement of Sr at 293K is 3% above the neutron value of Forsyth et al. (1989), within its 6% uncertainty. The later phonondb calculation gives mean squared displacements within about 1% of those of the curves, and phonon energies 0.9% and 0.2% above its own. No measured total cross sections of SrF2 were found.
+The phonon spectra are too soft at low energies: the harmonic heat capacity is within 2% of that measured by Collocott and Collins (1983) from 2 to 12K, but 4 to 14% above it from 14 to 40K, and 3% above NIST-JANAF at 100K. The mean squared displacements at 293K are 3% above (Sr, Forsyth et al. 1989) and 2 to 5% below (Sr and F, Cooper and Rouse 1971) the neutron values. The later phonondb calculation gives displacements within about 1% of those of the curves, but a heat capacity 10% above that measured from 2 to 30K. No measured cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of SrF2_sg225_StrontiumFluoride.ncmat against the heat capacity and
-# entropy of NIST-JANAF and the displacement of Sr measured by neutron
-# diffraction on a single crystal.
+# entropy of NIST-JANAF, the heat capacity measured below 40 K, and the
+# displacements of Sr and F measured by neutron diffraction on single
+# crystals.
 
 [[datafile]]
 file = "SrF2_sg225_StrontiumFluoride_phonondb.ncmat"
@@ -29,6 +30,19 @@ divide_by = 3
 gamma = [0, 0]
 
 [[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 40 K"
+cfg = [""]
+comment = "Collocott and Collins 1983 (adiabatic heat pulse calorimetry of single crystals from 1.7 to 40 K, smoothed values of their Table 1, overall inaccuracy below 0.5%). Their Debye temperature at 0 K is 381.7(1.0) K, that of the phonon spectra of SrF2_sg225_StrontiumFluoride.ncmat 379 K (as NCrystal extends them below their first point, as E^2), of phonondb 370 K. On average from 2 to 5, 5 to 10, 10 to 20, 20 to 30 and 30 to 40 K the harmonic Cv of SrF2_sg225_StrontiumFluoride.ncmat is +1.8%, +0.6%, +5.4%, +12.4%, +9.8% from Cp, that of phonondb +10.4%, +9.6%, +10.7%, +10.1%, +6.1%: both have too many low energy modes, as a harmonic Cv can not exceed Cp, and Cp - Cv is negligible below 40 K."
+xmin = 2
+xmax = 40
+
+[[plot.data]]
+literature = "collocott1983_srf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
@@ -45,13 +59,29 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Sr"
 cfg = [""]
-comment = "Forsyth et al. 1989 (time of flight neutron diffraction on a single crystal of SrF2 at room temperature, taken as 293 K, Table 1 of the publication): B of Sr 0.539(30) Aa^2, or a mean squared displacement B/(8 pi^2) of 0.00683(38) Aa^2. At 293 K SrF2_sg225_StrontiumFluoride.ncmat gives 0.00702 Aa^2 (+2.8%), phonondb 0.00696 Aa^2 (+2.0%), both within the uncertainty of 5.6%. The B of Sr was refined from only 16 reflections (hhl with h+k+l odd, which test the anharmonicity of F), with that of F fixed at 0.732 Aa^2, taken from an earlier refinement of a full data set of the same instrument which is not published: that value (0.00927 Aa^2) is not shown. SrF2_sg225_StrontiumFluoride.ncmat gives 0.01018 Aa^2 (+9.8%), phonondb 0.01029 Aa^2 (+11.0%)."
+comment = "Forsyth et al. 1989 (time of flight neutron diffraction on a single crystal of SrF2 at room temperature, taken as 293 K, Table 1 of the publication): B of Sr 0.539(30) Aa^2, or a mean squared displacement B/(8 pi^2) of 0.00683(38) Aa^2. At 293 K SrF2_sg225_StrontiumFluoride.ncmat gives 0.00702 Aa^2 (+2.8%), phonondb 0.00696 Aa^2 (+2.0%), both within the uncertainty of 5.6%. The B of Sr was refined from only 16 reflections (hhl with h+k+l odd, which test the anharmonicity of F), with that of F fixed at 0.732 Aa^2, taken from an earlier refinement of a full data set of the same instrument which is not published: that value (0.00927 Aa^2) is not shown. SrF2_sg225_StrontiumFluoride.ncmat gives 0.01018 Aa^2 (+9.8%), phonondb 0.01029 Aa^2 (+11.0%). Cooper and Rouse 1971 (neutron diffraction on single crystals at room temperature, refined with anharmonic terms, Table 12) give B of Sr 0.567(11) Aa^2, 0.00718(14) Aa^2: SrF2_sg225_StrontiumFluoride.ncmat is -2.3% from it, phonondb -3.1%, and the two measurements differ by +5.2%, within their uncertainties."
 xmin = 5
 xmax = 1000
 
 [[plot.data]]
 literature = "forsyth1989_srf2_sr"
 element = "Sr"
+
+[[plot.data]]
+literature = "cooper1971_srf2_sr"
+element = "Sr"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = "Cooper and Rouse 1971 (neutron diffraction on a sphere and a cylinder of SrF2 at room temperature, taken as 293 K, refined with anharmonic temperature factors, Table 12 of the publication): B of F 0.846(13) Aa^2, a mean squared displacement of 0.01071(16) Aa^2. At 293 K SrF2_sg225_StrontiumFluoride.ncmat gives 0.01018 Aa^2 (-5.0%), phonondb 0.01029 Aa^2 (-4.0%). The harmonic part of the refined temperature factor still holds the thermal expansion of the lattice, which the harmonic curves lack. The B of F fixed by Forsyth et al. 1989 (0.732 Aa^2) is 13% lower."
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "cooper1971_srf2_f"
+element = "F"
 
 [[plot]]
 kind = "vdos"

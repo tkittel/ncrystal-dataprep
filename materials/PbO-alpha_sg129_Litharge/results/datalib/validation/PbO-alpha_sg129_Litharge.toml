@@ -19,7 +19,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table O-005 (red PbO, an evaluation of calorimetry). The harmonic Cv of PbO-alpha_sg129_Litharge.ncmat is +0.5%, -2.7% and -3.1% from Cp at 100, 200 and 298.15 K, that of phonondb -0.7%, -3.2% and -3.4%. From 200 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity, 10.7% at 500 K), so the plot ends at 300 K, just above room temperature. No heat capacities of alpha-PbO below 100 K are among the data used."
+comment = "NIST-JANAF table O-005 (red PbO, an evaluation of calorimetry). The harmonic Cv of PbO-alpha_sg129_Litharge.ncmat is +0.5%, -2.7% and -3.1% from Cp at 100, 200 and 298.15 K, that of phonondb -0.7%, -3.2% and -3.4%. From 200 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity, 10.7% at 500 K), so the plot ends at 300 K, just above room temperature. King 1958 measured Cp by adiabatic calorimetry from 53 to 296 K (29 points). On average from 53 to 75, 75 to 100 and 100 to 150 K the harmonic Cv of PbO-alpha_sg129_Litharge.ncmat is +1.8%, +0.9%, -0.1% from his Cp, that of phonondb -0.0%, -0.5%, -1.1%. Cp - Cv is small below 100 K, so the curves of PbO-alpha_sg129_Litharge.ncmat have slightly too many low energy modes there, while those of phonondb agree. From 150 K both Cv fall below Cp, as expected from thermal expansion."
 xmin = 5
 xmax = 300
 
@@ -28,11 +28,16 @@ literature = "janaf_o005_pbo"
 divide_by = 2
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "king1958_pbo_red"
+divide_by = 2
+gamma = [0, 0]
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy implies phonon energies +8.8%, +5.5% and -2.8% from those of PbO-alpha_sg129_Litharge.ncmat at 100, 298.15 and 700 K, and +6.4%, +2.6% and -5.8% from those of phonondb."
+comment = "NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy implies phonon energies +8.8%, +5.5% and -2.8% from those of PbO-alpha_sg129_Litharge.ncmat at 100, 298.15 and 700 K, and +6.4%, +2.6% and -5.8% from those of phonondb. King 1958 gives 65.3(8) J/(K mol PbO) at 298.15 K, of which 54.85 from his measurements from 51 K and the rest from a Debye plus Einstein function fitted to them. From 51 to 298.15 K the harmonic entropy of PbO-alpha_sg129_Litharge.ncmat is -0.7% from his, that of phonondb -1.5%, but at 298.15 K they are +5.8% and +3.6% from his total: the difference lies below 51 K, where his extrapolation is not measured. NIST-JANAF is +1.6% from him at 298.15 K."
 xmin = 5
 xmax = 762
 
@@ -41,11 +46,16 @@ literature = "janaf_o005_pbo_entropy"
 divide_by = 2
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "king1958_pbo_red_entropy"
+divide_by = 2
+gamma = [0, 0]
+
 [[plot]]
 kind = "msd"
 title = "displacements of Pb"
 cfg = [""]
-comment = "Ueq of Pb from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0185 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0241 Aa^2 at 300 K (+30%), phonondb 0.0182 Aa^2 (-2%). Shown on request: Uiso of the X-ray refinement of a single crystal at 295 K in the same work, 0.0152 Aa^2."
+comment = "Ueq of Pb from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0185 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0241 Aa^2 at 300 K (+30%), phonondb 0.0182 Aa^2 (-2%). The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
 xmin = 5
 xmax = 762
 
@@ -53,27 +63,17 @@ xmax = 762
 literature = "boher1985_pbo_neutron_pb"
 element = "Pb"
 
-[[plot.data]]
-literature = "boher1985_pbo_xray_pb"
-element = "Pb"
-extra = true
-
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0236 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0282 Aa^2 at 300 K (+19%), phonondb 0.0213 Aa^2 (-10%). Shown on request: Uiso of the X-ray refinement of a single crystal at 295 K in the same work, 0.0101 Aa^2, less reliable for O next to Pb."
+comment = "Ueq of O from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0236 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0282 Aa^2 at 300 K (+19%), phonondb 0.0213 Aa^2 (-10%). The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
 xmin = 5
 xmax = 762
 
 [[plot.data]]
 literature = "boher1985_pbo_neutron_o"
 element = "O"
-
-[[plot.data]]
-literature = "boher1985_pbo_xray_o"
-element = "O"
-extra = true
 
 [[plot]]
 kind = "uij"

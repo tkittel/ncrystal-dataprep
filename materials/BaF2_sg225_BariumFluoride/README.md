@@ -22,14 +22,29 @@ page) and, if the curves are kept, a header alone
   Minkiewicz (1970), with Born charges 0.7 meV. The heat capacity,
   displacements and cross sections of the two sets of curves differ
   little (Cv within 0.8% from 100 to 300 K, msd within 2%, cross
-  sections within 0.3%), the entropy at 15 K by 8%.
+  sections within 0.3%), the entropy at 15 K by 7%.
 - **Proposed VDOS** (`output/BaF2_sg225_BariumFluoride.ncmat`): curves
   made with phonopy from phonondb mp-1029 (PBEsol, with Born charges),
   with a header following docs/ncmat_style.md. Cv 0.3% below the Cp of
   NIST-JANAF at 100 K (NCrystal 4.4.6: 0.5% above), entropy at 100 K
   +0.3% (+1.9%), msd at 293 K within 2.5% of the values recommended from
   diffraction (Butt et al. 1993), sound velocities 1.4 to 2.6% above
-  those of the elastic constants at room temperature.
+  those of the elastic constants at room temperature and -2.2% to +1.4%
+  from those extrapolated to 0 K (Gerlich 1964).
+- Heat capacity below 40 K (Collocott and Collins 1983, Debye temperature
+  at 0 K 286.6(1.0) K, Dandekar et al. 1982 286 K): the proposed curves
+  give 281 K and Cv 4 to 8% above Cp from 2 to 25 K (too soft), those of
+  NCrystal 4.4.6 292 K and Cv 7% below Cp from 2 to 10 K (too stiff, from
+  the E^2 extension below 5.25 meV) and 5 to 8% above from 10 to 25 K.
+  Neither is better there, so the low temperature heat capacity does not
+  decide. It reverses the earlier argument from S(15 K) of NIST-JANAF,
+  which is 15% above the measured entropy.
+- Heat capacity from 14 to 300 K (Pitzer, Smith and Latimer 1938, the
+  measurements behind NIST-JANAF): from 20 to 40 K the proposed curves are
+  3.2% above Cp on average and those of NCrystal 4.4.6 7.1%, from 40 to
+  100 K -0.1% and +1.3%. Above 100 K all candidates are 1 to 3% below Cp,
+  as Cp - Cv requires. These points also show that the smoothed values of
+  Collocott and Collins are too low from 28 to 35 K.
 - Two more candidates were made and lost: the force constants of the
   Materials Project (mp-1029, pheasy, with its Born charges,
   `output/BaF2_sg225_BariumFluoride_mp.ncmat`) and the shell model that
@@ -109,16 +124,46 @@ Triage (`triage.json`) and this review:
   [xixixi] with uncertainties (Table 1), shell model parameters (Table 2),
   elastic constants and zone centre frequencies (Table 3: c11, c12, c44 =
   8.91, 4.00, 2.54 x 1e11 dyn/cm2 of Gerlich 1964 at room temperature).
+- Elastic constants: D. Gerlich, Phys. Rev. 135 (1964) A1331, doi
+  10.1103/PhysRev.135.A1331: pulse echo on a single crystal from 4.2 to
+  300 K (error 0.2%), c11, c12, c44 = 8.915, 4.002, 2.535 x 1e11 dyn/cm2
+  at room temperature (Table I, p. A1332) and 9.810, 4.481, 2.544
+  extrapolated to 0 K (abstract), density 4.886 g/cm3 (p. A1332), Debye
+  temperature at 0 K from the 0 K constants 282 K (p. A1333). The
+  temperature dependence is only in figures.
 - Heat capacity and entropy: NIST-JANAF Ba-019 (BaF2 cr). Its text: Cp
-  below 298 K from Pitzer, Smith and Latimer 1938 (14 to 300 K, not
-  held), the values from 274 to 300 K extrapolated, S(15 K) = 0.09
-  cal/(K mol), drop calorimetry above 757 K.
+  below 298 K from Pitzer, Smith and Latimer 1938, the values from 274 to
+  300 K extrapolated, S(15 K) = 0.09 cal/(K mol), drop calorimetry above
+  757 K. K. S. Pitzer, W. V. Smith and W. M. Latimer, J. Am. Chem. Soc. 60
+  (1938) 1826, doi 10.1021/ja01275a032: 60 measured points from 13.79 to
+  300.69 K (Table I, p. 1826), smoothed values (Table IV, p. 1827) and
+  S(298.1 K) = 23.03(10) cal/(K mol), of which 0.09 from a Debye
+  extrapolation below 15 K (Table V, p. 1828). Sample of 242.88 g made
+  from the melt, Ba 99.7(5)% of theoretical. Defined calorie of 4.1833
+  international joules (p. 1826), the unit that later calorimetry states
+  as 4.1840 J (King 1958, for PbO), so 1 cal = 4.1840 J here. No
+  uncertainty of Cp is printed.
+- Heat capacity below 40 K: S. J. Collocott and J. G. Collins, J. Phys. C:
+  Solid State Phys. 16 (1983) 6179, doi 10.1088/0022-3719/16/32/010:
+  smoothed Cp of BaF2 from 2 to 40 K (Table 1), the coefficients of its
+  polynomial (Table 2) and the Debye temperatures at 0 K of the text
+  (pp. 6180-6181). D. P. Dandekar, J. Fontanella, C. H. Huoh and J. C. Ho,
+  Phys. Rev. B 26 (1982) 2264, doi 10.1103/PhysRevB.26.2264: measured from
+  3 to 25 K, heat capacities in figures only. Used: the limiting C/T^3 of
+  0.249 mJ/(K^4 mol BaF2) below about 5 K and its Debye temperature at 0 K
+  of 286 K (text, p. 2264), and Table I (Einstein terms, not used in the
+  comparison).
 - Displacements: R. Srinivasan and K. S. Girirajan, Pramana 19 (1982) 203,
   doi 10.1007/BF02875462 (open access at the Indian Academy of Sciences):
   X-ray powder B(Ba) and B(F) at 78.2 to 298 K with and without correction
-  for thermal diffuse scattering, and in the same Table 1 the neutron
-  single crystal values of Cooper, Rouse and Willis (Acta Cryst. A24
-  (1968) 484, not held) at 293 to 879 K, without uncertainties. N. M.
+  for thermal diffuse scattering (Table 1, which also lists the neutron
+  values of Cooper et al. to two decimals). M. J. Cooper, K. D. Rouse and
+  B. T. M. Willis, Acta Cryst. A24 (1968) 484, doi
+  10.1107/S0567739468001087: neutron diffraction on a single crystal at
+  20 to 596 C (293 to 869 K), B(Ba) and B(F) with standard deviations
+  (0.004 to 0.014 Aa^2) from a refinement with anharmonic terms, corrected
+  for thermal diffuse scattering (Table 8, p. 491). Srinivasan and
+  Girirajan list the last temperature as 879 K. N. M.
   Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171, doi
   10.1107/S0108767392006974: recommended values at 293 K, B(Ba) 0.64(1),
   B(F) 0.99(1) Aa^2 (weighted means of Cooper et al. 1968, Beg et al.
@@ -140,16 +185,19 @@ Triage (`triage.json`) and this review:
   (1984) 17 (X-ray, anharmonic displacements), Thomas, Chem. Phys. Lett. 40
   (1976) 111 (neutron diffraction 673 to 1423 K, no correction for thermal
   diffuse scattering), Manasreh and Pederson, Phys. Rev. B 31 (1985) 3960
-  (elastic constants 300 to 1250 K). Requested in `open.json`: Dandekar et
-  al. 1982 (low temperature heat capacity), Pitzer et al. 1938 (Cp 14 to
-  300 K), Cooper et al. 1968 (neutron B with uncertainties), Gerlich 1964
-  (elastic constants at 4.2 K).
+  (elastic constants 300 to 1250 K).
 - Tables transcribed (in `input/` as written by `scripts/fetch.py`,
   provenance in `input/provenance.json`): Butt et al. 1993 (Table 1, BaF2
   row), Hurrell and Minkiewicz (Tables 1 to 3, read from page images, the
   text layer of the PDF wrongly gives 0.32 for Lambda1(A) at 0.125, the
-  page 6.32), Srinivasan and Girirajan (Table 1) and Koester et al.
-  (Table 4, rows 1 to 3). They agree with the readings of this review
+  page 6.32), Srinivasan and Girirajan (Table 1), Koester et al.
+  (Table 4, rows 1 to 3), Collocott and Collins (Tables 1 and 2, BaF2
+  columns, and the Debye temperatures of the text), Dandekar et al.
+  (Table I and values of the text), Pitzer et al. (Tables I, IV and V,
+  BaF2 columns), Gerlich (Table I and values of the text) and Cooper et
+  al. (Table 8, B rows). The text layer of the PDF of Pitzer et al. gives
+  160.06 K, 16.02 and 10.89 where the page has 160.66 K, 16.62 and
+  16.89. They agree with the readings of this review
   except for that value and the small subscript digits that Table 1 of
   Srinivasan and Girirajan prints after four B(Ba) values (0.23, 0.28,
   0.36, 0.51, probably a 5), which are used without that digit. The
@@ -240,34 +288,131 @@ msd at 300 K Ba 0.00811, F 0.01360 Aa^2. Runs in about 15 s.
 | S/S-1 at 100 K | +1.9% | +0.3% | +1.2% | +1.3% |
 | S/S-1 at 298.15 K | -0.8% | -1.5% | -1.2% | -0.6% |
 | S(15 K) / 0.377 J/(K mol) - 1 | -12.0% | -5.6% | +2.7% | -6.5% |
+| S(15 K) / 0.3276 J/(K mol) - 1 (Collocott and Collins) | +1.1% | +8.6% | +18.1% | +7.5% |
 
 Cp-Cv at 298 K is about 2.5% of Cp (9 alpha^2 B V T with literature
 values of the expansion and bulk modulus, an estimate not in the scripts),
 so near room temperature all four are within about 1% of the measured
 heat capacity at constant volume. At 100 K, where Cp-Cv is a fraction of a
 per cent, only the proposed curves and those of the Materials Project
-(by 0.01%) have Cv below Cp, and the proposed entropy is closest. S(15 K) of NIST-JANAF has one digit and comes from an
-extrapolation of Pitzer et al. below 14 K, so it is a weak test, but the
-curves of NCrystal 4.4.6 are 12% below it. Measured heat capacities below
-100 K (Pitzer et al. 1938, Dandekar et al. 1982) are requested.
+(by 0.01%) have Cv below Cp, and the proposed entropy is closest. S(15 K)
+of NIST-JANAF has one digit and is the Debye extrapolation of Pitzer et
+al. below 15 K (their Table V). It is 15% above the entropy of the heat
+capacity measured by Collocott and Collins from 2 K (0.3276 J/(K mol
+BaF2), the T^3 law below 2 K), so it does not test the curves. The
+earlier conclusion that the curves of NCrystal 4.4.6 are 12% too low at
+15 K rested on it and is withdrawn. Dandekar et al. (p. 2266) note that
+the Cp of Pitzer et al. at 13.79 K, 0.25 cal/(K mol), implies a Debye
+temperature of 240 K: it is 30% above Collocott and Collins at that
+temperature. Gerlich (p. A1333) gives 169 K for the same point, which is
+the Debye temperature of 0.25 cal/(K mol) taken per mol of atoms instead
+of per mol of BaF2 (here 245 K from Cv). With S(15 K) of Collocott and
+Collins in place of the 0.09 cal, S(298.1 K) of Pitzer et al. would be
+96.31 instead of 96.36(42) J/(K mol BaF2).
+
+### Heat capacity below 40 K
+
+Collocott and Collins 1983 measured Cp of optical quality single crystals
+(Harshaw Chemicals, 70.768 g) from 1.7 to 40 K by adiabatic heat pulse
+calorimetry, overall inaccuracy below 0.5% (p. 6180). The points are only
+in figures (up to 20 K). Their Table 1 gives smoothed values from 2 to 40
+K from a seven-term polynomial (Table 2, rms deviation of the points
+1.27%), per mol of BaF2 (divided by 3 here). Their Debye temperature at 0
+K is 286.6(1.0) K per mol of atoms, against 283 K from the elastic
+constants of Gerlich (as they quote it, Dandekar et al. quote 282 K).
+Dandekar et al. 1982 (3 to 25 K, Harshaw crystal of about 30 g) give a
+limiting C/T^3 of 0.249 mJ/(K^4 mol BaF2), 286 K, and say that the Debye
+temperature has its minimum near 17 K. Collocott and Collins say the two
+measurements agree well. Table 1 agrees with the polynomial within 0.3%
+except at 8 K (0.138 J/(K mol), +0.36%). Beyond 25 K the smoothed values
+are not smooth: their Debye temperature rises from 261 K (20 K) to 270 K
+(25 K), 291 K (30 K) and 295 K (35 K) and falls back to 287 K (40 K), and
+all candidates swing from +14 to +20% at 30 K to -6 to -8% at 40 K. The
+rows from 30 to 40 K are therefore left out of the means. The points of
+Pitzer et al. (next section) confirm this: their Debye temperature rises
+smoothly from 268 K at 23.2 K to 293 K at 38.1 K, and they are within 4%
+of Table 1 from 15 to 27 K but 6 to 12% above it from 27.7 to 34.7 K.
+
+![Collocott and Collins 1983](results/plots/collocott.svg)
+
+theta0: Debye temperature at 0 K of the curves as NCrystal extends them
+(E^2 below their first point), from Cv/T^3 at 1 K. Cv: mean of Cv/Cp - 1
+over the rows of Table 1 in each range (ends included):
+
+| VDOS | theta0 | Cv 2-5 K | 5-10 K | 10-20 K | 20-25 K | S 10 K | S 15 K | S 20 K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| measured | 286.6(1.0) K | | | | | | | |
+| NCrystal 4.4.6 (`results/`) | 292.0 K | -6.7% | -7.5% | +4.9% | +8.1% | -7.2% | +1.1% | +5.2% |
+| proposed (phonondb) | 280.6 K | +6.3% | +5.8% | +7.5% | +4.3% | +6.1% | +8.6% | +7.1% |
+| Materials Project | 270.8 K | +18.2% | +17.0% | +15.1% | +8.1% | +17.3% | +18.1% | +14.4% |
+| shell model | 275.5 K | +11.9% | +8.2% | +5.0% | +1.4% | +8.4% | +7.5% | +4.6% |
+
+Cp - Cv is negligible below 40 K (it goes as T beta^2, and the expansion
+coefficient beta falls like Cv), so a Cv above Cp means too many low
+energy modes and a Cv below Cp too few. None of the candidates agrees
+within the 0.5% of the measurements. The curves of NCrystal 4.4.6 start at
+5.25 meV: below 10 K their Cv comes from the E^2 extension below that
+point, whose Debye temperature (292 K) is 2% too high, and from 12 to 25 K
+they are 3 to 9% above Cp. The proposed curves are 4 to 10% above Cp from
+2 to 25 K, with a Debye temperature 2% too low (the sound velocities of
+phonondb give 285 K). The shell model is closest from 16 to 25 K, the Materials Project
+is furthest everywhere. The proposed and the 4.4.6 curves are equally far
+from the measured Debye temperature, on opposite sides, and their order
+changes with the range, so the low temperature heat capacity does not
+decide between them. The proposal stays on its agreement with the
+measured phonon branches (0.69 against 2.74 meV rms).
+
+### Heat capacity from 14 to 300 K
+
+Pitzer, Smith and Latimer 1938 measured Cp of BaF2 powder from 13.79 to
+300.69 K (60 points, Table I), the data behind NIST-JANAF below 298 K
+(Cp of NIST-JANAF is 0.4% and 0.1% below their smoothed values at 100 and
+200 K, and S(298.15 K) 96.40 against their 96.36(42) J/(K mol)). Mean
+Cv/Cp - 1 over their points in each range (lo <= T < hi) and the
+harmonic entropy at 298.15 K against theirs:
+
+| VDOS | 13-20 K | 20-40 K | 40-100 K | 100-200 K | 200-301 K | S(298.15 K) |
+| --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 (`results/`) | -1.5% | +7.1% | +1.3% | -1.5% | -2.6% | -0.8% |
+| proposed (phonondb) | -1.1% | +3.2% | -0.1% | -1.9% | -2.8% | -1.5% |
+| Materials Project | +5.3% | +5.3% | +0.4% | -1.8% | -2.7% | -1.1% |
+| shell model | -4.1% | +1.7% | +1.4% | -0.9% | -2.3% | -0.6% |
+
+![Pitzer, Smith and Latimer 1938](results/plots/pitzer.svg)
+
+The 13-20 K mean holds the point at 13.79 K, 30% above Collocott and
+Collins, where the curves are 15 to 18% below Cp (the Materials Project
+9%): without it all are above Cp on average there too. From 20 to 40 K all
+candidates are above Cp (too soft), the proposed curves by 6.6% at 23 K
+falling to -0.7% at 38 K, those of NCrystal 4.4.6 by 10.8% to 2.3%. From
+40 to 100 K, where Cp - Cv is still below 1%, the proposed curves are
+within 1% of Cp at every point, those of NCrystal 4.4.6 up to 2.5% above
+(1.5 to 2.5% from 41 to 60 K).
+From 100 K Cv falls below Cp as expected, by about the same for all
+candidates. The harmonic entropies at 298.15 K are 0.6 to 1.5% below the
+measured one, which also holds thermal expansion and anharmonicity. The
+new data favour the proposed curves from 20 to 100 K, but not by a margin
+that decides alone.
 
 ### Displacements
 
 ![msd](results/plots/msd.svg)
 
 At 293 K the proposed curves are +2.5% (Ba) and +2.1% (F) from the
-recommended values of Butt et al. (1993), and -3.5% and -3.8% from the
-neutron values of Cooper et al. (1968). Above 400 K the measured
-displacements grow faster than the harmonic ones (-14% for Ba and -22% for
-F at 879 K), from thermal expansion and anharmonicity (Cooper et al.
-discuss the anharmonic terms). The proposed curves are 8 to 29% above
+recommended values of Butt et al. (1993), and -3.2% and -3.5% from the
+neutron values of Cooper et al. (1968, Table 8, B(Ba) 0.678(5) and B(F)
+1.048(4) Aa^2 at 20 C), several standard deviations. The harmonic part of
+their refinement still holds the thermal expansion. Above 400 K the
+measured displacements grow faster than the harmonic ones (-15% for Ba
+and -23% for F at 869 K), from thermal expansion and anharmonicity (Cooper
+et al. discuss the anharmonic terms). The proposed curves are 8 to 29% above
 the X-ray powder data of Srinivasan and Girirajan (78 to 298 K) for Ba
 (the measured values are 7 to 22% smaller), and -3% to +11% from them for
 F. All candidates, including the shell model fitted to the measured
 phonons, are 5 to 33% above them for Ba. Their B(Ba) at 298 K (0.60 Aa^2) is 12% below that of Cooper et al.
 at 293 K (0.68 Aa^2) in the same table, so the X-ray B(Ba) look too low.
 The Materials Project curves are 6.4% (Ba) and 4.4% (F) above the
-recommended values (+0.1% and -1.5% from Cooper et al. at 293 K), the shell
+recommended values (+0.5% and -1.3% from Cooper et al. at 293 K), the shell
 model 0.3% and 7.7%.
 
 ### Phonon branches
@@ -277,16 +422,27 @@ model 0.3% and 7.7%.
 Deviation from the 69 measured energies of Hurrell and Minkiewicz (nearest
 calculated branch at the measured wave vector):
 
-| | rms [meV] | largest [meV] | sound velocities / Gerlich - 1 |
-| --- | --- | --- | --- |
-| phonondb with Born charges (proposed) | 0.69 | -2.82 | +1.4% to +2.6% |
-| phonondb without Born charges (NCrystal 4.4.6) | 2.74 | -13.25 | -5.8% to +77.6% |
-| Materials Project (with Born charges) | 0.73 | -2.93 | -3.1% to +0.3% |
-| shell model | 1.15 | -4.67 | -2.8% to +5.0% |
+| | rms [meV] | largest [meV] | sound velocities / Gerlich - 1 | same, 0 K |
+| --- | --- | --- | --- | --- |
+| phonondb with Born charges (proposed) | 0.69 | -2.82 | +1.4% to +2.6% | -2.2% to +1.4% |
+| phonondb without Born charges (NCrystal 4.4.6) | 2.74 | -13.25 | -5.8% to +77.6% | -8.9% to +70.5% |
+| Materials Project (with Born charges) | 0.73 | -2.93 | -3.1% to +0.3% | -6.6% to -2.8% |
+| shell model | 1.15 | -4.67 | -2.8% to +5.0% | -4.4% to +0.8% |
 
 phonondb is computed at a cell 0.4% smaller than the room temperature
-cell, which explains part of its sound velocities being 1.4 to 2.6% high
-(the elastic constants are those at room temperature). Its largest
+cell, which explains part of its sound velocities being 1.4 to 2.6% above
+those of the elastic constants at room temperature. Against the constants
+that Gerlich extrapolated to 0 K (c11 and c12 10% and 12% higher, c44 the
+same), the comparison for a calculation without thermal motion of the
+lattice, they are -2.2% to +1.4%
+from them (longitudinal waves low, transverse along [100] high), and the
+Materials Project is 2.8 to 6.6% low. The velocities of 0 K use the
+density of the room temperature cell (0 K density not held). The Debye
+temperature of the 0 K constants is 283.4 K (`debye_elastic` in
+`scripts/plots.py`, Christoffel equation averaged over directions),
+Gerlich gives 282 K and Collocott and Collins quote 283 K: both
+quotations are consistent with it. That of the sound velocities of
+phonondb is 284.6 K, the calorimetric value 286.6(1.0) K. Its largest
 deviations are on the LO branch (up to -2.8 meV), the mean absolute
 deviation elsewhere is 0.27 meV.
 
@@ -319,9 +475,12 @@ point does not test the VDOS curves.
 The validation page (`results/datalib/validation/BaF2_sg225_BariumFluoride.toml`)
 is written for the proposed file as final. Extra data files: the
 Materials Project and shell model curves. Plots: heat capacity and
-entropy (NIST-JANAF, shown as calculated, from 100 to 1200 K), msd of Ba
-and F (Srinivasan and Girirajan 1982, Cooper et al. 1968 as listed by
-them, Butt et al. 1993 on request), VDOS (no measured spectrum),
+entropy (NIST-JANAF, shown as calculated, from 100 to 1200 K), heat
+capacity from 2 to 40 K (Collocott and Collins 1983, with the points of
+Pitzer et al. 1938 below 40 K) and from 5 to 1200 K with the points of
+Pitzer et al., msd of Ba and F (Srinivasan and Girirajan 1982, Cooper et
+al. 1968 with standard deviations, Butt et al. 1993 on request), VDOS
+(no measured spectrum),
 dispersion (Hurrell and Minkiewicz 1970, sound velocities of the elastic
 constants of Gerlich at room temperature, branches of phonondb, the
 Materials Project and the shell model) and total cross sections (Koester
@@ -331,6 +490,6 @@ et al. 1985). The comments are computed by `scripts/plots.py`.
 
 - The X-ray B(Ba) of Srinivasan and Girirajan disagree with all
   candidates and with the neutron data (`open.json`).
-- Papers wanted (`open.json`): Dandekar et al. 1982, Pitzer et al. 1938,
-  Cooper et al. 1968, Gerlich 1964.
+- All candidates miss the heat capacity measured below 25 K by 4 to 18%:
+  none has the measured Debye temperature at 0 K.
 - Decision: proposed curves or header alone (`open.json`).

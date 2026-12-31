@@ -17,8 +17,10 @@
   larger in volume), dead phonondb address, tool name and OCLIMAX authors
   fixed.
 - VDOS curves unchanged. They agree with the measured entropy within 2%
-  in phonon energy (100 to 300K). The msd at 293K is 7-12% above the displacements of
-  Hill.
+  in phonon energy (100 to 300K). The msd at 293K is 7-12% above the
+  displacements of Hill. Against the heat capacity measured by King 1958
+  from 54 to 296K they are 1.4% too soft below 100K, the phonondb curves
+  0.9%: not clearly better, question in `open.json`.
 
 ## Review of the existing file
 
@@ -63,6 +65,13 @@ says so.
   Pb 0.0141 to 0.0179 Aa^2 depending on mesh and freq_min. Its setting differs from Hill's by x,y -> -x,-y (with a shift),
   found by `phonons.match_setting`.
 - NIST-JANAF table O-006 (yellow PbO): Cp and S.
+- E. G. King, J. Am. Chem. Soc. 80 (1958) 2400: Table I (Cp of yellow
+  PbO, 29 points from 54.13 to 296.11K, cal/(K mol PbO), defined calorie
+  4.1840 J, p. 2400) and Table II (entropies, p. 2401), in
+  `input/king1958_table*_yellow.csv`, written by `scripts/fetch.py`.
+  Sample of 487.04 g from lead carbonate, quenched from 725C. No
+  uncertainty of Cp is printed. King cites Nernst and Schwers 1914 for Cp
+  of yellow PbO from 21 to 93K (not held).
 - EXFOR: no PbO data. Searched (all processes, all energies) for
   `PBO|PB-O|LEAD.?OX|MASSICOT|LITHARGE` (16 subentries, none a PbO total
   cross section), `82-PB-CMP` (none) and lead oxide total cross sections
@@ -100,7 +109,9 @@ off-diagonal uij of O gives deviations of 0.5.
 | msd Pb at 293K [Aa^2] | 0.01511 | 0.01554 | 0.01616 | | 0.01355 (Hill, Ueq) |
 | msd O at 293K [Aa^2] | 0.01543 | 0.01595 | 0.01695 | | 0.01444 (Hill, Ueq) |
 | mean energy Pb, O [meV] | 10.61, 40.31 | 10.68, 40.50 | | | |
-| S at 298.15K [J/(K mol atoms)] | 34.73 | 34.61 | | 34.30 | 34.35 (JANAF) |
+| S at 298.15K [J/(K mol atoms)] | 34.73 | 34.61 | | 34.30 | 34.35 (JANAF), 33.68(42) (King) |
+| S(298.15K) - S(51K) [J/(K mol atoms)] | 27.87 | 27.79 | | | 27.89 (King) |
+| Debye temperature at 0K | 133K | 127K | | | |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -117,6 +128,33 @@ entropy. The curves are kept.
 `output/PbO-beta_sg57_Massicot_phonondb.ncmat` has the phonondb curves
 instead, for comparison.
 
+### Heat capacity from 54 to 296K
+
+King 1958 measured Cp of yellow PbO by adiabatic calorimetry (29 points,
+Table I, converted with the defined calorie of 4.1840 J stated there, per
+mol of PbO divided by 2). Mean Cv/Cp - 1 over the points in each range
+(lo <= T < hi):
+
+| VDOS | 54-75K | 75-100K | 100-150K | 150-200K | 200-300K |
+| --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 (`results/`) | +1.4% | +1.3% | +0.6% | -0.5% | -1.7% |
+| phonondb (`output/`) | +1.0% | +0.9% | +0.3% | -0.7% | -1.8% |
+
+![King 1958](results/plots/king.svg)
+
+Cp - Cv is small below 100K, so both curves have slightly too many low
+energy modes (1 to 1.5% in Cv), and they differ by 0.4%. From 150K Cv
+falls below Cp, as expected from thermal expansion. From 51 to 298.15K
+their entropy is -0.1% and -0.3% from that measured by King, but at
+298.15K it is +3.1% and +2.8% from his total of 16.1(2) cal/(K mol), which
+holds 2.78 cal/(K mol) extrapolated below 51K with a Debye plus Einstein
+function. The difference lies below 51K, where no heat capacity is held
+(NIST-JANAF is 2.0% above King at 298.15K). The phonondb curves are a
+little closer, but by less than the spread of the points and with
+imaginary modes on the lowest TA branch, so the curves are kept and the
+choice is a question in `open.json`. The earlier conclusion (curves kept)
+rested on NIST-JANAF from 100K, and it stands.
+
 ## Validation
 
 No measured cross sections (EXFOR). The files of NCrystal 4.4.6 and
@@ -127,7 +165,7 @@ No measured cross sections (EXFOR). The files of NCrystal 4.4.6 and
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the heat capacity (to 300K, where Cp - Cv
 exceeds the differences between the candidates) and entropy against
-NIST-JANAF O-006, of the msd (Ueq) and uij of Pb and O against Hill 1985
+NIST-JANAF O-006 and King 1958 (Cp from 54K, entropy at 298.15K), of the msd (Ueq) and uij of Pb and O against Hill 1985
 (COD 9007710, room temperature taken as 293K, no uncertainties in the CIF),
 and of the phonon spectra, with the phonondb variant as an extra data file,
 and the summary of `results/summary.md`.
@@ -138,6 +176,9 @@ and the summary of `results/summary.md`.
   phase. Their source data were not checked.
 - No measurements of the phonons of beta-PbO were looked for beyond
   EXFOR.
+- VDOS curves of NCrystal 4.4.6 or of phonondb (`open.json`).
+- No measured heat capacity below 51K (Nernst and Schwers 1914, 21 to
+  93K, as cited by King, is not held).
 
 ## References
 
@@ -151,6 +192,8 @@ and the summary of `results/summary.md`.
   (1998), https://doi.org/10.1361/105497198770342238
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   O-005 and O-006.
+- E. G. King, J. Am. Chem. Soc. 80 (1958) 2400,
+  https://doi.org/10.1021/ja01543a014
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-20878,

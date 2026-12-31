@@ -1,0 +1,13 @@
+# K. S. Pitzer, W. V. Smith and W. M. Latimer, J. Am. Chem. Soc. 60 (1938)
+# 1826, Table V (p. 1828), column BaF2: entropy at 298.1 K,
+# from a Debye extrapolation below 15 K (no Debye temperature stated)
+# and a graphical integration of Cp against log T.
+# Sample (p. 1826): BaF2 made by melting barium nitrate with potassium
+# fluoride in platinum and extracting with hot water, crystalline under the
+# microscope, Ba 99.7(5)% of theoretical, 242.88 g (1.3849 mol). Molal Cp
+# and S in defined calories (4.1833 international joules, p. 1826) per K
+# and mol of BaF2 (M = 175.37 g), T in K. No uncertainty of Cp is printed.
+contribution,S_cal_per_K_mol,err_cal_per_K_mol
+0-15 K (Debye extrapolation),0.09,
+15-298.1 K (graphical),22.94,
+S(298.1 K),23.03,0.1

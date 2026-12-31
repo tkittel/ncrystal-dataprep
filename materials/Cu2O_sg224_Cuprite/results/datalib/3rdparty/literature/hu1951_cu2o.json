@@ -1,0 +1,19 @@
+{
+ "id": "hu1951_cu2o",
+ "reference": {
+  "authors": ["J.-H.Hu", "H.L.Johnston"],
+  "title": "Low temperature heat capacities of inorganic solids. IX. Heat capacity and thermodynamic properties of cuprous oxide from 14 to 300 K",
+  "publication": "Journal of the American Chemical Society 73 (1951) 4550-4551",
+  "year": 1951,
+  "doi": "10.1021/ja01154a017"
+ },
+ "origin": "Heat capacity Cp of Cu2O per mol of Cu2O, all 59 points measured by adiabatic calorimetry from 14.72 to 299.64 K (Table I of the publication, in calories, converted with the defined calorie of 4.1840 J, as the publication does not state it). Sample of 112.282 g of powder, 99.80% Cu2O. No uncertainty of Cp is printed.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [14.72, 16.47, 18.99, 21.31, 23.49, 25.22, 26.0, 28.22, 28.75, 30.53, 31.31, 32.84, 35.7, 38.89, 40.87, 42.72, 43.39, 46.69, 47.04, 50.34, 51.84, 54.0, 57.01, 57.82, 60.65, 61.65, 64.01, 69.44, 76.39, 82.8, 88.31, 94.28, 101.73, 109.75, 116.62, 124.0, 131.66, 138.81, 145.42, 153.63, 160.73, 166.88, 174.06, 181.2, 187.89, 194.89, 203.79, 212.62, 220.84, 229.0, 236.16, 243.54, 252.12, 259.67, 269.67, 275.47, 283.67, 291.67, 299.64],
+   "cp_J_per_K_mol": [2.9162, 3.615, 4.8367, 6.1588, 7.5019, 8.6734, 9.163, 10.7403, 11.0541, 12.3846, 12.916, 14.0541, 16.2297, 18.4891, 19.6439, 20.9493, 21.2212, 23.125, 23.4388, 24.9408, 25.8864, 26.8194, 28.2462, 28.5056, 29.8445, 30.0244, 30.9783, 32.7607, 34.7439, 36.246, 37.4552, 38.7187, 40.0618, 41.2375, 42.3421, 43.4718, 44.7688, 45.8985, 46.9026, 48.0323, 49.0783, 49.8733, 50.8356, 51.7561, 52.5929, 53.4715, 54.3502, 55.4798, 56.3585, 57.3626, 58.0321, 58.7015, 59.4965, 60.3751, 61.2956, 61.8395, 62.5508, 63.1366, 63.6805]
+  }
+ ]
+}

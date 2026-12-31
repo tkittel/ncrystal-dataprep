@@ -1,0 +1,15 @@
+# M. J. Cooper and K. D. Rouse, Acta Cryst. A27 (1971) 622, Table 12 (p.
+# 628), column SrF2: neutron scattering amplitude of Sr, the harmonic
+# (alpha) and anharmonic (beta) potential coefficients and the
+# Debye-Waller factors B of Sr (M) and F at room temperature (no value in
+# K stated), with their standard deviations, from neutron diffraction on
+# single crystals (a sphere and a cylinder of radius 1.5 mm) refined with
+# anharmonic temperature factors (B = 8 pi^2 kB T / alpha). The sd of
+# alpha_M is 0.011 here but 0.11 in Table 8 (p. 626).
+quantity,value,sd,unit
+b_M,0.688,0.013,1e-12 cm
+alpha_M,5.63,0.011,1e-12 erg/Aa^2
+alpha_F,3.77,0.06,1e-12 erg/Aa^2
+-beta_F,3.95,0.46,1e-12 erg/Aa^3
+B_M,0.567,0.011,Aa^2
+B_F,0.846,0.013,Aa^2

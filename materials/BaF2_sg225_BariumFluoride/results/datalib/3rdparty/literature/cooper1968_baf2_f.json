@@ -7,13 +7,14 @@
   "year": 1968,
   "doi": "10.1107/S0567739468001087"
  },
- "origin": "Debye-Waller factor B of F- in BaF2 from neutron diffraction on a single crystal at 293 to 879 K (harmonic part of the temperature factor), as listed in Table 1 of R. Srinivasan and K. S. Girirajan, Pramana 19 (1982) 203, doi:10.1007/BF02875462.",
+ "origin": "Debye-Waller factor B of F- in BaF2 from neutron diffraction on a single crystal at 20 to 596 C (293 to 869 K), refined with anharmonic temperature factors and corrected for thermal diffuse scattering (B = 8 pi^2 kB T / alpha, the harmonic part), with the estimated standard deviations, Table 8 of the publication.",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [
   {
-   "temperatures_K": [293.0, 361.0, 432.0, 512.0, 590.0, 671.0, 879.0],
-   "b_AA2": [1.05, 1.24, 1.54, 1.92, 2.26, 2.68, 3.68]
+   "temperatures_K": [293.15, 361.15, 432.15, 512.15, 590.15, 671.15, 869.15],
+   "b_AA2": [1.048, 1.238, 1.537, 1.924, 2.255, 2.684, 3.684],
+   "b_err_AA2": [0.004, 0.007, 0.007, 0.008, 0.009, 0.008, 0.014]
   }
  ]
 }

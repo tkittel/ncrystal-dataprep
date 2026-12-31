@@ -1,0 +1,20 @@
+{
+ "id": "cooper1971_srf2_sr",
+ "reference": {
+  "authors": ["M.J.Cooper", "K.D.Rouse"],
+  "title": "A neutron diffraction study of SrF2 and CaF2",
+  "publication": "Acta Crystallographica A27 (1971) 622-628",
+  "year": 1971,
+  "doi": "10.1107/S0567739471001360"
+ },
+ "origin": "Debye-Waller factor B of Sr in SrF2 (Table 12 of the publication), from neutron diffraction on single crystals (a sphere and a cylinder) at room temperature (taken as 293 K), refined with anharmonic temperature factors (B = 8 pi^2 kB T / alpha, the harmonic part), with its standard deviation.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.567],
+   "b_err_AA2": [0.011]
+  }
+ ]
+}

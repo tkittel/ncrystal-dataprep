@@ -22,7 +22,7 @@
 ################################################################################
 
 # Writes PbO-alpha_sg129_Litharge.ncmat: structure of Boher et al. (1985,
-# COD 9012701, single crystal X-ray at 295K) with its representative
+# COD 9012701, X-ray powder diffraction at 295K) with its representative
 # positions, VDOS curves of the earlier file, and shapes of the
 # displacements (uij) from phonondb (scripts/phonons.py). Also
 # output/PbO-alpha_sg129_Litharge_phonondb.ncmat with the proposed dynamics:
@@ -59,7 +59,7 @@ Structure converted from:
    "Monoxyde quadratique PbO alpha(I): Description de la transition
     structurale ferroelastique"
    Boher, P., Garnier, P., Gavarri, J. R. and Hewat, A. W. [Journal of
-   Solid State Chemistry 57, 1985] (single crystal X-ray, 295K)
+   Solid State Chemistry 57, 1985] (X-ray powder diffraction, 295K)
    DOI: https://dx.doi.org/10.1016/0022-4596(85)90197-5
    Crystallography Open Database entry 9012701
    https://www.crystallography.net/cod/9012701.html

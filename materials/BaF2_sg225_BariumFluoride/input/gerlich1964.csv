@@ -1,0 +1,15 @@
+# D. Gerlich, Phys. Rev. 135 (1964) A1331, elastic constants of a BaF2
+# single crystal by pulse echo at 15 Mc/s (error 0.2%): at room temperature
+# (Table I, p. A1332, present results) and extrapolated to 0 K (abstract,
+# p. A1331, from measurements down to 4.2 K), in 1e11 dyn/cm^2 (= 10 GPa).
+# Also from the text: the room temperature density used (p. A1332), the
+# Debye temperature at 0 K computed from the 0 K constants (abstract and p.
+# A1333, procedure of Marcus and Kennedy), and the Debye temperature it
+# gives from the heat capacity of Pitzer et al. (1938) at 13.79 K (p.
+# A1333). The temperature dependence is only shown in figures.
+quantity,c11,c12,c44,unit
+room temperature,8.915,4.002,2.535,1e11 dyn/cm^2
+0 K,9.810,4.481,2.544,1e11 dyn/cm^2
+room temperature density,4.886,,,g/cm^3
+Debye temperature at 0 K from the elastic constants,282,,,K
+Debye temperature at 13.79 K from the heat capacity,169,,,K

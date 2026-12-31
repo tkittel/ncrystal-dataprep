@@ -25,10 +25,12 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves (of the file, of phonondb and of the Materials Project), msd
-# against the displacement of Sr measured by Forsyth et al. (1989), heat
-# capacity against NIST-JANAF, and total cross sections of the file. Also
-# the files for ncrystal-datalib: validation plots, the data of NIST-JANAF
-# and of Forsyth et al., and the phonondb variant.
+# against the displacements measured by Forsyth et al. (1989) and Cooper
+# and Rouse (1971), heat capacity against NIST-JANAF and below 40 K against
+# Collocott and Collins (1983), and total cross sections of the file. Also
+# the files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
+# of Collocott and Collins, of Forsyth et al. and of Cooper and Rouse, and
+# the phonondb variant.
 
 import csv
 import json
@@ -65,6 +67,129 @@ def forsyth():
 
 # B = 8 pi^2 <u^2>:
 B2MSD = 1 / ( 8 * np.pi**2 )
+
+def rows( f ):
+    # Rows (dicts) of a CSV file of input/ (comments left out).
+    return list( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' ) / f ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+
+def cooper():
+    # {element: (B, sd)} (Aa^2) of Cooper and Rouse (1971, Table 12, SrF2)
+    # at room temperature (taken as 293 K).
+    r = { x['quantity'] : x for x in rows( 'cooper1971_table12_srf2.csv' ) }
+    return { e : ( float( r[k]['value'] ), float( r[k]['sd'] ) )
+             for e, k in ( ( 'Sr', 'B_M' ), ( 'F', 'B_F' ) ) }
+
+def collocott():
+    # T (K) and Cp (J/(K mol atoms)) of the smoothed values of Collocott and
+    # Collins (1983, Table 1), per mol of SrF2 divided by 3.
+    r = rows( 'collocott1983_table1_srf2.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ float( x['Cp_J_per_K_mol'] ) for x in r ] ) / 3 )
+
+def collocott_poly( T ):
+    # Cp (J/(K mol atoms)) of the polynomial of Table 2 of Collocott and
+    # Collins (1983), per mol of SrF2 divided by 3.
+    a = [ float( x['a_n'] ) for x in rows( 'collocott1983_table2_srf2.csv' ) ]
+    return sum( c * ( np.asarray( T ) / 10 )**( 2 * n + 3 )
+                for n, c in enumerate( a ) ) / 3
+
+def collocott_debye():
+    # Debye temperatures at 0 K (K) of Collocott and Collins (1983):
+    # {quantity: (value, uncertainty or None)}.
+    return { x['quantity'] : ( float( x['theta_K'] ), float( x['err_K'] )
+                               if x['err_K'] else None )
+             for x in rows( 'collocott1983_debye_srf2.csv' ) }
+
+# Labels of the VDOS curves (see compare.old), and the temperature ranges
+# (K) of the comparisons with Collocott and Collins.
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
+PHDB = compare.candidate( 'phonondb mp-981 (PBEsol, NIMS version)' )
+ranges = ( ( 2, 5 ), ( 5, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 40 ) )
+
+def dyn():
+    # (label, file) of the VDOS curves compared with measurements.
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ),
+             ( PHDB, matutils.subdir( 'output' ) / fn_phonondb ) )
+
+def theta0( f ):
+    # Debye temperature at 0 K of the VDOS curves of a data file (as
+    # NCrystal extends them, E^2 below their grid), from Cv/T^3 at 1 K.
+    return float( compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] ) )
+
+def lowtemp_numbers():
+    # Against Collocott and Collins, per data file of dyn(): Cv/Cp-1 at the
+    # rows of Table 1, its mean over each of ranges (rows lo <= T <= hi),
+    # S/S-1 against the entropy of the rows at 10, 20 and 40 K, and theta0.
+    T, cp = collocott()
+    sm = compare.entropy_of_cp( T, cp )
+    masks = compare.in_ranges( T, ranges, closed = True )
+    out = {}
+    for lbl, f in dyn():
+        d = compare.cv_file( f, T ) / cp - 1
+        out[lbl] = { 'rows' : d, 'ranges' : [ d[k].mean() for k in masks ],
+                     's' : { t : compare.entropy_file( f, [ t ] )[0] / sm( t )
+                             - 1 for t in ( 10, 20, 40 ) },
+                     'theta0' : theta0( f ) }
+    return out
+
+def plot_lowtemp( plt ):
+    # Cv of the curves against the Cp of Collocott and Collins, Cv/Cp-1 at
+    # the rows of their Table 1 (band: their inaccuracy of 0.5%), and the
+    # Debye temperatures of both (with the measured one at 0 K).
+    T, cp = collocott()
+    th = collocott_debye()
+    Tc = np.linspace( 1, 45, 120 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( labels ),
+                               strict = True ):
+        cv = compare.cv_file( f, Tc )
+        axs[0].plot( Tc, cv, label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Tc, compare.debye_from_cv( Tc, cv ), **st )
+    meas = compare.measured( 'Collocott and Collins 1983 (smoothed)' )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {meas}' )
+    axs[1].fill_between( [ 1, 45 ], [ -0.5, -0.5 ], [ 0.5, 0.5 ],
+                         color = '0.85', label = 'inaccuracy of Collocott and'
+                         ' Collins (0.5%)' )
+    axs[2].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3 )
+    t0, e0 = th['calorimetric']
+    axs[2].errorbar( [ 1 ], [ t0 ], [ e0 ], fmt = 'ks', ms = 4, label =
+                     compare.measured( 'Collocott and Collins 1983, T^3 term'
+                                       ' at 0 K' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].set_ylabel( 'Debye temperature [K]' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, 45 )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'collocott.svg' )
+    print( 'Collocott and Collins, Table 1 against the polynomial of Table'
+           ' 2: ' + ', '.join(
+               f'{t:g}K {100 * ( c / collocott_poly( t ) - 1 ):+.2f}%'
+               for t, c in zip( T, cp, strict = True )
+               if abs( c / collocott_poly( t ) - 1 ) > 0.003 )
+           + ' (others within 0.3%). Debye temperatures of the rows: '
+           + ' '.join( f'{t:g}K {x:.0f}' for t, x in zip(
+               T, compare.debye_from_cv( T, cp ), strict = True ) ) )
+    print( f'Debye temperature at 0K: measured {t0}({e0}) K, elastic'
+           f' {th["elastic"][0]} K, from the T^3 term of Table 2'
+           f' {compare.debye_from_t3( collocott_poly( 1.0 ) ):.1f} K' )
+    for lbl, d in lowtemp_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                ranges, d['ranges'], strict = True ) ) + ', S/S-1 '
+               + ', '.join( f'{t}K {100 * x:+.1f}%'
+                            for t, x in d['s'].items() ) )
+        print( '  rows: ' + ' '.join( f'{t:g}K {100 * x:+.1f}%' for t, x in
+                                      zip( T, d['rows'], strict = True ) ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -165,6 +290,15 @@ def plot_msd( plt ):
             ax.errorbar( [ 293 ], [ b * B2MSD ], yerr = [ eb * B2MSD ],
                          fmt = 'o', color = 'k', ms = 5, label =
                          compare.measured( 'Forsyth et al. 1989 (neutron)' ) )
+        bc, ec = cooper()[e]
+        ax.errorbar( [ 293 ], [ bc * B2MSD ], yerr = [ ec * B2MSD ],
+                     fmt = 'D', color = 'k', ms = 4, mfc = 'none', label =
+                     compare.measured( 'Cooper and Rouse 1971 (neutron)' ) )
+        print( f'{e} at 293 K: Cooper and Rouse {bc * B2MSD:.5f}'
+               f'({1e5 * ec * B2MSD:.0f}) Aa^2, ' + ', '.join(
+                   f'{lbl} {v[e]:.5f} ({v[e] / ( bc * B2MSD ) - 1:+.1%})'
+                   for lbl, v in ( ( lb, msd_at( f, 293 ) )
+                                   for lb, f in files()[1:] ) ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
@@ -205,6 +339,10 @@ def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
 
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
+
 def q( text ):
     # A text as a TOML string (on one line).
     return json.dumps( text, ensure_ascii = False )
@@ -234,6 +372,9 @@ def validation():
     fo = forsyth()
     ( bsr, esr ), ( bf, _ ) = fo['Sr'], fo['F']
     usr, uesr, uf = bsr * B2MSD, esr * B2MSD, bf * B2MSD
+    bc = cooper()
+    usr2, uesr2 = ( x * B2MSD for x in bc['Sr'] )
+    uf2, uef2 = ( x * B2MSD for x in bc['F'] )
     inside = [ abs( x["Sr"] - usr ) < uesr for x in ( m, mpd ) ]
     within = { ( True, True ) : 'both within', ( False, False ) : 'both'
                ' outside' }.get( tuple( inside ), 'only'
@@ -252,7 +393,24 @@ def validation():
         ' of a full data set of the same instrument which is not published:'
         f' that value ({uf:.5f} Aa^2) is not shown. {fn} gives'
         f' {m["F"]:.5f} Aa^2 ({rel( m["F"], uf )}), phonondb {mpd["F"]:.5f}'
-        f' Aa^2 ({rel( mpd["F"], uf )}).' )
+        f' Aa^2 ({rel( mpd["F"], uf )}). Cooper and Rouse 1971 (neutron'
+        ' diffraction on single crystals at room temperature, refined with'
+        f' anharmonic terms, Table 12) give B of Sr {bc["Sr"][0]:.3f}'
+        f'({1e3 * bc["Sr"][1]:.0f}) Aa^2, {usr2:.5f}({1e5 * uesr2:.0f}) Aa^2:'
+        f' {fn} is {rel( m["Sr"], usr2 )} from it, phonondb'
+        f' {rel( mpd["Sr"], usr2 )}, and the two measurements differ by'
+        f' {rel( usr2, usr )}, within their uncertainties.' )
+    msd_f_comment = (
+        'Cooper and Rouse 1971 (neutron diffraction on a sphere and a'
+        ' cylinder of SrF2 at room temperature, taken as 293 K, refined with'
+        ' anharmonic temperature factors, Table 12 of the publication): B of'
+        f' F {bc["F"][0]:.3f}({1e3 * bc["F"][1]:.0f}) Aa^2, a mean squared'
+        f' displacement of {uf2:.5f}({1e5 * uef2:.0f}) Aa^2. At 293 K {fn}'
+        f' gives {m["F"]:.5f} Aa^2 ({rel( m["F"], uf2 )}), phonondb'
+        f' {mpd["F"]:.5f} Aa^2 ({rel( mpd["F"], uf2 )}). The harmonic part of'
+        ' the refined temperature factor still holds the thermal expansion'
+        ' of the lattice, which the harmonic curves lack. The B of F fixed'
+        f' by Forsyth et al. 1989 ({bf:.3f} Aa^2) is 13% lower.' )
     reason = (
         'VDOS from the later version of the PBEsol phonon calculation of'
         ' phonondb (mp-981, with Born charges) from which the curves of'
@@ -284,10 +442,27 @@ def validation():
         f' towards the superionic transition ({cpf[-1]:.0f} J/(K mol) of SrF2'
         f' at {Tf[-1]:g} K), as the F ions become mobile, which a phonon'
         ' spectrum does not describe: the plot ends at 1000 K.' )
+    lt = lowtemp_numbers()
+    th = collocott_debye()
+    def rng( lbl ):
+        return ', '.join( spct( x ) for x in lt[lbl]['ranges'] )
+    lt_comment = (
+        'Collocott and Collins 1983 (adiabatic heat pulse calorimetry of'
+        ' single crystals from 1.7 to 40 K, smoothed values of their Table 1,'
+        ' overall inaccuracy below 0.5%). Their Debye temperature at 0 K is'
+        f' {th["calorimetric"][0]:.1f}({th["calorimetric"][1]:.1f}) K, that of'
+        f' the phonon spectra of {fn} {lt[OLD]["theta0"]:.0f} K (as NCrystal'
+        ' extends them below their first point, as E^2), of phonondb'
+        f' {lt[PHDB]["theta0"]:.0f} K. On average from 2 to 5, 5 to 10, 10 to'
+        ' 20, 20 to 30 and 30 to 40 K the harmonic Cv of'
+        f' {fn} is {rng( OLD )} from Cp, that of phonondb {rng( PHDB )}: both'
+        ' have too many low energy modes, as a harmonic Cv can not exceed'
+        ' Cp, and Cp - Cv is negligible below 40 K.' )
     return f'''\
 # Validation of {fn} against the heat capacity and
-# entropy of NIST-JANAF and the displacement of Sr measured by neutron
-# diffraction on a single crystal.
+# entropy of NIST-JANAF, the heat capacity measured below 40 K, and the
+# displacements of Sr and F measured by neutron diffraction on single
+# crystals.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -305,6 +480,19 @@ xmax = 300
 
 [[plot.data]]
 literature = "janaf_f102_srf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 40 K"
+cfg = [""]
+comment = {q( lt_comment )}
+xmin = 2
+xmax = 40
+
+[[plot.data]]
+literature = "collocott1983_srf2"
 divide_by = 3
 gamma = [0, 0]
 
@@ -332,6 +520,22 @@ xmax = 1000
 [[plot.data]]
 literature = "forsyth1989_srf2_sr"
 element = "Sr"
+
+[[plot.data]]
+literature = "cooper1971_srf2_sr"
+element = "Sr"
+
+[[plot]]
+kind = "msd"
+title = "displacements of F"
+cfg = [""]
+comment = {q( msd_f_comment )}
+xmin = 5
+xmax = 1000
+
+[[plot.data]]
+literature = "cooper1971_srf2_f"
+element = "F"
 
 [[plot]]
 kind = "vdos"
@@ -369,6 +573,40 @@ def datalib():
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
     export_forsyth()
+    export_cooper()
+    T, cp = collocott()
+    compare.export_literature(
+        'collocott1983_srf2', {
+            'authors' : [ 'S.J.Collocott', 'J.G.Collins' ], 'title' :
+            'Low-temperature heat capacity of alkaline-earth fluorides: SrF2,'
+            ' BaF2', 'publication' : 'Journal of Physics C: Solid State'
+            ' Physics 16 (1983) 6179-6184', 'year' : 1983,
+            'doi' : '10.1088/0022-3719/16/32/010' },
+        'Heat capacity Cp of SrF2 per mol of SrF2, smoothed values at rounded'
+        ' temperatures from 2 to 40 K (Table 1 of the publication), from a'
+        ' seven-term polynomial fitted to measurements from 1.7 to 40 K'
+        ' (adiabatic heat pulse calorimetry of optical quality single'
+        ' crystals, rms deviation 0.53% from the polynomial, overall'
+        ' inaccuracy less than 0.5%). The measured points are only shown in'
+        ' figures.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : ( 3 * cp ).round( 6 ).tolist() } ] )
+
+def export_cooper():
+    ref = { 'authors' : [ 'M.J.Cooper', 'K.D.Rouse' ], 'title' : 'A neutron'
+            ' diffraction study of SrF2 and CaF2', 'publication' : 'Acta'
+            ' Crystallographica A27 (1971) 622-628', 'year' : 1971,
+            'doi' : '10.1107/S0567739471001360' }
+    for e, ( b, err ) in cooper().items():
+        compare.export_literature(
+            f'cooper1971_srf2_{e.lower()}', ref,
+            f'Debye-Waller factor B of {e} in SrF2 (Table 12 of the'
+            ' publication), from neutron diffraction on single crystals (a'
+            ' sphere and a cylinder) at room temperature (taken as 293 K),'
+            ' refined with anharmonic temperature factors (B = 8 pi^2 kB T /'
+            ' alpha, the harmonic part), with its standard deviation.',
+            'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
+                                  'b_AA2' : [ b ], 'b_err_AA2' : [ err ] } ] )
 
 def export_forsyth():
     b, e = forsyth()['Sr']
@@ -412,6 +650,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_cv()
+    plot_lowtemp( plt )
     plot_xs( plt )
     datalib()
     summary()

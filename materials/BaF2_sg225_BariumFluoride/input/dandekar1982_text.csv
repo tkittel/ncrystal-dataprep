@@ -1,0 +1,13 @@
+# D. P. Dandekar, J. Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26
+# (1982) 2264, values of the text: the limiting C/T^3 of pure BaF2 below
+# about 5 K (per mol of BaF2) and its Debye temperature at 0 K (with 3
+# atoms per formula unit) (p. 2264), the Debye temperature at 0 K that
+# Gerlich derived from elastic constants, as quoted (p. 2264), and the heat
+# capacity at 13.79 K reported by Pitzer, Smith and Latimer (1938) with the
+# Debye temperature it implies, as quoted (p. 2266).
+quantity,value,unit,page
+C/T^3 below about 5 K,0.249,mJ/(mol K^4),2264
+Theta_D(0) from C/T^3,286,K,2264
+Theta_D(0) of Gerlich (elastic constants),282,K,2264
+C at 13.79 K of Pitzer et al. 1938,0.25,cal/(mol K),2266
+Theta_D at 13.79 K from that C,240,K,2266

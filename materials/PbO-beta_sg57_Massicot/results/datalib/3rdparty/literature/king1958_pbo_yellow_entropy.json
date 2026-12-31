@@ -1,0 +1,20 @@
+{
+ "id": "king1958_pbo_yellow_entropy",
+ "reference": {
+  "authors": ["E.G.King"],
+  "title": "Low temperature heat capacities and entropies at 298.15 K of lead sesquioxide and red and yellow lead monoxide",
+  "publication": "Journal of the American Chemical Society 80 (1958) 2400-2401",
+  "year": 1958,
+  "doi": "10.1021/ja01543a014"
+ },
+ "origin": "Entropy of yellow PbO (massicot, beta-PbO) per mol of PbO at 298.15 K, 16.1(2) cal/(K mol) (Table II of the publication, defined calories of 4.1840 J, converted): 13.33 cal/(K mol) from the measurements from 51 K, 2.78 from a Debye plus Einstein function fitted to them, extrapolated below 51 K.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [67.36],
+   "s_err_J_per_K_mol": [0.84]
+  }
+ ]
+}

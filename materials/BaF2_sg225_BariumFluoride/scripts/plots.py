@@ -24,30 +24,41 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# VDOS curves, heat capacity and entropy against NIST-JANAF, msd against
-# diffraction, phonon branches against those measured by Hurrell and
-# Minkiewicz (1970) and the sound velocities of the elastic constants, and
-# total cross sections, also against those measured by Koester et al.
-# (1985). Also the files for ncrystal-datalib, for the proposed data file
-# (output/) as final.
+# VDOS curves, heat capacity and entropy against NIST-JANAF, heat capacity
+# below 40 K against Collocott and Collins (1983) and from 14 to 300 K
+# against Pitzer, Smith and Latimer (1938), msd against diffraction, phonon
+# branches against those measured by Hurrell and Minkiewicz (1970) and the
+# sound velocities of the elastic constants, and total cross sections, also
+# against those measured by Koester et al. (1985). Also the files for
+# ncrystal-datalib, for the proposed data file (output/) as final.
 
 import NCrystal as NC
 import numpy as np
 from produce import (
+    CAL,
     THz_meV,
     a,
     branch_deviations,
     butt,
+    collocott,
+    collocott_debye,
+    collocott_poly,
     cooper,
+    dandekar,
     elements,
     fn,
     fn_mp,
     fn_sm,
     fractions,
+    gerlich,
     hurrell,
     hurrell_table3,
     koester,
+    lowtemp_ranges,
+    pitzer,
+    pitzer_entropy,
     results,
+    rows,
     srinivasan,
 )
 
@@ -93,19 +104,45 @@ def elastic():
     t = hurrell_table3()
     return tuple( 10 * t[k][0] for k in ( 'C11', 'C44', 'C12' ) )
 
-def velocity( combo, div ):
-    # Sound velocity (m/s) for the elastic constant (a*c11 + b*c44 +
-    # c*c12)/div, with the density of the cell.
-    c11, c44, c12 = elastic()
-    c = ( combo[0] * c11 + combo[1] * c44 + combo[2] * c12 ) / div
-    return float( np.sqrt( 1e9 * c / ( 1e3 * rho ) ) )
+def elastic0():
+    # c11, c44, c12 (GPa) of Gerlich (1964) extrapolated to 0 K.
+    c11, c12, c44 = gerlich()[0]['0 K']
+    return c11, c44, c12
 
-def sound_ratios( key ):
-    # Sound velocities of a calculation / those of the elastic constants -
-    # 1, in the order of sound_waves.
+def velocity( combo, div, c = None ):
+    # Sound velocity (m/s) for the elastic constant (a*c11 + b*c44 +
+    # c*c12)/div, with the density of the cell, of the elastic constants c
+    # (c11, c44, c12 in GPa, default those at room temperature).
+    c11, c44, c12 = c or elastic()
+    x = ( combo[0] * c11 + combo[1] * c44 + combo[2] * c12 ) / div
+    return float( np.sqrt( 1e9 * x / ( 1e3 * rho ) ) )
+
+def sound_ratios( key, c = None ):
+    # Sound velocities of a calculation / those of the elastic constants c
+    # (default those at room temperature) - 1, in the order of sound_waves.
     s = { ( p, w ) : v for p, w, v in results( key )['sound'] }
-    return [ 1e3 * s[k] / velocity( combo, div ) - 1
+    return [ 1e3 * s[k] / velocity( combo, div, c ) - 1
              for _, _, k, combo, div in sound_waves ]
+
+def debye_elastic( c, n = 4000 ):
+    # Debye temperature (K) of the elastic constants c (c11, c44, c12 in
+    # GPa) with the density of the cell: 3/v^3 averaged over the directions
+    # (Christoffel equation, n directions on a Fibonacci sphere) as the
+    # mean of 1/v^3 of the three waves.
+    c11, c44, c12 = c
+    i = np.arange( n ) + 0.5
+    z = 1 - 2 * i / n
+    ph = np.pi * ( 1 + 5**0.5 ) * i
+    u = np.stack( [ np.sqrt( 1 - z * z ) * np.cos( ph ),
+                    np.sqrt( 1 - z * z ) * np.sin( ph ), z ], axis = 1 )
+    G = ( 1e9 * ( c12 + c44 ) * u[:,:,None] * u[:,None,:]
+          + 1e9 * c44 * np.eye( 3 )[None] )
+    G[:,np.arange( 3 ),np.arange( 3 )] += 1e9 * ( c11 - c12 - 2 * c44 ) * u**2
+    v = np.sqrt( np.linalg.eigvalsh( G ) / ( 1e3 * rho ) )
+    vm = ( 3 / np.mean( np.sum( v**-3, axis = 1 ) ) )**( 1 / 3 )
+    natoms = 12 / ( 1e-10 * a )**3
+    return float( 1.054571817e-34 * vm / 1.380649e-23
+                  * ( 6 * np.pi**2 * natoms )**( 1 / 3 ) )
 
 def structures():
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),
@@ -127,10 +164,213 @@ def plot_vdos():
 def plot_thermo():
     review.plot_thermo( dyn(), 'Ba-019', 3, 1200,
                         ( 100, 200, 298.15, 500, 1000, 1200 ) )
+    T, cp = collocott()
+    sm = 3 * compare.entropy_of_cp( T, cp )( 15.0 )
+    print( f'S(15K) of Collocott and Collins {sm:.4f} J/(K mol BaF2),'
+           ' NIST-JANAF (text) 0.09 cal/(K mol) = 0.377,'
+           f' {0.37656 / sm - 1:+.1%} from it' )
     for lbl, f in dyn():
         s = 3 * compare.entropy_file( f, [ 15.0 ] )[0]
-        print( f'{lbl}: S(15K) {s:.3f} J/(K mol BaF2), NIST-JANAF (text) 0.09'
-               f' cal/(K mol) = 0.377, {s / 0.37656 - 1:+.1%}' )
+        print( f'{lbl}: S(15K) {s:.4f} J/(K mol BaF2), {s / sm - 1:+.1%} from'
+               f' Collocott and Collins, {s / 0.37656 - 1:+.1%} from'
+               ' NIST-JANAF' )
+
+def lowtemp_numbers():
+    # Against Collocott and Collins, per data file of dyn(): Cv/Cp-1 at the
+    # rows of Table 1, its mean over each of lowtemp_ranges (rows lo <= T <=
+    # hi), S/S-1 against the entropy of the rows at 10, 15, 20 and 40 K, and
+    # the Debye temperature at 0 K (as NCrystal extends the curves, E^2
+    # below their grid, from Cv/T^3 at 1 K).
+    T, cp = collocott()
+    sm = compare.entropy_of_cp( T, cp )
+    masks = compare.in_ranges( T, lowtemp_ranges, closed = True )
+    out = {}
+    for lbl, f in dyn():
+        d = compare.cv_file( f, T ) / cp - 1
+        out[lbl] = {
+            'rows' : d, 'ranges' : [ float( d[k].mean() ) for k in masks ],
+            's' : { t : compare.entropy_file( f, [ t ] )[0] / sm( t ) - 1
+                    for t in ( 10, 15, 20, 40 ) },
+            'theta0' : float( compare.debye_from_t3(
+                compare.cv_file( f, [ 1.0 ] )[0] ) ) }
+    return out
+
+def plot_lowtemp():
+    # Cv of the candidates against the Cp of Collocott and Collins, Cv/Cp-1
+    # at the rows of their Table 1 (band: their inaccuracy of 0.5%), and the
+    # Debye temperatures of both (with the measured ones at 0 K: Collocott
+    # and Collins, Dandekar et al. 1982).
+    plt = plots.plt()
+    T, cp = collocott()
+    th = collocott_debye()
+    dk = dandekar()
+    Tc = np.linspace( 1, 45, 120 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( labels ),
+                               strict = True ):
+        cv = compare.cv_file( f, Tc )
+        axs[0].plot( Tc, cv, label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Tc, compare.debye_from_cv( Tc, cv ), **st )
+    meas = compare.measured( 'Collocott and Collins 1983 (smoothed)' )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {meas}' )
+    axs[1].fill_between( [ 1, 45 ], [ -0.5, -0.5 ], [ 0.5, 0.5 ],
+                         color = '0.85', label = 'inaccuracy of Collocott and'
+                         ' Collins (0.5%)' )
+    axs[2].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3 )
+    t0, e0 = th['calorimetric']
+    axs[2].errorbar( [ 1 ], [ t0 ], [ e0 ], fmt = 'ks', ms = 4, label =
+                     compare.measured( 'Collocott and Collins 1983, T^3 term'
+                                       ' at 0 K' ) )
+    axs[2].plot( [ 1.6 ], [ dk['Theta_D(0) from C/T^3'] ], 'kD', ms = 4,
+                 mfc = 'none', label = compare.measured(
+                     'Dandekar et al. 1982, at 0 K' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].set_ylabel( 'Debye temperature [K]' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, 45 )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'collocott.svg' )
+    print( 'Collocott and Collins, Table 1 against the polynomial of Table'
+           ' 2: ' + ', '.join(
+               f'{t:g}K {100 * ( c / collocott_poly( t ) - 1 ):+.2f}%'
+               for t, c in zip( T, cp, strict = True )
+               if abs( c / collocott_poly( t ) - 1 ) > 0.003 )
+           + ' (others within 0.3%). Debye temperatures of the rows: '
+           + ' '.join( f'{t:g}K {x:.0f}' for t, x in zip(
+               T, compare.debye_from_cv( T, cp ), strict = True ) ) )
+    c1379 = float( collocott_poly( 13.79 ) )
+    t3 = compare.debye_from_t3( 1e-3 * dk['C/T^3 below about 5 K'], 3 )
+    cpz = 4.184 * dk['C at 13.79 K of Pitzer et al. 1938']
+    print( f'Debye temperature at 0K: measured {t0}({e0}) K, elastic'
+           f' {th["elastic"][0]} K (Gerlich as quoted by Collocott and'
+           f' Collins, {dk["Theta_D(0) of Gerlich (elastic constants)"]:g} K'
+           ' as quoted by Dandekar et al.), from the T^3 term of Table 2'
+           f' {compare.debye_from_t3( collocott_poly( 1.0 ) ):.1f} K, Dandekar'
+           f' et al. {dk["Theta_D(0) from C/T^3"]:g} K (C/T^3'
+           f' {dk["C/T^3 below about 5 K"]:g} mJ/(K^4 mol BaF2) gives'
+           f' {t3:.1f}'
+           ' K). Pitzer et al. at 13.79 K (as quoted by Dandekar et al.)'
+           f' {dk["C at 13.79 K of Pitzer et al. 1938"]:g} cal/(K mol) ='
+           f' {cpz:.3f} J/(K mol), polynomial of Collocott and Collins'
+           f' {3 * c1379:.3f} J/(K mol), {cpz / ( 3 * c1379 ) - 1:+.0%}' )
+    for lbl, d in lowtemp_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                lowtemp_ranges, d['ranges'], strict = True ) ) + ', S/S-1 '
+               + ', '.join( f'{t}K {100 * x:+.1f}%'
+                            for t, x in d['s'].items() ) )
+        print( '  rows: ' + ' '.join( f'{t:g}K {100 * x:+.1f}%' for t, x in
+                                      zip( T, d['rows'], strict = True ) )
+               + f', mean 30-40K {100 * d["rows"][T >= 30].mean():+.1f}%' )
+
+# Ranges (K) of the comparisons with Pitzer, Smith and Latimer (lo <= T <
+# hi).
+pitzer_ranges = ( ( 13, 20 ), ( 20, 40 ), ( 40, 100 ), ( 100, 200 ),
+                  ( 200, 301 ) )
+
+def pitzer_numbers():
+    # Against Pitzer, Smith and Latimer, per data file of dyn(): Cv/Cp-1 at
+    # their points, its mean over each of pitzer_ranges, and S(298.15 K) /
+    # S(298.1 K) of their Table V - 1.
+    T, cp = pitzer()
+    s0, _ = pitzer_entropy()
+    masks = compare.in_ranges( T, pitzer_ranges )
+    out = {}
+    for lbl, f in dyn():
+        d = compare.cv_file( f, T ) / cp - 1
+        out[lbl] = { 'rows' : d,
+                     'ranges' : [ float( d[k].mean() ) for k in masks ],
+                     's298' : float( compare.entropy_file( f, [ 298.15 ] )[0]
+                                     / s0 - 1 ) }
+    return out
+
+def collocott_at( T ):
+    # Cp (J/(K mol atoms)) of Table 1 of Collocott and Collins at T (K, 2 to
+    # 40), interpolated linearly in log Cp against log T.
+    Tc, cc = collocott()
+    return np.exp( np.interp( np.log( T ), np.log( Tc ), np.log( cc ) ) )
+
+def plot_pitzer():
+    # Cv of the candidates against the Cp of Pitzer, Smith and Latimer
+    # (1938) and the smoothed values of Collocott and Collins below 40 K,
+    # Cv/Cp-1 at their points, and the Debye temperatures.
+    plt = plots.plt()
+    T, cp = pitzer()
+    Tl, cpl = collocott()
+    Tc = np.linspace( 2, 310, 160 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( labels ),
+                               strict = True ):
+        cv = compare.cv_file( f, Tc )
+        axs[0].plot( Tc, cv, label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Tc, compare.debye_from_cv( Tc, cv ), **st )
+    meas = compare.measured( 'Pitzer, Smith and Latimer 1938' )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = f'Cp, {meas}' )
+    axs[0].plot( Tl, cpl, 'ks', ms = 3, mfc = 'none', label = 'Cp, '
+                 + compare.measured( 'Collocott and Collins 1983 (smoothed)' ) )
+    axs[2].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3 )
+    axs[2].plot( Tl, compare.debye_from_cv( Tl, cpl ), 'ks', ms = 3,
+                 mfc = 'none' )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylim( -20, 40 )
+    axs[2].set_ylabel( 'Debye temperature [K]' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 0, 310 )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'pitzer.svg' )
+    low = T < 40
+    print( 'Pitzer et al. / Collocott and Collins (Table 1, interpolated) - 1:'
+           + ' '.join( f' {t:g}K {100 * ( c / collocott_at( t ) - 1 ):+.0f}%'
+                       for t, c in zip( T[low], cp[low], strict = True ) ) )
+    print( 'Debye temperatures of the points of Pitzer et al.: ' + ' '.join(
+        f'{t:g}K {x:.0f}' for t, x in zip( T, compare.debye_from_cv( T, cp ),
+                                           strict = True ) if t < 60 ) )
+    s0, se = pitzer_entropy()
+    sp = compare.entropy_of_cp( T, cp )
+    s15 = compare.entropy_of_cp( Tl, cpl )( 15.0 )
+    TJ, cJ, SJ = compare.janaf( 'Ba-019', tmin = 100, tmax = 300 )
+    Ts, cs = pitzer( 'pitzer1938_table4.csv' )
+    t5 = { x['contribution'] : CAL * float( x['S_cal_per_K_mol'] )
+           for x in rows( 'pitzer1938_table5.csv' ) }
+    s_lo = t5['0-15 K (Debye extrapolation)']
+    print( f'Pitzer et al.: S(298.1K) {3 * s0:.2f}({3 * se:.2f}) J/(K mol'
+           f' BaF2); from their points (pchip in ln T) S(298.1)-S(15)'
+           f' {3 * ( sp( 298.1 ) - sp( 15.0 ) ):.2f} (Table V'
+           f' {t5["15-298.1 K (graphical)"]:.2f}); with S(15K) of Collocott'
+           f' and Collins ({3 * s15:.4f}) in place of their {s_lo:.4f}:'
+           f' {3 * s0 - s_lo + 3 * s15:.2f}' )
+    for t in ( 100, 200 ):
+        i = list( TJ ).index( t )
+        j = list( Ts ).index( t )
+        print( f'  NIST-JANAF / Pitzer (Table IV) - 1 at {t}K: Cp'
+               f' {cJ[i] / ( 3 * cs[j] ) - 1:+.2%}' )
+    i = list( TJ ).index( 298.15 )
+    print( f'  NIST-JANAF S(298.15) {SJ[i]:.2f}, / Pitzer - 1'
+           f' {SJ[i] / ( 3 * s0 ) - 1:+.2%}' )
+    for lbl, d in pitzer_numbers().items():
+        print( f'{lbl}: mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                pitzer_ranges, d['ranges'], strict = True ) )
+               + f', S(298.15) / Pitzer - 1 {100 * d["s298"]:+.1f}%' )
+        print( '  points: ' + ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, d['rows'],
+                                                       strict = True )
+            if t < 70 ) )
 
 def measured_msd():
     # (label, T, {element: msd}) of the diffraction studies.
@@ -165,9 +405,11 @@ def plot_msd():
         ax.plot( ts, bs[e] / ( 8 * np.pi**2 ), 'ko', ms = 4, mfc = 'none',
                  label = compare.measured( 'Srinivasan 1982, X-ray powder' )
                  if last else None )
-        ax.plot( tc, bc[e] / ( 8 * np.pi**2 ), 'ks', ms = 4, label =
-                 compare.measured( 'Cooper 1968, neutron single crystal' )
-                 if last else None )
+        ax.errorbar( tc, bc[e] / ( 8 * np.pi**2 ),
+                     cooper( err = True )[1][e] / ( 8 * np.pi**2 ),
+                     fmt = 'ks', ms = 4, label =
+                     compare.measured( 'Cooper 1968, neutron single crystal' )
+                     if last else None )
         ax.errorbar( [ 293 ], [ b[e][0] ], [ b[e][1] ], fmt = 'kd', ms = 5,
                      mfc = 'none', label = compare.measured(
                          'Butt 1993, recommended at 293K' ) if last
@@ -261,12 +503,22 @@ def plot_dispersion():
         print( '  sound velocities / Gerlich - 1: ' + ', '.join(
             f'{dd} {br} {100 * u:+.1f}%' for ( dd, br, *_ ), u in
             zip( sound_waves, sound_ratios( key ), strict = True ) ) )
+        print( '  sound velocities / Gerlich at 0K - 1: ' + ', '.join(
+            f'{dd} {br} {100 * u:+.1f}%' for ( dd, br, *_ ), u in
+            zip( sound_waves, sound_ratios( key, elastic0() ),
+                 strict = True ) ) )
         if 'max_second_difference' in branches( key )[directions[0]]:
             print( '  largest second difference of the branches ' + ', '.join(
                 f'{d} {branches( key )[d]["max_second_difference"]} THz'
                 for d in directions ) )
     for d, br, _, combo, div in sound_waves:
-        print( f'{d} {br}: Gerlich (RT) {velocity( combo, div ):.0f} m/s' )
+        print( f'{d} {br}: Gerlich (RT) {velocity( combo, div ):.0f} m/s,'
+               f' at 0K {velocity( combo, div, elastic0() ):.0f} m/s' )
+    g0 = gerlich()[1]
+    print( 'Debye temperature of the elastic constants of Gerlich (density of'
+           f' the cell): at 0K {debye_elastic( elastic0() ):.1f} K (Gerlich'
+           f' {g0["Debye temperature at 0 K from the elastic constants"]:g} K),'
+           f' at room temperature {debye_elastic( elastic() ):.1f} K' )
     g = results( 'phonondb' )['gamma']
     print( 'phonondb at Gamma (meV): ' + ', '.join(
         f'{k} {THz_meV * v:.2f}' for k, v in g['modes'] if v > 0 )
@@ -426,9 +678,46 @@ def export_thermo():
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
 
+collocott_ref = ref( [ 'S.J.Collocott', 'J.G.Collins' ], 'Low-temperature'
+                     ' heat capacity of alkaline-earth fluorides: SrF2, BaF2',
+                     'Journal of Physics C: Solid State Physics 16 (1983)'
+                     ' 6179-6184', 1983, '10.1088/0022-3719/16/32/010' )
+
+pitzer_ref = ref( [ 'K.S.Pitzer', 'W.V.Smith', 'W.M.Latimer' ], 'The heat'
+                  ' capacity and entropy of barium fluoride, cesium'
+                  ' perchlorate and lead phosphate', 'Journal of the American'
+                  ' Chemical Society 60 (1938) 1826-1828', 1938,
+                  '10.1021/ja01275a032' )
+
+def export_lowtemp():
+    T, cp = pitzer()
+    compare.export_literature(
+        'pitzer1938_baf2', pitzer_ref,
+        'Heat capacity Cp of BaF2 per mol of BaF2, all 60 points measured by'
+        f' calorimetry from {T[0]:g} to {T[-1]:g} K (Table I of the'
+        ' publication), in defined calories of 4.1833 international joules'
+        ' (the unit of 4.1840 J), converted with 4.1840 J. Sample: 242.88 g'
+        ' of crystalline powder made from the melt, Ba 99.7(5)% of'
+        ' theoretical. No uncertainty of Cp is printed.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : ( 3 * cp ).round( 4 ).tolist() } ] )
+    T, cp = collocott()
+    compare.export_literature(
+        'collocott1983_baf2', collocott_ref,
+        'Heat capacity Cp of BaF2 per mol of BaF2, smoothed values at rounded'
+        ' temperatures from 2 to 40 K (Table 1 of the publication), from a'
+        ' seven-term polynomial fitted to measurements from 1.7 to 40 K'
+        ' (adiabatic heat pulse calorimetry of optical quality single'
+        ' crystals, rms deviation 1.27% from the polynomial, overall'
+        ' inaccuracy less than 0.5%). The measured points are only shown in'
+        ' figures, up to 20 K.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : ( 3 * cp ).round( 6 ).tolist() } ] )
+
 def export_msd():
     ts, bs = srinivasan()
     tc, bc = cooper()
+    _, ec = cooper( err = True )
     b = butt()
     for el in elements:
         name = { 'Ba' : 'Ba++', 'F' : 'F-' }[el]
@@ -443,12 +732,14 @@ def export_msd():
         compare.export_literature(
             f'cooper1968_baf2_{el.lower()}', cooper_ref,
             f'Debye-Waller factor B of {name} in BaF2 from neutron diffraction'
-            ' on a single crystal at 293 to 879 K (harmonic part of the'
-            ' temperature factor), as listed in Table 1 of R. Srinivasan and'
-            ' K. S. Girirajan, Pramana 19 (1982) 203,'
-            ' doi:10.1007/BF02875462.', 'debye_waller_b',
-            [ { 'temperatures_K' : tc.tolist(),
-                'b_AA2' : bc[el].tolist() } ] )
+            ' on a single crystal at 20 to 596 C (293 to 869 K), refined with'
+            ' anharmonic temperature factors and corrected for thermal'
+            ' diffuse scattering (B = 8 pi^2 kB T / alpha, the harmonic part),'
+            ' with the estimated standard deviations, Table 8 of the'
+            ' publication.', 'debye_waller_b',
+            [ { 'temperatures_K' : tc.round( 2 ).tolist(),
+                'b_AA2' : bc[el].tolist(),
+                'b_err_AA2' : ec[el].tolist() } ] )
         compare.export_literature(
             f'butt1993_baf2_{el.lower()}', butt_ref,
             f'Recommended temperature factor B of {el} in BaF2 at room'
@@ -549,7 +840,8 @@ def export_dispersion():
 
 validation = """\
 # Validation of BaF2_sg225_BariumFluoride.ncmat against the heat capacity
-# and entropy of NIST-JANAF, the displacements of Ba and F from
+# and entropy of NIST-JANAF, the heat capacity measured below 40 K, the
+# displacements of Ba and F from
 # diffraction, the phonon branches measured by inelastic neutron
 # scattering, the sound velocities of the elastic constants and the total
 # cross sections measured by Koester et al.
@@ -576,6 +868,29 @@ xmax = 1200
 
 [[plot.data]]
 literature = "janaf_ba019_baf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "pitzer1938_baf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 40 K"
+cfg = [""]
+comment = "{c_lt}"
+xmin = 2
+xmax = 40
+
+[[plot.data]]
+literature = "collocott1983_baf2"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "pitzer1938_baf2"
 divide_by = 3
 gamma = [0, 0]
 
@@ -721,11 +1036,28 @@ def comments():
     b = butt()
     _, bs = srinivasan()
     tc, bc = cooper()
+    _, ec = cooper( err = True )
     _, sk, ek = koester()
     rms = { k : float( np.sqrt( np.mean( [ x[3]**2 for x in
                                            branch_deviations( k ) ] ) ) )
             for k in keys }
     ds = { k : sound_ratios( k ) for k in keys }
+    lt = lowtemp_numbers()
+    Tl, cpl = collocott()
+    s15 = 3 * compare.entropy_of_cp( Tl, cpl )( 15.0 )
+    th = collocott_debye()
+    dk = dandekar()
+    pn = pitzer_numbers()
+    s0, se = pitzer_entropy()
+    T14, _ = pitzer()
+    d0 = { k : sound_ratios( k, elastic0() ) for k in keys }
+
+    def prng( lbl ):
+        return ( f'{pc( pn[lbl]["ranges"][1], 1 )} and'
+                 f' {pc( pn[lbl]["ranges"][2], 1 )}' )
+
+    def lrng( lbl ):
+        return ', '.join( pc( x, 1 ) for x in lt[lbl]['ranges'] )
 
     def rng( x, digits = 0 ):
         return f'{pc( min( x ), digits )} to {pc( max( x ), digits )}'
@@ -762,7 +1094,13 @@ def comments():
         ' the longitudinal optical branch too low near the zone centre.' )
     c_cp = (
         'Heat capacity of NIST-JANAF, below 298 K from the calorimetry of'
-        ' Pitzer, Smith and Latimer (1938), which starts at 14 K.'
+        f' Pitzer, Smith and Latimer (1938), whose {len( T14 )} points from'
+        f' {T14[0]:g} to {T14[-1]:g} K are also shown (no uncertainty'
+        ' printed). On average from 20 to 40 and from 40 to 100 K the'
+        f' harmonic Cv of BaF2_sg225_BariumFluoride.ncmat is {prng( NEW )}'
+        f' from their Cp, that of NCrystal 4.4.6 {prng( OLD )}, of the'
+        f' Materials Project {prng( MP )} and of the shell model'
+        f' {prng( SM )}: all are too soft below 40 K.'
         ' BaF2_sg225_BariumFluoride.ncmat is'
         f' {pc( p["cv"][100.0], 1 )} from it at 100 K,'
         f' {pc( p["cv"][200.0], 1 )} at 200 K and'
@@ -780,24 +1118,59 @@ def comments():
         f' {pc( p["s"][298.15], 1 )} at 298 K, the curves of the Materials'
         f' Project {pc( q["s"][100.0], 1 )} and {pc( q["s"][298.15], 1 )},'
         f' those of the shell model {pc( w["s"][100.0], 1 )} and'
-        f' {pc( w["s"][298.15], 1 )}. At 15 K NIST-JANAF gives 0.09'
-        ' cal/(K mol), one digit, from which BaF2_sg225_BariumFluoride.ncmat'
-        f' is {pc( p["s15"], 1 )}. At high temperatures the measured entropy'
-        ' also holds thermal expansion and anharmonicity, which the harmonic'
-        ' curves lack.' )
+        f' {pc( w["s"][298.15], 1 )}. Pitzer, Smith and Latimer (1938) give'
+        f' {3 * s0:.2f}({3 * se:.2f}) J/(K mol) at 298.1 K, from which'
+        f' BaF2_sg225_BariumFluoride.ncmat is {pc( pn[NEW]["s298"], 1 )}.'
+        ' At 15 K NIST-JANAF gives 0.09 cal/(K mol), one digit, the Debye'
+        ' extrapolation of Pitzer, Smith and Latimer below 15 K,'
+        f' {100 * ( 0.37656 / s15 - 1 ):.0f}% above the entropy'
+        ' of the heat capacity measured by Collocott and Collins (1983) from'
+        ' 1.7 K, from which BaF2_sg225_BariumFluoride.ncmat is'
+        f' {pc( lt[NEW]["s"][15], 1 )}. At high temperatures the measured'
+        ' entropy also holds thermal expansion and anharmonicity, which the'
+        ' harmonic curves lack.' )
+
+    c_lt = (
+        'Collocott and Collins 1983 (adiabatic heat pulse calorimetry of'
+        ' single crystals from 1.7 to 40 K, smoothed values of their Table 1,'
+        ' overall inaccuracy below 0.5%). Their Debye temperature at 0 K is'
+        f' {th["calorimetric"][0]:.1f}({th["calorimetric"][1]:.1f}) K, and'
+        ' Dandekar et al. 1982 (3 to 25 K) found'
+        f' {dk["Theta_D(0) from C/T^3"]:.0f} K. The curves of'
+        ' BaF2_sg225_BariumFluoride.ncmat, as NCrystal extends them below'
+        f' their first point (as E^2), give {lt[NEW]["theta0"]:.0f} K, those'
+        f' of NCrystal 4.4.6 {lt[OLD]["theta0"]:.0f} K, of the Materials'
+        f' Project {lt[MP]["theta0"]:.0f} K and of the shell model'
+        f' {lt[SM]["theta0"]:.0f} K. On average from 2 to 5, 5 to 10, 10 to 20'
+        ' and 20 to 25 K the harmonic Cv of BaF2_sg225_BariumFluoride.ncmat'
+        f' is {lrng( NEW )} from Cp, that of NCrystal 4.4.6 {lrng( OLD )}, of'
+        f' the Materials Project {lrng( MP )} and of the shell model'
+        f' {lrng( SM )}. Cp - Cv is negligible here, so a Cv above Cp means'
+        ' too many low energy modes, and a Cv below Cp too few. Beyond 25 K'
+        ' the smoothed values are not smooth (their Debye temperature rises'
+        ' from 270 K at 25 K to 295 K at 35 K and falls back to 287 K at 40'
+        ' K), and all curves swing from +14 to +20% at 30 K to -6 to -8% at 40'
+        ' K: the rows from 30 to 40 K test none of them. The points of'
+        ' Pitzer, Smith and Latimer 1938 (shown) have a smoothly rising'
+        ' Debye temperature there and are 6 to 12% above the smoothed values'
+        ' from 27.7 to 34.7 K, and 30% above them at 13.79 K, their lowest'
+        ' point. The elastic constants of Gerlich (1964) extrapolated to 0 K'
+        f' give a Debye temperature of {debye_elastic( elastic0() ):.0f} K.'
+        )
 
     def c_msd( el ):
         i = len( tc ) - 1
         return (
             'X-ray powder diffraction at 78 to 298 K (Srinivasan and'
             f' Girirajan 1982, B = {bs[el][0]:.2f} to {bs[el][-1]:.2f} Aa^2)'
-            ' and neutron diffraction on a single crystal at 293 to 879 K'
-            f' (Cooper, Rouse and Willis 1968, B = {bc[el][0]:.2f} to'
-            f' {bc[el][i]:.2f}'
+            ' and neutron diffraction on a single crystal at 20 to 596 C'
+            f' (Cooper, Rouse and Willis 1968, B = {bc[el][0]:.3f}'
+            f'({1e3 * ec[el][0]:.0f}) to {bc[el][i]:.3f}({1e3 * ec[el][i]:.0f})'
             ' Aa^2). BaF2_sg225_BariumFluoride.ncmat is'
             f' {rng( p["sri"][el], 1 )} from the X-ray values and'
             f' {pc( p["coo"][el][0], 1 )} from the neutron value at 293 K,'
-            f' {pc( p["coo"][el][i], 1 )} at 879 K, where thermal expansion'
+            f' {pc( p["coo"][el][i], 1 )} at {tc[i]:.0f} K, where thermal'
+            ' expansion'
             ' and anharmonicity add to the measured displacements. At 293 K it'
             f' is {pc( p["msd293"][el] / b[el][0] - 1, 1 )} from the'
             ' recommended'
@@ -822,7 +1195,12 @@ def comments():
         ' meV. The sound velocities of phonondb are'
         f' {rng( ds["phonondb"], 1 )} from those of the elastic constants,'
         f' those of the Materials Project {rng( ds["mp"], 1 )} and those of'
-        f' the shell model {rng( ds["shellmodel"], 1 )}.' )
+        f' the shell model {rng( ds["shellmodel"], 1 )}. Against the'
+        ' constants Gerlich extrapolated to 0 K (c11 and c12 10 and 12%'
+        ' higher, c44 the same), the right comparison for calculations'
+        ' without thermal motion of the lattice, they are'
+        f' {rng( d0["phonondb"], 1 )}, {rng( d0["mp"], 1 )} and'
+        f' {rng( d0["shellmodel"], 1 )}.' )
     xs = list( p['xs'] )
     c_xs = (
         'Total cross sections of BaF2 single crystals measured by Koester,'
@@ -846,7 +1224,7 @@ def comments():
                  f' difference along a branch is {dmax:.3f} THz, and the'
                  ' curves were checked by eye.' )
     return { 'reason_mp' : reason_mp, 'reason_sm' : reason_sm,
-             'c_cp' : c_cp, 'c_s' : c_s, 'c_ba' : c_msd( 'Ba' ),
+             'c_cp' : c_cp, 'c_s' : c_s, 'c_lt' : c_lt, 'c_ba' : c_msd( 'Ba' ),
              'c_f' : c_msd( 'F' ), 'c_disp' : c_disp, 'c_xs' : c_xs,
              'line_reason' : line_reason( 'phonondb', ' (phonopy)' ),
              'line_reason_mp' : line_reason( 'mp', ' (phonopy)' ),
@@ -859,6 +1237,7 @@ def datalib():
     compare.export_datafile( fn_mp )
     compare.export_datafile( fn_sm )
     export_thermo()
+    export_lowtemp()
     export_msd()
     export_xs()
     export_dispersion()
@@ -867,6 +1246,8 @@ def main():
     structures()
     plot_vdos()
     plot_thermo()
+    plot_lowtemp()
+    plot_pitzer()
     plot_msd()
     plot_dispersion()
     plot_xs()

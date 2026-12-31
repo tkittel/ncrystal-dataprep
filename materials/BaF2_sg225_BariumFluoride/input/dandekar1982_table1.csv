@@ -1,0 +1,19 @@
+# D. P. Dandekar, J. Fontanella, C. H. Huoh and J. C. Ho, Phys. Rev. B 26
+# (1982) 2264, Table I (p. 2265): calorimetric parameters of pure BaF2
+# (Harshaw Chemical Co.) and BaF2 with 0.1 at.% Dy (Optovac), about 30 g
+# each, measured from 3 to 25 K by adiabatic heat pulse calorimetry with
+# germanium thermometry: Debye temperature at 0 K, and the limiting values
+# at 20 and 6 K of the Einstein temperature, the Einstein frequency (cm^-1,
+# and in 1e12 cps as printed in brackets) and the fraction n of the modes
+# in an Einstein term added to the Debye term. No uncertainties printed.
+# The heat capacities are only shown in figures.
+parameter,T_K_of_fit,BaF2,BaF2_Dy,unit
+Theta_D(0),,286,288,K
+Theta_E,20,85.6,79.6,K
+Theta_E,6,66.3,48.8,K
+nu_E,20,59.4,55.3,cm^-1
+nu_E,20,1.78,1.66,1e12 cps
+nu_E,6,46.0,34.0,cm^-1
+nu_E,6,1.38,1.02,1e12 cps
+n,20,0.030,0.029,
+n,6,0.008,0.002,

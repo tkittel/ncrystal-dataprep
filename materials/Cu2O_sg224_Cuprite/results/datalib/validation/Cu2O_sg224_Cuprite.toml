@@ -1,7 +1,7 @@
 summary = """
-Cuprite (Cu2O, cubic), stable from 0 to the melting point at 1517K. The structure is the synchrotron X-ray refinement of Kirfel and Eichhorn (1990), a=4.2685Aa at room temperature. The VDOS curves and the shape of the displacements of Cu were calculated with Phonopy from the force constants of the Materials Project (mp-361). The phonon energies below 20meV are scaled up by 15%, tapering to no change at 40meV, so that the curves match the NIST-JANAF entropy at 298.15K.
+Cuprite (Cu2O, cubic), stable up to the melting point at 1517K. The structure is the synchrotron X-ray refinement of Kirfel and Eichhorn (1990), a=4.2685Aa. The VDOS curves and the shape of the displacements of Cu were calculated with Phonopy from the force constants of the Materials Project (mp-361). The phonon energies below 20meV are scaled up by 15%, tapering to no change at 40meV, so that the curves match the NIST-JANAF entropy at 298.15K.
 
-The unscaled calculation has too soft transverse acoustic modes, with an elastic constant C44 of 2.7GPa against 10.9GPa measured. With the scaling the entropy implies phonon energies within 1.2% of those of the curves from 100 to 500K, and the mean squared displacements at room temperature are 19% (Cu) and 16% (O) above the X-ray values, against 57% and 51% unscaled. The displacements of Cu are smallest along the O-Cu-O axis, as measured. No measured total cross sections are among the data used.
+The unscaled calculation has too soft transverse acoustic modes (C44 of 2.7GPa against 11 to 14GPa measured), and a heat capacity about 35% above that measured by Hu and Johnston (1951) from 15 to 30K. With the scaling it is within 5% of it from 15 to 100K, the entropy implies phonon energies within 1.2% of those of the curves from 100 to 500K, and the mean squared displacements at room temperature are 19% (Cu) and 16% (O) above the X-ray values, against 57% and 51% unscaled. Cu moves least along the O-Cu-O axis, as measured.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,12 +19,17 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.8%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. No heat capacities of Cu2O below 100 K are among the data used."
-xmin = 5
+comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.8%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15 to 300 K (59 points, not used in the scaling). On average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -3.6%, +4.5%, +2.3%, -0.6% from their Cp, that of the unscaled curves +33.7%, +36.7%, +22.0%, +8.3% and that of NCrystal 4.4.6 +38.3%, +38.5%, +22.8%, +8.6%. Cp - Cv is small below 100 K (it goes as the square of the expansion coefficient, whatever its sign), so the unscaled and old curves have far too many low energy modes, while the scaled ones are within 5% (from 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is 1.6% above NIST-JANAF, against which the curves were scaled."
+xmin = 10
 xmax = 298.15
 
 [[plot.data]]
 literature = "janaf_cu019_cu2o"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "hu1951_cu2o"
 divide_by = 3
 gamma = [0, 0]
 

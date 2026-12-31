@@ -3,4 +3,6 @@ slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
 changelog = """SrF2_sg225_StrontiumFluoride.ncmat: header updated (melting \
 point 1750K, was 1460K, note on the superionic transition, source of the \
-lattice parameter, phonondb entry named SrF2, was CaO). Data unchanged."""
+lattice parameter, phonondb entry named SrF2, was CaO, note that the VDOS \
+curves are too soft below 40K against the heat capacity measured by \
+Collocott and Collins 1983). Data unchanged."""

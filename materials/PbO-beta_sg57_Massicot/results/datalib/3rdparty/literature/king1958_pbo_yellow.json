@@ -1,0 +1,19 @@
+{
+ "id": "king1958_pbo_yellow",
+ "reference": {
+  "authors": ["E.G.King"],
+  "title": "Low temperature heat capacities and entropies at 298.15 K of lead sesquioxide and red and yellow lead monoxide",
+  "publication": "Journal of the American Chemical Society 80 (1958) 2400-2401",
+  "year": 1958,
+  "doi": "10.1021/ja01543a014"
+ },
+ "origin": "Heat capacity Cp of yellow PbO (massicot, beta-PbO) per mol of PbO, all 29 points measured by adiabatic calorimetry from 54.13 to 296.11 K (Table I of the publication, in defined calories of 4.1840 J, converted). Sample of 487.04 g made from lead carbonate, quenched from 725 C. No uncertainty of Cp is printed.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [54.13, 58.39, 62.59, 66.82, 71.12, 75.57, 81.03, 85.21, 94.91, 105.01, 114.74, 124.8, 135.95, 145.71, 155.95, 165.87, 176.28, 185.83, 196.21, 206.23, 216.48, 226.22, 236.04, 245.94, 256.39, 266.26, 276.22, 286.42, 296.11],
+   "cp_J_per_K_mol": [18.213, 19.2046, 20.1083, 21.0915, 22.0078, 22.8948, 23.9911, 24.786, 26.6228, 28.4219, 30.0579, 31.6645, 33.2963, 34.6937, 35.9782, 37.1037, 38.1497, 39.066, 39.9446, 40.7814, 41.4844, 42.1747, 42.8442, 43.3881, 43.932, 44.3922, 44.8525, 45.2709, 45.773]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "collocott1983_srf2",
+ "reference": {
+  "authors": ["S.J.Collocott", "J.G.Collins"],
+  "title": "Low-temperature heat capacity of alkaline-earth fluorides: SrF2, BaF2",
+  "publication": "Journal of Physics C: Solid State Physics 16 (1983) 6179-6184",
+  "year": 1983,
+  "doi": "10.1088/0022-3719/16/32/010"
+ },
+ "origin": "Heat capacity Cp of SrF2 per mol of SrF2, smoothed values at rounded temperatures from 2 to 40 K (Table 1 of the publication), from a seven-term polynomial fitted to measurements from 1.7 to 40 K (adiabatic heat pulse calorimetry of optical quality single crystals, rms deviation 0.53% from the polynomial, overall inaccuracy less than 0.5%). The measured points are only shown in figures.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 25.0, 30.0, 35.0, 40.0],
+   "cp_J_per_K_mol": [0.00084, 0.00283, 0.00672, 0.0132, 0.0228, 0.0364, 0.055, 0.079, 0.109, 0.195, 0.321, 0.499, 0.736, 1.04, 2.07, 3.49, 5.19, 7.64]
+  }
+ ]
+}

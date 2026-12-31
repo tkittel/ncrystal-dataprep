@@ -1,5 +1,10 @@
 stdlib = [ "Cu2O_sg224_Cuprite.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
-changelog = """Cu2O_sg224_Cuprite.ncmat: VDOS curves from Materials Project phonons with the energies below 20meV scaled up by 15% to match the measured entropy, instead of curves whose mean squared displacements were 1.8 times the measured ones, anisotropic displacements (uij) of Cu added, header updated."""
-nctest_reason = "new VDOS curves and uij for release 5.0.0"
+changelog = """Cu2O_sg224_Cuprite.ncmat: anisotropic displacements (uij) of \
+Cu added, header updated (phase range up to the melting point at 1517K, \
+note that the VDOS curves are too soft: mean squared displacements 1.8 \
+times the measured ones, heat capacity 38% above that measured from 14 to \
+20K). Proposed for the maintainer: VDOS curves from Materials Project \
+phonons with the energies below 20meV scaled up by 15%."""
+nctest_reason = "uij of Cu added for release 5.0.0"

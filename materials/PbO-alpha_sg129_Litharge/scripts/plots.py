@@ -23,12 +23,13 @@
 
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Pb-O distances, VDOS curves (of the file and of phonondb),
-# heat capacity and entropy against NIST-JANAF, msd against the measured
+# heat capacity and entropy against NIST-JANAF, heat capacity from 53 to
+# 296 K against King (1958), msd against the measured
 # displacements, and total cross sections of the files of NCrystal 4.4.6,
 # results/ and output/. Also a check of the uij orientation with
 # independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the data of NIST-JANAF and Boher et al. 1985, and the
-# phonondb variant.
+# validation plots, the data of NIST-JANAF, King and Boher et al. 1985,
+# and the phonondb variant.
 
 import json
 
@@ -44,18 +45,46 @@ janaf_table = 'O-005'
 ttrans = 762
 elements = ( 'Pb', 'O' )
 hall = 409 # P4/nmm, origin choice 2 (129:2), as the file
-cifs = ( ( 'COD 9012701 (Boher 1985, X-ray)', 'cod_9012701.cif' ),
+cifs = ( ( 'COD 9012701 (Boher 1985, X-ray powder)', 'cod_9012701.cif' ),
          ( 'COD 9012700 (Boher 1985, X-ray, cryostat)', 'cod_9012700.cif' ),
          ( 'COD 9012697 (Boher 1985, neutron, Cmma)', 'cod_9012697.cif' ),
          ( 'COD 2310434 (Leciejewicz 1961, neutron)', 'cod_2310434.cif' ),
          ( 'mp-19921 (relaxed)', 'mp-19921.cif' ) )
 ref_index = 3
 bonds = ( ( 'Pb', 'O', 4 ), )
-# Uiso or Ueq (Aa^2) of the CIF files:
-measured = ( ( 'Boher 1985, X-ray (Uiso)', 295,
-               { 'Pb' : 0.0152, 'O' : 0.01013 } ),
-             ( 'Boher 1985, neutron (Ueq)', 300,
-               { 'Pb' : 0.0185, 'O' : 0.0236 } ) )
+# Ueq (Aa^2) of the neutron refinement (COD 9012697). The Uiso of the X-ray
+# refinements (COD 9012700 and 9012701) are not measured: Boher et al. fixed
+# them (p. 345).
+measured = ( ( 'Boher 1985, neutron (Ueq)', 300,
+               { 'Pb' : 0.0185, 'O' : 0.0236 } ), )
+# Calorie of King (1958) in J, molar mass of PbO used there (g/mol), and the
+# temperature ranges (K) of the comparisons with his measured Cp.
+CAL = 4.1840
+king_ranges = ( ( 50, 75 ), ( 75, 100 ), ( 100, 150 ), ( 150, 200 ),
+                ( 200, 300 ) )
+
+def king_rows( f ):
+    # Rows (dicts) of a CSV file of King (1958) in input/.
+    import csv
+    return list( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' ) / f ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+
+def king():
+    # T (K) and Cp (J/(K mol atoms)) measured by King (1958, Table I), per
+    # mol of PbO divided by 2.
+    r = king_rows( 'king1958_table1_red.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ CAL * float( x['Cp_cal_per_K_mol'] ) for x in r ] )
+             / 2 )
+
+def king_entropy():
+    # Entropies of King (1958, Table II) in J/(K mol atoms): {quantity:
+    # (value, uncertainty or None)}.
+    return { x['quantity'] : ( CAL * float( x['value'] ) / 2,
+                               CAL * float( x['err'] ) / 2 if x['err']
+                               else None )
+             for x in king_rows( 'king1958_table2_red.csv' ) }
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
@@ -281,6 +310,65 @@ def plot_thermo():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 700 ) ) )
 
+def king_numbers():
+    # Against King (1958), per data file of dyn(): Cv/Cp-1 at his measured
+    # points, its mean over each of king_ranges (lo <= T < hi), S(298.15) -
+    # S(51) and S(298.15) (J/(K mol atoms)), and the Debye temperature at 0
+    # K (as NCrystal extends the curves, E^2 below their grid, from Cv/T^3
+    # at 1 K).
+    T, cp = king()
+    masks = compare.in_ranges( T, king_ranges )
+    out = {}
+    for lbl, f in dyn():
+        d = compare.cv_file( f, T ) / cp - 1
+        s51, s298 = compare.entropy_file( f, [ 51.0, 298.15 ] )
+        out[lbl] = { 'rows' : d,
+                     'ranges' : [ float( d[k].mean() ) for k in masks ],
+                     'ds' : float( s298 - s51 ), 's298' : float( s298 ),
+                     'theta0' : float( compare.debye_from_t3(
+                         compare.cv_file( f, [ 1.0 ] )[0] ) ) }
+    return out
+
+def plot_king( plt ):
+    # Cv of the curves against the Cp measured by King (1958), and Cv/Cp-1
+    # at his points.
+    T, cp = king()
+    Tc = np.linspace( 5, 310, 120 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( labels ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+    axs[0].plot( T, cp, 'ko', ms = 3, label = 'Cp, ' + compare.measured(
+        'King 1958' ) )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 310 )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'king.svg' )
+    se = king_entropy()
+    print( f'King: S(298.15)-S(51) {se["S298.15 - S51 (meas.)"][0]:.3f},'
+           f' S(298.15) {se["S298.15"][0]:.3f}({se["S298.15"][1]:.3f})'
+           ' J/(K mol atoms)' )
+    for lbl, d in king_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo}-{hi}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                king_ranges, d['ranges'], strict = True ) )
+               + f', S(298.15)-S(51) {d["ds"]:.3f}'
+               f' ({d["ds"] / se["S298.15 - S51 (meas.)"][0] - 1:+.1%}),'
+               f' S(298.15) {d["s298"]:.3f}'
+               f' ({d["s298"] / se["S298.15"][0] - 1:+.1%})' )
+        print( '  points: ' + ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, d['rows'],
+                                                       strict = True ) ) )
+
 def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
@@ -339,6 +427,12 @@ def thermo_numbers():
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    kn = king_numbers()
+    ke = king_entropy()
+    S298j = float( compare.janaf( janaf_table, tmin = 298.15,
+                                  tmax = 298.15 )[2][0] ) / 2
+    def kr( lbl ):
+        return ', '.join( spct( x ) for x in kn[lbl]['ranges'][:3] )
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 700 ) }
     # Cp exceeds the harmonic Cv of both data files by more than they
     # differ from t0 on: the heat capacity plot ends there, but not below
@@ -348,7 +442,7 @@ def validation():
     xmax = max( t0, 300 )
     f, fpd = ( f for _, f in files()[1:] )
     h = boher_neutron()
-    tm = measured[1][1]
+    tm = measured[0][1]
     m, mpd = msd_at( f, tm ), msd_at( fpd, tm )
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
     reason = (
@@ -373,26 +467,43 @@ def validation():
         f' {spct( cpd[at[298.15]] )}. From {t0:g} K Cp exceeds the'
         ' harmonic Cv of both by more than they differ (by thermal'
         f' expansion and anharmonicity, {pct( c[at[500]] )} at 500 K), so'
-        f' the plot ends at {xmax:g} K, just above room temperature. No'
-        ' heat capacities of alpha-PbO'
-        ' below 100 K are among the data used.' )
+        f' the plot ends at {xmax:g} K, just above room temperature. King'
+        ' 1958 measured Cp by adiabatic calorimetry from 53 to 296 K (29'
+        ' points). On average from 53 to 75, 75 to 100 and 100 to 150 K the'
+        f' harmonic Cv of {fn} is {kr( OLD )} from his Cp, that of phonondb'
+        f' {kr( NEW )}. Cp - Cv is small below 100 K, so the curves of {fn}'
+        ' have slightly too many low energy modes there, while those of'
+        ' phonondb agree. From 150 K both Cv fall below Cp, as expected from'
+        ' thermal expansion.' )
     s_comment = (
         'NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy'
         f' implies phonon energies {spct( s[at[100]] )},'
         f' {spct( s[at[298.15]] )} and {spct( s[at[700]] )} from those of'
         f' {fn} at 100, 298.15 and 700 K, and {spct( spd[at[100]] )},'
         f' {spct( spd[at[298.15]] )} and {spct( spd[at[700]] )} from those'
-        ' of phonondb.' )
-    xr = measured[0][2]
+        ' of phonondb. King 1958 gives'
+        f' {2 * ke["S298.15"][0]:.1f}({20 * ke["S298.15"][1]:.0f}) J/(K mol'
+        ' PbO) at 298.15 K, of which'
+        f' {2 * ke["S298.15 - S51 (meas.)"][0]:.2f} from his measurements'
+        ' from 51 K and the rest from a Debye plus Einstein function fitted'
+        f' to them. From 51 to 298.15 K the harmonic entropy of {fn} is'
+        f' {spct( kn[OLD]["ds"] / ke["S298.15 - S51 (meas.)"][0] - 1 )} from'
+        ' his, that of phonondb'
+        f' {spct( kn[NEW]["ds"] / ke["S298.15 - S51 (meas.)"][0] - 1 )}, but'
+        ' at 298.15 K they are'
+        f' {spct( kn[OLD]["s298"] / ke["S298.15"][0] - 1 )} and'
+        f' {spct( kn[NEW]["s298"] / ke["S298.15"][0] - 1 )} from his'
+        ' total: the difference lies below 51 K, where his extrapolation is'
+        ' not measured. NIST-JANAF is'
+        f' {spct( S298j / ke["S298.15"][0] - 1 )} from him at 298.15 K.' )
     msd_comment = { el : (
         f'Ueq of {el} from the anisotropic displacements of Boher et al.'
         f' 1985 (neutron diffraction at {tm} K, uncertainties not in the'
         f' CIF): {h[el][1]:.4f} Aa^2. {fn} gives {m[el]:.4f} Aa^2 at'
         f' {tm} K ({rel( m[el], h[el][1] )}), phonondb {mpd[el]:.4f} Aa^2'
-        f' ({rel( mpd[el], h[el][1] )}). Shown on request: Uiso of the X-ray'
-        ' refinement of a single crystal at 295 K in the same work,'
-        f' {xr[el]:.4f} Aa^2'
-        + ( ', less reliable for O next to Pb.' if el == 'O' else '.' ) )
+        f' ({rel( mpd[el], h[el][1] )}). The Uiso of the X-ray powder'
+        ' refinements of the same work are not measurements (they were'
+        ' fixed, p. 345), so they are not shown.' )
         for el in elements }
     def uij_comment( el ):
         u, uf = h[el][0], file_uij( f, el, tm )
@@ -420,11 +531,6 @@ xmax = {ttrans:g}
 [[plot.data]]
 literature = "boher1985_pbo_neutron_{el.lower()}"
 element = "{el}"
-
-[[plot.data]]
-literature = "boher1985_pbo_xray_{el.lower()}"
-element = "{el}"
-extra = true
 
 ''' for el in elements )
     plots_uij = ''.join( f'''\
@@ -464,6 +570,11 @@ literature = "janaf_o005_pbo"
 divide_by = 2
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "king1958_pbo_red"
+divide_by = 2
+gamma = [0, 0]
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
@@ -474,6 +585,11 @@ xmax = {ttrans:g}
 
 [[plot.data]]
 literature = "janaf_o005_pbo_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "king1958_pbo_red_entropy"
 divide_by = 2
 gamma = [0, 0]
 
@@ -518,7 +634,7 @@ def datalib():
                 ' transition structurale ferroelastique', 'Journal of Solid'
                 ' State Chemistry 57 (1985) 343-350', 1985,
                 '10.1016/0022-4596(85)90197-5' )
-    tm = measured[1][1]
+    tm = measured[0][1]
     how = ( f' from the refinement of neutron diffraction at {tm} K, as given'
             ' in COD entry 9012697 (without uncertainties), in Cmma with a'
             ' and b along the diagonals of the tetragonal cell, where U11 ='
@@ -540,15 +656,32 @@ def datalib():
             [ { 'site' : el, 'position' : pos[el], 'component' : k,
                 'temperatures_K' : [ float( tm ) ], 'uij_AA2' : [ x ] }
               for k, x in ( ( 'U11', u[0] ), ( 'U33', u[2] ) ) ] )
-    tx, ux = measured[0][1:]
-    for el in elements:
-        compare.export_literature(
-            f'boher1985_pbo_xray_{el.lower()}', bref, 'Mean squared'
-            f' displacement (Uiso) of {el} in alpha-PbO, from the refinement'
-            f' of X-ray diffraction on a single crystal at {tx} K, as given'
-            ' in COD entry 9012701 (without uncertainties).', 'msd',
-            [ { 'temperatures_K' : [ float( tx ) ],
-                'msd_AA2' : [ ux[el] ] } ] )
+    T, cp = king()
+    kref = ref( [ 'E.G.King' ], 'Low temperature heat capacities and'
+                ' entropies at 298.15 K of lead sesquioxide and red and yellow'
+                ' lead monoxide', 'Journal of the American Chemical Society 80'
+                ' (1958) 2400-2401', 1958, '10.1021/ja01543a014' )
+    compare.export_literature(
+        'king1958_pbo_red', kref,
+        'Heat capacity Cp of red PbO (litharge, alpha-PbO) per mol of PbO,'
+        ' all 29 points measured by adiabatic calorimetry from 53.40 to'
+        ' 296.27 K (Table I of the publication, in defined calories of 4.1840'
+        ' J, converted). Sample of 407.98 g made by heating PbO2 in vacuo,'
+        ' with a small amount of yellow PbO. No uncertainty of Cp is printed.',
+        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
+                             'cp_J_per_K_mol' : ( 2 * cp ).round( 4 )
+                             .tolist() } ] )
+    ke = king_entropy()['S298.15']
+    compare.export_literature(
+        'king1958_pbo_red_entropy', kref,
+        'Entropy of red PbO (litharge, alpha-PbO) per mol of PbO at 298.15'
+        ' K, 15.6(2) cal/(K mol) (Table II of the publication, defined'
+        ' calories of 4.1840 J, converted): 13.11 cal/(K mol) from the'
+        ' measurements from 51 K, 2.48 from a Debye plus Einstein function'
+        ' fitted to them, extrapolated below 51 K.', 'entropy',
+        [ { 'temperatures_K' : [ 298.15 ],
+            's_J_per_K_mol' : [ round( 2 * ke[0], 2 ) ],
+            's_err_J_per_K_mol' : [ round( 2 * ke[1], 2 ) ] } ] )
 
 def main():
     plt = plots.plt()
@@ -558,6 +691,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
+    plot_king( plt )
     plot_msd( plt )
     plot_xs( plt )
     datalib()

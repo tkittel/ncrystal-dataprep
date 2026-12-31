@@ -1,7 +1,7 @@
 summary = """
-Massicot (beta-PbO, orthorhombic), stable from 762K to the melting point at 1159K and metastable below, where it persists. The structure is the neutron powder refinement of Hill (1985). The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-20878): for Pb they match the shape refined by Hill (anisotropy 0.37 against 0.36), for O the refined one is rounder (0.43 against 0.70). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+Massicot (beta-PbO, orthorhombic), stable from 762K to the melting point at 1159K, metastable but persistent below. The structure is the neutron powder refinement of Hill (1985). The anisotropic displacements have the shapes of the phonons of phonondb (mp-20878): for Pb they match the shape refined by Hill (anisotropy 0.37 against 0.36), for O the refined one is rounder (0.43 against 0.70). The VDOS curves were made by K. Ramic with OCLIMAX from phonondb.
 
-Against NIST-JANAF the harmonic heat capacity is within 0.5% of Cp at 100 and 200K, and the entropy implies phonon energies 1.2 to 1.9% above those of the curves from 100 to 300K. The mean squared displacements at 293K are 11% (Pb) and 7% (O) above those of Hill. The later phonondb calculation gives a heat capacity and entropy within 0.5% of these, and displacements 15% and 10% above those of Hill. No measured total cross sections of PbO were found.
+Against NIST-JANAF the harmonic heat capacity is within 0.5% of Cp at 100 and 200K, and the entropy implies phonon energies 1.2 to 1.9% above those of the curves from 100 to 300K. The harmonic heat capacity is 1 to 1.5% above that measured by King (1958) at 54 to 100K. The mean squared displacements at 293K are 11% (Pb) and 7% (O) above those of Hill. The later phonondb calculation gives a heat capacity and entropy within 0.5% of these, and displacements 15% and 10% above those of Hill. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,7 +19,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table O-006 (yellow PbO, an evaluation of calorimetry). The harmonic Cv of PbO-beta_sg57_Massicot.ncmat is +0.5%, -0.3% and -2.4% from Cp at 100, 200 and 298.15 K, that of phonondb +0.2%, -0.4% and -2.5%. The two differ by at most 0.3% there, less than Cp exceeds the harmonic Cv at 298.15 K (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+comment = "NIST-JANAF table O-006 (yellow PbO, an evaluation of calorimetry). The harmonic Cv of PbO-beta_sg57_Massicot.ncmat is +0.5%, -0.3% and -2.4% from Cp at 100, 200 and 298.15 K, that of phonondb +0.2%, -0.4% and -2.5%. The two differ by at most 0.3% there, less than Cp exceeds the harmonic Cv at 298.15 K (by thermal expansion and anharmonicity), so the plot ends at 300 K. King 1958 measured Cp by adiabatic calorimetry from 54 to 296 K (29 points). On average from 54 to 75, 75 to 100 and 100 to 150 K the harmonic Cv of PbO-beta_sg57_Massicot.ncmat is +1.4%, +1.3%, +0.6% from his Cp, that of phonondb +1.0%, +0.9%, +0.3%: both have slightly too many low energy modes, as Cp - Cv is small below 100 K."
 xmin = 5
 xmax = 300
 
@@ -28,16 +28,26 @@ literature = "janaf_o006_pbo"
 divide_by = 2
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "king1958_pbo_yellow"
+divide_by = 2
+gamma = [0, 0]
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table O-006 (yellow PbO, stable above 762 K, metastable below). The entropy implies phonon energies 1.2% above those of PbO-beta_sg57_Massicot.ncmat at 100 K and 1.5% at 298.15 K (phonondb 0.9% and 1.1%), and 7.3% below at 1000 K, as the phonons soften with thermal expansion."
+comment = "NIST-JANAF table O-006 (yellow PbO, stable above 762 K, metastable below). The entropy implies phonon energies 1.2% above those of PbO-beta_sg57_Massicot.ncmat at 100 K and 1.5% at 298.15 K (phonondb 0.9% and 1.1%), and 7.3% below at 1000 K, as the phonons soften with thermal expansion. King 1958 gives 67.4(8) J/(K mol PbO) at 298.15 K, of which 55.77 from his measurements from 51 K and the rest from a Debye plus Einstein function fitted to them. From 51 to 298.15 K the harmonic entropy of PbO-beta_sg57_Massicot.ncmat is -0.1% from his, that of phonondb -0.3%, but at 298.15 K they are +3.1% and +2.8% from his total: the difference lies below 51 K, where his extrapolation is not measured. NIST-JANAF is +2.0% from him at 298.15 K."
 xmin = 5
 xmax = 1100
 
 [[plot.data]]
 literature = "janaf_o006_pbo_entropy"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "king1958_pbo_yellow_entropy"
 divide_by = 2
 gamma = [0, 0]
 

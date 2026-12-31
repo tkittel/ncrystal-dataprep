@@ -22,14 +22,16 @@
 ################################################################################
 
 # Writes results/Cu2O_sg224_Cuprite.ncmat: the structure of Kirfel and
-# Eichhorn (1990, COD 9007497), the VDOS curves of the force constants of
-# the Materials Project with their low energies scaled to the measured
-# entropy at 298.15K, and the shape of the displacements (uij) of Cu from
-# the same (scripts/phonons.py). Also output/ with the VDOS curves of the
-# file in NCrystal 4.4.6, for comparisons only, and
+# Eichhorn (1990, COD 9007497), the VDOS curves of the file in NCrystal
+# 4.4.6 (with a note on their faults) and the shape of the displacements
+# (uij) of Cu from the force constants of the Materials Project
+# (scripts/phonons.py). Also the proposed output/Cu2O_sg224_Cuprite.ncmat,
+# the same with the VDOS curves of the Materials Project, their low
+# energies scaled to the measured entropy at 298.15K, and
 # output/Cu2O_sg224_Cuprite_unscaled.ncmat with the unscaled curves, a
 # candidate shown on the validation page.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -43,6 +45,34 @@ fn_unscaled = fn.replace( '.ncmat', '_unscaled.ncmat' )
 a = 4.2685
 fractions = { 'Cu' : 2 / 3, 'O' : 1 / 3 }
 e1, e2 = 0.020, 0.040 # eV, see phonons.warp()
+# Calorie of Hu and Johnston (1951), who do not state it: the defined
+# calorie of 4.1840 J (4.1833 international J would differ by 0.02%).
+CAL = 4.1840
+
+def rows( f ):
+    # Rows (dicts) of a CSV file of input/ (comments left out).
+    return list( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' ) / f ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+
+def hu():
+    # T (K) and Cp (J/(K mol atoms)) measured by Hu and Johnston (1951,
+    # Table I), per mol of Cu2O divided by 3.
+    r = rows( 'hu1951_table1.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ CAL * float( x['Cp_cal_per_K_mol'] ) for x in r ] )
+             / 3 )
+
+def hu_smoothed():
+    # Table II of Hu and Johnston: T (K), Cp and S (J/(K mol atoms)).
+    r = rows( 'hu1951_table2.csv' )
+    return tuple( np.array( [ float( x[k] ) for x in r ] ) * f
+                  for k, f in ( ( 'T_K', 1 ), ( 'Cp', CAL / 3 ),
+                                ( 'S', CAL / 3 ) ) )
+
+# Ranges (K) of the comparisons with Hu and Johnston (lo <= T < hi).
+hu_ranges = ( ( 14, 20 ), ( 20, 30 ), ( 30, 50 ), ( 50, 100 ),
+              ( 100, 200 ), ( 200, 300 ) )
 
 header = """
 Cuprite (Cu2O, cubic, SG-224 / Pn-3m)
@@ -81,7 +111,10 @@ and the mean squared displacements at 293K are {m1c}Aa^2 (Cu) and
 gives 0.0190Aa^2 and 0.0188Aa^2. The measured elastic constant C44
 (10.9GPa, as quoted in [5]) is also 4 times that of the force constants
 (2.7GPa), so the transverse acoustic modes of the calculation are too
-soft.
+soft. The heat capacity measured from 15 to 300K [6], not used in the
+fit, confirms the scaling: the harmonic heat capacity of the curves is
+{hu1} from it on average from 20 to 50K and {hu2} from 50 to 100K,
+that of the unscaled curves {hu1u} and {hu2u}.
 
 The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -101,7 +134,55 @@ References:
       nature of bonding, and their relation to anomalous thermal expansion
       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
       (2014) 093507, https://doi.org/10.1063/1.4867437
+ [6]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
+      inorganic solids. IX. Heat capacity and thermodynamic properties of
+      cuprous oxide from 14 to 300 K", Journal of the American Chemical
+      Society 73 (1951) 4550, https://doi.org/10.1021/ja01154a017
 """
+
+# The header of results/ (the VDOS curves of NCrystal 4.4.6), from the
+# structure part of the header and the paragraph on the uij of Cu:
+vdos_old = """
+The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
+with OCLIMAX [3] from the Phonopy [1] files of phonondb [2]. They are much
+too soft at low energies: the mean squared displacements at 293K are
+{mc}Aa^2 (Cu) and {mo}Aa^2 (O), while X-ray diffraction [4] gives
+0.0190Aa^2 and 0.0188Aa^2, and their harmonic heat capacity is {hu0} and
+{hu1} above that measured [5] on average from 14 to 20K and from 20 to
+50K. Their entropy at 298.15K is {s298} above the measured one [5].
+
+The shape of the anisotropic displacements (uij) of Cu was calculated with
+Phonopy [1] for 293K from the force constants of the Materials Project
+[6] (VASP and pheasy, with Born charges).
+"""
+
+refs_old = """
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for Cu2O (mp-361) of its version of 2018-04-17. A later version is
+      at:
+    https://mdr.nims.go.jp/datasets/68971256-6919-4e62-96cd-8c806ce3f528
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: The structure reference above.
+ [5]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
+      inorganic solids. IX. Heat capacity and thermodynamic properties of
+      cuprous oxide from 14 to 300 K", Journal of the American Chemical
+      Society 73 (1951) 4550, https://doi.org/10.1021/ja01154a017
+ [6]: Materials Project, phonons of mp-361,
+      https://www.materialsproject.org/materials/mp-361
+"""
+
+def results_header():
+    start = header.index( 'The VDOS curves and the shape' )
+    mid = header.index( 'The site of Cu (-3m)' )
+    end = header.index( 'References:' )
+    return ( header[:start] + vdos_old.lstrip( '\n' ) + '\n'
+             + header[mid:end].rstrip( '\n' ) + '\n' + refs_old )
 
 # The VDOS paragraph of the variant with the unscaled curves (replacing
 # that of the header):
@@ -114,7 +195,9 @@ cell a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
 From 100 to 500K the entropy is up to {sd0} higher than measured [3]. The
 measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
 of the force constants (2.7GPa), so the transverse acoustic modes of the
-calculation are too soft.
+calculation are too soft. The harmonic heat capacity of the curves is
+{hu0} and {hu1} above that measured [6] on average from 14 to 20K and from
+20 to 50K.
 """
 
 def unscaled_header():
@@ -187,6 +270,30 @@ def msd( comp ):
     info = comp.load( 'temp=293K;comp=bragg' ).info
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
+def with_old_curves( comp ):
+    # The VDOS curves of the file in NCrystal 4.4.6.
+    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    for di in old.dyninfos:
+        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
+                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+    return comp
+
+def hu_dev( comp ):
+    # Mean harmonic Cv/Cp - 1 of a composer against the points of Hu and
+    # Johnston in each of hu_ranges.
+    info = comp.load( 'comp=bragg' ).info
+    E_g = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
+                                               di.vdosOrigDensity() ) )
+            for di in info.dyninfos ]
+    T, cp = hu()
+    d = np.array( [ sum( w * compare.cv( *eg, t ) for w, eg in E_g )
+                    for t in T ] ) / cp - 1
+    return [ float( d[k].mean() ) for k in compare.in_ranges( T, hu_ranges ) ]
+
+def upc( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.0f}%'
+
 def main():
     s = scale()
     m0 = msd( with_curves( composer( '' ), 1.0 ) )
@@ -195,21 +302,39 @@ def main():
     sdev, sdev0 = ( max( abs( entropy( c, x, t ) / janaf_entropy( t ) - 1 )
                          for t in ( 100, 200, 298.15, 400, 500 ) )
                     for x in ( s, 1.0 ) )
+    # Means over 20 to 50 K (two ranges of hu_ranges, weighted by points)
+    # and 50 to 100 K.
+    T, _ = hu()
+    def means( comp ):
+        d = hu_dev( comp )
+        n = [ int( k.sum() ) for k in compare.in_ranges( T, hu_ranges ) ]
+        return ( d[0], ( d[1] * n[1] + d[2] * n[2] ) / ( n[1] + n[2] ),
+                 d[3] )
+    h1 = means( with_curves( composer( '' ), s ) )
+    hu_ = means( with_curves( composer( '' ), 1.0 ) )
     comp = with_curves( composer( header.format(
         scale = s, sd = f'{sdev:.1%}', sd0 = f'{sdev0:.0%}',
         m0c = f'{m0["Cu"]:.4f}', m0o = f'{m0["O"]:.4f}',
-        m1c = f'{m1["Cu"]:.4f}', m1o = f'{m1["O"]:.4f}' ) ), s )
-    matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of the file in '
-                     'NCrystal 4.4.6 (phonondb 2018 and OCLIMAX, Ramic).' )
-    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
-    for di in old.dyninfos:
-        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
-                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
+        m1c = f'{m1["Cu"]:.4f}', m1o = f'{m1["O"]:.4f}',
+        hu1 = f'{100 * h1[1]:+.1f}%', hu2 = f'{100 * h1[2]:+.1f}%',
+        hu1u = f'{100 * hu_[1]:+.0f}%', hu2u = f'{100 * hu_[2]:+.0f}%' ) ),
+        s )
     matutils.write_ncmat( comp, fn, where = 'output' )
+    old = with_old_curves( composer( '' ) )
+    mo, ho = msd( old ), means( old )
+    so = compare.entropy_file( matutils.subdir( 'input' ) / fn,
+                               [ 298.15 ] )[0]
+    _, _, Sh = hu_smoothed()
+    Th = hu_smoothed()[0]
+    s298 = so / Sh[ list( Th ).index( 298.16 ) ] - 1
+    comp = with_old_curves( composer( results_header().format(
+        mc = f'{mo["Cu"]:.4f}', mo = f'{mo["O"]:.4f}', hu0 = upc( ho[0] ),
+        hu1 = upc( ho[1] ), s298 = f'{100 * s298:.0f}%' ) ) )
+    matutils.write_ncmat( comp, fn )
     comp = with_curves( composer( unscaled_header().format(
         sd0 = f'{sdev0:.0%}', m0c = f'{m0["Cu"]:.4f}',
-        m0o = f'{m0["O"]:.4f}' ) ), 1.0 )
+        m0o = f'{m0["O"]:.4f}', hu0 = upc( hu_[0] ),
+        hu1 = upc( hu_[1] ) ) ), 1.0 )
     matutils.write_ncmat( comp, fn_unscaled, where = 'output' )
 
 if __name__ == '__main__':

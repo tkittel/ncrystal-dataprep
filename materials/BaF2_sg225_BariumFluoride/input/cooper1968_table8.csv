@@ -1,0 +1,14 @@
+# M. J. Cooper, K. D. Rouse and B. T. M. Willis, Acta Cryst. A24 (1968) 484,
+# Table 8 (p. 491): Debye-Waller factors B (Aa^2) of Ba and F in BaF2 with
+# their estimated standard deviations, from neutron diffraction (1.038 Aa)
+# on a cylindrical single crystal (radius 1.6 mm, length 7.0 mm, axis
+# along <110>) refined with anharmonic temperature factors (B = 8 pi^2 kB
+# T / alpha, alpha the harmonic coefficient), corrected for thermal
+# diffuse scattering, and the estimated maximum error eps of the
+# temperature. One column per temperature in C, as printed.
+quantity,20,88,159,239,317,398,596
+eps_T_C,2,3,3,4,4,5,6
+B_Ba,0.678,0.790,0.984,1.237,1.440,1.720,2.255
+sigma_B_Ba,0.005,0.006,0.006,0.006,0.007,0.005,0.011
+B_F,1.048,1.238,1.537,1.924,2.255,2.684,3.684
+sigma_B_F,0.004,0.007,0.007,0.008,0.009,0.008,0.014

@@ -29,7 +29,9 @@ NCMAT v8
 # From 100 to 500K the entropy is up to 17% higher than measured [3]. The
 # measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
 # of the force constants (2.7GPa), so the transverse acoustic modes of the
-# calculation are too soft.
+# calculation are too soft. The harmonic heat capacity of the curves is
+# 34% and 27% above that measured [6] on average from 14 to 20K and from
+# 20 to 50K.
 #
 # The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 # along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -49,6 +51,10 @@ NCMAT v8
 #       nature of bonding, and their relation to anomalous thermal expansion
 #       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
 #       (2014) 093507, https://doi.org/10.1063/1.4867437
+#  [6]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
+#       inorganic solids. IX. Heat capacity and thermodynamic properties of
+#       cuprous oxide from 14 to 300 K", Journal of the American Chemical
+#       Society 73 (1951) 4550, https://doi.org/10.1021/ja01154a017
 #
 @CELL
   cubic 4.2685

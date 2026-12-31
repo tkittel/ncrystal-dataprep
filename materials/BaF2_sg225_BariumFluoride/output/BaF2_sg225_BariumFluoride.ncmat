@@ -25,13 +25,16 @@ NCMAT v8
 # calculation of mp-1029 (with Born charges) in phonondb [2], at its relaxed
 # cell (a=6.1778Aa). Its phonon branches are 0.7meV (rms) from those measured
 # by inelastic neutron scattering at room temperature [3], and its sound
-# velocities give a Debye temperature at 0K of 285K. The harmonic heat
-# capacity of the curves is -0.3% from that of NIST-JANAF [4] at 100K and
-# -3.6% at 298.15K (where thermal expansion adds a few per cent to the
-# measured one), and their entropy at 298.15K is -1.5% from it. Their mean
-# squared displacements at 293K are Ba 0.0083 and F 0.0128Aa^2, while the
-# values recommended from diffraction at room temperature [5] are 0.0081 and
-# 0.0125Aa^2.
+# velocities give a Debye temperature at 0K of 285K. The curves as NCrystal
+# extends them (E^2 below their first point) give 281K, the heat capacity
+# measured from 1.7 to 40K [7] 286.6K, and their harmonic heat capacity is
+# +6.1%, +7.5% and +4.3% from the measured one on average from 2 to 10K, from
+# 10 to 20K and from 20 to 25K. The harmonic heat capacity of the curves is
+# -0.3% from that of NIST-JANAF [4] at 100K and -3.6% at 298.15K (where
+# thermal expansion adds a few per cent to the measured one), and their
+# entropy at 298.15K is -1.5% from it. Their mean squared displacements at
+# 293K are Ba 0.0083 and F 0.0128Aa^2, while the values recommended from
+# diffraction at room temperature [5] are 0.0081 and 0.0125Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).
@@ -54,6 +57,10 @@ NCMAT v8
 #  [6]: Swanson, H. E. and Tatge, E., "Standard X-ray diffraction powder
 #       patterns", NBS Circular 539, Volume 1 (1953) 70,
 #       https://doi.org/10.6028/NBS.CIRC.539v1
+#  [7]: Collocott, S. J. and Collins, J. G., "Low-temperature heat
+#       capacity of alkaline-earth fluorides: SrF2, BaF2", J. Phys. C: Solid
+#       State Phys. 16 (1983) 6179,
+#       https://doi.org/10.1088/0022-3719/16/32/010
 #
 @CELL
   cubic 6.2001

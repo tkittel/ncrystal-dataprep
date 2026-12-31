@@ -22,16 +22,20 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-1029
 #
 # The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-# with OCLIMAX [7] from the phonopy [1] files of phonondb [2], without the
+# with OCLIMAX [8] from the phonopy [1] files of phonondb [2], without the
 # Born charges of the calculation. They start at 5.25meV, and NCrystal extends
 # them below as E^2. Without Born charges, the phonon branches are 2.7meV
 # (rms) from those measured by inelastic neutron scattering at room
-# temperature [3]. The harmonic heat capacity of the curves is +0.5% from that
-# of NIST-JANAF [4] at 100K and -3.5% at 298.15K (where thermal expansion adds
-# a few per cent to the measured one), and their entropy at 298.15K is -0.8%
-# from it. Their mean squared displacements at 293K are Ba 0.0083 and F
-# 0.0126Aa^2, while the values recommended from diffraction at room
-# temperature [5] are 0.0081 and 0.0125Aa^2.
+# temperature [3]. The curves as NCrystal extends them (E^2 below their first
+# point) give 292K, the heat capacity measured from 1.7 to 40K [7] 286.6K, and
+# their harmonic heat capacity is -7.1%, +4.9% and +8.1% from the measured one
+# on average from 2 to 10K, from 10 to 20K and from 20 to 25K. The harmonic
+# heat capacity of the curves is +0.5% from that of NIST-JANAF [4] at 100K and
+# -3.5% at 298.15K (where thermal expansion adds a few per cent to the
+# measured one), and their entropy at 298.15K is -0.8% from it. Their mean
+# squared displacements at 293K are Ba 0.0083 and F 0.0126Aa^2, while the
+# values recommended from diffraction at room temperature [5] are 0.0081 and
+# 0.0125Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).
@@ -56,7 +60,11 @@ NCMAT v8
 #  [6]: Swanson, H. E. and Tatge, E., "Standard X-ray diffraction powder
 #       patterns", NBS Circular 539, Volume 1 (1953) 70,
 #       https://doi.org/10.6028/NBS.CIRC.539v1
-#  [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#  [7]: Collocott, S. J. and Collins, J. G., "Low-temperature heat
+#       capacity of alkaline-earth fluorides: SrF2, BaF2", J. Phys. C: Solid
+#       State Phys. 16 (1983) 6179,
+#       https://doi.org/10.1088/0022-3719/16/32/010
+#  [8]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
