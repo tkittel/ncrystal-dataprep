@@ -108,6 +108,28 @@ Bragg cross section at 293K would rise by 3.0% at 1 Aa (5.9% at 0.6 Aa,
 change by less than 0.3% from 0.6 to 6 Aa, except just beyond the Bragg
 cut-off at 4.67 Aa (-0.4%).
 
+The seventh neighbour tensor force constants of Powell, Martel and Woods
+1977 (Table 9), fitted to the 220 frequencies measured at 296K (their
+Table 1), recalculated with `ncdataprep.bvk` on a 192^3 mesh
+(`output/Nb_sg229_bvk_powell1977.ncmat`), reproduce those frequencies
+within 2.85% rms (mean +0.29%, branch means from -1.4% to +3.9%, the
+largest deviations along [zz1]):
+
+![Dispersion](results/plots/dispersion.svg)
+
+Against the curve of the file, the model has the same mean energy
+(18.02 meV), msd at 293K 0.00654 against 0.00664 Aa^2 (-1.6%, still
++5.3% against Butt et al.), a Debye temperature at 0K of 264 against
+253K, mean Cv/(Cp - gamma T) - 1 of +3.2%, +4.8% and +6.6% at 30-50,
+50-100 and 200-300K (file +3.6%, +4.9%, +6.5%), phonon energies from the
+entropy less gamma T +7.0% at 298.15K (file +7.1%), and Bragg cross
+sections at 293.15K +1.4%, +0.7% and +0.2% at 0.6, 1 and 1.8 Aa. Its
+curve starts at 0, that of the file at 5.17 meV (E^2 below). So the
+measured phonons give nearly the curve of the file: the gaps to B and to
+Cp - gamma T point to the electronic part above 40K (gamma T overstates
+it as the electron-phonon enhancement fades), to anharmonicity or to the
+measured B, not to phonons too soft.
+
 ## Validation
 
 ![Heat capacity and entropy](results/plots/thermo.svg)

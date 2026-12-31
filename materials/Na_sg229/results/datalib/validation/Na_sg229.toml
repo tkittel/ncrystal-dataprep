@@ -1,7 +1,7 @@
 summary = """
 Sodium in its bcc structure, stable from 35 to 371K, with a=4.2906Aa at 293K (Wyckoff 1963, COD 9008545). The site is cubic, so displacements are isotropic.
 
-The VDOS is that of phonons measured at 90K (Landolt-Boernstein, Schober and Dederichs 1981). It fits the evaluated entropy of Alcock et al. (1994) within 1% from 10 to 100K, but the phonons soften on heating: at 298K the entropy implies energies 6.5% lower, and the mean squared displacement at 293K, 0.081Aa^2, is 19% below the measured 0.100(3)Aa^2 (Butt et al. 1988). Energies scaled by 0.937 fit the entropy at 298K and give 0.092Aa^2, with Bragg cross sections 14% lower at 293K (1Aa wavelength), but are too soft below 200K. Estimated from the entropy, the file gives Bragg cross sections right at 80K and 16% too high at 298K, the scaled spectrum 11% too low at 80K and right at 298K.
+The VDOS is that of phonons measured at 90K (Landolt-Boernstein, Schober and Dederichs 1981). It fits the evaluated entropy of Alcock et al. (1994) within 1% from 10 to 100K, but the phonons soften on heating: at 298K the entropy implies energies 6.5% lower, and the mean squared displacement at 293K, 0.081Aa^2, is 19% below the measured 0.100(3)Aa^2 (Butt et al. 1988). The force constants measured at 296K by Millington and Squires (1971) give 0.104Aa^2 and fit the entropy at 298K within 0.8%, with Bragg cross sections 26% lower at 293K (1Aa wavelength), but are too soft below 250K. Energies scaled by 0.937 fit the entropy at 298K but give 0.092Aa^2.
 """
 summary_ncrystal = "4.4.7"
 

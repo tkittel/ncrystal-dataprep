@@ -212,9 +212,9 @@ Debye temperatures (K) from Cv:
   figure only), the excess does not show phonons too soft, and the heat
   capacity can not test the curve there.
 - MP1 has the right heat capacity at 10 to 20K (within 1.6%), 1.6 to 4.2%
-  low at 5 to 10K, and is the curve above 20K. MP2, the spectrum of 296K,
-  is 2 to 5% above Cp - gamma T from 20 to 100K, where Cp - Cv is under 1%:
-  too soft for low temperatures, as expected.
+  low at 5 to 10K, and is the curve above 30K (within 0.2%). MP2, the
+  spectrum of 296K, is 2 to 5% above Cp - gamma T from 20 to 100K, where
+  Cp - Cv is under 1%: too soft for low temperatures, as expected.
 
 Decision: the curve is kept, as the process asks for a candidate that
 essentially agrees with it. MP1 is the same spectrum above 4 meV and

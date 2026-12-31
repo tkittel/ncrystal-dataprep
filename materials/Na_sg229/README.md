@@ -209,10 +209,10 @@ at 9K, 120K and 90K, too stiff at room temperature), presented the same
 way (header numbers, one alternative shown by default, a question). The
 differences: Na's curve fits the entropy up to 100K (K's from 20 to
 100K, Rb's near 150K), Na has a precise measured msd (2.5%, K 17%, Rb
-none) which both curves miss, and the alternative for Na is scaled to the
+none) which the kept and the scaled curves miss, and the alternative for Na is scaled to the
 entropy (K: to measured phonon shifts at 299K, Rb: force constants at
-205K). The room temperature VDOS for the full pass is now built from the
-force constants measured at 296K by Millington and Squires 1971 (first
+205K). The candidate room temperature VDOS for the full pass is built
+from the force constants measured at 296K by Millington and Squires 1971 (first
 and second neighbour constants also in Table 3 of Copley and Brockhouse
 1973) and checked against the entropy and the msd of Butt et al. (above):
 it fits both at room temperature. K, Rb and Na remain to be decided on
@@ -244,6 +244,6 @@ dispersion plot, Bragg edge data.
 
 - The VDOS is too stiff at room temperature. Decided with the
   maintainer: keep it, and settle a room temperature VDOS for K, Rb and
-  Na together in a later full pass. The candidate for Na is now the VDOS
-  of the force constants of Millington and Squires 1971 at 296K
+  Na together in a later full pass. The candidate for Na is the VDOS of
+  the force constants of Millington and Squires 1971 at 296K
   (`output/Na_sg229_bvk296.ncmat`), see the question in `open.json`.

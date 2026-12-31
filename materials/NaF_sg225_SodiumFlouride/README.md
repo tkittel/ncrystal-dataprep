@@ -287,15 +287,15 @@ comparison with Buyers and changes no conclusion.
 
 The curves of the file are kept. Proposed, not applied: the phonondb
 curves (`output/NaF_sg225_SodiumFlouride.ncmat`), as their msd
-at 293K, which matter most for Bragg intensities, agree with both
-measured values, and they have the LO branch. They fit the JANAF entropy
+at 293K, which matter most for Bragg intensities, agree with all three
+measured values (within 1.8%), and they have the LO branch. They fit the JANAF entropy
 less well than the shell model (see below), but better than the file.
 They are 14% above the heat capacity below 20K, a lower bound of the
 error of their acoustic part. The shell model curves
 (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`) reproduce the measured
 frequencies best, the LO top included, fit the entropy best and the heat
-capacity below 20K within its scatter, but their msd are 5% below both
-measured values (outside the 95% limits of Howard and Jones): the main
+capacity below 20K within its scatter, but their msd are 4 to 6% below
+the measured values (outside the 95% limits of Howard and Jones): the main
 alternative. No candidate agrees with all the measurements. In cross
 sections the two differ little: without Bragg scattering the shell model
 is 2.1% (1 Aa) and 1.0% (12 Aa) below phonondb at 293.15K, 1.6% and 0.3%

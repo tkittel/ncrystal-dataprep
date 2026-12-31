@@ -28,7 +28,7 @@
   heat capacity measured by King 1958 from 53 to 296K confirms it: Cv of
   phonondb within 0.5% of Cp from 53 to 100K, the curves of NCrystal 4.4.6
   1 to 2% above (too soft).
-- **Header**: the structure source is now called an X-ray powder
+- **Header**: the structure source is called an X-ray powder
   refinement (was "single crystal X-ray").
 - **Neutron displacements from 2 to 300K** (Boher et al. 1985, Table II):
   at 300K phonondb gives -2% (Pb) and -10% (O) from the measured Ueq,

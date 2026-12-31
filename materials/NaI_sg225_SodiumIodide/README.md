@@ -272,8 +272,8 @@ K as T -> 0). At 100 K Cowley et al. give 5.0665 cal/(g atom K) for their
 model VI against 5.0465 measured (+0.4%, Table VI), the recalculated
 model +0.3% (Cv of Berg and Morrison).
 
-Against NIST-JANAF (Cp and S per mol of atoms): Cv is 0.7 to 1.4% below
-Cp at 100 K for all three, 6.2 to 6.3% at 298.15 K (thermal expansion).
+Against NIST-JANAF (Cp and S per mol of atoms): Cv is 0.7 to 1.5% below
+Cp at 100 K for all four, 6.2 to 6.3% at 298.15 K (thermal expansion).
 The entropy implies phonon energies higher than those of the curves by
 5.1%, 3.5% and 1.5% at 100, 200 and 298.15 K (file), 3.1%, 1.4% and -0.7%
 (phonondb), -0.2%, -1.9% and -4.0% (scaled phonondb) and +0.6%, -1.2%

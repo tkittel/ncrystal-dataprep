@@ -223,7 +223,7 @@ from 15 to 110K, so the proposal is not scaled.
 reliably:
 
 - Houben et al. 2019 (nuclear inelastic scattering, foil, 110K): msd
-  0.0061(3) Aa^2, 27% below the proposal (NCrystal 4.4.6: 64% above it).
+  0.0061(3) Aa^2. The proposal is 27% above it, NCrystal 4.4.6 64%.
   Their spectrum lacks low energy modes, which carry much of the msd (18%
   of the msd of the proposal at 293K comes from modes below 2 meV, 28%
   from below 3 meV): its entropy, 2.9(1) kB, is 8.3% below that of the

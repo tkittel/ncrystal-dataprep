@@ -81,10 +81,13 @@ quantified: see Dynamics.
   273, https://doi.org/10.1080/14786435908233340 (Appendix I, Tables 2, 3
   and 5), N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst.
   A44 (1988) 396, https://doi.org/10.1107/S0108767387011929 (Table 1), the
-  values of Spackman (Acta Cryst. A42 (1986) 271), Baisheng et al. (Acta
-  Cryst. A46 (1990) 435) and Parker et al. (Phys. Rev. 155 (1967) 712) as
-  quoted by Flensburg and Stewart, NIST-JANAF Si-001, and 13 EXFOR
-  subentries of total cross sections.
+  values of M. A. Spackman, Acta Cryst. A42 (1986) 271,
+  https://doi.org/10.1107/S0108767386099312, Zhang Baisheng et al., Acta
+  Cryst. A46 (1990) 435, https://doi.org/10.1107/S0108767389013401, and
+  J. H. Parker, D. W. Feldman and M. Ashkin, Phys. Rev. 155 (1967) 712,
+  https://doi.org/10.1103/PhysRev.155.712, as quoted by Flensburg and
+  Stewart, NIST-JANAF Si-001, and 13 EXFOR subentries of total cross
+  sections.
 - Tables were transcribed from the publications (`input/*.csv`, with
   headers citing table and page). Values used here were checked against
   the page: the Flubacher Appendix (138.00 K 2.603, 213.38 K 3.924, 12.649

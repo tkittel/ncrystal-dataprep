@@ -23,7 +23,7 @@
   that both sets of curves are too soft at low energies, phonondb a little
   less. Serrano et al. also measured a=4.360(2) Aa, which supports the cell
   of the new file.
-- Phase range 0 to 1973K kept, now with a source: beta SiC begins to
+- Phase range 0 to 1973K kept, with a source: beta SiC begins to
   transform to alpha SiC only near 2373K (Baumann 1952).
 - No measured total cross sections of SiC were found in EXFOR.
 

@@ -236,7 +236,7 @@ delta3, the xz couplings of the first and third neighbours, are not given:
 they "cannot be determined from the data obtained only along the
 principal symmetry directions" (p. 5128).
 
-The hcp model is now in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
+The hcp model is in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
 `hcp_energies`, `hcp_mesh_energies`). Checks:
 
 - Their six-neighbour model of Ti (Table I, p. 5124, transcribed into
