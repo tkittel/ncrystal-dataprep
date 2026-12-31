@@ -101,7 +101,7 @@ def vdos_files():
     out = matutils.subdir( 'output' )
     return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
                matutils.subdir( 'results' ) / fn ),
-             ( compare.candidate( 'phonondb (PBEsol, current)' ),
+             ( compare.candidate( 'phonondb (PBEsol, NIMS MDR)' ),
                out / fn_phonondb ),
              ( compare.candidate( 'shell model II, Dolling et al. 1968' ),
                out / fn_dolling ) )

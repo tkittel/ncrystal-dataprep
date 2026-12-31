@@ -76,9 +76,9 @@ Repository.
   between the measured Gd2O3 and Lu2O3), typed into `scripts/plots.py`.
   Their mean is used for Ho2O3, as in that interpolation.
 - EXFOR 30224006 (R. L. Zimmerman, L. Q. Amaral and R. Fulfaro, Nucl.
-  Phys. A 95 (1967) 683) and 12123002 (R. Schermer, private
-  communication, 1964): total cross sections of Ho from Ho2O3 powders,
-  with O subtracted.
+  Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5) and 12123002
+  (R. Schermer, private communication, 1964): total cross sections of Ho
+  from Ho2O3 powders, with O subtracted.
 - NIST-JANAF has no table of Ho2O3.
 
 ## Structure
@@ -122,7 +122,7 @@ Checks of the method and the series:
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
   crystals). All their off-diagonal terms have the signs of phonondb, and
   8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
   change Bragg cross sections by 0.02-0.04% on average.
 - Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
   293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
@@ -151,7 +151,7 @@ Checks of the method and the series:
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`, mean energies Ho
+agree with the phonondb calculation on NIMS MDR (`vdos.svg`, mean energies Ho
 17.87/18.13 meV, O 50.63/50.88 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Ho 0.00363, O 0.00517 Aa^2 (phonondb
 in NCrystal: 0.00347, 0.00511). Maslen et al. measured Ueq of 0.00322 (Ho,
@@ -172,8 +172,8 @@ shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
 recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
 with the operations of Ia-3 from spglib: they agree with NCrystal to
-1e-11, while with the off-diagonal uij of O negated the largest relative
-deviation is 0.8 or more. The uij change Bragg cross sections by only
+1e-13, while with the off-diagonal uij of O negated the largest relative
+deviation is 0.23. The uij change Bragg cross sections by only
 0.04-0.06% on average (`uij.svg`), as the displacements are small and only
 moderately anisotropic. The measured uij of Maslen et al. (Table 2) have
 the same signs, 8b more elongated along [111] (U12/U11 0.17, phonondb
@@ -207,7 +207,7 @@ data have the contribution of O subtracted, so no validation plot for
 ncrystal-datalib is proposed. The element data do show what the file lacks
 (`absorption.svg`): measured cross sections of Ho exceed the 1/v
 absorption plus the free scattering cross section of Ho by 25-29 barn at
-25 meV (98 and 102 barn against 73), decreasing to a few barn at 0.3-1 eV.
+25 meV (98 and 102 barn against 73), decreasing to 1-6 barn at 0.3-1 eV.
 This is the paramagnetic scattering of Ho3+, which Zimmerman et al.
 include in their analysis and NCrystal does not model. Absorption of Ho
 (64.7 barn at 2200 m/s) is close to 1/v up to 1 eV.

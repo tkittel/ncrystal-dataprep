@@ -1,7 +1,7 @@
 {
  "papers_wanted": [],
  "questions": [
-  "C-type oxides: the X-ray Ueq of Maslen et al. 1996 (Y, Dy, Ho) are 13-22% below the cation msd of the files, while the heat capacities of Justice et al. 1969 (Lu2O3 measured, lattice parts for Dy, Ho, Tm) favour the file curves (phonondb 13-19% low at 20-25K). uij shapes kept from phonondb (Maslen's within 0.04% in Bragg): keep?",
-  "Dy2O3, Ho2O3, Tm2O3: headers note that magnetic scattering is missing (Ho, Tm about 25 barn at 25 meV), and Dy2O3, Lu2O3 that 1/v absorption fails near resonances."
+  "Ho2O3_sg206_HolmiumOxide: the X-ray Ueq of Maslen et al. 1996 at 293K are 0.00322 (Ho) and 0.00543 Aa^2 (O). The VDOS curves of the file give msd 13% above and 5% below them, those of phonondb (PBEsol) 8% above and 6% below. The heat capacity favours the file: its Cv is within 2.3% from 50 to 350K, and 7.6% below at 25K, of the lattice part of Cp taken as the mean of those Justice et al. 1969 estimated for Dy2O3 and Er2O3, phonondb 13.1% below at 25K. The refinement had a goodness of fit of 7.5 to 9.2 on small, strongly absorbing crystals, so the Ueq of Ho may be low. Keep the curves of the file, and the uij shapes of phonondb (the measured ones of Maslen et al. change Bragg cross sections by 0.04% on average)?",
+  "Ho2O3_sg206_HolmiumOxide: the header notes that paramagnetic scattering by the Ho3+ ions is not included. Measured total cross sections of Ho from Ho2O3 powders (EXFOR 30224006 and 12123002) exceed the 1/v absorption plus free scattering of NCrystal by 25 to 29 barn per Ho at 25 meV (98 and 102 barn against 73), and by 1 to 6 barn at 0.3 to 1 eV. Is a note in the header enough?"
  ]
 }

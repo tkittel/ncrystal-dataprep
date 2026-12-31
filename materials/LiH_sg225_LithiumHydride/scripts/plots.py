@@ -128,7 +128,7 @@ def plot_vdos( plt ):
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2018 '
                  'and OCLIMAX, Ramic)' )
         ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+                 'NIMS MDR)' )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.set_ylim( 0, None )
@@ -168,7 +168,7 @@ def plot_msd( plt ):
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.8 ),
                              layout = 'constrained' )
     lbls = ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
-             compare.candidate( 'phonondb (PBEsol, current)' ) )
+             compare.candidate( 'phonondb (PBEsol, NIMS MDR)' ) )
     for k, ( ax, el ) in enumerate( zip( axs, elements, strict = True ) ):
         last = k == 1
         for ( _, f ), lbl, st in zip( files()[1:], lbls,

@@ -39,7 +39,7 @@ via AMCSD), a=4.0173 Aa. All measurements give 4.026-4.029 Aa:
 | Thewlis 1955 (natural LiF, 25C) | 4.0262 |
 | Thewlis 1955 (7LiF and 6LiF, 25C) | 4.0263(1), 4.0271(1) |
 | NBS Circular 539 vol. I (Swanson and Tatge 1953), 25C | 4.0269 |
-| mp-1138 (Materials Project, PBE) | 4.0834 |
+| mp-1138 (Materials Project, DFT) | 4.0834 |
 | phonondb mp-1138 (PBEsol) | 3.9953 |
 
 NBS gives a density of 2.638 g/cm3 from its cell (old file 2.6575, new
@@ -107,7 +107,7 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-are close to those of the current phonondb entry, analysed here with
+are close to those of the phonondb entry on NIMS MDR, analysed with
 phonopy (Born charges included, `scripts/phonons.py`, no imaginary modes),
 and to those of the shell model II of Dolling et al. 1968 (recalculated
 with `scripts/shellmodel.py` from the parameters of their Table III and

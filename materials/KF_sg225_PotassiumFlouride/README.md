@@ -200,7 +200,7 @@ softening raises the measured entropy over harmonic ones:
 A check, not proposed: the phonondb curves with all energies scaled by
 1.02 give Cv/Cp-1 of -0.1% at 100 K, entropies -0.2% (100 K) and -1.6%
 (298.15 K, where anharmonicity is expected to raise the measured value)
-from NIST-JANAF, and Bbar = 1.238 Aa^2 (+1.2 sigma). Scaled by 1.035 (the
+from NIST-JANAF, and Bbar = 1.238 Aa^2 (+1.4 sigma). Scaled by 1.035 (the
 TO frequency at 290 K): Bbar 1.204 Aa^2, but Cv 1.3% and entropy 2.4%
 below at 100 K. A measured dispersion should decide this rather than a
 scale factor.

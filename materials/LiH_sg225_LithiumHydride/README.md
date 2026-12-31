@@ -82,7 +82,9 @@ Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
   (Table 1), U (Table 2) and B (Table 4, LINEX and iterative Fourier) of
   Li and H in 7LiH at 93, 160 and 293K and of Li and D in 7LiD at 83, 160
   and 293K, by neutron diffraction on single crystals, and B of Calder et
-  al. (J. Phys. Chem. Solids 23 (1962) 621, natural LiH, room temperature)
+  al. (J. Phys. Chem. Solids 23 (1962) 621,
+  https://doi.org/10.1016/0022-3697(62)90522-X, natural LiH, room
+  temperature)
   as they quote them, in `input/vidal1986_tables1-2-4.csv`.
 - EXFOR search (`ncdataprep exfor`): `'LIH|LI-H\b|LITHIUM.?HYDR|LI7H|LI6H'
   --process ''` (none), `'3-LI-CMP' --process ''` (none), `'1-H-CMP' '\bLI'`
@@ -102,7 +104,7 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-against the current phonondb entry (analysed with phonopy,
+against the phonondb entry on NIMS MDR (analysed with phonopy,
 `scripts/phonons.py`, no imaginary modes) and the total DOS of the
 Materials Project:
 
@@ -145,7 +147,7 @@ as quoted by Vidal and Vidal-Valat), against the curves (natural Li,
 | H | 93 | 0.0188(2) | 0.0217 (+15.5%) | 0.0204 (+8.4%) |
 | H | 160 | 0.0196(4) | 0.0229 (+16.8%) | 0.0209 (+6.4%) |
 | H | 293 | 0.0217(2) | 0.0262 (+20.8%) | 0.0227 (+4.4%) |
-| H, Calder | 293 | 0.0228(4) | (+15%) | (-1%) |
+| H, Calder | 293 | 0.0228(4) | (+15%) | (-0.4%) |
 | Li | 93 | 0.0081(1) | 0.0093 (+14.4%) | 0.0081 (-0.4%) |
 | Li | 160 | 0.0096(3) | 0.0114 (+18.0%) | 0.0094 (-2.6%) |
 | Li | 293 | 0.0151(2) | 0.0169 (+11.8%) | 0.0133 (-12.1%) |

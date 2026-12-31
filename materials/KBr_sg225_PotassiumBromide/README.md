@@ -30,7 +30,7 @@
   own calculation): a shell model fitted to the 90 K frequencies (rms
   deviation 1.8%). Its Cv matches Berg and Morrison within 3.1% from 3 to
   100K and the JANAF entropy at 100K within 0.2%, but its msd at 293K are
-  9 to 11% below the measured ones (the frequencies fall with rising
+  9 to 12% below the measured ones (the frequencies fall with rising
   temperature). Better for cryogenic use, worse at room temperature.
 - No measured total cross sections of KBr exist in EXFOR. The Br element
   data agree with liquid bromine within 1% from 0.03 to 3 eV. K is 8%
@@ -59,7 +59,7 @@ COD 1010046 gives Ott's value in kX as Aa (already in
 UPSTREAM_ERRORS.md). COD 9009734 (Ahtee 1969, Ann. Acad. Sci. Fenn. A6
 313, via AMCSD) is 0.23% below NBS. As 6.5847 kX = 6.5980 Aa, within
 0.03% of NBS at 25C (thermal expansion 40.5e-6/K), it is probably also a
-kX value taken as Aa. The paper was not checked (to be added to
+kX value taken as Aa. The paper was not checked (listed in
 UPSTREAM_ERRORS.md). The density of the file, 2.7494 g/cm3, follows from
 the cell (NBS quotes 2.7533 from older constants).
 
@@ -354,7 +354,8 @@ script takes under a minute on one core.
   the shell model: a choice for the maintainer, the default (keep) was
   taken (see `open.json`). If one is taken, the validation page is to be
   written for it as the data file.
-- COD 9009734 (Ahtee 1969) probably in kX units: for UPSTREAM_ERRORS.md.
+- COD 9009734 (Ahtee 1969) probably in kX units: listed in
+  UPSTREAM_ERRORS.md.
 - A single VDOS can not follow the 5 to 7% softening of the phonons from
   low temperature to room temperature.
 

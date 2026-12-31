@@ -41,10 +41,10 @@ NCMAT v8
 # Project (mp-32) are softer: msd 0.00840Aa^2 at 293K, 16% above the
 # measured one.
 #
-# Above 1eV the scattering cross section, 8.37b, is 1.9% below the measured
+# Above 1eV the scattering cross section, 8.36b, is 1.9% below the measured
 # free atom value of 8.53(2)b (L. Koester, K. Knopf and W. Waschkowski,
-# Z. Phys. A 327 (1987) 129). About 1% of this is from neutron-electron
-# scattering, which NCrystal leaves out.
+# Z. Phys. A 327 (1987) 129, https://doi.org/10.1007/BF01292400). About 1%
+# of this is from neutron-electron scattering, which NCrystal leaves out.
 #
 # The site is cubic (-43m), so its displacements are isotropic (no uij).
 #

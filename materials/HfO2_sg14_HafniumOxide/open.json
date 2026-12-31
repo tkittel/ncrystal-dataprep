@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "HfO2: positions now from Pathak et al. 2020 (neutron and synchrotron). Their cell is 0.2% smaller in volume than those of Ruh, Hann and Adams. Ruh's kept: switch?"
+  "HfO2_sg14_HafniumOxide.ncmat takes its atomic positions from the neutron and synchrotron refinement of Pathak et al. 2020 and its cell from Ruh and Corfield 1970. The cell of Pathak et al. has a 0.2% smaller volume than those of Ruh and Corfield, Hann et al. 1985 and Adams et al. 1991, which agree within 0.05%. With it, Bragg cross sections would change by 0.28% on average and the density by +0.2%. Ruh's cell is kept: switch to Pathak's?"
  ]
 }

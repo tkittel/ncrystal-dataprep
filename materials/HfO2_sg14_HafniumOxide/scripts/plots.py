@@ -74,7 +74,7 @@ measured = (
     ( compare.measured( 'Ruh 1970, X-ray single crystal (overall Uiso)' ),
       293, { 'Hf' : 0.0057, 'O' : 0.0057 } ) )
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic), kept' )
-ALT1 = compare.candidate( 'phonondb (PBEsol, current)' )
+ALT1 = compare.candidate( 'phonondb mp-352 (PBEsol, NIMS MDR)' )
 # Standard entropy at 298.15K of Robie and Hemingway 1995, per mol of atoms.
 S298 = 59.3 / 3
 exfor_sets = ( ( '11635007', 'Joki et al. 1961' ),
@@ -229,8 +229,8 @@ def plot_vdos( plt ):
         Ef, gf = compare.full_vdos( f, e )
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
                  label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1,
+                 label = 'phonondb mp-352 (PBEsol, NIMS MDR)' )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]

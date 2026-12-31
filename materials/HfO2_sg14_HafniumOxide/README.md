@@ -19,7 +19,7 @@
   instead of "0 to 1400 K"), note on the absorption of Hf, compatible
   entries, dead phonondb address, tool name and OCLIMAX authors fixed.
 - VDOS curves unchanged. They are 2% too stiff against the measured
-  entropy (the current phonondb curves 4.5%). The Rietveld Uiso of Pathak
+  entropy (the curves of phonondb mp-352 on NIMS MDR 4.5%). The Rietveld Uiso of Pathak
   et al. are 1.5-2.2 times their msd, but too scattered to decide.
 - **For the maintainer**: the cell. Pathak et al. give a cell with a 0.2%
   smaller volume than Ruh, Hann and Adams (who agree within 0.05%). Ruh's
@@ -129,8 +129,8 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O2 | 0.00345 0.00432 0.00441 | 0.24 |
 
 They change the Bragg cross section by 0.26% on average.
-`compare.check_uij` (d>0.8 Aa, 540 hkl) agrees to 1e-12. Negating the
-off-diagonal uij of O gives deviations of 6.
+`compare.check_uij` (d>0.8 Aa, 513 hkl) agrees to 1e-13. Negating the
+off-diagonal uij of O gives deviations of 0.86.
 
 ## Dynamics
 
@@ -146,7 +146,7 @@ off-diagonal uij of O gives deviations of 6.
 ![msd](results/plots/msd.svg)
 
 Against the entropy of Robie and Hemingway the curves of the file are 2.1%
-too stiff, those of the current phonondb entry 4.5%. No measured heat
+too stiff, those of the phonondb mp-352 entry on NIMS MDR 4.5%. No measured heat
 capacity table was found. Measured displacements at 295K are only Uiso
 from Rietveld refinements of a strongly absorbing powder (Pathak et al.
 2020, Table 2): combined Hf 0.0066(2), O1 0.0099(4), O2 0.0074(3) Aa^2,
@@ -168,9 +168,9 @@ and 77K:
 
 Hf absorbs strongly (104.1 barn at 2200 m/s, against 9.9 barn free
 scattering). NCrystal's 1/v absorption agrees with the total cross
-section of Hf metal of Joki et al. within 4% from 0.04 to 0.1 eV, but is
-17% low at 0.2 eV, 29% at 0.3 eV and 52% at 0.4 eV, in the wing of the
-1.1 eV resonance of 177Hf. Moore's data are 7-13% below both. The header
+section of Hf metal of Joki et al. within 4% from 0.04 to 0.1 eV, but the
+measured values are 17% higher at 0.2 eV, 29% at 0.3 eV and 52% at 0.4
+eV, in the wing of the 1.1 eV resonance of 177Hf. Moore's data are 7-13% below both. The header
 notes this. The absorption physics is unchanged.
 
 ![Absorption](results/plots/absorption.svg)
@@ -204,22 +204,27 @@ cross sections of Hf metal (no data of the oxide).
   https://doi.org/10.1111/j.1151-2916.1970.tb12052.x, COD 9013470.
 - R. E. Hann, P. R. Suitch, J. L. Pentecost, J. Am. Ceram. Soc. 68, C-285
   (1985), https://doi.org/10.1111/j.1151-2916.1985.tb11534.x
-- X. Zhao, D. Vanderbilt, Phys. Rev. B 65, 233106 (2002).
+- X. Zhao, D. Vanderbilt, Phys. Rev. B 65, 233106 (2002),
+  https://doi.org/10.1103/PhysRevB.65.233106
 - K. R. Whittle et al., J. Solid State Chem. 179, 512 (2006),
   https://doi.org/10.1016/j.jssc.2005.11.011, COD 1528988.
-- S. J. Henderson et al., Chem. Mater. 19, 1712 (2007), COD 4001331.
+- S. J. Henderson et al., Chem. Mater. 19, 1712 (2007),
+  https://doi.org/10.1021/cm062864a, COD 4001331.
 - S. Pathak, P. Das, T. Das, G. Mandal, B. Joseph, M. Sahu, S. D. Kaushik,
   V. Siruguri, Acta Cryst. C 76, 1034 (2020),
   https://doi.org/10.1107/S2053229620013960
 - D. M. Adams, S. Leonard, D. R. Russell, R. J. Cernik, J. Phys. Chem.
-  Solids 52, 1181 (1991), as quoted in Table 1 of Pathak et al. 2020.
-- Y. Al-Khatatbeh et al., Phys. Rev. B 82, 144106 (2010), as quoted by
-  Pathak et al. 2020.
+  Solids 52, 1181 (1991), https://doi.org/10.1016/0022-3697(91)90052-2,
+  as quoted in Table 1 of Pathak et al. 2020.
+- Y. Al-Khatatbeh et al., Phys. Rev. B 82, 144106 (2010),
+  https://doi.org/10.1103/PhysRevB.82.144106, as quoted by Pathak et al.
+  2020.
 - C. Wang, M. Zinkevich, F. Aldinger, J. Am. Ceram. Soc. 89, 3751 (2006),
   https://doi.org/10.1111/j.1551-2916.2006.01286.x
-- R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
+- R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
+  https://doi.org/10.3133/b2131
 - E. G. Joki, J. E. Evans, R. R. Smith, Nucl. Sci. Eng. 11, 298 (1961),
-  EXFOR 11635007.
+  https://doi.org/10.13182/NSE61-A26007, EXFOR 11635007.
 - W. E. Moore, Bull. Am. Phys. Soc. 6, 70 (1961), EXFOR 12083004.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021

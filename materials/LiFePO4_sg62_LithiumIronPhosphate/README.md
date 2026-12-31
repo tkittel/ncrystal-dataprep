@@ -94,7 +94,7 @@ Toft-Petersen et al. 2015 shows no other transition below 300K).
 **uij**: from COD 4001849. They obey the site symmetry (4c on the mirror
 y = 1/4: U12 = U23 = 0, Li on 4a with no constraint).
 `compare.check_uij` agrees to 1.5e-13 (4246 hkl, d > 0.5 Aa), and negating
-the off-diagonal uij of O and Li gives deviations of 3.4. They change the
+the off-diagonal uij of O and Li gives deviations of 3.5. They change the
 Bragg cross section by only 0.27% on average. Anisotropies (eigenvalue
 range over mean):
 
@@ -166,10 +166,10 @@ the 1x2x2 supercell.
 TO modes: the measured mode n along an axis against the n-th calculated
 mode of its irreducible representation, the assignment of Table I of
 Stanislavchuk et al. (31 modes, the broad 372 cm-1 feature left out).
-The msd here are those of phonopy (mesh 9x13x17), 1 to 3% below those
-NCrystal gets from the VDOS curves (below). The neutron mean is that of
+The msd here are those of phonopy (mesh 9x13x17), 1 to 4% below those
+NCrystal gets from the VDOS curves of the same supercell (below). The neutron mean is that of
 Janssen et al. 2013 and Toft-Petersen et al. 2015 (Li 0.01708, Fe
-0.00577, P 0.00460, O 0.00761 Aa^2), which differ by 1% (Li) to 14% (P).
+0.00577, P 0.00460, O 0.00761 Aa^2), which differ by 1% (Li) to 16% (P).
 
 ![TO modes](results/plots/to_modes.svg)
 
@@ -190,7 +190,7 @@ Janssen et al. 2013 and Toft-Petersen et al. 2015 (Li 0.01708, Fe
   1.064 to fit their measured one, which agrees with MatterSim being 5.9%
   low on the TO modes here.
 - Neutron-weighted DOS (4 meV FWHM): the proposed curves have peaks at 26,
-  55, 70 and 76, 112 and 132 meV and a gap from 81 to 107 meV, against
+  55, 70 and 76, 112 and 133 meV and a gap from 81 to 107 meV, against
   peaks at 25, 55, 75 and 120 meV and a gap from 85 to 105 meV named by
   Goel et al. (IN4C has a coarse resolution at the highest energies,
   where the calculated PO4 stretching modes are 4% low like the TO modes
@@ -334,4 +334,10 @@ the magnetic part) and no total cross section plot (no data).
 - I. Batatia et al., arXiv:2401.00096 (MACE-MP-0, and the MACE foundation
   models), https://github.com/ACEsuit/mace-mp
 - L. Barroso-Luque et al., arXiv:2410.12771 (OMat24).
-- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1 (phonopy).
+- B. Deng et al., Nat. Mach. Intell. 5 (2023) 1031,
+  https://doi.org/10.1038/s42256-023-00716-3 (CHGNet).
+- Y. Park et al., J. Chem. Theory Comput. 20 (2024) 4857,
+  https://doi.org/10.1021/acs.jctc.4c00190 (SevenNet).
+- H. Yang et al., arXiv:2405.04967 (MatterSim).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonopy).

@@ -48,7 +48,7 @@ room temperature by default, the cell should be that at room temperature:
 | COD 9011970 (Liu 1986, J. Phys. Chem. Solids 47, 1067), zero pressure | 296K | 5.328 |
 | Schouten and Swenson 1974 (dilatometry), molar volume of Table I | 78K, 293.15K, 300K | 5.2503, 5.3269, 5.3298 |
 | Pearson's Handbook (Villars and Calvert 1985), adopted by Alcock et al. 1994 (Table 1.1) | 298K | 5.3298 |
-| mp-58 (Materials Project, PBE) | | 5.395 |
+| mp-58 (Materials Project, DFT) | | 5.395 |
 
 Liu 1986 (one of a series of COD entries up to 40 GPa, measured at
 23(2)C) is used: a COD entry with a DOI. Its zero pressure cell is not

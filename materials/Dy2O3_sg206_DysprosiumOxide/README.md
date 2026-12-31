@@ -130,7 +130,7 @@ Checks of the method and the series:
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
   crystals). All their off-diagonal terms have the signs of phonondb, and
   8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
   change Bragg cross sections by 0.02-0.04% on average.
 - Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
   293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files

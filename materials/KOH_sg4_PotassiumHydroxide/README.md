@@ -23,7 +23,7 @@ KOH_sg4_PotassiumHydroxide.ncmat of NCrystal 4.4.6:
   (proposal for FILE_NAMES.md: KOH_sg11_PotassiumHydroxide.ncmat). O-O
   3.346 Aa (DFT positions: 2.916 in the DFT cell, 3.059 in the measured
   one). The Bragg cross sections change by 25.6% on average (0.5 to 12
-  Aa) against NCrystal 4.4.6: 20.5% from the positions alone.
+  Aa) against NCrystal 4.4.6: 20.6% from the positions alone.
 - **uij** added for K, O and H: shapes of K and O measured by Jacobs et
   al. at 294K, of H at 293K from the PBEsol phonons of phonondb
   (mp-626716). They change the Bragg cross sections by 0.48% on average
@@ -59,8 +59,7 @@ not, beyond the space group of Ibers et al.:
 | Jacobs et al. 1985, Table 4 (Guinier, 298K) | 3.954 | 4.000 | 5.756 | 103.55 | 88.50 | 2.105 |
 | Ibers et al. 1960 (X-ray, RT) | 3.95 | 4.00 | 5.73 | 103.6 | 88.00 | 2.117 |
 | Mach et al. 1987 (KOD, neutrons, 300K) | 3.965 | 3.999 | 5.728 | 104.23 | | |
-| NCrystal 4.4.6 (mp-626716, DFT) |
- 3.909 | 3.977 | 5.507 | 109.98 | 80.48 | 2.315 |
+| NCrystal 4.4.6 (mp-626716, DFT) | 3.909 | 3.977 | 5.507 | 109.98 | 80.48 | 2.315 |
 
 Phases (Gurvich et al. 1997, Table 1 and section 2.1): P2_1/a with
 antiferroelectric order of H below 226.7K, P2_1/m from 226.7 to 517K
@@ -132,7 +131,6 @@ Distances (Aa):
   (uij of H used, VDOS compared), its files of 2018-04-17 (source of the
   VDOS curves of the file, as archived at
   https://github.com/WMD-group/phonondb, same force constants), mp-642817
-
   https://mdr.nims.go.jp/datasets/ad6fbcd4-551a-4424-8329-e8fcbf9c9eba.
 - MP phonon DOS (pheasy) of mp-642817 (none exists for mp-626716).
 - EXFOR: no thermal data. Searched for KOH, KOD, potassium hydroxide and
@@ -147,9 +145,9 @@ dynamics of `results/`:
 
 | Structure | mean difference of Bragg to `results/` (0.5 to 12 Aa) |
 | --- | --- |
-| without uij | 0.23% |
-| H ordered (P2_1) | 3.12% |
-| DFT positions in the same cell | 20.5% |
+| without uij | 0.48% |
+| H ordered (P2_1) | 3.11% |
+| DFT positions in the same cell | 20.6% |
 | NCrystal 4.4.6 | 25.6% |
 | mp-642817 (low temperature phase) | 23.4% |
 
@@ -314,6 +312,5 @@ Total cross sections of the files of NCrystal 4.4.6 and of `results/` at
   https://mdr.nims.go.jp/datasets/15bda656-6f71-49e4-9965-8a5b80497483,
   and its version of 2018-04-17 as archived by the WMD group,
   https://github.com/WMD-group/phonondb
-
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16
   (2020) 5212, https://doi.org/10.1021/acs.jctc.0c00569

@@ -59,8 +59,10 @@ checked:
   converted with 1 cal = 4.184 J. Stated accuracy 2% at the lowest
   temperatures, 0.5% from 10 to 20K, 0.2% above 20K. The samples (rods of
   59 ohm cm) have a negligible electronic heat capacity: no gamma T.
-- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 327 (1987) 129: free
-  atom scattering cross section 8.53(2) b at 1.26 and 5.19 eV, from EXFOR
+- L. Koester, K. Knopf and W. Waschkowski, "Neutron interactions with
+  germanium isotopes and amorphous and crystalline GeO2", Z. Phys. A 327
+  (1987) 129, https://doi.org/10.1007/BF01292400: free atom scattering
+  cross section 8.53(2) b at 1.26 and 5.19 eV, from EXFOR
   22046018 (its EN-MIN/EN-MAX columns are not read by `compare.exfor`, so
   the value is compared in `scripts/plots.py` directly).
 - EXFOR (`ncdataprep exfor '32-GE-0\(' --emax 10`, EXFOR of 2026-09-08, 18
