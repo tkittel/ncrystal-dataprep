@@ -226,7 +226,7 @@ The file lacks the LO branch beyond 33 meV altogether:
 ### Elastic constants
 
 Sound velocities of the elastic constants at room temperature of Table 1
-of Buhrer 1970 (Marshall and Miller 1968: c11, c12, c44 = 64.80, 16.06,
+of Buhrer 1970 (Marshall and Miller 1967: c11, c12, c44 = 64.80, 16.06,
 12.52 GPa, with the density of the data file), against the slopes of the
 acoustic branches:
 
@@ -366,8 +366,11 @@ are in the Dynamics section and the comment of the heat capacity plot.
   https://doi.org/10.1002/pssb.19700410235
 - R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys.
   Rev. 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
-- B. J. Marshall and R. E. Miller, J. Appl. Phys. 38, 4749 (1968), as
-  cited by Buhrer 1970 (Table 1, not read).
+- B. J. Marshall and R. E. Miller, J. Appl. Phys. 38 (1967) 4749,
+  https://doi.org/10.1063/1.1709213, as cited by Buhrer 1970 (Table 1,
+  not read).
+- J. T. Lewis, A. Lehoczky and C. V. Briscoe, Phys. Rev. 161 (1967) 877,
+  https://doi.org/10.1103/PhysRev.161.877, not read.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-463,

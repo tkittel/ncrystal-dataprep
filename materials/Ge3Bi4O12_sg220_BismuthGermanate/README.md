@@ -31,7 +31,7 @@
   does not follow from their Cp at 80 K and from 180 to 290 K. Denisov et
   al. 2010 (DSC) give a heat capacity at 298 K 8% above the adiabatic
   calorimetry of Popov et al. (see Sources).
-- Junod and Roulet 1984 (calorimetry from 100 to 360 K) lie 1.6 to 3.1%
+- Junod and Roulet 1984 (calorimetry from 100 to 360 K) lie 1.6 to 3.2%
   above Popov et al. 2010, so the heat capacity from 100 K up decides
   nothing: all three candidates are within -2.1 to +1.0% of it. The rise
   of the single crystal transmission of Parshin et al. 2023 from 7 to
@@ -296,7 +296,7 @@ The entropy gained from 60 to 300 K is 392.2 (proposed), 396.0
 measured Cp.
 
 The calorimetry of Junod and Roulet 1984 (values of their fit) is 1.6 to
-3.1% above that of Popov et al. from 100 to 300 K. Against it,
+3.2% above that of Popov et al. from 100 to 300 K. Against it,
 (Cv + (Cp - Cv))/Cp - 1, with Cp - Cv as above (K_T 62.5 GPa):
 
 | | 100 K | 120 K | 150 K | 200 K | 250 K | 300 K | 360 K |
@@ -371,13 +371,12 @@ digitised).
 ## Open issues
 
 - Papers wanted (`open.json`): Schweppe 1969 (the elastic constants, which
-  set the factor 1.19 and settle the exchange of c12 and c44). Junod and
-  Roulet 1984, requested for the heat capacity below 56 K, start at
-  100 K: no measurement tests the low energy modes through the heat
-  capacity below 56 K. Parshin et al. 2023 give the transmission at one
-  wavelength, in figures only.
+  set the factor 1.19 and settle the exchange of c12 and c44).
+- No measurement tests the low energy modes through the heat capacity
+  below 56 K: Junod and Roulet 1984 start at 100 K, and Parshin et al.
+  2023 give the transmission at one wavelength, in figures only.
 - The two calorimetries from 100 to 300 K (Popov et al. 2010, Junod and
-  Roulet 1984) differ by 1.6 to 3.1%, beyond their stated uncertainties.
+  Roulet 1984) differ by 1.6 to 3.2%, beyond their stated uncertainties.
 - Not checked: Radaev et al. 1990 (Kristallografiya, the structure of the
   file, positions held in COD, any displacements superseded by the X-ray
   refinements at ten temperatures), Kuz'micheva et al. 2018 (Arabian J.

@@ -335,9 +335,9 @@ same (same VDOS):
   293K 22% below that measured by Bednarz and Field 1982). Options:
   keep it (done, with a note in the header), the curve scaled by 0.88
   (`output/K_sg229_scaled.ncmat`), the curve scaled to the entropy at
-  293K (0.899), or own DFT at the room temperature cell (which would miss
+  298.15K (0.899), or own DFT at the room temperature cell (which would miss
   the intrinsic anharmonicity). Proposed: keep it in this quick fix, and
   settle the room temperature VDOS of K, Rb and Na together in a full
   pass (question in `open.json`, with the trade-off by temperature). With
-  the measurement of Bednarz and Field, the x0.88 curve is now
-  recommended for the default temperature (see the question).
+  the measurement of Bednarz and Field, the x0.88 curve is recommended
+  for the default temperature (see the question).

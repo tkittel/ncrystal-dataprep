@@ -138,7 +138,8 @@ held source:
 
 - Table 1.1 of Alcock et al. 1994 (from Pearson's handbook) gives 6.465
   Aa at 298K: the cell of fcc Cs-II at 2.3 GPa (Weir et al. 1971, COD
-  9012722), checked on the page image. An upstream error (`open.json`).
+  9012722), checked on the page image. An upstream error, for
+  UPSTREAM_ERRORS.md.
 - arXiv:1703.03972 quotes 6.178 Aa, citing Takemura et al. 1982 (not
   held).
 - A Grueneisen estimate from the heat content between 78 and 293K
@@ -494,15 +495,15 @@ at 293.15 and 20K, with and without Bragg scattering:
   are 7 to 10% too stiff at 298K.
 - Table II of Nuecker and Buchenau 1985: the row 2XY is 2YY, and 3XY at
   50K is printed +32.5 dyn/cm, which makes the model unstable, while
-  Table III follows from it (see Dynamics). For UPSTREAM_ERRORS.md
-  (`open.json`).
+  Table III follows from it (see Dynamics). For UPSTREAM_ERRORS.md.
 - The cell is that at 78K: Anderson and Swenson 1985 would give the
   room temperature volume (`papers_wanted`, `open.json`).
 - The DFPT uses a 4x4x4 q-grid: its interpolation puts the soft
   transverse branch along [110] 28% below a direct calculation at
   q=(1/8,1/8,0). With the proposal from measured phonons it only
   concerns the DFPT alternatives (`open.json`).
-- Upstream errors in Alcock et al. 1994: the bcc Cs cell of Table 1.1
-  and S(250K) in Table 6.5 (`open.json`).
+- Upstream errors in Alcock et al. 1994, for UPSTREAM_ERRORS.md: the bcc
+  Cs cell of Table 1.1, and S(250K) in Table 6.5 (79.552 J/(K mol), where
+  S(240K) plus the integral of Cp/T gives 79.73).
 - The Materials Project entry mp-1 has unstable phonons (pheasy, 27 atom
   supercell, 21% of the DOS imaginary).

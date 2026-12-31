@@ -387,8 +387,8 @@ notes this. The absorption physics is unchanged.
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed data file as final: plots of the heat
-capacity against all 59 measured points of Zhou et al. 2011 (2 to 310K,
-the measured range) and the 29 of Todd 1953 (52 to 296K), of the
+capacity against all 59 measured points of Zhou et al. 2011 (1.92 to
+302.5K) and the 29 of Todd 1953 (52 to 296K), of the
 entropy against the smoothed entropy of Zhou et al. (5 to 298.15K) and
 S(298.16K) of Todd 1953 (59.33(42) J/(K mol), the value Robie and
 Hemingway 1995 give), of the msd of Hf and O against the Uiso of Pathak
@@ -408,8 +408,8 @@ phonon spectra.
   checked against Table 1 of Pathak et al. 2020.
 - At 77K and 20K NCrystal warns that the uij shape of O (O1:
   largest/smallest msd 3.17 at 293K) is only reproduced up to 2.77 and
-  2.2 by the VDOS: the shapes are
-  for 293K. Harmless, as for Y2SiO5.
+  2.2 by the VDOS of `results/` (2.51 and 2.12 by that of the proposed
+  file): the shapes are for 293K. Harmless, as for Y2SiO5.
 - VDOS curves of NCrystal 4.4.6 or of phonondb mp-352 (proposed), and
   the entropy reference (Zhou et al. 2011 preferred to Todd 1953 and Robie
   and Hemingway 1995): for the maintainer.

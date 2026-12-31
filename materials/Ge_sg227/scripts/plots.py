@@ -334,7 +334,7 @@ comment = "Flubacher et al. 1959, smoothed values of their calorimetry \
 (stated accuracy 2% at the lowest temperatures, 0.2% above 20 K). Against Cv \
 = Cp - (Cp - Cv), with Cp - Cv as given in the publication (0.3 to 0.4% of \
 Cp from 240 to 300 K), the harmonic heat capacity of Ge_sg227.ncmat is \
-within 1.3% from 15 to 220 K and 1.4 to 1.6% below from 240 to 300 K, \
+within 1.3% from 15 to 240 K and 1.4 to 1.6% below from 260 to 300 K, \
 consistent with its phonon energies 1.1% too high from the entropy. At 2.5, \
 5 and 10 K it is 20, 14 and 4% above: there the heat capacity comes from the \
 modes below about 2 meV, under the first point of the curve (3.8 meV), below \

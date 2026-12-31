@@ -925,7 +925,7 @@ def datalib():
         ' values of the cubic fit of the publication (Eq. 1, RMS deviation of'
         ' the points 0.3%, which are in a figure only) at steps of 20 K. The'
         ' uncertainty is the 1% of their value at room temperature (Table'
-        ' 1). These values are 1.6 to 3.1% above those of Popov et al. 2010.',
+        ' 1). These values are 1.6 to 3.2% above those of Popov et al. 2010.',
         'heat_capacity', [ { 'temperatures_K' : Tj.tolist(),
                              'cp_J_per_K_mol' : [ round( float( x ), 1 )
                                                   for x in cj ],

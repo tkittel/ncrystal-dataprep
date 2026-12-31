@@ -39,8 +39,8 @@
   data file on the validation page) is 2 to 6% above at 40 to 60K but 10 to
   13% below at 15 to 30K, with a Debye temperature at 0K of 500K: not
   proposed. Their entropies from 510 to 1180K imply phonon energies 3 to 23%
-  below those of the curve (msd 19% larger at 773K, 33% at 1000K), now in
-  the header.
+  below those of the curve (msd 19% larger at 773K, 33% at 1000K), stated
+  in the header.
 
 ## Review of the existing file
 

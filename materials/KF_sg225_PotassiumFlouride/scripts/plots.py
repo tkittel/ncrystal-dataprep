@@ -617,7 +617,7 @@ def validation( b, disp ):
         f' {w[1]["theta0"]:.0f}, {w[2]["theta0"]:.0f} and'
         f' {w[0]["theta0"]:.0f} K, against'
         f' {debye_limit( *elastic() ):.0f} K from the elastic constants at'
-        ' room temperature (Marshall and Miller 1968, as given by Buhrer'
+        ' room temperature (Marshall and Miller 1967, as given by Buhrer'
         ' 1970). Above about 120 K Cp exceeds the harmonic Cv of all of them'
         ' by thermal expansion and anharmonicity, so the plot ends at 300'
         ' K.' )

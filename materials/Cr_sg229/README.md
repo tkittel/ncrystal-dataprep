@@ -151,7 +151,7 @@ with the reason why no measured spectrum is shown, and the spectrum
 recomputed from the force constants of Shaw and Muhlestein 1971 as an
 extra data file. Missing: heat capacity
 over 298K (not transcribed), the measured dispersion of Shaw and
-Muhlestein 1971 (not held).
+Muhlestein 1971 (in a figure only).
 
 ## Open issues
 
