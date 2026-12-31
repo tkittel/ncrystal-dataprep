@@ -2,11 +2,11 @@
 
 ## Summary
 
-- **Structure replaced**: the old file had the cell and positions of
-  Leciejewicz 1961 (COD 2310434, a=3.96, c=5.01 Aa). The new file has the
-  single crystal X-ray refinement of Boher et al. 1985 at 295K (COD
+- **Structure replaced**: the file of NCrystal 4.4.6 had the cell and
+  positions of Leciejewicz 1961 (COD 2310434, a=3.96, c=5.01 Aa).
+  `results/` has the single crystal X-ray refinement of Boher et al. 1985 at 295K (COD
   9012701): a=3.9744, c=5.0219 Aa, Pb z=0.2356, moved from the origin
-  choice 1 of the CIF to the origin choice 2 of the old file (129:2, used
+  choice 1 of the CIF to the origin choice 2 of NCrystal 4.4.6 (129:2, used
   as an example of a setting by tests/scripts/ncmat2hkl2.py). Volume +1.0%, density
   from 9.4358 to 9.3453 g/cm3, Bragg cross sections 0.94% different on
   average.
@@ -22,8 +22,8 @@
   neutron diffraction), as NCrystal extrapolates them from 1.5 meV to too
   many modes below 2 meV.
 - **Proposed** (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, a
-  decision for the maintainer): the curves of the current phonondb, not scaled. Nearly
-  the same curves above 2 meV, msd Pb 0.0178, O 0.0208 Aa^2, and entropy
+  decision for the maintainer): the curves of phonondb at NIMS, not
+  scaled. Nearly the same curves above 2 meV, msd Pb 0.0178, O 0.0208 Aa^2, and entropy
   closer to JANAF (2.6% instead of 5.5% in phonon energy at 298K).
 
 ## Review of the existing file
@@ -33,20 +33,20 @@
 | COD 9012701 (Boher 1985, X-ray single crystal, 295K) | 3.9744 5.0219 | 79.33 | 9.345 | 2.313 | |
 | COD 9012700 (Boher 1985, X-ray in cryostat, 295K) | 3.9744 5.0220 | 79.33 | 9.345 | 2.312 | 0.05% |
 | COD 9012697 (Boher 1985, neutron, 300K, Cmma setting) | 3.9777 5.0259 | 79.52 | 9.322 | 2.312 | 0.29% |
-| COD 2310434 (Leciejewicz 1961, neutron), old file | 3.96 5.01 | 78.57 | 9.436 | 2.309 | 0.94% |
+| COD 2310434 (Leciejewicz 1961, neutron), NCrystal 4.4.6 | 3.96 5.01 | 78.57 | 9.436 | 2.309 | 0.94% |
 | mp-19921 (relaxed) | 3.9995 5.2598 | 84.14 | 8.811 | 2.326 | 3.47% |
 | phonondb mp-19921 (PBEsol) | 3.9890 5.0528 | 80.40 | | | |
-| new file | 3.9744 5.0219 | 79.33 | 9.345 | 2.313 | 0.28% (0.00% without uij) |
+| `results/` | 3.9744 5.0219 | 79.33 | 9.345 | 2.313 | 0.28% (0.00% without uij) |
 
 The review finding is confirmed: the 1961 cell is 0.36% (a) and 0.24%
 (c) smaller than all three refinements of Boher et al., which agree
 within 0.1%. The four-circle single crystal refinement (COD 9012701) is
 used. The CIF has origin choice 1 (O at 0,0,0), the file keeps the
-origin choice 2 of the old file (positions shifted by 1/4,-1/4,0). The
-PBE cell of mp-19921 is far too long along c (lone pair layers), so it
+origin choice 2 of NCrystal 4.4.6 (positions shifted by 1/4,-1/4,0). The
+DFT cell of mp-19921 is far too long along c (lone pair layers), so it
 is no longer listed.
 
-The old header said the phase transforms into beta-PbO "around
+The header of NCrystal 4.4.6 said the phase transforms into beta-PbO "around
 763-873K". NIST-JANAF (table O-005) has the red (alpha) to yellow (beta)
 transition at 762K. Below 208K alpha-PbO is slightly distorted
 (incommensurately modulated, from the title of Moreau et al. 1989, and Boher
@@ -54,7 +54,7 @@ et al. 1985 describe a ferroelastic transition). The header says so, the
 file describes the tetragonal phase. Risold et al. 1998 is kept as
 reference.
 
-Review findings, checked: the old msd of Pb (0.0236 Aa^2) is 1.37 times
+Review findings, checked: the msd of Pb in NCrystal 4.4.6 (0.0236 Aa^2) is 1.37 times
 the phonopy value of phonondb (0.0172), 1.55 times Boher's X-ray Uiso
 (0.0152) and 1.27 times his neutron Ueq (0.0185). The X-ray Uiso of O
 (0.0101) is far below the neutron value (0.0236). The neutron values are
@@ -68,7 +68,7 @@ more reliable for O.
   0.0185, O 0.0236 Aa^2 (Pb nearly isotropic, O U33 0.0342 against U11
   0.0184).
 - COD 2310434: J. Leciejewicz, Acta Cryst. 14, 1304 (1961),
-  https://doi.org/10.1107/S0365110X61003892. Old file.
+  https://doi.org/10.1107/S0365110X61003892. NCrystal 4.4.6.
 - mp-19921 (CC BY 4.0): CIF. The Materials Project has no phonons for it.
 - phonondb mp-19921 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/f4723f6f-8050-49d9-909c-68196ed68b1b.
@@ -95,12 +95,12 @@ the VDOS), from phonopy at 293K:
 | O (2a, -4m2) | 0.01515, 0.02994 | 0.74 | 0.0184, 0.0342 |
 
 The shapes agree with the neutron values. `compare.check_uij` (d>0.5 Aa,
-1262 hkl) agrees to 2e-13. With U11 and U33 of O swapped the deviation is
-3000.
+1202 hkl) agrees to 4e-14. With U11 and U33 of O swapped the deviation is
+6.
 
 ## Dynamics
 
-| | old file | proposed (phonondb) | measured |
+| | NCrystal 4.4.6 | proposed (phonondb) | measured |
 | --- | --- | --- | --- |
 | msd Pb at 293K [Aa^2] | 0.0236 | 0.0178 | 0.0185 (neutron), 0.0152 (X-ray) |
 | msd O at 293K [Aa^2] | 0.0276 | 0.0208 | 0.0236 (neutron), 0.0101 (X-ray) |
@@ -114,20 +114,20 @@ The shapes agree with the neutron values. `compare.check_uij` (d>0.5 Aa,
 
 ![msd](results/plots/msd.svg)
 
-The old curves and those of the current phonondb are nearly the same
-above 2 meV. The old ones start at 1.5 meV with a density that NCrystal
+The curves of NCrystal 4.4.6 and those of phonondb at NIMS are nearly the
+same above 2 meV. Those of NCrystal 4.4.6 start at 1.5 meV with a density that NCrystal
 extrapolates as E^2 to twice as many modes below 2 meV as phonondb has,
 which gives the large msd. The phonondb curves agree with the neutron
 displacements within 12% and with the entropy within 3% near room
 temperature. The entropy implies phonon energies that fall by 12% from
-100 to 700K, and Cp exceeds Cv by 11-14% above 500K: strong
+100 to 700K, and Cv is 11 to 14% below Cp from 500 to 700K: strong
 anharmonicity, which no harmonic curve can follow. The proposed file has
 the phonondb curves unscaled.
 
 ## Validation
 
-No measured cross sections (EXFOR). Old, new and proposed file at 293.15
-and 77K:
+No measured cross sections (EXFOR). The files of NCrystal 4.4.6,
+`results/` and `output/` (proposed) at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -143,8 +143,9 @@ measured phonon spectra are in `input/`, so they are not shown.
 
 ## Open issues
 
-- Decision: replace the VDOS curves by those of the current phonondb
-  (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`).
+- Decision: replace the VDOS curves by those of phonondb at NIMS
+  (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, question in
+  `open.json`).
 - The full text of Boher et al. 1985 was not read:
   the temperature series of displacements and the low temperature phase.
 

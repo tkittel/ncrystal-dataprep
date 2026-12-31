@@ -26,8 +26,9 @@ Changes of `results/Na_sg229.ncmat` against Na_sg229.ncmat of NCrystal
 Not changed: the VDOS curve (phonons at 90K), too stiff at room
 temperature. As for K_sg229 and Rb_sg229, the curve with energies scaled
 to the entropy at 298K is shown by default on the validation page, with
-the trade-off in numbers, and the choice is a question for the maintainer
-(`open.json`).
+the trade-off in numbers. The maintainer decided to keep the curve, and to
+settle a room temperature VDOS for K, Rb and Na together in a later full
+pass.
 
 ## Review of the existing file
 
@@ -35,7 +36,7 @@ the trade-off in numbers, and the choice is a question for the maintainer
   293K, Na at (0,0,0), as the file (density 0.9666 g/cm3). Alcock et al.
   1994 (Table 1.1) adopt 0.4291 nm at 298K. COD 9011002 (Barrett 1956,
   78K) has a=4.235 Aa (-1.3%): listed as compatible, with its temperature
-  in the header. mp-127 (PBE) has a=4.2081 Aa (-1.9%), same pattern
+  in the header. mp-127 (DFT) has a=4.2081 Aa (-1.9%), same pattern
   (Bragg cross sections 7.1% apart on average from 0.5 to 7 Aa, from the
   cell alone): listed as compatible.
 - Header: as listed above. The VDOS chapter (Crossref): H. R. Schober and
@@ -61,7 +62,8 @@ the trade-off in numbers, and the choice is a question for the maintainer
   (1988) 396, https://doi.org/10.1107/S0108767387011929: B=7.9(2) Aa^2 at
   293K (Table 1), from two X-ray studies (Kumar, Valvoda and Viswamitra
   1971, Field and Medlin 1974, Table 2).
-- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441: model fitted
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970: model fitted
   to a 90K density of states (6.6(2) Aa^2 at 293K), and p. 445, where Na
   is named as the case where anharmonicity explains the gap to the
   measurement.
@@ -184,6 +186,6 @@ dispersion plot, Bragg edge data.
 ## Open issues
 
 - The VDOS is too stiff at room temperature. Decided with the
-  maintainer: keep it for now, and settle a room temperature VDOS for K,
-  Rb and Na together in a later full pass (e.g. from the force constants
+  maintainer: keep it, and settle a room temperature VDOS for K, Rb and
+  Na together in a later full pass (e.g. from the force constants
   of Millington and Squires 1971).

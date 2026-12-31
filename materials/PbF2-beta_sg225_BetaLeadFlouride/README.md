@@ -14,21 +14,21 @@
   (kX units and high temperature), dead phonondb address replaced,
   OCLIMAX authors corrected, tool name dropped, note that both sites are
   cubic.
-- VDOS curves unchanged: they agree with the current phonondb entry and
-  with NIST-JANAF (entropy 3% below, as expected from thermal expansion).
+- VDOS curves unchanged: they agree with the phonondb entry at NIMS
+  (retrieved 2026-12-13) and with NIST-JANAF (entropy 3% below, as expected from thermal expansion).
 - No measured total cross sections of PbF2 were found in EXFOR.
 - The file name misspells Fluoride (already listed in FILE_NAMES.md).
 
 ## Review of the existing file
 
-The old file cites Mills et al. (Eur. J. Mineral. 23 (2011) 695, COD
+The file of NCrystal 4.4.6 cites Mills et al. (Eur. J. Mineral. 23 (2011) 695, COD
 9015789): fluorocronite, the natural mineral, a=5.9306 Aa. For the
 synthetic compound:
 
 | Source | a [Aa] |
 | --- | --- |
-| COD 9015789 (Mills et al. 2011, natural, old file) | 5.9306 |
-| COD 9014557 (Achary and Tyagi 2005, synthetic, new file) | 5.9397 |
+| COD 9015789 (Mills et al. 2011, natural, NCrystal 4.4.6) | 5.9306 |
+| COD 9014557 (Achary and Tyagi 2005, synthetic, `results/`) | 5.9397 |
 | COD 9009027 (Wyckoff 1963) | 5.92732 (5.9393 if kX) |
 | COD 1530196 (Koto, Schulz and Huggins 1980) | 6.002 |
 | mp-315 (Materials Project) | 5.9159 |
@@ -48,7 +48,7 @@ Phase range: NIST-JANAF (tables F-091 alpha, F-092 beta) has the alpha
 (orthorhombic) to beta transition at 583K and melting at 1103K. At 298K
 alpha has the lower enthalpy of formation (-676.97 against -675.99
 kJ/mol), so beta is metastable at room temperature, where it persists
-once formed. The old header said it is stable. The Cp of JANAF peaks near
+once formed. The header of NCrystal 4.4.6 said it is stable. The Cp of JANAF peaks near
 700K (superionic transition, mobile fluoride ions), which a harmonic VDOS
 does not describe: noted in the header.
 
@@ -76,7 +76,7 @@ uij.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-against the current phonondb entry (analysed with phonopy,
+against the phonondb entry at NIMS (analysed with phonopy,
 `scripts/phonons.py`, no imaginary modes) and the total DOS of the
 Materials Project:
 
@@ -110,8 +110,8 @@ transition. No measured Debye-Waller factors could be read (Koto et al.
 
 ## Validation
 
-Old and new file, and the phonondb variant, at 293.15 and 77K: only the
-Bragg edges move:
+The files of NCrystal 4.4.6 and `results/`, and the phonondb variant, at
+293.15 and 77K: only the Bragg edges move:
 
 ![Cross sections](results/plots/xs.svg)
 

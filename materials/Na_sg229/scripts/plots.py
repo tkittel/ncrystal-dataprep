@@ -256,13 +256,13 @@ title = "thermal and epithermal neutrons"
 cfg = [""]
 extra_cfg = ["bragg=0", "temp=77K"]
 comment = "Joki et al. 1955 (EXFOR has no sample description or temperature) \
-are 7.5% above Na_sg229.ncmat from 0.1 to 10 eV (mean ratio 1.076 at 0.1 to \
-1 eV, scatter 3%) and 9% below 0.1 eV. The offset is flat, where the phonon \
-spectrum hardly matters (scaled by 0.937, it changes the curve by less than \
-0.6% below the Bragg cut-off at 6.07 Aa, 2.2 meV), so it is probably from the \
-sample: K and Rb measured in the same work are 9% above and 13% below. Above \
-1.27 eV the vacuum distilled metal of Hodgson et al. 1952 agrees (mean ratio \
-0.99, scatter 8%)."
+are 7.5% above Na_sg229.ncmat from 0.1 to 10 eV (mean ratio 1.076 at 0.1 to 1 \
+eV, scatter 3%) and 9% above it below 0.1 eV. The offset is flat, where the \
+phonon spectrum hardly matters (scaled by 0.937, it changes the curve by less \
+than 0.6% below the Bragg cut-off at 6.07 Aa, 2.2 meV), so it is probably from \
+the sample: K and Rb measured in the same work are 9% above and 13% below. \
+Above 1.27 eV the vacuum distilled metal of Hodgson et al. 1952 agrees (mean \
+ratio 0.99, scatter 8%)."
 xmin = 1e-3
 xmax = 12
 

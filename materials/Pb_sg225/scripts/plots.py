@@ -40,6 +40,7 @@ import numpy as np
 import produce
 from produce import butt_B, butt_dB, electronic_entropy, fn, mass, table
 from scipy.interpolate import PchipInterpolator
+from scipy.optimize import brentq
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -677,7 +678,7 @@ REF_STEDMAN = { 'authors' : [ 'R.Stedman', 'L.Almqvist', 'G.Nilsson' ],
                 ' of aluminum and lead', 'publication' : 'Physical Review 162'
                 ' (1967) 549-557', 'year' : 1967,
                 'doi' : '10.1103/PhysRev.162.549' }
-REF_GILAT = { 'authors' : [ 'G.Gilat' ], 'title' : 'Phonon density of states'
+REF_GILAT = { 'authors' : [ 'G.Gilat' ], 'title' : 'Phonon density states'
               ' in lead', 'publication' : 'Solid State Communications 3'
               ' (1965) 101-103', 'year' : 1965,
               'doi' : '10.1016/0038-1098(65)90232-2' }
@@ -685,7 +686,7 @@ REF_BUTT = { 'authors' : [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                            'G.Heger' ],
              'title' : 'Compilation of temperature factors of cubic'
              ' elements', 'publication' : 'Acta Crystallographica A44 (1988)'
-             ' 396-398', 'year' : 1988, 'doi' : '10.1107/S0108767387011929' }
+             ' 396-399', 'year' : 1988, 'doi' : '10.1107/S0108767387011929' }
 REF_LISHER = { 'authors' : [ 'E.J.Lisher' ],
                'title' : 'The Debye-Waller factor of lead from 296 to 550 K',
                'publication' : 'Acta Crystallographica A32 (1976) 506-509',
@@ -859,7 +860,7 @@ cfg = [""]
 comment = "Thick samples of cast lead have large grains, which weakens Bragg \
 scattering (extinction): below 0.1 eV, Havens 1947 and 1952 are 44% below \
 Pb_sg225.ncmat (median), Kanda et al. 1976 (block and pellets) 27%, and \
-Muhrer et al. 2007 (blocks of 3.8 and 7.6 cm) 4% from 5 to 30 meV. The total \
+Muhrer et al. 2007 (blocks of 3.8 and 7.6 cm) 2% from 5 to 30 meV. The total \
 cross section of a polycrystal hardly depends on the phonons: Bragg and \
 inelastic scattering change in opposite ways (all the curves within 0.1% of \
 each other against Muhrer et al. from 30 to 100 meV). Above 0.1 eV most \
@@ -909,7 +910,7 @@ cfg = ["bragg=0"]
 comment = "Single crystals away from Bragg peaks test the inelastic \
 scattering and so the phonons, within the limits of the incoherent \
 approximation (lead scatters almost only coherently). Below the Bragg cut-off \
-(2.5 meV) Zhitarev et al. 1981 are 3 to 16% above Pb_sg225.ncmat (1 to 14% \
+(2.5 meV) Zhitarev et al. 1981 are 4 to 16% above Pb_sg225.ncmat (2 to 14% \
 above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 \
 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at \
 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: \
@@ -1078,6 +1079,79 @@ def rms_against_table( key, s = 1.0 ):
     r = E / w - 1
     return 100 * np.sqrt( ( r**2 ).mean() ), 100 * r.mean()
 
+def more_numbers( cs ):
+    # Printed: further numbers quoted in the README and the validation
+    # comments.
+    Tj, _, Sj = janaf()
+    for lbl, ( E, g ), *_ in cs:
+        ds = [ compare.entropy( E, g, t ) / ( Sj[Tj == t][0]
+                                             - electronic_entropy( t ) ) - 1
+               for t in ( 100, 600 ) ]
+        print( f'{lbl}: entropy against NIST-JANAF (Ce of Stedman et al.'
+               f' removed) at 100K {100 * ds[0]:+.1f}%, 600K'
+               f' {100 * ds[1]:+.1f}%' )
+    print( 'Cv at 100K:', ' '.join( f'{c[3]( 100 ):.3f}' for c in cs ),
+           'J/(K mol)' )
+    E, g = cs[2][1]
+    t3 = table3()
+    print( 'fit at 80K: Cv against C_calc of Stedman et al. at', ' '.join(
+        f'{t:g}K {100 * ( compare.cv( E, g, t ) / c - 1 ):+.1f}%'
+        for t, c in zip( t3['T'], t3['C_calc'], strict = True )
+        if t in ( 10, 20, 30, 100, 300 ) ) )
+    em = 2.22 * THZ * 1e-3
+    pos = E > 0
+    mom = [ np.trapezoid( f * g[pos], E[pos] ) / np.trapezoid( g, E )
+            for f in ( ( em / E[pos] )**2, em / E[pos], ( E[pos] / em )**2 ) ]
+    print( 'fit at 80K: <(nu_m/nu)^2> <nu_m/nu> <(nu/nu_m)^2> (nu_m 2.22'
+           ' THz):', ' '.join( f'{m:.3f}' for m in mom ) )
+    for lbl, ( E, g ), *_ in cs[:3]:
+        low = E <= 2.6e-3
+        frac = np.trapezoid( g[low], E[low] ) / np.trapezoid( g, E )
+        print( f'{lbl}: modes below 2.6 meV {100 * frac:.1f}%' )
+    q, w, m = stedman_all()
+    r = np.sort( bvk.energies( produce.shells( 'stedman' ), mass, q ),
+                 axis = 1 )[:, ::-1] / w - 1
+    print( 'fit at 80K against Table I: rms of the interpolated values'
+           f' {100 * np.sqrt( ( r[~m]**2 ).mean() ):.1f}%' )
+    TL, BL = produce.lisher()
+    ml = BL / ( 8 * np.pi**2 )
+    for t, mt in zip( TL, ml, strict = True ):
+        dm = mt - cs[1][2]( t )
+        print( f'Bragg too strong at {t:g}K with the msd of the proposal'
+               ' against Lisher 1976, at d = 1, 2 Aa:', ' '.join(
+                   f'{np.exp( ( 2 * np.pi / d )**2 * dm ):.3f}'
+                   for d in ( 1, 2 ) ) )
+    E, g = produce.curve( 'stedman' )
+    se = produce.scale_entropy()
+    x = brentq( lambda x: produce.msd( x * se * E, g, TL[-1] ) - ml[-1],
+                0.5, 1.0 )
+    print( f'energies of the proposal times {x:.3f} give the msd of Lisher at'
+           f' {TL[-1]:g}K' )
+    rise = day_msd( 507, m2 = 6.1e-9 ) - day_msd( 296, m2 = 6.1e-9 )
+    print( f'msd rise from 296 to 507K with m2/10 of Day et al.: {rise:.4f}'
+           ' Aa^2' )
+    en, xs, cols = compare.exfor( '11782007' )
+    sel = np.asarray( cols['TEMP'] ) == 296
+    m = NC.load( f'{out / fn};temp=296K' )
+    print( '11782007 at 296K, measured and absorption cross section:',
+           ', '.join( f'{1e3 * e:.2f} meV {x:.2f} and'
+                      f' {m.absorption.xsect( wl = NC.ekin2wl( e ) ):.2f} b'
+                      for e, x in zip( en[sel][:2], xs[sel][:2],
+                                       strict = True ) ) )
+    for lbl, f in files():
+        for sub in ( '30528007', '41323008', '13761010' ):
+            en, r, _ = ratio( f, sub, ';bragg=0' )
+            r = r[en < 0.1]
+            print( f'{sub} against {lbl} (bragg=0) below 0.1 eV: mean'
+                   f' {r.mean():.3f}, median {np.median( r ):.3f},'
+                   f' {r.min():.3f} to {r.max():.3f}' )
+        en, r, _ = ratio( f, '14141002' )
+        bands = ( ( 1.5e-4, 5e-4 ), ( 5e-4, 1e-3 ), ( 1e-3, 2.5e-3 ),
+                  ( 5e-3, 3e-2 ), ( 3e-2, 0.1 ) )
+        print( f'14141002 against {lbl}: median', ', '.join(
+            f'{np.median( r[( en >= lo ) & ( en < hi )] ):.4f} at'
+            f' {lo * 1e3:g} to {hi * 1e3:g} meV' for lo, hi in bands ) )
+
 def export_validation():
     se = produce.scale_entropy()
     sb = produce.scale_butt()
@@ -1105,6 +1179,7 @@ def main():
     plot_xs( plt )
     plot_xs_cold( plt )
     plot_xs_exfor( plt )
+    more_numbers( cs )
     export_literature()
     export_validation()
 

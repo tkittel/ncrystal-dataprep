@@ -19,7 +19,7 @@
   frequency shifts measured by Stedman et al. from 80 to 300K give 2.6%,
   the entropy 3.4%.
 - msd at 296K: proposal 0.0275 Aa^2, 1.9% below Lisher 1976 (neutron
-  powder diffraction, B 2.21(5) Aa^2, 0.9 of his stated accuracy). At
+  powder diffraction, B 2.21(5) Aa^2, 0.8 of his stated accuracy). At
   293K the proposal (0.0272) is 11% below the value recommended by Butt et
   al. 1988 (0.0306(9) Aa^2), which is the average of Lisher and three X-ray
   studies. Scaled to Butt et al. (`output/Pb_sg225_butt.ncmat`) the msd is
@@ -27,12 +27,12 @@
   measurements favour the proposal.
 - Above room temperature the measured msd rises much faster than any
   single VDOS allows (Lisher, and the gamma-ray data of Day, Mullen and
-  Shukla 1995, which agree on the rise within 2%): Lisher is 14% above
+  Shukla 1995, which agree on the rise within 2.2%): Lisher is 14% above
   the proposal at 396K and 44% at 550K. Day et al. find the departure
   from the quasi-harmonic model significant from about 420K.
 - Bragg cross sections at 293.15K, against the proposal: NCrystal 4.4.6
   +14.4% at 1 Aa and +6.8% at 2 Aa, scaled to Butt et al. -11.2% and
-  -6.0%. At 20K all candidates are within 2% at 1 Aa.
+  -6.0%. At 20K all candidates are within 2.1% at 1 Aa.
 - Total cross sections hardly separate the candidates: in polycrystals
   Bragg and inelastic scattering compensate (within 0.1% from 30 to 100
   meV), and single crystal data (Grabcev et al. 1979, Zhitarev et al.
@@ -79,7 +79,7 @@ fit to Stedman et al.
 
 Structure and header: the cell a=4.9505 Aa (COD 9008477) agrees with
 Straumanis 1949 at 25C (COD 9012004, 4.95004 Aa, 0.01%) and is kept.
-mp-20483 (PBE) has a=4.9895 Aa (0.8% larger) and is compatible. The site
+mp-20483 (DFT) has a=4.9895 Aa (0.8% larger) and is compatible. The site
 is written as 0 0 0 (4a) as in the CIF. The title line, phase range (0 to
 600.6K, the melting point of NIST-JANAF table Pb-002) and source of the
 dynamics are added (docs/ncmat_style.md).
@@ -253,7 +253,7 @@ harmonic VDOS allows. Lisher is above the proposal by 2, 14, 25, 36 and
 44% at 296, 396, 445, 495 and 550K. The rise from 296 to 507K is 0.0366
 Aa^2 by Lisher and 0.0358 by the parameters of Day et al. (Table I),
 against 0.0195 of the proposal, and from 296 to 550K 0.0452 and 0.0443
-against 0.0235: the two independent measurements agree within 2%, and
+against 0.0235: the two independent measurements agree within 2.2%, and
 the anharmonic part is as large as the harmonic one at 550K. This
 supports the printed m2 of Day et al. (with m2 ten times smaller the rise
 to 507K would be 0.0265). Day et al. call the departure from their
@@ -308,8 +308,9 @@ measured ones (both reproduce within 2.3%).
 `scripts/produce.py` computes the VDOS on a 128^3 mesh (with bvk.curve),
 and the scaling factors: entropy at 298.15K of NIST-JANAF minus the
 electronic entropy integrated from Ce of Table III (0.967), and the msd
-of Butt et al. (0.911). `scripts/plots.py` makes the plots and prints all
-numbers quoted here.
+of Butt et al. (0.911). `scripts/plots.py` makes the plots and prints the
+numbers of the text and tables, except those taken from the papers and
+the fits with other numbers of shells.
 
 A DFPT calculation would not settle the open question. The dispersion is
 measured to 2%, better than DFPT does for Pb (spin-orbit coupling changes
@@ -328,7 +329,7 @@ Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
 
 - Polycrystals: thick samples of cast lead have large grains (extinction):
   below 0.1 eV Havens 1947 and 1952 are 44% below the proposal (median),
-  Kanda et al. 1976 27%, Muhrer et al. 2007 4% from 5 to 30 meV. From 30
+  Kanda et al. 1976 27%, Muhrer et al. 2007 2% from 5 to 30 meV. From 30
   to 100 meV Muhrer et al. are 2% above all candidates alike. Above 0.1
   eV Muhrer et al., Xue et al., Waschkowski and Koester and Wood are 2 to
   3% above, Havens 1952 2% below, Kanda et al. 6 to 11% below (not a
@@ -337,9 +338,9 @@ Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
   1% below the proposal, 8% above NCrystal 4.4.6, 8% below the curve
   scaled to Butt et al. (8 to 11% below the proposal from 2 to 4 meV, 0
   to 8% above from 5 to 25 meV, 9 to 13% below from 33 to 84 meV).
-  Zhitarev et al. 1981 (0.19 to 0.48 meV, 295K) 3 to 16% above the
-  proposal, 1 to 14% above the curve scaled to Butt et al. Harvey et al.
-  1977 (orientation not given) are 20 to 47% above all candidates below
+  Zhitarev et al. 1981 (0.19 to 0.48 meV, 295K) 4 to 16% above the
+  proposal, 2 to 14% above the curve scaled to Butt et al. Harvey et al.
+  1977 (orientation not given) are 12 to 30% above all candidates below
   0.1 eV (medians), with Bragg peaks.
 - Palevsky et al. 1955 (EXFOR 11782007, unpublished, cold
   neutrons at 109, 296 and 573K) is not used: at 296K it gives 1.98 b at

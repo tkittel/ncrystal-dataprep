@@ -71,12 +71,12 @@ them an error in the data:
   Ramirez-Cuesta only. Neither reference has a DOI.
 - I is at (0,0,1/2), the CIF at (1/2,1/2,1/2): the same 4b orbit.
 
-The VDOS curves: comparison with the current phonondb entry (see the
-triage notes) shows they are its force constants without the LO-TO
-splitting, shifted down by half the grid step (0.1 meV) and with extra
-weight below 5 meV (+29% Na and +31% I at 2 meV against the smoothed
-phonondb curves). That extra weight, not the missing LO-TO splitting,
-makes them too soft for the measurements below.
+The VDOS curves: comparison with the phonondb entry at NIMS shows they are
+its force constants without the LO-TO splitting, shifted down by half the
+grid step (0.1 meV) and with extra weight below 5 meV (+49% for Na and I
+at 2 meV, +29% and +30% at 3 meV, against the phonondb curves of
+`output/`). That extra weight, not the missing LO-TO splitting, makes them
+too soft for the measurements below.
 
 ## Sources
 
@@ -317,8 +317,10 @@ this README.
   253 (1998), https://doi.org/10.1107/S0108767397017388
 - M. E. Manley et al., Phys. Rev. B 79, 134304 (2009),
   https://doi.org/10.1103/PhysRevB.79.134304
-- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 323, 359 (1986)
-  (EXFOR 22001022)
+- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 323, 359 (1986),
+  https://doi.org/10.1007/BF01283794 (EXFOR 22001022)
+- L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 292, 95 (1979),
+  https://doi.org/10.1007/BF01434635 (EXFOR 21660017)
 - A. Togo, phonondb, mp-23268,
   https://mdr.nims.go.jp/datasets/b7d4b9cc-2889-44ae-9d62-bb87943802b4
 - A. Togo and I. Tanaka, Scr. Mater. 108, 1 (2015),

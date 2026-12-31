@@ -27,7 +27,7 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
 
 - Cell a=3.52387 Aa, density 8.908 g/cm3: agrees with Jette and Foote
   (3.5168 kX = 3.5239 Aa at 25C) and Suh et al. (3.524 Aa at 293K)
-  (`results/plots/structures.svg`). mp-23 (PBE, moment 0.71 muB) is 1.4%
+  (`results/plots/structures.svg`). mp-23 (DFT, moment 0.71 muB) is 1.4%
   smaller. No quick fix needed.
 - VDOS too soft, as triage found: msd at 293.15K 0.005145 Aa^2, 9.8% above
   Butt et al. 1988 (0.00469(13), 3.6 standard deviations) and 11% above the
@@ -40,10 +40,11 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   0.985, so the temperature of the digitised curve cannot explain 5%.
 - Scaled by 1.05 (`output/`): msd 0.004688 Aa^2 at 293.15K (fits Butt),
   Bragg cross sections at 293.15K +3.2% at 1 Aa and +1.1% at 2 Aa, total
-  -0.13% at 1 Aa and +0.27% at 2 Aa. But against NIST-JANAF it is too hard:
+  (with absorption) -0.11% at 1 Aa and +0.22% at 2 Aa, at most 0.3%. But against NIST-JANAF it is too hard:
   Cv/Cp-1 -1.8% at 100K, entropy energies -0.4 to -2.3% from 100 to 300K.
   Calorimetry suggests a factor of about 1.02 to 1.03, the Debye-Waller
-  factor 1.05. Not adopted: a decision for the maintainer (`open.json`).
+  factor 1.05. Not adopted: the maintainer decided to keep the curve (see
+  Open issues).
 - Magnetic Bragg scattering: magnetic amplitude about 2.7 fm/muB x 0.6 muB
   = 1.6 fm against b = 10.3 fm, so at most about 2% of the nuclear Bragg
   intensity (less with the form factor), not modelled by NCrystal.
@@ -90,7 +91,7 @@ The sets spread by about 10%, so EXFOR does not test the VDOS.
 
 ## Open issues
 
-- VDOS too soft (msd +10%). Decided with the maintainer: kept for now,
-  and first on the shortlist for a further round of materials (e.g.
+- VDOS too soft (msd +10%). Decided with the maintainer: kept, and
+  first on the shortlist for a further round of materials (e.g.
   recomputed from the force constants of Kresch et al. 2007).
 - Magnetic scattering not included (NCrystal feature).

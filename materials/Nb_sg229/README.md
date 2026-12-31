@@ -54,7 +54,10 @@ note on the softness of the VDOS.
   melting point 2745(7)K, gamma 7.81 (7.79 to 7.85 in its Table 1),
   superconducting below 9.29K, Table 15 (Cp, S from 10 to 298.15K) in
   `input/arblaster2017_table15.csv`.
-- Butt et al. 1988 and Sears and Shelley 1991 (tables in `input/*.csv`).
+- N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
+  (1988) 396, https://doi.org/10.1107/S0108767387011929, and V. F. Sears
+  and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970 (tables in `input/*.csv`).
 - NIST-JANAF Nb-002 (fetched, superseded by Arblaster 2017 below 298K).
 - EXFOR search (`ncdataprep exfor '41-NB-93' --emax 10`, EXFOR of
   2026-09-08): 32 subentries. Used: 31668002 (Wang et al. 2011), 11751005
@@ -83,7 +86,8 @@ Project phonons were used.
 Phonon energies 3.6% higher (all scaled) would match B=0.49 Aa^2: the
 Bragg cross section at 293K would rise by 3.0% at 1 Aa (5.9% at 0.6 Aa,
 1.0% at 1.8 Aa), inelastic scattering drop by 5% at 1 Aa, and the total
-change by less than 0.3% from 0.6 to 6 Aa.
+change by less than 0.3% from 0.6 to 6 Aa, except just beyond the Bragg
+cut-off at 4.67 Aa (-0.4%).
 
 ## Validation
 

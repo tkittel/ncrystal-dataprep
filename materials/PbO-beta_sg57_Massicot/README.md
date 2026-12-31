@@ -2,9 +2,10 @@
 
 ## Summary
 
-- **Structure replaced**: the old file had the cell and positions of Kay
-  1961 (COD 2311040), whose c axis (4.775 Aa) is 0.5% longer than in all
-  later work. The new file has the neutron Rietveld refinement of Hill 1985
+- **Structure replaced**: the file of NCrystal 4.4.6 had the cell and
+  positions of Kay 1961 (COD 2311040), whose c axis (4.775 Aa) is 0.5%
+  longer than in all later work. `results/` has the neutron Rietveld
+  refinement of Hill 1985
   (COD 9007710): a=5.8931, b=5.4904, c=4.7528 Aa (Pbcm, 57:abc). Volume
   -0.4%, density from 9.6024 to 9.6413 g/cm3. Bragg cross sections change
   by 1.6% on average. The first edge, (100), stays at 11.79 Aa.
@@ -15,8 +16,8 @@
   mp-20878 dropped from the compatible entries (its relaxed cell is 5.4%
   larger in volume), dead phonondb address, tool name and OCLIMAX authors
   fixed.
-- VDOS curves unchanged. They agree with the measured entropy within 1.5%
-  in phonon energy. The msd at 293K is 7-12% above the displacements of
+- VDOS curves unchanged. They agree with the measured entropy within 2%
+  in phonon energy (100 to 300K). The msd at 293K is 7-12% above the displacements of
   Hill.
 
 ## Review of the existing file
@@ -24,34 +25,34 @@
 | Source | a, b, c [Aa] | V [Aa^3] | Density | Pb-O [Aa] | Bragg, mean diff. to COD 9007710 |
 | --- | --- | --- | --- | --- | --- |
 | COD 9007710 (Hill 1985, neutron powder) | 5.8931 5.4904 4.7528 | 153.78 | 9.641 | 2.221-2.481 | |
-| COD 2311040 (Kay 1961, neutron), old file | 5.891 5.489 4.775 | 154.40 | 9.602 | 2.214-2.487 | 1.57% |
+| COD 2311040 (Kay 1961, neutron), NCrystal 4.4.6 | 5.891 5.489 4.775 | 154.40 | 9.602 | 2.214-2.487 | 1.57% |
 | COD 2310433 (Leciejewicz 1961, neutron) | 5.876 5.476 4.743 | 152.62 | 9.715 | 2.165-2.498 | 3.91% |
 | mp-20878 (relaxed) | 6.1014 5.6211 4.7283 | 162.16 | 9.143 | 2.232-2.474 | 5.55% |
 | phonondb mp-20878 (PBEsol) | 5.9148 5.5215 4.7155 | 154.00 | | | |
-| new file | 5.8931 5.4904 4.7528 | 153.78 | 9.641 | 2.221-2.481 | 0.12% (0.22% without uij) |
+| `results/` | 5.8931 5.4904 4.7528 | 153.78 | 9.641 | 2.221-2.481 | 0.12% (0.22% without uij) |
 
 The review finding is confirmed: Kay's c is 0.47% above Hill's, while a
-and b agree within 0.04%. The old positions are a symmetry equivalent of
-Kay's. Hill's refinement (with anisotropic displacements) supersedes both 1961
-studies. The PBE cell of mp-20878 is
+and b agree within 0.04%. The positions of NCrystal 4.4.6 are a symmetry
+equivalent of Kay's. Hill's refinement (with anisotropic displacements) supersedes both 1961
+studies. The DFT cell of mp-20878 is
 much too large along a and b (lone pair layers), so it is no longer
 listed as compatible, but Kay's entry is.
 
-The old header said the phase "exists at higher temperatures and
-pressures", melts "around ~1100K" and turns into alpha-PbO below
+The header of NCrystal 4.4.6 said the phase "exists at higher temperatures
+and pressures", melts "around ~1100K" and turns into alpha-PbO below
 "763-873K". NIST-JANAF (tables O-005 and O-006) has the red (alpha) to
-yellow (beta) transition at 762K and the melting point at 1159K. The
-reference of the old header (Risold et al. 1998) is kept. Below
-762K beta-PbO is metastable (Delta_fG at 298K: alpha -189.28, beta -188.65
-kJ/mol), but it persists at room temperature and is the mineral
-massicot. The header now says so.
+yellow (beta) transition at 762K and the melting point at 1159K. Its
+reference (Risold et al. 1998) is kept. Below 762K beta-PbO is metastable
+(Delta_fG at 298K: alpha -189.28, beta -188.65 kJ/mol), but it persists at
+room temperature and is the mineral massicot. The header of `results/`
+says so.
 
 ## Sources
 
 - COD 9007710: R. J. Hill, Acta Cryst. C 41, 1281 (1985). Synthetic PbO,
   neutron powder, room temperature. Cell and positions used.
 - COD 2311040: M. I. Kay, Acta Cryst. 14, 80 (1961),
-  https://doi.org/10.1107/S0365110X61000309. Old file, compared.
+  https://doi.org/10.1107/S0365110X61000309. NCrystal 4.4.6, compared.
 - COD 2310433: J. Leciejewicz, Acta Cryst. 14, 66 (1961),
   https://doi.org/10.1107/S0365110X61000176. Compared.
 - mp-20878 (CC BY 4.0): CIF and phonon DOS.
@@ -89,12 +90,12 @@ ab-plane. The Bragg cross sections with Hill's uij and with those of
 phonondb differ by 0.12% on average, so the choice hardly matters. The
 phonondb shapes are used, as for the other materials.
 
-`compare.check_uij` (d>0.8 Aa, 554 hkl) agrees to 1e-13. Negating the
-off-diagonal uij of O gives deviations of 0.8.
+`compare.check_uij` (d>0.8 Aa, 540 hkl) agrees to 3e-14. Negating the
+off-diagonal uij of O gives deviations of 0.5.
 
 ## Dynamics
 
-| | old file | phonondb curve | phonopy | MP | measured |
+| | NCrystal 4.4.6 | phonondb curve | phonopy | MP | measured |
 | --- | --- | --- | --- | --- | --- |
 | msd Pb at 293K [Aa^2] | 0.01511 | 0.01554 | 0.01616 | | 0.01355 (Hill, Ueq) |
 | msd O at 293K [Aa^2] | 0.01543 | 0.01595 | 0.01695 | | 0.01444 (Hill, Ueq) |
@@ -107,7 +108,7 @@ off-diagonal uij of O gives deviations of 0.8.
 
 ![msd](results/plots/msd.svg)
 
-The curves of the file and of the current phonondb entry are nearly the
+The curves of the file and of the phonondb entry at NIMS are nearly the
 same. Both are 1-2% too soft against the JANAF entropy (100-300K), and
 Cv agrees with Cp within 2.5% up to 300K (at higher temperatures Cp
 exceeds Cv, as expected). The msd of the file is 7-12% above Hill's Ueq,
@@ -118,7 +119,8 @@ instead, for comparison.
 
 ## Validation
 
-No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+No measured cross sections (EXFOR). The files of NCrystal 4.4.6 and
+`results/` at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 

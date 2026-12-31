@@ -58,12 +58,12 @@ original). Other cells:
 
 All COD entries are rock salt with the same sites and give Bragg cross
 sections within 1.3% of the file (the cell only). The structure of
-mp-21276 as served now is not cubic: spglib finds Pnma at a tolerance of
-0.001 to 0.01 Aa, Pmmn at 0.03 Aa and Fm-3m only at 0.1 Aa, with a volume
-of 213.4 Aa^3 per four formula units (the file 209.2 Aa^3). It is no longer
-listed as compatible in the proposed header, but cited with a note, as
-for Rb_sg229. For UPSTREAM_ERRORS.md: the Materials Project entry of
-galena is relaxed to a slightly distorted cell.
+mp-21276 as served on 2026-12-29 is not cubic: spglib finds Pnma at a
+tolerance of 0.001 to 0.01 Aa, Pmmn at 0.03 Aa and Fm-3m only at 0.1 Aa,
+with a volume of 213.4 Aa^3 per four formula units (the file 209.2 Aa^3).
+It is no longer listed as compatible in the proposed header, but cited
+with a note, as for Rb_sg229. For UPSTREAM_ERRORS.md: the Materials
+Project entry of galena is relaxed to a slightly distorted cell.
 
 Header points, not errors to be fixed by themselves (they go with the
 proposed file):
@@ -384,7 +384,8 @@ core.
 
 - R. W. G. Wyckoff, Crystal Structures vol. 1 (1963), via COD 9008694.
 - H. E. Swanson and R. K. Fuyat, Standard X-ray diffraction powder
-  patterns, NBS Circular 539, vol. II (1953).
+  patterns, NBS Circular 539, vol. II (1953),
+  https://doi.org/10.6028/NBS.CIRC.539v2
 - A. Togo and I. Tanaka, Scr. Mater. 108, 1 (2015),
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-21276,

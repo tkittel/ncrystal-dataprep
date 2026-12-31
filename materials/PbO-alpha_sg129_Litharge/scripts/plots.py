@@ -24,10 +24,11 @@
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Pb-O distances, VDOS curves (of the file and of phonondb),
 # heat capacity and entropy against NIST-JANAF, msd against the measured
-# displacements, and total cross sections of the old, new and proposed
-# file. Also a check of the uij orientation with independent structure
-# factors, and the files for ncrystal-datalib: validation plots, the data of
-# NIST-JANAF and Boher et al. 1985, and the phonondb variant.
+# displacements, and total cross sections of the files of NCrystal 4.4.6,
+# results/ and output/. Also a check of the uij orientation with
+# independent structure factors, and the files for ncrystal-datalib:
+# validation plots, the data of NIST-JANAF and Boher et al. 1985, and the
+# phonondb variant.
 
 import json
 
@@ -42,7 +43,7 @@ name = 'alpha-PbO'
 janaf_table = 'O-005'
 ttrans = 762
 elements = ( 'Pb', 'O' )
-hall = 408
+hall = 409 # P4/nmm, origin choice 2 (129:2), as the file
 cifs = ( ( 'COD 9012701 (Boher 1985, X-ray)', 'cod_9012701.cif' ),
          ( 'COD 9012700 (Boher 1985, X-ray, cryostat)', 'cod_9012700.cif' ),
          ( 'COD 9012697 (Boher 1985, neutron, Cmma)', 'cod_9012697.cif' ),
@@ -58,13 +59,16 @@ measured = ( ( 'Boher 1985, X-ray (Uiso)', 295,
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
-NEW = compare.proposed( 'phonondb (PBEsol, current)' )
+NEW = compare.proposed( 'phonondb mp-19921 (PBEsol, NIMS version)' )
 
 def files():
     out = matutils.subdir( 'output' )
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn ),
-             ( 'proposed (phonondb)', out / fn_phonondb ) )
+    return ( ( 'NCrystal 4.4.6 (Leciejewicz 1961)',
+               matutils.subdir( 'input' ) / fn ),
+             ( 'results/ (Boher 1985, VDOS of NCrystal 4.4.6)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (Boher 1985, VDOS of phonondb)',
+               out / fn_phonondb ) )
 
 def dyn():
     # (label, file) of the VDOS curves compared in the msd and thermo plots.
@@ -86,21 +90,22 @@ def phonondb():
                        .read_text() )['phonondb']
 
 def without_uij():
-    # The new file without uij (isotropic displacements).
+    # The data file without uij (isotropic displacements).
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = produce.composer( '', with_uij = False )
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
 def structures():
-    # (label, loaded material, line style) of the new and old file and of
-    # the CIF files, all with the dynamics of the new file.
+    # (label, loaded material, line style) of the data file, the file of
+    # NCrystal 4.4.6 and the CIF files, all with the dynamics of the data
+    # file.
     inp = matutils.subdir( 'input' )
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
-    out = [ ( 'new file', new, '-' ),
-            ( 'new file without uij', without_uij(), '-.' ),
-            ( 'old file (Leciejewicz 1961)', load( inp / fn, ';comp=bragg' ),
-              '-' ) ]
+    out = [ ( 'data file (Boher 1985)', new, '-' ),
+            ( 'data file without uij', without_uij(), '-.' ),
+            ( 'NCrystal 4.4.6 (Leciejewicz 1961)',
+              load( inp / fn, ';comp=bragg' ), '-' ) ]
     for lbl, f in cifs:
         out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ),
                       '--' if f.startswith( 'mp-' ) else ':' ) )
@@ -131,7 +136,7 @@ def plot_structures( plt, structs ):
                    f'{structs[ref_index][0]} '
                    f'{np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-6Aa)' )
     a, b = ( m.scatter.xsect( wl = wl ) for _, m, _ in structs[:2] )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
+    print( 'Bragg cross section without uij: mean |difference| to the data '
            f'file {np.abs( b - a ).mean() / a.mean():.2%} (0.5-6Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( f'{name} at 293.15 K, structures compared' )
@@ -144,7 +149,7 @@ def plot_structures( plt, structs ):
     plots.save( fig, 'structures.svg' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
+    # Structure factors of the data file against an independent sum over the
     # listed sites and uij (operations of spglib), also with U11 and U33 of
     # O swapped (to show that the check is sensitive to them).
     f = matutils.subdir( 'results' ) / fn
@@ -216,8 +221,8 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old, new and proposed file, at 293.15 and
-    # 77 K.
+    # Total cross sections of the files of NCrystal 4.4.6, results/ and
+    # output/, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 386 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
