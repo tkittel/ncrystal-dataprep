@@ -1,9 +1,11 @@
 stdlib = [ "Na4Si3Al3O12Cl_sg218_Sodalite.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
-changelog = """Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: VDOS curves of the \
-current phonondb entry (msd at 293K 15-24% smaller, closer to measured \
-displacements), uij added from phonondb, header updated (source with DOI \
-and COD entry, the COD entry at 543K removed from the compatible \
-structures)."""
-nctest_reason = "VDOS curves replaced and uij added for release 5.0.0"
+patchid = 78
+changelog = """Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: uij of Na, Si and O added \
+(shapes from phonondb mp-23145), sites written at the representative \
+positions of COD 9013320, header updated (title, phase range, structure \
+reference with DOI and COD entry, COD 9003323 at 543K replaced by COD \
+1000028 and 9003318 in the compatible structures, phonondb address, OCLIMAX \
+authors, a note that the VDOS curves are too soft)."""
+nctest_reason = "uij added for release 5.0.0"

@@ -24,11 +24,12 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, VDOS curves (of the file, of phonondb and of the
-# Materials Project), msd against the measured displacements, and total
-# cross sections of the old and new file. Also a check of the uij
-# orientation with independent structure factors, and the files for
-# ncrystal-datalib: validation plots and the measured displacements.
+# with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb and of
+# the Materials Project), msd against the measured displacements, and total
+# cross sections of the file of NCrystal 4.4.6, that of results/ and the
+# proposed one. Also a check of the uij orientation with independent
+# structure factors, and the files for ncrystal-datalib (for the proposed
+# file): validation plots and the measured displacements.
 
 import json
 
@@ -37,7 +38,11 @@ import numpy as np
 from phonons import a
 from produce import fn, site_list
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
+
+# Labels of the VDOS curves (see compare.old).
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
+PROP = compare.proposed( 'phonondb mp-23145 (PBEsol, phonopy)' )
 
 mpid = 23145
 uuid = 'c191b6f9-8353-48db-9ec5-ba9d31d89159'
@@ -84,10 +89,19 @@ measured = { 'COD 9013320' : cif_uiso( 'cod_9013320.cif' ),
              'COD 9003318' : cif_uiso( 'cod_9003318.cif' ) }
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of the old file', matutils.subdir( 'output' )
-               / fn ) )
+    # The file of NCrystal 4.4.6, that of results/ (representative sites, uij,
+    # VDOS curves of NCrystal 4.4.6) and the proposed one (VDOS curves of
+    # phonondb).
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+             ( 'results/ (uij, VDOS of NCrystal 4.4.6)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (uij, VDOS of phonondb)',
+               matutils.subdir( 'output' ) / fn ) )
+
+def vdos_files():
+    # The VDOS candidates, with the structure and uij of results/.
+    f = files()
+    return ( ( OLD, f[1][1] ), ( PROP, f[2][1] ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -103,19 +117,20 @@ def phonondb():
                        .read_text() )
 
 def without_uij():
-    new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    res = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = NC.NCMATComposer()
     c.set_cellsg_cubic( a, spacegroup = 218 )
     c.set_atomsites( site_list( uij_of = () ) )
-    c.transfer_dyninfo_objects( new, strict = True )
+    c.transfer_dyninfo_objects( res, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
-    cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
-    structs = [ ( 'new file', new, '-' ),
-                ( 'old file', load( inp / fn, ';comp=bragg' ), '--' ),
+    res = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    cif = lambda f: plots.bragg_from_cif( inp / f, res.info ) # noqa: E731
+    structs = [ ( 'results/ (uij of phonondb)', res, '-' ),
+                ( 'NCrystal 4.4.6 (no uij)', load( inp / fn, ';comp=bragg' ),
+                  '--' ),
                 ( 'COD 9013320 (Antao et al. 2008)',
                   cif( 'cod_9013320.cif' ), ':' ),
                 ( 'COD 2101556 (McMullan et al. 1996, neutron)',
@@ -143,7 +158,7 @@ def plot_structures( plt ):
                    ' (0.5-7Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( 'Sodalite at 293.15 K, structures compared '
-                      '(dynamics of the new file)' )
+                      '(dynamics of results/)' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].set_ylabel( 'Difference to COD 9013320 [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
@@ -151,30 +166,30 @@ def plot_structures( plt ):
     plots.save( fig, 'structures.svg' )
 
 def plot_uij( plt ):
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    res = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     wl = np.linspace( 0.5, 7.0, 2601 )
-    ref = new.scatter.xsect( wl = wl )
+    ref = res.scatter.xsect( wl = wl )
     xs = without_uij().scatter.xsect( wl = wl )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
+    axs[0].plot( wl, ref, lw = 1, label = 'results/ (uij of phonondb)' )
     axs[0].plot( wl, xs, lw = 1, label = 'no uij (isotropic)' )
     axs[1].plot( wl, xs - ref, lw = 1, color = 'C1' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[0].set_title( 'Sodalite at 293.15 K, uij compared' )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( 'Difference to results/ [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
+    print( 'Bragg cross section without uij: mean |difference| to results/'
+           f' {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
-    # listed sites and uij (operations of P-43n of spglib, hall number 514),
-    # also with the off-diagonal uij of O negated (to show that the check is
-    # sensitive to them).
+    # Structure factors of the file in results/ against an independent sum
+    # over the listed sites and uij (operations of P-43n of spglib, hall
+    # number 514), also with the off-diagonal uij of O negated (to show that
+    # the check is sensitive to them).
     f = matutils.subdir( 'results' ) / fn
     s = [ ( el, tuple( p[:3] ), p[3] if len( p ) > 3 else [ 1, 1, 1, 0, 0, 0 ] )
           for el, *p in site_list() ]
@@ -192,27 +207,27 @@ def plot_vdos( plt ):
     n = len( elements ) + 1
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.2 * n ), sharex = True,
                              layout = 'constrained' )
+    Em, gm, am = compare.mp_phonon_dos( mpid )
+    alt = compare.candidate( f'Materials Project mp-{mpid} (pheasy, '
+                             f'a={am:.4f}Aa, total only)' )
+    so, sp, sa = compare.styles( [ OLD, PROP, alt ] )
     tot_file, tot_ph = 0.0, 0.0
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'old file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'new file (phonondb, '
-                 'PBEsol, phonopy)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **so )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = PROP, **sp )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
         ax.set_title( e, loc = 'left' )
-    Em, gm, am = compare.mp_phonon_dos( mpid )
-    axs[-1].plot( 1e3 * E, tot_file / 1e3, lw = 1, label = 'old file' )
-    axs[-1].plot( 1e3 * E, tot_ph / 1e3, lw = 1, label = 'new file' )
-    axs[-1].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
-        f'Materials Project (mp-{mpid}, pheasy, a={am:.4f}Aa)' ) )
+    axs[-1].plot( 1e3 * E, tot_file / 1e3, label = OLD, **so )
+    axs[-1].plot( 1e3 * E, tot_ph / 1e3, label = PROP, **sp )
+    axs[-1].plot( 1e3 * Em, gm / 1e3, label = alt, **sa )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
-        ax.legend( frameon = False, fontsize = 7 )
         ax.set_ylim( 0, None )
+    axs[-1].legend( frameon = False, fontsize = 7 )
     axs[-1].set_xlabel( 'Energy [meV]' )
     axs[-1].set_xlim( 0, 140 )
     plots.save( fig, 'vdos.svg' )
@@ -221,49 +236,23 @@ def msd_at( f, t ):
     info = NC.createInfo( f'{f};temp={t}K' )
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
-def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+def plot_msd():
     ph = phonondb()['elements']
-    fig, axs = plt.subplots( 1, 5, figsize = ( 8.0, 3.0 ),
-                             layout = 'constrained', sharey = True )
-    for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
-                                   strict = True ):
-            ax.plot( [ 293 ], [ d[e] ], mk, ms = 4, label = f'{lbl} (Ueq)' )
-        ax.set_title( e, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[1].legend( frameon = False, fontsize = 6, loc = 'upper right' )
-    plots.save( fig, 'msd.svg' )
+    review.plot_msd(
+        vdos_files(), elements,
+        [ ( compare.measured( 'Antao et al. 2008, COD 9013320 (Ueq)' ),
+            refinements['cod_9013320.cif'], measured['COD 9013320'] ),
+          ( compare.measured( 'Hassan et al. 2004, COD 9003318 (Uiso)' ),
+            refinements['cod_9003318.cif'], measured['COD 9003318'] ) ],
+        [ ( 'phonondb (phonopy)', 293,
+            { e : v['msd'] for e, v in ph.items() } ) ], tmin = 10,
+        tmax = 1500 )
 
-def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
-    wl = np.linspace( 0.3, 8.0, 1600 )
-    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
-                             layout = 'constrained' )
-    for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
-            for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
-                m = NC.load( f'{f};temp={t}{cfg}' )
-                ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
-                         lw = 1, label = f'{lbl}, {t}' )
-    axs[0].set_title( 'Polycrystal', loc = 'left' )
-    axs[1].set_title( 'Without Bragg scattering (single crystal off Bragg '
-                      'peaks)', loc = 'left' )
-    for ax in axs:
-        ax.set_xlabel( 'Neutron wavelength [Aa]' )
-        ax.set_ylabel( 'Total cross section [barn/atom]' )
-        ax.set_xlim( wl[0], wl[-1] )
-        ax.set_ylim( 0, None )
-        ax.legend( frameon = False, fontsize = 7 )
-    plots.save( fig, 'xs.svg' )
+def plot_xs():
+    # Total cross sections of the file of NCrystal 4.4.6, that of results/
+    # and the proposed one, at 293.15 and 77 K.
+    review.plot_xs( [ ( lbl, f, ls ) for ( lbl, f ), ls in zip(
+        files(), ( '-', '--', ':' ), strict = True ) ], ( 293.15, 77 ) )
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -279,7 +268,9 @@ def rel( x, y ):
     return f'{v:+d}%' if v else '0%'
 
 def validation():
-    f = files()[1][1]
+    # The validation plots of ncrystal-datalib, for the proposed file (VDOS
+    # curves of phonondb) as the data file.
+    f = files()[2][1]
     antao = cif_uiso( 'cod_9013320.cif' )
     h = hassan()
     h301 = cif_uiso( 'cod_9003318.cif' )
@@ -415,8 +406,8 @@ def main():
     plot_uij( plt )
     check_uij()
     plot_vdos( plt )
-    plot_msd( plt )
-    plot_xs( plt )
+    plot_msd()
+    plot_xs()
     datalib()
     summary()
 

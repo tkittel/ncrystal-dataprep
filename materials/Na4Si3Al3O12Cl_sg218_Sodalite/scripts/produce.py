@@ -23,24 +23,29 @@
 
 
 
-# Writes Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: structure of Antao et al.
-# (2008, COD 9013320) with its representative positions, VDOS curves and
-# shapes of the displacements (uij) of Na, Si and O from phonondb
-# (scripts/phonons.py). Also output/ with the VDOS curves of the file in
-# NCrystal 4.4.6 instead, for comparisons only.
+# Writes Na4Si3Al3O12Cl_sg218_Sodalite.ncmat to results/: structure of Antao
+# et al. (2008, COD 9013320) with its representative positions, shapes of
+# the displacements (uij) of Na, Si and O from phonondb (scripts/phonons.py),
+# VDOS curves of the file of NCrystal 4.4.6. Also, in output/, the proposed
+# data file Na4Si3Al3O12Cl_sg218_Sodalite.ncmat (same structure and uij,
+# VDOS curves of phonondb).
 
 import json
 
-import NCrystal as NC
 from phonons import a, sites
 
-from ncdataprep import matutils, phonons
+from ncdataprep import matutils, review
 
 fn = 'Na4Si3Al3O12Cl_sg218_Sodalite.ncmat'
 with_uij = ( 'Na', 'Si', 'O' )
+cell = { 'a' : a, 'b' : a, 'c' : a, 'alpha' : 90, 'beta' : 90,
+         'gamma' : 90 }
 
 header = """
 Sodalite (Na4Si3Al3O12Cl, cubic, SG-218 / P-43n)
+
+Under usual conditions this phase exists from 0 to the melting point at
+about 1352K (1079C [1]).
 
 Structure converted from:
 
@@ -61,20 +66,65 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/1011185.html
    https://www.materialsproject.org/materials/mp-23145
 
+{vdos}
+References:
+ [1]: Hassan, I., Antao, S. M. and Parise, J. B., "Sodalite:
+      High-temperature structures obtained from synchrotron radiation and
+      Rietveld refinements", American Mineralogist 89 (2004) 359,
+      https://doi.org/10.2138/am-2004-2-315
+{refs}"""
+
+# The paragraphs on the VDOS curves and uij, and the further references, of
+# the file in results/ (VDOS curves of NCrystal 4.4.6) and of the proposed
+# file (VDOS curves of phonondb):
+vdos_old = """
+The VDOS curves were calculated using Phonopy[2] input files from[3] and
+OCLIMAX[4] software by Kemal Ramic from ESS Spallation Physics group.
+
+These curves are softer than the phonondb calculation of mp-23145 [3]
+gives: their grid starts at 4.5meV, and NCrystal extends them as E^2 below.
+Their mean squared displacements at 293K are 1.20 to 1.38 times those of
+Phonopy on that calculation, and above the isotropic displacements of
+Antao et al. (room temperature) by 7% (Na), 56% (Al), 52% (Si), 20% (O)
+and 11% (Cl).
+
+The shapes of the anisotropic displacements (uij) of Na, Si and O were
+calculated with Phonopy [2] for 293K, from the PBEsol phonon calculation
+of mp-23145 in phonondb [3] (at its relaxed cell a=8.899Aa). Only the
+shapes are used, the magnitudes of the displacements follow from the VDOS
+curves. The Cl site is cubic (23), and the displacements of Al are nearly
+isotropic (largest and smallest msd differ by 3%), so they have no uij.
+"""
+
+refs_old = """\
+ [2]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+ [3]: Kyoto University database of phonon calculations (phonondb), files
+      for Na4Si3Al3O12Cl (mp-23145) of its version of 2018-04-17. A later
+      version is at:
+    https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
+ [4]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+"""
+
+vdos_phonondb = """
 The VDOS curves and the shapes of the anisotropic displacements (uij) of
-Na, Si and O were calculated with Phonopy [1] for 293K, from the PBEsol
-phonon calculation of mp-23145 in phonondb [2] (at its relaxed cell
+Na, Si and O were calculated with Phonopy [2] for 293K, from the PBEsol
+phonon calculation of mp-23145 in phonondb [3] (at its relaxed cell
 a=8.899Aa). Only the shapes of the uij are used, the magnitudes of the
 displacements follow from the VDOS curves. The Cl site is cubic (23), and
 the displacements of Al are nearly isotropic (largest and smallest msd
-differ by 3%), so they have no uij. The isotropic displacements of the
-structure reference above (room temperature) agree with those of the VDOS
-curves within 25%.
+differ by 3%), so they have no uij. The isotropic displacements of Antao
+et al. (room temperature) agree with those of the VDOS curves within 25%.
+"""
 
-References:
- [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
- [2]: Kyoto University database of phonon calculations (phonondb), files
+refs_phonondb = """\
+ [2]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [3]: Kyoto University database of phonon calculations (phonondb), files
       for Na4Si3Al3O12Cl (mp-23145):
     https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
 """
@@ -90,29 +140,20 @@ def site_list( uij_of = with_uij ):
     return [ ( lbl, *p, *( [ uij( ph[lbl] ) ] if lbl in uij_of else [] ) )
              for lbl, p in sites.items() ]
 
-def composer( text ):
-    comp = NC.NCMATComposer()
-    comp.add_comments( [ '<<disableautotitle>>', '',
-                         *text.strip( '\n' ).split( '\n' ) ] )
-    comp.set_cellsg_cubic( a, spacegroup = 218 )
-    comp.set_atomsites( site_list() )
-    return comp
+def composer( vdos, refs ):
+    text = header.replace( '{vdos}', vdos.lstrip( '\n' ) ).replace(
+        '{refs}', refs )
+    return review.composer( text, cell, 218, site_list() )
 
 def main():
-    comp = composer( header )
-    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
-    keys = curves.read_text().splitlines()[2].split()[3:]
-    for el in sites:
-        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
-            curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the VDOS curves of the file '
-                     'in NCrystal 4.4.6 (phonondb 2018 and OCLIMAX).' )
-    old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
-    for di in old.dyninfos:
-        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
-                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    old = review.old_curves( matutils.subdir( 'input' ) / fn )
+    matutils.write_ncmat( review.with_curves( composer( vdos_old, refs_old ),
+                                              old ), fn )
+    curves = review.ncmat_curves( matutils.subdir( 'output' )
+                                  / 'vdos_phonondb.txt', sites )
+    matutils.write_ncmat( review.with_curves(
+        composer( vdos_phonondb, refs_phonondb ), curves ), fn,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()
