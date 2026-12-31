@@ -371,6 +371,12 @@ alternatives are on the validation page as extra data files.
   The dispersion of Stekiel et al. 2019 is a figure only.
 - The COD 9007692 cell (c=15.002 against 15.007 Aa in the paper), for
   UPSTREAM_ERRORS.md.
+- With their Born charges (Gonze method), the force constants of the
+  Materials Project give transverse acoustic waves along Gamma-A and
+  Gamma-D 20 to 25% slower than the elastic constants, while phonondb with
+  its Born charges is within 6% rms (see Validation). Whether other files
+  made from Materials Project force constants with Born charges show the
+  same is a question for all of them, not for this file alone.
 
 ## References
 

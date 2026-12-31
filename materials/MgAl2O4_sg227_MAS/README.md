@@ -219,8 +219,8 @@ from 8 to 50K). The phonondb curves halve that from 30 to 300K, but are
 too stiff below 20K (Debye temperature 902K against about 810K). The MP total
 DOS (pheasy, the same structure) is closest from 8 to 300K, but has no
 partial DOS per element, so it gives no data file. The force constants
-of mp-3536, which would, need a Materials Project API key (not in this
-environment, `open.json`).
+of mp-3536, which would, have not been fetched for this material
+(`open.json`).
 
 ### Zone centre frequencies
 
@@ -250,7 +250,7 @@ are within 4.4% of the phonondb F1u in order, while the very weak 428 of
 MgAl2O4 has no F1u of phonondb within 40 cm^-1 and the very weak F2g at
 492 is 11% below the one at 544. The measured LO (630 and 855 cm^-1) are
 not tested: phonondb has no Born charges, and those of the Materials
-Project need its API key.
+Project (with its force constants) have not been fetched.
 
 What this shows: the optic modes of the proposal are about 3% too soft
 at the zone centre, which agrees in sign with its entropy at 298.15K
@@ -405,10 +405,12 @@ reason in their comments. The old curves are mentioned in the comments only.
   harmonic ones (Yamanaka 1983): no harmonic VDOS describes the hot
   crystal.
 - The MP total DOS is closer to the measured heat capacity, but a data
-  file needs the force constants of mp-3536 (Materials Project API key).
+  file needs the force constants of mp-3536, not fetched for this
+  material.
   An own DFT calculation is another route. The zone centre optic modes of
   phonondb are 1.2 to 3.6% below the measured infrared and Raman peaks.
-  The measured LO need Born charges (Materials Project, API key).
+  The measured LO need Born charges (Materials Project, with its force
+  constants).
 
 - The file is a normal spinel, but real crystals have some inversion, which
   changes Bragg cross sections by about 2%. A decision for the

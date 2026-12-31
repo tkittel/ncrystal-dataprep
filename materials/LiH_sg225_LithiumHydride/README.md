@@ -410,3 +410,8 @@ spectra, with the phonondb and shell model variants as extra data files
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23703,
   https://mdr.nims.go.jp/datasets/adb9283f-09c8-4d2a-b40c-1a0a5b5229f1
+- Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
+  Ref. Data, Monograph 9 (1998), table H-014,
+  https://doi.org/10.18434/T42S31

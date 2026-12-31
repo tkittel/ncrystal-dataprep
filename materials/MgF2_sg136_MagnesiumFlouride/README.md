@@ -597,7 +597,7 @@ the same points.
   points of Kahn et al. (1968) are not told apart from the others.
   Labelling the calculated branches by representation would allow a
   branch by branch comparison.
-- Renaming the file to MgF2_sg136_MagnesiumFluoride.ncmat (with an alias).
+- Renaming the file to MgF2_sg136_MagnesiumFluoride.ncmat (FILE_NAMES.md).
 - The misprint of c (paper and COD 9007534, possibly AMCSD 0009407)
   could be reported.
 
@@ -636,3 +636,8 @@ the same points.
   https://mdr.nims.go.jp/datasets/1c3552f6-be5d-42a4-a73d-ee485ca5ddc5
 - Materials Project, mp-1249,
   https://www.materialsproject.org/materials/mp-1249
+- H. E. Swanson, R. K. Fuyat, G. M. Ugrinic, NBS Circular 539, vol. IV
+  (1955), https://doi.org/10.6028/NBS.CIRC.539v4
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
+  Ref. Data, Monograph 9 (1998), table F-072,
+  https://doi.org/10.18434/T42S31

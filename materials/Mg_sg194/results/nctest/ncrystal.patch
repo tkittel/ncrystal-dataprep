@@ -64,15 +64,15 @@ index f6d2d26..511453b 100644
  @CELL
    lengths 3.20927 !! 5.21033
 diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
-index b058195..6bac7c7 100644
+index 95cfdac..2e9eaef 100644
 --- a/tests/scripts/clibrowse.log
 +++ b/tests/scripts/clibrowse.log
 @@ -440,7 +440,7 @@ lazlau: relative paths disabled again
  ============= CLI >>browse state=liquid H<< =============
    -> 2 lines of output
  ============= CLI >>browse -s metal<< =============
--  -> 23 lines of output
-+  -> 24 lines of output
+-  -> 25 lines of output
++  -> 26 lines of output
  ============= CLI >>browse -x Al_sg225.ncmat<< =============
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============

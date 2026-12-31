@@ -12,7 +12,7 @@
   compatible" entries (checked), fixes two typos in references.
 - VDOS curves unchanged (checked against phonondb). The only measured
   displacements, Biso of a two-phase powder at 260K (Bortz et al. 1999),
-  give D 9% above the file (2% above phonondb) and Mg about 25% below
+  give D 10% above the file (2% above phonondb) and Mg about 25% below
   both.
 
 ## Review of the existing file

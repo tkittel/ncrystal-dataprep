@@ -153,8 +153,8 @@ The phonopy column uses the 9x13x17 mesh and is about 1.7% low: converged
 values (meshes 8x13x17 and 10x17x21 agree) are 0.00534, 0.00365 and
 0.00528 Aa^2.
 Kirfel et al. 2005 (synchrotron, no correction for thermal diffuse
-scattering, which lowers refined displacements) give 8 to 13% less than
-the phonondb curves and 14 to 22% less than those of the file. The three
+scattering, which lowers refined displacements) give values which the
+phonondb curves exceed by 8 to 13% and those of the file by 14 to 22%. The three
 refinements spread by up to 45% (Si), so the msd do not decide between
 the curves.
 

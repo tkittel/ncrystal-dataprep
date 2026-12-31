@@ -18,8 +18,8 @@
   only (MACE-MP-0, CHGNet, SevenNet-0) are 12 to 19% too soft.
 - The msd of the proposed file at 293.15K are 2 to 3% above the mean of
   the two neutron refinements (Janssen et al. 2013, Toft-Petersen et al.
-  2015), which differ by 1% (Li) to 16% (P). The next best potentials are
-  8 to 20% above the mean for Fe.
+  2015), which differ by 1% (Li) to 16% (P). The data files of the next
+  best potentials are 11 to 23% above the mean for Fe.
 - **Heat capacity** (Loos et al. 2015, 2 to 773K): from 100 to 300K the
   proposed curve is 1.4% below the measured Cp on average, as expected for
   Cv against Cp. It rules out MACE-MPA-0 (5% above) but does not separate

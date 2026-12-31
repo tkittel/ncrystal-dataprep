@@ -1,6 +1,6 @@
 diff --git a/data/LiFePO4_sg62_LithiumIronPhosphate.ncmat b/data/LiFePO4_sg62_LithiumIronPhosphate.ncmat
 new file mode 100644
-index 0000000..c660751
+index 0000000..6952d7e
 --- /dev/null
 +++ b/data/LiFePO4_sg62_LithiumIronPhosphate.ncmat
 @@ -0,0 +1,218 @@
@@ -71,7 +71,7 @@ index 0000000..c660751
 +# is missing, 2 to 5% of the total cross section from 1 to 100meV. Below TN,
 +# magnetic Bragg peaks (e.g. 001, 012) and magnons are missing as well. The
 +# phonons are harmonic, while LiFePO4 is strongly anharmonic above room
-+# temperature (the measured heat capacity[6] is 12% above the harmonic one at
++# temperature (the harmonic heat capacity is 12% below the measured one[6] at
 +# 700K). Li has its natural isotopic composition: 6Li dominates the absorption.
 +#
 +@CELL

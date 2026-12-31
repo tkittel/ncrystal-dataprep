@@ -265,7 +265,8 @@ extra data file, and the summary of `results/summary.md`.
 
 - I. Kawada et al., Mineral. J. 13, 28 (1986),
   https://doi.org/10.2465/minerj.13.28, COD 1544904.
-- D. H. Gregory et al., Chem. Mater. 14, 2063 (2002), COD 4002499.
+- D. H. Gregory et al., Chem. Mater. 14, 2063 (2002),
+  https://doi.org/10.1021/cm010718t, COD 4002499.
 - J. Cabana et al., Inorg. Chem. 43, 7050 (2004),
   https://doi.org/10.1021/ic049138z, COD 4311893.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table

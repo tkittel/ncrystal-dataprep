@@ -329,3 +329,8 @@ spectra, with the two variants as extra data files, and the summary of
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-1138,
   https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
+- Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
+  Ref. Data, Monograph 9 (1998), table F-021,
+  https://doi.org/10.18434/T42S31

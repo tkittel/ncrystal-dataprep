@@ -468,3 +468,5 @@ constrained to be equal).
 - N. Komada, E. F. Westrum, B. S. Hemingway, M. Yu. Zolotov, Y. V.
   Semenov, I. L. Khodakovsky, L. M. Anovitz, J. Chem. Thermodyn. 27, 1119
   (1995), https://doi.org/10.1006/jcht.1995.0116
+- Y. Q. Cheng, A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569 (OCLIMAX)

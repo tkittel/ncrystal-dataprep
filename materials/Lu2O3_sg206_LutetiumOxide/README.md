@@ -65,8 +65,8 @@ The refined positions of Guzik et al. lie within 0.0004 (crystal 2) and
 0.0008 (crystal 1) of the DFT positions and of those derived from the
 distances of Zeler et al. With the uij of the file kept, those of crystal
 2 change the Bragg cross sections by 0.05% on average (0.14% at most),
-those of crystal 1 by 0.65% (3.2%). The file keeps the DFT positions for
-now (`open.json`).
+those of crystal 1 by 0.65% (3.2%). The file keeps the DFT positions until
+the maintainer decides (`open.json`).
 COD 1537844 has approximate positions (Bragg cross sections 3.4% off on
 average) and is not listed as compatible.
 
@@ -214,7 +214,7 @@ at 298 K (Table 2, Lu weighted 1:3 over 8b and 24d):
 Both candidates are below both crystals, the file less so, as with the
 heat capacity. The ratio of the Ueq of Lu on 8b and 24d is 1.13 (crystal
 1) and 1.09 (crystal 2), that of the uij shapes of the file 1.12. The
-crystals differ by 18% (Lu) and 7% (O), so the X-ray Ueq hold static
+crystals differ by 19% (Lu) and 7% (O), so the X-ray Ueq hold static
 displacements or absorption errors (absorption coefficient about 70/mm)
 of that order. A harmonic msd of Lu 10% higher would need phonon energies
 about 10% lower, which the heat capacity (within 2.1% from 25 to 350K)
@@ -334,8 +334,8 @@ candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
 - Positions from DFT: those refined by Guzik et al. 2014 (crystal 2)
   are within 0.0004 of them and change the Bragg cross sections by 0.05%
   on average. Adopt them (`open.json`)?
-- The X-ray Ueq of Guzik et al. at 298 K are 10 to 24% above the msd of
-  the file, with 18% between the two crystals.
+- The msd of the file are 10 to 24% below the X-ray Ueq of Guzik et al.
+  at 298 K, with 19% between the two crystals.
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176, up to 11 times 1/v at 0.145 eV), and the
   absorption is 14 to 20% below 1/v for cold neutrons (Westcott factor 1.48
@@ -348,9 +348,21 @@ candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
   Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
   Nucl. Phys. A 95 (1967) 683,
   https://doi.org/10.1016/0375-9474(67)90861-5
+- J. Zeler, L. Jerzykiewicz and E. Zych, Materials 7 (2014) 7059,
+  https://doi.org/10.3390/ma7107059
+- A. Pavlik et al., J. Nucl. Mater. 495 (2017) 385,
+  https://doi.org/10.1016/j.jnucmat.2017.08.031, COD 1548517.
 - M. Guzik et al., Cryst. Growth Des. 14 (2014) 3327,
   https://doi.org/10.1021/cg500225v
+- R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
+  https://doi.org/10.1063/1.4825256
+- E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
+  414, https://doi.org/10.1107/S0108768195013371
 - B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
   Chem. 73 (1969) 333, https://doi.org/10.1021/j100722a010
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
+- A. Togo, phonondb, mp-1427,
+  https://mdr.nims.go.jp/datasets/11b3d71d-b553-461d-89de-b3c05486374d
+- Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16, 5212
+  (2020), https://doi.org/10.1021/acs.jctc.0c00569
