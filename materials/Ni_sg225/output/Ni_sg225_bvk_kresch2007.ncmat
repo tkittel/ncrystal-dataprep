@@ -1,0 +1,91 @@
+NCMAT v8
+#
+# Nickel (Ni, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1728K. It is
+# ferromagnetic below 631K: magnetic scattering is not included.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008476
+#    https://www.crystallography.net/cod/9008476.html
+#
+# That entry (also AMCSD 0011153) has a=3.52387Aa. Entry 9012427 (Jette and
+# Foote 1935) has 3.5168kX (3.5239Aa) at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012427.html
+#    https://www.crystallography.net/cod/9013024.html
+#    https://www.materialsproject.org/materials/mp-23
+#
+# The VDOS curve was calculated for NCrystal from the force constants of
+# the fifth-neighbour Born-von Karman model fitted to the phonon density of
+# states measured by inelastic neutron scattering at 10K, Table II of:
+#
+#    "Neutron scattering measurements of phonons in nickel at elevated
+#     temperatures"
+#    M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz
+#    Phys. Rev. B 75 (2007) 104301
+#    https://doi.org/10.1103/PhysRevB.75.104301
+#
+# Its mean squared displacement at 293K, 0.00466Aa^2, agrees with the
+# 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]). It reproduces
+# the phonon frequencies measured at 296K by Birgeneau et al. (Phys. Rev.
+# 136 (1964) A1359, 94 points) with an rms deviation of 2.6%. Its Debye
+# temperature at 0K is 457K, against 440K from the measured heat capacity
+# [2]. Its harmonic heat capacity is 4% below the measured one less the
+# electronic part [2] at 15 and 20K, 2.6 to 3.9% above it from 30 to 70K and
+# 1.9% at 100K (too soft, as the magnetic heat capacity, not removed, adds
+# to the measured one), and 4.3% below at 300K, where thermal expansion also
+# adds to the measured one.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies
+#       of technical solids at low temperatures", NBS Monograph 21 (1960),
+#       https://doi.org/10.6028/NBS.MONO.21
+#
+@CELL
+  cubic 3.52387
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ni 0 0 0
+@DYNINFO
+  element Ni
+  fraction 1
+  type vdos
+  vdos_egrid 0.00027459679857233 0.036704438742501
+  vdos_density .003794573 .01038684 .02005014 .03321055 .0493616 .06915448
+     .09214702 .1180176 .1471362 .181432 .216564 .2563507 .2998677 .3460377
+     .3959862 .4485796 .5058197 .5683016 .6300518 .699962 .7705233 .8432473
+     .9247743 1.005538 1.095096 1.184035 1.280122 1.377317 1.481756 1.578984
+     1.697211 1.823493 1.931823 2.063395 2.179106 2.338373 2.461432 2.592159
+     2.762827 2.903226 3.071964 3.21779 3.412277 3.57259 3.779595 3.969694 4.12097
+     4.380569 4.526756 4.753731 5.036186 5.194143 5.464096 5.723711 5.953676
+     6.25729 6.489362 6.77119 7.073638 7.364807 7.687185 7.994513 8.313354
+     8.654327 9.041325 9.442159 9.740169 10.2356 10.57362 11.05234 11.50787
+     11.93505 12.44484 12.93883 13.45172 14.07104 14.6101 15.16584 15.95399
+     16.4868 17.26313 17.94722 18.75244 19.53984 20.44174 21.40905 22.31927
+     23.52387 24.70284 25.94886 27.35845 28.87394 30.77999 33.15669 35.89262
+     41.02954 42.48764 42.85396 43.25382 43.87618 44.22655 44.56817 45.11494
+     45.52559 46.01038 46.44764 46.93831 47.45465 47.81252 48.30612 48.78926
+     49.21026 49.71984 50.06901 50.77011 51.1062 51.63216 51.92406 52.62045
+     53.09947 53.43664 53.92474 54.56736 54.97488 55.31961 55.91099 56.40899
+     56.8243 57.39545 57.89424 58.22232 58.7873 59.1207 59.79611 60.08854 60.75201
+     61.02162 61.5333 62.0949 62.34547 59.73686 37.9928 37.83948 37.80578 37.75818
+     37.64473 37.62081 37.48086 37.27685 37.00982 36.90897 36.5838 36.29772
+     35.72635 35.55322 35.02481 34.48533 33.80205 33.11054 32.40899 31.53972
+     30.55236 29.36382 28.04356 26.59236 24.83477 22.56832 19.69062 19.05622
+     22.84487 28.23471 34.23193 41.17021 50.62037 62.93588 66.0801 69.15101
+     71.97983 75.38954 78.19212 81.33506 84.47079 87.73695 80.65435 64.88693
+     56.86122 50.98079 46.0427 41.59186 37.64139 33.87975 30.10138 26.47557
+     22.55417 17.8314 12.3649 10.18412 7.692306 4.130553 0

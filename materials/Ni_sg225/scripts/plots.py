@@ -25,13 +25,14 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curve (with the same curve with its energies scaled by 1.05, which fits
-# the measured Debye-Waller factor, and the VDOS of the Born-von Karman model
-# of Birgeneau et al. 1964), the dispersion of that model against the phonons
-# they measured, the msd against the measured Debye-Waller factor, heat
-# capacity and entropy against NIST-JANAF and against Corruccini and Gniewek
-# 1960 (with the Debye temperatures of Cv down to 0K), and total
-# cross sections against EXFOR. Also the files for ncrystal-datalib:
-# validation plots and data from publications.
+# the measured Debye-Waller factor, and the VDOS of the Born-von Karman models
+# of Birgeneau et al. 1964 and of Kresch et al. 2007 at 10K), the dispersion
+# of these models against the phonons Birgeneau et al. measured, the msd
+# against the measured Debye-Waller factor, heat capacity and entropy
+# against NIST-JANAF and against Corruccini and Gniewek 1960 (with the Debye
+# temperatures of Cv down to 0K), and total cross sections against EXFOR.
+# Also the files for ncrystal-datalib: validation plots and data from
+# publications.
 
 import csv
 import functools
@@ -96,6 +97,10 @@ bulk_gpa = 190.3
 # sound velocities and the Debye temperature at 0K of the elastic limit.
 birgeneau_elastic = ( 246.0, 150.0, 122.0 )
 birgeneau_cell = ( 58.71, 3.5239 )
+
+# Kresch et al. 2007: cell (Aa) at 10K of their Table I (input/), for the
+# sound velocities of the model of their Table II at 10K.
+kresch_a = 3.513
 THZ = 4.135667696 # meV
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
@@ -123,11 +128,21 @@ def bvk_label():
     return compare.candidate( 'Born-von Karman model (a) of Birgeneau et al.'
                               ' 1964 (296K)' )
 
+def kresch_file():
+    return matutils.subdir( 'output' ) / produce.fn_kresch
+
+def kresch_label():
+    return compare.candidate( 'Born-von Karman model of Kresch et al. 2007'
+                              ' (10K)' )
+
+def files():
+    # The data files compared: (label, file).
+    return ( ( label(), data_file() ), ( scaled_label(), scaled() ),
+             ( bvk_label(), bvk_file() ), ( kresch_label(), kresch_file() ) )
+
 def curves():
     # The VDOS curves compared with calorimetry: (label, (E, g)).
-    return ( ( label(), compare.full_vdos( data_file() ) ),
-             ( scaled_label(), compare.full_vdos( scaled() ) ),
-             ( bvk_label(), compare.full_vdos( bvk_file() ) ) )
+    return tuple( ( lbl, compare.full_vdos( f ) ) for lbl, f in files() )
 
 def birgeneau_phonons():
     # Table I of Birgeneau et al.: rows (branch, q in units of 2pi/a, nu and
@@ -142,21 +157,28 @@ def birgeneau_phonons():
 
 def dispersion_rms():
     # Per branch of Table I: rms and mean of (measured - model)/measured for
-    # models (a) and (b), each measured frequency against the nearest branch
-    # of the model at its q. Printed as a table in markdown.
+    # models (a) and (b), and for Table II of Kresch et al. at 10 and 300K,
+    # each measured frequency against the nearest branch of the model at its
+    # q. Printed as a table in markdown.
     rows = birgeneau_phonons()
+    models = { '(a)' : ( produce.birgeneau_shells( 'general' ),
+                         produce.mass_bvk ),
+               '(b)' : ( produce.birgeneau_shells( 'axial' ),
+                         produce.mass_bvk ),
+               'Kresch 10K' : ( produce.kresch_shells( '10 K' ), mass ),
+               'Kresch 300K' : ( produce.kresch_shells( '300 K' ), mass ) }
     res = {}
-    for m in ( 'general', 'axial' ):
-        sh = produce.birgeneau_shells( m )
+    for m, ( sh, mm ) in models.items():
         for b, q, nu, _ in rows:
-            E = bvk.energies( sh, produce.mass_bvk, [ q ] )[0] / THZ
+            E = bvk.energies( sh, mm, [ q ] )[0] / THZ
             res.setdefault( m, {} ).setdefault( b, [] ).append(
                 ( nu - E[np.argmin( np.abs( E - nu ) )] ) / nu )
-    print( '| branch | points | (a) rms | (a) mean | (b) rms | (b) mean |' )
-    for b in [ *res['general'], 'all' ]:
+    print( '| branch | points | ' + ' | '.join(
+        f'{m} rms | {m} mean' for m in res ) + ' |' )
+    for b in [ *res['(a)'], 'all' ]:
         v = { m : np.concatenate( list( res[m].values() ) ) if b == 'all'
               else np.array( res[m][b] ) for m in res }
-        print( f'| {b} | {len( v["general"] )} | ' + ' | '.join(
+        print( f'| {b} | {len( v["(a)"] )} | ' + ' | '.join(
             f'{100 * np.sqrt( ( v[m]**2 ).mean() ):.1f}% | '
             f'{100 * v[m].mean():+.1f}%' for m in res ) + ' |' )
 
@@ -174,26 +196,30 @@ def elastic_limit():
     G[:, range( 3 ), range( 3 )] = c11 * n**2 + c44 * ( 1 - n**2 )
     v_el = np.sqrt( np.linalg.eigvalsh( G ) / rho )
     dq = 0.01
-    w = bvk.energies( produce.birgeneau_shells(), produce.mass_bvk,
-                      dq * n ) * bvk.MEV / bvk.HBAR
-    v_bvk = w / ( 2 * np.pi * dq / ( 1e-10 * a ) )
-    def theta( v ):
+    def slopes( sh, mm, aa, d ):
+        return bvk.energies( sh, mm, dq * d ) * bvk.MEV / bvk.HBAR / (
+            2 * np.pi * dq / ( 1e-10 * aa ) )
+    def theta( v, aa = a ):
         return ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * 4 / ( 4 * np.pi * (
-            1e-10 * a )**3 ) )**( 1 / 3 ) * np.mean( v**-3.0 )**( -1 / 3 ) )
+            1e-10 * aa )**3 ) )**( 1 / 3 ) * np.mean( v**-3.0 )**( -1 / 3 ) )
+    v_bvk = slopes( produce.birgeneau_shells(), produce.mass_bvk, a, n )
+    sk = produce.kresch_shells()
+    v_kr = slopes( sk, mass, kresch_a, n )
     e = np.array( [ [ 0, 0, 1 ], [ 1, 1, 1 ] ] ) / np.array(
         [ [ 1 ], [ np.sqrt( 3 ) ] ] )
     Ge = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', e, e )
     Ge[:, range( 3 ), range( 3 )] = c11 * e**2 + c44 * ( 1 - e**2 )
     ve = np.sqrt( np.linalg.eigvalsh( Ge ) / rho )
-    vb = bvk.energies( produce.birgeneau_shells(), produce.mass_bvk,
-                       dq * e ) * bvk.MEV / bvk.HBAR / (
-                           2 * np.pi * dq / ( 1e-10 * a ) )
-    for d, x, y in zip( ( '[001]', '[111]' ), ve, vb, strict = True ):
+    vb = slopes( produce.birgeneau_shells(), produce.mass_bvk, a, e )
+    vk = slopes( sk, mass, kresch_a, e )
+    for d, x, y, z in zip( ( '[001]', '[111]' ), ve, vb, vk, strict = True ):
         print( f'Sound velocities along {d} (T, T, L) m/s: elastic constants '
                + ' '.join( f'{v:.0f}' for v in x ) + ', model (a) '
-               + ' '.join( f'{v:.0f}' for v in y ) )
+               + ' '.join( f'{v:.0f}' for v in y ) + ', Kresch et al. 10K '
+               + ' '.join( f'{v:.0f}' for v in z ) )
     print( f'Debye temperature at 0K: elastic constants {theta( v_el ):.1f}K,'
-           f' slopes of model (a) {theta( v_bvk ):.1f}K' )
+           f' slopes of model (a) {theta( v_bvk ):.1f}K, slopes of Kresch et'
+           f' al. 10K {theta( v_kr, kresch_a ):.1f}K' )
 
 def corruccini():
     # Table 4 of Corruccini and Gniewek: T (K), Cp (J/(K mol)) and H - H0
@@ -314,10 +340,12 @@ def plot_structures():
     review.plot_structures( structs, 0, el )
 
 def plot_dispersion( plt ):
-    # Model (a) of Birgeneau et al. along [00z], [0zz] (to X through K),
-    # [zzz] and [0z1] (X to W) against their Table I.
+    # Model (a) of Birgeneau et al. and the 10K model of Kresch et al. along
+    # [00z], [0zz] (to X through K), [zzz] and [0z1] (X to W) against Table I
+    # of Birgeneau et al.
     rows = birgeneau_phonons()
     sh = produce.birgeneau_shells()
+    sk = produce.kresch_shells()
     paths = ( ( '[00z]', ( 0, 0, 0 ), ( 0, 0, 1 ), 'Gamma', 'X' ),
               ( '[0z1]', ( 0, 0, 1 ), ( 0, 0.5, 1 ), 'X', 'W' ),
               ( '[0zz]', ( 0, 1, 1 ), ( 0, 0, 0 ), 'X', 'Gamma' ),
@@ -330,6 +358,8 @@ def plot_dispersion( plt ):
         q = np.array( q0 ) + s[:, None] * ( np.array( q1 ) - np.array( q0 ) )
         ax.plot( s, bvk.energies( sh, produce.mass_bvk, q ) / THZ,
                  color = 'C3', lw = 1 )
+        ax.plot( s, bvk.energies( sk, mass, q ) / THZ, color = 'C0',
+                 lw = 0.8, ls = '--' )
         for b, qq, nu, err in rows:
             if b.startswith( d ):
                 x = ( np.linalg.norm( np.array( qq ) - q0 )
@@ -341,7 +371,10 @@ def plot_dispersion( plt ):
         ax.set_title( d, fontsize = 7 )
     axs[0].set_ylabel( 'Frequency [THz]' )
     axs[0].set_ylim( 0, 10 )
-    axs[0].plot( [], [], color = 'C3', label = 'model (a), Table II' )
+    axs[0].plot( [], [], color = 'C3', label = 'Birgeneau et al. 1964, model'
+                 ' (a), Table II' )
+    axs[0].plot( [], [], color = 'C0', lw = 0.8, ls = '--', label = 'Kresch'
+                 ' et al. 2007, Table II, 10 K' )
     axs[0].errorbar( [], [], [], fmt = 'o', ms = 2.5, mfc = 'none',
                      color = 'k', label = compare.measured(
                          'Birgeneau et al. 1964, Table I (296 K)' ) )
@@ -350,12 +383,10 @@ def plot_dispersion( plt ):
     plots.save( fig, 'dispersion.svg' )
 
 def plot_vdos( plt ):
-    curves = ( ( label(), compare.full_vdos( data_file() ) ),
-               ( scaled_label(), compare.full_vdos( scaled() ) ),
-               ( bvk_label(), compare.full_vdos( bvk_file() ) ) )
+    cs = curves()
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    for ( lbl, ( x, y ) ), st in zip( curves, compare.styles(
-            [ lb for lb, _ in curves ] ), strict = True ):
+    for ( lbl, ( x, y ) ), st in zip( cs, compare.styles(
+            [ lb for lb, _ in cs ] ), strict = True ):
         ax.plot( 1e3 * x, y / 1e3, label = lbl, **st )
         Em = 1e3 * np.trapezoid( x * y, x )
         print( f'{lbl}: mean phonon energy {Em:.2f} meV, cut-off '
@@ -378,17 +409,11 @@ def sears_msd( T ):
 def plot_msd( plt ):
     T = np.linspace( 5, 1000, 60 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    msd_f = [ NC.createInfo( f'{data_file()};temp={t}K' ).atominfos[0].msd
-              for t in T ]
-    msd_m = [ NC.createInfo( f'{scaled()};temp={t}K' ).atominfos[0].msd
-              for t in T ]
-    msd_b = [ NC.createInfo( f'{bvk_file()};temp={t}K' ).atominfos[0].msd
-              for t in T ]
-    cl, bl = scaled_label(), bvk_label()
-    for lbl, v, st in zip( ( label(), cl, bl ), ( msd_f, msd_m, msd_b ),
-                           compare.styles( [ label(), cl, bl ] ),
-                           strict = True ):
-        ax.plot( T, v, label = lbl, **st )
+    fs = files()
+    for ( lbl, f ), st in zip( fs, compare.styles( [ lb for lb, _ in fs ] ),
+                               strict = True ):
+        ax.plot( T, [ NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
+                      for t in T ], label = lbl, **st )
     ts = np.array( [ 100, 200, 293, 400, 600, 800, 1000 ] )
     ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
              label = 'model of Sears and Shelley 1991 (from a measured DOS)' )
@@ -407,6 +432,12 @@ def plot_msd( plt ):
     print( f'msd at 293.15K: file {m293:.6f}, scaled {s293:.6f}, Sears and '
            f'Shelley (293K) {sears_msd( 293 ):.6f}, Butt et al. '
            f'{butt[0] / b:.5f}({butt[1] / b:.5f}) Aa^2' )
+    k293 = NC.createInfo( f'{kresch_file()};temp=293.15K' ).atominfos[0].msd
+    ms = [ bvk.msd( produce.kresch_model( t ), mass, 293.15 )
+           for t in ( '10 K', '300 K', '575 K', '875 K', '1275 K' ) ]
+    print( f'msd at 293.15K: Kresch et al. 10K {k293:.6f} (B '
+           f'{8 * np.pi**2 * k293:.3f}); Table II sets at 10, 300, 575, 875, '
+           '1275K (64^3 mesh): ' + ', '.join( f'{x:.6f}' for x in ms ) )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( 0, T[-1] )
@@ -420,9 +451,7 @@ def plot_thermo():
     # the magnetic part is not removed).
     T, cp, S = compare.janaf( janaf_table, tmax = 500 )
     g = gamma_m21 * T
-    dev = compare.plot_thermo( ( ( label(), data_file() ),
-                                 ( scaled_label(), scaled() ),
-                                 ( bvk_label(), bvk_file() ) ), T, cp - g,
+    dev = compare.plot_thermo( files(), T, cp - g,
                                S - g, 'NIST-JANAF Ni-001, less gamma T', 500 )
     for lbl, ( dc, ds ) in dev.items():
         print( f'{lbl}: Cv/(Cp-gamma T)-1 and phonon energies from entropy:',
@@ -502,9 +531,11 @@ is 3 to 14% above from 10 to 30 K and 1.5 to 2.3% below from 50 to 200 K, \
 where Cp - Cv and the magnetic heat capacity make up the difference. The \
 VDOS of the Born-von Karman model of Birgeneau et al. 1964 (fitted to \
 phonons measured at 296 K, shown in the README) agrees within 0.5% at 15 and \
-20 K but is 3.5 to 6.1% above from 25 to 70 K. Above, \
-Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the \
-magnetic heat capacity, which rises to the Curie point at 631 K (not shown)."
+20 K but is 3.5 to 6.1% above from 25 to 70 K. That of the model of Kresch \
+et al. 2007 (fitted to the DOS they measured at 10 K, shown in the README) is \
+4% below at 15 and 20 K and 2.6 to 3.9% above from 30 to 70 K. Above, Cp \
+exceeds the harmonic Cv by thermal expansion, anharmonicity and the magnetic \
+heat capacity, which rises to the Curie point at 631 K (not shown)."
 xmin = 10
 xmax = 500
 

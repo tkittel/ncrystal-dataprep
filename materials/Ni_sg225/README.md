@@ -4,8 +4,10 @@ Header only: the data lines of `results/Ni_sg225.ncmat` are those of
 Ni_sg225.ncmat of NCrystal 4.4.6 (written with `matutils.with_header`).
 For comparison only, `output/Ni_sg225_vdos_x1.05.ncmat` has the same VDOS
 with energies scaled by 1.05, which fits the measured Debye-Waller factor,
-and `output/Ni_sg225_bvk_birgeneau1964.ncmat` the VDOS of the Born-von
-Karman model of Birgeneau et al. 1964 (fitted to phonons measured at 296K).
+`output/Ni_sg225_bvk_birgeneau1964.ncmat` the VDOS of the Born-von Karman
+model of Birgeneau et al. 1964 (fitted to phonons measured at 296K), and
+`output/Ni_sg225_bvk_kresch2007.ncmat` that of the Born-von Karman model of
+Kresch et al. 2007 (fitted to the DOS measured at 10K).
 
 ## Summary
 
@@ -101,9 +103,14 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
 - M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, Phys. Rev.
   B 75 (2007) 104301, https://doi.org/10.1103/PhysRevB.75.104301: Fig. 4
   (source of the VDOS, the 10K DOS scaled and broadened), Fig. 2 (measured
-  DOS with Born-von Karman fits), Table I (cells, energy scale factors,
-  mean energies), Table II (Born-von Karman force constants to the fifth
-  neighbour at 10, 300, 575, 875 and 1275K, not transcribed).
+  DOS with Born-von Karman fits), Table I (p. 104301-3, cells, energy
+  scale factors, mean energies), Table II (p. 104301-4, Born-von Karman
+  tensor force constants in N/m to the fifth neighbour at 10, 300, 575, 875
+  and 1275K, fitted to the measured DOS with the damped oscillator and the
+  instrument resolution included, no uncertainties printed). Tables I and
+  II transcribed into `scripts/fetch.py`, Table II checked against the
+  page. Its first-neighbour longitudinal constants (1xx + 1xy, 36.56 N/m at
+  10K) match Fig. 5. The mass is not printed: natural Ni is used.
 - N. M. Butt et al., Acta Cryst. A44 (1988) 396,
   https://doi.org/10.1107/S0108767387011929: B=0.37(1) Aa^2 at 293K.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
@@ -140,16 +147,13 @@ uij. Unchanged.
 
 ## Dynamics
 
-Three curves: the VDOS of NCrystal 4.4.6 (digitised from Kresch et al.
-2007), the same with energies scaled by 1.05, and the VDOS of model (a) of
+Four curves: the VDOS of NCrystal 4.4.6 (digitised from Kresch et al.
+2007), the same with energies scaled by 1.05, the VDOS of model (a) of
 Birgeneau et al. 1964 (`scripts/produce.py`, `ncdataprep.bvk`, 192^3 mesh,
-mass 58.71 amu). A Born-von Karman DOS from the force constants of Kresch
-et al. 2007, Table II (triage computed msd 0.00464 Aa^2 with the 10K and
-0.00495 with the 300K constants), is not built: the table is not
-transcribed. Its 10K set is fitted to the DOS measured at 10K, free of the
-broadening of Fig. 4, and so is the candidate best suited to the heat
-capacity from 25 to 70K, where the model of Birgeneau et al. (phonons at
-296K) is still too soft.
+mass 58.71 amu), and the VDOS of the Born-von Karman model of Kresch et
+al. 2007, Table II, 10K (same mesh, mass of natural Ni, 58.688 amu). The
+10K set is fitted to the DOS measured at 10K, free of the broadening of
+Fig. 4.
 
 ### Born-von Karman model of Birgeneau et al. 1964
 
@@ -189,6 +193,43 @@ msd at 293.15K: model (a) 0.004738 Aa^2 (B = 0.374 Aa^2), against
 0.00469(13) of Butt et al. 1988 (+1.0%, 0.4 standard deviations). Mean
 phonon energy 24.81 meV, against 24.53 meV of the curve of NCrystal 4.4.6.
 
+### Born-von Karman model of Kresch et al. 2007
+
+Kresch et al. measured no dispersion. Their 10K and 300K sets against
+Table I of Birgeneau et al. (296K), as above:
+
+| branch | points | 10K rms | 10K mean | 300K rms | 300K mean |
+|---|---|---|---|---|---|
+| [00z]L | 12 | 3.9% | +1.5% | 5.0% | +3.1% |
+| [00z]T | 12 | 0.6% | -0.0% | 3.6% | +3.1% |
+| [zzz]L | 11 | 1.4% | +0.4% | 3.6% | +3.1% |
+| [zzz]T | 12 | 3.6% | -2.8% | 2.0% | +1.4% |
+| [0zz]L | 14 | 0.9% | +0.2% | 2.2% | +1.9% |
+| [0zz]T2 | 11 | 4.6% | -2.0% | 3.5% | +0.9% |
+| [0zz]T1 | 8 | 1.4% | -0.4% | 2.6% | +1.2% |
+| [0z1]Lambda | 5 | 1.3% | +0.1% | 1.5% | +0.6% |
+| [0z1]Pi | 9 | 0.6% | -0.1% | 1.2% | +1.0% |
+| all | 94 | 2.6% | -0.4% | 3.1% | +1.9% |
+
+The 10K set fits the phonons measured at 296K as well as model (a) does
+(rms 2.6% against 2.5%), 0.4% stiffer on average, as expected from the
+1.5% fall of the mean phonon energy from 10 to 300K (Table I). The 300K
+set is 1.9% softer than the measured phonons at the same temperature: the
+sets of Table II scatter (msd at 293.15K 0.004653, 0.004963, 0.005137,
+0.005575 and 0.005626 Aa^2 for the sets at 10, 300, 575, 875 and 1275K,
+64^3 mesh), as Kresch et al. say (only the first-neighbour longitudinal
+constant falls monotonically). Maximum energy of the 10K set 36.5 meV.
+
+Elastic limit (cell at 10K of Table I, a = 3.513 Aa), against the elastic
+constants of Birgeneau et al. (296K, none at low temperature held): along
+[001] 3643 (T) and 5316 m/s (L), against 3700 and 5254, along [111] 2882
+and 6179, against 2856 and 6219, within 1.6%. Debye temperature at 0K of
+the slopes 458.7K, elastic constants 453.1K (at 296K: elastic constants
+rise on cooling), curve 457K.
+
+msd at 293.15K: 0.004661 Aa^2 (B = 0.368 Aa^2), against 0.00469(13) of Butt
+et al. 1988 (-0.6%, 0.2 standard deviations). Mean phonon energy 24.93 meV.
+
 ### Heat capacity
 
 Heat capacity and entropy of the curves against Corruccini and Gniewek
@@ -207,6 +248,7 @@ NCrystal):
 | NCrystal 4.4.6 (Kresch et al. 2007) | 401K | +26.0% | +23.9% | +15.6% | +6.4% | +1.8% | -2.0% | +27.9% | +16.1% | +8.0% | +2.0% |
 | energies x1.05 | 421K | +8.7% | +5.9% | +0.5% | -2.0% | -1.7% | -3.1% | +10.1% | +0.7% | -1.4% | -2.0% |
 | Birgeneau et al. 1964, model (a) | 449K | -6.5% | +1.5% | +5.9% | +3.8% | +1.0% | -2.2% | -2.7% | +5.0% | +3.9% | +0.6% |
+| Kresch et al. 2007, Table II, 10K | 457K | -10.4% | -2.3% | +3.4% | +2.8% | +0.7% | -2.3% | -6.7% | +2.4% | +2.7% | +0.2% |
 
 Model (a) at single temperatures: 10K -13.2%, 15K +0.3%, 20K -0.5%, 25K
 +3.5%, 30K +5.9%, 40K +6.1%, 50K +5.7%, 70K +3.9%, 100K +2.4%, 160K +0.4%,
@@ -214,12 +256,20 @@ Model (a) at single temperatures: 10K -13.2%, 15K +0.3%, 20K -0.5%, 25K
 model (a) implies phonon energies 1.0, 1.3 and 0.6% above those of the
 curve at 100, 200 and 298K (NCrystal 4.4.6: 2.1, 2.8 and 2.1%).
 
+The model of Kresch et al. at single temperatures: 10K -17.0%, 15K -3.9%,
+20K -4.4%, 25K -0.2%, 30K +2.6%, 40K +3.7%, 50K +3.9%, 70K +2.8%, 100K
++1.9%, 160K +0.1%, 200K -1.1%, 300K -4.3%. Against NIST-JANAF less gamma
+T its entropy implies phonon energies 0.7, 0.9 and 0.1% above those of the
+curve at 100, 200 and 298K.
+
 The Debye temperature from the measured Cp - gamma T is 426 to 440K from 10
 to 20K (the two digits of Cp at 15 and 20K give about 1%), falls to 408K at
 30K and is 390K from 50 to 100K. That of the curve of NCrystal 4.4.6 is
 401K up to 15K and 374 to 378K from 50 to 100K, that of the scaled curve
 421K and 393 to 396K, that of model (a) 447K at 10K, 440K at 15K, 427K at
-20K (as measured) and 381 to 382K from 50 to 100K. The row at 10K (426K)
+20K (as measured) and 381 to 382K from 50 to 100K, that of the model of
+Kresch et al. 454K at 10K, 446K at 15K, 433K at 20K and 383 to 385K from
+50 to 100K. The row at 10K (426K)
 falls below both the T^3 term of Table 3 (440K) and the row at 15K (440K),
 and its lattice part is a quarter of Cp: it carries little weight.
 
@@ -266,16 +316,32 @@ Debye temperature at 0K to be about 10K too low). Its excess is 1.7 to
 (calorimetry without and with the magnetic allowance, as quoted by
 Birgeneau et al.).
 
+The model of Kresch et al. 2007 at 10K is not adjusted either: it rests
+on the DOS measured at 10K, fits the phonons measured at 296K by Birgeneau
+et al. as well as model (a) (rms 2.6%), the sound velocities within 1.6%
+and the msd of Butt et al. (-0.6%). From 25 to 160K it is closer to Cp -
+gamma T than model (a) at every row: 2.6 to 3.9% above from 30 to 70K
+(model (a) 3.9 to 6.1%), 1.9% at 100K (2.4%). That is still too soft
+there, by more than the accuracy of the table (0.2% above 40K), as the
+magnetic part only adds to the measured Cp. Below 25K it is 4% below Cp -
+gamma T at 15 and 20K (model (a) within 0.5%), beyond the accuracy of 1%
+and the two digits of Cp there (1 to 2%). There a harmonic Cv may lie
+below Cp - gamma T, as the spin waves add to Cp, by an amount not known
+here, and its theta0, 457K, lies between 441K and 468K (calorimetry
+without and with the magnetic allowance, as quoted by Birgeneau et al.).
+Its entropy is the closest to the measured one from 50 to 298K (+2.4% at
+50K, +0.2% at 298K).
+
 Decision: no curve agrees with the heat capacity within the accuracy of
 the table (0.2 to 1%) from 10 to 100K, so none is proposed and
-`results/` keeps the curve of NCrystal 4.4.6. Of the three, model (a) of
-Birgeneau et al. is the best: it is measured and not adjusted, fits the
-dispersion, the sound velocities and the msd, and its faults in the heat
-capacity are smaller than those of the curve of NCrystal 4.4.6 at every
-temperature up to 160K. The 10K force constants of Kresch et al. 2007
-(Table II) are the remaining candidate, fitted to phonons at low
-temperature. The choice is put to the maintainer in `open.json`: build
-that candidate first, then model (a) if it does not do better.
+`results/` keeps the curve of NCrystal 4.4.6. Of the four, the model of
+Kresch et al. at 10K is the best: measured and not adjusted, fitted to
+phonons at low temperature, it fits the dispersion, the sound velocities
+and the msd as well as model (a) of Birgeneau et al., and from 25 to 160K,
+where both are too soft, its excess over Cp - gamma T is smaller by 3.3
+points at 30K, 1.8 at 50K and 0.5 at 100K. Below 25K it is the stiffer of the two, which the unknown
+magnetic part can explain, while an excess can not be explained. The
+choice is put to the maintainer in `open.json`.
 
 ## Validation
 
@@ -294,8 +360,9 @@ The sets spread by about 10%, so EXFOR does not test the VDOS.
   first on the shortlist for a further round of materials (e.g.
   recomputed from the force constants of Kresch et al. 2007). The heat
   capacity of Corruccini and Gniewek 1960 confirms it at low temperatures
-  (Cv 20 to 32% too high from 10 to 30K). The Born-von Karman model of
-  Birgeneau et al. 1964 is a measured candidate that fits the msd and is
-  much closer in heat capacity (still 4 to 6% soft from 25 to 70K):
-  whether it replaces the curve is a question in `open.json`.
+  (Cv 20 to 32% too high from 10 to 30K). The Born-von Karman models of
+  Kresch et al. 2007 (10K) and of Birgeneau et al. 1964 (296K) are
+  measured candidates that fit the msd and are much closer in heat
+  capacity (still 2.6 to 3.9% and 3.9 to 6.1% soft from 30 to 70K):
+  whether one replaces the curve is a question in `open.json`.
 - Magnetic scattering not included (NCrystal feature).

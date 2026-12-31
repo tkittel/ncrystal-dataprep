@@ -1,0 +1,12 @@
+# M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, "Neutron
+# scattering measurements of phonons in nickel at elevated temperatures",
+# Phys. Rev. B 75 (2007) 104301, Table I (p. 104301-3): lattice parameter a
+# (Aa, +-0.005 for all rows, from the elastic scattering), energy scale
+# factor Delta of the 10K DOS (Eq. 6) and ratio of mean phonon energies
+# <E_T>/<E_10> (Eq. 8). Polycrystal, 99.98% Ni, temperatures within 5K.
+T (K),a (Aa),Delta,<E_T>/<E_10>
+10,3.513,1.000,1.000
+300,3.521,0.988,0.985
+575,3.540,0.970,0.963
+875,3.559,0.947,0.945
+1275,3.585,0.920,0.913

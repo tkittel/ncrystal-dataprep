@@ -26,8 +26,9 @@
 # Writes Ni_sg225.ncmat: the header rewritten, the data lines as in the file
 # of NCrystal 4.4.6 (structure of Wyckoff 1963, COD 9008476, and the VDOS
 # digitised from Fig. 4 of Kresch et al. 2007). Also, for comparisons, in
-# output/: the same file with the energies of the VDOS scaled by 1.05, and a
-# file with the VDOS of the Born-von Karman model of Birgeneau et al. 1964.
+# output/: the same file with the energies of the VDOS scaled by 1.05, and
+# files with the VDOS of the Born-von Karman models of Birgeneau et al. 1964
+# and of Kresch et al. 2007 (10K).
 
 import csv
 import functools
@@ -47,6 +48,13 @@ scale = 1.05
 # the phonons measured at 296K), mass of their Table III.
 fn_bvk = 'Ni_sg225_bvk_birgeneau1964.ncmat'
 mass_bvk = 58.71
+
+# For comparisons only (output/): the VDOS of the fifth-neighbour Born-von
+# Karman model of Kresch et al. 2007 fitted to the phonon DOS measured at 10K
+# (Table II), with the mass of natural Ni (not printed in the paper) and the
+# cell at 10K of their Table I.
+fn_kresch = 'Ni_sg225_bvk_kresch2007.ncmat'
+kresch_temp = '10 K'
 
 header = """
 Nickel (Ni, fcc, cubic, SG-225 / Fm-3m)
@@ -132,6 +140,58 @@ one), within 2.4% from 100 to 260K and 4.2% below at 300K, where thermal
 expansion also adds to the measured one.
 """
 
+vdos_kresch_bvk = """
+The VDOS curve was calculated for NCrystal from the force constants of
+the fifth-neighbour Born-von Karman model fitted to the phonon density of
+states measured by inelastic neutron scattering at 10K, Table II of:
+
+   "Neutron scattering measurements of phonons in nickel at elevated
+    temperatures"
+   M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz
+   Phys. Rev. B 75 (2007) 104301
+   https://doi.org/10.1103/PhysRevB.75.104301
+
+{numbers}
+"""
+
+kresch_numbers = """
+Its mean squared displacement at 293K, 0.00466Aa^2, agrees with the
+0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]). It reproduces
+the phonon frequencies measured at 296K by Birgeneau et al. (Phys. Rev.
+136 (1964) A1359, 94 points) with an rms deviation of 2.6%. Its Debye
+temperature at 0K is 457K, against 440K from the measured heat capacity
+[2]. Its harmonic heat capacity is 4% below the measured one less the
+electronic part [2] at 15 and 20K, 2.6 to 3.9% above it from 30 to 70K and
+1.9% at 100K (too soft, as the magnetic heat capacity, not removed, adds
+to the measured one), and 4.3% below at 300K, where thermal expansion also
+adds to the measured one.
+"""
+
+def kresch_shells( temp = kresch_temp ):
+    # Force constant matrices (N/m) of Table II of Kresch et al. 2007 at temp
+    # (a column of input/kresch2007_table2.csv), completed by symmetry.
+    f = matutils.subdir( 'input' ) / 'kresch2007_table2.csv'
+    c = { r['constant'] : float( r[temp] ) for r in csv.DictReader(
+        r for r in f.read_text().splitlines() if not r.startswith( '#' ) ) }
+    return [ bvk.shell( ( 1, 1, 0 ), xx = c['1xx'], xy = c['1xy'],
+                        zz = c['1zz'] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c['2xx'], yy = c['2yy'] ),
+             bvk.shell( ( 2, 1, 1 ), xx = c['3xx'], xy = c['3xy'],
+                        xz = c['3xy'], yy = c['3yy'], yz = c['3yz'] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c['4xx'], xy = c['4xy'],
+                        zz = c['4zz'] ),
+             bvk.shell( ( 3, 1, 0 ), xx = c['5xx'], xy = c['5xy'],
+                        yy = c['5yy'], zz = c['5zz'] ) ]
+
+@functools.cache
+def kresch_model( temp = kresch_temp, n = 64 ):
+    # Mesh energies and weights of Table II at temp on an n^3 mesh (as
+    # birgeneau_model), for the mass of natural Ni.
+    import NCrystal as NC
+    return bvk.mesh_energies( kresch_shells( temp ),
+                              NC.atomDB( 'Ni' ).averageMassAMU(), 'fcc', n,
+                              n // 8, 4 )
+
 def birgeneau_shells( model = 'general' ):
     # Force constant matrices (N/m) of model (a) ('general') or (b)
     # ('axial') of Birgeneau et al. 1964, from input/birgeneau1964_table2.csv
@@ -197,6 +257,16 @@ def main():
     c.set_atomsites( [ ( 'Ni', 0, 0, 0 ) ] )
     c.set_dyninfo_vdos( 'Ni', ( E[0], E[-1] ), g )
     matutils.write_ncmat( c, fn_bvk, where = 'output' )
+    E, g = bvk.curve( kresch_model( kresch_temp, 192 ) )
+    c = NC.NCMATComposer()
+    h = header.format( vdos = vdos_kresch_bvk.strip( '\n' ).format(
+        numbers = kresch_numbers.strip( '\n' ) ) )
+    c.add_comments( [ '<<disableautotitle>>', '',
+                      *h.strip( '\n' ).split( '\n' ) ] )
+    c.set_cellsg_cubic( 3.52387, spacegroup = 225 )
+    c.set_atomsites( [ ( 'Ni', 0, 0, 0 ) ] )
+    c.set_dyninfo_vdos( 'Ni', ( E[0], E[-1] ), g )
+    matutils.write_ncmat( c, fn_kresch, where = 'output' )
 
 if __name__ == '__main__':
     main()

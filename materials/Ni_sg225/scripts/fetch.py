@@ -29,10 +29,14 @@
 # metals and the Materials Project no phonons of Ni. Also writes the values of
 # tables of publications (the heat capacity from 1 to 300K of Corruccini and
 # Gniewek 1960, the phonon frequencies at 296K and the Born-von Karman force
-# constants of Birgeneau et al. 1964). The note materialsproject.md was
+# constants of Birgeneau et al. 1964, the cells and the Born-von Karman force
+# constants of Kresch et al. 2007). The note materialsproject.md was
 # written by a search across materials and is kept with its entry.
 
 from ncdataprep import fetch
+
+KRESCH = ( 'M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, '
+           'Phys. Rev. B 75 (2007) 104301' )
 
 BIRGENEAU = ( 'R. J. Birgeneau, J. Cordes, G. Dolling and A. D. B. Woods, '
               'Phys. Rev. 136 (1964) A1359' )
@@ -77,6 +81,49 @@ T (K),Cp (J/(g K)),H-H0 (J/g)
 260,.422,65.0
 280,.433,73.6
 300,.445,82.4
+''' ),
+    'kresch2007_table1.csv' : (
+        KRESCH, '10.1103/PhysRevB.75.104301', '''\
+# M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, "Neutron
+# scattering measurements of phonons in nickel at elevated temperatures",
+# Phys. Rev. B 75 (2007) 104301, Table I (p. 104301-3): lattice parameter a
+# (Aa, +-0.005 for all rows, from the elastic scattering), energy scale
+# factor Delta of the 10K DOS (Eq. 6) and ratio of mean phonon energies
+# <E_T>/<E_10> (Eq. 8). Polycrystal, 99.98% Ni, temperatures within 5K.
+T (K),a (Aa),Delta,<E_T>/<E_10>
+10,3.513,1.000,1.000
+300,3.521,0.988,0.985
+575,3.540,0.970,0.963
+875,3.559,0.947,0.945
+1275,3.585,0.920,0.913
+''' ),
+    'kresch2007_table2.csv' : (
+        KRESCH, '10.1103/PhysRevB.75.104301', '''\
+# M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, Phys. Rev. B
+# 75 (2007) 104301, Table II (p. 104301-4): tensor force constants (N/m) of
+# the Born-von Karman model to the fifth neighbour fitted to the phonon DOS
+# measured at each temperature (the fits convolved with the damped
+# oscillator function and the instrument resolution, p. 104301-4), in a
+# Cartesian basis with the bond vector <xyz> (units a/2, printed once per
+# neighbour, repeated here). No uncertainties printed. Components equal by
+# symmetry are not printed (e.g. 3xz = 3xy, 3zz = 3yy).
+constant,bond,10 K,300 K,575 K,875 K,1275 K
+1xx,110,17.584,17.545,16.584,15.910,13.975
+1xy,110,18.976,18.253,18.822,17.670,16.915
+1zz,110,-0.391,-0.274,-0.384,-0.316,-0.345
+2xx,200,0.975,0.885,1.235,0.920,1.009
+2yy,200,-0.610,-0.993,-0.551,-0.559,-0.644
+3xx,211,0.593,0.442,0.518,0.440,0.850
+3xy,211,0.378,0.340,0.368,0.441,0.357
+3yy,211,0.302,0.133,0.220,0.157,0.325
+3yz,211,-0.120,-0.128,-0.105,-0.092,-0.106
+4xx,220,0.386,0.331,0.314,0.262,0.400
+4xy,220,0.517,0.412,0.502,0.444,0.466
+4zz,220,-0.218,-0.167,-0.127,-0.153,-0.217
+5xx,310,-0.085,-0.065,-0.093,-0.078,-0.092
+5xy,310,-0.039,-0.047,-0.031,-0.035,-0.028
+5yy,310,0.006,0.003,0.007,0.004,0.006
+5zz,310,0.014,0.014,0.014,0.016,0.021
 ''' ),
     'birgeneau1964_table1.csv' : (
         BIRGENEAU, '10.1103/PhysRev.136.A1359', '''\
