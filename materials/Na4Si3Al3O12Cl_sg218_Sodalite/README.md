@@ -4,7 +4,8 @@
 
 - **uij added** for Na (anisotropy 0.27), Si (0.12) and O (1.03), shapes
   at 293K from phonondb mp-23145 (PBEsol). Al (0.033) is below
-  `matutils.ANISO_THRESHOLD` and Cl (23) is cubic: no uij (header note).
+  `matutils.ANISO_THRESHOLD` and Cl (site symmetry 23) is cubic: no uij
+  (header note).
   Bragg cross sections change by 0.7% on average (0.5-7 Aa).
 - Sites listed at the representative positions of COD 9013320 (Al
   (1/4,0,1/2), Si (1/4,1/2,0), O (.1378,.14915,.4391)) instead of

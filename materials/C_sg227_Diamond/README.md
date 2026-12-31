@@ -191,7 +191,6 @@ On the validation page (`results/datalib/`):
 Missing: heat capacities below 15K (the 10K row of NBS Monograph 21 is
 doubtful), thermal total cross sections of bulk diamond (none in EXFOR),
 and measured displacements at other temperatures.
-`ncdatalibtool check -n biome` passes in a clone with these files.
 
 ## Open issues
 

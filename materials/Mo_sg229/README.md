@@ -36,11 +36,10 @@ The triage claims were checked and hold:
 - msd at 293K: 0.00278 Aa^2 (B 0.220), -12.1% against Butt et al. 1988
   (0.25(2), -1.5 sigma), -0.2% against Sears and Shelley 1991 (fitted to
   the same spectrum of Powell et al.).
-- Heat capacity against NIST-JANAF Mo-002 with gamma T removed (gamma 2.0
-  mJ/(K^2 mol), Kittel, as in the header): +0.7% (100K), -0.3% (200K),
-  -1.1% (298K). Entropy: phonon energies within 0.2% of the curve from 100
-  to 298K. With gamma 1.85 mJ/(K^2 mol) of Desai 1987 and Cp - Cv removed:
-  +0.7%, 0.0%, -0.6%, and within 0.3%.
+- Heat capacity against NIST-JANAF Mo-002 with gamma T (1.85 mJ/(K^2
+  mol) of Desai 1987) and Cp - Cv removed: +0.7% (100K), 0.0% (200K),
+  -0.6% (298K). Entropy: phonon energies within 0.3% of the curve from
+  100 to 298K. The header compares with Desai 1987 (see Validation).
 
 Header problems found and fixed: title, no phase range, one source cited
 twice, no Materials Project entry, VDOS reference to the volume only.

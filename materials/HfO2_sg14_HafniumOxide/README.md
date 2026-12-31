@@ -2,17 +2,18 @@
 
 ## Summary
 
-- **Cell, positions and citation replaced**: the old file cited Whittle
-  et al. 2006 (COD 1528988), a study of cesium tungstate pyrochlores in
-  which HfO2 is a by-phase. Its positions are those of the X-ray powder
-  refinement of Hann et al. 1985, with a cell whose b is 0.26% longer than
-  in other work. The new file has the single-crystal cell of Ruh and
-  Corfield 1970 (COD 9013470): a=5.1156, b=5.1722, c=5.2948 Aa,
-  beta=99.18 (P2_1/c, 14:b1), which equals Hann's within 0.08%, and the
-  positions of the combined neutron and synchrotron X-ray refinement of
-  Pathak et al. 2020 at 295K (O1 0.045 Aa from Hann's). Density from
-  10.1034 to 10.1090 g/cm3 (Robie and Hemingway 1995: 10.110). Bragg cross
-  sections change by 1.1% on average (0.71% from the positions alone).
+- **Cell, positions and citation replaced**: the file of NCrystal 4.4.6
+  cited Whittle et al. 2006 (COD 1528988), a study of cesium tungstate
+  pyrochlores in which HfO2 is a by-phase. Its positions are those of the
+  X-ray powder refinement of Hann et al. 1985, with a cell whose b is
+  0.26% longer than in other work. `results/HfO2_sg14_HafniumOxide.ncmat`
+  has the single-crystal cell of Ruh and Corfield 1970 (COD 9013470):
+  a=5.1156, b=5.1722, c=5.2948 Aa, beta=99.18 (P2_1/c, 14:b1), which
+  equals Hann's within 0.08%, and the positions of the combined neutron
+  and synchrotron X-ray refinement of Pathak et al. 2020 at 295K (O1 0.045
+  Aa from Hann's). Density from 10.1034 to 10.1090 g/cm3 (Robie and
+  Hemingway 1995: 10.110). Bragg cross sections change by 1.1% on average
+  (0.71% from the positions alone).
 - **uij added** for all 3 sites (Hf anisotropy 0.13, O1 1.20, O2 0.24),
   shapes at 293K from the PBEsol calculation of phonondb (mp-352).
 - **Header**: phase range (to about 2050K, where it turns tetragonal,
@@ -36,10 +37,10 @@
 
 ## Review of the existing file
 
-| Source | a, b, c [Aa], beta | V [Aa^3] | Density | Hf-O [Aa] | Bragg, mean diff. to the new file without uij |
+| Source | a, b, c [Aa], beta | V [Aa^3] | Density | Hf-O [Aa] | Bragg, mean diff. to `results/` without uij |
 | --- | --- | --- | --- | --- | --- |
-| new file without uij (Ruh's cell, Pathak's positions) | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.021-2.236 | |
-| COD 1528988 (Whittle et al. 2006), old file | 5.118 5.1857 5.2841 99.352 | 138.38 | 10.103 | 2.034-2.248 | 0.99% |
+| `results/` without uij (Ruh's cell, Pathak's positions) | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.021-2.236 | |
+| COD 1528988 (Whittle et al. 2006), NCrystal 4.4.6 | 5.118 5.1857 5.2841 99.352 | 138.38 | 10.103 | 2.034-2.248 | 0.99% |
 | Ruh's cell, Hann's positions | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.030-2.251 | 0.71% |
 | Pathak et al. 2020 (cell and positions) | 5.11447 5.16819 5.29000 99.2109 | 138.03 | 10.129 | 2.020-2.234 | 0.28% |
 | COD 9013470 (Ruh and Corfield 1970, single crystal) | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.032-2.253 | 2.02% |
@@ -47,7 +48,7 @@
 | COD 4001331 (Henderson et al. 2007) | 5.1501 5.1852 5.3418 98.948 | 140.91 | 9.922 | 1.981-2.257 | 2.44% |
 | mp-352 (relaxed) | 5.0942 5.1506 5.2762 99.559 | 136.52 | 10.241 | 2.030-2.238 | 1.56% |
 | phonondb mp-352 (PBEsol) | 5.0773 5.1571 5.2453 99.641 | 135.40 | | | |
-| new file | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.021-2.236 | 0.26% |
+| `results/` | 5.1156 5.1722 5.2948 99.18 | 138.30 | 10.109 | 2.021-2.236 | 0.26% |
 
 Hann et al. 1985 (as quoted in Table 1 of Pathak et al. 2020):
 a=5.1170, b=5.1754, c=5.2915 Aa, beta=99.216, Hf (0.2755, 0.0397,
@@ -57,9 +58,10 @@ from the literature and refined only the cell of their by-phase. COD
 4001331 is again a by-phase (of Bi2Hf2O7), with a 1.9% larger cell. It
 is not listed as compatible.
 
-The old phase range "0 to 1400 K" has no clear basis: monoclinic HfO2
-turns tetragonal at about 2050K on heating (Wang et al. 2006 give an
-equilibrium temperature of 2052K for the martensitic transition).
+The phase range "0 to 1400 K" of NCrystal 4.4.6 has no clear basis:
+monoclinic HfO2 turns tetragonal at about 2050K on heating (Wang et al.
+2006 give an equilibrium temperature of 2052K for the martensitic
+transition).
 
 ## Sources
 
@@ -72,7 +74,7 @@ equilibrium temperature of 2052K for the martensitic transition).
   synchrotron data) is compared. Hf occupancy 0.9979(17) (Zr impurity),
   ignored.
 - COD 1528988: K. R. Whittle et al., J. Solid State Chem. 179, 512
-  (2006). Old file, compared.
+  (2006). Cited by NCrystal 4.4.6, compared.
 - R. E. Hann, P. R. Suitch, J. L. Pentecost, J. Am. Ceram. Soc. 68,
   C-285 (1985): not read, values from Table 1 of
   Pathak et al. 2020 (and Zhao and Vanderbilt 2002). Compared.
@@ -257,7 +259,7 @@ is better:
   50 and 298K: Todd's must be about 7% above that of Zhou et al. on
   average (56.7 against 53.05 J/(K mol) for S(298.15K)-S(50K)), well
   beyond the 2% that NIST TRC gives for Zhou et al. The uncertainty of
-  Todd is not known here.
+  Todd is not known.
 - **Consistency with ZrO2.** The same PBEsol calculation of phonondb gives
   for isostructural ZrO2 an entropy 2.0% above NIST-JANAF (51.35 against
   50.36 J/(K mol), see ZrO2_sg14_Zirconia), and for HfO2 0.3% below Zhou

@@ -4,7 +4,7 @@
 
 - **Structure unchanged** (Kirfel and Eichhorn 1990, COD 9007498: cell of
   their synchrotron data at 295K, positions of their refit MULSF of the
-  X-ray data of Lewis et al. 1982), now written at the representative
+  X-ray data of Lewis et al. 1982), written at the representative
   positions of the CIF file (Al 0,0,z with z=0.35218, O x,0,1/4).
 - **uij of O added**, shape from the refinement MUSY of Kirfel and
   Eichhorn (synchrotron, 295K, the best of their four). Al stays
@@ -27,7 +27,7 @@
   Against: msd 3 to 4% below phonondb, and the single crystal cross
   section from 0.03 to 1 eV 4 to 8% above it. Whether it should replace
   phonondb is an open question.
-- **New validation data**: entropy (Furukawa et al. 1956), msd up to
+- **Validation data added**: entropy (Furukawa et al. 1956), msd up to
   1173K (Ishizawa et al. 2006), neutron-weighted DOS (Loong 1999,
   digitised, README only), heat capacity from 1.93K (Dai et al. 2016),
   which confirms Ditmars et al. and changes no conclusion.
@@ -36,7 +36,7 @@
 
 | Source | a, c [Aa] | V [Aa^3] | Density | Al-O [Aa] | Bragg, mean diff. to COD 9007498 |
 | --- | --- | --- | --- | --- | --- |
-| COD 9007498 (Kirfel 1990, MULSF), old and new file | 4.757 12.988 | 254.52 | 3.991 | 1.854-1.971 | old 0.10%, new 0.01% |
+| COD 9007498 (Kirfel 1990, MULSF), NCrystal 4.4.6 and `results/` | 4.757 12.988 | 254.52 | 3.991 | 1.854-1.971 | NCrystal 4.4.6 0.10%, `results/` 0.01% |
 | COD 9007496 (Lewis 1982) | 4.7602 12.993 | 254.98 | 3.984 | 1.855-1.972 | 0.43% |
 | COD 2101056 (Maslen 1993, synchrotron) | 4.754 12.982 | 254.09 | 3.998 | 1.853-1.970 | 0.26% |
 | COD 2300448 (powder, 298K) | 4.7582 12.99 | 254.69 | 3.989 | 1.854-1.972 | 0.35% |
@@ -45,7 +45,7 @@
 | mp-1143 (relaxed) | 4.805 13.116 | 262.26 | 3.874 | 1.873-1.989 | 3.6% |
 
 All refinements at room temperature agree within 0.15% in a and c, so the
-structure is kept. The old file listed Al at 0,0,0.14782 and O at
+structure is kept. The file of NCrystal 4.4.6 listed Al at 0,0,0.14782 and O at
 0,0.30625,1/4, equivalent positions.
 
 Triage claims, checked:
@@ -131,7 +131,7 @@ Triage claims, checked:
   their Uiso at 23C is 35% above MUSY and 13 to 15% above Lewis et al.
 - C.-K. Loong, J. Eur. Ceram. Soc. 19, 2241 (1999),
   https://doi.org/10.1016/S0955-2219(99)00110-7. Read (preprint, OSTI
-  report 10941). Fig. 7: generalized (neutron-weighted) DOS of a sample
+  report 10941). Fig. 7: generalised (neutron-weighted) DOS of a sample
   at 10K (HRMECS at IPNS), arbitrary units. Digitised from the page scan
   by a script: 77 markers from 13 to 119 meV (`input/loong1999_fig7.csv`,
   see its header). Sample form, incident energy and resolution are not
@@ -165,7 +165,7 @@ Ref. Data 22, 1441 (1993), an evaluation within 0.1% of NIST-JANAF.
 - G. K. White and R. B. Roberts, High Temp. High Press. 15 (1983) 321,
   recommended thermal expansion of alpha-Al2O3, as tabulated in the NIST
   Structural Ceramics Database (NIST SRD 30,
-  https://doi.org/10.18434/T4F30D, citation Z00627, read; the paper
+  https://doi.org/10.18434/T4F30D, citation Z00627, read, the paper
   itself not held): alpha_ab 5.06 and alpha_c 5.80e-6/K at 293K, 5.15 and
   5.90e-6/K at 300K, interpolated to 298.15K for Cp - Cv.
 No measured total cross section of a polycrystal or powder of corundum
@@ -198,7 +198,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 
 ![VDOS](results/plots/vdos.svg)
 
-| | old file | proposed (phonondb) | MP | own DFPT | measured |
+| | NCrystal 4.4.6 | proposed (phonondb) | MP | own DFPT | measured |
 | --- | --- | --- | --- | --- | --- |
 | msd Al at 295K [Aa^2] | 0.00336 | 0.00296 | 0.00296 | 0.00283 | 0.00243 (MUSY), 0.00285 (Lewis, 293K), 0.00327 (Ishizawa, 296K) |
 | msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00339 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
@@ -227,28 +227,30 @@ Ditmars et al. where both exist: +0.3 to +1.7% at 10.3 to 26.2K and -1.0
 to +0.5% at 29 to 398K (Ditmars et al. interpolated as ln Cp against ln
 T, crosses). Below 10K, from 2.15 to 9.3K, the Cv of phonondb is +0.4 to
 +5.0% from it, MP -0.1 to +4.4%, own DFPT -2.2 to +3.2%, all within the
-uncertainty, and the old curves -24 to -18%. At 1.93K all four are 8%
-(old 30%) low: that point is high against its neighbours, within its
-8.6%. So the T^3 range does not separate phonondb, MP and own DFPT, and
-confirms that the old curves are too stiff there. No conclusion changes.
+uncertainty, and the curves of NCrystal 4.4.6 -24 to -18%. At 1.93K all
+three are 8% low (NCrystal 4.4.6: 30%): that point is high against its
+neighbours, within its 8.6%. So the T^3 range does not separate
+phonondb, MP and own DFPT, and confirms that the curves of NCrystal
+4.4.6 are too stiff there. No conclusion changes.
 
 Per element (Cv in J/(K mol atoms) of each element):
 
 | | Al at 50K | O at 50K | Al at 100K | O at 100K | Al at 298K | O at 298K |
 | --- | --- | --- | --- | --- | --- | --- |
-| old file | 0.700 | 0.245 | 4.77 | 2.26 | 18.21 | 15.55 |
+| NCrystal 4.4.6 | 0.700 | 0.245 | 4.77 | 2.26 | 18.21 | 15.55 |
 | proposed | 0.499 | 0.225 | 3.95 | 2.00 | 17.56 | 14.96 |
 | own DFPT | 0.452 | 0.207 | 3.68 | 1.85 | 17.23 | 14.56 |
 
-The excess of the old curves is mostly from Al (40% above the proposed
-at 50K, O 9%). The msd says the same: Al of the old file is 38% above
+The excess of the curves of NCrystal 4.4.6 is mostly from Al (40% above
+the proposed at 50K, O 9%). The msd says the same: Al of NCrystal 4.4.6
+is 38% above
 MUSY and 18% above Lewis, the proposed 22% and 3%. For O both candidates
 are within 2% of Lewis and 19 to 22% above MUSY. The two X-ray data sets
 differ by 15 to 20%, so the msd alone does not settle O.
 
 Where the candidates differ by more than the measurement uncertainty:
 
-- Old file against proposed: at all temperatures from 2 to 400K, except
+- NCrystal 4.4.6 against proposed: at all temperatures from 2 to 400K, except
   near 25K where the curves cross (below 10K: 21 to 24% apart against 7
   to 8%, 30K: 6% apart against about 3%, 100K: 19% against 0.1%, 298K:
   3.8% against 0.1%). From 500K on they differ
@@ -303,7 +305,7 @@ U23 (25%, 29% and 20% of U11 in MUSY, Lewis and Ishizawa).
 
 ![Neutron-weighted phonon spectrum](results/plots/loong.svg)
 
-The generalized DOS measured by Loong (1999, 10K, HRMECS) is digitised
+The generalised DOS measured by Loong (1999, 10K, HRMECS) is digitised
 from Fig. 7 of the preprint (see Sources). The curves are weighted by
 the bound scattering cross section over the mass of each element (no
 Debye-Waller factor, which the paper does not mention), broadened by a
@@ -339,18 +341,19 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
 
 - For, at low T: Cv within the accuracy at 10K (+4%) and within 5% of
   Dai et al. from 2.15 to 9.3K (uncertainty 7 to 8%), 7 to 11% above Cp
-  at 20 to 100K, against -24% to +42% for the old curves. Acoustic
+  at 20 to 100K, against -24% to +42% for NCrystal 4.4.6. Acoustic
   branches 5.4(13)% soft against 20K data.
-- For, at room T: Cv 1.3% above Cp (old 5.1%). Al msd 0.00296 against
-  0.00243 and 0.00285 measured (old 0.00336). O 0.00340 against 0.00285
-  and 0.00343 (old 0.00349, no real difference). Entropy implies phonon
-  energies 1.7% higher (old 5.4%).
+- For, at room T: Cv 1.3% above Cp (NCrystal 4.4.6 5.1%). Al msd 0.00296
+  against 0.00243 and 0.00285 measured (NCrystal 4.4.6 0.00336). O
+  0.00340 against 0.00285 and 0.00343 (NCrystal 4.4.6 0.00349, no real
+  difference). Entropy implies phonon energies 1.7% higher (NCrystal
+  4.4.6 5.4%).
 - Against: still too soft (Cv +11% at 50K, +1.3% at 298K). At 10 to 30K
   MP's Cv is 0.5 to 0.8% lower (closer, but well within the accuracy of
   Cp), but its sound velocities are further from the elastic ones (up to
   8% off, phonondb 4%). The total cross section
   of Cantargi is 2.6% above the proposed curve at 0.03 to 0.1 eV and 2.1%
-  at 0.3 to 1 eV (errors 1.3% and 0.3%), where the old curve is off by
+  at 0.3 to 1 eV (errors 1.3% and 0.3%), where NCrystal 4.4.6 is off by
   -2.6% and 0.0%. Below 30 meV the proposed curve is closer (see
   Validation).
 
@@ -432,24 +435,24 @@ Measured over calculated (bragg=0, 293K, median per range):
 
 | Set | 1-3 meV | 3-10 meV | 10-30 meV | 30-100 meV | 0.1-0.3 eV | 0.3-1 eV | 1-10 eV |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cantargi 31743002, old | 0.926 | 0.904 | 0.940 | 0.974 | 0.965 | 1.000 | 1.00 |
+| Cantargi 31743002, NCrystal 4.4.6 | 0.926 | 0.904 | 0.940 | 0.974 | 0.965 | 1.000 | 1.00 |
 | Cantargi, proposed | 0.948 | 0.928 | 0.960 | 1.026 | 0.999 | 1.021 | 1.01 |
 | Cantargi, MP | 0.948 | 0.929 | 0.961 | 1.028 | 1.000 | 1.022 | 1.01 |
 | Cantargi, own DFPT | 0.961 | 0.947 | 0.985 | 1.081 | 1.044 | 1.037 | 1.01 |
 | Cantargi, typical error | 3.9% | 2.6% | 2.0% | 1.3% | 0.5% | 0.3% | 0.3% |
-| Harvey 13761006, old | 1.04 | 0.96 | 1.00 | 1.02 | 1.07 | 1.10 | 1.04 |
-| Mildner 14302002, old | 0.84 | 0.69 | 0.61 | 0.76 | 0.78 | 0.96 | |
+| Harvey 13761006, NCrystal 4.4.6 | 1.04 | 0.96 | 1.00 | 1.02 | 1.07 | 1.10 | 1.04 |
+| Mildner 14302002, NCrystal 4.4.6 | 0.84 | 0.69 | 0.61 | 0.76 | 0.78 | 0.96 | |
 
 Below 10 meV absorption is most of the cross section (0.33 of 0.47 b per
 atom at 2 meV), so the 7 to 10% deficit of Cantargi means scattering
-about 25% below the old curve there (18% below the proposed one).
+about 25% below NCrystal 4.4.6 there (18% below the proposed one).
 Al and O scatter coherently, and NCrystal treats their inelastic
 scattering in the incoherent approximation, which is poor at low energies
 in single crystals: the cross sections below about 0.1 eV are weak
 evidence for or against a VDOS. Neutron-electron scattering is under 1%
 at 1 to 10 eV and neglected.
 Harvey's sets are about 10% above Cantargi from 0.1 to 1 eV and much
-noisier. The proposed curve is up to 5% below the old one from 10 meV to
+noisier. The proposed curve is up to 5% below NCrystal 4.4.6 from 10 meV to
 1 eV, the own DFPT up to 9% (stiffer phonons, smaller msd, so more of
 the scattering stays elastic and is not seen without Bragg peaks).
 

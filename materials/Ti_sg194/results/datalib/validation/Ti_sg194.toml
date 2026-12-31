@@ -1,7 +1,7 @@
 summary = """
-Titanium in its alpha (hcp) structure, stable from 0 to 1166K, with the cell of Wyckoff 1963 (COD 9008517, a=2.950Aa, c=4.686Aa), as in two later COD entries. Materials Project mp-46 gives the same structure.
+Titanium in its alpha (hcp) structure, stable from 0 to 1166K, with the cell of Wyckoff 1963 (COD 9008517, a=2.950Aa, c=4.686Aa), as in COD 9017383 (Fang et al. 2013) and within 0.13% of COD 9016190. Materials Project mp-46 gives the same structure.
 
-The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). As the phonons of titanium stiffen on cooling, it is somewhat soft at low temperatures: its heat capacity is 2 to 6% above the measured one (Corruccini and Gniewek 1960, less the electronic part) from 25 to 90K. Below 20K it is 5 to 19% below, from the part below 5meV, extended as E^2. No measured anisotropic displacements were found, and the site is taken as isotropic. The phonons of Materials Project mp-46 have imaginary modes and are far too soft. Total cross sections of Joki et al. 1961 agree within 2% (median) below 1eV.
+The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). It is somewhat soft at low temperatures: its heat capacity is 2 to 6% above the measured one (Corruccini and Gniewek 1960, less the electronic part) from 25 to 90K. Below 20K it is 5 to 19% below, from the part below 5meV, extended as E^2. No measured anisotropic displacements were found, and the site is taken as isotropic. The phonons of Materials Project mp-46 have imaginary modes and are far too soft. Total cross sections of Joki et al. 1961 agree below 0.1eV and are 2 to 4% lower from 0.1 to 50eV.
 """
 summary_ncrystal = "4.4.7"
 

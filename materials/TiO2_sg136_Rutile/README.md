@@ -456,7 +456,7 @@ from which `produce.py` writes the proposed file.
   0.05 meV: the softest mode is not converged in the k-grid, and a
   denser grid would make it softer still (measured 9.14 meV).
 - DFPT on a 3x3x4 q-grid (9 irreducible wave vectors), Born charges and
-  dielectric tensor (epsilon_inf 7.55 in the plane, 8.94 along c; Born
+  dielectric tensor (epsilon_inf 7.55 in the plane, 8.94 along c, Born
   charges of Ti 6.36 and 7.69, of O -3.18 and -3.85 along the diagonal),
   force constants with and without the dipole part (q2r.x), phonopy with
   its own non-analytic term, as for Al2O3. No imaginary modes on the mesh
@@ -627,7 +627,8 @@ ncrystal-datalib.
 
 - Decision: replace the VDOS curves and uij by those of the own DFPT
   (proposed), or by the x1.5 curves (fitted Ti msd and entropy, O 2 to
-  25% low, sound velocities far too fast), or keep the old ones.
+  25% low, sound velocities far too fast), or keep those of NCrystal
+  4.4.6.
 - No candidate matches all measurements. The TA modes are anharmonic,
   and no harmonic calculation gets them: the DFPT is 10 to 23% too soft
   at 300K, so its Ti msd is 20 to 31% too large. The MD with a

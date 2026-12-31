@@ -33,7 +33,8 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
 - VDOS too soft, as triage found: msd at 293.15K 0.005145 Aa^2, 9.8% above
   Butt et al. 1988 (0.00469(13), 3.6 standard deviations) and 11% above the
   Sears and Shelley model (from the DOS of Birgeneau et al. 1964). Against
-  NIST-JANAF less gamma T (7.02 mJ/(K^2 mol)): Cv/Cp-1 +3.7% at 100K, and
+  NIST-JANAF less gamma T (7.0 mJ/(K^2 mol), NBS Monograph 21): Cv/Cp-1
+  +3.7% at 100K, and
   the entropy implies phonon energies 2.1 to 2.8% above those of the file
   from 100 to 300K (a lower bound: magnetic entropy is not removed).
 - Kresch et al. 2007, Fig. 4: measured DOS (markers) with fitted curves at
@@ -66,8 +67,6 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   https://doi.org/10.1107/S0108767387011929: B=0.37(1) Aa^2 at 293K.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: model B (Table 1).
-- Electronic coefficient 7.02 mJ/(K^2 mol) as compiled by C. Kittel,
-  Introduction to Solid State Physics (table of chapter 6).
 - Heat capacity of nickel from 1 to 300K: R. J. Corruccini and J. J.
   Gniewek, Specific heats and enthalpies of technical solids at low
   temperatures, NBS Monograph 21 (1960), Table 4 (printed p. 11),
@@ -78,7 +77,8 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   enthalpies match its Cp integrated by monotone cubic interpolation within
   1.8% at 20K (the two digits of the enthalpy) and 0.1% from 50 to 300K.
   Table 3 (p. 6): Cp = gamma T + alpha T^3 below 4K, gamma = 7.0 mJ/(K^2
-  mol), Debye temperature at 0K 440K. NIST-JANAF Ni-001 agrees with it
+  mol), used for all comparisons, Debye temperature at 0K 440K.
+  NIST-JANAF Ni-001 agrees with it
   within 0.3% in Cp from 100 to 300K and 0.1% in entropy at 298K. No more
   recent open compilation of the heat capacity of nickel below 100K was
   found.
@@ -147,7 +147,8 @@ So the curve of NCrystal 4.4.6 is too soft at all temperatures up to
 too high at 100K and 2.0% at 298K (phonon energies 2.2% too low, a lower
 bound). The scaled curve is better at every temperature and fits the
 msd of Butt et al., but it is still too soft from 10 to 30K (Cv 3 to 14%
-high, about 5% on average, against an accuracy of 1 to 2% there), and
+high, 6 to 9% on average over 10 to 20K and 20 to 30K, against an
+accuracy of 1 to 2% there), and
 below 40K a uniform scale can not fix the shape of the curve. Being an
 adjusted curve that does not agree with the measurements within their
 uncertainties, it is not proposed: the maintainer decides (`open.json`).

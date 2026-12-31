@@ -65,8 +65,8 @@ Handbook adopted by Alcock et al. (5.3298) is their 300K value. From 78
 to 298.15K the cell grows by 1.50% (Barrett's 78K X-ray cell is 0.06%
 below the dilatometric 5.2503 Aa). The density of the file, 0.8585
 g/cm3, is 0.02% above the 297K density of Anderson and Swenson, 0.8583
-g/cm3 (p. 5406, from their molar volume of 45.557 cm3/mol; NCrystal
-4.4.6: 0.8989).
+g/cm3 (p. 5406, from their molar volume of 45.557 cm3/mol). NCrystal
+4.4.6 has 0.8989.
 
 Other header points: K melts at 336.6K (adopted by Alcock et al. from six
 studies, NIST-JANAF 336.35K), the file said 330K. "Structure converted

@@ -533,8 +533,8 @@ the proposed file), with the Materials Project, phonondb and own DFPT
   own DFPT at the measured cell, the Materials Project and phonondb. At Gamma the infrared and neutron
   frequencies of Table 4, the Raman ones of Porto et al. 1967 (Table I,
   in 1/cm, not as quoted in Table 4), and the ultrasonic sound velocities of
-  Table 5 (Aleksandrov et al. 1969; the neutron omega/q of the table are
-  left out). The branches of the own DFPT at the relaxed cell are
+  Table 5 (Aleksandrov et al. 1969, without the neutron omega/q of the
+  table). The branches of the own DFPT at the relaxed cell are
   compared in this README only.
 
 ## Digitising

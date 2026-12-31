@@ -124,11 +124,11 @@ brackets):
 | Alcock et al., joining fit | 20 to 30 | +11% (+6 to +16%) |
 | Khriplovich and Paukov 1976, smoothed | 10, 20, 50, 100 | +18.5, +8.4, +3.6, -0.7% |
 
-Entropy S/(S - gamma T) - 1, and the change of the phonon energies it
-implies (positive: the measured energies are higher). The entropy of
-Boerio and Westrum is their smoothed Cp (Table 5-13) integrated from 5K
-(S(5K) from a T^3 law): 55.666 J/(K mol) at 298.15K, against the
-55.702(33) they give.
+Entropy of the file over the measured lattice entropy (S - gamma T), minus
+1, and the change of the phonon energies it implies (positive: the
+measured energies are higher). The entropy of Boerio and Westrum is their
+smoothed Cp (Table 5-13) integrated from 5K (S(5K) from a T^3 law): 55.666
+J/(K mol) at 298.15K, against the 55.702(33) they give.
 
 | T [K] | 20 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ What it means:
   those of the file from 50 to 298K. So by these measurements the curve is
   slightly too stiff everywhere, the low energy part included.
 - Against Roberts the low energy part (E^2 fill and the curve up to about
-  5 meV) is too soft: Cv 16 to 37% high at 5 to 20K, Debye temperature at
+  5 meV) is too soft: Cv 19 to 37% high at 5 to 20K, Debye temperature at
   0K 133K against 147K, which rests on one impure sample.
 - Room temperature, where the file is used: the entropy implies phonon
   energies 1.6% (Alcock et al.) to 4.2% (Boerio and Westrum) lower than
@@ -209,5 +209,5 @@ found), total cross sections of Sr below 1 eV (none in EXFOR).
   of the VDOS (E^2 fill below 4.2 meV) is too soft against Roberts 1957
   and too stiff against Boerio and Westrum 1978, the purer sample. The
   entropy at room temperature asks for softer, not stiffer, phonons. No
-  other VDOS candidate is in the folder (question in `open.json`). The
+  other VDOS candidate for Sr has been made (question in `open.json`). The
   elastic constants of Buchenau et al. would settle the long-wave part.

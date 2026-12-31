@@ -224,7 +224,7 @@ phonon uij) are in `output/mlip_<model>/vdos.txt`.
 
 **Heat capacity and entropy**: Loos et al. 2015 measured Cp from 2 to
 773K on a powder of crystallites of about 70 nm (relaxation calorimetry
-below 300K, DSC above, 2% uncertainty above 20K; Table 8, 249 points, in
+below 300K, DSC above, 2% uncertainty above 20K, Table 8, 249 points, in
 `input/loos2015_table8.csv`). Mean differences of the harmonic Cv of the
 data files from the measured points (Cv/Cp - 1):
 

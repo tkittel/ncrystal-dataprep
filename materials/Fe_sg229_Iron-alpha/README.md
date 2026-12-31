@@ -17,7 +17,8 @@
   ENDF/B-VIII.0, agreement with the measured B, with numbers.
 - Header note on a known fault of the VDOS: its heat capacity is 14 to 18%
   above the recommended Cp of Desai 1986 less gamma T at 40 to 60K (2.6% at
-  100K, uncertainty 1.7%), its Debye temperature at 0K 458K against 465(3)K,
+  100K, against an uncertainty of 1.5% for Cp and 1.6 to 1.7% for its
+  lattice part), its Debye temperature at 0K 458K against 465(3)K,
   and the entropy implies phonon energies 1.7 to 1.9% higher at 100 to 200K
   (see Validation). The note adds that the spectra of the force constants
   fitted to the phonons measured at room temperature by Minkiewicz et al.
@@ -199,11 +200,12 @@ Total cross sections (median ratio data/file): Harvey et al. 1982: 1.014
 at 0.1-1 eV, 1.022 at 1-5.7 eV, 0.922 in the Bragg region. Havens and
 Rainwater 1951: 1.045 and 1.048 in the Bragg region. Vinhas et al. 1967:
 1.013 below the cut-off, 1.03 to 1.07 in the Bragg region, 0.999 from 50
-to 145 meV. Santisteban et al. 2001: 1.013 from 5 meV to 0.3 eV.
-Palevsky and Hughes 1953 below the cut-off: 1.014 (100K), 0.993 (300K),
-1.186 (1100K, paramagnetic). Sato et al. 2023 below the cut-off: 1.04
-(293K) to 1.17 (1073K), in the Bragg region 0.92 to 0.94 at all
-temperatures.
+to 145 meV. Santisteban et al. 2001: 1.013 from 5 meV to 0.3 eV. Palevsky
+and Hughes 1953 below the cut-off: 1.014 (100K), 0.993 (300K), 1.186
+(1100K, paramagnetic). Sato et al. 2023 (read off a figure) below the
+cut-off: 1.039 (293K), 1.048 (573K), 1.057 (673K), 1.054 (773K), 1.087
+(873K), 1.061 (923K), 1.079 (973K), 1.117 (1023K), 1.171 (1073K) and 1.143
+(1143K), in the Bragg region 0.92 to 0.94 at all temperatures.
 
 Vinhas et al. 1981 (EXFOR 31794002, 31794003): as coded, the medians are
 0.084 and 0.116 of the file. Read as wavelengths (Aa) in the EN column and
@@ -228,7 +230,7 @@ share of Cp - Cv):
 Single rows: +6.0% (20K, uncertainty 2.8%), +4.7% (30K, 2.0%), +16.2%
 (40K), +17.9% (50K), +13.7% (60K), +5.0% (80K), +2.6% (100K), +0.7%
 (150K), -0.6% (200K), -2.4% (298.15K, 1.6%). Entropy integrated from the
-table (27.088 J/(K mol) at 298.15K, 27.085(80) printed; H(298.15K)-H(0)
+table (27.088 J/(K mol) at 298.15K, 27.085(80) printed, and H(298.15K)-H(0)
 4481 J/mol, 4481(10) printed), less gamma T, against the curve (S/S-1,
 uncertainty for fully correlated errors of Cp, phonon energies implied):
 +7.6% (43%) at 10K, +4.2% (10%) at 20K, +12.2% (2.6%) at 50K, +7.9% (1.9%,
@@ -259,7 +261,7 @@ sets of force constants:
 | Minkiewicz et al. | 457 | 448 | 439 | 426 | 421 | 419 | 418 | 418 | 419 |
 | Abou-Helal | 469 | 457 | 444 | 428 | 421 | 418 | 417 | 417 | 418 |
 
-From 80 to 150K the measured values are 2 to 3% higher than those of the
+From 80 to 150K the measured values are 1.4 to 3.4% higher than those of the
 force constants, at 40 to 60K 5 to 6.5% higher, at 25 and 30K about the
 same. Stiffening on cooling alone would be expected to grow towards low
 temperatures, not to peak at 40 to 60K, and the values of Desai rise again

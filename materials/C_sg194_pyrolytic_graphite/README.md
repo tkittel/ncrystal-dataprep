@@ -315,7 +315,7 @@ constants (`scripts/phonons.py`).
   (`output/vdos_dfpt.txt`) as for the other candidates.
 
 Choice of functional (60 Ry, 12x12x4 k-points, 0.02 Ry, cell relaxed
-with each; vdW-DF2-B86R modes at the cell relaxed at 80 Ry; modes in THz,
+with each, vdW-DF2-B86R modes at the cell relaxed at 80 Ry, modes in THz,
 shear and compression of the layers):
 
 | | a, c (Å) | Gamma shear, compression | A shear, compression |

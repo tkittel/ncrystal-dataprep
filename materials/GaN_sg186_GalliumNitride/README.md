@@ -25,7 +25,7 @@
   measurements it does better than the curves of NCrystal 4.4.6 at low
   energies (Debye temperature for T->0 595K instead of 540K, against 652K
   from the elastic constants, maximum of Cv/T^3 at 40.8K instead of 39.0K,
-  measured about 41.5K) and in entropy (+0.8% instead of +1.5% at
+  measured 41.4K) and in entropy (+0.8% instead of +1.5% at
   298.15K), and matches the TDS-corrected msd of Ga of Xiong and Moss
   1997 (+0.9%, NCrystal 4.4.6 +7.1%), but its N msd is 7.6% below theirs
   (NCrystal 4.4.6 -2.6%). The heat capacity of single crystals of Kremer
@@ -220,7 +220,7 @@ expansion):
 Kremer et al. give no uncertainty below 300K (their DSC above it is
 within 1.5%, three runs differ by up to 2%), and note that the data of
 Leitner et al. lie up to 2% above theirs at 300K. Their points scatter
-by 0.3% (rms) about a smooth curve. The measured Cp/T^3 peaks at 29.0
+by 0.35% (rms) about a smooth curve. The measured Cp/T^3 peaks at 29.0
 uJ/(K^4 mol) at 41.4K (Cv/T^3: NCrystal 4.4.6 39.0K, phonondb 40.8K,
 Materials Project 40.9K). Integrated with Cp/T^3 linear below 20K from
 the value of the elastic constants of Polian et al. at 0K (14.0
@@ -229,8 +229,8 @@ below Sedmidubsky et al. (32.67): the candidates are +4.5%, +3.8% and
 +3.3% from it, and +1.5%, +0.8% and +0.3% from Sedmidubsky et al. The
 two measured entropies differ by about the accuracy claimed, so the
 entropy does not decide. Below 100K the heat capacity does: phonondb and
-the Materials Project are 10 to 16 points closer than NCrystal 4.4.6 at
-20 to 50K, far beyond the digitisation and the scatter, and the
+the Materials Project are 7 to 16 and 8 to 17 points closer than NCrystal
+4.4.6 at 20 to 50K, far beyond the digitisation and the scatter, and the
 Materials Project is about 1 point closer than phonondb, which decides
 nothing. All three are too soft at low energies (Cv above Cp), so none
 agrees with the measurements. Above 150K the excess (1.3 to 3%) is of the
@@ -292,8 +292,9 @@ out (see Dynamics).
 - The heat capacities below 300K were read off figures (Kremer et al.
   2005), see `open.json`. Zieborak-Tomaszkiewicz et al. 2007 (adiabatic
   calorimetry, not open access) could check them, but is not needed for
-  the decision against the curves of NCrystal 4.4.6 (10 to 16 points at
-  20 to 50K). It would not decide between phonondb and the Materials
+  the decision against the curves of NCrystal 4.4.6 (7 to 16 points
+  for phonondb, 8 to 17 for the Materials Project, at 20 to 50K). It
+  would not decide between phonondb and the Materials
   Project either (1 point).
 
 ## References

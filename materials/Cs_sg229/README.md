@@ -107,9 +107,8 @@ held source:
 - Table 1.1 of Alcock et al. 1994 (from Pearson's handbook) gives 6.465
   Aa at 298K: the cell of fcc Cs-II at 2.3 GPa (Weir et al. 1971, COD
   9012722), checked on the page image. An upstream error (`open.json`).
-- Secondary sources quote 6.141 Aa (WebElements), 6.162 Aa
-  (Wikipedia, 20C) and 6.178 Aa (arXiv:1703.03972, citing Takemura et
-  al. 1982), none with a held measurement.
+- arXiv:1703.03972 quotes 6.178 Aa, citing Takemura et al. 1982 (not
+  held).
 - A Grueneisen estimate from the heat content between 78 and 293K
   (5826 J/mol from Table 6.5 of Alcock et al., gamma=1.14 from the
   abstract of Anderson and Swenson 1985, bulk modulus 1.6 to 2.0 GPa

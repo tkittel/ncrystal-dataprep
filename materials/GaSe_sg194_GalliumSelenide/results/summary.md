@@ -4,7 +4,7 @@ Benazeth et al. (1988) at 293K, with pairs of Ga at 2.44Aa inside each
 layer. COD 1530863 (Tatarinova et al. 1956) has Ga and Se swapped, which
 changes the (002) and (008) intensities by factors of 2 and 3.4. Grown
 crystals are mostly epsilon, whose peaks, with the same layers, differ
-several times in strength: this file does not suit them.
+several times in strength: the data file does not suit them.
 
 The VDOS curves were made with phonopy from phonondb (PBEsol), and the
 anisotropic displacements (1.5 to 1.7 times larger along c) from the same

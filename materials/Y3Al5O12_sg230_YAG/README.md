@@ -28,15 +28,15 @@
 
 ## Review of the existing file
 
-Confirmed: "0 to 2963K" is wrong. YAG melts congruently at 1940C (2213K):
-D. Klimm, S. Ganschow, A. Pajaczkowska, L. Lipinska, J. Alloys Compd. 436
-(2007) 204, https://doi.org/10.1016/j.jallcom.2006.07.001
-(arXiv:0804.2545), citing Bondar et al. (1984) and Mah and Petry, J. Am.
-Ceram. Soc. 75 (1992) 2006,
+The range "0 to 2963K" of the header is wrong. YAG melts congruently at
+1940C (2213K): D. Klimm, S. Ganschow, A. Pajaczkowska, L. Lipinska, J.
+Alloys Compd. 436 (2007) 204,
+https://doi.org/10.1016/j.jallcom.2006.07.001 (arXiv:0804.2545), citing
+Bondar et al. (1984) and Mah and Petry, J. Am. Ceram. Soc. 75 (1992) 2006,
 https://doi.org/10.1111/j.1151-2916.1992.tb07236.x. The 2213-2243K of
-the triage agrees.
+`triage.json` agrees.
 
-The triage also found the msd of the file 1.15-1.3 times the
+`triage.json` also gives the msd of the file as 1.15-1.3 times the
 displacements of Dobrzycki et al. 2004 (COD 4312142). This holds for Y
 and O, but the two room temperature refinements of pure YAG in that paper
 (COD 4312142 and 4312143) differ by 33 to 41% in Ueq (Y, Al on 16a and
@@ -149,9 +149,9 @@ starts at 10.5 meV):
 
 | | msd at 293K, NCrystal 4.4.6 | phonondb curve | phonopy | mean energy, NCrystal 4.4.6 | phonondb |
 | --- | --- | --- | --- | --- | --- |
-| Y | 0.00416 | 0.00364 | 0.00355 Aa^2 | 22.95 | 23.84 meV |
+| Y | 0.00416 | 0.00363 | 0.00355 Aa^2 | 22.95 | 23.84 meV |
 | Al | 0.00367 | 0.00343 | 0.00335 Aa^2 | 54.34 | 55.12 meV |
-| O | 0.00483 | 0.00455 | 0.00447 Aa^2 | 58.00 | 58.64 meV |
+| O | 0.00482 | 0.00455 | 0.00447 Aa^2 | 58.00 | 58.64 meV |
 
 The phonopy column uses a 9^3 mesh and is 1.6 to 2.4% low: converged it is
 0.00363 (Y), 0.00343 (Al) and 0.00454 (O) Aa^2, so NCrystal 4.4.6 is
@@ -163,9 +163,9 @@ Measured Ueq at 293K (Al averaged over the sites, 2:3):
 
 | | COD 4312142 | COD 4312143 | NCrystal 4.4.6 | phonondb (proposed) |
 | --- | --- | --- | --- | --- |
-| Y | 0.00365 | 0.00514 | 0.00416 | 0.00364 Aa^2 |
+| Y | 0.00365 | 0.00514 | 0.00416 | 0.00363 Aa^2 |
 | Al | 0.00186 | 0.00306 | 0.00367 | 0.00343 Aa^2 |
-| O | 0.0036 | 0.0048 | 0.00483 | 0.00455 Aa^2 |
+| O | 0.0036 | 0.0048 | 0.00482 | 0.00455 Aa^2 |
 
 The two refinements differ more than the two calculations. Al 24d of COD
 4312142 (Ueq 0.0011) is below the zero point motion of the calculations.
@@ -196,7 +196,7 @@ peaks at 1.85e-4 J/(K^4 mol) near 40 K, phonondb at 2.11e-4 and NCrystal
 and that of NCrystal 4.4.6 354.0, against the Cp of Sagi and Hayun 2016,
 348.9(6.5) (+0.7% and +1.5%, both within the uncertainty). Both sets of
 curves are too soft below about 20 meV, as their Cv is above the measured
-C. phonondb is better by 7 to 60 points below 70 K, far beyond the
+C. phonondb is better by 9 to 60 points below 70 K, far beyond the
 digitisation uncertainty. Its curves are proposed in
 `output/Y3Al5O12_sg230_YAG.ncmat`. `results/` keeps those of NCrystal
 4.4.6, with a header note that they are too soft (65% at 11 K, 52% at 20
@@ -219,17 +219,16 @@ No measured cross sections (EXFOR). The file of NCrystal 4.4.6, that of
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed file as the data file: a plot of the
-heat capacity against Nikitov et al. 2024 (read off their figures, 3 to
-67 K) and Sagi and Hayun 2016 (298 and 300 K, up to 310 K, where Cp - Cv
-starts to exceed the difference between the curves), plots of the msd
-(Ueq per element, Al averaged over its sites by multiplicity) and of the
-uij of Y, Al (16a and 24d) and O (diagonal and off-diagonal components
-apart, to keep each plot readable) against the two refinements of
-Dobrzycki et al. 2004 (COD 4312142 and 4312143, 293K), and of the phonon
-spectra, and the summary of `results/summary.md`. Al on 24d of COD
-4312142 (Ueq 0.0011(3)) is below the zero-point motion of Al in both phonon
-spectra (0.0018 Aa^2), so it is left out, and with it the Ueq of Al of
-that refinement. The uij of O are given at the image (0.2818, 0.1002,
+heat capacity against Nikitov et al. 2024 (read off their figures, 3 to 67
+K) and Sagi and Hayun 2016 (298 and 300 K, the plot ends at 310 K), plots
+of the msd (Ueq per element, Al averaged over its sites by multiplicity)
+and of the uij of Y, Al (16a and 24d) and O (diagonal and off-diagonal
+components apart, to keep each plot readable) against the two refinements
+of Dobrzycki et al. 2004 (COD 4312142 and 4312143, 293K), and of the
+phonon spectra, and the summary of `results/summary.md`. Al on 24d of COD
+4312142 (Ueq 0.0011(3)) is below the zero-point motion of Al in both
+phonon spectra (0.0018 Aa^2), so it is left out, and with it the Ueq of Al
+of that refinement. The uij of O are given at the image (0.2818, 0.1002,
 0.1989) of the site of the data file nearest to the position of the
 refinements. No entropy plot, as the measured heat capacity stops at 67 K
 and resumes at 298 K. The digitised points of Nikitov et al. 2024 are
@@ -245,7 +244,7 @@ were read off figures, with their uncertainty.
   were read off figures (Nikitov et al. 2024): a table of the
   low-temperature heat capacity of YAG (Konings et al. 1998, not open
   access) would check them, but is not needed for the decision, as the
-  differences are 7 to 60 points.
+  differences are 9 to 60 points.
 - Sato and Taira 2021 (DSC, 129 to 573 K) and Sato et al. 2025 (160 to
   500 K) are open access but not yet read: whether they give tables of
   Cp or thermal expansion, and their uncertainties, is open.

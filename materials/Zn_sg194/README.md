@@ -2,15 +2,16 @@
 
 ## Summary
 
-Parked (no usable new VDOS). The file of NCrystal has a VDOS digitised
+Parked (no usable candidate VDOS). Zn_sg194.ncmat of NCrystal 4.4.6 has a
+VDOS digitised
 from Landolt-Boernstein (msd 0.0150 Aa^2 at 293K) and no uij. The
 measured U11, U33 of Nuss et al. 2010 (single-crystal X-ray, 40-500K)
-and Skelton and Katz 1968 (300K) now give:
+and Skelton and Katz 1968 (300K) give:
 
 - **uij added** in `results/Zn_sg194.ncmat`: the shape measured at 300K by
   Nuss et al. (U11=0.0110, U33=0.0269 Aa^2, U33/U11=2.45), with the VDOS
   of the file kept (anisotropy 0.98). Bragg cross sections change by
-  1.3% on average (old file against new, 0.5-7 Aa, 293.15K). Not
+  1.3% on average (NCrystal 4.4.6 against `results/`, 0.5-7 Aa, 293.15K). Not
   delivered while parked.
 - **The VDOS of the file is about 6% low in msd** at 293-300K (5-8%
   below the three measurements), but its rise from 100 to 300K matches
@@ -77,7 +78,8 @@ It is kept.
 
 Zn is strongly anisotropic: measured U33/U11 is 1.6 at 40K and 2.4-2.6
 from 240 to 500K (Skelton: 2.31 at 300K, neutron values of Merisalo and
-Larsen quoted by Nuss et al.: 2.25-2.55 at 295K). The file now has the
+Larsen quoted by Nuss et al.: 2.25-2.55 at 295K). `results/Zn_sg194.ncmat`
+has the
 shape of Nuss et al. at 300K (first series, U12=U11/2, U13=U23=0, as for
 site 2c). NCrystal scales it to the msd of the VDOS.
 
@@ -215,14 +217,14 @@ rerunning DFPT.
   above at 1 to 20K). Stated in the header. A better low energy part
   needs measured dispersion or a stable calculation.
 - Materials Project mp-79 phonons (pheasy, no imaginary modes, msd 3%
-  below the file at 293K according to the triage) are not yet compared
-  here: fetching them needs the Materials Project key.
+  below the file at 293K according to the triage) are not yet compared:
+  fetching them needs the Materials Project key.
 - Own DFPT, possible causes of the instability, not yet tested: the
   measured cell is not in equilibrium for PBE (the stress may drive the
   instability), too coarse k-points or too much smearing for the Fermi
   surface of Zn, or the pseudopotential. Testing them needs several more
   runs of this size.
-- Measured data to judge any new curves: the U11, U33, heat capacities
+- Measured data to judge further candidate curves: the U11, U33, heat capacities
   and entropies (msd.svg, thermo.svg), and the phonon dispersion (inelastic
   neutron scattering, not yet compared).
 - Neutron U11, U33 (Merisalo and Larsen, not read) would check
@@ -232,7 +234,8 @@ rerunning DFPT.
 
 ## Validation
 
-Total cross sections of the old file, the new one (uij) and of our DFPT
+Total cross sections of the file of NCrystal 4.4.6, of `results/` (uij)
+and of our DFPT
 against EXFOR data:
 
 ![Cross sections](results/plots/xs.svg)

@@ -10,7 +10,7 @@
   (0.01089(13)), against 0.00981 for the file (-10%). Its entropy at 298K
   agrees with the measured one (Giauque and Meads 1941). Against it: the
   phonons stiffen on cooling, so its heat capacity is above the measured
-  one by 16 to 19% below 20K, 11% at 30K, 7% at 50K and 1 to 2% at 100K.
+  one by 16 to 19% below 21K, 11% at 30K, 7% at 50K and 1 to 2% at 100K.
   Near room temperature the heat capacity does not tell the candidates
   apart. A decision for the maintainer (see Open issues).
 - The phonon dispersion measured by Stedman and Nilsson 1966 at 300K
@@ -439,7 +439,7 @@ p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
   msd is that of GN 80K, 7% below that of GN 300K. Kresch et al. fitted
   their 300K set independently to a measured DOS: it gives a msd 2%
   lower, and the slope of Nicklow and Young at 290K (0.0% in Theta_M').
-- Against GN 300K: its heat capacity is 16 to 19% too high below 20K
+- Against GN 300K: its heat capacity is 16 to 19% too high below 21K
   (Debye temperature 405 to 415K against 428 to 438K), and still 11% at
   30K, 7% at 50K and 1 to 2% at 100K. At 20K its msd is
   4% above GN 80K (0.00356 against 0.00343), which lowers Bragg
@@ -467,7 +467,8 @@ capacity plot, `scripts/plots.py`):
   from 10K. The lattice part is -2.3 to +0.4% from that of Giauque and
   Meads (Table III) at 26.7 to 302.8K, -1.0 to -0.5% from 150K.
 - Morishita et al. 2011 (5.28 to 303.8K): Cp is +1.6 to +3.1% above Berg
-  at its four points up to 18.5K. The lattice part is -1.7 to +2.1% from
+  at its four points up to 18.5K, its lattice part +2.1 and +3.7% at 14.1
+  and 18.5K. The lattice part is -1.7 to +2.1% from
   that of Giauque and Meads at 27.1 to 303.8K, -1.3 to -0.5% from 150K.
 
 Cv/(Cp - gamma T) against them, at the points where the lattice part is

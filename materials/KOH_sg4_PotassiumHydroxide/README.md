@@ -158,16 +158,16 @@ the listed positions (same cell, same setting). H: phonopy at 293K on
 phonondb mp-626716 (X-rays do not locate H, and Mach et al. give only an
 isotropic B of D). Measured shapes rather than DFT ones, because:
 
-- the measurement is of the room temperature phase itself (single
+- The measurement is of the room temperature phase itself (single
   crystal, R=0.047), with small uncertainties, while phonondb is a
   harmonic calculation of a structure with ordered H, a model of this
-  phase which the neutron data reject;
-- the DFT shapes differ beyond those uncertainties: as NCrystal scales
+  phase which the neutron data reject.
+- The DFT shapes differ beyond those uncertainties: as NCrystal scales
   them (Ueq = msd of the VDOS at 294K), U33 of K and O come out 24 and
   31% below the measured values, and O gets its largest displacement
   along a instead of nearly along c (anisotropy, largest/smallest
   principal msd - 1, in the cell of the file: K 0.52 and O 0.58
-  measured, 0.29 and 0.35 with the DFT uij);
+  measured, 0.29 and 0.35 with the DFT uij).
 - Bragg intensities depend on the displacements as measured, static
   disorder included.
 

@@ -101,8 +101,9 @@ and is 356K at 100K. So the curve is too stiff below 20K (Cv 5 to 19%
 low), which comes from the part below 5 meV, where NCrystal extends it as
 E^2, and too soft from 25 to 90K (Cv 2 to 6% high, entropy 3.6% high at
 50K): where Cv is above the measured Cp the excess is a lower bound of the
-error (Cp - Cv is below 0.15% there). This is expected of phonons measured
-at 295K in a material whose phonons stiffen on cooling. The two faults act
+error (Cp - Cv is below 0.15% there). Phonons stiffening on cooling would
+explain it, as the curve comes from phonons measured at 295K, but no
+measurement of that was compared. The two faults act
 in opposite ways on the msd at low temperatures, which is mostly
 zero-point motion. Above 150K Cv falls below Cp - gamma T, by 1.1% at
 200K and 3.1% at 300K. Cp - Cv = T V beta^2 K is 0.11 and 0.22 J/(K mol)
@@ -123,7 +124,11 @@ and its header states the fault with these numbers.
 - Total cross sections: Schmunk et al. 1960 (11634002), Joki et al. 1961
   (11635004), Koester et al. 1993 (22241011), Kim et al. 2003 (31581003,
   on request). Not shown, reason in the TOML: Gabriel and Robson 1982
-  (12747002, three ultracold points).
+  (12747002, three ultracold points). Median ratio data/file at 293.15K:
+  Joki et al. 1.002 at 0.02 to 0.1 eV, 0.982 at 0.1 to 1 eV, 0.968 at 1 to
+  10 eV and 0.964 at 10 to 50 eV. Schmunk et al. 1.061 at 1 to 3.1 meV and
+  1.043 at 3.1 to 100 meV, where absorption is a large part of the total.
+  Koester et al. 0.935 at 1 to 10 eV and 0.927 at 18.6 eV.
 - Heat capacity: Corruccini and Gniewek 1960 from 6K, and NIST-JANAF
   Ti-002 (as calculated), both with gamma = 3.4 mJ/(K^2 mol) of
   Corruccini and Gniewek. Entropy: integrated from Corruccini and Gniewek
@@ -134,6 +139,6 @@ and its header states the fault with these numbers.
 ## Open issues
 
 - The VDOS is too stiff below 20K and too soft from 25 to 90K (numbers
-  above, question in `open.json`). A curve from phonons measured at low
+  in Dynamics, question in `open.json`). A curve from phonons measured at low
   temperature, or force constants fitted to them, would settle it.
 - Element data of Ti are assessed separately.

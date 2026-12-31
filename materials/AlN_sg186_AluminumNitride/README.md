@@ -310,8 +310,8 @@ dispersion plot.
 - phonondb is about 5% soft in the low energy modes (E2(low), sound
   velocities, Cv at 100 K), but the calorimetry (JANAF against
   Sedmidubsky et al.) is not consistent enough to fix a scaling. The Cp of
-  Mah et al. 1961 (not available free of charge) and Koshchenko et al.
-  1984 (papers_wanted) would help.
+  Mah et al. 1961 and Koshchenko et al. 1984 (both not available free of
+  charge, papers_wanted) would help decide it.
 - The measured displacements disagree with all candidates and with the
   heat capacity. No neutron diffraction refinement with displacements was
   found.

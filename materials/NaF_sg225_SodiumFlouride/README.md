@@ -211,8 +211,8 @@ No measured total cross sections (see Sources). The file of NCrystal
 4.4.6, that of `results/` (cell corrected) and the proposed file at 293.15
 and 77K: the cell moves the Bragg edges. The phonondb curves raise the
 Bragg cross section near 1 Aa by 4.7% at 293.15K (1.5% at 77K) and lower
-the total cross section without Bragg scattering by up to 2.8% (1.9%);
-the total of the polycrystal changes by less than 0.6%:
+the total cross section without Bragg scattering by up to 2.8% (1.9%).
+The total of the polycrystal changes by less than 0.6%:
 
 ![Cross sections](results/plots/xs.svg)
 

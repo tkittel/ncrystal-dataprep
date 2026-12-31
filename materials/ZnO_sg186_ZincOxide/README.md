@@ -179,8 +179,8 @@ positive when the curves are too soft):
 
 | | Cv/Cp-1 at 298K | 600K | phonon energies from S at 298K | 400K | 600K | 1000K | 1800K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -0.005 | -0.024 | +4.4% | +4.1% | +3.5% | +1.4% | -5.4% |
-| phonondb | -0.007 | -0.025 | +3.6% | +3.3% | +2.6% | +0.4% | -6.3% |
+| NCrystal 4.4.6 | -0.5% | -2.4% | +4.4% | +4.1% | +3.5% | +1.4% | -5.4% |
+| phonondb | -0.7% | -2.5% | +3.6% | +3.3% | +2.6% | +0.4% | -6.3% |
 
 At 298.15K the entropy of NCrystal 4.4.6 is 22.70 J/(K mol atoms),
 phonondb 22.49, the Materials Project DOS 22.46, measured 21.60 (Robie and

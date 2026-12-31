@@ -264,8 +264,9 @@ Cp - Cv exceeds the differences between the candidates), entropy
 (integrated from Corruccini and Gniewek, shown as calculated, and
 CODATA), msd (Houben et al.), and a VDOS plot without data. The curve of
 NCrystal 4.4.6 with the cell in Aa is an extra data file
-(`Sn_sg141_brovman.ncmat`). It replaces the definition in the datalib
-checkout (five EXFOR sets, without Zhitarev et al.). Not on the website,
+(`Sn_sg141_brovman.ncmat`). It replaces the validation file of
+Sn_sg141.ncmat in ncrystal-datalib (five EXFOR sets, without Zhitarev et
+al.). Not on the website,
 as there is no measured data for such a plot: the uij (only the Mossbauer
 anisotropy) and the phonon dispersion (not held). The Debye temperature
 at 0K is in the comment of the heat capacity plot.
