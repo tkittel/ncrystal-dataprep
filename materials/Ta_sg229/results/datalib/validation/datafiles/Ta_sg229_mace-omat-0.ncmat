@@ -12,6 +12,10 @@ NCMAT v8
 #    Crystallography Open Database entry 1541266
 #    https://www.crystallography.net/cod/1541266.html
 #
+# with a=3.30276Aa, the value of the paper with CuKa1 = 1.540598Aa for the
+# X-ray wavelength, measured at 22.8C. The entry of the Crystallography Open
+# Database has 3.30256Aa, its value with CuKa1 = 1.54051Aa.
+#
 # This crystal structure is also compatible with structure obtained from:
 #
 #    https://www.crystallography.net/cod/9008552.html
@@ -24,9 +28,9 @@ NCMAT v8
 # above the B=0.32(1)Aa^2 measured by X-ray diffraction (Butt et al., Acta
 # Cryst. A44 (1988) 396). The elastic constants of the potential (c11, c12,
 # c44 = 223, 176, 33GPa from the acoustic branches) are far from the
-# measured ones (about 266, 160, 85GPa): the transverse acoustic branches
-# are too soft, which the zone boundary frequencies (within 5% of the
-# measured ones) do not show.
+# measured ones (260.9, 157.4, 81.8GPa at 300K): the transverse acoustic
+# branches are too soft, which the zone boundary frequencies (within 5% of
+# the measured ones) do not show.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -38,7 +42,7 @@ NCMAT v8
 # should be used there).
 #
 @CELL
-  cubic 3.30256
+  cubic 3.30276
 @SPACEGROUP
   229
 @ATOMSITES

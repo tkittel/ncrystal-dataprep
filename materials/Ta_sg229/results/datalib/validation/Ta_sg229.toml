@@ -1,29 +1,35 @@
 summary = """
-Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below B=0.32(1)Aa^2 of Butt et al. (1988). Below 100K it lacks low energy modes: its heat capacity is 26% below the measured one (Corruccini and Gniewek 1960) from 10 to 30K. Machine-learned potentials (MACE-OMAT-0 and others) are too soft: 40% larger displacement, heat capacity 29% above from 10 to 30K.
+Tantalum in its bcc structure (Mueller 1977, a=3.30276Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model fitted to the phonon dispersion measured by Woods (1964, 53 frequencies at 296K, root mean square deviation 2.3%) and to the elastic constants of Featherston and Neighbours (1963). Its heat capacity is within 2% of the measured one (Corruccini and Gniewek 1960) from 30 to 300K, 10% low from 10 to 30K. Its mean squared displacement at 293K is 8% above B=0.32(1)Aa^2 of Butt et al. (1988), which no model of the measured dispersion reproduces. A simpler model fitted to the zone boundary alone matches that B but is 9% off the dispersion. Machine-learned potentials are far too soft.
 
 Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at 0.1eV, 16% at 0.5eV and 42% at 1eV, so the file is not suited to epithermal neutrons.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Ta_sg229.ncmat against measured total cross sections, the
-# Debye-Waller factor and phonon frequencies, elastic constants, and evaluated
-# heat capacities and entropies.
+# Debye-Waller factor, phonon frequencies and elastic constants, and measured
+# and evaluated heat capacities and entropies.
+
+[[datafile]]
+file = "Ta_sg229_zb.ncmat"
+label = "third-neighbour fit to the zone boundary and Katahara et al."
+reason = "A third-neighbour Born-von Karman model fitted exactly to the phonon frequencies at H and N and the elastic constants of Katahara et al. 1976, made before the whole dispersion of Woods 1964 was at hand: it departs from the measured dispersion by 9.4% (root mean square, 19% along [xi,xi,xi] L) and its heat capacity is 26% below the measured one from 10 to 30 K. Its mean squared displacement at 293 K agrees with the B of Butt et al. 1988 (2.2% below), 9.6% below that of Ta_sg229.ncmat (Bragg cross section 3.0% above at 1 Aa wavelength)."
 
 [[datafile]]
 file = "Ta_sg229_mace-omat-0.ncmat"
 label = "MACE-OMAT-0 (machine-learned potential)"
-reason = "Harmonic phonons of the universal machine-learned potential MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa against 82 to 87 GPa measured), so the mean squared displacement at 293 K is 41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above NIST-JANAF at 298 K. The seven other potentials tried give mean squared displacements 37 to 155% above the one of Butt et al."
+reason = "Harmonic phonons of the universal machine-learned potential MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa against 82 GPa measured at 300 K, the dispersion of Woods 1964 is 10.9% above it, root mean square), so the mean squared displacement at 293 K is 31% above that of Ta_sg229.ncmat (Bragg cross section 9.0% below at 1 Aa wavelength) and the heat capacity 29% above the measured one from 10 to 30 K. The seven other potentials tried give mean squared displacements 37 to 155% above the one of Butt et al. 1988."
+extra = true
+
+[[datafile]]
+file = "Ta_sg229_woods.ncmat"
+label = "Born-von Karman model of Woods 1964 (as printed)"
+reason = "The force constants of the general seventh-neighbour model of Woods 1964 as printed: as close to the measured dispersion as Ta_sg229.ncmat (2.4% root mean square), but with c44 = 74.2 GPa against 81.8 GPa measured at 300 K. Mean squared displacement at 293 K within 0.3% of that of Ta_sg229.ncmat."
+extra = true
 
 [[datafile]]
 file = "Ta_sg229_sevennet-omat.ncmat"
 label = "SevenNet-MF-ompa (OMat24 head)"
-reason = "Harmonic phonons of the universal machine-learned potential SevenNet-MF-ompa (OMat24 head): as MACE-OMAT-0, mean squared displacement at 293 K 40% above the one of Butt et al. 1988 (c44 = 42 GPa against 82 to 87 GPa measured)."
-extra = true
-
-[[datafile]]
-file = "Ta_sg229_fn.ncmat"
-label = "fit with the elastic constants of Featherston and Neighbours"
-reason = "The force constant model of Ta_sg229.ncmat fitted with the elastic constants of Featherston and Neighbours 1963 (c44 = 87.4 GPa) in place of those of Katahara et al. 1976 (82.5 GPa): mean squared displacement 1.2% lower, Bragg cross section within 0.8% of that of Ta_sg229.ncmat, a measure of how much the choice of elastic constants matters."
+reason = "Harmonic phonons of the universal machine-learned potential SevenNet-MF-ompa (OMat24 head): as MACE-OMAT-0, mean squared displacement at 293 K 40% above the one of Butt et al. 1988 (c44 = 42 GPa against 82 GPa measured at 300 K)."
 extra = true
 
 [[plot]]
@@ -60,7 +66,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley 1940 and of White, Chou and Johnston 1958 (normal state, from 1.3 K), with gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. Below 100 K Ta_sg229.ncmat lacks low energy modes: its Cv is 26% below Cp - gamma T from 10 to 30 K and 12% from 30 to 60 K (Debye temperatures from Cv 259 K at 0 K and 247 K at 20 K, against 250 K and 224 K measured), within 4% from 60 to 300 K. The machine-learned potential MACE-OMAT-0 is far too soft: 29% above from 10 to 30 K, Debye temperature at 0 K 185 K. NIST-JANAF is an evaluation of calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov 1996). Above 150 K the harmonic Cv of Ta_sg229.ncmat is above Cp - gamma T (2.4% at 300 K, 12.6% at 1000 K): a constant gamma removes too much there, as the electron-phonon enhancement of the electronic heat capacity (1 + lambda, lambda = 0.78 from tunnelling) fades above the Debye temperature (3.2% of Cp - gamma T at 300 K), so these points do not test the phonons."
+comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley 1940 and of White, Chou and Johnston 1958 (normal state, from 1.3 K), with gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. Ta_sg229.ncmat, from force constants fitted to the dispersion measured at 296 K, is 7% below Cp - gamma T from 4 to 10 K, 10% from 10 to 30 K and within 2% from 30 to 300 K (Debye temperature at 0 K 258 K). The third-neighbour fit (on request) is 26% below from 10 to 30 K, the machine-learned potential MACE-OMAT-0 (on request) 29% above. NIST-JANAF is an evaluation of calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov 1996). Above 150 K the harmonic Cv is above Cp - gamma T (2.9% at 298 K, 12.6% at 1000 K): a constant gamma removes too much there, as the electron-phonon enhancement of the electronic heat capacity (1 + lambda, lambda = 0.78 from tunnelling) fades above the Debye temperature (3.2% of Cp - gamma T at 300 K), so these points do not test the phonons."
 xmin = 4
 xmax = 1000
 
@@ -78,7 +84,7 @@ gamma_reference = "10.1103/PhysRevB.54.16487"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Ta_sg229.ncmat is 27% below the entropy integrated from the heat capacity of Corruccini and Gniewek 1960 at 20 K, 14% at 50 K, 6.7% at 100 K and 2.3% at 298 K, the machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on request) 33%, 13%, 7.4% and 4.3% above. Against NIST-JANAF (whose entropy at 298 K is 1.0% below the integrated one) Ta_sg229.ncmat is 4.8% below at 100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma overestimates the electronic entropy when hot), while those of the curve stay at 238 K."
+comment = "The entropy at a temperature tests the phonon energies there. Ta_sg229.ncmat is 11% below the entropy integrated from the heat capacity of Corruccini and Gniewek 1960 at 20 K, 3.0% at 50 K, 0.7% at 100 K and 0.6% above at 298 K. The third-neighbour fit (on request) is 27%, 14%, 6.7% and 2.3% below, the machine-learned potential MACE-OMAT-0 (on request) 33%, 13%, 7.4% and 4.3% above. NIST-JANAF, whose entropy at 298 K is 1.0% below the integrated one, is 1.3% below Ta_sg229.ncmat at 100 K, 1.8% at 298 K and 3.7% at 1000 K: its Debye temperatures rise from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma overestimates the electronic entropy when hot), while those of the curve stay at 227 K."
 xmin = 10
 xmax = 1000
 
@@ -96,7 +102,7 @@ gamma_reference = "10.1103/PhysRevB.54.16487"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "B = 0.32(1) Aa^2 at 293 K, recommended by Butt et al. 1988 from one X-ray diffraction study, is 2.2% above Ta_sg229.ncmat (0.7 standard deviations), as is the model of Sears and Shelley 1991 made from the phonon spectrum of Woods 1964 (force constants fitted to the whole dispersion measured at 296 K). The machine-learned potential MACE-OMAT-0 gives 41% more, from too soft transverse acoustic phonons. One harmonic spectrum is used at all temperatures, so the msd at high temperatures, where the phonons soften, is likely too low."
+comment = "B = 0.32(1) Aa^2 at 293 K, recommended by Butt et al. 1988 from one X-ray diffraction study, is 8.0% below Ta_sg229.ncmat (2.6 standard deviations). The dispersion measured by Woods 1964 at 296 K does not support it: the two force constant models of Woods and that of Ta_sg229.ncmat, all fitted to it, give 0.00435 to 0.00439 Aa^2 (B = 0.343 to 0.347 Aa^2). The model of Sears and Shelley 1991, from moments that they give for the phonon spectrum of Woods, is 8% below too: those moments give an <E^-2> 8% above the one of the force constants of Woods as printed. The third-neighbour fit (on request) agrees with Butt et al. but not with the measured dispersion. One harmonic spectrum is used at all temperatures, so the msd at high temperatures, where the phonons soften, is likely too low."
 xmin = 2
 xmax = 1000
 
@@ -112,35 +118,50 @@ element = "Ta"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of tantalum was found: the one of Woods 1964 is calculated from force constants fitted to the measured dispersion, and its numbers are not openly available."
+no_data_reason = "No measured phonon spectrum of tantalum was found: the one of Woods 1964 is calculated from force constants fitted to the measured dispersion and printed as a figure only (the curve of the data file is made the same way, from a refit of those force constants)."
 
 [[plot]]
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
 direction_vectors = { "Gamma-H" = [1, 0, 0], "Gamma-N" = [1, 1, 0], "Gamma-P-H" = [1, 1, 1] }
-comment = "The whole dispersion measured by Woods 1964 at 296 K is not openly available: shown are its frequencies at the zone boundary points H and N (as listed by Savrasov and Savrasov 1996 from Landolt-Boernstein), which, with the elastic constants of Katahara et al. 1976 (sound velocities on request), fix the seven force constants of the model of Ta_sg229.ncmat. Woods found that only long-range forces reproduce the whole dispersion, so between these points the model is an interpolation. MACE-OMAT-0 (on request) is within 5% at the zone boundary, but its transverse acoustic branches are far too soft. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
-max_shown = 11
-max_shown_reason = "The four measured frequencies and the seven branches of the model of Ta_sg229.ncmat."
+comment = "Woods 1964 measured 53 distinct modes at 296 K. The seventh-neighbour model of Ta_sg229.ncmat, fitted to them and to the elastic constants of Featherston and Neighbours 1963 at 300 K (sound velocities), reproduces them with a root mean square deviation of 2.3% (chi^2 per mode 0.94), the largest along [xi,xi,xi] T (3.7%). On request: the force constants of Woods as printed (2.4%, c44 9% low), the third-neighbour fit to the zone boundary (9.4%, 19% along [xi,xi,xi] L) and MACE-OMAT-0 (10.9%, transverse acoustic branches far too soft). xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 21
+max_shown_reason = "The seven measured branches, the seven sound velocities and the seven branches of the model of Ta_sg229.ncmat."
 
 [[plot.data]]
-literature = "savrasov1996_ta"
+literature = "woods1964_ta"
 
 [[plot.data]]
-literature = "katahara1976_ta"
-extra = true
+literature = "featherston1963_ta"
 
 [[plot.data]]
 literature = "ncrystal_dataprep_bvk_ta"
 line = true
 line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
-branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov 1996."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Woods 1964."
 vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "woods1964_ta_model"
+line = true
+line_reason = "Each branch is computed from the printed force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix), as for the model of Ta_sg229.ncmat."
+vdos_of_datafile = "Ta_sg229_woods.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "ncrystal_dataprep_zb_ta"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix), as for the model of Ta_sg229.ncmat."
+vdos_of_datafile = "Ta_sg229_zb.ncmat"
+extra = true
 
 [[plot.data]]
 literature = "ncrystal_dataprep_maceomat_ta"
 line = true
 line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, checked on the plot to be smooth."
-branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov 1996."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix): L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Woods 1964."
 vdos_of_datafile = "Ta_sg229_mace-omat-0.ncmat"
 extra = true

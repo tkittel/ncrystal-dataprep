@@ -12,42 +12,42 @@ NCMAT v8
 #    Crystallography Open Database entry 1541266
 #    https://www.crystallography.net/cod/1541266.html
 #
+# with a=3.30276Aa, the value of the paper with CuKa1 = 1.540598Aa for the
+# X-ray wavelength, measured at 22.8C. The entry of the Crystallography Open
+# Database has 3.30256Aa, its value with CuKa1 = 1.54051Aa.
+#
 # This crystal structure is also compatible with structure obtained from:
 #
 #    https://www.crystallography.net/cod/9008552.html
 #    https://www.materialsproject.org/materials/mp-50
 #
-# The VDOS curve was calculated for NCrystal from a third-neighbour Born-von
-# Karman model of seven force constants, fitted to the phonon frequencies at
-# the zone boundary points H and N measured by neutron scattering at room
-# temperature, as tabulated (Table I) in:
+# The VDOS curve was calculated for NCrystal from a seventh-neighbour
+# Born-von Karman model (19 force constants, the general model of Woods),
+# fitted by least squares to the 53 phonon frequencies measured by neutron
+# scattering at 296K along [00z], [zz0] and [zzz] (Table I) in:
 #
-#    S. Y. Savrasov and D. Y. Savrasov, Phys. Rev. B 54 (1996) 16487,
-#    https://doi.org/10.1103/PhysRevB.54.16487
+#    A. D. B. Woods, Phys. Rev. 136 (1964) A781,
+#    https://doi.org/10.1103/PhysRev.136.A781
 #
-# and to the elastic constants of Katahara et al. 1976 (c11, c12, c44 = 266,
-# 161.1, 82.5GPa) quoted in:
+# and to the elastic constants at 300K (Table II, c11, c12, c44 = 260.9,
+# 157.4, 81.8GPa) in:
 #
-#    A. P. Thompson et al., J. Comput. Phys. 285 (2015) 316,
-#    https://doi.org/10.1016/j.jcp.2014.12.018
+#    F. H. Featherston and J. R. Neighbours, Phys. Rev. 130 (1963) 1324,
+#    https://doi.org/10.1103/PhysRev.130.1324
 #
-# The mean squared displacement at 293K is 0.00396Aa^2 (B=0.313Aa^2), 2.2%
-# below the B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
+# The frequencies are reproduced with a root mean square deviation of 2.3%
+# (chi^2 per mode 0.94). Against the heat capacity of the normal state of R.
+# J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), less gamma T,
+# its Cv is 7% below from 4 to 10K, 10% below from 10 to 30K and within 2%
+# from 30 to 300K, its Debye temperature at 0K 258K against 250K measured.
+# The mean squared displacement at 293K is 0.00438Aa^2 (B=0.346Aa^2), 8.0%
+# above the B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
-# (1988) 396, https://doi.org/10.1107/S0108767387011929. The phonon spectrum
-# of the long-range force constants fitted to the full measured dispersion
-# (A. D. B. Woods, Phys. Rev. 136 (1964) A781,
-# https://doi.org/10.1103/PhysRev.136.A781) gives B=0.32Aa^2 too, by the
-# model of V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
-# https://doi.org/10.1107/S0108767391002970: its moments <E^-2> and <E^-1>,
-# which set the msd at high and low temperatures, are 2.6% and 2.7% above
-# those of this curve. The entropy is 1.1% below that of NIST-JANAF (an
-# evaluation) at 298K. Below 100K the curve lacks low energy modes: against
-# the heat capacity of the normal state of R. J. Corruccini and J. J.
-# Gniewek, NBS Monograph 21 (1960), less gamma T, its Cv is 26% below from
-# 10 to 30K and 12% below from 30 to 60K, and its Debye temperature at 0K is
-# 259K, against 250K measured. Harmonic phonons of universal machine-learned
-# potentials (e.g. MACE-OMAT-0) give 40% more msd: their transverse acoustic
+# (1988) 396, https://doi.org/10.1107/S0108767387011929, which the measured
+# dispersion does not support: the two models of Woods and this one give
+# 0.00435 to 0.00439Aa^2. The entropy is 1.8% above that of NIST-JANAF (an
+# evaluation) at 298K. Harmonic phonons of universal machine-learned
+# potentials (e.g. MACE-OMAT-0) give 30% more msd: their transverse acoustic
 # branches are far too soft (c44 below half the measured one).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
@@ -60,7 +60,7 @@ NCMAT v8
 # should be used there).
 #
 @CELL
-  cubic 3.30256
+  cubic 3.30276
 @SPACEGROUP
   229
 @ATOMSITES
@@ -69,30 +69,29 @@ NCMAT v8
   element Ta
   fraction 1
   type vdos
-  vdos_egrid 0.00015770314988358 0.021079654367771
-  vdos_density .006708696 .01894498 .03637814 .06051999 .09212646 .1251502
-     .1724418 .2158594 .2752455 .3262221 .3929784 .4796717 .544491 .6251371
-     .7183501 .8244137 .9039259 1.02095 1.140337 1.260573 1.38185 1.512291
-     1.653032 1.796135 1.949538 2.091837 2.272925 2.4148 2.593053 2.752124
-     2.967984 3.139197 3.304458 3.574506 3.722995 4.045721 4.140163 4.393015
-     4.65352 4.882655 5.096294 5.373665 5.650092 5.898833 6.202898 6.371324
-     6.705814 7.033689 7.415329 7.505377 7.914796 8.206483 8.604894 8.941085
-     9.187417 9.708758 9.872932 10.32785 10.47955 11.19483 11.55677 11.83107
-     12.37395 12.43769 13.19326 13.41947 14.12114 14.43768 15.07127 15.53606
-     15.87967 16.30686 16.88187 17.68393 18.04677 18.51586 19.31419 19.68034
-     20.39595 21.25263 21.5702 22.18414 23.35174 23.8917 24.34104 25.23188
-     26.12409 26.95417 27.79413 28.84484 29.70209 30.75545 31.86215 32.76069
-     33.99561 35.22387 36.61838 38.09651 39.59543 41.59646 43.59901 46.72337
-     50.59448 52.88092 53.17978 53.74204 53.95577 54.80334 55.38298 56.41725
-     56.38087 57.25045 57.51672 58.21286 58.97926 59.19649 60.11525 60.67316
-     61.49937 62.22632 62.65941 63.32447 64.13324 64.96932 65.4549 66.23765
-     67.35072 67.59271 68.9721 69.72064 69.86455 71.37665 71.89719 72.7988
-     73.71458 74.60065 75.58602 76.69537 77.48605 77.5298 75.66899 74.45674
-     75.02982 75.28262 76.42556 78.14227 79.34356 81.40213 84.17547 87.23416
-     89.28499 91.15379 92.92276 94.5997 96.55282 98.51091 100.909 103.3045
-     106.3516 109.9276 113.5867 117.656 123.2233 128.9926 136.752 144.3908
-     155.5798 169.7289 187.266 190.4045 226.4417 234.5738 237.6322 240.2945
-     242.7694 194.7691 118.073 94.5567 85.61732 79.04696 73.51219 68.13767
-     64.57431 60.89152 57.46877 54.44211 51.61803 49.35635 47.03268 44.45654
-     42.6862 40.61803 38.55591 36.67219 35.04396 33.20105 31.06334 20.30675
-     9.968933 0
+  vdos_egrid 0.00015898209942009 0.021250607289152
+  vdos_density .006092356 .02047969 .03833498 .06284499 .09644667 .1340787
+     .1763034 .2276198 .280717 .3524662 .418826 .4955428 .5701039 .6710027 .768621
+     .866333 .9815722 1.092969 1.226954 1.345989 1.507249 1.636547 1.799682
+     1.966284 2.118171 2.301083 2.497585 2.694743 2.891573 3.100072 3.338142
+     3.579446 3.772199 4.058634 4.35819 4.592464 4.820647 5.123905 5.334841
+     5.831509 6.107399 6.412485 6.731069 7.117137 7.385716 7.734105 8.270701
+     8.61834 9.014952 9.446291 9.88016 10.13412 10.77068 11.31032 11.68575
+     12.11376 12.68278 13.12968 13.64383 14.13197 14.85012 15.1963 15.81449
+     16.46445 16.96721 17.60635 18.21366 18.67907 19.53743 20.18561 21.03704
+     21.39963 22.25805 23.04912 23.50881 24.49535 25.58133 25.88323 27.24576
+     27.6652 28.99521 29.86341 30.94682 32.03107 33.19884 34.37921 35.86556
+     36.87942 38.73885 39.92396 41.70517 43.69803 46.0987 48.22146 50.93101
+     54.13133 57.39107 61.78202 67.77474 78.44344 80.80441 83.4462 86.93318
+     92.43078 108.3689 155.1779 133.2666 104.347 92.56613 84.40696 78.35191
+     74.33541 70.78727 66.62295 65.18708 62.24836 60.78802 58.88393 57.86158
+     56.04705 54.82567 54.43248 53.70852 53.05354 52.0111 51.70751 51.2196
+     50.37839 50.81985 50.6622 50.46368 50.32178 50.8565 51.04883 51.05136
+     51.80208 52.36848 52.85976 54.12153 55.07452 56.24435 57.71785 60.17616
+     63.73954 64.47507 64.8954 65.75625 65.57296 66.88497 67.72075 69.03159
+     70.05051 72.04656 73.60058 75.43587 77.47953 80.60355 83.52057 86.95385
+     91.51824 96.74436 102.8788 111.7451 122.9262 138.4453 164.6721 235.0909
+     241.4132 237.1242 227.5369 223.6273 223.6588 223.6543 226.7646 233.1786
+     173.3153 85.38746 72.76185 64.74318 57.92424 52.01409 47.6021 43.18861
+     38.98658 35.41889 32.44657 29.12483 26.68639 24.26595 22.06295 19.80747
+     17.97039 16.1738 14.19275 12.61361 10.71055 8.789488 6.629983 3.557186 0

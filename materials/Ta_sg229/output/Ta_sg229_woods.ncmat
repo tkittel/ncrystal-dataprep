@@ -1,0 +1,80 @@
+NCMAT v8
+#
+# Tantalum (Ta, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 3258K.
+#
+# Structure converted from:
+#
+#    "The lattice parameter of tantalum"
+#    M. H. Mueller, Scripta Metall. 11 (1977) 693
+#    DOI: https://dx.doi.org/10.1016/0036-9748(77)90141-7
+#    Crystallography Open Database entry 1541266
+#    https://www.crystallography.net/cod/1541266.html
+#
+# with a=3.30276Aa, the value of the paper with CuKa1 = 1.540598Aa for the
+# X-ray wavelength, measured at 22.8C. The entry of the Crystallography Open
+# Database has 3.30256Aa, its value with CuKa1 = 1.54051Aa.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008552.html
+#    https://www.materialsproject.org/materials/mp-50
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# general seventh-neighbour Born-von Karman model fitted to the phonon
+# dispersion measured at 296K, as printed (Table II) in:
+#
+#    A. D. B. Woods, Phys. Rev. 136 (1964) A781,
+#    https://doi.org/10.1103/PhysRev.136.A781
+#
+# Its elastic constants (c11, c12, c44 = 258.0, 160.2, 74.2GPa from the
+# slopes of the branches) are below the measured ones at 300K (260.9, 157.4,
+# 81.8GPa, F. H. Featherston and J. R. Neighbours, Phys. Rev. 130 (1963)
+# 1324). The mean squared displacement at 293K is 0.00439Aa^2 (B=0.347Aa^2).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal takes absorption as proportional to 1/v (20.6 barn at 2200m/s).
+# The resonances of 181Ta (the lowest at 4.28eV, and one below zero energy)
+# make the capture cross section of ENDF/B-VIII.0 rise above 1/v by 1% at
+# 0.05eV, 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so above
+# about 0.1eV the absorption of this file is too low (a nuclear data library
+# should be used there).
+#
+@CELL
+  cubic 3.30276
+@SPACEGROUP
+  229
+@ATOMSITES
+  Ta 0 0 0
+@DYNINFO
+  element Ta
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015787669413309 0.021102851449124
+  vdos_density .007833939 .0217557 .04370017 .0689481 .1067492 .1446447 .1939608
+     .2416723 .3064675 .3798517 .4585686 .5341236 .6239308 .7283676 .8159095
+     .9384681 1.0413 1.177073 1.303879 1.419595 1.588213 1.736539 1.893454
+     2.045177 2.212285 2.407049 2.574723 2.783833 2.972083 3.186997 3.383695
+     3.57742 3.846747 4.118906 4.367421 4.557701 4.807915 4.99475 5.288192
+     5.702636 5.995087 6.197259 6.459224 6.868382 7.152009 7.288772 7.829267
+     8.227807 8.59553 8.728188 9.218942 9.45967 10.14453 10.18346 10.83278 11.3166
+     11.40574 12.14902 12.11589 12.92784 13.42223 13.71935 14.19972 15.05608
+     15.21408 15.55207 16.28723 16.89889 17.41239 17.99201 18.59206 19.09608
+     19.90141 20.3949 21.03984 21.84414 22.42701 23.41055 23.94373 24.76214
+     26.01019 26.33704 27.52856 28.6137 29.58242 30.79677 31.94435 33.59717
+     34.5026 36.38402 37.70041 39.44275 41.69699 43.98823 46.66418 49.82758
+     53.48721 58.54505 64.90466 77.17657 79.85044 81.76693 83.57119 86.96918
+     90.96473 100.5061 150.4382 141.1744 107.8783 94.4421 86.28008 80.86418
+     75.78737 71.89069 68.78387 66.12062 64.47705 62.09114 60.56824 59.1049
+     57.82787 56.91616 56.11535 55.02483 54.54002 53.84988 53.81911 53.05823
+     52.64789 52.49603 52.87385 52.56814 52.64213 53.07126 53.30033 53.64747
+     54.04634 55.19194 55.61691 57.10035 57.46652 59.95483 61.80058 64.01985
+     67.65824 68.4715 69.26995 69.71875 69.8945 70.87695 72.19985 73.81062
+     74.94158 77.13169 79.06393 81.7707 84.21541 87.90038 91.66124 95.86646
+     102.6695 109.0704 119.2688 132.4461 166.9932 247.6046 249.3815 257.8079
+     284.7778 288.2497 283.7162 291.8167 242.0374 174.9154 127.6928 75.58637
+     60.85328 55.38047 50.7609 46.57626 42.64381 39.26861 36.05953 33.35786
+     30.11706 28.35018 25.75724 23.91031 21.88821 19.95672 18.31669 16.50601
+     15.07892 13.34375 11.68408 10.11201 8.286231 6.279232 3.390302 0

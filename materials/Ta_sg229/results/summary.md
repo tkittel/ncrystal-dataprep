@@ -1,12 +1,13 @@
-Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa),
-stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of
-seven force constants fitted to the phonon frequencies measured at the zone
-boundary (H and N) and to the elastic constants of Katahara et al. (1976).
-Its mean squared displacement at 293K is 2.2% below B=0.32(1)Aa^2 of Butt
-et al. (1988). Below 100K it lacks low energy modes: its heat capacity is
-26% below the measured one (Corruccini and Gniewek 1960) from 10 to 30K.
-Machine-learned potentials (MACE-OMAT-0 and others) are too soft: 40%
-larger displacement, heat capacity 29% above from 10 to 30K.
+Tantalum in its bcc structure (Mueller 1977, a=3.30276Aa), stable from 0
+to 3258K. The VDOS comes from a Born-von Karman model fitted to the phonon
+dispersion measured by Woods (1964, 53 frequencies at 296K, root mean
+square deviation 2.3%) and to the elastic constants of Featherston and
+Neighbours (1963). Its heat capacity is within 2% of the measured one
+(Corruccini and Gniewek 1960) from 30 to 300K, 10% low from 10 to 30K. Its
+mean squared displacement at 293K is 8% above B=0.32(1)Aa^2 of Butt et al.
+(1988), which no model of the measured dispersion reproduces. A simpler
+model fitted to the zone boundary alone matches that B but is 9% off the
+dispersion. Machine-learned potentials are far too soft.
 
 Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and
 above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at

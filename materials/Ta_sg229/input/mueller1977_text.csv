@@ -1,0 +1,8 @@
+# Mueller, Scripta Metall. 11 (1977) 693 (p. 693, text, no table): lattice
+# parameter (Aa) of a tantalum single crystal (decarburised, annealed at
+# 2600 C), Bond method, at 22.8 C, on the scale of CuKa1 = 1.54051 Aa and on
+# that of 1.540598 Aa, and the check on Si (444 reflection, 26 C).
+material,a_AA,esd_AA,T_C,CuKa1_AA
+Ta,3.30256,0.00005,22.8,1.54051
+Ta,3.30276,0.00005,22.8,1.540598
+Si (instrument check),5.43010,0.00005,26,1.54051

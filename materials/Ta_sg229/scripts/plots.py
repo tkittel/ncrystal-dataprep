@@ -21,20 +21,21 @@
 ##                                                                            ##
 ################################################################################
 
-# Plots for the README: Bragg cross sections of the structures compared,
-# VDOS of the candidates (proposed: the third-neighbour Born-von Karman
-# model fitted here to the measured zone boundary phonons and the elastic
-# constants of Katahara et al.; the same with those of Featherston and
-# Neighbours; harmonic phonons of machine-learned potentials), their
-# moments against those of the spectrum of Woods 1964 (as given by Sears
-# and Shelley 1991), their phonon branches against the measured
-# frequencies and sound velocities, heat capacity and entropy against
-# NIST-JANAF and against Corruccini and Gniewek 1960 (with the Debye
-# temperatures of Cv down to 0K), msd against Butt et al. 1988 and the
-# model of Sears and Shelley, total cross sections against EXFOR, and the
-# capture cross section of ENDF/B-VIII.0 against 1/v. Also the validation
-# plots and data for ncrystal-datalib. Prints the numbers quoted in the
-# README and the headers.
+# Plots for the README: Bragg cross sections of the structures compared, VDOS
+# of the candidates (proposed: the seventh-neighbour Born-von Karman model
+# fitted to the dispersion measured by Woods 1964 and the elastic
+# constants of Featherston and Neighbours 1963 at 300K; the force constants of
+# Woods as printed; a third-neighbour model fitted to the zone boundary
+# phonons and the elastic constants of Katahara et al.; harmonic phonons of
+# machine-learned potentials), their moments against those of the spectrum of
+# Woods (as given by Sears and Shelley 1991), their phonon branches against
+# the measured frequencies and sound velocities, heat capacity and entropy
+# against NIST-JANAF and against Corruccini and Gniewek 1960 (with the Debye
+# temperatures of Cv down to 0K), msd against Butt et al. 1988 and the model
+# of Sears and Shelley, total cross sections against EXFOR, and the capture
+# cross section of ENDF/B-VIII.0 against 1/v. Also the validation plots and
+# data for ncrystal-datalib. Prints the numbers quoted in the README and the
+# headers.
 
 import functools
 import re
@@ -83,12 +84,9 @@ lambda_tun = 0.78
 # tantalum at 100, 200 and 300K, from R. J. Corruccini and J. J. Gniewek,
 # NBS Monograph 29 (1961), doi 10.6028/NBS.MONO.29, Table 2.1 (p. 8, data
 # of Nix and MacNair 1942). bulk_gpa: K = (c11 + 2 c12)/3 (GPa) from the
-# elastic constants of Katahara et al. 1976 in input/thompson2015_elastic.csv
-# (Thompson et al. 2015, p. 14 of the preprint, temperature not stated).
+# elastic constants at 300K of Featherston and Neighbours 1963 (Table II).
 alpha_m29 = ( ( 100, 5.2 ), ( 200, 6.1 ), ( 300, 6.6 ) )
-bulk_gpa = next( ( float( r['c11_GPa'] ) + 2 * float( r['c12_GPa'] ) ) / 3
-                 for r in table( 'thompson2015_elastic.csv' )
-                 if r['source'].startswith( 'Katahara' ) )
+bulk_gpa = float( produce.featherston( 300 )[:2] @ ( 1, 2 ) ) / 3
 
 # Directions of the phonons, as named in ncrystal-datalib: q = xi times the
 # vector (units 2pi/a), the largest xi, and the polarisations of the
@@ -113,17 +111,21 @@ MLIP_ALL = { 'mace-omat-0' : 'MACE-OMAT-0',
              'mace-mp-0' : 'MACE-MP-0 medium', 'sevennet-0' : 'SevenNet-0',
              'chgnet' : 'CHGNet 0.3.0' }
 
-lbl_bvk = compare.proposed( 'Born-von Karman fit (zone boundary, elastic'
-                            ' constants of Katahara et al.)' )
-lbl_fn = compare.candidate( 'Born-von Karman fit (elastic constants of'
-                            ' Featherston and Neighbours)' )
+lbl_bvk = compare.proposed( 'Born-von Karman fit (dispersion of Woods,'
+                            ' elastic constants of Featherston and'
+                            ' Neighbours)' )
+lbl_woods = compare.candidate( 'Born-von Karman model of Woods 1964 (as'
+                               ' printed)' )
+lbl_zb = compare.candidate( 'third-neighbour fit (H, N, elastic constants'
+                            ' of Katahara et al.)' )
 lbl_mace = compare.candidate( 'MACE-OMAT-0 (machine-learned potential)' )
 lbl_7net = compare.candidate( 'SevenNet-MF-ompa, OMat24 head' )
 
 def files():
     # Label and path of each candidate data file.
     return [ ( lbl_bvk, res_dir / fn ),
-             ( lbl_fn, out / fn.replace( '.ncmat', '_fn.ncmat' ) ),
+             ( lbl_woods, out / fn.replace( '.ncmat', '_woods.ncmat' ) ),
+             ( lbl_zb, out / fn.replace( '.ncmat', '_zb.ncmat' ) ),
              ( lbl_mace, out / fn.replace( '.ncmat', '_mace-omat-0.ncmat' ) ),
              ( lbl_7net,
                out / fn.replace( '.ncmat', '_sevennet-omat.ncmat' ) ) ]
@@ -217,7 +219,8 @@ def print_moments( cs ):
 def plot_structures( plt ):
     new = NC.load( f'{res_dir / fn};temp=293.15K;comp=bragg' )
     cif = lambda n: plots.bragg_from_cif( inp / n, new.info ) # noqa: E731
-    cs = [ ( 'data file, COD 1541266 (Mueller 1977, a=3.30256)', new, '-' ),
+    cs = [ ( 'data file, Mueller 1977 (a=3.30276, COD 1541266 has 3.30256)',
+             new, '-' ),
            ( 'COD 9008552 (Wyckoff 1963, a=3.3058)', cif( 'cod_9008552.cif' ),
              '--' ),
            ( 'mp-50 (DFT, a=3.3098)', cif( 'mp-50.cif' ), ':' ) ]
@@ -420,6 +423,9 @@ def plot_msd( plt, cs ):
                f' ({( m - m_b ) / ( db / ( 8 * np.pi**2 ) ):+.1f} sigma),'
                f' {100 * ( m / sears_msd( 293 ) - 1 ):+.1f}% against Sears'
                ' and Shelley' )
+    print( 'axially symmetric model of Woods: msd at 293K'
+           f' {bvk.msd( produce.model_shells( "woods10" ), mass, 293.0 ):.5f}'
+           ' Aa^2' )
     hb2 = 1e20 * bvk.HBAR**2 / ( 2 * mass * bvk.AMU ) / ( 1e3 * bvk.MEV )
     for tag, ( E, g ) in mlip_curves().items():
         # msd = hbar^2/(2M) int g(E)/E coth(E/2kT) dE (E in eV)
@@ -445,12 +451,20 @@ def plot_msd( plt, cs ):
            f' {sears_msd( 293 ):.5f} {sears_msd( 1000 ):.5f} Aa^2; Butt et'
            f' al. {m_b:.5f}({db / ( 8 * np.pi**2 ):.5f}) Aa^2' )
 
-def bvk_branches( elastic, name, xi ):
-    # Energies (meV) of the branches of a fit along a direction at xi:
-    # {label: array}, hbar sqrt(e.D.e) for the polarisations of directions
-    # (eigenvectors by symmetry, checked).
+# Shell matrices of the force constant models: the proposal, the general
+# model of Woods as printed, his axially symmetric model (printed only),
+# and the third-neighbour fit.
+SHELLS = { 'refit' : lambda: produce.gshells( produce.refit() ),
+           'woods' : lambda: produce.woods( 'general7' ),
+           'woods10' : lambda: produce.woods( 'axial10' ),
+           'zb' : lambda: produce.shells( produce.fit( 'Katahara' ) ) }
+
+def bvk_branches( model, name, xi ):
+    # Energies (meV) of the branches of a model of SHELLS along a direction
+    # at xi: {label: array}, hbar sqrt(e.D.e) for the polarisations of
+    # directions (eigenvectors by symmetry, checked).
     v, _, pol = directions[name]
-    rs, phis = bvk.neighbours( produce.shells( produce.fit( elastic ) ) )
+    rs, phis = bvk.neighbours( SHELLS[model]() )
     q = np.outer( xi, v )
     w = 1.0 - np.cos( np.pi * q @ rs.T )
     D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
@@ -459,7 +473,8 @@ def bvk_branches( elastic, name, xi ):
         e = np.array( p, dtype = float ) / np.linalg.norm( p )
         De = D @ e
         lam = De @ e
-        assert np.allclose( De, np.outer( lam, e ), atol = 1e-9 * D.max() )
+        assert np.allclose( De, np.outer( lam, e ),
+                            atol = 1e-9 * np.abs( D ).max() )
         res[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
     return res
 
@@ -491,32 +506,30 @@ def mlip_branches( tag, name, xi ):
 
 def dispersion_models():
     # Label and function (direction, xi) -> branches (meV) of each candidate.
-    return [ ( lbl_bvk, lambda n, x: bvk_branches( 'Katahara', n, x ) ),
-             ( lbl_fn, lambda n, x: bvk_branches( 'Featherston', n, x ) ),
+    return [ ( lbl_bvk, lambda n, x: bvk_branches( 'refit', n, x ) ),
+             ( lbl_woods, lambda n, x: bvk_branches( 'woods', n, x ) ),
+             ( lbl_zb, lambda n, x: bvk_branches( 'zb', n, x ) ),
              ( lbl_mace, lambda n, x: mlip_branches( 'mace-omat-0', n, x ) ),
              ( lbl_7net, lambda n, x: mlip_branches( 'sevennet-omat_5', n,
                                                     x ) ) ]
 
-def measured_points():
-    # Frequencies (THz) of Table I of Savrasov and Savrasov: {(point,
-    # branch): (experiment, theory)}, and where they lie: direction, xi and
-    # the branch label of directions.
-    pos = { ( 'H', 'LT' ) : ( 'Gamma-H', 1.0, ( 'L', ) ),
-            ( 'N', 'L' ) : ( 'Gamma-N', 0.5, ( 'L', ) ),
-            ( 'N', 'T1' ) : ( 'Gamma-N', 0.5, ( 'T1', ) ),
-            ( 'N', 'T2' ) : ( 'Gamma-N', 0.5, ( 'T2', ) ) }
-    return { ( r['point'], r['branch'] ) : ( float( r['exp_THz'] ),
-                                             float( r['theory_THz'] ),
-                                             pos[ r['point'], r['branch'] ] )
-             for r in table( 'savrasov1996_table1.csv' ) }
+# Columns of Table I of Woods: direction and branch label of directions.
+WOODS_COLUMNS = { 'L100' : ( 'Gamma-H', 'L' ), 'T100' : ( 'Gamma-H', 'T' ),
+                  'L110' : ( 'Gamma-N', 'L' ), 'T1_110' : ( 'Gamma-N', 'T1' ),
+                  'T2_110' : ( 'Gamma-N', 'T2' ),
+                  'L111' : ( 'Gamma-P-H', 'L' ),
+                  'T111' : ( 'Gamma-P-H', 'T' ) }
 
-def sound_velocities( elastic ):
-    # Sound velocities (m/s) from elastic constants (GPa), by direction and
-    # branch as in directions.
-    r = next( r for r in table( 'thompson2015_elastic.csv' )
-              if r['source'].startswith( elastic ) )
-    c11, c12, c44 = ( 1e9 * float( r[k] )
-                      for k in ( 'c11_GPa', 'c12_GPa', 'c44_GPa' ) )
+def measured_points():
+    # The distinct modes of Table I of Woods: list of (direction, branch,
+    # xi, frequency, error), frequencies in THz.
+    return [ ( *WOODS_COLUMNS[c], z, nu, err )
+             for c, z, _, _, nu, err in produce.woods_modes() ]
+
+def sound_velocities( c ):
+    # Sound velocities (m/s) from elastic constants c11, c12, c44 (GPa), by
+    # direction and branch as in directions.
+    c11, c12, c44 = 1e9 * np.asarray( c, dtype = float )
     rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
     v = lambda c: float( np.sqrt( c / rho ) ) # noqa: E731
     return { ( 'Gamma-H', 'L' ) : v( c11 ), ( 'Gamma-H', 'T' ) : v( c44 ),
@@ -526,15 +539,61 @@ def sound_velocities( elastic ):
              ( 'Gamma-P-H', 'L' ) : v( ( c11 + 2 * c12 + 4 * c44 ) / 3 ),
              ( 'Gamma-P-H', 'T' ) : v( ( c11 - c12 + c44 ) / 3 ) }
 
+def debye_limit( c ):
+    # Debye temperature (K) of elastic constants c11, c12, c44 (GPa),
+    # averaging 1/v^3 over directions (Christoffel), with the number
+    # density of atoms of the data file.
+    c11, c12, c44 = 1e9 * np.asarray( c, dtype = float )
+    rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
+    rng = np.random.default_rng( 1 )
+    d = rng.normal( size = ( 20000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:, None]
+    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
+    for i in range( 3 ):
+        G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
+    v = np.sqrt( np.linalg.eigvalsh( G ) / rho )
+    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
+    nd = 2 / ( produce.a * 1e-10 )**3
+    hbar, kb = 1.054571817e-34, 1.380649e-23
+    return hbar * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / kb
+
+def deviations( f ):
+    # Deviations of a model (function (direction, xi) -> branches in meV)
+    # from the modes of Woods: relative deviations and (calc - measured) /
+    # error, arrays in the order of measured_points().
+    pts = measured_points()
+    calc = np.array( [ f( d, np.array( [ x ] ) )[b][0] / THZ
+                       for d, b, x, _, _ in pts ] )
+    nu = np.array( [ p[3] for p in pts ] )
+    err = np.array( [ p[4] for p in pts ] )
+    return calc / nu - 1, ( calc - nu ) / err
+
+def dispersion_numbers( models ):
+    # Printed: per model, the mean and rms deviation from the modes of
+    # Woods, chi^2 per mode, and per branch, as rows of a markdown table.
+    pts = measured_points()
+    keys = list( dict.fromkeys( ( d, b ) for d, b, *_ in pts ) )
+    print( f'Woods 1964: {len( pts )} distinct modes; | model | mean | rms'
+           ' | chi2 | ' + ' | '.join( f'{d} {b}' for d, b in keys ) + ' |' )
+    for lbl, f in models:
+        rel, chi = deviations( f )
+        per = [ rel[ [ ( d, b ) == k for d, b, *_ in pts ] ] for k in keys ]
+        print( f'| {lbl} | {100 * rel.mean():+.1f}% |'
+               f' {100 * np.sqrt( ( rel**2 ).mean() ):.1f}% |'
+               f' {( chi**2 ).mean():.2f} | ' + ' | '.join(
+                   f'{100 * r.mean():+.1f}/{100 * np.sqrt( ( r**2 ).mean() ):.1f}' # noqa: E501
+                   for r in per ) + ' |' )
+
 def plot_dispersion( plt ):
-    # Branches of the candidates against the measured frequencies at H and
-    # N and the sound velocities of the elastic constants of Katahara et al.
-    # Printed: the frequencies at H, N, P and the elastic constants of the
-    # candidates and of all potentials.
+    # Branches of the candidates against the frequencies of Woods and the
+    # sound velocities of the elastic constants of Featherston and
+    # Neighbours at 300K. Printed: deviations from Woods, the frequencies at
+    # H, N, P and the elastic constants of the candidates and of all
+    # potentials, and Debye temperatures of elastic constants.
     pts = measured_points()
     models = dispersion_models()
-    sv = sound_velocities( 'Katahara' )
-    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 4.2 ), sharey = True,
+    sv = sound_velocities( produce.featherston( 300 ) )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 5.4 ), sharey = True,
                              layout = 'constrained', width_ratios = (
                                  1.0, 0.6, 1.0 ) )
     for ax, ( name, ( vec, xmax, _ ) ) in zip( axs, directions.items(),
@@ -545,24 +604,19 @@ def plot_dispersion( plt ):
             for i, y in enumerate( f( name, xi ).values() ):
                 ax.plot( xi, y / THZ, label = lbl if i == 0 else None,
                          **{ **st, 'lw' : min( st.get( 'lw', 1 ), 1.2 ) } )
-        first = True
-        for e, t, ( d, x, _ ) in pts.values():
-            if d == name:
-                ax.plot( [ x ], [ e ], 'ko', ms = 4, label = compare.measured(
-                    'zone boundary (Landolt-Boernstein, as in Savrasov and'
-                    ' Savrasov 1996)' ) if first and name == 'Gamma-H'
-                    else None )
-                ax.plot( [ x ], [ t ], 'kx', ms = 4, label = (
-                    'LDA of Savrasov and Savrasov 1996 (calculated)' )
-                    if first and name == 'Gamma-H' else None )
-                first = False
+        sel = [ p for p in pts if p[0] == name ]
+        ax.errorbar( [ p[2] for p in sel ], [ p[3] for p in sel ],
+                     [ p[4] for p in sel ], fmt = 'ko', ms = 3,
+                     label = compare.measured( 'Woods 1964, 296 K' )
+                     if name == 'Gamma-H' else None )
         k = 2 * np.pi * np.linalg.norm( vec ) / ( produce.a * 1e-10 )
         for ( d, b ), v in sv.items():
             if d == name:
                 x = np.array( [ 0, 0.15 * xmax ] )
                 ax.plot( x, v * k * x / ( 2 * np.pi ) / 1e12, 'k-', lw = 2.5,
                          alpha = 0.4, label = compare.measured(
-                             'sound velocities, Katahara et al. 1976' )
+                             'sound velocities, Featherston and Neighbours'
+                             ' 1963, 300 K' )
                          if name == 'Gamma-H' and b == 'L' else None )
         ax.set_title( name, loc = 'left', fontsize = 9 )
         ax.set_xlim( 0, xmax )
@@ -570,17 +624,24 @@ def plot_dispersion( plt ):
     axs[0].set_ylabel( 'Phonon frequency [THz]' )
     axs[0].set_ylim( 0, 6 )
     fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
-                'center', ncols = 2, frameon = False, fontsize = 6.5 )
+                'center', ncols = 1, frameon = False, fontsize = 6.5 )
     plots.save( fig, 'dispersion.svg' )
-    allm = models + [ ( MLIP_ALL[t], lambda n, x, t = t: mlip_branches(
-        t, n, x ) ) for t in MLIP_ALL if t not in ( 'mace-omat-0',
-                                                     'sevennet-omat_5' ) ]
+    allm = models + [ ( 'axially symmetric model of Woods (as printed)',
+                        lambda n, x: bvk_branches( 'woods10', n, x ) ) ] + [
+        ( MLIP_ALL[t], lambda n, x, t = t: mlip_branches( t, n, x ) )
+        for t in MLIP_ALL if t not in ( 'mace-omat-0', 'sevennet-omat_5' ) ]
+    dispersion_numbers( allm[:6] )
+    zb = { ( 'H', 'L' ) : ( 'Gamma-H', 1.0 ),
+           ( 'N', 'L' ) : ( 'Gamma-N', 0.5 ),
+           ( 'N', 'T1' ) : ( 'Gamma-N', 0.5 ),
+           ( 'N', 'T2' ) : ( 'Gamma-N', 0.5 ) }
+    meas = { k : next( p[3] for p in pts if p[:3] == ( d, k[1], x ) )
+             for k, ( d, x ) in zb.items() }
     for lbl, f in allm:
         sym = { k : f( n, np.array( [ x ] ) ) for k, n, x in (
             ( 'H', 'Gamma-H', 1.0 ), ( 'N', 'Gamma-N', 0.5 ),
             ( 'P', 'Gamma-P-H', 0.5 ) ) }
-        dev = [ sym[p][b[0] if p == 'N' else 'L'][0] / THZ / e - 1
-                for ( p, _ ), ( e, _, ( _, _, b ) ) in pts.items() ]
+        dev = [ sym[p][b][0] / THZ / meas[p, b] - 1 for p, b in zb ]
         c11, c12, c44 = elastic( f )
         print( f'{lbl}: H {sym["H"]["L"][0] / THZ:.3f}, N L/T1/T2 '
                + '/'.join( f'{sym["N"][b][0] / THZ:.3f}' for b in (
@@ -588,7 +649,19 @@ def plot_dispersion( plt ):
                ' THz; against the measured H, N L, T1, T2 '
                + ' '.join( f'{100 * d:+.1f}%' for d in dev )
                + f' (mean abs {100 * np.mean( np.abs( dev ) ):.1f}%);'
-               f' c11 {c11:.0f} c12 {c12:.0f} c44 {c44:.0f} GPa' )
+               f' c11 {c11:.1f} c12 {c12:.1f} c44 {c44:.1f} GPa; Debye'
+               f' temperature of these {debye_limit( ( c11, c12, c44 ) ):.1f}'
+               ' K' )
+    for t in ( 0, 300 ):
+        c = produce.featherston( t )
+        print( f'Featherston and Neighbours at {t}K: c11, c12, c44 {c} GPa,'
+               f' Debye temperature {debye_limit( c ):.1f} K, sound'
+               ' velocities ' + ' '.join( f'{v:.0f}' for v in
+                                          sound_velocities( c ).values() )
+               + ' m/s' )
+    print( 'Table VII of Featherston and Neighbours:', ', '.join(
+        f'{r["theta0_K"]} K ({r["source"]})'
+        for r in table( 'featherston1963_table7.csv' ) ) )
 
 def elastic( f ):
     # Elastic constants c11, c12, c44 (GPa) of a model (function (direction,
@@ -607,12 +680,18 @@ def elastic( f ):
     return c11, c11 - 2 * cp, c44
 
 def print_fits():
-    # Printed: the force constants of the two fits (N/m).
-    for el in ( 'Katahara', 'Featherston' ):
-        p = produce.fit( el )
-        print( f'fit with the elastic constants of {el}: '
-               + ' '.join( f'{s}{c} {v:.2f}' for ( s, c ), v in zip(
-                   produce.PARAMS, p, strict = True ) ) + ' N/m' )
+    # Printed: the force constants of the fits (N/m) and the elastic
+    # constants of the proposal.
+    p = produce.fit( 'Katahara' )
+    print( 'third-neighbour fit with the elastic constants of Katahara: '
+           + ' '.join( f'{s}{c} {v:.2f}' for ( s, c ), v in zip(
+               produce.PARAMS, p, strict = True ) ) + ' N/m' )
+    p = produce.refit()
+    print( 'proposal, fitted to Woods and Featherston and Neighbours at'
+           ' 300K: ' + ' '.join( f'{s}{c} {v:.2f}' for ( s, c ), v in zip(
+               produce.GPARAMS, p, strict = True ) ) + ' N/m; c11, c12,'
+           ' c44', np.round( produce.observables( produce.gshells( p ) )[:3],
+                             1 ), 'GPa' )
 
 def bragg():
     # Printed: Bragg cross sections of the candidates against the proposal
@@ -794,8 +873,20 @@ def branches( f, T = None ):
 
 VALIDATION = '''\
 # Validation of Ta_sg229.ncmat against measured total cross sections, the
-# Debye-Waller factor and phonon frequencies, elastic constants, and evaluated
-# heat capacities and entropies.
+# Debye-Waller factor, phonon frequencies and elastic constants, and measured
+# and evaluated heat capacities and entropies.
+
+[[datafile]]
+file = "Ta_sg229_zb.ncmat"
+label = "third-neighbour fit to the zone boundary and Katahara et al."
+reason = "A third-neighbour Born-von Karman model fitted exactly to the \
+phonon frequencies at H and N and the elastic constants of Katahara et al. \
+1976, made before the whole dispersion of Woods 1964 was at hand: it departs \
+from the measured dispersion by 9.4% (root mean square, 19% along [xi,xi,xi] \
+L) and its heat capacity is 26% below the measured one from 10 to 30 K. Its \
+mean squared displacement at 293 K agrees with the B of Butt et al. 1988 (2.2% \
+below), 9.6% below that of Ta_sg229.ncmat (Bragg cross section 3.0% above at \
+1 Aa wavelength)."
 
 [[datafile]]
 file = "Ta_sg229_mace-omat-0.ncmat"
@@ -803,29 +894,30 @@ label = "MACE-OMAT-0 (machine-learned potential)"
 reason = "Harmonic phonons of the universal machine-learned potential \
 MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the \
 measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa \
-against 82 to 87 GPa measured), so the mean squared displacement at 293 K is \
-41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of \
-Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above \
-NIST-JANAF at 298 K. The seven other potentials tried give mean squared \
-displacements 37 to 155% above the one of Butt et al."
+against 82 GPa measured at 300 K, the dispersion of Woods 1964 is 10.9% \
+above it, root mean square), so the mean squared displacement at 293 K is 31% \
+above that of Ta_sg229.ncmat (Bragg cross section 9.0% below at 1 Aa \
+wavelength) and the heat capacity 29% above the measured one from 10 to 30 K. \
+The seven other potentials tried give mean squared displacements 37 to 155% \
+above the one of Butt et al. 1988."
+extra = true
+
+[[datafile]]
+file = "Ta_sg229_woods.ncmat"
+label = "Born-von Karman model of Woods 1964 (as printed)"
+reason = "The force constants of the general seventh-neighbour model of Woods \
+1964 as printed: as close to the measured dispersion as Ta_sg229.ncmat (2.4% \
+root mean square), but with c44 = 74.2 GPa against 81.8 GPa measured at 300 \
+K. Mean squared displacement at 293 K within 0.3% of that of Ta_sg229.ncmat."
+extra = true
 
 [[datafile]]
 file = "Ta_sg229_sevennet-omat.ncmat"
 label = "SevenNet-MF-ompa (OMat24 head)"
 reason = "Harmonic phonons of the universal machine-learned potential \
 SevenNet-MF-ompa (OMat24 head): as MACE-OMAT-0, mean squared displacement at \
-293 K 40% above the one of Butt et al. 1988 (c44 = 42 GPa against 82 to 87 \
-GPa measured)."
-extra = true
-
-[[datafile]]
-file = "Ta_sg229_fn.ncmat"
-label = "fit with the elastic constants of Featherston and Neighbours"
-reason = "The force constant model of Ta_sg229.ncmat fitted with the elastic \
-constants of Featherston and Neighbours 1963 (c44 = 87.4 GPa) in place of \
-those of Katahara et al. 1976 (82.5 GPa): mean squared displacement 1.2% \
-lower, Bragg cross section within 0.8% of that of Ta_sg229.ncmat, a measure \
-of how much the choice of elastic constants matters."
+293 K 40% above the one of Butt et al. 1988 (c44 = 42 GPa against 82 GPa \
+measured at 300 K)."
 extra = true
 
 [[plot]]
@@ -879,20 +971,19 @@ title = "heat capacity"
 cfg = [""]
 comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley \
 1940 and of White, Chou and Johnston 1958 (normal state, from 1.3 K), with \
-gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. Below 100 \
-K Ta_sg229.ncmat lacks low energy modes: its Cv is 26% below Cp - gamma T \
-from 10 to 30 K and 12% from 30 to 60 K (Debye temperatures from Cv 259 K at \
-0 K and 247 K at 20 K, against 250 K and 224 K measured), within 4% from 60 \
-to 300 K. The machine-learned potential MACE-OMAT-0 is far too soft: 29% \
-above from 10 to 30 K, Debye temperature at 0 K 185 K. NIST-JANAF is an \
-evaluation of calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with \
-gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and \
-Savrasov 1996). Above 150 K the harmonic Cv of Ta_sg229.ncmat is above Cp - \
-gamma T (2.4% at 300 K, 12.6% at 1000 K): a constant gamma removes too much \
-there, as the electron-phonon enhancement of the electronic heat capacity \
-(1 + lambda, lambda = 0.78 from tunnelling) fades above the Debye \
-temperature (3.2% of Cp - gamma T at 300 K), so these points do not test the \
-phonons."
+gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. \
+Ta_sg229.ncmat, from force constants fitted to the dispersion measured at 296 \
+K, is 7% below Cp - gamma T from 4 to 10 K, 10% from 10 to 30 K and within 2% \
+from 30 to 300 K (Debye temperature at 0 K 258 K). The third-neighbour fit \
+(on request) is 26% below from 10 to 30 K, the machine-learned potential \
+MACE-OMAT-0 (on request) 29% above. NIST-JANAF is an evaluation of \
+calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with gamma = 5.84 \
+mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov \
+1996). Above 150 K the harmonic Cv is above Cp - gamma T (2.9% at 298 K, \
+12.6% at 1000 K): a constant gamma removes too much there, as the \
+electron-phonon enhancement of the electronic heat capacity (1 + lambda, \
+lambda = 0.78 from tunnelling) fades above the Debye temperature (3.2% of Cp \
+- gamma T at 300 K), so these points do not test the phonons."
 xmin = 4
 xmax = 1000
 
@@ -911,15 +1002,15 @@ kind = "entropy"
 title = "entropy"
 cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
-Ta_sg229.ncmat is 27% below the entropy integrated from the heat capacity of \
-Corruccini and Gniewek 1960 at 20 K, 14% at 50 K, 6.7% at 100 K and 2.3% at \
-298 K, the machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on \
-request) 33%, 13%, 7.4% and 4.3% above. Against NIST-JANAF (whose entropy \
-at 298 K is 1.0% below the integrated one) Ta_sg229.ncmat is 4.8% below at \
-100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures \
-from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K \
+Ta_sg229.ncmat is 11% below the entropy integrated from the heat capacity of \
+Corruccini and Gniewek 1960 at 20 K, 3.0% at 50 K, 0.7% at 100 K and 0.6% \
+above at 298 K. The third-neighbour fit (on request) is 27%, 14%, 6.7% and \
+2.3% below, the machine-learned potential MACE-OMAT-0 (on request) 33%, 13%, \
+7.4% and 4.3% above. NIST-JANAF, whose entropy at 298 K is 1.0% below the \
+integrated one, is 1.3% below Ta_sg229.ncmat at 100 K, 1.8% at 298 K and 3.7% \
+at 1000 K: its Debye temperatures rise from 229 K at 100 K to 251 K at 1000 K \
 (likely as a constant gamma overestimates the electronic entropy when hot), \
-while those of the curve stay at 238 K."
+while those of the curve stay at 227 K."
 xmin = 10
 xmax = 1000
 
@@ -938,13 +1029,16 @@ kind = "msd"
 title = "displacements"
 cfg = [""]
 comment = "B = 0.32(1) Aa^2 at 293 K, recommended by Butt et al. 1988 from \
-one X-ray diffraction study, is 2.2% above Ta_sg229.ncmat (0.7 standard \
-deviations), as is the model of Sears and Shelley 1991 made from the phonon \
-spectrum of Woods 1964 (force constants fitted to the whole dispersion \
-measured at 296 K). The machine-learned potential MACE-OMAT-0 gives 41% more, \
-from too soft transverse acoustic phonons. One harmonic spectrum is used at \
-all temperatures, so the msd at high temperatures, where the phonons soften, \
-is likely too low."
+one X-ray diffraction study, is 8.0% below Ta_sg229.ncmat (2.6 standard \
+deviations). The dispersion measured by Woods 1964 at 296 K does not support \
+it: the two force constant models of Woods and that of Ta_sg229.ncmat, all \
+fitted to it, give 0.00435 to 0.00439 Aa^2 (B = 0.343 to 0.347 Aa^2). The \
+model of Sears and Shelley 1991, from moments that they give for the phonon \
+spectrum of Woods, is 8% below too: those moments give an <E^-2> 8% above \
+the one of the force constants of Woods as printed. The third-neighbour fit \
+(on request) agrees with Butt et al. but not with the measured dispersion. \
+One harmonic spectrum is used at all temperatures, so the msd at high \
+temperatures, where the phonons soften, is likely too low."
 xmin = 2
 xmax = 1000
 
@@ -962,7 +1056,8 @@ title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "No measured phonon spectrum of tantalum was found: the one \
 of Woods 1964 is calculated from force constants fitted to the measured \
-dispersion, and its numbers are not openly available."
+dispersion and printed as a figure only (the curve of the data file is made \
+the same way, from a refit of those force constants)."
 
 [[plot]]
 kind = "dispersion"
@@ -970,26 +1065,25 @@ title = "phonon dispersion"
 directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
 direction_vectors = {{ "Gamma-H" = [1, 0, 0], "Gamma-N" = [1, 1, 0], \
 "Gamma-P-H" = [1, 1, 1] }}
-comment = "The whole dispersion measured by Woods 1964 at 296 K is not openly \
-available: shown are its frequencies at the zone boundary points H and N (as \
-listed by Savrasov and Savrasov 1996 from Landolt-Boernstein), which, with \
-the elastic constants of Katahara et al. 1976 (sound velocities on request), \
-fix the seven force constants of the model of Ta_sg229.ncmat. Woods found \
-that only long-range forces reproduce the whole dispersion, so between these \
-points the model is an interpolation. MACE-OMAT-0 (on request) is within 5% \
-at the zone boundary, but its transverse acoustic branches are far too soft. \
-xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the \
-cubic cell (H at xi=1, N at 0.5, P at 0.5)."
-max_shown = 11
-max_shown_reason = "The four measured frequencies and the seven branches of \
-the model of Ta_sg229.ncmat."
+comment = "Woods 1964 measured 53 distinct modes at 296 K. The \
+seventh-neighbour model of Ta_sg229.ncmat, fitted to them and to the elastic \
+constants of Featherston and Neighbours 1963 at 300 K (sound velocities), \
+reproduces them with a root mean square deviation of 2.3% (chi^2 per mode \
+0.94), the largest along [xi,xi,xi] T (3.7%). On request: the force constants \
+of Woods as printed (2.4%, c44 9% low), the third-neighbour fit to the zone \
+boundary (9.4%, 19% along [xi,xi,xi] L) and MACE-OMAT-0 (10.9%, transverse \
+acoustic branches far too soft). xi is along [xi,0,0], [xi,xi,0] and \
+[xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at \
+0.5)."
+max_shown = 21
+max_shown_reason = "The seven measured branches, the seven sound velocities \
+and the seven branches of the model of Ta_sg229.ncmat."
 
 [[plot.data]]
-literature = "savrasov1996_ta"
+literature = "woods1964_ta"
 
 [[plot.data]]
-literature = "katahara1976_ta"
-extra = true
+literature = "featherston1963_ta"
 
 [[plot.data]]
 literature = "ncrystal_dataprep_bvk_ta"
@@ -999,9 +1093,30 @@ line_reason = "Each branch is computed from the force constants at steps of \
 branch_reason = "Branches are labelled by their polarisation, fixed by \
 symmetry along each direction (checked as eigenvectors of the dynamical \
 matrix): L along the wave vector, T (two equal branches) across it, and along \
-[xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov \
-1996."
+[xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Woods 1964."
 vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "woods1964_ta_model"
+line = true
+line_reason = "Each branch is computed from the printed force constants at \
+steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by \
+symmetry along each direction (checked as eigenvectors of the dynamical \
+matrix), as for the model of Ta_sg229.ncmat."
+vdos_of_datafile = "Ta_sg229_woods.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "ncrystal_dataprep_zb_ta"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by \
+symmetry along each direction (checked as eigenvectors of the dynamical \
+matrix), as for the model of Ta_sg229.ncmat."
+vdos_of_datafile = "Ta_sg229_zb.ncmat"
+extra = true
 
 [[plot.data]]
 literature = "ncrystal_dataprep_maceomat_ta"
@@ -1011,8 +1126,7 @@ line_reason = "Each branch is computed from the force constants at steps of \
 branch_reason = "Branches are labelled by their polarisation, fixed by \
 symmetry along each direction (checked as eigenvectors of the dynamical \
 matrix): L along the wave vector, T (two equal branches) across it, and along \
-[xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Savrasov and Savrasov \
-1996."
+[xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as in Woods 1964."
 vdos_of_datafile = "Ta_sg229_mace-omat-0.ncmat"
 extra = true
 '''
@@ -1024,7 +1138,8 @@ def datalib():
         gamma_lo = f'{gamma_range[0]:.3e}', gamma_hi = f'{gamma_range[1]:.3e}',
         gamma_ref = savrasov_doi, m21_lo = f'{gamma_m21_range[0]:.3e}',
         m21_hi = f'{gamma_m21_range[1]:.3e}', m21_ref = m21_doi ) )
-    for f in ( 'Ta_sg229_fn.ncmat', 'Ta_sg229_mace-omat-0.ncmat',
+    for f in ( 'Ta_sg229_woods.ncmat', 'Ta_sg229_zb.ncmat',
+               'Ta_sg229_mace-omat-0.ncmat',
                'Ta_sg229_sevennet-omat.ncmat' ):
         compare.export_datafile( f )
     T, cp, S = compare.janaf( 'Ta-002' )
@@ -1105,39 +1220,39 @@ def datalib():
         ' 0.32 Aa^2 at 293 K, as in Table 2 of the publication).',
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )
-    sav_ref = ref( [ 'S.Y.Savrasov', 'D.Y.Savrasov' ], 'Electron-phonon'
-                   ' interactions and related physical properties of metals'
-                   ' from linear-response theory', 'Physical Review B 54'
-                   ' (1996) 16487-16501', 1996, savrasov_doi )
+    woods_ref = ref( [ 'A.D.B.Woods' ], 'Lattice dynamics of tantalum',
+                     'Physical Review 136 (1964) A781-A783', 1964,
+                     '10.1103/PhysRev.136.A781' )
     pts = measured_points()
-    ser = [ { 'temperature_K' : 296.0, 'direction' : d, 'branch' : b,
-              'xi' : [ x ], 'frequency_THz' : [ e ] }
-            for ( e, _, ( d, x, bs ) ) in pts.values() for b in bs ]
+    ser = []
+    for d, b in dict.fromkeys( ( d, b ) for d, b, *_ in pts ):
+        sel = [ p for p in pts if p[:2] == ( d, b ) ]
+        ser.append( { 'temperature_K' : 296.0, 'direction' : d,
+                      'branch' : b, 'xi' : [ p[2] for p in sel ],
+                      'frequency_THz' : [ p[3] for p in sel ],
+                      'frequency_err_THz' : [ p[4] for p in sel ] } )
     compare.export_literature(
-        'savrasov1996_ta', sav_ref,
-        'Phonon frequencies of tantalum at the zone boundary points H'
-        ' (xi = 1 along [xi,0,0], where L and T are equal: labelled L) and'
-        ' N (xi = 0.5 along'
-        ' [xi,xi,0], branches L, T1 polarised along [1,-1,0] and T2 along'
-        ' [0,0,1]), measured by inelastic neutron scattering, as listed in'
-        ' Table I of the publication from Landolt-Boernstein New Series'
-        ' III/13a (1981), which compiles them from the measurements of A. D.'
-        ' B. Woods, Physical Review 136 (1964) A781, at 296 K. xi in'
-        ' reciprocal units of the cubic cell.', 'dispersion', ser )
-    sv = sound_velocities( 'Katahara' )
+        'woods1964_ta', woods_ref,
+        'Phonon frequencies of tantalum measured by inelastic neutron'
+        ' scattering (triple axis, constant Q) at 296 K, with their errors,'
+        ' Table I of the publication, along [xi,0,0], [xi,xi,0] (T1'
+        ' polarised along [1,-1,0], measured at N only, T2 along [0,0,1])'
+        ' and [xi,xi,xi], xi in reciprocal units of the cubic cell. H (xi ='
+        ' 1 along [xi,0,0] and [xi,xi,xi], printed in all four columns) is'
+        ' given once, as L along [xi,0,0].', 'dispersion', ser )
+    sv = sound_velocities( produce.featherston( 300 ) )
     compare.export_literature(
-        'katahara1976_ta', ref( [ 'K.W.Katahara', 'M.H.Manghnani',
-                                  'E.S.Fisher' ], 'Pressure derivatives of'
-                                ' the elastic moduli of niobium and tantalum',
-                                'Journal of Applied Physics 47 (1976)'
-                                ' 434-439', 1976, '10.1063/1.322666' ),
-        'Sound velocities of tantalum along [xi,0,0], [xi,xi,0] (T1'
+        'featherston1963_ta', ref( [ 'F.H.Featherston', 'J.R.Neighbours' ],
+                                   'Elastic constants of tantalum, tungsten,'
+                                   ' and molybdenum', 'Physical Review 130'
+                                   ' (1963) 1324-1333', 1963,
+                                   '10.1103/PhysRev.130.1324' ),
+        'Sound velocities of tantalum at 300 K along [xi,0,0], [xi,xi,0] (T1'
         ' polarised along [1,-1,0], T2 along [0,0,1]) and [xi,xi,xi],'
-        ' calculated here from the elastic constants c11, c12, c44 = 266,'
-        ' 161.1, 82.5 GPa measured by ultrasound, as quoted by A. P.'
-        ' Thompson et al., Journal of Computational Physics 285 (2015) 316'
-        ' (temperature not stated there), and the density of the cell of'
-        ' Mueller 1977 (a = 3.30256 Aa).', 'sound_velocity',
+        ' calculated from the elastic constants c11, c12, c44 = 260.91,'
+        ' 157.43, 81.82 GPa of Table II of the publication (ultrasound,'
+        ' absolute error estimated there as 1%) and the density of the cell'
+        ' of Mueller 1977 (a = 3.30276 Aa).', 'sound_velocity',
         [ { 'direction' : d, 'branch' : b, 'velocity_m_per_s' : round( v ),
             'method' : 'elastic constants' } for ( d, b ), v in sv.items() ] )
     models = dispersion_models()
@@ -1148,15 +1263,37 @@ def datalib():
                'HEAD/materials/Ta_sg229/README.md#own-calculation' )
     compare.export_literature(
         'ncrystal_dataprep_bvk_ta', own,
-        'Phonon branches of tantalum from the third-neighbour Born-von Karman'
+        'Phonon branches of tantalum from the seventh-neighbour Born-von'
+        ' Karman model (19 force constants, the general model of Woods 1964)'
+        ' fitted by least squares to the frequencies measured by Woods 1964'
+        ' at 296 K (Table I) and the elastic constants of Featherston and'
+        ' Neighbours 1963 at 300 K (Table II), the model behind the VDOS of'
+        ' Ta_sg229.ncmat, along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in'
+        ' reciprocal units of the cubic cell, at steps of 0.01 in xi. How it'
+        ' was done: the section Own calculation of the reference.',
+        'dispersion', branches( models[0][1], 296.0 ),
+        calculated = True, terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
+    compare.export_literature(
+        'woods1964_ta_model', woods_ref,
+        'Phonon branches of tantalum calculated from the force'
+        ' constants of the general seventh-neighbour Born-von Karman model'
+        ' of Table II of the publication (fitted there to the frequencies'
+        ' measured at 296 K), as printed, along [xi,0,0], [xi,xi,0] and'
+        ' [xi,xi,xi] in reciprocal units of the cubic cell, at steps of 0.01'
+        ' in xi.', 'dispersion', branches( models[1][1], 296.0 ),
+        calculated = True )
+    compare.export_literature(
+        'ncrystal_dataprep_zb_ta', own,
+        'Phonon branches of tantalum from a third-neighbour Born-von Karman'
         ' model (seven force constants) fitted exactly to the frequencies at'
         ' H and N of Table I of Savrasov and Savrasov 1996 (from'
-        ' Landolt-Boernstein III/13a) and the elastic constants of Katahara'
-        ' et al. 1976 (as quoted by Thompson et al. 2015), the model behind'
-        ' the VDOS of Ta_sg229.ncmat, along [xi,0,0], [xi,xi,0] and'
-        ' [xi,xi,xi] in reciprocal units of the cubic cell, at steps of 0.01'
-        ' in xi. How it was done: the section Own calculation of the'
-        ' reference.', 'dispersion', branches( models[0][1], 296.0 ),
+        ' Landolt-Boernstein III/13a, measured by Woods 1964) and the'
+        ' elastic constants of Katahara et al. 1976 (as quoted by Thompson'
+        ' et al. 2015), along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in'
+        ' reciprocal units of the cubic cell, at steps of 0.01 in xi. How'
+        ' it was done: the section Own calculation of the reference.',
+        'dispersion', branches( models[2][1], 296.0 ),
         calculated = True, terms = 'Apache-2.0',
         stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
     compare.export_literature(
@@ -1172,7 +1309,7 @@ def datalib():
         ' supercell of the cubic cell), along [xi,0,0], [xi,xi,0] and'
         ' [xi,xi,xi] in reciprocal units of the cubic cell, at steps of 0.01'
         ' in xi. How it was done: the section Own calculation of the'
-        ' reference.', 'dispersion', branches( models[2][1] ),
+        ' reference.', 'dispersion', branches( models[3][1] ),
         calculated = True, terms = 'Apache-2.0',
         stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
 
