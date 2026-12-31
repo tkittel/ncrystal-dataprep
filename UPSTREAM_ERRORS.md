@@ -155,3 +155,6 @@ entry, what is wrong, the evidence, and the material where it was found.
 | Same, p. 62, Table 5-11 (Khriplovich and Paukov) | 0.962 J/(K mol) at 5K | Probably 0.0962 (0.180 at 6K) | Sr_sg225 |
 | Same, p. 31, Table 3-7 (Mg) | H-H0 at 5K 0.020 J/mol | 0.0208 from Eqs. 3-1 and 3-2 | Mg_sg194 |
 | Corruccini and Gniewek, NBS Monograph 21 (1960), Table 4, diamond (p. 16) | The column H-H0 labelled J/g is in cal/mol: 2.87 (12.011/4.184) times the integral of the Cp column from 40K (128 at 300K against 44.50 J/g) | The integral of the Cp column | C_sg227_Diamond |
+| Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, p. 63, Table 5-12 (Boerio and Westrum 1978), Series I | Cp 18.836 J/(K mol) at 58.55K, 5.2% below the smoothed values of Table 5-13 | Probably 19.836 (0.2% below them) | Sr_sg225 |
+| Same, Table 5-12, Series V | Cp 24.761 at 128.10K, 1.0% above Table 5-13 | Probably at 138.10K (series spacing 127.77, 138.10, 148.33, 0.04% below Table 5-13) | Sr_sg225 |
+| Same, p. 55 and Table 5-12 | The text gives 83 measured points, the table prints 82 (Series III jumps from 232.49 to 253.01K) | A point near 243K probably missing | Sr_sg225 |
