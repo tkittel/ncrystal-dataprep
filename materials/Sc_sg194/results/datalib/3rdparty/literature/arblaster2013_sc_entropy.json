@@ -1,0 +1,19 @@
+{
+ "id": "arblaster2013_sc_entropy",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "Selected values of the thermodynamic properties of scandium, yttrium, and the lanthanide elements",
+  "publication": "Handbook on the Physics and Chemistry of Rare Earths 43 (2013) 321-565",
+  "year": 2013,
+  "doi": "10.1016/B978-0-444-59536-2.00005-2"
+ },
+ "origin": "Selected entropy of scandium from 10 to 298.15 K, Table 8 of the publication (an evaluation, from the selected heat capacity). The electronic part is included.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "s_J_per_K_mol": [0.118, 0.206, 0.337, 0.53, 0.806, 1.174, 1.634, 2.178, 2.795, 4.206, 5.777, 7.43, 9.107, 10.773, 12.411, 14.012, 15.562, 17.058, 18.5, 19.889, 21.225, 22.512, 23.752, 24.947, 26.1, 27.212, 28.287, 29.326, 30.332, 31.306, 32.25, 33.166, 34.056, 34.763]
+  }
+ ]
+}

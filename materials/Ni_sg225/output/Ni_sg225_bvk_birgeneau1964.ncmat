@@ -1,0 +1,90 @@
+NCMAT v8
+#
+# Nickel (Ni, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1728K. It is
+# ferromagnetic below 631K: magnetic scattering is not included.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008476
+#    https://www.crystallography.net/cod/9008476.html
+#
+# That entry (also AMCSD 0011153) has a=3.52387Aa. Entry 9012427 (Jette and
+# Foote 1935) has 3.5168kX (3.5239Aa) at 25C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012427.html
+#    https://www.crystallography.net/cod/9013024.html
+#    https://www.materialsproject.org/materials/mp-23
+#
+# The VDOS curve was calculated for NCrystal from the force constants of
+# the general fourth-neighbour Born-von Karman model fitted to the phonon
+# dispersion measured by inelastic neutron scattering at 296K, Table II (a)
+# of:
+#
+#    "Normal modes of vibration in nickel"
+#    R. J. Birgeneau, J. Cordes, G. Dolling and A. D. B. Woods
+#    Phys. Rev. 136 (1964) A1359
+#    https://doi.org/10.1103/PhysRev.136.A1359
+#
+# The model reproduces the 94 measured frequencies of their Table I with an
+# rms deviation of 2.5%. Its mean squared displacement at 293K, 0.00474Aa^2,
+# agrees with the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]).
+# Its Debye temperature at 0K is 449K, against 440K from the measured heat
+# capacity [2]. Its harmonic heat capacity agrees with the measured one less
+# the electronic part [2] from 15 to 20K, is 4 to 6% above it from 30 to 70K
+# (too soft, as the magnetic heat capacity, not removed, adds to the measured
+# one), within 2.4% from 100 to 260K and 4.2% below at 300K, where thermal
+# expansion also adds to the measured one.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies
+#       of technical solids at low temperatures", NBS Monograph 21 (1960),
+#       https://doi.org/10.6028/NBS.MONO.21
+#
+@CELL
+  cubic 3.52387
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ni 0 0 0
+@DYNINFO
+  element Ni
+  fraction 1
+  type vdos
+  vdos_egrid 0.000275715206797 0.036853932641866
+  vdos_density .004019382 .01099325 .02112177 .03482931 .05249217 .0727252
+     .09765018 .1242245 .1560753 .1908486 .2284723 .2704276 .3170428 .3644427
+     .4169109 .475368 .5336731 .5969824 .6660966 .7369962 .8110185 .8922869
+     .9715616 1.061918 1.154908 1.245344 1.344499 1.460237 1.548607 1.667924
+     1.797889 1.905788 2.045369 2.157768 2.314212 2.44979 2.579363 2.73571
+     2.897086 3.061488 3.212007 3.411263 3.583936 3.754408 3.979677 4.158371
+     4.345465 4.569894 4.777244 5.012778 5.246423 5.485224 5.769872 5.995101
+     6.272006 6.534691 6.823751 7.094931 7.457075 7.746535 8.028685 8.423793
+     8.702484 9.125616 9.491315 9.880499 10.34309 10.64856 11.18488 11.57622
+     12.10879 12.55778 13.08492 13.62889 14.18794 14.78973 15.34688 16.18765
+     16.75168 17.39174 18.23068 18.92045 19.8597 20.73235 21.74014 22.71507
+     23.97758 25.04405 26.43737 27.91791 29.62507 31.76882 34.17715 38.78615
+     41.4917 42.00922 42.34978 42.77949 43.32233 43.67313 44.09283 44.67598
+     44.90927 45.49424 46.00548 46.43509 46.90773 47.32412 47.7942 48.3021
+     48.71555 49.22773 49.61268 50.08129 50.83147 50.99233 51.44935 52.09157
+     52.52921 53.03172 53.42057 53.97607 54.41085 54.8452 55.40551 55.85058
+     56.37027 56.60156 57.47015 57.66428 58.10443 58.66348 59.12677 59.56016
+     59.93114 60.59448 60.80099 61.27268 61.75924 59.23961 43.32375 38.58018
+     38.54098 38.40288 38.28041 38.10106 37.8328 37.64884 37.40851 36.98472 36.759
+     36.2645 35.80434 35.31164 34.76564 34.12023 33.34544 32.54989 31.75818
+     30.73229 29.49605 28.25725 26.80912 25.1058 23.06017 20.45702 18.12521
+     20.45011 25.42376 30.9511 37.01983 44.26817 55.6859 65.61913 68.24277
+     70.99709 73.95971 76.73478 79.62105 82.49964 85.49351 86.38207 69.17232
+     59.42101 52.7776 47.56207 42.98299 38.97731 35.13177 31.35849 27.76916
+     23.83138 18.44419 15.06471 13.33807 11.50536 9.52789 7.201965 3.878848 0

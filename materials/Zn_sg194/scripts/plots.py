@@ -26,17 +26,21 @@
 # DFPT, also per principal axis of the displacements), msd, U11 and U33
 # against the measured values of Nuss et al. 2010 and Skelton and Katz 1968
 # (and the model of Sears and Shelley 1991), heat capacity and entropy
-# against NBS Monograph 21 and NIST-JANAF (less the electronic part and Cp -
-# Cv), and total cross sections against EXFOR data. Also the cell against
-# that measured by Nuss et al.
+# against NBS Monograph 21, Cetas et al. 1969 and NIST-JANAF (less the
+# electronic part and Cp - Cv), the dispersion of own DFPT against Almqvist
+# and Stedman 1971, and total cross sections against EXFOR data. Also the
+# cell against that measured by Nuss et al.
 
 import json
+import subprocess
+import tarfile
+import tempfile
 
 import NCrystal as NC
 import numpy as np
 import produce
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import compare, matutils, plots, qe, review, tools
 
 fn = 'Zn_sg194.ncmat'
 OLD = compare.old( 'Landolt-Boernstein VDOS (kept), uij shape of '
@@ -61,6 +65,17 @@ gamma = 0.63e-3
 theta0_mono21 = 300.0
 theta0_elastic = 328.0
 K_T = 60e9
+# T. C. Cetas, J. C. Holste and C. A. Swenson, Phys. Rev. 182 (1969) 679:
+# Cp from 1 to 25 K (Tables III and IV, in input/, accuracy about 0.5%), and
+# from Table II (p. 681) a1 = 643.3(10) microJ/(K^2 mol) and the Debye
+# temperature at 0K 325.4(3.5) K of their fit from 1 to 4 K. Table III (T58
+# scale) is used below 3.8 K, Table IV (T618) from 3.8 K. Ranges (K) of the
+# comparison.
+CETAS = 'Cetas et al. 1969'
+a1_cetas = ( 643.3e-6, 10e-6 )
+theta0_cetas = ( 325.4, 3.5 )
+cetas_ranges = ( ( 1, 3 ), ( 3, 5 ), ( 5, 8 ), ( 8, 12 ), ( 12, 16 ),
+                 ( 16, 20 ), ( 20, 25 ) )
 # Ranges (K) of the rows compared, and temperatures of the entropy and of
 # the comparisons with NIST-JANAF.
 cp_ranges = ( ( 1, 4 ), ( 6, 10 ), ( 15, 25 ), ( 30, 60 ), ( 70, 140 ),
@@ -205,6 +220,54 @@ def mono21_entropy( at ):
         0.5 * ( y[1:] + y[:-1] ) * np.diff( Tf ) ) ) )
     return np.interp( at, Tf, S )
 
+def cetas():
+    # T (K) and Cp (J/(K mol)) of Cetas et al., Table III below 3.8 K, then
+    # Table IV.
+    out = []
+    for name, keep in ( ( 'cetas1969_table3_zn.csv', lambda x: x < 3.8 ),
+                        ( 'cetas1969_table4_zn.csv', lambda x: x >= 3.8 ) ):
+        f = matutils.subdir( 'input' ) / name
+        rows = [ r.split( ',' ) for r in f.read_text().splitlines()
+                 if r and not r.startswith( ( '#', 'T_K' ) ) ]
+        out += [ ( float( r[0] ), 1e-3 * float( r[1] ) ) for r in rows
+                 if keep( float( r[0] ) ) ]
+    return tuple( np.array( x ) for x in zip( *out, strict = True ) )
+
+def print_cetas():
+    # Cv of the curves against the Cp of Cetas et al. less a1 T (Cp - Cv is
+    # below 0.2% of Cp up to 40 K, left out): Cv/(Cp - a1 T) - 1 at each row
+    # and its smallest and largest value in cetas_ranges, the Debye
+    # temperatures from Cv, and Cetas et al. against NBS Monograph 21.
+    T, cp = cetas()
+    lat = cp - a1_cetas[0] * T
+    tm, cpm = mono21()
+    print( f'{CETAS} against {MONO21}, Cp/Cp-1 at', ', '.join(
+        f'{t:g}K {spct( c / cpm[tm == t][0] - 1 )}'
+        for t, c in zip( T, cp, strict = True ) if t in tm ) )
+    rl = [ ( t, x / ( cpm[tm == t][0] - gamma * t ) - 1 )
+           for t, x in zip( T, lat, strict = True ) if t in tm ]
+    print( f'{CETAS} against {MONO21}, Cp less own electronic part, at',
+           ', '.join( f'{t:g}K {spct( x )}' for t, x in rl ) )
+    k = np.isin( T, ( 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25 ) )
+    print( f'{CETAS}: Debye temperatures from Cp - a1 T at', ' '.join(
+        f'{t:g}K {x:.0f}K' for t, x in zip(
+            T[k], compare.debye_from_cv( T[k], lat[k] ), strict = True ) ) )
+    print( '| curve | theta0 | ' + ' | '.join(
+        f'{lo}-{hi}K' for lo, hi in cetas_ranges ) + ' |' )
+    for lbl, f in dyn():
+        cv = compare.cv_file( f, T )
+        r = cv / lat - 1
+        rr = [ ( r[m].min(), r[m].max() ) for m in compare.in_ranges(
+            T, cetas_ranges, closed = True ) ]
+        print( f'| {lbl} | {compare.theta0_e2( f ):.0f}K | ' + ' | '.join(
+            f'{spct( x )} to {spct( y )}' for x, y in rr ) + ' |' )
+        print( f'  {lbl}: Cv/(Cp - a1 T) - 1 at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( T, r, strict = True ) ) )
+        print( f'  {lbl}: Debye temperatures from Cv at', ' '.join(
+            f'{t:g}K {x:.0f}K' for t, x in zip(
+                T[k], compare.debye_from_cv( T[k], cv[k] ),
+                strict = True ) ) )
+
 def beta( T ):
     # Volume expansion coefficient 2 alpha_a + alpha_c (1/K) from cubic fits
     # of the cell of Nuss et al. 2010 (first series, 40 to 300K).
@@ -299,7 +362,15 @@ def plot_thermo( plt ):
         axs[2].plot( Tj, 100 * ( compare.entropy_file( f, Tj ) - Sj
                                  + gamma * Tj ) / ( 3 * compare.R ), 'x',
                      ms = 4, color = st['color'] )
+    Tc_, cpc = cetas()
+    latc = cpc - a1_cetas[0] * Tc_
+    for ( _, f ), st in zip( dyn(), sts, strict = True ):
+        axs[1].plot( Tc_, 100 * ( compare.cv_file( f, Tc_ ) / latc - 1 ), 's',
+                     ms = 2.5, color = st['color'] )
+    axs[0].plot( Tc_, 1e3 * latc / Tc_**3, 'ks', ms = 2.5,
+                 label = compare.measured( f'{CETAS}, Cp less a1 T (s)' ) )
     for th, ls, src in ( ( theta0_mono21, ':', MONO21 ),
+                         ( theta0_cetas[0], '--', CETAS ),
                          ( theta0_elastic, '-.', 'Ledbetter 1977 (elastic)' ) ):
         axs[0].axhline( 1e3 * compare.debye_t3( th ),
                         color = 'k', ls = ls, lw = 1, label = f'T^3 law, '
@@ -320,7 +391,8 @@ def plot_thermo( plt ):
         ax.axhline( 0, color = 'k', lw = 0.5 )
     axs[0].legend( frameon = False, fontsize = 6, loc = 'upper right' )
     axs[1].set_title( f'o: {MONO21}, x: NIST-JANAF Zn-001 (from 100K), less'
-                      ' gamma T and Cp - Cv', loc = 'left', fontsize = 7 )
+                      f' gamma T and Cp - Cv, s: {CETAS}, less a1 T',
+                      loc = 'left', fontsize = 7 )
     axs[2].set_title( f'o: {MONO21} (S from Cp), x: NIST-JANAF Zn-001, less'
                       ' gamma T', loc = 'left', fontsize = 7 )
     plots.save( fig, 'thermo.svg' )
@@ -387,6 +459,121 @@ def print_thermo( n ):
                f'(ratio {sf / sm:.3f}), Nuss less file at 100, 200, 300K '
                + ', '.join( f'{x:.5f}' for x in off ) + ' Aa^2' )
 
+# L. Almqvist and R. Stedman, J. Phys. F 1 (1971) 785, Table 1 (in input/):
+# phonon frequencies at 80 K. Their reduced coordinates as points of the
+# reciprocal cell of the data file (fractions of b1, b2, b3): qx runs from
+# Gamma to K (1) and on to M (1.5), qy from Gamma to M (1), qz from Gamma
+# to A (1). Branches S (qx) and R (qy) lie on the plane qz = 1, U and P are
+# at qz = 0.5 above M and K.
+ALMQVIST = 'Almqvist and Stedman 1971'
+K_RED = np.array( [ 1 / 3, 1 / 3, 0 ] )
+M_RED = np.array( [ 1 / 2, 0, 0 ] )
+A_RED = np.array( [ 0, 0, 1 / 2 ] )
+
+def almqvist():
+    # Rows (axis, q, branch, nu, error in THz) of Table 1, with q as a
+    # point of the reciprocal cell.
+    f = matutils.subdir( 'input' ) / 'almqvist1971_table1.csv'
+    out = []
+    for r in f.read_text().splitlines():
+        if not r or r.startswith( ( '#', 'q_axis' ) ):
+            continue
+        ax, q, br, nu, err = r.split( ',' )
+        q = float( q )
+        if ax == 'qx':
+            p = q * K_RED + ( A_RED if br.startswith( 'S' ) else 0 )
+        elif ax == 'qy':
+            p = q * M_RED + ( A_RED if br.startswith( 'R' ) else 0 )
+        elif br.startswith( 'U' ):
+            p = M_RED + q * A_RED
+        elif br.startswith( 'P' ):
+            p = K_RED + q * A_RED
+        else:
+            p = q * A_RED
+        out.append( ( ax, q, br, p, float( nu ), float( err ) ) )
+    return out
+
+def dfpt_frequencies( qpoints ):
+    # Frequencies (THz, 6 per point, imaginary ones negative) of own DFPT at
+    # points of the reciprocal cell: force constants from the dynamical
+    # matrices kept in output/dfpt_dyn.tar.xz (q2r.x, as in the run), then
+    # phonopy.
+    qgrid = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                        .read_text() )['dft']['qgrid']
+    with tempfile.TemporaryDirectory() as d:
+        with tarfile.open( matutils.subdir( 'output' ) / 'dfpt_dyn.tar.xz' ) \
+                as tf:
+            tf.extractall( d, filter = 'data' )
+        subprocess.run( [ str( tools.env() / 'bin' / 'q2r.x' ) ],
+                        input = "&input\n  fildyn = 'x.dyn'\n  zasr = "
+                        "'crystal'\n  flfrc = 'x.fc'\n/\n", text = True,
+                        cwd = d, check = True, capture_output = True )
+        ph = qe.phonopy_from_fc( d, qgrid )
+    ph.run_qpoints( np.asarray( qpoints ) )
+    return ph.get_qpoints_dict()['frequencies']
+
+def print_dispersion():
+    # Own DFPT against Table 1 of Almqvist and Stedman: each measured
+    # frequency against the nearest mode at its q, (measured - DFPT)/measured,
+    # rms and mean per branch, and the mean over all points.
+    rows = almqvist()
+    nu = dfpt_frequencies( [ r[3] for r in rows ] )
+    res = {}
+    for ( ax, _, br, _, f, _ ), n in zip( rows, nu, strict = True ):
+        res.setdefault( f'{br} ({ax})', [] ).append(
+            ( f - n[np.argmin( np.abs( n - f ) )] ) / f )
+    print( f'Own DFPT against {ALMQVIST}, lowest mode at the points of '
+           f'Table 1: {nu.min():.2f} THz' )
+    print( '| branch | points | rms | mean |' )
+    for b, v in [ *res.items(), ( 'all', np.concatenate(
+            list( res.values() ) ) ) ]:
+        x = np.array( v )
+        print( f'| {b} | {len( x )} | {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
+               f' | {spct( x.mean() )} |' )
+    return rows, nu
+
+def plot_dispersion( plt ):
+    # Own DFPT along Gamma-K-M-Gamma-A and A-H-L-A (as in Table 1) against
+    # the measured frequencies.
+    rows = almqvist()
+    legs = ( ( 'Gamma', np.zeros( 3 ), 'K', K_RED, ( 'qx', 0, 1, 'T' ) ),
+             ( 'K', K_RED, 'M', 1.5 * K_RED, ( 'qx', 1, 1.5, 'T' ) ),
+             ( 'M', M_RED, 'Gamma', np.zeros( 3 ), ( 'qy', 1, 0, 'Sigma' ) ),
+             ( 'Gamma', np.zeros( 3 ), 'A', A_RED, ( 'qz', 0, 1, 'Delta' ) ),
+             ( 'A', A_RED, 'H', K_RED + A_RED, ( 'qx', 0, 1, 'S' ) ),
+             ( 'H', K_RED + A_RED, 'L', 1.5 * K_RED + A_RED,
+               ( 'qx', 1, 1.5, 'S' ) ),
+             ( 'L', M_RED + A_RED, 'A', A_RED, ( 'qy', 1, 0, 'R' ) ) )
+    s = np.linspace( 0, 1, 41 )
+    qs = np.concatenate( [ p0 + s[:, None] * ( p1 - p0 )
+                           for _, p0, _, p1, _ in legs ] )
+    nu = dfpt_frequencies( qs ).reshape( len( legs ), len( s ), -1 )
+    fig, axs = plt.subplots( 1, len( legs ), figsize = ( 6.4, 3.6 ),
+                             sharey = True, layout = 'constrained',
+                             gridspec_kw = { 'wspace' : 0 } )
+    for ax, ( l0, _, _, _, ( axis, q0, q1, br ) ), n in zip(
+            axs, legs, nu, strict = True ):
+        ax.plot( s, n, color = 'C3', lw = 1 )
+        for a, q, b, _, f, e in rows:
+            lo, hi = sorted( ( q0, q1 ) )
+            if a == axis and b.startswith( br ) and lo <= q <= hi:
+                ax.errorbar( [ ( q - q0 ) / ( q1 - q0 ) ], [ f ], [ e ],
+                             fmt = 'o', ms = 2.5, mfc = 'none', color = 'k',
+                             lw = 0.5 )
+        ax.set_xticks( [ 0 ], [ l0 ] )
+        ax.set_xlim( 0, 1 )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[-1].set_xticks( [ 0, 1 ], [ legs[-1][0], legs[-1][2] ] )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].set_ylim( -1.5, 7 )
+    axs[0].plot( [], [], color = 'C3', label = ALT1 )
+    axs[0].errorbar( [], [], [], fmt = 'o', ms = 2.5, mfc = 'none',
+                     color = 'k', label = compare.measured(
+                         f'{ALMQVIST}, Table 1 (80 K)' ) )
+    fig.legend( loc = 'outside lower center', ncols = 1, frameon = False,
+                fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+
 def plot_vdos( plt ):
     out = matutils.subdir( 'output' )
     lines = ( out / 'vdos_qe.txt' ).read_text().splitlines()
@@ -452,6 +639,9 @@ def main():
     print_cell()
     plot_thermo( plt )
     print_thermo( numbers() )
+    print_cetas()
+    print_dispersion()
+    plot_dispersion( plt )
     print_extension()
     plot_xs( plt )
     review.summary( [ ( lbl, f ) for lbl, f in files() ], ( 'Zn', ) )

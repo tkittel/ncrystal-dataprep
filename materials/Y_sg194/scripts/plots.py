@@ -24,7 +24,8 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # the VDOS curve, msd against measured Debye-Waller factors, heat capacity
-# and entropy against the calorimetry of Jennings et al. 1960, total cross
+# and entropy against the calorimetry of Jennings et al. 1960 and Cetas et al.
+# 1969 and the evaluation of Arblaster 2013, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Y, and
 # the Materials Project no phonons of Y.
@@ -55,14 +56,23 @@ sears = ( 88.906, 4.76, 228, 3.454, 0.503 )
 # from spin fluctuations, 0.30 from phonons). gamma0 = gamma/(1 +
 # lambda_total): the electronic heat capacity lies between gamma0 T and
 # gamma T where the enhancement fades (from 20 K, above the fit of gamma).
-# Rows are compared in the ranges (K) below, the entropy at the
-# temperatures (K) below.
+# J. W. Arblaster, Handbook on the Physics and Chemistry of Rare Earths 43
+# (2013) 321 (input/arblaster2013_table20.csv): selected Cp and S from 5 to
+# 298.15 K, based on Tsang et al. 1985 and Berezovskii et al. 1989, less the
+# same electronic part. T. C. Cetas, J. C. Holste and C. A. Swenson, Phys.
+# Rev. 182 (1969) 679 (input/cetas1969_table8.csv): smoothed Cp from 1 to 26
+# K of two analyses of a 99.5% sample with magnetic impurities, each less its
+# own a1 T (Table VII, input/cetas1969_table7.csv), as for the Debye
+# temperatures of their Table VIII. Rows are compared in the ranges (K)
+# below, the entropy at the temperatures (K) below.
 jennings_tmin = 15
 lambda_total = 0.74
-hc_ranges = ( ( 15, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
-              ( 200, 340 ) )
+hc_ranges = ( ( 1, 5 ), ( 5, 10 ), ( 10, 15 ), ( 15, 20 ), ( 20, 30 ),
+              ( 30, 60 ), ( 60, 100 ), ( 100, 200 ), ( 200, 340 ) )
 hc_s_at = ( 20, 50, 100, 298.15 )
 jennings_doi = '10.1063/1.1731516'
+arblaster_doi = '10.1016/B978-0-444-59536-2.00005-2'
+cetas_doi = '10.1103/PhysRev.182.679'
 tsang_doi = '10.1103/PhysRevB.31.235'
 exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
                ( '11634004', 'Schmunk et al. 1960' ),
@@ -92,6 +102,24 @@ def jennings():
              if float( r['T_K'] ) >= jennings_tmin ]
     return tuple( np.array( [ float( r[k] ) for r in rows ] )
                   for k in ( 'T_K', 'Cp', 'S' ) )
+
+def arblaster():
+    # T (K), Cp and S (J/(K mol)) of Table 20 of Arblaster 2013.
+    rows = table( 'arblaster2013_table20.csv' )
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T_K', 'Cp', 'S' ) )
+
+def cetas():
+    # T (K), and for the first and second analysis Cp (J/(K mol)) and a1
+    # (J/(K^2 mol)) of Tables VIII and VII of Cetas et al. 1969.
+    rows = table( 'cetas1969_table8.csv' )
+    a1 = next( r for r in table( 'cetas1969_table7.csv' )
+               if r['coefficient'] == 'a1' )
+    T = np.array( [ float( r['T_K'] ) for r in rows ] )
+    return T, { k : ( 1e-3 * np.array( [ float( r[f'{k}_Cp'] )
+                                         for r in rows ] ),
+                      1e-3 * float( a1[f'{k}_fit_4_10K'] ) )
+                for k in ( 'first', 'second' ) }
 
 def kept():
     return compare.old( 'Landolt-Boernstein, kept' )
@@ -177,73 +205,116 @@ def plot_msd( plt ):
 
 def plot_heat( plt ):
     # Cv of the curve against Cp - gamma T and Cp - gamma0 T of Jennings et
-    # al. (mean per range), entropy against S - gamma T and S - gamma0 T,
-    # Debye temperatures at 0 K and from Cv. Printed as rows of tables in
-    # markdown, and plotted.
+    # al. and of Arblaster (mean per range), against Cp - a1 T of the two
+    # analyses of Cetas et al., entropy against S - gamma T and S - gamma0 T,
+    # Debye temperatures at 0 K and from Cv, and the sets against each
+    # other. Printed as rows of tables in markdown, and plotted.
     gamma, th0, dth0 = tsang()
     gamma0 = gamma / ( 1 + lambda_total )
-    T, cp, S = jennings()
     E, g = compare.full_vdos( data_file() )
-    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    def cvc( T ):
+        return np.array( [ compare.cv( E, g, t ) for t in T ] )
+    def sc( T ):
+        return np.array( [ compare.entropy( E, g, t ) for t in T ] )
+    Tj, cpj, Sj = jennings()
+    Ta, cpa, Sa = arblaster()
+    Tc, ce = cetas()
     print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
            f'Tsang et al. {th0}+-{dth0}K, gamma {1e3 * gamma:.3f}, gamma0 '
            f'{1e3 * gamma0:.3f} mJ/(K^2 mol)' )
-    print( '| electronic part | ' + ' | '.join(
+    print( '| set, electronic part | ' + ' | '.join(
         f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
             f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    rows = []
+    for src, T, cp, S in ( ( 'Jennings', Tj, cpj, Sj ),
+                           ( 'Arblaster', Ta, cpa, Sa ) ):
+        for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
+            # gamma0 T only from 20 K, above the range of the fit of gamma.
+            k = ( 20 if lbl == 'gamma0 T' else 0 ) <= T
+            rows.append( ( f'{src}, {lbl}', T[k], cvc( T[k] ) / (
+                cp[k] - gm * T[k] ) - 1, [
+                    sc( [ t ] )[0] / ( S[t == T][0] - gm * t ) - 1
+                    for t in hc_s_at ] ) )
+    for k, ( cp, a1 ) in ce.items():
+        rows.append( ( f'Cetas {k}, a1 T', Tc, cvc( Tc ) / ( cp - a1 * Tc )
+                       - 1, [] ) )
     res = {}
-    for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
-        r = cv / ( cp - gm * T ) - 1
-        rr = [ r[m].mean() for m in compare.in_ranges( T, hc_ranges ) ]
-        rs = [ compare.entropy( E, g, t ) / ( S[t == T][0] - gm * t ) - 1
-               for t in hc_s_at ]
-        print( f'| {lbl} | ' + ' | '.join( f'{100 * x:+.1f}%'
-                                          for x in ( *rr, *rs ) ) + ' |' )
+    for lbl, T, r, rs in rows:
+        rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
+               for m in compare.in_ranges( T, hc_ranges ) ]
+        print( f'| {lbl} | ' + ' | '.join( rr ) + ' | ' + ' | '.join(
+            f'{100 * x:+.1f}%' for x in rs ) + ' |' )
         print( f'{lbl}: Cv/(Cp - electronic)-1 at', ' '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ) )
-        res[lbl] = r
-    for t in ( 15, 20, 30, 40, 60, 100 ):
-        k = t == T
-        print( f'Debye temperature from Cv at {t}K: curve '
-               f'{compare.debye_from_cv( [ t ], cv[k] )[0]:.0f}K, Cp - gamma T '
-               f'{compare.debye_from_cv( [ t ], cp[k] - gamma * t )[0]:.0f}K,'
-               ' Cp - gamma0 T '
-               f'{compare.debye_from_cv( [ t ], cp[k] - gamma0 * t )[0]:.0f}K' )
-    # gamma0 T only from 20 K, above the range of the fit of gamma.
-    kk = { 'gamma T' : T >= 0, 'gamma0 T' : T >= 20 }
-    Tc = np.geomspace( 1, 340, 80 )
-    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+        res[lbl] = ( T, r )
+    print( 'Jennings/Arblaster-1 in Cp at', ' '.join(
+        f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%' for t, c in zip(
+            Tj, cpj, strict = True ) if t in Ta ) )
+    for k, ( cp, _ ) in ce.items():
+        print( f'Cetas {k}/Arblaster-1 in Cp at', ' '.join(
+            f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%'
+            for t, c in zip( Tc, cp, strict = True ) if t in Ta ) )
+    print( 'S - gamma T at 298.15K: Jennings '
+           f'{Sj[Tj == 298.15][0] - gamma * 298.15:.3f}, Arblaster '
+           f'{Sa[Ta == 298.15][0] - gamma * 298.15:.3f}, curve '
+           f'{sc( [ 298.15 ] )[0]:.3f} J/(K mol)' )
+    def theta( t, c ):
+        return f'{compare.debye_from_cv( [ t ], c )[0]:.0f}K'
+    for t in ( 5, 10, 15, 20, 30, 40, 60, 100 ):
+        txt = [ f'curve {theta( t, cvc( [ t ] ) )}' ]
+        for src, T, cp in ( ( 'Jennings', Tj, cpj ), ( 'Arblaster', Ta, cpa ) ):
+            if t in T:
+                k = t == T
+                txt += [ f'{src} Cp - gamma T {theta( t, cp[k] - gamma * t )}' ]
+                if t >= 20:
+                    txt += [ f'{src} Cp - gamma0 T '
+                             f'{theta( t, cp[k] - gamma0 * t )}' ]
+        print( f'Debye temperature from Cv at {t}K:', ', '.join( txt ) )
+    Tp = np.geomspace( 1, 340, 80 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 9.0 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( Tc, compare.debye_from_cv(
-        Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = kept(),
+    axs[0].plot( Tp, compare.debye_from_cv( Tp, cvc( Tp ) ), label = kept(),
                  **compare.style( kept() ) )
-    for ( lbl, gm ), mk, txt in zip( ( ( 'gamma T', gamma ),
-                                       ( 'gamma0 T', gamma0 ) ), ( 'o', 's' ),
-                                     ( 'gamma T', 'gamma T/(1 + lambda)' ),
-                                     strict = True ):
-        k = kk[lbl] & ( T <= 120 )
+    marks = { 'Jennings, gamma T' : ( 'o', 'Jennings et al. 1960, Cp - '
+                                      'gamma T' ),
+              'Jennings, gamma0 T' : ( 's', 'Jennings et al. 1960, Cp - gamma '
+                                       'T/(1 + lambda)' ),
+              'Arblaster, gamma T' : ( '^', 'Arblaster 2013 (evaluation), Cp '
+                                       '- gamma T' ),
+              'Arblaster, gamma0 T' : ( 'v', 'Arblaster 2013 (evaluation), Cp '
+                                        '- gamma T/(1 + lambda)' ),
+              'Cetas first, a1 T' : ( '+', 'Cetas et al. 1969, first analysis,'
+                                      ' Cp - a1 T' ),
+              'Cetas second, a1 T' : ( 'x', 'Cetas et al. 1969, second '
+                                       'analysis, Cp - a1 T' ) }
+    sets = { 'Jennings, gamma T' : ( Tj, cpj, gamma ),
+             'Jennings, gamma0 T' : ( Tj, cpj, gamma0 ),
+             'Arblaster, gamma T' : ( Ta, cpa, gamma ),
+             'Arblaster, gamma0 T' : ( Ta, cpa, gamma0 ),
+             **{ f'Cetas {k}, a1 T' : ( Tc, cp, a1 )
+                 for k, ( cp, a1 ) in ce.items() } }
+    for lbl, ( mk, txt ) in marks.items():
+        T, cp, gm = sets[lbl]
+        lo = 20 if 'gamma0' in lbl else ( 15 if 'Jennings' in lbl else 0 )
+        k = ( lo <= T ) & ( T <= 120 )
         axs[0].plot( T[k], compare.debye_from_cv( T[k], cp[k] - gm * T[k] ),
                      mk, color = 'k', ms = 3, mfc = 'none',
-                     label = compare.measured(
-                         f'Jennings et al. 1960, Cp - {txt}' ) )
+                     label = compare.measured( txt ) )
+        Tr, r = res[lbl]
+        axs[1].plot( Tr, 100 * r, mk, color = 'k', ms = 3, mfc = 'none' )
     axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
                      ms = 4, label = compare.measured(
                          'Tsang et al. 1985, at 0 K (fit 1 to 20 K)' ) )
-    axs[0].set_ylim( 180, 260 )
+    axs[0].set_ylim( 180, 290 )
     axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
-    axs[0].legend( frameon = False, fontsize = 6.5 )
-    for ( lbl, r ), mk in zip( res.items(), ( 'o', 's' ), strict = True ):
-        axs[1].plot( T[kk[lbl]], 100 * r[kk[lbl]], mk, color = 'k', ms = 3,
-                     mfc = 'none', label = f'electronic part {lbl}' )
-        axs[2].plot( T[kk[lbl]], 100 * ( np.array(
-            [ compare.entropy( E, g, t ) for t in T[kk[lbl]] ] )
-                                         / ( S[kk[lbl]] - ( gamma if lbl ==
-                                             'gamma T' else gamma0 )
-                                             * T[kk[lbl]] ) - 1 ),
-                     mk + '-', color = 'k', ms = 3, mfc = 'none', lw = 0.5 )
+    axs[0].legend( frameon = False, fontsize = 6 )
+    for T, S, mks in ( ( Tj, Sj, 'os' ), ( Ta, Sa, '^v' ) ):
+        for gm, mk, lo in ( ( gamma, mks[0], 0 ), ( gamma0, mks[1], 20 ) ):
+            k = max( lo, 10 ) <= T
+            axs[2].plot( T[k], 100 * ( sc( T[k] ) / ( S[k] - gm * T[k] ) - 1 ),
+                         mk + '-', color = 'k', ms = 3, mfc = 'none', lw = 0.5 )
     axs[1].set_ylabel( 'Cv against\nCp less electronic [%]' )
-    axs[1].set_ylim( -10, 20 )
-    axs[1].legend( frameon = False, fontsize = 6.5 )
+    axs[1].set_ylim( -10, 40 )
     axs[2].set_ylabel( 'S against S\nless electronic [%]' )
     axs[2].set_ylim( -10, 20 )
     axs[2].set_xscale( 'log' )
@@ -316,7 +387,8 @@ def ref( authors, title, publication, year, doi ):
 
 validation = """
 # Validation of Y_sg194.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors.
+# capacities and Debye-Waller factors, and evaluated heat capacities and
+# entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -346,35 +418,61 @@ exfor = "11788005"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Smoothed heat capacity of Jennings et al. 1960 from 15 K (stated \
-error at most 0.3% above 30 K, precision 0.3% at 20 K and 2% at 15 K), less \
-the electronic part. Tsang et al. 1985 found gamma = 7.878(4) mJ/(K^2 mol) \
-from 1 to 20 K, enhanced by a factor 1 + lambda = 1.74. The enhancement need \
-not hold at higher temperatures, so gamma is taken from gamma/1.74 to gamma. \
-Y_sg194.ncmat is above Cp less the electronic part by 9 to 14% from 15 to 30 \
-K, 3.8% from 30 to 60 K and 2.6% from 60 to 100 K with gamma T, and by 5.3%, \
-2.1% and 1.1% even with gamma T/1.74. A harmonic Cv can not exceed Cp, so \
-the curve has too many low energy phonons. Its Debye temperature at 0 K is \
-232 K, against 244.4(5) K of Tsang et al. 1985 (Cv 17% too high in the T^3 \
-limit). Above 100 K the curve lies between the two limits."
-xmin = 15
+comment = "Selected heat capacity of Arblaster 2013 (an evaluation based on \
+the high purity samples of Tsang et al. 1985 and Berezovskii et al. 1989), \
+smoothed heat capacity of Jennings et al. 1960 from 15 K (stated error at \
+most 0.3% above 30 K, 2% at 15 K, but a sample with 0.44% Ta and 0.97% \
+oxyfluoride, 1.4 to 2.3% below Arblaster from 40 to 100 K) and of Cetas et \
+al. 1969 \
+from 10 to 26 K (99.5% sample with magnetic impurities, within 2% of \
+Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = \
+7.878(4) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = \
+1.74. The enhancement need not hold at higher temperatures, so gamma is \
+taken from gamma/1.74 to gamma. Cetas et al. are shown less their own \
+electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat is 16 \
+to 20% above Cp - gamma T of Arblaster at 5 to 15 K, 9% at 20 K and 2.2% \
+on average from 30 to 60 K (0.6% with gamma T/1.74). A harmonic Cv can not \
+exceed Cp, so the curve has too many low energy phonons. Its Debye \
+temperature at 0 K is 232 K, against 244.4(5) K of Tsang et al. 1985 (Cv \
+17% too high in the T^3 limit). Above 60 K it lies within -2.5 to +1.7% of \
+Arblaster, between the two limits."
+xmin = 5
 xmax = 340
+
+[[plot.data]]
+literature = "arblaster2013_y"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
 
 [[plot.data]]
 literature = "jennings1960_y"
 gamma = [{g0:.4e}, {g:.4e}]
 gamma_reference = "{tsang}"
 
+[[plot.data]]
+literature = "cetas1969_y"
+gamma = [{c2:.4e}, {c1:.4e}]
+gamma_reference = "{cetas}"
+gamma_reason = "The electronic heat capacity coefficients of the two analyses \
+of the publication (Table VII), each used for its Debye temperatures."
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of Jennings et al. 1960 (44.48 J/(K mol) at 298.15 K, \
-within 0.25 J/(K mol)), less the electronic part as for the heat capacity. \
-Y_sg194.ncmat is 4.2% above S - gamma T at 50 K and 3.1% at 100 K. At 298 K \
-it is 1.9% above S - gamma T and 0.5% below S - gamma T/1.74."
-xmin = 15
+comment = "Selected entropy of Arblaster 2013 (44.826 J/(K mol) at 298.15 \
+K) and entropy of Jennings et al. 1960 (44.48 J/(K mol), within 0.25 J/(K \
+mol)), less the electronic part as for the heat capacity. Y_sg194.ncmat is \
+15% above S - gamma T of Arblaster at 20 K, 3.8% at 50 K and 1.7% at 100 \
+K. At 298 K it is 1.1% above S - gamma T and 1.3% below S - gamma T/1.74 \
+(Jennings et al.: 1.9% above and 0.5% below)."
+xmin = 10
 xmax = 340
+
+[[plot.data]]
+literature = "arblaster2013_y_entropy"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
 
 [[plot.data]]
 literature = "jennings1960_y_entropy"
@@ -403,8 +501,42 @@ JENNINGS = ref( [ 'L.D.Jennings', 'R.E.Miller', 'F.H.Spedding' ],
 
 def datalib():
     gamma = tsang()[0]
+    Tc, ce = cetas()
     compare.export_validation( fn, validation.format(
-        g = gamma, g0 = gamma / ( 1 + lambda_total ), tsang = tsang_doi ) )
+        g = gamma, g0 = gamma / ( 1 + lambda_total ), tsang = tsang_doi,
+        c1 = ce['first'][1], c2 = ce['second'][1], cetas = cetas_doi ) )
+    ARB = ref( [ 'J.W.Arblaster' ], 'Selected values of the thermodynamic '
+               'properties of scandium, yttrium, and the lanthanide elements',
+               'Handbook on the Physics and Chemistry of Rare Earths 43 (2013) '
+               '321-565', 2013, arblaster_doi )
+    Ta, cpa, Sa = arblaster()
+    compare.export_literature(
+        'arblaster2013_y', ARB, 'Selected heat capacity of yttrium from 5 to '
+        '298.15 K, Table 20 of the publication: an evaluation based on the '
+        'measurements of Tsang et al. 1985 (1 to 20 K, electrotransport '
+        'purified) and Berezovskii et al. 1989 (8 to 296 K). The electronic '
+        'part is included.', 'heat_capacity',
+        [ { 'temperatures_K' : Ta, 'cp_J_per_K_mol' : cpa } ] )
+    k = Ta >= 10
+    compare.export_literature(
+        'arblaster2013_y_entropy', ARB, 'Selected entropy of yttrium from 10 '
+        'to 298.15 K, Table 20 of the publication (an evaluation, from the '
+        'selected heat capacity). The electronic part is included.',
+        'entropy', [ { 'temperatures_K' : Ta[k], 's_J_per_K_mol' : Sa[k] } ] )
+    k = Tc >= 10
+    compare.export_literature(
+        'cetas1969_y', ref( [ 'T.C.Cetas', 'J.C.Holste', 'C.A.Swenson' ],
+                            'Heat capacities from 1 to 30 K of Zn, Cd, Sn, '
+                            'Bi, and Y', 'Physical Review 182 (1969) 679-685',
+                            1969, cetas_doi ),
+        'Smoothed heat capacity of yttrium from 10 to 26 K, Table VIII of the '
+        'publication (the two analyses agree there), without the anomalous '
+        'contribution of magnetic impurities of the 99.5% sample, the '
+        'electronic part included. Stated accuracy about 0.5%. Below 10 K '
+        'the two analyses differ by up to 6.7% and the impurity anomaly '
+        'dominates: left out.', 'heat_capacity',
+        [ { 'temperatures_K' : Tc[k],
+            'cp_J_per_K_mol' : ce['first'][0][k] } ] )
     T, cp, S = jennings()
     compare.export_literature(
         'jennings1960_y', JENNINGS,

@@ -1,0 +1,30 @@
+# R. J. Birgeneau, J. Cordes, G. Dolling and A. D. B. Woods, Phys. Rev. 136
+# (1964) A1359, Table II (p. A1362): force constants (dyn/cm) of the Born-
+# von Karman models fitted to Table I, (a) general forces to the fourth
+# neighbour, (b) axially symmetric forces to the fifth. Matrices as
+# printed, for the neighbours at a/2 (1,1,0): [[alpha1, gamma1, 0], [gamma1,
+# alpha1, 0], [0, 0, beta1]]; (2,0,0): diag(alpha2, beta2, beta2); (2,1,1):
+# [[alpha3, gamma3, gamma3], [gamma3, beta3, delta3], [gamma3, delta3,
+# beta3]]; (2,2,0) as (1,1,0) with alpha4, beta4, gamma4; (3,1,0): [[alpha5,
+# delta5, 0], [delta5, beta5, 0], [0, 0, gamma5]]. In (b) the constants left
+# blank follow from axial symmetry: gamma1 = alpha1 - beta1, gamma3 =
+# 2(alpha3 - beta3)/3, delta3 = (alpha3 - beta3)/3, gamma4 = alpha4 - beta4,
+# gamma5 = (9 beta5 - alpha5)/8, delta5 = 3(alpha5 - beta5)/8. Table III:
+# mass 58.71 amu, a = 3.5239 Aa.
+neighbour,constant,general_dyn_per_cm,axial_dyn_per_cm
+first,alpha1,17178,17720
+first,beta1,-26,-1015
+first,gamma1,19316,
+second,alpha2,880,1148
+second,beta2,-519,-998
+third,alpha3,626,940
+third,beta3,320,182
+third,gamma3,453,
+third,delta3,-173,
+fourth,alpha4,275,459
+fourth,beta4,-160,-153
+fourth,gamma4,424,
+fifth,alpha5,,-363
+fifth,beta5,,100
+fifth,gamma5,,
+fifth,delta5,,

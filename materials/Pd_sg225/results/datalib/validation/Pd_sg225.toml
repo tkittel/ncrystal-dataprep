@@ -1,12 +1,12 @@
 summary = """
-Palladium in its fcc structure (Wyckoff 1963, COD 9008478, a=3.8898Aa), stable from 0 to 1828K. The site is cubic, so displacements are isotropic. The VDOS is the 296K curve of Landolt-Boernstein (1981), calculated from force constants fitted to phonons measured at 296K (Miiller and Brockhouse 1971). Below 11.3meV (11% of the modes) NCrystal extends it as E^2, as the values tabulated with the curve also follow. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the 0.0057(8)Aa^2 recommended by Butt et al. (1988).
+Palladium in its fcc structure (Wyckoff 1963, COD 9008478, a=3.8898Aa), stable from 0 to 1828K. The site is cubic, so displacements are isotropic. The VDOS is the 296K curve of Landolt-Boernstein (1981), from force constants fitted to phonons measured at 296K (Miiller and Brockhouse 1971), extended below 11.3meV as E^2. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the 0.0057(8)Aa^2 of Butt et al. (1988). Its Debye temperature at 0K, 272K, matches the 274.5(2.5)K of Furukawa et al. (1974), and its heat capacity is within 6% of that of Arblaster (2018) less the electronic part.
 
-Total cross sections from 2meV to 0.1eV agree within 3%. From 0.3 to 2.5eV the measurements disagree, from 15% below to 15% above the curve. Scattering lengths are taken as constant and absorption as 1/v, so the resonance near 2.9eV is missing, where measured totals reach 2.8 times the curve.
+Total cross sections from 2meV to 0.1eV agree within 3%. From 0.3 to 2.5eV the measurements disagree, from 15% below to 15% above the curve. The resonance near 2.9eV is missing (constant scattering lengths, 1/v absorption), where measured totals reach 2.8 times the curve.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Pd_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor.
+# Debye-Waller factor, and evaluated heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -31,6 +31,34 @@ exfor = "21143002"
 
 [[plot.data]]
 exfor = "30828003"
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Selected heat capacity of Arblaster 2018 (an evaluation, based mainly on Boerstoel et al., Clusius and Schachinger and Mitacek and Aston), less the electronic part gamma T, with gamma = 9.40(9) mJ/(K^2 mol) and the Debye temperature at 0 K 274.5(2.5) K selected by Furukawa et al. 1974. The Debye temperature at 0 K of Pd_sg225.ncmat is 272 K. Its Cv is 2 to 6% below Cp - gamma T from 5 to 20 K, where gamma T is 79 to 19% of Cp, within 2.3% from 20 to 60 K, and 1.5 to 3.4% above from 60 to 298 K. The electronic heat capacity of palladium is enhanced by spin fluctuations at low temperatures and need not stay gamma T higher up, and Cp - Cv (no data held) also adds to Cp near room temperature, so the excess above 60 K does not show phonons too soft."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2018_pd"
+gamma = [9.310e-03, 9.490e-03]
+gamma_reference = "10.1063/1.3253137"
+gamma_reason = "The electronic heat capacity coefficient selected by Furukawa et al. 1974 (p. 180), with its error."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Selected entropy of Arblaster 2018 (37.638 J/(K mol) at 298.15 K) less gamma T as for the heat capacity. Pd_sg225.ncmat is 4.6% below at 20 K, within 1.7% from 50 to 200 K and 1.9% above at 298 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2018_pd_entropy"
+gamma = [9.310e-03, 9.490e-03]
+gamma_reference = "10.1063/1.3253137"
+gamma_reason = "The electronic heat capacity coefficient selected by Furukawa et al. 1974 (p. 180), with its error."
 
 [[plot]]
 kind = "msd"

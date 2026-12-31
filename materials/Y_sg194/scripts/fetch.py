@@ -25,8 +25,9 @@
 # Fetches the input files: the data file as it was, the CIF files of the
 # structures compared, the total cross sections of EXFOR shown in the
 # README, and the values transcribed from tables of publications (heat
-# capacity of Jennings et al. 1960, electronic heat capacity coefficient and
-# Debye temperature of Tsang et al. 1985). NIST-JANAF has no Y, and the
+# capacity of Jennings et al. 1960 and of Cetas et al. 1969, the evaluation of
+# Arblaster 2013, electronic heat capacity coefficient and Debye temperature
+# of Tsang et al. 1985). NIST-JANAF has no Y, and the
 # Materials Project no phonons of Y. input/materialsproject.md (search
 # across materials) is kept, as is mp-112.cif when no Materials Project API
 # key is set.
@@ -41,6 +42,13 @@ JENNINGS = ( '10.1063/1.1731516', (
 TSANG = ( '10.1103/PhysRevB.31.235', (
     'T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome, Phys.'
     ' Rev. B 31 (1985) 235, erratum Phys. Rev. B 31 (1985) 6095' ) )
+
+ARBLASTER = ( '10.1016/B978-0-444-59536-2.00005-2', (
+    'J. W. Arblaster, Handbook on the Physics and Chemistry of Rare Earths'
+    ' 43 (2013) 321' ) )
+CETAS = ( '10.1103/PhysRev.182.679', (
+    'T. C. Cetas, J. C. Holste and C. A. Swenson, Phys. Rev. 182 (1969)'
+    ' 679' ) )
 
 # Tables of publications, transcribed (all rows, digits as printed).
 
@@ -109,6 +117,106 @@ other,10,235,27
 other,10.2,300+-10,15
 other,,258 (a),28
 other,,245 (b),29
+''' ),
+    'arblaster2013_table20.csv' : ( *ARBLASTER, '''\
+# J. W. Arblaster, "Selected values of the thermodynamic properties of
+# scandium, yttrium, and the lanthanide elements", Handbook on the Physics
+# and Chemistry of Rare Earths 43 (2013) 321, Table 20 (pp. 349-350):
+# selected low temperature values of yttrium, 5 to 298.15 K, Cp, S and
+# -(G-H0)/T in J/(K mol), H-H0 in J/mol. An evaluation, based on the heat
+# capacities of Tsang et al. 1985 and Berezovskii et al. 1989 (8 to 296 K,
+# p. 342), with gamma = 7.851 mJ/(K^2 mol) and the Debye temperature at 0 K
+# 244.1 K (Table 12, p. 342, Tsang et al. revised). Totals: the electronic
+# part is included.
+T_K,Cp,H_H0,S,minus_G_H0_over_T
+5,0.0561,0.119,0.0448,0.0210
+10,0.232,0.752,0.126,0.0508
+15,0.769,3.035,0.304,0.102
+20,1.891,9.418,0.664,0.193
+25,3.502,22.81,1.254,0.342
+30,5.314,44.78,2.051,0.558
+35,7.220,76.11,3.013,0.838
+40,9.098,116.9,4.100,1.177
+45,10.860,166.9,5.275,1.566
+50,12.457,225.3,6.503,1.998
+60,15.131,363.7,9.021,2.959
+70,17.230,526.0,11.517,4.004
+80,18.827,706.7,13.928,5.095
+90,20.035,901.2,16.218,6.205
+100,20.995,1107,18.380,7.315
+110,21.785,1321,20.420,8.415
+120,22.445,1542,22.344,9.496
+130,22.988,1769,24.163,10.555
+140,23.425,2001,25.883,11.589
+150,23.786,2237,27.512,12.597
+160,24.131,2477,29.058,13.578
+170,24.421,2720,30.530,14.532
+180,24.673,2965,31.933,15.460
+190,24.887,3213,33.273,16.362
+200,25.070,3463,34.554,17.240
+210,25.233,3714,35.781,18.094
+220,25.391,3967,36.959,18.925
+230,25.549,4222,38.091,19.734
+240,25.695,4478,39.181,20.522
+250,25.829,4736,40.233,21.289
+260,25.950,4995,41.249,22.037
+270,26.058,5255,42.230,22.767
+280,26.152,5516,43.179,23.479
+290,26.232,5778,44.099,24.175
+298.15,26.287,5992,44.826,24.729
+''' ),
+    'cetas1969_table7.csv' : ( *CETAS, '''\
+# T. C. Cetas, J. C. Holste and C. A. Swenson, "Heat capacities from 1 to
+# 30 K of Zn, Cd, Sn, Bi, and Y", Phys. Rev. 182 (1969) 679, Table VII (p.
+# 684): coefficients of C = a_-2 T^-2 + sum a_n T^n for yttrium, C in mJ/(K
+# mol). The first fit (4 to 10 K) gives Theta0 = 276(3) K, the second forces
+# a3 to the Debye temperature at 0 K from elastic constants, 256 K (footnote
+# d, their Refs. 31 and 32). The row label 10^6 x a6 is as printed (the text
+# says T^7 term). Sample (Table I): 99.5% Y with magnetic impurities.
+coefficient,graphical_2.3_4.2K,first_fit_4_10K,second_fit_4_10K,Montgomery_and_Pells,Morin_and_Maita
+a_-2,7.4+-0.5,7.4+-1,28.5+-3,,
+a1,8.78+-0.02,8.748,8.180,10.1,10
+a3,,0.0925,0.1159 (d),0.072,0.150
+10^4 x a5,,4.917,1.471,,
+10^6 x a6,,,1.686,,
+rms deviation,,0.15%,0.25%,,
+Theta0 (K),,276+-3,256 (d),300+-10,235
+''' ),
+    'cetas1969_table8.csv' : ( *CETAS, '''\
+# T. C. Cetas, J. C. Holste and C. A. Swenson, Phys. Rev. 182 (1969) 679,
+# Table VIII (p. 684): smoothed Cp (mJ/(K mol)) and equivalent Debye
+# temperature (K, from Cp - a1 T) of yttrium for the first (Theta0 = 276 K)
+# and second (Theta0 = 256 K) analysis of Table VII, 1 to 26 K. Cp excludes
+# the anomalous (magnetic impurity) contribution and includes the electronic
+# part. Below 4 K extrapolations omitting the anomaly. Stated accuracy about
+# 0.5% (p. 679).
+T_K,first_Cp,first_Theta,second_Cp,second_Theta
+1.0,8.841,275.5,8.295,255.9
+2.0,18.25,274.1,17.29,255.5
+3.0,28.86,271.7,27.71,254.9
+4.0,41.42,268.6,40.31,254.0
+5.0,56.84,264.7,55.97,252.6
+6.0,76.29,260.3,75.72,250.7
+7.0,101.2,255.5,100.9,248.2
+8.0,133.5,250.3,133.1,245.0
+9.0,175.2,244.9,174.9,241.0
+10.0,229.2,239.4,229.3,236.2
+11.0,297.6,234.3,297.6,231.9
+12.0,383.4,229.4,383.4,227.6
+13.0,489.0,224.9,489.0,223.5
+14.0,616.4,221.0,616.4,219.9
+15.0,766.9,217.7,766.9,216.7
+16.0,941.2,214.8,941.2,214.0
+17.0,1139,212.5,1139,211.8
+18.0,1360,210.7,1360,210.1
+19.0,1602,209.2,1602,208.7
+20.0,1864,208.1,1864,207.7
+21.0,2146,207.3,2146,206.9
+22.0,2445,206.7,2445,206.2
+23.0,2761,206.2,2761,205.8
+24.0,3091,205.8,3091,205.4
+25.0,3433,205.6,3433,205.2
+26.0,3784,205.5,3784,205.1
 ''' ),
 }
 

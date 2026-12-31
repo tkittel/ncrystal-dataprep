@@ -5,5 +5,6 @@ patchid = 50
 changelog = """Pd_sg225.ncmat: header updated (title with the name spelt \
 right, phase range, structure source cited once, compatible COD and \
 Materials Project entries, source of the VDOS curve (Landolt-Boernstein, \
-Miiller and Brockhouse 1971, 296K), missing resonance near 2.9eV). Data \
-lines unchanged."""
+Miiller and Brockhouse 1971, 296K), Debye temperature at 0K and heat \
+capacity against the evaluations of Furukawa et al. 1974 and Arblaster \
+2018, missing resonance near 2.9eV). Data lines unchanged."""

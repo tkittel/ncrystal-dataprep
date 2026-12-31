@@ -1,0 +1,15 @@
+# T. C. Cetas, J. C. Holste and C. A. Swenson, "Heat capacities from 1 to
+# 30 K of Zn, Cd, Sn, Bi, and Y", Phys. Rev. 182 (1969) 679, Table VII (p.
+# 684): coefficients of C = a_-2 T^-2 + sum a_n T^n for yttrium, C in mJ/(K
+# mol). The first fit (4 to 10 K) gives Theta0 = 276(3) K, the second forces
+# a3 to the Debye temperature at 0 K from elastic constants, 256 K (footnote
+# d, their Refs. 31 and 32). The row label 10^6 x a6 is as printed (the text
+# says T^7 term). Sample (Table I): 99.5% Y with magnetic impurities.
+coefficient,graphical_2.3_4.2K,first_fit_4_10K,second_fit_4_10K,Montgomery_and_Pells,Morin_and_Maita
+a_-2,7.4+-0.5,7.4+-1,28.5+-3,,
+a1,8.78+-0.02,8.748,8.180,10.1,10
+a3,,0.0925,0.1159 (d),0.072,0.150
+10^4 x a5,,4.917,1.471,,
+10^6 x a6,,,1.686,,
+rms deviation,,0.15%,0.25%,,
+Theta0 (K),,276+-3,256 (d),300+-10,235

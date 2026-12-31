@@ -1,0 +1,19 @@
+{
+ "id": "arblaster2013_sc",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "Selected values of the thermodynamic properties of scandium, yttrium, and the lanthanide elements",
+  "publication": "Handbook on the Physics and Chemistry of Rare Earths 43 (2013) 321-565",
+  "year": 2013,
+  "doi": "10.1016/B978-0-444-59536-2.00005-2"
+ },
+ "origin": "Selected heat capacity of scandium from 5 to 298.15 K, Table 8 of the publication: an evaluation, from the equations of Swenson 1996 (measurements from 1 to 110 K) combined with the measurements of Gerstein et al. 1971. The electronic part is included.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "cp_J_per_K_mol": [0.0574, 0.148, 0.316, 0.634, 1.161, 1.927, 2.901, 4.028, 5.243, 6.507, 9.031, 11.362, 13.383, 15.085, 16.515, 17.864, 18.914, 19.806, 20.568, 21.226, 21.797, 22.296, 22.735, 23.124, 23.469, 23.776, 24.052, 24.301, 24.527, 24.734, 24.926, 25.106, 25.277, 25.44, 25.568]
+  }
+ ]
+}

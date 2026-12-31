@@ -26,9 +26,13 @@
 # Writes Ni_sg225.ncmat: the header rewritten, the data lines as in the file
 # of NCrystal 4.4.6 (structure of Wyckoff 1963, COD 9008476, and the VDOS
 # digitised from Fig. 4 of Kresch et al. 2007). Also, for comparisons, in
-# output/: the same file with the energies of the VDOS scaled by 1.05.
+# output/: the same file with the energies of the VDOS scaled by 1.05, and a
+# file with the VDOS of the Born-von Karman model of Birgeneau et al. 1964.
 
-from ncdataprep import matutils
+import csv
+import functools
+
+from ncdataprep import bvk, matutils
 
 fn = 'Ni_sg225.ncmat'
 
@@ -37,6 +41,12 @@ fn = 'Ni_sg225.ncmat'
 # al. 1988.
 fn_scaled = 'Ni_sg225_vdos_x1.05.ncmat'
 scale = 1.05
+
+# For comparisons only (output/): the VDOS of the general fourth-neighbour
+# Born-von Karman model (a) of Birgeneau et al. 1964 (Table II, fitted to
+# the phonons measured at 296K), mass of their Table III.
+fn_bvk = 'Ni_sg225_bvk_birgeneau1964.ncmat'
+mass_bvk = 58.71
 
 header = """
 Nickel (Ni, fcc, cubic, SG-225 / Fm-3m)
@@ -61,6 +71,20 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9013024.html
    https://www.materialsproject.org/materials/mp-23
 
+{vdos}
+
+The site is cubic (m-3m), so its displacements are isotropic (no uij).
+
+References:
+ [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+      of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+      396, https://doi.org/10.1107/S0108767387011929
+ [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies
+      of technical solids at low temperatures", NBS Monograph 21 (1960),
+      https://doi.org/10.6028/NBS.MONO.21
+"""
+
+vdos_kresch = """
 The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
 software from Figure 4 of:
 
@@ -82,17 +106,67 @@ to fit the measured displacement, the heat capacity is 3 to 14% above from
 10 to 30K and within 2.3% from 40 to 200K, Bragg cross sections at 293K
 would be 3.2% higher at 1Aa wavelength and 1.1% at 2Aa, and total cross
 sections change by at most 0.3%.
-
-The site is cubic (m-3m), so its displacements are isotropic (no uij).
-
-References:
- [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
-      of temperature factors of cubic elements", Acta Cryst. A44 (1988)
-      396, https://doi.org/10.1107/S0108767387011929
- [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies
-      of technical solids at low temperatures", NBS Monograph 21 (1960),
-      https://doi.org/10.6028/NBS.MONO.21
 """
+
+vdos_bvk = """
+The VDOS curve was calculated for NCrystal from the force constants of
+the general fourth-neighbour Born-von Karman model fitted to the phonon
+dispersion measured by inelastic neutron scattering at 296K, Table II (a)
+of:
+
+   "Normal modes of vibration in nickel"
+   R. J. Birgeneau, J. Cordes, G. Dolling and A. D. B. Woods
+   Phys. Rev. 136 (1964) A1359
+   https://doi.org/10.1103/PhysRev.136.A1359
+
+The model reproduces the 94 measured frequencies of their Table I with an
+rms deviation of 2.5%. Its mean squared displacement at 293K, 0.00474Aa^2,
+agrees with the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]).
+Its Debye temperature at 0K is 449K, against 440K from the measured heat
+capacity [2]. Its harmonic heat capacity agrees with the measured one less
+the electronic part [2] from 15 to 20K, is 4 to 6% above it from 30 to 70K
+(too soft, as the magnetic heat capacity, not removed, adds to the measured
+one), within 2.4% from 100 to 260K and 4.2% below at 300K, where thermal
+expansion also adds to the measured one.
+"""
+
+def birgeneau_shells( model = 'general' ):
+    # Force constant matrices (N/m) of model (a) ('general') or (b)
+    # ('axial') of Birgeneau et al. 1964, from input/birgeneau1964_table2.csv
+    # (dyn/cm, matrices as in its header, blanks of (b) from axial
+    # symmetry).
+    f = matutils.subdir( 'input' ) / 'birgeneau1964_table2.csv'
+    rows = csv.DictReader( r for r in f.read_text().splitlines()
+                           if not r.startswith( '#' ) )
+    c = { r['constant'] : 1e-3 * float( r[f'{model}_dyn_per_cm'] )
+          for r in rows if r[f'{model}_dyn_per_cm'] }
+    if model == 'axial':
+        for n in ( 1, 4 ):
+            c[f'gamma{n}'] = c[f'alpha{n}'] - c[f'beta{n}']
+        c['gamma3'] = 2 * ( c['alpha3'] - c['beta3'] ) / 3
+        c['delta3'] = ( c['alpha3'] - c['beta3'] ) / 3
+        c['gamma5'] = ( 9 * c['beta5'] - c['alpha5'] ) / 8
+        c['delta5'] = 3 * ( c['alpha5'] - c['beta5'] ) / 8
+    out = [ bvk.shell( ( 1, 1, 0 ), xx = c['alpha1'], xy = c['gamma1'],
+                       zz = c['beta1'] ),
+            bvk.shell( ( 2, 0, 0 ), xx = c['alpha2'], yy = c['beta2'] ),
+            bvk.shell( ( 2, 1, 1 ), xx = c['alpha3'], yy = c['beta3'],
+                       xy = c['gamma3'], xz = c['gamma3'],
+                       yz = c['delta3'] ),
+            bvk.shell( ( 2, 2, 0 ), xx = c['alpha4'], xy = c['gamma4'],
+                       zz = c['beta4'] ) ]
+    if 'alpha5' in c:
+        out.append( bvk.shell( ( 3, 1, 0 ), xx = c['alpha5'],
+                               yy = c['beta5'], zz = c['gamma5'],
+                               xy = c['delta5'] ) )
+    return out
+
+@functools.cache
+def birgeneau_model( model = 'general', n = 64 ):
+    # Mesh energies and weights of the model on an n^3 mesh (64 for sums such
+    # as the msd, 192 for the curve of the data file).
+    return bvk.mesh_energies( birgeneau_shells( model ), mass_bvk, 'fcc', n,
+                              n // 8, 4 )
 
 def scaled( src ):
     import NCrystal as NC
@@ -108,8 +182,19 @@ def main():
     # Only the header changes: the data lines stay as in the file of
     # NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
-    matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+    matutils.write_ncmat_text( matutils.with_header( src, header.format(
+        vdos = vdos_kresch.strip( '\n' ) ) ), fn )
     matutils.write_ncmat( scaled( src ), fn_scaled, where = 'output' )
+    import NCrystal as NC
+    E, g = bvk.curve( birgeneau_model( 'general', 192 ) )
+    c = NC.NCMATComposer()
+    h = header.format( vdos = vdos_bvk.strip( '\n' ) )
+    c.add_comments( [ '<<disableautotitle>>', '',
+                      *h.strip( '\n' ).split( '\n' ) ] )
+    c.set_cellsg_cubic( 3.52387, spacegroup = 225 )
+    c.set_atomsites( [ ( 'Ni', 0, 0, 0 ) ] )
+    c.set_dyninfo_vdos( 'Ni', ( E[0], E[-1] ), g )
+    matutils.write_ncmat( c, fn_bvk, where = 'output' )
 
 if __name__ == '__main__':
     main()

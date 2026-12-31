@@ -26,9 +26,10 @@
 # structures compared (with the measured displacements of Saw et al. 1983),
 # the total cross sections of EXFOR shown in the README, and the values
 # transcribed from tables of publications (heat capacity of Gerstein et al.
-# 1971, electronic heat capacity coefficient and Debye temperature of Tsang
-# et al. 1985). NIST-JANAF has no Sc, and the Materials Project no phonons
-# of Sc. input/materialsproject.md (search across materials) is kept, as is
+# 1971, the evaluation of Arblaster 2013, electronic heat capacity
+# coefficient and Debye temperature of Tsang et al. 1985). NIST-JANAF has
+# no Sc, and the Materials Project no phonons of Sc.
+# input/materialsproject.md (search across materials) is kept, as is
 # mp-67.cif when no Materials Project API key is set.
 
 import os
@@ -41,6 +42,10 @@ GERSTEIN = ( '10.1063/1.1674747', (
 TSANG = ( '10.1103/PhysRevB.31.235', (
     'T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome, Phys.'
     ' Rev. B 31 (1985) 235, erratum Phys. Rev. B 31 (1985) 6095' ) )
+
+ARBLASTER = ( '10.1016/B978-0-444-59536-2.00005-2', (
+    'J. W. Arblaster, Handbook on the Physics and Chemistry of Rare Earths'
+    ' 43 (2013) 321' ) )
 
 # Tables of publications, transcribed (all rows, digits as printed).
 
@@ -293,6 +298,54 @@ other,10.72+-0.3,425+-14,1.14-4.2,95,19
 other,10.72+-0.05,359+-9,0.5-4.2,40,20
 other,7.5+-0.8,218+-8,3-6,,21
 other,,349.4 (c),,,22
+''' ),
+    'arblaster2013_table8.csv' : ( *ARBLASTER, '''\
+# J. W. Arblaster, "Selected values of the thermodynamic properties of
+# scandium, yttrium, and the lanthanide elements", Handbook on the Physics
+# and Chemistry of Rare Earths 43 (2013) 321, Table 8 (pp. 336-337):
+# selected low temperature values of scandium, 5 to 298.15 K, Cp, S and
+# -(G-H0)/T in J/(K mol), H-H0 in J/mol. An evaluation, from the equations
+# of Swenson 1996 (measurements 1 to 110 K) combined with Gerstein et al.
+# 1971 (6 to 350 K), with gamma = 10.38 mJ/(K^2 mol) and the Debye
+# temperature at 0 K 352.2 K (Table 1, p. 330). Totals: the electronic part
+# is included. The printed -(G-H0)/T at 260 K (14.980) and 280 K (16.211)
+# are not S - (H-H0)/T (14.987 and 16.220): misprints in that column.
+T_K,Cp,H_H0,S,minus_G_H0_over_T
+5,0.0574,0.137,0.0537,0.0264
+10,0.148,0.628,0.118,0.0555
+15,0.316,1.742,0.206,0.0903
+20,0.634,4.041,0.337,0.135
+25,1.161,8.434,0.530,0.193
+30,1.927,16.06,0.806,0.271
+35,2.901,28.05,1.174,0.373
+40,4.028,45.32,1.634,0.501
+45,5.243,68.48,2.178,0.656
+50,6.507,97.84,2.795,0.839
+60,9.031,175.6,4.206,1.279
+70,11.362,277.8,5.777,1.808
+80,13.383,401.8,7.430,2.407
+90,15.085,544.4,9.107,3.058
+100,16.515,702.6,10.773,3.747
+110,17.864,874.6,12.411,4.460
+120,18.914,1059,14.012,5.190
+130,19.806,1252,15.562,5.928
+140,20.568,1454,17.058,6.670
+150,21.226,1663,18.500,7.411
+160,21.797,1879,19.889,8.148
+170,22.296,2099,21.225,8.878
+180,22.735,2324,22.512,9.600
+190,23.124,2554,23.752,10.312
+200,23.469,2787,24.947,11.014
+210,23.776,3023,26.100,11.705
+220,24.052,3262,27.212,12.385
+230,24.301,3504,28.287,13.053
+240,24.527,3748,29.326,13.710
+250,24.734,3994,30.332,14.355
+260,24.926,4243,31.306,14.980
+270,25.106,4493,32.250,15.610
+280,25.277,4745,33.166,16.211
+290,25.440,4998,34.056,16.820
+298.15,25.568,5206,34.763,17.301
 ''' ),
 }
 

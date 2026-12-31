@@ -1,13 +1,14 @@
 summary = """
 Scandium in its hcp structure, stable from 0 to 1610K, with the cell of Spedding et al. 1956 (COD 9010985, a=3.309Aa, c=5.2733Aa). The neutron single-crystal cell of Saw et al. 1983 and Materials Project mp-67 agree.
 
-The VDOS of Landolt-Boernstein (295K, from the dispersion of Wakabayashi et al. 1971) gives B=0.75Aa^2 at 300K, 10% above the neutron value of Saw et al. 1983 and 2% above the X-ray value recommended by Gopi Krishna and Sirdeshmukh 1998. The site is taken as isotropic (cross sections change by under 0.05%). Above 30K its heat capacity matches the calorimetry of Gerstein et al. 1971 within the uncertainty of the electronic part (gamma of Tsang et al. 1985, enhanced 2.9 times at low temperatures). Below 10K it is too stiff: Debye temperature at 0K 386K against 345.3(1.0)K measured. Total cross sections agree with Wilson 1967 within 2% from 0.02 to 6eV.
+The VDOS of Landolt-Boernstein (295K, from the dispersion of Wakabayashi et al. 1971) gives B=0.75Aa^2 at 300K, 10% above the neutron value of Saw et al. 1983 and 2% above the X-ray value recommended by Gopi Krishna and Sirdeshmukh 1998. The site is taken as isotropic (cross sections change by under 0.05%). Above 30K its heat capacity matches the calorimetry of Gerstein et al. 1971 and the evaluation of Arblaster 2013 within the uncertainty of the electronic part (gamma of Tsang et al. 1985, enhanced 2.9 times at low temperatures). Below 15K it is too stiff: Debye temperature at 0K 386K against 345.3(1.0)K measured, Cv 26% low at 5K. Total cross sections agree with Wilson 1967 within 2% from 0.02 to 6eV.
 """
 summary_ncrystal = "4.4.7"
 
 
 # Validation of Sc_sg194.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors.
+# capacities and Debye-Waller factors, and evaluated heat capacities and
+# entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -37,9 +38,14 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured points of Gerstein et al. 1971 (accuracy 1% at 20 K, 0.2% from 40 to 300 K, the point at 48.8 K, 10% below the other series, left out), less the electronic part. Tsang et al. 1985 found gamma = 10.334(11) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = 2.90 (mostly spin fluctuations). The enhancement need not hold at higher temperatures, so gamma is taken from gamma/2.90 to gamma: at 100 K this changes Cp - gamma T by 4.3%, at 300 K by 9%, more than the differences tested. Sc_sg194.ncmat is 7% above Cp - gamma T from 20 to 30 K, and from 30 to 350 K it lies between the two limits (+1.8 to +4.5% against Cp - gamma T, -2.5 to -3.4% against Cp - gamma T/2.90). Its Debye temperature at 0 K is 386 K, against 345.3(1.0) K of Tsang et al. 1985: below 10 K its Cv is up to 28% too low."
-xmin = 10
+comment = "Measured points of Gerstein et al. 1971 (accuracy 1% at 20 K, 0.2% from 40 to 300 K, the point at 48.8 K, 10% below the other series, left out), less the electronic part. Tsang et al. 1985 found gamma = 10.334(11) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = 2.90 (mostly spin fluctuations). The enhancement need not hold at higher temperatures, so gamma is taken from gamma/2.90 to gamma: at 100 K this changes Cp - gamma T by 4.3%, at 300 K by 9%, more than the differences tested. Sc_sg194.ncmat is 7% above Cp - gamma T from 20 to 30 K, and from 30 to 350 K it lies between the two limits (+1.8 to +4.5% against Cp - gamma T, -2.5 to -3.4% against Cp - gamma T/2.90). Its Debye temperature at 0 K is 386 K, against 345.3(1.0) K of Tsang et al. 1985 (352.2 K selected by Arblaster 2013): below 15 K its Cv is too low, by 26% at 5 K and 15% at 10 K against the selected heat capacity of Arblaster 2013 (an evaluation, from the measurements of Swenson 1996 below 110 K and Gerstein et al.), which agrees with the smoothed values of Gerstein et al. within 0.6% from 15 to 298 K."
+xmin = 5
 xmax = 350
+
+[[plot.data]]
+literature = "arblaster2013_sc"
+gamma = [3.5634e-03, 1.0334e-02]
+gamma_reference = "10.1103/PhysRevB.31.235"
 
 [[plot.data]]
 literature = "gerstein1971_sc"
@@ -50,9 +56,14 @@ gamma_reference = "10.1103/PhysRevB.31.235"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of the smoothed heat capacity of Gerstein et al. 1971 (34.78(20) J/(K mol) at 298.15 K), less the electronic part as for the heat capacity. Sc_sg194.ncmat is 2.9% above S - gamma T and 3.3% below S - gamma T/2.90 at 298 K: the uncertain electronic part leaves the entropy untested there."
+comment = "Entropy of the smoothed heat capacity of Gerstein et al. 1971 (34.78(20) J/(K mol) at 298.15 K), less the electronic part as for the heat capacity. Sc_sg194.ncmat is 2.9% above S - gamma T and 3.3% below S - gamma T/2.90 at 298 K: the uncertain electronic part leaves the entropy untested there. The selected entropy of Arblaster 2013 (34.763 J/(K mol) at 298.15 K) gives the same numbers within 0.2% from 50 K, and shows the curve 19% below S - gamma T at 10 K."
 xmin = 10
 xmax = 350
+
+[[plot.data]]
+literature = "arblaster2013_sc_entropy"
+gamma = [3.5634e-03, 1.0334e-02]
+gamma_reference = "10.1103/PhysRevB.31.235"
 
 [[plot.data]]
 literature = "gerstein1971_sc_entropy"

@@ -1,0 +1,17 @@
+# T. C. Cetas, J. C. Holste and C. A. Swenson, "Heat capacities from 1 to 30
+# K of Zn, Cd, Sn, Bi, and Y", Phys. Rev. 182 (1969) 679, Table III (p.
+# 681), columns Zn: smoothed heat capacity Cp (mJ/(K mol), total, as
+# measured) and the equivalent Debye temperature of Cp - a1 T (K), 1 to
+# 4.2 K (T58 scale). Single crystal, 99.999+%, accuracy about 0.5%. Table
+# II (p. 681): a1 = 643.3(10) microJ/(K^2 mol), Debye temperature at 0 K
+# 325.4(3.5) K (fit from 1 to 4 K).
+T_K,Cp_mJ_per_K_mol,Theta_K
+1.0,0.7004,324.1
+1.5,1.161,322.4
+2.0,1.760,320.2
+2.5,2.559,317.3
+3.0,3.625,313.8
+3.5,5.043,310.3
+3.8,6.102,307.8
+4.0,6.910,306.2
+4.2,7.809,304.4

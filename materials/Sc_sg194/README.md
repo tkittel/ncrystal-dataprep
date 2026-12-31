@@ -17,7 +17,8 @@ Changes of `results/Sc_sg194.ncmat` against Sc_sg194.ncmat of NCrystal
   10.1007/10201666_38).
 - Notes with numbers: msd at 300K against Saw et al. 1983 and Gopi
   Krishna and Sirdeshmukh 1998, heat capacity against Gerstein et al. 1971
-  and the Debye temperature at 0K against Tsang et al. 1985 (386K against
+  (and the evaluation of Arblaster 2013, same numbers) and the Debye
+  temperature at 0K against Tsang et al. 1985 (386K against
   345.3(1.0)K), why the site is isotropic. Lines within 80 characters.
 
 ## Review
@@ -41,7 +42,7 @@ Triage found no physics problem, checked here:
 ## Dynamics: heat capacity
 
 The only curve set is the VDOS of the file (Landolt-Boernstein): no
-candidate is held. Measured heat capacity:
+candidate is held. Measured and evaluated heat capacity:
 
 - Gerstein, Taylor, Schickell and Spedding 1971: 172 points from 4.5 to
   349K (Table II, adiabatic calorimetry, 0.10 at.% impurities with 300 at.
@@ -57,6 +58,16 @@ candidate is held. Measured heat capacity:
   Iron impurities of a few at. ppm change gamma and the Debye temperature
   of Sc (p. 242), so the points of Gerstein et al. below 20K (300 ppm Fe)
   are not used for the limit at 0K.
+- Arblaster 2013, Handbook on the Physics and Chemistry of Rare Earths 43,
+  Table 8 (pp. 336-337): selected Cp, H - H0, S and -(G - H0)/T from 5 to
+  298.15K (5K steps to 50K, then 10K), an evaluation from the equations
+  of Swenson 1996 (measurements 1 to 110K, gamma 10.38 mJ/(K^2 mol),
+  Debye temperature at 0K 352.2K, Table 1, p. 330) combined with Gerstein
+  et al. 1971. It replaces the 300 ppm Fe sample of Gerstein et al. below
+  15K. Against it the smoothed Cp of Gerstein et al. (Table I) is 2.0%
+  lower at 10K and within 0.6% from 15 to 298.15K. Checks: -(G - H0)/T
+  equals S - (H - H0)/T to the last digit except at 260K and 280K
+  (misprints in that column, see below).
 
 The enhancement of gamma is measured below 20K and need not hold at higher
 temperatures. So the electronic part is taken between gamma T and gamma T/
@@ -71,6 +82,17 @@ entropy against Table I:
 | gamma T | -22.9% | -1.4% | +7.4% | +3.2% | +1.8% | +2.4% | +4.5% | +6.3% | +4.3% | +2.5% | +2.9% |
 | gamma T/2.90 (from 20K) | | | -10.3% | -3.2% | -2.5% | -2.6% | -3.4% | | -9.2% | -4.1% | -3.3% |
 
+The same against Arblaster 2013 (Cp and S of Table 8, first range 5 to
+10K, from 20K for gamma T/2.90, entropy at 298.15K):
+
+| electronic part | 5-10K | 10-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| gamma T | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
+| gamma T/2.90 (from 20K) | | | -13.7% | -3.6% | -2.3% | -2.5% | -3.4% | | -9.2% | -4.0% | -3.2% |
+
+Single temperatures (gamma T): 5K -25.9%, 10K -14.9%, 15K -0.3%, 20K
++7.1%, 25K +8.5%, 30K +6.8%. Entropy at 10K -19%, 15K -9.7%.
+
 ![Heat capacity and entropy](results/plots/heatcapacity.svg)
 
 Debye temperatures (K) from Cv:
@@ -81,14 +103,24 @@ Debye temperatures (K) from Cv:
 | Cp - gamma T/2.90 | | 302 | 305 | 304 | 308 | 306 |
 | curve | 386 | 324 | 310 | 309 | 312 | 316 |
 
+Against Arblaster 2013 (Cp - gamma T), with 5 to 15K:
+
+| T [K] | 0 | 5 | 10 | 15 | 20 | 30 | 40 | 60 | 100 |
+|---|---|---|---|---|---|---|---|---|---|
+| Arblaster | 352.2 (selected) | 349 | 352 | 344 | 331 | 317 | 314 | 316 | 325 |
+| curve | 386 | 385 | 371 | 344 | 324 | 310 | 309 | 312 | 316 |
+
 - Below 10K the curve is too stiff: its Debye temperature at 0K (386K,
   from the E^2 law below the first point of the curve at 4.18 meV) is 12%
   above that of Tsang et al., so Cv is 28% too low in the T^3 limit (the
   points from 4 to 10K scatter, mean -23%). The curve lacks modes below
   about 4 meV. The 0.2% of modes below the grid carry 8.6% of the msd at
   293K: with the E^2 law of 345.3K up to the grid, the msd would be 3.4%
-  larger, further from Saw et al.
-- From 10 to 20K it agrees (-1.4%). From 20 to 30K it is 7% above Cp -
+  larger, further from Saw et al. Arblaster 2013 confirms it with smooth
+  values: Cv 26% too low at 5K and 15% at 10K, Debye temperature of the
+  curve 385K and 371K against 349K and 352K.
+- From 10 to 20K it agrees with the points of Gerstein et al. (-1.4%),
+  and with Arblaster from 15K (-0.3% at 15K). From 20 to 30K it is 7% above Cp -
   gamma T, the full electronic part being expected there: a little too
   soft.
 - From 30 to 350K it lies between the two limits of the electronic part
@@ -100,14 +132,24 @@ Debye temperatures (K) from Cv:
 Decision: no candidate to compare with. The curve is kept, and the header
 states the Debye temperature at 0K and the agreement above 30K. The
 earlier review had no heat capacity check (no tables held): these data
-show no fault above 10K beyond the uncertainty of the electronic part.
+show no fault above 15K beyond the uncertainty of the electronic part.
+The evaluation of Arblaster 2013 changes none of the numbers stated in the
+header (it rests on the same measurements above 15K).
+
+Candidate not built: Wakabayashi, Scherm and Smith, Phys. Rev. B 25
+(1982) 5122, Table V, give third-neighbour Born-von Karman force constants
+refitted to the dispersion of Sc of Wakabayashi et al. 1971. A VDOS from them would start with the
+measured sound velocities and could test the excess modes below 4 meV.
+The table is not transcribed yet (and the hcp Born-von Karman model is not
+in `ncdataprep.bvk`, which has fcc and bcc).
 
 ## Sources
 
 COD 9010985, 9008514, 9011704 (CC0), mp-67 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
-Gerstein et al. 1971 (I and II) and Tsang et al. 1985 (VI) transcribed in
-`scripts/fetch.py` (`input/*.csv`), rows checked against the pages.
+Gerstein et al. 1971 (I and II), Tsang et al. 1985 (VI) and Arblaster 2013
+(8) transcribed in `scripts/fetch.py` (`input/*.csv`), rows checked against
+the pages.
 
 ## Validation data (`results/datalib/`)
 
@@ -118,19 +160,25 @@ Gerstein et al. 1971 (I and II) and Tsang et al. 1985 (VI) transcribed in
   1978 (10687003) only above 3 eV, not shown.
 - Debye-Waller factors: Saw et al. 1983, Gopi Krishna and Sirdeshmukh
   1998.
-- Heat capacity: the points of Gerstein et al. 1971 from 10K, entropy
-  from their Table I, both less gamma T with gamma from gamma/2.90 to
-  gamma (Tsang et al. 1985).
+- Heat capacity: the selected values of Arblaster 2013 from 5K and the
+  points of Gerstein et al. 1971 from 10K, entropy of Arblaster from 10K
+  and of Gerstein et al. (Table I), all less gamma T with gamma from
+  gamma/2.90 to gamma (Tsang et al. 1985).
 - Missing: heat capacity of a purer sample above 20K (Tsang et al. stop
   at 20K).
 
 ## Open issues
 
-- The curve is too stiff below 10K (Debye temperature at 0K 386K
-  against 345.3(1.0)K), stated in the header. Question in `open.json`.
+- The curve is too stiff below 15K (Debye temperature at 0K 386K
+  against 345.3(1.0)K, Cv 26% low at 5K against Arblaster 2013), stated
+  in the header. Question in `open.json`.
 
 ## References
 
+- J. W. Arblaster, "Selected values of the thermodynamic properties of
+  scandium, yttrium, and the lanthanide elements", Handbook on the Physics
+  and Chemistry of Rare Earths 43 (2013) 321,
+  https://doi.org/10.1016/B978-0-444-59536-2.00005-2
 - B. C. Gerstein, W. A. Taylor, W. D. Schickell and F. H. Spedding, "Heat
   capacity of scandium from 6 to 350 K", J. Chem. Phys. 54 (1971) 4723,
   https://doi.org/10.1063/1.1674747
@@ -143,3 +191,6 @@ Gerstein et al. 1971 (I and II) and Tsang et al. 1985 (VI) transcribed in
   https://doi.org/10.1103/PhysRevB.27.7013
 - N. Gopi Krishna and D. B. Sirdeshmukh, Acta Cryst. A54 (1998) 513,
   https://doi.org/10.1107/S0108767398004176
+- N. Wakabayashi, R. H. Scherm and H. G. Smith, "Lattice dynamics of Ti,
+  Co, Tc, and other hcp transition metals", Phys. Rev. B 25 (1982) 5122,
+  https://doi.org/10.1103/PhysRevB.25.5122

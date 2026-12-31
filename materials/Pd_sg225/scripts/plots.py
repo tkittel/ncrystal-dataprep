@@ -24,9 +24,12 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curve, the msd against the measured Debye-Waller factor, and total
-# cross sections against EXFOR. Also the files for ncrystal-datalib:
-# validation plots and data from publications.
+# VDOS curve, the msd against the measured Debye-Waller factor, heat capacity
+# and entropy against the evaluation of Arblaster 2018, and total cross
+# sections against EXFOR. Also the files for ncrystal-datalib: validation
+# plots and data from publications.
+
+import csv
 
 import NCrystal as NC
 import numpy as np
@@ -45,6 +48,21 @@ butt = ( 0.45, 0.06 )
 # of the Debye-Waller factor fitted to a measured phonon DOS (M, nu_m in THz,
 # T_m in K, f_-2, f_2).
 sears = ( 106.42, 6.88, 330, 4.526, 0.439 )
+
+# Heat capacity: J. W. Arblaster, Johnson Matthey Technol. Rev. 62 (2018) 48,
+# Table I (input/arblaster2018_table1.csv), selected Cp and S from 5 to
+# 298.15 K, and the electronic heat capacity coefficient gamma (J/(K^2 mol))
+# with its error and the Debye temperature at 0 K (K) with its error selected
+# by G. T. Furukawa, M. L. Reilly and J. S. Gallagher, J. Phys. Chem. Ref.
+# Data 3 (1974) 163, p. 180. Rows are compared in the ranges (K) below, the
+# entropy at the temperatures (K) below.
+furukawa_gamma = ( 9.40e-3, 0.09e-3 )
+furukawa_theta0 = ( 274.5, 2.5 )
+furukawa_doi = '10.1063/1.3253137'
+arblaster_doi = '10.1595/205651318X696648'
+hc_ranges = ( ( 5, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ),
+              ( 100, 200 ), ( 200, 298.15 ) )
+hc_s_at = ( 20, 50, 100, 200, 298.15 )
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
 # those shown on request.
@@ -120,6 +138,90 @@ def plot_msd( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
 
+def arblaster():
+    # T (K), Cp and S (J/(K mol)) of Table I of Arblaster 2018.
+    lines = ( matutils.subdir( 'input' ) / 'arblaster2018_table1.csv'
+              ).read_text().splitlines()
+    rows = list( csv.DictReader( r for r in lines if not r.startswith( '#' ) ) )
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T_K', 'Cp', 'S' ) )
+
+def plot_heat( plt ):
+    # Cv of the curve against Cp - gamma T of Arblaster 2018 (mean per range,
+    # and smallest and largest), entropy against S - gamma T, Debye
+    # temperatures at 0 K and from Cv. Printed as rows of tables in
+    # markdown, and plotted.
+    gamma = furukawa_gamma[0]
+    th0, dth0 = furukawa_theta0
+    T, cp, S = arblaster()
+    E, g = compare.full_vdos( data_file() )
+    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    sf = np.array( [ compare.entropy( E, g, t ) for t in T ] )
+    lat = cp - gamma * T
+    r = cv / lat - 1
+    print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
+           f'Furukawa et al. {th0}({dth0})K' )
+    print( '| | ' + ' | '.join( f'Cv {lo:g}-{hi:g}K' for lo, hi in hc_ranges )
+           + ' | ' + ' | '.join( f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    ms = compare.in_ranges( T, hc_ranges, closed = True )
+    rs = [ sf[t == T][0] / ( S[t == T][0] - gamma * t ) - 1 for t in hc_s_at ]
+    print( '| mean | ' + ' | '.join(
+        f'{100 * r[m].mean():+.1f}%' for m in ms ) + ' | ' + ' | '.join(
+            f'{100 * x:+.1f}%' for x in rs ) + ' |' )
+    print( '| range | ' + ' | '.join(
+        f'{100 * r[m].min():+.1f} to {100 * r[m].max():+.1f}%' for m in ms )
+           + ' |' )
+    rg = [ cv[t == T][0] / ( cp[t == T][0] - gm * t ) - 1
+           for t in ( 10, 20 ) for gm in ( gamma - furukawa_gamma[1],
+                                           gamma + furukawa_gamma[1] ) ]
+    print( 'Cv/(Cp - gamma T) - 1 with gamma -1 and +1 sd at 10, 20K: '
+           + ', '.join( f'{100 * x:+.1f}%' for x in rg ) )
+    de = [ ( sf[t == T][0] - S[t == T][0] + gamma * t ) / ( 3 * compare.R )
+           for t in hc_s_at ]
+    print( 'phonon energies from the entropy at ' + ', '.join(
+        f'{t:g}K {100 * x:+.1f}%' for t, x in zip( hc_s_at, de,
+                                                     strict = True ) ) )
+    print( 'electronic part gamma T / Cp at ' + ', '.join(
+        f'{t:g}K {gamma * t / c:.0%}' for t, c in zip( T, cp, strict = True )
+        if t in ( 5, 10, 20, 50, 100, 298.15 ) ) )
+    for t in ( 5, 10, 15, 20, 30, 50, 100 ):
+        k = t == T
+        th = compare.debye_from_cv( [ t, t ], [ cv[k][0], lat[k][0] ] )
+        print( f'Debye temperature from Cv at {t}K: curve {th[0]:.0f}K, '
+               f'Cp - gamma T {th[1]:.0f}K' )
+    Tc = np.geomspace( 1, 300, 80 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    axs[0].plot( Tc, compare.debye_from_cv(
+        Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = label(),
+                 **compare.style( label() ) )
+    k = T <= 120
+    axs[0].plot( T[k], compare.debye_from_cv( T[k], lat[k] ), 'o',
+                 color = 'k', ms = 3, mfc = 'none', label = compare.measured(
+                     'Arblaster 2018 (evaluation), Cp - gamma T' ) )
+    axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
+                     ms = 4, label = compare.measured(
+                         'Furukawa et al. 1974 (evaluation), at 0 K' ) )
+    axs[0].set_ylim( 240, 300 )
+    axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[1].plot( T, 100 * r, 'o', color = 'k', ms = 3, mfc = 'none' )
+    axs[1].set_ylabel( 'Cv against\nCp - gamma T [%]' )
+    axs[1].set_ylim( -10, 10 )
+    axs[2].plot( T, 100 * ( sf / ( S - gamma * T ) - 1 ), 'o-', color = 'k',
+                 ms = 3, mfc = 'none', lw = 0.5 )
+    axs[2].set_ylabel( 'S against\nS - gamma T [%]' )
+    axs[2].set_ylim( -10, 10 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 1, 320 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_title( 'Arblaster 2018, Table I, less gamma T (gamma = '
+                      f'{1e3 * gamma:.2f} mJ/(K^2 mol), Furukawa et al. 1974)',
+                      loc = 'left', fontsize = 7 )
+    plots.save( fig, 'heatcapacity.svg' )
+
 def plot_xs_exfor( plt ):
     m = NC.load( f'{data_file()};temp=293.15K' )
     xs = lambda E: m.scatter.xsect( ekin = E ) + m.absorption.xsect( # noqa
@@ -152,7 +254,7 @@ def plot_xs_exfor( plt ):
 
 validation = """
 # Validation of Pd_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor.
+# Debye-Waller factor, and evaluated heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -172,6 +274,48 @@ xmax = 10
 """ + ''.join( f'[[plot.data]]\nexfor = "{s}"\n\n' for s in exfor_shown ) + \
     ''.join( f'[[plot.data]]\nexfor = "{s}"\nextra = true\n\n'
              for s in exfor_extra ) + """\
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Selected heat capacity of Arblaster 2018 (an evaluation, based \
+mainly on Boerstoel et al., Clusius and Schachinger and Mitacek and Aston), \
+less the electronic part gamma T, with gamma = 9.40(9) mJ/(K^2 mol) and the \
+Debye temperature at 0 K 274.5(2.5) K selected by Furukawa et al. 1974. The \
+Debye temperature at 0 K of Pd_sg225.ncmat is 272 K. Its Cv is 2 to 6% below \
+Cp - gamma T from 5 to 20 K, where gamma T is 79 to 19% of Cp, within 2.3% \
+from 20 to 60 K, and 1.5 to 3.4% above from 60 to 298 K. The electronic heat \
+capacity of palladium is enhanced by spin fluctuations at low temperatures \
+and need not stay gamma T higher up, and Cp - Cv (no data held) also adds to \
+Cp near room temperature, so the excess above 60 K does not show phonons too \
+soft."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2018_pd"
+gamma = [{g0:.3e}, {g1:.3e}]
+gamma_reference = "{doi}"
+gamma_reason = "The electronic heat capacity coefficient selected by Furukawa \
+et al. 1974 (p. 180), with its error."
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Selected entropy of Arblaster 2018 (37.638 J/(K mol) at 298.15 K) \
+less gamma T as for the heat capacity. Pd_sg225.ncmat is 4.6% below at 20 \
+K, within 1.7% from 50 to 200 K and 1.9% above at 298 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "arblaster2018_pd_entropy"
+gamma = [{g0:.3e}, {g1:.3e}]
+gamma_reference = "{doi}"
+gamma_reason = "The electronic heat capacity coefficient selected by Furukawa \
+et al. 1974 (p. 180), with its error."
+
 [[plot]]
 kind = "msd"
 title = "displacements"
@@ -199,7 +343,25 @@ def ref( authors, title, publication, year, doi = None, url = None ):
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    g, dg = furukawa_gamma
+    compare.export_validation( fn, validation.lstrip( '\n' ).format(
+        g0 = g - dg, g1 = g + dg, doi = furukawa_doi ) )
+    ARB = ref( [ 'J.W.Arblaster' ], 'A re-assessment of the thermodynamic '
+               'properties of palladium: improved values for the enthalpy of '
+               'fusion', 'Johnson Matthey Technology Review 62 (2018) 48-59',
+               2018, arblaster_doi )
+    T, cp, S = arblaster()
+    compare.export_literature(
+        'arblaster2018_pd', ARB, 'Selected heat capacity of palladium from 5 '
+        'to 298.15 K, Table I of the publication: an evaluation based mainly '
+        'on the measurements of Boerstoel et al., Clusius and Schachinger and '
+        'Mitacek and Aston. The electronic part is included.',
+        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp } ] )
+    compare.export_literature(
+        'arblaster2018_pd_entropy', ARB, 'Selected entropy of palladium from '
+        '5 to 298.15 K, Table I of the publication (an evaluation, from the '
+        'selected heat capacity). The electronic part is included.',
+        'entropy', [ { 'temperatures_K' : T, 's_J_per_K_mol' : S } ] )
     compare.export_literature(
         'butt1988_pd', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature'
@@ -227,6 +389,7 @@ def main():
     plot_structures()
     plot_vdos( plt )
     plot_msd( plt )
+    plot_heat( plt )
     plot_xs_exfor( plt )
     datalib()
     summary()

@@ -24,7 +24,8 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # the VDOS curve, msd against measured Debye-Waller factors, heat capacity
-# and entropy against the calorimetry of Gerstein et al. 1971, total cross
+# and entropy against the calorimetry of Gerstein et al. 1971 and the
+# evaluation of Arblaster 2013, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Sc, and
 # the Materials Project no phonons of Sc.
@@ -63,6 +64,10 @@ sears = ( 44.956, 7.22, 347, 3.511, 0.506 )
 # gamma0 T and gamma T where the enhancement fades (temperatures above those
 # of the fit). Rows are compared in the ranges (K) below, the entropy at
 # the temperatures (K) below.
+# J. W. Arblaster, Handbook on the Physics and Chemistry of Rare Earths 43
+# (2013) 321 (input/arblaster2013_table8.csv): selected Cp and S from 5 to
+# 298.15 K (Swenson 1996 with Gerstein et al.), less the same electronic
+# part.
 gerstein_outlier = 48.763
 lambda_total = 1.90
 hc_ranges = ( ( 4, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ),
@@ -70,6 +75,7 @@ hc_ranges = ( ( 4, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ),
 hc_s_at = ( 20, 50, 100, 298.15 )
 gerstein_doi = '10.1063/1.1674747'
 tsang_doi = '10.1103/PhysRevB.31.235'
+arblaster_doi = '10.1016/B978-0-444-59536-2.00005-2'
 exfor_sets = ( ( '10488003', 'Wilson 1967' ),
                ( '22241010', 'Koester et al. 1993' ),
                ( '10687003', 'Liou et al. 1978' ),
@@ -107,6 +113,12 @@ def gerstein_points():
 def gerstein_smoothed():
     # T (K), Cp and S (J/(K mol)) of Table I.
     rows = table( 'gerstein1971_table1.csv' )
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T_K', 'Cp', 'S' ) )
+
+def arblaster():
+    # T (K), Cp and S (J/(K mol)) of Table 8 of Arblaster 2013.
+    rows = table( 'arblaster2013_table8.csv' )
     return tuple( np.array( [ float( r[k] ) for r in rows ] )
                   for k in ( 'T_K', 'Cp', 'S' ) )
 
@@ -235,6 +247,35 @@ def plot_heat( plt ):
         print( f'Debye temperature from Cv at {T[k]:.1f}K: curve '
                f'{th[0]:.0f}K, Cp - gamma T {th[1]:.0f}K, Cp - gamma0 T '
                f'{th[2]:.0f}K' )
+    # The same against Arblaster 2013 (rows from 5 K, ranges with their
+    # lower limit), and Gerstein et al. (smoothed, Table I) against it.
+    Ta, cpa, Sa = arblaster()
+    cva = np.array( [ compare.cv( E, g, t ) for t in Ta ] )
+    resa = {}
+    for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
+        k = Ta >= ( 20 if lbl == 'gamma0 T' else 0 )
+        r = cva[k] / ( cpa[k] - gm * Ta[k] ) - 1
+        rr = [ f'{100 * r[m].mean():+.1f}%' if m.any() else ''
+               for m in compare.in_ranges( Ta[k], hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / ( Sa[Ta == t][0] - gm * t ) - 1
+               for t in hc_s_at ]
+        print( f'| Arblaster, {lbl} | ' + ' | '.join( rr ) + ' | '
+               + ' | '.join( f'{100 * x:+.1f}%' for x in rs ) + ' |' )
+        print( f'Arblaster, {lbl}: Cv/(Cp - electronic)-1 at', ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( Ta[k], r,
+                                                      strict = True ) ) )
+        resa[lbl] = ( Ta[k], r )
+    _, cps, _ = gerstein_smoothed()
+    print( 'Gerstein (Table I)/Arblaster-1 in Cp at', ' '.join(
+        f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%'
+        for t, c in zip( Ts, cps, strict = True ) if t in Ta ) )
+    for t in ( 5, 10, 15, 20, 30, 40, 60, 100 ):
+        k = Ta == t
+        th = compare.debye_from_cv( [ t ] * 3, [
+            cva[k][0], cpa[k][0] - gamma * t, cpa[k][0] - gamma0 * t ] )
+        print( f'Arblaster, Debye temperature from Cv at {t}K: curve '
+               f'{th[0]:.0f}K, Cp - gamma T {th[1]:.0f}K, Cp - gamma0 T '
+               f'{th[2]:.0f}K' )
     # gamma0 T only from 20 K, above the range of the fit of gamma.
     kk = { 'gamma T' : T >= 0, 'gamma0 T' : T >= 20 }
     Tc = np.geomspace( 1, 350, 80 )
@@ -250,6 +291,22 @@ def plot_heat( plt ):
                      mk, color = 'k', ms = 2.5, mfc = 'none',
                      label = compare.measured(
                          f'Gerstein et al. 1971, Cp - {lbl}' ) )
+    for ( lbl, gm ), mk, txt in zip( ( ( 'gamma T', gamma ),
+                                       ( 'gamma0 T', gamma0 ) ), ( '^', 'v' ),
+                                     ( 'gamma T', 'gamma T/(1 + lambda)' ),
+                                     strict = True ):
+        Tr, r = resa[lbl]
+        k = Tr <= 120
+        axs[0].plot( Tr[k], compare.debye_from_cv(
+            Tr[k], cpa[np.isin( Ta, Tr[k] )] - gm * Tr[k] ), mk, color = 'k',
+                     ms = 3, mfc = 'none', label = compare.measured(
+                         f'Arblaster 2013 (evaluation), Cp - {txt}' ) )
+        axs[1].plot( Tr, 100 * r, mk, color = 'k', ms = 3, mfc = 'none',
+                     label = f'Arblaster 2013, electronic part {lbl}' )
+        axs[2].plot( Tr[Tr >= 10], 100 * ( np.array(
+            [ compare.entropy( E, g, x ) for x in Tr[Tr >= 10] ] )
+            / ( Sa[np.isin( Ta, Tr[Tr >= 10] )] - gm * Tr[Tr >= 10] ) - 1 ),
+                     mk + '-', color = 'k', ms = 3, mfc = 'none', lw = 0.5 )
     axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
                      ms = 4, label = compare.measured(
                          'Tsang et al. 1985, at 0 K (fit 1 to 20 K)' ) )
@@ -269,7 +326,7 @@ def plot_heat( plt ):
                                                 for t in Ts[k] ] )
                                     / ( S[k] - gm * Ts[k] ) - 1 ), mk + '-',
                      color = 'k', ms = 2.5, mfc = 'none', lw = 0.5 )
-    axs[2].set_ylabel( 'S against S of\nTable I less electronic [%]' )
+    axs[2].set_ylabel( 'S against S\nless electronic [%]' )
     axs[2].set_ylim( -30, 30 )
     axs[2].set_xscale( 'log' )
     axs[2].set_xlim( 1, 400 )
@@ -345,7 +402,8 @@ def ref( authors, title, publication, year, doi ):
 
 validation = """
 # Validation of Sc_sg194.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors.
+# capacities and Debye-Waller factors, and evaluated heat capacities and
+# entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -392,10 +450,19 @@ by 4.3%, at 300 K by 9%, more than the differences tested. Sc_sg194.ncmat \
 is 7% above Cp - gamma T from 20 to 30 K, and from 30 to 350 K it lies \
 between the two limits (+1.8 to +4.5% against Cp - gamma T, -2.5 to -3.4% \
 against Cp - gamma T/2.90). Its Debye temperature at 0 K is 386 K, against \
-345.3(1.0) K of Tsang et al. 1985: below 10 K its Cv is up to 28% too \
-low."
-xmin = 10
+345.3(1.0) K of Tsang et al. 1985 (352.2 K selected by Arblaster 2013): \
+below 15 K its Cv is too low, by 26% at 5 K and 15% at 10 K against the \
+selected heat capacity of Arblaster 2013 (an evaluation, from the \
+measurements of Swenson 1996 below 110 K and Gerstein et al.), which \
+agrees with the smoothed values of Gerstein et al. within 0.6% from 15 to \
+298 K."
+xmin = 5
 xmax = 350
+
+[[plot.data]]
+literature = "arblaster2013_sc"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
 
 [[plot.data]]
 literature = "gerstein1971_sc"
@@ -410,9 +477,16 @@ comment = "Entropy of the smoothed heat capacity of Gerstein et al. 1971 \
 (34.78(20) J/(K mol) at 298.15 K), less the electronic part as for the \
 heat capacity. Sc_sg194.ncmat is 2.9% above S - gamma T and 3.3% below S - \
 gamma T/2.90 at 298 K: the uncertain electronic part leaves the entropy \
-untested there."
+untested there. The selected entropy of Arblaster 2013 (34.763 J/(K mol) at \
+298.15 K) gives the same numbers within 0.2% from 50 K, and shows the curve \
+19% below S - gamma T at 10 K."
 xmin = 10
 xmax = 350
+
+[[plot.data]]
+literature = "arblaster2013_sc_entropy"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
 
 [[plot.data]]
 literature = "gerstein1971_sc_entropy"
@@ -450,6 +524,24 @@ def datalib():
     gamma = tsang()[0]
     compare.export_validation( fn, validation.format(
         g = gamma, g0 = gamma / ( 1 + lambda_total ), tsang = tsang_doi ) )
+    ARB = ref( [ 'J.W.Arblaster' ], 'Selected values of the thermodynamic '
+               'properties of scandium, yttrium, and the lanthanide elements',
+               'Handbook on the Physics and Chemistry of Rare Earths 43 (2013) '
+               '321-565', 2013, arblaster_doi )
+    Ta, cpa, Sa = arblaster()
+    compare.export_literature(
+        'arblaster2013_sc', ARB, 'Selected heat capacity of scandium from 5 '
+        'to 298.15 K, Table 8 of the publication: an evaluation, from the '
+        'equations of Swenson 1996 (measurements from 1 to 110 K) combined '
+        'with the measurements of Gerstein et al. 1971. The electronic part '
+        'is included.', 'heat_capacity',
+        [ { 'temperatures_K' : Ta, 'cp_J_per_K_mol' : cpa } ] )
+    k = Ta >= 10
+    compare.export_literature(
+        'arblaster2013_sc_entropy', ARB, 'Selected entropy of scandium from '
+        '10 to 298.15 K, Table 8 of the publication (an evaluation, from the '
+        'selected heat capacity). The electronic part is included.',
+        'entropy', [ { 'temperatures_K' : Ta[k], 's_J_per_K_mol' : Sa[k] } ] )
     T, cp = gerstein_points()
     compare.export_literature(
         'gerstein1971_sc', GERSTEIN,

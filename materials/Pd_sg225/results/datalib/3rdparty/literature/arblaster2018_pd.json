@@ -1,0 +1,19 @@
+{
+ "id": "arblaster2018_pd",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "A re-assessment of the thermodynamic properties of palladium: improved values for the enthalpy of fusion",
+  "publication": "Johnson Matthey Technology Review 62 (2018) 48-59",
+  "year": 2018,
+  "doi": "10.1595/205651318X696648"
+ },
+ "origin": "Selected heat capacity of palladium from 5 to 298.15 K, Table I of the publication: an evaluation based mainly on the measurements of Boerstoel et al., Clusius and Schachinger and Mitacek and Aston. The electronic part is included.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "cp_J_per_K_mol": [0.0594, 0.196, 0.49, 0.999, 1.768, 2.794, 3.998, 5.388, 6.809, 8.19, 10.724, 12.921, 14.803, 16.411, 17.784, 18.949, 19.926, 20.746, 21.443, 22.043, 22.561, 23.012, 23.406, 23.752, 24.059, 24.334, 24.582, 24.806, 25.007, 25.189, 25.352, 25.499, 25.629, 25.751, 25.845]
+  }
+ ]
+}

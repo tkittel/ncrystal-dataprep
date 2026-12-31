@@ -1,0 +1,19 @@
+{
+ "id": "arblaster2018_pd_entropy",
+ "reference": {
+  "authors": ["J.W.Arblaster"],
+  "title": "A re-assessment of the thermodynamic properties of palladium: improved values for the enthalpy of fusion",
+  "publication": "Johnson Matthey Technology Review 62 (2018) 48-59",
+  "year": 2018,
+  "doi": "10.1595/205651318X696648"
+ },
+ "origin": "Selected entropy of palladium from 5 to 298.15 K, Table I of the publication (an evaluation, from the selected heat capacity). The electronic part is included.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 298.15],
+   "s_J_per_K_mol": [0.0512, 0.128, 0.256, 0.461, 0.761, 1.172, 1.689, 2.313, 3.03, 3.819, 5.541, 7.364, 9.215, 11.054, 12.856, 14.607, 16.299, 17.927, 19.491, 20.991, 22.431, 23.813, 25.139, 26.414, 27.641, 28.821, 29.959, 31.057, 32.117, 33.141, 34.133, 35.092, 36.022, 36.923, 37.638]
+  }
+ ]
+}

@@ -31,12 +31,15 @@ NCMAT v8
 # Its mean squared displacement at 295K is 0.0112Aa^2 (B=0.88Aa^2), 8% above
 # the value recommended in [1] (B=0.82(2)Aa^2).
 #
-# The curve has somewhat too many low energy phonons: from 15 to 30K its
-# heat capacity is 9 to 14% above that measured in [2] less the electronic
-# part of [3], 3.8% from 30 to 60K and 2.6% from 60 to 100K (still 5.3, 2.1
-# and 1.1% if the enhancement of the electronic part measured at low
-# temperatures were gone), which a harmonic heat capacity can not exceed.
-# Its Debye temperature at 0K is 232K, against 244.4(5)K measured in [3].
+# The curve has too many low energy phonons: its heat capacity is 16 to 20%
+# above the evaluated one of [4] less the electronic part of [3] from 5 to
+# 15K, 9% at 20K and 2.2% on average from 30 to 60K, which a harmonic heat
+# capacity can not exceed. Its Debye temperature at 0K is 232K, against
+# 244.4(5)K measured in [3]. From 60 to 298K it is within -2.5 to +1.7% of
+# [4], whether or not the enhancement of the electronic part measured at low
+# temperatures holds. Against the calorimetry of [2] (a less pure sample,
+# 1.4 to 2.3% below [4] from 40 to 100K) it is 9 to 14% above from 15 to 30K
+# and 3.8% from 30 to 60K.
 #
 # The site (-6m2) allows different displacements in the basal plane and
 # along c. They are taken as isotropic (no uij): [1] recommends values 4%
@@ -54,6 +57,10 @@ NCMAT v8
 #       "Low-temperature heat capacity of electrotransport-purified
 #       scandium, yttrium, gadolinium, and lutetium", Phys. Rev. B 31 (1985)
 #       235, https://doi.org/10.1103/PhysRevB.31.235
+#  [4]: J. W. Arblaster, "Selected values of the thermodynamic properties of
+#       scandium, yttrium, and the lanthanide elements", Handbook on the
+#       Physics and Chemistry of Rare Earths 43 (2013) 321, Table 20,
+#       https://doi.org/10.1016/B978-0-444-59536-2.00005-2
 #
 @CELL
   lengths 3.6474 !! 5.7306

@@ -16,9 +16,10 @@ Changes of `results/Y_sg194.ncmat` against Y_sg194.ncmat of NCrystal
 - VDOS: the Y section of Landolt-Boernstein III/13A (pp. 167-169, DOI
   10.1007/10201666_50).
 - Notes with numbers: msd at 295K against Gopi Krishna and Sirdeshmukh
-  1998, the heat capacity against Jennings et al. 1960 and the Debye
-  temperature at 0K against Tsang et al. 1985 (a known fault: too many low
-  energy phonons), and why the site is isotropic. Lines within 80
+  1998, the heat capacity against the evaluation of Arblaster 2013 and
+  against Jennings et al. 1960, and the Debye temperature at 0K against
+  Tsang et al. 1985 (a known fault: too many low energy phonons), and why
+  the site is isotropic. Lines within 80
   characters.
 
 ## Review
@@ -60,56 +61,102 @@ heat capacity:
   0K 244.4(5)K (the neutron value they list, their ref. 29, is 245K). p.
   242: gamma is enhanced by 1 + lambda = 1.74 (spin fluctuations 0.44,
   phonons 0.30).
+- Arblaster 2013, Table 20 (pp. 349-350): selected Cp, H - H0, S and
+  -(G - H0)/T from 5 to 298.15K, an evaluation based on Tsang et al. 1985
+  and Berezovskii et al. 1989 (8 to 296K), chosen for the very high purity
+  and precision of their samples (p. 342), with gamma = 7.851 mJ/(K^2 mol)
+  and the Debye temperature at 0K 244.1K (Tsang et al. revised, Table 12).
+  Arblaster finds Jennings et al. up to 2% below above 20K and 1% above
+  near room temperature, and Cetas et al. 11% above at first, then 2%
+  below from 20K (pp. 342-343). Checked here: Jennings et al. are 1.4 to
+  2.3% below from 40 to 100K and 0.9% above at 298K, Cetas et al. within
+  1.4% from 5 to 20K and 2.0% below at 25K. Table 20 is consistent: S -
+  (H - H0)/T matches the printed -(G - H0)/T within the rounding of H.
+  The measurements of Berezovskii et al. are not held.
+- Cetas, Holste and Swenson 1969, Tables VII and VIII (p. 684): smoothed
+  Cp from 1 to 26K of a 99.5% sample with magnetic impurities, for two
+  analyses of an impurity anomaly below 10K: the first gives a1 = 8.748
+  mJ/(K^2 mol) and a Debye temperature at 0K of 276(3)K, the second forces
+  the 256K of elastic constants (a1 = 8.180). Below 4K the values are
+  extrapolations. The analyses differ by up to 6.7% below 10K and agree
+  from 10K. Stated accuracy about 0.5%. Here each analysis is taken less
+  its own a1 T, as for the Debye temperatures of Table VIII (which this
+  reproduces).
 
 As for Sc_sg194, the enhancement need not hold above the 20K of the fit,
 so above 20K the electronic part is taken between gamma T and gamma
 T/1.74 (`scripts/plots.py`). At 100K they differ by 1.7% of Cp - gamma T,
 at 300K by 4.2%. Cp - Cv is not taken out (no thermal expansion and bulk
 modulus of Y held): it would lower the measured lattice part, so it only
-adds to an excess of Cv. Cv of the curve against Table I (mean of Cv/(Cp
-- electronic) - 1 per range) and entropy:
+adds to an excess of Cv. Cv of the curve against each set (mean of Cv/(Cp
+- electronic) - 1 over the rows in each range, lower limit included: the
+rows of Arblaster from 5 to 20K are at 5, 10 and 15K) and entropy:
 
-| electronic part | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-340K | S 20K | S 50K | S 100K | S 298K |
-|---|---|---|---|---|---|---|---|---|---|---|
-| gamma T | +14.0% | +9.3% | +3.8% | +2.6% | +1.4% | +0.7% | +9.1% | +4.2% | +3.1% | +1.9% |
-| gamma T/1.74 (from 20K) | | +5.3% | +2.1% | +1.1% | -0.8% | -3.0% | | +1.4% | +1.1% | -0.5% |
+| set, electronic part | 1-5K | 5-10K | 10-15K | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-340K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Arblaster 2013, gamma T | | +16.4% | +19.5% | +17.6% | +6.9% | +2.2% | +0.5% | +0.4% | +1.1% | +15.3% | +3.8% | +1.7% | +1.1% |
+| Arblaster 2013, gamma T/1.74 (from 20K) | | | | | +3.6% | +0.6% | -1.0% | -1.7% | -2.4% | +1.9% | +1.0% | -0.2% | -1.3% |
+| Jennings 1960, gamma T | | | | +14.0% | +9.3% | +3.8% | +2.6% | +1.4% | +0.7% | +9.1% | +4.2% | +3.1% | +1.9% |
+| Jennings 1960, gamma T/1.74 (from 20K) | | | | | +5.3% | +2.1% | +1.1% | -0.8% | -3.0% | -3.0% | +1.4% | +1.1% | -0.5% |
+| Cetas 1969, first analysis, a1 T | +61.6% | +38.6% | +26.0% | +16.8% | +9.2% | | | | | | | | |
+| Cetas 1969, second analysis, a1 T | +32.9% | +26.5% | +22.7% | +15.6% | +8.7% | | | | | | | | |
 
 ![Heat capacity and entropy](results/plots/heatcapacity.svg)
 
 Debye temperatures (K) from Cv:
 
-| T [K] | 0 | 15 | 20 | 30 | 40 | 60 | 100 |
-|---|---|---|---|---|---|---|---|
-| Cp - gamma T (Jennings) | 244.4(5) (Tsang) | 214 | 206 | 205 | 208 | 212 | 217 |
-| Cp - gamma T/1.74 | | | 204 | 203 | 206 | 209 | 209 |
-| curve | 232 | 204 | 200 | 201 | 203 | 206 | 208 |
+| T [K] | 0 | 5 | 10 | 15 | 20 | 30 | 40 | 60 | 100 |
+|---|---|---|---|---|---|---|---|---|---|
+| Cp - gamma T (Arblaster) | 244.4(5) (Tsang) | 244 | 233 | 216 | 206 | 204 | 206 | 207 | 210 |
+| Cp - gamma T/1.74 (Arblaster) | | | | | 204 | 202 | 204 | 204 | 201 |
+| Cp - gamma T (Jennings) | | | | 214 | 206 | 205 | 208 | 212 | 217 |
+| Cp - gamma T/1.74 (Jennings) | | | | | 204 | 203 | 206 | 209 | 209 |
+| curve | 232 | 232 | 220 | 204 | 200 | 201 | 203 | 206 | 208 |
 
-- From 0 to 100K the curve is too soft: its Debye temperature at 0K (232K,
+The first analysis of Cetas et al. gives 276(3)K at 0K and 264.7K at 5K,
+the second 256K and 252.6K (Table VIII), far above Tsang et al. and
+Arblaster: below 10K their lattice part depends on the impurity anomaly
+removed. From 10 to 26K the two agree and lie within 2% of Arblaster.
+
+- From 0 to 30K the curve is too soft: its Debye temperature at 0K (232K,
   from the E^2 law below the first point of the curve) is 5% below that of
   Tsang et al. (Cv 17% too high in the T^3 limit), and its Cv is above Cp
-  less the electronic part by 9 to 14% from 15 to 30K, 3.8% from 30 to 60K
-  and 2.6% from 60 to 100K. Even with the smaller electronic part it is
-  5.3%, 2.1% and 1.1% above, beyond the stated error (0.3% above 20K, 2% at
-  15K). A harmonic Cv can not exceed Cp: the curve has too many phonons at
-  low energy.
-- Above 100K it lies between the two limits of the electronic part, as
-  does the entropy at 298K (+1.9% and -0.5%, S(298.15K) = 44.48(25)
-  J/(K mol)).
+  - gamma T of Arblaster by 16 to 20% at 5 to 15K and 9.3% at 20K (6.9%
+  from 20 to 30K, 3.6% with the smaller electronic part), beyond the
+  uncertainty of the sets, which agree within about 2% there. A harmonic
+  Cv can not exceed Cp: the curve has too many phonons below about 5 meV.
+- From 30 to 60K it is 2.2% above Cp - gamma T of Arblaster (0.6% with
+  gamma T/1.74), 3.8% above Jennings et al. (2.1%): Jennings et al., whose
+  sample held 0.44% Ta, 0.97% oxyfluoride and up to 0.5% other metals, are
+  1.4 to 2.3% below Arblaster from 40 to 100K. The earlier review, which
+  had only Jennings et al., gave the larger excess.
+- From 60 to 298K it lies between the two limits of the electronic part
+  against Arblaster (+0.3 to +1.7% and -0.6 to -2.5%), as does the
+  entropy at 298K (+1.1% and -1.3%, S(298.15K) = 44.826 J/(K mol) of
+  Arblaster, 44.48(25) of Jennings et al.).
 - The msd at 295K, 7.7% above the X-ray value of Gopi Krishna and
   Sirdeshmukh (3.2 standard deviations), points the same way.
 
 Decision: no candidate to compare with, so the curve is kept, with the
-fault stated in the header. The earlier review had no heat capacity check
-(no table held) and kept the curve because the msd rested on one X-ray
-study: the heat capacity confirms that the curve is too soft. A
+fault stated in the header (numbers against Arblaster 2013 and Jennings et
+al. 1960). Arblaster 2013 confirms the fault below 30K, and shows the
+curve right within the uncertainty of the electronic part above 60K. A
 question in `open.json`.
+
+Candidate not yet built: Wakabayashi, Scherm and Smith 1982 refitted the
+dispersion of Y (Sinha et al. 1970, the data behind the curve) with a
+third-neighbour Born-von Karman model, Table V (p. 5129, parameters only,
+dispersion in figures). Its VDOS would start at 0 with the measured
+sound velocities, the part where the curve fails. It needs that table
+transcribed and the definition of its parameters.
 
 ## Sources
 
 COD 9010984, 9008521 (CC0), mp-112 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
-Jennings et al. 1960 (I) and Tsang et al. 1985 (VII) transcribed in
-`scripts/fetch.py` (`input/*.csv`), rows checked against the pages.
+Jennings et al. 1960 (I), Tsang et al. 1985 (VII), Cetas et al. 1969 (VII,
+VIII) and Arblaster 2013 (20) transcribed in `scripts/fetch.py`
+(`input/*.csv`), rows checked against the pages.
 
 ## Validation data (`results/datalib/`)
 
@@ -120,16 +167,23 @@ Jennings et al. 1960 (I) and Tsang et al. 1985 (VII) transcribed in
   Koester et al. 1% above at 1.26 and 5.19 eV. Below the Bragg cut-off
   (2.05 meV) Rustad et al. are 12 to 17% above.
 - Debye-Waller factor: Gopi Krishna and Sirdeshmukh 1998.
-- Heat capacity and entropy: Jennings et al. 1960 from 15K, less gamma T
-  with gamma from gamma/1.74 to gamma (Tsang et al. 1985).
-- Missing: the measured points of Jennings et al. (not printed), a
-  measured phonon spectrum.
+- Heat capacity: Arblaster 2013 (an evaluation) from 5K and Jennings et
+  al. 1960 from 15K, less gamma T with gamma from gamma/1.74 to gamma
+  (Tsang et al. 1985), and Cetas et al. 1969 from 10 to 26K less their own
+  a1 T (8.180 to 8.748 mJ/(K^2 mol)). Entropy: Arblaster 2013 from 10K and
+  Jennings et al. 1960 from 15K.
+- Missing: the measured points of Tsang et al. 1985 above 4K and of
+  Berezovskii et al. 1989 (behind Arblaster 2013, not held), of Jennings
+  et al. (not printed), a measured phonon spectrum.
 
 ## Open issues
 
-- The curve has too many low energy phonons (heat capacity 9 to 14% above
-  the measured one from 15 to 30K, Debye temperature at 0K 232K against
-  244.4(5)K), stated in the header. Question in `open.json`.
+- The curve has too many low energy phonons (heat capacity 16 to 20%
+  above Arblaster 2013 less the electronic part from 5 to 15K, Debye
+  temperature at 0K 232K against 244.4(5)K), stated in the header.
+  Question in `open.json`.
+- Candidates: the third-neighbour Born-von Karman model of Wakabayashi et
+  al. 1982 (Table V, Y column, to be transcribed), or own DFT.
 
 ## References
 
@@ -141,5 +195,15 @@ Jennings et al. 1960 (I) and Tsang et al. 1985 (VII) transcribed in
   yttrium, gadolinium, and lutetium", Phys. Rev. B 31 (1985) 235,
   https://doi.org/10.1103/PhysRevB.31.235, erratum Phys. Rev. B 31 (1985)
   6095, https://doi.org/10.1103/PhysRevB.31.6095
+- J. W. Arblaster, "Selected values of the thermodynamic properties of
+  scandium, yttrium, and the lanthanide elements", Handbook on the Physics
+  and Chemistry of Rare Earths 43 (2013) 321,
+  https://doi.org/10.1016/B978-0-444-59536-2.00005-2
+- T. C. Cetas, J. C. Holste and C. A. Swenson, "Heat capacities from 1 to
+  30 K of Zn, Cd, Sn, Bi, and Y", Phys. Rev. 182 (1969) 679,
+  https://doi.org/10.1103/PhysRev.182.679
+- N. Wakabayashi, R. H. Scherm and H. G. Smith, "Lattice dynamics of Ti,
+  Co, Tc, and other hcp transition metals", Phys. Rev. B 25 (1982) 5122,
+  https://doi.org/10.1103/PhysRevB.25.5122
 - N. Gopi Krishna and D. B. Sirdeshmukh, Acta Cryst. A54 (1998) 513,
   https://doi.org/10.1107/S0108767398004176
