@@ -245,6 +245,22 @@ def janaf( prov, table, note = None ):
               **( { 'note' : note } if note else {} )
              ).write_bytes( download( url ) )
 
+def thermoml( prov, doi, fn, note ):
+    # The ThermoML file (JSON version) of a publication in the ThermoML
+    # archive of NIST TRC, which holds the measured values of articles of
+    # several journals (in cooperation with Elsevier).
+    page = f'https://trc.nist.gov/ThermoML/{doi}.html'
+    url = f'https://trc.nist.gov/ThermoML/{doi}.json'
+    prov.add( fn, origin = 'ThermoML archive of NIST TRC', url = url,
+              terms = 'publication-values', doi = doi,
+              licence_stated_at = 'https://www.nist.gov/open/license',
+              note = ( f'{note} Listed at {page}, which gives the licence'
+                       ' https://www.nist.gov/open/license: works of NIST'
+                       ' employees are not subject to copyright in the US,'
+                       ' and elsewhere NIST grants the right to publish and'
+                       ' distribute them, with acknowledgement of NIST as'
+                       ' the source.' ) ).write_bytes( download( url ) )
+
 def digitised( prov, fn, *, url, origin, doi, image, figure, unit, note,
                **trace ):
     # A curve digitised (digitise.curve with the trace arguments) from the
