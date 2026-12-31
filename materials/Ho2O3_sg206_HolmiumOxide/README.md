@@ -79,6 +79,18 @@ Repository.
   Phys. A 95 (1967) 683, doi:10.1016/0375-9474(67)90861-5) and 12123002
   (R. Schermer, private communication, 1964): total cross sections of Ho
   from Ho2O3 powders, with O subtracted.
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, Nucl. Phys. A 95 (1967) 683,
+  https://doi.org/10.1016/0375-9474(67)90861-5: Table 1 (p. 692), thermal
+  (0.025 eV) total cross section and the absorption and nuclear scattering
+  derived from its energy dependence from 0.001 to 1 eV, per Ho (O
+  subtracted), transcribed into `input/` (`scripts/fetch.py`). Ho: total
+  98(2), absorption 60(2), scattering 10(2) barn. The text (pp. 687-688)
+  takes the paramagnetic scattering as 68 barn towards low energies and
+  splits the thermal absorption into 23(2) barn from positive resonances and
+  37(2) barn from bound states. The scattering includes interference with
+  resonance scattering, so it is not necessarily the potential scattering
+  (p. 691).
 - NIST-JANAF has no table of Ho2O3.
 
 ## Structure
@@ -212,6 +224,24 @@ This is the paramagnetic scattering of Ho3+, which Zimmerman et al.
 include in their analysis and NCrystal does not model. Absorption of Ho
 (64.7 barn at 2200 m/s) is close to 1/v up to 1 eV.
 
+Zimmerman et al. (Table 1) split their thermal total cross section of Ho
+into its parts. At 0.025 eV, per Ho:
+
+| | Zimmerman et al. 1967 | NCrystal (element data) |
+| --- | --- | --- |
+| total | 98(2) | 73.4 (1/v absorption + free scattering) |
+| absorption | 60(2) | 65.1 (64.7 at 2200 m/s, 1/v) |
+| nuclear scattering | 10(2) | 8.32 free, 8.42 bound |
+| paramagnetic (total less the two) | 28(3) | not modelled |
+
+So the excess over NCrystal, 25 barn, is paramagnetic scattering of 28(3)
+barn (68 barn towards long wavelengths, falling at shorter wavelengths
+with the magnetic form factor, pp. 684-686), partly offset by an
+absorption of NCrystal 8.5% (5 barn) above that of Zimmerman et al. They
+note that the 64 barn of absorption and 13 barn of scattering used by
+Bernstein et al. contributed to the lower paramagnetic cross section of
+that study (p. 692). The scattering differs by 1.7 barn, within 1 error.
+
 ![Absorption](results/plots/absorption.svg)
 
 Total cross sections of the old and new file (`xs.svg`) differ only by
@@ -234,9 +264,27 @@ against its measured Cp.
 
 ## Open issues
 
-- Paramagnetic scattering of Ho3+ (about 25 barn per Ho at 25 meV) is not
-  in NCrystal: only noted in the header.
+- Paramagnetic scattering of Ho3+ (28(3) barn per Ho at 0.025 eV according
+  to Zimmerman et al. 1967) is not in NCrystal: only noted in the header.
+  How to word the note, and whether to quote the absorption of Zimmerman et
+  al. (60(2) barn against 64.7 of NCrystal), is a question for the
+  maintainer (`open.json`).
 - uij shapes from phonondb (used, as for the whole series) or the
   measured ones of Maslen et al. 1996 (Bragg cross sections 0.04% apart).
 - Ho msd at 293K is 13% above the X-ray Ueq of Maslen et al., while the
   heat capacity favours the VDOS of the file.
+
+## References
+
+- E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
+  414, https://doi.org/10.1107/S0108768195013371
+- R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
+  https://doi.org/10.1063/1.4825256
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, https://doi.org/10.1021/j100722a010
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+  Nucl. Phys. A 95 (1967) 683,
+  https://doi.org/10.1016/0375-9474(67)90861-5
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021

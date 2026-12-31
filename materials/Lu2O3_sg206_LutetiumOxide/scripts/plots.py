@@ -428,6 +428,125 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
+def zimmerman():
+    # Table 1 of Zimmerman et al. 1967 (input/): total, absorption and
+    # nuclear scattering cross sections of Lu at 0.025 eV (barn per Lu,
+    # O subtracted) with their errors.
+    f = matutils.subdir( 'input' ) / 'zimmerman1967_table1.csv'
+    lines = [ x for x in f.read_text().splitlines() if not x.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    r = next( dict( zip( keys, x.split( ',' ), strict = True ) )
+              for x in lines[1:] if x.startswith( f'{el},' ) )
+    return { k : ( float( r[f'{k}_b'] ), float( r[f'{k}_err'] ) )
+             for k in ( 'total', 'absorption', 'scattering' ) }
+
+def zimmerman_check():
+    # Table 1 of Zimmerman et al. against the element data of NCrystal at
+    # 0.025 eV, and what remains of the total (paramagnetic scattering).
+    z = zimmerman()
+    ad = NC.atomDB( el )
+    e0 = 0.025
+    sa = ad.captureXS() * np.sqrt( 0.0253 / e0 )
+    sb = ad.coherentXS() + ad.incoherentXS()
+    t, a, s = ( z[k][0] for k in ( 'total', 'absorption', 'scattering' ) )
+    dp = np.sqrt( sum( z[k][1]**2 for k in z ) )
+    print( f'Zimmerman et al. 1967, {el} at {e0} eV: total'
+           f' {t:g}({z["total"][1]:g}),'
+           f' absorption {a:g}({z["absorption"][1]:g}) against NCrystal'
+           f' {sa:.1f} ({100 * ( sa / a - 1 ):+.1f}%), scattering'
+           f' {s:g}({z["scattering"][1]:g}) against NCrystal free'
+           f' {ad.freeScatteringXS():.2f}, bound {sb:.2f}; total less'
+           f' absorption and scattering {t - a - s:.0f}({dp:.0f}) barn;'
+           f' total less NCrystal 1/v absorption and free scattering'
+           f' {t - sa - ad.freeScatteringXS():.1f} barn' )
+
+def plot_zimmerman( ax ):
+    # Table 1 of Zimmerman et al. at 0.025 eV, in the plot of plot_absorption.
+    z = zimmerman()
+    for k, mk in ( ( 'total', 's' ), ( 'absorption', 'v' ),
+                   ( 'scattering', '^' ) ):
+        ax.errorbar( [ 0.025 ], [ z[k][0] ], [ z[k][1] ], fmt = mk, ms = 5,
+                     color = 'k', mfc = 'none', capsize = 2, label =
+                     f'Zimmerman et al. 1967, Table 1: {k} (0.025 eV)' )
+
+# The absorption of Lu with the resonance of Lu-176 (E0, Gamma of Zimmerman et
+# al. 1967, input/): single level Breit-Wigner with Gamma_n much below Gamma
+# (0.225 meV reduced width against 63 meV), so sigma_a(E) sqrt(E) follows the
+# Lorentzian L(E) = 1/((E-E0)^2 + Gamma^2/4). With the thermal absorption of
+# NCrystal (sigma_t at E_t = 0.0253 eV) and a share s of it from the
+# resonance: sigma_a(E) = sigma_t sqrt(E_t/E) ((1-s) + s L(E)/L(E_t)). s is
+# fitted to each EXFOR set up to 0.6 eV (the data start at 0.008 and 0.010
+# eV), with the nuclear scattering of Table 1 (8 barn) added.
+ET = 0.0253
+fit_range = ( 0.002, 0.6 )
+
+def lu176():
+    f = matutils.subdir( 'input' ) / 'zimmerman1967_lu176_resonance.csv'
+    r = { x.split( ',' )[0] : float( x.split( ',' )[1] )
+          for x in f.read_text().splitlines()[1:] if not x.startswith( '#' )
+          and not x.startswith( 'parameter' ) }
+    return r['E0'], 1e-3 * r['Gamma']
+
+def resonance_factor( E, s ):
+    # sigma_a(E) / (1/v absorption through sigma_t at E_t).
+    E0, G = lu176()
+    L = lambda e: 1 / ( ( e - E0 )**2 + G**2 / 4 ) # noqa: E731
+    return ( 1 - s ) + s * L( np.asarray( E ) ) / L( ET )
+
+def resonance_total( E, s ):
+    ad = NC.atomDB( el )
+    return ( ad.captureXS() * np.sqrt( ET / np.asarray( E ) )
+             * resonance_factor( E, s ) + zimmerman()['scattering'][0] )
+
+def resonance_fit():
+    # s fitted to each EXFOR set (least squares of data/model - 1), and the
+    # mean of the fits.
+    ss = np.linspace( 0.3, 0.9, 601 )
+    out = {}
+    for sid, _ in exfor_sets:
+        e, xs, _ = compare.exfor( sid )
+        k = ( e >= fit_range[0] ) & ( e <= fit_range[1] )
+        chi = [ np.sum( ( xs[k] / resonance_total( e[k], x ) - 1 )**2 )
+                for x in ss ]
+        out[sid] = float( ss[np.argmin( chi )] )
+    return out, float( np.mean( list( out.values() ) ) )
+
+def resonance_check():
+    # The fits, the shares of the thermal absorption expected from the
+    # element data and from Zimmerman et al., the factor on the 1/v
+    # absorption at some energies, the Westcott factor (Maxwellian density
+    # at 293.6 K), and data against the model.
+    ad = NC.atomDB( el )
+    a5, a6 = NC.atomDB( 'Lu175' ).captureXS(), NC.atomDB( 'Lu176' ).captureXS()
+    th = ( ad.captureXS() - a5 ) / ( a6 - a5 )
+    fits, s = resonance_fit()
+    print( 'Lu-176 resonance: s fitted ' + ', '.join(
+        f'EXFOR {k} {v:.3f}' for k, v in fits.items() ) + f', mean {s:.3f};'
+        f' Lu-176 share of the thermal absorption from the isotope data of'
+        f' NCrystal {th * a6 / ad.captureXS():.3f} (abundance {th:.4f}),'
+        ' without the 11 barn of bound states of Zimmerman et al.'
+        f' {( ad.captureXS() - 11 - ( 1 - th ) * a5 ) / ad.captureXS():.3f}' )
+    print( 'Absorption over 1/v: ' + ', '.join(
+        f'{E:g} eV {resonance_factor( E, s ):.3f}'
+        for E in ( 0.001, 0.005, 0.01, 0.0253, 0.05, 0.1, 0.145, 0.3 ) ) )
+    kT = 8.617333262e-5 * 293.6
+    E = np.linspace( 1e-7, 1.0, 400001 )
+    n = np.sqrt( E ) * np.exp( -E / kT )
+    for x in ( *fits.values(), s ):
+        g = np.trapezoid( resonance_factor( E, x ) * n, E ) / np.trapezoid(
+            n, E )
+        print( f'Westcott factor at 293.6 K, s={x:.3f}: {g:.3f}' )
+    def inv_v( E ):
+        return ad.captureXS() * np.sqrt( ET / E ) + ad.freeScatteringXS()
+    for sid, _ in exfor_sets:
+        e, xs, _ = compare.exfor( sid )
+        o = np.argsort( e )
+        print( f'EXFOR {sid}: ' + ', '.join(
+            f'{E:g} eV {np.interp( np.log( E ), np.log( e[o] ), xs[o] ):.0f}'
+            f' (model {resonance_total( E, s ):.0f}, 1/v {inv_v( E ):.0f})'
+            for E in ( 0.01, 0.015, 0.0253, 0.06, 0.1, 0.144, 0.2, 0.3,
+                       0.5 ) ) )
+
 def plot_absorption( plt ):
     # Measured total cross sections of Lu (EXFOR, from Lu2O3 powders, with
     # the contribution of O subtracted) against the 1/v absorption of NCrystal
@@ -435,7 +554,7 @@ def plot_absorption( plt ):
     ad = NC.atomDB( el )
     E = np.geomspace( 1e-3, 2.0, 400 )
     sa = ad.captureXS() * np.sqrt( 0.0253 / E )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.8 ), layout = 'constrained' )
+    fig, ax = plt.subplots( figsize = ( 6.4, 4.8 ), layout = 'constrained' )
     ax.plot( E, sa + ad.freeScatteringXS(), 'k-', lw = 1, label = (
         'NCrystal: 1/v absorption + free scattering' ) )
     ax.plot( E, sa, 'k:', lw = 1, label = 'NCrystal: 1/v absorption' )
@@ -451,12 +570,17 @@ def plot_absorption( plt ):
                 + ad.freeScatteringXS()
             print( f'EXFOR {s} at {e0}eV: {m:.1f} barn, NCrystal 1/v '
                    f'absorption + free scattering {nc:.1f} barn' )
+    plot_zimmerman( ax )
+    s = resonance_fit()[1]
+    ax.plot( E, resonance_total( E, s ), color = 'C3', lw = 1, label = (
+        f'1/v absorption with the Lu-176 resonance (s={s:.2f}) + 8 barn' ) )
     ax.set_xscale( 'log' )
     ax.set_yscale( 'log' )
     ax.set_xlabel( 'Neutron energy [eV]' )
-    ax.set_ylabel( f'Total cross section [barn/{el}]' )
+    ax.set_ylabel( f'Cross section [barn/{el}]' )
     ax.set_xlim( E[0], E[-1] )
-    ax.legend( frameon = False, fontsize = 7 )
+    fig.legend( *ax.get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 2, frameon = False, fontsize = 6.5 )
     plots.save( fig, 'absorption.svg' )
 
 # Files for ncrystal-datalib (the validation page of the data file).
@@ -730,6 +854,8 @@ def main():
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )
+    zimmerman_check()
+    resonance_check()
     datalib()
     summary()
 

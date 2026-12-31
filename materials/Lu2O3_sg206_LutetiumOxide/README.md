@@ -111,6 +111,15 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
   Young 1968, private communication) and 21322.002 (A. H. Baston, J. C.
   Lisle, G. S. G. Tuckey, J. Nucl. Energy A 13 (1960) 35,
   doi:10.1016/s0368-3265(60)80006-0), not plotted.
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, Nucl. Phys. A 95 (1967) 683: Table 1 (p. 692), thermal
+  (0.025 eV) total cross section of Lu, 82(3) barn, with the absorption
+  74(3) and nuclear scattering 8(2) barn derived from its energy
+  dependence, and the Breit-Wigner parameters of the resonance of Lu-176
+  fitted to it (p. 690): E0 0.145(1) eV, total width 63(2) meV, reduced
+  neutron width 0.225(5) meV. About 11 barn of the thermal absorption come
+  from bound states (p. 691). Transcribed into `input/`
+  (`scripts/fetch.py`).
 - NIST-JANAF has no table of Lu2O3.
 
 ## Structure
@@ -262,6 +271,48 @@ resonance of Lu-176 at 0.14 eV raises them to 355 barn at 0.144 eV (1/v
 absorption: 31 barn), and they fall below the model from 0.3 to 1.3 eV.
 The header says so.
 
+Zimmerman et al. (Table 1) agree with the element data of NCrystal at
+0.025 eV: absorption 74(3) against 74.4 barn (74 at 2200 m/s), nuclear
+scattering 8(2) against 7.15 barn free (7.23 bound), total 82(3) against
+81.6. The Lu ion has no magnetic moment, so there is no paramagnetic part
+(p. 690).
+
+The resonance is quantified with their parameters (`scripts/plots.py`):
+as the neutron width is small against the total width, the absorption
+times the neutron velocity follows a Lorentzian of width 63 meV at 0.145
+eV, so the absorption is that of 1/v times (1-s) + s L(E)/L(0.0253 eV),
+with s the share of the thermal absorption due to the resonance. Fitted to
+the two EXFOR sets up to 0.6 eV (with 8 barn of scattering), s is 0.690 and
+0.682. The isotope data of NCrystal bound it: Lu-176 gives 0.724 of the
+thermal absorption of Lu (abundance 2.59% from the absorption of Lu, Lu-175
+and Lu-176), or 0.575 without the 11 barn from bound states. The factor on
+the 1/v absorption, with s=0.686:
+
+| E [eV] | 0.001 | 0.005 | 0.01 | 0.0253 | 0.05 | 0.1 | 0.145 | 0.3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| absorption / 1/v | 0.798 | 0.824 | 0.861 | 1 | 1.363 | 3.797 | 10.91 | 0.734 |
+
+Data against this model and against NCrystal (1/v absorption and free
+scattering), barn per Lu:
+
+| E [eV] | 21025004 | 30224021 | model | NCrystal |
+| --- | --- | --- | --- | --- |
+| 0.01 | 113 | 115 | 109 | 125 |
+| 0.015 | 96 | 96 | 95 | 103 |
+| 0.0253 | 85 | 82 | 82 | 81 |
+| 0.06 | 87 | 82 | 85 | 55 |
+| 0.1 | 162 | 150 | 149 | 44 |
+| 0.144 | 356 | 340 | 346 | 38 |
+| 0.2 | 85 | 94 | 85 | 33 |
+| 0.3 | 26 | 23 | 24 | 29 |
+
+So even at thermal energies the 1/v law is off: the absorption is 14% below
+it at 0.01 eV, 20% below at 1 meV (cold neutrons) and 36% above at 0.05
+eV. Averaged over a Maxwellian neutron density at 293.6 K, the absorption
+rate is 1.477 times that of 1/v through the 2200 m/s value (Westcott
+factor, 1.475 to 1.480 for the two fits). NCrystal absorption of Lu2O3,
+with 2 Lu per formula unit, is thus right only near 25 meV.
+
 ![Absorption](results/plots/absorption.svg)
 
 ![Cross sections](results/plots/xs.svg)
@@ -286,5 +337,20 @@ candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
 - The X-ray Ueq of Guzik et al. at 298 K are 10 to 24% above the msd of
   the file, with 18% between the two crystals.
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
-  (resonance of Lu-176): only noted in the header. A tabulated absorption
-  would need a change in NCrystal.
+  (resonance of Lu-176, up to 11 times 1/v at 0.145 eV), and the
+  absorption is 14 to 20% below 1/v for cold neutrons (Westcott factor 1.48
+  at 293.6 K): only noted in the header. A tabulated absorption would need
+  a change in NCrystal. How to word the note is a question in `open.json`.
+
+## References
+
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+  Nucl. Phys. A 95 (1967) 683,
+  https://doi.org/10.1016/0375-9474(67)90861-5
+- M. Guzik et al., Cryst. Growth Des. 14 (2014) 3327,
+  https://doi.org/10.1021/cg500225v
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, https://doi.org/10.1021/j100722a010
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021

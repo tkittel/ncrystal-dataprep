@@ -1,0 +1,12 @@
+# R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683, text of p. 690 and
+# Fig. 7: Breit-Wigner parameters of the resonance of Lu-176 fitted to the
+# total cross section of natural Lu (Lu2O3 powder) from 0.001 to 1 eV:
+# resonance energy E0, total width Gamma and reduced neutron width
+# Gamma_n^0. S-wave, interference with potential scattering negligible,
+# nuclear scattering taken constant (8(2) barn, Table 1). Of the thermal
+# absorption of Lu, 74(3) barn, about 11 barn come from bound states (p.
+# 691).
+parameter,value,error,unit
+E0,0.145,0.001,eV
+Gamma,63,2,meV
+Gamma_n^0,0.225,0.005,meV

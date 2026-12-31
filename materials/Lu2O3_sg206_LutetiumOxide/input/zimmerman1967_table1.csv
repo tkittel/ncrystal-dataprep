@@ -1,0 +1,18 @@
+# R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+# Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+# Nucl. Phys. A 95 (1967) 683, Table 1 (p. 692): thermal (0.025 eV) total
+# cross section measured by transmission on high purity oxide powders at
+# room temperature, with the absorption and nuclear scattering derived from
+# its energy dependence (0.001 to 1 eV), in barn per rare earth atom
+# (natural element, O subtracted). The rest of the total, for Ho, Tm, Er and
+# Yb, is paramagnetic scattering. The Er scattering, printed in brackets, is
+# assumed (scattering_assumed 1, p. 689). The partial cross sections have
+# larger errors, and the scattering includes interference with resonance
+# scattering, so it is not necessarily the potential scattering (p. 691).
+element,total_b,total_err,absorption_b,absorption_err,scattering_b,scattering_err,scattering_assumed
+Pr,17.6,0.5,11.5,1.0,3,1,0
+Yb,64,2,37,5,22,5,0
+Lu,82,3,74,3,8,2,0
+Er,192,6,150,8,15,5,1
+Ho,98,2,60,2,10,2,0
+Tm,134,2,106,3,12,2,0

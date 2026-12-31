@@ -27,9 +27,43 @@
 # lattice parameters), the phonons of phonondb and the phonon DOS of the
 # Materials Project, and measured total cross sections of Tm from a Tm2O3
 # sample (EXFOR, oxygen subtracted). NIST-JANAF has no table of Tm2O3, and
-# EXFOR no total cross sections of Tm2O3 itself (see README.md).
+# EXFOR no total cross sections of Tm2O3 itself (see README.md). Also, in
+# TABLES, the thermal cross sections of Zimmerman et al. 1967, transcribed.
 
 from ncdataprep import fetch
+
+ZIMMERMAN = ( '10.1016/0375-9474(67)90861-5',
+              'R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M.'
+              ' Abreu and R. Stasiulevicius, Nucl. Phys. A 95 (1967) 683' )
+
+TABLES = {
+    'zimmerman1967_table1.csv' : ( *ZIMMERMAN, '''\
+# R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+# Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+# Nucl. Phys. A 95 (1967) 683, Table 1 (p. 692): thermal (0.025 eV) total
+# cross section measured by transmission on high purity oxide powders at
+# room temperature, with the absorption and nuclear scattering derived from
+# its energy dependence (0.001 to 1 eV), in barn per rare earth atom
+# (natural element, O subtracted). The rest of the total, for Ho, Tm, Er and
+# Yb, is paramagnetic scattering. The Er scattering, printed in brackets, is
+# assumed (scattering_assumed 1, p. 689). The partial cross sections have
+# larger errors, and the scattering includes interference with resonance
+# scattering, so it is not necessarily the potential scattering (p. 691).
+element,total_b,total_err,absorption_b,absorption_err,scattering_b,scattering_err,scattering_assumed
+Pr,17.6,0.5,11.5,1.0,3,1,0
+Yb,64,2,37,5,22,5,0
+Lu,82,3,74,3,8,2,0
+Er,192,6,150,8,15,5,1
+Ho,98,2,60,2,10,2,0
+Tm,134,2,106,3,12,2,0
+''' ) }
+
+def tables( p ):
+    # Tables of publications, transcribed as printed (see the headers).
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
 
 def main():
     p = fetch.Provenance()
@@ -46,6 +80,7 @@ def main():
                                            'relaxed cell' ) )
     fetch.exfor( p, [ '30224013' ], note = ( 'Zimmerman et al. 1967, Tm2O3 '
                                             'powder, O subtracted' ) )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

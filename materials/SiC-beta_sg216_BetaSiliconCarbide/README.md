@@ -16,6 +16,13 @@
   approximate test) from 54 to 95K. The later phonondb curves are closer
   (8%, and 8 to 23%) and agree with them within 0.6% from 200K: a
   question for the maintainer.
+- Measured phonons (Serrano et al. 2002, inelastic X-ray scattering at
+  300K, Table I): the transverse acoustic phonons of phonondb at X, K and
+  L are 3.9 to 5.8% too low, other modes 1.0% on average. The acoustic peak
+  of the VDOS of the file lies 1.1% below that of phonondb. This confirms
+  that both sets of curves are too soft at low energies, phonondb a little
+  less. Serrano et al. also measured a=4.360(2) Aa, which supports the cell
+  of the new file.
 - Phase range 0 to 1973K kept, now with a source: beta SiC begins to
   transform to alpha SiC only near 2373K (Baumann 1952).
 - No measured total cross sections of SiC were found in EXFOR.
@@ -34,6 +41,7 @@ Aa), within its uncertainty of the modern value. Modern measurements:
 | COD 1011031 (Burdick and Owen 1918) | | 4.358 |
 | Taylor and Jones 1960 (via the Ioffe database) | 297K | 4.3596 |
 | Sultan et al. 2022, Table 2 (new file) | 25C | 4.35962 |
+| Serrano et al. 2002 (text, p. 4361, several Bragg reflections) | room temperature | 4.360(2) |
 | mp-8062 (Materials Project) | | 4.3540 |
 | phonondb mp-8062 (PBEsol) | | 4.3591 |
 
@@ -75,6 +83,14 @@ conservative limit. The old phonondb address no longer resolves.
   international joules (p. 1137), converted with 4.184 J. The polytype is
   not stated. Tables I and II transcribed into `input/`
   (`scripts/fetch.py`).
+- J. Serrano, J. Strempfer, M. Cardona, M. Schwoerer-Bohning, H.
+  Requardt, M. Lorenzen, B. Stojetz, P. Pavone and W. J. Choyke, Appl.
+  Phys. Lett. 80 (2002) 4360, https://doi.org/10.1063/1.1484241: phonon
+  frequencies of a 3C-SiC single crystal at Gamma, X, L and K measured by
+  inelastic X-ray scattering at 300K (Table I, p. 4362, values at K
+  interpolated between q=0.7 and 0.8 [110]), within 2 cm^-1 (text), and the
+  cell a=4.360(2) Aa (p. 4361). Table I transcribed into `input/`
+  (`scripts/fetch.py`). The full branches are only in Figs. 1 and 2.
 - H. N. Baumann Jr., J. Electrochem. Soc. 99 (1952) 109,
   https://doi.org/10.1149/1.2779671: stability of beta SiC (phase
   range).
@@ -182,6 +198,45 @@ on alpha SiC, and show that the excess of Cv over Cp grows to 23% (file)
 and 17% (phonondb) below 70K. They confirm the order of the two sets of
 curves but cannot decide alone, being of another polytype.
 
+### Phonons measured by Serrano et al. 2002
+
+Inelastic X-ray scattering on a 3C-SiC single crystal at 300K (Table I),
+against the phonons of phonondb (phonopy with the Born charges, at Gamma
+along [100], frequencies sorted at each point):
+
+| point | mode | IXS [cm^-1] | phonondb [cm^-1] | phonondb/IXS-1 |
+| --- | --- | --- | --- | --- |
+| Gamma | TO | 793(2) | 786.9 | -0.8% |
+| K | TA1 | 368(1) | 346.5 | -5.8% |
+| K | TA2 | 450(2) | 439.8 | -2.3% |
+| K | LA | 565(2) | 563.0 | -0.4% |
+| K | TO1 | 758(2) | 739.5 | -2.4% |
+| K | LO | 849(3) | 843.4 | -0.7% |
+| X | TA | 373(1) | 357.7 | -4.1% |
+| X | LA | 644(6) | 626.7 | -2.7% |
+| X | TO | 759(2) | 756.2 | -0.4% |
+| L | TA | 265(1) | 254.8 | -3.9% |
+| L | LA | 615(2) | 606.2 | -1.4% |
+| L | TO | 758(2) | 761.1 | +0.4% |
+
+The lowest transverse acoustic phonons are 4.0% low on average (rms 4.2%,
+3.9 to 5.8%), well beyond the errors of 1 cm^-1, the other modes 1.0% (rms
+1.4%). The values at K are interpolated by the authors, the others
+measured. The curves of the file have no force constants, so only their
+VDOS can be compared: the acoustic peak of Si and C together, made by the
+flat transverse acoustic branches near X, K and W, lies at 43.5 meV in
+the file and 44.0 meV in phonondb, while the measured TA phonons at X and
+K are at 46.2 and 45.6 meV. So the file is about 5% too soft there, and
+phonondb about 4%:
+
+![Dispersion](results/plots/dispersion.svg)
+
+This is what the heat capacity shows (Cv above Cp up to about 300K, most
+below 150K): too little energy in the acoustic modes. It does not change
+the order of the candidates. No candidate fits these phonons. Scaling the
+low energy part by hand would be a spliced curve (process step 5, a last
+resort), not done.
+
 No measured Debye-Waller factors of 3C-SiC were found. The curves are
 kept, with a header note that they are too soft at low energies.
 `output/SiC-beta_sg216_BetaSiliconCarbide_phonondb.ncmat` has the
@@ -203,7 +258,9 @@ below Cp and the candidates differ by less than 0.3%) and entropy (to
 phonondb variant as an extra data file, and the summary of
 `results/summary.md`. The points of Kelley 1941 are not shown (alpha SiC
 according to NIST-JANAF), only quoted in the comment of the heat capacity
-plot.
+plot, as are the phonons of Serrano et al. 2002: a dispersion plot needs
+branches of candidates, and the curves of the file have no force constants
+(the dispersion of phonondb is in the README plot above).
 
 ## Open issues
 
@@ -211,15 +268,18 @@ plot.
   are too soft at low energies.
 - Measured heat capacity of beta SiC below 100K (Humphrey et al. 1952,
   54 to 296K, not read: through NIST-JANAF only).
-- Measured Debye-Waller factors, or the measured dispersion (Serrano et
-  al. 2002, inelastic X-ray scattering), would allow a further check of
-  the VDOS curves.
+- The measured phonons of Serrano et al. 2002 (Table I) show the
+  transverse acoustic phonons of phonondb 4% too low, and the acoustic
+  peak of the file 1.1% lower still. No candidate fits them. Measured
+  Debye-Waller factors would allow a further check.
 
 ## References
 
 - N. M. Sultan et al., Materials 15, 6229 (2022),
   https://doi.org/10.3390/ma15186229
 - H. Braekken, Z. Kristallogr. 75, 572 (1930).
+- J. Serrano et al., Appl. Phys. Lett. 80, 4360 (2002),
+  https://doi.org/10.1063/1.1484241
 - K. K. Kelley, J. Am. Chem. Soc. 63, 1137 (1941),
   https://doi.org/10.1021/ja01849a072
 - H. N. Baumann Jr., J. Electrochem. Soc. 99, 109 (1952),

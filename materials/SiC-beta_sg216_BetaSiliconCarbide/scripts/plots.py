@@ -25,7 +25,9 @@
 # VDOS curves (of the file, of phonondb and of the Materials Project), heat
 # capacity and entropy against NIST-JANAF, heat capacity against the
 # calorimetry of Kelley 1941 (SiC of unstated polytype, alpha according to
-# NIST-JANAF), and total cross sections of the old and new file. Also the
+# NIST-JANAF), the dispersion of phonondb against the phonons measured by
+# Serrano et al. 2002 (inelastic X-ray scattering at 300K), and total cross
+# sections of the old and new file. Also the
 # files for ncrystal-datalib: validation plots, the data of NIST-JANAF and
 # the phonondb variant.
 
@@ -34,7 +36,7 @@ import json
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, phonons, plots
 
 fn = 'SiC-beta_sg216_BetaSiliconCarbide.ncmat'
 fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
@@ -164,6 +166,103 @@ def print_kelley():
                                 f' ({100 * ( ck / ca - 1 ):+.1f}% from alpha)'
                                 if ck else '' ) )
 
+# Serrano et al. 2002, Table I (in input/): phonons at high symmetry points
+# (q in units of 2pi/a). At K the measured values are interpolated (footnote
+# d). The branches of phonondb at each point are sorted by energy, which
+# gives the order of the modes of the table (TA, LA, TO, LO).
+CM = 0.12398419843 # meV per cm^-1
+ixs_points = { 'Gamma' : ( 1e-4, 0, 0 ), 'X' : ( 1, 0, 0 ),
+               'L' : ( 0.5, 0.5, 0.5 ), 'K' : ( 0.75, 0.75, 0 ) }
+ixs_modes = dict.fromkeys( ( 'Gamma', 'X', 'L' ),
+                          ( 'TA', 'TA', 'LA', 'TO', 'TO', 'LO' ) )
+ixs_modes['K'] = ( 'TA1', 'TA2', 'LA', 'TO1', 'TO2', 'LO' )
+
+def serrano():
+    # Rows of Table I with an IXS value: (point, mode, IXS, error) in cm^-1.
+    return [ ( r[0], r[1], float( r[2] ), float( r[3] ) )
+             for r in read_table( 'serrano2002_tableI.csv' ) if r[2] ]
+
+def phonondb_phonopy():
+    return phonons.load( matutils.subdir( 'input' )
+                         / 'phonondb_mp-8062_phonopy_params.yaml.xz' )
+
+def phonondb_freqs( ph, q ):
+    # Frequencies (cm^-1, sorted) of phonondb at q (cartesian, units 2pi/a of
+    # its own cell), with the non-analytical correction (Born charges).
+    P = ph.primitive.cell
+    a = np.linalg.norm( P[0] ) * 2**0.5
+    ph.run_qpoints( [ P @ np.asarray( x, dtype = float ) / a for x in q ] )
+    return np.sort( ph.qpoints.frequencies * 33.35641, axis = 1 )
+
+def ixs_check():
+    # phonondb against the IXS frequencies of Serrano et al. at Gamma, X, L
+    # and K: printed as a table in markdown, with the acoustic peak of the
+    # VDOS of the file and of phonondb (total of both elements).
+    ph = phonondb_phonopy()
+    f = dict( zip( ixs_points, phonondb_freqs( ph, ixs_points.values() ),
+                   strict = True ) )
+    print( '| point | mode | IXS [cm^-1] | phonondb [cm^-1] |'
+           ' phonondb/IXS-1 |' )
+    print( '| --- | --- | --- | --- | --- |' )
+    rel = {}
+    for p, m, v, e in serrano():
+        c = f[p][ixs_modes[p].index( m )]
+        rel.setdefault( 'TA' if 'TA' in m else 'other', [] ).append(
+            c / v - 1 )
+        print( f'| {p} | {m} | {v:g}({e:g}) | {c:.1f} |'
+               f' {100 * ( c / v - 1 ):+.1f}% |' )
+    for k, v in rel.items():
+        r = np.array( v )
+        print( f'phonondb/IXS-1, {k} modes: mean {100 * r.mean():+.1f}%, rms'
+               f' {100 * np.sqrt( ( r**2 ).mean() ):.1f}%' )
+    Es = np.linspace( 0.03, 0.055, 251 )
+    for lbl, fl in files()[1:]:
+        tot = sum( np.interp( Es, *compare.full_vdos( fl, el ) )
+                   for el in elements )
+        print( f'{lbl}: acoustic peak of the VDOS (both elements) at'
+               f' {1e3 * Es[np.argmax( tot )]:.1f} meV' )
+    print( 'IXS, lowest TA:', ', '.join(
+        f'{p} {v * CM:.1f} meV' for p, m, v, _ in serrano()
+        if m in ( 'TA', 'TA1' ) ) )
+
+def plot_dispersion( plt ):
+    # Branches of phonondb along Gamma-X, Gamma-K-X, Gamma-L, sorted by
+    # energy, against the IXS points of Serrano et al. (at K interpolated).
+    ph = phonondb_phonopy()
+    paths = ( ( 'Gamma-X', ( 0, 0, 0 ), ( 1, 0, 0 ), { 'X' : 1.0 } ),
+              ( 'Gamma-K-X', ( 0, 0, 0 ), ( 1, 1, 0 ), { 'K' : 0.75,
+                                                         'X' : 1.0 } ),
+              ( 'Gamma-L', ( 0, 0, 0 ), ( 0.5, 0.5, 0.5 ), { 'L' : 1.0 } ) )
+    rows = serrano()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 4.0 ), sharey = True,
+                             layout = 'constrained', width_ratios = (
+                                 1.0, 1.41, 0.87 ) )
+    for ax, ( name, q0, q1, at ) in zip( axs, paths, strict = True ):
+        s = np.linspace( 1e-3, 1, 151 )
+        q = np.array( q0 ) + s[:, None] * ( np.array( q1 ) - np.array( q0 ) )
+        ax.plot( s, phonondb_freqs( ph, q ), color = 'C0', lw = 1,
+                 ls = '--' )
+        for p, x in at.items():
+            v = [ ( r[2], r[3] ) for r in rows if r[0] == p ]
+            y, e = np.array( v ).T
+            ax.errorbar( [ x ] * len( y ), y, e, fmt = 'o', ms = 3,
+                         mfc = 'none', color = 'k', lw = 0.6 )
+        g = [ ( r[2], r[3] ) for r in rows if r[0] == 'Gamma' ]
+        ax.errorbar( [ 0 ] * len( g ), *np.array( g ).T, fmt = 'o', ms = 3,
+                     mfc = 'none', color = 'k', lw = 0.6 )
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, 1 )
+        ax.set_xticks( [ 0, *at.values() ], [ 'Gamma', *at ] )
+    axs[0].set_ylabel( 'Frequency [cm^-1]' )
+    axs[0].set_ylim( 0, 1000 )
+    axs[0].plot( [], [], color = 'C0', lw = 1, ls = '--', label = PDB )
+    axs[0].errorbar( [], [], [], fmt = 'o', ms = 3, mfc = 'none', color = 'k',
+                     label = compare.measured( 'Serrano et al. 2002, IXS at'
+                                               ' 300 K (K interpolated)' ) )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
@@ -222,6 +321,12 @@ def plot_vdos( plt ):
         ax.set_ylim( 0, None )
     axs[1].plot( 1e3 * Em, gm / 1e3, ':', color = 'k', lw = 1,
                  label = f'Materials Project mp-8062 (total, a={am:.3f})' )
+    for i, v in enumerate( r[2] for r in serrano()
+                           if r[1] in ( 'TA', 'TA1' ) ):
+        for ax in axs:
+            ax.axvline( v * CM, color = 'k', lw = 0.6, ls = ':',
+                        label = 'TA at X, K, L, Serrano et al. 2002 (IXS)'
+                        if i == 0 else None )
     for ax in axs:
         ax.legend( frameon = False, fontsize = 8, loc = 'upper left' )
     axs[1].set_xlabel( 'Energy [meV]' )
@@ -338,7 +443,12 @@ def validation():
         ' unstated polytype, taken for alpha SiC by NIST-JANAF) is not shown:'
         f' against it the excess of {fn} is {pct( kr[0] )} from 54 to 70 K'
         f' and {pct( kr[1] )} from 70 to 100 K, that of phonondb'
-        f' {pct( kp[0] )} and {pct( kp[1] )}.' )
+        f' {pct( kp[0] )} and {pct( kp[1] )}. The phonons measured by'
+        ' inelastic X-ray scattering at 300 K (Serrano et al. 2002) confirm'
+        ' it: the transverse acoustic phonons of phonondb at X, K and L are'
+        ' 3.9 to 5.8% below them (other modes 1.0% below on average), and'
+        f' the acoustic peak of the spectra of {fn} lies 1.1% below that of'
+        ' phonondb.' )
     s_comment = (
         'NIST-JANAF table C-101 (calorimetry from 54 to 296 K, enthalpy'
         ' measurements above). The entropy implies phonon energies'
@@ -388,8 +498,11 @@ kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
 no_data_reason = {q( 'No measured phonon spectrum of 3C-SiC was found: its'
-                     ' phonon dispersion was measured by inelastic X-ray'
-                     ' scattering (Serrano et al. 2002).' )}
+                     ' phonon frequencies at the high symmetry points were'
+                     ' measured by inelastic X-ray scattering (Serrano et al.'
+                     ' 2002, compared in the comment of the heat capacity'
+                     ' plot). A dispersion plot needs force constants, which'
+                     f' {fn} lacks.' )}
 '''
 
 def datalib():
@@ -450,6 +563,8 @@ def main():
     entropy_check()
     plot_kelley( plt )
     print_kelley()
+    ixs_check()
+    plot_dispersion( plt )
     plot_xs( plt )
     datalib()
     summary()

@@ -360,6 +360,47 @@ def plot_xs( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
 
+def zimmerman():
+    # Table 1 of Zimmerman et al. 1967 (input/): total, absorption and
+    # nuclear scattering cross sections of Tm at 0.025 eV (barn per Tm,
+    # O subtracted) with their errors.
+    f = matutils.subdir( 'input' ) / 'zimmerman1967_table1.csv'
+    lines = [ x for x in f.read_text().splitlines() if not x.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    r = next( dict( zip( keys, x.split( ',' ), strict = True ) )
+              for x in lines[1:] if x.startswith( f'{el},' ) )
+    return { k : ( float( r[f'{k}_b'] ), float( r[f'{k}_err'] ) )
+             for k in ( 'total', 'absorption', 'scattering' ) }
+
+def zimmerman_check():
+    # Table 1 of Zimmerman et al. against the element data of NCrystal at
+    # 0.025 eV, and what remains of the total (paramagnetic scattering).
+    z = zimmerman()
+    ad = NC.atomDB( el )
+    e0 = 0.025
+    sa = ad.captureXS() * np.sqrt( 0.0253 / e0 )
+    sb = ad.coherentXS() + ad.incoherentXS()
+    t, a, s = ( z[k][0] for k in ( 'total', 'absorption', 'scattering' ) )
+    dp = np.sqrt( sum( z[k][1]**2 for k in z ) )
+    print( f'Zimmerman et al. 1967, {el} at {e0} eV: total'
+           f' {t:g}({z["total"][1]:g}),'
+           f' absorption {a:g}({z["absorption"][1]:g}) against NCrystal'
+           f' {sa:.1f} ({100 * ( sa / a - 1 ):+.1f}%), scattering'
+           f' {s:g}({z["scattering"][1]:g}) against NCrystal free'
+           f' {ad.freeScatteringXS():.2f}, bound {sb:.2f}; total less'
+           f' absorption and scattering {t - a - s:.0f}({dp:.0f}) barn;'
+           f' total less NCrystal 1/v absorption and free scattering'
+           f' {t - sa - ad.freeScatteringXS():.1f} barn' )
+
+def plot_zimmerman( ax ):
+    # Table 1 of Zimmerman et al. at 0.025 eV, in the plot of plot_absorption.
+    z = zimmerman()
+    for k, mk in ( ( 'total', 's' ), ( 'absorption', 'v' ),
+                   ( 'scattering', '^' ) ):
+        ax.errorbar( [ 0.025 ], [ z[k][0] ], [ z[k][1] ], fmt = mk, ms = 5,
+                     color = 'k', mfc = 'none', capsize = 2, label =
+                     f'Zimmerman et al. 1967, Table 1: {k} (0.025 eV)' )
+
 def plot_absorption( plt ):
     # Measured total cross sections of Tm (EXFOR, from Tm2O3 powders, with
     # the contribution of O subtracted) against the 1/v absorption of NCrystal
@@ -367,7 +408,7 @@ def plot_absorption( plt ):
     ad = NC.atomDB( el )
     E = np.geomspace( 1e-3, 2.0, 400 )
     sa = ad.captureXS() * np.sqrt( 0.0253 / E )
-    fig, ax = plt.subplots( figsize = ( 6.4, 3.8 ), layout = 'constrained' )
+    fig, ax = plt.subplots( figsize = ( 6.4, 4.8 ), layout = 'constrained' )
     ax.plot( E, sa + ad.freeScatteringXS(), 'k-', lw = 1, label = (
         'NCrystal: 1/v absorption + free scattering' ) )
     ax.plot( E, sa, 'k:', lw = 1, label = 'NCrystal: 1/v absorption' )
@@ -383,12 +424,14 @@ def plot_absorption( plt ):
                 + ad.freeScatteringXS()
             print( f'EXFOR {s} at {e0}eV: {m:.1f} barn, NCrystal 1/v '
                    f'absorption + free scattering {nc:.1f} barn' )
+    plot_zimmerman( ax )
     ax.set_xscale( 'log' )
     ax.set_yscale( 'log' )
     ax.set_xlabel( 'Neutron energy [eV]' )
-    ax.set_ylabel( f'Total cross section [barn/{el}]' )
+    ax.set_ylabel( f'Cross section [barn/{el}]' )
     ax.set_xlim( E[0], E[-1] )
-    ax.legend( frameon = False, fontsize = 7 )
+    fig.legend( *ax.get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 2, frameon = False, fontsize = 6.5 )
     plots.save( fig, 'absorption.svg' )
 
 # Files for ncrystal-datalib (the validation page of the data file).
@@ -603,6 +646,7 @@ def main():
     plot_thermo( plt )
     plot_xs( plt )
     plot_absorption( plt )
+    zimmerman_check()
     datalib()
     summary()
 

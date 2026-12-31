@@ -24,8 +24,9 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the phonons of phonondb and of the Materials Project,
 # the heat capacity from the NIST-JANAF tables (beta and alpha SiC), and the
-# heat capacity of Kelley 1941 transcribed from its tables. EXFOR has no
-# thermal cross sections of SiC (see README.md).
+# heat capacity of Kelley 1941 and the phonon frequencies of Serrano et al.
+# 2002 transcribed from their tables. EXFOR has no thermal cross sections of
+# SiC (see README.md).
 
 from ncdataprep import fetch
 
@@ -33,7 +34,41 @@ from ncdataprep import fetch
 
 KELLEY = ( '10.1021/ja01849a072', (
     'K. K. Kelley, J. Am. Chem. Soc. 63 (1941) 1137' ) )
+SERRANO = ( '10.1063/1.1484241', (
+    'J. Serrano et al., Appl. Phys. Lett. 80 (2002) 4360' ) )
 TABLES = {
+    'serrano2002_tableI.csv' : ( *SERRANO, '''\
+# J. Serrano, J. Strempfer, M. Cardona, M. Schwoerer-Bohning, H. Requardt,
+# M. Lorenzen, B. Stojetz, P. Pavone and W. J. Choyke, "Determination of the
+# phonon dispersion of zinc blende (3C) silicon carbide by inelastic x-ray
+# scattering", Appl. Phys. Lett. 80 (2002) 4360, Table I (p. 4362):
+# frequencies (cm^-1) of phonons of 3C-SiC at high symmetry points, measured
+# by inelastic X-ray scattering at 300K on a single crystal (IXS, with its
+# error IXS_sd), from other experiments (footnote c: Raman at 300K, e:
+# photoluminescence at 2K, f: Raman of 6H-SiC at 300K) and calculated (DFPT,
+# LDA, 0K). The notes are the footnotes of the table. Footnote d: values at
+# K interpolated from those at q=0.7 [110] and -0.8 [110]. Nonequivalent
+# transverse phonons at K ordered by frequency. Text (p. 4361): frequencies
+# determined within 2 cm^-1, cell measured from several Bragg reflections
+# a=4.360(2) Aa.
+point,mode,IXS,IXS_sd,IXS_note,other,other_sd,other_note,theory,theory_note
+Gamma,TO,793,2,,796,1,c,793.1,
+Gamma,LO,,,,971,1,c,974.8,
+K,TA1,368,1,d,,,,355.7,d
+K,TA2,450,2,d,,,,445.3,d
+K,LA,565,2,d,,,,569.3,d
+K,TO1,758,2,d,,,,758.4,d
+K,TO2,,,,,,,762.1,d
+K,LO,849,3,d,,,,862.0,d
+X,TA,373,1,,372.6,,e,370.2,
+X,LA,644,6,,639.6,,e,635.1,
+X,TO,759,2,,763.0,,e,763.8,
+X,LO,,,,829.9,,e,834.4,
+L,TA,265,1,,265,1,f,263.6,
+L,LA,615,2,,,,,615.9,
+L,TO,758,2,,766,1,f,767.1,
+L,LO,,,,,,,845.6,
+''' ),
     'kelley1941_sic.csv' : ( *KELLEY, '''\
 # Kelley, J. Am. Chem. Soc. 63 (1941) 1137, Table I (p. 1138), the SiC part:
 # heat capacity Cp of crystalline SiC in defined calories (4.1833

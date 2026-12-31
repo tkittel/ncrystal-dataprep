@@ -68,6 +68,18 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
 - EXFOR 30224013 (R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683,
   https://doi.org/10.1016/0375-9474(67)90861-5): total cross section of Tm
   from Tm2O3 powder, with O subtracted.
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, Nucl. Phys. A 95 (1967) 683: Table 1 (p. 692), thermal
+  (0.025 eV) total cross section and the absorption and nuclear scattering
+  derived from its energy dependence from 0.001 to 1 eV, per Tm (O
+  subtracted), transcribed into `input/` (`scripts/fetch.py`). Tm: total
+  134(2), absorption 106(3), scattering 12(2) barn. The text (pp. 685-686)
+  takes the paramagnetic scattering as 35 barn towards long wavelengths,
+  the deviation of the absorption from 1/v as due almost entirely to the
+  resonance at 3.92 eV, and splits the thermal absorption into 73(10) barn
+  from positive resonances and 33(10) barn from bound states. The
+  scattering includes interference with resonance scattering, so it is not
+  necessarily the potential scattering (p. 691).
 - NIST-JANAF has no table of Tm2O3.
 
 ## Structure
@@ -196,6 +208,23 @@ against 106 barn) and 15 barn up to 0.45 eV, the paramagnetic scattering
 of Tm3+ (included in the analysis of Zimmerman et al., not modelled by
 NCrystal). The header says so.
 
+Zimmerman et al. (Table 1) split their thermal total cross section of Tm
+into its parts. At 0.025 eV, per Tm:
+
+| | Zimmerman et al. 1967 | NCrystal (element data) |
+| --- | --- | --- |
+| total | 134(2) | 106.9 (1/v absorption + free scattering) |
+| absorption | 106(3) | 100.6 (100 at 2200 m/s, 1/v) |
+| nuclear scattering | 12(2) | 6.31 free, 6.38 bound |
+| paramagnetic (total less the two) | 16(4) | not modelled |
+
+So the excess over NCrystal, 27 barn, has three parts: paramagnetic
+scattering of 16(4) barn (35 barn towards long wavelengths, falling at
+shorter wavelengths with the magnetic form factor, pp. 684-686), an
+absorption 5.4 barn (5.1%) above that of NCrystal, and a nuclear
+scattering 5.7 barn above it (which may include interference with
+resonance scattering, p. 691).
+
 ![Absorption](results/plots/absorption.svg)
 
 ![Cross sections](results/plots/xs.svg)
@@ -215,5 +244,20 @@ those of Lu2O3 against its measured Cp.
 
 - DFT positions instead of the refined ones of COD 1520870: decision for
   the maintainer.
-- Paramagnetic scattering of Tm3+ is not in NCrystal: only noted in the
-  header.
+- Paramagnetic scattering of Tm3+ (16(4) barn per Tm at 0.025 eV
+  according to Zimmerman et al. 1967) is not in NCrystal: only noted in the
+  header. How to word the note is a question for the maintainer
+  (`open.json`).
+
+## References
+
+- R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+  Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+  Nucl. Phys. A 95 (1967) 683,
+  https://doi.org/10.1016/0375-9474(67)90861-5
+- B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh, J. Phys.
+  Chem. 73 (1969) 333, https://doi.org/10.1021/j100722a010
+- R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43 (2014) 013101,
+  https://doi.org/10.1063/1.4825256
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021

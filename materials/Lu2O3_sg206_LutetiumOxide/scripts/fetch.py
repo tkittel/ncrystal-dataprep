@@ -28,7 +28,8 @@
 # README.md). Also measured total cross sections of Lu from Lu2O3 samples
 # (EXFOR, oxygen subtracted). NIST-JANAF has no table of Lu2O3, and EXFOR no
 # total cross sections of Lu2O3 itself (see README.md). And, in TABLES,
-# the single crystal refinements of Guzik et al. 2014, transcribed.
+# the single crystal refinements of Guzik et al. 2014, and the thermal cross
+# sections and the Lu-176 resonance of Zimmerman et al. 1967, transcribed.
 
 from ncdataprep import fetch
 
@@ -36,7 +37,45 @@ GUZIK = ( '10.1021/cg500225v',
           'M. Guzik, J. Pejchal, A. Yoshikawa, A. Ito, T. Goto, M. Siczek, T.'
           ' Lis and G. Boulon, Cryst. Growth Des. 14 (2014) 3327' )
 
+ZIMMERMAN = ( '10.1016/0375-9474(67)90861-5',
+              'R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M.'
+              ' Abreu and R. Stasiulevicius, Nucl. Phys. A 95 (1967) 683' )
+
 TABLES = {
+    'zimmerman1967_table1.csv' : ( *ZIMMERMAN, '''\
+# R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
+# Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
+# Nucl. Phys. A 95 (1967) 683, Table 1 (p. 692): thermal (0.025 eV) total
+# cross section measured by transmission on high purity oxide powders at
+# room temperature, with the absorption and nuclear scattering derived from
+# its energy dependence (0.001 to 1 eV), in barn per rare earth atom
+# (natural element, O subtracted). The rest of the total, for Ho, Tm, Er and
+# Yb, is paramagnetic scattering. The Er scattering, printed in brackets, is
+# assumed (scattering_assumed 1, p. 689). The partial cross sections have
+# larger errors, and the scattering includes interference with resonance
+# scattering, so it is not necessarily the potential scattering (p. 691).
+element,total_b,total_err,absorption_b,absorption_err,scattering_b,scattering_err,scattering_assumed
+Pr,17.6,0.5,11.5,1.0,3,1,0
+Yb,64,2,37,5,22,5,0
+Lu,82,3,74,3,8,2,0
+Er,192,6,150,8,15,5,1
+Ho,98,2,60,2,10,2,0
+Tm,134,2,106,3,12,2,0
+''' ),
+    'zimmerman1967_lu176_resonance.csv' : ( *ZIMMERMAN, '''\
+# R. L. Zimmerman et al., Nucl. Phys. A 95 (1967) 683, text of p. 690 and
+# Fig. 7: Breit-Wigner parameters of the resonance of Lu-176 fitted to the
+# total cross section of natural Lu (Lu2O3 powder) from 0.001 to 1 eV:
+# resonance energy E0, total width Gamma and reduced neutron width
+# Gamma_n^0. S-wave, interference with potential scattering negligible,
+# nuclear scattering taken constant (8(2) barn, Table 1). Of the thermal
+# absorption of Lu, 74(3) barn, about 11 barn come from bound states (p.
+# 691).
+parameter,value,error,unit
+E0,0.145,0.001,eV
+Gamma,63,2,meV
+Gamma_n^0,0.225,0.005,meV
+''' ),
     'guzik2014_table2.csv' : ( *GUZIK, '''\
 # M. Guzik et al., Cryst. Growth Des. 14 (2014) 3327, Table 2 (p. 3332):
 # atomic parameters of two Lu2O3 single crystals, single crystal X-ray at

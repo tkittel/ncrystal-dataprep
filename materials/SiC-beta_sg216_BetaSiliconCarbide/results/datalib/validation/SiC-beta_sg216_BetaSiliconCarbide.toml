@@ -1,7 +1,7 @@
 summary = """
-Beta silicon carbide (3C-SiC, zincblende structure), from 0 to 1973K (transformation to alpha SiC begins near 2373K), with the lattice parameter measured at 25C by Sultan et al. (2022), a=4.3596Aa, which agrees with Taylor and Jones (1960). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
+Beta silicon carbide (3C-SiC, zincblende structure), from 0 to 1973K (transformation to alpha SiC begins near 2373K), with the lattice parameter measured at 25C by Sultan et al. (2022), a=4.3596Aa, which agrees with Taylor and Jones (1960) and Serrano et al. (2002). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
 
-Against NIST-JANAF, the harmonic heat capacity is 11.3% above Cp at 100K, 2.7% at 200K and 0.4% at 298.15K: as Cv cannot exceed Cp, the curves have too much weight at low energies. Against the calorimetry of Kelley (1941, on alpha SiC) the excess grows to 23% from 54 to 70K. The later phonondb calculation is closer (8.0% at 100K, 17% from 54 to 70K) and within 0.6% from 200K, with mean squared displacements 2 to 4% smaller. No measured total cross sections, displacements or phonon spectra of 3C-SiC were found.
+Against NIST-JANAF, the harmonic heat capacity is 11.3% above Cp at 100K and 2.7% at 200K: as Cv cannot exceed Cp, the curves have too much weight at low energies. Against Kelley (1941, alpha SiC) the excess grows to 23% from 54 to 70K. The later phonondb calculation is closer (8.0% at 100K, 17% from 54 to 70K), with mean squared displacements 2 to 4% smaller. The transverse acoustic phonons measured by inelastic X-ray scattering (Serrano et al. 2002) lie 4 to 6% above those of phonondb. No measured total cross sections or displacements of 3C-SiC were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -18,7 +18,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table C-101 (an evaluation, with Cp from calorimetry from 54 to 296 K and from enthalpy measurements above 389 K). The harmonic Cv of SiC-beta_sg216_BetaSiliconCarbide.ncmat is 11.3% above Cp at 100 K, 2.7% at 200 K and 0.4% at 298.15 K, that of phonondb 8.0%, 2.9% and 1.0%. Cv cannot exceed Cp, so up to 500 K the excess is a lower bound of the error of the phonon spectra, which have too much weight at low energies. At higher temperatures Cp exceeds Cv by thermal expansion and anharmonicity, while the two differ by less than 0.3% from 600 to 1500 K, so the plot ends at 600 K. The calorimetry of Kelley 1941 (54 to 295 K, SiC of unstated polytype, taken for alpha SiC by NIST-JANAF) is not shown: against it the excess of SiC-beta_sg216_BetaSiliconCarbide.ncmat is 23.4% from 54 to 70 K and 13.8% from 70 to 100 K, that of phonondb 16.6% and 9.2%."
+comment = "NIST-JANAF table C-101 (an evaluation, with Cp from calorimetry from 54 to 296 K and from enthalpy measurements above 389 K). The harmonic Cv of SiC-beta_sg216_BetaSiliconCarbide.ncmat is 11.3% above Cp at 100 K, 2.7% at 200 K and 0.4% at 298.15 K, that of phonondb 8.0%, 2.9% and 1.0%. Cv cannot exceed Cp, so up to 500 K the excess is a lower bound of the error of the phonon spectra, which have too much weight at low energies. At higher temperatures Cp exceeds Cv by thermal expansion and anharmonicity, while the two differ by less than 0.3% from 600 to 1500 K, so the plot ends at 600 K. The calorimetry of Kelley 1941 (54 to 295 K, SiC of unstated polytype, taken for alpha SiC by NIST-JANAF) is not shown: against it the excess of SiC-beta_sg216_BetaSiliconCarbide.ncmat is 23.4% from 54 to 70 K and 13.8% from 70 to 100 K, that of phonondb 16.6% and 9.2%. The phonons measured by inelastic X-ray scattering at 300 K (Serrano et al. 2002) confirm it: the transverse acoustic phonons of phonondb at X, K and L are 3.9 to 5.8% below them (other modes 1.0% below on average), and the acoustic peak of the spectra of SiC-beta_sg216_BetaSiliconCarbide.ncmat lies 1.1% below that of phonondb."
 xmin = 5
 xmax = 600
 
@@ -44,4 +44,4 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of 3C-SiC was found: its phonon dispersion was measured by inelastic X-ray scattering (Serrano et al. 2002)."
+no_data_reason = "No measured phonon spectrum of 3C-SiC was found: its phonon frequencies at the high symmetry points were measured by inelastic X-ray scattering (Serrano et al. 2002, compared in the comment of the heat capacity plot). A dispersion plot needs force constants, which SiC-beta_sg216_BetaSiliconCarbide.ncmat lacks."
